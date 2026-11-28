@@ -1,0 +1,17 @@
+{
+  "id": "tor-st-lawrence-market",
+  "name": "St. Lawrence Market",
+  "model": "tor-st-lawrence-market",
+  "place": "toronto",
+  "lng": -79.3715537,
+  "lat": 43.6486902,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2320221",
+  "replaces": [
+    "way/24626769",
+    "way/304467236",
+    "way/1291184907"
+  ]
+}

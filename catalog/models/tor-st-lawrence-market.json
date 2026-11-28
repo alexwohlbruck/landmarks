@@ -1,0 +1,67 @@
+{
+  "id": "tor-st-lawrence-market",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "market",
+    "brick",
+    "market-hall"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "StLawrenceMarketFrontViewCropped",
+      "url": "https://commons.wikimedia.org/wiki/File:StLawrenceMarketFrontViewCropped.jpg",
+      "author": "Alaney2k",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "St. Lawrence Market, Toronto (54053187116)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Lawrence_Market,_Toronto_(54053187116).jpg",
+      "author": "Mustang Joe",
+      "license": "CC0"
+    },
+    {
+      "title": "Toronto - ON - St Lawrence Market",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_St_Lawrence_Market.jpg",
+      "author": "Wladyslaw",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St Lawrence Market, Toronto, West partial view 20170417 1",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Lawrence_Market,_Toronto,_West_partial_view_20170417_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Market Street at The Esplanade, rear of St Lawrence Market (City of Toronto Archives)",
+      "url": "https://commons.wikimedia.org/wiki/File:Market_Street_at_The_Esplanade,_rear_of_St_Lawrence_Market,_Toronto_circa_1975.jpg",
+      "author": "Harvey Naylor",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-st-lawrence-market.glb",
+  "source": "generators/tor-st-lawrence-market.ts"
+}
