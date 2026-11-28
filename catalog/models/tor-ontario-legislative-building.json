@@ -1,0 +1,67 @@
+{
+  "id": "tor-ontario-legislative-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "civic",
+    "government",
+    "historic",
+    "romanesque-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ontario Legislative Building, Toronto, South view 20170417 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ontario_Legislative_Building,_Toronto,_South_view_20170417_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Queen's Park - Toronto - 2010 (cropped-rotated).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Queen's_Park_-_Toronto_-_2010_(cropped-rotated).jpg",
+      "author": "Benson Kua",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ontario Legislative Building, Toronto.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ontario_Legislative_Building,_Toronto.jpg",
+      "author": "Maksim Sokolov (Maxergon)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Legislative Assembly of Ontario, Toronto. View from north-east.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Legislative_Assembly_of_Ontario,_Toronto._View_from_north-east.jpg",
+      "author": "Sarbjit Bahga",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ontario Legislative Building - West Wing Exterior, October 12 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ontario_Legislative_Building_-_West_Wing_Exterior,_October_12_2026.jpg",
+      "author": "Dillan Payne",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-ontario-legislative-building.glb",
+  "source": "generators/tor-ontario-legislative-building.ts"
+}
