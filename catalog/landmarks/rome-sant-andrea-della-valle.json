@@ -1,0 +1,15 @@
+{
+  "id": "rome-sant-andrea-della-valle",
+  "name": "Sant'Andrea della Valle",
+  "model": "rome-sant-andrea-della-valle",
+  "place": "rome",
+  "lng": 12.47433,
+  "lat": 41.896034,
+  "bearing": 359.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/25625603",
+    "way/60578699"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "rome-sant-andrea-della-valle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "baroque",
+    "dome",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sant’Andrea della Valle Front",
+      "author": "Martin Falbisoner",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sant%E2%80%99Andrea_della_Valle_Front.JPG"
+    },
+    {
+      "title": "Sant'Andrea della Valle in Rome from Gianicolo Hill (4)",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sant%27Andrea_della_Valle_in_Rome_from_Gianicolo_Hill_(4).jpg"
+    }
+  ],
+  "file": "models/rome-sant-andrea-della-valle.glb",
+  "source": "generators/rome-sant-andrea-della-valle.ts"
+}
