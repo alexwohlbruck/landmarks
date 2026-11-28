@@ -1,0 +1,28 @@
+{
+  "id": "tor-st-lawrence-hall",
+  "name": "St. Lawrence Hall",
+  "model": "tor-st-lawrence-hall",
+  "place": "toronto",
+  "lng": -79.3721838,
+  "lat": 43.6501694,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q7589484",
+  "replaces": [
+    "way/24626954",
+    "way/1290821203",
+    "way/1290821213",
+    "way/1290821214",
+    "way/1290821226",
+    "way/1290821227",
+    "way/1291192967",
+    "way/1290821228",
+    "way/304463254",
+    "way/1290821212",
+    "way/1291192978",
+    "way/1291192979",
+    "way/1291192980",
+    "way/1291192982"
+  ]
+}
