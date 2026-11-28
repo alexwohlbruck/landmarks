@@ -1,0 +1,54 @@
+{
+  "id": "tor-hart-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "historic",
+    "collegiate-gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Toronto - ON - Hart House.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Hart_House.jpg",
+      "author": "Wladyslaw",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "A view from the Back Campus of the University of Toronto.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_view_from_the_Back_Campus_of_the_University_of_Toronto.jpg",
+      "author": "Maksim Sokolov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Soldiers' Tower and Hart House, UofT (2001) (50945688457).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Soldiers'_Tower_and_Hart_House,_UofT_(2001)_(50945688457).jpg",
+      "author": "Sergei Mutovkin",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-hart-house.glb",
+  "source": "generators/tor-hart-house.ts"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tor-hart-house",
+  "name": "Hart House",
+  "model": "tor-hart-house",
+  "place": "toronto",
+  "lng": -79.3944905,
+  "lat": 43.6639253,
+  "bearing": 343.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/1989"
+  ]
+}
