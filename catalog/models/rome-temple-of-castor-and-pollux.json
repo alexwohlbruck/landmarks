@@ -1,0 +1,44 @@
+{
+  "id": "rome-temple-of-castor-and-pollux",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "ruins",
+    "ancient-roman",
+    "temple",
+    "roman-forum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Castor and Pollux Temple Forum Romanum, Rome.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Castor_and_Pollux_Temple_Forum_Romanum,_Rome.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "Temple of Castor and Pollux, Rome (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Castor_and_Pollux,_Rome_(1).jpg",
+      "author": "Radosław Botev",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/rome-temple-of-castor-and-pollux.glb",
+  "source": "generators/rome-temple-of-castor-and-pollux.ts"
+}

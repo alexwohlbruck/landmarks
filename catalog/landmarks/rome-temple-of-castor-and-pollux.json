@@ -1,0 +1,18 @@
+{
+  "id": "rome-temple-of-castor-and-pollux",
+  "name": "Temple of Castor and Pollux",
+  "model": "rome-temple-of-castor-and-pollux",
+  "place": "rome",
+  "lng": 12.4856148,
+  "lat": 41.8916634,
+  "bearing": 294.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "relation/1842083",
+    "way/131451711",
+    "way/131451704",
+    "way/131451718",
+    "way/131451767"
+  ]
+}
