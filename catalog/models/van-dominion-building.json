@@ -1,0 +1,54 @@
+{
+  "id": "van-dominion-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "second-empire",
+    "office"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dominion Building, Vancouver, southeast view 20240831 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dominion_Building,_Vancouver,_southeast_view_20240831_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dominion Building Vancouver 06.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dominion_Building_Vancouver_06.JPG",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dominion Building Vancouver 09.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dominion_Building_Vancouver_09.JPG",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dominion and Woodwards Buildings Vancouver.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dominion_and_Woodwards_Buildings_Vancouver.JPG",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/van-dominion-building.glb",
+  "source": "generators/van-dominion-building.ts"
+}

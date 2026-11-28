@@ -1,0 +1,18 @@
+{
+  "id": "van-dominion-building",
+  "name": "Dominion Building",
+  "model": "van-dominion-building",
+  "place": "vancouver",
+  "lng": -123.1096657,
+  "lat": 49.2829584,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q650749",
+  "replaces": [
+    "way/264975353",
+    "way/363411857",
+    "way/363411858",
+    "way/363411861"
+  ]
+}
