@@ -1,0 +1,15 @@
+{
+  "id": "van-pacific-coliseum",
+  "name": "Pacific Coliseum",
+  "model": "van-pacific-coliseum",
+  "place": "vancouver",
+  "lng": -123.0427763,
+  "lat": 49.2857804,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/49796369"
+  ],
+  "wikidata": "Q832644"
+}

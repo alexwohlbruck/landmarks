@@ -1,0 +1,53 @@
+{
+  "id": "van-pacific-coliseum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "arena",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Pacific Coliseum aerial view 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Coliseum_aerial_view_2026.jpg",
+      "author": "Canmenwalker",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vancouver Pacific Coliseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Pacific_Coliseum.jpg",
+      "author": "Станіслав Настенко",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Pacific Coliseum (30308131510).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Coliseum_(30308131510).jpg",
+      "author": "Jeff Hitchcock",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "PacificColiseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:PacificColiseum.jpg",
+      "license": "GFDL / CC BY-SA 3.0",
+      "author": "Horge"
+    }
+  ],
+  "file": "models/van-pacific-coliseum.glb",
+  "source": "generators/van-pacific-coliseum.ts"
+}
