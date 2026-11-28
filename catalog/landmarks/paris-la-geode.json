@@ -1,0 +1,15 @@
+{
+  "id": "paris-la-geode",
+  "name": "La Géode",
+  "model": "paris-la-geode",
+  "place": "paris",
+  "lng": 2.3886565,
+  "lat": 48.8945682,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q2280550",
+  "replaces": [
+    "way/64040790"
+  ]
+}
