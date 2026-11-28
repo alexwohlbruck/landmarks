@@ -1,0 +1,16 @@
+{
+  "id": "rome-porta-san-paolo",
+  "name": "Porta San Paolo",
+  "model": "rome-porta-san-paolo",
+  "place": "rome",
+  "lng": 12.4814718,
+  "lat": 41.876712,
+  "bearing": 23.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1636207",
+  "replaces": [
+    "relation/13475201",
+    "relation/13475199"
+  ]
+}

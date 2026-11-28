@@ -1,0 +1,37 @@
+{
+  "id": "rome-porta-san-paolo",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "ancient-roman",
+    "city-gate",
+    "aurelian-walls"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rome (IT), Porta San Paolo -- 2013 -- 4064.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rome_(IT),_Porta_San_Paolo_--_2013_--_4064.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-porta-san-paolo.glb",
+  "source": "generators/rome-porta-san-paolo.ts"
+}
