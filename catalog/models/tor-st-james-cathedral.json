@@ -1,0 +1,50 @@
+{
+  "id": "tor-st-james-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "church",
+    "cathedral",
+    "gothic-revival",
+    "spire"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cathedral Church of St. James, Toronto, Ontario, 2025-08-25 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Church_of_St._James,_Toronto,_Ontario,_2025-08-25_01.jpg",
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St James' Cathedral, Toronto, Canada",
+      "url": "https://commons.wikimedia.org/wiki/File:St_James%27_Cathedral,_Toronto,_Canada.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-st-james-cathedral.glb",
+  "source": "generators/tor-st-james-cathedral.ts"
+}
