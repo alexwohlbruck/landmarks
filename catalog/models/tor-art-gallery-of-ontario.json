@@ -1,0 +1,66 @@
+{
+  "id": "tor-art-gallery-of-ontario",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "deconstructivism",
+    "gehry"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Art Gallery of Ontario (38637506756).jpg",
+      "author": "Jeff Hitchcock",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Art_Gallery_of_Ontario_(38637506756).jpg"
+    },
+    {
+      "title": "Gehry AGO Art Gallery of Ontario Toronto CA 2031 (4026191830).jpg",
+      "author": "bobistraveling",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Gehry_AGO_Art_Gallery_of_Ontario_Toronto_CA_2031_(4026191830).jpg"
+    },
+    {
+      "title": "Frank Gehry Art Gallery of Ontario Toronto, Canada.jpg",
+      "author": "dimitri",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Frank_Gehry_Art_Gallery_of_Ontario_Toronto,_Canada.jpg"
+    },
+    {
+      "title": "Aerial ago ocad.jpg",
+      "author": "David Jones",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_ago_ocad.jpg"
+    },
+    {
+      "title": "Art Gallery of Ontario Northwest View.jpg",
+      "author": "Jamie",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Art_Gallery_of_Ontario_Northwest_View.jpg"
+    },
+    {
+      "title": "3D Massing 2025",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto",
+      "url": "https://open.toronto.ca/dataset/3d-massing/"
+    }
+  ],
+  "file": "models/tor-art-gallery-of-ontario.glb",
+  "source": "generators/tor-art-gallery-of-ontario.ts"
+}
