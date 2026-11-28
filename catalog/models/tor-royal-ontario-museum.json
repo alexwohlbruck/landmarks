@@ -1,0 +1,60 @@
+{
+  "id": "tor-royal-ontario-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "historic",
+    "deconstructivism"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Royal Ontario Museum in Fall 2021.jpg",
+      "author": "Maksim Sokolov (Maxergon)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Ontario_Museum_in_Fall_2021.jpg"
+    },
+    {
+      "title": "ROMCrystal3.jpg",
+      "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:ROMCrystal3.jpg"
+    },
+    {
+      "title": "Exterior of the Michael Lee-Chin Crystal (20496395578).jpg",
+      "author": "Rick Ligthelm",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Michael_Lee-Chin_Crystal_(20496395578).jpg"
+    },
+    {
+      "title": "Royal Ontario Museum (outside view, 2005).jpg",
+      "author": "Gisling",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Ontario_Museum_(outside_view,_2005).jpg"
+    },
+    {
+      "title": "3D Massing 2025",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto",
+      "url": "https://open.toronto.ca/dataset/3d-massing/"
+    }
+  ],
+  "file": "models/tor-royal-ontario-museum.glb",
+  "source": "generators/tor-royal-ontario-museum.ts"
+}
