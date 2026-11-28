@@ -1,0 +1,44 @@
+{
+  "id": "rome-basilica-of-maxentius",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "ruins",
+    "ancient-roman",
+    "basilica",
+    "roman-forum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Basilica Maxentius Constantine Rome.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_Maxentius_Constantine_Rome.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "Basilica of Maxentius and Constantine (Rome) - Exterior view (2020).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_of_Maxentius_and_Constantine_(Rome)_-_Exterior_view_(2020).jpg",
+      "author": "Kaga tau",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-basilica-of-maxentius.glb",
+  "source": "generators/rome-basilica-of-maxentius.ts"
+}

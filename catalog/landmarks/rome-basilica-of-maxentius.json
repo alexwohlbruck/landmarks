@@ -1,0 +1,20 @@
+{
+  "id": "rome-basilica-of-maxentius",
+  "name": "Basilica of Maxentius",
+  "model": "rome-basilica-of-maxentius",
+  "place": "rome",
+  "lng": 12.4884338,
+  "lat": 41.8920004,
+  "bearing": 24.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q371921",
+  "replaces": [
+    "relation/1841123",
+    "relation/1841125",
+    "relation/1841146",
+    "relation/1841158",
+    "relation/1841161",
+    "relation/1841162"
+  ]
+}
