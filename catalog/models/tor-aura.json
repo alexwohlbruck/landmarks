@@ -1,0 +1,54 @@
+{
+  "id": "tor-aura",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "residential",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aura skyscraper in Toronto.jpg",
+      "author": "Maksim Sokolov (maxergon.com)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Aura_skyscraper_in_Toronto.jpg"
+    },
+    {
+      "title": "Aura College Park 2025-05-18.jpg",
+      "author": "JK Liu",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Aura_College_Park_2025-05-18.jpg"
+    },
+    {
+      "title": "Aura Condo at College Park.JPG",
+      "author": "Howard64NH",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Aura_Condo_at_College_Park.JPG"
+    },
+    {
+      "title": "Toronto s Aura building, on the NW corner of Yonge and Gerrard, 2017 07 31 (44158560600).jpg",
+      "author": "booledozer",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_s_Aura_building,_on_the_NW_corner_of_Yonge_and_Gerrard,_2017_07_31_(44158560600).jpg"
+    }
+  ],
+  "file": "models/tor-aura.glb",
+  "source": "generators/tor-aura.ts"
+}

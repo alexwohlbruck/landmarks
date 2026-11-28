@@ -1,0 +1,20 @@
+{
+  "id": "tor-aura",
+  "name": "Aura",
+  "model": "tor-aura",
+  "place": "toronto",
+  "lng": -79.3827984,
+  "lat": 43.6593466,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/261802899",
+    "way/303565461",
+    "way/303565462",
+    "way/303565464",
+    "way/979296998",
+    "way/979296999",
+    "way/1384835601"
+  ]
+}
