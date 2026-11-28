@@ -1,0 +1,22 @@
+{
+  "id": "van-city-hall",
+  "name": "Vancouver City Hall",
+  "model": "van-city-hall",
+  "place": "vancouver",
+  "lng": -123.1139562,
+  "lat": 49.2608902,
+  "bearing": 1.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/121175909",
+    "way/318747149",
+    "way/318747150",
+    "way/318747151",
+    "way/318747152",
+    "way/318747153",
+    "way/318747154",
+    "way/318747155"
+  ],
+  "wikidata": "Q820763"
+}

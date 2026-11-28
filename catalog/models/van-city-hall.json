@@ -1,0 +1,61 @@
+{
+  "id": "van-city-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "art-deco",
+    "government",
+    "clock-tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver City Hall (5594972510).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_City_Hall_(5594972510).jpg",
+      "author": "popejon2",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Vancouver City Hall (August 2011).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_City_Hall_(August_2011).jpg",
+      "author": "sillygwailo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Vancouver City Hall.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_City_Hall.jpg",
+      "author": "Jason Vanderhill",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Vancouver City Hall.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_City_Hall.JPG",
+      "author": "Iota 9",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vancouver City Hall (52740849).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_City_Hall_(52740849).jpg",
+      "author": "Thomas Quine",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/van-city-hall.glb",
+  "source": "generators/van-city-hall.ts"
+}
