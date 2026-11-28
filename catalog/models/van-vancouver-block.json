@@ -1,0 +1,50 @@
+{
+  "id": "van-vancouver-block",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "historic",
+    "edwardian",
+    "clock-tower",
+    "terracotta"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver clock tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_clock_tower.jpg",
+      "author": "kodama (Sam Bowman)",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Vancouver Block - 736 Granville Street, Vancouver, BC - 2012.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Block_-_736_Granville_Street,_Vancouver,_BC_-_2012.JPG",
+      "author": "Filip Conev",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vancouver block 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_block_01.jpg",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/van-vancouver-block.glb",
+  "source": "generators/van-vancouver-block.ts"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "van-vancouver-block",
+  "name": "Vancouver Block",
+  "model": "van-vancouver-block",
+  "place": "vancouver",
+  "lng": -123.1185468,
+  "lat": 49.2818432,
+  "bearing": 44.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/362303292",
+    "way/362303293",
+    "way/362303294",
+    "way/359898184",
+    "way/359898185"
+  ]
+}
