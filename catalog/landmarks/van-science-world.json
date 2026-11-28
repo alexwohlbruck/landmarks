@@ -1,0 +1,19 @@
+{
+  "id": "van-science-world",
+  "name": "Science World",
+  "model": "van-science-world",
+  "place": "vancouver",
+  "lng": -123.1036443,
+  "lat": 49.2734075,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1391769",
+  "replaces": [
+    "way/37084312",
+    "way/363224097",
+    "way/363224098",
+    "way/363224099",
+    "way/363224101"
+  ]
+}

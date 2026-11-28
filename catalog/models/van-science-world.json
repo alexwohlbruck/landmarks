@@ -1,0 +1,66 @@
+{
+  "id": "van-science-world",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "geodesic-dome",
+    "expo-86"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Science World, Vancouver, south view 20240901 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Science_World,_Vancouver,_south_view_20240901_3.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Science World, Vancouver, west view 20240901 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Science_World,_Vancouver,_west_view_20240901_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Science World, Vancouver, southeast view 20240901 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Science_World,_Vancouver,_southeast_view_20240901_5.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Science World in Vancouver during 2026 FIFA World Cup.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Science_World_in_Vancouver_during_2026_FIFA_World_Cup.jpg",
+      "author": "Quintin Soloviev",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Telus World of Science (2666520215).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Telus_World_of_Science_(2666520215).jpg",
+      "author": "Kenny Louie",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Vancouver - Science World from False Creek 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_-_Science_World_from_False_Creek_01.jpg",
+      "author": "Joe Mabel",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/van-science-world.glb",
+  "source": "generators/van-science-world.ts"
+}
