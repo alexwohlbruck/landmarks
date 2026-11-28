@@ -1,0 +1,18 @@
+{
+  "id": "van-sun-tower",
+  "name": "Sun Tower",
+  "model": "van-sun-tower",
+  "place": "vancouver",
+  "lng": -123.108469,
+  "lat": 49.2809819,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/299782896",
+    "way/360621717",
+    "way/360621719",
+    "way/360621720"
+  ],
+  "wikidata": "Q650762"
+}
