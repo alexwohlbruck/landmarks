@@ -1,0 +1,15 @@
+{
+  "id": "paris-tour-majunga",
+  "name": "Tour Majunga",
+  "model": "paris-tour-majunga",
+  "place": "paris",
+  "lng": 2.2436794,
+  "lat": 48.8888394,
+  "bearing": 125,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q3533127",
+  "replaces": [
+    "way/158760559"
+  ]
+}
