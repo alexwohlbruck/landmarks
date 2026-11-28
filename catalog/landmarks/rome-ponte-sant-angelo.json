@@ -1,0 +1,15 @@
+{
+  "id": "rome-ponte-sant-angelo",
+  "name": "Ponte Sant'Angelo",
+  "model": "rome-ponte-sant-angelo",
+  "place": "rome",
+  "lng": 12.466465,
+  "lat": 41.901893,
+  "bearing": 356.3,
+  "elevation": -11.7,
+  "minzoom": 15,
+  "wikidata": "Q870476",
+  "replaces": [
+    "way/134399943"
+  ]
+}

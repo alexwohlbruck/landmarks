@@ -1,0 +1,45 @@
+{
+  "id": "rome-ponte-sant-angelo",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "arch-bridge",
+    "roman",
+    "baroque",
+    "sculpture",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ponte Sant'Angelo in Rome (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_Sant%27Angelo_in_Rome_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ponte Sant'Angelo in Rome (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_Sant%27Angelo_in_Rome_(4).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-ponte-sant-angelo.glb",
+  "source": "generators/rome-ponte-sant-angelo.ts"
+}
