@@ -1,0 +1,56 @@
+{
+  "id": "tor-soldiers-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "memorial",
+    "university",
+    "historic",
+    "gothic-revival",
+    "bell-tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Soldiers' Tower, University of Toronto, Toronto, Ontario (29920135681).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldiers'_Tower,_University_of_Toronto,_Toronto,_Ontario_(29920135681).jpg",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Soldiers Tower viewed from University College Tower, University of Toronto, 1987 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldiers_Tower_viewed_from_University_College_Tower,_University_of_Toronto,_1987_-_panoramio.jpg",
+      "author": "A J Butler",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "The Soldiers' Tower and Hart House, UofT (2001) (50945688457).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Soldiers'_Tower_and_Hart_House,_UofT_(2001)_(50945688457).jpg",
+      "author": "Sergei Mutovkin",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-soldiers-tower.glb",
+  "source": "generators/tor-soldiers-tower.ts"
+}
