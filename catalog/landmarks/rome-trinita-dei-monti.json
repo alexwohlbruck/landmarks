@@ -1,0 +1,14 @@
+{
+  "id": "rome-trinita-dei-monti",
+  "name": "Trinità dei Monti",
+  "model": "rome-trinita-dei-monti",
+  "place": "rome",
+  "lng": 12.483719,
+  "lat": 41.906282,
+  "bearing": 343.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/54044477"
+  ]
+}

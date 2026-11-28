@@ -1,0 +1,50 @@
+{
+  "id": "rome-trinita-dei-monti",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "renaissance",
+    "obelisk",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q1229008",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Scalinata della Trinità dei Monti",
+      "author": "Hugo DK",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Scalinata_della_Trinit%C3%A0_dei_Monti.jpg"
+    },
+    {
+      "title": "Roma - Trinità dei Monti - 003",
+      "author": "Xosema",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Roma_-_Trinit%C3%A0_dei_Monti_-_003.jpg"
+    },
+    {
+      "title": "Trinità dei Monti, Roma",
+      "author": "Roma1314",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinit%C3%A0_dei_Monti,_Roma.JPG"
+    }
+  ],
+  "file": "models/rome-trinita-dei-monti.glb",
+  "source": "generators/rome-trinita-dei-monti.ts"
+}
