@@ -1,0 +1,16 @@
+{
+  "id": "tor-hockey-hall-of-fame",
+  "name": "Hockey Hall of Fame",
+  "model": "tor-hockey-hall-of-fame",
+  "place": "toronto",
+  "lng": -79.3772945,
+  "lat": 43.6469777,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q1136687",
+  "replaces": [
+    "way/62255416",
+    "way/949547290"
+  ]
+}
