@@ -1,0 +1,48 @@
+{
+  "id": "van-rogers-arena",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "arena",
+    "hockey",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rogers Arena (Vancouver).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rogers_Arena_(Vancouver).jpg",
+      "author": "Quintin Soloviev",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Rogers Arena, Vancouver (2012).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Rogers_Arena,_Vancouver_(2012).JPG",
+      "author": "Another Believer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rogers Arena, June 2019 (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rogers_Arena,_June_2019_(1).jpg",
+      "author": "Northwest",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/van-rogers-arena.glb",
+  "source": "generators/van-rogers-arena.ts"
+}
