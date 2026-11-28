@@ -1,0 +1,43 @@
+{
+  "id": "rome-arch-of-titus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "ancient-roman",
+    "triumphal-arch",
+    "roman-forum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Arch Titus, Forum Romanum, Rome, Italy.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arch_Titus,_Forum_Romanum,_Rome,_Italy.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "The Arch of Titus, Upper Via Sacra, Rome (31605340150).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Arch_of_Titus,_Upper_Via_Sacra,_Rome_(31605340150).jpg",
+      "author": "Carole Raddato",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/rome-arch-of-titus.glb",
+  "source": "generators/rome-arch-of-titus.ts"
+}

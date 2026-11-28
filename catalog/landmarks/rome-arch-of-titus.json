@@ -1,0 +1,15 @@
+{
+  "id": "rome-arch-of-titus",
+  "name": "Arch of Titus",
+  "model": "rome-arch-of-titus",
+  "place": "rome",
+  "lng": 12.4885842,
+  "lat": 41.8906722,
+  "bearing": 112.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q723887",
+  "replaces": [
+    "way/23913953"
+  ]
+}
