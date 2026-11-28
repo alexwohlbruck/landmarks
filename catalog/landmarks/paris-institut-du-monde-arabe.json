@@ -1,0 +1,15 @@
+{
+  "id": "paris-institut-du-monde-arabe",
+  "name": "Institut du monde arabe",
+  "model": "paris-institut-du-monde-arabe",
+  "place": "paris",
+  "lng": 2.3572519,
+  "lat": 48.8489491,
+  "bearing": 46,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q860166",
+  "replaces": [
+    "way/22870791"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "paris-institut-du-monde-arabe",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "modern",
+    "cultural-centre"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Institut du Monde Arabe (Flickr 207540716)",
+      "url": "https://www.flickr.com/photos/66691654@N00/207540716",
+      "author": "sheilaellen",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Institut du Monde Arabe (Flickr 2822799318)",
+      "url": "https://www.flickr.com/photos/28541331@N00/2822799318",
+      "author": "Lauren Manning",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Institut du Monde Arabe au bord de la Seine",
+      "url": "https://commons.wikimedia.org/wiki/File:Institut_du_Monde_Arabe_au_bord_de_la_Seine.jpg",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Institut du monde arabe at Paris (27935870172)",
+      "url": "https://commons.wikimedia.org/wiki/File:Institut_du_monde_arabe_at_Paris_(27935870172).jpg",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Paris Pont de Sully IMA dsc04039",
+      "url": "https://commons.wikimedia.org/wiki/File:Paris_Pont_de_Sully_IMA_dsc04039.jpg",
+      "author": "David Monniaux",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Paris - Orthophotographie - 2018 - Campus de Jussieu 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Paris_-_Orthophotographie_-_2018_-_Campus_de_Jussieu_01.jpg",
+      "author": "IGN",
+      "license": "Licence Ouverte"
+    }
+  ],
+  "file": "models/paris-institut-du-monde-arabe.glb",
+  "source": "generators/paris-institut-du-monde-arabe.ts"
+}
