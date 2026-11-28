@@ -1,0 +1,54 @@
+{
+  "id": "tor-massey-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "concert-hall",
+    "theatre"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Massey Hall August 2017 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Massey_Hall_August_2017_02.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "South facade of Massey Hall, 2017 08 04 -a (35686026623)",
+      "url": "https://commons.wikimedia.org/wiki/File:South_facade_of_Massey_Hall,_2017_08_04_-a_(35686026623).jpg",
+      "author": "booledozer",
+      "license": "CC0"
+    },
+    {
+      "title": "Massey Hall 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Massey_Hall_2011.JPG",
+      "author": "Secondarywaltz",
+      "license": "CC0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-massey-hall.glb",
+  "source": "generators/tor-massey-hall.ts"
+}

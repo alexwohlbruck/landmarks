@@ -1,0 +1,15 @@
+{
+  "id": "tor-massey-hall",
+  "name": "Massey Hall",
+  "model": "tor-massey-hall",
+  "place": "toronto",
+  "lng": -79.3789824,
+  "lat": 43.6539686,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1122776",
+  "replaces": [
+    "way/62004062"
+  ]
+}
