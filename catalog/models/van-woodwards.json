@@ -1,0 +1,54 @@
+{
+  "id": "van-woodwards",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "sign",
+    "department-store"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver (BC, Canada), Woodward's 43 -- 2022 -- 1909.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_(BC,_Canada),_Woodward%27s_43_--_2022_--_1909.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Woodward's Building Sign Hastings St. Vancouver.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Woodward%27s_Building_Sign_Hastings_St._Vancouver.jpg",
+      "author": "Adam Jones",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vancouver Woodward's 2005.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Woodward%27s_2005.jpg",
+      "author": "Zhatt",
+      "license": "Public domain"
+    },
+    {
+      "title": "City of Vancouver building footprints 2009",
+      "url": "https://opendata.vancouver.ca/explore/dataset/building-footprints-2009/",
+      "author": "City of Vancouver",
+      "license": "Open Government Licence – Vancouver"
+    }
+  ],
+  "file": "models/van-woodwards.glb",
+  "source": "generators/van-woodwards.ts"
+}

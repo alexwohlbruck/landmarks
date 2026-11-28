@@ -1,0 +1,19 @@
+{
+  "id": "van-woodwards",
+  "name": "Woodward's Building",
+  "model": "van-woodwards",
+  "place": "vancouver",
+  "lng": -123.107357,
+  "lat": 49.282327,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/241745565",
+    "way/363410808",
+    "way/360670340",
+    "way/360670341",
+    "way/363410806",
+    "way/363410807"
+  ]
+}
