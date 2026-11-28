@@ -1,0 +1,49 @@
+{
+  "id": "rome-palazzo-di-giustizia",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "government",
+    "neo-baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Roma nuovo Palazzo di Giustizia Prospetti anteriore e posteriore",
+      "url": "https://commons.wikimedia.org/wiki/File:Roma_nuovo_Palazzo_di_Giustizia_Prospetti_anteriore_e_posteriore.jpg",
+      "author": "unknown engraver",
+      "license": "Public domain"
+    },
+    {
+      "title": "Palace of Justice - Rome",
+      "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice_-_Rome.jpg",
+      "author": "MrPanyGoff",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Piazza Cavour - Palazzo di Giustizia - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Piazza_Cavour_-_Palazzo_di_Giustizia_-_panoramio.jpg",
+      "author": "Mister No",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/rome-palazzo-di-giustizia.glb",
+  "source": "generators/rome-palazzo-di-giustizia.ts"
+}
