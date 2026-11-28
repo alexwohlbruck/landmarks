@@ -1,0 +1,61 @@
+{
+  "id": "tor-canada-life-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "office",
+    "beaux-arts",
+    "skyscraper"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Canada Life Building in Downtown Toronto.jpg",
+      "author": "Maksim Sokolov",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Canada_Life_Building_in_Downtown_Toronto.jpg"
+    },
+    {
+      "title": "Canada Life Building July 2012.jpg",
+      "author": "George Socka",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Canada_Life_Building_July_2012.jpg"
+    },
+    {
+      "title": "Canada Life Building, Toronto, Ontario (21814301396).jpg",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Canada_Life_Building,_Toronto,_Ontario_(21814301396).jpg"
+    },
+    {
+      "title": "Canada Life Building (2784218595).jpg",
+      "author": "Steve Harris",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Canada_Life_Building_(2784218595).jpg"
+    },
+    {
+      "title": "3D Massing 2025",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto",
+      "url": "https://open.toronto.ca/dataset/3d-massing/"
+    }
+  ],
+  "file": "models/tor-canada-life-building.glb",
+  "source": "generators/tor-canada-life-building.ts"
+}
