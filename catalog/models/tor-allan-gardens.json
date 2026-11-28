@@ -1,0 +1,56 @@
+{
+  "id": "tor-allan-gardens",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "conservatory",
+    "greenhouse",
+    "glass",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Allan Gardens Palm House",
+      "url": "https://commons.wikimedia.org/wiki/File:Allan_Gardens_Palm_House.jpg",
+      "author": "Rosco1011",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Palm House at Allan Gardens",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Palm_House_at_Allan_Gardens.jpg",
+      "author": "Jameskennedylives",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Palm house 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Palm_house_1.jpg",
+      "author": "Nadiatalent",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-allan-gardens.glb",
+  "source": "generators/tor-allan-gardens.ts"
+}

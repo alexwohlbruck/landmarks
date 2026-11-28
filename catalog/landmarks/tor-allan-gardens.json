@@ -1,0 +1,31 @@
+{
+  "id": "tor-allan-gardens",
+  "name": "Allan Gardens Conservatory",
+  "model": "tor-allan-gardens",
+  "place": "toronto",
+  "lng": -79.3748674,
+  "lat": 43.6617388,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1635335",
+  "replaces": [
+    "way/33405981",
+    "way/887746451",
+    "way/887746452",
+    "way/887746453",
+    "way/887746454",
+    "way/887746455",
+    "way/887746456",
+    "way/887746457",
+    "way/887746458",
+    "way/887746459",
+    "way/887746460",
+    "way/887746461",
+    "way/888063575",
+    "way/888063576",
+    "way/888063577",
+    "way/888063578",
+    "way/888063579"
+  ]
+}
