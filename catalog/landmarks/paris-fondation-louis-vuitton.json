@@ -1,0 +1,15 @@
+{
+  "id": "paris-fondation-louis-vuitton",
+  "name": "Fondation Louis Vuitton",
+  "model": "paris-fondation-louis-vuitton",
+  "place": "paris",
+  "lng": 2.2633142,
+  "lat": 48.8766729,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q3075489",
+  "replaces": [
+    "way/309626332"
+  ]
+}

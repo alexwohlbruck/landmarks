@@ -1,0 +1,60 @@
+{
+  "id": "paris-fondation-louis-vuitton",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "contemporary",
+    "deconstructivism"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Fondation Louis Vuitton @ Jardin d'acclimatation @ Paris (24082323786)",
+      "url": "https://www.flickr.com/photos/22539273@N00/24082323786",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fondation Louis Vuitton @ Jardin d'acclimatation @ Paris (23740485329)",
+      "url": "https://www.flickr.com/photos/22539273@N00/23740485329",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fondation Louis Vuitton @ Jardin d'acclimatation @ Paris (24108388615)",
+      "url": "https://www.flickr.com/photos/22539273@N00/24108388615",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fondation Louis Vuitton 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Fondation_Louis_Vuitton_5.jpg",
+      "author": "Moktarama",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Jardin d'acclimatation - Fondation Louis Vuitton",
+      "url": "https://commons.wikimedia.org/wiki/File:Jardin_d%27acclimatation_-_Fondation_Louis_Vuitton.jpg",
+      "author": "Moktarama",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/paris-fondation-louis-vuitton.glb",
+  "source": "generators/paris-fondation-louis-vuitton.ts"
+}
