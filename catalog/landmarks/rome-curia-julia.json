@@ -1,0 +1,15 @@
+{
+  "id": "rome-curia-julia",
+  "name": "Curia Julia",
+  "model": "rome-curia-julia",
+  "place": "rome",
+  "lng": 12.4853971,
+  "lat": 41.8929602,
+  "bearing": 140.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q1144514",
+  "replaces": [
+    "relation/1841079"
+  ]
+}

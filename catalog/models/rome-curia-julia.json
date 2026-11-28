@@ -1,0 +1,43 @@
+{
+  "id": "rome-curia-julia",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "ancient-roman",
+    "senate-house",
+    "roman-forum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Curia Julia, Roman Forum (31458139307).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Curia_Julia,_Roman_Forum_(31458139307).jpg",
+      "author": "Sonse",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Facade of Curia Julia - Rome 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_of_Curia_Julia_-_Rome_2016.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-curia-julia.glb",
+  "source": "generators/rome-curia-julia.ts"
+}
