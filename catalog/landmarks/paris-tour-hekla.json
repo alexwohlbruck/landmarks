@@ -1,0 +1,14 @@
+{
+  "id": "paris-tour-hekla",
+  "name": "Tour Hekla",
+  "model": "paris-tour-hekla",
+  "place": "paris",
+  "lng": 2.2351157,
+  "lat": 48.8889952,
+  "bearing": 352.8,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/1112248133"
+  ]
+}
