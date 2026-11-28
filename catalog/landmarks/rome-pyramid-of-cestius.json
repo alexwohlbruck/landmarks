@@ -1,0 +1,15 @@
+{
+  "id": "rome-pyramid-of-cestius",
+  "name": "Pyramid of Cestius",
+  "model": "rome-pyramid-of-cestius",
+  "place": "rome",
+  "lng": 12.4808539,
+  "lat": 41.8764486,
+  "bearing": 24.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q725404",
+  "replaces": [
+    "way/432946457"
+  ]
+}
