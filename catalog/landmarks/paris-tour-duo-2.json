@@ -1,0 +1,14 @@
+{
+  "id": "paris-tour-duo-2",
+  "name": "Tour Duo 2",
+  "model": "paris-tour-duo-2",
+  "place": "paris",
+  "lng": 2.3823699,
+  "lat": 48.8252236,
+  "bearing": 43.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/942459281"
+  ]
+}

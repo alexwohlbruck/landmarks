@@ -1,0 +1,49 @@
+{
+  "id": "paris-tour-duo-1",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "jean-nouvel",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "ToursDuo",
+      "url": "https://commons.wikimedia.org/wiki/File:ToursDuo.jpg",
+      "author": "Boubloub",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vue sur la tour Jean Nouvelle (Paris 13) et l'incinérateur d'Ivry depuis l'avenue Georges Gosnat (Ivry-sur-Seine)",
+      "url": "https://commons.wikimedia.org/wiki/File:Vue_sur_la_tour_Jean_Nouvelle_(Paris_13)_et_l%27incin%C3%A9rateur_d%27Ivry_depuis_l%27avenue_Georges_Gosnat_(Ivry-sur-Seine).jpg",
+      "author": "Mama citta 94",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Tours Duo",
+      "url": "https://commons.wikimedia.org/wiki/File:Tours_Duo.jpg",
+      "author": "Wozart",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/paris-tour-duo-1.glb",
+  "source": "generators/paris-tours-duo.ts"
+}
