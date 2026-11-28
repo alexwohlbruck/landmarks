@@ -1,0 +1,59 @@
+{
+  "id": "paris-seine-musicale",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "La Seine musicale (cropped)",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Seine_musicale_(cropped).jpg",
+      "author": "JackyM59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "La Seine musicale",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Seine_musicale.jpg",
+      "author": "JackyM59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sèvres. Vue vers l'aval de la passerelle de la Seine musicale",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%A8vres._Vue_vers_l%27aval_de_la_passerelle_de_la_Seine_musicale.jpg",
+      "author": "VVVCFFrance",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vue artistique de la seine musicale",
+      "url": "https://commons.wikimedia.org/wiki/File:Vue_artistique_de_la_seine_musicale.jpg",
+      "author": "ChamoisCmoi",
+      "license": "CC0"
+    },
+    {
+      "title": "La Seine musicale at night",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Seine_musicale_at_night.jpg",
+      "author": "Gerda Arendt",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/paris-seine-musicale.glb",
+  "source": "generators/paris-seine-musicale.ts"
+}

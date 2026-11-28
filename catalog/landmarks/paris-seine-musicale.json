@@ -1,0 +1,19 @@
+{
+  "id": "paris-seine-musicale",
+  "name": "La Seine Musicale",
+  "model": "paris-seine-musicale",
+  "place": "paris",
+  "lng": 2.2299923,
+  "lat": 48.8257955,
+  "bearing": 312.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q19944990",
+  "replaces": [
+    "way/547024399",
+    "way/547024392",
+    "way/1041475775",
+    "way/1041475776",
+    "way/1162787545"
+  ]
+}
