@@ -1,0 +1,22 @@
+{
+  "id": "rome-temple-of-vesta",
+  "name": "Temple of Vesta",
+  "model": "rome-temple-of-vesta",
+  "place": "rome",
+  "lng": 12.4862036,
+  "lat": 41.8917018,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q753791",
+  "replaces": [
+    "relation/1842088",
+    "way/131358888",
+    "way/131358881",
+    "way/131358899",
+    "way/131358906",
+    "relation/1842097",
+    "relation/1842098",
+    "relation/1842103"
+  ]
+}
