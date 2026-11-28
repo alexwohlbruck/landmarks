@@ -1,0 +1,44 @@
+{
+  "id": "rome-santa-maria-maggiore",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "church",
+    "basilica",
+    "baroque",
+    "campanile"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Basilica di Santa Maria Maggiore - Roma.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg",
+      "author": "NikonZ7II",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-10-12 Rome, Piazza dell'Esquilino 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-10-12_Rome,_Piazza_dell%27Esquilino_2.jpg",
+      "author": "Alexkom000",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "file": "models/rome-santa-maria-maggiore.glb",
+  "source": "generators/rome-santa-maria-maggiore.ts"
+}
