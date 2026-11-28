@@ -1,0 +1,44 @@
+{
+  "id": "rome-temple-of-antoninus-and-faustina",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "ancient-roman",
+    "temple",
+    "church",
+    "roman-forum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Temple Antoninus & Faustina Forum Romanum, Rome, Italy.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_Antoninus_%26_Faustina_Forum_Romanum,_Rome,_Italy.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "Temple of Antoninus and Faustina in Rome (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Antoninus_and_Faustina_in_Rome_(3).jpg",
+      "author": "Tournasol7",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-temple-of-antoninus-and-faustina.glb",
+  "source": "generators/rome-temple-of-antoninus-and-faustina.ts"
+}

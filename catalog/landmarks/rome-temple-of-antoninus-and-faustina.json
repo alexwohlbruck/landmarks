@@ -1,0 +1,17 @@
+{
+  "id": "rome-temple-of-antoninus-and-faustina",
+  "name": "Temple of Antoninus and Faustina",
+  "model": "rome-temple-of-antoninus-and-faustina",
+  "place": "rome",
+  "lng": 12.4866383,
+  "lat": 41.8920879,
+  "bearing": 212.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/1841090",
+    "relation/1841171",
+    "relation/1841135",
+    "relation/1841086"
+  ]
+}
