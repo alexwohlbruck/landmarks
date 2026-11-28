@@ -1,0 +1,62 @@
+{
+  "id": "tor-st-michaels-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "church",
+    "cathedral",
+    "gothic-revival",
+    "spire"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St Michael's Cathedral from Bond and Shuter",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Michael%27s_Cathedral_from_Bond_and_Shuter.jpg",
+      "author": "Ag25",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Michael Cathedral - Toronto, ON 09-10-2017 11-05-49 AM",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Michael_Cathedral_-_Toronto,_ON_09-10-2017_11-05-49_AM.jpg",
+      "author": "Jfvoll",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Michael's Cathedral during the winter",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Michael%27s_Cathedral_during_the_winter.jpg",
+      "author": "Ladybugs100",
+      "license": "CC0"
+    },
+    {
+      "title": "Picture emphasizing the tower and showing the facade",
+      "url": "https://commons.wikimedia.org/wiki/File:Picture_emphasizing_the_tower_and_showing_the_facade.jpg",
+      "author": "Mrdesouz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-st-michaels-cathedral.glb",
+  "source": "generators/tor-st-michaels-cathedral.ts"
+}

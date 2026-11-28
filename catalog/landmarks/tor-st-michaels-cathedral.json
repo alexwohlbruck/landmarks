@@ -1,0 +1,16 @@
+{
+  "id": "tor-st-michaels-cathedral",
+  "name": "St. Michael's Cathedral Basilica",
+  "model": "tor-st-michaels-cathedral",
+  "place": "toronto",
+  "lng": -79.3770917,
+  "lat": 43.6549918,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2942399",
+  "replaces": [
+    "way/43808581",
+    "way/289215698"
+  ]
+}
