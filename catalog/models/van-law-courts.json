@@ -1,0 +1,73 @@
+{
+  "id": "van-law-courts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "modernist",
+    "brutalist",
+    "glass-roof"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver Law Courts 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Law_Courts_1.jpg",
+      "author": "Ash-M-Bishop",
+      "license": "CC0"
+    },
+    {
+      "title": "Vancouver Law Courts 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Law_Courts_2.jpg",
+      "author": "Ash-M-Bishop",
+      "license": "CC0"
+    },
+    {
+      "title": "Vancouver Law Courts 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Law_Courts_3.jpg",
+      "author": "Ash-M-Bishop",
+      "license": "CC0"
+    },
+    {
+      "title": "Vancouver - law courts 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_-_law_courts_01.jpg",
+      "author": "Joe Mabel",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vancouver - law courts pano 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_-_law_courts_pano_01.jpg",
+      "author": "Joe Mabel",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aerial Shot of Robson Square Vancouver, BC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_Shot_of_Robson_Square_Vancouver,_BC.jpg",
+      "author": "UBCRobs",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vancouver Law Courts",
+      "url": "https://www.flickr.com/photos/49733124@N08/52446679610",
+      "author": "Sam Town",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/van-law-courts.glb",
+  "source": "generators/van-law-courts.ts"
+}
