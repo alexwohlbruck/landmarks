@@ -1,0 +1,55 @@
+{
+  "id": "van-playland-wooden-coaster",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "roller-coaster",
+    "wooden-coaster",
+    "amusement-park",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wooden Roller Coaster.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wooden_Roller_Coaster.jpg",
+      "author": "Ruth Hartnup",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "TheCoasterPlayland.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:TheCoasterPlayland.JPG",
+      "author": "ThePointblank",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Parks - Hastings Park - Giant Dipper Roller Coaster",
+      "url": "https://www.flickr.com/photos/37804160@N00/131038938",
+      "author": "SqueakyMarmot",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "coaster",
+      "url": "https://www.flickr.com/photos/23682502@N04/3841956930",
+      "author": "tiffa130",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/van-playland-wooden-coaster.glb",
+  "source": "generators/van-playland-wooden-coaster.ts"
+}

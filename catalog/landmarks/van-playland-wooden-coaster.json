@@ -1,0 +1,19 @@
+{
+  "id": "van-playland-wooden-coaster",
+  "name": "Wooden Roller Coaster (Playland)",
+  "model": "van-playland-wooden-coaster",
+  "place": "vancouver",
+  "lng": -123.03522,
+  "lat": 49.282371,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q38252218",
+  "replaces": [
+    "way/89353424",
+    "way/743125013",
+    "way/89353429",
+    "way/89353387",
+    "way/89353376"
+  ]
+}
