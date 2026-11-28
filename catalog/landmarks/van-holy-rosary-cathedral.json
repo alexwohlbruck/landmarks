@@ -1,0 +1,18 @@
+{
+  "id": "van-holy-rosary-cathedral",
+  "name": "Holy Rosary Cathedral",
+  "model": "van-holy-rosary-cathedral",
+  "place": "vancouver",
+  "wikidata": "Q1514655",
+  "lng": -123.114566,
+  "lat": 49.2819351,
+  "bearing": 44.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/241745284",
+    "way/1382848996",
+    "way/1382848997",
+    "way/1382848999"
+  ]
+}

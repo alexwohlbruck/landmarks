@@ -1,0 +1,55 @@
+{
+  "id": "van-holy-rosary-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "cathedral",
+    "historic",
+    "gothic-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Holy Rosary Cathedral Vancouver (29785801877).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Rosary_Cathedral_Vancouver_(29785801877).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Holy Rosary Kirche Vancouver (29785810057).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Rosary_Kirche_Vancouver_(29785810057).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Holy Rosary Cathedral, Vancouver 2023a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Rosary_Cathedral,_Vancouver_2023a.jpg",
+      "author": "Greenknight dv",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Holy Rosary Cathedral - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Rosary_Cathedral_-_panoramio.jpg",
+      "author": "Bohao Zhao",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/van-holy-rosary-cathedral.glb",
+  "source": "generators/van-holy-rosary-cathedral.ts"
+}
