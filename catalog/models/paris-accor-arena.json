@@ -1,0 +1,54 @@
+{
+  "id": "paris-accor-arena",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "arena",
+    "sports",
+    "brutalist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "AccorHotels Arena (Bercy Arena)",
+      "url": "https://commons.wikimedia.org/wiki/File:AccorHotels_Arena_(Bercy_Arena).jpg",
+      "author": "hiro449944",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "AccorHotels Arena @ Bercy @ Paris (27157316713)",
+      "url": "https://commons.wikimedia.org/wiki/File:AccorHotels_Arena_@_Bercy_@_Paris_(27157316713).jpg",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Palais Omnisports de Paris-Bercy in Paris",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_Omnisports_de_Paris-Bercy_in_Paris.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Palais Omnisports de Paris-Bercy 2007",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_Omnisports_de_Paris-Bercy_2007.jpg",
+      "author": "Jan Zubíček",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/paris-accor-arena.glb",
+  "source": "generators/paris-accor-arena.ts"
+}
