@@ -1,0 +1,16 @@
+{
+  "id": "rome-domus-severiana",
+  "name": "Domus Severiana (Palatine Hill)",
+  "model": "rome-domus-severiana",
+  "place": "rome",
+  "lng": 12.4878793,
+  "lat": 41.8863719,
+  "bearing": 37,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/1861910",
+    "relation/1862169",
+    "relation/1861937"
+  ]
+}
