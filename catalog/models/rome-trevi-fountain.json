@@ -1,0 +1,49 @@
+{
+  "id": "rome-trevi-fountain",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "fountain",
+    "baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q185382",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Fontaine Trevi - Rome",
+      "author": "Wilfredor",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome.jpg"
+    },
+    {
+      "title": "Fuente de Trevi, Roma, Italia, 2022-09-15, DD 02",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuente_de_Trevi,_Roma,_Italia,_2022-09-15,_DD_02.jpg"
+    },
+    {
+      "title": "Panorama of Trevi fountain 2015",
+      "author": "Livioandronico2013",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_of_Trevi_fountain_2015.jpg"
+    }
+  ],
+  "file": "models/rome-trevi-fountain.glb",
+  "source": "generators/rome-trevi-fountain.ts"
+}

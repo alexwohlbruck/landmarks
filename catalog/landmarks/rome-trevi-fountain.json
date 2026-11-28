@@ -1,0 +1,14 @@
+{
+  "id": "rome-trevi-fountain",
+  "name": "Trevi Fountain",
+  "model": "rome-trevi-fountain",
+  "place": "rome",
+  "lng": 12.483191,
+  "lat": 41.901185,
+  "bearing": 340.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/131235596"
+  ]
+}
