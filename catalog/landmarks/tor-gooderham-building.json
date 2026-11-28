@@ -1,0 +1,18 @@
+{
+  "id": "tor-gooderham-building",
+  "name": "Gooderham Building",
+  "model": "tor-gooderham-building",
+  "place": "toronto",
+  "lng": -79.3743335,
+  "lat": 43.6483791,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q1537553",
+  "replaces": [
+    "way/300884214",
+    "way/304467234",
+    "way/945112666",
+    "way/945112667"
+  ]
+}
