@@ -1,0 +1,28 @@
+{
+  "id": "van-public-library",
+  "name": "Vancouver Public Library, Central Library",
+  "model": "van-public-library",
+  "place": "vancouver",
+  "wikidata": "Q85704639",
+  "lng": -123.1155611,
+  "lat": 49.2797087,
+  "bearing": 45,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/37111640",
+    "way/360440468",
+    "way/360440469",
+    "way/360440470",
+    "way/360440471",
+    "way/360440472",
+    "way/360440473",
+    "way/360440474",
+    "way/360440475",
+    "way/360440476",
+    "way/360440477",
+    "way/360440478",
+    "way/360440479",
+    "way/360440480"
+  ]
+}

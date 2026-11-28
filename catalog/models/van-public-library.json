@@ -1,0 +1,67 @@
+{
+  "id": "van-public-library",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "postmodern",
+    "colonnade",
+    "office-tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver Public Library - Library Square.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Public_Library_-_Library_Square.jpg",
+      "author": "Ash-M-Bishop",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Vancouver Public Library - Central Library.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Public_Library_-_Central_Library.jpg",
+      "author": "Vince.varona",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vancouver Public Library Central Branch (12354039).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Public_Library_Central_Branch_(12354039).jpg",
+      "author": "Jorge Martorell",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vancouver Public Library Central Branch.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Public_Library_Central_Branch.jpg",
+      "author": "Selmo",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vancouver Public Library (8069345647).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Public_Library_(8069345647).jpg",
+      "author": "Bernard Spragg",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Vancouver Public Central Library (37319131610).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Public_Central_Library_(37319131610).jpg",
+      "author": "GoToVan",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/van-public-library.glb",
+  "source": "generators/van-public-library.ts"
+}
