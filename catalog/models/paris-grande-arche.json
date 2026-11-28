@@ -1,0 +1,61 @@
+{
+  "id": "paris-grande-arche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "modern",
+    "office",
+    "arch",
+    "la-defense"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Grande Arche, France - April 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Grande_Arche,_France_-_April_2011.jpg",
+      "author": "Cristian Bortes",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Grande Arche (36429257922)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grande_Arche_(36429257922).jpg",
+      "author": "xiquinhosilva",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Steps of the Grande Arche, La Défense, France 2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Steps_of_the_Grande_Arche,_La_D%C3%A9fense,_France_2012.jpg",
+      "author": "Frédérik Vuille",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "North facade of the Grande Arche de la Défense - 20050906",
+      "url": "https://commons.wikimedia.org/wiki/File:North_facade_of_the_Grande_Arche_de_la_D%C3%A9fense_-_20050906.jpg",
+      "author": "Tognopop",
+      "license": "CC0"
+    },
+    {
+      "title": "Grande Arche, Nanterre, Hauts-de-Seine",
+      "url": "https://commons.wikimedia.org/wiki/File:Grande_Arche,_Nanterre,_Hauts-de-Seine.jpg",
+      "author": "Viault",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/paris-grande-arche.glb",
+  "source": "generators/paris-grande-arche.ts"
+}
