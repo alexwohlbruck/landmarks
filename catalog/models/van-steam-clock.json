@@ -1,0 +1,48 @@
+{
+  "id": "van-steam-clock",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "clock",
+    "street-furniture",
+    "historic-district"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver (BC, Canada), Gastown Steam Clock -- 2022 -- 1920.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_(BC,_Canada),_Gastown_Steam_Clock_--_2022_--_1920.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vancouver (BC, Canada), Gastown Steam Clock -- 2022 -- 1836.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_(BC,_Canada),_Gastown_Steam_Clock_--_2022_--_1836.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gastown Steam Clock.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gastown_Steam_Clock.jpg",
+      "author": "Abhinaba Basu",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/van-steam-clock.glb",
+  "source": "generators/van-steam-clock.ts"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "van-steam-clock",
+  "name": "Gastown Steam Clock",
+  "model": "van-steam-clock",
+  "place": "vancouver",
+  "lng": -123.10889,
+  "lat": 49.28438,
+  "bearing": 15,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "wikidata": "Q107352564"
+}
