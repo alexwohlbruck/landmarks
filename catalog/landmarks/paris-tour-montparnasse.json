@@ -1,0 +1,16 @@
+{
+  "id": "paris-tour-montparnasse",
+  "name": "Tour Montparnasse",
+  "model": "paris-tour-montparnasse",
+  "place": "paris",
+  "lng": 2.3219784,
+  "lat": 48.8421127,
+  "bearing": 39.3,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q323767",
+  "replaces": [
+    "way/16406633",
+    "way/756359962"
+  ]
+}
