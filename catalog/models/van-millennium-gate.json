@@ -1,0 +1,48 @@
+{
+  "id": "van-millennium-gate",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "gate",
+    "paifang",
+    "chinatown"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver Chinatown Millennium Gate 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Chinatown_Millennium_Gate_2025.jpg",
+      "author": "Canmenwalker",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Millennium Gate.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_Gate.jpg",
+      "author": "Bobanny",
+      "license": "Public domain"
+    },
+    {
+      "title": "Millennium gate Vcr close-up.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_gate_Vcr_close-up.jpg",
+      "author": "Shaundd",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/van-millennium-gate.glb",
+  "source": "generators/van-millennium-gate.ts"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "van-millennium-gate",
+  "name": "Chinatown Millennium Gate",
+  "model": "van-millennium-gate",
+  "place": "vancouver",
+  "lng": -123.1053097,
+  "lat": 49.2806722,
+  "bearing": 285.7,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1364594920",
+    "way/1364594921",
+    "way/1364594922"
+  ]
+}
