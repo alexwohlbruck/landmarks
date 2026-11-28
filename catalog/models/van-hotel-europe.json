@@ -1,0 +1,48 @@
+{
+  "id": "van-hotel-europe",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "hotel",
+    "flatiron"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hotel Europe 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Europe_02.jpg",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hotel Europe Vancouver.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Europe_Vancouver.jpg",
+      "author": "Ymblanter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "City of Vancouver building footprints 2009",
+      "url": "https://opendata.vancouver.ca/explore/dataset/building-footprints-2009/",
+      "author": "City of Vancouver",
+      "license": "Open Government Licence – Vancouver"
+    }
+  ],
+  "file": "models/van-hotel-europe.glb",
+  "source": "generators/van-hotel-europe.ts"
+}

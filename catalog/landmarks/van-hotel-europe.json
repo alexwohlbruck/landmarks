@@ -1,0 +1,18 @@
+{
+  "id": "van-hotel-europe",
+  "name": "Hotel Europe",
+  "model": "van-hotel-europe",
+  "place": "vancouver",
+  "lng": -123.1034075,
+  "lat": 49.2833991,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/363651940",
+    "way/363651938",
+    "way/363651939",
+    "way/136251333",
+    "way/363651941"
+  ]
+}
