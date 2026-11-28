@@ -1,0 +1,30 @@
+{
+  "id": "van-hotel-vancouver",
+  "name": "Fairmont Hotel Vancouver",
+  "model": "van-hotel-vancouver",
+  "place": "vancouver",
+  "lng": -123.1210871,
+  "lat": 49.2837534,
+  "bearing": 45,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/139571554",
+    "way/360433180",
+    "way/360433181",
+    "way/360433182",
+    "way/360433183",
+    "way/360433184",
+    "way/360433185",
+    "way/361647572",
+    "way/361647573",
+    "way/361647574",
+    "way/361647575",
+    "way/361647576",
+    "way/361655262",
+    "way/361655263",
+    "way/361655264",
+    "way/361655265"
+  ],
+  "wikidata": "Q930702"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "van-hotel-vancouver",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "hotel",
+    "chateau-style"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver (BC, Canada), Hotel Vancouver -- 2022 -- 1924.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_(BC,_Canada),_Hotel_Vancouver_--_2022_--_1924.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Vancouver 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Vancouver_01.JPG",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Fairmont Hotel Vancouver, Canada (29787411187).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Fairmont_Hotel_Vancouver,_Canada_(29787411187).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "City of Vancouver building footprints 2009",
+      "url": "https://opendata.vancouver.ca/explore/dataset/building-footprints-2009/",
+      "author": "City of Vancouver",
+      "license": "Open Government Licence – Vancouver"
+    }
+  ],
+  "file": "models/van-hotel-vancouver.glb",
+  "source": "generators/van-hotel-vancouver.ts"
+}
