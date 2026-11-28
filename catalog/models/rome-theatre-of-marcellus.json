@@ -1,0 +1,43 @@
+{
+  "id": "rome-theatre-of-marcellus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "ancient-roman",
+    "theatre",
+    "palace"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Theatre of Marcellus (NO).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Theatre_of_Marcellus_(NO).jpg",
+      "author": "Rabax63",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Theatre of Marcellus - Rome, Italy - DSC00585.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Theatre_of_Marcellus_-_Rome,_Italy_-_DSC00585.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/rome-theatre-of-marcellus.glb",
+  "source": "generators/rome-theatre-of-marcellus.ts"
+}

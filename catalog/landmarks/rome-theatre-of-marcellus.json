@@ -1,0 +1,15 @@
+{
+  "id": "rome-theatre-of-marcellus",
+  "name": "Theatre of Marcellus",
+  "model": "rome-theatre-of-marcellus",
+  "place": "rome",
+  "lng": 12.4797049,
+  "lat": 41.8919599,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q659138",
+  "replaces": [
+    "way/86217821"
+  ]
+}
