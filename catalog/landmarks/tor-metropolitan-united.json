@@ -1,0 +1,33 @@
+{
+  "id": "tor-metropolitan-united",
+  "name": "Metropolitan United Church",
+  "model": "tor-metropolitan-united",
+  "place": "toronto",
+  "lng": -79.3767134,
+  "lat": 43.6539296,
+  "bearing": 343.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6825295",
+  "replaces": [
+    "way/34007361",
+    "way/965692616",
+    "way/965692617",
+    "way/965692618",
+    "way/965692619",
+    "way/965692620",
+    "way/965692621",
+    "way/965692622",
+    "way/965692623",
+    "way/965692624",
+    "way/965692625",
+    "way/965692626",
+    "way/965692627",
+    "way/965692628",
+    "way/965692629",
+    "way/965692630",
+    "way/965692631",
+    "way/965692632",
+    "way/965692633"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "tor-metropolitan-united",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "church",
+    "gothic-revival",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Metropolitan United Church, Toronto, Ontario, 2025-08-25 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Metropolitan_United_Church,_Toronto,_Ontario,_2025-08-25_01.jpg",
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Metropolitan United Church DSCF5336",
+      "url": "https://commons.wikimedia.org/wiki/File:Metropolitan_United_Church_DSCF5336.jpg",
+      "author": "R Prazeres",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Met United",
+      "url": "https://commons.wikimedia.org/wiki/File:Met_United.jpg",
+      "author": "Robert Taylor",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-metropolitan-united.glb",
+  "source": "generators/tor-metropolitan-united.ts"
+}
