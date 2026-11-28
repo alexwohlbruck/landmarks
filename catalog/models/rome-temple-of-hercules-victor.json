@@ -1,0 +1,37 @@
+{
+  "id": "rome-temple-of-hercules-victor",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "ancient-roman",
+    "temple",
+    "round-temple"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Temple of Hercules Victor Rome April 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Hercules_Victor_Rome_April_2019.jpg",
+      "author": "ChromosomeGun",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-temple-of-hercules-victor.glb",
+  "source": "generators/rome-temple-of-hercules-victor.ts"
+}

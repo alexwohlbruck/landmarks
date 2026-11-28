@@ -1,0 +1,25 @@
+{
+  "id": "rome-temple-of-hercules-victor",
+  "name": "Temple of Hercules Victor",
+  "model": "rome-temple-of-hercules-victor",
+  "place": "rome",
+  "lng": 12.480766,
+  "lat": 41.8887404,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q576929",
+  "replaces": [
+    "way/251342364",
+    "way/251342394",
+    "way/251342395",
+    "way/251342401",
+    "relation/3373040",
+    "relation/3373041",
+    "relation/3373042",
+    "relation/3373043",
+    "way/251342381",
+    "way/251342396",
+    "relation/3373039"
+  ]
+}
