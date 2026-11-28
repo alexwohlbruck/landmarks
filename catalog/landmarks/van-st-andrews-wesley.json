@@ -1,0 +1,16 @@
+{
+  "id": "van-st-andrews-wesley",
+  "name": "St. Andrew's-Wesley United Church",
+  "model": "van-st-andrews-wesley",
+  "place": "vancouver",
+  "wikidata": "Q7586909",
+  "lng": -123.1267707,
+  "lat": 49.2813022,
+  "bearing": 44.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/228646470",
+    "way/446018121"
+  ]
+}

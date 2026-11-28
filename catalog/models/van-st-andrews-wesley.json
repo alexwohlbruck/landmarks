@@ -1,0 +1,54 @@
+{
+  "id": "van-st-andrews-wesley",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "gothic-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver (BC, Canada), St Andrew's Wesley United Church -- 2022 -- 1932.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_(BC,_Canada),_St_Andrew%27s_Wesley_United_Church_--_2022_--_1932.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Andrew's Wesley United Church and the Butterfly Tower, Vancouver, British Columbia.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Andrew%27s_Wesley_United_Church_and_the_Butterfly_Tower,_Vancouver,_British_Columbia.jpg",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "St Andrews Wesley Church, Vancouver 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Andrews_Wesley_Church,_Vancouver_01.jpg",
+      "author": "Torecles",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vancouver - St. Andrews-Wesley Church 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_-_St._Andrews-Wesley_Church_01.jpg",
+      "author": "Joe Mabel",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/van-st-andrews-wesley.glb",
+  "source": "generators/van-st-andrews-wesley.ts"
+}
