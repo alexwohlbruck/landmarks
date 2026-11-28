@@ -1,0 +1,12 @@
+{
+  "id": "rome-spanish-steps",
+  "name": "Spanish Steps",
+  "model": "rome-spanish-steps",
+  "place": "rome",
+  "lng": 12.482784,
+  "lat": 41.905999,
+  "bearing": 337.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}

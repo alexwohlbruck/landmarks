@@ -1,0 +1,49 @@
+{
+  "id": "rome-spanish-steps",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "landmark",
+  "tags": [
+    "stairway",
+    "baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q848072",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Scalinata della Trinità dei Monti",
+      "author": "Hugo DK",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Scalinata_della_Trinit%C3%A0_dei_Monti.jpg"
+    },
+    {
+      "title": "Spanish Steps 2014",
+      "author": "Perituss",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Spanish_Steps_2014.jpg"
+    },
+    {
+      "title": "Scalinata della Trinità dei Monti (MET dp1971.63.1)",
+      "author": "Giovanni Paolo Panini",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Scalinata_della_Trinit%C3%A0_dei_Monti_MET_dp1971.63.1.R.jpg"
+    }
+  ],
+  "file": "models/rome-spanish-steps.glb",
+  "source": "generators/rome-spanish-steps.ts"
+}
