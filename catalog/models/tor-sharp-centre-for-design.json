@@ -1,0 +1,59 @@
+{
+  "id": "tor-sharp-centre-for-design",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sharp Centre for Design August 2017 01.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sharp_Centre_for_Design_August_2017_01.jpg"
+    },
+    {
+      "title": "OntarioCollegeofArtandDesign.JPG",
+      "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:OntarioCollegeofArtandDesign.JPG"
+    },
+    {
+      "title": "OCAD University - Toronto (26470705138).jpg",
+      "author": "Mark",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:OCAD_University_-_Toronto_(26470705138).jpg"
+    },
+    {
+      "title": "Toronto 7 (8028092920).jpg",
+      "author": "Tony Hisgett",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_7_(8028092920).jpg"
+    },
+    {
+      "title": "Toronto - ON - Ontario College of Art & Design V1.jpg",
+      "author": "Taxiarchos228",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Ontario_College_of_Art_%26_Design_V1.jpg"
+    }
+  ],
+  "file": "models/tor-sharp-centre-for-design.glb",
+  "source": "generators/tor-sharp-centre-for-design.ts"
+}
