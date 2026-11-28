@@ -1,0 +1,16 @@
+{
+  "id": "rome-circus-maximus",
+  "name": "Circus Maximus (east end and Torre della Moletta)",
+  "model": "rome-circus-maximus",
+  "place": "rome",
+  "lng": 12.4885953,
+  "lat": 41.8847643,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/10785077",
+    "way/818515551",
+    "way/202944669"
+  ]
+}
