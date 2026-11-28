@@ -1,0 +1,14 @@
+{
+  "id": "van-bloedel-conservatory",
+  "name": "Bloedel Conservatory",
+  "model": "van-bloedel-conservatory",
+  "place": "vancouver",
+  "lng": -123.1137683,
+  "lat": 49.2420656,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/388316869"
+  ]
+}
