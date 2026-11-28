@@ -1,0 +1,48 @@
+{
+  "id": "tor-st-pauls-basilica",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "church",
+    "basilica"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. Paul's Basilica.jpg",
+      "author": "Óðinn",
+      "license": "CC BY-SA 2.5 ca",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Paul%27s_Basilica.jpg"
+    },
+    {
+      "title": "St Paul's Basilica, Toronto (46495700622).jpg",
+      "author": "Enoch Leung",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Paul%27s_Basilica,_Toronto_(46495700622).jpg"
+    },
+    {
+      "title": "St Pauls, Toronto.jpg",
+      "author": "SimonP",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Pauls,_Toronto.jpg"
+    }
+  ],
+  "file": "models/tor-st-pauls-basilica.glb",
+  "source": "generators/tor-st-pauls-basilica.ts"
+}
