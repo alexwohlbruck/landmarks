@@ -1,0 +1,36 @@
+{
+  "id": "rome-temple-of-portunus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "ancient-roman",
+    "temple"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Temple of Portunus in Rome (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Portunus_in_Rome_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-temple-of-portunus.glb",
+  "source": "generators/rome-temple-of-portunus.ts"
+}
