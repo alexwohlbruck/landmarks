@@ -1,0 +1,48 @@
+{
+  "id": "van-sam-kee",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "commercial",
+    "chinatown"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sam Kee Building, 23 May 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sam_Kee_Building,_23_May_2024.jpg",
+      "author": "李月文 (Yuet Man Lee)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sam Kee Building corner view, 30 May 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sam_Kee_Building_corner_view,_30_May_2024.jpg",
+      "author": "李月文 (Yuet Man Lee)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sam Kee Building side view, 16 May 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sam_Kee_Building_side_view,_16_May_2024.jpg",
+      "author": "李月文 (Yuet Man Lee)",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/van-sam-kee.glb",
+  "source": "generators/van-sam-kee.ts"
+}

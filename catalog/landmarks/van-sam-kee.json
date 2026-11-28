@@ -1,0 +1,14 @@
+{
+  "id": "van-sam-kee",
+  "name": "Sam Kee Building",
+  "model": "van-sam-kee",
+  "place": "vancouver",
+  "lng": -123.1047411,
+  "lat": 49.2804282,
+  "bearing": 15.2,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/147226229"
+  ]
+}
