@@ -1,0 +1,59 @@
+{
+  "id": "van-ironworkers-bridge",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "cantilever-bridge",
+    "truss-bridge"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ironworkers Memorial Bridge Vancouver BC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ironworkers_Memorial_Bridge_Vancouver_BC.jpg",
+      "author": "Webgeer (photo-tips.ca)",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Second Narrows Bridge1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Second_Narrows_Bridge1.jpg",
+      "author": "Kyle Pearce",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Second Narrows Bridge2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Second_Narrows_Bridge2.jpg",
+      "author": "Kyle Pearce",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "2nd-narrows-bridge-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2nd-narrows-bridge-1.jpg",
+      "author": "EdwardFIrvine",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2nd-narrows-bridge-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2nd-narrows-bridge-2.jpg",
+      "author": "EdwardFIrvine",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/van-ironworkers-bridge.glb",
+  "source": "generators/van-ironworkers-bridge.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "van-ironworkers-bridge",
+  "name": "Ironworkers Memorial Second Narrows Crossing",
+  "model": "van-ironworkers-bridge",
+  "place": "vancouver",
+  "lng": -123.0263582,
+  "lat": 49.2975637,
+  "bearing": 358.83,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1477359",
+  "replaces": [
+    "way/378869560"
+  ]
+}
