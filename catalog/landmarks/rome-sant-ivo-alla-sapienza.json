@@ -1,0 +1,14 @@
+{
+  "id": "rome-sant-ivo-alla-sapienza",
+  "name": "Sant'Ivo alla Sapienza",
+  "model": "rome-sant-ivo-alla-sapienza",
+  "place": "rome",
+  "lng": 12.474869,
+  "lat": 41.898189,
+  "bearing": 355.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/128740194"
+  ]
+}
