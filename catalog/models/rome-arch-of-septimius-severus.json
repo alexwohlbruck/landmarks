@@ -1,0 +1,43 @@
+{
+  "id": "rome-arch-of-septimius-severus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "ancient-roman",
+    "triumphal-arch",
+    "roman-forum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Arch of Septimius Severus Forum Romanum Rome.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_Forum_Romanum_Rome.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "Arch of Septimius Severus in Rome (6).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_in_Rome_(6).jpg",
+      "author": "Tournasol7",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-arch-of-septimius-severus.glb",
+  "source": "generators/rome-arch-of-septimius-severus.ts"
+}

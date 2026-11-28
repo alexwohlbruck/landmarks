@@ -1,0 +1,14 @@
+{
+  "id": "rome-arch-of-septimius-severus",
+  "name": "Arch of Septimius Severus",
+  "model": "rome-arch-of-septimius-severus",
+  "place": "rome",
+  "lng": 12.4847388,
+  "lat": 41.8928337,
+  "bearing": 126.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/49824161"
+  ]
+}
