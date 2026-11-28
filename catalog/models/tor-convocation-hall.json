@@ -1,0 +1,67 @@
+{
+  "id": "tor-convocation-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "historic",
+    "dome",
+    "beaux-arts"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "UofTConvocationHall.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:UofTConvocationHall.jpg",
+      "author": "Raysonho",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Convocation Hall in Toronto.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Convocation_Hall_in_Toronto.jpg",
+      "author": "from Toronto (Flickr)",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Convocation Hall, viewed from UC Tower, University of Toronto, 1987 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Convocation_Hall,_viewed_from_UC_Tower,_University_of_Toronto,_1987_-_panoramio.jpg",
+      "author": "A J Butler",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "CN Tower and Convocation Hall of the University of Toronto (March 2019).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:CN_Tower_and_Convocation_Hall_of_the_University_of_Toronto_(March_2019).jpg",
+      "author": "Maksim Sokolov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Convocation Hall September 2010 Toronto.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Convocation_Hall_September_2010_Toronto.jpg",
+      "author": "marc falardeau",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-convocation-hall.glb",
+  "source": "generators/tor-convocation-hall.ts"
+}
