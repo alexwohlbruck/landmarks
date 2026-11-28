@@ -1,0 +1,15 @@
+{
+  "id": "van-christ-church-cathedral",
+  "name": "Christ Church Cathedral",
+  "model": "van-christ-church-cathedral",
+  "place": "vancouver",
+  "wikidata": "Q1077975",
+  "lng": -123.1203638,
+  "lat": 49.2844891,
+  "bearing": 45,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/143683932"
+  ]
+}

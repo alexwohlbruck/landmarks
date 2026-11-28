@@ -1,0 +1,49 @@
+{
+  "id": "van-christ-church-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "cathedral",
+    "gothic-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver - Christ Church Cathedral 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_-_Christ_Church_Cathedral_01.jpg",
+      "author": "Joe Mabel",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2011 Christ Church Cathedral (Vancouver) Burrard Street.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2011_Christ_Church_Cathedral_(Vancouver)_Burrard_Street.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Christ Church Cathedral and Hotel Vancouver.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christ_Church_Cathedral_and_Hotel_Vancouver.jpg",
+      "author": "Thomas Quine",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/van-christ-church-cathedral.glb",
+  "source": "generators/van-christ-church-cathedral.ts"
+}
