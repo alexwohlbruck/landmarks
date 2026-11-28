@@ -1,0 +1,53 @@
+{
+  "id": "paris-philharmonie",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Jean Nouvel - Philharmonie de Paris - Photo 07",
+      "url": "https://www.flickr.com/photos/44343967@N00/16120533680",
+      "author": "Forgemind ArchiMedia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "La Philharmonie de Paris",
+      "url": "https://www.flickr.com/photos/63234672@N04/20192922398",
+      "author": "Mustang Joe",
+      "license": "CC0"
+    },
+    {
+      "title": "Belvédère @ Philharmonie de Paris @ La Villette @ Paris (33090584494)",
+      "url": "https://commons.wikimedia.org/wiki/File:Belv%C3%A9d%C3%A8re_@_Philharmonie_de_Paris_@_La_Villette_@_Paris_(33090584494).jpg",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Chemin du Belvédère @ Philharmonie de Paris @ La Villette @ Paris (33776454232)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chemin_du_Belv%C3%A9d%C3%A8re_@_Philharmonie_de_Paris_@_La_Villette_@_Paris_(33776454232).jpg",
+      "author": "Guilhem Vellut",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/paris-philharmonie.glb",
+  "source": "generators/paris-philharmonie.ts"
+}

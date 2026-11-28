@@ -1,0 +1,15 @@
+{
+  "id": "paris-philharmonie",
+  "name": "Philharmonie de Paris",
+  "model": "paris-philharmonie",
+  "place": "paris",
+  "lng": 2.3941783,
+  "lat": 48.8918468,
+  "bearing": 351.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q3378907",
+  "replaces": [
+    "way/21502894"
+  ]
+}
