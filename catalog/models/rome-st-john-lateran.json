@@ -1,0 +1,43 @@
+{
+  "id": "rome-st-john-lateran",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "basilica",
+    "baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Archbasilica of St. John Lateran.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Archbasilica_of_St._John_Lateran.jpg",
+      "author": "Livioandronico2013",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Roma, Basilica di San Giovanni in Laterano, facciata laterale.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Roma,_Basilica_di_San_Giovanni_in_Laterano,_facciata_laterale.jpg",
+      "author": "Palickap",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rome-st-john-lateran.glb",
+  "source": "generators/rome-st-john-lateran.ts"
+}

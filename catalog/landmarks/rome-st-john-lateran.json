@@ -1,0 +1,14 @@
+{
+  "id": "rome-st-john-lateran",
+  "name": "Archbasilica of St John Lateran",
+  "model": "rome-st-john-lateran",
+  "place": "rome",
+  "lng": 12.5056221,
+  "lat": 41.8857623,
+  "bearing": 77.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/36444"
+  ]
+}
