@@ -1,0 +1,26 @@
+{
+  "id": "van-art-gallery",
+  "name": "Vancouver Art Gallery",
+  "model": "van-art-gallery",
+  "place": "vancouver",
+  "lng": -123.1206309,
+  "lat": 49.2828519,
+  "bearing": 45,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/69701736",
+    "way/361964114",
+    "way/361964115",
+    "way/361964116",
+    "way/361964117",
+    "way/361964119",
+    "way/361964121",
+    "way/361964123",
+    "way/361964125",
+    "way/361964126",
+    "way/361964127",
+    "way/380105927",
+    "way/380105931"
+  ]
+}
