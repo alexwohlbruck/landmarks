@@ -1,0 +1,19 @@
+{
+  "id": "rome-sant-agnese-in-agone",
+  "name": "Sant'Agnese in Agone",
+  "model": "rome-sant-agnese-in-agone",
+  "place": "rome",
+  "lng": 12.47257,
+  "lat": 41.898716,
+  "bearing": 266.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/52333460",
+    "way/60575536",
+    "way/125988156",
+    "way/125988173",
+    "way/125988197",
+    "way/661996989"
+  ]
+}
