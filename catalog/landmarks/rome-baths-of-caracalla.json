@@ -1,0 +1,16 @@
+{
+  "id": "rome-baths-of-caracalla",
+  "name": "Baths of Caracalla",
+  "model": "rome-baths-of-caracalla",
+  "place": "rome",
+  "lng": 12.4932025,
+  "lat": 41.8794033,
+  "bearing": 44.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/2723446",
+    "way/202943222",
+    "way/1008409131"
+  ]
+}
