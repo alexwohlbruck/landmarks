@@ -1,0 +1,43 @@
+{
+  "id": "rome-fountain-of-the-four-rivers",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "fountain",
+    "obelisk",
+    "baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Fontana dei Quattro Fiumi (Piazza Navona) September 2015-1",
+      "author": "Alvesgaspar",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Fontana_dei_Quattro_Fiumi_(Piazza_Navona)_September_2015-1.jpg"
+    },
+    {
+      "title": "Piazza Navona Danubio e Gange fontana dei Fiumi lato SO Roma",
+      "author": "Wolfgang Moroder",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Piazza_Navona_Danubio_e_Gange_fontana_dei_Fiumi_lato_SO_Roma.jpg"
+    }
+  ],
+  "file": "models/rome-fountain-of-the-four-rivers.glb",
+  "source": "generators/rome-fountain-of-the-four-rivers.ts"
+}

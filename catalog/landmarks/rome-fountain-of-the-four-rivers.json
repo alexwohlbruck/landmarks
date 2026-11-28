@@ -1,0 +1,14 @@
+{
+  "id": "rome-fountain-of-the-four-rivers",
+  "name": "Fountain of the Four Rivers",
+  "model": "rome-fountain-of-the-four-rivers",
+  "place": "rome",
+  "lng": 12.473084,
+  "lat": 41.898955,
+  "bearing": 266.2,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/525728185"
+  ]
+}
