@@ -1,0 +1,16 @@
+{
+  "id": "tor-roy-thomson-hall",
+  "name": "Roy Thomson Hall",
+  "model": "tor-roy-thomson-hall",
+  "place": "toronto",
+  "lng": -79.386369,
+  "lat": 43.646629,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/141694015",
+    "way/169777693",
+    "way/888791530"
+  ]
+}

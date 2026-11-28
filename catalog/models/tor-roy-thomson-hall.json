@@ -1,0 +1,53 @@
+{
+  "id": "tor-roy-thomson-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "modernism"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Roy thomson hall.jpg",
+      "author": "sookie",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Roy_thomson_hall.jpg"
+    },
+    {
+      "title": "Roy Thomson Hall (245786749).jpeg",
+      "author": "Beej Nodora",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Roy_Thomson_Hall_(245786749).jpeg"
+    },
+    {
+      "title": "Roy Thomson Hall Toronto.jpg",
+      "author": "Benson Kua",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Roy_Thomson_Hall_Toronto.jpg"
+    },
+    {
+      "title": "3D Massing 2025",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto",
+      "url": "https://open.toronto.ca/dataset/3d-massing/"
+    }
+  ],
+  "file": "models/tor-roy-thomson-hall.glb",
+  "source": "generators/tor-roy-thomson-hall.ts"
+}
