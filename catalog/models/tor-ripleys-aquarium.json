@@ -1,0 +1,60 @@
+{
+  "id": "tor-ripleys-aquarium",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "aquarium",
+    "attraction",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ripley's Aquarium of Canada, Toronto, Ontario.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ripley's_Aquarium_of_Canada,_Toronto,_Ontario.jpg",
+      "author": "EuroCarGT",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ripley's Aquarium Canada 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ripley's_Aquarium_Canada_2023.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Building Ripley's Aquarium of Canada (10823234174).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Building_Ripley's_Aquarium_of_Canada_(10823234174).jpg",
+      "author": "Peter Kudlacz",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ripley's Aquarium of Canada 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ripley's_Aquarium_of_Canada_1.jpg",
+      "author": "Sarbjit Bahga",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "City of Toronto 3D Massing 2025",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "author": "City of Toronto",
+      "license": "Open Government Licence – Toronto"
+    }
+  ],
+  "file": "models/tor-ripleys-aquarium.glb",
+  "source": "generators/tor-ripleys-aquarium.ts"
+}

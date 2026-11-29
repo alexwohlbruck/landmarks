@@ -1,0 +1,27 @@
+{
+  "id": "tor-ripleys-aquarium",
+  "name": "Ripley's Aquarium of Canada",
+  "model": "tor-ripleys-aquarium",
+  "place": "toronto",
+  "lng": -79.3861597,
+  "lat": 43.6424603,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/197447638",
+    "way/888530155",
+    "way/1103984616",
+    "way/1103984617",
+    "way/1103984618",
+    "way/1103984619",
+    "way/1103984620",
+    "way/1103984621",
+    "way/1103984622",
+    "way/1103984623",
+    "way/1103984624",
+    "way/1103984625",
+    "way/1103984626",
+    "way/1103984627"
+  ]
+}
