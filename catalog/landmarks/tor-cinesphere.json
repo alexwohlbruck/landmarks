@@ -1,0 +1,14 @@
+{
+  "id": "tor-cinesphere",
+  "name": "Cinesphere",
+  "model": "tor-cinesphere",
+  "place": "toronto",
+  "lng": -79.418173,
+  "lat": 43.6277561,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/188989522"
+  ]
+}

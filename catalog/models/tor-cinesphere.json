@@ -1,0 +1,48 @@
+{
+  "id": "tor-cinesphere",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "modern",
+    "theatre",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OntarioPlaceCinesphere.jpg",
+      "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:OntarioPlaceCinesphere.jpg"
+    },
+    {
+      "title": "August 2012 Ontario Place Cinesphere From Water (7730091520).jpg",
+      "author": "George Socka",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:August_2012_Ontario_Place_Cinesphere_From_Water_(7730091520).jpg"
+    },
+    {
+      "title": "Cinesphere.jpg",
+      "author": "Perryfunny51",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cinesphere.jpg"
+    }
+  ],
+  "file": "models/tor-cinesphere.glb",
+  "source": "generators/tor-cinesphere.ts"
+}
