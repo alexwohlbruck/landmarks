@@ -1,0 +1,13 @@
+{
+  "id": "van-digital-orca",
+  "name": "Digital Orca",
+  "model": "van-digital-orca",
+  "place": "vancouver",
+  "lng": -123.116709,
+  "lat": 49.289817,
+  "bearing": 45,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "wikidata": "Q1224775"
+}

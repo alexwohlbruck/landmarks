@@ -1,0 +1,53 @@
+{
+  "id": "van-digital-orca",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "sculpture",
+    "public-art"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital Orca, Douglas Coupland (4630303745).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Digital_Orca,_Douglas_Coupland_(4630303745).jpg",
+      "author": "popejon2",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Digital Orca Vancouver.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Digital_Orca_Vancouver.jpg",
+      "author": "Philip Jama",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital Orca (8048421110).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Digital_Orca_(8048421110).jpg",
+      "author": "Tony Hisgett",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Digital Whale (5326691170).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Digital_Whale_(5326691170).jpg",
+      "author": "Kenny Louie",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/van-digital-orca.glb",
+  "source": "generators/van-digital-orca.ts"
+}
