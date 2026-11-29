@@ -1,0 +1,54 @@
+{
+  "id": "van-olympic-cauldron",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "monument",
+    "sculpture",
+    "olympics"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Olympic Cauldron Vancouver Canada (29787321297).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympic_Cauldron_Vancouver_Canada_(29787321297).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Olympic Cauldron Vancouver (30853488088).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympic_Cauldron_Vancouver_(30853488088).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Vancouver (BC, Canada), Olympic Cauldron -- 2022 -- 2136.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_(BC,_Canada),_Olympic_Cauldron_--_2022_--_2136.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Olympic Cauldron, Vancouver, BC (2013) - 7.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympic_Cauldron,_Vancouver,_BC_(2013)_-_7.JPG",
+      "author": "Another Believer",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/van-olympic-cauldron.glb",
+  "source": "generators/van-olympic-cauldron.ts"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "van-olympic-cauldron",
+  "name": "Olympic Cauldron",
+  "model": "van-olympic-cauldron",
+  "place": "vancouver",
+  "lng": -123.11766,
+  "lat": 49.289361,
+  "bearing": 20,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "wikidata": "Q28034447"
+}
