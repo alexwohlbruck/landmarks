@@ -1,0 +1,13 @@
+{
+  "id": "van-inukshuk",
+  "name": "Inukshuk at English Bay",
+  "model": "van-inukshuk",
+  "place": "vancouver",
+  "lng": -123.143728,
+  "lat": 49.284306,
+  "bearing": 270,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "wikidata": "Q30599460"
+}

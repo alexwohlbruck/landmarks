@@ -1,0 +1,42 @@
+{
+  "id": "van-inukshuk",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "sculpture",
+    "public-art",
+    "indigenous"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sunset on the inuksuk at English Bay.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sunset_on_the_inuksuk_at_English_Bay.jpg",
+      "author": "Christina Chan",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Inukshuk at English Bay.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Inukshuk_at_English_Bay.JPG",
+      "author": "Teles",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/van-inukshuk.glb",
+  "source": "generators/van-inukshuk.ts"
+}
