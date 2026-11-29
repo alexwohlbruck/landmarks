@@ -1,0 +1,15 @@
+{
+  "id": "van-museum-of-anthropology",
+  "name": "Museum of Anthropology at UBC",
+  "model": "van-museum-of-anthropology",
+  "place": "vancouver",
+  "lng": -123.259379,
+  "lat": 49.269494,
+  "bearing": 22.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/33176178"
+  ],
+  "wikidata": "Q1954743"
+}

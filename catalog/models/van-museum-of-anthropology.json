@@ -1,0 +1,67 @@
+{
+  "id": "van-museum-of-anthropology",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "modernist",
+    "brutalist",
+    "university"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Museum of Anthropology at UBC - Great Hall facade across the pond.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_at_UBC_-_Great_Hall_facade_across_the_pond.jpg",
+      "author": "Travis Zhang",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum of Anthropology at UBC - stepped beams and path.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_at_UBC_-_stepped_beams_and_path.jpg",
+      "author": "Travis Zhang",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UBC Museum of Anthropology 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:UBC_Museum_of_Anthropology_03.jpg",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum of Anthropology UBC 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_UBC_01.jpg",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UBC Museum of Anthropology 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:UBC_Museum_of_Anthropology_04.jpg",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UBC Museum of Anthropology 12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:UBC_Museum_of_Anthropology_12.jpg",
+      "author": "Xicotencatl",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/van-museum-of-anthropology.glb",
+  "source": "generators/van-museum-of-anthropology.ts"
+}
