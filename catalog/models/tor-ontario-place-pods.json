@@ -1,0 +1,48 @@
+{
+  "id": "tor-ontario-place-pods",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "modern",
+    "pavilion",
+    "waterfront"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OntarioPlacePods.JPG",
+      "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:OntarioPlacePods.JPG"
+    },
+    {
+      "title": "OntarioPlacePods3.jpg",
+      "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:OntarioPlacePods3.jpg"
+    },
+    {
+      "title": "Ontario Place.jpg",
+      "author": "Maksim Sokolov (maxergon.com)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ontario_Place.jpg"
+    }
+  ],
+  "file": "models/tor-ontario-place-pods.glb",
+  "source": "generators/tor-ontario-place-pods.ts"
+}
