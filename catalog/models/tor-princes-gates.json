@@ -1,0 +1,48 @@
+{
+  "id": "tor-princes-gates",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "gate",
+    "beaux-arts"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2020-09-12 Princes Gates 001.jpg",
+      "author": "Thomas1313",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-09-12_Princes_Gates_001.jpg"
+    },
+    {
+      "title": "ExhibitionPlacePrincesGates16.jpg",
+      "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:ExhibitionPlacePrincesGates16.jpg"
+    },
+    {
+      "title": "ExhibitionPlacePrincesGates14.jpg",
+      "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:ExhibitionPlacePrincesGates14.jpg"
+    }
+  ],
+  "file": "models/tor-princes-gates.glb",
+  "source": "generators/tor-princes-gates.ts"
+}
