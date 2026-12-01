@@ -8,6 +8,10 @@ Coverage follows the user-selected area bounded by 14th Street, Constitution Ave
 
 ## Review images
 
+![Whole-area draft, flat ground](area.png)
+
+[Top view](area-top.png). These two area views check relative placement on a common flat reference plane; the individual contact sheets below include local terrain.
+
 ![Main buildings, day and night](main/sheet-1.png)
 
 ![Ancillary structures, day and night](ancillary/sheet-1.png)
@@ -29,7 +33,7 @@ Night window emission is a presentation convention, not a lighting survey. All m
 
 ## Validation
 
-Final check results are recorded below after the batch checks complete. Terrain sheets use locally sampled DC OCTO bare-earth data through the repository’s terrain/drape algorithm because live Mapterhorn access is blocked. They are not a live-terrain verification.
+TypeScript and catalog validation pass. All 77 tests pass (13 files, 802,215 assertions). All nine models pass overlap checks against the archived OSM neighborhood and local-terrain checks. Static build passes in a clean one-commit shallow checkout: 1,858 current versions, zero unavailable snapshots within that checkout; earlier history is outside this check. Chromium checks pass for all nine models: viewer loading, human/AI credits, OSM links, hidden LOD selector for these single-LOD models, and night switching. Release digest: `landmarks-956cb6636f21bbb129d9`. Terrain sheets use locally sampled DC OCTO bare-earth data through the repository’s terrain/drape algorithm because live Mapterhorn access is blocked. They are not a live-terrain verification.
 
 To regenerate the standard live-terrain contact sheets from the branch:
 
