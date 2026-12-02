@@ -1,0 +1,18 @@
+{
+  "id": "dc-iad-control-tower",
+  "name": "Washington Dulles Air Traffic Control Tower",
+  "model": "dc-iad-control-tower",
+  "place": "washington-area",
+  "lng": -77.4487053,
+  "lat": 38.9390913,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/1112600056",
+    "way/1112600057",
+    "way/1112600058",
+    "way/1112600059",
+    "way/1112600060"
+  ]
+}

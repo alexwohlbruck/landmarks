@@ -1,0 +1,67 @@
+{
+  "id": "osaka-kansai-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kansai International Airport Control Tower.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kansai_International_Airport_Control_Tower.JPG",
+      "author": "Own work (uploader)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kansai Control Tower 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kansai_Control_Tower_1.jpg",
+      "author": "Kekero",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kansai Control Tower 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kansai_Control_Tower_2.jpg",
+      "author": "Kekero",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kansai International Airport Control Tower 20160621.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kansai_International_Airport_Control_Tower_20160621.jpg",
+      "author": "KishujiRapid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MLIT KIX Office and Control Tower 20110114-001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MLIT_KIX_Office_and_Control_Tower_20110114-001.jpg",
+      "author": "J o",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Air Traffic Control Tower @ KIX RJBB (460269057).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Traffic_Control_Tower_@_KIX_RJBB_(460269057).jpg",
+      "author": "Hideyuki KAMON",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/osaka-kansai-control-tower.glb",
+  "source": "generators/osaka-kansai-control-tower.ts"
+}

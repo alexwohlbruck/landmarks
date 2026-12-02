@@ -1,0 +1,14 @@
+{
+  "id": "tor-pearson-control-tower",
+  "name": "Toronto Pearson Control Tower",
+  "model": "tor-pearson-control-tower",
+  "place": "toronto",
+  "lng": -79.6292701,
+  "lat": 43.6752012,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/59429816"
+  ]
+}

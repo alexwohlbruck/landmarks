@@ -1,0 +1,69 @@
+{
+  "id": "tor-pearson-terminal-3",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "MJK46760 Toronto Pearson, Terminal 3",
+      "url": "https://commons.wikimedia.org/wiki/File:MJK46760_Toronto_Pearson,_Terminal_3.jpg",
+      "author": "Martin Kraft",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Toronto Pearson 22588033614",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_Pearson_22588033614.jpg",
+      "author": "Jeff Hitchcock",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Toronto Pearson 22588040804",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_Pearson_22588040804.jpg",
+      "author": "Jeff Hitchcock",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Toronto ON Airport Lester-B-Pearson Terminal-3 2022-09-19",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_ON_Airport_Lester-B-Pearson_Terminal-3_2022-09-19.jpg",
+      "author": "Milan Suvajac",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Terminal 3 at Toronto Pearson (54595629185)",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal_3_at_Toronto_Pearson_(54595629185).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Pearson Airport Terminal 3 Tarmac",
+      "url": "https://commons.wikimedia.org/wiki/File:Pearson_Airport_Terminal_3_Tarmac.jpg",
+      "author": "MarcusObal",
+      "license": "CC-BY-SA-3.0"
+    }
+  ],
+  "detail": "models/tor-pearson-terminal-3.detail.glb",
+  "detailZoom": 16,
+  "file": "models/tor-pearson-terminal-3.glb",
+  "source": "generators/tor-pearson-terminal-3.ts"
+}

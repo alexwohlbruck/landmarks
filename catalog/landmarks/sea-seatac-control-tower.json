@@ -1,0 +1,16 @@
+{
+  "id": "sea-seatac-control-tower",
+  "name": "Sea-Tac Air Traffic Control Tower",
+  "model": "sea-seatac-control-tower",
+  "place": "seattle-area",
+  "lng": -122.3013674,
+  "lat": 47.4557205,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/53199557",
+    "way/1199936806",
+    "way/1199936807"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "van-yvr-main-terminal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vancouver International Airport, Richmond (504737) (23677015644)",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_International_Airport,_Richmond_(504737)_(23677015644).jpg",
+      "author": "Robert Linsdell",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Terminal of Vancouver Intl Airport - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal_of_Vancouver_Intl_Airport_-_panoramio.jpg",
+      "author": "Weixi Zeng",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Aéroport de Vancouver (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aéroport_de_Vancouver_(1).jpg",
+      "author": "Guerinf",
+      "license": "CC0"
+    },
+    {
+      "title": "Fairmont YVR, Vancouver (4088036577)",
+      "url": "https://commons.wikimedia.org/wiki/File:Fairmont_YVR,_Vancouver_(4088036577).jpg",
+      "author": "BriYYZ",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Vancouver YVR Pier E US Arrival, Dep Feb 2017 6879",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_YVR_Pier_E_US_Arrival,_Dep_Feb_2017_6879.jpg",
+      "author": "ImagePerson",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "detail": "models/van-yvr-main-terminal.detail.glb",
+  "detailZoom": 16,
+  "file": "models/van-yvr-main-terminal.glb",
+  "source": "generators/van-yvr-main-terminal.ts"
+}

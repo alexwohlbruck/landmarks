@@ -1,0 +1,16 @@
+{
+  "id": "tokyo-narita-control-tower",
+  "name": "Narita Airport Traffic Control Tower",
+  "model": "tokyo-narita-control-tower",
+  "place": "tokyo",
+  "lng": 140.3858646,
+  "lat": 35.7699404,
+  "bearing": 330.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/191207087",
+    "way/937781620",
+    "way/937781619"
+  ]
+}

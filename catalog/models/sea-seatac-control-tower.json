@@ -1,0 +1,61 @@
+{
+  "id": "sea-seatac-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sea-Tac Airport control tower with Link train passing",
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_control_tower_with_Link_train_passing.jpg",
+      "author": "Steve Morgan",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "KSEA Tower Exterior",
+      "url": "https://commons.wikimedia.org/wiki/File:KSEA_Tower_Exterior.jpg",
+      "author": "Jelson25",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Control Tower 8260",
+      "url": "https://commons.wikimedia.org/wiki/File:Control_Tower_8260.JPG",
+      "author": "Walter Siegmund",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "SEA Control Tower 07742",
+      "url": "https://commons.wikimedia.org/wiki/File:SEA_Control_Tower_07742.JPG",
+      "author": "Walter Siegmund",
+      "license": "CC-BY-2.5"
+    },
+    {
+      "title": "SeaTac Tower (4808191140)",
+      "url": "https://commons.wikimedia.org/wiki/File:SeaTac_Tower_(4808191140).jpg",
+      "author": "Atomic Taco",
+      "license": "CC-BY-SA-2.0"
+    }
+  ],
+  "file": "models/sea-seatac-control-tower.glb",
+  "source": "generators/sea-seatac-control-tower.ts"
+}

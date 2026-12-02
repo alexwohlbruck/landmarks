@@ -1,0 +1,63 @@
+{
+  "id": "sea-seatac-south-satellite",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "mid-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sea-Tac Airport South Satellite Terminal Aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_South_Satellite_Terminal_Aerial_(53275547945).jpg",
+      "author": "formulanone",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Sea-Tac Airport International Terminal (South Satellite) aerial view, 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_International_Terminal_(South_Satellite)_aerial_view,_2016.jpg",
+      "author": "SounderBruce",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "SeaTac - South Satellite 01",
+      "url": "https://commons.wikimedia.org/wiki/File:SeaTac_-_South_Satellite_01.jpg",
+      "author": "Joe Mabel",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "SeaTac - South Satellite 02",
+      "url": "https://commons.wikimedia.org/wiki/File:SeaTac_-_South_Satellite_02.jpg",
+      "author": "Joe Mabel",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Seattle–Tacoma International Airport, Washington, October 7, 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle–Tacoma_International_Airport,_Washington,_October_7,_2023.jpg",
+      "author": "United States Geological Survey",
+      "license": "Public domain"
+    }
+  ],
+  "detail": "models/sea-seatac-south-satellite.detail.glb",
+  "detailZoom": 16,
+  "file": "models/sea-seatac-south-satellite.glb",
+  "source": "generators/sea-seatac-south-satellite.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "osaka-kansai-terminal-1",
+  "name": "Kansai International Airport Terminal 1",
+  "model": "osaka-kansai-terminal-1",
+  "place": "osaka",
+  "lng": 135.244789,
+  "lat": 34.434513,
+  "bearing": 51,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/61818937",
+    "way/1417191093"
+  ]
+}

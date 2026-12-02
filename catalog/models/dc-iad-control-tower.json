@@ -1,0 +1,49 @@
+{
+  "id": "dc-iad-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Washington IAD",
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_IAD.jpg",
+      "author": "Ad Meskens",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "2017-12-23 11 12 56 View up towards the top of the Air Traffic Control Tower at Washington Dulles International Airport",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-12-23_11_12_56_View_up_towards_the_top_of_the_Air_Traffic_Control_Tower_at_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg",
+      "author": "Famartin",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2017-12-23 11 13 16 Sign and flagpole for the Air Traffic Control Tower at Washington Dulles International Airport",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-12-23_11_13_16_Sign_and_flagpole_for_the_Air_Traffic_Control_Tower_at_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg",
+      "author": "Famartin",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/dc-iad-control-tower.glb",
+  "source": "generators/dc-iad-control-tower.ts"
+}

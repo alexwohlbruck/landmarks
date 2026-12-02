@@ -1,0 +1,63 @@
+{
+  "id": "munich-airport-terminal-1",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "MUC Airport Terminal 1 Extension Construction 10-Oct-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MUC_Airport_Terminal_1_Extension_Construction_10-Oct-2024.jpg",
+      "author": "Ilya Hirschberg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aerial view of Terminal 1 of Munich Airport.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Terminal_1_of_Munich_Airport.jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Terminal 1 A.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal_1_A.JPG",
+      "author": "User:My name",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Terminal 1 Gebäude.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal_1_Gebäude.JPG",
+      "author": "User:My name",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Munich Airport, Terminal 1 5632 Planar 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Munich_Airport,_Terminal_1_5632_Planar_3.jpg",
+      "author": "Henry Kellner",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "detail": "models/munich-airport-terminal-1.detail.glb",
+  "detailZoom": 16,
+  "file": "models/munich-airport-terminal-1.glb",
+  "source": "generators/munich-airport-terminal-1.ts"
+}

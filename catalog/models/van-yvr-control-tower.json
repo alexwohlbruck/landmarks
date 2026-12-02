@@ -1,0 +1,49 @@
+{
+  "id": "van-yvr-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Control Tower at Vancouver International Airport (50729598021)",
+      "url": "https://commons.wikimedia.org/wiki/File:Control_Tower_at_Vancouver_International_Airport_(50729598021).jpg",
+      "author": "formulanone",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Vancouver's Control Tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver's_Control_Tower.jpg",
+      "author": "FLYER19",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Vancouver Airport Tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Vancouver_Airport_Tower.jpg",
+      "author": "Sikander Iqbal",
+      "license": "PD"
+    }
+  ],
+  "file": "models/van-yvr-control-tower.glb",
+  "source": "generators/van-yvr-control-tower.ts"
+}

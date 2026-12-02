@@ -1,0 +1,81 @@
+{
+  "id": "tokyo-narita-terminal-1",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aerial view of Narita Airport - Dec 2019 (cropped).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Narita_Airport_-_Dec_2019_(cropped).jpg",
+      "author": "Cabeza2000",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Narita Airport aerial view 2026-05-16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_Airport_aerial_view_2026-05-16.jpg",
+      "author": "LMP 2001",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "An aerial view of Narita International Airport.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_Narita_International_Airport.jpg",
+      "author": "Marufish",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Narita International Airport Terminal 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_International_Airport_Terminal_1.JPG",
+      "author": "名無し野電車区",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Narita International Airport Terminal 1 Observation Deck (13002336584).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_International_Airport_Terminal_1_Observation_Deck_(13002336584).jpg",
+      "author": "William J Sisti",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Observation Deck at Narita International Airport (13001947735).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Observation_Deck_at_Narita_International_Airport_(13001947735).jpg",
+      "author": "William J Sisti",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "成田空港第1ビル展望デッキ Narita airport observation deck - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:成田空港第1ビル展望デッキ_Narita_airport_observation_deck_-_panoramio.jpg",
+      "author": "iloverjoa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "The night view of Tokyo Narita Airport Terminal 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:The_night_view_of_Tokyo_Narita_Airport_Terminal_1.JPG",
+      "author": "Nanashinodensyaku",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "detail": "models/tokyo-narita-terminal-1.detail.glb",
+  "detailZoom": 16,
+  "file": "models/tokyo-narita-terminal-1.glb",
+  "source": "generators/tokyo-narita-terminal-1.ts"
+}

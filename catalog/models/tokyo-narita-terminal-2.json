@@ -1,0 +1,69 @@
+{
+  "id": "tokyo-narita-terminal-2",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Narita International Air Port (cropped).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_International_Air_Port_(cropped).jpg",
+      "author": "PSnyan",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Narita International Airport aerial view 2025-05-28.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_International_Airport_aerial_view_2025-05-28.jpg",
+      "author": "LMP 2001",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Narita Airport Terminal 2 exterior.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_Airport_Terminal_2_exterior.jpg",
+      "author": "Banbam1029",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "JP-12 Narita Airport Terminal2 building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:JP-12_Narita_Airport_Terminal2_building.jpg",
+      "author": "(WT-ja) Tatata",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Narita Airport Terminal 2 front 2025-05-28.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_Airport_Terminal_2_front_2025-05-28.jpg",
+      "author": "LMP 2001",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The night view of Tokyo-Narita Airport Terminal 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:The_night_view_of_Tokyo-Narita_Airport_Terminal_2.JPG",
+      "author": "Nanashinodensyaku",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "detail": "models/tokyo-narita-terminal-2.detail.glb",
+  "detailZoom": 16,
+  "file": "models/tokyo-narita-terminal-2.glb",
+  "source": "generators/tokyo-narita-terminal-2.ts"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "dc-iad-main-terminal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modernist",
+    "mid-century",
+    "eero-saarinen"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dulles Terminal - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Dulles_Terminal_-_1.jpg",
+      "author": "APK",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2014-04-05 Washington Dulles International Airport",
+      "url": "https://commons.wikimedia.org/wiki/File:2014-04-05-Washington-Dulles-International-Airport.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2014-04-05 Washington Dulles International Airport Eero Saarinen",
+      "url": "https://commons.wikimedia.org/wiki/File:2014-04-05-Washington-Dulles-International-Airport-Eero-Saarinen.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Washington Dulles International Airport",
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_Dulles_International_Airport.jpg",
+      "author": "Joe Ravi",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dulles Airport Terminal",
+      "url": "https://commons.wikimedia.org/wiki/File:Dulles_Airport_Terminal.jpg",
+      "author": "JetBlastBWI",
+      "license": "Public domain"
+    },
+    {
+      "title": "Airport Washington Dulles 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Airport_Washington_Dulles_03.jpg",
+      "author": "Burkhard Mücke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Airport Washington Dulles 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Airport_Washington_Dulles_05.jpg",
+      "author": "Burkhard Mücke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dulles Airport tower 2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Dulles_Airport_tower_2008.jpg",
+      "author": "Jérôme",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Washington Dulles International Airport at Dusk",
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_Dulles_International_Airport_at_Dusk.jpg",
+      "author": "Joe Ravi",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dulles Terminal - 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Dulles_Terminal_-_5.jpg",
+      "author": "APK",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/dc-iad-main-terminal.detail.glb",
+  "detailZoom": 16,
+  "file": "models/dc-iad-main-terminal.glb",
+  "source": "generators/dc-iad-main-terminal.ts"
+}

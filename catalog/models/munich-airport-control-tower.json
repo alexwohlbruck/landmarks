@@ -1,0 +1,55 @@
+{
+  "id": "munich-airport-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Control tower of Munich Airport.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Control_tower_of_Munich_Airport.JPG",
+      "author": "High Contrast",
+      "license": "CC BY 3.0 de"
+    },
+    {
+      "title": "Flughafen München - Tower 001.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Flughafen_München_-_Tower_001.JPG",
+      "author": "DALIBRI",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "München, Flughafen, Turm v SW, 6.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:München,_Flughafen,_Turm_v_SW,_6.jpeg",
+      "author": "Renardo la vulpo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tower Flughafen München.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tower_Flughafen_München.jpg",
+      "author": "Lasse Fuss",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/munich-airport-control-tower.glb",
+  "source": "generators/munich-airport-control-tower.ts"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dc-iad-concourses-a-b",
+  "name": "Washington Dulles Concourses A and B",
+  "model": "dc-iad-concourses-a-b",
+  "place": "washington-area",
+  "lng": -77.4492948,
+  "lat": 38.9487601,
+  "bearing": 0.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/17640353",
+    "way/43194328",
+    "way/91649399",
+    "way/334216235",
+    "way/334216237",
+    "way/1286911152",
+    "way/1286911153",
+    "way/1286911154",
+    "way/1286911155"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "tor-pearson-terminal-3-b-gates",
+  "name": "Toronto Pearson Terminal 3 B Gates (B1-B5)",
+  "model": "tor-pearson-terminal-3-b-gates",
+  "place": "toronto",
+  "lng": -79.6266835,
+  "lat": 43.686746,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/659684390",
+    "way/246253805",
+    "way/640335532"
+  ]
+}

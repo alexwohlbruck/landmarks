@@ -1,0 +1,63 @@
+{
+  "id": "munich-airport-satellite",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aerial view of Terminal 2 Satellite of Munich Airport (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Terminal_2_Satellite_of_Munich_Airport_(1).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aerial view of Terminal 2 Satellite of Munich Airport (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Terminal_2_Satellite_of_Munich_Airport_(2).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Munich Airport, Terminal 2 Satellite 5525.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Munich_Airport,_Terminal_2_Satellite_5525.jpg",
+      "author": "Henry Kellner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Munich Airport, Terminal 2 Satellite 5522.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Munich_Airport,_Terminal_2_Satellite_5522.jpg",
+      "author": "Henry Kellner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MUC T2 satellite 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MUC_T2_satellite_2.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "detail": "models/munich-airport-satellite.detail.glb",
+  "detailZoom": 16,
+  "file": "models/munich-airport-satellite.glb",
+  "source": "generators/munich-airport-satellite.ts"
+}

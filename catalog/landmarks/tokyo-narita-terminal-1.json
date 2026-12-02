@@ -1,0 +1,18 @@
+{
+  "id": "tokyo-narita-terminal-1",
+  "name": "Narita International Airport Terminal 1",
+  "model": "tokyo-narita-terminal-1",
+  "place": "tokyo",
+  "lng": 140.3856917,
+  "lat": 35.7635589,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/117802100",
+    "way/1435258795",
+    "way/1435258793",
+    "way/1435258794",
+    "way/1435251057"
+  ]
+}

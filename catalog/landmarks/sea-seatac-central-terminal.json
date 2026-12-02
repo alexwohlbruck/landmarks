@@ -1,0 +1,23 @@
+{
+  "id": "sea-seatac-central-terminal",
+  "name": "Seattle–Tacoma International Airport Main Terminal",
+  "model": "sea-seatac-central-terminal",
+  "place": "seattle-area",
+  "lng": -122.301432,
+  "lat": 47.443158,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23772634",
+    "way/939575460",
+    "way/1166065552",
+    "way/1166065553",
+    "way/1167138987",
+    "way/1166103696",
+    "way/1167169467",
+    "way/1167133006",
+    "way/1167133007",
+    "way/1167133008"
+  ]
+}

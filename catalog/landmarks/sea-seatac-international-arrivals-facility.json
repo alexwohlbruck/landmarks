@@ -1,0 +1,17 @@
+{
+  "id": "sea-seatac-international-arrivals-facility",
+  "name": "Sea-Tac International Arrivals Facility",
+  "model": "sea-seatac-international-arrivals-facility",
+  "place": "seattle-area",
+  "lng": -122.29784,
+  "lat": 47.440336,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/734002404",
+    "way/869951038",
+    "way/734002402",
+    "way/734002403"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "osaka-kansai-terminal-1",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern",
+    "high-tech"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "関空第1ターミナル全景 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:関空第1ターミナル全景_-_panoramio.jpg",
+      "author": "sinndati8692",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Osaka Kansai Int'l Airport Terminal1 (17567741930).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Osaka_Kansai_Int'l_Airport_Terminal1_(17567741930).jpg",
+      "author": "lasta29",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kansai Airport terminal 1 ,from the top of observation hall \"sky view\" (16041786233).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kansai_Airport_terminal_1_,from_the_top_of_observation_hall_\"sky_view\"_(16041786233).jpg",
+      "author": "lasta29",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Curved Airfoil Roof of KIX.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Curved_Airfoil_Roof_of_KIX.jpg",
+      "author": "SElephant (Chinese Wikipedia)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cathay Pacific, Boeing 777-367, B-HNN (23621717491).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathay_Pacific,_Boeing_777-367,_B-HNN_(23621717491).jpg",
+      "author": "Masahiro TAKAGI",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "EVA Airways, Airbus A330-203, B-16311 (23077141083).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:EVA_Airways,_Airbus_A330-203,_B-16311_(23077141083).jpg",
+      "author": "Masahiro TAKAGI",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Jeju Air, Boeing 737-82R(WL), HL8263 (23595665062).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeju_Air,_Boeing_737-82R(WL),_HL8263_(23595665062).jpg",
+      "author": "Masahiro TAKAGI",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Pasarela de Cristal - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pasarela_de_Cristal_-_panoramio.jpg",
+      "author": "Ricardo Ricote Rodríguez",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "detail": "models/osaka-kansai-terminal-1.detail.glb",
+  "detailZoom": 16,
+  "file": "models/osaka-kansai-terminal-1.glb",
+  "source": "generators/osaka-kansai-terminal-1.ts"
+}

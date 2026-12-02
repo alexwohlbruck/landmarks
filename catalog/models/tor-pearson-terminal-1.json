@@ -1,0 +1,81 @@
+{
+  "id": "tor-pearson-terminal-1",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Toronto Pearson Airport-Terminal 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_Pearson_Airport-Terminal_1.JPG",
+      "author": "Qyd",
+      "license": "CC-BY-2.5"
+    },
+    {
+      "title": "Toronto Pearson Airport - Terminal 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_Pearson_Airport_-_Terminal_1.JPG",
+      "author": "Qyd",
+      "license": "CC-BY-2.5"
+    },
+    {
+      "title": "CYYZ Toronto Pearson International 0024",
+      "url": "https://commons.wikimedia.org/wiki/File:CYYZ_Toronto_Pearson_International_0024.jpg",
+      "author": "ImagePerson",
+      "license": "CC0"
+    },
+    {
+      "title": "Pearson International Airport, Toronto (506136) (26205931012)",
+      "url": "https://commons.wikimedia.org/wiki/File:Pearson_International_Airport,_Toronto_(506136)_(26205931012).jpg",
+      "author": "Robert Linsdell",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Pearson International Airport, Toronto (506135) (26205933762)",
+      "url": "https://commons.wikimedia.org/wiki/File:Pearson_International_Airport,_Toronto_(506135)_(26205933762).jpg",
+      "author": "Robert Linsdell",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Terminal 1 (4395427754)",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal_1_(4395427754).jpg",
+      "author": "Tino Rossini",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "T1 (7854214172)",
+      "url": "https://commons.wikimedia.org/wiki/File:T1_(7854214172).jpg",
+      "author": "BriYYZ",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Toronto L.B. Pearson Intl YYZ (5596984044)",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_L.B._Pearson_Intl_YYZ_(5596984044).jpg",
+      "author": "abdallahh",
+      "license": "CC-BY-2.0"
+    }
+  ],
+  "detail": "models/tor-pearson-terminal-1.detail.glb",
+  "detailZoom": 16,
+  "file": "models/tor-pearson-terminal-1.glb",
+  "source": "generators/tor-pearson-terminal-1.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sea-seatac-south-satellite",
+  "name": "Sea-Tac Airport South Satellite",
+  "model": "sea-seatac-south-satellite",
+  "place": "seattle-area",
+  "lng": -122.30217,
+  "lat": 47.438835,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23772637",
+    "way/688101298"
+  ]
+}

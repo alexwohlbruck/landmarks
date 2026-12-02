@@ -1,0 +1,63 @@
+{
+  "id": "munich-airport-terminal-2",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aerial view of Terminal 2 of Munich Airport.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Terminal_2_of_Munich_Airport.jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Munich Airport, Terminal 2 5531.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Munich_Airport,_Terminal_2_5531.jpg",
+      "author": "Henry Kellner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Munich Airport, Terminal 2 5514.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Munich_Airport,_Terminal_2_5514.jpg",
+      "author": "Henry Kellner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Terminal 2 - Airport München - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal_2_-_Airport_München_-_panoramio.jpg",
+      "author": "Oliver Pitzke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Munich Airport Terminal 2 afternoon Lufthansa fleet MUC 2015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Munich_Airport_Terminal_2_afternoon_Lufthansa_fleet_MUC_2015.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "detail": "models/munich-airport-terminal-2.detail.glb",
+  "detailZoom": 16,
+  "file": "models/munich-airport-terminal-2.glb",
+  "source": "generators/munich-airport-terminal-2.ts"
+}

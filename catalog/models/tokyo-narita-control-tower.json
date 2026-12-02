@@ -1,0 +1,55 @@
+{
+  "id": "tokyo-narita-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Narita Airport Control Towers 2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_Airport_Control_Towers_2020.jpg",
+      "author": "Banbam1029",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Plum trees and control tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Plum_trees_and_control_tower.jpg",
+      "author": "4th protocol",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Austrian Airlines Boeing 777-200ER taxiing at Tokyo Narita Airport.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Austrian_Airlines_Boeing_777-200ER_taxiing_at_Tokyo_Narita_Airport.JPG",
+      "author": "名無し野電車区",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Narita International Airport aerial view 2025-05-28.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Narita_International_Airport_aerial_view_2025-05-28.jpg",
+      "author": "LMP 2001",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/tokyo-narita-control-tower.glb",
+  "source": "generators/tokyo-narita-control-tower.ts"
+}

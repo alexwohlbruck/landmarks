@@ -1,0 +1,57 @@
+{
+  "id": "sea-seatac-international-arrivals-facility",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "IAF Pedestrian Walkway",
+      "url": "https://commons.wikimedia.org/wiki/File:IAF_Pedestrian_Walkway.jpg",
+      "author": "Sea Cow",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sea-Tac Airport South Satellite Terminal Aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_South_Satellite_Terminal_Aerial_(53275547945).jpg",
+      "author": "formulanone",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Sea-Tac Airport Terminals A and B Aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_Terminals_A_and_B_Aerial_(53275357898).jpg",
+      "author": "formulanone",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Seattle–Tacoma International Airport, Washington, October 7, 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle–Tacoma_International_Airport,_Washington,_October_7,_2023.jpg",
+      "author": "United States Geological Survey",
+      "license": "Public domain"
+    }
+  ],
+  "detail": "models/sea-seatac-international-arrivals-facility.detail.glb",
+  "detailZoom": 16,
+  "file": "models/sea-seatac-international-arrivals-facility.glb",
+  "source": "generators/sea-seatac-international-arrivals-facility.ts"
+}

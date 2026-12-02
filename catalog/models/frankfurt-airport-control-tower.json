@@ -1,0 +1,61 @@
+{
+  "id": "frankfurt-airport-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Lufthansa Technik and Frankfurt Airport DFS-tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufthansa_Technik_and_Frankfurt_Airport_DFS-tower.jpg",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Frankfurt Airport DFS-tower and Lufthansa Technik.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_DFS-tower_and_Lufthansa_Technik.jpg",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Frankfurt Airport Tower (14573348454).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Tower_(14573348454).jpg",
+      "author": "Kiefer.",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Frankfurt Airport Tower 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Tower_02.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Frankfurt Airport Tower.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Tower.JPG",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/frankfurt-airport-control-tower.glb",
+  "source": "generators/frankfurt-airport-control-tower.ts"
+}

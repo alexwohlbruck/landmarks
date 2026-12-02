@@ -1,0 +1,14 @@
+{
+  "id": "sea-seatac-north-satellite",
+  "name": "Sea-Tac Airport North Satellite",
+  "model": "sea-seatac-north-satellite",
+  "place": "seattle-area",
+  "lng": -122.30257,
+  "lat": 47.448612,
+  "bearing": 42,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23772636"
+  ]
+}

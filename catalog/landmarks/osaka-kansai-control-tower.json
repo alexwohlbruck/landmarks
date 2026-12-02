@@ -1,0 +1,14 @@
+{
+  "id": "osaka-kansai-control-tower",
+  "name": "Kansai International Airport Control Tower",
+  "model": "osaka-kansai-control-tower",
+  "place": "osaka",
+  "lng": 135.2390079,
+  "lat": 34.4332634,
+  "bearing": 51,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/529106758"
+  ]
+}

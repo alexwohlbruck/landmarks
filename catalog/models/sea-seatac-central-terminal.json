@@ -1,0 +1,81 @@
+{
+  "id": "sea-seatac-central-terminal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sea-Tac Airport Terminals A and B Aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_Terminals_A_and_B_Aerial_(53275357898).jpg",
+      "author": "formulanone",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Sea-Tac Airport South Satellite Terminal Aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_South_Satellite_Terminal_Aerial_(53275547945).jpg",
+      "author": "formulanone",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Sea-Tac Airport International Terminal (South Satellite) aerial view",
+      "url": "https://commons.wikimedia.org/wiki/File:Sea-Tac_Airport_International_Terminal_(South_Satellite)_aerial_view,_2016.jpg",
+      "author": "SounderBruce",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "CurvedTerminalGlassSEA",
+      "url": "https://commons.wikimedia.org/wiki/File:CurvedTerminalGlassSEA_(39642897161).jpg",
+      "author": "formulanone",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "SeaTac Airport 02",
+      "url": "https://commons.wikimedia.org/wiki/File:SeaTac_Airport_02.jpg",
+      "author": "Joe Mabel",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "SeaTacAerial",
+      "url": "https://commons.wikimedia.org/wiki/File:SeaTacAerial.jpg",
+      "author": "Bernstea",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "SeaTacTerminalMain",
+      "url": "https://commons.wikimedia.org/wiki/File:SeaTacTerminalMain.jpg",
+      "author": "Minnaert",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Seattle–Tacoma International Airport, Washington, October 7, 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle–Tacoma_International_Airport,_Washington,_October_7,_2023.jpg",
+      "author": "United States Geological Survey",
+      "license": "Public domain"
+    }
+  ],
+  "detail": "models/sea-seatac-central-terminal.detail.glb",
+  "detailZoom": 16,
+  "file": "models/sea-seatac-central-terminal.glb",
+  "source": "generators/sea-seatac-central-terminal.ts"
+}

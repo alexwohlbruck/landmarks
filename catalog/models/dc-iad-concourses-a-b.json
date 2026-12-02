@@ -1,0 +1,57 @@
+{
+  "id": "dc-iad-concourses-a-b",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dulles International Airport (IAD), aerial 2024-08-22",
+      "url": "https://commons.wikimedia.org/wiki/File:Dulles_International_Airport_(IAD),_aerial_2024-08-22.jpg",
+      "author": "Ifly6",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dulles Airport Concourse B 2008 January",
+      "url": "https://commons.wikimedia.org/wiki/File:Dulles_Airport_Concourse_B_2008_January.jpg",
+      "author": "Morio",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "2015-10-27 09 28 52 Concourse B at Washington Dulles International Airport, Virginia",
+      "url": "https://commons.wikimedia.org/wiki/File:2015-10-27_09_28_52_Concourse_B_at_Washington_Dulles_International_Airport,_Virginia.jpg",
+      "author": "Famartin",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Daedalus 87 Dulles Terminal B",
+      "url": "https://commons.wikimedia.org/wiki/File:Daedalus_87_Dulles_Terminal_B.jpg",
+      "author": "Acroterion",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/dc-iad-concourses-a-b.detail.glb",
+  "detailZoom": 16,
+  "file": "models/dc-iad-concourses-a-b.glb",
+  "source": "generators/dc-iad-concourses-a-b.ts"
+}

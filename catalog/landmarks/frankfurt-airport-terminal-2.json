@@ -1,0 +1,28 @@
+{
+  "id": "frankfurt-airport-terminal-2",
+  "name": "Frankfurt Airport Terminal 2",
+  "model": "frankfurt-airport-terminal-2",
+  "place": "frankfurt",
+  "lng": 8.58603,
+  "lat": 50.0512642,
+  "bearing": 70,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/1702567",
+    "relation/1702568",
+    "relation/17931841",
+    "relation/17931842",
+    "way/34852292",
+    "way/34852314",
+    "way/1307457494",
+    "way/1307457492",
+    "way/152367117",
+    "way/152367118",
+    "way/152367119",
+    "way/152367120",
+    "way/152367121",
+    "way/152367122",
+    "way/522070110"
+  ]
+}

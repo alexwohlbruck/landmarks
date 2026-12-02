@@ -1,0 +1,15 @@
+{
+  "id": "munich-airport-satellite",
+  "name": "Munich Airport Terminal 2 Satellite",
+  "model": "munich-airport-satellite",
+  "place": "munich",
+  "lng": 11.7987756,
+  "lat": 48.3547367,
+  "bearing": 352.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/7290182",
+    "way/212870801"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "tor-pearson-terminal-1",
+  "name": "Toronto Pearson Terminal 1",
+  "model": "tor-pearson-terminal-1",
+  "place": "toronto",
+  "lng": -79.6123264,
+  "lat": 43.6798909,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/59439578",
+    "way/1081213253",
+    "way/1081213254",
+    "way/1586432106",
+    "way/1586432107",
+    "way/1586432108"
+  ]
+}

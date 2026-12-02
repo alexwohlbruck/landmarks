@@ -1,0 +1,37 @@
+{
+  "id": "tor-pearson-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "D-AIVB at YYZ 20260701",
+      "url": "https://commons.wikimedia.org/wiki/File:D-AIVB_at_YYZ_20260701.jpg",
+      "author": "VynedJ",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/tor-pearson-control-tower.glb",
+  "source": "generators/tor-pearson-control-tower.ts"
+}

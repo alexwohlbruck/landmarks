@@ -1,0 +1,14 @@
+{
+  "id": "munich-airport-control-tower",
+  "name": "Munich Airport Control Tower",
+  "model": "munich-airport-control-tower",
+  "place": "munich",
+  "lng": 11.785945,
+  "lat": 48.3529887,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/4447181"
+  ]
+}

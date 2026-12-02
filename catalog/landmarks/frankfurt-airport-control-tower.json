@@ -1,0 +1,15 @@
+{
+  "id": "frankfurt-airport-control-tower",
+  "name": "Frankfurt Airport Control Tower",
+  "model": "frankfurt-airport-control-tower",
+  "place": "frankfurt",
+  "lng": 8.5579405,
+  "lat": 50.045556,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/129836215",
+    "way/643536706"
+  ]
+}

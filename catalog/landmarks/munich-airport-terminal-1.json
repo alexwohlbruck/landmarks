@@ -1,0 +1,14 @@
+{
+  "id": "munich-airport-terminal-1",
+  "name": "Munich Airport Terminal 1",
+  "model": "munich-airport-terminal-1",
+  "place": "munich",
+  "lng": 11.7834023,
+  "lat": 48.3541242,
+  "bearing": 352.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/20577238"
+  ]
+}

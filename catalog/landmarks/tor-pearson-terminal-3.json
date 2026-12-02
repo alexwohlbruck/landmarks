@@ -1,0 +1,16 @@
+{
+  "id": "tor-pearson-terminal-3",
+  "name": "Toronto Pearson Terminal 3",
+  "model": "tor-pearson-terminal-3",
+  "place": "toronto",
+  "lng": -79.6206897,
+  "lat": 43.6851409,
+  "bearing": 0,
+  "elevation": 37.9,
+  "minzoom": 14,
+  "wikidata": "Q56240216",
+  "replaces": [
+    "relation/8883468",
+    "way/4929263"
+  ]
+}
