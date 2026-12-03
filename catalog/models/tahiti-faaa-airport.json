@@ -1,0 +1,82 @@
+{
+  "id": "tahiti-faaa-airport",
+  "file": "models/tahiti-faaa-airport.glb",
+  "detail": "models/tahiti-faaa-airport.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/tahiti-faaa-airport.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "transport",
+    "polynesian-architecture"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "AirTahiti.Aerogare.Faaa.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:AirTahiti.Aerogare.Faaa.JPG",
+      "author": "FRED (fr.wikipedia)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Faaa International Airport - panoramio (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Faaa_International_Airport_-_panoramio_(2).jpg",
+      "author": "kajikawa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Faaa International Airport - panoramio (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Faaa_International_Airport_-_panoramio_(3).jpg",
+      "author": "kajikawa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Aéroport international Tahiti Faa'a.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:A%C3%A9roport_international_Tahiti_Faa%27a.JPG",
+      "author": "FRED (fr.wikipedia)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Faaa airport main terminal, French Polynesia",
+      "url": "https://www.flickr.com/photos/27637794@N05/7123460645",
+      "author": "mjhbower",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Arrival at Papeete airport",
+      "url": "https://www.flickr.com/photos/8509783@N03/3373850863",
+      "author": "mick62",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Papeete airport",
+      "url": "https://www.flickr.com/photos/8509783@N03/3373941755",
+      "author": "mick62",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tahiti Faaa Airport (Tahiti).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tahiti_Faaa_Airport_(Tahiti).jpg",
+      "author": "Sergio Calleja (Life is a trip)",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

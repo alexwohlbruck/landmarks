@@ -1,0 +1,22 @@
+{
+  "id": "tahiti-faaa-airport",
+  "name": "Tahiti-Faa'a International Airport Terminal",
+  "model": "tahiti-faaa-airport",
+  "place": "tahiti",
+  "lng": -149.6097,
+  "lat": -17.55934,
+  "bearing": 55,
+  "scale": 1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1049719",
+  "replaces": [
+    "way/83979562",
+    "way/740092946",
+    "way/740450533",
+    "way/740450531",
+    "way/740093839",
+    "way/740450574",
+    "way/740490877"
+  ]
+}
