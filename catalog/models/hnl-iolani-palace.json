@@ -1,0 +1,113 @@
+{
+  "id": "hnl-iolani-palace",
+  "file": "models/hnl-iolani-palace.glb",
+  "source": "generators/hnl-iolani-palace.ts",
+  "detail": "models/hnl-iolani-palace.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "museum",
+    "historic",
+    "american-florentine",
+    "national-historic-landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Iolani Palace, HABS HI-1 (measured drawings, 22 sheets)",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani_Palace,_King_and_Richards_Streets,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,8-_(sheet_4_of_22).tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Iolani Palace - Honolulu 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani_Palace_-_Honolulu_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Iolani Palace - Honolulu 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani_Palace_-_Honolulu_02.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Iolani-palace-honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani-palace-honolulu.jpg",
+      "author": "Anna",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Iolani Palace (14164614262)",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani_Palace_(14164614262).jpg",
+      "author": "Bernard Spragg. NZ",
+      "license": "CC0"
+    },
+    {
+      "title": "Iolani Palace - A different Perspective",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani_Palace_-_A_different_Perspective.jpg",
+      "author": "Leo Carmona",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ʻIolani Palace, Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:%CA%BBIolani_Palace,_Honolulu.jpg",
+      "author": "MPSharwood",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ʻIolani Palace, Honolulu (night view)",
+      "url": "https://commons.wikimedia.org/wiki/File:%CA%BBIolani_Palace,_Honolulu_(night_view).jpg",
+      "author": "MPSharwood",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "‘Iolani Palace, King Street, Honolulu, HI (52223396749)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52223396749",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "‘Iolani Palace, King Street, Honolulu, HI (52223144863)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52223144863",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "‘Iolani Palace, King Street, Honolulu, HI (52223616895)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52223616895",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Iolani Palace, Honolulu, Hawaii (night)",
+      "url": "https://www.flickr.com/photos/29068016@N00/5988752347",
+      "author": "Scotsman_in_Hawaii",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "‘Iolani Palace, Honolulu, Hawai‘i",
+      "url": "https://www.flickr.com/photos/184853164@N08/48850055702",
+      "author": "Free Photos by Studio El",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

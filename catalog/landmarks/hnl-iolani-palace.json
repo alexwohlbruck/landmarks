@@ -1,0 +1,16 @@
+{
+  "id": "hnl-iolani-palace",
+  "name": "ʻIolani Palace",
+  "model": "hnl-iolani-palace",
+  "place": "honolulu",
+  "lng": -157.8587653,
+  "lat": 21.3068151,
+  "bearing": 49.2,
+  "scale": 1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q423525",
+  "replaces": [
+    "way/67136074"
+  ]
+}
