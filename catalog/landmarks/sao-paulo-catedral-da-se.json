@@ -1,0 +1,20 @@
+{
+  "id": "sao-paulo-catedral-da-se",
+  "name": "Catedral da Sé",
+  "model": "sao-paulo-catedral-da-se",
+  "place": "sao-paulo",
+  "lng": -46.6343705,
+  "lat": -23.5512688,
+  "bearing": 23.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1050668",
+  "replaces": [
+    "way/8093737",
+    "way/394932554",
+    "way/394932555",
+    "way/394932556",
+    "way/394932557",
+    "way/394932558"
+  ]
+}

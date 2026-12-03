@@ -1,0 +1,68 @@
+{
+  "id": "sao-paulo-bienal-pavilion",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "exhibition-hall",
+    "museum",
+    "modernist",
+    "oscar-niemeyer"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Detalhe do Pavilhão Ciccillo Matarazzo.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Detalhe_do_Pavilh%C3%A3o_Ciccillo_Matarazzo.JPG",
+      "author": "Ana Carolina Terzian",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parque Ibirapuera com o Pavilhão da Bienal em 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Parque_Ibirapuera_com_o_Pavilh%C3%A3o_da_Bienal_em_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Pavilhão da Bienal São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pavilh%C3%A3o_da_Bienal_S%C3%A3o_Paulo.jpg",
+      "author": "Luisa Panza",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Werner Haberkorn - Vista pontual do Palácio das Indústrias. no Parque do Ibirapuera. São Paulo-SP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Werner_Haberkorn_-_Vista_pontual_do_Pal%C3%A1cio_das_Ind%C3%BAstrias._no_Parque_do_Ibirapuera._S%C3%A3o_Paulo-SP.jpg",
+      "author": "Werner Haberkorn / Fotolabor / Museu Paulista",
+      "license": "Public domain"
+    },
+    {
+      "title": "Pavilhão da Bienal (Parque Ibirapuera), São Paulo, SP, Brasil. (32837397201).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pavilh%C3%A3o_da_Bienal_(Parque_Ibirapuera),_S%C3%A3o_Paulo,_SP,_Brasil._(32837397201).jpg",
+      "author": "paulisson miura",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hall do Pavilhão da Bienal de São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hall_do_Pavil%C3%A3o_da_Bienal_de_S%C3%A3o_Paulo.jpg",
+      "author": "Luisa Panza",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-bienal-pavilion.glb",
+  "source": "generators/sao-paulo-bienal-pavilion.ts"
+}

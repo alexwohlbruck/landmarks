@@ -1,0 +1,18 @@
+{
+  "id": "hav-catedral",
+  "name": "Catedral de La Habana",
+  "model": "hav-catedral",
+  "place": "havana",
+  "lng": -82.3518525,
+  "lat": 23.141347,
+  "bearing": 336,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q15043487",
+  "replaces": [
+    "way/23870813",
+    "way/393306146",
+    "way/393306147",
+    "way/393306148"
+  ]
+}

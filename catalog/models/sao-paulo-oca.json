@@ -1,0 +1,81 @@
+{
+  "id": "sao-paulo-oca",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "exhibition-hall",
+    "modernist",
+    "oscar-niemeyer",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "At Ibirapuera Park 2023 132.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Ibirapuera_Park_2023_132.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Oca - Ibirapuera.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oca_-_Ibirapuera.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Oscar Niemeyer, Oca, Ibirapuera.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oscar_Niemeyer,_Oca,_Ibirapuera.jpg",
+      "author": "Sérgio Valle Duarte",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Oca (Parque do Ibirapuera).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oca_(Parque_do_Ibirapuera).jpg",
+      "author": "Eugenio Hansen, OFS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Oca (Parque do Ibirapuera) (3411500277).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oca_(Parque_do_Ibirapuera)_(3411500277).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "A Oca Ibirapuera Park 2017 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Oca_Ibirapuera_Park_2017_1.jpg",
+      "author": "Sérgio Valle Duarte",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Oca (Parque do Ibirapuera) 0.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oca_(Parque_do_Ibirapuera)_0.jpg",
+      "author": "Eugenio Hansen, OFS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "At Ibirapuera Park 2023 134.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Ibirapuera_Park_2023_134.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-oca.glb",
+  "source": "generators/sao-paulo-oca.ts"
+}

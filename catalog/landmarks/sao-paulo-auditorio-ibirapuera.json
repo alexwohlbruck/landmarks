@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-auditorio-ibirapuera",
+  "name": "Auditório Ibirapuera",
+  "model": "sao-paulo-auditorio-ibirapuera",
+  "place": "sao-paulo",
+  "lng": -46.6565658,
+  "lat": -23.5855929,
+  "bearing": 320.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q758948",
+  "replaces": [
+    "way/125450896"
+  ]
+}

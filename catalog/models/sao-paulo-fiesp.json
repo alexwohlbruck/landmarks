@@ -1,0 +1,70 @@
+{
+  "id": "sao-paulo-fiesp",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "modernist",
+    "brutalist"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Federation of Industries' dark truncated pyramid on Avenida Paulista (Rino Levi's office, 1979), whose avenue face is an LED screen at night.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Edifício da FIESP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_da_FIESP.jpg",
+      "author": "Wilfredor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "FIESP EM 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:FIESP_EM_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Federação das Indústrias do Estado de São Paulo (Fiesp)Rino Levi e Paulo Mendes da Rocha (5877573943).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Federa%C3%A7%C3%A3o_das_Ind%C3%BAstrias_do_Estado_de_S%C3%A3o_Paulo_%28Fiesp%29Rino_Levi_e_Paulo_Mendes_da_Rocha_%285877573943%29.jpg",
+      "author": "Arte Fora do Museu",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fiesp building at night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fiesp_building_at_night.jpg",
+      "author": "Mauro Cateb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "FIESP building 52.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:FIESP_building_52.jpg",
+      "author": "Mauro Cateb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea de la Avenida Paulista de São Paulo 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_02.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-fiesp.glb",
+  "detail": "models/sao-paulo-fiesp.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-fiesp.ts"
+}

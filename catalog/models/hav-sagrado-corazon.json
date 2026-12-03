@@ -1,0 +1,55 @@
+{
+  "id": "hav-sagrado-corazon",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "neo-gothic",
+    "religious",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Havana - Iglesia del Sagrado Corazon 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_-_Iglesia_del_Sagrado_Corazon_01.jpg",
+      "author": "Carlos Jordi (publisher)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Iglesia del Sagrado Corazon - Centro Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_del_Sagrado_Corazon_-_Centro_Habana.JPG",
+      "author": "DeIznaga",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Iglesia del Sagrado Corazón de Jesús - panoramio (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_del_Sagrado_Coraz%C3%B3n_de_Jes%C3%BAs_-_panoramio_(3).jpg",
+      "author": "DnTrotaMundos",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Fachada de la Iglesia del Sagrado Corazón de Jesús - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Fachada_de_la_Iglesia_del_Sagrado_Coraz%C3%B3n_de_Jes%C3%BAs_-_panoramio.jpg",
+      "author": "DnTrotaMundos",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/hav-sagrado-corazon.glb",
+  "source": "generators/hav-sagrado-corazon.ts"
+}

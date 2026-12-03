@@ -1,0 +1,56 @@
+{
+  "id": "hav-la-cabana",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "fort",
+    "historic",
+    "spanish-colonial",
+    "unesco-world-heritage",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Habana 01 2014 Fortaleza de San Carlos de la Cabaña 7516",
+      "url": "https://commons.wikimedia.org/wiki/File:Habana_01_2014_Fortaleza_de_San_Carlos_de_la_Caba%C3%B1a_7516.JPG",
+      "author": "Mariordo (Mario Roberto Durán Ortiz)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Havana - Cabaña Fortress (2017)",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_-_Caba%C3%B1a_Fortress_(2017).jpg",
+      "author": "P. Hughes",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Plaça d'Armes Fortalessa de San Carlos de la Cabaña 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_d%27Armes_Fortalessa_de_San_Carlos_de_la_Caba%C3%B1a_2.JPG",
+      "author": "Mmoyaq",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fortaleza de San Carlos de la Cabaña (38843543412)",
+      "url": "https://commons.wikimedia.org/wiki/File:Fortaleza_de_San_Carlos_de_la_Caba%C3%B1a_(38843543412).jpg",
+      "author": "Rob Oo",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hav-la-cabana.glb",
+  "source": "generators/hav-la-cabana.ts"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "sao-paulo-farol-santander",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "skyscraper",
+    "art-deco",
+    "museum",
+    "observation-deck"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Altino Arantes Building (cropped).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altino_Arantes_Building_(cropped).jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Altino Arantes and Others 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altino_Arantes_and_Others_2.jpg",
+      "author": "Donatas Dabravolskas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Farol Santander (2021) 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Farol_Santander_(2021)_4.jpg",
+      "author": "Hedestad",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Farol Santander (2021) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Farol_Santander_(2021)_1.jpg",
+      "author": "Hedestad",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Edifício Altino Arantes - São Paulo - 20220725211300.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Altino_Arantes_-_S%C3%A3o_Paulo_-_20220725211300.jpg",
+      "author": "Donatas Dabravolskas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Webysther 20190306131041 - Edifício Altino Arantes.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Webysther_20190306131041_-_Edif%C3%ADcio_Altino_Arantes.jpg",
+      "author": "Webysther Nunes",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Farol Santander (2021) 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Farol_Santander_(2021)_2.jpg",
+      "author": "Hedestad",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-farol-santander.glb",
+  "source": "generators/sao-paulo-farol-santander.ts"
+}

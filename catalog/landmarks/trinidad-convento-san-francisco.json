@@ -1,0 +1,14 @@
+{
+  "id": "trinidad-convento-san-francisco",
+  "name": "Convento de San Francisco de Asís",
+  "model": "trinidad-convento-san-francisco",
+  "place": "trinidad-cuba",
+  "lng": -79.9850021,
+  "lat": 21.8062873,
+  "bearing": 343,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/1516044"
+  ]
+}

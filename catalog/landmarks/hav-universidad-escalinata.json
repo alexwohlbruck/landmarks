@@ -1,0 +1,14 @@
+{
+  "id": "hav-universidad-escalinata",
+  "name": "Universidad de La Habana: Escalinata and Rectorado",
+  "model": "hav-universidad-escalinata",
+  "place": "havana",
+  "lng": -82.3818067,
+  "lat": 23.1365496,
+  "bearing": 46,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/346668759"
+  ]
+}

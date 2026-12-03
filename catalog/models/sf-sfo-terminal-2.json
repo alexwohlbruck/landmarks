@@ -1,0 +1,63 @@
+{
+  "id": "sf-sfo-terminal-2",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "San Francisco International Airport aerial view, Sept. 2026 - 01",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_International_Airport_aerial_view,_Sept._2026_-_01.jpg",
+      "author": "SounderBruce",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "SFO Terminal 2 from AirTrain",
+      "url": "https://commons.wikimedia.org/wiki/File:SFO_Terminal_2_from_AirTrain.jpg",
+      "author": "Grendelkhan",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "KSFO3",
+      "url": "https://commons.wikimedia.org/wiki/File:KSFO3.jpg",
+      "author": "Vmzp85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "KSFO4",
+      "url": "https://commons.wikimedia.org/wiki/File:KSFO4.jpg",
+      "author": "Vmzp85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Terminal 2 AirTrain station and control tower, August 2018",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal_2_AirTrain_station_and_control_tower,_August_2018.JPG",
+      "author": "Pi.1415926535",
+      "license": "CC-BY-SA-3.0"
+    }
+  ],
+  "detail": "models/sf-sfo-terminal-2.detail.glb",
+  "detailZoom": 16,
+  "file": "models/sf-sfo-terminal-2.glb",
+  "source": "generators/sf-sfo-terminal-2.ts"
+}

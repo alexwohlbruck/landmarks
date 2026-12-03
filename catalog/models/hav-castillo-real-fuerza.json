@@ -1,0 +1,62 @@
+{
+  "id": "hav-castillo-real-fuerza",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "fort",
+    "historic",
+    "spanish-colonial",
+    "unesco-world-heritage",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Castillo de la Real Fuerza and La Giraldilla (Jan 2014)",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_la_Real_Fuerza_and_La_Giraldilla_(Jan_2014).jpg",
+      "author": "Gorupdebesanez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2012-Castillo de la Real Fuerza anagoria",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-Castillo_de_la_Real_Fuerza_anagoria.JPG",
+      "author": "Anagoria",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Castillo de la Real Fuerza rear view",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_la_Real_Fuerza_rear_view.jpg",
+      "author": "Jan Pešula",
+      "license": "CC0"
+    },
+    {
+      "title": "Parte lateral del Castillo de la Real Fuerza",
+      "url": "https://commons.wikimedia.org/wiki/File:Parte_lateral_del_Castillo_de_la_Real_Fuerza.jpg",
+      "author": "JOAQUIND",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Castillo de la Real Fuerza - Havana, Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_la_Real_Fuerza_-_Havana,_Cuba.jpg",
+      "author": "Kate Perez",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hav-castillo-real-fuerza.glb",
+  "source": "generators/hav-castillo-real-fuerza.ts"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "santiago-de-cuba-antonio-maceo",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "monument",
+    "sculpture",
+    "equestrian"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Antonio Maceo monument",
+      "url": "https://commons.wikimedia.org/wiki/File:Antonio_Maceo_monument.jpg",
+      "author": "Dirk van der Made",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "DirkvdM monumento antonio maceo",
+      "url": "https://commons.wikimedia.org/wiki/File:DirkvdM_monumento_antonio_maceo.jpg",
+      "author": "Dirk van der Made",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Maceo Santiago",
+      "url": "https://commons.wikimedia.org/wiki/File:Maceo_Santiago.jpg",
+      "author": "BluesyPete",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/santiago-de-cuba-antonio-maceo.glb",
+  "source": "generators/santiago-de-cuba-antonio-maceo.ts"
+}

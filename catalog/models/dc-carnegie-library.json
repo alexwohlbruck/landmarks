@@ -1,0 +1,53 @@
+{
+  "id": "dc-carnegie-library",
+  "file": "models/dc-carnegie-library.glb",
+  "source": "generators/dc-carnegie-library.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "retail",
+    "museum",
+    "historic",
+    "beaux-arts"
+  ],
+  "reviewStatus": "draft",
+  "description": "The restored Carnegie Library in Mount Vernon Square, home to Apple Carnegie Library and the DC History Center. Draft based on mapped outline, 2022 lidar and historic architectural records; photographic review remains pending.",
+  "credits": [
+    {
+      "name": "Salty Pancakes",
+      "kind": "person",
+      "github": "saltypancakes-1",
+      "role": "creator"
+    },
+    {
+      "name": "OpenAI Codex",
+      "kind": "ai",
+      "model": "GPT-6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OSM building outline",
+      "url": "https://www.openstreetmap.org/way/48041322",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DC OCTO 2022 lidar, NOAA Digital Coast 9837",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9837/dc2022_wash_dc_metadata.html",
+      "author": "District of Columbia Office of the Chief Technology Officer"
+    },
+    {
+      "title": "Central Public Library additional National Register documentation",
+      "url": "https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/Central%20Library%20adm%20nomination_0.pdf",
+      "author": "DC Historic Preservation Office"
+    },
+    {
+      "title": "About the Carnegie Library",
+      "url": "https://dchistory.org/about-the-carnegie-library/",
+      "author": "DC History Center"
+    }
+  ]
+}

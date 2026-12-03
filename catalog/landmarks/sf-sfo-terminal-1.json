@@ -1,0 +1,18 @@
+{
+  "id": "sf-sfo-terminal-1",
+  "name": "Harvey Milk Terminal 1",
+  "model": "sf-sfo-terminal-1",
+  "place": "san-francisco-bay-area",
+  "lng": -122.3849,
+  "lat": 37.6138,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/17538425",
+    "way/26788172",
+    "way/1278226546",
+    "way/941702166",
+    "way/1071760352"
+  ]
+}

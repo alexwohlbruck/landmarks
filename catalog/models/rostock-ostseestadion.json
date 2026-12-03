@@ -1,0 +1,154 @@
+{
+  "id": "rostock-ostseestadion",
+  "file": "models/rostock-ostseestadion.glb",
+  "detail": "models/rostock-ostseestadion.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/rostock-ostseestadion.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "football",
+    "floodlight-masts",
+    "solar-roof"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "FC Hansa Rostock's stadium of 2000-01 with its four leaning blue floodlight masts, first raised in 1970 and renewed to the same design in 2025.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Sonnet 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ostsee Stadion",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostsee_Stadion.jpg",
+      "author": "Thomas Kohler",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ostsee Stadion 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostsee_Stadion_2.jpg",
+      "author": "Thomas Kohler",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ostseestadion 2025-09-21",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseestadion_2025-09-21.jpg",
+      "author": "André Krüger",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Flutlichtmasten Ostseestadion 2025-09-05",
+      "url": "https://commons.wikimedia.org/wiki/File:Flutlichtmasten_Ostseestadion_2025-09-05.jpg",
+      "author": "André Krüger",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Flutlichtmasten Ostseestadion 2025-09-17",
+      "url": "https://commons.wikimedia.org/wiki/File:Flutlichtmasten_Ostseestadion_2025-09-17.jpg",
+      "author": "André Krüger",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Neuer Flutlichtmast Ostseestadion Nord-Ost 2025-08-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Neuer_Flutlichtmast_Ostseestadion_Nord-Ost_2025-08-02.jpg",
+      "author": "André Krüger",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Nordtribüne Ostseestadion 2025-09-05",
+      "url": "https://commons.wikimedia.org/wiki/File:Nordtrib%C3%BCne_Ostseestadion_2025-09-05.jpg",
+      "author": "André Krüger",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Flutlichtmast Westtribüne Ecke Südtribüne Ostseestadion (2023)",
+      "url": "https://commons.wikimedia.org/wiki/File:Flutlichtmast_Westtrib%C3%BCne_Ecke_S%C3%BCdtrib%C3%BCne_Ostseestadion_(2023).jpg",
+      "author": "KruegA",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flutlichtmast Ostseestadion 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Flutlichtmast_Ostseestadion_2024.jpg",
+      "author": "KruegA",
+      "license": "CC0"
+    },
+    {
+      "title": "Eingang Nordtribüne Ostseestadion (2018)",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingang_Nordtrib%C3%BCne_Ostseestadion_(2018).jpg",
+      "author": "KruegA",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Eingang Ost im Ostseestadion (2023)",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingang_Ost_im_Ostseestadion_(2023).jpg",
+      "author": "KruegA",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ostseestadion by Night (2023). Abendspiel am 1. Dezember 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseestadion_by_Night_(2023)._Abendspiel_am_1._Dezember_2023.jpg",
+      "author": "André Krüger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ostseestadion-VIP-Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseestadion-VIP-Eingang.jpg",
+      "author": "Christopher Voitus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ostseestadion-Gästeeingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseestadion-G%C3%A4steeingang.jpg",
+      "author": "Christopher Voitus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ostseestadion",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseestadion.JPG",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Flug 073",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_073.jpg",
+      "author": "Lauchi",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Anzeigetafel im Ostseestadion",
+      "url": "https://commons.wikimedia.org/wiki/File:Anzeigetafel_im_Ostseestadion.jpg",
+      "author": "André Krüger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Ostseestadion (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Ostseestadion",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

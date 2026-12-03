@@ -1,0 +1,17 @@
+{
+  "id": "hav-russian-embassy",
+  "name": "Embassy of Russia",
+  "model": "hav-russian-embassy",
+  "place": "havana",
+  "lng": -82.4352672,
+  "lat": 23.1132661,
+  "bearing": 45,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/1226905485",
+    "way/1226905484",
+    "way/1076214381"
+  ],
+  "wikidata": "Q2841838"
+}

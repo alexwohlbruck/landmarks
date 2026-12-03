@@ -1,0 +1,55 @@
+{
+  "id": "hav-castillo-de-la-punta",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "fort",
+    "historic",
+    "spanish-colonial",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Castillo de San Salvador de la Punta DSC0781s",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Salvador_de_la_Punta_DSC0781s.jpg",
+      "author": "P. Hughes",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Castillo de San Salvador de la Punta, Havana, Cuba LCCN2010638714",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Salvador_de_la_Punta,_Havana,_Cuba_LCCN2010638714.tiff",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Castillo de San Salvador de la Punta DSC01708 (26560951259)",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Salvador_de_la_Punta_DSC01708_(26560951259).jpg",
+      "author": "Elizabeth K. Joseph",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Castillo de la Punta",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_la_Punta.jpg",
+      "author": "Angelo Lucia",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/hav-castillo-de-la-punta.glb",
+  "source": "generators/hav-castillo-de-la-punta.ts"
+}

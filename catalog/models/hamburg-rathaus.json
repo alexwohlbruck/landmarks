@@ -1,0 +1,130 @@
+{
+  "id": "hamburg-rathaus",
+  "file": "models/hamburg-rathaus.glb",
+  "detail": "models/hamburg-rathaus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-rathaus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-hall",
+    "clock-tower",
+    "neo-renaissance",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Sonnet 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg Rathausmarkt und Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Rathausmarkt_und_Rathaus.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg 20260815 St. Petri Aussicht 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Petri_Aussicht_04.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg, Rathaus, Turm -- 2023 -- 6590",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Rathaus,_Turm_--_2023_--_6590.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg - Rathaus - Innenhof 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Rathaus_-_Innenhof_01.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Phb dt 7924 Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Phb_dt_7924_Rathaus.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rathaus Hamburg von Oben",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Hamburg_von_Oben.jpg",
+      "author": "NicoHH04",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus (Hamburg-Altstadt).2.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_(Hamburg-Altstadt).2.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Rathaus (Hamburg-Altstadt).hf.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_(Hamburg-Altstadt).hf.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg, Rathaus -- 2016 -- 4175",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Rathaus_--_2016_--_4175.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Alter Wall",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Alter_Wall.jpg",
+      "author": "Uwe Rohwedder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Hamburg bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Hamburg_bei_Nacht.jpg",
+      "author": "Wassererkinding",
+      "license": "CC0"
+    },
+    {
+      "title": "Night views of the Hamburg City Hall, 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Night_views_of_the_Hamburg_City_Hall,_2026.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg, Rathaus -- 2023 -- 6597",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Rathaus_--_2023_--_6597.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg - Rathaus - Fassade 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Rathaus_-_Fassade_01.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburger Rathaus von St-Petri",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburger_Rathaus_von_St-Petri.jpg",
+      "author": "Daniel Ullrich, Threedots",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Phb dt 8279 Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Phb_dt_8279_Rathaus.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

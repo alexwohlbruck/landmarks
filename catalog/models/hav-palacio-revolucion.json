@@ -1,0 +1,55 @@
+{
+  "id": "hav-palacio-revolucion",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "modernist",
+    "palace"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "The Palace of the Revolution behind the José Martí Memorial, seat of the Council of State and the Communist Party's Central Committee: a stone loggia of sixteen pillars on a podium and broad stair, between two long wings.",
+  "references": [
+    {
+      "title": "Comité Central PCC",
+      "url": "https://commons.wikimedia.org/wiki/File:Comit%C3%A9_Central_PCC.jpg",
+      "author": "Marco Zanferrari",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "PCC Headquarters, Havana (Cropped)",
+      "url": "https://commons.wikimedia.org/wiki/File:PCC_Headquarters,_Havana_(Cropped).jpg",
+      "author": "Chris (Effervescing Elephant)",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Comité Central del PCC (panorama)",
+      "url": "https://commons.wikimedia.org/wiki/File:Comit%C3%A9_Central_del_PCC_(panorama).jpg",
+      "author": "Escla",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Plaza de la Revolución (La Havana, Cuba) 20250829 009",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_la_Revoluci%C3%B3n_(La_Havana,_Cuba)_20250829_009.jpg",
+      "author": "Germanramos2",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hav-palacio-revolucion.glb",
+  "source": "generators/hav-palacio-revolucion.ts"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "santiago-de-cuba-castillo-del-morro",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "fort",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Castillo del Morro by Glogg 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_del_Morro_by_Glogg_4.jpg",
+      "author": "Peter Glogg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Castillo de San Pedro del Morro - Near Santiago de Cuba - Cuba 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Pedro_del_Morro_-_Near_Santiago_de_Cuba_-_Cuba_03.jpg",
+      "author": "Adam Jones",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Castillo de San Pedro de la Roca",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Pedro_de_la_Roca.jpg",
+      "author": "BORE2190",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gezicht op het Castillo de San Pedro de la Roca bij Santiago de Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_het_Castillo_de_San_Pedro_de_la_Roca_bij_Santiago_de_Cuba_Morro_Castle,_Santiago_(titel_op_object),_RP-F-2001-7-1002-22_(cropped).jpg",
+      "author": "Rijksmuseum",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/santiago-de-cuba-castillo-del-morro.glb",
+  "source": "generators/santiago-de-cuba-castillo-del-morro.ts"
+}

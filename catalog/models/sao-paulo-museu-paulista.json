@@ -1,0 +1,88 @@
+{
+  "id": "sao-paulo-museu-paulista",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "historic",
+    "palace",
+    "eclectic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Museu do Ipiranga 2018 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga_2018_001.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museu do Ipiranga em outubro de 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga_em_outubro_de_2026.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Museu do Ipiranga, São Paulo (SP).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga,_S%C3%A3o_Paulo_(SP).jpg",
+      "author": "Marcos Elias de Oliveira Júnior",
+      "license": "CC0"
+    },
+    {
+      "title": "Visão lateral do Museu do Ipiranga.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vis%C3%A3o_lateral_do_Museu_do_Ipiranga.jpg",
+      "author": "Enohlar",
+      "license": "CC0"
+    },
+    {
+      "title": "Museu do Ipiranga - 17-09-22.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga_-_17-09-22.jpg",
+      "author": "Lia Ximenes",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museu do Ipiranga - Fachada.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga_-_Fachada.jpg",
+      "author": "José Marcos Oliva",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museu do Ipiranga (4267840826).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga_(4267840826).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Museu do Ipiranga (4267830292).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga_(4267830292).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Museu do Ipiranga, noturna 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga,_noturna_1.jpg",
+      "author": "Victor Sounds",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/sao-paulo-museu-paulista.glb",
+  "detail": "models/sao-paulo-museu-paulista.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-museu-paulista.ts"
+}

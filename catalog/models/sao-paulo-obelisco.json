@@ -1,0 +1,87 @@
+{
+  "id": "sao-paulo-obelisco",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "obelisk",
+    "memorial",
+    "mausoleum",
+    "public-art",
+    "travertine"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Galileo Emendabili",
+      "kind": "person",
+      "role": "artist, Obelisco Mausoléu aos Heróis de 32",
+      "url": "https://pt.wikipedia.org/wiki/Galileo_Emendabili"
+    }
+  ],
+  "references": [
+    {
+      "title": "Obelisco de São Paulo 2019 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo_2019_04.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "At Ibirapuera Park 2023 121.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Ibirapuera_Park_2023_121.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Obelisco de São Paulo - Brasil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo_-_Brasil.jpg",
+      "author": "Davi Sanchez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Obelisk of Sao Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisk_of_Sao_Paulo.jpg",
+      "author": "Lucas B. Sales (Dornicke)",
+      "license": "Public domain"
+    },
+    {
+      "title": "At Ibirapuera Park 2023 119.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Ibirapuera_Park_2023_119.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Obelisco de São Paulo 2019 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo_2019_03.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Obelisco de São Paulo, detalhe.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo,_detalhe.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Obelisco de São Paulo 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo_01.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/sao-paulo-obelisco.glb",
+  "source": "generators/sao-paulo-obelisco.ts"
+}

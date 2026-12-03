@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-oca",
+  "name": "Oca",
+  "model": "sao-paulo-oca",
+  "place": "sao-paulo",
+  "lng": -46.6554216,
+  "lat": -23.586884,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2892941",
+  "replaces": [
+    "way/27030322"
+  ]
+}

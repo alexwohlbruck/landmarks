@@ -1,0 +1,13 @@
+{
+  "id": "sao-paulo-memorial-mao",
+  "name": "Mão (Memorial da América Latina)",
+  "model": "sao-paulo-memorial-mao",
+  "place": "sao-paulo",
+  "lng": -46.665329,
+  "lat": -23.527313,
+  "bearing": 90,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q44993741",
+  "replaces": []
+}

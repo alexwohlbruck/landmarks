@@ -1,0 +1,55 @@
+{
+  "id": "hav-museo-revolucion",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "palace",
+    "historic",
+    "eclectic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Edicion Jordi - Palacio Presidencial",
+      "url": "https://commons.wikimedia.org/wiki/File:Edicion_Jordi_-_Palacio_Presidencial.jpg",
+      "author": "Edicion Jordi",
+      "license": "Public domain"
+    },
+    {
+      "title": "Aerial view of Presidential Palace and Zayas Square in Havana",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Presidential_Palace_and_Zayas_Square_in_Havana.jpg",
+      "author": "Unknown",
+      "license": "Public domain"
+    },
+    {
+      "title": "Exterior del Museo de la Revolución en La Habana 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_del_Museo_de_la_Revoluci%C3%B3n_en_La_Habana_01.jpg",
+      "author": "Luis Alvaz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Exterior del Museo de la Revolución en La Habana 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_del_Museo_de_la_Revoluci%C3%B3n_en_La_Habana_03.jpg",
+      "author": "Luis Alvaz",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hav-museo-revolucion.glb",
+  "source": "generators/hav-museo-revolucion.ts"
+}

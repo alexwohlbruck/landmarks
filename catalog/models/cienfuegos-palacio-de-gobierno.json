@@ -1,0 +1,50 @@
+{
+  "id": "cienfuegos-palacio-de-gobierno",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "palace",
+    "eclectic",
+    "dome",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cienfuegos town hall",
+      "url": "https://commons.wikimedia.org/wiki/File:Cienfuegos_town_hall.jpg",
+      "author": "Anton Zelenov",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20160320 Cuba 4856 Cienfuegos sRGB (27200268102)",
+      "url": "https://commons.wikimedia.org/wiki/File:20160320_Cuba_4856_Cienfuegos_sRGB_(27200268102).jpg",
+      "author": "Dan Lundberg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "City Hall, Cienfuegos, Cuba (11805451365)",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Cienfuegos,_Cuba_(11805451365).jpg",
+      "author": "Joe Ross",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/cienfuegos-palacio-de-gobierno.glb",
+  "source": "generators/cienfuegos-palacio-de-gobierno.ts"
+}

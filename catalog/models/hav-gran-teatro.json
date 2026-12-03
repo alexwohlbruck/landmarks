@@ -1,0 +1,61 @@
+{
+  "id": "hav-gran-teatro",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "historic",
+    "neo-baroque",
+    "opera-house"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Gran Teatro de La Habana (Jan 2014)",
+      "url": "https://commons.wikimedia.org/wiki/File:Gran_Teatro_de_La_Habana_(Jan_2014).jpg",
+      "author": "Gorupdebesanez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gran Teatro de La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Gran_Teatro_de_La_Habana.jpg",
+      "author": "Marc-Lautenbacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gran Teatro de La Habana desde el Capitolio",
+      "url": "https://commons.wikimedia.org/wiki/File:Gran_Teatro_de_La_Habana_desde_el_Capitolio.jpg",
+      "author": "Luis Alvaz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gran teatro de La Habana visto desde la calle San José",
+      "url": "https://commons.wikimedia.org/wiki/File:Gran_teatro_de_La_Habana_visto_desde_la_calle_San_Jos%C3%A9.jpg",
+      "author": "Al-Baco",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Detalle Gran Teatro de La Habana \"Alicia Alonso“ 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Detalle_Gran_Teatro_de_La_Habana_%22Alicia_Alonso%E2%80%9C_2.jpg",
+      "author": "Knomrm",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hav-gran-teatro.glb",
+  "source": "generators/hav-gran-teatro.ts"
+}

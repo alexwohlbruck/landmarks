@@ -1,0 +1,21 @@
+{
+  "id": "hav-centro-asturiano",
+  "name": "Palacio del Centro Asturiano",
+  "model": "hav-centro-asturiano",
+  "place": "havana",
+  "lng": -82.357771,
+  "lat": 23.137179,
+  "bearing": 350,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23872621",
+    "way/1203477401",
+    "way/1203477402",
+    "way/1203477403",
+    "way/1414923040",
+    "way/1414923041",
+    "way/1414923042",
+    "way/1414923043"
+  ]
+}

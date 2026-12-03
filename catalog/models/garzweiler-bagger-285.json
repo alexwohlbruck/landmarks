@@ -1,0 +1,77 @@
+{
+  "id": "garzweiler-bagger-285",
+  "file": "models/garzweiler-bagger-285.glb",
+  "detail": "models/garzweiler-bagger-285.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/garzweiler-bagger-285.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "infrastructure",
+  "tags": [
+    "bucket-wheel-excavator",
+    "mining",
+    "industrial",
+    "vehicle"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Krupp and O&K bucket-wheel excavator of 1976 with its connecting bridge and belt loader, 92 m high. It moves: shown where it stood on the mine's workshop pad when surveyed on 6 April 2025.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bagger 285 Tagebau Garzweiler DE 2018",
+      "url": "https://commons.wikimedia.org/wiki/File:Bagger_285_Tagebau_Garzweiler_DE_2018.jpg",
+      "author": "Clemens Vasters",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Digital orthophoto, 10 cm, flown 6 April 2025 (WMS_NW_DOP)",
+      "url": "https://www.wms.nrw.de/geobasis/wms_nw_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Image-based surface model bDOM50, tile 32322_5658, flown 6 April 2025",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/bdom50_las/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Schaufelradbagger 285, Tagebau Garzweiler (KuLaDig)",
+      "url": "https://www.kuladig.de/Objektansicht/BKM-20102005",
+      "author": "Norbert Gilson, LVR",
+      "license": "dl-by-de/2.0"
+    },
+    {
+      "title": "Rheinbraun 287 (sister machine)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rheinbraun_287.JPG",
+      "author": "Alf van Beem",
+      "license": "CC0"
+    },
+    {
+      "title": "Garzweiler Night (Bagger 258)",
+      "url": "https://commons.wikimedia.org/wiki/File:Garzweiler_Night.jpg",
+      "author": "ImCh",
+      "license": "Public domain"
+    },
+    {
+      "title": "Schaufelradbagger (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Schaufelradbagger",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

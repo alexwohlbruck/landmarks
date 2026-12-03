@@ -1,0 +1,77 @@
+{
+  "id": "sf-salesforce-transit-center",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "transit",
+    "bus-station",
+    "roof-garden",
+    "park",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/sf-salesforce-transit-center.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Salesforce Transit Center, San Francisco (1) 2023-07-18.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Salesforce_Transit_Center,_San_Francisco_(1)_2023-07-18.jpg",
+      "author": "The wub",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Salesforce Transit Center, San Francisco (2) 2023-07-18.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Salesforce_Transit_Center,_San_Francisco_(2)_2023-07-18.jpg",
+      "author": "The wub",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Salesforce Transit Center main entrance.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Salesforce_Transit_Center_main_entrance.jpg",
+      "author": "Fullmetal2887",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Salesforce Park and bus bridge, seen from Salesforce Tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Salesforce_Park_and_bus_bridge,_seen_from_Salesforce_Tower.jpg",
+      "author": "Fullmetal2887",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Transbay Transit Center construction from TJPA office, August 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Transbay_Transit_Center_construction_from_TJPA_office,_August_2017.jpg",
+      "author": "Pi.1415926535",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Transbay Transit Center, on the day after the opening-7168.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Transbay_Transit_Center,_on_the_day_after_the_opening-7168.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Transbay Transit Center, July 2019-7517.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Transbay_Transit_Center,_July_2019-7517.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sf-salesforce-transit-center.glb",
+  "source": "generators/sf-salesforce-transit-center.ts"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "hamburg-heinrich-hertz-turm",
+  "name": "Heinrich-Hertz-Turm",
+  "model": "hamburg-heinrich-hertz-turm",
+  "place": "hamburg",
+  "lng": 9.975812,
+  "lat": 53.563132,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q648375",
+  "replaces": [
+    "way/248543790",
+    "way/248543788",
+    "way/248543789",
+    "way/248543792",
+    "way/248543791",
+    "way/284408095",
+    "way/284408096",
+    "way/284408098",
+    "way/284408097",
+    "way/284408094",
+    "way/284408093"
+  ]
+}

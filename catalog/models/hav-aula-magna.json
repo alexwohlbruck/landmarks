@@ -1,0 +1,54 @@
+{
+  "id": "hav-aula-magna",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "SB017 Universidad Havana 3",
+      "url": "https://commons.wikimedia.org/wiki/File:SB017_Universidad_Havana_3.JPG",
+      "author": "Susanne Bollinger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SB018 Universidad Havana 4",
+      "url": "https://commons.wikimedia.org/wiki/File:SB018_Universidad_Havana_4.JPG",
+      "author": "Susanne Bollinger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aula Magna UH",
+      "url": "https://commons.wikimedia.org/wiki/File:Aula_Magna_UH.JPG",
+      "author": "Demontaud",
+      "license": "Public domain"
+    },
+    {
+      "title": "Aula magna de UH",
+      "url": "https://commons.wikimedia.org/wiki/File:Aula_magna_de_UH.JPG",
+      "author": "akasenn",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/hav-aula-magna.glb",
+  "source": "generators/hav-aula-magna.ts"
+}

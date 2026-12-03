@@ -1,0 +1,74 @@
+{
+  "id": "hav-mincom",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "modernist",
+    "public-art",
+    "relief"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Enrique Ávila González",
+      "kind": "person",
+      "role": "artist, Camilo Cienfuegos steel relief (2009 original)",
+      "url": "https://es.wikipedia.org/wiki/Enrique_%C3%81vila_Gonz%C3%A1lez"
+    }
+  ],
+  "references": [
+    {
+      "title": "Camilo Cienfuegos Havana Vas Bien Fidel",
+      "url": "https://commons.wikimedia.org/wiki/File:Camilo_Cienfuegos_Havana_Vas_Bien_Fidel.JPG",
+      "author": "Escla",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cuba 2013-01-21 (8481624442)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cuba_2013-01-21_(8481624442).jpg",
+      "author": "Guillaume Baviere",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Гавана - panoramio (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B0%D0%B2%D0%B0%D0%BD%D0%B0_-_panoramio_(5).jpg",
+      "author": "Андрей Бобровский",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Mural de Camilo Cienfuegos en Plaza de la Revolución - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Mural_de_Camilo_Cienfuegos_en_Plaza_de_la_Revoluci%C3%B3n_-_panoramio.jpg",
+      "author": "DnTrotaMundos",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Camilo Cienfuegos Plaza de la Revolucion",
+      "url": "https://commons.wikimedia.org/wiki/File:Camilo_Cienfuegos_Plaza_de_la_Revolucion.jpg",
+      "author": "Elserbio00",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Homenaje a Camilo Cienfuegos en La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Homenaje_a_Camilo_Cienfuegos_en_La_Habana.jpg",
+      "author": "Carlos Reusser Monsalvez",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hav-mincom.glb",
+  "source": "generators/hav-mincom.ts",
+  "description": "The Ministry of Communications on the Plaza de la Revolución: the bent ribbon-windowed slab and its white panel carrying Enrique Ávila González's 2009 steel portrait of Camilo Cienfuegos with \"Vas bien, Fidel\"."
+}

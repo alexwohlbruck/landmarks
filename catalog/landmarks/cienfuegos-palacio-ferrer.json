@@ -1,0 +1,15 @@
+{
+  "id": "cienfuegos-palacio-ferrer",
+  "name": "Palacio Ferrer",
+  "model": "cienfuegos-palacio-ferrer",
+  "place": "cienfuegos",
+  "lng": -80.454202,
+  "lat": 22.145832,
+  "bearing": 6.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/419736626"
+  ],
+  "wikidata": "Q141190210"
+}

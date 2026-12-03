@@ -1,0 +1,14 @@
+{
+  "id": "sf-sfo-terminal-3",
+  "name": "SFO Terminal 3",
+  "model": "sf-sfo-terminal-3",
+  "place": "san-francisco-bay-area",
+  "lng": -122.38691,
+  "lat": 37.61904,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23654700"
+  ]
+}

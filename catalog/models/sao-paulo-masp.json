@@ -1,0 +1,101 @@
+{
+  "id": "sao-paulo-masp",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "modernist",
+    "brutalist",
+    "art"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Lina Bo Bardi's art museum on Avenida Paulista: a glass-and-concrete box hung 8 m over an open plaza from two red frames, a 74 m clear span.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "MASP Brazil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MASP_Brazil.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Museu de Arte de São Paulo Assis Chateaubriand - MASP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_S%C3%A3o_Paulo_Assis_Chateaubriand_-_MASP.jpg",
+      "author": "Marcelo N Valente",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museu de Arte de São Paulo (MASP).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_S%C3%A3o_Paulo_%28MASP%29.jpg",
+      "author": "Rodrigo Soldon",
+      "license": "Public domain"
+    },
+    {
+      "title": "Underside - Museu de Arte de São Paulo DSC07428.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Underside_-_Museu_de_Arte_de_S%C3%A3o_Paulo_DSC07428.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Vista aérea de la Avenida Paulista de São Paulo 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_06.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea de la Avenida Paulista de São Paulo 09.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_09.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea de la Avenida Paulista de São Paulo 14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_14.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Escadaria do Museu de Arte de São Paulo em 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Escadaria_do_Museu_de_Arte_de_S%C3%A3o_Paulo_em_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Museu de Arte de São Paulo- MASP em 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_S%C3%A3o_Paulo-_MASP_em_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Museu de Arte de São Paulo (Exterior).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_S%C3%A3o_Paulo_%28Exterior%29.jpg",
+      "author": "Eugenio Hansen, OFS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MASP - Museu de Arte de São Paulo (2022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MASP_-_Museu_de_Arte_de_S%C3%A3o_Paulo_%282022%29.jpg",
+      "author": "Pribruder",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/sao-paulo-masp.glb",
+  "detail": "models/sao-paulo-masp.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-masp.ts"
+}

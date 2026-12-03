@@ -1,0 +1,23 @@
+{
+  "id": "sao-paulo-edificio-italia",
+  "name": "Edifício Itália",
+  "model": "sao-paulo-edificio-italia",
+  "place": "sao-paulo",
+  "lng": -46.6435766,
+  "lat": -23.5455295,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q170610",
+  "replaces": [
+    "way/421215442",
+    "way/251211619",
+    "way/421215400",
+    "way/457506927",
+    "way/457506928",
+    "way/457506929",
+    "way/457506930",
+    "way/457506931",
+    "way/457506932"
+  ]
+}

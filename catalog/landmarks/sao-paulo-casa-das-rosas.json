@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-casa-das-rosas",
+  "name": "Casa das Rosas",
+  "model": "sao-paulo-casa-das-rosas",
+  "place": "sao-paulo",
+  "lng": -46.6451964,
+  "lat": -23.5711268,
+  "bearing": 43,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q8341735",
+  "replaces": [
+    "way/301601819"
+  ]
+}

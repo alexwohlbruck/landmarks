@@ -1,0 +1,17 @@
+{
+  "id": "hav-focsa",
+  "name": "Edificio FOCSA",
+  "model": "hav-focsa",
+  "place": "havana",
+  "lng": -82.384238,
+  "lat": 23.142966,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/23866811",
+    "way/906964160",
+    "relation/19346821"
+  ],
+  "wikidata": "Q5426832"
+}

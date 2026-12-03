@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-monumento-as-bandeiras",
+  "name": "Monumento às Bandeiras",
+  "model": "sao-paulo-monumento-as-bandeiras",
+  "place": "sao-paulo",
+  "lng": -46.6606871,
+  "lat": -23.5800516,
+  "bearing": 315,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q2916105",
+  "replaces": [
+    "way/1068372310"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "hav-capitanes-generales",
+  "name": "Palacio de los Capitanes Generales",
+  "model": "hav-capitanes-generales",
+  "place": "havana",
+  "lng": -82.3502165,
+  "lat": 23.1399813,
+  "bearing": 339,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q3844986",
+  "replaces": [
+    "relation/161499"
+  ]
+}

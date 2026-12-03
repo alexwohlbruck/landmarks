@@ -1,0 +1,101 @@
+{
+  "id": "sao-paulo-monumento-a-independencia",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "monument",
+    "sculpture",
+    "granite",
+    "bronze",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Ettore Ximenes",
+      "kind": "person",
+      "role": "artist, Monumento à Independência",
+      "url": "https://en.wikipedia.org/wiki/Ettore_Ximenes"
+    }
+  ],
+  "references": [
+    {
+      "title": "Monumento à Independência e Riacho do Ipiranga.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_e_Riacho_do_Ipiranga.jpg",
+      "author": "Igor Rando",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento à Independência 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_02.jpg",
+      "author": "Zé Carlos Barretta",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Monumento à Independência 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_2.jpg",
+      "author": "Arimart",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento à Independência 11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_11.jpg",
+      "author": "Arimart",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento à Independência 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_6.jpg",
+      "author": "Arimart",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento à Independência do Brasil (4266937541).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_do_Brasil_(4266937541).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Monumento à Independência do Brasil, São Paulo (SP).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_do_Brasil,_S%C3%A3o_Paulo_(SP).jpg",
+      "author": "Marcos Elias de Oliveira Júnior",
+      "license": "CC0"
+    },
+    {
+      "title": "Monumento à Independência- Estátua.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia-_Est%C3%A1tua.JPG",
+      "author": "Isangela Borges",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento à Independência 13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_13.jpg",
+      "author": "Arimart",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento à Independência do Brasil - São Paulo - 20231219141100 - 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_do_Brasil_-_S%C3%A3o_Paulo_-_20231219141100_-_4.jpg",
+      "author": "Ederporto",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-monumento-a-independencia.glb",
+  "detail": "models/sao-paulo-monumento-a-independencia.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-monumento-a-independencia.ts"
+}

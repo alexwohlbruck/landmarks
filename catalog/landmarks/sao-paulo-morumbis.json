@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-morumbis",
+  "name": "MorumBIS",
+  "model": "sao-paulo-morumbis",
+  "place": "sao-paulo",
+  "lng": -46.72013,
+  "lat": -23.600091,
+  "bearing": 354,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q821761",
+  "replaces": [
+    "relation/9943539"
+  ]
+}

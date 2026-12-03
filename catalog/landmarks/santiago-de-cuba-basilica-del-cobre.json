@@ -1,0 +1,19 @@
+{
+  "id": "santiago-de-cuba-basilica-del-cobre",
+  "name": "Basílica del Cobre",
+  "model": "santiago-de-cuba-basilica-del-cobre",
+  "place": "santiago-de-cuba",
+  "lng": -75.9490847,
+  "lat": 20.0507276,
+  "bearing": 47,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q4868427",
+  "replaces": [
+    "way/236331992",
+    "way/236331993",
+    "way/243198025",
+    "way/1263233649",
+    "way/1263233650"
+  ]
+}

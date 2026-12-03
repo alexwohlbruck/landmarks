@@ -1,0 +1,52 @@
+{
+  "id": "sao-paulo-mosteiro-de-sao-bento",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "monastery",
+    "basilica",
+    "church",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Igreja de São Bento, São Paulo, SP - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Bento,_S%C3%A3o_Paulo,_SP_-_panoramio.jpg",
+      "author": "Paulo JC Nogueira",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Werner Haberkorn - Vista parcial do Mosteiro de São Bento. São Paulo-SP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Werner_Haberkorn_-_Vista_parcial_do_Mosteiro_de_S%C3%A3o_Bento._S%C3%A3o_Paulo-SP.jpg",
+      "author": "Werner Haberkorn / Fotolabor / Museu Paulista",
+      "license": "Public domain"
+    },
+    {
+      "title": "Avenida Prestes Maia cruzando a cidade de SP (vista do Edifício Altino Arantes) - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Avenida_Prestes_Maia_cruzando_a_cidade_de_SP._A_esquerda,_o_edif%C3%ADcio_Mirante_do_Vale,_no_centro_o_Mosteiro_de_S%C3%A3o_Bento_e_a_direita_o_edif%C3%ADcio_colorido_da_Galeria_Pag%C3%A9_vista_do_Edif%C3%ADcio_Altino_Arantes_-_panoramio.jpg",
+      "author": "MARCO AURÉLIO ESPARZA",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/sao-paulo-mosteiro-de-sao-bento.glb",
+  "detail": "models/sao-paulo-mosteiro-de-sao-bento.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-mosteiro-de-sao-bento.ts"
+}

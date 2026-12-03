@@ -1,0 +1,88 @@
+{
+  "id": "sao-paulo-monumento-as-bandeiras",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "sculpture",
+    "public-art",
+    "granite",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Victor Brecheret",
+      "kind": "person",
+      "role": "artist, Monumento às Bandeiras",
+      "url": "https://en.wikipedia.org/wiki/Victor_Brecheret"
+    }
+  ],
+  "references": [
+    {
+      "title": "Monumento a las Banderas, São Paulo, Brasil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_a_las_Banderas,_S%C3%A3o_Paulo,_Brasil.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Monumento às Bandeiras 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0s_Bandeiras_01.jpg",
+      "author": "Dornicke (Lucas B. Salles)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Monumento às Bandeiras 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0s_Bandeiras_2.JPG",
+      "author": "Henrique Boney",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Monumento às Bandeiras .JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0s_Bandeiras_.JPG",
+      "author": "Eugenio Hansen, OFS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento às Bandeiras visto por trás.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0s_Bandeiras_visto_por_tr%C3%A1s.jpg",
+      "author": "CiclistaSP",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento às Bandeiras pela sua frente esquerda.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0s_Bandeiras_pela_sua_frente_esquerda.jpg",
+      "author": "CiclistaSP",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monumento às Bandeiras Ibirapuera São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0s_Bandeiras_Ibirapuera_S%C3%A3o_Paulo.jpg",
+      "author": "Tania Parejo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Werner Haberkorn - Monumento às Bandeiras. São Paulo-SP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Werner_Haberkorn_-_Monumento_%C3%A0s_Bandeiras._S%C3%A3o_Paulo-SP.jpg",
+      "author": "Werner Haberkorn / Fotolabor / Museu Paulista",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/sao-paulo-monumento-as-bandeiras.glb",
+  "detail": "models/sao-paulo-monumento-as-bandeiras.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-monumento-as-bandeiras.ts"
+}

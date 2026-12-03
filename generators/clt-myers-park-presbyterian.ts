@@ -35,8 +35,10 @@
  * on its east wall, and east of that a small gable with a traceried window
  * over its own gabled porch. West of the nave: a second square tower with a
  * round-arched door and fanlight; a gabled link; a gable with a gridded
- * pointed window between stacked pairs and an open gabled porch with steps;
- * and Oxford Hall, a big hall turned 45° to the rest with a steep shingled
+ * pointed window between stacked pairs, and on the canted corner beside it
+ * a four-light window over a gabled porch turned 45° to the gable, open
+ * under a pointed arch, with steps up to the doors inside; and Oxford
+ * Hall, a big hall turned 45° to the rest with a steep shingled
  * gable, a tall round-headed gridded window over a door and step, buttress
  * walls at its corners, and low flat-roofed wings with rooftop monitors.
  * North: a two-storey flat-roofed wing with doors on both sides and the
@@ -463,18 +465,66 @@ function build() {
     flatShape(win, f, pointed(sc, 2.8, Z(11.2), Z(17.4), 6), 0.06)
     tracery(trim, f, sc, 2.8, Z(11.2), Z(17.4), 3, 'pointed', [Z(13.4), Z(15.4)], 0.14)
     for (const d of [-3.2, 3.2]) for (const [z0, z1] of [[11.4, 13.4], [14.6, 16.6]]) crossWindow(trim, win, f, sc + d, 1.3, Z(z0), Z(z1))
-    gabledXY(-99.5, 4.4, -96.5, 7.6, 'y', 0, Z(13.2), Z(15.0), stone, slate, { over: 0.25, ends: [true, false] })
-    const pf = faceY(4.4, -1), ps = sAt(pf, [-98.0, 4.4])
-    extrudeShape(trim, pf, [[ps - 1.65, Z(13.2)], [ps, Z(15.2)], [ps + 1.65, Z(13.2)], [ps + 1.2, Z(13.2)], [ps, Z(14.7)], [ps - 1.2, Z(13.2)]], 0, 0.2)
-    onGround([door], GROUND, () => flatShape(door, pf, pointed(ps, 2.0, GROUND, Z(12.4), 5), 0.06))
-    onGround([trim], GROUND, () => box(trim, trim, -99.3, 3.4, -96.7, 4.4, 0, GROUND + 0.3, 0.04), 0.35) // step clearance over the coarse terrain fill
+  }
+  {
+    // part 1208917838: the canted corner east of that gable, a four-light window high on it over the
+    // porch, which stands square to the canted wall (turned 45° to the gable), as the campus model has it
+    const c0: XY = [-99.9, 7.7], c1: XY = [-96.5, 11.0], cw = edgeFace(c0, c1), mid: XY = [(c0[0] + c1[0]) / 2, (c0[1] + c1[1]) / 2], sc = sAt(cw, mid)
+    framed(trim, win, cw, sc - 1.2, Z(15.65), sc + 1.2, Z(17.45), 0.2)
+    tracery(trim, cw, sc, 2.4, Z(15.65), Z(17.45), 4, 'flat', [Z(16.25), Z(16.85)], 0.12)
+    // the porch, open under a pointed arch: 4.3 m wide, 3.5 m deep, solid side walls and a low roof
+    // behind a stone gable front with corner piers. Inside, a floor 0.65 m up and the glazed double
+    // doors with a transom on the canted wall; in front, three steps between low cheek walls
+    // (campus model: risers at 3.5, 3.87, 4.23 and 4.6 m out, 0.64 m in all, 3.4 m wide).
+    const D = 3.6, Wd = 4.3, hw = Wd / 2, eave = Z(14.5), ridge = Z(15.45), peak = Z(16.9), floor = 0.65
+    const f: Frame = { cx: mid[0] + cw.n[0] * (D / 2 - 0.1), cy: mid[1] + cw.n[1] * (D / 2 - 0.1), a: Math.atan2(cw.n[1], cw.n[0]) }
+    const P = (u: number, v: number, z: number): V3 => { const q = at(f, u, v); return [q[0], q[1], z] }
+    const block = (u0: number, u1: number, v0: number, v1: number) => ccw([at(f, u0, v0), at(f, u1, v0), at(f, u1, v1), at(f, u0, v1)])
+    for (const s of [-1, 1]) prism(stone, null, block(-D / 2, D / 2 - 0.3, s * (hw - 0.35), s * hw), 0, eave)
+    const ro = 0.25, ue = D / 2 - 0.2, ze = eave - ro * (ridge - eave) / hw
+    for (const s of [-1, 1]) {
+      const n = dir(f, 0, s), k = (ridge - eave) / hw
+      qf(slate, P(-D / 2, s * (hw + ro), ze), P(ue, s * (hw + ro), ze), P(ue, 0, ridge), P(-D / 2, 0, ridge), [n[0] * k, n[1] * k, 1])
+    }
+    qf(stone, P(-D / 2, -hw, eave), P(ue, -hw, eave), P(ue, hw, eave), P(-D / 2, hw, eave), [0, 0, -1]) // the porch ceiling
+    // the gable front, in two halves either side of the arch
+    const pf = sideFace(f, [1, 0], D / 2), w = 2.8, zs = Z(12.2), apex = zs + w * Math.sin(Math.PI / 3)
+    const arcL: XY[] = [], arcR: XY[] = []
+    for (let k = 0; k <= 5; k++) {
+      const t = Math.PI - (k / 5) * (Math.PI / 3)
+      arcL.push([w / 2 + w * Math.cos(t), zs + w * Math.sin(t)])
+      arcR.push([-(w / 2 + w * Math.cos(t)), zs + w * Math.sin(t)])
+    }
+    extrudeShape(stone, pf, [[-hw, 0], [-w / 2, 0], ...arcL, [0, peak], [-hw, eave]], -0.68, 0)
+    extrudeShape(stone, pf, [[hw, 0], [hw, eave], [0, peak], ...arcR.slice().reverse(), [w / 2, 0]], -0.68, 0)
+    extrudeShape(trim, pf, [[-hw - 0.15, eave], [0, peak + 0.3], [hw + 0.15, eave], [hw - 0.4, eave], [0, peak - 0.25], [-hw + 0.4, eave]], 0, 0.15)
+    // the pale stone band round the arch
+    const band = (r0: number, r1: number) => {
+      const o: XY[] = [[-w / 2 - r1, 0], [-w / 2 - r0, 0]]
+      for (let k = 0; k <= 5; k++) { const t = Math.PI - (k / 5) * (Math.PI / 3); o.push([w / 2 + (w + r0) * Math.cos(t), zs + (w + r0) * Math.sin(t)]) }
+      o.push([0, apex + r1])
+      for (let k = 5; k >= 0; k--) { const t = Math.PI - (k / 5) * (Math.PI / 3); o.push([w / 2 + (w + r1) * Math.cos(t), zs + (w + r1) * Math.sin(t)]) }
+      return o
+    }
+    const half = band(0, 0.3)
+    flatShape(trim, pf, half, 0.03)
+    flatShape(trim, pf, half.map(([s, z]) => [-s, z] as XY), 0.03)
+    for (const v of [-hw, hw]) prism(stone, trim, chamfer(block(D / 2 - 0.5, D / 2 + 0.3, v - Math.sign(v) * 0.45, v + Math.sign(v) * 0.15), 0.05), 0, Z(14.2))
+    // floor, steps and cheek walls, and the doors, all set on the entrance's own ground
+    onGround([stone, trim], GROUND, () => {
+      prism(stone, trim, block(-D / 2 + 0.05, D / 2 - 0.3, -(hw - 0.35), hw - 0.35), 0, GROUND + floor)
+      prism(trim, trim, block(D / 2 - 0.7, D / 2, -w / 2, w / 2), 0, GROUND + floor)
+      ;[[0.37, 0.48], [0.73, 0.31], [1.1, 0.14]].forEach(([d, h]) => prism(trim, trim, block(D / 2 - 0.05, D / 2 + d, -1.7, 1.7), 0, GROUND + h))
+      for (const s of [-1, 1]) prism(stone, trim, block(D / 2 - 0.05, D / 2 + 1.45, s * 1.7, s * 2.2), 0, GROUND + floor + 0.25)
+    })
+    doorway(trim, door, win, cw, sc, 2.3, GROUND, GROUND + 2.4, 'flat', 0.25, floor)
   }
   // part 1208917834: the long low wing, flat, with its rooftop monitors
   const low: XY[] = [[-123.0, 35.4], [-125.0, 33.4], [-125.0, 27.7], [-126.1, 23.6], [-111.6, 9.1], [-109.7, 7.4], [-109.9, 14.0], [-106.7, 14.2], [-103.7, 17.2], [-103.7, 20.5], [-96.8, 20.6], [-96.8, 21.9], [-91.7, 22.1], [-86.2, 22.3], [-86.2, 27.1], [-96.8, 26.8], [-96.9, 39.1], [-89.1, 47.2], [-96.9, 54.7], [-116.5, 34.7], [-117.2, 35.4]]
   flatBlock(stone, trim, flat, low, Z(18.8))
   flatBlock(stone, trim, flat, [[-125.1, -4.4], [-123.7, -5.7], [-120.2, -5.9], [-115.7, -1.2], [-115.8, 2.5], [-117.0, 3.6]], Z(18.0)) // part 1208917833
   flatBlock(stone, trim, flat, [[-96.9, 54.7], [-91.4, 54.5], [-89.4, 52.5], [-89.1, 47.2]], Z(14.0)) // part 1208917835
-  flatBlock(stone, trim, flat, [[-99.9, 7.7], [-96.5, 11.0], [-99.9, 10.7]], Z(18.0)) // part 1208917838
+  flatBlock(stone, trim, flat, [[-99.9, 7.7], [-96.5, 11.0], [-99.9, 10.7]], Z(18.5)) // part 1208917838, up to the gable's eaves
   for (const ring of [
     [[-109.0, 24.6], [-114.1, 19.4], [-112.4, 17.8], [-107.4, 23.0]],
     [[-112.6, 30.6], [-118.6, 24.5], [-117.0, 22.9], [-111.0, 29.0]],

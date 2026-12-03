@@ -1,0 +1,48 @@
+{
+  "id": "trinidad-santisima-trinidad",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Iglesia Parroquial de la Santísima Trinidad 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_Parroquial_de_la_Sant%C3%ADsima_Trinidad_2024.jpg",
+      "author": "Dudva",
+      "license": "CC0"
+    },
+    {
+      "title": "Plaza Mayor - Trinidad - 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_-_Trinidad_-_01.jpg",
+      "author": "Maesi64",
+      "license": "CC0"
+    },
+    {
+      "title": "Plaza Mayor (Trinidad)",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_(Trinidad).jpg",
+      "author": "Schwarzenfelder",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/trinidad-santisima-trinidad.glb",
+  "source": "generators/trinidad-santisima-trinidad.ts"
+}

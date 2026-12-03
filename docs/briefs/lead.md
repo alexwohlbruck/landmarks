@@ -59,6 +59,10 @@ named. Write the list with ids, names, coordinates and one line on why to
 `<scratch>/<prefix>/plan.md`. Aim for 30 to 50 in a big city. Keep a list of
 candidates you didn't build, with reasons, for the PR.
 
+List one model per freestanding building: an airport's concourses and
+satellites, a campus's halls, a stadium and its separate garage are
+separate entries, even when one builder makes them all.
+
 Before starting builders, choose the stable `place` IDs for the batch. Add and
 commit missing `catalog/places/` records, including parents, first. Supply the
 IDs and contributor identities to builders. Every AI credit must have a separate
@@ -71,8 +75,11 @@ example, Alex Wohlbruck (`github: "alexwohlbruck"`) and Claude
 ## 2. Build with sub-agents
 
 Start builder sub-agents in the background, **at most three running at
-once**, each with three to six related landmarks. Group them by area or
-type, and give the tallest or most famous landmark its own builder. Each
+once**, each working on **one or two landmarks at a time**. Give a builder
+its next one or two when the last pass review, and keep related landmarks
+with the same builder. Every model meets "The detail bar" in `STYLE.md`;
+a builder handed a long list trims effort, and the models come out plainer
+than ones built alone. Each
 prompt is the contents of `docs/briefs/builder.md` followed by its
 assignment block: `WT`, `SCRATCH`, the venv path, the prefix, and the
 landmarks with id, name, coordinates and notes. Add notes for the city:
@@ -103,6 +110,11 @@ Send a model back to the same builder, with specific fixes, when:
 - the silhouette, crown or proportions don't match the photos;
 - the colours aren't the real ones;
 - features that make it recognisable are missing;
+- it falls short of "The detail bar" in `STYLE.md`: secondary features on
+  the builder's feature list are missing without a reason, the low model
+  leaves most of the budget unused on a landmark with the features to fill
+  it, the detail GLB is missing where the bar asks for one, or the detail
+  GLB is finer than the bar allows;
 - it reads as boxes or noise at phone size;
 - anything sticks past an edge;
 - the facade uses per-floor stripes or dot grids;

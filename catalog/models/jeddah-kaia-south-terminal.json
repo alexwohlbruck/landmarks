@@ -1,0 +1,52 @@
+{
+  "id": "jeddah-kaia-south-terminal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern",
+    "tensile-structure"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "King Abdul Aziz International Airport - South Terminal (2020-02-16)",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdul_Aziz_International_Airport_-_South_Terminal_(2020-02-16).jpeg",
+      "author": "Amineshaker",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "King Abdul Aziz International Airport - South Terminal (2020-02-16) 09 16 33 041000",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdul_Aziz_International_Airport_-_South_Terminal_(2020-02-16)_09_16_33_041000.jpeg",
+      "author": "Amineshaker",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "King Abdul Aziz International Airport- South Terminal and Terminal 1 (2020-02-16)",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdul_Aziz_International_Airport-_South_Terminal_and_Terminal_1_(2020-02-16).jpeg",
+      "author": "Amineshaker",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/jeddah-kaia-south-terminal.detail.glb",
+  "detailZoom": 16,
+  "file": "models/jeddah-kaia-south-terminal.glb",
+  "source": "generators/jeddah-kaia-south-terminal.ts"
+}

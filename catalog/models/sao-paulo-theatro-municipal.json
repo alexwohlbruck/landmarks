@@ -1,0 +1,88 @@
+{
+  "id": "sao-paulo-theatro-municipal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "opera-house",
+    "historic",
+    "eclectic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Teatro Municipal de São Paulo 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_8.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Teatro Municipal Side in São Paulo City cropped version.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_Side_in_S%C3%A3o_Paulo_City_cropped_version.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Theatro Municipal de São Paulo visto do topo do Edifício Matarazzo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Theatro_Municipal_de_S%C3%A3o_Paulo_visto_do_topo_do_Edif%C3%ADcio_Matarazzo.jpg",
+      "author": "Alana31415926",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Theatro Municipal de São Paulo visto a partir do Edifício Alexandre Mackenzie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Theatro_Municipal_de_S%C3%A3o_Paulo_visto_a_partir_do_Edif%C3%ADcio_Alexandre_Mackenzie.jpg",
+      "author": "Matheus Carvalho Teixeira",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Teatro Municipal de São Paulo - São Paulo - 20220726095955.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_-_S%C3%A3o_Paulo_-_20220726095955.jpg",
+      "author": "Donatas Dabravolskas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Theatro Municipal de São Paulo under a cloudy sky.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Theatro_Municipal_de_S%C3%A3o_Paulo_under_a_cloudy_sky.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Facade of the Theatro Municipal de São Paulo at night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Theatro_Municipal_de_S%C3%A3o_Paulo_at_night.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Theatro Municipal de São Paulo (16-06-2024).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Theatro_Municipal_de_S%C3%A3o_Paulo_(16-06-2024).jpg",
+      "author": "Lucassilva.123lucasa",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Teatro Municipal de São Paulo - São Paulo - 20220726100111.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_-_S%C3%A3o_Paulo_-_20220726100111.jpg",
+      "author": "Donatas Dabravolskas",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-theatro-municipal.glb",
+  "detail": "models/sao-paulo-theatro-municipal.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-theatro-municipal.ts"
+}

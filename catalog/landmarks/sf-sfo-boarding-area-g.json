@@ -1,0 +1,14 @@
+{
+  "id": "sf-sfo-boarding-area-g",
+  "name": "SFO International Boarding Area G",
+  "model": "sf-sfo-boarding-area-g",
+  "place": "san-francisco-bay-area",
+  "lng": -122.390956,
+  "lat": 37.6176185,
+  "bearing": 298,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/25373322"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hav-minfar",
+  "name": "Ministerio de las Fuerzas Armadas Revolucionarias",
+  "model": "hav-minfar",
+  "place": "havana",
+  "lng": -82.3842465,
+  "lat": 23.1218677,
+  "bearing": 18.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/252175228",
+    "way/1204403186",
+    "way/1204403187",
+    "way/1204403188"
+  ]
+}

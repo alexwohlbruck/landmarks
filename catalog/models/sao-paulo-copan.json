@@ -1,0 +1,95 @@
+{
+  "id": "sao-paulo-copan",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "residential",
+    "skyscraper",
+    "modernist",
+    "oscar-niemeyer",
+    "brise-soleil"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Edifício Copan, SP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan,_SP.jpg",
+      "author": "Dornicke (Lucas B. Salles)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Copan Building (233116673).jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copan_Building_(233116673).jpeg",
+      "author": "Francisco Anzola",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Edifício Copan - frente.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan_-_frente.jpg",
+      "author": "Pablo Trincado",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copan 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copan_2.jpg",
+      "author": "Mark Hillary",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Edifício Copan - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan_-_panoramio.jpg",
+      "author": "CORRETOR-CARVALHO",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Edifício Copan, São Paulo, Brazil (Unsplash).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan,_S%C3%A3o_Paulo,_Brazil_(Unsplash).jpg",
+      "author": "Odair Faléco",
+      "license": "CC0"
+    },
+    {
+      "title": "Edifício Copan (3407213185).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan_(3407213185).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Edifício Copan (3408006176).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan_(3408006176).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "COPAN Building (2480986863).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:COPAN_Building_(2480986863).jpg",
+      "author": "Francisco Anzola",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "São Paulo - Terraço Itália",
+      "url": "https://www.flickr.com/photos/30578078@N00/1815935883",
+      "author": "Andre Deak",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/sao-paulo-copan.glb",
+  "detail": "models/sao-paulo-copan.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-copan.ts"
+}

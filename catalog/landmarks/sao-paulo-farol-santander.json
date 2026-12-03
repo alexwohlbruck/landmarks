@@ -1,0 +1,19 @@
+{
+  "id": "sao-paulo-farol-santander",
+  "name": "Farol Santander",
+  "model": "sao-paulo-farol-santander",
+  "place": "sao-paulo",
+  "lng": -46.6340991,
+  "lat": -23.5457763,
+  "bearing": 42,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q169420",
+  "replaces": [
+    "way/191607149",
+    "way/425691323",
+    "way/425691380",
+    "way/425691363",
+    "way/425691378"
+  ]
+}

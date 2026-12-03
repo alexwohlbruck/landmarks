@@ -1,0 +1,61 @@
+{
+  "id": "hav-san-francisco-de-asis",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "church",
+    "basilica",
+    "bell-tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Basilica Menor de San Francisco de Asis in Havana 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_Menor_de_San_Francisco_de_Asis_in_Havana_2016.jpg",
+      "author": "Eric Weingart",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Basilica Menor de San Francisco de Asis (Havana)",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_Menor_de_San_Francisco_de_Asis_(Havana).jpg",
+      "author": "Dudva",
+      "license": "CC0"
+    },
+    {
+      "title": "Basilica Menor de San Francisco de Asis (3213210113)",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_Menor_de_San_Francisco_de_Asis_(3213210113).jpg",
+      "author": "Tony Hisgett",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Iglesia de San Francisco de Asís",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Francisco_de_As%C3%ADs_.jpg",
+      "author": "Brian Snelson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Basilica Menor de San Francisco de Asis in havana",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_Menor_de_San_Francisco_de_Asis_in_havana.JPG",
+      "author": "Callelinea",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hav-san-francisco-de-asis.glb",
+  "source": "generators/hav-san-francisco-de-asis.ts"
+}

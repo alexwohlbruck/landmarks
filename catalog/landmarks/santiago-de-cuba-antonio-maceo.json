@@ -1,0 +1,12 @@
+{
+  "id": "santiago-de-cuba-antonio-maceo",
+  "name": "Monumento a Antonio Maceo",
+  "model": "santiago-de-cuba-antonio-maceo",
+  "place": "santiago-de-cuba",
+  "lng": -75.815681,
+  "lat": 20.038842,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}

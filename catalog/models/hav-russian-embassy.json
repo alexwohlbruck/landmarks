@@ -1,0 +1,49 @@
+{
+  "id": "hav-russian-embassy",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "embassy",
+    "constructivist",
+    "brutalist",
+    "soviet"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Russian Embassy in Havana, Cuba LCCN2010639015",
+      "url": "https://commons.wikimedia.org/wiki/File:Russian_Embassy_in_Havana,_Cuba_LCCN2010639015.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Russian embassy in Havana",
+      "url": "https://commons.wikimedia.org/wiki/File:Russian_embassy_in_Havana.jpg",
+      "author": "Panther",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Embajada rusa en La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Embajada_rusa_en_La_Habana.jpg",
+      "author": "Balaenicactus",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/hav-russian-embassy.glb",
+  "source": "generators/hav-russian-embassy.ts"
+}

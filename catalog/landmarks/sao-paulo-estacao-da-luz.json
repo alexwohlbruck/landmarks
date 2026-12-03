@@ -1,0 +1,19 @@
+{
+  "id": "sao-paulo-estacao-da-luz",
+  "name": "Estação da Luz",
+  "model": "sao-paulo-estacao-da-luz",
+  "place": "sao-paulo",
+  "lng": -46.63527,
+  "lat": -23.53516,
+  "bearing": 15.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2983699",
+  "replaces": [
+    "way/8105832",
+    "way/453409290",
+    "way/1466919862",
+    "way/1466919858",
+    "way/1466919863"
+  ]
+}

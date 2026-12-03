@@ -1,0 +1,13 @@
+{
+  "id": "garzweiler-bagger-285",
+  "name": "Bagger 285",
+  "model": "garzweiler-bagger-285",
+  "place": "garzweiler-surface-mine",
+  "lng": 6.47196,
+  "lat": 51.051315,
+  "bearing": 133.1,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q57837074",
+  "replaces": []
+}

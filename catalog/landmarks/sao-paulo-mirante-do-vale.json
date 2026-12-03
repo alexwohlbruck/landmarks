@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-mirante-do-vale",
+  "name": "Edifício Mirante do Vale",
+  "model": "sao-paulo-mirante-do-vale",
+  "place": "sao-paulo",
+  "lng": -46.6353882,
+  "lat": -23.5421864,
+  "bearing": 24.1,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q42258",
+  "replaces": [
+    "way/182007184"
+  ]
+}

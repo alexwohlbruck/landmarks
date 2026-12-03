@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-memorial-parlatino",
+  "name": "Parlamento Latino-Americano (Memorial da América Latina)",
+  "model": "sao-paulo-memorial-parlatino",
+  "place": "sao-paulo",
+  "lng": -46.663495,
+  "lat": -23.526787,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/171487609",
+    "way/520834177"
+  ]
+}

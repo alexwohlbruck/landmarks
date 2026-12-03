@@ -1,0 +1,16 @@
+{
+  "id": "hav-teatro-nacional",
+  "name": "Teatro Nacional de Cuba",
+  "model": "hav-teatro-nacional",
+  "place": "havana",
+  "lng": -82.3880544,
+  "lat": 23.125724,
+  "bearing": 28.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6978918",
+  "replaces": [
+    "way/328266465",
+    "way/755777808"
+  ]
+}

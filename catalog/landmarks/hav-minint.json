@@ -1,0 +1,14 @@
+{
+  "id": "hav-minint",
+  "name": "Ministerio del Interior",
+  "model": "hav-minint",
+  "place": "havana",
+  "lng": -82.3862671,
+  "lat": 23.1256994,
+  "bearing": 19,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23876196"
+  ]
+}

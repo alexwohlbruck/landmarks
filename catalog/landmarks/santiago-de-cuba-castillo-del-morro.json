@@ -1,0 +1,15 @@
+{
+  "id": "santiago-de-cuba-castillo-del-morro",
+  "name": "Castillo de San Pedro de la Roca (El Morro)",
+  "model": "santiago-de-cuba-castillo-del-morro",
+  "place": "santiago-de-cuba",
+  "lng": -75.870129,
+  "lat": 19.9685323,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q910189",
+  "replaces": [
+    "relation/20345825"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "jeddah-kaia-north-terminal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "King Abdulaziz International Airport - North Terminal 1",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_-_North_Terminal_1.jpg",
+      "author": "Tahir mq",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "King Abdulaziz International Airport - North Terminal 2",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_-_North_Terminal_2.jpg",
+      "author": "Tahir mq",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "King Abdulaziz International Airport - North Terminal 3",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_-_North_Terminal_3.jpg",
+      "author": "Tahir mq",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "King Abdulaziz International Airport - North Terminal 4",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_-_North_Terminal_4.jpg",
+      "author": "Tahir mq",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/jeddah-kaia-north-terminal.detail.glb",
+  "detailZoom": 16,
+  "file": "models/jeddah-kaia-north-terminal.glb",
+  "source": "generators/jeddah-kaia-north-terminal.ts"
+}

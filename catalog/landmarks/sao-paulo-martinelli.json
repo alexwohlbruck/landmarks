@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-martinelli",
+  "name": "Edifício Martinelli",
+  "model": "sao-paulo-martinelli",
+  "place": "sao-paulo",
+  "lng": -46.6352373,
+  "lat": -23.5455242,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q6777115",
+  "replaces": [
+    "way/191607150"
+  ]
+}

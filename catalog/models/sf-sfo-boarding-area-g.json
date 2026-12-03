@@ -1,0 +1,45 @@
+{
+  "id": "sf-sfo-boarding-area-g",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aerial view of San Francisco International Airport dllu",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_San_Francisco_International_Airport_dllu.jpg",
+      "author": "Daniel L. Lu",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Aerial view of San Francisco International Airport station, April 2018",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_San_Francisco_International_Airport_station,_April_2018.jpg",
+      "author": "Daniel L. Lu",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/sf-sfo-boarding-area-g.detail.glb",
+  "detailZoom": 16,
+  "file": "models/sf-sfo-boarding-area-g.glb",
+  "source": "generators/sf-sfo-boarding-area-g.ts"
+}

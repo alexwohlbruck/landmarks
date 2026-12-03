@@ -41,7 +41,11 @@ rules exactly.
    - night material names (`window*`, `entrance`, `lamp*`; glass stays dark);
    - "Reworking an approved model" and "Rejected looks";
    - "Building a famous or intricate model", and the coaster section for a
-     ride.
+     ride;
+   - "The detail bar": the same detail for every model, however many
+     landmarks you have. List each landmark's features before modelling,
+     build a detail GLB where the bar says so, and don't trim effort to get
+     through a list.
 2. `WT/docs/reference.md`: the frame contract (+Y up, -Z north, +X east, metres,
    origin at the anchor on the ground) and what `replaces` must list.
 3. `WT/docs/evidence.md`: what sources you may use, and the lidar rules.
@@ -107,6 +111,12 @@ Don't delete other builders' files.
 
 ## Build, check, iterate
 
+**One building per model.** If your assignment covers several buildings
+that stand apart (joined only underground, by a people mover, or not at
+all), build each as its own model with its own id, anchor and `replaces`;
+one generator may write all of them. Wings and piers that meet above ground
+stay in one model. Tell the lead which ids you made.
+
 - `cd WT && bun generators/<id>.ts`, then `bun run preview <id>`. It writes
   every review view, including 200 px and 80 px, into `WT/preview/<id>/`.
 - Render from a photo's own side with
@@ -123,8 +133,9 @@ Don't delete other builders' files.
 - Budget: `bun tools/glb-stats.ts <id>`. At most 5,000 triangles (6,500 if
   the model is complex), 250 KB, and six materials. Lowest point at y = 0.
 - Terrain: `bun tools/terrain.ts check <id>` (after the placement is in
-  the catalog, or with `--lng --lat --bearing`). It must print `ok`. If it
-  reports buried tops, follow "The map's terrain" in `docs/evidence.md`,
+  the catalog, or with `--lng --lat --bearing`). It must print `ok` twice.
+  If it reports buried tops or a floating base, follow "The map's terrain"
+  in `docs/evidence.md`,
   and put the check's last result in your report.
 - Unlisted buildings: `bun tools/overlap.ts <id>` (after the placement is
   in the catalog). It lists every OSM `building` or `building:part` the
@@ -257,7 +268,9 @@ The header comment is the permanent record. It lists:
 
 Per landmark, plainly:
 
-- triangles and bytes;
+- the feature list from "The detail bar", each item marked modelled (low,
+  detail or both) or left out with the reason;
+- triangles and bytes, for the low and the detail model;
 - the placement fields;
 - the paths of the contact renders (including 200 px and 80 px) and the
   photo comparisons;

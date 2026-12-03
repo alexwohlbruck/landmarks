@@ -1,0 +1,88 @@
+{
+  "id": "sao-paulo-sesc-pompeia",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "brutalist",
+    "concrete",
+    "sports",
+    "lina-bo-bardi"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "SESC Pompeia - São Paulo - 20220726143144.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SESC_Pompeia_-_S%C3%A3o_Paulo_-_20220726143144.jpg",
+      "author": "Joalpe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SESCPompeia.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SESCPompeia.jpg",
+      "author": "Thomas Hobbs",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Lina Bo Bardi, SESC Pompéia (5391718290).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lina_Bo_Bardi,_SESC_Pomp%C3%A9ia_(5391718290).jpg",
+      "author": "paulisson miura",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Passarelas do Sesc Pompeia.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Passarelas_do_Sesc_Pompeia.jpg",
+      "author": "PedroTorres2002",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estação SESC-Pompeia • Linha 6 Laranja • São Paulo Metro • construção em julho 2022 • 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_SESC-Pompeia_%E2%80%A2_Linha_6_Laranja_%E2%80%A2_S%C3%A3o_Paulo_Metro_%E2%80%A2_constru%C3%A7%C3%A3o_em_julho_2022_%E2%80%A2_2.jpg",
+      "author": "Geogast",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Sesc Pompéia (4760595204).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sesc_Pomp%C3%A9ia_(4760595204).jpg",
+      "author": "Andreia Reis",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sesc Pompéia - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sesc_Pomp%C3%A9ia_-_panoramio.jpg",
+      "author": "CORRETOR-CARVALHO",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Sesc Pompeia, Lina Bo Bardi (5877888447).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sesc_Pompeia,_Lina_Bo_Bardi_(5877888447).jpg",
+      "author": "Arte Fora do Museu",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sesc Pompeia, Lina Bo Bardi (5877890951).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sesc_Pompeia,_Lina_Bo_Bardi_(5877890951).jpg",
+      "author": "Arte Fora do Museu",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/sao-paulo-sesc-pompeia.glb",
+  "detail": "models/sao-paulo-sesc-pompeia.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-sesc-pompeia.ts"
+}

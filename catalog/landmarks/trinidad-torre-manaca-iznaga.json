@@ -1,0 +1,19 @@
+{
+  "id": "trinidad-torre-manaca-iznaga",
+  "name": "Torre Manaca Iznaga",
+  "model": "trinidad-torre-manaca-iznaga",
+  "place": "trinidad-cuba",
+  "lng": -79.8665251,
+  "lat": 21.8423442,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/272530921",
+    "way/396493695",
+    "way/396493696",
+    "way/396493697",
+    "way/396493698",
+    "way/396493699"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-obelisco",
+  "name": "Obelisco de São Paulo (Mausoléu aos Heróis de 32)",
+  "model": "sao-paulo-obelisco",
+  "place": "sao-paulo",
+  "lng": -46.654738,
+  "lat": -23.5847401,
+  "bearing": 52.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2914792",
+  "replaces": [
+    "way/125451290"
+  ]
+}

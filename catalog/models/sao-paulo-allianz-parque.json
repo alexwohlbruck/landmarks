@@ -1,0 +1,94 @@
+{
+  "id": "sao-paulo-allianz-parque",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "sport",
+    "football",
+    "arena"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/sao-paulo-allianz-parque.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Allianz Parque - Palmeiras",
+      "url": "https://www.flickr.com/photos/22155587@N02/16698753765",
+      "author": "Mílton Jung",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Nubank Parque - Fachada.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nubank_Parque_-_Fachada.jpg",
+      "author": "Leonef",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allianz Parque 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_Parque_2024.jpg",
+      "author": "Leonef",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allianz Parque - Cobertura.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_Parque_-_Cobertura.jpg",
+      "author": "Leonef",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allianz Parque 2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_Parque_2020.jpg",
+      "author": "Roberto Sabino",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Allianz Parque - Vista da Arquibancada Superior.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_Parque_-_Vista_da_Arquibancada_Superior.jpg",
+      "author": "Leonef",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allianz Parque 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_Parque_2025.jpg",
+      "author": "Leonef",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allianz Parque - Placas de Aço Inox.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_Parque_-_Placas_de_A%C3%A7o_Inox.JPG",
+      "author": "Leonef",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allianz Parque 2024 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_Parque_2024_2.jpg",
+      "author": "Leonef",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allianz Parque - Setor Gol Norte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_Parque_-_Setor_Gol_Norte.jpg",
+      "author": "Leonef",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-allianz-parque.glb",
+  "source": "generators/sao-paulo-allianz-parque.ts"
+}

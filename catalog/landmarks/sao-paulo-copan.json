@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-copan",
+  "name": "Edifício Copan",
+  "model": "sao-paulo-copan",
+  "place": "sao-paulo",
+  "lng": -46.6445331,
+  "lat": -23.5465943,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q632566",
+  "replaces": [
+    "way/8100248"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "sao-paulo-neo-quimica-arena",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "sport",
+    "football",
+    "arena"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/sao-paulo-neo-quimica-arena.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "ARENA CORINTHIANS.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:ARENA_CORINTHIANS.jpg",
+      "author": "Alexandre Breveglieri",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Arena Corinthians Vista do Metrô.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Corinthians_Vista_do_Metr%C3%B4.jpg",
+      "author": "Anderson Bueno Pereira",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arena Corinthians vista da Estação Corinthians–Itaquera.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Corinthians_vista_da_Esta%C3%A7%C3%A3o_Corinthians%E2%80%93Itaquera.jpg",
+      "author": "Juan Benjamin Samaniêgo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arena Corinthians West Building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Corinthians_West_Building.jpg",
+      "author": "Edson Lopes Jr / A2 FOTOGRAFIA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Arena Corinthians 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Corinthians_1.jpg",
+      "author": "Jorge Morales Piderit",
+      "license": "CC0"
+    },
+    {
+      "title": "Arena Corinthians - Setores Leste-Norte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Corinthians_-_Setores_Leste-Norte.jpg",
+      "author": "Anderson Bueno Pereira",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arena Corinthians",
+      "url": "https://www.flickr.com/photos/22155587@N02/14474577522",
+      "author": "Mílton Jung",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Arena Itaquera.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Itaquera.jpg",
+      "author": "ME/Portal da Copa/Juvenal Pereira",
+      "license": "CC BY 3.0 BR"
+    },
+    {
+      "title": "Arena Corinthians - Prédio Oeste.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Corinthians_-_Pr%C3%A9dio_Oeste.jpg",
+      "author": "Anderson Bueno Pereira",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-neo-quimica-arena.glb",
+  "source": "generators/sao-paulo-neo-quimica-arena.ts"
+}

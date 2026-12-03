@@ -1,0 +1,74 @@
+{
+  "id": "sao-paulo-pinacoteca",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-museum",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Pinacoteca de São Paulo, Brazil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pinacoteca_de_S%C3%A3o_Paulo,_Brazil.jpg",
+      "author": "Wilfredor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pinacoteca do Estado de São Paulo (Lado oposto).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pinacoteca_do_Estado_de_S%C3%A3o_Paulo_(Lado_oposto).jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2018-12-06 - Pinacoteca de São Paulo - 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-12-06_-_Pinacoteca_de_S%C3%A3o_Paulo_-_05.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023-01-07 Pinacoteca do Estado de São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-01-07_Pinacoteca_do_Estado_de_S%C3%A3o_Paulo.jpg",
+      "author": "Eugenio Hansen, OFS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pinacoteca de São Paulo 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pinacoteca_de_S%C3%A3o_Paulo_6.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Pinacoteca do Estado de São Paulo 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pinacoteca_do_Estado_de_S%C3%A3o_Paulo_2026.jpg",
+      "author": "Pedu0303",
+      "license": "CC0"
+    },
+    {
+      "title": "2018-12-06 - Pinacoteca de São Paulo - 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-12-06_-_Pinacoteca_de_S%C3%A3o_Paulo_-_01.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-pinacoteca.glb",
+  "source": "generators/sao-paulo-pinacoteca.ts"
+}

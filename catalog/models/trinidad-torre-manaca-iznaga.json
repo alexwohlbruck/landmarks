@@ -1,0 +1,48 @@
+{
+  "id": "trinidad-torre-manaca-iznaga",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "tower",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Parte frontal de la Torre Iznaga",
+      "url": "https://commons.wikimedia.org/wiki/File:Parte_frontal_de_la_Torre_Iznaga.jpg",
+      "author": "Ivan2010",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Torre Manaca Iznaga with slave bell",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_Manaca_Iznaga_with_slave_bell.jpg",
+      "author": "Hardscarf",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Manaca Iznaga Tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Manaca_Iznaga_Tower.jpg",
+      "author": "Baldo Simone",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/trinidad-torre-manaca-iznaga.glb",
+  "source": "generators/trinidad-torre-manaca-iznaga.ts"
+}

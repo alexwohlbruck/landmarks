@@ -1,0 +1,49 @@
+{
+  "id": "hav-cristo",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "statue",
+    "religious",
+    "marble",
+    "monument"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Christ of Havana",
+      "url": "https://commons.wikimedia.org/wiki/File:Christ_of_Havana.jpg",
+      "author": "Rod Delisle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "El Cristo de La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:El_Cristo_de_La_Habana.jpg",
+      "author": "Balaenicactus",
+      "license": "CC0"
+    },
+    {
+      "title": "Cristo de la Habana Casablanca (3216233502)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cristo_de_la_Habana_Casablanca_(3216233502).jpg",
+      "author": "Tony Hisgett",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hav-cristo.glb",
+  "source": "generators/hav-cristo.ts"
+}

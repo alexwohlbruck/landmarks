@@ -1,0 +1,22 @@
+{
+  "id": "sao-paulo-masp",
+  "name": "MASP — Museu de Arte de São Paulo",
+  "model": "sao-paulo-masp",
+  "place": "sao-paulo",
+  "lng": -46.6559665,
+  "lat": -23.5615013,
+  "bearing": 44,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q82941",
+  "replaces": [
+    "way/1370081491",
+    "way/1370081494",
+    "way/1370081495",
+    "way/1578212878",
+    "way/1578212879",
+    "way/1578212880",
+    "way/1578212881",
+    "way/1578212882"
+  ]
+}

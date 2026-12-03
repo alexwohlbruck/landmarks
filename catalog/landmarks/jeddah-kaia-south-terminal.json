@@ -1,0 +1,14 @@
+{
+  "id": "jeddah-kaia-south-terminal",
+  "name": "KAIA South Terminal",
+  "model": "jeddah-kaia-south-terminal",
+  "place": "jeddah",
+  "lng": 39.1503071,
+  "lat": 21.6709985,
+  "bearing": 339.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/41399794"
+  ]
+}

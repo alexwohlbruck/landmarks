@@ -1,0 +1,83 @@
+{
+  "id": "sao-paulo-morumbis",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "sport",
+    "football",
+    "modernist",
+    "brutalist"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/sao-paulo-morumbis.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Estádio do Morumbi.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Morumbi.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Estádio do Morumbi em 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Morumbi_em_2023.jpg",
+      "author": "Mtvdanilo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fachada do Estádio do Morumbi em 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fachada_do_Est%C3%A1dio_do_Morumbi_em_2023.jpg",
+      "author": "Mtvdanilo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estádio Cícero Pompeu de Toledo - Morumbi - panoramio (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_C%C3%ADcero_Pompeu_de_Toledo_-_Morumbi_-_panoramio_(1).jpg",
+      "author": "enioprado",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Estádio do Morumbi, 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Morumbi,_2018.jpg",
+      "author": "Horcoff",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estádio Cícero Pompeu de Toledo (Estádio do Morumbi) João Batista Vilanova Artigas (5878286281).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_C%C3%ADcero_Pompeu_de_Toledo_(Est%C3%A1dio_do_Morumbi)Jo%C3%A3o_Batista_Vilanova_Artigas_(5878286281).jpg",
+      "author": "Arte Fora do Museu",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Patinhas esteve aqui - Estadio do Morumbi 1 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Patinhas_esteve_aqui_-_Estadio_do_Morumbi_1_-_panoramio.jpg",
+      "author": "Renato Patinhas",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Estadio Morumbi 2014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Morumbi_2014.jpg",
+      "author": "Hendless",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-morumbis.glb",
+  "source": "generators/sao-paulo-morumbis.ts"
+}

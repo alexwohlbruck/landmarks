@@ -1,0 +1,83 @@
+{
+  "id": "sao-paulo-edificio-italia",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "skyscraper",
+    "modernist",
+    "restaurant",
+    "observation-deck"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Circolo Italiano Building in São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Circolo_Italiano_Building_in_S%C3%A3o_Paulo.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Edifício Itália, SP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_It%C3%A1lia,_SP.jpg",
+      "author": "Dornicke (Lucas B. Salles)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Edificio Italia, Sao Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edificio_Italia,_Sao_Paulo.jpg",
+      "author": "Slyronit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Itália Building in São Paulo (By Felipe Mostarda).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:It%C3%A1lia_Building_in_S%C3%A3o_Paulo_(By_Felipe_Mostarda).JPG",
+      "author": "Felipe Mostarda",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "São Paulo - Terraço Itália.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_-_Terra%C3%A7o_It%C3%A1lia.jpg",
+      "author": "Andre Deak",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "EDIFÍCIO ITÁLIA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:EDIF%C3%8DCIO_IT%C3%81LIA.jpg",
+      "author": "Kleber Narvaes",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "São Paulo - Terraço Itália",
+      "url": "https://www.flickr.com/photos/30578078@N00/1815935883",
+      "author": "Andre Deak",
+      "license": "CC0"
+    },
+    {
+      "title": "Edifício Itália-12151.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_It%C3%A1lia-12151.jpg",
+      "author": "Paul R. Burley",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-edificio-italia.glb",
+  "detail": "models/sao-paulo-edificio-italia.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-edificio-italia.ts"
+}

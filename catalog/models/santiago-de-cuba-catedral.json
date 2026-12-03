@@ -1,0 +1,48 @@
+{
+  "id": "santiago-de-cuba-catedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Catedral de Santiago de Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Santiago_de_Cuba.jpg",
+      "author": "Cvbr",
+      "license": "CC0"
+    },
+    {
+      "title": "Catedral Nuestra Señora de la Asunción - Santiago de Cuba 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_-_Santiago_de_Cuba_04.jpg",
+      "author": "Sangianense",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SantiagoCathedral",
+      "url": "https://commons.wikimedia.org/wiki/File:SantiagoCathedral.JPG",
+      "author": "BluesyPete",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/santiago-de-cuba-catedral.glb",
+  "source": "generators/santiago-de-cuba-catedral.ts"
+}

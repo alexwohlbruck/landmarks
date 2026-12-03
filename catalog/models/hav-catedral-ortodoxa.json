@@ -1,0 +1,60 @@
+{
+  "id": "hav-catedral-ortodoxa",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "orthodox",
+    "onion-dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Catedral Ortodoxa Rusa Nuestra Señora de Kazán, Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_Ortodoxa_Rusa_Nuestra_Se%C3%B1ora_de_Kaz%C3%A1n,_Cuba.jpg",
+      "author": "Tacorontey",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Catedeal ortodoxa La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedeal_ortodoxa_La_Habana.jpeg",
+      "author": "Photo.rfd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gavana rus cathedral",
+      "url": "https://commons.wikimedia.org/wiki/File:Gavana_rus_cathedral.JPG",
+      "author": "Ντμίτρι",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Iglesia ortodoxa rusa. Havana. 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_ortodoxa_rusa._Havana._2011.jpg",
+      "author": "JJ Merelo",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Havana - panoramio (10)",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_-_panoramio_(10).jpg",
+      "author": "Martin Cígler",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/hav-catedral-ortodoxa.glb",
+  "source": "generators/hav-catedral-ortodoxa.ts"
+}
