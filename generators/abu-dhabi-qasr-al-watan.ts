@@ -54,7 +54,26 @@
  * Night: the palace is floodlit white (_FLOODLIGHT on the stone and the
  * domes); the loggias glow warm; windows glow.
  *
- * Elevation 0; the site is flat reclaimed coast.
+ * Ground (reworked 2026-12): elevation 0; the real site is flat reclaimed
+ * coast, but Mapterhorn has only z12 here (~38 m a pixel), and it draws
+ * the palace itself as a mound up to ~10 m high in the middle. The first
+ * version stood flat at the lowest point, so the map buried its south
+ * arcades, the entrance pavilion and the court galleries to half their
+ * height. Two changes fix that:
+ * - a paved slab over the whole plan at y = 0 (`SITE`, roof finish), so
+ *   the map treats the site as one footprint and fills the ground under it
+ *   from the edges; that flattens the mound to a gentle 1-6 m slope down
+ *   toward the sea. With terrain on the slab lies under the filled ground;
+ *   with terrain off it reads as the paved grounds.
+ * - each building group standing on a plain stone plinth (`base`, from
+ *   y = 0) at the highest filled ground under it plus the map's 0.3 m sink
+ *   and a margin, measured with `tools/terrain.ts` at z12: the main block
+ *   5.7 m, the entrance pavilion 6.2, the west wing 4.9, the east wing 6.0
+ *   and its porch 7.0, the link 4.8, the court galleries 4.3, the north
+ *   range 3.5 (its porch steps 3.9 and 4.8). At most about 1.5 m of plinth
+ *   shows above the drawn ground, at the low corners; with terrain off the
+ *   palace reads as standing on a low terrace. These are terrain
+ *   corrections, not evidence of a real podium.
  *
  * Photos (EVIDENCE):
  * - w12 "2024-Abu Dhabi + Qasr Al Watan", www.wbayer.com, CC0, https://www.flickr.com/photos/76319087@N08/53553471868 (the arcaded front and domes from the visitor plaza)
@@ -84,7 +103,7 @@ const TAU = Math.PI * 2
 
 type Mats = { stone: Part; roof: Part; dome: Part; gold: Part; win: Part; shade: Part }
 type Face = 'S' | 'E' | 'N' | 'W'
-type Box = { x0: number; x1: number; y0: number; y1: number; h: number; arc?: Face[]; arcH?: number; depth?: number; bay?: number; winRow?: boolean }
+type Box = { x0: number; x1: number; y0: number; y1: number; h: number; arc?: Face[]; arcH?: number; depth?: number; bay?: number; winRow?: boolean; base?: number }
 
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k]
@@ -101,69 +120,69 @@ const DETAIL_ARC: Face[] = ['S', 'E', 'N', 'W']
 function boxes(detail: boolean): Box[] {
   const B: Box[] = [
     // main block, south
-    { x0: -95.4, x1: 103.0, y0: -137.0, y1: -46.2, h: 26, arc: detail ? ['E', 'W'] : [] },
-    { x0: -80.0, x1: 88.3, y0: -159.0, y1: -137.0, h: 22, arc: detail ? ['E', 'W'] : [] },
-    { x0: -71.8, x1: 80.1, y0: -179.2, y1: -159.0, h: 22, arc: ['S'], arcH: 12, depth: 4.5, bay: detail ? 5.6 : 12.5 },
-    { x0: -14.7, x1: 21.0, y0: -182.2, y1: -179.2, h: 24 },
+    { x0: -95.4, x1: 103.0, y0: -137.0, y1: -46.2, h: 26, arc: detail ? ['E', 'W'] : [], base: 5.7 },
+    { x0: -80.0, x1: 88.3, y0: -159.0, y1: -137.0, h: 22, arc: detail ? ['E', 'W'] : [], base: 5.7 },
+    { x0: -71.8, x1: 80.1, y0: -179.2, y1: -159.0, h: 22, arc: ['S'], arcH: 12, depth: 4.5, bay: detail ? 5.6 : 12.5, base: 5.7 },
+    { x0: -14.7, x1: 21.0, y0: -182.2, y1: -179.2, h: 24, base: 5.7 },
     // entrance pavilion: open on three sides
-    { x0: -8.0, x1: 14.4, y0: -221.6, y1: -182.2, h: 24, arc: ['S', 'E', 'W'], arcH: 15, depth: 12, bay: detail ? 6.6 : 11 },
+    { x0: -8.0, x1: 14.4, y0: -221.6, y1: -182.2, h: 24, arc: ['S', 'E', 'W'], arcH: 15, depth: 12, bay: detail ? 6.6 : 11, base: 6.2 },
     // the Great Hall's square base under the drum
-    { x0: AX - 23, x1: AX + 23, y0: -118, y1: -72, h: 31 },
+    { x0: AX - 23, x1: AX + 23, y0: -118, y1: -72, h: 31, base: 5.7 },
     // west wing
-    { x0: -167.7, x1: -115.5, y0: -131.4, y1: -48.6, h: 20, arc: detail ? ['N', 'S'] : [], bay: 5.4 },
-    { x0: -175.8, x1: -167.7, y0: -123.6, y1: -57.3, h: 20 },
-    { x0: -115.5, x1: -109.4, y0: -123.6, y1: -57.3, h: 20 },
-    { x0: -183.2, x1: -175.8, y0: -115.4, y1: -64.3, h: 20 },
-    { x0: -109.4, x1: -105.0, y0: -115.5, y1: -64.4, h: 20 },
-    { x0: -203.2, x1: -183.2, y0: -99.1, y1: -86.0, h: 14, arc: ['W', 'N', 'S'], arcH: 10, depth: 10, bay: detail ? 4.4 : 13 },
-    { x0: -105.0, x1: -95.4, y0: -106.4, y1: -77.2, h: 16 },
+    { x0: -167.7, x1: -115.5, y0: -131.4, y1: -48.6, h: 20, arc: detail ? ['N', 'S'] : [], bay: 5.4, base: 4.9 },
+    { x0: -175.8, x1: -167.7, y0: -123.6, y1: -57.3, h: 20, base: 4.9 },
+    { x0: -115.5, x1: -109.4, y0: -123.6, y1: -57.3, h: 20, base: 4.9 },
+    { x0: -183.2, x1: -175.8, y0: -115.4, y1: -64.3, h: 20, base: 4.9 },
+    { x0: -109.4, x1: -105.0, y0: -115.5, y1: -64.4, h: 20, base: 4.9 },
+    { x0: -203.2, x1: -183.2, y0: -99.1, y1: -86.0, h: 14, arc: ['W', 'N', 'S'], arcH: 10, depth: 10, bay: detail ? 4.4 : 13, base: 4.9 },
+    { x0: -105.0, x1: -95.4, y0: -106.4, y1: -77.2, h: 16, base: 4.9 },
     // east wing: the House of Knowledge and library
-    { x0: 112.5, x1: 181.6, y0: -127.4, y1: -59.7, h: 22, arc: detail ? ['N', 'S'] : [], bay: 5.4 },
-    { x0: 103.0, x1: 112.5, y0: -99.4, y1: -84.9, h: 16 },
-    { x0: 181.6, x1: 203.9, y0: -101.4, y1: -90.3, h: 14, arc: ['E', 'N', 'S'], arcH: 10, depth: 10, bay: detail ? 3.7 : 11 },
+    { x0: 112.5, x1: 181.6, y0: -127.4, y1: -59.7, h: 22, arc: detail ? ['N', 'S'] : [], bay: 5.4, base: 6.0 },
+    { x0: 103.0, x1: 112.5, y0: -99.4, y1: -84.9, h: 16, base: 5.7 },
+    { x0: 181.6, x1: 203.9, y0: -101.4, y1: -90.3, h: 14, arc: ['E', 'N', 'S'], arcH: 10, depth: 10, bay: detail ? 3.7 : 11, base: 7.0 },
     // link north
-    { x0: -22.3, x1: 30.0, y0: -46.2, y1: 56.0, h: 16, arc: detail ? ['E', 'W'] : [], arcH: 9, bay: 5.2 },
-    { x0: -48.7, x1: -22.3, y0: -45.9, y1: -11.0, h: 14 },
-    { x0: -59.8, x1: -48.7, y0: -45.9, y1: -34.0, h: 14 },
-    { x0: 30.0, x1: 55.6, y0: -46.2, y1: -11.2, h: 14 },
-    { x0: 55.6, x1: 62.4, y0: -46.2, y1: -34.3, h: 14 },
+    { x0: -22.3, x1: 30.0, y0: -46.2, y1: 56.0, h: 16, arc: detail ? ['E', 'W'] : [], arcH: 9, bay: 5.2, base: 4.8 },
+    { x0: -48.7, x1: -22.3, y0: -45.9, y1: -11.0, h: 14, base: 4.8 },
+    { x0: -59.8, x1: -48.7, y0: -45.9, y1: -34.0, h: 14, base: 4.8 },
+    { x0: 30.0, x1: 55.6, y0: -46.2, y1: -11.2, h: 14, base: 4.8 },
+    { x0: 55.6, x1: 62.4, y0: -46.2, y1: -34.3, h: 14, base: 4.8 },
     // courtyard building: the galleries round the court
-    { x0: -58.5, x1: 60.4, y0: 56.0, y1: 65.0, h: 12, arc: detail ? ['N', 'S'] : ['N'], arcH: 9, depth: 3.6, bay: detail ? 5.5 : 11 },
-    { x0: -58.5, x1: -51.8, y0: 65.0, y1: 152.4, h: 12, arc: ['E'], arcH: 9, depth: 3.6, bay: detail ? 5.5 : 11 },
-    { x0: 53.8, x1: 62.0, y0: 65.0, y1: 152.0, h: 12, arc: ['W'], arcH: 9, depth: 3.6, bay: detail ? 5.5 : 11 },
-    { x0: -12.1, x1: 14.2, y0: 65.0, y1: 72.1, h: 18 },
-    { x0: -5.9, x1: 8.9, y0: 72.1, y1: 84.7, h: 18, arc: ['N'], arcH: 11, depth: 4, bay: 14.8 },
+    { x0: -58.5, x1: 60.4, y0: 56.0, y1: 65.0, h: 12, arc: detail ? ['N', 'S'] : ['N'], arcH: 9, depth: 3.6, bay: detail ? 5.5 : 11, base: 4.3 },
+    { x0: -58.5, x1: -51.8, y0: 65.0, y1: 152.4, h: 12, arc: ['E'], arcH: 9, depth: 3.6, bay: detail ? 5.5 : 11, base: 4.3 },
+    { x0: 53.8, x1: 62.0, y0: 65.0, y1: 152.0, h: 12, arc: ['W'], arcH: 9, depth: 3.6, bay: detail ? 5.5 : 11, base: 4.3 },
+    { x0: -12.1, x1: 14.2, y0: 65.0, y1: 72.1, h: 18, base: 4.3 },
+    { x0: -5.9, x1: 8.9, y0: 72.1, y1: 84.7, h: 18, arc: ['N'], arcH: 11, depth: 4, bay: 14.8, base: 4.3 },
     // north range
-    { x0: -73.9, x1: 77.5, y0: 162.6, y1: 229.0, h: 22, arc: ['S'], arcH: 11, depth: 4, bay: detail ? 5.5 : 11.5 },
-    { x0: -73.9, x1: -51.8, y0: 152.4, y1: 162.6, h: 22 },
-    { x0: 53.7, x1: 77.5, y0: 152.0, y1: 162.6, h: 22 },
-    { x0: 0.5, x1: 17.9, y0: 150.5, y1: 162.6, h: 16 },
-    { x0: -92.8, x1: -73.9, y0: 185.5, y1: 197.0, h: 14, arc: ['W'], arcH: 10, depth: 5, bay: 11.5 },
-    { x0: 77.5, x1: 96.0, y0: 185.1, y1: 196.7, h: 14, arc: ['E'], arcH: 10, depth: 5, bay: 11.5 },
-    { x0: -35.6, x1: 39.0, y0: 229.0, y1: 239.9, h: 20, arc: detail ? ['N'] : [], bay: 5.3 },
-    { x0: -14.0, x1: 16.0, y0: 239.9, y1: 256.8, h: 20 },
-    { x0: -14.0, x1: 25.3, y0: 256.8, y1: 269.7, h: 20 },
-    { x0: -18.8, x1: 19.9, y0: 269.7, y1: 280.0, h: 18, arc: ['N'], arcH: 13, depth: 6, bay: 12.9 },
+    { x0: -73.9, x1: 77.5, y0: 162.6, y1: 229.0, h: 22, arc: ['S'], arcH: 11, depth: 4, bay: detail ? 5.5 : 11.5, base: 3.5 },
+    { x0: -73.9, x1: -51.8, y0: 152.4, y1: 162.6, h: 22, base: 3.5 },
+    { x0: 53.7, x1: 77.5, y0: 152.0, y1: 162.6, h: 22, base: 3.5 },
+    { x0: 0.5, x1: 17.9, y0: 150.5, y1: 162.6, h: 16, base: 3.5 },
+    { x0: -92.8, x1: -73.9, y0: 185.5, y1: 197.0, h: 14, arc: ['W'], arcH: 10, depth: 5, bay: 11.5, base: 3.5 },
+    { x0: 77.5, x1: 96.0, y0: 185.1, y1: 196.7, h: 14, arc: ['E'], arcH: 10, depth: 5, bay: 11.5, base: 3.5 },
+    { x0: -35.6, x1: 39.0, y0: 229.0, y1: 239.9, h: 20, arc: detail ? ['N'] : [], bay: 5.3, base: 3.5 },
+    { x0: -14.0, x1: 16.0, y0: 239.9, y1: 256.8, h: 20, base: 3.5 },
+    { x0: -14.0, x1: 25.3, y0: 256.8, y1: 269.7, h: 20, base: 3.9 },
+    { x0: -18.8, x1: 19.9, y0: 269.7, y1: 280.0, h: 18, arc: ['N'], arcH: 13, depth: 6, bay: 12.9, base: 4.8 },
   ]
   if (detail) for (const b of B) if (!b.arc || b.arc.length === 0) b.arc = []
   return B
 }
 void DETAIL_ARC
 
-type Dome = { x: number; y: number; z: number; r: number; rise: number; drum: number; finial: number }
+type Dome = { x: number; y: number; z: number; r: number; rise: number; drum: number; finial: number; base: number }
 const DOMES: Dome[] = [
-  { x: AX, y: -95, z: 31, r: 18.5, rise: 19.5, drum: 7, finial: 2.5 }, // the Great Hall
-  { x: AX - 52, y: -150, z: 22, r: 8.5, rise: 9.5, drum: 3, finial: 1.6 },
-  { x: AX + 52, y: -150, z: 22, r: 8.5, rise: 9.5, drum: 3, finial: 1.6 },
-  { x: 3.2, y: -205, z: 24, r: 6.5, rise: 7.5, drum: 2.5, finial: 1.4 }, // entrance pavilion
-  { x: -141.6, y: -90, z: 20, r: 10, rise: 11, drum: 4, finial: 1.8 }, // west wing
-  { x: 147.0, y: -93.5, z: 22, r: 10, rise: 11, drum: 4, finial: 1.8 }, // library
-  { x: AX, y: 196, z: 22, r: 9, rise: 10, drum: 3.5, finial: 1.6 }, // north range
-  { x: 1.0, y: 262, z: 20, r: 6.5, rise: 7.5, drum: 2.5, finial: 1.4 },
-  { x: -64, y: 171, z: 22, r: 5, rise: 6, drum: 2, finial: 1.2 },
-  { x: 68, y: 171, z: 22, r: 5, rise: 6, drum: 2, finial: 1.2 },
-  { x: -64, y: 220, z: 22, r: 5, rise: 6, drum: 2, finial: 1.2 },
-  { x: 68, y: 220, z: 22, r: 5, rise: 6, drum: 2, finial: 1.2 },
+  { x: AX, y: -95, z: 31, r: 18.5, rise: 19.5, drum: 7, finial: 2.5, base: 5.7 }, // the Great Hall
+  { x: AX - 52, y: -150, z: 22, r: 8.5, rise: 9.5, drum: 3, finial: 1.6, base: 5.7 },
+  { x: AX + 52, y: -150, z: 22, r: 8.5, rise: 9.5, drum: 3, finial: 1.6, base: 5.7 },
+  { x: 3.2, y: -205, z: 24, r: 6.5, rise: 7.5, drum: 2.5, finial: 1.4, base: 6.2 }, // entrance pavilion
+  { x: -141.6, y: -90, z: 20, r: 10, rise: 11, drum: 4, finial: 1.8, base: 4.9 }, // west wing
+  { x: 147.0, y: -93.5, z: 22, r: 10, rise: 11, drum: 4, finial: 1.8, base: 6.0 }, // library
+  { x: AX, y: 196, z: 22, r: 9, rise: 10, drum: 3.5, finial: 1.6, base: 3.5 }, // north range
+  { x: 1.0, y: 262, z: 20, r: 6.5, rise: 7.5, drum: 2.5, finial: 1.4, base: 3.9 },
+  { x: -64, y: 171, z: 22, r: 5, rise: 6, drum: 2, finial: 1.2, base: 3.5 },
+  { x: 68, y: 171, z: 22, r: 5, rise: 6, drum: 2, finial: 1.2, base: 3.5 },
+  { x: -64, y: 220, z: 22, r: 5, rise: 6, drum: 2, finial: 1.2, base: 3.5 },
+  { x: 68, y: 220, z: 22, r: 5, rise: 6, drum: 2, finial: 1.2, base: 3.5 },
 ]
 
 // ----------------------------------------------------------------- blocks ---
@@ -349,16 +368,57 @@ function dome(M: Mats, D: Dome, detail: boolean, great: boolean) {
   }
 }
 
+/** The same parts, with everything drawn `dz` metres higher. */
+function raised(M: Mats, dz: number): Mats {
+  const up = (v: V3): V3 => [v[0], v[1], v[2] + dz]
+  const wrap = (P: Part) => ({
+    tri: (a: V3, b: V3, c: V3, ...rest: unknown[]) => (P.tri as (...x: unknown[]) => void)(up(a), up(b), up(c), ...rest),
+    quad: (a: V3, b: V3, c: V3, d: V3, ...rest: unknown[]) => (P.quad as (...x: unknown[]) => void)(up(a), up(b), up(c), up(d), ...rest),
+  }) as unknown as Part
+  return { stone: wrap(M.stone), roof: wrap(M.roof), dome: wrap(M.dome), gold: wrap(M.gold), win: wrap(M.win), shade: wrap(M.shade) }
+}
+
+/**
+ * A plain stone plinth under a block, from y = 0 up to the block's base,
+ * paved on top so open loggias have a floor.
+ */
+function plinth(M: Mats, b: Box, all: Box[]) {
+  const z = b.base ?? 0
+  if (z <= 0) return
+  // none under a block standing wholly inside another on the same plinth (the Great Hall's base)
+  if (all.some((o) => o !== b && (o.base ?? 0) >= z && o.x0 <= b.x0 && o.x1 >= b.x1 && o.y0 <= b.y0 && o.y1 >= b.y1)) return
+  // a face inside or against a neighbour's plinth at least as high is hidden
+  const within = (o: Box, v: V3) => v[0] >= o.x0 - 0.01 && v[0] <= o.x1 + 0.01 && v[1] >= o.y0 - 0.01 && v[1] <= o.y1 + 0.01
+  for (const f of ['S', 'E', 'N', 'W'] as Face[]) {
+    const [p, q, n] = faceOf(b, f)
+    if (all.some((o) => o !== b && (o.base ?? 0) >= z && within(o, p) && within(o, q))) continue
+    wall(M.stone, p, q, 0, z, n)
+  }
+  // a floor only where an arcade leaves it open; a solid block hides it
+  if (b.arc?.length) q4(M.roof, [b.x0, b.y0, z], [b.x1, b.y0, z], [b.x1, b.y1, z], [b.x0, b.y1, z], [0, 0, 1])
+}
+
+// The paved grounds round the palace: one low slab over the whole plan, at
+// y = 0. It is what makes the map's terrain fill treat the site as one
+// footprint (see the header, "Ground").
+const SITE = { x0: -203.2, x1: 203.9, y0: -221.6, y1: 280.0 }
+
 function build(detail: boolean): Mats {
   const M: Mats = { stone: new Part(), roof: new Part(), dome: new Part(), gold: new Part(), win: new Part(), shade: new Part() }
-  for (const b of boxes(detail)) block(M, b, detail)
+  q4(M.roof, [SITE.x0, SITE.y0, 0], [SITE.x1, SITE.y0, 0], [SITE.x1, SITE.y1, 0], [SITE.x0, SITE.y1, 0], [0, 0, 1])
+  const all = boxes(detail)
+  for (const b of all) {
+    plinth(M, b, all)
+    block(raised(M, b.base ?? 0), b, detail)
+  }
   // every dome but the great one stands on a square pavilion rising above its roof (w12)
   DOMES.forEach((d, i) => {
-    if (i === 0) { dome(M, d, detail, true); return }
+    const R = raised(M, d.base)
+    if (i === 0) { dome(R, d, detail, true); return }
     if (!detail && d.r < 6) return // the small corner domes are in the detail model only
     const s = d.r * 1.25, lift = d.r > 7 ? 6 : 4
-    block(M, { x0: d.x - s, x1: d.x + s, y0: d.y - s, y1: d.y + s, h: d.z + lift, winRow: detail }, detail)
-    dome(M, { ...d, z: d.z + lift }, detail, false)
+    block(R, { x0: d.x - s, x1: d.x + s, y0: d.y - s, y1: d.y + s, h: d.z + lift, winRow: detail }, detail)
+    dome(R, { ...d, z: d.z + lift }, detail, false)
   })
   return M
 }
@@ -378,7 +438,7 @@ function materials(M: Mats): Array<{ part: Part; material: MaterialSpec }> {
 async function write(file: string, parts: Array<{ part: Part; material: MaterialSpec }>, maxTris: number, maxBytes: number) {
   const triangles = parts.reduce((t, { part }) => t + part.triangles, 0)
   const glb = writeGlb('Qasr Al Watan', parts, {
-    license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: BEARING, elevation: 0, height: 60,
+    license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: BEARING, elevation: 0, height: 66,
   })
   console.log(`${file}: ${triangles} triangles, ${glb.length} bytes`)
   if (triangles > maxTris) throw new Error(`${file}: triangle budget exceeded: ${triangles}`)
