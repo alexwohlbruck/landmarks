@@ -1,0 +1,89 @@
+{
+  "id": "hnl-hawaii-state-capitol",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "capitol",
+    "modernist",
+    "brutalist",
+    "colonnade",
+    "atrium"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hawaii state capitol from the south-east.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_state_capitol_from_the_south-east.jpg",
+      "author": "Xpixupload",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hawaii State Capitol building (51872921834).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_State_Capitol_building_(51872921834).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hawaii State Capitol building (51871633632).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_State_Capitol_building_(51871633632).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hawaii State Capitol, Honolulu.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_State_Capitol,_Honolulu.jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hawaii State Capitol - Makai side (5682993926).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_State_Capitol_-_Makai_side_(5682993926).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Atrium, Hawaii State Capitol, Beretania Street, Honolulu, HI.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Atrium,_Hawaii_State_Capitol,_Beretania_Street,_Honolulu,_HI.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "2020 Hawaii State Capitol 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_Hawaii_State_Capitol_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_HI_Oahu_2012_LAS_2015",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hawaii State Capitol (Docomomo US register)",
+      "url": "https://www.docomomo-us.org/register/hawaii-state-capitol",
+      "author": "Docomomo US"
+    }
+  ],
+  "file": "models/hnl-hawaii-state-capitol.glb",
+  "detail": "models/hnl-hawaii-state-capitol.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hnl-hawaii-state-capitol.ts"
+}
