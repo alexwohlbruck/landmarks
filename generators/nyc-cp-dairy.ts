@@ -105,7 +105,7 @@ export function poly(p: Part, pts: P2[], at: Map2, n: V3, off = 0) {
 export function board(p: Part, pts: P2[], at: Map2, n: V3, thick: number, edges = true) {
   const h = thick / 2
   poly(p, pts, at, n, h)
-  poly(p, pts, at, [-n[0], -n[1], -n[2]], -h)
+  poly(p, pts, at, [-n[0], -n[1], -n[2]], h)
   if (!edges) return
   let A = 0
   for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; A += a[0] * b[1] - b[0] * a[1] }

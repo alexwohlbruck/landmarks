@@ -1,0 +1,73 @@
+{
+  "id": "sao-paulo-mercado-municipal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "market",
+    "historic",
+    "eclectic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Fachada Mercado Municipal de São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fachada_Mercado_Municipal_de_S%C3%A3o_Paulo.jpg",
+      "author": "Marcos Silveira",
+      "license": "Public domain"
+    },
+    {
+      "title": "Mercado Municipal Paulistano, vista da Av. do Estado.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercado_Municipal_Paulistano,_vista_da_Av._do_Estado.JPG",
+      "author": "Dornicke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Mercado Municipal, fachada rua da Cantareira 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercado_Municipal,_fachada_rua_da_Cantareira_2.JPG",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Mercado Municipal Paulistano - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercado_Municipal_Paulistano_-_panoramio.jpg",
+      "author": "Claudio Oliveira Lima",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mercadão. - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercad%C3%A3o._-_panoramio.jpg",
+      "author": "joao batista Shimoto",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mercado Municipal@MartimGarcia - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercado_Municipal@MartimGarcia_-_panoramio.jpg",
+      "author": "Martim D'Avila Garcia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Teto e vitral do Mercadão.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Teto_e_vitral_do_Mercad%C3%A3o.jpg",
+      "author": "Nanci Medeiros",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-mercado-municipal.glb",
+  "source": "generators/sao-paulo-mercado-municipal.ts"
+}

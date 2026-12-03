@@ -1,0 +1,13 @@
+{
+  "id": "sao-paulo-ponte-estaiada",
+  "name": "Ponte Octávio Frias de Oliveira (Ponte Estaiada)",
+  "model": "sao-paulo-ponte-estaiada",
+  "place": "sao-paulo",
+  "lng": -46.698983,
+  "lat": -23.612795,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q1075303",
+  "replaces": []
+}

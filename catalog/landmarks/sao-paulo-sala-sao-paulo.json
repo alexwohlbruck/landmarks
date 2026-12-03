@@ -1,0 +1,16 @@
+{
+  "id": "sao-paulo-sala-sao-paulo",
+  "name": "Sala São Paulo (Estação Júlio Prestes)",
+  "model": "sao-paulo-sala-sao-paulo",
+  "place": "sao-paulo",
+  "lng": -46.639788,
+  "lat": -23.534316,
+  "bearing": -34.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q3243994",
+  "replaces": [
+    "way/51414740",
+    "way/453409054"
+  ]
+}

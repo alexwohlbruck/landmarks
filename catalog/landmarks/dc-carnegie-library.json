@@ -1,0 +1,15 @@
+{
+  "id": "dc-carnegie-library",
+  "name": "Apple Carnegie Library",
+  "model": "dc-carnegie-library",
+  "place": "washington-area",
+  "lng": -77.02295362,
+  "lat": 38.90260166,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/48041322"
+  ],
+  "wikidata": "Q3798288"
+}

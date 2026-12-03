@@ -1,0 +1,23 @@
+{
+  "id": "hav-capitolio",
+  "name": "El Capitolio",
+  "model": "hav-capitolio",
+  "place": "havana",
+  "lng": -82.3597057,
+  "lat": 23.1352441,
+  "bearing": 350.5,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q1352908",
+  "replaces": [
+    "relation/12639209",
+    "way/936188234",
+    "way/252058567",
+    "way/936188235",
+    "way/279915567",
+    "way/1203477398",
+    "way/1203477399",
+    "way/279915568",
+    "way/936188236"
+  ]
+}

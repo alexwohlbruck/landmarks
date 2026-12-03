@@ -1,0 +1,55 @@
+{
+  "id": "hav-edificio-bacardi",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "art-deco",
+    "historic",
+    "skyscraper"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Edificio Bacardi ganz",
+      "url": "https://commons.wikimedia.org/wiki/File:Edificio_Bacardi_ganz.jpg",
+      "author": "Man-u",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Edificio Bacardí",
+      "url": "https://commons.wikimedia.org/wiki/File:Edificio_Bacard%C3%AD.jpg",
+      "author": "Knomrm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Torre Bacardi, La Habana - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_Bacardi,_La_Habana_-_panoramio.jpg",
+      "author": "F.J.OGALLAR",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Edifício Bacardi - Havana (29248663228)",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Bacardi_-_Havana_(29248663228).jpg",
+      "author": "Antonio Schubert",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/hav-edificio-bacardi.glb",
+  "source": "generators/hav-edificio-bacardi.ts"
+}

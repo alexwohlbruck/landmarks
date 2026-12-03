@@ -42,10 +42,11 @@ and photos. Every rule here fixes something that went wrong.
   chamfer or rounded bevel, about 0.3 to 0.6 m and smooth-shaded, so edges
   catch a highlight. Sharp boxes look like extrusions; soft edges are what
   make it feel finished.
-- **Big readable forms, little detail.** No mullions, ledges, thin ribs,
-  railings, fine sculpture or lettering. If it won't read at 200 px on a
-  phone, leave it out. Two exceptions, below: the tracery of a big
-  window, and doors (see Windows and facades).
+- **Big readable forms in the low model.** No mullions, ledges, thin ribs,
+  railings, fine sculpture or lettering in the low model. If it won't read
+  at 200 px on a phone, leave it out of the low model. Two exceptions,
+  below: the tracery of a big window, and doors (see Windows and facades).
+  The next level of detail goes in the detail model (see "The detail bar").
 - **Bridges are the exception, in their detail model.** A suspension
   bridge's cables, suspenders and stays are what make it itself, so they
   are modelled, along with trusses and railings, in a detail GLB the map
@@ -176,12 +177,50 @@ draws what is inside through it, faintly tinted.
 - Roof gardens are muted green as a finish; real copper, slate or tile roofs
   use `copper`, `patina` or `roof`.
 
+## The detail bar
+
+Every model gets the same level of detail, whether it is built alone or as
+one of fifty in a batch. The size of a batch never lowers the bar; a lead
+gives each builder one or two landmarks at a time so it doesn't.
+
+- **List the features first.** From the photos, list what a visitor notices
+  from the street and from above at about 100 to 300 m: the three to five
+  identity features, then the secondary ones (roof forms and their real
+  materials, cornices and string courses, entrances and canopies, colonnades
+  with their real column count and pairing, tower stages, domes and
+  lanterns, signs, statues as posed masses, a stadium's tiers, roof
+  structure, screens and floodlights). Model every item, or say in the
+  report why not (no photo shows it, too small for either model).
+- **Low model: bold, and it uses the budget.** Everything on the list that
+  reads at 200 px, as bold simple forms, with windows as grouped panels.
+  A landmark with that many features should use most of the budget; a plain
+  slab may stay small.
+- **Detail model: one step finer, the same building.** Every landmark whose
+  list has features too fine for the low model gets a detail GLB (see
+  Levels of detail in `docs/reference.md`): most buildings over about 20 m
+  or with ornament, and every stadium, bridge, church, palace, station and
+  sculpture group. It adds one step of refinement, not a new style:
+  - window panels per bay and storey instead of grouped across storeys;
+  - columns, pilasters and piers at their real count;
+  - balustrades and railings as a rail on posts;
+  - cornices and brackets, dormers, finials and urns that photos show;
+  - sculpture with limbs, heads and props as bold masses.
+- **Not too fine.** The detail model is the same building seen closer, and
+  it must read cleanly at zoom 16 to 18 without shimmer. Still no glazing
+  bar on every pane, no bolts, no lettering except famous signs, no thin
+  cables except on bridges, no textures, and no ornament no photo shows.
+  It usually lands at two to five times the low model's triangles, well
+  under the cap.
+- **At least three rounds.** Each round puts renders beside photos from the
+  same sides and names what still differs. A model is done when what is left
+  is only what this bar leaves out or no photo shows.
+
 ## Budget
 
 - At most 5,000 triangles for most landmarks; 6,500 for the most complex,
   and never over Open Landmarks' low-LOD cap of 8,000 triangles and 250 KB.
-- A detail model, where there is one, stays under Open Landmarks' detail
-  cap: 40,000 triangles and 1.5 MB.
+- A detail model (see "The detail bar") stays under Open Landmarks' detail
+  cap: 40,000 triangles and 1.5 MB, and usually far below it.
 - No textures. Open Landmarks allows none, and its validator rejects them.
 - Use 8 to 12 segments per semicircle and 12 to 16 around a full circle.
 
@@ -245,6 +284,45 @@ vertex's position and normal, so it can be shaped like the real lighting
 the parts that are really lit. It costs no material, and readers that don't
 know it ignore it. (Parchment also glows painted `window*` textures
 by their alpha, for older models; new models have no textures.)
+
+## Map-painted materials
+
+A landmark's planting and walkways should be the map's planting and
+walkways, so they match the park and the path beside them and follow the
+map's style, theme and season. Name them by role and the map paints them in
+its own colours; the model's colour is only what other readers draw, so give
+it a plausible one. Any name starting with the role and a hyphen counts
+(`foliage-hedge`), as for `window`.
+
+- **`foliage`**: leaves and planted masses: shrub beds, hedges, the crowns
+  of trees a model has to draw. Painted in the map's tree greens, with
+  patchy variation, and turned with the seasons.
+- **`bark`**: trunks and branches, in the map's bark.
+- **`grass`**: lawns and planted ground, in the map's grass. Objects stand
+  on it: see below.
+- **`path`**: walking surfaces that carry on from the map's own footways:
+  a footbridge's or a gangway's deck, a promenade over a structure. Painted
+  in the map's footway colour and drawn flat from above, so it meets the
+  path at its end without a seam. Objects stand on it too.
+- **`path-casing`**: the edges of such a walkway, its kerbs and deck sides,
+  in the colour the map draws a footbridge's casing.
+
+Only the faces that look up stay flat; sides and slopes are lit like the
+rest of the model.
+
+**Don't bake trees the map can draw.** Where OSM maps trees (`natural=tree`,
+`natural=tree_row`) or woods on a landmark's lawns, leave them out of the
+model: the map stands its own trees on the model's highest `grass` or `path`
+surface over each one, which is the only ground they have on a park built
+over water or a roof garden. Baked crowns would draw every tree twice and
+couldn't follow the map's style. The same goes for shrubs where OSM maps
+scrub, hedges or planting beds: model the ground they grow on (Little
+Island's planted mounds are hills in its `grass`) and let the map plant it.
+Draw `foliage` only for planting OSM doesn't map, never as a dome or blob
+standing in for it. Never list
+the trees in `replaces`. Objects never stand on `foliage`, `path-casing`
+or any other material, so a tree in a courtyard stays on the ground rather
+than climbing onto a roof over it.
 
 ## Animation (experimental)
 

@@ -1,0 +1,16 @@
+{
+  "id": "hav-san-francisco-de-asis",
+  "name": "Basílica Menor de San Francisco de Asís",
+  "model": "hav-san-francisco-de-asis",
+  "place": "havana",
+  "lng": -82.34849,
+  "lat": 23.1370901,
+  "bearing": 1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q4703397",
+  "replaces": [
+    "way/38575195",
+    "way/1204415493"
+  ]
+}

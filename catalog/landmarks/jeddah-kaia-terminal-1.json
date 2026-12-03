@@ -1,0 +1,16 @@
+{
+  "id": "jeddah-kaia-terminal-1",
+  "name": "King Abdulaziz International Airport Terminal 1",
+  "model": "jeddah-kaia-terminal-1",
+  "place": "jeddah",
+  "lng": 39.171654,
+  "lat": 21.666012,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "relation/20056128",
+    "way/270974692",
+    "way/872868876"
+  ]
+}

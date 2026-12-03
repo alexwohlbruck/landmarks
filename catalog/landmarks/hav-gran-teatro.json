@@ -1,0 +1,25 @@
+{
+  "id": "hav-gran-teatro",
+  "name": "Gran Teatro de La Habana",
+  "model": "hav-gran-teatro",
+  "place": "havana",
+  "lng": -82.35959,
+  "lat": 23.136895,
+  "bearing": 350,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/19355360",
+    "way/936188237",
+    "way/936188238",
+    "way/936188239",
+    "way/936188240",
+    "way/936188241",
+    "way/936188242",
+    "way/936188243",
+    "way/1414523318",
+    "way/1414923030",
+    "way/1414923032"
+  ],
+  "wikidata": "Q1461939"
+}

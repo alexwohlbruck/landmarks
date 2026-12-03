@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-platina-220",
+  "name": "Platina 220",
+  "model": "sao-paulo-platina-220",
+  "place": "sao-paulo",
+  "lng": -46.5773757,
+  "lat": -23.5426685,
+  "bearing": 347.3,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q43685037",
+  "replaces": [
+    "way/765992032"
+  ]
+}

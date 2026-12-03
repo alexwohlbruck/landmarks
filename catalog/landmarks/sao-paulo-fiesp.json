@@ -1,0 +1,19 @@
+{
+  "id": "sao-paulo-fiesp",
+  "name": "Edifício da FIESP",
+  "model": "sao-paulo-fiesp",
+  "place": "sao-paulo",
+  "lng": -46.654706,
+  "lat": -23.5636757,
+  "bearing": 41,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q43102002",
+  "replaces": [
+    "way/115800684",
+    "way/407381463",
+    "way/407381479",
+    "way/407381544",
+    "way/407381504"
+  ]
+}

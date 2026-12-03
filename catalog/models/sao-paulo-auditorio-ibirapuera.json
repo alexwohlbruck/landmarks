@@ -1,0 +1,80 @@
+{
+  "id": "sao-paulo-auditorio-ibirapuera",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "concert-hall",
+    "modernist",
+    "oscar-niemeyer"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Brazil-Ibirapuera-Auditorium-1030452.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brazil-Ibirapuera-Auditorium-1030452.jpg",
+      "author": "ermell",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Auditório Ibirapuera Parque do Ibirapuera São Paulo 2019-6180.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Ibirapuera_Parque_do_Ibirapuera_S%C3%A3o_Paulo_2019-6180.jpg",
+      "author": "Paul R. Burley",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Auditório Ibirapuera Parque do Ibirapuera São Paulo 2019-6188.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Ibirapuera_Parque_do_Ibirapuera_S%C3%A3o_Paulo_2019-6188.jpg",
+      "author": "Paul R. Burley",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Auditório Ibirapuera Parque do Ibirapuera São Paulo 2019-6199.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Ibirapuera_Parque_do_Ibirapuera_S%C3%A3o_Paulo_2019-6199.jpg",
+      "author": "Paul R. Burley",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Auditório do Ibirapuera em Julho de 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_do_Ibirapuera_em_Julho_de_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Ibirapuera Auditorium.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ibirapuera_Auditorium.jpg",
+      "author": "Flickr user ligs",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Brazil-Ibirapuera-Auditorium-1030455PS.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brazil-Ibirapuera-Auditorium-1030455PS.jpg",
+      "author": "ermell",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brazil-Ibirapuera-Auditorium-1030458PS.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brazil-Ibirapuera-Auditorium-1030458PS.jpg",
+      "author": "ermell",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-auditorio-ibirapuera.glb",
+  "source": "generators/sao-paulo-auditorio-ibirapuera.ts"
+}

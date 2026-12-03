@@ -1,0 +1,15 @@
+{
+  "id": "cienfuegos-teatro-tomas-terry",
+  "name": "Teatro Tomás Terry",
+  "model": "cienfuegos-teatro-tomas-terry",
+  "place": "cienfuegos",
+  "lng": -80.452734,
+  "lat": 22.146654,
+  "bearing": 7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/324152968"
+  ],
+  "wikidata": "Q19951301"
+}

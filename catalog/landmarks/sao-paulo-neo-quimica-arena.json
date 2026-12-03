@@ -1,0 +1,16 @@
+{
+  "id": "sao-paulo-neo-quimica-arena",
+  "name": "Neo Química Arena",
+  "model": "sao-paulo-neo-quimica-arena",
+  "place": "sao-paulo",
+  "lng": -46.474243,
+  "lat": -23.545318,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1362236",
+  "replaces": [
+    "relation/4585475",
+    "way/1554795631"
+  ]
+}

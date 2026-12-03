@@ -1,0 +1,16 @@
+{
+  "id": "hav-palacio-revolucion",
+  "name": "Palacio de la Revolución",
+  "model": "hav-palacio-revolucion",
+  "place": "havana",
+  "lng": -82.3871823,
+  "lat": 23.1208208,
+  "bearing": 20.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6058329",
+  "replaces": [
+    "relation/2961543",
+    "way/23876176"
+  ]
+}

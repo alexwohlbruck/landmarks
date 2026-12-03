@@ -1,0 +1,61 @@
+{
+  "id": "hav-capitanes-generales",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "palace",
+    "museum",
+    "baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Havana, Cuba (plaza front)",
+      "url": "https://www.flickr.com/photos/32781193@N00/6250844435",
+      "author": "jodastephen",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Palacio de los Capitanes Generales (arcade)",
+      "url": "https://www.flickr.com/photos/48503330@N08/4679642535",
+      "author": "Kurayba",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Havana, Cuba (arcade)",
+      "url": "https://www.flickr.com/photos/32781193@N00/6251374784",
+      "author": "jodastephen",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Palacio de los Capitanes Generales - Laslovarga02",
+      "url": "https://commons.wikimedia.org/wiki/File:Palacio_de_los_Capitanes_Generales_-_Laslovarga02.JPG",
+      "author": "Laslovarga",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Havana - The Palace 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_-_The_Palace_01.jpg",
+      "author": "C. Chapman",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hav-capitanes-generales.glb",
+  "source": "generators/hav-capitanes-generales.ts"
+}

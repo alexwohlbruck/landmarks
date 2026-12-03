@@ -1,0 +1,58 @@
+{
+  "id": "sao-paulo-memorial-auditorio",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "niemeyer",
+    "modernist",
+    "concrete",
+    "auditorium"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Auditório Simón Bolívar 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Sim%C3%B3n_Bol%C3%ADvar_01.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Auditório Simón Bolívar 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Sim%C3%B3n_Bol%C3%ADvar_02.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Memorial da América Latina em São Paulo Brasil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_em_S%C3%A3o_Paulo_Brasil.jpg",
+      "author": "Ana Paula Hirama",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Auditório Simon Bolívar (Memorial da América Latina) (5613976861).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Simon_Bol%C3%ADvar_(Memorial_da_Am%C3%A9rica_Latina)_(5613976861).jpg",
+      "author": "paulisson miura",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/sao-paulo-memorial-auditorio.glb",
+  "detail": "models/sao-paulo-memorial-auditorio.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-memorial-auditorio.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cienfuegos-palacio-de-valle",
+  "name": "Palacio de Valle",
+  "model": "cienfuegos-palacio-de-valle",
+  "place": "cienfuegos",
+  "lng": -80.451496,
+  "lat": 22.121379,
+  "bearing": 2.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/702108811"
+  ],
+  "wikidata": "Q1289259"
+}

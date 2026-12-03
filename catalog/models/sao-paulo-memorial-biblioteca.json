@@ -1,0 +1,88 @@
+{
+  "id": "sao-paulo-memorial-biblioteca",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "niemeyer",
+    "modernist",
+    "concrete",
+    "library"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Memorial da América Latina 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_02.JPG",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Biblioteca Latino Americana.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biblioteca_Latino_Americana.jpg",
+      "author": "Cfortsilva",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Memorial da América Latina 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_01.JPG",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Memorial da América Latina em São Paulo Brasil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_em_S%C3%A3o_Paulo_Brasil.jpg",
+      "author": "Ana Paula Hirama",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Foto Panorâmica Biblioteca Latino-Americana.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Foto_Panor%C3%A2mica_Biblioteca_Latino-Americana.jpg",
+      "author": "Gislaine Nascimento da Silva Perez - Gigi Perez",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Biblioteca Latino-Americana Victor Civita.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biblioteca_Latino-Americana_Victor_Civita.JPG",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Biblioteca Latino-Americana Victor Civita 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biblioteca_Latino-Americana_Victor_Civita_02.JPG",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Biblioteca Latino-Americana Victor Civita 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biblioteca_Latino-Americana_Victor_Civita_01.jpg",
+      "author": "Thomas Hobbs",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bibliotecavictorcivita.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bibliotecavictorcivita.jpg",
+      "author": "LeonardoG",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/sao-paulo-memorial-biblioteca.glb",
+  "detail": "models/sao-paulo-memorial-biblioteca.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-memorial-biblioteca.ts"
+}

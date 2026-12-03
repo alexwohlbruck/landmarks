@@ -1,0 +1,48 @@
+{
+  "id": "hav-hotel-nacional",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "historic",
+    "eclectic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hotel Nacional de Cuba, Havana, Cuba LCCN2010638786",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nacional_de_Cuba,_Havana,_Cuba_LCCN2010638786.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hotel Nacional de Cuba, Havana, Cuba-12May2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nacional_de_Cuba,_Havana,_Cuba-12May2012.jpg",
+      "author": "momo from Hong Kong",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hotel Nacional de Cuba. Areal View",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nacional_de_Cuba._Areal_View.jpg",
+      "author": "Unknown",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hav-hotel-nacional.glb",
+  "source": "generators/hav-hotel-nacional.ts"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "hav-edificio-bacardi",
+  "name": "Edificio Bacardí",
+  "model": "hav-edificio-bacardi",
+  "place": "havana",
+  "lng": -82.357022,
+  "lat": 23.13888,
+  "bearing": 14,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/40705994",
+    "way/1204411008",
+    "way/1204411009",
+    "way/1204411010"
+  ],
+  "wikidata": "Q4838596"
+}

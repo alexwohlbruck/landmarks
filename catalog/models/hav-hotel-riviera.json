@@ -1,0 +1,48 @@
+{
+  "id": "hav-hotel-riviera",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "modernist",
+    "mid-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hotel Habana Riviera",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Habana_Riviera.jpg",
+      "author": "Happypepe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Malecón, Hotel Riviéra. Előtérben Florencio Gelabert alkotása. Fortepan 100588",
+      "url": "https://commons.wikimedia.org/wiki/File:Malec%C3%B3n,_Hotel_Rivi%C3%A9ra._El%C5%91t%C3%A9rben_Florencio_Gelabert_alkot%C3%A1sa._Fortepan_100588.jpg",
+      "author": "Fortepan",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Havana - Hotel Habana Riviera",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_-_Hotel_Habana_Riviera.jpg",
+      "author": "Artes Graficas",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hav-hotel-riviera.glb",
+  "source": "generators/hav-hotel-riviera.ts"
+}

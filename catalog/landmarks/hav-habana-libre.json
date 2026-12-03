@@ -1,0 +1,20 @@
+{
+  "id": "hav-habana-libre",
+  "name": "Hotel Habana Libre",
+  "model": "hav-habana-libre",
+  "place": "havana",
+  "lng": -82.382454,
+  "lat": 23.139468,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/289803271",
+    "way/350171200",
+    "way/1203477386",
+    "way/1203477387",
+    "way/1204103569",
+    "way/1204103570"
+  ],
+  "wikidata": "Q1420792"
+}

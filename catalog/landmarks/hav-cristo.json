@@ -1,0 +1,13 @@
+{
+  "id": "hav-cristo",
+  "name": "Cristo de La Habana",
+  "model": "hav-cristo",
+  "place": "havana",
+  "lng": -82.344949,
+  "lat": 23.14399,
+  "bearing": 245,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [],
+  "wikidata": "Q869807"
+}

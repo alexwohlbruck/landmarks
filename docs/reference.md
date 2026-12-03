@@ -248,8 +248,10 @@ bearing and a scale alone:
 The website labels the base file **Low LOD** and `detail` **High LOD**.
 
 A model is one GLB, its low level of detail, held to the budget in
-`STYLE.md`. A model whose identity is in parts too thin or too many for that
-budget, such as a bridge's suspenders, may add a finer GLB in the same frame:
+`STYLE.md`. A model with features too fine or too many for that budget
+(a bridge's suspenders, a facade's bays and storeys, a colonnade's real
+columns, a sculpture group's figures) adds a finer GLB in the same frame, as
+"The detail bar" in `STYLE.md` describes:
 
     "detail": "models/<id>.detail.glb", "detailZoom": 16
 
@@ -351,6 +353,10 @@ coaster tracks as lines and hide the ways a landmark replaces, so a way left
 off draws through the model. List every way the model draws, including
 covered and tunnel stretches, and leave off spurs and sidings it doesn't
 draw (`service=siding`).
+
+Never list trees, benches or other point objects standing on a landmark's
+lawns. The map stands them on the model's `grass` and `path` surfaces
+instead; see "Map-painted materials" in [`STYLE.md`](../STYLE.md).
 
 ## Batch pull requests
 

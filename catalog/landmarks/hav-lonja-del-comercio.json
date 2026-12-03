@@ -1,0 +1,16 @@
+{
+  "id": "hav-lonja-del-comercio",
+  "name": "Lonja del Comercio",
+  "model": "hav-lonja-del-comercio",
+  "place": "havana",
+  "lng": -82.348528,
+  "lat": 23.1381282,
+  "bearing": 27,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q3889431",
+  "replaces": [
+    "way/31745082",
+    "way/1411925641"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "hav-biblioteca-nacional",
+  "name": "Biblioteca Nacional José Martí",
+  "model": "hav-biblioteca-nacional",
+  "place": "havana",
+  "lng": -82.3833473,
+  "lat": 23.1238881,
+  "bearing": 12.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5728066",
+  "replaces": [
+    "way/1068759361",
+    "way/252175230",
+    "way/23876232",
+    "way/292762424"
+  ]
+}

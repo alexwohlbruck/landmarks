@@ -1,0 +1,16 @@
+{
+  "id": "dc-union-station",
+  "name": "Washington Union Station",
+  "model": "dc-union-station",
+  "place": "washington-area",
+  "lng": -77.00616855,
+  "lat": 38.89760787,
+  "bearing": 15.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/67100178",
+    "way/478728802"
+  ],
+  "wikidata": "Q3570"
+}

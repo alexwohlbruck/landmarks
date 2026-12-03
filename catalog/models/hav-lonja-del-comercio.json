@@ -1,0 +1,67 @@
+{
+  "id": "hav-lonja-del-comercio",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "beaux-arts",
+    "office",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Lonja del comercio, La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Lonja_del_comercio,_La_Habana.jpg",
+      "author": "Tacorontey",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lonja del Comercio de La Habana vista desde la Avenida del Puerto",
+      "url": "https://commons.wikimedia.org/wiki/File:Lonja_del_Comercio_de_La_Habana_vista_desde_la_Avenida_del_Puerto.jpg",
+      "author": "Tacorontey",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lonja del Comercio de La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Lonja_del_Comercio_de_La_Habana.jpg",
+      "author": "Haydn Blackey",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Lonja del comercio",
+      "url": "https://commons.wikimedia.org/wiki/File:Lonja_del_comercio.jpg",
+      "author": "visentico (Flickr)",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Mercurio de la Lonja del Comercio",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercurio_de_la_Lonja_del_Comercio.JPG",
+      "author": "Yerandy1990",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Lonja del Comercio building, Havana, Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Lonja_del_Comercio_building,_Havana,_Cuba.jpg",
+      "author": "Unknown",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hav-lonja-del-comercio.glb",
+  "source": "generators/hav-lonja-del-comercio.ts"
+}

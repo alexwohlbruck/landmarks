@@ -1,0 +1,15 @@
+{
+  "id": "cienfuegos-palacio-de-gobierno",
+  "name": "Palacio de Gobierno",
+  "model": "cienfuegos-palacio-de-gobierno",
+  "place": "cienfuegos",
+  "lng": -80.452548,
+  "lat": 22.145255,
+  "bearing": 7.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/18810775"
+  ],
+  "wikidata": "Q133054823"
+}

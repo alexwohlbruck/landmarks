@@ -1,0 +1,17 @@
+{
+  "id": "hav-hotel-riviera",
+  "name": "Hotel Habana Riviera",
+  "model": "hav-hotel-riviera",
+  "place": "havana",
+  "lng": -82.404178,
+  "lat": 23.139627,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/279927642",
+    "way/279927646",
+    "way/279927647"
+  ],
+  "wikidata": "Q4886470"
+}

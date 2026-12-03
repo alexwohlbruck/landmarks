@@ -1,0 +1,20 @@
+{
+  "id": "santiago-de-cuba-catedral",
+  "name": "Catedral de Santiago de Cuba",
+  "model": "santiago-de-cuba-catedral",
+  "place": "santiago-de-cuba",
+  "lng": -75.8295069,
+  "lat": 20.0208602,
+  "bearing": 3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q11737322",
+  "replaces": [
+    "way/39075144",
+    "way/406086355",
+    "way/406086356",
+    "way/406086357",
+    "way/631078560",
+    "way/1537831235"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "havana",
+  "name": "Havana",
+  "kind": "city",
+  "parent": "cuba",
+  "wikidata": "Q1563"
+}

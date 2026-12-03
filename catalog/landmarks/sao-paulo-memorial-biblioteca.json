@@ -1,0 +1,14 @@
+{
+  "id": "sao-paulo-memorial-biblioteca",
+  "name": "Biblioteca Latino-Americana (Memorial da América Latina)",
+  "model": "sao-paulo-memorial-biblioteca",
+  "place": "sao-paulo",
+  "lng": -46.665689,
+  "lat": -23.527961,
+  "bearing": 4.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/301417281"
+  ]
+}

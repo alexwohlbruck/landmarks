@@ -87,9 +87,11 @@ what is estimated.
    `bun run preview <id> preview/<id> <photo.png ...>` and compare each
    render with a photo from the same direction. Fix proportions until the
    silhouette matches before adding any detail.
-4. Add the identifying features, then the facade. Check the 200 and 80 px
-   views: if a feature vanishes, make it bigger or bolder, not more
-   detailed. Stay within the budget in `STYLE.md`.
+4. Add the identifying features, then the secondary features and the
+   facade, following "The detail bar" in `STYLE.md`. Check the 200 and
+   80 px views: if a feature vanishes, make it bigger or bolder, not more
+   detailed. Stay within the budget in `STYLE.md`. Then build the detail
+   GLB where the bar asks for one: one step finer, the same building.
 5. Night. Decide what is lit on the real landmark after dark (signs,
    crown, floodlit stone, windows, lamps) and give each its night material
    from `STYLE.md`, "Night": lit signs `neon*` in their own colour, glass

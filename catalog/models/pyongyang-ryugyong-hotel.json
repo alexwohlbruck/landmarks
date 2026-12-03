@@ -1,0 +1,98 @@
+{
+  "id": "pyongyang-ryugyong-hotel",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "supertall",
+    "hotel",
+    "pyramid"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ryugyong Hotel - 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_07.jpg",
+      "author": "Jan Engelhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ryugyong Hotel - 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_03.jpg",
+      "author": "Jan Engelhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ryugyong Hotel - 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_04.jpg",
+      "author": "Jan Engelhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ryugyong Hotel - 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_09.jpg",
+      "author": "Jan Engelhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ryugyong Hotel - 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_10.jpg",
+      "author": "Jan Engelhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ryugyong Hotel - 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_05.jpg",
+      "author": "Jan Engelhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ryugyong Hotel - 11 - At night",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_11_-_At_night.jpg",
+      "author": "Jan Engelhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ryugyong Hotel - 13 - At night",
+      "url": "https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_13_-_At_night.jpg",
+      "author": "Jan Engelhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "0815 - Nordkorea 2015 - Pjöngjang - Ryugyong Hotel",
+      "url": "https://commons.wikimedia.org/wiki/File:0815_-_Nordkorea_2015_-_Pj%C3%B6ngjang_-_Ryugyong_Hotel_(22790363900).jpg",
+      "author": "Uwe Brodrecht",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Laika ac Ryugyong Hotel (12144946124)",
+      "url": "https://commons.wikimedia.org/wiki/File:Laika_ac_Ryugyong_Hotel_(12144946124).jpg",
+      "author": "Laika ac",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "North Korea - Top of Ryugyong Hotel (5821761213)",
+      "url": "https://commons.wikimedia.org/wiki/File:North_Korea_-_Top_of_Ryugyong_Hotel_(5821761213).jpg",
+      "author": "Roman Harak",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/pyongyang-ryugyong-hotel.glb",
+  "source": "generators/pyongyang-ryugyong-hotel.ts"
+}

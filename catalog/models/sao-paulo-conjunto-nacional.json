@@ -1,0 +1,149 @@
+{
+  "id": "sao-paulo-conjunto-nacional",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "mixed-use",
+    "shopping",
+    "modernist",
+    "residential"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "David Libeskind's block on Avenida Paulista: a louvred shopping gallery filling the city block, its roof terrace with a geodesic dome, and a 25-storey slab on top.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Facade of the Conjunto Nacional cropped version.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Conjunto_Nacional_cropped_version.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Conjunto Nacional 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_02.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Conjunto Nacional 07.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_07.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "At Avenida Paulista, São Paulo 2019 24.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Avenida_Paulista%2C_S%C3%A3o_Paulo_2019_24.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Conjunto Nacional em 31 de julho de 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_em_31_de_julho_de_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Conjunto Nacional vista da Av Paulista em julho de 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_vista_da_Av_Paulista_em_julho_de_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vista Lateral do Conjunto Nacional em 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_Lateral_do_Conjunto_Nacional_em_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Conjunto Nacional - Terraço.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_-_Terra%C3%A7o.jpg",
+      "author": "Gabigeraldelli",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Conju.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Conju.jpg",
+      "author": "Konark Modi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Conjunto Nacional, cúpula 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional%2C_c%C3%BApula_1.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Conjunto Nacional, terraço 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional%2C_terra%C3%A7o_2.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Conjunto Nacional, terraço 3.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional%2C_terra%C3%A7o_3.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Conjunto Nacional, terraço 4.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional%2C_terra%C3%A7o_4.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Conjunto Nacional 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_03.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Conjunto Nacional 05.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_05.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Conjunto Nacional 06.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_06.JPG",
+      "author": "Dornicke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Building Avenida Paulista.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Building_Avenida_Paulista.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Conjunto Nacional em Janeiro de 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Conjunto_Nacional_em_Janeiro_de_2024.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ConjuntoNacional.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:ConjuntoNacional.jpg",
+      "author": "Stella Dauer",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/sao-paulo-conjunto-nacional.glb",
+  "detail": "models/sao-paulo-conjunto-nacional.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-conjunto-nacional.ts"
+}

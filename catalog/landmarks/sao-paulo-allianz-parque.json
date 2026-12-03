@@ -1,0 +1,16 @@
+{
+  "id": "sao-paulo-allianz-parque",
+  "name": "Allianz Parque",
+  "model": "sao-paulo-allianz-parque",
+  "place": "sao-paulo",
+  "lng": -46.678523,
+  "lat": -23.52753,
+  "bearing": 157,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q4788902",
+  "replaces": [
+    "relation/4597633",
+    "relation/4597632"
+  ]
+}

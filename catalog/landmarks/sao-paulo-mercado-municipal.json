@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-mercado-municipal",
+  "name": "Mercado Municipal de São Paulo",
+  "model": "sao-paulo-mercado-municipal",
+  "place": "sao-paulo",
+  "lng": -46.629421,
+  "lat": -23.541739,
+  "bearing": 22,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q4120323",
+  "replaces": [
+    "relation/4602996"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "hav-museo-revolucion",
+  "name": "Museo de la Revolución",
+  "model": "hav-museo-revolucion",
+  "place": "havana",
+  "lng": -82.356695,
+  "lat": 23.141586,
+  "bearing": 7.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23872614",
+    "way/1204413796",
+    "way/1204413797",
+    "way/1204413798",
+    "way/1204413799"
+  ],
+  "wikidata": "Q1781364"
+}

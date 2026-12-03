@@ -1,0 +1,14 @@
+{
+  "id": "jeddah-hajj-terminal-east",
+  "name": "Hajj Terminal (East Hall)",
+  "model": "jeddah-hajj-terminal",
+  "place": "jeddah",
+  "lng": 39.1414175,
+  "lat": 21.7001177,
+  "bearing": 339.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/41399787"
+  ]
+}

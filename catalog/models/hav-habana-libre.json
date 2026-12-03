@@ -1,0 +1,60 @@
+{
+  "id": "hav-habana-libre",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "modernist",
+    "skyscraper"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hotel Habana Libre",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Habana_Libre.jpg",
+      "author": "unknown (CC BY 2.5)",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Hotel Habana Libre 1 (l'Havana)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Habana_Libre_1_(l%27Havana).JPG",
+      "author": "Mmoyaq",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hotels Habana Libre Torre K from Malecon",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotels_Habana_Libre_Torre_K_from_Malecon.jpg",
+      "author": "Escla",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Havana - Habana Hilton architectural rendering",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_-_Habana_Hilton_architectural_rendering.jpg",
+      "author": "Hilton Hotels",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kilátás a FOCSA épületből, középen a Hotel Habana Libre. Fortepan 61453",
+      "url": "https://commons.wikimedia.org/wiki/File:Kil%C3%A1t%C3%A1s_a_FOCSA_%C3%A9p%C3%BCletb%C5%91l,_k%C3%B6z%C3%A9pen_a_Hotel_Habana_Libre._Fortepan_61453.jpg",
+      "author": "Fortepan",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/hav-habana-libre.glb",
+  "source": "generators/hav-habana-libre.ts"
+}

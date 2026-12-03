@@ -1,0 +1,81 @@
+{
+  "id": "sao-paulo-casa-das-rosas",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "house",
+    "museum",
+    "eclectic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "One of the last mansions on Avenida Paulista (Ramos de Azevedo's office, 1935), with slate mansards, a corner pavilion and a veranda, now a poetry house.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Casa das Rosas fachada.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_das_Rosas_fachada.jpg",
+      "author": "Nancy Keiko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Casa das Rosas na Avenida Paulista.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_das_Rosas_na_Avenida_Paulista.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Casa das Rosas vista Lateral em 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_das_Rosas_vista_Lateral_em_2025.jpg",
+      "author": "Boaventuravinicius",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Casa das Rosas from the front right side.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_das_Rosas_from_the_front_right_side.jpg",
+      "author": "João Z",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Casa das Rosas from the Paulista Cultural Park's Garden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_das_Rosas_from_the_Paulista_Cultural_Park%27s_Garden.jpg",
+      "author": "João Z",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Casa das Rosas seen from Avenida Paulista, São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_das_Rosas_seen_from_Avenida_Paulista%2C_S%C3%A3o_Paulo.jpg",
+      "author": "Wilfredor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Casa das rosas telhado.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_das_rosas_telhado.jpg",
+      "author": "Cassio Sabacão",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "CASA DAS ROSAS 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:CASA_DAS_ROSAS_01.jpg",
+      "author": "Renato Santiago Rodrigues",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-casa-das-rosas.glb",
+  "source": "generators/sao-paulo-casa-das-rosas.ts"
+}

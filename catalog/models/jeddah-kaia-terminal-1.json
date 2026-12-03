@@ -1,0 +1,75 @@
+{
+  "id": "jeddah-kaia-terminal-1",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "King Abdul Aziz International Airport- South Terminal and Terminal 1 (2020-02-16)",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdul_Aziz_International_Airport-_South_Terminal_and_Terminal_1_(2020-02-16).jpeg",
+      "author": "Amineshaker",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "JED-Outside-Terminal1",
+      "url": "https://commons.wikimedia.org/wiki/File:JED-Outside-Terminal1.jpg",
+      "author": "Tweenet",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Jeddah airport terminal",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeddah_airport_terminal.jpg",
+      "author": "Just MRT",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Flyadeal A320 (HZ-FAB) parked at Jeddah Airport",
+      "url": "https://commons.wikimedia.org/wiki/File:Flyadeal_A320_(HZ-FAB)_parked_at_Jeddah_Airport.jpg",
+      "author": "Elyas4320",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "King Abdulaziz International Airport in 2022.01",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_in_2022.01.jpg",
+      "author": "CAPTAIN RAJU",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "King Abdulaziz International Airport in 2022.02",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_in_2022.02.jpg",
+      "author": "CAPTAIN RAJU",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leaving King Abdulaziz International Airport",
+      "url": "https://www.flickr.com/photos/65695019@N07/53971835483",
+      "author": "Bernard DUPONT",
+      "license": "CC-BY-SA-2.0"
+    }
+  ],
+  "detail": "models/jeddah-kaia-terminal-1.detail.glb",
+  "detailZoom": 16,
+  "file": "models/jeddah-kaia-terminal-1.glb",
+  "source": "generators/jeddah-kaia-terminal-1.ts"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "hav-estadio-latinoamericano",
+  "name": "Estadio Latinoamericano",
+  "model": "hav-estadio-latinoamericano",
+  "place": "havana",
+  "lng": -82.376252,
+  "lat": 23.118027,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/259842696",
+    "way/1170427878"
+  ],
+  "wikidata": "Q1369326"
+}

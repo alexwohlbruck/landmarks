@@ -1,0 +1,25 @@
+{
+  "id": "sf-sfo-international-terminal",
+  "name": "SFO International Terminal",
+  "model": "sf-sfo-international-terminal",
+  "place": "san-francisco-bay-area",
+  "lng": -122.3892268,
+  "lat": 37.6156214,
+  "bearing": 343,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q56027334",
+  "replaces": [
+    "relation/14273628",
+    "relation/15730417",
+    "relation/15730418",
+    "relation/15731158",
+    "relation/15731516",
+    "relation/15731156",
+    "relation/15731157",
+    "way/1164607724",
+    "way/1164607723",
+    "way/1164338942",
+    "way/1164338943"
+  ]
+}

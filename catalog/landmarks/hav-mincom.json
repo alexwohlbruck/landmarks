@@ -1,0 +1,14 @@
+{
+  "id": "hav-mincom",
+  "name": "Ministerio de Comunicaciones",
+  "model": "hav-mincom",
+  "place": "havana",
+  "lng": -82.3844878,
+  "lat": 23.1252391,
+  "bearing": 68,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23876190"
+  ]
+}

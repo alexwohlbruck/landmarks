@@ -1,0 +1,62 @@
+{
+  "id": "hav-castillo-del-morro",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "fort",
+    "lighthouse",
+    "historic",
+    "spanish-colonial",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Castillo de San Salvador de la Punta - Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_San_Salvador_de_la_Punta_-_Cuba.jpg",
+      "author": "Alessandro Caproni",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Castillo de los Tres Santos Reyes Magnos del Morro 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_los_Tres_Santos_Reyes_Magnos_del_Morro_01.jpg",
+      "author": "Gorupdebesanez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Castillo de los Tres Reyes del Morro, Cuba (5982087446)",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_los_Tres_Reyes_del_Morro,_Cuba_(5982087446).jpg",
+      "author": "Emmanuel Huybrechts",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Castillo del Morro - Havana, Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_del_Morro_-_Havana,_Cuba.jpg",
+      "author": "Kate Perez",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramica Castillo de los Tres Reyes Magos del Morro",
+      "url": "https://commons.wikimedia.org/wiki/File:Panoramica_Castillo_de_los_Tres_Reyes_Magos_del_Morro.jpg",
+      "author": "Knomrm",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hav-castillo-del-morro.glb",
+  "source": "generators/hav-castillo-del-morro.ts"
+}

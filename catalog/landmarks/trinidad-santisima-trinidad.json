@@ -1,0 +1,14 @@
+{
+  "id": "trinidad-santisima-trinidad",
+  "name": "Iglesia Parroquial de la Santísima Trinidad",
+  "model": "trinidad-santisima-trinidad",
+  "place": "trinidad-cuba",
+  "lng": -79.9839451,
+  "lat": 21.8053478,
+  "bearing": 45,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/839908658"
+  ]
+}

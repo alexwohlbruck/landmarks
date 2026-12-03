@@ -1,0 +1,15 @@
+{
+  "id": "cienfuegos-catedral",
+  "name": "Catedral de la Purísima Concepción",
+  "model": "cienfuegos-catedral",
+  "place": "cienfuegos",
+  "lng": -80.451772,
+  "lat": 22.146035,
+  "bearing": 7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/324152966"
+  ],
+  "wikidata": "Q25933204"
+}

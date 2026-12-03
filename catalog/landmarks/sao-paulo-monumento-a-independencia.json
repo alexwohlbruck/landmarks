@@ -1,0 +1,16 @@
+{
+  "id": "sao-paulo-monumento-a-independencia",
+  "name": "Monumento à Independência",
+  "model": "sao-paulo-monumento-a-independencia",
+  "place": "sao-paulo",
+  "lng": -46.6103,
+  "lat": -23.5794,
+  "bearing": 354.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q3112581",
+  "replaces": [
+    "way/467691052",
+    "way/323831238"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "hav-catedral-ortodoxa",
+  "name": "Catedral Ortodoxa Nuestra Señora de Kazán",
+  "model": "hav-catedral-ortodoxa",
+  "place": "havana",
+  "lng": -82.3474467,
+  "lat": 23.1350191,
+  "bearing": 355,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q2035783",
+  "replaces": [
+    "way/574597439",
+    "way/574597431"
+  ]
+}

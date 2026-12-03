@@ -1,0 +1,14 @@
+{
+  "id": "hav-aula-magna",
+  "name": "Aula Magna",
+  "model": "hav-aula-magna",
+  "place": "havana",
+  "lng": -82.3826969,
+  "lat": 23.1357353,
+  "bearing": 140,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/141711541"
+  ]
+}

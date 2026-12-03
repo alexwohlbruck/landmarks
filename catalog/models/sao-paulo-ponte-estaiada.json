@@ -1,0 +1,100 @@
+{
+  "id": "sao-paulo-ponte-estaiada",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "cable-stayed",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/sao-paulo-ponte-estaiada.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "wikidata": "Q1075303",
+  "references": [
+    {
+      "title": "Ponte estaiada Octavio Frias - Sao Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg",
+      "author": "Marcosleal",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ponte Octávio Frias de Oliveira, São Paulo, Brasil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_Oct%C3%A1vio_Frias_de_Oliveira,_S%C3%A3o_Paulo,_Brasil.jpg",
+      "author": "ikedaleo",
+      "license": "CC0"
+    },
+    {
+      "title": "Octávio Frias de Oliveira Bridge, 2014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oct%C3%A1vio_Frias_de_Oliveira_Bridge,_2014.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Octavio Frias de Oliveira Bridge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Octavio_Frias_de_Oliveira_Bridge.jpg",
+      "author": "Stephen Pace",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ponte Octávio Frias de Oliveira.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_Oct%C3%A1vio_Frias_de_Oliveira.jpg",
+      "author": "enioprado",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "X-shaped pylon of the Ponte Octávio Frias de Oliveira under a stormy sky, São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:X-shaped_pylon_of_the_Ponte_Oct%C3%A1vio_Frias_de_Oliveira_under_a_stormy_sky,_S%C3%A3o_Paulo.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Foto do Dia - Ponte (Estaiada) Octávio Frias de Oliveira.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Foto_do_Dia_-_Ponte_(Estaiada)_Oct%C3%A1vio_Frias_de_Oliveira.jpg",
+      "author": "Palácio do Planalto",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Estacionamento sob a ponte - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estacionamento_sob_a_ponte_-_panoramio.jpg",
+      "author": "RicardoSAPO",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Ponte Estaiada Octávio Frias de Oliveira.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_Estaiada_Oct%C3%A1vio_Frias_de_Oliveira.jpg",
+      "author": "Rodrigo Canisella Fávero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ponte Estaiada Octavio Frias de Oliveira.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_Estaiada_Octavio_Frias_de_Oliveira.jpg",
+      "author": "Halley Pacheco de Oliveira",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Octavio Frias de Oliveira SAO 07 2009 6080.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Octavio_Frias_de_Oliveira_SAO_07_2009_6080.jpg",
+      "author": "Mariordo (Mario Roberto Duran Ortiz)",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/sao-paulo-ponte-estaiada.glb",
+  "source": "generators/sao-paulo-ponte-estaiada.ts"
+}

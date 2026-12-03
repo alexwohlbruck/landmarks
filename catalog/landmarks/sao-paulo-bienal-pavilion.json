@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-bienal-pavilion",
+  "name": "Pavilhão da Bienal (Pavilhão Ciccillo Matarazzo)",
+  "model": "sao-paulo-bienal-pavilion",
+  "place": "sao-paulo",
+  "lng": -46.6545931,
+  "lat": -23.5884772,
+  "bearing": 52.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q50823385",
+  "replaces": [
+    "way/27030314"
+  ]
+}

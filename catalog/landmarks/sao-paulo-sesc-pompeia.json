@@ -1,0 +1,16 @@
+{
+  "id": "sao-paulo-sesc-pompeia",
+  "name": "SESC Pompeia (towers)",
+  "model": "sao-paulo-sesc-pompeia",
+  "place": "sao-paulo",
+  "lng": -46.68283,
+  "lat": -23.526525,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q645190",
+  "replaces": [
+    "way/519784031",
+    "way/519785830"
+  ]
+}

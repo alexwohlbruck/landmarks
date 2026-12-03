@@ -1,0 +1,20 @@
+{
+  "id": "rostock-ostseestadion",
+  "name": "Ostseestadion",
+  "model": "rostock-ostseestadion",
+  "place": "rostock",
+  "lng": 12.095161,
+  "lat": 54.084953,
+  "bearing": 357,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q700314",
+  "replaces": [
+    "relation/1715307",
+    "way/33781737",
+    "way/33780557",
+    "way/33780601",
+    "way/33781235",
+    "way/33781320"
+  ]
+}

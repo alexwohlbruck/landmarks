@@ -1,0 +1,119 @@
+{
+  "id": "sao-paulo-sala-sao-paulo",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "train-station",
+    "clock-tower",
+    "historic",
+    "beaux-arts"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Júlio Prestes Station in São Paulo, Brazil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J%C3%BAlio_Prestes_Station_in_S%C3%A3o_Paulo,_Brazil.jpg",
+      "author": "Wilfredor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Werner Haberkorn - Vista pontual da Estação Júlio Prestes. São Paulo-Sp.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Werner_Haberkorn_-_Vista_pontual_da_Esta%C3%A7%C3%A3o_J%C3%BAlio_Prestes._S%C3%A3o_Paulo-Sp.jpg",
+      "author": "Werner Haberkorn",
+      "license": "Public domain"
+    },
+    {
+      "title": "Estação, Santa Ifigênia SP. - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o,_Santa_Ifig%C3%AAnia_SP._-_panoramio.jpg",
+      "author": "Paulo JC Nogueira",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "estação júlio prestes",
+      "url": "https://www.flickr.com/photos/32864615@N00/3408761950",
+      "author": "gaf.arq",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Estação Júlio Prestes",
+      "url": "https://www.flickr.com/photos/69102917@N06/9520248132",
+      "author": "Mauro Cateb",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sala São Paulo",
+      "url": "https://www.flickr.com/photos/8865243@N02/3407307540",
+      "author": "Rodrigo_Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sala São Paulo",
+      "url": "https://www.flickr.com/photos/22155587@N02/6022083493",
+      "author": "Mílton Jung",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sala São Paulo",
+      "url": "https://www.flickr.com/photos/8865243@N02/3407311094",
+      "author": "Rodrigo_Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Estação Júlio Prestes - Detalhe da torre 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_J%C3%BAlio_Prestes_-_Detalhe_da_torre_01.jpg",
+      "author": "Sturm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estação Júlio Prestes - Detalhe da torre 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_J%C3%BAlio_Prestes_-_Detalhe_da_torre_02.jpg",
+      "author": "Sturm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estação Júlio Prestes - Detalhe da torre 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_J%C3%BAlio_Prestes_-_Detalhe_da_torre_03.jpg",
+      "author": "Sturm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estação Júlio Prestes - torre.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_J%C3%BAlio_Prestes_-_torre.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Estação Júlio Prestes - fachada.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_J%C3%BAlio_Prestes_-_fachada.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Julio Prestes (7848426172).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Julio_Prestes_(7848426172).jpg",
+      "author": "Marcos Nozella",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/sao-paulo-sala-sao-paulo.glb",
+  "detail": "models/sao-paulo-sala-sao-paulo.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-sala-sao-paulo.ts"
+}

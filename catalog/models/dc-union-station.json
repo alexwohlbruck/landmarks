@@ -1,0 +1,52 @@
+{
+  "id": "dc-union-station",
+  "file": "models/dc-union-station.glb",
+  "source": "generators/dc-union-station.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway",
+    "historic",
+    "beaux-arts"
+  ],
+  "reviewStatus": "draft",
+  "description": "Washington Union Station historic headhouse and connected concourse. Draft based on OSM, 2022 lidar and HABS/FRA architectural records; multi-side photographic review remains pending.",
+  "credits": [
+    {
+      "name": "Salty Pancakes",
+      "kind": "person",
+      "github": "saltypancakes-1",
+      "role": "creator"
+    },
+    {
+      "name": "OpenAI Codex",
+      "kind": "ai",
+      "model": "GPT-6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OSM building outline",
+      "url": "https://www.openstreetmap.org/way/67100178",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DC OCTO 2022 lidar, NOAA Digital Coast 9837",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9837/dc2022_wash_dc_metadata.html",
+      "author": "District of Columbia Office of the Chief Technology Officer"
+    },
+    {
+      "title": "Washington Union Station historic site determination, 2024",
+      "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/2024-03/WUS%20PA%20FINAL_Attachment%206_508%20pdfa.pdf",
+      "author": "Federal Railroad Administration"
+    },
+    {
+      "title": "HABS DC-139 written architectural record",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/dc/dc0200/dc0254/data/dc0254data.pdf",
+      "author": "National Park Service"
+    }
+  ]
+}

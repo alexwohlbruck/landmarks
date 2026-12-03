@@ -1,0 +1,26 @@
+{
+  "id": "hav-la-cabana",
+  "name": "Fortaleza de San Carlos de La Cabaña",
+  "model": "hav-la-cabana",
+  "place": "havana",
+  "lng": -82.349541,
+  "lat": 23.146731,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23918422",
+    "way/235908930",
+    "way/235908931",
+    "way/235909010",
+    "way/235911560",
+    "way/279647376",
+    "way/279647378",
+    "way/1100852794",
+    "way/1100914557",
+    "way/1100914558",
+    "way/1100914559",
+    "way/1100914560"
+  ],
+  "wikidata": "Q1757628"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sao-paulo-memorial-auditorio",
+  "name": "Auditório Simón Bolívar (Memorial da América Latina)",
+  "model": "sao-paulo-memorial-auditorio",
+  "place": "sao-paulo",
+  "lng": -46.662064,
+  "lat": -23.526836,
+  "bearing": 13,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/171487631"
+  ]
+}

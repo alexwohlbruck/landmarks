@@ -1,0 +1,55 @@
+{
+  "id": "hav-teatro-nacional",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "modernist",
+    "performing-arts"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "Cuba's National Theatre on the Plaza de la Revolución: two fan-shaped halls with cantilevered ribbon-windowed fronts about a concrete fly tower.",
+  "references": [
+    {
+      "title": "Teatre Nacional de Cuba 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatre_Nacional_de_Cuba_2.JPG",
+      "author": "Mmoyaq",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Teatre Nacional de Cuba 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatre_Nacional_de_Cuba_1.JPG",
+      "author": "Mmoyaq",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "TeatroNacional de Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:TeatroNacional_de_Cuba.JPG",
+      "author": "Lezumbalaberenjena",
+      "license": "Public domain"
+    },
+    {
+      "title": "Lateral Teatro Nacional de Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Lateral_Teatro_Nacional_de_Cuba.JPG",
+      "author": "Mmoyaq",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/hav-teatro-nacional.glb",
+  "source": "generators/hav-teatro-nacional.ts"
+}

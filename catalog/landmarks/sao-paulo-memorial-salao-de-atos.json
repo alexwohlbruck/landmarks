@@ -1,0 +1,14 @@
+{
+  "id": "sao-paulo-memorial-salao-de-atos",
+  "name": "Salão de Atos Tiradentes (Memorial da América Latina)",
+  "model": "sao-paulo-memorial-salao-de-atos",
+  "place": "sao-paulo",
+  "lng": -46.66471,
+  "lat": -23.527565,
+  "bearing": 6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/320729071"
+  ]
+}

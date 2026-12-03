@@ -1,0 +1,95 @@
+{
+  "id": "sao-paulo-pacaembu",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "sport",
+    "football",
+    "art-deco",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/sao-paulo-pacaembu.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Pacaembu stadium",
+      "url": "https://www.flickr.com/photos/42042512@N00/8705442229",
+      "author": "Carlos Ebert",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Estádio do Pacaembu, Sao Paulo 2017 030.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu,_Sao_Paulo_2017_030.jpg",
+      "author": "Mike Peel (www.mikepeel.net)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estádio do Pacaembu, Sao Paulo 2017 012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu,_Sao_Paulo_2017_012.jpg",
+      "author": "Mike Peel (www.mikepeel.net)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View from outside the Pacaembu Stadium.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_outside_the_Pacaembu_Stadium.jpg",
+      "author": "Gawiga",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estádio do Pacaembu 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu_1.jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Estádio do Pacaembu 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu_3.jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Estádio do Pacaembu 9.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu_9.jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Estádio do Pacaembu 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu_10.jpg",
+      "author": "Eugenio Hansen, OFS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estádio do Pacaembu, Sao Paulo 2017 040.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu,_Sao_Paulo_2017_040.jpg",
+      "author": "Mike Peel (www.mikepeel.net)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estádio do Pacaembu, Sao Paulo 2017 011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu,_Sao_Paulo_2017_011.jpg",
+      "author": "Mike Peel (www.mikepeel.net)",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-pacaembu.glb",
+  "source": "generators/sao-paulo-pacaembu.ts"
+}

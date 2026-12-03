@@ -1,0 +1,49 @@
+{
+  "id": "cienfuegos-palacio-ferrer",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "eclectic",
+    "cultural-centre",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cienfuegos palacio ferrer",
+      "url": "https://commons.wikimedia.org/wiki/File:Cienfuegos_palacio_ferrer.JPG",
+      "author": "Velvet",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2020-12-30 Cienfuegos 33",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-12-30_Cienfuegos_33.jpg",
+      "author": "Burkhard Mücke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ferrer Palace and a Car (48062440941)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ferrer_Palace_and_a_Car_(48062440941).jpg",
+      "author": "kuhnmi",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/cienfuegos-palacio-ferrer.glb",
+  "source": "generators/cienfuegos-palacio-ferrer.ts"
+}

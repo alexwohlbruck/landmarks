@@ -39,6 +39,10 @@ prefix, branch and scratch directory confirmed above. It points to
 everything else to read, and to `docs/briefs/builder.md` for the
 sub-agents you start.
 
+Every model meets "The detail bar" in `STYLE.md`, the same as a landmark
+built on its own. Builders work on one or two landmarks at a time, however
+many the batch has, and the whole batch lands as one pull request.
+
 Keep the user posted at each stage: the candidate list (let them edit it
 before building), each model as it passes review, and the draft PR link at
 the end.

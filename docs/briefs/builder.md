@@ -41,7 +41,11 @@ rules exactly.
    - night material names (`window*`, `entrance`, `lamp*`; glass stays dark);
    - "Reworking an approved model" and "Rejected looks";
    - "Building a famous or intricate model", and the coaster section for a
-     ride.
+     ride;
+   - "The detail bar": the same detail for every model, however many
+     landmarks you have. List each landmark's features before modelling,
+     build a detail GLB where the bar says so, and don't trim effort to get
+     through a list.
 2. `WT/docs/reference.md`: the frame contract (+Y up, -Z north, +X east, metres,
    origin at the anchor on the ground) and what `replaces` must list.
 3. `WT/docs/evidence.md`: what sources you may use, and the lidar rules.
@@ -264,7 +268,9 @@ The header comment is the permanent record. It lists:
 
 Per landmark, plainly:
 
-- triangles and bytes;
+- the feature list from "The detail bar", each item marked modelled (low,
+  detail or both) or left out with the reason;
+- triangles and bytes, for the low and the detail model;
 - the placement fields;
 - the paths of the contact renders (including 200 px and 80 px) and the
   photo comparisons;

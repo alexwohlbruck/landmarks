@@ -110,10 +110,11 @@ describe('the release', () => {
   })
 
   test('keeps a model placed as authored byte for byte', () => {
-    const catalog = shipped()
-    const upright = catalog.landmarks.find((l) => !l.bearing && !l.scale)!
-    const model = catalog.models.find((m) => m.id === upright.model)!
-    const asset = release.assets.find((a) => a.id === upright.id)!
+    // From the whole catalog: a branch's own landmarks may all be rotated or scaled.
+    const all = readCatalog(ROOT)
+    const upright = all.landmarks.find((l) => !l.bearing && !l.scale)!
+    const model = all.models.find((m) => m.id === upright.model)!
+    const asset = buildRelease(ROOT, scopeCatalog(all, new Set([upright.id]))).assets.find((a) => a.id === upright.id)!
     expect(asset.lods.low.sha256).toBe(sha(new Uint8Array(readFileSync(join(ROOT, model.file)))))
   })
 

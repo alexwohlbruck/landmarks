@@ -1,0 +1,61 @@
+{
+  "id": "hav-catedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "cathedral",
+    "church",
+    "baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Havana Cathedral 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_Cathedral_2024.jpg",
+      "author": "Dudva",
+      "license": "CC0"
+    },
+    {
+      "title": "Havana Cathedral and Square (Jan 2014)",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_Cathedral_and_Square_(Jan_2014).jpg",
+      "author": "Gorupdebesanez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Havana Cathedral front view (Jan 2014)",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_Cathedral_front_view_(Jan_2014).jpg",
+      "author": "Gorupdebesanez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Havana Cathedral, Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_Cathedral,_Cuba.jpg",
+      "author": "Tacorontey",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Havana Cathedral crop",
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_Cathedral_crop.jpg",
+      "author": "akasenn",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/hav-catedral.glb",
+  "source": "generators/hav-catedral.ts"
+}

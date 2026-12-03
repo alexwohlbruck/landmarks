@@ -1,0 +1,16 @@
+{
+  "id": "sao-paulo-theatro-municipal",
+  "name": "Theatro Municipal de São Paulo",
+  "model": "sao-paulo-theatro-municipal",
+  "place": "sao-paulo",
+  "lng": -46.6386378,
+  "lat": -23.5452804,
+  "bearing": 35.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2297627",
+  "replaces": [
+    "way/46927931",
+    "way/421318690"
+  ]
+}

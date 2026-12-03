@@ -1,0 +1,104 @@
+{
+  "id": "sao-paulo-hotel-unique",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "modernist",
+    "ruy-ohtake"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "wikidata": "Q18275823",
+  "references": [
+    {
+      "title": "Hotel Unique, Sao Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique,_Sao_Paulo.jpg",
+      "author": "Slyronit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Unique, Ruy Ohtake (5878056631).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique,_Ruy_Ohtake_(5878056631).jpg",
+      "author": "Arte Fora do Museu",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hotel Unique, São Paulo - SP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique,_S%C3%A3o_Paulo_-_SP.jpg",
+      "author": "Marcus",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hotel Unique - São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique_-_S%C3%A3o_Paulo.jpg",
+      "author": "Mauro Cateb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ruy ohtake, hotel unique, sao paulo brazil april 2006 (698675849).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruy_ohtake,_hotel_unique,_sao_paulo_brazil_april_2006_(698675849).jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hotel Unique in São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique_in_S%C3%A3o_Paulo.jpg",
+      "author": "Mauro Cateb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Unique.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique.jpg",
+      "author": "Mavinho Acoroni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hotel Unique, Ruy Ohtake (5878044129).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique,_Ruy_Ohtake_(5878044129).jpg",
+      "author": "Arte Fora do Museu",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hotel Unique, Ruy Ohtake (5878042237).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique,_Ruy_Ohtake_(5878042237).jpg",
+      "author": "Arte Fora do Museu",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "HOTEL UNIQUE.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HOTEL_UNIQUE.jpg",
+      "author": "FlaviaC",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Unique window.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Unique_window.jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "RoofHUnique.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:RoofHUnique.jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/sao-paulo-hotel-unique.glb",
+  "source": "generators/sao-paulo-hotel-unique.ts"
+}

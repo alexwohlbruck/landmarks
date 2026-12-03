@@ -1,0 +1,79 @@
+{
+  "id": "sf-sfo-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "The control tower at San Francisco International Airport (2025-08-12 09:12:13)",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-08-12_09_12_13_The_control_tower_at_San_Francisco_International_Airport_in_San_Mateo_County,_California.jpg",
+      "author": "Famartin",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "The control tower at San Francisco International Airport (2025-08-12 11:57:15)",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-08-12_11_57_15_The_control_tower_at_San_Francisco_International_Airport_in_San_Mateo_County,_California.jpg",
+      "author": "Famartin",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "The control tower at San Francisco International Airport (2025-08-12 09:10:05)",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-08-12_09_10_05_The_control_tower_at_San_Francisco_International_Airport_in_San_Mateo_County,_California.jpg",
+      "author": "Famartin",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "San Francisco International Airport - April 2018 (0463)",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_International_Airport_-_April_2018_(0463).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "San Francisco International Airport - April 2018 (0465)",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_International_Airport_-_April_2018_(0465).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "SFO - New Control Tower & A380",
+      "url": "https://commons.wikimedia.org/wiki/File:SFO_-_New_Control_Tower_%26_A380.jpg",
+      "author": "Basil D Soufi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Terminal 2 AirTrain station and control tower, August 2018",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal_2_AirTrain_station_and_control_tower,_August_2018.JPG",
+      "author": "Pi.1415926535",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "SFO Control tower, night.",
+      "url": "https://commons.wikimedia.org/wiki/File:SFO_Control_tower,_night._(28125162268).jpg",
+      "author": "mliu92",
+      "license": "CC-BY-SA-2.0"
+    }
+  ],
+  "file": "models/sf-sfo-control-tower.glb",
+  "source": "generators/sf-sfo-control-tower.ts"
+}

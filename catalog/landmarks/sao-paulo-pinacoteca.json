@@ -1,0 +1,15 @@
+{
+  "id": "sao-paulo-pinacoteca",
+  "name": "Pinacoteca do Estado de São Paulo",
+  "model": "sao-paulo-pinacoteca",
+  "place": "sao-paulo",
+  "lng": -46.633915,
+  "lat": -23.534289,
+  "bearing": 16.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2095209",
+  "replaces": [
+    "way/231110974"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "santiago-de-cuba-basilica-del-cobre",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "basilica",
+    "historic",
+    "pilgrimage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Iglesia El Cobre Santiago de Cuba 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_El_Cobre_Santiago_de_Cuba_2.jpg",
+      "author": "Escla",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "El cobre nov2016 19",
+      "url": "https://commons.wikimedia.org/wiki/File:El_cobre_nov2016_19.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "El cobre nov2016 01",
+      "url": "https://commons.wikimedia.org/wiki/File:El_cobre_nov2016_01.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/santiago-de-cuba-basilica-del-cobre.glb",
+  "source": "generators/santiago-de-cuba-basilica-del-cobre.ts"
+}

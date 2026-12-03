@@ -1,0 +1,54 @@
+{
+  "id": "hav-focsa",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "residential",
+    "modernist",
+    "skyscraper"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DJI 0239 Focsa La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:DJI_0239_Focsa_La_Habana.jpg",
+      "author": "RenaatPeeters",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Edificio Focsa",
+      "url": "https://commons.wikimedia.org/wiki/File:Edificio_Focsa.jpg",
+      "author": "Héctor Valdés Domínguez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Edificio FOCSA (3031740812)",
+      "url": "https://commons.wikimedia.org/wiki/File:Edificio_FOCSA_(3031740812).jpg",
+      "author": "Martin Abegglen",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "FOCSA BUILDING FLOOR PLAN",
+      "url": "https://commons.wikimedia.org/wiki/File:FOCSA_BUILDING_FLOOR_PLAN.jpg",
+      "author": "Osvaldo valdes 165443",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/hav-focsa.glb",
+  "source": "generators/hav-focsa.ts"
+}

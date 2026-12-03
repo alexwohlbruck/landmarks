@@ -1,0 +1,25 @@
+{
+  "id": "hav-castillo-de-la-punta",
+  "name": "Castillo de San Salvador de la Punta",
+  "model": "hav-castillo-de-la-punta",
+  "place": "havana",
+  "lng": -82.357576,
+  "lat": 23.146166,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23870781",
+    "way/317322297",
+    "way/319670508",
+    "way/319670509",
+    "way/319670510",
+    "way/319670511",
+    "way/319670512",
+    "way/319670513",
+    "way/319670514",
+    "way/319670515",
+    "way/319670516"
+  ],
+  "wikidata": "Q2920340"
+}

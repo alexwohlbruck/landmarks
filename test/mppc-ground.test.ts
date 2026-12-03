@@ -28,16 +28,20 @@ test('Myers Park church feet follow Mapterhorn, so the slope is not counted twic
   if (!own.follows) throw new Error('Main complex lost its terrain-following feet')
   const doors = entranceThresholds(primitives)
   expect(doors).toHaveLength(14)
+  let raised = 0
   for (const door of doors) {
     expect(door.points.length).toBeGreaterThanOrEqual(2)
-    for (const [x, y, z] of door.points) {
-      const above = y - sourceGround(x, z) - own.offset
+    const above = door.points.map(([x, y, z]) => y - sourceGround(x, z) - own.offset)
+    // The canted-corner porch's doors stand at the top of its three steps.
+    if (above.every(a => a > 0.6 && a < 0.7)) { raised++; continue }
+    for (const a of above) {
       // The east tower compensates the filled terrain; other thresholds sit
       // at the model's own ground before Parchment's normal base sink.
-      expect(above).toBeGreaterThan(-0.9)
-      expect(above).toBeLessThan(0.1)
+      expect(a).toBeGreaterThan(-0.9)
+      expect(a).toBeLessThan(0.1)
     }
   }
+  expect(raised).toBe(1)
 })
 
 test('the two Outreach Center doors start at the flat base before Mapterhorn draping', () => {

@@ -1,0 +1,68 @@
+{
+  "id": "sao-paulo-mirante-do-vale",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "modernist",
+    "residential",
+    "office"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Mirante do Vale Building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_Building.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Mirante do Vale (São Paulo, SP) (12139184864).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_(S%C3%A3o_Paulo,_SP)_(12139184864).jpg",
+      "author": "paulisson miura",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mirante do Vale Building Facade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_Building_Facade.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Viaduto Santa Ifigênia e Mirante do Vale.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Viaduto_Santa_Ifig%C3%AAnia_e_Mirante_do_Vale.jpg",
+      "author": "Rafael Acorsi",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Mirante do Vale (São Paulo, SP) (14158168136).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_(S%C3%A3o_Paulo,_SP)_(14158168136).jpg",
+      "author": "paulisson miura",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mirante do Vale Building Facade 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_Building_Facade_2.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/sao-paulo-mirante-do-vale.glb",
+  "source": "generators/sao-paulo-mirante-do-vale.ts"
+}

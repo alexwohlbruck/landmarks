@@ -1,0 +1,18 @@
+{
+  "id": "hav-torre-k23",
+  "name": "Gran Torre K23",
+  "model": "hav-torre-k23",
+  "place": "havana",
+  "lng": -82.384202,
+  "lat": 23.138422,
+  "bearing": 50.5,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/1107738384",
+    "way/1207327403",
+    "way/1207327404",
+    "way/1203812751"
+  ],
+  "wikidata": "Q132798125"
+}

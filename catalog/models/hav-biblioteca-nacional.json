@@ -1,0 +1,49 @@
+{
+  "id": "hav-biblioteca-nacional",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "modernist",
+    "government"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "Cuba's national library on the Plaza de la Revolución (1958): a travertine stack tower with a field of window columns between stone pilasters, over a front wing with its tall stone portal.",
+  "references": [
+    {
+      "title": "Library on Revolution Square, Havana, Cuba LCCN2010638760",
+      "url": "https://commons.wikimedia.org/wiki/File:Library_on_Revolution_Square,_Havana,_Cuba_LCCN2010638760.jpg",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Auto am Revolutionsplatz, Havanna, Kuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Auto_am_Revolutionsplatz,_Havanna,_Kuba.jpg",
+      "author": "Victoria Tschirch",
+      "license": "Public domain"
+    },
+    {
+      "title": "Plaza de la Revolución (La Havana, Cuba) 20250829 007",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_la_Revoluci%C3%B3n_(La_Havana,_Cuba)_20250829_007.jpg",
+      "author": "Germanramos2",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hav-biblioteca-nacional.glb",
+  "source": "generators/hav-biblioteca-nacional.ts"
+}

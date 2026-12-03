@@ -1,0 +1,16 @@
+{
+  "id": "sao-paulo-mosteiro-de-sao-bento",
+  "name": "Mosteiro de São Bento",
+  "model": "sao-paulo-mosteiro-de-sao-bento",
+  "place": "sao-paulo",
+  "lng": -46.6341649,
+  "lat": -23.5433858,
+  "bearing": 28.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2820368",
+  "replaces": [
+    "relation/4611189",
+    "way/1583300166"
+  ]
+}

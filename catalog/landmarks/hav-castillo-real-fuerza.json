@@ -1,0 +1,16 @@
+{
+  "id": "hav-castillo-real-fuerza",
+  "name": "Castillo de la Real Fuerza",
+  "model": "hav-castillo-real-fuerza",
+  "place": "havana",
+  "lng": -82.349686,
+  "lat": 23.141091,
+  "bearing": 22,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/161506",
+    "way/279653424"
+  ],
+  "wikidata": "Q1049302"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "hav-universidad-escalinata",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "historic",
+    "neoclassical",
+    "stairs",
+    "statue"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Universidad de La Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Universidad_de_La_Habana.jpg",
+      "author": "Roryjm0",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Entrada Universidad de la Habana",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrada_Universidad_de_la_Habana.jpg",
+      "author": "Knomrm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Habanacocotaxineptunodesdeuh",
+      "url": "https://commons.wikimedia.org/wiki/File:Habanacocotaxineptunodesdeuh.JPG",
+      "author": "Pedro Urra",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Universidad de la habana fachada",
+      "url": "https://commons.wikimedia.org/wiki/File:Universidad_de_la_habana_fachada.JPG",
+      "author": "akasenn",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hav-universidad-escalinata.glb",
+  "source": "generators/hav-universidad-escalinata.ts"
+}

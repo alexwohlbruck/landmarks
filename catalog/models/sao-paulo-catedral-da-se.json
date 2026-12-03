@@ -1,0 +1,58 @@
+{
+  "id": "sao-paulo-catedral-da-se",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "neo-gothic",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Catedral da Sé em São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Dome of the Catedral da Se over the street, Sao Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Catedral_da_Se_over_the_street,_Sao_Paulo.jpg",
+      "author": "Wilfredor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Werner Haberkorn - Vista pontual da Catedral da Sé. São Paulo-SP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Werner_Haberkorn_-_Vista_pontual_da_Catedral_da_S%C3%A9._S%C3%A3o_Paulo-SP.jpg",
+      "author": "Werner Haberkorn / Museu Paulista da USP",
+      "license": "Public domain"
+    },
+    {
+      "title": "Catedral da Sé, São Paulo, Brazil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9,_S%C3%A3o_Paulo,_Brazil.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/sao-paulo-catedral-da-se.glb",
+  "detail": "models/sao-paulo-catedral-da-se.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-catedral-da-se.ts"
+}

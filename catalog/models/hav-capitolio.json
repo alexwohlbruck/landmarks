@@ -1,0 +1,67 @@
+{
+  "id": "hav-capitolio",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "government",
+    "neoclassical",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Havanna Capitol E facade",
+      "url": "https://commons.wikimedia.org/wiki/File:09423_-_Havanna_Capitol_E_facade.jpg",
+      "author": "Virtual-Pano",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "El Capitolio Havana Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:El_Capitolio_Havana_Cuba.jpg",
+      "author": "Nigel Pacquette",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Capitolio full",
+      "url": "https://commons.wikimedia.org/wiki/File:Capitolio_full.jpg",
+      "author": "Yomangani",
+      "license": "Public domain"
+    },
+    {
+      "title": "El Capitolio, La Habana, 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:El_Capitolio,_La_Habana,_2024.jpg",
+      "author": "Dudva",
+      "license": "CC0"
+    },
+    {
+      "title": "Power and poverty, remote views of El Capitolio, La Habana 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Power_and_poverty,_remote_views_of_El_Capitolio,_La_Habana_1.jpg",
+      "author": "Dudva",
+      "license": "CC0"
+    },
+    {
+      "title": "Parque de la Fraternidad, El Capitolio, and El Paseo del Prado, Havana, aerial view, 1931",
+      "url": "https://commons.wikimedia.org/wiki/File:Parque_de_la_Fraternidad,_El_Capitolio,_and_El_Paseo_del_Prado,_Havana,_aerial_view,_1931.jpg",
+      "author": "Oficina del Historiador de La Habana",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hav-capitolio.glb",
+  "source": "generators/hav-capitolio.ts"
+}

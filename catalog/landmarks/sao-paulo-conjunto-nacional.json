@@ -1,0 +1,17 @@
+{
+  "id": "sao-paulo-conjunto-nacional",
+  "name": "Conjunto Nacional",
+  "model": "sao-paulo-conjunto-nacional",
+  "place": "sao-paulo",
+  "lng": -46.6600023,
+  "lat": -23.5592175,
+  "bearing": 44,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q5161188",
+  "replaces": [
+    "way/258418502",
+    "way/1218038200",
+    "way/1041613184"
+  ]
+}

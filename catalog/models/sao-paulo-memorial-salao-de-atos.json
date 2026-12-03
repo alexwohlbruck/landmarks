@@ -1,0 +1,94 @@
+{
+  "id": "sao-paulo-memorial-salao-de-atos",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "niemeyer",
+    "modernist",
+    "concrete",
+    "auditorium"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Buergerplatz,NiemeyerS.P..jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buergerplatz,NiemeyerS.P..jpg",
+      "author": "JanManu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Memorial da América Latina, vista geral.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina,_vista_geral.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Memorial da América Latina em São Paulo Brasil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_em_S%C3%A3o_Paulo_Brasil.jpg",
+      "author": "Ana Paula Hirama",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Area externa do Memorial da America Latina à noite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Area_externa_do_Memorial_da_America_Latina_%C3%A0_noite.jpg",
+      "author": "Nselmo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Oscar Niemeyer, Passarela e Salão de Atos (Memorial da America Latina) (5336655689).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oscar_Niemeyer,_Passarela_e_Sal%C3%A3o_de_Atos_(Memorial_da_America_Latina)_(5336655689).jpg",
+      "author": "paulisson miura",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Webysther 20150321164336 - Mão e o Salão de Atos.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Webysther_20150321164336_-_M%C3%A3o_e_o_Sal%C3%A3o_de_Atos.jpg",
+      "author": "Webysther Nunes",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SalãodeatosTiradentes.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sal%C3%A3odeatosTiradentes.jpg",
+      "author": "Gabrielt4e",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Memorial- Salão dos Atos.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial-_Sal%C3%A3o_dos_Atos.jpg",
+      "author": "Mariangela Ratto",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Memorial da América Latina 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_2.jpg",
+      "author": "Francisco Baraglia",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Memorial da América Latina.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina.jpg",
+      "author": "Daniel Pêssego",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-memorial-salao-de-atos.glb",
+  "detail": "models/sao-paulo-memorial-salao-de-atos.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-memorial-salao-de-atos.ts"
+}

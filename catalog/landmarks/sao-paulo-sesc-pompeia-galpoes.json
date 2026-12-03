@@ -1,0 +1,20 @@
+{
+  "id": "sao-paulo-sesc-pompeia-galpoes",
+  "name": "SESC Pompeia (factory sheds)",
+  "model": "sao-paulo-sesc-pompeia-galpoes",
+  "place": "sao-paulo",
+  "lng": -46.683501,
+  "lat": -23.52591,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q645190",
+  "replaces": [
+    "way/519784033",
+    "way/519784051",
+    "way/519784053",
+    "way/519784775",
+    "way/519787429",
+    "way/519782801"
+  ]
+}

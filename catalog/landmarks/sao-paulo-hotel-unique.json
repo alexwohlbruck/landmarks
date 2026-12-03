@@ -1,0 +1,17 @@
+{
+  "id": "sao-paulo-hotel-unique",
+  "name": "Hotel Unique",
+  "model": "sao-paulo-hotel-unique",
+  "place": "sao-paulo",
+  "lng": -46.666903,
+  "lat": -23.5816864,
+  "bearing": 58,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q18275823",
+  "replaces": [
+    "way/183853701",
+    "way/418350885",
+    "way/418350738"
+  ]
+}

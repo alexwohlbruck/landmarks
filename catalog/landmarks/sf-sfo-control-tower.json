@@ -1,0 +1,15 @@
+{
+  "id": "sf-sfo-control-tower",
+  "name": "SFO Air Traffic Control Tower",
+  "model": "sf-sfo-control-tower",
+  "place": "san-francisco-bay-area",
+  "lng": -122.3838113,
+  "lat": 37.6159023,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/462265110",
+    "way/554547693"
+  ]
+}

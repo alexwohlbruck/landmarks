@@ -1,0 +1,85 @@
+{
+  "id": "hav-jose-marti-memorial",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "monument",
+    "tower",
+    "memorial",
+    "statue"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Juan José Sicre",
+      "kind": "person",
+      "role": "sculptor, José Martí statue",
+      "url": "https://en.wikipedia.org/wiki/Juan_Jos%C3%A9_Sicre"
+    }
+  ],
+  "references": [
+    {
+      "title": "José Martí Memorial - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mart%C3%AD_Memorial_-_panoramio.jpg",
+      "author": "Eric Marshall",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Memorial José Martí, Cuba",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Jos%C3%A9_Mart%C3%AD,_Cuba.jpg",
+      "author": "Unknown",
+      "license": "Public domain"
+    },
+    {
+      "title": "Monumento a José Martí en La Habana 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_a_Jos%C3%A9_Mart%C3%AD_en_La_Habana_01.jpg",
+      "author": "Luis Alvaz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cuba habana revolution star",
+      "url": "https://commons.wikimedia.org/wiki/File:Cuba_habana_revolution_star.JPG",
+      "author": "Stan J. Klimas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Memorial José Martí (533604914)",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Jos%C3%A9_Mart%C3%AD_(533604914).jpg",
+      "license": "CC BY 2.0",
+      "author": "Leandro Neumann Ciuffo"
+    },
+    {
+      "title": "José-Martí-Denkmal Havanna 1973 PD",
+      "url": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9-Mart%C3%AD-Denkmal_Havanna_1973_PD.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Bin im Garten"
+    },
+    {
+      "title": "Marti statue",
+      "url": "https://commons.wikimedia.org/wiki/File:Marti_statue.jpg",
+      "author": "Yomangani",
+      "license": "Public domain"
+    },
+    {
+      "title": "JoseMartiMemorial-Havana-1",
+      "url": "https://commons.wikimedia.org/wiki/File:JoseMartiMemorial-Havana-1.jpg",
+      "author": "FDBK",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/hav-jose-marti-memorial.glb",
+  "source": "generators/hav-jose-marti-memorial.ts"
+}

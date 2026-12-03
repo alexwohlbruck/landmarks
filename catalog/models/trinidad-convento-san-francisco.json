@@ -1,0 +1,50 @@
+{
+  "id": "trinidad-convento-san-francisco",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "convent",
+    "museum",
+    "bell-tower",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Iglesia y Convento de San Francisco - Trinidad - 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_y_Convento_de_San_Francisco_-_Trinidad_-_01.jpg",
+      "author": "Maesi64",
+      "license": "CC0"
+    },
+    {
+      "title": "San Francisco de Asis (Trinidad, Cuba)",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_de_Asis_(Trinidad,_Cuba).jpg",
+      "author": "Chris Brown",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Trinidad-Iglesia San Francisco",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinidad-Iglesia_San_Francisco.jpg",
+      "author": "Ji-Elle",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/trinidad-convento-san-francisco.glb",
+  "source": "generators/trinidad-convento-san-francisco.ts"
+}

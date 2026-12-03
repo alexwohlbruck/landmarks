@@ -1,0 +1,15 @@
+{
+  "id": "hav-sagrado-corazon",
+  "name": "Iglesia del Sagrado Corazón de Jesús",
+  "model": "hav-sagrado-corazon",
+  "place": "havana",
+  "lng": -82.369014,
+  "lat": 23.131736,
+  "bearing": 349,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23920006",
+    "way/1204415492"
+  ]
+}

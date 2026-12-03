@@ -1,0 +1,18 @@
+{
+  "id": "hav-castillo-del-morro",
+  "name": "Castillo de los Tres Reyes del Morro",
+  "model": "hav-castillo-del-morro",
+  "place": "havana",
+  "lng": -82.356673,
+  "lat": 23.150504,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23918434",
+    "way/23918435",
+    "way/279647380",
+    "way/242669481"
+  ],
+  "wikidata": "Q635199"
+}

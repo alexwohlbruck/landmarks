@@ -1,0 +1,16 @@
+{
+  "id": "hav-jose-marti-memorial",
+  "name": "Memorial José Martí",
+  "model": "hav-jose-marti-memorial",
+  "place": "havana",
+  "lng": -82.3865132,
+  "lat": 23.1226422,
+  "bearing": 24,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q1708874",
+  "replaces": [
+    "way/23876175",
+    "way/1203463943"
+  ]
+}

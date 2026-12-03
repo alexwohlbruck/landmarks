@@ -1,0 +1,81 @@
+{
+  "id": "jeddah-hajj-terminal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "modern",
+    "tensile-structure"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "KING ABDULAZIZ INTL.JEDDAH,SAUDI ARABIA - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:KING_ABDULAZIZ_INTL.JEDDAH,SAUDI_ARABIA_-_panoramio.jpg",
+      "author": "Kayhan ERTUGRUL",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Haj terminal",
+      "url": "https://commons.wikimedia.org/wiki/File:Haj_terminal.jpg",
+      "author": "Yousefmadari",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hajj terminal",
+      "url": "https://commons.wikimedia.org/wiki/File:Hajj_terminal.jpg",
+      "author": "Luthador",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Hajj Terminal 01 Jeddah",
+      "url": "https://commons.wikimedia.org/wiki/File:Hajj_Terminal_01_Jeddah.jpg",
+      "author": "Nomi887",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "KSA Jeddah - Hajj Terminal -20171206 11 11 06 Pro",
+      "url": "https://commons.wikimedia.org/wiki/File:KSA_Jeddah_-_Hajj_Terminal_-20171206_11_11_06_Pro.jpg",
+      "author": "Shah134pk",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "KAAirport-NT",
+      "url": "https://commons.wikimedia.org/wiki/File:KAAirport-NT.JPG",
+      "author": "Ammar shaker",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hajj Terminal aerial 1979",
+      "url": "https://commons.wikimedia.org/wiki/File:Hajj_Terminal_aerial_1979.jpg",
+      "license": "Public domain"
+    },
+    {
+      "title": "Jeddah Airport Hajj Terminal",
+      "url": "https://www.flickr.com/photos/21822583@N08/27614312004",
+      "author": "CMoravec",
+      "license": "CC-BY-2.0"
+    }
+  ],
+  "detail": "models/jeddah-hajj-terminal.detail.glb",
+  "detailZoom": 16,
+  "file": "models/jeddah-hajj-terminal.glb",
+  "source": "generators/jeddah-hajj-terminal.ts"
+}

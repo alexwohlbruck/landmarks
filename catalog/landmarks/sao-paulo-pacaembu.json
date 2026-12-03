@@ -1,0 +1,16 @@
+{
+  "id": "sao-paulo-pacaembu",
+  "name": "Estádio do Pacaembu",
+  "model": "sao-paulo-pacaembu",
+  "place": "sao-paulo",
+  "lng": -46.6653,
+  "lat": -23.5478,
+  "bearing": 359,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q655175",
+  "replaces": [
+    "way/376316140",
+    "way/420948329"
+  ]
+}

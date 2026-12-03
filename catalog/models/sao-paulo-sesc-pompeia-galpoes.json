@@ -1,0 +1,74 @@
+{
+  "id": "sao-paulo-sesc-pompeia-galpoes",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "industrial-heritage",
+    "brick",
+    "lina-bo-bardi",
+    "cultural-centre"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Pompeia1 aussen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pompeia1_aussen.jpg",
+      "author": "JanManu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Pom-aussen-Galpão.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pom-aussen-Galp%C3%A3o.jpg",
+      "author": "JanManu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Sesc pompeia.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Sesc_pompeia.JPG",
+      "author": "Nevinho",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SESC Pompeia - São Paulo - 20220726143144.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SESC_Pompeia_-_S%C3%A3o_Paulo_-_20220726143144.jpg",
+      "author": "Joalpe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pom-aussen-Sportturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pom-aussen-Sportturm.jpg",
+      "author": "JanManu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SESC Pompeia - São Paulo - 20220726142155.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SESC_Pompeia_-_S%C3%A3o_Paulo_-_20220726142155.jpg",
+      "author": "Joalpe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SESC Pompeia, São Paulo, 01-03-2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SESC_Pompeia,_S%C3%A3o_Paulo,_01-03-2022.jpg",
+      "author": "Jcornelius",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-sesc-pompeia-galpoes.glb",
+  "source": "generators/sao-paulo-sesc-pompeia-galpoes.ts"
+}

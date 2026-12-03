@@ -1,0 +1,76 @@
+{
+  "id": "sao-paulo-martinelli",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "skyscraper",
+    "historic",
+    "eclectic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Edifício Martinelli - A.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Martinelli_-_A.jpg",
+      "author": "Mauro Cateb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Martinelli Building (6965657403).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinelli_Building_(6965657403).jpg",
+      "author": "Diego Torres Silvestre from Sao Paulo, Brazil",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Edifício Martinelli 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Martinelli_05.jpg",
+      "author": "MARCO AURELIO ESPARZ…",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Edifício Martinelli, São Paulo (0001 103).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Martinelli,_S%C3%A3o_Paulo_(0001_103).jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Upper floors of the Edifício Martinelli, São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Upper_floors_of_the_Edif%C3%ADcio_Martinelli,_S%C3%A3o_Paulo.jpg",
+      "author": "Wilfredor",
+      "license": "CC0"
+    },
+    {
+      "title": "Werner Haberkorn - Prédio Martinelli e Banco do Estado - São Paulo Fotolabor 1041.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Werner_Haberkorn_-_Pr%C3%A9dio_Martinelli_e_Banco_do_Estado_-_S%C3%A3o_Paulo_Fotolabor_1041.jpg",
+      "author": "Werner Haberkorn / Fotolabor / Museu Paulista",
+      "license": "Public domain"
+    },
+    {
+      "title": "Martinelli building Terrace, São Paulo downtown, Brazil.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinelli_building_Terrace,_S%C3%A3o_Paulo_downtown,_Brazil.jpg",
+      "author": "Wilfredor",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/sao-paulo-martinelli.glb",
+  "detail": "models/sao-paulo-martinelli.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sao-paulo-martinelli.ts"
+}

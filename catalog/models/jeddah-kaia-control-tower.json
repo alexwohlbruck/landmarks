@@ -1,0 +1,37 @@
+{
+  "id": "jeddah-kaia-control-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "airport",
+    "control-tower",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "King Abdul Aziz International Airport- South Terminal and Terminal 1 (2020-02-16)",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Abdul_Aziz_International_Airport-_South_Terminal_and_Terminal_1_(2020-02-16).jpeg",
+      "author": "Amineshaker",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/jeddah-kaia-control-tower.glb",
+  "source": "generators/jeddah-kaia-control-tower.ts"
+}

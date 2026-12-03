@@ -1,0 +1,27 @@
+{
+  "id": "hav-hotel-nacional",
+  "name": "Hotel Nacional de Cuba",
+  "model": "hav-hotel-nacional",
+  "place": "havana",
+  "lng": -82.380676,
+  "lat": 23.143486,
+  "bearing": 45,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23866797",
+    "way/965808694",
+    "way/965808695",
+    "way/965808696",
+    "way/965808697",
+    "way/965808698",
+    "way/965808699",
+    "way/965808700",
+    "way/965808701",
+    "way/965808702",
+    "way/965808703",
+    "way/965808704",
+    "way/314642676"
+  ],
+  "wikidata": "Q2915936"
+}

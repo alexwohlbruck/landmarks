@@ -1,0 +1,50 @@
+{
+  "id": "cienfuegos-catedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "neoclassical",
+    "religious",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2012-unbefleckte Empfaengnis in Cienfuegos Kuba anagoria",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-unbefleckte_Empfaengnis_in_Cienfuegos_Kuba_anagoria.JPG",
+      "author": "Anagoria",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Cienfuegos cathedral",
+      "url": "https://commons.wikimedia.org/wiki/File:Cienfuegos_cathedral.jpg",
+      "author": "Dudva",
+      "license": "CC0"
+    },
+    {
+      "title": "Cathédrale de Purisima Concepcion, parque Jose Marti",
+      "url": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_de_Purisima_Concepcion,_parque_Jose_Marti.jpg",
+      "author": "Colsu",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/cienfuegos-catedral.glb",
+  "source": "generators/cienfuegos-catedral.ts"
+}

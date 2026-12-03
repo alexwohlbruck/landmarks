@@ -1,0 +1,111 @@
+{
+  "id": "hamburg-heinrich-hertz-turm",
+  "file": "models/hamburg-heinrich-hertz-turm.glb",
+  "source": "generators/hamburg-heinrich-hertz-turm.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "tv-tower",
+    "communications-tower",
+    "modernist",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Sonnet 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Heinrich-Hertz-Turm - Hamburg 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinrich-Hertz-Turm_-_Hamburg_01.jpg",
+      "author": "H. Zell",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fernsehturm Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Hamburg.jpg",
+      "author": "Thomas Wolf (Der Wolf im Wald)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heinrich Hertz Tower 2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinrich_Hertz_Tower_2015.jpg",
+      "author": "Choinowski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heinrich-hertz-tower-part",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinrich-hertz-tower-part.jpg",
+      "author": "Morri",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heinrich-Hertz-Turm Hamburg oberer Turmkorb",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinrich-Hertz-Turm_Hamburg_oberer_Turmkorb.jpg",
+      "author": "Jean11",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg 20260815 St. Petri Aussicht 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Petri_Aussicht_05.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Heinrich Hertz Turm, Messeplatz 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinrich_Hertz_Turm,_Messeplatz_2.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heinrich-Hertz-Turm-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinrich-Hertz-Turm-01.jpg",
+      "author": "Robb",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg-Mitte - Heinrich Hertz Tower - 20170911213607",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Mitte_-_Heinrich_Hertz_Tower_-_20170911213607.jpg",
+      "author": "Anita Janda",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg-Mitte - Heinrich Hertz Tower - 20180816212732",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Mitte_-_Heinrich_Hertz_Tower_-_20180816212732.jpg",
+      "author": "Anita Janda",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heinrich-Hertz-Turm, Hamburg (1X7A7985)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinrich-Hertz-Turm,_Hamburg_(1X7A7985).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg 20260815 Radisson Blu Hotel und Heinrich-Hertz-Turm 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_Radisson_Blu_Hotel_und_Heinrich-Hertz-Turm_01.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Heinrich-Hertz-Turm (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Heinrich-Hertz-Turm",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "detail": "models/hamburg-heinrich-hertz-turm.detail.glb",
+  "detailZoom": 16
+}
