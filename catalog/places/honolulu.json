@@ -1,0 +1,7 @@
+{
+  "id": "honolulu",
+  "name": "Honolulu",
+  "kind": "city",
+  "parent": "hawaii",
+  "wikidata": "Q18094"
+}
