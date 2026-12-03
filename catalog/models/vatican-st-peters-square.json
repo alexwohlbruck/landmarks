@@ -1,0 +1,128 @@
+{
+  "id": "vatican-st-peters-square",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "baroque",
+    "colonnade",
+    "square",
+    "obelisk",
+    "fountain",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/vatican-st-peters-square.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q83425",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "St Peter's Square, Vatican City - April 2007.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Peter%27s_Square,_Vatican_City_-_April_2007.jpg",
+      "author": "Diliff",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Peter's Square from the top of Michelangelo's Dome.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Peter%27s_Square_from_the_top_of_Michelangelo%27s_Dome.jpg",
+      "author": "Alexandru Pisarenco",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rome, Vatican, Italy, Saint Peter's Square as seen from Michelangelo dome.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rome,_Vatican,_Italy,_Saint_Peter%27s_Square_as_seen_from_Michelangelo_dome.jpg",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "St Peter Square - view from Michelangelo's dome (July 2019).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Peter_Square_-_view_from_Michelangelo%27s_dome_(July_2019).jpg",
+      "author": "Maksim Sokolov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Peter's Square - north colonnade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Peter%27s_Square_-_north_colonnade.jpg",
+      "author": "MrPanyGoff (Plamen Agov)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panorama of Saint Peter's Square.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_of_Saint_Peter%27s_Square.jpg",
+      "author": "Jackzor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "0 Palazzo Apostolico - Piazza San Pietro (1).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Palazzo_Apostolico_-_Piazza_San_Pietro_(1).JPG",
+      "author": "Jean-Pol Grandmont",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vatikan, Petersplatz - Kolonnaden und Obelisk.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vatikan,_Petersplatz_-_Kolonnaden_und_Obelisk.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Colonnades in Saint Peter's Square 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Colonnades_in_Saint_Peter%27s_Square_03.jpg",
+      "author": "John Samuel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vatican City (VA), Petersplatz -- 2013 -- 4193.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vatican_City_(VA),_Petersplatz_--_2013_--_4193.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vatican City (VA), Petersplatz -- 2013 -- 3855.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vatican_City_(VA),_Petersplatz_--_2013_--_3855.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Obelisque Saint Peter's square Vatican City.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisque_Saint_Peter%27s_square_Vatican_City.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "0 Fontana “Antica” (C. Maderno) - Piazza S. Pietro - Vatican (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Fontana_%E2%80%9CAntica%E2%80%9D_(C._Maderno)_-_Piazza_S._Pietro_-_Vatican_(1).jpg",
+      "author": "Jean-Pol Grandmont",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vatican City and St. Peter Square evening twilight aerial view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vatican_City_and_St._Peter_Square_evening_twilight_aerial_view.jpg",
+      "author": "lafiguradelpadre Congreso",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The \"ancient fountain\" of St. Peter's Square at night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_%22ancient_fountain%22_of_St._Peter%27s_Square_at_night.jpg",
+      "author": "Livioandronico2013",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/vatican-st-peters-square.glb",
+  "source": "generators/vatican-st-peters-square.ts"
+}
