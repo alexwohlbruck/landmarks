@@ -5,19 +5,54 @@
  *   bun generators/sao-paulo-mosteiro-de-sao-bento.ts
  *
  * One model: the basilica is built against the monastery's south-east
- * wing, wall to wall. Map frame: x east, y north, z up, metres, turned to
- * bearing 28.9° (the monastery's long axis and the basilica's nave; the
+ * wing, wall to wall, and the Colégio de São Bento is the monastery's
+ * south-west corner block. Map frame: x east, y north, z up, metres, turned
+ * to bearing 28.9° (the monastery's long axis and the basilica's nave; the
  * basilica's front looks down the axis to 208.9°, onto the Largo São
  * Bento). Origin on the lowest ground under the footprint. Anchor = OSM
  * relation/4611189's Nominatim centre, lng -46.6341649, lat -23.5433858.
  *
- * Identity, in order: the grey granite front of the basilica with its two
- * square towers of unequal height under steep pyramid roofs, the tall
- * round-headed window and the clock between them over the arched portals;
- * the long pale monastery wings of four storeys under red tiled hipped
- * roofs round two cloisters, with a pavilion at the north-west corner, a
- * tower in the middle of the west front over the valley and a gabled
- * pavilion at its south end.
+ * Feature list (the detail bar, rework 3, December 2026), low / detail:
+ * Identity
+ *  - the basilica's granite front: two square towers alike (c21, c25), each
+ *    a shaft with a pair of tall round-headed lights, a belfry of three
+ *    lights a face, a low attic and a stone pyramid with its cross, angels
+ *    on the attic's corners: both; the belfry mullions, the attic's small
+ *    openings, the pyramids' courses and the towers' corner strips: detail;
+ *  - the centre bay: the great window with its tracery (four lights low,
+ *    six detail), the clock, the carved balcony over the two portals and
+ *    St Benedict on his pedestal between them, the aedicule with two
+ *    angels on top, the dark roof of the nave behind (c21, c10, b8): both;
+ *    the abbey's arms, the balcony's panels, the aedicule's niche: detail;
+ *  - the long ochre monastery under red tiled roofs that run together
+ *    (c25, c22): both; windows grouped per bay in the low model (the top
+ *    storey's pair as one round-headed panel, the storeys under it as one
+ *    more, the ground storey's arch); every storey's pair with sills, the
+ *    pilaster every second bay and the course over the ground storey in
+ *    the detail;
+ *  - the Colégio's corner block (c24, c25, b12): a storey taller under a
+ *    hipped roof, a curved gable with a round medallion on each street face,
+ *    the two storeys of triple loggias under them, the portico on the Largo
+ *    and the balcony on the west face: both; the loggias' columns and
+ *    carved panels, per-storey windows: detail;
+ *  - the frontispiece and lantern turret on the Largo front (c25, c20):
+ *    three tall window strips, a square belfry with pinnacles, an
+ *    octagonal lantern, dome and spirelet: both; transoms, the lantern's
+ *    openings: detail.
+ * Secondary
+ *  - the balustrade with pinnacles from the turret to the basilica and the
+ *    balcony over the door beside it (c25, c1, c20): both, balusters in the
+ *    detail;
+ *  - the west front over the valley (b12): the north-west pavilion under a
+ *    steep flared pyramid with three tall strips, the west tower with its
+ *    slits and round lantern, the north half a storey taller: both;
+ *  - the basilica's east side: tall side walls with paired round-headed
+ *    windows, the clerestory above (c15): both; the buttress piers: detail;
+ *  - the angel relief on the east tower's corner (c21, c25): both, the
+ *    figure in the detail.
+ *  Left out: the carving of the frieze, capitals and tracery (too fine),
+ *  the cloister faces (no photo), the dormers and chimneys on the inner
+ *  roofs (no clear photo).
  *
  * Evidence
  *  - Plan: OSM relation/4611189 (the monastery: building=church,
@@ -25,37 +60,52 @@
  *    way/424586783 and way/424586787 as inners) and way/1583300166 (the
  *    basilica), every node, turned into the frame and read as rectangular
  *    wings: the basilica 24 m across its front (two 8 m towers and an 8 m
- *    centre bay) and 53 m long, its nave 12.7 m wide between lower side
- *    chapels.
- *  - Heights: the monastery's eaves at OSM's 20.14 m over the Largo's
- *    ground, so its west front over the valley stands about 25 m (b12
- *    shows five rows of windows there). The basilica's front read on b9
- *    (from the Largo, looking up; the towers 8 m wide) and b12 (from the
- *    west, against the monastery's 20 m): the taller (west) tower's shaft
- *    to 36 m, its belfry of three round-headed openings to 44 m and its
- *    pyramid to 54 m with the cross to 56 m; the east tower's shaft to
- *    30 m, its belfry to 36.5 m and its pyramid to 45 m; the centre bay's
- *    cornice at 29 m under a gable to 34 m, the great window from 10.5 m
- *    to 26 m, the clock at 30.5 m; the nave's ridge 32 m. All estimated: no published heights were found.
- *  - Roofs: red tile roofs over the wings and the nave, running together
- *    (b5, from the Edifício Altino Arantes, and b12); the north-west
- *    pavilion's steep pyramid with flared eaves, the west tower's flat top
- *    with a round lantern (b12); the south-west pavilion's curved mansard
- *    with round dormers (b5); a small bell turret with a slate spirelet on
- *    the south front (b5); a balustrade with a ball finial along the south
- *    front beside the basilica (b9).
- *  - The basilica's front (b9, b5): angels on the corners of both towers'
- *    belfries, the clock over the great window, a pinnacled ornament with
- *    two angels over the centre bay, the great window's mullions, the
- *    carved frieze under it, St Benedict on his pedestal by the portals.
- *  - Colour: the grey granite of the basilica (b9), pulled to the palette's
- *    lightness (#d6d2ca); the pale ochre render of the monastery (b9, left)
- *    #e6d8b8; the tiles, palette terracotta.
- *  - The map's terrain is Mapterhorn z12 only here (z13–z15 404); it falls
- *    about 5 m from the Largo to the west front. Heights are taken over the
- *    Largo's ground at the basilica's front (`F`), so the west front over
- *    the valley stands taller, as it does.
+ *    centre bay) and 53 m long, its nave 12.7 m wide between side chapels.
+ *  - Heights, re-measured in rework 3 (no published heights were found).
+ *    c21 is square on to the front with its verticals corrected; the
+ *    towers' widths (7.8 and 8.2 m from OSM) set its scale on each tower's
+ *    plane. Both towers read alike, within half a metre: the shaft's
+ *    cornice at 25.8 m, the belfry's lights 26.6–30.5 m and its cornice
+ *    32.5 m, the attic to 34.3 m, the pyramid's apex 40.4 m, the cross's top
+ *    42.3 m; the centre bay's cornice 26 m, the great window 8.6–18.2 m,
+ *    the clock's centre 22.8 m (1.75 m round), the balcony 6.2–8 m, the
+ *    portals' heads 4.4 and 4.9 m. c25 (from across the Largo) agrees: both
+ *    pyramids rise alike and the belfry's cornice stands about twice the
+ *    Largo front's eaves. The earlier model's 54 m and 45 m towers and
+ *    20 m Largo front (all estimated from upward views) were too tall and
+ *    unequal; OSM's 20.14 m is the monastery's roof, not its eaves.
+ *    The Largo front's parapet at 16 m (c21, scaled at the same plane);
+ *    the Colégio 19 m to its cornice and 23.2 m to its gables (c24, c25);
+ *    the west range's south half and the north and inner ranges 18–19 m
+ *    (c25: the inner range's top storey shows over the front roof), its
+ *    north half 20 m (b12); the turret's lantern to 24.9 m (c25).
+ *  - Massing changed in rework 3: the old south-west pavilion's curved
+ *    mansard with round dormers was the Colégio's hipped roof and curved
+ *    gables (c24, c25, b12); the turret is the frontispiece c25 shows, not
+ *    a small bell turret; the towers made alike (c21, c25); the pyramids
+ *    are stone (c21), the nave's roof dark (c21).
+ *  - Colour: the grey granite of the basilica (c21) #d6d2ca; the pyramids'
+ *    and nave roof's darker stone #8a847c; the monastery's ochre render
+ *    between the 2000s ochre (c25) and today's beige (c24) #dcc9a0; the
+ *    tiles, palette terracotta.
+ *  - The map's terrain is Mapterhorn z12 only here (z13–z15 404). Heights
+ *    are taken over the Largo's ground at the basilica's front (`F`).
  *  - Photos (EVIDENCE, Wikimedia Commons):
+ *    - c21 Wilfredo Rodríguez (Wilfredor), "Front of the Mosteiro de Sao Bento in Sao Paulo.jpg", CC BY-SA 4.0.
+ *      https://commons.wikimedia.org/wiki/File:Front_of_the_Mosteiro_de_Sao_Bento_in_Sao_Paulo.jpg
+ *    - c25 Pedu0303, "Década de 2000 Mosteiro Sao Bento.png", CC0.
+ *      https://commons.wikimedia.org/wiki/File:D%C3%A9cada_de_2000_Mosteiro_Sao_Bento.png
+ *    - c24 Wilfredo Rodríguez (Wilfredor), "Colégio de São Bento and the tower of the basilica of the Mosteiro de São Bento, São Paulo.jpg", CC0.
+ *      https://commons.wikimedia.org/wiki/File:Col%C3%A9gio_de_S%C3%A3o_Bento_and_the_tower_of_the_basilica_of_the_Mosteiro_de_S%C3%A3o_Bento,_S%C3%A3o_Paulo.jpg
+ *    - c22 Paulo.Torres.Neto, "Centro de São Paulo- Vista do Antigo Banco do Estado.JPG", CC BY-SA 3.0.
+ *      https://commons.wikimedia.org/wiki/File:Centro_de_S%C3%A3o_Paulo-_Vista_do_Antigo_Banco_do_Estado.JPG
+ *    - c1, c10, c15, c20 Oleg Yunakov, "2018-11-15 - Mosteiro de São Bento (São Paulo) - 001.jpg" (and 010, 015, 020), CC BY-SA 4.0.
+ *      https://commons.wikimedia.org/wiki/File:2018-11-15_-_Mosteiro_de_S%C3%A3o_Bento_(S%C3%A3o_Paulo)_-_001.jpg
+ *      https://commons.wikimedia.org/wiki/File:2018-11-15_-_Mosteiro_de_S%C3%A3o_Bento_(S%C3%A3o_Paulo)_-_010.jpg
+ *      https://commons.wikimedia.org/wiki/File:2018-11-15_-_Mosteiro_de_S%C3%A3o_Bento_(S%C3%A3o_Paulo)_-_015.jpg
+ *      https://commons.wikimedia.org/wiki/File:2018-11-15_-_Mosteiro_de_S%C3%A3o_Bento_(S%C3%A3o_Paulo)_-_020.jpg
+ *    - b8 Morio, "Basilica de Sao Bento 2 Sao Paulo Brasil.jpg", CC BY-SA 3.0.
+ *      https://commons.wikimedia.org/wiki/File:Basilica_de_Sao_Bento_2_Sao_Paulo_Brasil.jpg
  *    - b9 Paulo JC Nogueira, "Igreja de São Bento, São Paulo, SP - panoramio.jpg", CC BY-SA 3.0.
  *      https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Bento,_S%C3%A3o_Paulo,_SP_-_panoramio.jpg
  *    - b12 Werner Haberkorn / Fotolabor / Museu Paulista, "Vista parcial do Mosteiro de São Bento. São Paulo-SP", public domain.
@@ -65,29 +115,25 @@
  *  No look-only sources. No commercial imagery. No lidar here.
  *
  * Simplified or invented: the wings are rectangles; their tiled roofs run
- * together as b5 shows them (the long west range hipped at both ends, the
- * cross ranges gabled into it), each range's pitch from its width; the
- * windows are one per 3.6 m bay, the top storey's as pairs of round-headed
- * lights (b9, b12), the others square; the angels at the towers' corners,
- * the two by the ornament over the centre bay and St Benedict are posed
- * masses; the ornament is three pinnacles, not its flamboyant tracery; the
- * great window keeps four lights in the low model and seven in the detail.
- * Doubts: every height of the basilica (estimated from upward and distant
- * views), the monastery's east (cloister) faces (no photo), the 1950s view
- * (b12) for the west front's pavilions, and the bell turret's place on the
- * south front (b5 only).
+ * together, each range's pitch from its width; the windows are one bay per
+ * 3.6 m; the angels, St Benedict and the relief are posed masses; the
+ * aedicule is three pinnacles, not its flamboyant tracery. Doubts: the
+ * west front (only the 1950s view b12), the inner ranges' heights (c25
+ * only), the cloister faces (no photo), and the portals' order (c21 and
+ * c25 disagree; c25 and c1 put the main one west of St Benedict).
  *
  * Writes models/sao-paulo-mosteiro-de-sao-bento.glb (low) and a .detail.glb
- * with balusters for the parapets, window surrounds and sills, the belfry
- * openings' mullions, the clerestory's surrounds and all seven lights of
- * the great window.
+ * (zoom 16 up), one step finer: every storey's windows with sills,
+ * pilasters, balusters, the tracery's six lights, the belfry mullions, the
+ * loggias' columns, the pyramids' courses.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { type XY, at, capPoly, circle, cornice, offset, wall } from './atl-flatiron-building'
-import { archOn, discOn, rectOn } from './phl-independence-hall'
+import { type XY, capPoly, circle, cornice, wall } from './atl-flatiron-building'
+import { along, archOn, discOn, rectOn } from './phl-independence-hall'
 import { hipRoof } from './chi-board-of-trade'
-import { type Parts, balustrade, balustradeRing, block, figure, finial, gable, globe, gridGround, lowest, parapet, rect, saveLods } from './sao-paulo-theatro-municipal'
+import { lathe } from './chi-aon-center'
+import { type Parts, balustrade, balustradeRing, block, extrude, figure, finial, globe, gridGround, lowest, obox, parapet, rect, saveLods } from './sao-paulo-theatro-municipal'
 import { cross, spire } from './sao-paulo-catedral-da-se'
 
 const ID = 'sao-paulo-mosteiro-de-sao-bento'
@@ -114,34 +160,41 @@ const TERRAIN = [
   [7.1, 8.6, 9.4, 9.8, 9.9, 9.6, 9.3, 8.9, 9.5, 10.1, 10.8, 11.9, 13.3, 14.5, 15.0],
 ]
 
-/** The monastery's wings, read off the OSM relation in the frame: [x0, y0, x1, y1]. */
-const WINGS: [number, number, number, number][] = [
-  [-14.0, -40.0, 5.2, 36.4], // the west range over the valley
-  [-7.0, 36.4, 21.4, 48.0], // the north range (its north face shared with way/424586918)
-  [5.2, -9.8, 36.8, 8.4], // between the cloisters
-  [5.2, -40.0, 36.8, -25.6], // the south range, against the basilica's tower
-  [5.2, -25.6, 17.3, -9.8], // west of the south cloister
-  [33.1, -25.6, 36.8, -9.8], // east of it, against the basilica
-]
+/**
+ * The monastery's wings, read off the OSM relation in the frame: [x0, y0, x1, y1, eaves over the
+ * Largo]. The Largo front stands to 16 m (c21, c25), the west range's south half and the north and
+ * inner ranges a storey taller (c24, c25: the inner range shows over the front roof), the west
+ * range's north half a storey taller again over the valley (b12).
+ */
+type Wing = [number, number, number, number, number]
+const WS: Wing = [-14.0, -25.6, 5.2, -1.75, 18.0] // the west range's south half
+const WN: Wing = [-14.0, -1.75, 5.2, 36.4, 20.0] // its north half, over the valley (b12)
+const NR: Wing = [-7.0, 36.4, 21.4, 48.0, 18.0] // the north range (its north face shared with way/424586918)
+const IR: Wing = [5.2, -9.8, 36.8, 8.4, 19.0] // between the cloisters, a storey over the Largo front (c25)
+const SR: Wing = [-1.5, -40.0, 36.8, -25.6, 16.0] // the Largo front, from the Colégio to the basilica
+const CW1: Wing = [5.2, -25.6, 17.3, -9.8, 16.0] // west of the south cloister
+const CW2: Wing = [33.1, -25.6, 36.8, -9.8, 16.0] // east of it, against the basilica
+const WINGS: Wing[] = [WS, WN, NR, IR, SR, CW1, CW2]
+const COL = [-14.6, -40.0, -1.5, -25.6] as const // the Colégio's corner block (c24, c25, b12)
 const NW_PAV = [-15.7, 36.4, -7.0, 51.6] as const // the north-west pavilion (b12)
 const W_TOWER = [-15.0, -6.0, -7.0, 2.5] as const // the tower in the west front (b12)
-const SW_PAV = [-14.0, -40.0, -2.0, -29.0] as const // the gabled pavilion at the south end (b12)
+const TUR = 24.0 // the Largo front's frontispiece and lantern turret, its centre along x (c25)
 
 // The basilica (OSM way/1583300166 in the frame).
 const BX0 = 36.8, BX1 = 60.9 // its outer sides
 const NX0 = 42.2, NX1 = 54.9 // the nave
 const YFT = -38.6, YFC = -36.6, YTB = -30.7, YAP = 14.9 // tower fronts, the centre bay's front, the towers' backs, the apse end
-const T1 = [BX0, 44.6] as const, T2 = [52.7, BX1] as const // the west (taller) and east towers
+const T1 = [BX0, 44.6] as const, T2 = [52.7, BX1] as const // the west and east towers
 
 /**
  * A tiled range roof over a plan rectangle, its ridge along the longer side
  * (or `alongY`), each end either hipped (free) or gabled and run on `ext`
  * metres into the neighbouring range's roof, so the roofs join as they do
- * on the real building instead of each range being hipped on its own (b5).
- * A gabled end against something lower (the basilica) is run on 0 m and shows its gable.
+ * on the real building instead of each range being hipped on its own (b5, c22).
+ * A gabled end against something taller is run on 0 m and shows its gable.
  */
 function rangeRoof(tile: Part, end: Part, x0: number, y0: number, x1: number, y1: number, z0: number, alongY: boolean, hip0: boolean, hip1: boolean, ext0 = 0, ext1 = 0) {
-  const w = alongY ? x1 - x0 : y1 - y0, rise = Math.min(4.2, 0.32 * w + 0.4), z1 = z0 + rise
+  const w = alongY ? x1 - x0 : y1 - y0, rise = Math.min(4.2, 0.3 * w + 0.4), z1 = z0 + rise
   if (alongY) {
     const a0 = hip0 ? y0 : y0 - ext0, a1 = hip1 ? y1 : y1 + ext1, r0 = hip0 ? y0 + w / 2 : a0, r1 = hip1 ? y1 - w / 2 : a1, xm = (x0 + x1) / 2
     tile.quad([x0, a1, z0], [x0, a0, z0], [xm, r0, z1], [xm, r1, z1])
@@ -157,17 +210,30 @@ function rangeRoof(tile: Part, end: Part, x0: number, y0: number, x1: number, y1
   }
 }
 
-/** A curved (bell-cast) mansard over a rectangle: three bands drawing in, then a flat top. */
-function mansard(p: Part, r: XY[], z0: number, h: number) {
-  const rings = [[0, 0], [-1.0, 0.45], [-2.0, 0.75], [-3.0, 0.92], [-3.6, 1.0]].map(([o, f]) => at(offset(r, o), z0 + h * f))
-  p.loft(rings)
-  capPoly(p, offset(r, -3.6), z0 + h, true)
+/** A pilaster or pier on wall a→b: `hw` half-wide at s, standing `out` proud, z0..z1. */
+function pier(p: Part, a: XY, b: XY, s: number, hw: number, out: number, z0: number, z1: number) {
+  const { u, P } = along(a, b), c = P(s, 0, out / 2 - 0.02)
+  obox(p, [c[0], c[1]], u, hw, out / 2 + 0.02, z0, z1)
+}
+
+/** A curved (segmental) gable on wall a→b, centred at s, `hw` half-wide, rising from z0 to z1, `t` thick. */
+function curvedGable(p: Part, a: XY, b: XY, s: number, hw: number, z0: number, z1: number, t: number, seg: number) {
+  const { u } = along(a, b), o: XY = [a[0] + u[0] * s, a[1] + u[1] * s]
+  // the arc through (−hw, z0 + 0.6), (0, z1), (hw, z0 + 0.6): a segment of a circle
+  const h = z1 - (z0 + 0.6), R = (hw * hw + h * h) / (2 * h), zc = z1 - R
+  const poly: XY[] = [[-hw, z0], [hw, z0]]
+  for (let k = 0; k <= seg; k++) {
+    const x = hw - (2 * hw * k) / seg
+    poly.push([x, zc + Math.sqrt(Math.max(0, R * R - x * x))])
+  }
+  // extrude's normal is to the left of dir; the wall's outside is n, so run d from −0.15 (out) to t in
+  extrude(p, o, u, poly, -0.15, t)
 }
 
 function build(D: boolean): Parts {
   const render = new Part(), tile = new Part(), win = new Part(), granite = new Part(), trim = new Part(), slate = new Part()
   const door = slate
-  const bal = { pier: D ? 2.2 : 3.2, step: D ? 0.4 : 0, t: 0.35 }
+  const bal = { pier: D ? 2.2 : 3.2, step: D ? 0.42 : 0, t: 0.35 }
 
   const RAW = gridGround(TERRAIN, 70, 10)
   const foot: XY[] = [[-15.7, -40], [BX1, -40], [BX1, YAP], [22, 52], [-15.7, 52]]
@@ -175,13 +241,16 @@ function build(D: boolean): Parts {
   const ground = (p: XY) => RAW(p) - LOW
   const F = ground([(BX0 + BX1) / 2, YFT - 4]) // the Largo in front of the basilica
   const z = (h: number) => F + h
-  const EAVE = z(20.1)
 
   /**
-   * One window per 3.6 m bay, four storeys of 4 m, on every face of a wing:
-   * the top storey round-headed in pairs (b9, b12), the others square.
+   * A wing's windows, one bay per 3.6 m on every free face, storeys of 4 m
+   * down from the eaves (c25, c24, b12): the ground storey round-headed, the
+   * top storey's round-headed pairs and the square pairs between. The low
+   * model groups each bay's upper storeys into one round-headed panel; the
+   * detail model draws every storey's pair, with sills, and a pilaster
+   * every second bay (c25).
    */
-  const windows = (r: XY[], top: number, skip: (a: XY, b: XY, own: XY[]) => boolean = () => false) => {
+  const windows = (r: XY[], top: number, skip: (a: XY, b: XY, own: XY[]) => boolean = () => false, pil = D) => {
     r.forEach((a, i) => {
       const b = r[(i + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
       if (L < 4 || skip(a, b, r)) return
@@ -189,17 +258,25 @@ function build(D: boolean): Parts {
       for (let k = 0; k < n; k++) {
         const s = 1 + (k + 0.5) * w, p: XY = [a[0] + ((b[0] - a[0]) * s) / L, a[1] + ((b[1] - a[1]) * s) / L]
         const g = ground(p)
-        let first = true
-        for (let h = top - 3.4; h > g + 0.8; h -= 4.0) {
-          if (first) {
-            for (const o of [-0.42, 0.42]) archOn(win, a, b, s + o, 0.32, h - 2.3, h - 0.32, 0.06, D ? 6 : 4)
-            if (D) rectOn(trim, a, b, s, 1.0, h - 2.55, h - 2.35, 0.04)
-          } else {
-            if (D) rectOn(trim, a, b, s, 0.8, h - 2.4, h + 0.2, 0.03)
-            rectOn(win, a, b, s, 0.62, h - 2.2, h, 0.06)
-          }
-          first = false
+        const heads: number[] = []
+        for (let h = top - 0.9; h - 2.6 > g + 0.6; h -= 4.0) heads.push(h)
+        if (!heads.length) continue
+        const gnd = heads.length > 1 ? heads.pop()! : null
+        if (gnd !== null) archOn(win, a, b, s, 0.55, Math.max(g + 0.6, gnd - 3.0), gnd - 0.55, 0.06, D ? 6 : 4)
+        if (D) {
+          heads.forEach((h, j) => {
+            if (j === 0) for (const o of [-0.42, 0.42]) archOn(win, a, b, s + o, 0.3, h - 2.3, h - 0.3, 0.06, 6)
+            else {
+              for (const o of [-0.42, 0.42]) rectOn(win, a, b, s + o, 0.3, h - 2.3, h - 0.2, 0.06)
+              rectOn(trim, a, b, s, 0.85, h - 2.5, h - 2.3, 0.08) // the sill
+            }
+          })
+        } else if (heads.length) {
+          // the top storey's pair as one round-headed panel, the storeys under it as one more
+          archOn(win, a, b, s, 0.72, heads[0] - 2.3, heads[0] - 0.72, 0.06, 4)
+          if (heads.length > 1) rectOn(win, a, b, s, 0.72, heads[heads.length - 1] - 2.3, heads[1] - 0.2, 0.06)
         }
+        if (pil && k % 2 === 0 && n > 2) pier(trim, a, b, s - w / 2, 0.3, 0.14, Math.max(0, g), top - 0.6)
       }
     })
   }
@@ -208,182 +285,295 @@ function build(D: boolean): Parts {
     // test a point just outside the face's middle
     const L = Math.hypot(b[0] - a[0], b[1] - a[1])
     const mx = (a[0] + b[0]) / 2 + ((b[1] - a[1]) / L) * 0.5, my = (a[1] + b[1]) / 2 - ((b[0] - a[0]) / L) * 0.5
-    const boxes = [...WINGS, NW_PAV, [BX0, YFT, BX1, YAP]].filter(([x0, y0]) => !(x0 === own[0][0] && y0 === own[0][1]))
+    const boxes = [...WINGS, COL, NW_PAV, W_TOWER, [BX0, YFT, BX1, YAP]].filter(([x0, y0]) => !(x0 === own[0][0] && y0 === own[0][1]))
     return boxes.some(([x0, y0, x1, y1]) => mx > x0 && mx < x1 && my > y0 && my < y1)
   }
 
-  // ── The monastery's wings: render walls, a cornice, red tiled roofs running together (b5, b12). ──
-  for (const [x0, y0, x1, y1] of WINGS) {
+  // ── The monastery's wings: render walls, a cornice, red tiled roofs running together (c22, c25). ──
+  for (const [x0, y0, x1, y1, e] of WINGS) {
     const r = rect(x0, y0, x1, y1)
-    wall(render, r, 0, EAVE)
-    cornice(trim, r, EAVE - 0.6, 0.6, 0.4, null)
-    windows(r, EAVE - 0.8, shared)
-    // the plinth course over the ground storey (b9)
-    if (D) cornice(trim, r, z(4.2), 0.3, 0.15, null)
+    wall(render, r, 0, z(e))
+    cornice(trim, r, z(e) - 0.6, 0.6, 0.45, null)
+    windows(r, z(e) - 0.6, shared)
+    if (D) cornice(trim, r, z(4.4), 0.3, 0.15, null) // the course over the ground storey (c25)
   }
-  const E = EAVE, o = 0.3 // eaves overhang
-  rangeRoof(tile, render, -14.0 - o, -40.0 - o, 5.2 + o, 36.4 + o, E, true, true, true) // the west range, hipped at both ends
-  rangeRoof(tile, render, 5.2, 36.4 - o, 21.4, 48.0, E, false, false, true, 5) // the north range, run into the west range; no eaves over the neighbours
-  rangeRoof(tile, render, 5.2, -9.8 - o, 36.8, 8.4 + o, E, false, false, false, 5, 0) // between the cloisters, into the west range; gabled over the chapels
-  rangeRoof(tile, render, 5.2, -40.0 - o, 36.8, -25.6 + o, E, false, false, false, 5, 0) // the south range, into the west range and against the tower
-  rangeRoof(tile, render, 5.2 - o, -25.6, 17.3 + o, -9.8, E, true, false, false, 4, 4) // west of the south cloister
-  rangeRoof(tile, render, 33.1 - o, -25.6, 36.8, -9.8, E, true, false, false, 2, 2) // east of it
-  // The balustrade along the south front beside the basilica, a ball and finial at its end (b9).
-  balustrade(trim, [5.2, -39.8], [36.6, -39.8], EAVE, EAVE + 1.0, { ...bal, ends: true })
-  globe(trim, [36.4, -39.8], EAVE + 1.4, 0.4, D ? 8 : 6, D ? 4 : 3)
-  // The little bell turret on the south front (b5): a square stage over the eaves under a slate spirelet.
+  const o = 0.35 // eaves overhang
+  rangeRoof(tile, render, WN[0] - o, WN[1], WN[2] + o, WN[3] + o, z(WN[4]), true, false, true) // north half, its gable over the south half
+  rangeRoof(tile, render, WS[0] - o, WS[1], WS[2] + o, WS[3], z(WS[4]), true, false, false, 0, 0) // south half, gabled against the taller Colégio and north half
+  rangeRoof(tile, render, NR[0], NR[1] - o, NR[2], NR[3], z(NR[4]), false, false, true, 0) // the north range, against the taller north half
+  rangeRoof(tile, render, IR[0], IR[1] - o, IR[2], IR[3] + o, z(IR[4]), false, false, false, 0, 0) // between the cloisters, gabled at both ends
+  rangeRoof(tile, render, SR[0], SR[1] - o, SR[2], SR[3] + o, z(SR[4]), false, false, false, 0, 0) // the Largo front, gabled against the Colégio and the tower
+  rangeRoof(tile, render, CW1[0] - o, CW1[1], CW1[2] + o, CW1[3], z(CW1[4]), true, false, false, 4, 0) // west of the south cloister
+  rangeRoof(tile, render, CW2[0] - o, CW2[1], CW2[2], CW2[3], z(CW2[4]), true, false, false, 2, 0) // east of it
+
+  // ── The Colégio's corner block (c24, c25, b12): a storey over the Largo front, a hipped roof,
+  // a curved gable with a round medallion on each street face, stacked loggias under them and the
+  // Faculdade's portico on the Largo. ──
   {
-    const c: XY = [24.0, -39.2]
-    block(render, trim, c[0] - 1.6, c[1] - 1.6, c[0] + 1.6, c[1] + 1.6, EAVE - 2, EAVE + 4.2, 0.2)
-    for (const [a, b] of [[[c[0] - 1.6, c[1] - 1.6], [c[0] + 1.6, c[1] - 1.6]], [[c[0] + 1.6, c[1] - 1.6], [c[0] + 1.6, c[1] + 1.6]]] as [XY, XY][]) archOn(win, a, b, 1.6, 0.55, EAVE + 1.2, EAVE + 3.0, 0.06, 4)
-    spire(slate, c, 2.4, EAVE + 4.2, EAVE + 9.0, 4, Math.PI / 4)
-    cross(trim, c, EAVE + 8.8, 1.2, 0.18)
-  }
-  // The north-west pavilion: a storey higher under a steep pyramid with flared eaves, tall
-  // window strips in its west face (b12).
-  {
-    const [x0, y0, x1, y1] = NW_PAV, r = rect(x0, y0, x1, y1)
-    wall(render, r, 0, EAVE + 2.5)
-    cornice(trim, r, EAVE + 1.9, 0.6, 0.4, null)
-    hipRoof(tile, x0 - 1.4, y0 - 1.4, x1 + 0.5, y1 + 0.5, EAVE + 2.3, EAVE + 3.6) // the flared skirt, held back over the neighbours to the north and east
-    hipRoof(tile, x0 + 0.2, y0 + 0.2, x1 - 0.2, y1 - 0.2, EAVE + 3.2, EAVE + 9.5, 1.5)
-    windows(r, EAVE + 1.7, (a, b, own) => shared(a, b, own) || Math.abs(a[0] - x0) < 0.1 && Math.abs(b[0] - x0) < 0.1)
-    const wa: XY = [x0, y1], wb: XY = [x0, y0], L = y1 - y0
-    for (const sx of [-1.2, 0, 1.2]) rectOn(win, wa, wb, L / 2 + sx, 0.4, z(5), EAVE - 1, 0.07)
-    for (const sx of [L / 2 - 4.5, L / 2 + 4.5]) for (let h = EAVE - 1.2; h > ground([x0, y0 + L / 2]) + 1.5; h -= 4) archOn(win, wa, wb, sx, 0.6, h - 2.2, h - 0.6, 0.06, D ? 6 : 4)
-  }
-  // The west tower: tall slit windows, a parapet and a round lantern on top (b12).
-  {
-    const [x0, y0, x1, y1] = W_TOWER, r = rect(x0, y0, x1, y1)
-    wall(render, r, 0, EAVE + 7)
-    cornice(trim, r, EAVE + 6.4, 0.6, 0.4, null)
-    if (D) balustradeRing(trim, r, EAVE + 7, EAVE + 8, bal)
-    else parapet(trim, r, EAVE + 7, EAVE + 8, 0.3)
-    block(tile, tile, x0 + 0.3, y0 + 0.3, x1 - 0.3, y1 - 0.3, EAVE + 6.6, EAVE + 7.2, 0.05)
-    for (const s of [2.4, 4.25, 6.1]) rectOn(win, [x0, y1], [x0, y0], s, 0.5, z(6), EAVE + 4.5, 0.08)
-    const lc: XY = [(x0 + x1) / 2, (y0 + y1) / 2], lr = circle(lc, 2.3, D ? 12 : 8)
-    wall(render, lr, EAVE + 7.2, EAVE + 10.0)
-    cornice(trim, lr, EAVE + 9.6, 0.4, 0.3, slate)
-  }
-  // The pavilion at the south end of the west front (b12, b5): its face a little proud, under a
-  // curved mansard with round dormers.
-  {
-    const [x0, y0, x1, y1] = SW_PAV
-    wall(render, rect(x0 - 0.6, y0, x0, y1), 0, EAVE) // its face stands a little proud
-    cornice(trim, rect(x0 - 0.6, y0, x1, y1), EAVE - 0.6, 0.6, 0.4, null)
-    mansard(tile, rect(x0 - 0.9, y0 - 0.4, x1, y1 + 0.4), EAVE, 6.0)
-    const fa: XY = [x0 - 0.9 - 0.2, y1 + 0.4], fb: XY = [x0 - 0.9 - 0.2, y0 - 0.4]
-    for (const c of [(y1 - y0) / 2 + 0.4 - 3.2, (y1 - y0) / 2 + 0.4, (y1 - y0) / 2 + 0.4 + 3.2]) discOn(win, fa, fb, c, EAVE + 1.4, 0.55, 0.45, D ? 10 : 6)
+    const [x0, y0, x1, y1] = COL, r = rect(x0, y0, x1, y1), E = z(19)
+    wall(render, r, 0, E)
+    cornice(trim, r, E - 0.7, 0.7, 0.5, null)
+    if (D) cornice(trim, r, z(4.4), 0.3, 0.15, null)
+    hipRoof(tile, x0 - 0.4, y0 - 0.4, x1 + 0.4, y1 + 0.4, E, z(24.0))
+    const faces: [XY, XY][] = [[[x0, y0], [x1, y0]], [[x0, y1], [x0, y0]]] // the Largo (south) and west faces
+    for (const [a, b] of faces) {
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]), c = L / 2
+      curvedGable(render, a, b, c, 4.2, E - 0.1, z(23.2), 0.5, D ? 10 : 6)
+      discOn(trim, a, b, c, z(21.0), 1.1, 0.12, D ? 16 : 10) // the medallion
+      // the loggias: two storeys of three arches over the entrance (c24)
+      for (const [h0, h1] of [[z(9.0), z(11.6)], [z(13.0), z(15.6)]]) for (const dx of [-1.3, 0, 1.3]) archOn(win, a, b, c + dx, 0.5, h0, h1 - 0.5, 0.06, D ? 6 : 4)
+      if (D) {
+        rectOn(trim, a, b, c, 2.1, z(11.8), z(12.8), 0.08) // the carved panels between them
+        for (const dx of [-1.95, -0.65, 0.65, 1.95]) for (const [h0, h1] of [[z(9.0), z(11.1)], [z(13.0), z(15.1)]]) pier(trim, a, b, c + dx, 0.14, 0.25, h0, h1)
+      }
+      // the outer bays: three storeys of windows each side, grouped in the low model
+      for (const dx of [-4.6, 4.6]) {
+        if (D) for (const h of [z(8.6), z(12.6), z(16.6)]) archOn(win, a, b, c + dx, 0.5, h - 2.2, h - 0.5, 0.06, 6)
+        else archOn(win, a, b, c + dx, 0.55, z(6.4), z(16.0), 0.06, 4)
+        archOn(win, a, b, c + dx, 0.55, z(1.4), z(3.6), 0.06, D ? 6 : 4)
+      }
+    }
+    // the Faculdade's portico on the Largo: a projecting porch of three arches under a lettered beam (c24)
+    {
+      const c: XY = [(x0 + x1) / 2, y0]
+      block(granite, trim, c[0] - 2.6, y0 - 1.4, c[0] + 2.6, y0, z(0) - 1.5, z(5.4), 0.1)
+      for (const dx of [-1.5, 0, 1.5]) archOn(door, [c[0] - 2.6, y0 - 1.4], [c[0] + 2.6, y0 - 1.4], 2.6 + dx, 0.55, z(0.2), z(3.4), 0.05, D ? 6 : 4)
+      rectOn(slate, [c[0] - 2.6, y0 - 1.4], [c[0] + 2.6, y0 - 1.4], 2.6, 2.2, z(4.2), z(5.0), 0.05) // the dark lettered beam
+    }
+    // the west face's balcony on brackets under the loggias (c24)
+    {
+      const c = (y1 - y0) / 2, a: XY = [x0, y1], b: XY = [x0, y0], y = y1 - c
+      block(trim, trim, x0 - 1.0, y - 2.2, x0, y + 2.2, z(7.6), z(7.9), 0.05)
+      if (D) balustrade(trim, [x0 - 0.85, y - 2.1], [x0 - 0.85, y + 2.1], z(7.9), z(8.9), { ...bal, ends: true })
+      else parapet(trim, rect(x0 - 1.0, y - 2.2, x0, y + 2.2), z(7.9), z(8.8), 0.2)
+      void a; void b
+    }
   }
 
-  // ── The basilica: nave, side chapels, front with two towers (b9). ──
-  const NAVE_EAVE = z(24), NAVE_RIDGE = z(32)
+  // ── The Largo front's frontispiece and lantern turret (c25, c20): a bay a little proud with three
+  // tall window strips, then a square belfry over the eaves, an octagonal lantern, a small dome
+  // and spirelet, with pinnacles round its foot. ──
+  {
+    const x0 = TUR - 2.6, x1 = TUR + 2.6, y0 = SR[1] - 0.8, y1 = SR[1]
+    const fr = rect(x0, y0, x1, y1)
+    wall(render, fr, 0, z(17.0))
+    cornice(trim, fr, z(16.4), 0.6, 0.4, null)
+    capPoly(render, fr, z(17.0), true)
+    const a: XY = [x0, y0], b: XY = [x1, y0]
+    for (const dx of [-1.2, 0, 1.2]) rectOn(win, a, b, 2.6 + dx, 0.36, z(4.2), z(13.6), 0.06)
+    if (D) {
+      for (const dx of [-1.2, 0, 1.2]) for (const h of [z(7.4), z(10.6)]) rectOn(trim, a, b, 2.6 + dx, 0.36, h, h + 0.18, 0.08) // transoms
+      rectOn(trim, a, b, 2.6, 2.3, z(3.4), z(4.0), 0.1) // the carved panel under them (c20)
+      for (const dx of [-0.6, 0.6]) rectOn(win, a, b, 2.6 + dx, 0.3, z(14.4), z(15.8), 0.06)
+    } else rectOn(win, a, b, 2.6, 0.9, z(14.4), z(15.8), 0.06)
+    archOn(door, a, b, 2.6, 0.9, ground([TUR, y0]) + 0.1, z(2.6), 0.06, D ? 6 : 4)
+    // the belfry over the eaves
+    const c: XY = [TUR, SR[1] + 1.2], h = 1.9, br = rect(c[0] - h, c[1] - h, c[0] + h, c[1] + h)
+    wall(render, br, z(15.0), z(19.6))
+    cornice(trim, br, z(19.1), 0.5, 0.35, null)
+    capPoly(trim, br, z(19.6), true)
+    br.forEach((p, i) => {
+      const q = br[(i + 1) % 4]
+      archOn(win, p, q, h, 0.6, z(17.2), z(18.5), 0.06, D ? 6 : 4)
+      if (D) for (const dx of [-0.95, 0.95]) archOn(win, p, q, h + dx, 0.22, z(17.6), z(18.4), 0.06, 4)
+    })
+    for (const [px, py] of br) finial(trim, [px + Math.sign(c[0] - px) * 0.3, py + Math.sign(c[1] - py) * 0.3], z(19.6), D ? 1.5 : 1.2, 0.22, D ? 8 : 4)
+    // the octagonal lantern, its dome and spirelet
+    const lr = circle(c, 1.3, 8, Math.PI / 8)
+    wall(render, lr, z(19.6), z(22.0))
+    cornice(trim, lr, z(21.7), 0.3, 0.2, null)
+    if (D) lr.forEach((p, i) => archOn(win, p, lr[(i + 1) % 8], Math.hypot(lr[(i + 1) % 8][0] - p[0], lr[(i + 1) % 8][1] - p[1]) / 2, 0.25, z(20.2), z(21.2), 0.05, 4))
+    lathe(trim, c[0], c[1], [[1.45, z(22.0)], [1.3, z(22.6)], [0.9, z(23.1)], [0.35, z(23.4)], [0.15, z(24.3)], [0, z(24.9)]], D ? 12 : 8)
+    globe(trim, c, z(24.4), 0.18, 6, 3)
+  }
+
+  // The balustrade along the Largo front from the turret to the basilica, with pinnacles (c25, c1),
+  // the balcony on brackets over the door beside the basilica (c25, c20) and that door.
+  {
+    const y = SR[1] + 0.2, e = z(SR[4])
+    balustrade(trim, [TUR + 2.7, y], [BX0 - 0.2, y], e, e + 1.0, { ...bal, ends: true })
+    for (let x = TUR + 3.4; x < BX0 - 0.3; x += (BX0 - TUR - 3.6) / 3) finial(trim, [x, y], e + 1.0, D ? 1.2 : 1.0, 0.2, D ? 8 : 4)
+    const a: XY = [SR[0], SR[1]], b: XY = [SR[2], SR[1]], dc = 32.6 - SR[0]
+    block(trim, trim, 30.4, SR[1] - 1.0, 35.2, SR[1], z(5.0), z(5.3), 0.05)
+    if (D) balustrade(trim, [30.5, SR[1] - 0.85], [35.1, SR[1] - 0.85], z(5.3), z(6.3), { ...bal, ends: true })
+    else parapet(trim, rect(30.4, SR[1] - 1.0, 35.2, SR[1]), z(5.3), z(6.2), 0.2)
+    archOn(trim, a, b, dc, 1.25, ground([32.6, SR[1]]), z(3.0), 0.04, D ? 8 : 4)
+    archOn(door, a, b, dc, 0.95, ground([32.6, SR[1]]), z(3.0), 0.07, D ? 8 : 4)
+  }
+
+  // ── The west front over the valley (b12). ──
+  // The north-west pavilion: under a steep pyramid with flared eaves, three tall window strips.
+  {
+    const [x0, y0, x1, y1] = NW_PAV, r = rect(x0, y0, x1, y1), E = z(WN[4] + 0.8)
+    wall(render, r, 0, E)
+    cornice(trim, r, E - 0.6, 0.6, 0.45, null)
+    hipRoof(tile, x0 - 1.4, y0 - 1.4, x1 + 0.5, y1 + 0.5, E - 0.2, E + 1.2) // the flared skirt
+    hipRoof(tile, x0 + 0.2, y0 + 0.2, x1 - 0.2, y1 - 0.2, E + 0.9, z(27.5), 1.5)
+    finial(trim, [(x0 + x1) / 2, (y0 + y1) / 2 + 0.75], z(27.4), 1.4, 0.2, D ? 8 : 4)
+    windows(r, E - 0.6, (p, q, own) => shared(p, q, own) || (Math.abs(p[0] - x0) < 0.1 && Math.abs(q[0] - x0) < 0.1))
+    const wa: XY = [x0, y1], wb: XY = [x0, y0], L = y1 - y0
+    for (const sx of [-1.2, 0, 1.2]) rectOn(win, wa, wb, L / 2 + sx, 0.4, z(5), E - 1.2, 0.07)
+    for (const sx of [L / 2 - 4.5, L / 2 + 4.5]) {
+      if (D) for (let h = E - 1.2; h > ground([x0, y0 + L / 2]) + 2.5; h -= 4) archOn(win, wa, wb, sx, 0.6, h - 2.2, h - 0.6, 0.06, 6)
+      else archOn(win, wa, wb, sx, 0.65, Math.max(z(5), ground([x0, y0 + L / 2]) + 1.5), E - 1.8, 0.06, 4)
+    }
+  }
+  // The west tower: tall slit windows, a parapet and a round lantern on top.
+  {
+    const [x0, y0, x1, y1] = W_TOWER, r = rect(x0, y0, x1, y1), T = z(WN[4] + 4.5)
+    wall(render, r, 0, T)
+    cornice(trim, r, T - 0.6, 0.6, 0.45, null)
+    if (D) balustradeRing(trim, r, T, T + 1, bal)
+    else parapet(trim, r, T, T + 1, 0.3)
+    block(tile, tile, x0 + 0.3, y0 + 0.3, x1 - 0.3, y1 - 0.3, T - 0.4, T + 0.2, 0.05)
+    for (const s of [2.4, 4.25, 6.1]) rectOn(win, [x0, y1], [x0, y0], s, 0.5, z(6), T - 2.5, 0.08)
+    if (D) for (const s of [2.4, 4.25, 6.1]) for (let h = z(10); h < T - 3; h += 4) rectOn(trim, [x0, y1], [x0, y0], s, 0.5, h, h + 0.2, 0.1)
+    for (const s of [2.6, 5.9]) archOn(win, [x0, y0], [x1, y0], s, 0.45, T - 4.6, T - 2.2, 0.06, D ? 6 : 4)
+    const lc: XY = [(x0 + x1) / 2, (y0 + y1) / 2], lr = circle(lc, 2.3, D ? 12 : 8)
+    wall(render, lr, T + 0.2, T + 3.0)
+    cornice(trim, lr, T + 2.6, 0.4, 0.3, null)
+    lathe(tile, lc[0], lc[1], [[2.55, T + 3.0], [1.9, T + 3.6], [0.6, T + 4.0], [0, T + 4.1]], D ? 12 : 8)
+    if (D) lr.forEach((p, i) => i % 2 === 0 && archOn(win, p, lr[(i + 1) % lr.length], Math.hypot(lr[(i + 1) % lr.length][0] - p[0], lr[(i + 1) % lr.length][1] - p[1]) / 2, 0.3, T + 0.9, T + 2.0, 0.05, 4))
+  }
+  // ── The basilica: nave, side chapels, the front with its two equal towers (c21, c25). ──
+  const NAVE_EAVE = z(22), NAVE_RIDGE = z(29.5)
   wall(granite, rect(NX0, YTB, NX1, YAP - 1.0), 0, NAVE_EAVE)
   cornice(trim, rect(NX0, YTB, NX1, YAP - 1.0), NAVE_EAVE - 0.6, 0.6, 0.35, null)
-  gable(tile, granite, NX0 - 0.4, YTB, NX1 + 0.4, YAP - 0.8, NAVE_EAVE, NAVE_RIDGE, true)
+  hipRoof(slate, NX0 - 0.4, YFC + 0.4, NX1 + 0.4, YAP - 0.8, NAVE_EAVE, NAVE_RIDGE) // the dark roof over the nave shows behind the front (c21)
   for (const [x0, x1] of [[BX0, NX0], [NX1, BX1]]) {
     const r = rect(x0, YTB, x1, -0.6)
-    wall(granite, r, 0, z(11))
-    cornice(trim, r, z(10.4), 0.5, 0.3, null)
-    block(tile, tile, x0 + 0.2, YTB + 0.2, x1 - 0.2, -0.8, z(10.6), z(11.6), 0.1)
+    wall(granite, r, 0, z(14.5)) // the side walls stand to about 14.5 m (c15)
+    cornice(trim, r, z(13.9), 0.5, 0.3, null)
+    block(slate, slate, x0 + 0.2, YTB + 0.2, x1 - 0.2, -0.8, z(14.1), z(15.1), 0.1)
   }
-  // Clerestory windows down the nave and round-headed windows in the chapels.
+  // Clerestory windows down the nave and round-headed windows in the chapels (c15).
   for (const [x, dir] of [[NX0, -1], [NX1, 1]] as [number, number][]) {
     const a: XY = dir > 0 ? [x, YTB] : [x, YAP], b: XY = dir > 0 ? [x, YAP] : [x, YTB]
     for (let s = 4; s < YAP - YTB - 2; s += 5.5) {
-      if (D) archOn(trim, a, b, s, 1.15, z(13.2), z(17.5), 0.03, 6)
-      archOn(win, a, b, s, 0.9, z(13.5), z(17.5), 0.06, 6)
+      if (D) archOn(trim, a, b, s, 1.15, z(15.8), z(19.6), 0.03, 6)
+      archOn(win, a, b, s, 0.9, z(16.1), z(19.6), 0.06, 6)
     }
   }
-  for (let y = YTB + 4; y < -2; y += 5.5) archOn(win, [BX1, YTB], [BX1, -0.6], y - YTB, 0.8, z(4), z(8), 0.06, 6)
+  for (let y = YTB + 4; y < -2; y += 5.5) {
+    // the east side's windows, a pair to each bay (c15)
+    for (const o of [-0.8, 0.8]) archOn(win, [BX1, YTB], [BX1, -0.6], y - YTB + o, 0.5, z(6.5), z(11.5), 0.06, D ? 6 : 4)
+    if (D) pier(granite, [BX1, YTB], [BX1, -0.6], y - YTB + 2.75, 0.35, 0.35, 0, z(13.6))
+  }
 
-  // The centre bay between the towers: the great window and its tracery, the clock, the portals,
-  // the carved frieze, and the pinnacled ornament on top (b9).
-  const ca: XY = [T1[1], YFC], cb: XY = [T2[0], YFC], CW = T2[0] - T1[1]
-  wall(granite, rect(T1[1], YFC, T2[0], YTB), 0, z(29))
-  cornice(trim, rect(T1[1], YFC, T2[0], YTB), z(28.4), 0.6, 0.35, null)
-  capPoly(tile, rect(T1[1], YFC, T2[0], YTB), z(29), true)
-  if (D) balustrade(trim, [T1[1] + 0.2, YFC + 0.3], [T2[0] - 0.2, YFC + 0.3], z(29), z(29.9), { ...bal, ends: true })
-  else parapet(trim, rect(T1[1], YFC, T2[0], YFC + 0.6), z(29), z(29.9), 0.3)
+  // The centre bay between the towers (c21, c10, b8): the great window and its tracery, the clock
+  // and the abbey's arms under it, the two portals with St Benedict between them under a carved
+  // balcony, and the pinnacled aedicule with two angels on top.
+  const ca: XY = [T1[1], YFC], cb: XY = [T2[0], YFC], CW = T2[0] - T1[1], cx = (T1[1] + T2[0]) / 2
+  wall(granite, rect(T1[1], YFC, T2[0], YTB), 0, z(26))
+  cornice(trim, rect(T1[1], YFC, T2[0], YTB), z(25.4), 0.6, 0.35, null)
+  capPoly(granite, rect(T1[1], YFC, T2[0], YTB), z(26), true)
+  if (D) balustrade(trim, [T1[1] + 0.2, YFC + 0.3], [T2[0] - 0.2, YFC + 0.3], z(26), z(26.9), { ...bal, ends: true })
+  else parapet(trim, rect(T1[1], YFC, T2[0], YFC + 0.6), z(26), z(26.9), 0.3)
   {
-    const cx = (T1[1] + T2[0]) / 2, cy = YFC + 0.9
-    block(granite, trim, cx - 1.4, cy - 0.8, cx + 1.4, cy + 0.8, z(29), z(31.5), 0.15)
-    spire(granite, [cx, cy], 1.15, z(31.5), z(37.0), 4, Math.PI / 4)
-    finial(trim, [cx, cy], z(36.8), 1.0, 0.2, 6)
-    for (const dx of [-1.9, 1.9]) {
-      spire(granite, [cx + dx, cy], 0.5, z(29.9), z(33.6), 4, Math.PI / 4)
-      figure(slate, cx + dx * 0.55, cy - 0.95, z(29), 0.32, 1.9) // the two angels by the ornament
+    const cy = YFC + 0.9
+    block(granite, trim, cx - 1.3, cy - 0.8, cx + 1.3, cy + 0.8, z(26), z(28.4), 0.15)
+    if (D) archOn(win, [cx - 1.3, cy - 0.8], [cx + 1.3, cy - 0.8], 1.3, 0.5, z(26.6), z(27.6), 0.06, 6) // its niche
+    spire(granite, [cx, cy], 1.1, z(28.4), z(32.3), 4, Math.PI / 4)
+    finial(trim, [cx, cy], z(32.1), 0.9, 0.18, D ? 8 : 4)
+    for (const dx of [-1.6, 1.6]) {
+      spire(granite, [cx + dx, cy], 0.42, z(26.9), z(30.0), 4, Math.PI / 4)
+      figure(granite, cx + dx * 0.62, cy - 1.0, z(26), 0.3, 1.7) // the two angels by the aedicule
     }
   }
-  cornice(trim, rect(T1[1], YFC, T2[0], YTB), z(8.0), 0.5, 0.35, null)
-  rectOn(trim, ca, cb, CW / 2, CW / 2 - 0.4, z(8.6), z(10.3), 0.04) // the carved frieze under the window
-  archOn(trim, ca, cb, CW / 2, 3.3, z(10.5), z(23), 0.04, 10)
-  archOn(win, ca, cb, CW / 2, 2.9, z(10.8), z(23), 0.08, 10)
+  cornice(trim, rect(T1[1], YFC, T2[0], YTB), z(6.0), 0.4, 0.3, null)
+  // the carved balcony over the portals, its panels of crosses (c21, b8)
+  block(granite, trim, T1[1] - 0.2, YFC - 0.9, T2[0] + 0.2, YFC, z(6.2), z(8.0), 0.1)
+  if (D) for (let k = 0; k < 6; k++) rectOn(trim, [T1[1] - 0.2, YFC - 0.9], [T2[0] + 0.2, YFC - 0.9], 0.9 + (k * (CW - 1.4)) / 5, 0.5, z(6.6), z(7.6), 0.05)
+  archOn(trim, ca, cb, CW / 2, 3.3, z(8.4), z(15.3), 0.04, D ? 12 : 8)
+  archOn(win, ca, cb, CW / 2, 2.9, z(8.6), z(15.3), 0.08, D ? 12 : 8)
   // the tracery: mullions dividing the great window into its lights, and a transom at the springing
-  const lights = D ? 7 : 4
-  for (let k = 1; k < lights; k++) rectOn(trim, ca, cb, CW / 2 - 2.9 + (5.8 * k) / lights, 0.09, z(10.8), z(23) + Math.sqrt(Math.max(0, 2.9 ** 2 - (-2.9 + (5.8 * k) / lights) ** 2)) * 0.85, 0.11)
-  rectOn(trim, ca, cb, CW / 2, 2.9, z(22.9), z(23.15), 0.11)
-  discOn(trim, ca, cb, CW / 2, z(30.5) - 3.4, 1.6, 0.08, 12)
-  discOn(door, ca, cb, CW / 2, z(30.5) - 3.4, 1.25, 0.12, 12) // the clock, under the ornament
-  archOn(trim, ca, cb, CW / 2, 2.4, F, z(4.4), 0.04, 8)
-  archOn(door, ca, cb, CW / 2, 1.8, F, z(4.4), 0.08, 8)
-  // St Benedict on his pedestal between the two portals (b9).
+  const lights = D ? 6 : 4
+  for (let k = 1; k < lights; k++) {
+    const dx = -2.9 + (5.8 * k) / lights
+    rectOn(trim, ca, cb, CW / 2 + dx, D ? 0.08 : 0.09, z(8.6), z(15.3) + Math.sqrt(Math.max(0, 2.9 ** 2 - dx ** 2)) * 0.82, 0.11)
+  }
+  rectOn(trim, ca, cb, CW / 2, 2.9, z(15.2), z(15.45), 0.11)
+  discOn(trim, ca, cb, CW / 2, z(22.8), 1.75, 0.08, D ? 20 : 12)
+  discOn(slate, ca, cb, CW / 2, z(22.8), 1.4, 0.12, D ? 20 : 12) // the clock
+  if (D) discOn(trim, ca, cb, CW / 2, z(20.2), 0.7, 0.1, 10) // the abbey's arms under it
+  // the portals: the main one west of St Benedict, the smaller east of him (c25, c1)
+  for (const [dx, hw, top] of [[-2.0, 1.25, 4.9], [2.15, 1.0, 4.4]] as [number, number, number][]) {
+    archOn(trim, ca, cb, CW / 2 + dx, hw + 0.35, F, z(top), 0.04, D ? 8 : 6)
+    archOn(door, ca, cb, CW / 2 + dx, hw, F, z(top), 0.08, D ? 8 : 6)
+  }
+  // St Benedict on his pedestal between the two portals (c21, b8).
   {
-    const sx = T2[0] - 0.9, sy = YFT - 0.2
-    block(granite, trim, sx - 0.7, sy - 0.6, sx + 0.7, sy + 0.6, F, z(5.6), 0.1)
-    figure(slate, sx, sy, z(5.6), 0.5, 2.6)
+    const sy = YFC - 1.4
+    block(granite, trim, cx - 0.6, sy - 0.5, cx + 0.6, sy + 0.5, F, z(3.6), 0.1)
+    figure(slate, cx, sy, z(3.6), 0.45, 3.3)
   }
 
-  // The towers: shaft, string courses, belfry of three round-headed openings, pyramid roof,
-  // statues at its corners (b9, b5), cross.
-  const tower = ([x0, x1]: readonly [number, number], shaft: number, belfry: number, apex: number, portal: boolean) => {
+  // The towers (c21: alike, 26 m to the belfry, its cornice at 32.5 m, a low attic under a stone
+  // pyramid to 40.4 m and the cross to 42.3 m): a plinth course, string courses, small slit windows,
+  // a pair of tall round-headed lights, the belfry's three lights a face, angels on the corners.
+  const tower = ([x0, x1]: readonly [number, number], outer: [XY, XY][]) => {
     const r = rect(x0, YFT, x1, YTB), cx = (x0 + x1) / 2, cy = (YFT + YTB) / 2
-    wall(granite, r, 0, z(shaft))
-    cornice(trim, r, z(8), 0.5, 0.35, null)
-    cornice(trim, r, z(shaft) - 0.6, 0.6, 0.35, null)
-    capPoly(granite, r, z(shaft), true)
-    const br = rect(x0 + 0.4, YFT + 0.4, x1 - 0.4, YTB - 0.4)
-    wall(granite, br, z(shaft), z(belfry))
-    cornice(trim, br, z(belfry) - 0.6, 0.7, 0.4, null)
-    capPoly(granite, br, z(belfry), true)
+    wall(granite, r, 0, z(25.8))
+    cornice(trim, r, z(6.0), 0.4, 0.3, null)
+    cornice(trim, r, z(25.2), 0.6, 0.35, null)
+    capPoly(granite, r, z(25.8), true)
+    if (D) for (const [px, py] of r) block(granite, null, px - Math.sign(px - cx) * 0.5 - 0.35, py - Math.sign(py - cy) * 0.5 - 0.35, px - Math.sign(px - cx) * 0.5 + 0.35, py - Math.sign(py - cy) * 0.5 + 0.35, z(6.2), z(25.0), 0.05)
+    const br = rect(x0 + 0.3, YFT + 0.3, x1 - 0.3, YTB - 0.3)
+    wall(granite, br, z(25.8), z(32.5))
+    cornice(trim, br, z(31.9), 0.6, 0.4, null)
     br.forEach((a, i) => {
       const b = br[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      for (const o of [-2.1, 0, 2.1]) {
-        archOn(win, a, b, L / 2 + o, 0.6, z(shaft) + 1.2, z(belfry) - 2.2, 0.07, 6)
-        if (D) rectOn(trim, a, b, L / 2 + o, 0.07, z(shaft) + 1.2, z(belfry) - 2.0, 0.1)
+      for (const o of [-2.0, 0, 2.0]) {
+        archOn(win, a, b, L / 2 + o, 0.55, z(26.6), z(29.9), 0.07, 6)
+        if (D) rectOn(trim, a, b, L / 2 + o, 0.07, z(26.6), z(30.2), 0.1)
       }
+      if (D) rectOn(trim, a, b, L / 2, 3.0, z(26.2), z(26.5), 0.1) // the sill course
     })
-    r.forEach((a, i) => {
-      const b = r[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      if (b[1] > YTB - 0.1 && a[1] > YTB - 0.1) return // the back, against the nave
-      const g = ground([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])
-      for (const o of [-1.1, 1.1]) archOn(win, a, b, L / 2 + o, 0.7, Math.max(z(shaft - 12), g + 1), z(shaft - 4.5), 0.06, 6)
-      if (g < z(3)) for (const o of [-1.3, 0, 1.3]) archOn(win, a, b, L / 2 + o, 0.45, Math.max(z(2.5), g + 1), z(5.5), 0.06, 4)
+    // the attic over the belfry: small square openings, corner pedestals with the angels (c21)
+    const ar = rect(x0 + 0.8, YFT + 0.8, x1 - 0.8, YTB - 0.8)
+    wall(granite, ar, z(32.5), z(34.3))
+    if (D) ar.forEach((a, i) => {
+      const b = ar[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      for (const o of [-1.4, 0, 1.4]) rectOn(win, a, b, L / 2 + o, 0.22, z(33.0), z(33.7), 0.05)
     })
-    if (portal) {
-      const a: XY = [x0, YFT], b: XY = [x1, YFT]
-      archOn(trim, a, b, (x1 - x0) / 2, 1.9, F, z(4.0), 0.04, 8)
-      archOn(door, a, b, (x1 - x0) / 2, 1.4, F, z(4.0), 0.08, 8)
+    spire(slate, [cx, cy], ((x1 - x0) / 2 - 0.5) * Math.SQRT2, z(34.3), z(40.4), 4, Math.PI / 4)
+    if (D) for (const [h, f] of [[z(35.8), 0.75], [z(37.6), 0.46]] as [number, number][]) {
+      const hw = ((x1 - x0) / 2 - 0.5) * f
+      cornice(slate, rect(cx - hw, cy - hw, cx + hw, cy + hw), h, 0.25, 0.12, null) // the pyramid's courses
     }
-    spire(slate, [cx, cy], (x1 - x0) / 2 * 1.38, z(belfry), z(apex), 4, Math.PI / 4)
-    cross(trim, [cx, cy], z(apex) - 0.3, 2.2, 0.28)
-    // a statue on each corner of the belfry's cornice (b9: angels; b5)
-    for (const [px, py] of [[br[0][0] + 0.5, br[0][1] + 0.5], [br[1][0] - 0.5, br[1][1] + 0.5], [br[2][0] - 0.5, br[2][1] - 0.5], [br[3][0] + 0.5, br[3][1] - 0.5]]) {
-      block(granite, granite, px - 0.45, py - 0.45, px + 0.45, py + 0.45, z(belfry), z(belfry) + 0.5, 0.05)
-      figure(granite, px, py, z(belfry) + 0.5, 0.36, 2.0)
+    finial(trim, [cx, cy], z(40.2), 0.6, 0.25, D ? 8 : 4)
+    cross(trim, [cx, cy], z(40.7), 1.6, 0.22)
+    for (const [px, py] of br) {
+      const qx = px + Math.sign(cx - px) * 0.5, qy = py + Math.sign(cy - py) * 0.5
+      block(granite, granite, qx - 0.45, qy - 0.45, qx + 0.45, qy + 0.45, z(32.5), z(32.9), 0.05)
+      figure(granite, qx, qy, z(32.9), 0.36, 2.3)
     }
+    // the shaft's pair of tall lights and its slit windows, on the front and the outer side
+    for (const [a, b] of outer) {
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      for (const o of [-1.0, 1.0]) archOn(win, a, b, L / 2 + o, 0.55, z(18.0), z(22.9), 0.06, 6)
+      if (D) for (const o of [-1.0, 1.0]) rectOn(trim, a, b, L / 2 + o, 0.75, z(17.7), z(18.0), 0.08)
+      for (const h of [z(7.6), z(13.6)]) if (h > ground([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) + 1) rectOn(win, a, b, L / 2 + (h < z(10) ? 0 : 1.4), 0.24, h, h + 1.5, 0.06)
+    }
+    // the front's three small lights in the plinth (c21)
+    for (const o of [-1.0, 0, 1.0]) rectOn(win, [x0, YFT], [x1, YFT], (x1 - x0) / 2 + o, 0.26, z(1.8), z(4.4), 0.06)
   }
-  tower(T1, 36, 44, 54, false)
-  tower(T2, 30, 36.5, 45, true)
+  tower(T1, [[[T1[0], YFT], [T1[1], YFT]]]) // the west tower: its west face is against the monastery to the eaves
+  tower(T2, [[[T2[0], YFT], [T2[1], YFT]], [[T2[1], YFT], [T2[1], YTB]]])
+  // the west tower's west face above the monastery's roof: the pair of lights
+  for (const o of [-1.0, 1.0]) archOn(win, [T1[0], YTB], [T1[0], YFT], (YTB - YFT) / 2 + o, 0.55, z(20.8), z(23.0), 0.06, 6)
+  // the angel relief on the east tower's corner (c21, c25)
+  block(granite, trim, T2[1] - 0.9, YFT - 0.6, T2[1] + 0.1, YFT, z(11.4), z(14.4), 0.1)
+  if (D) figure(granite, T2[1] - 0.4, YFT - 0.35, z(11.6), 0.32, 2.6)
 
   const flood = (p: V3, n: V3) => (n[2] > 0.7 ? 0.2 : p[1] < YTB + 1 && p[0] > BX0 - 0.5 ? 0.9 : 0)
   return [
-    { part: render, material: finish('sao-bento-render', 0xe6d8b8) },
+    { part: render, material: finish('sao-bento-render', 0xdcc9a0) },
     { part: tile, material: PALETTE.terracotta },
     { part: win, material: PALETTE.window },
     { part: granite, material: { ...finish('sao-bento-granite', 0xd6d2ca), floodlight: flood } },
     { part: trim, material: { ...PALETTE.trim, floodlight: flood } },
-    { part: slate, material: finish('sao-bento-slate', 0x6b6866) },
+    { part: slate, material: finish('sao-bento-slate', 0x8a847c) },
   ]
 }
 

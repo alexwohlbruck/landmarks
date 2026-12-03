@@ -9,6 +9,8 @@
     "ruy-ohtake"
   ],
   "reviewStatus": "unreviewed",
+  "detail": "models/sao-paulo-hotel-unique.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -96,6 +98,18 @@
       "title": "RoofHUnique.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:RoofHUnique.jpg",
       "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hotel Unique, Ruy Ohtake (5878612890).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique,_Ruy_Ohtake_(5878612890).jpg",
+      "author": "Arte Fora do Museu",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hotel Unique, Ruy Ohtake (5878610112).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Unique,_Ruy_Ohtake_(5878610112).jpg",
+      "author": "Arte Fora do Museu",
       "license": "CC BY 2.0"
     }
   ],

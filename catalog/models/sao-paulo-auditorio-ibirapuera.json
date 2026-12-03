@@ -73,8 +73,46 @@
       "url": "https://commons.wikimedia.org/wiki/File:Brazil-Ibirapuera-Auditorium-1030458PS.jpg",
       "author": "ermell",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Auditorio Ibirapuera 7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Auditorio_Ibirapuera_7.jpg",
+      "author": "Marlon Dias",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Auditório Ibirapuera (3410404846).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Ibirapuera_(3410404846).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Auditório Ibirapuera (3409601043).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Ibirapuera_(3409601043).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Auditório Ibirapuera (3409596415).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Ibirapuera_(3409596415).jpg",
+      "author": "Rodrigo Soldon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Auditório Ibirapuera Parque Ibirapuera São Paulo MINOLTA SRT-101 Lomography Purple 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Ibirapuera_Parque_Ibirapuera_S%C3%A3o_Paulo_MINOLTA_SRT-101_Lomography_Purple_2024.jpg",
+      "author": "Prburley",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Auditório Ibirapuera - 2006.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Ibirapuera_-_2006.jpg",
+      "author": "Sérgio Valle Duarte",
+      "license": "CC BY 3.0"
     }
   ],
   "file": "models/sao-paulo-auditorio-ibirapuera.glb",
+  "detail": "models/sao-paulo-auditorio-ibirapuera.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-auditorio-ibirapuera.ts"
 }

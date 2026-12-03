@@ -49,6 +49,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Audit%C3%B3rio_Simon_Bol%C3%ADvar_(Memorial_da_Am%C3%A9rica_Latina)_(5613976861).jpg",
       "author": "paulisson miura",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Memorial da América Latina. (46709677245).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina._(46709677245).jpg",
+      "author": "Governo do Estado de São Paulo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Visita técnica às obras de restauro do auditório do Memorial da América Latina (31086414980).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Visita_t%C3%A9cnica_%C3%A0s_obras_de_restauro_do_audit%C3%B3rio_do_Memorial_da_Am%C3%A9rica_Latina_(31086414980).jpg",
+      "author": "Governo do Estado de São Paulo",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/sao-paulo-memorial-auditorio.glb",

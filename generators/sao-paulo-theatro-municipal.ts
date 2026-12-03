@@ -5,11 +5,17 @@
  *   bun generators/sao-paulo-theatro-municipal.ts
  *
  * Writes two levels of detail in the same frame and materials:
- *  - models/sao-paulo-theatro-municipal.glb (low, under 6,500 triangles);
+ *  - models/sao-paulo-theatro-municipal.glb (low, under 5,000 triangles):
+ *    bold forms; balustrades as solid bands under their coping; the side
+ *    windows grouped one pale frame to a bay over both storeys; no attic
+ *    windows, brackets or medallions;
  *  - models/sao-paulo-theatro-municipal.detail.glb (under 40,000): the same
- *    building with its balustrades as balusters, the dome's full set of
- *    ribs, window surrounds and pediments, the loggia's columns, and
- *    rounder drums, columns and globes.
+ *    building one step finer (STYLE "The detail bar"): balustrades as a rail
+ *    on posts, the windows per bay and storey with their surrounds and
+ *    pediments, the attic windows, the modillion brackets under the main
+ *    cornice, the medallions of the long sides, the banded quoins and the
+ *    string course, the loggia's columns, the atlantes, the statues' props,
+ *    the dome's full set of ribs, and rounder drums, columns and globes.
  *
  * Map frame: x east, y north, z up, metres, turned to bearing 35.7° (the
  * building's long axis; its front looks down the axis to 215.7°, onto the
@@ -61,8 +67,15 @@
  *  - The long sides (t4, t8, t6, t2): from the porch, a bay of an arched
  *    window under a pedimented one, then the open loggia (five arches over
  *    a ground-floor colonnade, recessed; placed on t4, from above), three
- *    bays under a balcony, and the long back part with pedimented windows;
- *    attic windows under the cornice.
+ *    bays under a balcony, standing forward about 0.4 m between banded
+ *    quoins (t8, t6), and the long back part with pedimented windows over a
+ *    banded ground storey that has only low windows (t8), medallions
+ *    between its bays over the pediments (t8); attic windows under the
+ *    cornice. The modillions under the main cornice from s02 and s03.
+ *  - Sculpture (t1, t6, s01): the atlantes either side of each pavilion's
+ *    door under the balcony (t1); a seated bronze figure on a pedestal over
+ *    each porch's front corner (t1, t6); the statue groups' seated figures
+ *    hold out masks and books (s01).
  *  - Colour: the grey-brown sandstone of t4 and t6, pulled to the palette's
  *    lightness (#d6c8ad); the copper roofs and dome of t3, t4 (palette
  *    copper); the bronze statues and lamp standards (t1, t5) as a dark
@@ -91,11 +104,21 @@
  *      https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_S%C3%A3o_Paulo_-_S%C3%A3o_Paulo_-_20220726100111.jpg
  *    - tn Wilfredor, "Facade of the Theatro Municipal de São Paulo at night.jpg", CC0 (night look).
  *      https://commons.wikimedia.org/wiki/File:Facade_of_the_Theatro_Municipal_de_S%C3%A3o_Paulo_at_night.jpg
+ *    - s01 Sturm, "Theatro Municipal (São Paulo) 01.jpg", CC BY-SA 4.0 (the DRAMA group, close).
+ *      https://commons.wikimedia.org/wiki/File:Theatro_Municipal_(S%C3%A3o_Paulo)_01.jpg
+ *    - s02 Sturm, "Theatro Municipal (São Paulo) 02.jpg", CC BY-SA 4.0 (a pavilion's cornice and brackets).
+ *      https://commons.wikimedia.org/wiki/File:Theatro_Municipal_(S%C3%A3o_Paulo)_02.jpg
+ *    - s03 Sturm, "Theatro Municipal (São Paulo) 03.jpg", CC BY-SA 4.0 (the other pavilion's cornice).
+ *      https://commons.wikimedia.org/wiki/File:Theatro_Municipal_(S%C3%A3o_Paulo)_03.jpg
+ *    - s06 Sturm, "Theatro Municipal (São Paulo) 06.jpg", CC BY-SA 4.0 (the doors and granite columns).
+ *      https://commons.wikimedia.org/wiki/File:Theatro_Municipal_(S%C3%A3o_Paulo)_06.jpg
  *  No look-only sources. No commercial imagery. No lidar here.
  *
  * Simplified or invented: the plan is made symmetric about the axis (OSM's
- * is within 0.4 m of it); the lettering, masks, atlantes and the smaller
- * statues are left out; the statue groups are posed masses (a standing
+ * is within 0.4 m of it); the lettering, masks, cartouche carving, the
+ * lamps on the balustrade piers and the smaller statues are left out; the
+ * ground floor's red granite columns (s06) are sandstone (six materials);
+ * the banded rustication is a plain wall; the statue groups are posed masses (a standing
  * figure with a raised arm between two seated ones), not portraits; the
  * long sides' bays are spaced evenly within each part. Doubts: the dome
  * and lantern heights (no photo from the side at their level), the back
@@ -347,7 +370,10 @@ function build(D: boolean): Parts {
   const sand = new Part(), trim = new Part(), copper = new Part(), win = new Part(), bronze = new Part(), lamp = new Part()
   const S = D ? 1.5 : 1 // round things get more segments in the detail model
   const col = (c: XY, r: number, z0: number, z1: number) => smoothWall(sand, circle(c, r, D ? 12 : 6), z0, z1)
-  const bal = { pier: D ? 2.2 : 4.0, step: D ? 0.42 : 0, t: 0.4 }
+  const bal = { pier: D ? 2.2 : 4.0, step: 0.7, t: 0.4 }
+  /** A balustrade: a rail on posts in the detail model, a solid band under its coping in the low one. */
+  const rail = (p: Part, a: XY, b: XY, z0: number, z1: number, o: { ends?: boolean; last?: boolean } = {}) =>
+    D ? balustrade(p, a, b, z0, z1, { ...bal, ...o }) : solidRail(p, a, b, z0, z1, bal.t)
   /** Iron-and-glass doors (t1): dark leaves under a glazed fanlight. */
   const doorOn = (a: XY, b: XY, c: number, hw: number, z0: number, zs: number) => {
     archOn(bronze, a, b, c, hw, z0, zs, 0.06, D ? 10 : 6)
@@ -381,7 +407,9 @@ function build(D: boolean): Parts {
   const lip = offset(body, 0.25)
   ledge(trim, lip, offset(body, -0.05), z(18.7))
   capPoly(copper, offset(body, -0.05), z(18.7), true) // the gutter deck behind the balustrade
-  balustradeRing(trim, body, z(18.7), z(19.7), { ...bal, pier: D ? 2.2 : 6.0 })
+  if (D) balustradeRing(trim, body, z(18.7), z(19.7), bal)
+  else { const r = offset(body, -bal.t / 2); r.forEach((a, i) => solidRail(trim, a, r[(i + 1) % r.length], z(18.7), z(19.7), bal.t)) }
+  if (D) { brackets(trim, body, z(17.9)) } // the modillions under the main cornice (s02, s03)
 
   // The separate copper roofs behind the balustrade (t4, t8).
   hipRoof(copper, X(-HW + 0.6), YB + 0.6, X(HW - 0.6), -14.6, z(18.7), z(21.7)) // across the foyer
@@ -396,8 +424,9 @@ function build(D: boolean): Parts {
   wall(sand, front, 0, z(17.9))
   cornice(trim, front, z(16.4), 0.5, 0.35, sand) // the main cornice under the frieze
   cornice(trim, front, z(17.9), 0.8, 0.5, trim)
+  if (D) brackets(trim, front, z(17.9))
   // The balustrade runs across the centre in three lengths between pedestals (t1).
-  for (const [u0, u1] of [[-PX0, -2.9], [-2.1, 2.1], [2.9, PX0]]) balustrade(trim, [X(u0), YF + 0.3], [X(u1), YF + 0.3], z(18.7), z(19.7), { ...bal, ends: true })
+  for (const [u0, u1] of [[-PX0, -2.9], [-2.1, 2.1], [2.9, PX0]]) rail(trim, [X(u0), YF + 0.3], [X(u1), YF + 0.3], z(18.7), z(19.7), { ends: true })
   for (const dx of [-2.5, 2.5]) {
     bk(sand, sand, X(dx) - 0.55, YF - 0.1, X(dx) + 0.55, YF + 1.0, z(18.7), z(20.2), 0.1)
     seated(bronze, X(dx), YF + 0.45, z(20.2), 0.95)
@@ -433,6 +462,12 @@ function build(D: boolean): Parts {
     doorOn(a, b, w / 2, 1.2, F, z(3.6))
     archOn(trim, a, b, w / 2, 1.55, z(8.5), z(12.4), 0.04)
     archOn(win, a, b, w / 2, 1.25, z(8.7), z(12.4), 0.08)
+    // The atlantes flanking each pavilion's door, under the balcony (t1), as bold masses.
+    if (D) for (const dx of [1.9, w - 1.9]) {
+      const px = (s > 0 ? X(PX0) : X(-PX1)) + dx
+      bk(sand, trim, px - 0.45, YP - 0.75, px + 0.45, YP + 0.05, F, z(1.6), 0.08)
+      figure(sand, px, YP - 0.35, z(1.6), 0.42, 5.2)
+    }
     // Paired giant columns flank each pavilion's window, storey over storey.
     for (const dx of [0.75, w - 0.75]) {
       const px = (s > 0 ? X(PX0) : X(-PX1)) + dx
@@ -449,7 +484,7 @@ function build(D: boolean): Parts {
   })
   // The balcony over the doors, across the front, with its balustrade (t1).
   block(trim, trim, X(-PX1), YP - 1.0, X(PX1), YF + 0.2, z(7.0), z(7.8), 0.15)
-  balustrade(trim, [X(-PX1) + 0.2, YP - 0.75], [X(PX1) - 0.2, YP - 0.75], z(7.8), z(8.8), { ...bal, ends: true })
+  rail(trim, [X(-PX1) + 0.2, YP - 0.75], [X(PX1) - 0.2, YP - 0.75], z(7.8), z(8.8), { ends: true })
 
   // ── The low arcaded wings beside the pavilions, and the carriage porches. ──
   mirror((s) => {
@@ -463,7 +498,7 @@ function build(D: boolean): Parts {
     }
     // One balustrade round the open edges of the wing and the porch.
     const run: XY[] = [[xa, WING + 0.2], [xb - s * 0.2, WING + 0.2], [xb - s * 0.2, PORCH[1] + 0.2], [xo - s * 0.2, PORCH[1] + 0.2], [xo - s * 0.2, PORCH[2] - 0.2], [X(s * HW), PORCH[2] - 0.2]]
-    for (let i = 0; i < run.length - 1; i++) balustrade(trim, run[i], run[i + 1], z(7.2), z(8.1), { ...bal, ends: i === 0, last: true })
+    for (let i = 0; i < run.length - 1; i++) rail(trim, run[i], run[i + 1], z(7.2), z(8.1), { ends: i === 0, last: true })
     // Two arches on each wing's front, a big arch on each porch's front and side (t1, t6).
     const wa: XY = s > 0 ? [xa, WING] : [xb, WING], wb: XY = s > 0 ? [xb, WING] : [xa, WING]
     for (const c of [1.7, 4.7]) archOn(win, wa, wb, c, 1.05, F + 0.4, z(4.4), 0.06)
@@ -475,6 +510,9 @@ function build(D: boolean): Parts {
     if (gs + 2 < z(4.4)) { archOn(trim, sa, sb, 3.15, 2.3, gs, z(4.4), 0.04); doorOn(sa, sb, 3.15, 1.9, gs, z(4.4)) }
     // Rusticated piers at the porch's corners (t6), standing just proud.
     for (const [px, py] of [[xo, PORCH[1]], [xo, PORCH[2]]] as XY[]) bk(sand, trim, px - 0.7, py - 0.7, px + 0.7, py + 0.7, 0, z(7.0), 0.2)
+    // A seated bronze figure on a pedestal over the porch's front corner (t1, t6).
+    bk(sand, trim, xo - s * 1.3, PORCH[1] + 0.1, xo - s * 0.1, PORCH[1] + 1.3, z(7.2), z(8.7), 0.15)
+    seated(bronze, xo - s * 0.7, PORCH[1] + 0.75, z(8.7), 0.85)
   })
 
   // ── The long side fronts (t8, t6, t2) and the back. ──
@@ -483,16 +521,28 @@ function build(D: boolean): Parts {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1])
     const p: XY = [a[0] + ((b[0] - a[0]) * s) / L, a[1] + ((b[1] - a[1]) * s) / L]
     const g = ground(p)
-    if (g < z(1.0)) {
-      if (D) archOn(trim, a, b, s, 1.1, z(1.2), z(5.0), 0.03, 8)
-      archOn(win, a, b, s, 0.85, z(1.4), z(5.0), 0.06, D ? 8 : 6)
+    // The long back part and the back have a banded ground storey with only low windows (t8).
+    const tall = upper === 'pediment' || upper === 'balcony'
+    if (!D) {
+      // The low model draws a bay as one pale frame over both storeys, its windows
+      // grouped in it with a frame-coloured apron between them (STYLE, facade rules).
+      const z0 = tall && g < z(1.0) ? z(1.4) : g < z(8.0) ? z(8.6) : null
+      if (z0 === null) return
+      rectOn(trim, a, b, s, 1.1, z0 - 0.25, z(12.9), 0.03)
+      rectOn(win, a, b, s, 0.85, z0, z(12.6), 0.06)
+      if (z0 < z(5)) rectOn(trim, a, b, s, 0.85, z(5.2), z(8.4), 0.09)
+      return
     }
+    if (tall && g < z(1.0)) {
+      archOn(trim, a, b, s, 1.1, z(1.2), z(5.0), 0.03, 8)
+      archOn(win, a, b, s, 0.85, z(1.4), z(5.0), 0.06, 8)
+    } else if (!tall && g < z(2.4)) rectOn(win, a, b, s, 0.6, Math.max(g + 0.3, z(0.8)), z(2.0), 0.06)
     if (g < z(8.0)) {
-      if (D || upper !== 'plain') rectOn(trim, a, b, s, 1.1, z(8.3), z(12.9), 0.03)
+      rectOn(trim, a, b, s, 1.1, z(8.3), z(12.9), 0.03)
       rectOn(win, a, b, s, 0.85, z(8.6), z(12.6), 0.06)
-      if (upper !== 'plain' && D) pedimentOn(trim, a, b, s, 1.3, z(13.0), z(13.9), 0.25)
+      if (upper !== 'plain') pedimentOn(trim, a, b, s, 1.3, z(13.0), z(13.9), 0.25)
     }
-    if (g < z(14) && (D || upper === 'pediment' || upper === 'balcony')) rectOn(win, a, b, s, 0.8, z(14.4), z(15.6), 0.06)
+    if (g < z(14)) rectOn(win, a, b, s, 0.8, z(14.4), z(15.6), 0.06)
   }
   mirror((s) => {
     const xf = X(s * HW)
@@ -501,14 +551,26 @@ function build(D: boolean): Parts {
     const SL = YR - PORCH[2], at_ = (d: number) => (s > 0 ? d : SL - d) // distance from the porch → s along a→b
     const n0 = Math.max(1, Math.round((LOG0 - 1) / 3.6))
     for (let k = 0; k < n0; k++) sideBay(a, b, at_(0.5 + (LOG0 - 1) * ((k + 0.5) / n0)), 'pediment')
-    for (let k = 0; k < 3; k++) sideBay(a, b, at_(LOG1 + 1.0 + (BAL1 - LOG1 - 2.0) * ((k + 0.5) / 3)), 'balcony')
+    // The three balcony bays stand forward as a shallow pavilion between banded quoins (t8, t6).
+    const RIS = 0.4, ry0 = PORCH[2] + LOG1 + 0.2, ry1 = PORCH[2] + BAL1 - 0.2
+    bk(sand, sand, Math.min(xf, xf + s * RIS), ry0, Math.max(xf, xf + s * RIS), ry1, 0, z(17.8), 0.15)
+    if (D) for (const y of [ry0 + 0.55, ry1 - 0.55]) bk(sand, trim, Math.min(xf, xf + s * (RIS + 0.25)), y - 0.55, Math.max(xf, xf + s * (RIS + 0.25)), y + 0.55, 0, z(17.6), 0.12)
+    const ra: XY = [a[0] + s * RIS, a[1]], rb: XY = [b[0] + s * RIS, b[1]]
+    for (let k = 0; k < 3; k++) sideBay(ra, rb, at_(LOG1 + 1.0 + (BAL1 - LOG1 - 2.0) * ((k + 0.5) / 3)), 'balcony')
     const nb = Math.round((SL - BAL1 - 2) / 4.4)
-    for (let k = 0; k < nb; k++) sideBay(a, b, at_(BAL1 + 1 + (SL - BAL1 - 2) * ((k + 0.5) / nb)), 'long')
+    for (let k = 0; k < nb; k++) {
+      sideBay(a, b, at_(BAL1 + 1 + (SL - BAL1 - 2) * ((k + 0.5) / nb)), 'long')
+      // the medallions between the long part's bays, over the pediments (t8)
+      const m = at_(BAL1 + 1 + (SL - BAL1 - 2) * (k / nb))
+      if (D && k > 0 && ground([xf, PORCH[2] + (s > 0 ? m : SL - m)]) < z(8)) discOn(trim, a, b, m, z(14.0), 0.5, 0.07, 10)
+    }
+    // In the detail model, the string course over the long part's banded ground storey (t8).
+    if (D) bk(trim, trim, Math.min(xf, xf + s * 0.25), PORCH[2] + BAL1 - 0.2, Math.max(xf, xf + s * 0.25), YR, z(7.15), z(7.6), 0.08)
     // The balcony on its consoles in front of the three bays (t8).
     {
       const y0 = PORCH[2] + LOG1 + 0.6, y1 = PORCH[2] + BAL1 - 0.6, xo = xf + s * 1.0
       bk(trim, trim, Math.min(xf, xo), y0, Math.max(xf, xo), y1, z(7.4), z(7.9), 0.1)
-      if (D) balustrade(trim, [xf + s * 0.8, y0 + 0.2], [xf + s * 0.8, y1 - 0.2], z(7.9), z(8.8), { ...bal, ends: true })
+      rail(trim, [xf + s * 0.8, y0 + 0.2], [xf + s * 0.8, y1 - 0.2], z(7.9), z(8.8), { ends: true })
     }
     // The loggia (t8): a colonnade on the ground floor, a balcony, five arches over it.
     const M = (u: number, w: number, zz: number): V3 => [xf - s * w, ly0 + u, zz]
@@ -520,7 +582,7 @@ function build(D: boolean): Parts {
       if (D && i < 5) for (const d of [-0.45, 0.45]) col([xf - s * 1.2, ly0 + (LL * (i + 0.5)) / 5 + d], 0.28, z(8.4), z(12.4))
     }
     bk(trim, trim, Math.min(xf, xf - s * LOGD), ly0, Math.max(xf, xf - s * LOGD), ly1, z(7.4), z(8.4), 0.1)
-    if (D) balustrade(trim, [xf - s * 0.2, ly0 + 0.4], [xf - s * 0.2, ly1 - 0.4], z(8.4), z(9.3), { ...bal, ends: false })
+    rail(trim, [xf - s * 0.2, ly0 + 0.4], [xf - s * 0.2, ly1 - 0.4], z(8.4), z(9.3), { ends: false })
     // The loggia's back wall: doors and windows behind the arches.
     const ba: XY = s > 0 ? [X(HW - LOGD), ly0] : [X(-HW + LOGD), ly1], bb: XY = s > 0 ? [X(HW - LOGD), ly1] : [X(-HW + LOGD), ly0]
     for (let i = 0; i < 5; i++) {
@@ -536,7 +598,7 @@ function build(D: boolean): Parts {
     const a: XY = s > 0 ? [X(PX1), YB] : [X(-HW), YB], b: XY = s > 0 ? [X(HW), YB] : [X(-PX1), YB]
     archOn(trim, a, b, (HW - PX1) / 2, 1.35, z(8.6), z(12.2), 0.03, 8)
     archOn(win, a, b, (HW - PX1) / 2, 1.1, z(8.8), z(12.2), 0.07, 8)
-    rectOn(win, a, b, (HW - PX1) / 2, 0.8, z(14.4), z(15.6), 0.06)
+    if (D) rectOn(win, a, b, (HW - PX1) / 2, 0.8, z(14.4), z(15.6), 0.06)
   })
 
   // ── The auditorium's drum and dome (t3, t4, t6). ──
@@ -565,7 +627,7 @@ function build(D: boolean): Parts {
   dome.push([2.3, z(32.8)])
   lathe(bronze, DC[0], DC[1], [[DR + 0.05, z(25.0)], [DR - 0.1, z(25.6)]], DN)
   lathe(copper, DC[0], DC[1], dome, DN)
-  domeRibs(copper, DC, D ? dome.slice(0, -1) : dome.filter((_, i) => i % 2 === 0), D ? 20 : 10, D ? 0.22 : 0.3, D ? 0.16 : 0.2, Math.PI / 20)
+  domeRibs(copper, DC, D ? dome.slice(0, -1) : dome.filter((_, i) => i % 2 === 0), D ? 20 : 10, D ? 0.22 : 0.45, D ? 0.16 : 0.25, Math.PI / 20)
   // The lantern (t6): a ring of arched openings under a cornice, a ribbed cap, a finial.
   const LN = D ? 12 : 8
   const lan = circle(DC, 2.2, LN)
@@ -587,7 +649,7 @@ function build(D: boolean): Parts {
   gable(copper, sand, X(-SX), SY0, X(SX), SY1, z(24.0), z(29.8), true, 0.4)
   mirror((s) => {
     const a: XY = s > 0 ? [X(SX), SY0] : [X(-SX), SY1], b: XY = s > 0 ? [X(SX), SY1] : [X(-SX), SY0]
-    for (let k = 0; k < 6; k++) rectOn(win, a, b, (SY1 - SY0) * ((k + 0.5) / 6), 0.6, z(21.9), z(23.0), 0.06)
+    if (D) for (let k = 0; k < 6; k++) rectOn(win, a, b, (SY1 - SY0) * ((k + 0.5) / 6), 0.6, z(21.9), z(23.0), 0.06)
     if (D) for (let k = 0; k <= 6; k++) {
       const y = SY0 + 0.4 + (SY1 - SY0 - 0.8) * (k / 6)
       urn(trim, [X(s * (SX + 0.1)), y], z(24.0))
@@ -653,7 +715,39 @@ function statueGroup(bronze: Part, stone: Part, cx: number, cy: number, z0: numb
   // the other arm, down at the side
   obox(bronze, [cx - side * 0.62, cy], [1, 0], 0.14, 0.16, z0 + 2.2, z0 + 3.5)
   // the seated figures, one each side, turned out
-  for (const dx of [-1.15, 1.15]) seated(bronze, cx + dx, cy - 0.2, z0, 0.95)
+  for (const dx of [-1.15, 1.15]) {
+    seated(bronze, cx + dx, cy - 0.2, z0, 0.95)
+    if (!FINE) continue
+    // in the detail model each holds out what it carries (s01): a forearm and a mask or a book
+    const ox = cx + dx + Math.sign(dx) * 0.35
+    obox(bronze, [ox, cy - 0.75], [0, 1], 0.4, 0.12, z0 + 1.35, z0 + 1.6)
+    if (side > 0) globe(bronze, [ox, cy - 1.2], z0 + 1.75, 0.26, 6, 3) // a mask
+    else bk(bronze, bronze, ox - 0.25, cy - 1.3, ox + 0.25, cy - 1.1, z0 + 1.5, z0 + 2.1, 0.04) // a book
+  }
+}
+
+/** A balustrade drawn as one solid band under its coping (the low model's balustrades). */
+function solidRail(p: Part, a: XY, b: XY, z0: number, z1: number, t = 0.4) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+  if (L < 0.5) return
+  const u: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+  const zc = z1 - Math.min(0.2, (z1 - z0) * 0.2)
+  obox(p, m, u, L / 2, t / 2, z0, zc, false)
+  obox(p, m, u, L / 2 + 0.05, t / 2 + 0.06, zc, z1)
+}
+
+/** Modillion brackets under a cornice at `zt`, round a counter-clockwise ring, about every `step` m. */
+function brackets(p: Part, ring: XY[], zt: number, step = 1.3) {
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (L < 1.5) return
+    const u: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n: XY = [u[1], -u[0]]
+    const k = Math.floor((L - 0.8) / step)
+    for (let j = 0; j <= k; j++) {
+      const t = (L - k * step) / 2 + j * step
+      obox(p, [a[0] + u[0] * t + n[0] * 0.2, a[1] + u[1] * t + n[1] * 0.2], u, 0.15, 0.2, zt - 0.55, zt, false)
+    }
+  })
 }
 
 /** An urn on a small pedestal along a cornice (t8). */

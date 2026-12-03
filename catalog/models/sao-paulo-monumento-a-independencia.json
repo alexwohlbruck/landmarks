@@ -92,6 +92,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A0_Independ%C3%AAncia_do_Brasil_-_S%C3%A3o_Paulo_-_20231219141100_-_4.jpg",
       "author": "Ederporto",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea do Parque da Independência.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_do_Parque_da_Independ%C3%AAncia.jpg",
+      "author": "Igor Rando",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sao-paulo-monumento-a-independencia.glb",

@@ -74,20 +74,41 @@
  *    - f61 Webysther Nunes, "Webysther 20190306131041 - Edifício Altino
  *      Arantes.jpg", CC BY-SA 4.0 (aerial).
  *      https://commons.wikimedia.org/wiki/File:Webysther_20190306131041_-_Edif%C3%ADcio_Altino_Arantes.jpg
- *  No look-only sources. No commercial imagery. No lidar here.
+ *    - f-dornicke Dornicke, "Altino Arantes Building.jpg", public domain
+ *      (the uncropped f24: the loggia, the crown's fins, the lantern's piers).
+ *      https://commons.wikimedia.org/wiki/File:Altino_Arantes_Building.jpg
+ *    - f-h5 Hedestad, "Farol Santander (2021) 5.jpg", CC BY-SA 4.0 (the
+ *      round corner's columns). https://commons.wikimedia.org/wiki/File:Farol_Santander_(2021)_5.jpg
+ *  No look-only sources.
+ *
+ * Levels of detail (rework 3, the detail bar): the low model groups each
+ * bay's windows three storeys to a panel (the windows between the crown's
+ * fins and the lantern's three tiers each one panel); the detail model
+ * (models/sao-paulo-farol-santander.detail.glb, from zoom 16) draws a
+ * window a bay and a storey, the loggia columns with bases, abacus
+ * capitals and a bracket over each under the cornice (f24), the giant
+ * granite columns' bells and feet (f31), the balcony over the door as a
+ * rail on posts, a coping at each setback, the lantern's twelve piers and
+ * its gallery's rail on posts. The door's fanlight now faces the street
+ * (it faced inward before and was never drawn). No commercial imagery. No lidar here.
  *
  * Invented or simplified: the columns' count along the street and round
  * the corner, and the door's place in the middle of the front, are read
  * from f29–f32 without a square-on photo; the columns' capitals and the
  * base's carving, the flag, the antennas and the dishes are left out; the
- * lantern is drawn with three tiers of windows (f24). Doubts: the widths
- * across the tower (x), which no licensed photo shows square-on; the back
- * (south-east) faces' window rhythm, assumed the same as the front.
+ * lantern is drawn with three tiers of windows (f24); the window
+ * surrounds and sills are left out (too fine). Doubts: the widths across
+ * the tower (x), which no licensed photo shows square-on; the length of
+ * the main shaft's long face, which f-dornicke (seen from below and a
+ * little to one side) suggests is a proud middle about 27 m wide with
+ * set-back ends rather than one flat 38 m face — kept as it was, since
+ * no photo shows it square-on; the back (south-east) faces' window
+ * rhythm, assumed the same as the front.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { gridGround } from './sao-paulo-copan'
-import { type XY, capPoly, ccw, circle, cornice, prism, smoothWall, save, wall } from './atl-flatiron-building'
+import { gridGround, writeLod } from './sao-paulo-copan'
+import { type XY, capPoly, ccw, circle, cornice, prism, smoothWall, wall } from './atl-flatiron-building'
 
 const ID = 'sao-paulo-farol-santander'
 const NAME = 'Farol Santander'
@@ -125,11 +146,21 @@ function cham(hx: number, hy: number, c: number, cy = CY): XY[] {
 }
 
 /**
- * Punched windows on the wall a→b (outside on the right): one a bay, a
- * storey each, on the floor grid from z0 in steps of `pitch` (f24, p123).
+ * The two levels of detail: the low model groups each bay's windows three
+ * storeys to a panel; the detail model draws a window a bay and a storey,
+ * and the columns, piers, rails and brackets the low model leaves out.
  */
-function punched(p: Part, a: XY, b: XY, z0: number, z1: number, o: { bay?: number; w?: number; h?: number; pitch?: number; margin?: number } = {}) {
-  const bay = o.bay ?? 3.0, w = o.w ?? 1.3, h = o.h ?? 1.9, pitch = o.pitch ?? 3.3, margin = o.margin ?? 1.0
+type Sizes = { detail: boolean; group: number }
+const LOW_LOD: Sizes = { detail: false, group: 3 }
+const DETAIL: Sizes = { detail: true, group: 1 }
+
+/**
+ * Punched windows on the wall a→b (outside on the right): one a bay, a
+ * storey each (or `group` storeys to a panel), on the floor grid from z0
+ * in steps of `pitch` (f24, p123).
+ */
+function punched(p: Part, a: XY, b: XY, z0: number, z1: number, o: { bay?: number; w?: number; h?: number; pitch?: number; margin?: number; group?: number } = {}) {
+  const bay = o.bay ?? 3.0, w = o.w ?? 1.3, h = o.h ?? 1.9, pitch = o.pitch ?? 3.3, margin = o.margin ?? 1.0, group = o.group ?? 1
   const L = Math.hypot(b[0] - a[0], b[1] - a[1])
   if (L < 2.6) return
   const t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n: XY = [t[1], -t[0]]
@@ -138,14 +169,17 @@ function punched(p: Part, a: XY, b: XY, z0: number, z1: number, o: { bay?: numbe
   for (let q = 0; q < k; q++) {
     const c = margin + (q + 0.5) * bw
     const g = Math.max(ground([a[0] + t[0] * (c - ww / 2), a[1] + t[1] * (c - ww / 2)]), ground([a[0] + t[0] * (c + ww / 2), a[1] + t[1] * (c + ww / 2)]))
-    for (let z = z0; z + 0.9 + h <= z1 + 0.01; z += pitch) {
-      if (z + 0.9 < g + 1.5) continue
-      p.quad(P(c - ww / 2, z + 0.9), P(c + ww / 2, z + 0.9), P(c + ww / 2, z + 0.9 + h), P(c - ww / 2, z + 0.9 + h))
+    // the storeys above the street at this bay, then their panels, `group` storeys each (the last may be shorter)
+    const floors: number[] = []
+    for (let z = z0; z + 0.9 + h <= z1 + 0.01; z += pitch) if (z + 0.9 >= g + 1.5) floors.push(z)
+    for (let f = 0; f < floors.length; f += group) {
+      const za = floors[f] + 0.9, zb = floors[Math.min(floors.length, f + group) - 1] + 0.9 + h
+      p.quad(P(c - ww / 2, za), P(c + ww / 2, za), P(c + ww / 2, zb), P(c - ww / 2, zb))
     }
   }
 }
 
-function punchedOn(p: Part, ring: XY[], z0: number, z1: number, o = {}) {
+function punchedOn(p: Part, ring: XY[], z0: number, z1: number, o: Parameters<typeof punched>[5] = {}) {
   for (let i = 0; i < ring.length; i++) punched(p, ring[i], ring[(i + 1) % ring.length], z0, z1, o)
 }
 
@@ -162,7 +196,8 @@ function rib(p: Part, side: number, hx: number, y: number, w: number, d: number,
   p.quad(...((side > 0 ? [B, C, R1, R0] : [C, B, R0, R1]) as [V3, V3, V3, V3]))
 }
 
-function build() {
+function build(s: Sizes) {
+  const G = { group: s.group }
   const stone = new Part(), granite = new Part(), win = new Part(), roof = new Part(), door = new Part()
 
   // --- The lot: the granite base, then the low wings round the tower to 47 m.
@@ -171,7 +206,7 @@ function build() {
   cornice(granite, lot, Z(14), 0.8, 0.45, granite)
   for (let i = 0; i < lot.length; i++) {
     // the base's tall windows, from the street on each side (the lot falls to the north-east)
-    punched(win, lot[i], lot[(i + 1) % lot.length], Z(1.2), Z(13), { bay: 3.6, w: 1.6, h: 2.6, pitch: 3.4, margin: 1.2 })
+    punched(win, lot[i], lot[(i + 1) % lot.length], Z(1.2), Z(13), { ...G, bay: 3.6, w: 1.6, h: 2.6, pitch: 3.4, margin: 1.2 })
   }
   // The front on Rua João Brícola (the lot's -x side) and the round
   // corner on the Praça: giant granite columns on a plinth, four storeys
@@ -186,8 +221,14 @@ function build() {
       const top = Z(12.4)
       if (top - g < 6) continue
       prism(granite, ccw([[c[0] - 1.0, c[1] - 1.0], [c[0] + 1.0, c[1] - 1.0], [c[0] + 1.0, c[1] + 1.0], [c[0] - 1.0, c[1] + 1.0]]), 0, g + 3.0, granite, 0.15)
-      smoothWall(granite, circle(c, 0.82, 10), g + 3.0, top)
+      smoothWall(granite, circle(c, 0.82, s.detail ? 14 : 10), g + 3.0, top)
       prism(granite, ccw([[c[0] - 0.95, c[1] - 0.95], [c[0] + 0.95, c[1] - 0.95], [c[0] + 0.95, c[1] + 0.95], [c[0] - 0.95, c[1] + 0.95]]), top, top + 0.6, granite, 0.15)
+      if (s.detail) {
+        // the capital's bell under the abacus and the torus at the foot (f31)
+        granite.loft([circle(c, 0.82, 14).map(([x, y]) => [x, y, top - 0.9] as V3), circle(c, 0.98, 14).map(([x, y]) => [x, y, top] as V3)])
+        smoothWall(granite, circle(c, 0.98, 14), g + 3.0, g + 3.45)
+        capPoly(granite, circle(c, 0.98, 14), g + 3.45, true)
+      }
     }
     // the main door: an arch 3.6 m wide on the street, its leaves under a glazed fanlight, in a pale surround
     const x = -7.52 - 0.12, g = ground([-7.5, CY]), r = 1.8, spring = g + 5.0
@@ -197,63 +238,81 @@ function build() {
     win.quad(P(r, spring - 0.3, 0.03), P(-r, spring - 0.3, 0.03), P(-r, spring, 0.03), P(r, spring, 0.03))
     for (let k = 0; k < 8; k++) {
       const a0 = (k / 8) * Math.PI, a1 = ((k + 1) / 8) * Math.PI
-      win.tri(P(0, spring, 0.03), P(r * Math.cos(a0), spring + r * Math.sin(a0), 0.03), P(r * Math.cos(a1), spring + r * Math.sin(a1), 0.03))
+      win.tri(P(0, spring, 0.03), P(r * Math.cos(a1), spring + r * Math.sin(a1), 0.03), P(r * Math.cos(a0), spring + r * Math.sin(a0), 0.03)) // facing the street
     }
     // the balcony over the door (p129)
-    prism(stone, ccw([[x - 1.0, CY - 2.6], [x, CY - 2.6], [x, CY + 2.6], [x - 1.0, CY + 2.6]]), spring + r + 0.7, spring + r + 1.1, stone, 0.1, true)
+    const zb = spring + r + 1.1
+    prism(stone, ccw([[x - 1.0, CY - 2.6], [x, CY - 2.6], [x, CY + 2.6], [x - 1.0, CY + 2.6]]), spring + r + 0.7, zb, stone, 0.1, true)
+    if (s.detail) {
+      for (let k = 0; k <= 8; k++) { const y = CY - 2.45 + k * 0.6125; prism(stone, ccw([[x - 0.95, y - 0.07], [x - 0.81, y - 0.07], [x - 0.81, y + 0.07], [x - 0.95, y + 0.07]]), zb, zb + 0.85, null, 0) }
+      for (const y of [CY - 2.6, CY + 2.45]) prism(stone, ccw([[x - 1.0, y], [x - 0.1, y], [x - 0.1, y + 0.15], [x - 1.0, y + 0.15]]), zb, zb + 0.85, stone, 0)
+      prism(stone, ccw([[x - 1.0, CY - 2.6], [x - 0.76, CY - 2.6], [x - 0.76, CY + 2.6], [x - 1.0, CY + 2.6]]), zb + 0.85, zb + 1.0, stone, 0, true)
+    }
   }
   prism(stone, lot, Z(14.8), Z(47.5), roof, 0.3)
-  punchedOn(win, lot, Z(15), Z(46.5))
+  punchedOn(win, lot, Z(15), Z(46.5), G)
 
   // --- Tier A: the main shaft, to the loggia's cornice.
   const A = cham(7.4, 19, 1.2)
   prism(stone, A, Z(47), Z(92), roof, 0.4)
-  punchedOn(win, A, Z(47.5), Z(80.5))
+  punchedOn(win, A, Z(47.5), Z(80.5), G)
   // The loggia (p123, f24): over the middle of each long face, a dark
   // recess between a sill band and a heavy cornice, with nine columns
   // standing in front of it.
-  for (const s of [-1, 1]) {
-    const band = (z0: number, z1: number, d: number) => prism(stone, ccw([[s * 7.4, CY - 11.8], [s * (7.4 + d), CY - 11.8], [s * (7.4 + d), CY + 11.8], [s * 7.4, CY + 11.8]]), z0, z1, stone, 0.2, true)
+  for (const sd of [-1, 1]) {
+    const band = (z0: number, z1: number, d: number) => prism(stone, ccw([[sd * 7.4, CY - 11.8], [sd * (7.4 + d), CY - 11.8], [sd * (7.4 + d), CY + 11.8], [sd * 7.4, CY + 11.8]]), z0, z1, stone, 0.2, true)
     band(Z(80.5), Z(81.6), 1.3)
     band(Z(90.6), Z(92.4), 1.5)
-    const x = s * 7.46, y0 = CY - 11.2, y1 = CY + 11.2
-    win.quad(...(s > 0
+    const x = sd * 7.46, y0 = CY - 11.2, y1 = CY + 11.2
+    win.quad(...(sd > 0
       ? [[x, y0, Z(81.6)], [x, y1, Z(81.6)], [x, y1, Z(90.6)], [x, y0, Z(90.6)]]
       : [[x, y1, Z(81.6)], [x, y0, Z(81.6)], [x, y0, Z(90.6)], [x, y1, Z(90.6)]]) as [V3, V3, V3, V3])
     for (let k = 0; k < 9; k++) {
-      const c: XY = [s * (7.4 + 0.65), CY - 10.4 + k * 2.6]
-      smoothWall(stone, circle(c, 0.4, 8), Z(81.6), Z(90.6))
+      const c: XY = [sd * (7.4 + 0.65), CY - 10.4 + k * 2.6]
+      if (!s.detail) { smoothWall(stone, circle(c, 0.4, 8), Z(81.6), Z(90.6)); continue }
+      const sq = (r: number): XY[] => ccw([[c[0] - r, c[1] - r], [c[0] + r, c[1] - r], [c[0] + r, c[1] + r], [c[0] - r, c[1] + r]])
+      prism(stone, sq(0.55), Z(81.6), Z(82.1), stone, 0.08) // the base
+      smoothWall(stone, circle(c, 0.4, 12), Z(82.1), Z(89.9))
+      prism(stone, sq(0.55), Z(89.9), Z(90.6), null, 0.0) // the capital's abacus
+      // the bracket over each column, under the cornice's soffit (f24)
+      prism(stone, ccw([[sd * 7.4, c[1] - 0.3], [sd * 8.85, c[1] - 0.3], [sd * 8.85, c[1] + 0.3], [sd * 7.4, c[1] + 0.3]]), Z(89.7), Z(90.6), null, 0)
     }
     // the end piers
-    for (const y of [CY - 11.8, CY + 11.2]) prism(stone, ccw([[s * 7.4, y], [s * 8.5, y], [s * 8.5, y + 0.6], [s * 7.4, y + 0.6]]), Z(81.6), Z(90.6), null, 0)
+    for (const y of [CY - 11.8, CY + 11.2]) prism(stone, ccw([[sd * 7.4, y], [sd * 8.5, y], [sd * 8.5, y + 0.6], [sd * 7.4, y + 0.6]]), Z(81.6), Z(90.6), null, 0)
   }
   // the short faces keep their windows up through the loggia's height
-  punched(win, A[2], A[3], Z(80.8), Z(91.5))
-  punched(win, A[6], A[7], Z(80.8), Z(91.5))
+  punched(win, A[2], A[3], Z(80.8), Z(91.5), G)
+  punched(win, A[6], A[7], Z(80.8), Z(91.5), G)
 
   // --- Tier B: the wings, to 105.4 m.
   const B = cham(6.8, 17, 1.0)
   prism(stone, B, Z(92), Z(105.4), roof, 0.4)
-  punchedOn(win, B, Z(92.6), Z(105))
+  if (s.detail) for (const [ring, z] of [[lot, Z(47.5)], [A, Z(92)], [B, Z(105.4)]] as [XY[], number][]) cornice(stone, ring, z - 0.5, 0.5, 0.25, null)
+  punchedOn(win, B, Z(92.6), Z(105), G)
 
   // --- Tier C: the chamfered upper stage, to 123.7 m.
   const C = cham(5.6, 12.2, 1.8)
   prism(stone, C, Z(105.4), Z(123.7), roof, 0.4)
-  punchedOn(win, C, Z(105.6), Z(115.2))
+  punchedOn(win, C, Z(105.6), Z(115.2), G)
   // the windows between the crown's fins on the long faces, a storey each
-  for (const sd of [-1, 1]) for (let k = 0; k < 5; k++) for (let z = Z(116.2); z + 2.2 <= Z(129.5); z += 3.3) {
+  for (const sd of [-1, 1]) for (let k = 0; k < 5; k++) {
     const y = CY - 5.0 + k * 2.5, x = sd * 5.65, w = 0.55
-    const q: V3[] = [[x, y - w, z], [x, y + w, z], [x, y + w, z + 2.0], [x, y - w, z + 2.0]]
-    win.quad(...((sd > 0 ? q : [q[1], q[0], q[3], q[2]]) as [V3, V3, V3, V3]))
+    const spans: [number, number][] = []
+    for (let z = Z(116.2); z + 2.2 <= Z(129.5); z += 3.3) spans.push([z, z + 2.0])
+    const drawn = s.detail ? spans : [[spans[0][0], spans[spans.length - 1][1]] as [number, number]]
+    for (const [za, zb] of drawn) {
+      const q: V3[] = [[x, y - w, za], [x, y + w, za], [x, y + w, zb], [x, y - w, zb]]
+      win.quad(...((sd > 0 ? q : [q[1], q[0], q[3], q[2]]) as [V3, V3, V3, V3]))
+    }
   }
 
   // --- The crown block, flush with tier C's long faces, to 130.4 m, with its fins.
   const D = cham(5.6, 7.8, 0.6)
   prism(stone, D, Z(123.7), Z(130.4), roof, 0.5)
-  for (const s of [-1, 1]) for (let k = 0; k < 6; k++) rib(stone, s, 5.6, CY - 6.25 + k * 2.5, 0.7, 0.55, Z(115.6), Z(128.6))
-  for (const s of [-1, 1]) for (let k = 0; k < 2; k++) {
+  for (const sd of [-1, 1]) for (let k = 0; k < 6; k++) rib(stone, sd, 5.6, CY - 6.25 + k * 2.5, 0.7, 0.55, Z(115.6), Z(128.6))
+  for (const sd of [-1, 1]) for (let k = 0; k < 2; k++) {
     // on the short ends, two fins each
-    const y0 = s > 0 ? CY + 7.8 : CY - 7.8 - 0.55, x = -1.4 + k * 2.8
+    const y0 = sd > 0 ? CY + 7.8 : CY - 7.8 - 0.55, x = -1.4 + k * 2.8
     prism(stone, ccw([[x - 0.35, y0], [x + 0.35, y0], [x + 0.35, y0 + 0.55], [x - 0.35, y0 + 0.55]]), Z(123.7), Z(128.6), stone, 0)
   }
 
@@ -264,13 +323,30 @@ function build() {
   smoothWall(stone, circle(c, R, 12), Z(131.6), Z(143.4))
   for (let k = 0; k < 12; k++) {
     const a0 = (k / 12) * 2 * Math.PI + 0.09, a1 = ((k + 1) / 12) * 2 * Math.PI - 0.09, r = R + 0.05
-    for (const [z0, z1] of [[Z(132.2), Z(135.6)], [Z(136.1), Z(139.3)], [Z(139.8), Z(142.9)]]) {
+    const tiers = s.detail ? [[Z(132.2), Z(135.6)], [Z(136.1), Z(139.3)], [Z(139.8), Z(142.9)]] : [[Z(132.2), Z(142.9)]]
+    for (const [z0, z1] of tiers) {
       win.quad([c[0] + r * Math.cos(a0), c[1] + r * Math.sin(a0), z0], [c[0] + r * Math.cos(a1), c[1] + r * Math.sin(a1), z0], [c[0] + r * Math.cos(a1), c[1] + r * Math.sin(a1), z1], [c[0] + r * Math.cos(a0), c[1] + r * Math.sin(a0), z1])
     }
   }
   const gal = circle(c, R + 0.4, 12)
   wall(stone, gal, Z(143.4), Z(144.0))
   capPoly(stone, gal, Z(143.4), false)
+  if (s.detail) {
+    // the drum's piers between the glazed bays (f24, the Dornicke photo), and the gallery's rail on posts
+    for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * 2 * Math.PI, u: XY = [Math.cos(a), Math.sin(a)], t: XY = [-u[1], u[0]]
+      const q = (rr: number, w: number): XY => [c[0] + u[0] * rr + t[0] * w, c[1] + u[1] * rr + t[1] * w]
+      prism(stone, ccw([q(R - 0.05, -0.22), q(R + 0.25, -0.22), q(R + 0.25, 0.22), q(R - 0.05, 0.22)]), Z(131.6), Z(143.4), null, 0)
+      prism(stone, ccw([q(R + 0.2, -0.06), q(R + 0.34, -0.06), q(R + 0.34, 0.06), q(R + 0.2, 0.06)]), Z(144.0), Z(144.8), null, 0)
+    }
+    const rail = circle(c, R + 0.4, 12), railIn = circle(c, R + 0.15, 12)
+    wall(stone, rail, Z(144.8), Z(144.95))
+    stone.loft([railIn.map(([x, y]) => [x, y, Z(144.95)] as V3), railIn.map(([x, y]) => [x, y, Z(144.8)] as V3)])
+    for (let k = 0; k < 12; k++) {
+      const j = (k + 1) % 12
+      stone.quad([railIn[k][0], railIn[k][1], Z(144.95)], [rail[k][0], rail[k][1], Z(144.95)], [rail[j][0], rail[j][1], Z(144.95)], [railIn[j][0], railIn[j][1], Z(144.95)])
+    }
+  }
   // the dome: a low cap from the gallery to the mast
   const rings = [0, 0.45, 0.8, 1].map((t) => circle(c, (R + 0.1) * Math.cos((t * Math.PI) / 2) + 0.35 * t, 12).map(([x, y]) => [x, y, Z(144.0) + 1.3 * Math.sin((t * Math.PI) / 2)] as V3))
   roof.loft(rings)
@@ -290,4 +366,8 @@ function build() {
   ]
 }
 
-if (import.meta.main) await save(ID, NAME, build(), { anchor: ANCHOR, bearing: BEARING }, 5000)
+if (import.meta.main) {
+  const extras = { anchor: ANCHOR, bearing: BEARING }
+  await writeLod(`${ID}.glb`, NAME, build(LOW_LOD), extras, 5000, 250_000)
+  await writeLod(`${ID}.detail.glb`, NAME, build(DETAIL), extras, 40_000, 1536 * 1024)
+}

@@ -10,10 +10,29 @@
  * lng -46.6353882, lat -23.5421864.
  *
  * Identity, in order: the plain, very tall slab, its two broad faces a
- * dense grey grid of strip windows, its narrow ends blank beige concrete;
- * the open dark cage of the top storeys, its frame and floor slabs
- * standing clear of a recessed core; the bulk itself, for decades the
- * tallest building in Brazil.
+ * dense grey grid of strip windows, its narrow ends blank beige concrete
+ * wrapping the corners; the open dark cage of the top storeys, its frame
+ * and floor slabs standing clear of a recessed core; the bulk itself, for
+ * decades the tallest building in Brazil. Secondary: the pale stair core up
+ * the north face, widening twice (m10); the dark glazed ground storeys
+ * behind piers (m6, m10); the dishes in the cage (m7).
+ *
+ * Feature list (the detail bar, rework 3, December 2026), low / detail:
+ *  - slab and height: both;
+ *  - broad faces: low, glass grouped three storeys to a panel, 17 m bays;
+ *    detail, every storey's strip broken every 3.7 m at the frame's lines;
+ *  - beige end walls and their 1.3 m returns onto the broad faces (m6): both;
+ *  - the open crown: frame, three slabs, columns every 5.6 m, the end
+ *    walls rising through it as fins, the dark core: both;
+ *  - the dishes in the crown (m7): both, rounder in the detail;
+ *  - the stair core on the north face with its two wider stages (m10):
+ *    both; its slit windows every third storey in the detail;
+ *  - the glazed ground storeys and the piers before them: both, a pier
+ *    every 7.4 m in the low model and every 3.7 m in the detail;
+ *  - left out: the steel fire escape on the stair core (m13; thin rails
+ *    and treads, too fine for either model), the air conditioners and the
+ *    window frames every metre or so (texture-like), the low podium
+ *    blocks beside the slab (separate OSM buildings).
  *
  * Evidence
  *  - Plan: OSM way/182007184 (height 170, building:levels 51), every node,
@@ -48,20 +67,35 @@
  *      https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_Building_Facade_2.jpg
  *    - m5 Rafael Acorsi, "Viaduto Santa Ifigênia e Mirante do Vale.jpg", CC BY-SA 2.0.
  *      https://commons.wikimedia.org/wiki/File:Viaduto_Santa_Ifig%C3%AAnia_e_Mirante_do_Vale.jpg
+ *    - m6 Lukaaz, "Mirante do Vale - by Lucas.JPG", CC BY-SA 3.0.
+ *      https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_-_by_Lucas.JPG
+ *    - m10 joao batista Shimoto, "Edificio Mirante do Vale. - panoramio.jpg", CC BY-SA 3.0.
+ *      https://commons.wikimedia.org/wiki/File:Edificio_Mirante_do_Vale._-_panoramio.jpg
+ *    - m13 Gaf.arq, "Escada de segurança - Edifício Mirante do Vale - São Paulo - Brasil (Fire escape in São Paulo).jpg", CC BY-SA 3.0.
+ *      https://commons.wikimedia.org/wiki/File:Escada_de_seguran%C3%A7a_-_Edif%C3%ADcio_Mirante_do_Vale_-_S%C3%A3o_Paulo_-_Brasil_(Fire_escape_in_S%C3%A3o_Paulo).jpg
  *  No look-only sources. No commercial imagery. No lidar here.
  *
  * Simplified: one strip window per storey on the broad faces (m4, m8),
  * glass 1.8 m tall over a 1.3 m spandrel, broken by a mullion line every
- * 10–11 m (the real window frames, every metre or so, are left out); the
+ * 3.7 m in the detail model and grouped three storeys to a panel in the
+ * low one (the real window frames, every metre or so, are left out); the
  * dishes in the crown's cage (m7) as flat discs; the air conditioners and
- * the low entrance canopies (no photo shows them clearly) are left out. Doubts: the crown's depth and how far its core is set
- * back (only distant photos), and the absolute height on the coarse slope.
+ * the low entrance canopies (no photo shows them clearly) are left out.
+ * The stair core's place along the north face (three quarters of the way
+ * from the east end) and the heights of its two wider stages (42–50 m,
+ * 62–78 m) are read from one upward view (m10) and are estimates. Doubts:
+ * the crown's depth and how far its core is set back (only distant
+ * photos), the stair core (one photo), and the absolute height on the
+ * coarse slope.
+ *
+ * Writes models/sao-paulo-mirante-do-vale.glb (low) and a .detail.glb
+ * (zoom 16 up) with every storey's windows, more piers and the core's slits.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish, windowVariant } from './palette'
-import { type XY, at, capPoly, ccw, offset, save, wall } from './atl-flatiron-building'
-import { block, gridGround, lowest } from './sao-paulo-theatro-municipal'
-import { discOn } from './phl-independence-hall'
+import { type XY, at, capPoly, ccw, offset, wall } from './atl-flatiron-building'
+import { block, gridGround, lowest, saveLods } from './sao-paulo-theatro-municipal'
+import { discOn, rectOn } from './phl-independence-hall'
 
 const ID = 'sao-paulo-mirante-do-vale'
 const NAME = 'Edifício Mirante do Vale'
@@ -87,7 +121,7 @@ const RING: XY[] = ccw([[-38.23, -9.2], [28.54, -8.68], [30.3, -0.2], [31.63, 9.
 const H = 170 // published height
 const CROWN = 150 // where the open crown begins
 
-function build() {
+function build(D: boolean) {
   const concrete = new Part(), win = new Part(), frame = new Part(), dark = new Part(), roof = new Part()
 
   const RAW = gridGround(TERRAIN, 40, 10)
@@ -96,31 +130,57 @@ function build() {
   const LIFT = ground([-4, 0]) // the slab's middle
   const z = (h: number) => LIFT + h
 
-  // ── The shaft: broad faces of grouped glass between floor bands, blank ends. ──
+  // ── The shaft: broad faces of grouped glass on a pale frame, beige end walls wrapping their
+  // corners (m6), the glazed ground storeys on piers (m6, m10). ──
   wall(concrete, RING, 0, z(CROWN))
   const isBroad = (a: XY, b: XY) => Math.abs(b[0] - a[0]) > 20
+  const RET = 1.3 // the end walls' returns onto the broad faces (m6)
   RING.forEach((a, i) => {
     const b = RING[(i + 1) % RING.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
     if (!isBroad(a, b)) return
     const u: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n: XY = [u[1], -u[0]]
     const P = (s: number, h: number, o: number): V3 => [a[0] + u[0] * s + n[0] * o, a[1] + u[1] * s + n[1] * o, h]
-    // the frame face covers the concrete, then glass bands three storeys tall over it
     const g0 = Math.max(ground(a), ground(b))
-    frame.quad(P(0.6, 0, 0.04), P(L - 0.6, 0, 0.04), P(L - 0.6, z(CROWN), 0.04), P(0.6, z(CROWN), 0.04))
-    // One strip window per storey (m4, m8: a dark band of glass over a pale spandrel every
-    // 3.1 m), broken at the mullion lines every 10–11 m.
-    const cols = Math.max(1, Math.round((L - 1.2) / 11)), cw = (L - 1.2) / cols
-    for (let h = z(3.1 * 2); h + 3.1 <= z(CROWN) + 0.01; h += 3.1) {
-      if (h < g0 + 3) continue
-      for (let k = 0; k < cols; k++) {
-        const s0 = 0.6 + k * cw + 0.2, s1 = 0.6 + (k + 1) * cw - 0.2
-        win.quad(P(s0, h + 1.05, 0.09), P(s1, h + 1.05, 0.09), P(s1, h + 2.85, 0.09), P(s0, h + 2.85, 0.09))
+    frame.quad(P(RET, z(5.6), 0.04), P(L - RET, z(5.6), 0.04), P(L - RET, z(CROWN), 0.04), P(RET, z(CROWN), 0.04))
+    if (D) {
+      // every storey's strip of glass (m4, m8), broken at the frame's mullion lines every 3.7 m
+      const cols = Math.max(1, Math.round((L - 2 * RET) / 3.7)), cw = (L - 2 * RET) / cols
+      for (let h = z(3.1 * 2); h + 3.1 <= z(CROWN) + 0.01; h += 3.1) {
+        if (h < g0 + 3) continue
+        for (let k = 0; k < cols; k++) {
+          const s0 = RET + k * cw + 0.12, s1 = RET + (k + 1) * cw - 0.12
+          win.quad(P(s0, h + 1.05, 0.09), P(s1, h + 1.05, 0.09), P(s1, h + 2.85, 0.09), P(s0, h + 2.85, 0.09))
+        }
+      }
+    } else {
+      // three storeys to a panel, broken every 17 m (STYLE: windows grouped across storeys)
+      const cols = Math.max(1, Math.round((L - 2 * RET) / 17)), cw = (L - 2 * RET) / cols
+      for (let h = z(3.1 * 2); h + 9.3 <= z(CROWN) + 0.01; h += 9.3) {
+        if (h < g0 + 3) continue
+        for (let k = 0; k < cols; k++) {
+          const s0 = RET + k * cw + 0.25, s1 = RET + (k + 1) * cw - 0.25
+          win.quad(P(s0, h + 0.8, 0.09), P(s1, h + 0.8, 0.09), P(s1, h + 8.8, 0.09), P(s0, h + 8.8, 0.09))
+        }
       }
     }
-    // the glazed ground storeys
-    const s0 = 1.0, s1 = L - 1.0
-    win.quad(P(s0, Math.max(0, Math.min(ground(a), ground(b)) + 0.3), 0.09), P(s1, Math.max(0, Math.min(ground(a), ground(b)) + 0.3), 0.09), P(s1, z(5.6), 0.09), P(s0, z(5.6), 0.09))
+    // the glazed ground storeys, a little set back behind piers (m6, m10)
+    const gb = Math.max(0, Math.min(ground(a), ground(b)) + 0.3)
+    dark.quad(P(RET, gb, 0.02), P(L - RET, gb, 0.02), P(L - RET, z(5.6), 0.02), P(RET, z(5.6), 0.02))
+    frame.quad(P(RET, z(5.6), 0.12), P(L - RET, z(5.6), 0.12), P(L - RET, z(6.2), 0.12), P(RET, z(6.2), 0.12))
+    const np = Math.round((L - 2 * RET) / (D ? 3.7 : 7.4))
+    for (let k = 1; k < np; k++) {
+      const c = P(RET + (k * (L - 2 * RET)) / np, 0, 0.35)
+      block(concrete, null, c[0] - 0.3, c[1] - 0.3, c[0] + 0.3, c[1] + 0.3, gb, z(5.6), 0)
+    }
   })
+  // The pale stair core up the north face, widening twice on its way up (m10), the fire escape
+  // that climbs it (m13) left out as too fine for either model.
+  {
+    const yN = 9.18, x = -21.0 // three quarters of the way from the east end (m10, seen from Avenida Prestes Maia)
+    block(concrete, concrete, x - 2.2, yN - 0.1, x + 2.2, yN + 1.8, z(0) - 1, z(CROWN), 0.25)
+    for (const [h0, h1] of [[42, 50], [62, 78]]) block(concrete, concrete, x - 4.0, yN - 0.1, x + 4.0, yN + 2.3, z(h0), z(h1), 0.25)
+    if (D) for (let h = 12.4; h < CROWN - 3; h += 3.1 * 3) if (h + 1.8 < 42 || h > 50 && h + 1.8 < 62 || h > 78) rectOn(win, [x + 2.2, yN + 1.8], [x - 2.2, yN + 1.8], 2.2, 0.45, z(h), z(h + 1.8), 0.05)
+  }
 
   // ── The open crown: a recessed dark core inside a frame of columns and slabs (m1, m5). ──
   const core = offset(RING, -3.5)
@@ -172,7 +232,7 @@ function build() {
     for (let k = 0; k < 9; k++) {
       const sx = L * ((k + 0.5) / 9), hz = z(CROWN + 9 + ((k * 5) % 3) * 2.4), c: XY = [a[0] + u[0] * sx - n[0] * 2.6, a[1] + u[1] * sx - n[1] * 2.6]
       const D0: XY = [c[0] - u[0], c[1] - u[1]], D1: XY = [c[0] + u[0], c[1] + u[1]]
-      discOn(roof, D0, D1, 1, hz, 0.9 + (k % 2) * 0.4, 0.0, 8)
+      discOn(roof, D0, D1, 1, hz, 0.9 + (k % 2) * 0.4, 0.0, D ? 12 : 8)
     }
   })
 
@@ -185,4 +245,4 @@ function build() {
   ]
 }
 
-if (import.meta.main) await save(ID, NAME, build(), { anchor: ANCHOR, bearing: BEARING }, 5000)
+if (import.meta.main) await saveLods(ID, NAME, build(false), build(true), { anchor: ANCHOR, bearing: BEARING }, 5000)

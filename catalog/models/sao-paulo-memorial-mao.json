@@ -73,8 +73,34 @@
       "url": "https://commons.wikimedia.org/wiki/File:Webysther_20150428125508_-_M%C3%A3o.jpg",
       "author": "Webysther Nunes",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "A Grande Mão e o Salão de Atos (Memorial da América Latina) (5613971409).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Grande_M%C3%A3o_e_o_Sal%C3%A3o_de_Atos_(Memorial_da_Am%C3%A9rica_Latina)_(5613971409).jpg",
+      "author": "paulisson miura",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mão, Memorial da América Latina 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%A3o,_Memorial_da_Am%C3%A9rica_Latina_2.jpg",
+      "author": "Dennis Fidalgo",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Memorial da América Latina (Mão).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_(M%C3%A3o).jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Vista geral da escultura \"Mão\" by Oscar Niemeyer. Localizada no Memorial da América Latina, São Paulo - SP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_geral_da_escultura_%22M%C3%A3o%22_by_Oscar_Niemeyer._Localizada_no_Memorial_da_Am%C3%A9rica_Latina,_S%C3%A3o_Paulo_-_SP.jpg",
+      "author": "SCFF3A",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sao-paulo-memorial-mao.glb",
+  "detail": "models/sao-paulo-memorial-mao.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-memorial-mao.ts"
 }

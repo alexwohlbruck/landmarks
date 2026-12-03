@@ -3,7 +3,8 @@
  * Latina, São Paulo — procedural, CC0-1.0, no textures.
  * bun generators/sao-paulo-memorial-parlatino.ts
  * Writes models/sao-paulo-memorial-parlatino.glb (low) and .detail.glb
- * (detail: the drum's mullions, rounder curves).
+ * (detail: the drum's glass in 1.6 m panels with a transom at each storey,
+ * rounder curves, a finer dome).
  *
  * Oscar Niemeyer, added to the Memorial for the Latin American Parliament
  * (seat 1989-2007, pt.wikipedia). A black-glass drum under a white roof
@@ -11,13 +12,16 @@
  * the centre of the OSM outline way/171487609, a circle 42 m across,
  * height 20.6 m.
  *
- * The drum's glass to 16.6 m and the white roof band to 18 m are read off
- * p1 and p6 (the glass in tall panels, about 1.6 m wide, p5). The crown,
- * from the aerial p7 (crop) and p2, p3: a low white dome, cusped by ten
- * radial ribs that run from a hub out to the rim, where each rises into an
- * "ear" with a vertical outer edge (seen as triangles from below, p2, p3);
- * a tall thin blade stands at the hub (p2, p6). The dome's sectors are
- * floodlit from the rim at night and glow (p3).
+ * The drum's glass to 16.4 m and the white roof band to 18.2 m are read off
+ * p1 and p6 (the glass in tall panels about 1.6 m wide, in five storeys,
+ * p5). The crown (rework 3, made bolder from p1, p3 and the aerial p7): ten
+ * radial ribs are tall white walls, about 1 m thick, rising from 3.4 m above
+ * the roof at the rim, where each ends in a flat-topped "ear" with a vertical
+ * outer face (seen side-on as a block in p1, and as a triangle from below in
+ * p3), to 6 m at the hub; between them a full white dome, 5 m high at the
+ * hub, shows as a hump between each pair of ears from below (p3); a tall thin
+ * blade stands at the hub (p2, p3, p6); a low parapet runs round the rim
+ * (p7). The dome is floodlit from the rim at night and glows (p3).
  *
  * The entrance, on the west (p6, p1): a white canopy whose front edge is two
  * arches meeting in a point, like a gull's wings, springing from the
@@ -37,8 +41,8 @@
  *  p6 Antiga sede do Parlamento Latino Americano.jpg — Cfortsilva, CC BY-SA 4.0
  *  p7 Memorial da América Latina em São Paulo Brasil.jpg — Ana Paula Hirama, CC BY-SA 2.0 (aerial)
  * Look-only sources: none. Doubts: the rib count (ten) is read from one
- * oblique aerial; the dome's height (22.2 m at the hub) and the blade's
- * (23 m) are estimated from p1 against the 16.6 m glass;
+ * oblique aerial; the dome's height (23.2 m at the hub), the ribs' and the
+ * blade's (25 m) are estimated from p1 and p3 against the 16.4 m glass;
  * the canopy's arch heights (6.5 m, 2.1 m at the middle point) and its
  * 22.6 m width are read from p6, wider than the OSM annex.
  */
@@ -47,19 +51,32 @@ import { PALETTE, finish } from './palette'
 import { annulus, cylinder, finishModel } from './sao-paulo-ipiranga-west-kit'
 
 const ID = 'sao-paulo-memorial-parlatino'
-const R = 21, GLASS = 16.6, ROOF = 18.0
+const R = 21, GLASS = 16.4, ROOF = 18.2
 
 function build(D: boolean) {
   const white = new Part(), glass = new Part(), lamp = new Part(), frame = new Part()
-  const NC = D ? 64 : 40
+  const NC = D ? 96 : 48
 
   // --- The drum, its white band and the roof deck.
   cylinder(glass, 0, 0, R, 0, GLASS, NC)
   cylinder(white, 0, 0, R + 0.5, GLASS, ROOF, NC)
   annulus(white, 0, 0, R - 0.01, R + 0.5, GLASS, false, NC)
   annulus(white, 0, 0, 0, R + 0.5, ROOF, true, NC)
+  // The parapet round the roof's rim (p1, p3): a low upstand, its inner face seen from above.
+  {
+    const n = NC, r0 = R - 0.2, r1 = R + 0.5, z0 = ROOF, z1 = ROOF + 0.5
+    for (let i = 0; i < n; i++) {
+      const a0 = (2 * Math.PI * i) / n, a1 = (2 * Math.PI * (i + 1)) / n
+      const P = (a: number, r: number, z: number): V3 => [r * Math.cos(a), r * Math.sin(a), z]
+      const ni = (a: number): V3 => [-Math.cos(a), -Math.sin(a), 0]
+      white.tri(P(a1, r0, z0), P(a0, r0, z0), P(a0, r0, z1), undefined, undefined, undefined, [ni(a1), ni(a0), ni(a0)])
+      white.tri(P(a1, r0, z0), P(a0, r0, z1), P(a1, r0, z1), undefined, undefined, undefined, [ni(a1), ni(a0), ni(a1)])
+      white.quad(P(a0, r0, z1), P(a0, r1, z1), P(a1, r1, z1), P(a1, r0, z1))
+    }
+    cylinder(white, 0, 0, r1, ROOF, z1, n)
+  }
   if (D) {
-    // Tall glass panels about 1.6 m wide (p5): mullions round the drum.
+    // Tall glass panels about 1.6 m wide (p5): mullions round the drum, and a transom at each of the five storeys.
     const n = Math.round((2 * Math.PI * R) / 1.6)
     for (let i = 0; i < n; i++) {
       const a = (2 * Math.PI * (i + 0.5)) / n, c = Math.cos(a), s = Math.sin(a), w = 0.06, r = R + 0.05
@@ -68,17 +85,21 @@ function build(D: boolean) {
       frame.tri(P(-w, 0), P(w, 0), P(w, GLASS), undefined, undefined, undefined, [nn, nn, nn])
       frame.tri(P(-w, 0), P(w, GLASS), P(-w, GLASS), undefined, undefined, undefined, [nn, nn, nn])
     }
+    for (let k = 1; k < 5; k++) {
+      const z = (GLASS * k) / 5
+      cylinder(frame, 0, 0, R + 0.04, z - 0.07, z + 0.07, NC)
+    }
   }
 
   // --- The crown: a low dome cusped by radial ribs, ears at the rim, a blade at the hub.
-  const NR = 10, RD = R - 1.2, DH = 3.4 // ribs; dome radius and height
+  const NR = 10, RD = R - 1.2, DH = 5.0 // ribs; dome radius and height
   const domeZ = (r: number, a: number) => {
-    // Sagging between the ribs (cusped), highest at the hub.
-    const t = Math.max(0, 1 - (r / RD) ** 2), cusp = 1 - 0.35 * Math.abs(Math.sin((NR * a) / 2)) * (r / RD)
+    // A full, round dome (seen from below as a hump between each pair of ribs, p3), cusped a little at the ribs.
+    const t = Math.sqrt(Math.max(0, 1 - (r / RD) ** 2)), cusp = 1 - 0.2 * Math.abs(Math.sin((NR * a) / 2)) * (r / RD)
     return ROOF + DH * t * cusp
   }
   {
-    const nr = D ? 8 : 4, na = NR * (D ? 6 : 4)
+    const nr = D ? 10 : 6, na = NR * (D ? 8 : 4)
     for (let j = 0; j < nr; j++) for (let i = 0; i < na; i++) {
       const r0 = (RD * j) / nr, r1 = (RD * (j + 1)) / nr, a0 = (2 * Math.PI * i) / na, a1 = (2 * Math.PI * (i + 1)) / na
       const P = (r: number, a: number): V3 => [r * Math.cos(a), r * Math.sin(a), domeZ(r, a)]
@@ -89,8 +110,8 @@ function build(D: boolean) {
   for (let k = 0; k < NR; k++) {
     const a = (2 * Math.PI * (k + 0.25)) / NR, c = Math.cos(a), s = Math.sin(a)
     // The rib's side profile (r, z): from the hub down over the dome, then up into the ear at the rim.
-    const prof: [number, number][] = [[0.8, ROOF + DH + 0.8], [6, domeZ(6, a) + 0.9], [12, domeZ(12, a) + 0.8], [R - 4.0, ROOF + 1.2], [R - 0.3, ROOF + 3.2], [R - 0.3, ROOF]]
-    const w0 = 0.45, w1 = 0.75 // half-thickness at the hub and at the rim
+    const prof: [number, number][] = [[0.8, ROOF + DH + 1.0], [R - 5.5, ROOF + 3.4], [R - 0.3, ROOF + 3.4], [R - 0.3, ROOF]]
+    const w0 = 0.5, w1 = 1.1 // half-thickness at the hub and at the rim
     const P = (r: number, z: number, side: number): V3 => { const w = (w0 + (w1 - w0) * (r / R)) * side; return [c * r - s * w, s * r + c * w, z] }
     // Two flat sides and the top edge strip.
     for (const side of [-1, 1]) {
@@ -121,7 +142,7 @@ function build(D: boolean) {
   // The blade at the hub (p2, p6).
   {
     const nn = (x: number, y: number): V3 => [x, y, 0]
-    const hx = 0.9, hy = 0.3, z0 = ROOF + DH, z1 = 23.0
+    const hx = 1.0, hy = 0.35, z0 = ROOF + DH, z1 = 25.0
     const q = (a: V3, b: V3, c2: V3, d: V3, n: V3) => { white.tri(a, b, c2, undefined, undefined, undefined, [n, n, n]); white.tri(a, c2, d, undefined, undefined, undefined, [n, n, n]) }
     q([-hx, -hy, z0], [hx, -hy, z0], [hx, -hy, z1], [-hx, -hy, z1], nn(0, -1))
     q([hx, hy, z0], [-hx, hy, z0], [-hx, hy, z1], [hx, hy, z1], nn(0, 1))
@@ -171,11 +192,11 @@ function build(D: boolean) {
   return [
     { part: glass, material: { ...PALETTE.window, color: 0x4a4f57 } },
     { part: white, material: { ...finish('niemeyer-white', 0xf4f1ea), floodlight: lit } },
-    { part: lamp, material: { ...finish('niemeyer-white-discs', 0xf1ede4), floodlight: () => 1 } },
+    { part: lamp, material: { ...finish('niemeyer-white-discs', 0xe9e5dc), floodlight: () => 1 } },
     { part: frame, material: finish('glazing-frame', 0x6f757c) },
   ]
 }
 
-const extras = { osm: 'way/171487609', footprint: [48.5, 43], height: 23.0 }
+const extras = { osm: 'way/171487609', footprint: [48.5, 43], height: 25.0 }
 await finishModel(ID, 'Parlamento Latino-Americano', build(false), extras, 5000)
 await finishModel(ID, 'Parlamento Latino-Americano', build(true), extras, 40000, true)

@@ -15,9 +15,12 @@
  * 77.3 deg, the OSM outline's long edges. Anchor -46.5773757, -23.5426685,
  * the outline's centre.
  *
- * Writes a low model (block windows two floors to a panel) and a detail
- * model (every floor, the balconies' rails, the canopy's posts, shopfront
- * mullions, the block's slab lines) for zoom 16 up.
+ * Writes a low model (the shaft's openings as bold flat panels, block
+ * windows two floors to a panel) and a detail model for zoom 16 up (each
+ * opening's head, sill and jambs standing 0.45 m proud so it reads as the
+ * deep recess p5, p6 and p8 show, the balconies' top rails, the block's
+ * windows floor by floor with rails and slab lines, the canopy's posts,
+ * shopfront mullions).
  *
  * Sources:
  *  - OSM way/765992032 (height 172, building:levels 50, Q43685037): a
@@ -57,7 +60,17 @@
  *  - Not modelled: the light-grey lower block left of the front in p5 and
  *    p10, a neighbouring building outside the outline.
  *
- * Night: the windows glow; the shop floor (entrance) and the sign (neon).
+ * Night: the windows glow; the shop floor (entrance) and the sign (neon);
+ * the white shaft is floodlit (p4).
+ *
+ * Rework 3: the openings enlarged to the photos' proportions (slots 2.3 m of
+ * the 3.44 m floor, windows 2.6 x 2 m, small ones 1.2 x 1.6 m; p5, p6), the
+ * grey cladding cooled to the slate of p5 and p8, the sign's column widened
+ * to 2.2 m (p6).
+ *
+ * Still differs: the shaft's opening pattern repeats sequences read off
+ * the street face's upper floors, not every window; the INTERCITY letters
+ * are one lit band (not a famous sign); the block's back has no open photo.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -105,6 +118,16 @@ const shaftWalls = [
 ]
 const TOP_FLOOR = 48   // floor 49 is the plant band
 
+/** The reveals round an opening in the detail model: its head, sill and jambs standing 0.45 m proud of the
+ * wall, so each opening reads as the deep recess p5 and p8 show. No jamb at a corner. */
+function reveal(p: Part, w: Wall, s0: number, s1: number, z0: number, z1: number) {
+  const D = 0.45, P = (s: number, z: number, off: number): V3 => [w.o[0] + w.u[0] * s + w.n[0] * off, w.o[1] + w.u[1] * s + w.n[1] * off, z]
+  face(p, P(s0, z1, 0), P(s1, z1, 0), P(s1, z1, D), P(s0, z1, D), [0, 0, -1])
+  face(p, P(s0, z0, 0), P(s1, z0, 0), P(s1, z0, D), P(s0, z0, D), [0, 0, 1])
+  if (s0 > 0.01) face(p, P(s0, z0, 0), P(s0, z1, 0), P(s0, z1, D), P(s0, z0, D), [w.u[0], w.u[1], 0])
+  if (s1 < w.len - 0.01) face(p, P(s1, z0, 0), P(s1, z1, 0), P(s1, z1, D), P(s1, z0, D), [-w.u[0], -w.u[1], 0])
+}
+
 function openings(win: Part, rail?: Part) {
   // Which floors each face's corner slot wraps round onto the next face's left edge.
   const wraps = shaftWalls.map(() => new Set<number>())
@@ -126,23 +149,25 @@ function openings(win: Part, rail?: Part) {
   })
   plan.forEach((cells, k) => {
     const { w } = shaftWalls[k], prevWraps = wraps[(k + shaftWalls.length - 1) % shaftWalls.length]
+    /** An opening: a dark panel, and in the detail model its reveals. */
+    const hole = (s0: number, s1: number, z0: number, z1: number) => { panel(win, w, s0, s1, z0, z1); if (rail) reveal(rail, w, s0, s1, z0, z1) }
     for (const { a, b, t, fl } of cells) {
-      const z = fl * FLOOR, lo = z + 1.0, hi = z + 2.6
-      const sm = (s: number) => panel(win, w, s, s + 1.0, z + 1.1, z + 2.5)
+      const z = fl * FLOOR, lo = z + 0.8, hi = z + 2.8
+      const sm = (s: number) => hole(s, s + 1.2, z + 1.0, z + 2.6)
       const wrapIn = prevWraps.has(fl) && a < 1
-      /** A balcony's rail across the foot of a slot, in the detail model. */
-      const railed = (s0: number, s1: number) => { if (rail) panel(rail, w, s0, s1, z + 0.8, z + 1.0, 0.09) }
+      /** A balcony's top rail across a slot at the reveals' face, in the detail model. */
+      const railed = (s0: number, s1: number) => { if (rail) panel(rail, w, s0, s1, z + 1.55, z + 1.7, 0.3) }
       switch (t) {
-        case 'S': if (!wrapIn) { panel(win, w, a, b, z + 0.8, z + 2.7); railed(a, b) } break
-        case 'W': panel(win, w, a + (wrapIn ? 2.6 : 0.5), a + (wrapIn ? 4.8 : 2.7), lo, hi); break
+        case 'S': if (!wrapIn) { hole(a, b, z + 0.6, z + 2.9); railed(a, b) } break
+        case 'W': hole(a + (wrapIn ? 2.6 : 0.4), a + (wrapIn ? 5.0 : 3.0), lo, hi); break
         case 'P': if (!wrapIn) sm(a + 0.6); sm(a + 2.8); break
-        case 'Ws': if (!wrapIn) panel(win, w, a + 0.4, a + 2.6, lo, hi); sm(b - 1.2); break
+        case 'Ws': if (!wrapIn) hole(a + 0.4, a + 2.6, lo, hi); sm(b - 1.2); break
         case 's': sm(b - 1.2); break
-        case 'C': panel(win, w, a + 1.0, w.len, z + 0.8, z + 2.7); railed(a + 1.0, w.len); break
-        case 'sC': sm(a + 0.1); panel(win, w, a + 2.0, w.len, z + 0.8, z + 2.7); railed(a + 2.0, w.len); break
+        case 'C': hole(a + 1.0, w.len, z + 0.6, z + 2.9); railed(a + 1.0, w.len); break
+        case 'sC': sm(a + 0.1); hole(a + 2.0, w.len, z + 0.6, z + 2.9); railed(a + 2.0, w.len); break
       }
       // The slot from the previous face's corner, wrapping onto this one.
-      if (prevWraps.has(fl) && a < 1) { panel(win, w, 0, 2.4, z + 0.8, z + 2.7); railed(0, 2.4) }
+      if (prevWraps.has(fl) && a < 1) { hole(0, 2.4, z + 0.6, z + 2.9); railed(0, 2.4) }
     }
   })
 }
@@ -211,21 +236,21 @@ function build(detail: boolean) {
   const flankR = wall([1, 0], BX[1], (BY[1] + TY[1]) / 2, BY[1] - TY[1])
   // The sign: a round logo under a column of letters (drawn as one lit band).
   {
-    const c = flankR.len / 2, zc = 44, r = 1.6, seg = 14
+    const c = flankR.len / 2, zc = 44, r = 1.8, seg = 16
     const P = (s: number, z: number): V3 => [flankR.o[0] + flankR.u[0] * s + 0.06, flankR.o[1] + flankR.u[1] * s, z]
     for (let i = 0; i < seg; i++) {
       const a0 = (2 * Math.PI * i) / seg, a1 = (2 * Math.PI * (i + 1)) / seg
       neon.tri(P(c, zc), P(c + r * Math.cos(a0), zc + r * Math.sin(a0)), P(c + r * Math.cos(a1), zc + r * Math.sin(a1)), undefined, undefined, undefined, [[1, 0, 0], [1, 0, 0], [1, 0, 0]])
     }
-    panel(neon, flankR, c - 0.7, c + 0.7, zc + 2.6, zc + 13, 0.06)
+    panel(neon, flankR, c - 1.1, c + 1.1, zc + 2.8, zc + 15, 0.06)   // the letters' column, 2.2 m wide (p6)
   }
   return { white, grey, roof, win, shop, neon }
 }
 
 const low = build(false), det = build(true)
 const mats = (b: ReturnType<typeof build>) => [
-  { part: b.white, material: finish('white-cladding', 0xf1ebe1) },
-  { part: b.grey, material: finish('grey-cladding', 0x9c9690) },
+  { part: b.white, material: { ...finish('white-cladding', 0xf1ebe1), floodlight: (_p: V3, n: V3) => (Math.abs(n[2]) < 0.5 ? 0.6 : 0) } },   // the shaft floodlit (p4)
+  { part: b.grey, material: finish('grey-cladding', 0x8b8d91) },
   { part: b.roof, material: PALETTE.roof },
   { part: b.win, material: PALETTE.window },
   { part: b.shop, material: PALETTE.entrance },

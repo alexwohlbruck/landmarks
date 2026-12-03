@@ -2,228 +2,332 @@
  * Edifício da FIESP — Edifício Luís Eulálio de Bueno Vidigal Filho (Rino
  * Levi, Roberto Cerqueira César and Luiz Roberto Carvalho Franco, 1979),
  * Avenida Paulista 1313, São Paulo: the Federation of Industries' dark
- * truncated pyramid on a concrete podium, its avenue face a trapezoid
+ * truncated pyramid on a concrete deck, its avenue face a leaning trapezoid
  * (since 2012 an LED screen at night, the Galeria de Arte Digital do SESI),
- * with a bronze office tower rising behind its south-east shoulder.
+ * with a brown-tiled office slab rising through its south-east shoulder.
  *
  * Frame: built turned to bearing 41, so +x runs along Avenida Paulista
  * towards the south-east and +y faces the avenue (north-east).
  *
- * Levels of detail: a low model (under 5,000 triangles) and a detail model
- * (models/sao-paulo-fiesp.detail.glb, from zoom 16) that adds the LED
- * screen's panel grid on the avenue face, as faint joints a shade lighter
- * than the skin, and the slot windows in the tower's stone strip. The low
- * model leaves the skin plain, so the grid never shimmers at map distance.
+ * Levels of detail: a low model and a detail model
+ * (models/sao-paulo-fiesp.detail.glb, from zoom 16). The low model has the
+ * pyramid with its pale corner strips, the deck on its three-column portal,
+ * the roof garden, and the slab's facade grouped: its pale parapet bands two
+ * storeys to a panel, its mesh-screened plant storeys two rows to a panel.
+ * The detail model is the same building one step finer: a parapet slab and a
+ * window band per storey, the plant storeys' 4 by 4 grid of mesh squares,
+ * the slot windows up the slab's brown end wall, the six floodlights on the
+ * deck, the LED screen's panel joints, the shrubs of the roof garden and the
+ * ground floor's sign beam.
  *
  * Sources:
- *  - OSM way/115800684 (the podium, 11.6 m), way/407381463 (the pyramid's
- *    top, 81.1 m, 14 m wide) and way/407381479 (the bronze tower, 93.9 m).
- *    The decimals look lidar-derived (São Paulo's open building heights).
- *    The neighbouring Edifício Paulista I (the blue glass tower with the
- *    mast, way/407403382 and its parts) is a separate building and is left
- *    to the map.
+ *  - OSM way/115800684 (the podium and deck, 11.6 m), way/407381463 (the
+ *    pyramid's top, 81.1 m, 13.8 m wide), way/407381479 (the slab, 93.9 m)
+ *    and its low pieces way/407381544 and way/407381504. The decimals look
+ *    lidar-derived (São Paulo's open building heights). The neighbouring
+ *    Edifício Paulista I (the blue glass tower with the mast,
+ *    way/407403382) is a separate building, left to the map.
  *  - Published: 92.8 m, 18 storeys (Wikidata Q43102002).
  *  - Photos (Wikimedia Commons, all evidence):
- *    Edifício_da_FIESP.jpg (Wilfredor, CC BY-SA 4.0), the avenue face straight on:
- *    the base 33 m and the top 14 m wide, the bronze tower behind on the
- *    left, the concrete podium with its brackets;
- *    FIESP_EM_2025.jpg (Boaventuravinicius, CC BY 4.0), the sloped end;
+ *    Edifício_da_FIESP.jpg (Wilfredor, CC BY-SA 4.0), the avenue face
+ *    straight on, at 1,920 px: the deck and portal, the floodlights, the
+ *    slab's plant storeys and parapet bands over the pyramid's top;
+ *    FIESP_EM_2025.jpg (Boaventuravinicius, CC BY 4.0), the avenue face and
+ *    the slab's bands from the east;
+ *    Avenida_Paulista_-_7_-_FIESP.JPG (Lukaaz, CC BY-SA 3.0) and Fiesp.JPG
+ *    (Lukaaz, public domain), from the south-east along the avenue: the
+ *    slab's brown end wall with its two rows of slot windows, and the
+ *    pyramid's avenue and back faces leaning in, in profile;
+ *    FIESP.JPG (Rosana Maria Machado Marques, CC BY 2.5), the slab's bands
+ *    beside the south-east slope; Building_in_Avenida_Paulista,_Brazil_4.jpg
+ *    (Wilfredor, CC BY-SA 4.0), the deck and slab from the north;
  *    Federação_das_Indústrias_do_Estado_de_São_Paulo_(Fiesp)Rino_Levi_e_
  *    Paulo_Mendes_da_Rocha_(5877573943).jpg (Arte Fora do Museu, CC BY
- *    2.0), the perforated
- *    skin and the pale edge strips;
- *    Fiesp_building_at_night.jpg, FIESP_building_52.jpg, Fiesp_building_20
- *    .jpg, Fiesp_building_02.jpg and FIESP_building_48.jpg (Mauro Cateb, CC
- *    BY-SA 4.0), the LED facade at night;
+ *    2.0), the perforated skin, its panel joints and the pale corner strip;
+ *    Fiesp_building_at_night.jpg, Fiesp_building_07.jpg and
+ *    Fiesp_building_09.jpg (Mauro Cateb, CC BY-SA 4.0), the LED screen on
+ *    the front and both ends at night, the slab's end wall from the
+ *    south-east;
  *    Vista_aérea_de_la_Avenida_Paulista_de_São_Paulo_02.jpg
- *    (ProtoplasmaKid, CC BY-SA 4.0), the sloped end from above the avenue.
- *  - Measured on Edifício_da_FIESP.jpg, taken square on to the avenue face
- *    (scale from OSM's 81.1 m top over the street): the pyramid's foot at
- *    15 m, its base 43 m wide and its top 13–14 m (OSM's top polygon is
- *    13.8 m), so the base is 0.65 of the pyramid's height. The first model
- *    kept OSM's 33 m podium width for the base (0.50) and so drew the
- *    pyramid too narrow; the photo shows the deck under it overhanging the
- *    podium's columns on both sides. A 43 m base would run 2.4 m into the
- *    tower of Edifício Paulista I next door (OSM way/407403382, its east
- *    face 19 m from the pyramid's centre line), so the base is drawn 38 m
- *    wide, symmetric on the top: 0.58 of the height, between OSM's 0.50
- *    and the photo's 0.65.
- *    Also measured there: the deck's slab 13.7–15 m; the splayed concrete
- *    brackets on three columns carrying the podium's front fascia; the
- *    tower's stone-clad outer strip (about 4.4 m) running to 93.9 m, its
- *    windowed part ending at about 86 m with a grid of large square
- *    openings above the pyramid and storey bands (about 3.7 m) below; the
- *    tower's outer edge about 2.5 m inside the pyramid's base corner.
- *  - Estimated: the pyramid's depth (the OSM height polygons, 45 m), the
- *    podium's open ground floor (8.5 m) and fascia, the LED panel grid
- *    (about 3.3 m by 4.2 m), the tower's depth.
+ *    (ProtoplasmaKid, CC BY-SA 4.0), the pyramid's profile from above the
+ *    avenue.
+ *  - Corrected in this rework, from the photos and OSM together:
+ *    * The avenue face and the back lean in. Seen from the south-east along
+ *      the avenue (Avenida_Paulista_-_7, Fiesp.JPG) and from above
+ *      (Vista_aérea 02) the pyramid's avenue side is a slope, not a
+ *      vertical edge, and its back shows as a second slope beyond the
+ *      slab; OSM agrees, with the deck's front at y = 39.6 and back at
+ *      y = -45, and the top's at 19.9 and -25. Both faces now run from the
+ *      deck's edges up to the top polygon's, 20 m in over 69.5 m; the old
+ *      rear block (OSM's podium behind the pyramid) is the back slope's
+ *      foot.
+ *    * The base is 32 m wide, as OSM's deck (31 to 33 m). The earlier 38 m
+ *      came from scaling the head-on photo by the top, which stands 20 m
+ *      further from the camera than the base.
+ *    * The pyramid stands on the deck at 11.6 m (OSM's podium height); the
+ *      head-on photo scaled by the base puts its foot at 11.6 m too.
+ *    * The deck is carried on the avenue side by a portal of three columns
+ *      12.2 m apart: the middle one with short haunches, the outer ones
+ *      with a long raking arm out to the deck's ends (head-on photo at
+ *      1,920 px). The old splayed brackets on the back are dropped; no
+ *      photo shows any.
+ *    * The slab runs nearly the whole depth of the site, as OSM's 93.9 m
+ *      polygon has it: its brown end wall is about as wide as it is a
+ *      third of its height in the photos from the south-east (40 m). It
+ *      stands from the ground beside the pyramid, its tiled strip (4 m) on
+ *      the outside to y = 19.6, the windowed part inside to y = 14.3,
+ *      and reaches 3.4 m over the pyramid's top (head-on photo, where its
+ *      plant storeys run past the top's corner).
+ *    * The slab's windowed faces are pale concrete parapet bands (1.7 m)
+ *      over dark window bands (2 m), not brown; its top four storeys (73 to
+ *      86 m) are a grid of large mesh-screened squares, four across.
+ *  - Estimated: the parapet and window band heights (3.7 m storeys), the
+ *    ground floor's glazing (4.5 m) and sign beam, the rear block's
+ *    treatment, the roof garden's shrubs.
  *  - No lidar here, and no look-only sources.
  *
- * Colours: the near-black perforated metal skin drawn at the palette's
- * charcoal limit, with a slight blue; the pale edge strips; raw concrete
- * (also on the podium roof and the pyramid's roof garden, to keep to six
- * materials); the bronze-brown stone of the tower.
+ * Colours: the near-black perforated metal skin at the palette's charcoal
+ * limit, with a slight blue (one `neon` material for the lit faces, one
+ * unlit for the back and the plant storeys' mesh); pale concrete for the
+ * deck, the portal, the slab's parapets and the corner strips (the strips
+ * read white in the photos; one pale material keeps to six); the slab's
+ * bronze-brown tile; muted green for the roof garden.
  *
  * Night: the avenue face and the sloped ends carry the LED screen, so they
- * are one `neon` material in the skin's own colour; the tower's windows
- * and the podium's glazing glow.
+ * are `neon` in the skin's own colour; the slab's windows and the ground
+ * floor's glazing glow; the mesh screens stay dark.
  *
- * Doubts: the base's width (above): either the photo or OSM's
- * neighbouring outline is off by a couple of metres. The bronze tower's place in depth. OSM's height polygons put it
- * along the whole south-east side; the photos show it rising behind the
- * sloped end, the slope passing in front of it from the east, so it is
- * drawn on the back half of that side. Whether the back face is vertical
- * (no photo shows it); the pyramid's depth; what stands on the podium
- * between the pyramid and the avenue (OSM's 11.6 m podium runs 20 m in
- * front of the pyramid; the brackets are drawn on its avenue front).
+ * Left out: the FIESP CIESP SESI SENAI letters on the south-east slope
+ * (lettering), the tile joints, the perforations, the rooftop mast and
+ * wind sock, the metro entrance in front (not part of the building).
+ *
+ * Doubts: the slab's back face (no photo; drawn like the front); the back
+ * slope (seen only edge-on from the south-east); how far the ground floor's glazing is set back under the deck;
+ * the exact base width (31 to 33 m from OSM).
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { block, cap, onWall, rect, walls, type XY } from './chi-aon-center'
 import { face } from './phl-independence-hall'
-import { type Lod, fin, hbar, post, prism, writeModel } from './sao-paulo-paulista-kit'
+import { type Lod, hbar, post, prism, writeModel } from './sao-paulo-paulista-kit'
 
 const ID = 'sao-paulo-fiesp'
 const NAME = 'Edifício da FIESP'
 const ANCHOR: [number, number] = [-46.654706, -23.5636757]
 const BEARING = 41
 
-// OSM way/115800684 in the model frame: the podium.
-const PODIUM: XY[] = [
-  [-4.4, -45.0], [16.7, -45.3], [17.2, -16.8], [17.7, 14.2], [18.2, 37.9], [18.2, 39.6], [2.0, 40.0], [-12.6, 40.4],
-  [-12.6, 38.1], [-13.9, 38.2], [-14.6, 14.2], [-15.1, -25.0], [-13.8, -25.0], [-14.3, -44.9],
-]
-const ZG = 8.5, ZP = 11.6, ZT = 81.1 // podium's open ground floor, podium top, pyramid top (OSM)
-const ZD = 13.7, ZB = 15.0 // the deck's slab under the pyramid, the pyramid's foot
-const CX = 1.8 // the trapezoid's centre line (OSM top polygon and podium)
-const BX0 = CX - 19.0, BX1 = CX + 19.0, TX0 = CX - 6.9, TX1 = CX + 6.9 // base 38 m (the photo's 43 m, held clear of Edifício Paulista I), top 13.8 m (OSM)
-const Y0 = -25, Y1 = 20 // back and avenue faces
-// The tower: stone strip on the outer side, windowed part inside it; back half of the south-east side.
-/** The part of a counter-clockwise ring with y ≤ yc (keep = true) or y ≥ yc (Sutherland–Hodgman). */
-function clipY(r: XY[], yc: number, below: boolean): XY[] {
-  const inside = (p: XY) => (below ? p[1] <= yc : p[1] >= yc)
-  const out: XY[] = []
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i], b = r[(i + 1) % r.length]
-    if (inside(a)) out.push(a)
-    if (inside(a) !== inside(b)) {
-      const t = (yc - a[1]) / (b[1] - a[1])
-      out.push([a[0] + (b[0] - a[0]) * t, yc])
-    }
-  }
-  return out
+const ZF = 11.6, ZT = 81.1 // the pyramid's foot (the deck's top, OSM podium) and top (OSM)
+const ZS = 10.5 // the deck's soffit (the fascia is 10.5–11.6)
+const CX = 2.0 // the trapezoid's centre line (OSM top polygon and deck)
+const BX0 = CX - 16, BX1 = CX + 16, TX0 = CX - 6.9, TX1 = CX + 6.9 // base 32 m (OSM deck), top 13.8 m (OSM)
+const YF0 = 39.6, YF1 = 19.9 // the avenue face at the foot and at the top
+const YB0 = -45.0, Y0 = -25 // the back face at the foot and at the top
+// The slab: the tiled strip outside, the windowed part inside it.
+const SX0 = 18.3, SX1 = 22.3, SY0 = -21.3, SY1 = 19.6, STOP = 93.9
+const MX0 = 5.5, MY0 = -16.5, MY1 = 14.3, MTOP = 86.2
+const ZPLANT = 73.2, STOREY = 3.7, PARAPET = 1.7 // the plant storeys' foot; storey and parapet heights
+
+type V = V3
+const P = (x: number, y: number, z: number): V => [x, y, z]
+const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+const add = (a: V, b: V, k = 1): V => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
+const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+const unit = (a: V): V => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l] }
+
+/** x of the south-east sloped end at height z (it runs the whole depth). */
+const xEnd = (z: number) => BX1 - ((BX1 - TX1) * (z - ZF)) / (ZT - ZF)
+
+// The pyramid's corners: foot (b), top (t); front (f) and back (k); north-west (0) and south-east (1).
+const bf0 = P(BX0, YF0, ZF), bf1 = P(BX1, YF0, ZF), tf1 = P(TX1, YF1, ZT), tf0 = P(TX0, YF1, ZT)
+const bk0 = P(BX0, YB0, ZF), bk1 = P(BX1, YB0, ZF), tk1 = P(TX1, Y0, ZT), tk0 = P(TX0, Y0, ZT)
+const N_FRONT = unit(cross(sub(tf0, bf0), sub(bf1, bf0)))
+const N_SE = unit(cross(sub(tf1, bf1), sub(bk1, bf1)))
+const N_NW = unit(cross(sub(tk0, bk0), sub(bf0, bk0)))
+const N_BACK = unit(cross(sub(bk1, bk0), sub(tk0, bk0)))
+
+/**
+ * A strip on a planar face along its edge e0→e1, w wide towards the face's
+ * inside: the inner edge runs from e0 + d0·w to e1 + d1·w (d0, d1 unit
+ * vectors in the face), lifted `out` along the face normal n.
+ */
+function edgeStrip(p: Part, e0: V, e1: V, d0: V, d1: V, n: V, w: number, out = 0.06) {
+  const o = (q: V) => add(q, n, out)
+  face(p, [o(e0), o(e1), o(add(e1, d1, w)), o(add(e0, d0, w))], n)
 }
 
-const TW0 = 5.5, TW1 = 22.0, TS = 4.4, TY0 = -20.5, TY1 = -3, TTOP = 93.9, TWIN = 86.2
+/** A rectangle on the avenue face: x0..x1 across, between height fractions t0 and t1, `out` proud. */
+function onFront(p: Part, x0: number, x1: number, t0: number, t1: number, out = 0.05) {
+  const at = (x: number, t: number) => add(P(x, YF0 + (YF1 - YF0) * t, ZF + (ZT - ZF) * t), N_FRONT, out)
+  face(p, [at(x0, t0), at(x1, t0), at(x1, t1), at(x0, t1)], N_FRONT)
+}
 
 export function build(l: Lod) {
-  const skin = new Part(), back = new Part(), trim = new Part(), concrete = new Part(), win = new Part(), bronze = new Part()
+  const skin = new Part(), dark = new Part(), concrete = new Part(), win = new Part(), bronze = new Part(), green = new Part()
 
-  // --- The podium: glazed ground floor; behind the pyramid's avenue face a concrete fascia over it
-  // to 11.6 m, in front of it only the ground floor (the head-on photo sees the deck's brackets
-  // over it down to 8.5 m).
-  const rear = clipY(PODIUM, Y1, true), front = clipY(PODIUM, Y1, false)
-  walls(win, PODIUM, 0, ZG)
-  cap(concrete, PODIUM, ZG, false)
-  walls(concrete, rear, ZG, ZP)
-  cap(concrete, rear, ZP)
-  if (front.length >= 3) block(concrete, concrete, front, ZG, ZG + 0.6, 0.15)
-  // the deck the pyramid stands on, as wide as its base
-  block(concrete, concrete, rect(BX0, Y0, BX1, Y1 + 0.4), ZD, ZB, 0.2)
-  cap(concrete, rect(BX0, Y0, BX1, Y1 + 0.4), ZD, false)
-  walls(win, rect(BX0 + 3, Y0 + 2.5, BX1 - 3, Y1 - 2.5), ZG, ZD) // the dark recess behind the brackets
-  // splayed brackets on columns under the deck's avenue and back edges (Edifício_da_FIESP.jpg):
-  // three columns, each spreading into a V to the deck, and half-brackets at the overhanging ends
+  // --- The ground floor under the deck: glazing set back from the portal, a concrete band with the
+  // building's name over it, and the dark recess up to the soffit.
   {
-    const M = (s: number, t: number, z: number): V3 => [s, t, z]
-    for (const y of [Y1 - 1.6, Y0 + 0.4]) {
-      for (const c of [CX - 14, CX, CX + 14]) {
-        prism(concrete, [[c - 0.7, ZG], [c + 0.7, ZG], [c + 3.6, ZD], [c - 3.6, ZD]], y, y + 1.2, M)
-        if (y < 0 || c === CX) post(concrete, c, y + 0.6, 1.3, 0, ZG, false) // the front columns stand inside the ground floor
-      }
-      prism(concrete, [[BX0 + 3, ZP], [BX0 + 3, ZD], [BX0 + 0.4, ZD]], y, y + 1.2, M)
-      prism(concrete, [[BX1 - 3, ZP], [BX1 - 0.4, ZD], [BX1 - 3, ZD]], y, y + 1.2, M)
+    const gf = rect(BX0 + 1.5, YB0 + 1.5, BX1 - 1.0, YF0 - 6)
+    walls(win, gf, 0, 4.5)
+    walls(concrete, gf, 4.5, 6.3)
+    walls(dark, gf, 6.3, ZS)
+    // the sign beam over the entrance on the avenue side (detail)
+    if (l.detail) hbar(concrete, gf[2], gf[3], 6, gf[2][0] - gf[3][0] - 6, 0.5, 4.5, 6.3, true)
+  }
+
+  // --- The deck: a pale fascia round the pyramid's foot, its soffit, and on the avenue side a portal
+  // of three columns, the outer ones with a raking arm out to the deck's ends.
+  {
+    const deck = rect(BX0 - 0.2, YB0 - 0.2, BX1 + 0.2, YF0 + 0.2)
+    walls(concrete, deck, ZS, ZF)
+    cap(concrete, deck, ZS, false)
+    cap(concrete, deck, ZF)
+    const M = (s: number, t: number, z: number): V => [s, t, z]
+    const y0 = YF0 - 1.6, y1 = YF0 - 0.2
+    const cols = [CX - 12.2, CX, CX + 12.2]
+    for (const c of cols) post(concrete, c, (y0 + y1) / 2, 1.3, 0, ZS, false)
+    // the outer arms, and their short inner haunches
+    for (const [c, e, s] of [[cols[0], BX0 - 0.2, -1], [cols[2], BX1 + 0.2, 1]] as [number, number, number][]) {
+      const arm: XY[] = s < 0
+        ? [[c + 0.65, 6.6], [c + 0.65, ZS], [e, ZS], [e, ZS - 0.9], [c - 0.65, 6.0]]
+        : [[c - 0.65, 6.6], [c - 0.65, ZS], [e, ZS], [e, ZS - 0.9], [c + 0.65, 6.0]]
+      prism(concrete, arm, y0, y1, M)
+      const hx = c - s * 0.65
+      prism(concrete, s < 0 ? [[hx, ZS - 1.6], [hx + 1.6, ZS], [hx, ZS]] : [[hx, ZS - 1.6], [hx, ZS], [hx - 1.6, ZS]], y0, y1, M)
+    }
+    // the middle column's haunches
+    prism(concrete, [[CX - 0.65, ZS - 1.4], [CX + 0.65, ZS - 1.4], [CX + 2.1, ZS], [CX - 2.1, ZS]], y0, y1, M)
+    // the floodlights on the deck, at the screen's foot
+    if (l.detail) for (const dx of [-13.5, -7.2, -2.5, 2.5, 7.2, 13.5]) {
+      const x = CX + dx
+      block(dark, concrete, rect(x - 0.45, YF0 - 0.6, x + 0.45, YF0 + 0.1), ZF, ZF + 0.55, 0.08)
     }
   }
 
-  // --- The pyramid: vertical avenue and back faces, the ends sloping in.
-  const P = (x: number, y: number, z: number): V3 => [x, y, z]
-  const b0 = P(BX0, Y1, ZB), b1 = P(BX1, Y1, ZB), t1 = P(TX1, Y1, ZT), t0 = P(TX0, Y1, ZT)
-  const c0 = P(BX0, Y0, ZB), c1 = P(BX1, Y0, ZB), u1 = P(TX1, Y0, ZT), u0 = P(TX0, Y0, ZT)
-  face(skin, [b0, b1, t1, t0], [0, 1, 0]) // the avenue face (LED screen)
-  face(back, [c1, c0, u0, u1], [0, -1, 0]) // the back: the same skin, unlit
-  const slope = (ZT - ZB) / (BX1 - TX1)
-  face(skin, [b1, c1, u1, t1], [slope, 0, 1]) // south-east end
-  face(skin, [c0, b0, t0, u0], [-slope, 0, 1]) // north-west end
-  // the roof garden, and a low parapet round its planting
-  face(concrete, [t0, t1, u1, u0], [0, 0, 1])
-  block(concrete, concrete, rect(TX0 + 1.5, Y0 + 6, TX1 - 1.5, Y1 - 10), ZT, ZT + 1.6, 0.2)
-  // pale strips on the four sloped edges, set just proud of the skin
-  for (const y of [Y1, Y0]) {
-    const s = y > 0 ? 1 : -1
-    for (const [bx, tx] of [[BX0, TX0], [BX1, TX1]] as XY[]) {
-      const e = bx < CX ? 1 : -1 // inward along x
-      const w = 0.7
-      face(trim, [P(bx, y + s * 0.05, ZB), P(bx + e * w, y + s * 0.05, ZB), P(tx + e * w, y + s * 0.05, ZT), P(tx, y + s * 0.05, ZT)], [0, s, 0])
-    }
+  // --- The pyramid: the avenue face leaning back, the ends sloping in, the back vertical.
+  face(skin, [bf0, bf1, tf1, tf0], N_FRONT) // the avenue face (LED screen)
+  face(skin, [bf1, bk1, tk1, tf1], N_SE) // south-east end
+  face(skin, [bk0, bf0, tf0, tk0], N_NW) // north-west end
+  face(dark, [bk1, bk0, tk0, tk1], N_BACK) // the back, leaning in like the front: the same skin, unlit
+  // pale strips on the sloped corners, on both faces of each, and along the top of the avenue face
+  {
+    const up0 = unit(sub(tf0, bf0)), up1 = unit(sub(tf1, bf1))
+    const acrossF = unit(sub(bf1, bf0)), acrossT = unit(sub(tf1, tf0))
+    const back: V = [0, -1, 0], fwd: V = [0, 1, 0]
+    const acrossB = unit(sub(bk1, bk0)), acrossBT = unit(sub(tk1, tk0))
+    edgeStrip(concrete, bf0, tf0, acrossF, acrossT, N_FRONT, 0.45)
+    edgeStrip(concrete, bf1, tf1, [-acrossF[0], -acrossF[1], -acrossF[2]], [-acrossT[0], -acrossT[1], -acrossT[2]], N_FRONT, 0.45)
+    edgeStrip(concrete, bf0, tf0, back, back, N_NW, 0.45)
+    edgeStrip(concrete, bf1, tf1, back, back, N_SE, 0.45)
+    // the back corners
+    edgeStrip(concrete, bk0, tk0, fwd, fwd, N_NW, 0.45)
+    edgeStrip(concrete, bk1, tk1, fwd, fwd, N_SE, 0.45)
+    edgeStrip(concrete, bk0, tk0, acrossB, acrossBT, N_BACK, 0.45)
+    edgeStrip(concrete, bk1, tk1, [-acrossB[0], -acrossB[1], -acrossB[2]], [-acrossBT[0], -acrossBT[1], -acrossBT[2]], N_BACK, 0.45)
+    // the top edge of the avenue face
+    const dn: V = [-up0[0], -up0[1], -up0[2]], dn1: V = [-up1[0], -up1[1], -up1[2]]
+    edgeStrip(concrete, tf0, tf1, dn, dn1, N_FRONT, 0.7)
   }
-  // the top edge of the avenue face, and the band at its foot where the floodlights stand
-  face(trim, [P(TX0, Y1 + 0.05, ZT - 0.8), P(TX1, Y1 + 0.05, ZT - 0.8), P(TX1, Y1 + 0.05, ZT), P(TX0, Y1 + 0.05, ZT)], [0, 1, 0])
-  // the LED screen's panel grid on the avenue face (detail only): faint joints a shade lighter than the skin
+  // the LED screen's panel joints (detail): faint lines a shade lighter than the skin, 4.2 m apart
+  // up the face and 3.3 m across it, stopping short of the corner strips
   if (l.detail) {
-    const H = ZT - ZB
-    for (let z = ZB + 4.2; z < ZT - 1; z += 4.2) {
-      const f = (z - ZB) / H, xa = BX0 + (TX0 - BX0) * f + 0.8, xb = BX1 + (TX1 - BX1) * f - 0.8
-      face(win, [P(xa, Y1 + 0.04, z - 0.08), P(xb, Y1 + 0.04, z - 0.08), P(xb, Y1 + 0.04, z + 0.08), P(xa, Y1 + 0.04, z + 0.08)], [0, 1, 0])
+    const H = ZT - ZF
+    for (let z = ZF + 4.2; z < ZT - 1.5; z += 4.2) {
+      const t = (z - ZF) / H, xa = BX0 + (TX0 - BX0) * t + 0.9, xb = BX1 + (TX1 - BX1) * t - 0.9
+      onFront(win, xa, xb, t - 0.08 / H, t + 0.08 / H, 0.04)
     }
-    for (let x = CX - 3.3 * 6; x < BX1 - 1.5; x += 3.3) {
-      // each joint runs up the face until it meets a sloped edge (less the edge strip)
-      const top = x < TX0 ? ZB + ((x - BX0 - 1.2) / (TX0 - BX0)) * H : x > TX1 ? ZB + ((BX1 - 1.2 - x) / (BX1 - TX1)) * H : ZT - 0.8
-      if (top - ZB < 2) continue
-      face(win, [P(x - 0.08, Y1 + 0.04, ZB), P(x + 0.08, Y1 + 0.04, ZB), P(x + 0.08, Y1 + 0.04, top), P(x - 0.08, Y1 + 0.04, top)], [0, 1, 0])
+    for (let x = CX - 3.3 * 4; x <= CX + 3.3 * 4 + 0.01; x += 3.3) {
+      // each joint runs up the face until it meets a sloped corner (less the strip)
+      const tTop = x < TX0 ? (x - BX0 - 1.0) / (TX0 - BX0) : x > TX1 ? (BX1 - 1.0 - x) / (BX1 - TX1) : 1 - 1.2 / H
+      if (tTop * H < 2) continue
+      onFront(win, x - 0.08, x + 0.08, 0.01, Math.min(tTop, 1 - 1.2 / H), 0.04)
+    }
+  }
+  // the roof garden: a parapet round the flat top, planting inside, shrubs (detail)
+  {
+    const top = rect(TX0, Y0, TX1, YF1)
+    walls(concrete, top, ZT, ZT + 1.0)
+    const inner = rect(TX0 + 0.35, Y0 + 0.35, TX1 - 0.35, YF1 - 0.35)
+    walls(concrete, [...inner].reverse(), ZT + 0.4, ZT + 1.0)
+    // the parapet's coping
+    for (let i = 0; i < 4; i++) {
+      const a = top[i], b = top[(i + 1) % 4], c = inner[(i + 1) % 4], d = inner[i]
+      face(concrete, [P(a[0], a[1], ZT + 1.0), P(b[0], b[1], ZT + 1.0), P(c[0], c[1], ZT + 1.0), P(d[0], d[1], ZT + 1.0)], [0, 0, 1])
+    }
+    cap(green, inner, ZT + 0.4)
+    if (l.detail) {
+      const shrubs: [number, number, number][] = [[-2.5, 15.5, 1.6], [0.5, 12.0, 1.3], [-3.0, 6.0, 1.5], [1.0, 1.0, 1.2], [-2.0, -6.0, 1.6], [0.0, -13.0, 1.3], [-3.0, -20.0, 1.4], [3.5, 17.0, 1.2]]
+      for (const [x, y, r] of shrubs) {
+        const ring: XY[] = Array.from({ length: 6 }, (_, k) => [x + r * Math.cos((k * Math.PI) / 3), y + r * Math.sin((k * Math.PI) / 3)] as XY)
+        const crown: XY[] = ring.map(([u, v]) => [x + (u - x) * 0.45, y + (v - y) * 0.45] as XY)
+        walls(green, ring, ZT + 0.4, ZT + 0.4 + r * 1.1)
+        walls(green, ring, ZT + 0.4 + r * 1.1, ZT + 0.4 + r * 1.6, crown)
+        cap(green, crown, ZT + 0.4 + r * 1.6)
+      }
     }
   }
 
-  // --- The tower rising through the back of the south-east shoulder.
+  // --- The slab: the tiled strip from the ground to 93.9 m, the windowed part to 86.2 m.
   {
-    const strip = rect(TW1 - TS, TY0, TW1, TY1), main = rect(TW0, TY0, TW1 - TS, TY1)
-    block(bronze, concrete, strip, ZP, TTOP, 0.25)
-    walls(bronze, main, ZP, TWIN - 0.8)
-    block(bronze, concrete, main, TWIN - 0.8, TWIN, 0.25)
-    // storey bands below the pyramid's top, on the faces that show (not the west face, inside the pyramid)
-    const faces = (r: XY[]) => [0, 1, 2].map(i => [r[i], r[(i + 1) % 4]] as [XY, XY])
-    for (let z = ZP + 1.5; z + 3.7 < ZT - 2; z += 3.7) {
-      for (const [a, b] of faces(main)) {
-        const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-        hbar(win, a, b, 0.6, L - 0.6, 0.05, z + 1.1, z + 3.2)
+    const strip = rect(SX0, SY0, SX1, SY1), main = rect(MX0, MY0, SX0, MY1)
+    block(bronze, concrete, strip, 0, STOP, 0.3)
+    block(bronze, concrete, rect(SX0 + 0.2, -24.6, SX1 - 0.5, SY0), 0, 14.2, 0.2) // its low end (OSM way/407381504)
+    walls(concrete, main, 0, MTOP - 1.0)
+    block(concrete, concrete, main, MTOP - 1.0, MTOP, 0.25)
+    // The windowed faces: the avenue side (NE, main[2]→main[3]) and the back (SW, main[0]→main[1]);
+    // the north-west face shows only over the pyramid's top. Panels are drawn only where the
+    // south-east slope doesn't hide them.
+    const NE: [XY, XY] = [main[2], main[3]], SW: [XY, XY] = [main[0], main[1]], NW: [XY, XY] = [main[3], main[0]]
+    // visible span along a face at height z: from the strip to the slope (NE runs from the strip, SW to it)
+    const span = (f: [XY, XY], z: number): [number, number] => {
+      const L = onWall(f[0], f[1]).L
+      if (f === NW) return z >= ZT ? [0, L] : [L, L]
+      const vis = Math.max(0, SX0 - Math.max(MX0, xEnd(Math.min(z, ZT))))
+      return f === NE ? [0, vis] : [L - vis, L]
+    }
+    // parapet bands over window bands, from the plant storeys down to the deck
+    const rows: [number, number][] = []
+    if (l.detail) for (let zt = ZPLANT; zt - STOREY > ZF; zt -= STOREY) rows.push([zt - STOREY + 0.1, zt - PARAPET])
+    else for (let zt = ZPLANT; zt - 2 * STOREY > ZF; zt -= 2 * STOREY) rows.push([zt - 2 * STOREY + PARAPET, zt - PARAPET]) // two storeys' windows and the parapet between as one panel
+    for (const f of [NE, SW]) {
+      for (const [z0, z1] of rows) {
+        const [s0, s1] = span(f, z1)
+        if (s1 - s0 < 0.8) continue
+        hbar(win, f[0], f[1], s0 + (f === NE ? 0.4 : 0), s1 - (f === SW ? 0.4 : 0), 0.04, z0, z1)
+        // the parapet slab proud of the face (detail)
+        if (l.detail) hbar(concrete, f[0], f[1], s0, s1, 0.4, z1, z1 + PARAPET - 0.1, true)
       }
     }
-    // above the pyramid: a grid of large square openings in a stone frame
-    for (const [a, b] of [[main[0], main[1]], [main[1], main[2]], [main[2], main[3]], [main[3], main[0]]] as [XY, XY][]) {
-      const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      const n = Math.max(1, Math.round(L / 3.8))
-      for (let k = 0; k < n; k++) {
-        const s0 = 0.5 + (k * (L - 1)) / n + 0.35, s1 = 0.5 + ((k + 1) * (L - 1)) / n - 0.35
-        for (let z = ZT - 1.5; z + 3.4 < TWIN - 1.2; z += 3.8) {
-          const { P: W } = onWall(a, b)
-          face(win, [W(s0, z, 0.05), W(s1, z, 0.05), W(s1, z + 3.4, 0.05), W(s0, z + 3.4, 0.05)], [b[1] - a[1], a[0] - b[0], 0])
+    // the plant storeys: a grid of mesh-screened squares, four across the end faces, two rows to a
+    // panel in the low model
+    const rowH = (MTOP - 1.0 - ZPLANT) / 4
+    for (const f of [NE, SW, NW]) {
+      const L = onWall(f[0], f[1]).L, n = Math.max(1, Math.round(L / 3.2)), w = L / n
+      const step = l.detail ? 1 : 2
+      for (let r = 0; r < 4; r += step) {
+        const z0 = ZPLANT + r * rowH + 0.15, z1 = ZPLANT + (r + step) * rowH - 0.15
+        const [s0v, s1v] = span(f, z0)
+        for (let k = 0; k < n; k++) {
+          const s0 = k * w + 0.15, s1 = (k + 1) * w - 0.15
+          if (s1 < s0v + 0.5 || s0 > s1v - 0.5) continue
+          hbar(dark, f[0], f[1], Math.max(s0, s0v), Math.min(s1, s1v), 0.05, z0, z1)
         }
       }
     }
-    // the stone strip's narrow slot windows (detail)
-    if (l.detail) for (const [a, b] of [[strip[1], strip[2]]] as [XY, XY][]) {
-      const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      for (let z = ZT; z < TTOP - 3; z += 3.7) fin(win, a, b, L / 2, 0.6, 0.05, z, z + 2.2)
+    // the slot windows up the brown end wall, one row near each edge (detail)
+    if (l.detail) {
+      const [a, b] = [strip[1], strip[2]], L = onWall(a, b).L
+      for (const s of [2.2, L - 2.2]) for (let z = 4.0; z + 2.4 < STOP - 3; z += STOREY) hbar(win, a, b, s - 0.3, s + 0.3, 0.05, z, z + 2.4)
     }
   }
 
   return [
     { part: skin, material: finish('neon-fiesp-skin', 0x4b505c) },
-    { part: back, material: finish('fiesp-skin', 0x4b505c) },
-    { part: trim, material: PALETTE.trim },
-    { part: concrete, material: finish('fiesp-concrete', 0xb8b4ac) },
+    { part: dark, material: finish('fiesp-skin', 0x4b505c) },
+    { part: concrete, material: finish('fiesp-concrete', 0xcdc8be) },
     { part: win, material: { ...PALETTE.window, color: 0x56636f } },
     { part: bronze, material: finish('fiesp-bronze', 0x8c7b69) },
+    { part: green, material: finish('fiesp-garden', 0x8b9a70) },
   ]
 }
 

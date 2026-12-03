@@ -6,7 +6,9 @@
  *
  * Writes two levels of detail in the same frame: models/sao-paulo-pacaembu.glb
  * (low) and models/sao-paulo-pacaembu.detail.glb (from zoom 16: stepped seats,
- * the gallery's piers at 4.5 m, the lamp racks' rails).
+ * the gallery's piers at 4.5 m and its parapet, a facade bay per round
+ * window (52 across the front), the lamp racks' rails, the flag masts, a
+ * rail on posts along the pitch wall).
  *
  * Map frame: x east, y north, z up, metres, bearing 359 (the horseshoe's
  * arms, OSM grandstand way/420948329, run at 179). Anchor -46.6653,
@@ -32,10 +34,12 @@
  * Heights: ESTIMATED. The seats rise from 1.5 m to 16 m (peel030 shows the
  * north curve's stand about 40 rows deep under the colonnade); the band
  * behind the arms and the back of the north stand 17 m above the field;
- * the facade 12 m, its central portico 15 m (ebert), with a roof terrace
- * sloping up from the facade to the stand's back; the colonnade 4 m over the
- * rim; the flag pylons to 34 m (peel030: about twice the colonnade's
- * height above the rim). OSM's heights (8.46 m for the band, 3.03 m for
+ * the facade 17 m, level with the stand's back, with the rim gallery
+ * standing on it as its top storey, and its central portico 22.5 m
+ * (soldon7, shimoto, hansen10: openings, round windows and plain wall,
+ * then the gallery; the portico's top just over the gallery's); the
+ * colonnade 4 m over the rim; the flag pylons to 35 m with masts to 40 m
+ * in the detail model (soldon7: about twice the facade's height). OSM's heights (8.46 m for the band, 3.03 m for
  * the grandstand) are measured from the slopes round it, not the field.
  *
  * Elevation 0: the field lies at the bottom of the valley, about level with
@@ -50,7 +54,7 @@
  * the 2020-24 renovation may have changed them), pulled to the palette's
  * lightness; the glazing dark.
  *
- * terrain.ts check (z12): 2,800 of 24,700 m² of tops under the drawn
+ * terrain.ts check (z12): 2,200 of 24,700 m² of tops under the drawn
  * terrain, deepest 6.4 m, at the south ends of the arms and along the
  * arms' outer band, where the coarse terrain climbs the valley sides.
  * Kept true to the photos.
@@ -101,6 +105,19 @@
  * the wings' openings, the portico's deep entrance and the cornice
  * (soldon1, hansen10).
  *
+ * Rework 3 (the detail bar): the facade raised from 12 m to 17 m so the rim
+ * gallery reads as its top storey, as every front photo shows (soldon1,
+ * soldon7, shimoto, hansen10), with no sloping roof terrace between; the
+ * portico raised to a block 22.5 m high; the openings 8 m tall under a
+ * band of larger round windows at 11.6 m; the two flag pylons moved from
+ * the rim over the curve to the facade, flanking the portico from the
+ * ground up (soldon1, hansen10: they stand on the portico's edges; peel030
+ * shows them rising behind the gallery); the horseshoe sampled more finely.
+ * Added photos: soldon7, soldon5 (Rodrigo Soldon, "Estádio do Pacaembu 7.jpg"
+ * and "5.jpg", CC BY 2.0: the facade from the praça; the east arm and its
+ * floodlight towers) and shimoto (joao batista Shimoto, "Estadio Municipal
+ * do Pacaembú. - panoramio.jpg", CC BY-SA 3.0: the whole front).
+ *
  * Not modelled: the building that replaced the Tobogã at the south end in
  * the 2020-24 renovation. OSM doesn't map it and no open photo of it was
  * found (Commons and Openverse searched again for this rework), so the
@@ -150,7 +167,7 @@ const DETAIL: Lod = { detail: true }
 export function build(L: Lod) {
   const D = L.detail
   const concrete = new Part(), render = new Part(), dark = new Part(), green = new Part(), yellow = new Part(), orange = new Part()
-  const armN = D ? 16 : 8, curveN = D ? 56 : 28
+  const armN = D ? 16 : 10, curveN = D ? 56 : 40
   const armLen = CY - Y_END, curveLen = Math.PI * 60, total = 2 * armLen + curveLen
   const c0 = armLen / total, c1 = (armLen + curveLen) / total
   const ss = [
@@ -206,7 +223,7 @@ export function build(L: Lod) {
   const FRONT: Array<[number, number]> = [[93, -60], [93, 17.1], [76.5, 17.2], [66.2, 21.4], [57.1, 29.2], [49.6, 34.2], [41.6, 38.3],
     [33.3, 41.7], [24.6, 44.1], [15.8, 45.6], [6.8, 46.2], [-2.2, 45.8], [-11.1, 44.6], [-19.8, 42.4], [-28.2, 39.3], [-36.3, 35.3],
     [-43.9, 30.6], [-51.0, 25.0], [-55.0, 21.4], [-65.9, 17.1], [-82.2, 17.1], [-82.2, -60]]
-  const fm = D ? 40 : 30
+  const fm = D ? 52 : 34
   const fts = Array.from({ length: fm + 1 }, (_, i) => (i / fm) * Math.PI)
   const back = fts.map((t) => [CX + RX(1) * Math.cos(t), CY + RY(1) * Math.sin(t)] as [number, number])
   const front = back.map(([x, y]) => {
@@ -214,25 +231,27 @@ export function build(L: Lod) {
     const r = rayHit(FRONT.map(([fx, fy]) => [fx - CX, fy - CY] as [number, number]), phi)
     return [CX + r * Math.cos(phi), CY + r * Math.sin(phi)] as [number, number]
   })
-  const ZF = 12, ZP = 15 // facade top; the central portico's top
+  const ZF = 17, ZP = 22.5 // facade top (level with the stand's back, the gallery standing on it); the portico's top
   const portico = (x: number) => Math.abs(x - 4.5) < 14
   const zTop = (x: number) => (portico(x) ? ZP : ZF)
   const v3 = (p: [number, number], z: number): V3 => [p[0], p[1], z]
   for (let i = 0; i < fm; i++) {
     const zt = zTop((front[i][0] + front[i + 1][0]) / 2), por = portico((front[i][0] + front[i + 1][0]) / 2)
-    // roof terrace from the stand's back (17 m) down to the facade's top, and the facade itself
-    face(concrete, [v3(back[i], 17), v3(back[i + 1], 17), v3(front[i + 1], zt), v3(front[i], zt)], [0, 0, 1])
+    // the roof between the stand's back and the facade (flat at 17 m; the portico's own roof at 22.5 m, its back wall over the rim)
+    face(concrete, [v3(back[i], zt), v3(back[i + 1], zt), v3(front[i + 1], zt), v3(front[i], zt)], [0, 0, 1])
+    if (por) face(render, [v3(back[i + 1], 17), v3(back[i], 17), v3(back[i], zt), v3(back[i + 1], zt)], [back[i][1] - back[i + 1][1], back[i + 1][0] - back[i][0], 0].map((v) => -v) as V3)
     const fa = front[i], fb = front[i + 1]
     const nrm: V3 = [fb[1] - fa[1], -(fb[0] - fa[0]), 0]
     face(render, [v3(fa, 0), v3(fb, 0), v3(fb, zt), v3(fa, zt)], nrm)
     const o = nrm3(nrm), Lp = (t: number, z: number, out = 0.06): V3 => [fa[0] + (fb[0] - fa[0]) * t + o[0] * out, fa[1] + (fb[1] - fa[1]) * t + o[1] * out, z]
     const segLen = Math.hypot(fb[0] - fa[0], fb[1] - fa[1])
     if (segLen < 2) continue
-    // the opening between the pilasters: full height in the portico, under the round windows on the wings
-    face(dark, [Lp(0.2, 0.3), Lp(0.8, 0.3), Lp(0.8, por ? zt - 2.2 : zt - 4.6), Lp(0.2, por ? zt - 2.2 : zt - 4.6)], nrm)
+    // three storeys on the wings (soldon1, soldon7, hansen10): tall openings between the pilasters, a band of
+    // round windows over them, and plain wall up to the gallery; in the portico, tall slots under the lettering
+    face(dark, [Lp(0.2, 0.3), Lp(0.8, 0.3), Lp(0.8, por ? 15.5 : 8), Lp(0.2, por ? 15.5 : 8)], nrm)
     if (!por) {
       // a round window (an octagon, flush) over the opening
-      const c = Lp(0.5, zt - 2.6), rr = Math.min(1.1, segLen * 0.2)
+      const c = Lp(0.5, 11.6), rr = Math.min(1.4, segLen * 0.3)
       const tg = nrm3([fb[0] - fa[0], fb[1] - fa[1], 0])
       face(dark, Array.from({ length: 8 }, (_, k) => { const a = (k / 8) * 2 * Math.PI; return vadd(c, vadd(vmul(tg, Math.cos(a) * rr), [0, 0, Math.sin(a) * rr])) }), nrm)
     }
@@ -250,12 +269,17 @@ export function build(L: Lod) {
       if (brk || i === fm) { if (run.length > 1) beam(render, run, 0.9, 0.8, [0, 0, 1]); run = brk ? [cor(i + 1)] : [] }
     }
   }
-  // the portico's side walls where it steps up from the facade
+  // the portico's side walls where it steps up from the facade, and the two flag pylons flanking it, standing
+  // on the facade from the ground (soldon1, soldon7, hansen10, peel030: slim tapering shafts with a mast)
   for (let i = 0; i < fm - 1; i++) {
     const pa = portico((front[i][0] + front[i + 1][0]) / 2), pb = portico((front[i + 1][0] + front[i + 2][0]) / 2)
     if (pa !== pb) {
-      const f = front[i + 1], k = back[i + 1]
-      face(render, [v3(f, ZF), v3(f, ZP), v3(k, 17)], [front[i + 1][0] - 4.5 > 0 ? 1 : -1, 0, 0])
+      const f = front[i + 1], k = back[i + 1], sx = f[0] - 4.5 > 0 ? 1 : -1
+      face(render, [v3(f, ZF), v3(k, ZF), v3(k, ZP), v3(f, ZP)], [sx, 0, 0])
+      const o = nrm3([f[0] - k[0], f[1] - k[1], 0]), base: V3 = [f[0] + o[0] * 0.9, f[1] + o[1] * 0.9, 0]
+      beam(render, [base, [base[0], base[1], 26]], 1.8, 1.4, o)
+      beam(render, [[base[0], base[1], 26], [base[0], base[1], 35]], 1.1, 0.9, o)
+      if (D) beam(concrete, [[base[0], base[1], 35], [base[0], base[1], 40]], 0.3, 0.3, o)
     }
   }
 
@@ -270,9 +294,12 @@ export function build(L: Lod) {
   }
   beam(render, gs.map((s) => H(s, rimF, 21.4)), 1.4, 0.9, [0, 0, 1])
   strip(concrete, gs.map((s) => H(s, rimF - 0.01, 21.85)), gs.map((s) => H(s, 1.16, 21.85)), () => [0, 0, 1], false, true)
-  for (const s of [c0 + 0.34 * (c1 - c0), c0 + 0.66 * (c1 - c0)]) {
-    const p = H(s, rimF, 17)
-    beam(concrete, [p, [p[0], p[1], 34]], 1.6, 1.6, Hn(s))
+  // detail: the gallery's parapet between the piers, and a rail on posts along the pitch wall's top (soldon3, soldon5)
+  if (D) {
+    beam(render, gs.map((s) => H(s, rimF, 17.6)), 0.5, 1.1, [0, 0, 1])
+    const ps = Array.from({ length: Math.round(total / 3) + 1 }, (_, i) => i / Math.round(total / 3))
+    beam(concrete, ps.map((s) => { const p = H(s, -0.004, 2.6); return p }), 0.12, 0.12, [0, 0, 1])
+    for (const s of ps) { const p = H(s, -0.004, 1.5); beam(concrete, [p, [p[0], p[1], 2.6]], 0.12, 0.12, Hn(s)) }
   }
 
   // --- The covered tribune on the west arm (soldon9): a flat roof cantilevered from the band out over the

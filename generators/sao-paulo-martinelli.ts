@@ -54,8 +54,22 @@
  *    (3.25 m) on the shaft, taller ones (3.4 m storeys) on the seven base
  *    storeys, under a balcony course two storeys below the base cornice.
  *    The detail model draws every one, with the base's rustication as a
- *    proud course a storey and the cornice's consoles; the low model
- *    groups them two storeys a panel.
+ *    proud course a storey; the low model groups them two storeys a
+ *    panel. The base's windows run down to the street on every side, so
+ *    the valley (west) end shows its lower storeys; the street storey has
+ *    a tall dark shopfront or door a bay (m5, m18).
+ *  - Rework 3 (the detail bar), from m-marbraga, m-agent, m-ofsp and m9:
+ *    the rusticated quoins at every outer corner of the shaft (both
+ *    models; the detail one adds the long-and-short blocks); the console
+ *    stage, the shaft's last two storeys, under a string course with the
+ *    big scroll brackets one a pier (detail); the balustrade round the
+ *    base cornice's walk (a parapet in the low model, a rail on posts in
+ *    the detail one, m-marbraga, m18); the attic's pilasters between the
+ *    arched windows (detail, m9); the villa's colonnade of square piers
+ *    carrying a balcony on its long sides (m75, m-k2, m9). The low model's
+ *    balustrades became solid parapets, its railings and baluster rows
+ *    moved to the detail model, and the detail balustrades' posts went
+ *    from 0.6 to 1.2 m apart (a rail on posts, not every baluster).
  *  - Colour: the salmon pink of m24 and m5 (restored 2010s), pulled to the
  *    palette's lightness, #e6bcaa; the paler attic storeys #f1dccf (m24,
  *    m30); the cornice red #b86a55 (m30); the
@@ -78,21 +92,34 @@
  *    - m33 Werner Haberkorn / Fotolabor (Museu Paulista), "Prédio Martinelli
  *      e Banco do Estado", 1940s, public domain — the massing from the
  *      Anhangabaú. https://commons.wikimedia.org/wiki/File:Werner_Haberkorn_-_Pr%C3%A9dio_Martinelli_e_Banco_do_Estado_-_S%C3%A3o_Paulo_Fotolabor_1041.jpg
+ *    - m-marbraga marbraga, "Martinelli Building.jpg", CC BY 2.0 (the quoins,
+ *      the console stage, the base balustrade).
+ *      https://commons.wikimedia.org/wiki/File:Martinelli_Building.jpg
+ *    - m-agent Agent010, "Edifício Martinelli1.jpg", CC BY 4.0.
+ *      https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Martinelli1.jpg
+ *    - m-ofsp Wilfredor, "Martinelli Building of Sao Paulo, Brazil.jpg", CC0
+ *      (the shaft's corners and windows). https://commons.wikimedia.org/wiki/File:Martinelli_Building_of_Sao_Paulo,_Brazil.jpg
+ *    - m-k2 Monica Kaneko, "Edifício Martinelli (4857466797).jpg", CC BY-SA
+ *      2.0 (the villa's colonnade and balcony).
+ *      https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Martinelli_(4857466797).jpg
  *  No look-only sources. No commercial imagery. No lidar here.
  *
  * Levels of detail: the low model (under 5,000 triangles) and a detail
  * model (models/sao-paulo-martinelli.detail.glb, from zoom 16).
  *
- * Invented or simplified: the balusters are drawn a bay apart in the low
- * model (as piers), 0.6 m apart in the detail one; the dormers' pediments
- * are plain triangles; the attic's pilasters, the console-stage carving
- * and the clock (a street clock in the square, not on the building) are
- * left out. Doubts: the villa's plan and position; the crowns' storey
+ * Invented or simplified: balustrades are solid parapets in the low model
+ * and a rail on posts 1.2 m apart in the detail one; the dormers'
+ * pediments are plain triangles; the brackets are plain blocks; the
+ * window surrounds, sills and hoods, the console carving, the oculi's
+ * cartouches and the clock (a street clock in the square, not on the
+ * building) are left out (too fine for either model). The villa's
+ * colonnade is drawn on its two long sides only; its pier count is
+ * estimated. Doubts: the villa's plan and position; the crowns' storey
  * heights; the absolute heights on the coarse, steep terrain.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { type XY, capPoly, ccw, cornice, offset, wall } from './atl-flatiron-building'
+import { type XY, at, capPoly, ccw, cornice, ledge, offset, wall } from './atl-flatiron-building'
 import { gridGround, writeLod } from './sao-paulo-copan'
 
 const ID = 'sao-paulo-martinelli'
@@ -129,6 +156,7 @@ const ground = (p: XY) => Math.max(0, RAW(p) - LOW)
 
 const LIFT = 13 // the block's middle stands 13 m over the west end on the map's ground
 const BASE = LIFT + 24, CORNICE = LIFT + 76
+const CONSOLE = 2 * 3.25 // the console stage: the shaft's last two storeys under the main cornice (m9)
 /** The block's axes: its length runs to bearing 121°, its depth to 31°. */
 const U: XY = [0.857, -0.515], VV: XY = [0.515, 0.857]
 
@@ -152,7 +180,7 @@ export function dropInline(ring: XY[], tol: number): XY[] {
 
 type Sizes = { detail: boolean; bay: number; group: number; post: number; arcSegs: number }
 const LOW_LOD: Sizes = { detail: false, bay: 3.3, group: 2, post: 4.5, arcSegs: 4 }
-const DETAIL: Sizes = { detail: true, bay: 2.2, group: 1, post: 0.6, arcSegs: 8 }
+const DETAIL: Sizes = { detail: true, bay: 2.2, group: 1, post: 1.2, arcSegs: 8 }
 
 /** Plan point from the block's own axes: u along bearing 121°, v along 31°. */
 const uv = (u: number, v: number): XY => [u * U[0] + v * VV[0], u * U[1] + v * VV[1]]
@@ -196,11 +224,30 @@ function punched(p: Part, a: XY, b: XY, z0: number, z1: number, pitch: number, w
   for (const c of at) {
     const plan = (sv: number): XY => { const q = P(sv, 0, 0); return [q[0], q[1]] }
     const g = Math.max(ground(plan(c - ww / 2)), ground(plan(c + ww / 2)))
-    for (let z = z0; z + pitch * s.group <= z1 + 0.01; z += pitch * s.group) {
-      const za = z + 0.9, zb = z + (s.group - 1) * pitch + 0.9 + h
-      if (za < g + 1.2) continue // below the street here
+    // the storeys above the street and its shopfront storey here, then their panels, `group` storeys each (the last may be shorter)
+    const floors: number[] = []
+    for (let z = z0; z + 0.9 + h <= z1 + 0.01; z += pitch) if (z + 0.9 >= g + 4.6) floors.push(z)
+    for (let f = 0; f < floors.length; f += s.group) {
+      const za = floors[f] + 0.9, zb = floors[Math.min(floors.length, f + s.group) - 1] + 0.9 + h
       p.quad(P(c - ww / 2, za), P(c + ww / 2, za), P(c + ww / 2, zb), P(c - ww / 2, zb))
     }
+  }
+}
+
+/**
+ * The street storey's shopfronts and doors (m5, m18, m-square): a tall dark
+ * opening a bay, 0.3 to 4 m over the street wherever the street is.
+ */
+function shopfront(p: Part, a: XY, b: XY) {
+  const { L, P } = frame(a, b)
+  if (L < 3) return
+  const { at, w } = bayCentres(L, 3.4, 0.9)
+  const plan = (sv: number): XY => { const q = P(sv, 0, 0); return [q[0], q[1]] }
+  for (const c of at) {
+    const h = w / 2 - 0.45
+    if (h < 0.5) continue
+    const g = Math.max(ground(plan(c - h)), ground(plan(c + h)))
+    p.quad(P(c - h, g + 0.3), P(c + h, g + 0.3), P(c + h, g + 4.0), P(c - h, g + 4.0))
   }
 }
 
@@ -314,12 +361,64 @@ function mansard(slate: Part, win: Part, trim: Part, roof: Part, ring: XY[], z0:
   capPoly(roof, inner, z1, true)
 }
 
-/** Brackets (consoles) under a cornice, one a bay (p83, p98): detail only. */
+/**
+ * The big scroll brackets of the console stage under the main cornice (m9:
+ * about a storey tall, one between each pair of window bays): detail only.
+ */
 function consoles(p: Part, ring: XY[], z: number, s: Sizes) {
   for (let i = 0; i < ring.length; i++) {
     const { L, P } = frame(ring[i], ring[(i + 1) % ring.length])
-    for (const c of bayCentres(L, s.bay / 2, 0.8).at) lump(p, P, c - 0.2, c + 0.2, 0, 0.6, z - 1.6, z, false)
+    if (L < 2.4) continue
+    const { at, w } = bayCentres(L, s.bay, 0.9)
+    const piers = [0.9, ...at.map((c) => c + w / 2)]
+    for (const c of piers) {
+      lump(p, P, c - 0.35, c + 0.35, 0, 0.9, z - 2.6, z, false)
+      p.quad(P(c + 0.35, z - 2.6, 0.9), P(c - 0.35, z - 2.6, 0.9), P(c - 0.35, z - 2.6, 0), P(c + 0.35, z - 2.6, 0)) // underside
+    }
   }
+}
+
+/**
+ * The rusticated quoins at every outer corner of the shaft (m-ofsp,
+ * m-marbraga, m-agent): a proud pier `w` wide each way and `d` out, from
+ * z0 to z1. The detail model adds the long-and-short blocks: a further
+ * proud block every other storey.
+ */
+function quoins(p: Part, ring: XY[], z0: number, z1: number, w: number, d: number, s: Sizes, storey = 3.25) {
+  const n = ring.length
+  const nrm = (t: XY): XY => [t[1], -t[0]]
+  const dir = (a: XY, b: XY): XY => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / L, (b[1] - a[1]) / L] }
+  for (let i = 0; i < n; i++) {
+    const a = ring[(i - 1 + n) % n], q = ring[i], b = ring[(i + 1) % n]
+    const t1 = dir(a, q), t2 = dir(q, b)
+    if (t1[0] * t2[1] - t1[1] * t2[0] < 0.5) continue // only the outer, square-ish corners
+    const l1 = Math.hypot(q[0] - a[0], q[1] - a[1]), l2 = Math.hypot(b[0] - q[0], b[1] - q[1])
+    if (l1 < 2 * w + 0.5 || l2 < 2 * w + 0.5) continue
+    const n1 = nrm(t1), n2 = nrm(t2)
+    const pier = (ww: number, dd: number, za: number, zb: number, top: boolean) => {
+      const A: XY = [q[0] - t1[0] * ww, q[1] - t1[1] * ww], E: XY = [q[0] + t2[0] * ww, q[1] + t2[1] * ww]
+      const B: XY = [A[0] + n1[0] * dd, A[1] + n1[1] * dd], D: XY = [E[0] + n2[0] * dd, E[1] + n2[1] * dd]
+      const C: XY = [q[0] + (n1[0] + n2[0]) * dd, q[1] + (n1[1] + n2[1]) * dd]
+      const line = [A, B, C, D, E]
+      for (let k = 0; k < 4; k++) {
+        const u = line[k], v = line[k + 1]
+        p.quad([u[0], u[1], za], [v[0], v[1], za], [v[0], v[1], zb], [u[0], u[1], zb])
+      }
+      if (top) { p.quad([q[0], q[1], zb], [A[0], A[1], zb], [B[0], B[1], zb], [C[0], C[1], zb]); p.quad([q[0], q[1], zb], [C[0], C[1], zb], [D[0], D[1], zb], [E[0], E[1], zb]) }
+      p.quad([q[0], q[1], za], [C[0], C[1], za], [B[0], B[1], za], [A[0], A[1], za]) // undersides, seen from the street
+      p.quad([q[0], q[1], za], [E[0], E[1], za], [D[0], D[1], za], [C[0], C[1], za])
+    }
+    pier(w, d, z0, z1, true)
+    if (s.detail) for (let z = z0 + storey * 0.25; z + storey * 0.6 < z1; z += storey * 2) pier(w + 0.2, d + 0.12, z, z + storey * 0.6, true)
+  }
+}
+
+/** A solid parapet (the low model's balustrade): a band `h` tall and 0.35 m thick round a ring, `back` in from its edge. */
+function parapet(p: Part, ring: XY[], z: number, h: number, back: number) {
+  const o = offset(ring, -back), i = offset(ring, -back - 0.35)
+  wall(p, o, z, z + h)
+  p.loft([at(i, z + h), at(i, z)])
+  ledge(p, o, i, z + h)
 }
 
 function build(s: Sizes) {
@@ -345,10 +444,21 @@ function build(s: Sizes) {
   }
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i], b = ring[(i + 1) % ring.length]
-    punched(win, a, b, BASE - 7 * BP, BASE - 0.6, BP, 1.5, 2.3, s)
-    punched(win, a, b, BASE + 1.4, SHAFT - 0.4, SP, 1.2, 1.9, s)
+    // the base's windows run down to the street on every side, so the
+    // valley (west) end, where the ground falls away, shows its lower storeys
+    punched(win, a, b, BASE - 11 * BP, BASE - 0.6, BP, 1.5, 2.3, s)
+    punched(win, a, b, BASE + 1.4, CORNICE - CONSOLE - 1.0, SP, 1.2, 1.9, s)
+    // the console stage's two storeys (m9): one panel a bay in the low model, a window a storey in the detail one
+    punched(win, a, b, CORNICE - CONSOLE - 0.4, CORNICE - 0.35, SP, 1.2, 1.9, s)
+    shopfront(win, a, b)
   }
-  // the shaft's top storey between the brackets, and the main cornice in red
+  // the balustrade round the base cornice's walk (m-marbraga, m18): a rail on posts in the detail model, a parapet in the low one
+  if (s.detail) balustrade(pink, pink, ring, BASE + 1.4, 1.0, -0.55, s) // on the cornice's 0.6 m projection
+  else parapet(pink, ring, BASE + 1.4, 0.9, -0.5)
+  // the shaft's corner quoins (m-ofsp, m-marbraga), to the console stage
+  quoins(pink, ring, BASE + 1.4, CORNICE - CONSOLE - 0.9, 1.1, 0.5, s)
+  // the console stage: a string course under it, and its brackets in the detail model (m9)
+  cornice(pink, ring, CORNICE - CONSOLE - 0.9, 0.6, 0.35, null)
   if (s.detail) consoles(pink, ring, CORNICE, s)
   cornice(red, ring, CORNICE, 1.6, 0.9, roof)
   if (s.detail) balustrade(attic, attic, ring, CORNICE + 1.6, 1.1, 0.2, s) // round the cornice's walk (p83)
@@ -363,12 +473,19 @@ function build(s: Sizes) {
     const r = rectUV(u0, u1, v0, v1)
     wall(attic, r, Z0, ZA)
     for (let i = 0; i < 4; i++) arched(win, r[i], r[(i + 1) % 4], Z0 + 0.9, ZA - 0.7, 1.4, s)
+    // the attic's pilasters between the arched windows (m9): detail only
+    if (s.detail) for (let i = 0; i < 4; i++) {
+      const { L, P } = frame(r[i], r[(i + 1) % 4])
+      const { at: cs, w } = bayCentres(L, s.bay, 1.2)
+      for (const c of [1.2, ...cs.map((x) => x + w / 2)]) lump(attic, P, c - 0.22, c + 0.22, 0, 0.18, Z0, ZA, false)
+    }
     cornice(red, r, ZA, 1.0, 0.5, roof)
     const m = rectUV(u0 + 0.1, u1 - 0.1, v0 + 0.1, v1 - 0.1)
     mansard(slate, win, attic, roof, m, ZA + 1.0, ZM, 0.9, s)
     const top = rectUV(u0 + 0.9, u1 - 0.9, v0 + 0.9, v1 - 0.9)
     cornice(red, top, ZM, 0.7, 0.35, roof)
-    balustrade(red, attic, top, ZT, 1.1, 0.0, s)
+    if (s.detail) balustrade(red, attic, top, ZT, 1.1, 0.0, s)
+    else parapet(attic, top, ZT, 1.1, 0.0)
     const fu = [u0 + 1.1, u1 - 1.1], fv = s.detail ? [v0 + 1.1, (v0 + v1) / 2, v1 - 1.1] : [v0 + 1.1, v1 - 1.1]
     for (const uu of fu) for (const vv of fv) finial(attic, uv(uu, vv), ZT, 3.2, s)
     if (s.detail && u1 - u0 > 12) for (const vv of [v0 + 1.1, v1 - 1.1]) finial(attic, uv((u0 + u1) / 2, vv), ZT, 3.2, s)
@@ -378,22 +495,54 @@ function build(s: Sizes) {
   // under a red cornice and a balustrade, and the belvedere over them with
   // its own balustrade and finials, to 105 m.
   const [u0, u1, v0, v1] = TOWERS[2]
+  // Tier 1 (m75, m-k2, m9): its long sides stand back behind a colonnade
+  // of square piers carrying a balcony with a balustrade; tier 2 over it.
+  const ZL = Z0 + 4.2
   const tiers: [XY[], number, number][] = [
-    [rectUV(u0 + 0.6, u1 - 0.6, v0 + 3, v1 - 3), Z0, LIFT + 86],
+    [rectUV(u0 + 2.4, u1 - 2.4, v0 + 3, v1 - 3), Z0, LIFT + 86],
     [rectUV(u0 + 2, u1 - 2, v0 + 8, v1 - 8), LIFT + 87.2, LIFT + 93],
   ]
   for (const [r, za, zb] of tiers) {
     wall(attic, r, za - 0.5, zb)
     for (let i = 0; i < 4; i++) punched(win, r[i], r[(i + 1) % 4], za, zb - 0.6, SP, 1.1, 1.8, { ...s, group: 1 })
     cornice(red, r, zb, 1.2, 0.5, roof)
-    balustrade(attic, attic, offset(r, 0.5), zb + 1.2, 1.0, 0.25, s)
+    if (s.detail) balustrade(attic, attic, offset(r, 0.5), zb + 1.2, 1.0, 0.25, s)
+    else parapet(attic, offset(r, 0.5), zb + 1.2, 1.0, 0.25)
+  }
+  for (const [ua, ub] of [[u0 + 0.6, u0 + 2.4], [u1 - 2.4, u1 - 0.6]]) {
+    const out = ua < (u0 + u1) / 2 ? ua : ub, inn = ua < (u0 + u1) / 2 ? ub : ua
+    // the balcony slab over the colonnade
+    const slab = rectUV(ua, ub, v0 + 3, v1 - 3)
+    wall(attic, slab, ZL, ZL + 0.45)
+    capPoly(roof, slab, ZL + 0.45, true)
+    capPoly(attic, slab, ZL, false)
+    // the piers, about 3 m apart (4.4 m in the low model)
+    const len = v1 - v0 - 6, n = Math.max(2, Math.round(len / (s.detail ? 3.0 : 4.4)))
+    const pu = out + (inn - out) * 0.25
+    for (let k = 0; k <= n; k++) {
+      const vv = v0 + 3 + 0.35 + (k * (len - 0.7)) / n
+      const pr = rectUV(pu - 0.3, pu + 0.3, vv - 0.3, vv + 0.3)
+      wall(attic, pr, Z0, ZL)
+    }
+    // the balcony's balustrade on its outer edge
+    const a = uv(out, out < inn ? v1 - 3 : v0 + 3), b = uv(out, out < inn ? v0 + 3 : v1 - 3)
+    const { L, P } = frame(a, b)
+    const r0 = ZL + 0.45 + (s.detail ? 0.8 : 0), railPart = s.detail ? red : attic
+    lump(railPart, P, 0, L, -0.35, 0, r0, ZL + 1.45)
+    railPart.quad(P(L, r0, -0.35), P(0, r0, -0.35), P(0, ZL + 1.45, -0.35), P(L, ZL + 1.45, -0.35)) // its back
+    if (s.detail) railPart.quad(P(0, r0, 0), P(0, r0, -0.35), P(L, r0, -0.35), P(L, r0, 0)) // and underside
+    if (s.detail) for (let k = 0; k <= Math.round(L / s.post); k++) {
+      const c = Math.min(L - 0.1, Math.max(0.1, (k * L) / Math.round(L / s.post)))
+      lump(attic, P, c - 0.1, c + 0.1, -0.28, -0.08, ZL + 0.45, ZL + 1.25, false)
+    }
   }
   const bu = (u0 + u1) / 2, bv = (v0 + v1) / 2
   const bel = rectUV(bu - 2.6, bu + 2.6, bv - 2.6, bv + 2.6)
   wall(attic, bel, LIFT + 94, LIFT + 100.6)
   for (let i = 0; i < 4; i++) punched(win, bel[i], bel[(i + 1) % 4], LIFT + 94.2, LIFT + 100, 3.2, 1.0, 1.7, { ...s, bay: 2.6, group: 1 })
   cornice(red, bel, LIFT + 100.6, 0.6, 0.35, roof)
-  balustrade(red, attic, offset(bel, 0.35), LIFT + 101.2, 1.0, 0.1, s)
+  if (s.detail) balustrade(red, attic, offset(bel, 0.35), LIFT + 101.2, 1.0, 0.1, s)
+  else parapet(attic, offset(bel, 0.35), LIFT + 101.2, 1.0, 0.1)
   for (const [du, dv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) finial(attic, uv(bu + du * 2.55, bv + dv * 2.55), LIFT + 101.2, 2.8, s) // to 105 m
 
   return [

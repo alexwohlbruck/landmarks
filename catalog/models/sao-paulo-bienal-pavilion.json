@@ -61,8 +61,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:Hall_do_Pavil%C3%A3o_da_Bienal_de_S%C3%A3o_Paulo.jpg",
       "author": "Luisa Panza",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pavilhão da Bienal de São Paulo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pavilh%C3%A3o_da_Bienal_de_S%C3%A3o_Paulo.jpg",
+      "author": "Luisa Panza",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pavilhão Ciccillo Matarazzo Parque Ibirapuera São Paulo 2019-5859.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pavilh%C3%A3o_Ciccillo_Matarazzo_Parque_Ibirapuera_S%C3%A3o_Paulo_2019-5859.jpg",
+      "author": "Paul R. Burley",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pavilhão Ciccillo Matarazzo.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Pavilh%C3%A3o_Ciccillo_Matarazzo.JPG",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Pavilhão Ciccillo Matarazzo, Marquise 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Pavilh%C3%A3o_Ciccillo_Matarazzo,_Marquise_1.JPG",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Ibirapuera, Pavilhão Ciccillo Matarazzo (biennale) 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Ibirapuera,_Pavilh%C3%A3o_Ciccillo_Matarazzo_(biennale)_03.JPG",
+      "author": "Sailko",
+      "license": "CC BY 3.0"
     }
   ],
   "file": "models/sao-paulo-bienal-pavilion.glb",
+  "detail": "models/sao-paulo-bienal-pavilion.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-bienal-pavilion.ts"
 }

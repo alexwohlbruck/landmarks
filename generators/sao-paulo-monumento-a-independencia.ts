@@ -3,7 +3,16 @@
  * CC0-1.0, no textures. bun generators/sao-paulo-monumento-a-independencia.ts
  * Writes models/sao-paulo-monumento-a-independencia.glb (low) and
  * .detail.glb (detail: rounder figures with arms, the horsemen of the
- * bronze frieze in relief, the winged lions' wings, urn and brazier lathes).
+ * bronze frieze in relief, the winged lions' wings, urn and brazier lathes,
+ * the rear trophy relief of a wheel and flags).
+ *
+ * Rework 3 (detail bar): the low model's figures and horses are broadened
+ * (1.35 and 1.25 across) so the crown group reads as a bronze mass at 200 px,
+ * as it does in p3 and p13, instead of as sticks; four more figures fill the
+ * die's cornice (two crouching at the front middle, one each side; p3, p12
+ * show the crowd all round, positions ESTIMATED); the pylons get their
+ * carved capital band (p3); the rear attic's relief is a wheel between fans
+ * of flags (p12) in the detail model.
  *
  * Ettore Ximenes' granite and bronze altar of the nation (1922-26), with
  * Manfredo Manfredi's crypt in the base. Frame: x across the front, y along
@@ -62,6 +71,7 @@
  *  p8 Monumento à Independência- Estátua.JPG — Isangela Borges, CC BY-SA 4.0 (winged lion)
  *  p10 Monumento à Independência 13.jpg — Arimart, CC BY-SA 4.0
  *  p12 Monumento à Independência do Brasil - São Paulo - 20231219141100 - 4.jpg — Ederporto, CC BY-SA 4.0
+ *  p13 Vista aérea do Parque da Independência.jpg — Igor Rando, CC BY-SA 4.0 (aerial from the south)
  * Look-only sources: none. Doubts: the wide plaza stairs and the stepped
  * terraces round the monument belong to the park and are left to the map;
  * the front stair is drawn across the monument's width only.
@@ -78,7 +88,12 @@ const S = -Math.PI / 2, N = Math.PI / 2 // headings: facing south, facing north
 
 function build(D: boolean) {
   const granite = new Part(), trim = new Part(), bronze = new Part()
-  const fig = (x: number, y: number, z: number, h: number, heading: number, pose: Pose = {}) => figure(bronze, frameAt(x, y, z, heading), h, pose, D)
+  // The low model's figures and horses are broadened (BOLD) so the bronze
+  // groups read as masses at phone size, not as sticks (STYLE: crowns get
+  // bolder, not finer); the detail model keeps true proportions.
+  const BOLD = D ? 1 : 1.35
+  const wide = (F: Frame, w: number): Frame => ({ o: F.o, f: [F.f[0] * w, F.f[1] * w, 0], l: [F.l[0] * w, F.l[1] * w, 0], u: F.u })
+  const fig = (x: number, y: number, z: number, h: number, heading: number, pose: Pose = {}) => figure(bronze, wide(frameAt(x, y, z, heading), BOLD), h, pose, D)
 
   // --- Terrace with the crypt inside, and the grand stair on the south.
   const terrace = rect(-18.7, 18.7, -18.6, 5.5)
@@ -155,6 +170,7 @@ function build(D: boolean) {
     const r = rect(x - 1.6, x + 1.6, y - 1.6, y + 1.6)
     bbox(granite, r, LAND, 8.4, 0.3, false)
     ledge(trim, r, 8.1, 0.25, 0.8, true)
+    ledge(trim, r, 7.2, 0.12, 0.45) // the carved capital band (p3)
     if (D) {
       lathe(bronze, x, y, [[0.9, 8.9], [0.75, 9.15], [0.95, 9.35], [1.25, 9.8], [1.15, 9.95]], 14)
       for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + (i * Math.PI) / 2; lump(bronze, frameAt(x + Math.cos(a) * 0.95, y + Math.sin(a) * 0.95, 0, 0), [0, 0, 9.2], 0.22, 6) }
@@ -203,7 +219,26 @@ function build(D: boolean) {
     // Front attic: carved scrolls between two roundels (p7); rear: flags and a wheel (p12).
     fpanel(trim, P.s, 1.0, 11.0, 7.1, 8.4, 0.1)
     fpanel(trim, P.n, 1.0, 11.0, 7.1, 8.4, 0.1)
-    if (D) for (const f of [P.s, P.n]) for (const s of [2.4, 6.0, 9.6]) {
+    if (D) {
+      // Rear: the trophy relief, a wheel between fans of furled flags (p12).
+      const f = P.n, n = 14, c = 6.0, zc = 7.6
+      const ring = (r: number) => Array.from({ length: n }, (_, i) => fp(f, c + r * Math.cos((2 * Math.PI * i) / n), zc + r * Math.sin((2 * Math.PI * i) / n), 0.25))
+      const a = ring(0.35), b = ring(0.65)
+      for (let i = 0; i < n; i++) trim.quad(a[(i + 1) % n], a[i], b[i], b[(i + 1) % n])
+      for (let i = 0; i < 6; i++) {
+        const t = (Math.PI * i) / 6, cs = Math.cos(t) * 0.35, sn = Math.sin(t) * 0.35
+        const sp = [fp(f, c - cs - 0.04 * sn, zc - sn + 0.04 * cs, 0.24), fp(f, c - cs + 0.04 * sn, zc - sn - 0.04 * cs, 0.24), fp(f, c + cs + 0.04 * sn, zc + sn - 0.04 * cs, 0.24), fp(f, c + cs - 0.04 * sn, zc + sn + 0.04 * cs, 0.24)]
+        trim.quad(sp[0], sp[1], sp[2], sp[3]); trim.quad(sp[3], sp[2], sp[1], sp[0]) // both sides: the winding turns with the spoke
+      }
+      for (const e of [-1, 1]) for (let k = 0; k < 3; k++) {
+        // Flag k: staff from the wheel's foot out and up, cloth hanging from it.
+        const ang = 0.35 + k * 0.32, L = 4.2 - k * 0.5
+        const s0 = c + e * 0.4, s1 = c + e * (0.4 + L * Math.cos(ang) * 0.9), z0 = 7.15, z1 = Math.min(8.35, z0 + L * Math.sin(ang) * 0.45)
+        const q = [fp(f, s0, z0, 0.2), fp(f, s1, z1 - 0.35, 0.2), fp(f, s1, z1, 0.2), fp(f, s0, z0 + 0.2, 0.2)]
+        if (e > 0) trim.quad(q[0], q[1], q[2], q[3]); else trim.quad(q[3], q[2], q[1], q[0])
+      }
+    }
+    if (D) for (const f of [P.s]) for (const s of [2.4, 6.0, 9.6]) {
       const r = s === 6.0 ? 0.6 : 0.45, n = 14
       const ring = Array.from({ length: n }, (_, i) => fp(f, s + r * Math.cos((2 * Math.PI * i) / n), 7.75 + r * Math.sin((2 * Math.PI * i) / n), 0.22))
       const c = fp(f, s, 7.75, 0.22)
@@ -236,7 +271,7 @@ function build(D: boolean) {
   {
     const z = 14.6
     // Two horses abreast drawing the chariot, heads up, facing the stair.
-    for (const x of [-0.8, 0.8]) horse(bronze, frameAt(x, -8.8, z, S), 2.9, { rear: 0.22, neck: 0.3 }, D)
+    for (const x of [-0.8, 0.8]) horse(bronze, { ...frameAt(x, -8.8, z, S), l: frameAt(x, -8.8, z, S).l.map((v) => v * (D ? 1 : 1.25)) as V3 }, 2.9, { rear: 0.22, neck: 0.3 }, D)
     // The chariot: its body and, in detail, the wheels.
     bbox(bronze, rect(-1.2, 1.2, -7.4, -5.6), z, z + 1.3, 0.3)
     if (D) for (const e of [-1, 1]) {
@@ -264,6 +299,12 @@ function build(D: boolean) {
     fig(3.2, -4.0, c, 2.6, N + 0.4, { right: [0.1, -0.16, 0.85] })
     if (D) tube(bronze, frameAt(3.2, -4.0, c, N + 0.4), [[0.3, -0.42, 0.2], [0.24, -0.42, 3.4]], [0.04, 0.03], 4)
     fig(0, -4.3, z, 2.6, N, { robe: true, right: [0.15, -0.1, 0.75] })
+    // The crowd is denser than the first pass had it (p3, p13: figures fill the
+    // cornice all round): two crouching at the front middle, one each side.
+    fig(-1.5, -12.9, c, 2.4, S + 0.2, { kneel: true, right: [0.25, -0.1, 0.55] })
+    fig(1.6, -12.9, c, 2.4, S - 0.2, { kneel: true, left: [0.25, 0.1, 0.6] })
+    fig(-3.9, -5.8, c, 2.5, Math.PI + 0.3, { lean: 0.2, left: [0.2, 0.15, 0.6] })
+    fig(3.9, -5.8, c, 2.5, -0.3, { robe: true, right: [0.15, -0.12, 0.95] })
   }
 
   const lit = (_p: V3, n: V3) => (n[2] > 0.7 ? 0.2 : 0.8)

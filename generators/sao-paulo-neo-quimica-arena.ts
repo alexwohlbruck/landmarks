@@ -5,8 +5,11 @@
  *
  * Writes two levels of detail in the same frame: models/sao-paulo-neo-quimica-arena.glb
  * (low) and models/sao-paulo-neo-quimica-arena.detail.glb (from zoom 16: stepped
- * tiers, ribs on the polycarbonate strip, the glass wall's floor lines and
- * every mullion, the trusses' diagonals).
+ * tiers, ribs on the polycarbonate strip, the glass wall's mullions every
+ * 12 m and floor lines, the trusses' diagonals, the lighting gantry under
+ * the opening's edge, the east facade's louvre bands every 3 m, the west
+ * building's end windows per 6 m bay and storey, the east wedges' ground
+ * floor openings).
  *
  * Map frame: x east, y north, z up, metres, bearing 0 (the pitch runs
  * north-south: the roof opening, inner way/327887612 of building
@@ -45,8 +48,8 @@
  * and the west plaza (west, c1: the glass building stands on the plaza at
  * pitch level), and the east side sinks into the higher ground.
  *
- * terrain.ts check (z12): 4,300 of 27,500 m² of tops under the drawn
- * terrain, deepest 8.9 m, all on the east side: the 30 m terrain rises
+ * terrain.ts check (z12): 4,500 of 27,800 m² of tops under the drawn
+ * terrain, deepest 10.0 m (rework 3: the east wedges' low ends), all on the east side: the 30 m terrain rises
  * about 15 m from the west plaza to the east hillside across the site and
  * buries the east stand's lower rows. Kept true to the photos (the field
  * is level from west to east).
@@ -80,6 +83,12 @@
  *    - predio-oeste: Anderson Bueno Pereira, "Arena Corinthians - Prédio
  *      Oeste.jpg", CC BY-SA 4.0: the west building's glass wall at night.
  *      https://commons.wikimedia.org/wiki/File:Arena_Corinthians_-_Pr%C3%A9dio_Oeste.jpg
+ *    - c2: Jorge Morales Piderit, "Arena Corinthians 2.jpg", CC0: inside
+ *      at night: the west stand's tiers, box ring and lighting gantry.
+ *      https://commons.wikimedia.org/wiki/File:Arena_Corinthians_2.jpg
+ *    - tam2: Wagner Tamanaha, "Arena Corinthians (Itaquerao)
+ *      (15501083345).jpg", CC BY-SA 2.0: inside, the south screen on posts.
+ *      https://commons.wikimedia.org/wiki/File:Arena_Corinthians_(Itaquerao)_(15501083345).jpg
  *    - itaquera: ME/Portal da Copa/Juvenal Pereira, "Arena Itaquera.jpg",
  *      CC BY 3.0 BR: the stands under construction (the tiers' rake).
  *      https://commons.wikimedia.org/wiki/File:Arena_Itaquera.jpg
@@ -94,6 +103,22 @@
  * ones on the west (metro); the chord hung on posts under the roof's outer
  * edge over each end stand (metro); the video screens on the end stands'
  * backs (breve: the south one); more window bands in the detail model.
+ *
+ * Rework 3 (the detail bar), from the photos again (metro, estacao, west,
+ * c1, breve, and c2, tam2 below):
+ *  - the east building's ends are the east stand's white-tiled end walls,
+ *    wedges about 22 m high at the facade sloping down to the ground about
+ *    50 m in (metro, estacao: measured against the roof's height in the
+ *    photo), with the stand's grey underside set back above them; before,
+ *    full-height boxes with window bands. The east facade is the grey-white
+ *    louvred wall (estacao), not white with window bands.
+ *  - the west building's tiled ends lean in over the glass: the glass wall
+ *    narrows by 9 m at each end toward the top (west, c1); a dark recessed
+ *    band runs between the building's top and the roof slab (west, c1).
+ *  - the polycarbonate strip round the opening widened to about 18 m on the
+ *    long sides and 6 m on the ends (breve).
+ *  - the low model's mullions moved to the detail model; the low glass is
+ *    one calm sheet. Roof sampled more finely (128 rays).
  *
  * Invented or simplified: the sails are flat planes running out to a point
  * picked by eye; the end-edge chord's depth (9 m) and post count are
@@ -137,7 +162,7 @@ function rake(seat: Part, wall: Part, front: [XY, XY], back: [XY, XY], z0: numbe
 }
 
 type Lod = { n: number; detail: boolean }
-const LOW: Lod = { n: 96, detail: false }
+const LOW: Lod = { n: 128, detail: false }
 const DETAIL: Lod = { n: 192, detail: true }
 
 /** The roof's outer edge (north, sy = 1, or south) at x, read off ROOF. */
@@ -165,7 +190,7 @@ export function build(L: Lod) {
     const r = rIn[k] + f * (rOut[k] - rIn[k]), x = Math.cos(p) * r, y = Math.sin(p) * r
     return [x, y, ZR(x) + dz] as V3
   })
-  const F = [0, 0.12, 0.4, 0.7, 1]
+  const F = [0, 0.2, 0.45, 0.72, 1] // the first ring is the ribbed polycarbonate strip: about 18 m wide on the long sides, 6 m on the ends (breve)
   const tops = F.map((f) => ringAt(f, SLAB / 2)), bots = F.map((f) => ringAt(f, -SLAB / 2))
   for (let i = 0; i < F.length - 1; i++) {
     strip(i === 0 ? band : white, tops[i], tops[i + 1], () => [0, 0, 1], true)
@@ -182,6 +207,9 @@ export function build(L: Lod) {
       beam(white, [[a[0], a[1], a[2] + 0.15], [b[0], b[1], b[2] + 0.15]], 0.5, 0.3, [0, 0, 1])
     }
   }
+
+  // the lighting gantry hung under the opening's edge (c2, tam2: a ring of floodlights) in the detail model
+  if (D) beam(white, [...bots[0], bots[0][0]].map((q) => [q[0], q[1], q[2] - 0.9] as V3), 0.9, 0.7, [0, 0, 1])
 
   // --- Trusses under the opening's edges: lower chords 5 m under the slab, posts between (lestenorte, jung3).
   const chord = (a: XY, b: XY, m: number, side: V3, drop: number) => {
@@ -209,16 +237,31 @@ export function build(L: Lod) {
   const gys = Array.from({ length: gm + 1 }, (_, i) => -wy + (2 * wy * i) / gm)
   // the recessed dark ground floor, following the glass wall's curve a metre behind its foot
   strip(dark, gys.map((y) => [gx(y, 5) + 1, y, 0] as V3), gys.map((y) => [gx(y, 5) + 1, y, 5] as V3), () => [-1, 0, 0], false, true)
-  const zTop = ZR(WX) - SLAB / 2
-  strip(glass, gys.map((y) => [gx(y, 5), y, 5] as V3), gys.map((y) => [gx(y, zTop) - 0.0, y, zTop] as V3), () => [-1, 0, 0.05], false, false)
-  // mullions every 12 m (6 m in detail) and floor lines (detail), standing just proud of the glass
-  for (let i = 0; i <= gm; i += D ? 1 : 2) {
-    const y = gys[i]
+  const zTop = ZR(WX) - SLAB / 2, zG = zTop - 1.8
+  // The glass narrows toward the top: the white-tiled ends lean in over it (west, c1: the joint between
+  // glass and tile runs up and inward), so the glass's ends are a slanted line, WEDGE m in at the top.
+  const WEDGE = 9
+  const gTop = gys.map((y) => y * (1 - WEDGE / wy))
+  strip(glass, gys.map((y) => [gx(y, 5), y, 5] as V3), gTop.map((y) => [gx(y, zG), y, zG] as V3), () => [-1, 0, 0.05], false, false)
+  for (const sy of [-1, 1]) {
+    const m = 4
+    const slant = Array.from({ length: m + 1 }, (_, i) => { const t = i / m, y = sy * (wy - WEDGE * t), z = 5 + (zG - 5) * t; return [gx(y, z) - 0.06, y, z] as V3 })
+    const end = slant.map((q) => [gx(sy * wy, q[2]) - 0.06, sy * wy, q[2]] as V3)
+    if (sy > 0) strip(stone, slant, end, () => [-1, 0, 0], false, false)
+    else strip(stone, end, slant, () => [-1, 0, 0], false, false)
+  }
+  // the dark recessed band between the building's top and the roof slab (west, c1), over a pale soffit
+  strip(stone, gys.map((y) => [gx(y, zG) + 1.4, y, zG] as V3), gys.map((y) => [gx(y, zG), y, zG] as V3), () => [0, 0, -1], false, true)
+  strip(dark, gys.map((y) => [gx(y, zG) + 1.4, y, zG] as V3), gys.map((y) => [gx(y, zG) + 1.4, y, zTop + 0.2] as V3), () => [-1, 0, 0], false, true)
+  // mullions every 12 m and floor lines (detail only: the low model keeps the glass one calm sheet)
+  if (D) for (let i = 0; i <= gm; i += 2) {
+    const y = gys[i], yt = gTop[i]
     if (Math.abs(y) > wy - 2) continue
-    beam(stone, [[gx(y, 5) - 0.25, y, 5], [gx(y, zTop) - 0.25, y, zTop]], 0.5, 0.4, [-1, 0, 0])
+    beam(stone, [[gx(y, 5) - 0.25, y, 5], [gx(yt, zG) - 0.25, yt, zG]], 0.5, 0.4, [-1, 0, 0])
   }
   if (D) for (const z of [9.5, 14, 18.5, 23]) {
-    beam(stone, gys.map((y) => [gx(y, z) - 0.2, y, z] as V3), 0.35, 0.3, [0, 0, 1])
+    const k = (z - 5) / (zG - 5)
+    beam(stone, gys.map((y) => { const yy = y * (1 - (WEDGE / wy) * k); return [gx(yy, z) - 0.2, yy, z] as V3 }), 0.35, 0.3, [0, 0, 1])
   }
   // the white-tiled end walls and the building's inner face behind the stands
   for (const sy of [-1, 1]) {
@@ -232,15 +275,28 @@ export function build(L: Lod) {
   // window bands on those ends (metro: the west building's north end; predio-oeste)
   for (const sy of [-1, 1]) for (const [z0, z1] of D ? [[8, 11], [13, 16], [18, 21], [23, 26]] : [[8, 12], [17, 21]]) {
     const y = sy * (sy > 0 ? 112.05 : 111.05)
-    face(dark, [[WX + 5, y, z0], [-93, y, z0], [-93, y, z1], [WX + 5, y, z1]], [0, sy, 0])
+    // grouped bands in the low model, a panel per 6 m bay and storey in the detail model
+    const bays: Array<[number, number]> = D ? Array.from({ length: 6 }, (_, i) => [WX + 5 + i * 6.2, WX + 5 + i * 6.2 + 5] as [number, number]) : [[WX + 5, -93]]
+    for (const [xa, xb] of bays) face(dark, [[xa, y, z0], [xb, y, z0], [xb, y, z1], [xa, y, z1]], [0, sy, 0])
   }
   box(stone, -150, WX, -14, 16, 0, 7)
 
-  // --- The east building: white panels with window bands.
-  const EX = 130, ey0 = -82, ey1 = 81
-  face(white, [[EX, ey0, 0], [EX, ey1, 0], [EX, ey1, ZR(EX) - SLAB / 2], [EX, ey0, ZR(EX) - SLAB / 2]], [1, 0, 0])
-  for (const [z0, z1] of D ? [[5, 8], [10, 13], [15, 18], [20, 23]] : [[9, 13], [19, 23]]) face(dark, [[EX + 0.05, ey0 + 6, z0], [EX + 0.05, ey1 - 6, z0], [EX + 0.05, ey1 - 6, z1], [EX + 0.05, ey0 + 6, z1]], [1, 0, 0])
-  for (const y of [ey0, ey1]) face(white, [[80, y, 0], [EX, y, 0], [EX, y, ZR(EX) - SLAB / 2], [80, y, ZR(80) - SLAB / 2]], [0, Math.sign(y), 0])
+  // --- The east building: a grey-white louvred wall under the roof's fascia (estacao), and at each end the
+  // east stand's white-tiled end wall, a wedge high at the facade and sloping down toward the pitch (metro,
+  // estacao, breve), with the stand's grey underside showing above it, set back, up to the roof.
+  const EX = 130, ey0 = -82, ey1 = 81, zE = 22
+  face(stone, [[EX, ey0, 0], [EX, ey1, 0], [EX, ey1, ZR(EX) - SLAB / 2], [EX, ey0, ZR(EX) - SLAB / 2]], [1, 0, 0])
+  if (D) for (let z = 3; z < ZR(EX) - SLAB / 2 - 1; z += 3) beam(white, [[EX + 0.2, ey0 + 1, z], [EX + 0.2, ey1 - 1, z]], 0.35, 0.3, [1, 0, 0])
+  for (const y of [ey0, ey1]) {
+    const sy = Math.sign(y), yi = y - sy * 3
+    face(stone, [[80, y, 0], [EX, y, 0], [EX, y, zE], [80, y, 3]], [0, sy, 0])
+    face(stone, [[80, y, 3], [EX, y, zE], [EX, yi, zE], [80, yi, 3]], [-0.35, 0, 1])
+    face(seats, [[80, yi, 3], [EX, yi, zE], [EX, yi, ZR(EX) - SLAB / 2], [80, yi, ZR(80) - SLAB / 2]], [0, sy, 0])
+    if (D) for (let x = 86; x < EX - 4; x += 7) {
+      const zt = 3 + ((zE - 3) * (x + 4 - 80)) / (EX - 80) - 1.5
+      if (zt > 4) face(dark, [[x, y + sy * 0.05, 1.5], [x + 4, y + sy * 0.05, 1.5], [x + 4, y + sy * 0.05, Math.min(zt, 2.5 + zt / 2)], [x, y + sy * 0.05, Math.min(zt, 2.5 + zt / 2)]], [0, sy, 0])
+    }
+  }
 
   // --- The sloping "sails" at the four corners (metro: the grey one over the east end of the north stand and
   // the ribbed one over its west end): planes closing the gap from the roof's outer edge down to the back of

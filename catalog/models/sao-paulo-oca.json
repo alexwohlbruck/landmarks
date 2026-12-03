@@ -74,8 +74,22 @@
       "url": "https://commons.wikimedia.org/wiki/File:At_Ibirapuera_Park_2023_134.jpg",
       "author": "Mike Peel",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "At Ibirapuera Park 2023 133.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Ibirapuera_Park_2023_133.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "A Oca Ibirapuera 2008.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Oca_Ibirapuera_2008.jpg",
+      "author": "Sérgio Valle Duarte",
+      "license": "CC BY 3.0"
     }
   ],
   "file": "models/sao-paulo-oca.glb",
+  "detail": "models/sao-paulo-oca.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-oca.ts"
 }

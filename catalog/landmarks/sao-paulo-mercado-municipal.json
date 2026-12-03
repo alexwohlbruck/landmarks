@@ -2,6 +2,8 @@
   "id": "sao-paulo-mercado-municipal",
   "name": "Mercado Municipal de São Paulo",
   "model": "sao-paulo-mercado-municipal",
+  "detail": "models/sao-paulo-mercado-municipal.detail.glb",
+  "detailZoom": 16,
   "place": "sao-paulo",
   "lng": -46.629421,
   "lat": -23.541739,

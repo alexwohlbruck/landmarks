@@ -3,7 +3,19 @@
  * textures. bun generators/sao-paulo-museu-paulista.ts
  * Writes models/sao-paulo-museu-paulista.glb (low) and .detail.glb (detail:
  * round columns with capitals, balusters, the wing loggias' small columns,
- * urns, the parapet cresting, archivolts and window cornices).
+ * urns, the parapet and ridge cresting, archivolts and window cornices, the
+ * wing roofs' ribs, the portico's rusticated piers and window aedicules).
+ *
+ * Rework 3 (detail bar), from the aerial p14: the end pavilions carry big
+ * grey hipped roofs with a short cresting ridge and a dormer front and back
+ * (the old model had a small 2.6 m pyramid; ridge ESTIMATED 3.2 m over the
+ * roof deck, the aerial shows the slope but gives no height); the front
+ * pavilion has a low grey hip behind the pediment, kept under its apex as
+ * the ground photos show no roof over it; the flanking sections have low
+ * grey hips behind their parapets; the wing roofs show three transverse
+ * ribs (detail). From p1: the portico's ground-floor piers are banded and
+ * the upper windows stand in aedicules with small columns and a cartouche
+ * under each oculus (detail).
  *
  * Frame: x along the 123 m front (model east), y across it, the garden
  * front and its portico facing +y; placed at bearing 355, so the front
@@ -67,6 +79,7 @@
  *  p9 Museu do Ipiranga (4267840826).jpg — Rodrigo Soldon, CC BY 2.0
  *  p11 Museu do Ipiranga (4267830292).jpg — Rodrigo Soldon, CC BY 2.0
  *  p13 Museu do Ipiranga, noturna 1.jpg — Victor Sounds, CC BY-SA 2.0
+ *  p14 Parque da Independência - vista aerea.jpg — Webysther, CC BY-SA 4.0 (aerial from the north)
  * Look-only sources: none.
  */
 import { Part, type V3 } from './mesh'
@@ -198,6 +211,38 @@ function build(D: boolean) {
     else farch(trim, f, s, w + 0.7, z0, zs, 0.05, AR)
   }
 
+  /** A hipped roof over q from z, rise high, its ridge (ridge long) along the axis. */
+  const hipRoof = (q: Rect, z: number, rise: number, axis: 'x' | 'y', ridge: number) => {
+    const cx = (q.x0 + q.x1) / 2, cy = (q.y0 + q.y1) / 2, h = ridge / 2
+    const A: V3 = axis === 'x' ? [cx - h, cy, z + rise] : [cx, cy - h, z + rise]
+    const B: V3 = axis === 'x' ? [cx + h, cy, z + rise] : [cx, cy + h, z + rise]
+    const k: V3[] = [[q.x0, q.y0, z], [q.x1, q.y0, z], [q.x1, q.y1, z], [q.x0, q.y1, z]]
+    if (axis === 'x') {
+      roof.quad(k[0], k[1], B, A); roof.quad(k[2], k[3], A, B); roof.tri(k[1], k[2], B); roof.tri(k[3], k[0], A)
+    } else {
+      roof.quad(k[1], k[2], B, A); roof.quad(k[3], k[0], A, B); roof.tri(k[2], k[3], B); roof.tri(k[0], k[1], A)
+    }
+  }
+  /** The iron cresting along a ridge (detail): small cream blocks on a bar. */
+  const ridgeCrest = (a0: number, a1: number, c: number, z: number, axis: 'x' | 'y') => {
+    const R = (u0: number, u1: number, v0: number, v1: number) => (axis === 'x' ? rect(u0, u1, v0, v1) : rect(v0, v1, u0, u1))
+    box(trim, R(a0 - 0.1, a1 + 0.1, c - 0.06, c + 0.06), z - 0.1, z + 0.08)
+    const n = Math.max(2, Math.round((a1 - a0) / 0.5))
+    for (let i = 0; i <= n; i++) {
+      const u = a0 + ((a1 - a0) * i) / n
+      box(trim, R(u - 0.06, u + 0.06, c - 0.06, c + 0.06), z, z + 0.5, { top: true })
+    }
+  }
+  /** A small gabled dormer on a slope facing ±y, its sill at z. */
+  const dormer = (x: number, y: number, dir: number, z: number) => {
+    const r = rect(x - 1.0, x + 1.0, y - 0.8, y + 0.8)
+    box(wall, r, z - 1.0, z + 1.1, { top: false }) // its foot runs down into the slope
+    const F = faces(r), f = dir > 0 ? F.n : F.s
+    fgable(roof, f, -0.15, 2.15, z + 1.1, 0.65, -1.75, 0.15, true)
+    fpanel(win, f, 0.6, 1.4, z + 0.1, z + 0.95, 0.06)
+    if (D) fgable(trim, f, -0.2, 2.2, z + 1.05, 0.7, 0.0, 0.18)
+  }
+
   // --- Wings: arched windows below, the open arched loggia above, five bays.
   for (const r of sym(21.3, 44.6, -10.1, 5.3)) {
     base(r, 12.3)
@@ -210,6 +255,23 @@ function build(D: boolean) {
     roof.quad(k[2], k[3], rA, rB)
     roof.tri(k[1], k[2], rB)
     roof.tri(k[3], k[0], rA)
+    // The roof's three transverse ribs over the cross walls (aerial p14), and a
+    // cresting along the ridge.
+    if (D) {
+      for (const u of [0.25, 0.5, 0.75]) {
+        const x = q.x0 + (q.x1 - q.x0) * u, w = 0.15, hh = (q.y1 - q.y0) / 2
+        for (const e of [-1, 1]) {
+          const y0 = ym + e * hh, y1 = ym
+          const P = (xx: number, yy: number, zz: number): V3 => [xx, yy, zz]
+          const lift = 0.18, za = zr, zb = zr + rise
+          const a = P(x - w, y0, za + lift), b = P(x + w, y0, za + lift), c = P(x + w, y1, zb + lift), d = P(x - w, y1, zb + lift)
+          if (e > 0) roof.quad(a, b, c, d); else roof.quad(b, a, d, c)
+          const a0 = P(x - w, y0, za), b0 = P(x + w, y0, za), c0 = P(x + w, y1, zb), d0 = P(x - w, y1, zb)
+          if (e > 0) { roof.quad(a0, a, d, d0); roof.quad(b, b0, c0, c) } else { roof.quad(a, a0, d0, d); roof.quad(b0, b, c, c0) }
+        }
+      }
+      ridgeCrest(rA[0], rB[0], ym, zr + rise, 'x')
+    }
     const F = faces(r)
     const L = len(F.n), P0 = 0.4, pitch = (L - 2 * P0) / 5
     for (const f of [F.n, F.s]) {
@@ -268,18 +330,20 @@ function build(D: boolean) {
     // Urns: at the four corners and over the middle bay's pilasters, front and back.
     const cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2
     for (const y of [r.y0 + 0.5, r.y1 - 0.5]) for (const x of [r.x0 + 0.5, cx - 3.0, cx + 3.0, r.x1 - 0.5]) urn(x, y, 17.3)
-    // Pyramidal lantern roof (OSM 17.7 over the parapet).
-    const q = rect(cx - 3.4, cx + 3.4, cy - 3.3, cy + 3.3), z = 16.3
-    box(roof, q, z, z + 1.0, { top: false })
-    const c: V3 = [cx, cy, z + 2.6]
-    const k: V3[] = [[q.x0, q.y0, z + 1.0], [q.x1, q.y0, z + 1.0], [q.x1, q.y1, z + 1.0], [q.x0, q.y1, z + 1.0]]
-    for (let i = 0; i < 4; i++) roof.tri(k[i], k[(i + 1) % 4], c)
+    // The grey slate hipped roof over the whole pavilion, a short ridge along
+    // the front with a cresting, a dormer on the garden and rear slopes (aerial p14).
+    const q = rect(r.x0 + 0.7, r.x1 - 0.7, r.y0 + 0.7, r.y1 - 0.7)
+    hipRoof(q, 16.3, 3.2, 'x', 2.0)
+    if (D) ridgeCrest(cx - 1.0, cx + 1.0, cy, 19.5, 'x')
+    for (const e of [-1, 1]) dormer(cx, e > 0 ? q.y1 - 1.6 : q.y0 + 1.6, e, 17.4)
   }
 
   // --- Flanking sections of the centre: one bay in an arched niche between pilasters.
   for (const r of sym(12.5, 21.3, -11.6, 6.8)) {
     base(r, 16.8)
     top(r, 16.8, 0.9)
+    // A low grey hip behind the parapet (aerial p14).
+    hipRoof(rect(r.x0 + 0.6, r.x1 - 0.6, r.y0 + 0.6, r.y1 - 0.6), 16.9, 1.7, 'y', 10.8)
     const F = faces(r)
     for (const f of [F.n, F.s]) {
       const L = len(f), m = L / 2
@@ -343,6 +407,8 @@ function build(D: boolean) {
     for (const s of [6.5, 12.75, 19.0]) doorway(P.n, s, 2.6, PLINTH, 6.0)
     for (const s of [3.0, 9.6, 15.9, 22.5]) {
       fblock(trim, P.n, s - 1.0, s + 1.0, PLINTH, 6.3, 0, 0.12, { top: false })
+      // Rusticated pier: banded joints (p1).
+      if (D) for (let z = PLINTH + 0.6; z < 6.0; z += 0.75) fblock(trim, P.n, s - 1.05, s + 1.05, z, z + 0.2, 0.12, 0.18, { bottom: true })
       if (D) {
         fpanel(wall, P.n, s - 0.6, s + 0.6, 3.6, 5.2, 0.16)
         fgable(trim, P.n, s - 0.75, s + 0.75, 5.3, 0.45, 0.12, 0.3)
@@ -356,6 +422,11 @@ function build(D: boolean) {
     const W = faces(wallR)
     for (const s of [5.4, 12.05, 18.7]) {
       square(W.n, s, 1.9, 8.0, 11.0)
+      if (D) {
+        // The window's aedicule: a small column each side, a cartouche under the oculus (p1).
+        for (const e of [-1, 1]) engaged(W.n, s + e * 1.45, 7.9, 11.0, 0.17)
+        fblock(trim, W.n, s - 0.6, s + 0.6, 11.3, 11.9, 0, 0.25)
+      }
       oculus(W.n, s, 12.4, 0.75)
       if (D) archivolt(W.n, s, 11.9, 1.75, 0.3, 0.06)
       else farch(trim, W.n, s, 4.1, 11.9, 11.9, 0.04, AR)
@@ -374,8 +445,10 @@ function build(D: boolean) {
       fgable(trim, E.n, -0.3, 25.6, 16.95, 3.4, 0.0, 0.45)
       fgable(wall, E.n, 1.2, 24.1, 17.35, 2.55, 0.15, 0.2)
     }
-    // Front pavilion roof behind the pediment.
-    box(roof, rect(-11.3, 11.8, 6.8, 12.8), 17.2, 17.6)
+    // Front pavilion roof: a grey hip behind the pediment, its ridge below the
+    // pediment's apex (aerial p14).
+    box(roof, rect(-11.3, 11.8, 6.8, 12.8), 17.2, 17.4, { top: false })
+    hipRoof(rect(-11.3, 11.8, 6.8, 12.8), 17.4, 1.5, 'x', 17.1)
     // The front stair from the garden terrace, between two cheek plinths (p11).
     const nSteps = D ? 9 : 3, run = 4.5 / nSteps
     for (let i = 0; i < nSteps; i++) {

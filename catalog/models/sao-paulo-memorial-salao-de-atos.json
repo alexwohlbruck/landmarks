@@ -85,6 +85,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina.jpg",
       "author": "Daniel Pêssego",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Salão de Atos 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Sal%C3%A3o_de_Atos_01.JPG",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Memorial da América Latina (17167426580).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_da_Am%C3%A9rica_Latina_(17167426580).jpg",
+      "author": "Núcleo Editorial",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/sao-paulo-memorial-salao-de-atos.glb",

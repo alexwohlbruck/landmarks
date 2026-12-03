@@ -67,6 +67,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:2018-12-06_-_Pinacoteca_de_S%C3%A3o_Paulo_-_01.jpg",
       "author": "Oleg Yunakov",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pinacoteca do Estado - Fachada Luz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pinacoteca_do_Estado_-_Fachada_Luz.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
     }
   ],
   "file": "models/sao-paulo-pinacoteca.glb",

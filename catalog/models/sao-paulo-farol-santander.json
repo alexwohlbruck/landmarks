@@ -68,8 +68,22 @@
       "url": "https://commons.wikimedia.org/wiki/File:Farol_Santander_(2021)_2.jpg",
       "author": "Hedestad",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altino Arantes Building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altino_Arantes_Building.jpg",
+      "author": "Dornicke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Farol Santander (2021) 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Farol_Santander_(2021)_5.jpg",
+      "author": "Hedestad",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sao-paulo-farol-santander.glb",
+  "detail": "models/sao-paulo-farol-santander.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-farol-santander.ts"
 }

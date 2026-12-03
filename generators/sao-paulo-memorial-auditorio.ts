@@ -2,126 +2,177 @@
  * Auditório Simón Bolívar, Memorial da América Latina, São Paulo —
  * procedural, CC0-1.0, no textures. bun generators/sao-paulo-memorial-auditorio.ts
  * Writes models/sao-paulo-memorial-auditorio.glb (low) and .detail.glb
- * (detail: the glazing's mullions, finer curves, the canopy wall's
- * triangular openings).
+ * (detail: the end glazing in bays with a transom, the canopy wall's round
+ * windows and triangular openings, the vault rims' and annex's copings,
+ * finer curves).
  *
- * Oscar Niemeyer, 1989; rebuilt after the 2013 fire. Twin concrete shells
- * side by side, "a re-reading of Pampulha" (pt.wikipedia, "Memorial da
- * América Latina"). Frame: x along the shells (placed at bearing 13, so x
- * points 103°, the glazed entrance ends at -x, the stage at +x), y across.
- * Anchor -46.662064, -23.526836, inside the OSM outline way/171487631.
+ * Oscar Niemeyer, 1989; rebuilt after the 2013 fire. Frame: x east-south-east
+ * (placed at bearing 13, so x points 103°), y across; anchor -46.662064,
+ * -23.526836, inside the OSM outline way/171487631.
  *
- * From the OSM outline, in this frame: the north side straight at y 33.6,
- * x -52..42; the south side slanting from y -43 (x -42) to -21 (x 48); the
- * west entrance canopy x -59..-46, y -19..6; the rounded stage end x 44..60,
- * y -4..14. Two equal parabolic shells side by side, each 38 m across and
- * 25 m high, meeting in a valley at half height (p1, p2: seen end-on, the
- * valley half way up); the south shell is shorter where the outline's south
- * side cuts in. Heights ESTIMATED from p1, p2 and the aerial p3 (OSM's
- * 7.8 m is not the shells' height).
+ * Massing (rework 3). The aerial p3 shows THREE long concrete vaults side by
+ * side, not two: their crowns and the two deep valleys between them run the
+ * whole length, and each vault's east end is a dark recessed arch. From the
+ * ground only two arches show at once (p1, p2, p6), the third hidden behind.
+ * The OSM outline, turned onto the Memorial's grid (bearing 96°, the line of
+ * the pmsp-traced neighbours way/320839647 and way/320729084, so the vaults'
+ * axis is 7° off this frame's x), is a symmetric trapezoid with square ends:
+ * 93 m long (axis -47.5..45.5), 79.6 m across at the west end and 55.5 m at
+ * the east. So the vaults taper: each keeps its parabolic section and shrinks
+ * by 0.70 from west to east, which matches the crowns sinking eastward in p3
+ * and p6. Section, ESTIMATED: each vault 32.1 m across at its springing,
+ * 21 m high at the west end (14.6 m at the east), the valleys at 0.45 of the
+ * height; heights from p3 (scaled against the 42 m Parlatino) and p6 (a
+ * person at the rim's foot). OSM's 7.8 m is not the vaults' height.
  *
  * Forms from the photos:
- * - the shells are bare concrete, a shade greyer than white, with a thick
- *   edge round each end; the ends are dark glass set back about 1.5 m,
- *   with vertical mullions (p1, p2);
- * - the third vault the article mentions is the entrance canopy (p4): a
- *   white shell springing from the ground on one side and arching over to
- *   a free edge, open beneath, before a white wall pierced with small
- *   triangular openings. Which side it springs from is ESTIMATED (south).
+ * - the vaults are bare grey concrete with a thick rim round each end; the
+ *   ends are dark glass set back about 1.5 m, in tall bays with one transom
+ *   (p1, p2, p6);
+ * - the entrance canopy at the west end (p4, p5; the OSM block in front of
+ *   the middle vault, 10 m by 25 m): a white shell springing from the ground
+ *   on one side and arching over to a free edge, open beneath, over a curved
+ *   white wall with round windows and a row of small triangular openings.
+ *   Which side it springs from is ESTIMATED (south);
+ * - the east annex (the rounded OSM block beyond the middle vault's east end):
+ *   a white box about 10 m tall, seen in p3 standing before the east arches.
  *
- * Colours: grey concrete shells, white canopy and stage drum, dark glass
- * in the shells' ends. Night: the ends glow, the shells are floodlit.
+ * Colours: grey concrete vaults, white canopy, wall and annex, dark glass in
+ * the vaults' ends. Night: the ends glow, the vaults are floodlit.
  *
  * Photos (Wikimedia Commons; evidence):
  *  p1 Auditório Simón Bolívar 01.jpg — Dornicke, public domain
  *  p2 Auditório Simón Bolívar 02.jpg — Dornicke, public domain
  *  p3 Memorial da América Latina em São Paulo Brasil.jpg — Ana Paula Hirama, CC BY-SA 2.0 (aerial)
  *  p4 Auditório Simon Bolívar (Memorial da América Latina) (5613976861).jpg — paulisson miura, CC BY 2.0
- * Look-only sources: none. Doubts: shell height and the stage end are
- * estimated; the shells may taper toward the stage; the canopy's size
- * follows the OSM block, its height (7.5 m) is estimated from p4.
+ *  p5 Memorial da América Latina. (46709677245).jpg — Governo do Estado de São Paulo, CC BY 2.0
+ *  p6 Visita técnica às obras de restauro do auditório do Memorial da América Latina (31086414980).jpg — Governo do Estado de São Paulo, CC BY 2.0
+ * Look-only sources: none. Doubts: the vaults' heights and the taper are
+ * estimated (the taper follows the OSM outline and p3); the canopy's springing
+ * side; the annex's height and walls (no photo shows it close).
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { barrel, bbox, cylinder, finishModel, sheet } from './sao-paulo-ipiranga-west-kit'
-import { faceOf, fp } from './berlin-kit'
+import { barrel, finishModel, prism, type XY } from './sao-paulo-ipiranga-west-kit'
 
 const ID = 'sao-paulo-memorial-auditorio'
-const S = 38, H = 25, C = 13.5, MID = 1.1
+// The vaults' own axes: a along the vaults (bearing 96°), v across, both in metres.
+const TURN = (7 * Math.PI) / 180, CT = Math.cos(TURN), ST = Math.sin(TURN)
+const R = (a: number, v: number): [number, number] => [a * CT - v * ST, a * ST + v * CT]
+const A0 = -47.5, A1 = 45.5, KE = 55.5 / 79.6, V0 = 0.2
+const S = 32.1, D = 23.8, H = 21 // springing span, spacing, west-end height
+const k = (a: number) => 1 + ((a - A0) / (A1 - A0)) * (KE - 1)
 
-function build(D: boolean) {
-  const shellP = new Part(), white = new Part(), glass = new Part(), frame = new Part()
-  const NP = D ? 26 : 14
+function build(DET: boolean) {
+  const shell = new Part(), white = new Part(), glass = new Part(), frame = new Part()
+  const z = (u: number) => H * (1 - ((2 * u) / S) ** 2)
 
-  /** One shell centred at cy, from x0 to x1; its inner side stops in the valley at y = MID unless `full`. */
-  const shell = (cy: number, x0: number, x1: number, full: boolean, skip: [boolean, boolean]) => {
-    const z = (y: number) => Math.max(0, H * (1 - (2 * (y - cy) / S) ** 2))
-    const north = cy + S / 2, south = cy - S / 2
-    const ya = cy > MID ? north : full ? north : MID, yb = cy > MID ? (full ? south : MID) : south
-    barrel({ shell: shellP, rim: shellP, glass, frame: D ? frame : null, map: (a, u, zz) => [a, u, zz], u0: ya, u1: yb, z, ends: [() => x0, () => x1], n: NP, rows: D ? 10 : 5, rimT: 0.8, set: 1.5, grid: 2.0, skip })
-  }
-  shell(MID + C, -52, 16, false, [false, true])
-  shell(MID + C, 16, 42, true, [true, false])
-  shell(MID - C, -44, 16, false, [false, false])
-  {
-    // Glass in the north shell's open inner half at x = 16, over the south shell's end.
-    const cy = MID + C, z = (y: number) => Math.max(0, H * (1 - (2 * (y - cy) / S) ** 2))
-    const n = D ? 10 : 5, x = 16 + 1.5, nn: V3 = [-1, 0, 0]
-    for (let k = 0; k < n; k++) {
-      const ya = MID - ((MID - (cy - S / 2)) * k) / n, yb = MID - ((MID - (cy - S / 2)) * (k + 1)) / n
-      const A: V3 = [x, ya, 0], B: V3 = [x, yb, 0], Cc: V3 = [x, yb, Math.max(0, z(yb) - 0.8)], E: V3 = [x, ya, Math.max(0, z(ya) - 0.8)]
-      if (E[2] <= 0 && Cc[2] <= 0) continue
-      glass.tri(A, B, Cc, undefined, undefined, undefined, [nn, nn, nn])
-      glass.tri(A, Cc, E, undefined, undefined, undefined, [nn, nn, nn])
+  // --- The three tapering vaults, each stopped in the valleys where it meets its neighbours.
+  for (const [uc, u0, u1] of [[D, -D / 2, S / 2], [0, -D / 2, D / 2], [-D, -S / 2, D / 2]] as [number, number, number][]) {
+    const map = (a: number, u: number, zz: number): V3 => {
+      const kk = k(a), [x, y] = R(a, V0 + (uc + u) * kk)
+      return [x, y, zz * kk]
     }
+    barrel({
+      shell, rim: shell, glass, frame: DET ? frame : null, map, u0, u1, z, ends: [() => A0, () => A1],
+      n: DET ? 26 : 16, rows: DET ? 10 : 6, rimT: 0.9, set: 3.0, grid: 3.2,
+    })
   }
 
-  // --- The entrance canopy: a white shell springing from the ground on the south and arching to a free edge (p4).
+  // --- The entrance canopy before the middle vault's west end (p4, p5), on the OSM block.
+  const P = (a: number, v: number, zz: number): V3 => { const [x, y] = R(a, v); return [x, y, zz] }
   {
-    const x0 = -59.6, x1 = -46.0, ys = -19.6, yn = 6.6, top = 7.5
-    const n = D ? 18 : 9
-    const prof: [number, number][] = Array.from({ length: n + 1 }, (_, k) => {
-      const t = k / n, a = (Math.PI * 0.62) * t // a quarter-and-a-bit of an ellipse, ending past the crown
-      return [ys + ((yn - ys) * (1 - Math.cos(a))) / (1 - Math.cos(Math.PI * 0.62)), top * Math.sin(a)]
+    const a0 = -57.6, a1 = -47.2, vs = -12.4, vn = 12.4, top = 7.5, T = 0.5
+    const n = DET ? 20 : 10, sweep = Math.PI * 0.62
+    const prof: [number, number][] = Array.from({ length: n + 1 }, (_, j) => {
+      const t = Math.sin(sweep * (j / n)), c = 1 - Math.cos(sweep * (j / n))
+      return [vs + ((vn - vs) * c) / (1 - Math.cos(sweep)), top * t]
     })
-    const rows: V3[][] = [x0, (x0 + x1) / 2, x1].map((x) => prof.map(([y, z]) => [x, y, Math.max(0, z)] as V3))
-    sheet(white, rows, [(x0 + x1) / 2, ys, 40])
-    // Its edges: a thick lip along the free edge and the two ends.
-    const T = 0.5
-    const last = prof[n]
-    bbox(white, { x0, x1, y0: last[0] - T, y1: last[0] + 0.05 }, last[1] - 0.6, last[1] + 0.05, 0.15, true)
-    for (const [x, f] of [[x0, -1], [x1, 1]] as [number, number][]) {
-      const nn: V3 = [f, 0, 0]
-      for (let k = 0; k < n; k++) {
-        const [ya, za] = prof[k], [yb, zb] = prof[k + 1]
-        const A: V3 = [x, ya, Math.max(0, za)], B: V3 = [x, yb, Math.max(0, zb)], Cc: V3 = [x, yb, Math.max(0, zb - T)], E: V3 = [x, ya, Math.max(0, za - T)]
-        white.tri(A, B, Cc, undefined, undefined, undefined, [nn, nn, nn])
-        white.tri(A, Cc, E, undefined, undefined, undefined, [nn, nn, nn])
+    const as = DET ? [a0, (a0 * 2 + a1) / 3, (a0 + a1 * 2) / 3, a1] : [a0, (a0 + a1) / 2, a1]
+    const rows: V3[][] = as.map((a) => prof.map(([v, zz]) => P(a, v, Math.max(0, zz))))
+    // The skin, both sides.
+    const out = P((a0 + a1) / 2, vs, 40)
+    const sub = (p: V3, q: V3): V3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]]
+    for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < n; j++) {
+      const A = rows[i][j], B = rows[i + 1][j], C = rows[i + 1][j + 1], E = rows[i][j + 1]
+      const u = sub(B, A), w = sub(E, A)
+      let nn: V3 = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
+      const l = Math.hypot(...nn) || 1
+      nn = [nn[0] / l, nn[1] / l, nn[2] / l]
+      if (nn[0] * (out[0] - A[0]) + nn[1] * (out[1] - A[1]) + nn[2] * (out[2] - A[2]) < 0) nn = [-nn[0], -nn[1], -nn[2]]
+      const m: V3 = [-nn[0], -nn[1], -nn[2]]
+      white.tri(A, B, C, undefined, undefined, undefined, [nn, nn, nn]); white.tri(A, C, E, undefined, undefined, undefined, [nn, nn, nn])
+      white.tri(A, C, B, undefined, undefined, undefined, [m, m, m]); white.tri(A, E, C, undefined, undefined, undefined, [m, m, m])
+    }
+    // The thick edges: the free edge's lip and the two ends.
+    const q = (A: V3, B: V3, C: V3, E: V3, nn: V3) => { white.tri(A, B, C, undefined, undefined, undefined, [nn, nn, nn]); white.tri(A, C, E, undefined, undefined, undefined, [nn, nn, nn]) }
+    const [lv, lz] = prof[n], nN: V3 = [-ST, CT, 0]
+    q(P(a1, lv, lz), P(a0, lv, lz), P(a0, lv, lz - (DET ? 0.7 : 0.6)), P(a1, lv, lz - (DET ? 0.7 : 0.6)), nN)
+    for (const [a, f] of [[a0, -1], [a1, 1]] as [number, number][]) {
+      const nn: V3 = [f * CT, f * ST, 0]
+      for (let j = 0; j < n; j++) {
+        const [va, za] = prof[j], [vb, zb] = prof[j + 1]
+        const s = f < 0 ? [P(a, vb, zb), P(a, va, za), P(a, va, Math.max(0, za - T)), P(a, vb, Math.max(0, zb - T))] : [P(a, va, za), P(a, vb, zb), P(a, vb, Math.max(0, zb - T)), P(a, va, Math.max(0, za - T))]
+        q(s[0], s[1], s[2], s[3], nn)
       }
     }
-    // The wall under it, pierced with small triangular openings (p4).
-    bbox(white, { x0: x1 - 0.6, x1: x1 + 0.4, y0: -14.0, y1: 4.0 }, 0, 4.2, 0.15)
-    const f = faceOf([x1 - 0.6, 4.0], [x1 - 0.6, -14.0])
-    const holes = D ? 9 : 5
-    for (let i = 0; i < holes; i++) {
-      const s = 1.5 + (15.0 * i) / (holes - 1), w = 0.55
-      glass.tri(fp(f, s - w, 3.4, 0.05), fp(f, s + w, 3.4, 0.05), fp(f, s, 2.5, 0.05))
+    // The curved wall beneath, bulging west (p4), 4.4 m high.
+    const nw = DET ? 16 : 8, wv0 = -10, wv1 = 9, wh = 4.4
+    const wa = (v: number) => -49.0 - 2.6 * (1 - (((v - (wv0 + wv1) / 2) / ((wv1 - wv0) / 2)) ** 2))
+    const wall: XY[] = []
+    for (let j = 0; j <= nw; j++) { const v = wv0 + ((wv1 - wv0) * j) / nw; wall.push(R(wa(v), v)) }
+    for (let j = nw; j >= 0; j--) { const v = wv0 + ((wv1 - wv0) * j) / nw; wall.push(R(wa(v) + 0.5, v)) }
+    prism(white, wall, 0, wh)
+    // Round windows (p4): dark discs on the wall's face; in detail a row of small triangles above them.
+    const disc = (v: number, zc: number, r: number, m: number) => {
+      const a = wa(v) - 0.04, nrm: V3 = [-CT, -ST, 0]
+      for (let i = 0; i < m; i++) {
+        const t0 = (2 * Math.PI * i) / m, t1 = (2 * Math.PI * (i + 1)) / m
+        const c = P(a, v, zc), p0 = P(a, v + r * Math.cos(t0), zc + r * Math.sin(t0)), p1 = P(a, v + r * Math.cos(t1), zc + r * Math.sin(t1))
+        glass.tri(c, p1, p0, undefined, undefined, undefined, [nrm, nrm, nrm])
+      }
+    }
+    const holes = DET ? [-7.5, -5, -2.5, 2.5, 5, 7.5] : [-6, -2.5, 2.5, 6]
+    for (const v of holes) disc(v, 2.2, DET ? 0.6 : 0.7, DET ? 12 : 8)
+    if (DET) {
+      const nrm: V3 = [-CT, -ST, 0]
+      for (let i = 0; i < 13; i++) {
+        const v = wv0 + 1.2 + ((wv1 - wv0 - 2.4) * i) / 12, a = wa(v) - 0.04, w = 0.35
+        glass.tri(P(a, v - w, 3.9), P(a, v, 3.25), P(a, v + w, 3.9), undefined, undefined, undefined, [nrm, nrm, nrm])
+      }
     }
   }
 
-  // --- The rounded stage end.
-  bbox(white, { x0: 40, x1: 50, y0: -4, y1: 14 }, 0, 14, 0.4)
-  cylinder(white, 50, 5, 9, 0, 14, D ? 28 : 16, true)
+  // --- The east annex beyond the middle vault's end (OSM; p3): a rounded white box.
+  {
+    const m = DET ? 14 : 8, ac = 54.7, ar = 5.1, cv = -1.6, bv = 8.9
+    // A stadium (straight east and west sides, round north and south ends) and its neck to the vault.
+    const end = (cy: number, f0: number) => Array.from({ length: m + 1 }, (_, i) => {
+      const f = f0 + (Math.PI * i) / m
+      return R(ac + ar * Math.cos(f), cy + ar * Math.sin(f))
+    })
+    const ring: XY[] = [R(44.6, -2.7), R(ac - ar, -2.7), ...end(cv - (bv - ar), Math.PI), ...end(cv + (bv - ar), 0), R(ac - ar, 3.5), R(44.6, 3.5)]
+    const hA = 8
+    prism(white, ring, 0, hA)
+    if (DET) {
+      // A coping lip round its top.
+      const lip: XY[] = ring.map(([x, y]) => {
+        const [cx, cy] = R(ac, cv), dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy) || 1
+        return [x + (dx / l) * 0.25, y + (dy / l) * 0.25] as XY
+      })
+      prism(white, lip, hA - 0.6, hA + 0.15)
+    }
+  }
 
   const lit = (_p: V3, n: V3) => (n[2] > 0.8 ? 0.15 : 0.55)
   return [
-    { part: shellP, material: { ...finish('niemeyer-concrete', 0xdcd9d1), floodlight: lit } },
+    { part: shell, material: { ...finish('niemeyer-concrete', 0xdcd9d1), floodlight: lit } },
     { part: white, material: { ...finish('niemeyer-white', 0xf4f1ea), floodlight: lit } },
     { part: glass, material: { ...PALETTE.window, color: 0x4a4f57 } },
     { part: frame, material: finish('glazing-frame', 0x8a9096) },
   ]
 }
 
-const extras = { bearing: 13, osm: 'way/171487631', footprint: [119, 79], height: H }
+const extras = { bearing: 13, osm: 'way/171487631', footprint: [119, 80], height: H }
 await finishModel(ID, 'Auditório Simón Bolívar', build(false), extras, 5000)
 await finishModel(ID, 'Auditório Simón Bolívar', build(true), extras, 40000, true)

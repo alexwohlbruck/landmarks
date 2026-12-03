@@ -80,8 +80,34 @@
       "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo_01.jpg",
       "author": "Dornicke",
       "license": "Public domain"
+    },
+    {
+      "title": "Obelisco de São Paulo 2019 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo_2019_05.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Obelisco de São Paulo 2019 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo_2019_07.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Obelisco Mausoléo aos Heróis de 1932.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_Mausol%C3%A9o_aos_Her%C3%B3is_de_1932.jpg",
+      "author": "Sérgio Valle Duarte",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Obelisco de São Paulo 2019 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Obelisco_de_S%C3%A3o_Paulo_2019_08.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sao-paulo-obelisco.glb",
+  "detail": "models/sao-paulo-obelisco.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-obelisco.ts"
 }

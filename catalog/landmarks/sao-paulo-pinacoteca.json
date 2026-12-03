@@ -2,6 +2,8 @@
   "id": "sao-paulo-pinacoteca",
   "name": "Pinacoteca do Estado de São Paulo",
   "model": "sao-paulo-pinacoteca",
+  "detail": "models/sao-paulo-pinacoteca.detail.glb",
+  "detailZoom": 16,
   "place": "sao-paulo",
   "lng": -46.633915,
   "lat": -23.534289,

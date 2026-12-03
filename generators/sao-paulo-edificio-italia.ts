@@ -9,60 +9,91 @@
  * lng -46.6435766, lat -23.5455295. Bearing 0: the plans are the OSM
  * rings, turned into metres about the anchor.
  *
- * Identity, in order: the slender lens-shaped tower, rounded at both
- * ends, much taller than anything round it; the close grid of concrete
- * fins and spandrels over the whole skin, warm grey-brown; the Terraço
- * Itália at the top, a glazed restaurant floor set in under a thin roof;
- * the antenna mast on the roof; the low Circolo Italiano podium wrapped
- * round the west and north of the tower.
+ * Feature list (the detail bar), each tied to its photos:
+ *  Identity
+ *  1. The slender lens-shaped tower, rounded at both ends, much taller than
+ *     anything round it (i1, i61, i6): both models.
+ *  2. The close grid of concrete fins and storey spandrels over the whole
+ *     skin, warm grey-brown, with dark glass and pale shutters mixed (i8,
+ *     i47, i17): low as panels two bays by two storeys, the concrete
+ *     between them standing for the fins; detail a window a storey per
+ *     1.3 m bay between proud fins, about one in seven dark glass.
+ *  3. The Terraço Itália on top (i8, i17, i47): a solid parapet band flush
+ *     with the skin, pierced by a row of square openings; behind it a
+ *     glazed restaurant box under a thin roof over the south end, with an
+ *     open terrace round it, and a grey metal-clad volume with a sloped
+ *     upper face over the north. Both models; the openings, the terrace's
+ *     glass rail (a rail on posts), the box's posts and the clad volume's
+ *     window strip in the detail model only.
+ *  4. The lattice antenna mast with its dishes (i17, i47, o6): both; the
+ *     bracing and the panel antennas round its head in the detail model.
+ *  5. The east spine (i1, i5, i9): a proud strip of square glazed panels
+ *     up the east side, stopping about 21 m under the roof: both; panels
+ *     three storeys tall in the low model, one per storey and 1.5 m in the
+ *     detail model.
+ *  Secondary
+ *  6. The pilotis: the two storeys over the podium set back on round
+ *     columns about 5 m apart, under a solid band (i61, i3): both.
+ *  7. The Circolo Italiano podium (i61, i3, i6): a glazed ground floor and
+ *     a first-floor window band round the curved north front, a terrace
+ *     with planters, a set-back glazed top storey, and the parapet rising
+ *     to a prow over the north front with the "CIRCOLO ITALIANO" board
+ *     (a plain board, no lettering): both; mullions about every 2.5 m in
+ *     the detail model.
+ *  8. The roof garden round the tower's foot (i61, estimated): both.
+ *  9. The five flags before the pilotis (i3, i61): detail only, pale (the
+ *     model has no spare material for their colours).
+ *  Left out: the bronze horse before the pilotis (about 3 m, its artist not
+ *  confirmed from an open source, so it can't be credited), the air
+ *  conditioners and the corrugation on the clad volume (too small).
  *
  * Evidence
  *  - Plans: the tower, OSM way/251211619 (building:part, height 168,
- *    levels 46); the podium, way/421215400 (building:part, height 14.2),
- *    which wraps the tower's west and north; the outline over both,
- *    way/421215442. The Terraço parts way/457506927–932 (min_height 158,
- *    height 163–165) lie inside the tower's top.
+ *    levels 46), whose bump on the east side between (10.74, 1.47) and
+ *    (7.90, -8.30) is the spine, drawn as its own prism with the shaft's
+ *    wall straight behind it; the podium, way/421215400 (building:part,
+ *    height 14.2), which wraps the tower's west and north; the outline over
+ *    both, way/421215442. The Terraço parts way/457506927–932 (min_height
+ *    158, height 163–165) lie inside the tower's top.
  *  - Heights: 165 m (pt.wikipedia "Edifício Itália"), 46 storeys; OSM
- *    168 with the roof structures. The office floors stop at 158 m and
- *    the Terraço runs 158–165 m (OSM parts). The map's Mapterhorn terrain
- *    is z12 only here (z13–z15 return 404) and falls about 14 m from the
- *    south end to the north; y = 0 is the lowest ground (north). Every OSM
- *    height is taken above the ground at the tower's middle, which the
- *    terrain puts 7 m above the north end (estimated), so the roof is at
- *    172 m here; the south end sinks into the slope.
- *  - The top: i17, i47 and o6 show the glazed Terraço floor set back under
- *    a thin roof slab, a smaller glazed pavilion over it, a plant house,
- *    and the square antenna lattice with its dishes (measured from i17,
- *    i47 and o6: 12 m from the Terraço roof to the lattice top). Drawn as
- *    a four-legged lattice tapering 3.2 m to 1.6 m, banded by platforms
- *    (braced in the detail model), with dishes hung round its upper half.
- *  - The facade: i3, i12, i47, o6: a close grid of fins and spandrels, one
- *    window a storey (3.43 m: 46 storeys in 158 m), about 1.3 m wide.
- *    Drawn with a proud fin every bay and a window a storey per bay in the
- *    detail model (and a proud sill a storey); the low model keeps a fin
- *    every 2.6 m and a window two storeys tall per 2.6 m bay. The windows,
- *    many with pale shutters (i61), read warm grey, so they are a grey
- *    window variant.
- *  - The tower's foot: i61 shows the two storeys over the podium standing
- *    back on round pilotis, so the tower reads as lifted off the Circolo.
- *    Drawn as the skin set 2.2 m in with columns round it.
+ *    168 with the roof structures. The office floors stop at 158 m under
+ *    the parapet and the Terraço runs 158–163.5 m (OSM parts; i47: the
+ *    box stands about 1.5 storeys over the parapet). The map's Mapterhorn
+ *    terrain is z12 only here and falls about 14 m from the south end to
+ *    the north; y = 0 is the lowest ground (north). Every OSM height is
+ *    taken above the ground at the tower's middle, which the terrain puts
+ *    7 m above the north end (estimated); the south end sinks into the
+ *    slope.
+ *  - The top (rework 3): i8, i17 and i47 show no second glazed pavilion
+ *    over the Terraço, which the earlier model had, but a glazed box over
+ *    the south end and a lower grey clad volume over the north, with the
+ *    plant and the antenna on the box's roof; i1 (from the north) shows
+ *    the clad volume's slope rising to the box. Which end is which is read
+ *    from i1 and i17 (taken from the Copan, south-west); the split at the
+ *    lens's middle third is estimated. The antenna: 12 m from the Terraço
+ *    roof to the lattice top (measured from i17, i47 and o6), a
+ *    four-legged lattice tapering 3.2 m to 1.6 m.
+ *  - The facade: i8, i17, i47: one window a storey (3.43 m: 46 storeys in
+ *    158 m), bays about 1.3 m. The windows read warm grey (many pale
+ *    shutters), so most are a grey window variant.
  *  - Colour: the warm grey-brown concrete (i1, i47), pulled to the
- *    palette's lightness, #d2c7b8; the windows the palette's slate.
- *  - The podium: i3, i6 and i61 (the Circolo Italiano front, curved at the
- *    north): a glazed ground floor, a pale band with the first floor's
- *    window band, then a terrace with planting behind its parapet and a
- *    glazed top storey set back about 2.4 m; the sign "CIRCOLO ITALIANO"
- *    on the terrace parapet over the north front (a plain box, STYLE.md).
- *    The roof garden: beds round the tower's foot on the podium roof, in
- *    muted green (estimated: i61 shows the planting over the parapet,
- *    no aerial was found).
+ *    palette's lightness, #d2c7b8; the glass the palette's slate.
  *  - Photos (EVIDENCE):
  *    - i1 Wilfredor, "Circolo Italiano Building in São Paulo.jpg", CC0.
  *      https://commons.wikimedia.org/wiki/File:Circolo_Italiano_Building_in_S%C3%A3o_Paulo.jpg
  *    - i3 Dornicke (Lucas B. Salles), "Edifício Itália, SP.jpg", public
  *      domain. https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_It%C3%A1lia,_SP.jpg
+ *    - i5 Paul R. Burley, "Edifício Itália São Paulo 2017-12114.jpg",
+ *      CC BY-SA 4.0 (the east spine, from below).
+ *      https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_It%C3%A1lia_S%C3%A3o_Paulo_2017-12114.jpg
  *    - i6 Slyronit, "Edificio Italia, Sao Paulo.jpg", CC BY-SA 4.0.
  *      https://commons.wikimedia.org/wiki/File:Edificio_Italia,_Sao_Paulo.jpg
+ *    - i8 paulisson miura, "Edifício Itália (8576576952).jpg", CC BY 2.0
+ *      (the top, close).
+ *      https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_It%C3%A1lia_(8576576952).jpg
+ *    - i9 Paul R. Burley, "Edifício Itália São Paulo 2017-12109.jpg",
+ *      CC BY-SA 4.0 (the spine over the podium).
+ *      https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_It%C3%A1lia_S%C3%A3o_Paulo_2017-12109.jpg
  *    - i12 Felipe Mostarda, "Itália Building in São Paulo (By Felipe
  *      Mostarda).JPG", CC BY-SA 3.0.
  *      https://commons.wikimedia.org/wiki/File:It%C3%A1lia_Building_in_S%C3%A3o_Paulo_(By_Felipe_Mostarda).JPG
@@ -79,13 +110,14 @@
  * Levels of detail: the low model (under 5,000 triangles) and a detail
  * model (models/sao-paulo-edificio-italia.detail.glb, from zoom 16).
  *
- * Invented or simplified: in the low model the windows are two storeys a
- * panel; the dishes' count and places, the pilotis' spacing and the
- * roof-garden beds are estimated; the sign has no lettering; the Fazzini
- * horse and the flags are left out; the podium's windows start at the
- * map's ground on its uphill (south) side. Doubts: the absolute roof
- * height over the sloping, coarse terrain; the plant house and the
- * pavilion's sizes (estimated from i47 and o6).
+ * What still differs from the photos: the box's roof and the clad volume
+ * share the palette's pale roof grey, where the photos show a dark roof
+ * slab and weathered grey metal; the spine's panels are the palette's
+ * glass, a little bluer than the greenish grey of i1; the dishes' count
+ * and places, the pilotis' spacing, the roof-garden beds and the spine's
+ * top height are estimated; the podium's windows start at the map's
+ * ground on its uphill (south) side. Doubts: the absolute roof height
+ * over the sloping, coarse terrain.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish, windowVariant } from './palette'
@@ -149,7 +181,11 @@ const LOW = Math.min(...[...TOWER, ...PODIUM].map(RAW))
 const ground = (p: XY) => Math.max(0, RAW(p) - LOW)
 
 const LIFT = 7 // OSM heights are over the tower's middle, 7 m above the north end
-const BODY = 158 + LIFT, TERRACE = 165 + LIFT, PODIUM_TOP = 14.2 + LIFT
+const BODY = 158 + LIFT, PODIUM_TOP = 14.2 + LIFT
+/** The Terraço (o6, i8, i17, i47): the glazed restaurant box's roof, and the grey clad volume's top. */
+const BOX_TOP = 163.5 + LIFT, CLAD_TOP = 162.5 + LIFT
+/** The east spine stops about 21 m under the roof (i1, measured; perspective makes it ±3 m). */
+const SPINE_TOP = BODY - 21
 
 /** Points every `step` metres round a closed ring. */
 export function resample(ring: XY[], step: number): XY[] {
@@ -221,125 +257,232 @@ function dish(p: Part, c: V3, dir: XY, r: number, n: number) {
   }
 }
 
+/** A closed box between z0 and z1 over a 4-corner ccw rect. */
+function box(p: Part, r: XY[], z0: number, z1: number, top: Part = p) {
+  wall(p, r, z0, z1)
+  capPoly(top, r, z1, true)
+}
+
+// The lens's long axis runs at bearing 11°: u across it (east), v along it (north).
+const AX: XY = [0.191, 0.982], AU: XY = [0.982, -0.191]
+const ax = (u: number, v: number): XY => [0.5 + u * AU[0] + v * AX[0], 0.5 + u * AU[1] + v * AX[1]]
+const vOf = (p: XY) => (p[0] - 0.5) * AX[0] + (p[1] - 0.5) * AX[1]
+const rect = (u0: number, u1: number, v0: number, v1: number) => ccw([ax(u0, v0), ax(u1, v0), ax(u1, v1), ax(u0, v1)])
+
+/** The part of a ring on one side of v = s (Sutherland–Hodgman), north when `north`. */
+function clipV(ring: XY[], s: number, north: boolean): XY[] {
+  const keep = (p: XY) => (north ? vOf(p) >= s : vOf(p) <= s)
+  const out: XY[] = []
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], b = ring[(i + 1) % ring.length], ka = keep(a), kb = keep(b)
+    if (ka) out.push(a)
+    if (ka !== kb) {
+      const t = (s - vOf(a)) / (vOf(b) - vOf(a))
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])
+    }
+  }
+  return out
+}
+
+// The east spine: the OSM tower ring's bump between these two corners is a
+// full-height strip of square glazed panels standing proud of the fins (i9,
+// i5, i1). The shaft's own wall runs straight across behind it.
+const S0 = TOWER.findIndex((p) => p[0] === 10.74 && p[1] === 1.47)
+if (S0 < 0) throw new Error('the spine corner (10.74, 1.47) is missing from TOWER')
+const SHAFT: XY[] = [...TOWER.slice(0, S0 + 1), TOWER[TOWER.length - 1]]
+const SPINE: XY[] = TOWER.slice(S0)
+/** The Terraço splits at v = -8: the glazed box to the south, the clad volume to the north. */
+const SPLIT = -8
+
 type Sizes = { detail: boolean; bay: number; floors: number; dishN: number }
 const LOW_LOD: Sizes = { detail: false, bay: 2.6, floors: 2, dishN: 8 }
-const DETAIL: Sizes = { detail: true, bay: 1.3, floors: 1, dishN: 14 }
+const DETAIL: Sizes = { detail: true, bay: 1.3, floors: 1, dishN: 12 }
 const FLOOR = 3.43 // 46 storeys in 158 m (OSM, pt.wikipedia)
+
+/** A repeatable 0..1 hash, for which windows show pale shutters. */
+const hash = (i: number, k: number) => {
+  const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453
+  return x - Math.floor(x)
+}
 
 function build(s: Sizes) {
   const skin = new Part(), win = new Part(), tw = new Part(), roof = new Part(), metal = roof, stone = new Part(), garden = new Part()
 
-  // --- The tower: smooth skin, resampled so each facet is one bay (1.3 m,
+  // --- The shaft: smooth skin, resampled so each facet is one bay (1.3 m,
   // the real window; two to a facet in the low model).
-  const ring = resample(ccw(TOWER), s.bay)
+  const ring = resample(ccw(SHAFT), s.bay)
   const n = ring.length
   const outN = ring.map((q, i) => {
     const a = ring[(i - 1 + n) % n], b = ring[(i + 1) % n], ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey) || 1
     return [ey / l, -ex / l] as XY
   })
-  // The pilotis storeys over the podium (p67): the skin stands back 2.2 m
-  // on round columns, so the tower reads as lifted off the Circolo.
-  const PIL0 = PODIUM_TOP, PIL1 = PODIUM_TOP + 2 * FLOOR
+  const spine = ccw(simplify(SPINE, 0.35))
+  const spineHalo = offset(spine, 0.3)
+  const behindSpine = (a: XY, b: XY) => inside([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], spineHalo)
+
+  // The pilotis storeys over the podium (i61): the skin stands back
+  // 2.2 m on round columns about 5 m apart, and a solid band (i61, i3) closes
+  // the grid's foot over them.
+  const PIL0 = PODIUM_TOP, PIL1 = PODIUM_TOP + 2 * FLOOR, WIN0 = PIL1 + 2.4, WIN1 = BODY - 1.6
   const core = offset(ring, -2.2)
   smoothWall(skin, ring, 0, PIL0)
   capPoly(roof, ring, PIL0, true)
   smoothWall(skin, core, PIL0, PIL1)
   capPoly(skin, ring, PIL1, false) // the soffit under the lifted skin
-  smoothWall(skin, ring, PIL1, BODY)
-  const colEvery = s.detail ? 4 : 8
+  smoothWall(skin, ring, PIL1, BODY + 1.0) // up to the parapet's top
+  const colEvery = s.detail ? 4 : 2
   for (let i = 0; i < n; i += colEvery) {
+    if (behindSpine(ring[i], ring[(i + 1) % n])) continue
     const c: XY = [ring[i][0] - outN[i][0] * 0.9, ring[i][1] - outN[i][1] * 0.9]
     smoothWall(skin, circle(c, 0.6, s.detail ? 12 : 8), PIL0, PIL1)
   }
 
-  // The fin grid: a window a storey in each bay, between proud vertical
-  // concrete fins at every bay, and (detail) a proud sill a storey.
+  // The grid: one window a storey in each 1.3 m bay between concrete fins
+  // (detail, the fins proud, the windows mixing dark glass and the pale
+  // shutters i8 and i47 show); two bays and two storeys a panel in the low
+  // model, the concrete between the panels standing for the fins.
   const floors: number[] = []
-  for (let z = PIL1; z + FLOOR <= BODY - 0.5; z += FLOOR) floors.push(z)
+  for (let z = WIN0; z + FLOOR <= WIN1 + 0.01; z += FLOOR) floors.push(z)
   for (let i = 0; i < n; i++) {
-    const a = ring[i], b = ring[(i + 1) % n]
-    for (let k = 0; k + s.floors <= floors.length; k += s.floors) panel(tw, a, b, 0.12, floors[k] + 0.95, floors[k] + s.floors * FLOOR - 0.35)
-  }
-  const FD = 0.45, FW = s.detail ? 0.22 : 0.32
-  for (let i = 0; i < n; i++) {
-    const q = ring[i], o = outN[i], t: XY = [-o[1], o[0]], h = FW / 2
-    const A: XY = [q[0] - t[0] * h, q[1] - t[1] * h], B: XY = [q[0] + t[0] * h, q[1] + t[1] * h]
-    const C: XY = [B[0] + o[0] * FD, B[1] + o[1] * FD], D: XY = [A[0] + o[0] * FD, A[1] + o[1] * FD]
-    for (const [P, Q] of [[A, D], [D, C], [C, B]] as [XY, XY][]) skin.quad([P[0], P[1], PIL1], [Q[0], Q[1], PIL1], [Q[0], Q[1], BODY], [P[0], P[1], BODY])
-    skin.quad([D[0], D[1], BODY], [A[0], A[1], BODY], [B[0], B[1], BODY], [C[0], C[1], BODY])
+    const a = ring[i], b = ring[(i + 1) % n], hid = behindSpine(a, b)
+    for (let k = 0; k + s.floors <= floors.length; k += s.floors) {
+      if (hid && floors[k] + s.floors * FLOOR < SPINE_TOP + 0.5) continue
+      const z0 = floors[k] + 0.75, z1 = floors[k] + s.floors * FLOOR - 0.2
+      if (s.detail) panel(hash(i, k) < 0.15 ? win : tw, a, b, 0.15, z0, z1)
+      else panel(tw, a, b, 0.28, z0, z1)
+    }
   }
   if (s.detail) {
-    const sill = offset(ring, 0.25)
-    for (const z of floors) {
-      skin.loft([sill.map(([x, y]) => [x, y, z + 0.6] as V3), sill.map(([x, y]) => [x, y, z + 0.95] as V3), ring.map(([x, y]) => [x, y, z + 0.95] as V3)])
+    const FD = 0.4, FW = 0.24
+    for (let i = 0; i < n; i++) {
+      const q = ring[i], o = outN[i], t: XY = [-o[1], o[0]], h = FW / 2
+      const A: XY = [q[0] - t[0] * h, q[1] - t[1] * h], B: XY = [q[0] + t[0] * h, q[1] + t[1] * h]
+      const C: XY = [B[0] + o[0] * FD, B[1] + o[1] * FD], D: XY = [A[0] + o[0] * FD, A[1] + o[1] * FD]
+      const z0 = behindSpine(ring[(i - 1 + n) % n], q) || behindSpine(q, ring[(i + 1) % n]) ? SPINE_TOP : WIN0
+      for (const [P, Q] of [[A, D], [D, C], [C, B]] as [XY, XY][]) skin.quad([P[0], P[1], z0], [Q[0], Q[1], z0], [Q[0], Q[1], WIN1], [P[0], P[1], WIN1])
+      skin.quad([D[0], D[1], WIN1], [A[0], A[1], WIN1], [B[0], B[1], WIN1], [C[0], C[1], WIN1])
     }
   }
 
-  // --- The Terraço: a glazed floor set 1 m in, under a thin roof slab that
-  // comes back out past the skin; a glazed pavilion and the plant house on
-  // top (o6, i17, i47).
-  const inner = offset(ring, -1.0)
-  wall(skin, inner, BODY, BODY + 0.9) // a sill under the glass
-  for (let i = 0; i < inner.length; i++) panel(win, inner[i], inner[(i + 1) % inner.length], 0, BODY + 0.9, TERRACE - 1.3, 0.04)
-  if (s.detail) for (let i = 0; i < inner.length; i += 2) {
-    // the glazing's mullions
-    const q = inner[i], o = outN[i]
-    member(metal, [q[0] + o[0] * 0.1, q[1] + o[1] * 0.1, BODY + 0.9], [q[0] + o[0] * 0.1, q[1] + o[1] * 0.1, TERRACE - 1.3], 0.12)
+  // --- The east spine: a proud strip of square panels in grey frames.
+  {
+    box(skin, spine, PIL0, SPINE_TOP, roof)
+    for (let i = 0; i < spine.length; i++) {
+      const a = spine[i], b = spine[(i + 1) % spine.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      if (L < 1.2 || inside([(a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.2 / L, (a[1] + b[1]) / 2 - (b[0] - a[0]) * 0.2 / L], ring)) continue
+      const cols = s.detail ? Math.max(1, Math.round(L / 1.5)) : 1
+      for (let c = 0; c < cols; c++) {
+        const p0: XY = [a[0] + ((b[0] - a[0]) * c) / cols, a[1] + ((b[1] - a[1]) * c) / cols]
+        const p1: XY = [a[0] + ((b[0] - a[0]) * (c + 1)) / cols, a[1] + ((b[1] - a[1]) * (c + 1)) / cols]
+        const m = s.detail ? 0.1 : 0.35
+        if (s.detail) for (const z of floors) { if (z + FLOOR <= SPINE_TOP) panel(win, p0, p1, m, z + 0.12, z + FLOOR - 0.12) }
+        else for (let k = 0; k + 3 <= floors.length && floors[k + 3 - 1] + FLOOR <= SPINE_TOP; k += 3) panel(win, p0, p1, m, floors[k] + 0.3, floors[k] + 3 * FLOOR - 0.3)
+      }
+    }
   }
-  capPoly(roof, ring, BODY, true) // the terrace floor's edge, round the glazing
-  const lip = offset(ring, 0.5)
-  wall(skin, lip, TERRACE - 1.3, TERRACE)
-  capPoly(skin, lip, TERRACE - 1.3, false)
-  capPoly(roof, lip, TERRACE, true)
-  // the axis of the lens: bearing 11°
-  const ax = (u: number, v: number): XY => [0.5 + u * 0.982 + v * 0.191, 0.5 - u * 0.191 + v * 0.982]
-  const rect = (u0: number, u1: number, v0: number, v1: number) => ccw([ax(u0, v0), ax(u1, v0), ax(u1, v1), ax(u0, v1)])
-  // the upper restaurant pavilion, glazed, set well in (o6)
-  const pav = rect(-6.5, 6.5, -13, 13)
-  wall(skin, pav, TERRACE, TERRACE + 0.6)
-  for (let i = 0; i < 4; i++) panel(win, pav[i], pav[(i + 1) % 4], 0.6, TERRACE + 0.6, TERRACE + 3.0, 0.05)
-  wall(skin, pav, TERRACE + 3.0, TERRACE + 3.6)
-  capPoly(roof, pav, TERRACE + 3.6, true)
-  // the plant house
-  const house = rect(-3.5, 3.5, -5, 6)
-  wall(skin, house, TERRACE + 3.6, TERRACE + 5.2)
-  capPoly(roof, house, TERRACE + 5.2, true)
+
+  // --- The top: a solid parapet band flush with the skin, pierced by a row
+  // of square openings (i8, i17, i47); the Terraço behind it, a glazed box
+  // over the south end with a dark thin roof and an open terrace round it
+  // behind a glass rail, and a grey metal-clad volume with a sloped upper
+  // face over the north (i8, i47, i1).
+  const parIn = offset(ring, -0.35)
+  wall(skin, [...parIn].reverse(), BODY, BODY + 1.0)
+  ledge(skin, ring, parIn, BODY + 1.0)
+  capPoly(roof, parIn, BODY, true) // the terrace floor
+  if (s.detail) for (let i = 0; i < n; i++) panel(tw, ring[i], ring[(i + 1) % n], 0.35, BODY - 0.35, BODY + 0.4, 0.03)
+  if (s.detail) {
+    // the glass rail round the open terrace: a rail on posts
+    const rail = offset(ring, -0.6)
+    const z0 = BODY + 1.0, z1 = BODY + 2.1
+    for (let i = 0; i < rail.length; i++) {
+      const a = rail[i], b = rail[(i + 1) % rail.length]
+      if (vOf(a) > SPLIT - 1 || vOf(b) > SPLIT - 1) continue
+      if (i % 2 === 0) member(metal, [a[0], a[1], BODY], [a[0], a[1], z1], 0.08)
+      member(metal, [a[0], a[1], z1], [b[0], b[1], z1], 0.08)
+    }
+  }
+  // the glazed restaurant box
+  const boxR = clipV(offset(ring, -2.2), SPLIT, false)
+  wall(skin, boxR, BODY, BODY + 0.6)
+  for (let i = 0; i < boxR.length; i++) {
+    const a = boxR[i], b = boxR[(i + 1) % boxR.length]
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5) panel(win, a, b, 0, BODY + 0.6, BOX_TOP - 0.9, 0.04)
+  }
+  if (s.detail) for (let i = 0; i < boxR.length; i += 3) {
+    const q = boxR[i]
+    member(metal, [q[0], q[1], BODY + 0.6], [q[0], q[1], BOX_TOP - 0.9], 0.18)
+  }
+  wall(skin, boxR, BOX_TOP - 0.9, BOX_TOP - 0.85) // a thin seam so the glass meets the fascia
+  const slab = offset(boxR, 0.5)
+  wall(metal, slab, BOX_TOP - 0.85, BOX_TOP)
+  capPoly(metal, slab, BOX_TOP - 0.85, false)
+  capPoly(metal, slab, BOX_TOP, true)
+  // the clad volume: a vertical face, then a sloped one, under a flat top
+  const clad = clipV(offset(ring, -1.0), SPLIT, true)
+  const cladIn = offset(clad, -1.4)
+  wall(metal, clad, BODY, CLAD_TOP - 1.6)
+  metal.loft([clad.map(([x, y]) => [x, y, CLAD_TOP - 1.6] as V3), cladIn.map(([x, y]) => [x, y, CLAD_TOP] as V3)])
+  capPoly(metal, cladIn, CLAD_TOP, true)
+  if (s.detail) {
+    // the clad volume's window strip under the slope (i47)
+    for (let i = 0; i < clad.length; i++) {
+      const a = clad[i], b = clad[(i + 1) % clad.length]
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 1) panel(win, a, b, 0.25, BODY + 1.4, BODY + 2.4, 0.03)
+    }
+  }
+  // the plant house and the air-conditioning plant on the box's roof
+  // (placed about the box's own centre: the lens is not centred on the axis origin)
+  const bc = boxR.reduce((m, q) => [m[0] + q[0] / boxR.length, m[1] + q[1] / boxR.length] as XY, [0, 0] as XY)
+  const bu = (bc[0] - 0.5) * AU[0] + (bc[1] - 0.5) * AU[1], bv = vOf(bc)
+  const house = rect(bu - 3, bu + 3, bv - 3.5, bv + 3.5)
+  box(skin, house, BOX_TOP, BOX_TOP + 1.8, metal)
+  const roofIn = offset(boxR, -1.2)
+  const units = [[-5, -5], [5, -5], [-5.5, 1], [5.5, 1], [-4, 5.5], [4, 5.5]].slice(0, s.detail ? 6 : 4)
+  for (const [du, dv] of units) {
+    const r = rect(bu + du - 0.8, bu + du + 0.8, bv + dv - 0.7, bv + dv + 0.7)
+    if (r.every((q) => inside(q, roofIn))) box(skin, r, BOX_TOP, BOX_TOP + 1.1, metal)
+  }
 
   // --- The antenna: a square lattice tower, 4 legs tapering from 3.2 m
-  // to 1.4 m over 12 m, banded by its platforms, with dishes and panels
-  // hung round it (o6, i17, i47).
+  // to 1.6 m, 12 m over the Terraço roof, banded by its platforms (braced
+  // in the detail model), with dishes and panels hung round it (i17, i47, o6).
   {
-    const c = ax(0, 0.5), z0 = TERRACE + 5.2, z1 = TERRACE + 12.2, r0 = 1.6, r1 = 0.8
+    const c = ax(bu, bv), z0 = BOX_TOP + 1.8, z1 = BOX_TOP + 12, r0 = 1.6, r1 = 0.8
     const leg = (k: number, z: number): V3 => {
       const r = r0 + (r1 - r0) * ((z - z0) / (z1 - z0)), sx = k === 0 || k === 3 ? -1 : 1, sy = k < 2 ? -1 : 1
       return [c[0] + sx * r, c[1] + sy * r, z]
     }
-    for (let k = 0; k < 4; k++) member(metal, leg(k, z0), leg(k, z1), s.detail ? 0.22 : 0.35)
-    const levels = s.detail ? [0, 1.4, 2.8, 4.2, 5.6, 7] : [0, 3.5, 7]
-    for (const h of levels) for (let k = 0; k < 4; k++) member(metal, leg(k, z0 + h), leg((k + 1) % 4, z0 + h), s.detail ? 0.16 : 0.3)
+    for (let k = 0; k < 4; k++) member(metal, leg(k, z0), leg(k, z1), s.detail ? 0.22 : 0.4)
+    const levels = s.detail ? [0, 2.05, 4.1, 6.15, 8.2, 10.2] : [0, 5, 10.2]
+    for (const h of levels) for (let k = 0; k < 4; k++) member(metal, leg(k, z0 + h), leg((k + 1) % 4, z0 + h), s.detail ? 0.16 : 0.32)
     if (s.detail) for (let q = 0; q < levels.length - 1; q++) for (let k = 0; k < 4; k++) {
       // the cross bracing
       member(metal, leg(k, z0 + levels[q]), leg((k + 1) % 4, z0 + levels[q + 1]), 0.1)
       member(metal, leg((k + 1) % 4, z0 + levels[q]), leg(k, z0 + levels[q + 1]), 0.1)
     }
-    // dishes round the upper half, and the top platform
+    // dishes round the upper half, and panel antennas round the head
     const dirs: XY[] = [[1, 0], [0, 1], [-1, 0], [0, -1], [0.707, 0.707], [-0.707, -0.707]]
     dirs.slice(0, s.detail ? 6 : 4).forEach((d, k) => {
-      const z = z0 + 3.6 + (k % 2) * 1.8, r = 1.35
+      const z = z0 + 4.2 + (k % 2) * 2.0, r = 1.4
       dish(metal, [c[0] + d[0] * r, c[1] + d[1] * r, z], d, 0.65, s.dishN)
     })
+    if (s.detail) for (let k = 0; k < 4; k++) {
+      const p = leg(k, z1 - 1.2), q = leg(k, z1 + 0.6), o: V3 = [(p[0] - c[0]) * 0.35, (p[1] - c[1]) * 0.35, 0]
+      member(metal, [p[0] + o[0], p[1] + o[1], p[2]], [q[0] + o[0], q[1] + o[1], q[2]], 0.32)
+    }
     member(metal, [c[0], c[1], z1], [c[0], c[1], z1 + 1.5], 0.18) // the whip on top
   }
 
-  // --- The podium: the Circolo Italiano, in three levels (p67, i3): a
+  // --- The podium: the Circolo Italiano, in three levels (i61, i3): a
   // glazed ground floor, a pale band with its first-floor windows, then a
-  // terrace with planters and a glazed top storey set back; the sign over
-  // the curved north front.
+  // terrace with planters and a glazed top storey set back; over the curved
+  // north front the parapet rises to a prow (i1, i61) carrying the sign.
   const pod = ccw(s.detail ? PODIUM : [...simplify(PODIUM.slice(0, 60), 0.3).slice(0, -1), ...simplify([...PODIUM.slice(59), PODIUM[0]], 0.3).slice(0, -1)])
   const towerEdge = offset(ring, 0.5)
   const TER = PODIUM_TOP - 4.6 // the terrace level
   wall(stone, pod, 0, TER)
-  const isOuter = (a: XY, b: XY) => !inside([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], towerEdge)
+  const isOuter = (a: XY, b: XY) => !inside([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], towerEdge) && !inside([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], offset(spine, 0.5))
   const set = offset(pod, -2.4)
   for (let i = 0; i < pod.length; i++) {
     const a = pod[i], b = pod[(i + 1) % pod.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -347,24 +490,45 @@ function build(s: Sizes) {
       wall(stone, [a, b], TER, PODIUM_TOP) // against the tower: the podium's full height
       continue
     }
-    if (L < 1.5) continue
+    if (L < 0.4) continue // the curved fronts come in short facets; they are glazed too (i61)
     const g = Math.max(ground(a), ground(b))
-    // the ground floor's shop fronts and the first floor's window band
-    if (TER - 6 - (g + 0.8) >= 2) panel(win, a, b, 0.3, g + 0.8, Math.min(g + 5.2, TER - 6.0))
-    if (TER - 1.2 - Math.max(g + 6.2, TER - 5.0) >= 1.5) panel(win, a, b, 0.3, Math.max(g + 6.2, TER - 5.0), TER - 1.2)
+    // the ground floor's shop fronts and the first floor's window band, with
+    // (detail) their mullions about every 2.5 m
+    const bands: [number, number][] = []
+    if (TER - 6 - (g + 0.8) >= 2) bands.push([g + 0.8, Math.min(g + 5.2, TER - 6.0)])
+    if (TER - 1.2 - Math.max(g + 6.2, TER - 5.0) >= 1.5) bands.push([Math.max(g + 6.2, TER - 5.0), TER - 1.2])
+    const cols = s.detail ? Math.max(1, Math.round(L / 2.5)) : 1
+    for (const [z0, z1] of bands) for (let c = 0; c < cols; c++) {
+      const p0: XY = [a[0] + ((b[0] - a[0]) * c) / cols, a[1] + ((b[1] - a[1]) * c) / cols]
+      const p1: XY = [a[0] + ((b[0] - a[0]) * (c + 1)) / cols, a[1] + ((b[1] - a[1]) * (c + 1)) / cols]
+      panel(win, p0, p1, Math.min(s.detail ? 0.12 : 0.3, L / (cols * 8)), z0, z1)
+    }
   }
-  // the terrace: a parapet with planters along it, and the set-back top storey
-  ledge(roof, pod, offset(pod, -0.4), TER + 1.1)
-  wall(stone, [...offset(pod, -0.4)].reverse(), TER, TER + 1.1)
-  wall(stone, pod, TER, TER + 1.1)
+  // the terrace: a parapet rising to the prow over the north front, with
+  // planters inside it, and the set-back top storey
+  const tip = pod.reduce((best, q) => (q[1] > best[1] ? q : best), pod[0])
+  const parTop = (q: XY) => TER + 1.1 + 5.0 * Math.min(1, Math.max(0, 1.5 - Math.hypot(q[0] - tip[0], q[1] - tip[1]) / 7))
+  const podIn = offset(pod, -0.4)
+  for (let i = 0; i < pod.length; i++) {
+    const j = (i + 1) % pod.length, a = pod[i], b = pod[j], c = podIn[j], d = podIn[i]
+    const ha = parTop(a), hb = parTop(b)
+    stone.quad([a[0], a[1], TER], [b[0], b[1], TER], [b[0], b[1], hb], [a[0], a[1], ha])
+    stone.quad([c[0], c[1], TER], [d[0], d[1], TER], [d[0], d[1], ha], [c[0], c[1], hb])
+    roof.quad([d[0], d[1], ha], [a[0], a[1], ha], [b[0], b[1], hb], [c[0], c[1], hb])
+  }
   // the planting strip on the terrace floor, inside the parapet
-  ledge(garden, offset(pod, -0.4), offset(pod, -1.6), TER + 0.55)
+  ledge(garden, podIn, offset(pod, -1.6), TER + 0.55)
   ledge(roof, offset(pod, -1.6), set, TER + 0.05)
   wall(stone, set, TER, PODIUM_TOP - 0.6)
   for (let i = 0; i < set.length; i++) {
-    const a = set[i], b = set[(i + 1) % set.length]
-    if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1.5 || !isOuter(pod[i], pod[(i + 1) % pod.length])) continue
-    panel(win, a, b, 0.2, TER + 0.6, PODIUM_TOP - 1.1)
+    const a = set[i], b = set[(i + 1) % set.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (L < 1.5 || !isOuter(pod[i], pod[(i + 1) % pod.length])) continue
+    const cols = s.detail ? Math.max(1, Math.round(L / 2.5)) : 1
+    for (let c = 0; c < cols; c++) {
+      const p0: XY = [a[0] + ((b[0] - a[0]) * c) / cols, a[1] + ((b[1] - a[1]) * c) / cols]
+      const p1: XY = [a[0] + ((b[0] - a[0]) * (c + 1)) / cols, a[1] + ((b[1] - a[1]) * (c + 1)) / cols]
+      panel(win, p0, p1, s.detail ? 0.12 : 0.2, TER + 0.6, PODIUM_TOP - 1.1)
+    }
   }
   const cap = offset(set, 0.4)
   wall(stone, cap, PODIUM_TOP - 0.6, PODIUM_TOP)
@@ -372,22 +536,31 @@ function build(s: Sizes) {
   capPoly(roof, cap, PODIUM_TOP, true)
   // the roof garden: planted beds on the podium roof round the tower's foot
   ledge(garden, offset(cap, -1.0), offset(cap, -3.2), PODIUM_TOP + 0.5)
-  // the sign "CIRCOLO ITALIANO" on the terrace parapet over the north front
+  // the sign "CIRCOLO ITALIANO" on the prow, a dark plain board (no lettering)
   {
-    const a = pod.reduce((best, q) => (q[1] > best[1] ? q : best), pod[0])
     const t: XY = [1, -0.2], l = Math.hypot(...t), u: XY = [t[0] / l, t[1] / l], nn: XY = [u[1], -u[0]]
-    const c: XY = [a[0] + nn[0] * -0.25 - 0 * u[0], a[1] - nn[1] * 0.25]
+    const c: XY = [tip[0], tip[1] + 0.05]
     const P = (s: number, d: number, z: number): V3 => [c[0] + u[0] * s - nn[0] * d, c[1] + u[1] * s - nn[1] * d, z]
-    const zs = TER + 1.1, ze = TER + 2.6
-    metal.quad(P(-4.5, -0.3, zs), P(4.5, -0.3, zs), P(4.5, -0.3, ze), P(-4.5, -0.3, ze))
-    metal.quad(P(4.5, 0.1, zs), P(-4.5, 0.1, zs), P(-4.5, 0.1, ze), P(4.5, 0.1, ze))
-    metal.quad(P(-4.5, 0.1, ze), P(-4.5, -0.3, ze), P(4.5, -0.3, ze), P(4.5, 0.1, ze))
+    const zs = TER + 2.4, ze = TER + 3.8
+    tw.quad(P(-4.5, -0.3, zs), P(4.5, -0.3, zs), P(4.5, -0.3, ze), P(-4.5, -0.3, ze))
+    tw.quad(P(4.5, 0.1, zs), P(-4.5, 0.1, zs), P(-4.5, 0.1, ze), P(4.5, 0.1, ze))
+    tw.quad(P(-4.5, 0.1, ze), P(-4.5, -0.3, ze), P(4.5, -0.3, ze), P(4.5, 0.1, ze))
+  }
+  // (detail) the five flags on poles on the podium roof before the pilotis (i3, i61)
+  if (s.detail) {
+    const north = ring.reduce((best, q) => (q[1] > best[1] ? q : best), ring[0])
+    for (let k = -2; k <= 2; k++) {
+      const p: XY = [north[0] + k * 2.6, north[1] + 2.6 - Math.abs(k) * 0.9]
+      member(metal, [p[0], p[1], PODIUM_TOP], [p[0], p[1], PODIUM_TOP + 8], 0.12)
+      stone.quad([p[0], p[1], PODIUM_TOP + 6.6], [p[0] + 1.5, p[1] + 0.3, PODIUM_TOP + 6.6], [p[0] + 1.5, p[1] + 0.3, PODIUM_TOP + 7.9], [p[0], p[1], PODIUM_TOP + 7.9])
+      stone.quad([p[0] + 1.5, p[1] + 0.3, PODIUM_TOP + 6.6], [p[0], p[1], PODIUM_TOP + 6.6], [p[0], p[1], PODIUM_TOP + 7.9], [p[0] + 1.5, p[1] + 0.3, PODIUM_TOP + 7.9])
+    }
   }
 
   return [
     { part: skin, material: finish('italia-concrete', 0xd2c7b8) },
     { part: win, material: PALETTE.window },
-    { part: tw, material: windowVariant(2, 0x7d8082) },
+    { part: tw, material: windowVariant(2, 0x76797b) },
     { part: roof, material: PALETTE.roof },
     { part: stone, material: PALETTE.stone },
     { part: garden, material: finish('italia-garden', 0x8fa07a) },

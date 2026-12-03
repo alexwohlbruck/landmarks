@@ -5,14 +5,23 @@
  *
  * Writes two levels of detail in the same frame and materials:
  *  - models/sao-paulo-estacao-da-luz.glb (low, under 250 KB): the masses,
- *    every window bay, the Flemish gables, pinnacles and mansards, the
- *    clock tower's stages, the shed's skylight bands and end-screen
- *    mullions, with plain (unbevelled) small parts;
- *  - models/sao-paulo-estacao-da-luz.detail.glb (detailZoom 16): the same
- *    plus the pilasters between bays, window surrounds and keystones, the
- *    canopy's fascia and brackets, iron cresting on the mansards, the
- *    tower's lantern railing and clock hands, the end screens' full iron
- *    tracery and lattice girder, and the fan bars in the turrets' lunettes.
+ *    every bay with its windows grouped as one arched panel across the
+ *    second and third floors (pavilions and turrets likewise), the Flemish
+ *    gables, pinnacles and mansards, the clock tower's stages, the shed's
+ *    skylight bands and dark end screens, the iron canopy;
+ *  - models/sao-paulo-estacao-da-luz.detail.glb (detailZoom 16, the detail
+ *    bar of STYLE.md): the same building one step finer — each floor's own
+ *    windows (square-headed on floor 2, paired arches on floor 3, the
+ *    pavilions' big and triple arches, the turrets' fan lunettes), the
+ *    pilasters between bays, window surrounds and keystones, the
+ *    balustrade's piers and ball finials, the canopy's fascia and brackets,
+ *    iron cresting on the mansards, the tower's lantern railing and clock
+ *    hands, and the end screens' iron mullions and lattice girder.
+ *
+ * Rework 3 (detail bar): the low model's per-floor windows and the end
+ * screens' mullions moved to the detail model; the red brick panels now stop
+ * at the second floor, as l13 and l25 show the top floor ochre; the canopy
+ * and the end screens are drawn dark, as in l11, l12 and l25.
  *
  * Frame: x along the tracks (model east = compass bearing 105.5°), y across
  * them (model north faces Praça da Luz and the Jardim da Luz), z up, metres.
@@ -99,7 +108,7 @@ import { Part, type V3 } from './mesh'
 import { fp } from './berlin-kit'
 import { PALETTE, finish } from './palette'
 import {
-  archFill, barrel, box, faces, farch, fblock, fdisc, fgable, flemish, fpanel, frail, fsym, grow, hip, ledge, pinnacle, pyramid,
+  archFill, barrel, box, faceOf, faces, farch, fblock, fdisc, fgable, flemish, fpanel, frail, fsym, grow, hip, ledge, pinnacle, pyramid,
   rect, saveLods, spike, windowRow, type Face, type Parts, type Rect,
 } from './sao-paulo-luz-kit'
 
@@ -143,7 +152,8 @@ function build(D: boolean): Parts {
   /** One three-storey bay: ground arch, brick panel, a square-headed window, two arched windows. */
   function bay3(f: Face, s: number, w: number) {
     farch(win, f, s, 2.8, 0.6, 3.9, 0.06, an)
-    fpanel(brick, f, s - w * 0.42, s + w * 0.42, 6.7, 17.6, 0.04)
+    fpanel(brick, f, s - w * 0.42, s + w * 0.42, 6.7, 12.2, 0.04) // red brick on the second floor only; the top floor is ochre (l13, l25)
+    if (!D) { farch(win, f, s, 2.0, 8.0, 16.2, 0.09, an); return } // low: one panel grouped across floors 2 and 3
     square(f, s, 1.4, 8.0, 11.4)
     for (const e of [-0.62, 0.62]) arched(f, s + e, 0.9, 13.3, 16.2)
   }
@@ -166,6 +176,15 @@ function build(D: boolean): Parts {
   ledge(ochre, east, 12.4, 0.3, 0.4)
   ledge(ochre, east, CORNICE, 0.6, 1.0)
   box(ochre, rect(-24, 50.5, Y0 + 0.4, Y1 - 0.4), CORNICE + 1.0, 20.2) // balustrade band
+  if (D) {
+    // the balustrade's piers over each bay, with ball finials (l13, l25)
+    const bf = faceOf([50.5, Y1 - 0.4], [-24, Y1 - 0.4])
+    for (const [s0, s1, n] of [[0, 25, 6], [43, 74.5, 7]] as [number, number, number][]) for (let i = 0; i <= n; i++) {
+      const s = s0 + ((s1 - s0) * i) / n
+      fblock(ochre, bf, s - 0.3, s + 0.3, CORNICE + 1.0, 20.7, 0, 0.25)
+      fblock(ochre, bf, s - 0.17, s + 0.17, 20.7, 21.1, 0.04, 0.21)
+    }
+  }
   hip(slate, rect(-23.6, 50.1, Y0 + 0.8, Y1 - 0.8), 20.2, 1.6, 2.2)
   {
     const F = faces(east)
@@ -207,8 +226,9 @@ function build(D: boolean): Parts {
         const s = pitch * (i + 0.5)
         farch(win, f, s, 2.4, 0.6, 3.6, 0.06, an)
         fpanel(brick, f, s - pitch * 0.38, s + pitch * 0.38, 6.9, 12.0, 0.04)
+        if (!D) { farch(win, f, s, 2.4, 7.8, 16.4, 0.09, an); continue } // low: grouped across floors 2 and 3
         arched(f, s, 1.8, 7.8, 11.6)
-        if (D) for (const e of [-1, 1]) fdisc(ochre, f, s + e * pitch * 0.3, 11.2, 0.3, 0.07, 8)
+        for (const e of [-1, 1]) fdisc(ochre, f, s + e * pitch * 0.3, 11.2, 0.3, 0.07, 8)
         for (const e of [-1.05, 0, 1.05]) arched(f, s + e, 0.8, 13.4, 16.4)
       }
       pilasters(f, 0, L, n, 6.7, top)
@@ -252,14 +272,14 @@ function build(D: boolean): Parts {
   {
     const strips: [Rect, 'n' | 'e'][] = [[rect(-70, 57, Y1, Y1 + 3.6), 'n'], [rect(57, 60.6, Y0 + 1, Y1 + 3.6), 'e']]
     for (const [c, side] of strips) {
-      box(ochre, c, 5.8, 6.6, { bottom: true })
+      box(slate, c, 5.8, 6.6, { bottom: true }) // painted iron and sheet roof, dark in l13, l25
       const pitch = D ? 4.2 : 8.4
       if (side === 'n') {
         for (let x = c.x0 + 2; x <= c.x1 - 1; x += pitch) {
           box(slate, rect(x - 0.13, x + 0.13, Y1 + 3.05, Y1 + 3.31), 0, 5.8, { top: false })
           if (D) fblock(slate, faces(rect(x - 0.08, x + 0.08, Y1, Y1 + 3.2)).e, 0.4, 3.0, 4.6, 5.8, -0.16, 0, { bottom: true })
         }
-        if (D) fpanel(ochre, faces(c).n, 0, c.x1 - c.x0, 5.3, 5.8, 0.02) // the fringed fascia
+        if (D) fpanel(slate, faces(c).n, 0, c.x1 - c.x0, 5.3, 5.8, 0.02) // the fringed fascia
       } else for (let y = c.y0 + 2; y <= c.y1 - 1; y += pitch) box(slate, rect(c.x1 - 0.43, c.x1 - 0.17, y - 0.13, y + 0.13), 0, 5.8, { top: false })
     }
   }
@@ -345,17 +365,17 @@ function build(D: boolean): Parts {
     for (const f of [LF.s, LF.n]) fpanel(glass, f, 0, SX1 - SX0 - 8, zl - 0.1, zt, 0)
     for (const f of [LF.e, LF.w]) fpanel(slate, f, 0, 2 * R, zl - 0.1, zt, 0)
     hip(slate, rect(SX0 + 3.6, SX1 - 3.6, yc - R - 0.4, yc + R + 0.4), zt, 1.1)
-    // End screens: glazing divided by iron mullions over a lattice girder; open below for the trains.
+    // End screens: dark glazing (window colour; the screens read dark in l11, l12) divided by iron mullions over a lattice girder; open below for the trains.
     const GB = 6.9, GT = 7.8
     for (const [x, outward] of [[SX1, true], [SX0, false]] as [number, boolean][]) {
       const o = outward ? 0.35 : -0.35
-      archFill(glass, x - o, prof.map(([y, z]) => [y, Math.max(z, GT)] as [number, number]), GT, outward)
+      archFill(win, x - o, prof.map(([y, z]) => [y, Math.max(z, GT)] as [number, number]), GT, outward)
       box(slate, rect(x - 0.5, x + 0.5, SY0, SY1), GB, GT, { bottom: true })
       for (let k = 0; k < prof.length - 1; k++) {
         const [ya, za] = prof[k], [yb, zb] = prof[k + 1]
         xquad(slate, x + o, ya, yb, za - 0.9, za, zb - 0.9, zb, outward)
       }
-      const nm = D ? 15 : 5
+      const nm = D ? 15 : 0 // iron mullions: detail only
       for (let i = 1; i <= nm; i++) {
         const y = SY0 + ((SY1 - SY0) * i) / (nm + 1)
         xquad(slate, x + o * 0.6, y - 0.13, y + 0.13, GT, GT, zAt(y) - 0.8, zAt(y) - 0.8, outward)
@@ -418,6 +438,7 @@ function build(D: boolean): Parts {
       const L = flen(f), s = L / 2
       farch(win, f, s, 2.4, 0.4, 4.4, 0.08, an)
       fpanel(brick, f, 1.0, L - 1.0, 6.9, 12.2, 0.04)
+      if (!D) { farch(win, f, s, 2.6, 7.4, 15.6, 0.09, an); fgable(ochre, f, s - 2.2, s + 2.2, H + 0.5, 1.8, -0.6, 0.1); continue } // low: grouped across stages 2 and 3
       // the big arch: two small lights under a fan lunette
       farch(ochre, f, s, 4.2, 7.1, 9.6, 0.06, an)
       farch(win, f, s, 3.4, 9.6, 9.6, 0.1, an)

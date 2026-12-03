@@ -77,5 +77,7 @@
     }
   ],
   "file": "models/sao-paulo-casa-das-rosas.glb",
+  "detail": "models/sao-paulo-casa-das-rosas.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-casa-das-rosas.ts"
 }

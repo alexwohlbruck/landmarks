@@ -10,10 +10,14 @@
  * towards the south-east and +y faces the avenue (north-east).
  *
  * Levels of detail: a low model (under 5,000 triangles) and a detail model
- * (models/sao-paulo-masp.detail.glb, from zoom 16) with a mullion per pane,
- * the stair's treads, stringers and handrails, the foyer's glazing bars and
- * the roof ribs' bevels. The low model keeps every second mullion, the
- * stair as a sloped flight between its stringers and the foyer's posts.
+ * (models/sao-paulo-masp.detail.glb, from zoom 16) with a mullion per pane
+ * and the glass's head and foot rails, the stair's treads, posts and
+ * handrails, the foyer's posts at their real pitch and its transom, and the
+ * roof ribs' bevels. The low model (rework 3, the detail bar) groups the
+ * panes four to a bay, about 5.3 m, so the glass reads as a calm dark wall,
+ * and keeps the frames, the bands, the transom, the 21 ribs, the stair as a
+ * sloped flight between its stringers and the foyer's bold posts. A plain
+ * object: the low model stays small because the building has few parts.
  *
  * Sources:
  *  - OSM way/1370081491 (outline, levels, 8.4–24.75 m), building:parts
@@ -52,7 +56,9 @@
  *    the dark steel mullions at about 1.3 m (about 54 on a long face; the
  *    end faces read the same), the one transom at a little over half the
  *    glass's height (15.6 m); the roof ribs every 3.4 m (21, top-down drone
- *    photo 09), about 1.1 m tall.
+ *    photo 09); in the close drone view (14) they stand higher than the roof's
+ *    edge upstand and about as wide as half their gap: drawn 0.8 m wide and
+ *    1.25 m tall (rework 3; they were 0.9 by 0.9).
  *  - The stair's place, from the two avenue photos taken from each end
  *    (Exterior, 2022) and the close-ups: it rises towards the south-east,
  *    its top meeting the underside a little north-west of the middle, its
@@ -65,7 +71,8 @@
  *  - No lidar here, and no look-only sources.
  *
  * Colours: the bright red of the frame (repainted 1989) pulled a little
- * toward the palette's lightness; raw grey concrete; the dark blue-grey
+ * toward the palette's lightness; raw grey concrete, a step darker since
+ * rework 3 (the weathered bands read mid grey in every street photo); the dark blue-grey
  * glass as the palette `window`; the black steel of the mullions, rails and
  * foyer posts at the palette's charcoal limit.
  *
@@ -103,7 +110,8 @@ const PX0 = 37.0, PX1 = 41.4 // pillars beyond each end: OSM 35.6–38.6; the be
 const BEAMS: [number, number][] = [[-11.0, -7.6], [7.4, 10.8]] // y-extents of the two frames
 const SLAB = 0.9, BAND = 2.2, RECESS = 0.35 // slab edge under the glass, concrete band over it (to the roof upstand's top), glass set back
 const G0 = Z0 + SLAB, G1 = Z1 + 1.1 - BAND, FLOOR = 15.4 // glass from, to; the transom
-const RIB = 1.1 // the roof upstand; the ribs stand 0.9
+const RIB = 1.1 // the roof upstand
+const RW = 0.8, RH = 1.25 // the roof ribs: width and height over the roof slab (drone photo 14)
 // The stair, in u = −x: from its foot (u XF, x −16, on the plaza) up to the underside at u XT (x −3); y SY0..SY1.
 const XT = 3, XF = 16, SY0 = 2.0, SY1 = 6.2, STR = 0.4
 // The glazed foyer under the box, south-east of the stair.
@@ -142,11 +150,12 @@ export function build(l: Lod) {
   walls(concrete, [...up1].reverse(), Z1, Z1 + RIB) // its inner face, looking in over the roof
   cap(roof, up1, Z1)
 
-  // Dark steel mullions, one per pane (detail) or every second one (low), and the transom.
-  const pitch = l.detail ? 1.32 : 2.64, mw = l.detail ? 0.14 : 0.24
+  // Dark steel mullions, one per pane (detail) or every fourth one (low), and the transom.
+  // The low model groups the panes four to a bay (about 5.3 m) so the glass reads as a calm wall at map distance.
+  const pitch = l.detail ? 1.32 : 5.28, mw = l.detail ? 0.14 : 0.3
   for (let i = 0; i < 4; i++) {
     const a = glz[i], b = glz[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1])
-    const n = Math.round(L / pitch)
+    const n = Math.max(1, Math.round(L / pitch))
     for (let k = 1; k < n; k++) fin(steel, a, b, (k * L) / n, mw, 0.2, G0, G1)
     // corner posts
     fin(steel, a, b, mw / 2, mw, 0.2, G0, G1)
@@ -162,7 +171,7 @@ export function build(l: Lod) {
   const spans: XY[] = [[up1[0][1], BEAMS[0][0]], [BEAMS[0][1], BEAMS[1][0]], [BEAMS[1][1], up1[2][1]]]
   for (let k = 0; k < 21; k++) {
     const x = -BX + 1.6 + k * ((2 * BX - 3.2) / 20)
-    for (const [ya, yb] of spans) block(concrete, concrete, rect(x - 0.45, ya, x + 0.45, yb), Z1, Z1 + 0.9, l.detail ? 0.15 : 0)
+    for (const [ya, yb] of spans) block(concrete, concrete, rect(x - RW / 2, ya, x + RW / 2, yb), Z1, Z1 + RH, l.detail ? 0.15 : 0)
   }
 
   // --- The stair from the plaza up into the box: a straight flight between sloping stringers.
@@ -225,7 +234,7 @@ export function build(l: Lod) {
   const flood = (p: V3, n: V3) => (n[2] > 0.7 ? 0.2 : Math.max(0.3, 1 - p[2] / 40))
   return [
     { part: red, material: { ...finish('masp-red', 0xd4423a), floodlight: flood } },
-    { part: concrete, material: finish('masp-concrete', 0xbdbab2) },
+    { part: concrete, material: finish('masp-concrete', 0xaeaaa2) },
     { part: glass, material: { ...PALETTE.window, color: 0x587293 } },
     { part: roof, material: PALETTE.roof },
     { part: steel, material: finish('masp-steel', 0x4a4f57) },

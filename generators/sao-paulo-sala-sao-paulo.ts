@@ -5,13 +5,24 @@
  *
  * Writes two levels of detail in the same frame and materials:
  *  - models/sao-paulo-sala-sao-paulo.glb (low, under 250 KB): the masses,
- *    the giant order, every window bay, the tower's stages, cupola and
- *    lantern;
- *  - models/sao-paulo-sala-sao-paulo.detail.glb (detailZoom 16): the same
- *    plus the ground storey's rustication, column bases and capitals,
- *    window surrounds, the attic's pedestals and balusters, the tower's
+ *    the giant order, every bay with its upper two window rows grouped in
+ *    one panel over a stone spandrel, the balcony parapets between the
+ *    column pedestals, the attic's pedestals over the columns, the entrance
+ *    marquees (praça front and under the north arch), the concourse's
+ *    pitched roof, the tower's stages with its window pairs grouped two
+ *    floors at a time, cupola and lantern;
+ *  - models/sao-paulo-sala-sao-paulo.detail.glb (detailZoom 16, the detail
+ *    bar of STYLE.md): the same one step finer — every window on its own
+ *    floor with its surround, the ground storey's rustication, column bases
+ *    and capitals, the balustrades as rails on posts, finials on the attic
+ *    pedestals, the marquee's brackets, the tower's per-floor window pairs,
  *    corner brackets, urns, clock hood and cartouche, the cupola's ribs and
  *    the lantern's railing.
+ *
+ * Rework 3 (detail bar): per-floor windows moved to the detail model; added
+ * from s7 the balustrades, attic pedestals and the praça marquee, and from
+ * s19 the north arch's marquee and the pitched metal roof behind its
+ * pediment (about 17 m deep, ridge ~28 m, ESTIMATED from s19).
  *
  * Frame: y along the building (model north = compass 325.4°, towards the
  * platforms), x across it (model west faces Praça Júlio Prestes, model east
@@ -68,6 +79,9 @@
  *  o20 flickr.com/photos/8865243@N02/3407307540 — Rodrigo_Soldon, CC BY 2.0
  *  o23 flickr.com/photos/22155587@N02/6022083493 — Mílton Jung, CC BY 2.0
  *  o25 flickr.com/photos/8865243@N02/3407311094 — Rodrigo_Soldon, CC BY 2.0
+ *  s7 Estaçao Julio Prestes,visao lateral,antiga Sorocabana,Sao Paulo,Brasil. 04.jpg — Luiz coelho, CC BY-SA 3.0
+ *  s19 Entrega das Obras de Restauração da Estação Júlio Prestes - Linha 8 - Diamante - 55068671831.jpg — Governo do Estado de São Paulo, CC BY 4.0 (from above)
+ *  s20 Entrega das Obras de Restauração da Estação Júlio Prestes - Linha 8 - Diamante.jpg — Governo do Estado de São Paulo, CC BY 4.0 (aerial, far)
  * Look-only sources: none. Doubts: the tower's upper stages are scaled from
  * photos looking up at them (they may be a little taller); the concert hall
  * roof is placed from the descriptions, not measured; the north end's great
@@ -112,14 +126,29 @@ function build(D: boolean): Parts {
     if (!D) return
     for (let z = 1.2; z < GROUND - 0.4; z += 1.1) fpanel(trim, f, s0, s1, z, z + 0.12, 0.03)
   }
-  /** The attic: solid in the low model, pedestals and balusters in the detail model. */
-  function attic(f: Face, s0: number, s1: number, z0: number, z1: number) {
-    if (!D) return
-    const n = Math.max(1, Math.round((s1 - s0) / 4))
+  /** The attic's pedestals over the columns (s7): bold blocks in the low model, capped with finials in the detail model. */
+  function attic(f: Face, s0: number, s1: number, z0: number, z1: number, n = Math.max(1, Math.round((s1 - s0) / 4))) {
     for (let i = 0; i <= n; i++) {
       const s = s0 + ((s1 - s0) * i) / n
-      fblock(trim, f, s - 0.45, s + 0.45, z0, z1 + 0.25, 0, 0.3)
+      fblock(trim, f, s - 0.5, s + 0.5, z0, z1 + 0.5, 0, 0.3)
+      if (D) {
+        const [x, y] = at(f, s, 0.15)
+        box(trim, rect(x - 0.32, x + 0.32, y - 0.32, y + 0.32), z1 + 0.5, z1 + 0.8)
+        spike(trim, x, y, 0.26, z1 + 0.8, z1 + 1.6)
+      }
     }
+  }
+  /**
+   * The separate framed windows of one bay (detail), or in the low model the
+   * top two rows grouped in one panel over a stone spandrel and any lower row
+   * on its own, so no dark stripe runs the full height (s7).
+   */
+  function windows(f: Face, s: number, w: number, rows: Array<[number, number]>) {
+    if (D) { for (const [z0, z1] of rows) framed(f, s, w, z0, z1); return }
+    const k = Math.max(0, rows.length - 2)
+    for (let i = 0; i < k; i++) fpanel(win, f, s - w / 2, s + w / 2, rows[i][0], rows[i][1], 0.09)
+    if (rows.length > 2) fpanel(win, f, s - w / 2 - 0.1, s + w / 2 + 0.1, rows[k][0], rows[rows.length - 1][1], 0.09)
+    else for (const [z0, z1] of rows) fpanel(win, f, s - w / 2, s + w / 2, z0, z1, 0.09)
   }
 
   // ---------------------------------------------------------------------------
@@ -167,13 +196,21 @@ function build(D: boolean): Parts {
     for (let i = 0; i < n; i++) {
       const s = s0 + pitch * (i + 0.5)
       groundArch(F.w, s, 2.4)
-      framed(F.w, s, 2.2, 9.9, 12.4)
-      framed(F.w, s, 2.2, 13.3, 15.8)
-      framed(F.w, s, 2.2, 16.7, 18.8)
+      windows(F.w, s, 2.2, [[9.9, 12.4], [13.3, 15.8], [16.7, 18.8]])
+      // the balustrade between the column pedestals (s7)
+      if (D) frail(trim, F.w, s - pitch / 2 + 1.0, s + pitch / 2 - 1.0, GROUND + 0.6, GROUND + 1.6, 0.35, 0.14, 0.75)
+      else fblock(trim, F.w, s - pitch / 2 + 0.9, s + pitch / 2 - 0.9, GROUND + 0.6, GROUND + 1.5, 0, 0.6)
     }
     rustication(F.w, s0, s1)
     box(trim, rect(X0 - 0.4, X0 + 0.2, YS + 14, YN - 14), CORNICE, CORNICE + 1.0)
-    attic(F.w, s0, s1, CORNICE, ATTIC)
+    attic(F.w, s0, s1, CORNICE, ATTIC, n)
+    // the entrance marquee over the middle six bays: a stone slab on brackets (s7, s18)
+    const m0 = s0 + pitch * 4, m1 = s0 + pitch * 10
+    fblock(trim, F.w, m0, m1, 5.7, 6.4, 0, 4.2, { bottom: true })
+    if (D) {
+      fblock(trim, F.w, m0, m1, 6.4, 6.7, 3.9, 4.2) // its raised edge
+      for (let i = 0; i <= 6; i++) fblock(trim, F.w, m0 + pitch * i - 0.25, m0 + pitch * i + 0.25, 4.6, 5.7, 0, 1.6, { bottom: true }) // brackets
+    }
   }
   // The north end: the great arch under a pediment (s6), with plain windows to the east.
   {
@@ -184,13 +221,26 @@ function build(D: boolean): Parts {
     fblock(trim, F.n, sc - 10, sc + 10, CORNICE, CORNICE + 0.8, 0, 0.6)
     fgable(trim, F.n, sc - 10, sc + 10, CORNICE + 0.8, 4.2, -0.5, 0.6)
     for (const s of [sc - 9, sc + 9]) fblock(trim, F.n, s - 0.9, s + 0.9, 0, CORNICE, 0, 0.5, { top: false })
-    for (const [z0, z1] of [[1.2, 4.6], [9.9, 12.4], [13.3, 15.8], [16.7, 18.8]]) windowRow(win, F.n, 1, sc - 10.5, 6, 1.9, z0, z1)
+    windowRow(win, F.n, 1, sc - 10.5, 6, 1.9, 1.2, 4.6)
+    for (let i = 0; i < 6; i++) windows(F.n, 1 + ((sc - 11.5) / 6) * (i + 0.5), 1.9, [[9.9, 12.4], [13.3, 15.8], [16.7, 18.8]])
+    // the dark iron marquee under the arch (s19)
+    fblock(roof, F.n, sc - 6.5, sc + 6.5, 4.0, 4.6, 0, 3.0, { bottom: true })
+    fblock(roof, F.n, sc - 6.5, sc + 6.5, 4.6, 5.6, 0.6, 3.0) // its sloping glazed top, drawn as a low box
+    // the concourse behind the arch: a pitched metal roof running back from the pediment (s19)
+    {
+      const xc = X1 - sc, hw = 9.6, yb = YN - 17, ye = YN - 0.6, z0 = ATTIC - 1.1, zr = CORNICE + 6.8
+      roof.quad([xc - hw, yb, z0], [xc, yb, zr], [xc, ye, zr], [xc - hw, ye, z0])
+      roof.quad([xc + hw, ye, z0], [xc, ye, zr], [xc, yb, zr], [xc + hw, yb, z0])
+      roof.tri([xc - hw, yb, z0], [xc + hw, yb, z0], [xc, yb, zr])
+      roof.tri([xc + hw, ye, z0], [xc - hw, ye, z0], [xc, ye, zr])
+      if (D) for (const y of [yb + 0.2, ye - 0.2]) box(trim, rect(xc - 0.25, xc + 0.25, y - 0.2, y + 0.2), zr, zr + 0.6) // ridge finials
+    }
   }
   // Track front: plain rows of punched windows over the ground arches.
   {
     const s0 = 1, s1 = YN - YS - 1, n = Math.round((s1 - s0) / 4.2), pitch = (s1 - s0) / n
     for (let i = 0; i < n; i++) farch(win, F.e, s0 + pitch * (i + 0.5), 2.0, 0.8, 5.6, 0.08, an)
-    for (const [z0, z1] of [[9.9, 12.4], [13.3, 15.8], [16.7, 18.8]]) windowRow(win, F.e, s0, s1, n, 1.9, z0, z1)
+    for (let i = 0; i < n; i++) windows(F.e, s0 + pitch * (i + 0.5), 1.9, [[9.9, 12.4], [13.3, 15.8], [16.7, 18.8]])
   }
 
   // South-east end: rounded, chamfered corners, from the outline; free-standing columns round its curve (s1).
@@ -210,8 +260,7 @@ function build(D: boolean): Parts {
       for (let k = 0; k < n; k++) {
         const s = pitch * (k + 0.5)
         groundArch(f, s, Math.min(2.4, pitch - 1.2))
-        framed(f, s, Math.min(1.9, pitch - 1.6), 10.2, 13.6)
-        framed(f, s, Math.min(1.9, pitch - 1.6), 14.8, 18.4)
+        windows(f, s, Math.min(1.9, pitch - 1.6), [[10.2, 13.6], [14.8, 18.4]])
       }
       if (colonnade) {
         for (let k = 0; k <= n; k++) if ((k > 0 && k < n) || L > 20) column(f, pitch * k + (k === 0 ? 0.9 : k === n ? -0.9 : 0), 1.3, 0.62, GROUND + 0.6, ORDER)
@@ -240,7 +289,8 @@ function build(D: boolean): Parts {
     const TF = faces(T)
     for (const f of [TF.w, TF.n, TF.s, TF.e]) {
       // stacked window pairs between broad corner piers, a spandrel panel at each floor
-      for (let z = 10; z < 33; z += 3.4) for (const s of [3.7, 5.9]) fpanel(win, f, s - 0.8, s + 0.8, z, z + 2.4, 0.07)
+      if (D) for (let z = 10; z < 33; z += 3.4) for (const s of [3.7, 5.9]) fpanel(win, f, s - 0.8, s + 0.8, z, z + 2.4, 0.07)
+      else for (const [z0, z1] of [[10, 15.8], [16.8, 22.6], [23.6, 29.4], [30.4, 32.8]]) fpanel(win, f, 2.9, 6.7, z0, z1, 0.07) // low: the pairs grouped two floors at a time
       for (const s of [1.4, 8.2]) fblock(trim, f, s - 1.4, s + 1.4, GROUND + 0.6, 34.5, 0, 0.35, { top: false })
       if (D) for (let z = 12.6; z < 33; z += 3.4) fpanel(trim, f, 2.8, 6.8, z, z + 0.5, 0.05)
     }

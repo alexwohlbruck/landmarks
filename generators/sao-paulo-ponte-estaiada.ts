@@ -58,7 +58,7 @@
  * nearly level. Feet (mast, end piers) stand on GROUND vertex by vertex.
  *
  * Estimated from the photos, scaled to the published dimensions: the
- * legs' centre lines are straight and cross 91 m up (p4, p11, p13 put the
+ * legs' centre lines are straight and cross 89 m up (p4, p11, p13 put the
  * crossing at 86-92 m; with the feet's flare the outer widths stay 76 m and
  * 35.4 m); each leg's section is a rounded rectangle with a long groove
  * down both broad faces (p4, p15, p16: every photo shows each face split
@@ -108,6 +108,20 @@
  * rails and lamp posts. Night: the mast and stays are floodlit
  * (night photos; the lighting changes colour, drawn here as the map's warm
  * floodlight).
+ *
+ * Rework (detail bar, Dec 2026), measured on q12 ("X-shaped pylon ...",
+ * the X face-on from deck A; horizontal ratios at one height don't depend on
+ * the camera's tilt): at the tips the arms' centres stand 3.1 arm widths
+ * apart (the first build had 2.1), so with the published 35.4 m outer top
+ * the arms are about 5 m wide face-on, not 6.8 m, and the top half-span is
+ * 15.2 m (crossing 89 m up, was 91); the crossing block is about two legs
+ * wide; the tie's top is where the arms stand 1.75 widths apart and its
+ * springing where they stand 1.4, so it spans 113-120 m with a round arched
+ * soffit, deep at the arms, rather than a thin band at 111-117 m. The low
+ * model rounds the legs' corners and samples them and the decks' curves
+ * more finely; the stays, brackets, parapets and piers stay in it as bold
+ * forms. The detail model adds all 144 stays with guide tubes, rails on
+ * posts and the lamps.
  *
  * Doubts: the deck levels away from the mast; the legs' exact sections and
  * groove; the lamp spacing; the terrain under the west piers is z12 and
@@ -181,22 +195,22 @@ const BASE = ground(0, 0)          // 5.2 m: the bank at the mast
 const H = 138                       // published
 const TOP = BASE + H
 /** Centre-line half-spans at the foot and the top: with the feet's flare, 76 m and 35.4 m outer (published). */
-const S0 = 27.5, S1 = 14.3
-/** Where the legs cross: 91 m up (photos p13, p4, p11 put it at 86-92 m). */
+const S0 = 27.5, S1 = 15.2
+/** Where the legs cross: 89 m up (photos p13, p4, p11 put it at 86-92 m). */
 const ZX = BASE + (H * S0) / (S0 + S1)
 
 /** Where a leg's centre line is along U at height z: leg +1 is deck A's arm (foot NNE, top SSW). */
 const legS = (leg: 1 | -1, z: number) => leg * (S0 - (S0 + S1) * ((z - BASE) / H))
 /**
  * Half-widths of a leg's horizontal section at z: along U (face-on width,
- * p13: about 7 m at the arms, 10 m below the crossing) and across (NX;
+ * q12: about 5 m at the tips, 8.8 m at the feet's top) and across (NX;
  * edge-on, p5/p7: 3.8 m at the tip, 11 m at the decks), both swelling into
  * the heavy feet over the lowest 30 m (p12, p16).
  */
 function legHalf(z: number): [number, number] {
   const t = Math.min(1, Math.max(0, (z - BASE) / H))
   const flare = Math.max(0, 1 - (z - BASE) / 30) ** 1.8
-  return [3.4 + 1.5 * (1 - t) + 6.0 * flare, 1.9 + 4.2 * (1 - t) + 3.0 * flare]
+  return [2.5 + 1.9 * (1 - t) + 6.0 * flare, 1.9 + 4.2 * (1 - t) + 3.0 * flare]
 }
 const at = (u: number, n: number, z: number): V3 => [u * U[0] + n * NX[0], u * U[1] + n * NX[1], z]
 
@@ -228,10 +242,10 @@ function legSection(wu: number, wn: number, k: number): [number, number][] {
 }
 
 function leg(p: Part, l: 1 | -1, detail: boolean) {
-  const k = detail ? 3 : 1
+  const k = detail ? 3 : 2
   const levels = detail
-    ? [1.5, 3, 5, 8, 11, 14, 18, 22, 27, 33, 40, 50, 60, 70, 80, 92, 100, 110, 118, 126, H - 7]
-    : [3, 8, 14, 21, 30, 50, 75, 100, 120, H - 7]
+    ? [3, 5, 8, 11, 14, 18, 22, 27, 33, 40, 50, 60, 70, 80, 92, 100, 110, 118, 126, H - 7]
+    : [3, 6, 10, 14, 20, 27, 35, 50, 70, 86, 96, 110, 124, H - 7]
   const rings: V3[][] = []
   const sec = (z: number, zf: (u: number) => number) => {
     const [wu, wn] = legHalf(z), c = legS(l, z)
@@ -406,16 +420,20 @@ function build(detail: boolean) {
 
   leg(mast, 1, detail)
   leg(mast, -1, detail)
-  // The crossing: a block a little wider than the legs that pass through it (p13, p15).
+  // The crossing: a block about twice a leg's width, wider than the two legs that pass through it (p13, p15, q12).
   {
     const [wu, wn] = legHalf(ZX)
-    xPrism(mast, wu + 1.6, wn + 0.4, ZX - 6.5, ZX + 5.5, 0.6)
+    xPrism(mast, wu + 2.4, wn + 0.4, ZX - 6.5, ZX + 5.5, 0.6)
   }
-  // The tie between the arms: a beam arched up in the middle (p13), 110 m up.
+  // The tie between the arms (p13, q12 face-on): a flat-topped beam 113-120 m
+  // up whose soffit is a round arch springing from the arms' inner faces, so
+  // it is about 7 m deep where it meets the arms and 3 m at the crown. (The
+  // first build drew a thin band 111-117 m up.)
   {
-    const z0 = BASE + 111, a = Math.abs(legS(1, z0 + 1.8))
-    const rise = (u: number) => 2.4 * (1 - (u / a) ** 2)
-    xBeam(mast, a, 2.3, (u) => z0 + 3.4 + rise(u) * 0.6, (u) => z0 + rise(u), detail ? 12 : 6)
+    const zs = BASE + 113, zt = BASE + 120, a = Math.abs(legS(1, zs + 4)) + 0.5
+    const gi = a - 0.5 - legHalf(zs + 4)[0]
+    const soffit = (u: number) => zs + 4 * Math.sqrt(Math.max(0, 1 - (u / gi) ** 2))
+    xBeam(mast, a, 2.4, (u) => zt + 0.4 * (1 - (u / a) ** 2), soffit, detail ? 24 : 14)
   }
   // The lower deck rests on the portal, whose underside arches between the feet (p12, p12).
   {
@@ -430,7 +448,7 @@ function build(detail: boolean) {
   }
 
   for (const d of [A, B]) {
-    sweepDeck(d, girders, soffit, steps(S_WEST, S_EAST, detail ? 5 : 10))
+    sweepDeck(d, girders, soffit, steps(S_WEST, S_EAST, detail ? 5 : 7.25))
     pier(mast, d, S_WEST + 2)
     pier(mast, d, S_EAST - 2)
     for (const st of stays(d)) {

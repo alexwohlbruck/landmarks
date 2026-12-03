@@ -61,8 +61,28 @@
       "url": "https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_Building_Facade_2.jpg",
       "author": "Wilfredor",
       "license": "CC0"
+    },
+    {
+      "title": "Mirante do Vale - by Lucas.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirante_do_Vale_-_by_Lucas.JPG",
+      "author": "Lukaaz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Edificio Mirante do Vale. - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edificio_Mirante_do_Vale._-_panoramio.jpg",
+      "author": "joao batista Shimoto",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Escada de segurança - Edifício Mirante do Vale - São Paulo - Brasil (Fire escape in São Paulo).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Escada_de_seguran%C3%A7a_-_Edif%C3%ADcio_Mirante_do_Vale_-_S%C3%A3o_Paulo_-_Brasil_(Fire_escape_in_S%C3%A3o_Paulo).jpg",
+      "author": "Gaf.arq",
+      "license": "CC BY-SA 3.0"
     }
   ],
   "file": "models/sao-paulo-mirante-do-vale.glb",
+  "detail": "models/sao-paulo-mirante-do-vale.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-mirante-do-vale.ts"
 }

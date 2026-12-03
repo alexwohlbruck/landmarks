@@ -67,8 +67,22 @@
       "url": "https://commons.wikimedia.org/wiki/File:SESC_Pompeia,_S%C3%A3o_Paulo,_01-03-2022.jpg",
       "author": "Jcornelius",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SESC Pompeia - São Paulo - 20220726142109.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SESC_Pompeia_-_S%C3%A3o_Paulo_-_20220726142109.jpg",
+      "author": "Joalpe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SESC Pompeia - São Paulo - 20220726141954.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SESC_Pompeia_-_S%C3%A3o_Paulo_-_20220726141954.jpg",
+      "author": "Joalpe",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sao-paulo-sesc-pompeia-galpoes.glb",
+  "detail": "models/sao-paulo-sesc-pompeia-galpoes.detail.glb",
+  "detailZoom": 16,
   "source": "generators/sao-paulo-sesc-pompeia-galpoes.ts"
 }

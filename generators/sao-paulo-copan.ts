@@ -14,11 +14,13 @@
  * whole wave read as fine horizontal banding; the two service-floor bands
  * across it, where the louvres stop and a darker strip shows; the flat roof
  * line; the blank, pale end walls; the glazed shop floors of the galeria
- * along the street.
+ * along the street. Secondary: the fins tying the blades into an egg-crate;
+ * the east end wall's punched windows; the penthouse storey and plant
+ * rooms along the roof; the parapet; the open spiral stair cages at the back.
  *
  * Evidence
  *  - Plan: OSM way/8100248 (building=apartments, height 118.44, levels
- *    37), every node, simplified to 0.35 m. The round lobes on the south
+ *    37), every node, simplified to 0.2 m (0.12 m in the detail model). The round lobes on the south
  *    side are in the OSM ring and are kept: they are the stair and lift
  *    towers against the back of the slab (estimated: no licensed photo of
  *    the back was found). The low commercial block behind (way/421215413,
@@ -34,14 +36,19 @@
  *    storey, tied by vertical fins about 3.6 m apart (o6, from the
  *    Edifício Itália, shows the egg-crate square on). Drawn as a blade a
  *    storey (2.95 m: 115 m over 38 storeys less the galeria), 1.2 m deep,
- *    with the fins at 3.6 m in the detail model; the low model keeps the
- *    blade a storey, thicker (0.8 m, so the wall reads light at map
- *    distance), and a fin in three. The window wall behind is a warm grey
- *    window variant: in every photo it reads in the blades' shade, not
- *    as glass.
+ *    with the fins at 3.6 m in the detail model (o3 shows the egg-crate
+ *    from the roof). The low model groups them (rework 3, the detail bar):
+ *    a 1.5 m blade every second storey and no fins, so the front reads as
+ *    bold banding without per-floor pinstripes. The window wall behind is a
+ *    warm grey window variant: in every photo it reads in the blades'
+ *    shade, not as glass.
  *  - The service bands: c2 and c8 show two breaks in the louvres, about
  *    a sixth and two fifths of the way down from the roof (measured from
- *    the photos, perspective allowed for: about 102 m and 72 m here).
+ *    the photos, perspective allowed for: about 102 m and 72 m here). r1
+ *    and c43 show them dark and glazed, o4 an open row of square bays:
+ *    drawn as dark glazed strips under a sill (the low model keeps its
+ *    blades clear of them so they read), with a pier under each fin line
+ *    in the detail model.
  *  - The base: c3, c11, c12 and c24 show the shop floors of the galeria,
  *    glazed, two storeys under the louvres, and the thick curving canopy
  *    over them with a parapet on its edge (c11, c12). Drawn as window
@@ -51,14 +58,23 @@
  *  - The round lobes on the back are the open spiral escape stairs (c9:
  *    a cage of slender posts round a spiral stair, a landing each storey).
  *    Drawn as dark drums banded by proud concrete landings (every storey
- *    in the detail model, every second in the low one), standing 2.4 m
- *    over the roof as stair heads.
- *  - The roof: c43 (from the Edifício Itália) shows a parapet round the
- *    edge and plant rooms and water tanks along the slab's middle. Drawn
- *    as a 1.2 m parapet and five rooms, sizes and spacing estimated from
- *    c43.
- *  - Colour: the louvres' grey-beige concrete (c1, c2, c3), pulled to the
- *    palette's lightness, #dcd4c4.
+ *    in the detail model with eight slender posts round each cage; every
+ *    third storey and bolder in the low one), standing 2.4 m over the roof
+ *    as stair heads.
+ *  - The roof: r1, c43 (from the Edifício Itália) and k1 show a thick
+ *    parapet round the edge, a long penthouse storey along the slab's
+ *    middle, set back from both fronts, and plant rooms on it, the biggest
+ *    with a water tank and a mast with dishes at the east end (o3). Drawn
+ *    as a 1.8 m parapet, a 3.6 m penthouse 8.5 m wide with a window strip,
+ *    and three rooms (sizes estimated from r1 and c43); the mast and two
+ *    dishes as bold masses in the detail model only.
+ *  - The east end wall (r1, c43): pale and blank but for small punched
+ *    windows, two pairs a storey. Drawn in the detail model only (about
+ *    1.2 m each, too small for the low one). The west end is unphotographed
+ *    and left blank.
+ *  - Colour: the louvres' grey-beige concrete (c1, c2, c3, r1), pulled to the
+ *    palette's lightness, #cdbfa2; the end walls and the rest are paler
+ *    (r1: painted near white), #e2ddd2.
  *  - Photos (EVIDENCE):
  *    - c1 Dornicke (Lucas B. Salles), "Edifício Copan, SP.jpg", public
  *      domain. https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan,_SP.jpg
@@ -80,17 +96,31 @@
  *      https://www.flickr.com/photos/30578078@N00/1815935883
  *    - c24 CORRETOR-CARVALHO, "Edifício Copan - panoramio.jpg", CC BY-SA 3.0.
  *      https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan_-_panoramio.jpg
+ *    - r1 Rodrigo Soldon, "Edifício Copan (3407108759).jpg", CC BY 2.0.
+ *      https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan_(3407108759).jpg
+ *    - k1 Kleber Narvaes, "COPAN 1.jpg", CC BY-SA 4.0.
+ *      https://commons.wikimedia.org/wiki/File:COPAN_1.jpg
+ *    - o3 Andre Deak, "São Paulo - Copan", CC0 (Flickr).
+ *      https://www.flickr.com/photos/30578078@N00/1816056977
+ *    - o4 Ndecam, "Edificio Copan", CC BY 2.0 (Flickr).
+ *      https://www.flickr.com/photos/37035967@N07/7372595290
  *  No look-only sources. No commercial imagery. No lidar here.
  *
- * Levels of detail: the low model (under 5,000 triangles) and a detail
- * model (models/sao-paulo-copan.detail.glb, from zoom 16) with the curve
- * finer, every fin, the blades' undersides, a landing a storey on the
- * stair drums, a window band a storey on the back and louvred plant rooms.
+ * Levels of detail (the detail bar): the low model (about 4,100
+ * triangles) has the wave, a bold blade every second storey, the dark
+ * service bands, the galeria and its canopy, the parapet, the penthouse
+ * and plant rooms, the stair drums and the back's windows grouped three
+ * storeys a panel. The detail model (models/sao-paulo-copan.detail.glb,
+ * from zoom 16, about 19,800 triangles) adds a blade a storey with its
+ * underside, every fin, the service bands' piers, a landing a storey and
+ * posts on the stair cages, a window strip a storey on the back, the east
+ * end's punched windows, louvred plant rooms and the roof mast.
  *
  * Invented or simplified: the back (south) front, unphotographed, is
- * plain concrete with window bands (a storey each in the detail model,
- * three in the low one); the galeria's pilotis, the roof antennas and the
- * stair cages' posts are left out. Doubts: the back; the plant rooms'
+ * plain concrete with window strips (a storey each in the detail model,
+ * grouped three storeys in the low one); the galeria's pilotis, the thin
+ * roof antennas, the parapet's railing and the stair cages' spiral flights
+ * are left out. Doubts: the back; the plant rooms'
  * sizes; the roof height over the sloping site (the terrain is coarse);
  * the service bands' exact floors.
  */
@@ -296,17 +326,25 @@ const LOBES: { c: XY; r: number }[] = [
   { c: [-30.2, -34.6], r: 1.9 },
 ]
 
-type Sizes = { detail: boolean; tol: number; finEvery: number; drumEvery: number; backGroup: number }
-const LOW: Sizes = { detail: false, tol: 0.8, finEvery: 10.8, drumEvery: 2, backGroup: 3 }
-const DETAIL: Sizes = { detail: true, tol: 0.12, finEvery: 3.6, drumEvery: 1, backGroup: 1 }
+/**
+ * The two levels. The low model groups the louvres two storeys a blade
+ * (bolder, so they read at map distance without shimmer) and leaves out the
+ * fins; the detail model has a blade a storey and every fin.
+ */
+type Sizes = { detail: boolean; tol: number; step: number; bladeEvery: number; blade: number; finEvery: number; drumEvery: number; backGroup: number }
+const LOW: Sizes = { detail: false, tol: 0.2, step: 0, bladeEvery: 2, blade: 1.5, finEvery: 0, drumEvery: 3, backGroup: 3 }
+const DETAIL: Sizes = { detail: true, tol: 0.12, step: 3.5, bladeEvery: 1, blade: 0.35, finEvery: 3.6, drumEvery: 1, backGroup: 1 }
+
+/** The two service floors across the louvres (c2, c8, r1), bottom and top. */
+const BANDS: [number, number][] = [[71, 74.5], [101, 104.5]]
 
 export const FLOOR = 2.95 // storey height, roof to galeria (115 m over 38 storeys less the galeria, pt.wikipedia)
 
 function build(s: Sizes) {
-  const concrete = new Part(), win = new Part(), shade = new Part(), roof = new Part(), glass = new Part()
+  const concrete = new Part(), win = new Part(), shade = new Part(), roof = new Part(), glass = new Part(), brise = new Part()
 
   const northRaw = simplify(OSM.slice(0, NORTH_END + 1), s.tol).reverse() // east to west: outside on the right
-  const north = s.detail ? resampleLine(northRaw, 2.5) : northRaw
+  const north = s.step ? resampleLine(northRaw, s.step) : northRaw
   const rest = simplify([...OSM.slice(NORTH_END), OSM[0]], s.detail ? 0.12 : 0.35).reverse() // the east end, the back, the west end
   const ring = ccw([...north, ...rest.slice(1, -1)])
 
@@ -325,6 +363,8 @@ function build(s: Sizes) {
     if (isNorth(a, b)) {
       wallQuad(concrete, a, b, 0, 0, ga + BASE, gb + BASE)
       wallQuad(shade, a, b, ga + BASE, gb + BASE, H, H)
+      // the service floors' dark glazed strips, just proud of the louvres' wall
+      for (const [z0, z1] of BANDS) if (Math.max(ga, gb) + BASE < z0) wallQuad(win, a, b, z0 + 0.3, z0 + 0.3, z1 - 0.2, z1 - 0.2, 0.05)
     } else if (lobeOf(a, b) >= 0) {
       wallQuad(concrete, a, b, 0, 0, ga + 3, gb + 3)
       wallQuad(win, a, b, ga + 3, gb + 3, H + 2.4, H + 2.4)
@@ -341,36 +381,50 @@ function build(s: Sizes) {
 
   // --- The stair lobes: their landings as proud concrete rings, and a cap over the top.
   for (const l of LOBES) {
-    const n = s.detail ? 16 : 8
+    const n = s.detail ? 12 : 8
     const g = ground(l.c)
-    const c0 = circle(l.c, l.r, n), c1 = circle(l.c, l.r + 0.25, n)
+    const c1 = circle(l.c, l.r + (s.detail ? 0.25 : 0.35), n)
     for (let z = H + 2.4; z > g + 4; z -= FLOOR * s.drumEvery) {
-      const t = z, b = z - 0.45
+      const t = z, b = z - (s.detail ? 0.45 : 0.7)
       for (let k = 0; k < n; k++) {
         const j = (k + 1) % n
         concrete.quad([c1[k][0], c1[k][1], b], [c1[j][0], c1[j][1], b], [c1[j][0], c1[j][1], t], [c1[k][0], c1[k][1], t])
-        if (s.detail) concrete.quad([c0[k][0], c0[k][1], t], [c1[k][0], c1[k][1], t], [c1[j][0], c1[j][1], t], [c0[j][0], c0[j][1], t])
       }
     }
     capPoly(roof, ccw(c1), H + 2.4, true)
+    // the stair cage's slender posts (c9), in the detail model only
+    if (s.detail) {
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2, q: XY = [l.c[0] + Math.cos(a) * (l.r + 0.12), l.c[1] + Math.sin(a) * (l.r + 0.12)]
+        fin(concrete, q, [-Math.sin(a), Math.cos(a)], 0.2, 0.2, g + 3, H + 2.4)
+      }
+    }
   }
 
   // --- The louvres: one proud concrete blade a storey along the north
   // front, broken by the two service floors (darker bands), with the
-  // vertical fins that tie them, every 3.6 m (one in two in the low model).
-  const RH = s.detail ? 0.35 : 0.8, OUT = 1.2
-  const bands: [number, number][] = [[71, 74.5], [101, 104.5]]
-  const inBand = (z: number) => bands.some(([a, b]) => z > a - 0.2 && z < b + 0.2)
-  for (let z = H - 0.2; z > BASE + 1; z -= FLOOR) {
+  // vertical fins that tie them, every 3.6 m (the detail model only; the
+  // low model has a thicker blade every second storey and no fins).
+  const RH = s.blade, OUT = 1.2
+  const gap = s.detail ? 0.2 : 1.6 // the low model keeps its thick blades clear of the bands, so the dark strips show
+  const bands = BANDS
+  const inBand = (z: number) => bands.some(([a, b]) => z > a - gap && z < b + gap + RH)
+  for (let k = 0, z = H - 0.2; z > BASE + 1; k++, z -= FLOOR) {
     if (inBand(z)) continue
-    rib(concrete, north, z - RH, z, OUT, BASE + 0.5, s.detail)
+    // the low model's blade stands for two storeys' blades: every second one, thicker
+    if (k % s.bladeEvery) continue
+    rib(brise, north, z - RH, z, OUT, BASE + 0.5, s.detail)
   }
-  for (const [a, b] of bands) rib(concrete, north, b, b + 0.6, 0.3, BASE, s.detail) // the service floors' sills
+  for (const [a, b] of bands) rib(brise, north, b, b + 0.6, 0.3, BASE, s.detail) // the service floors' sills
   const runs: [number, number][] = [[BASE, 71], [74.5, 101], [104.5, H - 0.2]]
-  for (const { p, t } of stations(north, s.finEvery, s.finEvery / 2)) {
-    for (const [a, b] of runs) {
-      const z0 = Math.max(a, ground(p) + BASE + 0.5)
-      if (b - z0 > 2) fin(concrete, p, t, OUT, s.detail ? 0.18 : 0.3, z0, b)
+  if (s.finEvery) {
+    for (const { p, t } of stations(north, s.finEvery, s.finEvery / 2)) {
+      for (const [a, b] of runs) {
+        const z0 = Math.max(a, ground(p) + BASE + 0.5)
+        if (b - z0 > 2) fin(brise, p, t, OUT, 0.18, z0, b)
+      }
+      // the service floors' piers, one under each fin line (o4: an open band of square bays)
+      for (const [a, b] of bands) if (ground(p) + BASE + 0.5 < a) fin(brise, p, t, 0.3, 0.45, a, b)
     }
   }
 
@@ -418,39 +472,82 @@ function build(s: Sizes) {
     const A: XY = [a[0] + t[0] * m, a[1] + t[1] * m], B: XY = [b[0] - t[0] * m, b[1] - t[1] * m]
     const g = Math.max(ground(a), ground(b)) + BASE + 2
     const step = FLOOR * s.backGroup
-    for (let z = H - 1.5; z - step >= g; z -= step) wallQuad(win, A, B, z - step + 1.0, z - step + 1.0, z - 0.9, z - 0.9, 0.06)
+    const tall = s.detail ? 1.3 : step * 0.55 // window strips; grouped three storeys a panel in the low model
+    for (let z = H - 1.5; z - step >= g; z -= step) wallQuad(win, A, B, z - 0.9 - tall, z - 0.9 - tall, z - 0.9, z - 0.9, 0.06)
   }
 
   // --- The roof: a parapet round the edge and the plant rooms and water
   // tanks along the slab's middle (p43, from the Edifício Itália).
   {
     const pr = offset(ring, -0.35)
-    wall(concrete, ring, H, H + 1.2)
-    wall(concrete, [...pr].reverse(), H, H + 1.2)
-    ledge(concrete, ring, pr, H + 1.2)
-    const spine = offsetLine(resampleLine(northRaw, 4), -8.5)
-    const rooms: [number, number, number, number][] = [[0.12, 14, 6, 4.5], [0.3, 10, 6, 3.2], [0.5, 16, 7, 4.5], [0.7, 10, 6, 3.2], [0.88, 14, 6, 4.5]]
+    wall(concrete, ring, H, H + 1.8)
+    wall(concrete, [...pr].reverse(), H, H + 1.8)
+    ledge(concrete, ring, pr, H + 1.8)
+    // The penthouse storey along the slab's middle (r1, c43, k1: a long
+    // continuous block set back from both fronts), with the plant rooms and
+    // water tanks standing on it, the biggest at the east end.
+    const line = resampleLine(northRaw, 4)
+    const trim = 2 // points (about 8 m) left off each end, short of the end walls
+    const fr = offsetLine(line, -4.5).slice(trim, -trim), bk = offsetLine(line, -13).slice(trim, -trim)
+    const PH = 3.6
+    prism(concrete, ccw([...fr, ...[...bk].reverse()]), H, H + PH, roof, 0.3)
+    {
+      // its windows: a strip along the north face
+      for (let i = 0; i < fr.length - 1; i++) wallQuad(win, fr[i], fr[i + 1], H + 1.0, H + 1.0, H + 2.6, H + 2.6, 0.05)
+    }
+    const spine = offsetLine(line, -8.75)
+    const rooms: [number, number, number, number][] = [[0.1, 12, 7, 3.2], [0.5, 9, 6, 2.4], [0.88, 14, 8, 4.2]]
     const total = spine.reduce((acc, q, i) => acc + (i ? Math.hypot(q[0] - spine[i - 1][0], q[1] - spine[i - 1][1]) : 0), 0)
+    const top = H + PH
     for (const [f, len, wid, hgt] of rooms) {
       const st = stations(spine, 1e9, f * total)[0]
       if (!st) continue
       const { p, t } = st, n: XY = [t[1], -t[0]]
       const P = (u: number, v: number): XY => [p[0] + t[0] * u + n[0] * v, p[1] + t[1] * u + n[1] * v]
-      const r = ccw([P(-len / 2, -wid / 2), P(len / 2, -wid / 2), P(len / 2, wid / 2), P(-len / 2, wid / 2)])
-      prism(concrete, r, H, H + hgt, roof, 0.3)
+      const rect = (u0: number, u1: number, v0: number, v1: number) => ccw([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)])
+      prism(concrete, rect(-len / 2, len / 2, -wid / 2, wid / 2), top, top + hgt, roof, 0.3)
+      if (f > 0.8) {
+        // the east end's water tank over the plant room, and (detail) the mast with its dishes (o3)
+        prism(concrete, rect(-len / 2 + 1, -len / 2 + 6, -wid / 2 + 1, wid / 2 - 1), top + hgt, top + hgt + 3, roof, 0.3)
+        if (s.detail) {
+          const m = P(len / 2 - 2.5, 0)
+          prism(concrete, ccw([[m[0] - 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] + 0.4], [m[0] - 0.4, m[1] + 0.4]]), top + hgt, top + hgt + 9, concrete, 0)
+          for (const [dz, dir] of [[5, 1], [7, -1]] as const) {
+            const c = P(len / 2 - 2.5, dir * 1.0)
+            prism(concrete, ccw(circle(c, 0.9, 8)), top + hgt + dz, top + hgt + dz + 0.3, concrete, 0, true)
+          }
+        }
+      }
       if (s.detail) {
         // louvred openings on the long sides
         for (const sd of [-1, 1]) {
           const a = P(-len / 2 + 1.2, sd * wid / 2), b = P(len / 2 - 1.2, sd * wid / 2)
           const [A, B] = sd > 0 ? [b, a] : [a, b]
-          wallQuad(glass, A, B, H + 1.0, H + 1.0, H + hgt - 1.0, H + hgt - 1.0, 0.05)
+          wallQuad(glass, A, B, top + 0.8, top + 0.8, top + hgt - 0.8, top + hgt - 0.8, 0.05)
         }
       }
     }
   }
 
+  // --- The east end wall: blank concrete with two columns of small
+  // punched windows a storey (r1, c43), in the detail model only (too small
+  // for the low one). The west end is unphotographed and left blank.
+  if (s.detail) {
+    const e = ENDS[1]
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i], b = ring[(i + 1) % ring.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      const mid: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+      if (L < 10 || Math.hypot(mid[0] - e[0], mid[1] - e[1]) > 4) continue
+      const t = unit([b[0] - a[0], b[1] - a[1]]), g = Math.max(ground(a), ground(b)) + BASE + 1
+      const P = (u: number): XY => [a[0] + t[0] * u, a[1] + t[1] * u]
+      for (let z = H - 3; z - 1.2 > g; z -= FLOOR)
+        for (const f of [0.22, 0.3, 0.7, 0.78]) wallQuad(win, P(L * f - 0.6), P(L * f + 0.6), z - 1.2, z - 1.2, z, z, 0.06)
+    }
+  }
+
   return [
-    { part: concrete, material: finish('copan-concrete', 0xdcd4c4) },
+    { part: concrete, material: finish('copan-concrete', 0xe2ddd2) },
+    { part: brise, material: finish('copan-louvre', 0xcdbfa2) },
     { part: win, material: PALETTE.window },
     { part: shade, material: windowVariant(2, 0x968f84) },
     { part: roof, material: PALETTE.roof },
