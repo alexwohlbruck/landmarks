@@ -1,0 +1,53 @@
+{
+  "id": "tahiti-papeete-ferry-terminal",
+  "file": "models/tahiti-papeete-ferry-terminal.glb",
+  "source": "generators/tahiti-papeete-ferry-terminal.ts",
+  "detail": "models/tahiti-papeete-ferry-terminal.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "ferry-terminal",
+    "transport",
+    "waterfront",
+    "polynesian",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "PF-papeete-hafen-2",
+      "url": "https://commons.wikimedia.org/wiki/File:PF-papeete-hafen-2.jpg",
+      "author": "Balou46",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "PF-papeete-hafen-3",
+      "url": "https://commons.wikimedia.org/wiki/File:PF-papeete-hafen-3.jpg",
+      "author": "Balou46",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Yuan Wang 6 in port at Papeete 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Yuan_Wang_6_in_port_at_Papeete_5.jpg",
+      "author": "Michael R Perry",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

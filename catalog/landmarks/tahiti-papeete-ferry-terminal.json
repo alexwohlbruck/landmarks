@@ -1,0 +1,17 @@
+{
+  "id": "tahiti-papeete-ferry-terminal",
+  "name": "Papeete Ferry Terminal (Gare Maritime)",
+  "model": "tahiti-papeete-ferry-terminal",
+  "place": "papeete",
+  "lng": -149.568913,
+  "lat": -17.534776,
+  "bearing": 342.5,
+  "scale": 1,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/734654692",
+    "way/1275872510",
+    "way/755341345"
+  ]
+}

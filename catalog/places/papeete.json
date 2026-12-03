@@ -1,0 +1,7 @@
+{
+  "id": "papeete",
+  "name": "Papeete",
+  "kind": "city",
+  "parent": "tahiti",
+  "wikidata": "Q130800"
+}
