@@ -67,9 +67,8 @@
  *  - Published: en/ko.wikipedia "Seoul Olympic Stadium" (Kim Swoo-geun;
  *    1984; two tiers; field 105 x 70 m; 400 m track; the white-porcelain
  *    curve; the 2018 remodelling plan).
- *  No look-only sources. No commercial imagery. No lidar, NAIP or map
- *  terrain here (Mapterhorn has no z15 tiles over Seoul): the terrain could
- *  not be checked.
+ *  No look-only sources. No commercial imagery. No lidar or NAIP here;
+ *  Mapterhorn has only z12 over Seoul (see Terrain below).
  *
  * Invented or simplified: each tier is raked in four broad steps (the real
  *  rows are many and fine), the lower tier blue and the upper tier the
@@ -83,6 +82,20 @@
  *  way since 2023 (sky deck, fewer seats) is not drawn: this is the stadium
  *  as built. Night: the canopy edge's floodlights are `lamp` beads; the
  *  glazed band under the canopy is `window`; the piers carry _FLOODLIGHT.
+ *
+ * Terrain: the arena floor is drawn as one grass field (0.3 m up, out to
+ *  the low wall at the stands' foot; the running track is not told apart)
+ *  so the map flattens the ground under the whole stadium, not just the
+ *  ring of stands. Without it the bowl was a hole in the model's plan, and
+ *  Mapterhorn (z12 here, a surface model) draws the stadium itself as a
+ *  ~40 m mound, which stood in the open bowl and buried the lower tier. To
+ *  keep six materials the lower tier's blue seats now share the canopy's
+ *  slate blue-grey (one swatch between the two). Still buried by up to
+ *  about 21 m on the map: the z12 mound spreads past the drum, so the
+ *  "ground just outside" the fill starts from is itself 7-20 m up, while
+ *  the map sets y = 0 on the lowest ground under the model (a dip at the
+ *  east edge, towards the Tancheon). Nothing in the model can fix that;
+ *  the photos show the track level with the plazas.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -194,6 +207,17 @@ function build() {
   tier(cladding, rUp, c(15), (f) => rW(f) - 2, zBack) // upper tier: faded grey seats (choe)
   strip(cladding, sring((f) => rW(f) - 2, zBack), sring(rW, zBack), UP)
 
+  // --- The field: one grass fan across the arena floor, out to the low
+  // wall at the stands' foot (same 48 directions, so no gap). Without it the
+  // bowl is a hole in the model's plan, and the map flattens terrain only
+  // under what a model covers; z12 Mapterhorn's mound then stood in the bowl.
+  const pitch = new Part()
+  {
+    const Z = 0.3, ctr: V3 = [CX, CY, Z]
+    const edge = sring(rIn, c(Z))
+    for (let i = 0; i < edge.length; i++) face(pitch, [ctr, edge[i], edge[(i + 1) % edge.length]], [0, 0, 1])
+  }
+
   // --- The Olympic rings on the front facing compass 195 (complex, fromball).
   {
     const f = polar(195)
@@ -212,13 +236,16 @@ function build() {
     }
   }
 
+  const merge = (a: Part, b: Part) => (a.pos.push(...b.pos), a.nrm.push(...b.nrm), a.uv.push(...b.uv), a)
   const floodPiers = (_p: V3, n: V3) => (n[2] > 0.7 ? 0.2 : 0.75)
   return [
     { part: piers, material: { ...finish('oly-piers', 0xece6da), floodlight: floodPiers } },
     { part: cladding, material: finish('oly-cladding', 0xc9c6bf) },
-    { part: canopy, material: finish('oly-canopy', 0x66778a) },
+    // six materials at most: the lower tier's blue seats join the canopy's
+    // slate blue-grey, so the field has its green
+    { part: merge(canopy, seats), material: finish('oly-canopy', 0x6a809c) },
     { part: glazing, material: PALETTE.window },
-    { part: seats, material: finish('oly-seats', 0x6f8db0) },
+    { part: pitch, material: finish('oly-pitch', 0x7fa35c, 0.95) },
     { part: lamps, material: { name: 'lamp', color: 0x9aa0a6, roughness: 0.5 } },
   ]
 }

@@ -100,8 +100,8 @@
  *    Facts" PDF, 3 Oct 2021 (stormers.co.za): height 50 m, roof 37 000-
  *    40 000 m2 of white-fritted laminated glass, white compression ring.
  *  No look-only sources were relied on. No commercial imagery. No lidar or
- *  NAIP (none in South Africa); the map's terrain tool (Mapterhorn z15)
- *  404s here, so the terrain check could not run; Green Point Common is flat.
+ *  NAIP (none in South Africa); Mapterhorn has only z12 here (see Terrain
+ *  below); Green Point Common is flat.
  *
  * Invented or simplified: the stands are three plain surfaces (lower tier,
  * box band, upper tier) drawn only for the view through the opening; the
@@ -113,13 +113,24 @@
  * clear ring grey-blue, the podium pale concrete (#c9c6bf). Night: the membrane and the white rings carry
  * _FLOODLIGHT (the membrane is lit from the podium); no licensed night photo
  * of the finished stadium was found to check it against.
+ * Terrain: the pitch is drawn now, one grass fan across the arena floor
+ * out to the low wall at the stands' foot, 0.3 m up (no running track: a
+ * football and rugby ground, p3). Without it the bowl was a hole in the
+ * model's plan, and the map flattens terrain only under what a model
+ * covers: Mapterhorn is z12 here (a surface model) and draws the stadium
+ * itself as a mound that stood in the open bowl and buried the lower tier.
+ * To keep six materials the white rim, tension ring and roof ceiling now
+ * share the membrane's swatch (one silver-white between the two, both
+ * floodlit as before). Still buried by up to about 3 m on the map (the
+ * south stair's foot, the pitch's east edge): the z12 ground is uneven and
+ * the map sets y = 0 on the lowest ground under the model.
  * Doubts: the opening's long axis; the saddle's depth; the podium's height
  * and its northern and eastern extent; the clear ring is drawn darker than
  * the fritted roof (it reads darker from low angles, lighter from high
  * ones).
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { finish } from './palette'
 import { save } from './chi-aon-center'
 import { face } from './phl-independence-hall'
 
@@ -247,6 +258,16 @@ function build() {
   strip(dark, ring(rM, () => Z_MID), ring(rM, () => Z_BOX), IN)
   strip(dark, ring(rM, () => Z_BOX), ring(rB, (f) => zUnder(f, T_STAND)), (q) => [-q[0], -q[1], 2])
 
+  // --- The pitch: one grass fan to the low wall at the stands' foot (the
+  // same 64 angles, so no gap), 0.3 m up, clear of the base sink. Without it
+  // the bowl is a hole in the model's plan and z12 Mapterhorn's mound of the
+  // stadium stands in it.
+  const pitch = new Part()
+  {
+    const edge = ring(rA, () => 0.3)
+    for (let k = 0; k < N; k++) face(pitch, [[0, 0, 0.3], edge[k], edge[(k + 1) % N]], [0, 0, 1])
+  }
+
   // --- The podium: the raised plateau the bowl stands on, with parking
   // under it: bevelled walls from the ground, the deck from under the
   // bowl's base out to the edge, the broad south stair and the colonnade.
@@ -288,12 +309,14 @@ function build() {
   // Night: the membrane is floodlit from the podium and glows silver; the
   // white rim and tension ring catch the light too. Glass stays dark.
   const floodMembrane = (_p: V3, n: V3) => (n[2] > 0.85 ? 0.2 : 0.9)
-  const floodRim = (_p: V3, n: V3) => (n[2] > 0.85 ? 0.15 : 0.7)
+  // Six materials at most: the white rim, tension ring and ceiling join the
+  // membrane's swatch (near in colour, both floodlit) so the pitch has its green.
+  membrane.pos.push(...white.pos); membrane.nrm.push(...white.nrm); membrane.uv.push(...white.uv)
   return [
-    { part: membrane, material: { ...finish('ct-membrane', 0xdde0e0), floodlight: floodMembrane } },
+    { part: membrane, material: { ...finish('ct-membrane', 0xe6e6e2), floodlight: floodMembrane } },
     { part: roofGlass, material: { name: 'glass', color: 0xd6dfe3, roughness: 0.3 } },
     { part: clearGlass, material: { name: 'glass-2', color: 0x93a4b2, roughness: 0.24 } },
-    { part: white, material: { ...PALETTE.trim, floodlight: floodRim } },
+    { part: pitch, material: finish('ct-pitch', 0x7fa35c, 0.95) },
     { part: dark, material: finish('ct-seats', 0x6f767d) },
     { part: podium, material: finish('ct-podium', 0xc9c6bf) },
   ]

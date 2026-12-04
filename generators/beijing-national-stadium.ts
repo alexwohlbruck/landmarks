@@ -87,7 +87,8 @@
  *      tiers, soffit, opening)
  *    - pd2 "National Stadium Beijing 2.jpg", Galaxyharrylion, public domain
  *  - Look-only references: none.
- *  - Not modelled: the field and track (the map's), the Olympic cauldron on
+ *  - The field and track are modelled now (see build(): the terrain fix).
+ *  - Not modelled: the Olympic cauldron on
  *    the north-east roof, the entrance canopies and kiosks round the base,
  *    the raised plaza and its stone retaining wall.
  *
@@ -492,11 +493,32 @@ function build(L: Lod): Mat[] {
   for (let i = 1; i < steel.pos.length; i += 3) if (steel.pos[i] < 0) steel.pos[i] = 0
   bowl(seats, stone, red, grey, L.bowlN, L.detail)
 
+  // The field: grass inside a red running track, filling the bowl to the
+  // stands' edge 0.3 m up. Without it the bowl is a hole in the model's
+  // plan, and the map flattens terrain only under what a model covers;
+  // Mapterhorn is z12 here and draws the stadium as a 39 m mound, which
+  // then stood in the open bowl and buried the lower tiers. The map stands
+  // a model on the ground as one rigid body, so a plain fan does.
+  const pitch = new Part()
+  {
+    const n = L.detail ? 96 : 32, Z = 0.3, up: V3 = [0, 0, 1]
+    const at = (a: number, b: number, th: number): V3 => [a * Math.cos(th), b * Math.sin(th), Z]
+    for (let i = 0; i < n; i++) {
+      const t0 = (i / n) * TAU, t1 = ((i + 1) / n) * TAU
+      pitch.tri([0, 0, Z], at(46, 83, t0), at(46, 83, t1), undefined, undefined, undefined, [up, up, up])
+      red.tri(at(46, 83, t0), at(SA(0), SB(0), t0), at(SA(0), SB(0), t1), undefined, undefined, undefined, [up, up, up])
+      red.tri(at(46, 83, t0), at(SA(0), SB(0), t1), at(46, 83, t1), undefined, undefined, undefined, [up, up, up])
+    }
+  }
+  // Six materials at most: the seats join the bowl's red (they are the same
+  // red by day, and the bowl glows red at night) so the pitch has its green.
+  red.pos.push(...seats.pos); red.nrm.push(...seats.nrm); red.uv.push(...seats.uv)
+
   const lit = (_p: V3, n: V3) => (n[2] > 0.8 ? 0.35 : 0.85)
   return [
     { part: steel, material: { ...finish('nest-steel', 0xd0d4d9), floodlight: lit } },
     { part: red, material: finish('neon-nest-red', 0xc4544a) },
-    { part: seats, material: finish('nest-seats', 0xb04b44) },
+    { part: pitch, material: finish('nest-pitch', 0x7fa35c, 0.95) },
     { part: stone, material: finish('neon-nest-glow', 0xefe4d3) },
     { part: grey, material: finish('nest-shadow', 0x585e66) },
     { part: glass, material: { ...PALETTE.glass, color: 0x9ba7b1, opacity: 0.7, doubleSided: true } },

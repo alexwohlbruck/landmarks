@@ -70,6 +70,17 @@
  * clad on top (detail draws its ribs underneath); seats one red (the ends
  * carry blue mosaics); Mapterhorn is z12 here and shows the stadium as a
  * 40 m mound (surface model); field at street level, elevation 0.
+ *
+ * Terrain: the field (grass inside a red running track, 0.3 m up) fills the
+ * bowl so the map flattens the mound under the whole stadium, not just the
+ * ring of stands; without it the mound stood 40 m up inside the open bowl.
+ * The concourse plinth now shares the roof's pale grey, to keep six
+ * materials, and the detail model's cross ribs use every other station, to
+ * stay under 1.5 MB. Still buried by up to about 11 m on the map: z12
+ * Mapterhorn has a pit under the north-east stands (likely the river), and
+ * the map sets y = 0 on the lowest ground under the model, so the rest of
+ * the filled ground stands above the field. Nothing in the model can fix
+ * that; the photos show the field level with the street.
  */
 import { Part, type V3 } from './mesh'
 import { finish, windowVariant } from './palette'
@@ -136,7 +147,7 @@ function roofZ(x: number, y: number) {
 }
 
 function build(detail: boolean) {
-  const roof = new Part(), white = new Part(), dark = new Part(), facade = new Part(), plinth = new Part(), seats = new Part()
+  const roof = new Part(), white = new Part(), dark = new Part(), facade = new Part(), plinth = new Part(), seats = new Part(), pitch = new Part()
 
   // --- the petals: top (pale), underside (dark), the rims and the inner fascia
   const NS = detail ? 16 : 8, NT = detail ? 8 : 4
@@ -188,7 +199,8 @@ function build(detail: boolean) {
       }
       for (const t of [0.4, 0.75]) {
         const path: V3[] = []
-        for (let i = 1; i < NS; i++) path.push(vsub(petal(k, i / NS, t), [0, 0, THICK + 0.9]))
+        // every other station: the cross ribs read the same and leave room for the field
+        for (let i = 1; i < NS; i += 2) path.push(vsub(petal(k, i / NS, t), [0, 0, THICK + 0.9]))
         beam(dark, path, 1.0, 1.2)
       }
       // the rim's ribbed face: short white bars across the beam (p9)
@@ -294,13 +306,45 @@ function build(detail: boolean) {
     }
   }
 
+  // --- the field: a grass pitch inside a red running track, filling the
+  // bowl to its inner edge at street level. Without it the bowl is a hole in
+  // the model's plan, and the map only flattens terrain under what a model
+  // covers: Mapterhorn is z12 here and draws the stadium itself as a 40 m
+  // mound, which then stood in the open bowl and buried the lower tiers. A
+  // fine polar mesh (about 5 m pieces in detail) so it can follow the
+  // map's smoothed ground; 0.3 m up, clear of the base sink.
+  {
+    const NS = detail ? 96 : 40
+    const Z = 0.3
+    const edge = (th: number) => se(th, 56, 88, 2.4)
+    const grassR = (th: number) => se(th, 45, 77, 2.4)
+    const grassK = detail ? [0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88, 1] : [0, 0.3, 0.6, 1]
+    const trackK = detail ? [0, 0.5, 1] : [0, 1]
+    const at = (th: number, r: number): V3 => [r * Math.cos(th), r * Math.sin(th), Z]
+    for (let i = 0; i < NS; i++) {
+      const a = (i / NS) * 2 * Math.PI, b = ((i + 1) / NS) * 2 * Math.PI
+      for (let k = 0; k < grassK.length - 1; k++) {
+        const r0a = grassR(a) * grassK[k], r1a = grassR(a) * grassK[k + 1], r0b = grassR(b) * grassK[k], r1b = grassR(b) * grassK[k + 1]
+        if (k === 0) face(pitch, [at(a, r1a), at(b, r1b), [0, 0, Z]], [0, 0, 1])
+        else face(pitch, [at(a, r0a), at(b, r0b), at(b, r1b), at(a, r1a)], [0, 0, 1])
+      }
+      for (let k = 0; k < trackK.length - 1; k++) {
+        const ra = (t: number) => grassR(a) + (edge(a) - grassR(a)) * t, rb = (t: number) => grassR(b) + (edge(b) - grassR(b)) * t
+        face(seats, [at(a, ra(trackK[k])), at(b, rb(trackK[k])), at(b, rb(trackK[k + 1])), at(a, ra(trackK[k + 1]))], [0, 0, 1])
+      }
+    }
+  }
+  // Six materials at most: the concourse plinth joins the roof's pale grey
+  // so the pitch can have its own green.
+  roof.pos.push(...plinth.pos); roof.nrm.push(...plinth.nrm); roof.uv.push(...plinth.uv)
+
   const flood = (_p: V3, n: V3) => (n[2] > 0.7 ? 0.15 : 0.55)
   return [
     { part: roof, material: { ...finish('rg-roof', 0xd8d7d0), floodlight: (p: V3, n: V3) => (n[2] > 0.8 ? 0.1 : 0.3) } },
     { part: white, material: { ...finish('rg-white', 0xf3f2ee), floodlight: flood } },
     { part: dark, material: finish('rg-underside', 0x6e7175) },
     { part: facade, material: windowVariant(2, 0x8f6a60) },
-    { part: plinth, material: finish('rg-plinth', 0xbab9b2) },
+    { part: pitch, material: finish('rg-pitch', 0x7fa35c, 0.95) },
     { part: seats, material: finish('rg-seats', 0xbd5248) },
   ]
 }

@@ -82,10 +82,17 @@
  * gate pavilions and the ramps at the ends are left to the map; the roof's
  * height is estimated; the field may sit a little below the street.
  * Terrain: Mapterhorn has only z12 here, a surface model with the stadium
- * in it as a 40 m hill. The map fills it under the model's plan, but the
- * field is open (no geometry), so `terrain.ts check` reports the lower
- * tier's front rows buried by up to 37 m under the hill left in the field:
- * the terrain is wrong for the site; the model is built to the photos.
+ * in it as a 40 m hill. The map fills terrain only under the model's plan,
+ * so the open bowl was a hole the hill stood in, burying the lower tier's
+ * front rows by up to 37 m. The field is now drawn: one grass fan across
+ * the bowl to the lower tier's foot, 0.3 m up (no running track: the
+ * 2013-2017 rebuild made the stadium football-only and set the stands
+ * close round the pitch, pres1, mbh8), so the map flattens the hill under
+ * the whole stadium. To keep six materials the roof joins the columns'
+ * pale swatch (the ring, ribs and brackets were already that; one tone
+ * between the two, its upward faces only dimly floodlit). What stays buried
+ * is the z12 ground's own unevenness: the map puts y = 0 on the lowest
+ * ground under the model and the filled ground stands above it.
  * Night (mosru): the windows and the brackets' pockets are `window` (lit);
  * the columns, frieze and roof edge are floodlit.
  */
@@ -123,7 +130,7 @@ function columnAngles(): number[] {
 }
 
 function build(detail: boolean) {
-  const sand = new Part(), pale = new Part(), frieze = new Part(), roof = new Part(), win = new Part(), seats = new Part()
+  const sand = new Part(), pale = new Part(), frieze = new Part(), roof = new Part(), win = new Part(), seats = new Part(), pitch = new Part()
   const CA = columnAngles()
   const NB = CA.length
   // angles: each column, plus the bay's middle (for the roof's sawtooth)
@@ -287,13 +294,21 @@ function build(detail: boolean) {
     band(sand, ring(L1, sp, 13), ring(U0, sp, 13), UP)
     band(win, ring(U0, sp, 13), ring(U0, sp, 15.5), INW) // the boxes
     rake(U0, U1, 15.5, 31, detail ? 6 : 1)
+    // The field: one grass fan to the lower tier's foot (the same angles, so
+    // no gap), 0.3 m up, clear of the base sink. Without it the bowl is a
+    // hole in the model's plan and z12 Mapterhorn's hill stands in it.
+    const edge = ring(L0, sp, 0.3)
+    for (let k = 0; k < N; k++) face(pitch, [[0, 0, 0.3], edge[k], edge[(k + 1) % N]], [0, 0, 1])
   }
+  // Six materials at most: the roof joins the pale swatch (ring, ribs,
+  // brackets, columns) so the pitch has its green.
+  pale.pos.push(...roof.pos); pale.nrm.push(...roof.nrm); pale.uv.push(...roof.uv)
 
   return [
     { part: sand, material: { ...finish('luzhniki-sand', 0xe4d6bb), floodlight: (_p: V3, n: V3) => (n[2] > 0.5 ? 0.2 : 0.7) } },
-    { part: pale, material: { ...finish('luzhniki-column', 0xf2ebdd), floodlight: () => 0.85 } },
+    { part: pale, material: { ...finish('luzhniki-column', 0xe6e4dc), floodlight: (_p: V3, n: V3) => (n[2] > 0.7 ? 0.15 : 0.85) } },
     { part: frieze, material: { ...finish('luzhniki-frieze', 0xb19d7a), floodlight: () => 0.8 } },
-    { part: roof, material: finish('luzhniki-roof', 0xc5ccd1) },
+    { part: pitch, material: finish('luzhniki-pitch', 0x7fa35c, 0.95) },
     { part: win, material: { ...PALETTE.window, color: 0x5f6d7a } },
     { part: seats, material: finish('luzhniki-seats', 0xb4463f) },
   ]
