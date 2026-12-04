@@ -1,0 +1,50 @@
+{
+  "id": "hnl-airport-terminal-1",
+  "file": "models/hnl-airport-terminal-1.glb",
+  "detail": "models/hnl-airport-terminal-1.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hnl-airport-terminal-1.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "HNL International Airport (15818744942).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HNL_International_Airport_(15818744942).jpg",
+      "author": "Prayitno",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "HNL Interisland Terminal DSC00913.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HNL_Interisland_Terminal_DSC00913.jpg",
+      "author": "Glenn Cando",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NOAA lidar HI_NOAAMauiOahu_2_B20 (2020)",
+      "url": "https://coast.noaa.gov/dataviewer/",
+      "author": "NOAA Office for Coastal Management",
+      "license": "Public domain"
+    }
+  ]
+}

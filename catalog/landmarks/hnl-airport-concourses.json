@@ -1,0 +1,30 @@
+{
+  "id": "hnl-airport-concourses",
+  "name": "Daniel K. Inouye International Airport Ewa and Diamond Head Concourses",
+  "model": "hnl-airport-concourses",
+  "place": "honolulu",
+  "lng": -157.9199607,
+  "lat": 21.3302976,
+  "bearing": 9.1,
+  "scale": 1,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/838406730",
+    "way/1009139604",
+    "way/1009139606",
+    "way/1434507622",
+    "way/1009137318",
+    "way/1009137324",
+    "way/1434507636",
+    "way/1434507640",
+    "way/1434507641",
+    "way/1009244493",
+    "way/1434507649",
+    "way/1009245907",
+    "way/1434507620",
+    "way/1434507626",
+    "way/1434507632",
+    "way/1434507623"
+  ]
+}

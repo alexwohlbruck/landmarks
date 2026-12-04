@@ -1,0 +1,24 @@
+{
+  "id": "hnl-airport-terminal-1",
+  "name": "Daniel K. Inouye International Airport Terminal 1",
+  "model": "hnl-airport-terminal-1",
+  "place": "honolulu",
+  "lng": -157.9242441,
+  "lat": 21.3342108,
+  "bearing": 9.1,
+  "scale": 1,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/799508179",
+    "way/838410346",
+    "way/1434507599",
+    "way/1013400621",
+    "way/1434507616",
+    "way/1434507617",
+    "way/1434507600",
+    "way/1434507601",
+    "way/1009137331",
+    "way/1009137332"
+  ]
+}

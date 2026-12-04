@@ -1,0 +1,68 @@
+{
+  "id": "hnl-airport-concourses",
+  "file": "models/hnl-airport-concourses.glb",
+  "detail": "models/hnl-airport-concourses.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hnl-airport-concourses.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "HNL International Airport (15818744942).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HNL_International_Airport_(15818744942).jpg",
+      "author": "Prayitno",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2025 Inouye Airport 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_Inouye_Airport_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2025 Inouye Airport 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_Inouye_Airport_06.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Daniel K. Inouye International Airport (28008115781).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_K._Inouye_International_Airport_(28008115781).jpg",
+      "author": "Thomas Woodtli",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Daniel K. Inouye International Airport (27983240772).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_K._Inouye_International_Airport_(27983240772).jpg",
+      "author": "Thomas Woodtli",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NOAA lidar HI_NOAAMauiOahu_2_B20 (2020)",
+      "url": "https://coast.noaa.gov/dataviewer/",
+      "author": "NOAA Office for Coastal Management",
+      "license": "Public domain"
+    }
+  ]
+}

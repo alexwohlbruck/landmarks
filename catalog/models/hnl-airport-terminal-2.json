@@ -1,0 +1,87 @@
+{
+  "id": "hnl-airport-terminal-2",
+  "file": "models/hnl-airport-terminal-2.glb",
+  "detail": "models/hnl-airport-terminal-2.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hnl-airport-terminal-2.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "modern",
+    "garden"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "HNL International Airport (15818744942).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HNL_International_Airport_(15818744942).jpg",
+      "author": "Prayitno",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "HNL Terminal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HNL_Terminal.jpg",
+      "author": "Keith K. Higa (KeithH)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "HNLdepartures.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HNLdepartures.jpg",
+      "author": "Glenn Cando",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "HNL Overseas Terminal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HNL_Overseas_Terminal.jpg",
+      "author": "TastyPoutine",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Honolulu Airport 1 (30245344440).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Airport_1_(30245344440).jpg",
+      "author": "Tony Hisgett",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Daniel Inouye Airport Aloha Sign.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_Inouye_Airport_Aloha_Sign.jpg",
+      "author": "KeithH",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Daniel K. Inouye International Airport Japanese Garden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_K._Inouye_International_Airport_Japanese_Garden.jpg",
+      "author": "Sdkb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Daniel K. Inouye International Airport Hawaiian Garden 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_K._Inouye_International_Airport_Hawaiian_Garden_1.jpg",
+      "author": "Sdkb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NOAA lidar HI_NOAAMauiOahu_2_B20 (2020)",
+      "url": "https://coast.noaa.gov/dataviewer/",
+      "author": "NOAA Office for Coastal Management",
+      "license": "Public domain"
+    }
+  ]
+}
