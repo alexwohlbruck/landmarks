@@ -4,7 +4,7 @@
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/sf-chase-center.ts",
-  "type": "building",
+  "type": "stadium",
   "collection": "landmarks",
   "credits": [
     {
@@ -14,6 +14,12 @@
       "github": "alexwohlbruck"
     },
     {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "rebuild",
+      "github": "TheOnlyHudson"
+    },
+    {
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
@@ -21,6 +27,95 @@
       "url": "https://claude.ai/"
     }
   ],
-  "tags": [],
+  "tags": [
+    "arena",
+    "basketball",
+    "sports",
+    "mission-bay",
+    "contemporary"
+  ],
+  "description": "Chase Center and its block at Mission Bay: the white banded drum with its spiralling prows and bay-side glass front, the Uber office towers on Third Street, the two-storey podium and the Thrive City pavilion.",
+  "references": [
+    {
+      "title": "Chase Center - East Side - San Francisco",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_East_Side_-_San_Francisco.jpg",
+      "author": "Tony Wasserman",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Chase Center - Warriors",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_Warriors.jpg",
+      "author": "Christopher Michel",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Chase Center San Francisco",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_San_Francisco.jpg",
+      "author": "Dale Cruse",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Chase Center Thrive City & West Plaza - May 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_Thrive_City_%26_West_Plaza_-_May_2025.jpg",
+      "author": "9yz",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "UCSF-Chase Center Station - May 2025 Aerial (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:UCSF-Chase_Center_Station_-_May_2025_Aerial_(1).jpg",
+      "author": "9yz",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7561)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7561).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7576)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7576).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7605)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7605).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7729)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7729).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7753)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7753).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7904)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7904).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, CA_SanFrancisco_1_B23 (heights)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap building outlines",
+      "url": "https://www.openstreetmap.org/way/579646390",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "detail": "models/sf-chase-center.detail.glb",
+  "detailZoom": 16,
   "reviewStatus": "unreviewed"
 }
