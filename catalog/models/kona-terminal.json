@@ -1,0 +1,93 @@
+{
+  "id": "kona-terminal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "airport",
+    "terminal",
+    "hawaiian-architecture"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ellison Onizuka Kona International Airport Keāhole Hawaii 7312",
+      "url": "https://commons.wikimedia.org/wiki/File:Ellison_Onizuka_Kona_International_Airport_Ke%C4%81hole_Hawaii_7312.jpg",
+      "author": "ImagePerson",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Ellison Onizuka Kona International Airport Keāhole Hawaii 7311",
+      "url": "https://commons.wikimedia.org/wiki/File:Ellison_Onizuka_Kona_International_Airport_Ke%C4%81hole_Hawaii_7311.jpg",
+      "author": "ImagePerson",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Kona International Airport 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Kona_International_Airport_02.jpg",
+      "author": "Farragutful",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kona International Airport 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Kona_International_Airport_05.jpg",
+      "author": "Farragutful",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kona International Airport 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Kona_International_Airport_06.jpg",
+      "author": "Farragutful",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kona International Airport 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kona_International_Airport_01.jpg",
+      "author": "Farragutful",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Keahole-Kona International Airport (a0004407) - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Keahole-Kona_International_Airport_(a0004407)_-_panoramio.jpg",
+      "author": "Thomas Tunsch",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kona International Airport, Kailua-Kona, Hawaii 2 (4527919750)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kona_International_Airport,_Kailua-Kona,_Hawaii_2_(4527919750).jpg",
+      "author": "Ken Lund",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "2021-10-11 06 49 34 View from a mobile jetway back towards the terminal",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-10-11_06_49_34_View_from_a_mobile_jetway_back_towards_the_terminal_of_Kona_International_Airport_in_Kalaoa,_Hawaii_County,_Hawaii_at_dawn.jpg",
+      "author": "Famartin",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2021-10-11 05 52 22 View within the open-air terminal",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-10-11_05_52_22_View_within_the_open-air_terminal_at_Kona_International_Airport_before_dawn_in_Kalaoa,_Hawaii_County,_Hawaii.jpg",
+      "author": "Famartin",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kona-terminal.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kona-terminal.glb",
+  "source": "generators/kona-terminal.ts"
+}

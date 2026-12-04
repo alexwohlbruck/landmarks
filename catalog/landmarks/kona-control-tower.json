@@ -1,0 +1,15 @@
+{
+  "id": "kona-control-tower",
+  "name": "Kona International Airport Control Tower",
+  "model": "kona-control-tower",
+  "place": "kailua-kona",
+  "lng": -156.040987,
+  "lat": 19.743929,
+  "bearing": 3.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/524869308",
+    "way/524869306"
+  ]
+}
