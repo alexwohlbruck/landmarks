@@ -1,0 +1,30 @@
+{
+  "id": "madrid-torre-moeve",
+  "name": "Torre Moeve",
+  "model": "madrid-torre-moeve",
+  "place": "madrid",
+  "lng": -3.6877514,
+  "lat": 40.4757163,
+  "bearing": 11.55,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/188396764",
+    "way/188396759",
+    "way/188396760",
+    "way/188396761",
+    "way/188396763",
+    "way/307854521",
+    "way/967391758",
+    "way/967391759",
+    "way/967391760",
+    "way/967391761",
+    "way/967391762",
+    "way/967391763",
+    "way/967391764",
+    "way/967391765",
+    "way/967391766",
+    "way/967391767"
+  ],
+  "wikidata": "Q519568"
+}

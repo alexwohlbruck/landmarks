@@ -1,0 +1,82 @@
+{
+  "id": "madrid-torre-moeve",
+  "detail": "models/madrid-torre-moeve.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "foster-and-partners",
+    "cuatro-torres"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Torre Cepsa Madrid.",
+      "url": "https://www.flickr.com/photos/28470120@N05/49158686652",
+      "author": "Ramirez de Gea",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Untitled",
+      "url": "https://www.flickr.com/photos/37563893@N00/27115425619",
+      "author": "Noel Feans",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Torre Cepsa",
+      "url": "https://www.flickr.com/photos/37563893@N00/39402647701",
+      "author": "Noel Feans",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Skyline de Madrid",
+      "url": "https://www.flickr.com/photos/193758069@N08/51651280261",
+      "author": "Nor_Photo",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Torre Caja Madrid, vista desde la planta 50 de la Torre Sacyr Vallehermoso",
+      "url": "https://www.flickr.com/photos/48600106280@N01/3990407019",
+      "author": "Alvy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Torre Caja Madrid (CTBA) 01",
+      "url": "https://www.flickr.com/photos/44949176@N00/1458504819",
+      "author": "Zaqarbal",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Torre Caja Madrid",
+      "url": "https://www.flickr.com/photos/48600106280@N01/3990409087",
+      "author": "Alvy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Torre Caja Madrid",
+      "url": "https://www.flickr.com/photos/48600106280@N01/3991158400",
+      "author": "Alvy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2356-Cuatro Torres (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/6354076751",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/madrid-torre-moeve.glb",
+  "source": "generators/madrid-torre-moeve.ts"
+}
