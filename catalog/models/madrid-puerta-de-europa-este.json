@@ -1,0 +1,39 @@
+{
+  "id": "madrid-puerta-de-europa-este",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "leaning-tower",
+    "postmodern",
+    "philip-johnson"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Puerta de Europa @ Madrid",
+      "url": "https://www.flickr.com/photos/38074325@N00/475803091",
+      "author": "bjaglin",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Puerta de Europa @ Madrid",
+      "url": "https://www.flickr.com/photos/38074325@N00/475792348",
+      "author": "bjaglin",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/madrid-puerta-de-europa-este.glb",
+  "source": "generators/madrid-puerta-de-europa.ts"
+}
