@@ -46,8 +46,16 @@
  *  - colour: a dark slate-grey stone (#7b7d7b in daylight) pulled to the
  *    mid-dark #8c8f91 (it is the dark one beside Minería), the columns,
  *    cornices and balustrades a lighter #b3b5b5. Floodlit at night from the plaza (Fonseca Mata, Nocturna).
- *  - terrain: Mapterhorn has no z15 tiles here (tools/terrain.ts 404s); the
- *    Centro sits on the flat lake-bed basin (~2,240 m). Modelled level.
+ *  - terrain: Mapterhorn has no z15–z13 tiles here, so the map falls back to
+ *    z12 (~38 m a pixel), which draws this block as a low hill: the ground
+ *    reads ~4.5 m higher at the north and west edges than at the south
+ *    front. The Centro sits on the flat lake-bed basin (~2,240 m), so that
+ *    slope is wrong for the site and the model stays level, true to the
+ *    photos: on the map the north and west walls' lowest ~4.5 m, plinth
+ *    included, sit under the coarse terrain (`terrain.ts check` lists it).
+ *  - back faces: attic blocks, balustrades and the crest stand clear above
+ *    the roof, so they are closed at the back too (they vanished from the
+ *    north before).
  *
  * Photos (Wikimedia Commons, all EVIDENCE):
  *  - Fachada MUNAL.jpg, Covadongino, CC0
@@ -96,6 +104,9 @@ function proud(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: nu
   p.quad(P(s1, z0, o1), P(s1, z0, o0), P(s1, z1, o0), P(s1, z1, o1))
   p.quad(P(s0, z0, o0), P(s0, z0, o1), P(s0, z1, o1), P(s0, z1, o0))
   p.quad(P(s0, z1, o1), P(s1, z1, o1), P(s1, z1, o0), P(s0, z1, o0))
+  // The back, wherever the piece stands clear of the wall behind it: above
+  // the roof (attics, balustrades, the crest), so it doesn't vanish from behind.
+  if (o0 < 0 && z1 > CORN) p.quad(P(s1, Math.max(z0, CORN), o0), P(s0, Math.max(z0, CORN), o0), P(s0, z1, o0), P(s1, z1, o0))
 }
 /** A moulded band with its top front edge chamfered by c. */
 function band(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, out: number, c = 0.25) {
