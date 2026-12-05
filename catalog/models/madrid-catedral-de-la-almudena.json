@@ -1,0 +1,46 @@
+{
+  "id": "madrid-catedral-de-la-almudena",
+  "detail": "models/madrid-catedral-de-la-almudena.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "neoclassical",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Catedral de la Almudena, Madrid",
+      "url": "https://www.flickr.com/photos/31810462@N07/15731122597",
+      "author": "Carlos ZGZ",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Catedral de la Almudena,Madrid,España.",
+      "url": "https://www.flickr.com/photos/12950131@N06/3226922155",
+      "author": "Catedrales e Iglesias",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Catedral de la Almudena,Madrid,España.",
+      "url": "https://www.flickr.com/photos/12950131@N06/3227774324",
+      "author": "Catedrales e Iglesias",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/madrid-catedral-de-la-almudena.glb",
+  "source": "generators/madrid-catedral-de-la-almudena.ts"
+}
