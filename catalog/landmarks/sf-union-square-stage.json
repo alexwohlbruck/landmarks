@@ -1,0 +1,14 @@
+{
+  "id": "sf-union-square-stage",
+  "name": "Union Square stage",
+  "model": "sf-union-square-stage",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4075569,
+  "lat": 37.7881268,
+  "bearing": 351.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/616479965"
+  ]
+}

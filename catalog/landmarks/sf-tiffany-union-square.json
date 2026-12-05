@@ -1,0 +1,14 @@
+{
+  "id": "sf-tiffany-union-square",
+  "name": "Tiffany & Co., 350 Post Street",
+  "model": "sf-tiffany-union-square",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4077105,
+  "lat": 37.7886571,
+  "bearing": 350.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/35536963"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "sf-macys-union-square",
+  "file": "models/sf-macys-union-square.glb",
+  "detail": "models/sf-macys-union-square.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-macys-union-square.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "department-store",
+    "historic",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "Macy's Union Square: the whole store block on Geary and Stockton, with the white marble I. Magnin corner (Timothy Pflueger, 1948) and its bronze letters, the glass Geary front with its concave bay, granite pavilions, the lit \"macy's\" sign and its holiday wreaths, and the 1928 O'Connor Moffatt building along Stockton and O'Farrell.",
+  "references": [
+    {
+      "title": "Macy's Union Square San Francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Macy%27s_Union_Square_San_Francisco.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macy's Stockton Street San Francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Macy%27s_Stockton_Street_San_Francisco.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View on Macy's from Westin St Francis.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_on_Macy%27s_from_Westin_St_Francis.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macy's Union Square, SF front 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Macy%27s_Union_Square,_SF_front_2.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2017 Macy's on Union Square San Francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Macy%27s_on_Union_Square_San_Francisco.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macys Union Square in San Francisco December 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Macys_Union_Square_in_San_Francisco_December_2024.jpg",
+      "author": "Stevensaylor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macy's Union Square, facade, San Francisco (August 2014)",
+      "url": "https://commons.wikimedia.org/wiki/File:Macy%27s_Union_Square,_facade,_San_Francisco_(August_2014)_(14801790568).jpg",
+      "author": "Luca Nebuloni",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "IMagnin-Macy's.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IMagnin-Macy%27s.jpg",
+      "author": "Binksternet",
+      "license": "Public domain"
+    },
+    {
+      "title": "Macy's(o'farrell st.) - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Macy%C2%B4s(o%C2%B4farrell_st.)_-_panoramio.jpg",
+      "author": "Javier Branas",
+      "license": "CC BY 3.0"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sf-williams-sonoma-union-square",
+  "name": "Williams-Sonoma Union Square (Bullock & Jones Building)",
+  "model": "sf-williams-sonoma-union-square",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4075084,
+  "lat": 37.7886999,
+  "bearing": 351.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/148758720",
+    "way/1261913582"
+  ]
+}

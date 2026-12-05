@@ -1,0 +1,14 @@
+{
+  "id": "sf-saks-union-square",
+  "name": "Saks Fifth Avenue San Francisco",
+  "model": "sf-saks-union-square",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4081063,
+  "lat": 37.7886189,
+  "bearing": 350.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/32863589"
+  ]
+}

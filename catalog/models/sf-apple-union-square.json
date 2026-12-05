@@ -1,0 +1,86 @@
+{
+  "id": "sf-apple-union-square",
+  "file": "models/sf-apple-union-square.glb",
+  "detail": "models/sf-apple-union-square.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-apple-union-square.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "retail",
+    "apple-store",
+    "glass",
+    "modern",
+    "foster-and-partners",
+    "plaza",
+    "green-wall",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "Foster + Partners' 2016 Apple store at Post and Stockton: a two-storey glass box under a thin, pale, knife-edged roof slab, with the 42-ft sliding glass doors on Post, silver-grey stone walls and the lit interior and ficus grove seen through the glass. Also modelled: the raised back plaza with its hedges, white planters, steps and Ruth Asawa's fountain, and the narrow annex on Post whose east face is the plaza's 50-ft green wall.",
+  "references": [
+    {
+      "title": "Union Square, San Francisco December 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco_December_2016.jpg",
+      "author": "Dllu",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Back entrance of Apple Store, San Francisco (2018).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_entrance_of_Apple_Store,_San_Francisco_(2018).jpg",
+      "author": "Another Believer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Back entrance of Apple Store, San Francisco (2018) zoomed.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_entrance_of_Apple_Store,_San_Francisco_(2018)_zoomed.jpg",
+      "author": "Another Believer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "San Francisco (2018) - 003.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_(2018)_-_003.jpg",
+      "author": "Another Believer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Apple Store, San Francisco 2 2017-01-16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Apple_Store,_San_Francisco_2_2017-01-16.jpg",
+      "author": "FASTILY",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Apple Store, San Francisco 1 2017-01-16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Apple_Store,_San_Francisco_1_2017-01-16.jpg",
+      "author": "FASTILY",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Apple Union Square San Francisco 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Apple_Union_Square_San_Francisco_02.jpg",
+      "author": "Stilfehler",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2017 Union Square San Francisco 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Union_Square_San_Francisco_2.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

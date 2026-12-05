@@ -1,0 +1,94 @@
+{
+  "id": "sf-saks-union-square",
+  "file": "models/sf-saks-union-square.glb",
+  "detail": "models/sf-saks-union-square.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-saks-union-square.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "department-store",
+    "retail",
+    "postmodern",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "Saks Fifth Avenue's 1981 San Francisco store on Union Square (closed 2025): a pale stone block with a ringed drum at the corner of Post and Powell, a grid of round half-columns and deep-set windows, brass shopfronts under black awnings, and a deep overhanging attic band carrying SAKS FIFTH AVENUE along Post.",
+  "references": [
+    {
+      "title": "Saks Fifth Avenue San Francisco 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saks_Fifth_Avenue_San_Francisco_01.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saks Fifth Avenue San Francisco 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saks_Fifth_Avenue_San_Francisco_02.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saks Fifth Avenue SF 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Saks_Fifth_Avenue_SF_1.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Saks fifth ave SF.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Saks_fifth_ave_SF.JPG",
+      "author": "Bigroger27509",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "San Francisco, Union Square (6).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco,_Union_Square_(6).jpg",
+      "author": "Pierre André Leclercq",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dewey Monument, Union Square.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dewey_Monument,_Union_Square.jpg",
+      "author": "Supercarwaar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saks Fifth Avenue, boarded up, San Francisco (July 2020).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saks_Fifth_Avenue,_boarded_up,_San_Francisco_(July_2020).jpg",
+      "author": "Billie Grace Ward",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Saks San Francisco is now closed.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saks_San_Francisco_is_now_closed.jpg",
+      "author": "Evan0512",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Union Square, San Francisco - panoramio (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco_-_panoramio_(1).jpg",
+      "author": "Alen Ištoković",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Saks Fifth Avenue and Tiffany & Co - Union Square",
+      "url": "https://www.flickr.com/photos/10978503@N00/21001742889",
+      "author": "Glen Bowman",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

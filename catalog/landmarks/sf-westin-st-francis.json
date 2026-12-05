@@ -1,0 +1,20 @@
+{
+  "id": "sf-westin-st-francis",
+  "name": "The Westin St. Francis",
+  "model": "sf-westin-st-francis",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4089472,
+  "lat": 37.787762,
+  "bearing": 350.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7988926",
+  "replaces": [
+    "way/332378158",
+    "way/1091967971",
+    "way/1091967972",
+    "way/1091967973",
+    "way/1091967974",
+    "way/435582543"
+  ]
+}

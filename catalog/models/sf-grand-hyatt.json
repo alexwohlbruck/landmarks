@@ -1,0 +1,94 @@
+{
+  "id": "sf-grand-hyatt",
+  "file": "models/sf-grand-hyatt.glb",
+  "detail": "models/sf-grand-hyatt.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-grand-hyatt.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "skyscraper",
+    "modernist",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "The Grand Hyatt San Francisco (Skidmore, Owings & Merrill, 1972), half a block north of Union Square: a cream concrete slab of 36 storeys, its guest floors behind a grid of fins and floor bands between four solid corner piers that rise past a sloping glass top, on a colonnade, with its brick plaza and Ruth Asawa's bronze fountain on Stockton Street.",
+  "references": [
+    {
+      "title": "Grand Hyatt San Francisco from Union Square.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_from_Union_Square.jpg",
+      "author": "Supercarwaar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grand Hyatt San Francisco 2021.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_2021.jpg",
+      "author": "Dead.rabbit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grand Hyatt San Francisco (2013) - 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_(2013)_-_03.JPG",
+      "author": "Another Believer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grand Hyatt San Francisco (2013) - 04.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_(2013)_-_04.JPG",
+      "author": "Another Believer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grand Hyatt San Francisco (2013) - 05.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_(2013)_-_05.JPG",
+      "author": "Another Believer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grand Hyatt San Francisco (2013) - 06.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_(2013)_-_06.JPG",
+      "author": "Another Believer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grand Hyatt San Francisco exterior.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_exterior.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Grand Hyatt Hotel San Francisco.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hotel_San_Francisco.JPG",
+      "author": "Michael R",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grand Hyatt San Francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco.jpg",
+      "author": "Eric in SF",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Strike at the Grand Hyatt San Francisco 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Strike_at_the_Grand_Hyatt_San_Francisco_3.jpg",
+      "author": "Mx. Granger",
+      "license": "CC0"
+    }
+  ]
+}

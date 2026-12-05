@@ -1,0 +1,15 @@
+{
+  "id": "sf-union-square-kiosk-sw",
+  "name": "Union Square pavilion (south-west) and TIX booth",
+  "model": "sf-union-square-kiosk-sw",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4080548,
+  "lat": 37.7877733,
+  "bearing": 351,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/332500661",
+    "way/616479966"
+  ]
+}

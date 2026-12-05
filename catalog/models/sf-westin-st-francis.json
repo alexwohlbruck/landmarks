@@ -1,0 +1,125 @@
+{
+  "id": "sf-westin-st-francis",
+  "file": "models/sf-westin-st-francis.glb",
+  "detail": "models/sf-westin-st-francis.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-westin-st-francis.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "historic",
+    "beaux-arts",
+    "skyscraper",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "The Westin St. Francis on Union Square: Bliss & Faville's 1904-1913 sandstone hotel, three wings split by deep light courts above an arcaded base, under a green copper cornice, and William Pereira's 1972 tower behind it, with stepped corners, a fluted crown and a glazed elevator bay.",
+  "references": [
+    {
+      "title": "San Francisco (CA, USA), The Westin St. Francis -- 2022 -- 2912.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_The_Westin_St._Francis_--_2022_--_2912.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "San Francisco (CA, USA), The Westin St. Francis -- 2022 -- 2913.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_The_Westin_St._Francis_--_2022_--_2913.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "San Francisco (CA, USA), The Westin St. Francis -- 2022 -- 2919.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_The_Westin_St._Francis_--_2022_--_2919.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westin St Francis, nighttime, September 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westin_St_Francis,_nighttime,_September_2016.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Union Square and the Westin seen from Macy's, San Francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square_and_the_Westin_seen_from_Macy%27s,_San_Francisco.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westin St Francis, San Francisco 2023-07-13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westin_St_Francis,_San_Francisco_2023-07-13.jpg",
+      "author": "The wub",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westin st francis san francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westin_st_francis_san_francisco.jpg",
+      "author": "Eric Molina",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "WestinStFrancis.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WestinStFrancis.jpg",
+      "author": "Binksternet",
+      "license": "Public domain"
+    },
+    {
+      "title": "Westin St. Francis Hotel, Union Square, San Francisco",
+      "url": "https://www.flickr.com/photos/75683070@N00/25844238168",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Westin St. Francis Hotel, San Francisco, California",
+      "url": "https://www.flickr.com/photos/75683070@N00/206550479",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Westin St. Francis Hotel San Francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Westin_St._Francis_Hotel_San_Francisco.jpg",
+      "author": "prayitno",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Westin St. Francis side 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Westin_St._Francis_side_1.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Westin St. Francis 2020 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westin_St._Francis_2020_01.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westin St. Francis 2020 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westin_St._Francis_2020_02.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St Francis Hotel typical floor plan 1913.png",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Francis_Hotel_typical_floor_plan_1913.png",
+      "author": "Bliss and Faville",
+      "license": "Public domain"
+    }
+  ]
+}

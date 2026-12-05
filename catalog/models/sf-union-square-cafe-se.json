@@ -1,0 +1,39 @@
+{
+  "id": "sf-union-square-cafe-se",
+  "file": "models/sf-union-square-cafe-se.glb",
+  "detail": "models/sf-union-square-cafe-se.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-union-square-cafe-se.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "pavilion",
+    "cafe",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "The café pavilion on the south-east edge of Union Square's plaza: a glass shop under a thin flat roof that runs on as a fan of steel slats on round posts over the café tables.",
+  "references": [
+    {
+      "title": "Union Square, San Francisco December 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco_December_2016.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

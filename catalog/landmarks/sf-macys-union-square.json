@@ -1,0 +1,15 @@
+{
+  "id": "sf-macys-union-square",
+  "name": "Macy's Union Square",
+  "model": "sf-macys-union-square",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4071857,
+  "lat": 37.7870244,
+  "bearing": 350.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q123858065",
+  "replaces": [
+    "way/32863633"
+  ]
+}

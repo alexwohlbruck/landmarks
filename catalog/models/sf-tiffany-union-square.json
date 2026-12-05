@@ -1,0 +1,82 @@
+{
+  "id": "sf-tiffany-union-square",
+  "file": "models/sf-tiffany-union-square.glb",
+  "detail": "models/sf-tiffany-union-square.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-tiffany-union-square.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "retail",
+    "office",
+    "modernist",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "The Tiffany & Co. building at 350 Post Street on Union Square: a ten-storey box of pale grey granite with a grid of square windows, a recessed top-floor loggia under TIFFANY & CO. in silver capitals, and a rose-granite base with the store's portal.",
+  "references": [
+    {
+      "title": "Tiffany & Co. SF exterior.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiffany_%26_Co._SF_exterior.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Reaching for Tiffanys",
+      "url": "https://www.flickr.com/photos/49467988@N00/2534074451",
+      "author": "wisdomeur",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Saks Fifth Avenue and Tiffany & Co - Union Square",
+      "url": "https://www.flickr.com/photos/10978503@N00/21001742889",
+      "author": "Glen Bowman",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tiffany, 5th Avenue, Williams-Sonoma",
+      "url": "https://www.flickr.com/photos/64004769@N00/57700858",
+      "author": "ping ping",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Worm's eye view from Union Square, San Francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Worm%27s_eye_view_from_Union_Square,_San_Francisco.jpg",
+      "author": "Another Believer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Worm's eye view from Union Square, San Francisco (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Worm%27s_eye_view_from_Union_Square,_San_Francisco_(1).jpg",
+      "author": "Another Believer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dewey Monument, Union Square.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dewey_Monument,_Union_Square.jpg",
+      "author": "Supercarwaar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Union Square, San Francisco - panoramio (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco_-_panoramio_(1).jpg",
+      "author": "Alen Ištoković",
+      "license": "CC BY 3.0"
+    }
+  ]
+}

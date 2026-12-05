@@ -1,0 +1,15 @@
+{
+  "id": "sf-union-square-cafe-ne",
+  "name": "Union Square café pavilion (north-east)",
+  "model": "sf-union-square-cafe-ne",
+  "place": "san-francisco-bay-area",
+  "lng": -122.406975,
+  "lat": 37.7880929,
+  "bearing": 351,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/115921779",
+    "way/616479963"
+  ]
+}

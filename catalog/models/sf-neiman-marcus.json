@@ -1,0 +1,81 @@
+{
+  "id": "sf-neiman-marcus",
+  "file": "models/sf-neiman-marcus.glb",
+  "detail": "models/sf-neiman-marcus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-neiman-marcus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "department-store",
+    "postmodern",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "Neiman Marcus San Francisco (Philip Johnson and John Burgee, 1982): a box in a harlequin of rose and mauve granite with a glass corner on Geary and Stockton, through which the galleries and stained-glass dome of the 1909 City of Paris rotunda are seen, under a glass skylight on the roof.",
+  "references": [
+    {
+      "title": "Neiman Marcus, San Francisco July 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neiman_Marcus,_San_Francisco_July_2022.jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "San Francisco Neiman Marcus 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Neiman_Marcus_02.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "San Francisco Neiman Marcus 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Neiman_Marcus_06.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "San Francisco Neiman Marcus 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Neiman_Marcus_07.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View on Neiman Marcus vom Westin St Francis.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_on_Neiman_Marcus_vom_Westin_St_Francis.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neiman Marcus SF exterior 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neiman_Marcus_SF_exterior_1.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Neiman Marcus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neiman_Marcus.jpg",
+      "author": "livenature",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Stained glass-City of Paris rotunda dome (San Francisco).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stained_glass-City_of_Paris_rotunda_dome_(San_Francisco).jpg",
+      "author": "Yair Haklai",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

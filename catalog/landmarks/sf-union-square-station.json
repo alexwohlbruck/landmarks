@@ -1,0 +1,15 @@
+{
+  "id": "sf-union-square-station",
+  "name": "Union Square/Market Street Station (north entrance)",
+  "model": "sf-union-square-station",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4070886,
+  "lat": 37.7876873,
+  "bearing": 351.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q21016288",
+  "replaces": [
+    "way/616479968"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sf-dewey-monument",
+  "name": "Dewey Monument",
+  "model": "sf-dewey-monument",
+  "place": "san-francisco-bay-area",
+  "lng": -122.407524,
+  "lat": 37.787937,
+  "bearing": 351.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5268201",
+  "replaces": [
+    "way/616479962"
+  ]
+}

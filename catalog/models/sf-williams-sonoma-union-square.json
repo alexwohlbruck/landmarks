@@ -1,0 +1,58 @@
+{
+  "id": "sf-williams-sonoma-union-square",
+  "file": "models/sf-williams-sonoma-union-square.glb",
+  "detail": "models/sf-williams-sonoma-union-square.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-williams-sonoma-union-square.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "retail",
+    "historic",
+    "classical",
+    "union-square"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "The Bullock & Jones Building at 340 Post Street (Reid Brothers), long the Williams-Sonoma flagship: a narrow white four-storey front with giant pilasters, striped awnings, a wreathed frieze, dentilled cornice and balustrade, over a box canopy and storefront, with a hipped glass skylight over its atrium.",
+  "references": [
+    {
+      "title": "Union Square, San Francisco December 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco_December_2016.jpg",
+      "author": "Dllu",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2017 Union Square San Francisco 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Union_Square_San_Francisco_2.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Williams-Sonoma flagship store SF exterior.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Williams-Sonoma_flagship_store_SF_exterior.JPG",
+      "author": "BrokenSphere",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Tiffany, 5th Avenue, Williams-Sonoma",
+      "url": "https://www.flickr.com/photos/64004769@N00/57700858",
+      "author": "ping ping",
+      "license": "CC-BY-SA-2.0"
+    }
+  ]
+}

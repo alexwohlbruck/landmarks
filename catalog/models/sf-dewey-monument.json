@@ -1,0 +1,92 @@
+{
+  "id": "sf-dewey-monument",
+  "file": "models/sf-dewey-monument.glb",
+  "detail": "models/sf-dewey-monument.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-dewey-monument.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "column",
+    "victory-column",
+    "corinthian",
+    "sculpture",
+    "bronze",
+    "granite",
+    "union-square",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "Newton Tharp's granite Corinthian column (1901-03) at the centre of Union Square, on its stepped base with the battered die, carrying Robert Aitken's bronze Victory with her trident and wreath, poised on a ball over the capital's urn.",
+  "references": [
+    {
+      "title": "2017 Union Square San Francisco Dewey Monument Goddess of Victory.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Union_Square_San_Francisco_Dewey_Monument_Goddess_of_Victory.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dewey Monument, Union Square.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dewey_Monument,_Union_Square.jpg",
+      "author": "Supercarwaar",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Union Square, San Francisco, with Dewey Monument 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco,_with_Dewey_Monument_2016.jpg",
+      "author": "Pierre André Leclercq",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "San Francisco (CA, USA), Union Square, Dewey Monument -- 2022 -- 2915.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Union_Square,_Dewey_Monument_--_2022_--_2915.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "San Francisco (CA, USA), Union Square, Dewey Monument -- 2022 -- 2916.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Union_Square,_Dewey_Monument_--_2022_--_2916.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dewey Monument, San Francisco.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dewey_Monument,_San_Francisco.jpg",
+      "author": "advencap",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Dewey Monument.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dewey_Monument.jpg",
+      "author": "Yair Haklai",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dewey Monument, Union Square SF base 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dewey_Monument,_Union_Square_SF_base_1.JPG",
+      "author": "BrokenSphere",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Union Square, San Francisco 2023-07-14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco_2023-07-14.jpg",
+      "author": "The wub",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

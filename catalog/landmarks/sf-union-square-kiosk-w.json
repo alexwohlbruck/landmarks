@@ -1,0 +1,15 @@
+{
+  "id": "sf-union-square-kiosk-w",
+  "name": "Union Square kiosk (west)",
+  "model": "sf-union-square-kiosk-w",
+  "place": "san-francisco-bay-area",
+  "lng": -122.408113,
+  "lat": 37.787948,
+  "bearing": 351,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/332499923",
+    "way/616479967"
+  ]
+}
