@@ -1,0 +1,17 @@
+{
+  "id": "sf-galileo-high-school",
+  "name": "Galileo High School",
+  "model": "sf-galileo-high-school",
+  "lng": -122.4241789,
+  "lat": 37.8037984,
+  "bearing": 351.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5518625",
+  "replaces": [
+    "relation/1361062",
+    "way/32839512",
+    "way/1457040875"
+  ],
+  "place": "san-francisco-bay-area"
+}

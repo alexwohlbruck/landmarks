@@ -1,0 +1,95 @@
+{
+  "id": "sf-galileo-high-school",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "school",
+    "historic",
+    "spanish-colonial-revival",
+    "gymnasium",
+    "observatory"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Galileo High School - San Francisco, CA - DSC04073.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Galileo_High_School_-_San_Francisco,_CA_-_DSC04073.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Galileo High School - San Francisco, CA - DSC04075.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Galileo_High_School_-_San_Francisco,_CA_-_DSC04075.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Galileo Academy of Science and Technology entrance.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Galileo_Academy_of_Science_and_Technology_entrance.jpg",
+      "author": "Bahn Mi at English Wikipedia",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Galileo Academy of Science and Technology, 1055 Bay Street entrance, SF.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Galileo_Academy_of_Science_and_Technology,_1055_Bay_Street_entrance,_SF.jpg",
+      "author": "Patrick Nouhailler",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Intersection of Van Ness Avenue and Bay Street with Galileo Academy of Science and Technology in background.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Intersection_of_Van_Ness_Avenue_and_Bay_Street_with_Galileo_Academy_of_Science_and_Technology_in_background.jpg",
+      "author": "Goodshoped35110s",
+      "license": "Public domain"
+    },
+    {
+      "title": "GalileoGymnasium1925AtVanNessAndBayStreet-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:GalileoGymnasium1925AtVanNessAndBayStreet-1.jpg",
+      "author": "Goodshoped35110s",
+      "license": "Public domain"
+    },
+    {
+      "title": "Russian Hill, SF, skyline.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Russian_Hill,_SF,_skyline.jpg",
+      "author": "Stephen Edmonds",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Galileo Academy of Science and Technology (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Galileo_Academy_of_Science_and_Technology",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_CA_NoCAL_Wildfires_B5b_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP Plus orthoimagery",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "author": "U.S. Department of Agriculture / U.S. Geological Survey",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/sf-galileo-high-school.glb",
+  "detail": "models/sf-galileo-high-school.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-galileo-high-school.ts"
+}
