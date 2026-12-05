@@ -1,0 +1,75 @@
+{
+  "id": "madrid-torre-pwc",
+  "detail": "models/madrid-torre-pwc.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "cuatro-torres"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "3241-Cuatro Torres en La Castellana (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/8986321322",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2585-Cuatro Torres (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/6928000900",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2356-Cuatro Torres (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/6354076751",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "3067-Cuatro Torres en la Castellana (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/8437146443",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2490-Cuatro Torres en La Castellana (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/6886361753",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Torre Sacyr Vallehermoso",
+      "url": "https://www.flickr.com/photos/48600106280@N01/3991163986",
+      "author": "Alvy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Torre Sacyr Vallehermoso",
+      "url": "https://www.flickr.com/photos/48600106280@N01/3990404093",
+      "author": "Alvy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Torre Sacyr Vallehermoso, plano de la planta",
+      "url": "https://www.flickr.com/photos/48600106280@N01/3991159448",
+      "author": "Alvy",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/madrid-torre-pwc.glb",
+  "source": "generators/madrid-torre-pwc.ts"
+}

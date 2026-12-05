@@ -1,0 +1,16 @@
+{
+  "id": "madrid-torre-pwc",
+  "name": "Torre PwC",
+  "model": "madrid-torre-pwc",
+  "place": "madrid",
+  "lng": -3.6879455,
+  "lat": 40.4766975,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/98280725",
+    "way/970617526"
+  ],
+  "wikidata": "Q651643"
+}
