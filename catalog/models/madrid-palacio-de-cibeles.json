@@ -1,0 +1,46 @@
+{
+  "id": "madrid-palacio-de-cibeles",
+  "detail": "models/madrid-palacio-de-cibeles.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-hall",
+    "historic",
+    "eclectic",
+    "palace"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Palacio de Cibeles, Madrid",
+      "url": "https://www.flickr.com/photos/124137421@N04/25814396043",
+      "author": "Edgardo W. Olivera",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "4462-Palacio de Cibeles (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/17893840384",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Palacio de Cibeles, Madrid",
+      "url": "https://www.flickr.com/photos/58661913@N00/23154967540",
+      "author": "limitsios",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/madrid-palacio-de-cibeles.glb",
+  "source": "generators/madrid-palacio-de-cibeles.ts"
+}
