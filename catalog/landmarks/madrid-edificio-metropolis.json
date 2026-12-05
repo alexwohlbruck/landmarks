@@ -1,0 +1,18 @@
+{
+  "id": "madrid-edificio-metropolis",
+  "name": "Edificio Metrópolis",
+  "model": "madrid-edificio-metropolis",
+  "place": "madrid",
+  "lng": -3.6974947,
+  "lat": 40.418787,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/4655046",
+    "way/331667818",
+    "way/332068538",
+    "relation/4748531"
+  ],
+  "wikidata": "Q465250"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "madrid-edificio-metropolis",
+  "detail": "models/madrid-edificio-metropolis.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "historic",
+    "beaux-arts",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Edificio Metropolis. Madrid. Calle Alcala, esquina Gran Via.",
+      "url": "https://www.flickr.com/photos/10844429@N06/2381485226",
+      "author": "traselvisor",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Edificio 'Metropolis', Madrid",
+      "url": "https://www.flickr.com/photos/40375451@N03/7194390862",
+      "author": "_yellowcat",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Edificio Metropolis, Madrid",
+      "url": "https://www.flickr.com/photos/150784871@N04/36131378034",
+      "author": "Travelinho.com",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Metropolis",
+      "url": "https://www.flickr.com/photos/66158420@N00/142637220",
+      "author": "_Lev_",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/madrid-edificio-metropolis.glb",
+  "source": "generators/madrid-edificio-metropolis.ts"
+}
