@@ -1,0 +1,76 @@
+{
+  "id": "madrid-puerta-de-alcala",
+  "detail": "models/madrid-puerta-de-alcala.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "triumphal-arch",
+    "neoclassical",
+    "granite",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Puerta de Alcala Madrid apoyando juegos olimpicos 2012",
+      "url": "https://www.flickr.com/photos/72723202@N00/818663515",
+      "author": "losmininos",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Puerta de Alcala (Madrid)",
+      "url": "https://www.flickr.com/photos/72746018@N00/4674377394",
+      "author": "dalbera",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Puerta de Alcala, Madrid",
+      "url": "https://www.flickr.com/photos/52962176@N08/13798182275",
+      "author": "MrT HK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Puerta de Alcala - Madrid",
+      "url": "https://www.flickr.com/photos/76149914@N00/1086043219",
+      "author": "sksachin",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Puerta de Alcala, Madrid",
+      "url": "https://www.flickr.com/photos/21550937@N03/6394594651",
+      "author": "roy.luck",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Puerta de Alcala, Madrid",
+      "url": "https://www.flickr.com/photos/21550937@N03/6394593817",
+      "author": "roy.luck",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Puerta de Alcala, Madrid",
+      "url": "https://www.flickr.com/photos/21550937@N03/6394592285",
+      "author": "roy.luck",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Puerta de Alcala - Madrid, Spain",
+      "url": "https://www.flickr.com/photos/152705217@N03/35775102922",
+      "author": "TravelToSpain",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/madrid-puerta-de-alcala.glb",
+  "source": "generators/madrid-puerta-de-alcala.ts"
+}
