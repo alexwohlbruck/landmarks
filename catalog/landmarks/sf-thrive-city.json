@@ -1,0 +1,22 @@
+{
+  "id": "sf-thrive-city",
+  "name": "Thrive City",
+  "model": "sf-thrive-city",
+  "lng": -122.38891916,
+  "lat": 37.76792359,
+  "bearing": 0,
+  "elevation": 2.1,
+  "minzoom": 14,
+  "replaces": [
+    "way/760209330",
+    "way/760209329",
+    "way/760209327",
+    "way/760209335",
+    "way/1372789570",
+    "way/1372789557",
+    "way/1372789560",
+    "way/1372789561",
+    "way/1372789569"
+  ],
+  "place": "san-francisco-bay-area"
+}

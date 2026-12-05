@@ -1,0 +1,16 @@
+{
+  "id": "sf-uber-hq-building-4",
+  "name": "Uber Headquarters Building 4",
+  "model": "sf-uber-hq-building-4",
+  "lng": -122.38856682,
+  "lat": 37.76738928,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/1410183655",
+    "way/579646392",
+    "way/760209321"
+  ],
+  "place": "san-francisco-bay-area"
+}

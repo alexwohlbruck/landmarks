@@ -1,0 +1,82 @@
+{
+  "id": "sf-uber-hq-building-3",
+  "file": "models/sf-uber-hq-building-3.glb",
+  "source": "generators/sf-uber-hq-building-3.ts",
+  "detail": "models/sf-uber-hq-building-3.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "mission-bay",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "description": "Uber Headquarters Building 3 (1655 Third Street), the north tower on Chase Center's block at Mission Bay: an eleven-storey block and five-storey wing in green-grey glass with dark spandrels, a colonnade at the base and a grey penthouse, with white fins in the detail model.",
+  "references": [
+    {
+      "title": "Chase Center Thrive City & West Plaza - May 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_Thrive_City_%26_West_Plaza_-_May_2025.jpg",
+      "author": "9yz",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "UCSF-Chase Center Station - May 2025 Aerial (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:UCSF-Chase_Center_Station_-_May_2025_Aerial_(1).jpg",
+      "author": "9yz",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Chase Center San Francisco",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_San_Francisco.jpg",
+      "author": "Dale Cruse",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7561)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7561).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7605)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7605).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chase Center - July 2019 (7753)",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7753).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, CA_SanFrancisco_1_B23 (heights)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap building outlines",
+      "url": "https://www.openstreetmap.org/way/1410182008",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ]
+}
