@@ -1,0 +1,52 @@
+{
+  "id": "madrid-palacio-real",
+  "detail": "models/madrid-palacio-real.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "historic",
+    "baroque",
+    "royal"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Palacio Real Madrid",
+      "url": "https://www.flickr.com/photos/10891659@N02/3756847692",
+      "author": "ncole458",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2612-Palacio Real (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/6963170640",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "3546-Palacio Real (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/11589365073",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Le Palacio Real (Madrid)",
+      "url": "https://www.flickr.com/photos/72746018@N00/4660736871",
+      "author": "dalbera",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/madrid-palacio-real.glb",
+  "source": "generators/madrid-palacio-real.ts"
+}
