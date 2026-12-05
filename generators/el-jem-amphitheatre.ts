@@ -181,8 +181,9 @@ function build(detail: boolean): Slot[] {
       const as = P(t0, DEPTH + (detail ? 0.6 : 0)), bs = P(t1, DEPTH + (detail ? 0.6 : 0))
       face(shade, [[as[0], as[1], 0], [bs[0], bs[1], 0], [bs[0], bs[1], zr], [as[0], as[1], zr]], [n[0], n[1], 0])
     }
-    // and its face toward the cavea, above the seating
-    const zc = caveaTop(tm)
+    // and its face toward the cavea, down to the top tier so no gap shows
+    // between the seats and the wall
+    const zc = Math.min(seatTop(t0, detail), seatTop(t1, detail), seatTop(tm, detail)) - 0.1
     const ai2 = P(t0, DEPTH + 0.8), bi2 = P(t1, DEPTH + 0.8)
     if (zr > zc) face(stone, [[bi2[0], bi2[1], zc], [ai2[0], ai2[1], zc], [ai2[0], ai2[1], zr], [bi2[0], bi2[1], zr]], [-n[0], -n[1], 0])
     // walkway over the wall where it stands to full height
@@ -230,6 +231,21 @@ function build(detail: boolean): Slot[] {
       const zn = k + 1 < tiers ? Math.min(cap, 24 - ((24 - POD) * (k + 1.5)) / tiers) : 0
       const p00 = ring(f0, t0), p01 = ring(f0, t1), p10 = ring(f1, t0), p11 = ring(f1, t1)
       face(seats, [[p00[0], p00[1], z], [p10[0], p10[1], z], [p11[0], p11[1], z], [p01[0], p01[1], z]], [0, 0, 1])
+      // the cavea's back, against the ring wall, down to the ground: closes it
+      // where the wall in front is lower than the seats (the breach)
+      if (k === 0) face(stone, [[p01[0], p01[1], 0], [p00[0], p00[1], 0], [p00[0], p00[1], z], [p01[0], p01[1], z]], [(p00[0] + p01[0]) / 2, (p00[1] + p01[1]) / 2, 0])
+      // a side wall where the next wedge's tier is at another height (the
+      // cavea stepping down into the breach)
+      {
+        const cn = caveaTop(t1 + Math.PI / M)
+        const zN = Math.min(cn, 24 - ((24 - POD) * (k + 0.5)) / tiers)
+        if (Math.abs(zN - z) > 0.05) {
+          const lo = Math.min(z, zN), hi = Math.max(z, zN)
+          const tn: XY = [-Math.sin(t1), Math.cos(t1)] // the direction of increasing t
+          const out: V3 = zN < z ? [tn[0], tn[1], 0] : [-tn[0], -tn[1], 0]
+          face(seats, [[p01[0], p01[1], lo], [p11[0], p11[1], lo], [p11[0], p11[1], hi], [p01[0], p01[1], hi]], out)
+        }
+      }
       // riser down to the next tier (or the arena, for the podium)
       if (z - zn > 0.05) {
         const nx = -(p10[0] + p11[0]) / 2, ny = -(p10[1] + p11[1]) / 2
@@ -246,6 +262,9 @@ function build(detail: boolean): Slot[] {
     { part: shade, material: finish('eljem-shade', 0x8c7556) },
   ]
 }
+
+/** The top tier's height at angle t, as the cavea loop draws it. */
+const seatTop = (t: number, detail: boolean) => Math.min(caveaTop(t), 24 - ((24 - 4) * 0.5) / (detail ? 12 : 5))
 
 /** The cavea's highest tier at angle t: 24 m, down to a low mound in the breach. */
 function caveaTop(t: number) {
