@@ -1,0 +1,64 @@
+{
+  "id": "madrid-torre-de-cristal",
+  "detail": "models/madrid-torre-de-cristal.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "pelli-clarke-pelli",
+    "cuatro-torres"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Torre de Cristal (Madrid) 04a",
+      "url": "https://www.flickr.com/photos/44949176@N00/780606102",
+      "author": "Zaqarbal",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Torre de Cristal (Madrid) 03a",
+      "url": "https://www.flickr.com/photos/44949176@N00/293302148",
+      "author": "Zaqarbal",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Torre de Cristal, Madrid",
+      "url": "https://www.flickr.com/photos/29175430@N02/4655715284",
+      "author": "diegoalbero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "3068-Cuatro Torres en la Castellana (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/8437148025",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "3069-Cuatro Torres en la Castellana (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/8438231470",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "3072-Cuatro Torres en La Castellana (Madrid)",
+      "url": "https://www.flickr.com/photos/38035878@N07/8443297487",
+      "author": "jl.cernadas",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/madrid-torre-de-cristal.glb",
+  "source": "generators/madrid-torre-de-cristal.ts"
+}

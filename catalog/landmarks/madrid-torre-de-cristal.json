@@ -1,0 +1,28 @@
+{
+  "id": "madrid-torre-de-cristal",
+  "name": "Torre de Cristal",
+  "model": "madrid-torre-de-cristal",
+  "place": "madrid",
+  "lng": -3.6875085,
+  "lat": 40.4782074,
+  "bearing": 11.55,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/979555466",
+    "way/979555464",
+    "way/979555465",
+    "way/979555467",
+    "way/979555468",
+    "way/979555469",
+    "way/979555470",
+    "way/979555471",
+    "way/979555472",
+    "way/979555473",
+    "way/979555474",
+    "way/979555475",
+    "way/979555476",
+    "way/979555477"
+  ],
+  "wikidata": "Q953610"
+}
