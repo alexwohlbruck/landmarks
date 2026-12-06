@@ -1,0 +1,101 @@
+{
+  "id": "hnl-moana-surfrider",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "historic",
+    "colonial-revival",
+    "beaux-arts",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Moana 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_2.jpg",
+      "author": "Ajtnk",
+      "license": "Public domain"
+    },
+    {
+      "title": "Moana Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Moana Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI - 52272164307",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52272164307.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Moana Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI - 52272164682",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52272164682.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Moana Hotel - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Hotel_-_panoramio.jpg",
+      "author": "Thomas Tunsch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Moana Surfrider, A Westin Resort & Spa, Waikiki Beach (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Surfrider,_A_Westin_Resort_&_Spa,_Waikiki_Beach_(1).jpg",
+      "author": "Peaceray",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Moana Surfrider Hotel (15144186718)",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Surfrider_Hotel_(15144186718).jpg",
+      "author": "Jeremy from Sydney, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Moana surfrider",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_surfrider.JPG",
+      "author": "moore",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Moana Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI - 52272183722",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52272183722.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Moana Surfrider, A Westin Resort & Spa, Waikiki Beach",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Surfrider,_A_Westin_Resort_&_Spa,_Waikiki_Beach.jpg",
+      "author": "DestinationFearFan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Moana-Hotel-porte-cochere",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana-Hotel-porte-cochere.JPG",
+      "author": "unknown (public domain)",
+      "license": "Public domain"
+    }
+  ],
+  "detail": "models/hnl-moana-surfrider.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-moana-surfrider.glb",
+  "source": "generators/hnl-moana-surfrider.ts"
+}

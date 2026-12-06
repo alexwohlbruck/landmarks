@@ -1,0 +1,84 @@
+{
+  "id": "hnl-uss-missouri",
+  "detail": "models/hnl-uss-missouri.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "other",
+  "tags": [
+    "ship",
+    "battleship",
+    "museum-ship",
+    "historic",
+    "waterfront",
+    "pearl-harbor"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "USS Missouri Memorial, Pearl Harbor, Honolulu (503633) (19915533274)",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Missouri_Memorial,_Pearl_Harbor,_Honolulu_(503633)_(19915533274).jpg",
+      "author": "Robert Linsdell",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "USS Missouri Memorial, Pearl Harbor, Honolulu (503634) (20351454689)",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Missouri_Memorial,_Pearl_Harbor,_Honolulu_(503634)_(20351454689).jpg",
+      "author": "Robert Linsdell",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "USS Missouri in Pearl Harbor (54015724574)",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Missouri_in_Pearl_Harbor_(54015724574).jpg",
+      "author": "Frank Kovalchek",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "USS Missouri watching over USS Arizona - Pearl Harbor",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Missouri_watching_over_USS_Arizona_-_Pearl_Harbor.jpg",
+      "author": "Justin Brockie",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "USS Missouri. Pearl Harbor. (52502825041)",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Missouri._Pearl_Harbor._(52502825041).jpg",
+      "author": "Bernard Spragg",
+      "license": "Public domain"
+    },
+    {
+      "title": "USS Missouri. Pearl Harbor. (53117345996)",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Missouri._Pearl_Harbor._(53117345996).jpg",
+      "author": "Bernard Spragg",
+      "license": "Public domain"
+    },
+    {
+      "title": "USS Missouri in Pearl Harbor, Oahu Hawaii",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Missouri_in_Pearl_Harbor,_Oahu_Hawaii.JPG",
+      "author": "Wigglefoot",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USS Missouri, Pearl Harbor, Oahu",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Missouri,_Pearl_Harbor,_Oahu.jpg",
+      "author": "Reweaver33",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hnl-uss-missouri.glb",
+  "source": "generators/hnl-uss-missouri.ts"
+}

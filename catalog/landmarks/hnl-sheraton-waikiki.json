@@ -1,0 +1,22 @@
+{
+  "id": "hnl-sheraton-waikiki",
+  "name": "Sheraton Waikiki",
+  "model": "hnl-sheraton-waikiki",
+  "place": "honolulu",
+  "lng": -157.8303878,
+  "lat": 21.2775176,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q7494701",
+  "replaces": [
+    "way/1115388332",
+    "way/245567956",
+    "way/245567930",
+    "way/245567936",
+    "way/1115388333",
+    "way/497168069",
+    "way/1115388326",
+    "way/1115388331"
+  ]
+}

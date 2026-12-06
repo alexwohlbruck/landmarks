@@ -1,0 +1,78 @@
+{
+  "id": "hnl-uss-arizona-memorial",
+  "detail": "models/hnl-uss-arizona-memorial.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "memorial",
+    "war-memorial",
+    "modernist",
+    "historic",
+    "national-historic-landmark",
+    "pearl-harbor"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "USS Arizona Memorial (aerial view)",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Arizona_Memorial_(aerial_view).jpg",
+      "author": "PH3(AW/SW) Jayme Pastoric, U.S. Navy",
+      "license": "Public domain"
+    },
+    {
+      "title": "USS Arizona Memorial August 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Arizona_Memorial_August_2016.jpg",
+      "author": "ZematThree",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arizona Memorial Pearl Harbor Angle Shot",
+      "url": "https://commons.wikimedia.org/wiki/File:Arizona_Memorial_Pearl_Harbor_Angle_Shot.JPG",
+      "author": "Adamdiemond",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "USS Arizona Memorial, Oahu, Hawaii, USA4",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Arizona_Memorial,_Oahu,_Hawaii,_USA4.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "USS Arizona Memorial from the boat",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Arizona_Memorial_from_the_boat.JPG",
+      "author": "Jskuya",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "USS ARIZONA Memorial at Night",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_ARIZONA_Memorial_at_Night.jpg",
+      "author": "Daklub",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USS Chung-Hoon and USS Arizona Memorial 2008-12-07",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_Chung-Hoon_and_USS_Arizona_Memorial_2008-12-07.jpg",
+      "author": "Musashi1600",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hnl-uss-arizona-memorial.glb",
+  "source": "generators/hnl-uss-arizona-memorial.ts"
+}

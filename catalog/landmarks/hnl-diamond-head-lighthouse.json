@@ -1,0 +1,15 @@
+{
+  "id": "hnl-diamond-head-lighthouse",
+  "name": "Diamond Head Lighthouse",
+  "model": "hnl-diamond-head-lighthouse",
+  "place": "honolulu",
+  "lng": -157.8095433,
+  "lat": 21.2557225,
+  "bearing": 2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5270818",
+  "replaces": [
+    "way/1254582682"
+  ]
+}

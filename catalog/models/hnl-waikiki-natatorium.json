@@ -1,0 +1,67 @@
+{
+  "id": "hnl-waikiki-natatorium",
+  "detail": "models/hnl-waikiki-natatorium.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "memorial",
+    "war-memorial",
+    "historic",
+    "nrhp",
+    "pool",
+    "beaux-arts",
+    "coast"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bleachers--Waikiki Natatorium War Memorial near Kaimana Beach-sunny",
+      "url": "https://commons.wikimedia.org/wiki/File:Bleachers--Waikiki_Natatorium_War_Memorial_near_Kaimana_Beach-sunny.jpg",
+      "author": "Waikiki Natatorium",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Waikiki Natatorium War Memorial, Kalakaua Avenue, Waikiki, Honolulu, HI - 52268212556",
+      "url": "https://commons.wikimedia.org/wiki/File:Waikiki_Natatorium_War_Memorial,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52268212556.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Waikiki Natatorium War Memorial, Kalakaua Avenue, Waikiki, Honolulu, HI - 52267247057",
+      "url": "https://commons.wikimedia.org/wiki/File:Waikiki_Natatorium_War_Memorial,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52267247057.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "War Memorial Natatorium 3",
+      "url": "https://commons.wikimedia.org/wiki/File:War_Memorial_Natatorium_3.jpg",
+      "author": "Gerald Watanabe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "War Memorial Natatorium 2",
+      "url": "https://commons.wikimedia.org/wiki/File:War_Memorial_Natatorium_2.jpg",
+      "author": "Gerald Watanabe",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hnl-waikiki-natatorium.glb",
+  "source": "generators/hnl-waikiki-natatorium.ts"
+}

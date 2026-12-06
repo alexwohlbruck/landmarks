@@ -318,7 +318,7 @@ function pavilion(m: Mat, f: F, det: boolean) {
     if (det) quoins(m, f, a, b, o, 0, CR0, sg)
   }
   // basement behind the stair, floor, ceilings, core
-  fbox(m.stucco, f, -pi, pi, o - 0.3, o, G0, F1 - 0.12, 'kblrt')
+  fbox(m.stucco, f, -pi, pi, o - 0.37, o - 0.07, G0, F1 - 0.12, 'kblrt')
   face(m.shade, [P(f, -pi, o, F1 + 0.04), P(f, pi, o, F1 + 0.04), P(f, pi, 0, F1 + 0.04), P(f, -pi, 0, F1 + 0.04)], [0, 0, 1])
   face(m.shade, [P(f, -pi, o - 0.5, F2 - 0.3), P(f, pi, o - 0.5, F2 - 0.3), P(f, pi, 0, F2 - 0.3), P(f, -pi, 0, F2 - 0.3)], [0, 0, -1])
   face(m.shade, [P(f, -pi, o - 0.15, F2), P(f, pi, o - 0.15, F2), P(f, pi, 0, F2), P(f, -pi, 0, F2)], [0, 0, 1])
@@ -352,7 +352,7 @@ function pavilion(m: Mat, f: F, det: boolean) {
 
   // ---- the tower stage over the cornice ----
   const back = o - 5.9
-  fbox(m.stucco, f, -PH, PH, back, o, COR, TS_TOP, 'b')
+  fbox(m.stucco, f, -PH, PH, back, o, COR, TS_TOP, 'bt')
   for (const sg of [-1, 1]) {
     const [a, b] = sg < 0 ? [-PH - 0.1, -PH + 0.75] : [PH - 0.75, PH + 0.1]
     fbox(det ? m.shade : m.trim, f, a, b, back + 0.5, o + 0.1, COR, TS_TOP - 0.3, 'bk')
@@ -364,7 +364,7 @@ function pavilion(m: Mat, f: F, det: boolean) {
     archPanel(m.gold, f, s, 0.9, 15.15, 16.95, o + 0.06, seg)
   }
   // a band and the cornice of the stage
-  fbox(m.trim, f, -PH - 0.1, PH + 0.1, back - 0.1, o + 0.2, TS_TOP - 0.3, TS_TOP, 'b')
+  fbox(m.trim, f, -PH - 0.1, PH + 0.1, back - 0.1, o + 0.2, TS_TOP - 0.3, TS_TOP, 'bt')
   fbox(m.trim, f, -PH - 0.35, PH + 0.35, back - 0.35, o + 0.45, TS_TOP, CT_M0, '')
   const sideF = (sg: number): F => {
     // the tower stage's side face at s = sg * PH, facing along sg * u
@@ -444,11 +444,11 @@ function dormer(m: Mat, f: F, s: number, o: number, w: number, z0: number, zr: n
   }
   for (const sg of [-1, 1]) face(m.stucco, [P(f, s + sg * h, o, z0), P(f, s + sg * h, o - depth, z0), P(f, s + sg * h, o - depth, zr), P(f, s + sg * h, o, zr)], D(f, sg, 0, 0))
   // the rosette: a ring and a hub
-  disc(m.trim, f, s, zrz, rr, o + 0.05, det ? 16 : 10)
+  disc(m.trim, f, s, zrz, rr, o + 0.07, det ? 16 : 10)
   if (det) {
-    disc(m.slate, f, s, zrz, rr * 0.78, o + 0.08, 16)
-    disc(m.trim, f, s, zrz, rr * 0.62, o + 0.1, 12)
-    disc(m.gold, f, s, zrz, rr * 0.22, o + 0.13, 8)
+    disc(m.slate, f, s, zrz, rr * 0.78, o + 0.14, 16)
+    disc(m.trim, f, s, zrz, rr * 0.62, o + 0.21, 12)
+    disc(m.gold, f, s, zrz, rr * 0.22, o + 0.28, 8)
     // the keystone and the pediment's moulded rim
     fbox(m.trim, f, s - 0.18, s + 0.18, o, o + 0.18, zr + h - 0.2, zr + h + 0.25, 'b')
   }

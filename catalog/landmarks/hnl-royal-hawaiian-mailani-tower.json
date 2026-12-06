@@ -1,0 +1,14 @@
+{
+  "id": "hnl-royal-hawaiian-mailani-tower",
+  "name": "Mailani Tower, Royal Hawaiian",
+  "model": "hnl-royal-hawaiian-mailani-tower",
+  "place": "honolulu",
+  "lng": -157.8282479,
+  "lat": 21.2771594,
+  "bearing": 41,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/146843467"
+  ]
+}

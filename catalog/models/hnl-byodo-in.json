@@ -1,0 +1,57 @@
+{
+  "id": "hnl-byodo-in",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "religious",
+    "temple",
+    "buddhist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Byodo-In Temple (8623822876)",
+      "url": "https://commons.wikimedia.org/wiki/File:Byodo-In_Temple_(8623822876).jpg",
+      "author": "Nelo Hotsuma",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Byodo-In Temple (Rear) (8622733421)",
+      "url": "https://commons.wikimedia.org/wiki/File:Byodo-In_Temple_(Rear)_(8622733421).jpg",
+      "author": "Nelo Hotsuma",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Byodo-In Temple, front view",
+      "url": "https://commons.wikimedia.org/wiki/File:Byodo-In_Temple,_front_view.jpg",
+      "author": "BrandonBerger025",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Byodo-In Temple (14959692594)",
+      "url": "https://commons.wikimedia.org/wiki/File:Byodo-In_Temple_(14959692594).jpg",
+      "author": "Prayitno",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "detail": "models/hnl-byodo-in.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-byodo-in.glb",
+  "source": "generators/hnl-byodo-in.ts"
+}

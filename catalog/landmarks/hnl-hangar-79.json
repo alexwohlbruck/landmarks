@@ -1,0 +1,14 @@
+{
+  "id": "hnl-hangar-79",
+  "name": "Hangar 79",
+  "model": "hnl-hangar-79",
+  "place": "honolulu",
+  "lng": -157.962945,
+  "lat": 21.358536,
+  "bearing": 51.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/192370629"
+  ]
+}

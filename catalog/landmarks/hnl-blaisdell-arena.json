@@ -1,0 +1,16 @@
+{
+  "id": "hnl-blaisdell-arena",
+  "name": "Neal S. Blaisdell Arena",
+  "model": "hnl-blaisdell-arena",
+  "place": "honolulu",
+  "lng": -157.851361,
+  "lat": 21.298933,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6984182",
+  "replaces": [
+    "way/63058429",
+    "way/1466345791"
+  ]
+}

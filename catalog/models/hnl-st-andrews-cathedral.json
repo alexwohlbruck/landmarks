@@ -1,0 +1,71 @@
+{
+  "id": "hnl-st-andrews-cathedral",
+  "detail": "models/hnl-st-andrews-cathedral.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "historic",
+    "gothic-revival",
+    "stained-glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Front of Cathedral Church of Saint Andrew",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_of_Cathedral_Church_of_Saint_Andrew.jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cathedral Church of Saint Andrew - Honolulu 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Church_of_Saint_Andrew_-_Honolulu_02.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cathedral Church of Saint Andrew - Honolulu 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Church_of_Saint_Andrew_-_Honolulu_03.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cathedral of Saint Andrew",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Andrew.jpg",
+      "author": "The Eloquent Peasant",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Honolulu's St. Andrew's Cathedral, from the Ewa side",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu%27s_St._Andrew%27s_Cathedral,_from_the_Ewa_side.jpg",
+      "author": "Xpixupload",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cathedral Church of Saint Andrew (2854544694)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Church_of_Saint_Andrew_(2854544694).jpg",
+      "author": "Cliff from Arlington, Virginia, USA",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-st-andrews-cathedral.glb",
+  "source": "generators/hnl-st-andrews-cathedral.ts"
+}

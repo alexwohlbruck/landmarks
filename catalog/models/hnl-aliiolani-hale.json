@@ -1,0 +1,96 @@
+{
+  "id": "hnl-aliiolani-hale",
+  "detail": "models/hnl-aliiolani-hale.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "government",
+    "historic",
+    "italianate",
+    "clock-tower",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aliiolani Hale, HABS HI-18, sheet 4 of 12 (Mauka elevation)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aliiolani_Hale,_463_King_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,3-_(sheet_4_of_12).tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Aliiolani Hale, HABS HI-18, sheet 6 of 12 (tower elevation)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aliiolani_Hale,_463_King_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,3-_(sheet_6_of_12).png",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Aliiolani Hale - Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Aliiolani_Hale_-_Honolulu.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aliʻiolani Hale (51872680638)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ali%CA%BBiolani_Hale_(51872680638).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Aliʻiōlani Hale from side",
+      "url": "https://commons.wikimedia.org/wiki/File:Ali%CA%BBi%C5%8Dlani_Hale_from_side.jpg",
+      "author": "Mordomo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aliiolani Hale (2846900127)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aliiolani_Hale_(2846900127).jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Aliiolani Hale (2847732892)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aliiolani_Hale_(2847732892).jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Aliiolani Hale, Oahu, Hawaii",
+      "url": "https://commons.wikimedia.org/wiki/File:Aliiolani_Hale,_Oahu,_Hawaii.jpg",
+      "author": "Reweaver33",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aliʻiōlani Hale at midday",
+      "url": "https://commons.wikimedia.org/wiki/File:Ali%CA%BBi%C5%8Dlani_Hale_at_midday.jpg",
+      "author": "Coolcaesar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Court Building in Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Court_Building_in_Honolulu.jpg",
+      "author": "Meweldon",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hnl-aliiolani-hale.glb",
+  "source": "generators/hnl-aliiolani-hale.ts"
+}

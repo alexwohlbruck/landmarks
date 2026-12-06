@@ -1,0 +1,15 @@
+{
+  "id": "hnl-hawaii-theatre",
+  "name": "Hawaii Theatre",
+  "model": "hnl-hawaii-theatre",
+  "place": "honolulu",
+  "lng": -157.8612335,
+  "lat": 21.3110027,
+  "bearing": 327.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5684427",
+  "replaces": [
+    "way/290245000"
+  ]
+}

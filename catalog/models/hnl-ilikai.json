@@ -1,0 +1,58 @@
+{
+  "id": "hnl-ilikai",
+  "detail": "models/hnl-ilikai.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "skyscraper",
+    "modernist",
+    "residential"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ilikai Hotel & Luxury Suites (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ilikai_Hotel_%26_Luxury_Suites_(1).jpg",
+      "author": "Fuzheado",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ilikai Hotel & Luxury Suites",
+      "url": "https://commons.wikimedia.org/wiki/File:Ilikai_Hotel_%26_Luxury_Suites.jpg",
+      "author": "DestinationFearFan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "hawaii-2011-20110124-IMG_8768.jpg",
+      "url": "https://www.flickr.com/photos/35034347371@N01/5395322636",
+      "author": "roland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sailing out of the Ala Wai",
+      "url": "https://www.flickr.com/photos/71856730@N04/21863417708",
+      "author": "Eric Tessmer",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-ilikai.glb",
+  "source": "generators/hnl-ilikai.ts"
+}

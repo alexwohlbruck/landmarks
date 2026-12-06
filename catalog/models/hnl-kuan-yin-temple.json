@@ -1,0 +1,51 @@
+{
+  "id": "hnl-kuan-yin-temple",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "religious",
+    "temple",
+    "buddhist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kuan Yin Temple, Honolulu (front)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuan_Yin_Temple,_Honolulu_(front).JPG",
+      "author": "Wmpearl",
+      "license": "CC0"
+    },
+    {
+      "title": "Roof ornaments, Kuan Yin Temple, Honolulu, Hawaii",
+      "url": "https://commons.wikimedia.org/wiki/File:Roof_ornaments,_Kuan_Yin_Temple,_Honolulu,_Hawaii.JPG",
+      "author": "Wmpearl",
+      "license": "CC0"
+    },
+    {
+      "title": "Kuan Yin Temple",
+      "url": "https://www.flickr.com/photos/9259461@N07/15025255549",
+      "author": "halemikale",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "detail": "models/hnl-kuan-yin-temple.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-kuan-yin-temple.glb",
+  "source": "generators/hnl-kuan-yin-temple.ts"
+}

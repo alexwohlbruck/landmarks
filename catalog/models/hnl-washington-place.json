@@ -1,0 +1,77 @@
+{
+  "id": "hnl-washington-place",
+  "detail": "models/hnl-washington-place.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "residence",
+    "historic",
+    "greek-revival",
+    "nhl",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ewa and Makai elevations - Washington Place, HABS HI,2-HONLU,28- (sheet 10 of 16)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ewa_and_Makai_elevations_-_Washington_Place,_320_South_Beretania_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,28-_(sheet_10_of_16).png",
+      "author": "Historic American Buildings Survey (Mark Schara et al.)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Waikiki and Mauka elevations - Washington Place, HABS HI,2-HONLU,28- (sheet 11 of 16)",
+      "url": "https://commons.wikimedia.org/wiki/File:Waikiki_and_Mauka_elevations_-_Washington_Place,_320_South_Beretania_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,28-_(sheet_11_of_16).png",
+      "author": "Historic American Buildings Survey (Mark Schara et al.)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Southwest facade, axial view - Washington Place, HABS HI,2-HONLU,28-3",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTHWEST_FACADE,_AXIAL_VIEW_-_Washington_Place,_320_South_Beretania_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,28-3.tif",
+      "author": "Jack E. Boucher, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Southeast (side) elevation, covered terrace - Washington Place, HABS HI,2-HONLU,28-4",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTHEAST_(SIDE)_ELEVATION,_COVERED_TERRACE_-_Washington_Place,_320_South_Beretania_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,28-4.tif",
+      "author": "Jack E. Boucher, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Northeast (rear) elevation - Washington Place, HABS HI,2-HONLU,28-6",
+      "url": "https://commons.wikimedia.org/wiki/File:NORTHEAST_(REAR)_ELEVATION_-_Washington_Place,_320_South_Beretania_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,28-6.tif",
+      "author": "Jack E. Boucher, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Washington Place, Oʻahu (2024)-L1004906",
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_Place,_O%E2%80%98ahu_(2024)-L1004906.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Washington Place Honolulu HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_Place_Honolulu_HI.jpg",
+      "author": "CaesarGJ",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hnl-washington-place.glb",
+  "source": "generators/hnl-washington-place.ts"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hnl-izumo-taishakyo",
+  "name": "Izumo Taishakyo Mission of Hawaii",
+  "model": "hnl-izumo-taishakyo",
+  "place": "honolulu",
+  "lng": -157.8609426,
+  "lat": 21.3156663,
+  "bearing": 325.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6102414",
+  "replaces": [
+    "way/583035887",
+    "way/1339916424",
+    "way/1339916425"
+  ]
+}

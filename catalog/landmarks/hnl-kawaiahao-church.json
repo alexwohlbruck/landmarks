@@ -1,0 +1,15 @@
+{
+  "id": "hnl-kawaiahao-church",
+  "name": "Kawaiahaʻo Church",
+  "model": "hnl-kawaiahao-church",
+  "place": "honolulu",
+  "lng": -157.8578157,
+  "lat": 21.3043456,
+  "bearing": 131.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6379539",
+  "replaces": [
+    "way/142219242"
+  ]
+}

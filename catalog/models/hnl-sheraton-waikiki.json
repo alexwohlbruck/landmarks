@@ -1,0 +1,57 @@
+{
+  "id": "hnl-sheraton-waikiki",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "modern",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sheraton Waikiki from Waikiki Beach",
+      "url": "https://commons.wikimedia.org/wiki/File:Sheraton_Waikiki_from_Waikiki_Beach.jpg",
+      "author": "Coolcaesar",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Sheraton-waikiki-beach",
+      "url": "https://commons.wikimedia.org/wiki/File:Sheraton-waikiki-beach.jpg",
+      "author": "moore",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Sheraton Waikiki in the evening - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Sheraton_Waikiki_in_the_evening_-_panoramio.jpg",
+      "author": "verygreen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Sheraton Waikiki Hotel Resort, Honolulu, Hawaii (49538927683)",
+      "url": "https://commons.wikimedia.org/wiki/File:Sheraton_Waikiki_Hotel_Resort,_Honolulu,_Hawaii_(49538927683).jpg",
+      "author": "Tony Webster",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "detail": "models/hnl-sheraton-waikiki.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-sheraton-waikiki.glb",
+  "source": "generators/hnl-sheraton-waikiki.ts"
+}

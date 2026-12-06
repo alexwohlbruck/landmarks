@@ -1,0 +1,16 @@
+{
+  "id": "hnl-iolani-barracks",
+  "name": "ʻIolani Barracks",
+  "model": "hnl-iolani-barracks",
+  "place": "honolulu",
+  "lng": -157.858893,
+  "lat": 21.307515,
+  "bearing": 50.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/14866395",
+    "way/288604718"
+  ],
+  "wikidata": "Q16848439"
+}

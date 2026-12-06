@@ -1,0 +1,13 @@
+{
+  "id": "hnl-queen-emma-summer-palace",
+  "name": "Queen Emma Summer Palace",
+  "model": "hnl-queen-emma-summer-palace",
+  "place": "honolulu",
+  "lng": -157.8394682,
+  "lat": 21.3358254,
+  "bearing": 54,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q5965060",
+  "replaces": []
+}

@@ -1,0 +1,72 @@
+{
+  "id": "hnl-queen-emma-summer-palace",
+  "detail": "models/hnl-queen-emma-summer-palace.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "house",
+    "museum",
+    "historic",
+    "greek-revival",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Queen Emma's Summer Palace, HABS HI,2-HONLU,24- (sheet 2 of 6)",
+      "url": "https://commons.wikimedia.org/wiki/File:Queen_Emma%27s_Summer_Palace,_2913_Pali_Highway,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,24-_(sheet_2_of_6).png",
+      "author": "Historic American Buildings Survey (Ronald A. Saiki)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Queen Emma's Summer Palace, HABS HI,2-HONLU,24- (sheet 4 of 6)",
+      "url": "https://commons.wikimedia.org/wiki/File:Queen_Emma%27s_Summer_Palace,_2913_Pali_Highway,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,24-_(sheet_4_of_6).png",
+      "author": "Historic American Buildings Survey (C. Richard Bierce, Frederick A. Lee)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Queen Emma's Summer Palace, HABS HI,2-HONLU,24- (sheet 1 of 6)",
+      "url": "https://commons.wikimedia.org/wiki/File:Queen_Emma%27s_Summer_Palace,_2913_Pali_Highway,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,24-_(sheet_1_of_6).png",
+      "author": "Historic American Buildings Survey (Roy K. Yamamoto)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Queen Emma Summer Palace",
+      "url": "https://commons.wikimedia.org/wiki/File:Queen_Emma_Summer_Palace.jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Queen Emma Summer Palace (Hanaiakamalama), Honolulu, Hawaii",
+      "url": "https://commons.wikimedia.org/wiki/File:Queen_Emma_Summer_Palace_(Hanaiakamalama),_Honolulu,_Hawaii.JPG",
+      "author": "Daderot",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "HI Oahu Queen Emma Summer P5",
+      "url": "https://commons.wikimedia.org/wiki/File:HI_Oahu_Queen_Emma_Summer_P5.jpg",
+      "author": "PaulT (Gunther Tschuch)",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hnl-queen-emma-summer-palace.glb",
+  "source": "generators/hnl-queen-emma-summer-palace.ts"
+}

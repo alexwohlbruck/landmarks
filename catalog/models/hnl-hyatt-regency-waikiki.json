@@ -1,0 +1,57 @@
+{
+  "id": "hnl-hyatt-regency-waikiki",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "modern",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rainbow Hyatt Regency Waikiki",
+      "url": "https://commons.wikimedia.org/wiki/File:Rainbow_Hyatt_Regency_Waikiki.jpg",
+      "author": "Fjmustak",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hyatt Regency Waikiki Beach Resort (15663814915)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hyatt_Regency_Waikiki_Beach_Resort_(15663814915).jpg",
+      "author": "Prayitno",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2021-10-12 09 26 38 View northeast from the beach toward the Diamond Head Tower of the Hyatt Regency Waikiki Resort and Spa",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-10-12_09_26_38_View_northeast_from_the_beach_toward_the_Diamond_Head_Tower_of_the_Hyatt_Regency_Waikiki_Resort_and_Spa_in_Waikiki,_Honolulu,_Oahu,_Hawaii.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hyatt Regency Waikiki in Honolulu, Hawaii",
+      "url": "https://commons.wikimedia.org/wiki/File:Hyatt_Regency_Waikiki_in_Honolulu,_Hawaii.jpg",
+      "author": "Chris Rycroft",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "detail": "models/hnl-hyatt-regency-waikiki.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-hyatt-regency-waikiki.glb",
+  "source": "generators/hnl-hyatt-regency-waikiki.ts"
+}

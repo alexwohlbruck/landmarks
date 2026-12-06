@@ -1,0 +1,14 @@
+{
+  "id": "hnl-kuan-yin-temple",
+  "name": "Kuan Yin Temple",
+  "model": "hnl-kuan-yin-temple",
+  "place": "honolulu",
+  "lng": -157.8589587,
+  "lat": 21.3164986,
+  "bearing": 53.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/240877229"
+  ]
+}

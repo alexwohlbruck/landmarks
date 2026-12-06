@@ -1,0 +1,23 @@
+{
+  "id": "hnl-moana-surfrider",
+  "name": "Moana Surfrider",
+  "model": "hnl-moana-surfrider",
+  "place": "honolulu",
+  "lng": -157.8269022,
+  "lat": 21.2766307,
+  "bearing": 44.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5976838",
+  "replaces": [
+    "way/49427658",
+    "way/372462743",
+    "way/372462744",
+    "way/1115323587",
+    "way/1115323588",
+    "way/1115323589",
+    "way/1115323585",
+    "way/1115323590",
+    "way/1115323591"
+  ]
+}

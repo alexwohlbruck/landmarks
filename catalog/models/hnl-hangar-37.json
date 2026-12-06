@@ -1,0 +1,78 @@
+{
+  "id": "hnl-hangar-37",
+  "detail": "models/hnl-hangar-37.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hangar",
+    "museum",
+    "aviation",
+    "historic",
+    "national-historic-landmark",
+    "pearl-harbor"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hangar 37 and Ford Island Control Tower, Ford Island, Pearl Harbor, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Hangar_37_and_Ford_Island_Control_Tower,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hangar 37 and Ford Island Control Tower (52267255307)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hangar_37_and_Ford_Island_Control_Tower,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI_-_52267255307.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hangar 37 and Ford Island Control Tower (52268487929)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hangar_37_and_Ford_Island_Control_Tower,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI_-_52268487929.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hangar 37 and Ford Island Control Tower (52268703935)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hangar_37_and_Ford_Island_Control_Tower,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI_-_52268703935.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Pearl Harbor Aviation Museum, Museum, Pearl Harbor, Honolulu, Oahu, Hawaii, USA 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Pearl_Harbor_Aviation_Museum,_Museum,_Pearl_Harbor,_Honolulu,_Oahu,_Hawaii,_USA_05.jpg",
+      "author": "runarut",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "RAAF F-111C in front of Hangar 37",
+      "url": "https://commons.wikimedia.org/wiki/File:RAAF_F-111C_in_front_of_Hangar_37.jpg",
+      "author": "Pacific Aviation Museum Pearl Harbor",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Pacific Aviation Museum - Hangar 37 (6182760240)",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Aviation_Museum_-_Hangar_37_(6182760240).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-hangar-37.glb",
+  "source": "generators/hnl-hangar-37.ts"
+}

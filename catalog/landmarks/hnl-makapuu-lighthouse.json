@@ -1,0 +1,15 @@
+{
+  "id": "hnl-makapuu-lighthouse",
+  "name": "Makapuʻu Point Lighthouse",
+  "model": "hnl-makapuu-lighthouse",
+  "place": "honolulu",
+  "lng": -157.6497399,
+  "lat": 21.3099015,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6738723",
+  "replaces": [
+    "way/158322483"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "hnl-capitol-modern",
+  "detail": "models/hnl-capitol-modern.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "historic",
+    "mission-revival",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "No. 1 Capitol District Building, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:No._1_Capitol_District_Building,_Honolulu,_HI.JPG",
+      "author": "Wmpearl",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perspective view of southwest elevation - Army and Navy YMCA, HABS HI-529-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Perspective_view_of_southwest_elevation_-_Army_and_Navy_YMCA,_250_South_Hotel_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI-529-1.tif",
+      "author": "James W. Rosenthal, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Detail view of main entrance at southwest facade - Army and Navy YMCA, HABS HI-529-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Detail_view_of_main_entrance_at_southwest_facade_-_Army_and_Navy_YMCA,_250_South_Hotel_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI-529-2.tif",
+      "author": "James W. Rosenthal, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Hawaii State Art Museum",
+      "url": "https://www.flickr.com/photos/90801865@N00/2147084396",
+      "author": "PeterWebb",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-capitol-modern.glb",
+  "source": "generators/hnl-capitol-modern.ts"
+}

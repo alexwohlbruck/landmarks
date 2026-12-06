@@ -1,0 +1,26 @@
+{
+  "id": "hnl-punchbowl-memorial",
+  "name": "Honolulu Memorial, Punchbowl",
+  "model": "hnl-punchbowl-memorial",
+  "place": "honolulu",
+  "lng": -157.84755,
+  "lat": 21.31367,
+  "bearing": 310.9,
+  "elevation": 0.5,
+  "minzoom": 15,
+  "wikidata": "Q100407099",
+  "replaces": [
+    "way/421680495",
+    "way/987548339",
+    "way/987548350",
+    "way/987548340",
+    "way/987548352",
+    "way/987548341",
+    "way/987548337",
+    "way/987548347",
+    "way/987548346",
+    "way/987548351",
+    "way/987548344",
+    "way/987548342"
+  ]
+}

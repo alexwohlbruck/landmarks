@@ -1,0 +1,112 @@
+{
+  "id": "hnl-royal-hawaiian-hotel",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "historic",
+    "mission-revival",
+    "spanish-colonial-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Royal Hawaiian (2024)-L1004805",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Hawaiian_(2024)-L1004805.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Royal Hawaiian (2024)-L1004750",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Hawaiian_(2024)-L1004750.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Royal Hawaiian (2024)-L1005118",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Hawaiian_(2024)-L1005118.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Royal Hawaiian Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Hawaiian_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Royal Hawaiian Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI - 52273145421",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Hawaiian_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52273145421.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Royal Hawaiian Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI - 52273172458",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Hawaiian_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52273172458.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Royal Hawaiian Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI - 52273410664",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Hawaiian_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52273410664.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "THE ROYAL HAWAIIAN A LUXURY COLLECTION RESORT - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:THE_ROYAL_HAWAIIAN_A_LUXURY_COLLECTION_RESORT_-_panoramio.jpg",
+      "author": "米田賢一",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Corp2267 - Flickr - NOAA Photo Library",
+      "url": "https://commons.wikimedia.org/wiki/File:Corp2267_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "author": "NOAA",
+      "license": "Public domain"
+    },
+    {
+      "title": "Royal Hawaiian Hotel seen from the sea",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Hawaiian_Hotel_seen_from_the_sea.jpg",
+      "author": "Gerald Farinas",
+      "license": "Public domain"
+    },
+    {
+      "title": "Royal-hawaiian",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal-hawaiian.JPG",
+      "author": "moore",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "The pink palace",
+      "url": "https://commons.wikimedia.org/wiki/File:The_pink_palace.jpg",
+      "author": "Janine (Flickr)",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Diamond head from Sheraton Waikiki",
+      "url": "https://commons.wikimedia.org/wiki/File:Diamond_head_from_Sheraton_Waikiki.JPG",
+      "author": "Z001",
+      "license": "Public domain"
+    }
+  ],
+  "detail": "models/hnl-royal-hawaiian-hotel.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-royal-hawaiian-hotel.glb",
+  "source": "generators/hnl-royal-hawaiian-hotel.ts"
+}

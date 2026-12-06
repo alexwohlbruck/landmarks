@@ -1,0 +1,18 @@
+{
+  "id": "hnl-first-hawaiian-center",
+  "name": "First Hawaiian Center",
+  "model": "hnl-first-hawaiian-center",
+  "place": "honolulu",
+  "lng": -157.8616136,
+  "lat": 21.307843,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1281206",
+  "replaces": [
+    "way/171281353",
+    "way/496123126",
+    "way/496123127",
+    "way/500386605"
+  ]
+}

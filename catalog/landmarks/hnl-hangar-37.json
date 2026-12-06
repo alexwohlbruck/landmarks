@@ -1,0 +1,14 @@
+{
+  "id": "hnl-hangar-37",
+  "name": "Hangar 37",
+  "model": "hnl-hangar-37",
+  "place": "honolulu",
+  "lng": -157.9618151,
+  "lat": 21.35975,
+  "bearing": 33.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/192370654"
+  ]
+}

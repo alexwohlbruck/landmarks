@@ -1,0 +1,65 @@
+{
+  "id": "hnl-diamond-head-lighthouse",
+  "detail": "models/hnl-diamond-head-lighthouse.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "historic",
+    "nrhp",
+    "coast",
+    "diamond-head"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Diamond Head Lighthouse - Oct 2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Diamond_Head_Lighthouse_-_Oct_2015.jpg",
+      "author": "Nesnad",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Diamond Head Lighthouse, Honolulu, USA-4Aug2009",
+      "url": "https://commons.wikimedia.org/wiki/File:Diamond_Head_Lighthouse,_Honolulu,_USA-4Aug2009.jpg",
+      "author": "hitachiota",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Diamond Head Light",
+      "url": "https://commons.wikimedia.org/wiki/File:Diamond_Head_Light.jpg",
+      "author": "Reweaver33",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Diamond Head Lighthouse (2853612051)",
+      "url": "https://commons.wikimedia.org/wiki/File:Diamond_Head_Lighthouse_(2853612051).jpg",
+      "author": "Cliff from Arlington, Virginia, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Diamond Head Lighthouse (2853611809)",
+      "url": "https://commons.wikimedia.org/wiki/File:Diamond_Head_Lighthouse_(2853611809).jpg",
+      "author": "Cliff from Arlington, Virginia, USA",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-diamond-head-lighthouse.glb",
+  "source": "generators/hnl-diamond-head-lighthouse.ts"
+}

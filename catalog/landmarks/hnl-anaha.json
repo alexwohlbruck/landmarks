@@ -1,0 +1,17 @@
+{
+  "id": "hnl-anaha",
+  "name": "ʻAnaha",
+  "model": "hnl-anaha",
+  "place": "honolulu",
+  "lng": -157.852205,
+  "lat": 21.293597,
+  "bearing": 32.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/423701816",
+    "way/1116596727",
+    "relation/14925683",
+    "way/1116596728"
+  ]
+}

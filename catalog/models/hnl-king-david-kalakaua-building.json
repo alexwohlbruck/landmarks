@@ -1,0 +1,68 @@
+{
+  "id": "hnl-king-david-kalakaua-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "King Kalakaua Building",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Kalakaua_Building.jpg",
+      "author": "Coolcaesar",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "United States Post Office Custom House and Court House - Honolulu Hawaii - King David Kalakaua Building",
+      "url": "https://commons.wikimedia.org/wiki/File:United_States_Post_Office_Custom_House_and_Court_House_-_Honolulu_Hawaii_-_King_David_Kalakaua_Building.jpg",
+      "author": "Tony Webster",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "King Kalakaua Building, Merchant Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52230641080",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "King Kalakaua Building, Merchant Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52230162261",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "King Kalakaua Building, Merchant Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52230676030",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Honolulu-us-post-custom-court.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu-us-post-custom-court.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    }
+  ],
+  "detail": "models/hnl-king-david-kalakaua-building.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-king-david-kalakaua-building.glb",
+  "source": "generators/hnl-king-david-kalakaua-building.ts"
+}

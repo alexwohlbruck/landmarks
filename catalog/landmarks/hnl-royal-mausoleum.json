@@ -1,0 +1,20 @@
+{
+  "id": "hnl-royal-mausoleum",
+  "name": "Mauna ʻAla (Royal Mausoleum of Hawaiʻi)",
+  "model": "hnl-royal-mausoleum",
+  "place": "honolulu",
+  "lng": -157.8473133,
+  "lat": 21.3252382,
+  "bearing": 45,
+  "elevation": 1,
+  "minzoom": 15,
+  "wikidata": "Q5574219",
+  "replaces": [
+    "way/440170139",
+    "way/503011354",
+    "way/503011355",
+    "way/503011356",
+    "way/503011357",
+    "way/503011358"
+  ]
+}

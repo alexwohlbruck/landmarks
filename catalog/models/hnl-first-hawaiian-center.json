@@ -1,0 +1,57 @@
+{
+  "id": "hnl-first-hawaiian-center",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "modern",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "First Hawaiian Center 01",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Hawaiian_Center_01.jpg",
+      "author": "Flip Flops Hawaii",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "First Hawaiian Center 02",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Hawaiian_Center_02.jpg",
+      "author": "The Eloquent Peasant",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "First Hawaiian Center, Honolulu, Hawaii",
+      "url": "https://www.flickr.com/photos/75683070@N00/4550128914",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Downtown Honolulu from Pūowaina (Punchbowl Crater)",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Honolulu_from_P%C5%ABowaina_(Punchbowl_Crater).jpg",
+      "author": "ArdentArbitration",
+      "license": "CC0-1.0"
+    }
+  ],
+  "detail": "models/hnl-first-hawaiian-center.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-first-hawaiian-center.glb",
+  "source": "generators/hnl-first-hawaiian-center.ts"
+}

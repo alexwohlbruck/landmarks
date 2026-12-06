@@ -1,0 +1,62 @@
+{
+  "id": "hnl-royal-hawaiian-mailani-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Royal-hawaiian from beach",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal-hawaiian_from_beach.JPG",
+      "author": "moore",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Royal Hawaiian Resort",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Hawaiian_Resort.jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Royal Hawaiian Hotel, Waikiki",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Hawaiian_Hotel,_Waikiki.jpg",
+      "author": "Seagerthomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Corp2267 - Flickr - NOAA Photo Library",
+      "url": "https://commons.wikimedia.org/wiki/File:Corp2267_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "author": "NOAA",
+      "license": "Public domain"
+    },
+    {
+      "title": "THE ROYAL HAWAIIAN A LUXURY COLLECTION RESORT - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:THE_ROYAL_HAWAIIAN_A_LUXURY_COLLECTION_RESORT_-_panoramio.jpg",
+      "author": "米田賢一",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "detail": "models/hnl-royal-hawaiian-mailani-tower.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-royal-hawaiian-mailani-tower.glb",
+  "source": "generators/hnl-royal-hawaiian-mailani-tower.ts"
+}

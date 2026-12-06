@@ -1,0 +1,14 @@
+{
+  "id": "hnl-central-union-church",
+  "name": "Central Union Church",
+  "model": "hnl-central-union-church",
+  "place": "honolulu",
+  "lng": -157.833685,
+  "lat": 21.299007,
+  "bearing": 31.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/984617220"
+  ]
+}

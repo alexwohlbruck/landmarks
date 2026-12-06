@@ -1,0 +1,15 @@
+{
+  "id": "hnl-alexander-baldwin-building",
+  "name": "Alexander & Baldwin Building",
+  "model": "hnl-alexander-baldwin-building",
+  "place": "honolulu",
+  "lng": -157.8626438,
+  "lat": 21.3079774,
+  "bearing": 52.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q134488556",
+  "replaces": [
+    "way/822303130"
+  ]
+}

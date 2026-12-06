@@ -1,0 +1,85 @@
+{
+  "id": "hnl-punchbowl-memorial",
+  "detail": "models/hnl-punchbowl-memorial.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "memorial",
+    "monument",
+    "cemetery",
+    "statue",
+    "chapel",
+    "war-memorial",
+    "stairway"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Honolulu Memorial, National Memorial Cemetery of the Pacific Hawaii (NARA 6003563)",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Memorial,_National_Memorial_Cemetery_of_the_Pacific_Hawaii_-_NARA_-_6003563.jpg",
+      "author": "American Battle Monuments Commission (NARA)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Honolulu Memorial (51951734766)",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Memorial_(51951734766).jpg",
+      "author": "American Battle Monuments Commission",
+      "license": "CC0"
+    },
+    {
+      "title": "Honolulu Memorial - 51950752527",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Memorial_-_51950752527.jpg",
+      "author": "American Battle Monuments Commission",
+      "license": "CC0"
+    },
+    {
+      "title": "Honolulu Memorial - 51950752582",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Memorial_-_51950752582.jpg",
+      "author": "American Battle Monuments Commission",
+      "license": "CC0"
+    },
+    {
+      "title": "National Memorial Cemetery of the Pacific (51872592396)",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Memorial_Cemetery_of_the_Pacific_(51872592396).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "National Memorial Cemetery of the Pacific (51871630202)",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Memorial_Cemetery_of_the_Pacific_(51871630202).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "National Memorial Cemetery of the Pacific (51873233825)",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Memorial_Cemetery_of_the_Pacific_(51873233825).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Punchbowl Chapel (8216057472)",
+      "url": "https://commons.wikimedia.org/wiki/File:Punchbowl_Chapel_(8216057472).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-punchbowl-memorial.glb",
+  "source": "generators/hnl-punchbowl-memorial.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "hnl-byodo-in",
+  "name": "Byodo-In Temple",
+  "model": "hnl-byodo-in",
+  "place": "honolulu",
+  "lng": -157.8322362,
+  "lat": 21.4307131,
+  "bearing": 218.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5004179",
+  "replaces": [
+    "way/41841596"
+  ]
+}

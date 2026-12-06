@@ -1,0 +1,50 @@
+{
+  "id": "hnl-moana-surfrider-diamond-wing",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Moana Surfrider, A Westin Resort & Spa, Waikiki Beach (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Surfrider,_A_Westin_Resort_%26_Spa,_Waikiki_Beach_(1).jpg",
+      "author": "Peaceray",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Moana Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI - 52273152896",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52273152896.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Moana Hotel, Kalakaua Avenue, Waikiki, Honolulu, HI - 52273644195",
+      "url": "https://commons.wikimedia.org/wiki/File:Moana_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52273644195.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "detail": "models/hnl-moana-surfrider-diamond-wing.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-moana-surfrider-diamond-wing.glb",
+  "source": "generators/hnl-moana-surfrider-diamond-wing.ts"
+}

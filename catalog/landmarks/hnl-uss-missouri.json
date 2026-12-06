@@ -1,0 +1,15 @@
+{
+  "id": "hnl-uss-missouri",
+  "name": "USS Missouri",
+  "model": "hnl-uss-missouri",
+  "place": "honolulu",
+  "lng": -157.9534925,
+  "lat": 21.362038,
+  "bearing": 51,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q272560",
+  "replaces": [
+    "way/165627410"
+  ]
+}

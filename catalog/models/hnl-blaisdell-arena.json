@@ -1,0 +1,58 @@
+{
+  "id": "hnl-blaisdell-arena",
+  "detail": "models/hnl-blaisdell-arena.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "arena",
+    "modernist",
+    "concrete",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Blaisdell Arena - Honolulu 10-Feb-2010",
+      "url": "https://commons.wikimedia.org/wiki/File:Blaisdell_Arena_-_Honolulu_10-Feb-2010.jpg",
+      "author": "Robert.Allen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Blaisdell Arena, Ward Avenue and Kapiolani Boulevard, Kakaako, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Blaisdell_Arena,_Ward_Avenue_and_Kapiolani_Boulevard,_Kakaako,_Honolulu,_HI.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Blaisdell Arena, Ward Avenue and Kapiolani Boulevard, Kakaako, Honolulu, HI - 52262963892",
+      "url": "https://commons.wikimedia.org/wiki/File:Blaisdell_Arena,_Ward_Avenue_and_Kapiolani_Boulevard,_Kakaako,_Honolulu,_HI_-_52262963892.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Blaisdell Arena, Ward Avenue and Kapiolani Boulevard, Kakaako, Honolulu, HI - 52263946348",
+      "url": "https://commons.wikimedia.org/wiki/File:Blaisdell_Arena,_Ward_Avenue_and_Kapiolani_Boulevard,_Kakaako,_Honolulu,_HI_-_52263946348.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/hnl-blaisdell-arena.glb",
+  "source": "generators/hnl-blaisdell-arena.ts"
+}

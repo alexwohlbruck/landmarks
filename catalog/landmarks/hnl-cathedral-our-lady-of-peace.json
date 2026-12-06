@@ -1,0 +1,15 @@
+{
+  "id": "hnl-cathedral-our-lady-of-peace",
+  "name": "Cathedral Basilica of Our Lady of Peace",
+  "model": "hnl-cathedral-our-lady-of-peace",
+  "place": "honolulu",
+  "lng": -157.8595941,
+  "lat": 21.3107216,
+  "bearing": 140.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5052335",
+  "replaces": [
+    "way/430143958"
+  ]
+}

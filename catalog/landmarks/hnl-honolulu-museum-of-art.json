@@ -1,0 +1,21 @@
+{
+  "id": "hnl-honolulu-museum-of-art",
+  "name": "Honolulu Museum of Art",
+  "model": "hnl-honolulu-museum-of-art",
+  "place": "honolulu",
+  "lng": -157.848514,
+  "lat": 21.30419,
+  "bearing": 21.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/14355002",
+    "way/62602962",
+    "way/1078776873",
+    "way/1078776874",
+    "way/1078776875",
+    "way/1078776876",
+    "way/1078776877"
+  ],
+  "wikidata": "Q128316"
+}

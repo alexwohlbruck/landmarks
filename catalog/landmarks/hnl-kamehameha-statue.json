@@ -1,0 +1,13 @@
+{
+  "id": "hnl-kamehameha-statue",
+  "name": "King Kamehameha I Statue",
+  "model": "hnl-kamehameha-statue",
+  "place": "honolulu",
+  "lng": -157.85967,
+  "lat": 21.30572,
+  "bearing": 235.6,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q6356556",
+  "replaces": []
+}

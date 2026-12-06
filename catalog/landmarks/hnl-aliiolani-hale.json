@@ -1,0 +1,15 @@
+{
+  "id": "hnl-aliiolani-hale",
+  "name": "Aliʻiōlani Hale",
+  "model": "hnl-aliiolani-hale",
+  "place": "honolulu",
+  "lng": -157.8601479,
+  "lat": 21.3054133,
+  "bearing": 235.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2336640",
+  "replaces": [
+    "way/142312050"
+  ]
+}

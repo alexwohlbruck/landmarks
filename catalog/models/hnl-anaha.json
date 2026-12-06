@@ -1,0 +1,51 @@
+{
+  "id": "hnl-anaha",
+  "detail": "models/hnl-anaha.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "residential",
+    "glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Looking up at Anaha, Honolulu, Hawaii",
+      "url": "https://commons.wikimedia.org/wiki/File:Looking_up_at_Anaha,_Honolulu,_Hawaii.jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Anaha from Kaka'ako Waterfront Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Anaha_from_Kaka%27ako_Waterfront_Park.jpg",
+      "author": "The Eloquent Peasant",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Anaha as seen from Magic Island (27788799603)",
+      "url": "https://commons.wikimedia.org/wiki/File:Anaha_as_seen_from_Magic_Island_(27788799603).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-anaha.glb",
+  "source": "generators/hnl-anaha.ts"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "hnl-izumo-taishakyo",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "religious",
+    "shrine",
+    "shinto",
+    "torii"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Izumo Taishakyo Mission of Hawaii, Kukui Street and College Walk, Chinatown, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Izumo_Taishakyo_Mission_of_Hawaii,_Kukui_Street_and_College_Walk,_Chinatown,_Honolulu,_HI_-_52164451295.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Izumo Taishakyo Mission of Hawaii, Kukui Street and College Walk, Chinatown, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Izumo_Taishakyo_Mission_of_Hawaii,_Kukui_Street_and_College_Walk,_Chinatown,_Honolulu,_HI_-_52163963246.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Izumo Taishakyo Mission of Hawaii, Kukui Street and College Walk, Chinatown, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Izumo_Taishakyo_Mission_of_Hawaii,_Kukui_Street_and_College_Walk,_Chinatown,_Honolulu,_HI_-_52162937592.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "detail": "models/hnl-izumo-taishakyo.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-izumo-taishakyo.glb",
+  "source": "generators/hnl-izumo-taishakyo.ts"
+}

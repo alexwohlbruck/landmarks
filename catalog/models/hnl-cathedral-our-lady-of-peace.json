@@ -1,0 +1,77 @@
+{
+  "id": "hnl-cathedral-our-lady-of-peace",
+  "detail": "models/hnl-cathedral-our-lady-of-peace.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "historic",
+    "coral",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Our Lady of Peace Cathedral, HABS HI,2-HONLU,21- (sheet 3 of 8)",
+      "url": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Peace_Cathedral,_1183_Fort_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,21-_(sheet_3_of_8).png",
+      "author": "Historic American Buildings Survey (Roy K. Yamamoto)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Our Lady of Peace Cathedral, HABS HI,2-HONLU,21- (sheet 6 of 8)",
+      "url": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Peace_Cathedral,_1183_Fort_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,21-_(sheet_6_of_8).png",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cathedral Basilica of Our Lady of Peace - Honolulu 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_of_Our_Lady_of_Peace_-_Honolulu_01.JPG",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cathedral Basilica of Our Lady of Peace - Honolulu 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_of_Our_Lady_of_Peace_-_Honolulu_03.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cathedral Basilica of Our Lady of Peace - Honolulu 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_of_Our_Lady_of_Peace_-_Honolulu_04.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cathedral of Our Lady of Peace east",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Our_Lady_of_Peace_east.jpg",
+      "author": "blahedo",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Cathedral of Our Lady of Peace west",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Our_Lady_of_Peace_west.jpg",
+      "author": "blahedo",
+      "license": "CC BY-SA 2.5"
+    }
+  ],
+  "file": "models/hnl-cathedral-our-lady-of-peace.glb",
+  "source": "generators/hnl-cathedral-our-lady-of-peace.ts"
+}

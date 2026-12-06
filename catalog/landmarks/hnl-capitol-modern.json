@@ -1,0 +1,15 @@
+{
+  "id": "hnl-capitol-modern",
+  "name": "Capitol Modern",
+  "model": "hnl-capitol-modern",
+  "place": "honolulu",
+  "lng": -157.8582566,
+  "lat": 21.3088618,
+  "bearing": 54.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q122911605",
+  "replaces": [
+    "way/152436931"
+  ]
+}

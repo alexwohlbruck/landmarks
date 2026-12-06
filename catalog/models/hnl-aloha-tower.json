@@ -1,0 +1,89 @@
+{
+  "id": "hnl-aloha-tower",
+  "detail": "models/hnl-aloha-tower.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "clock-tower",
+    "lighthouse",
+    "historic",
+    "harbor",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aloha Tower Honolulu. (10754440616)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aloha_Tower_Honolulu._(10754440616).jpg",
+      "author": "Bernard Spragg. NZ",
+      "license": "CC0"
+    },
+    {
+      "title": "Aloha Tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Aloha_Tower.JPG",
+      "author": "Arjunkrsen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aloha Tower, Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Aloha_Tower,_Honolulu.jpg",
+      "author": "MPSharwood",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aloha Tower (closeup), Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Aloha_Tower_(closeup),_Honolulu.jpg",
+      "author": "MPSharwood",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aloha Tower Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Aloha_Tower_Honolulu.jpg",
+      "author": "Tyler Lahti",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aloha Tower 43",
+      "url": "https://commons.wikimedia.org/wiki/File:Aloha_Tower_43.jpg",
+      "author": "Gillfoto",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "HI Honolulu Aloha Tower2",
+      "url": "https://commons.wikimedia.org/wiki/File:HI_Honolulu_Aloha_Tower2.jpg",
+      "author": "PaulT (Gunther Tschuch)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HI Honolulu Aloha Tower3",
+      "url": "https://commons.wikimedia.org/wiki/File:HI_Honolulu_Aloha_Tower3.jpg",
+      "author": "PaulT (Gunther Tschuch)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aloha Tower, early AM",
+      "url": "https://commons.wikimedia.org/wiki/File:Aloha_Tower,_early_AM.jpg",
+      "author": "Daklub",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hnl-aloha-tower.glb",
+  "source": "generators/hnl-aloha-tower.ts"
+}

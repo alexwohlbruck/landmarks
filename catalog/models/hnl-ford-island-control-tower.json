@@ -1,0 +1,79 @@
+{
+  "id": "hnl-ford-island-control-tower",
+  "detail": "models/hnl-ford-island-control-tower.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "control-tower",
+    "airport",
+    "museum",
+    "streamline-moderne",
+    "historic",
+    "national-historic-landmark",
+    "pearl-harbor"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ford Island Control Tower, Ford Island, Pearl Harbor, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Island_Control_Tower,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ford Island Control Tower and Ford Island Operations Building (52268497199)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Island_Control_Tower_and_Ford_Island_Operations_Building,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI_-_52268497199.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ford Island Control Tower and Ford Island Operations Building (52267261632)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Island_Control_Tower_and_Ford_Island_Operations_Building,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI_-_52267261632.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ford Island Control Tower and Ford Island Operations Building (52268493939)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Island_Control_Tower_and_Ford_Island_Operations_Building,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI_-_52268493939.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ford Island Control Tower and Ford Island Operations Building (52268497619)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Island_Control_Tower_and_Ford_Island_Operations_Building,_Ford_Island,_Pearl_Harbor,_Honolulu,_HI_-_52268497619.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ford Island Control Tower (6183250814)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Island_Control_Tower_(6183250814).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ford Island Control Tower (5888860876)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Island_Control_Tower_(5888860876).jpg",
+      "author": "InSapphoWeTrust",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/hnl-ford-island-control-tower.glb",
+  "source": "generators/hnl-ford-island-control-tower.ts"
+}

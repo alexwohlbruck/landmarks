@@ -1,0 +1,89 @@
+{
+  "id": "hnl-kawaiahao-church",
+  "detail": "models/hnl-kawaiahao-church.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "coral",
+    "clock-tower",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kawaiaha'o Church, Punchbowl Street, Honolulu, HI - 52238926905",
+      "url": "https://commons.wikimedia.org/wiki/File:Kawaiaha%27o_Church,_Punchbowl_Street,_Honolulu,_HI_-_52238926905.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Kawaiaha'o Church, Punchbowl Street, Honolulu, HI - 52238922430",
+      "url": "https://commons.wikimedia.org/wiki/File:Kawaiaha%27o_Church,_Punchbowl_Street,_Honolulu,_HI_-_52238922430.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Kawaiaha'o Church, Punchbowl Street, Honolulu, HI - 52237457752",
+      "url": "https://commons.wikimedia.org/wiki/File:Kawaiaha%27o_Church,_Punchbowl_Street,_Honolulu,_HI_-_52237457752.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Kawaiaha'o Church, Punchbowl Street, Honolulu, HI - 52238447518",
+      "url": "https://commons.wikimedia.org/wiki/File:Kawaiaha%27o_Church,_Punchbowl_Street,_Honolulu,_HI_-_52238447518.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Honolulu-Kawaiahao-church-front",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu-Kawaiahao-church-front.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kawaiaha'o Church",
+      "url": "https://commons.wikimedia.org/wiki/File:Kawaiaha%27o_Church.jpg",
+      "author": "Mark Miller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Backside of Kawaiahao Church",
+      "url": "https://commons.wikimedia.org/wiki/File:Backside_of_Kawaiahao_Church.jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kawaiahao Church (15870652046)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kawaiahao_Church_(15870652046).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "East (rear) elevation, cemetery in foreground - Kawaiahao Church, HABS HI,2-HONLU,13-5",
+      "url": "https://commons.wikimedia.org/wiki/File:EAST_(REAR)_ELEVATION,_CEMETERY_IN_FOREGROUND_-_Kawaiahao_Church,_Punchbowl_and_King_Streets,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,13-5.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hnl-kawaiahao-church.glb",
+  "source": "generators/hnl-kawaiahao-church.ts"
+}

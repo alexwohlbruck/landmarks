@@ -1,0 +1,16 @@
+{
+  "id": "hnl-waikiki-natatorium",
+  "name": "Waikīkī War Memorial Natatorium",
+  "model": "hnl-waikiki-natatorium",
+  "place": "honolulu",
+  "lng": -157.8222433,
+  "lat": 21.2645118,
+  "bearing": 347,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q7960023",
+  "replaces": [
+    "way/277781253",
+    "way/277781258"
+  ]
+}

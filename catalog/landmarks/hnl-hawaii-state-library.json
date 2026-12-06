@@ -1,0 +1,17 @@
+{
+  "id": "hnl-hawaii-state-library",
+  "name": "Hawaii State Library",
+  "model": "hnl-hawaii-state-library",
+  "place": "honolulu",
+  "lng": -157.8575472,
+  "lat": 21.3059059,
+  "bearing": 48.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5684405",
+  "replaces": [
+    "relation/11351641",
+    "way/807416825",
+    "way/830440950"
+  ]
+}

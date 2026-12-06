@@ -1,0 +1,65 @@
+{
+  "id": "hnl-makapuu-lighthouse",
+  "detail": "models/hnl-makapuu-lighthouse.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "historic",
+    "nrhp",
+    "coast",
+    "cliff"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Makapuu Point Lighthouse - Hawaii (6748327465)",
+      "url": "https://commons.wikimedia.org/wiki/File:Makapuu_Point_Lighthouse_-_Hawaii_(6748327465).jpg",
+      "author": "Pete Markham",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Makapuu Point Lighthouse (6748333565)",
+      "url": "https://commons.wikimedia.org/wiki/File:Makapuu_Point_Lighthouse_(6748333565).jpg",
+      "author": "Pete Markham",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Makapuu Point Lighthouse (6748330163)",
+      "url": "https://commons.wikimedia.org/wiki/File:Makapuu_Point_Lighthouse_(6748330163).jpg",
+      "author": "Pete Markham",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Makapu Point Lighthouse, Waimanalo (503362) (17797152613)",
+      "url": "https://commons.wikimedia.org/wiki/File:Makapu_Point_Lighthouse,_Waimanalo_(503362)_(17797152613).jpg",
+      "author": "Robert Linsdell",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "U.S. Coast Guard Makapuu Point Light",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S._Coast_Guard_Makapuu_Point_Light.jpg",
+      "author": "Asreger",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hnl-makapuu-lighthouse.glb",
+  "source": "generators/hnl-makapuu-lighthouse.ts"
+}

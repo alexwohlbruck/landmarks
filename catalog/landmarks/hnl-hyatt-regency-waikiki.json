@@ -1,0 +1,20 @@
+{
+  "id": "hnl-hyatt-regency-waikiki",
+  "name": "Hyatt Regency Waikiki Beach",
+  "model": "hnl-hyatt-regency-waikiki",
+  "place": "honolulu",
+  "lng": -157.8251801,
+  "lat": 21.2761744,
+  "bearing": 48,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q111516076",
+  "replaces": [
+    "way/49289160",
+    "way/49266550",
+    "way/49266551",
+    "way/372459976",
+    "way/1114733031",
+    "way/1114733032"
+  ]
+}

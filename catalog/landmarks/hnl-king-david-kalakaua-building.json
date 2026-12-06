@@ -1,0 +1,17 @@
+{
+  "id": "hnl-king-david-kalakaua-building",
+  "name": "King David Kalākaua Building",
+  "model": "hnl-king-david-kalakaua-building",
+  "place": "honolulu",
+  "lng": -157.8607393,
+  "lat": 21.3060878,
+  "bearing": 55.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6411428",
+  "replaces": [
+    "relation/11256260",
+    "way/171281348",
+    "way/821222148"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "hnl-waikiki-shell",
+  "name": "Waikīkī Shell",
+  "model": "hnl-waikiki-shell",
+  "place": "honolulu",
+  "lng": -157.81815,
+  "lat": 21.26847,
+  "bearing": 227.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q7960024",
+  "replaces": [
+    "way/1111853140"
+  ]
+}

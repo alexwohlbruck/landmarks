@@ -1,0 +1,71 @@
+{
+  "id": "hnl-bishop-museum",
+  "detail": "models/hnl-bishop-museum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "historic",
+    "romanesque",
+    "basalt",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "NORTHEAST (FRONT) ELEVATION - Bishop Museum, Main Building, HABS HI,2-HONLU,4-1",
+      "url": "https://commons.wikimedia.org/wiki/File:NORTHEAST_(FRONT)_ELEVATION_-_Bishop_Museum,_Main_Building,_Likelike_Highway,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,4-1.tif",
+      "author": "Historic American Buildings Survey (Jack E. Boucher)",
+      "license": "Public domain"
+    },
+    {
+      "title": "NORTHEAST (FRONT) ELEVATION, CLOSE VIEW - Bishop Museum, Main Building, HABS HI,2-HONLU,4-2",
+      "url": "https://commons.wikimedia.org/wiki/File:NORTHEAST_(FRONT)_ELEVATION,_CLOSE_VIEW_-_Bishop_Museum,_Main_Building,_Likelike_Highway,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,4-2.tif",
+      "author": "Historic American Buildings Survey (Jack E. Boucher)",
+      "license": "Public domain"
+    },
+    {
+      "title": "SOUTHEAST ELEVATION - Bishop Museum, Main Building, HABS HI,2-HONLU,4-4",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTHEAST_ELEVATION_-_Bishop_Museum,_Main_Building,_Likelike_Highway,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,4-4.tif",
+      "author": "Historic American Buildings Survey (Jack E. Boucher)",
+      "license": "Public domain"
+    },
+    {
+      "title": "NORTHWEST ELEVATION - Bishop Museum, Main Building, HABS HI,2-HONLU,4-5",
+      "url": "https://commons.wikimedia.org/wiki/File:NORTHWEST_ELEVATION_-_Bishop_Museum,_Main_Building,_Likelike_Highway,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,4-5.tif",
+      "author": "Historic American Buildings Survey (Jack E. Boucher)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Bernice Pauahi Bishop Museum (2853435305)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bernice_Pauahi_Bishop_Museum_(2853435305).jpg",
+      "author": "Cliff from Arlington, Virginia, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BPBishopMuseum-Hawaiianhall-frontend",
+      "url": "https://commons.wikimedia.org/wiki/File:BPBishopMuseum-Hawaiianhall-frontend.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/hnl-bishop-museum.glb",
+  "source": "generators/hnl-bishop-museum.ts"
+}

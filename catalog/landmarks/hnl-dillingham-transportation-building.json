@@ -1,0 +1,15 @@
+{
+  "id": "hnl-dillingham-transportation-building",
+  "name": "Dillingham Transportation Building",
+  "model": "hnl-dillingham-transportation-building",
+  "place": "honolulu",
+  "lng": -157.863027,
+  "lat": 21.3071526,
+  "bearing": 53.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q15214012",
+  "replaces": [
+    "way/288994868"
+  ]
+}

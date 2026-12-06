@@ -1,0 +1,15 @@
+{
+  "id": "hnl-aloha-tower",
+  "name": "Aloha Tower",
+  "model": "hnl-aloha-tower",
+  "place": "honolulu",
+  "lng": -157.8660115,
+  "lat": 21.3070596,
+  "bearing": 333.45,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q448450",
+  "replaces": [
+    "way/61956192"
+  ]
+}

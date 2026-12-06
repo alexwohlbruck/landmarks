@@ -1,0 +1,101 @@
+{
+  "id": "hnl-honolulu-hale",
+  "detail": "models/hnl-honolulu-hale.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-hall",
+    "government",
+    "historic",
+    "spanish-colonial-revival",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Honolulu-Hale-widefront",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu-Hale-widefront.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    },
+    {
+      "title": "Honolulu-Hale-tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu-Hale-tower.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    },
+    {
+      "title": "Honolulu-Hale-frontcornerview",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu-Hale-frontcornerview.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    },
+    {
+      "title": "HonoluluHale-1951wing-Punchbowl-side",
+      "url": "https://commons.wikimedia.org/wiki/File:HonoluluHale-1951wing-Punchbowl-side.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    },
+    {
+      "title": "Honolulu Hale (2854542722)",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Hale_(2854542722).jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Honolulu Hale (2853709557)",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Hale_(2853709557).jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Honolulu City Hall (5721373110)",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_City_Hall_(5721373110).jpg",
+      "author": "InSapphoWeTrust",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Honolulu Hale (Honolulu City Hall), King Street",
+      "url": "https://www.flickr.com/photos/59081381@N03/52230419719",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Honolulu Hale (Honolulu City Hall), King Street (east side)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52230184261",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Honolulu Hale (Honolulu City Hall), King Street (tower top)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52230187811",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Honolulu City Lights - Honolulu Hale (8328246703)",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_City_Lights_-_Honolulu_Hale_(8328246703).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-honolulu-hale.glb",
+  "source": "generators/hnl-honolulu-hale.ts"
+}

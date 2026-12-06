@@ -1,0 +1,16 @@
+{
+  "id": "hnl-st-andrews-cathedral",
+  "name": "St Andrew's Cathedral",
+  "model": "hnl-st-andrews-cathedral",
+  "place": "honolulu",
+  "lng": -157.85727,
+  "lat": 21.3099473,
+  "bearing": 59.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5052213",
+  "replaces": [
+    "way/305088795",
+    "way/1066216193"
+  ]
+}

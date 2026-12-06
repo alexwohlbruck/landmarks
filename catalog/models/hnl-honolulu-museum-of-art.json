@@ -1,0 +1,63 @@
+{
+  "id": "hnl-honolulu-museum-of-art",
+  "detail": "models/hnl-honolulu-museum-of-art.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "courtyard",
+    "hawaiian-regional"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Southeast (front) elevation - Academy of Fine Arts (HABS HI,2-HONLU,2-1)",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTHEAST_(FRONT)_ELEVATION_-_Academy_of_Fine_Arts,_900_South_Beretania_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,2-1.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "South end elevation - Academy of Fine Arts (HABS HI,2-HONLU,2-3)",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTH_END_ELEVATION_-_Academy_of_Fine_Arts,_900_South_Beretania_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,2-3.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Courtyard, showing tile roofs - Academy of Fine Arts (HABS HI,2-HONLU,2-8)",
+      "url": "https://commons.wikimedia.org/wiki/File:COURTYARD,_SHOWING_TILE_ROOFS_-_Academy_of_Fine_Arts,_900_South_Beretania_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI,2-HONLU,2-8.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Honolulu Academy of Arts",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Academy_of_Arts.jpg",
+      "author": "LFL16",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Honolulu Museum of Art - entrance veranda",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Museum_of_Art_-_entrance_veranda.JPG",
+      "author": "Wmpearl",
+      "license": "CC0-1.0"
+    }
+  ],
+  "file": "models/hnl-honolulu-museum-of-art.glb",
+  "source": "generators/hnl-honolulu-museum-of-art.ts"
+}

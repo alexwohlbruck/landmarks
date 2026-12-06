@@ -1,0 +1,20 @@
+{
+  "id": "hnl-ilikai",
+  "name": "Ilikai Hotel",
+  "model": "hnl-ilikai",
+  "place": "honolulu",
+  "lng": -157.8385175,
+  "lat": 21.2843057,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7741392",
+  "replaces": [
+    "way/61720479",
+    "way/501944969",
+    "way/501944970",
+    "way/501944972",
+    "way/501944973",
+    "way/501944974"
+  ]
+}

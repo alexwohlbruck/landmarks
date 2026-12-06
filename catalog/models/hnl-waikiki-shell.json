@@ -1,0 +1,65 @@
+{
+  "id": "hnl-waikiki-shell",
+  "detail": "models/hnl-waikiki-shell.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "amphitheatre",
+    "theatre",
+    "concert-venue",
+    "modernist",
+    "park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Waikikishell",
+      "url": "https://commons.wikimedia.org/wiki/File:Waikikishell.jpg",
+      "author": "Michael Whalen",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Waikiki Shell Amphitheater",
+      "url": "https://commons.wikimedia.org/wiki/File:Waikiki_Shell_Amphitheater.jpg",
+      "author": "Eric Tessmer",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "WaikikiShell2010",
+      "url": "https://commons.wikimedia.org/wiki/File:WaikikiShell2010.jpg",
+      "author": "Travis.Thurston",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Waikiki Shell",
+      "url": "https://www.flickr.com/photos/16937513@N02/2122439160",
+      "author": "bitterbuick",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Waikiki Shell",
+      "url": "https://www.flickr.com/photos/93772168@N07/49256780427",
+      "author": "Richard Merlander",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-waikiki-shell.glb",
+  "source": "generators/hnl-waikiki-shell.ts"
+}

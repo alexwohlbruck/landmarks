@@ -1,0 +1,17 @@
+{
+  "id": "hnl-blaisdell-concert-hall",
+  "name": "Neal S. Blaisdell Concert Hall",
+  "model": "hnl-blaisdell-concert-hall",
+  "place": "honolulu",
+  "lng": -157.84981,
+  "lat": 21.30112,
+  "bearing": 20,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/66833119",
+    "way/483957106",
+    "way/483957107",
+    "way/483957109"
+  ]
+}

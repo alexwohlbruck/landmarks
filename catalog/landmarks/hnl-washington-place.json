@@ -1,0 +1,16 @@
+{
+  "id": "hnl-washington-place",
+  "name": "Washington Place",
+  "model": "hnl-washington-place",
+  "place": "honolulu",
+  "lng": -157.8567209,
+  "lat": 21.308739,
+  "bearing": 61,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q7972130",
+  "replaces": [
+    "way/67136077",
+    "way/1465488830"
+  ]
+}

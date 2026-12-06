@@ -1,0 +1,63 @@
+{
+  "id": "hnl-central-union-church",
+  "detail": "models/hnl-central-union-church.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "colonial-revival",
+    "steeple"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Central Union Church in Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Union_Church_in_Honolulu.jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Central Union Church (9889728203)",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Union_Church_(9889728203).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Central Union Church, Honolulu (portico)",
+      "url": "https://www.flickr.com/photos/wlemay/52162966392",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Central Union Church, Honolulu (east side)",
+      "url": "https://www.flickr.com/photos/wlemay/52164480750",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Central Union Church, Honolulu",
+      "url": "https://www.flickr.com/photos/wlemay/52164231609",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/hnl-central-union-church.glb",
+  "source": "generators/hnl-central-union-church.ts"
+}

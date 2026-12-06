@@ -1,0 +1,83 @@
+{
+  "id": "hnl-hawaii-state-library",
+  "detail": "models/hnl-hawaii-state-library.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "historic",
+    "neoclassical",
+    "carnegie",
+    "nrhp"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "2023-04-19, Hawaii State Library, 01",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-04-19,_Hawaii_State_Library,_01.jpg",
+      "author": "Steven Pavlov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023-04-19, Hawaii State Library, 04",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-04-19,_Hawaii_State_Library,_04.jpg",
+      "author": "Steven Pavlov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023-04-19, Hawaii State Library, 05",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-04-19,_Hawaii_State_Library,_05.jpg",
+      "author": "Steven Pavlov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hawaii State Library (15046208991)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_State_Library_(15046208991).jpg",
+      "author": "Teemu008",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Honolulu Library (2853707705)",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Library_(2853707705).jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Honolulu Library (2854638602)",
+      "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Library_(2854638602).jpg",
+      "author": "Cliff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "HawaiiStateLibrary",
+      "url": "https://commons.wikimedia.org/wiki/File:HawaiiStateLibrary.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hawaii State Library Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_State_Library_Honolulu.jpg",
+      "author": "Radosław Botev",
+      "license": "CC BY 3.0 pl"
+    }
+  ],
+  "file": "models/hnl-hawaii-state-library.glb",
+  "source": "generators/hnl-hawaii-state-library.ts"
+}

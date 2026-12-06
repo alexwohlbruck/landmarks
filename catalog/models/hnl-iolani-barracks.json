@@ -1,0 +1,57 @@
+{
+  "id": "hnl-iolani-barracks",
+  "detail": "models/hnl-iolani-barracks.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "barracks",
+    "castellated",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Iolani Barracks - Honolulu 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani_Barracks_-_Honolulu_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Iolani Barracks - Honolulu 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani_Barracks_-_Honolulu_02.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "’Iolani Barracks, King Street, Honolulu, HI",
+      "url": "https://commons.wikimedia.org/wiki/File:%E2%80%99Iolani_Barracks,_King_Street,_Honolulu,_HI.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Iolani Barracks (23689324596)",
+      "url": "https://commons.wikimedia.org/wiki/File:Iolani_Barracks_(23689324596).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-iolani-barracks.glb",
+  "source": "generators/hnl-iolani-barracks.ts"
+}

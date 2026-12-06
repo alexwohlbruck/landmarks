@@ -1,0 +1,15 @@
+{
+  "id": "hnl-uss-arizona-memorial",
+  "name": "USS Arizona Memorial",
+  "model": "hnl-uss-arizona-memorial",
+  "place": "honolulu",
+  "lng": -157.9499921,
+  "lat": 21.3648813,
+  "bearing": 54.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2004262",
+  "replaces": [
+    "way/51804371"
+  ]
+}

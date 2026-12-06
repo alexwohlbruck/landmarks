@@ -1,0 +1,17 @@
+{
+  "id": "hnl-ford-island-control-tower",
+  "name": "Ford Island Control Tower",
+  "model": "hnl-ford-island-control-tower",
+  "place": "honolulu",
+  "lng": -157.9615752,
+  "lat": 21.3606839,
+  "bearing": 301.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/17403336",
+    "way/357210512",
+    "way/192370652",
+    "way/1267435696"
+  ]
+}

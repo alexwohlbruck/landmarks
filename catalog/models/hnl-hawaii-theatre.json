@@ -1,0 +1,63 @@
+{
+  "id": "hnl-hawaii-theatre",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hawaii Theatre, Bethel Street and Pauahi Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52248059533",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hawaii Theatre, Bethel Street and Pauahi Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52247075367",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hawaii-Theatre-daytime.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii-Theatre-daytime.JPG",
+      "author": "Joel Bradshaw",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hawaii Theatre sign at night",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_Theatre_sign_at_night.jpg",
+      "author": "Mordomo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hawaii theatre",
+      "url": "https://commons.wikimedia.org/wiki/File:Hawaii_theatre.jpg",
+      "author": "Tophoto",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "detail": "models/hnl-hawaii-theatre.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-hawaii-theatre.glb",
+  "source": "generators/hnl-hawaii-theatre.ts"
+}

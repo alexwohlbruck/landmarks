@@ -1,0 +1,57 @@
+{
+  "id": "hnl-davies-pacific-center",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "modern",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Davies Pacific Center, Bishop Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52248014896",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Davies Pacific Center, Bishop Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52247048612",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Volcano Fountain, Davies Pacific Center, Bishop St",
+      "url": "https://www.flickr.com/photos/59081381@N03/52247040777",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Downtown Honolulu from Pūowaina (Punchbowl Crater)",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Honolulu_from_P%C5%ABowaina_(Punchbowl_Crater).jpg",
+      "author": "ArdentArbitration",
+      "license": "CC0-1.0"
+    }
+  ],
+  "detail": "models/hnl-davies-pacific-center.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-davies-pacific-center.glb",
+  "source": "generators/hnl-davies-pacific-center.ts"
+}

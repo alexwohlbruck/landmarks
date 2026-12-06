@@ -1,0 +1,15 @@
+{
+  "id": "hnl-davies-pacific-center",
+  "name": "Davies Pacific Center",
+  "model": "hnl-davies-pacific-center",
+  "place": "honolulu",
+  "lng": -157.8621276,
+  "lat": 21.3074081,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/496123124",
+    "way/500386606"
+  ]
+}

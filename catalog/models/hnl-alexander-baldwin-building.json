@@ -1,0 +1,56 @@
+{
+  "id": "hnl-alexander-baldwin-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Alexander and Baldwin Building, Bishop Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52247046497",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Alexander and Baldwin Building, Bishop Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52247063547",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Alexander and Baldwin Building, Bishop Street, Honolulu, HI",
+      "url": "https://www.flickr.com/photos/59081381@N03/52248303499",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Perspective view of northeast and southeast elevations - Alexander and Baldwin Building, 822 Bishop Street, Honolulu, HABS HI-531-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Perspective_view_of_northeast_and_southeast_elevations_-_Alexander_and_Baldwin_Building,_822_Bishop_Street,_Honolulu,_Honolulu_County,_HI_HABS_HI-531-1.tif",
+      "author": "James W. Rosenthal (Historic American Buildings Survey)",
+      "license": "Public domain"
+    }
+  ],
+  "detail": "models/hnl-alexander-baldwin-building.detail.glb",
+  "detailZoom": 16,
+  "file": "models/hnl-alexander-baldwin-building.glb",
+  "source": "generators/hnl-alexander-baldwin-building.ts"
+}

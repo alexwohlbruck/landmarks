@@ -1,0 +1,16 @@
+{
+  "id": "hnl-blaisdell-exhibition-hall",
+  "name": "Neal S. Blaisdell Exhibition Hall",
+  "model": "hnl-blaisdell-exhibition-hall",
+  "place": "honolulu",
+  "lng": -157.851044,
+  "lat": 21.29988,
+  "bearing": 30,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/66833116",
+    "way/483957110",
+    "way/483957111"
+  ]
+}

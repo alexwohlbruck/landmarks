@@ -1,0 +1,15 @@
+{
+  "id": "hnl-waikiki-aquarium",
+  "name": "Waikīkī Aquarium",
+  "model": "hnl-waikiki-aquarium",
+  "place": "honolulu",
+  "lng": -157.8218141,
+  "lat": 21.2657925,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2891869",
+  "replaces": [
+    "way/421394814"
+  ]
+}

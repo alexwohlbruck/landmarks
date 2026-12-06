@@ -1,0 +1,102 @@
+{
+  "id": "hnl-hangar-79",
+  "detail": "models/hnl-hangar-79.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hangar",
+    "museum",
+    "aviation",
+    "historic",
+    "national-historic-landmark",
+    "pearl-harbor"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hangar 79, Ford Island, Pearl Harbor, Honolulu, HI (52268488289)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52268488289",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hangar 79, Ford Island, Pearl Harbor, Honolulu, HI (52268706220)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52268706220",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hangar 79, Ford Island, Pearl Harbor, Honolulu, HI (52268220091)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52268220091",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hangar 79, Ford Island, Pearl Harbor, Honolulu, HI (52268235793)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52268235793",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hangar 79, Ford Island, Pearl Harbor, Honolulu, HI (52267256437)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52267256437",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hangar 79, Ford Island, Pearl Harbor, Honolulu, HI (52268706605)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52268706605",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Door, Hangar 79, Ford Island, Pearl Harbor, Honolulu, HI (52267254882)",
+      "url": "https://www.flickr.com/photos/59081381@N03/52267254882",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ford Island 2016 R",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Island_2016_R.jpg",
+      "author": "Mark Miller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pearl Harbor, Hangar 79 Windows",
+      "url": "https://commons.wikimedia.org/wiki/File:Pearl_Harbor,_Hangar_79_Windows.jpg",
+      "author": "Shellcreek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pacific Aviation Museum - Hangar 79 (6183232162)",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Aviation_Museum_-_Hangar_79_(6183232162).jpg",
+      "author": "Daniel Ramirez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hangar 79 (3773522520)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hangar_79_(3773522520).jpg",
+      "author": "Pacific Aviation Museum",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/hnl-hangar-79.glb",
+  "source": "generators/hnl-hangar-79.ts"
+}

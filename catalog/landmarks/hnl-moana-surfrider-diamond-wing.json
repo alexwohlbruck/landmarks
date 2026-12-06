@@ -1,0 +1,17 @@
+{
+  "id": "hnl-moana-surfrider-diamond-wing",
+  "name": "Moana Surfrider Diamond Wing",
+  "model": "hnl-moana-surfrider-diamond-wing",
+  "place": "honolulu",
+  "lng": -157.8261355,
+  "lat": 21.2761541,
+  "bearing": 44.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/372462745",
+    "way/1115323582",
+    "way/1115323583",
+    "way/1115323584"
+  ]
+}

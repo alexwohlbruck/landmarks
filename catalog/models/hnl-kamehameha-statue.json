@@ -1,0 +1,83 @@
+{
+  "id": "hnl-kamehameha-statue",
+  "detail": "models/hnl-kamehameha-statue.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "statue",
+    "monument",
+    "bronze",
+    "historic",
+    "public-art"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "creator",
+      "github": "TheOnlyHudson"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kamehameha statue in front of Aliʻiolani Hale (2024)-L1004927",
+      "url": "https://commons.wikimedia.org/wiki/File:Kamehameha_statue_in_front_of_Ali%CA%BBiolani_Hale_(2024)-L1004927.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kamehameha I Statue - Honolulu 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kamehameha_I_Statue_-_Honolulu_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kamehameha I Statue - Honolulu 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Kamehameha_I_Statue_-_Honolulu_02.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kamehameha I full 5111",
+      "url": "https://commons.wikimedia.org/wiki/File:Kamehameha_I_full_5111.jpg",
+      "author": "J JMesserly",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kamehameha I Statue",
+      "url": "https://commons.wikimedia.org/wiki/File:Kamehameha_I_Statue.jpg",
+      "author": "Coolcaesar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "King Kamehameha I Statue - Honolulu",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Kamehameha_I_Statue_-_Honolulu.jpg",
+      "author": "Balazs Barnucz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "King Kamehameha 1 Statue (15720583271)",
+      "url": "https://commons.wikimedia.org/wiki/File:King_Kamehameha_1_Statue_(15720583271).jpg",
+      "author": "Prayitno",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kamehameha I. - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Kamehameha_I._-_panoramio.jpg",
+      "author": "Thomas Tunsch",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hnl-kamehameha-statue.glb",
+  "source": "generators/hnl-kamehameha-statue.ts"
+}

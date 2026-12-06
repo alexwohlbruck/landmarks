@@ -1,0 +1,15 @@
+{
+  "id": "hnl-honolulu-hale",
+  "name": "Honolulu Hale",
+  "model": "hnl-honolulu-hale",
+  "place": "honolulu",
+  "lng": -157.8569957,
+  "lat": 21.3052831,
+  "bearing": 51.45,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1389383",
+  "replaces": [
+    "way/61956010"
+  ]
+}
