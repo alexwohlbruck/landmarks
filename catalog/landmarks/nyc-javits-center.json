@@ -1,0 +1,25 @@
+{
+  "id": "nyc-javits-center",
+  "name": "Jacob K. Javits Convention Center",
+  "model": "nyc-javits-center",
+  "lng": -74.00215593,
+  "lat": 40.75831773,
+  "bearing": 29,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q564793",
+  "replaces": [
+    "way/278353371",
+    "way/108160300",
+    "way/145317764",
+    "way/145317767",
+    "way/145317769",
+    "way/145317773",
+    "way/1206403392",
+    "way/1206403394",
+    "way/1206403395",
+    "way/1206403396",
+    "way/1021536501"
+  ],
+  "place": "new-york-area"
+}
