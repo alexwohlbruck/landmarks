@@ -1,0 +1,14 @@
+{
+  "id": "dc-william-jefferson-clinton-building",
+  "name": "William Jefferson Clinton Federal Building",
+  "model": "dc-william-jefferson-clinton-building",
+  "place": "washington-area",
+  "lng": -77.02957390138421,
+  "lat": 38.89328262467292,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/1029361"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "triangles": 5170,
+  "bytes": 241088,
+  "bounds": {
+    "min": [
+      -183.67080688476562,
+      -107.66999816894531,
+      0
+    ],
+    "max": [
+      113.97381591796875,
+      202.00999450683594,
+      37
+    ]
+  },
+  "materials": [
+    "stone",
+    "granite-base",
+    "trim",
+    "terracotta-roof",
+    "window",
+    "entrance"
+  ]
+}
