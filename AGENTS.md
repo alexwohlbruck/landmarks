@@ -64,6 +64,15 @@ Anywhere else, read the file and follow it step by step. Ignore the
   applies to reviewing someone else's PR too: if it has no sheets, tell
   the user to generate them before reviewing it. Never open, approve or
   hand back a model PR without them.
+- **Check by hand in the viewer.** To look at a model in 3D, run
+  `bun run viewer <id>`. It opens the website's viewer on your checkout,
+  with the map and its terrain. Don't run `bun run build` just to look at a
+  model: building the whole site takes far longer. When you hand model work
+  back, give the user that command for each model.
+- **Viewer links under the contact sheets.** Once the models are pushed, put
+  the output of `bun run viewer-links` under the sheets in the PR body, so a
+  reviewer can open each model without a checkout. They don't replace the
+  sheets, and are redone with them after any model change.
 - **Credit the author.** Ask who to credit as a model's creator and their
   GitHub username (or GitLab, Codeberg or Bitbucket username, or profile
   URL) unless the user has said. Never guess one.
