@@ -387,7 +387,7 @@ park, usually 20 to 50 models.
   (fill, base sink and `elevation`), with the ground around it drawn;
   always pass it.
 
-- **3D viewer links, if you like.** After pushing the models, put the output of
+- **3D viewer links under the sheets.** After pushing the models, put the output of
   `bun run viewer-links` under the sheets. Each link opens a landmark at that
   commit in the website's viewer, so a reviewer can look at it from any side,
   and on the map's terrain, without a checkout. Links from a fork work once its pull request is open.
