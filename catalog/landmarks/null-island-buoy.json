@@ -1,0 +1,12 @@
+{
+  "id": "null-island-buoy",
+  "name": "Null Island buoy (Soul, station 13010)",
+  "model": "null-island-buoy",
+  "lng": 0,
+  "lat": 0,
+  "bearing": 0,
+  "elevation": -0.4,
+  "minzoom": 16,
+  "replaces": [],
+  "place": "null-island"
+}

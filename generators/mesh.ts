@@ -394,8 +394,11 @@ export function writeGlb(
     return materials.length - 1
   }
 
-  const nodes: any[] = [{ name, mesh: 0 }]
-  const meshes: any[] = [{ name, primitives: primitivesOf(parts, false) }]
+  // A model that moves as a whole (a buoy) has nothing static, and glTF
+  // forbids a mesh without primitives, so its root node then has no mesh.
+  const rootPrimitives = primitivesOf(parts, false)
+  const nodes: any[] = [rootPrimitives.length ? { name, mesh: 0 } : { name }]
+  const meshes: any[] = rootPrimitives.length ? [{ name, primitives: rootPrimitives }] : []
 
   // Child nodes: node i of `options.nodes` is glTF node i + 1, the root being 0.
   // Nodes given the same `parts` array share one mesh, so eight identical cars
