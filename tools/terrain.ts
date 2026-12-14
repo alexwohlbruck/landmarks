@@ -152,6 +152,8 @@ async function loadTile(x: number, y: number): Promise<Float32Array> {
   if (!existsSync(file)) {
     const url = TILES.replace('{z}', String(Z)).replace('{x}', String(x)).replace('{y}', String(y))
     const res = await fetch(url)
+    // Mapterhorn has no tiles over open ocean, where the map's ground is sea level.
+    if (res.status === 404) return new Float32Array(SIZE * SIZE)
     if (!res.ok) throw new Error(`${url}: ${res.status}`)
     writeFileSync(file, new Uint8Array(await res.arrayBuffer()))
   }

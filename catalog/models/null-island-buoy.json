@@ -1,0 +1,69 @@
+{
+  "id": "null-island-buoy",
+  "file": "models/null-island-buoy.glb",
+  "license": "CC0-1.0",
+  "source": "generators/null-island-buoy.ts",
+  "type": "infrastructure",
+  "collection": "landmarks",
+  "description": "The PIRATA ATLAS weather buoy, station 13010 \"Soul\", moored at 0°N 0°E from 1997 to 2021. It bobs and rocks in a 12 s swell.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "buoy",
+    "weather-station",
+    "ocean",
+    "animated"
+  ],
+  "references": [
+    {
+      "title": "Null-island-buoy.jpg (station 13010)",
+      "url": "https://commons.wikimedia.org/wiki/File:Null-island-buoy.jpg",
+      "author": "NOAA National Data Buoy Center",
+      "license": "Public domain"
+    },
+    {
+      "title": "US Navy 080125-N-0193M-457, repairing a PIRATA buoy",
+      "url": "https://commons.wikimedia.org/wiki/File:US_Navy_080125-N-0193M-457_Mineman_2nd_Class_Matthew_Rishovd,_left,_works_with_Mineman_2nd_Class_Kody_Egelhoff_repair_a_Pirata_bouy_for_the_National_Oceanic_and_Atmospheric_Administration._Repairing_bouys_is_part_of_the_Africa.jpg",
+      "author": "U.S. Navy",
+      "license": "Public domain"
+    },
+    {
+      "title": "NOAAS Ka'imimoana (R 333) servicing Atlas buoy",
+      "url": "https://commons.wikimedia.org/wiki/File:NOAAS_Ka_imimoana_(R_333)_servicing_Atlas_buoy.jpg",
+      "author": "NOAA",
+      "license": "Public domain"
+    },
+    {
+      "title": "Wea03361 - Flickr - NOAA Photo Library",
+      "url": "https://commons.wikimedia.org/wiki/File:Wea03361_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "author": "Paula Campbell, NOAA",
+      "license": "Public domain"
+    },
+    {
+      "title": "Déploiement de bouées PIRATA et d'un profileur Deep Arvor (Ifremer 00651-76320)",
+      "url": "https://commons.wikimedia.org/wiki/File:D%C3%A9ploiement_de_bou%C3%A9es_PIRATA_et_d%27un_profileur_Deep_Arvor_(Ifremer_00651-76320).jpg",
+      "author": "Bernard Bourlès",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Déploiement de bouées PIRATA et d'un profileur Argo APEX (Ifremer 00651-76357)",
+      "url": "https://commons.wikimedia.org/wiki/File:D%C3%A9ploiement_de_bou%C3%A9es_PIRATA_et_d%27un_profileur_Argo_APEX_(Ifremer_00651-76357).jpg",
+      "author": "Jacques Grelet",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
