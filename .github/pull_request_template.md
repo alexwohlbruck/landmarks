@@ -21,8 +21,9 @@ commit them, and link each image by that commit's SHA:
 Always pass --terrain. No bot posts sheets; these are the only ones
 reviewers see, so redraw and re-link them after every model change.
 
-Optional, below the sheets: 3D viewer links, from `bun run viewer-links`
-once the models are pushed. They don't replace the sheets.
+Below the sheets, add 3D viewer links: paste the output of
+`bun run viewer-links` once the models are pushed. They don't replace the
+sheets.
 -->
 
 ## Photos and credits

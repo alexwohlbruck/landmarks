@@ -167,7 +167,7 @@ Follow `docs/workflow.md`, "Pull request":
 2. Commit the sheets ("Contact sheets for <city>") and push the branch.
 3. `gh pr create --draft --repo alexwohlbruck/landmarks --base main --head batch/<city> --title "<City> landmarks"`.
    The body has: one paragraph on the batch; the sheets embedded by commit
-   SHA; the table from `bun tools/pr-table.ts --prefix <prefix>- --notes <notes.json>`;
+   SHA, with the output of `bun run viewer-links` under them; the table from `bun tools/pr-table.ts --prefix <prefix>- --notes <notes.json>`;
    the weak models, honestly; candidates not built, with reasons; and
    credits (photo URL, author and licence per model). End with
    `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.

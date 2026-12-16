@@ -228,7 +228,8 @@ For each model:
    the usual miss. Then `bun tools/replacement-footprints.ts`; `bun run
    validate` fails if the stored footprints don't match `replaces`.
 7. Check both LODs, textures and animation, and night lighting with
-   `bun run preview <id> --night`. Build the site for interactive inspection.
+   `bun run preview <id> --night`. For interactive inspection run
+   `bun run viewer <id>`; there is no need to build the site.
    Check credits, the required AI model-used field, GitHub identity, tags, license,
    and source/reference links. Structural validation is not visual or rights
    approval; leave `reviewStatus` unreviewed/draft until that review is done.
@@ -313,7 +314,7 @@ landmark per line, sorted by id; if it conflicts, take either side and rerun
      reworked;
    - the sheets, linked by the commit SHA so the links outlive the files:
      `![sheet 1](https://raw.githubusercontent.com/alexwohlbruck/landmarks/<sha>/review/<city>/sheet-1.png)`;
-   - optionally, 3D viewer links under the sheets: `bun run viewer-links`,
+   - 3D viewer links under the sheets: `bun run viewer-links`,
      after pushing the models;
    - the model table: `bun tools/pr-table.ts --prefix <prefix>- --notes notes.json`,
      where `notes.json` maps each id to `[evidence, doubts]`;
