@@ -1,0 +1,12 @@
+{
+  "id": "clt-photons",
+  "name": "Photon/s",
+  "model": "clt-photons",
+  "place": "charlotte-area",
+  "lng": -80.8476168,
+  "lat": 35.22379,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}
