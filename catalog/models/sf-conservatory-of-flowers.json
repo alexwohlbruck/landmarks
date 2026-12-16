@@ -1,6 +1,8 @@
 {
   "id": "sf-conservatory-of-flowers",
   "file": "models/sf-conservatory-of-flowers.glb",
+  "detail": "models/sf-conservatory-of-flowers.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/sf-conservatory-of-flowers.ts",
@@ -19,8 +21,96 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "role": "improvements",
+      "github": "TheOnlyHudson"
     }
   ],
-  "tags": [],
-  "reviewStatus": "unreviewed"
+  "tags": [
+    "conservatory",
+    "glasshouse",
+    "victorian",
+    "historic",
+    "park",
+    "golden-gate-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Conservatory of Flowers in Golden Gate Park (1879), the oldest municipal wooden conservatory in the United States: a white-painted wood and glass glasshouse with an octagonal central pavilion under two domes and a tall finial, a gabled entrance porch, curved glass wings and apsidal end pavilions with cupolas. Heights from USGS 3DEP lidar (2023); the low model draws the white frame and glass as panels, the detail model adds the finer glazing, cresting, pinnacles and wall panels.",
+  "references": [
+    {
+      "title": "Front of Conservatory of Flowers, San Francisco",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_of_Conservatory_of_Flowers,_San_Francisco.jpg",
+      "author": "Kefr4000",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Summer of Love 50th, Conservatory of Flowers San Francisco - 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Summer_of_Love_50th,_Conservatory_of_Flowers_San_Francisco_-_02.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SF Conservatory of Flowers 3",
+      "url": "https://commons.wikimedia.org/wiki/File:SF_Conservatory_of_Flowers_3.jpg",
+      "author": "WolfmanSF",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "San Francisco Conservatory of Flowers-5",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Conservatory_of_Flowers-5.jpg",
+      "author": "Almonroth",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "San Francisco Conservatory of Flowers-7",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Conservatory_of_Flowers-7.jpg",
+      "author": "Almonroth",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "San Francisco Conservatory of Flowers 2",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Conservatory_of_Flowers_2.jpg",
+      "author": "nlamore",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "HABS CA-2227: Front view, central pavilion and entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:FRONT_VIEW,_CENTRAL_PAVILION_AND_ENTRANCE_-_Golden_Gate_Park,_Conservatory,_Golden_Gate_Park,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,147-3.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS CA-2227: Oblique view of central pavilion",
+      "url": "https://commons.wikimedia.org/wiki/File:OBLIQUE_VIEW_OF_CENTRAL_PAVILION_-_Golden_Gate_Park,_Conservatory,_Golden_Gate_Park,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,147-2.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS CA-2227: End wing and secondary entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:END_WING_AND_SECONDARY_ENTRANCE_-_Golden_Gate_Park,_Conservatory,_Golden_Gate_Park,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,147-5.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS CA-2227: View of rooftops",
+      "url": "https://commons.wikimedia.org/wiki/File:VIEW_OF_ROOFTOPS_-_Golden_Gate_Park,_Conservatory,_Golden_Gate_Park,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,147-6.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "SF Conservatory of Flowers at night",
+      "url": "https://www.flickr.com/photos/15845498@N00/2215575902",
+      "author": "hortulus",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Conservatory of Flowers, Golden Gate Park, San Francisco",
+      "url": "https://www.flickr.com/photos/67056263@N04/6271057581",
+      "author": "Stephen Kelly",
+      "license": "CC BY 2.0"
+    }
+  ]
 }
