@@ -1,0 +1,57 @@
+{
+  "id": "clt-photons",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "public-art",
+    "sculpture",
+    "light-art",
+    "uptown"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Ivan Toth Depeña",
+      "kind": "person",
+      "role": "artist, Photon/s",
+      "url": "https://www.wikidata.org/wiki/Q117480762"
+    }
+  ],
+  "references": [
+    {
+      "title": "Duke Energy Plaza Sculptures May 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_Plaza_Sculptures_May_2023.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Duke Energy Plaza outdoor seating November 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_Plaza_outdoor_seating_November_2023.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Photon/s 2023 (Depeña Studio project page: dimensions)",
+      "url": "https://depenastudio.com/project/photons-2023-public-art-sculpture-video-facade/",
+      "author": "Depeña Studio"
+    }
+  ],
+  "file": "models/clt-photons.glb",
+  "detail": "models/clt-photons.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/clt-photons.ts"
+}
