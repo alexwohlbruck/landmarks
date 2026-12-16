@@ -174,6 +174,11 @@ Open a model in one of two ways:
   Given either LOD, the viewer also looks for the other beside it, by name.
   For a model in a copy of this repository, the placement and the building
   outlines come from the same commit.
+- **From a pull request:** `?pr=<number>`, or paste the pull request's
+  address. The viewer asks GitHub which models the pull request changes and
+  opens them at its newest push, with a picker to switch between them;
+  `&landmark=<id>` opens one. GitHub allows each visitor 60 of these
+  lookups an hour without signing in.
 
 ```text
 https://landmarks.barrelman.dev/viewer.html?model=<url of the .glb>&landmark=<placement id>
@@ -184,7 +189,7 @@ its model, as when one model is placed twice.
 
 `bun run viewer <id>` opens the same page for a model in your checkout, placed
 from the catalog, without building the site. `bun run viewer-links` prints
-links for a pull request; see
+the links for a pull request's description; see
 [the technical reference](reference.md#batch-pull-requests).
 
 ## When something cannot load

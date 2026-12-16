@@ -1,28 +1,22 @@
 <!--
-Adding or changing a model? Fill in each section; reviewers look at the
-contact sheets first. See docs/workflow.md, "Pull request".
+Adding or changing a model? Fill in each section; reviewers open the
+models in 3D first. See docs/workflow.md, "Pull request".
 -->
 
 ## What this adds or changes
 
 <!-- One paragraph: the landmarks, the evidence used, what was reworked. -->
 
-## Contact sheets
+## 3D preview
 
 <!--
-Make them with:
+Once this pull request is open, paste the output of:
 
-    bun run sheet --terrain --branch-diff --out review/<batch-or-id>
+    bun run viewer-links
 
-commit them, and link each image by that commit's SHA:
-
-    ![sheet 1](https://raw.githubusercontent.com/alexwohlbruck/landmarks/<sha>/review/<batch-or-id>/sheet-1.png)
-
-Always pass --terrain. No bot posts sheets; these are the only ones
-reviewers see, so redraw and re-link them after every model change.
-
-Optional, below the sheets: 3D viewer links, from `bun run viewer-links`
-once the models are pushed. They don't replace the sheets.
+It links each model in the website's 3D viewer, on the map's terrain, at
+this pull request's newest push, so the links never need redoing. Don't
+commit images: no contact sheets or renders in the repo.
 -->
 
 ## Photos and credits

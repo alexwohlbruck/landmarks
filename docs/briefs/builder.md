@@ -276,7 +276,7 @@ Per landmark, plainly:
   photo comparisons;
 - the path of a contact sheet of your landmarks
   (`bun run sheet --terrain <id ...> --out <scratch>/sheets`), so the lead
-  can check them on the terrain; the PR always carries contact sheets;
+  can check them on the terrain (sheets stay in scratch, never in the repo);
 - photo credits (URL, author, licence);
 - what is measured, published and estimated;
 - for reworks, what changed and the evidence for any massing change;

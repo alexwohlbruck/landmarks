@@ -374,48 +374,25 @@ park, usually 20 to 50 models.
   airport); helpers useful beyond it go in the kit, in their own commit.
 - **One commit per model**, so a model can be reviewed, reverted or dropped
   alone.
-- **Contact sheets in the PR description.** Reviewers look at the sheets
-  first. Make them with:
+- **3D preview in the PR description.** Reviewers open the models in 3D
+  first. Once the pull request is open, put the output of
+  `bun run viewer-links` at the top of its body:
 
-      bun run sheet --terrain --branch-diff --out review/<batch>
+      **[Open the models in 3D](https://landmarks.barrelman.dev/viewer.html?pr=<number>)**
 
-  Each image holds 8 landmarks (`--per` changes it), one card each: a
-  three-quarter view turned to the landmark's real bearing, by day and at
-  night side by side, titled with its name, id, triangles, size, height and
-  the side it is seen from. `--terrain` stands each model on the map's
-  Mapterhorn terrain at its real height, placed whole as the map places it
-  (fill, base sink and `elevation`), with the ground around it drawn;
-  always pass it.
+      - [Name](https://landmarks.barrelman.dev/viewer.html?pr=<number>&landmark=<id>)
 
-- **3D viewer links, if you like.** After pushing the models, put the output of
-  `bun run viewer-links` under the sheets. Each link opens a landmark at that
-  commit in the website's viewer, so a reviewer can look at it from any side,
-  and on the map's terrain, without a checkout. Links from a fork work once its pull request is open.
-  They add to the contact sheets and don't replace them. Like the sheets,
-  redo them after any change to a model.
+  The viewer reads the pull request's changed files from GitHub and opens
+  each model at its newest push, placed from that commit's catalog, with
+  both LODs, night lighting and a Map view on the map's terrain. A picker
+  switches between the pull request's models. The links name the pull
+  request, not a commit, so they never need redoing; pull requests from
+  forks work too.
 
-Where several models share one site (a dam, its spillways and its bridge),
-add a combined view too, every model on one patch of terrain:
-
-    bun tools/scene.ts review/<batch>/combined-day.png <id ...> --from <deg> [--night]
-
-GitHub has no API for attaching images to a pull request, so the sheets are
-committed on the PR branch and linked by commit:
-
-1. `git add review/<batch> && git commit -m "Contact sheets for <batch>"` and push.
-2. Link each image in the PR body by that commit's SHA, so the link outlives
-   the files:
-
-       ![sheet 1](https://raw.githubusercontent.com/alexwohlbruck/landmarks/<sha>/review/<batch>/sheet-1.png)
-
-3. Before merging, `git rm -r review/<batch>` in a last commit. The images
-   stay reachable through the PR's commits. The release workflow warns on
-   `main` if `review/` is still there.
-
-No workflow draws or posts sheets: whoever opens the pull request (you or
-your agent) makes them with `--terrain`, commits them and embeds them in the
-description before asking for review. Redraw and re-link them after any
-change to a model, so the description always shows the PR's head.
+- **No images in the repo.** Don't commit contact sheets, renders or
+  scenes; `review/` is ignored. `bun run sheet --terrain` and
+  `bun tools/scene.ts` are for checking your own work, into a scratch
+  folder.
 
 ## Releases
 

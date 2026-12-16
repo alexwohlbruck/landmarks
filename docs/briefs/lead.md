@@ -162,24 +162,21 @@ same entry. If `web/replacement-footprints.json` conflicts, rerun
 
 Follow `docs/workflow.md`, "Pull request":
 
-1. `bun run sheet --terrain --branch-diff --out review/<city>`; for reworks, before and
-   after sheets.
-2. Commit the sheets ("Contact sheets for <city>") and push the branch.
-3. `gh pr create --draft --repo alexwohlbruck/landmarks --base main --head batch/<city> --title "<City> landmarks"`.
-   The body has: one paragraph on the batch; the sheets embedded by commit
-   SHA; the table from `bun tools/pr-table.ts --prefix <prefix>- --notes <notes.json>`;
-   the weak models, honestly; candidates not built, with reasons; and
-   credits (photo URL, author and licence per model). End with
+1. Push the branch.
+2. `gh pr create --draft --repo alexwohlbruck/landmarks --base main --head batch/<city> --title "<City> landmarks"`.
+   The body has: one paragraph on the batch; the table from
+   `bun tools/pr-table.ts --prefix <prefix>- --notes <notes.json>`; the weak
+   models, honestly; candidates not built, with reasons; and credits (photo
+   URL, author and licence per model). End with
    `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-4. Remove `review/` in a last commit before the PR is merged. The release
-   warns while it exists on `main`.
-5. Link the PR with the t3-code `link_pull_request` tool if it is available.
+3. Run `bun run viewer-links` and put its output at the top of the body
+   (`gh pr edit --body-file`). Never commit contact sheets or renders.
+4. Link the PR with the t3-code `link_pull_request` tool if it is available.
 
 ## Report back
 
-The PR URL; the contact sheets embedded in it, and the command to
-regenerate them (`bun run sheet --terrain --branch-diff --out review/<city>`),
-which you always tell the user to run after any further change; how many models; the weakest models still in the batch,
+The PR URL and its viewer link,
+`https://landmarks.barrelman.dev/viewer.html?pr=<number>`; how many models; the weakest models still in the batch,
 honestly; any requested landmark you couldn't build well, and why.
 Merging the PR releases the models; `docs/workflow.md`, "Deploy", says how
 they reach the map.

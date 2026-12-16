@@ -72,7 +72,7 @@ bun install
 | `bun run preview <id> [--night]` | Render a model from every side into `preview/<id>/` |
 | `bun run viewer <id>` | Open one model in the website's 3D viewer and on its map, without building the site |
 | `bun run viewer-links` | 3D viewer links to this branch's models, for a pull request |
-| `bun run sheet --terrain <id ...>` | Contact sheets for a list of landmarks, on the map's terrain |
+| `bun run sheet --terrain <id ...>` | Contact sheets for a list of landmarks, on the map's terrain, to check your own work (never committed) |
 | `bun run sync:sources` | Refresh the checked-in OpenLandmarks metadata snapshot |
 | `bun run validate` | Check the catalog, and the models this branch adds or changes (`--all` for every model) |
 | `bun test` / `bun run typecheck` | Tests (against changed models; `LANDMARKS_ALL=1` for all) and types |
@@ -151,10 +151,10 @@ model from boxes, prisms and curves, and writes a GLB.
    Reuse a place or add one for the city, town, site, or remote region.
    See the [complete example](docs/reference.md#public-metadata).
 6. **Check it** with `bun run validate`, `bun run typecheck`, and `bun test`.
-   Build the site and inspect both LODs, day/night lighting, credits, and OSM IDs.
-7. **Generate contact sheets and open a pull request** with them embedded
-   (`bun run sheet --terrain --branch-diff --out review/<batch>`). Every
-   model PR needs them; reviewers look at the sheets first.
+   Inspect both LODs, day/night lighting, credits, and OSM IDs with `bun run viewer <id>`.
+7. **Open a pull request** and start its body with the output of
+   `bun run viewer-links`, so reviewers can open each model in 3D. Every
+   model PR needs them. Don't commit images.
 
 For an update, keep the existing model and placement IDs, regenerate the GLBs,
 and commit geometry, generator, and metadata together. Git supplies history;
