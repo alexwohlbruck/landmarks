@@ -10,6 +10,7 @@ import type { Asset } from '../src/release'
 import { hydrateIcons } from './icons'
 import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } from './landmark-map'
 import { lightPreview, nightGlb } from './night-model'
+import { terrainPatch, withTerrain } from './terrain-patch'
 import { commitFile, commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink, REPO } from './viewer-source'
 
 type Lod = 'low' | 'detail'
@@ -44,6 +45,10 @@ let lod: Lod = 'detail'
 let objectUrl: string | undefined
 // Only the newest file or link may draw; a slower, older one is dropped.
 let request = 0
+// Only the newest draw of the model view may set its file.
+let drawing = 0
+// Each LOD stood on its landmark's terrain, once.
+const grounded = new WeakMap<Level, Promise<Uint8Array>>()
 // The pull request being looked through, read from GitHub once per visit.
 let pull: Pull | undefined
 setMapWorker(path => new URL(path, document.baseURI).href)
@@ -82,11 +87,32 @@ function draw() {
   $('hint').hidden = view === 'map'
   $('floor').hidden = true
   if (view === 'map') void drawMap()
-  else drawModel(level)
+  else void drawModel(level)
 }
 
-function drawModel(level: Level) {
+/** The model stood whole on the map's terrain, the ground round it drawn, as the map places it. */
+function groundedBytes(level: Level, landmark: CatalogLandmark): Promise<Uint8Array> {
+  let found = grounded.get(level)
+  if (!found) {
+    found = terrainPatch(level.bytes, landmark).then(patch => withTerrain(level.bytes, patch))
+    grounded.set(level, found)
+    found.catch(() => grounded.delete(level))
+  }
+  return found
+}
+
+async function drawModel(level: Level) {
+  const current = ++drawing
+  $('model-status').textContent = placed ? 'Loading terrain…' : 'Loading 3D model…'
   let bytes = level.bytes
+  if (placed) {
+    try {
+      bytes = await groundedBytes(level, placed.landmark)
+    } catch (err) {
+      notify('drawing', `The terrain could not load, so the model is drawn alone: ${message(err)}`)
+    }
+    if (current !== drawing || levels[lod] !== level || view !== 'model') return
+  }
   let night = dark
   if (dark) {
     try {

@@ -4,6 +4,7 @@ import '@google/model-viewer'
 import type { ModelViewerElement } from '@google/model-viewer'
 import type { Asset } from '../src/release'
 import { lightPreview, nightGlb } from './night-model'
+import { terrainPatch, withTerrain } from './terrain-patch'
 import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } from './landmark-map'
 import { matchesAsset, mapAssets } from './collection'
 import { renderCredit } from './credits'
@@ -36,6 +37,10 @@ const saveSetting = (key: string, value: string) => { try { localStorage.setItem
 let dark = (stored('landmarks-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'
 let previewController: AbortController | undefined
 let previewObjectUrl: string | undefined
+// What the preview shows: a model file, by day or at night.
+let previewKey = ''
+// Models stood on their terrain, by file; the newest few.
+const groundedPreviews = new Map<string, Promise<Uint8Array>>()
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 viewer.autoRotate = !reducedMotion
 let assets: Asset[] = []
@@ -240,22 +245,44 @@ function updateAppearance() {
 }
 $('theme-toggle').addEventListener('click', () => { dark = !dark; saveSetting('landmarks-theme', dark ? 'dark' : 'light'); updateAppearance() })
 updateAppearance()
-async function setPreview(url: string) {
+/** The model stood whole on the map's terrain, the ground round it drawn, as the map places it; the model alone if the terrain can't load. */
+function groundedPreview(url: string, a: Asset): Promise<Uint8Array> {
+  let found = groundedPreviews.get(url)
+  if (!found) {
+    found = (async () => {
+      const response = await fetch(url)
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const bytes = new Uint8Array(await response.arrayBuffer())
+      try {
+        return withTerrain(bytes, await terrainPatch(bytes, { lng: a.anchor[0], lat: a.anchor[1], elevation: a.elevation }))
+      } catch (err) {
+        console.warn(`${a.id}: drawn without its terrain`, err)
+        return bytes
+      }
+    })()
+    groundedPreviews.set(url, found)
+    found.catch(() => groundedPreviews.delete(url))
+    if (groundedPreviews.size > 12) groundedPreviews.delete(groundedPreviews.keys().next().value!)
+  }
+  return found
+}
+async function setPreview(url: string, a: Asset) {
   previewController?.abort()
   const controller = new AbortController()
   previewController = controller
-  if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = undefined }
+  previewKey = `${url} ${dark}`
   lightPreview(viewer, dark)
-  if (!dark) { viewer.src = url; return }
   try {
-    const response = await fetch(url, { signal: controller.signal })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const bytes = nightGlb(new Uint8Array(await response.arrayBuffer()), url)
+    let bytes = await groundedPreview(url, a)
     if (controller.signal.aborted) return
+    if (dark) bytes = nightGlb(bytes, url)
+    if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl)
     previewObjectUrl = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'model/gltf-binary' }))
     viewer.src = previewObjectUrl
   } catch {
     if (controller.signal.aborted) return
+    previewKey = ''
+    if (!dark) { viewer.src = url; return }
     $('model-status').textContent = 'Night lighting could not load. Switch to day mode to retry.'
   }
 }
@@ -284,8 +311,8 @@ function showModel() {
   }))
   void inspectFile(displayed, current)
   viewer.cameraOrbit = '-35deg 70deg auto'
-  if (!dark && viewer.src === url && viewer.loaded) { previewController?.abort(); $('model-status').textContent = '' }
-  else void setPreview(url)
+  if (previewKey === `${url} ${dark}` && viewer.loaded) { previewController?.abort(); $('model-status').textContent = '' }
+  else void setPreview(url, displayed)
 }
 function renderInspector(a: Asset) {
   displayed = a

@@ -60,6 +60,11 @@ attribution control with OpenFreeMap and OpenStreetMap.
 ## Preview and appearance
 
 The small preview auto-rotates slowly. Drag to orbit; scroll or pinch to zoom.
+The model stands on the map's terrain, with the ground around it drawn: placed
+whole at the height the map gives it (its grounding, the fill under a flat
+model, the 0.3 m sink and `elevation`; see `web/terrain-patch.ts`), so a base
+that floats or a deck that's buried shows as you turn it. Where the terrain
+can't load, the model is drawn alone.
 Rotation pauses during interaction and resumes after inactivity. Reduced-motion
 preferences disable automatic rotation. The map does not auto-rotate.
 
@@ -152,9 +157,10 @@ in the inspector.
 model, published or not, in two views. Both have Day and Night lighting, and
 switching LOD or Day / Night keeps the camera where it is.
 
-- **Model** shows it alone, lit like the preview, without auto-rotation. Drag
+- **Model** shows it lit like the preview, without auto-rotation. Drag
   to orbit, scroll or pinch to zoom, and right-drag (or drag with two fingers)
-  to pan.
+  to pan. A placed model stands on its terrain, as in the preview; one
+  without a placement is drawn alone.
 - **Map** stands it at its catalog position on this site's own map, with the
   same basemap, terrain, buildings and bridge decks, and the buildings it
   replaces cut out. Use it to check the position, the bearing and how the
