@@ -78,7 +78,11 @@
  *   to y = 0. Ground falls about 3 m from the south end to the north end.
  *   The base is lifted 0.9 m against the map's lowest ground so no visible
  *   top is buried (terrain check), so roofs stand up to ~0.6 m above the
- *   lidar heights.
+ *   lidar heights. The map's lowest ground under the footprint is the bottom
+ *   of that 2017 dig, about 3 m under the rest, and it sets y = 0, so every
+ *   building is raised a further 3.0 m (PIT) to stand on the terrain round
+ *   it rather than 3 m down in it; walls and posts still run down to y = 0,
+ *   and over the dig they show as a plinth.
  * - Colours (daylight photos): roof shingle, a dark grey-brown: #737475
  *   cloudy and #455262 in shade (Thomas Tunsch, Farragutful 02), #3f444a /
  *   #272f3c at the eaves and at dawn (Famartin 2021), warmer #a38475 only in
@@ -368,10 +372,20 @@ function block(P: Parts, r: Rec, detail: boolean) {
   }
 }
 
+/**
+ * How far the map's y = 0 lies under the ground the DATA offsets are measured
+ * from. The map puts y = 0 at the lowest terrain under the footprint, which is
+ * the bottom of the 2017 construction pit still in the terrain at the centre
+ * (under the checkpoint, built since); measured against the map's raw and
+ * filled terrain, every building's ground stands 2.6-3.0 m over it.
+ */
+const PIT = 3.0
+
 export function build(detail: boolean) {
   const P: Parts = { roof: new Part(), timber: new Part(), wall: new Part(), flat: new Part(), win: new Part(), lamp: new Part() }
   const clipBox = process.env.KONA_CLIP?.split(',').map(Number) // debug: x0,y0,x1,y1 in the model frame
-  for (const r of DATA) {
+  for (const r0 of DATA) {
+    const r = { ...r0, g: r0.g + PIT, gl: r0.gl + PIT }
     if (clipBox) {
       const cx = r.ring.reduce((s, p) => s + p[0], 0) / r.ring.length, cy = r.ring.reduce((s, p) => s + p[1], 0) / r.ring.length
       if (cx < clipBox[0] || cy < clipBox[1] || cx > clipBox[2] || cy > clipBox[3]) continue
