@@ -1,0 +1,86 @@
+{
+  "id": "sf-kinokuniya-building",
+  "file": "models/sf-kinokuniya-building.glb",
+  "detail": "models/sf-kinokuniya-building.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-kinokuniya-building.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "mall",
+    "modernist",
+    "japantown"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kinokuniya Building, Japan Center Post Street entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:Kinokuniya_Building,_Japan_Center_Post_Street_entrance.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kinokuniya Building, Japan Center Post Street side 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Kinokuniya_Building,_Japan_Center_Post_Street_side_1.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Skyway in the Japan Center, Japantown, San Francisco",
+      "url": "https://www.flickr.com/photos/75683070@N00/206312001",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Japan Center, San Francisco 1 2018-03-21",
+      "url": "https://commons.wikimedia.org/wiki/File:Japan_Center,_San_Francisco_1_2018-03-21.jpg",
+      "author": "FASTILY",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Japan Center, San Francisco 2 2018-03-21",
+      "url": "https://commons.wikimedia.org/wiki/File:Japan_Center,_San_Francisco_2_2018-03-21.jpg",
+      "author": "FASTILY",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Japan Center, San Francisco 3 2018-03-21",
+      "url": "https://commons.wikimedia.org/wiki/File:Japan_Center,_San_Francisco_3_2018-03-21.jpg",
+      "author": "FASTILY",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Japan Center, San Francisco 4 2018-03-21",
+      "url": "https://commons.wikimedia.org/wiki/File:Japan_Center,_San_Francisco_4_2018-03-21.jpg",
+      "author": "FASTILY",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Japan Center West, Geary side",
+      "url": "https://www.flickr.com/photo.gne?id=4479558247",
+      "author": "Michael Ocampo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Yoshiro Taniguchi & Minoru Yamasaki - Japan Center (model)",
+      "url": "https://commons.wikimedia.org/wiki/File:Yoshiro_Taniguchi_%26_Minoru_Yamasaki_-_Japan_Center_(model).png",
+      "author": "Yoshiro Taniguchi, Minoru Yamasaki",
+      "license": "Public domain"
+    }
+  ]
+}

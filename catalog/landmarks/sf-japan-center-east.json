@@ -1,0 +1,14 @@
+{
+  "id": "sf-japan-center-east",
+  "name": "Japan Center East (Miyako Mall)",
+  "model": "sf-japan-center-east",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4290777,
+  "lat": 37.7852463,
+  "bearing": 351.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/399196198"
+  ]
+}

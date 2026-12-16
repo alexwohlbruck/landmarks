@@ -1,0 +1,93 @@
+{
+  "id": "sf-peace-pagoda",
+  "file": "models/sf-peace-pagoda.glb",
+  "detail": "models/sf-peace-pagoda.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-peace-pagoda.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "pagoda",
+    "japanese-architecture",
+    "modernist",
+    "japantown"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Japantown Peace Pagoda, San Francisco, California",
+      "url": "https://commons.wikimedia.org/wiki/File:Japantown_Peace_Pagoda,_San_Francisco,_California_LCCN2011630616.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Japantown Peace Pagoda, San Francisco 1 2018-03-04",
+      "url": "https://commons.wikimedia.org/wiki/File:Japantown_Peace_Pagoda,_San_Francisco_1_2018-03-04.jpg",
+      "author": "FASTILY",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Japantown Peace Pagoda, San Francisco 2 2018-10-16",
+      "url": "https://commons.wikimedia.org/wiki/File:Japantown_Peace_Pagoda,_San_Francisco_2_2018-10-16.jpg",
+      "author": "FASTILY",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Peace Pagoda and Japan Center",
+      "url": "https://commons.wikimedia.org/wiki/File:Peace_Pagoda_and_Japan_Center_(30628404542).jpg",
+      "author": "goatling",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Peace Pagoda finial",
+      "url": "https://commons.wikimedia.org/wiki/File:Peace_Pagoda_finial_(30628404542)_(cropped).jpg",
+      "author": "goatling",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Japantown SF Peace Pagoda underside",
+      "url": "https://commons.wikimedia.org/wiki/File:Japantown_SF_Peace_Pagoda_underside.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Japantown San Francisco Peace Pagoda Day",
+      "url": "https://commons.wikimedia.org/wiki/File:Japantown_San_Francisco_Peace_Pagoda_Day.jpg",
+      "author": "Fred Hsu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Japantown San Francisco Peace Pagoda Night",
+      "url": "https://commons.wikimedia.org/wiki/File:Japantown_San_Francisco_Peace_Pagoda_Night.jpg",
+      "author": "Fred Hsu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "PeacePagodaNight",
+      "url": "https://commons.wikimedia.org/wiki/File:PeacePagodaNight.jpg",
+      "author": "Maxintaft",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Peace Pagoda, Japantown",
+      "url": "https://commons.wikimedia.org/wiki/File:Peace_Pagoda,_Japantown_(8116918015).jpg",
+      "author": "Franco Folini",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

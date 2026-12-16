@@ -1,0 +1,22 @@
+{
+  "id": "sf-peace-pagoda",
+  "name": "Peace Pagoda",
+  "model": "sf-peace-pagoda",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4298552,
+  "lat": 37.7850698,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q16899679",
+  "replaces": [
+    "way/1458363734",
+    "way/1457621863",
+    "way/1458366356",
+    "way/1458366354",
+    "way/1458366357",
+    "way/1458366358",
+    "way/1458366355",
+    "way/1458346185"
+  ]
+}
