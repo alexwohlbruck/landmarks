@@ -14,6 +14,7 @@
     "viewer": "bun tools/viewer.ts",
     "viewer-links": "bun tools/viewer-links.ts",
     "sheet": "bun tools/sheet.ts",
+    "open-landmarks": "bun tools/open-landmarks.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
