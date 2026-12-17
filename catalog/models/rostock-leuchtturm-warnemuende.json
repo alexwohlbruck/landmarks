@@ -1,0 +1,100 @@
+{
+  "id": "rostock-leuchtturm-warnemuende",
+  "detail": "models/rostock-leuchtturm-warnemuende.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Warnemünde's lighthouse of 1897-98: a tapering brick tower faced with white glazed brick, banded in green glazed brick below the first gallery, with two galleries on red sandstone brackets, a lantern and a green copper dome.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leuchtturm Warnemünde 2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Warnem%C3%BCnde_2012.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Warnemünde Leuchtturm, 2019 (03)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Leuchtturm,_2019_(03).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leuchtturm Warnemünde 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Warnem%C3%BCnde_1.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leuchtturm Warnemünde 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Warnem%C3%BCnde_2.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leuchtturm Warnemünde 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Warnem%C3%BCnde_3.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leuchtturm Warnemünde (4002631750)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Warnem%C3%BCnde_(4002631750).jpg",
+      "author": "Harald Hoyer",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "2011-07-05 Warnemünde 20",
+      "url": "https://commons.wikimedia.org/wiki/File:2011-07-05_Warnem%C3%BCnde_20.jpg",
+      "author": "Geoprofi Lars",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Leuchtturm Warnemünde (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Leuchtturm_Warnem%C3%BCnde",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-leuchtturm-warnemuende.glb",
+  "source": "generators/rostock-leuchtturm-warnemuende.ts"
+}
