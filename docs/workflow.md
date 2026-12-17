@@ -228,7 +228,8 @@ For each model:
    the usual miss. Then `bun tools/replacement-footprints.ts`; `bun run
    validate` fails if the stored footprints don't match `replaces`.
 7. Check both LODs, textures and animation, and night lighting with
-   `bun run preview <id> --night`. Build the site for interactive inspection.
+   `bun run preview <id> --night`. For interactive inspection run
+   `bun run viewer <id>`; there is no need to build the site.
    Check credits, the required AI model-used field, GitHub identity, tags, license,
    and source/reference links. Structural validation is not visual or rights
    approval; leave `reviewStatus` unreviewed/draft until that review is done.
@@ -289,32 +290,13 @@ landmark per line, sorted by id; if it conflicts, take either side and rerun
 
 ## 7. Pull request
 
-1. Contact sheets into the branch:
-
-   ```bash
-   bun run sheet --terrain --branch-diff --out review/<city>
-   git add review/<city> && git commit -m "Contact sheets for <city>"
-   git push -u origin batch/<city>
-   ```
-
-   For reworks, add before-and-after sheets. Render "before" from a
-   checkout of `main`:
-
-   ```bash
-   git -C <landmarks> worktree add --detach <scratch>/main origin/main
-   (cd <scratch>/main && bun install && bun run sheet --terrain <ids> --out <worktree>/review/<city>/before)
-   bun run sheet --terrain <ids> --out review/<city>/after
-   ```
-
-   Remove the `main` worktree afterwards.
+1. Push the branch: `git push -u origin batch/<city>`.
 
 2. Open a draft PR against `main`, titled `<City> landmarks`. The body has:
    - one paragraph on the batch: what it covers, the evidence used, what was
      reworked;
-   - the sheets, linked by the commit SHA so the links outlive the files:
-     `![sheet 1](https://raw.githubusercontent.com/alexwohlbruck/landmarks/<sha>/review/<city>/sheet-1.png)`;
-   - optionally, 3D viewer links under the sheets: `bun run viewer-links`,
-     after pushing the models;
+   - at the top, the 3D viewer links: `bun run viewer-links`, run once
+     the PR is open, so the links name it and follow its newest push;
    - the model table: `bun tools/pr-table.ts --prefix <prefix>- --notes notes.json`,
      where `notes.json` maps each id to `[evidence, doubts]`;
    - the weak models, said plainly;
@@ -322,17 +304,12 @@ landmark per line, sorted by id; if it conflicts, take either side and rerun
    - credits: per model, each photo's URL, author and licence, from the
      generator headers.
 
-3. Remove the sheets in a last commit before merging:
-   `git rm -r review/<city> && git commit -m "Remove contact sheets"`.
-   The images stay reachable through the PR's commits. The release
-   workflow still publishes but warns while `review/` exists on `main`.
+Never commit contact sheets, renders or other images; `review/` is
+ignored. A model PR without the viewer links is not ready for review.
+Agents always give the user the PR's viewer link when they hand work back.
 
-A model PR without contact sheets is not ready for review. Agents always
-tell the user to generate the sheets, with the command above, when they
-hand work back, and after any change that touches a model.
-
-Don't merge the PR yourself. The user reviews it on a phone, against the
-sheets and the photos.
+Don't merge the PR yourself. The user reviews it on a phone, in the 3D
+viewer and against the photos.
 
 ## 8. Release
 

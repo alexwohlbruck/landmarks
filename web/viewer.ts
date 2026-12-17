@@ -1,4 +1,4 @@
-/** The standalone viewer: one model, from dropped files or `?model=<url>`, alone or on the website's map. */
+/** The standalone viewer: one model, from dropped files, `?model=<url>` or `?pr=<number>`, alone or on the website's map. */
 import * as maplibregl from 'maplibre-gl'
 import '@google/model-viewer'
 import type { ModelViewerElement } from '@google/model-viewer'
@@ -10,13 +10,17 @@ import type { Asset } from '../src/release'
 import { hydrateIcons } from './icons'
 import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } from './landmark-map'
 import { lightPreview, nightGlb } from './night-model'
-import { modelName, pairFiles, readModelLink, readPlacement } from './viewer-source'
+import { terrainPatch, withTerrain } from './terrain-patch'
+import { commitFile, commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink, REPO } from './viewer-source'
 
 type Lod = 'low' | 'detail'
 type Level = { bytes: Uint8Array; radius: number; stats: string; base?: string }
 type Levels = Partial<Record<Lod, Level>>
 /** A landmark, and where its commit keeps the outlines of the buildings it replaces. */
 type Placed = { landmark: CatalogLandmark; footprints?: string }
+/** A model a pull request changes, and the landmark that places it, if there is one at its commit. */
+type PullEntry = { key: string; name: string; model: string; landmark?: string }
+type Pull = { pr: number; commit: string; entries: PullEntry[] }
 type MapView = { map: maplibregl.Map; layers?: ReturnType<typeof addLandmarkLayers>; asset: Asset; urls: Partial<Record<Lod, string>> }
 
 hydrateIcons()
@@ -26,6 +30,7 @@ const fileInput = $<HTMLInputElement>('file')
 const lodButtons = [...document.querySelectorAll<HTMLButtonElement>('#lod-control button')]
 const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('#view-control button')]
 const START_ORBIT = viewer.cameraOrbit
+const pick = $<HTMLSelectElement>('pick')
 
 let dark = document.documentElement.dataset.theme === 'dark'
 let levels: Levels = {}
@@ -40,6 +45,12 @@ let lod: Lod = 'detail'
 let objectUrl: string | undefined
 // Only the newest file or link may draw; a slower, older one is dropped.
 let request = 0
+// Only the newest draw of the model view may set its file.
+let drawing = 0
+// Each LOD stood on its landmark's terrain, once.
+const grounded = new WeakMap<Level, Promise<Uint8Array>>()
+// The pull request being looked through, read from GitHub once per visit.
+let pull: Pull | undefined
 setMapWorker(path => new URL(path, document.baseURI).href)
 
 /** Read a model, turned and scaled as its placement is on the map, where its light comes from. */
@@ -76,11 +87,32 @@ function draw() {
   $('hint').hidden = view === 'map'
   $('floor').hidden = true
   if (view === 'map') void drawMap()
-  else drawModel(level)
+  else void drawModel(level)
 }
 
-function drawModel(level: Level) {
+/** The model stood whole on the map's terrain, the ground round it drawn, as the map places it. */
+function groundedBytes(level: Level, landmark: CatalogLandmark): Promise<Uint8Array> {
+  let found = grounded.get(level)
+  if (!found) {
+    found = terrainPatch(level.bytes, landmark).then(patch => withTerrain(level.bytes, patch))
+    grounded.set(level, found)
+    found.catch(() => grounded.delete(level))
+  }
+  return found
+}
+
+async function drawModel(level: Level) {
+  const current = ++drawing
+  $('model-status').textContent = placed ? 'Loading terrain…' : 'Loading 3D model…'
   let bytes = level.bytes
+  if (placed) {
+    try {
+      bytes = await groundedBytes(level, placed.landmark)
+    } catch (err) {
+      notify('drawing', `The terrain could not load, so the model is drawn alone: ${message(err)}`)
+    }
+    if (current !== drawing || levels[lod] !== level || view !== 'model') return
+  }
   let night = dark
   if (dark) {
     try {
@@ -234,17 +266,18 @@ async function openFiles(files: File[]) {
     if (current !== request) return
     // The address no longer says what is shown, so don't let it be shared.
     history.replaceState(null, '', location.pathname)
+    showPicker(undefined)
     show(name, next, landmark && { landmark })
   } catch (err) {
     if (current === request) fail(err)
   }
 }
 
-async function openLink() {
+async function openLink(page = location.href) {
   const current = ++request
   notify('files', '')
   try {
-    const link = readModelLink(location.href)
+    const link = readModelLink(page)
     if (!link) return
     $('start').hidden = true
     $('model-status').textContent = 'Loading 3D model…'
@@ -282,6 +315,85 @@ async function openLink() {
   } catch (err) {
     if (current === request) fail(err)
   }
+}
+
+/** Read GitHub's API, which allows 60 requests an hour to each visitor who isn't signed in. */
+async function github<T>(path: string): Promise<T> {
+  const response = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { headers: { Accept: 'application/vnd.github+json' } })
+  if (response.ok) return response.json()
+  if ((response.status === 403 || response.status === 429) && response.headers.get('x-ratelimit-remaining') === '0') {
+    const reset = new Date(Number(response.headers.get('x-ratelimit-reset')) * 1000)
+    throw new Error(`GitHub allows 60 requests an hour without signing in. Try again after ${reset.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}, or use the links from \`bun run viewer-links\` in the pull request.`)
+  }
+  throw new Error(`GitHub answered HTTP ${response.status}.`)
+}
+
+/** A pull request's newest commit, and the models it changes there with their landmarks. */
+async function readPull(pr: number): Promise<Pull> {
+  const head = await github<{ head: { sha: string }; changed_files: number }>(`pulls/${pr}`).catch(err => {
+    throw /HTTP 404/.test(message(err)) ? new Error(`There is no pull request #${pr} in ${REPO}.`) : err
+  })
+  const commit = head.head.sha
+  // GitHub lists at most 3,000 files, 100 to a page.
+  const pages = Math.min(30, Math.ceil(head.changed_files / 100))
+  const files = (await Promise.all(Array.from({ length: pages }, (_, i) =>
+    github<{ filename: string; status: string }[]>(`pulls/${pr}/files?per_page=100&page=${i + 1}`)))).flat()
+  const { landmarks, models } = pullChanges(files)
+  const placement = async (id: string) => {
+    const response = await fetch(commitFile(commit, `catalog/landmarks/${id}.json`))
+    if (response.status === 404) return undefined
+    if (!response.ok) throw new Error(`${id} could not load: HTTP ${response.status}`)
+    const l = await response.json() as { id?: unknown; name?: unknown; model?: unknown }
+    if (typeof l.name !== 'string' || typeof l.model !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(l.model))
+      throw new Error(`${id} is not a valid catalog/landmarks entry.`)
+    return { key: id, name: l.name, model: l.model, landmark: id }
+  }
+  const placed = (await Promise.all(landmarks.map(placement))).filter(e => e !== undefined)
+  const shown = new Set(placed.map(e => e.model))
+  // A model whose placement didn't change: its landmark is most likely named after it. Without one, it is drawn as authored.
+  const unplaced = await Promise.all(models.filter(m => !shown.has(m)).map(async m => (await placement(m)) ?? { key: m, name: m, model: m }))
+  const entries = [...placed, ...unplaced].sort((a, b) => a.name.localeCompare(b.name))
+  if (!entries.length) throw new Error(`Pull request #${pr} changes no models.`)
+  return { pr, commit, entries }
+}
+
+function showPicker(current: Pull | undefined, key?: string) {
+  pull = current
+  $('pick-field').hidden = !current || current.entries.length < 2
+  pick.replaceChildren(...(current?.entries ?? []).map(e => new Option(e.name, e.key, false, e.key === key)))
+}
+
+async function openPull(pr: number, key?: string) {
+  const current = ++request
+  notify('files', '')
+  $('start').hidden = true
+  try {
+    if (pull?.pr !== pr) {
+      $('model-status').textContent = `Reading pull request #${pr}…`
+      const read = await readPull(pr)
+      if (current !== request) return
+      pull = read
+    }
+    const entry = pull.entries.find(e => e.key === key || e.landmark === key || e.model === key) ?? pull.entries[0]
+    showPicker(pull, entry.key)
+    // The address names the pull request, not its commit, so a shared one opens the newest push.
+    history.replaceState(null, '', `?${new URLSearchParams({ pr: String(pr), landmark: entry.key })}`)
+    await openLink(`${location.origin}${location.pathname}?${commitModelQuery(pull.commit, entry.model, entry.landmark)}`)
+  } catch (err) {
+    if (current === request) fail(err)
+  }
+}
+
+/** Open what the address names: a pull request, or a model link. */
+function openPage() {
+  try {
+    const link = readPullLink(location.href)
+    if (link) return void openPull(link.pr, link.landmark)
+  } catch (err) {
+    return fail(err)
+  }
+  showPicker(undefined)
+  void openLink()
 }
 
 function updateAppearance() {
@@ -324,10 +436,15 @@ document.addEventListener('drop', event => {
 $('start').addEventListener('submit', event => {
   event.preventDefault()
   history.pushState(null, '', `?${new URLSearchParams({ model: $<HTMLInputElement>('url').value })}`)
-  void openLink()
+  openPage()
+})
+pick.addEventListener('change', () => {
+  if (!pull) return
+  history.pushState(null, '', `?${new URLSearchParams({ pr: String(pull.pr), landmark: pick.value })}`)
+  void openPull(pull.pr, pick.value)
 })
 // Back and forward change the link without loading the page again.
 addEventListener('popstate', () => location.reload())
 
 updateAppearance()
-void openLink()
+openPage()

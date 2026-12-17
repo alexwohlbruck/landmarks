@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { placementBounds } from '../src/placement'
-import { viewerLink } from '../src/viewer-link'
-import { modelName, pairFiles, readModelLink, readPlacement } from '../web/viewer-source'
+import { pullLink, viewerLink } from '../src/viewer-link'
+import { commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink } from '../web/viewer-source'
 
 const PAGE = 'https://landmarks.barrelman.dev/viewer.html'
 const RAW = 'https://raw.githubusercontent.com/o/r/abc/models'
@@ -56,4 +56,34 @@ test('dropped files are sorted into the LODs of one model', () => {
   for (const bad of [[], [placement], [low, placement, placement], [{ name: 'arch.png' }], [low, { name: 'tower.glb' }], [low, { name: 'tower.detail.glb' }], [low, low]])
     expect(() => pairFiles(bad)).toThrow()
   expect(modelName('/a/models/arch.detail.glb')).toBe('arch')
+})
+test('a pull request is opened by its number, or by its address pasted as the link', () => {
+  expect(readPullLink(`${PAGE}?pr=307`)).toEqual({ pr: 307 })
+  expect(readPullLink(`${PAGE}?pr=307&landmark=arch-east`)).toEqual({ pr: 307, landmark: 'arch-east' })
+  for (const address of ['https://github.com/alexwohlbruck/landmarks/pull/307', 'https://github.com/alexwohlbruck/landmarks/pull/307/files#diff-1'])
+    expect(readPullLink(`${PAGE}?model=${encodeURIComponent(address)}`)).toEqual({ pr: 307 })
+  expect(readPullLink(`${PAGE}?model=${encodeURIComponent(`${RAW}/arch.glb`)}`)).toBeUndefined()
+  for (const bad of ['?pr=0', '?pr=abc', '?pr=1e3', '?pr=307&landmark=..%2Fx', `?model=${encodeURIComponent('https://github.com/someone/else/pull/1')}`])
+    expect(() => readPullLink(`${PAGE}${bad}`)).toThrow()
+})
+test('a pull request\'s changed placements and models are found, but not removed ones', () => {
+  expect(pullChanges([
+    { filename: 'catalog/landmarks/arch-east.json', status: 'added' },
+    { filename: 'models/arch.glb', status: 'modified' },
+    { filename: 'models/arch.detail.glb', status: 'added' },
+    { filename: 'catalog/models/tower.json', status: 'modified' },
+    { filename: 'models/gone.glb', status: 'removed' },
+    { filename: 'catalog/landmarks/gone.json', status: 'removed' },
+    { filename: 'generators/bridge.ts', status: 'modified' },
+    { filename: 'review/city/sheet-1.png', status: 'added' },
+  ])).toEqual({ landmarks: ['arch-east'], models: ['arch', 'tower'] })
+})
+test('a pull request\'s model opens as a link to its commit would', () => {
+  const page = `${PAGE}?${commitModelQuery('abc', 'arch', 'arch-east')}`
+  expect(readModelLink(page)).toEqual(readModelLink(viewerLink('models/arch.glb', 'abc', 'arch-east')))
+  expect(readModelLink(`${PAGE}?${commitModelQuery('abc', 'arch')}`)?.placement?.required).toBe(false)
+})
+test('a pull request link reads back as the pull request and landmark it names', () => {
+  expect(readPullLink(pullLink(307))).toEqual({ pr: 307 })
+  expect(readPullLink(pullLink(307, 'arch-east'))).toEqual({ pr: 307, landmark: 'arch-east' })
 })

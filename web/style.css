@@ -393,7 +393,8 @@ model-viewer { width: 100%; height: 100%; --progress-bar-color: var(--primary); 
 .model-page .brand { flex: 1 }
 .model-page .brand-text strong, .model-page .brand-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .model-page .brand-text { min-width: 0 }
-.model-page .brand-actions { align-items: center; flex-shrink: 0 }
+.model-page .brand-actions { align-items: center; flex-shrink: 1; min-width: 0 }
+.model-page .viewer-pick { min-width: 0; max-width: 260px }
 .model-page .viewer-wrap { flex: 1; height: auto; min-height: 0; order: 0; margin: 0 var(--gutter) var(--gutter) }
 .model-page .notice { margin: 0 var(--gutter) var(--gutter) }
 .model-start {

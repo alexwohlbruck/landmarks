@@ -135,15 +135,13 @@ photos; never say it looks right without putting a render next to a photo.
 List the sources, the estimates and any doubts. Ask whether to iterate or to
 commit and open a pull request.
 
-Always end the report by telling the user to generate the contact sheets,
-with the exact command, whatever they choose:
+Always end the report by telling the user how to look at the model in 3D,
+whatever they choose: `bun run viewer <id>` before there is a pull request,
+and the PR's viewer link once there is one.
 
-    bun run sheet --terrain --branch-diff --out review/<id>
-
-A pull request is never opened without them: commit the sheets and embed
-them in the PR body by commit SHA (`docs/reference.md`, "Contact sheets in
-the PR description"). For a rework, add before-and-after sheets
-(`docs/workflow.md`, "Pull request").
+A pull request's body always starts with the output of
+`bun run viewer-links`, run once the PR is open (`docs/reference.md`, "3D
+preview in the PR description"). Never commit renders or contact sheets.
 
 ## Public catalog metadata
 

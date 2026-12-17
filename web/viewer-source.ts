@@ -83,3 +83,45 @@ export function pairFiles<T extends { name: string }>(dropped: T[]): { low?: T; 
     throw new Error('Choose one model at a time: <id>.glb, <id>.detail.glb, or both.')
   return { low: lows[0], detail: details[0], placement: placements[0] }
 }
+
+/** The repository pull request links read, and where its commits' files are served, a fork's too once its pull request is open. */
+export const REPO = 'alexwohlbruck/landmarks'
+const RAW_REPO = `https://raw.githubusercontent.com/${REPO}`
+
+/** `?pr=<number>&landmark=<id>`, or a pull request's address pasted as the model link; undefined when neither is given. */
+export function readPullLink(page: string): { pr: number; landmark?: string } | undefined {
+  const params = new URL(page).searchParams
+  const pasted = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)(?:[/?#].*)?$/.exec(params.get('model')?.trim() ?? '')
+  if (pasted && pasted[1].toLowerCase() !== REPO) throw new Error(`Only pull requests to ${REPO} can be opened.`)
+  const pr = pasted?.[2] ?? params.get('pr')?.trim()
+  if (!pr) return undefined
+  if (!/^[1-9]\d{0,6}$/.test(pr)) throw new Error('A pull request must be given by its number.')
+  const landmark = pasted ? null : params.get('landmark')
+  if (landmark !== null && !SLUG.test(landmark)) throw new Error('The landmark must be an id from the catalog.')
+  return { pr: Number(pr), ...(landmark !== null ? { landmark } : {}) }
+}
+
+/**
+ * What a pull request's changed files may have changed, by id: placements it
+ * adds or changes, and models whose entry or GLB it changes. A model's
+ * landmark is looked for under the model's own name, as most are named. A
+ * generator alone changes no model until its GLB is rebuilt.
+ */
+export function pullChanges(files: { filename: string; status: string }[]): { landmarks: string[]; models: string[] } {
+  const landmarks = new Set<string>(), models = new Set<string>()
+  for (const { filename, status } of files) {
+    if (status === 'removed') continue
+    const placement = /^catalog\/landmarks\/([^/]+)\.json$/.exec(filename)?.[1]
+    const model = /^catalog\/models\/([^/]+)\.json$/.exec(filename)?.[1] ?? /^models\/([^/]+?)(?:\.detail)?\.glb$/.exec(filename)?.[1]
+    if (placement && SLUG.test(placement)) landmarks.add(placement)
+    if (model && SLUG.test(model)) models.add(model)
+  }
+  return { landmarks: [...landmarks].sort(), models: [...models].sort() }
+}
+
+/** The viewer's own query for a model at a commit, placed by its landmark when it has one. */
+export const commitModelQuery = (commit: string, model: string, landmark?: string) =>
+  new URLSearchParams({ model: `${RAW_REPO}/${commit}/models/${model}.glb`, ...(landmark ? { landmark } : {}) })
+
+/** A file at a commit, as raw.githubusercontent.com serves it. */
+export const commitFile = (commit: string, path: string) => `${RAW_REPO}/${commit}/${path}`
