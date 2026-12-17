@@ -1,0 +1,113 @@
+{
+  "id": "rostock-kuhtor",
+  "detail": "models/rostock-kuhtor.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-gate",
+    "brick-gothic",
+    "fortification",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Kuhtor, Rostock's oldest surviving city gate (about 1262): a brick gate tower in the south city wall with a pointed passage on a fieldstone plinth, blind lancets and a sawtooth frieze on its field side, tall round-headed recesses on its town side, under a steep hipped tile roof.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kuhtor-Rostock-2026-09-msu-11212-1102",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuhtor-Rostock-2026-09-msu-11212-1102.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kuhtor-Rostock-2026-09-msu-11212-1098",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuhtor-Rostock-2026-09-msu-11212-1098.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kuhtor-Rostock-2026-09-msu-112121-1095",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuhtor-Rostock-2026-09-msu-112121-1095.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kuhtor-Rostock-2026-09-msu-11212-",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuhtor-Rostock-2026-09-msu-11212-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kuhtor in rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuhtor_in_rostock.jpg",
+      "author": "Ch. Pagenkopf",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Kuhtor",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kuhtor.jpg",
+      "author": "Darkone",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Rostock Kuhtor 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kuhtor_2.jpg",
+      "author": "Darkone",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Rostock Kuhtor d1",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kuhtor_d1.jpg",
+      "author": "Darkone",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Rostock, Kuhtor -- 2024 -- 5370",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Kuhtor_--_2024_--_5370.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Kuhtor (Rostock) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kuhtor_(Rostock)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-kuhtor.glb",
+  "source": "generators/rostock-kuhtor.ts"
+}
