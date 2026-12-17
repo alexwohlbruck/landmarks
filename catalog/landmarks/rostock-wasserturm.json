@@ -1,0 +1,30 @@
+{
+  "id": "rostock-wasserturm",
+  "name": "Wasserturm Rostock",
+  "model": "rostock-wasserturm",
+  "place": "rostock",
+  "lng": 12.142326,
+  "lat": 54.077311,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2551851",
+  "replaces": [
+    "way/33842736",
+    "way/233538583",
+    "way/233538584",
+    "way/233538585",
+    "way/233538586",
+    "way/233538587",
+    "way/233538588",
+    "way/233538589",
+    "way/233538590",
+    "way/1432322171",
+    "way/1432322172",
+    "way/1432322173",
+    "way/1432322174",
+    "way/1432322175",
+    "way/1432322176",
+    "way/1432322177"
+  ]
+}
