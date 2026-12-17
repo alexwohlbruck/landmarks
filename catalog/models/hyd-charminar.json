@@ -1,0 +1,90 @@
+{
+  "id": "hyd-charminar",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "hyderabad",
+    "historic",
+    "indo-islamic",
+    "minaret",
+    "clock",
+    "mosque"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Hyderabad’s four-sided 1591 monument, with pointed portals, clock galleries, and four balcony-ringed minarets.",
+  "credits": [
+    {
+      "name": "Sanoj",
+      "kind": "person",
+      "role": "creator",
+      "github": "d-sanoj"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "role": "evidence research and procedural modeling",
+      "model": "GPT-6"
+    }
+  ],
+  "references": [
+    {
+      "title": "Charminar Hyderabad 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charminar_Hyderabad_1.jpg",
+      "author": "DidierTais",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Charminar Hyderabad 111.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charminar_Hyderabad_111.jpg",
+      "author": "Joydeep",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Charminar 12032013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charminar_12032013.jpg",
+      "author": "Joydeep",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Charminar, Hyderabad, 11-12-2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charminar,_Hyderabad,_11-12-2022.jpg",
+      "author": "TheAafi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Minaret of charminar 12032012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Minaret_of_charminar_12032012.jpg",
+      "author": "Joydeep",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Charminar Aerial View.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charminar_Aerial_View.jpg",
+      "author": "Saikanthkrishna4220",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Inner courtyard in Charminar.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Inner_courtyard_in_Charminar.jpg",
+      "author": "Thangarajan Dakshinamoorthy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Charminar Hyderabad night view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charminar_Hyderabad_night_view.jpg",
+      "author": "Rashid Jorvee",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aerial view of Charminar (closeup).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Charminar_(closeup).jpg",
+      "author": "iMahesh",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/hyd-charminar.glb",
+  "detail": "models/hyd-charminar.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/hyd-charminar.ts"
+}
