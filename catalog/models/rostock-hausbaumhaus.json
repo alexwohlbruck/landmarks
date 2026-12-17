@@ -1,0 +1,89 @@
+{
+  "id": "rostock-hausbaumhaus",
+  "detail": "models/rostock-hausbaumhaus.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "brick-gothic",
+    "stepped-gable",
+    "merchant-house",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Hausbaumhaus in Rostock's Wokrenterstraße: a late Gothic brick merchant's house of about 1490, named after the oak post that carries its floors, with a tall stepped street gable of ochre strips, pointed blind niches and paired windows over three big pointed arches.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock, Hausbaumhaus -- 2024 -- 5419",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Hausbaumhaus_--_2024_--_5419.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Hausbaumhaus -- 2024 -- 5414",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Hausbaumhaus_--_2024_--_5414.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hausbaumhaus Rostock 2026a",
+      "url": "https://commons.wikimedia.org/wiki/File:Hausbaumhaus_Rostock_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Rostock Hausbaumhaus 2012-05-09",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hausbaumhaus_2012-05-09.jpg",
+      "author": "Schiwago",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Hausbaumhaus hinten 2012-05-09",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hausbaumhaus_hinten_2012-05-09.jpg",
+      "author": "Schiwago",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Baumhaus-Rostock-2026-09-msu-11212-0997",
+      "url": "https://commons.wikimedia.org/wiki/File:Baumhaus-Rostock-2026-09-msu-11212-0997.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/rostock-hausbaumhaus.glb",
+  "source": "generators/rostock-hausbaumhaus.ts"
+}
