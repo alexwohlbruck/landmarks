@@ -14,14 +14,18 @@ import { terrainPatch, withTerrain } from './terrain-patch'
 import { commitFile, commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink, REPO } from './viewer-source'
 
 type Lod = 'low' | 'detail'
-type Level = { bytes: Uint8Array; radius: number; stats: string; base?: string }
+type Level = { bytes: Uint8Array; radius: number; triangles: number; stats: string; base?: string }
 type Levels = Partial<Record<Lod, Level>>
 /** A landmark, and where its commit keeps the outlines of the buildings it replaces. */
 type Placed = { landmark: CatalogLandmark; footprints?: string }
 /** A model a pull request changes, and the landmark that places it, if there is one at its commit. */
 type PullEntry = { key: string; name: string; model: string; landmark?: string }
-type Pull = { pr: number; commit: string; entries: PullEntry[] }
-type MapView = { map: maplibregl.Map; layers?: ReturnType<typeof addLandmarkLayers>; asset: Asset; urls: Partial<Record<Lod, string>> }
+type Pull = { pr: number; commit: string; entries: PullEntry[]; loaded: Map<string, Promise<Loaded>> }
+/** One model as loaded: its LODs, its placement if it has one, and what went wrong on the way. */
+type Loaded = { name: string; levels: Levels; placed?: Placed; problems: string[] }
+/** A model on the map: what the map draws, and the object URLs of the LODs it has been given. */
+type OnMap = { asset: Asset; levels: Levels; urls: Partial<Record<Lod, string>> }
+type MapView = { map: maplibregl.Map; layers?: ReturnType<typeof addLandmarkLayers>; items: OnMap[] }
 
 hydrateIcons()
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -35,6 +39,8 @@ const pick = $<HTMLSelectElement>('pick')
 let dark = document.documentElement.dataset.theme === 'dark'
 let levels: Levels = {}
 let placed: Placed | undefined
+// A pull request's models shown together on the map, in place of one model.
+let group: Loaded[] | undefined
 let view: 'model' | 'map' = 'model'
 let mapView: MapView | undefined
 // The model view's camera is set when a model is first drawn there, then left alone.
@@ -51,6 +57,8 @@ let drawing = 0
 const grounded = new WeakMap<Level, Promise<Uint8Array>>()
 // The pull request being looked through, read from GitHub once per visit.
 let pull: Pull | undefined
+/** The picker's value for all of a pull request's models at once. */
+const ALL = ' all'
 setMapWorker(path => new URL(path, document.baseURI).href)
 
 /** Read a model, turned and scaled as its placement is on the map, where its light comes from. */
@@ -60,7 +68,7 @@ function readLevel(file: Uint8Array, landmark?: CatalogLandmark, base?: string):
   const bounds = glbBounds(bytes)
   const height = bounds.height.toLocaleString(undefined, { maximumFractionDigits: 1 })
   // The file's own size, as the budget and the contact sheets count it.
-  return { bytes, radius: bounds.radius, base, stats: `${triangles.toLocaleString()} triangles · ${Math.round(file.length / 1024).toLocaleString()} KB · ${height} m` }
+  return { bytes, radius: bounds.radius, triangles, base, stats: `${triangles.toLocaleString()} triangles · ${Math.round(file.length / 1024).toLocaleString()} KB · ${height} m` }
 }
 
 function notify(kind: keyof typeof notices, text: string) {
@@ -78,16 +86,22 @@ function fail(err: unknown) {
 /** Draw the chosen view, LOD and light. Each view's camera stays put. */
 function draw() {
   const level = levels[lod]
-  if (!level) return
+  if (!group && !level) return
   lodButtons.forEach(b => b.setAttribute('aria-checked', String(b.dataset.lod === lod)))
   viewButtons.forEach(b => b.setAttribute('aria-checked', String(b.dataset.view === view)))
-  $('stats').textContent = level.stats
+  $('stats').textContent = group ? groupStats(group) : level!.stats
   viewer.hidden = view === 'map'
   $('map').hidden = view === 'model'
   $('hint').hidden = view === 'map'
   $('floor').hidden = true
   if (view === 'map') void drawMap()
-  else void drawModel(level)
+  else if (level) void drawModel(level)
+}
+
+/** How many models a group has, and how many triangles they draw at the chosen LOD. */
+function groupStats(items: Loaded[]) {
+  const triangles = items.reduce((sum, i) => sum + ((i.levels[lod] ?? i.levels.low ?? i.levels.detail)?.triangles ?? 0), 0)
+  return `${items.length} models · ${triangles.toLocaleString()} triangles`
 }
 
 /** The model stood whole on the map's terrain, the ground round it drawn, as the map places it. */
@@ -140,9 +154,9 @@ async function drawModel(level: Level) {
 }
 
 /** The landmark as the map's code takes one, with the LOD it should draw as its only one. */
-function mapAsset({ landmark: l }: Placed, replacementFootprint?: Asset['replacementFootprint']): Asset {
+function mapAsset({ landmark: l }: Placed, from: Levels, replacementFootprint?: Asset['replacementFootprint']): Asset {
   const [osm = null, ...additionalOsm] = (l.replaces ?? []).map(osmRef)
-  const radius = Math.max(levels.low?.radius ?? 0, levels.detail?.radius ?? 0)
+  const radius = Math.max(from.low?.radius ?? 0, from.detail?.radius ?? 0)
   // Only what the map reads: the rest of a published asset describes its release.
   return {
     id: l.id, name: l.name, anchor: [l.lng, l.lat], elevation: l.elevation, minZoom: 0, osm, additionalOsm,
@@ -161,26 +175,39 @@ async function readFootprint({ landmark, footprints }: Placed): Promise<Asset['r
 
 function closeMap() {
   if (!mapView) return
-  const { map, layers, urls } = mapView
+  const { map, layers, items } = mapView
   mapView = undefined
   // The layers hold their own listeners, buildings and GPU memory.
   if (layers) for (const layer of [layers.models, layers.decks]) map.removeLayer(layer.id)
   map.remove()
-  for (const url of Object.values(urls)) URL.revokeObjectURL(url)
+  for (const { urls } of items) for (const url of Object.values(urls)) URL.revokeObjectURL(url)
 }
 
 /** Give the map the chosen LOD. The website picks it by zoom; here it can be checked at any zoom. */
 function updateMap(current: MapView) {
-  const level = levels[lod]
-  if (!current.layers || !level) return
-  const url = current.urls[lod] ??= URL.createObjectURL(new Blob([level.bytes as BlobPart], { type: 'model/gltf-binary' }))
-  const asset = { ...current.asset, lods: { low: { url } } } as Asset
-  current.layers.models.setAssets([asset], asset.id)
+  if (!current.layers) return
+  const assets = current.items.flatMap(item => {
+    // A model with one LOD draws it whichever is chosen.
+    const chosen: Lod = item.levels[lod] ? lod : item.levels.low ? 'low' : 'detail'
+    const level = item.levels[chosen]
+    if (!level) return []
+    const url = item.urls[chosen] ??= URL.createObjectURL(new Blob([level.bytes as BlobPart], { type: 'model/gltf-binary' }))
+    return [{ ...item.asset, lods: { low: { url } } } as Asset]
+  })
+  current.layers.models.setAssets(assets, group ? undefined : assets[0]?.id)
   setMapNight(current.map, current.layers, dark)
 }
 
+/** Frame every model of a group, seen from the south-east and above. */
+function frameAll(map: maplibregl.Map, assets: Asset[]) {
+  const [w, s, e, n] = assets.reduce(([w, s, e, n], { bounds: b }) =>
+    [Math.min(w, b[0]), Math.min(s, b[1]), Math.max(e, b[2]), Math.max(n, b[3])], [Infinity, Infinity, -Infinity, -Infinity])
+  map.fitBounds([[w, s], [e, n]], { padding: 60, pitch: 55, bearing: -25, maxZoom: 17.5, duration: 0 })
+}
+
 async function drawMap() {
-  if (!placed) return
+  const shown = (group ?? [{ name: '', levels, placed, problems: [] }]).filter((i): i is Loaded & { placed: Placed } => !!i.placed)
+  if (!shown.length) return
   if (mapView) {
     mapView.map.resize()
     updateMap(mapView)
@@ -193,8 +220,8 @@ async function drawMap() {
   const mapNotice = (text: string) => { if (mapView === current) notify('drawing', text || footprintMessage) }
   let current: MapView
   try {
-    const map = new maplibregl.Map({ ...MAP_OPTIONS, container: 'map', center: [placed.landmark.lng, placed.landmark.lat] })
-    current = mapView = { map, asset: mapAsset(placed), urls: {} }
+    const map = new maplibregl.Map({ ...MAP_OPTIONS, container: 'map', center: [shown[0].placed.landmark.lng, shown[0].placed.landmark.lat] })
+    current = mapView = { map, items: shown.map(i => ({ asset: mapAsset(i.placed, i.levels), levels: i.levels, urls: {} })) }
   } catch {
     $('model-status').textContent = 'The map needs WebGL support.'
     return
@@ -202,27 +229,31 @@ async function drawMap() {
   const { map } = current
   map.addControl(new maplibregl.AttributionControl({ compact: true }))
   map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right')
-  const footprint = readFootprint(placed).catch(err => {
+  const footprints = Promise.all(shown.map(i => readFootprint(i.placed).catch(err => {
     footprintMessage = `The outlines of the replaced buildings could not load, so some may show through the model: ${message(err)}`
     return undefined
-  })
+  })))
   const watch = watchMap(map, text => mapNotice(text))
   map.on('load', async () => {
-    const replacementFootprint = await footprint
+    const outlines = await footprints
     if (mapView !== current) return
     mapNotice(watch.status())
-    current.asset = mapAsset(placed!, replacementFootprint)
-    current.layers = addLandmarkLayers(map, { assetUrl: url => url, onError: mapNotice, onDecks: watch.onDecks })
+    current.items.forEach((item, k) => { item.asset = mapAsset(shown[k].placed, item.levels, outlines[k]) })
+    // In a group, clicking a model opens it alone.
+    const onSelect = group ? (asset: Asset) => openFromGroup(asset.id) : undefined
+    current.layers = addLandmarkLayers(map, { assetUrl: url => url, onError: mapNotice, onDecks: watch.onDecks, onSelect })
     if (view === 'map') $('model-status').textContent = ''
     updateMap(current)
-    current.layers.models.focus(current.asset)
+    if (group) frameAll(map, current.items.map(i => i.asset))
+    else current.layers.models.focus(current.items[0].asset)
   })
   map.on('idle', () => {
-    const floor = watch.terrainFailed() ? undefined : current.layers?.models.floor(current.asset.id)
+    const asset = current.items[0].asset
+    const floor = group || watch.terrainFailed() ? undefined : current.layers?.models.floor(asset.id)
     $('floor').hidden = view !== 'map' || floor === undefined
     if (floor === undefined) return
     const metres = (v: number) => `${v.toLocaleString(undefined, { maximumFractionDigits: 1 })} m`
-    const elevation = current.asset.elevation ?? 0
+    const elevation = asset.elevation ?? 0
     $('floor').textContent = `Floor (y = 0) at ${metres(floor)}: ${metres(floor - elevation)} from the terrain, ${metres(elevation)} elevation`
   })
 }
@@ -231,6 +262,9 @@ function show(name: string, next: Levels, placement?: Placed, problems: string[]
   notify('files', problems.join(' '))
   notify('drawing', '')
   closeMap()
+  group = undefined
+  viewButtons.find(b => b.dataset.view === 'model')!.disabled = false
+  viewButtons.find(b => b.dataset.view === 'model')!.title = ''
   levels = next
   placed = placement
   if (!placed) view = 'model'
@@ -243,6 +277,29 @@ function show(name: string, next: Levels, placement?: Placed, problems: string[]
   const mapButton = viewButtons.find(b => b.dataset.view === 'map')!
   mapButton.disabled = !placed
   mapButton.title = placed ? '' : 'The map needs the model\'s placement, catalog/landmarks/<id>.json'
+  $('start').hidden = true
+  draw()
+}
+
+/** A pull request's models together on the map, on its terrain; each can be opened alone. */
+function showGroup(title: string, items: Loaded[], problems: string[]) {
+  notify('files', problems.join(' '))
+  notify('drawing', '')
+  closeMap()
+  group = items
+  levels = {}
+  placed = undefined
+  view = 'map'
+  lod = items.some(i => i.levels.detail) ? 'detail' : 'low'
+  $('name').textContent = title
+  document.title = `${title} — Landmarks model viewer`
+  $('lod-control').hidden = !items.some(i => i.levels.low && i.levels.detail)
+  $('view-control').hidden = false
+  const [modelButton, mapButton] = ['model', 'map'].map(v => viewButtons.find(b => b.dataset.view === v)!)
+  modelButton.disabled = true
+  modelButton.title = 'Pick one model at the top, or click it on the map, to see it alone'
+  mapButton.disabled = false
+  mapButton.title = ''
   $('start').hidden = true
   draw()
 }
@@ -273,14 +330,10 @@ async function openFiles(files: File[]) {
   }
 }
 
-async function openLink(page = location.href) {
-  const current = ++request
-  notify('files', '')
-  try {
+/** Load the model a link names, with its other LOD and its placement when there are any. */
+async function loadLink(page: string): Promise<Loaded | undefined> {
     const link = readModelLink(page)
-    if (!link) return
-    $('start').hidden = true
-    $('model-status').textContent = 'Loading 3D model…'
+    if (!link) return undefined
     const get = async (url: string) => {
       const response = await fetch(url)
       if (response.status === 404) return undefined
@@ -297,7 +350,6 @@ async function openLink(page = location.href) {
     }
     const guessed = link.named === 'low' ? 'detail' : 'low'
     const [named, other, placement] = await Promise.allSettled([get(link[link.named]), get(link[guessed]), getPlacement()])
-    if (current !== request) return
     if (named.status === 'rejected') throw new Error(`The model could not load: ${message(named.reason)}`)
     if (!named.value) throw new Error('The model could not load: there is no file at that link.')
     const placedAt = placement.status === 'fulfilled' ? placement.value : undefined
@@ -311,7 +363,19 @@ async function openLink(page = location.href) {
     } catch (err) {
       problems.push(`The ${guessed === 'low' ? 'Low' : 'High'} LOD could not load: ${message(err)}`)
     }
-    show(name, next, placedAt, problems)
+    return { name, levels: next, placed: placedAt, problems }
+}
+
+async function openLink(page = location.href) {
+  const current = ++request
+  notify('files', '')
+  try {
+    if (!readModelLink(page)) return
+    $('start').hidden = true
+    $('model-status').textContent = 'Loading 3D model…'
+    const loaded = await loadLink(page)
+    if (current !== request || !loaded) return
+    show(loaded.name, loaded.levels, loaded.placed, loaded.problems)
   } catch (err) {
     if (current === request) fail(err)
   }
@@ -354,13 +418,33 @@ async function readPull(pr: number): Promise<Pull> {
   const unplaced = await Promise.all(models.filter(m => !shown.has(m)).map(async m => (await placement(m)) ?? { key: m, name: m, model: m }))
   const entries = [...placed, ...unplaced].sort((a, b) => a.name.localeCompare(b.name))
   if (!entries.length) throw new Error(`Pull request #${pr} changes no models.`)
-  return { pr, commit, entries }
+  return { pr, commit, entries, loaded: new Map() }
+}
+
+/** A pull request's model, loaded once per visit. */
+function loadEntry(from: Pull, entry: PullEntry): Promise<Loaded> {
+  let found = from.loaded.get(entry.key)
+  if (!found) {
+    const page = `${location.origin}${location.pathname}?${commitModelQuery(from.commit, entry.model, entry.landmark)}`
+    found = loadLink(page).then(loaded => loaded!)
+    from.loaded.set(entry.key, found)
+    found.catch(() => from.loaded.delete(entry.key))
+  }
+  return found
+}
+
+/** Open one of a group's models alone, from the map. */
+function openFromGroup(id: string) {
+  if (!pull) return
+  history.pushState(null, '', `?${new URLSearchParams({ pr: String(pull.pr), landmark: id })}`)
+  void openPull(pull.pr, id)
 }
 
 function showPicker(current: Pull | undefined, key?: string) {
   pull = current
   $('pick-field').hidden = !current || current.entries.length < 2
-  pick.replaceChildren(...(current?.entries ?? []).map(e => new Option(e.name, e.key, false, e.key === key)))
+  const all = current && current.entries.length > 1 ? [new Option(`All ${current.entries.length} models`, ALL, false, key === ALL)] : []
+  pick.replaceChildren(...all, ...(current?.entries ?? []).map(e => new Option(e.name, e.key, false, e.key === key)))
 }
 
 async function openPull(pr: number, key?: string) {
@@ -374,11 +458,36 @@ async function openPull(pr: number, key?: string) {
       if (current !== request) return
       pull = read
     }
-    const entry = pull.entries.find(e => e.key === key || e.landmark === key || e.model === key) ?? pull.entries[0]
-    showPicker(pull, entry.key)
+    const from = pull
+    const entry = from.entries.find(e => e.key === key || e.landmark === key || e.model === key)
     // The address names the pull request, not its commit, so a shared one opens the newest push.
-    history.replaceState(null, '', `?${new URLSearchParams({ pr: String(pr), landmark: entry.key })}`)
-    await openLink(`${location.origin}${location.pathname}?${commitModelQuery(pull.commit, entry.model, entry.landmark)}`)
+    if (!entry && from.entries.length > 1) {
+      showPicker(from, ALL)
+      history.replaceState(null, '', `?${new URLSearchParams({ pr: String(pr) })}`)
+      let done = 0
+      $('model-status').textContent = `Loading ${from.entries.length} models…`
+      const results = await Promise.allSettled(from.entries.map(e => loadEntry(from, e).finally(() => {
+        if (current === request) $('model-status').textContent = `Loading models… ${++done} of ${from.entries.length}`
+      })))
+      if (current !== request) return
+      const items: Loaded[] = [], problems: string[] = []
+      results.forEach((r, k) => {
+        const name = from.entries[k].name
+        if (r.status === 'rejected') problems.push(`${name} could not load: ${message(r.reason)}`)
+        else if (!r.value.placed) problems.push(`${name} has no placement, so it isn't on the map; pick it at the top to see it alone.`)
+        else items.push(r.value)
+      })
+      if (!items.length) throw new Error(problems.join(' ') || 'None of the models could load.')
+      showGroup(`Pull request #${pr}`, items, problems)
+      return
+    }
+    const chosen = entry ?? from.entries[0]
+    showPicker(from, chosen.key)
+    history.replaceState(null, '', `?${new URLSearchParams({ pr: String(pr), landmark: chosen.key })}`)
+    $('model-status').textContent = 'Loading 3D model…'
+    const loaded = await loadEntry(from, chosen)
+    if (current !== request) return
+    show(loaded.name, loaded.levels, loaded.placed, loaded.problems)
   } catch (err) {
     if (current === request) fail(err)
   }
@@ -440,7 +549,7 @@ $('start').addEventListener('submit', event => {
 })
 pick.addEventListener('change', () => {
   if (!pull) return
-  history.pushState(null, '', `?${new URLSearchParams({ pr: String(pull.pr), landmark: pick.value })}`)
+  history.pushState(null, '', `?${new URLSearchParams(pick.value === ALL ? { pr: String(pull.pr) } : { pr: String(pull.pr), landmark: pick.value })}`)
   void openPull(pull.pr, pick.value)
 })
 // Back and forward change the link without loading the page again.

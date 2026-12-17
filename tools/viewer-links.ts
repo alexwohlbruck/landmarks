@@ -61,7 +61,7 @@ const openPull = () => {
 }
 const pr = prArg ? Number(prArg) : openPull()
 if (pr) {
-  console.log(`**[Open the models in 3D](${pullLink(pr)})**\n`)
+  console.log(`**[Open ${picked.length > 1 ? `all ${picked.length} models` : 'the model'} in 3D](${pullLink(pr)})**\n`)
   for (const l of picked) console.log(`- [${l.name}](${pullLink(pr, l.id)})`)
 } else {
   const commit = git('rev-parse', 'HEAD')

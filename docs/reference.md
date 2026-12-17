@@ -378,14 +378,15 @@ park, usually 20 to 50 models.
   first. Once the pull request is open, put the output of
   `bun run viewer-links` at the top of its body:
 
-      **[Open the models in 3D](https://landmarks.barrelman.dev/viewer.html?pr=<number>)**
+      **[Open all 6 models in 3D](https://landmarks.barrelman.dev/viewer.html?pr=<number>)**
 
       - [Name](https://landmarks.barrelman.dev/viewer.html?pr=<number>&landmark=<id>)
 
   The viewer reads the pull request's changed files from GitHub and opens
   each model at its newest push, placed from that commit's catalog, with
-  both LODs, night lighting and a Map view on the map's terrain. A picker
-  switches between the pull request's models. The links name the pull
+  both LODs, night lighting and a Map view on the map's terrain. The first
+  link shows all of them together on the map; click one, or pick it at the
+  top, to see it alone. The links name the pull
   request, not a commit, so they never need redoing; pull requests from
   forks work too.
 

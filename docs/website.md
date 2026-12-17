@@ -182,8 +182,9 @@ Open a model in one of two ways:
   outlines come from the same commit.
 - **From a pull request:** `?pr=<number>`, or paste the pull request's
   address. The viewer asks GitHub which models the pull request changes and
-  opens them at its newest push, with a picker to switch between them;
-  `&landmark=<id>` opens one. GitHub allows each visitor 60 of these
+  opens them at its newest push: all of them together on the map, on its
+  terrain, when there are several. Click one, or pick it at the top, to see
+  it alone; `&landmark=<id>` opens one directly. GitHub allows each visitor 60 of these
   lookups an hour without signing in.
 
 ```text
