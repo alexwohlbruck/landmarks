@@ -165,7 +165,7 @@ export function slabOn(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number
 /** A pointed-arch outline (s, z) with half-width w, springline zs and rise r, from z0. */
 export function pointedOutline(c: number, w: number, z0: number, zs: number, r: number, seg = 5): XY[] {
   const R = (w * w + r * r) / (2 * w)
-  const a1 = Math.atan2(r, w - R) // angle of the apex seen from the right arc's centre
+  const a1 = Math.atan2(r, R - w) // angle of the apex seen from the right arc's centre
   const right: XY[] = []
   for (let k = 0; k <= seg; k++) {
     const t = (k / seg) * a1
