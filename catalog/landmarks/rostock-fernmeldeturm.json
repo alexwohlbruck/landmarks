@@ -1,0 +1,24 @@
+{
+  "id": "rostock-fernmeldeturm",
+  "name": "Fernmeldeturm Rostock",
+  "model": "rostock-fernmeldeturm",
+  "place": "rostock",
+  "lng": 12.077955,
+  "lat": 54.07145,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/203984889",
+    "way/203984881",
+    "way/203984882",
+    "way/203984883",
+    "way/203984884",
+    "way/203984885",
+    "way/203984886",
+    "way/203984887",
+    "way/203984888",
+    "way/204515959",
+    "way/206309447"
+  ]
+}

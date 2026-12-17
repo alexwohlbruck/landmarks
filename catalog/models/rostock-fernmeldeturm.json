@@ -1,0 +1,72 @@
+{
+  "id": "rostock-fernmeldeturm",
+  "detail": "models/rostock-fernmeldeturm.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "communications-tower",
+    "telecom-tower",
+    "modernist",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Fernmeldeturm Rostock of 1968-69, the city's tallest structure: a slim sixteen-sided concrete shaft on a conical foot, five thin round antenna platforms, an equipment cabin and a red-and-white antenna mast to 140 m.",
+  "wikidata": "Q1393075",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Fernmeldeturm Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernmeldeturm_Rostock.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fernsehturm Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Rostock.jpg",
+      "author": "Ch. Pagenkopf",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Fernmeldeturm Rostock (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Fernmeldeturm_Rostock",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-fernmeldeturm.glb",
+  "source": "generators/rostock-fernmeldeturm.ts"
+}
