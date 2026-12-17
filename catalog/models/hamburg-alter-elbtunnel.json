@@ -1,0 +1,81 @@
+{
+  "id": "hamburg-alter-elbtunnel",
+  "file": "models/hamburg-alter-elbtunnel.glb",
+  "detail": "models/hamburg-alter-elbtunnel.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-alter-elbtunnel.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tunnel-entrance",
+    "dome",
+    "historic",
+    "port"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg 20260815 Alter Elbtunnel",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_Alter_Elbtunnel.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "St. Pauli Elbtunnel",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Pauli_Elbtunnel.jpg",
+      "author": "Kim Lembke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Eingangsgebäude zum Alten Elbe Tunnel",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingangsgeb%C3%A4ude_zum_Alten_Elbe_Tunnel.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg, Blick von Steinwerder auf die St. Pauli-Landungsbrücken",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Blick_von_Steinwerder_auf_die_St._Pauli-Landungsbr%C3%BCcken.jpg",
+      "author": "Thoroe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Landungsbrücken (Hamburg-St. Pauli).1.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_(Hamburg-St._Pauli).1.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Landungsbrücken (Hamburg-St. Pauli).3.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_(Hamburg-St._Pauli).3.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "LoD2-DE Hamburg (measuredHeight)",
+      "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
