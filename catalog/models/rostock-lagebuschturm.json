@@ -1,0 +1,89 @@
+{
+  "id": "rostock-lagebuschturm",
+  "detail": "models/rostock-lagebuschturm.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "fortification",
+    "city-wall",
+    "brick-gothic",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Lagebuschturm, a wall tower of 1577 on Rostock's south city wall: an octagonal brick shaft under a very steep, flared octagonal tile roof with a copper finial and weathervane.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock Lagebuschturm 08-06",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Lagebuschturm_08-06.jpg",
+      "author": "Darkone",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Rostock Lagebuschturm 2011-02-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Lagebuschturm_2011-02-12.jpg",
+      "author": "Schiwago",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Rostock, Lagebuschturm -- 2024 -- 5368",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Lagebuschturm_--_2024_--_5368.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lagebuschturm-Rostock-2026-09-msu-1-",
+      "url": "https://commons.wikimedia.org/wiki/File:Lagebuschturm-Rostock-2026-09-msu-1-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-20674-0066, Rostock, Stadtmauer, Lagebuschturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-20674-0066,_Rostock,_Stadtmauer,_Lagebuschturm.jpg",
+      "author": "Klein (Bundesarchiv)",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Stadtbefestigung Rostock (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Stadtbefestigung_Rostock",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-lagebuschturm.glb",
+  "source": "generators/rostock-lagebuschturm.ts"
+}
