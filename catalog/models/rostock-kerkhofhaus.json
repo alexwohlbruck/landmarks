@@ -1,0 +1,107 @@
+{
+  "id": "rostock-kerkhofhaus",
+  "detail": "models/rostock-kerkhofhaus.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "brick-gothic",
+    "stepped-gable",
+    "merchant-house",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Kerkhoffhaus behind Rostock's town hall: a late Gothic brick merchant's house of about 1470 with a tall stepped gable of lancet niches and glazed rosette friezes, today the city archive.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kerkhofhaus Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Kerkhofhaus_Rostock.jpg",
+      "author": "Bundesstefan",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kerkhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Kerkhof.jpg",
+      "author": "Stullkowski",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kerkhoffhaus Hinter dem Rathaus Rostock 20190808 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Kerkhoffhaus_Hinter_dem_Rathaus_Rostock_20190808_02.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kerkhoffhaus, 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kerkhoffhaus,_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kerkhoffhaus, 2019 (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kerkhoffhaus,_2019_(02).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kerkhoffhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Kerkhoffhaus.jpg",
+      "author": "Schiwago",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Rostock Kerkhoffhaus 2006",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kerkhoffhaus_2006.jpg",
+      "author": "Nicola",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hinter dem rathaus rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Hinter_dem_rathaus_rostock.jpg",
+      "author": "Schiwago",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Kerkhoffhaus (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kerkhoffhaus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-kerkhofhaus.glb",
+  "source": "generators/rostock-kerkhofhaus.ts"
+}
