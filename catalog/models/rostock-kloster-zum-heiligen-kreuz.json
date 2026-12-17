@@ -1,0 +1,108 @@
+{
+  "id": "rostock-kloster-zum-heiligen-kreuz",
+  "detail": "models/rostock-kloster-zum-heiligen-kreuz.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "monastery",
+    "museum",
+    "brick-gothic",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Cistercian nunnery of the Holy Cross (founded 1270): the brick Gothic Universitätskirche with its steep tile roof over nave and taller polygonal choir, its roof turret and stepped west gable, and the convent ranges round the cloister, today the Kulturhistorisches Museum.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Klosterkirche zum Heiligen Kreuz 2026a",
+      "url": "https://commons.wikimedia.org/wiki/File:Klosterkirche_zum_Heiligen_Kreuz_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Universitätskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4tskirche.jpg",
+      "author": "Ch. Pagenkopf",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kloster zum Heiligen Kreuz, Universitätskirche, WLM 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Kloster_zum_Heiligen_Kreuz,_Universit%C3%A4tskirche,_WLM_2011.jpg",
+      "author": "Tmv23",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Kloster Giebel 2011-02-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kloster_Giebel_2011-02-12.jpg",
+      "author": "Schiwago",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Rostock, Kloster zum Heiligen Kreuz, Klosterkirche -- 2024 -- 5308",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Kloster_zum_Heiligen_Kreuz,_Klosterkirche_--_2024_--_5308.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Kirche Kloster zum Heiligen Kreuz",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kirche_Kloster_zum_Heiligen_Kreuz.jpg",
+      "author": "Darkone",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Rostock Kloster zum Heiligen Kreuz 2008-02-16",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kloster_zum_Heiligen_Kreuz_2008-02-16.jpg",
+      "author": "Schiwago",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kloster z Heiligen Kreuz Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Kloster_z_Heiligen_Kreuz_Rostock.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kloster-Rostock-2026-09-msu-112-",
+      "url": "https://commons.wikimedia.org/wiki/File:Kloster-Rostock-2026-09-msu-112-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/rostock-kloster-zum-heiligen-kreuz.glb",
+  "source": "generators/rostock-kloster-zum-heiligen-kreuz.ts"
+}
