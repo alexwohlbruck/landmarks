@@ -1,0 +1,115 @@
+{
+  "id": "rostock-traditionsschiff",
+  "file": "models/rostock-traditionsschiff.glb",
+  "detail": "models/rostock-traditionsschiff.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/rostock-traditionsschiff.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "other",
+  "tags": [
+    "ship",
+    "museum-ship",
+    "cargo-ship",
+    "freighter",
+    "industrial-heritage",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Traditionsschiff Typ \"Frieden\" (ex \"Dresden\"), a 157.6 m general-cargo freighter built by VEB Warnowwerft in 1957/58 and a museum ship in the IGA-Park since 1970, afloat at its pier: the pale-grey hull with the green boot-top and a strong sheer to the raked bow, the white bridge house and long aft house, the cream funnel with the red band, five pairs of cream kingposts with two goalpost masts, and the cream deck crane on the poop.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Traditionsschiff Typ Frieden (ship, 1958)",
+      "url": "https://commons.wikimedia.org/wiki/File:Traditionsschiff_Typ_Frieden_(ship,_1958).jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Traditionsschiff Typ Frieden HBP-2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Traditionsschiff_Typ_Frieden_HBP-2011.jpg",
+      "author": "Grand-Duc",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Mecklenburg-Vorpommern, Rostock, Museumsschiff 'Dresden' NIK 7966",
+      "url": "https://commons.wikimedia.org/wiki/File:Mecklenburg-Vorpommern,_Rostock,_Museumsschiff_%27Dresden%27_NIK_7966.jpg",
+      "author": "Nightflyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Mecklenburg-Vorpommern, Rostock, Museumsschiff 'Dresden' NIK 7997",
+      "url": "https://commons.wikimedia.org/wiki/File:Mecklenburg-Vorpommern,_Rostock,_Museumsschiff_%27Dresden%27_NIK_7997.jpg",
+      "author": "Nightflyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Museumsschiff Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Museumsschiff_Rostock.JPG",
+      "author": "Geri-oc",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Traditionsschiff Frieden",
+      "url": "https://commons.wikimedia.org/wiki/File:Traditionsschiff_Frieden.jpg",
+      "author": "Geri-oc",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Traditionsschiff Typ Frieden 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Traditionsschiff_Typ_Frieden_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Traditionsschiff Typ Frieden 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Traditionsschiff_Typ_Frieden_02.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Traditionsschiff Typ Frieden (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Traditionsschiff_Typ_Frieden_(01).JPG",
+      "author": "Norbert Kaiser",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Traditionsschiff Panorama 2011-10-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Traditionsschiff_Panorama_2011-10-12.jpg",
+      "author": "Schiwago",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1982-0823-004, Rostock, Traditionsschiff Typ \"Frieden\"",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1982-0823-004,_Rostock,_Traditionsschiff_Typ_%22Frieden%22.jpg",
+      "author": "Jürgen Sindermann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Traditionsschiff Typ Frieden (de.wikipedia, dimensions and history)",
+      "url": "https://de.wikipedia.org/wiki/Traditionsschiff_Typ_Frieden",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM and DOP (Mecklenburg-Vorpommern)",
+      "url": "https://www.geodaten-mv.de/",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
