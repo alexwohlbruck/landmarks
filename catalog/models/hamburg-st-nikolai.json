@@ -1,0 +1,132 @@
+{
+  "id": "hamburg-st-nikolai",
+  "file": "models/hamburg-st-nikolai.glb",
+  "detail": "models/hamburg-st-nikolai.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-st-nikolai.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "memorial",
+    "ruin",
+    "tower",
+    "spire",
+    "gothic-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg 20260815 Elbphilharmonie Ausblick 19",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_Elbphilharmonie_Ausblick_19.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg 20260815 St. Petri Aussicht 32",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Petri_Aussicht_32.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Tower of St. Nikolai, Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tower_of_St._Nikolai,_Hamburg.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Nikolai (Hamburg-Altstadt).Turm.11858.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nikolai_(Hamburg-Altstadt).Turm.11858.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg, St. Nikolai -- 2023 -- 6616",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_St._Nikolai_--_2023_--_6616.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, Blick von der Elbphilharmonie zu den Türmen von St. Nikolai und Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Blick_von_der_Elbphilharmonie_zu_den_T%C3%BCrmen_von_St._Nikolai_und_Rathaus.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg kosciol sw Mikolaja 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_kosciol_sw_Mikolaja_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg kosciol sw Mikolaja 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_kosciol_sw_Mikolaja_5.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Altstadt Ruine StNikolai w 8626 201802",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Altstadt_Ruine_StNikolai_w_8626_201802.jpg",
+      "author": "Karlunun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mahnmal St. Nikolai (Hamburg)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mahnmal_St._Nikolai_(Hamburg).jpg",
+      "author": "Raycer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg - Mahnmal St. Nikolai (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Mahnmal_St._Nikolai_(2).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hamburg St Nikolai Chor",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_St_Nikolai_Chor.jpg",
+      "author": "Uwe Rohwedder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ruine St. Nikolai in Hamburg-Altstadt Fahrstuhlschacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruine_St._Nikolai_in_Hamburg-Altstadt_Fahrstuhlschacht.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LGV Hamburg orthophoto (DOP 2024) and LoD2-DE building heights",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap: Mahnmal St. Nikolai tower and ruin parts",
+      "url": "https://www.openstreetmap.org/way/380562777",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Ehemalige Hauptkirche St. Nikolai (Hamburg), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Ehemalige_Hauptkirche_St._Nikolai_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
