@@ -1,0 +1,135 @@
+{
+  "id": "hamburg-chilehaus",
+  "file": "models/hamburg-chilehaus.glb",
+  "detail": "models/hamburg-chilehaus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-chilehaus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "brick-expressionism",
+    "historic",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "2013-06-08 Highflyer HP L4743",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Highflyer_HP_L4743.JPG",
+      "author": "Alchemist-hp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon - Highflyer DSCF0972",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_-_Highflyer_DSCF0972.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon - Highflyer DSCF0976",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_-_Highflyer_DSCF0976.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chile Haus abend 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Chile_Haus_abend_1.JPG",
+      "author": "Aiwok",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Blick von Osten.1.29132.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Blick_von_Osten.1.29132.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Depenau.29132.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Depenau.29132.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Fassade Burchardplatz.1.29133.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Fassade_Burchardplatz.1.29133.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Fassade Meßberg.29133.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Fassade_Me%C3%9Fberg.29133.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Fassade Pumpen.29133.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Fassade_Pumpen.29133.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Spitze.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Spitze.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Staffelgeschosse.1.29133.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Staffelgeschosse.1.29133.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chilehaus und Sprinkenhof (Hamburg-Altstadt).1.29133.29135.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_und_Sprinkenhof_(Hamburg-Altstadt).1.29133.29135.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg.Chilehaus.gesamt.luft.wmt",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg.Chilehaus.gesamt.luft.wmt.jpg",
+      "author": "Wolfgang Meinhart, Hamburg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg.Skylift.Kontorhausviertel.wmt",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg.Skylift.Kontorhausviertel.wmt.jpg",
+      "author": "Wolfgang Meinhart, Hamburg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg Chilehaus Fischertwiete",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Chilehaus_Fischertwiete.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2-DE Hamburg (measuredHeight)",
+      "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
