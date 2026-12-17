@@ -1,0 +1,119 @@
+{
+  "id": "rostock-kroepeliner-tor",
+  "file": "models/rostock-kroepeliner-tor.glb",
+  "detail": "models/rostock-kroepeliner-tor.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/rostock-kroepeliner-tor.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "city-gate",
+    "brick-gothic",
+    "historic",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Kröpeliner Tor at the west end of Kröpeliner Straße: Rostock's Brick Gothic gate tower of about 1270, raised around 1400 to 54 m, with white blind arches, four gables with roundels, corner pinnacles and a green copper spire.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock, Kröpeliner Tor -- 2024 -- 5290",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Kr%C3%B6peliner_Tor_--_2024_--_5290.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Kröpeliner Tor -- 2024 -- 5298",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Kr%C3%B6peliner_Tor_--_2024_--_5298.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Kröpeliner Tor -- 2024 -- 5295",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Kr%C3%B6peliner_Tor_--_2024_--_5295.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MK 36031 Kröpeliner Tor (Rostock)",
+      "url": "https://commons.wikimedia.org/wiki/File:MK_36031_Kr%C3%B6peliner_Tor_(Rostock).jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "MK 36030 Kröpeliner Tor (Rostock)",
+      "url": "https://commons.wikimedia.org/wiki/File:MK_36030_Kr%C3%B6peliner_Tor_(Rostock).jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock 2010-by-RaBoe-002",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_2010-by-RaBoe-002.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Rostock 2010-by-RaBoe-001",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_2010-by-RaBoe-001.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Kröpeliner Tor HRO",
+      "url": "https://commons.wikimedia.org/wiki/File:Kr%C3%B6peliner_Tor_HRO.JPG",
+      "author": "Sahnestueck1966m",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2019 - Kröpeliner Straße und Kröpeliner Tor am Abend",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_-_Kr%C3%B6peliner_Stra%C3%9Fe_und_Kr%C3%B6peliner_Tor_am_Abend.jpg",
+      "author": "Moahim",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Kröpeliner Tor 1999-07-08",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kr%C3%B6peliner_Tor_1999-07-08.jpg",
+      "author": "Roger W",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Kröpeliner Tor (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kr%C3%B6peliner_Tor",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

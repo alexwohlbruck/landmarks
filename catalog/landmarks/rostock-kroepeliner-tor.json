@@ -1,0 +1,21 @@
+{
+  "id": "rostock-kroepeliner-tor",
+  "name": "Kröpeliner Tor",
+  "model": "rostock-kroepeliner-tor",
+  "place": "rostock",
+  "lng": 12.1292081,
+  "lat": 54.0884533,
+  "bearing": -20.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1790663",
+  "replaces": [
+    "way/144151649",
+    "way/205407600",
+    "way/205407593",
+    "way/205407603",
+    "way/205407604",
+    "way/205407612",
+    "way/205407613"
+  ]
+}
