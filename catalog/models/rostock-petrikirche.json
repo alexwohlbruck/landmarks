@@ -1,0 +1,137 @@
+{
+  "id": "rostock-petrikirche",
+  "file": "models/rostock-petrikirche.glb",
+  "detail": "models/rostock-petrikirche.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/rostock-petrikirche.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick-gothic",
+    "historic",
+    "spire"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "St. Petri, the oldest of Rostock's parish churches: a Brick Gothic basilica on the Altstadt's eastern hill whose 117 m west tower carries a copper needle spire, rebuilt in 1994 after it burnt in 1942.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock, Petrikirche -- 2024 -- 5391",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Petrikirche_--_2024_--_5391.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Petrikirche -- 2024 -- 5395",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Petrikirche_--_2024_--_5395.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Petrikirche -- 2024 -- 5404",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Petrikirche_--_2024_--_5404.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Petrikirche Rostock Südansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_Rostock_S%C3%BCdansicht.jpg",
+      "author": "Josef Streichholz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Petrikirche Rostock Südostansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_Rostock_S%C3%BCdostansicht.jpg",
+      "author": "Josef Streichholz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Petrikirche Rostock Nordostansicht 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_Rostock_Nordostansicht_01.jpg",
+      "author": "Josef Streichholz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2018 - Petrikirche - Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:2018_-_Petrikirche_-_Rostock.jpg",
+      "author": "Moahim",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Petriviertel 2014-10-16",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Petriviertel_2014-10-16.jpg",
+      "author": "Schiwago",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hanseatic and university city of Rostock on the Baltic Sea. 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Hanseatic_and_university_city_of_Rostock_on_the_Baltic_Sea._07.jpg",
+      "author": "Torsten Behrens",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rostock St. Petri Turm",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_St._Petri_Turm.jpg",
+      "author": "Darkone",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Petrikirche Rostock Deutschland",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_Rostock_Deutschland.jpg",
+      "author": "David Henkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Petrikirche Rostock 20190808 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_Rostock_20190808_01.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Petrikirche (Rostock), 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_(Rostock),_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MK 36019 Petrikirche Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:MK_36019_Petrikirche_Rostock.jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Petrikirche (Rostock) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Petrikirche_(Rostock)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
