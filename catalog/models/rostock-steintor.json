@@ -1,0 +1,107 @@
+{
+  "id": "rostock-steintor",
+  "file": "models/rostock-steintor.glb",
+  "detail": "models/rostock-steintor.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/rostock-steintor.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-gate",
+    "renaissance",
+    "brick",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Steintor, Rostock's southern city gate of 1574-77 in the Dutch Renaissance manner: a brick gate house with a Renaissance portal, curved gables and the city's arms on the town side, a plain fortified field side, and a steep tiled roof under a copper cap and needle spire.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock, Steintor -- 2024 -- 5363",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Steintor_--_2024_--_5363.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Steintor -- 2024 -- 5367",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Steintor_--_2024_--_5367.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Steintor Rostock 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Steintor_Rostock_2011.jpg",
+      "author": "Felix König",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Steintor Rostock 20190808 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Steintor_Rostock_20190808_01.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Steintor Rostock 20190808 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Steintor_Rostock_20190808_02.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Steintor Rostock 20190808 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Steintor_Rostock_20190808_03.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Steintor Rostock 20190808 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Steintor_Rostock_20190808_04.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Steintor Rostock 2003 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Steintor_Rostock_2003_4.jpg",
+      "author": "Smiley.toerist",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Steintor (Rostock) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Steintor_(Rostock)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
