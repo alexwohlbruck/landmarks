@@ -1,0 +1,14 @@
+{
+  "id": "birkerod-gymnasium-slab",
+  "name": "Birkerød Gymnasium, slab building",
+  "model": "birkerod-gymnasium-slab",
+  "place": "birkerod",
+  "lng": 12.438511,
+  "lat": 55.837883,
+  "bearing": 43,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/9231304"
+  ]
+}

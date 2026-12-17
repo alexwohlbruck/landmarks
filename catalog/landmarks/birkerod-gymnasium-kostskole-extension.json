@@ -1,0 +1,14 @@
+{
+  "id": "birkerod-gymnasium-kostskole-extension",
+  "name": "Birkerød Gymnasium, Kostskole extension",
+  "model": "birkerod-gymnasium-kostskole-extension",
+  "place": "birkerod",
+  "lng": 12.4377725,
+  "lat": 55.8377151,
+  "bearing": 43,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/664376448"
+  ]
+}
