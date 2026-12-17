@@ -1,0 +1,18 @@
+{
+  "id": "rostock-darwineum",
+  "name": "Darwineum",
+  "model": "rostock-darwineum",
+  "place": "rostock",
+  "lng": 12.0775067,
+  "lat": 54.0790955,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q18019233",
+  "replaces": [
+    "way/177828402",
+    "way/177828400",
+    "way/599434003",
+    "way/599434004"
+  ]
+}
