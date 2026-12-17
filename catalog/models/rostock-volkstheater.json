@@ -1,0 +1,69 @@
+{
+  "id": "rostock-volkstheater",
+  "detail": "models/rostock-volkstheater.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Großes Haus of the Volkstheater Rostock on Patriotischer Weg: the 1908 restaurant and hall \"Philharmonie\", converted to a theatre in 1942-43 with a new stage house, and given its white, glass-banded foyer over the forecourt in 1975-77.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vorplatz Volkstheater Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Vorplatz_Volkstheater_Rostock.JPG",
+      "author": "MyRobotron",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wasserspiel Volkstheater Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserspiel_Volkstheater_Rostock.jpg",
+      "author": "MABE3333",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Volkstheater Rostock (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Volkstheater_Rostock",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-volkstheater.glb",
+  "source": "generators/rostock-volkstheater.ts"
+}
