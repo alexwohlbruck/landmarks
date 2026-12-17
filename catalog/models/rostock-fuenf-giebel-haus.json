@@ -1,0 +1,89 @@
+{
+  "id": "rostock-fuenf-giebel-haus",
+  "detail": "models/rostock-fuenf-giebel-haus.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "residential",
+    "commercial",
+    "gdr-architecture",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Fünf-Giebel-Haus (1986) on Universitätsplatz: a late-GDR housing and shop block in brick whose five tall shouldered gables recall the Hanseatic gabled houses, with shops under a white band and a white rendered corner house with a mansard roof at its west end.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock Universitaetsplatz 2011-02-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Universitaetsplatz_2011-02-12.jpg",
+      "author": "Schiwago",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Rostock Fünfgiebelhaus 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_F%C3%BCnfgiebelhaus_1.jpg",
+      "author": "Darkone",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "19860909040NR Rostock Universitätsplatz Fünfgiebelhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:19860909040NR_Rostock_Universit%C3%A4tsplatz_F%C3%BCnfgiebelhaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "19860909060NR Rostock Kröpeliner Straße 8-10 Fünfgiebelhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:19860909060NR_Rostock_Kr%C3%B6peliner_Stra%C3%9Fe_8-10_F%C3%BCnfgiebelhaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock 2010 - Fünfgiebelhaus - by-RaBoe 003",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_2010_-_F%C3%BCnfgiebelhaus_-_by-RaBoe_003.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1986-0502-011, Rostock, Universitätsplatz, \"Fünf-Giebel-Haus\"",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1986-0502-011,_Rostock,_Universit%C3%A4tsplatz,_%22F%C3%BCnf-Giebel-Haus%22.jpg",
+      "author": "Jürgen Sindermann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/rostock-fuenf-giebel-haus.glb",
+  "source": "generators/rostock-fuenf-giebel-haus.ts"
+}
