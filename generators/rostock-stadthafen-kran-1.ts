@@ -22,7 +22,8 @@
  *   on the landside leg, the cable reel, the rail bogies with their wheels
  *   and striped buffers, the cab's separate panes, the mast on the head.
  *
- * Frame: x east, y north, z up, metres; bearing 0 (the quay runs east-west,
+ * Frame: x along the quay, y across it, z up, metres; bearing 357.6 (the quay
+ * runs east-west on the UTM 33 grid, 2.36 degrees off true,
  * the water to the north). Origin: the slewing axis, on the quay. The
  * Warnow quay is the ground (2.2 m over the water in the DGM), elevation 0.
  *
@@ -51,7 +52,8 @@
  *   triangle with the waterside legs 10 m apart overall (8.7 m between centres) 2 m in from
  *   the quay edge and the inland foot 10.8 m further south; the slewing
  *   axis put at a third of the gauge from the waterside rail, where the
- *   legs meet. The quay edge runs due east-west, hence bearing 0.
+ *   legs meet. The quay edge runs due east-west on the orthophoto's UTM 33 grid, whose
+ *   north lies 2.36 degrees west of true north here, hence bearing 357.6.
  * - Surface model and bare earth, 1 m: © GeoBasis-DE/M-V, DOM1 (WCS
  *   https://www.geodaten-mv.de/dienste/dom_wcs) and DGM (WCS
  *   https://www.geodaten-mv.de/dienste/dgm_wcs): the quay at 2.2 m, the
@@ -445,8 +447,8 @@ if (import.meta.main && process.env.POSE) {
   await Bun.write(process.env.OUT!, writeGlb('pose', buildCrane(false, { slew, luff }).filter((l) => l.part.triangles > 0)))
 } else if (import.meta.main) {
   await saveLods('rostock-stadthafen-kran-1', 'TAKRAF-Kran 1, Stadthafen Rostock', buildCrane(false, PARKED), buildCrane(true, PARKED), {
-    frame: 'x east, y north, z up; metres; bearing 0; origin on the quay at the slewing axis',
+    frame: 'x along the quay (UTM 33 grid east), y grid north, z up; metres; bearing 357.6; origin on the quay at the slewing axis',
     anchor: [54.093091, 12.128549],
-    bearing: 0,
+    bearing: 357.6,
   })
 }

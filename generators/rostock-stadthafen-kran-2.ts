@@ -9,7 +9,8 @@
  * rostock-stadthafen-kran-1.ts (merge that one first). Writes
  * models/rostock-stadthafen-kran-2.glb and .detail.glb.
  *
- * Frame: x east, y north, z up, metres; bearing 0; origin on the quay at
+ * Frame: x along the quay, y across it, z up, metres; bearing 357.6 (the
+ * quay runs east-west on the UTM 33 grid, 2.36 degrees off true); origin on the quay at
  * the slewing axis. Anchor lng 12.128774, lat 54.093091: the axis 14.6 m
  * east of the west crane's (DOM1 column peaks; orthophoto: where the three
  * legs meet), 2.4 m south of OSM node/363321690.
@@ -25,7 +26,7 @@ import { buildCrane, PARKED } from './rostock-stadthafen-kran-1'
 import { saveLods } from './rostock-rathaus'
 
 await saveLods('rostock-stadthafen-kran-2', 'TAKRAF-Kran 2, Stadthafen Rostock', buildCrane(false, PARKED), buildCrane(true, PARKED), {
-  frame: 'x east, y north, z up; metres; bearing 0; origin on the quay at the slewing axis',
+  frame: 'x along the quay (UTM 33 grid east), y grid north, z up; metres; bearing 357.6; origin on the quay at the slewing axis',
   anchor: [54.093091, 12.128774],
-  bearing: 0,
+  bearing: 357.6,
 })

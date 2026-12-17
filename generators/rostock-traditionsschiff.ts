@@ -22,7 +22,9 @@
  *   the forecastle, the radar mast on the wheelhouse.
  *
  * Frame: x to starboard, y to the bow, z up, metres; model north (+y) is
- * turned to bearing 342.2, the hull's axis in the orthophoto (bow to the
+ * turned to bearing 339.8, the hull's axis in the orthophoto (grid bearing
+ * 342.2, less the 2.36 degrees by which UTM 33 grid north lies west of true
+ * north here; bow to the
  * north-north-west, the quay and the gangways on the port side). Origin:
  * the middle of the hull's length on its centre line, at the waterline.
  * Anchor lng 12.0865663, lat 54.141848 (orthophoto; the OSM outline is
@@ -408,7 +410,7 @@ function build(detail: boolean): Layer[] {
 }
 
 if (import.meta.main) await saveLods('rostock-traditionsschiff', 'Traditionsschiff Typ Frieden', build(false), build(true), {
-  frame: 'x starboard, y bow, z up; metres; bearing 342.2; origin on the centre line at the waterline, mid-length',
+  frame: 'x starboard, y bow, z up; metres; bearing 339.8; origin on the centre line at the waterline, mid-length',
   anchor: [54.141848, 12.0865663],
-  bearing: 342.2,
+  bearing: 339.8,
 })

@@ -9,8 +9,10 @@
  *   stairs, more roof vents, plant on the foyer terrace, the doors and
  *   gates of the brick block, its signs as plain panels.
  *
- * Frame: x toward compass 119 degrees (across the hall), y toward compass
- * 29 (along it, toward the railway), z up, metres; placed with bearing 29.
+ * Frame: x toward compass 116.6 degrees (across the hall), y toward compass
+ * 26.6 (along it, toward the railway), z up, metres; placed with bearing 26.6:
+ * the roof edges run at grid bearing 29 in the surface model, which is 26.6
+ * true, the UTM 33 grid north lying 2.36 degrees west of true north here.
  * Anchor lng 12.125537, lat 54.077217, the centroid of OSM way/33774475.
  *
  * One building: the city's multi-purpose and congress hall of 1979 (the
@@ -41,7 +43,7 @@
  *  - Surface model and bare earth, 1 m, © GeoBasis-DE/M-V 2024 (DOM1, WCS
  *    https://www.geodaten-mv.de/dienste/dom_wcs; DGM, WCS
  *    https://www.geodaten-mv.de/dienste/dgm_wcs): every height and the
- *    roof's plan, read in the model's frame (bearing 29, where the roof's
+ *    roof's plan, read in the model's frame (grid bearing 29, true 26.6, where the roof's
  *    long edges run straight). z = 0 is the north plaza, 16.6 m a.s.l.
  *    (the lowest ground under the outline; the ground under the hall's
  *    other sides is 2.0 m higher, the west plaza falling away from 2.0).
@@ -346,7 +348,7 @@ function build(detail: boolean): Layer[] {
 }
 
 await saveLods('rostock-stadthalle', 'Stadthalle Rostock', build(false), build(true), {
-  frame: 'x toward compass 119, y toward compass 29, z up; metres; bearing 29; origin on the ground at the anchor',
+  frame: 'x toward compass 116.6, y toward compass 26.6, z up; metres; bearing 26.6; origin on the ground at the anchor',
   anchor: [54.077217, 12.125537],
-  bearing: 29,
+  bearing: 26.6,
 })
