@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-cap-san-diego",
+  "name": "Cap San Diego",
+  "model": "hamburg-cap-san-diego",
+  "place": "hamburg",
+  "lng": 9.9762433,
+  "lat": 53.5431914,
+  "bearing": 298.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q858079",
+  "replaces": [
+    "way/137318607"
+  ]
+}
