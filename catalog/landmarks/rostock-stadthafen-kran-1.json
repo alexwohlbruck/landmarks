@@ -1,0 +1,12 @@
+{
+  "id": "rostock-stadthafen-kran-1",
+  "name": "TAKRAF-Kran 1 (West), Stadthafen",
+  "model": "rostock-stadthafen-kran-1",
+  "place": "rostock",
+  "lng": 12.128549,
+  "lat": 54.093091,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": []
+}

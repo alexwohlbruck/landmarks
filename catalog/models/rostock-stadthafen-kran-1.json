@@ -1,0 +1,84 @@
+{
+  "id": "rostock-stadthafen-kran-1",
+  "file": "models/rostock-stadthafen-kran-1.glb",
+  "detail": "models/rostock-stadthafen-kran-1.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/rostock-stadthafen-kran-1.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "crane",
+    "port-crane",
+    "harbour",
+    "industrial-heritage",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The western of the two light-blue TAKRAF level-luffing portal cranes kept as monuments on the Stadthafen quay in Rostock: a three-legged portal with rounded openings, a round slewing deck, a cream-yellow cab and machinery house on a square column, and a lattice jib parked nearly upright towards the land.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "TAKRAF-Kräne im Rostocker Stadthafen, 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:TAKRAF-Kr%C3%A4ne_im_Rostocker_Stadthafen,_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TAKRAF-Hafenkran-Rostock-2020",
+      "url": "https://commons.wikimedia.org/wiki/File:TAKRAF-Hafenkran-Rostock-2020.jpg",
+      "author": "Robin The Nagel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Two port cranes of Stadthafen Rostock upstream 2010-12-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Two_port_cranes_of_Stadthafen_Rostock_upstream_2010-12-28.jpg",
+      "author": "Grand-Duc",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Takraf cranes in Rostock Stadthafen 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Takraf_cranes_in_Rostock_Stadthafen_1.jpg",
+      "author": "Rimshot",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Takraf cranes in Rostock Stadthafen 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Takraf_cranes_in_Rostock_Stadthafen_2.jpg",
+      "author": "Rimshot",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Stadthafen TAKRAF-Kräne",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Stadthafen_TAKRAF-Kr%C3%A4ne.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fritz Reuter, Rostock, 2019 (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:Fritz_Reuter,_Rostock,_2019_(02).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM and DOP (Mecklenburg-Vorpommern)",
+      "url": "https://www.geodaten-mv.de/",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
