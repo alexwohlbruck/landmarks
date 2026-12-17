@@ -1,0 +1,117 @@
+{
+  "id": "hamburg-landungsbruecken",
+  "file": "models/hamburg-landungsbruecken.glb",
+  "detail": "models/hamburg-landungsbruecken.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-landungsbruecken.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "ferry-terminal",
+    "clock-tower",
+    "historic",
+    "port"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg, Blick von Steinwerder auf die St. Pauli-Landungsbrücken",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Blick_von_Steinwerder_auf_die_St._Pauli-Landungsbr%C3%BCcken.jpg",
+      "author": "Thoroe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg 20260815 St. Pauli-Landungsbrücken 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Pauli-Landungsbr%C3%BCcken_02.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Landungsbrücken (Hamburg-St. Pauli).1.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_(Hamburg-St._Pauli).1.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Landungsbrücken (Hamburg-St. Pauli).2.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_(Hamburg-St._Pauli).2.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Landungsbrücken (Hamburg-St. Pauli).3.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_(Hamburg-St._Pauli).3.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Landungsbrücken (Hamburg-St. Pauli).Pegelturm.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_(Hamburg-St._Pauli).Pegelturm.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Landungsbrücken building Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_building_Hamburg.jpg",
+      "author": "Steven Lek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landungsbrücken building Hamburg 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_building_Hamburg_3.jpg",
+      "author": "Steven Lek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Landungsbruecken",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Landungsbruecken.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, Blick von der Elbphilharmonie zu den St. Pauli Landungsbrücken",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Blick_von_der_Elbphilharmonie_zu_den_St._Pauli_Landungsbr%C3%BCcken.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg, Ehemaliges Abfertigungsgebäude der Landungsbrücken 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Ehemaliges_Abfertigungsgeb%C3%A4ude_der_Landungsbr%C3%BCcken_07.jpg",
+      "author": "Anastasiya Lvova",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landungsbrücken-HH-bei-Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken-HH-bei-Nacht.jpg",
+      "author": "Juicebable",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2-DE Hamburg (measuredHeight)",
+      "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
