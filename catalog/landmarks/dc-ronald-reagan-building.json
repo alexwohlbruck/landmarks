@@ -1,0 +1,15 @@
+{
+  "id": "dc-ronald-reagan-building",
+  "name": "Ronald Reagan Building and International Trade Center",
+  "model": "dc-ronald-reagan-building",
+  "place": "washington-area",
+  "lng": -77.03063398,
+  "lat": 38.89408301,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/66418949"
+  ],
+  "wikidata": "Q983772"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dc-john-a-wilson-building",
+  "name": "John A. Wilson Building",
+  "model": "dc-john-a-wilson-building",
+  "place": "washington-area",
+  "lng": -77.03133674011163,
+  "lat": 38.89500210504541,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/66418778"
+  ],
+  "wikidata": "Q3180858"
+}

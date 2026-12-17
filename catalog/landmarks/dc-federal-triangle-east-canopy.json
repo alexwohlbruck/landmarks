@@ -1,0 +1,14 @@
+{
+  "id": "dc-federal-triangle-east-canopy",
+  "name": "Federal Triangle east canopy",
+  "model": "dc-federal-triangle-east-canopy",
+  "place": "washington-area",
+  "lng": -77.02831714999999,
+  "lat": 38.89377235,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1238674768"
+  ]
+}
