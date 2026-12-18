@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-altonaer-rathaus",
+  "name": "Altonaer Rathaus",
+  "model": "hamburg-altonaer-rathaus",
+  "place": "hamburg",
+  "lng": 9.935406,
+  "lat": 53.547007,
+  "bearing": 0.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q444036",
+  "replaces": [
+    "relation/1161366"
+  ]
+}
