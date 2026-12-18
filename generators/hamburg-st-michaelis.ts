@@ -341,7 +341,9 @@ function build(detail: boolean) {
     o.forEach((a, i) => {
       const b = o[(i + 1) % o.length]
       const out: V3 = [b[1] - a[1], a[0] - b[0], 0]
-      poly(sand, [[a[0], a[1], BREAK_H - 0.25], [b[0], b[1], BREAK_H - 0.25], [b[0], b[1], BREAK_H + 0.05], [a[0], a[1], BREAK_H + 0.05]], out)
+      const lip: V3[] = [[a[0], a[1], BREAK_H - 0.25], [b[0], b[1], BREAK_H - 0.25], [b[0], b[1], BREAK_H + 0.05], [a[0], a[1], BREAK_H + 0.05]]
+      poly(sand, lip, out)
+      poly(sand, lip, [-out[0], -out[1], 0]) // its back stands above the upper roof
     })
   }
 
@@ -400,7 +402,7 @@ function build(detail: boolean) {
     for (const sy of [-1, 1]) for (const x of [-14, 24]) {
       const y = sy * (17.9 - BREAK - 1.2), h = BREAK_H + 1.2 * UPPER
       const f = face([x, y], [0, sy])
-      f.block(roof, 0, 1.6, h - 0.3, h + 1.6, 0.0, -2.5, null)
+      f.block(roof, 0, 1.6, h - 0.3, h + 1.6, 0.0, -2.5)
       f.pediment(roof, 0, 2.0, h + 1.6, h + 2.4, 0.1)
       f.disc(win, 0, h + 0.75, 0.5, 0.04, 10)
     }
@@ -447,7 +449,7 @@ function build(detail: boolean) {
     const f = face(w.a, out)
     for (const s of w.win) tallWindow(f, s, L < 7 ? 2.6 : WIN)
     for (const s of w.pil) {
-      f.block(brick, s, 1.4, PLINTH, CORN0, 0.35, 0, null)
+      f.block(brick, s, 1.4, detail ? PLINTH + 0.3 : PLINTH, CORN0, 0.35, 0, null)
       f.block(sand, s, 1.8, CORN0 - 1.3, CORN0, 0.55, 0) // capital
       if (detail) {
         f.block(sand, s, 1.7, PLINTH, PLINTH + 0.6, 0.5, 0) // base
@@ -503,17 +505,18 @@ function build(detail: boolean) {
     }
     const front = 0.8, back = -2.2
     poly(sand, prof.map(([s, h]) => f.P(c + s, h, front)), f.N)
-    for (let i = 1; i < prof.length; i++) {
-      const [s0, h0] = prof[i - 1], [s1, h1] = prof[i]
-      if (i === 1) continue
+    for (let i = 2; i <= prof.length; i++) {
+      // the edges round the profile (counter-clockwise), the last closing back to its start; the base stays open in the roof
+      const [s0, h0] = prof[i - 1], [s1, h1] = prof[i % prof.length]
       const nn: V3 = [f.t[0] * (h1 - h0), f.t[1] * (h1 - h0), -(s1 - s0)]
-      poly(sand, [f.P(c + s0, h0, front), f.P(c + s1, h1, front), f.P(c + s1, h1, back), f.P(c + s0, h0, back)], [-nn[0], -nn[1], -nn[2]])
+      poly(sand, [f.P(c + s0, h0, front), f.P(c + s1, h1, front), f.P(c + s1, h1, back), f.P(c + s0, h0, back)], nn)
     }
+    poly(sand, prof.map(([s, h]) => f.P(c + s, h, back)), [-f.N[0], -f.N[1], 0]) // the back, where it stands above the roof
     // Brick field and the lunette window.
     f.arch(brick, c, 9.4, EAVE - 0.2, EAVE + 1.4, front + 0.05, n)
     f.ring(sand, c, EAVE + 1.0, 2.6, 3.05, front + 0.1, 0, Math.PI, n)
     f.rect(sand, c, 6.1, EAVE - 0.2, EAVE + 1.0, front + 0.1)
-    f.arch(win, c, 5.2, EAVE, EAVE + 1.0, front + 0.12, n)
+    f.arch(win, c, 5.2, EAVE, EAVE + 1.0, front + 0.16, n)
   }
 
   // ===== The tower ==========================================================
@@ -546,7 +549,7 @@ function build(detail: boolean) {
       // The west portal, the tall window and St. Michael over the door.
       f.block(sand, c, 9.0, 0, 11.6, 1.4)
       f.block(sand, c, 10.0, 11.6, 12.6, 1.8)
-      f.arch(win, c, 3.4, 5.2, 7.0, 1.45)
+      f.arch(win, c, 3.4, 5.2, 7.0, 1.52)
       f.arch(copper, c, 3.4, 0.3, 5.2, 1.46, 2)
       tallWindow(face([XT - TW + 0.2, TW], [-1, 0]), c, 3.4, 16.0, 23.6)
       if (detail) {
@@ -592,7 +595,7 @@ function build(detail: boolean) {
       // A main face: two flat pilasters and a stack of openings between them.
       for (const k of [-1, 1]) {
         f.block(copper, c + k * 3.4, 1.9, 38.5, 62.0, 0.7, 0, null)
-        f.block(copper, c + k * 3.4, 2.4, 62.0, 63.3, 0.95, 0, null)
+        f.block(copper, c + k * 3.4, 2.4, 62.0, 63.3, 0.95, 0)
       }
       // The central stack: a proud frame with an arched opening, a balcony,
       // a pedimented window and a square one.
@@ -630,7 +633,7 @@ function build(detail: boolean) {
     const top = detail ? 68.5 : 68.6
     if (detail) {
       prism(copper, o, 68.25, 68.55, null); prism(copper, [...i].reverse(), 68.25, 68.55, null)
-      prism(copper, o, 67.3, 67.55, null)
+      prism(copper, o, 67.3, 67.55, null); prism(copper, [...o].reverse(), 67.3, 67.55, null)
       o.forEach((p, k) => {
         const q = o[(k + 1) % o.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), m = Math.max(2, Math.round(L / 0.9))
         for (let j = 0; j < m; j++) {
@@ -678,7 +681,7 @@ function build(detail: boolean) {
       // Hour marks as twelve small gold blocks inside the ring.
       for (let k = 0; k < 12; k++) {
         const u = 2 * Math.PI * k / 12
-        f.rect(gold, c + 2.8 * Math.cos(u), 0.35, CLOCK + 2.8 * Math.sin(u) - 0.35, CLOCK + 2.8 * Math.sin(u) + 0.35, 0.21)
+        f.rect(gold, c + 2.8 * Math.cos(u), 0.35, CLOCK + 2.8 * Math.sin(u) - 0.35, CLOCK + 2.8 * Math.sin(u) + 0.35, 0.24)
       }
       f.block(copper, c, 9.0, 68.3, 68.9, 0.2, 0)
     }

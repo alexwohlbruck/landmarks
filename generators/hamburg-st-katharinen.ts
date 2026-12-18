@@ -241,8 +241,8 @@ function build(detail: boolean) {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], out: XY = [t[1], -t[0]]
     const P = (s: number, h: number, d = 0): V3 => [a[0] + t[0] * s + out[0] * d, a[1] + t[1] * s + out[1] * d, h]
     const N: V3 = [out[0], out[1], 0]
-    const quad = (part: Part, s: number, w: number, h0: number, h1: number, d = 0.05) =>
-      poly(part, [P(s - w / 2, h0, d), P(s + w / 2, h0, d), P(s + w / 2, h1, d), P(s - w / 2, h1, d)], N)
+    const quad = (part: Part, s: number, w: number, h0: number, h1: number, d = 0.05, facing: V3 = N) =>
+      poly(part, [P(s - w / 2, h0, d), P(s + w / 2, h0, d), P(s + w / 2, h1, d), P(s - w / 2, h1, d)], facing)
     const pointed = (s: number, w: number, spring: number, d: number, n: number): V3[] => {
       const R = w, pts: V3[] = []
       for (let i = 0; i <= 2 * n; i++) {
@@ -347,7 +347,7 @@ function build(detail: boolean) {
     buttress(face([v[0] - t[0] * 0.75, v[1] - t[1] * 0.75], [v[0] + t[0] * 0.75, v[1] + t[1] * 0.75]), 0.75, 1.5, 1.8, 19.0)
   }
   // The eaves' cornice in brick, a copper drip over the east end's eave line.
-  for (const f of [fS, fN]) f.block(brick, f.L / 2, f.L, EAVE - 0.6, EAVE, 0.3, null)
+  for (const f of [fS, fN]) f.block(brick, f.L / 2, f.L, EAVE - 0.6, EAVE, 0.3) // topped: it stands proud of the roof's overhang
   for (const f of [fSE, fE, fNE]) f.block(copper, f.L / 2, f.L - 0.2, EAVE - 0.15, EAVE + 0.05, 0.35)
 
   // Windows: south over the annexes, north full height, the east end's tall lights.
@@ -367,7 +367,7 @@ function build(detail: boolean) {
     const f = face([W, N], [W, TY + TH])
     f.big(f.L / 2 + 0.4, 3.2, 5.0, 14.5, 3)
     f.lancet(win, f.L / 2 - 0.6, 0.9, 21.5, 23.8)
-    const tc: XY = [W - 1.0, TY + TH + 1.0]
+    const tc: XY = [W - 0.9, TY + TH + 0.9] // its flats sink 7 cm into the hall and tower walls
     prism(brick, ngon(tc[0], tc[1], 1.05, 8, Math.PI / 8), 0, 24.5, null)
     turnedN(copper, [[1.2, 24.5], [1.2, 24.9], [0.9, 25.2], [0.12, 27.4]], 8)
     for (const h of [6, 11, 16, 21]) face([tc[0] - 0.98, tc[1] + 0.4], [tc[0] - 0.98, tc[1] - 0.4]).quad(win, 0.4, 0.25, h, h + 0.9, 0.03)
@@ -412,7 +412,7 @@ function build(detail: boolean) {
     prism(brick, LINK, 0, 8.6, roof)
     const f = face([11.6, -16.4], [15.8, -16.4])
     f.quad(win, f.L / 2, f.L - 0.5, 0.2, 8.2)
-    if (detail) for (let k = 1; k < 4; k++) f.quad(stone, f.L * k / 4, 0.12, 0.2, 8.2, 0.08)
+    if (detail) for (let k = 1; k < 4; k++) f.quad(stone, f.L * k / 4, 0.12, 0.2, 8.2, 0.11)
   }
   {
     // The hipped parish building at the south-east.
@@ -445,7 +445,7 @@ function build(detail: boolean) {
   // ===== The tower ==========================================================
   const T0 = TX - TH, T1 = TX + TH, U0 = TY - TH, U1 = TY + TH
   prism(brick, rect(T0, T1, U0, U1), 0, SQ_TOP - 0.9, null)
-  prism(stone, rect(T0 - 0.35, T1 + 0.35, U0 - 0.35, U1 + 0.35), SQ_TOP - 0.9, SQ_TOP, null)
+  prism(stone, rect(T0 - 0.35, T1 + 0.35, U0 - 0.35, U1 + 0.35), SQ_TOP - 0.9, SQ_TOP, copper) // closed on top in copper, like the broaches: the strips beside the octagon
   prism(brick, rect(T0 - 0.1, T1 + 0.1, U0 - 0.1, U1 + 0.1), 30.0, 30.4, null) // a string course
   const tS = face([T0, U0], [T1, U0]), tE = face([T1, U0], [T1, U1]), tN = face([T1, U1], [T0, U1]), tW = face([T0, U1], [T0, U0])
   for (const f of [tS, tN, tW, tE]) {
@@ -503,14 +503,14 @@ function build(detail: boolean) {
     const isCard = Math.abs(Math.sin(2 * mid)) < 0.3
     if (isCard) {
       f.disc(copper, f.L / 2, 50.6, 1.75, 0.08)
-      f.ring(gilt, f.L / 2, 50.6, 1.5, 1.75, 0.1)
+      f.ring(gilt, f.L / 2, 50.6, 1.5, 1.75, 0.14)
       f.ring(stone, f.L / 2, 50.6, 1.75, 2.0, 0.06)
       // the hands
-      f.quad(gilt, f.L / 2 - 0.35, 0.8, 50.5, 50.7, 0.12)
-      f.quad(gilt, f.L / 2, 0.14, 50.6, 51.85, 0.12)
+      f.quad(gilt, f.L / 2 - 0.35, 0.8, 50.5, 50.7, 0.14)
+      f.quad(gilt, f.L / 2, 0.14, 50.6, 51.85, 0.14)
       f.quad(win, f.L / 2, 0.9, 53.0, 53.8)
     } else {
-      f.arched(win, f.L / 2, 0.9, 51.0, 52.9, 0.06)
+      f.arched(win, f.L / 2, 0.9, 51.0, 52.9, detail ? 0.1 : 0.06)
       if (detail) f.arched(stone, f.L / 2, 1.3, 50.7, 52.9, 0.04)
       f.quad(win, f.L / 2, 0.8, 47.8, 48.7)
     }
@@ -540,20 +540,24 @@ function build(detail: boolean) {
       const nx = ux / L, ny = uy / L, tx = -ny, ty = nx, w = 0.6, d = 0.8
       const q: XY[] = [[x - tx * w - nx * d, y - ty * w - ny * d], [x - tx * w, y - ty * w], [x + tx * w, y + ty * w], [x + tx * w - nx * d, y + ty * w - ny * d]]
       // counter-clockwise
-      prism(copper, q.reverse() as XY[], h0 + bal, hOpen, null)
+      prism(copper, q, h0 + bal, hOpen, null)
     }
     // The arch heads: a band over each opening, cut as an arch in the detail model.
     const spring = hOpen - 1.0
     for (let k = 0; k < 8; k++) {
-      const f = face(C[k], C[(k + 1) % 8])
+      const f = face(C[k], C[(k + 1) % 8]), inward: V3 = [-f.N[0], -f.N[1], 0]
       if (detail) {
         const n = 6, w = f.L - 1.2, pts: V3[] = []
         for (let i = 0; i <= n; i++) pts.push(f.P(f.L / 2 + (w / 2) * Math.cos(Math.PI * i / n), spring - 0.6 + (w / 2) * 0.55 * Math.sin(Math.PI * i / n), 0))
-        poly(copper, [f.P(f.L / 2 + w / 2, hOpen, 0), ...pts, f.P(f.L / 2 - w / 2, hOpen, 0)].reverse(), f.N)
+        const head = [f.P(f.L / 2 + w / 2, hOpen, 0), ...pts, f.P(f.L / 2 - w / 2, hOpen, 0)].reverse()
+        poly(copper, head, f.N)
+        poly(copper, head, inward)
         const inner = face(oct(a - 0.65)[k], oct(a - 0.65)[(k + 1) % 8])
         inner.quad(copper, inner.L / 2, inner.L, spring - 0.2, hOpen, 0)
+        inner.quad(copper, inner.L / 2, inner.L, spring - 0.2, hOpen, 0, inward)
       } else {
         f.quad(copper, f.L / 2, f.L, spring - 0.3, hOpen, 0)
+        f.quad(copper, f.L / 2, f.L, spring - 0.3, hOpen, 0, inward)
       }
     }
     // The dark core, with the bells.
