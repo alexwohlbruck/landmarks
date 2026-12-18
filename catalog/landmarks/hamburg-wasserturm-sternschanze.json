@@ -1,0 +1,16 @@
+{
+  "id": "hamburg-wasserturm-sternschanze",
+  "name": "Wasserturm im Sternschanzenpark",
+  "model": "hamburg-wasserturm-sternschanze",
+  "place": "hamburg",
+  "lng": 9.970682,
+  "lat": 53.564686,
+  "bearing": 29.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2231068",
+  "replaces": [
+    "way/23651222",
+    "way/649291784"
+  ]
+}

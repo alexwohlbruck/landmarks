@@ -1,0 +1,99 @@
+{
+  "id": "hamburg-wasserturm-sternschanze",
+  "file": "models/hamburg-wasserturm-sternschanze.glb",
+  "detail": "models/hamburg-wasserturm-sternschanze.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-wasserturm-sternschanze.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "hotel",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wasserturm Sternschanze (Hamburg-Sternschanze).1.19117.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Sternschanze_(Hamburg-Sternschanze).1.19117.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wasserturm Sternschanze (Hamburg-Sternschanze).2.19117.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Sternschanze_(Hamburg-Sternschanze).2.19117.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2018-04-23 Hamburg-7100",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-04-23_Hamburg-7100.jpg",
+      "author": "Olaf Kosinsky",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2018-04-23 Hamburg-7102",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-04-23_Hamburg-7102.jpg",
+      "author": "Olaf Kosinsky",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Mövenpick Hotel Hamburg im Wasserturm im Sternschanzenpark-123725438",
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%B6venpick_Hotel_Hamburg_im_Wasserturm_im_Sternschanzenpark-123725438.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mövenpick Hotel Hamburg im Wasserturm im Sternschanzenpark-171300416",
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%B6venpick_Hotel_Hamburg_im_Wasserturm_im_Sternschanzenpark-171300416.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg wieza Sternschanze 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_wieza_Sternschanze_5.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sternschanze - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Sternschanze_-_panoramio.jpg",
+      "author": "Sebastian “sebrem” B.",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schanzenturm Glasanbau",
+      "url": "https://commons.wikimedia.org/wiki/File:Schanzenturm_Glasanbau.jpg",
+      "author": "Grünheid",
+      "license": "Public domain"
+    },
+    {
+      "title": "Movenpick, Hamburg (1X7A3593)",
+      "url": "https://commons.wikimedia.org/wiki/File:Movenpick,_Hamburg_(1X7A3593).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV, Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0)",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
