@@ -1,0 +1,93 @@
+{
+  "id": "hamburg-koehlbrandbruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "cable-stayed-bridge",
+    "harbour",
+    "viaduct"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/hamburg-koehlbrandbruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q520613",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Köhlbrandbrücke Ansicht Neuhof 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hlbrandbr%C3%BCcke_Ansicht_Neuhof_01.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köhlbrandbrücke Ostpylon.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hlbrandbr%C3%BCcke_Ostpylon.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißlufftballon DSCF7590.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Flufftballon_DSCF7590.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißlufftballon DSCF7600.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Flufftballon_DSCF7600.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Köhlbrandbrücke (Hamburg).3.phb.ajb.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hlbrandbr%C3%BCcke_(Hamburg).3.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg 2024 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_2024_2.jpg",
+      "author": "Berlinschneid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HP L4324.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:HP_L4324.JPG",
+      "author": "Alchemist-hp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Phb dt 8043 Breslauer Str.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Phb_dt_8043_Breslauer_Str.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köhlbrandbrücke-Nacht-(Hamburg)-msu-2021-4815.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hlbrandbr%C3%BCcke-Nacht-(Hamburg)-msu-2021-4815.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digitale Orthophotos (DOP) 2024 Hamburg",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "file": "models/hamburg-koehlbrandbruecke.glb",
+  "source": "generators/hamburg-koehlbrandbruecke.ts"
+}
