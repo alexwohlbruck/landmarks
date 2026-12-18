@@ -1,0 +1,88 @@
+{
+  "id": "hamburg-planetarium",
+  "file": "models/hamburg-planetarium.glb",
+  "detail": "models/hamburg-planetarium.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-planetarium.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "planetarium",
+    "historic",
+    "brick",
+    "park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Planetarium hh mai2023 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Planetarium_hh_mai2023_05.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Planetarium hh mai2023 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Planetarium_hh_mai2023_01.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Planetarium hh mai2023 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Planetarium_hh_mai2023_08.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Luftbild Wasserturm Winterhude 64m Bj 1916 ab 1930 Planetarium Hamburg - Foto Wolfgang Pehlemann DSC08411",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Wasserturm_Winterhude_64m_Bj_1916_ab_1930_Planetarium_Hamburg_-_Foto_Wolfgang_Pehlemann_DSC08411.jpg",
+      "author": "Wolfgang Pehlemann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Planetarium (Hamburg-Winterhude).21233.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Planetarium_(Hamburg-Winterhude).21233.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Planetarium Seite",
+      "url": "https://commons.wikimedia.org/wiki/File:Planetarium_Seite.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Planetarium(Hamburg)-2025-09-msu---",
+      "url": "https://commons.wikimedia.org/wiki/File:Planetarium(Hamburg)-2025-09-msu---.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Planetarium im Stadtpark in Hamburg-Winterhude 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Planetarium_im_Stadtpark_in_Hamburg-Winterhude_2.jpg",
+      "author": "Claus-Joachim Dickow",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV, Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0)",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
