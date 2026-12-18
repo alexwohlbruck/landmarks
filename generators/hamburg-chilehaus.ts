@@ -34,6 +34,9 @@
  *   pavilions, the stair towers and the two portals. The Polizeiwache
  *   Klingberg (way/59528563, 59528560, 800458960 and its gables) is a
  *   separate 1906 building the Chilehaus wraps round; it is not modelled.
+ *   The walls against it stand 0.8 m back from its outline, without
+ *   windows or eaves, so the map's 1.5 m coverage cells don't count the
+ *   station as under the model (overlap.ts).
  * - Hamburg LoD2-DE building model, Freie und Hansestadt Hamburg, LGV,
  *   Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0),
  *   https://api.hamburg.de/datasets/v1/lod2_hamburg: measuredHeight
@@ -89,12 +92,13 @@
  *   "Fischertwiete" 0.68 of the gate block's.
  * - Which fronts step back how often: OSM's tier parts (three steps on the
  *   south and east, two on the north-west), each about 1.6 m deep (OSM and
- *   the orthophoto). The bow: over the last 22 m five thin slices lift the
- *   main cornice and each setback a growing share of the way to the top,
- *   so every eave line sweeps up to the point and the setbacks squeeze
- *   together; the last 3 m is a sheer knife-edge from the pavement to the
- *   top (31.3 m, LoD2's highest point, so the point is not drawn higher
- *   than the gate and core blocks),
+ *   the orthophoto). The bow: over the last 20 m it is drawn as a fan:
+ *   the main cornice and each setback's eave rise on an easing curve
+ *   (share (d/20)^1.5 of their own height left) to the tip, and each
+ *   setback's inset shrinks to nothing there, so every eave line and
+ *   terrace runs into the top of one sheer knife-edge (31.3 m, LoD2's
+ *   highest point, so the point is not drawn higher than the gate and
+ *   core blocks),
  *   from "Blick von Osten", "Spitze" and the night photo; OSM's first-tier
  *   part stops short of it, which the photos contradict.
  * - Estimated from the photos: the base cornice 5.8 m over the lowest
@@ -376,7 +380,11 @@ type Block = {
   low?: boolean
   /** Draw every inner wall (the prow's slices, whose neighbours step differently). */
   seal?: boolean
+  /** The bow's outline: classified, but built by bowFan. */
+  bow?: boolean
 }
+const BOW_D = 20
+let BOW: { tip: XY; ax: XY; ring: XY[] }
 
 const tiers = (n: number, steps = [0, STEP, 2 * STEP, 3 * STEP]) => ({ levels: TIER.slice(0, n + 1), steps: steps.slice(0, n + 1) })
 
@@ -396,20 +404,11 @@ const blocks: Block[] = []
   const u = (v: XY): XY => { const L = Math.hypot(v[0], v[1]); return [v[0] / L, v[1] / L] }
   const e1 = u([s[0] - tip[0], s[1] - tip[1]]), e2 = u([nn[0] - tip[0], nn[1] - tip[1]])
   const ax = u([e1[0] + e2[0], e1[1] + e2[1]])
-  // The bow: over the last 22 m every eave sweeps up to the point. Each
-  // thin slice lifts its cornice and setbacks a share f of the way to the
-  // top (f grows toward the tip), so the eave lines rise in small steps and
-  // the setbacks squeeze together; the last 3 m is a sheer knife-edge from
-  // the pavement to the top, where the copper eaves meet.
-  const at = (d: number): XY => [tip[0] + ax[0] * d, tip[1] + ax[1] * d]
-  const band = (d0: number, d1: number) => clip(clip(east, at(d0), ax), at(d1), [-ax[0], -ax[1]])
-  const cuts = [3, 6.5, 10, 14, 18, 22]
-  blocks.push({ ring: clip(east, at(cuts[cuts.length - 1]), ax), ...tiers(3) })
-  for (let i = 0; i + 1 < cuts.length; i++) {
-    const f = 1 - (cuts[i] + cuts[i + 1]) / 2 / 24
-    blocks.push({ ring: band(cuts[i], cuts[i + 1]), levels: TIER.map((z) => z + f * (TOP - z)), steps: [0, STEP, 2 * STEP, 3 * STEP].map((v) => v * (1 - f * 0.6)), seal: true })
-  }
-  blocks.push({ ring: clip(east, at(cuts[0]), [-ax[0], -ax[1]]), levels: [TOP], steps: [0], seal: true })
+  // The bow (last BOW_D m): drawn on its own as a fan (see bowFan); here
+  // only its outline, so the rest's cut edge counts as inner.
+  BOW = { tip, ax, ring: ccw(clip(east, [tip[0] + ax[0] * BOW_D, tip[1] + ax[1] * BOW_D], [-ax[0], -ax[1]])) }
+  blocks.push({ ring: clip(east, [tip[0] + ax[0] * BOW_D, tip[1] + ax[1] * BOW_D], ax), ...tiers(3) })
+  blocks.push({ ring: BOW.ring, ...tiers(3), bow: true })
 }
 for (const id of ['59528553', '59528554', '59528561', '59528556']) blocks.push({ ring: OSM[id], ...tiers(3) })
 blocks.push({ ring: OSM['407388546'], ...tiers(2) })
@@ -439,24 +438,27 @@ gateWing(OSM['59528564'], [-28.0, 32.25], [-27.44, 17.99], [-11.55, 32.7], [-11.
 for (const b of blocks) b.ring = ccw(b.ring)
 
 // ===== Edge classes =======================================================
-type Kind = 'street' | 'court' | 'inner'
+/** party: a wall against the Polizeiwache (no eave over it, no windows). */
+type Kind = 'street' | 'court' | 'inner' | 'party'
 const blockers = [OSM.wache, OSM.wache2]
+const PARTY_GAP = 0.8
 function classify(b: Block): Kind[] {
   const r = b.ring
   return r.map((a, i) => {
     const c = r[(i + 1) % r.length], { L, o } = along(a, c)
     if (L < 1e-3) return 'inner'
-    let inner = 0, court = 0
+    let inner = 0, court = 0, party = 0
     for (const f of [0.25, 0.5, 0.75]) {
       const p: XY = [a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f]
       const probe: XY = [p[0] + o[0] * 0.6, p[1] + o[1] * 0.6]
       if (blocks.some((q) => q !== b && !q.low && pointIn(probe, q.ring))) { inner++; continue }
+      if (blockers.some((q) => pointIn(probe, q))) { party++; continue }
       for (let d = 1.5; d < 60; d += 1) {
         const x: XY = [p[0] + o[0] * d, p[1] + o[1] * d]
         if (blocks.some((q) => !q.low && pointIn(x, q.ring)) || blockers.some((q) => pointIn(x, q))) { court++; break }
       }
     }
-    return inner >= 2 ? 'inner' : court >= 2 ? 'court' : 'street'
+    return inner >= 2 ? 'inner' : party >= 1 ? 'party' : court >= 2 ? 'court' : 'street'
   })
 }
 const kinds = new Map(blocks.map((b) => [b, classify(b)]))
@@ -493,9 +495,14 @@ function build(detail: boolean) {
     return rows
   }
 
+  bowFan()
   for (const b of blocks) {
+    if (b.bow) continue
     const kinds0 = kinds.get(b)!
-    const rings = b.steps.map((s) => (s ? untangle(offset(b.ring, kinds0.map((k) => (k === 'street' ? s : 0))), kinds0) : Object.assign([...b.ring], { tags: kinds0 })))
+    // walls against the Polizeiwache stand PARTY_GAP back from its outline,
+    // so the map's 1.5 m coverage cells along it don't count it as covered
+    const party = kinds0.some((k) => k === 'party')
+    const rings = b.steps.map((s) => (s || party ? untangle(offset(b.ring, kinds0.map((k) => (k === 'street' ? s : k === 'party' ? PARTY_GAP : 0))), kinds0) : Object.assign([...b.ring], { tags: kinds0 })))
     const z0s = [b.from ?? 0, ...b.levels.slice(0, -1)]
 
     b.levels.forEach((z1, k) => {
@@ -510,6 +517,7 @@ function build(detail: boolean) {
           const mid: XY = [(a[0] + c[0]) / 2 + along(a, c).o[0] * 0.6, (a[1] + c[1]) / 2 + along(a, c).o[1] * 0.6]
           const nb = blocks.find((q) => q !== b && !q.low && pointIn(mid, q.ring))
           const alike = nb && nb.levels.length === b.levels.length && nb.steps.every((v, j) => Math.abs(v - b.steps[j]) < 0.01)
+          if (nb?.bow) continue
           if (k === 0 && nb?.from) wall(brick, a, c, 0, nb.from)
           else if (k > 0 && !alike) wall(brick, a, c, z0, z1)
           else if (!nb || ((b.seal || nb.seal) && !alike)) wall(brick, a, c, z0, z1)
@@ -520,7 +528,7 @@ function build(detail: boolean) {
       cap(roof, r, z1)
 
       // eaves: where the next span steps back, and round the top
-      const eave = kind.map((kd, i) => kd !== 'inner' && (top || stepUp(i)))
+      const eave = kind.map((kd, i) => kd !== 'inner' && kd !== 'party' && (top || stepUp(i)))
       if (eave.some(Boolean)) {
         const out = offset(r, eave.map((e) => (e ? -0.6 : 0))), inn = offset(r, eave.map((e) => (e ? (top ? 0.6 : 0.95) : 0)))
         const zt = z1 + 0.14, zb = z1 - 0.5
@@ -546,7 +554,7 @@ function build(detail: boolean) {
 
       // windows
       for (let i = 0; i < n; i++) {
-        if (kind[i] === 'inner') continue
+        if (kind[i] === 'inner' || kind[i] === 'party') continue
         const a = r[i], c = r[(i + 1) % n], { L } = along(a, c)
         if (L < 1.7) continue
         // courtyards, seen only from above: two bays to a panel in the low model
@@ -623,6 +631,76 @@ function build(detail: boolean) {
       poly(brick, [V(fa, 0), V(ba, 0), V(ba, g.spring), V(fa, g.spring)], ua)
       poly(brick, [V(fb, 0), V(bb, 0), V(bb, g.spring), V(fb, g.spring)], ub)
     }
+  }
+
+  // ----- the bow as a fan: over the last BOW_D m each eave rises along an
+  // ease to the tip at TOP and each setback's inset shrinks to nothing, so
+  // all the green lines run into the top of one sheer knife-edge
+  function bowFan() {
+    const { tip, ax, ring } = BOW
+    const dist = (p: XY) => (p[0] - tip[0]) * ax[0] + (p[1] - tip[1]) * ax[1]
+    // the outline from the cut's south end round the tip to its north end
+    const n0 = ring.length
+    let cutI = 0
+    for (let i = 0; i < n0; i++) {
+      const a = ring[i], c = ring[(i + 1) % n0]
+      if (Math.abs(dist(a) - BOW_D) < 0.05 && Math.abs(dist(c) - BOW_D) < 0.05) cutI = i
+    }
+    const line: XY[] = []
+    for (let j = 1; j <= n0; j++) line.push(ring[(cutI + j) % n0]) // from the cut's far end, round, to its near end
+    // subdivide so the eases curve
+    const pts: XY[] = [line[0]]
+    for (let i = 0; i + 1 < line.length; i++) {
+      const a = line[i], c = line[i + 1], L = Math.hypot(c[0] - a[0], c[1] - a[1]), m = Math.max(1, Math.ceil(L / 3))
+      for (let j = 1; j <= m; j++) pts.push([a[0] + (c[0] - a[0]) * j / m, a[1] + (c[1] - a[1]) * j / m])
+    }
+    const n = pts.length
+    const g = pts.map((p) => Math.min(1, Math.max(0, dist(p) / BOW_D)) ** 1.5)
+    // inward normals: per point, the mean of its edges' (ends: their edge's)
+    const en = pts.slice(0, -1).map((a, i) => { const c = pts[i + 1], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; return [-(c[1] - a[1]) / L, (c[0] - a[0]) / L] as XY })
+    const nr = pts.map((_, i) => {
+      if (i === 0) return en[0]
+      if (i === n - 1) return en[n - 2]
+      const a = en[i - 1], b = en[i], c = 1 + a[0] * b[0] + a[1] * b[1]
+      return c > 0.3 ? [(a[0] + b[0]) / c, (a[1] + b[1]) / c] as XY : b
+    })
+    const steps = [0, STEP, 2 * STEP, 3 * STEP]
+    const Q = steps.map((st) => pts.map((p, i) => [p[0] + nr[i][0] * st * g[i], p[1] + nr[i][1] * st * g[i]] as XY))
+    const Z = TIER.map((t) => g.map((gi) => TOP - gi * (TOP - t)))
+    const V = (p: XY, z: number): V3 => [p[0], p[1], z]
+    for (let k = 0; k < 4; k++) {
+      for (let i = 0; i + 1 < n; i++) {
+        const a = Q[k][i], c = Q[k][i + 1]
+        if (Math.hypot(c[0] - a[0], c[1] - a[1]) < 1e-3) continue
+        const lo = (j: number) => (k === 0 ? 0 : Z[k - 1][j])
+        // the wall (outward to the right of a→c on the counter-clockwise ring)
+        const o: V3 = [-en[i][0], -en[i][1], 0]
+        poly(brick, [V(a, lo(i)), V(c, lo(i + 1)), V(c, Z[k][i + 1]), V(a, Z[k][i])].filter((v, j, q) => j === 0 || Math.abs(v[2] - q[j - 1][2]) > 1e-4 || v[0] !== q[j - 1][0]), o)
+        // the terrace in front of the next tier (or the top), sloped along
+        if (k < 3) poly(roof, [V(a, Z[k][i]), V(c, Z[k][i + 1]), V(Q[k + 1][i + 1], Z[k][i + 1]), V(Q[k + 1][i], Z[k][i])], [0, 0, 1])
+        // the copper eave
+        const out = (p: XY, j: number, d: number): V3 => [p[0] - nr[j][0] * d, p[1] - nr[j][1] * d, Z[k][j] + 0.14]
+        poly(green, [V(a, Z[k][i] - 0.5), V(c, Z[k][i + 1] - 0.5), out(c, i + 1, 0.6), out(a, i, 0.6)], [o[0], o[1], 0.6])
+        // windows: one bay a segment, rows clipped under this tier's eave
+        const L = Math.hypot(c[0] - a[0], c[1] - a[1])
+        if (L < 1.7) continue
+        const top = Math.min(Z[k][i], Z[k][i + 1]) - 0.45
+        const rows: [number, number][] = k === 0
+          ? [...mainRows(), ...upperRows(TOP)].map((r) => [r[0], Math.min(r[1], top)] as [number, number])
+          : [[Math.max(Z[k - 1][i], Z[k - 1][i + 1]) + 0.55, top]]
+        const pw = Math.min(1.3, L - 0.5)
+        for (const s of bays(L, BAY, 0.4)) for (const [r0, r1] of rows) if (r1 - r0 > 1.0) panel(win, a, c, s - pw / 2, s + pw / 2, r0, r1)
+        // arcade arches along the ground, clear of the portals at the tip
+        if (k === 0 && dist(a) > 9 && dist(c) > 9) {
+          const w = Math.min(3.0, L - 0.8)
+          archPanel(door, a, c, L / 2, w, ground(a[0], a[1]), BASE - 0.55 - w / 2, 0.05, detail ? 8 : 5)
+        }
+      }
+    }
+    // the top: inside the last setback, rising to the tip
+    const topRing = Q[3]
+    const zAt = new Map(topRing.map((p, i) => [p.join(','), Z[3][i]]))
+    for (const [a, b, c] of earcut(ccw(topRing))) roof.tri(V(a, zAt.get(a.join(',')) ?? TOP), V(b, zAt.get(b.join(',')) ?? TOP), V(c, zAt.get(c.join(',')) ?? TOP))
   }
 
   // ----- the raised block over the south gate, the core block behind the point
