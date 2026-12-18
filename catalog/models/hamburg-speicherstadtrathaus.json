@@ -1,0 +1,89 @@
+{
+  "id": "hamburg-speicherstadtrathaus",
+  "file": "models/hamburg-speicherstadtrathaus.glb",
+  "detail": "models/hamburg-speicherstadtrathaus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-speicherstadtrathaus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "historic",
+    "historicism",
+    "neo-renaissance",
+    "clock-tower",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg, Barkassenfahrt NIK 3206",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Barkassenfahrt_NIK_3206.jpg",
+      "author": "Nightflyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "1072 Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:1072_Hamburg.JPG",
+      "author": "Spyrosdrakopoulos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1069 Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:1069_Hamburg.JPG",
+      "author": "Spyrosdrakopoulos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bei St. Annen 1 HHLA-Verwaltung",
+      "url": "https://commons.wikimedia.org/wiki/File:Bei_St._Annen_1_HHLA-Verwaltung.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg - Speicherstadtrathaus (2019)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Speicherstadtrathaus_(2019).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hafenrathaus Speicherstadt 2013 10-40-35",
+      "url": "https://commons.wikimedia.org/wiki/File:Hafenrathaus_Speicherstadt_2013_10-40-35_Germany_Hamburg-HafenCity.jpg",
+      "author": "Hansueli Krapf",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg, Speicherstadt, Hamburger Hafen und Logistik AG -- 2016 -- 2979",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Hamburger_Hafen_und_Logistik_AG_--_2016_--_2979.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HamburgerHafenLogistikAG-pjt",
+      "url": "https://commons.wikimedia.org/wiki/File:HamburgerHafenLogistikAG-pjt.jpg",
+      "author": "Pjt56",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
