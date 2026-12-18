@@ -193,7 +193,7 @@ function build(detail: boolean) {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], out: XY = [t[1], -t[0]]
     const P = (s: number, h: number, d = 0): V3 => [a[0] + t[0] * s + out[0] * d, a[1] + t[1] * s + out[1] * d, h]
     const N: V3 = [out[0], out[1], 0]
-    const quad = (part: Part, s: number, w: number, h0: number, h1: number, d = 0.05) =>
+    const quad = (part: Part, s: number, w: number, h0: number, h1: number, d = 0.06) =>
       poly(part, [P(s - w / 2, h0, d), P(s + w / 2, h0, d), P(s + w / 2, h1, d), P(s - w / 2, h1, d)], N)
     /** A pointed arch outline from the left springing over the apex to the right one. */
     const pointed = (s: number, w: number, spring: number, d: number, n: number): V3[] => {
@@ -232,7 +232,7 @@ function build(detail: boolean) {
       const r = w * 0.2, c = spring + w * 0.45, n = 10
       for (let i = 0; i < n; i++) {
         const u = 2 * Math.PI * i / n, v = 2 * Math.PI * (i + 1) / n
-        poly(stone, [P(s + r * Math.cos(u), c + r * Math.sin(u), 0.1), P(s + (r + 0.22) * Math.cos(u), c + (r + 0.22) * Math.sin(u), 0.1), P(s + (r + 0.22) * Math.cos(v), c + (r + 0.22) * Math.sin(v), 0.1), P(s + r * Math.cos(v), c + r * Math.sin(v), 0.1)], N)
+        poly(stone, [P(s + r * Math.cos(u), c + r * Math.sin(u), 0.12), P(s + (r + 0.22) * Math.cos(u), c + (r + 0.22) * Math.sin(u), 0.12), P(s + (r + 0.22) * Math.cos(v), c + (r + 0.22) * Math.sin(v), 0.12), P(s + r * Math.cos(v), c + r * Math.sin(v), 0.12)], N)
       }
     }
     /**
@@ -250,7 +250,7 @@ function build(detail: boolean) {
         const m = i[k], c = P(s, spring, D / 2)
         poly(brick, [i[k], i[k + 1], oi[k + 1], oi[k]], [c[0] - m[0], c[1] - m[1], c[2] - m[2]])
       }
-      block(stone, s, w + 2 * R + 0.2, h0 - 0.35, h0, D + 0.1)
+      block(stone, s, w + 2 * R + 0.2, h0 - 0.35, h0, D + 0.12)
       lancet(win, s, w, h0, spring, 0.06)
       tracery(s, w, h0, spring, lights)
     }
@@ -311,10 +311,10 @@ function build(detail: boolean) {
     }
     if (detail) {
       // A row of blind arches along the gable's foot and a stepped niche under the windows.
-      for (let i = 0; i < 6; i++) f.arched(spire, 0.7 + i * (w - 1.4) / 5, 0.5, eave + 0.4, eave + 1.1, 0.05, 4)
+      for (let i = 0; i < 6; i++) f.arched(spire, 0.7 + i * (w - 1.4) / 5, 0.5, eave + 0.4, eave + 1.1, 0.06, 4)
       f.lancet(spire, w / 2, 0.6, eave + 4.6, eave + 5.6, 0.06)
     }
-    f.quad(stone, w / 2, w - 0.4, eave - 0.1, eave + 0.15, 0.08)
+    f.quad(stone, w / 2, w - 0.4, eave - 0.1, eave + 0.15, 0.18)
     // Two small windows in the gable, a pinnacle at its tip and at its feet.
     for (const sg of [-1, 1]) f.lancet(win, w / 2 + sg * 0.95, 0.75, eave + 2.0, eave + 3.4, 0.06)
     if (pin) {
@@ -390,21 +390,21 @@ function build(detail: boolean) {
       // The porch: a sandstone front with three pointed arches.
       const p = face([x0, SOUTH - 2.0], [x1, SOUTH - 2.0])
       prism(brick, rect(x0, x1, SOUTH - 2.0, SOUTH), 0, 6.0, stone)
-      p.quad(stone, w / 2, w, 0, 6.0, 0.04)
+      p.quad(stone, w / 2, w, 0, 6.0, 0.06)
       // Three open arches on slender piers (dark recesses), their archivolts,
       // a blind-arcade frieze above, piers rising into small pinnacles.
       const aw = w / 3 - 0.6, n = detail ? 6 : 4
       for (let i = 0; i < 3; i++) {
         const c = w * (i + 0.5) / 3
-        p.lancet(spire, c, aw, 0, 3.0, 0.08)
+        p.lancet(spire, c, aw, 0, 3.0, 0.12)
         const o = p.pointed(c, aw + 0.5, 3.0, 0.14, n), q = p.pointed(c, aw, 3.0, 0.14, n)
         for (let k = 0; k < o.length - 1; k++) poly(stone, [o[k], o[k + 1], q[k + 1], q[k]], p.N)
-        if (detail) for (let j = 0; j < 3; j++) p.arched(spire, c - aw / 3 + j * aw / 3, 0.42, 5.0, 5.45, 0.1, 4)
+        if (detail) for (let j = 0; j < 3; j++) p.arched(spire, c - aw / 3 + j * aw / 3, 0.42, 5.0, 5.45, 0.12, 4)
       }
       p.quad(stone, w / 2, w, 5.85, 6.05, 0.2)
       for (let i = 0; i <= 3; i++) {
         p.block(stone, w * i / 3, 0.45, 0, 6.6, 0.3)
-        if (detail || i === 0 || i === 3) { const t = p.P(w * i / 3, 0, 0.15); pinnacle(t[0], t[1], 6.4, 8.0, 0.2, 0.6) }
+        if (detail || i === 0 || i === 3) { const t = p.P(w * i / 3, 0, 0.15); pinnacle(t[0], t[1], 6.6, 8.0, 0.2, 0.6) }
       }
       for (const [a0, b0] of [[[x0, SOUTH], [x0, SOUTH - 2.0]], [[x1, SOUTH - 2.0], [x1, SOUTH]]] as XY[][]) {
         const sd = face(a0, b0)
@@ -413,7 +413,11 @@ function build(detail: boolean) {
     }
   })
   // The south-west bays and the west front's aisle windows.
-  for (const s of [-19.2 + 15.1 - 2.0]) fS.big(s, 1.8, 8, 16, 2)
+  {
+    // On the set-back bays' short south wall (it used to float off the main south wall's line).
+    const fSS = face([-19.2, -14.7], [-15.1, -14.7])
+    fSS.big(fSS.L / 2, 1.8, 8, 16, 2)
+  }
   {
     const fSW = face([-29.7, -11.2], [-19.2, -11.2])
     fSW.big(5.2, 3.4, 6, 13.5, 2)
@@ -447,7 +451,7 @@ function build(detail: boolean) {
     // The clock gable and its dial.
     poly(brick, [f.P(0, GE), f.P(f.L, GE), f.P(c, GR)], f.N)
     const l = Math.hypot(c, GR - GE)
-    for (const [s0, h0, s1, h1] of [[0, GE, c, GR], [c, GR, f.L, GE]]) poly(green, [f.P(s0, h0, 0.12), f.P(s1, h1, 0.12), f.P(s1, h1 + 0.4, 0.12), f.P(s0, h0 + 0.4, 0.12)], f.N)
+    for (const [s0, h0, s1, h1] of [[0, GE, c, GR], [c, GR, f.L, GE]]) poly(green, [f.P(s0, h0, 0.17), f.P(s1, h1, 0.17), f.P(s1, h1 + 0.4, 0.17), f.P(s0, h0 + 0.4, 0.17)], f.N)
     void l
     f.disc(stone, c, 59.6, 1.8, 0.1, detail ? 20 : 12)
     if (detail) {
@@ -456,15 +460,15 @@ function build(detail: boolean) {
       f.arched(win, c, 0.9, 63.3, 64.3, 0.06)
     }
     // Belfry and stair openings: a single arch, then two pairs.
-    f.arched(spire, c, 1.6, 50.0, 51.6)
-    for (const sg of [-1, 1]) { f.arched(spire, c + sg * 1.9, 1.5, 43.5, 45.6); f.arched(spire, c + sg * 1.9, 1.3, 37.0, 38.8) }
+    f.arched(spire, c, 1.6, 50.0, 51.6, 0.12)
+    for (const sg of [-1, 1]) { f.arched(spire, c + sg * 1.9, 1.5, 43.5, 45.6, 0.12); f.arched(spire, c + sg * 1.9, 1.3, 37.0, 38.8, 0.12) }
     for (const sg of [0, 1]) f.block(brick, sg ? f.L - 0.5 : 0.5, 1.0, 0, 54.2, 0.35, null)
     for (const h of [30.5, 41.6, 48.2]) f.quad(stone, c, f.L, h, h + 0.3, 0.08)
     if (detail) {
       for (const sg of [-1, 1]) f.quad(spire, c + sg * 2.4, 0.25, 32.5, 34)
       // Arch surrounds, the corner lesenes and the string courses.
-      f.arched(stone, c, 2.0, 49.8, 51.6, 0.03)
-      for (const sg of [-1, 1]) { f.arched(brick, c + sg * 1.9, 1.9, 43.2, 45.6, 0.03); f.arched(brick, c + sg * 1.9, 1.7, 36.7, 38.8, 0.03) }
+      f.arched(stone, c, 2.0, 49.8, 51.6, 0.06)
+      for (const sg of [-1, 1]) { f.arched(brick, c + sg * 1.9, 1.9, 43.2, 45.6, 0.06); f.arched(brick, c + sg * 1.9, 1.7, 36.7, 38.8, 0.06) }
       // A frieze of small blind arches under the cornice.
       for (let i = 0; i < 12; i++) f.arched(spire, 0.8 + i * (f.L - 1.6) / 11, 0.55, 53.1, 53.6, 0.06, 4)
       // Blind lancets in the clock gable.
@@ -473,8 +477,8 @@ function build(detail: boolean) {
     if (k === 3) {
       // The west front: the tall window, the portal, the statue niches.
       f.big(c, 3.6, 6.0, 18.0, 3)
-      f.lancet(stone, c, 4.6, 0, 3.6, 0.1)
-      f.lancet(spire, c, 3.4, 0, 3.0, 0.14)
+      f.lancet(stone, c, 4.6, 0, 3.6, 0.12)
+      f.lancet(spire, c, 3.4, 0, 3.0, 0.18)
       if (detail) { f.block(brick, c, 0.8, 23, 28.5, 0.5); f.block(spire, c, 0.6, 22, 23, 0.6) }
     }
   })

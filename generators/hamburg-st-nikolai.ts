@@ -229,7 +229,7 @@ function build(detail: boolean) {
       return pts
     }
     /** A flat lancet panel: jambs to `spring`, pointed head. */
-    const lancet = (part: Part, s: number, w: number, z0: number, spring: number, d = 0.05, n = detail ? 5 : 3) =>
+    const lancet = (part: Part, s: number, w: number, z0: number, spring: number, d = 0.06, n = detail ? 5 : 3) =>
       poly(part, [P(s - w / 2, z0, d), P(s + w / 2, z0, d), ...pointed(s, w, spring, d, n).reverse()], N)
     const box = (part: Part, s: number, w: number, z0: number, z1: number, d: number, d0 = 0, top: Part | null = part) => {
       const [p, q] = [s - w / 2, s + w / 2]
@@ -254,7 +254,12 @@ function build(detail: boolean) {
     const holedWall = (part: Part, z0: number, z1: number, thick: number, holes: { s: number; w: number; sill: number; spring: number }[], top = true) => {
       const hs = [...holes].sort((p, q) => p.s - q.s)
       let s0 = 0
-      const solid = (p: number, q: number, za: number, zb: number) => { if (q - p > 0.01 && zb - za > 0.01) box(part, (p + q) / 2, q - p, za, zb, 0, -thick, top ? part : null) }
+      const solid = (p: number, q: number, za: number, zb: number) => {
+        if (q - p > 0.01 && zb - za > 0.01) {
+          box(part, (p + q) / 2, q - p, za, zb, 0, -thick, top ? part : null)
+          poly(part, [P(p, za, -thick), P(q, za, -thick), P(q, zb, -thick), P(p, zb, -thick)], [-N[0], -N[1], 0]) // the wall's back face
+        }
+      }
       for (const h of hs) {
         solid(s0, h.s - h.w / 2, z0, z1)
         solid(h.s - h.w / 2, h.s + h.w / 2, z0, h.sill) // under the opening
@@ -355,7 +360,7 @@ function build(detail: boolean) {
       const a: XY = [tx + rr * c + s * 1, ty + rr * s - c * 1], b: XY = [tx + rr * c - s * 1, ty + rr * s + c * 1]
       const f = face(a, b)
       const w = h < 105 ? 1.6 : 0.7, hh = h < 105 ? 1 : 0.6
-      f.lancet(win, f.L / 2, w, z(h), z(h + 2.6 * hh), 0.2)
+      f.lancet(win, f.L / 2, w, z(h), z(h + 2.6 * hh), 0.19)
       f.gable(stone, f.L / 2, w + 0.4, z(h + 2.2 * hh), z(h + 5 * hh), 0.25, 0.35)
     }
   }
@@ -378,11 +383,11 @@ function build(detail: boolean) {
     // Upper square stage: two tall lancets under gables.
     const fu = face(S0(a, B1 / B0), S0(b, B1 / B0)), cu = fu.L / 2
     for (const sg of [-1, 1]) {
-      fu.lancet(win, cu + sg * 2.6, 2.6, z(52), z(64.5), 0.05)
+      fu.lancet(win, cu + sg * 2.6, 2.6, z(52), z(64.5), 0.06)
       fu.gable(stone, cu + sg * 2.6, 3.8, z(66), z(72.2), 0.5, 0.9)
       if (detail) {
-        fu.box(stone, cu + sg * 2.6, 0.22, z(52), z(65.5), 0.09, 0, null) // mullion
-        fu.box(stone, cu + sg * 2.6, 2.6, z(58), z(58.3), 0.09, 0, null)
+        fu.box(stone, cu + sg * 2.6, 0.22, z(52), z(65.5), 0.12, 0, null) // mullion
+        fu.box(stone, cu + sg * 2.6, 2.6, z(58), z(58.3), 0.12, 0, null)
       }
     }
     fu.box(stone, cu, 0.9, z(44), z(70), 0.5) // the central buttress between the lancets
@@ -393,19 +398,19 @@ function build(detail: boolean) {
       for (const du of [0, Math.PI / 4]) {
         const uu = u + du, cc = Math.cos(uu), ss = Math.sin(uu), hw = OH * Math.tan(Math.PI / 8)
         const fo = face([tx + r * cc + ss * hw, ty + r * ss - cc * hw], [tx + r * cc - ss * hw, ty + r * ss + cc * hw])
-        fo.lancet(win, fo.L / 2, 2.0, z(79), z(90.5), 0.05)
+        fo.lancet(win, fo.L / 2, 2.0, z(79), z(90.5), 0.06)
         fo.gable(stone, fo.L / 2, 3.6, z(92), z(99), 0.35, 0.7)
-        if (detail) fo.box(stone, fo.L / 2, 0.2, z(79), z(91.5), 0.08, 0, null)
+        if (detail) fo.box(stone, fo.L / 2, 0.2, z(79), z(91.5), 0.12, 0, null)
       }
     }
     if (k === 3) {
       // West portal under its gable, the light brick patch above.
       f.box(stone, c, 9.0, 0, z(11), 1.6)
       f.gable(stone, c, 9.0, z(11), z(19), 1.6, 1.6)
-      f.lancet(win, c, 4.2, z(1.5), z(7.5), 1.65)
-      f.box(pale, c, 11.0, z(42.4), z(46.5), 0.05, -0.2, null)
-      f.lancet(win, c - 3, 1.6, z(24), z(32), 0.05)
-      f.lancet(win, c + 3, 1.6, z(24), z(32), 0.05)
+      f.lancet(win, c, 4.2, z(1.5), z(7.5), 1.66)
+      f.box(pale, c, 11.0, z(42.4), z(46.5), 0.06, -0.2, null)
+      f.lancet(win, c - 3, 1.6, z(24), z(32), 0.06)
+      f.lancet(win, c + 3, 1.6, z(24), z(32), 0.06)
       if (detail) for (const sg of [-1, 1]) pinnacle(stone, ...(f.P(c + sg * 4.6, 0, 1.0).slice(0, 2) as XY), z(11), 9, 0.4)
     } else if (k === 1) {
       // The east face: the great tower arch to the lost nave, the lift in it,
@@ -413,13 +418,13 @@ function build(detail: boolean) {
       const AW = 9.4, SILL = 12, SPR = 27 // opening width, its floor, its springing
       const n = detail ? 7 : 4
       {
-        const o = f.pointed(c, AW + 2.2, z(SPR), 0.03, n), m = Math.floor(o.length / 2), E = B0 - 0.6
+        const o = f.pointed(c, AW + 2.2, z(SPR), 0.06, n), m = Math.floor(o.length / 2), E = B0 - 0.6
         const q = AW / 2 + 1.1
-        poly(brick, [f.P(c, z(42), 0.03), f.P(c - q, z(42), 0.03), ...o.slice(0, m + 1)], f.N)
-        poly(brick, [f.P(c, z(42), 0.03), ...o.slice(m), f.P(c + q, z(42), 0.03)], f.N)
-        for (const sg of [-1, 1]) f.box(brick, c + sg * (q + E) / 2, E - q, z(SILL), z(42), 0.03, 0, null)
+        poly(brick, [f.P(c, z(42), 0.06), f.P(c - q, z(42), 0.06), ...o.slice(0, m + 1)], f.N)
+        poly(brick, [f.P(c, z(42), 0.06), ...o.slice(m), f.P(c + q, z(42), 0.06)], f.N)
+        for (const sg of [-1, 1]) f.box(brick, c + sg * (q + E) / 2, E - q, z(SILL), z(42), 0.06, 0, null)
       }
-      for (let i = 0; i < 4; i++) f.lancet(win, c - 4.5 + i * 3, 1.9, z(1.5), z(7.5), 0.05)
+      for (let i = 0; i < 4; i++) f.lancet(win, c - 4.5 + i * 3, 1.9, z(1.5), z(7.5), 0.06)
       f.box(stone, c, 2 * B0 - 1, z(10.6), z(12), 0.4, 0) // the gallery under the arch
       const back = -3.5
       {
@@ -447,7 +452,7 @@ function build(detail: boolean) {
       if (detail) for (const [ox, oy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) prism(stone, rect(lc[0] + ox * 1.25, lc[1] + oy * 1.25, 0.1, 0.1), z(SILL), z(SPR + 6), null)
     } else {
       // The plain sides: two tall blind lancets in the lower stage.
-      for (const sg of [-1, 1]) f.lancet(win, c + sg * 3, 1.6, z(26), z(34), 0.05)
+      for (const sg of [-1, 1]) f.lancet(win, c + sg * 3, 1.6, z(26), z(34), 0.06)
     }
   })
   /** A corner moved toward the tower's axis by `k`. */
