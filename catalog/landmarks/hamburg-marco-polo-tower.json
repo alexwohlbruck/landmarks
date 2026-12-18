@@ -1,0 +1,21 @@
+{
+  "id": "hamburg-marco-polo-tower",
+  "name": "Marco-Polo-Tower",
+  "model": "hamburg-marco-polo-tower",
+  "place": "hamburg",
+  "lng": 9.99283,
+  "lat": 53.5395925,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q28805437",
+  "replaces": [
+    "way/1159267820",
+    "way/1165093984",
+    "way/330194560",
+    "way/1165093983",
+    "way/330194556",
+    "way/330194570",
+    "way/59858352"
+  ]
+}
