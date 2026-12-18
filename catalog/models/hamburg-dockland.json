@@ -1,0 +1,129 @@
+{
+  "id": "hamburg-dockland",
+  "file": "models/hamburg-dockland.glb",
+  "detail": "models/hamburg-dockland.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-dockland.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "contemporary",
+    "waterfront",
+    "viewpoint"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dockland Hamburg Germany ViewfromElbe",
+      "url": "https://commons.wikimedia.org/wiki/File:Dockland_Hamburg_Germany_ViewfromElbe.jpg",
+      "author": "NatiSythen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dockland Hamburg Germany Detailstairs",
+      "url": "https://commons.wikimedia.org/wiki/File:Dockland_Hamburg_Germany_Detailstairs.jpg",
+      "author": "NatiSythen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "HH Dockland AIDAcara",
+      "url": "https://commons.wikimedia.org/wiki/File:HH_Dockland_AIDAcara.jpg",
+      "author": "Hajotthu",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Bürogebäude \"Dockland\" in Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%BCrogeb%C3%A4ude_%22Dockland%22_in_Hamburg.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Dockland 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Dockland_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Dockland 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Dockland_2.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Dockland 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Dockland_3.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Dockland 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Dockland_4.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dockland Hamburg Frontansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Dockland_Hamburg_Frontansicht.jpg",
+      "author": "New York-air",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dockland, Hamburg, 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Dockland,_Hamburg,_2021.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dockland, Hamburg, 2021, close",
+      "url": "https://commons.wikimedia.org/wiki/File:Dockland,_Hamburg,_2021,_close.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dockland, Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dockland,_Hamburg.jpg",
+      "author": "Aschroet",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg Dockland 2011-04-24 16.31.44",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Dockland_2011-04-24_16.31.44.jpg",
+      "author": "Alexander Hoernigk",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburg Dockland",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Dockland.jpg",
+      "author": "Christian der Vierte",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dockland by Night",
+      "url": "https://commons.wikimedia.org/wiki/File:Dockland_by_Night.jpg",
+      "author": "Medvedev",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
