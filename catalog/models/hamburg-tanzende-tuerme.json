@@ -1,0 +1,110 @@
+{
+  "id": "hamburg-tanzende-tuerme",
+  "file": "models/hamburg-tanzende-tuerme.glb",
+  "detail": "models/hamburg-tanzende-tuerme.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-tanzende-tuerme.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "skyscraper",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg-St. Pauli Tanzende Türme 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-St._Pauli_Tanzende_T%C3%BCrme_01.jpg",
+      "author": "Huhu Uet",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburg-St. Pauli Tanzende Türme 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-St._Pauli_Tanzende_T%C3%BCrme_03.jpg",
+      "author": "Huhu Uet",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Tanzende Türme in Hamburg 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Tanzende_T%C3%BCrme_in_Hamburg_01.jpg",
+      "author": "Kritzolina",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tanzende Türme in Hamburg 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Tanzende_T%C3%BCrme_in_Hamburg_03.jpg",
+      "author": "Kritzolina",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tanzende Türme - Hamburg 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Tanzende_T%C3%BCrme_-_Hamburg_01.jpg",
+      "author": "H. Zell",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Tanzende Türme (Hamburg-St. Pauli).1.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Tanzende_T%C3%BCrme_(Hamburg-St._Pauli).1.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Tanzende Türme (Hamburg-St. Pauli).4.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Tanzende_T%C3%BCrme_(Hamburg-St._Pauli).4.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Tanzende Türme from south",
+      "url": "https://commons.wikimedia.org/wiki/File:Tanzende_T%C3%BCrme_from_south.JPG",
+      "author": "SKopp",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg - Tanzende Türme",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Tanzende_T%C3%BCrme.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hamburg - Tanzende Türme (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Tanzende_T%C3%BCrme_(2).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tanzende Türme-St. Pauli-2025-12-msu-2--8224",
+      "url": "https://commons.wikimedia.org/wiki/File:Tanzende_T%C3%BCrme-St._Pauli-2025-12-msu-2--8224.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tanzende Tuerme am Abend 03.2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Tanzende_Tuerme_am_Abend_03.2014.jpg",
+      "author": "Wikiuka",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

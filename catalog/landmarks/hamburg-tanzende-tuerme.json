@@ -1,0 +1,18 @@
+{
+  "id": "hamburg-tanzende-tuerme",
+  "name": "Tanzende Türme",
+  "model": "hamburg-tanzende-tuerme",
+  "place": "hamburg",
+  "lng": 9.9681859,
+  "lat": 53.5496202,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1285521",
+  "replaces": [
+    "way/181630348",
+    "way/284578901",
+    "way/284578900",
+    "way/1383596417"
+  ]
+}
