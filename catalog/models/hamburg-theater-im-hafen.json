@@ -1,0 +1,123 @@
+{
+  "id": "hamburg-theater-im-hafen",
+  "file": "models/hamburg-theater-im-hafen.glb",
+  "detail": "models/hamburg-theater-im-hafen.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-theater-im-hafen.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "musical",
+    "tensile-structure",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Theater im Hafen",
+      "url": "https://www.flickr.com/photos/105037687@N06/10213088015",
+      "author": "room4graphics",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hamburg - Theater im Hafen Hamburg - 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Theater_im_Hafen_Hamburg_-_2016.jpg",
+      "author": "Avda",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg 20260815 Elbphilharmonie Ausblick 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_Elbphilharmonie_Ausblick_04.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg 20260815 Elbphilharmonie Ausblick 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_Elbphilharmonie_Ausblick_07.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg 20260815 Stage Theater im Hafen Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_Stage_Theater_im_Hafen_Hamburg.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Theater im Hafen Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Theater_im_Hafen_Hamburg.jpg",
+      "author": "Steven Lek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "König der Löwen, Theater im Hafen (Hamburg)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nig_der_L%C3%B6wen,_Theater_im_Hafen_(Hamburg).jpg",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Theater am Hafen, WPAhoi, Hamburg (P1080252)",
+      "url": "https://commons.wikimedia.org/wiki/File:Theater_am_Hafen,_WPAhoi,_Hamburg_(P1080252).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Theater an der Elbe und Theater im Hafen Hamburg 2023-06-23",
+      "url": "https://commons.wikimedia.org/wiki/File:Theater_an_der_Elbe_und_Theater_im_Hafen_Hamburg_2023-06-23.jpg",
+      "author": "Strubbl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick auf die Theater",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_die_Theater.JPG",
+      "author": "Klaus Bärwinkel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburg, Hafen -- 2023 -- 6626-9",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Hafen_--_2023_--_6626-9.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RK 1009 9900 Theater im Hafen Steinwerder",
+      "url": "https://commons.wikimedia.org/wiki/File:RK_1009_9900_Theater_im_Hafen_Steinwerder.jpg",
+      "author": "Reinhard Kraasch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Theater im Hafen 2 055",
+      "url": "https://commons.wikimedia.org/wiki/File:Theater_im_Hafen_2_055.jpg",
+      "author": "GeorgHH",
+      "license": "Public domain"
+    },
+    {
+      "title": "Eingang zum Theater - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingang_zum_Theater_-_panoramio.jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
