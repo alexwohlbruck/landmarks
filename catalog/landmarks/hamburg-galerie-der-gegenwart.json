@@ -1,0 +1,25 @@
+{
+  "id": "hamburg-galerie-der-gegenwart",
+  "name": "Galerie der Gegenwart",
+  "model": "hamburg-galerie-der-gegenwart",
+  "place": "hamburg",
+  "lng": 10.0021545,
+  "lat": 53.5557399,
+  "bearing": 43,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q136652676",
+  "replaces": [
+    "way/808529079",
+    "way/142944327",
+    "way/808529080",
+    "way/808529081",
+    "way/808529082",
+    "way/808529083",
+    "way/808861422",
+    "way/808861423",
+    "way/808861424",
+    "way/808861425",
+    "way/808861426"
+  ]
+}
