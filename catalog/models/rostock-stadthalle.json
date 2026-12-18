@@ -1,0 +1,64 @@
+{
+  "id": "rostock-stadthalle",
+  "detail": "models/rostock-stadthalle.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "arena",
+    "convention-center",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Rostock's multi-purpose and congress hall of 1979 on the Südring: a huge low box under a broad, shallow roof whose deep white edge folds to a point on the short sides, with long glass upper walls, a ground storey ringed by a terrace and a blue, white and red stripe band, the 2018 north foyer and the brick and white block of Saal 2.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock stadthalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_stadthalle.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Stadthalle Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthalle_Rostock.JPG",
+      "author": "T.D.Rostock",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1982-0513-020, Rostock, Sport- und Kongresshalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1982-0513-020,_Rostock,_Sport-_und_Kongresshalle.jpg",
+      "author": "Jürgen Sindermann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-U0223-0320, Rostock, Sport- uns Kongresshalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-U0223-0320,_Rostock,_Sport-_uns_Kongresshalle.jpg",
+      "author": "Jürgen Sindermann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "DOM1, DGM and DOP (Mecklenburg-Vorpommern)",
+      "url": "https://www.geodaten-mv.de/",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/rostock-stadthalle.glb",
+  "source": "generators/rostock-stadthalle.ts"
+}

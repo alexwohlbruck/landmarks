@@ -1,0 +1,26 @@
+{
+  "id": "rostock-kurhaus-warnemuende",
+  "name": "Kurhaus Warnemünde",
+  "model": "rostock-kurhaus-warnemuende",
+  "place": "rostock",
+  "lng": 12.079502,
+  "lat": 54.179288,
+  "bearing": 66.6,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q1739428",
+  "replaces": [
+    "way/34329141",
+    "way/204828568",
+    "way/204828572",
+    "way/204828574",
+    "way/204828575",
+    "way/204828577",
+    "way/204828580",
+    "way/204828582",
+    "way/204828583",
+    "way/204828584",
+    "way/204906862",
+    "way/204906899"
+  ]
+}

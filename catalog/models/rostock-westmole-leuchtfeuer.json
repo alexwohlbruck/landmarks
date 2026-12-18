@@ -1,0 +1,100 @@
+{
+  "id": "rostock-westmole-leuchtfeuer",
+  "detail": "models/rostock-westmole-leuchtfeuer.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "pier-light",
+    "maritime"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The green and white steel pier-head light on the Warnemünde west pier (1998), marking the starboard side of the entrance to the Warnow.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leuchttürme an der Hafeneinfahrt von Warnemünde (Rostock)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtt%C3%BCrme_an_der_Hafeneinfahrt_von_Warnem%C3%BCnde_(Rostock).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemünde Molenfeuer West",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Molenfeuer_West.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Molenfeuer Warnemünde (10436823433)",
+      "url": "https://commons.wikimedia.org/wiki/File:Molenfeuer_Warnem%C3%BCnde_(10436823433).jpg",
+      "author": "Federal Waterways Engineering and Research Institute",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Molenfeuer in Warnemünde",
+      "url": "https://commons.wikimedia.org/wiki/File:Molenfeuer_in_Warnem%C3%BCnde.jpg",
+      "author": "Jonas Rogowski",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Warnemuende-52-Molenfeuer-Faehre-2023-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnemuende-52-Molenfeuer-Faehre-2023-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock-Warnemünde, Westmole, 483-589",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock-Warnem%C3%BCnde,_Westmole,_483-589.jpg",
+      "author": "Lotse",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westmole Warnemünde bei Nacht mit Molenfeuer 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Westmole_Warnem%C3%BCnde_bei_Nacht_mit_Molenfeuer_01.jpg",
+      "author": "Ubahnverleih",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Molenfeuer Warnemünde (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Molenfeuer_Warnem%C3%BCnde",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-westmole-leuchtfeuer.glb",
+  "source": "generators/rostock-westmole-leuchtfeuer.ts"
+}

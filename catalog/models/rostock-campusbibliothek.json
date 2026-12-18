@@ -1,0 +1,94 @@
+{
+  "id": "rostock-campusbibliothek",
+  "detail": "models/rostock-campusbibliothek.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "university",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Campusbibliothek Südstadt of the University of Rostock, opened in 2004: a four-storey L whose two inner faces are glass curtain walls on a raised plaza, showing the reading floors and their pale yellow desks, the top storey projecting at the south-east end, a low grey porch lettered UNIVERSITÄTSBIBLIOTHEK at the wing's end; outside, a closed tan box clad in plates and timber louvres with an open glazed loggia cut into its south corner, and a white penthouse on the roof.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "UB Rostock Suedstadt 170224 05",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_05.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 04",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_04.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 03",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_03.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 02",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_02.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 01",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_01.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock 2013",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_2013.jpg",
+      "author": "Blueser2805",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Unibibo",
+      "url": "https://commons.wikimedia.org/wiki/File:Unibibo.jpg",
+      "author": "Ch. Pagenkopf",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/rostock-campusbibliothek.glb",
+  "source": "generators/rostock-campusbibliothek.ts"
+}

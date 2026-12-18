@@ -1,0 +1,88 @@
+{
+  "id": "rostock-darwineum",
+  "detail": "models/rostock-darwineum.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "zoo",
+    "museum",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Darwineum of Zoo Rostock, opened in 2012: an evolution exhibition and great-ape house under one roof, its long tan Tropenhalle with a pale glass roof behind a round tan drum carrying the big DARWiNEUM letters, the glazed entrance under a timber band beside it.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Darwineum Außen 16.08.13 Gohlke 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Darwineum_Au%C3%9Fen_16.08.13_Gohlke_02.jpg",
+      "author": "Zoo Rostock",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2017-05-26 Zoo Rostock 11",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-05-26_Zoo_Rostock_11.jpg",
+      "author": "Geoprofi Lars",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Zoo - 14",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Zoo_-_14.JPG",
+      "author": "Jed",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Rostocker Zoo - Darwineum - geo.hlipp.de - 28403",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostocker_Zoo_-_Darwineum_-_geo.hlipp.de_-_28403.jpg",
+      "author": "Kerstin Breitlow",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "02 Darwineum",
+      "url": "https://commons.wikimedia.org/wiki/File:02_Darwineum.jpg",
+      "author": "Geoprofi Lars",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Darwineum (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Darwineum",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-darwineum.glb",
+  "source": "generators/rostock-darwineum.ts"
+}

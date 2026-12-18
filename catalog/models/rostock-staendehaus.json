@@ -1,0 +1,138 @@
+{
+  "id": "rostock-staendehaus",
+  "file": "models/rostock-staendehaus.glb",
+  "detail": "models/rostock-staendehaus.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/rostock-staendehaus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "courthouse",
+    "gothic-revival",
+    "brick",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Ständehaus, built 1889-93 by Gotthilf Ludwig Möckel for the Mecklenburg estates and now the Oberlandesgericht: a neo-Gothic red-brick block round a covered court, its south front on Wallstraße with two slate-spired towers, five relief gables and four bronze statues of Mecklenburg rulers.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock, Ständehaus -- 2024 -- 5348-51",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_St%C3%A4ndehaus_--_2024_--_5348-51.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Ständehaus -- 2024 -- 5353",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_St%C3%A4ndehaus_--_2024_--_5353.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Ständehaus -- 2024 -- 5355",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_St%C3%A4ndehaus_--_2024_--_5355.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Ständehaus -- 2024 -- 5356",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_St%C3%A4ndehaus_--_2024_--_5356.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Ständehaus -- 2024 -- 5358",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_St%C3%A4ndehaus_--_2024_--_5358.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MJK 84104 Ständehaus und Steintor Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:MJK_84104_St%C3%A4ndehaus_und_Steintor_Rostock.jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ständehaus Steintor Rostock, 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A4ndehaus_Steintor_Rostock,_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ständehaus Steintor Rostock, 2019 (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A4ndehaus_Steintor_Rostock,_2019_(02).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ständehaus Steintor Rostock, 2019 (03)",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A4ndehaus_Steintor_Rostock,_2019_(03).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Steintor und Staendehaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Steintor_und_Staendehaus.jpg",
+      "author": "Schiwago",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Rostock Ständehaus Denkmal Paul Pogge",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_St%C3%A4ndehaus_Denkmal_Paul_Pogge.JPG",
+      "author": "Ludwig Brunow",
+      "license": "Public domain"
+    },
+    {
+      "title": "Rostock Ständehaus Front Figuren",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_St%C3%A4ndehaus_Front_Figuren.jpg",
+      "author": "Darkone",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Rostock Wallstraße 1931",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Wallstra%C3%9Fe_1931.jpg",
+      "author": "Hansa Luftbild",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Ständehaus (Rostock) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/St%C3%A4ndehaus_(Rostock)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

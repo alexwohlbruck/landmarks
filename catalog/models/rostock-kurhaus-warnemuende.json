@@ -1,0 +1,120 @@
+{
+  "id": "rostock-kurhaus-warnemuende",
+  "detail": "models/rostock-kurhaus-warnemuende.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "casino",
+    "modernist",
+    "art-deco",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Warnemünde's Kurhaus on the promenade, opened in 1928: a white Neues Bauen hall by Gustav Wilhelm Berringer, its entrance front a dark brick doorway between clinker-striped piers under a stepped tower, the tall Kursaal banded in clinker at its corners, a glazed veranda over the garden terrace, and a glass restaurant on the sea side.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "2009-12-28-Kurhaus-Warnemuende 01",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-12-28-Kurhaus-Warnemuende_01.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2009-12-28-Kurhaus-Warnemuende 02",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-12-28-Kurhaus-Warnemuende_02.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2009-12-28-Kurhaus-Warnemuende 03",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-12-28-Kurhaus-Warnemuende_03.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2009-12-28-Kurhaus-Warnemuende 04",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-12-28-Kurhaus-Warnemuende_04.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MJK 84217 Kurhaus Warnemünde",
+      "url": "https://commons.wikimedia.org/wiki/File:MJK_84217_Kurhaus_Warnem%C3%BCnde.jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemuende Kurhaus 2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnemuende_Kurhaus_2013.jpg",
+      "author": "Doris Antony, Berlin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemuende Kurhaus S",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnemuende_Kurhaus_S.jpg",
+      "author": "Doris Antony, Berlin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemuende Kurhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnemuende_Kurhaus.jpg",
+      "author": "Schiwago",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Warnemünde Kurhaus von Süden",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Kurhaus_von_S%C3%BCden.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Warnemünde, Rostock, Germany - panoramio (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde,_Rostock,_Germany_-_panoramio_(5).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Kurhaus Warnemünde (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kurhaus_Warnem%C3%BCnde",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-kurhaus-warnemuende.glb",
+  "source": "generators/rostock-kurhaus-warnemuende.ts"
+}

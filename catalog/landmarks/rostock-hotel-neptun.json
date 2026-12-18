@@ -1,0 +1,29 @@
+{
+  "id": "rostock-hotel-neptun",
+  "name": "Hotel Neptun",
+  "model": "rostock-hotel-neptun",
+  "place": "rostock",
+  "lng": 12.077533,
+  "lat": 54.178837,
+  "bearing": 349,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q874013",
+  "replaces": [
+    "way/34329576",
+    "way/204837278",
+    "way/204837279",
+    "way/204837283",
+    "way/204837285",
+    "way/204837286",
+    "way/204837282",
+    "way/204837288",
+    "way/204837289",
+    "way/204837290",
+    "way/204906888",
+    "way/204906889",
+    "way/204906892",
+    "way/204906894",
+    "way/204906902"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "rostock-kirche-warnemuende",
+  "detail": "models/rostock-kirche-warnemuende.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "neo-gothic",
+    "brick",
+    "spire",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Warnemünde's Lutheran church of 1866-71 by Theodor Krüger: a neo-Gothic red-brick cross church with a west tower under a gabled helm spire, stepped and pinnacled transept gables with rose windows, and a polygonal apse.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kirche Warnemünde 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Warnem%C3%BCnde_2016.jpg",
+      "author": "Dreizung",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kirche Warnemünde (60)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Warnem%C3%BCnde_(60).jpg",
+      "author": "CGP Grey",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Warnemünde Kirche (57)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Kirche_(57).jpg",
+      "author": "CGP Grey",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kirche Warnemünde, 495-601",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Warnem%C3%BCnde,_495-601.jpg",
+      "author": "Lotse",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kirche Warnemünde–20191003",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Warnem%C3%BCnde%E2%80%9320191003.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Warnemünde Kirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Kirche.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "0410 HRO Warnemünde PICT1953",
+      "url": "https://commons.wikimedia.org/wiki/File:0410_HRO_Warnem%C3%BCnde_PICT1953.JPG",
+      "author": "Jan Rehschuh",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Warnemünde, Rostock, Germany - panoramio (71)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde,_Rostock,_Germany_-_panoramio_(71).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kirche Warnemuende 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Warnemuende_2017.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "WLM - 2020 - Warnemünde - Kirche Warnemünde",
+      "url": "https://commons.wikimedia.org/wiki/File:WLM_-_2020_-_Warnem%C3%BCnde_-_Kirche_Warnem%C3%BCnde.jpg",
+      "author": "Moahim",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Kirche Warnemünde (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kirche_Warnem%C3%BCnde",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-kirche-warnemuende.glb",
+  "source": "generators/rostock-kirche-warnemuende.ts"
+}

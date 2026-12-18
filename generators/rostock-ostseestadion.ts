@@ -259,6 +259,9 @@ function build(detail: boolean) {
     ledge(grey, i, 0.1, D, 8.3, UP)
     ledge(grey, i, 0.1, D, 7.1, DOWN)
     strip(balustrade, i, 0, 1, 0.35, 8.3, 9.4)
+    // its back, seen from the deck
+    face(balustrade, [P(i, 1, 0.37, 8.3), P(i, 0, 0.37, 8.3), P(i, 0, 0.37, 9.4), P(i, 1, 0.37, 9.4)], vmul(outward(i), -1))
+    ledge(balustrade, i, 0.35, 0.37, 9.4, UP)
   }
 
   // open edges: the south, the east and the four corners
@@ -274,6 +277,9 @@ function build(detail: boolean) {
     const hint = vadd(outward(i), [0, 0, -1.2])
     face(grey, [P(i, 0, D, 8.3), P(i, 1, D, 8.3), P(i, 1, 0.7, 15.9), P(i, 0, 0.7, 15.9)], hint)
     ledge(white, i, 0.1, 0.7, 15.9, DOWN)
+    // the edge's top and front, where it stands proud of the window ribbon's sill
+    ledge(white, i, 0.1, 0.6, 16.05, UP)
+    strip(white, i, 0, 1, 0.1, 15.9, 16.05)
     ribbon(i, bays)
     for (let b = 0; b <= bays; b++) {
       const s = b / bays
@@ -295,8 +301,15 @@ function build(detail: boolean) {
   for (const [i, s, d] of [[1, 0, 1.6], [7, 1, 1.6], [1, 1, 0.6], [3, 0, 0.6]] as [number, number, number][]) {
     const pts: V3[] = [P(i, s, D, 7.1), P(i, s, d, 7.1), P(i, s, d, 15.9), P(i, s, D, 8.3)]
     const t = nrm3(vsub(P(i, 1, 0, 0), P(i, 0, 0, 0)))
-    face(white, pts, vmul(t, s === 0 ? -1 : 1))
-    face(white, pts, vmul(t, s === 0 ? 1 : -1))
+    // both sides, 2 cm apart so the two faces never lie in one plane
+    for (const k of [-1, 1]) { const nn = vmul(t, k); face(white, pts.map((q) => vadd(q, vmul(nn, 0.01))), nn) }
+  }
+  // and below the deck, between the north and west fronts' ground storeys and the corners' recessed ones
+  for (const [i, s, d] of [[1, 0, 4.5], [7, 1, 4.5], [1, 1, 0.6], [3, 0, 0.6]] as [number, number, number][]) {
+    const pts: V3[] = [P(i, s, D, 0), P(i, s, d, 0), P(i, s, d, 7.1), P(i, s, D, 7.1)]
+    const t = nrm3(vsub(P(i, 1, 0, 0), P(i, 0, 0, 0)))
+    // both sides, 2 cm apart so the two faces never lie in one plane
+    for (const k of [-1, 1]) { const nn = vmul(t, k); face(solar, pts.map((q) => vadd(q, vmul(nn, 0.01))), nn) }
   }
 
   // ------------------------------------------------------------ north front
@@ -495,12 +508,17 @@ function build(detail: boolean) {
         slab(blue, -1, 1.7, half, -0.65, -0.15)
         slab(blue, -1, -0.55, half, -0.15, 0.9)
         const lampFace = (v0: number, v1: number) => face(lamp, [Q(1.75, v0, -0.6), Q(1.75, v1, -0.6), Q(1.75, v1, 0.65), Q(1.75, v0, 0.65)], u)
-        if (detail) for (let l = 0; l < 5; l++) lampFace(-3.05 + l * 1.25, -3.05 + l * 1.25 + 1.05)
+        if (detail) {
+          for (let l = 0; l < 5; l++) lampFace(-3.05 + l * 1.25, -3.05 + l * 1.25 + 1.05)
+          // the dark housing seen between the lamps
+          face(solar, [Q(1.72, -3.05, -0.6), Q(1.72, 3.05, -0.6), Q(1.72, 3.05, 0.65), Q(1.72, -3.05, 0.65)], u)
+        }
         else lampFace(-3.55, 3.55)
         // the tops of the lamp housings, so the heads glow from every side
         face(lamp, [Q(0.7, -half + 0.2, -0.12), Q(1.72, -half + 0.2, -0.12), Q(1.72, half - 0.2, -0.12), Q(0.7, half - 0.2, -0.12)], UP)
         // the lamp housings' backs, dark against the sky
-        if (detail) face(solar, [Q(1.7, -3.05, -0.6), Q(1.7, 3.05, -0.6), Q(1.7, 3.05, 0.65), Q(1.7, -3.05, 0.65)], vmul(u, -1))
+        const hb = detail ? 3.05 : 3.55
+        face(solar, [Q(1.7, -hb, -0.6), Q(1.7, hb, -0.6), Q(1.7, hb, 0.65), Q(1.7, -hb, 0.65)], vmul(u, -1))
       }
     }
   }

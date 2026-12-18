@@ -1,0 +1,12 @@
+{
+  "id": "rostock-stadthafen-kran-2",
+  "name": "TAKRAF-Kran 2 (Ost), Stadthafen",
+  "model": "rostock-stadthafen-kran-2",
+  "place": "rostock",
+  "lng": 12.128774,
+  "lat": 54.093091,
+  "bearing": 357.6,
+  "elevation": 0.15,
+  "minzoom": 16,
+  "replaces": []
+}

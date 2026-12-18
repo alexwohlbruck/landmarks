@@ -1,0 +1,138 @@
+{
+  "id": "rostock-hotel-neptun",
+  "detail": "models/rostock-hotel-neptun.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "high-rise",
+    "modernist",
+    "ddr-architecture",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Hotel Neptun on Warnemünde's beach, 1971: a 19-storey slab whose long sides are a sawtooth of balconies turned toward the sea, over a two-storey podium with a glazed restaurant, a teal louvred storey under the rooms, Neptune's trident on the north end and the gold HOTEL NEPTUN letters on the roof.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "00 2635 Hotel Neptun, Ostseebad Warnemünde",
+      "url": "https://commons.wikimedia.org/wiki/File:00_2635_Hotel_Neptun,_Ostseebad_Warnem%C3%BCnde.jpg",
+      "author": "W. Bulach",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1988-0704-010, Warnemünde, Hotel \"Neptun\", Strand",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1988-0704-010,_Warnem%C3%BCnde,_Hotel_%22Neptun%22,_Strand.jpg",
+      "author": "Jürgen Sindermann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hotel Neptun 20170827 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Neptun_20170827_03.jpg",
+      "author": "PantheraLeo1359531",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Neptun 20170827 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Neptun_20170827_04.jpg",
+      "author": "PantheraLeo1359531",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Neptun Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Neptun_Rostock.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Neptun Warnemünde, balconies",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Neptun_Warnem%C3%BCnde,_balconies.jpg",
+      "author": "TrainSimFan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Strand von Warnemünde in der Abenddämmerung (10579650193)",
+      "url": "https://commons.wikimedia.org/wiki/File:Strand_von_Warnem%C3%BCnde_in_der_Abendd%C3%A4mmerung_(10579650193).jpg",
+      "author": "Dirk Vorderstraße",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Strand von Warnemünde mit Hotel Neptun",
+      "url": "https://commons.wikimedia.org/wiki/File:Strand_von_Warnem%C3%BCnde_mit_Hotel_Neptun.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemünde Hotel Neptun 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Hotel_Neptun_2.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Warnemünde Westmole Strand Hotel Neptun SJ Eda 2025-04-26 IMG 0594",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Westmole_Strand_Hotel_Neptun_SJ_Eda_2025-04-26_IMG_0594.jpg",
+      "author": "Silvio John, Elsterwerda",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemünde Westmole Strand Hotel Neptun SJ Eda 2025-04-26 IMG 0595",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Westmole_Strand_Hotel_Neptun_SJ_Eda_2025-04-26_IMG_0595.jpg",
+      "author": "Silvio John, Elsterwerda",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemünde Westmole Strand Hotel Neptun SJ Eda 2025-04-26 IMG 0599",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Westmole_Strand_Hotel_Neptun_SJ_Eda_2025-04-26_IMG_0599.jpg",
+      "author": "Silvio John, Elsterwerda",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemünde Westmole Strand Hotel Neptun SJ Eda 2025-04-26 IMG 0631",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Westmole_Strand_Hotel_Neptun_SJ_Eda_2025-04-26_IMG_0631.jpg",
+      "author": "Silvio John, Elsterwerda",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Hotel Neptun (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hotel_Neptun",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-hotel-neptun.glb",
+  "source": "generators/rostock-hotel-neptun.ts"
+}

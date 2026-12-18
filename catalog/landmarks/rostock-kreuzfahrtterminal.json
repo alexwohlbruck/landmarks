@@ -1,0 +1,15 @@
+{
+  "id": "rostock-kreuzfahrtterminal",
+  "name": "Warnemünde Cruise Center",
+  "model": "rostock-kreuzfahrtterminal",
+  "place": "rostock",
+  "lng": 12.093665,
+  "lat": 54.175456,
+  "bearing": 340.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q126723322",
+  "replaces": [
+    "way/34314460"
+  ]
+}
