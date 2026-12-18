@@ -1,0 +1,88 @@
+{
+  "id": "hamburg-deichtorhallen-sued",
+  "file": "models/hamburg-deichtorhallen-sued.glb",
+  "detail": "models/hamburg-deichtorhallen-sued.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-deichtorhallen-sued.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "exhibition-hall",
+    "market-hall",
+    "museum",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "2013-06-08 Highflyer HP L4664",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Highflyer_HP_L4664.JPG",
+      "author": "Alchemist-hp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Highflyer HP L4671",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Highflyer_HP_L4671.JPG",
+      "author": "Alchemist-hp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Highflyer HP L4672",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Highflyer_HP_L4672.JPG",
+      "author": "Alchemist-hp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg-deichtorhallen-von-stockmeyerstraße-aus",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-deichtorhallen-von-stockmeyerstraße-aus.JPG",
+      "author": "Roland.h.bueb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Deichtorhallen",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Deichtorhallen.jpg",
+      "author": "Doris Antony",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, die Deichtorhallen",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_die_Deichtorhallen.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Haus der Photographie, Deichtorhallen Hamburg, Südteil, eingerüstet-9115",
+      "url": "https://commons.wikimedia.org/wiki/File:Haus_der_Photographie,_Deichtorhallen_Hamburg,_Südteil,_eingerüstet-9115.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Walking Around Hamburg (44495672525)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walking_Around_Hamburg_(44495672525).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt (2019, 2024), 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
