@@ -303,8 +303,8 @@ function build(detail: boolean) {
       if (detail) {
         const bar = 0.17
         for (let k = 1; k < lights; k++) block(stone, s - w / 2 + w * k / lights, bar, h0, spring + w * 0.18, 0.12, null)
-        quad(stone, s, w, h0 + (spring - h0) * 0.62, h0 + (spring - h0) * 0.62 + bar, 0.1)
-        ring(stone, s, spring + w * 0.42, w * 0.2, w * 0.2 + bar, 0.1, 10)
+        quad(stone, s, w, h0 + (spring - h0) * 0.62, h0 + (spring - h0) * 0.62 + bar, 0.12)
+        ring(stone, s, spring + w * 0.42, w * 0.2, w * 0.2 + bar, 0.12, 10)
       }
     }
     return { L, t, out, P, N, quad, pointed, lancet, arched, disc, ring, block, big }
@@ -339,9 +339,9 @@ function build(detail: boolean) {
   // The corbel frieze under the eaves: a projecting band, small arches in the detail model.
   const fS = face([WEST, SOUTH], [21.0, SOUTH]) // the south wall, s = x - WEST
   const frieze = (f: Face, s0: number, s1: number, h: number) => {
-    f.block(brick, (s0 + s1) / 2, s1 - s0, h - 0.9, h - 0.05, 0.22, null)
+    f.block(brick, (s0 + s1) / 2, s1 - s0, h - 0.9, h - 0.05, 0.22)
     f.quad(stone, (s0 + s1) / 2, s1 - s0, h - 1.05, h - 0.9, 0.24)
-    if (detail) { const n = Math.floor((s1 - s0) / 0.9); for (let k = 0; k < n; k++) f.lancet(tile, s0 + (k + 0.5) * (s1 - s0) / n, 0.42, h - 0.85, h - 0.55, 0.25, 3) }
+    if (detail) { const n = Math.floor((s1 - s0) / 0.9); for (let k = 0; k < n; k++) f.lancet(tile, s0 + (k + 0.5) * (s1 - s0) / n, 0.42, h - 0.85, h - 0.55, 0.28, 3) }
   }
   frieze(fS, 0.2, 21.0 - WEST - 0.2, EAVE_S)
   const fE1 = face([25.8, SOUTH], [28.2, -16.6]), fE2 = face([28.2, -16.6], [28.2, -11.0]), fE3 = face([28.2, -11.0], [26.2, -4.4])
@@ -391,10 +391,14 @@ function build(detail: boolean) {
     poly(tile, [[x1 + 0.3, y0 - 0.3, E - 0.2], [x1 + 0.3, SOUTH, E - 0.2], [xc, SOUTH, R], [xc, y0 - 0.3, R]], [1, 0, 1])
     // Coping, rose window, portal, corner buttresses with pinnacles, a cross.
     const w = x1 - x0
-    for (const [s0, h0, s1, h1] of [[0, E, w / 2, R], [w / 2, R, w, E]]) poly(stone, [pf.P(s0, h0, 0.15), pf.P(s1, h1, 0.15), pf.P(s1, h1 + 0.35, 0.15), pf.P(s0, h0 + 0.35, 0.15)], pf.N)
+    for (const [s0, h0, s1, h1] of [[0, E, w / 2, R], [w / 2, R, w, E]]) {
+      poly(stone, [pf.P(s0, h0, 0.15), pf.P(s1, h1, 0.15), pf.P(s1, h1 + 0.35, 0.15), pf.P(s0, h0 + 0.35, 0.15)], pf.N)
+      poly(stone, [pf.P(s0, h0, -0.06), pf.P(s1, h1, -0.06), pf.P(s1, h1 + 0.35, -0.06), pf.P(s0, h0 + 0.35, -0.06)], [-pf.N[0], -pf.N[1], 0])
+      poly(stone, [pf.P(s0, h0 + 0.35, -0.06), pf.P(s1, h1 + 0.35, -0.06), pf.P(s1, h1 + 0.35, 0.15), pf.P(s0, h0 + 0.35, 0.15)], [0, 0, 1])
+    }
     pf.disc(stone, w / 2, 7.9, 1.25, 0.08, detail ? 16 : 10)
-    pf.disc(win, w / 2, 7.9, 0.95, 0.12, detail ? 16 : 10)
-    if (detail) for (let k = 0; k < 6; k++) { const u = Math.PI * k / 6; pf.quad(stone, w / 2, 0.14, 7.9 - 0.95 * Math.abs(Math.sin(u + Math.PI / 2)), 7.9 + 0.95 * Math.abs(Math.sin(u + Math.PI / 2)), 0.14) }
+    pf.disc(win, w / 2, 7.9, 0.95, 0.14, detail ? 16 : 10)
+    if (detail) for (let k = 0; k < 6; k++) { const u = Math.PI * k / 6; pf.quad(stone, w / 2, 0.14, 7.9 - 0.95 * Math.abs(Math.sin(u + Math.PI / 2)), 7.9 + 0.95 * Math.abs(Math.sin(u + Math.PI / 2)), 0.2) }
     pf.lancet(stone, w / 2, 2.8, 0, 3.4, 0.1)
     pf.lancet(copper, w / 2, 2.0, 0, 3.0, 0.16)
     for (const s of [0.3, w - 0.3]) {
@@ -405,7 +409,7 @@ function build(detail: boolean) {
       const sq = rect(p[0] - 0.35, p[0] + 0.35, p[1] - 0.35, p[1] + 0.35)
       sq.forEach((a, i) => { const b = sq[(i + 1) % 4]; poly(stone, [[a[0], a[1], E + 1.4], [b[0], b[1], E + 1.4], ap], [(a[0] + b[0]) / 2 - p[0], (a[1] + b[1]) / 2 - p[1], 0.3]) })
     }
-    { const p = pf.P(w / 2, 0, 0.1); prism(stone, rect(p[0] - 0.09, p[0] + 0.09, p[1] - 0.09, p[1] + 0.09), R, R + 1.4, null); prism(stone, rect(p[0] - 0.45, p[0] + 0.45, p[1] - 0.09, p[1] + 0.09), R + 0.8, R + 1.0, null) }
+    { const p = pf.P(w / 2, 0, 0.1); prism(stone, rect(p[0] - 0.09, p[0] + 0.09, p[1] - 0.09, p[1] + 0.09), R, R + 1.4); prism(stone, rect(p[0] - 0.45, p[0] + 0.45, p[1] - 0.08, p[1] + 0.08), R + 0.8, R + 1.0) }
     for (const [a, b] of [[[x0, SOUTH], [x0, y0]], [[x1, y0], [x1, SOUTH]]] as XY[][]) { const sf = face(a, b); sf.arched(win, sf.L / 2, 0.8, 2.2, 3.8) }
   }
 
@@ -425,7 +429,7 @@ function build(detail: boolean) {
         const blind = f === fe && k === 2
         f.arched(blind ? brick : win, s, 1.9, 6.4, 9.4, blind ? 0.1 : 0.06)
         f.arched(blind ? brick : win, s, 1.9, 1.3, 4.5, blind ? 0.1 : 0.06)
-        if (detail && !blind) { f.quad(stone, s, 0.12, 6.4, 10.4, 0.1); f.quad(stone, s, 0.12, 1.3, 5.4, 0.1); f.quad(stone, s, 1.9, 8.3, 8.42, 0.1); f.quad(stone, s, 1.9, 3.3, 3.42, 0.1) }
+        if (detail && !blind) { f.quad(stone, s, 0.12, 6.4, 10.4, 0.12); f.quad(stone, s, 0.12, 1.3, 5.4, 0.12); f.quad(stone, s, 1.9, 8.3, 8.42, 0.12); f.quad(stone, s, 1.9, 3.3, 3.42, 0.12) }
       }
       if (detail) for (let k = 0; k < 9; k++) f.block(stone, f.L * (k + 0.5) / 9, 0.3, SE - 1.0, SE - 0.6, 0.3)
     }
@@ -433,10 +437,11 @@ function build(detail: boolean) {
     const dx = x1 - 1.2, dy = (y0 + y1) / 2
     prism(stone, rect(dx - 1.0, dx + 0.6, dy - 0.75, dy + 0.75), SE, SE + 2.5, null)
     const df = face([dx + 0.6, dy - 0.75], [dx + 0.6, dy + 0.75])
-    df.quad(win, 0.75, 1.0, SE + 1.3, SE + 2.2, 0.05)
+    df.quad(win, 0.75, 1.0, SE + 1.3, SE + 2.2, 0.06)
     poly(brick, [[dx + 0.8, dy - 0.95, SE + 2.4], [dx + 0.8, dy, SE + 3.5], [dx - 1.0, dy, SE + 3.5], [dx - 1.0, dy - 0.95, SE + 2.4]], [0, -1, 1])
     poly(brick, [[dx + 0.8, dy + 0.95, SE + 2.4], [dx - 1.0, dy + 0.95, SE + 2.4], [dx - 1.0, dy, SE + 3.5], [dx + 0.8, dy, SE + 3.5]], [0, 1, 1])
     poly(stone, [[dx + 0.8, dy - 0.95, SE + 2.4], [dx + 0.8, dy + 0.95, SE + 2.4], [dx + 0.8, dy, SE + 3.5]], [1, 0, 0])
+    { const e = SE + 3.5 - 1.1 * 0.75 / 0.95; poly(brick, [[dx - 1.0, dy - 0.75, SE + 2.5], [dx - 1.0, dy + 0.75, SE + 2.5], [dx - 1.0, dy + 0.75, e], [dx - 1.0, dy, SE + 3.5], [dx - 1.0, dy - 0.75, e]], [-1, 0, 0]) }
   }
   {
     // The north annex: two storeys, a lean-to roof against the hall, hipped at its ends.
@@ -451,7 +456,7 @@ function build(detail: boolean) {
       fa.quad(win, s, 1.3, 4.3, 6.4, 0.06)
       fa.quad(win, s, 1.3, 1.0, 3.1, 0.06)
     }
-    if (detail) fa.quad(stone, fa.L / 2, fa.L, 7.0, 7.5, 0.2)
+    if (detail) fa.block(stone, fa.L / 2, fa.L, 7.0, 7.5, 0.2)
     const fw = face(d, a)
     fw.quad(win, fw.L / 2, 1.3, 4.3, 6.4, 0.06)
   }
@@ -469,17 +474,17 @@ function build(detail: boolean) {
     prism(copper, P, TOP, TOP + 1.2, null)
     I.forEach((a, i) => { const b = I[(i + 1) % 4]; poly(copper, [[a[0], a[1], TOP], [a[0], a[1], TOP + 1.2], [b[0], b[1], TOP + 1.2], [b[0], b[1], TOP]], [-(b[1] - a[1]), b[0] - a[0], 0]) })
     P.forEach((a, i) => { const b = P[(i + 1) % 4], c = I[(i + 1) % 4], d = I[i]; poly(copper, [[a[0], a[1], TOP + 1.2], [b[0], b[1], TOP + 1.2], [c[0], c[1], TOP + 1.2], [d[0], d[1], TOP + 1.2]], [0, 0, 1]) })
-    if (detail) tFaces.forEach((f) => { for (let k = 0; k < 14; k++) f.quad(win, 0.8 + k * (f.L - 1.6) / 13, 0.32, TOP + 0.3, TOP + 0.95, 0.04) })
+    if (detail) tFaces.forEach((f) => { for (let k = 0; k < 14; k++) f.quad(win, 0.8 + k * (f.L - 1.6) / 13, 0.32, TOP + 0.3, TOP + 0.95, 0.06) })
   }
   tFaces.forEach((f, k) => {
-    const c = f.L / 2
+    const c = f.L / 2, wd = detail ? 0.12 : 0.06 // glass 6 cm proud of the detail model's brick surrounds
     // Two tiers of paired lancets (the west face: the top tier only).
     for (const sg of [-1, 1]) for (const dd of [-0.55, 0.55]) {
-      f.lancet(win, c + sg * 2.7 + dd, 0.8, 35.5, 39.4, 0.06)
-      if (k !== 3) f.lancet(win, c + sg * 2.7 + dd, 0.7, 28.0, 30.8, 0.06)
+      f.lancet(win, c + sg * 2.7 + dd, 0.8, 35.5, 39.4, wd)
+      if (k !== 3) f.lancet(win, c + sg * 2.7 + dd, 0.7, 28.0, 30.8, wd)
     }
     if (detail) {
-      for (const sg of [-1, 1]) { f.lancet(brick, c + sg * 2.7, 2.6, 35.2, 39.2, 0.03, 5); if (k !== 3) f.lancet(brick, c + sg * 2.7, 2.4, 27.7, 30.6, 0.03, 5) }
+      for (const sg of [-1, 1]) { f.lancet(brick, c + sg * 2.7, 2.6, 35.2, 39.2, 0.06, 5); if (k !== 3) f.lancet(brick, c + sg * 2.7, 2.4, 27.7, 30.6, 0.06, 5) }
       // A frieze of small pointed arches under the cornice.
       for (let i = 0; i < 16; i++) f.lancet(tile, 0.6 + i * (f.L - 1.2) / 15, 0.4, TOP - 1.6, TOP - 1.3, 0.06, 3)
       for (const sg of [0, 1]) f.block(brick, sg ? f.L - 0.4 : 0.4, 0.8, 22, TOP - 0.9, 0.25, null)
@@ -488,17 +493,17 @@ function build(detail: boolean) {
       // The west front: round-headed openings in two tiers, the deep arched recess, its window and the portal.
       for (const sg of [-1, 1]) {
         f.arched(win, c + sg * 2.7, 1.3, 29.6, 31.6, 0.06)
-        f.arched(win, c + sg * 2.7, 1.3, 23.4, 25.6, 0.06)
-        if (detail) { f.disc(win, c + sg * 2.7, 27.0, 0.35, 0.06, 10); f.arched(brick, c + sg * 2.7, 1.9, 23.0, 25.6, 0.03) }
+        f.arched(win, c + sg * 2.7, 1.3, 23.4, 25.6, wd)
+        if (detail) { f.disc(win, c + sg * 2.7, 27.0, 0.35, 0.06, 10); f.arched(brick, c + sg * 2.7, 1.9, 23.0, 25.6, 0.06) }
       }
-      f.arched(copper, c, 5.0, 3.5, 17.0, 0.04)            // the recess, dark
-      f.arched(brick, c, 4.6, 3.5, 17.0, 0.07)
-      f.arched(win, c, 2.6, 6.8, 14.6, 0.1)                // the tall window
-      if (detail) { f.quad(stone, c, 0.16, 6.8, 15.9, 0.13); f.quad(stone, c, 2.6, 11.0, 11.14, 0.13); for (const sg of [-1, 1]) f.quad(stone, c + sg * 0.65, 0.1, 6.8, 15.7, 0.13) }
+      f.arched(copper, c, 5.0, 3.5, 17.0, 0.06)            // the recess, dark
+      f.arched(brick, c, 4.6, 3.5, 17.0, 0.12)
+      f.arched(win, c, 2.6, 6.8, 14.6, 0.18)                // the tall window
+      if (detail) { f.quad(stone, c, 0.16, 6.8, 15.9, 0.24); f.quad(stone, c, 2.6, 11.0, 11.14, 0.24); for (const sg of [-1, 1]) f.quad(stone, c + sg * 0.65, 0.1, 6.8, 15.7, 0.24) }
       // The portal: a sandstone surround with a broken pediment, the round-headed door.
       f.block(stone, c, 3.4, 0, 5.4, 0.35)
       f.block(stone, c, 3.9, 5.4, 6.0, 0.45)
-      f.arched(copper, c, 1.9, 0, 3.0, 0.38)
+      f.arched(copper, c, 1.9, 0, 3.0, 0.41)
       if (detail) { f.block(stone, c, 0.7, 6.0, 7.2, 0.4); for (const sg of [-1, 1]) f.block(stone, c + sg * 1.45, 0.35, 0, 5.4, 0.45) }
       // The baroque buttress masses beside the recess.
       for (const sg of [-1, 1]) {
@@ -524,25 +529,25 @@ function build(detail: boolean) {
   for (const deg of [0, 90, 180, 270]) {
     const f = fAt(deg), c = f.L / 2
     // The gilt clock ring with its spokes.
-    f.ring(gilt, c, 59.5, 1.45, 1.8, 0.08, detail ? 24 : 12)
+    f.ring(gilt, c, 59.5, 1.45, 1.8, 0.12, detail ? 24 : 12)
     const spokes = detail ? 8 : 4
     for (let k = 0; k < spokes; k++) {
       const u = Math.PI * k / spokes, dx = Math.cos(u) * 1.45, dz = Math.sin(u) * 1.45, w = detail ? 0.08 : 0.12
       const nx = -Math.sin(u) * w, nz = Math.cos(u) * w
-      poly(gilt, [f.P(c - dx + nx, 59.5 - dz + nz, 0.08), f.P(c + dx + nx, 59.5 + dz + nz, 0.08), f.P(c + dx - nx, 59.5 + dz - nz, 0.08), f.P(c - dx - nx, 59.5 - dz - nz, 0.08)], f.N)
+      poly(gilt, [f.P(c - dx + nx, 59.5 - dz + nz, 0.12), f.P(c + dx + nx, 59.5 + dz + nz, 0.12), f.P(c + dx - nx, 59.5 + dz - nz, 0.12), f.P(c - dx - nx, 59.5 - dz - nz, 0.12)], f.N)
     }
-    if (detail) f.disc(gilt, c, 59.5, 0.3, 0.1, 10)
+    if (detail) f.disc(gilt, c, 59.5, 0.3, 0.14, 10)
     // Three belfry openings above, three small openings at the foot.
     for (const k of [-1, 0, 1]) {
-      f.quad(win, c + k * 1.15, 0.75, 65.5, 69.0, 0.05)
-      f.quad(win, c + k * 1.15, 0.55, 45.4, 46.9, 0.05)
+      f.quad(win, c + k * 1.15, 0.75, 65.5, 69.0, 0.12)
+      f.quad(win, c + k * 1.15, 0.55, 45.4, 46.9, 0.12)
     }
     if (detail) f.quad(copper, c, 3.6, 64.9, 65.3, 0.18)
   }
   // The diagonal faces: a tall narrow slit each.
-  for (const deg of [45, 135, 225, 315]) { const f = fAt(deg); f.quad(win, f.L / 2, 0.35, 52, 62, 0.04) }
+  for (const deg of [45, 135, 225, 315]) { const f = fAt(deg); f.quad(win, f.L / 2, 0.35, 52, 62, 0.06) }
   // Standing seams on the octagon in the detail model.
-  if (detail) for (const f of oFaces) for (let k = 1; k < 5; k++) f.quad(copper, f.L * k / 5, 0.07, TOP + 1.2, OCT_TOP - 0.5, 0.05)
+  if (detail) for (const f of oFaces) for (let k = 1; k < 5; k++) f.quad(copper, f.L * k / 5, 0.07, TOP + 1.2, OCT_TOP - 0.5, 0.06)
 
   // The four diagonal fins: a tall slotted inner part, a low outer step.
   for (const deg of [45, 135, 225, 315]) {
@@ -573,7 +578,8 @@ function build(detail: boolean) {
   const turned = (part: Part, steps: [number, number][], n = 8) =>
     part.loft(steps.map(([r, h]) => ngon(TX, TY, Math.max(r, 0.01), n).map(([x, y]): V3 => [x, y, Z(h)])))
   turned(gilt, [[0.5, TIP - 1.0], [0.45, TIP], [0.14, 120.6], [0.35, 120.75], [0.62, 121.3], [0.35, 121.85], [0.07, 122.0], [0.07, 124.9], [0.01, 125.0]])
-  { const f = face([TX - 0.5, TY], [TX + 0.5, TY]); f.quad(gilt, 0.5, 1.0, 123.7, 123.95, 0.04); f.quad(gilt, 0.5, 0.18, 123.2, 124.6, 0.04) }
+  prism(gilt, rect(TX - 0.5, TX + 0.5, TY - 0.05, TY + 0.05), 123.7, 123.95)
+  prism(gilt, rect(TX - 0.09, TX + 0.09, TY - 0.06, TY + 0.06), 123.2, 124.6)
 
   return { brick, tile, copper, gilt, stone, win }
 }
