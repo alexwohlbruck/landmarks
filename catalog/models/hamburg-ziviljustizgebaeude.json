@@ -1,0 +1,141 @@
+{
+  "id": "hamburg-ziviljustizgebaeude",
+  "file": "models/hamburg-ziviljustizgebaeude.glb",
+  "detail": "models/hamburg-ziviljustizgebaeude.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-ziviljustizgebaeude.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "historic",
+    "brick",
+    "neo-baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ziviljustizgebäude (Hamburg-Neustadt).2.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Ziviljustizgeb%C3%A4ude_%28Hamburg-Neustadt%29.2.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Ziviljustizgebäude (Hamburg-Neustadt).1.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Ziviljustizgeb%C3%A4ude_%28Hamburg-Neustadt%29.1.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Ziviljustizgebäude.12260.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Ziviljustizgeb%C3%A4ude.12260.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Ziviljustizgebäude.Turm.1.12260.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Ziviljustizgeb%C3%A4ude.Turm.1.12260.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Ziviljustizgebäude.Fassade Wallanlagen.Giebel.2.12260.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Ziviljustizgeb%C3%A4ude.Fassade_Wallanlagen.Giebel.2.12260.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Ziviljustizgebäude.Dach.Detail.2.12260.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Ziviljustizgeb%C3%A4ude.Dach.Detail.2.12260.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Erweiterungsbau.Nordwestfassade.1.12620.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Erweiterungsbau.Nordwestfassade.1.12620.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Erweiterungsbau.Südwestfassade.1.12620.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Erweiterungsbau.S%C3%BCdwestfassade.1.12620.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Erweiterungsbau.Übergang Altbau.12620.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Erweiterungsbau.%C3%9Cbergang_Altbau.12620.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Erweiterungsbau.Südostfassade.Uhr.1.12620.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Erweiterungsbau.S%C3%BCdostfassade.Uhr.1.12620.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Sievekingplatz 1 (Hamburg-Neustadt).Grundbuchhalle.1.12620.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Sievekingplatz_1_%28Hamburg-Neustadt%29.Grundbuchhalle.1.12620.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg - Ziviljustizgebäude",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Ziviljustizgeb%C3%A4ude.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hamburg widok z bunkra 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_widok_z_bunkra_4.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Auffahrt Ziviljustizgebäude",
+      "url": "https://commons.wikimedia.org/wiki/File:Auffahrt_Ziviljustizgeb%C3%A4ude.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hh-ziviljustizgebaeude-neubau",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-ziviljustizgebaeude-neubau.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "HANSif1260 Grundbuchhalle Hamburg Modell",
+      "url": "https://commons.wikimedia.org/wiki/File:HANSif1260_Grundbuchhalle_Hamburg_Modell.jpg",
+      "author": "unknown",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap relation 538432",
+      "url": "https://www.openstreetmap.org/relation/538432",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}
