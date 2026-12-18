@@ -297,13 +297,13 @@ export function along(a: XY, b: XY) {
 }
 
 /** A flat panel on wall a→b, from s0 to s1 and z0 to z1, `d` proud of it. */
-export function panel(part: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d = 0.05) {
+export function panel(part: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d = 0.06) {
   const { P, N } = along(a, b)
   poly(part, [P(s0, z0, d), P(s1, z0, d), P(s1, z1, d), P(s0, z1, d)], N)
 }
 
 /** A round-headed panel: jambs to `spring`, then a semicircle. */
-export function archPanel(part: Part, a: XY, b: XY, s: number, w: number, z0: number, spring: number, d = 0.05, n = 8) {
+export function archPanel(part: Part, a: XY, b: XY, s: number, w: number, z0: number, spring: number, d = 0.06, n = 8) {
   const { P, N } = along(a, b), r = w / 2
   const pts: V3[] = [P(s - r, z0, d), P(s + r, z0, d)]
   for (let i = 0; i <= n; i++) pts.push(P(s + r * Math.cos(Math.PI * i / n), spring + r * Math.sin(Math.PI * i / n), d))
@@ -336,7 +336,7 @@ const OSM: Record<string, XY[]> = {
   '59528557': [[25.7, -12.67], [35.1, -8.89], [44.11, -6.26], [54.16, -3.76], [67.21, -0.87], [66.6, 1.84], [61.57, 0.82], [47.34, 7.92], [41.11, 6.39], [40.96, 7.09], [37.27, 6.24], [29.84, 3.81], [20.27, -0.12], [24.18, -9.06], [24.59, -10.06]],
   '59528553': [[20.27, -0.12], [9.23, -5.25], [6.34, -5.88], [5.21, -5.91], [2.86, -5.93], [3.27, -22.32], [6.27, -21.49], [9.59, -20.29], [16.01, -17.36], [25.7, -12.67], [24.59, -10.06], [24.18, -9.06]],
   '59528554': [[-73.04, -15.61], [-73.22, -16.2], [-68.57, -18.65], [-48.28, -29.73], [-46.46, -26.5], [-45.09, -24.3], [-40.24, -24.12], [-40.68, -7.17], [-57.32, -7.65], [-62.02, -5.33], [-68.41, -1.95], [-69.0, -3.77]],
-  '59528556': [[19.69, 19.24], [5.39, 18.96], [5.05, 37.63], [19.37, 37.99], [19.42, 35.25], [19.65, 20.82]],
+  '59528556': [[19.69, 19.24], [5.39, 18.96], [5.13, 33.11], [5.05, 37.63], [19.37, 37.99], [19.42, 35.25], [19.65, 20.82]],
   '59528558': [[61.57, 0.82], [75.96, 4.01], [67.48, 8.55], [68.93, 11.03], [33.38, 29.92], [25.98, 17.99], [41.35, 9.89], [41.89, 10.8], [47.34, 7.92]],
   '59528561': [[33.38, 29.92], [22.73, 35.33], [19.42, 35.25], [19.65, 20.82], [19.69, 19.24], [23.1, 19.36], [25.98, 17.99]],
   '59528562': [[-40.24, -24.12], [-26.03, -23.64], [-26.08, -20.97], [-18.33, -20.71], [-10.22, -20.52], [-10.1, -23.22], [-3.14, -22.89], [0.31, -22.71], [3.27, -22.32], [2.86, -5.93], [-10.46, -6.31], [-18.79, -6.52], [-26.58, -6.78], [-40.68, -7.17]],
@@ -536,7 +536,7 @@ function build(detail: boolean) {
           if (!eave[i]) continue
           const j = (i + 1) % n
           const P = (p: XY, z: number): V3 => [p[0], p[1], z]
-          green.quad(P(inn[i], zt), P(inn[j], zt), P(out[j], zt), P(out[i], zt))
+          green.quad(P(inn[j], zt), P(inn[i], zt), P(out[i], zt), P(out[j], zt))
           if (detail) {
             green.quad(P(out[i], zb), P(out[j], zb), P(out[j], zt), P(out[i], zt))
             green.quad(P(r[i], zb), P(out[i], zb), P(out[j], zb), P(r[j], zb))
@@ -567,7 +567,7 @@ function build(detail: boolean) {
         for (const s of centres) {
           for (let [lo, hi, arched] of rows) {
             if (lo < z0 + 0.3) { if (hi - z0 - 0.9 < 1.5) continue; lo = z0 + 0.9 }
-            if (arched && detail) archPanel(win, a, c, s, pw, lo, hi - pw / 2, 0.05, 6)
+            if (arched && detail) archPanel(win, a, c, s, pw, lo, hi - pw / 2, 0.06, 6)
             else panel(win, a, c, s - pw / 2, s + pw / 2, lo, hi)
           }
         }
@@ -587,7 +587,7 @@ function build(detail: boolean) {
           for (const s of bays(L, 5.0, 0.9)) {
             const w = Math.min(3.4, L - 1.0), spring = BASE - 0.55 - w / 2
             if (spring - g < 0.8) continue
-            archPanel(shop, a, c, s, w, g, spring, 0.05, detail ? 8 : 5)
+            archPanel(shop, a, c, s, w, g, spring, 0.06, detail ? 8 : 5)
           }
           if (detail) rib(brick, a, c, 0, L, BASE - 0.15, BASE + 0.25, 0, 0.25)
         }
@@ -680,7 +680,15 @@ function build(detail: boolean) {
         if (k < 3) poly(roof, [V(a, Z[k][i]), V(c, Z[k][i + 1]), V(Q[k + 1][i + 1], Z[k][i + 1]), V(Q[k + 1][i], Z[k][i])], [0, 0, 1])
         // the copper eave
         const out = (p: XY, j: number, d: number): V3 => [p[0] - nr[j][0] * d, p[1] - nr[j][1] * d, Z[k][j] + 0.14]
-        poly(green, [V(a, Z[k][i] - 0.5), V(c, Z[k][i + 1] - 0.5), out(c, i + 1, 0.6), out(a, i, 0.6)], [o[0], o[1], 0.6])
+        if (detail) {
+          poly(green, [V(a, Z[k][i] - 0.5), V(c, Z[k][i + 1] - 0.5), out(c, i + 1, 0.6), out(a, i, 0.6)], [o[0], o[1], 0.6])
+          // its top, over the terrace (or the roof), so it is closed from above
+          poly(green, [out(a, i, -0.6), out(c, i + 1, -0.6), out(c, i + 1, 0.6), out(a, i, 0.6)], [0, 0, 1])
+        } else {
+          // low: one face, sloping down and out from the wall's top, seen from above and from the street
+          const dn = (p: V3): V3 => [p[0], p[1], p[2] - 0.64]
+          poly(green, [out(a, i, 0), out(c, i + 1, 0), dn(out(c, i + 1, 0.6)), dn(out(a, i, 0.6))], [o[0], o[1], 1])
+        }
         // windows: one bay a segment, rows clipped under this tier's eave
         const L = Math.hypot(c[0] - a[0], c[1] - a[1])
         if (L < 1.7) continue
@@ -693,7 +701,7 @@ function build(detail: boolean) {
         // arcade arches along the ground, clear of the portals at the tip
         if (k === 0 && dist(a) > 9 && dist(c) > 9) {
           const w = Math.min(3.0, L - 0.8)
-          archPanel(door, a, c, L / 2, w, ground(a[0], a[1]), BASE - 0.55 - w / 2, 0.05, detail ? 8 : 5)
+          archPanel(door, a, c, L / 2, w, ground(a[0], a[1]), BASE - 0.55 - w / 2, 0.06, detail ? 8 : 5)
         }
       }
     }
@@ -711,14 +719,18 @@ function build(detail: boolean) {
       wall(brick, a, c, z0, TOP)
       const { L } = along(a, c)
       if (L > 2.5) for (const s of bays(L, BAY, 0.45)) {
-        for (let z = z0 + 0.55; z + 1.5 < TOP - 0.3; z += 2.6) panel(win, a, c, s - 0.6, s + 0.6, z, z + 1.5)
+        for (let z = z0 + 0.55; z + 1.5 < TOP - 0.3; z += 2.6) {
+          // the core's lower rows stand inside the east wing's setbacks: hidden
+          if (z0 === MAIN && z + 1.5 < TIER[3]) continue
+          panel(win, a, c, s - 0.6, s + 0.6, z, z + 1.5)
+        }
       }
     }
     cap(roof2, rr, TOP)
     const out = offset(rr, rr.map(() => -0.5)), inn = offset(rr, rr.map(() => 0.55))
     for (let i = 0; i < rr.length; i++) {
       const j = (i + 1) % rr.length, P = (p: XY, z: number): V3 => [p[0], p[1], z]
-      green.quad(P(inn[i], TOP + 0.14), P(inn[j], TOP + 0.14), P(out[j], TOP + 0.14), P(out[i], TOP + 0.14))
+      green.quad(P(inn[j], TOP + 0.14), P(inn[i], TOP + 0.14), P(out[i], TOP + 0.14), P(out[j], TOP + 0.14))
       green.quad(P(out[i], TOP - 0.38), P(out[j], TOP - 0.38), P(out[j], TOP + 0.14), P(out[i], TOP + 0.14))
       green.quad(P(rr[i], TOP - 0.38), P(out[i], TOP - 0.38), P(out[j], TOP - 0.38), P(rr[j], TOP - 0.38))
     }
@@ -732,7 +744,7 @@ function build(detail: boolean) {
       wall(brick, a, c, z0, z1)
       const { L } = along(a, c)
       for (const s of bays(L, 2.0, 0.4)) {
-        if (detail) archPanel(win, a, c, s, 1.0, z0 + 0.5, z1 - 0.9, 0.05, 6)
+        if (detail) archPanel(win, a, c, s, 1.0, z0 + 0.5, z1 - 0.9, 0.06, 6)
         else panel(win, a, c, s - 0.5, s + 0.5, z0 + 0.5, z1 - 0.5)
       }
     }
@@ -762,7 +774,7 @@ function build(detail: boolean) {
       if (L > 3.5) {
         const mid = P(L / 2, 0), g = ground(mid[0], mid[1])
         archPanel(door, a, c, L / 2, 2.4, g, g + 2.6, 0.06, detail ? 8 : 5)
-        panel(shop, a, c, 0.4, L - 0.4, g + 4.1, z1 - 0.5, 0.05)
+        panel(shop, a, c, 0.4, L - 0.4, g + 4.1, z1 - 0.5, 0.06)
       }
     }
     cap(brick, rr, z1)

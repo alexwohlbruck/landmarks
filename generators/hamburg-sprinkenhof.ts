@@ -247,6 +247,9 @@ function build(detail: boolean) {
           if (n.from && k === 0) wall(brick, a, c, 0, n.from)             // a passage's side
           if (nt < z1 - 0.05) wall(brick, a, c, Math.max(z0, nt), z1)     // over a lower neighbour
           if (nt < z1 - 0.05 && k === 0) windows(a, c, Math.max(z0, nt), z1, k, kd)
+          // a stepped neighbour (the south-west wing) leaves this wall open
+          // in the notches its setbacks cut at the ends of the shared edge
+          if (n.levels.length > 1 && b.levels.length === 1 && nt > z1 - 0.05) wall(brick, a, c, Math.max(z0, n.levels[0]), z1)
           return
         }
         wall(brick, a, c, z0, z1)
@@ -315,6 +318,8 @@ function build(detail: boolean) {
       if (L < 0.3) return
       // a rounded copper edge: a slanted face out and up
       poly(green, [P(0, z - 0.5, 0), P(L, z - 0.5, 0), P(L, z + 0.15, 0.55), P(0, z + 0.15, 0.55)], [N[0], N[1], 0.6])
+      // its top, back over the terrace, so the edge is closed from above
+      poly(green, [P(0, z + 0.15, -0.3), P(L, z + 0.15, -0.3), P(L, z + 0.15, 0.55), P(0, z + 0.15, 0.55)], [0, 0, 1])
       if (detail) {
         // the terrace railing: a rail on posts, a little back from the edge
         rib(green, a, c, 0, L, z + 1.0, z + 1.12, -0.55, -0.45)
@@ -350,7 +355,11 @@ function build(detail: boolean) {
   // ----- passage canopies: flat slabs over the openings
   for (const [x0, x1] of PASSAGES) {
     for (const [id, s] of [['59496128', -1], ['59496138', 1]] as [string, number][]) {
-      const y0 = faceY(OSM[id], x0 - 0.6, s), y1 = faceY(OSM[id], x1 + 0.6, s)
+      let y0 = faceY(OSM[id], x0 - 0.6, s), y1 = faceY(OSM[id], x1 + 0.6, s)
+      // where the front bends between the ends, set the slab out to clear it
+      let pen = 0
+      for (let x = x0 - 0.6; x <= x1 + 0.6; x += 0.1) pen = Math.max(pen, s * (faceY(OSM[id], x, s) - (y0 + (y1 - y0) * (x - x0 + 0.6) / (x1 - x0 + 1.2))))
+      y0 += s * pen; y1 += s * pen
       const q: V3[] = [[x0 - 0.6, y0, 0], [x1 + 0.6, y1, 0], [x1 + 0.6, y1 + s * 2.4, 0], [x0 - 0.6, y0 + s * 2.4, 0]]
       const at = (z: number) => q.map((v) => [v[0], v[1], z] as V3)
       poly(roof, at(PASS + 0.35), [0, 0, 1])
