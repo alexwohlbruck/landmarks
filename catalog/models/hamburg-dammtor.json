@@ -1,0 +1,117 @@
+{
+  "id": "hamburg-dammtor",
+  "file": "models/hamburg-dammtor.glb",
+  "detail": "models/hamburg-dammtor.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-dammtor.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "historic",
+    "art-nouveau",
+    "train-shed",
+    "sandstone"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bahnhof Hamburg Dammtor IMG 1854 edit",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Hamburg_Dammtor_IMG_1854_edit.jpg",
+      "author": "Christoph Braun",
+      "license": "CC0"
+    },
+    {
+      "title": "Bahnhof Hamburg Dammtor 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Hamburg_Dammtor_01.jpg",
+      "author": "Frank Schwichtenberg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bahnhof Hamburg Dammtor 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Hamburg_Dammtor_02.jpg",
+      "author": "Frank Schwichtenberg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon Bhf HH-Dammtor Nordseite",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_Bhf_HH-Dammtor_Nordseite.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon Bhf HH-Dammtor Ostseite",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_Bhf_HH-Dammtor_Ostseite.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bahnhof Dammtor (Hamburg-Rotherbaum).Ballon.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Dammtor_(Hamburg-Rotherbaum).Ballon.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Dammtorbahnhof West",
+      "url": "https://commons.wikimedia.org/wiki/File:Dammtorbahnhof_West.jpg",
+      "author": "Hammonia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg-Bahnhof Dammtor",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Bahnhof_Dammtor.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dammtor Bahnhof - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Dammtor_Bahnhof_-_panoramio.jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Bahnhof Dammtor (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Dammtor_(1).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg dworzec Dammtor 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_dworzec_Dammtor_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bahnhof Dammtor Hamburg 2025-12-28 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Dammtor_Hamburg_2025-12-28_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bahnhof Hamburg Dammtor unter Wolken",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Hamburg_Dammtor_unter_Wolken_8346086131_Jpg_(165454845).jpg",
+      "author": "Thomas Roessler",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
