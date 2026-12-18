@@ -1,0 +1,165 @@
+{
+  "id": "hamburg-museum-hamburgische-geschichte",
+  "file": "models/hamburg-museum-hamburgische-geschichte.glb",
+  "detail": "models/hamburg-museum-hamburgische-geschichte.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-museum-hamburgische-geschichte.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "historic",
+    "brick",
+    "reform-architecture"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburgmuseum.Haupteingang.wmt",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburgmuseum.Haupteingang.wmt.JPG",
+      "author": "Wolfgang Meinhart",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hh-hamburgmuseum",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-hamburgmuseum.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hh-hamburgmuseum-sued",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-hamburgmuseum-sued.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Museum für Hamburgische Geschichte, Hamburg, Deutschland IMG 5426 edit",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Hamburgische_Geschichte,_Hamburg,_Deutschland_IMG_5426_edit.jpg",
+      "author": "Christoph Braun",
+      "license": "CC0"
+    },
+    {
+      "title": "Museum für Hamburgische Geschichte Rückseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Hamburgische_Geschichte_R%C3%BCckseite.jpg",
+      "author": "Christoph Braun",
+      "license": "CC0"
+    },
+    {
+      "title": "Museum für Hamburgische Geschichte Turmspitze edit",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Hamburgische_Geschichte_Turmspitze_edit.jpg",
+      "author": "Christoph Braun",
+      "license": "Public domain"
+    },
+    {
+      "title": "Museum für Hamburgische Geschichte Eingangsportal edit",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Hamburgische_Geschichte_Eingangsportal_edit.jpg",
+      "author": "Christoph Braun",
+      "license": "Public domain"
+    },
+    {
+      "title": "Holstenwall 24 (Hamburg-Neustadt).Nordfassade.29302.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstenwall_24_(Hamburg-Neustadt).Nordfassade.29302.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Holstenwall 24 (Hamburg-Neustadt).Nordgiebel (links).29302.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstenwall_24_(Hamburg-Neustadt).Nordgiebel_(links).29302.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Holstenwall 24 (Hamburg-Neustadt).Nordgiebel (rechts).29302.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstenwall_24_(Hamburg-Neustadt).Nordgiebel_(rechts).29302.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Holstenwall 24 (Hamburg-Neustadt).Südgiebel.29302.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstenwall_24_(Hamburg-Neustadt).S%C3%BCdgiebel.29302.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Holstenwall 24 (Hamburg-Neustadt).Turm.1.29302.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstenwall_24_(Hamburg-Neustadt).Turm.1.29302.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Holstenwall 24 (Hamburg-Neustadt).Turm.2.29302.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstenwall_24_(Hamburg-Neustadt).Turm.2.29302.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Holstenwall 24 (Hamburg-Neustadt).Turmspitze.29302.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstenwall_24_(Hamburg-Neustadt).Turmspitze.29302.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Holstenwall 24 (Hamburg-Neustadt).Uhr.29302.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstenwall_24_(Hamburg-Neustadt).Uhr.29302.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg-Museum Rückseite in Planten un Blomen",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Museum_R%C3%BCckseite_in_Planten_un_Blomen.JPG",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Museum",
+      "url": "https://www.flickr.com/photos/16801915@N06/5370380363",
+      "author": "Reading Tom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "MHG Rückerfassade",
+      "url": "https://commons.wikimedia.org/wiki/File:MHG_R%C3%BCckerfassade.jpg",
+      "author": "UweRohwedder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum Hamburger Geschichte - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_Hamburger_Geschichte_-_panoramio.jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Bundesarchiv B 145 Bild-P066318, Hamburg, Museum für Hamburgische Geschichte",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-P066318,_Hamburg,_Museum_f%C3%BCr_Hamburgische_Geschichte.jpg",
+      "author": "Köhler / Bundesarchiv",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 34766557",
+      "url": "https://www.openstreetmap.org/way/34766557",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}
