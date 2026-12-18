@@ -116,7 +116,8 @@ function build(D: boolean) {
     const q = n[0] * out[0] + n[1] * out[1] + n[2] * out[2] < 0 ? [...pts].reverse() : pts
     for (let i = 1; i < q.length - 1; i++) p.tri(q[0], q[i], q[i + 1])
   }
-  function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) {
+  function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, bottom = false) {
+    if (bottom) poly(p, [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [0, 0, -1])
     poly(p, [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0])
     poly(p, [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [0, 1, 0])
     poly(p, [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]], [-1, 0, 0])
@@ -124,7 +125,7 @@ function build(D: boolean) {
     poly(p, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [0, 0, 1])
   }
   /** A tapered n-sided rod from a to b, with a closed top end. */
-  function rod(p: Part, a: V3, b: V3, r0: number, r1 = r0, n = 6, capEnd = true) {
+  function rod(p: Part, a: V3, b: V3, r0: number, r1 = r0, n = 6, capEnd = true, capStart = false) {
     const d: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d)
     const t: V3 = [d[0] / L, d[1] / L, d[2] / L]
     const h: V3 = Math.abs(t[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]
@@ -142,6 +143,7 @@ function build(D: boolean) {
       poly(p, [A[i], A[j], B[j], B[i]], out)
     }
     if (capEnd) poly(p, B, t)
+    if (capStart) poly(p, A, [-t[0], -t[1], -t[2]])
   }
   /** Thin line (rigging): a three-sided rod. */
   const line = (a: V3, b: V3, r = 0.06) => rod(spar, a, b, r, r, 3, false)
@@ -167,9 +169,10 @@ function build(D: boolean) {
   for (let s = 0; s < ST.length - 1; s++)
     poly(red, [at(s, -1, 0), at(s, 1, 0), at(s + 1, 1, 0), at(s + 1, -1, 0)], [0, 0, -1])
   // Bulwark: rail cap, inner face, and the deck between.
+  // It follows the hull's rake at bow and stern so it never pokes out of the hull.
   const inner = (s: number, side: number, z: number): V3 => {
-    const [yr, B] = ST[s]
-    return [side * Math.max(B - 0.25, 0), yr, z]
+    const o = at(s, side, z)
+    return [side * Math.max(Math.abs(o[0]) - 0.25, 0), o[1], z]
   }
   for (let s = 0; s < ST.length - 1; s++) {
     const za = rail(ST[s][0]), zb = rail(ST[s + 1][0])
@@ -206,11 +209,11 @@ function build(D: boolean) {
   const house = (y0: number, y1: number, w: number, h: number, roof = white) => {
     const z0 = dz((y0 + y1) / 2) - 0.1
     box(white, -w / 2, w / 2, y0, y1, z0, z0 + h)
-    box(roof, -w / 2 - 0.15, w / 2 + 0.15, y0 - 0.15, y1 + 0.15, z0 + h, z0 + h + 0.2)
+    box(roof, -w / 2 - 0.15, w / 2 + 0.15, y0 - 0.15, y1 + 0.15, z0 + h, z0 + h + 0.2, true)
     // windows on both sides
     const n = Math.max(2, Math.round((y1 - y0) / (D ? 1.6 : 3.2)))
     for (const side of [-1, 1]) for (let i = 0; i < n; i++) {
-      const y = y0 + (y1 - y0) * (i + 0.5) / n, x = side * (w / 2 + 0.03), ww = D ? 0.45 : 0.8
+      const y = y0 + (y1 - y0) * (i + 0.5) / n, x = side * (w / 2 + 0.06), ww = D ? 0.45 : 0.8
       poly(win, [[x, y - ww, z0 + h * 0.45], [x, y + ww, z0 + h * 0.45], [x, y + ww, z0 + h * 0.8], [x, y - ww, z0 + h * 0.8]], [side, 0, 0])
     }
   }
@@ -235,8 +238,8 @@ function build(D: boolean) {
     rod(spar, [0, m.y - 0.55, m.top - 1.5], [0, m.y - 0.55, m.cross + 1.0], 0.36 * k, 0.3 * k, nm)
     rod(spar, [0, m.y - 0.35, m.cross - 1.5], [0, m.y - 0.35, m.truck], 0.24 * k, 0.12 * k, nm)
     // the top (platform) and the crosstrees
-    box(spar, -2.0, 2.0, m.y - 1.6, m.y + 1.3, m.top, m.top + 0.3)
-    box(spar, -1.4, 1.4, m.y - 0.9, m.y + 0.3, m.cross, m.cross + 0.22)
+    box(spar, -2.0, 2.0, m.y - 1.6, m.y + 1.3, m.top, m.top + 0.3, true)
+    box(spar, -1.4, 1.4, m.y - 0.9, m.y + 0.3, m.cross, m.cross + 0.22, true)
     // yards: tapered spars slung just forward of the mast
     for (const [z, L] of m.yards) {
       const r = (z < 22 ? 0.3 : z < 30 ? 0.26 : 0.2) * k
@@ -254,8 +257,8 @@ function build(D: boolean) {
   // bowsprit and jib-boom
   {
     const y = 41.5, z = rail(44.3) - 0.6, a = 25 * Math.PI / 180
-    rod(spar, [0, y, z], [0, y + 9 * Math.cos(a), z + 9 * Math.sin(a)], 0.5, 0.35, nm)
-    rod(spar, [0, y + 7 * Math.cos(a), z + 7 * Math.sin(a) + 0.35], [0, y + 15.5 * Math.cos(a), z + 15.5 * Math.sin(a) + 0.35], 0.28, 0.14, nm)
+    rod(spar, [0, y, z], [0, y + 9 * Math.cos(a), z + 9 * Math.sin(a)], 0.5, 0.35, nm, true, true)
+    rod(spar, [0, y + 7 * Math.cos(a), z + 7 * Math.sin(a) + 0.35], [0, y + 15.5 * Math.cos(a), z + 15.5 * Math.sin(a) + 0.35], 0.28, 0.14, nm, true, true)
   }
 
   // ---- standing rigging (detail only) -------------------------------------------

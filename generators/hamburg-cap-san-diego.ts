@@ -163,7 +163,7 @@ function build(D: boolean) {
   /** Windows in a row along a flat face at x = side * h, from y0 to y1. */
   const sideRow = (side: number, h: number, y0: number, y1: number, z0: number, z1: number, step: number, w: number) => {
     for (let y = y0 + step / 2; y < y1; y += step) {
-      const x = side * (h + 0.03)
+      const x = side * (h + 0.06)
       poly(win, [[x, y - w / 2, z0], [x, y + w / 2, z0], [x, y + w / 2, z1], [x, y - w / 2, z1]], [side, 0, 0])
     }
   }
@@ -181,7 +181,11 @@ function build(D: boolean) {
   for (let s = 0; s < ST.length - 1; s++)
     poly(red, [at(s, -1, 0), at(s, 1, 0), at(s + 1, 1, 0), at(s + 1, -1, 0)], [0, 0, -1])
   // Bulwark inner face, rail cap, and the decks (main, forecastle, poop).
-  const inner = (s: number, side: number, z: number): V3 => [side * Math.max(ST[s][1] - 0.3, 0), ST[s][0], z]
+  // It follows the hull's rake at bow and stern so it never pokes out of the hull.
+  const inner = (s: number, side: number, z: number): V3 => {
+    const o = at(s, side, z)
+    return [side * Math.max(Math.abs(o[0]) - 0.3, 0), o[1], z]
+  }
   for (let s = 0; s < ST.length - 1; s++) {
     const za = ST[s][4], zb = ST[s + 1][4]
     for (const side of [-1, 1]) {
@@ -247,11 +251,11 @@ function build(D: boolean) {
       sideRow(side, 9.4, -26, 13.5, 12.1, 13.0, step, w)
       sideRow(side, 8.0, -15, 12.4, 14.6, 15.4, step, w)
     }
-    const fy = 14.03
+    const fy = 14.06
     poly(win, [[-6.0, fy + 0.2, 16.7], [6.0, fy + 0.2, 16.7], [6.0, fy + 0.2, 17.8], [-6.0, fy + 0.2, 17.8]], [0, 1, 0])
-    poly(win, [[-7.0, 14.63, 14.5], [7.0, 14.63, 14.5], [7.0, 14.63, 15.4], [-7.0, 14.63, 15.4]], [0, 1, 0])
-    poly(win, [[-7.6, 16.03, 12.2], [7.6, 16.03, 12.2], [7.6, 16.03, 13.1], [-7.6, 16.03, 13.1]], [0, 1, 0])
-    poly(win, [[-7.6, 17.03, 9.9], [7.6, 17.03, 9.9], [7.6, 17.03, 10.8], [-7.6, 17.03, 10.8]], [0, 1, 0])
+    poly(win, [[-7.0, 14.66, 14.5], [7.0, 14.66, 14.5], [7.0, 14.66, 15.4], [-7.0, 14.66, 15.4]], [0, 1, 0])
+    poly(win, [[-7.6, 16.06, 12.2], [7.6, 16.06, 12.2], [7.6, 16.06, 13.1], [-7.6, 16.06, 13.1]], [0, 1, 0])
+    poly(win, [[-7.6, 17.06, 9.9], [7.6, 17.06, 9.9], [7.6, 17.06, 10.8], [-7.6, 17.06, 10.8]], [0, 1, 0])
   }
   // lifeboats in their davits on the boat deck (detail), orange-red
   if (D) for (const side of [-1, 1]) for (const y of [-22, -12]) {
@@ -295,7 +299,7 @@ function build(D: boolean) {
     const z0 = deckZ(y)
     rod(white, [0, y, z0], [0, y, z0 + 4.5], 1.0, 1.0, nm)
     box(white, -1.4, 1.4, y - 1.4, y + 1.4, z0 + 4.5, z0 + 7.0)
-    if (D) poly(win, [[-1.0, y + dir * 1.43, z0 + 5.6], [1.0, y + dir * 1.43, z0 + 5.6], [1.0, y + dir * 1.43, z0 + 6.6], [-1.0, y + dir * 1.43, z0 + 6.6]], [0, dir, 0])
+    if (D) poly(win, [[-1.0, y + dir * 1.46, z0 + 5.6], [1.0, y + dir * 1.46, z0 + 5.6], [1.0, y + dir * 1.46, z0 + 6.6], [-1.0, y + dir * 1.46, z0 + 6.6]], [0, dir, 0])
     rod(white, [0, y, z0 + 6.0], [0, y - dir * 3.0, 30.0], 0.7 * k, 0.4 * k, 4)
   }
   crane(56.0, 1)
