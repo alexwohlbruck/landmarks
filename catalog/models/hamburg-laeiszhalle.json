@@ -1,0 +1,123 @@
+{
+  "id": "hamburg-laeiszhalle",
+  "file": "models/hamburg-laeiszhalle.glb",
+  "detail": "models/hamburg-laeiszhalle.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-laeiszhalle.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "historic",
+    "brick",
+    "neo-baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Laeisz-Halle (Hamburg-Neustadt).1.29179.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Laeisz-Halle_(Hamburg-Neustadt).1.29179.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Laeisz-Halle (Hamburg-Neustadt).3.29179.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Laeisz-Halle_(Hamburg-Neustadt).3.29179.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Laeiszhalle.Hamburg.vom.Johannes-Brahms-Platz",
+      "url": "https://commons.wikimedia.org/wiki/File:Laeiszhalle.Hamburg.vom.Johannes-Brahms-Platz.jpg",
+      "author": "Membeth",
+      "license": "CC0"
+    },
+    {
+      "title": "20230317 Laeiszhalle",
+      "url": "https://commons.wikimedia.org/wiki/File:20230317_Laeiszhalle.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg - Laeiszhalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Laeiszhalle.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hamburg Laeiszhalle 2010",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Laeiszhalle_2010.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hh-musikhalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-musikhalle.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Laeiszhalle Hamburg -- Außenansicht bei Tage",
+      "url": "https://commons.wikimedia.org/wiki/File:Laeiszhalle_Hamburg_--_Au%C3%9Fenansicht_bei_Tage.JPG",
+      "author": "Misburg3014",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Laeiszhalle Hamburg -- Außenansicht bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Laeiszhalle_Hamburg_--_Au%C3%9Fenansicht_bei_Nacht.JPG",
+      "author": "Misburg3014",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Laeiszhalle Ansicht Gorch-Fock-Wall",
+      "url": "https://commons.wikimedia.org/wiki/File:Laeiszhalle_Ansicht_Gorch-Fock-Wall.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Laeiszhalle Ansicht Gorch-Fock-Wall (6)",
+      "url": "https://commons.wikimedia.org/wiki/File:Laeiszhalle_Ansicht_Gorch-Fock-Wall_(6).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Laeiszhalle DS598n",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Laeiszhalle_DS598n.jpg",
+      "author": "AltSylt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Laeisz-Halle (Hamburg-Neustadt).Detail.29179.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Laeisz-Halle_(Hamburg-Neustadt).Detail.29179.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 257675372",
+      "url": "https://www.openstreetmap.org/way/257675372",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}
