@@ -1,0 +1,131 @@
+{
+  "id": "hamburg-st-katharinen",
+  "file": "models/hamburg-st-katharinen.glb",
+  "detail": "models/hamburg-st-katharinen.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-st-katharinen.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick-gothic",
+    "baroque",
+    "spire",
+    "tower",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg 20260815 St. Katharinen 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Katharinen_01.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg 20260815 St. Katharinen 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Katharinen_02.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg 20260815 St. Katharinen 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Katharinen_03.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg 20260815 St. Katharinen 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Katharinen_04.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg, St. Katharinen -- 2023 -- 6633",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_St._Katharinen_--_2023_--_6633.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Katharinenkirche HH Chorseite 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Katharinenkirche_HH_Chorseite_1.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptkirche Sankt Katharinen (Hamburg), September 2022-1000264",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptkirche_Sankt_Katharinen_(Hamburg),_September_2022-1000264.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tower of St. Katharinen (Hamburg)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tower_of_St._Katharinen_(Hamburg).jpg",
+      "author": "Patrice78500",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Front view St. Katharinen (Hamburg)",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_view_St._Katharinen_(Hamburg).jpg",
+      "author": "Oursana",
+      "license": "CC0"
+    },
+    {
+      "title": "St. Katharinen (Hamburg) 01",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Katharinen_(Hamburg)_01.jpg",
+      "author": "John Samuel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, Speicherstadt, Block P (und Katharinenkirche) -- 2016 -- 3003",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Block_P_(und_Katharinenkirche)_--_2016_--_3003.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Projekt Heißluftballon - Highflyer -IMG-1407",
+      "url": "https://commons.wikimedia.org/wiki/File:Projekt_Heißluftballon_-_Highflyer_-IMG-1407.jpg",
+      "author": "Jean11",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg - St. Katharinenkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_St._Katharinenkirche.jpg",
+      "author": "Johan Bakker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LGV Hamburg orthophoto (DOP 2024)",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap: Hauptkirche St. Katharinen and its building parts",
+      "url": "https://www.openstreetmap.org/way/363239302",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Hauptkirche St. Katharinen (Hamburg), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Hauptkirche_St._Katharinen_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
