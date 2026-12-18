@@ -144,7 +144,9 @@ function rooflight(white: Part, glass: Part | null, cx: number, cy: number, alon
       const m = Math.max(1, Math.round(l / 2)), pw = (l - 0.4) / m
       for (let i = 0; i < m; i++) {
         const b0 = a0 + 0.2 + pw * i + 0.15, b1 = a0 + 0.2 + pw * (i + 1) - 0.15
-        const q = (a: number, f: number) => P(a, s * (w / 2) * (1 - f), zc + (zr - zc) * f + 0.02)
+        // 3 cm out along the slope's normal, clear of the white slope under it
+        const nl = Math.hypot(1, 1 / k), o = 0.03 / nl
+        const q = (a: number, f: number) => P(a + 0, s * (w / 2) * (1 - f) + s * o, zc + (zr - zc) * f + o / k)
         poly(glass, [q(b0, 0.25), q(b1, 0.25), q(b1, 0.85), q(b0, 0.85)], n)
       }
     }
@@ -212,7 +214,8 @@ export function build(detail: boolean): Mat[] {
   const RZ = TOP - 0.3
   block(white, null, rect(7.8, 21.9, 3.4, 17.4), RZ, RZ + 0.55)
   poly(glass, [[7.8, 3.4, RZ + 0.55], [21.9, 3.4, RZ + 0.55], [21.9, 17.4, RZ + 0.75], [7.8, 17.4, RZ + 0.75]], [0, -0.014, 1])
-  prism(white, [[7.8, 17.4], [7.8, 3.4], [21.9, 3.4], [21.9, 17.4]].reverse() as XY[], RZ + 0.55, RZ + 0.75, false)
+  // the glass rises to the north: its north end closed by a white upstand, the sides by the triangles
+  poly(white, [[21.9, 17.4, RZ + 0.55], [7.8, 17.4, RZ + 0.55], [7.8, 17.4, RZ + 0.75], [21.9, 17.4, RZ + 0.75]], [0, 1, 0])
   poly(white, [[7.8, 3.4, RZ + 0.55], [7.8, 17.4, RZ + 0.75], [7.8, 17.4, RZ + 0.55]], [-1, 0, 0])
   poly(white, [[21.9, 3.4, RZ + 0.55], [21.9, 17.4, RZ + 0.55], [21.9, 17.4, RZ + 0.75]], [1, 0, 0])
   if (detail) for (let i = 1; i < 6; i++) {
@@ -251,7 +254,8 @@ export function build(detail: boolean): Mat[] {
   // ------------------------------------------------------------ the Schaudepot (2019)
   const DX0 = -40.3, DX1 = -11.3, DY0 = -29.5, DY1 = -0.2, DTOP = 9.7, DROOF = 8.6
   block(glass, null, rect(DX0, DX1, DY0, DY1), 0, DTOP - 0.25)
-  parapet(white, white, white, DX0, DX1, DY0, DY1, DROOF, DTOP - DROOF, 1.0)
+  // the parapet's top reaches out over the 5 cm the coping band stands proud of the glass, closing the slot
+  parapet(white, white, white, DX0 - 0.05, DX1 + 0.05, DY0 - 0.05, DY1 + 0.05, DROOF, DTOP - DROOF, 1.05)
   prism(white, rect(DX0 - 0.05, DX1 + 0.05, DY0 - 0.05, DY1 + 0.05), DTOP - 0.25, DTOP, false)
   {
     const D = faces(DX0, DX1, DY0, DY1)

@@ -117,7 +117,59 @@ import { PALETTE, finish } from './palette'
 import { cap, rect, walls, type XY } from './chi-aon-center'
 import { along, discOn, face, rectOn } from './phl-independence-hall'
 import { wallSlab } from './amsterdam-westerkerk'
-import { saveLods, slabOn, roofX, roofY, flatOn, pointedOutline } from './rostock-rathaus'
+import { saveLods, slabOn as slabOn0, flatOn, pointedOutline } from './rostock-rathaus'
+
+// ---------------------------------------------------------------- closed kit
+// Local versions of the Rostock kit's slab and roof helpers that close every
+// block: slabs get their back face, roofs a real eave (underside parallel to
+// the slope, 0.25 below it, and a fascia) instead of a soffit in the roof's
+// own plane, which showed from above as a face seen from behind.
+
+/** slabOn with its back face too, so a block standing free of its wall is closed. */
+function slabOn(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d1: number, d0 = 0, top = true, bottom = true) {
+  slabOn0(p, a, b, s0, s1, z0, z1, d1, d0, top, bottom)
+  const { P, n } = along(a, b)
+  face(p, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z1, d0), P(s0, z1, d0)], [-n[0], -n[1], 0])
+}
+
+const ROOF_T = 0.25
+
+/** A gabled roof slab with its ridge along x (as the kit's roofX, without gable walls), eaves closed. */
+function roofX(roof: Part, _wall: null, x0: number, x1: number, y0: number, y1: number, eave: number, ridge: number, o = 0.4, _g?: [boolean, boolean]) {
+  const ym = (y0 + y1) / 2, k = (ridge - eave) / ((y1 - y0) / 2)
+  const ze = eave - o * k, t = ROOF_T, xa = x0 - o * 0.5, xb = x1 + o * 0.5
+  face(roof, [[xa, y0 - o, ze], [xb, y0 - o, ze], [xb, ym, ridge], [xa, ym, ridge]], [0, -1, 1 / k])
+  face(roof, [[xb, y1 + o, ze], [xa, y1 + o, ze], [xa, ym, ridge], [xb, ym, ridge]], [0, 1, 1 / k])
+  for (const [ye, yw] of [[y0 - o, y0], [y1 + o, y1]]) {
+    const sg = Math.sign(ye - ym)
+    // underside from the eave's edge back to the wall, and the fascia
+    face(roof, [[xa, ye, ze - t], [xb, ye, ze - t], [xb, yw, eave - t], [xa, yw, eave - t]], [0, -sg * k, -1])
+    face(roof, [[xa, ye, ze - t], [xb, ye, ze - t], [xb, ye, ze], [xa, ye, ze]], [0, sg, 0])
+  }
+  for (const x of [xa, xb]) {
+    const s = x < (x0 + x1) / 2 ? -1 : 1
+    face(roof, [[x, y0 - o, ze - t], [x, ym, ridge - t], [x, ym, ridge], [x, y0 - o, ze]], [s, 0, 0])
+    face(roof, [[x, ym, ridge - t], [x, y1 + o, ze - t], [x, y1 + o, ze], [x, ym, ridge]], [s, 0, 0])
+  }
+}
+
+/** The same with its ridge along y. */
+function roofY(roof: Part, _wall: null, x0: number, x1: number, y0: number, y1: number, eave: number, ridge: number, o = 0.4, _g?: [boolean, boolean]) {
+  const xm = (x0 + x1) / 2, k = (ridge - eave) / ((x1 - x0) / 2)
+  const ze = eave - o * k, t = ROOF_T, ya = y0 - o * 0.5, yb = y1 + o * 0.5
+  face(roof, [[x0 - o, yb, ze], [x0 - o, ya, ze], [xm, ya, ridge], [xm, yb, ridge]], [-1, 0, 1 / k])
+  face(roof, [[x1 + o, ya, ze], [x1 + o, yb, ze], [xm, yb, ridge], [xm, ya, ridge]], [1, 0, 1 / k])
+  for (const [xe, xw] of [[x0 - o, x0], [x1 + o, x1]]) {
+    const sg = Math.sign(xe - xm)
+    face(roof, [[xe, ya, ze - t], [xe, yb, ze - t], [xw, yb, eave - t], [xw, ya, eave - t]], [-sg * k, 0, -1])
+    face(roof, [[xe, ya, ze - t], [xe, yb, ze - t], [xe, yb, ze], [xe, ya, ze]], [sg, 0, 0])
+  }
+  for (const y of [ya, yb]) {
+    const s = y < (y0 + y1) / 2 ? -1 : 1
+    face(roof, [[x0 - o, y, ze - t], [xm, y, ridge - t], [xm, y, ridge], [x0 - o, y, ze]], [0, s, 0])
+    face(roof, [[xm, y, ridge - t], [x1 + o, y, ze - t], [x1 + o, y, ze], [xm, y, ridge]], [0, s, 0])
+  }
+}
 
 type Layer = { part: Part; material: MaterialSpec }
 type Seg = [XY, XY]
@@ -153,9 +205,14 @@ function slopedPrism(wall: Part, top: Part, r: XY[], z0: number, f: (x: number, 
   // the roof plane, grown by `over` outwards
   const c = r.reduce((s, q) => [s[0] + q[0] / r.length, s[1] + q[1] / r.length], [0, 0])
   const g = r.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], l = Math.hypot(dx, dy) || 1; return [x + (dx / l) * over, y + (dy / l) * over] as XY })
+  const P = (q: XY, dz = 0.02): V3 => [q[0], q[1], f(q[0], q[1]) + dz]
   for (let i = 1; i + 1 < g.length; i++) {
-    const P = (q: XY): V3 => [q[0], q[1], f(q[0], q[1]) + 0.02]
     face(top, [P(g[0]), P(g[i]), P(g[i + 1])], [0, 0, 1])
+    face(top, [P(g[0], -0.13), P(g[i], -0.13), P(g[i + 1], -0.13)], [0, 0, -1])
+  }
+  for (let i = 0; i < g.length; i++) {
+    const a = g[i], b = g[(i + 1) % g.length]
+    face(top, [P(a, -0.13), P(b, -0.13), P(b), P(a)], [b[1] - a[1], -(b[0] - a[0]), 0])
   }
 }
 
@@ -239,18 +296,18 @@ function steppedGable(L: Layers, s: Seg, detail: boolean) {
     slabOn(shade, s[0], s[1], c - 1.2, c + 1.2, 12.8, 13.3, 0.1, -0.05)
   }
   // the rose window
-  discOn(shade, s[0], s[1], c, 9.1, 1.75, 0.04, detail ? 20 : 14)
-  discOn(win, s[0], s[1], c, 9.1, 1.45, 0.08, detail ? 20 : 14)
+  discOn(shade, s[0], s[1], c, 9.1, 1.75, 0.16, detail ? 20 : 14)
+  discOn(win, s[0], s[1], c, 9.1, 1.45, 0.19, detail ? 20 : 14)
   if (detail) {
     for (let k = 0; k < 8; k++) {
       const a = (k / 8) * Math.PI
       const ca = Math.cos(a), sa = Math.sin(a)
       // a spoke: two triangles along the diameter
-      const p0 = P(c - ca * 1.45, 9.1 - sa * 1.45, 0.11), p1 = P(c + ca * 1.45, 9.1 + sa * 1.45, 0.11)
-      const q0 = P(c - ca * 1.45 - sa * 0.07, 9.1 - sa * 1.45 + ca * 0.07, 0.11), q1 = P(c + ca * 1.45 - sa * 0.07, 9.1 + sa * 1.45 + ca * 0.07, 0.11)
+      const p0 = P(c - ca * 1.45, 9.1 - sa * 1.45, 0.22), p1 = P(c + ca * 1.45, 9.1 + sa * 1.45, 0.22)
+      const q0 = P(c - ca * 1.45 - sa * 0.07, 9.1 - sa * 1.45 + ca * 0.07, 0.22), q1 = P(c + ca * 1.45 - sa * 0.07, 9.1 + sa * 1.45 + ca * 0.07, 0.22)
       face(cream, [p0, p1, q1, q0], [n[0], n[1], 0])
     }
-    discOn(brick, s[0], s[1], c, 9.1, 0.35, 0.12, 10)
+    discOn(brick, s[0], s[1], c, 9.1, 0.35, 0.25, 10)
   }
   // the portal: a pointed arch in a proud frame under a gablet with pinnacles
   slabOn(brick, s[0], s[1], c - 1.65, c + 1.65, 0, 5.2, 0.5, -0.05)
@@ -261,7 +318,7 @@ function steppedGable(L: Layers, s: Seg, detail: boolean) {
     face(brick, [P(c + hw, z1, 0.5), P(c + hw, z1, -0.05), P(c, z2, -0.05), P(c, z2, 0.5)], [n[0] * 0.7, n[1] * 0.7, 0.7])
   }
   lancet(shade, s, c, 1.25, 0, 2.95, 0.53, detail ? 6 : 4)
-  lancet(cream, s, c, 0.95, 2.9, 3.35, 0.56, detail ? 6 : 4)
+  lancet(cream, s, c, 0.95, 3.0, 3.35, 0.56, detail ? 6 : 4)
   rectOn(metal, s[0], s[1], c, 0.95, 0, 3.0, 0.57)
   if (detail) for (const d of [-1.65, 1.65]) { const q = P(c + d, 0, 0.3); pinnacle(brick, q[0], q[1], 0.4, 5.2, 6.4, 0.9) }
   if (detail) { const q = P(c, 0, 0.3); pinnacle(brick, q[0], q[1], 0.42, 7.2, 8.0, 0.9) }
@@ -300,8 +357,10 @@ function build(detail: boolean): Layer[] {
   for (const r of [rect(NX0, -NY, NX1, NY), rect(QX0, -QY, QX1, QY)]) {
     const g = r.map(([x, y]) => [x + Math.sign(x - (r[0][0] + r[2][0]) / 2) * 0.1, y + Math.sign(y - (r[0][1] + r[2][1]) / 2) * 0.1] as XY)
     walls(metal, g, 0, 0.6)
+    cap(metal, g, 0.6)
     const f = r.map(([x, y]) => [x + Math.sign(x - (r[0][0] + r[2][0]) / 2) * 0.12, y + Math.sign(y - (r[0][1] + r[2][1]) / 2) * 0.12] as XY)
     walls(shade, f, EAVE - 0.75, EAVE - 0.1)
+    cap(shade, f, EAVE - 0.1)
   }
   const NS = sides(NX0, -NY, NX1, NY), QS = sides(QX0, -QY, QX1, QY)
 
@@ -352,8 +411,12 @@ function build(detail: boolean): Layer[] {
   // ------------------------------------------------------------ apse
   {
     walls(brick, APSE, 0, EAVE)
-    walls(metal, APSE.map(([x, y]) => [x + (x > 15.5 ? 0.1 : 0), y + Math.sign(y) * 0.1] as XY), 0, 0.6)
-    walls(shade, APSE.map(([x, y]) => [x + (x > 15.5 ? 0.12 : 0), y + Math.sign(y) * 0.12] as XY), EAVE - 0.75, EAVE - 0.1)
+    const pa = APSE.map(([x, y]) => [x + (x > 15.5 ? 0.1 : 0), y + Math.sign(y) * 0.1] as XY)
+    walls(metal, pa, 0, 0.6)
+    cap(metal, pa, 0.6)
+    const fa = APSE.map(([x, y]) => [x + (x > 15.5 ? 0.12 : 0), y + Math.sign(y) * 0.12] as XY)
+    walls(shade, fa, EAVE - 0.75, EAVE - 0.1)
+    cap(shade, fa, EAVE - 0.1)
     // the roof: a half-pyramid to the nave ridge, overhanging 0.4
     const apex: V3 = [15.4, 0, RIDGE]
     const ov = APSE.map(([x, y]) => { const dx = x - 15.4, dy = y, l = Math.hypot(dx, dy); return [x + (dx / l) * 0.4, y + (dy / l) * 0.4] as XY })
@@ -361,7 +424,9 @@ function build(detail: boolean): Layer[] {
     for (let i = 0; i + 1 < ov.length; i++) {
       const a = ov[i], b = ov[i + 1]
       face(metal, [[a[0], a[1], ze], [b[0], b[1], ze], apex], [((a[0] + b[0]) / 2 - 15.4), (a[1] + b[1]) / 2, 2])
-      face(metal, [[a[0], a[1], ze], [b[0], b[1], ze], [APSE[i + 1][0], APSE[i + 1][1], EAVE], [APSE[i][0], APSE[i][1], EAVE]], [0, 0, -1])
+      const t = ROOF_T, m: V3 = [(a[0] + b[0]) / 2 - 15.4, (a[1] + b[1]) / 2, 0]
+      face(metal, [[a[0], a[1], ze - t], [b[0], b[1], ze - t], [APSE[i + 1][0], APSE[i + 1][1], EAVE - t], [APSE[i][0], APSE[i][1], EAVE - t]], [0, 0, -1])
+      face(metal, [[a[0], a[1], ze - t], [b[0], b[1], ze - t], [b[0], b[1], ze], [a[0], a[1], ze]], m)
     }
     // windows in the three eastern faces, buttresses at the angles
     for (let i = 1; i < 4; i++) {
@@ -412,6 +477,7 @@ function build(detail: boolean): Layer[] {
   const TS = sides(TX0, -TY, TX1, TY)
   walls(brick, rect(TX0, -TY, TX1, TY), 0, T_EAVE)
   walls(metal, rect(TX0 - 0.1, -TY - 0.1, TX1, TY + 0.1), 0, 0.6)
+  cap(metal, rect(TX0 - 0.1, -TY - 0.1, TX1, TY + 0.1), 0.6)
   // corner buttresses: at each west corner one facing west and one facing out sideways
   for (const sy of [-1, 1]) {
     const W = TS.W, { L: wl } = along(W[0], W[1])
@@ -425,6 +491,7 @@ function build(detail: boolean): Layer[] {
   const band = (z0: number, z1: number, d: number, p: Part) => walls(p, rect(TX0 - d, -TY - d, TX1 + d, TY + d), z0, z1)
   band(19.1, 19.4, 0.12, brick)
   band(23.75, 24.55, 0.1, shade)
+  cap(shade, rect(TX0 - 0.1, -TY - 0.1, TX1 + 0.1, TY + 0.1), 24.55)
   cap(brick, rect(TX0 - 0.12, -TY - 0.12, TX1 + 0.12, TY + 0.12), 19.4)
   // faces: W (portal), S, N, E (above the nave roof)
   for (const [key, s] of Object.entries(TS) as [string, Seg][]) {
@@ -462,7 +529,7 @@ function build(detail: boolean): Layer[] {
     if (key === 'W') {
       // the west portal: recessed pointed arch, pale tympanum, dark doors, a gablet over it
       lancet(shade, s, c, 1.5, 0, 4.0, 0.06, detail ? 6 : 4)
-      lancet(cream, s, c, 1.05, 3.9, 4.2, 0.1, detail ? 6 : 4)
+      lancet(cream, s, c, 1.05, 4.0, 4.2, 0.1, detail ? 6 : 4)
       rectOn(metal, s[0], s[1], c, 1.05, 0, 4.0, 0.11)
       const { P, n } = along(s[0], s[1])
       wallSlab(brick, s[0], s[1], [[c - 1.5, 4.4], [c + 1.5, 4.4], [c + 1.5, 6.4], [c, 8.9], [c - 1.5, 6.4]], 0.25, -0.05)
@@ -482,6 +549,12 @@ function build(detail: boolean): Layer[] {
       const out: V3 = [corner[0] - cx, corner[1], 2]
       face(metal, [corner, g1, rd], out)
       face(metal, [corner, rd, g0], out)
+      // the corner hangs out over the gables: its underside and edges
+      const dn = (p: V3): V3 => [p[0], p[1], p[2] - 0.12]
+      const under: V3 = [-out[0], -out[1], -2]
+      face(metal, [dn(corner), dn(g1), dn(rd)], under)
+      face(metal, [dn(corner), dn(rd), dn(g0)], under)
+      for (const g of [g0, g1]) face(metal, [corner, g, dn(g), dn(corner)], [corner[0] + g[0] - 2 * cx, corner[1] + g[1], 0])
       face(metal, [g0, rd, r0], [r0[0] - cx + rd[0] - cx, r0[1] + rd[1], 2])
       face(metal, [g1, r1, rd], [r1[0] - cx + rd[0] - cx, r1[1] + rd[1], 2])
     }

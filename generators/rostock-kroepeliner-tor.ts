@@ -192,8 +192,11 @@ export function build(detail: boolean): Mat[] {
     // the roundel
     band(white, f, discRows(0, 34.95, 1.56, detail ? 14 : 10), 0.04)
     if (detail) {
-      discRing(dark, f, 0, 34.95, 1.56, 1.8, 20, 0.05)
-      for (let u = -tw + 0.2; u < tw - 0.1; u += 0.52) faceBox(dark, f, u, u + 0.26, GT, GT + 0.3, 0, -0.85)
+      discRing(dark, f, 0, 34.95, 1.56, 1.8, 20, 0.08)
+      for (let u = -tw + 0.2; u < tw - 0.1; u += 0.52) {
+        faceBox(dark, f, u, u + 0.26, GT, GT + 0.3, 0, -0.85)
+        backBand(dark, f, [[u, u + 0.26, GT], [u, u + 0.26, GT + 0.3]], -0.85) // the merlon's back
+      }
     }
     // the corner sections' cornice
     for (const s of [-1, 1]) faceBox(dark, f, s < 0 ? -h - 0.05 : gw, s < 0 ? -gw : h + 0.05, CS - 0.15, CS + 0.05, 0.1, -0.6)
@@ -270,8 +273,10 @@ export function build(detail: boolean): Mat[] {
     ball(green, 0, 0, TIP + 0.7, detail ? 0.3 : 0.36, detail ? 10 : 6)
     if (detail) {
       // the weather vane: a griffin-like flag broadside to the passage
-      panel(green, faceAt(0, 0, 0, 1), [[-0.9, TIP + 2.2], [0.05, TIP + 2.2], [0.05, TIP + 2.9], [-0.9, TIP + 2.9]], 0.02)
-      panel(green, faceAt(0, 0, 0, -1), [[-0.05, TIP + 2.2], [0.9, TIP + 2.2], [0.9, TIP + 2.9], [-0.05, TIP + 2.9]], 0.02)
+      // a thin closed plate, its inner end inside the rod
+      const vane = faceAt(0, 0, 0, -1), vr: Rows = [[0, 0.9, TIP + 2.2], [0, 0.9, TIP + 2.9]]
+      bandSlab(green, vane, vr, -0.02, 0.02, true)
+      backBand(green, vane, vr, -0.02)
     }
   }
 
@@ -282,7 +287,7 @@ export function build(detail: boolean): Mat[] {
       panel(white, f, s < 0 ? [[-5.25, 5.9], [-3.62, 5.9], [-3.62, 9.2], [-5.25, 9.2]] : [[3.62, 5.9], [5.25, 5.9], [5.25, 9.2], [3.62, 9.2]], 0.04)
       band(win, f, archRows(s * 3.2, 0.3, 7.9, 9.1, 0.5, 4), 0.04)
       band(white, f, discRows(s * 3.85, 15.3, 0.55, detail ? 10 : 8), 0.04)
-      if (detail) discRing(dark, f, s * 3.85, 15.3, 0.55, 0.7, 14, 0.05)
+      if (detail) discRing(dark, f, s * 3.85, 15.3, 0.55, 0.7, 14, 0.08)
       band(win, f, archRows(s * 2.3, 0.25, 19.2, 19.95, 0.5, 4), 0.04)
     }
     band(win, f, archRows(0, 0.32, 11.4, 12.0, 0.5, 4), 0.04)
@@ -320,7 +325,7 @@ export function build(detail: boolean): Mat[] {
       if (detail && u !== 0) band(win, f, archRows(u, 0.25, 19.6, 21.0, 0.5, 4), 0.08)
     }
     band(white, f, discRows(0, 24.95, 1.5, detail ? 14 : 10), 0.06)
-    if (detail) discRing(dark, f, 0, 24.95, 1.5, 1.7, 20, 0.07)
+    if (detail) discRing(dark, f, 0, 24.95, 1.5, 1.7, 20, 0.1) // clear of the middle lancet's tip
   }
 
   // --- the side faces (estimated) --------------------------------------------------------------

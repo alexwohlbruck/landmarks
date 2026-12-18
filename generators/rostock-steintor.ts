@@ -267,7 +267,8 @@ export function tunnel(p: Part, f: Face, hole: Rows, d0: number, d1: number) {
       poly(p, [fp(f, b0, z0, d0), fp(f, b1, z1, d0), fp(f, b1, z1, d1), fp(f, b0, z0, d1)], n)
     }
     if (Math.hypot(a1 - a0, z1 - z0) > 1e-6) {
-      const n = dirOn(f, z1 - z0, a1 - a0)
+      // left side: normal into the passage (dz, -du), so the vault's left half faces down
+      const n = dirOn(f, z1 - z0, -(a1 - a0))
       poly(p, [fp(f, a0, z0, d0), fp(f, a1, z1, d0), fp(f, a1, z1, d1), fp(f, a0, z0, d1)], n)
     }
     void uc
@@ -343,9 +344,10 @@ export function build(detail: boolean): Mat[] {
   tunnel(stucco, N, hole, 0.36, 0) // through the portal's pier
 
   // granite quoins at the corners and the field side's arch jambs
-  for (const f of [N, S]) for (const s of [-1, 1]) panel(grey, f, s < 0 ? [[-HX, 0], [-HX + 1.1, 0], [-HX + 1.1, 2.4], [-HX, 2.4]] : [[HX - 1.1, 0], [HX, 0], [HX, 2.4], [HX - 1.1, 2.4]], 0.04)
-  for (const f of [E, W]) for (const s of [-1, 1]) panel(grey, f, s < 0 ? [[-HY, 0], [-HY + 1.0, 0], [-HY + 1.0, 2.8], [-HY, 2.8]] : [[HY - 1.0, 0], [HY, 0], [HY, 2.8], [HY - 1.0, 2.8]], 0.04)
-  for (const s of [-1, 1]) panel(grey, S, s < 0 ? [[-AW - 0.7, 0], [-AW, 0], [-AW, 2.2], [-AW - 0.7, 2.2]] : [[AW, 0], [AW + 0.7, 0], [AW + 0.7, 2.2], [AW, 2.2]], 0.04)
+  // (closed slabs that wrap the corner, so no open edge shows)
+  for (const f of [N, S]) for (const s of [-1, 1]) faceBox(grey, f, s < 0 ? -HX - 0.04 : HX - 1.1, s < 0 ? -HX + 1.1 : HX + 0.04, 0, 2.4, 0.04, -0.05, false)
+  for (const f of [E, W]) for (const s of [-1, 1]) faceBox(grey, f, s < 0 ? -HY - 0.04 : HY - 1.0, s < 0 ? -HY + 1.0 : HY + 0.04, 0, 2.8, 0.04, -0.05, false)
+  for (const s of [-1, 1]) faceBox(grey, S, s < 0 ? -AW - 0.7 : AW, s < 0 ? -AW : AW + 0.7, 0, 2.2, 0.04, 0, false)
 
   // --- the roof: flared eave, steep hipped tile roof, cut off at its top ring --
   const ring = (hx: number, hy: number, z: number): V3[] => at(rect(-hx, hx, -hy, hy), z)
@@ -378,9 +380,9 @@ export function build(detail: boolean): Mat[] {
     ball(stucco, 0, 0, TIP + 0.5, detail ? 0.32 : 0.38, detail ? 10 : 6)
     if (detail) {
       // the weather vane: a banner with a star, broadside to the east
-      const vane = faceAt(0, 0, 0, -1)
-      panel(stucco, vane, [[-0.05, TIP + 1.0], [0.75, TIP + 1.0], [0.75, TIP + 1.6], [-0.05, TIP + 1.6]], 0.02)
-      panel(stucco, faceAt(0, 0, 0, 1), [[-0.75, TIP + 1.0], [0.05, TIP + 1.0], [0.05, TIP + 1.6], [-0.75, TIP + 1.6]], 0.02)
+      const vane = faceAt(0, 0, 0, -1), vr: Rows = [[0, 0.75, TIP + 1.0], [0, 0.75, TIP + 1.6]]
+      bandSlab(stucco, vane, vr, -0.02, 0.02, true)
+      backBand(stucco, vane, vr, -0.02)
       ball(stucco, 0, 0, TIP + 2.0, 0.12, 6)
     }
   }
@@ -413,7 +415,7 @@ export function build(detail: boolean): Mat[] {
   for (const [uc, w0, rc, zc] of gables) {
     bandSlab(brick, N, gable(uc, w0, rc, zc, gz0), -1.3, 0.38)
     // coping of the crown in light stone
-    if (detail) bandSlab(stucco, N, [[uc - rc - 0.1, uc + rc + 0.1, zc - 0.12], [uc - rc - 0.1, uc + rc + 0.1, zc]], -1.2, 0.44, true)
+    if (detail) bandSlab(stucco, N, [[uc - rc - 0.1, uc + rc + 0.1, zc - 0.12], [uc - rc - 0.1, uc + rc + 0.1, zc + 0.04]], -1.2, 0.44, true)
     // two little windows
     const d = uc === 0 ? 0.55 : 0.42, hw = uc === 0 ? 0.22 : 0.17
     for (const s of [-1, 1]) band(win, N, archRows(uc + s * d, hw, 13.1, 13.55, 0.5, 4), 0.42)
@@ -488,10 +490,12 @@ export function build(detail: boolean): Mat[] {
       const A = fp(f, s * 3.35, 8.25, 0), B = fp(f, 0, 10.12, 0)
       void A; void B
       const pts: XY[] = s < 0 ? [[-3.35, 8.25], [-3.05, 8.25], [0, 9.95], [0, 10.2]] : [[3.05, 8.25], [3.35, 8.25], [0, 10.2], [0, 9.95]]
-      // as a thin slab: front, top
+      // as a thin slab: front, top, underside (from the pediment's face out)
       poly(stucco, pts.map(([u, z]) => fp(f, u, z, 0.55)), f.n)
-      const top = s < 0 ? [pts[0], pts[3]] : [pts[3], pts[1]]
-      poly(stucco, [fp(f, top[0][0], top[0][1], 0.55), fp(f, top[1][0], top[1][1], 0.55), fp(f, top[1][0], top[1][1], 0), fp(f, top[0][0], top[0][1], 0)])
+      const top = s < 0 ? [pts[0], pts[3]] : [pts[2], pts[1]]
+      poly(stucco, [fp(f, top[0][0], top[0][1], 0.55), fp(f, top[1][0], top[1][1], 0.55), fp(f, top[1][0], top[1][1], 0), fp(f, top[0][0], top[0][1], 0)], dirOn(f, s * 1.95, 3.35))
+      const bot = s < 0 ? [pts[1], pts[2]] : [pts[0], pts[3]]
+      poly(stucco, [fp(f, bot[0][0], bot[0][1], 0.32), fp(f, bot[1][0], bot[1][1], 0.32), fp(f, bot[1][0], bot[1][1], 0.55), fp(f, bot[0][0], bot[0][1], 0.55)], dirOn(f, -s * 1.7, -3.05))
     }
     ball(stucco, ...fpXYZ(f, 0, 10.42, 0.3), 0.22, detail ? 8 : 5)
 
@@ -505,7 +509,7 @@ export function build(detail: boolean): Mat[] {
       for (const [u, w, z0, z1] of [[-1.45, 0.42, 6.35, 7.25], [0, 0.48, 6.3, 7.3], [1.45, 0.42, 6.35, 7.25]] as [number, number, number, number][]) {
         bandSlab(tile, f, [[u - w * 0.25, u + w * 0.25, z0], [u - w, u + w, z0 + 0.35], [u - w, u + w, z1]], 0.3, 0.46, false)
       }
-      bandSlab(tile, f, symRows(0, [[0.55, 7.3], [0.7, 7.55], [0.35, 7.85]]), 0.3, 0.44, false)
+      bandSlab(tile, f, symRows(0, [[0.55, 7.3], [0.7, 7.55], [0.35, 7.85]]), 0.3, 0.49, false)
       for (const s of [-1, 1]) {
         const u = s * 2.05
         bandSlab(tile, f, symRows(u, [[0.16, 6.2], [0.32, 6.45], [0.28, 6.95], [0.22, 7.35]]), 0.3, 0.48, true) // body
@@ -538,6 +542,7 @@ export function build(detail: boolean): Mat[] {
     // the arch's brick ring
     if (detail) archRing(brick, f, 0, AW, AW + 0.45, 0, ASP, 0.5, 10, 0.07)
     else archRing(brick, f, 0, AW, AW + 0.45, 0, ASP, 0.5, 6, 0.07)
+    tunnel(brick, f, hole.slice(1), 0.07, 0) // the ring's inner edge, down to the wall
 
     // east and west sides: three rows of embrasures (estimated)
     for (const fc of [E, W]) {

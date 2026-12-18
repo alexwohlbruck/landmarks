@@ -58,7 +58,7 @@
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { type XY } from './chi-aon-center'
+import { triangulate, type XY } from './chi-aon-center'
 import { walls, cap, inset, face, ccw } from './munich-frauenkirche'
 import { writeLods, fac, boxF, pane, surround, type Fac, type ArchKind } from './frankfurt-roemer'
 
@@ -125,10 +125,20 @@ function roofProfile(g: Gable): XY[] {
   return [[-a, ZS], [a, ZS], [a, ZK], [a - 0.6, ZK + 0.4], [w, ZR], [-w, ZR], [-(a - 0.6), ZK + 0.4], [-a, ZK]]
 }
 
+/**
+ * A flat (s, z) outline mapped into 3D, split into triangles by ear clipping: a fan from the
+ * first corner folds over itself where the outline is concave (the gables' shoulders).
+ */
+function flat(p: Part, o: XY[], at: (s: number, z: number) => V3, n: V3) {
+  const ar = o.reduce((sum, q, i) => { const r = o[(i + 1) % o.length]; return sum + q[0] * r[1] - r[0] * q[1] }, 0)
+  const ring = ar < 0 ? [...o].reverse() : o
+  for (const [i, j, k] of triangulate(ring)) face(p, [at(...ring[i]), at(...ring[j]), at(...ring[k])], n)
+}
+
 /** A flat slab in the plane y0..y1 with the outline (s, z) about x = c: both faces and the edges. */
 function slab(p: Part, c: number, o: XY[], y0: number, y1: number, skipBottom = true) {
-  face(p, o.map(([s, z]) => [c + s, y0, z] as V3), [0, -1, 0])
-  face(p, o.map(([s, z]) => [c + s, y1, z] as V3), [0, 1, 0])
+  flat(p, o, (s, z) => [c + s, y0, z], [0, -1, 0])
+  flat(p, o, (s, z) => [c + s, y1, z], [0, 1, 0])
   for (let i = 0; i < o.length; i++) {
     const a = o[i], b = o[(i + 1) % o.length]
     if (skipBottom && a[1] === b[1] && a[1] === o[0][1] && i === 0) continue
@@ -142,7 +152,7 @@ function gablePrism(brick: Part, tile: Part, g: Gable) {
   const o = roofProfile(g)
   const at = (s: number, z: number, y: number): V3 => [g.c + s, y, z]
   const yf = g.yf - PROUD + 0.45
-  face(brick, o.map(([s, z]) => at(s, z, g.yb)), [0, 1, 0])
+  flat(brick, o, (s, z) => at(s, z, g.yb), [0, 1, 0])
   for (let i = 1; i < o.length; i++) {
     const a = o[i], b = o[(i + 1) % o.length]
     const nx = b[1] - a[1], nz = a[0] - b[0]
@@ -167,7 +177,11 @@ function build(detail: boolean) {
   const win = (F: Fac, c: number, hw: number, z0: number, z1: number, kind: ArchKind = 'flat') => {
     const zs = kind === 'round' ? z1 - hw : z1
     pane(glass, F, c, hw, z0, zs, kind, 0.04, kind === 'round' ? (detail ? 8 : 5) : 2)
-    if (detail) surround(plaster, F, c, hw, z0, zs, kind, 0.13, 0.07, kind === 'round' ? 8 : 2, 0.05)
+    if (detail && kind === 'flat') {
+      // a flat head has no band in surround() (a zero-height pair of faces): draw the jambs and sill alone
+      for (const s0 of [c - hw - 0.13, c + hw]) boxF(plaster, F, s0, s0 + 0.13, z0, zs - 0.03, 0, 0.07) // stopping under a canopy's top
+      boxF(plaster, F, c - hw - 0.21, c + hw + 0.21, z0 - 0.05, z0, 0, 0.13)
+    } else if (detail) surround(plaster, F, c, hw, z0, zs, kind, 0.13, 0.07, 8, 0.05)
   }
 
   // ---- The gabled row -------------------------------------------------------
@@ -191,6 +205,8 @@ function build(detail: boolean) {
     const B = fac([g.c + g.hw, g.yb], [g.c - g.hw, g.yb])
     win(F0, g.hw, g.hw - 0.55, 0.35, 3.3)
     boxF(brick, F, 0, F.L, 4.2, ZK, -0.45, 0, false)
+    // its back, where it stands free above the eaves
+    face(brick, [F.P(0, ZS, -0.45), F.P(F.L, ZS, -0.45), F.P(F.L, ZK, -0.45), F.P(0, ZK, -0.45)], [0, 1, 0])
     slab(brick, g.c, gableTop(g), g.yf - PROUD, g.yf - PROUD + 0.45)
     for (const z of FL) for (const [s, hw] of g.cols) { win(F, g.hw + s, hw, z, z + WH); win(B, g.hw - s, hw, z, z + WH) }
     // Above the eaves: the columns that still fit, then one window high in the gable.
@@ -199,15 +215,16 @@ function build(detail: boolean) {
     const z6 = z5 + WH + 0.9, z7 = g.zt - 1.9
     win(F, g.hw, Math.min(0.65, widthAt(g, z7) - 0.85), z6, z7, g.top)
 
-    // White copings, 0.5 m wide, along the gable's sloping edges and tip.
+    // White copings, 0.5 m wide, along the gable's sloping edges and tip: closed blocks standing
+    // 0.05 m clear of the brick outline on its outer edge and 0.03 m behind its back face.
     const o = gableTop(g)
     for (let i = 1; i < o.length; i++) {
       const a = o[i], b = o[(i + 1) % o.length]
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]), ns = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l // inward
-      const ring: XY[] = [[a[0], a[1]], [b[0], b[1]], [b[0] + ns * 0.5, b[1] + nz * 0.5], [a[0] + ns * 0.5, a[1] + nz * 0.5]]
+      const e = 0.05, w = 0.5 // proud of the outline, width inside it
+      const ring: XY[] = [[a[0] - ns * e, a[1] - nz * e], [b[0] - ns * e, b[1] - nz * e], [b[0] + ns * w, b[1] + nz * w], [a[0] + ns * w, a[1] + nz * w]]
       const y = g.yf - PROUD
-      face(plaster, ring.map(([s, z]) => [g.c + s, y - 0.1, z] as V3), [0, -1, 0])
-      face(plaster, [[g.c + a[0], y - 0.1, a[1]], [g.c + b[0], y - 0.1, b[1]], [g.c + b[0], y + 0.45, b[1]], [g.c + a[0], y + 0.45, a[1]]], [-ns, 0, -nz])
+      slab(plaster, g.c, ring, y - 0.1, y + 0.48, false)
     }
     // White pilaster strips up the gable, ending under the coping.
     for (const s of g.strips) {
@@ -220,9 +237,11 @@ function build(detail: boolean) {
   for (const [x0, x1, yf, yb] of BAYS) {
     const w = x1 - x0
     if (w < 1.5) continue
-    const F = fac([x0, yf], [x1, yf]), B = fac([x1, yb], [x0, yb])
+    const F = fac([x0, yf], [x1, yf])
+    // at the back the row steps in at x = 20.2, so that bay's back wall ends there
+    const xb = yb === 6.4 && x1 > 20.2 ? 20.2 : x1, wb = xb - x0, B = fac([xb, yb], [x0, yb])
     win(F, w / 2, w / 2 - 0.4, 0.35, 3.3)
-    for (const z of FL) { win(F, w / 2, Math.min(0.6, w / 2 - 0.5), z, z + WH); win(B, w / 2, Math.min(0.6, w / 2 - 0.5), z, z + WH) }
+    for (const z of FL) { win(F, w / 2, Math.min(0.6, w / 2 - 0.5), z, z + WH); win(B, wb / 2, Math.min(0.6, wb / 2 - 0.5), z, z + WH) }
   }
 
   // Shop canopies over three of the shops (detail).
@@ -238,13 +257,21 @@ function build(detail: boolean) {
   walls(plaster, SHOP, 3.35, 3.6, inset(SHOP, 0.25))
   cap(dark, inset(SHOP, 0.25), 3.6)
   walls(plaster, CORNER, 0, ZC)
-  const m1 = inset(CORNER, 1.6), m2 = inset(CORNER, 3.0)
+  // The mansard's rings, drawn square with a small chamfer at the south-west corner: insetting the
+  // short chamfer edge of CORNER by 1.6 or 3.0 m would turn it inside out.
+  const mRing = (d: number, k: number): XY[] => [[-31.1 + d, -3.0 + d + k], [-31.1 + d + k, -3.0 + d], [-19.0 - d, -3.0 + d], [-19.0 - d, 8.4 - d], [-31.1 + d, 8.4 - d]]
+  const m1 = mRing(1.6, 0.15), m2 = mRing(3.0, 0.08)
   walls(tile, CORNER, ZC, ZM, m1)
   walls(tile, m1, ZM, ZT, m2)
   cap(dark, m2, ZT)
   // A thin white cornice at the eaves.
-  walls(plaster, inset(CORNER, -0.25), ZC - 0.45, ZC)
-  cap(plaster, inset(CORNER, -0.25), ZC - 0.45, false)
+  const cor = inset(CORNER, -0.25)
+  walls(plaster, cor, ZC - 0.45, ZC)
+  cap(plaster, cor, ZC - 0.45, false)
+  for (let i = 0; i < cor.length; i++) { // its top, the ring between the cornice's edge and the mansard's foot
+    const j = (i + 1) % cor.length
+    face(plaster, [[cor[i][0], cor[i][1], ZC], [cor[j][0], cor[j][1], ZC], [CORNER[j][0], CORNER[j][1], ZC], [CORNER[i][0], CORNER[i][1], ZC]], [0, 0, 1])
+  }
 
   const Fs = fac([-30.62, -3.0], [-19.0, -3.0]) // south
   const Fw = fac([-31.1, 8.4], [-31.1, -2.4]) // west, on Kröpeliner Straße
@@ -264,9 +291,16 @@ function build(detail: boolean) {
   const dormerAt = (F: Fac, s: number, hw: number, z0: number, z1: number, o1: number) => {
     boxF(plaster, F, s - hw - 0.2, s + hw + 0.2, z0, z1, o1 - 1.6, o1)
     boxF(tile, F, s - hw - 0.3, s + hw + 0.3, z1, z1 + 0.25, o1 - 1.7, o1 + 0.12, false)
+    // their backs, seen where a dormer runs out past the mansard's end
+    face(plaster, [F.P(s - hw - 0.2, z0, o1 - 1.6), F.P(s + hw + 0.2, z0, o1 - 1.6), F.P(s + hw + 0.2, z1, o1 - 1.6), F.P(s - hw - 0.2, z1, o1 - 1.6)], F.V(0, 0, -1))
+    face(tile, [F.P(s - hw - 0.3, z1, o1 - 1.7), F.P(s + hw + 0.3, z1, o1 - 1.7), F.P(s + hw + 0.3, z1 + 0.25, o1 - 1.7), F.P(s - hw - 0.3, z1 + 0.25, o1 - 1.7)], F.V(0, 0, -1))
     const zs = z1 - 0.2 - hw
     pane(glass, F, s, hw, z0 + 0.25, zs, 'round', o1 + 0.04, detail ? 8 : 5)
-    if (detail) surround(plaster, F, s, hw, z0 + 0.25, zs, 'round', 0.1, o1 + 0.07, 8)
+    if (detail) {
+      // the surround stands 0.07 proud of the dormer's own front, not of the wall line
+      const Fo = fac([F.a[0] + F.n[0] * o1, F.a[1] + F.n[1] * o1], [F.b[0] + F.n[0] * o1, F.b[1] + F.n[1] * o1])
+      surround(plaster, Fo, s, hw, z0 + 0.25, zs, 'round', 0.1, 0.07, 8)
+    }
   }
   for (const s of [1.6, 4.1, 6.6, 9.1, 11.0]) dormerAt(Fs, s, 0.5, 12.5, 14.6, -0.3)
   for (const s of [2.9, 6.6, 10.0]) dormerAt(Fs, s, 0.4, 15.2, 16.7, -1.15)

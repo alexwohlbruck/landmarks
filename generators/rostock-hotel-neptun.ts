@@ -194,6 +194,8 @@ function relief(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: n
   face(p, [P(s1, z0, d1), P(s1, z0, d0), P(s1, z1, d0), P(s1, z1, d1)], [u[0], u[1], 0])
   if (top) face(p, [P(s0, z1, d0), P(s0, z1, d1), P(s1, z1, d1), P(s1, z1, d0)], [0, 0, 1])
   if (bottom) face(p, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z0, d1), P(s0, z0, d1)], [0, 0, -1])
+  // a block standing off the wall (a balcony's parapet) is closed at its back too
+  if (d0 > 1e-6) face(p, [P(s1, z0, d0), P(s0, z0, d0), P(s0, z1, d0), P(s1, z1, d0)], [-n[0], -n[1], 0])
 }
 
 /** The window rows, one per storey in both models: the white floor slab and parapet between them reads as a band. */

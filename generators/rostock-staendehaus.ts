@@ -113,7 +113,7 @@ import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import {
   type Face, type Mat, type Rows, type XY,
-  archRows, at, ball, band, bandSlab, faceAt, faceBox, fp, loft, octagon, panel, poly, prism, rect, symRows, writeModel,
+  archRows, at, backBand, ball, band, bandSlab, faceAt, faceBox, fp, loft, octagon, panel, poly, prism, rect, symRows, writeModel,
 } from './rostock-steintor'
 
 const AX = -0.6 // the south front's axis
@@ -133,6 +133,12 @@ const BW = (CX1 - CX0) / 5
 const WX = -19.9, EX = 20.3, NY = 18.2, SWY = -17.4, SEY = -16.6
 // the ring of steep roofs round the court: its outer line, the ridge's and the inner eave's insets
 const SY = -17.1, RIN = 3.5, CIN = 6.0, FLAT = 19.3
+
+/** A bandSlab closed at its back too: a roof or dormer whose back end shows above the slope behind it. */
+function roofSlab(p: Part, f: Face, rows: Rows, d0: number, d1: number) {
+  bandSlab(p, f, rows, d0, d1)
+  backBand(p, f, rows, d0)
+}
 
 export function build(detail: boolean): Mat[] {
   const brick = new Part(), slate = new Part(), dark = new Part(), win = new Part(), green = new Part(), stone = new Part()
@@ -165,7 +171,7 @@ export function build(detail: boolean): Mat[] {
     const f = faceAt(-20.5, 0, -1, 0), uc = 9.9
     bandSlab(brick, f, symRows(uc, [[2.7, EAVE - 0.4], [0.02, 23.7]]), -0.4, 0)
     bandSlab(dark, f, symRows(uc, [[2.95, EAVE - 0.2], [0.02, 24.05]]), -0.35, -0.03)
-    bandSlab(slate, f, symRows(uc, [[3.0, EAVE - 0.3], [0.02, 24.0]]), -5.0, -0.35)
+    roofSlab(slate, f, symRows(uc, [[3.0, EAVE - 0.3], [0.02, 24.0]]), -5.0, -0.35)
     band(win, f, archRows(uc, 0.5, 19.6, 21.6, 1, seg), 0.03)
     for (const [pu, z0, z1] of [[uc - 2.7, EAVE - 0.6, 22.0], [uc + 2.7, EAVE - 0.6, 22.0], [uc, 23.2, 26.0]] as [number, number, number][]) {
       const c = fp(f, pu, 0, 0.1)
@@ -264,9 +270,9 @@ export function build(detail: boolean): Mat[] {
   // ---- the pinnacled wall gables on the side faces, by the front corners -------
   for (const [f, u0] of [[faceAt(EX, 0, 1, 0), SEY + 0.6], [faceAt(WX, 0, -1, 0), -SWY - 5.2]] as [Face, number][]) {
     const u1 = u0 + 4.6, uc = (u0 + u1) / 2
-    bandSlab(brick, f, [[u0, u1, EAVE - 1.0], [u0, u1, 23.3], [uc - 0.02, uc + 0.02, 27.6]], -0.6, 0.35)
-    bandSlab(dark, f, symRows(uc, [[2.5, 23.1], [0.02, 27.85]]), -0.5, 0.25)
-    bandSlab(slate, f, symRows(uc, [[2.2, 20.0], [2.2, 23.0], [0.02, 27.1]]), -4.5, -0.55) // its saddle roof
+    roofSlab(brick, f, [[u0, u1, EAVE - 1.0], [u0, u1, 23.3], [uc - 0.02, uc + 0.02, 27.6]], -0.6, 0.35) // closed: its back stands above the roof
+    roofSlab(dark, f, symRows(uc, [[2.5, 23.1], [0.02, 27.85]]), -0.5, 0.25)
+    roofSlab(slate, f, symRows(uc, [[2.2, 20.0], [2.2, 23.0], [0.02, 27.1]]), -4.5, -0.55) // its saddle roof
     for (const k of [-1, 1]) band(win, f, archRows(uc + k * 0.6, 0.38, 19.6, 22.0, 1, seg), 0.38)
     const rose: V3[] = []
     for (let k = 0; k < 8; k++) rose.push(fp(f, uc + 0.5 * Math.cos((Math.PI * k) / 4), 24.3 + 0.5 * Math.sin((Math.PI * k) / 4), 0.38))
@@ -326,7 +332,7 @@ export function build(detail: boolean): Mat[] {
     for (const [nx, ny] of [[0, -1], [0, 1], [1, 0], [-1, 0]] as XY[]) {
       const lf = nx !== 0 ? faceAt(tx + nx * hs, 0, nx, 0) : faceAt(0, yc + ny * hs, 0, ny)
       const u = nx !== 0 ? yc * nx : (ny < 0 ? tx : -tx)
-      bandSlab(slate, lf, symRows(u, [[0.95, TTOP - 0.1], [0.95, 23.0], [0.03, 24.6]]), -1.6, -0.2)
+      roofSlab(slate, lf, symRows(u, [[0.95, TTOP - 0.1], [0.95, 23.0], [0.03, 24.6]]), -1.6, -0.2)
       bandSlab(dark, lf, symRows(u, [[1.05, 22.95], [0.03, 24.75]]), -1.0, -0.23)
       band(win, lf, archRows(u, 0.45, TTOP + 0.3, 22.4, 0.5, 4), -0.17)
       {
@@ -383,7 +389,7 @@ export function build(detail: boolean): Mat[] {
       bandSlab(brick, f, symRows(u, [[BW / 2 - 0.35, 15.3], [0.02, 19.4]]), 0, 0.52)
       // the finial over its apex, standing past the cornice
       bandSlab(brick, f, [[u - 0.2, u + 0.2, 19.6], [u - 0.2, u + 0.2, 20.9]], 0, 0.5)
-      bandSlab(slate, f, symRows(u, [[0.26, 20.9], [0.02, 22.3]]), 0.05, 0.5)
+      roofSlab(slate, f, symRows(u, [[0.26, 20.9], [0.02, 22.3]]), 0.05, 0.5)
       if (b === 2) {
         // the arms roundel
         const ring: V3[] = [], inner: V3[] = []
@@ -428,15 +434,15 @@ export function build(detail: boolean): Mat[] {
     // the entrance steps
     prism(slate, rect(u2(), u3(), YF - 2.1, YF), 0, 0.45)
     prism(slate, rect(u2() + 0.4, u3() - 0.4, YF - 1.4, YF), 0.45, 0.9)
-    prism(slate, rect(u2() + 0.8, u3() - 0.8, YF - 0.7, YF), 0.9, 1.3)
+    prism(slate, rect(u2() + 0.8, u3() - 0.8, YF - 0.7, YF), 0.9, 1.27) // just under the plinth's top, not level with it
   }
 
   // ---- the lucarnes on the centre roof ---------------------------------------
   {
     const f = faceAt(0, YF + 0.4, 0, -1)
-    bandSlab(brick, f, symRows(AX, [[1.95, CTOP - 0.2], [1.95, 23.2], [0.02, 25.4]]), -0.6, 0)
-    bandSlab(dark, f, symRows(AX, [[2.1, 23.1], [0.02, 25.55]]), -0.5, -0.05)
-    bandSlab(slate, f, symRows(AX, [[1.8, CTOP], [1.8, 23.0], [0.02, 25.1]]), -5.0, -0.55)
+    roofSlab(brick, f, symRows(AX, [[1.95, CTOP - 0.2], [1.95, 23.2], [0.02, 25.4]]), -0.6, 0)
+    roofSlab(dark, f, symRows(AX, [[2.1, 23.1], [0.02, 25.55]]), -0.5, -0.05)
+    roofSlab(slate, f, symRows(AX, [[1.8, CTOP], [1.8, 23.0], [0.02, 25.1]]), -5.0, -0.55)
     const rose: V3[] = []
     for (let k = 0; k < 12; k++) rose.push(fp(f, AX + 0.6 * Math.cos((2 * Math.PI * k) / 12), 23.5 + 0.6 * Math.sin((2 * Math.PI * k) / 12), 0.03))
     poly(win, rose, f.n)

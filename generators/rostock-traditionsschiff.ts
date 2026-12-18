@@ -168,7 +168,15 @@ function hull(grey: Part, green: Part, white: Part) {
     const T = (sd: number): V3 => [sd * HD(y), y, t]
     const B = (sd: number): V3 => add(W(sd), mul(sub(T(sd), W(sd)), BOOT / t))
     const I = (sd: number): V3 => [sd * hi, y, t]
-    const D = (sd: number): V3 => [sd * hi, y, DK(y)]
+    // Where the stem and stern overhang, the side rakes: at the deck's
+    // height it stands inboard of the bulwark's top. Put the deck's edge
+    // there, so the bulwark's inner face doesn't poke out through the
+    // raked side (it showed its back from outside).
+    const rake = y < -48 || y > 57
+    const fd = DK(y) / t
+    const yd = rake ? yw + (y - yw) * fd : y
+    const hd = rake ? Math.max(0, HW(yw) + (HD(y) - HW(yw)) * fd - BULWARK) : hi
+    const D = (sd: number): V3 => [sd * hd, yd, DK(y)]
     return { W, T, B, I, D, y }
   })
   for (let i = 0; i + 1 < st.length; i++) {
@@ -182,7 +190,7 @@ function hull(grey: Part, green: Part, white: Part) {
       quad(grey, [a.I(sd), b.I(sd), b.D(sd), a.D(sd)], [-sd, 0, 0])
     }
     // the deck; the forecastle's front bulkhead where the deck steps up
-    if (b.y - a.y < 0.5) quad(white, [a.D(-1), a.D(1), b.D(1), b.D(-1)], [0, -1, 0])
+    if (DK(b.y) - DK(a.y) > 1) quad(white, [a.D(-1), a.D(1), b.D(1), b.D(-1)], [0, -1, 0])
     else quad(green, [a.D(-1), a.D(1), b.D(1), b.D(-1)], [0, 0, 1])
   }
 }
@@ -350,7 +358,7 @@ function build(detail: boolean): Layer[] {
     { x: 6.6, y0: 29.5, y1: 41.2, z0: 16.0, z1: 18.6, win: true },
     { x: 4.8, y0: 30.5, y1: 41.0, z0: 18.6, z1: 21.1, win: true },
   ], detail)
-  box(white, -10, 10, 37.2, 39.6, 18.0, 18.6) // the bridge wings
+  box(white, -10, 10, 37.2, 39.6, 18.0, 18.55) // the bridge wings (their top just under the tier's roof, so the roof alone shows there)
   panel(win, [[-4.6, 41.0, 19.5], [4.6, 41.0, 19.5], [4.6, 41.0, 20.4], [-4.6, 41.0, 20.4]], [0, 1, 0])
 
   // the aft house (DOM: 12.4 over y -67..-27, 14.4 boat deck, 17.0 top)

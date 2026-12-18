@@ -126,8 +126,9 @@ function build(detail: boolean): Layer[] {
 
   // ---- the body, to the eave
   const ring: XY[] = [SW, SE, NE, NW]
-  walls(brick, [NE, NW], 0, EAVE) // north wall against No. 4 (plain)
-  walls(brick, [SE, NE], 0, EAVE) // east wall against the block behind
+  // north wall against No. 4 and east wall against the block behind (plain), one face each, outward
+  face(brick, [[NE[0], NE[1], 0], [NW[0], NW[1], 0], [NW[0], NW[1], EAVE], [NE[0], NE[1], EAVE]], [0, 1, 0])
+  face(brick, [[SE[0], SE[1], 0], [NE[0], NE[1], 0], [NE[0], NE[1], EAVE], [SE[0], SE[1], EAVE]], [1, 0, 0])
   // the south wall: brick corner pier by the gable, then plaster
   {
     const { L, P } = along(SW, SE)
@@ -147,20 +148,26 @@ function build(detail: boolean): Layer[] {
   // ---- the roof, ridge east-west on the gable's middle line
   {
     const yr = (SW[1] + NW[1]) / 2 // 0
-    const xr0 = gx(yr), o = 0.35, k = (RIDGE - EAVE) / 5.4
-    const ys = SW[1], yn = NW[1]
-    const sE: V3 = [SE[0] + 0.1, SE[1] - o, EAVE - o * k], sW: V3 = [SW[0], SW[1] - o, EAVE - o * k]
-    const nE: V3 = [NE[0] + 0.1, NE[1] + o, EAVE - o * k], nW: V3 = [NW[0], NW[1] + o, EAVE - o * k]
+    // the roof's west edge stands behind the gable slab (0.55 thick), not flush with its face
+    const back = 0.55 / (Math.abs(SW[1] - NW[1]) / GL)
+    const xr0 = gx(yr) + back, o = 0.35, k = (RIDGE - EAVE) / 5.4, T = 0.25
+    const sE: V3 = [SE[0] + 0.1, SE[1] - o, EAVE - o * k], sW: V3 = [SW[0] + back, SW[1] - o, EAVE - o * k]
+    const nE: V3 = [NE[0] + 0.1, NE[1] + o, EAVE - o * k], nW: V3 = [NW[0] + back, NW[1] + o, EAVE - o * k]
     const rW: V3 = [xr0, yr, RIDGE], rE: V3 = [NE[0] + 0.1, yr, RIDGE]
+    const dn = (p: V3): V3 => [p[0], p[1], p[2] - T]
     face(roof, [sW, sE, rE, rW], [0, -1, 0.7])
     face(roof, [nE, nW, rW, rE], [0, 1, 0.7])
-    // eave soffits and the east gable end
-    face(roof, [sW, [SW[0], ys, EAVE], [SE[0] + 0.1, SE[1], EAVE], sE], [0, 0, -1])
-    face(roof, [nW, nE, [NE[0] + 0.1, yn, EAVE], [NW[0], yn, EAVE]], [0, 0, -1])
+    // eave fascias and soffits: the overhang has a real thickness T, its underside parallel to the slope
+    face(roof, [sW, sE, dn(sE), dn(sW)], [0, -1, 0])
+    face(roof, [nE, nW, dn(nW), dn(nE)], [0, 1, 0])
+    face(roof, [dn(sW), [SW[0] + back, SW[1], EAVE - T], [SE[0] + 0.1, SE[1], EAVE - T], dn(sE)], [0, 0.6, -0.8])
+    face(roof, [dn(nW), dn(nE), [NE[0] + 0.1, NE[1], EAVE - T], [NW[0] + back, NW[1], EAVE - T]], [0, -0.6, -0.8])
     face(brick, [[SE[0], SE[1], EAVE], [NE[0], NE[1], EAVE], [NE[0], yr, RIDGE - 0.05]], [1, 0, 0])
-    // the roof's thickness at the east end
-    face(roof, [sE, rE, [rE[0], rE[1], RIDGE - 0.25], [sE[0], sE[1], sE[2] - 0.25]], [1, 0, 0])
-    face(roof, [rE, nE, [nE[0], nE[1], nE[2] - 0.25], [rE[0], rE[1], RIDGE - 0.25]], [1, 0, 0])
+    // the roof's thickness at the east and west ends
+    face(roof, [sE, rE, dn(rE), dn(sE)], [1, 0, 0])
+    face(roof, [rE, nE, dn(nE), dn(rE)], [1, 0, 0])
+    face(roof, [sW, rW, dn(rW), dn(sW)], [-1, 0, 0])
+    face(roof, [rW, nW, dn(nW), dn(rW)], [-1, 0, 0])
   }
 
   // ---- the stepped gable: one slab over the whole west wall
@@ -178,18 +185,18 @@ function build(detail: boolean): Layer[] {
   // step copings, dark glazed, a little proud
   for (let i = 0; i < STEPS.length; i++) {
     const [h, z] = STEPS[i], h1 = i + 1 < STEPS.length ? STEPS[i + 1][0] : 0
-    for (const sg of [-1, 1]) {
-      const a = C + sg * h1, b = C + sg * (h + 0.05)
-      slabOn(glaze, NW, SW, Math.min(a, b), Math.max(a, b), GW + z, GW + z + 0.18, 0.12, -0.6)
+    for (const sg of h1 ? [-1, 1] : [1]) {
+      // the top step's coping runs right across; the others start inside the next riser
+      const a = h1 ? C + sg * (h1 - 0.03) : C - (h + 0.05), b = C + sg * (h + 0.05)
+      slabOn(glaze, NW, SW, Math.min(a, b), Math.max(a, b), GW + z, GW + z + 0.18, 0.12, -0.5, true, false)
       if (detail) {
         // saw-tooth: little brick teeth along each step top
         const n = Math.max(1, Math.round(Math.abs(b - a) / 0.42))
         for (let k = 0; k < n; k++) {
           const s0 = Math.min(a, b) + ((k + 0.25) / n) * Math.abs(b - a), s1 = Math.min(a, b) + ((k + 0.75) / n) * Math.abs(b - a)
-          slabOn(brick, NW, SW, s0, s1, GW + z + 0.18, GW + z + 0.42, 0.08, -0.5)
+          slabOn(brick, NW, SW, s0, s1, GW + z + 0.18, GW + z + 0.42, 0.08, -0.5, true, false)
         }
       }
-      if (h1 === 0) break
     }
   }
 
@@ -219,45 +226,45 @@ function build(detail: boolean): Layer[] {
     const zs = n.top - n.hw
     if (zs > GW + 8.7) {
       // the niche field in a darker brick tone, its arch head ringed in pale ceramic
-      archOn(light, NW, SW, n.c, n.hw + 0.1, zs, zs, 0.035, detail ? 10 : 6)
-      archOn(roof, NW, SW, n.c, n.hw, GW + 8.7, zs, 0.04, detail ? 10 : 6)
+      archOn(light, NW, SW, n.c, n.hw + 0.1, zs, zs, 0.03, detail ? 10 : 6)
+      archOn(roof, NW, SW, n.c, n.hw, GW + 8.7, zs, 0.06, detail ? 10 : 6)
     }
     for (let r = 0; r < n.rows; r++) {
       const [z0, z1] = rows[r]
       if (GW + z1 > zs) continue
       if (detail && n.hw > 0.6) {
-        for (const d of [-0.32, 0.32]) archOn(win, NW, SW, n.c + d, 0.17, GW + z0, GW + z1 - 0.17, 0.07, 5)
+        for (const d of [-0.32, 0.32]) archOn(win, NW, SW, n.c + d, 0.17, GW + z0, GW + z1 - 0.17, 0.09, 5)
       } else if (detail) {
-        for (const d of [-n.hw * 0.45, n.hw * 0.45]) archOn(win, NW, SW, n.c + d, Math.min(0.15, n.hw * 0.35), GW + z0, GW + z1 - 0.15, 0.07, 5)
-      } else rectOn(win, NW, SW, n.c, Math.min(0.36, n.hw * 0.6), GW + z0, GW + z1, 0.07)
+        for (const d of [-n.hw * 0.45, n.hw * 0.45]) archOn(win, NW, SW, n.c + d, Math.min(0.15, n.hw * 0.35), GW + z0, GW + z1 - 0.15, 0.09, 5)
+      } else rectOn(win, NW, SW, n.c, Math.min(0.36, n.hw * 0.6), GW + z0, GW + z1, 0.09)
     }
     if (detail && n.hw > 0.6) {
       // the wide middle niche is two lancets with a strip between
-      slabOn(brick, NW, SW, n.c - 0.06, n.c + 0.06, GW + 8.7, zs, 0.06)
-      for (let z = GW + 9.0; z < zs; z += 0.55) bead(light, ...on(G, n.c, z, 0.08), 0.06, 5)
+      slabOn(brick, NW, SW, n.c - 0.06, n.c + 0.06, GW + 8.7, zs, 0.1)
+      for (let z = GW + 9.0; z < zs; z += 0.55) bead(light, ...on(G, n.c, z, 0.12), 0.06, 5)
     }
   }
 
   // the glazed frieze at the gable's foot
   slabOn(light, NW, SW, 0, GL, GW + 8.0, GW + 8.6, 0.1)
   slabOn(glaze, NW, SW, 0, GL, GW + 7.92, GW + 8.0, 0.12)
-  if (detail) for (let s = 0.45; s < GL; s += 0.62) discOn(glaze, NW, SW, s, GW + 8.3, 0.2, 0.12, 8)
+  if (detail) for (let s = 0.45; s < GL; s += 0.62) discOn(glaze, NW, SW, s, GW + 8.3, 0.2, 0.13, 8)
 
   // ---- upper floor: three pairs of round-arched windows under hood arches
   for (const c of [2.52, 5.24, 8.03]) {
     archOn(glaze, NW, SW, c, 1.08, GW + 5.5, GW + 6.85, 0.03, detail ? 12 : 8)
-    archOn(brick, NW, SW, c, 0.98, GW + 5.5, GW + 6.85, 0.045, detail ? 12 : 8)
+    archOn(brick, NW, SW, c, 0.98, GW + 5.5, GW + 6.85, 0.06, detail ? 12 : 8)
     for (const d of [-0.42, 0.42]) {
-      archOn(glaze, NW, SW, c + d, 0.36, GW + 5.6, GW + 6.86, 0.055, 6)
-      archOn(win, NW, SW, c + d, 0.29, GW + 5.68, GW + 6.86, 0.07, 6)
-      if (detail) rectOn(glaze, NW, SW, c + d, 0.29, GW + 6.3, GW + 6.36, 0.075)
+      archOn(glaze, NW, SW, c + d, 0.36, GW + 5.6, GW + 6.86, 0.09, 6)
+      archOn(win, NW, SW, c + d, 0.29, GW + 5.68, GW + 6.86, 0.12, 6)
+      if (detail) rectOn(glaze, NW, SW, c + d, 0.29, GW + 6.3, GW + 6.36, 0.15)
     }
-    if (detail) rectOn(glaze, NW, SW, c, 0.05, GW + 5.68, GW + 7.1, 0.075)
+    if (detail) rectOn(glaze, NW, SW, c, 0.05, GW + 5.68, GW + 7.1, 0.15)
     slabOn(glaze, NW, SW, c - 0.95, c + 0.95, GW + 5.3, GW + 5.55, 0.12)
   }
   for (const s of [0.67, 3.86, 6.64, 9.62]) {
     discOn(light, NW, SW, s, GW + 6.1, 0.34, 0.06, detail ? 14 : 10)
-    if (detail) discOn(glaze, NW, SW, s, GW + 6.1, 0.16, 0.08, 8)
+    if (detail) discOn(glaze, NW, SW, s, GW + 6.1, 0.16, 0.09, 8)
   }
 
   // ---- ground floor: portal and two big windows
@@ -265,18 +272,18 @@ function build(detail: boolean): Layer[] {
     const c = 5.58
     // the moulded rings of the portal, glazed and plain courses
     archOn(glaze, NW, SW, c, 1.78, 0, GW + 2.33, 0.03, detail ? 14 : 10)
-    archOn(brick, NW, SW, c, 1.6, 0, GW + 2.33, 0.045, detail ? 14 : 10)
+    archOn(brick, NW, SW, c, 1.6, 0, GW + 2.33, 0.06, detail ? 14 : 10)
     if (detail) {
-      archOn(glaze, NW, SW, c, 1.42, 0, GW + 2.33, 0.055, 14)
-      archOn(brick, NW, SW, c, 1.24, 0, GW + 2.33, 0.06, 14)
+      archOn(glaze, NW, SW, c, 1.42, 0, GW + 2.33, 0.09, 14)
+      archOn(brick, NW, SW, c, 1.24, 0, GW + 2.33, 0.12, 14)
     }
-    archOn(roof, NW, SW, c, 1.0, GW, GW + 2.42, 0.08, detail ? 12 : 8)
+    archOn(roof, NW, SW, c, 1.0, GW, GW + 2.42, 0.15, detail ? 12 : 8)
     if (detail) {
-      rectOn(glaze, NW, SW, c, 0.03, GW, GW + 3.3, 0.09)
-      for (const d of [-0.5, 0.5]) for (const [z0, z1] of [[0.3, 1.5], [1.75, 2.9]]) rectOn(glaze, NW, SW, c + d, 0.34, GW + z0, GW + z1, 0.085)
+      rectOn(glaze, NW, SW, c, 0.03, GW, GW + 3.3, 0.18)
+      for (const d of [-0.5, 0.5]) for (const [z0, z1] of [[0.3, 1.5], [1.75, 2.9]]) rectOn(glaze, NW, SW, c + d, 0.34, GW + z0, GW + z1, 0.18)
       // the monogram tablet over the portal
       archOn(light, NW, SW, c, 0.32, GW + 4.3, GW + 4.75, 0.05, 8)
-      rectOn(glaze, NW, SW, c, 0.08, GW + 4.4, GW + 4.85, 0.06)
+      rectOn(glaze, NW, SW, c, 0.08, GW + 4.4, GW + 4.85, 0.08)
     }
     for (const [cw, hw, z0] of [[2.23, 1.13, 1.38], [8.73, 0.92, 1.53]] as [number, number, number][]) {
       rectOn(glaze, NW, SW, cw, hw, GW + z0 - 0.1, GW + 4.1, 0.04)
@@ -285,12 +292,12 @@ function build(detail: boolean): Layer[] {
         for (let k = 0; k < n; k++) {
           const w = (2 * hw - 0.24) / n
           const s0 = cw - hw + 0.12 + k * w
-          rectOn(win, NW, SW, s0 + w / 2, w / 2 - 0.06, GW + z0, GW + 2.95, 0.06)
-          rectOn(win, NW, SW, s0 + w / 2, w / 2 - 0.06, GW + 3.1, GW + 3.95, 0.06)
+          rectOn(win, NW, SW, s0 + w / 2, w / 2 - 0.06, GW + z0, GW + 2.95, 0.07)
+          rectOn(win, NW, SW, s0 + w / 2, w / 2 - 0.06, GW + 3.1, GW + 3.95, 0.07)
         }
         // relieving arch above
         archOn(brick, NW, SW, cw, hw + 0.1, GW + 4.1, GW + 4.1, 0.05, 8)
-      } else rectOn(win, NW, SW, cw, hw - 0.12, GW + z0, GW + 3.95, 0.06)
+      } else rectOn(win, NW, SW, cw, hw - 0.12, GW + z0, GW + 3.95, 0.07)
     }
   }
 

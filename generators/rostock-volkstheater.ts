@@ -110,7 +110,7 @@ import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { saveLods } from './rostock-rathaus'
 import { Pen, strokes, type Pt } from './lettering'
-import { faceAt, faceBox, panel, poly, prism, rect, type Face, type Mat, type XY } from './rostock-steintor'
+import { backBand, faceAt, faceBox, panel, poly, prism, rect, type Face, type Mat, type XY } from './rostock-steintor'
 
 // Ground over z = 0 (bare earth): the north pavement 0, the forecourt 6.0-6.4.
 export const ground = (y: number) => (y >= 0 ? Math.max(0, 2.9 - 0.08 * y) : 2.9 - 0.105 * y)
@@ -292,7 +292,7 @@ export function build(detail: boolean): Mat[] {
   coping(frame, W89, T89, 0.2, 0.05, 0.3)
   {
     const S = faces(-29.8, -20.9, -27.8, -21.4).S, g = ground(-27.8)
-    for (const [z0, z1] of [[T89 - 1.3, T89], [10.2, 11.0], [g, g + 2.7]]) faceBox(white, S.f, 0, S.L, z0, z1, 0.06, -0.02, false)
+    for (const [z0, z1] of [[T89 - 1.3, T89 - 0.2], [10.2, 11.0], [g, g + 2.7]]) faceBox(white, S.f, 0, S.L, z0, z1, 0.06, -0.02, false)
     const n = detail ? 6 : 3, w = detail ? 0.95 : 2.2
     for (const [z0, z1] of [[11.1, T89 - 1.4], [g + 2.9, 10.1]]) panels(win, S.f, 0.3, S.L - 0.3, n, w, z0, z1)
     panel(win, S.f, rect(1.0, 3.4, g, g + 2.4), 0.09)
@@ -330,8 +330,9 @@ export function build(detail: boolean): Mat[] {
     }
   }
   // the stair tower 633532385
-  block(brick, roof, rect(-14.3, -8.1, 4.2, 14.8), 0, 24.0)
-  coping(frame, rect(-14.3, -8.1, 4.2, 14.8), 24.0, 0.3, 0.06, 0.35)
+  // (its east face stops at the old gabled block's west wall, x -8.2, so their south faces do not overlap)
+  block(brick, roof, rect(-14.3, -8.2, 4.2, 14.8), 0, 24.0)
+  coping(frame, rect(-14.3, -8.2, 4.2, 14.8), 24.0, 0.3, 0.06, 0.35)
   // the low wing 633532384 north of it
   block(white, roof, rect(-20.7, -14.3, 12.0, 18.2), 0, 6.8)
   block(white, roof, rect(-14.3, -8.1, 14.8, 18.2), 0, 6.8)
@@ -362,9 +363,14 @@ export function build(detail: boolean): Mat[] {
     block(white, white, rect(x0, x1, y0, y1), 0, S80)
     const S = faces(x0, x1, y0, y1).S
     faceBox(frame, S.f, -0.05, S.L + 0.05, S80 - 0.3, S80 + 0.1, 0.1, -0.05)
+    backBand(frame, S.f, [[-0.05, S.L + 0.05, S80], [-0.05, S.L + 0.05, S80 + 0.1]], -0.05) // its back, over the roof
   }
   block(white, white, rect(20.1, 32.6, -2.0, 8.4), 0, S80)
-  faceBox(frame, faces(20.1, 32.6, -25.3, 8.4).E.f, -0.05, 33.75, S80 - 0.3, S80 + 0.1, 0.1, -0.05)
+  // the east coping, in two runs: the south wing's east wall is at x 32.5, the block north of it at 32.6
+  for (const E of [faces(27.7, 32.5, -25.3, -2.0).E, faces(20.1, 32.6, -2.0, 8.4).E]) {
+    faceBox(frame, E.f, -0.05, E.L + 0.05, S80 - 0.3, S80 + 0.1, 0.1, -0.05)
+    backBand(frame, E.f, [[-0.05, E.L + 0.05, S80], [-0.05, E.L + 0.05, S80 + 0.1]], -0.05)
+  }
 
   // ------------------------------------------------------------ the old hall (1909) and its neighbours
   // 633532383: gabled, ridge along y

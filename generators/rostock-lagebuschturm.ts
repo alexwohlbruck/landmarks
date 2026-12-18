@@ -196,12 +196,16 @@ function build(detail: boolean): Layer[] {
     segOn(dark, a, b, c, 0.62, 0, 2.25, 0.2, 0.03)
     segOn(timber, a, b, c, 0.5, 0, 2.05, 0.15, 0.06)
     if (detail) {
-      rectOn(dark, a, b, c, 0.025, 0, 2.0, 0.07)
+      rectOn(dark, a, b, c, 0.025, 0, 2.0, 0.09)
       // the little lean-to canopy on brackets
       const { P, n } = along(a, b)
       const N: V3 = [n[0], n[1], 0]
+      // a closed board: top, underside, front edge and both ends
+      const { u } = along(a, b)
       face(timber, [P(c - 0.75, 2.75, 0.02), P(c + 0.75, 2.75, 0.02), P(c + 0.75, 2.45, 0.85), P(c - 0.75, 2.45, 0.85)], [n[0] * 0.35, n[1] * 0.35, 1])
+      face(timber, [P(c - 0.75, 2.65, 0.02), P(c + 0.75, 2.65, 0.02), P(c + 0.75, 2.35, 0.85), P(c - 0.75, 2.35, 0.85)], [-n[0] * 0.35, -n[1] * 0.35, -1])
       face(timber, [P(c - 0.75, 2.35, 0.85), P(c + 0.75, 2.35, 0.85), P(c + 0.75, 2.45, 0.85), P(c - 0.75, 2.45, 0.85)], N)
+      for (const sg of [-1, 1]) face(timber, [P(c + sg * 0.75, 2.75, 0.02), P(c + sg * 0.75, 2.45, 0.85), P(c + sg * 0.75, 2.35, 0.85), P(c + sg * 0.75, 2.65, 0.02)], [u[0] * sg, u[1] * sg, 0])
       for (const d of [-0.65, 0.65]) slabOn(timber, a, b, c + d - 0.04, c + d + 0.04, 2.0, 2.45, 0.8, 0)
     }
   }
@@ -209,9 +213,14 @@ function build(detail: boolean): Layer[] {
   if (detail) {
     const [a, b] = faceOf(4)
     slabOn(timber, a, b, FL * 0.3 - 0.1, FL * 0.3 + 0.1, EAVE - 1.6, EAVE - 1.4, 1.3, 0)
-    const { P } = along(a, b)
-    const p0 = P(FL * 0.3, EAVE - 1.4, 0), p1 = P(FL * 0.3, EAVE - 2.6, 0), p2 = P(FL * 0.3, EAVE - 1.6, 1.0)
-    face(timber, [p0, p1, [p2[0], p2[1], p2[2] - 0.12], p2], [b[0] - a[0], b[1] - a[1], 0])
+    // the strut under it: a board 0.12 thick (both faces, sloped underside), not a single face
+    const { P, u, n } = along(a, b), sc = FL * 0.3
+    const side = (d: number) => [P(sc + d, EAVE - 1.6, 0), P(sc + d, EAVE - 2.6, 0), P(sc + d, EAVE - 1.72, 1.0), P(sc + d, EAVE - 1.6, 1.0)] as V3[]
+    const L0 = side(-0.06), L1 = side(0.06)
+    face(timber, L0, [-u[0], -u[1], 0])
+    face(timber, L1, [u[0], u[1], 0])
+    face(timber, [L0[1], L1[1], L1[2], L0[2]], [n[0], n[1], -1])
+    face(timber, [L0[2], L1[2], L1[3], L0[3]], [n[0], n[1], 0])
   }
 
   // ---------------------------------------------------------------- roof
@@ -262,7 +271,11 @@ function build(detail: boolean): Layer[] {
       rod(0, 0, APEX + 0.9, 0, 0, APEX + 2.2, 0.035)
       for (const [dx, dy] of [[1, 0], [0, 1]] as XY[]) {
         const L = 0.45
-        slabOn(dark, [-L * dx - 0.02 * dy, -L * dy + 0.02 * dx], [L * dx - 0.02 * dy, L * dy + 0.02 * dx], 0, 2 * L, APEX + 1.45, APEX + 1.5, 0.04, 0)
+        const A: XY = [-L * dx - 0.02 * dy, -L * dy + 0.02 * dx], B: XY = [L * dx - 0.02 * dy, L * dy + 0.02 * dx]
+        slabOn(dark, A, B, 0, 2 * L, APEX + 1.45, APEX + 1.5, 0.04, 0)
+        // and its back, so the arm is a closed bar
+        const { P: Q, n: m } = along(A, B)
+        face(dark, [Q(0, APEX + 1.45, 0), Q(2 * L, APEX + 1.45, 0), Q(2 * L, APEX + 1.5, 0), Q(0, APEX + 1.5, 0)], [-m[0], -m[1], 0])
       }
       // the bird, a flat silhouette in the plane x = 0 (wings up, as in the photos)
       const bird: XY[][] = [
@@ -271,9 +284,17 @@ function build(detail: boolean): Layer[] {
         [[0.3, 0.1], [0.42, 0.12], [0.48, 0.3], [0.38, 0.32]], // neck and head
       ]
       for (const poly of bird) {
-        const P3 = poly.map(([s, z]) => [0.03, s, APEX + 2.0 + z] as V3)
-        face(dark, P3, [1, 0, 0])
-        face(dark, poly.map(([s, z]) => [-0.03, s, APEX + 2.0 + z] as V3), [-1, 0, 0])
+        // fan triangles faced one by one (the outlines are not all convex), on both sides
+        for (const x of [0.03, -0.03]) {
+          const P3 = poly.map(([s, z]) => [x, s, APEX + 2.0 + z] as V3)
+          for (let i = 1; i + 1 < P3.length; i++) face(dark, [P3[0], P3[i], P3[i + 1]], [Math.sign(x), 0, 0])
+        }
+        // the silhouette's edges
+        for (let i = 0; i < poly.length; i++) {
+          const [s0, z0] = poly[i], [s1, z1] = poly[(i + 1) % poly.length]
+          const cs = poly.reduce((t, q) => t + q[0], 0) / poly.length, cz = poly.reduce((t, q) => t + q[1], 0) / poly.length
+          face(dark, [[0.03, s0, APEX + 2 + z0], [0.03, s1, APEX + 2 + z1], [-0.03, s1, APEX + 2 + z1], [-0.03, s0, APEX + 2 + z0]], [0, (s0 + s1) / 2 - cs, (z0 + z1) / 2 - cz])
+        }
       }
     } else {
       // a bold spike for the rod and vane

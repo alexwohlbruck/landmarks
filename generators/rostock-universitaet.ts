@@ -187,7 +187,7 @@ export function build(detail: boolean): Mat[] {
     faceBox(terra, f, u0, u1, 18.2, 19.6, 0.1, 0, false) // frieze under the cornice
     faceBox(terra, f, u0 - 0.15, u1 + 0.15, 19.6, EAVE, 0.45, 0) // the cornice
     if (detail) {
-      faceBox(terra, f, u0, u1, 13.6, 13.85, 0.08, 0, false)
+      faceBox(terra, f, u0, u1, 13.6, 13.85, 0.055, 0, false) // behind the windows and niches (0.08) it crosses
       if (front) faceBox(terra, f, u0, u1, 3.75, 4.0, 0.12, 0, false)
       // brackets under the cornice
       for (let u = u0 + 0.4; u < u1 - 0.2; u += 0.9) faceBox(terra, f, u - 0.12, u + 0.12, 19.25, 19.6, 0.35, 0.1)
@@ -278,7 +278,9 @@ export function build(detail: boolean): Mat[] {
       lantern(...(fp(f, c + s * 2.1, 0, 0.0).slice(0, 2) as XY), 24.6, 26.3, 0.42)
     }
     bandSlab(cream, f, [[c - 1.65, c + 1.65, 20.5], [c - 1.65, c + 1.65, 24.6]], -1.0, 0.0)
+    backBand(cream, f, [[c - 1.65, c + 1.65, 20.5], [c - 1.65, c + 1.65, 24.3]], -1.0) // its back stands above the roof (the cap above closes its own)
     faceBox(terra, f, c - 2.1, c + 2.1, 24.3, 24.8, 0.25, -1.0)
+    backBand(terra, f, [[c - 2.1, c + 2.1, 24.3], [c - 2.1, c + 2.1, 24.8]], -1.0)
     bandSlab(terra, f, archRows(c, 1.95, 24.8, 24.8, 0.5, seg).slice(1), -1.0, 0.1)
     backBand(terra, f, archRows(c, 1.95, 24.8, 24.8, 0.5, seg).slice(1), -1.0)
     for (let k = -1; k <= 1; k++) band(win, f, archRows(c + k * 0.95, 0.38, 20.4, 22.4, 0.5, seg), 0.04)

@@ -298,6 +298,8 @@ function build(detail: boolean): Layer[] {
       // the gutter line at the eave
       const g0 = ZW - 0.35
       quad(dark, [flareX(g0) - 0.04, YPN, g0], [flareX(g0) - 0.04, YPS, g0], [XW - 0.04, YPS, ZW], [XW - 0.04, YPN, ZW], [-1, 0, -0.3])
+      // its top, back to the roof's edge (from above its back showed beyond the roof)
+      quad(dark, [XW - 0.04, YPN, ZW], [XW - 0.04, YPS, ZW], [XW, YPS, ZW], [XW, YPN, ZW], [0, 0, 1])
     }
   }
 
@@ -434,6 +436,12 @@ function build(detail: boolean): Layer[] {
         quad(white, [xa, y - hy + r, ta], [xi0, y - hy + r, T(xi0)], [xi0, y + hy - r, T(xi0)], [xa, y + hy - r, ta], up)
         quad(white, [xi1, y - hy + r, T(xi1)], [xb, y - hy + r, tb], [xb, y + hy - r, tb], [xi1, y + hy - r, T(xi1)], up)
         quad(dark, [xi0, y - hy + r, T(xi0) - 0.02], [xi1, y - hy + r, T(xi1) - 0.02], [xi1, y + hy - r, T(xi1) - 0.02], [xi0, y + hy - r, T(xi0) - 0.02], up)
+        // the rim's inner edges down to the glass, closing the 2 cm step
+        const yi0 = y - hy + r, yi1 = y + hy - r, d = 0.02
+        quad(white, [xi0, yi0, T(xi0) - d], [xi1, yi0, T(xi1) - d], [xi1, yi0, T(xi1)], [xi0, yi0, T(xi0)], [0, 1, 0])
+        quad(white, [xi0, yi1, T(xi0) - d], [xi1, yi1, T(xi1) - d], [xi1, yi1, T(xi1)], [xi0, yi1, T(xi0)], [0, -1, 0])
+        quad(white, [xi0, yi0, T(xi0) - d], [xi0, yi1, T(xi0) - d], [xi0, yi1, T(xi0)], [xi0, yi0, T(xi0)], [1, 0, 0])
+        quad(white, [xi1, yi0, T(xi1) - d], [xi1, yi1, T(xi1) - d], [xi1, yi1, T(xi1)], [xi1, yi0, T(xi1)], [-1, 0, 0])
       }
     }
   }

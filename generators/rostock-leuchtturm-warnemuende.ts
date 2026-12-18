@@ -136,6 +136,11 @@ function onTower(p: Part, az: number, r: number, pts: [number, number][]) {
   const n: V3 = [c[0], c[1], 0]
   for (let i = 1; i + 1 < ring.length; i++) p.tri(ring[0], ring[i], ring[i + 1], undefined, undefined, undefined, [n, n, n])
 }
+/** The same panel with a back, 5 mm behind it: a flat panel's ends stand off the round tower and show from the side. */
+function onTower2(p: Part, az: number, r: number, pts: [number, number][]) {
+  onTower(p, az, r, pts)
+  onTower(p, az + 180, -(r - 0.005), pts.map(([s, z]) => [-s, z] as [number, number]).reverse())
+}
 /** A round-headed opening outline, half-width w, sill z0, springing zs. */
 function archPts(w: number, z0: number, zs: number, seg = 8): [number, number][] {
   const pts: [number, number][] = [[-w, z0], [w, z0]]
@@ -152,6 +157,8 @@ function bracket(p: Part, a: number, rIn: number, rOut: number, zTop: number, zL
   const f = (q: V3[], n: V3) => { for (let i = 1; i + 1 < q.length; i++) p.tri(q[0], q[i], q[i + 1], undefined, undefined, undefined, [n, n, n]) }
   f(L, [-tn[0], -tn[1], 0]); f(R, tn)
   f([L[1], R[1], R[2], L[2]], cn)
+  f([R[0], L[0], L[3], R[3]], [-cn[0], -cn[1], 0]) // inner end
+  f([L[3], L[2], R[2], R[3]], [0, 0, 1]) // top
   const dz = zOutLow - zLow, dr = rOut - rIn, l = Math.hypot(dz, dr)
   f([L[0], R[0], R[1], L[1]], [c[0] * dz / l, c[1] * dz / l, -dr / l])
 }
@@ -203,18 +210,18 @@ function build(detail: boolean): Layer[] {
   const G2 = 24.4
   if (detail) {
     lathe(brick, [[1.65, U1], [1.62, G2]], N)
-    lathe(green, [[1.655, U1 + 0.1], [1.655, U1 + 0.25]], N)
+    lathe(green, [[1.68, U1 + 0.1], [1.68, U1 + 0.25]], N) // 3 cm proud of the brick
     for (let i = 0; i < 20; i++) bracket(sand, (i / 20) * 2 * Math.PI + 0.13, 1.55, 2.35, G2, U1 + 0.2, 24.05, 0.14)
     lathe(sand, [[1.62, 24.0], [2.37, 24.0], [2.37, G2]], N)
   } else {
-    lathe(sand, [[1.65, U1 + 0.1], [1.9, 23.6], [2.37, 24.0], [2.37, G2]], N)
+    lathe(sand, [[1.65, U1], [1.65, U1 + 0.1], [1.9, 23.6], [2.37, 24.0], [2.37, G2]], N) // from the shaft's top, no gap
   }
   lathe(sand, [[2.37, G2], [2.47, G2], [2.47, G2 + 0.25], [1.45, G2 + 0.25]], N)
   railing(iron, 2.35, G2 + 0.25, 1.1, detail ? 24 : 10, detail ? [1.08, 0.55, 0.12] : [1.08], N)
 
   // ------------------------------------------------------------ lantern and dome
   const L0 = G2 + 0.25, LG0 = 25.3, LG1 = 27.5
-  lathe(white, [[1.45, L0], [1.45, LG0]], N)
+  lathe(white, [[1.45, L0], [1.45, LG0], [1.3, LG0]], N) // with its top ring under the panes
   // 16 lantern panes: glazed toward the sea, over the light's arc (seen from compass
   // 242.6 round by north to 62.6), the landward half white panels (Geoprofi Lars)
   const hw = 1.36 * Math.tan(Math.PI / 16)
@@ -245,13 +252,13 @@ function build(detail: boolean): Layer[] {
   lathe(dome, ball, 10)
   lathe(iron, [[0.05, 29.7], [0.03, 31.1], [0, 31.12]], 6)
   // the vane: a flag on the rod
-  onTower(iron, 90, 0, [[0.03, 30.35], [0.75, 30.45], [0.75, 30.75], [0.03, 30.85]])
-  onTower(iron, 270, 0, [[-0.75, 30.45], [-0.03, 30.35], [-0.03, 30.85], [-0.75, 30.75]])
+  onTower(iron, 90, 0.01, [[0.03, 30.35], [0.75, 30.45], [0.75, 30.75], [0.03, 30.85]])
+  onTower(iron, 270, 0.01, [[-0.75, 30.45], [-0.03, 30.35], [-0.03, 30.85], [-0.75, 30.75]])
   if (detail) {
     // the cross arms of the compass under the vane
     for (const az of [0, 90]) {
-      onTower(iron, az, 0, [[-0.45, 30.05], [0.45, 30.05], [0.45, 30.1], [-0.45, 30.1]])
-      onTower(iron, az + 180, 0, [[-0.45, 30.05], [0.45, 30.05], [0.45, 30.1], [-0.45, 30.1]])
+      onTower(iron, az, 0.01, [[-0.45, 30.05], [0.45, 30.05], [0.45, 30.1], [-0.45, 30.1]])
+      onTower(iron, az + 180, 0.01, [[-0.45, 30.05], [0.45, 30.05], [0.45, 30.1], [-0.45, 30.1]])
     }
   }
 
@@ -261,7 +268,7 @@ function build(detail: boolean): Layer[] {
   const wins: [number, number][] = [[200, 8.0], [200, 15.6], [200, 18.8], [200, 21.8], [355, 6.4], [45, 9.6], [10, 17.4]]
   for (const [az, z0] of wins) {
     const r = rAt(z0 + 0.6) + 0.03, w = z0 > 14 ? 0.32 : 0.38, zs = z0 + (z0 > 14 ? 0.75 : 0.85)
-    onTower(iron, az, r, archPts(w, z0, zs))
+    onTower2(iron, az, r, archPts(w, z0, zs))
     if (detail) {
       // the brick arch round the head (green on the banded shaft, white above)
       const ring = (z0 < 14 ? green : brick)
@@ -269,16 +276,16 @@ function build(detail: boolean): Layer[] {
       for (let i = 0; i <= 8; i++) { const a = (i / 8) * Math.PI; pts.push([(w + 0.14) * Math.cos(a), zs + (w + 0.14) * Math.sin(a)]) }
       for (let i = 0; i < 8; i++) {
         const a0 = (i / 8) * Math.PI, a1 = ((i + 1) / 8) * Math.PI
-        onTower(ring, az, r + 0.01, [[w * Math.cos(a0), zs + w * Math.sin(a0)], [(w + 0.14) * Math.cos(a0), zs + (w + 0.14) * Math.sin(a0)], [(w + 0.14) * Math.cos(a1), zs + (w + 0.14) * Math.sin(a1)], [w * Math.cos(a1), zs + w * Math.sin(a1)]].reverse() as [number, number][])
+        onTower2(ring, az, r + 0.01, [[w * Math.cos(a0), zs + w * Math.sin(a0)], [(w + 0.14) * Math.cos(a0), zs + (w + 0.14) * Math.sin(a0)], [(w + 0.14) * Math.cos(a1), zs + (w + 0.14) * Math.sin(a1)], [w * Math.cos(a1), zs + w * Math.sin(a1)]].reverse() as [number, number][])
       }
-      onTower(sand, az, r + 0.02, [[-w - 0.08, z0 - 0.12], [w + 0.08, z0 - 0.12], [w + 0.08, z0], [-w - 0.08, z0]])
+      onTower2(sand, az, r + 0.02, [[-w - 0.08, z0 - 0.12], [w + 0.08, z0 - 0.12], [w + 0.08, z0], [-w - 0.08, z0]])
     }
   }
   // the plaque on the base, 1897-1898, in a green-brick round-headed frame (south-south-west)
-  onTower(green, 200, 2.95 - 0.06 + 0.03, archPts(0.85, 1.35, 2.9))
-  onTower(iron, 200, 2.95 - 0.06 + 0.06, [[-0.62, 1.55], [0.62, 1.55], [0.62, 3.15], [-0.62, 3.15]])
+  onTower2(green, 200, 2.95 - 0.06 + 0.03, archPts(0.85, 1.35, 2.9))
+  onTower2(iron, 200, 2.95 - 0.06 + 0.06, [[-0.62, 1.55], [0.62, 1.55], [0.62, 3.15], [-0.62, 3.15]])
   // the small cellar opening under it
-  onTower(iron, 200, 2.95 + 0.03, archPts(0.3, 0.05, 0.35, 6))
+  onTower2(iron, 200, 2.95 + 0.03, archPts(0.3, 0.05, 0.35, 6))
 
   return [
     { part: brick, material: finish('leuchtturm-brick', 0xe3d6b8) },

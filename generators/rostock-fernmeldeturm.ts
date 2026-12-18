@@ -236,12 +236,13 @@ async function build(low: boolean) {
         const p0 = at(a, r, d - 0.35), p1 = at(a, PLAT_R - 0.25, d - 0.35), p2 = at(a, r, d - FASCIA - BRACKET)
         for (const s of [-1, 1]) {
           const q0 = add(p0, side, s * w), q1 = add(p1, side, s * w), q2 = add(p2, side, s * w)
-          if (s > 0) grey.tri(q0, q1, q2)
+          // (q0, q1, q2) faces -side: wound so each side faces outward
+          if (s < 0) grey.tri(q0, q1, q2)
           else grey.tri(q0, q2, q1)
         }
         // bottom edge of the bracket
         const b0 = add(p1, side, -w), b1 = add(p1, side, w), b2 = add(p2, side, w), b3 = add(p2, side, -w)
-        grey.quad(b0, b3, b2, b1)
+        grey.quad(b0, b1, b2, b3) // facing down and out
       }
     }
     // Fascia and deck.
@@ -273,6 +274,7 @@ async function build(low: boolean) {
   const tubeR = low ? 0.45 : 0.32
   const TK = low ? 8 : 12
   banded(COLLAR_TOP, tubeR, [[white, 120.1], [red, 124.0], [white, 128.2], [red, 132.6], [white, TUBE_TOP]], TK)
+  prism(white, TUBE_TOP - 0.01, TUBE_TOP, tubeR, tubeR, TK, true) // the tube's top, closed
   // Rod to the tip.
   prism(grey, TUBE_TOP, HEIGHT - (low ? 0.5 : 0.35), low ? 0.16 : 0.08, low ? 0.12 : 0.06, 6, true)
   // Cross arm at 132.6 m.

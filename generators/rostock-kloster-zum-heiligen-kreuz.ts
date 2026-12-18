@@ -120,7 +120,7 @@ import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { triangulate, type XY } from './chi-aon-center'
 import { face, ngon, lathe, spire, walls, cap, rect, ccw, ball, discOn } from './munich-frauenkirche'
-import { writeLods, fac, boxF, pane, surround, tracery, archPts, wallSlab, type Fac, type ArchKind } from './frankfurt-roemer'
+import { writeLods, fac, boxF as boxF0, pane, surround, tracery, archPts, wallSlab, type Fac, type ArchKind } from './frankfurt-roemer'
 
 const ID = 'rostock-kloster-zum-heiligen-kreuz'
 const BEARING = -8.5
@@ -140,6 +140,12 @@ const ZEC = ZR - SL * CA // choir eaves 22.2
 const TX = 23.7, TY = 15.0 // roof turret
 
 // ---------------------------------------------------------------- helpers
+
+/** boxF closed at the back too, so a block standing proud of its wall (a coping, a pinnacle, a buttress past a corner) has no open side. */
+function boxF(p: Part, F: Fac, s0: number, s1: number, z0: number, z1: number, o0: number, o1: number, bottom = true) {
+  boxF0(p, F, s0, s1, z0, z1, o0, o1, bottom)
+  if (o0 <= 0) { const P = F.P; face(p, [P(s0, z0, o0), P(s1, z0, o0), P(s1, z1, o0), P(s0, z1, o0)], F.V(0, 0, -1)) }
+}
 type Map3 = (u: number, v: number, z: number) => V3
 const MX: Map3 = (u, v, z) => [u, v, z]
 const MY: Map3 = (u, v, z) => [v, u, z]
@@ -382,7 +388,7 @@ function build(detail: boolean) {
     const ns = nicheGable(brick, F, out, ZEN + 0.7, ZEN, cs, 0.72, 0.35, 0.55, detail ? 8 : 6, 0.5)
     // three small windows up the middle niche
     for (const z of [ZEN + 2.2, ZEN + 6.0, ZEN + 9.8]) pane(glass, F, m, 0.34, z, z + 1.3, 'round', 0.02, detail ? 8 : 5)
-    if (detail) for (const ni of ns) surround(plaster, F, ni.c, ni.hw, ZEN + 0.7, ni.zs, 'pointed', 0.1, 0.38, 8)
+    if (detail) for (const ni of ns) surround(plaster, F, ni.c, ni.hw - 0.03, ZEN + 0.7, ni.zs, 'pointed', 0.13, 0.38, 8)
     // copings on the steps (slate) and the corner pinnacles
     const P = F.P
     for (const [hw, z] of steps) for (const sg of [-1, 1]) boxF(dark, F, m + (sg < 0 ? -hw - 0.1 : 0), m + (sg < 0 ? 0 : hw + 0.1), z, z + 0.18, -0.75, 0.42)
@@ -470,8 +476,14 @@ function build(detail: boolean) {
     if (detail) {
       lathe(dark, AX, YC, [[0.06, ZR - 0.2], [0.06, ZR + 2.0], [0, ZR + 2.0]], 4)
       ball(dark, AX, YC, ZR + 1.2, 0.16, 6)
-      face(dark, [[AX - 0.45, YC, ZR + 1.7], [AX + 0.5, YC, ZR + 1.7], [AX + 0.3, YC, ZR + 2.35], [AX - 0.2, YC, ZR + 2.15]], [0, 1, 0])
-      face(dark, [[AX - 0.45, YC, ZR + 1.7], [AX + 0.5, YC, ZR + 1.7], [AX + 0.3, YC, ZR + 2.35], [AX - 0.2, YC, ZR + 2.15]], [0, -1, 0])
+      // the cock: a plate 4 cm thick, its two faces apart and its edges closed
+      const ck: XY[] = [[AX - 0.45, ZR + 1.7], [AX + 0.5, ZR + 1.7], [AX + 0.3, ZR + 2.35], [AX - 0.2, ZR + 2.15]]
+      face(dark, ck.map(([x, z]) => [x, YC + 0.02, z] as V3), [0, 1, 0])
+      face(dark, ck.map(([x, z]) => [x, YC - 0.02, z] as V3), [0, -1, 0])
+      for (let i = 0; i < 4; i++) {
+        const [x0, z0] = ck[i], [x1, z1] = ck[(i + 1) % 4]
+        face(dark, [[x0, YC - 0.02, z0], [x1, YC - 0.02, z1], [x1, YC + 0.02, z1], [x0, YC + 0.02, z0]], [z1 - z0, 0, -(x1 - x0)])
+      }
     } else lathe(dark, AX, YC, [[0.09, ZR - 0.2], [0.09, ZR + 1.8], [0, ZR + 1.8]], 4)
   }
 
@@ -514,13 +526,13 @@ function build(detail: boolean) {
   range(brick, tile, MY, NWY0, NWY1, NWX0, NWX1, (NWX0 + NWX1) / 2, 14.0, 7.3, 7.3, 0.4, 0.4, [false, true])
   // West annex (dark roof): ridge along x at y 3.6.
   const AY0 = -1.5, AY1 = 8.7
-  range(brick, dark, MX, -41.1, WX0, AY0, AY1, (AY0 + AY1) / 2, 13.6, 8.2, 8.2, 0.35, 0, [true, true])
+  range(brick, dark, MX, -41.1, WX0, AY0, AY1, (AY0 + AY1) / 2, 13.6, 8.2, 8.2, 0.35, 0.06, [true, true])
   // North range: x -17.5..-0.5, ridge along x at y 6.0, 12.0, eaves 7.3.
   range(brick, tile, MX, -17.5, -0.5, 1.0, 11.0, 6.0, 12.0, 7.3, 7.3, 0.35, 0.2, [false, true])
   // North walk: a lean-to against the church, x -0.5..13.2.
   range(brick, tile, MX, -0.5, 13.2, 0.5, NY0, NY0, 10.6, 6.6, 6.6, 0.35, 0, [false, false], [true, false])
   // East range: ridge along y at x 16.35 from the church to the south range.
-  range(brick, tile, MY, -27.5, NY0, 13.2, 19.5, 16.35, 9.8, 6.6, 6.6, 0.35, 0, [true, false])
+  range(brick, tile, MY, -27.5, NY0, 13.2, 19.5, 16.35, 9.8, 6.6, 6.6, 0.35, 0.06, [true, false])
   // its east lean-to
   range(brick, tile, MYf, -20.1, -3.3, -22.6, -19.5, -19.5, 6.4, 4.6, 4.6, 0.3, 0.15, [true, true], [true, false])
   // South range: ridge along x at y -32, the north slope down over the walk.
@@ -536,10 +548,10 @@ function build(detail: boolean) {
   // east gable, the west range's north gable over the wing's roof.
   {
     const F = fac([NWX1, NWY1], [NWX0, NWY1]), W = F.L, m = W / 2
-    const out: XY[] = [[0, 7.3], [W, 7.3], [m, 14.0]]
+    const out: XY[] = [[0, 7.3], [W, 7.3], [W, 7.38], [m, 14.08], [0, 7.38]] // the verge 8 cm over the roof plane
     const ns = nicheGable(brick, F, out, 7.9, 7.3, [m - 3.4, m - 2.3, m - 1.15, m, m + 1.15, m + 2.3, m + 3.4], 0.42, 0.3, 0.5, detail ? 8 : 6, 1.0)
     for (const ni of ns) if (Math.abs(ni.c - m) < 1.2) pane(glass, F, ni.c, ni.hw * 0.75, 8.2, ni.zs, 'pointed', 0.03, detail ? 8 : 5)
-    if (detail) for (const ni of ns) surround(plaster, F, ni.c, ni.hw, 7.9, ni.zs, 'pointed', 0.08, 0.34, 8)
+    if (detail) for (const ni of ns) surround(plaster, F, ni.c, ni.hw - 0.03, 7.9, ni.zs, 'pointed', 0.11, 0.34, 8)
     // the two rows of windows on its long sides (photo: east side)
     const Fe = fac([NWX1, NWY0], [NWX1, NWY1]), Fw = fac([NWX0, NWY1], [NWX0, NWY0])
     twoRows(Fe, 5.0, Fe.L - 0.5, 3.0, 7.3, [[0.9, 2.6], [4.6, 5.6]])
@@ -547,19 +559,19 @@ function build(detail: boolean) {
   }
   {
     const F = fac([SX1, SY0], [SX1, SY1]), W = F.L
-    const out: XY[] = [[0, 9.4], [W, 4.7], [-32.0 - SY0, 16.7]]
+    const out: XY[] = [[0, 9.4], [W, 4.7], [W, 4.78], [-32.0 - SY0, 16.78], [0, 9.48]] // the verge 8 cm over the roof plane
     const c = -32.0 - SY0
     const ns = nicheGable(brick, F, out, 10.0, 9.4, [c - 3.0, c - 1.5, c, c + 1.5, c + 3.0], 0.5, 0.3, 0.5, detail ? 8 : 6, 1.0)
-    if (detail) for (const ni of ns) surround(plaster, F, ni.c, ni.hw, 10.0, ni.zs, 'pointed', 0.08, 0.34, 8)
+    if (detail) for (const ni of ns) surround(plaster, F, ni.c, ni.hw - 0.03, 10.0, ni.zs, 'pointed', 0.11, 0.34, 8)
     panels(glass, F, 1.0, 7.0, 2.6, 0.5, 1.2, 3.0)
     panels(glass, F, 1.0, 7.0, 2.6, 0.45, 5.2, 6.8)
   }
   {
     // the west range's north gable above the wing's roof
     const F = fac([WX1, WY1], [WX0, WY1]), W = F.L, m = W / 2
-    const out: XY[] = [[0, 9.0], [W, 9.0], [m, 17.0]]
-    const ns = nicheGable(brick, F, out, 12.0, 9.0, [m - 2.4, m - 1.2, m, m + 1.2, m + 2.4], 0.42, 0.25, 0.45, detail ? 8 : 6, 0.8)
-    if (detail) for (const ni of ns) surround(plaster, F, ni.c, ni.hw, 12.0, ni.zs, 'pointed', 0.08, 0.3, 8)
+    const out: XY[] = [[0, 9.0], [W, 9.0], [W, 9.08], [m, 17.08], [0, 9.08]] // the verge 8 cm over the roof plane
+    const ns = nicheGable(brick, F, out, 12.0, 9.0, [m - 2.4, m - 1.2, m, m + 1.2, m + 2.4], 0.42, 0.2, 0.45, detail ? 8 : 6, 0.8)
+    if (detail) for (const ni of ns) surround(plaster, F, ni.c, ni.hw - 0.03, 12.0, ni.zs, 'pointed', 0.11, 0.25, 8)
   }
 
   // Windows of the ranges (estimates where no photo shows the side).

@@ -237,7 +237,8 @@ function shell(top: Part, soffit: Part, edge: Part, na: number, nr: number) {
       const ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey) || 1
       // outward normal: the outline runs clockwise here (increasing azimuth), so outward is (-ey, ex)
       const n: V3 = [-ey / l, ex / l, 0]
-      face(edge, [[a[0], a[1], a[2] + 0.02], [a[0], a[1], a[2] - T - 0.08], [b[0], b[1], b[2] - T - 0.08], [b[0], b[1], b[2] + 0.02]], n)
+      // (flush with the shell's top: standing 2 cm proud, the far rim showed its back over the shell)
+      face(edge, [[a[0], a[1], a[2]], [a[0], a[1], a[2] - T - 0.08], [b[0], b[1], b[2] - T - 0.08], [b[0], b[1], b[2]]], n)
     }
   }
 }
@@ -292,6 +293,7 @@ function strut(p: Part, a: V3, b: V3, w0: number, w1: number, d: number) {
   face(p, [top[0], bot[0], bot[3], top[3]], [-sx, -sy, 0])
   face(p, [top[1], top[2], bot[2], bot[1]], [sx, sy, 0])
   face(p, [top[2], top[3], bot[3], bot[2]], [ex / l, ey / l, 0])
+  face(p, [top[0], top[1], bot[1], bot[0]], [-ex / l, -ey / l, 0]) // the near end, closed too
 }
 
 function build(detail: boolean): Layer[] {
@@ -350,7 +352,7 @@ function build(detail: boolean): Layer[] {
     }
     // doors: the main entrance on the promenade (south-west, photo -14), and two side doors
     for (const az of [228, 186, 300]) {
-      const rc = RH + 0.1
+      const rc = RH + 0.2 // clear of the plinth ring and the mullions (they fought at 0.1)
       const [cx, cy] = dir(az), tx = cy, ty = -cx
       const P = (s: number, z: number): V3 => [cx * rc + tx * s, cy * rc + ty * s, z]
       face(door, [P(-1.0, G), P(-1.0, G + 2.25), P(1.0, G + 2.25), P(1.0, G)].reverse(), [cx, cy, 0])

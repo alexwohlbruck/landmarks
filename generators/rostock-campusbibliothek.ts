@@ -118,7 +118,7 @@ import { Part, type V3 } from './mesh'
 import { PALETTE, finish, windowVariant } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import { saveLods } from './rostock-rathaus'
-import { faceBox, panel, poly, prism, rect, type Face, type Mat, type XY } from './rostock-steintor'
+import { backBand, faceBox, panel, poly, prism, rect, type Face, type Mat, type XY } from './rostock-steintor'
 
 // ---------------------------------------------------------------- kit
 
@@ -153,6 +153,11 @@ const norm = (v: XY): XY => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0
 function faceOf(a: XY, b: XY): { f: Face; L: number } {
   const d = norm([b[0] - a[0], b[1] - a[1]])
   return { f: { o: [a[0], a[1], 0], U: [d[0], d[1], 0], n: [d[1], -d[0], 0] }, L: Math.hypot(b[0] - a[0], b[1] - a[1]) }
+}
+/** faceBox closed at its back (d0) too, for a box seen from both sides, such as a parapet seen over the roof. */
+function closedBox(p: Part, f: Face, u0: number, u1: number, z0: number, z1: number, d1: number, d0: number, bottom = true) {
+  faceBox(p, f, u0, u1, z0, z1, d1, d0, bottom)
+  backBand(p, f, [[u0, u1, z0], [u0, u1, z1]], d0)
 }
 const box = (p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, top = true, bottom = false) => prism(p, rect(x0, x1, y0, y1), z0, z1, top, bottom)
 
@@ -239,7 +244,9 @@ export function build(detail: boolean): Mat[] {
       for (let k = 0; k < n; k++) panel(tan, f, rect((len * k) / n, (len * (k + 1)) / n, 0, ROOF), 0)
     } else panel(tan, f, rect(0, len, 0, ROOF), 0)
     // the parapet: its coping and its inner face
-    faceBox(kind === 'glass' ? alu : tan, f, kind === 'tan' ? -0.03 : 0, len + (kind === 'tan' ? 0.03 : 0), ROOF - 0.5, ROOF + 0.05, 0.05, -0.35, false)
+    // (closed at the back: its inner face is seen over the roof; the glass walls' pale coping stands 3 cm
+    // above the tan one so the two tops never lie in one plane where they meet at the corners)
+    closedBox(kind === 'glass' ? alu : tan, f, kind === 'tan' ? -0.03 : 0, len + (kind === 'tan' ? 0.03 : 0), ROOF - 0.5, ROOF + (kind === 'glass' ? 0.08 : 0.05), 0.05, -0.35, false)
   }
   cap(roof, L, ROOF - 0.5)
   cap(roof, L, 0, false) // the floor, under the ground: the whole plan stands at z = 0, so the map reads the model as flat
@@ -297,17 +304,20 @@ export function build(detail: boolean): Mat[] {
   const main = faceOf([X1, YI], [XI, YI]), wing = faceOf([XI, YI], [XI, 40.3])
   for (const [face, len, isWing] of [[main.f, main.L, false], [wing.f, wing.L, true]] as [Face, number, boolean][]) {
     const end = isWing ? QY0 - YI : len // the wing's wall behind the porch keeps its glass, the bands stop at the porch
-    for (const z of FLOORS.slice(1, 4)) faceBox(alu, face, 0, len, z - 0.2, z + 0.2, 0.12, 0, true)
-    faceBox(alu, face, 0, len, SLAB - 0.05, SLAB + 0.15, 0.12, 0, true)
-    faceBox(alu, face, 0, end, 0, GP + 0.3, 0.12, 0, true) // the sill band, run down into the ground
+    // the main face's bands and mullions start 3 cm in from its east corner, so their ends there do not lie in
+    // the plane of the projecting top storey's east end
+    const s0 = isWing ? 0 : 0.03
+    for (const z of FLOORS.slice(1, 4)) faceBox(alu, face, s0, len, z - 0.2, z + 0.2, 0.12, 0, true)
+    faceBox(alu, face, s0, len, SLAB - 0.05, SLAB + 0.15, 0.12, 0, true)
+    faceBox(alu, face, s0, end, 0, GP + 0.3, 0.12, 0, true) // the sill band, run down into the ground
     // mullions: every third bay in the low model, every bay of 2.5 m in the detail
     const n = Math.round(len / 2.5), step = detail ? 1 : 3
     for (let k = 0; k <= n; k += step) {
       const u = (len * k) / n, w = detail ? 0.07 : 0.12
-      faceBox(alu, face, Math.max(0, u - w), Math.min(len, u + w), GP + 0.3, SLAB, 0.1, 0, false)
+      faceBox(alu, face, Math.max(s0, u - w), Math.min(len - (isWing ? 0.03 : 0), u + w), GP + 0.3, SLAB, 0.1, 0, false) // the wing's last one stops short of the porch's end face
     }
     // a transom at desk height on every floor (detail; 170224 03, 04)
-    if (detail) for (const z of FLOORS.slice(0, 4)) faceBox(alu, face, 0, isWing ? QY0 - YI : len, z + 1.15, z + 1.25, 0.08, 0, true)
+    if (detail) for (const z of FLOORS.slice(0, 4)) faceBox(alu, face, s0, isWing ? QY0 - YI : len, z + 1.15, z + 1.25, 0.08, 0, true)
     // the reading floors' pale yellow desks behind the glass (detail): one in every other bay at each floor's foot
     if (detail) {
       for (let fl = 0; fl < 4; fl++) {
@@ -322,16 +332,22 @@ export function build(detail: boolean): Mat[] {
   }
   // the projecting top storey at the main bar's south-east end (OSM 199407084; 170224 02)
   {
-    const z0 = FLOORS[3] - 0.2, w = X1 - PX0
+    // a closed box against the curtain wall: front, both ends, soffit and roof (the east end was open and the
+    // west end open below the glass, so the front read as a loose glazed sheet)
+    const z0 = FLOORS[3] - 0.2, w = X1 - PX0, zt = ROOF + 0.12
     const front = faceOf([X1, PY], [PX0, PY]).f
     panel(win, front, rect(0, w, z0, SLAB), 0)
     faceBox(alu, front, -0.05, w + 0.05, z0 - 0.3, z0 + 0.2, 0.08, 0, true)
-    faceBox(alu, front, -0.05, w + 0.05, SLAB - 0.05, ROOF + 0.05, 0.08, 0, true)
+    faceBox(alu, front, -0.05, w + 0.05, SLAB - 0.05, zt, 0.08, 0, true)
     poly(alu, [[PX0, YI, z0 - 0.3], [PX0, PY, z0 - 0.3], [X1, PY, z0 - 0.3], [X1, YI, z0 - 0.3]], [0, 0, -1])
     const wside: Face = { o: [PX0, PY, 0], U: [0, -1, 0], n: [-1, 0, 0] }
-    panel(win, wside, rect(0, PY - YI, z0, SLAB), 0)
-    panel(alu, wside, rect(0, PY - YI, SLAB, ROOF + 0.05), 0)
-    cap(roof, rect(PX0, X1, YI, PY), ROOF + 0.05)
+    const eside: Face = { o: [X1, YI, 0], U: [0, 1, 0], n: [1, 0, 0] }
+    for (const sd of [wside, eside]) {
+      panel(alu, sd, rect(0, PY - YI, z0 - 0.3, z0), 0)
+      panel(win, sd, rect(0, PY - YI, z0, SLAB), 0)
+      panel(alu, sd, rect(0, PY - YI, SLAB, zt), 0)
+    }
+    cap(roof, rect(PX0, X1, YI, PY), zt)
     const n = Math.round(w / 2.5), step = detail ? 1 : 3
     for (let k = 0; k <= n; k += step) { const u = (w * k) / n; faceBox(alu, front, Math.max(-0.05, u - 0.1), Math.min(w + 0.05, u + 0.1), z0, SLAB, 0.1, 0, false) }
   }

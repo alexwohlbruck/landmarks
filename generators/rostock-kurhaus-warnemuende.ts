@@ -171,13 +171,15 @@ function panel(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: nu
   face(p, [P(s0, z0, out), P(s1, z0, out), P(s1, z1, out), P(s0, z1, out)], [n[0], n[1], 0])
 }
 /** A relief block on wall a→b: s0..s1, z0..z1, from d0 to d1 out of it. */
-function relief(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d1: number, d0 = 0, top = true, bottom = false) {
+function relief(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d1: number, d0 = 0, top = true, bottom = false, back = d0 < -1e-6) {
   const { P, n, u } = along(a, b)
   face(p, [P(s0, z0, d1), P(s1, z0, d1), P(s1, z1, d1), P(s0, z1, d1)], [n[0], n[1], 0])
   face(p, [P(s0, z0, d0), P(s0, z0, d1), P(s0, z1, d1), P(s0, z1, d0)], [-u[0], -u[1], 0])
   face(p, [P(s1, z0, d1), P(s1, z0, d0), P(s1, z1, d0), P(s1, z1, d1)], [u[0], u[1], 0])
   if (top) face(p, [P(s0, z1, d0), P(s0, z1, d1), P(s1, z1, d1), P(s1, z1, d0)], [0, 0, 1])
   if (bottom) face(p, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z0, d1), P(s0, z0, d1)], [0, 0, -1])
+  // a block that stands off the wall (a parapet's inner face, a rail) is closed at its back too
+  if (back) face(p, [P(s1, z0, d0), P(s0, z0, d0), P(s0, z1, d0), P(s1, z1, d0)], [-n[0], -n[1], 0])
 }
 /** Windows spread evenly along s0..s1: n of them, each w wide. */
 function windowsAlong(p: Part, a: XY, b: XY, s0: number, s1: number, n: number, w: number, z0: number, z1: number, out = 0.05) {
@@ -229,7 +231,7 @@ function build(detail: boolean): Layer[] {
     for (const [a, b] of [[[x0, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]] as [XY, XY][]) relief(wall, a, b, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), Z_HALL - 0.6, Z_HALL, 0, -l, true)
     face(roof, [[x0 + l, y0 + l, Z_HALL - 0.3], [xm, y0 + l, Z_RIDGE], [xm, y1 - l, Z_RIDGE], [x0 + l, y1 - l, Z_HALL - 0.3]], [-(Z_RIDGE - Z_HALL), 0, xm - x0])
     face(roof, [[x1 - l, y1 - l, Z_HALL - 0.3], [xm, y1 - l, Z_RIDGE], [xm, y0 + l, Z_RIDGE], [x1 - l, y0 + l, Z_HALL - 0.3]], [Z_RIDGE - Z_HALL, 0, x1 - xm])
-    for (const y of [y0 + l, y1 - l]) face(wall, [[x0 + l, y, Z_HALL - 0.3], [xm, y, Z_RIDGE], [x1 - l, y, Z_HALL - 0.3]], [0, y < 0 ? 1 : -1, 0])
+    for (const y of [y0 + l, y1 - l]) face(wall, [[x0 + l, y, Z_HALL - 0.3], [xm, y, Z_RIDGE], [x1 - l, y, Z_HALL - 0.3]], [0, y < 0 ? -1 : 1, 0]) // the gable ends under the ridge, facing out over the parapet
     // the garden side: five tall windows over the veranda, and stepped corner piers banded in brick
     const ga: XY = [x1, y0], gb: XY = [x1, y1], L = y1 - y0
     windowsAlong(win, ga, gb, 4.0, L - 4.0, 5, 1.4, 9.4, 14.0)
@@ -237,7 +239,7 @@ function build(detail: boolean): Layer[] {
       const c = 4.0 + ((L - 8.0) / 5) * (k + 0.5)
       relief(wall, ga, gb, c - 0.7, c + 0.7, 12.6, 12.75, 0.1)
     }
-    for (const [s0, s1] of [[0, 2.8], [L - 2.8, L]]) relief(wall, ga, gb, s0, s1, Z_VER, Z_HALL + 0.5, 0.6)
+    for (const [s0, s1] of [[0, 2.8], [L - 2.8, L]]) relief(wall, ga, gb, s0, s1, Z_VER, Z_HALL + 0.5, 0.6, 0, true, false, true) // closed at the back where they rise over the parapet
     // banded corners: dark stripes high on each end of every face
     const ring: XY[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
     for (let i = 0; i < 4; i++) {
@@ -286,7 +288,7 @@ function build(detail: boolean): Layer[] {
     box(wall, AX + 2.5, py, AX + 3.8, y0, 0, Z_WING + 1.3)
     box(wall, AX - 2.5, py + 0.4, AX + 2.5, y0, GF + 4.9, Z_WING + 0.7)
     box(brick, AX - 2.5, py + 0.6, AX + 2.5, y0, 0, GF + 4.9, false)
-    panel(win, pa, pb, 2.6, 5.0, GF + 1.6, GF + 4.4, 0.65)
+    panel(win, pa, pb, 2.6, 5.0, GF + 1.6, GF + 4.4, -0.65) // on the recessed brick doorway, 5 cm proud of it
     // the piers' vertical brick stripes
     const nStripe = detail ? 3 : 2
     for (const c of [0.65, 6.95]) {
@@ -389,6 +391,11 @@ function build(detail: boolean): Layer[] {
     const r: XY[] = [[HALL.x0, HALL.y1], [21.3, HALL.y1], [21.3, 10.7], [24.9, 10.7], [24.7, 25.2], [HALL.x0, 24.8]]
     prism(wall, r, 0, Z_SERV, false)
     cap(roof, r, Z_SERV - 0.3)
+    // the parapet's inner faces and top
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = r[(i + 1) % r.length]
+      relief(wall, a, b, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), Z_SERV - 0.3, Z_SERV, 0, -0.3, true)
+    }
     box(wall, HALL.x0, HALL.y1, 10.5, 21.0, Z_SERV - 0.3, Z_SERV2)
     // the narrow link block running north past the chimney (way/204906899)
     prism(wall, [[-7.8, 14.3], [-1.9, 14.4], [-1.9, 34.3], [-7.8, 31.3]], 0, Z_LINK)

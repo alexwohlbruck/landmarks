@@ -266,6 +266,9 @@ function fillet(p: Part, A: V3, B: V3, s0: number, sign: number, t: number) {
     const out = add(mul(u, c[0] - m[0]), [0, 0, c[1] - m[1]])
     facing(p, [P(a[0], a[1], t / 2), P(b[0], b[1], t / 2), P(b[0], b[1], -t / 2), P(a[0], a[1], -t / 2)], out)
   }
+  // its end against the leg, closed: on the raked faces the square leg doesn't
+  // cover it, and the open end showed the fillet's inside
+  facing(p, [P(s0, GB - FILLET, t / 2), P(s0, GB, t / 2), P(s0, GB, -t / 2), P(s0, GB - FILLET, -t / 2)], mul(u, -sign))
 }
 
 function portal(L: Parts, detail: boolean) {

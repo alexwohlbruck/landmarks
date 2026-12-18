@@ -207,13 +207,23 @@ function ringOn(p: Part, a: XY, b: XY, c: number, z: number, r: number, w: numbe
 function niche(P: { stone: Part; brick: Part }, a: XY, b: XY, c: number, hw: number, z0: number, zs: number, detail: boolean) {
   // Two pale lancets with a brick pier between them, under the niche's arch.
   const lw = hw * 0.38
-  for (const d of [-1, 1]) pointedOn(P.stone, a, b, c + d * hw * 0.5, lw, z0, zs + 0.2 * hw, 0.05, detail ? 5 : 3)
+  for (const d of [-1, 1]) pointedOn(P.stone, a, b, c + d * hw * 0.5, lw, z0, zs + 0.2 * hw, 0.11, detail ? 5 : 3)
   if (detail) {
     // The arch's pale outline and the roundel in its head.
-    ringOn(P.stone, a, b, c, zs + hw * 1.05, hw * 0.34, 0.12, 0.05, 10)
-    pointedOn(P.stone, a, b, c, hw + 0.12, z0 - 0.12, zs, 0.02, 6)
-    pointedOn(P.brick, a, b, c, hw, z0, zs, 0.03, 6)
+    ringOn(P.stone, a, b, c, zs + hw * 1.05, hw * 0.34, 0.12, 0.11, 10)
+    pointedOn(P.stone, a, b, c, hw + 0.12, z0 - 0.12, zs, 0.05, 6)
+    pointedOn(P.brick, a, b, c, hw, z0, zs, 0.08, 6)
     rectOn(P.stone, a, b, c, hw + 0.12, z0 - 0.3, z0 - 0.12, 0.05)
+  }
+}
+
+/** A weathercock blade: an (x, z) outline in the plane y = y0, 4 cm thick, closed. */
+function plate(p: Part, _x0: number, y0: number, ck: XY[]) {
+  face(p, ck.map(([x, z]) => [x, y0 + 0.02, z] as V3), [0, 1, 0])
+  face(p, ck.map(([x, z]) => [x, y0 - 0.02, z] as V3), [0, -1, 0])
+  for (let i = 0; i < ck.length; i++) {
+    const [xa, za] = ck[i], [xb, zb] = ck[(i + 1) % ck.length]
+    face(p, [[xa, y0 - 0.02, za], [xb, y0 - 0.02, zb], [xb, y0 + 0.02, zb], [xa, y0 + 0.02, za]], [zb - za, 0, -(xb - xa)])
   }
 }
 
@@ -224,6 +234,7 @@ function turret(P: { brick: Part; roof: Part; stone: Part }, cx: number, cy: num
   const oc = ngon(cx, cy, r + 0.18, 8)
   walls(P.stone, oc, z1 - 0.35, z1)
   cap(P.stone, oc, z1 - 0.35, false)
+  cap(P.stone, oc, z1) // the cornice's top, round the spire's foot
   spire(P.roof, ngon(cx, cy, r + 0.08, 8), z1, [cx, cy, tip])
   if (detail) {
     lathe(P.roof, cx, cy, [[0.07, tip - 0.1], [0.07, tip + 0.9], [0, tip + 0.9]], 4)
@@ -418,6 +429,10 @@ function build(detail: boolean) {
     walls(copper, g, ZL0, ZL0 + 0.7)
     walls(copper, [...ngon(LX, LY, 1.5, 8)].reverse(), ZL0, ZL0 + 0.7)
     cap(copper, ngon(LX, LY, 1.6, 8), ZL0 - 0.05, false)
+    cap(copper, ngon(LX, LY, 1.6, 8), ZL0 - 0.01) // the gallery floor past the skirt
+    // the rail's top
+    const go = ngon(LX, LY, 1.6, 8), gi = ngon(LX, LY, 1.5, 8)
+    for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; face(copper, [[go[i][0], go[i][1], ZL0 + 0.7], [go[j][0], go[j][1], ZL0 + 0.7], [gi[j][0], gi[j][1], ZL0 + 0.7], [gi[i][0], gi[i][1], ZL0 + 0.7]], [0, 0, 1]) }
   }
   lathe(copper, LX, LY, [[0, ZL1], [1.6, ZL1], [1.65, ZL1 + 0.3], [1.42, ZL1 + 0.55], [1.5, ZL1 + 1.05], [1.3, ZL1 + 1.75], [0.85, ZL1 + 2.45], [0.56, ZL1 + 2.9], [0.56, ZL1 + 3.6], [0.74, ZL1 + 3.85], [0.62, ZL1 + 4.3], [0.45, ZL1 + 5.1]], 8, Math.PI / 8)
   const ZT = 86.3
@@ -426,8 +441,7 @@ function build(detail: boolean) {
   if (detail) {
     // The weathercock: a flat cockerel blade on its rod.
     lathe(copper, LX, LY, [[0.05, ZT - 0.3], [0.05, ZT], [0, ZT]], 4)
-    face(copper, [[LX - 0.45, LY, ZT - 0.1], [LX + 0.5, LY, ZT - 0.1], [LX + 0.3, LY, ZT + 0.55], [LX - 0.2, LY, ZT + 0.35]], [0, 1, 0])
-    face(copper, [[LX - 0.45, LY, ZT - 0.1], [LX + 0.5, LY, ZT - 0.1], [LX + 0.3, LY, ZT + 0.55], [LX - 0.2, LY, ZT + 0.35]], [0, -1, 0])
+    plate(copper, LX, LY, [[LX - 0.45, ZT - 0.1], [LX + 0.5, ZT - 0.1], [LX + 0.3, ZT + 0.55], [LX - 0.2, ZT + 0.35]])
   } else lathe(copper, LX, LY, [[0.07, ZT - 0.3], [0.07, ZT], [0, ZT]], 4)
 
   // ===================================================== high outline
@@ -437,8 +451,9 @@ function build(detail: boolean) {
   const TW: XY[] = [[XT0, TS], [XT1, TS], [XT1, TNC + 7.25 * T8], [XC + 7.25 * T8, TNC + 7.25], [XC - 7.25 * T8, TNC + 7.25], [XT0, TNC + 7.25 * T8]]
 
   // High walls (the parts under the aisle roofs are hidden).
-  for (let i = 0; i < H.length - 1; i++) wallSeg(brick, H[i], H[i + 1], 20, ZE + 0.6)
-  walls(brick, TW, 0, ZE + 0.6)
+  // (their open tops stay under the roof planes, which cross the wall line at ZE + 0.36)
+  for (let i = 0; i < H.length - 1; i++) wallSeg(brick, H[i], H[i + 1], 20, ZE + 0.25)
+  walls(brick, TW, 0, ZE + 0.25)
 
   // Main roofs: the nave and choir gabled against the Westbau and hipped
   // round the apse; the transept gabled at the south front, hipped round
@@ -714,8 +729,7 @@ function build(detail: boolean) {
     ball(copper, cx, cy, 63.2, 0.22, 6)
     if (detail) {
       lathe(copper, cx, cy, [[0.05, 63.3], [0.05, 63.9], [0, 63.9]], 4)
-      face(copper, [[cx - 0.35, cy, 63.55], [cx + 0.4, cy, 63.55], [cx + 0.2, cy, 64.05], [cx - 0.15, cy, 63.9]], [0, 1, 0])
-      face(copper, [[cx - 0.35, cy, 63.55], [cx + 0.4, cy, 63.55], [cx + 0.2, cy, 64.05], [cx - 0.15, cy, 63.9]], [0, -1, 0])
+      plate(copper, cx, cy, [[cx - 0.35, 63.55], [cx + 0.4, 63.55], [cx + 0.2, 64.05], [cx - 0.15, 63.9]])
       // crosses on the apse and the south gable, a cock on the north hip
       cross(copper, APX, YC, ZR, 2.4, false)
       cross(copper, XC, TS + 0.4, ZR + 0.7, 2.6, true)

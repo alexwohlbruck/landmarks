@@ -100,7 +100,67 @@ import { PALETTE, finish } from './palette'
 import { cap, rect, walls, type XY } from './chi-aon-center'
 import { along, archOn, discOn, face, rectOn } from './phl-independence-hall'
 import { wallSlab } from './amsterdam-westerkerk'
-import { saveLods, slabOn, roofX, roofY, bead } from './rostock-rathaus'
+import { saveLods, slabOn as slabOn0, bead } from './rostock-rathaus'
+
+// ---------------------------------------------------------------- closed kit
+// Local versions of the Rostock kit's slab and roof helpers that close every
+// block: slabs get their back face, roofs a real eave (underside parallel to
+// the slope, 0.25 below it, and a fascia) instead of a soffit in the roof's
+// own plane, which showed from above as a face seen from behind.
+
+/** slabOn with its back face too, so a block standing free of its wall is closed. */
+function slabOn(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d1: number, d0 = 0, top = true, bottom = true) {
+  slabOn0(p, a, b, s0, s1, z0, z1, d1, d0, top, bottom)
+  const { P, n } = along(a, b)
+  face(p, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z1, d0), P(s0, z1, d0)], [-n[0], -n[1], 0])
+}
+
+const ROOF_T = 0.25
+
+/** A gabled roof slab with its ridge along x (as the kit's roofX), eaves closed. */
+function roofX(roof: Part, wall: Part | null, x0: number, x1: number, y0: number, y1: number, eave: number, ridge: number, o = 0.4, gables: [boolean, boolean] = [true, true]) {
+  const ym = (y0 + y1) / 2, k = (ridge - eave) / ((y1 - y0) / 2)
+  const ze = eave - o * k, t = ROOF_T, xa = x0 - o * 0.5, xb = x1 + o * 0.5
+  face(roof, [[xa, y0 - o, ze], [xb, y0 - o, ze], [xb, ym, ridge], [xa, ym, ridge]], [0, -1, 1 / k])
+  face(roof, [[xb, y1 + o, ze], [xa, y1 + o, ze], [xa, ym, ridge], [xb, ym, ridge]], [0, 1, 1 / k])
+  for (const [ye, yw] of [[y0 - o, y0], [y1 + o, y1]]) {
+    const sg = Math.sign(ye - ym)
+    // underside from the eave's edge back to the wall, and the fascia
+    face(roof, [[xa, ye, ze - t], [xb, ye, ze - t], [xb, yw, eave - t], [xa, yw, eave - t]], [0, -sg * k, -1])
+    face(roof, [[xa, ye, ze - t], [xb, ye, ze - t], [xb, ye, ze], [xa, ye, ze]], [0, sg, 0])
+  }
+  if (wall) {
+    if (gables[0]) face(wall, [[x0, y0, eave], [x0, ym, ridge], [x0, y1, eave]], [-1, 0, 0])
+    if (gables[1]) face(wall, [[x1, y0, eave], [x1, y1, eave], [x1, ym, ridge]], [1, 0, 0])
+  }
+  for (const x of [xa, xb]) {
+    const s = x < (x0 + x1) / 2 ? -1 : 1
+    face(roof, [[x, y0 - o, ze - t], [x, ym, ridge - t], [x, ym, ridge], [x, y0 - o, ze]], [s, 0, 0])
+    face(roof, [[x, ym, ridge - t], [x, y1 + o, ze - t], [x, y1 + o, ze], [x, ym, ridge]], [s, 0, 0])
+  }
+}
+
+/** The same with its ridge along y. */
+function roofY(roof: Part, wall: Part | null, x0: number, x1: number, y0: number, y1: number, eave: number, ridge: number, o = 0.4, gables: [boolean, boolean] = [true, true]) {
+  const xm = (x0 + x1) / 2, k = (ridge - eave) / ((x1 - x0) / 2)
+  const ze = eave - o * k, t = ROOF_T, ya = y0 - o * 0.5, yb = y1 + o * 0.5
+  face(roof, [[x0 - o, yb, ze], [x0 - o, ya, ze], [xm, ya, ridge], [xm, yb, ridge]], [-1, 0, 1 / k])
+  face(roof, [[x1 + o, ya, ze], [x1 + o, yb, ze], [xm, yb, ridge], [xm, ya, ridge]], [1, 0, 1 / k])
+  for (const [xe, xw] of [[x0 - o, x0], [x1 + o, x1]]) {
+    const sg = Math.sign(xe - xm)
+    face(roof, [[xe, ya, ze - t], [xe, yb, ze - t], [xw, yb, eave - t], [xw, ya, eave - t]], [-sg * k, 0, -1])
+    face(roof, [[xe, ya, ze - t], [xe, yb, ze - t], [xe, yb, ze], [xe, ya, ze]], [sg, 0, 0])
+  }
+  if (wall) {
+    if (gables[0]) face(wall, [[x0, y0, eave], [x1, y0, eave], [xm, y0, ridge]], [0, -1, 0])
+    if (gables[1]) face(wall, [[x1, y1, eave], [x0, y1, eave], [xm, y1, ridge]], [0, 1, 0])
+  }
+  for (const y of [ya, yb]) {
+    const s = y < (y0 + y1) / 2 ? -1 : 1
+    face(roof, [[x0 - o, y, ze - t], [xm, y, ridge - t], [xm, y, ridge], [x0 - o, y, ze]], [0, s, 0])
+    face(roof, [[xm, y, ridge - t], [x1 + o, y, ze - t], [x1 + o, y, ze], [xm, y, ridge]], [0, s, 0])
+  }
+}
 
 type Layer = { part: Part; material: MaterialSpec }
 type Seg = [XY, XY]
@@ -168,7 +228,7 @@ function frustum(p: Part, r0: XY[], z0: number, r1: XY[], z1: number) {
 /** A gable wall slab (triangle on a rectangle) on wall a→b, with corner piers standing above the eave. */
 function gableWall(brick: Part, s: Seg, eave: number, ridge: number, t = 0.5, piers = true, mid = false) {
   const { L } = along(s[0], s[1])
-  wallSlab(brick, s[0], s[1], [[0, 0], [L, 0], [L, eave], [L / 2, ridge + 0.4], [0, eave]], t, -t)
+  wallSlab(brick, s[0], s[1], [[0, 0], [L, 0], [L, eave + 0.3], [L / 2, ridge + 0.4], [0, eave + 0.3]], t, -t)
   if (piers) for (const [a, b] of [[0, 1.1], [L - 1.1, L]]) slabOn(brick, s[0], s[1], a, b, eave - 1, eave + 2.6, 0.35, -0.6)
   // stepped pinnacle piers up the verges, as on the east gable
   if (mid) for (const f of [0.27, 0.73]) {
@@ -209,10 +269,13 @@ function build(detail: boolean): Layer[] {
   // ---------------------------------------------------------------- nave and transept
   walls(brick, rect(NX0, NY0, NX1, NY1), 0, EAVE)
   walls(brick, rect(TX0, TY0, TX1, TY1), 0, EAVE)
-  roofX(roof, null, NX0, NX1, NY0, NY1, EAVE, RIDGE, 0.4, [false, false])
+  roofX(roof, brick, NX0, NX1, NY0, NY1, EAVE, RIDGE, 0.4, [true, false])
   roofY(roof, null, TX0, TX1, TY0, TY1, EAVE, RIDGE, 0.4, [false, false])
   // granite plinth
-  for (const r of [rect(NX0, NY0, NX1, NY1), rect(TX0, TY0, TX1, TY1)]) walls(dark, r.map(([x, y]) => [x + Math.sign(x - (r[0][0] + r[2][0]) / 2) * 0.12, y + Math.sign(y - (r[0][1] + r[2][1]) / 2) * 0.12] as XY), 0, 1.4)
+  for (const r of [rect(NX0, NY0, NX1, NY1), rect(TX0, TY0, TX1, TY1)]) {
+    const g = r.map(([x, y]) => [x + Math.sign(x - (r[0][0] + r[2][0]) / 2) * 0.12, y + Math.sign(y - (r[0][1] + r[2][1]) / 2) * 0.12] as XY)
+    walls(dark, g, 0, 1.4)
+  }
 
   // the transept gables (south, north) and the east gable
   const TS = sides(TX0, TY0, TX1, TY1), NS = sides(NX0, NY0, NX1, NY1)
@@ -230,7 +293,7 @@ function build(detail: boolean): Layer[] {
     // two low triple windows under it, round oculi high on the shoulders
     for (const d of [-4.2, 4.2]) {
       archOn(win, g[0], g[1], c + d, 1.25, 1.7, 3.2, 0.06, detail ? 8 : 5)
-      if (detail) for (const e of [-0.42, 0.42]) rectOn(brick, g[0], g[1], c + d + e, 0.08, 1.7, 4.1, 0.08)
+      if (detail) for (const e of [-0.42, 0.42]) rectOn(brick, g[0], g[1], c + d + e, 0.08, 1.7, 4.1, 0.11)
     }
     for (const d of [-6.4, 6.4]) discOn(white, g[0], g[1], c + d, 15.8, 0.42, 0.08, 10)
   }
@@ -272,8 +335,8 @@ function build(detail: boolean): Layer[] {
       slabOn(roof, W[0], W[1], s0 - 0.05, s1 + 0.05, z, z + 0.18, 0.2, -0.45)
       // a tall white blind lancet with an oculus over it on each step
       const m = (s0 + s1) / 2
-      archOn(white, W[0], W[1], m, 0.32, z - 6.0, z - 1.9, 0.2, 6)
-      discOn(white, W[0], W[1], m, z - 1.2, 0.28, 0.2, 8)
+      archOn(white, W[0], W[1], m, 0.32, Math.max(z - 6.0, 11.9), z - 1.9, 0.27, 6) // clear of the porch roof and the roof's end
+      discOn(white, W[0], W[1], m, z - 1.2, 0.28, 0.27, 8)
     }
   }
 
@@ -334,10 +397,15 @@ function build(detail: boolean): Layer[] {
       bead(cu, TCX, TCY, SP_TIP + 0.25, 0.3, 8)
       // small gablets at the foot of the spire on the four main faces
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const cx = TCX + dx * 2.9, cy = TCY + dy * 2.9, tx = -dy, ty = dx
+        const cx = TCX + dx * 3.15, cy = TCY + dy * 3.15, tx = -dy, ty = dx // proud of the spire's foot
         const A: V3 = [cx - tx * 0.9, cy - ty * 0.9, 36.6], B: V3 = [cx + tx * 0.9, cy + ty * 0.9, 36.6], Cc: V3 = [cx, cy, 39.2]
         face(cu, [A, B, Cc], [dx, dy, 0.2])
-        face(dark, [[cx - tx * 0.4 + dx * 0.02, cy - ty * 0.4 + dy * 0.02, 36.8], [cx + tx * 0.4 + dx * 0.02, cy + ty * 0.4 + dy * 0.02, 36.8], [cx + dx * 0.02, cy + dy * 0.02, 38.2]], [dx, dy, 0])
+        // a gablet with thickness: its back and its two sloped edges
+        const bk = (p: V3): V3 => [p[0] - dx * 0.3, p[1] - dy * 0.3, p[2]]
+        face(cu, [bk(A), bk(B), bk(Cc)], [-dx, -dy, 0])
+        face(cu, [A, Cc, bk(Cc), bk(A)], [-tx, -ty, 0.7])
+        face(cu, [B, Cc, bk(Cc), bk(B)], [tx, ty, 0.7])
+        face(dark, [[cx - tx * 0.4 + dx * 0.06, cy - ty * 0.4 + dy * 0.06, 36.8], [cx + tx * 0.4 + dx * 0.06, cy + ty * 0.4 + dy * 0.06, 36.8], [cx + dx * 0.06, cy + dy * 0.06, 38.2]], [dx, dy, 0])
       }
     }
   }
@@ -383,6 +451,7 @@ function build(detail: boolean): Layer[] {
     for (const y of [-7.4, -1.85, 2.55, 7.9]) {
       walls(brick, rect(-22.9, y - 0.4, PX0, y + 0.4), 0, 4.5)
       face(roof, [[-22.9, y - 0.4, 4.5], [-22.9, y + 0.4, 4.5], [PX0, y + 0.4, 5.3], [PX0, y - 0.4, 5.3]], [-1, 0, 1])
+      for (const e of [-0.4, 0.4]) face(brick, [[-22.9, y + e, 4.5], [PX0, y + e, 4.5], [PX0, y + e, 5.3]], [0, Math.sign(e), 0])
     }
   }
 
@@ -395,7 +464,8 @@ function build(detail: boolean): Layer[] {
     const r = sg < 0 ? ring.slice().reverse() : ring.slice().reverse()
     const ccw = area(r) > 0 ? r : r.slice().reverse()
     walls(brick, ccw, 0, 7.6)
-    walls(dark, ccw.map(([x, y]) => [x + (x < -9.8 ? -0.1 : 0), y + sg * 0.1] as XY), 0, 1.3)
+    const cx0 = -9.9, cy0 = sg < 0 ? -10.1 : 10.4
+    walls(dark, ccw.map(([x, y]) => { const dx = x - cx0, dy = y - cy0, l = Math.hypot(dx, dy); return [x + (dx / l) * 0.14, y + (dy / l) * 0.14] as XY }), 0, 1.3)
     const cx = -9.9, cy = sg < 0 ? -10.1 : 10.4
     const over = ccw.map(([x, y]) => { const dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy); return [x + (dx / l) * 0.4, y + (dy / l) * 0.4] as XY })
     spike(roof, over, cx, cy, 7.3, 13.0)
@@ -428,7 +498,7 @@ function build(detail: boolean): Layer[] {
     // the polygonal apse in front of the east gable
     const apse: XY[] = [[16.8, -4.9], [18.9, -4.8], [19.0, -2.7], [20.7, -1.2], [20.6, 1.0], [19.1, 2.6], [19.0, 4.8], [16.8, 4.8]]
     walls(brick, apse, 0, 6.4)
-    walls(dark, apse.map(([x, y]) => [x + (x > 17 ? 0.1 : 0), y] as XY), 0, 2.6)
+    walls(dark, apse.map(([x, y]) => [x + (x > 17 ? 0.1 : 0), y + (Math.abs(y) > 4 ? Math.sign(y) * 0.1 : 0)] as XY), 0, 2.6)
     const over = apse.map(([x, y]) => [x + (x > 17 ? 0.35 : 0), y + Math.sign(y) * 0.35] as XY)
     spike(roof, over, 16.8, 0, 6.2, 10.6)
     cap(roof, over, 6.2, false)
@@ -440,7 +510,7 @@ function build(detail: boolean): Layer[] {
     // the corner blocks east of the transept ends
     for (const [y0, y1] of [[-15.5, TY0], [TY1, 15.3]]) {
       walls(brick, rect(TX1 - 0.1, y0, 15.0, y1), 0, 6.0)
-      roofX(roof, brick, TX1 - 0.1, 15.0, y0, y1, 6.0, 8.2, 0.3, [false, true])
+      roofX(roof, brick, TX1 - 0.1, 15.0, y0, y1, 6.0, 8.2, 0.3, [true, true])
     }
   }
 

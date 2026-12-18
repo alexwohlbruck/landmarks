@@ -221,6 +221,13 @@ function build(detail: boolean): Layer[] {
       }
     }
     // the roof's own top over the walls is the roof part above; close the walls' top under the soffit (not seen)
+    // the deck at the walls' foot, out to the roof's edge: it closes the gaps between the walls and the
+    // podiums (south, north) through which the hall's inside showed
+    const outer: XY[] = [[-HX, ySouth(-HX)], [0, ySouth(0)], [HX, ySouth(HX)], [HX, yNorth(HX)], [0, yNorth(0)], [-HX, yNorth(-HX)]]
+    for (let i = 0; i < 6; i++) {
+      const j = (i + 1) % 6
+      quad(concrete, [[outer[i][0], outer[i][1], TERR], [outer[j][0], outer[j][1], TERR], [hex[j][0], hex[j][1], TERR], [hex[i][0], hex[i][1], TERR]], [0, 0, 1])
+    }
   }
 
   // ---------------------------------------------------------------- the ground storey on the long sides, with its terrace
@@ -239,6 +246,13 @@ function build(detail: boolean): Layer[] {
     for (let y = y0 + 6.5; y < y1 - 3; y += 9) panelX(white, xo, sgn, y, y + 1.5, 7.35, 7.55, 0.1)
     if (detail) for (let y = y0 + 1.5; y < y1 - 1; y += 1.8) panelX(white, xo, sgn, y - (detail ? 0.06 : 0.15), y + (detail ? 0.06 : 0.15), G + 2.4, 7.0, 0.09)
     if (detail) panelX(white, xo, sgn, y0 + 0.5, y1 - 0.5, 6.1, 6.3, 0.09)
+    // the storey's ends closed, under the terrace and the parapet's end: where they stand over the podiums
+    // and past the foyer block the hall's inside showed through
+    for (const [y, n] of [[y0, -1], [y1, 1]] as [number, number][]) {
+      const xa = Math.min(xi, xo), xb = Math.max(xi, xo), pa = Math.min(xo, xo - sgn * 0.3), pb = Math.max(xo, xo - sgn * 0.3)
+      quad(white, [[xa, y, 0], [xb, y, 0], [xb, y, TERR], [xa, y, TERR]], [0, n, 0])
+      quad(white, [[pa, y, TERR], [pb, y, TERR], [pb, y, PAR], [pa, y, PAR]], [0, n, 0])
+    }
     // the terrace between the parapet and the upper wall
     quad(concrete, [[xi, y0, TERR], [xo - sgn * 0.3, y0, TERR], [xo - sgn * 0.3, y1, TERR], [xi, y1, TERR]], [0, 0, 1])
     if (detail) {
@@ -252,9 +266,15 @@ function build(detail: boolean): Layer[] {
   for (const yc of [22, 11, 0, -11]) {
     const w = 1.6, x0 = -HX, x1 = -HX - 11.0, z0 = TERR, z1 = G + 0.4
     // a solid flight: white side walls, concrete treads (a slope in the low model, steps in the detail)
-    for (const s of [-1, 1]) quad(white, [[x0, yc + s * w, 0], [x1, yc + s * w, 0], [x1, yc + s * w, z1], [x0, yc + s * w, z0 + 0.3]], [0, s, 0])
+    for (const s of [-1, 1]) {
+      quad(white, [[x0, yc + s * w, 0], [x1, yc + s * w, 0], [x1, yc + s * w, z1], [x0, yc + s * w, z0 + 0.3]], [0, s, 0])
+      // the side wall's inner face and top, where it stands over the flight
+      const wi = w - 0.1
+      quad(white, [[x0, yc + s * wi, z0 - 0.3], [x1, yc + s * wi, z1 - 0.3], [x1, yc + s * wi, z1], [x0, yc + s * wi, z0 + 0.3]], [0, -s, 0])
+      quad(white, [[x0, yc + s * wi, z0 + 0.3], [x1, yc + s * wi, z1], [x1, yc + s * w, z1], [x0, yc + s * w, z0 + 0.3]], [0, 0, 1])
+    }
     quad(white, [[x1, yc - w, 0], [x1, yc + w, 0], [x1, yc + w, z1], [x1, yc - w, z1]], [-1, 0, 0])
-    if (!detail) quad(concrete, [[x0, yc - w, z0], [x0, yc + w, z0], [x1, yc + w, z1], [x1, yc - w, z1]], [-0.5, 0, 1])
+    if (!detail) quad(concrete, [[x0, yc - w + 0.1, z0], [x0, yc + w - 0.1, z0], [x1, yc + w - 0.1, z1], [x1, yc - w + 0.1, z1]], [-0.5, 0, 1])
     else {
       const n = 36
       for (let i = 0; i < n; i++) {
@@ -263,7 +283,7 @@ function build(detail: boolean): Layer[] {
         quad(concrete, [[xa, yc - w + 0.1, za], [xa, yc + w - 0.1, za], [xa, yc + w - 0.1, zb2], [xa, yc - w + 0.1, zb2]], [-1, 0, 0])
       }
       // the handrails along the side walls
-      for (const s of [-1, 1]) quad(white, [[x0, yc + s * (w - 0.05), z0 + 1.1], [x1, yc + s * (w - 0.05), z1 + 1.1], [x1, yc + s * (w - 0.05), z1 + 1.2], [x0, yc + s * (w - 0.05), z0 + 1.2]], [0, s, 0])
+      for (const s of [-1, 1]) for (const [d, k] of [[0.05, 1], [0.08, -1]]) quad(white, [[x0, yc + s * (w - d), z0 + 1.1], [x1, yc + s * (w - d), z1 + 1.1], [x1, yc + s * (w - d), z1 + 1.2], [x0, yc + s * (w - d), z0 + 1.2]], [0, s * k, 0]) // both faces
     }
   }
 
@@ -303,7 +323,7 @@ function build(detail: boolean): Layer[] {
     for (const [sx, sy] of [[-33, -50], [-28, -50], [-33, -56], [-28, -56], [-23, -53]]) box(white, sx - 1.2, sx + 1.2, sy - 1.2, sy + 1.2, z1, z1 + 0.6, win)
     if (detail) {
       // a railing round the foyer terrace
-      quad(white, [[-HX + 0.2, -63.8, z1 + 1.0], [-18.6, -63.8, z1 + 1.0], [-18.6, -63.8, z1 + 1.1], [-HX + 0.2, -63.8, z1 + 1.1]], [0, -1, 0])
+      for (const [y, n] of [[-63.8, -1], [-63.77, 1]]) quad(white, [[-HX + 0.2, y, z1 + 1.0], [-18.6, y, z1 + 1.0], [-18.6, y, z1 + 1.1], [-HX + 0.2, y, z1 + 1.1]], [0, n, 0]) // the rail, both faces
       for (let x = -HX + 0.5; x < -18.6; x += 2) box(white, x - 0.04, x + 0.04, -63.85, -63.75, z1, z1 + 1.0, null)
       for (const [ux, uy] of [[-8, -48], [2, -50], [30, -50]]) box(concrete, ux - 1.5, ux + 1.5, uy - 2, uy + 2, z1, z1 + 1.3, white)
     }

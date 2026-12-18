@@ -152,7 +152,7 @@ function block(wall: Part, roof: Part, coping: Part | null, ring: XY[], z0: numb
   if (coping) {
     prism(wall, r, z0, z1 - cop, false)
     prism(coping, outset(r, 0.05), z1 - cop, z1, false)
-    cap(roof, r, z1)
+    cap(roof, outset(r, 0.05), z1) // over the coping's 5 cm too, so its top is closed
   } else {
     prism(wall, r, z0, z1, false)
     cap(roof, r, z1)
@@ -312,9 +312,14 @@ export function build(detail: boolean): Mat[] {
       // the four vents along the crown's north side, opened (DOP)
       for (const x of [-14.5, -7.5, 5.5, 12.5]) {
         const y0 = 0.5, y1 = 3.5, z0 = roofZ(y1), z1 = roofZ(y0)
-        poly(roof, [[x - 1.2, y1, z0 + 0.05], [x + 1.2, y1, z0 + 0.05], [x + 1.2, y0, z1 + 0.9], [x - 1.2, y0, z1 + 0.9]])
+        poly(roof, [[x - 1.2, y1, z0 - 0.01], [x + 1.2, y1, z0 - 0.01], [x + 1.2, y0, z1 + 0.84], [x - 1.2, y0, z1 + 0.84]]) // the flap's underside, 6 cm under its top
         poly(roof, [[x - 1.2, y0, z1 + 0.9], [x + 1.2, y0, z1 + 0.9], [x + 1.2, y1, z0 + 0.05], [x - 1.2, y1, z0 + 0.05]])
-        for (const s of [-1, 1]) poly(roof, s < 0 ? [[x - 1.2, y1, z0], [x - 1.2, y0, z1], [x - 1.2, y0, z1 + 0.9]] : [[x + 1.2, y0, z1], [x + 1.2, y1, z0], [x + 1.2, y0, z1 + 0.9]], [s, 0, 0])
+        for (const s of [-1, 1]) {
+          poly(roof, s < 0 ? [[x - 1.2, y1, z0], [x - 1.2, y0, z1], [x - 1.2, y0, z1 + 0.9]] : [[x + 1.2, y0, z1], [x + 1.2, y1, z0], [x + 1.2, y0, z1 + 0.9]], [s, 0, 0])
+          // the cheek's inner face, seen into the opened vent, 4 cm in
+          const xi = x + s * 1.16
+          poly(roof, s < 0 ? [[xi, y0, z1], [xi, y1, z0], [xi, y0, z1 + 0.9]] : [[xi, y1, z0], [xi, y0, z1], [xi, y0, z1 + 0.9]], [-s, 0, 0])
+        }
       }
     }
   }
@@ -322,7 +327,7 @@ export function build(detail: boolean): Mat[] {
   {
     const f = faceOf([HX0, HY0], [HX1, HY0]).f
     panel(win, f, rect(1.5, 9.5, 1.5, 11.0), 0.05)
-    faceBox(render, f, 1.2, 9.8, 4.6, 5.0, 0.1, 0, true)
+    faceBox(render, f, 1.2, 9.8, 4.6, 5.0, 0.14, 0, true) // 4 cm proud of the mullions
     if (detail) for (const u of [3.5, 5.5, 7.5]) faceBox(roof, f, u - 0.07, u + 0.07, 1.5, 11.0, 0.1, 0, false)
   }
   // the stair block at the hall's north-west corner, and the service strip along the north side
@@ -338,8 +343,9 @@ export function build(detail: boolean): Mat[] {
   {
     const FT = 7.8, GZ = 5.2
     walls(render, FAN, 0, FT - 0.3)
-    prism(roof, outset(area(FAN) < 0 ? [...FAN].reverse() : FAN, 0.05), FT - 0.3, FT, false)
-    cap(glass, FAN, FT)
+    const fo = outset(area(FAN) < 0 ? [...FAN].reverse() : FAN, 0.05)
+    prism(roof, fo, FT - 0.3, FT, false)
+    cap(glass, fo, FT) // over the coping's 5 cm too, so its top is closed
     const f = faceOf(FAN[0], FAN[1]), G1 = 12.6
     panel(win, f.f, rect(0.3, G1 - 0.3, 0.2, GZ), 0.04)
     faceBox(wood, f.f, -0.05, G1, GZ, FT - 0.3, 0.14, 0, true)

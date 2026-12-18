@@ -248,9 +248,18 @@ function heptCap(p: Part, apo: number, z: number, up: boolean) {
 }
 
 /** A glazed stripe on the shaft: a ribbon through (az, z) points, half-width w in metres along the circle. */
-function stripe(p: Part, path: [number, number][], w: number, out = 0.06) {
+// The glazed ribbons stand clear of the faceted brick by 5 cm or more: in the
+// detail model in pieces of at most 8 degrees (a chord sags 2.5 cm) 8 cm out,
+// in the low one unsplit (sag up to 4.2 cm) 10 cm out, to keep its bytes.
+let STRIPE_STEP = 8, STRIPE_OUT = 0.08
+function stripe(p: Part, path: [number, number][], w: number, out = STRIPE_OUT) {
+  const fine: [number, number][] = [path[0]]
   for (let i = 0; i + 1 < path.length; i++) {
-    const [a0, z0] = path[i], [a1, z1] = path[i + 1]
+    const [a0, z0] = path[i], [a1, z1] = path[i + 1], k = Math.max(1, Math.ceil(Math.abs(a1 - a0) / STRIPE_STEP))
+    for (let j = 1; j <= k; j++) fine.push([a0 + ((a1 - a0) * j) / k, z0 + ((z1 - z0) * j) / k])
+  }
+  for (let i = 0; i + 1 < fine.length; i++) {
+    const [a0, z0] = fine[i], [a1, z1] = fine[i + 1]
     const r0 = rShaft(z0) + out, r1 = rShaft(z1) + out
     const d0 = (w / r0) / D2R, d1 = (w / r1) / D2R
     const n = radial((a0 + a1) / 2)
@@ -261,6 +270,8 @@ function stripe(p: Part, path: [number, number][], w: number, out = 0.06) {
 function build(detail: boolean): Layer[] {
   const brick = new Part(), dark = new Part(), pale = new Part(), patina = new Part(), win = new Part(), blue = new Part()
   const SEG = detail ? 56 : 42
+  STRIPE_STEP = detail ? 8 : 360
+  STRIPE_OUT = detail ? 0.08 : 0.1
 
   // ---------------------------------------------------------------- plinth and buttresses
   {
@@ -301,11 +312,27 @@ function build(detail: boolean): Layer[] {
       const w = 1.15, r0 = 9.0, r1 = 12.2
       const d = radial(az), s: V3 = [d[1], -d[0], 0]
       const Q = (r: number, t: number, z: number): V3 => [d[0] * r + s[0] * t, d[1] * r + s[1] * t, z]
-      face(dark, [Q(r1, -w, 0), Q(r1, w, 0), Q(r1, w, PLINTH), Q(r1, -w, PLINTH)], d)
-      face(dark, [Q(r0, w, 0), Q(r1, w, 0), Q(r1, w, PLINTH), Q(r0, w, PLINTH)], s)
-      face(dark, [Q(r0, -w, 0), Q(r1, -w, 0), Q(r1, -w, PLINTH), Q(r0, -w, PLINTH)], [-s[0], -s[1], 0])
       // the gable end (stone) and the tile roof, its ridge running into the skirt
       const ridge = 7.9, o = 0.15
+      face(dark, [Q(r1, -w, 0), Q(r1, w, 0), Q(r1, w, PLINTH), Q(r1, -w, PLINTH)], d)
+      // the sides run up under the roof (they stopped at the eave, leaving a
+      // gap under the roof's slope that showed the far side's back)
+      {
+        // the roof's two triangles in (r, t, z), as drawn below
+        const RA: V3 = [r1 + o, w + o, PLINTH - 0.1], RB: V3 = [r1 + o, 0, ridge], RC: V3 = [8.9, 0, ridge + 0.4], RD: V3 = [8.9, w + o, PLINTH + 1.0]
+        const onTri = (a: V3, b: V3, c: V3, r: number, t: number) => {
+          const det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+          const u = ((r - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (t - a[1])) / det, v = ((b[0] - a[0]) * (t - a[1]) - (r - a[0]) * (b[1] - a[1])) / det
+          return { inside: u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6, z: a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]) }
+        }
+        const roofZ = (r: number, t: number) => { const p1 = onTri(RA, RB, RC, r, t); return (p1.inside ? p1.z : onTri(RA, RC, RD, r, t).z) - 0.03 }
+        const tops: number[] = []
+        for (let i = 0; i <= 6; i++) tops.push(r1 + ((r0 - r1) * i) / 6)
+        for (const sg of [1, -1]) {
+          const pts: V3[] = [Q(r0, sg * w, 0), Q(r1, sg * w, 0), ...tops.map((r) => Q(r, sg * w, roofZ(r, w)))]
+          face(dark, pts, sg > 0 ? s : [-s[0], -s[1], 0])
+        }
+      }
       face(dark, [Q(r1, -w, PLINTH), Q(r1, w, PLINTH), Q(r1, 0, ridge)], d)
       face(patina, [Q(r1 + o, w + o, PLINTH - 0.1), Q(r1 + o, 0, ridge), Q(8.9, 0, ridge + 0.4), Q(8.9, w + o, PLINTH + 1.0)], [s[0], s[1], 1])
       face(patina, [Q(r1 + o, -w - o, PLINTH - 0.1), Q(r1 + o, 0, ridge), Q(8.9, 0, ridge + 0.4), Q(8.9, -w - o, PLINTH + 1.0)], [-s[0], -s[1], 1])
@@ -483,7 +510,7 @@ function build(detail: boolean): Layer[] {
       flat(brick, a, b, [[c - 1.4, 35.75], [c + 1.4, 35.75], [c + 1.4, 35.75 + bw], [c - 1.4, 35.75 + bw]], 0.06)
       if (detail) {
         // the roll moulding round the arch, in dark glazed brick
-        pointedRing(dark, a, b, c, hw, apex - hw * Math.sqrt(3), 0.18, 0.05, 8)
+        pointedRing(dark, a, b, c, hw, apex - hw * Math.sqrt(3), 0.18, 0.1, 8) // clear of the copings
         // green glazed courses across the face at the sill and at the springing
         boxOn(patina, a, b, 0.5, c - hw - 0.1, 35.0, 35.15, 0, 0.06)
         boxOn(patina, a, b, c + hw + 0.1, L - 0.5, 35.0, 35.15, 0, 0.06)
@@ -531,8 +558,10 @@ function build(detail: boolean): Layer[] {
       }
       if (detail) {
         const q = (dx: number, z: number): V3 => [cx + dx, cy, z]
-        face(dark, [q(0, 50.6), q(0.75, 50.6), q(0.75, 51.0), q(0, 51.0)], [0, 1, 0])
-        face(dark, [q(0, 50.6), q(0.75, 50.6), q(0.75, 51.0), q(0, 51.0)], [0, -1, 0])
+        // two faces back to back, 2 cm apart (they lay in one plane)
+        const qy = (dx: number, z: number, dy: number): V3 => [cx + dx, cy + dy, z]
+        face(dark, [qy(0, 50.6, 0.01), qy(0.75, 50.6, 0.01), qy(0.75, 51.0, 0.01), qy(0, 51.0, 0.01)], [0, 1, 0])
+        face(dark, [qy(0, 50.6, -0.01), qy(0.75, 50.6, -0.01), qy(0.75, 51.0, -0.01), qy(0, 51.0, -0.01)], [0, -1, 0])
       }
     }
   }

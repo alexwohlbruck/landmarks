@@ -151,8 +151,12 @@ export function box(p: Part, x0: number, y0: number, x1: number, y1: number, z0:
   if (bottom) cap(p, r, z0, false)
 }
 
-/** A relief block on wall a→b: s0..s1 along it, z0..z1, standing out d0..d1. */
-export function slabOn(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d1: number, d0 = 0, top = true, bottom = true) {
+/**
+ * A relief block on wall a→b: s0..s1 along it, z0..z1, standing out d0..d1. Its back (at d0) is
+ * closed unless it lies in the wall's face (d0 = 0): a block standing proud of the wall, or one
+ * sunk in it that runs past the wall's edge (a coping, a pinnacle), is otherwise open from behind.
+ */
+export function slabOn(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d1: number, d0 = 0, top = true, bottom = true, back = d0 !== 0) {
   const { P, n, u } = along(a, b)
   const N: V3 = [n[0], n[1], 0]
   face(p, [P(s0, z0, d1), P(s1, z0, d1), P(s1, z1, d1), P(s0, z1, d1)], N)
@@ -160,6 +164,7 @@ export function slabOn(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number
   face(p, [P(s1, z0, d1), P(s1, z0, d0), P(s1, z1, d0), P(s1, z1, d1)], [u[0], u[1], 0])
   if (top) face(p, [P(s0, z1, d0), P(s0, z1, d1), P(s1, z1, d1), P(s1, z1, d0)], [0, 0, 1])
   if (bottom) face(p, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z0, d1), P(s0, z0, d1)], [0, 0, -1])
+  if (back) face(p, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z1, d0), P(s0, z1, d0)], [-N[0], -N[1], 0])
 }
 
 /** A pointed-arch outline (s, z) with half-width w, springline zs and rise r, from z0. */
@@ -183,12 +188,34 @@ export function flatOn(p: Part, a: XY, b: XY, pts: XY[], out = 0.05) {
   face(p, ring, [n[0], n[1], 0])
 }
 
-/** A gabled roof with its ridge along x, over x0..x1, y0..y1; gable walls in `wall`. */
-export function roofX(roof: Part, wall: Part | null, x0: number, x1: number, y0: number, y1: number, eave: number, ridge: number, o = 0.4, gables: [boolean, boolean] = [true, true]) {
+/**
+ * A gabled roof with its ridge along x, over x0..x1, y0..y1; gable walls in `wall`.
+ * The roof is a closed slab `thick` deep: fascias at the eaves and a full underside parallel
+ * to each slope (closing the eaves and the verges). With thick = 0 it draws the old eave
+ * undersides in the slopes' own planes, which flicker with them seen from above.
+ */
+export function roofX(roof: Part, wall: Part | null, x0: number, x1: number, y0: number, y1: number, eave: number, ridge: number, o = 0.4, gables: [boolean, boolean] = [true, true], thick = 0.25) {
   const ym = (y0 + y1) / 2, k = (ridge - eave) / ((y1 - y0) / 2)
   const ze = eave - o * k
   face(roof, [[x0 - o * 0.5, y0 - o, ze], [x1 + o * 0.5, y0 - o, ze], [x1 + o * 0.5, ym, ridge], [x0 - o * 0.5, ym, ridge]], [0, -1, 1 / k])
   face(roof, [[x1 + o * 0.5, y1 + o, ze], [x0 - o * 0.5, y1 + o, ze], [x0 - o * 0.5, ym, ridge], [x1 + o * 0.5, ym, ridge]], [0, 1, 1 / k])
+  if (thick > 0) {
+    const t = thick, xa = x0 - o * 0.5, xb = x1 + o * 0.5
+    face(roof, [[xa, y0 - o, ze], [xb, y0 - o, ze], [xb, y0 - o, ze - t], [xa, y0 - o, ze - t]], [0, -1, 0])
+    face(roof, [[xa, y1 + o, ze], [xb, y1 + o, ze], [xb, y1 + o, ze - t], [xa, y1 + o, ze - t]], [0, 1, 0])
+    face(roof, [[xa, y0 - o, ze - t], [xb, y0 - o, ze - t], [xb, ym, ridge - t], [xa, ym, ridge - t]], [0, 1, -1 / k])
+    face(roof, [[xa, y1 + o, ze - t], [xb, y1 + o, ze - t], [xb, ym, ridge - t], [xa, ym, ridge - t]], [0, -1, -1 / k])
+    for (const x of [xa, xb]) {
+      const s = x < (x0 + x1) / 2 ? -1 : 1
+      face(roof, [[x, y0 - o, ze - t], [x, ym, ridge - t], [x, ym, ridge], [x, y0 - o, ze]], [s, 0, 0])
+      face(roof, [[x, ym, ridge - t], [x, y1 + o, ze - t], [x, y1 + o, ze], [x, ym, ridge]], [s, 0, 0])
+    }
+    if (wall) {
+      if (gables[0]) face(wall, [[x0, y0, eave], [x0, ym, ridge], [x0, y1, eave]], [-1, 0, 0])
+      if (gables[1]) face(wall, [[x1, y0, eave], [x1, y1, eave], [x1, ym, ridge]], [1, 0, 0])
+    }
+    return
+  }
   // undersides of the eaves
   face(roof, [[x0 - o * 0.5, y0 - o, ze], [x0 - o * 0.5, y0, eave], [x1 + o * 0.5, y0, eave], [x1 + o * 0.5, y0 - o, ze]], [0, 0, -1])
   face(roof, [[x0 - o * 0.5, y1 + o, ze], [x1 + o * 0.5, y1 + o, ze], [x1 + o * 0.5, y1, eave], [x0 - o * 0.5, y1, eave]], [0, 0, -1])
@@ -204,12 +231,29 @@ export function roofX(roof: Part, wall: Part | null, x0: number, x1: number, y0:
   }
 }
 
-/** The same with its ridge along y. */
-export function roofY(roof: Part, wall: Part | null, x0: number, x1: number, y0: number, y1: number, eave: number, ridge: number, o = 0.4, gables: [boolean, boolean] = [true, true]) {
+/** The same with its ridge along y (`thick` as for roofX). */
+export function roofY(roof: Part, wall: Part | null, x0: number, x1: number, y0: number, y1: number, eave: number, ridge: number, o = 0.4, gables: [boolean, boolean] = [true, true], thick = 0.25) {
   const xm = (x0 + x1) / 2, k = (ridge - eave) / ((x1 - x0) / 2)
   const ze = eave - o * k
   face(roof, [[x0 - o, y1 + o * 0.5, ze], [x0 - o, y0 - o * 0.5, ze], [xm, y0 - o * 0.5, ridge], [xm, y1 + o * 0.5, ridge]], [-1, 0, 1 / k])
   face(roof, [[x1 + o, y0 - o * 0.5, ze], [x1 + o, y1 + o * 0.5, ze], [xm, y1 + o * 0.5, ridge], [xm, y0 - o * 0.5, ridge]], [1, 0, 1 / k])
+  if (thick > 0) {
+    const t = thick, ya = y0 - o * 0.5, yb = y1 + o * 0.5
+    face(roof, [[x0 - o, ya, ze], [x0 - o, yb, ze], [x0 - o, yb, ze - t], [x0 - o, ya, ze - t]], [-1, 0, 0])
+    face(roof, [[x1 + o, ya, ze], [x1 + o, yb, ze], [x1 + o, yb, ze - t], [x1 + o, ya, ze - t]], [1, 0, 0])
+    face(roof, [[x0 - o, ya, ze - t], [x0 - o, yb, ze - t], [xm, yb, ridge - t], [xm, ya, ridge - t]], [1, 0, -1 / k])
+    face(roof, [[x1 + o, ya, ze - t], [x1 + o, yb, ze - t], [xm, yb, ridge - t], [xm, ya, ridge - t]], [-1, 0, -1 / k])
+    for (const y of [ya, yb]) {
+      const s = y < (y0 + y1) / 2 ? -1 : 1
+      face(roof, [[x0 - o, y, ze - t], [xm, y, ridge - t], [xm, y, ridge], [x0 - o, y, ze]], [0, s, 0])
+      face(roof, [[xm, y, ridge - t], [x1 + o, y, ze - t], [x1 + o, y, ze], [xm, y, ridge]], [0, s, 0])
+    }
+    if (wall) {
+      if (gables[0]) face(wall, [[x0, y0, eave], [x1, y0, eave], [xm, y0, ridge]], [0, -1, 0])
+      if (gables[1]) face(wall, [[x1, y1, eave], [x0, y1, eave], [xm, y1, ridge]], [0, 1, 0])
+    }
+    return
+  }
   face(roof, [[x0 - o, y0 - o * 0.5, ze], [x0, y0 - o * 0.5, eave], [x0, y1 + o * 0.5, eave], [x0 - o, y1 + o * 0.5, ze]], [0, 0, -1])
   face(roof, [[x1 + o, y0 - o * 0.5, ze], [x1 + o, y1 + o * 0.5, ze], [x1, y1 + o * 0.5, eave], [x1, y0 - o * 0.5, eave]], [0, 0, -1])
   if (wall) {
@@ -502,7 +546,7 @@ function build(detail: boolean): Layer[] {
     // white pilaster strips either side of the clock
     for (const sg of [-1, 1]) for (const d of [2.45, 3.45]) rectOn(trim, ...front, c + sg * d, 0.14, ZT + 0.3, ZS0 - 0.4, 0.05)
     // the raised centre roof behind the gable
-    roofX(roof, pink, X0 + 0.8, SX0, YC - 4.3, YC + 4.3, ZT + 1.0, GW + 21.6, 0.2, [false, false])
+    roofX(roof, pink, X0 + 0.8, SX0, YC - 4.3, YC + 4.3, ZT + 1.0, GW + 21.6, 0.2, [false, false], 0.25)
     walls(pink, rect(X0 + 0.8, YC - 4.3, SX0, YC + 4.3), ZT - 0.5, ZT + 1.0)
   }
 
@@ -531,7 +575,7 @@ function build(detail: boolean): Layer[] {
     box(brick, SX0, SY0, SX1, SY1, 0, ZW - 0.35, false, false)
     cap(brick, rect(SX0, SY0, SX1, SY1), ZW - 0.35)
     // dark glazed frieze and the coping, a little proud
-    box(roof, SX0 - 0.1, SY0, SX1 + 0.1, SY1, GW + 20.1, GW + 20.65, false, true)
+    box(roof, SX0 - 0.1, SY0 - 0.05, SX1 + 0.1, SY1 + 0.05, GW + 20.1, GW + 20.65, false, true) // its ends 0.05 proud of the wall's
     box(roof, SX0 - 0.18, SY0, SX1 + 0.18, SY1, GW + 20.65, ZW, true, true)
     if (detail) {
       // the coping's teeth
@@ -603,7 +647,7 @@ function build(detail: boolean): Layer[] {
     ]
     for (const [y0, y1, x1, eave, ridge] of houses) {
       walls(brick, rect(SX1, y0, x1, y1), 0, eave)
-      roofX(tile, brick, SX1, x1, y0, y1, eave, ridge, 0.4, [false, true])
+      roofX(tile, brick, SX1, x1, y0, y1, eave, ridge, 0.4, [false, true], 0.25)
     }
     // windows: east gables and the exposed long sides, two rows (estimated)
     const rows: [number, number][] = [[4.2, 6.6], [9.0, 11.6]]
@@ -625,7 +669,7 @@ function build(detail: boolean): Layer[] {
   {
     const NX0 = -13.6, NX1 = 2.0, NY0 = 10.9, NY1 = 55.4
     walls(trim, rect(NX0, NY0, NX1, NY1), 0, GW + 13.5)
-    roofY(roof, trim, NX0, NX1, NY0, NY1, GW + 13.5, GW + 20.3, 0.3, [true, true])
+    roofY(roof, trim, NX0, NX1, NY0, NY1, GW + 13.5, GW + 20.3, 0.3, [true, true], 0.25)
     // the passage through to the courtyard, at the south end
     face(win, [[NX0 - 0.05, 11.4, GW], [NX0 - 0.05, 11.4, GW + 3.2], [NX0 - 0.05, 14.9, GW + 3.2], [NX0 - 0.05, 14.9, GW]], [-1, 0, 0])
     const fr: [XY, XY] = [[NX0, NY1], [NX0, NY0]], bk: [XY, XY] = [[NX1, NY0], [NX1, NY1]]
@@ -655,7 +699,7 @@ function build(detail: boolean): Layer[] {
   {
     // SA: on the market, front parapet raised in the middle (night photo, Rogowski)
     walls(trim, rect(-14.2, -33.0, -4.5, -21.0), 0, GW + 15.5)
-    roofX(tile, trim, -14.2, -4.5, -33.0, -21.0, GW + 15.5, GW + 19.0, 0.3, [false, true])
+    roofX(tile, trim, -14.2, -4.5, -33.0, -21.0, GW + 15.5, GW + 19.0, 0.3, [false, true], 0.25)
     const sa: [XY, XY] = [[-14.2, -21.0], [-14.2, -33.0]]
     wallSlab(trim, ...sa, [[0, GW + 15.5], [12, GW + 15.5], [12, GW + 17.8], [9.4, GW + 17.8], [9.4, GW + 20.5], [2.6, GW + 20.5], [2.6, GW + 17.8], [0, GW + 17.8]], 0.5, -0.5)
     for (const c of [3.4, 6.0, 8.6]) {
@@ -667,7 +711,7 @@ function build(detail: boolean): Layer[] {
     rectOn(roof, ...sa, 10.6, 0.7, GW, GW + 2.8, 0.14)
     // SB: south of it, gabled east-west, its gable on the market
     walls(trim, rect(-14.2, -41.5, 1.5, -33.0), 0, GW + 14.0)
-    roofX(tile, trim, -14.2, 1.5, -41.5, -33.0, GW + 14.0, GW + 19.7, 0.3, [true, true])
+    roofX(tile, trim, -14.2, 1.5, -41.5, -33.0, GW + 14.0, GW + 19.7, 0.3, [true, true], 0.25)
     const sb: [XY, XY] = [[-14.2, -33.0], [-14.2, -41.5]]
     for (const c of [1.6, 4.25, 6.9]) for (const z of [GW + 1.0, GW + 4.6, GW + 8.2, GW + 11.6]) rectOn(win, ...sb, c, 0.55, z, z + 2.0, 0.05)
     rectOn(win, ...sb, 4.25, 0.5, GW + 15.0, GW + 16.6, 0.05)

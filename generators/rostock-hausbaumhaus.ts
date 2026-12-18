@@ -186,22 +186,45 @@ function build(detail: boolean): Layer[] {
   const LB = Math.hypot(NE[0] - SE[0], NE[1] - SE[1])
   const fr = along(NW, SW)
 
-  // ---------------------------------------------------------------- body
-  face(brick, [[SW[0], SW[1], 0], [SE[0], SE[1], 0], [SE[0], SE[1], EAVE], [SW[0], SW[1], EAVE]], [0, -1, 0]) // against No. 41
-  face(brick, [[NE[0], NE[1], 0], [NW[0], NW[1], 0], [NW[0], NW[1], EAVE], [NE[0], NE[1], EAVE]], [0, 1, 0]) // against No. 39
+  // ---------------------------------------------------------------- the roof
+  // Ridge from the street gable's middle to the back gable's. The party walls are not parallel to
+  // that ridge, so a roof with level eaves would fold along a diagonal on each side. Each slope is
+  // one plane through the ridge instead, its pitch set so the eave averages EAVE; the eave then
+  // falls about 0.3 m either way along the wall, hidden between the neighbours.
+  const RF = fr.P(C, RIDGE, -0.5), RB = along(SE, NE).P(LB / 2 + 0.4, RIDGE, 0)
+  const rd = Math.hypot(RB[0] - RF[0], RB[1] - RF[1])
+  const off = (q: XY | V3) => Math.abs((q[0] - RF[0]) * (RB[1] - RF[1]) - (q[1] - RF[1]) * (RB[0] - RF[0])) / rd
+  const pitch = (a: XY, b: XY) => (RIDGE - EAVE) / ((off(a) + off(b)) / 2)
+  const kS = pitch(SW, SE), kN = pitch(NW, NE)
+  const zS = (q: XY | V3) => RIDGE - kS * off(q), zN = (q: XY | V3) => RIDGE - kN * off(q)
 
-  // the roof: ridge from the street gable's middle to the back gable's
+  // ---------------------------------------------------------------- body
+  face(brick, [[SW[0], SW[1], 0], [SE[0], SE[1], 0], [SE[0], SE[1], zS(SE)], [SW[0], SW[1], zS(SW)]], [0, -1, 0]) // against No. 41
+  face(brick, [[NE[0], NE[1], 0], [NW[0], NW[1], 0], [NW[0], NW[1], zN(NW)], [NE[0], NE[1], zN(NE)]], [0, 1, 0]) // against No. 39
+
   {
-    const RF = fr.P(C, RIDGE, -0.5), RB = along(SE, NE).P(LB / 2 + 0.4, RIDGE, 0)
-    const o = 0.08, k = (RIDGE - EAVE) / 4.5 // party walls: barely any eave
-    const sF = fr.P(L, EAVE - o * k, -0.5), sB: V3 = [SE[0], SE[1], EAVE - o * k]
-    const nF = fr.P(0, EAVE - o * k, -0.5), nB: V3 = [NE[0], NE[1], EAVE - o * k]
-    sF[1] -= o; sB[1] -= o; nF[1] += o; nB[1] += o
+    const o = 0.08, T = 0.2 // party walls: barely any eave; the roof's thickness
+    const sF = fr.P(L, 0, -0.5), sB: V3 = [SE[0], SE[1] - o, 0]
+    const nF = fr.P(0, 0, -0.5), nB: V3 = [NE[0], NE[1] + o, 0]
+    sF[1] -= o; nF[1] += o
+    for (const q of [sF, sB]) q[2] = zS(q)
+    for (const q of [nF, nB]) q[2] = zN(q)
+    const dn = (q: V3): V3 => [q[0], q[1], q[2] - T]
+    const wS: V3[] = [[SW[0], SW[1], zS(SW) - T], [SE[0], SE[1], zS(SE) - T]]
+    const wN: V3[] = [[NW[0], NW[1], zN(NW) - T], [NE[0], NE[1], zN(NE) - T]]
     face(roof, [sF, sB, RB, RF], [0, -1, 0.75])
     face(roof, [nB, nF, RF, RB], [0, 1, 0.75])
-    // eave soffits
-    face(roof, [sF, [SW[0], SW[1], EAVE], [SE[0], SE[1], EAVE], sB], [0, 0, -1])
-    face(roof, [nF, nB, [NE[0], NE[1], EAVE], [NW[0], NW[1], EAVE]], [0, 0, -1])
+    // fascias and soffits: the overhang has a real thickness, its underside under the slope
+    face(roof, [sF, sB, dn(sB), dn(sF)], [0, -1, 0])
+    face(roof, [nB, nF, dn(nF), dn(nB)], [0, 1, 0])
+    face(roof, [dn(sF), dn(sB), wS[1], wS[0]], [0, 0.6, -0.8])
+    face(roof, [dn(nB), dn(nF), wN[0], wN[1]], [0, -0.6, -0.8])
+    // the front end of the roof's thickness, behind the street gable (it shows past the low strip by No. 41)
+    face(roof, [sF, RF, dn(RF), dn(sF)], [-1, 0, 0])
+    face(roof, [RF, nF, dn(nF), dn(RF)], [-1, 0, 0])
+    // behind the low strip by No. 41 the gable stops under the roof: close that gap in brick
+    const gq = (s0: number, z: number) => fr.P(s0, z, -0.54)
+    face(brick, [gq(SHO[1], STRIP_S), gq(L, STRIP_S), gq(L, zS(gq(L, 0))), gq(SHO[1], zS(gq(SHO[1], 0)))], [fr.n[0], fr.n[1], 0])
   }
 
   // ---------------------------------------------------------------- the street gable
@@ -214,16 +237,17 @@ function build(detail: boolean): Layer[] {
   // tile copings on the step tops
   const copings: [number, number, number][] = [[SHO[0], MID[0], SHO[2]], [MID[1], SHO[1], SHO[2]], [MID[0], TOP[0], MID[2]], [TOP[1], MID[1], MID[2]], [TOP[0], TOP[1], TOP[2]]]
   for (const [s0, s1, z] of copings) {
-    slabOn(light, NW, SW, s0 - 0.04, s1 + 0.04, z, z + 0.14, 0.1, -0.62)
+    // sitting on the step (no bottom face), its back 0.05 inside the slab's back and closed
+    slabOn(light, NW, SW, s0 - 0.04, s1 + 0.04, z, z + 0.14, 0.1, -0.5, true, false)
     if (detail) {
       const n = Math.max(2, Math.round((s1 - s0) / 0.32))
       for (let k = 0; k < n; k++) {
         const a = s0 + ((k + 0.2) / n) * (s1 - s0), b = s0 + ((k + 0.8) / n) * (s1 - s0)
-        slabOn(light, NW, SW, a, b, z + 0.14, z + 0.3, 0.06, -0.58)
+        slabOn(light, NW, SW, a, b, z + 0.14, z + 0.3, 0.06, -0.48, true, false)
       }
     }
   }
-  slabOn(light, NW, SW, SHO[1] - 0.02, L + 0.02, STRIP_S, STRIP_S + 0.14, 0.1, -0.62)
+  slabOn(light, NW, SW, SHO[1] - 0.02, L + 0.06, STRIP_S, STRIP_S + 0.14, 0.1, -0.5, true, false)
 
   // the strips: rising from the sill band, ending under the tier they frame
   const strips: [number, number, number][] = [
@@ -256,12 +280,12 @@ function build(detail: boolean): Layer[] {
   for (const r of rows) {
     for (const s of r.s) {
       const hw = 0.23
-      archOn(win, NW, SW, s, hw, r.z0, r.z1 - hw, 0.04, detail ? 6 : 4)
+      archOn(win, NW, SW, s, hw, r.z0, r.z1 - hw, 0.05, detail ? 6 : 4)
       if (detail) {
         // a pale brick ring over each head, and the frame's bars
-        archOn(light, NW, SW, s, hw + 0.1, r.z1 - hw, r.z1 - hw, 0.025, 6)
-        rectOn(dark, NW, SW, s, 0.025, r.z0, r.z1 - 0.05, 0.05)
-        rectOn(dark, NW, SW, s, hw, r.z0 + (r.z1 - r.z0) * 0.55, r.z0 + (r.z1 - r.z0) * 0.55 + 0.05, 0.05)
+        archOn(light, NW, SW, s, hw + 0.1, r.z1 - hw, r.z1 - hw, 0.02, 6)
+        rectOn(dark, NW, SW, s, 0.025, r.z0, r.z1 - 0.05, 0.08)
+        rectOn(dark, NW, SW, s, hw, r.z0 + (r.z1 - r.z0) * 0.55, r.z0 + (r.z1 - r.z0) * 0.55 + 0.05, 0.08)
       }
     }
   }
@@ -280,10 +304,10 @@ function build(detail: boolean): Layer[] {
     const hw = 0.47
     if (detail) {
       rectOn(dark, NW, SW, s, hw + 0.04, 5.87, 7.32, 0.03)
-      for (const [a, b] of [[-hw, -0.03], [0.03, hw]]) for (const [z0, z1] of [[5.92, 6.55], [6.62, 7.26]]) rectOn(win, NW, SW, s + (a + b) / 2, (b - a) / 2, z0, z1, 0.045)
+      for (const [a, b] of [[-hw, -0.03], [0.03, hw]]) for (const [z0, z1] of [[5.92, 6.55], [6.62, 7.26]]) rectOn(win, NW, SW, s + (a + b) / 2, (b - a) / 2, z0, z1, 0.06)
       // flat brick arch over the window
       slabOn(light, NW, SW, s - hw - 0.1, s + hw + 0.1, 7.45, 7.68, 0.05)
-    } else rectOn(win, NW, SW, s, hw, 5.87, 7.3, 0.04)
+    } else rectOn(win, NW, SW, s, hw, 5.87, 7.3, 0.06)
   }
 
   // ---------------------------------------------------------------- ground floor
@@ -304,9 +328,9 @@ function build(detail: boolean): Layer[] {
       for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
         const a = s0 + ((s1 - s0) * i) / nx + 0.04, b = s0 + ((s1 - s0) * (i + 1)) / nx - 0.04
         const c = z0 + ((z1 - z0) * j) / nz + 0.04, d = z0 + ((z1 - z0) * (j + 1)) / nz - 0.04
-        rectOn(win, NW, SW, (a + b) / 2, (b - a) / 2, c, d, 0.045)
+        rectOn(win, NW, SW, (a + b) / 2, (b - a) / 2, c, d, 0.06)
       }
-    } else rectOn(win, NW, SW, (s0 + s1) / 2, (s1 - s0) / 2 - 0.05, z0, z1, 0.045)
+    } else rectOn(win, NW, SW, (s0 + s1) / 2, (s1 - s0) / 2 - 0.05, z0, z1, 0.06)
   }
   // the door, raised over its steps, under a dark segmental hood
   {
@@ -316,8 +340,8 @@ function build(detail: boolean): Layer[] {
     rectOn(door, NW, SW, c, hw, z0, zs, 0.06)
     archOn(door, NW, SW, c, hw, zs, zs, 0.06, 8)
     if (detail) {
-      rectOn(dark, NW, SW, c, 0.02, z0, zs + 0.15, 0.07)
-      for (const sg of [-1, 1]) rectOn(win, NW, SW, c + sg * 0.6, 0.12, z0 + 0.95, zs + 0.05, 0.07)
+      rectOn(dark, NW, SW, c, 0.02, z0, zs + 0.15, 0.09)
+      for (const sg of [-1, 1]) rectOn(win, NW, SW, c + sg * 0.6, 0.12, z0 + 0.95, zs + 0.05, 0.09)
     }
     // the brick steps
     const steps: [number, number, number, number][] = [[2.26, 6.69, 0.5, 1.4], [3.55, 6.1, 0.85, 1.05], [3.75, 5.9, 1.18, 0.72], [3.85, 5.8, 1.48, 0.38]]
@@ -327,7 +351,7 @@ function build(detail: boolean): Layer[] {
   if (detail) {
     // cellar windows: a low segmental light on the left, two small arches on the right
     archOn(dark, NW, SW, 1.48, 0.42, 0.25, 0.25, 0.04, 8)
-    archOn(win, NW, SW, 1.48, 0.32, 0.28, 0.28, 0.05, 8)
+    archOn(win, NW, SW, 1.48, 0.32, 0.28, 0.28, 0.07, 8)
     archOn(dark, NW, SW, 6.85, 0.28, 0.0, 0.35, 0.04, 6)
   }
 
@@ -350,7 +374,7 @@ function build(detail: boolean): Layer[] {
       [12.2, 13.5, [m]],
     ]
     for (const [z0, z1, ss] of wRows) for (const s of ss) {
-      archOn(win, SE, NE, s, 0.24, z0 + YARD * 0, z1 - 0.24, 0.04, detail ? 6 : 4)
+      archOn(win, SE, NE, s, 0.24, z0 + YARD * 0, z1 - 0.24, 0.05, detail ? 6 : 4)
     }
     // the yard floor: two broad windows under a segmental arch
     for (const [s0, s1] of [[0.5, 1.7], [2.2, 4.6]]) {
@@ -359,9 +383,9 @@ function build(detail: boolean): Layer[] {
         const n = Math.round((s1 - s0) / 0.6)
         for (let i = 0; i < n; i++) {
           const a = s0 + ((s1 - s0) * i) / n + 0.04, b = s0 + ((s1 - s0) * (i + 1)) / n - 0.04
-          rectOn(win, SE, NE, (a + b) / 2, (b - a) / 2, YARD + 0.56, YARD + 2.54, 0.045)
+          rectOn(win, SE, NE, (a + b) / 2, (b - a) / 2, YARD + 0.56, YARD + 2.54, 0.06)
         }
-      } else rectOn(win, SE, NE, (s0 + s1) / 2, (s1 - s0) / 2 - 0.05, YARD + 0.56, YARD + 2.54, 0.045)
+      } else rectOn(win, SE, NE, (s0 + s1) / 2, (s1 - s0) / 2 - 0.05, YARD + 0.56, YARD + 2.54, 0.06)
     }
     archOn(light, SE, NE, 2.6, 2.4, YARD + 2.8, YARD + 2.8, 0.02, detail ? 10 : 6)
     void pt
@@ -369,27 +393,48 @@ function build(detail: boolean): Layer[] {
 
   // ---------------------------------------------------------------- the wing
   {
-    const ring: XY[] = [WA, WB, WC, WD]
-    const yr = 2.2
+    // The wing's walls are not parallel (nor parallel to x), so its ridge runs on their mean
+    // direction through y 2.2 (DOM) at mid-length, and each slope is one plane through it: level
+    // eaves on such walls would fold each slope along a diagonal. The eave stays within about
+    // 0.2 m of W_EAVE along each wall.
     const sideS: [XY, XY] = [WA, WB], sideN: [XY, XY] = [WC, WD]
-    face(light, [[WA[0], WA[1], 0], [WB[0], WB[1], 0], [WB[0], WB[1], W_EAVE], [WA[0], WA[1], W_EAVE]], [0.04, -1, 0])
-    face(light, [[WC[0], WC[1], 0], [WD[0], WD[1], 0], [WD[0], WD[1], W_EAVE], [WC[0], WC[1], W_EAVE]], [-0.06, 1, 0])
-    face(light, [[WB[0], WB[1], 0], [WC[0], WC[1], 0], [WC[0], WC[1], W_EAVE], [(WB[0] + WC[0]) / 2, yr, W_RIDGE], [WB[0], WB[1], W_EAVE]], [1, 0.07, 0])
-    void ring
-    // roof
-    const o = 0.35, kS = (W_RIDGE - W_EAVE) / (yr - WA[1]), kN = (W_RIDGE - W_EAVE) / (WD[1] - yr)
-    const xE = (WB[0] + WC[0]) / 2 + 0.25, xW = WA[0] + 0.1
+    const dS = [WB[0] - WA[0], WB[1] - WA[1]], dN = [WC[0] - WD[0], WC[1] - WD[1]]
+    const lS = Math.hypot(dS[0], dS[1]), lN = Math.hypot(dN[0], dN[1])
+    const rdir: XY = [dS[0] / lS + dN[0] / lN, dS[1] / lS + dN[1] / lN]
+    const rl = Math.hypot(rdir[0], rdir[1]), ru: XY = [rdir[0] / rl, rdir[1] / rl]
+    const xm = (WA[0] + WB[0] + WC[0] + WD[0]) / 4, R0: XY = [xm, 2.2]
+    const ry = (x: number) => R0[1] + ((x - R0[0]) * ru[1]) / ru[0] // the ridge's y at x
+    const roff = (q: XY | V3) => Math.abs((q[0] - R0[0]) * ru[1] - (q[1] - R0[1]) * ru[0]) // plan distance from the ridge
+    const kS = (W_RIDGE - W_EAVE) / ((roff(WA) + roff(WB)) / 2), kN = (W_RIDGE - W_EAVE) / ((roff(WC) + roff(WD)) / 2)
+    const zS = (q: XY | V3) => W_RIDGE - kS * roff(q), zN = (q: XY | V3) => W_RIDGE - kN * roff(q)
+    const xg = (y: number) => SE[0] + ((y - SE[1]) / (NE[1] - SE[1])) * (NE[0] - SE[0]) // the back gable's wall line
+    const yE = ry((WB[0] + WC[0]) / 2)
+    // the long walls run on west to the back gable's face, leaving no slit at the joint
+    const into = (a: XY, b: XY): XY => { const x = xg(b[1]), t = (x - a[0]) / (b[0] - a[0]); return [x, a[1] + t * (b[1] - a[1])] }
+    const WA2 = into(WB, WA), WD2 = into(WC, WD)
+    face(light, [[WA2[0], WA2[1], 0], [WB[0], WB[1], 0], [WB[0], WB[1], zS(WB)], [WA2[0], WA2[1], zS(WA2)]], [0.04, -1, 0])
+    face(light, [[WC[0], WC[1], 0], [WD2[0], WD2[1], 0], [WD2[0], WD2[1], zN(WD2)], [WC[0], WC[1], zN(WC)]], [-0.06, 1, 0])
+    face(light, [[WB[0], WB[1], 0], [WC[0], WC[1], 0], [WC[0], WC[1], zN(WC)], [WB[0] + ((yE - WB[1]) / (WC[1] - WB[1])) * (WC[0] - WB[0]), yE, W_RIDGE], [WB[0], WB[1], zS(WB)]], [1, 0.07, 0])
+    // roof: a slab T thick, its west end inside the back gable's slab (0.4 behind the wall line)
+    const o = 0.35, T = 0.2
+    const xE = (WB[0] + WC[0]) / 2 + 0.25
     const yS = (x: number) => WA[1] + ((x - WA[0]) / (WB[0] - WA[0])) * (WB[1] - WA[1])
     const yN = (x: number) => WD[1] + ((x - WD[0]) / (WC[0] - WD[0])) * (WC[1] - WD[1])
-    const s0: V3 = [xW, yS(xW) - o, W_EAVE - o * kS], s1: V3 = [xE, yS(xE) - o, W_EAVE - o * kS]
-    const n0: V3 = [xW, yN(xW) + o, W_EAVE - o * kN], n1: V3 = [xE, yN(xE) + o, W_EAVE - o * kN]
-    const r0: V3 = [xW, yr, W_RIDGE], r1: V3 = [xE, yr, W_RIDGE]
+    const xWs = xg(yS(2) - o) - 0.2, xWr = xg(ry(2)) - 0.2, xWn = xg(yN(1.5) + o) - 0.2
+    const at = (x: number, y: number, z: (q: V3) => number): V3 => { const q: V3 = [x, y, 0]; q[2] = z(q); return q }
+    const s0 = at(xWs, yS(xWs) - o, zS), s1 = at(xE, yS(xE) - o, zS)
+    const n0 = at(xWn, yN(xWn) + o, zN), n1 = at(xE, yN(xE) + o, zN)
+    const r0: V3 = [xWr, ry(xWr), W_RIDGE], r1: V3 = [xE, ry(xE), W_RIDGE]
+    const dn = (q: V3): V3 => [q[0], q[1], q[2] - T]
     face(roof, [s0, s1, r1, r0], [0, -1, 1])
     face(roof, [n1, n0, r0, r1], [0, 1, 1])
-    face(roof, [s0, [xW, yS(xW), W_EAVE], [xE, yS(xE), W_EAVE], s1], [0, 0, -1])
-    face(roof, [n0, n1, [xE, yN(xE), W_EAVE], [xW, yN(xW), W_EAVE]], [0, 0, -1])
-    face(roof, [s1, r1, [r1[0], r1[1], r1[2] - 0.2], [s1[0], s1[1], s1[2] - 0.2]], [1, 0, 0])
-    face(roof, [r1, n1, [n1[0], n1[1], n1[2] - 0.2], [r1[0], r1[1], r1[2] - 0.2]], [1, 0, 0])
+    // fascias, the undersides (closing the eaves and the east verge) and the east end
+    face(roof, [s0, s1, dn(s1), dn(s0)], [0, -1, 0])
+    face(roof, [n1, n0, dn(n0), dn(n1)], [0, 1, 0])
+    face(roof, [dn(s0), dn(s1), dn(r1), dn(r0)], [0, 0.6, -0.8])
+    face(roof, [dn(n1), dn(n0), dn(r0), dn(r1)], [0, -0.6, -0.8])
+    face(roof, [s1, r1, dn(r1), dn(s1)], [1, 0, 0])
+    face(roof, [r1, n1, dn(n1), dn(r1)], [1, 0, 0])
     // two storeys of windows on both long sides (estimated), plinth in brick
     for (const side of [sideS, sideN]) {
       const { L: lw } = along(side[0], side[1])

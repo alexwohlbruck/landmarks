@@ -236,6 +236,14 @@ function build(detail: boolean): Layer[] {
       const [x0, z0] = prof[i], [x1, z1] = prof[i + 1]
       const nrm: V3 = [-(z1 - z0), 0, x1 - x0].map((t) => -t) as V3 // inward: profile runs clockwise (left up, over, right down)
       face(dark, [[x0, Y0, z0], [x1, Y0, z1], [x1, Y1, z1], [x0, Y1, z0]], nrm)
+      // the plinth stands 6 cm proud of the faces: carry the passage's sides
+      // out through it, so its edge at the opening is closed
+      if (Math.min(z0, z1) < PL) {
+        const t = (PL - z0) / (z1 - z0)
+        const [xa, za, xb, zb] = z0 <= PL && z1 <= PL ? [x0, z0, x1, z1] : z0 <= PL ? [x0, z0, x0 + t * (x1 - x0), PL] : [x0 + t * (x1 - x0), PL, x1, z1]
+        face(dark, [[xa, Y0 - 0.06, za], [xb, Y0 - 0.06, zb], [xb, Y0, zb], [xa, Y0, za]], nrm)
+        face(dark, [[xa, Y1, za], [xb, Y1, zb], [xb, Y1 + 0.06, zb], [xa, Y1 + 0.06, za]], nrm)
+      }
     }
   }
   // the brick rings round the arch on both faces
@@ -330,8 +338,8 @@ function build(detail: boolean): Layer[] {
     for (const [z0, zs] of [[5.85, 7.27], [8.85, 9.77]] as [number, number][]) {
       archOn(win, ...N, c, 0.28, z0, zs, 0.06, 6)
       if (detail) {
-        rectOn(dark, ...N, c, 0.03, z0, zs + 0.2, 0.07)
-        rectOn(dark, ...N, c, 0.28, (z0 + zs) / 2 + 0.1, (z0 + zs) / 2 + 0.16, 0.07)
+        rectOn(dark, ...N, c, 0.03, z0, zs + 0.2, 0.1)
+        rectOn(dark, ...N, c, 0.28, (z0 + zs) / 2 + 0.1, (z0 + zs) / 2 + 0.16, 0.1)
       }
     }
     rectOn(win, ...N, c, 0.25, 11.45, 12.35, 0.05)
@@ -341,9 +349,9 @@ function build(detail: boolean): Layer[] {
   // ---------------------------------------------------------------- east face
   {
     const c = sE(1.9)
-    if (detail) wallSlab(brick, ...E, ringBand(passage(c, 0.58, 4.8, 7.25, 0.85, 5), passage(c, 0.42, 4.8, 7.25, 0.7, 5)), 0.06, 0)
+    if (detail) wallSlab(brick, ...E, ringBand(passage(c, 0.58, 4.8, 7.25, 0.85, 5), passage(c, 0.42, 4.8, 7.25, 0.7, 5)), 0.09, 0)
     pointedOn(win, ...E, c, 0.42, 4.8, 7.25, 0.06, 5)
-    if (detail) { rectOn(dark, ...E, c, 0.035, 4.8, 7.8, 0.07); rectOn(dark, ...E, c, 0.42, 6.05, 6.12, 0.07) }
+    if (detail) { rectOn(dark, ...E, c, 0.035, 4.8, 7.8, 0.1); rectOn(dark, ...E, c, 0.42, 6.05, 6.12, 0.1) }
     rectOn(win, ...E, c, 0.33, 9.2, 10.5, 0.05)
     rectOn(win, ...E, sE(0.5), 0.28, 11.3, 12.2, 0.05)
     rectOn(win, ...E, sE(2.5), 0.28, 10.9, 11.9, 0.05)

@@ -120,6 +120,7 @@ function bracket(p: Part, a: number, rIn: number, rOut: number, zTop: number, zL
   f(L, [-t[0], -t[1], 0]); f(R, [t[0], t[1], 0])
   f([L[1], R[1], R[2], L[2]], [c[0], c[1], 0])
   f([L[3], L[2], R[2], R[3]], [0, 0, 1])
+  f([R[0], L[0], L[3], R[3]], [-c[0], -c[1], 0]) // inner end
   const dz = zOutLow - zLow, dr = rOut - rIn, l = Math.hypot(dz, dr)
   f([L[0], R[0], R[1], L[1]], [(c[0] * dz) / l, (c[1] * dz) / l, -dr / l])
 }
@@ -136,6 +137,12 @@ function onTower(p: Part, az: number, r: number, pts: [number, number][]) {
   const ring = pts.map(([s, z]) => [c[0] * r + t[0] * s, c[1] * r + t[1] * s, z] as V3)
   const n: V3 = [c[0], c[1], 0]
   for (let i = 1; i + 1 < ring.length; i++) p.tri(ring[0], ring[i], ring[i + 1], undefined, undefined, undefined, [n, n, n])
+}
+
+/** The same panel with a back 5 mm behind it: a flat panel's ends stand off the round shaft and show from the side. */
+function onTower2(p: Part, az: number, r: number, pts: [number, number][]) {
+  onTower(p, az, r, pts)
+  onTower(p, az + 180, -(r - 0.005), pts.map(([s, z]) => [-s, z] as [number, number]).reverse())
 }
 
 /** An axis-aligned box. */
@@ -185,11 +192,11 @@ function build(detail: boolean): Layer[] {
 
   // the door (south) and its plate
   const rAt = (z: number) => 1.66 - ((z - PL) / (S1 - PL)) * 0.29 + 0.03
-  onTower(green, 180, rAt(2.6) + 0.02, [[-0.45, PL + 0.1], [0.45, PL + 0.1], [0.45, PL + 2.0], [-0.45, PL + 2.0]])
+  onTower2(green, 180, rAt(2.6) + 0.02, [[-0.45, PL + 0.1], [0.45, PL + 0.1], [0.45, PL + 2.0], [-0.45, PL + 2.0]])
   if (detail) {
-    onTower(dark, 180, rAt(2.6) + 0.05, [[-0.47, PL + 0.08], [-0.42, PL + 0.08], [-0.42, PL + 2.02], [-0.47, PL + 2.02]])
-    onTower(dark, 180, rAt(2.6) + 0.05, [[0.42, PL + 0.08], [0.47, PL + 0.08], [0.47, PL + 2.02], [0.42, PL + 2.02]])
-    onTower(white, 180, rAt(3.9) + 0.04, [[-0.22, PL + 2.25], [0.22, PL + 2.25], [0.22, PL + 2.55], [-0.22, PL + 2.55]])
+    onTower2(dark, 180, rAt(2.6) + 0.05, [[-0.47, PL + 0.08], [-0.42, PL + 0.08], [-0.42, PL + 2.02], [-0.47, PL + 2.02]])
+    onTower2(dark, 180, rAt(2.6) + 0.05, [[0.42, PL + 0.08], [0.47, PL + 0.08], [0.47, PL + 2.02], [0.42, PL + 2.02]])
+    onTower2(white, 180, rAt(3.9) + 0.04, [[-0.22, PL + 2.25], [0.22, PL + 2.25], [0.22, PL + 2.55], [-0.22, PL + 2.55]])
   }
 
   // ------------------------------------------------------------ white shaft and gallery 2
@@ -198,8 +205,8 @@ function build(detail: boolean): Layer[] {
   if (detail) {
     for (let i = 0; i < 10; i++) bracket(white, (i / 10) * 2 * Math.PI + 0.3, 1.3, 1.9, G2 - 0.03, 9.3, 10.1, 0.05)
     // the hatch on the white shaft (south)
-    onTower(white, 180, 1.4, [[-0.3, 8.2], [0.3, 8.2], [0.3, 9.2], [-0.3, 9.2]])
-    onTower(dark, 180, 1.42, [[-0.32, 9.2], [0.32, 9.2], [0.32, 9.24], [-0.32, 9.24]])
+    onTower2(white, 180, 1.4, [[-0.3, 8.2], [0.3, 8.2], [0.3, 9.2], [-0.3, 9.2]])
+    onTower2(dark, 180, 1.42, [[-0.32, 9.2], [0.32, 9.2], [0.32, 9.24], [-0.32, 9.24]])
   }
   railing(green, 1.88, G2T, 1.0, detail ? 20 : 8, detail ? [0.98, 0.5] : [0.98], N, detail ? 0.04 : 0.06)
   // the two lamp arms, east and west
@@ -218,18 +225,18 @@ function build(detail: boolean): Layer[] {
     // the floor and the roof ring inside the panes
     lathe(green, [[1.2, LG0], [r, LG0]], N)
   }
-  lathe(green, [[1.16, LG1], [1.32, LG1], [1.32, LG1 + 0.12]], N)
+  lathe(green, [[1.16, LG1], [1.32, LG1], [1.32, LG1 + 0.12], [1.3, LG1 + 0.12]], N) // closed up to the dome's foot
   const nd = detail ? 8 : 6
   const D: RZ[] = Array.from({ length: nd }, (_, i) => { const t = (i / (nd - 1)) * (Math.PI / 2); return [1.3 * Math.cos(t), LG1 + 0.12 + (DOME - 0.12 - LG1 - 0.12) * Math.sin(t)] as RZ })
   lathe(green, D, N)
   lathe(green, [[0.22, DOME - 0.15], [0.22, DOME], [0, DOME + 0.05]], 8)
   // mast with the vane and the antenna
   lathe(dark, [[0.04, DOME], [0.03, DOME + 0.95], [0, DOME + 1.0]], 6)
-  onTower(dark, 90, 0, [[0.03, DOME + 0.55], [0.6, DOME + 0.6], [0.6, DOME + 0.78], [0.03, DOME + 0.83]])
-  onTower(dark, 270, 0, [[-0.6, DOME + 0.6], [-0.03, DOME + 0.55], [-0.03, DOME + 0.83], [-0.6, DOME + 0.78]])
+  onTower(dark, 90, 0.01, [[0.03, DOME + 0.55], [0.6, DOME + 0.6], [0.6, DOME + 0.78], [0.03, DOME + 0.83]])
+  onTower(dark, 270, 0.01, [[-0.6, DOME + 0.6], [-0.03, DOME + 0.55], [-0.03, DOME + 0.83], [-0.6, DOME + 0.78]])
   if (detail) for (const az of [0, 90]) {
-    onTower(dark, az, 0, [[-0.35, DOME + 0.35], [0.35, DOME + 0.35], [0.35, DOME + 0.39], [-0.35, DOME + 0.39]])
-    onTower(dark, az + 180, 0, [[-0.35, DOME + 0.35], [0.35, DOME + 0.35], [0.35, DOME + 0.39], [-0.35, DOME + 0.39]])
+    onTower(dark, az, 0.01, [[-0.35, DOME + 0.35], [0.35, DOME + 0.35], [0.35, DOME + 0.39], [-0.35, DOME + 0.39]])
+    onTower(dark, az + 180, 0.01, [[-0.35, DOME + 0.35], [0.35, DOME + 0.35], [0.35, DOME + 0.39], [-0.35, DOME + 0.39]])
   }
 
   // floodlit at night (Ubahnverleih's night photo): the shafts and galleries, the lantern glows green

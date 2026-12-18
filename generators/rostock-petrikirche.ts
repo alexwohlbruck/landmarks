@@ -378,7 +378,14 @@ export function build(detail: boolean): Mat[] {
     const cock: XY[] = detail
       ? [[-0.55, 0], [0.45, 0], [0.65, 0.35], [0.35, 0.95], [0.1, 0.55], [-0.35, 0.5], [-0.6, 0.9], [-0.7, 0.35]]
       : [[-0.6, 0], [0.5, 0], [0.5, 0.9], [-0.6, 0.9]]
-    for (const s of [1, -1]) poly(trim, (s > 0 ? cock : [...cock].reverse()).map(([u, z]) => [TCX + u, TCY + s * 0.04, TOP - 1.0 + z] as V3), [0, s, 0])
+    // (wound so each side faces out: the outline runs counter-clockwise in (u, z), which faces -y)
+    for (const s of [1, -1]) poly(trim, (s < 0 ? cock : [...cock].reverse()).map(([u, z]) => [TCX + u, TCY + s * 0.04, TOP - 1.0 + z] as V3), [0, s, 0])
+    // and its edges, so the blade is closed
+    for (let i = 0; i < cock.length; i++) {
+      const [ua, za] = cock[i], [ub, zb] = cock[(i + 1) % cock.length]
+      const Q = (u: number, z: number, s: number): V3 => [TCX + u, TCY + s * 0.04, TOP - 1.0 + z]
+      quad(trim, Q(ua, za, 1), Q(ub, zb, 1), Q(ub, zb, -1), Q(ua, za, -1))
+    }
     if (detail) prism(trim, octagon(TCX, TCY, 0.06), TOP - 1.0, TOP)
   }
 
