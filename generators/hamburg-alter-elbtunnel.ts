@@ -126,7 +126,7 @@ function build(detail: boolean) {
       return [x + r * Math.cos(a), y + r * Math.sin(a), Z(z)] as V3
     })
   /** A surface of revolution from [radius, height] steps; smooth normals from the profile. */
-  function turned(part: Part, steps: [number, number][], n: number, smooth = false, x = CX, y = CY) {
+  function turned(part: Part, steps: [number, number][], n: number, smooth = false, x = CX, y = CY, top = true) {
     const rings = steps.map(([r, z]) => ringAt(r, z, n, x, y))
     if (!smooth) part.loft(rings)
     else for (let k = 0; k < rings.length - 1; k++) {
@@ -144,7 +144,7 @@ function build(detail: boolean) {
       }
     }
     const [r, z] = steps[steps.length - 1]
-    if (r > 0.04) part.cap(ringAt(r, z, n, x, y), true)
+    if (top && r > 0.04) part.cap(ringAt(r, z, n, x, y), true)
   }
   /** A wall's frame from a to b, outward to the right of a->b. */
   function face(a: XY, b: XY) {
@@ -152,9 +152,9 @@ function build(detail: boolean) {
     const t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], o: XY = [t[1], -t[0]]
     const P = (s: number, z: number, d = 0): V3 => [a[0] + t[0] * s + o[0] * d, a[1] + t[1] * s + o[1] * d, z]
     const N: V3 = [o[0], o[1], 0]
-    const panel = (part: Part, s: number, w: number, z0: number, z1: number, d = 0.05) =>
+    const panel = (part: Part, s: number, w: number, z0: number, z1: number, d = 0.06) =>
       poly(part, [P(s - w / 2, z0, d), P(s + w / 2, z0, d), P(s + w / 2, z1, d), P(s - w / 2, z1, d)], N)
-    const arch = (part: Part, s: number, w: number, z0: number, spring: number, d = 0.05, n = detail ? 10 : 6) => {
+    const arch = (part: Part, s: number, w: number, z0: number, spring: number, d = 0.06, n = detail ? 10 : 6) => {
       const r = w / 2, pts: V3[] = [P(s - r, z0, d), P(s + r, z0, d)]
       for (let i = 0; i <= n; i++) pts.push(P(s + r * Math.cos(Math.PI * i / n), spring + r * Math.sin(Math.PI * i / n), d))
       poly(part, pts, N)
@@ -171,8 +171,8 @@ function build(detail: boolean) {
   function tall(f: ReturnType<typeof face>, s: number, w: number, z0: number, z1: number) {
     f.panel(win, s, w, z0, z1)
     if (detail) {
-      f.panel(trim, s, 0.12, z0, z1, 0.08)
-      for (let z = z0 + 1.6; z < z1 - 0.5; z += 1.6) f.panel(trim, s, w, z, z + 0.1, 0.08)
+      f.panel(trim, s, 0.12, z0, z1, 0.12)
+      for (let z = z0 + 1.6; z < z1 - 0.5; z += 1.6) f.panel(trim, s, w, z, z + 0.1, 0.12)
     }
   }
 
@@ -181,16 +181,16 @@ function build(detail: boolean) {
   const fS = face([X0, Y0], [X1, Y0]), fN = face([X1, Y1], [X0, Y1]), fE = face([X1, Y0], [X1, Y1]), fW = face([X0, Y1], [X0, Y0])
   for (const f of [fS, fN, fE, fW]) {
     f.slab(trim, -0.2, f.L + 0.2, WALL - 0.6, WALL, 0.35)        // cornice
-    if (f === fS) f.slab(trim, 0, f.L, 0.4, 0.8, 0.12)          // plinth course on the river side
+    if (f === fS) f.slab(trim, 0.08, f.L - 0.08, 0.4, 0.8, 0.12)          // plinth course on the river side
     for (const c of [0.6, f.L - 0.6]) f.slab(stone, c - 0.6, c + 0.6, 0, WALL - 0.6, 0.2) // corner pilasters
   }
   // East (and west) fronts: the vehicle gate (east only), tall windows, a row of small ones.
   for (const [f, gate] of [[fE, true], [fW, false]] as const) {
     const m = f.L / 2
-    if (gate) { f.arch(door, f.L * 0.28, 5.0, 0.05, 3.6); f.arch(trim, f.L * 0.28, 5.8, 0.03, 3.6, 0.03) }
+    if (gate) { f.arch(door, f.L * 0.28, 5.0, 0.05, 3.6, 0.18); f.arch(trim, f.L * 0.28, 5.8, 0.03, 3.6, 0.12) }
     for (const s of [m - 1.2, m + 1.2, m + 3.6]) tall(f, s, 1.2, 4.2, 10.6)
     for (let i = 0; i < 4; i++) f.panel(win, f.L * 0.18 + i * 1.15, 0.8, 9.6, 10.8)
-    if (detail) for (const s of [m - 2.4, m, m + 2.4, m + 4.8]) f.slab(stone, s - 0.3, s + 0.3, 3.8, WALL - 0.6, 0.15)
+    if (detail) for (const s of [m - 2.4, m, m + 2.4, m + 4.8]) f.slab(stone, s - 0.3, s + 0.3, 3.8, WALL - 0.6, 0.25)
     // The pediment over the end, on the roof's line.
     const p = [f.P(-0.2, WALL, 0.35), f.P(f.L + 0.2, WALL, 0.35), f.P(f.L / 2, PEAK, 0.35)]
     poly(stone, p, f.N)
@@ -206,7 +206,7 @@ function build(detail: boolean) {
   // at each end behind its pediment, its ridge on the hall's axis, running
   // in until it meets the dome (orthophoto, aerials).
   const ry = (Y0 + Y1) / 2, xin = 6.5
-  poly(cop, [[X0 - 0.2, Y0 - 0.35, WALL + 0.05], [X1 + 0.2, Y0 - 0.35, WALL + 0.05], [X1 + 0.2, Y1 + 0.35, WALL + 0.05], [X0 - 0.2, Y1 + 0.35, WALL + 0.05]], [0, 0, 1])
+  poly(cop, [[X0 - 0.2, Y0 - 0.35, WALL + 0.08], [X1 + 0.2, Y0 - 0.35, WALL + 0.08], [X1 + 0.2, Y1 + 0.35, WALL + 0.08], [X0 - 0.2, Y1 + 0.35, WALL + 0.08]], [0, 0, 1])
   for (const e of [-1, 1]) {
     const xo = e < 0 ? X0 - 0.2 : X1 + 0.2, xi = CX + e * xin
     poly(cop, [[xo, Y0 - 0.35, WALL], [xi, Y0 - 0.35, WALL], [xi, ry, PEAK], [xo, ry, PEAK]], [0, -1, 3])
@@ -217,9 +217,9 @@ function build(detail: boolean) {
 
   // ===== The river half-drum, ring roof and dome ===========================
   const n = detail ? 32 : 20
-  turned(stone, [[R, 0], [R, WALL]], n)
-  turned(trim, [[R, WALL - 0.6], [R + 0.35, WALL - 0.6], [R + 0.35, WALL], [R, WALL]], n)
-  if (detail) turned(trim, [[R, 0.4], [R + 0.12, 0.4], [R + 0.12, 0.8], [R, 0.8]], n)
+  turned(stone, [[R, 0], [R, WALL]], n, false, CX, CY, false) // top hidden under the ring roof
+  turned(trim, [[R, WALL - 0.6], [R + 0.35, WALL - 0.6], [R + 0.35, WALL], [R, WALL]], n, false, CX, CY, false)
+  if (detail) turned(trim, [[R, 0.4], [R + 0.12, 0.4], [R + 0.12, 0.8], [R, 0.8]], n, false, CX, CY, false)
   // Tall windows and pilasters round the river side, where the drum stands clear of the hall.
   const bays = 5, span = 2 * Math.PI / 3
   const onDrum = (a: number) => {
@@ -248,11 +248,11 @@ function build(detail: boolean) {
     const m = detail ? 12 : 8, pts: V3[] = [], zc = (zb + zt) / 2, r = 0.62
     for (let k = 0; k < m; k++) {
       const b = 2 * Math.PI * k / m
-      pts.push(at(r * Math.cos(b), 0.04, zc + r * Math.sin(b)))
+      pts.push(at(r * Math.cos(b), 0.06, zc + r * Math.sin(b)))
     }
     poly(win, pts, [u[0], u[1], 0])
     if (detail) {
-      const outer = pts.map(([x, y, z]): V3 => [x + u[0] * 0.02 + (x - (CX + u[0] * (rr + 0.04))) * 0.25, y + u[1] * 0.02 + (y - (CY + u[1] * (rr + 0.04))) * 0.25, zc + (z - zc) * 1.25])
+      const outer = pts.map(([x, y, z]): V3 => [x + u[0] * 0.02 + (x - (CX + u[0] * (rr + 0.06))) * 0.25, y + u[1] * 0.02 + (y - (CY + u[1] * (rr + 0.06))) * 0.25, zc + (z - zc) * 1.25])
       const inner = pts.map(([x, y, z]): V3 => [x + u[0] * 0.02, y + u[1] * 0.02, z])
       for (let k = 0; k < m; k++) poly(trim, [inner[k], outer[k], outer[(k + 1) % m], inner[(k + 1) % m]], [u[0], u[1], 0])
     }

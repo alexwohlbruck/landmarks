@@ -245,16 +245,16 @@ function build(detail: boolean) {
     const N: V3 = [o[0], o[1], 0]
     /** s along the wall for a world x (or y, for a wall running north-south). */
     const at = (v: number) => Math.abs(t[0]) > 0.5 ? (v - a[0]) / t[0] : (v - a[1]) / t[1]
-    const panel = (part: Part, s: number, w: number, z0: number, z1: number, d = 0.05) =>
+    const panel = (part: Part, s: number, w: number, z0: number, z1: number, d = 0.06) =>
       poly(part, [P(s - w / 2, z0, d), P(s + w / 2, z0, d), P(s + w / 2, z1, d), P(s - w / 2, z1, d)], N)
     /** A round-headed opening: jambs to `spring`, then a semicircle of radius w/2. */
-    const arch = (part: Part, s: number, w: number, z0: number, spring: number, d = 0.05, n = detail ? 10 : 6) => {
+    const arch = (part: Part, s: number, w: number, z0: number, spring: number, d = 0.06, n = detail ? 10 : 6) => {
       const r = w / 2, pts: V3[] = [P(s - r, z0, d), P(s + r, z0, d)]
       for (let i = 0; i <= n; i++) pts.push(P(s + r * Math.cos(Math.PI * i / n), spring + r * Math.sin(Math.PI * i / n), d))
       poly(part, pts, N)
     }
     /** A stone ring round an arch (voussoirs), between radii r0 and r1. */
-    const archRing = (part: Part, s: number, r0: number, r1: number, spring: number, d = 0.08, n = 10) => {
+    const archRing = (part: Part, s: number, r0: number, r1: number, spring: number, d = 0.12, n = 10) => {
       for (let i = 0; i < n; i++) {
         const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n
         poly(part, [
@@ -288,7 +288,7 @@ function build(detail: boolean) {
           for (const e of [-1, 1]) f.panel(win, s + e * w * 0.24, w * 0.36, z0, z1)
           f.panel(trim, s, w * 1.0, z0 - 0.22, z0, 0.1)
         }
-        f.slab(tuff, s + step / 2 - 0.3, s + step / 2 + 0.3, 0.75, TERR - 0.55, 0.15)
+        f.slab(tuff, s + step / 2 - 0.3, s + step / 2 + 0.3, 0.75, TERR - 0.55, 0.22)
       }
     }
   }
@@ -300,10 +300,10 @@ function build(detail: boolean) {
       f.arch(win, s, 2.0, 3.6, 5.3)
       f.panel(win, s, 1.4, 1.1, 2.8)
       if (detail) {
-        f.slab(tuff, s + step / 2 - 0.35, s + step / 2 + 0.35, 0.75, TERR - 0.55, 0.15)
-        f.panel(trim, s, 0.12, 1.1, 2.8, 0.09)
-        f.archRing(trim, s, 1.0, 1.3, 5.3, 0.08, 8)
-        f.panel(trim, s, 0.12, 3.6, 6.3, 0.09)
+        f.slab(tuff, s + step / 2 - 0.35, s + step / 2 + 0.35, 0.75, TERR - 0.55, 0.22)
+        f.panel(trim, s, 0.12, 1.1, 2.8, 0.12)
+        f.archRing(trim, s, 1.0, 1.3, 5.3, 0.12, 8)
+        f.panel(trim, s, 0.12, 3.6, 6.3, 0.12)
         f.panel(trim, s, 2.6, 3.35, 3.6, 0.1)
       }
     }
@@ -314,7 +314,7 @@ function build(detail: boolean) {
     for (let i = 0; i < n; i++) {
       const s = s0 + step * (i + 0.5)
       f.arch(win, s, w, 0.05, spring)
-      if (detail) f.archRing(trim, s, w / 2, w / 2 + 0.4, spring, 0.08, 8)
+      if (detail) f.archRing(trim, s, w / 2, w / 2 + 0.4, spring, 0.12, 8)
     }
   }
 
@@ -330,13 +330,13 @@ function build(detail: boolean) {
   const south = face([-100.5, SY(-100.5)], [EB.x0, SY(EB.x0)])
   const north = face([EB.x0, NY], [WB.x1, NY])
   for (const f of [south, north]) {
-    f.slab(trim, -0.1, f.L + 0.1, TERR - 0.55, TERR - 0.15, 0.25)      // cornice
+    f.slab(trim, -0.1, f.L + 0.1, TERR - 0.55, TERR - 0.15, 0.27)      // cornice
     if (f === south) f.slab(trim, 0, f.L, 0.35, 0.75, 0.12)            // plinth course
     // The balustrade: a solid parapet in the low model, rail on posts close up.
     if (!detail) f.slab(tuff, 0, f.L, TERR, PARA, -0.4)
     else {
       f.slab(tuff, 0, f.L, TERR, TERR + 0.25, -0.4)
-      f.slab(trim, 0, f.L, PARA - 0.18, PARA, -0.45)
+      f.slab(trim, 0, f.L, PARA - 0.18, PARA, -0.5)
       for (let s = 0.6; s < f.L - 0.3; s += 1.5) f.slab(tuff, s - 0.12, s + 0.12, TERR + 0.25, PARA - 0.18, -0.3)
     }
   }
@@ -363,7 +363,7 @@ function build(detail: boolean) {
     for (const f of [south, north]) {
       const s = f.at(px)
       f.arch(win, s, 8.2, 0.05, 3.4)
-      f.archRing(trim, s, 4.1, 4.75, 3.4, 0.1, detail ? 12 : 8)
+      f.archRing(trim, s, 4.1, 4.75, 3.4, 0.12, detail ? 12 : 8)
       if (f === north) continue
       // The pylons: tall square piers standing out from the river front.
       for (const e of [-1, 1]) {
@@ -405,10 +405,10 @@ function build(detail: boolean) {
     for (const f of [fs, fn]) {
       const s = f.L / 2
       f.arch(win, s, 7.4, 0.05, 3.6)
-      f.archRing(trim, s, 3.7, 4.3, 3.6, 0.1, detail ? 12 : 8)
+      f.archRing(trim, s, 3.7, 4.3, 3.6, 0.12, detail ? 12 : 8)
       f.slab(trim, -0.15, f.L + 0.15, 10.3, 10.75, 0.2)
       // Corner piers.
-      for (const c of [0.8, f.L - 0.8]) f.slab(tuff, c - 0.8, c + 0.8, 0, 10.3, 0.25)
+      for (const c of [0.8, f.L - 0.8]) f.slab(tuff, c - 0.8, c + 0.8, 0, 10.3, 0.33)
     }
     // Drum, cornice, dome.
     turned(tuff, d.x, d.y, [[6.0, 10.6], [6.0, 14.6]], detail ? 20 : 14)
@@ -441,8 +441,8 @@ function build(detail: boolean) {
     for (const f of [face([x0, SY(x0)], [x1, SY(x1)]), face([x1, NY], [x0, NY])]) {
       // Bronze ribbon facade: dark panels across the two upper storeys, glazed at the pavement.
       f.slab(brown, 0.3, f.L - 0.3, 3.6, 10.0, 0.15)
-      if (!detail) { f.panel(win, f.L / 2, f.L - 1.4, 4.2, 6.2, 0.2); f.panel(win, f.L / 2, f.L - 1.4, 7.2, 9.2, 0.2) }
-      else for (let s = 1.2; s < f.L - 1; s += 1.6) { f.panel(win, s + 0.6, 1.25, 4.2, 6.2, 0.2); f.panel(win, s + 0.6, 1.25, 7.2, 9.2, 0.2) }
+      if (!detail) { f.panel(win, f.L / 2, f.L - 1.4, 4.2, 6.2, 0.21); f.panel(win, f.L / 2, f.L - 1.4, 7.2, 9.2, 0.21) }
+      else for (let s = 1.2; s < f.L - 1; s += 1.6) { f.panel(win, s + 0.6, 1.25, 4.2, 6.2, 0.21); f.panel(win, s + 0.6, 1.25, 7.2, 9.2, 0.21) }
       f.panel(win, f.L / 2, f.L - 1.2, 0.3, 3.2, 0.06)
     }
     // The glazed top storey, set back.
@@ -463,13 +463,13 @@ function build(detail: boolean) {
     const fs = face([x0, y0], [x1, y0]), fn = face([x1, y1], [x0, y1]), fw = face([x0, y1], [x0, y0]), fe = face([x1, y0], [x1, y1])
     for (const f of [fs, fn, fw, fe]) {
       f.slab(trim, -0.15, f.L + 0.15, 11.2, 11.7, 0.3)
-      if (f === fs) f.slab(trim, 0, f.L, 0.35, 0.75, 0.12)
-      f.slab(trim, -0.05, f.L + 0.05, 7.6, 7.95, 0.15)
+      if (f === fs) f.slab(trim, 0.08, f.L - 0.08, 0.35, 0.75, 0.12)
+      f.slab(trim, -0.15, f.L + 0.15, 7.6, 7.92, 0.15)
       for (const c of [0.7, f.L - 0.7]) f.slab(tuff, c - 0.7, c + 0.7, 0, 11.2, 0.22)
     }
     // River front: the bridge arch and a row of windows over it.
     fs.arch(win, fs.L / 2, 8.4, 0.05, 3.0)
-    fs.archRing(trim, fs.L / 2, 4.2, 4.85, 3.0, 0.1, detail ? 12 : 8)
+    fs.archRing(trim, fs.L / 2, 4.2, 4.85, 3.0, 0.12, detail ? 12 : 8)
     for (const f of [fs, fn]) for (let i = 0; i < 5; i++) {
       const s = f.L / 2 + (i - 2) * 2.4
       if (detail) f.panel(win, s, 1.3, 8.5, 10.6)
@@ -489,7 +489,7 @@ function build(detail: boolean) {
       const yf = y, yb = y - ny * dd
       for (const xx of [x - w / 2, x + w / 2]) poly(cop, [[xx, yf, 12.7], [xx, yb, 13.9], [xx, yb, 14.6], [xx, yf, 14.6]], [xx < x ? -1 : 1, 0, 0])
       poly(tuff, [[x - w / 2, yf, 12.7], [x + w / 2, yf, 12.7], [x + w / 2, yf, 14.6], [x, yf, 15.3], [x - w / 2, yf, 14.6]], [0, ny, 0])
-      poly(win, [[x - w * 0.32, yf + ny * 0.05, 13.0], [x + w * 0.32, yf + ny * 0.05, 13.0], [x + w * 0.32, yf + ny * 0.05, 14.3], [x - w * 0.32, yf + ny * 0.05, 14.3]], [0, ny, 0])
+      poly(win, [[x - w * 0.32, yf + ny * 0.06, 13.0], [x + w * 0.32, yf + ny * 0.06, 13.0], [x + w * 0.32, yf + ny * 0.06, 14.3], [x - w * 0.32, yf + ny * 0.06, 14.3]], [0, ny, 0])
       for (const e of [-1, 1]) poly(cop, [[x + e * (w / 2 + 0.15), yf + ny * 0.1, 14.5], [x, yf + ny * 0.1, 15.4], [x, yb, 15.4], [x + e * (w / 2 + 0.15), yb, 14.5]], [e * 0.6, 0, 1])
     }
     const xs = detail ? [-112.6, -110.2, -107.8, -105.4, -103.0] : [-111.4, -108.3, -105.2]
@@ -524,7 +524,7 @@ function build(detail: boolean) {
     // River front: two storeys of windows, then the bridge arch.
     const sArch = fs.at(78.4)
     fs.arch(win, sArch, 6.6, 0.05, 3.3)
-    fs.archRing(trim, sArch, 3.3, 3.9, 3.3, 0.1, detail ? 12 : 8)
+    fs.archRing(trim, sArch, 3.3, 3.9, 3.3, 0.12, detail ? 12 : 8)
     const s0 = fs.at(65.2), s1 = fs.at(73.6)
     for (let i = 0; i < 2; i++) {
       const s = s0 + (s1 - s0) * (i + 0.5) / 2
@@ -546,17 +546,17 @@ function build(detail: boolean) {
     for (let i = 0; i < 4; i++) {
       const s = 0.6 + (fe.L - 1.2) * (i + 0.5) / 4
       fe.arch(win, s, 2.9, 0.05, 4.0)
-      if (detail) fe.archRing(trim, s, 1.45, 1.85, 4.0, 0.08, 8)
+      if (detail) fe.archRing(trim, s, 1.45, 1.85, 4.0, 0.12, 8)
     }
     // Street front: the big gateway beside the tower, and two arches.
     const sg = fn.at(80.0)
     fn.arch(win, sg, 4.6, 0.05, 5.0)
-    fn.archRing(trim, sg, 2.3, 2.9, 5.0, 0.1, detail ? 10 : 8)
+    fn.archRing(trim, sg, 2.3, 2.9, 5.0, 0.12, detail ? 10 : 8)
     for (const x of [74.0, 69.0]) fn.arch(win, fn.at(x), 3.0, 0.05, 3.8)
     // The brown metal hipped roof, a monitor on top, a chimney.
     hip(brown, x0 - 0.3, x1 + 0.3, SY(x1) - 0.3, yN + 0.3, 11.5, 16.4, 1.2)
     box(brown, 70.5, 77.0, -9.5, 2.5, 15.4, 17.0)
-    box(tuff, 72.6, 73.6, 1.5, 2.5, 15.0, 18.4)
+    box(tuff, 72.6, 73.6, 1.5, 2.56, 15.0, 18.4)
     if (detail) box(tuff, 79.5, 80.3, -3.0, -2.2, 14.0, 17.4)
   }
 
@@ -572,22 +572,22 @@ function build(detail: boolean) {
     const faces = [face([cx0, cy0], [cx1, cy0]), face([cx1, cy0], [cx1, cy1]), face([cx1, cy1], [cx0, cy1]), face([cx0, cy1], [cx0, cy0])]
     faces.forEach((f, k) => {
       // Clock dial: a pale disc in a dark ring.
-      f.disc(win, h, 24.2, 1.25, 0.05, detail ? 20 : 14)
-      f.disc(trim, h, 24.2, 1.05, 0.09, detail ? 20 : 14)
+      f.disc(win, h, 24.2, 1.25, 0.06, detail ? 20 : 14)
+      f.disc(trim, h, 24.2, 1.05, 0.12, detail ? 20 : 14)
       if (detail) {
-        f.panel(win, h, 0.12, 24.2, 25.0, 0.12)
-        f.panel(win, h + 0.25, 0.5, 24.15, 24.27, 0.12)
+        f.panel(win, h, 0.12, 24.2, 25.0, 0.18)
+        f.panel(win, h + 0.25, 0.5, 24.15, 24.27, 0.18)
         // Corbel band under the clock stage and slit windows.
         for (let i = 0; i < 5; i++) f.slab(tower, 0.7 + i * (f.L - 1.4) / 4 - 0.25, 0.7 + i * (f.L - 1.4) / 4 + 0.25, 13.4, 14.4, 0.25)
         f.slab(tower, 0.2, f.L - 0.2, 14.4, 14.8, 0.3)
         f.panel(win, h, 0.7, 16.0, 17.6)
       } else f.slab(tower, 0.2, f.L - 0.2, 13.6, 14.6, 0.25)
-      f.arch(win, h, 0.8, 9.0, 9.8, 0.05, 6)
+      f.arch(win, h, 0.8, 9.0, 9.8, 0.06, 6)
       if (k === 0) {
         // The tide gauge, halfway up the river face.
         f.panel(win, h, 1.9, 19.7, 21.9, 0.06)
-        f.panel(trim, h, 1.5, 19.95, 21.65, 0.1)
-        if (detail) for (const z of [20.5, 21.1]) f.panel(win, h, 1.5, z, z + 0.08, 0.12)
+        f.panel(trim, h, 1.5, 19.95, 21.65, 0.12)
+        if (detail) for (const z of [20.5, 21.1]) f.panel(win, h, 1.5, z, z + 0.08, 0.18)
       }
       if (k === 2) f.arch(win, h, 1.8, 0.05, 2.0)
     })
@@ -595,7 +595,7 @@ function build(detail: boolean) {
     turned(tower, x, y, [[1.95, 27.5], [1.95, 30.1]], 8)
     const nl = 8
     for (let i = 0; i < nl; i++) {
-      const a = i * 2 * Math.PI / nl, c: XY = [x + 1.84 * Math.cos(a), y + 1.84 * Math.sin(a)], t: XY = [-Math.sin(a), Math.cos(a)]
+      const a = i * 2 * Math.PI / nl, c: XY = [x + 1.862 * Math.cos(a), y + 1.862 * Math.sin(a)], t: XY = [-Math.sin(a), Math.cos(a)]
       poly(win, [[c[0] - t[0] * 0.35, c[1] - t[1] * 0.35, 28.1], [c[0] + t[0] * 0.35, c[1] + t[1] * 0.35, 28.1], [c[0] + t[0] * 0.35, c[1] + t[1] * 0.35, 29.6], [c[0] - t[0] * 0.35, c[1] - t[1] * 0.35, 29.6]], [Math.cos(a), Math.sin(a), 0])
     }
     turned(trim, x, y, [[1.95, 30.1], [2.3, 30.3], [2.3, 30.55]], 8)
@@ -625,7 +625,7 @@ function build(detail: boolean) {
         for (let i = 0; i <= n; i++) { const t = Math.PI * i / n; pts.push([xx, (y0 + y1) / 2 - (y1 - y0) / 2 * Math.cos(t), TERR + 2.0 + 0.9 * Math.sin(t)]) }
         poly(tuff, pts, [xx === m0 ? -1 : 1, 0, 0])
       }
-      if (detail) for (const xx of [a + 1.8, b - 1.8]) { poly(win, [[xx - 0.6, y0 - 0.03, TERR + 0.2], [xx + 0.6, y0 - 0.03, TERR + 0.2], [xx + 0.6, y0 - 0.03, TERR + 2.1], [xx - 0.6, y0 - 0.03, TERR + 2.1]], [0, -1, 0]) }
+      if (detail) for (const xx of [a + 1.8, b - 1.8]) { poly(win, [[xx - 0.6, y0 - 0.06, TERR + 0.2], [xx + 0.6, y0 - 0.06, TERR + 0.2], [xx + 0.6, y0 - 0.06, TERR + 2.1], [xx - 0.6, y0 - 0.06, TERR + 2.1]], [0, -1, 0]) }
       void yc
     }
     // The west hall's brown roof between the gateway's pylons.
