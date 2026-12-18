@@ -1,0 +1,118 @@
+{
+  "id": "hamburg-st-jacobi",
+  "file": "models/hamburg-st-jacobi.glb",
+  "detail": "models/hamburg-st-jacobi.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-st-jacobi.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick-gothic",
+    "spire",
+    "tower",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg St. Jacobi v. SO",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_St._Jacobi_v._SO.jpg",
+      "author": "Johan Bakker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Jacobi (Hamburg-Altstadt).11866.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Jacobi_(Hamburg-Altstadt).11866.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "St. Jacobi (Hamburg-Altstadt).hf.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Jacobi_(Hamburg-Altstadt).hf.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "St. Jacobi (Hamburg-Altstadt).Kirchhof.11866.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Jacobi_(Hamburg-Altstadt).Kirchhof.11866.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg 20260815 St. Petri Aussicht 25",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Petri_Aussicht_25.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "St. Jacobi - Hamburg-Altstadt",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Jacobi_-_Hamburg-Altstadt.jpg",
+      "author": "Jean11",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg - Hauptkirche St. Jacobi (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Hauptkirche_St._Jacobi_(1).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "St. Jacobi Hamburg Turm",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Jacobi_Hamburg_Turm.jpg",
+      "author": "Oursana",
+      "license": "CC0"
+    },
+    {
+      "title": "Hh-st-jacobi",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-st-jacobi.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Highflyer HP L4740",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Highflyer_HP_L4740.JPG",
+      "author": "Alchemist-hp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg, Kirche Sankt Jacobi, Anbau",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Kirche_Sankt_Jacobi,_Anbau.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "LGV Hamburg orthophoto (DOP 2024)",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap: Hauptkirche St. Jacobi and its building parts",
+      "url": "https://www.openstreetmap.org/way/142944360",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Hauptkirche St. Jacobi (Hamburg), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Hauptkirche_St._Jacobi_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
