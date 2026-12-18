@@ -168,13 +168,13 @@ function build(detail: boolean) {
     }
     /** A Renaissance cross window: glazing in a sandstone frame with a small pediment; mullion and transom in the detail model. */
     const cross = (s: number, w: number, h0: number, h1: number, lights = 2) => {
-      quad(win, s, w, h0, h1, 0.09)
+      quad(win, s, w, h0, h1, 0.12)
       quad(sand, s, w + 0.5, h1, h1 + 0.35, 0.1)
       if (detail) block(sand, s, w + 0.4, h0 - 0.22, h0, 0.14)
       else quad(sand, s, w + 0.4, h0 - 0.22, h0, 0.1)
       if (detail) {
-        for (let i = 1; i < lights; i++) quad(sand, s - w / 2 + (w * i) / lights, 0.14, h0, h1, 0.11)
-        quad(sand, s, w, h0 + (h1 - h0) * 0.68 - 0.06, h0 + (h1 - h0) * 0.68 + 0.06, 0.11)
+        for (let i = 1; i < lights; i++) quad(sand, s - w / 2 + (w * i) / lights, 0.14, h0, h1, 0.18)
+        quad(sand, s, w, h0 + (h1 - h0) * 0.68 - 0.06, h0 + (h1 - h0) * 0.68 + 0.06, 0.18)
         for (const sg of [-1, 1]) quad(sand, s + sg * (w / 2 + 0.1), 0.2, h0, h1, 0.1)
         // The pediment's scroll top, as a low stepped block.
         block(sand, s, w * 0.6, h1 + 0.35, h1 + 0.65, 0.12)
@@ -182,17 +182,19 @@ function build(detail: boolean) {
     }
     /** A ground floor arcade window: a big round arch in a sandstone archivolt with imposts. */
     const arcade = (s: number, w: number, h0: number, spring: number, door = false) => {
-      arched(door ? sand : win, s, w, h0, spring, 0.08)
-      if (door) arched(win, s, w - 0.6, h0, spring, 0.1)
-      archBand(sand, s, w, spring, 0.45, 0.12)
-      for (const sg of [-1, 1]) if (detail) block(sand, s + sg * (w / 2 + 0.22), 0.44, h0, spring, 0.12, null)
-      else quad(sand, s + sg * (w / 2 + 0.22), 0.44, h0, spring, 0.1)
+      arched(door ? sand : win, s, w, h0, spring, 0.12)
+      // The door's glazing starts over the plinth, which hid its foot.
+      if (door) arched(win, s, w - 0.6, Math.max(h0, 1.0), spring, 0.18)
+      // Archivolt and imposts reach over the neighbours' windows: 6 cm in front of them.
+      archBand(sand, s, w, spring, 0.45, 0.18)
+      for (const sg of [-1, 1]) if (detail) block(sand, s + sg * (w / 2 + 0.22), 0.44, h0, spring, 0.18, null)
+      else quad(sand, s + sg * (w / 2 + 0.22), 0.44, h0, spring, 0.18)
     }
     /** Three round-arched windows of the third floor. */
     const triplet = (s: number, w: number) => {
       const lw = w / 3 - 0.18
       for (let i = -1; i <= 1; i++) {
-        arched(win, s + i * (w / 3), lw, FLOORS.f3[0], FLOORS.f3[1] - lw / 2, 0.09)
+        arched(win, s + i * (w / 3), lw, FLOORS.f3[0], FLOORS.f3[1] - lw / 2, 0.12)
         if (detail) archBand(sand, s + i * (w / 3), lw, FLOORS.f3[1] - lw / 2, 0.14, 0.11)
       }
       quad(sand, s, w + 0.2, FLOORS.f3[0] - 0.18, FLOORS.f3[0], 0.1)
@@ -211,8 +213,8 @@ function build(detail: boolean) {
     f.block(sand, f.L / 2, f.L + 0.2, E - 0.45, E, 0.3)
     if (detail) {
       // The grey sandstone stripes in the brick, and the arcade's banding.
-      for (let h = GF + 0.8; h < E - 0.8; h += 0.9) f.quad(sand, f.L / 2, f.L - 0.02, h, h + 0.16, 0.03)
-      for (let h = 1.6; h < GF - 0.6; h += 0.8) f.quad(sand, f.L / 2, f.L - 0.02, h, h + 0.22, 0.03)
+      for (let h = GF + 0.8; h < E - 0.8; h += 0.9) f.quad(sand, f.L / 2, f.L - 0.02, h, h + 0.16, 0.06)
+      for (let h = 1.6; h < GF - 0.6; h += 0.8) f.quad(sand, f.L / 2, f.L - 0.02, h, h + 0.22, 0.06)
     }
   }
   fE.quad(brick, fE.L / 2, fE.L, E - 0.6, E, 0.02)
@@ -372,12 +374,13 @@ function build(detail: boolean) {
       if (detail) {
         // The vault's ribs across the span, every 2.5 m along it.
         const ys = strip.map((p) => p[1]), y0 = Math.min(...ys), y1 = Math.max(...ys)
-        for (let y = y0 + 1.2; y < y1 - 0.5; y += 2.5) poly(slate, [[xa, y - 0.08, za + 0.05], [xb, y - 0.08, zb + 0.05], [xb, y + 0.08, zb + 0.05], [xa, y + 0.08, za + 0.05]], [0, 0, 1])
+        for (let y = y0 + 1.2; y < y1 - 0.5; y += 2.5) poly(slate, [[xa, y - 0.08, za + 0.08], [xb, y - 0.08, zb + 0.08], [xb, y + 0.08, zb + 0.08], [xa, y + 0.08, za + 0.08]], [0, 0, 1])
       }
       // End walls where the strip meets the slate ring along y.
       strip.forEach((a, i) => {
         const b = strip[(i + 1) % strip.length]
         if (Math.abs(a[0] - b[0]) < 1e-6) return
+        if ([a, b].every((p) => Math.abs((NE[0] - D[0]) * (p[1] - D[1]) - (NE[1] - D[1]) * (p[0] - D[0])) < 1e-3 * Math.hypot(NE[0] - D[0], NE[1] - D[1]))) return
         poly(glass, [[a[0], a[1], base], [b[0], b[1], base], [b[0], b[1], z(b[0])], [a[0], a[1], z(a[0])]], [b[1] - a[1], a[0] - b[0], 0])
       })
     }
@@ -413,14 +416,14 @@ function build(detail: boolean) {
       turned(sand, p[0], p[1], [[0.22, E + v * h], [0.22, E + v * h + 0.5], [0.02, E + v * h + 1.3]], 4, Math.PI / 4)
     }
     // Windows: three in the lower stage, two above, a round one at the top.
-    for (const k of [-1, 0, 1]) f.arched(win, s + k * w * 0.24, w * 0.13, E + 0.5, E + h * 0.26 - w * 0.065, 0.06)
-    for (const k of [-0.5, 0.5]) f.arched(win, s + k * w * 0.24, w * 0.12, E + h * 0.38, E + h * 0.55 - w * 0.06, 0.06)
-    poly(win, Array.from({ length: 8 }, (_, i) => f.P(s + 0.45 * Math.cos(Math.PI * i / 4), E + h * 0.76 + 0.45 * Math.sin(Math.PI * i / 4), 0.06)), f.N)
+    for (const k of [-1, 0, 1]) f.arched(win, s + k * w * 0.24, w * 0.13, E + 0.5, E + h * 0.26 - w * 0.065, 0.12)
+    for (const k of [-0.5, 0.5]) f.arched(win, s + k * w * 0.24, w * 0.12, E + h * 0.38, E + h * 0.55 - w * 0.06, 0.12)
+    poly(win, Array.from({ length: 8 }, (_, i) => f.P(s + 0.45 * Math.cos(Math.PI * i / 4), E + h * 0.76 + 0.45 * Math.sin(Math.PI * i / 4), 0.12)), f.N)
     if (detail) {
       for (const [v, u] of [[0.3, 0.5], [0.6, 0.37], [0.86, 0.25]]) f.quad(sand, s, 2 * u * w, E + v * h - 0.2, E + v * h, 0.07)
       for (let v = 0.08; v < 0.97; v += 0.11) {
         const u = v < 0.3 ? 0.5 : v < 0.6 ? 0.37 : v < 0.86 ? 0.25 : 0.12
-        f.quad(sand, s, 2 * u * w - 0.04, E + v * h, E + v * h + 0.14, 0.03)
+        f.quad(sand, s, 2 * u * w - 0.04, E + v * h, E + v * h + 0.14, 0.06)
       }
     }
     // The cross roof behind it, back to the ridge.
@@ -462,7 +465,7 @@ function build(detail: boolean) {
       const ff = face([cx + R * c[0] + c[1] * half, cy + R * c[1] - c[0] * half], [cx + R * c[0] - c[1] * half, cy + R * c[1] + c[0] * half])
       // Skip the faces turned into the building.
       if (inside([cx + (R + 0.3) * c[0], cy + (R + 0.3) * c[1]])) continue
-      for (const [a, b] of [FLOORS.f1, FLOORS.f2, FLOORS.f3]) if (a > h0) ff.arched(win, half, half * 1.1, a, b - half * 0.55, 0.03, detail ? 6 : 3)
+      for (const [a, b] of [FLOORS.f1, FLOORS.f2, FLOORS.f3]) if (a > h0) ff.arched(win, half, half * 1.1, a, b - half * 0.55, 0.04, detail ? 6 : 3)
       if (detail) ff.arched(win, half, half * 0.6, shaftTop + 0.18 * H, shaftTop + 0.26 * H, 0.18, 3)
     }
   }
@@ -479,15 +482,15 @@ function build(detail: boolean) {
     // The stage under the clock, rising from the roof, and the clock stage.
     copper.loft([sq(18.5), sq(23.0)])
     copper.loft([sq(23.0), sq(23.2, 1.08), sq(25.6, 1.08), sq(25.8, 1.15)])
-    poly(copper, sq(25.8, 1.15), [0, 0, -1])
+    poly(copper, sq(25.8, 1.15), [0, 0, 1])
     const faces = [face([cx - hw, cy - hw], [cx + hw, cy - hw]), face([cx + hw, cy - hw], [cx + hw, cy + hw]), face([cx + hw, cy + hw], [cx - hw, cy + hw]), face([cx - hw, cy + hw], [cx - hw, cy - hw])]
     for (const f of faces) {
-      f.arched(win, hw, 0.8, 21.5, 22.4, 0.04)
+      f.arched(win, hw, 0.8, 21.5, 22.4, 0.06)
       // The dial, black with gilt hands, on the clock stage.
-      const dd = 0.15
+      const dd = 0.16
       poly(slate, Array.from({ length: seg }, (_, i) => f.P(hw + 0.6 * Math.cos(2 * Math.PI * i / seg), 24.25 + 0.6 * Math.sin(2 * Math.PI * i / seg), dd)), f.N)
       if (detail) {
-        f.quad(sand, hw, 0.08, 24.25, 24.75, dd + 0.03); f.quad(sand, hw + 0.18, 0.36, 24.2, 24.3, dd + 0.03)
+        f.quad(sand, hw, 0.08, 24.25, 24.75, dd + 0.06); f.quad(sand, hw + 0.18, 0.36, 24.2, 24.3, dd + 0.06)
         f.block(copper, hw, 2.0 * hw, 20.9, 21.2, 0.25)
         for (let i = 0; i < 7; i++) f.block(copper, 0.4 + i * (2 * hw - 0.8) / 6, 0.08, 20.3, 20.9, 0.22, null)
       }
@@ -502,7 +505,7 @@ function build(detail: boolean) {
     if (detail) for (let k = 0; k < 8; k++) {
       const ang = (2 * Math.PI * k) / 8 + Math.PI / 8 * 2, R = 0.55 * Math.cos(Math.PI / 8) + 0.02, c: XY = [Math.cos(ang), Math.sin(ang)], half = 0.55 * Math.sin(Math.PI / 8)
       const ff = face([cx + R * c[0] + c[1] * half, cy + R * c[1] - c[0] * half], [cx + R * c[0] - c[1] * half, cy + R * c[1] + c[0] * half])
-      ff.arched(win, half, half * 1.2, 27.6, 28.3, 0.02, 3)
+      ff.arched(win, half, half * 1.2, 27.6, 28.3, 0.04, 3)
     }
   }
 
@@ -513,7 +516,7 @@ function build(detail: boolean) {
     const ring: XY[] = [f.P(s - w / 2, 0, -set), f.P(s + w / 2, 0, -set), f.P(s + w / 2, 0, -set - dep), f.P(s - w / 2, 0, -set - dep)].map((p): XY => [p[0], p[1]])
     const ccw = ((ring[1][0] - ring[0][0]) * (ring[2][1] - ring[0][1]) - (ring[1][1] - ring[0][1]) * (ring[2][0] - ring[0][0])) > 0 ? ring : [...ring].reverse()
     prism(copper, ccw, h0 - 0.8, h1, null)
-    poly(win, [f.P(s - w / 2 + 0.3, h0 + 0.15, -set + 0.04), f.P(s + w / 2 - 0.3, h0 + 0.15, -set + 0.04), f.P(s + w / 2 - 0.3, h1 - 0.25, -set + 0.04), f.P(s - w / 2 + 0.3, h1 - 0.25, -set + 0.04)], f.N)
+    poly(win, [f.P(s - w / 2 + 0.3, h0 + 0.15, -set + 0.06), f.P(s + w / 2 - 0.3, h0 + 0.15, -set + 0.06), f.P(s + w / 2 - 0.3, h1 - 0.25, -set + 0.06), f.P(s - w / 2 + 0.3, h1 - 0.25, -set + 0.06)], f.N)
     const c = f.P(s, 0, -set - dep / 2)
     const prof: [number, number][] = detail ? [[1.15, 0], [1.0, 0.25], [0.7, 0.55], [0.4, 0.75], [0.15, 0.9], [0.03, 1]] : [[1.12, 0], [0.75, 0.5], [0.3, 0.8], [0.03, 1]]
     const H = 1.3

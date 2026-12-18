@@ -135,7 +135,7 @@ function build(detail: boolean) {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], o: XY = [t[1], -t[0]]
     const P = (s: number, h: number, d = 0): V3 => [a[0] + t[0] * s + o[0] * d, a[1] + t[1] * s + o[1] * d, h]
     const N: V3 = [o[0], o[1], 0]
-    const quad = (part: Part, s: number, w: number, h0: number, h1: number, d = 0.05) =>
+    const quad = (part: Part, s: number, w: number, h0: number, h1: number, d = 0.06) =>
       poly(part, [P(s - w / 2, h0, d), P(s + w / 2, h0, d), P(s + w / 2, h1, d), P(s - w / 2, h1, d)], N)
     /** A round-headed shape: jambs from h0 to the springing, then a semicircle. */
     const arch = (s: number, w: number, h0: number, spring: number, d: number, n = detail ? 8 : 5): V3[] => {
@@ -145,9 +145,10 @@ function build(detail: boolean) {
     }
     const arched = (part: Part, s: number, w: number, h0: number, spring: number, d = 0.08) => poly(part, arch(s, w, h0, spring, d), N)
     /** A block standing out of the wall. */
-    const block = (part: Part, s: number, w: number, h0: number, h1: number, d: number, top: Part | null = part) => {
+    const block = (part: Part, s: number, w: number, h0: number, h1: number, d: number, top: Part | null = part, back = false) => {
       const [p, q] = [s - w / 2, s + w / 2]
       poly(part, [P(p, h0, d), P(q, h0, d), P(q, h1, d), P(p, h1, d)], N)
+      if (back) poly(part, [P(p, h0, 0), P(q, h0, 0), P(q, h1, 0), P(p, h1, 0)], [-N[0], -N[1], 0])
       poly(part, [P(p, h0, 0), P(p, h0, d), P(p, h1, d), P(p, h1, 0)], [-t[0], -t[1], 0])
       poly(part, [P(q, h0, 0), P(q, h0, d), P(q, h1, d), P(q, h1, 0)], [t[0], t[1], 0])
       if (top) poly(top, [P(p, h1, 0), P(q, h1, 0), P(q, h1, d), P(p, h1, d)], [0, 0, 1])
@@ -158,15 +159,15 @@ function build(detail: boolean) {
      */
     const window = (s: number, w: number, h0: number, spring: number, onRender: boolean) => {
       if (onRender || detail) {
-        const n = detail ? 8 : 5, R = 0.22, oo = arch(s, w + 2 * R, h0, spring, 0.07, n), ii = arch(s, w, h0, spring, 0.07, n)
+        const n = detail ? 8 : 5, R = 0.22, oo = arch(s, w + 2 * R, h0, spring, 0.18, n), ii = arch(s, w, h0, spring, 0.18, n)
         for (let k = 2; k < oo.length - 1; k++) poly(brick, [oo[k], oo[k + 1], ii[k + 1], ii[k]], N)
-        if (onRender) for (const sg of [-1, 1]) quad(brick, s + sg * (w / 2 + R / 2), R, h0, spring, 0.07)
+        if (onRender) for (const sg of [-1, 1]) quad(brick, s + sg * (w / 2 + R / 2), R, h0, spring, 0.18)
       }
-      arched(win, s, w, h0, spring, 0.09)
+      arched(win, s, w, h0, spring, 0.18)
       if (detail) {
-        block(render, s, w + 0.3, h0 - 0.18, h0, 0.16)
-        quad(render, s, 0.1, h0, spring, 0.11)
-        quad(render, s, w, spring - 0.05, spring + 0.05, 0.11)
+        block(render, s, w + 0.3, h0 - 0.18, h0, 0.2)
+        quad(render, s, 0.1, h0, spring, 0.24)
+        quad(render, s, w, spring - 0.05, spring + 0.05, 0.24)
       }
     }
     return { L, t, o, P, N, quad, arch, arched, block, window }
@@ -181,17 +182,17 @@ function build(detail: boolean) {
   /** The facade of one front: brick piers, rendered top storey and frieze, the windows of each bay. */
   function front(f: ReturnType<typeof face>, bays: number[], floors: number[], skipRender: [number, number][] = [], r0 = 6.95) {
     // The frieze under the eaves.
-    f.quad(render, f.L / 2, f.L, 10.55, EAVE - 0.2, 0.04)
+    f.quad(render, f.L / 2, f.L, 10.55, EAVE - 0.2, 0.12)
     f.block(render, f.L / 2, f.L + 0.3, EAVE - 0.2, EAVE, 0.18)
     for (const s of bays) {
       if (skipRender.some(([a, b]) => s > a && s < b)) continue
       // Render panels: the spandrel over the first floor and the top storey.
-      f.quad(render, s, W + 0.9, r0, 10.55, 0.04)
+      f.quad(render, s, W + 0.9, r0, 10.55, 0.12)
       for (const k of floors) f.window(s, W, FL[k][0], FL[k][1], FL[k][0] > r0)
     }
     if (detail) {
       // The dark glazed bands of the brickwork, every few courses.
-      for (let h = 0.6; h < 10.4; h += 0.95) f.quad(slate, f.L / 2, f.L - 0.02, h, h + 0.2, 0.025)
+      for (let h = 0.6; h < 10.4; h += 0.95) f.quad(slate, f.L / 2, f.L - 0.02, h, h + 0.2, 0.06)
       // A granite plinth.
       f.block(render, f.L / 2, f.L + 0.1, 0, 0.6, 0.12)
     }
@@ -215,7 +216,7 @@ function build(detail: boolean) {
     // All brick (photo 2971), its windows in brick arches.
     for (const k of [0, 1, 2]) front.window(front.L / 2, 1.1, FL[k][0], FL[k][1], false)
     for (const sd of [sideS, sideN]) for (const k of [1, 2]) sd.window(sd.L / 2, 0.6, FL[k][0] + 0.2, FL[k][1], false)
-    if (detail) for (const sd of [front, sideS, sideN]) for (let h = 0.6; h < EAVE - 0.4; h += 0.95) sd.quad(slate, sd.L / 2, sd.L - 0.02, h, h + 0.2, 0.025)
+    if (detail) for (const sd of [front, sideS, sideN]) for (let h = 0.6; h < EAVE - 0.4; h += 0.95) sd.quad(slate, sd.L / 2, sd.L - 0.02, h, h + 0.2, 0.06)
     // The copper dormer storey over the bay, its window, and the bell roof.
     const top = 13.4
     prism(copper, CCW.map(([x, y]): XY => [x + 0.15 * Math.sign(x - XW + 0.5), y]), EAVE, top, null)
@@ -279,11 +280,11 @@ function build(detail: boolean) {
     if (detail) {
       inner.forEach((a, i) => {
         const b = inner[(i + 1) % inner.length], f = face(a, b)
-        f.block(slate, f.L / 2, f.L, DECK + 0.75, DECK + 0.85, 0.05)
-        for (let k = 0; k <= Math.round(f.L / 0.5); k++) f.block(slate, (f.L * k) / Math.round(f.L / 0.5), 0.05, DECK, DECK + 0.8, 0.05, null)
+        f.block(slate, f.L / 2, f.L, DECK + 0.76, DECK + 0.86, 0.05, slate, true)
+        for (let k = 0; k <= Math.round(f.L / 0.5); k++) f.block(slate, (f.L * k) / Math.round(f.L / 0.5), 0.05, DECK, DECK + 0.8, 0.05, null, true)
       })
     } else {
-      inner.forEach((a, i) => { const b = inner[(i + 1) % inner.length], f = face(a, b); f.block(slate, f.L / 2, f.L, DECK, DECK + 0.6, 0.12) })
+      inner.forEach((a, i) => { const b = inner[(i + 1) % inner.length], f = face(a, b); f.block(slate, f.L / 2, f.L, DECK, DECK + 0.6, 0.12, slate, true) })
     }
   }
   // Chimneys (DOP): north and south on the WSW half, one on the annex.
@@ -298,16 +299,16 @@ function build(detail: boolean) {
     const d = 1.4, h0 = EAVE + 0.25, h1 = h0 + 1.3
     const xf = x, xb = x - dir * d
     const ring: XY[] = dir > 0 ? rect(xb, xf, y - w / 2, y + w / 2) : rect(xf, xb, y - w / 2, y + w / 2)
-    prism(copper, ring, EAVE - 0.4, h1, null)
+    prism(copper, ring, EAVE, h1, null)
     const f = dir > 0 ? face([xf, y - w / 2], [xf, y + w / 2]) : face([xf, y + w / 2], [xf, y - w / 2])
-    if (w > 1.6) { for (const sg of [-1, 1]) f.quad(win, w / 2 + sg * w / 4, w / 2 - 0.35, h0 + 0.1, h1 - 0.25, 0.05) } else f.quad(win, w / 2, w - 0.5, h0 + 0.1, h1 - 0.25, 0.05)
+    if (w > 1.6) { for (const sg of [-1, 1]) f.quad(win, w / 2 + sg * w / 4, w / 2 - 0.35, h0 + 0.1, h1 - 0.25) } else f.quad(win, w / 2, w - 0.5, h0 + 0.1, h1 - 0.25)
     if (detail) f.quad(render, w / 2, w, h0 - 0.15, h0 + 0.1, 0.07)
     bell((xf + xb) / 2, y, d / 2 + 0.05, w / 2 + 0.05, h1, 1.1, true)
   }
-  dormer(XE + 0.05, -0.3, 1, 2.0)
-  dormer(XE + 0.05, -3.8, 1, 1.4)
-  dormer(XW - 0.05, 3.85, -1, 1.3)
-  dormer(XW - 0.05, -3.7, -1, 1.3)
+  dormer(XE + 0.06, -0.3, 1, 2.0)
+  dormer(XE + 0.06, -3.8, 1, 1.4)
+  dormer(XW - 0.06, 3.85, -1, 1.3)
+  dormer(XW - 0.06, -3.7, -1, 1.3)
 
   // ===== The corner turret ====================================================
   {
@@ -326,13 +327,13 @@ function build(detail: boolean) {
     }
     dial(0, 12.0, 0.5, slate, 0.06)
     dial(Math.PI / 2, 12.0, 0.32, win, 0.06)
-    if (detail) { dial(0, 12.0, 0.42, render, 0.09); dial(0, 12.0, 0.08, slate, 0.12) }
+    if (detail) { dial(0, 12.0, 0.42, render, 0.12); dial(0, 12.0, 0.08, slate, 0.18) }
     for (const ang of [0.35, 1.2]) for (const [h0, h1] of [[5.0, 6.4], [8.4, 9.8], [11.2, 11.6]] as [number, number][]) {
       const c: XY = [Math.cos(ang), Math.sin(ang)], R = TR + 0.04
       const f = face([TX + R * c[0] + c[1] * 0.25, TY + R * c[1] - c[0] * 0.25], [TX + R * c[0] - c[1] * 0.25, TY + R * c[1] + c[0] * 0.25])
       if (h1 - h0 > 1) f.arched(win, 0.25, 0.42, h0, h1 - 0.21, 0.02)
     }
-    if (detail) for (let h = 5.0; h < 10.3; h += 0.95) turned(slate, TX, TY, [[TR + 0.02, h], [TR + 0.02, h + 0.2]])
+    if (detail) for (let h = 5.0; h < 10.3; h += 0.95) turned(slate, TX, TY, [[TR + 0.06, h], [TR + 0.06, h + 0.2]])
   }
 
   // ===== The annex and the tip block =========================================
@@ -346,15 +347,21 @@ function build(detail: boolean) {
     const rw: V3 = [XE, yR0, AR], re: V3 = [12.25, yR1, AR]
     poly(roof, [sw, se, re], [0, -1, 1]); poly(roof, [sw, re, rw], [0, -1, 1])
     poly(roof, [nw, rw, re], [0, 1, 1]); poly(roof, [nw, re, ne], [0, 1, 1])
-    poly(roof, [sw, se, ne, nw], [0, 0, -1])
+    // The roof as a 15 cm slab: sloped undersides and a fascia round the eaves and the ENE verge,
+    // so the overhang is closed where it runs past the gable.
+    const dn = (p: V3): V3 => [p[0], p[1], p[2] - 0.15]
+    poly(roof, [sw, se, re].map(dn), [0, 1, -1]); poly(roof, [sw, re, rw].map(dn), [0, 1, -1])
+    poly(roof, [nw, rw, re].map(dn), [0, -1, -1]); poly(roof, [nw, re, ne].map(dn), [0, -1, -1])
+    poly(roof, [sw, se, dn(se), dn(sw)], [0, -1, 0]); poly(roof, [nw, ne, dn(ne), dn(nw)], [0, 1, 0])
+    poly(roof, [se, re, dn(re), dn(se)], [1, 0, 0]); poly(roof, [re, ne, dn(ne), dn(re)], [1, 0, 0])
     // The ENE gable wall.
     const g = face([11.96, -7.41], [12.11, 1.49])
     poly(brick, [g.P(0, AE), g.P(g.L, AE), g.P(yR1 + 7.41, AR)], g.N)
     // Its windows: two pairs over the ground floor, two in the gable, the wide shuttered door.
     for (const s of [2.2, 3.3, 5.6, 6.7]) g.quad(win, s, 0.85, 3.0, 4.0)
-    for (const s of [3.6, 5.3]) g.quad(win, s, 0.8, 5.0, 5.9)
+    for (const s of [3.6, 5.3]) if (detail) { g.quad(win, s, 0.8, 5.0, AE - 0.1); g.quad(win, s, 0.8, AE + 0.15, 5.9) } else g.quad(win, s, 0.8, 5.0, 5.9)
     g.quad(win, 7.6, 1.6, 0, 2.5)
-    if (detail) { g.quad(roof, 7.6 - 1.25, 0.8, 0.05, 2.5, 0.07); g.quad(roof, 7.6 + 1.25, 0.8, 0.05, 2.5, 0.07); g.block(render, g.L / 2, g.L, AE - 0.1, AE + 0.15, 0.1) }
+    if (detail) { g.quad(roof, 7.6 - 1.25, 0.8, 0.05, 2.5, 0.07); g.quad(roof, (8.45 + g.L - 0.03) / 2, g.L - 0.03 - 8.45, 0.05, 2.5, 0.07); g.block(render, g.L / 2, g.L, AE - 0.1, AE + 0.15, 0.1) }
     // The long walls: a row of small windows on each.
     const as = face([XE, YS(XE)], [11.9, -7.41]), an = face([12.11, 1.49], [XE, YN(XE)])
     for (const f of [as, an]) for (let s = 1.5; s < f.L - 1; s += 1.6) { f.quad(win, s, 0.7, 3.1, 4.2); if (detail || f === as) f.quad(win, s, 0.7, 1.0, 2.2) }
