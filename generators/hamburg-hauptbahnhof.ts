@@ -37,23 +37,20 @@
  * beyond them, the glass roof on branching columns before the west portal and
  * the ridged canopy round the Keksdose.
  *
- * Signs. The station carries no large DB logo: no photo of any front shows one
- * on the roof, the gables or the towers. The logo hangs, small, in three places:
- * - West porch (Spitalerstraße): a blue band across the arch with the logo,
- *   "Hamburg Hauptbahnhof" and the S and U signs (Llez, 2026; it replaced the
- *   white band and the neon "Wandelhalle" sign of photos up to 2019).
- * - East porch (Kirchenallee), under the middle arched roof: a blue band with
- *   a white DB panel at each end (JIP, 2015; the band also in Klack, 2022).
- * - White cuffs round six columns of the east canopies (Klack 2022, Bahnfrend
- *   2019); High LOD only.
- * All are drawn 1.3 times their size (the west logo is about 0.5 m high, the
- * east panels 1.0 x 0.7 m). The low model has both bands and their logos,
- * the High LOD also the name and the S and U. Left out: the S and U signs' own
- * green and light blue (drawn white), the east band's yellow field, clock and
- * arrows, and the small second line of the west one.
+ * Signs. One only, at the main entrance: on the west porch (Spitalerstraße) a
+ * blue band across the arch with the DB logo, "Hamburg Hauptbahnhof" and the S
+ * and U signs (Llez, 2026; it replaced the white band and the neon
+ * "Wandelhalle" sign of photos up to 2019). It is drawn 1.3 times its size (the
+ * logo is about 0.5 m high). The low model has the band and the logo, the High
+ * LOD also the name and the S and U. Left out of it: the S and U signs' own
+ * green and light blue (drawn white) and the small second line.
+ * Left out on purpose, to keep the fronts calm, though the photos show them:
+ * the east porch's blue band with a DB panel at each end (Kirchenallee; JIP,
+ * 2015; Klack, 2022) and the white DB cuffs round six columns of the east
+ * canopies (Klack, 2022; Bahnfrend, 2019).
  * Eight materials, two over STYLE.md's six: the logo's red and the band's
  * blue. The white is the clock faces'; nothing else here is near either, and
- * without the blue the signs would be wrong in their main colour.
+ * without the blue the sign would be wrong in its main colour.
  *
  * Sources
  * - OSM way/137538320 (outline) and its building:part ways: the shed
@@ -113,7 +110,7 @@
  *   "Hamburg Hauptbahnhof (15297411323).jpg", Tony Webster, CC BY 2.0 (west
  *     porch)
  *     https://commons.wikimedia.org/wiki/File:Hamburg_Hauptbahnhof_(15297411323).jpg
- *   For the signs: Llez, Klack and Bahnfrend's "(02)" above, and
+ *   For the signs, drawn and left out: Llez, Klack and Bahnfrend's "(02)" above, and
  *   "Entrance to Hamburg Hauptbahnhof.jpg", JIP, CC BY-SA 3.0 (east band)
  *     https://commons.wikimedia.org/wiki/File:Entrance_to_Hamburg_Hauptbahnhof.jpg
  *   "Hamburg Hauptbahnhof (8522863816).jpg", Ingolf, CC BY-SA 2.0 (the east
@@ -171,7 +168,7 @@
  * - Doubts: the glazing bars, truss bays, column braces and lamps of the High
  *   LOD canopies follow the photos' pattern, not a count; the south-east
  *   wing's curved roof is simplified. No open exterior night photo was found, so
- *   nothing is floodlit: only windows, hall glazing, clock faces and the signs light.
+ *   nothing is floodlit: only windows, hall glazing, clock faces and the sign light.
  */
 import { Part, type V3, type MaterialSpec, cross, sub, writeGlb } from './mesh'
 import { Pen, strokes } from './lettering'
@@ -1149,7 +1146,7 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
   }
 }
 
-// ===== The signs ==============================================================
+// ===== The sign ===============================================================
 /** Letters of the west band, as centre lines: cap height 1, with their widths. */
 const LETTERS: Record<string, [number, (p: Pen) => void]> = (() => {
   const X = 0.74, k = X / 2, w = 0.5
@@ -1173,26 +1170,24 @@ const LETTERS: Record<string, [number, (p: Pen) => void]> = (() => {
   }
 })()
 /**
- * The sign band across each porch's arched way, with its DB logos, and in the
- * detail model the station's name, the S and U signs, the portal's glazing
- * bars and the DB cuffs on the forecourt's columns.
+ * The sign band across the west porch's arched way, with its DB logo, and in
+ * the detail model the station's name, the S and U signs and the glazing bars
+ * of both porches' portals.
  */
 function signs({ grey, clock: white, red, blue }: { grey: Part; clock: Part; red: Part; blue: Part }, detail: boolean) {
   for (const [axis, u, side] of [[EAST_AXIS, 74.3, 1], [WEST_AXIS, -72, -1]]) {
     const f = wallOf(g(u, axis - 6.4), g(u, axis + 6.4), dirU(side)), mid = f.L / 2
-    /** u to the reader's right and v up, w out of the wall. */
-    const on = (cu: number, cz: number) => (a: number, b: number, d: number): V3 => f.P(mid + side * (cu + a), cz + b, d)
-    const east = side > 0, half = east ? 5.9 : PORTAL / 2, z0 = 3.02, z1 = east ? 3.96 : 3.82, zc = (z0 + z1) / 2, front = east ? 0.5 : 0.36
-    const B = on(0, 0), out = f.N
-    poly(blue, [B(-half, z0, front), B(half, z0, front), B(half, z1, front), B(-half, z1, front)], out)
-    poly(blue, [B(-half, z1, 0), B(half, z1, 0), B(half, z1, front), B(-half, z1, front)], [0, 0, 1])
-    poly(blue, [B(-half, z0, 0), B(half, z0, 0), B(half, z0, front), B(-half, z0, front)], [0, 0, -1])
-    for (const k of [-1, 1]) poly(blue, [B(k * half, z0, 0), B(k * half, z0, front), B(k * half, z1, front), B(k * half, z1, 0)], [f.P(1, 0)[0] - f.P(0, 0)[0], f.P(1, 0)[1] - f.P(0, 0)[1], 0].map((v) => v * k * side) as V3)
-    const logo = { d0: front, d1: front + 0.07, fine: detail }
-    if (east) for (const k of [-1, 1]) dbSign(white, red, on(k * 5.2, zc), { ...logo, frame: 0.95, panel: [1.3, 0.9] })
-    else dbSign(white, red, on(-2.45, zc), { ...logo, frame: 0.82, panel: [0.92, 0.64] })
-    if (!detail) continue
-    if (!east) {
+    const west = side < 0, z0 = 3.02, z1 = 3.82
+    if (west) {
+      /** u to the reader's right and v up, w out of the wall. */
+      const on = (cu: number, cz: number) => (a: number, b: number, d: number): V3 => f.P(mid + side * (cu + a), cz + b, d)
+      const half = PORTAL / 2, zc = (z0 + z1) / 2, front = 0.36, B = on(0, 0), out = f.N
+      poly(blue, [B(-half, z0, front), B(half, z0, front), B(half, z1, front), B(-half, z1, front)], out)
+      poly(blue, [B(-half, z1, 0), B(half, z1, 0), B(half, z1, front), B(-half, z1, front)], [0, 0, 1])
+      poly(blue, [B(-half, z0, 0), B(half, z0, 0), B(half, z0, front), B(-half, z0, front)], [0, 0, -1])
+      for (const k of [-1, 1]) poly(blue, [B(k * half, z0, 0), B(k * half, z0, front), B(k * half, z1, front), B(k * half, z1, 0)], [f.P(1, 0)[0] - f.P(0, 0)[0], f.P(1, 0)[1] - f.P(0, 0)[1], 0].map((v) => v * k * side) as V3)
+      dbSign(white, red, on(-2.45, zc), { d0: front, d1: front + 0.07, fine: detail, frame: 0.82, panel: [0.92, 0.64] })
+      if (!detail) continue
       const text = new Pen()
       let x = 0
       for (const c of 'Hamburg Hauptbahnhof') { const [w, draw] = LETTERS[c], p = new Pen(); draw(p); text.add(p, x); x += w + 0.27 }
@@ -1207,21 +1202,12 @@ function signs({ grey, clock: white, red, blue }: { grey: Part; clock: Part; red
       }
       flatTo(white, all, out)
     }
-    // The portal's glazing bars over the band and the doors' posts under it.
+    if (!detail) continue
+    // The portal's glazing bars and the doors' posts, parted by the west band.
     const top = (s: number) => 3.4 + 3.7 * Math.sqrt(1 - (s / 5) ** 2) - 0.12
-    for (const s of [-3.2, -1.6, 0, 1.6, 3.2]) f.panel(grey, mid + s - 0.07, mid + s + 0.07, z1, top(s), 0.2)
+    for (const s of [-3.2, -1.6, 0, 1.6, 3.2])
+      for (const [a, b] of west ? [[0.1, z0], [z1, top(s)]] : [[0.1, top(s)]]) f.panel(grey, mid + s - 0.07, mid + s + 0.07, a, b, 0.2)
     for (const z of [4.8, 5.9]) { const w = 5 * Math.sqrt(1 - ((z + 0.1 - 3.4) / 3.7) ** 2) - 0.05; f.panel(grey, mid - w, mid + w, z, z + 0.12, 0.27) }
-    for (const s of [-3.2, -1.6, 0, 1.6, 3.2]) f.panel(grey, mid + s - 0.07, mid + s + 0.07, 0.1, z0, 0.2)
-  }
-  if (!detail) return
-  // White cuffs with the logo on every side, on the columns the photos show them on.
-  for (const [u, n] of [[79, 39.3], [103, 39.3], [103, 49.3], [81.5, 11.6], [70.4, -6.4], [76.9, -6.4]]) {
-    const R = 0.4, z = 2.15
-    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const out: V3 = at(g(a, b), 0), right: XY = [-out[1], out[0]], c = g(u, n)
-      dbSign(white, red, (x, y, d) => [c[0] + out[0] * d + right[0] * x, c[1] + out[1] * d + right[1] * x, z + y], { frame: 0.62, panel: [2 * R, 0.6], d0: R, d1: R, fine: false })
-    }
-    for (const k of [-1, 1]) poly(white, rect(u - R, u + R, n - R, n + R).map((q) => at(q, z + k * 0.3)), [0, 0, k])
   }
 }
 
