@@ -1,0 +1,105 @@
+{
+  "id": "wismar-am-markt-22",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "townhouse",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A listed town house on Wismar's market square, next to the Alter Schwede, with a tall stepped gable painted in Jugendstil style: flower stems, green cartouches and a pair of dancers.",
+  "detail": "models/wismar-am-markt-22.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "MKr14818 Am Markt 22 (Wismar)",
+      "url": "https://commons.wikimedia.org/wiki/File:MKr14818_Am_Markt_22_(Wismar).jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Am Markt 22 (zur Wasserkunst) und 20 (Alter Schwede) in Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Markt_22_(zur_Wasserkunst)_und_20_(Alter_Schwede)_in_Wismar.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Am Markt 22 (zur Wasserkunst) und 20 (Alter Schwede) in Wismar am Abend",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Markt_22_(zur_Wasserkunst)_und_20_(Alter_Schwede)_in_Wismar_am_Abend.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "WismarAmMarkt22",
+      "url": "https://commons.wikimedia.org/wiki/File:WismarAmMarkt22.JPG",
+      "author": "Klabauter2",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar, Am Markt 22 (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Am_Markt_22_(2).JPG",
+      "author": "Malchen53",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2012.02.26.11722 Hotel Altona Marktplatz Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.11722_Hotel_Altona_Marktplatz_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "Restaurant Alter Schwede",
+      "url": "https://commons.wikimedia.org/wiki/File:Restaurant_Alter_Schwede.jpg",
+      "author": "FrankBothe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marktplatz Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Marktplatz_Wismar.JPG",
+      "author": "AnneKa86",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "ALKIS cadastral map",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-am-markt-22.glb",
+  "source": "generators/wismar-am-markt-22.ts"
+}
