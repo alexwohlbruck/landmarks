@@ -390,10 +390,28 @@ park, usually 20 to 50 models.
   request, not a commit, so they never need redoing; pull requests from
   forks work too.
 
-- **No images in the repo.** Don't commit contact sheets, renders or
-  scenes; `review/` is ignored. `bun run sheet --terrain` and
-  `bun tools/scene.ts` are for checking your own work, into a scratch
-  folder.
+- **Contact sheets under the links.** Draw them and put them on GitHub in
+  one go:
+
+      bun run sheet --terrain --branch-diff --upload --out preview/sheets
+
+  Each image holds 8 landmarks (`--per` changes it), one card each: a
+  three-quarter view turned to the landmark's real bearing, by day and at
+  night side by side, on the map's terrain. `--upload` puts them up as
+  assets of the repository's `review-images` prerelease and prints
+  Markdown that shows them; paste it under the viewer links. Assets are
+  named for the pull request (`pr<n>-<folder>-sheet-1.png`), so uploading
+  again replaces them and the description shows the newest without being
+  edited. Redraw them after any change to a model. For a rework, add
+  before-and-after sheets: draw the before sheets in a checkout of `main`
+  into a folder named `before`, and upload them with
+  `bun run upload-images --pr <n> <dir>/before/*.png`. Scenes from
+  `bun tools/scene.ts` go up the same way. Uploading needs write access;
+  from a fork, drag the images into the description instead.
+
+- **No images in the repo.** Never commit contact sheets, renders or
+  scenes; `review/` is ignored, and the release workflow fails if it is
+  committed.
 
 ## Releases
 

@@ -16,6 +16,7 @@ import { join } from 'node:path'
 import { readCatalog } from '../src/catalog-files'
 import { landmarksTouchedBy } from '../src/scope'
 import { pullLink, viewerLink } from '../src/viewer-link'
+import { currentPull } from './upload-images'
 
 const ROOT = join(import.meta.dir, '..')
 const git = (...args: string[]) => execFileSync('git', ['-C', ROOT, ...args]).toString().trim()
@@ -51,15 +52,7 @@ const files = picked.flatMap((l) => {
 const uncommitted = git('status', '--porcelain', '--', ...new Set(files))
 if (uncommitted) fail(`commit these first, the links show the commit:\n${uncommitted}`)
 
-// The branch's pull request, if gh can find one.
-const openPull = () => {
-  try {
-    return Number(execFileSync('gh', ['pr', 'view', '--json', 'number', '--jq', '.number'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString()) || undefined
-  } catch {
-    return undefined
-  }
-}
-const pr = prArg ? Number(prArg) : openPull()
+const pr = prArg ? Number(prArg) : currentPull()
 if (pr) {
   console.log(`**[Open ${picked.length > 1 ? `all ${picked.length} models` : 'the model'} in 3D](${pullLink(pr)})**\n`)
   for (const l of picked) console.log(`- [${l.name}](${pullLink(pr, l.id)})`)

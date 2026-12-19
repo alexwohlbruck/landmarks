@@ -10,6 +10,9 @@
  *            --terrain     stand each model on the map's Mapterhorn terrain, as
  *                          the map places it (whole, with the fill, sink and
  *                          catalog elevation), with the ground around it drawn
+ *            --upload [--pr <n>]  put the sheets on GitHub for the pull request
+ *                          description (see tools/upload-images.ts) and print
+ *                          the Markdown that shows them
  *
  * Each landmark gets a card: its name, id, triangles, size and height, and
  * one high three-quarter view drawn by day and by night side by side, as
@@ -28,6 +31,7 @@ import { bakePlacement, triangleCount } from '../src/glb'
 import { BACKGROUND, NIGHT_BACKGROUND, loadScene, render, type Bitmap, type Scene } from './render'
 import { catalogAt, readCatalog } from '../src/catalog-files'
 import { groundScene, turnScene } from './terrain'
+import { uploadImages } from './upload-images'
 
 const ROOT = join(import.meta.dir, '..')
 const args = process.argv.slice(2)
@@ -43,6 +47,11 @@ const fromArg = option('--from', '')
 const terrainAt = args.indexOf('--terrain')
 const withTerrain = terrainAt >= 0
 if (withTerrain) args.splice(terrainAt, 1)
+const uploadAt = args.indexOf('--upload')
+const upload = uploadAt >= 0
+if (upload) args.splice(uploadAt, 1)
+const prArg = option('--pr', '')
+if (prArg && !/^[1-9]\d*$/.test(prArg)) throw new Error('--pr needs a pull request number')
 const catalog = readCatalog(ROOT)
 
 function git(...cmd: string[]): string {
@@ -212,6 +221,7 @@ async function card(l: CatalogLandmark): Promise<Buffer> {
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 const pages = Math.ceil(picked.length / per)
+const drawn: string[] = []
 for (let page = 0; page < pages; page++) {
   const batch = picked.slice(page * per, (page + 1) * per)
   const rows = Math.ceil(batch.length / COLS)
@@ -224,4 +234,6 @@ for (let page = 0; page < pages; page++) {
   const file = join(out, `sheet-${page + 1}.png`)
   await sharp({ create: { width, height, channels: 3, background: PAGE } }).composite(layers).png({ compressionLevel: 9 }).toFile(file)
   console.log(`\n${file}`)
+  drawn.push(file)
 }
+if (upload) console.log(`\n${uploadImages(drawn, prArg ? Number(prArg) : undefined)}`)

@@ -72,7 +72,7 @@ bun install
 | `bun run preview <id> [--night]` | Render a model from every side into `preview/<id>/` |
 | `bun run viewer <id>` | Open one model in the website's 3D viewer and on its map, without building the site |
 | `bun run viewer-links` | 3D viewer links to this branch's models, for a pull request |
-| `bun run sheet --terrain <id ...>` | Contact sheets for a list of landmarks, on the map's terrain, to check your own work (never committed) |
+| `bun run sheet --terrain <id ...> [--upload]` | Contact sheets for a list of landmarks, on the map's terrain; `--upload` puts them on GitHub for a pull request (never committed) |
 | `bun run sync:sources` | Refresh the checked-in OpenLandmarks metadata snapshot |
 | `bun run validate` | Check the catalog, and the models this branch adds or changes (`--all` for every model) |
 | `bun test` / `bun run typecheck` | Tests (against changed models; `LANDMARKS_ALL=1` for all) and types |

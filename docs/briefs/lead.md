@@ -169,8 +169,10 @@ Follow `docs/workflow.md`, "Pull request":
    models, honestly; candidates not built, with reasons; and credits (photo
    URL, author and licence per model). End with
    `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-3. Run `bun run viewer-links` and put its output at the top of the body
-   (`gh pr edit --body-file`). Never commit contact sheets or renders.
+3. Run `bun run viewer-links` and put its output at the top of the body,
+   then `bun run sheet --terrain --branch-diff --upload --out preview/sheets`
+   and put the Markdown it prints under the links (`gh pr edit --body-file`).
+   The sheets are uploaded to GitHub; never commit contact sheets or renders.
 4. Link the PR with the t3-code `link_pull_request` tool if it is available.
 
 ## Report back
