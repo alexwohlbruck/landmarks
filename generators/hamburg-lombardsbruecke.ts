@@ -138,16 +138,16 @@
  *   #a68f82; the north face sooty in every photo of it (Nordseite 2018
  *   #675c59, Staro1 #6b5e4f, Diener 2018 #3e3d37), one weathered tone
  *   #6b625a for all its stone. The soffits are drawn in the same dark
- *   tone so the three openings read as arches. The walkways and the
- *   deck are in the granite.
+ *   tone so the three openings read as arches. The walkways are in the
+ *   granite (the sixth material went to the weathered stone).
  *
- * Surfaces. The map draws the road and the four railway tracks; the one plain
- * deck under both tops out at R - 0.25, so nothing here meets what the map lays
- * on it. No rails, sleepers or ballast are modelled: STYLE.md and
- * docs/reference.md "Bridges" give a bridge's tracks to the model, but here the
- * map's own would double them. The model draws the walkways (the south
- * sidewalk, the path between road and rail, the north footway) in the granite,
- * 0.15 m over the road, and the rail walls with their fences.
+ * Surfaces. The map draws the road; the deck under it tops out at
+ * R - 0.25. The model draws the walkways (the south sidewalk, the path
+ * between road and rail, the north footway) in the granite, 0.15 m over
+ * the road, and the rail corridor's track bed (ballast to R + 0.05, rails in
+ * the detail model), as STYLE.md and docs/reference.md "Bridges" have it
+ * (the model owns walkways and tracks; the map leaves a rail deck out
+ * within the model's reach); the batch lead confirmed this.
  *
  * Night: the candelabra's globes carry `lamp` caps (in the iron's paint),
  * which the map lights as warm points; the stone is not floodlit. The
@@ -184,10 +184,12 @@ const PIL = 1.0                     // half a pilaster's width
 const ABUT = 34                     // abutment walls run to ±ABUT, 3.7 m past the outline
 const CORE_END = 31                 // the core's ends (outer edge of the end pilasters)
 const LAMPS = [-30, -10, 10, 30]    // candelabra, south face only
+const TRACK = R + 0.05              // top of the track bed's ballast
+const TRACKS = [-1.7, -5.8, -11.2, -15.2]   // OSM track centre lines
 
 // ---- Parts ----------------------------------------------------------------------------
 
-const granite = new Part(), sandstone = new Part(), weathered = new Part(), iron = new Part(), lamp = new Part()
+const granite = new Part(), sandstone = new Part(), weathered = new Part(), iron = new Part(), ballast = new Part(), lamp = new Part()
 const IR = one(iron), LA = one(lamp)
 /** The face being drawn: the cleaned south face in granite and sandstone, the sooty north face in one weathered tone. */
 let stone = granite, sand = sandstone, ST = one(granite), SA = one(sandstone)
@@ -195,6 +197,7 @@ function useFace(sg: number) {
   stone = sg > 0 ? granite : weathered; sand = sg > 0 ? sandstone : weathered
   ST = one(stone); SA = one(sand)
 }
+const BED: Skin = (n) => (n[2] > 0.7 ? ballast : stone)
 const PATH: Skin = () => granite
 
 const ftri = (p: Part, a: V3, b: V3, c: V3, n: V3) => p.tri(a, b, c, undefined, undefined, undefined, [n, n, n])
@@ -394,7 +397,12 @@ function deck(detail: boolean) {
     box(PATH, XS - 2.5, XS, y0, y1, DECK, WALK, { r: 0, bottom: false })
     box(PATH, XN, XN + 2.5, y0, y1, DECK, WALK, { r: 0, bottom: false })
   }
-  // Between the rail walls the core's plain top stays open, as under the road: the map draws the tracks.
+  // The track bed between the rail walls, its ballast 0.05 m over the road
+  // (the tracks sit at the walkways' height behind the fences), and in the
+  // detail model the four tracks' rails as bold bars at OSM's positions.
+  box(BED, -19.7, 0.0, -CORE_END, CORE_END, DECK, TRACK, { r: 0, bottom: false })
+  if (detail) for (const xt of TRACKS) for (const d of [-0.75, 0.75])
+    box(IR, xt + d - 0.05, xt + d + 0.05, -CORE_END + 0.1, CORE_END - 0.1, TRACK, TRACK + 0.16, { r: 0, bottom: false })
   // concrete walls each side of the tracks, with their mesh fences (detail)
   for (const [x0, x1, fence] of [[0.0, 0.5, 8.6], [-20.2, -19.7, 8.9]] as [number, number, number][]) {
     box(ST, x0, x1, -CORE_END, CORE_END, DECK, 7.3, { r: 0, bottom: false, top: 0.05 })
@@ -453,7 +461,7 @@ function candelabrum(y: number, detail: boolean) {
 // ---- Build ----------------------------------------------------------------------------------------
 
 function build(detail: boolean) {
-  for (const p of [granite, sandstone, weathered, iron, lamp]) { p.pos.length = 0; p.nrm.length = 0; p.uv.length = 0 }
+  for (const p of [granite, sandstone, weathered, iron, ballast, lamp]) { p.pos.length = 0; p.nrm.length = 0; p.uv.length = 0 }
   core(detail ? 22 : 12)
   for (const sg of [-1, 1]) { useFace(sg); face(sg, detail) }
   useFace(1)
@@ -465,6 +473,7 @@ const STONE = finish('granite', 0xb5aa9a)
 const SAND = finish('sandstone', 0xa68f82)
 const WEATHERED = finish('weathered-stone', 0x6b625a)
 const IRON = finish('cast-iron', 0x4a4f57, 0.6)
+const BALLAST = finish('track-bed', 0xa08a78, 0.95)
 const LAMP = finish('lamp', 0x3d4046, 0.6)
 
 const extras = {
@@ -478,7 +487,7 @@ if (import.meta.main) {
     build(detail)
     const list = [
       { part: granite, material: STONE }, { part: sandstone, material: SAND }, { part: weathered, material: WEATHERED }, { part: iron, material: IRON },
-      { part: lamp, material: LAMP },
+      { part: ballast, material: BALLAST }, { part: lamp, material: LAMP },
     ]
     const file = detail ? `${ID}.detail.glb` : `${ID}.glb`
     const [maxTris, maxBytes] = detail ? [40000, 1536 * 1024] : [5000, 250 * 1024]
