@@ -13,10 +13,12 @@
  * the OSM outline way/142944360, 10.000737 E, 53.550370 N.
  *
  * What makes it St. Jacobi, and how each is drawn
- * 1. The square brick west tower to its cornice at 43.5 m, with paired
- *    lancets on each face and on the west front the deep round-arched
- *    recess with its tall window and the sandstone portal between two
- *    baroque buttress masses.
+ * 1. The square brick west tower to its cornice at 43.5 m: paired lancets
+ *    on each face; on the west front two tiers of round-headed openings
+ *    (single to the north, coupled to the south), and the 1 m deep arched
+ *    recess with its tall white-framed window and the sandstone portal
+ *    (pilasters, broken segmental pediment, statue, bronze doors) between
+ *    two baroque brick masses under moulded cornices.
  * 2. The dark copper upper stage (1963): an octagonal shaft to 73.5 m with
  *    the gilt clock rings on its four main faces and three belfry openings
  *    above them, and four tall slotted fins standing out along the
@@ -32,11 +34,14 @@
  * 5. The east end: the polygonal choir under its very steep roof rising to
  *    the ridge, and the south-east chapel's small hipped roof breaking out
  *    of the south slope.
- * Secondary: the neo-Gothic south porch (gable, rose window, pinnacles),
- * the tall traceried windows and the corbel frieze under the south eaves,
- * the stepped buttresses of the choir, the baroque sacristy at the
- * north-east (hipped orange roof, dormer, white cornice) and the long low
- * north annex, the west front's corner masses with white cornices.
+ * Secondary: the neo-Gothic south porch (gable, rose window with its
+ * spokes, pinnacles, pointed portal), the row of glazed shops beside it
+ * (way/59449613), the tall traceried windows between stepped buttresses,
+ * the corbel frieze under the south eaves, the choir's buttresses, the
+ * baroque sacristy at the north-east (white-framed windows under pale
+ * round heads, blind lancets, hipped orange roof, dormer, bracketed
+ * cornice), the long low north annex with its three small portals, the
+ * west gable's corner masses, broad buttress, blind niches and side door.
  *
  * Sources
  * - OSM, (c) OpenStreetMap contributors, ODbL: the outline way/142944360
@@ -49,8 +54,8 @@
  *   ridge line (measured 1.6-1.7 m north of the axis along its whole
  *   length from the sunlit south slope's edge), the choir and chapel
  *   roofs, the fins standing out along the tower's diagonals, the roof
- *   colours. The LoD2-DE height service did not answer during this build
- *   (several retries), so no LoD2 heights were used: see doubts.
+ *   colours. LoD2-DE gives
+ *   the body 33.5 m above a ground of 11.8 m; OSM's ridge of 35.5 m is kept.
  * - Published (https://de.wikipedia.org/wiki/Hauptkirche_St._Jacobi_(Hamburg)):
  *   tower 125 m, upper stage and spire rebuilt 1959-63 after the war.
  * - Photos (Wikimedia Commons), opened and compared:
@@ -91,7 +96,10 @@
  *   (OSM's 18, the slope from the orthophoto's self-shadowed north side).
  * - Estimated from photos: windows (sills, springings), buttresses, the
  *   porch (eaves 6.5, ridge 11), the sacristy (eaves 11.5, ridge 17), the
- *   north annex (eaves 7.5, a lean-to to 12.5), the west masses (11 m).
+ *   north annex (eaves 7.5, a lean-to to 12.5), the west masses
+ *   (cornices 11.4-12.3 m), the recess (springing 14, apex 16.2 m), its window
+ *   (7.2-12.5 m) and the west openings (19.4-23 and 25.8-28.8 m): angles in
+ *   "Kirchhof.11866", a fisheye from about 24 m, checked on "Turm".
  * - Colours sampled from the photos: brick 0x9a5c45 (deep red-brown, the
  *   church's faded older brick), roof tiles 0x6a4a40, copper 0x564b46 (the
  *   recoppered upper stage and spire are near-black brown today, silvery
@@ -102,32 +110,32 @@
  *   faintly; the walls a little; windows and belfry openings glow.
  *
  * Ground: the map's terrain (Mapterhorn) under the outline rises about
- * 10 m from the choir to the north-west corner. That is the surface model's
- * neighbouring department stores, not the ground: the photos show the
- * Jacobikirchhof and Steinstraße nearly level round the church. The model
- * keeps the photos' level street (LIFT 0) and the walls run down to
- * y = 0. Lifting it to the map's highest ground (as St. Petri does) would
- * stand the choir on about 13 m of blank wall. `bun tools/terrain.ts check`
- * at the placement (bearing 355): base nowhere above the drawn terrain;
- * 74.7 of 488.9 m² of visible tops under it, deepest 9.1 m, all on the
- * west and north-west: the west portal and the window sills of the west
- * front (sandstone, 3-5.4 m), the corner masses' cornices (10 m) and the
- * north annex's west sills sink into the map's ground there; the main
- * portal is under it on the map.
+ * 14 m from the choir and sacristy to the north-west corner. That is the
+ * surface model's neighbouring department stores, not the ground: the
+ * photos show the Jacobikirchhof and Steinstraße nearly level. All heights
+ * here are above the street, which stands LIFT = 4 m above y = 0; walls,
+ * buttresses and the steps' brick bases run down to y = 0, doors and
+ * surrounds do not. 4, 6 and 8 m were compared close up: at 4 m the south
+ * porch, the shops, the south windows and the tall west window stand clear,
+ * with 2-4 m of bare wall at the choir, shops and sacristy; 8 m still hides
+ * most of the west portal and puts the choir on 6 m of blank wall. Hidden on
+ * the map at 4 m: the west portal and side door (drawn ground 11 m above
+ * y = 0, about 7 m over the street), the plinths and the lower parts of the
+ * west masses and niches, and the north annex's western third.
  *
  * No night photo was found; the night look is planned, not matched.
  *
- * Doubts: LoD2 heights could not be fetched, so the eaves rest on photos
- * and OSM; the north wall above the annex is seen only in part; the north
- * annex's roof form (lean-to) is read from one photo; window counts on the
- * north and the west part of the south wall are approximate.
+ * Doubts: the eaves rest on photos and OSM; the north wall above the annex is seen only in part; the north
+ * annex's roof form (lean-to) is read from one photo; window places on the
+ * north wall and west of the porch (trees) follow the buttresses; the annex's
+ * portals are placed from one oblique photo.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
 type XY = [number, number]
 
-const LIFT = 0
+const LIFT = 4.0 // the street above y = 0, see Ground
 const Z = (h: number) => (h <= 0 ? 0 : h + LIFT)
 
 // ===== Plan and heights ======================================================
@@ -139,6 +147,7 @@ const CH_W = 6.0, SLOPE_CH = (RIDGE - EAVE_E) / CH_W // the choir: half width, s
 const TX = -23.85, TY = 1.3, TH = 7.25 // the tower's centre and half width
 const TOP = 43.5 // the brick tower's cornice
 const OCT_R = 5.4, OCT_TOP = 73.5 // the octagon: half across flats, top
+const SPIRE_R = 4.75 // the spire's foot, half across flats
 const TIP = 115.5 // the copper spire's tip, under the gilt needle (about 5 m of gilt above it)
 
 /** The hall's ring, counter-clockwise; the west edge is the gable. */
@@ -204,6 +213,11 @@ function build(detail: boolean) {
     })
     if (top) poly(top, ring.map(([x, y]): V3 => [x, y, h1]), [0, 0, 1])
   }
+  /** The underside of a cornice standing out from ring `a` to ring `b` (same corner count) at height h. */
+  const soffit = (part: Part, a: XY[], b: XY[], h: number) => a.forEach((p, i) => {
+    const j = (i + 1) % a.length
+    poly(part, [[p[0], p[1], h], [a[j][0], a[j][1], h], [b[j][0], b[j][1], h], [b[i][0], b[i][1], h]], [0, 0, -1])
+  })
   const rect = (x0: number, x1: number, y0: number, y1: number): XY[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
   const ngon = (cx: number, cy: number, r: number, n: number, phase = 0): XY[] =>
     Array.from({ length: n }, (_, i) => [cx + r * Math.cos(phase + 2 * Math.PI * i / n), cy + r * Math.sin(phase + 2 * Math.PI * i / n)] as XY)
@@ -219,7 +233,7 @@ function build(detail: boolean) {
     return res
   }
   /** A roof over a convex ring as the lower envelope of its planes, with an overhang. */
-  function envelope(part: Part, ring: XY[], ps: Plane[], over = 0.35) {
+  function envelope(part: Part, ring: XY[], ps: Plane[], over = 0.35, west = -Infinity) {
     // Grow the ring by `over` (the planes run on past their eaves).
     const n = ring.length
     const grown: XY[] = ring.map((p, i) => {
@@ -231,7 +245,7 @@ function build(detail: boolean) {
       return [p[0] + over * m[0] / d, p[1] + over * m[1] / d]
     })
     ps.forEach((P, i) => {
-      let region = grown
+      let region = clip(grown, (p) => Math.max(west, -1e6) - p[0])
       ps.forEach((Q, j) => { if (j !== i) region = clip(region, (p) => ph(P, p) - ph(Q, p) - (j < i ? 1e-7 : 0)) })
       if (region.length >= 3) poly(part, region.map((p): V3 => [p[0], p[1], ph(P, p)]), [0, 0, 1])
     })
@@ -291,14 +305,43 @@ function build(detail: boolean) {
       poly(part, [P(p, h0, 0), P(p, h0, d), P(p, h1, d), P(p, h1, 0)], [-t[0], -t[1], 0])
       poly(part, [P(q, h0, 0), P(q, h0, d), P(q, h1, d), P(q, h1, 0)], [t[0], t[1], 0])
       if (top) poly(top, [P(p, h1, 0), P(q, h1, 0), P(q, h1, d), P(p, h1, d)], [0, 0, 1])
+      if (h0 > 0) poly(part, [P(p, h0, 0), P(q, h0, 0), P(q, h0, d), P(p, h0, d)], [0, 0, -1])
+    }
+    /** A doorstep: stone at the street, its base carried down to y = 0 in brick. */
+    const step = (s: number, w: number, h: number, d: number) => { block(brick, s, w, 0, 0.02, d - 0.06, null); block(stone, s, w + 0.12, 0.02, h, d) }
+    /** A flat bar from (s0, h0) to (s1, h1), w wide. */
+    const bar = (part: Part, s0: number, h0: number, s1: number, h1: number, w: number, d: number) => {
+      const L1 = Math.hypot(s1 - s0, h1 - h0), u = -(h1 - h0) / L1 * w / 2, v = (s1 - s0) / L1 * w / 2
+      poly(part, [P(s0 - u, h0 - v, d), P(s1 - u, h1 - v, d), P(s1 + u, h1 + v, d), P(s0 + u, h0 + v, d)], N)
+    }
+    /** A round-headed ring of brick or stone standing out round an opening (arch only, from the springing). */
+    const archRing = (part: Part, s: number, w: number, wo: number, spring: number, d: number, n = detail ? 8 : 4) => {
+      for (let i = 0; i < n; i++) {
+        const u = Math.PI * i / n, v = Math.PI * (i + 1) / n, p = (a: number, R: number, dd: number) => P(s + R * Math.cos(a), spring + R * Math.sin(a), dd)
+        poly(part, [p(u, w / 2, d), p(u, wo / 2, d), p(v, wo / 2, d), p(v, w / 2, d)], N)
+        const o = p((u + v) / 2, 1, 0), c0 = P(s, spring, 0), out: V3 = [o[0] - c0[0], o[1] - c0[1], o[2] - c0[2]]
+        poly(part, [p(u, wo / 2, 0), p(u, wo / 2, d), p(v, wo / 2, d), p(v, wo / 2, 0)], out)
+        poly(part, [p(u, w / 2, 0), p(u, w / 2, d), p(v, w / 2, d), p(v, w / 2, 0)], [-out[0], -out[1], -out[2]])
+      }
+    }
+    /** Half of a broken segmental pediment: low at s0 (outside), rising to s1 (inside), standing on h. */
+    const pediment = (part: Part, s0: number, s1: number, h: number, rise: number, d: number) => {
+      const n = detail ? 5 : 2, pts: [number, number][] = []
+      for (let i = 0; i <= n; i++) { const a = (Math.PI / 2) * i / n; pts.push([s0 + (s1 - s0) * (1 - Math.cos(a)), h + 0.15 + (rise - 0.15) * Math.sin(a)]) }
+      const inside = Math.sign(s1 - s0)
+      poly(part, [...pts.map(([s, z]) => P(s, z, d)), P(s1, h, d), P(s0, h, d)], N)
+      for (let i = 0; i < n; i++) poly(part, [P(pts[i][0], pts[i][1], 0), P(pts[i][0], pts[i][1], d), P(pts[i + 1][0], pts[i + 1][1], d), P(pts[i + 1][0], pts[i + 1][1], 0)], [0, 0, 1])
+      poly(part, [P(s1, h, 0), P(s1, h, d), P(s1, h + rise, d), P(s1, h + rise, 0)], [t[0] * inside, t[1] * inside, 0])
+      poly(part, [P(s0, h, 0), P(s0, h, d), P(s0, h + 0.15, d), P(s0, h + 0.15, 0)], [-t[0] * inside, -t[1] * inside, 0])
     }
     /** A big traceried window: a brick reveal, the glazing, a sill; tracery in the detail model. */
-    const big = (s: number, w: number, h0: number, spring: number, lights: number) => {
+    const big = (s: number, w: number, h0: number, spring: number, lights: number) => { // lights 0: a blind brick niche
       const n = detail ? 6 : 3, R = 0.3, D = 0.22
       for (const sg of [-1, 1]) block(brick, s + sg * (w / 2 + R / 2), R, h0, spring, D, null)
       const o = pointed(s, w + 2 * R, spring, D, n), i = pointed(s, w, spring, D, n)
       for (let k = 0; k < o.length - 1; k++) poly(brick, [o[k], o[k + 1], i[k + 1], i[k]], N)
       block(stone, s, w + 2 * R + 0.1, h0 - 0.3, h0, D + 0.08)
+      if (!lights) return
       lancet(win, s, w, h0, spring, 0.06)
       if (detail) {
         const bar = 0.17
@@ -307,7 +350,7 @@ function build(detail: boolean) {
         ring(stone, s, spring + w * 0.42, w * 0.2, w * 0.2 + bar, 0.12, 10)
       }
     }
-    return { L, t, out, P, N, quad, pointed, lancet, arched, disc, ring, block, big }
+    return { L, t, out, P, N, quad, pointed, lancet, arched, disc, ring, block, big, step, bar, archRing, pediment }
   }
   type Face = ReturnType<typeof face>
 
@@ -329,7 +372,16 @@ function build(detail: boolean) {
   roofWall(brick, [HALL_E, NORTH], [WEST, NORTH], HALL_ROOF)
   roofWall(brick, [WEST, NORTH], [WEST, TY + TH], HALL_ROOF)
   roofWall(brick, [WEST, TY - TH], [WEST, SOUTH], HALL_ROOF)
-  envelope(tile, HALL, HALL_ROOF)
+  // No overhang over the west gable: it would cut across the tower's west face, which stands in the same plane.
+  envelope(tile, HALL, HALL_ROOF, 0.35, WEST)
+  // A flat tile coping along the gable's two raking edges, up to the tower.
+  for (const [ya, yb] of [[NORTH + 0.35, TY + TH], [TY - TH, SOUTH - 0.35]]) {
+    const f = face([WEST, ya], [WEST, yb]), ha = env(HALL_ROOF, [WEST, ya]), hb = env(HALL_ROOF, [WEST, yb]), out: V3 = [-1, 0, 0]
+    poly(tile, [f.P(0, ha - 0.35, 0.15), f.P(f.L, hb - 0.35, 0.15), f.P(f.L, hb + 0.12, 0.15), f.P(0, ha + 0.12, 0.15)], out)
+    poly(tile, [f.P(0, ha + 0.12, 0.15), f.P(f.L, hb + 0.12, 0.15), f.P(f.L, hb + 0.12, -0.3), f.P(0, ha + 0.12, -0.3)], [0, 0, 1])
+    poly(tile, [f.P(0, ha - 0.35, 0.15), f.P(f.L, hb - 0.35, 0.15), f.P(f.L, hb - 0.35, 0), f.P(0, ha - 0.35, 0)], [0, 0, -1])
+    for (const [s, h, sg] of [[0, ha, -1], [f.L, hb, 1]]) poly(tile, [f.P(s, h - 0.35, 0), f.P(s, h - 0.35, 0.15), f.P(s, h + 0.12, 0.15), f.P(s, h + 0.12, -0.3)], [0, -sg, 0])
+  }
   // The south-east chapel and the choir.
   SECH.forEach((a, i) => { if (i < 4) roofWall(brick, i === 0 ? [HALL_E, SOUTH] : a, SECH[(i + 1) % SECH.length], SECH_ROOF) })
   envelope(tile, SECH, SECH_ROOF, 0.3)
@@ -338,23 +390,22 @@ function build(detail: boolean) {
 
   // The corbel frieze under the eaves: a projecting band, small arches in the detail model.
   const fS = face([WEST, SOUTH], [21.0, SOUTH]) // the south wall, s = x - WEST
-  const frieze = (f: Face, s0: number, s1: number, h: number) => {
+  const frieze = (f: Face, s0: number, s1: number, h: number, arches = true) => {
     f.block(brick, (s0 + s1) / 2, s1 - s0, h - 0.9, h - 0.05, 0.22)
     f.quad(stone, (s0 + s1) / 2, s1 - s0, h - 1.05, h - 0.9, 0.24)
-    if (detail) { const n = Math.floor((s1 - s0) / 0.9); for (let k = 0; k < n; k++) f.lancet(tile, s0 + (k + 0.5) * (s1 - s0) / n, 0.42, h - 0.85, h - 0.55, 0.28, 3) }
+    if (detail && arches) { const n = Math.floor((s1 - s0) / 0.9); for (let k = 0; k < n; k++) f.lancet(tile, s0 + (k + 0.5) * (s1 - s0) / n, 0.42, h - 0.85, h - 0.55, 0.28, 3) }
   }
   frieze(fS, 0.2, 21.0 - WEST - 0.2, EAVE_S)
   const fE1 = face([25.8, SOUTH], [28.2, -16.6]), fE2 = face([28.2, -16.6], [28.2, -11.0]), fE3 = face([28.2, -11.0], [26.2, -4.4])
   const fSE0 = face([21.0, SOUTH], [25.8, SOUTH])
   for (const f of [fSE0, fE1, fE2, fE3]) frieze(f, 0.1, f.L - 0.1, EAVE_S)
   const choirFaces = [face([26.2, -4.4], [30.7, -4.4]), face([30.7, -4.4], [34.2, -0.9]), face([34.2, -0.9], [34.2, 4.1]), face([34.2, 4.1], [30.7, 7.6]), face([30.7, 7.6], [24.7, 7.6])]
-  for (const f of choirFaces.slice(0, 4)) frieze(f, 0.1, f.L - 0.1, EAVE_E)
+  for (const f of choirFaces.slice(0, 4)) frieze(f, 0.1, f.L - 0.1, EAVE_E, false)
 
   // ===== Windows and buttresses =============================================
   // South wall: tall traceried windows between buttresses; the porch in the middle.
-  const southBays = [-26.0, -19.8, -14.3, -10.9, -5.8, -3.0, 9.2, 11.6, 16.7, 19.5]
-  for (const x of southBays) fS.big(x - WEST, 2.2, 3.6, 8.6, 2)
-  for (const x of [-22.9, -17.0, -8.5, 13.9]) buttress(fS, x - WEST, 1.4, 1.4, 10.5)
+  for (const x of [-26.0, -20.0, -12.8, -4.6, 10.8, 17.6, 23.2]) fS.big(x - WEST, x < -25 ? 2.1 : 2.6, 3.6, x < -25 ? 8.9 : 8.5, 3)
+  for (const x of [-22.9, -17.0, -8.5, 8.0, 13.9]) buttress(fS, x - WEST, 1.4, 1.4, 10.5)
   // The chapel's angled faces.
   fE1.big(fE1.L / 2, 1.8, 3.6, 8.6, 2)
   fE2.big(fE2.L / 2, 2.4, 3.6, 8.6, 2)
@@ -362,24 +413,52 @@ function build(detail: boolean) {
   for (const f of [fE1, fE2]) buttress(f, f.L, 1.2, 1.3, 10.5)
   // The choir: tall windows on each face, stepped buttresses at its corners.
   choirFaces.slice(0, 4).forEach((f, k) => {
-    f.big(f.L / 2, k === 0 ? 2.2 : 2.6, 3.2, 13.0, 3)
+    f.big(f.L / 2, k === 0 ? 2.2 : 2.6, 4.2, 13.4, 3)
     if (k > 0) buttress(f, 0, 1.3, 1.8, 15.5)
   })
-  // North wall over the annex: a strip of small round-headed windows.
+  // North wall: tall windows between buttresses; over the annex only their heads and the buttress tops show.
   const fN = face([HALL_E, NORTH], [WEST, NORTH]) // s = HALL_E - x
-  for (let x = -15; x <= 21; x += 4.5) fN.arched(win, HALL_E - x, 1.1, 13.4, 15.4, 0.06)
-  for (const x of [-26.5]) fN.big(HALL_E - x, 2.6, 3.0, 11.5, 2)
-  // West front: corner masses with white cornices, the gable's windows.
+  for (const x of [20.1, 12.8, 5.7, -1.4, -9.0, -17.4]) buttress(fN, HALL_E - x, 1.3, 1.2, 15.4)
+  for (const x of [16.4, 9.2, 2.1, -5.2, -13.2]) fN.lancet(win, HALL_E - x, 2.4, 12.6, 14.0, 0.06)
+  buttress(fN, HALL_E + 23.4, 1.8, 1.6, 13.5)
+  for (const x of [-20.6, -26.4]) fN.big(HALL_E - x, 2.2, 3.6, 11.5, 2)
+  // West front beside the tower. North: plain brick, a small round-headed window and an oculus high up.
   const fW = face([WEST, NORTH], [WEST, SOUTH]) // s = NORTH - y
-  for (const y of [-12.0]) buttress(fW, NORTH - y, 1.4, 1.3, 11)
-  fW.big(NORTH - -15.4, 2.6, 4.0, 11.0, 2)
-  fW.big(NORTH - 11.6, 1.8, 4.0, 11.0, 2)
-  if (detail) for (const y of [-15.4, -10]) fW.lancet(tile, NORTH - y, 0.9, 16.5, 18.5, 0.06)
+  fW.arched(win, NORTH - 11.0, 0.9, 17.0, 18.5, 0.06)
+  fW.disc(win, NORTH - 11.0, 20.2, 0.32, 0.06, 8)
+  // South: the broad buttress between two blind niches, a small side door, two high slits.
+  fW.block(brick, NORTH + 11.2, 3.1, 0, 12.0, 1.1, null)
+  poly(tile, [fW.P(NORTH + 9.55, 12.0, 1.2), fW.P(NORTH + 12.85, 12.0, 1.2), fW.P(NORTH + 12.85, 13.0, 0), fW.P(NORTH + 9.55, 13.0, 0)], [-1, 0, 1])
+  for (const s of [9.65, 12.75]) poly(brick, [fW.P(NORTH + s, 12.0, 0), fW.P(NORTH + s, 12.0, 1.1), fW.P(NORTH + s, 12.92, 0)], [0, s < 11 ? 1 : -1, 0])
+  poly(tile, [fW.P(NORTH + 9.55, 12.0, 1.2), fW.P(NORTH + 12.85, 12.0, 1.2), fW.P(NORTH + 12.85, 12.0, 1.1), fW.P(NORTH + 9.55, 12.0, 1.1)], [0, 0, -1])
+  fW.big(NORTH + 7.8, 1.9, 4.6, 9.0, 0)
+  fW.big(NORTH + 14.7, 2.0, 3.6, 8.2, 0)
+  fW.lancet(win, NORTH + 8.0, 0.55, 14.8, 16.2, 0.06)
+  fW.lancet(win, NORTH + 14.4, 0.55, 12.0, 13.2, 0.06)
+  fW.step(NORTH + 7.8, 1.9, 0.3, 0.6)
+  fW.block(stone, NORTH + 7.8, 1.7, 0.3, 3.0, 0.14)
+  fW.arched(copper, NORTH + 7.8, 1.0, 0.36, 2.1, 0.2)
   // The corner masses (OSM's outline bumps at the north-west and south-west corners).
-  prism(brick, rect(-32.3, -28.6, 12.6, 16.1), 0, 10)
-  prism(stone, rect(-32.6, -28.3, 12.3, 16.4), 10, 10.7, tile)
-  prism(brick, rect(-32.5, -27.9, -21.4, -17.6), 0, 9.5)
-  prism(stone, rect(-32.8, -27.6, -21.7, -17.3), 9.5, 10.2, tile)
+  // Their moulded cornices, sandstone, level with the cornices of the portal's masses.
+  for (const [x0, x1, y0, y1, h] of [[-32.1, -28.6, 12.1, 16.1, 11.4], [-32.4, -27.9, -21.4, -16.6, 9.6]]) {
+    const o = (d: number) => rect(x0 - d, x1 + d, y0 - d, y1 + d)
+    prism(brick, o(0), 0, h, null)
+    soffit(stone, o(0), o(0.35), h); prism(stone, o(0.35), h, h + 0.8, null)
+    const top = o(0.35), a = h + 0.8, b = h + 2.0 // a low copper-sheet slope back to the hall's corner
+    const [p, q, rr, s] = top, m: XY = [(x0 + x1) / 2 + 0.6, (y0 + y1) / 2]
+    for (const [u, v] of [[p, q], [q, rr], [rr, s], [s, p]] as [XY, XY][]) poly(copper, [[u[0], u[1], a], [v[0], v[1], a], [m[0], m[1], b]], [(u[0] + v[0]) / 2 - m[0], (u[1] + v[1]) / 2 - m[1], 2])
+  }
+
+  // The row of shops under the south windows, east of the porch: glazed, flat-roofed.
+  {
+    const x0 = 7.2, x1 = 25.4, y0 = -22.1, H = 2.7, f = face([x0, y0], [x1, y0])
+    prism(brick, rect(x0, x1, y0, SOUTH), 0, H, null)
+    const o = rect(x0 - 0.2, x1 + 0.3, y0 - 0.5, SOUTH)
+    soffit(copper, rect(x0, x1, y0, SOUTH), o, H); prism(copper, o, H, H + 0.35)
+    const n = detail ? 9 : 5
+    for (let k = 0; k < n; k++) f.quad(win, f.L * (k + 0.5) / n, f.L / n - 0.35, k === n - 2 && detail ? 0.15 : 0.7, 2.45, 0.06)
+    const fe = face([x1, y0], [x1, SOUTH]); fe.quad(win, fe.L / 2, fe.L - 0.7, 0.7, 2.45, 0.06)
+  }
 
   // ===== The south porch ====================================================
   {
@@ -398,9 +477,13 @@ function build(detail: boolean) {
     }
     pf.disc(stone, w / 2, 7.9, 1.25, 0.08, detail ? 16 : 10)
     pf.disc(win, w / 2, 7.9, 0.95, 0.14, detail ? 16 : 10)
-    if (detail) for (let k = 0; k < 6; k++) { const u = Math.PI * k / 6; pf.quad(stone, w / 2, 0.14, 7.9 - 0.95 * Math.abs(Math.sin(u + Math.PI / 2)), 7.9 + 0.95 * Math.abs(Math.sin(u + Math.PI / 2)), 0.2) }
-    pf.lancet(stone, w / 2, 2.8, 0, 3.4, 0.1)
-    pf.lancet(copper, w / 2, 2.0, 0, 3.0, 0.16)
+    { const n = detail ? 8 : 0; for (let k = 0; k < n; k++) { const u = 2 * Math.PI * (k + 0.5) / n; pf.bar(stone, w / 2 + 0.2 * Math.cos(u), 7.9 + 0.2 * Math.sin(u), w / 2 + 0.97 * Math.cos(u), 7.9 + 0.97 * Math.sin(u), 0.12, 0.2) } }
+    if (detail) { pf.disc(stone, w / 2, 7.9, 0.26, 0.2, 10); for (const [s, h, q] of [[1.15, 6.6, 0.38], [w - 1.15, 6.6, 0.38], [w / 2, 9.75, 0.34]]) { pf.disc(stone, s, h, q, 0.08, 8); pf.disc(brick, s, h, q * 0.55, 0.14, 8) } }
+    // The portal: a step, the pointed sandstone surround, two door leaves; its foot is at the street, not at y = 0.
+    pf.step(w / 2, 3.2, 0.25, 0.7)
+    pf.lancet(stone, w / 2, 2.8, 0.25, 3.2, 0.1)
+    pf.lancet(copper, w / 2, 2.0, 0.25, 3.0, 0.16)
+    if (detail) { pf.bar(stone, w / 2, 0.25, w / 2, 4.6, 0.16, 0.22); pf.bar(stone, w / 2 - 0.98, 3.0, w / 2 + 0.98, 3.0, 0.14, 0.22); pf.block(stone, w / 2, w - 1.5, 5.35, 5.6, 0.2) }
     for (const s of [0.3, w - 0.3]) {
       pf.block(brick, s, 0.8, 0, E + 0.4, 0.6)
       const p = pf.P(s, 0, 0.3)
@@ -419,6 +502,7 @@ function build(detail: boolean) {
     prism(brick, SAC, 0, SE, null)
     const [x0, y0] = SAC[0], [x1, y1] = SAC[2]
     prism(stone, rect(x0 - 0.35, x1 + 0.35, y0 - 0.35, y1 + 0.35), SE - 0.6, SE, null)
+    soffit(stone, SAC, rect(x0 - 0.35, x1 + 0.35, y0 - 0.35, y1 + 0.35), SE - 0.6)
     const roof = planes(rect(x0 - 0.35, x1 + 0.35, y0 - 0.35, y1 + 0.35), SE, 1.15)
     envelope(brick, rect(x0 - 0.35, x1 + 0.35, y0 - 0.35, y1 + 0.35), roof, 0.0)
     const fe = face([x1, y0], [x1, y1]), fn = face([x1, y1], [x0, y1])
@@ -426,10 +510,22 @@ function build(detail: boolean) {
       const n = f === fe ? 3 : 3
       for (let k = 0; k < n; k++) {
         const s = f.L * (k + 0.5) / n
-        const blind = f === fe && k === 2
-        f.arched(blind ? brick : win, s, 1.9, 6.4, 9.4, blind ? 0.1 : 0.06)
-        f.arched(blind ? brick : win, s, 1.9, 1.3, 4.5, blind ? 0.1 : 0.06)
-        if (detail && !blind) { f.quad(stone, s, 0.12, 6.4, 10.4, 0.12); f.quad(stone, s, 0.12, 1.3, 5.4, 0.12); f.quad(stone, s, 1.9, 8.3, 8.42, 0.12); f.quad(stone, s, 1.9, 3.3, 3.42, 0.12) }
+        // Round-headed recesses: a white-framed window under a pale plastered head. The east face's third bay is blind.
+        for (const [h0, h1, up] of [[2.3, 4.5, 0], [6.5, 9.2, 1]] as [number, number, number][]) {
+          if (f === fe && k === 2) {
+            if (up) { f.archRing(brick, s, 1.8, 2.2, h1, 0.12); if (detail) for (const sg of [-1, 1]) f.quad(brick, s + sg, 0.2, h0, h1, 0.12) }
+            else for (const sg of [-0.5, 0.5]) f.arched(stone, s + sg, 0.55, 1.2, 5.0, 0.06, 4)
+            continue
+          }
+          if (detail) {
+            f.arched(stone, s, 2.1, h0 - 0.1, h1 + 0.05, 0.06)
+            f.quad(win, s, 1.86, h0, h1, 0.12)
+            for (const u of [-0.31, 0.31]) f.quad(stone, s + u, 0.09, h0, h1, 0.18)
+            f.quad(stone, s, 1.86, h0 + (h1 - h0) * 0.62, h0 + (h1 - h0) * 0.62 + 0.1, 0.24)
+            f.archRing(brick, s, 2.14, 2.5, h1 + 0.05, 0.14)
+          } else f.arched(win, s, 1.9, h0, h1, 0.06)
+        }
+        if (f === fe && k === 0) { f.step(s, 1.2, 0.2, 0.4); f.quad(copper, s, 0.95, 0.2, 2.1, 0.06) }
       }
       if (detail) for (let k = 0; k < 9; k++) f.block(stone, f.L * (k + 0.5) / 9, 0.3, SE - 1.0, SE - 0.6, 0.3)
     }
@@ -449,25 +545,54 @@ function build(detail: boolean) {
     prism(brick, ANNEX, 0, 7.5, null)
     const roof = [...planes([[a[0] - 0.3, a[1]], [b[0] + 0.3, b[1]], [c[0] + 0.3, c[1] + 0.3], [d[0] - 0.3, d[1] + 0.3]], [0, 7.3, 7.3, 7.3], [0, 1.4, 0.8, 1.4], [0])]
     envelope(brick, [[a[0] - 0.3, a[1]], [b[0] + 0.3, b[1]], [c[0] + 0.3, c[1] + 0.3], [d[0] - 0.3, d[1] + 0.3]], roof, 0)
-    void roof
-    const fa = face(c, d)
-    for (let k = 0; k < 11; k++) {
-      const s = fa.L * (k + 0.5) / 11
-      fa.quad(win, s, 1.3, 4.3, 6.4, 0.06)
-      fa.quad(win, s, 1.3, 1.0, 3.1, 0.06)
+    const fa = face(c, d), fb = face(b, c)
+    // The windows as "11866" shows them: narrow, tall below, short above, three baroque portals between them.
+    const pane = (f: Face, s: number, w: number, h0: number, h1: number) => {
+      f.quad(win, s, w, h0, h1, detail ? 0.12 : 0.06)
+      if (detail) { f.quad(stone, s, w + 0.24, h0 - 0.12, h1 + 0.12, 0.06); f.quad(stone, s, 0.09, h0, h1, 0.18); f.quad(stone, s, w, h0 + (h1 - h0) * 0.6, h0 + (h1 - h0) * 0.6 + 0.09, 0.24) }
     }
-    if (detail) fa.block(stone, fa.L / 2, fa.L, 7.0, 7.5, 0.2)
+    for (const u of [0.067, 0.15, 0.21, 0.265, 0.36, 0.43, 0.475, 0.575, 0.62, 0.665, 0.72, 0.81, 0.86, 0.95]) {
+      const s = u * fa.L, door = [0.067, 0.36, 0.86].includes(u)
+      pane(fa, s, 0.95, 5.0, 6.4)
+      if (!door) { pane(fa, s, 0.95, 1.4, 4.0); continue }
+      fa.step(s, 1.7, 0.2, 0.6)
+      fa.block(stone, s, 1.7, 0.2, 3.2, 0.2); fa.block(stone, s, 2.0, 3.2, 3.5, 0.4)
+      for (const sg of [-1, 1]) fa.pediment(stone, s + sg * 0.95, s + sg * 0.3, 3.5, 0.6, 0.3)
+      fa.arched(copper, s, 1.0, 0.2, 2.2, 0.26)
+      if (detail) fa.block(stone, s, 0.4, 3.5, 4.4, 0.25)
+    }
+    pane(fb, 4.6, 1.5, 4.9, 6.2); pane(fb, 4.6, 1.5, 1.5, 3.8)
+    for (const f of [fa, fb]) {
+      f.block(stone, f.L / 2, f.L, 6.95, 7.45, 0.25)
+      if (detail) { const n = f === fa ? 30 : 4; for (let k = 0; k < n; k++) f.block(stone, f.L * (k + 0.5) / n, 0.25, 6.7, 6.95, 0.25) }
+    }
     const fw = face(d, a)
-    fw.quad(win, fw.L / 2, 1.3, 4.3, 6.4, 0.06)
+    for (const h of [4.4, 1.2]) fw.quad(win, fw.L / 2, 1.2, h, h + 1.9, 0.06)
   }
 
   // ===== The tower ==========================================================
   const T = rect(TX - TH, TX + TH, TY - TH, TY + TH)
-  prism(brick, T, 0, TOP, null)
   const tFaces = [0, 1, 2, 3].map((k) => face(T[k], T[(k + 1) % 4])) // south, east, north, west
-  prism(stone, rect(TX - TH - 0.25, TX + TH + 0.25, TY - TH - 0.25, TY + TH + 0.25), TOP - 0.9, TOP - 0.45, null)
-  poly(stone, rect(TX - TH - 0.25, TX + TH + 0.25, TY - TH - 0.25, TY + TH + 0.25).map(([x, y]): V3 => [x, y, TOP - 0.45]), [0, 0, 1])
-  prism(brick, rect(TX - TH - 0.1, TX + TH + 0.1, TY - TH - 0.1, TY + TH + 0.1), TOP - 0.45, TOP, brick)
+  for (const f of tFaces.slice(0, 3)) f.quad(brick, f.L / 2, f.L, 0, TOP, 0)
+  // The west face is pierced by the tall arched recess over the portal, 1 m deep.
+  const RW = 4.4, RS = 14.0, RD = 1.0
+  {
+    const f = tFaces[3], c = f.L / 2, n = detail ? 10 : 6
+    f.quad(brick, (c - RW / 2) / 2, c - RW / 2, 0, TOP, 0)
+    f.quad(brick, f.L - (c - RW / 2) / 2, c - RW / 2, 0, TOP, 0)
+    const A = Array.from({ length: n + 1 }, (_, i) => [c - (RW / 2) * Math.cos(Math.PI * i / n), RS + (RW / 2) * Math.sin(Math.PI * i / n)])
+    for (let i = 0; i < n; i++) {
+      const [[s0, h0], [s1, h1]] = [A[i], A[i + 1]]
+      poly(brick, [f.P(s0, h0), f.P(s1, h1), f.P(s1, TOP), f.P(s0, TOP)], f.N)
+      poly(brick, [f.P(s0, h0), f.P(s1, h1), f.P(s1, h1, -RD), f.P(s0, h0, -RD)], [f.t[0] * (c - (s0 + s1) / 2), f.t[1] * (c - (s0 + s1) / 2), RS - (h0 + h1) / 2])
+      poly(brick, [f.P(s0, 0, -RD), f.P(s1, 0, -RD), f.P(s1, h1, -RD), f.P(s0, h0, -RD)], f.N)
+    }
+    for (const sg of [-1, 1]) poly(brick, [f.P(c + sg * RW / 2, 0), f.P(c + sg * RW / 2, 0, -RD), f.P(c + sg * RW / 2, RS, -RD), f.P(c + sg * RW / 2, RS)], [-sg * f.t[0], -sg * f.t[1], 0])
+    if (detail) f.archRing(brick, c, RW, RW + 0.9, RS, 0.12, n)
+  }
+  // The pale band under the copper parapet.
+  const B = rect(TX - TH - 0.2, TX + TH + 0.2, TY - TH - 0.2, TY + TH + 0.2)
+  soffit(stone, T, B, TOP - 0.45); prism(stone, B, TOP - 0.45, TOP)
   // The copper gallery parapet on the brick top.
   {
     const P = rect(TX - TH, TX + TH, TY - TH, TY + TH), I = rect(TX - TH + 0.3, TX + TH - 0.3, TY - TH + 0.3, TY + TH - 0.3)
@@ -478,49 +603,64 @@ function build(detail: boolean) {
   }
   tFaces.forEach((f, k) => {
     const c = f.L / 2, wd = detail ? 0.12 : 0.06 // glass 6 cm proud of the detail model's brick surrounds
-    // Two tiers of paired lancets (the west face: the top tier only).
-    for (const sg of [-1, 1]) for (const dd of [-0.55, 0.55]) {
-      f.lancet(win, c + sg * 2.7 + dd, 0.8, 35.5, 39.4, wd)
-      if (k !== 3) f.lancet(win, c + sg * 2.7 + dd, 0.7, 28.0, 30.8, wd)
-    }
-    if (detail) {
-      for (const sg of [-1, 1]) { f.lancet(brick, c + sg * 2.7, 2.6, 35.2, 39.2, 0.06, 5); if (k !== 3) f.lancet(brick, c + sg * 2.7, 2.4, 27.7, 30.6, 0.06, 5) }
-      // A frieze of small pointed arches under the cornice.
-      for (let i = 0; i < 16; i++) f.lancet(tile, 0.6 + i * (f.L - 1.2) / 15, 0.4, TOP - 1.6, TOP - 1.3, 0.06, 3)
-      for (const sg of [0, 1]) f.block(brick, sg ? f.L - 0.4 : 0.4, 0.8, 22, TOP - 0.9, 0.25, null)
-    }
-    if (k === 3) {
-      // The west front: round-headed openings in two tiers, the deep arched recess, its window and the portal.
-      for (const sg of [-1, 1]) {
-        f.arched(win, c + sg * 2.7, 1.3, 29.6, 31.6, 0.06)
-        f.arched(win, c + sg * 2.7, 1.3, 23.4, 25.6, wd)
-        if (detail) { f.disc(win, c + sg * 2.7, 27.0, 0.35, 0.06, 10); f.arched(brick, c + sg * 2.7, 1.9, 23.0, 25.6, 0.06) }
-      }
-      f.arched(copper, c, 5.0, 3.5, 17.0, 0.06)            // the recess, dark
-      f.arched(brick, c, 4.6, 3.5, 17.0, 0.12)
-      f.arched(win, c, 2.6, 6.8, 14.6, 0.18)                // the tall window
-      if (detail) { f.quad(stone, c, 0.16, 6.8, 15.9, 0.24); f.quad(stone, c, 2.6, 11.0, 11.14, 0.24); for (const sg of [-1, 1]) f.quad(stone, c + sg * 0.65, 0.1, 6.8, 15.7, 0.24) }
-      // The portal: a sandstone surround with a broken pediment, the round-headed door.
-      f.block(stone, c, 3.4, 0, 5.4, 0.35)
-      f.block(stone, c, 3.9, 5.4, 6.0, 0.45)
-      f.arched(copper, c, 1.9, 0, 3.0, 0.41)
-      if (detail) { f.block(stone, c, 0.7, 6.0, 7.2, 0.4); for (const sg of [-1, 1]) f.block(stone, c + sg * 1.45, 0.35, 0, 5.4, 0.45) }
-      // The baroque buttress masses beside the recess.
-      for (const sg of [-1, 1]) {
-        const s = c + sg * 4.4
-        f.block(brick, s, 3.6, 0, 11.0, 1.2)
-        f.block(stone, s, 4.0, 11.0, 11.6, 1.5)
-        poly(tile, [f.P(s - 2.0, 11.6, 1.5), f.P(s + 2.0, 11.6, 1.5), f.P(s + 2.0, 12.4, 0), f.P(s - 2.0, 12.4, 0)], [f.N[0], f.N[1], 1])
-        poly(brick, [f.P(s - 2.0, 11.6, 0), f.P(s - 2.0, 11.6, 1.5), f.P(s - 2.0, 12.4, 0)], [-f.t[0], -f.t[1], 0])
-        poly(brick, [f.P(s + 2.0, 11.6, 0), f.P(s + 2.0, 12.4, 0), f.P(s + 2.0, 11.6, 1.5)], [f.t[0], f.t[1], 0])
-      }
+    // Two tiers of paired lancets; the west face has its own openings below the top tier.
+    for (const sg of [-1, 1]) for (const [h, sp, w] of k === 3 ? [[35.0, 38.8, 0.8]] : [[35.5, 39.4, 0.8], [28.0, 30.8, 0.7]]) {
+      for (const dd of [-0.55, 0.55]) f.lancet(win, c + sg * 2.7 + dd, w, h, sp, wd)
+      if (detail) f.lancet(brick, c + sg * 2.7, 2.5, h - 0.3, sp - 0.2, 0.06, 5)
     }
   })
+  {
+    // The west front: round-headed openings in two tiers, single to the north, coupled to the south.
+    const f = tFaces[3], c = f.L / 2
+    for (const [h, sp] of [[25.8, 27.9], [19.4, 21.4]]) {
+      f.arched(win, c - 2.4, 1.7, h, sp, 0.06)
+      for (const dd of [-0.5, 0.5]) f.arched(win, c + 2.4 + dd, 0.75, h, sp + 0.3, 0.06, 4)
+      for (const sg of [-1, 1]) f.block(stone, c + sg * 2.4, 2.1, h - 0.2, h, 0.15)
+      if (detail) for (const sg of [-1, 1]) { f.archRing(brick, c + sg * 2.4, 2.3, 2.8, sp + 0.35, 0.12); if (h < 20) f.disc(win, c + sg * 2.4, 22.95, 0.28, 0.06, 8) }
+    }
+    // Inside the recess: the tall window over the portal.
+    const R = face([WEST + RD, TY + TH], [WEST + RD, TY - TH]), rc = R.L / 2
+    R.block(brick, rc, RW, 0, 6.9, 0.3, copper)
+    R.arched(win, rc, 2.3, 7.2, 11.4, 0.06)
+    R.block(stone, rc, 2.6, 7.0, 7.2, 0.2)
+    R.archRing(stone, rc, 2.3, 2.66, 11.4, 0.12)
+    for (const sg of [-1, 1]) R.block(stone, rc + sg * 1.24, 0.18, 7.2, 11.4, 0.12, null)
+    if (detail) { R.quad(stone, rc, 0.16, 7.2, 12.5, 0.12); R.quad(stone, rc, 2.3, 10.2, 10.36, 0.18); for (const sg of [-1, 1]) R.quad(stone, rc + sg * 0.58, 0.08, 7.2, 12.2, 0.12); for (const h of [8.2, 9.2, 11.3]) R.quad(stone, rc, 2.3, h, h + 0.08, 0.18); R.archRing(brick, rc, 3.0, 3.5, 11.4, 0.2) }
+    // The baroque portal: steps, pilasters on plinths, the entablature, a broken segmental pediment round the statue, the bronze doors.
+    // Everything but the steps starts at the street.
+    R.step(rc, RW - 0.2, 0.2, 1.9); R.block(stone, rc, 2.6, 0.2, 0.4, 0.95)
+    R.block(stone, rc, 3.6, 0.2, 5.0, 0.42, null)
+    for (const sg of [-1, 1]) {
+      R.block(stone, rc + sg * 1.6, 0.75, 0.2, 0.85, 0.75)
+      R.block(stone, rc + sg * 1.6, 0.5, 0.85, 4.1, 0.58, null)
+      R.block(stone, rc + sg * 1.6, 0.68, 4.1, 4.5, 0.72)
+      R.pediment(stone, rc + sg * 1.95, rc + sg * 0.75, 5.55, 0.95, 0.75)
+    }
+    R.block(stone, rc, 3.75, 4.5, 5.1, 0.6); R.block(stone, rc, 4.1, 5.1, 5.55, 0.95)
+    R.arched(copper, rc, 2.2, 0.4, 2.9, 0.48)
+    if (detail) {
+      R.archRing(stone, rc, 2.2, 2.6, 2.9, 0.52); R.block(stone, rc, 0.3, 3.85, 4.5, 0.62)
+      R.quad(stone, rc, 0.06, 0.4, 2.9, 0.54)
+      // the statue on its console
+      R.block(stone, rc, 0.55, 5.55, 6.0, 0.6)
+      const [x, y] = R.P(rc, 0, 0.45)
+      stone.loft(([[0.16, 6.0], [0.24, 6.5], [0.27, 7.0], [0.1, 7.15], [0.15, 7.3], [0.02, 7.5]] as [number, number][]).map(([q, h]) => ngon(x, y, q, 6).map(([u, v]): V3 => [u, v, Z(h)])))
+    }
+    // The two baroque masses beside it, a plinth round their feet, broad moulded cornices, sheet-copper tops.
+    for (const [s0, s1] of [[0.45, c - 2.3], [c + 2.3, f.L - 0.05]]) {
+      const s = (s0 + s1) / 2, w = s1 - s0
+      f.block(brick, s, w, 0, 11.4, 1.1, null)
+      f.block(brick, s, w + 0.3, 0, 1.3, 1.3, stone)
+      f.block(stone, s, w + 0.4, 11.4, 11.85, 1.35); f.block(stone, s, w + 0.8, 11.85, 12.3, 1.65)
+      poly(copper, [f.P(s0 - 0.4, 12.3, 1.65), f.P(s1 + 0.4, 12.3, 1.65), f.P(s1 + 0.4, 12.9, 0), f.P(s0 - 0.4, 12.9, 0)], [f.N[0], f.N[1], 2])
+      for (const [q, sg] of [[s0 - 0.4, -1], [s1 + 0.4, 1]]) poly(stone, [f.P(q, 12.3, 0), f.P(q, 12.3, 1.65), f.P(q, 12.9, 0)], [sg * f.t[0], sg * f.t[1], 0])
+      if (detail) f.block(brick, s, w + 0.12, 10.5, 10.75, 1.2)
+    }
+  }
 
   // ===== The copper upper stage =============================================
   const oct = (r: number) => ngon(TX, TY, r / Math.cos(Math.PI / 8), 8, Math.PI / 8)
-  prism(copper, oct(OCT_R), TOP, OCT_TOP, null)
-  prism(copper, oct(OCT_R + 0.22), OCT_TOP - 0.5, OCT_TOP, copper)
+  prism(copper, oct(OCT_R), TOP, OCT_TOP - 1.2, null)
   // The octagon's faces: 0 = east, 2 = north, 4 = west, 6 = south (counter-clockwise from east).
   const O = oct(OCT_R)
   const oFaces = O.map((a, i) => face(a, O[(i + 1) % 8]))
@@ -529,10 +669,10 @@ function build(detail: boolean) {
   for (const deg of [0, 90, 180, 270]) {
     const f = fAt(deg), c = f.L / 2
     // The gilt clock ring with its spokes.
-    f.ring(gilt, c, 59.5, 1.45, 1.8, 0.12, detail ? 24 : 12)
+    f.ring(gilt, c, 59.5, 1.5, 1.95, 0.12, detail ? 24 : 12)
     const spokes = detail ? 8 : 4
     for (let k = 0; k < spokes; k++) {
-      const u = Math.PI * k / spokes, dx = Math.cos(u) * 1.45, dz = Math.sin(u) * 1.45, w = detail ? 0.08 : 0.12
+      const u = Math.PI * k / spokes, dx = Math.cos(u) * 1.5, dz = Math.sin(u) * 1.5, w = detail ? 0.08 : 0.12
       const nx = -Math.sin(u) * w, nz = Math.cos(u) * w
       poly(gilt, [f.P(c - dx + nx, 59.5 - dz + nz, 0.12), f.P(c + dx + nx, 59.5 + dz + nz, 0.12), f.P(c + dx - nx, 59.5 + dz - nz, 0.12), f.P(c - dx - nx, 59.5 - dz - nz, 0.12)], f.N)
     }
@@ -547,7 +687,7 @@ function build(detail: boolean) {
   // The diagonal faces: a tall narrow slit each.
   for (const deg of [45, 135, 225, 315]) { const f = fAt(deg); f.quad(win, f.L / 2, 0.35, 52, 62, 0.06) }
   // Standing seams on the octagon in the detail model.
-  if (detail) for (const f of oFaces) for (let k = 1; k < 5; k++) f.quad(copper, f.L * k / 5, 0.07, TOP + 1.2, OCT_TOP - 0.5, 0.06)
+  if (detail) for (const f of oFaces) for (let k = 1; k < 5; k++) f.quad(copper, f.L * k / 5, 0.07, TOP + 1.2, OCT_TOP - 1.3, 0.06)
 
   // The four diagonal fins: a tall slotted inner part, a low outer step.
   for (const deg of [45, 135, 225, 315]) {
@@ -563,15 +703,16 @@ function build(detail: boolean) {
   }
 
   // ===== The spire ==========================================================
-  copper.loft([oct(OCT_R - 0.1).map(([x, y]): V3 => [x, y, Z(OCT_TOP)]), oct(0.22).map(([x, y]): V3 => [x, y, Z(TIP)])])
+  // The octagon's top slopes in to the spire's narrower foot.
+  copper.loft([oct(OCT_R).map(([x, y]): V3 => [x, y, Z(OCT_TOP - 1.2)]), oct(SPIRE_R).map(([x, y]): V3 => [x, y, Z(OCT_TOP + 0.6)]), oct(0.22).map(([x, y]): V3 => [x, y, Z(TIP)])])
   if (detail) {
     // Raised hips along the spire's eight edges.
-    const C0 = oct(OCT_R - 0.1), C1 = oct(0.22)
+    const C0 = oct(SPIRE_R), C1 = oct(0.22)
     for (let k = 0; k < 8; k++) {
       const a = C0[k], b = C1[k], ra = Math.hypot(a[0] - TX, a[1] - TY), w = 0.12
       const ux = (a[0] - TX) / ra, uy = (a[1] - TY) / ra
       const tx = -uy * w, ty = ux * w
-      poly(copper, [[a[0] + tx + ux * 0.06, a[1] + ty + uy * 0.06, OCT_TOP], [a[0] - tx + ux * 0.06, a[1] - ty + uy * 0.06, OCT_TOP], [b[0] - tx * 0.3, b[1] - ty * 0.3, TIP - 1], [b[0] + tx * 0.3, b[1] + ty * 0.3, TIP - 1]], [ux, uy, 0.15])
+      poly(copper, [[a[0] + tx + ux * 0.06, a[1] + ty + uy * 0.06, OCT_TOP + 0.6], [a[0] - tx + ux * 0.06, a[1] - ty + uy * 0.06, OCT_TOP + 0.6], [b[0] - tx * 0.3, b[1] - ty * 0.3, TIP - 1], [b[0] + tx * 0.3, b[1] + ty * 0.3, TIP - 1]], [ux, uy, 0.15])
     }
   }
   // The gilt top: needle, ball, a small cross.
@@ -588,9 +729,10 @@ function build(detail: boolean) {
 /** Floodlight: the tower to the spire's foot, the spire faintly, the walls a little; never faces that look up. */
 const flood = (p: V3, n: V3) => {
   if (n[2] > 0.6) return 0
+  const h = p[2] - LIFT // above the street
   const tower = Math.abs(p[0] - TX) < 10.5 && Math.abs(p[1] - TY) < 10.5
-  if (tower) return p[2] < OCT_TOP + 1 ? 0.95 : Math.max(0, 0.6 * (1 - (p[2] - OCT_TOP) / 40))
-  return p[2] < 18 ? 0.45 : 0
+  if (tower) return h < OCT_TOP + 1 ? 0.95 : Math.max(0, 0.6 * (1 - (h - OCT_TOP) / 40))
+  return h < 18 ? 0.45 : 0
 }
 if (import.meta.main) {
   for (const detail of [false, true]) {
