@@ -32,9 +32,9 @@
  *    slope with two rows of dormers (half-moon below, rectangular above),
  *    a ledge, an upper slope with half-moon dormers, a glazed band and a
  *    glass pyramid, a small lantern and a spike with a ball.
- * 5. The stair shaft of darker brick standing out of the SSE face next to
- *    its west corner, rising into a zinc box through the tank storey.
- *
+ * 5. The stair shaft of darker brick standing out of the SSW face next to
+ *    its west corner, over the annex, rising into a zinc box through the tank
+ *    storey; four window columns remain beside it (ajb.1, 041c3a7f, 10e0dc9b).
  * 6. The hotel's annex of 2007 at the tower's SSW foot (OSM way/488832772,
  *    hotel, 2 levels): a long two-storey glass pavilion with pale frames, a
  *    projecting floor band, dark louvred bays in the middle and one closed
@@ -69,17 +69,12 @@
  *   tower and annex stands LIFT above y = 0 on plain walls. That keeps the
  *   tower within 0.15 m of its height on the map before the annex was added.
  *
- * Known difference: photos 041c3a7f and 10e0dc9b, "-123725438" and the 2012
- * orthophoto show the stair shaft (5) on the SSW face (k = 6), next to its
- * west corner, not on the SSE one (k = 7). Left as approved.
- *
  * Sources
  * - OSM, (c) OpenStreetMap contributors, ODbL: outline way/23651222
  *   (building=water_tower, 13 levels, height 65 m, start_date 1907).
  *   A regular octagon: circumradius 16.48-16.63 m, sides 12.2-13.4 m, side
  *   directions 30.5, 74.9, 119.0, 164.6 deg (mean mod 45 = 29.7 = bearing).
- *   The SSE side carries extra nodes 3.7 m apart at its west end, where the
- *   stair shaft stands.
+ *   The extra nodes on the SSE side are where the annex and the tunnel meet it.
  * - LGV Hamburg orthophoto 2024 (DOP 20 cm), Freie und Hansestadt Hamburg,
  *   LGV, Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0): the
  *   octagonal roof plan, the rings of dormers, the glazed ring and the zinc
@@ -93,7 +88,7 @@
  * - Photos (Wikimedia Commons, Category:Wasserturm im Sternschanzenpark),
  *   opened and compared:
  *   "Wasserturm Sternschanze (Hamburg-Sternschanze).1.19117.ajb", and ".2",
- *     Ajepbah, CC BY-SA 3.0 de (from the SSE; the scale for every height)
+ *     Ajepbah, CC BY-SA 3.0 de (from the SSW; the scale for every height)
  *     https://commons.wikimedia.org/wiki/File:Wasserturm_Sternschanze_(Hamburg-Sternschanze).1.19117.ajb.jpg
  *     https://commons.wikimedia.org/wiki/File:Wasserturm_Sternschanze_(Hamburg-Sternschanze).2.19117.ajb.jpg
  *   "2018-04-23 Hamburg-7100", "-7101", "-7102", Olaf Kosinsky, CC BY-SA 3.0 de
@@ -124,7 +119,7 @@
  * Measured / published / estimated
  * - Plan: OSM, checked on the orthophoto (apothem 15.32 m).
  * - Heights, estimated from photo "ajb.1" (taken 246 m south, near frontal
- *   on the SSE face, a 12.7 m face as scale, 37 px/m), and the storey count
+ *   on the SSW face, a 12.7 m face as scale, 37 px/m), and the storey count
  *   from "7102" and "-123725438": brick shaft 39 m (12 storeys of about
  *   2.95 m and the frieze), tank storey to 3.7 m above it, eave 4.6, roof
  *   ledge 10.9, top of the upper slope 13.7, glazed band to 16.4, pyramid
@@ -166,7 +161,7 @@ const E0 = HB + 4.6 // foot of the zinc roof
 const LEDGE = HB + 10.9, UP = HB + 13.7, BAND = HB + 16.4, PYR = HB + 16.7, APEX = HB + 21.1
 const COLS = [-4.4, -2.2, 0, 2.2, 4.4] // window columns on a face
 const LIFT = 2.0 // the tower's and annex's ground floor above y = 0 (the foot of the hill at the annex)
-const PIER_K = 7, PIER_S0 = -5.45, PIER_S1 = -2.45, PIER_D = 0.7 // the stair shaft
+const PIER_K = 6, PIER_S0 = -6.06, PIER_S1 = -3.1, PIER_D = 0.7 // the stair shaft
 
 // The annex (way/488832772): its walls (OSM), and heights above the ground floor.
 const AX = { x0: -14.7, x1: 14.5, y0: -24, y1: -14.6, stubW: -8.6, stubE: 9, slab0: 2.85, slab1: 3.3, glass1: 6.4, head1: 7.1, soffit: 7.6, top: 7.8 }
@@ -247,8 +242,8 @@ function build(detail: boolean) {
     const f = face(k)
     const pier = k === PIER_K
     // Openings of the two lowest storeys now behind the annex: the whole SSW face, and its neighbours' near ends.
-    const inAnnex = (s: number) => k === 6 || (k === 5 && s > 3)
-    const onPier = (s: number, w = 0) => pier && s + w / 2 > PIER_S0 - 0.2 && s - w / 2 < PIER_S1 + 0.2
+    const inAnnex = (s: number) => k === 6 || (k === 5 && s > 3) || (k === 7 && s < -3)
+    const onPier = (s: number, w = 0) => pier && s + w / 2 > PIER_S0 && s - w / 2 < PIER_S1
     // --- The upper zone: pilasters between five window columns, round arches, frieze.
     const zc0 = HB - 16.3, zSpring = HB - 3.45
     for (const s of [-5.5, -3.3, -1.1, 1.1, 3.3, 5.5]) {
@@ -300,10 +295,10 @@ function build(detail: boolean) {
   // ===== The stair shaft =====================================================
   {
     const f = face(PIER_K), w = PIER_S1 - PIER_S0, sc = (PIER_S0 + PIER_S1) / 2
-    f.block(dark, sc, w, 0, HB, PIER_D, null)
+    f.block(dark, sc, w, AX.head1 - 0.2, HB, PIER_D, null) // from just under the annex's link roof
     const g = face(PIER_K, () => AP + PIER_D)
     // Slit windows up its front, one every few storeys (ajb.1, 7100).
-    for (const zc of detail ? [8, 11, 14, 17, 20, 23, 26, 29, 32, 35] : [11, 17, 23, 29, 35]) g.quad(win, sc, 0.45, zc - 0.5, zc + 0.5)
+    for (const zc of detail ? [11, 14, 17, 20, 23, 26, 29, 32, 35] : [11, 17, 23, 29, 35]) g.quad(win, sc, 0.45, zc - 0.5, zc + 0.5)
     // The zinc box over it through the tank storey, standing past the glazing.
     f.block(zinc, sc, w + 0.2, HB, TK + 0.35, OV + 0.4, zinc, true)
   }
@@ -448,11 +443,6 @@ function build(detail: boolean) {
   for (const k of [0, 1, 2, 3, 4]) foot(dark, o[(k + 7) % 8], o[k])
   foot(dark, o[4], [AX.stubW, -AP / Math.SQRT1_2 - AX.stubW])
   foot(dark, [AX.stubE, AX.stubE - AP / Math.SQRT1_2], o[7])
-  {
-    const f = face(PIER_K), at = (s: number, d: number): XY => { const q = f.P(s, 0, d); return [q[0], q[1]] }
-    foot(dark, at(PIER_S0, PIER_D), at(PIER_S1, PIER_D))
-    foot(dark, at(PIER_S1, PIER_D), at(PIER_S1, 0))
-  }
   for (let i = 0; i < WALL.length - 1; i++) foot(zinc, WALL[i], WALL[i + 1])
 
   return { brick, dark, stone, zinc, win, glass }
@@ -488,8 +478,8 @@ function build(detail: boolean) {
     walls(stone, WALL, 0.45, head1, false)
     // The low link roof between the parapet and the tower.
     const c = AP * Math.tan(Math.PI / 8)
-    flat(zinc, [[-9.4, -16.3], [9.5, -16.3], [9.5, -14.7], [stubE, -14.7], [stubE, stubE - AP / Math.SQRT1_2], [c, -AP]], head1, true)
-    flat(zinc, [[-9.4, -16.3], [c, -AP], [-c, -AP], [stubW, -AP / Math.SQRT1_2 - stubW], [stubW, -14.7], [-9.4, -14.7]], head1, true)
+    flat(zinc, [[-9.4, -16.4], [9.5, -16.4], [9.5, -14.7], [stubE, -14.7], [stubE, stubE - AP / Math.SQRT1_2], [c, -AP]], head1, true)
+    flat(zinc, [[-9.4, -16.4], [c, -AP], [-c, -AP], [stubW, -AP / Math.SQRT1_2 - stubW], [stubW, -14.7], [-9.4, -14.7]], head1, true)
 
     // The floor band between the storeys and the band over the upper glazing.
     box(stone, rect(x0 - 0.45, y0 - 0.45, x1 + 0.45, y1 + 0.4), slab0, slab1, true)
@@ -521,7 +511,7 @@ function build(detail: boolean) {
     bays.forEach((list, i) => glaze(i, list))
 
     // The roof: a thin plate far out past the walls, its soffit sloping up to the edge, a pale rim round the planted field.
-    const n = -15.9, wE = 9.4, wW = -9.3, [rx0, ry0, rx1, ry1] = [-16.4, -25.0, 16.0, -12.5]
+    const n = -16.2, wE = 9.4, wW = -9.3, [rx0, ry0, rx1, ry1] = [-16.4, -25.0, 16.0, -12.5]
     const A: XY[] = [[rx0, ry0], [rx1, ry0], [rx1, ry1], [wE, ry1], [wE, n], [wW, n], [wW, ry1], [rx0, ry1]]
     const edge = top - 0.15
     const yh = y1 + 0.12
