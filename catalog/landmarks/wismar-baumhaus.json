@@ -1,0 +1,15 @@
+{
+  "id": "wismar-baumhaus",
+  "name": "Baumhaus",
+  "model": "wismar-baumhaus",
+  "place": "wismar",
+  "lng": 11.45797,
+  "lat": 53.898983,
+  "bearing": 46.6,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q19753369",
+  "replaces": [
+    "way/63691530"
+  ]
+}
