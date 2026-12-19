@@ -1,0 +1,120 @@
+{
+  "id": "wismar-ohlerich-speicher",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "industrial",
+    "silo",
+    "brick",
+    "harbour",
+    "residential"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A brick grain silo of 1938 at the Old Harbour in Wismar, converted to holiday flats by 2019 with balconies and glass penthouses.",
+  "detail": "models/wismar-ohlerich-speicher.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wismar Alter Hafen Ohlerich Speicher 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Hafen_Ohlerich_Speicher_05.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Alter Hafen Ohlerich Speicher 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Hafen_Ohlerich_Speicher_06.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Alter Hafen Baumhaus Ohlerich Speicher 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Hafen_Baumhaus_Ohlerich_Speicher_09.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9044",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9044.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Kutterpuller 2023-06 a",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Kutterpuller_2023-06_a.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Ostsee (49837514307)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Ostsee_(49837514307).jpg",
+      "author": "Federal Waterways Engineering and Research Institute",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Wismar Ostsee (49837214706)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Ostsee_(49837214706).jpg",
+      "author": "Federal Waterways Engineering and Research Institute",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Wismar Ostsee (49837518162)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Ostsee_(49837518162).jpg",
+      "author": "Federal Waterways Engineering and Research Institute",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Wismar Ostsee (49836673948)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Ostsee_(49836673948).jpg",
+      "author": "Federal Waterways Engineering and Research Institute",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Wismar AmAltenHafen Ohlerich",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_AmAltenHafen_Ohlerich.JPG",
+      "author": "Autobahnmeister",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ALKIS cadastral map",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-ohlerich-speicher.glb",
+  "source": "generators/wismar-ohlerich-speicher.ts"
+}
