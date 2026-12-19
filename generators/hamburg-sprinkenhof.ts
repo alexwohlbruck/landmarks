@@ -33,8 +33,12 @@
  *    where it meets the west block.
  * 6. The west block on Burchardplatz: two-storey shops, brick strips and
  *    gilt corbels between the windows, the gilt name over the first storey.
- * 7. Three courtyards: the west one under a glass roof, the middle one
- *    crossed by the street, the east one open.
+ * 7. Three courtyards. Only the west one has a glass roof, low over the
+ *    ground storeys: ridges and gutters running north-south, 7 m from gutter
+ *    to gutter, cross bars every 1.27 m (every 3.8 m in the low model), and
+ *    along the west and south-west walls a strip of dark sheet metal. It is
+ *    `glass`, dark at night. The middle court is crossed by the street, the
+ *    east one open.
  * Left out: the glazing bars inside the window leaves, the toothed edge of
  * the brick bands, the fainter zigzag net on the east wing and the pattern
  * of the south-west wing, Kunstmann's figures, dishes and plant.
@@ -65,6 +69,10 @@
  * - LGV Hamburg true orthophoto 2024, 20 cm (DOP Zeitreihe belaubt),
  *   dl-de/by-2-0: plan, roof colours, the setback line on the cube, the
  *   glass roof, the round tower, the courtyard infill.
+ * - LGV Hamburg orthophotos 2012-2026, 20 cm and finer (DOP Zeitreihe belaubt
+ *   and unbelaubt), dl-de/by-2-0: the west court's roof. 2022 and 2025 show
+ *   its folds, bars and metal strip best; the lines are traced from 2025.
+ *   The same years show the middle and the east court without any glass roof.
  * - Published (https://de.wikipedia.org/wiki/Sprinkenhof): nine storeys,
  *   1927-1943 in three phases, three courtyards, the Springeltwiete through
  *   the middle courtyard in two parallel lanes, the diamond clinker pattern,
@@ -127,15 +135,19 @@
  *   1.3 m on the east wing), the roof houses' sizes (orthophoto, DSCF0977),
  *   the passages' height (7.6 m, two storeys), window bays (2.65, 2.4, 2.3
  *   and 2.1 m, counted on the photos), the porch's sizes.
+ * - Glass roof: its plan is traced. Its height (about 7 m, over the shops)
+ *   and the fold's 0.85 m are inferred: no photo found shows it from the
+ *   side. That the thin pale lines are ridges and the broad dark ones gutters
+ *   is read from the orthophotos' light.
  * - Invented or unseen: the courtyard fronts' window layout and the infill
  *   in the middle court (seen only from above), the side walls in the
  *   passages.
  * - Night: windows and shops lit; no floodlighting seen in photos, so the
- *   pale eaves, frames and frieze stay dark.
+ *   pale eaves, frames and frieze stay dark, and so does the glass roof.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { type XY, ccw, pointIn, clip, offset, untangle, cap, wall, along, panel, archPanel, rib, poly, bays } from './hamburg-chilehaus'
+import { type XY, area, earcut, ccw, pointIn, clip, offset, untangle, cap, wall, along, panel, archPanel, rib, poly, bays } from './hamburg-chilehaus'
 
 // ===== Plan (OSM, local metres) ==========================================
 const OSM: Record<string, XY[]> = {
@@ -156,6 +168,16 @@ const OSM: Record<string, XY[]> = {
 /** The west courtyard, under its glass roof (the gap the outlines leave). */
 const ATRIUM: XY[] = [[-41.7, 21.58], [-40.6, 6.19], [-34.47, 2.75], [-22.3, -3.57], [-10.84, -9.53], [-11.3, -10.43], [-7.85, -12.25], [-6.85, -11.93], [-5.82, -12.22], [-5.37, -12.87], [-5.23, -13.86], [-5.56, -14.67], [-4.05, -15.4], [-2.46, -15.58], [-4.17, 4.29], [-5.96, 24.21]]
 const ATRIUM_ROOF = 7.0
+/**
+ * The glass roof's folds in the orthophotos, west to east: lines running
+ * north-south, square to the court's north wall, at u = x + 0.078 (y - 22).
+ * `up` is a ridge (a thin pale line), the others gutters (broad dark ones).
+ * Along the west and south-west walls runs a strip of sheet metal instead.
+ */
+const FOLD = 0.078, GLASS_LOW = 6.35, GLASS_HIGH = 7.2, STRIP = 7.3
+const FOLDS: { u: number; up: boolean }[] = [[-35, 1], [-31.4, 0], [-27.8, 1], [-24.25, 0], [-20.7, 1], [-17.25, 0], [-13.7, 1], [-10.1, 0], [-5.6, 1]].map(([u, up]) => ({ u, up: !!up }))
+const STRIP_CORNER: XY = [-34.1, 10.5]   // where the strip turns from the west wall to the south-west
+const STRIP_END: XY = [-11.9, -1.3]      // and where it ends
 
 // ===== Heights, above the street datum ====================================
 /**
@@ -251,7 +273,8 @@ const WAY: [XY, XY] = [[60.58, -23.0], [66.27, -22.36]]
 function build(detail: boolean) {
   const brick = new Part(), win = new Part(), green = new Part(), gold = new Part()
   const roof = new Part()   // the east wing's dark roof, and in detail the dark clinker of the reliefs
-  const pale = new Part()   // window frames and the cube's sawtooth frieze (detail)
+  const pale = new Part()   // window frames and the cube's sawtooth frieze (detail), the glass roof's bars
+  const glass = detail ? roof : new Part() // the west court's roof; see the materials below
   const dark = roof
 
   for (const b of blocks) {
@@ -457,8 +480,51 @@ function build(detail: boolean) {
     }
   }
 
-  // ----- glass roof over the west courtyard, with its bars in detail
-  cap(win, ATRIUM, ATRIUM_ROOF)
+  // ----- glass roof over the west courtyard: ridges and gutters, the bars
+  // across the panes, and the sheet-metal strip along two walls
+  {
+    const U = (p: XY) => p[0] + FOLD * (p[1] - 22), V = (p: XY) => p[1] - FOLD * p[0]
+    const nU: XY = [1, FOLD], nV: XY = [-FOLD, 1], neg = (n: XY): XY => [-n[0], -n[1]]
+    const uAt = (u: number): XY => [u, 22], vAt = (v: number): XY => [0, v]
+    const height = (p: XY) => {
+      const u = U(p), i = Math.max(0, Math.min(FOLDS.length - 2, FOLDS.findIndex((f, j) => j + 1 === FOLDS.length - 1 || FOLDS[j + 1].u >= u)))
+      const a = FOLDS[i], b = FOLDS[i + 1], t = Math.max(0, Math.min(1, (u - a.u) / (b.u - a.u))), z = (f: { up: boolean }) => (f.up ? GLASS_HIGH : GLASS_LOW)
+      return z(a) + (z(b) - z(a)) * t
+    }
+    const sheet = (part: Part, r: XY[], z: (p: XY) => number) => {
+      if (r.length < 3 || Math.abs(area(r)) < 0.02) return
+      for (const t of earcut(ccw(r))) part.tri(...(t.map((p) => [p[0], p[1], z(p)]) as [V3, V3, V3]))
+    }
+    const end = FOLDS[6].u, along2: XY = [STRIP_END[0] - STRIP_CORNER[0], STRIP_END[1] - STRIP_CORNER[1]], up: XY = [-along2[1], along2[0]]
+    const raise = !detail ? 0.07 : 0.06
+    FOLDS.slice(1).forEach((f, i) => {
+      const e = FOLDS[i]
+      let pane = clip(clip(ATRIUM, uAt(e.u), nU), uAt(f.u), neg(nU))
+      if (f.u <= end) pane = clip(pane, STRIP_CORNER, up)
+      sheet(glass, pane, height)
+      // thin bars across the panes, 1.27 m apart as in the orthophoto; every third in the low model
+      const vs = pane.map(V), step = detail ? 1.27 : 3.81, w = detail ? 0.05 : 0.09
+      for (let v = Math.ceil(Math.min(...vs) / step) * step; v < Math.max(...vs) - 0.2; v += step)
+        if (v > Math.min(...vs) + 0.2) sheet(pale, clip(clip(pane, vAt(v - w), nV), vAt(v + w), neg(nV)), (p) => height(p) + raise)
+      // half of the gutter or ridge cap on each side of a fold
+      for (const [g, dir] of [[e, 1], [f, -1]] as [typeof e, number][]) {
+        if (g === FOLDS[0] || g === FOLDS[FOLDS.length - 1]) continue
+        const hw = g.up ? 0.12 : 0.26, half = clip(pane, uAt(g.u + dir * hw), dir > 0 ? neg(nU) : nU)
+        sheet(g.up ? pale : brick, half, g.up ? (p) => height(p) + 0.13 : () => GLASS_LOW + 0.22)
+      }
+    })
+    // the strip, and its upstand towards the glass
+    const west = clip(ATRIUM, uAt(FOLDS[0].u), neg(nU))
+    const south = clip(clip(clip(ATRIUM, uAt(FOLDS[0].u), nU), uAt(end), neg(nU)), STRIP_CORNER, neg(up))
+    for (const r of [west, south]) sheet(roof, r, () => STRIP)
+    const on = (r: XY[], u: number) => r.filter((p) => Math.abs(U(p) - u) < 1e-3).sort((p, q) => q[1] - p[1])
+    const line = [on(west, FOLDS[0].u)[0], on(south, FOLDS[0].u)[0], on(south, end)[0], on(south, end).at(-1)!]
+    line.slice(1).forEach((p, i) => {
+      const q = line[i], { o } = along(p, q), k = 0.3
+      wall(brick, p, q, GLASS_LOW - 0.2, STRIP + 0.07)
+      poly(brick, [[p[0], p[1], STRIP + 0.07], [q[0], q[1], STRIP + 0.07], [q[0] - o[0] * k, q[1] - o[1] * k, STRIP + 0.07], [p[0] - o[0] * k, p[1] - o[1] * k, STRIP + 0.07]], [0, 0, 1])
+    })
+  }
 
   // ----- the middle courtyard: the half-round stair on its south side, a low
   // infill at its north end
@@ -588,8 +654,8 @@ function build(detail: boolean) {
     }
   }
 
-  for (const part of [brick, win, green, roof, gold, pale]) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] += LIFT
-  return { brick, win, green, roof, gold, pale }
+  for (const part of new Set([brick, win, green, roof, glass, gold, pale])) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] += LIFT
+  return { brick, win, green, roof, glass, gold, pale }
 
   function box(topPart: Part, side: Part, r: XY[], z0: number, z1: number) {
     const rr = ccw(r)
@@ -605,7 +671,13 @@ if (import.meta.main) {
       { part: m.brick, material: finish('sprinkenhof-clinker', 0x6a5246, 0.9) },
       { part: m.win, material: { ...PALETTE.window, color: detail ? 0x66717a : 0xaeb2b0 } },
       { part: m.green, material: finish('sprinkenhof-copper', 0x93a39d) },
-      { part: m.roof, material: { ...PALETTE.roof, color: 0x4e4946 } },
+      // The detail model needs its six materials for the gilt and the frames,
+      // so there the glass roof shares the dark grey of the tar roofs, the
+      // doors and the clinker net. It carries the glass's name: both stay dark
+      // at night.
+      ...(detail
+        ? [{ part: m.glass, material: { ...PALETTE.glass, color: 0x494b4e, roughness: 0.6 } }]
+        : [{ part: m.roof, material: { ...PALETTE.roof, color: 0x4e4946 } }, { part: m.glass, material: { ...PALETTE.glass, color: 0x454e55, roughness: 0.6 } }]),
       { part: m.pale, material: { ...PALETTE.trim, color: 0xe0dccf } },
       { part: m.gold, material: finish('sprinkenhof-gilt', 0xc9a447, 0.4) },
     ].filter((p) => p.part.triangles > 0)

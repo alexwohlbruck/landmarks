@@ -160,6 +160,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sprinkenhof_(Hamburg-Altstadt).Innenhof.2.29135.ajb.jpg",
       "author": "Ajepbah",
       "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "DOP Zeitreihe unbelaubt 2012-2026, 20 cm and finer",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_unbelaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
     }
   ]
 }
