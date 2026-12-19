@@ -1,20 +1,24 @@
 /**
  * Freihafenelbbrücke (1926-29), the road (and former port-rail) bridge over
- * the Norderelbe at the Elbbrücken, Hamburg, as it stands in December 2026 —
- * procedural, CC0-1.0, no textures.
+ * the Norderelbe at the Elbbrücken, Hamburg, whole, with its three spans, as
+ * it stood until 2026 — procedural, CC0-1.0, no textures.
  * bun generators/hamburg-freihafenelbbruecke.ts
  *
- * Current state, not the intact bridge. A loaded inland ship hit the bridge
- * on 28 October 2025; it has been closed to all traffic since. The Hamburg
- * Port Authority put out the removal of the middle span to tender in March
- * 2026 ("Aushub des Mittelteils der Freihafenelbbrücke"), and the middle
- * span has been taken away: OSM's outline became the two-part multipolygon
+ * The complete bridge, not today's state. A loaded inland ship hit it on 28
+ * October 2025; it has been closed to all traffic since. The Hamburg Port
+ * Authority put out the removal of the middle span to tender in March 2026
+ * ("Aushub des Mittelteils der Freihafenelbbrücke"), and the span has been
+ * taken away: OSM's outline became the two-part multipolygon
  * relation/23070840 on 9-11 December 2026 ("Das mittlere Drittel wurde
  * entfernt"), and NordNordWest's photo of 11 December 2026 is captioned
- * "nach Abtransport des Mittelteils". So the model draws the two side spans
- * that still stand, on their abutments and their two river piers, with
- * nothing between the piers. `SPANS` lists the spans; adding back `MIDDLE`
- * draws the bridge as it was until 2026.
+ * "nach Abtransport des Mittelteils". The model draws all three spans, the
+ * form the landmark is known by, by the lead's decision. To draw it as it
+ * stands since December 2026, take `MIDDLE` out of `SPANS`.
+ *
+ * The middle span is evidenced like the other two: the 2024 orthophoto shows
+ * it whole, with the same length, truss lines and top bracing (seven X's) as
+ * its neighbours, and "Freihafenelbbrücke 1" and "2" (2015) show the whole
+ * bridge side-on, three equal crescents.
  *
  * Each span is a two-hinged crescent truss ("Sichelträger"): a top chord
  * that rises from the end posts at 10.5 m over the road to 19.5 m at
@@ -43,9 +47,9 @@
  * Frame: x across the bridge (+x to the east-south-east), y along it
  * (bearing 28.64, the outline's long edges, both parts within 0.1 deg), z
  * up, metres. Anchor 10.022191, 53.533072, the area centroid of both parts
- * of the outline (it falls over the water in the gap). Spans (from the 2024
+ * of the outline (it falls in the middle span). Spans (from the 2024
  * orthophoto, shifted 1.2 m along y onto OSM's ends): south y -151.6 to
- * -50.6, north 51.4 to 152.4, 101 m each; the river piers' centres at
+ * -50.6, middle -49.6 to 50.4, north 51.4 to 152.4, 100-101 m each; the river piers' centres at
  * -50.1 and 50.9. Trusses at x = -7.3 and 9.9 (the top chords in the
  * orthophoto, 17.2 m apart); footway x -10.8 to -7.6.
  *
@@ -133,13 +137,14 @@
  * - Night: whether the floodlights still run on the closed bridge is
  *   unknown (the night photos are from 2021 and 2025, before the collision);
  *   drawn floodlit, with the frame lamps as `lamp` beads.
- * - The middle span's ends at the piers: the photo shows each standing
- *   span closed by its own portal there, as drawn.
+ * - The middle span is gone since December 2026; see the top. OSM maps no
+ *   road over it, so the map shows the model's bare deck there.
+ * - The joints over the river piers are drawn as plain closed plates.
  */
 import { Part, writeGlb, type V3 } from './mesh'
 import { finish } from './palette'
 import { bead, footedLoft, groundAt, merged, type GroundGrid } from './bridge-kit'
-import { beam, box, countParts, one, type Skin } from './sf-golden-gate-bridge'
+import { beam, box as roundBox, countParts, loftSolid, one, type Skin } from './sf-golden-gate-bridge'
 
 // ---- Frame and evidence ----------------------------------------------------------
 
@@ -152,9 +157,9 @@ const PANELS = 14
 type Span = { y0: number; y1: number }
 const SOUTH: Span = { y0: -151.6, y1: -50.6 }
 const NORTH: Span = { y0: 51.4, y1: 152.4 }
-/** The middle span, removed in 2026. Add it to SPANS to draw the bridge as it was. */
-export const MIDDLE: Span = { y0: -49.6, y1: 50.4 }
-const SPANS: Span[] = [SOUTH, NORTH]
+/** The middle span, removed in 2026. Take it out of SPANS to draw the bridge as it stands since. */
+const MIDDLE: Span = { y0: -49.6, y1: 50.4 }
+const SPANS: Span[] = [SOUTH, MIDDLE, NORTH]
 const RIVER_PIERS = [-50.1, 50.9]
 
 /** Mapterhorn ground over the water, every 5 m: rows y = 105..170 (north) and -170..-105 (south), columns x = -15..15. */
@@ -195,6 +200,26 @@ const steel = new Part(), floorP = new Part(), stone = new Part(), path = new Pa
 const S = one(steel), F = one(floorP), K = one(stone), C = one(casing)
 const WALK: Skin = (n) => (n[2] > 0.7 ? path : casing)
 
+/** Eased box edges are for the detail model; the low one's are plain. */
+let eased = true
+const box: typeof roundBox = (skin, x0, x1, y0, y1, z0, z1, opts = {}) =>
+  roundBox(skin, x0, x1, y0, y1, z0, z1, { ...opts, r: eased ? opts.r : 0 })
+
+/** A bent member in a truss plane: one closed loft through [y, z] points, mitred at the bends, w deep and t across. */
+function rib(x: number, pts: [number, number][], w: number, t: number) {
+  const dir = pts.slice(1).map(([y, z], i) => {
+    const dy = y - pts[i][0], dz = z - pts[i][1], L = Math.hypot(dy, dz)
+    return [dy / L, dz / L]
+  })
+  loftSolid(S, pts.map(([y, z], i) => {
+    const a = dir[Math.max(0, i - 1)], b = dir[Math.min(dir.length - 1, i)]
+    const my = a[0] + b[0], mz = a[1] + b[1], m = Math.hypot(my, mz)
+    // half depth along the mitre, stretched so each segment keeps its depth
+    const h = w / 2 / ((my * a[0] + mz * a[1]) / m), ny = (-mz / m) * h, nz = (my / m) * h
+    return [[x - t / 2, y - ny, z - nz], [x - t / 2, y + ny, z + nz], [x + t / 2, y + ny, z + nz], [x + t / 2, y - ny, z - nz]] as V3[]
+  }))
+}
+
 /** A member in a truss plane x = const. */
 const member = (x: number, ya: number, za: number, yb: number, zb: number, w: number, t: number) => {
   // run each member 0.15 m past its ends so joints close
@@ -207,15 +232,11 @@ function trussPlane(x: number, sp: Span, detail: boolean) {
   const chordW = 0.85, chordT = 0.8
   // Top chord and inner arch as polylines (two segments a panel in the detail model).
   const n = detail ? PANELS * 2 : PANELS
-  for (let i = 0; i < n; i++) {
-    const ta = i / n, tb = (i + 1) / n
-    member(x, at(ta), topZ(ta), at(tb), topZ(tb), chordW, chordT)
-  }
-  const inner: number[] = [0.008, 0.02, 0.04]
+  rib(x, Array.from({ length: n + 1 }, (_, i) => [at(i / n), topZ(i / n)] as [number, number]), chordW, chordT)
+  const inner: number[] = detail ? [0.008, 0.02, 0.04] : [0.008, 0.04]
   for (let i = 1; i < n; i++) if (i / n > 0.04 && i / n < 0.96) inner.push(i / n)
-  inner.push(0.96, 0.98, 0.992)
-  for (let i = 0; i + 1 < inner.length; i++)
-    member(x, at(inner[i]), innerZ(inner[i]), at(inner[i + 1]), innerZ(inner[i + 1]), 1.45, 0.85)
+  inner.push(...(detail ? [0.96, 0.98, 0.992] : [0.96, 0.992]))
+  rib(x, inner.map((t) => [at(t), innerZ(t)] as [number, number]), 1.45, 0.85)
   // Deck girder (the bottom chord), 1.8 m deep under the road, a closed box.
   box(S, x - 0.45, x + 0.45, sp.y0, sp.y1, R - 1.8, R + 0.5, { r: 0.15 })
   // Eaves beam along the truss at the cross frames' height.
@@ -335,6 +356,13 @@ function deck(sp: Span, detail: boolean) {
   }
 }
 
+/** The deck and footway carried on over a river pier, between two spans' ends. */
+function joint(a: Span, b: Span, detail: boolean) {
+  box(F, XW + 0.5, XE - 0.5, a.y1 - 0.25, b.y0 + 0.25, R - 1.7, R - 0.35, { r: 0 })
+  box(WALK, WALK0, WALK1, a.y1 - 0.25, b.y0 + 0.25, R - 0.45, R + 0.1, { r: 0 })
+  if (detail) beam(C, [WALK0 + 0.15, a.y1 - 0.3, R + 1.15], [WALK0 + 0.15, b.y0 + 0.3, R + 1.15], 0.12, 0.12, [1, 0, 0])
+}
+
 // ---- Piers and abutments ---------------------------------------------------------------
 
 /** A pill across the bridge: from x0 to x1, `half` along y, round ends. CCW from above. */
@@ -365,6 +393,7 @@ function abutment(y0: number, y1: number) {
 // ---- Build --------------------------------------------------------------------------------------
 
 function build(detail: boolean) {
+  eased = detail
   for (const p of [steel, floorP, stone, path, casing, lamps]) { p.pos.length = 0; p.nrm.length = 0; p.uv.length = 0 }
   for (const sp of SPANS) {
     for (const x of [XW, XE]) trussPlane(x, sp, detail)
@@ -372,6 +401,7 @@ function build(detail: boolean) {
     deck(sp, detail)
     for (const y of [sp.y0 + 0.75, sp.y1 - 0.75]) portal(y, detail)
   }
+  for (let i = 0; i + 1 < SPANS.length; i++) if (SPANS[i + 1].y0 - SPANS[i].y1 < 3) joint(SPANS[i], SPANS[i + 1], detail)
   for (const y of RIVER_PIERS) riverPier(y, detail)
   abutment(SOUTH.y0 - 0.1, SOUTH.y0 + 2.4)
   abutment(NORTH.y1 - 2.4, NORTH.y1 + 0.1)
@@ -395,7 +425,7 @@ const LAMP = finish('lamp', 0x6c6e6c, 0.5)
 
 const extras = {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the outline centroid, on the water',
-  bearing: BEARING, elevation: 0, roadway: R, state: 'December 2026: middle span removed',
+  bearing: BEARING, elevation: 0, roadway: R, state: 'complete, as it stood until 2026 (the middle span was removed in December 2026)',
 }
 
 if (import.meta.main) {
@@ -408,7 +438,7 @@ if (import.meta.main) {
       { part: merged(casing), material: CASING }, { part: merged(lamps), material: LAMP },
     ]
     const file = detail ? 'hamburg-freihafenelbbruecke.detail.glb' : 'hamburg-freihafenelbbruecke.glb'
-    const [maxTris, maxBytes] = detail ? [40000, 1536 * 1024] : [5000, 250 * 1024]
+    const [maxTris, maxBytes] = detail ? [40000, 1536 * 1024] : [6500, 250_000]
     const tris = countParts(list)
     const glb = writeGlb('Freihafenelbbrücke', list, extras)
     if (tris > maxTris) throw new Error(`${file}: ${tris} triangles, over ${maxTris}`)
