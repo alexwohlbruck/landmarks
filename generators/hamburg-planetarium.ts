@@ -49,7 +49,8 @@
  *   twenty piers way/316456252-271 (4.5-12), podium way/316456274 (0-4.5),
  *   (OSM heights are used for the plan only; see the heights below),
  *   cascade basins way/316456247 (0.8-1.6) and way/316456249 (0-0.8),
- *   pedestals way/316456250, -251 (3.8), foyer ring way/825390694 (4.5).
+ *   pedestals way/316456250, -251 (3.8), foyer ring way/825390694 (4.5),
+ *   the flank stairs way/46241546 and way/46241554 (25 steps each).
  *   In the turned frame the plan is exact geometry: a circle of 14.5 m
  *   radius at the back, straight sides tangent to it, the front 16.55 m out
  *   with the niche 2.05 m deep and 17.1 m wide; the drum 13.3 m in OSM,
@@ -132,12 +133,18 @@
  * - Colours sampled from the daylight photos: deep red-brown clinker, pale
  *   cream stone and granite, green-grey copper of the colonnade roof,
  *   dark brown copper dome (orthophoto, aerial), gilt letters.
- * - Ground: the map's terrain (Mapterhorn) already carries the podium as a
- *   4.3 m plateau round the tower, the lawn in front at 0; y = 0 is the
- *   lawn. Elevation 0. The coarse terrain rises about 1 m where the front
- *   stairs start, so their bottom metre is a solid block; it is 2-3 m high
- *   at the foot of the foyer ring on the north and west, so on the map the
- *   foyer doors there sink partly into it.
+ * - Ground: the real ground is near level, 22.1-22.8 m NHN all round (LGV
+ *   Hamburg DGM1, 1 m bare-earth model, dl-de/by-2-0). The map's terrain
+ *   (Mapterhorn) carries the terrace itself as a plateau, and the site
+ *   draws it unfilled: up to 4.5 m above the model's y = 0 under the
+ *   terrace and 2-4 m under the flank stairs, so a terrace at 4.3 m sank
+ *   into it. All heights above count from a street datum LIFT = 1.2 m over
+ *   y = 0, with the podium, the foyer ring, the basins and the stairs'
+ *   cheeks running down to y = 0 as plain wall: the terrace stands at 5.5,
+ *   0.9 m clear, and the stairs' lowest step just above the ground.
+ *   Still in the false bank at the foot of the foyer ring where the terrain
+ *   is drawn unfilled: most of the north and south foyer doors and the
+ *   lower part of the west one. Elevation 0.
  * - Materials: the lit letters are `neon` in their gilt colour (detail
  *   only); the terrace round the colonnade, grey paving in the orthophoto,
  *   shares the pale stone of the podium ("Kalksteinpodest") to stay within
@@ -180,6 +187,8 @@ const CW0 = 25.0, CW1 = 25.6 // its cornice
 const BZ0 = 10.4, BZ1 = 11.0 // the pale band over the ground storey
 const AR = 5.8, AS = 27.0 // the great arch: radius, springing
 const D0 = TOP, DB = TOP + 7.5, DB1 = TOP + 8.0, DC0 = TOP + 11.7, DC1 = TOP + 13.5, DOME = TOP + 17.7, MAST = TOP + 20.1
+/** The street above y = 0; see Ground. */
+const LIFT = 1.2
 const SO = 0.07 // stand-off of panels from the wall behind them
 const SLITS = [[25.0, 26.6], [28.6, 29.9], [32.0, 33.6], [35.2, 36.4]] // slit windows of the body
 
@@ -314,7 +323,7 @@ function build(detail: boolean) {
     // The foyer doors: Eingang Nord, and its twins west and south.
     for (const a of [100, 180, 260]) {
       const f = radial(RF, a, FC)
-      f.panel(win, 0, 2.8, 0, 3.0, SO + 0.02)
+      f.panel(win, 0, 2.8, 0.02, 3.0, SO + 0.02) // over the street, so it is lifted whole
       f.block(stone, 0, 3.6, 3.0, 3.35, 0.25, true, true)
     }
     // Cascade basins (OSM 0.8 and 1.6 m) and the pedestals.
@@ -332,21 +341,12 @@ function build(detail: boolean) {
       f.block(stone, 0, y1 - y0, 0, 3.8, 0.8, true, false, 0)
     }
     // Stairs up the flanks (photo mai2023 08): from the lawn at x = 17.2 west to the podium at x = 6.5.
-    const n = detail ? 18 : 7
+    // 25 steps (OSM step_count of way/46241546 and way/46241554), which run over the same stretch.
+    const n = detail ? 25 : 8, run = (17.4 - 6.5) / n
     for (const s of [-1, 1]) {
       const yi = s * 18.6, yo = s * 24.2
-      // The bottom metre is a solid block: the map's coarse terrain already rises about 1 m there.
-      const z1 = 1.0
-      const prof: XY[] = [[17.4, 0], [17.4, z1]]
-      let x = 17.4, z = z1
-      x -= (17.4 - 6.5) / (n + 1)
-      prof.push([x, z])
-      for (let k = 0; k < n; k++) {
-        z += (POD - z1) / n
-        prof.push([x, z])
-        x -= (17.4 - 6.5) / (n + 1)
-        prof.push([x, z])
-      }
+      const prof: XY[] = [[17.4, 0]]
+      for (let k = 0; k < n; k++) prof.push([17.4 - run * k, (POD * (k + 1)) / n], [17.4 - run * (k + 1), (POD * (k + 1)) / n])
       // risers and treads across the stair
       for (let i = 0; i < prof.length - 1; i++) {
         const [a, b] = [prof[i], prof[i + 1]]
@@ -689,17 +689,23 @@ function build(detail: boolean) {
   return { brick, stone, dome, roofc, win, neon }
 }
 
+/** Everything over the street goes up by LIFT (Part stores y up); what stands at y = 0 stays, so the walls run down to it. */
+const lifted = (part: Part) => { for (let i = 1; i < part.pos.length; i += 3) if (part.pos[i] > 1e-4) part.pos[i] += LIFT }
+
 /** The floodlights stand at the foot of the front: the east faces, fading upward. */
 const flood = (p: V3, n: V3) => {
   // p, n in the map frame (x east, y north, z up), after the shift by TX
   if (n[0] < 0.4 || p[0] < 13 + TX) return 0
-  return Math.max(0, Math.min(1, 1.15 - p[2] / 42))
+  return Math.max(0, Math.min(1, 1.15 - (p[2] - LIFT) / 42))
 }
 
 if (import.meta.main) {
   for (const detail of [false, true]) {
     const m = build(detail)
-    for (const part of Object.values(m)) for (let i = 0; i < part.pos.length; i += 3) part.pos[i] += TX
+    for (const part of Object.values(m)) {
+      lifted(part)
+      for (let i = 0; i < part.pos.length; i += 3) part.pos[i] += TX
+    }
     const parts: { part: Part; material: MaterialSpec }[] = [
       { part: m.brick, material: { ...finish('planetarium-brick', 0x8c5243), floodlight: flood } as MaterialSpec },
       { part: m.stone, material: { ...finish('planetarium-stone', 0xddd6c8), floodlight: flood } as MaterialSpec },
