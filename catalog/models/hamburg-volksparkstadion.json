@@ -141,6 +141,12 @@
       "title": "Volksparkstadion (de.wikipedia)",
       "url": "https://de.wikipedia.org/wiki/Volksparkstadion",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2-DE Hamburg (measuredHeight)",
+      "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
     }
   ]
 }

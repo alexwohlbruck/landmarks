@@ -41,17 +41,17 @@
  *    southern bays, with the round lion-head logo on its north face,
  *    standing 2.8 m above its roof (neon, lit at night).
  * 4. The "Skyline" restaurant/foyer block on the river side: a two-storey
- *    glass box (the published 7 x 50 m glass facade) with rounded ends,
- *    on a row of round (slanted, detail) pilotis, with the recessed glazed
+ *    tube (the published 7 x 50 m glass facade) whose front leans out to the
+ *    top and whose roof curls down the rear and under the floor, its ends
+ *    glazed in the front half; on a row of round (slanted, detail) pilotis, with the recessed glazed
  *    entrance under it, and the "DER KÖNIG DER LÖWEN" letters on its roof.
  * 5. Plant boxes on the crowns of the 2nd and 3rd arches (p5, p8, DOP
  *    shadows); the flat-roofed back-of-house block to the south, which OSM
  *    includes in the same outline.
- * The sign: the letters are drawn as one plain box per word (STYLE.md:
- * signs that are not the landmark are plain boxes), in `window` so they
- * read dark by day, as the black letters do, and glow at night, as they do
- * (lit gold, L1). The lion head is not lettering and is drawn as its oval
- * disc in `neon-lion`.
+ * The sign: charcoal letters with a gold tube along each stroke, traced from
+ * the frontal room4graphics photo (detail); one dark block per letter group
+ * with a gold band (low). The lion is a charcoal shield with the mane's rays
+ * and the face in gold, `neon-lion`, so both glow at night.
  *
  * Evidence
  * - OSM way/23511386 (building=commercial, amenity=theatre, name "Stage
@@ -64,8 +64,10 @@
  *   (dl-de/by-2-0). Rotated to bearing 27 it fits the OSM outline exactly;
  *   it gives the arch positions, the end-arch lean, the eave scallops, the
  *   fly tower plan, the sign position and the Skyline roof.
- * - LoD2-DE Hamburg (LGV, dl-de/by-2-0): the API timed out on five tries
- *   during this build (also for other builders); no LoD2 number was used.
+ * - LoD2-DE Hamburg (LGV, dl-de/by-2-0), numbers only: ground 7.8 m, top
+ *   25.8 m: 18 m, the membrane's crown.
+ * - DGM1 (LGV, WMS HH_WMS_DGM1, GetFeatureInfo, dl-de/by-2-0): the site is
+ *   level, 7.5-7.7 m all round.
  * - Published (de.wikipedia "Theater im Hafen Hamburg"): Bühnenturm 25 m;
  *   Skyline glass facade 7 x 50 m; opened 1994, rebuilt 2001.
  * - Photos (EVIDENCE), camera side in brackets:
@@ -98,8 +100,16 @@
  *   (Flickr 5308075864), louisvolant, CC BY-NC-SA 2.0 (N, winter). The
  *   night look rests on the look-only night photo.
  *
- * Numbers (h above y = 0, the lowest map ground under the footprint; the
- * real site is a level promenade)
+ * Ground
+ * - The real site is a level promenade, but the map's ground (Mapterhorn)
+ *   rises under it to 4.6 m over its lowest point along the west wall, 2.2 m
+ *   on the east and 1.4-2.3 m at the entrance. So the street datum stands
+ *   LIFT = 2.8 m above y = 0, and every wall, leg, column and the steps in
+ *   front of the doors run straight down to y = 0. The entrance and the east
+ *   side stand free; on the west the lowest quarter of the foyer glazing
+ *   stays hidden. elevation 0.
+ *
+ * Numbers (h above the street datum)
  * - Plan: measured from OSM and the rotated DOP. Tent eave x = +-30.2 at
  *   the arch feet, +-31.0 mid-bay; arch feet y = 33.0, 18.4, 2.1, -13.6,
  *   -26.8; end-arch crowns at y = 35.8 and -32.5; north eave y = 45.3, south
@@ -112,14 +122,15 @@
  *   (18.6-19.2 m and 18.3-20 m for the truss top), cross-checked against
  *   the elevated Avda photo (20-22 m) and OSM (3 levels + 12 m roof).
  * - Fly tower roof 25.0 m: published. It also scales to 24-26 m from the
- *   photos. Lion disc 7.0 x 6.8 m, centre 24.4 m: scaled from the same.
+ *   photos. Lion 6.4 x 7.0 m, centre 25.0 m: scaled from the same.
  * - Skyline block underside 4.8 m, roof 12.4 m: scaled (12.5 / 4.9 m) and
- *   matching the published 7 m glass facade; letters 2.4 m (scaled).
+ *   matching the published 7 m glass facade; letters 1.5 m, K and L taller (scaled).
  * - Pilotis x positions: scaled from the Avda and room4graphics photos.
  * - Back block 8.5 m: estimated (two to three storeys in the 2010 aerial).
  * - Plant boxes 6 x 2.2 x 2 m: estimated from p5/p8.
  * Doubts
- * - No LoD2: every height is photo-scaled (+-1.5 m).
+ * - Every height but the crown's and the fly tower's is photo-scaled
+ *   (+-1.5 m).
  * - The south and west sides have no usable photo (c10 is through trees);
  *   the back block's facades and the west base wall are kept plain.
  * - The base wall under the eave is drawn as glazing with cladding piers
@@ -130,8 +141,15 @@
  */
 import { Part, writeGlb, cross, sub, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import { Pen, strokes, type Pt } from './lettering'
 
 const ID = 'hamburg-theater-im-hafen'
+
+// ---- ground -----------------------------------------------------------------
+/** The street datum stands this far above y = 0 (see Ground in the header). */
+const LIFT = 2.8
+/** y = 0 in street heights: where every wall, leg and column ends. */
+const G = -LIFT
 
 // ---- tent geometry ---------------------------------------------------------
 const E = 4.5 // eave
@@ -304,7 +322,7 @@ function build(detail: boolean) {
     steel: new Part(),
     clad: new Part(),
     window: new Part(),
-    roof: new Part(),
+    black: new Part(),
     lion: new Part(),
   }
 
@@ -344,7 +362,7 @@ function build(detail: boolean) {
     const a = loop[i], b = loop[(i + 1) % loop.length]
     const d = sub(b, a), L = Math.hypot(d[0], d[1])
     const out: V3 = [d[1] / L, -d[0] / L, 0]
-    quadOut(M.clad, [a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], E], [a[0], a[1], E], out)
+    quadOut(M.clad, [a[0], a[1], G], [b[0], b[1], G], [b[0], b[1], E], [a[0], a[1], E], out)
     // glazing: skip behind the Skyline block's entrance box and where the back block stands
     const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2
     if (my > 44 && Math.abs(mx) < 22) continue
@@ -362,7 +380,7 @@ function build(detail: boolean) {
   function archPath(i: number, n: number) {
     const pts: { p: V3; r: V3 }[] = []
     const AX = AXS[i]
-    pts.push({ p: [AX, YF[i], 0], r: [1, 0, 0] })
+    pts.push({ p: [AX, YF[i], G], r: [1, 0, 0] })
     for (const phi of range(0, Math.PI, n)) {
       const c = Math.cos(phi), s = Math.sin(phi)
       const p: V3 = [AX * c, archY(i, s), E + (HV - E) * s]
@@ -370,7 +388,7 @@ function build(detail: boolean) {
       const g = norm([c / AX, 0, s / (HV - E)])
       pts.push({ p, r: g })
     }
-    pts.push({ p: [-AX, YF[i], 0], r: [-1, 0, 0] })
+    pts.push({ p: [-AX, YF[i], G], r: [-1, 0, 0] })
     return pts
   }
   function section(p: V3, r: V3, prev: V3, next: V3, r0: number, r1: number, w: number): V3[] {
@@ -422,8 +440,8 @@ function build(detail: boolean) {
       for (const sgn of [1, -1]) {
         const AX = AXS[i]
         const foot: V3 = [sgn * (AX + 0.8), YF[i], E + 0.2]
-        for (const dy of [-2.2, 2.2]) strut(M.steel, foot, [sgn * (AX + 1.1), YF[i] + dy, 0.12], 0.3, [1, 0, 0])
-        strut(M.steel, [sgn * (AX + 0.8), YF[i], E + 0.6], [sgn * (AX + 0.8), YF[i], 0], 0.36, [1, 0, 0])
+        for (const dy of [-2.2, 2.2]) strut(M.steel, foot, [sgn * (AX + 1.1), YF[i] + dy, G + 0.16], 0.3, [1, 0, 0])
+        strut(M.steel, [sgn * (AX + 0.8), YF[i], E + 0.6], [sgn * (AX + 0.8), YF[i], G], 0.36, [1, 0, 0])
       }
     }
   }
@@ -433,89 +451,113 @@ function build(detail: boolean) {
     if (detail) {
       for (const x of [-3.2, 0.2]) {
         box(M.steel, x, x + 3.0, YF[i] - 1.1, YF[i] + 1.1, zc, zc + 1.8)
-        box(M.roof, x + 0.4, x + 2.6, YF[i] - 0.8, YF[i] + 0.8, zc + 1.8, zc + 2.1)
+        box(M.steel, x + 0.4, x + 2.6, YF[i] - 0.8, YF[i] + 0.8, zc + 1.8, zc + 2.1)
       }
     } else box(M.steel, -3.2, 3.2, YF[i] - 1.1, YF[i] + 1.1, zc, zc + 2.0)
   }
 
   // -- fly tower and lion ------------------------------------------------------------
   const FX0 = -10.8, FX1 = 11.4, FY0 = -29.5, FY1 = -15.8, FZ = 25.0
-  box(M.clad, FX0, FX1, FY0, FY1, 13, FZ, false, M.roof)
+  box(M.clad, FX0, FX1, FY0, FY1, 13, FZ, false, M.steel)
   if (detail) {
     // parapet coping, roof vent strip and plant
-    box(M.clad, FX0 + 6.5, FX1 - 6.5, -24.2, -21.2, FZ, FZ + 0.9, false, M.roof)
+    box(M.clad, FX0 + 6.5, FX1 - 6.5, -24.2, -21.2, FZ, FZ + 0.9, false, M.steel)
     box(M.steel, FX0 + 1.0, FX0 + 3.6, -27.8, -25.6, FZ, FZ + 1.6)
     box(M.steel, FX1 - 4.0, FX1 - 1.2, -19.2, -17.4, FZ, FZ + 1.4)
   }
   {
-    const cx = 0.3, cz = 25.0, rx = 3.5, rz = 3.4, n = detail ? 28 : 16
-    const ring: V3[] = range(0, 2 * Math.PI, n).slice(0, n).map((a) => [cx + rx * Math.cos(a), FY1 + 0.08, cz + rz * Math.sin(a)])
-    prism(M.lion, ring, [0, 0.45, 0])
+    // The show's lion: a charcoal shield, the mane's rays, the face and its
+    // features drawn in gold on it, traced as bold shapes from room4graphics.
+    const cx = 0.3, cz = 25.0, y = FY1 + 0.1
+    // (u, v) on the sign, u to the viewer's right (the viewer looks south, so -x)
+    const P = (u: number, v: number, w: number): V3 => [cx - u, y + w, cz + v]
+    const plate = (part: Part, poly: [number, number][], w0: number, w1: number, back = false) =>
+      prism(part, poly.map(([u, v]) => P(u, v, w0)), [0, w1 - w0, 0], undefined, back)
+    const shield: [number, number][] = [[-1.5, 3.5], [1.6, 3.5], [2.6, 2.6], [3.2, 0.7], [3.1, -1.1], [2.3, -2.7], [0.9, -3.5], [-0.9, -3.5], [-2.3, -2.7], [-3.1, -1.1], [-3.2, 0.7], [-2.6, 2.6]]
+    plate(M.black, shield, 0, 0.45, true)
+    const w = 0.45, gold = 0.1
+    // the mane: rays from round the face to the shield's edge
+    const nRay = detail ? 22 : 12
+    const edge = (a: number) => {
+      const d: [number, number] = [Math.cos(a), Math.sin(a)]
+      let best = 9
+      shield.forEach((p, i) => {
+        const q = shield[(i + 1) % shield.length], e = [q[0] - p[0], q[1] - p[1]], k = d[0] * e[1] - d[1] * e[0]
+        if (Math.abs(k) < 1e-9) return
+        const t = (p[0] * e[1] - p[1] * e[0]) / k, m = (p[0] * d[1] - p[1] * d[0]) / k
+        if (t > 0 && m >= -1e-9 && m <= 1 + 1e-9) best = Math.min(best, t)
+      })
+      return best
+    }
+    for (let i = 0; i < nRay; i++) {
+      // from the left ear round under the chin to the right ear
+      const a = Math.PI * 0.80 + (Math.PI * 1.40 * (i + 0.5)) / nRay
+      const c = Math.cos(a), s = Math.sin(a), r0 = 1.85 + (s < -0.6 ? 0.35 : 0), r1 = edge(a) - 0.22, h = (detail ? 0.16 : 0.26), n: [number, number] = [-s, c]
+      if (r1 - r0 < 0.4) continue
+      plate(M.lion, [[c * r0, s * r0], [c * r1 + n[0] * h, s * r1 + n[1] * h], [c * r1 - n[0] * h, s * r1 - n[1] * h]], w, w + gold)
+    }
+    // the face: brow, cheeks and muzzle in one mask, ears beside it
+    const face: [number, number][] = [[-1.25, 2.75], [1.25, 2.75], [1.6, 1.5], [1.35, 0.1], [0.95, -1.35], [0.5, -1.95], [-0.5, -1.95], [-0.95, -1.35], [-1.35, 0.1], [-1.6, 1.5]]
+    plate(M.lion, face, w, w + gold)
+    for (const s of [-1, 1]) plate(M.lion, [[s * 1.55, 2.9], [s * 2.15, 2.7], [s * 2.2, 2.0], [s * 1.8, 1.9]], w, w + gold)
     if (detail) {
-      // the raised face: a smaller oval 0.12 m proud of the disc, and the muzzle
-      const inner: V3[] = range(0, 2 * Math.PI, 20).slice(0, 20).map((a) => [cx + 1.7 * Math.cos(a), FY1 + 0.53, cz - 0.2 + 2.2 * Math.sin(a)])
-      prism(M.lion, inner, [0, 0.14, 0], undefined, false)
-      const muzzle: V3[] = range(0, 2 * Math.PI, 12).slice(0, 12).map((a) => [cx + 0.8 * Math.cos(a), FY1 + 0.67, cz - 1.2 + 0.7 * Math.sin(a)])
-      prism(M.lion, muzzle, [0, 0.14, 0], undefined, false)
+      const f = w + gold, b = 0.08
+      for (const s of [-1, 1]) {
+        plate(M.black, [[s * 0.35, 1.2], [s * 1.2, 1.62], [s * 1.25, 1.4], [s * 0.75, 1.08]], f, f + b) // brow and eye
+        plate(M.black, [[s * 0.3, 1.1], [s * 0.52, 1.1], [s * 0.62, -0.3], [s * 0.48, -0.3]], f, f + b) // the nose's side
+        plate(M.black, [[s * 0.02, -0.95], [s * 0.12, -0.8], [s * 0.95, -1.12], [s * 0.85, -1.28]], f, f + b) // mouth
+      }
+      plate(M.black, [[-0.5, -0.2], [0.5, -0.2], [0.12, -0.62], [-0.12, -0.62]], f, f + b) // nose
+      plate(M.black, [[-0.07, -0.6], [0.07, -0.6], [0.07, -0.98], [-0.07, -0.98]], f, f + b)
     }
   }
 
   // -- Skyline block on pilotis ------------------------------------------------------
-  const SX0 = -24.2, SX1 = 23.7, SY0 = 45.7, SY1 = 58.2, SZ0 = 4.8, SZ1 = 12.4, SR = 3.0
-  const prof: [number, number][] = []
-  const corner = (cx: number, cz: number, a0: number) => {
-    const n = detail ? 8 : 4
-    for (let i = 0; i <= n; i++) {
-      const a = a0 + (i / n) * (Math.PI / 2)
-      prof.push([cx + SR * Math.cos(a), cz + SR * Math.sin(a)])
+  // A long tube of one section, seen on its ends (Avda, GeorgHH, p8): the river
+  // front leans out to the top, the roof runs back and curls down the rear and
+  // under the floor in one bend. Glass fills the front and the front half of
+  // both ends inside a metal frame.
+  const SX0 = -24.2, SX1 = 23.7, SY0 = 45.7, SY1 = 58.2, SZ0 = 4.8, SZ1 = 12.4
+  const nb = detail ? 12 : 6
+  const sec: [number, number][] = [[SY1 - 1.5, SZ0], [SY1, SZ1]]
+  for (let i = 0; i <= nb; i++) {
+    // half a superellipse from the roof (y = 52.5) round the back to the floor
+    const a = Math.PI / 2 + (Math.PI * i) / nb, p = 0.8, c = Math.cos(a), s = Math.sin(a)
+    sec.push([52.5 + 6.8 * Math.sign(c) * Math.pow(Math.abs(c), p), (SZ0 + SZ1) / 2 + ((SZ1 - SZ0) / 2) * Math.sign(s) * Math.pow(Math.abs(s), p)])
+  }
+  {
+    const cy = 52.5, cz = (SZ0 + SZ1) / 2
+    for (let i = 0; i < sec.length; i++) {
+      const [y0, z0] = sec[i], [y1, z1] = sec[(i + 1) % sec.length]
+      quadOut(M.steel, [SX0, y0, z0], [SX1, y0, z0], [SX1, y1, z1], [SX0, y1, z1], [0, (y0 + y1) / 2 - cy, (z0 + z1) / 2 - cz])
+      for (const x of [SX0, SX1]) triOut(M.steel, [x, cy, cz], [x, y0, z0], [x, y1, z1], [x, 0, 0])
     }
   }
-  corner(SX1 - SR, SZ0 + SR, -Math.PI / 2) // bottom east
-  corner(SX1 - SR, SZ1 - SR, 0) // top east
-  corner(SX0 + SR, SZ1 - SR, Math.PI / 2) // top west
-  corner(SX0 + SR, SZ0 + SR, Math.PI) // bottom west
+  // the glass front: two storeys, a panel per bay (low) or per bay and storey (detail)
   {
-    const cxz: [number, number] = [(SX0 + SX1) / 2, (SZ0 + SZ1) / 2]
-    for (let i = 0; i < prof.length; i++) {
-      const [x0, z0] = prof[i], [x1, z1] = prof[(i + 1) % prof.length]
-      const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2
-      const top = Math.abs(z0 - SZ1) < 1e-6 && Math.abs(z1 - SZ1) < 1e-6
-      const part = top ? M.roof : M.steel
-      const out: V3 = [mx - cxz[0], 0, mz - cxz[1]]
-      if (top) out[0] = 0
-      quadOut(part, [x0, SY0, z0], [x1, SY0, z1], [x1, SY1, z1], [x0, SY1, z0], out)
+    const lean = 1.5 / (SZ1 - SZ0), nn = norm([0, 1, -lean])
+    const at = (x: number, z: number, o = 0.06): V3 => [x, SY1 - 1.5 + (z - SZ0) * lean + nn[1] * o, z + nn[2] * o]
+    const gx0 = SX0 + 0.35, gx1 = SX1 - 0.35, gz0 = SZ0 + 1.15, gz1 = SZ1 - 0.45, n = detail ? 14 : 12, bw = (gx1 - gx0) / n, zm = (gz0 + gz1) / 2
+    for (let i = 0; i < n; i++) {
+      const x0 = gx0 + i * bw + 0.1, x1 = gx0 + (i + 1) * bw - 0.1
+      for (const [a, b] of detail ? [[gz0, zm - 0.2], [zm + 0.2, gz1]] : [[gz0, gz1]]) quadOut(M.window, at(x0, a), at(x1, a), at(x1, b), at(x0, b), nn)
     }
-    // end caps (convex polygons) front and back
-    const c0: V3 = [cxz[0], SY0, cxz[1]], c1: V3 = [cxz[0], SY1, cxz[1]]
-    for (let i = 0; i < prof.length; i++) {
-      const [x0, z0] = prof[i], [x1, z1] = prof[(i + 1) % prof.length]
-      triOut(M.steel, c1, [x0, SY1, z0], [x1, SY1, z1], [0, 1, 0])
-      triOut(M.steel, c0, [x0, SY0, z0], [x1, SY0, z1], [0, -1, 0])
-    }
-  }
-  // the glass front: two storeys of glass, panels per bay (low) or per bay and storey (detail)
-  {
-    const gx0 = SX0 + SR - 0.2, gx1 = SX1 - SR + 0.2, gz0 = SZ0 + 0.7, gz1 = SZ1 - 0.6
-    const nb = 12, bw = (gx1 - gx0) / nb, y = SY1 + 0.06
-    for (let i = 0; i < nb; i++) {
-      const x0 = gx0 + i * bw + 0.12, x1 = gx0 + (i + 1) * bw - 0.12
-      if (!detail) quadOut(M.window, [x0, y, gz0], [x1, y, gz0], [x1, y, gz1], [x0, y, gz1], [0, 1, 0])
-      else {
-        const zm = (gz0 + gz1) / 2
-        quadOut(M.window, [x0, y, gz0], [x1, y, gz0], [x1, y, zm - 0.25], [x0, y, zm - 0.25], [0, 1, 0])
-        quadOut(M.window, [x0, y, zm + 0.25], [x1, y, zm + 0.25], [x1, y, gz1], [x0, y, gz1], [0, 1, 0])
-      }
-    }
-    if (detail) {
-      // glass on the rounded ends' flat parts (the end faces of the profile) are not glazed; add the side windows on the ends
-      for (const sx of [SX0, SX1]) {
-        const o = sx < 0 ? -1 : 1, xx = sx + o * 0.06
-        quadOut(M.window, [xx, SY1 - 1.0, SZ0 + SR], [xx, SY0 + 4.0, SZ0 + SR], [xx, SY0 + 4.0, SZ1 - SR], [xx, SY1 - 1.0, SZ1 - SR], [o, 0, 0])
+    // the ends: the glazed front half behind the frame
+    for (const [x, o] of [[SX0, -1], [SX1, 1]] as const) {
+      const X = x + o * 0.06, F = (z: number) => SY1 - 1.5 + (z - SZ0) * lean - 0.45
+      const cols = detail ? 3 : 1
+      for (let k = 0; k < cols; k++) {
+        const u0 = k / cols, u1 = (k + 1) / cols, g = detail ? 0.08 : 0, yb = 51.4
+        const y = (u: number, z: number) => yb + (F(z) - yb) * u
+        for (const [a, b] of detail ? [[SZ0 + 1.0, zm - 0.2], [zm + 0.2, SZ1 - 0.6]] : [[SZ0 + 1.0, SZ1 - 0.6]])
+          quadOut(M.window, [X, y(u0, a) + g, a], [X, y(u1, a) - g, a], [X, y(u1, b) - g, b], [X, y(u0, b) + g, b], [o, 0, 0])
       }
     }
   }
   // the entrance storey under it, and the pilotis
-  box(M.clad, -21.0, 20.0, 46.0, 54.0, 0, SZ0 + 0.05)
+  box(M.clad, -21.0, 20.0, 46.5, 54.0, G, SZ0 + 0.05)
+  // the forecourt's steps in front of the doors, down to the drawn ground
+  for (const [y1, z] of [[55.2, 0], [55.6, -0.2], [56.0, -0.4], [56.4, -0.6], [56.8, -0.8]] as const) box(M.clad, -21.6, 20.6, 54.0 - 0.01 * z, y1, G, z)
   {
     const y = 54.06
     const bays = detail ? 10 : 5, w = 41 / bays
@@ -525,20 +567,58 @@ function build(detail: boolean) {
     }
   }
   for (const x of [-22.2, -15.5, -6.0, 4.2, 13.2, 20.2]) {
-    if (detail) column(M.steel, x - 0.25 * Math.sign(x), 56.6, 0.42, 0, SZ0 + 0.1, 12, [0.5 * Math.sign(x), 0.4, 0])
-    else column(M.steel, x, 56.6, 0.45, 0, SZ0 + 0.1, 8)
+    if (detail) column(M.steel, x - 0.25 * Math.sign(x), 55.2, 0.42, G, SZ0 + 0.1, 12, [0.5 * Math.sign(x), 0.4, 0])
+    else column(M.steel, x, 55.2, 0.45, G, SZ0 + 0.1, 8)
   }
-  // the "DER KÖNIG DER LÖWEN" letters, a plain box per word
-  for (const [x0, x1, h] of [[-12.4, -8.9, 2.5], [-8.4, 1.0, 3.0], [1.5, 4.9, 2.5], [5.4, 10.6, 3.0]] as const) {
-    box(M.window, x0, x1, 57.0, 57.4, SZ1 - 0.1, SZ1 + h)
+  // "DER KÖNIG DER LÖWEN" on its frame over the roof: charcoal letters, each
+  // with a gold tube along it (p5 at dusk). Letterforms, sizes and places from
+  // the frontal room4graphics photo; heights in letter units of 1.5 m.
+  {
+    const U = 1.5, y = 57.0, base = SZ1 + 0.75, right = 10.8
+    const place = (u: number, v: number, w: number): V3 => [right - u * U, y + w, base + v * U]
+    const px = (a: number) => (a - 415) / 30.1 / U
+    type Glyph = (w: number) => Pen
+    const g: Record<string, Glyph> = {
+      D: (w) => new Pen().moveTo([0, 0]).lineTo([0, 1]).lineTo([w * 0.55, 0.86]).quadTo([w, 0.7], [w, 0.42], 4).quadTo([w * 0.9, 0.05], [0, 0], 4),
+      E: (w) => new Pen().moveTo([w, 0.95]).lineTo([0, 1]).lineTo([0, 0]).lineTo([w, 0.04]).moveTo([0.08, 0.5]).lineTo([w * 0.85, 0.5]),
+      R: (w) => new Pen().moveTo([0, 0]).lineTo([0, 1]).quadTo([w * 1.1, 0.98], [w * 0.95, 0.68], 4).lineTo([0.08, 0.45]).moveTo([0.2, 0.44]).lineTo([w, 0]),
+      K: (w) => new Pen().moveTo([w * 0.25, -0.32]).lineTo([w * 0.15, 1.45]).moveTo([w, 1.25]).lineTo([w * 0.32, 0.55]).lineTo([w, -0.3]),
+      O: (w) => new Pen().circle([w / 2, 0.48], w / 2, 0.5, 12).moveTo([w * 0.28, 1.16]).lineTo([w * 0.28, 1.34]).moveTo([w * 0.72, 1.16]).lineTo([w * 0.72, 1.34]),
+      N: (w) => new Pen().moveTo([0, 0]).lineTo([0, 1]).lineTo([w, 0]).lineTo([w, 1]),
+      I: () => new Pen().moveTo([0, 0]).lineTo([0, 1]),
+      G: (w) => new Pen().moveTo([w, 0.86]).quadTo([w * 0.5, 1.12], [w * 0.12, 0.7], 3).quadTo([-w * 0.1, 0.1], [w * 0.5, 0], 3).quadTo([w * 0.95, 0], [w, 0.42], 3).lineTo([w * 0.55, 0.42]),
+      L: (w) => new Pen().moveTo([0, 1.5]).lineTo([w * 0.1, -0.12]).lineTo([w, -0.06]),
+      W: (w) => new Pen().moveTo([0, 1]).lineTo([w * 0.27, 0]).lineTo([w * 0.5, 0.8]).lineTo([w * 0.73, 0]).lineTo([w, 1]),
+    }
+    const word: [string, number, number][] = [['D', 420, 455], ['E', 468, 486], ['R', 497, 520], ['K', 545, 580], ['O', 590, 620], ['N', 631, 660], ['I', 674, 674], ['G', 690, 734],
+      ['D', 766, 800], ['E', 813, 830], ['R', 841, 866], ['L', 898, 918], ['O', 930, 964], ['W', 976, 1018], ['E', 1030, 1050], ['N', 1064, 1100]]
+    if (detail) {
+      for (const [c, a, b] of word) {
+        const q = g[c](px(b) - px(a)).translate(px(a))
+        const paths: Pt[][] = q.paths
+        strokes(M.black, paths, { width: 0.22, depth: 0.3, place, back: true })
+        strokes(M.lion, paths, { width: 0.07, depth: 0.08, place: (u, v, w) => place(u, v, w + 0.31) })
+      }
+      // the frame: two rails and posts down to the roof
+      for (const z of [0.35, 0.6]) strut(M.steel, [right + 0.3, y - 0.12, SZ1 + z], [right - 23.3, y - 0.12, SZ1 + z], 0.12)
+      for (let i = 0; i <= 6; i++) strut(M.steel, [right - 0.6 - i * 3.6, y - 0.12, SZ1 - 0.1], [right - 0.6 - i * 3.6, y - 0.12, base + 0.35 * U], 0.14, [0, 1, 0])
+    } else {
+      // low: a block per letter group, the tall K and L standing out, a gold band on each word
+      for (const [a, b, lo, hi] of [[415, 522, 0, 1], [545, 583, -0.3, 1.45], [588, 740, 0, 1], [762, 872, 0, 1], [893, 920, -0.1, 1.5], [926, 1107, 0, 1]] as const) {
+        const x0 = right - px(b) * U, x1 = right - px(a) * U
+        box(M.black, x0, x1, y, y + 0.35, base + lo * U, base + hi * U, true)
+        if (b - a > 60) quadOut(M.lion, [x0 + 0.2, y + 0.41, base + 0.5], [x1 - 0.2, y + 0.41, base + 0.5], [x1 - 0.2, y + 0.41, base + 1.05], [x0 + 0.2, y + 0.41, base + 1.05], [0, 1, 0])
+      }
+      for (const x of [9.5, 3.5, -2.5, -10.5]) box(M.steel, x - 0.15, x + 0.15, y + 0.07, y + 0.28, SZ1 - 0.1, base + 0.05)
+    }
   }
 
   // -- back-of-house block (OSM outline south of the tent) ---------------------------
   const BZ = 8.5
-  box(M.clad, -33.4, -25.8, -54.5, -40.6, 0, BZ, false, M.roof)
-  box(M.clad, 26.7, 34.2, -54.5, -40.6, 0, BZ, false, M.roof)
-  box(M.clad, -25.8, 26.7, -54.5, -46.2, 0, BZ, false, M.roof)
-  box(M.clad, -16.3, 16.8, -46.2, -42.1, 0, BZ - 2.0, false, M.roof)
+  box(M.clad, -33.4, -25.8, -54.5, -40.6, G, BZ, false, M.steel)
+  box(M.clad, 26.7, 34.2, -54.5, -40.6, G, BZ, false, M.steel)
+  box(M.clad, -25.8, 26.7, -54.5, -46.2, G, BZ, false, M.steel)
+  box(M.clad, -16.3, 16.8, -46.2, -42.1, G, BZ - 2.0, false, M.steel)
   if (detail) {
     // two rows of small windows on the south and end faces (2010 aerial)
     for (const z of [1.2, 4.8]) {
@@ -551,15 +631,21 @@ function build(detail: boolean) {
 }
 
 if (import.meta.main) {
-  const lit = (p: V3, n: V3) => (n[2] > 0.97 ? 0.3 : 0.55 + 0.4 * Math.min(1, Math.max(0, (p[2] - E) / (HV - E))))
+  // Night: the membrane is lit hump by hump from lamps at the arches' feet and
+  // from inside (L1). The light falls off gently with height and nothing else:
+  // any step in it, such as one on how level the surface is, shows as patches
+  // where the crowns' vertices fall either side of it.
+  const lit = (p: V3) => 0.92 - 0.22 * Math.min(1, Math.max(0, (p[2] - LIFT - E) / (HV + BULGE - E)))
   for (const detail of [false, true]) {
     const M = build(detail)
+    // from street heights to the model's: y = 0 is the lowest drawn ground
+    for (const part of Object.values(M)) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] += LIFT
     const mats: Array<{ part: Part; material: MaterialSpec }> = [
       { part: M.membrane, material: { ...finish('membrane', 0xe8cf5c), floodlight: lit } },
       { part: M.steel, material: finish('steel', 0xc3c7ca) },
       { part: M.clad, material: finish('cladding', 0xd3d0c8) },
       { part: M.window, material: PALETTE.window },
-      { part: M.roof, material: PALETTE.roof },
+      { part: M.black, material: finish('sign-black', 0x4a4f57) },
       { part: M.lion, material: finish('neon-lion', 0xe2a42a) },
     ]
     const name = detail ? `${ID}.detail` : ID
