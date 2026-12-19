@@ -6,7 +6,8 @@
  * - models/rostock-ostseestadion.glb, the low model (<= 6,500 triangles);
  * - models/rostock-ostseestadion.detail.glb, drawn from zoom 16
  *   (<= 40,000): finer lattice masts with their stay cables, stepped seat
- *   rows, finer glazing and stairs.
+ *   rows, finer glazing and stairs, the pitch's smaller markings, goals and
+ *   dugouts, the crest's and the banner's small lettering.
  *
  * Map frame: x east, y north, z up, metres, turned to bearing 357 (the
  * pitch's long edges, OSM inner way/33784232, 356.7-357.1): model +y runs
@@ -20,7 +21,15 @@
  * sloping undersides of the stands show behind slim pale columns under a
  * ribbon of windows; the glazed main stand with white end blocks, stair
  * towers, a curved central bay and the white tower with the club crest; the
- * blue banner on the north front.
+ * blue banner with the "Ostseestadion" script on the north front; inside, the
+ * green pitch and the white seats that spell "F.C. HANSA" on the east stand.
+ *
+ * The pitch is modelled on purpose: the repo owner asked for it in review,
+ * which overrides STYLE.md's "Don't model the ground" for this model. It is
+ * a closed `grass` slab whose top lies 0.85 m over y = 0. The map puts y = 0
+ * 0.3 m below the lowest ground and its terrain rises up to 0.35 m over that
+ * inside the bowl (Mapterhorn, 2 m grid), so the ground reaches 0.65 m here;
+ * with the fill off it is the same. The walk round it is 0.78 m up.
  *
  * Evidence
  *  - OSM: outline relation/1715307 (outer way/33781737, inner
@@ -58,12 +67,32 @@
  *      2.0: the west front and all four masts from a height.
  *    - "Ostseestadion.JPG" (no author named), CC BY-SA 3.0: the open
  *      structure, ribbon and columns.
+ *    - "Schriftzug Ostseestadion 2025-07-11.jpg" (no author named), CC BY-SA
+ *      4.0, and André Krüger, "Vorplatz Ostseestadion 2025-08-02.jpg", CC BY
+ *      4.0: the banner as it hangs now (2025), white script over "F.C.
+ *      HANSA ROSTOCK" across the three middle bays. (The 2018 photo shows
+ *      the sign before it, a sans-serif "Ostseestadion" with a drawing of
+ *      the stadium; the name was DKB-Arena until 2015.) The 2018 photo gives
+ *      the front's 13 bays and its boards.
+ *    - André Krüger, "Westtribüne Ostseestadion 2025-09-21.jpg", CC BY 4.0:
+ *      the crest is still there, a deep round box; grey stair towers.
+ *    - André Krüger, "Nordtribüne Ostseestadion 2025-09-05.jpg", CC BY 4.0,
+ *      and "Südtribüne Ostseestadion 2023-09-30.jpg", CC BY 4.0; KruegA,
+ *      "Zuscherränge der Nordtribüne des Ostseestadions.jpg", CC BY-SA 4.0:
+ *      the stands' two tiers, the front wall, the paved walk, the white
+ *      seats still in place in 2025, and the video wall.
  *    - Lauchi, "Flug 073.jpg", CC BY 2.5: from the air.
  *    - André Krüger, "Anzeigetafel im Ostseestadion.jpg", CC BY-SA 4.0: the
  *      crest, traced.
  *    https://commons.wikimedia.org/wiki/Category:Ostseestadion
  *  - LOOK-ONLY: KruegA, "Nordtribüne des Ostseestadions.JPG" and
  *    "Ostseestadion am 14.08.17.jpg" ("copyrighted free use"): the inside.
+ *    KruegA, "Osttribüne Ostseestadion 2019-07-20.JPG" (same terms, any use
+ *    allowed): the only clear view of the seat letters. Its camera was solved
+ *    from the pitch's lines (6 px rms in 4032), which gives the front wall
+ *    (45.3 m from the middle, 3.1 m high), the lower tier's slope and the
+ *    place and size of aisles and letters: one letter to a block, nine rows
+ *    high, F at y = +49 to the last A at y = -48.
  *  No commercial imagery.
  *
  * Estimated or simplified, and doubts:
@@ -75,12 +104,18 @@
  *    arm height (23 m), lamp tiers and stay anchors are read from photos.
  *  - Facade levels (concourse deck 7.2-8.2, window ribbon 16.2-18.3,
  *    column spacing about 9 m) are scaled from photos against the eave.
- *  - Stands are plain rakes under the roof; roof trusses, boards and the
- *    video wall are left out. The banner's lettering is left
- *    out: it is a plain blue panel.
- *  - The crest is traced in ./rostock-ostseestadion-crest.ts, drawn a little
- *    large (8.2 m across; about 5 m in the photos) so it reads; its lettering
- *    is in the detail model only (the sign exception of STYLE.md, asked for).
+ *  - The east stand's section is used on all four sides; roof trusses,
+ *    boards, stair mouths, the west boxes and the red seats along the aisles
+ *    are left out. Aisles on the other sides are evenly spaced.
+ *  - The letters N, S and the last A are partly hidden by people or a tarp
+ *    in the photo; their seat patterns are completed by hand.
+ *  - Six materials: the roof sheeting, concrete and white walls share one
+ *    pale finish, to leave one for the grass.
+ *  - Crest and lettering are in ./rostock-ostseestadion-crest.ts (the sign
+ *    exception of STYLE.md, asked for). The crest is drawn 6.2 m across,
+ *    about 5.2 m in the 2007 photo, so it reads; its name ring and the
+ *    banner's second line are in the detail model only. Its sail is blue as
+ *    in the club's crest, though the real sign's has faded to grey-blue.
  *  - Night: the glazing is `window`, and so are the lamp faces (dark by day
  *    as in the photos; the sixth material is the crest's red, so they have
  *    none of their own); the masts and the stands' undersides carry
@@ -91,7 +126,7 @@
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { bar, writeLods } from './milan-san-siro'
-import { crest } from './rostock-ostseestadion-crest'
+import { LOGO, crest, logo } from './rostock-ostseestadion-crest'
 import { face, vadd, vsub, vmul, vlerp, nrm3, crs } from './seoul-world-cup-stadium'
 
 const BEARING = 357
@@ -125,6 +160,17 @@ const edgeLength = (i: number) => Math.hypot(...vsub(at(front(0), i + 1, 0), at(
 
 const UP: V3 = [0, 0, 1], DOWN: V3 = [0, 0, -1]
 
+/** A thin round bar from A to B: n smooth-shaded sides, closed all round but open at the ends; r1 tapers it. */
+function rod(p: Part, A: V3, B: V3, r: number, n: number, up: V3, r1 = r) {
+  const t = nrm3(vsub(B, A)), s = nrm3(crs(t, up)), u = crs(s, t)
+  const dir = (k: number): V3 => { const a = ((k + 0.5) * 2 * Math.PI) / n; return vadd(vmul(s, Math.cos(a)), vmul(u, Math.sin(a))) }
+  for (let k = 0; k < n; k++) {
+    const a = dir(k), b = dir((k + 1) % n), c = vmul(a, r), d = vmul(b, r), e = vmul(a, r1), f = vmul(b, r1)
+    p.tri(vadd(A, c), vadd(A, d), vadd(B, f), undefined, undefined, undefined, [a, b, b])
+    p.tri(vadd(A, c), vadd(B, f), vadd(B, e), undefined, undefined, undefined, [a, b, a])
+  }
+}
+
 /** An axis-aligned box, without its bottom. */
 function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, bottom = false) {
   const q = (z: number): V3[] => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]
@@ -136,31 +182,21 @@ function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number
 }
 
 function build(detail: boolean) {
-  const white = new Part(), grey = new Part(), solar = new Part(), win = new Part(), blue = new Part(), red = new Part()
+  const white = new Part(), solar = new Part(), win = new Part(), blue = new Part(), red = new Part(), grass = new Part()
   // the lamp faces share the window glass: dark by day, glowing at night
   const lamp = win
-
-  /** A flat pale line lying on a roof. */
-  const line = (A: V3, B: V3, w = 0.7) => {
-    const side = vmul(nrm3(crs(vsub(B, A), UP)), w / 2), up: V3 = [0, 0, 0.24]
-    face(white, [vadd(vsub(A, side), up), vadd(vsub(B, side), up), vadd(vadd(B, side), up), vadd(vadd(A, side), up)], UP)
-  }
 
   // ------------------------------------------------------------ the roof
   {
     const o = roofRing(0), r = roofRing(RIDGE_T), n = roofRing(1)
     for (let i = 0; i < 8; i++) {
       const out = outward(i)
-      face(grey, [at(o, i, EAVE), at(o, i + 1, EAVE), at(r, i + 1, RIDGE), at(r, i, RIDGE)], UP)
-      face(grey, [at(r, i, RIDGE), at(r, i + 1, RIDGE), at(n, i + 1, INNER), at(n, i, INNER)], UP)
+      face(white, [at(o, i, EAVE), at(o, i + 1, EAVE), at(r, i + 1, RIDGE), at(r, i, RIDGE)], UP)
+      face(white, [at(r, i, RIDGE), at(r, i + 1, RIDGE), at(n, i + 1, INNER), at(n, i, INNER)], UP)
       // fascia, soffit, and the pale board along the opening
       face(solar, [at(o, i, EAVE - 1), at(o, i + 1, EAVE - 1), at(o, i + 1, EAVE), at(o, i, EAVE)], out)
       face(solar, [at(o, i, EAVE - 1), at(o, i + 1, EAVE - 1), at(n, i + 1, INNER - 1.7), at(n, i, INNER - 1.7)], DOWN)
       face(white, [at(n, i, INNER - 1.7), at(n, i + 1, INNER - 1.7), at(n, i + 1, INNER), at(n, i, INNER)], vmul(out, -1))
-      // the ridge line and the hips
-      line(at(r, i, RIDGE), at(r, i + 1, RIDGE))
-      line(at(o, i, EAVE), at(r, i, RIDGE))
-      line(at(r, i, RIDGE), at(n, i, INNER))
     }
     // Solar fields lie just above a facet. s runs along the edge, t across.
     const field = (i: number, s0: number, s1: number, t0: number, t1: number) => {
@@ -193,39 +229,135 @@ function build(detail: boolean) {
     for (const i of [3, 5]) field(i, 0.07, 0.93, 0.07, 0.37)
   }
 
-  // ------------------------------------------------------------ the stands
+  // ------------------------------------------------------------ the pitch
+  const TURF = 0.85 // the drawn ground comes up to 0.65 here, see the header
   {
-    const low = oct(42, 61, 36, 55), high = oct(72.4, 90.6, 50.4, 68.4)
-    const Z0 = 1.2, Z1 = 17.2
-    for (let i = 0; i < 8; i++) {
-      const inward = vmul(outward(i), -1)
-      face(white, [at(low, i, 0), at(low, i + 1, 0), at(low, i + 1, Z0), at(low, i, Z0)], inward)
-      const q = (s: number, t: number, lift = 0): V3 => {
-        const a = vlerp(at(low, i, Z0), at(low, i + 1, Z0), s), b = vlerp(at(high, i, Z1), at(high, i + 1, Z1), s)
-        return vadd(vlerp(a, b, t), [0, 0, lift])
-      }
-      const hint: V3 = [inward[0] * 0.45, inward[1] * 0.45, 0.9]
-      const rows = detail ? 14 : 1
-      for (let k = 0; k < rows; k++) {
-        const t0 = k / rows, t1 = (k + 1) / rows
-        if (!detail) face(blue, [q(0, t0), q(1, t0), q(1, t1), q(0, t1)], hint)
-        else {
-          // a step: riser, then tread
-          const z0 = q(0, t0)[2], z1 = q(0, t1)[2]
-          const flat = (s: number, t: number, z: number): V3 => { const p = q(s, t); return [p[0], p[1], z] }
-          face(blue, [flat(0, t0, z0), flat(1, t0, z0), flat(1, t0, z1), flat(0, t0, z1)], inward)
-          face(blue, [flat(0, t0, z1), flat(1, t0, z1), flat(1, t1, z1), flat(0, t1, z1)], UP)
+    const ringAt = (X: number, Y: number, cut: number, z: number): V3[] => oct(X, Y, X - cut, Y - cut).map(([x, y]) => [x, y, z])
+    face(white, oct(45.3, 64.3, 39.5, 58.5).map(([x, y]) => [x, y, TURF - 0.08] as V3), UP) // the paved walk round it
+    const top = ringAt(40, 60.3, 4.5, TURF), foot = ringAt(40, 60.3, 4.5, 0)
+    face(grass, top, UP)
+    face(grass, foot, DOWN)
+    for (let k = 0; k < 8; k++) {
+      const a = foot[k], b = foot[(k + 1) % 8]
+      face(grass, [a, b, top[(k + 1) % 8], top[k]], [(b[1] - a[1]), -(b[0] - a[0]), 0])
+    }
+    {
+      // 105 x 68 m, the lines three to four times as wide as painted
+      const z = TURF + 0.07, w = detail ? 0.18 : 0.25
+      const mark = (x0: number, x1: number, y0: number, y1: number) => face(white, [[x0 - w, y0 - w, z], [x1 + w, y0 - w, z], [x1 + w, y1 + w, z], [x0 - w, y1 + w, z]], UP)
+      const ring = (cy: number, a0: number, a1: number, n: number) => {
+        for (let k = 0; k < n; k++) {
+          const q = (r: number, j: number): V3 => { const a = a0 + ((a1 - a0) * j) / n; return [r * Math.cos(a), cy + r * Math.sin(a), z] }
+          face(white, [q(9.15 - w, k), q(9.15 + w, k), q(9.15 + w, k + 1), q(9.15 - w, k + 1)], UP)
         }
       }
-      // aisles
-      const n = Math.max(1, Math.round(edgeLength(i) / 22))
-      for (let a = 1; a <= n; a++) {
-        const s = a / (n + 1), w = 0.8 / edgeLength(i)
-        face(grey, [q(s - w, 0, 0.7), q(s + w, 0, 0.7), q(s + w, 1, 0.7), q(s - w, 1, 0.7)], hint)
+      for (const x of [-34, 34]) mark(x, x, -52.5, 52.5)
+      for (const y of [-52.5, 0, 52.5]) mark(-34, 34, y, y)
+      ring(0, 0, 2 * Math.PI, detail ? 32 : 14)
+      for (const s of [-1, 1]) {
+        for (const [half, deep] of detail ? [[20.16, 16.5], [9.16, 5.5]] : [[20.16, 16.5]]) {
+          const y = s * (52.5 - deep)
+          mark(-half, half, y, y)
+          for (const x of [-half, half]) mark(x, x, Math.min(y, s * 52.5), Math.max(y, s * 52.5))
+        }
+        if (!detail) continue
+        const a = Math.asin(5.5 / 9.15), mid = -s * Math.PI / 2
+        ring(s * 41.5, mid - (Math.PI / 2 - a), mid + (Math.PI / 2 - a), 8)
+        // the goal
+        const g = (x: number, h: number): V3 => [x, s * 52.6, TURF + h]
+        for (const x of [-3.66, 3.66]) rod(white, g(x, 0), g(x, 2.5), 0.14, 6, [0, 1, 0])
+        rod(white, g(-3.75, 2.5), g(3.75, 2.5), 0.14, 6, UP)
       }
-      // the back wall under the roof
-      face(solar, [at(high, i, Z1), at(high, i + 1, Z1), at(high, i + 1, 18.6), at(high, i, 18.6)], inward)
+      // the two dugouts before the east stand
+      if (detail) for (const [y0, y1] of [[-12, -5.4], [-20.2, -13.4]]) box(blue, 41.4, 43.4, y0, y1, 0, TURF + 2.3)
     }
+  }
+
+  // ------------------------------------------------------------ the stands
+  {
+    // Section, from the pitch outward: a 3.1 m front wall, the lower tier, a
+    // wall up to the walkway, the upper tier. t runs 0-1 from the front to the back.
+    const low = oct(45.3, 64.3, 39.5, 58.5), high = oct(72.4, 90.6, 50.4, 68.4)
+    const FRONT = 3.1, T1 = 0.347, LOW = 7.6, WALK = 9.2, T2 = 0.406, BACK = 17.2
+    /** A point of edge i's stand: u metres along the edge from its middle (east on the ends, north on the sides). */
+    const q = (i: number, u: number, t: number, z: number): V3 => {
+      const a = vlerp(at(low, i, z), at(high, i, z), t), b = vlerp(at(low, i + 1, z), at(high, i + 1, z), t)
+      const e = vsub(b, a), l = Math.hypot(...e), sign = i % 4 === 0 ? Math.sign(e[0]) : Math.sign(e[1])
+      return vlerp(a, b, 0.5 + (Math.max(-0.5, Math.min(0.5, (u * sign) / l))))
+    }
+    const tiers = [{ t0: 0, t1: T1, z0: FRONT, z1: LOW, rows: 11 }, { t0: T2, t1: 1, z0: WALK, z1: BACK, rows: 17 }]
+    /** A strip of a tier between u0 and u1, from row k0 up to k1, standing `off` above the seats. */
+    const strip = (p: Part, i: number, tier: (typeof tiers)[number], u0: number, u1: number, k0: number, k1: number, off: number) => {
+      const inward = vmul(outward(i), -1)
+      const up: V3 = [inward[0] * 0.45, inward[1] * 0.45, 0.9]
+      const T = (k: number) => tier.t0 + ((tier.t1 - tier.t0) * k) / tier.rows, Z = (k: number) => tier.z0 + ((tier.z1 - tier.z0) * k) / tier.rows
+      if (!detail) {
+        const f = (u: number, k: number) => q(i, u, T(k), Z(k) + off)
+        face(p, [f(u0, k0), f(u1, k0), f(u1, k1), f(u0, k1)], up)
+        return
+      }
+      // steps: a riser, then a tread; an overlay stands off both
+      const f = (u: number, k: number, z: number) => vadd(q(i, u, T(k), z + off), vmul(inward, off))
+      for (let k = k0; k < k1; k++) {
+        face(p, [f(u0, k, Z(k) - off), f(u1, k, Z(k) - off), f(u1, k, Z(k + 1)), f(u0, k, Z(k + 1))], inward)
+        face(p, [f(u0, k, Z(k + 1)), f(u1, k, Z(k + 1)), f(u1, k + 1, Z(k + 1)), f(u0, k + 1, Z(k + 1))], UP)
+      }
+    }
+    const FAR = 1e3 // past the corner: cut to the edge's own length
+    // aisles (grey, so the white letters stand alone), from the photo on the east and carried over to the west; evenly spaced at the ends
+    const side = [41.2, 26.1, 10.5, -5.3, -20.2, -38], end = [-37.5, -22.5, -7.5, 7.5, 22.5, 37.5]
+    for (let i = 0; i < 8; i++) {
+      const inward = vmul(outward(i), -1)
+      const wall = (p: Part, t: number, z0: number, z1: number) => face(p, [q(i, -FAR, t, z0), q(i, FAR, t, z0), q(i, FAR, t, z1), q(i, -FAR, t, z1)], inward)
+      wall(white, 0, 0, FRONT)
+      wall(white, T1, LOW, WALK)
+      face(white, [q(i, -FAR, T1, WALK), q(i, FAR, T1, WALK), q(i, FAR, T2, WALK), q(i, -FAR, T2, WALK)], UP)
+      wall(solar, 1, BACK, 18.6) // the back wall under the roof
+      for (const tier of tiers) {
+        strip(blue, i, tier, -FAR, FAR, 0, tier.rows, 0)
+        for (const u of i % 2 ? [0] : i % 4 ? side : end) strip(solar, i, tier, u - 0.7, u + 0.7, 0, tier.rows, detail ? 0.08 : 0.16)
+      }
+    }
+    // "F.C. HANSA" in white seats on the east stand's lower tier, a letter to
+    // a block, reading from the pitch: rows from the top, a seat to a mark;
+    // the north end of each letter and its width are measured in the photo.
+    const DOT = ['', '', '', '', '', '', '', 'XX', 'XX']
+    const LETTERS: [number, number, string[]][] = [
+      [49, 3.9, ['XXXXXXX', 'XXXXXXX', 'XX', 'XX', 'XXXXXX', 'XXXXXX', 'XX', 'XX', 'XX']],
+      [44.6, 1.1, DOT],
+      [38.2, 5, ['.XXXXXXX.', 'XXXXXXXXX', 'XX.....XX', 'XX', 'XX', 'XX', 'XX.....XX', 'XXXXXXXXX', '.XXXXXXX.']],
+      [32.4, 1.1, DOT],
+      [20.1, 4.9, ['XX....XX', 'XX....XX', 'XX....XX', 'XX....XX', 'XXXXXXXX', 'XXXXXXXX', 'XX....XX', 'XX....XX', 'XX....XX']],
+      [4.8, 5, ['...XX...', '...XX...', '..XXXX..', '..X..X..', '.XX..XX.', '.XXXXXX.', 'XXXXXXXX', 'XX....XX', 'XX....XX']],
+      [-11.6, 5.2, ['XX....XX', 'XXX...XX', 'XXX...XX', 'XXXX..XX', 'XX.XX.XX', 'XX..XXXX', 'XX...XXX', 'XX...XXX', 'XX....XX']],
+      [-26.2, 5.2, ['.XXXXXX.', 'XXXXXXXX', 'XX....XX', 'XXX.....', '.XXXXXX.', '.....XXX', 'XX....XX', 'XXXXXXXX', '.XXXXXX.']],
+      [-42.6, 5, ['...XX...', '...XX...', '..XXXX..', '..X..X..', '.XX..XX.', '.XXXXXX.', 'XXXXXXXX', 'XX....XX', 'XX....XX']],
+    ]
+    for (const [north, width, rows] of LETTERS) {
+      const seat = width / Math.max(...rows.map((r) => r.length)), left = new Set<string>()
+      rows.forEach((r, k) => [...r].forEach((c, x) => c === 'X' && left.add(`${k},${x}`)))
+      const has = (k: number, x: number) => left.has(`${k},${x}`)
+      // as few strips as cover it: the tallest run first, then widened
+      while (left.size) {
+        let best = [0, 0, 0, 0, 0]
+        for (const key of left) {
+          const [k, x] = key.split(',').map(Number)
+          let wide = 99
+          for (let h = 1; has(k + h - 1, x); h++) {
+            let w = 0
+            while (w < wide && has(k + h - 1, x + w)) w++
+            wide = w
+            if (w * h > best[0]) best = [w * h, k, x, w, h]
+          }
+        }
+        const [, k, x, w, h] = best
+        for (let a = 0; a < h; a++) for (let b = 0; b < w; b++) left.delete(`${k + a},${x + b}`)
+        strip(white, 6, tiers[0], north - (x + w) * seat, north - x * seat, 10 - k - h, 10 - k, detail ? 0.1 : 0.2)
+      }
+    }
+    // the video wall hung from the south roof's edge
+    box(blue, -4.6, 4.6, -64.1, -63, 15, 21.3, true)
+    face(solar, [[-4.1, -62.92, 15.6], [4.1, -62.92, 15.6], [4.1, -62.92, 20.9], [-4.1, -62.92, 20.9]], [0, 1, 0])
   }
 
   // ------------------------------------------------------------ the facades
@@ -237,6 +369,16 @@ function build(detail: boolean) {
   const column = (i: number, s: number, d: number, z0: number, z1: number, w: number, p = white) => {
     const c = P(i, s, d, 0), o = outward(i), t: V3 = [-o[1], o[0], 0]
     const q = (a: number, b: number, z: number): V3 => [c[0] + (t[0] * a + o[0] * b) * (w / 2), c[1] + (t[1] * a + o[1] * b) * (w / 2), z]
+    if (!detail) {
+      // one smooth wrap: the corners' normals are shared, which saves a third of its bytes
+      const plan: [number, number, V3][] = [[-1, -1, vmul(t, -1)], [-1, 1, nrm3(vsub(o, t))], [1, 1, nrm3(vadd(o, t))], [1, -1, t]]
+      for (let k = 0; k < 3; k++) {
+        const [a, b, m] = plan[k], [c, d, n] = plan[k + 1]
+        p.tri(q(a, b, z0), q(c, d, z0), q(c, d, z1), undefined, undefined, undefined, [m, n, n])
+        p.tri(q(a, b, z0), q(c, d, z1), q(a, b, z1), undefined, undefined, undefined, [m, n, m])
+      }
+      return
+    }
     face(p, [q(-1, 1, z0), q(1, 1, z0), q(1, 1, z1), q(-1, 1, z1)], o)
     for (const a of [-1, 1]) face(p, [q(a, -1, z0), q(a, 1, z0), q(a, 1, z1), q(a, -1, z1)], vmul(t, a))
   }
@@ -256,12 +398,12 @@ function build(detail: boolean) {
   // the concourse deck: a pale edge, its floor and ceiling, a glass balustrade
   const deck = (i: number, balustrade = win) => {
     strip(white, i, 0, 1, 0.1, 7.1, 8.3)
-    ledge(grey, i, 0.1, D, 8.3, UP)
-    ledge(grey, i, 0.1, D, 7.1, DOWN)
+    ledge(solar, i, 0.1, D, 8.3, UP)
+    ledge(solar, i, 0.1, D, 7.1, DOWN)
     strip(balustrade, i, 0, 1, 0.35, 8.3, 9.4)
     // its back, seen from the deck
     face(balustrade, [P(i, 1, 0.37, 8.3), P(i, 0, 0.37, 8.3), P(i, 0, 0.37, 9.4), P(i, 1, 0.37, 9.4)], vmul(outward(i), -1))
-    ledge(balustrade, i, 0.35, 0.37, 9.4, UP)
+    if (detail) ledge(balustrade, i, 0.35, 0.37, 9.4, UP)
   }
 
   // open edges: the south, the east and the four corners
@@ -270,12 +412,12 @@ function build(detail: boolean) {
     strip(solar, i, 0, 1, D, 0, 7.1)
     for (let b = 0; b < bays; b++) {
       const s0 = (b + 0.14) / bays, s1 = (b + 0.86) / bays
-      strip(win, i, s0, s1, D - 0.05, 3.9, 6.2)
+      strip(win, i, s0, s1, D - 0.07, 3.9, 6.2)
     }
     deck(i)
     // the underside of the stand, with its raking beams
     const hint = vadd(outward(i), [0, 0, -1.2])
-    face(grey, [P(i, 0, D, 8.3), P(i, 1, D, 8.3), P(i, 1, 0.7, 15.9), P(i, 0, 0.7, 15.9)], hint)
+    face(solar, [P(i, 0, D, 8.3), P(i, 1, D, 8.3), P(i, 1, 0.7, 15.9), P(i, 0, 0.7, 15.9)], hint)
     ledge(white, i, 0.1, 0.7, 15.9, DOWN)
     // the edge's top and front, where it stands proud of the window ribbon's sill
     ledge(white, i, 0.1, 0.6, 16.05, UP)
@@ -292,7 +434,7 @@ function build(detail: boolean) {
     for (let b = 1; b < bays; b += 4) {
       const s0 = b / bays, s1 = (b + 1) / bays
       for (const [a, c] of [[s0, s1], [s1, s0]]) {
-        if (detail) bar(white, P(i, a, 0.2, 9.4), P(i, c, 0.2, 15.9), 0.3, 0.3, outward(i), false)
+        if (detail) bar(white, P(i, a, 0.2, 9.75), P(i, c, 0.2, 15.9), 0.3, 0.3, outward(i), false)
         else face(white, [P(i, a, 0.2, 9.25), P(i, c, 0.2, 15.75), P(i, c, 0.2, 16.05), P(i, a, 0.2, 9.55)], outward(i))
       }
     }
@@ -314,31 +456,39 @@ function build(detail: boolean) {
 
   // ------------------------------------------------------------ north front
   {
-    const i = 0, bays = 12, L = edgeLength(i)
+    const i = 0, bays = 13, L = edgeLength(i)
     strip(solar, i, 0, 1, 4.5, 0, 7.1)
     for (let b = 0; b < bays; b++) {
       const s0 = (b + 0.12) / bays, s1 = (b + 0.88) / bays
-      strip(win, i, s0, s1, 4.45, b % 3 === 1 ? 0.1 : 1, 3.2) // doors and windows
-      strip(win, i, s0, s1, 4.45, 4.2, 6.4)
+      strip(win, i, s0, s1, 4.43, b % 3 === 1 ? 0.1 : 1, 3.2) // doors and windows
+      strip(win, i, s0, s1, 4.43, 4.2, 6.4)
     }
-    deck(i, grey)
+    deck(i, solar)
     // the upper front: dark grey with two storeys of glazing
     strip(solar, i, 0, 1, 1.6, 8.3, 15.9)
     ledge(white, i, 0.7, 1.6, 15.9, DOWN)
     for (let b = 0; b < bays; b++) {
       const s0 = (b + 0.1) / bays, s1 = (b + 0.9) / bays
-      strip(win, i, s0, s1, 1.55, 9.8, 12.2)
-      strip(win, i, s0, s1, 1.55, 12.9, 15.3)
+      strip(win, i, s0, s1, 1.53, 9.8, 12.2)
+      strip(win, i, s0, s1, 1.53, 12.9, 15.3)
     }
     ribbon(i, bays)
-    for (let b = 0; b <= bays; b++) column(i, b / bays, 0.15, 0, 18.5, 0.55, grey)
+    for (let b = 0; b <= bays; b++) column(i, b / bays, 0.15, 0, 18.5, 0.55)
     /** A panel standing before the columns, between two x coordinates. */
-    const sign = (p: Part, x0: number, x1: number, z0: number, z1: number) => strip(p, i, 0.5 + x0 / L, 0.5 + x1 / L, -0.25, z0, z1)
-    // the big blue banner across the middle, pale boards beside it
-    sign(blue, -26, 26, 9.4, 15.4)
+    const sign = (p: Part, x0: number, x1: number, z0: number, z1: number, d = -0.25) => strip(p, i, 0.5 - x1 / L, 0.5 - x0 / L, d, z0, z1)
+    // the blue banner: the taller cloth with the name over the three middle
+    // bays, a plain one in the bay on each side
+    sign(blue, -12.8, 12.8, 9.4, 15.6, -0.4)
+    for (const k of [-1, 1]) sign(blue, Math.min(k * 12.8, k * 20), Math.max(k * 12.8, k * 20), 9.4, 15.2)
+    {
+      const unit = 24.4 / (LOGO.right - LOGO.left), o = outward(i), c = P(i, 0.5, -0.48, 0)
+      // a reader north of the wall has west on their right
+      logo(white, (u, w) => [c[0] - (u - LOGO.mid) * unit, c[1], 12.5 + (221 - w) * unit], o, detail)
+    }
+    // pale boards: a low one over each stair, three tall ones beyond
     for (const k of [-1, 1]) {
-      sign(white, k * 33 - 3.8, k * 33 + 3.8, 9.4, 12.6)
-      sign(white, k * 43 - 4, k * 43 + 4, 11.2, 15.2)
+      sign(white, k * 24 - 3.7, k * 24 + 3.7, 9.4, 12.6)
+      for (const x of [32, 40, 48]) sign(white, k * x - 3.8, k * x + 3.8, 9.4, 15.4)
     }
   }
 
@@ -349,7 +499,7 @@ function build(detail: boolean) {
     // the glass front
     strip(win, i, 0, 1, 0.6, 6.9, 18.4)
     strip(white, i, 0, 1, 0.6, 0, 6.9)
-    for (let y = -52; y <= 52; y += 8) strip(win, i, s(y + 2.8), s(y - 2.8), 0.55, 3.9, 6)
+    for (let y = -52; y <= 52; y += 8) strip(win, i, s(y + 2.8), s(y - 2.8), 0.53, 3.9, 6)
     for (const [z0, z1] of [[11.3, 11.9], [15.3, 16.1]]) strip(white, i, 0, 1, 0.45, z0, z1)
     const step = detail ? 4 : 8
     for (let y = -56; y <= 56; y += step) column(i, s(y), 0.45, 6.9, 18.4, y % 8 === 0 ? 0.5 : 0.25)
@@ -357,7 +507,7 @@ function build(detail: boolean) {
     for (const side of [-1, 1]) {
       box(white, -76, -72, Math.min(side * 55, side * 69.8), Math.max(side * 55, side * 69.8), 0, 18.4)
       for (const z of [4.2, 8.6, 13])
-        for (const y of [57.5, 66.5]) face(win, [[-76.05, side * y - 1.4, z], [-76.05, side * y + 1.4, z], [-76.05, side * y + 1.4, z + 2.2], [-76.05, side * y - 1.4, z + 2.2]], [-1, 0, 0])
+        for (const y of [57.5, 66.5]) face(win, [[-76.07, side * y - 1.4, z], [-76.07, side * y + 1.4, z], [-76.07, side * y + 1.4, z + 2.2], [-76.07, side * y - 1.4, z + 2.2]], [-1, 0, 0])
     }
     // the curved glass bay
     const N = detail ? 24 : 12
@@ -374,28 +524,34 @@ function build(detail: boolean) {
     }
     const lid = (p: Part, grow: number, z: number, n: V3) => face(p, Array.from({ length: N + 1 }, (_, k) => arc(k, grow, z)), n)
     drum(win, 0, 3.2, 14.6)
-    drum(grey, 0, 0, 3.2)
+    drum(white, 0, 0, 3.2)
     for (const [z0, z1] of [[6.9, 7.9], [11.2, 11.9], [14.6, 15.6]]) {
       drum(white, 0.35, z0, z1)
       lid(white, 0.35, z1, UP)
       lid(white, 0.35, z0, DOWN)
     }
-    lid(grey, 0, 15.65, UP)
+    lid(white, 0, 15.65, UP)
     for (let k = 2; k < N; k += 2) bar(white, arc(k, 0.1, 3), arc(k, 0.1, 14.8), 0.25, 0.25, [-1, 0, 0], false)
     // the central tower with the crest, and its cabin on the roof
     box(white, -82, -74.5, -4.6, 4.6, 0, 20.4)
     box(white, -74.5, -64.5, -3.5, 3.5, 20, 23.9)
-    for (const y of [-2.8, 0, 2.8]) face(win, [[-82.05, y - 1.1, 16.6], [-82.05, y + 1.1, 16.6], [-82.05, y + 1.1, 18.4], [-82.05, y - 1.1, 18.4]], [-1, 0, 0])
-    crest({ white, blue, red }, -82, 11.2, 4.1, detail)
+    // its one window, and below it the pale glazing the crest hangs on, with
+    // the dark strip of the stair behind
+    const pane = (p: Part, y0: number, y1: number, z0: number, z1: number, d = 0.06) =>
+      face(p, [[-82 - d, y0, z0], [-82 - d, y1, z0], [-82 - d, y1, z1], [-82 - d, y0, z1]], [-1, 0, 0])
+    pane(win, -1.4, 1.4, 16.4, 18)
+    pane(solar, -1.4, 1.4, 6.9, 15.2)
+    for (const k of [-1, 1]) for (const [z0, z1] of [[6.9, 10.9], [11.3, 15.2]]) pane(win, k * 1.7, k * 4.3, z0, z1)
+    crest({ white, blue, red }, -82, 10.9, 3.1, detail)
     // entrance doors
-    face(win, [[-82.05, -3.2, 3.7], [-82.05, 3.2, 3.7], [-82.05, 3.2, 6.5], [-82.05, -3.2, 6.5]], [-1, 0, 0])
+    pane(win, -1.6, 1.6, 3.7, 6.2)
     // tall external stair towers in front of the end blocks, low ones beside the bay
     for (const side of [-1, 1]) {
       const yc = side * 61
-      box(grey, -77.4, -76.4, yc - 0.6, yc + 0.6, 0, 17.8)
+      box(solar, -77.4, -76.4, yc - 0.6, yc + 0.6, 0, 17.8)
       const levels = [4.2, 7.4, 10.7, 14, 17.4]
       levels.forEach((z, k) => {
-        box(grey, -80.6, -76, yc - 4, yc + 4, z - 0.35, z, true)
+        box(white, -80.6, -76, yc - 4, yc + 4, z - 0.35, z, true)
         box(solar, -80.65, -80.4, yc - 4, yc + 4, z, z + 1, true)
         if (k + 1 < levels.length) {
           const a = side * (k % 2 ? 3 : -3)
@@ -403,8 +559,8 @@ function build(detail: boolean) {
         }
       })
       const y = side * 37
-      bar(grey, [-79, y + side * 8, 3], [-79, y, 7.4], 3, 0.6, UP, true)
-      box(grey, -80.5, -75.4, y - 2, y + 2, 7, 7.5, true)
+      bar(white, [-79, y + side * 8, 3.4], [-79, y, 7.4], 3, 0.6, UP, true)
+      box(white, -80.5, -75.4, y - 2, y + 2, 7, 7.5, true)
     }
   }
 
@@ -413,21 +569,21 @@ function build(detail: boolean) {
     /** A flight from the deck down to the ground, with solid sides. */
     const flight = (A: V3, B: V3, w: number) => {
       const t = nrm3(vsub(B, A)), side = nrm3(crs(t, UP))
-      bar(grey, A, B, w, 0.55, UP, true)
-      for (const s of [-1, 1]) bar(white, vadd(vadd(A, vmul(side, (s * w) / 2)), [0, 0, 0.7]), vadd(vadd(B, vmul(side, (s * w) / 2)), [0, 0, 0.7]), 0.35, 0.9, UP, true)
+      bar(white, A, B, w, 0.55, UP, true)
+      for (const s of [-1, 1]) bar(solar, vadd(vadd(A, vmul(side, (s * w) / 2)), [0, 0, 0.7]), vadd(vadd(B, vmul(side, (s * w) / 2)), [0, 0, 0.7]), 0.35, 0.9, UP, true)
       const m = vlerp(A, B, 0.5)
-      bar(grey, [m[0], m[1], 0], [m[0], m[1], m[2] - 0.2], 0.8, 0.8, t, false)
+      bar(white, [m[0], m[1], 0], [m[0], m[1], m[2] - 0.2], 0.8, 0.8, t, false)
       if (detail)
         for (let k = 1; k < 12; k++) {
           const p = vlerp(A, B, k / 12)
-          bar(white, vadd(p, vadd(vmul(side, -w / 2), [0, 0, 0.35])), vadd(p, vadd(vmul(side, w / 2), [0, 0, 0.35])), 0.25, 0.15, UP, false)
+          bar(solar, vadd(p, vadd(vmul(side, -w / 2), [0, 0, 0.35])), vadd(p, vadd(vmul(side, w / 2), [0, 0, 0.35])), 0.25, 0.15, UP, false)
         }
     }
     for (const x of [-23.5, 24.5]) {
       flight([x, 93.6, 8], [x, 114, 0.4], 4.6)
       flight([x, -93.6, 8], [x, -103, 4.2], 4.4)
     }
-    for (const y of [-56, -24, 24, 56]) flight([75.4, y, 8], [84, y, 3.6], 4.6)
+    for (const y of [-56, -24, 24, 56]) flight([75.4, y, 8], [84, y, 4.1], 4.6)
     for (const [x, y] of [[78.2, 82.4], [-76.4, -79.1], [78.2, -78.1], [-74.4, 83.5]]) {
       box(white, x - 2.5, x + 2.5, y - 2.5, y + 2.5, 0, 6.2)
       box(solar, x - 2.65, x + 2.65, y - 2.65, y + 2.65, 6.2, 6.55)
@@ -458,64 +614,62 @@ function build(detail: boolean) {
         return vadd(point(f), vadd(vmul(v, a * w), vmul(n, b * w)))
       }
       // four chords, braced in a zigzag on every side
-      const chord = detail ? 0.42 : 1.05, web = detail ? 0.24 : 0.7
-      for (let k = 0; k < 4; k++) {
-        bar(blue, corner(0, k), corner(fJ, k), chord, chord, v, false)
-        bar(blue, corner(fJ, k), corner(1, k), chord, chord, v, false)
-      }
-      const panels = detail ? 30 : 10
+      const chord = detail ? 0.42 : 1.05
+      for (let k = 0; k < 4; k++)
+        for (const [f0, f1] of [[0, fJ], [fJ, 1]]) {
+          if (detail) bar(blue, corner(f0, k), corner(f1, k), chord, chord, v, false)
+          else rod(blue, corner(f0, k), corner(f1, k), chord * 0.62, 4, v)
+        }
+      const panels = detail ? 30 : 8
       const stations = [0, fJ / 2, ...Array.from({ length: panels - 1 }, (_, k) => fJ + ((1 - fJ) * k) / (panels - 2))]
       for (let j = 0; j + 1 < stations.length; j++)
         for (let k = 0; k < 4; k++) {
           const [a, b] = (j + k) % 2 ? [k, k + 1] : [k + 1, k]
           const out = [n, vmul(v, -1), vmul(n, -1), v][k]
-          const A = corner(stations[j], a), B = corner(stations[j + 1], b)
-          if (detail) {
-            bar(blue, A, B, web, web, out, false)
-            bar(blue, corner(stations[j], k), corner(stations[j], k + 1), web * 0.8, web * 0.8, axis, false)
-          } else {
-            // a flat brace on the side it faces
-            const h = vmul(axis, web / 2)
-            face(blue, [vsub(A, h), vsub(B, h), vadd(B, h), vadd(A, h)], out)
-          }
+          // three-sided bars, so the bracing shows from inside and behind too
+          rod(blue, corner(stations[j], a), corner(stations[j + 1], b), detail ? 0.15 : 0.36, 3, out)
+          if (detail) rod(blue, corner(stations[j], k), corner(stations[j], k + 1), 0.12, 3, axis)
         }
       // the foot: two splayed legs from the joint, and the two V arms
       const J = point(fJ)
       const plan = (du: number, dv: number, z: number): V3 => [J[0] + u[0] * du + v[0] * dv, J[1] + u[1] * du + v[1] * dv, z]
       const limb = detail ? 0.75 : 1
+      const strut = (A: V3, B: V3, w: number, up: V3, w1 = w) => (detail ? bar(blue, A, B, w, w, up, true) : rod(blue, A, B, w * 0.62, 4, up, w1 * 0.62))
       for (const s of [-1, 1]) {
-        bar(blue, J, plan(4, s * 6.6, ZF), limb, limb, v, detail)
+        strut(J, plan(4, s * 6.6, ZF), limb, v)
         const tip = plan(-8.5, s * 10.3, 23)
-        bar(blue, J, tip, limb, limb, UP, detail)
-        const stay = detail ? 0.2 : 0.32
-        bar(blue, point(0.76), tip, stay, stay, UP, false)
-        bar(blue, tip, plan(-11, s * 10.6, ZF), stay, stay, v, false)
+        strut(J, tip, limb, UP, 0.2)
+        const stay = detail ? 0.1 : 0.19
+        rod(blue, point(0.76), tip, stay, 3, UP)
+        rod(blue, tip, plan(-11, s * 10.6, ZF), stay, 3, v)
       }
       // the head: six lamp platforms stepped up the end of the mast
       for (let k = 0; k < 6; k++) {
         const c = point(0.805 + 0.039 * k)
         const Q = (du: number, dv: number, dz: number): V3 => [c[0] + u[0] * du + v[0] * dv, c[1] + u[1] * du + v[1] * dv, c[2] + dz]
-        const slab = (p: Part, u0: number, u1: number, half: number, z0: number, z1: number) => {
+        const slab = (p: Part, u0: number, u1: number, half: number, z0: number, z1: number, under = true) => {
           const ring = (z: number) => [Q(u0, -half, z), Q(u1, -half, z), Q(u1, half, z), Q(u0, half, z)]
           const a = ring(z0), b = ring(z1)
           const hints: V3[] = [vmul(v, -1), u, v, vmul(u, -1)]
-          for (let e = 0; e < 4; e++) face(p, [a[e], a[(e + 1) % 4], b[(e + 1) % 4], b[e]], hints[e])
-          face(p, a, DOWN)
+          // (the low model's lamps cover the platform's whole front)
+          for (let e = 0; e < 4; e++) if (detail || !under || e !== 1) face(p, [a[e], a[(e + 1) % 4], b[(e + 1) % 4], b[e]], hints[e])
+          if (under) face(p, a, DOWN)
           face(p, b, UP)
         }
         // a little wider in the low model, so the heads read at phone size
         const half = detail ? 3.2 : 3.7
         slab(blue, -1, 1.7, half, -0.65, -0.15)
-        slab(blue, -1, -0.55, half, -0.15, 0.9)
-        const lampFace = (v0: number, v1: number) => face(lamp, [Q(1.75, v0, -0.6), Q(1.75, v1, -0.6), Q(1.75, v1, 0.65), Q(1.75, v0, 0.65)], u)
+        slab(blue, -1, -0.55, half, -0.15, 0.9, false)
+        const LOW = detail ? -0.6 : -0.65, FACE = detail ? 1.85 : 1.75
+        const lampFace = (v0: number, v1: number) => face(lamp, [Q(FACE, v0, LOW), Q(FACE, v1, LOW), Q(FACE, v1, 0.65), Q(FACE, v0, 0.65)], u)
         if (detail) {
           for (let l = 0; l < 5; l++) lampFace(-3.05 + l * 1.25, -3.05 + l * 1.25 + 1.05)
           // the dark housing seen between the lamps
-          face(solar, [Q(1.72, -3.05, -0.6), Q(1.72, 3.05, -0.6), Q(1.72, 3.05, 0.65), Q(1.72, -3.05, 0.65)], u)
+          face(solar, [Q(1.77, -3.05, -0.6), Q(1.77, 3.05, -0.6), Q(1.77, 3.05, 0.65), Q(1.77, -3.05, 0.65)], u)
         }
-        else lampFace(-3.55, 3.55)
+        else lampFace(-3.7, 3.7)
         // the tops of the lamp housings, so the heads glow from every side
-        face(lamp, [Q(0.7, -half + 0.2, -0.12), Q(1.72, -half + 0.2, -0.12), Q(1.72, half - 0.2, -0.12), Q(0.7, half - 0.2, -0.12)], UP)
+        face(lamp, [Q(0.7, -half + 0.2, -0.08), Q(1.72, -half + 0.2, -0.08), Q(1.72, half - 0.2, -0.08), Q(0.7, half - 0.2, -0.08)], UP)
         // the lamp housings' backs, dark against the sky
         const hb = detail ? 3.05 : 3.55
         face(solar, [Q(1.7, -hb, -0.6), Q(1.7, hb, -0.6), Q(1.7, hb, 0.65), Q(1.7, -hb, 0.65)], vmul(u, -1))
@@ -530,12 +684,12 @@ function build(detail: boolean) {
   const glow = (p: V3) => (isMast(p) ? Math.min(0.95, 0.4 + p[2] / 100) : 0)
   const under = (p: V3, n: V3) => (n[2] < -0.3 && p[2] > 7 && p[2] < 16.2 ? 0.4 : 0)
   return [
-    { part: white, material: finish('ost-white', 0xe9e6de) },
-    { part: grey, material: { ...PALETTE.roof, color: 0xadb2b5, floodlight: under } },
-    { part: solar, material: finish('ost-solar', 0x576173) },
+    { part: white, material: finish('ost-white', 0xe3e4e0) },
+    { part: solar, material: { ...finish('ost-solar', 0x576173), floodlight: under } },
     { part: win, material: { ...PALETTE.window, color: 0x5f7a88 } },
     { part: blue, material: { ...finish('ost-blue', 0x3d76bc), floodlight: glow } },
     { part: red, material: finish('ost-red', 0xd0453c) },
+    { part: grass, material: finish('grass', 0x86a861) },
   ]
 }
 
