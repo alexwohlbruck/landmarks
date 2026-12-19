@@ -28,7 +28,8 @@
  * 2. The steep dark tiled hipped roofs over dark red-brown clinker brick, the
  *    hall roof flared at the eaves like a bell.
  * 3. The entrance court on the east: the hall front between two projecting
- *    wings, with its stone portal and balcony, two oval windows, a tiled pent
+ *    two-storey wings with steep roofs and a stone-framed window bay on each
+ *    end, with its stone portal and balcony, two oval windows, a tiled pent
  *    roof, an attic storey with statue groups and two eyebrow dormers.
  * 4. The south front of the hall: four tall windows between statues and the
  *    pedimented dormer with the Hamburg arms under the tower.
@@ -53,13 +54,11 @@
  *   (26.75, 10.75) and its eaves (6.5 m across), the vault (x -18.2..-1.0,
  *   ends at y -29.5 and +21), the north-east glass roof and its tiled
  *   half-cone, the dormers, the roof colour.
- * - LGV LoD2-DE building heights (api.hamburg.de lod2_hamburg): every query
- *   timed out during this build (as for the other wave-3 builders), so no
- *   LoD2 height is used. Every height below is estimated from photos (a
- *   doubt; see Heights).
- * - Map terrain: Mapterhorn z15 via tools/terrain.ts: a smooth 11 m hump
- *   centred on the building (the building itself in a surface model), not
- *   ground. y = 0 here is the street and terrace level the walls stand on.
+ * - LGV LoD2-DE building heights (api.hamburg.de lod2_hamburg, same licence):
+ *   35.7 m over the lowest ground at its foot (20.8 m DHHN2016). With the
+ *   hall ridge of 31 m below that puts the entrance's street about 4.5 m
+ *   over the lowest ground: the bastion falls away from the Holstenwall.
+ * - Map terrain: Mapterhorn z15 via tools/terrain.ts (see Ground).
  * - Published (https://de.wikipedia.org/wiki/Museum_f%C3%BCr_Hamburgische_Geschichte):
  *   Fritz Schumacher, built 1914-22 on the Henricus bastion, turned 45 deg
  *   to the Holstenwall; courtyard glass roof added later on the friends'
@@ -100,8 +99,16 @@
  *   Mbdortmund, GFDL 1.2 (a frontal view of the entrance; looked at, not
  *   relied on).
  *
- * Heights (z above the street / terrace the walls stand on; all estimated,
- * none measured, since LoD2 timed out)
+ * Ground. The drawn ground is a hump: 4.2 m over its lowest point at the main
+ * entrance, 3.7 on the north, 2.7 on the west, 0 at the south corners. The
+ * street datum stands LIFT = 4.4 m over y = 0, the smallest that shows the
+ * main entrance whole with its upper steps; the walls run down to y = 0 in
+ * their own brick, so 1-2 m more wall shows on the north and west and up to
+ * 4.4 m on the south, and every outer door has steps down to the drawn
+ * ground (real at the entrance and the side doors, extended on the west and
+ * north). Nothing stays hidden. Catalog elevation stays 0.
+ *
+ * Heights (z over the street datum, estimated from the photos)
  * - West hall eave 17.0, ridge 25.0: from the two west photos (eave and
  *   ridge at 1.0 : 1.46 of each other in both; facade length from OSM).
  * - Hall block eave 15.5, ridge 31.0; tower base top 32.6, shaft to 37.8,
@@ -111,16 +118,20 @@
  *   to its 5.2 m shaft (orthophoto) from the Ajepbah close-ups.
  * - North range eave 13.5, mansard curb 17.4, ridge 19.6: from the
  *   Nordfassade photo (storeys in proportion to the 2.2 m window pairs).
- * - East and south ranges eave 16.5, ridge 22.0-23.5; wings eave 15.5,
- *   ridge 21.0; stair tower eave 19.0, ridge 23.5: from photos and the
+ * - East and south ranges eave 16.5, ridge 22.0-23.5; the entrance
+ *   court's wings two storeys, eave 11.1 level with the pent roof over the
+ *   portal, ridge 20.6 (both entrance photos); stair tower eave 19.0, ridge 23.5: from photos and the
  *   orthophoto's hip geometry (slopes 40-50 deg).
  * - Windows, doors, dormers: from the photos above, in proportion.
  *
  * Doubts
- * - No LoD2 or lidar height; every height is photo-scaled (+-1.5 m).
+ * - Every height is photo-scaled (+-1.5 m).
  * - The south range's south front is unphotographed: plain windows in the
- *   rhythm of the other fronts. The east faces of both wings are drawn blank,
- *   as the photographed north-east one is.
+ *   rhythm of the other fronts. The west portal's real
+ *   ground is level with its sill (2010s park photos).
+ * - The wall with the large lettering and the bronze arms (dantz) is taken
+ *   for the north-east wing's east face; the small lettering beside the
+ *   window bay (panoramio) stands on the south-east wing.
  * - The east range's yard front is identified from its arcade and the blank
  *   wall beside it; its windows are from the 1930 and 2019 photos.
  * - Statues, reliefs and the lettering are left as plain masses or out
@@ -453,6 +464,8 @@ const VC = { x0: -17.17, x1: -0.4, y0: -23.5, y1: 19.5 } // main courtyard under
 const NC = { x0: -0.4, x1: 16.75, y0: 4.0, y1: 19.5 } // north-east court under glass
 const TC: XY = [26.75, 10.75] // tower centre
 
+const LIFT = 4.4 // the street datum over y = 0 (see Ground)
+
 // ===== Heights and roof profiles =============================================
 const P_W: Prof = [[-0.6, 17.0], [9.13, 25.0]]
 const P_NW: Prof = [[-0.6, 15.5], [5.65, 21.0]]
@@ -464,8 +477,8 @@ const P_E: Prof = [[-0.6, 16.5], [4.88, 22.0]]
 const P_C: Prof = [[-0.6, 16.5], [6.5, 22.0]]
 const P_H: Prof = [[-0.75, 15.5], [1.4, 16.68], [10.0, 31.0]] // bell flare at the eaves
 const P_HN: Prof = [[-0.6, 15.5], [1.2, 16.5], [8.515, 27.0]]
-const P_WING: Prof = [[-0.6, 15.5], [1.0, 16.3], [5.855, 21.0]]
-const P_SEW: Prof = [[-0.6, 15.5], [1.0, 16.3], [5.805, 21.0]]
+const P_WING: Prof = [[-0.6, 11.1], [0.8, 12.3], [5.855, 20.6]] // two storeys, then a steep roof
+const P_SEW: Prof = [[-0.6, 11.1], [0.8, 12.3], [5.805, 20.6]]
 const VC_TOP = 17.5, NC_TOP = 16.5
 // tower
 const TB = 32.6, T_APO = 2.6, T_L1 = TB + 3.3, T_L2 = TB + 3.65, T_TOP = TB + 5.2, T_COR = T_TOP + 0.32, T_APEX = T_COR + 3.0
@@ -473,6 +486,7 @@ const TB = 32.6, T_APO = 2.6, T_L1 = TB + 3.3, T_L2 = TB + 3.65, T_TOP = TB + 5.
 // ===== The model =============================================================
 function build(detail: boolean) {
   const brick = new Part(), tile = new Part(), stone = new Part(), win = new Part(), glass = new Part(), door = new Part()
+  const steps: (() => void)[] = [] // the doors' steps, built from y = 0 after the lift
   const ARC = detail ? 8 : 4
   const F = (a: XY, b: XY) => face(a, b, ARC)
   const dropW = (pr: Prof) => pr[0][1] - WALL_DROP
@@ -489,8 +503,8 @@ function build(detail: boolean) {
   body(C, dropW(P_C)); roof(tile, brick, C, P_C, 'x', ['hip', 'hip'])
   body(H, dropW(P_H)); roof(tile, brick, H, P_H, 'y', ['hip', 'hip'])
   body(HN, dropW(P_HN)); roof(tile, brick, HN, P_HN, 'y', ['hip', 'gable'])
-  body(NE, dropW(P_WING)); roof(tile, brick, NE, P_WING, 'x', ['hip', 'hip'])
-  body(SE, dropW(P_SEW)); roof(tile, brick, SE, P_SEW, 'x', ['hip', 'hip'])
+  body({ ...NE, x0: 33.78 }, dropW(P_WING)); roof(tile, brick, { ...NE, x0: 32.9 }, P_WING, 'x', ['gable', 'hip']) // runs into the hall's roof
+  body(SE, dropW(P_SEW)); roof(tile, brick, { ...SE, x0: 32.9 }, P_SEW, 'x', ['gable', 'hip'])
   // the entrance front, a shallow projection under the hall's eaves
   prism(brick, rect(EF.x0, EF.x1, EF.y0, EF.y1), 0, 15.0, tile)
   // the two courts, filled to the glass roofs' springing
@@ -598,13 +612,21 @@ function build(detail: boolean) {
     for (const s of [mid - 4.75, mid + 4.75]) rw(f, s, 2.7, 1.1, 5.0, { bars: 3, frame: 0.2 })
     // the stone portal: two fluted pilasters, an entablature with the arms, the arched oak door
     f.block(stone, mid, 4.6, 0.0, 6.2, 0.3, stone, false)
-    if (!detail) f.arched(door, mid, 2.2, 0.35, 4.3, 0.36)
+    if (!detail) { f.arched(win, mid, 2.3, 3.4, 3.5, 0.36); f.quad(door, mid, 2.3, 0.35, 3.4, 0.36) }
     if (detail) {
-      f.arched(win, mid, 2.2, 4.3, 4.3, 0.36) // the glazed fanlight over the doors
-      f.quad(door, mid, 2.2, 0.35, 4.3, 0.36)
-      for (const sg of [-1, 1]) for (let i = 0; i < 4; i++) f.quad(brick, mid + sg * (1.65 + i * 0.16 - 0.24), 0.06, 0.6, 5.6, 0.36)
-      f.block(stone, mid, 1.4, 4.9, 6.0, 0.42, stone, false) // the cartouche
+      f.arched(win, mid, 2.3, 3.4, 3.5, 0.36) // the glazed fanlight over the doors
+      f.quad(door, mid, 2.3, 0.35, 3.4, 0.36)
+      f.block(door, mid, 2.3, 3.3, 3.45, 0.48, door, true, 0.36)
+      f.quad(door, mid, 0.1, 3.45, 4.62, 0.42)
+      for (const sg of [-1, 1]) {
+        f.quad(tile, mid + sg * 0.05, 0.03, 0.4, 3.3, 0.42) // the joint of the two leaves
+        for (let i = 0; i < 4; i++) f.block(door, mid + sg * 0.58, 0.56, 0.75 + i * 0.63, 1.27 + i * 0.63, 0.44, door, true, 0.36) // their carved panels
+        f.block(stone, mid + sg * 1.87, 0.66, 0.35, 5.75, 0.42, stone, false, 0.3) // fluted pilasters
+        for (let i = 0; i < 4; i++) f.quad(tile, mid + sg * (1.87 - 0.21 + i * 0.14), 0.05, 0.7, 5.5, 0.48)
+      }
+      f.block(stone, mid, 1.4, 4.78, 5.95, 0.44, stone, true, 0.3) // the cartouche with the arms
     }
+    flight(f, mid, 6.2, 0.35, 0.3, 7)
     // balcony and the triple window over the portal, with a little pediment
     f.block(stone, mid, 4.0, 6.2, 6.5, 0.9, stone, true, 0.3)
     rw(f, mid, 2.9, 6.6, 9.6, { bars: 3, frame: 0.25 })
@@ -612,8 +634,8 @@ function build(detail: boolean) {
     if (detail) {
       // pediment and the balcony's railing (a rail on posts)
       poly(stone, [f.P(mid - 1.8, 10.25, 0.12), f.P(mid + 1.8, 10.25, 0.12), f.P(mid, 10.9, 0.12)], f.N)
-      f.block(win, mid, 3.9, 7.25, 7.33, 0.86, win, true, 0.8)
-      for (let i = 0; i <= 8; i++) f.block(win, mid - 1.9 + (3.8 * i) / 8, 0.06, 6.5, 7.25, 0.86, win, false, 0.8)
+      f.block(tile, mid, 3.9, 7.25, 7.33, 0.86, tile, true, 0.8)
+      for (let i = 0; i <= 8; i++) f.block(tile, mid - 1.9 + (3.8 * i) / 8, 0.06, 6.5, 7.25, 0.86, tile, false, 0.8)
     }
     // oval windows in stone frames
     for (const s of [mid - 4.3, mid + 4.3]) {
@@ -655,34 +677,51 @@ function build(detail: boolean) {
     const fS = F([EF.x1, SE.y1], [SE.x1, SE.y1]) // runs east
     for (const [f, rev] of [[fN, false], [fS, true]] as [Face, boolean][]) {
       for (const k of [0, 1, 2]) {
-        const st = (f.L - 4.2) / 2, s = rev ? f.L - (1.9 + k * st) : 1.9 + k * st
-        rw(f, s, 1.3, 1.5, 4.2); rw(f, s, 1.3, 5.2, 8.2); rw(f, s, 1.3, 9.2, 11.8); rw(f, s, 1.3, 12.6, 14.4, { transom: 0 })
+        const st = (f.L - 4.6) / 2, c = 1.6 + k * st, s = rev ? f.L - c : c
+        rw(f, s, 1.3, 1.2, 4.9, { bars: 2 }); rw(f, s, 1.3, 6.3, 9.5, { bars: 2 })
       }
-      // the side door near the court's inner corner
-      const sd = rev ? 0.9 : f.L - 0.9
-      f.quad(door, sd, 1.1, 0.3, 2.9)
-      if (detail) f.block(stone, sd, 1.6, 0.0, 3.4, 0.12, stone, false)
+      // the side door near the court's inner corner, on its steps
+      const sd = rev ? 0.95 : f.L - 0.95
+      f.block(stone, sd, 1.6, 0.0, 3.4, 0.12, stone, false)
+      f.quad(door, sd, 1.1, 0.3, 2.9, 0.18)
+      flight(f, sd, 1.6, 0.3, 0.12, 5)
     }
-    // the blank east faces of the wings, the lettered one to the north
-    const fE = F([NE.x1, NE.y0], [NE.x1, NE.y1])
+    // the wings' east faces: next to the court a stone-framed bay of three
+    // lights in four rows over a panelled base, then blank brick
+    const bay = (f: Face, s: number) => {
+      f.block(stone, s, 3.2, 0, 10.3, 0.14, stone, false)
+      for (const [z0, z1] of [[1.2, 3.1], [3.7, 5.8], [6.2, 8.2], [8.6, 9.9]]) {
+        if (!detail) { f.quad(win, s, 2.6, z0, z1, 0.2); continue }
+        for (const k of [-0.95, 0, 0.95]) { f.quad(win, s + k, 0.7, z0, z1, 0.2); f.quad(stone, s + k, 0.06, z0, z1, 0.26) }
+      }
+    }
+    const fE = F([NE.x1, NE.y0], [NE.x1, NE.y1]), fE2 = F([SE.x1, SE.y0], [SE.x1, SE.y1])
     if (detail) {
-      f_plinth(fE)
-      fE.block(stone, fE.L / 2, 6.6, 9.4, 11.2, 0.08, stone, true) // the gilt lettering, as a band
-      fE.block(tile, fE.L / 2, 2.0, 5.6, 8.2, 0.14, tile, true) // the bronze arms
+      f_plinth(fE); f_plinth(fE2)
+      for (const [z, w, k] of [[9.5, 4.4, -0.4], [8.75, 5.2, 0], [8.0, 4.1, 0.55]]) fE.block(stone, 7.8 + k, w, z, z + 0.5, 0.08, stone, true) // the gilt lettering's three lines, as bands
+      fE.block(tile, 7.8, 2.1, 5.0, 7.2, 0.14, tile, true) // the bronze arms
+      for (const z of [4.2, 3.6, 3.0]) fE2.block(stone, 6.6, 2.4, z, z + 0.28, 0.08, stone, true) // the small gilt lettering by the south wing's bay
     }
-    const fE2 = F([SE.x1, SE.y0], [SE.x1, SE.y1])
-    if (detail) f_plinth(fE2)
+    bay(fE, 2.4); bay(fE2, fE2.L - 2.4)
     // north face of the north-east wing, south face of the south-east wing
-    const fNn = F([NE.x1, NE.y1], [33.78, NE.y1]), fSs = F([33.84, SE.y0], [SE.x1, SE.y0])
+    const fNn = F([NE.x1, NE.y1], [33.78, NE.y1]), fSs = F([36.75, SE.y0], [SE.x1, SE.y0])
     for (const f of [fNn, fSs]) for (let k = 0; k < 4; k++) {
-      const s = 2.0 + k * ((f.L - 4.0) / 3)
-      rw(f, s, 1.3, 1.5, 4.2); rw(f, s, 1.3, 5.2, 8.2); rw(f, s, 1.3, 9.2, 11.8)
+      const s = 1.8 + k * ((f.L - 3.6) / 3)
+      rw(f, s, 1.3, 1.2, 4.6); rw(f, s, 1.3, 6.3, 9.3)
     }
-    for (const r of [NE, SE]) {
-      const yA = r === NE ? r.y1 : r.y0
-      const sl = slope(r === NE ? [r.x1, r.y1] : [r.x0, r.y0], r === NE ? [r.x0, r.y1] : [r.x1, r.y0], P_WING)
-      if (detail) for (const s of [3.0, 6.5]) boxDormer(brick, tile, win, sl, s + (r === NE ? 0 : 0), 0.9, 1.2, sl.z(0.9) + 1.3, 1, detail, stone)
-      void yA
+    // dormers where the orthophoto shows them
+    const slope4: [Slope, number[], number][] = [
+      [slope([NE.x1, NE.y1], [33.78, NE.y1], P_WING), [NE.x1 - 40.2], 2.4], [slope([32.9, NE.y0], [NE.x1, NE.y0], P_WING), [44 - 32.9], 1.3],
+      [slope([SE.x1, SE.y1], [32.9, SE.y1], P_SEW), [SE.x1 - 43, SE.x1 - 37.6], 1.4],
+    ]
+    if (detail) for (const [sl, ss, w] of slope4) for (const s of ss) boxDormer(brick, tile, win, sl, s, 0.9, w, sl.z(0.9) + 1.4, w > 2 ? 3 : 1, detail, stone)
+  }
+  /** Steps from a door's sill down to y = 0, w wide, starting d0 out of the face: the map's ground hides what it covers. */
+  function flight(f: Face, s: number, w: number, sill: number, d0: number, most: number) {
+    const rise = 0.2, tread = 0.34
+    for (let k = 0; k < most; k++) {
+      const z = sill + LIFT - rise * (k + 1), a = d0 + tread * k
+      if (z > 0.2) steps.push(() => f.block(stone, s, w, 0, z, a + tread, stone, false, a))
     }
   }
   function f_plinth(f: Face) { f.block(stone, f.L / 2, f.L, 0, 0.8, 0.08, stone, false) }
@@ -732,7 +771,7 @@ function build(detail: boolean) {
       rw(f, s, 1.35, 5.6, 9.0, { transom: 0.7 })
       if (k < 6) {
         f.arched(win, s, 1.7, 10.2, 13.6) // the top-storey arcade
-        if (detail) f.block(win, s, 1.7, 10.2, 11.0, 0.1, win, true) // its railing
+        if (detail) f.block(tile, s, 1.7, 10.2, 11.0, 0.16, tile, true) // its railing
       } else aw(f, s, 1.35, 10.4, 13.8)
       if (detail) f.quad(win, s, 1.35, 0.3, 0.9)
     }
@@ -741,7 +780,6 @@ function build(detail: boolean) {
     for (let k = 0; k < 6; k++) {
       if (detail) boxDormer(brick, tile, win, sl, 3.5 + k * 4.8, 0.9, 1.3, sl.z(0.9) + 1.3, 1, detail, stone)
     }
-    if (detail) f_plinth(F([C.x0 + 9.76, C.y0], [H.x0, C.y0]))
   }
 
   // ---- the south range (unphotographed: plain) --------------------------------------------------------
@@ -777,6 +815,7 @@ function build(detail: boolean) {
     for (const y of [15.0, 19.6, 24.0]) { rw(f, sAt(y), 1.2, 1.4, 3.0); rw(f, sAt(y), 1.2, 6.6, 8.4); rw(f, sAt(y), 1.2, 11.4, 13.2) }
     f.block(stone, sAt(12.0), 2.7, 0.0, 4.3, 0.3, stone, true)
     f.arched(door, sAt(12.0), 1.5, 0.3, 2.9, 0.36)
+    flight(f, sAt(12.0), 2.7, 0.3, 0.3, 14)
     if (detail) poly(stone, [f.P(sAt(12.0) - 1.45, 4.3, 0.24), f.P(sAt(12.0) + 1.45, 4.3, 0.24), f.P(sAt(12.0), 5.1, 0.24)], f.N)
     // five eyebrow dormers on the hall roof
     const sl = slope([W.x0, W.y1], [W.x0, W.y0], P_W)
@@ -831,13 +870,14 @@ function build(detail: boolean) {
     // the Renaissance portal (a spolia aedicule)
     f.block(stone, sOf(30.6), 3.0, 0.0, 6.0, 0.45, stone, true)
     f.arched(door, sOf(30.6), 1.6, 0.4, 3.4, 0.5)
+    flight(f, sOf(30.6), 3.0, 0.4, 0.45, 12)
     if (detail) { poly(stone, [f.P(sOf(30.6) - 1.6, 6.0, 0.4), f.P(sOf(30.6) + 1.6, 6.0, 0.4), f.P(sOf(30.6), 6.9, 0.4)], f.N) }
     for (const x of [18.6, 21.0, 23.4, 25.8]) { aw(f, sOf(x), 1.3, 1.6, 6.4, 2); rw(f, sOf(x), 1.3, 7.6, 11.4) }
     rw(f, sOf(30.6), 1.6, 7.9, 11.4)
     f.block(stone, sOf(30.6), 2.8, 7.4, 7.65, 0.85, stone, true, 0.0) // balcony
     if (detail) {
-      for (let i = 0; i <= 8; i++) f.block(win, sOf(30.6) - 1.3 + (2.6 * i) / 8, 0.06, 7.65, 8.55, 0.8, win, false, 0.74)
-      f.block(win, sOf(30.6), 2.7, 8.55, 8.63, 0.8, win, true, 0.74)
+      for (let i = 0; i <= 8; i++) f.block(tile, sOf(30.6) - 1.3 + (2.6 * i) / 8, 0.06, 7.65, 8.55, 0.8, tile, false, 0.74)
+      f.block(tile, sOf(30.6), 2.7, 8.55, 8.63, 0.8, tile, true, 0.74)
     }
     // windows of the gable: a row under the LIBERTATEM tablet
     for (const x of [21.0, 23.2, 27.4, 29.6]) rw(f, sOf(x), 0.95, 16.4, 18.0)
@@ -904,6 +944,10 @@ function build(detail: boolean) {
     } else cyl(tile, TC, 0.16, 0.04, T_APEX, T_APEX + 1.6, 4, tile)
   }
 
+  // The whole model stands on the street datum, LIFT over y = 0: everything
+  // above the walls' foot moves up and the walls stretch down to y = 0.
+  for (const part of [brick, tile, stone, win, glass, door]) for (let i = 1; i < part.pos.length; i += 3) if (part.pos[i] > 1e-4) part.pos[i] += LIFT
+  for (const st of steps) st()
   return { brick, tile, stone, win, glass, door }
 }
 

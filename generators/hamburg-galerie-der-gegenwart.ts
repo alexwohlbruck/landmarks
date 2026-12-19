@@ -2,9 +2,9 @@
  * Galerie der Gegenwart, Glockengießerwall 2, Hamburg-Altstadt: the
  * Hamburger Kunsthalle's house for contemporary art by Oswald Mathias
  * Ungers, opened 1997. A pale stone-clad cube on a broad plinth of red-brown
- * granite whose sides fall in slopes to the streets, with rows of skylights
- * and stairs cut into them; the plinth's flat top runs south-east to the
- * Kunsthalle's west front as a paved plateau with a sunken square. The cube
+ * granite whose sides fall in slopes to the streets, with skylights, stairs
+ * and garage bays cut into them; the plinth runs south-east to the
+ * Kunsthalle's west front, where a paved square is sunk into it. The cube
  * and the Kunsthalle are joined only underground, so the Kunsthalle is its
  * own model (hamburg-kunsthalle). Original procedural geometry, CC0-1.0.
  *
@@ -29,12 +29,15 @@
  * 1. The plain pale cube, a near-perfect square of 36.7 by 37.1 m, cut by a
  *    single vertical strip of windows over its door, with two rows of nine
  *    gridded windows along its foot and a thin dark cornice.
- * 2. The red-brown granite plinth, sloping to the streets on three sides,
- *    with rows of skylights and stairs in its slopes and railings along its
- *    edge.
- * 3. The plateau running to the Kunsthalle, with its sunken square.
+ * 2. The red-brown granite plinth, 9 m over the lowest street, its sides
+ *    battered at about 50 deg: pairs of skylights, stairs running down
+ *    diagonally between two offset planes, the two garage openings and louvres
+ *    on the north-west, narrow door bays. Railings along its edge.
+ * 3. The sunken square toward the Kunsthalle: two flights of three steps down
+ *    from the cube, a battered wall on the north-east, and on the south-west
+ *    a walk that ramps down to the square's level.
  * 4. From above: the cube's ring of glass roofs round a grey terrace and the
- *    gridded glass lantern in the middle.
+ *    gridded glass lantern in the middle; the long red café awning.
  *
  * Sources
  * - OSM, (c) OpenStreetMap contributors, ODbL: the outline and parts above
@@ -45,10 +48,10 @@
  *   Freie und Hansestadt Hamburg, LGV, Datenlizenz Deutschland Namensnennung
  *   2.0 (dl-de/by-2-0), https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt:
  *   the roof's glass ring, terrace and lantern, the sunken square and its
- *   steps, the skylight rows and stairs in the slopes, the café awnings on
- *   the south-west walk, the granite's and roof's colours. The LoD2-DE
- *   service (api.hamburg.de) answered 502 or timed out on every try during
- *   this build, so no LoD2 height was used (a doubt).
+ *   steps, every skylight, stair and bay in the slopes, the café awning on
+ *   the south-west walk, the granite's and roof's colours. LoD2-DE
+ *   (api.hamburg.de, same licence): the building 31.3 m high, from 3.8 m to
+ *   34.8 m DHHN2016, street to roof structures.
  * - Published (https://de.wikipedia.org/wiki/Galerie_der_Gegenwart): O. M.
  *   Ungers, built 1993-1997, opened 1997.
  * - Photos (Wikimedia Commons), opened and compared:
@@ -72,23 +75,22 @@
  *
  * Measured / published / estimated
  * - Plan: OSM, the cube's corners squared.
- * - Heights, estimated from the frontal "msu 2022 9652" (scaled by the cube's
- *   OSM width 36.7 m, 11.9 px/m): the cube 18.3 m over the plateau, so its top
- *   at 22.3 (OSM's estimate 25); the two window rows 0.3-3.0 and 3.9-6.1 over
- *   the plateau; the strip's windows 4.0-7.9, 8.9-12.8 and 13.9-16.8; the
- *   cornice 0.4 m. The plateau 4.0 over the streets at the plinth's foot
- *   (OSM's skillions; "Hamburg 2023 043" and "Hh-galeriegw" agree to about a
- *   metre; the streets fall north-west, so the slopes are lower toward the
- *   Kunsthalle in truth). The sunken square 1.2 m deep (four steps in the
- *   "msu 9717" view). The roof's lantern rises no more than about 3.5 m:
- *   it does not show over the cube's edge in "Hh-galeriegw", taken from the
- *   street about 100 m off; drawn to 2.3 m.
- * - Which face has its window strip where: the south-east face centred,
- *   over the door ("msu 9652"); the north-west face in its second bay from
- *   the north corner ("Hh-galeriegw", "Dickow"); the south-west face has
- *   none, only a door in its middle ("panoramio (37)", "Dickow"); the
- *   north-east face is in no clear photo and is drawn with the strip centred
- *   (a doubt).
+ * - Heights. The cube 18.3 m over its deck, from the frontal "msu 2022 9652"
+ *   (scaled by the cube's OSM width); the window rows 0.35-3.2 and 3.9-6.1,
+ *   the strip's windows 4.0-7.9, 8.9-12.8, 13.9-16.8; the cornice 0.4 m. The
+ *   deck 9 m over the lowest street: "Dickow" and "Hamburg 2023 043" give
+ *   7.5-9 m at the two north-west corners, LoD2 up to about 11 (OSM's parts
+ *   say 4, tagged as an estimate, and are too low). So the cube's top is at
+ *   27.3. The square 2.4 m deep (six steps in "msu 9717"). The lantern's
+ *   gable 1.1 m over the cornice (its shadow on the orthophoto).
+ * - Window strips: centred on the south-east ("msu 9652") and north-west
+ *   ("Hamburg 2023 043", "Dickow") faces, each over a door; the south-west
+ *   face has none, only a door; the north-east face is in no clear photo and
+ *   is drawn with the strip centred (a doubt).
+ * - Simplified: the stairs run without their landings; the walk round the
+ *   cube is level with the deck (photos show it about 0.8 m lower).
+ * - Inferred: what closes the bays (dark doors); the bay in the north-east
+ *   side, seen only in shadow on the orthophoto.
  * - Colours from the overcast photos, pulled to the palette's lightness:
  *   cladding #e2d9c8 (sampled #ddd3c2 in "msu 9652"), granite #97705f
  *   (sampled #6a4838 in shade), trim and terrace #7d8084, awnings #c8503c.
@@ -96,11 +98,11 @@
  *   model's step), the "I DON'T BELIEVE IN DINOSAURS" lettering on the roof's
  *   edge, the lamp masts.
  *
- * Ground. The map's terrain here is a surface model: a smooth hump of up to
- * 12 m over the Kunsthalle and the cube. The model keeps the photos' heights
- * over the streets at the plinth's foot. The terrain check passes for the
- * base but lists most of the plateau as buried up to 4.7 m under that hump
- * (it rises toward the Kunsthalle): the terrain is wrong for the site here.
+ * Ground. The drawn ground rises from 0 at the north corner to 5-6 m at the
+ * Kunsthalle (the real streets and yard rise that way too, but less). The
+ * plinth's real height keeps the deck and the square (6.6) above it, and its
+ * sloping planes run straight down to y = 0, so the ground hides their foot
+ * as the pavement does. Only the stairs' lowest steps are covered.
  *
  * Night: the windows glow; the roof glass and skylights stay dark.
  */
@@ -329,8 +331,8 @@ function face(a: XY, b: XY, ARC: number) {
 }
 
 // ===== The model =============================================================
-const PZ = 4.0 // the plateau over the streets
-const CT = 22.3 // the cube's top
+const PZ = 9.0 // the deck over the lowest street, at the north corner
+const CT = PZ + 18.3 // the cube's top
 const RG = CT - 1.0 // the roof's glass ring at the parapet
 const CX0 = -39.4, CX1 = -2.7, CY0 = -18.8, CY1 = 18.3 // the cube
 const IN: XY[] = [[-30.7, -10.1], [-11.0, -10.1], [-11.0, 9.7], [-30.7, 9.7]] // the glass ring's inner edge
@@ -341,154 +343,163 @@ function build(detail: boolean) {
   const F = (a: XY, b: XY) => face(a, b, 6)
 
   // ---------------------------------------------------------------------------
-  // THE PLINTH. Inner ring (the plateau's edge) and outer ring (the slopes'
-  // foot), matched vertex by vertex; the slopes are ruled between them.
-  const inner: XY[] = [
-    [-41.6, -21.0], [-15.5, -21.0], [-15.5, -21.0], [-1.9, -21.05], [-1.8, -24.3], [48.4, -24.3],
-    [48.4, 24.1], [-2.2, 23.9], [-2.3, 20.8], [-15.6, 20.85], [-41.6, 20.9], [-41.6, 0.0],
-  ]
-  const outer: XY[] = [
-    [-48.3, -27.5], [-15.6, -27.2], [-15.5, -29.4], [-1.9, -29.3], [-1.9, -29.3], [48.4, -28.8],
-    [48.3, 28.6], [-2.2, 28.3], [-2.2, 28.3], [-15.6, 28.2], [-49.8, 28.4], [-49.0, 1.0],
-  ]
-  // slopes on the south-west (0..5), north-east (6..10) and north-west (10..11, 11..0)
-  const skip = new Set([5]) // 5 -> 6 is the south-east end: a wall, not a slope
-  for (let i = 0; i < inner.length; i++) {
-    if (skip.has(i)) continue
-    const j = (i + 1) % inner.length
-    const a: V3 = [inner[i][0], inner[i][1], PZ], b: V3 = [inner[j][0], inner[j][1], PZ]
-    const c: V3 = [outer[j][0], outer[j][1], 0], d: V3 = [outer[i][0], outer[i][1], 0]
-    const mid: XY = [(outer[i][0] + outer[j][0]) / 2 - (inner[i][0] + inner[j][0]) / 2, (outer[i][1] + outer[j][1]) / 2 - (inner[i][1] + inner[j][1]) / 2]
-    const out: V3 = [mid[0], mid[1], Math.hypot(mid[0], mid[1]) * 0.5]
-    const same = (p: V3, q: V3) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6
-    if (same(a, b)) poly(gran, [a, c, d], out)
-    else if (same(c, d)) poly(gran, [a, b, c], out)
-    else { poly(gran, [a, b, c], out); poly(gran, [a, c, d], out) }
+  // THE PLINTH: a level deck, battered sides as true planes running down to
+  // y = 0, stairs cut diagonally between an upper and a lower plane, and the
+  // square sunk into the south-east half.
+  type Plane = (x: number, y: number) => number
+  const plane = (p: V3, q: V3, r: V3): Plane => {
+    const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [r[0] - p[0], r[1] - p[1], r[2] - p[2]]
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+    return (x, y) => p[2] - (n[0] * (x - p[0]) + n[1] * (y - p[1])) / n[2]
   }
-  // the slopes' ends at the south-east, and the plateau's south-east wall
-  poly(gran, [[48.4, -24.3, PZ], [48.4, -28.8, 0], [48.4, -24.3, 0]], [1, 0, 0])
-  poly(gran, [[48.4, 24.1, PZ], [48.3, 28.6, 0], [48.4, 24.1, 0]], [1, 0, 0])
-  poly(gran, [[48.4, -24.3, 0], [48.4, 24.1, 0], [48.4, 24.1, PZ], [48.4, -24.3, PZ]], [1, 0, 0])
-
-  // The plateau, with the sunken square.
-  const SQ = { x0: 4.5, x1: 44.0, y0: -19.8, y1: 19.6 }, steps = 4, tread = 0.6, rise = 0.3
-  const sq = (k: number): XY[] => [[SQ.x0 + k * tread, SQ.y0 + k * tread], [SQ.x1 - k * tread, SQ.y0 + k * tread], [SQ.x1 - k * tread, SQ.y1 - k * tread], [SQ.x0 + k * tread, SQ.y1 - k * tread]]
-  const plat = orient(inner.filter((_, i) => i !== 2), true)
-  cap(gran, plat, [orient(sq(0), false)], PZ)
-  for (let k = 0; k < steps; k++) {
-    const z = PZ - rise * (k + 1)
-    walls(gran, orient(sq(k), false), z, z + rise)
-    if (k < steps - 1) cap(gran, sq(k), [orient(sq(k + 1), false)], z)
-    else cap(gran, sq(k), [], z)
+  const on = (part: Part, pl: Plane, ring: XY[], d = 0) => {
+    const g: V3 = [pl(0, 0) - pl(1, 0), pl(0, 0) - pl(0, 1), 1], l = Math.hypot(...g)
+    for (const t of triangulate(ring)) poly(part, t.map(([x, y]): V3 => [x + (g[0] / l) * d, y + (g[1] / l) * d, pl(x, y) + (g[2] / l) * d]), g)
   }
-  if (detail) {
-    // the paving's joints in the sunken square: a light grid of granite strips is too fine; a border band instead
-    const r = sq(steps)
-    band(metal, orient([[r[0][0] + 0.6, r[0][1] + 0.6], [r[1][0] - 0.6, r[1][1] + 0.6], [r[2][0] - 0.6, r[2][1] - 0.6], [r[3][0] + 0.6, r[3][1] - 0.6]], true), -0.25, 0, PZ - steps * rise, PZ - steps * rise + 0.04, { bottom: false })
-  }
-
-  // Skylights in the slopes: rows of small glass panes lying on them.
-  const onSlope = (i: number, t: number, w: number, d0: number, d1: number) => {
-    // pane on slope segment i, centred at t (0..1 along it), w wide, from d0 to d1 (0 = top edge, 1 = foot)
-    const j = (i + 1) % inner.length
-    const at = (tt: number, dd: number): V3 => {
-      const ix = inner[i][0] + (inner[j][0] - inner[i][0]) * tt, iy = inner[i][1] + (inner[j][1] - inner[i][1]) * tt
-      const ox = outer[i][0] + (outer[j][0] - outer[i][0]) * tt, oy = outer[i][1] + (outer[j][1] - outer[i][1]) * tt
-      return [ix + (ox - ix) * dd, iy + (oy - iy) * dd, PZ * (1 - dd)]
-    }
-    const L = Math.hypot(inner[j][0] - inner[i][0], inner[j][1] - inner[i][1])
-    const dt = w / 2 / L
-    // put each corner on the slope's own triangles (a twisted quad is split
-    // along a -> c), then lift it 8 cm
-    const A3: V3 = [inner[i][0], inner[i][1], PZ], B3: V3 = [inner[j][0], inner[j][1], PZ]
-    const C3: V3 = [outer[j][0], outer[j][1], 0], D3: V3 = [outer[i][0], outer[i][1], 0]
-    const onTri = (p: V3, t0: V3, t1: V3, t2: V3): number | null => {
-      const det = (t1[0] - t0[0]) * (t2[1] - t0[1]) - (t2[0] - t0[0]) * (t1[1] - t0[1])
-      const l1 = ((p[0] - t0[0]) * (t2[1] - t0[1]) - (t2[0] - t0[0]) * (p[1] - t0[1])) / det
-      const l2 = ((t1[0] - t0[0]) * (p[1] - t0[1]) - (p[0] - t0[0]) * (t1[1] - t0[1])) / det
-      if (l1 < -1e-6 || l2 < -1e-6 || l1 + l2 > 1 + 1e-6) return null
-      return t0[2] + l1 * (t1[2] - t0[2]) + l2 * (t2[2] - t0[2])
-    }
-    const q = [at(t - dt, d0), at(t + dt, d0), at(t + dt, d1), at(t - dt, d1)].map((p): V3 => [p[0], p[1], onTri(p, A3, B3, C3) ?? onTri(p, A3, C3, D3) ?? p[2]])
-    const ox = outer[i][0] - inner[i][0], oy = outer[i][1] - inner[i][1], h = Math.hypot(ox, oy)
-    const n: V3 = [(ox / h) * PZ, (oy / h) * PZ, h]
-    const nl = Math.hypot(n[0], n[1], n[2])
-    // a low glazed frame: the glass 0.2 m proud of the slope, its sides granite running into it
-    const up = (p: V3, d: number): V3 => [p[0] + (n[0] / nl) * d, p[1] + (n[1] / nl) * d, p[2] + (n[2] / nl) * d]
-    const top = q.map((p) => up(p, 0.2)), foot = q.map((p) => up(p, -0.3))
-    poly(glass, top, n)
-    const c0: V3 = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, (q[0][2] + q[2][2]) / 2]
-    for (let k = 0; k < 4; k++) {
-      const k1 = (k + 1) % 4
-      const m: V3 = [(q[k][0] + q[k1][0]) / 2 - c0[0], (q[k][1] + q[k1][1]) / 2 - c0[1], (q[k][2] + q[k1][2]) / 2 - c0[2]]
-      poly(gran, [foot[k], foot[k1], top[k1], top[k]], m)
+  /** A bay cut into a side's foot: its vertical back at the top edge, its cheeks; q = along the side, e = out of it. */
+  type Side = { pl: Plane; at: (q: number, e: number) => XY; foot: number; out: V3 }
+  const bay = (sd: Side, q0: number, q1: number, e0: number, back: Part) => {
+    const A = sd.at(q0, e0), B = sd.at(q1, e0), zt = sd.pl(...A)
+    poly(back, [[...A, 0], [...B, 0], [...B, zt], [...A, zt]] as V3[], sd.out)
+    for (const [q, o] of [[q0, q1], [q1, q0]]) {
+      const C = sd.at(q, e0), D = sd.at(q, sd.foot), E = sd.at(o, e0)
+      poly(gran, [[...C, 0], [...D, 0], [...C, sd.pl(...C)]] as V3[], [E[0] - C[0], E[1] - C[1], 0])
     }
   }
+  const pane = (part: Part, sd: Side, q: number, w: number, e0: number, e1: number) =>
+    on(part, sd.pl, orient([sd.at(q - w / 2, e0), sd.at(q + w / 2, e0), sd.at(q + w / 2, e1), sd.at(q - w / 2, e1)], true), 0.08)
+  /** The foot edge of a side from q0 to q1 with bays [a, b, e] cut out of it. */
+  const footLine = (sd: Side, bays: [number, number, number][]): XY[] =>
+    bays.flatMap(([p, q, e]) => [sd.at(p, sd.foot), sd.at(p, e), sd.at(q, e), sd.at(q, sd.foot)])
+  /** Rail: a top bar (and knee bar and posts in the detail model) from a to b, both on the ground. */
+  const rail = (a: V3, b: V3) => {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (L < 0.5) return
+    const t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], o: XY = [t[1], -t[0]]
+    const P = (k: number, d: number, h: number): V3 => [a[0] + (b[0] - a[0]) * k + o[0] * d, a[1] + (b[1] - a[1]) * k + o[1] * d, a[2] + (b[2] - a[2]) * k + h]
+    const bar = (h0: number, h1: number, w: number) => {
+      poly(metal, [P(0, -w, h1), P(1, -w, h1), P(1, w, h1), P(0, w, h1)], [0, 0, 1])
+      poly(metal, [P(0, -w, h0), P(1, -w, h0), P(1, w, h0), P(0, w, h0)], [0, 0, -1])
+      for (const e of [-1, 1]) poly(metal, [P(0, e * w, h0), P(1, e * w, h0), P(1, e * w, h1), P(0, e * w, h1)], [o[0] * e, o[1] * e, 0])
+      for (const e of [0, 1]) poly(metal, [P(e, -w, h0), P(e, w, h0), P(e, w, h1), P(e, -w, h1)], [t[0] * (2 * e - 1), t[1] * (2 * e - 1), 0])
+    }
+    bar(0.98, 1.06, 0.04)
+    const n = detail ? Math.max(1, Math.round(L / 2)) : Math.max(1, Math.round(L / 6))
+    if (detail) bar(0.5, 0.55, 0.03)
+    for (let k = 0; k <= n; k++) {
+      const c = P(k / n, 0, 0), kx = Math.min(L - 0.05, Math.max(0.05, (L * k) / n)) / L, m = P(kx, 0, 0)
+      prism(metal, [[m[0] - 0.04, m[1] - 0.04], [m[0] + 0.04, m[1] - 0.04], [m[0] + 0.04, m[1] + 0.04], [m[0] - 0.04, m[1] + 0.04]], c[2] - 0.1, c[2] + 0.98, null)
+    }
+  }
+  /** Stairs down between two planes: q0 (top) to q1 along the side, i/o = inner and outer edge at each end. */
+  const stairs = (sd: Side, lower: Plane, q0: number, q1: number, i0: number, i1: number, o0: number, o1: number) => {
+    const n = detail ? 30 : 8, at = (k: number) => k / n
+    const I = (k: number) => sd.at(q0 + (q1 - q0) * k, i0 + (i1 - i0) * k), O = (k: number) => sd.at(q0 + (q1 - q0) * k, o0 + (o1 - o0) * k)
+    const zi = (k: number) => sd.pl(...I(k))
+    const dn = sd.at(q0 + (q1 - q0), 0), up = sd.at(q0, 0), dir: V3 = [dn[0] - up[0], dn[1] - up[1], 0]
+    for (let k = 0; k < n; k++) {
+      const z = zi(at(k + 1)), zb = k + 1 < n ? zi(at(k + 2)) : 0
+      const a = I(at(k)), b = I(at(k + 1)), c = O(at(k + 1)), d = O(at(k))
+      poly(gran, [[...a, z], [...b, z], [...c, z], [...d, z]] as V3[], [0, 0, 1])
+      poly(gran, [[...b, zb], [...c, zb], [...c, z], [...b, z]] as V3[], dir)
+      if (k === 0) poly(gran, [[...a, z], [...d, z], [...d, PZ], [...a, PZ]] as V3[], dir)
+    }
+    // the cheeks: the upper plane's cut edge, and the lower block's
+    for (const [E, pl, s] of [[I, sd.pl, 1], [O, lower, -1]] as [(k: number) => XY, Plane, number][]) {
+      const a = E(0), b = E(1)
+      poly(gran, [[...a, pl(...a) - 1.2], [...b, 0], [...b, pl(...b)], [...a, pl(...a)]] as V3[], [sd.out[0] * s, sd.out[1] * s, 0])
+    }
+    const a = O(0), b = O(1)
+    if (detail) rail([...a, lower(...a)], [...b, lower(...b)])
+  }
+  const [W0, E0, EY, BX, BY, B1] = [-42.7, 48.4, 21.4, 2, 24, -3] // deck edges; the middle block's half-width; the wider part's edge and start
+  const RUN = 6.9, RW = 6.3, OUT = 1.8
+  const SX = 1.2, FZ = PZ - 2.4, NY = 21.6, SY = -21.5, RX = 44, C = 4 / 3 // the square: first step, floor, its edges, the ramp's end, the cheeks' slope
+  // the deck
+  cap(gran, [[W0, -EY], [B1, -EY], [B1, -BY], [SX, -BY], [SX, NY], [E0, NY], [E0, BY], [B1, BY], [B1, EY], [W0, EY], [W0, BX], [W0 - OUT, BX], [W0 - OUT, -BX], [W0, -BX]], [], PZ)
+  // south-west and north-east sides (m = -1, 1): the upper plane to the stairs, the lower block beyond
+  for (const m of [-1, 1]) {
+    const hi: Side = { pl: plane([W0, m * EY, PZ], [B1, m * EY, PZ], [W0, m * (EY + RUN), 0]), at: (q, e) => [q, m * (EY + e)], foot: RUN, out: [0, m, 0] }
+    const lo: Side = { pl: plane([B1, m * BY, PZ], [E0, m * BY, PZ], [B1, m * (BY + RUN), 0]), at: (q, e) => [q, m * (BY + e)], foot: RUN, out: [0, m, 0] }
+    const S0 = -15.2, si = 6.2, so = 8.4 // the stairs' foot: x, and its edges out from EY
+    const hiBays: [number, number, number][] = m > 0 ? [[-22.9, -19.1, 0.6]] : [[-20.9, -19.7, 2.1]]
+    on(gran, hi.pl, orient([[W0, m * EY], [B1, m * EY], hi.at(S0, si), hi.at(S0, RUN), ...footLine(hi, hiBays).reverse(), [W0 - RW, m * (EY + RUN)]], true))
+    for (const [p, q, e] of hiBays) bay(hi, p, q, e, metal)
+    const loBays: [number, number, number][] = [[-2.9, -1.5, 1.6], [1.3, 2.7, 1.6]]
+    const end = m < 0 ? SX : E0
+    const bays1 = m < 0 ? loBays.slice(0, 1) : loBays
+    on(gran, lo.pl, orient([[B1, m * BY], [end, m * BY], lo.at(end, RUN), ...footLine(lo, bays1).reverse(), lo.at(S0, RUN), hi.at(S0, so)], true))
+    for (const [p, q, e] of bays1) bay(lo, p, q, e, metal)
+    // the lower block's north-west end
+    const c0 = hi.at(S0, so), c1 = lo.at(S0, RUN)
+    poly(gran, [[...c0, 0], [...c1, 0], [...c0, lo.pl(...c0)]] as V3[], [-1, 0, 0])
+    stairs(hi, lo.pl, B1, S0, 0, si, BY - EY, so)
+    // skylights: pairs of panes
+    for (const q of [-41.5, -39.5, -37.5, -35.5, -33.5, -31.5, -29.5, -27.5, -25.5, -23.9, -17.6, -15.8, -14].filter((_, k) => k !== 9)) {
+      pane(glass, hi, q, detail ? 0.9 : 1.1, 1.9, detail ? 2.95 : 4.2)
+      if (detail) pane(glass, hi, q, 0.9, 3.15, 4.2)
+    }
+    if (m < 0) {
+      // the plane beyond falls with the ramp to the square's level
+      const dr = ((RX - SX) * 0 + PZ - FZ) * (RUN / PZ)
+      const fall: Side = { pl: plane([SX, -BY, PZ], [RX, -BY, FZ], [SX, -(BY + RUN), 0]), at: (q, e) => [q, -(BY + e)], foot: RUN, out: [0, -1, 0] }
+      const foot = (x: number): XY => [x, -(BY + RUN - (dr * (x - SX)) / (RX - SX))]
+      const pl = fall.pl, fy = (q: number) => -foot(q)[1] - BY
+      on(gran, pl, orient([[SX, -BY], [RX, -BY], foot(RX), foot(2.8), [2.8, -(BY + 1.6)], [1.4, -(BY + 1.6)], foot(1.4), foot(SX)], true))
+      const b: Side = { ...fall, foot: fy(2.1) }
+      bay(b, 1.4, 2.8, 1.6, metal)
+      on(gran, plane([RX, -BY, FZ], [E0, -BY, FZ], [RX, foot(RX)[1], 0]), orient([[RX, -BY], [E0, -BY], [E0, foot(RX)[1]], foot(RX)], true))
+      poly(gran, [[E0, -BY, FZ], [E0, foot(RX)[1], 0], [E0, -BY, 0]], [1, 0, 0])
+      for (let k = 0; k < 12; k++) pane(glass, fall, 3.9 + 2 * k, detail ? 1 : 1.2, 1.2, 3.2)
+    } else poly(gran, [[E0, BY, PZ], [E0, BY + RUN, 0], [E0, BY, 0]], [1, 0, 0])
+    // rails along the edge
+    const e = 0.3
+    rail([W0 + e, m * (EY - e), PZ], [B1 - 0.2, m * (EY - e), PZ])
+    if (m < 0) {
+      rail([B1 + 0.2, -BY + e, PZ], [SX, -BY + e, PZ])
+      rail([SX, -BY + e, PZ], [RX - 2, -BY + e, FZ + (2 / (RX - SX)) * (PZ - FZ)])
+    } else rail([B1 + 0.2, BY - e, PZ], [E0 - 0.3, BY - e, PZ])
+  }
+  // north-west side: the middle block with the garage, stairs down both its flanks
   {
-    // south-west, under the cube (segment 0 and 1) and along the plateau (segment 3..4)
-    const row = (i: number, n: number, t0: number, t1: number, w: number, d0: number, d1: number) => {
-      for (let k = 0; k < n; k++) onSlope(i, t0 + ((t1 - t0) * (k + 0.5)) / n, w, d0, d1)
-    }
-    row(0, detail ? 7 : 4, 0.08, 0.92, detail ? 1.6 : 2.6, 0.25, 0.55)
-    row(4, detail ? 14 : 7, 0.05, 0.75, detail ? 1.5 : 3.0, 0.3, 0.6)
-    row(10, detail ? 6 : 3, 0.1, 0.9, detail ? 1.6 : 2.6, 0.3, 0.6)
-    row(11, detail ? 6 : 3, 0.1, 0.9, detail ? 1.6 : 2.6, 0.3, 0.6)
-    row(9, detail ? 6 : 3, 0.1, 0.9, detail ? 1.6 : 2.6, 0.3, 0.6)
-    if (detail) {
-      row(0, 7, 0.08, 0.92, 1.6, 0.62, 0.85)
-      row(10, 6, 0.1, 0.9, 1.6, 0.66, 0.88)
-      row(11, 6, 0.1, 0.9, 1.6, 0.66, 0.88)
-    }
-  }
-  // Stairs up the slopes: the south corner, the west corner's two flights, the north-east.
-  {
-    const flight = (i: number, t: number, w: number) => {
-      const j = (i + 1) % inner.length
-      const ix = inner[i][0] + (inner[j][0] - inner[i][0]) * t, iy = inner[i][1] + (inner[j][1] - inner[i][1]) * t
-      const ox = outer[i][0] + (outer[j][0] - outer[i][0]) * t, oy = outer[i][1] + (outer[j][1] - outer[i][1]) * t
-      const run = Math.hypot(ox - ix, oy - iy), u: XY = [(ox - ix) / run, (oy - iy) / run], s: XY = [-u[1], u[0]]
-      const n = detail ? 14 : 4
-      for (let k = 0; k < n; k++) {
-        // step k: from distance a to b (from the foot inward), top at the slope's height at b
-        const a = (run * k) / n, b = (run * (k + 1)) / n, top = (PZ * (k + 1)) / n
-        const P = (d: number, q: number): XY => [ox - u[0] * d + s[0] * q, oy - u[1] * d + s[1] * q]
-        const r: XY[] = [P(a, -w / 2), P(b, -w / 2), P(b, w / 2), P(a, w / 2)]
-        prism(gran, r, Math.max(0, (PZ * a) / run - 0.3), top + 0.06)
+    const hi: Side = { pl: plane([W0, -EY, PZ], [W0, EY, PZ], [W0 - RW, 0, 0]), at: (q, e) => [W0 - e, q], foot: RW, out: [-1, 0, 0] }
+    const lo: Side = { pl: plane([W0 - OUT, -EY, PZ], [W0 - OUT, EY, PZ], [W0 - OUT - RW, 0, 0]), at: (q, e) => [W0 - OUT - e, q], foot: RW, out: [-1, 0, 0] }
+    const F0 = 13.5, si = 5.9
+    for (const m of [-1, 1]) {
+      on(gran, hi.pl, orient([hi.at(m * BX, 0), hi.at(m * F0, si), hi.at(m * F0, RW), [W0 - RW, m * (EY + RUN)], [W0, m * EY]], true))
+      stairs(hi, lo.pl, m * BX, m * F0, 0, si, OUT, si + OUT)
+      const c = lo.at(m * F0, si), d = lo.at(m * F0, RW)
+      poly(gran, [[...c, 0], [...d, 0], [...c, lo.pl(...c)]] as V3[], [0, m, 0])
+      for (const q of [14.9, 17, 19.1, 21.2]) {
+        pane(glass, hi, m * q, 1.0, 1.7, detail ? 2.75 : 4)
+        if (detail) pane(glass, hi, m * q, 1.0, 2.95, 4)
       }
+      for (const q of [6.6, 8.6]) pane(metal, lo, m * q, 1.0, 3.3, 5.1)
+      rail([W0 + 0.3, m * (BX + 0.2), PZ], [W0 + 0.3, m * (EY - 0.3), PZ])
     }
-    flight(4, 0.92, 3.2)
-    flight(0, 0.04, 3.0)
-    flight(11, 0.12, 3.0)
-    flight(9, 0.75, 3.0)
-    flight(7, 0.5, 3.2)
+    const gar: [number, number, number][] = [[-4.4, -0.35, 2.8], [0.35, 4.4, 2.8]]
+    on(gran, lo.pl, orient([lo.at(-BX, 0), lo.at(-F0, si), lo.at(-F0, RW), ...footLine(lo, gar), lo.at(F0, RW), lo.at(F0, si), lo.at(BX, 0)], true))
+    for (const [p, q, e] of gar) bay(lo, p, q, e, metal)
+    rail([W0 - OUT + 0.3, -BX, PZ], [W0 - OUT + 0.3, BX, PZ])
   }
-  // Railings along the plateau's edge: a top rail and posts, dark metal.
+  // the square: six steps down from the cube, a battered wall on the north-east, the ramp's cheek on the south-west
   {
-    const rail = (a: XY, b: XY, z: number) => {
-      const f = F(a, b)
-      if (f.L < 0.5) return
-      const ring: XY[] = [f.P(0, 0, -0.35), f.P(f.L, 0, -0.35), f.P(f.L, 0, -0.29), f.P(0, 0, -0.29)].map((p): XY => [p[0], p[1]])
-      prism(metal, orient(ring, true), z + 0.98, z + 1.05, metal, true)
-      if (!detail) return
-      prism(metal, orient(ring, true), z + 0.48, z + 0.52, metal, true)
-      const n = Math.max(1, Math.round(f.L / 2.0))
-      for (let k = 0; k <= n; k++) {
-        const s = Math.min(f.L - 0.05, Math.max(0.05, (f.L * k) / n))
-        const pr: XY[] = [f.P(s - 0.04, 0, -0.36), f.P(s + 0.04, 0, -0.36), f.P(s + 0.04, 0, -0.28), f.P(s - 0.04, 0, -0.28)].map((p): XY => [p[0], p[1]])
-        prism(metal, orient(pr, true), z, z + 0.98, null)
-      }
-    }
-    for (let i = 0; i < inner.length; i++) {
-      if (i === 5) continue
-      const j = (i + 1) % inner.length
-      rail(inner[i], inner[j], PZ)
-    }
-    // the sunken square's rim
-    const r0 = sq(0)
-    for (let i = 0; i < 4; i++) {
-      // only along the north-east and south-west sides, where photos show rails
-      if (i === 0 || i === 2) rail(r0[(i + 1) % 4], r0[i], PZ)
-    }
+    const zr = (x: number) => PZ - ((PZ - FZ) * (x - SX)) / (RX - SX)
+    const yn = (z: number) => NY - (PZ - z) * C, ys = (x: number, z: number) => SY + Math.max(0, zr(x) - z) * C
+    const xs = [1.2, 1.7, 2.2, 3.7, 4.2, 4.7], rise = (PZ - FZ) / 6
+    xs.forEach((x, k) => {
+      const z1 = PZ - rise * k, z0 = z1 - rise, x1 = k < 5 ? xs[k + 1] : null
+      poly(gran, [[x, ys(x, z0), z0], [x, yn(z0), z0], [x, yn(z1), z1], [x, ys(x, z1), z1]], [1, 0, 0])
+      if (x1) poly(gran, [[x, ys(x, z0), z0], [x1, ys(x1, z0), z0], [x1, yn(z0), z0], [x, yn(z0), z0]], [0, 0, 1])
+    })
+    const x0 = xs[5]
+    cap(gran, [[x0, ys(x0, FZ)], [RX, SY], [RX, -BY], [E0, -BY], [E0, yn(FZ)], [x0, yn(FZ)]], [], FZ)
+    on(gran, plane([SX, NY, PZ], [E0, NY, PZ], [SX, yn(FZ), FZ]), [[SX, yn(FZ)], [E0, yn(FZ)], [E0, NY], [SX, NY]])
+    on(gran, plane([SX, SY, PZ], [RX, SY, FZ], [SX, ys(SX, FZ), FZ]), [[SX, SY], [RX, SY], [SX, ys(SX, FZ)]])
+    on(gran, plane([SX, SY, PZ], [RX, SY, FZ], [SX, -BY, PZ]), [[SX, -BY], [RX, -BY], [RX, SY], [SX, SY]])
+    // the south-east end, toward the Kunsthalle
+    poly(gran, [[E0, -BY, 0], [E0, yn(FZ), 0], [E0, yn(FZ), FZ], [E0, -BY, FZ]], [1, 0, 0])
+    poly(gran, [[E0, yn(FZ), 0], [E0, BY, 0], [E0, BY, PZ], [E0, NY, PZ], [E0, yn(FZ), FZ]], [1, 0, 0])
   }
 
   // ---------------------------------------------------------------------------
@@ -534,8 +545,8 @@ function build(detail: boolean) {
     walls(clad, orient(IN, false), TZ, RG)
     cap(metal, IN, [orient(LN, false)], TZ)
     prism(glass, LN, TZ, CT - 0.2, null)
-    // the lantern's low pyramid
-    hip(glass, LN, CT - 0.2, 0.6)
+    // the lantern's low gable, its ridge along x (the orthophoto's shadow)
+    gable(glass, glass, LN, CT - 0.2, 1.3)
     if (detail) {
       // its grid: posts on the walls, ribs over the top
       for (let i = 0; i < 4; i++) {
@@ -553,7 +564,7 @@ function build(detail: boolean) {
     { a: [CX0, CY0], b: [CX1, CY0], strip: -1, door: 4 }, // south-west, from the west corner: no strip
     { a: [CX1, CY0], b: [CX1, CY1], strip: 4, door: 4 }, // south-east, toward the Kunsthalle
     { a: [CX1, CY1], b: [CX0, CY1], strip: 4, door: -1 }, // north-east (no photo: strip centred)
-    { a: [CX0, CY1], b: [CX0, CY0], strip: 1, door: -1 }, // north-west, from the north corner
+    { a: [CX0, CY1], b: [CX0, CY0], strip: 4, door: 4 }, // north-west, over its door
   ]
   for (const fc of faces) {
     const f = F(fc.a, fc.b), pitch = f.L / 9
@@ -583,13 +594,13 @@ function build(detail: boolean) {
       if (k === fc.strip) {
         // the strip: the door or a window, then three tall windows
         if (k === fc.door) door()
-        else gridWin(s, 2.7, PZ + 0.3, PZ + 3.0, 3, 2)
+        else gridWin(s, 2.7, PZ + 0.35, PZ + 3.2, 3, 3)
         gridWin(s, 2.7, PZ + 4.0, PZ + 7.9, 3, 3)
         gridWin(s, 2.7, PZ + 8.9, PZ + 12.8, 3, 3)
         gridWin(s, 2.7, PZ + 13.9, PZ + 16.8, 3, 2)
       } else {
         if (k === fc.door) door()
-        else gridWin(s, 2.7, PZ + 0.3, PZ + 3.0, 3, 2)
+        else gridWin(s, 2.7, PZ + 0.35, PZ + 3.2, 3, 3)
         gridWin(s, 2.7, PZ + 3.9, PZ + 6.1, 3, 2)
       }
     }
@@ -598,23 +609,26 @@ function build(detail: boolean) {
       f.block(gran, f.L / 2, f.L, PZ, PZ + 0.2, 0.12, gran, false)
     }
   }
-  // Café awnings along the south-west walk.
+  // The café awning along the south-west walk: a long beam on posts at the
+  // deck's edge, red cloth falling from it to both sides.
   {
-    const ring: XY[] = [[-38.2, -21.0], [-16.0, -21.0], [-16.0, CY0], [-38.2, CY0]]
-    // a slight fall outward: drawn as a thin slab with a sloped top
-    const zIn = PZ + 3.2, zOut = PZ + 2.7
-    const v = (p: XY, top: boolean): V3 => [p[0], p[1], (p[1] < CY0 - 0.01 ? zOut : zIn) + (top ? 0.15 : 0)]
-    poly(awn, ring.map((p) => v(p, true)), [0, 0, 1])
-    poly(awn, ring.map((p) => v(p, false)), [0, 0, -1])
-    for (let i = 0; i < 4; i++) {
-      const p = ring[i], q = ring[(i + 1) % 4]
-      if (i === 2) continue // against the wall
-      poly(awn, [v(p, false), v(q, false), v(q, true), v(p, true)], [q[1] - p[1], p[0] - q[0], 0])
+    const x0 = -36.6, x1 = -3.7, yb = -21.2, n = detail ? 6 : 1, gap = detail ? 0.16 : 0, w = (x1 - x0) / n
+    const zb = PZ + 3.0
+    for (let k = 0; k < n; k++) {
+      const a = x0 + w * k + gap / 2, b = x0 + w * (k + 1) - gap / 2
+      for (const [y0, y1] of [[yb + 0.2, -19.9], [yb - 0.2, -23.3]]) {
+        const s = Math.sign(y1 - y0), zo = zb - 0.35
+        poly(awn, [[a, y0, zb], [b, y0, zb], [b, y1, zo], [a, y1, zo]], [0, s * 0.2, 1])
+        poly(awn, [[a, y0, zb - 0.1], [b, y0, zb - 0.1], [b, y1, zo - 0.1], [a, y1, zo - 0.1]], [0, -s * 0.2, -1])
+        poly(awn, [[a, y1, zo - 0.1], [b, y1, zo - 0.1], [b, y1, zo], [a, y1, zo]], [0, s, 0])
+        for (const [x, e] of [[a, -1], [b, 1]]) poly(awn, [[x, y0, zb - 0.1], [x, y1, zo - 0.1], [x, y1, zo], [x, y0, zb]], [e, 0, 0])
+      }
     }
-    // its posts
-    for (let k = 0; k <= (detail ? 6 : 2); k++) {
-      const x = -38.0 + (21.8 * k) / (detail ? 6 : 2)
-      prism(metal, [[x - 0.06, -20.92], [x + 0.06, -20.92], [x + 0.06, -20.8], [x - 0.06, -20.8]], PZ, zOut, null)
+    prism(metal, [[x0, yb - 0.2], [x1, yb - 0.2], [x1, yb + 0.2], [x0, yb + 0.2]], zb - 0.18, zb + 0.08, metal, true)
+    const m = detail ? 6 : 3
+    for (let k = 0; k <= m; k++) {
+      const x = x0 + 0.2 + ((x1 - x0 - 0.4) * k) / m
+      prism(metal, [[x - 0.07, yb - 0.07], [x + 0.07, yb - 0.07], [x + 0.07, yb + 0.07], [x - 0.07, yb + 0.07]], PZ - 0.1, zb - 0.18, null)
     }
   }
 
