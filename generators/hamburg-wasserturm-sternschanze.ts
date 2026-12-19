@@ -67,7 +67,7 @@
  *   material.
  * - Ground: the hill falls about 2 m along the annex, so the ground floor of
  *   tower and annex stands LIFT above y = 0 on plain walls. That keeps the
- *   tower at the height on the map it had before the annex was added.
+ *   tower within 0.15 m of its height on the map before the annex was added.
  *
  * Known difference: photos 041c3a7f and 10e0dc9b, "-123725438" and the 2012
  * orthophoto show the stair shaft (5) on the SSW face (k = 6), next to its
@@ -165,7 +165,7 @@ const TK = HB + 3.7 // top of the tank storey glazing / eave cornice
 const E0 = HB + 4.6 // foot of the zinc roof
 const LEDGE = HB + 10.9, UP = HB + 13.7, BAND = HB + 16.4, PYR = HB + 16.7, APEX = HB + 21.1
 const COLS = [-4.4, -2.2, 0, 2.2, 4.4] // window columns on a face
-const LIFT = 1.85 // the tower's and annex's ground floor above y = 0 (the foot of the hill at the annex)
+const LIFT = 2.0 // the tower's and annex's ground floor above y = 0 (the foot of the hill at the annex)
 const PIER_K = 7, PIER_S0 = -5.45, PIER_S1 = -2.45, PIER_D = 0.7 // the stair shaft
 
 // The annex (way/488832772): its walls (OSM), and heights above the ground floor.
