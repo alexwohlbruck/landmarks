@@ -3,8 +3,8 @@
  * Kallmorgen's Kaispeicher A of 1963): original procedural geometry, CC0-1.0.
  * bun generators/hamburg-elbphilharmonie.ts
  * Writes models/hamburg-elbphilharmonie.glb (Low) and
- * models/hamburg-elbphilharmonie.detail.glb (High: every glass bay, the pane
- * joints, rounder shapes and a finer roof).
+ * models/hamburg-elbphilharmonie.detail.glb (High: every pane joint and
+ * storey line, swelling panes, rounder shapes and a finer roof).
  *
  * Model frame: x east, y north, z up, metres, bearing 0. Origin = 9.98421 E,
  * 53.54129 N. z is the height above German sea level (NHN): y = 0 is the
@@ -16,11 +16,16 @@
  * 1. The wave roof: eight concave bowls between sharp ridges, rising to
  *    points on the walls from 109 m at the western tip to about 80 m, white,
  *    with the three roof openings and a thin dark rim along the glass.
- * 2. The glass: a grid of tall rectangular panes; in High, curved panes that
- *    swell out and open an almond-shaped slit along a joint, and U-shaped
- *    loggias with a belly of glass, a pale hood and a window set back. Low
- *    keeps the glass flat, with the windows as rectangles and flat hoods. The
- *    printed dots and reflections on the real glass are not drawn.
+ * 2. The glass: silvery, printed panes with a clear, darker oval left free
+ *    over one to three of them; beside some joints a pane swells out and
+ *    bends the joint or opens it into a dark almond slit; and U-shaped
+ *    loggias with a pale rim and ceiling, a dark window and a belly of glass.
+ *    South and north are read pane by pane off two photos flattened with the
+ *    surveyed corners and roof peaks (0.1 to 0.4 m off at the check points);
+ *    the east wall is read off the same north photo at a slant, the west wall
+ *    off a dusk photo. The print's soft edge is one paler ring, not a dot
+ *    grid. Low has flat ovals, the loggias as a pale strip over a dark bowl,
+ *    and slits only where they are tall or on the east wall.
  * 3. The red brick Kaispeicher below, with its grid of small square windows,
  *    the slots with their concrete landings and the big window on the west end.
  * 4. The recessed Plaza gap between brick and glass.
@@ -210,31 +215,88 @@ const hash = (a: number, b: number, c = 0) => {
   return s - Math.floor(s)
 }
 
-// ===== Balcony hoods, [u, z, width, height], read off the flattened walls ===
-const px = (list: number[][], w: number, h: number) => list.map(([x, y]): [number, number, number, number] => [x / 8, 112 - y / 8, w, h])
-const HOODS = new Map<Wall, [number, number, number, number][]>([
+// ===== The glass, read pane by pane off the flattened photos ================
+/**
+ * The joints between the panes, metres from each wall's left end. South and
+ * north: detected on the photos, flattened at 16 px/m. East: from the same
+ * photo as the north wall, seen at a slant. West: from the dusk photo.
+ */
+const px16 = (list: number[]) => list.map((x) => x / 16)
+const JOINTS = new Map<Wall, number[]>([
+  [south, px16([27, 63, 98, 134, 169, 205, 240, 276, 310, 346, 381, 416, 451, 486, 521, 555, 590, 625, 660, 695, 729, 764, 798, 833, 867, 902, 936, 971, 1005, 1039, 1073, 1108, 1142, 1176, 1210, 1244, 1278, 1312, 1346, 1380, 1413, 1447, 1481, 1514, 1548, 1582, 1615, 1648, 1682, 1715, 1748, 1781, 1814, 1847, 1880, 1918, 1958])],
+  [north, px16([36, 75, 109, 144, 179, 214, 249, 284, 319, 354, 390, 425, 460, 495, 530, 566, 601, 636, 671, 707, 741, 777, 811, 846, 881, 916, 950, 985, 1019, 1054, 1088, 1122, 1156, 1190, 1224, 1258, 1292, 1326, 1360, 1393, 1427, 1460, 1493, 1526, 1559, 1592, 1625, 1658, 1696])],
+  [east, px16([22, 55, 88, 121, 156, 192, 229, 266, 303, 341, 380, 419, 457, 495, 534, 574, 613, 652, 691, 731, 770, 810, 849, 889, 929, 970, 1010, 1050, 1090, 1131, 1171, 1211, 1251, 1291])],
+  [west, [2, 4.1, 6.26, 8.5, 10.9, 13.4, 15.9, 18.3]],
+])
+/** The storey lines: 3.38 m apart, but 5.08 m in front of the concert hall. */
+const STOREY = [GLASS, ...Array.from({ length: 20 }, (_, i) => 43 + 3.38 * i)]
+const HALL = [49.76, 54.83, 59.9, 64.97, 70.04]
+/**
+ * Each wall's panes, storey by storey from the bottom. Positions count joints
+ * from the left end (0 is the corner, 2.5 the middle of the third pane):
+ *   o3-5  a clear oval from 3 to 5;  o7 one centred on joint 7
+ *   s     the same, only faintly clear;  p43 a narrow one in the pane after 43
+ *   v7    an oval whose joint 7 opens into a slit between two swelling panes
+ *   w7    an oval in which only one pane swells, so its joint bends
+ *   L7    a loggia at joint 7;  B a large one, two floors of the foyer
+ * A block is [first joint, last joint, storey lines, rows].
+ */
+type Block = [number, number, number[], string[]]
+const E_ROWS = ['.vw.vvvwvwvvwvvwv', '..vwwvvvwwwvvwwvv', '.wwvvwvvwvwvvvvvw', '.wwvwvwvwwvwwwwvw', 'w.wvwvwwvwwwwvvwv', '.vvwwwvwwvvwvwwwv', 'v.wwvwvwvwvvwvwvv', '.vvwwvvwvvvwvwvww', 'vwvvwwwvwvvvwwwvw', '.vwwvvwvwwvvwvvww', 'w.vwwwvwwwvwvwwwv', '........wv.......']
+const FACADE = new Map<Wall, Block[]>([
   [south, [
-    ...px([[66, 133], [33, 160], [101, 160], [175, 162], [274, 163], [72, 187], [136, 188], [210, 188], [244, 189], [343, 190], [37, 214], [106, 214], [205, 215], [309, 216], [66, 240], [176, 240], [314, 242], [33, 266], [101, 267], [210, 268], [274, 268], [71, 294], [141, 294], [66, 320], [136, 320], [38, 347], [101, 347], [239, 348], [66, 373], [106, 374], [205, 374], [71, 400], [141, 400], [33, 426], [136, 428], [176, 454]], 3, 2.9),
-    [80.2, 67.6, 4.8, 4], [78.2, 57.8, 4.8, 4], [67.5, 52.4, 5, 3.8], [115.8, 74.6, 2.6, 2.4], [85.6, 45.4, 2.6, 2.4],
+    [0, 58, STOREY.slice(0, 4), [
+      's0-1.6 s2.4-3.8 s4.2-5.7 s6.6-8.6 s9.4-11.4 s12-13.5 o15-16.8 s17.6-19.8 o20.5-22.6 s23-25.2 v40 p41 p42 w44 v46 p47 p48 w50 v52 p53 p54 w56',
+      'v2 w4 s6 v8 s10 v12 s14 s16 w18 s20 w22 s24 v26 o26.9-27.9 s36 w38 L39.8 v42 p43 p44 w46 v48 p49 p50 v52 w54 o55-57',
+      's2 v4 v6 w8 v10 v12 s14 w16 s18 w20 s22 s24 w26 s28 w30 s32 v34 s36 v38 w40 v42 v44 w46 p47 p48 v50 v52 p53 p54 w56 p57']],
+    [0, 11, STOREY.slice(3, 6), ['s0-2.2 L3.7 s6 w8 s10', 's0-2.2 L4 o6.1-8.8 L10']],
+    [11, 15, HALL.slice(0, 2), ['w12 s14']],
+    [11, 15, HALL.slice(1, 3), ['o11.4-14.6']],
+    [0, 11, STOREY.slice(5, 7), ['L1.7 s4 s6 L7.7 s10']],
+    [0, 15, STOREY.slice(6, 10), ['s0-2.2 L4 s6 L8 s10 s12 w14', 's0-2.4 L3.7 L6 s8 s10 L11.7 s14', 'L1.9 s4 L5.7 s8 L10 s12 L13.7']],
+    [15, 41, HALL, [
+      'v16 o17.2-19.8 w22 v24 w26 v28 B31.35 s34 v36 o38 w40',
+      'o15.1-16.8 s17.1-18.8 w20 s22 v24 o26.3-28.8 w30 o31.3-34.7 B36.3 o38.4-40.8',
+      'o15.1-17 o17.2-20.8 s22 o23.1-26.8 s28 o29.2-31.6 w34 o35.1-36.8 v38 v40',
+      'o15.1-17.9 s18.1-19.7 s20.2-21.8 s22-23.6 s24.2-25.7 s26.1-27.7 s28.2-29.8 o30.2-33.5 o33.9-35.8 B37.2 o39.1-40.8']],
+    [41, 58, STOREY.slice(3, 10), [
+      'w42 w44 w46 p47 w50 v52 p53 p54 v56', 'v42 p43 p44 w46 w48 p49 p50 v52 v54 o55.6-57.9', 'w42 v44 v46 p47 p48 v50 v52 p53 p54 w56 p57',
+      'v42 p43 p44 v46 v48 p49 p50 w52 w54 o55.2-56.8 p57', 'w42 p43 p44 w46 w48 p49 p50 w52 v54 v56', 'w42 w44 v46 p47 p48 w50 v52 p53 p54 o55-57 p57']],
+    [0, 58, STOREY.slice(9), [
+      's0-2.4 L3.7 s6 L7.7 s10 s12 s13.2-16.2 s17.4-19.6 s20.2-21.9 o22.1-26 o26.1-28.9 s29.4-30.9 s31.1-32.6 w34 p35 p36 w38 w40 w42 p43 p44 w46 v48 p49 p50 v52 w54 v56',
+      's0-2.5 L4 s6 L8 s10 s12 o13.3-15.9 s16.5-18.8 s19.1-22.1 s23.3-24.8 o25-26.9 v28 o29.9-31 w32 v34 p35 o36.1-37 v38 v40 v42 p43 p44 w46 v48 p49 p50 w52 L54 o55.1-57.9',
+      'L1.7 s4 L5.8 s7.2-11 L12 s14 L15.7 s18 s19.4-20.9 s21.1-22.8 s23.7-26.8 o27.2-30 o30.3-32.1 o33.2-34.7 w36 s37-38.6 w40 o41.2-42.8 v44 o46.2-48.8 s49.4-51 o56.3-57.8',
+      's0-2.5 L3.7 o5.5-8.9 L10 s12 o13.2-16.5 L17.9 o19.1-20.9 s21-23.1 o24.2-26.9 o37.2-38.8 o39.1-40.8 o41.2-44.7',
+      'L2 s4 L6 s7.2-10.8 L11.7 o13.3-16.8 L17.7 s19.6-21.8 s22.2-24.1 o39.1-40.7 o41.4-42.8',
+      's0-2.4 L4 s6 L7.7 s10 L12 L14 o15.1-18.8 L19.8 s21.1-22.7', 'L1.6 s4 L5.8 s8 L10 o11.1-12.9 o13.1-14.8 L15.8 o17.2-20.7',
+      's0-2.7 L3.7 s6 s7.4-8.8 s15.2-16.6 o17.3-19.4', 's0-2.7 s3.2-4.7', 's0-1 o1.3-2.7', 's0-0.9']],
   ]],
   [north, [
-    ...px([[642, 156], [682, 156], [648, 182], [712, 182], [786, 182], [612, 210], [678, 210], [747, 210], [572, 237], [642, 237], [713, 237], [788, 237], [682, 264], [747, 265], [712, 290], [754, 291], [718, 318], [781, 318], [682, 345], [746, 345], [712, 372], [752, 372], [718, 399], [785, 399], [682, 425], [746, 425], [783, 452], [818, 478], [812, 505]], 2.8, 2.5),
-    [33.2, 62.6, 5, 4], [70.5, 68, 5, 4], [77, 58, 5, 4],
+    [0, 50, STOREY.slice(0, 4), [
+      'v1 v3 w5 o5.9-7 v9 v11 s18.6-20.8 s21.1-22.7 o23.1-24.9 s25.2-26.8 o27.2-28.9 s29.2-30.7 s31.1-32.7 o33-34.9 s35.1-36.7 o37-38.9 s39.1-40.6 o41-42.8 s43-44.6 o45-46.9 s47.2-48.7',
+      'v1 w3 w5 v7 s9 v11 s19 v21 s23 v25 w27 o29 w31 s33 v35 o37 w39 s41 v43 o45 v47 s49',
+      'w1 v3 v5 s7 w9 o10.2-12.5 w19 s20.5-22.8 s23-25.1 o26.1-27.9 v29 o30.2-31.9 v33 s35 v37 w39 w41 v43 o45 L46.8 s48.8']],
+    [0, 6, STOREY.slice(3, 10), ['w1 w3 s5', 'w1 w3 v5', 'v1 v3 w5', 'v1 v3 s5', 'w1 w3 v5', 'v1 w3 w5']],
+    [6, 38, HALL, [
+      'w7 v9 w11 o11.9-12.9 v19 o17.1-18 s21 w23 s25 v27 s29 v31 w33 v35 v37',
+      'v7 w9 s11 v13 o14.2-17.8 s19 w21 s23 o24.1-27.7 w29 o30.1-33.8 B35.4 p37',
+      'w7 s9 v11 o12.1-13.9 B15.35 o17.1-19.9 s20.5-22.8 o23.1-26.9 s27.2-28.8 o29.1-31.5 w33 s35 w37',
+      'v7 w9 o10.1-12.8 o13-15.5 s16.3-17.9 o18.2-21.1 o21.3-23.4 o23.6-25.9 s26.1-27.7 o28.1-31 B32.4 o34.1-37.9']],
+    [38, 50, STOREY.slice(3, 10), ['v39 v41 v43 s45 L47 s49', 'o39 w41 s43 L45.2 s47', 'L39.2 o41 L43 s45 o46-48.8', 's39 L41.2 o43 L45.2 o46.2-49.8', 's39 L40.9 L43.2 o44.2-48.8', 'L39.2 o41 L42.9 s45 o46.1-49']],
+    [0, 50, STOREY.slice(9), [
+      'v1 s3 v5 w7 p8 p9 v11 s13 o14.2-17.8 s18.6-21.8 s22.2-23.9 o24.2-27.7 s28-30.1 s31.3-32.8 s33-35.3 o37 o39 L41.2 o43 L44.9 s47 s49',
+      'w1 p2 p3 v5 v7 p8 p9 v11 o12.1-14.9 s15.5-17.8 o18.3-20.9 s21.1-24.1 s25.5-27.8 s28.2-29.9 s30.5-32.8 o33-35.8 s36.3-37.9 o39 L40.9 L43.2 s45 s46-48.8',
+      'o0.5-2.9 p3 s5 s7 w9 o11 o12.1-13.9 o14.1-17.6 s18.4-19.8 s20.6-22.8 s23-25.1 o26.3-29.7 s30.4-31.8 s32.5-34.8 o35.3-37.9 L39.2 s41 L42.9 o44.2-48.6',
+      's10.6-12.6 o13.3-15.8 s16.1-17.8 s27.6-28.8 o29.2-31.7 L32.9 s35 L36.9 s39 L40.9 s43 L45.2 o46.2-47.9 s48.2-49.6',
+      's13.4-14.8 s30.5-31.9 o32.1-33.8 L35.2 o37 L38.9 o41 L42.9 o44.2-48.8', 'o32.2-35.5 L37.2 s39 L40.9 s43 L45.2 o46-49.1',
+      'o34-35.9 L36.9 L39.1 o41 o43 o44.3-48.6', 'o35.2-37.5 s47.2-49.2']],
   ]],
-  [west, px([[82, 133], [88, 160], [45, 187], [128, 187], [15, 213], [85, 213], [45, 240], [122, 240], [88, 266], [50, 322], [128, 320], [14, 347], [88, 347], [45, 373], [82, 373], [45, 400], [18, 427], [88, 427], [50, 454], [128, 454], [88, 480], [83, 507]], 3, 2.9)],
-  [east, []],
-])
-
-/**
- * The panes with an open slit along their left joint (v), read off the
- * flattened photos: a row of panes per word, from the bottom, left to right.
- * - is above the roof. The south wall's panes behind the cranes are filled in
- * with the same mix.
- */
-const SLITS = new Map<Wall, string>([
-  [south, '........................................v.........v...v.v. ..v.v...v...v.........v...v...........v.v.v.....v.v.v..vv. ....v.v...v.v...v.............v...v...v.....v.vvv..vv..v.. ....v...v...v...v.....v.v.v.v...v...v.....vv....vv........ ....v.....v.....v...........v...........v.v...........v... ..v.....v...............v...........vv...v...........vv.v. ....v...v.....v.......................v..vv.v.vvv......v.. ....v.v.....v.........................v.v.....v...vv....v. ..v...v...v...v......................vv.......v.....v..... ....v...v...............................v.......v...v..... ....v...v...................v.....v...v.v.v.....v.....v... ..v...v.....v...v...........................v.....-----... ....v.....v.......v..........-------.......... ..v...v.....v.....v.......-------------.... ....v...v...v.v.....v... ..v...v...v.....v..... ....v.....----....... ......------------.. .... .. - -'],
-  [north, '.v.v.v...v.v......................v...........v... .v.v.v.v...v.........v...v.v...v...v.......v...v.. ...v.v.............v.........v...v...v.v.v.v...v.. ...v.....v.........v.......v.........v.v.v.v...v.. .....v.............v.....................v...v.... .v.v...v.....v.....................vv..v...v...... ...v.......v...................................... .....v..........v........................v........ .v.....v........................vv.........v...... ...........v.................................v.... .....v.v...v.............................v........ ...........................................v...... .--------........................v.......v........ ------------....------------...........v.......... ------------------------------...........v........ --------------------------------.................. ----------------------------------.......----..... ------------------------------------.-----------.. - - - -'],
-  [east, '.vvv.v.....v..vvv...v...v..v...v.v....v .vv....v.....v..vvv...v...vv.v...v.v..v ......v..v.v.v.v..v...v.v.v..v.v.v..v.. ....v....v...v...v......v......v.v.v... ......v.vv...v.....vv...v......v.v.v.v. ....v.v...v....v...v.vv.v.v..v...v....v ..v.......vv...v....v...v.v....v.v.v.v. ...vv.v...v.vvvv...v.vv.v...v....v..... .vvv.vv.v........v.v..v.v.v......v.v... ....vv....v.v....v...v.vv.v....v.v..... .....vv.......vv.....v.vv.v...........v ....................................... --------------..........------------... ------------------.... - - - - - - - -'],
+  [east, [[0, 35, STOREY.slice(0, 13), E_ROWS.map((r) => [...r].map((c, i) => `${c === '.' ? 's' : c}${2 * i + 2}`).join(' '))]]],
+  [west, [[0, 9, STOREY, [
+    's0-0.9 s1.1-2.7 s3.1-5.8 s6.2-7.6 s7.8-9', 's0-1.6 o2-3.9 o4.2-5.8 w7 o7.9-9', 's0-1 s2-3.6 L4.8 s6-7.6 s8-9', 's0.2-1.6 s2.4-3.8 L5.1 o6.1-8.8',
+    's0-1 L3.1 s4.1-5.8 L7.1 s8-9', 'L1.1 s2.1-3.4 L5.1 s6-9', 's0-1.8 L2.8 o4-5.9 L6.9 o8-9', 'o0-1.8 L3 L4.8 s6-7.8 s8-9', 'L0.9 s2.1-3.8 L5.1 s6-9',
+    's0-1.8 L3.1 s4.1-5.9 L7.1 s8-9', 'L1.1 o2-3.9 L5 s6.2-7.8 s8.1-9', 'L0.9 s2.1-3.9 L5.1 s6.3-9', 's0-1.7 L2.8 s4.1-5.8 L6.8 s8.1-9', 'L1.1 s2-3.4 L4.8 s6-9',
+    's0.1-1 L2.8 s4.1-5.8 L7.1 s8-9', 'o0-1.9 o2-3.9 L5.1 s6.4-8.9', 'o0-1.9 o2-3.9 L4.8 s6.2-8.7', 's5.3-7.7 s8.1-9', 's7.5-9', 's8.2-9']]]],
 ])
 /**
  * The panes lit at night (1), read off the flattened night photo of the south
@@ -278,16 +340,17 @@ const ccw = (p: XY[]) => {
 }
 
 /**
- * The model at one level of detail. `detail` adds every glass bay and the pane
- * joints, a finer roof and rounder hoods, arches and lenses.
+ * The model at one level of detail. `detail` adds every pane joint,
+ * the swelling panes, a finer roof and rounder ovals, loggias and arches.
  */
 function build(detail: boolean) {
-const glass = new Part()  // the curtain wall
-const dark = new Part()   // unlit bays, slots, brick windows, roof openings
+const glass = new Part()  // the printed, silvery glass
+const haze = new Part()   // where the print thins out round an oval; plinth, Plaza floor
+const clear = new Part()  // the clear ovals and swelling panes
+const dark = new Part()   // joints, slits, slots, brick windows, roof openings
 const lit = new Part()    // bays and windows that are lit at night, the Plaza band
 const brick = new Part()  // the Kaispeicher
-const white = new Part()  // the roof, balcony hoods, arch vaults, soffits
-const quay = new Part()   // cool grey: the plinth, Plaza floor, floor lines
+const white = new Part()  // the roof, loggia rims and ceilings, arch vaults, soffits
 setArches(detail ? 18 : 10)
 
 const walls = [south, east, north, west]
@@ -337,7 +400,7 @@ for (const [bowl, runs] of bowls.entries()) {
     A += k; cx += (p[0] + q[0]) * k; cy += (p[1] + q[1]) * k
   })
   cx /= 3 * A; cy /= 3 * A
-  const steps = detail ? [1, 0.84, 0.64, 0.42, 0.2] : [1, 0.68, 0.36]
+  const steps = detail ? [1, 0.7, 0.35] : [1, 0.5]
   const rings = steps.map((t) => rim.map((p): V3 => t === 1 ? p
     : [cx + (p[0] - cx) * t, cy + (p[1] - cy) * t, low + (p[2] - low) * t ** power]))
   const centre: V3 = [cx, cy, low]
@@ -383,7 +446,7 @@ for (const o of OPENINGS) {
     const m = crossV(sub(b, a), sub(c, a))
     const lift = ([x, y]: XY): V3 => [x, y, a[2] - (m[0] * (x - a[0]) + m[1] * (y - a[1])) / m[2] + 0.12]
     // Shaded as one flat pane, not facet by facet.
-    const part = o.glass ? glass : dark, q = cut.map(lift), level: V3 = [0, 0, 1]
+    const part = o.glass ? clear : dark, q = cut.map(lift), level: V3 = [0, 0, 1]
     for (let i = 1; i < q.length - 1; i++) {
       const n = crossV(sub(q[i], q[0]), sub(q[i + 1], q[0]))
       if (Math.hypot(...n) > 1e-3) part.tri(q[0], q[i], q[i + 1], undefined, undefined, undefined, [level, level, level])
@@ -434,172 +497,186 @@ function sheet(part: Part, grid: V3[][], out: V3 | ((centre: V3) => V3), flat?: 
 }
 
 /** A line along a wall at one height, broken where the roof or an arch cuts it. */
-function floorLine(part: Part, w: Wall, z: number, half: number) {
+function floorLine(part: Part, w: Wall, z: number, half: number, from: number, to: number, d: number) {
   let start: number | null = null
-  for (let u = 0; u <= w.L + 0.4; u += 0.4) {
-    const open = u <= w.L && z + 0.15 < interp(w.top, u) && z > bottomOf(w, u)
+  for (let u = from; u <= to + 0.4; u += 0.4) {
+    const open = u <= to && z + 0.6 < interp(w.top, u) && z > bottomOf(w, u)
     if (open && start === null) start = u
     if (!open && start !== null) {
-      const end = Math.min(w.L, u - 0.4)
-      if (end - start > 0.5) poly(part, [w.P(start, z - half, 0.03), w.P(end, z - half, 0.03), w.P(end, z + half, 0.03), w.P(start, z + half, 0.03)], w.N)
+      const end = Math.min(to, u - 0.4)
+      if (end - start > 0.5) poly(part, [w.P(start, z - half, d), w.P(end, z - half, d), w.P(end, z + half, d), w.P(start, z + half, d)], w.N)
       start = null
     }
-    if (u < w.L && u + 0.4 > w.L) u = w.L - 0.4
+    if (u < to && u + 0.4 > to) u = to - 0.4
   }
 }
-const arc = detail ? 6 : 4
-for (const [k, w] of walls.entries()) {
-  const cols = Math.round(w.L / PANE), pw = w.L / cols, rows = 22
-  const slits = SLITS.get(w)?.split(' '), rooms = ROOMS.get(w)?.split(' ')
-  const slitted = (i: number, j: number) => slits?.[j]?.[i] === 'v'
-  /** Whether the room behind a pane is lit: from the photo, or in short runs. */
-  const on = (i: number, j: number) => rooms ? rooms[j]?.[i] === '1'
-    : hash(Math.floor((i + j * 2) / 3), j, k + 40) < 0.14 && hash(i, j, k + 41) < 0.85
-  const zOf = (j: number) => GLASS + j * PH
-  const covers = (u0: number, u1: number) => [u0, u1, ...samples(w).filter((u) => u > u0 && u < u1)]
-  const whole = (i: number, j: number, span = 1) => i >= 0 && i + span <= cols
-    && covers(i * pw, (i + span) * pw).every((u) => zOf(j + 1) <= interp(w.top, u) - 0.3 && zOf(j) >= bottomOf(w, u) - 0.01)
+// ----- The facade: printed glass, clear ovals, swelling panes, loggias ------
+const clampTop = (w: Wall, u: number, z: number) => Math.max(bottomOf(w, u) + (bottomOf(w, u) > GLASS + 0.05 ? 0.65 : 0.4), Math.min(interp(w.top, u) - 0.75, z))
+/** How far in front of the glass each layer sits. */
+const D_OVAL = 0.07, D_LINE = 0.14
+/** How far a swelling pane's free edge stands out, and gives way sideways. */
+const OUT = 0.42, WAY = 0.27
+for (const w of walls) {
+  // The printed, silvery glass: one sheet, with everything else on it.
+  const us = samples(w)
+  for (let n = 0; n < us.length - 1; n++) strip(glass, w, us[n], us[n + 1], GLASS, 112)
 
-  // The loggias take whole panes: one for a small hood, two for a large one.
-  const taken = new Set<string>(), loggias: { i: number; j: number; span: number }[] = []
-  for (const [u, z, wide] of HOODS.get(w)!) {
-    const span = wide > 3.6 ? 2 : 1, i = span === 2 ? Math.round(u / pw) - 1 : Math.floor(u / pw), j0 = Math.floor((z - GLASS) / PH)
-    const j = [j0, j0 - 1, j0 + 1, j0 - 2].find((j) => i > 0 && i + span < cols && whole(i, j, span) && !Array.from({ length: span }, (_, n) => `${i + n},${j}`).some((c) => taken.has(c)))
-    if (j === undefined) continue
-    for (let n = 0; n < span; n++) taken.add(`${i + n},${j}`)
-    loggias.push({ i, j, span })
+  const joints = [0, ...JOINTS.get(w)!, w.L]
+  const uAt = (p: number) => { const i = Math.min(joints.length - 2, Math.floor(p)); return joints[i] + (joints[i + 1] - joints[i]) * (p - i) }
+  const rooms = ROOMS.get(w)?.split(' '), cols = Math.round(w.L / PANE), seed = walls.indexOf(w)
+  /** Whether the room behind a point is lit: from the photo, or in short runs. */
+  const on = (u: number, z: number) => {
+    const i = Math.min(cols - 1, Math.floor(u / w.L * cols)), j = Math.floor((z - GLASS) / PH)
+    return rooms ? rooms[j]?.[i] === '1' : hash(Math.floor((i + j * 2) / 3), j, seed + 40) < 0.2 && hash(i, j, seed + 41) < 0.85
+  }
+  /** Joints are drawn except where one opens or a loggia takes its place. */
+  const breaks = joints.map((): [number, number][] => [])
+  const cut = (u: number, reach: number, z0: number, z1: number) => joints.forEach((q, i) => { if (Math.abs(q - u) < reach) breaks[i].push([z0, z1]) })
+
+  /** The edge of a rounded, nearly rectangular oval, counter-clockwise. */
+  const outline = (u0: number, u1: number, z0: number, z1: number, n: number): UZ[] => Array.from({ length: n }, (_, i) => {
+    const a = ((i + 0.5) / n) * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), e = 0.62
+    const u = (u0 + u1) / 2 + (u1 - u0) / 2 * Math.sign(c) * Math.abs(c) ** e, z = (z0 + z1) / 2 + (z1 - z0) / 2 * Math.sign(s) * Math.abs(s) ** e
+    return [u, clampTop(w, u, z)]
+  })
+  const fan = (part: Part, ring: UZ[], d: number) => {
+    const c: UZ = [ring.reduce((s, p) => s + p[0], 0) / ring.length, ring.reduce((s, p) => s + p[1], 0) / ring.length]
+    ring.forEach((p, i) => tri(part, w.P(c[0], c[1], d), w.P(...p, d), w.P(...ring[(i + 1) % ring.length], d), w.N))
+  }
+  const disc = (part: Part, ring: UZ[], d: number) => poly(part, ring.map((p) => w.P(...p, d)), w.N)
+  const clipped = (u0: number, u1: number, z0: number, z1: number) => [u0, (u0 + u1) / 2, u1].some((u) => clampTop(w, u, z0) !== z0 || clampTop(w, u, z1) !== z1)
+  const room = (u0: number, u1: number, z0: number, z1: number) => [u0, (u0 + u1) / 2, u1].every((u) => clampTop(w, u, z1) - clampTop(w, u, z0) > 1)
+
+  /** A clear oval: its middle, and round it the ring where the print thins out. */
+  const oval = (u0: number, u1: number, z0: number, z1: number, faint: boolean) => {
+    if (!room(u0, u1, z0, z1)) return
+    const warm = on((u0 + u1) / 2, (z0 + z1) / 2), face = clipped(u0, u1, z0, z1) ? fan : disc
+    if (!detail) { disc(warm ? lit : faint ? haze : clear, faint && !clipped(u0, u1, z0, z1) ? [[u0 + 0.2, z0 + 0.15], [u1 - 0.2, z0 + 0.15], [u1 - 0.2, z1 - 0.15], [u0 + 0.2, z1 - 0.15]] : outline(u0, u1, z0, z1, 6), D_OVAL); return }
+    const n = u1 - u0 > 6.2 ? 12 : u1 - u0 < 2 ? 8 : 10
+    // Faint ones, and those the roof or an arch cuts into, are one tone.
+    if (faint || face === fan) { face(warm ? lit : faint ? haze : clear, outline(u0 + 0.12, u1 - 0.12, z0 + 0.12, z1 - 0.12, faint ? 8 : n), D_OVAL); return }
+    const rim = Math.min(0.34, (u1 - u0) * 0.16)
+    const a = outline(u0, u1, z0, z1, n), b = outline(u0 + rim, u1 - rim, z0 + rim, z1 - rim, n)
+    a.forEach((p, i) => {
+      const k = (i + 1) % n
+      tri(haze, w.P(...p, D_OVAL), w.P(...a[k], D_OVAL), w.P(...b[k], D_OVAL), w.N)
+      tri(haze, w.P(...p, D_OVAL), w.P(...b[k], D_OVAL), w.P(...b[i], D_OVAL), w.N)
+    })
+    face(warm ? lit : clear, b, D_OVAL)
   }
 
-  // Each slit belongs to one of the two panes at its joint, which bows out.
-  const bowed = new Map<string, 1 | -1>(), slit = new Set<string>()
-  for (let j = 0; j < rows; j++) for (let i = 1; i < cols; i++) {
-    if (!slitted(i, j)) continue
-    const sides: [number, 1 | -1][] = hash(i, j, k) < 0.5 ? [[i, 1], [i - 1, -1]] : [[i - 1, -1], [i, 1]]
-    // Nothing swells in the end panes, where it would scallop the corner.
-    const free = sides.find(([c]) => c > 0 && c < cols - 1 && whole(c, j) && !taken.has(`${c},${j}`) && !bowed.has(`${c},${j}`))
-    if (!free || taken.has(`${i},${j}`) || taken.has(`${i - 1},${j}`)) continue
-    bowed.set(`${free[0]},${j}`, free[1])
-    slit.add(`${i},${j}`)
-  }
-
-  if (!detail) {
-    // The low model: one flat sheet of glass with its windows as rectangles.
-    const us = samples(w)
-    for (let n = 0; n < us.length - 1; n++) strip(glass, w, us[n], us[n + 1], GLASS, 112)
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      if (!on(i, j) || taken.has(`${i},${j}`)) continue
-      const pair = i + 1 < cols && on(i + 1, j) && !taken.has(`${i + 1},${j}`)
-      strip(lit, w, i * pw + 0.14, (i + (pair ? 2 : 1)) * pw - 0.14, zOf(j) + 0.22, zOf(j + 1) - 0.22, 0.05)
-      if (pair) i++
+  /** An oval across a joint at which one pane (w) or both (v) swell out. */
+  const swelling = (u: number, reach: number, z0: number, z1: number, both: boolean) => {
+    if (clipped(u - reach, u + reach, z0, z1)) { oval(u - reach, u + reach, z0, z1, false); return }
+    if (!detail) {
+      oval(u - reach, u + reach, z0, z1, false)
+      // From afar only the tall slits count, and the east wall's regular ones.
+      if (both && (z1 - z0 > 3 || w === east)) poly(dark, [w.P(u, z0 + 0.2, D_LINE), w.P(u + 0.3, (z0 + z1) / 2, D_LINE), w.P(u, z1 - 0.2, D_LINE), w.P(u - 0.3, (z0 + z1) / 2, D_LINE)], w.N)
+      return
     }
-    // Every other floor line and every fourth joint, to give the wall its scale.
-    for (let j = 2; j < rows; j += 2) floorLine(quay, w, zOf(j), 0.08)
-    for (let i = 4; i < cols - 1; i += 4) {
-      const u = i * pw, z0 = bottomOf(w, u) + 0.1, z1 = Math.min(interp(w.top, u - 0.08), interp(w.top, u + 0.08)) - 0.6
-      poly(quay, [w.P(u - 0.08, z0, 0.025), w.P(u + 0.08, z0, 0.025), w.P(u + 0.08, z1, 0.025), w.P(u - 0.08, z1, 0.025)], w.N)
-    }
-    for (const l of loggias) {
-      const u = (l.i + l.span / 2) * pw, r = l.span * pw * 0.44, z0 = zOf(l.j) + 0.3, z1 = zOf(l.j + 1) - 0.2, h = z1 - z0
-      const shape = (sx: number, top: number, low: number, d: number): V3[] => [
-        w.P(u - r * sx, top, d), w.P(u - r * sx * 0.8, low + h * 0.22, d), w.P(u, low, d), w.P(u + r * sx * 0.8, low + h * 0.22, d), w.P(u + r * sx, top, d)]
-      poly(white, shape(1, z1, z0, 0.07), w.N)
-      poly(on(l.i, l.j) ? lit : dark, shape(0.68, z1 - h * 0.3, z0 + h * 0.2, 0.09), w.N)
-    }
-    continue
-  }
-
-  // ---- Detail: every pane.
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    const key = `${i},${j}`, u0 = i * pw, z0 = zOf(j)
-    if (taken.has(key)) continue
-    const dir = bowed.get(key)
-    if (dir) {
-      // One edge swells out and aside, opening an almond-shaped slit.
-      const e = dir === 1 ? u0 : u0 + pw, open = 0.74, out = 0.5
-      const ts = [0, 0.12, 0.3, 0.5, 0.7, 0.88, 1], swell = (t: number) => Math.max(0, Math.sin(Math.PI * t)) ** 0.95
-      const edge = ts.map((t) => w.P(e + dir * open * swell(t), z0 + PH * t, out * swell(t)))
-      const belly = ts.map((t) => w.P(e + dir * pw * 0.62, z0 + PH * t, out * 0.34 * swell(t)))
-      // Flat along the pane's other three edges, so it meets its neighbours smoothly.
-      sheet(on(i, j) ? lit : glass, ts.map((t, n) => [edge[n], belly[n], w.P(e + dir * pw, z0 + PH * t)]), w.N, (r, c) => r === 0 || r === ts.length - 1 || c === 2)
-      const t3 = sub(w.P(1, 0), w.P(0, 0))
-      const hint: V3 = [w.N[0] * open - t3[0] * dir * out * 0.5, w.N[1] * open - t3[1] * dir * out * 0.5, 0]
-      const near = ts.map((t) => w.P(e - dir * 0.34 * swell(t), z0 + PH * t, 0.05))
-      for (let n = 0; n < ts.length - 1; n++) {
-        tri(dark, near[n], edge[n], edge[n + 1], hint)
-        tri(dark, near[n], edge[n + 1], near[n + 1], hint)
+    const part = on(u, (z0 + z1) / 2) ? lit : clear, ts = [0, 0.18, 0.5, 0.82, 1], h = z1 - z0
+    const bow = (t: number) => Math.sin(Math.PI * t), side = (t: number, r: number) => r * (0.58 + 0.42 * Math.max(0, 1 - Math.abs(2 * t - 1) ** 2.4) ** 0.5)
+    cut(u, 0.3, z0, z1)
+    const one = hash(u, z0, seed) < 0.5 ? 1 : -1, rim = 0.3
+    const edges: V3[][] = []
+    for (const dir of [-1, 1]) {
+      const swells = both || dir === one
+      const free = (t: number) => w.P(u + (swells ? dir * (both ? WAY : 0.13) * bow(t) : 0), z0 + h * t, D_OVAL + (swells ? OUT * bow(t) : 0))
+      const outer = (t: number) => w.P(u + dir * side(t, reach - rim), z0 + h * t, D_OVAL)
+      const sh = ts.map((t) => {
+        if (!swells) return [free(t), outer(t)]
+        const r = side(t, reach - rim)
+        return [free(t), w.P(u + dir * (WAY * bow(t) + (r - WAY * bow(t)) * 0.42), z0 + h * t, D_OVAL + OUT * 0.42 * bow(t)), outer(t)]
+      })
+      if (swells) sheet(part, sh, w.N)
+      else poly(part, [w.P(u, z0, D_OVAL), ...ts.map(outer), w.P(u, z1, D_OVAL)], w.N)
+      edges.push(ts.map(free))
+      // The ring where the print thins out.
+      const ring = (t: number): UZ => [u + dir * side(t, reach), z0 - 0.16 + (h + 0.32) * t]
+      const around = [w.P(u, z0 - 0.16, D_OVAL), ...ts.map((t) => w.P(...ring(t), D_OVAL)), w.P(u, z1 + 0.16, D_OVAL)]
+      const within = [w.P(u, z0, D_OVAL), ...ts.map(outer), w.P(u, z1, D_OVAL)]
+      for (let n = 0; n < around.length - 1; n++) {
+        tri(haze, around[n], around[n + 1], within[n + 1], w.N)
+        tri(haze, around[n], within[n + 1], within[n], w.N)
       }
-      continue
     }
-    strip(on(i, j) ? lit : glass, w, u0, u0 + pw, z0, z0 + PH)
+    // The slit: dark from each free edge back to the joint.
+    const along = sub(w.P(1, 0), w.P(0, 0)), back = ts.map((t) => w.P(u, z0 + h * t, D_OVAL))
+    for (const [k, dir] of [[0, -1], [1, 1]]) {
+      if (!both && dir !== one) continue
+      const hint: V3 = [w.N[0] * 0.4 - along[0] * dir, w.N[1] * 0.4 - along[1] * dir, 0]
+      for (let n = 0; n < ts.length - 1; n++) {
+        tri(dark, back[n], edges[k][n], edges[k][n + 1], hint)
+        tri(dark, back[n], edges[k][n + 1], back[n + 1], hint)
+      }
+    }
   }
 
-  // The loggias: the glass bellies out below a deep U-shaped opening, with a
-  // pale hood running back to the window behind.
-  for (const l of loggias) {
-    const a0 = l.i * pw, a1 = (l.i + l.span) * pw, z0 = zOf(l.j), z1 = zOf(l.j + 1)
-    const uc = (a0 + a1) / 2, zm = (z0 + z1) / 2, r = (a1 - a0) * 0.46, top = z1 - 0.18, ry = (top - z0 - 0.22) * 0.72, cz = z0 + 0.22 + ry
-    type Q = [number, number, number] // u, z, d
-    const P = ([u, z, d]: Q) => w.P(u, z, d)
-    const rim: Q[] = [[uc - r, top, 0.06]]
-    for (let n = 0; n <= arc; n++) {
-      const a = Math.PI * (1 + n / arc)
-      rim.push([uc + r * Math.cos(a), cz + ry * Math.sin(a), 0.06 - 0.6 * Math.sin(a)])
+  /** A loggia: a U in the glass, its belly swelling out below a pale rim. */
+  const loggia = (u: number, r: number, z0: number, z1: number) => {
+    if (clipped(u - r, u + r, z0, z1)) return
+    const top = z1 - 0.12, h = Math.min(z1 - z0 - 0.75, r * 1.75), cz = top - h * 0.42, ry = h * 0.58
+    const n = 6
+    const U = (grow: number, d: (s: number) => number): V3[] => [w.P(u - r - grow, top, d(0)),
+      ...Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * (1 + i / n), s = -Math.sin(a); return w.P(u + (r + grow) * Math.cos(a), cz + (ry + grow * 1.1) * Math.sin(a), d(s)) }),
+      w.P(u + r + grow, top, d(0))]
+    if (!detail) {
+      // The pale ceiling over a dark bowl, side by side rather than stacked.
+      const at = (f: number, z: number) => w.P(u + r * f, z, D_OVAL)
+      poly(white, [at(-1, cz + 0.1), at(1, cz + 0.1), at(1, top), at(-1, top)], w.N)
+      poly(dark, [at(-1, cz + 0.1), at(-0.6, cz - ry), at(0.6, cz - ry), at(1, cz + 0.1)], w.N)
+      return
     }
-    rim.push([uc + r, top, 0.06], [uc, top + 0.18, 0.06])
-    // The glass round it, out to the pane's edges.
-    const angle = (u: number, z: number) => Math.atan2(z - zm, u - uc)
-    const onFrame = ([u, z]: Q): Q => {
-      const du = u - uc, dz = z - zm, t = Math.min((a1 - a0) / 2 / Math.max(1e-6, Math.abs(du)), (z1 - z0) / 2 / Math.max(1e-6, Math.abs(dz)))
-      return [uc + du * t, zm + dz * t, 0]
+    cut(u, r + 0.3, top - h - 0.5, z1)
+    const rim = U(0, (s) => 0.1 + 0.55 * s), inner = U(-0.13, (s) => 0.12 + 0.55 * s), foot = U(0.42, () => 0.01), rear = U(-0.16, () => D_OVAL)
+    sheet(clear, [rim, foot], w.N)
+    const heart = w.P(u, cz, 0.3)
+    for (let i = 0; i < rim.length - 1; i++) {
+      for (const [a, b, c] of [[rim[i], rim[i + 1], inner[i + 1]], [rim[i], inner[i + 1], inner[i]]]) tri(white, a, b, c, w.N)
+      const hint = sub(heart, inner[i])
+      for (const [a, b, c] of [[inner[i], inner[i + 1], rear[i + 1]], [inner[i], rear[i + 1], rear[i]]]) tri(white, a, b, c, hint)
     }
-    const corners: Q[] = [[a0, z0, 0], [a1, z0, 0], [a1, z1, 0], [a0, z1, 0]]
-    const turn = (from: number, to: number) => ((to - from) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI)
-    for (let n = 0; n < rim.length; n++) {
-      const p = rim[n], q = rim[(n + 1) % rim.length], o = onFrame(p), o2 = onFrame(q)
-      const from = angle(o[0], o[1]), span = turn(from, angle(o2[0], o2[1]))
-      const mid = corners.filter((c) => turn(from, angle(c[0], c[1])) < span).sort((x, y) => turn(from, angle(x[0], x[1])) - turn(from, angle(y[0], y[1])))
-      const path = [o, ...mid, o2, q]
-      for (let m = 0; m < path.length - 1; m++) tri(glass, P(p), P(path[m]), P(path[m + 1]), w.N)
-    }
-    const inner = rim.map(([u, z, d]): Q => [uc + (u - uc) * 0.8, z > top - 0.01 ? z - 0.1 : cz + (z - cz) * 0.8, d + 0.04])
-    for (let n = 0; n < arc + 2; n++) {
-      tri(white, P(rim[n]), P(rim[n + 1]), P(inner[n + 1]), w.N)
-      tri(white, P(rim[n]), P(inner[n + 1]), P(inner[n]), w.N)
-    }
-    const rear = inner.map(([u, z]): Q => [uc + (u - uc) * 0.78, Math.min(top - 1.15, cz - 0.15 + (z - cz) * 0.78), -1.15])
-    const heart = P([uc, cz, -0.4])
-    for (let n = 0; n < inner.length; n++) {
-      const m = (n + 1) % inner.length, f = [P(inner[n]), P(inner[m]), P(rear[m]), P(rear[n])]
-      const centre: V3 = [0, 1, 2].map((q) => (f[0][q] + f[1][q] + f[2][q] + f[3][q]) / 4) as V3
-      const hint: V3 = [heart[0] - centre[0] + w.N[0], heart[1] - centre[1] + w.N[1], heart[2] - centre[2]]
-      // The upper part is the pale soffit; the bowl below is glass.
-      const part = n >= inner.length - 3 || n === 0 || n === arc + 1 ? white : quay
-      tri(part, f[0], f[1], f[2], hint)
-      tri(part, f[0], f[2], f[3], hint)
-    }
-    poly(on(l.i, l.j) || hash(l.i, l.j, k) < 0.2 ? lit : dark, rear.slice(0, arc + 3).map(P), w.N)
+    // Behind the opening: the pale ceiling running back, and the window.
+    const q = 0.16, sill = cz + h * 0.02, L = (f: number, z: number) => w.P(u + (r - q) * f, z, D_OVAL)
+    poly(white, [L(-1, sill), L(-0.82, sill), L(0.82, sill), L(1, sill), L(1, top), L(-1, top)], w.N)
+    poly(dark, [L(-1, sill), ...U(-q, () => D_OVAL).slice(1, -1).filter((p) => p[2] < sill - 0.02), L(1, sill)], w.N)
   }
 
-  // The joints between the panes, interrupted by slits and loggias.
-  for (let i = 1; i < cols; i++) {
-    let from: number | null = null
-    for (let j = 0; j <= rows; j++) {
-      const inside = loggias.some((l) => l.j === j && l.i < i && l.i + l.span > i)
-      const draw = j < rows && !inside && !slit.has(`${i},${j}`) && zOf(j) < interp(w.top, i * pw)
-      if (draw && from === null) from = zOf(j)
-      if (!draw && from !== null) { strip(dark, w, i * pw - 0.045, i * pw + 0.045, from, zOf(j), 0.025); from = null }
+  for (const [from, to, lines, rows] of FACADE.get(w)!) rows.forEach((row, j) => {
+    const z0 = lines[j], z1 = lines[j + 1] ?? lines[j] + 3.38, h = z1 - z0, low = z0 + h * 0.13, high = z1 - h * 0.13
+    for (const word of row.split(' ').filter(Boolean)) {
+      const kind = word[0], [a, b] = word.slice(1).split('-').map(Number)
+      if (kind === 'L') { loggia(uAt(a), 1.28, z0, z1); continue }
+      if (kind === 'B') { loggia(uAt(a), 2.3, z0, z1); continue }
+      const pane = joints[Math.min(joints.length - 1, Math.floor(a) + 1)] - joints[Math.floor(a)]
+      if (kind === 'v' || kind === 'w') { swelling(uAt(a), pane * 0.84, low, high, kind === 'v'); continue }
+      const [p, q] = kind === 'p' ? [a + 0.16, a + 0.84] : b === undefined ? [a - 0.84, a + 0.84] : [a, b]
+      if (!detail && kind === 'p') continue
+      oval(Math.max(0.2, uAt(p)), Math.min(w.L - 0.2, uAt(q)), low, high, kind === 's')
     }
-  }
-  for (let j = 1; j < rows; j++) floorLine(dark, w, zOf(j), 0.045)
+    // The storey line above, between this block's joints.
+    if (j < rows.length && (detail || j % 2 === 1)) floorLine(dark, w, z1, detail ? 0.05 : 0.07, uAt(from), uAt(to), detail ? D_LINE : D_LINE + 0.07)
+  })
+  // The joints, from the bottom edge to the roof.
+  joints.slice(1, -1).forEach((u, i) => {
+    if (!detail && i % 4 !== 3) return
+    const half = detail ? 0.05 : 0.07, d = detail ? D_LINE : D_LINE + 0.07
+    let z = bottomOf(w, u)
+    const end = Math.min(interp(w.top, u - half), interp(w.top, u + half)) - 0.5
+    for (const [a, b] of [...breaks[i + 1].sort((p, q) => p[0] - q[0]), [end, end]]) {
+      if (a - z > 0.15) poly(dark, [w.P(u - half, z, d), w.P(u + half, z, d), w.P(u + half, Math.min(a, end), d), w.P(u - half, Math.min(a, end), d)], w.N)
+      z = Math.max(z, b)
+    }
+  })
 }
 // The thin dark rim along the top of the glass, which draws the wave.
 for (const w of walls) {
   const us = samples(w)
   for (let n = 0; n < us.length - 1; n++) {
     const a = us[n], b = us[n + 1], za = interp(w.top, a), zb = interp(w.top, b)
-    poly(dark, [w.P(a, za - 0.55, 0.09), w.P(b, zb - 0.55, 0.09), w.P(b, zb, 0.09), w.P(a, za, 0.09)], w.N)
+    poly(dark, [w.P(a, za - 0.55, 0.22), w.P(b, zb - 0.55, 0.22), w.P(b, zb, 0.22), w.P(a, za, 0.22)], w.N)
     // Closed back to the roof, so it never shows as a loose edge from above.
-    poly(dark, [w.P(a, za, 0.09), w.P(b, zb, 0.09), w.P(b, zb, 0), w.P(a, za, 0)], [0, 0, 1])
+    poly(dark, [w.P(a, za, 0.22), w.P(b, zb, 0.22), w.P(b, zb, 0), w.P(a, za, 0)], [0, 0, 1])
   }
 }
 
@@ -629,11 +706,11 @@ for (const [a, b, w] of inner) {
     ? [[0, along(behind(w, a, b, arch[0][0], BRICK))], [along(behind(w, a, b, arch[arch.length - 1][0], BRICK)), f.L]]
     : [[0, f.L]]
   for (const [from, to] of spans) {
-    const n = Math.max(1, Math.round((to - from) / (detail ? 3.5 : 8))), step = (to - from) / n
+    const n = Math.max(1, Math.round((to - from) / (detail ? 4.6 : 8))), step = (to - from) / n
     const quad = (part: Part, u0: number, u1: number, z0: number, z1: number, d = 0) => poly(part, [f.P(u0, z0, d), f.P(u1, z0, d), f.P(u1, z1, d), f.P(u0, z1, d)], f.N)
     quad(lit, from, to, BRICK, head)
     quad(dark, from, to, head, GLASS)
-    for (let i = 1; i < n; i++) quad(dark, from + i * step - 0.12, from + i * step + 0.12, BRICK, head, 0.03)
+    for (let i = 1; detail && i < n; i++) quad(dark, from + i * step - 0.12, from + i * step + 0.12, BRICK, head, 0.07)
   }
 }
 const up = (p: XY, z: number): V3 => [p[0], p[1], z]
@@ -642,15 +719,15 @@ for (const [a, b, ib, ia] of ringPairs) {
   // The floor on the brick's roof and the soffit under the glass.
   const w = a === SW ? south : a === SE ? east : a === NE ? north : west
   if (w === east) { // its inner line has a bend in it
-    for (const [part, z, face] of [[quay, BRICK, 1], [quay, GLASS, -1]] as [Part, number, number][]) {
+    for (const [part, z, face] of [[haze, BRICK, 1], [white, GLASS, -1]] as [Part, number, number][]) {
       poly(part, [up(SE, z), up(NE, z), up(iNE, z), up(iE, z)], [0, 0, face])
       tri(part, up(SE, z), up(iE, z), up(iSE, z), [0, 0, face])
     }
     continue
   }
-  poly(quay, [a, b, ib, ia].map((p) => up(p, BRICK)), [0, 0, 1])
+  poly(haze, [a, b, ib, ia].map((p) => up(p, BRICK)), [0, 0, 1])
   const arch = archOf(w)
-  if (!arch) { poly(quay, [a, b, ib, ia].map((p) => up(p, GLASS)), [0, 0, -1]); continue }
+  if (!arch) { poly(white, [a, b, ib, ia].map((p) => up(p, GLASS)), [0, 0, -1]); continue }
   // ---- A vault: a smooth shell from the arch in the glass back and down to
   // the Plaza floor.
   const { deep, narrow, low } = VAULT.get(w)!
@@ -678,8 +755,8 @@ for (const [a, b, ib, ia] of ringPairs) {
   }
   // The soffit either side stops where the Plaza wall meets the vault.
   const c0 = behind(w, ia, ib, u0, GLASS), c1 = behind(w, ia, ib, u1, GLASS)
-  poly(quay, [w.P(0, GLASS), w.P(u0, GLASS), c0, up(ia, GLASS)], [0, 0, -1])
-  poly(quay, [w.P(u1, GLASS), w.P(w.L, GLASS), up(ib, GLASS), c1], [0, 0, -1])
+  poly(white, [w.P(0, GLASS), w.P(u0, GLASS), c0, up(ia, GLASS)], [0, 0, -1])
+  poly(white, [w.P(u1, GLASS), w.P(w.L, GLASS), up(ib, GLASS), c1], [0, 0, -1])
   // The shadowed Plaza under the shell's two lower edges.
   for (const [k, c, towards] of [[0, c0, 1], [arch.length - 1, c1, -1]] as [number, V3, number][]) {
     const t = sub(w.P(towards, 0), w.P(0, 0)), hint: V3 = [t[0] + w.N[0] * 0.3, t[1] + w.N[1] * 0.3, 0]
@@ -692,7 +769,7 @@ for (const [a, b, ib, ia] of ringPairs) {
   }
   // The floor carries on to the back, and the back wall closes the vault.
   const rear = ringAt(1).map(([u, z]) => w.P(u, z, -deep))
-  poly(quay, [[c0[0], c0[1], BRICK], [c1[0], c1[1], BRICK], rear[rear.length - 1], rear[0]], [0, 0, 1])
+  poly(haze, [[c0[0], c0[1], BRICK], [c1[0], c1[1], BRICK], rear[rear.length - 1], rear[0]], [0, 0, 1])
   poly(white, rear, w.N)
   // The dark frame round the opening, square to the curve.
   const lip = arch.map(([u, z], i): UZ => {
@@ -719,7 +796,7 @@ for (const [a, b, ib, ia] of ringPairs) {
 // ----- The Kaispeicher ------------------------------------------------------
 for (const w of walls) {
   const q = w === north ? 9 : QUAY
-  poly(quay, [w.P(0, 0), w.P(w.L, 0), w.P(w.L, q), w.P(0, q)], w.N)
+  poly(haze, [w.P(0, 0), w.P(w.L, 0), w.P(w.L, q), w.P(0, q)], w.N)
   // In bands, so the night's wash from the foot has vertices to fade over.
   const bands = [q, 12, 17, 24, BRICK]
   for (let i = 0; i < bands.length - 1; i++)
@@ -752,11 +829,10 @@ const SLOTS_N = [[13.6, 16.8], [43.8, 47], [74, 77.2]]
 for (const [w, slots, foot] of [[south, SLOTS_S, QUAY], [north, SLOTS_N, 4]] as [Wall, number[][], number][]) {
   for (const [u0, u1] of slots) {
     panel(dark, w, u0, u1, foot, BRICK - 0.4, w === north && foot < 9 ? 0.08 : 0.06)
-    for (let z = 12.4; z < 34; z += 4.15) panel(quay, w, u0 + 0.2, u1 - 0.2, z, z + (detail ? 0.9 : 0.6), 0.1)
   }
   const edges = [0.8, ...slots.flat(), w.L - 0.8]
-  const rows = !detail ? [13.5, 20, 26.5, 33.2] : w === south ? [12.4, 16.6, 20.8, 25, 29.2, 33.4] : [13.6, 17.6, 21.6, 25.6, 29.6, 33.4]
-  for (let i = 0; i < edges.length; i += 2) windows(w, edges[i], edges[i + 1], rows, w === south ? 4.15 : 4.3)
+  const rows = !detail ? [14, 23.5, 33] : w === south ? [12.4, 16.6, 20.8, 25, 29.2, 33.4] : [13.6, 17.6, 21.6, 25.6, 29.6, 33.4]
+  for (let i = 0; i < edges.length; i += 2) windows(w, edges[i], edges[i + 1], rows, (w === south ? 4.15 : 4.3) * (detail ? 1 : 1.4))
 }
 // The landings lit at night on the Elbe side.
 for (const [slot, floors] of [[0, [29, 33.2]], [1, [16.6, 20.8]], [2, [16.6, 20.8, 25, 29.2, 33.2]]] as [number, number[]][])
@@ -768,7 +844,7 @@ ledge(south, 101, 108, 31)
 panel(dark, south, 20, 31.6, QUAY, 11.6)
 // East: a close top row, four open rows, the ribbon and the main entrance.
 windows(east, 3.5, 79.5, [33.2], detail ? 2.25 : 4.5, 0.9, 1.1)
-windows(east, 5, 78, [29, 25, 21.4], 5.6)
+windows(east, 5, 78, detail ? [29, 25, 21.4] : [27, 21.4], 5.6)
 windows(east, 25, 62, [16.6], 2.1, 1.1, 2.6)
 windows(east, 6, 78, [13], 6)
 for (let u = 14; u < 70; u += 8.3) {
@@ -778,35 +854,36 @@ for (let u = 14; u < 70; u += 8.3) {
 // West: the big window and a column of small ones.
 panel(lit, west, 4.4, 12, 26.2, 31.8)
 // Its frame and bars.
-for (const u of [4.4, 6.9, 9.5, 11.75]) panel(dark, west, u, u + 0.25, 26.2, 31.8, 0.09)
-for (const z of [26.2, 28.9, 31.55]) panel(dark, west, 4.4, 12, z, z + 0.25, 0.09)
+for (const u of [4.4, 6.9, 9.5, 11.75]) panel(dark, west, u, u + 0.25, 26.2, 31.8, 0.13)
+for (const z of [26.2, 28.9, 31.55]) panel(dark, west, 4.4, 12, z, z + 0.25, 0.13)
 windows(west, 15.2, 20.4, [16.6, 20.8, 25, 29.2, 33.4], 2.4, 0.9, 1)
 // The plinth's piles on the water side.
 for (let u = 5; u < north.L - 3; u += 6.6) panel(dark, north, u, u + 0.8, 0, 6.8, 0.1)
 
-return { glass, dark, lit, brick, white, quay }
+return { glass, haze, clear, dark, lit, brick, white }
 }
 
 // ===== Materials ============================================================
 /** Dark openings, and the glazing that glows at night: by day the glow
  * material sits close to the curtain wall's own colour. */
-const DARK = 0x475360, LIT = 0x9fb5c6
+const DARK = 0x39434d, CLEAR = 0x8199aa
 /** Warm light washing the brick from its foot. */
 const brickWash = (p: V3, n: V3) => Math.abs(n[2]) > 0.5 ? 0 : 0.35 + 0.6 * Math.max(0, 1 - (p[2] - QUAY) / 12)
-/** The Plaza's soffit, lit from below. */
-const soffitGlow = (p: V3, n: V3) => n[2] < -0.5 && p[2] > BRICK ? 0.55 : 0
 /** The lit arch vaults; the balcony hoods' pale rims catch a little light. */
 const whiteGlow = (p: V3, n: V3) => n[2] > 0.25 && p[2] > 55 ? 0 : p[2] < 55 ? 1 : p[2] < 101 ? 0.35 : 0
 
 for (const detail of [false, true]) {
   const m = build(detail)
+  // Seven materials, one over the usual six: the glass needs its three tones
+  // (print, soft edge, clear) to read as ovals at all, and one that can glow.
   const parts: { part: Part; material: MaterialSpec }[] = [
-    { part: m.glass, material: { ...finish('glass', 0xaabfce, 0.4) } },
-    { part: m.dark, material: { ...finish('glass-2', DARK, 0.3) } },
-    { part: m.lit, material: { ...finish('window', LIT, 0.35) } },
+    { part: m.glass, material: { ...finish('glass', 0xc9d1d5, 0.4) } },
+    { part: m.haze, material: { ...finish('glass-2', 0xa8b2b8, 0.4) } },
+    { part: m.clear, material: { ...finish('glass-3', CLEAR, 0.3) } },
+    { part: m.dark, material: { ...finish('glass-4', DARK, 0.3) } },
+    { part: m.lit, material: { ...finish('window', CLEAR, 0.35) } },
     { part: m.brick, material: { ...finish('elphi-brick', 0xad654d), floodlight: brickWash } },
     { part: m.white, material: { ...finish('elphi-white', 0xe6e6e2, 0.7), floodlight: whiteGlow } },
-    { part: m.quay, material: { ...finish('elphi-grey', 0x79838c), floodlight: soffitGlow } },
   ]
   const name = detail ? 'hamburg-elbphilharmonie.detail' : 'hamburg-elbphilharmonie'
   const glb = writeGlb('hamburg-elbphilharmonie', parts)
