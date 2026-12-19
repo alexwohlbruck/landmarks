@@ -140,8 +140,11 @@ whatever they choose: `bun run viewer <id>` before there is a pull request,
 and the PR's viewer link once there is one.
 
 A pull request's body always starts with the output of
-`bun run viewer-links`, run once the PR is open (`docs/reference.md`, "3D
-preview in the PR description"). Never commit renders or contact sheets.
+`bun run viewer-links`, then the contact sheets from
+`bun run sheet --terrain --branch-diff --upload --out preview/sheets`, both
+run once the PR is open (`docs/reference.md`, "3D preview in the PR
+description"). The sheets are uploaded to GitHub, never committed; never
+commit renders or contact sheets.
 
 ## Public catalog metadata
 

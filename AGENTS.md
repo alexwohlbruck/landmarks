@@ -54,11 +54,15 @@ Anywhere else, read the file and follow it step by step. Ignore the
 - **Compare renders with photos.** Render with `bun run preview` and put
   each view beside a photo from the same direction. Don't call a model done
   until you have named what still differs.
-- **3D preview links, always.** Every pull request that adds or changes a
-  model starts its body with the output of `bun run viewer-links`, run once
-  the PR is open, as `docs/reference.md` describes. The links open the
-  models in the website's 3D viewer at the PR's newest push, so they never
-  need redoing. Never commit images (contact sheets, renders) to the repo.
+- **3D preview links and contact sheets, always.** Every pull request that
+  adds or changes a model starts its body with the output of
+  `bun run viewer-links`, then its contact sheets from
+  `bun run sheet --terrain --branch-diff --upload --out preview/sheets`,
+  both run once the PR is open, as `docs/reference.md` describes. The links
+  open the models in the website's 3D viewer at the PR's newest push. The
+  sheets go up as assets of the `review-images` GitHub release, never into
+  the repo: never commit images (contact sheets, renders). Redo the sheets
+  after any change to a model.
   When you hand model work back, give the user the PR's viewer link
   (`https://landmarks.barrelman.dev/viewer.html?pr=<number>`), or
   `bun run viewer <id>` before there is a PR. When reviewing someone else's

@@ -304,8 +304,12 @@ landmark per line, sorted by id; if it conflicts, take either side and rerun
    - credits: per model, each photo's URL, author and licence, from the
      generator headers.
 
-Never commit contact sheets, renders or other images; `review/` is
-ignored. A model PR without the viewer links is not ready for review.
+Under the links go the contact sheets, drawn and uploaded with
+`bun run sheet --terrain --branch-diff --upload --out preview/sheets`; paste
+the Markdown it prints. They go up as assets of the `review-images` GitHub
+release, so never commit contact sheets, renders or other images; `review/`
+is ignored. A model PR without the viewer links and sheets is not ready for
+review.
 Agents always give the user the PR's viewer link when they hand work back.
 
 Don't merge the PR yourself. The user reviews it on a phone, in the 3D
@@ -384,7 +388,8 @@ release host.
 | Tool | Does |
 |---|---|
 | `bun run preview <id> [dir] [photo.png ...] [--night]` | Every review view of one model, plus photo side-by-sides |
-| `bun run sheet --terrain <id ...>` / `--branch-diff` | Contact sheets, each model by day and at night, on the map's terrain |
+| `bun run sheet --terrain <id ...>` / `--branch-diff` [`--upload`] | Contact sheets, each model by day and at night, on the map's terrain; `--upload` puts them on GitHub for the PR |
+| `bun run upload-images [--pr <n>] <png ...>` | Put other review images on GitHub for the PR description |
 | `bun tools/view.ts <id> <out> <from> [el]` | One render from any compass side, to match a photo |
 | `bun tools/montage.ts <out> <img[=label]> ...` | Photos and renders side by side, PNG or JPEG |
 | `bun tools/glb-stats.ts <id ...>` | Triangles, size, materials, bounds, budget flags |
