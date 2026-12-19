@@ -32,18 +32,24 @@
  *    (34.4 m wide) with a giant Corinthian portico of four column pairs over
  *    a rusticated podium with three round-arched portals, three tall arched
  *    windows with balconies between the pairs and twin windows above, the
- *    entablature and a broad pediment with the relief, white sculpture
- *    groups at its ends, and the two attic pavilions rising over the main
- *    cornice.
+ *    entablature and a broad pediment, and the two attic pavilions rising
+ *    over the main cornice. The pediment has a horizontal cornice level
+ *    with the main cornice, two-step raking cornices with modillions, a
+ *    tympanum set back 1.25 m with the ship relief as rounded masses, a
+ *    stepped plinth on the apex and a winged seated figure with a staff on
+ *    each slope's lower end.
  * 2. Long white three-storey wings: rusticated ground floor with arched
  *    windows, arched first-floor windows with aedicule hoods, rectangular
  *    second-floor windows, a frieze and a strong cornice with a thin
  *    verdigris coping (orthophoto), slightly projecting corner pavilions.
  * 3. The east front on Max-Brauer-Allee: a central risalit with giant
  *    pilasters and half columns, paired arched windows above, and a
- *    pediment with the arms between two lions and three statues on it.
+ *    pediment on the main cornice: the arms under a mural crown between
+ *    two lions in the recessed tympanum, a shell ornament on the apex and
+ *    two putti bearing a crown at each end.
  * 4. The south front: an 11-bay risalit whose middle is an open loggia of
- *    four columns under a lower attic storey with five twin windows.
+ *    four columns under a lower attic storey with five twin windows. It has
+ *    no pediment (frontal photo by Gunnar Klack).
  * 5. Low dark roofs over the four wings round the courtyard, the stair
  *    block projecting into the courtyard from the north wing.
  *
@@ -118,13 +124,13 @@
  *   34.4 m, eye height 1.6 m) and "DS333n" (from about 120 m): main cornice
  *   (wings and central block) 18.0 m, attic pavilions 22.7 m, north
  *   pediment apex 23.0 m; the block's middle between the pavilions, behind
- *   the pediment, 20.9 m (estimated: the north-east photos show the
- *   pavilions as cubes standing clear of the pediment's back), the portico's podium
- *   7.0 m, entablature 16.2-17.8 m. Storeys: plinth to 0.9, ground floor
+ *   the pediment, 21.6 m (estimated: the north photos show its coping a
+ *   little below the pavilions'), the portico's podium 7.0 m, architrave
+ *   and frieze 16.2-17.15, cornice to 17.9 m. Storeys: plinth to 0.9, ground floor
  *   windows 1.7-4.65, string course 6.0-6.45, first floor windows
  *   7.2-10.15, sill band 11.0-11.3, second floor windows 11.8-14.3, frieze
- *   15.0-16.4, cornice 16.8-17.9. The east pediment rises 3.3 m (same pitch
- *   as the north one; with its 1.8 m statue this gives the orthophoto's
+ *   15.0-16.4, cornice 16.8-17.9. The east pediment's apex is at 21.3 m (same pitch
+ *   as the north one; with its 1.8 m ornament this gives the orthophoto's
  *   shadow ratio). The frontal south photo, scaled by the risalit's OSM
  *   width, reads the cornice about 1.5 m higher; it is probably a stitched
  *   panorama, and the north value was kept for all fronts (a doubt).
@@ -136,33 +142,39 @@
  *   trim (the building is white; the contrast comes from the windows, the
  *   grey-brown roof sampled from the orthophoto, the pale verdigris coping
  *   and the dark doors).
- * - Sculpture (relief, statues) as bold masses after the photos; their
- *   poses are simplified.
+ * - Sculpture (drawn with the tube and lump helpers of
+ *   generators/sao-paulo-ipiranga-west-kit.ts) as bold masses after the photos: the main
+ *   figures in their places, their poses simplified and the smaller ones
+ *   merged; the Low model keeps three masses of the relief.
  * - Ground: the map's terrain is a surface model here: a hump of up to 8 m
  *   over the building and the park trees, falling to its lowest along the
  *   east wall (Max-Brauer-Allee), about 3 m under the north plaza, where
  *   the photos show level streets round the building. The map stands y = 0
  *   on the lowest ground under the plan (the east side), so the facades are
- *   built from a street datum LIFT = 3.0 m above y = 0 and the walls and
- *   plinth run down to y = 0 (see LIFT). terrain.ts check: the base ok; the
- *   west plinth's top buried by up to 0.46 m under the drawn park ground.
- *   Elevation 0.
+ *   built from a street datum LIFT = 3.3 m above y = 0 and the walls and
+ *   plinth run down to y = 0. That frees the north portals (ground there
+ *   up to 3.5 m) and leaves up to 3.3 m of plain base on the east. Still
+ *   partly hidden: six courtyard windows, by 16-30 %, under the hump the
+ *   surface model draws in the courtyard. Elevation 0.
  * - Night: "Altona Rathaus" (HamburgerJung) shows the north front floodlit
  *   from below; it carries _FLOODLIGHT, brightest at the portals. Windows
  *   glow; the doors are `entrance`.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import { lump, tube, type Frame } from './sao-paulo-ipiranga-west-kit'
 
 type XY = [number, number]
 
 // ===== Heights (above the street datum) ======================================
 const E = 18.0 // main cornice top / roof edge
 const TOP = 22.7 // the attic pavilions' roof
-const TOPC = 20.9 // the central block's roof between them, behind the pediment
-const PED = 23.0 // north pediment apex
+const TOPC = 21.6 // the central block's roof between them, behind the pediment
+const PED = 23.0 // north pediment apex (the roof edge)
+const PEDE = 21.3 // east pediment apex
 const PODIUM = 7.0 // top of the portico's podium (the balconies)
-const ENT0 = 16.2, ENT1 = 17.8 // portico entablature
+const ENT0 = 16.2, ENT1 = 17.15 // portico architrave and frieze
+const BED = 17.45, GEI = 17.9 // every main cornice: modillions up to BED, the corona up to GEI
 const E2 = 16.7 // the south loggia's attic top
 const LG0 = 6.45, LG1 = 11.0 // the south loggia's floor and ceiling
 const ANNEX = 11.0 // the stair block in the courtyard
@@ -176,7 +188,7 @@ const RISE = 1.3 // the low hipped roofs over the wings
  * portals meet the plaza; the east front stands on a 3 m plain base and the
  * west plinth's top is buried by up to 0.46 m (terrain.ts check).
  */
-const LIFT = 3.0
+const LIFT = 3.3
 
 // Floors of the fronts.
 const F = { gf: [1.7, 3.9], f1: [7.2, 9.4], f2: [11.8, 14.3] }
@@ -212,7 +224,7 @@ const HOLE = orient([
 /** The raised central block of the north front. */
 const BLOCK = { x0: -17.9, x1: 16.5, y0: 21.5, y1: 35.5 }
 const AX = -0.65 // the portico's axis
-const PED_HALF = 11.1 // the pediment's half span
+const PED_HALF = 11.75 // the pediment's half span, cornice included
 /** The stair block projecting into the courtyard. */
 const STAIR = { x0: -8.5, x1: 7.2, y0: 9.6, y1: 16.8 }
 
@@ -393,7 +405,20 @@ function build(detail: boolean) {
       poly(part, [T[0], T[1], tri[2], tri[0]], [-t[0] * rise, -t[1] * rise, w / 2])
       poly(part, [T[1], T[2], tri[1], tri[2]], [t[0] * rise, t[1] * rise, w / 2])
     }
-    return { a, b, L, t, o, P, N, at, quad, arch, arched, archBand, block, hood }
+    /** A garland hanging between two points at height h: w wide, sagging by `sag`, d proud. */
+    const swag = (part: Part, s: number, w: number, h: number, sag: number, d: number, n = 4) => {
+      const up: V3[] = [], lo: V3[] = [], lb: V3[] = []
+      for (let i = 0; i <= n; i++) {
+        const u = (2 * i) / n - 1, c = 1 - u * u, x = s + (u * w) / 2
+        up.push(P(x, h - (sag - 0.2) * c, d)); lo.push(P(x, h - 0.04 - sag * c, d)); lb.push(P(x, h - 0.2 - sag * c, 0))
+      }
+      for (let i = 0; i < n; i++) {
+        poly(part, [lo[i], lo[i + 1], up[i + 1], up[i]], N)
+        poly(part, [lb[i], lb[i + 1], lo[i + 1], lo[i]], [N[0], N[1], -1])
+        poly(part, [P(s + (((2 * i) / n - 1) * w) / 2, up[i][2], 0), P(s + (((2 * i + 2) / n - 1) * w) / 2, up[i + 1][2], 0), up[i + 1], up[i]], [0, 0, 1])
+      }
+    }
+    return { a, b, L, t, o, P, N, at, quad, arch, arched, archBand, block, hood, swag }
   }
   type Face = ReturnType<typeof face>
   /** The face of the ring edge between two corners given in any order, facing `out`. */
@@ -401,6 +426,60 @@ function build(detail: boolean) {
     const f = face(p, q)
     return f.o[0] * out[0] + f.o[1] * out[1] > 0 ? f : face(q, p)
   }
+
+  /** On the north wall where the portico stands before it. */
+  const behindPortico = (f: Face, s: number) => {
+    const p = f.P(s, 0, 0)
+    return Math.abs(p[1] - 35.5) < 0.01 && Math.abs(p[0] - AX) < PED_HALF
+  }
+  // ===== Pediments and their sculpture =========================================
+  type Pediment = {
+    /** A point u along the front (to the right, seen from outside), d out from the wall, z up. */
+    P: (u: number, d: number, z: number) => V3
+    half: number; apex: number; base: number; back: number; tymp: number; bed: number; corona: number
+  }
+  /**
+   * A pediment on a horizontal cornice whose top is `base`: the tympanum set
+   * back at depth `tymp` (render), raking cornices in two steps, a bed with
+   * modillions at depth `bed` under a corona at depth `corona` (white), and
+   * the copper on the slopes. Closed behind at depth `back`.
+   */
+  function pediment(o: Pediment) {
+    const { P, half, apex, base, back, tymp, bed, corona } = o
+    const zc = base + 0.46, sl = (apex - zc) / half, k = Math.hypot(1, sl)
+    const top = (u: number) => apex - sl * Math.abs(u), c1 = 0.43 * k, c2 = 0.8 * k
+    const u1 = Math.min(half, (apex - c1 - base) / sl), u2 = (apex - c2 - base) / sl
+    const O = P(0, 0, 0), dir = (u: number, d: number, z: number): V3 => { const q = P(u, d, z); return [q[0] - O[0], q[1] - O[1], q[2] - O[2]] }
+    const out = dir(0, 1, 0)
+    poly(wall, [P(-u2, tymp, base), P(u2, tymp, base), P(0, tymp, apex - c2)], out)
+    poly(trim, [P(-half, back, base), P(half, back, base), P(half, back, zc), P(0, back, apex), P(-half, back, zc)], dir(0, -1, 0))
+    for (const g of [-1, 1]) {
+      const h = g * half
+      poly(trim, [P(h, corona, base), P(g * u1, corona, base), P(0, corona, apex - c1), P(0, corona, apex), P(h, corona, zc)], out)
+      poly(wall, [P(g * u1, corona, base), P(g * u1, bed, base), P(0, bed, apex - c1), P(0, corona, apex - c1)], dir(-g * sl, 0, -1))
+      poly(trim, [P(g * u1, bed, base), P(g * u2, bed, base), P(0, bed, apex - c2), P(0, bed, apex - c1)], out)
+      poly(wall, [P(g * u2, bed, base), P(g * u2, tymp, base), P(0, tymp, apex - c2), P(0, bed, apex - c2)], dir(-g * sl, 0, -1))
+      poly(cu, [P(h, back, zc), P(h, corona, zc), P(0, corona, apex), P(0, back, apex)], dir(g * sl, 0, 1))
+      poly(trim, [P(h, back, base), P(h, corona, base), P(h, corona, zc), P(h, back, zc)], dir(g, 0, 0))
+      if (detail) for (let u = 0.5; u < u1 - 0.9; u += 0.95) {
+        // a modillion under the corona: front, two sides, underside
+        const a = g * (u - 0.15), b = g * (u + 0.15), d = corona - 0.14, t = (v: number) => top(v) - c1, e = 0.27
+        poly(trim, [P(a, d, t(a) - e), P(b, d, t(b) - e), P(b, d, t(b)), P(a, d, t(a))], out)
+        for (const [v, q] of [[a, -g], [b, g]]) poly(trim, [P(v, bed, t(v) - e), P(v, d, t(v) - e), P(v, d, t(v)), P(v, bed, t(v))], dir(q, 0, 0))
+        poly(trim, [P(a, bed, t(a) - e), P(b, bed, t(b) - e), P(b, d, t(b) - e), P(a, d, t(a) - e)], dir(0, 0, -1))
+      }
+    }
+    return { top, inner: (u: number) => apex - c2 - sl * Math.abs(u) }
+  }
+  /** A local frame (u to the right, b into the wall, z up) at a point of a front, k its scale, `flat` the squeeze in depth. */
+  const frameOn = (P: Pediment['P'], u: number, d: number, z: number, g = 1, flat = 1): Frame => {
+    const o = P(u, d, z), a = P(u + g, d, z), b = P(u, d - flat * g, z)
+    return { o, f: [a[0] - o[0], a[1] - o[1], 0], l: [b[0] - o[0], b[1] - o[1], 0], u: [0, 0, 1] }
+  }
+  const SIDES = detail ? 7 : 5
+  /** A limb, drapery fold or wing in a relief: points [u, z] with a radius each, half sunk in the ground. */
+  const limb = (F: Frame, pts: [number, number][], r: number[], n = SIDES) => tube(trim, F, pts.map(([u, z]): V3 => [u, 0, z]), r, n)
+  const ball = (F: Frame, u: number, z: number, r: number) => lump(trim, F, [u, 0, z], r, SIDES)
 
   // ===== Windows ===============================================================
   /** Ground floor: an arched window in the rustication. */
@@ -505,23 +584,31 @@ function build(detail: boolean) {
   band(trim, RING_MID, 0, 0.1, 11.0, 11.3)
   band(trim, RING_MID, 0, 0.06, 15.0, 16.4)
   if (detail) {
-    // The frieze's garlands, a swag every 1.9 m round the outer fronts, and
-    // the small square vents over the windows.
+    // The frieze's garlands, a swag every 1.9 m round the outer fronts; none
+    // behind the portico, whose architrave hides the frieze.
     RING_MID.forEach((a, i) => {
       const b = RING_MID[(i + 1) % RING_MID.length], f = face(a, b)
       const n = Math.floor((f.L - 0.6) / 1.9)
       for (let k = 0; k < n; k++) {
         const s = (f.L - (n - 1) * 1.9) / 2 + k * 1.9
-        f.block(trim, s, 1.1, 15.45, 15.8, 0.16)
-        f.block(trim, s, 0.5, 15.25, 15.45, 0.14)
+        if (!behindPortico(f, s)) f.swag(trim, s, 1.55, 16.15, 0.5, 0.16, 3)
       }
     })
   }
-  band(trim, RING_TOP, 0, 0.5, 16.8, 17.9, { top: null })
-  band(cu, RING_TOP, -0.4, 0.58, 17.9, E + 0.14, { bottom: false, back: true })
+  // The main cornice: a bed moulding, modillions (detail) and the corona.
+  band(trim, RING_TOP, 0, 0.16, 16.8, detail ? BED : 17.3, { top: null })
+  band(trim, RING_TOP, 0, 0.62, detail ? BED : 17.3, GEI, { top: null })
+  if (detail) RING_TOP.forEach((a, i) => {
+    const f = face(a, RING_TOP[(i + 1) % RING_TOP.length]), n = Math.floor((f.L + 0.5) / 1.3)
+    for (let k = 0; k < n; k++) {
+      const s = f.L / 2 + (k - (n - 1) / 2) * 1.3
+      if (!behindPortico(f, s)) f.block(trim, s, 0.3, 17.19, BED, 0.5, null)
+    }
+  })
+  band(cu, RING_TOP, -0.4, 0.7, 17.9, E + 0.14, { bottom: false, back: true })
   // The coping's overhang underside, outside the cornice.
   {
-    const A = offset(RING_TOP, 0.5), B = offset(RING_TOP, 0.58)
+    const A = offset(RING_TOP, 0.62), B = offset(RING_TOP, 0.7)
     RING_TOP.forEach((_, i) => {
       const j = (i + 1) % RING_TOP.length
       poly(cu, [[A[i][0], A[i][1], 17.9], [A[j][0], A[j][1], 17.9], [B[j][0], B[j][1], 17.9], [B[i][0], B[i][1], 17.9]], [0, 0, -1])
@@ -572,7 +659,8 @@ function build(detail: boolean) {
     const mid = orient(rect(-11.2, 9.9, y0, y1), true)
     walls(wall, mid, E, TOPC)
     cap(roof, mid, [], TOPC)
-    band(cu, mid, -0.35, 0.18, TOPC - 0.1, TOPC + 0.12, { bottom: false, back: true })
+    band(trim, mid, 0, 0.14, TOPC - 0.75, TOPC - 0.1, { top: null })
+    band(cu, mid, -0.35, 0.22, TOPC - 0.1, TOPC + 0.12, { back: true })
     for (const [tx0, tx1] of [[x0, -11.2], [9.9, x1]]) {
       const ring = orient(rect(tx0, tx1, y0, y1), true)
       walls(wall, ring, E, TOP)
@@ -586,7 +674,19 @@ function build(detail: boolean) {
   // The podium's balcony floor.
   cap(wall, rect(-11.2, 9.9, 35.5, 37.5), [], PODIUM)
   // The entablature over the columns (its top lies under the pediment).
-  box(trim, -11.45, 10.15, 35.5, 37.75, ENT0, ENT1, 'ts')
+  box(trim, AX - 10.8, AX + 10.8, 35.5, 37.75, ENT0, ENT1, 'ts')
+  if (detail) box(trim, AX - 10.88, AX + 10.88, 35.5, 37.83, 16.62, 16.74, 's')
+  // The horizontal cornice under the pediment, level with the main cornice:
+  // bed, modillions on the front and the two returns, corona.
+  box(trim, AX - 10.95, AX + 10.95, 35.5, 37.9, ENT1, BED, 'ts')
+  box(trim, AX - PED_HALF, AX + PED_HALF, 35.5, 38.5, BED, GEI, 's')
+  if (detail) {
+    for (let k = -11; k <= 11; k++) box(trim, AX + k * 0.95 - 0.15, AX + k * 0.95 + 0.15, 37.9, 38.36, BED - 0.26, BED, 'ts')
+    for (const sg of [-1, 1]) for (const y of [36.65, 37.6]) {
+      const x = AX + sg * 10.95
+      box(trim, Math.min(x, x + sg * 0.66), Math.max(x, x + sg * 0.66), y - 0.15, y + 0.15, BED - 0.26, BED, sg > 0 ? 'tw' : 'te')
+    }
+  }
   // Eight Corinthian columns in four pairs.
   const pairs = [-9.05, -3.0, 3.0, 9.05]
   for (const pc of pairs) for (const sg of [-1, 1]) {
@@ -595,7 +695,10 @@ function build(detail: boolean) {
       cyl(trim, cx, cy, 0.78, 0.78, PODIUM, PODIUM + 0.28, n, true)
       cyl(trim, cx, cy, 0.66, 0.66, PODIUM + 0.28, PODIUM + 0.5, n, true)
       cyl(trim, cx, cy, 0.6, 0.52, PODIUM + 0.5, ENT0 - 1.1, n, false)
-      // The capital: a flaring bell and the abacus.
+      // The ring at the top of the shaft's lower third (photos).
+      cyl(trim, cx, cy, 0.66, 0.66, PODIUM + 2.75, PODIUM + 2.95, n, true)
+      // The capital: a flaring bell, four corner volutes and the abacus.
+      for (const a of [-1, 1]) for (const b of [-1, 1]) box(trim, cx + a * 0.56 - 0.17, cx + a * 0.56 + 0.17, cy + b * 0.52 - 0.17, cy + b * 0.52 + 0.17, ENT0 - 0.56, ENT0 - 0.22, 't')
       cyl(trim, cx, cy, 0.52, 0.74, ENT0 - 1.1, ENT0 - 0.22, n, false)
       box(trim, cx - 0.8, cx + 0.8, cy - 0.75, cy + 0.75, ENT0 - 0.22, ENT0, 't')
     } else cyl(trim, cx, cy, 0.6, 0.55, PODIUM, ENT0, n, false)
@@ -612,7 +715,7 @@ function build(detail: boolean) {
     const fw = faceOut([-11.2, 35.5], [9.9, 35.5], [0, 1])
     for (const k of [-6.05, 0, 6.05]) {
       const s = fp.at(AX + k)
-      fp.quad(door, s, 2.6, 0, 3.5, 0.06)
+      fp.quad(door, s, 2.6, 0.02, 3.5, 0.06)
       fp.arched(win, s, 2.6, 3.5, 3.5, 0.06)
       fp.archBand(trim, s, 2.6, 3.5, 0.35, 0.16)
       if (detail) {
@@ -636,80 +739,84 @@ function build(detail: boolean) {
     }
     rustication(fp, [-6.05, 0, 6.05].map((k): [number, number, number] => [fp.at(AX + k), 2.6 + 0.7, 5.2]))
   }
-  // The pediment: a triangular prism from the block wall to the front, its
-  // raking tops in copper, the tympanum recessed in the detail model.
+  // The pediment (u runs to the viewer's right, so towards -x).
   {
-    const W = PED_HALF, y0 = 35.5, y1 = 38.05, base = ENT1, cx = AX
-    const L: V3 = [cx - W, 0, base], R: V3 = [cx + W, 0, base], T: V3 = [cx, 0, PED]
-    const at = (p: V3, y: number): V3 => [p[0], y, p[2]]
-    const yf = detail ? 37.55 : 37.85
-    poly(trim, [at(L, yf), at(R, yf), at(T, yf)], [0, 1, 0])
-    // Raking cornices: slabs 0.55 thick along the slopes, front at y1.
-    const thick = 0.55, sl = (PED - base) / W
-    const up = 1 / Math.sqrt(1 + sl * sl)
-    for (const sg of [-1, 1]) {
-      const e: V3 = sg < 0 ? L : R
-      const nx = sg * sl * up, nz = up
-      const o0 = at(e, y0), o1 = at(T, y0), o2 = at(T, y1), o3 = at(e, y1)
-      const lift = (p: V3): V3 => [p[0] + nx * 0.02, p[1], p[2] + nz * 0.02]
-      // Copper top face.
-      poly(cu, [lift([o0[0], o0[1], o0[2] + thick / up]), lift([o1[0], o1[1], o1[2] + thick / up]), lift([o2[0], o2[1], o2[2] + thick / up]), lift([o3[0], o3[1], o3[2] + thick / up])], [nx, 0, nz])
-      // Front face of the raking cornice.
-      poly(trim, [o3, [o3[0], o3[1], o3[2] + thick / up], [o2[0], o2[1], o2[2] + thick / up], o2], [0, 1, 0])
-      // The cornice's underside, between the tympanum and the front.
-      if (detail) poly(trim, [at(e, yf), at(T, yf), o2, o3], [-nx, 0, -nz])
+    const P = (u: number, d: number, z: number): V3 => [AX - u, 35.5 + d, z]
+    const { top, inner } = pediment({ P, half: PED_HALF, apex: PED, base: GEI, back: 0, tymp: 1.75, bed: 2.4, corona: 3.0 })
+    // The stepped plinth on the apex, its top copper.
+    for (const [w, z0, z1, d0, d1] of [[1.5, PED - 0.7, PED + 0.22, 0.7, 2.7], [0.85, PED + 0.22, PED + 0.62, 0.9, 2.5]]) {
+      box(trim, AX - w, AX + w, 35.5 + d0, 35.5 + d1, z0, z1, 'tb')
+      box(cu, AX - w, AX + w, 35.5 + d0, 35.5 + d1, z0, z1, 'bnsew')
     }
-    // The pediment's back, seen over the lower middle roof from the south.
-    {
-      const h = thick / up
-      poly(trim, [at(L, y0), at(R, y0), [R[0], y0, R[2] + h], [T[0], y0, T[2] + h], [L[0], y0, L[2] + h]], [0, -1, 0])
-    }
-    // The end of each raking cornice, standing on the entablature.
-    for (const sg of [-1, 1]) {
-      const x = cx + sg * W
-      poly(trim, [[x, y0, base], [x, y1, base], [x, y1, base + thick / up], [x, y0, base + thick / up]], [sg, 0, 0])
-    }
-    // The horizontal cornice under the tympanum, the pediment's bottom over the overhang.
-    box(trim, cx - W, cx + W, y0, y1, base - 0.01, base + 0.25, 'b')
-    poly(trim, [[cx - W, y0, base - 0.01], [cx + W, y0, base - 0.01], [cx + W, y1, base - 0.01], [cx - W, y1, base - 0.01]], [0, 0, -1])
-    // A small acroterion block at the apex.
-    box(trim, cx - 0.45, cx + 0.45, y0 + 0.4, y1 - 0.4, PED + 0.25, PED + 0.95)
-    // The relief: the genius over the city ship, as bold masses.
-    const rf = yf + 0.04
+    // The relief (Garbers and Barlach): the genius leading the city ship, with
+    // rowers and a helmsman, sea people and reclining figures in the corners.
+    const Q = frameOn(P, 0, 1.8, GEI, 1, 0.62)
     if (detail) {
-      const ry = (x: number, z: number, w: number, h: number, d: number) => box(trim, x - w / 2, x + w / 2, rf, rf + d, z, z + h, 'bs')
-      ry(cx, base + 0.3, 6.2, 0.9, 0.35) // the ship's hull
-      ry(cx - 0.4, base + 1.2, 1.2, 2.4, 0.4) // its mast and sail
-      ry(cx + 0.9, base + 1.4, 1.5, 1.5, 0.45) // the genius
-      ry(cx + 0.9, base + 2.9, 0.55, 0.55, 0.4)
-      ry(cx + 2.4, base + 2.2, 2.2, 0.5, 0.3) // its wing
-      for (const sg of [-1, 1]) {
-        ry(cx + sg * 5.2, base + 0.3, 2.6, 0.75, 0.35) // reclining figures toward the corners
-        ry(cx + sg * 8.0, base + 0.3, 1.8, 0.45, 0.3)
-      }
+      // the sea under the ship
+      limb(Q, [[-9.0, 0.06], [-6, 0.14], [-2, 0.16], [2, 0.14], [6, 0.12], [9.0, 0.06]], [0.1, 0.2, 0.24, 0.24, 0.2, 0.1])
+      // the ship: hull, gunwale, the great curled prow
+      limb(Q, [[-0.9, 0.75], [0.6, 0.5], [2.4, 0.5], [4.2, 0.85]], [0.42, 0.5, 0.46, 0.2])
+      limb(Q, [[-1.2, 1.1], [0.8, 0.92], [2.6, 0.9], [4.5, 1.15]], [0.2, 0.16, 0.16, 0.12])
+      limb(Q, [[-0.7, 0.5], [-1.35, 1.0], [-1.45, 1.7], [-0.95, 2.1], [-0.6, 1.75]], [0.34, 0.42, 0.36, 0.26, 0.14])
+      // the genius over the prow: body and robe, arms forward, the wing sweeping back
+      limb(Q, [[0.35, 1.35], [0.15, 2.0], [-0.02, 2.75], [-0.05, 3.15]], [0.46, 0.4, 0.34, 0.2])
+      ball(Q, -0.12, 3.5, 0.27)
+      limb(Q, [[-0.15, 3.0], [-0.9, 2.75], [-1.7, 2.55]], [0.17, 0.13, 0.1])
+      limb(Q, [[0.1, 2.85], [0.9, 3.1], [1.9, 2.75], [2.9, 2.35]], [0.22, 0.34, 0.3, 0.08])
+      limb(Q, [[0.2, 2.55], [1.1, 2.6], [2.2, 2.2]], [0.2, 0.26, 0.08])
+      // three rowers
+      for (const [u, z] of [[0.95, 1.85], [1.75, 1.8], [2.6, 1.6]]) { ball(Q, u, z, 0.2); limb(Q, [[u + 0.12, 1.0], [u + 0.05, z - 0.22]], [0.3, 0.2]) }
+      // the helmsman leaning on his oar
+      limb(Q, [[4.5, 0.85], [4.25, 1.4], [3.95, 1.85]], [0.34, 0.3, 0.18])
+      ball(Q, 3.82, 2.12, 0.22)
+      limb(Q, [[4.05, 1.7], [3.5, 1.5], [3.2, 1.65]], [0.13, 0.1, 0.09])
+      limb(Q, [[2.75, 2.15], [4.9, 0.35]], [0.06, 0.1], 5)
+      // sea people left of the prow: a bearded swimmer and the surf round him
+      limb(Q, [[-2.2, 0.3], [-2.5, 1.0], [-2.75, 1.6]], [0.5, 0.42, 0.26])
+      ball(Q, -2.85, 1.95, 0.25)
+      limb(Q, [[-2.6, 1.4], [-3.4, 1.35], [-3.9, 0.9]], [0.17, 0.14, 0.1])
+      limb(Q, [[-3.4, 0.35], [-3.2, 0.95], [-3.5, 1.35]], [0.32, 0.26, 0.1])
+      // seated and reclining figures to the left corner
+      limb(Q, [[-4.5, 0.35], [-4.7, 0.95], [-4.6, 1.35]], [0.38, 0.34, 0.2])
+      ball(Q, -4.55, 1.68, 0.23)
+      limb(Q, [[-4.6, 1.2], [-5.3, 1.0], [-5.9, 1.15]], [0.15, 0.12, 0.09])
+      limb(Q, [[-4.8, 0.4], [-5.8, 0.65], [-6.5, 0.3]], [0.3, 0.24, 0.14])
+      limb(Q, [[-6.4, 0.3], [-7.2, 0.5], [-7.6, 0.72]], [0.22, 0.26, 0.15])
+      ball(Q, -7.75, 0.92, 0.18)
+      limb(Q, [[-7.6, 0.25], [-8.6, 0.25], [-9.3, 0.12]], [0.18, 0.16, 0.07])
+      // a winged sea creature and the crouching figures to the right corner
+      limb(Q, [[5.4, 0.3], [5.75, 0.85], [6.35, 1.75]], [0.36, 0.3, 0.06])
+      limb(Q, [[5.5, 0.7], [5.2, 1.25]], [0.3, 0.16])
+      ball(Q, 5.12, 1.5, 0.2)
+      limb(Q, [[7.0, 0.3], [6.8, 0.75], [6.95, 1.05]], [0.3, 0.26, 0.15])
+      ball(Q, 7.05, 1.25, 0.17)
+      limb(Q, [[7.1, 0.35], [8.0, 0.42], [9.2, 0.12]], [0.28, 0.2, 0.07])
     } else {
-      box(trim, cx - 3.1, cx + 3.1, rf, rf + 0.3, base + 0.3, base + 1.3, 'bs')
-      box(trim, cx - 0.2, cx + 1.6, rf, rf + 0.35, base + 1.3, base + 3.0, 'bs')
+      limb(Q, [[-9.0, 0.1], [-5.5, 0.5], [-4.4, 0.6], [-2.2, 0.9], [-1.2, 1.6]], [0.06, 0.45, 0.6, 0.75, 0.05])
+      limb(Q, [[-1.8, 0.8], [1.5, 0.6], [4.5, 1.0], [6.0, 0.6], [9.0, 0.1]], [0.05, 0.75, 0.75, 0.5, 0.06])
+      limb(Q, [[0.4, 1.2], [0.0, 2.6], [-0.1, 3.5]], [0.55, 0.42, 0.16])
+      limb(Q, [[0, 2.8], [1.4, 2.9], [2.9, 2.3]], [0.3, 0.36, 0.06])
     }
-  }
-  // Sculpture groups on the ends of the pediment's raking cornices.
-  {
-    const sl = (PED - ENT1) / PED_HALF, up = 1 / Math.sqrt(1 + sl * sl)
-    for (const sg of [-1, 1]) {
-      const cx = AX + sg * 9.7, cy = 36.75
-      const zc = ENT1 + (PED_HALF - 9.7) * sl + 0.55 / up // the raking cornice's top here
-      const z0 = zc + 0.25
-      box(trim, cx - 0.75, cx + 0.75, cy - 0.65, cy + 0.65, ENT1 + 0.25, z0, '')
+    // The winged seated figures on the slopes' lower ends, each on a plinth.
+    for (const g of [-1, 1]) {
+      const u = g * 9.75, z0 = top(u) + 0.42
+      box(trim, AX - u - 0.85, AX - u + 0.85, 35.5 + 0.55, 35.5 + 2.1, inner(u) + 0.3, z0, 'b')
+      const G = frameOn(P, u, 1.35, z0, g) // a runs outward from the axis, -b to the front (b changes side with g)
+      const q = (a: number, d: number, z: number): V3 => [a, -d * g, z]
+      const t = (pts: V3[], r: number[], n = SIDES) => tube(trim, G, pts, r, n)
+      t([q(0.1, 0, 0), q(0.1, 0, 0.55)], [0.5, 0.42]) // the rock it sits on
+      t([q(0.05, 0, 0.5), q(-0.08, 0.05, 1.05), q(-0.14, 0.08, 1.5)], [0.36, 0.33, 0.17])
+      lump(trim, G, q(-0.2, 0.12, 1.83), 0.22, SIDES, 1.15)
+      t([q(0.1, 0.1, 0.62), q(0.62, 0.3, 0.6), q(0.95, 0.3, 0.02)], [0.24, 0.18, 0.11]) // the outer leg down the slope
       if (detail) {
-        box(trim, cx - 0.55, cx + 0.55, cy - 0.4, cy + 0.4, z0, z0 + 0.9) // seated body
-        box(trim, cx - 0.32, cx + 0.32, cy - 0.25, cy + 0.25, z0 + 0.9, z0 + 1.75) // torso
-        box(trim, cx - 0.19, cx + 0.19, cy - 0.19, cy + 0.19, z0 + 1.75, z0 + 2.15) // head
-        box(trim, cx + sg * 0.05 - 0.11, cx + sg * 0.05 + 0.11, cy - 0.11, cy + 0.11, z0 + 1.6, z0 + 2.5) // raised arm
-        box(trim, cx - sg * 0.32 - sg * 0.85, cx - sg * 0.32, cy - 0.06, cy + 0.06, z0 + 0.9, z0 + 2.2) // wing
-        box(trim, cx + sg * 0.62 - 0.28, cx + sg * 0.62 + 0.28, cy - 0.3, cy + 0.3, z0, z0 + 0.65) // companion figure
-      } else {
-        box(trim, cx - 0.55, cx + 0.55, cy - 0.4, cy + 0.4, z0, z0 + 1.2)
-        box(trim, cx - 0.3, cx + 0.3, cy - 0.25, cy + 0.25, z0 + 1.2, z0 + 2.15)
+        t([q(0, 0.15, 0.62), q(0.1, 0.6, 0.6), q(0.05, 0.55, 0.02)], [0.24, 0.18, 0.11])
+        t([q(-0.3, 0.1, 1.4), q(-0.6, 0.35, 1.3), q(-0.85, 0.3, 1.62)], [0.13, 0.11, 0.08]) // both hands on the staff
+        t([q(0.1, 0.12, 1.4), q(-0.35, 0.45, 1.1), q(-0.82, 0.3, 1.15)], [0.13, 0.11, 0.08])
+        t([q(-0.78, 0.3, 0.02), q(-0.9, 0.3, 2.35)], [0.07, 0.05], 6)
+        lump(trim, G, q(-0.91, 0.3, 2.45), 0.13, 6)
+      }
+      for (const b of detail ? [-1, 1] : [1]) { // the wings, raised behind the shoulders
+        t([q(0.0, -0.18, 1.25), q(0.35, -0.3 - b * 0.16, 1.95), q(0.62, -0.32 - b * 0.2, 1.75), q(0.85, -0.32 - b * 0.2, 0.7)], [0.12, 0.26, 0.26, 0.05])
       }
     }
   }
@@ -723,6 +830,11 @@ function build(detail: boolean) {
         if (detail) f.archBand(trim, f.at(c + k), 0.9, 20.0, 0.12, 0.1)
       }
       if (detail) f.block(trim, s, 4.8, 18.5, 18.75, 0.12)
+      // the parapet's garlands between its corner blocks
+      if (detail) {
+        for (const k of [-1.55, 0, 1.55]) f.swag(trim, f.at(c + k), 1.4, 22.45, 0.35, 0.16)
+        for (const e of [0.35, f.L - 0.35]) f.block(trim, e, 0.62, 21.65, TOP - 0.1, 0.16, null)
+      }
       gfArch(f, s, 1.6)
       f1Rect(f, s)
       f2Rect(f, s)
@@ -784,35 +896,46 @@ function build(detail: boolean) {
         fR.block(trim, fR.at(yc + k), 1.4, 14.35, 15.0, 0.62, trim)
       }
     }
-    // The pediment over the risalit, from its front back 2.5 m, copper-roofed.
-    const x0 = 30.2, x1 = 32.7 + 0.5, half = 7.05 + 0.3, rise = 3.3, zb = E + 0.2
-    const A0: V3 = [x1, yc - half, zb], B0: V3 = [x1, yc + half, zb], C0: V3 = [x1, yc, zb + rise]
-    const A1: V3 = [x0, yc - half, zb], B1: V3 = [x0, yc + half, zb], C1: V3 = [x0, yc, zb + rise]
-    poly(trim, [A0, B0, C0], [1, 0, 0])
-    poly(trim, [A1, C1, B1], [-1, 0, 0])
-    const lift = (p: V3, sg: number): V3 => [p[0], p[1] + sg * 0.03, p[2] + 0.06]
-    poly(cu, [lift(A0, -1), lift(C0, -1), lift(C1, -1), lift(A1, -1)], [0, -rise, half])
-    poly(cu, [lift(C0, 1), lift(B0, 1), lift(B1, 1), lift(C1, 1)], [0, rise, half])
-    poly(cu, [lift(A0, -1), lift(A1, -1), A1, A0], [0, -1, 0])
-    poly(cu, [lift(B1, 1), lift(B0, 1), B0, B1], [0, 1, 0])
-    // The arms between two lions, and the three statues on the pediment.
-    const xr = x1 + 0.04
+    // The pediment over the risalit on the main cornice, its roof running 3 m back.
+    const P = (u: number, d: number, z: number): V3 => [32.7 + d, yc + u, z]
+    const zb = E + 0.14, half = 7.5
+    const { top } = pediment({ P, half, apex: PEDE, base: zb, back: -2.6, tymp: -0.1, bed: 0.35, corona: 0.72 })
+    // The arms of Altona under a mural crown between two lions.
+    const Q = frameOn(P, 0, -0.06, zb, 1, 0.75)
     if (detail) {
-      box(trim, xr, xr + 0.3, yc - 0.65, yc + 0.65, zb + 0.35, zb + 2.0, 'w') // shield
-      box(trim, xr, xr + 0.25, yc - 0.45, yc + 0.45, zb + 2.0, zb + 2.6, 'w') // mural crown
-      for (const sg of [-1, 1]) {
-        box(trim, xr, xr + 0.35, yc + sg * 1.1 - 0.55 + sg * 0.55, yc + sg * 2.2 + sg * 0.55, zb + 0.3, zb + 1.05, 'w') // lion body
-        box(trim, xr, xr + 0.4, yc + sg * 1.0 - 0.3, yc + sg * 1.0 + 0.3, zb + 1.0, zb + 1.7, 'w') // lion head
+      box(trim, 32.6, 32.98, yc - 0.55, yc + 0.55, zb + 0.35, zb + 1.5, 'w') // the shield
+      limb(Q, [[0, 0.5], [0, 0.05]], [0.5, 0.1])
+      for (const a of [-1, 1]) limb(Q, [[a * 0.65, 0.4], [a * 0.75, 1.0], [a * 0.6, 1.5]], [0.17, 0.2, 0.12]) // its scrolls
+      limb(Q, [[0, 1.5], [0, 1.75], [0, 2.0]], [0.36, 0.3, 0.38]) // the crown
+      for (const a of [-1, 1]) {
+        limb(Q, [[a * 1.15, 0.4], [a * 1.6, 0.55], [a * 2.5, 0.42], [a * 3.1, 0.3]], [0.2, 0.36, 0.34, 0.22]) // the lion lying
+        limb(Q, [[a * 1.75, 0.6], [a * 1.6, 1.25]], [0.42, 0.36]) // chest and mane
+        ball(Q, a * 1.55, 1.5, 0.34)
+        limb(Q, [[a * 1.5, 0.7], [a * 1.0, 0.35]], [0.17, 0.14])
+        limb(Q, [[a * 3.1, 0.3], [a * 3.8, 0.2], [a * 4.4, 0.35]], [0.1, 0.07, 0.05], 6) // the tail
       }
-    } else box(trim, xr, xr + 0.25, yc - 2.4, yc + 2.4, zb + 0.35, zb + 1.5, 'w')
-    for (const [yy, zz] of [[yc, zb + rise], [yc - half + 0.5, zb], [yc + half - 0.5, zb]]) {
-      const cx = x1 - 0.45
-      box(trim, cx - 0.4, cx + 0.4, yy - 0.4, yy + 0.4, zz + 0.07, zz + 0.6)
-      if (detail) {
-        box(trim, cx - 0.28, cx + 0.28, yy - 0.3, yy + 0.3, zz + 0.6, zz + 1.6)
-        box(trim, cx - 0.16, cx + 0.16, yy - 0.16, yy + 0.16, zz + 1.6, zz + 1.95)
-        box(trim, cx - 0.1, cx + 0.1, yy + 0.25, yy + 0.45, zz + 1.2, zz + 2.1)
-      } else box(trim, cx - 0.28, cx + 0.28, yy - 0.3, yy + 0.3, zz + 0.6, zz + 1.9)
+    } else {
+      limb(Q, [[0, 0.1], [0, 1.0], [0, 2.0]], [0.4, 0.75, 0.3])
+      for (const a of [-1, 1]) limb(Q, [[a * 1.4, 1.7], [a * 1.7, 0.75], [a * 3.4, 0.25]], [0.2, 0.5, 0.15])
+    }
+    // On the slopes: the shell-crowned mask at the apex, putti bearing a mural
+    // crown at both ends.
+    for (const u of [0, -(half - 0.55), half - 0.55]) {
+      const z0 = top(u) + (u ? 0.32 : 0.25), w = u ? 0.48 : 0.75
+      box(trim, 32.7 - 0.55, 32.7 + 0.45, yc + u - w, yc + u + w, top(u) - 0.45, z0, 'b')
+      const G = frameOn(P, u, -0.05, z0)
+      if (!u) {
+        tube(trim, G, [[-0.7, 0, 0.16], [0, 0, 0.3], [0.7, 0, 0.16]], [0.14, 0.3, 0.14], SIDES) // the foliage at its foot
+        tube(trim, G, [[0, 0.16, 1.05], [0, -0.16, 1.05]], [0.66, 0.6], detail ? 12 : 8) // the shell
+        if (detail) lump(trim, G, [0, -0.2, 0.9], 0.36, 8, 1.15)
+      } else if (detail) {
+        for (const a of [-1, 1]) {
+          tube(trim, G, [[a * 0.26, 0, 0], [a * 0.28, 0, 0.5], [a * 0.18, 0, 0.95]], [0.12, 0.16, 0.15], 7)
+          lump(trim, G, [a * 0.2, -0.05, 1.18], 0.15, 7)
+          tube(trim, G, [[a * 0.2, 0, 0.95], [a * 0.42, 0, 1.2], [a * 0.22, 0, 1.48]], [0.07, 0.06, 0.05], 6)
+        }
+        tube(trim, G, [[0, 0, 1.35], [0, 0, 1.5], [0, 0, 1.78]], [0.22, 0.3, 0.36], 8)
+      } else tube(trim, G, [[0, 0, 0], [0, 0, 0.9], [0, 0, 1.3], [0, 0, 1.75]], [0.36, 0.3, 0.2, 0.36], 6)
     }
   }
 
@@ -869,7 +992,7 @@ function build(detail: boolean) {
       fB.arched(win, fB.at(cxL + k), 1.4, LG0 + 0.6, 9.4)
       if (detail) fB.archBand(trim, fB.at(cxL + k), 1.4, 9.4, 0.15, 0.1)
       // The ground floor's three arched doors under the loggia.
-      fL.quad(door, fL.at(cxL + k), 1.7, 0, 3.6, 0.06)
+      fL.quad(door, fL.at(cxL + k), 1.7, 0.02, 3.6, 0.06)
       fL.arched(win, fL.at(cxL + k), 1.7, 3.6, 3.6, 0.06)
       fL.archBand(trim, fL.at(cxL + k), 1.7, 3.6, 0.25, 0.14)
     }

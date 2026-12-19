@@ -22,13 +22,14 @@
  * What makes it the south Deichtorhalle, and how each is drawn
  * 1. A cross plan: a high gabled nave (ridge along x) crossed by an equally
  *    high transept, with four lower gabled corner pavilions, all under
- *    dark grey slate with bell-cast (mansard-like) feet.
+ *    dark grey slate, steeper at the foot (a kinked, mansard-like profile).
  * 2. The square lantern over the crossing: a dark bronze-copper body with
  *    three windows a side under a flared skirt and a tall pyramid.
  * 3. Brick gables with stepped ("staircase") glazing: the two big nave
  *    gables flush with the x fronts, the four pavilion gables and the two
- *    set-back transept gables on the y fronts; white coping and white
- *    kneeler caps.
+ *    set-back transept gables on the y fronts; one continuous white coping
+ *    band up each gable, mitred at every kink, under a thin dark verge,
+ *    on white kneelers.
  * 4. The y fronts: two pavilion gables with big green doors under copper
  *    canopies, the low glazed-roof middle between them with the transept
  *    gable behind.
@@ -36,7 +37,7 @@
  *    lights under a copper canopy, big doors either side.
  * Detail model adds: the mullions and transoms of every stepped window,
  *   white window frames, the entrance pilasters, the lantern's louvres and
- *   corner posts, ridge caps, a brick plinth course, canopy brackets.
+ *   corner posts, a brick plinth course.
  * Left out: the lettering, the reliefs on the entrance pilasters, banners,
  *   the 2023-26 scaffold.
  *
@@ -111,7 +112,7 @@
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { D, arcPts, box, coping, extrude, hipRoof, mirrorProfile, poly, shift, wallFace, type WallFace, type XY } from './hamburg-deichtorhallen-nord'
+import { D, box, canopy, coping, extrude, hipRoof, mirrorProfile, poly, shift, wallFace, type WallFace, type XY } from './hamburg-deichtorhallen-nord'
 
 const L = 2.8 // facade datum above the lowest terrain point
 const z = (h: number) => h + L
@@ -119,10 +120,17 @@ const lift = (p: XY[]): XY[] => p.map(([u, h]) => [u, h === 0 ? 0 : h + L])
 
 const XE = 23.1, YE = 25.65
 const RIDGE = 16.5
-const NAVE_H: XY[] = [[11.5, 0], [11.5, 9.2], [11.1, 10.2], [10.3, 10.9], [9.2, 11.3], [0, RIDGE]]
-const TRAN_H: XY[] = [[6.7, 0], [6.7, 9.6], [6.4, 10.6], [5.8, 11.4], [5.0, 12.0], [0, RIDGE]]
-const PAV_H: XY[] = [[7.1, 0], [7.1, 5.4], [6.9, 6.7], [6.3, 7.8], [5.4, 8.5], [4.6, 8.8], [0, 12.0]]
+const NAVE_H: XY[] = [[11.5, 0], [11.5, 6.0], [10.9, 8.2], [8.9, 10.7], [0, RIDGE]]
+const TRAN_H: XY[] = [[6.7, 0], [6.7, 6.9], [6.2, 8.9], [4.9, 11.2], [0, RIDGE]]
+const PAV_H: XY[] = [[7.1, 0], [7.1, 5.4], [6.5, 6.9], [4.7, 8.8], [0, 12.0]]
+/** The white copings' lower edges, a point for each section point above the wall. */
+const NAVE_I: XY[] = [[10.85, 6.0], [10.3, 7.95], [8.66, 10.25], [0, 15.9]]
+const TRAN_I: XY[] = [[6.2, 6.9], [5.72, 8.75], [4.5, 10.9], [0, 15.82]]
+const PAV_I: XY[] = [[6.5, 5.4], [6.02, 6.65], [4.5, 8.35], [0, 11.45]]
+const up = (h: XY[]): XY[] => h.map(([u, v]) => [u, z(v)])
 const NAVE = lift(mirrorProfile(NAVE_H)), TRAN = lift(mirrorProfile(TRAN_H)), PAV = lift(mirrorProfile(PAV_H))
+/** The gables' dark metal verge folds 0.7 m back onto the slate. */
+const VERGE = { d: 0.18, back: 0.7, raise: 0.12 }
 const PAV_X = 15.4, PAV_IN = 6.0, TY = 15.7, MID = 8.3, MID_EAVE = 5.6, MID_TOP = 6.4
 
 function build(detail: boolean) {
@@ -138,7 +146,7 @@ function build(detail: boolean) {
   // The low middles between the pavilions, in front of the transept gables.
   for (const sy of [-1, 1]) {
     const P = (x: number, u: number, h: number): V3 => [x, sy * u, h]
-    const prof: XY[] = [[11.5, 0], [YE, 0], [YE, z(MID_EAVE)], [TY, z(MID_TOP)], [11.5, z(MID_TOP)]]
+    const prof: XY[] = [[10.9, 0], [YE, 0], [YE, z(MID_EAVE)], [TY, z(MID_TOP)], [10.9, z(MID_TOP)]]
     for (let i = 0; i < prof.length; i++) {
       const [u0, h0] = prof[i], [u1, h1] = prof[(i + 1) % prof.length]
       if (h0 === 0 && h1 === 0) continue
@@ -207,16 +215,16 @@ function build(detail: boolean) {
   // ----- the nave gables (x fronts) ------------------------------------------------------
   for (const sx of [-1, 1]) {
     const f = wallFace(sx > 0 ? 'x+' : 'x-', sx * XE)
-    coping(f, trim, NAVE, 0, 0.5)
-    for (const u of [-1, 1]) f.block(trim, u * 11.5 - 0.6 * u - 0.45, u * 11.5 - 0.6 * u + 0.45, z(8.6), z(9.2), 0.25)
-    f.block(trim, -10.9, 10.9, z(5.2), z(5.6), 0.16)
-    stepped(f, 0, 1.5, z(5.85), [z(14.6), z(14.0), z(13.3), z(12.6), z(11.8), z(11.0)])
+    coping(f, trim, copper, up(NAVE_H.slice(1)), up(NAVE_I), 0, VERGE)
+    for (const u of [-1, 1]) f.block(trim, u * 11.1 - 0.48, u * 11.1 + 0.48, z(5.55), z(6.0), 0.3, '')
+    f.block(trim, -10.6, 10.6, z(5.2), z(5.6), 0.16, '')
+    stepped(f, 0, 1.5, z(5.85), [z(14.7), z(14.0), z(13.1), z(12.2), z(11.2), z(9.9)])
     // entrance bay: white pilasters, four tall lights, copper canopy over
     f.block(trim, -3.0, 3.0, 0, z(4.7), 0.1)
     const g = wallFace(sx > 0 ? 'x+' : 'x-', sx * (XE + 0.1))
     for (const s of [-2.1, -0.7, 0.7, 2.1]) g.rect(win, s - 0.5, s + 0.5, z(0.6), z(4.3))
     if (detail) for (const s of [-2.8, -1.4, 0, 1.4, 2.8]) g.block(trim, s - 0.17, s + 0.17, z(0.3), z(4.6), 0.18)
-    f.block(copper, -3.4, 3.4, z(4.75), z(5.15), 1.1)
+    canopy(f, copper, -3.5, 3.5, z(4.75), z(5.95), 1.3)
     // doors either side
     for (const s of [-7.3, 7.3]) {
       f.rect(copper, s - 1.8, s + 1.8, z(0), z(4.1), detail ? 0.14 : D)
@@ -239,37 +247,26 @@ function build(detail: boolean) {
     const f = wallFace(sy > 0 ? 'y+' : 'y-', sy * YE)
     for (const sx of [-1, 1]) {
       const xc = sx * PAV_X
-      coping(f, trim, PAV, xc, 0.4)
-      for (const u of [-1, 1]) f.block(trim, xc + u * 6.65 - 0.45, xc + u * 6.65 + 0.45, z(4.9), z(5.5), 0.22)
-      f.block(trim, xc - 6.4, xc + 6.4, z(4.2), z(4.55), 0.16)
-      stepped(f, xc, 1.08, z(4.75), [z(10.3), z(9.8), z(9.3), z(8.6), z(7.9)])
+      coping(f, trim, copper, up(PAV_H.slice(1)), up(PAV_I), xc, VERGE)
+      for (const u of [-1, 1]) f.block(trim, xc + u * 6.7 - 0.45, xc + u * 6.7 + 0.45, z(4.95), z(5.4), 0.28, '')
+      f.block(trim, xc - 6.2, xc + 6.2, z(4.2), z(4.55), 0.16, '')
+      stepped(f, xc, 1.08, z(4.75), [z(10.4), z(9.7), z(9.0), z(8.3), z(7.5)])
       f.rect(copper, xc - 2.8, xc + 2.8, z(0), z(3.6), detail ? 0.14 : D)
-      f.block(copper, xc - 3.4, xc + 3.4, z(3.75), z(4.05), 1.0)
+      canopy(f, copper, xc - 3.4, xc + 3.4, z(3.75), z(5.2), 1.5)
       if (detail) {
         f.block(brick, xc - 7.0, xc - 2.9, 0, z(0.5), 0.08)
         f.block(brick, xc + 2.9, xc + 7.0, 0, z(0.5), 0.08)
       }
     }
     // the low middle front
-    f.block(trim, -MID + 0.02, MID - 0.02, z(MID_EAVE - 0.4), z(MID_EAVE), 0.16)
+    f.block(trim, -MID + 0.16, MID - 0.16, z(MID_EAVE - 0.4), z(MID_EAVE), 0.16)
     f.rect(copper, -2.75, 2.75, z(0), z(3.7), detail ? 0.14 : D)
     f.rect(trim, -2.6, 2.6, z(4.2), z(4.9))
     if (detail) for (const s of [-5.6, 5.6]) f.rect(trim, s - 1.2, s + 1.2, z(1.6), z(3.8))
     // the transept gable behind
     const t = wallFace(sy > 0 ? 'y+' : 'y-', sy * TY)
-    coping(t, trim, TRAN, 0, 0.45)
-    stepped(t, 0, 1.1, z(MID_TOP + 0.5), [z(14.0), z(13.5), z(12.9), z(12.0), z(10.6)])
-  }
-
-  // ----- ridge caps (detail) -----------------------------------------------------------
-  if (detail) {
-    const w = 0.16, hz = z(RIDGE)
-    for (const [a, b] of [[-XE, -3.2], [3.2, XE]]) {
-      poly(slate, [[a, -w, hz - 0.12], [b, -w, hz - 0.12], [b, 0, hz + 0.12], [a, 0, hz + 0.12]], [0, -1, 1])
-      poly(slate, [[a, w, hz - 0.12], [b, w, hz - 0.12], [b, 0, hz + 0.12], [a, 0, hz + 0.12]], [0, 1, 1])
-      poly(slate, [[-w, a, hz - 0.12], [-w, b, hz - 0.12], [0, b, hz + 0.12], [0, a, hz + 0.12]].map(([x, y, q]): V3 => [x, Math.max(-TY, Math.min(TY, y)), q]), [-1, 0, 1])
-      poly(slate, [[w, a, hz - 0.12], [w, b, hz - 0.12], [0, b, hz + 0.12], [0, a, hz + 0.12]].map(([x, y, q]): V3 => [x, Math.max(-TY, Math.min(TY, y)), q]), [1, 0, 1])
-    }
+    coping(t, trim, copper, up(TRAN_H.slice(1)), up(TRAN_I), 0, VERGE)
+    stepped(t, 0, 1.1, z(MID_TOP + 0.5), [z(14.2), z(13.2), z(12.1), z(11.0), z(9.6)])
   }
 
   const parts = { brick, trim, slate, copper, win, glass }
