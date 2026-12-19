@@ -1,0 +1,166 @@
+{
+  "id": "wismar-nikolaikirche",
+  "detail": "models/wismar-nikolaikirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick-gothic",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Wismar's brick Gothic basilica of the 14th and 15th centuries, with a 37 m nave on flying buttresses, a glazed figure gable and a saddle-roofed tower that lost its spire in 1703.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wismar-St-Nikolai-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-St-Nikolai-02.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar Marienkirche Panorama Nikolaikirche zoom",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Marienkirche_Panorama_Nikolaikirche_zoom.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Nikolai Wismar 2026a",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nikolai_Wismar_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "St. Nikolai Wismar 2026c",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nikolai_Wismar_2026c.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "St. Nikolai Wismar 2026d",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nikolai_Wismar_2026d.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "St Nicholas church in Wismar (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Nicholas_church_in_Wismar_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-8386",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-8386.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, St. Nikolai, Außenansicht 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_St._Nikolai,_Au%C3%9Fenansicht_2.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St Nicholas church in Wismar (28)",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Nicholas_church_in_Wismar_(28).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, St.-Nikolai-Kirche (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_St.-Nikolai-Kirche_(01).jpg",
+      "author": "Puusterke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, St.-Nikolai-Kirche (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_St.-Nikolai-Kirche_(02).jpg",
+      "author": "Puusterke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, Südgiebel der Nikolaikirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_S%C3%BCdgiebel_der_Nikolaikirche.jpg",
+      "author": "Rolf Kranz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Nikolai Turm + Querhaus v S917",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Nikolai_Turm_%2B_Querhaus_v_S917.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Nikolaiturm v SW927",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Nikolaiturm_v_SW927.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Nikolaiturm unt SW-Ecke928",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Nikolaiturm_unt_SW-Ecke928.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Nicolai in Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nicolai_in_Wismar.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9157",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9157.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nikolaikirche Wismar 2021 002",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Wismar_2021_002.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nikolaikirche Wismar 2021 004",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Wismar_2021_004.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto (ADV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (DOM1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Nikolaikirche (Wismar) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Nikolaikirche_(Wismar)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/wismar-nikolaikirche.glb",
+  "source": "generators/wismar-nikolaikirche.ts"
+}
