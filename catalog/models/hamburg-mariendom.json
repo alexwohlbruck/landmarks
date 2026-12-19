@@ -1,0 +1,120 @@
+{
+  "id": "hamburg-mariendom",
+  "file": "models/hamburg-mariendom.glb",
+  "detail": "models/hamburg-mariendom.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-mariendom.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "cathedral",
+    "neo-romanesque",
+    "brick",
+    "spire",
+    "tower",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "External view of Mariendom, Hamburg 01-07",
+      "url": "https://commons.wikimedia.org/wiki/File:External_view_of_Mariendom,_Hamburg_02.jpg",
+      "author": "John Samuel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domkirche St. Marien in Hamburg-St. Georg Ansicht Südost",
+      "url": "https://commons.wikimedia.org/wiki/File:Domkirche_St._Marien_in_Hamburg-St._Georg_Ansicht_S%C3%BCdost.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domkirche St. Marien in Hamburg-St. Georg Seitenansicht Süd, Am Mariendom 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Domkirche_St._Marien_in_Hamburg-St._Georg_Seitenansicht_S%C3%BCd,_Am_Mariendom_1.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domkirche St. Marien in Hamburg-St. Georg Chor",
+      "url": "https://commons.wikimedia.org/wiki/File:Domkirche_St._Marien_in_Hamburg-St._Georg_Chor.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domkirche St. Marien in Hamburg-St. Georg Kirchenschiff Nordseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Domkirche_St._Marien_in_Hamburg-St._Georg_Kirchenschiff_Nordseite.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Am Mariendom, St. Marien-Dom von Südosten-0001",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Mariendom,_St._Marien-Dom_von_S%C3%BCdosten-0001.jpg",
+      "author": "Jautaealis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Am Mariendom, St. Marien-Dom von Südosten-0002",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Mariendom,_St._Marien-Dom_von_S%C3%BCdosten-0002.jpg",
+      "author": "Jautaealis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domsakristei und Apsis",
+      "url": "https://commons.wikimedia.org/wiki/File:Domsakristei_und_Apsis.jpg",
+      "author": "GeoTrinity",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon - Highflyer DSCF7747",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_-_Highflyer_DSCF7747.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Phb dt 8250 Dom St Marien",
+      "url": "https://commons.wikimedia.org/wiki/File:Phb_dt_8250_Dom_St_Marien.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg Kathedrale St. Maria Front 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Kathedrale_St._Maria_Front_2.JPG",
+      "author": "Zairon",
+      "license": "CC0"
+    },
+    {
+      "title": "LGV Hamburg orthophoto (DOP 2024) and LoD2-DE heights",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap: Domkirche Sankt Marien and its building parts",
+      "url": "https://www.openstreetmap.org/way/362942071",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "St. Marien-Dom (Hamburg), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/St._Marien-Dom_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

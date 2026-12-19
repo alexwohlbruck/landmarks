@@ -1,0 +1,93 @@
+{
+  "id": "hamburg-kattwykbruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "lift-bridge",
+    "truss-bridge",
+    "harbour"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/hamburg-kattwykbruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q14552136",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kattwykbrücke Hamburg 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kattwykbr%C3%BCcke_Hamburg_1.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Kattwykbrücke Hamburg 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kattwykbr%C3%BCcke_Hamburg_2.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Kattwykbrücke Hamburg 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kattwykbr%C3%BCcke_Hamburg_3.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Kattwykbrücke Hamburg 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kattwykbr%C3%BCcke_Hamburg_4.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Kattwykbrücke Hamburg 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kattwykbr%C3%BCcke_Hamburg_5.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Kattwykbrücke (Hamburg).1.phb.ajb.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kattwykbr%C3%BCcke_(Hamburg).1.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Kattwykbrücke (Hamburg).Mittelteil.phb.ajb.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kattwykbr%C3%BCcke_(Hamburg).Mittelteil.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Kattwykbrücke.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kattwykbr%C3%BCcke.jpg",
+      "author": "Bernhard Diener",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kattwykbrücke",
+      "url": "https://www.flickr.com/photos/76254519@N08/52023258197",
+      "author": "greenoid",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Digitale Orthophotos (DOP) 2024 Hamburg",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "file": "models/hamburg-kattwykbruecke.glb",
+  "source": "generators/hamburg-kattwykbruecke.ts"
+}

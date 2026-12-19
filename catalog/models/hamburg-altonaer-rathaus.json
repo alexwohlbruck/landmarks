@@ -1,0 +1,135 @@
+{
+  "id": "hamburg-altonaer-rathaus",
+  "file": "models/hamburg-altonaer-rathaus.glb",
+  "detail": "models/hamburg-altonaer-rathaus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-altonaer-rathaus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "historic",
+    "neo-renaissance",
+    "courtyard"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Das Rathaus von Altona",
+      "url": "https://commons.wikimedia.org/wiki/File:Das_Rathaus_von_Altona.jpg",
+      "author": "Nico505Hamburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altonaer Rathaus am Platz der Republik",
+      "url": "https://commons.wikimedia.org/wiki/File:Altonaer_Rathaus_am_Platz_der_Republik.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Altona DS333n",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Altona_DS333n.jpg",
+      "author": "AltSylt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Altona DS335n",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Altona_DS335n.jpg",
+      "author": "AltSylt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Altona DS329n",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Altona_DS329n.jpg",
+      "author": "AltSylt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2020-12-30-Altonaer-Rathaus-Klopstockstr-Bezirksamt-Hamburg-Altona",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-12-30-Altonaer-Rathaus-Klopstockstr-Bezirksamt-Hamburg-Altona.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altonaer Rathaus 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Altonaer_Rathaus_1.jpg",
+      "author": "Kevin Kurek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg ratusz Altony",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_ratusz_Altony.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altonaer Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Altonaer_Rathaus.jpg",
+      "author": "Dennis Mielke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Altona",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Altona.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Altona Rathaus E Pediment 8523 201802",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Altona_Rathaus_E_Pediment_8523_201802.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hh-AltonaRathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-AltonaRathaus.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg - Altona (15350319400)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Altona_(15350319400).jpg",
+      "author": "Ştefan Jurcă",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rathaus - panoramio (54)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_-_panoramio_(54).jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Altona Rathaus",
+      "url": "https://www.flickr.com/photos/83248192@N00/113464971",
+      "author": "HamburgerJung",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Altonaer Rathaus zu Altonale",
+      "url": "https://www.flickr.com/photos/85574751@N00/19405658446",
+      "author": "www.sommer-in-hamburg.de",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV, Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0)",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

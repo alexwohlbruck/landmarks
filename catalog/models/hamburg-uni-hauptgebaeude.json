@@ -1,0 +1,123 @@
+{
+  "id": "hamburg-uni-hauptgebaeude",
+  "file": "models/hamburg-uni-hauptgebaeude.glb",
+  "detail": "models/hamburg-uni-hauptgebaeude.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-uni-hauptgebaeude.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "dome",
+    "historic",
+    "neo-baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Uni Hamburg Edmund-Siemers-Allee 1 Hauptgebäude",
+      "url": "https://commons.wikimedia.org/wiki/File:Uni_Hamburg_Edmund-Siemers-Allee_1_Hauptgeb%C3%A4ude.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universität Hamburg Hauptgebäude Edmund-Siemers-Allee 1 in Rotherbaum (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Hamburg_Hauptgeb%C3%A4ude_Edmund-Siemers-Allee_1_in_Rotherbaum_(1).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universität Hamburg Hauptgebäude Edmund-Siemers-Allee 1 in Rotherbaum (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Hamburg_Hauptgeb%C3%A4ude_Edmund-Siemers-Allee_1_in_Rotherbaum_(2).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universität Hamburg Hauptgebäude Edmund-Siemers-Allee 1 in Rotherbaum (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Hamburg_Hauptgeb%C3%A4ude_Edmund-Siemers-Allee_1_in_Rotherbaum_(3).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universität Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Hamburg.jpg",
+      "author": "Jean11",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon DSCF0778",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_DSCF0778.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon DSCF0784",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_DSCF0784.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Vorlesungsgebäude der Uni - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Vorlesungsgeb%C3%A4ude_der_Uni_-_panoramio.jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Vorlesungsgebäude(hinten) - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Vorlesungsgeb%C3%A4ude(hinten)_-_panoramio.jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Universität Hamburg MHaverkamp 2023 20230306 145108",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Hamburg_MHaverkamp_2023_20230306_145108.jpg",
+      "author": "MichaelHaverkamp",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vorlesungsgebäude am Hamburger Dammtorbahnhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Vorlesungsgeb%C3%A4ude_am_Hamburger_Dammtorbahnhof.jpg",
+      "author": "Minderbinder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg uniwersytet glowny gmach",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_uniwersytet_glowny_gmach.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universität Hamburg - Edifici principal (36673950790)",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Hamburg_-_Edifici_principal_(36673950790).jpg",
+      "author": "Teresa Grau Ros",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hamburg - Universität 1201",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Universit%C3%A4t_1201.JPG",
+      "author": "Phyrexian",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LGV Hamburg DOP 2024 (orthophoto)",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

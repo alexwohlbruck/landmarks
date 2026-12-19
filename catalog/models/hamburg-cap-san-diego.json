@@ -1,0 +1,81 @@
+{
+  "id": "hamburg-cap-san-diego",
+  "file": "models/hamburg-cap-san-diego.glb",
+  "detail": "models/hamburg-cap-san-diego.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-cap-san-diego.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "other",
+  "tags": [
+    "ship",
+    "museum-ship",
+    "cargo-ship",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cap San Diego IMO 5060794 G Hamburg 08-05-2026 (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cap_San_Diego_IMO_5060794_G_Hamburg_08-05-2026_(1).jpg",
+      "author": "Wolfgang Fricke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Cap San Diego IMO 5060794 G Hamburg 09-05-2025 (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cap_San_Diego_IMO_5060794_G_Hamburg_09-05-2025_(1).jpg",
+      "author": "Wolfgang Fricke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Cap San Diego - Hamburg 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Cap_San_Diego_-_Hamburg_01.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cap San Diego - Hamburg 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Cap_San_Diego_-_Hamburg_02.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cap San Diego (ship, 1962) in Hamburg, 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Cap_San_Diego_(ship,_1962)_in_Hamburg,_2022.jpg",
+      "author": "Tdn70",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cap San Diego im Hafen",
+      "url": "https://commons.wikimedia.org/wiki/File:Cap_San_Diego_im_Hafen.jpg",
+      "author": "TeKappa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cap San Diego",
+      "url": "https://de.wikipedia.org/wiki/Cap_San_Diego",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

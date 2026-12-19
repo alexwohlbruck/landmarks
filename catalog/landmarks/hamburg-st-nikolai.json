@@ -1,0 +1,21 @@
+{
+  "id": "hamburg-st-nikolai",
+  "name": "Mahnmal St. Nikolai",
+  "model": "hamburg-st-nikolai",
+  "place": "hamburg",
+  "lng": 9.991131,
+  "lat": 53.547511,
+  "bearing": 357.7,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q425622",
+  "replaces": [
+    "way/110332499",
+    "way/313041226",
+    "way/313041227",
+    "way/380562777",
+    "way/380562775",
+    "way/380563892",
+    "relation/2093989"
+  ]
+}

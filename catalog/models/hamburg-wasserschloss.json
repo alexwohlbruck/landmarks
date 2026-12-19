@@ -1,0 +1,88 @@
+{
+  "id": "hamburg-wasserschloss",
+  "file": "models/hamburg-wasserschloss.glb",
+  "detail": "models/hamburg-wasserschloss.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-wasserschloss.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "historicism",
+    "brick",
+    "restaurant",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg, Speicherstadt, Wasserschloss -- 2016 -- 2951",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Wasserschloss_--_2016_--_2951.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, Speicherstadt, Wasserschloss -- 2016 -- 2971",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Wasserschloss_--_2016_--_2971.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, Speicherstadt, Wasserschloss -- 2016 -- 3265-71",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Wasserschloss_--_2016_--_3265-71.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, Speicherstadt, Wasserschloss -- 2016 -- 3223-9",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Wasserschloss_--_2016_--_3223-9.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, Speicherstadt, Wasserschloss -- 2016 -- 3301",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Wasserschloss_--_2016_--_3301.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserschloss - Hamburg 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss_-_Hamburg_01.jpg",
+      "author": "H. Zell",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wasserschloss - Hamburg 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss_-_Hamburg_02.jpg",
+      "author": "H. Zell",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wasserschloss (Hamburg)-msu-0691-",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss_(Hamburg)-msu-0691-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

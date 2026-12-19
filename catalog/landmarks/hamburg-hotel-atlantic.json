@@ -1,0 +1,17 @@
+{
+  "id": "hamburg-hotel-atlantic",
+  "name": "Hotel Atlantic",
+  "model": "hamburg-hotel-atlantic",
+  "place": "hamburg",
+  "lng": 10.004963,
+  "lat": 53.557067,
+  "bearing": 56.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q873918",
+  "replaces": [
+    "relation/15096387",
+    "way/643496803",
+    "way/643496802"
+  ]
+}

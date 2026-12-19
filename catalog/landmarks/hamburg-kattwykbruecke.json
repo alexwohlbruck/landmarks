@@ -1,0 +1,17 @@
+{
+  "id": "hamburg-kattwykbruecke",
+  "name": "Kattwykbrücke",
+  "model": "hamburg-kattwykbruecke",
+  "place": "hamburg",
+  "lng": 9.9517386,
+  "lat": 53.4943302,
+  "bearing": 65.28,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q14552136",
+  "replaces": [
+    "way/610529301",
+    "way/473419217",
+    "way/473419218"
+  ]
+}

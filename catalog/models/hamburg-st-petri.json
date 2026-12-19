@@ -1,0 +1,113 @@
+{
+  "id": "hamburg-st-petri",
+  "file": "models/hamburg-st-petri.glb",
+  "detail": "models/hamburg-st-petri.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-st-petri.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick-gothic",
+    "gothic-revival",
+    "spire",
+    "tower",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Petrikirche Hamburg 2022 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_Hamburg_2022_07.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Petrikirche Hamburg 2022 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_Hamburg_2022_05.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Petrikirche Hamburg 2022 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche_Hamburg_2022_01.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sankt.Petri.Suedansicht.Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sankt.Petri.Suedansicht.Hamburg.jpg",
+      "author": "Membeth",
+      "license": "CC0"
+    },
+    {
+      "title": "St. Petri (Hamburg-Altstadt).hf.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Petri_(Hamburg-Altstadt).hf.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Phb dt 8278 St Petri",
+      "url": "https://commons.wikimedia.org/wiki/File:Phb_dt_8278_St_Petri.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20230318 St. Petri Hamburg 02",
+      "url": "https://commons.wikimedia.org/wiki/File:20230318_St._Petri_Hamburg_02.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg StPetri W Turm 2892 201409",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_StPetri_W_Turm_2892_201409.jpg",
+      "author": "Karlunun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg kosciol sw Piotra 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_kosciol_sw_Piotra_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "External view of St. Petri, Hamburg 05",
+      "url": "https://commons.wikimedia.org/wiki/File:External_view_of_St._Petri,_Hamburg_05.jpg",
+      "author": "John Samuel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LGV Hamburg orthophoto (DOP 2024) and LoD2-DE building heights",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap: Hauptkirche St. Petri and its building parts",
+      "url": "https://www.openstreetmap.org/way/34322749",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Hauptkirche St. Petri (Hamburg), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Hauptkirche_St._Petri_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

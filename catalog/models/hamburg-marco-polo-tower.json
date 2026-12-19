@@ -1,0 +1,86 @@
+{
+  "id": "hamburg-marco-polo-tower",
+  "file": "models/hamburg-marco-polo-tower.glb",
+  "detail": "models/hamburg-marco-polo-tower.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-marco-polo-tower.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "residential",
+    "skyscraper",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "20230318 Marco-Polo-Tower 01",
+      "url": "https://commons.wikimedia.org/wiki/File:20230318_Marco-Polo-Tower_01.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20230318 Marco-Polo-Tower 02",
+      "url": "https://commons.wikimedia.org/wiki/File:20230318_Marco-Polo-Tower_02.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Marco-Polo-Tower (Hamburg-HafenCity).ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Marco-Polo-Tower_(Hamburg-HafenCity).ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marco-Polo-Tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Marco-Polo-Tower.jpg",
+      "author": "Thomas Wolf (Der Wolf im Wald)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburg - Marco Polo Tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Marco_Polo_Tower.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Marco-Polo-Tower & Unilever-Haus Hamburg-HafenCity",
+      "url": "https://commons.wikimedia.org/wiki/File:Marco-Polo-Tower_%26_Unilever-Haus_Hamburg-HafenCity.jpg",
+      "author": "Gerhard kemme",
+      "license": "CC0"
+    },
+    {
+      "title": "Wohnhochhäuser Fifty9 und Marco-Polo-Tower, Hamburg-9199",
+      "url": "https://commons.wikimedia.org/wiki/File:Wohnhochh%C3%A4user_Fifty9_und_Marco-Polo-Tower,_Hamburg-9199.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Unilever-Haus, Strandkai, Hamburg-9184",
+      "url": "https://commons.wikimedia.org/wiki/File:Unilever-Haus,_Strandkai,_Hamburg-9184.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024 and 2022, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

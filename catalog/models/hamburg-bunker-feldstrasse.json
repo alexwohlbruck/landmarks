@@ -1,0 +1,100 @@
+{
+  "id": "hamburg-bunker-feldstrasse",
+  "file": "models/hamburg-bunker-feldstrasse.glb",
+  "detail": "models/hamburg-bunker-feldstrasse.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-bunker-feldstrasse.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "bunker",
+    "hotel",
+    "roof-garden",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "HH-St.-Pauli Flak-Bunker von Südwesten, Jun 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:HH-St.-Pauli_Flak-Bunker_von_S%C3%BCdwesten,_Jun_2025.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HH-St.-Pauli Flak-Bunker von Westen, Jun 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:HH-St.-Pauli_Flak-Bunker_von_Westen,_Jun_2025.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024 Hamburger Flaktürme in St. Pauli 01",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Hamburger_Flakt%C3%BCrme_in_St._Pauli_01.jpg",
+      "author": "Tulipasylvestris",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg bunkier Heiligengeistfeld 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_bunkier_Heiligengeistfeld_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flakturm IV Hamburg 2024 September 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Flakturm_IV_Hamburg_2024_September_10.jpg",
+      "author": "Skgbl",
+      "license": "CC0"
+    },
+    {
+      "title": "Flakturm IV Hamburg 2024 September 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Flakturm_IV_Hamburg_2024_September_09.jpg",
+      "author": "Skgbl",
+      "license": "CC0"
+    },
+    {
+      "title": "Germany hamburg flakturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Germany_hamburg_flakturm.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2024-07-05 Hamburg Bunker from St. Michael's Church",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-07-05_Hamburg_Bunker_from_St._Michael%27s_Church.jpg",
+      "author": "Jaller94",
+      "license": "CC0"
+    },
+    {
+      "title": "Flakturm IV, Jan 2024 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Flakturm_IV,_Jan_2024_02.jpg",
+      "author": "Aveaoz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flakturm IV, Hamburg-St. Pauli-2025-12-msu-2--8170",
+      "url": "https://commons.wikimedia.org/wiki/File:Flakturm_IV,_Hamburg-St._Pauli-2025-12-msu-2--8170.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

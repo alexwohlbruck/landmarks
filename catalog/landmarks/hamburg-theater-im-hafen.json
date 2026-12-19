@@ -1,0 +1,16 @@
+{
+  "id": "hamburg-theater-im-hafen",
+  "name": "Stage Theater im Hafen",
+  "model": "hamburg-theater-im-hafen",
+  "place": "hamburg",
+  "lng": 9.97328,
+  "lat": 53.539931,
+  "bearing": 27,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q835524",
+  "replaces": [
+    "way/23511386",
+    "way/225251838"
+  ]
+}

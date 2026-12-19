@@ -1,0 +1,82 @@
+{
+  "id": "hamburg-deichtorhallen-nord",
+  "file": "models/hamburg-deichtorhallen-nord.glb",
+  "detail": "models/hamburg-deichtorhallen-nord.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-deichtorhallen-nord.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "exhibition-hall",
+    "market-hall",
+    "museum",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "DTH Nordhalle",
+      "url": "https://commons.wikimedia.org/wiki/File:DTH_Nordhalle.jpg",
+      "author": "Deichtorhallen Hamburg GmbH",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Deichtorhallen (Hamburg-Altstadt).Internationale Kunst.1.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Deichtorhallen_(Hamburg-Altstadt).Internationale_Kunst.1.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hh-deichtorhalle-nord",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-deichtorhalle-nord.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20230317 Deichtorhallen",
+      "url": "https://commons.wikimedia.org/wiki/File:20230317_Deichtorhallen.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Deichtorhallen Hamburg-9112",
+      "url": "https://commons.wikimedia.org/wiki/File:Deichtorhallen_Hamburg-9112.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg-Altstadt - Deichtorhallen - 20170820093215",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Altstadt_-_Deichtorhallen_-_20170820093215.jpg",
+      "author": "A. Darius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg HafenCity Deichtorhallen 14",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_HafenCity_Deichtorhallen_14.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt (2019, 2024), 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

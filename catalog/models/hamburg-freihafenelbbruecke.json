@@ -1,0 +1,106 @@
+{
+  "id": "hamburg-freihafenelbbruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "truss-bridge",
+    "arch-bridge",
+    "historic",
+    "harbour"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/hamburg-freihafenelbbruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q1572999",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Freihafenelbbrücke.Dezember 2026.nnw.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafenelbbr%C3%BCcke.Dezember_2026.nnw.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Freihafen-Elbbrücke.Südansicht.nnw.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafen-Elbbr%C3%BCcke.S%C3%BCdansicht.nnw.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Freihafen-Elbbrücke.Südportal.nnw.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafen-Elbbr%C3%BCcke.S%C3%BCdportal.nnw.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Freihafenelbbrücke 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafenelbbr%C3%BCcke_1.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Freihafenelbbrücke 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafenelbbr%C3%BCcke_2.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Freihafen-Elbbrücke, Blick aus Richtung Schumacherwerder.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafen-Elbbr%C3%BCcke,_Blick_aus_Richtung_Schumacherwerder.jpg",
+      "author": "Bernhard Diener",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "U Elbbrücken Aussichtsplattform.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:U_Elbbr%C3%BCcken_Aussichtsplattform.jpg",
+      "author": "MissyWegner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Freihafen Elbbrücke 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafen_Elbbr%C3%BCcke_05.jpg",
+      "author": "GeorgHH",
+      "license": "Public domain"
+    },
+    {
+      "title": "Freihafenelbbrücke + Zollgrenze + Norderelbbrücke + Neue Elbbrücke.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafenelbbr%C3%BCcke_%2B_Zollgrenze_%2B_Norderelbbr%C3%BCcke_%2B_Neue_Elbbr%C3%BCcke.jpg",
+      "author": "Flor!an",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fotothek df fb-pos 0000011 Freihafenelbbrücke, Hamburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fotothek_df_fb-pos_0000011_Freihafenelbbr%C3%BCcke,_Hamburg.jpg",
+      "author": "Fritz Block",
+      "license": "Public domain"
+    },
+    {
+      "title": "Freihafenelbbrücke bei Nacht 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Freihafenelbbr%C3%BCcke_bei_Nacht_04.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digitale Orthophotos (DOP) 2024 Hamburg",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "file": "models/hamburg-freihafenelbbruecke.glb",
+  "source": "generators/hamburg-freihafenelbbruecke.ts"
+}

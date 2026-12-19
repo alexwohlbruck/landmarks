@@ -1,0 +1,86 @@
+{
+  "id": "hamburg-galerie-der-gegenwart",
+  "file": "models/hamburg-galerie-der-gegenwart.glb",
+  "detail": "models/hamburg-galerie-der-gegenwart.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-galerie-der-gegenwart.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "modern",
+    "plinth"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Galerie der Gegenwart Hamburg msu 2022 9652",
+      "url": "https://commons.wikimedia.org/wiki/File:Galerie_der_Gegenwart_Hamburg_msu_2022_9652_.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Galerie der Gegenwart msu 2022 9717",
+      "url": "https://commons.wikimedia.org/wiki/File:Galerie_der_Gegenwart_msu_2022_9717_.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Galerie der Gegenwart 01 KMJ",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Galerie_der_Gegenwart_01_KMJ.jpg",
+      "author": "KMJ",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hh-galeriegw",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-galeriegw.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Galerie der Gegenwart der Hamburger Kunsthalle in Hamburg-Altstadt",
+      "url": "https://commons.wikimedia.org/wiki/File:Galerie_der_Gegenwart_der_Hamburger_Kunsthalle_in_Hamburg-Altstadt.jpg",
+      "author": "Claus-Joachim Dickow",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Altstadt, Hamburg, Germany - panoramio (37)",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt,_Hamburg,_Germany_-_panoramio_(37).jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburg 2023 043",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_2023_043.jpg",
+      "author": "Sebastian Wallroth",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Klotz - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Klotz_-_panoramio.jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

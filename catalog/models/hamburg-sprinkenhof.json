@@ -1,0 +1,147 @@
+{
+  "id": "hamburg-sprinkenhof",
+  "file": "models/hamburg-sprinkenhof.glb",
+  "detail": "models/hamburg-sprinkenhof.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-sprinkenhof.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "brick-expressionism",
+    "historic",
+    "unesco-world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "2013-06-08 Highflyer HP L4745",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Highflyer_HP_L4745.JPG",
+      "author": "Alchemist-hp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Highflyer HP L4746",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Highflyer_HP_L4746.JPG",
+      "author": "Alchemist-hp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon - Highflyer DSCF0977",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_-_Highflyer_DSCF0977.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "20230317 Sprinkenhof 01",
+      "url": "https://commons.wikimedia.org/wiki/File:20230317_Sprinkenhof_01.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20230317 Sprinkenhof 04",
+      "url": "https://commons.wikimedia.org/wiki/File:20230317_Sprinkenhof_04.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Altstädter Straße",
+      "url": "https://commons.wikimedia.org/wiki/File:Altst%C3%A4dter_Stra%C3%9Fe.jpg",
+      "author": "Bernhard Diener",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Burchardstraße",
+      "url": "https://commons.wikimedia.org/wiki/File:Burchardstra%C3%9Fe.jpg",
+      "author": "Bernhard Diener",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chilehaus und Sprinkenhof (Hamburg-Altstadt).2.29133.29135.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_und_Sprinkenhof_(Hamburg-Altstadt).2.29133.29135.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg, Kontorhausviertel, Sprinkenhof -- 2016 -- 3386",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Kontorhausviertel,_Sprinkenhof_--_2016_--_3386.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, am Johanniswall",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_am_Johanniswall.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg.Sprinkenhof.Ecke.Johanniswall.wmt",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg.Sprinkenhof.Ecke.Johanniswall.wmt.jpg",
+      "author": "Wolfgang Meinhart, Hamburg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg - Sprinkenhof (8)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Sprinkenhof_(8).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hamburg Sprinkenhof 14",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Sprinkenhof_14.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Sprinkenhof west",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Sprinkenhof_west.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Johanniswall",
+      "url": "https://commons.wikimedia.org/wiki/File:Johanniswall.jpg",
+      "author": "Bernhard Diener",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Phb dt 8256 Sprinkenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Phb_dt_8256_Sprinkenhof.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Phb dt 8257 Sprinkenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Phb_dt_8257_Sprinkenhof.jpg",
+      "author": "Dirtsc",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "LoD2-DE Hamburg (measuredHeight)",
+      "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "hamburg-volksparkstadion",
+  "file": "models/hamburg-volksparkstadion.glb",
+  "detail": "models/hamburg-volksparkstadion.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-volksparkstadion.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "football",
+    "membrane-roof",
+    "hamburger-sv"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Hamburger SV's stadium in Bahrenfeld, rebuilt 1998–2000 inside the old earth bowl: a closed two-tier bowl under a quilted white membrane roof of 40 bays, carried by 40 steel masts 58 m high round an open grey steel facade with white stair towers.",
+  "wikidata": "Q150933",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Germany hamburg volksparkstadion",
+      "url": "https://commons.wikimedia.org/wiki/File:Germany_hamburg_volksparkstadion.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RK 1009 9831 Volksparkstadion",
+      "url": "https://commons.wikimedia.org/wiki/File:RK_1009_9831_Volksparkstadion.jpg",
+      "author": "Reinhard Kraasch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Volksparkstadion (aerial, 2004)",
+      "url": "https://commons.wikimedia.org/wiki/File:Volksparkstadion.jpg",
+      "author": "MerlinSenger",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Imtech Arena - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Imtech_Arena_-_panoramio.jpg",
+      "author": "Mister No",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Outside Volksparkstadion (44495366225)",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_Volksparkstadion_(44495366225).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Outside Volksparkstadion (44685384804)",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_Volksparkstadion_(44685384804).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Outside Volksparkstadion (45358767532)",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_Volksparkstadion_(45358767532).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Outside Volksparkstadion (45410203191)",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_Volksparkstadion_(45410203191).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Outside the Volksparkstadion (31528501138)",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_the_Volksparkstadion_(31528501138).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Volksparkstadion, Hamburg (31534061718)",
+      "url": "https://commons.wikimedia.org/wiki/File:Volksparkstadion,_Hamburg_(31534061718).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "ImtechArena South2",
+      "url": "https://commons.wikimedia.org/wiki/File:ImtechArena_South2.JPG",
+      "author": "TheBlues",
+      "license": "Public domain"
+    },
+    {
+      "title": "ImtechArena EastNorth",
+      "url": "https://commons.wikimedia.org/wiki/File:ImtechArena_EastNorth.jpg",
+      "author": "TheBlues",
+      "license": "Public domain"
+    },
+    {
+      "title": "ImtechArena NorthEast3",
+      "url": "https://commons.wikimedia.org/wiki/File:ImtechArena_NorthEast3.JPG",
+      "author": "TheBlues",
+      "license": "Public domain"
+    },
+    {
+      "title": "Volksparkstadion2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Volksparkstadion2016.jpg",
+      "author": "Flora",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Volksparkstadion 20151117 110307",
+      "url": "https://commons.wikimedia.org/wiki/File:Volksparkstadion_20151117_110307.jpg",
+      "author": "KimHolgerKelting",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024 (orthophoto, 20 cm)",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Digitales Geländemodell DGM1",
+      "url": "https://geodienste.hamburg.de/HH_WMS_DGM1",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Volkspark Stadium, Hamburg (schlaich bergermann partner)",
+      "url": "https://www.sbp.de/en/project/volkspark-stadium-hamburg/"
+    },
+    {
+      "title": "Volksparkstadion (de.wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Volksparkstadion",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
