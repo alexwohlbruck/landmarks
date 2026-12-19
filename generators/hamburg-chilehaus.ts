@@ -41,7 +41,8 @@
  *   800367301: every plan line, the tiers' reach, the gate block, the
  *   pavilions, the stair towers and the two portals. The Polizeiwache
  *   Klingberg (way/59528563, 59528560, 800458960 and its gables) is a
- *   separate 1906 building the Chilehaus wraps round; it is not modelled.
+ *   separate 1906 building the Chilehaus wraps round, with its own model
+ *   (hamburg-polizeiwache-klingberg), which fills the 0.8 m left here.
  *   The walls against it stand 0.8 m back from its outline, without
  *   windows or eaves, so the map's 1.5 m coverage cells don't count the
  *   station as under the model (overlap.ts).

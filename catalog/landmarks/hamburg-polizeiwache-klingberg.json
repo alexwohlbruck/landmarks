@@ -1,0 +1,23 @@
+{
+  "id": "hamburg-polizeiwache-klingberg",
+  "name": "Polizeiwache Klingberg",
+  "model": "hamburg-polizeiwache-klingberg",
+  "place": "hamburg",
+  "lng": 10.0008712,
+  "lat": 53.5482625,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q23786826",
+  "replaces": [
+    "way/59528563",
+    "way/59528560",
+    "way/800458949",
+    "way/800458950",
+    "way/800458952",
+    "way/800458953",
+    "way/800458954",
+    "way/800458955",
+    "way/800458960"
+  ]
+}
