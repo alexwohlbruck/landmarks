@@ -10,7 +10,7 @@
     "historic"
   ],
   "reviewStatus": "unreviewed",
-  "description": "The Großes Haus of the Volkstheater Rostock on Patriotischer Weg: the 1908 restaurant and hall \"Philharmonie\", converted to a theatre in 1942-43 with a new stage house, and given its white, glass-banded foyer over the forecourt in 1975-77.",
+  "description": "The Großes Haus of the Volkstheater Rostock on Patriotischer Weg: the 1908 restaurant and hall \"Philharmonie\", converted to a theatre in 1942-43 with a new stage house, and given its white, glass-banded foyer over the forecourt in 1975-77, with the white Jugendstil double house beside it on the street.",
   "credits": [
     {
       "name": "Malte Hilpert",
@@ -61,6 +61,96 @@
       "title": "Volkstheater Rostock (German Wikipedia)",
       "url": "https://de.wikipedia.org/wiki/Volkstheater_Rostock",
       "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-10-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=fc25c41e-0826-4121-b0f2-9e41a903cb34",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-10-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=cdb71a6d-a234-4322-9323-b07bc626ddcf",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-10-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=b9f4162d-5dd4-42a6-b174-978614cb332f",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-10-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=8dd1dad3-a36c-4e2b-a64e-39a3530bda15",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-10-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=fa529d52-b4a5-4bc7-bb62-c17545f85e47",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2024-08-13",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=1481ecfe-6b74-4e6e-b1ee-4c35594a620d",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2024-08-13",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=f1b67428-2ec8-4c58-895d-ab5a6d9f1295",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2024-08-13",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=54ea2604-8db3-47ad-8558-5b5847824951",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2024-09-17",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=540a4330-c1ec-455d-80c2-27c32fabcecc",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2024-09-18",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=20131ce1-cac1-4558-a76b-5f97ef382e9b",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2024-08-07",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=d839b2da-4c77-48d0-bcc2-eabd177437f6",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-02-15",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=0c64e0eb-de71-4dfc-9506-c79842382bb6",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-02-15",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=cf1cce99-fa1e-42df-8941-efd623257a20",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-02-15",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=ea68cbc8-7f81-45f5-affc-4d48eb54a45a",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-02-15",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=2c880998-754c-4d64-9814-a3bb58232aad",
+      "author": "!i!",
       "license": "CC BY-SA 4.0"
     }
   ],

@@ -131,6 +131,63 @@
       "url": "https://de.wikipedia.org/wiki/Hotel_Neptun",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemuende Hotel Neptun 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnemuende_Hotel_Neptun_2017.jpg",
+      "author": "Dansch79",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Neptun Warnemünde",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Neptun_Warnem%C3%BCnde.jpg",
+      "author": "Tmv23",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-K0709-0003-005, Warnemünde, Hotel \"Neptun\"",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-K0709-0003-005,_Warnem%C3%BCnde,_Hotel_%22Neptun%22.jpg",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-K0709-0003-006, Warnemünde, Hotel \"Neptun\", Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-K0709-0003-006,_Warnem%C3%BCnde,_Hotel_%22Neptun%22,_Eingang.jpg",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-K0709-0003-010, Warnemünde, Hotel \"Neptun\"",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-K0709-0003-010,_Warnem%C3%BCnde,_Hotel_%22Neptun%22.jpg",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-01",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=57928321-b559-45f6-b678-ae5a8d4103b7",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-01",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=d62b5116-7375-47a0-a837-27d6ce35221b",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-01",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=d629d145-45ff-437e-b767-05461130ba02",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-01",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=20aff508-d4ee-4c04-9fd1-2bd3b63514e1",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2016-01-13",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=0a498e69-12e5-445e-9f0e-4fb13caef6c9",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/rostock-hotel-neptun.glb",
