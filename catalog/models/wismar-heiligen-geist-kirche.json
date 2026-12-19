@@ -1,0 +1,196 @@
+{
+  "id": "wismar-heiligen-geist-kirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick-gothic",
+    "historic",
+    "hospital"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Wismar's Brick Gothic hospital church: one long hall under a steep tile roof with a copper bell turret, joined to the hospital's Langes Haus and its half-timbered end house.",
+  "detail": "models/wismar-heiligen-geist-kirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Holy Spirit church in Wismar (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Spirit_church_in_Wismar_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Holy Spirit church in Wismar (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Spirit_church_in_Wismar_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Holy Spirit church in Wismar (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Holy_Spirit_church_in_Wismar_(3).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-HeiligenGeistKirche1-Bubo",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-HeiligenGeistKirche1-Bubo.JPG",
+      "author": "Bubo",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar, Heiligen-Geist-Kirche, Außenansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Heiligen-Geist-Kirche,_Außenansicht.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar, Heiligen-Geist Dachreiter",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Heiligen-Geist_Dachreiter.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar Heilig Geist Hof 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Heilig_Geist_Hof_01.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Heilig Geist Hof 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Heilig_Geist_Hof_02.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Heilig Geist Hof 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Heilig_Geist_Hof_03.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Heilig Geist Hof 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Heilig_Geist_Hof_06.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Heilig Geist Hof 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Heilig_Geist_Hof_07.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Heilig Geist Hof Neustadt 1 1a 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Heilig_Geist_Hof_Neustadt_1_1a_02.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-Heilig-Geist-Hof",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-Heilig-Geist-Hof.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar-Heilig-Geist-Hof-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-Heilig-Geist-Hof-01.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar Georgenkirche Blick auf Heiligen-Geist-Kapelle",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Georgenkirche_Blick_auf_Heiligen-Geist-Kapelle.JPG",
+      "author": "Assenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "11 Wismar Heilig Geist 007",
+      "url": "https://commons.wikimedia.org/wiki/File:11_Wismar_Heilig_Geist_007.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "11 Wismar Heilig Geist 010",
+      "url": "https://commons.wikimedia.org/wiki/File:11_Wismar_Heilig_Geist_010.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "11 Wismar Heilig Geist 012",
+      "url": "https://commons.wikimedia.org/wiki/File:11_Wismar_Heilig_Geist_012.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar 2010-by-RaBoe-055",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_2010-by-RaBoe-055.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2012.02.25.120449 Heiligen-Geist-Kirche Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.120449_Heiligen-Geist-Kirche_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.25.120738 Lübsche Straße Heiligen-Geist-Kirche Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.120738_Lübsche_Straße_Heiligen-Geist-Kirche_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2010 Heiligen Geist Kirche Wismar Neustädter Strassenseite",
+      "url": "https://commons.wikimedia.org/wiki/File:2010_Heiligen_Geist_Kirche_Wismar_Neustädter_Strassenseite.JPG",
+      "author": "Alma",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2010 Heiligen-Geist-Kirche Wismar Hinterhof",
+      "url": "https://commons.wikimedia.org/wiki/File:2010_Heiligen-Geist-Kirche_Wismar_Hinterhof.JPG",
+      "author": "Alma",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar Heiligen-Geist-Kirche 2008-06-10 013",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Heiligen-Geist-Kirche_2008-06-10_013.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-heiligen-geist-kirche.glb",
+  "source": "generators/wismar-heiligen-geist-kirche.ts"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "wismar-heiligen-geist-kirche",
+  "name": "Heiligen-Geist-Kirche",
+  "model": "wismar-heiligen-geist-kirche",
+  "place": "wismar",
+  "lng": 11.4614,
+  "lat": 53.8921,
+  "bearing": 339.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1595126",
+  "replaces": [
+    "way/97819856",
+    "way/97819852",
+    "way/688219289",
+    "way/688219290",
+    "way/688219291",
+    "way/688219293",
+    "way/688219296",
+    "way/688220575",
+    "way/688302146",
+    "way/688302147"
+  ]
+}
