@@ -3,27 +3,35 @@
  * CC0-1.0.
  * bun generators/hamburg-chilehaus.ts
  * Writes models/hamburg-chilehaus.glb (Low) and
- * models/hamburg-chilehaus.detail.glb (High: a window per bay and storey,
- * round-headed top rows, the brick piers (Lisenen) between the bays, the
- * base cornice, the terrace railings).
+ * models/hamburg-chilehaus.detail.glb (High: a framed window per bay and
+ * storey, round-headed top rows, the turned-clinker piers, the sawtooth
+ * eave undersides, balustered terrace railings, deep arcade arches, the
+ * portals' lattice, the name over both gates, the flagpoles).
  *
- * Model frame: x east, y north, z up, metres, bearing 0. The plan is
- * irregular (a curved south front, a ship's-bow east point), so it is built
+ * Model frame: x east, y north, z up, metres, bearing 0. The plan is built
  * straight in the true-north frame from the OSM outlines. Origin = the area
  * centroid of the eleven outlines, 10.0020316 E, 53.5482522 N.
  *
  * What makes it the Chilehaus, and how each is drawn
- * 1. The ship's-bow east point at Pumpen / Burchardstrasse: a sharp wedge
- *    that rises the full height in one plane while the faces beside it step
- *    back, with the two ornamented portals at its foot.
+ * 1. The ship's-bow east point at Pumpen / Burchardstrasse: an upright
+ *    wedge 10 m long that stands clear of the two flanks and rises to the
+ *    third eave; the flanks' two lower terraces turn the corner and end
+ *    against it. All eaves are level: the famous upsweep is perspective, and
+ *    the eave's 1.2 m overhang, mitred at 41 degrees, makes the long point.
+ *    Two porches with a lattice fill the corners at its foot.
  * 2. The long south front along Pumpen, swinging in and out.
- * 3. The staggered top storeys: up to three setbacks, each under a deep eave
- *    with a green copper edge, so the fronts read as stacked green lines.
- * 4. Dark purple-brown clinker with a close rhythm of white windows between
- *    brick piers (2,800 equal windows), over a base of round arches.
+ * 3. Three setback storeys (two on Burchardplatz), each with a round-headed
+ *    window row, a dark eave with a pale underside and a green railing.
+ * 4. Dark clinker with white-framed windows between three-cornered piers
+ *    from the base cornice to the eaves (one side of a pier in a darker
+ *    clinker, so the rhythm reads in the map's flat light), over a base of
+ *    round arches.
  * 5. The Fischertwiete running through the house under two wide arches.
- * Also: two courtyards with round stair towers and hipped roof pavilions, the
- * raised block over the south gate, the core block behind the point.
+ * Also: the Fischertwiete's court with its own setbacks, two round stair
+ * towers and hipped roof pavilions, the raised block over the south gate,
+ * the low lantern behind the point, the upright block on Burchardplatz.
+ * Left out: the ornament of the brick fields over the gates, single
+ * ceramics, roof plant, downpipes, ladders.
  *
  * Sources
  * - OSM (c) OpenStreetMap contributors, ODbL: the outlines way/59528550
@@ -82,51 +90,42 @@
  *
  * Measured / published / estimated
  * - Plan: OSM, checked against the 2024 orthophoto (they agree to about a
- *   metre).
- * - Heights: OSM tags the tiers in whole storeys (main front 24 m, setbacks
- *   27, 30, 33 m, the gate block and the core block 36 m). LoD2 measures the
- *   highest point 31.26 m over the ground, so every OSM height is scaled by
- *   31.26 / 36: main cornice 20.8 m, setbacks 23.4, 26.0, 28.7 m, gate and
- *   core blocks 31.3 m. The photos agree: on "Blick von Osten" (corrected
- *   verticals) the main cornice is 0.65 of the point's height; on
- *   "Fischertwiete" 0.68 of the gate block's.
- * - Which fronts step back how often: OSM's tier parts (three steps on the
- *   south and east, two on the north-west), each about 1.6 m deep (OSM and
- *   the orthophoto). The bow: over the last 20 m it is drawn as a fan:
- *   the main cornice and each setback's eave rise on an easing curve
- *   (share (d/20)^1.5 of their own height left) to the tip, and each
- *   setback's inset shrinks to nothing there, so every eave line and
- *   terrace runs into the top of one sheer knife-edge (31.3 m, LoD2's
- *   highest point, so the point is not drawn higher than the gate and
- *   core blocks),
- *   from "Blick von Osten", "Spitze" and the night photo; OSM's first-tier
- *   part stops short of it, which the photos contradict.
- * - Estimated from the photos: the base cornice 5.8 m over the lowest
- *   ground (two storey-heights on "Blick von Osten"), five storeys of
- *   3.0 m above it, 2.6 m setback storeys, a bay of 2.25 m, the arcade
- *   arches, the gate arches (1.5 m piers each side; spring about 2.6 m over
- *   the street and crown 6 m on the south, 8.6 m on the north), the portals
- *   (OSM 7 m), the pavilions' hipped roofs.
- * - Ground: y = 0 is the lowest ground, at the east point. The street is
- *   drawn rising about 2 m to the north-west (published fall of the site),
- *   and doors and arches start at that ground; the base cornice stays level.
- *   Mapterhorn here behaves like a surface model: across the footprint it
- *   rises up to about 12 m, highest at the east point (where the real street
- *   is lowest) and on the north-west, so the map's fill buries the base
- *   there. The terrain check (filled, as Parchment draws it) lists 22 m2 of
- *   visible tops buried by up to 4.7 m: the caps of the two portals at the
- *   point. The terrain is wrong for the site (photos show the point's
- *   street level with the arcade), so the model stays true to the photos
- *   and the catalog elevation stays 0, as for the Rathaus.
- * - Colours: clinker 0x4d3a37 from "Blick von Osten" (overcast, piers
- *   about #4f4746) and "Fischertwiete"; roofs and terraces pale grey and
- *   the pavilions' and raised blocks' roofs darker brown-grey, from the 2024
- *   orthophoto; the arcades and gate shadows in the dark entrance colour.
+ *   metre). The eleven outlines are joined into one ring with two courts.
+ * - Heights above the street datum: OSM tags the tiers in whole storeys
+ *   (main front 24 m, setbacks 27, 30, 33 m, the gate block 36 m). LoD2
+ *   measures the highest point 31.26 m over the ground, so every OSM height
+ *   is scaled by 31.26 / 36: main cornice 20.8 m, setbacks 23.4, 26.0,
+ *   28.7 m, gate block 31.3 m.
+ * - Base cornice 7.1 m: "Blick von Osten" solved for its distance (72 m from
+ *   the point) puts it 1.87 storeys over the eye, the main cornice 6.6 and
+ *   the wedge's top 8.4; with the main cornice at 20.8 m the base is 7.1 m
+ *   and the wedge 25.8 m, the second setback's 26.0 m.
+ * - The flanks' depth to the wedge and to the south gate's front is OSM's
+ *   (2.7 to 2.9 m), shared by the two lower setbacks; the third is 1.3 m.
+ * - Estimated from the photos: the bay (1.85 m, 2.2 m on Burchardplatz),
+ *   windows 1.15 m wide, the arcade (4 m arches about 6 m apart, crown
+ *   5.5 m), eaves 1.2 m deep, railings 0.9 m, the south gate (10 m arch
+ *   between 1 m piers with a 1.7 m way each side, spring 4.3 m, crown 7 m),
+ *   the north gate (crown 6 m), the porches, the lantern behind the point
+ *   (1.6 m; OSM's 36 m contradicts the 2012 balloon photos).
+ * - Ground: the map's ground has a false hump here, 10.7 m over its lowest
+ *   point at the prow (really the lowest end of the site), 6.5 m on
+ *   Burchardplatz, 4 m at the west corner, 0 to 1 m at the south gate. The
+ *   house stands on a level street datum LIFT = 5 m above y = 0 and its
+ *   clinker walls run down to y = 0. That clears every upper window and the
+ *   whole ground floor on Burchardplatz, Niedernstrasse and the south gate,
+ *   at the price of about 4.5 m of plain wall under the south arcade. Still
+ *   under the drawn ground: the prow's porches up to the lattice and the
+ *   arcade arches of the last 30 m before it. Above the datum the street
+ *   rises up to 1.7 m to the north-west, as published; doors start there.
+ *   Elevation 0.
+ * - Colours: clinker 0x4d3a37 from "Blick von Osten" and "Fischertwiete";
+ *   roofs dark grey from the 2012 balloon photos, a little lighter for the
+ *   2024 orthophoto; railings from "Spitze".
  * - Invented or unseen: the courtyard fronts' window layout (seen only from
  *   above), the inner faces of the gate passages.
- * - Night: from "Chile Haus abend 1": the street fronts are washed from
- *   the base cornice upward and the eave soffits glow; the courtyards stay
- *   dark.
+ * - Night: from "Chile Haus abend 1": the street fronts are washed from the
+ *   base cornice upward and the eaves' undersides glow; courtyards dark.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -329,470 +328,522 @@ export function bays(L: number, bay: number, margin: number) {
   return Array.from({ length: n }, (_, i) => w * (i + 0.5))
 }
 
-// ===== Plan (OSM, local metres) ==========================================
-const OSM: Record<string, XY[]> = {
-  '59528550': [[-40.86, -3.83], [-42.63, -3.81], [-42.65, -2.08], [-40.92, -2.04], [-40.98, 0.0], [-43.25, 0.42], [-45.11, 1.77], [-46.2, 3.8], [-46.31, 6.1], [-45.38, 8.21], [-43.66, 9.71], [-41.46, 10.33], [-41.63, 16.66], [-40.56, 16.68], [-40.61, 17.63], [-27.44, 17.99], [-27.06, 4.75], [-26.58, -6.78], [-40.68, -7.17]],
-  '363270176': [[-10.46, -6.31], [-10.91, 5.21], [-11.32, 18.47], [3.36, 18.86], [3.53, 11.47], [5.83, 11.07], [7.71, 9.71], [8.79, 7.68], [8.88, 5.38], [7.98, 3.29], [6.21, 1.76], [3.98, 1.16], [4.04, -0.62], [5.81, -0.62], [5.81, -2.47], [4.18, -2.47], [4.18, -2.92], [2.75, -2.96], [2.86, -5.93]],
-  '59528557': [[25.7, -12.67], [35.1, -8.89], [44.11, -6.26], [54.16, -3.76], [67.21, -0.87], [66.6, 1.84], [61.57, 0.82], [47.34, 7.92], [41.11, 6.39], [40.96, 7.09], [37.27, 6.24], [29.84, 3.81], [20.27, -0.12], [24.18, -9.06], [24.59, -10.06]],
-  '59528553': [[20.27, -0.12], [9.23, -5.25], [6.34, -5.88], [5.21, -5.91], [2.86, -5.93], [3.27, -22.32], [6.27, -21.49], [9.59, -20.29], [16.01, -17.36], [25.7, -12.67], [24.59, -10.06], [24.18, -9.06]],
-  '59528554': [[-73.04, -15.61], [-73.22, -16.2], [-68.57, -18.65], [-48.28, -29.73], [-46.46, -26.5], [-45.09, -24.3], [-40.24, -24.12], [-40.68, -7.17], [-57.32, -7.65], [-62.02, -5.33], [-68.41, -1.95], [-69.0, -3.77]],
-  '59528556': [[19.69, 19.24], [5.39, 18.96], [5.13, 33.11], [5.05, 37.63], [19.37, 37.99], [19.42, 35.25], [19.65, 20.82]],
-  '59528558': [[61.57, 0.82], [75.96, 4.01], [67.48, 8.55], [68.93, 11.03], [33.38, 29.92], [25.98, 17.99], [41.35, 9.89], [41.89, 10.8], [47.34, 7.92]],
-  '59528561': [[33.38, 29.92], [22.73, 35.33], [19.42, 35.25], [19.65, 20.82], [19.69, 19.24], [23.1, 19.36], [25.98, 17.99]],
-  '59528562': [[-40.24, -24.12], [-26.03, -23.64], [-26.08, -20.97], [-18.33, -20.71], [-10.22, -20.52], [-10.1, -23.22], [-3.14, -22.89], [0.31, -22.71], [3.27, -22.32], [2.86, -5.93], [-10.46, -6.31], [-18.79, -6.52], [-26.58, -6.78], [-40.68, -7.17]],
-  '59528564': [[5.13, 33.11], [-20.05, 32.46], [-28.17, 32.25], [-28.17, 34.24], [-40.32, 33.93], [-55.97, 32.99], [-68.65, 31.94], [-66.71, 16.1], [-52.81, 17.27], [-40.61, 17.63], [-27.44, 17.99], [-19.59, 18.25], [-11.32, 18.47], [3.36, 18.86], [5.39, 18.96]],
-  '407388546': [[-80.99, 14.31], [-74.0, 31.57], [-68.65, 31.94], [-66.71, 16.1], [-67.28, 14.62], [-73.63, 16.12], [-75.36, 11.98]],
-  // parts
-  gateTop: [[-3.13, -10.25], [-0.78, -12.14], [-0.65, -15.18], [-2.69, -17.33], [-25.75, -18.31], [-33.02, -18.62], [-35.11, -16.59], [-35.15, -13.51], [-33.25, -11.3]], // way/799483288
-  core: [[44.73, 14.73], [60.78, 6.23], [43.22, 1.87], [41.95, 6.59], [44.24, 7.18], [43.96, 8.33], [44.6, 9.38], [42.6, 10.44]], // way/799483287
-  pavB: [[-4.24, -1.67], [-4.68, 15.01], [2.15, 15.18], [2.59, -1.49]], // way/799483290
-  pavA: [[-39.81, -3.24], [-40.24, 13.43], [-33.41, 13.6], [-32.98, -3.06]], // way/799483291
-  portalS: [[66.6, 1.84], [70.97, 2.84], [71.53, 0.45], [67.15, -0.56]], // way/800367300
-  portalN: [[68.75, 10.71], [72.7, 8.58], [71.44, 6.43], [67.48, 8.55]], // way/800367301
-  // the Polizeiwache Klingberg, not modelled: it only blocks the courtyard test
-  wache: [[-67.28, 14.62], [-68.49, 11.54], [-63.84, 9.68], [-66.98, 1.29], [-71.8, 3.27], [-72.65, 1.27], [-75.73, 2.49], [-76.88, -0.46], [-85.62, 3.14], [-80.99, 14.31], [-75.36, 11.98], [-73.63, 16.12]],
-  wache2: [[-85.62, 3.14], [-89.4, -6.1], [-88.42, -6.68], [-74.45, -14.81], [-73.04, -15.61], [-69.0, -3.77]],
+/** Join holes (clockwise) into a counter-clockwise ring, for `cap`. */
+function bridge(ring: XY[], holes: XY[][]): XY[] {
+  const meets = (a: XY, b: XY, c: XY, d: XY) => {
+    const cr = (p: XY, q: XY, r: XY) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return cr(a, b, c) * cr(a, b, d) < -1e-9 && cr(c, d, a) * cr(c, d, b) < -1e-9
+  }
+  let out = [...ring]
+  for (const h of holes) {
+    let best = { d: Infinity, i: 0, j: 0 }
+    out.forEach((p, i) => h.forEach((q, j) => {
+      const d = Math.hypot(p[0] - q[0], p[1] - q[1])
+      if (d >= best.d) return
+      for (const r of [out, ...holes]) for (let k = 0; k < r.length; k++) if (meets(p, q, r[k], r[(k + 1) % r.length])) return
+      best = { d, i, j }
+    }))
+    const turned = [...h.slice(best.j), ...h.slice(0, best.j)]
+    out = [...out.slice(0, best.i + 1), ...turned, turned[0], ...out.slice(best.i)]
+  }
+  return out
 }
 
-// ===== Heights ============================================================
+// ===== Plan (OSM, local metres) ==========================================
+/**
+ * What stands on an edge of the outline:
+ * flank  a street front that steps back three times (two on the north-west);
+ * turn   the short end of a flank where it meets the prow or the south gate:
+ *        its two lower terraces end here against the sheer wall behind;
+ * sheer  the prow and the south gate's front, upright to the third eave;
+ * tower  the block on Burchardplatz, upright likewise;
+ * court  a courtyard wall that steps back like the streets; well one that
+ *        does not;
+ * party  a wall against the Polizeiwache; gate, gateB a passage's ends.
+ */
+type Kind = 'flank' | 'turn' | 'sheer' | 'tower' | 'court' | 'well' | 'party' | 'gate' | 'gateB'
+type Edge = [x: number, y: number, kind: Kind]
+
+// The eleven OSM outlines joined into one ring, counter-
+// clockwise, each point with the edge that starts there.
+const SOUTH: Edge[] = [
+  [-73.22, -16.2, 'flank'], [-68.57, -18.65, 'flank'], [-48.28, -29.73, 'flank'], [-46.46, -26.5, 'flank'], [-45.09, -24.3, 'flank'], [-40.24, -24.12, 'flank'],
+  [-26.03, -23.64, 'turn'], [-26.08, -20.97, 'gate'], [-10.22, -20.52, 'turn'],
+  [-10.1, -23.22, 'flank'], [0.31, -22.71, 'flank'], [6.27, -21.49, 'flank'], [16.01, -17.36, 'flank'],
+  [25.7, -12.67, 'flank'], [35.1, -8.89, 'flank'], [44.11, -6.26, 'flank'], [54.16, -3.76, 'flank'],
+  [67.21, -0.87, 'turn'], [66.6, 1.84, 'sheer'], [75.96, 4.01, 'sheer'], [67.48, 8.55, 'turn'],
+  [68.93, 11.03, 'flank'], [33.38, 29.92, 'flank'], [22.73, 35.33, 'flank'],
+  [19.42, 35.25, 'tower'], [19.37, 37.99, 'tower'], [5.05, 37.63, 'tower'],
+]
+const OUTER: Edge[] = [
+  ...SOUTH,
+  [5.13, 33.11, 'flank'], [-11.55, 32.68, 'gate'], [-28.17, 32.25, 'flank'], [-28.17, 34.24, 'flank'], [-40.32, 33.93, 'flank'], [-55.97, 32.99, 'flank'], [-74.0, 31.57, 'flank'],
+  [-80.99, 14.31, 'party'], [-75.36, 11.98, 'party'], [-73.63, 16.12, 'party'], [-67.28, 14.62, 'party'],
+  // the west court, open to the Polizeiwache, with its round stair tower
+  [-66.71, 16.1, 'well'], [-52.81, 17.27, 'well'], [-40.61, 17.63, 'well'], [-40.56, 16.68, 'well'], [-41.63, 16.66, 'well'], [-41.46, 10.33, 'well'],
+  [-43.66, 9.71, 'well'], [-45.38, 8.21, 'well'], [-46.31, 6.1, 'well'], [-46.2, 3.8, 'well'], [-45.11, 1.77, 'well'], [-43.25, 0.42, 'well'], [-40.98, 0.0, 'well'],
+  [-40.68, -7.17, 'well'], [-57.32, -7.65, 'well'], [-62.02, -5.33, 'well'], [-68.41, -1.95, 'well'], [-69.0, -3.77, 'party'],
+]
+/** The Fischertwiete's court between the two arches (clockwise). */
+const COURT_M: Edge[] = [
+  [-27.44, 17.99, 'gateB'], [-11.32, 18.47, 'court'], [-10.91, 5.21, 'court'], [-10.46, -6.31, 'gateB'], [-26.58, -6.78, 'court'], [-27.06, 4.75, 'court'],
+]
+/** The triangular east court with the second stair tower (clockwise). */
+const COURT_E: Edge[] = [
+  [3.36, 18.86, 'court'], [19.69, 19.24, 'court'], [23.1, 19.36, 'court'], [25.98, 17.99, 'court'], [41.35, 9.89, 'well'], [41.89, 10.8, 'well'], [47.34, 7.92, 'well'],
+  [41.11, 6.39, 'well'], [40.96, 7.09, 'well'], [37.27, 6.24, 'well'], [29.84, 3.81, 'well'], [20.27, -0.12, 'well'], [9.23, -5.25, 'well'], [6.34, -5.88, 'well'], [2.86, -5.93, 'well'],
+  [3.98, 1.16, 'well'],
+  [6.21, 1.76, 'well'], [7.98, 3.29, 'well'], [8.88, 5.38, 'well'], [8.79, 7.68, 'well'], [7.71, 9.71, 'well'], [5.83, 11.07, 'well'], [3.53, 11.47, 'well'],
+]
+/** The top storey stands on the south and east wings only (counter-clockwise). */
+const HIGH: Edge[] = [
+  ...SOUTH.slice(0, -1), [5.05, 37.63, 'tower'], [5.39, 18.96, 'court'],
+  ...COURT_E.slice(1, 15),
+  [-10.46, -6.31, 'well'], [-26.58, -6.78, 'well'], [-40.68, -7.17, 'well'], [-57.32, -7.65, 'well'], [-62.02, -5.33, 'well'], [-68.41, -1.95, 'well'], [-69.0, -3.77, 'party'],
+]
+const GATE_TOP: XY[] = [[-3.13, -10.25], [-0.78, -12.14], [-0.65, -15.18], [-2.69, -17.33], [-25.75, -18.31], [-33.02, -18.62], [-35.11, -16.59], [-35.15, -13.51], [-33.25, -11.3]] // way/799483288
+const CORE: XY[] = [[44.73, 14.73], [60.78, 6.23], [43.22, 1.87], [41.95, 6.59], [44.24, 7.18], [43.96, 8.33], [44.6, 9.38], [42.6, 10.44]] // way/799483287
+const PAV_B: XY[] = [[-4.24, -1.67], [-4.68, 15.01], [2.15, 15.18], [2.59, -1.49]] // way/799483290
+const PAV_A: XY[] = [[-39.81, -3.24], [-40.24, 13.43], [-33.41, 13.6], [-32.98, -3.06]] // way/799483291
+const PORTAL_S: XY[] = [[66.6, 1.84], [70.97, 2.84], [71.53, 0.45], [67.15, -0.56]] // way/800367300
+const PORTAL_N: XY[] = [[68.75, 10.71], [72.7, 8.58], [71.44, 6.43], [67.48, 8.55]] // way/800367301
+
+// ===== Heights, above the street datum ====================================
+/**
+ * The map's ground has a false hump here: it stands 10.7 m over its lowest
+ * point at the prow, 6.5 m on Burchardplatz, 4 m at the west corner and 0 m
+ * along the south gate. The house is built from a level street datum LIFT
+ * metres above y = 0, and only its brick walls run on down to y = 0.
+ */
+const LIFT = 5
 const K = 31.26 / 36                               // OSM storey heights to LoD2
 const MAIN = 24 * K                                // main cornice
-const TIER = [MAIN, 27 * K, 30 * K, 33 * K]       // tops of the setbacks
-const TOP = 36 * K                                 // gate block, core block
-const BASE = 5.8                                   // base cornice
+const TIER = [MAIN, 27 * K, 30 * K, 33 * K]        // tops of the setback storeys
+const TOP = 36 * K                                 // the raised block over the south gate
+const CORE_TOP = TIER[3] + 1.6                     // the low lantern behind the prow
+const BASE = 7.1                                   // base cornice
 const STOREY = (MAIN - BASE) / 5                   // five storeys over the base
-const STEP = 1.6                                   // depth of one setback
-const BAY = 2.25
-/** The street: the site falls about 2 m to the south and east; y = 0 at the point. */
-const ground = (x: number, y: number) => Math.min(2.6, Math.max(0, 0.010 * (76 - x) + 0.02 * (y + 28) - 0.64))
+const BAY = 1.85
+const DARK = BASE + 0.002                          // the base storey's top, 2 mm up behind the upper wall so the night wash can tell them apart
+const OVER = 1.2                                   // the eaves' overhang
+const DECK = 0.12, SOFFIT = 0.36                   // eave top over, underside under a tier's top
+/** The street: it rises about 1.7 m from the prow to the north-west. */
+const ground = (x: number, y: number) => Math.min(1.7, Math.max(0, 0.0065 * (76 - x) + 0.015 * (y + 28) - 0.45))
 
-// ===== Blocks =============================================================
-type Block = {
-  ring: XY[]
-  /** Tops of the spans: [MAIN, then each setback]. */
-  levels: number[]
-  /** Inward offset of the street edges for each span (0 for the first). */
-  steps: number[]
-  /** The underside: 0, or the crown of a gate arch. */
-  from?: number
-  /** A gate: the arch springing at its cut lines. */
-  gate?: { a: XY[]; b: XY[]; spring: number; crown: number }
-  low?: boolean
-  /** Draw every inner wall (the prow's slices, whose neighbours step differently). */
-  seal?: boolean
-  /** The bow's outline: classified, but built by bowFan. */
-  bow?: boolean
+// ===== Tiers ==============================================================
+/** Inset of an edge in tiers 0..3. `f` is a flank's exact depth to the sheer wall behind it. */
+function insets(k: number, kind: Kind, f: number): number {
+  if (k === 0) return kind === 'party' ? 0.8 : 0
+  switch (kind) {
+    case 'flank': return [0, 1.42, f, f + 1.3][k]
+    case 'turn': return k === 1 ? 1.3 : 0
+    case 'sheer': case 'tower': case 'gate': return k === 3 ? 1.3 : 0
+    case 'court': case 'gateB': return k === 1 ? 1.1 : 2.2
+    case 'party': return 0.8
+    default: return 0
+  }
 }
-const BOW_D = 20
-let BOW: { tip: XY; ax: XY; ring: XY[] }
-
-const tiers = (n: number, steps = [0, STEP, 2 * STEP, 3 * STEP]) => ({ levels: TIER.slice(0, n + 1), steps: steps.slice(0, n + 1) })
-
-/** Split a ring by a line through p and q: returns [left side, right side]. */
-function split(r: XY[], p: XY, q: XY): [XY[], XY[]] {
-  const n: XY = [-(q[1] - p[1]), q[0] - p[0]]
-  return [clip(r, p, n), clip(r, p, [-n[0], -n[1]])]
-}
-
-const blocks: Block[] = []
-// The east wing: way/59528557 and 59528558 joined along their shared wall
-// (59528557's tail is too thin to step back on its own). The point, its
-// last 7 m, rises sheer to the top, a storey over the third setback.
-{
-  const east: XY[] = [[25.7, -12.67], [35.1, -8.89], [44.11, -6.26], [54.16, -3.76], [67.21, -0.87], [75.96, 4.01], [67.48, 8.55], [68.93, 11.03], [33.38, 29.92], [25.98, 17.99], [41.35, 9.89], [41.89, 10.8], [47.34, 7.92], [41.11, 6.39], [40.96, 7.09], [37.27, 6.24], [29.84, 3.81], [20.27, -0.12], [24.18, -9.06], [24.59, -10.06]]
-  const tip: XY = [75.96, 4.01], s: XY = [61.57, 0.82], nn: XY = [67.48, 8.55]
-  const u = (v: XY): XY => { const L = Math.hypot(v[0], v[1]); return [v[0] / L, v[1] / L] }
-  const e1 = u([s[0] - tip[0], s[1] - tip[1]]), e2 = u([nn[0] - tip[0], nn[1] - tip[1]])
-  const ax = u([e1[0] + e2[0], e1[1] + e2[1]])
-  // The bow (last BOW_D m): drawn on its own as a fan (see bowFan); here
-  // only its outline, so the rest's cut edge counts as inner.
-  BOW = { tip, ax, ring: ccw(clip(east, [tip[0] + ax[0] * BOW_D, tip[1] + ax[1] * BOW_D], [-ax[0], -ax[1]])) }
-  blocks.push({ ring: clip(east, [tip[0] + ax[0] * BOW_D, tip[1] + ax[1] * BOW_D], ax), ...tiers(3) })
-  blocks.push({ ring: BOW.ring, ...tiers(3), bow: true })
-}
-for (const id of ['59528553', '59528554', '59528561', '59528556']) blocks.push({ ring: OSM[id], ...tiers(3) })
-blocks.push({ ring: OSM['407388546'], ...tiers(2) })
-for (const id of ['59528550', '363270176']) blocks.push({ ring: OSM[id], ...tiers(2) })
-// The two wings over the Fischertwiete, each cut into three along the
-// street's sides; the middle piece stands on an arch. South: the gate front
-// is sheer to the second setback, as on "Fischertwiete".
-/** The two ends of a ring's run along the line p→q, nearest p first. */
-function onLine(r: XY[], p: XY, q: XY): [XY, XY] {
-  const d = Math.hypot(q[0] - p[0], q[1] - p[1]), t: XY = [(q[0] - p[0]) / d, (q[1] - p[1]) / d]
-  const on = r.filter((v) => Math.abs((v[0] - p[0]) * t[1] - (v[1] - p[1]) * t[0]) < 0.05)
-  on.sort((a, b) => ((a[0] - p[0]) * t[0] + (a[1] - p[1]) * t[1]) - ((b[0] - p[0]) * t[0] + (b[1] - p[1]) * t[1]))
-  return [on[0], on[on.length - 1]]
-}
-function gateWing(r: XY[], w0: XY, w1: XY, e0: XY, e1: XY, n: number, steps: number[], spring: number, crown: number) {
-  const cx = (q: XY[]) => q.reduce((t, v) => t + v[0], 0) / q.length
-  const byX = ([a, b]: [XY[], XY[]]) => (cx(a) < cx(b) ? [a, b] : [b, a])
-  const [w, rest] = byX(split(r, w0, w1))
-  const [m, e] = byX(split(rest, e0, e1))
-  blocks.push({ ring: w, ...tiers(n) }, { ring: e, ...tiers(n) })
-  blocks.push({ ring: m, ...tiers(n, steps), from: crown, gate: { a: onLine(m, w0, w1), b: onLine(m, e0, e1), spring, crown } })
-}
-// South: cut along the notch's return walls (front first).
-gateWing(OSM['59528562'], [-26.03, -23.64], [-26.08, -20.97], [-10.1, -23.22], [-10.22, -20.52], 3, [0, 0, 0, STEP], ground(-18, -21) + 2.6, ground(-18, -21) + 6.0)
-// North (front = north): cut along the street's sides.
-gateWing(OSM['59528564'], [-28.0, 32.25], [-27.44, 17.99], [-11.55, 32.7], [-11.32, 18.47], 2, [0, STEP, 2 * STEP], ground(-20, 32) + 2.9, 8.6)
-for (const b of blocks) b.ring = ccw(b.ring)
-
-// ===== Edge classes =======================================================
-/** party: a wall against the Polizeiwache (no eave over it, no windows). */
-type Kind = 'street' | 'court' | 'inner' | 'party'
-const blockers = [OSM.wache, OSM.wache2]
-const PARTY_GAP = 0.8
-function classify(b: Block): Kind[] {
-  const r = b.ring
-  return r.map((a, i) => {
-    const c = r[(i + 1) % r.length], { L, o } = along(a, c)
-    if (L < 1e-3) return 'inner'
-    let inner = 0, court = 0, party = 0
-    for (const f of [0.25, 0.5, 0.75]) {
-      const p: XY = [a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f]
-      const probe: XY = [p[0] + o[0] * 0.6, p[1] + o[1] * 0.6]
-      if (blocks.some((q) => q !== b && !q.low && pointIn(probe, q.ring))) { inner++; continue }
-      if (blockers.some((q) => pointIn(probe, q))) { party++; continue }
-      for (let d = 1.5; d < 60; d += 1) {
-        const x: XY = [p[0] + o[0] * d, p[1] + o[1] * d]
-        if (blocks.some((q) => !q.low && pointIn(x, q.ring)) || blockers.some((q) => pointIn(x, q))) { court++; break }
+type Ring = { r: XY[]; kind: Kind[] }
+function tierRing(edges: Edge[], k: number): Ring {
+  const pts = edges.map(([x, y]) => [x, y] as XY), kind = edges.map((e) => e[2]), n = pts.length
+  const d = kind.map((kd, i) => {
+    let f = 2.8
+    if (kd === 'flank') {
+      // beside a short end: exactly as deep as that end is long
+      const t = kind[(i + 1) % n] === 'turn' ? (i + 1) % n : kind[(i + n - 1) % n] === 'turn' ? (i + n - 1) % n : -1
+      if (t >= 0) {
+        const { P, o } = along(pts[i], pts[(i + 1) % n]), a = P(0, 0), q = kind[(i + 1) % n] === 'turn' ? pts[(t + 1) % n] : pts[t]
+        f = -((q[0] - a[0]) * o[0] + (q[1] - a[1]) * o[1])
       }
     }
-    return inner >= 2 ? 'inner' : party >= 1 ? 'party' : court >= 2 ? 'court' : 'street'
+    return insets(k, kd, f)
   })
+  // the north block's sheer sides meet the stepped fronts beside them
+  const moved = d.some((v) => v) ? offset(pts, d) : pts
+  const out = weld(moved, kind)
+  return { r: out.r, kind: out.kind }
 }
-const kinds = new Map(blocks.map((b) => [b, classify(b)]))
+/** Drop edges an inset has shrunk to nothing. */
+function weld(r: XY[], kind: Kind[]): Ring {
+  const keep = r.map((p, i) => { const q = r[(i + 1) % r.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.12 })
+  const t = clean(r.filter((_, i) => keep[i]), kind.filter((_, i) => keep[i]))
+  return { r: [...t], kind: t.tags! }
+}
+const steps = (kd: Kind, k: number) => kd === 'turn' ? k < 2 : k < 3 && insets(k + 1, kd, 2.8) > insets(k, kd, 2.8) + 0.1
+
+/** The loops of each tier: the outline, then its courts. */
+const TIERS: Ring[][] = [0, 1, 2].map((k) => [OUTER, COURT_M, COURT_E].map((e) => tierRing(e, k)))
+TIERS.push([tierRing(HIGH, 3)])
 
 // The street walls, for the night wash.
 const streetWalls: { a: XY; b: XY; o: XY }[] = []
-for (const b of blocks) kinds.get(b)!.forEach((k, i) => {
-  if (k !== 'street') return
-  const a = b.ring[i], c = b.ring[(i + 1) % b.ring.length]
-  streetWalls.push({ a, b: c, o: along(a, c).o })
+for (const t of TIERS) t[0].kind.forEach((k, i) => {
+  if (!['flank', 'turn', 'sheer', 'tower', 'gate'].includes(k)) return
+  const a = t[0].r[i], b = t[0].r[(i + 1) % t[0].r.length]
+  streetWalls.push({ a, b, o: along(a, b).o })
 })
 
 // ===== Build ==============================================================
 function build(detail: boolean) {
-  const brick = new Part()   // clinker
-  const win = new Part()     // windows
-  const door = new Part()    // portals, doors, the arcades and the gate shadows (dark)
-  const shop = door
-  const roof = new Part()    // flat roofs and terraces
-  const roof2 = new Part()   // the darker roofs of the pavilions and raised blocks
-  const green = new Part()   // copper eaves and railings
+  const brick = new Part()  // clinker, and the eaves' dark edges
+  const win = new Part()    // glass: windows, shops, portals
+  const roof = new Part()   // flat roofs, terraces, shop-window bars
+  const green = new Part()  // the terrace railings
+  const pale = new Part()   // window frames and the eaves' pale undersides (detail)
+  const door = new Part()   // dark openings: the gate's side ways, the portals' lattice
 
-  /** Window rows of the main front, [bottom, top] per storey or group. */
-  const mainRows = (): [number, number, boolean][] => {
-    const rows: [number, number, boolean][] = []
-    for (let k = 0; k < 5; k++) rows.push([BASE + STOREY * k + 0.75, BASE + STOREY * k + 2.45, k === 4])
-    // low: two storeys to a panel, with a brick spandrel between the groups
-    return detail ? rows : [[rows[0][0], rows[1][1], false], [rows[2][0], rows[3][1], false], [rows[4][0], rows[4][1], false]]
+  const isStreet = (k: Kind) => ['flank', 'turn', 'sheer', 'tower', 'gate'].includes(k)
+
+  /** A window: one pane group in the low model; frame and two panes in detail. */
+  function window(a: XY, c: XY, s: number, w: number, lo: number, hi: number, arched: boolean, fine: boolean) {
+    if (!detail) return panel(win, a, c, s - w / 2, s + w / 2, lo, hi)
+    const { P, N } = along(a, c), fr = 0.16, D = 0.12
+    if (!fine) { // courtyards: a pale surround and one pane
+      panel(pale, a, c, s - w / 2, s + w / 2, lo, hi)
+      panel(win, a, c, s - w / 2 + fr, s + w / 2 - fr, lo + fr, hi - fr, D)
+      return
+    }
+    if (!arched) {
+      panel(pale, a, c, s - w / 2, s + w / 2, lo, hi)
+      for (const q of [-1, 1]) panel(win, a, c, s + Math.min(q * 0.06, q * (w / 2 - fr)), s + Math.max(q * 0.06, q * (w / 2 - fr)), lo + fr, hi - fr, D)
+      return
+    }
+    const R = w / 2, sp = hi - R, r = R - fr
+    archPanel(pale, a, c, s, w, lo, sp, 0.06, 5)
+    for (const q of [-1, 1]) {
+      const pts: V3[] = [P(s + q * 0.06, lo + fr, D), P(s + q * r, lo + fr, D), P(s + q * r, sp, D), P(s + q * r * 0.68, sp + r * 0.72, D), P(s + q * 0.06, sp + r * 0.97, D)]
+      poly(win, pts, N)
+    }
   }
-  /** Rows above the main cornice where a main tier rises higher (the prow). */
-  const upperRows = (z1: number): [number, number, boolean][] => {
-    const rows: [number, number, boolean][] = []
-    for (let z = MAIN; z + 2.05 <= z1 + 0.01; z += TIER[1] - TIER[0]) rows.push([z + 0.55, z + 2.05, false])
-    return rows
+
+  /** A pier of turned clinker: a three-cornered rib, so its two sides catch different light. */
+  function pier(a: XY, c: XY, s: number, w: number, z0: number, z1: number, d = 0.36) {
+    const { P, N, t } = along(a, c)
+    poly(brick, [P(s - w / 2, z0), P(s, z0, d), P(s, z1, d), P(s - w / 2, z1)], [N[0] - t[0], N[1] - t[1], 0])
+    poly(door, [P(s, z0, d), P(s + w / 2, z0), P(s + w / 2, z1), P(s, z1, d)], [N[0] + t[0], N[1] + t[1], 0])
   }
 
-  bowFan()
-  for (const b of blocks) {
-    if (b.bow) continue
-    const kinds0 = kinds.get(b)!
-    // walls against the Polizeiwache stand PARTY_GAP back from its outline,
-    // so the map's 1.5 m coverage cells along it don't count it as covered
-    const party = kinds0.some((k) => k === 'party')
-    const rings = b.steps.map((s) => (s || party ? untangle(offset(b.ring, kinds0.map((k) => (k === 'street' ? s : k === 'party' ? PARTY_GAP : 0))), kinds0) : Object.assign([...b.ring], { tags: kinds0 })))
-    const z0s = [b.from ?? 0, ...b.levels.slice(0, -1)]
-
-    b.levels.forEach((z1, k) => {
-      const r = rings[k], z0 = z0s[k], top = k === b.levels.length - 1
-      const kind = r.tags!, n = r.length
-      const stepUp = (i: number) => kind[i] === 'street' && k + 1 < b.steps.length && b.steps[k + 1] > b.steps[k] + 0.1
-      // walls
-      for (let i = 0; i < n; i++) {
-        const a = r[i], c = r[(i + 1) % n]
-        if (kind[i] === 'inner') {
-          // internal walls show only where a setback or a gate opens them
-          const mid: XY = [(a[0] + c[0]) / 2 + along(a, c).o[0] * 0.6, (a[1] + c[1]) / 2 + along(a, c).o[1] * 0.6]
-          const nb = blocks.find((q) => q !== b && !q.low && pointIn(mid, q.ring))
-          const alike = nb && nb.levels.length === b.levels.length && nb.steps.every((v, j) => Math.abs(v - b.steps[j]) < 0.01)
-          if (nb?.bow) continue
-          if (k === 0 && nb?.from) wall(brick, a, c, 0, nb.from)
-          else if (k > 0 && !alike) wall(brick, a, c, z0, z1)
-          else if (!nb || ((b.seal || nb.seal) && !alike)) wall(brick, a, c, z0, z1)
-          continue
-        }
-        wall(brick, a, c, z0, z1)
-      }
-      cap(roof, r, z1)
-
-      // eaves: where the next span steps back, and round the top
-      const eave = kind.map((kd, i) => kd !== 'inner' && kd !== 'party' && (top || stepUp(i)))
-      if (eave.some(Boolean)) {
-        const out = offset(r, eave.map((e) => (e ? -0.6 : 0))), inn = offset(r, eave.map((e) => (e ? (top ? 0.6 : 0.95) : 0)))
-        const zt = z1 + 0.14, zb = z1 - 0.5
-        for (let i = 0; i < n; i++) {
-          if (!eave[i]) continue
-          const j = (i + 1) % n
-          const P = (p: XY, z: number): V3 => [p[0], p[1], z]
-          green.quad(P(inn[j], zt), P(inn[i], zt), P(out[i], zt), P(out[j], zt))
-          if (detail) {
-            green.quad(P(out[i], zb), P(out[j], zb), P(out[j], zt), P(out[i], zt))
-            green.quad(P(r[i], zb), P(out[i], zb), P(out[j], zb), P(r[j], zb))
-          } else green.quad(P(r[i], zb), P(r[j], zb), P(out[j], zt), P(out[i], zt)) // one bevelled face
-          if (detail && kind[i] === 'street' && !top) {
-            // railing on the terrace: a rail on posts, set in from the edge
-            const { L } = along(r[i], r[j])
-            if (L < 0.8) continue
-            const rz = z1 + 1.0
-            rib(green, r[i], r[j], 0.05, L - 0.05, rz - 0.08, rz, -0.32, -0.22)
-            for (const s of bays(L, 2.4, 0.2)) rib(green, r[i], r[j], s - 0.04, s + 0.04, zt, rz - 0.08, -0.31, -0.23, false)
-          }
+  /** The upper storeys of one wall: windows and piers between z0 and z1. */
+  function storeys(a: XY, c: XY, k: number, kd: Kind) {
+    const { L } = along(a, c)
+    if (L < (detail && kd === 'turn' ? 1.3 : 1.7) || kd === 'party') return
+    const street = isStreet(kd), north = a[0] < 4 && a[1] > 25
+    const bay = street ? (north ? 2.2 : BAY) : 2.75
+    const gate = kd === 'gate' ? GATES[a[1] < 0 ? 0 : 1] : undefined
+    const rows: [number, number, boolean][] = []
+    if (k === 0) for (let j = 0; j < 5; j++) rows.push([BASE + STOREY * j + 0.4, BASE + STOREY * j + 2.3, j === 4 && kd !== 'sheer' && kd !== 'tower' && !(gate && a[1] < 0)])
+    else rows.push([TIER[k - 1] + 0.3, TIER[k - 1] + 2.15, kd !== 'sheer' && kd !== 'tower' || k >= 2])
+    const ground2: [number, number, boolean][] = k === 0 && !street ? [[4.2, 6.2, false]] : []
+    if (detail) {
+      const at = bays(L, bay, 0.3), w = Math.min(1.7, L - 0.65, Math.max(1.15, (L / Math.max(at.length, 1)) * 0.64))
+      at.forEach((s, i) => { for (const [lo, hi, arch] of [...ground2, ...rows]) {
+        if (gate && a[1] < 0 && lo < BASE + 1 && i > 0 && i < at.length - 1) continue // the gate's blind brick field
+        window(a, c, s, w, lo, hi, arch, street)
+      } })
+      if (street && at.length) {
+        const step = L / at.length
+        for (let p = 0; p <= at.length; p++) {
+          const s = Math.min(Math.max(step * p, 0.27), L - 0.27)
+          pier(a, c, s, 0.5, k === 0 ? (gate && a[1] < 0 ? BASE + STOREY : BASE) : TIER[k - 1], TIER[k] - SOFFIT)
         }
       }
+      return
+    }
+    // low: tall panels of two storeys, fewer than the real bays, with piers of brick between
+    const at = bays(L, L > 4 ? (street ? 1.45 : 2.1) * bay : bay, 0.4), w = Math.min((L / Math.max(at.length, 1)) * 0.5, L - 0.6)
+    const g: [number, number][] = k > 0 ? [[rows[0][0], rows[0][1]]] : [[rows[0][0], rows[1][1]], [rows[2][0], rows[3][1]], [rows[4][0], rows[4][1]]]
+    for (const s of at) for (const [lo, hi] of g) window(a, c, s, w, gate && a[1] < 0 && lo < BASE + 1 ? rows[1][0] : lo, hi, false, false)
+  }
 
-      // windows
+  /** The base storey of a street front: wide round arches with shop glass. */
+  function arcade(a: XY, c: XY, kd: Kind) {
+    const { L, P, N } = along(a, c), z1 = DARK
+    const at = (kd === 'flank' || kd === 'tower') && L > 3 ? bays(L, 6.1, 0.8) : []
+    const w = Math.min(4.0, (L / Math.max(at.length, 1)) * 0.68), R = w / 2, spring = 5.5 - R
+    const n = detail ? 8 : 5, inn = detail ? 0.7 : 0
+    const m = P(L / 2, 0), g = ground(m[0], m[1])
+    if (!detail || !at.length) {
+      wall(brick, a, c, -LIFT, z1)
+      for (const s of at) archPanel(win, a, c, s, w, g, spring, 0.06, n)
+    } else {
+      // openings cut into the wall, the glass 0.7 m back
+      let s0 = 0
+      const face = (u0: number, u1: number, v0: number, v1: number) => poly(brick, [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], N)
+      for (const s of at) {
+        face(s0, s - R, -LIFT, z1)
+        face(s - R, s + R, -LIFT, g)
+        const arc = Array.from({ length: n + 1 }, (_, i) => [s - R * Math.cos(Math.PI * i / n), spring + R * Math.sin(Math.PI * i / n)] as XY)
+        const edge: XY[] = [[s - R, g], ...arc, [s + R, g]]
+        for (let i = 0; i < n; i++) poly(brick, [P(arc[i][0], arc[i][1]), P(arc[i + 1][0], arc[i + 1][1]), P(arc[i + 1][0], z1), P(arc[i][0], z1)], N)
+        for (let i = 0; i < edge.length - 1; i++) {
+          const [u0, v0] = edge[i], [u1, v1] = edge[i + 1], mu = s - (u0 + u1) / 2, mv = (i === 0 || i === edge.length - 2 ? (v0 + v1) / 2 : spring) - (v0 + v1) / 2
+          const t = along(a, c).t
+          poly(brick, [P(u0, v0), P(u1, v1), P(u1, v1, -inn), P(u0, v0, -inn)], [t[0] * mu, t[1] * mu, mv])
+        }
+        poly(brick, [P(s - R, g), P(s + R, g), P(s + R, g, -inn), P(s - R, g, -inn)], [0, 0, 1])
+        archPanel(win, a, c, s, w, g, spring, -inn, n)
+        // bars: a transom at the springing, two mullions
+        panel(roof, a, c, s - R, s + R, spring - 0.1, spring + 0.1, -inn + 0.07)
+        for (const q of [-0.34, 0.34]) panel(roof, a, c, s + q * R - 0.07, s + q * R + 0.07, g, spring + R * 0.92, -inn + 0.13)
+        s0 = s + R
+      }
+      face(s0, L, -LIFT, z1)
+    }
+  }
+
+  // ----- the tiers
+  TIERS.forEach((loops, k) => {
+    const z0 = k === 0 ? 0 : TIER[k - 1], z1 = TIER[k]
+    loops.forEach(({ r, kind }, hole) => {
+      const n = r.length
       for (let i = 0; i < n; i++) {
-        if (kind[i] === 'inner' || kind[i] === 'party') continue
-        const a = r[i], c = r[(i + 1) % n], { L } = along(a, c)
-        if (L < 1.7) continue
-        // courtyards, seen only from above: two bays to a panel in the low model
-        // low: two bays to a panel, a brick pier between, so the front reads
-        // as a grid of tall panels, not stripes
-        const pair = !detail && L > 5
-        const centres = bays(L, pair ? 2 * BAY : BAY, 0.45)
-        const pw = Math.min(detail ? 1.2 : pair ? 2 * BAY - 1.25 : 1.3, L - 0.5)
-        const rows: [number, number, boolean][] = k === 0 ? [...mainRows(), ...upperRows(z1)] : [[z0 + 0.55, z0 + 2.05, false]]
-        for (const s of centres) {
-          for (let [lo, hi, arched] of rows) {
-            if (lo < z0 + 0.3) { if (hi - z0 - 0.9 < 1.5) continue; lo = z0 + 0.9 }
-            if (arched && detail) archPanel(win, a, c, s, pw, lo, hi - pw / 2, 0.06, 6)
-            else panel(win, a, c, s - pw / 2, s + pw / 2, lo, hi)
-          }
+        const a = r[i], c = r[(i + 1) % n], kd = kind[i]
+        if (k === 0 && (kd === 'gate' || kd === 'gateB')) wall(brick, a, c, GATES[a[1] < 0 || (kd === 'gateB' && a[1] < 5) ? 0 : 1].crown, z1)
+        else if (k === 0 && isStreet(kd)) { arcade(a, c, kd); wall(brick, a, c, BASE, z1) }
+        else wall(brick, a, c, k === 0 ? -LIFT : z0, z1)
+        storeys(a, c, k, kd)
+      }
+      // ----- eaves: where the next tier steps back, and round the top
+      const topmost = k === 3 || (k === 2)
+      const eave = kind.map((kd, i) => {
+        if (kd === 'party') return false
+        if (k < 2) return steps(kd, k)
+        if (k === 3) return true
+        return topmost && !(hole === 2 && kd === 'well' && !lowWing(r[i], r[(i + 1) % n])) && !(hole === 0 && kd === 'well' && !lowWing(r[i], r[(i + 1) % n])) && !(kd === 'gateB' && r[i][1] < 5)
+      })
+      if (!eave.some(Boolean)) return
+      // a court's edge stays its own; a street eave hangs out further
+      const hang = kind.map((kd, i) => (eave[i] ? (isStreet(kd) ? OVER : 0.5) : 0))
+      const at = (f: (h: number, i: number) => number) => offset(r, hang.map((h, i) => (h ? f(h, i) : 0)))
+      const out = at((h) => -h), inn = at(() => 0.5), rail = at((h) => -(h - 0.1))
+      const strip = detail ? at((h) => -h * 0.5) : out, teeth = detail ? at((h) => -h * 0.2) : out
+      const zt = z1 + DECK, zb = z1 - SOFFIT
+      const P = (p: XY, z: number): V3 => [p[0], p[1], z]
+      for (let i = 0; i < n; i++) {
+        if (!eave[i]) continue
+        const j = (i + 1) % n, railed = k < 2 || (k === 2 && TIERS[3][0].r.length > 0 && highEdge(r[i], r[j], kind[i]))
+        const zi = detail ? zt : z1 // low: the top slopes down to the terrace
+        roof.quad(P(inn[j], zi), P(inn[i], zi), P(out[i], zt), P(out[j], zt))
+        brick.quad(P(out[i], zb - (detail ? 0.06 : 0)), P(out[j], zb - (detail ? 0.06 : 0)), P(out[j], zt), P(out[i], zt))
+        // where the eave ends against a wall or beside an open edge, close its end
+        brick.quad(P(r[j], zb), P(out[j], zb), P(out[i], zb), P(r[i], zb))
+        // the inner lip, over the terrace
+        if (detail) roof.quad(P(inn[i], z1), P(inn[j], z1), P(inn[j], zt), P(inn[i], zt))
+        if (detail && isStreet(kind[i])) {
+          pale.quad(P(strip[j], zb - 0.06), P(out[j], zb - 0.06), P(out[i], zb - 0.06), P(strip[i], zb - 0.06))
+          const L = Math.hypot(strip[j][0] - strip[i][0], strip[j][1] - strip[i][1]), m = k === 1 ? 0 : Math.round(L / 1.85)
+          const mix = (p: XY, q: XY, f: number): XY => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]
+          for (let u = 0; u < m; u++) pale.tri(P(mix(strip[i], strip[j], (u + 1) / m), zb - 0.06), P(mix(strip[i], strip[j], u / m), zb - 0.06), P(mix(teeth[i], teeth[j], (u + 0.5) / m), zb - 0.06))
         }
-        // the brick piers between the bays (detail)
-        if (detail && kind[i] === 'street') {
-          const zs = k === 0 ? Math.max(BASE, z0) : z0
-          const w = L / Math.max(centres.length, 1)
-          for (let p = 0; p <= centres.length; p++) {
-            const s = Math.min(Math.max(w * p, 0.2), L - 0.2)
-            rib(brick, a, c, s - 0.2, s + 0.2, zs, z1 - 0.4, 0, 0.22)
-          }
-        }
-        // base: round-arched shop fronts on the street, the base cornice
-        if (k === 0 && kind[i] === 'street' && !b.from) {
-          const mid = along(a, c).P(L / 2, 0)
-          const g = ground(mid[0], mid[1])
-          for (const s of bays(L, 5.0, 0.9)) {
-            const w = Math.min(3.4, L - 1.0), spring = BASE - 0.55 - w / 2
-            if (spring - g < 0.8) continue
-            archPanel(shop, a, c, s, w, g, spring, 0.06, detail ? 8 : 5)
-          }
-          if (detail) rib(brick, a, c, 0, L, BASE - 0.15, BASE + 0.25, 0, 0.25)
+        if (!railed) continue
+        const [p, q] = [rail[i], rail[j]], rz = zt + 0.92
+        if (!detail) { green.quad(P(p, zt), P(q, zt), P(q, rz), P(p, rz)); continue }
+        green.quad(P(p, rz - 0.16), P(q, rz - 0.16), P(q, rz), P(p, rz))
+        const L = Math.hypot(q[0] - p[0], q[1] - p[1]), t: XY = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]
+        const gap = isStreet(kind[i]) ? 0.52 : 1.3, m = Math.max(1, Math.round(L / gap))
+        for (let u = 0; u < m; u++) {
+          const s = (u + 0.5) * L / m, x: XY = [p[0] + t[0] * (s - 0.06), p[1] + t[1] * (s - 0.06)], y: XY = [p[0] + t[0] * (s + 0.06), p[1] + t[1] * (s + 0.06)]
+          green.quad(P(x, zt), P(y, zt), P(y, rz - 0.16), P(x, rz - 0.16))
         }
       }
     })
+    // the roof or terraces of this tier
+    const [o, ...holes] = loops.map((l) => l.r)
+    cap(roof, bridge(o, holes), z1)
+  })
 
-    // the gate: an arch springing at the cut lines, a vault through the wing
-    if (b.gate) {
-      const g = b.gate, m = detail ? 10 : 6
-      const arc = (p: XY, q: XY) => {
-        const span = Math.hypot(q[0] - p[0], q[1] - p[1]), rise = g.crown - g.spring
-        const R = (span * span / 4 + rise * rise) / (2 * rise), th = Math.asin(span / 2 / R)
-        return Array.from({ length: m + 1 }, (_, i) => {
-          const f = i / m, phi = -th + 2 * th * f
-          return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, g.spring + R * Math.cos(phi) - (R - rise)] as V3
-        })
+  /** Courtyard and wing edges under the low (two-setback) roof: their top eave is tier 2. */
+  function lowWing(a: XY, c: XY) {
+    const x = (a[0] + c[0]) / 2, y = (a[1] + c[1]) / 2
+    return y > -2.2 && (x < 9.5 && (x > 3 ? y < 19 : true)) && !(y < -2.2)
+  }
+  /** Tier-2 eaves with the top storey behind them carry a railing. */
+  function highEdge(a: XY, c: XY, kd: Kind) {
+    if (kd === 'court') return (a[0] + c[0]) / 2 > 3.5
+    if (kd === 'well' || kd === 'gateB') return false
+    return !((a[0] + c[0]) / 2 < 5 && (a[1] + c[1]) / 2 > 20)
+  }
+
+  // ----- the base cornice, mitred round the streets
+  {
+    const { r, kind } = TIERS[0][0], n = r.length
+    const on = kind.map((k) => isStreet(k) && k !== 'gate')
+    const out = offset(r, on.map((v) => (v ? -0.28 : 0)))
+    const P = (p: XY, z: number): V3 => [p[0], p[1], z]
+    if (detail) for (let i = 0; i < n; i++) {
+      if (!on[i]) continue
+      const j = (i + 1) % n
+      brick.quad(P(out[i], BASE - 0.4), P(out[j], BASE - 0.4), P(out[j], BASE + 0.12), P(out[i], BASE + 0.12))
+      brick.quad(P(r[j], BASE + 0.12), P(r[i], BASE + 0.12), P(out[i], BASE + 0.12), P(out[j], BASE + 0.12))
+      brick.quad(P(r[j], BASE - 0.4), P(out[j], BASE - 0.4), P(out[i], BASE - 0.4), P(r[i], BASE - 0.4))
+      for (const [e, f] of [[i, j], [j, i]]) if (!on[e === i ? (i + n - 1) % n : j]) {
+        const d: V3 = [r[e][0] - r[f][0], r[e][1] - r[f][1], 0]
+        poly(brick, [P(r[e], BASE - 0.4), P(out[e], BASE - 0.4), P(out[e], BASE + 0.12), P(r[e], BASE + 0.12)], d)
       }
-      // piers of 1.5 m each side, as on "Fischertwiete"
-      const inset = (p: XY, q: XY, d: number): [XY, XY] => {
-        const L = Math.hypot(q[0] - p[0], q[1] - p[1]), u: XY = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]
-        return [[p[0] + u[0] * d, p[1] + u[1] * d], [q[0] - u[0] * d, q[1] - u[1] * d]]
-      }
-      const [fa, fb] = inset(g.a[0], g.b[0], 1.5), [ba, bb] = inset(g.a[1], g.b[1], 1.5)
-      const front = arc(fa, fb), back = arc(ba, bb)
-      // vault, seen from below
-      for (let i = 0; i < m; i++) poly(brick, [front[i], back[i], back[i + 1], front[i + 1]], [0, 0, -1])
-      // spandrels between the arch and the crown, and the piers, both fronts
-      const V = (p: XY, z: number): V3 => [p[0], p[1], z]
-      for (const [arch, out, ca, cb] of [[front, 1, g.a[0], g.b[0]], [back, -1, g.a[1], g.b[1]]] as [V3[], number, XY, XY][]) {
-        const nrm: V3 = [(front[0][0] - back[0][0]) * out, (front[0][1] - back[0][1]) * out, 0]
-        for (let i = 0; i < m; i++) {
-          const a = arch[i], c = arch[i + 1]
-          poly(brick, [a, c, [c[0], c[1], g.crown], [a[0], a[1], g.crown]], nrm)
-        }
-        const pa: XY = [arch[0][0], arch[0][1]], pb: XY = [arch[m][0], arch[m][1]]
-        poly(brick, [V(ca, 0), V(pa, 0), V(pa, g.crown), V(ca, g.crown)], nrm)
-        poly(brick, [V(pb, 0), V(cb, 0), V(cb, g.crown), V(pb, g.crown)], nrm)
-      }
-      // the piers' sides in the passage
-      const ua: V3 = [fb[0] - fa[0], fb[1] - fa[1], 0], ub: V3 = [-ua[0], -ua[1], 0]
-      poly(brick, [V(fa, 0), V(ba, 0), V(ba, g.spring), V(fa, g.spring)], ua)
-      poly(brick, [V(fb, 0), V(bb, 0), V(bb, g.spring), V(fb, g.spring)], ub)
     }
   }
 
-  // ----- the bow as a fan: over the last BOW_D m each eave rises along an
-  // ease to the tip at TOP and each setback's inset shrinks to nothing, so
-  // all the green lines run into the top of one sheer knife-edge
-  function bowFan() {
-    const { tip, ax, ring } = BOW
-    const dist = (p: XY) => (p[0] - tip[0]) * ax[0] + (p[1] - tip[1]) * ax[1]
-    // the outline from the cut's south end round the tip to its north end
-    const n0 = ring.length
-    let cutI = 0
-    for (let i = 0; i < n0; i++) {
-      const a = ring[i], c = ring[(i + 1) % n0]
-      if (Math.abs(dist(a) - BOW_D) < 0.05 && Math.abs(dist(c) - BOW_D) < 0.05) cutI = i
+  // ----- the Fischertwiete's two arches and the vaults behind them
+  for (const g of GATES) {
+    const m = detail ? 12 : 6
+    const [A, B] = g.front, [C, D] = g.back // west end first
+    const lerp2 = (p: XY, q: XY, s: number): XY => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + (q[0] - p[0]) * s / L, p[1] + (q[1] - p[1]) * s / L] }
+    const arc = (p: XY, q: XY) => {
+      const rise = g.crown - g.spring
+      return Array.from({ length: m + 1 }, (_, i) => {
+        // shallow and a little pointed, as both photos show
+        const f = i / m, u = Math.abs(2 * f - 1)
+        return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, g.spring + rise * (0.86 * Math.sqrt(1 - u * u) + 0.14 * (1 - u))] as V3
+      })
     }
-    const line: XY[] = []
-    for (let j = 1; j <= n0; j++) line.push(ring[(cutI + j) % n0]) // from the cut's far end, round, to its near end
-    // subdivide so the eases curve
-    const pts: XY[] = [line[0]]
-    for (let i = 0; i + 1 < line.length; i++) {
-      const a = line[i], c = line[i + 1], L = Math.hypot(c[0] - a[0], c[1] - a[1]), m = Math.max(1, Math.ceil(L / 3))
-      for (let j = 1; j <= m; j++) pts.push([a[0] + (c[0] - a[0]) * j / m, a[1] + (c[1] - a[1]) * j / m])
-    }
-    const n = pts.length
-    const g = pts.map((p) => Math.min(1, Math.max(0, dist(p) / BOW_D)) ** 1.5)
-    // inward normals: per point, the mean of its edges' (ends: their edge's)
-    const en = pts.slice(0, -1).map((a, i) => { const c = pts[i + 1], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; return [-(c[1] - a[1]) / L, (c[0] - a[0]) / L] as XY })
-    const nr = pts.map((_, i) => {
-      if (i === 0) return en[0]
-      if (i === n - 1) return en[n - 2]
-      const a = en[i - 1], b = en[i], c = 1 + a[0] * b[0] + a[1] * b[1]
-      return c > 0.3 ? [(a[0] + b[0]) / c, (a[1] + b[1]) / c] as XY : b
-    })
-    const steps = [0, STEP, 2 * STEP, 3 * STEP]
-    const Q = steps.map((st) => pts.map((p, i) => [p[0] + nr[i][0] * st * g[i], p[1] + nr[i][1] * st * g[i]] as XY))
-    const Z = TIER.map((t) => g.map((gi) => TOP - gi * (TOP - t)))
+    const fa = lerp2(A, B, g.pier), fb = lerp2(B, A, g.pier), ba = lerp2(C, D, g.pier), bb = lerp2(D, C, g.pier)
+    const front = arc(fa, fb), back = arc(ba, bb)
+    for (let i = 0; i < m; i++) poly(brick, [front[i], back[i], back[i + 1], front[i + 1]], [0, 0, -1])
     const V = (p: XY, z: number): V3 => [p[0], p[1], z]
-    for (let k = 0; k < 4; k++) {
-      for (let i = 0; i + 1 < n; i++) {
-        const a = Q[k][i], c = Q[k][i + 1]
-        if (Math.hypot(c[0] - a[0], c[1] - a[1]) < 1e-3) continue
-        const lo = (j: number) => (k === 0 ? 0 : Z[k - 1][j])
-        // the wall (outward to the right of a→c on the counter-clockwise ring)
-        const o: V3 = [-en[i][0], -en[i][1], 0]
-        poly(brick, [V(a, lo(i)), V(c, lo(i + 1)), V(c, Z[k][i + 1]), V(a, Z[k][i])].filter((v, j, q) => j === 0 || Math.abs(v[2] - q[j - 1][2]) > 1e-4 || v[0] !== q[j - 1][0]), o)
-        // the terrace in front of the next tier (or the top), sloped along
-        if (k < 3) poly(roof, [V(a, Z[k][i]), V(c, Z[k][i + 1]), V(Q[k + 1][i + 1], Z[k][i + 1]), V(Q[k + 1][i], Z[k][i])], [0, 0, 1])
-        // the copper eave
-        const out = (p: XY, j: number, d: number): V3 => [p[0] - nr[j][0] * d, p[1] - nr[j][1] * d, Z[k][j] + 0.14]
-        if (detail) {
-          poly(green, [V(a, Z[k][i] - 0.5), V(c, Z[k][i + 1] - 0.5), out(c, i + 1, 0.6), out(a, i, 0.6)], [o[0], o[1], 0.6])
-          // its top, over the terrace (or the roof), so it is closed from above
-          poly(green, [out(a, i, -0.6), out(c, i + 1, -0.6), out(c, i + 1, 0.6), out(a, i, 0.6)], [0, 0, 1])
-        } else {
-          // low: one face, sloping down and out from the wall's top, seen from above and from the street
-          const dn = (p: V3): V3 => [p[0], p[1], p[2] - 0.64]
-          poly(green, [out(a, i, 0), out(c, i + 1, 0), dn(out(c, i + 1, 0.6)), dn(out(a, i, 0.6))], [o[0], o[1], 1])
-        }
-        // windows: one bay a segment, rows clipped under this tier's eave
-        const L = Math.hypot(c[0] - a[0], c[1] - a[1])
-        if (L < 1.7) continue
-        const top = Math.min(Z[k][i], Z[k][i + 1]) - 0.45
-        const rows: [number, number][] = k === 0
-          ? [...mainRows(), ...upperRows(TOP)].map((r) => [r[0], Math.min(r[1], top)] as [number, number])
-          : [[Math.max(Z[k - 1][i], Z[k - 1][i + 1]) + 0.55, top]]
-        const pw = Math.min(1.3, L - 0.5)
-        for (const s of bays(L, BAY, 0.4)) for (const [r0, r1] of rows) if (r1 - r0 > 1.0) panel(win, a, c, s - pw / 2, s + pw / 2, r0, r1)
-        // arcade arches along the ground, clear of the portals at the tip
-        if (k === 0 && dist(a) > 9 && dist(c) > 9) {
-          const w = Math.min(3.0, L - 0.8)
-          archPanel(door, a, c, L / 2, w, ground(a[0], a[1]), BASE - 0.55 - w / 2, 0.06, detail ? 8 : 5)
-        }
-      }
+    for (const [arch, out, ca, cb] of [[front, 1, A, B], [back, -1, C, D]] as [V3[], number, XY, XY][]) {
+      const nrm: V3 = [(front[0][0] - back[0][0]) * out, (front[0][1] - back[0][1]) * out, 0]
+      for (let i = 0; i < m; i++) poly(brick, [arch[i], arch[i + 1], [arch[i + 1][0], arch[i + 1][1], g.crown], [arch[i][0], arch[i][1], g.crown]].filter((v, q, all) => q === 0 || Math.hypot(v[0] - all[q - 1][0], v[1] - all[q - 1][1], v[2] - all[q - 1][2]) > 1e-4) as V3[], nrm)
+      const pa: XY = [arch[0][0], arch[0][1]], pb: XY = [arch[m][0], arch[m][1]]
+      poly(brick, [V(ca, -LIFT), V(pa, -LIFT), V(pa, g.crown), V(ca, g.crown)], nrm)
+      poly(brick, [V(pb, -LIFT), V(cb, -LIFT), V(cb, g.crown), V(pb, g.crown)], nrm)
     }
-    // the top: inside the last setback, rising to the tip
-    const topRing = Q[3]
-    const zAt = new Map(topRing.map((p, i) => [p.join(','), Z[3][i]]))
-    for (const [a, b, c] of earcut(ccw(topRing))) roof.tri(V(a, zAt.get(a.join(',')) ?? TOP), V(b, zAt.get(b.join(',')) ?? TOP), V(c, zAt.get(c.join(',')) ?? TOP))
+    const ua: V3 = [fb[0] - fa[0], fb[1] - fa[1], 0], ub: V3 = [-ua[0], -ua[1], 0]
+    poly(brick, [V(fa, -LIFT), V(ba, -LIFT), V(ba, g.spring), V(fa, g.spring)], ua)
+    poly(brick, [V(fb, -LIFT), V(bb, -LIFT), V(bb, g.spring), V(fb, g.spring)], ub)
+    // the flat-headed ways beside the south arch
+    const [L0, L1] = g.out > 0 ? [A, B] : [B, A] // left to right seen from the street
+    const { L } = along(L0, L1), gz = ground(A[0], A[1])
+    if (g.pier > 2.5) for (const s of [1.15, L - 1.15]) panel(door, L0, L1, s - 0.85, s + 0.85, gz, gz + 3.2)
+    if (!detail) continue
+    // rusticated piers under the springing, and a brick band over the arch
+    for (const s of [g.pier - 0.5, L - g.pier + 0.5]) rib(brick, L0, L1, s - 0.5, s + 0.5, -LIFT, g.spring, 0, 0.35)
+    const { P, N } = along(L0, L1), name = 'CHILEHAUS', cw = 0.62, gap = 0.52, x0 = L / 2 - (name.length * (cw + gap) - gap) / 2, zn = g.crown + (g.pier > 2.5 ? 0.45 : 0.35), h = 0.75, t = 0.13
+    if (g.pier > 2.5) {
+      rib(brick, L0, L1, 1.9, L - 1.9, g.crown + 0.15, BASE + STOREY, 0, 0.16)
+    }
+    // the name, as its strokes
+    const G: Record<string, [number, number, number, number][]> = {
+      C: [[0, 0, t, 1], [t, 0, 1, t], [t, 1 - t, 1, 1]], H: [[0, 0, t, 1], [1 - t, 0, 1, 1], [t, 0.43, 1 - t, 0.43 + t]], I: [[0.43, 0, 0.43 + t, 1]], L: [[0, 0, t, 1], [t, 0, 1, t]],
+      E: [[0, 0, t, 1], [t, 0, 1, t], [t, 0.43, 0.85, 0.43 + t], [t, 1 - t, 1, 1]], A: [[0, 0, t, 1], [1 - t, 0, 1, 1], [t, 1 - t, 1 - t, 1], [t, 0.4, 1 - t, 0.4 + t]],
+      U: [[0, 0, t, 1], [1 - t, 0, 1, 1], [t, 0, 1 - t, t]], S: [[0, 0, 1, t], [0, 0.43, 1, 0.43 + t], [0, 1 - t, 1, 1], [0, 0.43 + t, t, 1 - t], [1 - t, t, 1, 0.43]],
+    }
+    const dz = g.pier > 2.5 ? 0.26 : 0.1
+    ;[...name].forEach((ch, i) => { for (const [u0, v0, u1, v1] of G[ch]) {
+      const b = x0 + i * (cw + gap)
+      poly(pale, [P(b + u0 * cw, zn + v0 * h, dz), P(b + u1 * cw, zn + v0 * h, dz), P(b + u1 * cw, zn + v1 * h, dz), P(b + u0 * cw, zn + v1 * h, dz)], N)
+    } })
   }
 
-  // ----- the raised block over the south gate, the core block behind the point
-  for (const [r, z0] of [[OSM.gateTop, TIER[3]], [OSM.core, MAIN]] as [XY[], number][]) {
-    const rr = ccw(r)
-    for (let i = 0; i < rr.length; i++) {
-      const a = rr[i], c = rr[(i + 1) % rr.length]
-      wall(brick, a, c, z0, TOP)
-      const { L } = along(a, c)
-      if (L > 2.5) for (const s of bays(L, BAY, 0.45)) {
-        for (let z = z0 + 0.55; z + 1.5 < TOP - 0.3; z += 2.6) {
-          // the core's lower rows stand inside the east wing's setbacks: hidden
-          if (z0 === MAIN && z + 1.5 < TIER[3]) continue
-          panel(win, a, c, s - 0.6, s + 0.6, z, z + 1.5)
-        }
-      }
-    }
-    cap(roof2, rr, TOP)
-    const out = offset(rr, rr.map(() => -0.5)), inn = offset(rr, rr.map(() => 0.55))
-    for (let i = 0; i < rr.length; i++) {
-      const j = (i + 1) % rr.length, P = (p: XY, z: number): V3 => [p[0], p[1], z]
-      green.quad(P(inn[j], TOP + 0.14), P(inn[i], TOP + 0.14), P(out[i], TOP + 0.14), P(out[j], TOP + 0.14))
-      green.quad(P(out[i], TOP - 0.38), P(out[j], TOP - 0.38), P(out[j], TOP + 0.14), P(out[i], TOP + 0.14))
-      green.quad(P(rr[i], TOP - 0.38), P(out[i], TOP - 0.38), P(out[j], TOP - 0.38), P(rr[j], TOP - 0.38))
-    }
+  // ----- the raised block over the south gate, the low lantern behind the prow
+  for (const [r0, top, hang] of [[GATE_TOP, TOP, 0.9], [CORE, CORE_TOP, 0.35]] as [XY[], number, number][]) {
+    const r = ccw(r0), z0 = TIER[3], tall = top - z0 > 2
+    r.forEach((a, i) => {
+      const c = r[(i + 1) % r.length], { L } = along(a, c)
+      wall(brick, a, c, z0, top)
+      if (L < 2.5) return
+      const at = bays(L, detail ? 2.0 : 4.0, 0.3), w = detail ? 1.2 : 2.4
+      for (const s of at) window(a, c, s, w, z0 + 0.45, tall ? z0 + 2.05 : top - 0.4, tall, tall)
+      if (detail && tall) for (let p = 0; p <= at.length; p++) pier(a, c, Math.min(Math.max(L / at.length * p, 0.27), L - 0.27), 0.46, z0, top - SOFFIT, 0.3)
+    })
+    cap(roof, r, top + DECK)
+    const out = offset(r, r.map(() => -hang))
+    r.forEach((_, i) => {
+      const j = (i + 1) % r.length, P = (p: XY, z: number): V3 => [p[0], p[1], z]
+      roof.quad(P(r[j], top + DECK), P(r[i], top + DECK), P(out[i], top + DECK), P(out[j], top + DECK))
+      brick.quad(P(out[i], top - SOFFIT), P(out[j], top - SOFFIT), P(out[j], top + DECK), P(out[i], top + DECK))
+      ;(detail && tall ? pale : brick).quad(P(r[j], top - SOFFIT), P(out[j], top - SOFFIT), P(out[i], top - SOFFIT), P(r[i], top - SOFFIT))
+    })
+  }
+  if (detail) for (const x of [-30.5, -5]) { // the two flagpoles
+    const y = -14.4, w = 0.11
+    const q: XY[] = [[x - w, y - w], [x + w, y - w], [x + w, y + w], [x - w, y + w]]
+    q.forEach((a, i) => wall(pale, a, q[(i + 1) % 4], TOP + DECK, TOP + 7.5))
+    cap(pale, q, TOP + 7.5)
   }
 
   // ----- courtyard pavilions: a storey over the wings, hipped roofs
-  for (const r of [OSM.pavA, OSM.pavB]) {
+  for (const r of [PAV_A, PAV_B]) {
     const rr = ccw(r), z0 = TIER[2], z1 = TIER[3], h = 2 * K
     for (let i = 0; i < 4; i++) {
       const a = rr[i], c = rr[(i + 1) % 4]
       wall(brick, a, c, z0, z1)
       const { L } = along(a, c)
-      for (const s of bays(L, 2.0, 0.4)) {
-        if (detail) archPanel(win, a, c, s, 1.0, z0 + 0.5, z1 - 0.9, 0.06, 6)
-        else panel(win, a, c, s - 0.5, s + 0.5, z0 + 0.5, z1 - 0.5)
-      }
+      for (const s of bays(L, detail ? 2.0 : 3.6, 0.4)) window(a, c, s, detail ? 1.2 : 2.2, z0 + 0.4, z1 - 0.5, true, true)
     }
-    // hipped roof: ridge along the long axis
     const e = (i: number) => Math.hypot(rr[(i + 1) % 4][0] - rr[i][0], rr[(i + 1) % 4][1] - rr[i][1])
     const lng = e(0) > e(1) ? 0 : 1
-    const A = rr[lng], B = rr[lng + 1], C = rr[lng + 2], D = rr[(lng + 3) % 4]
-    const w = Math.min(e(lng), e(lng + 1)) / 2
-    const mAD: XY = [(A[0] + D[0]) / 2, (A[1] + D[1]) / 2], mBC: XY = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2]
-    const L = Math.hypot(mBC[0] - mAD[0], mBC[1] - mAD[1]), u: XY = [(mBC[0] - mAD[0]) / L, (mBC[1] - mAD[1]) / L]
-    const r1: V3 = [mAD[0] + u[0] * w, mAD[1] + u[1] * w, z1 + h], r2: V3 = [mBC[0] - u[0] * w, mBC[1] - u[1] * w, z1 + h]
-    const ov = 0.35, grow = offset(rr, [-ov, -ov, -ov, -ov]), P = (i: number): V3 => [grow[(lng + i) % 4][0], grow[(lng + i) % 4][1], z1 - 0.1]
-    poly(roof2, [P(0), P(1), r2, r1], [0, 0, 1])
-    poly(roof2, [P(1), P(2), r2], [0, 0, 1])
-    poly(roof2, [P(2), P(3), r1, r2], [0, 0, 1])
-    poly(roof2, [P(3), P(0), r1], [0, 0, 1])
-    poly(roof2, [P(0), P(1), P(2), P(3)], [0, 0, -1])
+    const ov = 0.6, grow = offset(rr, [-ov, -ov, -ov, -ov]), G = (i: number): XY => grow[(lng + i) % 4]
+    const zE = z1 - 0.1, w = (Math.min(e(0), e(1)) + 2 * ov) / 2
+    const mid = (p: XY, q: XY): XY => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+    const m0 = mid(G(0), G(3)), m1 = mid(G(1), G(2)), L = Math.hypot(m1[0] - m0[0], m1[1] - m0[1]), u: XY = [(m1[0] - m0[0]) / L, (m1[1] - m0[1]) / L]
+    const r1: V3 = [m0[0] + u[0] * w, m0[1] + u[1] * w, z1 + h], r2: V3 = [m1[0] - u[0] * w, m1[1] - u[1] * w, z1 + h], P = (i: number): V3 => [...G(i), zE]
+    poly(roof, [P(0), P(1), r2, r1], [0, 0, 1])
+    poly(roof, [P(1), P(2), r2], [0, 0, 1])
+    poly(roof, [P(2), P(3), r1, r2], [0, 0, 1])
+    poly(roof, [P(3), P(0), r1], [0, 0, 1])
+    poly(brick, [P(0), P(1), P(2), P(3)], [0, 0, -1])
   }
 
-  // ----- the two portals beside the point
-  for (const r of [OSM.portalS, OSM.portalN]) {
-    const rr = ccw(r), z1 = 6.3
-    for (let i = 0; i < 4; i++) {
-      const a = rr[i], c = rr[(i + 1) % 4]
-      wall(brick, a, c, 0, z1)
-      const { L, P } = along(a, c)
-      if (L > 3.5) {
-        const mid = P(L / 2, 0), g = ground(mid[0], mid[1])
-        archPanel(door, a, c, L / 2, 2.4, g, g + 2.6, 0.06, detail ? 8 : 5)
-        panel(shop, a, c, 0.4, L - 0.4, g + 4.1, z1 - 0.5, 0.06)
+  // ----- the two portals that fill the corners beside the prow
+  for (const r0 of [PORTAL_S, PORTAL_N]) {
+    const r = ccw(r0), zc = BASE - 0.55, zp = 4.7 // cornice top, head of the porch
+    const fronts = r.map((a, i) => { // the two faces not against the house
+      const c = r[(i + 1) % 4], { o } = along(a, c), p: XY = [(a[0] + c[0]) / 2 + o[0] * 0.5, (a[1] + c[1]) / 2 + o[1] * 0.5]
+      return !pointIn(p, TIERS[0][0].r)
+    })
+    r.forEach((a, i) => {
+      const c = r[(i + 1) % 4], { L } = along(a, c)
+      if (!fronts[i]) return
+      wall(brick, a, c, -LIFT, zc - 0.45)
+      const n = L > 3.5 ? 3 : 2, e = 0.3, p = (L - 2 * e) / n
+      for (let q = 0; q < n; q++) panel(win, a, c, e + p * q + 0.1, e + p * (q + 1) - 0.1, 0.3, zp - 0.5)
+      // the ceramic lattice over it: a dark field with crossing ribs
+      panel(door, a, c, 0.12, L - 0.12, zp - 0.2, zc - 0.6)
+      if (!detail) return
+      const { P, N } = along(a, c), z0 = zp - 0.2, z1 = zc - 0.6, h = z1 - z0, cells = n * 2, cw = (L - 0.24) / cells
+      for (let q = 0; q <= n; q++) rib(brick, a, c, Math.max(0.05, e + p * q - 0.1), Math.min(L - 0.05, e + p * q + 0.1), -LIFT, zp - 0.2, 0, 0.22)
+      for (let q = 0; q < cells; q++) for (const s of [1, -1]) {
+        const u0 = 0.12 + cw * (s > 0 ? q : q + 1), u1 = 0.12 + cw * (s > 0 ? q + 1 : q), b = 0.13
+        for (let v = 0; v < 2; v++) {
+          const v0 = z0 + h * v / 2, v1 = z0 + h * (v + 1) / 2, d = s > 0 ? 0.14 : 0.2
+          poly(brick, [P(u0 - b / 2, v0, d), P(u0 + b / 2, v0, d), P(u1 + b / 2, v1, d), P(u1 - b / 2, v1, d)], N)
+        }
       }
-    }
-    cap(brick, rr, z1)
+    })
+    // the cornice slab
+    const out = offset(r, fronts.map((f) => (f ? -0.35 : 0))), P = (p: XY, z: number): V3 => [p[0], p[1], z]
+    cap(brick, out, zc); cap(brick, out, zc - 0.45, false)
+    out.forEach((a, i) => { if (fronts[i]) wall(brick, a, out[(i + 1) % 4], zc - 0.45, zc)
+      else { const b = out[(i + 1) % 4]; poly(brick, [P(a, zc - 0.45), P(b, zc - 0.45), P(b, zc), P(a, zc)], [...along(a, b).o, 0] as V3) } })
+  }
+  if (detail) { // the condor on the prow's edge, below the base cornice
+    const t: XY = [75.96, 4.01], d: XY = [0.936, 0.351], s: XY = [-0.351, 0.936]
+    const q: XY[] = [[t[0] - d[0] * 0.9 - s[0] * 0.45, t[1] - d[1] * 0.9 - s[1] * 0.45], [t[0] + d[0] * 0.45 - s[0] * 0.4, t[1] + d[1] * 0.45 - s[1] * 0.4], [t[0] + d[0] * 0.45 + s[0] * 0.4, t[1] + d[1] * 0.45 + s[1] * 0.4], [t[0] - d[0] * 0.9 + s[0] * 0.45, t[1] - d[1] * 0.9 + s[1] * 0.45]]
+    for (let i = 0; i < 3; i++) wall(brick, q[i], q[i + 1], 5.2, BASE + 0.5)
+    cap(brick, q, BASE + 0.5); cap(brick, q, 5.2, false)
   }
 
-  return { brick, win, shop, roof, roof2, green, door }
+  for (const part of [brick, win, roof, green, pale, door]) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] += LIFT
+  return { brick, win, roof, green, pale, door }
 }
 
+/** The passages: front and court ends (west first), pier each side, arch. */
+const GATES: { front: [XY, XY]; back: [XY, XY]; out: number; pier: number; spring: number; crown: number }[] = [
+  { front: [[-26.08, -20.97], [-10.22, -20.52]], back: [[-26.58, -6.78], [-10.46, -6.31]], out: 1, pier: 2.95, spring: 4.3, crown: 7.0 },
+  { front: [[-28.17, 32.25], [-11.55, 32.68]], back: [[-27.44, 17.99], [-11.32, 18.47]], out: -1, pier: 1.5, spring: 3.5, crown: 6.0 },
+]
+
 // ===== Materials ==========================================================
-/** Night: the street fronts washed from the base cornice up, fading. */
+/** Night: the street fronts washed from the base cornice up, fading out. */
 function wash(p: V3, n: V3) {
-  if (Math.abs(n[2]) > 0.5 || p[2] < BASE - 0.6) return 0
+  const z = p[2] - LIFT
+  if (Math.abs(n[2]) > 0.5 || z < BASE - 0.001 || Math.abs(z - DARK) < 0.001) return 0
   for (const w of streetWalls) {
-    if (n[0] * w.o[0] + n[1] * w.o[1] < 0.7) continue
+    if (n[0] * w.o[0] + n[1] * w.o[1] < 0.5) continue
     const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], L2 = dx * dx + dy * dy
     const t = Math.max(0, Math.min(1, ((p[0] - w.a[0]) * dx + (p[1] - w.a[1]) * dy) / L2))
     const qx = w.a[0] + dx * t - p[0], qy = w.a[1] + dy * t - p[1]
-    if (qx * qx + qy * qy < 6.2 * 6.2) return Math.max(0.45, 1 - 0.6 * (p[2] - BASE) / (TOP - BASE))
+    if (qx * qx + qy * qy < 0.5 * 0.5) return z < BASE + 0.5 ? 1 : z < MAIN - 1 ? 0.6 : 0.22
   }
   return 0
 }
@@ -804,15 +855,15 @@ if (import.meta.main) {
     const m = build(detail)
     const parts: { part: Part; material: MaterialSpec }[] = [
       { part: m.brick, material: { ...finish('chilehaus-clinker', CHILE_BRICK, 0.9), floodlight: wash } },
-      { part: m.win, material: { ...PALETTE.window, color: 0x7f888e } },
-      { part: m.roof, material: { ...PALETTE.roof, color: 0x9b9e9c } },
-      { part: m.roof2, material: { ...finish('roof-2', 0x726c66) } },
-      { part: m.green, material: { ...finish('chilehaus-copper', 0x7fae9c), floodlight: (_p: V3, n: V3) => (n[2] < -0.5 ? 1 : Math.abs(n[2]) < 0.5 ? 0.6 : 0) } },
-      { part: m.door, material: { ...PALETTE.entrance, color: 0x3f3632 } },
-    ]
+      { part: m.win, material: { ...PALETTE.window, color: detail ? 0x66717a : 0x9da3a4 } },
+      { part: m.roof, material: { ...PALETTE.roof, color: 0x85847f } },
+      { part: m.green, material: { ...finish('chilehaus-copper', 0x7fae9c), doubleSided: true } },
+      { part: m.pale, material: { ...PALETTE.trim, color: 0xe0dccf, floodlight: (_p: V3, n: V3) => (n[2] < -0.5 ? 1 : 0) } },
+      { part: m.door, material: finish('chilehaus-shadow', 0x35292a) },
+    ].filter((p) => p.part.triangles > 0)
     const name = detail ? 'hamburg-chilehaus.detail' : 'hamburg-chilehaus'
     const glb = writeGlb('hamburg-chilehaus', parts)
     await Bun.write(new URL(`../models/${name}.glb`, import.meta.url), glb)
-    console.log(`${name} ${parts.reduce((s, p) => s + p.part.triangles, 0)} triangles, ${(glb.length / 1024).toFixed(0)} KB`, parts.map((p) => `${p.material.name}:${p.part.triangles}`).join(' '))
+    console.log(`${name} ${parts.reduce((s, p) => s + p.part.triangles, 0)} triangles, ${glb.length} bytes`, parts.map((p) => `${p.material.name}:${p.part.triangles}`).join(' '))
   }
 }
