@@ -32,7 +32,7 @@
  *    on sage columns over a recessed colonnade storey.
  * 5. The Bergpfad, one unbroken walk of 4-5 m wide steel decks, concrete
  *    flights between steel strings, railings and wall brackets, from the
- *    street to the roof garden: two flights on the +y face, round the E
+ *    street to the roof garden: stairs and a bridge up to the +y face, round the E
  *    corner, along +x in front of the stair tower, up the -y face, round
  *    the W corner, up -x to the old roof (33 m), on posts round the N drum,
  *    up +y to the first terrace, round the E rotunda, up +x and over the S
@@ -50,7 +50,9 @@
  *   and its building:part ways and relation/3555851 (the gallery ring,
  *   29-31 m); building=elevator way/1304018951 and way/1304018952 (the two
  *   lift shafts of the stair tower). All parts were mapped before 2024 and
- *   show the old roof; the extension is not in OSM.
+ *   show the old roof; the extension is not in OSM. The Bergpfad is: its
+ *   entry stairs way/1299460084 (36 steps), the bridge way/1299460085 and
+ *   way/1299460087 (6 steps), which give the way up from Feldstrasse.
  * - de.wikipedia "Hamburger Flaktürme" (https://de.wikipedia.org/wiki/Hamburger_Flakt%C3%BCrme):
  *   footprint 75 x 75 m, height 38 m, extension by five storeys of about
  *   20 m, opened July 2024.
@@ -138,25 +140,31 @@
  * - Night (p37, p13): the open stair in the stair tower glows gold top to
  *   bottom (floodlight 1 on its steel and shafts), the rotundas and terrace
  *   windows are lit, the concrete faintly.
- * - Ground: the map's terrain rises 8-10 m towards the +x side under and
- *   beside the footprint (it carries the bunker itself). The real ground is
- *   near level: street to gallery underside measures 28.8 m on the +x face
- *   (p24, 13.7 px/m from the 75 m face) and 30.5 m on the -y face (p49,
- *   16.9 px/m), the same within the error of the hidden +x foot. Terrain wrong for the site. The model is built from a
- *   street datum LIFT = 3 m above y = 0, the walls, shafts and posts
- *   running down to y = 0: that leaves up to 3 m of plain base on the W
- *   side and keeps the Bergpfad's lower deck (7.2 m over the street) above
- *   the hump at the E corner, which rises 9 m. Still hidden: eight windows
- *   of the lowest row at the E corner and the foot of the Bergpfad's first
- *   flights, which come up out of the ground. Elevation 0.
+ * - Ground: the real ground is level, 20.4-21.2 m NHN on every side (LGV
+ *   Hamburg DGM1, 1 m bare-earth model, dl-de/by-2-0; 19.5-20.0 on the
+ *   sports pitch off the W corner), and the photos agree: street to gallery
+ *   underside measures 28.8 m on the +x face (p24) and 30.5 m on the -y face
+ *   (p49). The map's terrain (Mapterhorn) is wrong here: it rises 11 m
+ *   towards the E corner, a smeared remnant of the bunker itself, and the
+ *   site draws it unfilled. The model therefore stands on a street datum
+ *   LIFT = 4.5 m above y = 0, the walls, shafts, posts and the stairs'
+ *   abutment running down to y = 0. That keeps the whole Bergpfad above the
+ *   hump (lower deck 11.7 against ground of up to 10.9) and costs 4 m of
+ *   plain concrete at the W corner. Where the hump stands at the foot of
+ *   the entry stairs, 1.4 m under the datum, the first flight goes on down
+ *   to it, eight steps more than the real 36. Still hidden: five windows of
+ *   the lowest row round the E corner, and two more in part. Elevation 0.
  * - Heights: de.wikipedia's 38 m body and bunker-stpauli.de's 58 m total
  *   (the same site calls the old bunker "knapp 50 Meter", which no photo
  *   supports).
  *
  * Doubts
  * - The +y (Feldstraße) face is only in p41 (January 2024, before the
- *   planting grew in) and the aerials: the Bergpfad's first two flights
- *   there are placed by the lower deck they must reach.
+ *   planting grew in) and the aerials. The entry stairs and their bridge
+ *   are in no photo: plan and steps are OSM's and the 2024 orthophoto's, the
+ *   heights follow from the step counts (36 and 6, 16.5 cm each, which meet
+ *   the lower deck at 7.2), the two landings are read from the orthophoto's
+ *   bands, and the posts, railings and abutment are inferred.
  * - Above the old roof the walk is read mostly from the orthophoto: the
  *   strips and flights are certain, their joins round the E rotunda and
  *   over the S rotunda's roof are inferred. The wide ground stairs at the S
@@ -176,7 +184,7 @@ const T = 14.5 // corner tower inner edge (|t| of the bays' edges)
 const TOP = 33 // old roof deck / top of the gallery
 const GAL0 = 29.5, GALW = 39.2, BOXW = 41.3 // gallery underside, its outer edge, the gun boxes' outer edge
 /** The street above y = 0; see Ground. */
-const LIFT = 3
+const LIFT = 4.5
 const DRUM_C = 24.5, DRUM_R = 9.75, DRUM_TOP = 42.5
 const ROT_TOP = 50.8
 const OFF = 0.06
@@ -593,7 +601,7 @@ function build(detail: boolean) {
     }
   }
   /** A station on the path: its wall-side edge, height and width; r: rails (o outer, i inner) and sup: supports, on the stretch to the next station. */
-  type St = { x: number; y: number; z: number; w: number; r: string; sup?: 'wall' | 'ground' | 'roof' | 'drum' | 'terrace' }
+  type St = { x: number; y: number; z: number; w: number; r: string; sup?: 'wall' | 'ground' | 'free' | 'roof' | 'drum' | 'terrace' }
   /**
    * One unbroken walk through its stations. Neighbouring stretches share their
    * end sections (mitred where the walk turns), so there is no gap or overlap
@@ -665,7 +673,7 @@ function build(detail: boolean) {
           beam([p[0] - N[0] * 1.3, p[1] - N[1] * 1.3, p[2] - 2.6], [o[0], o[1], o[2] - 0.05], 0.22, 0.3)
         }
       } else if (sup) {
-        const foot = sup === 'ground' ? 0 : sup === 'roof' ? TOP : STEPS[2].z1, k = Math.max(1, Math.round(L / (detail ? 4 : 12)))
+        const foot = sup === 'ground' || sup === 'free' ? 0 : sup === 'roof' ? TOP : STEPS[2].z1, k = Math.max(1, Math.round(L / (detail ? 4 : 12)))
         for (let j = 0; j < k; j++) for (const s of sup === 'ground' ? [0.94] : detail ? [0.08, 0.92] : [0.5]) {
           const p = at((L * (j + 0.5)) / k, s)
           if (p[2] - foot > 0.6) post(p[0], p[1], foot, p[2] + 0.04)
@@ -687,14 +695,37 @@ function build(detail: boolean) {
   // over the S rotunda's roof onto the top terraces.
   const A = W + 0.1, C = 5
   const N1 = 10.9, n1 = N1 * (Math.SQRT2 - 1), E1 = 10.75, e1 = E1 * (Math.SQRT2 - 1), DC = DRUM_C
+  // The way up from Feldstrasse: OSM's 36 steps (way/1299460084), the bridge
+  // (way/1299460085) and 6 more steps (way/1299460087) onto the deck along +y.
+  // GROUND: the map's terrain at the foot, below the street datum (see Ground), so the first flight goes on down to it.
+  const GROUND = -1.38, RISE = 5.9 / 3, GO = 5.2, run = (GO * -GROUND) / RISE
+  const en = (x: number) => 53.73 - 0.1463 * (x + 14.93) // the stairs' edge on the bunker's side
+  const entry: St[] = [
+    { x: -15.2 - run, y: en(-15.2 - run), z: GROUND, w: 6, r: 'oi' },
+    ...(detail ? [
+      { x: -10, y: en(-10), z: RISE, w: 6, r: 'oi', sup: 'free' },
+      { x: -8.2, y: en(-8.2), z: RISE, w: 6, r: 'oi', sup: 'free' },
+      { x: -3, y: en(-3), z: 2 * RISE, w: 6, r: 'oi', sup: 'free' },
+      { x: -1.2, y: en(-1.2), z: 2 * RISE, w: 6, r: 'oi', sup: 'free' },
+    ] as St[] : []),
+    { x: 4, y: en(4), z: 5.9, w: 6, r: 'oi' },
+    { x: 4.63, y: en(4.63), z: 5.9, w: 6, r: 'oi', sup: 'free' },
+    { x: 18.4, y: A, z: 6.2, w: C, r: 'o' },
+    ...(detail ? [{ x: 20.8, y: A, z: 6.2, w: C, r: 'o' } as St] : []),
+    { x: 23.4, y: A, z: 7.2, w: C, r: 'o', sup: 'ground' },
+  ]
+  {
+    // the solid abutment under the first flight
+    const x0 = entry[0].x + 0.4, x1 = -10.2, slope = (entry[1].z - GROUND) / (entry[1].x - entry[0].x)
+    const top = (x: number) => GROUND + (x - entry[0].x) * slope - DT + 0.04
+    const at = (x: number, d: number, z: number): V3 => [x + 0.1448 * d, en(x) + 0.9894 * d, z]
+    const q = (z0: (x: number) => number): V3[] => [at(x0, 0.3, z0(x0)), at(x1, 0.3, z0(x1)), at(x1, 5.7, z0(x1)), at(x0, 5.7, z0(x0))]
+    hexa(conc, q(() => -LIFT), q(top), 'b') // down to y = 0 once lifted
+  }
   const route: St[] = [
-    // +y: two flights from the street to the lower deck
-    { x: 18.6, y: A, z: 0.5, w: C, r: 'o', sup: 'ground' },
-    { x: 25.6, y: A, z: 3.6, w: C, r: 'o', sup: 'ground' },
-    { x: 27.6, y: A, z: 3.6, w: C, r: 'o', sup: 'ground' },
-    { x: 34.2, y: A, z: 7.2, w: C, r: 'o', sup: 'ground' },
+    ...entry,
     // E corner, +x
-    { x: A, y: A, z: 7.2, w: C, r: 'o', sup: 'wall' },
+    { x: A, y: A, z: 7.2, w: C, r: 'o', sup: 'ground' },
     { x: A, y: 21, z: 7.2, w: C, r: 'o', sup: 'wall' },
     { x: A, y: 14.6, z: 10.8, w: C, r: 'oi', sup: 'ground' },
     { x: A, y: 12, z: 10.8, w: C, r: 'oi' },
@@ -824,7 +855,7 @@ function build(detail: boolean) {
 
   // The map's y = 0 is the lowest ground round the bunker. Lift everything
   // above the street by LIFT; the walls, shafts and posts run down to y = 0.
-  for (const part of [conc, sage, win, steel, fol, grass]) for (let i = 1; i < part.pos.length; i += 3) if (part.pos[i] > 1e-4) part.pos[i] += LIFT
+  for (const part of [conc, sage, win, steel, fol, grass]) for (let i = 1; i < part.pos.length; i += 3) if (Math.abs(part.pos[i]) > 1e-4) part.pos[i] += LIFT
 
   return { conc, sage, win, steel, fol, grass }
 }
