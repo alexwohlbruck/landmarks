@@ -87,6 +87,60 @@
       "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Panoramax street photo, 2022-11-21",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=1a8c8011-2e7a-414a-ad24-3e7b81bf756d",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2022-11-21",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=59c2f8de-6c4c-4588-ae66-2e21732b4a51",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2022-11-21",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=0a39f77b-5e34-4cee-962f-a01a07b5ed5f",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 07",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_07.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 08",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_08.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 11",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_11.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 12",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_12.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UB Rostock Suedstadt 170224 16",
+      "url": "https://commons.wikimedia.org/wiki/File:UB_Rostock_Suedstadt_170224_16.jpg",
+      "author": "SKasten",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universitätsbibliothek Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4tsbibliothek_Rostock.jpg",
+      "author": "Ch.Pagenkopf",
+      "license": "CC BY-SA 3.0"
     }
   ],
   "file": "models/rostock-campusbibliothek.glb",

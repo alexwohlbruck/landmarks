@@ -11,7 +11,7 @@
     "modernist"
   ],
   "reviewStatus": "unreviewed",
-  "description": "Rostock's multi-purpose and congress hall of 1979 on the Südring: a huge low box under a broad, shallow roof whose deep white edge folds to a point on the short sides, with long glass upper walls, a ground storey ringed by a terrace and a blue, white and red stripe band, the 2018 north foyer and the brick and white block of Saal 2.",
+  "description": "Rostock's multi-purpose and congress hall of 1979 on the Südring: a huge low box under a broad, shallow roof whose deep white edge folds to a point on the short sides, with long glass upper walls, a ground storey ringed by a white-edged terrace, the 2018 glass north foyer under a projecting roof, and the brick and white block of Saal 2 with its blue, white and red stripes.",
   "credits": [
     {
       "name": "Malte Hilpert",
@@ -57,6 +57,42 @@
       "url": "https://www.geodaten-mv.de/",
       "author": "© GeoBasis-DE/M-V 2024",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Panoramax street photo, 2023-01-18",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=ed737187-c457-4c1d-9219-b8a984ec7d67",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-01-18",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=e432a220-d7c1-4243-81fe-c42b4d55d22b",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-01-18",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=ab4be12d-ccb7-4330-bb12-5a6c044505b6",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-01-18",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=fa8f97b2-1901-4167-baa1-30f703ce6b84",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-01-18",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=ac05f20f-79d2-4417-b7cc-105203c53f2d",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2022-11-21",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=989bded6-11c7-418a-861a-ed9b05b65563",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/rostock-stadthalle.glb",
