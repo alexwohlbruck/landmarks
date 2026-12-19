@@ -5,7 +5,9 @@
  * figure in armour and a long cloak, both hands on the pommel of a sword
  * that stands upright before him, two eagles at his feet, on a drum of
  * engaged columns rising from a great round stepped base with eight
- * pylons carrying figures of Germanic tribes. 34.3 m in all. He looks west,
+ * pylons carrying figures of Germanic tribes. 34.3 m in all. It stands in a
+ * walled podium: a raised terrace on three sides, with a broad stair either
+ * side of the drum coming up from the forecourt in the west. He looks west,
  * over the Elbe. Original procedural geometry, CC0-1.0.
  * bun generators/hamburg-bismarck-denkmal.ts
  * Writes models/hamburg-bismarck-denkmal.glb (Low) and
@@ -15,9 +17,9 @@
  * 4.5), z up, metres; the figure faces -x (west). Origin = the area
  * centroid of the OSM outline way/45017024 (9.9720454, 53.5487033),
  * rounded to 9.972050 E, 53.548700 N; the round base's centre in the 2024
- * orthophoto and the seamark node 2720636700 lie within a metre of it. y = 0 is the ground
- * at the west front; the raised terrace to the east (about 4.5 m higher,
- * level with the top of the rusticated drum) is the map's.
+ * orthophoto and the seamark node 2720636700 lie within a metre of it.
+ * Heights in this file and its header are over the forecourt at the foot of
+ * the west front, which stands LIFT = 4.0 m above y = 0 (see Ground).
  *
  * What makes it the Bismarck-Denkmal, and how each is drawn
  * 1. The colossal grey granite Roland: a cubist block of a figure with
@@ -38,7 +40,15 @@
  *    tiers, the upper wall with its cavetto parapet, and the eight pylons in
  *    pairs flanking the four axes, each with a nude tribe figure in high
  *    relief on its outer face.
- * 5. The plain west front block with its two rows of corbels (3 over 6).
+ * 5. The plain west front block with its two rows of corbels (3 over 6),
+ *    and the drum's straight abutments either side of it.
+ * 6. The podium: the terrace 4.0 m over the forecourt, held by walls 3 m
+ *    thick on the north, east and south (36.8 by 57 m outside), each a
+ *    plain foot course, four rough courses and a dressed coping that is the
+ *    parapet, with four stone benches let into it; and the two stairs, 18 m
+ *    wide at the walls, in three flights of 9, 8 and 8 risers with two
+ *    landings, running into the drum. The drum's rim stands 0.7 m over the
+ *    terrace.
  *
  * Evidence
  *  - Published (de.wikipedia, "Bismarck-Denkmal (Hamburg)"): total height
@@ -83,10 +93,27 @@
  *    granite for the figure, a slightly warmer grey for the upper base, a
  *    darker weathered grey-brown for the rusticated drum and front block,
  *    pulled to the palette's lightness.
- *  - Terrain (Mapterhorn): a smooth mound, 1 m of fall across the
- *    footprint; it does not show the 4.5 m step between the west front and
- *    the raised terrace, so the drum stands clear of the map's ground on
- *    the east where in reality the terrace buries it. Elevation 0.
+ *  - Podium plan: the walls from OSM way/409115186 (barrier=wall, area),
+ *    moved by up to 0.8 m to the edges in LGV's leafless orthophoto of
+ *    2025, turned into this frame; the stairs (OSM way/22735461 north,
+ *    way/22755780 south), their flights and landings, the benches and the
+ *    abutments from the same orthophoto, +-0.3 m.
+ *  - Podium heights: 25 risers counted along the drum in Dirtsc 2023 10
+ *    (9, 8, 8, the landings 1.4 and 2.7 m up) at an assumed 16 cm give
+ *    the 4.0 m; the terrace meets the drum at the foot of its dressed rim
+ *    (Wallroth 2023 006), which the panorama puts at about 4. The parapet,
+ *    0.75 m, and the benches, 1.0 m, judged from the 0.45 m seat in Wallroth
+ *    2023 008. The drum's courses were redrawn to the photos with it: a
+ *    foot course of 1.3 m and four courses to the terrace's level.
+ *  - Ground: in reality the forecourt is a level shelf on the mound. The
+ *    map's terrain (Mapterhorn) is a smooth hill there that falls 1.8 m
+ *    from the north stair's foot to the south stair's. So the forecourt is
+ *    level with the highest ground along it, a strip of it 5 m deep is
+ *    drawn, and a grass bank at 1 in 1.6 carries it down to the drawn
+ *    ground; its depth here is the terrain's doing, not a survey. The walls
+ *    run on down to y = 0, the lowest drawn ground less 0.3 m. Elevation 0.
+ *  - Nothing to replace: the monument, the wall and the stairs are no
+ *    buildings in OSM, so the map extrudes nothing here.
  *  - Orthophoto and LoD2 heights: Freie und Hansestadt Hamburg, LGV,
  *    Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0). Only the
  *    LoD2 height numbers were used, never its 3D shape.
@@ -104,7 +131,14 @@
  *  - Bismarck-Denkmal_Hamburg_2023_001/005/010/015.jpg (Sebastian Wallroth,
  *    CC BY 4.0, 2023): south side, stairs, the base from the east terrace.
  *  - Bismarck-Denkmal_Hamburg_2023_01/03/08.jpg (Dirtsc, CC BY-SA 4.0,
- *    2023): north-west and west in sun after the restoration.
+ *    2023): north-west and west in sun after the restoration; 02, 04, 09
+ *    and 10: the stairs, their walls and the abutments.
+ *  - Bismarck-Denkmal_Hamburg_2023_002/006/008/013/014/016.jpg (Sebastian
+ *    Wallroth, CC BY 4.0, 2023): the podium from the park in the east, the
+ *    head of the south stair, a bench in the parapet, the terrace, the
+ *    north stair with its handrail.
+ *  - Alter_elbpark_bismarck_01/02.jpg (Dirtsc, CC BY-SA 4.0, 2016): the west
+ *    ends of the walls.
  *  - Bismarck_Denkmal_Statue_Hamburg_01/02.jpg (Mantelmoewe, CC0, 2023):
  *    the figure, eagles and cap from the north-west.
  *  - Hamburg_20260815_Bismarck-Denkmal_01-03.jpg (NutzerAusBerlin, CC0,
@@ -118,18 +152,20 @@
  * No commercial imagery, no 3D tiles. No look-only sources.
  *
  * Left out: the inscriptions, the painted eagle and the brick drum inside,
- * the vault doors, the graffiti, the stairs and retaining walls of the
- * terrace (the map's), the joints of the granite courses except as the
- * chamfered courses of the detail model.
+ * the vault doors, the graffiti, the floodlight masts east of the terrace,
+ * the hedge ring west of the forecourt, the upright joints of the granite
+ * courses; the level ones are the detail model's chamfered courses.
  *
  * Detail model: chamfered granite courses and a foot course on the lower
  * drum, a string course under the cavetto, jointed column drums and the
  * notched keystones under the cap, the rolled coping, the
  * figure's finer face with eyes, the fingers, the arm plates and cuffs, the
  * under-skirt, the knee bands, the cloak's long folds, the eagles' brows and
- * talons, rounder tribe figures.
+ * talons, rounder tribe figures; on the podium every riser with its nosing
+ * (the low model draws 12 for 25), the wall's courses, the benches' seats and
+ * the handrails.
  *
- * Doubts: the eight tribe figures all differ in pose. Three poses are drawn:
+ * Doubts: the south stair's handrail is taken from the north one. The eight tribe figures all differ in pose. Three poses are drawn:
  * seen from behind leaning on the stone (the west front's south pylon), one
  * arm up on a sword (its north pylon), and arms crossed with the chin in the
  * hand (east side); those three places follow the photos, the other five
@@ -141,10 +177,21 @@
  */
 import { Part, type V3 } from './mesh'
 import { finish } from './palette'
-import { TAU, add, boxAt, clamp, cross, dot, ellipsoid, lathe, latheHard, len, limb, mul, place, save, sub, unit, type Layer } from './munich-karlstor'
+import { TAU, add, boxAt, cap, ccw, clamp, cross, dot, ellipsoid, lathe, latheHard, len, limb, mul, offset, place, prism, quadN, rect, save, sub, triN, unit, walls, type Layer, type XY } from './munich-karlstor'
 
 const ID = 'hamburg-bismarck-denkmal'
 const BEARING = 4.5
+/**
+ * The forecourt at the foot of the west front stands this far above y = 0,
+ * the lowest ground the map draws under the bank (see Ground). Everything
+ * below is built from the forecourt and raised by it at the end; what stands
+ * on the forecourt runs on down to y = 0.
+ */
+const LIFT = 4.0
+/** The terrace on three sides of the drum, above the forecourt: 25 risers of 16 cm. */
+const TERRACE = 4.0
+/** The podium's walls: outer and inner faces, west ends, parapet top. */
+const W = { x0: -14, x1: 19.7, x2: 22.8, n1: 25.2, n2: 28.25, s1: -25.6, s2: -28.75, top: 4.75, foot: 1.3 }
 
 /** Point at radius r, angle a (radians from +x, counter-clockwise), height z. */
 const P = (r: number, a: number, z: number): V3 => [r * Math.cos(a), r * Math.sin(a), z]
@@ -434,17 +481,134 @@ function tribeFigure(p: Part, R: number, pose: number) {
   else beam(p, pose === 0 ? [[-0.82, y - 0.1, 0], [-0.84, y - 0.1, 3.3]] : [[0.02, y + 0.12, 0], [0.04, y + 0.2, 3.2]], pose === 0 ? [[0.34, 0.3], [0.28, 0.28]] : [[0.2, 0.22], [0.16, 0.2]], [0, 1, 0], hi ? 0.35 : 0)
 }
 
+// ===== The podium ============================================================
+/** Triangle facing up, whichever way it is given. */
+const upTri = (p: Part, a: V3, b: V3, c: V3) => {
+  const n = cross(sub(b, a), sub(c, a))
+  triN(p, a, b, c, n[2] < 0 ? mul(n, -1) : n)
+}
+
+/** The terrace, its three walls with the stone benches, and the two stairs. */
+function podium(granite: Part, dark: Part, path: Part, rail: Part, hi: boolean) {
+  // --- The wall, one U-shaped ring, open to the west ----------------------
+  const NX: [number, number] = [7.0, 13.6] // benches on the north and south walls
+  const EY: [number, number][] = [[-18.4, -11.9], [12.9, 19.4]] // and the two on the east wall
+  const D = 0.9 // how deep a bench is let into the wall
+  const notchE = (a: number, b: number): XY[] => [[W.x1, b], [W.x1 + D, b], [W.x1 + D, a], [W.x1, a]]
+  // Counter-clockwise: the outer faces, then back along the inner ones.
+  const ring: XY[] = [
+    [W.x0, W.s2], [W.x2, W.s2], [W.x2, W.n2], [W.x0, W.n2], [W.x0, W.n1],
+    ...(hi ? [[NX[0], W.n1], [NX[0], W.n1 + D], [NX[1], W.n1 + D], [NX[1], W.n1]] as XY[] : []),
+    [W.x1, W.n1],
+    ...(hi ? [...notchE(...EY[1]), ...notchE(...EY[0])] : []),
+    [W.x1, W.s1],
+    ...(hi ? [[NX[1], W.s1], [NX[1], W.s1 - D], [NX[0], W.s1 - D], [NX[0], W.s1]] as XY[] : []),
+    [W.x0, W.s1],
+  ]
+  if (hi) {
+    // A plain foot course, four rough courses between chamfered joints, and the dressed coping with its rounded edge.
+    const B = (z0: number, d0: number, z1: number, d1: number, p = dark) => walls(p, offset(ring, d0), z0, z1, offset(ring, d1))
+    B(0, 0.1, W.foot - 0.08, 0.1); B(W.foot - 0.08, 0.1, W.foot, 0)
+    const h = (TERRACE - W.foot) / 4
+    for (let i = 0; i < 4; i++) {
+      const z = W.foot + i * h
+      B(z, 0, z + h - 0.12, 0); B(z + h - 0.12, 0, z + h - 0.06, -0.08); B(z + h - 0.06, -0.08, z + h, 0)
+    }
+    B(TERRACE, 0, W.top - 0.2, 0, granite); B(W.top - 0.2, 0, W.top - 0.06, -0.06, granite); B(W.top - 0.06, -0.06, W.top, -0.2, granite)
+    cap(granite, offset(ring, -0.2), W.top)
+  } else {
+    walls(dark, ring, 0, TERRACE); walls(granite, ring, TERRACE, W.top); cap(granite, ring, W.top)
+  }
+  // --- The four stone benches, their arms and backs a little over the parapet
+  const bench = (o: XY, u: XY, n: XY, L: number) => {
+    // o the middle of the bench on the wall's face, u along it, n into the terrace
+    const at = (a: number, b: number): XY => [o[0] + u[0] * a + n[0] * b, o[1] + u[1] * a + n[1] * b]
+    const box = (a0: number, a1: number, b0: number, b1: number, z0: number, z1: number, e = 0) => {
+      const q = ccw([at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)])
+      if (e > 0) { walls(granite, q, z0, z1 - e); walls(granite, q, z1 - e, z1, offset(q, -e)); cap(granite, offset(q, -e), z1) } else prism(granite, q, z0, z1)
+    }
+    const H = L / 2, T = TERRACE
+    if (!hi) { box(-H, H, -1.3, 0.3, T, T + 1.0); return }
+    for (const s of [-1, 1]) box(Math.min(s * H, s * (H - 0.9)), Math.max(s * H, s * (H - 0.9)), -1.1, 0.32, T, T + 1.0, 0.12) // arms
+    box(-H + 0.85, H - 0.85, -1.4, -0.62, T, T + 0.97, 0.1) // back
+    box(-H + 0.85, H - 0.85, -0.7, 0.12, T, T + 0.46, 0.06) // seat
+  }
+  const nm = (NX[0] + NX[1]) / 2, nl = NX[1] - NX[0]
+  bench([nm, W.n1], [1, 0], [0, -1], nl); bench([nm, W.s1], [1, 0], [0, 1], nl)
+  for (const [a, b] of EY) bench([W.x1, (a + b) / 2], [0, 1], [-1, 0], b - a)
+
+  // --- The stairs: three flights of 9, 8 and 8 risers, two landings --------
+  const flights: [number, number, number][] = hi ? [[-13.0, -10.1, 9], [-7.55, -5.0, 8], [-2.6, -0.1, 8]] : [[-13.0, -10.1, 4], [-7.55, -5.0, 4], [-2.6, -0.1, 4]]
+  const xs: number[] = []
+  for (const [a, b, n] of flights) for (let i = 0; i < n; i++) xs.push(a + ((b - a) * i) / (n - 1))
+  const zs: number[] = []
+  { let c = 0; for (const [, , n] of flights) { const k = n === 4 ? (zs.length === 0 ? 9 : 8) / 4 : 1; for (let i = 0; i < n; i++) zs.push((c += k * 0.16)) } }
+  const inner = (x: number) => Math.max(7.0, Math.sqrt(Math.max(0, 13.4 ** 2 - x * x))) - 0.1 // run into the drum, or the abutment beside the front block
+  for (const s of [-1, 1]) {
+    const yw = s > 0 ? W.n1 : W.s1
+    xs.forEach((x, i) => {
+      const z0 = i ? zs[i - 1] : 0, z1 = zs[i], x1 = i + 1 < xs.length ? xs[i + 1] : x
+      const ya = s * inner(x)
+      const R = (xx: number, za: number, zb: number, p = dark) => quadN(p, [xx, ya, za], [xx, yw, za], [xx, yw, zb], [xx, ya, zb], [-1, 0, 0])
+      if (hi) {
+        // The pale worn nosing over the rough, darker riser.
+        R(x + 0.03, z0, z1 - 0.05); R(x, z1 - 0.05, z1, granite)
+        quadN(granite, [x, ya, z1 - 0.05], [x, yw, z1 - 0.05], [x + 0.03, yw, z1 - 0.05], [x + 0.03, ya, z1 - 0.05], [0, 0, -1])
+      } else R(x, z0, z1)
+      if (x1 > x) quadN(granite, [x, ya, z1], [x1 + (hi ? 0.03 : 0), ya, z1], [x1 + (hi ? 0.03 : 0), yw, z1], [x, yw, z1], [0, 0, 1])
+    })
+    if (hi) {
+      // The handrail on the wall, following flights and landings.
+      const y = yw - s * 0.16, g = (x: number, z: number): V3 => [x, y, z + 0.9]
+      const pts = [g(-13.3, 0.1), g(-10.1, 1.44), g(-7.75, 1.44), g(-5.0, 2.72), g(-2.8, 2.72), g(-0.1, 4.0), g(0.4, 4.0)]
+      limb(rail, pts, pts.map(() => 0.045), 6)
+      for (const q of [pts[0], pts[1], pts[2], pts[3], pts[4], pts[5]]) limb(rail, [q, [q[0], yw + s * 0.05, q[2] - 0.08]], [0.03, 0.03], 4, [0, 0, 1], false)
+    }
+  }
+  // --- The terrace floor, running on under the drum's rim ------------------
+  cap(path, rect(-0.1, W.s1, W.x1, W.n1), TERRACE)
+  // --- The drum's straight abutments either side of the west front block ---
+  for (const s of [-1, 1]) {
+    const y0 = s > 0 ? 5.2 : -7.4, y1 = s > 0 ? 7.4 : -5.2
+    if (hi) {
+      const q = rect(-14.75, y0, -11, y1), h = (TERRACE - W.foot) / 4
+      const B = (z0: number, d0: number, z1: number, d1: number) => walls(dark, offset(q, d0), z0, z1, offset(q, d1))
+      B(0, 0.15, W.foot - 0.07, 0.15); B(W.foot - 0.07, 0.15, W.foot, 0)
+      for (let i = 0; i < 4; i++) { const z = W.foot + i * h; B(z, 0, z + h - 0.1, 0); B(z + h - 0.1, 0, z + h, -0.1) }
+      B(TERRACE, 0, 4.62, 0); B(4.62, 0, 4.72, -0.1); cap(dark, offset(q, -0.1), 4.72)
+    } else prism(dark, rect(-14.75, y0, -11, y1), 0, 4.72)
+  }
+}
+
+/**
+ * The flat forecourt before the west front, and the bank that carries it over
+ * the sloping ground the map draws here (see Ground). Heights over the
+ * forecourt; the bank's foot points lie on Mapterhorn's ground, read every
+ * 14 m, at a fall of 1 in 1.6.
+ */
+function forecourt(path: Part, grass: Part) {
+  const X = -19, N = W.n2, S = W.s2
+  cap(path, [[X, S], [W.x0, S], [W.x0, W.s1], [-12.9, W.s1], [-12.9, W.n1], [W.x0, W.n1], [W.x0, N], [X, N]], 0)
+  const E: V3[] = // one edge point per foot point
+    [[W.x0, N, 0], [X, N, 0], [X, N, 0], [X, N, 0], [X, 14, 0], [X, 0, 0], [X, -14, 0], [X, S, 0], [X, S, 0], [X, S, 0], [W.x0, S, 0], [-4.5, S, -1.5]]
+  const foot: V3[] = [[W.x0, 28.65, -0.25], [X, 29.35, -0.69], [-19.85, 29.1, -0.75], [-20.3, N, -0.81], [-20.5, 14, -0.94], [-21, 0, -1.25], [-22.4, -14, -2.13], [-24.8, S, -3.62], [-23.31, -33.06, -3.81], [X, -34.15, -3.37], [W.x0, -33.15, -2.75], [-4.5, S, -1.5]]
+  for (let i = 0; i + 1 < foot.length; i++) {
+    if (len(sub(E[i], E[i + 1])) > 1e-6) upTri(grass, E[i], E[i + 1], foot[i])
+    if (len(sub(E[i + 1], foot[i + 1])) > 1e-6) upTri(grass, E[i + 1], foot[i + 1], foot[i])
+  }
+}
+
 function build(R: number): Layer[] {
   const hi = R > 1
-  const fig = new Part(), granite = new Part(), dark = new Part()
+  const fig = new Part(), granite = new Part(), dark = new Part(), path = new Part(), grass = new Part(), rail = new Part()
   const S = hi ? 64 : 30 // segments round the big drums
   const SM = hi ? 40 : 20 // round the column drum and cap
 
   // --- 1. The rusticated lower drum, 0-4.7, r 14.0 -----------------------
   if (hi) {
-    // Five courses, each with a chamfered top joint; a projecting foot course.
-    const prof: [number, number][] = [[14.25, 0], [14.25, 0.55], [14.0, 0.62]]
-    const zs = [0.62, 1.44, 2.26, 3.08, 3.9, 4.7]
+    // A projecting foot course, four rusticated courses, each with a chamfered top joint, and the dressed rim over the terrace.
+    const prof: [number, number][] = [[14.2, 0], [14.2, W.foot - 0.07], [14.0, W.foot]]
+    const zs = [W.foot, 1.975, 2.65, 3.325, TERRACE, 4.7]
     for (let i = 0; i < zs.length - 1; i++) {
       prof.push([14.0, zs[i + 1] - 0.1], [13.9, zs[i + 1]])
       if (i < zs.length - 2) prof.push([14.0, zs[i + 1] + 0.0001])
@@ -452,7 +616,7 @@ function build(R: number): Layer[] {
     prof.push([13.0, 4.7])
     latheHard(dark, 0, 0, prof, S)
   } else {
-    latheHard(dark, 0, 0, [[14.0, 0], [14.0, 4.6], [13.9, 4.7], [13.0, 4.7]], S)
+    latheHard(dark, 0, 0, [[14.0, 0], [14.0, 4.7], [13.0, 4.7]], S)
   }
   // --- setback tiers and ledge -------------------------------------------
   latheHard(dark, 0, 0, [[13.0, 4.7], [13.0, 6.0], [11.9, 6.0]], S)
@@ -484,7 +648,13 @@ function build(R: number): Layer[] {
       // Drums with chamfered joints.
       latheHard(granite, c[0], c[1], [[0.56, 14.2], [0.56, 15.3], [0.5, 15.35], [0.56, 15.4], [0.56, 16.5], [0.5, 16.55], [0.56, 16.6], [0.56, 17.75]], cs, a)
     } else {
-      latheHard(granite, c[0], c[1], [[0.56, 14.2], [0.56, 17.75]], cs, a)
+      // only the five sides that stand clear of the drum behind
+      for (let k = -3; k < 3; k++) {
+        const e = (j: number, z: number): V3 => [c[0] + 0.56 * Math.cos(a + (j * TAU) / cs), c[1] + 0.56 * Math.sin(a + (j * TAU) / cs), z]
+        const nr = (j: number): V3 => [Math.cos(a + (j * TAU) / cs), Math.sin(a + (j * TAU) / cs), 0]
+        granite.tri(e(k, 14.2), e(k + 1, 14.2), e(k + 1, 17.75), undefined, undefined, undefined, [nr(k), nr(k + 1), nr(k + 1)])
+        granite.tri(e(k, 14.2), e(k + 1, 17.75), e(k, 17.75), undefined, undefined, undefined, [nr(k), nr(k + 1), nr(k)])
+      }
     }
     if (hi) {
       // The square keystones between the column heads.
@@ -548,16 +718,28 @@ function build(R: number): Layer[] {
   const FZ = 19.8
   place(fig, F, (q) => [q[0], q[1], q[2] + FZ], (n) => n)
 
+  // --- 6. The podium and its stairs, the forecourt and its bank ----------
+  podium(granite, dark, path, rail, hi)
+  // Raise all of it by LIFT, what stands on the forecourt running on down to y = 0.
+  for (const p of [fig, granite, dark, path, rail]) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.abs(p.pos[i]) < 1e-6 ? 0 : p.pos[i] + LIFT
+  const court = new Part()
+  forecourt(court, grass)
+  for (const p of [court, grass]) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] += LIFT
+  place(path, court, (q) => q, (n) => n)
+
   // Floodlight none: no licensed night photo.
   return [
     { part: fig, material: finish('bismarck-figure-granite', 0xcbc4b9) },
     { part: granite, material: finish('bismarck-granite', 0xb9ad9e) },
     { part: dark, material: finish('bismarck-granite-dark', 0x968879) },
+    { part: path, material: finish('path-forecourt', 0xd3c6b1) },
+    { part: grass, material: finish('grass-bank', 0x9fae83) },
+    ...(hi ? [{ part: rail, material: finish('bismarck-handrail', 0x5f6468) }] : []),
   ]
 }
 
 if (import.meta.main) {
-  const extras = { bearing: BEARING, elevation: 0, height: 34.3, osm: 'way/45017024' }
+  const extras = { bearing: BEARING, elevation: 0, height: 34.3 + LIFT, osm: 'way/45017024' }
   await save(`${ID}.glb`, 'Bismarck-Denkmal', build(1), extras, 6500)
   await save(`${ID}.detail.glb`, 'Bismarck-Denkmal', build(2), extras, 40_000, 1_536_000)
 }
