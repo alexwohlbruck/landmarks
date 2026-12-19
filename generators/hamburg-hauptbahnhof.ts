@@ -37,6 +37,24 @@
  * beyond them, the glass roof on branching columns before the west portal and
  * the ridged canopy round the Keksdose.
  *
+ * Signs. The station carries no large DB logo: no photo of any front shows one
+ * on the roof, the gables or the towers. The logo hangs, small, in three places:
+ * - West porch (Spitalerstraße): a blue band across the arch with the logo,
+ *   "Hamburg Hauptbahnhof" and the S and U signs (Llez, 2026; it replaced the
+ *   white band and the neon "Wandelhalle" sign of photos up to 2019).
+ * - East porch (Kirchenallee), under the middle arched roof: a blue band with
+ *   a white DB panel at each end (JIP, 2015; the band also in Klack, 2022).
+ * - White cuffs round six columns of the east canopies (Klack 2022, Bahnfrend
+ *   2019); High LOD only.
+ * All are drawn 1.3 times their size (the west logo is about 0.5 m high, the
+ * east panels 1.0 x 0.7 m). The low model has both bands and their logos,
+ * the High LOD also the name and the S and U. Left out: the S and U signs' own
+ * green and light blue (drawn white), the east band's yellow field, clock and
+ * arrows, and the small second line of the west one.
+ * Eight materials, two over STYLE.md's six: the logo's red and the band's
+ * blue. The white is the clock faces'; nothing else here is near either, and
+ * without the blue the signs would be wrong in their main colour.
+ *
  * Sources
  * - OSM way/137538320 (outline) and its building:part ways: the shed
  *   way/358089267 (26 m, round), lantern way/358089268 (26-28 m), side bays
@@ -95,6 +113,12 @@
  *   "Hamburg Hauptbahnhof (15297411323).jpg", Tony Webster, CC BY 2.0 (west
  *     porch)
  *     https://commons.wikimedia.org/wiki/File:Hamburg_Hauptbahnhof_(15297411323).jpg
+ *   For the signs: Llez, Klack and Bahnfrend's "(02)" above, and
+ *   "Entrance to Hamburg Hauptbahnhof.jpg", JIP, CC BY-SA 3.0 (east band)
+ *     https://commons.wikimedia.org/wiki/File:Entrance_to_Hamburg_Hauptbahnhof.jpg
+ *   "Hamburg Hauptbahnhof (8522863816).jpg", Ingolf, CC BY-SA 2.0 (the east
+ *     band lit at night)
+ *     https://commons.wikimedia.org/wiki/File:Hamburg_Hauptbahnhof_(8522863816).jpg
  * - Look-only, shown by the author and set aside: pictures on pages of
  *   radiohamburg.de, hbfhh.de, abendblatt.de, larsbrueggemann.de,
  *   dreamstime.com and rp-online.de, none under an open licence. No shape,
@@ -147,15 +171,18 @@
  * - Doubts: the glazing bars, truss bays, column braces and lamps of the High
  *   LOD canopies follow the photos' pattern, not a count; the south-east
  *   wing's curved roof is simplified. No open exterior night photo was found, so
- *   nothing is floodlit: only windows, hall glazing and clock faces light.
+ *   nothing is floodlit: only windows, hall glazing, clock faces and the signs light.
  */
-import { Part, type V3, type MaterialSpec, cross, sub } from './mesh'
-import { writeModel } from './london-buckingham-palace'
+import { Part, type V3, type MaterialSpec, cross, sub, writeGlb } from './mesh'
+import { Pen, strokes } from './lettering'
+import { dbSign, flatTo } from './hamburg-dammtor'
 import { PALETTE, finish } from './palette'
 
 type XY = [number, number]
 
 const stone = new Part(), dark = new Part(), grey = new Part(), win = new Part(), glass = new Part(), clock = new Part()
+/** Small bars and openings that only the detail model draws. */
+const greyFine = new Part(), winFine = new Part()
 
 /** A convex polygon wound to face `out`. */
 function poly(p: Part, pts: V3[], out: V3) {
@@ -308,7 +335,7 @@ for (let i = 1; i < HALL_END; i++) {
 for (const side of [-1, 1]) for (const [u, z, h] of [[0.988, 14.2, 0.45], [0.896, 19.8, 0.7]]) {
   for (let i = 0; i < HALL_END; i++) {
     const c = shed(i, 0, z), a = shed(i, side * (u + 0.014), z), b = shed(i + 1, side * (u + 0.014), z)
-    poly(grey, [a, b, [b[0], b[1], z + h], [a[0], a[1], z + h]], [a[0] - c[0], a[1] - c[1], 0.4])
+    poly(z < 15 ? greyFine : grey, [a, b, [b[0], b[1], z + h], [a[0], a[1], z + h]], [a[0] - c[0], a[1] - c[1], 0.4])
   }
 }
 
@@ -346,7 +373,7 @@ function gable(i: number, dir: 1 | -1, base: number) {
     const away = (j: number): V3 => { const q = shed(i, ...outer[j]); return [q[0] - c[0], q[1] - c[1], q[2] - c[2] + 1] }
     const back = (v: V3): V3 => [-v[0], -v[1], -v[2]]
     const n0 = away(k), n1 = away(k + 1)
-    curved(grey, dir < 0 ? [move(O0, -0.2), move(O1, -0.2), move(O1, 0.9), move(O0, 0.9)] : [move(O1, -0.2), move(O0, -0.2), move(O0, 0.9), move(O1, 0.9)],
+    curved(grey, dir < 0 ? [O0, O1, move(O1, 0.9), move(O0, 0.9)] : [O1, O0, move(O0, 0.9), move(O1, 0.9)],
       dir < 0 ? [n0, n1, n1, n0] : [n1, n0, n0, n1])
     curved(grey, dir < 0 ? [move(I1, 0.15), move(I0, 0.15), move(I0, 0.9), move(I1, 0.9)] : [move(I0, 0.15), move(I1, 0.15), move(I1, 0.9), move(I0, 0.9)],
       dir < 0 ? [back(n1), back(n0), back(n0), back(n1)] : [back(n0), back(n1), back(n1), back(n0)])
@@ -363,7 +390,7 @@ function gable(i: number, dir: 1 | -1, base: number) {
   }
   for (let m = -7; m <= 7; m++) {
     const u = m * 0.115, w = 0.0055
-    poly(grey, [move(shed(i, u - w, base), 0.25), move(shed(i, u + w, base), 0.25), move(shed(i, u + w, top(u + w)), 0.25), move(shed(i, u - w, top(u - w)), 0.25)], out)
+    poly(m % 2 ? greyFine : grey, [move(shed(i, u - w, base), 0.25), move(shed(i, u + w, base), 0.25), move(shed(i, u + w, top(u + w)), 0.25), move(shed(i, u - w, top(u - w)), 0.25)], out)
   }
   for (const z of [base + 0.1, base + 7.5]) {
     const u = z > base + 1 ? 0.87 : 0.9
@@ -445,7 +472,7 @@ for (const [inner, outer, sx] of [[WEST, WOUT, -1], [EAST, EOUT, 1]] as [XY[], X
       poly(grey, [end.P(s0, zt(t0), 0.2), end.P(s1, zt(t1), 0.2), end.P(gs(t1), g(t1), 0.2), end.P(gs(t0), g(t0), 0.2)], end.N)
       poly(win, [end.P(gs(t0), SPRING - 1, 0.1), end.P(gs(t1), SPRING - 1, 0.1), end.P(gs(t1), g(t1), 0.1), end.P(gs(t0), g(t0), 0.1)], end.N)
     }
-    for (const s of [0.28, 0.5, 0.72]) end.panel(grey, end.L * s - 0.14, end.L * s + 0.14, SPRING - 1, zt(s) - 0.9, 0.18)
+    for (const s of [0.28, 0.5, 0.72]) end.panel(greyFine, end.L * s - 0.14, end.L * s + 0.14, SPRING - 1, zt(s) - 0.9, 0.18)
     if (open(end)) end.row(win, 0.8, end.L - 0.8, 3, 2.6, 1.2, 4.2)
     // The ridge skylight.
     const r0 = lerp2(a, ia, 0.12), r1 = lerp2(a, ia, 0.85), q0 = lerp2(b, ib, 0.12), q1 = lerp2(b, ib, 0.85)
@@ -529,6 +556,8 @@ const rect = (u0: number, u1: number, n0: number, n1: number): XY[] => [g(u0, n0
  * its turret and its clock tower.
  */
 const EAST_AXIS = 55.7, WEST_AXIS = 56.8
+/** Width of the arched way through each porch. */
+const PORTAL = 10
 
 {
   const U = 68, N0 = 42, N1 = 72, EAVE = 12, RIDGE = 21.3, M = 12
@@ -588,14 +617,22 @@ for (const [axis, u0, u1, u2] of [[EAST_AXIS, 68, 73, 74.3], [WEST_AXIS, -68, -7
     // The upper storey's window row under a ledge, on the long enough walls.
     if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 2.5) {
       const f = wallOf(a, b, [out[0], out[1]])
-      f.panel(grey, 0, f.L, 6.7, 7, 0.1)
-      f.row(win, 0.3, f.L - 0.3, Math.max(2, Math.round(f.L / 2.2)), 1.1, 7.3, 8.4)
+      // Over the portal's arch the front parts: a ledge and four lights either side.
+      if (i === 2) for (const k of [-1, 1]) {
+        const [p, q] = [f.L / 2 + k * 2.7, f.L / 2 + k * f.L / 2]
+        f.panel(grey, Math.min(p, q), Math.max(p, q), 6.7, 7, 0.1)
+        const [v, w] = [f.L / 2 + k * 1.9, f.L / 2 + k * 5.5]
+        f.row(win, Math.min(v, w), Math.max(v, w), 4, 0.6, 7.3, 8.6)
+      } else {
+        f.panel(grey, 0, f.L, 6.7, 7, 0.1)
+        f.row(win, 0.3, f.L - 0.3, 2, 1.1, 7.3, 8.4)
+      }
     }
   }
   poly(dark, levels.at(-1)!, [0, 0, 1])
   // The portal in the front wall.
   const front = wallOf(base[2], base[3], dirU(side))
-  front.arch(win, front.L / 2, 10, 0.1, 3.4, 0.12, 10, 4.3)
+  front.arch(win, front.L / 2, PORTAL, 0.1, 3.4, 0.12, 10, 3.7)
 }
 
 for (const u of [-68, 68]) turret(...g(u, 42), 1.9, 16.3, 20.2, 21.9, 23.2, grey)
@@ -619,7 +656,7 @@ for (const u of [-68, 68]) turret(...g(u, 42), 1.9, 16.3, 20.2, 21.9, 23.2, grey
   const f = wallOf(g(U0, N1), g(U1, N1), dirN(1)), W = f.L
   for (const t of [1 / 6, 1 / 2, 5 / 6]) {
     const s = W * t
-    f.arch(grey, s, 12.2, 3.9, 5.6, 0.05, 12)
+    f.arch(grey, s, 12.2, 3.9, 5.6, 0.06, 12)
     f.arch(win, s, 10.8, 4.2, 5.6, 0.12, 12)
     for (const m of [-2.7, 0, 2.7]) f.panel(grey, s + m - 0.12, s + m + 0.12, 4.2, 5.6 + Math.sqrt(5.4 ** 2 - m ** 2) - 0.05, 0.18)
     f.panel(grey, s - 5.4, s + 5.4, 6.4, 6.65, 0.18)
@@ -660,9 +697,9 @@ for (const [u0, u1] of [[-62, -23], [24, 62]]) {
   const f = wallOf(g(u0, N1), g(u1, N1), dirN(1))
   for (const t of [0.18, 0.5, 0.82]) {
     const s = f.L * t
-    f.arch(grey, s, 7.6, 3.3, 4.0, 0.05, 8)
+    f.arch(grey, s, 7.6, 3.3, 4.0, 0.06, 8)
     f.arch(win, s, 6.6, 3.5, 4.0, 0.12, 8)
-    f.panel(grey, s - 0.12, s + 0.12, 3.5, 7.2, 0.18)
+    f.panel(greyFine, s - 0.12, s + 0.12, 3.5, 7.2, 0.18)
     poly(dark, [f.P(s - 3.5, 3.3, 0.15), f.P(s + 3.5, 3.3, 0.15), f.P(s + 3.5, 2.7, 0.9), f.P(s - 3.5, 2.7, 0.9)], [f.N[0], f.N[1], 1])
     f.row(win, s - 3, s + 3, 3, 1.5, 0.1, 2.4)
   }
@@ -698,17 +735,17 @@ function tower(x: number, y: number) {
     const P = (s: number, z: number, d: number): V3 => [x + nx * d + tx * s, y + ny * d + ty * s, z]
     const N: V3 = [nx, ny, 0]
     const disc = (p: Part, r: number, d: number) => poly(p, Array.from({ length: 10 }, (_, i) => P(r * Math.cos(i * Math.PI / 5), 29.5 + r * Math.sin(i * Math.PI / 5), d)), N)
-    disc(clock, 1.35, 3.14)
+    disc(clock, 1.35, 3.17)
     // Hands.
-    poly(dark, [P(-0.1, 29.5, 3.18), P(0.1, 29.5, 3.18), P(0.08, 30.6, 3.18), P(-0.08, 30.6, 3.18)], N)
-    poly(dark, [P(0, 29.4, 3.19), P(0.75, 29.4, 3.19), P(0.75, 29.6, 3.19), P(0, 29.6, 3.19)], N)
+    poly(dark, [P(-0.1, 29.5, 3.24), P(0.1, 29.5, 3.24), P(0.08, 30.6, 3.24), P(-0.08, 30.6, 3.24)], N)
+    poly(dark, [P(0, 29.4, 3.25), P(0.75, 29.4, 3.25), P(0.75, 29.6, 3.25), P(0, 29.6, 3.25)], N)
     // Openings: the balcony stage, the lantern and a tall arched light in the shaft.
-    for (const s of [-1.6, 0, 1.6]) poly(win, [P(s - 0.45, 25.1, 3.42), P(s + 0.45, 25.1, 3.42), P(s + 0.45, 26.5, 3.39), P(s - 0.45, 26.5, 3.39)], N)
-    poly(win, [P(-0.35, 38.6, 0.97), P(0.35, 38.6, 0.97), P(0.35, 40, 0.95), P(-0.35, 40, 0.95)], N)
+    for (const s of [-1.6, 0, 1.6]) poly(winFine, [P(s - 0.45, 25.1, 3.42), P(s + 0.45, 25.1, 3.42), P(s + 0.45, 26.5, 3.39), P(s - 0.45, 26.5, 3.39)], N)
+    poly(winFine, [P(-0.35, 38.6, 0.97), P(0.35, 38.6, 0.97), P(0.35, 40, 0.95), P(-0.35, 40, 0.95)], N)
     const pts: V3[] = [P(-0.75, 14.5, 3.5), P(0.75, 14.5, 3.5)]
     for (let i = 0; i <= 6; i++) pts.push(P(0.75 * Math.cos(i * Math.PI / 6), 18.3 + 0.75 * Math.sin(i * Math.PI / 6), 3.5))
     poly(win, pts, N)
-    poly(win, [P(-0.9, 20.4, 3.48), P(0.9, 20.4, 3.48), P(0.9, 22, 3.47), P(-0.9, 22, 3.47)], N)
+    poly(winFine, [P(-0.9, 20.4, 3.48), P(0.9, 20.4, 3.48), P(0.9, 22, 3.47), P(-0.9, 22, 3.47)], N)
   }
 }
 tower(-86.4, 46.6)
@@ -813,7 +850,7 @@ function plainCanopies({ dark, grey, glass }: Kit) {
   }
   /** A flat glass canopy in the north buildings' frame, ridged across: sawtooth strips running along u. */
   function ridged(u0: number, u1: number, n0: number, n1: number) {
-    const count = Math.round((n1 - n0) / 2.4)
+    const count = Math.round((n1 - n0) / 4)
     for (let i = 0; i < count; i++) {
       const a = n0 + (n1 - n0) * i / count, b = n0 + (n1 - n0) * (i + 1) / count, m = (a + b) / 2
       for (const [p, q, k] of [[a, m, -1], [b, m, 1]])
@@ -854,7 +891,7 @@ function plainCanopies({ dark, grey, glass }: Kit) {
     const U0 = 74.3, U1 = 107.3
     // The three roofs, south to north, as OSM's parts split and size them.
     for (const [n0, n1, peak] of [[38.5, 49.3, 7.6], [49.3, 62, 8.6], [62, 72.8, 7.6]])
-      barrel(U0, U1, (n0 + n1) / 2, n1 - n0, peak, [[U1, 1], [U0, -1]])
+      barrel(U0, U1, (n0 + n1) / 2, n1 - n0, peak, n0 === 49.3 ? [[U1, 1]] : [[U1, 1], [U0, -1]]) // the middle one ends at the porch
     edge(g(U0, 38.5), g(U1, 38.5), dirN(-1), 4.8)
     edge(g(U0, 72.8), g(U1, 72.8), dirN(1), 4.8)
     for (const u of [79, 103]) for (const n of [39.3, 49.3, 62, 72]) post(g(u, n), 3.5)
@@ -906,7 +943,7 @@ function plainCanopies({ dark, grey, glass }: Kit) {
       const b = r[(i + 1) % r.length]
       if (!(KEKS_INNER.has(String(a)) && KEKS_INNER.has(String(b)))) edge(a, b, [b[1] - a[1], a[0] - b[0]], 4.2)
     })
-    sawtooth(glass, 3.2)
+    sawtooth(glass, 4.8)
     for (const q of [[113, -50], [115, -62], [103, -79], [91, -83]] as XY[]) post(q, 3.5, 0.3)
   }
 }
@@ -980,13 +1017,13 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
       // The arched glazing ribs.
       for (let i = 0; i <= bays; i++) {
         const u = u0 + (u1 - u0) * i / bays
-        bar(grey, add(P(u, ...ARCH[k]), out, 0.04), add(P(u, ...ARCH[k + 1]), out, 0.04), 0.14, out)
+        bar(grey, add(P(u, ...ARCH[k]), out, 0.07), add(P(u, ...ARCH[k + 1]), out, 0.07), 0.14, out)
       }
     }
     // The gutters at the springing and the ledges along the shoulders.
     for (const [k, wide] of [[0, 0.3], [2, 0.22], [7, 0.22], [9, 0.3]]) {
       const out = normal(Math.min(k, ARCH.length - 2))
-      bar(grey, add(P(u0, ...ARCH[k]), out, 0.07), add(P(u1, ...ARCH[k]), out, 0.07), wide, out)
+      bar(grey, add(P(u0, ...ARCH[k]), out, 0.13), add(P(u1, ...ARCH[k]), out, 0.13), wide, out)
     }
     // The ridge lantern.
     const a = u0 + 1, b = u1 - 0.8, T = 0.25
@@ -994,10 +1031,10 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
       const side: V3 = [...dirN(k), 0], slope: V3 = [...dirN(k), 3]
       poly(glass, [P(a, k * T, 8.32), P(b, k * T, 8.32), P(b, k * T, 8.75), P(a, k * T, 8.75)], side)
       poly(glass, [P(a, k * T, 8.75), P(b, k * T, 8.75), P(b, 0, 8.95), P(a, 0, 8.95)], slope)
-      bar(grey, add(P(a, k * T, 8.75), side, 0.04), add(P(b, k * T, 8.75), side, 0.04), 0.14, side)
+      bar(grey, add(P(a, k * T, 8.75), side, 0.07), add(P(b, k * T, 8.75), side, 0.07), 0.14, side)
       for (let i = 0; i <= bays; i++) {
         const u = a + (b - a) * i / bays
-        bar(grey, add(P(u, k * T, 8.32), side, 0.04), add(P(u, k * T, 8.75), side, 0.04), 0.1, side)
+        bar(grey, add(P(u, k * T, 8.32), side, 0.07), add(P(u, k * T, 8.75), side, 0.07), 0.1, side)
       }
     }
     // The glazed arched ends; the outer ones with their fan of steel.
@@ -1012,9 +1049,9 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
         for (let i = 0; i < ARCH.length - 1; i++) poly(p, [P(u + d, ...o[i]), P(u + d, ...o[i + 1]), P(u + d, ...q[i + 1]), P(u + d, ...q[i])], out)
       }
       ring(1.01, 0.94, dark, 0.08)
-      ring(0.79, 0.765, grey, 0.06)
+      ring(0.79, 0.765, grey, 0.07)
       ring(0.59, 0.54, dark, 0.08)
-      for (let i = 1; i < ARCH.length - 1; i++) bar(dark, P(u + 0.07, ...inner[i]), P(u + 0.07, ...ARCH[i]), 0.1, out)
+      for (let i = 1; i < ARCH.length - 1; i++) bar(dark, P(u + 0.14, ...inner[i]), P(u + 0.14, ...ARCH[i]), 0.1, out)
     }
   }
 
@@ -1029,11 +1066,11 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
         poly(glass, [P(u0, p, 4.3), P(u1, p, 4.3), P(u1, q, 4.95), P(u0, q, 4.95)], out)
         for (let j = 0; j <= 3; j++) {
           const u = u0 + (u1 - u0) * j / 3
-          bar(grey, add(P(u, p, 4.3), out, 0.03), add(P(u, q, 4.95), out, 0.03), 0.09, out)
+          bar(grey, add(P(u, p, 4.3), out, 0.07), add(P(u, q, 4.95), out, 0.07), 0.09, out)
         }
       }
-      bar(grey, P(u0, m, 4.99), P(u1, m, 4.99), 0.16, [0, 0, 1])
-      bar(dark, P(u0, a, 4.34), P(u1, a, 4.34), 0.2, [0, 0, 1])
+      bar(grey, P(u0, m, 5.08), P(u1, m, 5.08), 0.16, [0, 0, 1])
+      bar(dark, P(u0, a, 4.42), P(u1, a, 4.42), 0.2, [0, 0, 1])
     }
     lattice(g(u0, n0), g(u0, n1), 3.5, 4.3, 2.8)
     lattice(g(u1, n0), g(u1, n1), 3.5, 4.3, 2.8)
@@ -1043,7 +1080,7 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
   {
     const U0 = 74.3, U1 = 107.3
     for (const [n0, n1, peak] of [[38.5, 49.3, 7.6], [49.3, 62, 8.6], [62, 72.8, 7.6]])
-      barrel(U0, U1, (n0 + n1) / 2, n1 - n0, peak, [[U1, 1], [U0, -1]])
+      barrel(U0, U1, (n0 + n1) / 2, n1 - n0, peak, n0 === 49.3 ? [[U1, 1]] : [[U1, 1], [U0, -1]]) // the middle one ends at the porch
     for (const n of [38.5, 72.8]) lattice(g(U0, n), g(U1, n), 3.5, 4.8, 3)
     for (const n of [49.3, 62]) { beam(at(g(U0, n), 3.7), at(g(U1, n), 3.7), 0.28); beam(at(g(U0, n), 4.75), at(g(U1, n), 4.75), 0.2) }
     for (const u of [79, 91, 103]) for (const n of [39.3, 49.3, 62, 72]) column(g(u, n))
@@ -1091,12 +1128,12 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
       const { r, L, along, inward, point, lo, step, count } = keksBay(bay, 2.4)
       for (let i = 0; i < count; i++) {
         const mid = lo + step * (i + 0.5)
-        for (const [s0, s1] of chords(r, inward, mid, along)) bar(grey, point(s0, mid, 4.9), point(s1, mid, 4.9), 0.13, [0, 0, 1])
+        for (const [s0, s1] of chords(r, inward, mid, along)) bar(grey, point(s0, mid, 4.96), point(s1, mid, 4.96), 0.13, [0, 0, 1])
       }
       for (let s = 3; s < L - 1; s += 6.5) {
         for (const [d0, d1] of chords(r, along, s, inward)) for (let i = 0; i < count; i++) {
           const a = Math.max(d0, lo + step * i), b = Math.min(d1, lo + step * (i + 1)), mid = lo + step * (i + 0.5)
-          const z = (d: number) => 4.23 + 0.65 * Math.max(0, 1 - Math.abs(d - mid) / (step / 2))
+          const z = (d: number) => 4.29 + 0.65 * Math.max(0, 1 - Math.abs(d - mid) / (step / 2))
           if (b - a < 0.4) continue
           const bend = Math.min(b, Math.max(a, mid))
           for (const [p, q] of [[a, bend], [bend, b]]) if (q - p > 0.2) bar(grey, point(s, p, z(p)), point(s, q, z(q)), 0.08, [0, 0, 1])
@@ -1112,6 +1149,82 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
   }
 }
 
+// ===== The signs ==============================================================
+/** Letters of the west band, as centre lines: cap height 1, with their widths. */
+const LETTERS: Record<string, [number, (p: Pen) => void]> = (() => {
+  const X = 0.74, k = X / 2, w = 0.5
+  const arch = (p: Pen, x: number) => p.moveTo([x, 0]).lineTo([x, X]).moveTo([x, 0.42]).quadTo([x + 0.02, X], [x + 0.24, X], 3).quadTo([x + 0.42, X], [x + 0.42, 0.45], 3).lineTo([x + 0.42, 0])
+  const bowl = (p: Pen) => p.circle([w / 2, k], w / 2, k, 10)
+  return {
+    H: [0.56, (p) => p.moveTo([0, 0]).lineTo([0, 1]).moveTo([0.56, 0]).lineTo([0.56, 1]).moveTo([0, 0.52]).lineTo([0.56, 0.52])],
+    a: [0.46, (p) => p.moveTo([0.05, 0.64]).quadTo([0.12, X], [0.24, X], 2).quadTo([0.46, X], [0.46, 0.5], 3).lineTo([0.46, 0]).moveTo([0.46, 0.42]).quadTo([0, 0.44], [0, 0.2], 3).quadTo([0, 0], [0.2, 0], 3).quadTo([0.42, 0.02], [0.46, 0.2], 2)],
+    m: [0.8, (p) => { arch(p, 0); p.moveTo([0.42, 0.45]).quadTo([0.44, X], [0.62, X], 3).quadTo([0.8, X], [0.8, 0.45], 3).lineTo([0.8, 0]) }],
+    b: [w, (p) => bowl(p).moveTo([0, 0]).lineTo([0, 1])],
+    u: [0.42, (p) => p.moveTo([0, X]).lineTo([0, 0.3]).quadTo([0, 0], [0.19, 0], 3).quadTo([0.4, 0], [0.42, 0.32], 3).moveTo([0.42, X]).lineTo([0.42, 0])],
+    r: [0.26, (p) => p.moveTo([0, 0]).lineTo([0, X]).moveTo([0, 0.42]).quadTo([0.02, X], [0.26, X], 3)],
+    g: [w, (p) => bowl(p).moveTo([w, X]).lineTo([w, 0]).quadTo([w, -0.26], [0.24, -0.26], 3).lineTo([0.05, -0.2])],
+    p: [w, (p) => bowl(p).moveTo([0, X]).lineTo([0, -0.26])],
+    t: [0.28, (p) => p.moveTo([0.1, 0.95]).lineTo([0.1, 0.2]).quadTo([0.1, 0], [0.28, 0], 3).moveTo([0, X]).lineTo([0.28, X])],
+    h: [0.42, (p) => arch(p, 0).moveTo([0, X]).lineTo([0, 1])],
+    n: [0.42, (p) => arch(p, 0)],
+    o: [w, (p) => bowl(p)],
+    f: [0.28, (p) => p.moveTo([0.1, 0]).lineTo([0.1, 0.8]).quadTo([0.1, 1], [0.28, 1], 3).moveTo([0, X]).lineTo([0.28, X])],
+    ' ': [0.16, () => {}],
+  }
+})()
+/**
+ * The sign band across each porch's arched way, with its DB logos, and in the
+ * detail model the station's name, the S and U signs, the portal's glazing
+ * bars and the DB cuffs on the forecourt's columns.
+ */
+function signs({ grey, clock: white, red, blue }: { grey: Part; clock: Part; red: Part; blue: Part }, detail: boolean) {
+  for (const [axis, u, side] of [[EAST_AXIS, 74.3, 1], [WEST_AXIS, -72, -1]]) {
+    const f = wallOf(g(u, axis - 6.4), g(u, axis + 6.4), dirU(side)), mid = f.L / 2
+    /** u to the reader's right and v up, w out of the wall. */
+    const on = (cu: number, cz: number) => (a: number, b: number, d: number): V3 => f.P(mid + side * (cu + a), cz + b, d)
+    const east = side > 0, half = east ? 5.9 : PORTAL / 2, z0 = 3.02, z1 = east ? 3.96 : 3.82, zc = (z0 + z1) / 2, front = east ? 0.5 : 0.36
+    const B = on(0, 0), out = f.N
+    poly(blue, [B(-half, z0, front), B(half, z0, front), B(half, z1, front), B(-half, z1, front)], out)
+    poly(blue, [B(-half, z1, 0), B(half, z1, 0), B(half, z1, front), B(-half, z1, front)], [0, 0, 1])
+    poly(blue, [B(-half, z0, 0), B(half, z0, 0), B(half, z0, front), B(-half, z0, front)], [0, 0, -1])
+    for (const k of [-1, 1]) poly(blue, [B(k * half, z0, 0), B(k * half, z0, front), B(k * half, z1, front), B(k * half, z1, 0)], [f.P(1, 0)[0] - f.P(0, 0)[0], f.P(1, 0)[1] - f.P(0, 0)[1], 0].map((v) => v * k * side) as V3)
+    const logo = { d0: front, d1: front + 0.07, fine: detail }
+    if (east) for (const k of [-1, 1]) dbSign(white, red, on(k * 5.2, zc), { ...logo, frame: 0.95, panel: [1.3, 0.9] })
+    else dbSign(white, red, on(-2.45, zc), { ...logo, frame: 0.82, panel: [0.92, 0.64] })
+    if (!detail) continue
+    if (!east) {
+      const text = new Pen()
+      let x = 0
+      for (const c of 'Hamburg Hauptbahnhof') { const [w, draw] = LETTERS[c], p = new Pen(); draw(p); text.add(p, x); x += w + 0.27 }
+      const cap = 3.7 / x, all = new Part(), at = on(-1.75, zc - 0.11)
+      strokes(all, text.paths, { width: 0.17, depth: 0.07, place: (a, b, d) => at(a * cap, b * cap, front + d) })
+      const S = new Pen().circle([0, 0], 0.27, 0.27, 16)
+      S.moveTo([0.12, 0.1]).quadTo([0.06, 0.16], [-0.02, 0.15], 2).quadTo([-0.13, 0.13], [-0.1, 0.05], 2).quadTo([-0.06, 0], [0.03, -0.02], 2).quadTo([0.14, -0.06], [0.1, -0.12], 2).quadTo([0.02, -0.18], [-0.12, -0.1], 2)
+      const U = new Pen().moveTo([-0.12, 0.2]).lineTo([-0.12, -0.04]).quadTo([-0.12, -0.18], [0, -0.18], 3).quadTo([0.12, -0.18], [0.12, -0.04], 3).lineTo([0.12, 0.2])
+      for (const [pen, c, w] of [[S, 2.45, 0.055], [U, 3.1, 0.085]] as const) {
+        const q = on(c, zc)
+        strokes(all, pen.paths, { width: w, depth: 0.07, place: (a, b, d) => q(a, b, front + d) })
+      }
+      flatTo(white, all, out)
+    }
+    // The portal's glazing bars over the band and the doors' posts under it.
+    const top = (s: number) => 3.4 + 3.7 * Math.sqrt(1 - (s / 5) ** 2) - 0.12
+    for (const s of [-3.2, -1.6, 0, 1.6, 3.2]) f.panel(grey, mid + s - 0.07, mid + s + 0.07, z1, top(s), 0.2)
+    for (const z of [4.8, 5.9]) { const w = 5 * Math.sqrt(1 - ((z + 0.1 - 3.4) / 3.7) ** 2) - 0.05; f.panel(grey, mid - w, mid + w, z, z + 0.12, 0.27) }
+    for (const s of [-3.2, -1.6, 0, 1.6, 3.2]) f.panel(grey, mid + s - 0.07, mid + s + 0.07, 0.1, z0, 0.2)
+  }
+  if (!detail) return
+  // White cuffs with the logo on every side, on the columns the photos show them on.
+  for (const [u, n] of [[79, 39.3], [103, 39.3], [103, 49.3], [81.5, 11.6], [70.4, -6.4], [76.9, -6.4]]) {
+    const R = 0.4, z = 2.15
+    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const out: V3 = at(g(a, b), 0), right: XY = [-out[1], out[0]], c = g(u, n)
+      dbSign(white, red, (x, y, d) => [c[0] + out[0] * d + right[0] * x, c[1] + out[1] * d + right[1] * x, z + y], { frame: 0.62, panel: [2 * R, 0.6], d0: R, d1: R, fine: false })
+    }
+    for (const k of [-1, 1]) poly(white, rect(u - R, u + R, n - R, n + R).map((q) => at(q, z + k * 0.3)), [0, 0, k])
+  }
+}
+
 /**
  * How far the street is lifted over y = 0. Along the walls the map's terrain
  * stands 2 to 8.4 m above the model's lowest point (median 4.6 m; 5.1 m on
@@ -1120,24 +1233,35 @@ function detailedCanopies({ dark, grey, glass, clock }: Kit) {
  */
 const LIFT = 5
 
-const m = (s: { name: string; color: number; roughness?: number }): MaterialSpec => ({ ...s })
 const copy = (p: Part) => Object.assign(new Part(), { pos: [...p.pos], nrm: [...p.nrm], uv: [...p.uv] })
 /** The canopies' pale glass; the map keeps it dark at night by its name. */
 const GLASS = { ...PALETTE.glass, color: 0xd2e1e3, doubleSided: true }
 
 // Two files from one building: the low model, and the High LOD with the
-// canopies' steelwork under see-through glass.
+// canopies' steelwork under see-through glass. The writer is its own, since
+// the shared one stops at six materials (see "Signs" in the header).
 for (const detail of [false, true]) {
-  const parts = { stone: copy(stone), dark: copy(dark), grey: copy(grey), win: copy(win), glass: copy(glass), clock: copy(clock) }
+  const parts = { stone: copy(stone), dark: copy(dark), grey: copy(grey), win: copy(win), glass: copy(glass), clock: copy(clock), red: new Part(), blue: new Part() }
+  if (detail) { flatTo(parts.grey, greyFine, null); flatTo(parts.win, winFine, null) }
   ;(detail ? detailedCanopies : plainCanopies)(parts)
+  signs(parts, detail)
   for (const part of Object.values(parts))
     for (let k = 1; k < part.pos.length; k += 3) if (part.pos[k] > 1e-6) part.pos[k] += LIFT
-  writeModel('Hamburg Hauptbahnhof', 'hamburg-hauptbahnhof', [
-    { part: parts.stone, material: m(finish('hbf-sandstone', 0xbda585)) },
-    { part: parts.dark, material: m(finish('hbf-roof', 0x56504e)) },
-    { part: parts.grey, material: m(PALETTE.roof) },
-    { part: parts.win, material: m(PALETTE.window) },
+  const list: { part: Part; material: MaterialSpec }[] = [
+    { part: parts.stone, material: finish('hbf-sandstone', 0xbda585) },
+    { part: parts.dark, material: finish('hbf-roof', 0x56504e) },
+    { part: parts.grey, material: PALETTE.roof },
+    { part: parts.win, material: PALETTE.window },
     { part: parts.glass, material: detail ? { ...GLASS, opacity: 0.6 } : GLASS },
-    { part: parts.clock, material: m(finish('neon-clock', 0xf4f1e4)) },
-  ], { bearing: 0, osm: 'way/137538320', height: 45 + LIFT }, detail ? 10000 : 6500, detail ? 'hamburg-hauptbahnhof.detail' : 'hamburg-hauptbahnhof')
+    { part: parts.clock, material: finish('neon-clock', 0xf4f1e4) },
+    { part: parts.red, material: finish('neon-db-red', 0xd9232e) },
+    { part: parts.blue, material: finish('neon-band-blue', 0x2c45a6) },
+  ]
+  const file = detail ? 'hamburg-hauptbahnhof.detail' : 'hamburg-hauptbahnhof', tris = list.reduce((n, x) => n + x.part.triangles, 0)
+  const glb = writeGlb('Hamburg Hauptbahnhof', list, {
+    license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', bearing: 0, osm: 'way/137538320', height: 45 + LIFT,
+  })
+  console.log(`${file}: ${tris} triangles, ${glb.length} bytes; ` + list.map((x) => `${x.material.name} ${x.part.triangles}`).join(', '))
+  if (tris > (detail ? 40_000 : 6500) || glb.length > (detail ? 1_500_000 : 250_000) || list.length > 8) throw new Error(`${file}: over budget`)
+  await Bun.write(new URL(`../models/${file}.glb`, import.meta.url), glb)
 }

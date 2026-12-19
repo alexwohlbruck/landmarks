@@ -23,8 +23,22 @@
  * 4. The long sandstone side fronts: four great glazed bays between piers on
  *    each side of the frontispiece, flanking bays with tall arched windows,
  *    corner pavilions with arched windows and parapets.
- * 5. The ground-storey arcade under the platforms (shops, entrances), with
+ * 5. The white DB sign with its red frame and letters in each front's arch
+ *    window, right under the clock and its transom (both fronts, the same).
+ * 6. The ground-storey arcade under the platforms (shops, entrances), with
  *    the twin curved entrance canopies at the frontispieces.
+ *
+ * Ground. Heights in this file count from the street. The map's terrain has a
+ * false hump under the north-west end, up to 2.3 m over the lowest ground at
+ * the walls and 1.5 m at the north-east doors, so the street is set LIFT =
+ * 1.5 m above y = 0 and the walls run down to y = 0. All main doors show;
+ * at the north-west end up to 0.8 m of the arcade stays hidden, and on the low
+ * south-east end up to 1.5 m of plain base shows.
+ *
+ * DB sign. Measured on hh oldman's photo against the 12.3 m window: the panel
+ * is about 2.1 x 1.65 m; it is drawn 2.6 x 2.05 m (1.25 times) so that it
+ * reads on the map. Built with generators/lettering.ts as geometry in both
+ * models (dbSign, which hamburg-hauptbahnhof.ts uses too).
  *
  * Tracks. The platforms and tracks lie on the deck about 6 m up, inside the
  * shed. docs/reference.md gives a raised rail deck within the model's reach
@@ -76,10 +90,15 @@
  *   "Hamburg dworzec Dammtor 1.jpg", "2.jpg", Andrzej Otrębski, CC BY-SA 4.0
  *     https://commons.wikimedia.org/wiki/File:Hamburg_dworzec_Dammtor_1.jpg
  *   "Bahnhof Dammtor Hamburg 2025-12-28 01.jpg", Leonhard Lenz, CC BY 4.0
- *     (night: lit glazed bays, shops and arch window)
+ *     (night: lit glazed bays, shops, arch window and clock)
  *     https://commons.wikimedia.org/wiki/File:Bahnhof_Dammtor_Hamburg_2025-12-28_01.jpg
  *   "Bahnhof Hamburg Dammtor unter Wolken ...jpg", Thomas Roessler, CC BY-SA 3.0
  *     https://commons.wikimedia.org/wiki/File:Bahnhof_Hamburg_Dammtor_unter_Wolken_8346086131_Jpg_(165454845).jpg
+ *   For the DB sign: hh oldman's and "Hamburg-Bahnhof Dammtor.jpg" above
+ *     (north-east front), "Dammtorbahnhof West.jpg" above and, in 2022,
+ *     "Dammtor-Bahnhof mit neuem Vorplatz Dag-Hammarskjöld-Platz.jpg",
+ *     Pauli-Pirat, CC BY-SA 4.0 (south-west front)
+ *     https://commons.wikimedia.org/wiki/File:Dammtor-Bahnhof_mit_neuem_Vorplatz_Dag-Hammarskj%C3%B6ld-Platz.jpg
  * - No look-only sources were used.
  *
  * Measured / published / estimated
@@ -102,18 +121,21 @@
  *   Shed crown 22.6 m (photo: rise 0.39 of the wall height, against OSM's
  *   7 m). End gable girder 9.6-10.6 m (west.jpg, air photos: the screen reaches low). Canopies, doors and arcades.
  * - Colours sampled from daylight photos and the orthophoto: buff sandstone
- *   about #c9b291 (lightened), roof dark brown #56463e (lightened).
- * - Night: the glazed bays, shop arcades, entrances, the arch window and the
- *   clock glow; the sandstone fronts are softly floodlit, the frontispieces
+ *   about #c9b291 (lightened), roof dark brown #56463e (lightened). The
+ *   grey ironwork shares the roof's material and the doors the windows', which
+ *   leaves room in the six for the sign's white and red.
+ * - Night: the glazed bays, shop arcades, entrances, the arch window, the
+ *   clock and the DB sign glow; the sandstone fronts are softly floodlit, the frontispieces
  *   more (Lenz's night photo). The gable screens and lantern stay dark.
  * - Doubts: no LoD2 heights; the end gables' lower part is a closed dark
  *   panel, not the real open track mouth; the fronts' ornament (masks,
  *   reliefs, Hamburg arms) is left out; the frontispieces' exact place along
- *   the side (+-2 m); ground under the north-west end lies up to 3 m higher
- *   on the map's terrain, where the arcade's foot sinks in.
+ *   the side (+-2 m); the DB sign's panel looks unlit in
+ *   Lenz's night photo of 2025, though it is built as a light box; it is drawn lit.
  */
 import { Part, type V3, type MaterialSpec, cross, sub, writeGlb } from './mesh'
 import { PALETTE, finish } from './palette'
+import { Pen, strokes } from './lettering'
 
 // ===== Dimensions =============================================================
 const L = 56.15 // half length (x)
@@ -128,6 +150,8 @@ const RIS = { hw: 10.6, tIn: 6.8, tOut: 10.8, front: 22.2, tFront: 22.6, back: 1
 const ARCH = { hw: 6.15, z0: 7.2, zs: 12.95 } // giant arch window: top 19.1
 const GABLE = { edge: 20.5, mid: 22.6 }
 const DOME = { r: 7.5, zc: 15.1 }
+/** How far the street stands over y = 0 (see "Ground"), and the doors' foot over the street. */
+const LIFT = 1.5, SILL = 0.02
 
 // ===== Helpers =================================================================
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -212,9 +236,56 @@ const barrelNormal = (t: number): V3 => norm([0, -Math.cos(t) / W, Math.sin(t) /
 /** Height of the barrel over y. */
 const roofZ = (y: number) => ZE + RISE * Math.sqrt(Math.max(0, 1 - (y / W) ** 2))
 
+/**
+ * The DB logo: a white panel with the red rounded frame and the red letters,
+ * which stand 7 cm off it. `place(u, v, w)` maps the sign to the model: u to
+ * the reader's right and v up from the panel's centre, w out of the wall, in
+ * metres. `frame` is the red frame's width, `panel` the white panel's size,
+ * `d0` the wall it reaches back to and `d1` its face. Proportions from hh
+ * oldman's close photo of the Dammtor sign. `fine` adds round corners and
+ * the letters' edges; without it the red is flat and cut in few pieces.
+ * Also used by hamburg-hauptbahnhof.ts.
+ */
+export function dbSign(white: Part, red: Part, place: (u: number, v: number, w: number) => V3,
+  o: { frame: number; panel: [number, number]; d0: number; d1: number; fine: boolean; edges?: boolean }) {
+  const [w, h] = [o.panel[0] / 2, o.panel[1] / 2], O = place(0, 0, 0)
+  const dir = (u: number, v: number, d: number) => sub(place(u, v, d), O)
+  poly(white, [place(-w, -h, o.d1), place(w, -h, o.d1), place(w, h, o.d1), place(-w, h, o.d1)], dir(0, 0, 1))
+  for (const [a, b, out] of [[[-w, -h], [w, -h], [0, -1]], [[w, -h], [w, h], [1, 0]], [[w, h], [-w, h], [0, 1]], [[-w, h], [-w, -h], [-1, 0]]] as [number, number][][])
+    if (o.d1 > o.d0) poly(white, [place(a[0], a[1], o.d0), place(b[0], b[1], o.d0), place(b[0], b[1], o.d1), place(a[0], a[1], o.d1)], dir(out[0], out[1], 0))
+  const pen = new Pen(), n = o.fine ? 4 : 2, c = o.fine ? 3 : 1
+  // the frame's centre line: 1 wide and 0.66 high over all, corners rounded
+  const W2 = 0.46, H2 = 0.29, R = 0.085
+  pen.moveTo([-W2 + R, -H2])
+  for (const [x, y, q] of [[1, -1, -Math.PI / 2], [1, 1, 0], [-1, 1, Math.PI / 2], [-1, -1, Math.PI]]) {
+    const cx = x * (W2 - R), cy = y * (H2 - R)
+    pen.lineTo([cx + R * Math.cos(q), cy + R * Math.sin(q)]).arc([cx, cy], Math.PI / 2, c)
+  }
+  const letters = new Pen()
+  letters.moveTo([0, 0]).lineTo([0.09, 0]).quadTo([0.22, 0], [0.22, 0.14], n).quadTo([0.22, 0.28], [0.09, 0.28], n).lineTo([0, 0.28]).lineTo([0, 0])
+  letters.moveTo([0.37, 0]).lineTo([0.49, 0]).quadTo([0.59, 0], [0.59, 0.075], n).quadTo([0.59, 0.15], [0.49, 0.15], n).lineTo([0.37, 0.15]).lineTo([0.37, 0])
+  letters.moveTo([0.37, 0.15]).lineTo([0.48, 0.15]).quadTo([0.57, 0.15], [0.57, 0.215], n).quadTo([0.57, 0.28], [0.48, 0.28], n).lineTo([0.37, 0.28]).lineTo([0.37, 0.15])
+  // the letters' stems are heavier than their bowls
+  for (const x of [0.02, 0.39]) letters.moveTo([x, -0.037]).lineTo([x, 0.317])
+  letters.translate(-0.295, -0.14)
+  const all = new Part(), at = (u: number, v: number, d: number) => place(u * o.frame, v * o.frame, o.d1 + d)
+  strokes(all, pen.paths, { width: 0.08, depth: 0.07, place: at })
+  strokes(all, letters.paths, { width: 0.075, depth: 0.07, place: at })
+  flatTo(red, all, o.edges ? null : norm(dir(0, 0, 1)))
+}
+/** Copy a part's triangles; with `front`, only those that face that way. */
+export function flatTo(to: Part, from: Part, front: V3 | null) {
+  for (let i = 0; i < from.pos.length; i += 9) {
+    if (front && from.nrm[i] * front[0] - from.nrm[i + 2] * front[1] + from.nrm[i + 1] * front[2] < 0.9) continue
+    for (let k = i; k < i + 9; k++) { to.pos.push(from.pos[k]); to.nrm.push(from.nrm[k]) }
+    for (let k = i / 9 * 6; k < i / 9 * 6 + 6; k++) to.uv.push(from.uv[k])
+  }
+}
+
 // ===== Build ===================================================================
 function build(detail: boolean) {
-  const stone = new Part(), roof = new Part(), iron = new Part(), win = new Part(), glass = new Part(), ent = new Part()
+  const stone = new Part(), roof = new Part(), win = new Part(), glass = new Part(), white = new Part(), red = new Part()
+  const iron = roof, ent = win // near the same colour, and the same light: one material each
   const SEG = detail ? 32 : 18
   const ts = Array.from({ length: SEG + 1 }, (_, i) => (Math.PI * i) / SEG)
 
@@ -279,7 +350,7 @@ function build(detail: boolean) {
       sbox(stone, s, ...xr(PAV - 0.3, L + 0.45), 16.3, W + 0.85, 15.8, 16.4, {})
       const wc = sx * (PAV + L) / 2
       onSide(win, s, W + 0.56, archOutline(wc - 1.2, wc + 1.2, 6.9, 13.0))
-      onSide(ent, s, W + 0.56, archOutline(wc - 1.5, wc + 1.5, 0, 3.1))
+      onSide(ent, s, W + 0.56, archOutline(wc - 1.5, wc + 1.5, SILL, 3.1))
       if (detail) {
         // arched surround and a sill
         archBand(stone, s, W + 0.5, wc, 1.2, 1.7, 13.0, 6.9, 0.2)
@@ -295,7 +366,7 @@ function build(detail: boolean) {
       for (let k = 0; k < 4; k++) {
         const c = sx * (FLK + BAY * (k + 0.5))
         onSide(win, s, W + 0.06, [[c - 3.15, 6.9], [c + 3.15, 6.9], [c + 3.15, 14.9], [c - 3.15, 14.9]])
-        onSide(win, s, W + 0.06, archOutline(c - 2.3, c + 2.3, 0, 3.1))
+        onSide(win, s, W + 0.06, archOutline(c - 2.3, c + 2.3, SILL, 3.1))
         if (k > 0) {
           const bx = sx * (FLK + BAY * k)
           sbox(stone, s, bx - 0.5, bx + 0.5, W, W + 0.3, 6.4, 15.7, { back: false })
@@ -375,12 +446,19 @@ function build(detail: boolean) {
         sbox(iron, s, u - 0.09, u + 0.09, RIS.front + 0.06, RIS.front + 0.16, ARCH.z0, top, { top: false })
       }
       for (const z of [ARCH.zs, 10.0]) sbox(iron, s, -ARCH.hw, ARCH.hw, RIS.front + 0.06, RIS.front + 0.16, z - 0.12, z + 0.12)
-      sbox(stone, s, -0.85, 0.85, RIS.front + 0.16, RIS.front + 0.36, 13.4, 15.1, {})
-      onSide(ent, s, RIS.front + 0.42, [[-0.6, 13.65], [0.6, 13.65], [0.6, 14.85], [-0.6, 14.85]])
       sbox(stone, s, -RIS.tIn, RIS.tIn, RIS.front, RIS.front + 0.3, 6.5, 7.2)
-    } else {
-      // clock as a pale square on the window
-      onSide(ent, s, RIS.front + 0.12, [[-0.6, 13.6], [0.6, 13.6], [0.6, 14.8], [-0.6, 14.8]])
+    }
+    // the station clock on its dark square above the transom, and the DB logo under it
+    {
+      const CZ = 14.25, r = 0.8, n = detail ? 20 : 8, d = RIS.front
+      sbox(iron, s, -1.05, 1.05, d + 0.06, d + 0.3, CZ - 1.05, CZ + 1.05, { back: false, bot: true })
+      onSide(white, s, d + 0.37, Array.from({ length: n }, (_, i) => [r * Math.cos((i + 0.5) * 2 * Math.PI / n), CZ + r * Math.sin((i + 0.5) * 2 * Math.PI / n)]))
+      if (detail) {
+        onSide(iron, s, d + 0.44, [[-0.05, CZ], [0.05, CZ], [0.05, CZ + 0.65], [-0.05, CZ + 0.65]])
+        onSide(iron, s, d + 0.44, [[0, CZ - 0.05], [s * -0.45, CZ - 0.05], [s * -0.45, CZ + 0.05], [0, CZ + 0.05]])
+      }
+      // the reader's right is -x on the north-east front, +x on the south-west one
+      dbSign(white, red, (u, v, w) => [-s * u, s * (d + w), 11.73 + v], { frame: 2.2, panel: [2.6, 2.05], d0: 0.06, d1: 0.36, fine: detail, edges: detail })
     }
     // half dome behind the arch
     {
@@ -395,8 +473,12 @@ function build(detail: boolean) {
     // entrances and the twin canopies
     for (const f of [-1, 1]) {
       const x0 = f * 0.9, x1 = f * 6.3
-      onSide(ent, s, RIS.front + 0.06, [[Math.min(x0, x1), 0], [Math.max(x0, x1), 0], [Math.max(x0, x1), 4.0], [Math.min(x0, x1), 4.0]])
+      onSide(ent, s, RIS.front + 0.06, [[Math.min(x0, x1), SILL], [Math.max(x0, x1), SILL], [Math.max(x0, x1), 4.0], [Math.min(x0, x1), 4.0]])
       canopy(glass, iron, s, f * 3.6, 4.2, detail)
+      if (detail) {
+        for (const u of [1.8, 2.7, 3.6, 4.5, 5.4]) sbox(iron, s, f * u - 0.06, f * u + 0.06, RIS.front + 0.06, RIS.front + 0.14, SILL, 4.0)
+        sbox(iron, s, Math.min(x0, x1), Math.max(x0, x1), RIS.front + 0.06, RIS.front + 0.14, 2.6, 2.75)
+      }
     }
     if (detail) {
       // string course and the pier under the canopies
@@ -405,7 +487,10 @@ function build(detail: boolean) {
     }
   }
 
-  return { stone, roof, iron, win, glass, ent }
+    // Everything above the ground stands LIFT higher; what starts at the ground is drawn out to it.
+  for (const p of [stone, roof, win, glass, white, red])
+    for (let k = 1; k < p.pos.length; k += 3) if (p.pos[k] > 1e-6) p.pos[k] += LIFT
+  return { stone, roof, win, glass, white, red }
 
   // ---- local builders ------------------------------------------------------
   /** A semicircular stone band round an opening, proud by `t`. */
@@ -468,7 +553,8 @@ function build(detail: boolean) {
 
 // ===== Materials and output ====================================================
 /** Soft floodlight on the sandstone fronts, stronger on the frontispieces. */
-const flood = (p: V3, n: V3) => {
+const flood = (q: V3, n: V3) => {
+  const p: V3 = [q[0], q[1], q[2] - LIFT]
   if (n[2] > 0.7) return 0.05
   if (Math.abs(p[0]) <= 16 && Math.abs(p[1]) > 17) return p[2] < 25 ? 0.4 : 0
   return p[2] < 18 ? 0.15 : 0
@@ -478,11 +564,11 @@ if (import.meta.main) {
     const m = build(detail)
     const parts: { part: Part; material: MaterialSpec }[] = [
       { part: m.stone, material: { ...finish('dammtor-sandstone', 0xd6c3a2), floodlight: flood } },
-      { part: m.roof, material: { ...finish('dammtor-roof', 0x615550) } },
-      { part: m.iron, material: { ...finish('dammtor-iron', 0x565b59) } },
+      { part: m.roof, material: { ...finish('dammtor-roof', 0x5f5752) } },
       { part: m.win, material: { ...PALETTE.window } },
       { part: m.glass, material: { ...PALETTE.glass, color: 0x8ea6b6 } },
-      { part: m.ent, material: { ...PALETTE.entrance } },
+      { part: m.white, material: finish('neon-white', 0xf6f4ee) },
+      { part: m.red, material: finish('neon-db-red', 0xd9232e) },
     ]
     const name = detail ? 'hamburg-dammtor.detail' : 'hamburg-dammtor'
     const tris = parts.reduce((k, p) => k + p.part.triangles, 0)
