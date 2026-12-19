@@ -23,8 +23,8 @@
  *    South and north are read pane by pane off two photos flattened with the
  *    surveyed corners and roof peaks (0.1 to 0.4 m off at the check points);
  *    the east wall is read off the same north photo at a slant, the west wall
- *    off a dusk photo. The print's soft edge is one paler ring, not a dot
- *    grid. Low has flat ovals, the loggias as a pale strip over a dark bowl,
+ *    off a dusk photo. The print's soft edge is not drawn; where the photos
+ *    show only faint ovals, they are smaller. Low has flat ovals, the loggias as a pale strip over a dark bowl,
  *    and slits only where they are tall or on the east wall.
  * 3. The red brick Kaispeicher below, with its grid of small square windows,
  *    the slots with their concrete landings and the big window on the west end.
@@ -344,9 +344,8 @@ const ccw = (p: XY[]) => {
  * the swelling panes, a finer roof and rounder ovals, loggias and arches.
  */
 function build(detail: boolean) {
-const glass = new Part()  // the printed, silvery glass
-const haze = new Part()   // where the print thins out round an oval; plinth, Plaza floor
-const clear = new Part()  // the clear ovals and swelling panes
+const glass = new Part()  // the printed, silvery glass; the pale plinth and Plaza floor
+const clear = new Part()  // the clear ovals, swelling panes and slot landings
 const dark = new Part()   // joints, slits, slots, brick windows, roof openings
 const lit = new Part()    // bays and windows that are lit at night, the Plaza band
 const brick = new Part()  // the Kaispeicher
@@ -547,22 +546,13 @@ for (const w of walls) {
   const clipped = (u0: number, u1: number, z0: number, z1: number) => [u0, (u0 + u1) / 2, u1].some((u) => clampTop(w, u, z0) !== z0 || clampTop(w, u, z1) !== z1)
   const room = (u0: number, u1: number, z0: number, z1: number) => [u0, (u0 + u1) / 2, u1].every((u) => clampTop(w, u, z1) - clampTop(w, u, z0) > 1)
 
-  /** A clear oval: its middle, and round it the ring where the print thins out. */
+  /** A clear oval. Faint ones, where the print only thins out, are smaller. */
   const oval = (u0: number, u1: number, z0: number, z1: number, faint: boolean) => {
     if (!room(u0, u1, z0, z1)) return
     const warm = on((u0 + u1) / 2, (z0 + z1) / 2), face = clipped(u0, u1, z0, z1) ? fan : disc
-    if (!detail) { disc(warm ? lit : faint ? haze : clear, faint && !clipped(u0, u1, z0, z1) ? [[u0 + 0.2, z0 + 0.15], [u1 - 0.2, z0 + 0.15], [u1 - 0.2, z1 - 0.15], [u0 + 0.2, z1 - 0.15]] : outline(u0, u1, z0, z1, 6), D_OVAL); return }
-    const n = u1 - u0 > 6.2 ? 12 : u1 - u0 < 2 ? 8 : 10
-    // Faint ones, and those the roof or an arch cuts into, are one tone.
-    if (faint || face === fan) { face(warm ? lit : faint ? haze : clear, outline(u0 + 0.12, u1 - 0.12, z0 + 0.12, z1 - 0.12, faint ? 8 : n), D_OVAL); return }
-    const rim = Math.min(0.34, (u1 - u0) * 0.16)
-    const a = outline(u0, u1, z0, z1, n), b = outline(u0 + rim, u1 - rim, z0 + rim, z1 - rim, n)
-    a.forEach((p, i) => {
-      const k = (i + 1) % n
-      tri(haze, w.P(...p, D_OVAL), w.P(...a[k], D_OVAL), w.P(...b[k], D_OVAL), w.N)
-      tri(haze, w.P(...p, D_OVAL), w.P(...b[k], D_OVAL), w.P(...b[i], D_OVAL), w.N)
-    })
-    face(warm ? lit : clear, b, D_OVAL)
+    if (!detail) { disc(warm ? lit : clear, faint && !clipped(u0, u1, z0, z1) ? [[u0 + 0.4, z0 + 0.4], [u1 - 0.4, z0 + 0.4], [u1 - 0.4, z1 - 0.4], [u0 + 0.4, z1 - 0.4]] : outline(u0, u1, z0, z1, 6), D_OVAL); return }
+    const q = faint ? 0.34 : 0.13
+    face(warm ? lit : clear, outline(u0 + q, u1 - q, z0 + q, z1 - q, u1 - u0 < 2 ? 12 : 20), D_OVAL)
   }
 
   /** An oval across a joint at which one pane (w) or both (v) swell out. */
@@ -574,10 +564,10 @@ for (const w of walls) {
       if (both && (z1 - z0 > 3 || w === east)) poly(dark, [w.P(u, z0 + 0.2, D_LINE), w.P(u + 0.3, (z0 + z1) / 2, D_LINE), w.P(u, z1 - 0.2, D_LINE), w.P(u - 0.3, (z0 + z1) / 2, D_LINE)], w.N)
       return
     }
-    const part = on(u, (z0 + z1) / 2) ? lit : clear, ts = [0, 0.18, 0.5, 0.82, 1], h = z1 - z0
+    const part = on(u, (z0 + z1) / 2) ? lit : clear, ts = [0, 0.08, 0.26, 0.5, 0.74, 0.92, 1], h = z1 - z0
     const bow = (t: number) => Math.sin(Math.PI * t), side = (t: number, r: number) => r * (0.58 + 0.42 * Math.max(0, 1 - Math.abs(2 * t - 1) ** 2.4) ** 0.5)
     cut(u, 0.3, z0, z1)
-    const one = hash(u, z0, seed) < 0.5 ? 1 : -1, rim = 0.3
+    const one = hash(u, z0, seed) < 0.5 ? 1 : -1, rim = 0.13
     const edges: V3[][] = []
     for (const dir of [-1, 1]) {
       const swells = both || dir === one
@@ -591,14 +581,6 @@ for (const w of walls) {
       if (swells) sheet(part, sh, w.N)
       else poly(part, [w.P(u, z0, D_OVAL), ...ts.map(outer), w.P(u, z1, D_OVAL)], w.N)
       edges.push(ts.map(free))
-      // The ring where the print thins out.
-      const ring = (t: number): UZ => [u + dir * side(t, reach), z0 - 0.16 + (h + 0.32) * t]
-      const around = [w.P(u, z0 - 0.16, D_OVAL), ...ts.map((t) => w.P(...ring(t), D_OVAL)), w.P(u, z1 + 0.16, D_OVAL)]
-      const within = [w.P(u, z0, D_OVAL), ...ts.map(outer), w.P(u, z1, D_OVAL)]
-      for (let n = 0; n < around.length - 1; n++) {
-        tri(haze, around[n], around[n + 1], within[n + 1], w.N)
-        tri(haze, around[n], within[n + 1], within[n], w.N)
-      }
     }
     // The slit: dark from each free edge back to the joint.
     const along = sub(w.P(1, 0), w.P(0, 0)), back = ts.map((t) => w.P(u, z0 + h * t, D_OVAL))
@@ -719,13 +701,13 @@ for (const [a, b, ib, ia] of ringPairs) {
   // The floor on the brick's roof and the soffit under the glass.
   const w = a === SW ? south : a === SE ? east : a === NE ? north : west
   if (w === east) { // its inner line has a bend in it
-    for (const [part, z, face] of [[haze, BRICK, 1], [white, GLASS, -1]] as [Part, number, number][]) {
+    for (const [part, z, face] of [[glass, BRICK, 1], [white, GLASS, -1]] as [Part, number, number][]) {
       poly(part, [up(SE, z), up(NE, z), up(iNE, z), up(iE, z)], [0, 0, face])
       tri(part, up(SE, z), up(iE, z), up(iSE, z), [0, 0, face])
     }
     continue
   }
-  poly(haze, [a, b, ib, ia].map((p) => up(p, BRICK)), [0, 0, 1])
+  poly(glass, [a, b, ib, ia].map((p) => up(p, BRICK)), [0, 0, 1])
   const arch = archOf(w)
   if (!arch) { poly(white, [a, b, ib, ia].map((p) => up(p, GLASS)), [0, 0, -1]); continue }
   // ---- A vault: a smooth shell from the arch in the glass back and down to
@@ -769,7 +751,7 @@ for (const [a, b, ib, ia] of ringPairs) {
   }
   // The floor carries on to the back, and the back wall closes the vault.
   const rear = ringAt(1).map(([u, z]) => w.P(u, z, -deep))
-  poly(haze, [[c0[0], c0[1], BRICK], [c1[0], c1[1], BRICK], rear[rear.length - 1], rear[0]], [0, 0, 1])
+  poly(glass, [[c0[0], c0[1], BRICK], [c1[0], c1[1], BRICK], rear[rear.length - 1], rear[0]], [0, 0, 1])
   poly(white, rear, w.N)
   // The dark frame round the opening, square to the curve.
   const lip = arch.map(([u, z], i): UZ => {
@@ -796,7 +778,7 @@ for (const [a, b, ib, ia] of ringPairs) {
 // ----- The Kaispeicher ------------------------------------------------------
 for (const w of walls) {
   const q = w === north ? 9 : QUAY
-  poly(haze, [w.P(0, 0), w.P(w.L, 0), w.P(w.L, q), w.P(0, q)], w.N)
+  poly(glass, [w.P(0, 0), w.P(w.L, 0), w.P(w.L, q), w.P(0, q)], w.N)
   // In bands, so the night's wash from the foot has vertices to fade over.
   const bands = [q, 12, 17, 24, BRICK]
   for (let i = 0; i < bands.length - 1; i++)
@@ -830,6 +812,10 @@ for (const [w, slots, foot] of [[south, SLOTS_S, QUAY], [north, SLOTS_N, 4]] as 
   for (const [u0, u1] of slots) {
     panel(dark, w, u0, u1, foot, BRICK - 0.4, w === north && foot < 9 ? 0.08 : 0.06)
   }
+  if (detail) slots.forEach(([u0, u1], i) => {
+    const bright = w === south ? [[29, 33.2], [16.6, 20.8], [16.6, 20.8, 25, 29.2, 33.2], []][i] : []
+    for (let z = 12.4; z < 34; z += 4.15) if (!bright.some((b) => Math.abs(b - z) < 1.2)) panel(clear, w, u0 + 0.4, u1 - 0.4, z + 0.35, z + 0.8, 0.14)
+  })
   const edges = [0.8, ...slots.flat(), w.L - 0.8]
   const rows = !detail ? [14, 23.5, 33] : w === south ? [12.4, 16.6, 20.8, 25, 29.2, 33.4] : [13.6, 17.6, 21.6, 25.6, 29.6, 33.4]
   for (let i = 0; i < edges.length; i += 2) windows(w, edges[i], edges[i + 1], rows, (w === south ? 4.15 : 4.3) * (detail ? 1 : 1.4))
@@ -860,13 +846,13 @@ windows(west, 15.2, 20.4, [16.6, 20.8, 25, 29.2, 33.4], 2.4, 0.9, 1)
 // The plinth's piles on the water side.
 for (let u = 5; u < north.L - 3; u += 6.6) panel(dark, north, u, u + 0.8, 0, 6.8, 0.1)
 
-return { glass, haze, clear, dark, lit, brick, white }
+return { glass, clear, dark, lit, brick, white }
 }
 
 // ===== Materials ============================================================
 /** Dark openings, and the glazing that glows at night: by day the glow
  * material sits close to the curtain wall's own colour. */
-const DARK = 0x39434d, CLEAR = 0x8199aa
+const DARK = 0x39434d, CLEAR = 0x8a9fae
 /** Warm light washing the brick from its foot. */
 const brickWash = (p: V3, n: V3) => Math.abs(n[2]) > 0.5 ? 0 : 0.35 + 0.6 * Math.max(0, 1 - (p[2] - QUAY) / 12)
 /** The lit arch vaults; the balcony hoods' pale rims catch a little light. */
@@ -874,13 +860,10 @@ const whiteGlow = (p: V3, n: V3) => n[2] > 0.25 && p[2] > 55 ? 0 : p[2] < 55 ? 1
 
 for (const detail of [false, true]) {
   const m = build(detail)
-  // Seven materials, one over the usual six: the glass needs its three tones
-  // (print, soft edge, clear) to read as ovals at all, and one that can glow.
   const parts: { part: Part; material: MaterialSpec }[] = [
     { part: m.glass, material: { ...finish('glass', 0xc9d1d5, 0.4) } },
-    { part: m.haze, material: { ...finish('glass-2', 0xa8b2b8, 0.4) } },
-    { part: m.clear, material: { ...finish('glass-3', CLEAR, 0.3) } },
-    { part: m.dark, material: { ...finish('glass-4', DARK, 0.3) } },
+    { part: m.clear, material: { ...finish('glass-2', CLEAR, 0.3) } },
+    { part: m.dark, material: { ...finish('glass-3', DARK, 0.3) } },
     { part: m.lit, material: { ...finish('window', CLEAR, 0.35) } },
     { part: m.brick, material: { ...finish('elphi-brick', 0xad654d), floodlight: brickWash } },
     { part: m.white, material: { ...finish('elphi-white', 0xe6e6e2, 0.7), floodlight: whiteGlow } },
