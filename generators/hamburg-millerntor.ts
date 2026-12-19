@@ -119,8 +119,12 @@
  * Doubts
  * - The Nordtribüne roof carries a rainbow solar array since 2025-26 (the
  *   2026 photo; the 2024 orthophoto and 2024 photos show a plain grey roof).
- *   With six materials it is drawn as four broad stripes in the model's
- *   own red, brick, pale mint and slate, not the six pastel bands.
+ *   Drawn in its real order from the pitch outward (grey, orange, light
+ *   green, blue, lilac, grey), colours sampled from that photo and a little
+ *   deepened, since low evening light washes them out there; the two grey
+ *   outer bands share the roof's material.
+ * - Ten materials, four over STYLE.md's six: the four solar colours. The
+ *   array is the roof's best-known mark and has no likeness in the other six.
  * - The mint fascia and the white steel share one pale mint material
  *   (six-material cap): the fascia reads paler and the truss a touch green.
  * - Seat colours are simplified to blocks: brown-red seats, grey terraces
@@ -135,9 +139,9 @@
  * - Night: the glazing ribbons, glazed boxes, windows and the gantry lamp
  *   faces are `window`; the terraces and the roof soffits carry floodlight.
  */
-import { Part, type V3 } from './mesh'
+import { Part, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { bar, writeLods } from './milan-san-siro'
+import { bar } from './milan-san-siro'
 import { face as face0, vadd, vmul, vlerp, nrm3 } from './seoul-world-cup-stadium'
 
 /** face(), with repeated corners dropped first, so its winding test never sees a zero-length edge. */
@@ -213,6 +217,7 @@ const rake = (s: Side, v: number) => ZF + ((ZR - ZF) * v) / s.R
 
 function build(detail: boolean) {
   const brick = new Part(), pale = new Part(), roof = new Part(), win = new Part(), red = new Part(), slate = new Part()
+  const peach = new Part(), lime = new Part(), sky = new Part(), lilac = new Part() // the rainbow solar array
 
   // =================================================================== stands
   for (const s of SIDES) {
@@ -408,8 +413,8 @@ function build(detail: boolean) {
     q(roof, s, [[a0 + 0.3, V, 3.6 + E], [a1 - 0.3, V, 3.6 + E], [a1 - 0.3, a2 - 0.3, 3.6 + E], [a0 + 0.3, a2 - 0.3, 3.6 + E]], [0, 0, 1])
     // ground-floor doors on the east part
     for (const u of [-34, -28]) q(win, s, [[u - 2, V + E, 0.2], [u + 2, V + E, 0.2], [u + 2, V + E, 2.8], [u - 2, V + E, 2.8]], [0, 1, 0])
-    // the rainbow solar array (2025-26), four bands across the roof
-    const bands: Part[] = [red, brick, pale, slate]
+    // the rainbow solar array (2025-26), six bands, from the pitch outward
+    const bands: Part[] = [roof, peach, lime, sky, lilac, roof]
     const va = 1.5, vb = V - 1.5
     for (let k = 0; k < bands.length; k++) {
       const a = va + ((vb - va) * k) / bands.length, b = va + ((vb - va) * (k + 1)) / bands.length
@@ -639,11 +644,26 @@ function build(detail: boolean) {
     { part: win, material: { ...PALETTE.window } },
     { part: red, material: { ...finish('millerntor-red', 0x923838), floodlight: terrace } },
     { part: slate, material: { ...finish('millerntor-slate', 0x56637a), floodlight: soffit } },
+    { part: peach, material: finish('millerntor-solar-orange', 0xe0ba97, 0.6) },
+    { part: lime, material: finish('millerntor-solar-green', 0xc6dba0, 0.6) },
+    { part: sky, material: finish('millerntor-solar-blue', 0x93b2d3, 0.6) },
+    { part: lilac, material: finish('millerntor-solar-lilac', 0xaca4da, 0.6) },
   ]
 }
 
+// Its own writer, not milan-san-siro's writeLods, which stops at six materials (see the doubts).
 if (import.meta.main)
-  await writeLods('Millerntor-Stadion', { bearing: BEARING, elevation: 0, height: APEX }, [
-    { file: 'hamburg-millerntor.glb', parts: build(false), maxTris: 6500, maxBytes: 250_000 },
-    { file: 'hamburg-millerntor.detail.glb', parts: build(true), maxTris: 40_000, maxBytes: 1_500_000 },
-  ])
+  for (const [file, detail, maxTris, maxBytes] of [
+    ['hamburg-millerntor.glb', false, 6500, 250_000],
+    ['hamburg-millerntor.detail.glb', true, 40_000, 1_500_000],
+  ] as const) {
+    const parts = build(detail)
+    const tris = parts.reduce((n, x) => n + x.part.triangles, 0)
+    const glb = writeGlb('Millerntor-Stadion', parts, {
+      license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', bearing: BEARING, elevation: 0, height: APEX,
+    })
+    if (tris > maxTris || glb.length > maxBytes || parts.length > 10)
+      throw new Error(`${file}: over budget, ${tris} triangles, ${glb.length} bytes, ${parts.length} materials`)
+    await Bun.write(new URL(`../models/${file}`, import.meta.url), glb)
+    console.log(`${file}: ${tris} triangles, ${glb.length} bytes, ${parts.length} materials`)
+  }
