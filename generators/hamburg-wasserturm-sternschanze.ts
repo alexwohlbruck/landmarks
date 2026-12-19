@@ -35,21 +35,43 @@
  * 5. The stair shaft of darker brick standing out of the SSE face next to
  *    its west corner, rising into a zinc box through the tank storey.
  *
- * Annexes: the hotel's 2007 wings (OSM way/488832772, 2 levels, and
- * way/649291784, layer -1) are dug into the hill around the tower: from
- * above (orthophoto 2024) they are lawn and paving inside low parapet walls
- * with glass skylight pyramids. The reception is a separate pavilion at the
- * foot of the hill, joined to the tower only by an underground ramp tunnel
- * (photo "...-171300416", moving walkway): a separate building, left out.
- * A construction photo of 2006 ("Schanzenturm Glasanbau", Grünheid, public
- * domain) shows a low glazed annex at the tower's foot, so way/488832772
- * does meet the tower above ground; but no current photo shows its form
- * (the orthophoto suggests a sunken lawn courtyard inside a narrow
- * flat-roofed L), so it is not modelled and the map keeps drawing it from
- * OSM (2 levels). way/649291784 (the ring round the tower, layer -1 but
- * tagged 12 levels) is earth-covered park today; it is in `replaces`, since
- * the tank storey overhangs it and the map would otherwise extrude it round
- * the shaft.
+ * 6. The hotel's annex of 2007 at the tower's SSW foot (OSM way/488832772,
+ *    hotel, 2 levels): a long two-storey glass pavilion with pale frames, a
+ *    projecting floor band, dark louvred bays in the middle and one closed
+ *    pale bay, under a thin flat roof that reaches about 1.6 m past the glass
+ *    on a soffit sloping up to the edge. From above: a planted roof inside a
+ *    pale rim, notched round the tower. A gallery and a low link roof join
+ *    it to the tower.
+ *
+ * Left out: way/649291784 (the ring round the tower, layer -1 though tagged
+ * 12 levels) is earth-covered lawn and terrace with glass skylights in it; it
+ * is in `replaces`, since the tank storey overhangs it and the map would
+ * otherwise extrude it round the shaft. The reception is a separate pavilion
+ * at the foot of the hill, joined only by an underground ramp tunnel (photo
+ * "...-171300416"). The letters MOEVENPICK HOTEL on the annex's SE roof edge.
+ *
+ * The annex, measured and inferred
+ * - Plan: walls from OSM, moved 0.6 m WNW so the roof overhangs both ends
+ *   alike as in the photos; the roof's edge, notch, rim, plant box and
+ *   skylight slot measured on the orthophotos of 2012-2026.
+ * - Heights above the ground floor, from camera poses solved on the tower in
+ *   "-123725438" and "wieza 4" and scaled in 041c3a7f: floor band 2.85-3.3,
+ *   glass to 6.4, wall head 7.1, roof edge 7.8 m; doubt +-0.4 m.
+ *   No LoD2 height: the service failed again.
+ * - Bays of the SW front from 041c3a7f, a63b5b12 and a9df31f9, of the SE end
+ *   (four) from 10e0dc9b; the NW end's four and the lower storey's panes on
+ *   the SE end (behind shrubs) are inferred from them.
+ * - The return beside the tower at the SE and the stub there are in no photo:
+ *   plain. The link roof is a guess from its shadow in the orthophotos.
+ * - The planted field is drawn in the zinc grey: green would be a seventh
+ *   material.
+ * - Ground: the hill falls about 2 m along the annex, so the ground floor of
+ *   tower and annex stands LIFT above y = 0 on plain walls. That keeps the
+ *   tower at the height on the map it had before the annex was added.
+ *
+ * Known difference: photos 041c3a7f and 10e0dc9b, "-123725438" and the 2012
+ * orthophoto show the stair shaft (5) on the SSW face (k = 6), next to its
+ * west corner, not on the SSE one (k = 7). Left as approved.
  *
  * Sources
  * - OSM, (c) OpenStreetMap contributors, ODbL: outline way/23651222
@@ -61,7 +83,8 @@
  * - LGV Hamburg orthophoto 2024 (DOP 20 cm), Freie und Hansestadt Hamburg,
  *   LGV, Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0): the
  *   octagonal roof plan, the rings of dormers, the glazed ring and the zinc
- *   top of the pyramid, the sunken annexes.
+ *   top of the pyramid. Leaf-off orthophotos 2012-2026 of the same office:
+ *   the annex's roof.
  *   The LoD2-DE service (api.hamburg.de) timed out on every try while this
  *   was built, so no LoD2 height was used; see the heights below.
  * - Published: de.wikipedia "Sternschanzenpark" (section Schanzenturm):
@@ -86,6 +109,16 @@
  *     https://commons.wikimedia.org/wiki/File:Sternschanze_-_panoramio.jpg
  *   "Movenpick, Hamburg (1X7A3593)", Matti Blume, CC BY-SA 4.0
  *     https://commons.wikimedia.org/wiki/File:Movenpick,_Hamburg_(1X7A3593).jpg
+ *   "Hamburg wieza Sternschanze 4", Andrzej Otrębski, CC BY-SA 4.0 (the
+ *     annex from the NW) https://commons.wikimedia.org/wiki/File:Hamburg_wieza_Sternschanze_4.jpg
+ *   "Schanzenturm Glasanbau", Grünheid, public domain (the annex in 2006)
+ *     https://commons.wikimedia.org/wiki/File:Schanzenturm_Glasanbau.jpg
+ * - Panoramax 360-degree photos of 2024-02-08 along the path below the annex,
+ *   mbuege, CC BY-SA 4.0, the main source for the annex:
+ *     041c3a7f-2383-4ea7-9070-af5f74790982, a63b5b12-6dd9-4496-996f-4c1e7848ef84 (SW front)
+ *     a9df31f9-f6ec-4880-8241-fba9526f7214, f1986c07-b445-4688-94f6-8e686962a1c4 (from the S)
+ *     aaf39c28-5ab0-4d8b-88c2-76d6f0b4905b (from the W), 10e0dc9b-acd5-4db9-bd05-2bc8ce0040ae (SE end)
+ *     https://api.panoramax.xyz/#focus=pic&pic=<id>
  *   No look-only sources were used.
  *
  * Measured / published / estimated
@@ -109,7 +142,8 @@
  *   glass. The pyramid is glazed in a ring at its foot and zinc above
  *   (orthophoto: dark centre; ajb.1).
  * - Ground: the map's terrain rises about 1.5 m across the footprint;
- *   y = 0 is the lowest. The dark granite plinth (0.9 m, photo -123725438)
+ *   y = 0 is the lowest, at the annex. Heights here are above the ground
+ *   floor (LIFT). The dark granite plinth (0.9 m, photo -123725438)
  *   is flush with the brick, so no ledge sits under the hill's terrain.
  * - Night: the hotel rooms glow (windows, tank storey glazing, dormers);
  *   the glass pyramid stays dark. No photo shows floodlighting.
@@ -131,7 +165,16 @@ const TK = HB + 3.7 // top of the tank storey glazing / eave cornice
 const E0 = HB + 4.6 // foot of the zinc roof
 const LEDGE = HB + 10.9, UP = HB + 13.7, BAND = HB + 16.4, PYR = HB + 16.7, APEX = HB + 21.1
 const COLS = [-4.4, -2.2, 0, 2.2, 4.4] // window columns on a face
+const LIFT = 1.85 // the tower's and annex's ground floor above y = 0 (the foot of the hill at the annex)
 const PIER_K = 7, PIER_S0 = -5.45, PIER_S1 = -2.45, PIER_D = 0.7 // the stair shaft
+
+// The annex (way/488832772): its walls (OSM), and heights above the ground floor.
+const AX = { x0: -14.7, x1: 14.5, y0: -24, y1: -14.6, stubW: -8.6, stubE: 9, slab0: 2.85, slab1: 3.3, glass1: 6.4, head1: 7.1, soffit: 7.6, top: 7.8 }
+/** Its walls counter-clockwise from the tower's WSW face round to its SSE face: gallery stub, north-west return and end, south-west front, south-east end and return, stub. */
+const WALL: XY[] = [
+  [AX.stubW, -AP / Math.SQRT1_2 - AX.stubW], [AX.stubW, AX.y1], [AX.x0, AX.y1], [AX.x0, AX.y0],
+  [AX.x1, AX.y0], [AX.x1, AX.y1], [AX.stubE, AX.y1], [AX.stubE, AX.stubE - AP / Math.SQRT1_2],
+]
 
 function build(detail: boolean) {
   const brick = new Part(), dark = new Part(), stone = new Part(), zinc = new Part(), win = new Part(), glass = new Part()
@@ -203,6 +246,8 @@ function build(detail: boolean) {
   for (let k = 0; k < 8; k++) {
     const f = face(k)
     const pier = k === PIER_K
+    // Openings of the two lowest storeys now behind the annex: the whole SSW face, and its neighbours' near ends.
+    const inAnnex = (s: number) => k === 6 || (k === 5 && s > 3)
     const onPier = (s: number, w = 0) => pier && s + w / 2 > PIER_S0 - 0.2 && s - w / 2 < PIER_S1 + 0.2
     // --- The upper zone: pilasters between five window columns, round arches, frieze.
     const zc0 = HB - 16.3, zSpring = HB - 3.45
@@ -245,11 +290,11 @@ function build(detail: boolean) {
       else { f.quad(win, s, 0.95, HB - 24.2, HB - 19.8); f.quad(win, s, 0.95, HB - 30.4, HB - 26.0) }
     }
     // --- Big windows over the ground storey, the string course, the ground storey.
-    for (const s of [-4.4, 0, 4.4]) if (!onPier(s, 1.8)) f.quad(win, s, 1.7, HB - 34.2, HB - 32.2)
+    for (const s of [-4.4, 0, 4.4]) if (!onPier(s, 1.8) && !inAnnex(s)) f.quad(win, s, 1.7, HB - 34.2, HB - 32.2)
     f.block(brick, 0, 12.2, HB - 35.0, HB - 34.7, 0.12)
-    for (const s of [-4.4, 4.4]) if (!onPier(s, 1.8)) f.quad(win, s, 1.5, 1.1, 3.1)
+    for (const s of [-4.4, 4.4]) if (!onPier(s, 1.8) && !inAnnex(s)) f.quad(win, s, 1.5, 1.1, 3.1)
     if (k === 4) f.quad(win, 0, 1.3, 1.1, 3.3) // the terrace door (WNW face, photo -123725438)
-    if (detail) for (const s of [-4.4, 0, 4.4]) if (!onPier(s, 1.8)) f.block(stone, s, 1.9, HB - 34.45, HB - 34.2, 0.12)
+    if (detail) for (const s of [-4.4, 0, 4.4]) if (!onPier(s, 1.8) && !inAnnex(s)) f.block(stone, s, 1.9, HB - 34.45, HB - 34.2, 0.12)
   }
 
   // ===== The stair shaft =====================================================
@@ -388,7 +433,133 @@ function build(detail: boolean) {
     }
   }
 
+  annex()
+
+  // ===== The foot: everything stands LIFT above y = 0, on plain walls =========
+  for (const part of [brick, dark, stone, zinc, win, glass]) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] += LIFT
+  /** A plain wall from y = 0 up to the ground floor, in 1 m strips so the map's ground check finds its foot. */
+  const foot = (part: Part, a: XY, b: XY) => {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L))
+    const at = (i: number, z: number): V3 => [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n, z]
+    for (let i = 0; i < n; i++) poly(part, [at(i, 0), at(i + 1, 0), at(i + 1, LIFT), at(i, LIFT)], [b[1] - a[1], a[0] - b[0], 0])
+  }
+  const o = oct(AP, 0).map(([x, y]) => [x, y] as XY)
+  // Corner i lies between faces i and i + 1. The SSW face is inside the annex, its neighbours partly.
+  for (const k of [0, 1, 2, 3, 4]) foot(dark, o[(k + 7) % 8], o[k])
+  foot(dark, o[4], [AX.stubW, -AP / Math.SQRT1_2 - AX.stubW])
+  foot(dark, [AX.stubE, AX.stubE - AP / Math.SQRT1_2], o[7])
+  {
+    const f = face(PIER_K), at = (s: number, d: number): XY => { const q = f.P(s, 0, d); return [q[0], q[1]] }
+    foot(dark, at(PIER_S0, PIER_D), at(PIER_S1, PIER_D))
+    foot(dark, at(PIER_S1, PIER_D), at(PIER_S1, 0))
+  }
+  for (let i = 0; i < WALL.length - 1; i++) foot(zinc, WALL[i], WALL[i + 1])
+
   return { brick, dark, stone, zinc, win, glass }
+
+  // ===== The annex (way/488832772) ============================================
+  function annex() {
+    const { x0, x1, y0, y1, stubW, stubE, slab0, slab1, glass1, head1, soffit, top } = AX
+    /** The walls of a closed plan between two heights, counter-clockwise from above. */
+    const walls = (part: Part, pts: XY[], z0: number, z1: number, closed = true) => {
+      for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length]
+        poly(part, [[...a, z0], [...b, z0], [...b, z1], [...a, z1]], [b[1] - a[1], a[0] - b[0], 0])
+      }
+    }
+    const rect = (xa: number, ya: number, xb: number, yb: number): XY[] => [[xa, ya], [xb, ya], [xb, yb], [xa, yb]]
+    const flat = (part: Part, pts: XY[], z: number, up: boolean) => poly(part, pts.map((q) => [...q, z] as V3), [0, 0, up ? 1 : -1])
+    /** A box on the ground plan with its top, and its underside if asked. */
+    const box = (part: Part, pts: XY[], z0: number, z1: number, under = false) => {
+      walls(part, pts, z0, z1)
+      flat(part, pts, z1, true)
+      if (under) flat(part, pts, z0, false)
+    }
+    /** A panel on wall i, from u0 to u1 metres along it (left to right from outside). */
+    const panel = (part: Part, i: number, u0: number, u1: number, z0: number, z1: number, d = SO) => {
+      const a = WALL[i], b = WALL[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n: XY = [t[1], -t[0]]
+      const P = (u: number, z: number): V3 => [a[0] + t[0] * u + n[0] * d, a[1] + t[1] * u + n[1] * d, z]
+      poly(part, [P(u0, z0), P(u1, z0), P(u1, z1), P(u0, z1)], [n[0], n[1], 0])
+    }
+    const len = (i: number) => Math.hypot(WALL[i + 1][0] - WALL[i][0], WALL[i + 1][1] - WALL[i][1])
+
+    // The body, its pale frames showing between the panes, joined to the tower by glazed stubs.
+    walls(zinc, WALL, 0, 0.45, false)
+    walls(stone, WALL, 0.45, head1, false)
+    // The low link roof between the parapet and the tower.
+    const c = AP * Math.tan(Math.PI / 8)
+    flat(zinc, [[-9.4, -16.3], [9.5, -16.3], [9.5, -14.7], [stubE, -14.7], [stubE, stubE - AP / Math.SQRT1_2], [c, -AP]], head1, true)
+    flat(zinc, [[-9.4, -16.3], [c, -AP], [-c, -AP], [stubW, -AP / Math.SQRT1_2 - stubW], [stubW, -14.7], [-9.4, -14.7]], head1, true)
+
+    // The floor band between the storeys and the band over the upper glazing.
+    box(stone, rect(x0 - 0.45, y0 - 0.45, x1 + 0.45, y1 + 0.4), slab0, slab1, true)
+    const hd = rect(x0 - 0.12, y0 - 0.12, x1 + 0.12, y1 + 0.12)
+    walls(stone, hd, glass1 + 0.1, head1)
+    flat(stone, hd, glass1 + 0.1, false)
+    // The gallery from the tower's WSW face to the upper storey (photo -123725438).
+    box(stone, [[-10.2, -14.3], [stubW, -14.3], [stubW, -AP / Math.SQRT1_2 - stubW], [-10.2, 10.2 - AP / Math.SQRT1_2]], slab0, slab1, true)
+
+    // Glazing. Bays from photo 041c3a7f (SW) and 10e0dc9b (SE), in metres from the wall's left end.
+    type Bay = [number, number, 'g' | 'l' | 'c'] // glass, dark louvres, closed pale panel
+    const sw: Bay[] = [[0.1, 1.9, 'g'], [1.9, 4.55, 'g'], [4.55, 6.9, 'g'], [6.9, 9.0, 'g'], [9.0, 10.95, 'g'], [10.95, 14.05, 'l'], [14.05, 18.2, 'l'], [18.2, 19.9, 'g'], [19.9, 23.4, 'c'], [23.4, 27.1, 'g'], [27.1, len(3) - 0.1, 'g']]
+    const even = (i: number, n: number): Bay[] => Array.from({ length: n }, (_, j) => [0.1 + ((len(i) - 0.2) * j) / n, 0.1 + ((len(i) - 0.2) * (j + 1)) / n, 'g'])
+    // The south-east return and stub, which no photo shows, stay plain.
+    const bays: Bay[][] = [even(0, 1), even(1, 2), even(2, 4), sw, even(4, 4)]
+    const g = 0.09 // half a frame
+    const glaze = (i: number, list: Bay[]) => {
+      for (const [a, b, kind] of list) {
+        for (const [z0, z1, low] of [[0.55, slab0 - 0.1, true], [slab1 + 0.12, glass1, false]] as [number, number, boolean][]) {
+          const part = kind === 'l' ? zinc : kind === 'c' && !low ? null : win
+          if (!part) continue
+          panel(part, i, a + g, b - g, z0, z1)
+          // Detail: the transoms that cut the upper panes in three and the lower in two.
+          if (detail) for (const q of low ? [0.62] : [1 / 3, 2 / 3]) { const z = z0 + (z1 - z0) * q; panel(stone, i, a + g, b - g, z - 0.035, z + 0.035, SO * 2) }
+        }
+        if (detail && kind === 'c') for (const z of [slab1 + 0.12, glass1]) panel(zinc, i, a + g, b - g, z - 0.05, z + 0.05)
+      }
+    }
+    bays.forEach((list, i) => glaze(i, list))
+
+    // The roof: a thin plate far out past the walls, its soffit sloping up to the edge, a pale rim round the planted field.
+    const n = -15.9, wE = 9.4, wW = -9.3, [rx0, ry0, rx1, ry1] = [-16.4, -25.0, 16.0, -12.5]
+    const A: XY[] = [[rx0, ry0], [rx1, ry0], [rx1, ry1], [wE, ry1], [wE, n], [wW, n], [wW, ry1], [rx0, ry1]]
+    const edge = top - 0.15
+    const yh = y1 + 0.12
+    const sof = (a: V3, b: V3, c2: V3, d: V3) => poly(zinc, [a, b, c2, d], [0, 0, -1])
+    const h = (q: XY): V3 => [...q, head1], e = (q: XY): V3 => [...q, soffit]
+    sof(e(A[0]), e(A[1]), h(hd[1]), h(hd[0]))
+    sof(e(A[1]), e(A[2]), h(hd[2]), h(hd[1]))
+    sof(e(A[7]), e(A[0]), h(hd[0]), h(hd[3]))
+    sof(e(A[2]), e(A[3]), [wE, yh, head1], h(hd[2]))
+    sof(e(A[6]), e(A[7]), h(hd[3]), [wW, yh, head1])
+    // The plate's edge, and the notch that leaves the tower free.
+    walls(zinc, [A[0], A[1], A[2], A[3]], soffit, edge, false)
+    walls(zinc, [A[6], A[7], A[0]], soffit, edge, false)
+    walls(stone, [A[0], A[1], A[2], A[3]], edge, top, false)
+    walls(stone, [A[6], A[7], A[0]], edge, top, false)
+    poly(stone, [[wE, ry1, top], [wE, ry1, soffit], [wE, yh, head1], [wE, n, head1], [wE, n, top]], [-1, 0, 0])
+    poly(stone, [[wW, ry1, top], [wW, ry1, soffit], [wW, yh, head1], [wW, n, head1], [wW, n, top]], [1, 0, 0])
+    walls(stone, [A[4], A[5]], head1, top, false)
+    // The rim, 2 m wide and 0.5 m along the notch, and the planted field inside it.
+    const I: XY[] = [[rx0 + 2, ry0 + 2.3], [rx1 - 2, ry0 + 2.3], [rx1 - 2, ry1 - 2], [wE + 0.5, ry1 - 2], [wE + 0.5, n - 0.5], [wW - 0.5, n - 0.5], [wW - 0.5, ry1 - 2], [rx0 + 2, ry1 - 2]]
+    for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; flat(stone, [A[i], A[j], I[j], I[i]], top, true) }
+    const field = top - 0.25
+    for (let i = 0; i < 8; i++) { const a = I[(i + 1) % 8], b = I[i]; poly(stone, [[...a, field], [...b, field], [...b, top], [...a, top]], [b[1] - a[1], a[0] - b[0], 0]) }
+    flat(zinc, [I[0], I[1], [I[1][0], n - 0.5], [I[0][0], n - 0.5]], field, true)
+    flat(zinc, [[I[3][0], n - 0.5], [I[1][0], n - 0.5], I[2], I[3]], field, true)
+    flat(zinc, [[I[0][0], n - 0.5], [I[6][0], n - 0.5], I[6], I[7]], field, true)
+
+    if (detail) {
+      // The plant box and the skylight slot in the south-east rim (orthophotos 2012-2026).
+      box(stone, rect(10.6, -16.9, 12.8, -15.5), field, top + 0.35)
+      flat(glass, rect(14.6, -20.4, 15.1, -15.2), top + SO, true)
+      // The gallery's railing.
+      const y2 = 10.2 - AP / Math.SQRT1_2
+      walls(zinc, rect(-10.2, -14.3, -10.12, y2), slab1 + 0.97, slab1 + 1.05)
+      flat(zinc, rect(-10.2, -14.3, -10.12, y2), slab1 + 1.05, true)
+      for (let y = -14.3; y < y2 - 0.1; y += 0.7) walls(zinc, rect(-10.2, y, -10.14, y + 0.06), slab1, slab1 + 0.97)
+    }
+  }
 }
 
 // ===== Materials ============================================================
