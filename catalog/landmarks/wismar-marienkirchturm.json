@@ -1,0 +1,18 @@
+{
+  "id": "wismar-marienkirchturm",
+  "name": "St.-Marien-Kirchturm",
+  "model": "wismar-marienkirchturm",
+  "place": "wismar",
+  "wikidata": "Q2320908",
+  "lng": 11.462853,
+  "lat": 53.891197,
+  "bearing": 5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/91845321",
+    "way/688045891",
+    "way/688045892",
+    "way/688203370"
+  ]
+}
