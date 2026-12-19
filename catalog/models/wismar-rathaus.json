@@ -1,0 +1,118 @@
+{
+  "id": "wismar-rathaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "neoclassical",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/wismar-rathaus.detail.glb",
+  "detailZoom": 16,
+  "description": "Wismar's long white neoclassical town hall of 1817-1819 by Johann Georg Barca on the north side of the market square, with gabled end blocks and a four-column portico.",
+  "references": [
+    {
+      "title": "MKr14822 Rathaus Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:MKr14822_Rathaus_Wismar.jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Town hall of Wismar (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_hall_of_Wismar_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar 2010-by-RaBoe-021",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_2010-by-RaBoe-021.jpg",
+      "author": "© Ra Boe / Wikipedia Create the proper attribution for your usage by clicking on this button! This file is licensed under the Creative Commons Attribution-Share Alike 3.0 Germany license.Attribution: Ra Boe / Wikipedia You are free: to share – to copy, distribute and transmit the work to remix – to adapt the work Under the following conditions: attribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. share alike – If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original.https://creativecommons.org/licenses/by-sa/3.0/de/deed.enCC BY-SA 3.0 deCreative Commons Attribution-Share Alike 3.0 detruetrue Internet: Titel Foto: Ra Boe / Wikipedia, Original; Lizenz: CC by-sa 3.0 Print: Titel Foto: Ra Boe / Wikipedia, Lizenz: CC by-sa 3.0 I have published this image as author Ra Boe under the \"CC-BY-SA-3.0\" in Wikipedia. This means that free, commercial usage outside of Wikipedia is permitted under the following licence terms: Online media: The author \" RaBoe/Wikipedia \" is named A weblink to the original image is provided: //commons.wikimedia.org/wiki/File:Wismar_2010-by-RaBoe-021.jpg A copy of, or the Uniform Resource Identifier (https://creativecommons.org/licenses/by-sa/3.0/de/legalcode) for, this License with every copy Print media: The author \" RaBoe/Wikipedia\" is named A copy of, or the Uniform Resource Identifier (https://creativecommons.org/licenses/by-sa/3.0/de/legalcode) for, this License with every copy Please send me a specimen copy or the URL of the website where the image is used. Please write an email to raboe001-at-web.de, if you need the image in a higher resolution need my postal address for sending a specimen copy have further questions about the terms of the licence PS: In case of refusal of the above terms the author reserves the right to take legal action. This license and the rights granted hereunder will terminate automatically upon any breach by you of the terms of this license. In this case the author reserves to demand declaration to cease and desist, and compensation (according to the MFM fee references currently in force). Any of the above conditions can be waived if you get permission from the copyright holder. Foto selbst aufgenommen mit Nikon-D50: Objektiv Tamron 18 - 250 mmvon Wikipedia-User: Ra Boe This photo was taken with an Nikon-D50:, Objective Tamron 18 - 250 mm by Wikipedia user: Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar Rathaus 2010-01-26 085",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Rathaus_2010-01-26_085.jpg",
+      "author": "Niteshift (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Rathaus 2010-01-26 083",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Rathaus_2010-01-26_083.jpg",
+      "author": "Niteshift (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Rathaus 2010-01-26 084",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Rathaus_2010-01-26_084.jpg",
+      "author": "Niteshift (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2012.02.26.111602 Rathaus Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.111602_Rathaus_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "Town hall of Wismar (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_hall_of_Wismar_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aerial image of Wismar (view from the south)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Wismar_(view_from_the_south).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Wismar.jpg",
+      "author": "FrankBothe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9240",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9240.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Bare-earth model, 1 m (DGM)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-rathaus.glb",
+  "source": "generators/wismar-rathaus.ts"
+}
