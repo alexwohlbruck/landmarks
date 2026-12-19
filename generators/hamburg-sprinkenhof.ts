@@ -68,7 +68,7 @@
  *   those numbers are used, not the model's shape.
  * - LGV Hamburg true orthophoto 2024, 20 cm (DOP Zeitreihe belaubt),
  *   dl-de/by-2-0: plan, roof colours, the setback line on the cube, the
- *   glass roof, the round tower, the courtyard infill.
+ *   glass roof, the round tower and the half-round stair.
  * - LGV Hamburg orthophotos 2012-2026, 20 cm and finer (DOP Zeitreihe belaubt
  *   and unbelaubt), dl-de/by-2-0: the west court's roof. 2022 and 2025 show
  *   its folds, bars and metal strip best; the lines are traced from 2025.
@@ -139,9 +139,8 @@
  *   and the fold's 0.85 m are inferred: no photo found shows it from the
  *   side. That the thin pale lines are ridges and the broad dark ones gutters
  *   is read from the orthophotos' light.
- * - Invented or unseen: the courtyard fronts' window layout and the infill
- *   in the middle court (seen only from above), the side walls in the
- *   passages.
+ * - Invented or unseen: the courtyard fronts' window layout, the side walls
+ *   in the passages.
  * - Night: windows and shops lit; no floodlighting seen in photos, so the
  *   pale eaves, frames and frieze stay dark, and so does the glass roof.
  */
@@ -526,8 +525,8 @@ function build(detail: boolean) {
     })
   }
 
-  // ----- the middle courtyard: the half-round stair on its south side, a low
-  // infill at its north end
+  // ----- the middle courtyard: the half-round stair on its south side; the rest
+  // is open paving (orthophotos 2024, 2025)
   {
     const n = detail ? 12 : 7, cx = 27.4, R = 5.2, cy = -12.4, z1 = CUBE + 0.9
     const pts: XY[] = Array.from({ length: n + 1 }, (_, i) => [cx + R * Math.cos(Math.PI * i / n), cy + R * Math.sin(Math.PI * i / n)])
@@ -542,7 +541,6 @@ function build(detail: boolean) {
     })
     cap(green, r, z1)
   }
-  box(roof, brick, [[15, 14], [31, 14.5], [31, 24], [15, 23.5]], -LIFT, 4.5)
 
   // ----- round stair tower where the west block meets the south-west wing
   {
