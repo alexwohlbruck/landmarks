@@ -15,16 +15,18 @@
  * What makes it St. Petri, and how each is drawn
  * 1. The square brick west tower, 55 m to its cornice, with the tall west
  *    window, the round-headed belfry openings, and the four clock gables
- *    (dials on each) whose crossing roofs carry
- * 2. the tall octagonal copper spire to 132 m, dark grey-brown today
+ *    (dials on each) whose crossing roofs carry the spire; the gabled main
+ *    portal under the west window, two smaller ones under the aisle windows.
+ * 2. The tall octagonal copper spire to 132 m, dark grey-brown today
  *    (photos 2018-2023), with its portholes near the top and the gilt
  *    ball and vane.
  * 3. The hall church's huge dark slate roof (eaves 22.5 m, ridge 37.5 m),
  *    a brick gable at the west front, a hip to the east.
  * 4. The south front of four steep brick gables (Zwerchgiebel) over the
  *    outer south aisle, each with pinnacles and light green copper copings,
- *    tall Gothic windows between buttresses, and the two sandstone porches
- *    with three arches each; four lower gables on the north side.
+ *    tall Gothic windows between buttresses, and the two sandstone porches,
+ *    each a wide middle arch between two narrow ones; four lower gables on
+ *    the north side.
  * 5. The staggered three-apse east end: the polygonal choir under its own
  *    hipped roof, the two polygonal side chapels.
  *
@@ -72,6 +74,13 @@
  *   roofs, the porches' arches, the clock dials (3.6 m), the portholes.
  * - Colours sampled from the photos: a deep red-brown brick, dark slate,
  *   the spire's dark grey-brown copper, light green copings and caps.
+ * - Ground: the map's terrain rises up to 4.9 m towards the choir (the north-
+ *   east corner), though the real streets are nearly level. The church is
+ *   built from the street at the west front, LIFT (0.45 m) above the
+ *   lowest drawn ground, so the west portals and the south porches stand
+ *   free to their feet. The east end sinks up to 4.5 m: only plain wall
+ *   is hidden, the choir's window sills and stone course stay clear.
+ *   Raising the church to free the apse would put every door on a plinth.
  * - Night: the walls and tower are floodlit to the clock gables; the spire
  *   and roofs stay dark; windows glow faintly.
  */
@@ -112,7 +121,7 @@ function ground(x: number, y: number) {
 const BODY: XY[] = [
   [-29.7, -11.2], [-19.2, -11.2], [-19.2, -14.7], [-15.1, -14.7], [-15.1, -19.1], [20.1, -19.1],
   [20.1, -14.5], [23.9, -11.8], [25.2, -5.4], [25.2, -3.6], [28.7, -3.6], [33.4, 0.4], [33.6, 5.8],
-  [29.2, 9.5], [25.1, 9.8], [23.9, 14.1], [22.3, 17.2], [18.8, 17.5], [-29.7, 17.3],
+  [29.2, 9.5], [25.1, 9.8], [23.9, 14.1], [22.3, 17.2], [18.8, 17.3], [-29.7, 17.3],
 ]
 const GMIN = Math.min(...BODY.map(([x, y]) => ground(x, y)))
 /** Heights are above the street at the west front; the lowest ground under the walls is z = 0. */
@@ -199,8 +208,8 @@ function build(detail: boolean) {
     const pointed = (s: number, w: number, spring: number, d: number, n: number): V3[] => {
       const R = w, pts: V3[] = []
       for (let i = 0; i <= 2 * n; i++) {
-        const x = s - w / 2 + w * i / (2 * n), c = x <= s ? s + w / 2 : s - w / 2
-        pts.push(P(x, spring + Math.sqrt(Math.max(0, R * R - (x - c) ** 2)), d))
+        const u = (Math.min(i, 2 * n - i) / n) * Math.PI / 3, sg = i <= n ? -1 : 1 // even steps along each 60 degree arc
+        pts.push(P(s + sg * (R * Math.cos(u) - w / 2), spring + R * Math.sin(u), d))
       }
       return pts
     }
@@ -254,7 +263,34 @@ function build(detail: boolean) {
       lancet(win, s, w, h0, spring, 0.06)
       tracery(s, w, h0, spring, lights)
     }
-    return { L, t, out, P, N, quad, pointed, lancet, arched, disc, block, tracery, big }
+    /**
+     * A gabled brick portal standing D proud of the wall: a pointed opening
+     * `w` wide, doors to its springing under a glazed head, `g` wide, its
+     * gable from `hb` to `ht` with a sandstone coping.
+     */
+    const portal = (s: number, w: number, spring: number, g: number, hb: number, ht: number) => {
+      const D = 0.7, n = detail ? 6 : 3, arc = pointed(s, w, spring, D, n), in0 = pointed(s, w, spring, 0.14, n)
+      poly(brick, [P(s - g / 2, hb, D), P(s - g / 2, spring, D), ...arc.slice(0, n + 1), P(s, ht, D)], N)
+      poly(brick, [P(s + g / 2, hb, D), P(s, ht, D), ...arc.slice(n), P(s + g / 2, spring, D)], N)
+      for (const sg of [-1, 1]) {
+        const a = s + sg * w / 2, b = s + sg * g / 2
+        poly(brick, [P(a, 0, D), P(b, 0, D), P(b, spring, D), P(a, spring, D)], N)
+        poly(brick, [P(b, 0, 0), P(b, 0, D), P(b, hb, D), P(b, hb, 0)], [t[0] * sg, t[1] * sg, 0])
+        poly(brick, [P(a, 0, 0.14), P(a, 0, D), P(a, spring, D), P(a, spring, 0.14)], [-t[0] * sg, -t[1] * sg, 0])
+        // The coping: a raking band on the front, and its top back to the wall.
+        poly(stone, [P(b, hb - 0.35, D + 0.1), P(b, hb, D + 0.1), P(s, ht, D + 0.1), P(s, ht - 0.5, D + 0.1)], N)
+        poly(stone, [P(b, hb, 0), P(b, hb, D + 0.1), P(s, ht, D + 0.1), P(s, ht, 0)], [t[0] * sg, t[1] * sg, 1])
+      }
+      for (let k = 0; k < arc.length - 1; k++) {
+        const c = P(s, spring, 0)
+        poly(brick, [arc[k], arc[k + 1], in0[k + 1], in0[k]], [c[0] - arc[k][0], c[1] - arc[k][1], c[2] - arc[k][2] - 0.1])
+      }
+      quad(spire, s, w, 0, spring, 0.14)
+      poly(win, in0, N)
+      block(stone, s, w, spring - 0.15, spring + 0.1, 0.24)
+      if (detail) { block(stone, s, 0.16, 0, spring + w * 0.5, 0.22, null); block(stone, s, 0.35, ht - 0.2, ht + 0.8, D + 0.12) }
+    }
+    return { L, t, out, P, N, quad, pointed, lancet, arched, disc, block, tracery, big, portal }
   }
 
   // ===== Walls ==============================================================
@@ -266,17 +302,21 @@ function build(detail: boolean) {
   // The eaves' green gutter line and a sandstone plinth course in the detail model.
   if (detail) BODY.forEach((a, i) => {
     const b = BODY[(i + 1) % BODY.length], f = face(a, b)
-    f.quad(green, f.L / 2, f.L, EAVE - 0.35, EAVE, 0.12)
-    f.quad(stone, f.L / 2, f.L, 2.2, 2.5, 0.08)
+    if (i < BODY.length - 1) f.quad(green, f.L / 2, f.L, EAVE - 0.35, EAVE, 0.12) // the west front runs on into its gable
+    const h = (a[0] + b[0]) / 2 > 19.5 ? 4.9 : 2.2 // it runs higher round the choir and the chapels (External view 05)
+    f.quad(stone, f.L / 2, f.L, h, h + 0.3, 0.08)
   })
 
   // ===== Roofs ==============================================================
   // The main roof: a brick gable at the west front, a hip to the east.
   {
     const x0 = -29.7, x1 = 19.0, yS = -9.2, yN = 17.5, hw = (yN - yS) / 2, xr = x1 - hw * 0.9
-    poly(slate, [[x0 - 0.3, yS - 0.3, EAVE], [x1 + 0.3, yS - 0.3, EAVE], [xr, RY, RIDGE], [x0 - 0.3, RY, RIDGE]], [0, -1, 1])
-    poly(slate, [[x0 - 0.3, yN + 0.3, EAVE], [x0 - 0.3, RY, RIDGE], [xr, RY, RIDGE], [x1 + 0.3, yN + 0.3, EAVE]], [0, 1, 1])
+    poly(slate, [[x0, yS - 0.3, EAVE], [x1 + 0.3, yS - 0.3, EAVE], [xr, RY, RIDGE], [x0, RY, RIDGE]], [0, -1, 1])
+    poly(slate, [[x0, yN + 0.3, EAVE], [x0, RY, RIDGE], [xr, RY, RIDGE], [x1 + 0.3, yN + 0.3, EAVE]], [0, 1, 1])
     poly(slate, [[x1 + 0.3, yS - 0.3, EAVE], [x1 + 0.3, yN + 0.3, EAVE], [xr, RY, RIDGE]], [1, 0, 1])
+    // The overhang past the west gable stops at the tower.
+    const onRoof = (y: number) => RIDGE - (RIDGE - EAVE) * Math.abs(y - RY) / (hw + 0.3)
+    for (const [p, q] of [[yS - 0.3, TY - TH], [TY + TH, yN + 0.3]]) poly(slate, [[x0 - 0.3, p, onRoof(p)], [x0, p, onRoof(p)], [x0, q, onRoof(q)], [x0 - 0.3, q, onRoof(q)]], [0, 0, 1])
     poly(brick, [[x0, yS, EAVE], [x0, yN, EAVE], [x0, RY, RIDGE]], [-1, 0, 0])
     poly(brick, [[x0, yS, EAVE], [x0, yN, EAVE], [x0, RY, RIDGE]], [1, 0, 0])
     if (detail) {
@@ -291,7 +331,9 @@ function build(detail: boolean) {
     }
     // The west front's raking copings in green.
     const f = face([x0, yS], [x0, yN])
-    for (const [p, q] of [[[yS, EAVE], [RY, RIDGE]], [[RY, RIDGE], [yN, EAVE]]] as [number, number][][]) {
+    // They stop at the tower, whose openings they would cross.
+    const at = (y: number): [number, number] => [y, RIDGE - (RIDGE - EAVE) * Math.abs(y - RY) / hw]
+    for (const [p, q] of [[[yS, EAVE], at(TY - TH)], [at(TY + TH), [yN, EAVE]]] as [number, number][][]) {
       const s0 = p[0] - yS, s1 = q[0] - yS
       poly(green, [f.P(s0, p[1], 0.25), f.P(s1, q[1], 0.25), f.P(s1, q[1] + 0.4, 0.25), f.P(s0, p[1] + 0.4, 0.25)], [-1, 0, 0])
     }
@@ -325,10 +367,6 @@ function build(detail: boolean) {
   }
   SBAYS.forEach(([x0, x1]) => crossGable(x0, x1, SOUTH, -1.4, EAVE, 31.5, true))
   NBAYS.forEach(([x0, x1]) => crossGable(x0, x1, NORTH, 10.0, EAVE, 29.0, true))
-  // A lean-to over the set-back south-west bays.
-  poly(slate, [[-29.7, -11.5, EAVE - 3], [-15.1, -11.5, EAVE - 3], [-15.1, -9.0, EAVE + 0.2], [-29.7, -9.0, EAVE + 0.2]], [0, -1, 1])
-  poly(slate, [[-19.2, -15.0, EAVE - 3], [-15.1, -15.0, EAVE - 3], [-15.1, -11.5, EAVE - 3], [-19.2, -11.5, EAVE - 3]], [0, 0, 1])
-
   /** Hipped roofs over convex rings: each edge's plane, clipped where another edge's is nearer. */
   function envelopeRoof(part: Part, ring: XY[], eave: number, slope: number, skip: number[] = []) {
     const n = ring.length
@@ -391,21 +429,17 @@ function build(detail: boolean) {
       const p = face([x0, SOUTH - 2.0], [x1, SOUTH - 2.0])
       prism(brick, rect(x0, x1, SOUTH - 2.0, SOUTH), 0, 6.0, stone)
       p.quad(stone, w / 2, w, 0, 6.0, 0.06)
-      // Three open arches on slender piers (dark recesses), their archivolts,
-      // a blind-arcade frieze above, piers rising into small pinnacles.
-      const aw = w / 3 - 0.6, n = detail ? 6 : 4
-      for (let i = 0; i < 3; i++) {
-        const c = w * (i + 0.5) / 3
-        p.lancet(spire, c, aw, 0, 3.0, 0.12)
-        const o = p.pointed(c, aw + 0.5, 3.0, 0.14, n), q = p.pointed(c, aw, 3.0, 0.14, n)
+      // A wide middle arch between two narrow ones on slender piers (dark
+      // recesses), their archivolts, the glazed door in the middle.
+      const n = detail ? 6 : 4
+      for (const [c, aw, sp] of [[0.17 * w, 0.2 * w, 2.9], [0.5 * w, 0.36 * w, 2.9], [0.83 * w, 0.2 * w, 2.9]]) {
+        p.lancet(spire, c, aw, 0, sp, 0.12, n)
+        const R = 0.22, o = p.pointed(c, aw + 2 * R, sp, 0.2, n), q = p.pointed(c, aw, sp, 0.2, n)
         for (let k = 0; k < o.length - 1; k++) poly(stone, [o[k], o[k + 1], q[k + 1], q[k]], p.N)
-        if (detail) for (let j = 0; j < 3; j++) p.arched(spire, c - aw / 3 + j * aw / 3, 0.42, 5.0, 5.45, 0.12, 4)
       }
-      p.quad(stone, w / 2, w, 5.85, 6.05, 0.2)
-      for (let i = 0; i <= 3; i++) {
-        p.block(stone, w * i / 3, 0.45, 0, 6.6, 0.3)
-        if (detail || i === 0 || i === 3) { const t = p.P(w * i / 3, 0, 0.15); pinnacle(t[0], t[1], 6.6, 8.0, 0.2, 0.6) }
-      }
+      p.lancet(win, 0.5 * w, 1.5, 0, 2.3, 0.2, n)
+      p.block(stone, w / 2, w, 5.8, 6.1, 0.22)
+      for (const [at, pw] of [[0, 0.6], [0.295, 0.3], [0.705, 0.3], [1, 0.6]]) p.block(stone, w * at, pw, 0, at % 1 ? 2.9 : 6.1, 0.34)
       for (const [a0, b0] of [[[x0, SOUTH], [x0, SOUTH - 2.0]], [[x1, SOUTH - 2.0], [x1, SOUTH]]] as XY[][]) {
         const sd = face(a0, b0)
         sd.lancet(spire, 1.0, 1.1, 0, 2.8, 0.06)
@@ -422,7 +456,7 @@ function build(detail: boolean) {
     const fSW = face([-29.7, -11.2], [-19.2, -11.2])
     fSW.big(5.2, 3.4, 6, 13.5, 2)
   }
-  for (const y of [-5.6, 12.4]) fW.big(17.3 - y, 3.6, 6.5, 15.5, 3)
+  for (const y of [-5.6, 12.4]) { fW.big(17.3 - y, 3.0, 6.9, 15.5, 3); fW.portal(17.3 - y, 2.0, 2.0, 3.6, 2.7, 5.8) }
   // North: one tall window per bay.
   NBAYS.forEach(([x0, x1]) => { const s = 18.8 - (x0 + x1) / 2; fN.big(s, 4.2, 7.0, 16.3, 3) })
   {
@@ -475,10 +509,9 @@ function build(detail: boolean) {
       for (const sg of [-1, 1]) f.lancet(spire, c + sg * 3.3, 0.7, GE + 0.8, GE + 3.0, 0.06)
     }
     if (k === 3) {
-      // The west front: the tall window, the portal, the statue niches.
-      f.big(c, 3.6, 6.0, 18.0, 3)
-      f.lancet(stone, c, 4.6, 0, 3.6, 0.12)
-      f.lancet(spire, c, 3.4, 0, 3.0, 0.18)
+      // The west front: the tall window above the gabled main portal, the statue.
+      f.big(c, 3.0, 9.0, 18.0, 3)
+      f.portal(c, 3.4, 2.9, 5.6, 3.6, 8.2)
       if (detail) { f.block(brick, c, 0.8, 23, 28.5, 0.5); f.block(spire, c, 0.6, 22, 23, 0.6) }
     }
   })

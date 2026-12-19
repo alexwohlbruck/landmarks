@@ -70,8 +70,11 @@
  *   the turret, dormers and bay roof today, and dark grey slate on the roof.
  * - The NNW front is in no photo: its windows repeat the SSE front's.
  * - Ground: the map's terrain here is smoothed over the canals and rises
- *   about 2 m towards the tip, so the tip block and the annex's foot sink
- *   into it; the real quay is level. y = 0 is the quay.
+ *   about 3 m towards the tip, though the real quay is level. Everything is
+ *   built from the quay, LIFT = 2.4 m above y = 0, and the brick walls run on
+ *   down to y = 0: on the low WSW side the house shows up to 2.4 m of bare
+ *   brick base, as its quay wall does in the fleet. All windows and the
+ *   annex's door clear the drawn ground. Heights below are above the quay.
  * - Night: the house is floodlit in the 2016 photos (Batz); the walls and
  *   turret carry _FLOODLIGHT, windows glow, the roof stays dark. Doubt: the
  *   lighting was switched off in November 2022; whether it is back on is
@@ -89,6 +92,9 @@ const YN = (x: number) => 7.66 + (x - XW) * (-2.68 / 11.38) // the NNW front
 const HOUSE: XY[] = [[XW, YS(XW)], [XE, YS(XE)], [XE, YN(XE)], [XW, YN(XW)]]
 const ANNEX: XY[] = [[XE, YS(XE)], [11.9, -7.41], [11.96, -4.57], [12.11, 1.49], [XE, YN(XE)]]
 const TIP: XY[] = [[11.9, -7.55], [19.2, -7.6], [19.24, -4.72], [11.96, -4.57]]
+
+/** The quay above y = 0, the lowest drawn ground (see Ground in the header). */
+const LIFT = 2.4
 
 const EAVE = 11.6, DECK = 16.4, SLOPE = 1.15
 const TX = -3.9, TY = YN(-3.9) + 0.1, TR = 1.4 // the turret
@@ -194,7 +200,8 @@ function build(detail: boolean) {
       // The dark glazed bands of the brickwork, every few courses.
       for (let h = 0.6; h < 10.4; h += 0.95) f.quad(slate, f.L / 2, f.L - 0.02, h, h + 0.2, 0.06)
       // A granite plinth.
-      f.block(render, f.L / 2, f.L + 0.1, 0, 0.6, 0.12)
+      f.block(render, f.L / 2, f.L + 0.1, 0.02, 0.6, 0.12)
+      poly(render, [f.P(-0.05, 0.02, 0), f.P(f.L + 0.05, 0.02, 0), f.P(f.L + 0.05, 0.02, 0.12), f.P(-0.05, 0.02, 0.12)], [0, 0, -1])
     }
   }
   // SSE front: three bays (photo 2971); s runs west to east.
@@ -360,7 +367,7 @@ function build(detail: boolean) {
     // Its windows: two pairs over the ground floor, two in the gable, the wide shuttered door.
     for (const s of [2.2, 3.3, 5.6, 6.7]) g.quad(win, s, 0.85, 3.0, 4.0)
     for (const s of [3.6, 5.3]) if (detail) { g.quad(win, s, 0.8, 5.0, AE - 0.1); g.quad(win, s, 0.8, AE + 0.15, 5.9) } else g.quad(win, s, 0.8, 5.0, 5.9)
-    g.quad(win, 7.6, 1.6, 0, 2.5)
+    g.quad(win, 7.6, 1.6, 0.02, 2.5)
     if (detail) { g.quad(roof, 7.6 - 1.25, 0.8, 0.05, 2.5, 0.07); g.quad(roof, (8.45 + g.L - 0.03) / 2, g.L - 0.03 - 8.45, 0.05, 2.5, 0.07); g.block(render, g.L / 2, g.L, AE - 0.1, AE + 0.15, 0.1) }
     // The long walls: a row of small windows on each.
     const as = face([XE, YS(XE)], [11.9, -7.41]), an = face([12.11, 1.49], [XE, YN(XE)])
@@ -376,11 +383,14 @@ function build(detail: boolean) {
     prism(brick, rect(4.0, 4.6, -1.1, -0.5), 5.5, 8.4, render)
   }
 
+  // Stand everything on the quay: every point above the ground goes up by
+  // LIFT, so only the walls run down to y = 0.
+  for (const part of [brick, render, slate, copper, win, roof]) for (let i = 1; i < part.pos.length; i += 3) if (part.pos[i] > 1e-4) part.pos[i] += LIFT
   return { brick, render, slate, copper, win, roof }
 }
 
 // ===== Materials ============================================================
-const lit = (share: number) => (p: V3, n: V3) => (n[2] > 0.6 ? 0.1 : p[2] > 13.5 ? 0 : share)
+const lit = (share: number) => (p: V3, n: V3) => (n[2] > 0.6 ? 0.1 : p[2] > 13.5 + LIFT ? 0 : share)
 if (import.meta.main) {
   for (const detail of [false, true]) {
     const m = build(detail)
