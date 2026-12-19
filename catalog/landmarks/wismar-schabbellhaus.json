@@ -1,0 +1,15 @@
+{
+  "id": "wismar-schabbellhaus",
+  "name": "Schabbellhaus",
+  "model": "wismar-schabbellhaus",
+  "place": "wismar",
+  "wikidata": "Q2327176",
+  "lng": 11.4663644,
+  "lat": 53.8950488,
+  "bearing": 349.86,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/96437469"
+  ]
+}

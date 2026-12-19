@@ -1,0 +1,139 @@
+{
+  "id": "wismar-schabbellhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "house",
+    "renaissance",
+    "gable",
+    "brick",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/wismar-schabbellhaus.detail.glb",
+  "detailZoom": 16,
+  "description": "Hinrich Schabbell's Renaissance house of 1569-1571 by Philipp Brandin, now Wismar's history museum: red-painted brick with sandstone orders, a scrolled gable with statues and obelisks facing the Frische Grube canal, two arched portals on Schweinsbrücke and a lower wing along the canal.",
+  "references": [
+    {
+      "title": "Wunderschöne Gotik der Wismarer Hanse",
+      "url": "https://commons.wikimedia.org/wiki/File:Wunderschöne_Gotik_der_Wismarer_Hanse.jpg",
+      "author": "Ellafranziska",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Schabbellhaus 30",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Schabbellhaus_30.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Schabbellhaus 31",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Schabbellhaus_31.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schabbellhaus in Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Schabbellhaus_in_Wismar.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schabbelhaus in Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Schabbelhaus_in_Wismar.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schabbellhaus und Nikolaikirche (48591244076)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schabbellhaus_und_Nikolaikirche_(48591244076).jpg",
+      "author": "Rolf Dietrich Brecher",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Schweinsbruecke 8 in Wismar (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweinsbruecke_8_in_Wismar_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweinsbruecke 8 in Wismar (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweinsbruecke_8_in_Wismar_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-8779",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-8779.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-8808",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-8808.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-8819",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-8819.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar 2010-by-RaBoe-006",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_2010-by-RaBoe-006.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar 2010-by-RaBoe-012",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_2010-by-RaBoe-012.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar 2010-by-RaBoe-013",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_2010-by-RaBoe-013.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Bare-earth model, 1 m (DGM)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-schabbellhaus.glb",
+  "source": "generators/wismar-schabbellhaus.ts"
+}
