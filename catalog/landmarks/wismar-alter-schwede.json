@@ -1,0 +1,15 @@
+{
+  "id": "wismar-alter-schwede",
+  "name": "Alter Schwede",
+  "model": "wismar-alter-schwede",
+  "place": "wismar",
+  "lng": 11.467027,
+  "lat": 53.891309,
+  "bearing": 2.44,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q14477405",
+  "replaces": [
+    "way/88515013"
+  ]
+}
