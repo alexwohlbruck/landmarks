@@ -20,14 +20,19 @@
  * level with the top of the rusticated drum) is the map's.
  *
  * What makes it the Bismarck-Denkmal, and how each is drawn
- * 1. The colossal grey granite Roland: a cubist block of a figure, the
- *    cloak falling straight behind like a monolith, the sword upright in
- *    front with the hands stacked on its pommel at the chest, the bald
- *    head with brow and moustache. Drawn as squarish superellipse lofts
- *    (legs, skirt and torso, head), a crescent-section cloak, limbs for
- *    the arms, boxes for the sword.
- * 2. The two eagles standing at his feet, front left and right, wings
- *    folded like tall shields, heads turned outward.
+ * 1. The colossal grey granite Roland: a cubist block of a figure with
+ *    broad sloping shoulders, the cloak hanging straight behind him like a
+ *    monolith with its thick front edges beside the body, the forearms
+ *    level, both fists stacked on the grip of a broad sword that stands
+ *    before him, belt, flaring plate skirt with the hem arched between the
+ *    legs, knee pieces, and the bald head set almost on the collar, with
+ *    brow, straight nose and drooping walrus moustache. Drawn as closed
+ *    solids whose normals only smooth across shallow edges (solid, seLoft,
+ *    beam), so planes stay planes as in the dressed stone; the head is one
+ *    surface shaped by headRadius.
+ * 2. The two eagles standing at his feet, front left and right, up to his
+ *    thighs: a chest tapering to the talons, the outer wing folded like a
+ *    tall bulging shield, flat-browed heads turned outward.
  * 3. The drum of sixteen short engaged columns under a rounded cap.
  * 4. The round base: the rusticated lower drum (28 m across), two setback
  *    tiers, the upper wall with its cavetto parapet, and the eight pylons in
@@ -61,11 +66,19 @@
  *    19.5, front block top 6.6, corbel rows at 1.7 and 4.0 m; the figure
  *    (pixel rows read by eye, so +-0.5 m): chin 32.3, shoulder line
  *    30.6-31.5, hands about 30-31, cross-guard 29.5, belt 27.6, skirt hem
- *    26.2, eagles' heads 24.2-24.6. Widths estimated at the figure's
+ *    26.2, eagles' heads 24.2-24.6. The panorama looks up
+ *    steeply, so the figure's own heights were read again from the two
+ *    telephoto profiles (KMJ, 40 px/m, and SKopp, 52 px/m, scaled by the
+ *    14.8 m) and averaged with it, above the figure's base at 19.8: chin 12.6,
+ *    shoulder 12.1, pommel 11.0, fists 9.35-10.4, guard 9.2, belt 8.1-8.7,
+ *    skirt hem 5.8 (6.5 between the legs), knees 3.9, eagles 5.4. Widths estimated at the figure's
  *    distance (f/d = 2732/62 = 44 px/m): shoulders with cloak 5.2 m, legs
- *    4.1 m, eagles 7.0 m across, column drum 8.0 m, head 1.5 m. The
- *    figure's depth (cloak) estimated from SKopp's and Wallroth's profiles
- *    and the rear view.
+ *    4.1 m, eagles 7.0 m across, column drum 8.0 m, head 1.5 m, sword
+ *    blade 0.75-0.9 m. Depth from KMJ's profile (camera about 25 degrees
+ *    south of square, judged from the shift between the two eagles):
+ *    sword 2.0 in front of the axis, cloak back 1.9 behind it at the
+ *    shoulders and 2.75 at the hem. The
+ *    back view (Wallroth 001) gives the cloak's width and its folds.
  *  - Colours from the sunlit 2023 and 2026 photos: a warm light-grey
  *    granite for the figure, a slightly warmer grey for the upper base, a
  *    darker weathered grey-brown for the rusticated drum and front block,
@@ -98,6 +111,8 @@
  *    2026): a tribe figure and its pylon, the column drum's keystones.
  *  - Hamburg-bismarck-denkmal-rückenansicht/-seitenansicht-von-
  *    neumeyerstraße.JPG (Roland.h.bueb, CC BY 3.0, 2014): back and side.
+ *  - Hamburg_Bismarck-Denkmal_01_KMJ.jpg (KMJ, CC BY-SA 3.0, 2004): the
+ *    figure's telephoto profile from the south, its depth scale.
  *  - Bismarck-Denkmal_in_Hamburg_von_oben.jpg (Abubiju, CC BY-SA 3.0):
  *    from a tower, the monument above the park.
  * No commercial imagery, no 3D tiles. No look-only sources.
@@ -109,12 +124,16 @@
  *
  * Detail model: chamfered granite courses and a foot course on the lower
  * drum, a string course under the cavetto, jointed column drums and the
- * notched keystones under the cap, the belt and breastplate ridge, ears,
- * the eagles' wing edges and tails, the cloak's long folds, finer tribe
- * figures (hips, bent limbs, a club).
+ * notched keystones under the cap, the rolled coping, the
+ * figure's finer face with eyes, the fingers, the arm plates and cuffs, the
+ * under-skirt, the knee bands, the cloak's long folds, the eagles' brows and
+ * talons, rounder tribe figures.
  *
- * Doubts: the eight tribe figures differ in pose; they are drawn in two
- * alternating poses. The east side of the column drum and the figure's
+ * Doubts: the eight tribe figures all differ in pose. Three poses are drawn:
+ * seen from behind leaning on the stone (the west front's south pylon), one
+ * arm up on a sword (its north pylon), and arms crossed with the chin in the
+ * hand (east side); those three places follow the photos, the other five
+ * repeat the poses. The east side of the column drum and the figure's
  * back are seen only in the 2014 winter photos through trees. Night: the
  * Commons category and searches for "Bismarck-Denkmal Hamburg Nacht" and
  * "... night" found only a painted 1900s postcard (ArmAg's 17:xx photos are
@@ -122,7 +141,7 @@
  */
 import { Part, type V3 } from './mesh'
 import { finish } from './palette'
-import { TAU, boxAt, ellipsoid, lathe, latheHard, limb, place, save, surface, type Layer } from './munich-karlstor'
+import { TAU, add, boxAt, clamp, cross, dot, ellipsoid, lathe, latheHard, len, limb, mul, place, save, sub, unit, type Layer } from './munich-karlstor'
 
 const ID = 'hamburg-bismarck-denkmal'
 const BEARING = 4.5
@@ -130,183 +149,295 @@ const BEARING = 4.5
 /** Point at radius r, angle a (radians from +x, counter-clockwise), height z. */
 const P = (r: number, a: number, z: number): V3 => [r * Math.cos(a), r * Math.sin(a), z]
 
-/** A superellipse ring: half-sizes hx, hy about (cx, cy), exponent e (2 round, higher squarer). */
-function seRing(n: number, hx: number, hy: number, cx: number, cy: number, z: number, e = 3.2): V3[] {
-  return Array.from({ length: n }, (_, i) => {
-    const t = (i / n) * TAU, c = Math.cos(t), s = Math.sin(t)
-    const k = 2 / e
-    return [cx + hx * Math.sign(c) * Math.abs(c) ** k, cy + hy * Math.sign(s) * Math.abs(s) ** k, z] as V3
+// ===== Cut-stone solids ======================================================
+/**
+ * A closed solid from rings of equally many points, fanned shut at both ends
+ * (unless the end rings are already folded shut).
+ * Normals are averaged only between faces that meet at less than `crease`
+ * degrees, so planes stay planes and edges stay edges, as in dressed granite.
+ * The winding follows the solid's own volume.
+ */
+function solid(p: Part, rings: V3[][], crease = 35, fans = true) {
+  const tris: V3[][] = [], n = rings[0].length
+  const mean = (r: V3[]): V3 => mul(r.reduce((s, q) => add(s, q), [0, 0, 0] as V3), 1 / r.length)
+  const push = (a: V3, b: V3, c: V3) => { if (len(cross(sub(b, a), sub(c, a))) > 1e-6) tris.push([a, b, c]) }
+  for (let k = 0; k < rings.length - 1; k++) for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, a = rings[k][i], b = rings[k][j], c = rings[k + 1][j], d = rings[k + 1][i]
+    // split along the shorter diagonal
+    if (len(sub(a, c)) <= len(sub(b, d))) { push(a, b, c); push(a, c, d) } else { push(a, b, d); push(b, c, d) }
+  }
+  const first = rings[0], last = rings[rings.length - 1], c0 = mean(first), c1 = mean(last)
+  if (fans) for (let i = 0; i < n; i++) { const j = (i + 1) % n; push(c0, first[j], first[i]); push(c1, last[i], last[j]) }
+  let vol = 0
+  for (const [a, b, c] of tris) vol += dot(a, cross(b, c))
+  const T = vol < 0 ? tris.map(([a, b, c]) => [a, c, b]) : tris
+  const N = T.map(([a, b, c]) => cross(sub(b, a), sub(c, a)))
+  const key = (q: V3) => q.map((v) => Math.round(v * 2000)).join()
+  const at = new Map<string, number[]>()
+  T.forEach((t, i) => t.forEach((q) => { const k = key(q), l = at.get(k); if (l) l.push(i); else at.set(k, [i]) }))
+  const cos = Math.cos((crease * Math.PI) / 180)
+  T.forEach((t, i) => {
+    const u = unit(N[i])
+    p.tri(t[0], t[1], t[2], undefined, undefined, undefined, t.map((q) => {
+      let s: V3 = [0, 0, 0]
+      for (const j of at.get(key(q))!) if (dot(u, unit(N[j])) >= cos) s = add(s, N[j])
+      return unit(s)
+    }))
   })
 }
 
-/** A closed superellipse loft from rows [z, hx, hy, cx, cy], shut at both ends. */
-function seLoft(p: Part, rows: number[][], n: number, e = 3.2, shutBottom = true) {
-  const grid = rows.map(([z, hx, hy, cx, cy]) => seRing(n, hx, hy, cx, cy, z, e))
-  const last = rows[rows.length - 1], first = rows[0]
-  grid.push(grid[0].map(() => [last[3], last[4], last[0]] as V3))
-  if (shutBottom) grid.unshift(grid[0].map(() => [first[3], first[4], first[0]] as V3))
-  const axis = (q: V3): V3 => {
-    let best = rows[0], bd = Infinity
-    for (const r of rows) { const d = Math.abs(r[0] - q[2]); if (d < bd) { bd = d; best = r } }
-    return [best[3], best[4], q[2]]
-  }
-  surface(p, grid, true, axis)
+/** A level superellipse ring: half-sizes hx, hy about (cx, cy), exponent e (2 round, higher squarer). */
+function seRing(n: number, hx: number, hy: number, cx: number, cy: number, z: number, e = 3.2): V3[] {
+  return Array.from({ length: n }, (_, i) => {
+    const t = ((i + 0.5) / n) * TAU, c = Math.cos(t), s = Math.sin(t), k = 2 / e
+    return [cx + hx * Math.sign(c) * Math.abs(c) ** k, cy + hy * Math.sign(s) * Math.abs(s) ** k, z] as V3
+  })
 }
+/** A loft of superellipse rings from rows [z, hx, hy, cx, cy]. */
+const seLoft = (p: Part, rows: number[][], n: number, e = 3.2, crease = 35) =>
+  solid(p, rows.map(([z, hx, hy, cx, cy]) => seRing(n, hx, hy, cx, cy, z, e)), crease)
 
 /**
- * The cloak: a crescent-section shell behind the figure from the plinth to
- * the shoulders. Rows [z, Ax, Ay, cx, t, Phi]: outer ellipse radii about
- * (cx, 0), thickness t, spanning Phi either side of the back (+x).
+ * A beam through the points: a chamfered box section (eight corners) with
+ * half-width a (level, across the run) and half-height b at each point; `up`
+ * orients the section.
  */
-function cloak(p: Part, rows: number[][], n: number) {
-  const ringAt = (r: number[]): V3[] => {
-    const [z, Ax, Ay, cx, t, Phi] = r
-    const outer: V3[] = [], inner: V3[] = []
+function beam(p: Part, pts: V3[], half: [number, number][], up: V3 = [0, 0, 1], ch = 0.35, crease = 40) {
+  const n = pts.length // ch 0: a plain four-cornered section
+  solid(p, pts.map((q, i) => {
+    const d = unit(sub(pts[Math.min(n - 1, i + 1)], pts[Math.max(0, i - 1)]))
+    const s = unit(cross(d, up)), v = cross(s, d), [a, b] = half[i], c = ch * Math.min(a, b) * 1.4
+    const S: [number, number][] = [[a, -b + c], [a, b - c], [a - c, b], [-a + c, b], [-a, b - c], [-a, -b + c], [-a + c, -b], [a - c, -b]]
+    return (ch === 0 ? [[a, -b], [a, b], [-a, b], [-a, -b]] as [number, number][] : S).map(([x, y]) => add(q, add(mul(s, x), mul(v, y))))
+  }), crease)
+}
+
+// ===== The figure ============================================================
+/**
+ * The cloak: a U-shaped shell of stone hung from the shoulders to the plinth,
+ * open in front, its thick front edges standing either side of the body.
+ * Rows [z, W, xb, xf, t]: half width, back, front edge, thickness.
+ */
+function cloak(p: Part, hi: boolean) {
+  const rows = hi
+    ? [[0, 2.82, 2.75, 0.15, 0.85], [1.2, 2.78, 2.66, 0.14, 0.82], [3, 2.72, 2.5, 0.1, 0.78], [5, 2.67, 2.32, 0.07, 0.75], [7, 2.62, 2.15, 0.05, 0.72], [9, 2.6, 1.98, 0.02, 0.7], [10.4, 2.58, 1.86, 0, 0.68], [11.2, 2.46, 1.76, -0.04, 0.65], [11.7, 2.24, 1.64, -0.08, 0.62], [12.1, 1.9, 1.5, -0.1, 0.6], [12.45, 1.5, 1.28, -0.1, 0.55], [12.72, 1.1, 1.05, -0.02, 0.45]]
+    : [[0, 2.82, 2.75, 0.15, 0.85], [5, 2.67, 2.32, 0.07, 0.75], [10.4, 2.58, 1.86, 0, 0.68], [11.5, 2.34, 1.7, -0.06, 0.62], [12.15, 1.84, 1.48, -0.1, 0.6], [12.72, 1.1, 1.05, -0.02, 0.45]]
+  const n = hi ? 48 : 12, k = 2 / 3.3
+  const ring = ([z, W, xb, xf, t]: number[]): V3[] => {
+    const out: V3[] = [], inn: V3[] = []
     for (let i = 0; i <= n; i++) {
-      const f = -Phi + (2 * Phi * i) / n
-      outer.push([cx + Ax * Math.cos(f), Ay * Math.sin(f), z])
-      inner.push([cx + (Ax - t) * Math.cos(f), (Ay - t) * Math.sin(f), z])
+      const f = -Math.PI / 2 + (Math.PI * i) / n, c = Math.abs(Math.cos(f)) ** k, s = Math.sign(f) * Math.abs(Math.sin(f)) ** k
+      // long folds, deeper towards the hem
+      const a = hi ? 0.05 + 0.2 * (1 - z / 12.72) : 0
+      const w = a * (Math.abs(Math.sin(5.5 * f + 0.25 * Math.sin(z * 0.4))) - 0.5) * Math.min(1, 2.4 * Math.cos(f))
+      out.push([xf + (xb + w - xf) * c, (W + w) * s, z])
+      inn.push([xf + (xb - t - xf) * c, (W - t) * s, z])
     }
-    return [...outer, ...inner.reverse()]
+    return [...out, ...inn.reverse()]
   }
-  const grid = rows.map(ringAt)
-  const top = rows[rows.length - 1]
-  // Shut the top along the crescent's midline.
-  const mids: V3[] = []
-  const [z, Ax, Ay, cx, t, Phi] = top
-  for (let i = 0; i <= n; i++) {
-    const f = -Phi + (2 * Phi * i) / n
-    mids.push([cx + (Ax - t / 2) * Math.cos(f), (Ay - t / 2) * Math.sin(f), z + 0.12])
+  // The mean of a crescent lies in its hollow, so the ends are shut strip by strip.
+  const grid = rows.map(ring), M = 2 * (n + 1)
+  const shut = (r: V3[]): V3[] => r.map((_, i) => mul(add(r[i], r[M - 1 - i]), 0.5))
+  solid(p, [shut(grid[0]), ...grid, shut(grid[grid.length - 1])], 30, false)
+}
+
+/** The head's surface, chin at z = 0, crown at 1.88, looking along phi = 0. */
+function headRadius(phi: number, z: number, hi: boolean): number {
+  const at = (T: [number, number][]) => {
+    for (let i = 1; i < T.length; i++) if (z <= T[i][0]) { const [z0, v0] = T[i - 1], [z1, v1] = T[i]; return v0 + ((v1 - v0) * (z - z0)) / (z1 - z0) }
+    return T[T.length - 1][1]
   }
-  grid.push([...mids, ...[...mids].reverse()])
-  const inside = (q: V3): V3 => {
-    // The midline point of the nearest row at q's angle.
-    let best = rows[0], bd = Infinity
-    for (const r of rows) { const d = Math.abs(r[0] - q[2]); if (d < bd) { bd = d; best = r } }
-    const [, A, B, c, tt] = best
-    const f = Math.atan2(q[1] / (B - tt / 2), (q[0] - c) / (A - tt / 2))
-    return [c + (A - tt / 2) * Math.cos(f), (B - tt / 2) * Math.sin(f), q[2]]
+  const F = at([[0, 0.5], [0.1, 0.78], [0.25, 0.86], [0.42, 0.8], [0.55, 0.86], [0.8, 0.86], [1.1, 0.85], [1.28, 0.89], [1.45, 0.86], [1.6, 0.74], [1.74, 0.52], [1.82, 0.28], [1.88, 0.04]])
+  const B = at([[0, 0.6], [0.4, 0.68], [0.9, 0.9], [1.3, 0.94], [1.55, 0.8], [1.74, 0.52], [1.82, 0.28], [1.88, 0.04]])
+  const S = at([[0, 0.36], [0.12, 0.5], [0.4, 0.62], [0.8, 0.66], [1.25, 0.7], [1.48, 0.63], [1.66, 0.47], [1.8, 0.25], [1.88, 0.04]])
+  const c = Math.cos(phi), s = Math.sin(phi), e = 2.35, X = c > 0 ? F : B
+  let r = 1 / ((Math.abs(c) / X) ** e + (Math.abs(s) / S) ** e) ** (1 / e)
+  const g = (v: number, w: number) => Math.exp(-((v / w) ** 2)), a = Math.abs(phi)
+  const ramp = (v: number, v0: number, v1: number) => clamp((v - v0) / (v1 - v0), 0, 1)
+  r += 0.27 * g(a, 0.15) * (z > 0.78 ? 1 - 0.65 * ramp(z, 0.8, 1.18) - 0.35 * ramp(z, 1.18, 1.32) : ramp(z, 0.64, 0.76)) // nose
+  r -= 0.17 * g(a - 0.42, 0.17) * g(z - 1.1, 0.11) // eye sockets
+  if (hi) r += 0.08 * g(a - 0.4, 0.09) * g(z - 1.08, 0.05) // eyes
+  r += 0.07 * ramp(0.72 - a, 0, 0.4) * g(z - (1.3 - 0.14 * a * a), z > 1.3 ? 0.16 : 0.06) // brow
+  r -= 0.05 * g(a, 0.28) * g(z - 0.42, 0.045) // mouth
+  r += 0.06 * g(a, 0.3) * g(z - 0.2, 0.1) // chin
+  return r
+}
+function head(p: Part, hi: boolean, C: V3) {
+  const half = hi ? [0, 0.07, 0.15, 0.24, 0.33, 0.42, 0.52, 0.63, 0.76, 0.92, 1.12, 1.35, 1.6, 1.9, 2.25, 2.65] : [0, 0.19, 0.42, 0.66, 1.0, 1.55, 2.25]
+  const ph = [...half, Math.PI, ...half.slice(1).reverse().map((v) => -v)]
+  const zs = hi ? [0, 0.05, 0.12, 0.2, 0.28, 0.36, 0.41, 0.46, 0.51, 0.56, 0.61, 0.66, 0.71, 0.76, 0.8, 0.88, 0.95, 1.01, 1.06, 1.11, 1.16, 1.21, 1.26, 1.31, 1.37, 1.47, 1.58, 1.69, 1.78, 1.84, 1.88] : [0, 0.16, 0.42, 0.56, 0.66, 0.79, 1.1, 1.28, 1.46, 1.66, 1.8, 1.88]
+  solid(p, zs.map((z) => ph.map((f) => { const r = headRadius(f, z, hi); return [C[0] - r * Math.cos(f), C[1] + r * Math.sin(f), C[2] + z] as V3 })), hi ? 42 : 34)
+  // The walrus moustache, thick under the nose and drooping past the mouth's corners.
+  for (const s of [-1, 1]) {
+    const q = (f: number, z: number, d: number): V3 => { const r = headRadius(f, z, hi) + d; return [C[0] - r * Math.cos(f), C[1] + s * r * Math.sin(f), C[2] + z] }
+    beam(p, hi ? [q(-0.03, 0.66, 0.04), q(0.2, 0.64, 0.05), q(0.42, 0.55, 0.03), q(0.56, 0.41, 0)] : [q(-0.05, 0.65, 0.05), q(0.3, 0.61, 0.05), q(0.56, 0.4, 0)], hi ? [[0.11, 0.1], [0.12, 0.12], [0.09, 0.09], [0.03, 0.03]] : [[0.11, 0.1], [0.11, 0.12], [0.03, 0.03]], [0, 0, 1], 0.4, hi ? 60 : 40)
   }
-  surface(p, grid, true, inside)
+  // ears
+  for (const s of [-1, 1]) {
+    seLoft(p, hi
+      ? [[C[2] + 0.64, 0.05, 0.05, C[0] + 0.02, C[1] + s * 0.62], [C[2] + 0.76, 0.12, 0.1, C[0] + 0.04, C[1] + s * 0.65], [C[2] + 1.0, 0.17, 0.12, C[0] + 0.06, C[1] + s * 0.67], [C[2] + 1.12, 0.12, 0.1, C[0] + 0.07, C[1] + s * 0.66]]
+      : [[C[2] + 0.64, 0.08, 0.08, C[0] + 0.04, C[1] + s * 0.63], [C[2] + 1.12, 0.16, 0.11, C[0] + 0.07, C[1] + s * 0.67]], hi ? 10 : 4, 2.4)
+  }
 }
 
 /**
- * Bismarck, facing -x, his base at z = 0 (on the plinth), head top at 14.5.
- * R scales the tessellation (1 low, 2 detail).
+ * Bismarck, facing -x, feet at z = 0 (on the plinth), crown at 14.5. Heights
+ * and depths from the two telephoto profiles, widths from the front views.
  */
 function bismarck(p: Part, R: number) {
   const hi = R > 1
-  const n = hi ? 20 : 12
-  // Legs in armour, apart, straight columns under the skirt.
+  // Legs in plate: greave with its calf, knee piece, cuisse; sabatons.
   for (const s of [-1, 1]) {
-    seLoft(p, [
-      [0.0, 0.95, 0.52, -0.3, s * 0.82], [0.45, 0.62, 0.5, -0.12, s * 0.82], [1.8, 0.55, 0.47, -0.05, s * 0.82],
-      [2.7, 0.62, 0.52, -0.1, s * 0.8], [4.2, 0.62, 0.56, -0.04, s * 0.78], [6.4, 0.7, 0.62, 0.0, s * 0.75],
-    ], hi ? 14 : 8, 3.0, false)
+    const y = s * 0.98
+    seLoft(p, hi
+      ? [[0.1, 0.5, 0.46, 0.08, y], [0.9, 0.48, 0.45, 0.1, y], [2.2, 0.68, 0.6, 0.16, y], [3.2, 0.56, 0.54, 0.04, y], [3.21, 0.66, 0.62, 0.0, y], [3.45, 0.68, 0.64, -0.02, y], [3.46, 0.62, 0.6, -0.02, y], [3.85, 0.74, 0.64, -0.08, y], [4.3, 0.66, 0.62, -0.02, y], [4.31, 0.72, 0.67, 0, y], [4.52, 0.72, 0.67, 0, y], [4.53, 0.66, 0.62, 0, y], [6.8, 0.86, 0.8, 0.05, y]]
+      : [[0.1, 0.5, 0.46, 0.08, y], [2.2, 0.68, 0.6, 0.16, y], [3.25, 0.54, 0.52, 0.04, y], [3.85, 0.76, 0.66, -0.08, y], [4.45, 0.64, 0.62, 0, y], [6.8, 0.86, 0.8, 0.05, y]], hi ? 16 : 8, 2.8)
+    beam(p, [[0.55, y, 0.36], [-0.35, y * 1.02, 0.4], [-1.25, y * 1.08, 0.2]], [[0.42, 0.36], [0.46, 0.4], [0.32, 0.2]])
   }
-  // Skirt (tassets to 5.6), belt and torso: squarish sections, flat planes.
-  seLoft(p, [
-    [5.6, 1.06, 1.66, 0.05, 0], [6.8, 1.0, 1.58, 0.05, 0], [7.5, 0.95, 1.5, 0.05, 0], [8.0, 0.98, 1.52, 0.05, 0],
-    [9.4, 1.08, 1.72, 0.0, 0], [10.6, 1.08, 1.9, 0.0, 0], [11.3, 1.0, 2.1, 0.05, 0], [11.7, 0.8, 1.75, 0.1, 0],
-    [11.9, 0.55, 0.8, 0.1, 0], [12.55, 0.45, 0.48, 0.05, 0],
-  ], n, 3.4, false)
-  if (hi) {
-    // The belt, just proud of the waist.
-    seLoft(p, [[7.45, 1.03, 1.56, 0.05, 0], [7.85, 1.05, 1.58, 0.05, 0]], 20, 3.4, true)
-    // Breastplate ridge and the tassets' middle split.
-    limb(p, [[-1.06, 0, 8.3], [-1.12, 0, 9.4], [-1.05, 0, 10.6]], [0.14, 0.16, 0.12], 6)
+  // The skirt of plates: flaring, its hem arched between the legs.
+  {
+    const n = hi ? 32 : 14
+    const hem = (z: number, hx: number, hy: number, lift: number, dent: number) => seRing(n, hx, hy, 0.05, 0, z, 2.9).map(([x, y, zz]): V3 => {
+      const g = x < 0 ? Math.exp(-((y / 0.55) ** 2)) : 0
+      return [x + dent * g, y, zz + lift * g]
+    })
+    if (hi) solid(p, [hem(5.62, 1.4, 1.86, 0.75, 0.2), hem(6.6, 1.36, 1.8, 0.2, 0.15)], 30) // the under-skirt
+    solid(p, [hem(hi ? 5.95 : 5.75, 1.52, 1.98, 0.75, 0.22), hem(7.0, 1.42, 1.88, 0, 0.1), hem(8.25, 1.28, 1.7, 0, 0)], 30)
   }
-  // Head: bald dome, brow, nose, moustache.
-  seLoft(p, [
-    [12.6, 0.44, 0.46, -0.22, 0], [12.9, 0.64, 0.66, -0.12, 0], [13.4, 0.76, 0.76, -0.08, 0],
-    [13.9, 0.74, 0.76, -0.02, 0], [14.25, 0.58, 0.6, 0.0, 0], [14.5, 0.12, 0.12, 0.0, 0],
-  ], hi ? 16 : 10, 2.3)
-  ellipsoid(p, [-0.84, 0, 13.25], [0.16, 0.12, 0.24], hi ? 8 : 6, hi ? 4 : 3) // nose
-  ellipsoid(p, [-0.74, 0, 13.0], [0.18, 0.52, 0.11], hi ? 10 : 6, 3) // moustache
-  ellipsoid(p, [-0.68, 0, 13.6], [0.14, 0.58, 0.1], hi ? 10 : 6, 3) // brow
-  if (hi) for (const s of [-1, 1]) ellipsoid(p, [-0.02, s * 0.76, 13.35], [0.14, 0.07, 0.2], 6, 3) // ears
-  // Pauldrons; upper arms close to the body, elbows out at 8.7, forearms
-  // rising inward so the hands meet on the grip.
+  // Belt and cuirass.
+  seLoft(p, [[8.12, 1.38, 1.8, 0.05, 0], [8.68, 1.34, 1.76, 0.05, 0]], hi ? 28 : 14, 2.9)
+  seLoft(p, hi
+    ? [[8.6, 1.22, 1.64, 0.08, 0], [9.2, 1.28, 1.72, 0, 0], [10.2, 1.42, 1.9, -0.06, 0], [10.9, 1.46, 2.02, -0.05, 0], [11.5, 1.38, 2.08, 0.02, 0], [12.0, 1.16, 1.96, 0.1, 0], [12.35, 0.9, 1.5, 0.14, 0], [12.62, 0.72, 1.0, 0.08, 0]]
+    : [[8.6, 1.22, 1.64, 0.08, 0], [10.6, 1.46, 1.98, -0.06, 0], [11.6, 1.36, 2.08, 0.04, 0], [12.25, 0.98, 1.6, 0.12, 0], [12.62, 0.72, 1.0, 0.08, 0]], hi ? 28 : 12, 2.9)
+  seLoft(p, [[12.3, 0.66, 0.66, 0.06, 0], [12.95, 0.6, 0.56, 0.06, 0]], hi ? 16 : 8, 2.3) // neck
+  if (hi) seLoft(p, [[12.5, 0.82, 0.86, 0.06, 0], [12.78, 0.74, 0.74, 0.06, 0]], 16, 2.4) // gorget
+  head(p, hi, [-0.15, 0, 12.62])
   for (const s of [-1, 1]) {
-    ellipsoid(p, [0.0, s * 1.85, 11.15], [0.85, 0.66, 0.6], hi ? 12 : 8, hi ? 6 : 4)
-    limb(p, [[0.0, s * 1.95, 11.0], [-0.15, s * 2.0, 9.8], [-0.3, s * 1.95, 8.75]], [0.52, 0.5, 0.46], hi ? 10 : 6)
-    limb(p, [[-0.3, s * 1.9, 8.75], [-0.95, s * 1.2, 9.6], [-1.4, s * 0.45, 10.35]], [0.46, 0.42, 0.36], hi ? 10 : 6)
+    // The cloak's collar over the collarbone, its tip falling on the chest.
+    beam(p, hi ? [[0.6, s * 0.94, 12.74], [-0.1, s * 1.02, 12.74], [-0.72, s * 1.14, 12.32], [-1.22, s * 1.4, 11.45]] : [[0.5, s * 0.96, 12.72], [-0.35, s * 1.06, 12.64], [-1.22, s * 1.4, 11.45]], hi ? [[0.26, 0.2], [0.3, 0.22], [0.36, 0.13], [0.14, 0.07]] : [[0.28, 0.2], [0.32, 0.18], [0.14, 0.08]], [0, 0, 1], 0.35)
+    // Pauldron and upper arm, hanging outside the cuirass over the cloak's edge.
+    const arm: V3[] = hi
+      ? [[0.12, s * 1.5, 12.12], [0.04, s * 1.7, 11.75], [-0.04, s * 1.92, 11.1], [-0.05, s * 1.92, 11.09], [-0.1, s * 1.95, 10.75], [-0.11, s * 1.95, 10.74], [-0.15, s * 1.99, 10.4], [-0.16, s * 1.99, 10.39], [-0.26, s * 2.1, 9.36]]
+      : [[0.12, s * 1.5, 12.12], [0.02, s * 1.72, 11.68], [-0.1, s * 1.94, 10.7], [-0.26, s * 2.1, 9.36]]
+    const ah: [number, number][] = hi
+      ? [[0.46, 0.22], [0.76, 0.46], [0.84, 0.62], [0.78, 0.57], [0.8, 0.59], [0.74, 0.54], [0.76, 0.56], [0.68, 0.5], [0.62, 0.48]]
+      : [[0.46, 0.22], [0.78, 0.48], [0.78, 0.57], [0.62, 0.48]]
+    beam(p, arm, ah, [0, 1, 0], 0.3)
+    // Forearm, level, from the square elbow to the hilt.
+    beam(p, [[0.25, s * 2.22, 9.72], [-0.35, s * 2.08, 9.74], [-1.35, s * 1.0, 9.8], [-1.9, s * 0.42, 9.84]], [[0.34, 0.36], [0.5, 0.45], [0.42, 0.4], [0.34, 0.36]])
+    if (hi) beam(p, [[-1.1, s * 1.27, 9.78], [-1.38, s * 0.97, 9.8]], [[0.5, 0.47], [0.48, 0.45]]) // the cuff
   }
-  // Hands stacked on the grip, the pommel just showing above.
-  ellipsoid(p, [-1.58, 0.05, 10.3], [0.42, 0.44, 0.3], hi ? 10 : 6, hi ? 5 : 3)
-  ellipsoid(p, [-1.58, -0.05, 10.78], [0.42, 0.44, 0.28], hi ? 10 : 6, hi ? 5 : 3)
-}
-
-/** The sword before him: blade from the plinth up to the guard, grip, pommel. */
-function sword(p: Part, R: number) {
-  const x = -1.6
-  // Blade: a flat bar, the point resting on the plinth.
-  boxAt(p, x, 0, 0.13, 0.36, 0.0, 9.6, 0, 0, 0.06)
-  boxAt(p, x, 0, 0.1, 0.12, -0.0, 0.25, 0, 0, 0) // fuller of the point, hidden in the plinth top
-  // Cross-guard.
-  boxAt(p, x, 0, 0.2, 1.0, 9.6, 9.88, 0, 0.06, 0.06)
-  // Grip and pommel (mostly inside the hands).
-  boxAt(p, x, 0, 0.14, 0.14, 9.88, 10.9, 0, 0.04, 0)
-  ellipsoid(p, [x, 0, 11.08], [0.26, 0.26, 0.2], R > 1 ? 10 : 6, R > 1 ? 5 : 3)
-}
-
-/** An eagle at the figure's feet, standing, wings folded; s = side (+1 his left, at +y? either), facing outward-forward. */
-function eagle(p: Part, R: number, s: number) {
-  const hi = R > 1
-  const cy = s * 2.45, cx = -0.6
-  seLoft(p, [
-    [0.0, 1.0, 0.9, cx, cy], [1.2, 1.05, 0.95, cx, cy], [2.8, 1.0, 0.92, cx, cy],
-    [3.4, 0.95, 0.86, cx - 0.05, cy], [3.95, 0.68, 0.64, cx - 0.1, cy], [4.15, 0.4, 0.4, cx - 0.12, cy],
-  ], hi ? 16 : 10, 2.8, false)
-  // Head turned outward and forward, a hooked beak.
-  const H: V3 = [cx - 0.3, cy + s * 0.12, 4.38]
-  ellipsoid(p, H, [0.52, 0.44, 0.42], hi ? 10 : 7, hi ? 6 : 4)
-  limb(p, [[H[0] - 0.2, H[1] + s * 0.2, H[2] + 0.02], [H[0] - 0.45, H[1] + s * 0.42, H[2] - 0.08], [H[0] - 0.5, H[1] + s * 0.5, H[2] - 0.28]], [0.17, 0.12, 0.06], hi ? 7 : 5, [0, 0, 1], 'end')
+  // The hands, one above the other round the grip: ridged fists.
+  const X = -2.02
   if (hi) {
-    // The folded wings' leading edges and the tail.
-    for (const t of [-1, 1]) limb(p, [[cx - 0.62, cy + t * 0.72, 0.5], [cx - 0.85, cy + t * 0.8, 2.6], [cx - 0.6, cy + t * 0.66, 3.6]], [0.16, 0.2, 0.15], 6)
-    limb(p, [[cx + 0.75, cy, 0.15], [cx + 1.0, cy, 0.6], [cx + 0.95, cy, 1.4]], [[0.12, 0.45], [0.12, 0.5], [0.1, 0.4]], 6, [0, 1, 0])
-  }
-}
-
-/** A nude tribe figure in high relief, local frame: x along the face, y out of it, z up; standing on z = 0, 4.9 tall. */
-function tribeFigure(p: Part, R: number, pose: number) {
-  const hi = R > 1
-  const d = 0.06 // stands proud of y = 0 by its own depth; the core is sunk into the face
-  if (!hi) {
-    // Low: torso, head, legs and arms as a few bold masses.
-    ellipsoid(p, [0, d, 3.75], [0.74, 0.42, 0.7], 6, 3)
-    ellipsoid(p, [0, d, 2.75], [0.5, 0.36, 0.7], 6, 3)
-    ellipsoid(p, [0.05, d + 0.06, 4.6], [0.27, 0.27, 0.32], 5, 3)
-    for (const s of [-1, 1]) limb(p, [[s * 0.27, d, 2.2], [s * 0.32, d, 0.12]], [0.24, 0.16], 4)
-    if (pose === 0) for (const s of [-1, 1]) limb(p, [[s * 0.72, d, 4.0], [s * 0.78, d + 0.08, 2.4]], [0.19, 0.14], 4)
-    else {
-      limb(p, [[-0.7, d, 4.0], [-0.35, d + 0.12, 4.95]], [0.19, 0.13], 4)
-      limb(p, [[0.7, d, 4.0], [-0.05, d + 0.3, 2.95]], [0.19, 0.13], 4)
+    seLoft(p, [[9.34, 0.34, 0.44, X, 0], [9.45, 0.42, 0.54, X, 0], [10.25, 0.4, 0.5, X, 0], [10.38, 0.26, 0.34, X, 0]], 16, 2.5)
+    for (let i = 0; i < 7; i++) {
+      const z = 9.48 + i * 0.122, s = i < 3 ? -1 : 1 // three fingers of the lower hand, four of the upper
+      const a = [-1.25, -0.7, -0.15, 0.4, 0.95].map((t) => t * s)
+      limb(p, a.map((t): V3 => [X - 0.4 * Math.cos(t), 0.5 * Math.sin(t) + s * 0.06, z + 0.05 * Math.sin(t * s)]), [0.072, 0.078, 0.078, 0.074, 0.06], 6)
     }
-    return
-  }
-  const k = 8
-  ellipsoid(p, [0, d, 3.8], [0.74, 0.44, 0.65], 10, 6) // chest and shoulders
-  ellipsoid(p, [0, d, 3.1], [0.5, 0.36, 0.6], 10, 5) // waist
-  ellipsoid(p, [0, d, 2.45], [0.48, 0.34, 0.42], 8, 4) // hips
-  ellipsoid(p, [0.05, d + 0.06, 4.6], [0.27, 0.27, 0.32], 8, 5) // head
-  for (const s of [-1, 1]) limb(p, [[s * 0.25, d, 2.4], [s * 0.28, d + 0.08, 1.2], [s * 0.32, d, 0.12]], [0.26, 0.19, 0.15], k)
-  if (pose === 0) {
-    // Arms hanging, one hand on a club.
-    for (const s of [-1, 1]) limb(p, [[s * 0.66, d, 4.0], [s * 0.78, d + 0.06, 3.1], [s * 0.72, d + 0.1, 2.3]], [0.2, 0.16, 0.14], k)
-    limb(p, [[0.75, d + 0.12, 2.4], [0.8, d + 0.1, 0.4]], [0.12, 0.09], k)
+    limb(p, [[X + 0.1, 0.34, 10.38], [X - 0.22, 0.12, 10.42]], [0.11, 0.09], 7) // thumb
   } else {
-    // One arm raised to the head, the other across the body.
-    limb(p, [[-0.66, d, 4.0], [-0.72, d + 0.1, 4.8], [-0.15, d + 0.15, 5.0]], [0.2, 0.16, 0.13], k)
-    limb(p, [[0.66, d, 4.0], [0.62, d + 0.12, 3.2], [-0.1, d + 0.3, 2.95]], [0.2, 0.16, 0.13], k)
+    seLoft(p, [[9.34, 0.36, 0.48, X, 0], [9.5, 0.48, 0.6, X, 0], [9.78, 0.48, 0.6, X, 0], [9.86, 0.4, 0.52, X, 0], [9.94, 0.48, 0.6, X, 0], [10.22, 0.46, 0.56, X, 0], [10.38, 0.28, 0.36, X, 0]], 8, 2.6)
   }
+}
+
+/** The sword before him: scabbarded blade on the plinth, drooping cross-guard, grip and knob. */
+function sword(p: Part, R: number) {
+  const hi = R > 1, X = -2.02
+  // Blade, a flat hexagon with a broad middle plane, hardly tapering.
+  const hex = (z: number, w: number, t: number): V3[] => [[X, -w, z], [X - t, -w * 0.42, z], [X - t, w * 0.42, z], [X, w, z], [X + t, w * 0.42, z], [X + t, -w * 0.42, z]]
+  solid(p, [hex(0, 0.37, 0.22), hex(8.3, 0.46, 0.27), hex(9.02, 0.46, 0.27)], 20)
+  // The scabbard's mouth .
+  seLoft(p, [[8.15, 0.34, 0.53, X, 0], [9.05, 0.36, 0.55, X, 0]], 8, 5)
+  // Cross-guard, its arms drooping to rolled ends.
+  beam(p, hi
+    ? [[X, -1.16, 8.86], [X, -0.98, 8.94], [X, -0.62, 9.12], [X, 0, 9.2], [X, 0.62, 9.12], [X, 0.98, 8.94], [X, 1.16, 8.86]]
+    : [[X, -1.14, 8.88], [X, -0.6, 9.12], [X, 0.6, 9.12], [X, 1.14, 8.88]],
+  hi ? [[0.2, 0.15], [0.23, 0.18], [0.2, 0.13], [0.36, 0.18], [0.2, 0.13], [0.23, 0.18], [0.2, 0.15]] : [[0.22, 0.17], [0.28, 0.16], [0.28, 0.16], [0.22, 0.17]])
+  // Grip above the hands and the pommel knob.
+  seLoft(p, hi
+    ? [[9.3, 0.17, 0.17, X, 0], [10.5, 0.16, 0.16, X, 0], [10.56, 0.21, 0.21, X, 0], [10.72, 0.27, 0.27, X, 0], [10.92, 0.23, 0.23, X, 0], [11.02, 0.1, 0.1, X, 0]]
+    : [[10.2, 0.18, 0.18, X, 0], [10.5, 0.17, 0.17, X, 0], [10.74, 0.28, 0.28, X, 0], [11.02, 0.14, 0.14, X, 0]], hi ? 12 : 6, 2.2, hi ? 45 : 30)
+}
+
+/** An eagle at his feet, s = +1 north, -1 south: broad chest, the outer wing a tall shield, head turned outward. */
+function eagle(p: Part, R: number, s: number) {
+  const hi = R > 1, q = new Part()
+  // Local frame: -x forward, y outward, z up.
+  // Body: the chest tapering down to the feathered legs.
+  seLoft(q, hi
+    ? [[0, 0.5, 0.42, 0.05, -0.1], [0.75, 0.4, 0.38, 0.1, -0.1], [1.5, 0.55, 0.48, 0.05, -0.05], [2.6, 0.78, 0.66, -0.08, 0], [3.6, 0.98, 0.78, -0.2, 0], [4.2, 0.92, 0.74, -0.2, 0], [4.55, 0.66, 0.56, -0.2, 0], [4.8, 0.46, 0.42, -0.22, 0.02]]
+    : [[0, 0.46, 0.42, 0.05, -0.1], [0.9, 0.42, 0.38, 0.1, -0.1], [3.5, 0.98, 0.78, -0.2, 0], [4.3, 0.9, 0.72, -0.2, 0], [4.8, 0.46, 0.42, -0.22, 0.02]], hi ? 18 : 8, 2.7)
+  for (const v of hi ? [-0.32, -0.1, 0.12] : [-0.1]) beam(q, [[-0.2, v, 0.16], [-0.85, v * 1.3, 0.1]], hi ? [[0.11, 0.17], [0.07, 0.1]] : [[0.36, 0.2], [0.26, 0.1]]) // talons
+  // Head: flat-browed skull and hooked beak, looking outward.
+  seLoft(q, hi
+    ? [[4.6, 0.52, 0.5, -0.26, 0.02], [4.95, 0.5, 0.58, -0.3, 0.1], [5.25, 0.44, 0.55, -0.32, 0.12], [5.42, 0.28, 0.38, -0.3, 0.06]]
+    : [[4.6, 0.52, 0.5, -0.26, 0.02], [5.0, 0.5, 0.58, -0.3, 0.1], [5.42, 0.32, 0.42, -0.3, 0.06]], hi ? 14 : 8, 2.6)
+  beam(q, [[-0.32, 0.5, 5.08], [-0.34, 0.95, 5.02], [-0.35, 1.14, 4.7]], [[0.24, 0.2], [0.16, 0.17], [0.05, 0.06]])
+  if (hi) for (const t of [-1, 1]) beam(q, [[-0.31 + t * 0.36, 0.1, 5.26], [-0.33 + t * 0.24, 0.72, 5.2]], [[0.12, 0.06], [0.06, 0.04]]) // brows
+  // The folded outer wing, a bulging shield from the shoulder to below the plinth's edge.
+  const O: [number, number][] = [[-1.22, 3.0], [-1.18, 3.95], [-0.95, 4.5], [-0.45, 4.78], [0.2, 4.6], [0.85, 3.85], [1.25, 2.6], [1.2, 1.2], [0.85, -0.3], [-0.1, -0.3], [-0.72, 0.2], [-1.02, 1.5]]
+  const cx = 0, cz = 2.3
+  const row = (k: number, v: number, f = 0) => O.map(([x, z]): V3 => [cx + (x - cx) * k, v + f * (1 - Math.abs(z - cz) / 2.6), cz + (z - cz) * k])
+  solid(q, hi ? [row(0.96, 0.3), row(1, 0.5), row(1, 0.62), row(0.9, 0.8, 0.12), row(0.55, 0.95, 0.15)] : [row(0.98, 0.35), row(1, 0.62), row(0.72, 0.9, 0.14)], 32)
+  // Turned 14 degrees outward at its place beside his leg.
+  const a = 0.24, c = Math.cos(a), sn = Math.sin(a)
+  const rot = ([x, y, z]: V3): V3 => [x * c + y * sn * -1, s * (y * c - x * sn), z]
+  place(p, q, (v) => add(rot(v), [-0.55, s * 2.32, 0]), rot)
+}
+
+// ===== The tribe figures =====================================================
+/** A nude tribe figure in high relief, local frame: x along the face, y out of it, z up; standing on z = 0, 5 tall. */
+function tribeFigure(p: Part, R: number, pose: number) {
+  const hi = R > 1, n = hi ? 14 : 6, y = 0.14
+  // Standing on one leg: hips swung to one side, shoulders to the other.
+  const w = pose === 1 ? -1 : 1, hx = 0.1 * w
+  seLoft(p, (hi
+    ? [[2.25, 0.4, 0.36, hx], [2.6, 0.58, 0.44, hx], [3.0, 0.5, 0.36, hx * 0.5], [3.2, 0.48, 0.34, 0], [3.7, 0.66, 0.42, -hx * 0.4], [4.05, 0.76, 0.42, -hx * 0.6], [4.28, 0.6, 0.34, -hx * 0.6], [4.42, 0.24, 0.24, -hx * 0.5]]
+    : [[2.3, 0.5, 0.4, hx], [3.15, 0.48, 0.34, 0], [4.05, 0.76, 0.42, -hx * 0.6], [4.42, 0.28, 0.24, -hx * 0.5]]).map(([z, a, b, cx]) => [z, a, b, cx, y]), n, 2.5, 40)
+  // Weight-bearing leg straight, the other bent.
+  for (const s of [-1, 1]) {
+    const free = s === w
+    const k: V3 = free ? [s * 0.42, y + 0.22, 1.35] : [s * 0.26 + hx, y + 0.06, 1.3], f: V3 = free ? [s * 0.5, y, 0.14] : [s * 0.2 + hx, y, 0.14]
+    if (hi) limb(p, [[s * 0.28 + hx, y, 2.5], [(s * 0.28 + hx + k[0]) / 2, y + 0.1, 1.95], k, [(k[0] + f[0]) / 2, (k[1] + f[1]) / 2 - 0.02, 0.95], f], [0.33, 0.3, 0.2, 0.22, 0.13], 10)
+    else beam(p, [[s * 0.28 + hx, y, 2.5], k, f], [[0.28, 0.26], [0.19, 0.18], [0.13, 0.14]], [0, 1, 0], 0, 50)
+    if (hi) beam(p, [[f[0], y - 0.05, 0.12], [f[0] + s * 0.1, y + 0.38, 0.08]], [[0.15, 0.12], [0.17, 0.07]])
+  }
+  // Head, bowed to one side.
+  const H: V3 = pose === 0 ? [-0.36, y + 0.1, 4.62] : pose === 1 ? [0.06, y + 0.16, 4.68] : [0.24, y + 0.12, 4.68]
+  ellipsoid(p, H, [0.29, 0.31, 0.36], hi ? 12 : 6, hi ? 8 : 4)
+  if (hi) { ellipsoid(p, [H[0] + 0.02, H[1] - 0.05, H[2] + 0.12], [0.35, 0.34, 0.28], 10, 5); limb(p, [[0, y, 4.3], [H[0], H[1], H[2] - 0.1]], [0.2, 0.17], 8) }
+  const A = (pts: V3[], r: number[]) => {
+    // upper arm and forearm, each its own piece, so a folded arm keeps its elbow
+    for (let i = 0; i < 2; i++) {
+      const q = [pts[i], pts[i + 1]], w = [r[i], r[i + 1]]
+      if (hi) limb(p, q, w, 8)
+      else beam(p, q, w.map((v): [number, number] => [v * 0.9, v * 0.9]), [0, 1, 0], 0, 50)
+    }
+  }
+  if (pose === 0) {
+    // From behind, leaning on the stone, both arms folded up beside the head.
+    A([[-0.68, y, 4.05], [-0.95, y + 0.1, 3.4], [-0.72, y + 0.2, 3.95]], [0.22, 0.18, 0.15])
+    A([[0.68, y, 4.05], [0.98, y + 0.1, 3.4], [0.82, y + 0.02, 4.45]], [0.22, 0.18, 0.14])
+  } else if (pose === 1) {
+    // Arms crossed, chin in the hand, over a tall shield or cloth.
+    A([[-0.66, y, 4.05], [-0.74, y + 0.26, 3.3], [0.2, y + 0.46, 3.42]], [0.21, 0.18, 0.15])
+    A([[0.66, y, 4.05], [0.66, y + 0.34, 3.4], [0.12, y + 0.44, 4.28]], [0.21, 0.18, 0.13])
+  } else {
+    // One arm up on a sword standing beside him, the other hand at the belt.
+    A([[-0.66, y, 4.05], [-0.98, y + 0.12, 3.55], [-0.9, y + 0.16, 4.35]], [0.21, 0.18, 0.15])
+    A([[0.66, y, 4.05], [0.9, y + 0.12, 3.15], [0.2, y + 0.4, 2.95]], [0.21, 0.18, 0.14])
+  }
+  // The prop: the rock or the drapery he leans on, and the sword.
+  if (pose === 2) beam(p, [[-0.92, y, 0], [-0.9, y + 0.04, 2.6], [-0.9, y + 0.1, 4.55]], [[0.2, 0.3], [0.18, 0.26], [0.1, 0.12]], [0, 1, 0], hi ? 0.35 : 0)
+  else beam(p, pose === 0 ? [[-0.82, y - 0.1, 0], [-0.84, y - 0.1, 3.3]] : [[0.02, y + 0.12, 0], [0.04, y + 0.2, 3.2]], pose === 0 ? [[0.34, 0.3], [0.28, 0.28]] : [[0.2, 0.22], [0.16, 0.2]], [0, 1, 0], hi ? 0.35 : 0)
 }
 
 function build(R: number): Layer[] {
   const hi = R > 1
   const fig = new Part(), granite = new Part(), dark = new Part()
-  const S = hi ? 64 : 32 // segments round the big drums
+  const S = hi ? 64 : 30 // segments round the big drums
   const SM = hi ? 40 : 20 // round the column drum and cap
 
   // --- 1. The rusticated lower drum, 0-4.7, r 14.0 -----------------------
@@ -333,8 +464,11 @@ function build(R: number): Layer[] {
     // A string course under the cavetto.
     latheHard(granite, 0, 0, [[10.0, 10.75], [10.1, 10.8], [10.1, 10.95], [10.0, 11.0]], S)
   }
-  lathe(granite, 0, 0, [[10.0, 11.0], [10.08, 11.45], [10.28, 11.85], [10.6, 12.2], [10.98, 12.45]], S)
-  latheHard(granite, 0, 0, [[10.98, 12.45], [11.05, 12.5], [11.05, 12.9], [10.95, 13.0], [6.2, 13.0]], S)
+  lathe(granite, 0, 0, hi ? [[10.0, 11.0], [10.08, 11.45], [10.28, 11.85], [10.6, 12.2], [10.98, 12.4]] : [[10.0, 11.0], [10.2, 11.75], [10.98, 12.4]], S)
+  // The fascia, and the coping laid back on it like a roll.
+  latheHard(granite, 0, 0, [[10.98, 12.4], [11.05, 12.4], [11.05, 12.7], [10.85, 12.7]], S)
+  lathe(granite, 0, 0, hi ? [[10.85, 12.7], [10.9, 12.8], [10.85, 12.92], [10.7, 13.0]] : [[10.85, 12.7], [10.7, 13.0]], S)
+  latheHard(granite, 0, 0, [[10.7, 13.0], [6.2, 13.0]], S)
   // --- the steps up to the column drum -----------------------------------
   latheHard(granite, 0, 0, [[6.2, 13.0], [6.2, 13.6], [5.0, 13.6]], SM)
   latheHard(granite, 0, 0, [[5.0, 13.6], [5.0, 14.2], [3.0, 14.2]], SM)
@@ -354,30 +488,29 @@ function build(R: number): Layer[] {
     }
     if (hi) {
       // The square keystones between the column heads.
-      const b = (i / NC) * TAU, kc = P(3.95, b, 0)
+      const b = (i / NC) * TAU, kc = P(3.74, b, 0)
       boxAt(granite, kc[0], kc[1], 0.3, 0.2, 16.95, 17.75, b, 0, 0)
       boxAt(granite, kc[0], kc[1], 0.14, 0.2, 16.6, 16.95, b, 0, 0)
     }
   }
   // The rounded cap, its underside over the columns.
   latheHard(granite, 0, 0, [[3.0, 17.75], [3.98, 17.75]], SM)
-  lathe(granite, 0, 0, [[3.98, 17.75], [4.05, 18.05], [4.05, 18.45], [3.95, 18.85], [3.8, 19.2], [3.6, 19.45]], SM)
-  latheHard(granite, 0, 0, [[3.6, 19.45], [3.55, 19.5], [3.45, 19.5], [3.45, 19.8], [0, 19.8]], SM)
+  lathe(granite, 0, 0, hi ? [[3.98, 17.75], [4.05, 18.05], [4.05, 18.45], [3.95, 18.85], [3.8, 19.2], [3.6, 19.45]] : [[3.98, 17.75], [4.05, 18.45], [3.9, 19.0], [3.6, 19.45]], SM)
+  latheHard(granite, 0, 0, [[3.6, 19.45], [3.45, 19.5], [3.45, 19.8], [0, 19.8]], SM)
 
   // --- 4. The eight pylons with the tribe figures ------------------------
   for (const axis of [0, 0.5, 1, 1.5]) for (const s of [-1, 1]) {
     const a = axis * Math.PI + s * (24 * Math.PI) / 180
     const er: [number, number] = [Math.cos(a), Math.sin(a)]
     const at = (r: number): [number, number] => [r * er[0], r * er[1]]
-    // Base block through the setback tiers, the pylon, its capping.
+    // Base block through the setback tiers, and the plain pylon.
     const [bx, by] = at(11.0)
-    boxAt(granite, bx, by, 1.75, 1.55, 6.0, 7.6, a, 0.1, 0.12)
+    boxAt(granite, bx, by, 1.75, 1.55, 6.0, 7.6, a, hi ? 0.1 : 0, hi ? 0.12 : 0)
     const [px, py] = at(10.45)
-    boxAt(granite, px, py, 1.25, 1.25, 7.6, 13.6, a, 0.08, 0)
-    boxAt(granite, px, py, 1.35, 1.35, 13.6, 13.9, a, 0.06, 0.1)
+    boxAt(granite, px, py, 1.28, 1.28, 7.6, 13.9, a, hi ? 0.08 : 0, hi ? 0.1 : 0)
     // The relief on the outer face (at r 11.7), sunk into it to its own depth.
     const f = new Part()
-    tribeFigure(f, R, (axis * 2 + (s > 0 ? 1 : 0)) % 2)
+    tribeFigure(f, R, axis === 1 ? (s > 0 ? 0 : 2) : (axis * 2 + (s > 0 ? 1 : 0)) % 3)
     // Local x along the face (tangent), y outward (radial), z up; base at 7.75.
     const t: [number, number] = [-er[1], er[0]]
     const M = (q: V3): V3 => {
@@ -411,21 +544,7 @@ function build(R: number): Layer[] {
   bismarck(F, R)
   sword(F, R)
   for (const s of [-1, 1]) eagle(F, R, s)
-  // Cloak from the plinth to the shoulders.
-  cloak(F, [
-    [0.0, 3.3, 3.05, -0.1, 0.6, 1.62], [3.0, 2.8, 2.85, -0.1, 0.55, 1.6], [6.0, 2.3, 2.65, -0.08, 0.5, 1.6],
-    [9.0, 1.8, 2.5, -0.05, 0.45, 1.55], [10.8, 1.45, 2.42, 0.0, 0.42, 1.5], [11.55, 1.15, 2.3, 0.05, 0.4, 1.45],
-  ], hi ? 18 : 10)
-  if (hi) {
-    // Long vertical folds down the cloak's back.
-    for (const y of [-1.4, -0.5, 0.5, 1.4]) {
-      const xs = (z: number) => {
-        const Ax = 3.3 + ((1.8 - 3.3) * z) / 9, Ay = 3.05 - (0.55 * z) / 9
-        return -0.1 + Ax * Math.sqrt(Math.max(0, 1 - (y / Ay) ** 2)) - 0.05
-      }
-      limb(F, [[xs(0.3), y, 0.3], [xs(4.5), y, 4.5], [xs(8.8), y, 8.8]], [0.14, 0.16, 0.1], 6)
-    }
-  }
+  cloak(F, hi)
   const FZ = 19.8
   place(fig, F, (q) => [q[0], q[1], q[2] + FZ], (n) => n)
 

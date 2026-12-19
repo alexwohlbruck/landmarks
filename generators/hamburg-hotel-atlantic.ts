@@ -45,7 +45,8 @@
  *    Holzdamm, and the centre's steep hipped roof with two finials.
  * 3. The rounded corner (An der Alster / Holzdamm): rusticated base with
  *    arched windows, giant columns on the second and third floors,
- *    balconies, the curved ATLANTIC sign on its attic, and on top two seated
+ *    balconies, the curved ATLANTIC sign on its attic (which runs on a
+ *    little over the straight walls and steps down), and on top two seated
  *    female figures with garlands beside a gilt globe with white ribs.
  * 4. The ATLANTIC letters on the raised centre of the lake front.
  * 5. The porticos: four giant Ionic columns before the main entrance on
@@ -57,14 +58,18 @@
  *
  * Famous-sign exception (STYLE.md): the two ATLANTIC signs are on every
  * photo of the hotel and are its night mark, so they are drawn as letters,
- * traced from "Hotel Atlantic Hamburg Germany Detail IMG 9487" and the lake
- * photos: a plain geometric sans, pointed A, square-ended strokes, about
- * 0.2 of the cap height thick, cap height 1.6 m, built with lettering.ts.
- * In daylight the letters read navy-blue (white faces with dark blue sides
- * and edges); the model gives them the navy so they show against the white
- * plaster, as `neon-atlantic`, which lights them at night as in the night
- * photo. "HOTEL ATLANTIC" on the porticos' friezes is too small and is left
- * out.
+ * traced from "Hotel Atlantic Hamburg Germany Detail IMG 9487", "St. Georg,
+ * Hamburg, Germany - panoramio (38)" and "Hamburg Hotel Atlantic 2": a plain
+ * geometric sans, flat-topped A, square-ended strokes, cap height 1.6 m,
+ * built with lettering.ts. They are box letters: navy sides and rim
+ * (`neon-atlantic`), and a white face 8 cm proud of the rim, in the trim
+ * material with its own full _FLOODLIGHT so it shines at night. On the
+ * corner every letter is set on its own spot of the wall, and every point of
+ * its strokes lies off the wall by the local normal: fronts 12 cm (navy) and
+ * 20 cm (white) from the curve, on along the short straight ends of the
+ * attic where the word is longer than the curve. No other side carries a
+ * sign (Holzdamm and the north end have none in the photos). "HOTEL
+ * ATLANTIC" on the porticos' friezes is too small and is left out.
  *
  * Sources
  * - OSM, (c) OpenStreetMap contributors, ODbL: relation/15096387 with
@@ -150,30 +155,32 @@
  *   hips to 28.5 (the frontal photo: their tops level with the main roof's);
  *   the centre's hip to
  *   28.6 with finials to 30; the corner drum's attic 23.4-24.9 with the
- *   letters 23.15-24.75; sculpture plinth to 25.4; the globe 2.3 m across,
- *   centre 26.75 (its top level with the roof, as in the lake photos);
+ *   letters 23.2-24.8; sculpture plinth to 25.35; the globe 2.3 m across,
+ *   centre 26.85 (its top level with the roof, as in the lake photos);
  *   courtyard eaves 24.5 (estimated); porticos to 9.4 / 9.6 with the
  *   balustrades above; canopies 4.0-4.6.
- * - Ground: y = 0 is An der Alster's pavement. The map's terrain
- *   (Mapterhorn, terrain.ts grid) rises from about 5.6 m at the lake
- *   front's north end to about 11 m along Holzdamm, level along Holzdamm,
- *   so `terrain.ts check` reports the Holzdamm plinth up to 7.3 m under the
- *   drawn ground. The photos disagree: Holzdamm falls gently towards the
- *   lake ("Atlantic Hotel - panoramio") and the lake front's ground storey
- *   and the Holzdamm portico stand at pavement level with a few steps.
- *   The terrain is too coarse for the lake's edge here, so the model is
- *   built as the photos show it (evidence.md, "terrain that is wrong for
- *   the site"); elevation 0.
+ * - Ground: in the photos An der Alster and Holzdamm lie at about one level
+ *   (LoD2 gives one ground height, 4.8 m, too), and all heights here are above
+ *   that street datum. The map's terrain (Mapterhorn) has a false slope:
+ *   0.5 m above its lowest point at the lake front's north end, 2.5-3 at the
+ *   north pavilion, 4.5-5 at the lake portico, 6-6.6 at the corner and 7.9
+ *   before the Holzdamm portico. The map puts y = 0 at the lowest point, so
+ *   the whole house stands LIFT = 6.5 m above y = 0 and its walls, plinth,
+ *   pedestals, steps and posts run down to y = 0. That shows the corner, the
+ *   lake front and Holzdamm in full; under the north pavilion 3.5-4 m of
+ *   plain wall shows below the plinth, 5.5 m at the set-back north end. Still hidden: the
+ *   three steps of the Holzdamm portico and the lowest quarter of its door,
+ *   the feet of some Holzdamm windows. Catalog elevation 0.
  * - Colours from daylight photos, pulled to the palette's lightness:
  *   wall plaster cream #ece5d6 (sampled #decaab sunlit at evening, #afa59d
  *   in shade) and the white trim #fbfaf6 (window surrounds, pilasters,
  *   cornices, balustrades, columns, the sculpture);
  *   copper #93bea0 (sampled #a8c691 sunlit, #7b9380 shaded; the 2024
  *   orthophoto is the same pale green); roofs behind #8e8984 (orthophoto);
- *   letters navy #2f4f86. The globe is gilt (sampled #827145 in shade) but
- *   is drawn in the white trim: the six-material budget went to the
- *   cream/white split of the facades, and from the lake the globe reads
- *   pale.
+ *   letters' sides and canopy navy #2f4f86, letter faces the white trim. The
+ *   globe is gilt (sampled #827145 in shade; pale in 2022) but is drawn in
+ *   the plaster's cream under white ribs: the six-material budget went to
+ *   the cream/white split of the facades.
  * - Windows (Kohlstädt close crop, 15 px/m): glass about 1.9-2.0 m wide on
  *   bays 3.6 m apart, white surrounds about 0.2 m, casements with a
  *   transom, low stone balcony rails on the first and second upper rows,
@@ -195,12 +202,14 @@
  *
  * Night: the lake front, the corner and Holzdamm are floodlit (night photo):
  * the plaster and trim on the street faces carry _FLOODLIGHT; windows glow;
- * the letters and the Holzdamm canopy are `neon-atlantic`. The string of lights along the roof
+ * the letters shine white inside a blue rim; their rims and
+ * the Holzdamm canopy are `neon-atlantic`. The string of lights along the roof
  * edges and the tree in the night photo are Christmas decorations, left out.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
+import { ellipsoid, limb } from './munich-karlstor'
 
 type XY = [number, number]
 
@@ -231,6 +240,8 @@ const BACK: XY[] = [[48.72, -0.2], [45.32, -1.16], [39.9, 15.69], [41.89, 16.53]
 // ===== Heights ===============================================================
 const H_BASE = 9.4, H_STR = 17.35, H_COR = 22.4, H_EAVE = 23.4, H_TOP = 28.0, H_RIM = 24.5
 const H_PAV = 28.5, H_DRUM = 24.9
+/** The street datum above y = 0, the lowest ground the map draws under the hotel (see Ground). */
+const LIFT = 6.5
 const ROOF_IN = 7.0 // copper slopes' depth in plan
 // window rows
 const G0 = 1.0, G1 = 4.5, F10 = 5.7, F11 = 8.3, F20 = 10.75, F21 = 13.25, F30 = 14.1, F31 = 17.0, F40 = 18.65, F41 = 21.6
@@ -429,23 +440,48 @@ function face(a: XY, b: XY, ARC: number) {
 type Face = ReturnType<typeof face>
 
 // ===== Lettering ==============================================================
-/** "ATLANTIC" in a plain geometric sans, cap height 1; returns paths and the width. */
-function atlantic(): { paths: Pt[][]; width: number } {
-  const pen = new Pen(), sw = 0.2, gap = 0.2
-  let x = 0
-  const A = () => { const w = 0.95; pen.moveTo([x + sw / 2, sw / 2]).lineTo([x + w / 2, 1 - sw / 2]).lineTo([x + w - sw / 2, sw / 2]); pen.moveTo([x + 0.27, 0.36]).lineTo([x + w - 0.27, 0.36]); x += w + gap }
-  const T = () => { const w = 0.8; pen.moveTo([x, 1 - sw / 2]).lineTo([x + w, 1 - sw / 2]); pen.moveTo([x + w / 2, 1 - sw / 2]).lineTo([x + w / 2, 0]); x += w + gap }
-  const L = () => { const w = 0.62; pen.moveTo([x + sw / 2, 1]).lineTo([x + sw / 2, sw / 2]).lineTo([x + w, sw / 2]); x += w + gap }
-  const N = () => { const w = 0.78; pen.moveTo([x + sw / 2, 0]).lineTo([x + sw / 2, 1 - sw / 2]).lineTo([x + w - sw / 2, sw / 2]).lineTo([x + w - sw / 2, 1]); x += w + gap }
-  const I = () => { pen.moveTo([x + sw / 2, 0]).lineTo([x + sw / 2, 1]); x += sw + gap }
-  const C = () => {
-    const w = 0.86, c: Pt = [x + w / 2, 0.5], rx = w / 2 - sw / 2, ry = 0.5 - sw / 2, a0 = Math.PI / 4, a1 = 2 * Math.PI - Math.PI / 4, n = 10
-    pen.moveTo([c[0] + rx * Math.cos(a0), c[1] + ry * Math.sin(a0)])
-    for (let i = 1; i <= n; i++) { const a = a0 + ((a1 - a0) * i) / n; pen.lineTo([c[0] + rx * Math.cos(a), c[1] + ry * Math.sin(a)]) }
-    x += w + gap
+/** Stroke widths in cap heights: the navy box letter, and its white face. */
+const NAVY = 0.285, FACE = 0.145
+type Letter = { pen: Pen; face: Pen; w: number; gap: number }
+/**
+ * "ATLANTIC" in a plain geometric sans, cap height 1: one pen per letter,
+ * centred on u = 0, so each can be set on its own spot of a curve (strokes()
+ * takes its outward directions at u = 0; a whole word bent through more than
+ * a quarter turn in one call comes out with its last letters inside out).
+ * `face` has the same strokes drawn back at the open ends, so the navy rim
+ * runs round the white face there too.
+ */
+function atlantic(): Letter[] {
+  const o = NAVY / 2 // centre-lines kept half a stroke inside the letter's outline
+  const L = (w: number, gap: number, draw: (p: Pen, x: (u: number) => number) => void): Letter => {
+    const pen = new Pen(); draw(pen, (u) => u - w / 2)
+    const face = new Pen(), cut = (NAVY - FACE) / 2
+    face.paths = pen.paths.map((path) => {
+      const q = path.map((v) => [...v] as Pt)
+      const pull = (i: number, j: number) => { const d = [q[j][0] - q[i][0], q[j][1] - q[i][1]], l = Math.hypot(d[0], d[1]); q[i] = [q[i][0] + (d[0] / l) * cut, q[i][1] + (d[1] / l) * cut] }
+      pull(0, 1); pull(q.length - 1, q.length - 2)
+      return q
+    })
+    return { pen, face, w, gap }
   }
-  A(); T(); L(); A(); N(); T(); I(); C()
-  return { paths: pen.paths, width: x - gap }
+  const A = (gap: number) => L(0.92, gap, (p, x) => {
+    p.moveTo([x(0.12), 0]).lineTo([x(0.46), 1 - o * 1.75]).lineTo([x(0.8), 0])
+    p.moveTo([x(0.23), 0.31]).lineTo([x(0.69), 0.31])
+  })
+  const T = (gap: number) => L(0.7, gap, (p, x) => { p.moveTo([x(0), 1 - o]).lineTo([x(0.7), 1 - o]); p.moveTo([x(0.35), 1 - o]).lineTo([x(0.35), 0]) })
+  const ell = L(0.6, 0.1, (p, x) => p.moveTo([x(o), 1]).lineTo([x(o), o]).lineTo([x(0.6), o]))
+  const N = L(0.84, 0.17, (p, x) => {
+    // three bars: a mitre at the N's sharp angles would run out into a spike
+    p.moveTo([x(o), 0]).lineTo([x(o), 1]); p.moveTo([x(0.84 - o), 0]).lineTo([x(0.84 - o), 1])
+    p.moveTo([x(0.2), 0.88]).lineTo([x(0.64), 0.12])
+  })
+  const I = L(NAVY, 0.19, (p, x) => p.moveTo([x(o), 0]).lineTo([x(o), 1]))
+  const C = L(0.88, 0, (p, x) => {
+    const rx = 0.5 - o, ry = 0.5 - o, a0 = 0.8, n = 14
+    const at = (i: number): Pt => { const t = a0 + ((2 * Math.PI - 2 * a0) * i) / n; return [x(0.5) + rx * Math.cos(t), 0.5 + ry * Math.sin(t)] }
+    p.moveTo(at(0)); for (let i = 1; i <= n; i++) p.lineTo(at(i))
+  })
+  return [A(0.03), T(0.17), ell, A(0.14), N, T(0.2), I, C]
 }
 
 // ===== The model =============================================================
@@ -572,51 +608,61 @@ function build(detail: boolean) {
 
   // ---- the corner drum: attic, sign, sculpture, globe --------------------------
   prism(pl, drumRing, H_EAVE, H_DRUM, roof)
+  // the attic runs on over the straight walls for a short way, then steps down
+  for (const [l, h] of [[1.1, H_DRUM], [2.3, 24.25]] as [number, number][]) {
+    const top = h === H_DRUM ? roof : pl
+    prism(pl, rect(XF, XF + 1.5, T1[1] - 0.01, T1[1] + l), H_EAVE, h, top)
+    const q = (u: number, v: number): XY => [T2[0] + u * UH[0] + v * VH[0], T2[1] + u * UH[1] + v * VH[1]]
+    prism(pl, [q(-0.01, 0), q(l, 0), q(l, 1.5), q(-0.01, 1.5)], H_EAVE, h, top)
+  }
   {
-    // the sculpture group, on the corner's bisector
-    const dir: XY = [Math.cos(AMID), Math.sin(AMID)], tan: XY = [-dir[1], dir[0]]
-    const gc: XY = [RC[0] + dir[0] * 2.4, RC[1] + dir[1] * 2.4]
+    // the sculpture group on the corner's bisector, its plinth at the drum's front
+    const dir: XY = [Math.cos(AMID), Math.sin(AMID)], tan: XY = [-dir[1], dir[0]], Z = H_DRUM
+    const gc: XY = [RC[0] + dir[0] * 3.3, RC[1] + dir[1] * 3.3]
+    /** a along the front (to the right seen from the street for +), b towards the street, z above the attic */
+    const G = (a: number, b: number, z: number): V3 => [gc[0] + tan[0] * a + dir[0] * b, gc[1] + tan[1] * a + dir[1] * b, Z + z]
     const th = Math.atan2(tan[1], tan[0])
-    box(pl, [gc[0], gc[1], H_DRUM + 0.25], 2.2, 0.95, 0.25, th, pl, false) // plinth
-    cyl(pl, gc, 0.55, 0.75, H_DRUM + 0.5, 25.75, CYL, pl) // cradle
-    sphere(pl, [gc[0], gc[1], 26.75], 1.15, detail ? 16 : 10, detail ? 10 : 7)
+    const pc = G(0, 0.5, 0)
+    box(pl, [pc[0], pc[1], Z + 0.22], 2.15, 1.55, 0.22, th, pl, false) // plinth
+    cyl(pl, gc, 1.05, 0.62, Z + 0.44, Z + 1.0, CYL, pl) // the seat of the globe
+    sphere(wl, [gc[0], gc[1], Z + 1.95], 1.17, detail ? 24 : 10, detail ? 16 : 7)
     if (detail) {
       // the globe's white ribs: meridians and parallels as thin rings
-      const rr = 1.19
+      const rr = 1.23, C: V3 = [gc[0], gc[1], Z + 1.95]
       for (let k = 0; k < 6; k++) {
         const az = (Math.PI * k) / 6
-        const ring: V3[] = Array.from({ length: 16 }, (_, i) => { const ph = (2 * Math.PI * i) / 16; return [gc[0] + rr * Math.cos(ph) * Math.cos(az), gc[1] + rr * Math.cos(ph) * Math.sin(az), 26.75 + rr * Math.sin(ph)] as V3 })
-        for (let i = 0; i < 16; i++) {
-          const a = ring[i], b = ring[(i + 1) % 16], w: V3 = [-Math.sin(az) * 0.05, Math.cos(az) * 0.05, 0]
-          poly(pl, [[a[0] - w[0], a[1] - w[1], a[2]], [b[0] - w[0], b[1] - w[1], b[2]], [b[0] + w[0], b[1] + w[1], b[2]], [a[0] + w[0], a[1] + w[1], a[2]]], [(a[0] + b[0]) / 2 - gc[0], (a[1] + b[1]) / 2 - gc[1], (a[2] + b[2]) / 2 - 26.75])
-          poly(pl, [[a[0] - w[0], a[1] - w[1], a[2]], [b[0] - w[0], b[1] - w[1], b[2]], [b[0] + w[0], b[1] + w[1], b[2]], [a[0] + w[0], a[1] + w[1], a[2]]], [-((a[0] + b[0]) / 2 - gc[0]), -((a[1] + b[1]) / 2 - gc[1]), -((a[2] + b[2]) / 2 - 26.75)])
+        const ring = Array.from({ length: 20 }, (_, i): V3 => { const ph = (2 * Math.PI * i) / 20; return [C[0] + rr * Math.cos(ph) * Math.cos(az), C[1] + rr * Math.cos(ph) * Math.sin(az), C[2] + rr * Math.sin(ph)] })
+        for (let i = 0; i < 20; i++) {
+          const a = ring[i], b = ring[(i + 1) % 20], w: V3 = [-Math.sin(az) * 0.05, Math.cos(az) * 0.05, 0]
+          const o: V3 = [(a[0] + b[0]) / 2 - C[0], (a[1] + b[1]) / 2 - C[1], (a[2] + b[2]) / 2 - C[2]]
+          poly(pl, [[a[0] - w[0], a[1] - w[1], a[2]], [b[0] - w[0], b[1] - w[1], b[2]], [b[0] + w[0], b[1] + w[1], b[2]], [a[0] + w[0], a[1] + w[1], a[2]]], o)
         }
       }
       for (const lat of [-0.55, 0, 0.55]) {
-        const rz = 26.75 + rr * Math.sin(lat), rh = rr * Math.cos(lat)
-        cyl(pl, gc, rh + 0.04, rh + 0.04, rz - 0.05, rz + 0.05, 16, null)
+        const rz = C[2] + rr * Math.sin(lat), rh = rr * Math.cos(lat)
+        cyl(pl, gc, rh, rh, rz - 0.05, rz + 0.05, 24, null)
       }
     }
-    // the two seated figures with garlands, facing out to the corner
+    // two seated women leaning back against the globe's seat, knees outwards,
+    // one elbow on the knee, the other hand holding the garland
+    const n = detail ? 10 : 5
+    const L = (pts: V3[], rad: number[], k = n) => limb(pl, pts, rad, k)
     for (const s of [-1, 1]) {
-      const fc: XY = [gc[0] + tan[0] * s * 1.45, gc[1] + tan[1] * s * 1.45]
-      const P = (a: number, b: number): XY => [fc[0] + tan[0] * s * a + dir[0] * b, fc[1] + tan[1] * s * a + dir[1] * b]
-      // lap and legs reaching outwards, torso, head
-      const lap = P(0.35, 0.15)
-      box(pl, [lap[0], lap[1], H_DRUM + 0.5 + 0.3], 0.7, 0.42, 0.3, th)
-      const tor = P(-0.1, -0.05)
-      box(pl, [tor[0], tor[1], H_DRUM + 0.5 + 0.6 + 0.45], 0.28, 0.24, 0.45, th)
-      sphere(pl, [tor[0], tor[1], H_DRUM + 0.5 + 1.5 + 0.2], 0.2, detail ? 10 : 6, detail ? 6 : 4)
+      const P = (a: number, b: number, z: number) => G(s * a, b, 0.44 + z)
+      L([P(1.0, 0.55, 0.3), P(1.02, 0.5, 0.85), P(1.08, 0.5, 1.3)], [0.46, 0.33, 0.37]) // hips, waist, chest
+      ellipsoid(pl, P(1.14, 0.58, 1.86), [0.24, 0.24, 0.29], detail ? 12 : 6, detail ? 8 : 4) // head
+      L([P(1.1, 0.5, 1.45), P(1.13, 0.55, 1.7)], [0.14, 0.12], detail ? 8 : 4)
+      L([P(1.0, 0.7, 0.28), P(1.72, 0.95, 0.5), P(1.5, 1.35, 0.1)], [0.4, 0.33, 0.2]) // the near leg under its drapery
+      L([P(1.0, 0.45, 0.26), P(1.85, 0.5, 0.36), P(1.95, 0.9, 0.1)], [0.4, 0.34, 0.2])
+      L([P(1.3, 0.55, 1.36), P(1.62, 0.8, 0.8), P(1.34, 0.82, 1.3)], [0.17, 0.14, 0.1], detail ? 8 : 4)
+      L([P(0.86, 0.55, 1.36), P(0.6, 0.85, 1.02), P(0.42, 1.2, 0.9)], [0.17, 0.14, 0.11], detail ? 8 : 4)
       if (detail) {
-        const sh = P(-0.35, 0.05) // the arm towards the globe
-        box(pl, [sh[0], sh[1], H_DRUM + 0.5 + 1.15], 0.28, 0.11, 0.12, th)
-        const ft = P(1.0, 0.35) // the shins down the plinth's front
-        box(pl, [ft[0], ft[1], H_DRUM + 0.5 + 0.2], 0.12, 0.35, 0.2, th)
-        // the garland hanging over the plinth's front
-        const g0 = P(0.2, 0.95)
-        box(pl, [g0[0], g0[1], H_DRUM + 0.1], 0.45, 0.1, 0.22, th)
+        ellipsoid(pl, P(1.14, 0.5, 1.95), [0.29, 0.29, 0.24], 10, 6) // hair
+        L([P(0.42, 1.2, 0.95), P(0.5, 1.38, 0.5), P(0.54, 1.45, 0.06)], [0.1, 0.17, 0.14], 8) // the garland's end
       }
     }
+    // the garland between their hands
+    L([G(-0.42, 1.2, 1.34), G(-0.25, 1.35, 0.95), G(0, 1.42, 0.82), G(0.25, 1.35, 0.95), G(0.42, 1.2, 1.34)], [0.1, 0.17, 0.2, 0.17, 0.1], detail ? 8 : 4)
   }
 
   // ---- facades ------------------------------------------------------------------
@@ -650,8 +696,8 @@ function build(detail: boolean) {
       const w = b.kind === 'narrow' ? 0.8 : 1.9
       if (base) {
         if (b.kind === 'door') {
-          f.arched(pl, b.s, 2.6, 0, 4.9 - 1.3, d0 + 0.06)
-          f.arched(win, b.s, 2.0, 0, 4.6 - 1.0, d0 + 0.12)
+          f.arched(pl, b.s, 2.6, 0.5, 4.9 - 1.3, d0 + 0.18)
+          f.arched(win, b.s, 2.0, 0.5, 4.6 - 1.0, d0 + 0.24)
         } else if (b.kind === 'arcade') {
           // Holzdamm's ground floor: a square window under a tall arched one
           wnd(f, b.s, 1.8, 1.0, 4.2, d0)
@@ -711,6 +757,16 @@ function build(detail: boolean) {
       for (const [z0, z1] of detail ? [[F10, F11], [F20, F21], [F30, F31], [F40, F41]] : [[F10, F11], [F20, F31], [F40, F41]]) {
         arcPanel(pl, a - aw(1.5 + 2 * FR), a + aw(1.5 + 2 * FR), z0 - FR, z1 + FR, 0.06)
         arcPanel(win, a - aw(1.5), a + aw(1.5), z0, z1, 0.12)
+        if (detail) {
+          // mullion and transom, sill, and the railing of the French balcony
+          const zt = z0 + (z1 - z0) * 0.68
+          arcPanel(pl, a - aw(0.08), a + aw(0.08), z0, zt, 0.18)
+          arcPanel(pl, a - aw(1.5), a + aw(1.5), zt, zt + 0.08, 0.18)
+          const line = (w: number): XY[] => Array.from({ length: 5 }, (_, i) => { const t = a - aw(w) + (aw(w) * i) / 2; return [RC[0] + RR * Math.cos(t), RC[1] + RR * Math.sin(t)] as XY })
+          strip(pl, line(2.0), 0, 0.3, z0 - 0.14, z0)
+          strip(pl, line(2.0), 0.22, 0.3, z0 + 0.7, z0 + 0.8, { back: true })
+          for (let i = 0; i < 7; i++) { const t = a - aw(1.9) + (aw(1.9) * i) / 3, q = AP(t, 0, 0.26); box(pl, [q[0], q[1], z0 + 0.35], 0.04, 0.04, 0.35, t, null, false) }
+        }
       }
     }
     // giant columns on the second and third floors: pairs at the ends, singles between
@@ -726,9 +782,9 @@ function build(detail: boolean) {
   strip(pl, SUP, 0, 0.5, 21.9, H_COR) // main cornice
   strip(pl, SUP, 0, 0.3, H_STR, H_STR + 0.45) // string course under the top floor (the corner's balcony)
   strip(pl, SLO, 0, 0.4, 8.95, 9.5) // the base's cornice, the corner's balcony
-  strip(pl, SLO, 0, 0.12, 0, 0.7) // plinth
+  strip(pl, SLO, 0, 0.12, 0.001, 0.7) // plinth; the wall below it runs down to y = 0
   if (detail) {
-    strip(pl, SLO, 0, 0.15, 4.95, 5.25)
+    strip(pl, SLO, 0, 0.15, 4.72, 5.0)
     // pedestals on the attic over the piers, and the balcony balustrade on the corner
     const ped = (f: Face, ss: number[]) => { for (const s of ss) f.block(pl, s, 0.6, H_COR, H_EAVE + 0.45, 0.32, pl, false) }
     ped(F([XU, PN0], [XU, C1]), [0.6, 3.4, 7.1, 10.7, 14.3, 17.75])
@@ -779,6 +835,8 @@ function build(detail: boolean) {
       cyl(pl, [p[0], p[1]], 0.46, 0.4, 0.9, 8.6, CYL, null)
       if (detail) { const q = fh.P(sc + ds, 0, out - 0.55); box(pl, [q[0], q[1], 8.42], 0.6, 0.6, 0.18, Math.atan2(UH[1], UH[0])) }
     }
+    // three steps up to the doors between the pedestals
+    for (const [h, d] of detail ? [[0.5, out - 1.15], [0.33, out - 0.8], [0.17, out - 0.45]] : [[0.5, out - 0.6]]) fh.block(pl, sc, 12.4, 0, h, d, pl, false)
     // the balcony's balustrade on top
     const bl: XY[] = [[fh.P(sc - 6.5, 0, 0)[0], fh.P(sc - 6.5, 0, 0)[1]], [fh.P(sc - 6.5, 0, out)[0], fh.P(sc - 6.5, 0, out)[1]], [fh.P(sc + 6.5, 0, out)[0], fh.P(sc + 6.5, 0, out)[1]], [fh.P(sc + 6.5, 0, 0)[0], fh.P(sc + 6.5, 0, 0)[1]]]
     if (detail) balusters(bl, 9.6, 10.6)
@@ -787,39 +845,69 @@ function build(detail: boolean) {
     fh.block(sign, sc, 6.6, 4.0, 4.6, 3.7, roof, true, 0)
     // the canopy at the far end (OSM way/643496802)
     fh.block(roof, 66.8, 7.0, 3.7, 4.1, 3.3, roof, true, 0)
+    fh.block(pl, 66.0, 3.4, 0, 0.5, 0.9, pl, false) // the step at the far door
     for (const ds of [-3.2, 3.2]) { const p = fh.P(66.8 + ds, 0, 3.1); cyl(roof, [p[0], p[1]], 0.08, 0.08, 0, 3.7, 6, null) }
   }
 
   // ---- the ATLANTIC letters ----------------------------------------------------
   {
-    const { paths, width } = atlantic()
-    const k = 1.6, depth = 0.25 / k
+    // Box letters: navy sides and rim, the white face 8 cm proud of the rim.
+    const word = atlantic(), k = 1.6, width = word.reduce((t, l) => t + l.w + l.gap, 0)
+    // level and slanting bars in short pieces, so that they follow the curve too
+    const bend = (paths: Pt[][]) => paths.map((path) => path.flatMap((p, i): Pt[] => {
+      if (i === 0) return [p]
+      const a = path[i - 1], n = Math.max(1, Math.ceil(Math.abs(p[0] - a[0]) / 0.28))
+      return Array.from({ length: n }, (_, j): Pt => [a[0] + ((p[0] - a[0]) * (j + 1)) / n, a[1] + ((p[1] - a[1]) * (j + 1)) / n])
+    }))
+    const set = (at: (s: number, v: number, d: number) => V3, d0: number, d1: number, back: boolean) => {
+      let s0 = -width / 2
+      for (const l of word) {
+        const mid = s0 + l.w / 2
+        strokes(sign, back ? l.pen.paths : bend(l.pen.paths), { width: NAVY, depth: 1, back, place: (u, v, w) => at((mid + u) * k, v * k, d0 + (d1 - d0) * w) })
+        strokes(pl, back ? l.face.paths : bend(l.face.paths), { width: FACE, depth: 1, place: (u, v, w) => at((mid + u) * k, v * k, d1 - 0.03 + 0.11 * w) })
+        s0 += l.w + l.gap
+      }
+    }
     // on the centre, standing free on the pedestal, facing the lake
-    strokes(sign, paths, { width: 0.2, depth, back: true, place: (u, v, w) => [XC + 0.7 - (w - depth / 2) * k, YAX + (width / 2 - u) * k, 24.4 + v * k] })
-    // round the corner drum's attic
-    const Rl = RR - 0.04
-    strokes(sign, paths, { width: 0.2, depth, place: (u, v, w) => { const a = AMID + ((u - width / 2) * k) / Rl; return [RC[0] + (Rl + w * k) * Math.cos(a), RC[1] + (Rl + w * k) * Math.sin(a), 23.15 + v * k] } })
+    set((s, v, d) => [XC + 0.7 - d, YAX - s, 24.4 + v], -0.12, 0.1, true)
+    // round the corner drum's attic: along the curve, then on along the two straight ends, every stroke set off the wall by its own normal
+    const half = (RR * (A2 - A1)) / 2
+    set((s, v, d) => {
+      const z = 23.2 + v
+      if (Math.abs(s) <= half) return AP(AMID + s / RR, z, d)
+      const e = s < 0 ? -1 : 1, q = AP(AMID + (e * half) / RR, z, d), over = Math.abs(s) - half
+      return e < 0 ? [q[0], q[1] + over, z] : [q[0] + UH[0] * over, q[1] + UH[1] * over, z]
+    }, -0.05, 0.12, false)
   }
 
   // ---- detail-only roof furniture ------------------------------------------------
   if (detail) {
     // plant on the flat roofs
-    box(pl, [-9.0, 19.5, H_TOP + 0.7], 2.6, 2.0, 0.7, Math.atan2(UH[1], UH[0]))
+    box(pl, [-19.0, 24.0, H_TOP + 0.7], 2.0, 2.6, 0.7)
     box(pl, [41.5, -9.5, H_TOP + 0.7], 3.0, 2.2, 0.7, Math.atan2(UH[1], UH[0]))
-    for (const p of [[2.0, 22.0], [20.0, 26.5], [44.0, 5.0]] as XY[]) box(roof, [p[0], p[1], H_TOP + 0.9], 0.45, 0.45, 0.9)
+    for (const p of [[2.0, 17.5], [20.0, 21.5], [40.0, 5.0]] as XY[]) box(roof, [p[0], p[1], H_TOP + 0.9], 0.45, 0.45, 0.9)
   }
 
+  // Everything stands on the street datum; only what rests on z = 0 (walls,
+  // plinth, pedestals, steps, posts) keeps its foot there and runs down.
+  for (const part of [pl, wl, cu, roof, win, sign]) for (let i = 1; i < part.pos.length; i += 3) if (Math.abs(part.pos[i]) > 1e-4) part.pos[i] += LIFT
   return { pl, wl, cu, roof, win, sign }
 }
 
 // ===== Materials ==============================================================
+/** On the white face of one of the two signs: proud of the corner's wall, or on the centre's letters. */
+const signFace = (p: V3, h: number) =>
+  (h > 24.4 && p[0] < XC + 0.65 && p[1] > C0 && p[1] < C1) || (h < 24.85 && Math.abs(Math.hypot(p[0] - RC[0], p[1] - RC[1]) - RR - 0.2) < 0.05 && p[0] < RC[0] + 2.5)
 /** Floodlit street faces: the lake front, the corner and Holzdamm, not the back or the courtyard. */
 const streetLight = (p: V3, n: V3) => {
+  const h = p[2] - LIFT
+  // the sign's white faces, which are lit from within
+  if (h > 23.1 && h < 26.2 && n[2] < 0.6 && signFace(p, h)) return 1
   if (n[2] > 0.6) return 0
   const lake = -n[0], hz = -(n[0] * VH[0] + n[1] * VH[1])
   const vHz = (p[0] - HEND[0]) * VH[0] + (p[1] - HEND[1]) * VH[1]
   const nearFront = p[0] < XU + 1 || vHz < 1.5
-  return nearFront && (lake > 0.3 || hz > 0.3) ? Math.max(0.45, 0.95 - 0.02 * p[2]) : 0
+  return nearFront && (lake > 0.3 || hz > 0.3) ? Math.min(0.95, Math.max(0.45, 0.95 - 0.02 * h)) : 0
 }
 if (import.meta.main) {
   for (const detail of [false, true]) {
