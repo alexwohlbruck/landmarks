@@ -6,106 +6,118 @@
  * Writes two levels of detail in the same frame:
  * - models/rostock-kurhaus-warnemuende.glb, the low model;
  * - models/rostock-kurhaus-warnemuende.detail.glb: the same building with
- *   the KURHAUS sign and logo, the stair in eight steps, finer brick bands,
- *   three stripes per portal pier, glazing-bar ribs on the restaurant and
- *   the garden veranda, transoms in the hall's garden windows, the tower's
- *   glass-brick bands, and railings (rail on posts) on the south round
- *   block's roof terrace and the restaurant terrace.
+ *   the KURHAUS sign and logo, the stairs at their real riser counts with
+ *   handrails, finer clinker bands, the bars of the tall windows, the
+ *   brackets under the hall's parapet, the portal's stepped ornament and
+ *   lamps, the veranda's frames, and railings on the roof terraces.
  *
  * Frame: x east, y north, z up, metres, turned to bearing 66.6: +y runs
  * along the hall toward the east-north-east, -y is the entrance front on
- * Kurhausstraße, +x the Kurhausgarten, -x the promenade. Anchor lng
- * 12.079502, lat 54.179288, the centroid of OSM way/34329141.
+ * Kurhausstraße, +x the Kurhausgarten (south-south-east), -x the promenade.
+ * Anchor lng 12.079502, lat 54.179288, the centroid of OSM way/34329141.
  *
  * One building: the Kurhaus by Stadtbaudirektor Gustav Wilhelm Berringer,
  * begun 1914, finished 1926-28 in the Neues Bauen with Art Deco touches,
  * opened 24 May 1928 (de.wikipedia "Kurhaus Warnemünde"). The tall Kursaal
- * with the low entrance wing, the round-cornered blocks, the glazed
- * restaurant, the garden veranda and the service wing all touch above
- * ground and stay in one model. The low white block south-east of the
+ * with the low entrance wing, the round-ended blocks, the glazed
+ * restaurant, the garden veranda with its terraces and the service wing all
+ * touch above ground and stay in one model. The low white kiosk before the
  * garden terrace (way/204824408, 3 m) stands apart and is left to the map.
  *
  * Identity, in order: the white symmetrical entrance front with its dark
  * brick doorway between two piers striped in clinker, the stair between
- * banded cheek walls, and the stepped tower with its glass-brick strip
- * rising over it; the tall Kursaal whose corners are banded in clinker
- * (the article names the clinker bands on the base, the terrace parapets
- * and the hall's corners); the garden side's five tall windows over the
- * glazed veranda and the banded garden terrace with its central stair; the
- * round-cornered blocks with roof terraces; the glazed restaurant on the
- * promenade side under its thin roof rising toward the hall.
+ * banded cheek walls, and the tower over it, two white piers with a glass
+ * prow between; the tall Kursaal with thin clinker stripes round its
+ * corners; the garden front: five tall windows over a glazed veranda, and
+ * before it two terraces, one above the other, behind clinker-banded walls,
+ * climbed by two flights in line between flaring flank walls; the
+ * round-ended blocks with roof terraces; the glass restaurant on the
+ * promenade side under a curved roof that runs on to a round stair tower.
+ *
+ * The garden stairs (measured on the orthophoto, the surface model and the
+ * photos k03, k04, k08 and k10 below): the garden lies at 0.6. A flight of
+ * 11-12 risers, 4.8 m wide, climbs to the lower terrace at 2.35, 28.4 m
+ * long and about 6 m deep, behind a banded wall to 2.85. A second flight of
+ * about 10 risers in the same line climbs from there to the upper terrace
+ * at 3.75, level with the veranda's floor: narrow beside the stair, 1.8 m
+ * deeper at both ends, behind a banded wall to 4.35. Both walls turn out
+ * beside their flight as flanks 0.8 m thick with level tops; handrails run
+ * down the flanks. Low banded planter walls run on before the two garden
+ * blocks.
  *
  * Evidence
  *  - OSM (© OpenStreetMap contributors, ODbL): way/34329141, Kurhaus
  *    Warnemünde, height 16.10 m, flat roof, building:colour white,
  *    wikidata Q1739428, and its parts: the hall roof (way/204828574) and
  *    the strips either side of it (way/204828575, way/204828584); the tower
- *    (way/204828582, 17 m); the single-storey surround (way/204828577,
- *    8 m); the glass restaurant (way/204828583, 13 m, two levels); the
- *    portal (way/204828580); the brick terrace base on the promenade side
- *    (way/204828568, 2.5 m); the service link (way/204906899, 12 m); a
- *    round part inside it (way/204906862, 11.7 m, hidden under the link's
- *    roof and not modelled); a small glass part (way/204828572). The plan
- *    follows these outlines. The bearing is the hall's long side.
+ *    with its three-cornered prow (way/204828582, 17 m); the surround
+ *    (way/204828577, 8 m); the glass restaurant (way/204828583); the portal
+ *    (way/204828580); the promenade terrace (way/204828568, 2.5 m); the
+ *    roof past the restaurant (way/204906899, height 12 m, min_height
+ *    11.6 m) and the round tower under it (way/204906862); the walls and
+ *    steps of the garden terrace (way/204824430, way/204824442,
+ *    way/53288328 with 10 steps), of the entrance (way/204828559, 12 steps,
+ *    way/204828564, way/204828566) and of the promenade terrace
+ *    (way/204828562, 11 steps). The bearing is the hall's long side.
  *  - Surface model and bare earth, 1 m: © GeoBasis-DE/M-V 2024, DOM1 (WCS
  *    https://www.geodaten-mv.de/dienste/dom_wcs) and DGM (WCS
- *    https://www.geodaten-mv.de/dienste/dgm_wcs). Every height below comes
- *    from it, read in this frame above the lowest ground (2.16 m asl). Its
- *    tall roofs sit about 2.5 m toward -x of the OSM plan, as on the other
- *    Warnemünde models, so the plan follows OSM and only heights follow it.
+ *    https://www.geodaten-mv.de/dienste/dgm_wcs). Heights are read in this
+ *    frame above the lowest ground (2.16 m asl).
  *  - Orthophoto: © GeoBasis-DE/M-V 2024, 20 cm DOP (WMS
- *    https://www.geodaten-mv.de/dienste/adv_dop): the plan, the pale
- *    roofs, the hall's metal roof, the restaurant's roof.
+ *    https://www.geodaten-mv.de/dienste/adv_dop), turned into this frame:
+ *    the terraces, flights and flank walls, the garden blocks (the OSM
+ *    outline draws the north-east one 2 m too far out and 3 m too far
+ *    south), the hall's length (29 m), the roof slabs. High roofs lean
+ *    toward -x on it by about 0.14 m per metre of height; allowed for.
  *  - Photos (Wikimedia Commons), daylight:
- *    Martin Kraft, "MJK 84217 Kurhaus Warnemünde.jpg", CC BY-SA 4.0,
- *      https://commons.wikimedia.org/wiki/File:MJK_84217_Kurhaus_Warnem%C3%BCnde.jpg
- *      (the entrance front head-on: portal, piers, stair, tower, window
- *      bands, the KURHAUS sign);
- *    User:Schiwago, "Warnemuende Kurhaus.jpg", CC BY-SA 2.5,
- *      https://commons.wikimedia.org/wiki/File:Warnemuende_Kurhaus.jpg
- *      (the promenade side: the round block, the restaurant on its white
- *      storey, the roof rising to the hall, the hall's banded corners);
- *    An-d, "Warnemünde Kurhaus von Süden.jpg", CC BY-SA 3.0,
+ *    An-d, "Warnemünde Kurhaus von Süden.jpg", CC BY-SA 3.0 (k10),
  *      https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Kurhaus_von_S%C3%BCden.jpg
- *      (the garden side: five windows, veranda, terrace and stair);
- *    Timur Y, "Warnemünde, Rostock, Germany - panoramio (5).jpg", CC BY 3.0,
- *      https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde,_Rostock,_Germany_-_panoramio_(5).jpg
- *      (the round block and tower from the north-west);
+ *      (the garden front head-on: heights and spacing scaled from it);
  *    Gunnar Klack, "2009-12-28-Kurhaus-Warnemuende 01.jpg" to "04.jpg",
  *      CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2009-12-28-Kurhaus-Warnemuende_01.jpg
- *      and _02, _03, _04 (all sides in winter);
+ *      and _02, _03, _04 (the entrance front, the garden front from the
+ *      south-west and head-on);
  *    Doris Antony, Berlin, "Warnemuende Kurhaus 2013.jpg" and
- *      "Warnemuende Kurhaus S.jpg", CC BY-SA 4.0,
+ *      "Warnemuende Kurhaus S.jpg" (k08), CC BY-SA 4.0,
  *      https://commons.wikimedia.org/wiki/File:Warnemuende_Kurhaus_2013.jpg,
  *      https://commons.wikimedia.org/wiki/File:Warnemuende_Kurhaus_S.jpg
- *      (the garden side and the veranda).
- *  - Look-only (Free Art Licence, not on the evidence list; used only to
- *    compare a render, nothing rests on it): A.Savin, "Rostock asv2018-04
- *    img09 Warnemuende Kurhaus.jpg",
- *    https://commons.wikimedia.org/wiki/File:Rostock_asv2018-04_img09_Warnemuende_Kurhaus.jpg
+ *      (both flights and both terrace walls from the south);
+ *    Martin Kraft, "MJK 84217 Kurhaus Warnemünde.jpg", CC BY-SA 4.0,
+ *      https://commons.wikimedia.org/wiki/File:MJK_84217_Kurhaus_Warnem%C3%BCnde.jpg
+ *      (the entrance front head-on);
+ *    MyRobotron, "Warnemünde Panorama Neptun Ost.jpg", CC0,
+ *      https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Panorama_Neptun_Ost.jpg
+ *      (from the hotel's roof: the whole plan, the glass prow, the curved
+ *      roof, the round ends);
+ *    User:Schiwago, "Warnemuende Kurhaus.jpg", CC BY-SA 2.5,
+ *      https://commons.wikimedia.org/wiki/File:Warnemuende_Kurhaus.jpg
+ *      (the promenade side: round block, terrace, leaning glass front);
+ *    Timur Y, "Warnemünde, Rostock, Germany - panoramio (3).jpg" and
+ *      "(5).jpg", CC BY 3.0,
+ *      https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde,_Rostock,_Germany_-_panoramio_(3).jpg,
+ *      https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde,_Rostock,_Germany_-_panoramio_(5).jpg
+ *      (the round stair tower under the roof's end; the west corner).
+ *  - Look-only (Free Art Licence, not on the evidence list; nothing rests
+ *    on it): A.Savin, "Rostock asv2018-04 img09 Warnemuende Kurhaus.jpg".
  *  - Published: de.wikipedia "Kurhaus Warnemünde" (CC BY-SA 4.0): the
  *    architect, dates, the H plan open to the sea and the garden, the main
  *    entrance on the west, the clinker bands.
  *
- * Heights (surface model, above the lowest ground): the hall's parapet 15.3
- * and its metal roof's ridge 16.1; the tower 17.4 and its step 16.2-16.5;
- * the entrance wing 8.5-8.9; the north round block 9.0; the restaurant's
- * roof 11.9 at its outer edge to 14.8 against the hall; the veranda 7.8
- * and the garden terrace 3.4-4.3; the service wing 8.4 with a block of
- * 12.0; the link 12.4-12.8.
- * Estimated from the photos: the restaurant's white storey (5.0 m), the
- * window bands and their heights, the tower's width (6.8 m, shaft 3.4 m),
- * the portal's proportions, the stair (seven risers to about 1.6 m), the
- * clinker stripes (0.42 m, two to six per corner), the sign's size.
- * Colours from sunlit photos: the render white, clinker brown-red.
+ * Heights (surface model, above the lowest ground): the hall's long
+ * parapets 15.2, its end walls 15.75; the tower 17.2; the wing 8.5; the
+ * garden blocks' slabs 8.5; the restaurant's roof 11.7 to 13.9, its
+ * continuation 12.1 to 12.85; the service block 12.0; the promenade
+ * terrace 3.3; the garden terraces 2.35 and 3.75.
+ * Estimated from the photos: window sizes, the stripes' width, the portal's
+ * proportions, the door and veranda frames, wall thicknesses.
  *
- * Doubts: the promenade-side box of 5.8 m (x -23.4..-16.6) is in the
- * surface model but no photo shows it clearly; it may be awnings rather
- * than a building. The low terrace in front of the restaurant reads 3.3 m in
- * the surface model, likely umbrellas over a lower terrace; it is modelled
- * at 2.2 m from OSM's 2.5 m. The service wing's east side is seen only far
- * off. The restaurant's two levels are drawn as one white storey and the
- * glass storey above, as the photos show.
+ * Doubts: the spiral stair's foot (the one photo shows a landing 2.4 m up
+ * toward the block, not how it goes on); the two posts under the long roof
+ * stand for steelwork seen only from below; the awning over the promenade
+ * terrace's southern half is in the 2024 surface model (5.8 m) and
+ * orthophoto but in no photo, so its posts are a guess; the yard side
+ * behind the service wing. Left out: the SPIELBANK sign, flagpoles,
+ * planting, furniture and the small plant yard by the entrance wing.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -121,25 +133,30 @@ type Layer = { part: Part; material: MaterialSpec }
 // toward the east-north-east, -y the entrance front (west-south-west), +x the garden (south-south-east),
 // -x the promenade side. z = 0 is the lowest ground under the outline.
 const GF = 1.3 // the forecourt in front of the entrance
-const GG = 0.7 // the garden
-const AX = 6.1 // the entrance front's axis (the portal, OSM way/204828580)
+const GG = 0.6 // the garden
+const GP = 1.4 // the promenade side
+const AX = 7.1 // the entrance front's axis: portal, tower and hall share it
+const YC = 0.45 // the garden front's axis: stair, terraces and hall windows
 
-// heights, from the surface model
-const Z_WING = 8.7 // the entrance wing and the round-cornered blocks
-const Z_RB = 9.0 // the north round-cornered block
-const Z_HALL = 15.3, Z_RIDGE = 16.1 // the hall's eaves (parapet) and the low ridge of its metal roof
-const Z_TOWER = 17.4, Z_SHOULDER = 16.2
-const Z_VER = 7.8, Z_TERR = 3.8 // the garden veranda and the terrace it stands on
-const Z_SERV = 8.4, Z_SERV2 = 12.0, Z_LINK = 12.4
-const Z_GB = 5.0 // the white storey under the glass restaurant
-const Z_GR0 = 11.2, Z_GR1 = 14.6 // the glass restaurant's roof, at its outer edge and at the hall
-const Z_NT = 2.2, Z_NT2 = 5.8 // the promenade-side terraces
+// heights, from the surface model and the photos
+const Z_WING = 8.5 // the entrance wing's parapet
+const Z_SLAB = 8.15 // underside of the flat roof slabs of the garden blocks
+const Z_RB = 8.7 // the round-ended blocks' roof terraces
+const Z_HALL = 15.2, Z_END = 15.75 // the hall's long parapets, and its end walls
+const Z_TOWER = 17.2
+const Z_LOW = 2.35, Z_LOWP = 2.85 // the lower garden terrace and its wall's top
+const Z_UP = 3.75, Z_UPP = 4.35 // the upper garden terrace (the veranda's floor) and its wall's top
+const Z_PT = 3.3, Z_PTP = 3.6 // the promenade terrace
+const Z_SERV2 = 12.0
+const Z_GB = 8.0 // the storey under the glass restaurant
+const Z_GR0 = 11.7, Z_GR1 = 13.9 // the glass restaurant's roof, at its outer edge and at the hall
 
-// plan pieces (from OSM way/34329141 and its parts, turned into this frame)
-const HALL = { x0: -2.0, x1: 17.7, y0: -12.6, y1: 14.9 }
-const WING = { x0: -6.1, x1: 19.8, y0: -29.2, y1: -12.6 }
-const GR = { x0: -13.7, x1: -2.0, y0: -11.6, y1: 14.3 }
-const VER = { x0: 17.7, x1: 21.4, y0: -11.8, y1: 10.7 }
+// plan pieces (OSM way/34329141 and its parts and walls, corrected by the orthophoto)
+const HALL = { x0: -2.3, x1: 16.9, y0: -14.0, y1: 14.9 }
+const WING = { x0: -6.1, x1: 19.9, y0: -29.2 }
+const GR = { x0: -13.7, y0: -11.7, y1: 14.2 }
+const GX = 22.8 // the garden blocks' garden walls
+const VX = 21.3 // the veranda's glass
 
 function prism(p: Part, r: XY[], z0: number, z1: number, top = true, bottom = false) {
   walls(p, r, z0, z1)
@@ -186,18 +203,23 @@ function windowsAlong(p: Part, a: XY, b: XY, s0: number, s1: number, n: number, 
   const step = (s1 - s0) / n
   for (let k = 0; k < n; k++) { const c = s0 + step * (k + 0.5); panel(p, a, b, c - w / 2, c + w / 2, z0, z1, out) }
 }
-/** Horizontal stripes of `stripe` on a block's faces a→b: bands from z0 up, each h high, every 2h. */
-function stripes(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, h: number, out = 0.04) {
-  for (let z = z0; z + h <= z1 + 1e-6; z += 2 * h) panel(p, a, b, s0, s1, z, z + h, out)
+/** A square bar from a to b, w thick (handrails, posts), closed at its ends. */
+function bar(p: Part, a: V3, b: V3, w: number) {
+  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]), h = Math.hypot(d[0], d[1]), t = w / 2
+  const s: V3 = h > 1e-6 ? [-d[1] / h, d[0] / h, 0] : [1, 0, 0]
+  const u: V3 = h > 1e-6 ? [-d[0] * d[2] / (h * L), -d[1] * d[2] / (h * L), h / L] : [0, 1, 0]
+  const at = (q: V3, i: number, j: number): V3 => [q[0] + (s[0] * i + u[0] * j) * t, q[1] + (s[1] * i + u[1] * j) * t, q[2] + (s[2] * i + u[2] * j) * t]
+  for (const [i, j, k, l] of [[-1, 1, 1, 1], [1, -1, -1, -1], [1, 1, 1, -1], [-1, -1, -1, 1]]) {
+    const n: V3 = [s[0] * (i + k) + u[0] * (j + l), s[1] * (i + k) + u[1] * (j + l), s[2] * (i + k) + u[2] * (j + l)]
+    face(p, [at(a, i, j), at(a, k, l), at(b, k, l), at(b, i, j)], n)
+  }
+  for (const [q, e] of [[a, -1], [b, 1]] as [V3, number][]) face(p, [at(q, -1, -1), at(q, 1, -1), at(q, 1, 1), at(q, -1, 1)], [d[0] * e, d[1] * e, d[2] * e])
 }
-
-/** A railing as a rail on posts, set `back` metres in from wall a→b, standing on z. */
-function rail(p: Part, a: XY, b: XY, z: number, back = 0.25, h = 1.0) {
-  const { P, n, u } = along(a, b), L = Math.hypot(b[0] - a[0], b[1] - a[1])
-  relief(p, a, b, 0.1, L - 0.1, z + h - 0.08, z + h, -back + 0.04, -back - 0.04, true, true)
-  const m = Math.max(1, Math.round(L / 2.2))
-  for (let k = 0; k <= m; k++) { const c = 0.15 + ((L - 0.3) * k) / m; relief(p, a, b, c - 0.04, c + 0.04, z, z + h - 0.08, -back + 0.04, -back - 0.04, false) }
-  void P; void n; void u
+/** A railing: a rail on posts from a to b, standing on z. */
+function rail(p: Part, a: XY, b: XY, z: number, h = 1.0) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.round(L / 2.2))
+  bar(p, [a[0], a[1], z + h], [b[0], b[1], z + h], 0.08)
+  for (let k = 0; k <= m; k++) { const t = k / m, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; bar(p, [x, y, z - 0.05], [x, y, z + h - 0.04], 0.08) }
 }
 
 // The KURHAUS sign left of the portal: dark metal letters in a plain sans, centre-lines in cap units.
@@ -213,211 +235,342 @@ function sign(p: Part) {
   const pen = new Pen(), ST = 0.16
   let u = ST / 2
   for (const ch of 'KURHAUS') { const g = GLYPHS[ch], one = new Pen(); g.draw(one); pen.add(one, u, 0); u += g.w + ST + 0.12 }
-  const cap = 0.75, x0 = WING.x0 + 1.25, z0 = 3.6, y = WING.y0
+  const cap = 0.6, x0 = WING.x0 + 3.5, z0 = 4.3, y = WING.y0
   strokes(p, pen.paths as Pt[][], { width: ST, depth: 0.08 / cap, place: (a, v, w) => [x0 + a * cap, y - w * cap, z0 + v * cap] })
   // the logo before it: three stacked bars swept back
-  for (let k = 0; k < 3; k++) relief(p, [WING.x0, y], [WING.x1, y], 0.25 + k * 0.1, 1.0, z0 + 0.05 + k * 0.24, z0 + 0.2 + k * 0.24, 0.08)
+  for (let k = 0; k < 3; k++) relief(p, [WING.x0, y], [WING.x1, y], 2.15 + k * 0.1, 3.15, z0 + 0.02 + k * 0.22, z0 + 0.17 + k * 0.22, 0.08)
 }
 
 function build(detail: boolean): Layer[] {
-  const wall = new Part(), brick = new Part(), win = new Part(), roof = new Part()
+  const wall = new Part(), brick = new Part(), win = new Part(), roof = new Part(), step = new Part(), metal = new Part()
+  const bh = detail ? 0.12 : 0.22, bp = detail ? 0.3 : 0.5 // a clinker band's height and spacing on the terrace walls
 
-  // ------------------------------------------------------------ the hall
-  {
-    const { x0, x1, y0, y1 } = HALL, xm = (x0 + x1) / 2
-    box(wall, x0, y0, x1, y1, 0, Z_HALL, false)
-    // the parapet and the low metal roof behind it
-    const l = 0.4
-    for (const [a, b] of [[[x0, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]] as [XY, XY][]) relief(wall, a, b, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), Z_HALL - 0.6, Z_HALL, 0, -l, true)
-    face(roof, [[x0 + l, y0 + l, Z_HALL - 0.3], [xm, y0 + l, Z_RIDGE], [xm, y1 - l, Z_RIDGE], [x0 + l, y1 - l, Z_HALL - 0.3]], [-(Z_RIDGE - Z_HALL), 0, xm - x0])
-    face(roof, [[x1 - l, y1 - l, Z_HALL - 0.3], [xm, y1 - l, Z_RIDGE], [xm, y0 + l, Z_RIDGE], [x1 - l, y0 + l, Z_HALL - 0.3]], [Z_RIDGE - Z_HALL, 0, x1 - xm])
-    for (const y of [y0 + l, y1 - l]) face(wall, [[x0 + l, y, Z_HALL - 0.3], [xm, y, Z_RIDGE], [x1 - l, y, Z_HALL - 0.3]], [0, y < 0 ? -1 : 1, 0]) // the gable ends under the ridge, facing out over the parapet
-    // the garden side: five tall windows over the veranda, and stepped corner piers banded in brick
-    const ga: XY = [x1, y0], gb: XY = [x1, y1], L = y1 - y0
-    windowsAlong(win, ga, gb, 4.0, L - 4.0, 5, 1.4, 9.4, 14.0)
-    if (detail) for (let k = 0; k < 5; k++) {
-      const c = 4.0 + ((L - 8.0) / 5) * (k + 0.5)
-      relief(wall, ga, gb, c - 0.7, c + 0.7, 12.6, 12.75, 0.1)
-    }
-    for (const [s0, s1] of [[0, 2.8], [L - 2.8, L]]) relief(wall, ga, gb, s0, s1, Z_VER, Z_HALL + 0.5, 0.6, 0, true, false, true) // closed at the back where they rise over the parapet
-    // banded corners: dark stripes high on each end of every face
-    const ring: XY[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
-    for (let i = 0; i < 4; i++) {
-      const a = ring[i], b = ring[(i + 1) % 4], Lf = Math.hypot(b[0] - a[0], b[1] - a[1]), o = i === 1 ? 0.64 : 0.05
-      for (const [s0, s1] of [[0.1, 2.7], [Lf - 2.7, Lf - 0.1]]) stripes(brick, a, b, s0, s1, 12.3, 14.6, 0.42, o)
+  /** A free wall banded in clinker, with a brick coping: a box from z0 to z1, striped from zs up on the given sides. */
+  const banded = (x0: number, x1: number, y0: number, y1: number, zs: number, z1: number, sides: string) => {
+    box(wall, x0, y0, x1, y1, 0, z1 - 0.12, false)
+    prism(brick, rect(x0 - 0.07, y0 - 0.07, x1 + 0.07, y1 + 0.07), z1 - 0.12, z1, true, true)
+    const E: Record<string, [XY, XY]> = { e: [[x1, y0], [x1, y1]], w: [[x0, y1], [x0, y0]], n: [[x1, y1], [x0, y1]], s: [[x0, y0], [x1, y0]] }
+    for (const k of sides) { const [a, b] = E[k]; for (let z = z1 - 0.12 - bp; z > zs; z -= bp) panel(brick, a, b, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), z, z + bh, 0.06) }
+  }
+  /** A flight of n risers climbing from z0 to z1 as it goes from (x0) to (x1); the last riser is the upper floor's edge. */
+  const flight = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, n: number, zb = 0) => {
+    for (let k = 0; k < n - 1; k++) {
+      const xa = x0 + ((x1 - x0) * k) / (n - 1), xb = x0 + ((x1 - x0) * (k + 1)) / (n - 1), z = z0 + ((z1 - z0) * (k + 1)) / n
+      box(step, Math.min(xa, xb), y0, Math.max(xa, xb), y1, zb, z)
     }
   }
 
-  // ------------------------------------------------------------ the stepped tower on the hall's front
+  // ------------------------------------------------------------ the hall
   {
-    const fy = HALL.y0
-    // shoulders, banded, then the central shaft with its tall glass-brick window
-    box(wall, AX - 3.4, fy - 0.8, AX + 3.4, fy + 0.5, Z_WING - 0.2, Z_SHOULDER)
-    box(wall, AX - 1.7, fy - 1.5, AX + 1.7, fy + 0.5, Z_WING - 0.2, Z_TOWER)
-    const a: XY = [AX - 3.4, fy - 0.8], b: XY = [AX + 3.4, fy - 0.8] // along(a,b).n faces -y, the front
-    for (const [s0, s1] of [[0.15, 1.6], [5.2, 6.65]]) stripes(brick, a, b, s0, s1, 13.0, 15.8, 0.42, 0.05)
-    const a2: XY = [AX - 1.7, fy - 1.5], b2: XY = [AX + 1.7, fy - 1.5]
-    panel(win, a2, b2, 0.9, 2.5, 10.0, 16.8)
-    if (detail) for (let z = 11.0; z < 16.7; z += 0.85) panel(wall, a2, b2, 0.9, 2.5, z, z + 0.1, 0.08)
+    const { x0, x1, y0, y1 } = HALL, xm = (x0 + x1) / 2, l = 0.4
+    box(wall, x0, y0, x1, y1, 0, Z_HALL, false)
+    // the long sides' parapets, the higher end walls, the low metal roof between them
+    for (const [a, b] of [[[x1, y0], [x1, y1]], [[x0, y1], [x0, y0]]] as [XY, XY][]) relief(wall, a, b, 0, y1 - y0, Z_HALL - 0.5, Z_HALL, 0, -l, true)
+    for (const [ya, yb] of [[y0, y0 + l], [y1 - l, y1]]) prism(wall, rect(x0, ya, x1, yb), Z_HALL - 0.5, Z_END)
+    const ze = Z_HALL - 0.25, zm = Z_END - 0.1
+    face(roof, [[x0 + l, y0 + l, ze], [xm, y0 + l, zm], [xm, y1 - l, zm], [x0 + l, y1 - l, ze]], [-(zm - ze), 0, xm - x0])
+    face(roof, [[x1 - l, y1 - l, ze], [xm, y1 - l, zm], [xm, y0 + l, zm], [x1 - l, y0 + l, ze]], [zm - ze, 0, x1 - xm])
+    // four roof lights
+    if (detail) for (const x of [2.8, 11.4]) for (const y of [-5.4, 6.3]) box(wall, x - 0.7, y - 0.7, x + 0.7, y + 0.7, Z_HALL - 0.2, Z_END + 0.25)
+    // the garden side: the corner piers, five tall windows under hooded lintels, the brackets under the parapet
+    const ga: XY = [x1, y0], gb: XY = [x1, y1], L = y1 - y0, PW = 4.7
+    for (const [s0, s1] of [[0, PW], [L - PW, L]]) relief(wall, ga, gb, s0, s1, Z_UP, Z_HALL + 0.15, 0.35, 0, true, false, true)
+    for (let k = -2; k <= 2; k++) {
+      const c = YC - y0 + k * 3.92
+      panel(win, ga, gb, c - 0.53, c + 0.53, 8.75, 11.8, 0.06)
+      relief(wall, ga, gb, c - 0.85, c + 0.85, 11.85, 12.07, 0.45, 0, true, true)
+      if (detail) {
+        for (let z = 9.2; z < 11.7; z += 0.5) relief(wall, ga, gb, c - 0.53, c + 0.53, z, z + 0.1, 0.12, 0, true, true)
+        relief(wall, ga, gb, c - 0.14, c + 0.14, 13.95, Z_HALL - 0.1, 0.28, 0, true, true)
+      }
+    }
+    // the corners' clinker stripes, at the same heights on both sides of each corner
+    const ring: XY[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], sh = detail ? 0.18 : 0.28
+    for (let i = 0; i < 4; i++) {
+      const a = ring[i], b = ring[(i + 1) % 4], Lf = Math.hypot(b[0] - a[0], b[1] - a[1]), o = i === 1 ? 0.41 : 0.06, w = i === 1 ? PW : i === 3 ? 3.4 : 2.7
+      for (const [s0, s1] of [[0, w], [Lf - w, Lf]]) for (let k = 0; k < 7; k++) {
+        const z = 14.85 - k * 1.0
+        if (i === 3 && z < 12.5) continue // the restaurant's roof
+        panel(brick, a, b, s0, s1, z, z + sh, o)
+      }
+      if (i === 1) for (const s of [PW - 0.18, Lf - PW]) panel(brick, a, b, s, s + 0.18, 8.2, 8.86, o) // the lowest stripe turns down
+    }
+  }
+
+  // ------------------------------------------------------------ the tower on the hall's front: two piers, a glass prow between
+  {
+    const y = HALL.y0 - 0.9, yb = HALL.y0 + 2.2, w = 3.2, g = 1.2
+    for (const s of [-1, 1]) {
+      const xa = Math.min(AX + s * g, AX + s * w), xb = Math.max(AX + s * g, AX + s * w)
+      box(wall, xa, y, xb, yb, Z_WING - 0.6, Z_TOWER)
+      prism(roof, rect(xa - 0.06, y - 0.06, xb + 0.06, yb + 0.06), Z_TOWER, Z_TOWER + 0.12, true, true)
+    }
+    const tip: XY = [AX, y - 1.25], zt = Z_TOWER - 0.1
+    const pr: XY[] = [[AX - g, y], tip, [AX + g, y], [AX + g, yb], [AX - g, yb]]
+    walls(win, pr, Z_WING - 0.6, zt)
+    prism(wall, [[AX - g, y - 0.15], [AX, y - 1.45], [AX + g, y - 0.15], [AX + g, yb], [AX - g, yb]], zt, zt + 0.35, true, true)
+    const n = detail ? 13 : 4
+    for (const [a, b] of [[pr[0], pr[1]], [pr[1], pr[2]]] as [XY, XY][]) {
+      const Lp = Math.hypot(b[0] - a[0], b[1] - a[1])
+      for (let k = 1; k < n; k++) { const z = Z_WING + ((zt - Z_WING) * k) / n; panel(wall, a, b, 0, Lp, z, z + (detail ? 0.1 : 0.16), 0.06) }
+    }
+    if (detail) box(wall, AX - 0.08, y - 1.36, AX + 0.08, y - 1.2, Z_WING - 0.6, zt)
   }
 
   // ------------------------------------------------------------ the entrance wing and portal
   {
     const { x0, x1, y0 } = WING
-    const r: XY[] = [[x0, y0], [x1, y0], [x1, -21.5], [22.7, -21.5], [22.7, -11.8], [VER.x0, -11.8], [HALL.x1, HALL.y0], [x0, HALL.y0]]
+    const r: XY[] = [[x0, y0], [x1, y0], [x1, -22.0], [15.4, -22.0], [15.4, HALL.y0], [x0, HALL.y0]]
     prism(wall, r, 0, Z_WING, false)
     cap(roof, r, Z_WING - 0.4)
-    // the parapet
     for (let i = 0; i < r.length; i++) {
       const a = r[i], b = r[(i + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
       relief(wall, a, b, 0, L, Z_WING - 0.4, Z_WING, 0, -0.35, true)
     }
-    // the front: two rows of windows either side of the portal
-    const a: XY = [x0, y0], b: XY = [x1, y0]
-    for (const [s0, s1, n] of [[0.8, AX - 3.8 - x0 - 0.5, 3], [AX + 3.8 - x0 + 0.5, x1 - x0 - 0.8, 4]] as [number, number, number][]) {
-      windowsAlong(win, a, b, s0, s1, n + 1, 1.6, 6.0, 6.9)
-      windowsAlong(win, a, b, s0, s1, n, 1.9, GF + 0.8, GF + 1.9)
+    // the front: the upper window band between two thin ledges that run round the corners, the cellar windows
+    const a: XY = [x0, y0], b: XY = [x1, y0], PO = 4.65
+    for (const [z, d] of [[5.6, 0.45], [6.8, 0.6]]) for (const [xa, xb] of [[x0 - d, AX - PO], [AX + PO, x1 + d]]) {
+      prism(wall, rect(xa, y0 - d, xb, y0 + 0.1), z, z + 0.16, true, true)
+      prism(wall, xa < 0 ? rect(xa, y0 + 0.1, x0 + 0.1, y0 + 4.6) : rect(x1 - 0.1, y0 + 0.1, xb, y0 + 4.6), z, z + 0.16, true, true)
     }
-    // the thin flat roof slab overhanging the front
-    box(wall, x0 - 0.4, y0 - 0.5, AX - 3.8, y0 + 0.2, Z_WING - 0.9, Z_WING - 0.6)
-    box(wall, AX + 3.8, y0 - 0.5, x1 + 0.4, y0 + 0.2, Z_WING - 0.9, Z_WING - 0.6)
-    // the portal: two banded white piers proud of the wall, the dark brick doorway between
-    const py = -30.4
-    const pa: XY = [AX - 3.8, py], pb: XY = [AX + 3.8, py]
-    box(wall, AX - 3.8, py, AX - 2.5, y0, 0, Z_WING + 1.3)
-    box(wall, AX + 2.5, py, AX + 3.8, y0, 0, Z_WING + 1.3)
-    box(wall, AX - 2.5, py + 0.4, AX + 2.5, y0, GF + 4.9, Z_WING + 0.7)
-    box(brick, AX - 2.5, py + 0.6, AX + 2.5, y0, 0, GF + 4.9, false)
-    panel(win, pa, pb, 2.6, 5.0, GF + 1.6, GF + 4.4, -0.65) // on the recessed brick doorway, 5 cm proud of it
-    // the piers' vertical brick stripes
-    const nStripe = detail ? 3 : 2
-    for (const c of [0.65, 6.95]) {
-      for (let k = 0; k < nStripe; k++) {
-        const s = c - 0.42 + (0.84 * (k + 0.5)) / nStripe
-        panel(brick, pa, pb, s - 0.09, s + 0.09, GF + 2.6, Z_WING + 0.9, 0.04)
-      }
+    for (const [s0, s1] of [[0.3, AX - PO - x0 - 0.1], [AX + PO - x0 + 0.1, x1 - x0 - 0.3]]) windowsAlong(win, a, b, s0, s1, 5, 1.15, 5.92, 6.62, 0.06)
+    for (const [p, q] of [[[x0, y0 + 4.6], [x0, y0]], [[x1, y0], [x1, y0 + 4.6]]] as [XY, XY][]) windowsAlong(win, p, q, 0.2, 4.4, 3, 1.15, 5.92, 6.62, 0.06)
+    for (const s of [2.2, x1 - x0 - 6.6]) windowsAlong(win, a, b, s, s + 4.8, 3, 1.25, GF + 0.35, GF + 1.05, 0.06)
+    // the portal: two piers striped in clinker, the attic set back between them over a thin canopy
+    const py = -30.4, TH = 3.2, W2 = 2.45
+    const pa: XY = [AX - PO, py], pb: XY = [AX + PO, py]
+    for (const s of [-1, 1]) box(wall, Math.min(AX + s * W2, AX + s * PO), py, Math.max(AX + s * W2, AX + s * PO), y0 + 0.3, 0, 9.0)
+    prism(wall, rect(AX - W2, py + 0.35, AX + W2, y0 + 0.3), 7.0, 9.0, true, true)
+    prism(wall, rect(AX - W2 - 0.35, py - 1.0, AX + W2 + 0.35, py + 0.4), 6.85, 7.05, true, true)
+    // the doorway: dark clinker walls either side of a tall glazed door
+    box(brick, AX - W2, py + 0.7, AX + W2, y0 + 0.1, 0, 7.0, false)
+    const da: XY = [AX - W2, py + 0.7], db: XY = [AX + W2, py + 0.7]
+    relief(wall, da, db, W2 - 1.05, W2 + 1.05, TH, 6.8, 0.06, 0, true)
+    for (const [z0, z1] of detail ? [[TH + 0.2, 4.1], [4.2, 5.2], [5.45, 6.6]] : [[TH + 0.2, 5.2], [5.45, 6.6]]) for (const s of [-1, 1]) panel(win, da, db, W2 + Math.min(s * 0.08, s * 0.9), W2 + Math.max(s * 0.08, s * 0.9), z0, z1, 0.12)
+    const nS = detail ? 3 : 2
+    for (const c of [1.1, 2 * PO - 1.1]) for (let k = 0; k < nS; k++) {
+      const s = c - 0.45 + (0.9 * (k + 0.5)) / nS
+      panel(brick, pa, pb, s - 0.1, s + 0.1, TH + 0.6, 8.85, 0.06)
     }
-    // the stair, and the banded cheek walls either side of it
-    const sy0 = -35.4, sy1 = py, steps = detail ? 8 : 4
-    for (let k = 0; k < steps; k++) {
-      const yA = sy0 + ((sy1 - sy0) * k) / steps
-      box(wall, AX - 2.5, yA, AX + 2.5, sy1, 0, GF + (1.6 * (k + 1)) / steps)
+    if (detail) {
+      // the stepped ornament over the canopy, and the pier lamps
+      const aa: XY = [AX - W2, py + 0.35], ab: XY = [AX + W2, py + 0.35]
+      for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { const w = 0.2 + k * 0.06, c = W2 + s * (0.15 + w / 2); panel(brick, aa, ab, c - w / 2, c + w / 2, 7.25 + k * 0.22, 7.32 + k * 0.22, 0.06) }
+      for (const c of [1.1, 2 * PO - 1.1]) relief(metal, pa, pb, c - 0.16, c + 0.16, 5.75, 6.05, 0.3, 0, true, true)
     }
-    for (const [c0, c1] of [[AX - 6.4, AX - 2.5], [AX + 2.5, AX + 6.4]]) {
-      box(wall, c0, sy0 + 0.6, c1, y0, 0, GF + 2.7)
-      for (const [a2, b2, L] of [[[c0, sy0 + 0.6], [c1, sy0 + 0.6], c1 - c0], [[c0, y0], [c0, sy0 + 0.6], y0 - sy0 - 0.6], [[c1, sy0 + 0.6], [c1, y0], y0 - sy0 - 0.6]] as [XY, XY, number][]) {
-        stripes(brick, a2, b2, 0, L, GF + 0.15, GF + 2.6, detail ? 0.2 : 0.4)
-      }
+    // the stair of twelve risers between banded cheek walls, its three lowest treads running out before them
+    const yT = -30.9, yB = -34.9, n = detail ? 12 : 6, CY = -34.0
+    box(step, AX - W2, yT, AX + W2, py + 0.7, 0, TH)
+    for (let k = 0; k < n - 1; k++) {
+      const ya = yB + ((yT - yB) * k) / (n - 1), yb = yB + ((yT - yB) * (k + 1)) / (n - 1), wide = ya < CY - 0.15 ? 3.5 : W2
+      box(step, AX - wide, ya, AX + wide, wide > W2 ? Math.min(yb, CY) : yb, 0, GF + ((TH - GF) * (k + 1)) / n)
+      if (wide > W2 && yb > CY) box(step, AX - W2, CY, AX + W2, yb, 0, GF + ((TH - GF) * (k + 1)) / n)
     }
+    for (const s of [-1, 1]) {
+      banded(Math.min(AX + s * W2, AX + s * 4.45), Math.max(AX + s * W2, AX + s * 4.45), CY, py + 0.05, GF - 0.2, 3.9, 'sew')
+      if (detail) bar(metal, [AX + s * (W2 - 0.12), yT, TH + 0.9], [AX + s * (W2 - 0.12), CY + 0.1, GF + 1.3], 0.07)
+    }
+    // the low banded stair wall in the corner with the round block (way/204828560)
+    banded(-7.6, -7.0, -28.5, -23.4, GP, 3.1, 'wse')
   }
 
-  // ------------------------------------------------------------ the round-cornered blocks on the promenade side
+  // ------------------------------------------------------------ the round-ended blocks on the promenade side
   {
-    const south = rounded([[-18.6, -23.3], [WING.x0, -23.3], [WING.x0, -11.6], [-18.6, -11.6]], 0, 4.6, detail ? 8 : 5)
-    const north = rounded([[-18.6, 14.1], [-7.8, 14.1], [-7.8, 24.8], [-18.6, 24.8]], 3, 4.6, detail ? 8 : 5)
-    for (const [r, z] of [[south, Z_WING], [north, Z_RB]] as [XY[], number][]) {
-      prism(wall, r, 0, z, false)
-      cap(roof, r, z - 0.9)
-      for (let i = 0; i < r.length; i++) {
+    const R = 5.5, sg = detail ? 10 : 6
+    const half = (y0: number, y1: number, x1: number, o: number): XY[] => {
+      // from the wing wall round the west end; o grows the plan for the roof slab
+      const pts: XY[] = [[x1, y0 - o], [x1, y1 + o]], cx = -18.6 + R, ym = (y0 + y1) / 2, rx = R + o, ry = (y1 - y0) / 2 + o
+      for (let k = 0; k <= sg; k++) { const t = Math.PI / 2 + (Math.PI * k) / sg; pts.push([cx + rx * Math.cos(t), ym + ry * Math.sin(t)]) }
+      return pts
+    }
+    for (const [y0, y1, x1] of [[-23.3, -11.7, WING.x0], [14.2, 24.9, HALL.x0]] as [number, number, number][]) {
+      const r = half(y0, y1, x1, 0)
+      walls(wall, r, 0, Z_RB - 0.3)
+      prism(wall, half(y0, y1, x1, 0.7), Z_RB - 0.35, Z_RB, true, true)
+      cap(roof, half(y0, y1, x1, -0.5).map(([x, y]) => [x === x1 ? x1 - 0.4 : x, y] as XY), Z_RB + 0.06)
+      for (let i = 1; i < r.length; i++) {
         const a = r[i], b = r[(i + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
-        relief(wall, a, b, 0, L, z - 0.9, z, 0, -0.3, true)
-        // windows on the outer faces (the promenade side, the ends and round the corner), a band per storey
-        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2
-        if (!(mx < -18 || my < -23 || my > 24.5 || L < 3)) continue
-        if (L > 3) {
-          windowsAlong(win, a, b, 0.4, L - 0.4, Math.max(1, Math.round(L / 2.9)), 2.0, 3.0, 6.6)
-        } else panel(win, a, b, 0.04, L - 0.04, 3.0, 6.6)
+        if (L < 4) { if (i % 2 === 0 || !detail) { panel(win, a, b, 0.12, L - 0.12, 4.6, 7.2, 0.06) } }
+        else if (y0 < 0 && i === r.length - 1) windowsAlong(win, a, b, 0.2, L - 1.6, 2, 1.8, 4.6, 7.2, 0.06)
       }
+    }
+    if (detail) for (const [y0, y1, x1] of [[-23.3, -11.7, WING.x0], [14.2, 24.9, -8.6]] as [number, number, number][]) {
+      const r = half(y0, y1, x1, 0.45)
+      for (let i = 1; i < r.length; i++) if (i > 0) rail(metal, r[i], r[(i + 1) % r.length], Z_RB)
     }
   }
 
   // ------------------------------------------------------------ the glass restaurant with its curved roof
   {
-    const { x0, x1, y0, y1 } = GR, n = detail ? 8 : 4
-    // a white storey with windows, then the glass restaurant set back behind its terrace rail, under a
-    // thin roof that rises in a curve toward the hall
-    const gx = x0 + 1.4, ox = x0 + 0.6
-    const zr = (x: number) => { const t = Math.max(0, (x - ox) / (x1 - ox)); return Z_GR0 + (Z_GR1 - Z_GR0) * (0.6 * t + 0.4 * Math.sin((t * Math.PI) / 2)) }
+    const { x0, y0, y1 } = GR, x1 = HALL.x0, n = detail ? 10 : 5
+    const ox = x0 - 1.0, zr = (x: number) => { const t = Math.max(0, Math.min(1, (x - ox) / (x1 - ox))); return Z_GR0 + (Z_GR1 - Z_GR0) * t + 0.35 * Math.sin(t * Math.PI * 2 - Math.PI * 0.5) * t }
     box(wall, x0, y0, x1, y1, 0, Z_GB)
-    windowsAlong(win, [x0, y1], [x0, y0], 0.6, y1 - y0 - 0.6, 8, 1.9, 1.9, 4.0)
-    walls(win, rect(gx, y0 + 0.3, x1, y1 - 0.3), Z_GB, Z_GR0 - 0.2)
-    relief(wall, [x0, y1], [x0, y0], 0, y1 - y0, Z_GB, Z_GB + 1.0, 0, -0.15, true)
+    prism(wall, rect(x0 - 0.5, y0, x1, y1), Z_GB, Z_GB + 0.25, true, true)
+    windowsAlong(win, [x0, y1], [x0, y0], 0.6, y1 - y0 - 0.6, 8, 1.9, 4.0, 6.9, 0.06)
+    // the glass front leans out under the eave
+    const gb = x0 + 0.2, gt = x0 - 0.5, zg = Z_GB + 0.25
+    const ya = y0 + 0.1, yb = y1 - 0.1
+    face(win, [[gb, ya, zg], [gb, yb, zg], [gt, yb, zr(gt) - 0.25], [gt, ya, zr(gt) - 0.25]], [-1, 0, -0.15])
     for (let k = 0; k < n; k++) {
-      const xa = ox + ((x1 - ox) * k) / n, xb = ox + ((x1 - ox) * (k + 1)) / n
-      const za = zr(xa), zb = zr(xb), t = 0.3
-      face(roof, [[xa, y0 - 0.4, za], [xb, y0 - 0.4, zb], [xb, y1 + 0.4, zb], [xa, y1 + 0.4, za]], [-(zb - za), 0, xb - xa])
-      face(roof, [[xa, y0 - 0.4, za - t], [xa, y1 + 0.4, za - t], [xb, y1 + 0.4, zb - t], [xb, y0 - 0.4, zb - t]], [0, 0, -1])
-      for (const y of [y0 - 0.4, y1 + 0.4]) face(roof, [[xa, y, za - t], [xb, y, zb - t], [xb, y, zb], [xa, y, za]], [0, y < 0 ? -1 : 1, 0])
+      const xa = ox + ((x1 - ox) * k) / n, xb = ox + ((x1 - ox) * (k + 1)) / n, za = zr(xa), zb = zr(xb), t = 0.25, o = 0.6
+      face(roof, [[xa, y0 - o, za], [xb, y0 - o, zb], [xb, y1 + o, zb], [xa, y1 + o, za]], [-(zb - za), 0, xb - xa])
+      face(metal, [[xa, y0 - o, za - t], [xa, y1 + o, za - t], [xb, y1 + o, zb - t], [xb, y0 - o, zb - t]], [zb - za, 0, -(xb - xa)])
+      for (const y of [y0 - o, y1 + o]) face(metal, [[xa, y, za - t], [xb, y, zb - t], [xb, y, zb], [xa, y, za]], [0, y < 0 ? -1 : 1, 0])
       // the glazed end walls under the curve
-      if (xb > gx) for (const y of [y0 + 0.3, y1 - 0.3]) {
-        const xs = Math.max(gx, xa), zs = zr(xs)
-        face(win, y < 0 ? [[xs, y, Z_GR0 - 0.2], [xb, y, Z_GR0 - 0.2], [xb, y, zb - t], [xs, y, zs - t]] : [[xb, y, Z_GR0 - 0.2], [xs, y, Z_GR0 - 0.2], [xs, y, zs - t], [xb, y, zb - t]], [0, y < 0 ? -1 : 1, 0])
+      for (const y of [ya, yb]) {
+        const xs = Math.max(gt, xa)
+        if (xb <= xs) continue
+        const foot = (x: number) => Math.max(x, gb)
+        face(win, [[foot(xs), y, zg], [foot(xb), y, zg], [xb, y, zb - t], [xs, y, zr(xs) - t]], [0, y < 0 ? -1 : 1, 0])
       }
     }
-    face(roof, [[ox, y0 - 0.4, Z_GR0 - 0.3], [ox, y1 + 0.4, Z_GR0 - 0.3], [ox, y1 + 0.4, Z_GR0], [ox, y0 - 0.4, Z_GR0]], [-1, 0, 0])
-    if (detail) {
-      const a: XY = [gx, y1 - 0.3], b: XY = [gx, y0 + 0.3], L = y1 - y0 - 0.6
-      for (let k = 1; k < 12; k++) relief(wall, a, b, (k * L) / 12 - 0.06, (k * L) / 12 + 0.06, Z_GB, Z_GR0 - 0.2, 0.06, 0, false)
+    face(metal, [[ox, y0 - 0.6, Z_GR0 - 0.25], [ox, y1 + 0.6, Z_GR0 - 0.25], [ox, y1 + 0.6, zr(ox)], [ox, y0 - 0.6, zr(ox)]], [-1, 0, 0])
+    const m = detail ? 12 : 6
+    for (let k = 0; k <= m; k++) { const y = ya + 0.16 + ((yb - ya - 0.32) * k) / m; bar(metal, [gb - 0.12, y, zg], [gt - 0.12, y, zr(gt) - 0.3], detail ? 0.12 : 0.18) }
+
+    // past the restaurant the roof runs on over the open terrace to the round stair tower, its end cut at a slant
+    const c0 = -8.0, c1 = -2.0, cz = (x: number) => 12.1 + ((x - c0) / (c1 - c0)) * 0.75, cy = (x: number) => 31.3 + ((x - c0) / (c1 - c0)) * 3.0
+    const cr: V3[] = [[c0, y1 + 0.6, cz(c0)], [c1, y1 + 0.6, cz(c1)], [c1, cy(c1), cz(c1)], [c0, cy(c0), cz(c0)]]
+    face(roof, cr, [-0.125, 0, 1])
+    face(metal, cr.map(([x, y, z]) => [x, y, z - 0.3] as V3), [0.125, 0, -1])
+    for (let i = 0; i < 4; i++) {
+      const a = cr[i], b = cr[(i + 1) % 4]
+      face(metal, [[a[0], a[1], a[2] - 0.3], [b[0], b[1], b[2] - 0.3], b, a], [b[1] - a[1], a[0] - b[0], 0])
     }
-  }
-
-  // ------------------------------------------------------------ the promenade-side terraces (way/204828568)
-  {
-    const t: XY[] = [[-23.4, -19.1], [-18.6, -19.1], [-18.6, -11.6], [GR.x0, -11.6], [GR.x0, 14.2], [-18.6, 14.2], [-18.6, 18.6], [-23.4, 18.6]]
-    prism(wall, t, 0, Z_NT)
-    box(wall, -23.4, -13.0, -16.6, -1.5, 0, Z_NT2)
-    const a: XY = [-16.6, -13.0], b: XY = [-16.6, -1.5]
-    windowsAlong(win, [-23.4, -1.5], [-23.4, -13.0], 0.5, 11.0, 3, 1.8, 3.9, 5.2)
-  }
-
-  // ------------------------------------------------------------ the garden veranda on its banded terrace
-  {
-    const { x0, x1, y0, y1 } = VER
-    box(win, x0, y0, x1, y1, Z_TERR, Z_VER - 0.8, false)
-    box(wall, x0, y0 - 0.2, x1 + 0.4, y1 + 0.2, Z_VER - 0.8, Z_VER)
-    box(wall, x0, y0, x1, y1, 0, Z_TERR, false)
-    // the terrace in front, its banded wall, and the stair up its middle
-    const tx1 = 24.4, ym = (y0 + y1) / 2
-    box(wall, x1, y0, tx1, y1, 0, Z_TERR)
-    const a: XY = [tx1, y0], b: XY = [tx1, y1], L = y1 - y0
-    for (const [s0, s1] of [[0, L / 2 - 3.0], [L / 2 + 3.0, L]]) stripes(brick, a, b, s0, s1, GG + 0.3, Z_TERR - 0.2, detail ? 0.22 : 0.45)
-    const steps = detail ? 8 : 4
-    for (let k = 0; k < steps; k++) box(wall, tx1, ym - 3.0, tx1 + 3.4 - (3.4 * k) / steps, ym + 3.0, 0, GG + ((Z_TERR - GG) * (k + 1)) / steps)
-    if (detail) for (let k = 1; k < 12; k++) relief(wall, [x1, y0], [x1, y1], (k * L) / 12 - 0.06, (k * L) / 12 + 0.06, Z_TERR, Z_VER - 0.8, 0.08, 0, false)
-  }
-
-  // ------------------------------------------------------------ the service wing at the east end
-  {
-    const r: XY[] = [[HALL.x0, HALL.y1], [21.3, HALL.y1], [21.3, 10.7], [24.9, 10.7], [24.7, 25.2], [HALL.x0, 24.8]]
-    prism(wall, r, 0, Z_SERV, false)
-    cap(roof, r, Z_SERV - 0.3)
-    // the parapet's inner faces and top
-    for (let i = 0; i < r.length; i++) {
-      const a = r[i], b = r[(i + 1) % r.length]
-      relief(wall, a, b, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), Z_SERV - 0.3, Z_SERV, 0, -0.3, true)
+    const tx = -4.9, ty = 29.2, tr = 1.75, ts = detail ? 16 : 10
+    prism(wall, Array.from({ length: ts }, (_, k) => [tx + tr * Math.cos((2 * Math.PI * k) / ts), ty + tr * Math.sin((2 * Math.PI * k) / ts)] as XY), 0, 12.35, false)
+    for (const [x, y] of [[c0 + 0.4, 24.3], [c0 + 0.4, 19.5]]) bar(metal, [x, y, Z_RB], [x, y, cz(x) - 0.25], 0.2)
+    // the stair winding once round it, from a landing on the block's wall up to the roof terrace
+    const ns = detail ? 32 : 12, zA = 2.4, zB = Z_RB, r0 = tr - 0.1, r1 = 2.85
+    const pt = (k: number, r: number): XY => { const t = -Math.PI / 2 - (2 * Math.PI * k * 0.94) / ns; return [tx + r * Math.cos(t), ty + r * Math.sin(t)] }
+    for (let k = 0; k < ns; k++) {
+      const z = zA + ((zB - zA) * k) / ns
+      prism(metal, [pt(k, r1), pt(k, r0), pt(k + 1, r0), pt(k + 1, r1)], z, z + (zB - zA) / ns + 0.1, true, true)
+      if (detail && k % 2 === 0) {
+        const a = pt(k, r1 - 0.05), b = pt(k + 2, r1 - 0.05), dz = ((zB - zA) * 2) / ns
+        bar(metal, [a[0], a[1], z + 0.2], [a[0], a[1], z + 1.15], 0.06)
+        bar(metal, [a[0], a[1], z + 1.2], [b[0], b[1], z + dz + 1.2], 0.07)
+      }
     }
-    box(wall, HALL.x0, HALL.y1, 10.5, 21.0, Z_SERV - 0.3, Z_SERV2)
-    // the narrow link block running north past the chimney (way/204906899)
-    prism(wall, [[-7.8, 14.3], [-1.9, 14.4], [-1.9, 34.3], [-7.8, 31.3]], 0, Z_LINK)
-    // windows: the east and garden faces
-    windowsAlong(win, [24.7, 25.2], [-1.9, 24.8], 1.0, 25.6, 7, 1.7, 4.8, 6.6)
-    windowsAlong(win, [24.7, 25.2], [-1.9, 24.8], 1.0, 25.6, 7, 1.7, 1.4, 3.0)
-    windowsAlong(win, [24.9, 10.7], [24.7, 25.2], 0.8, 13.7, 4, 1.7, 4.8, 6.6)
+    prism(metal, rect(tx - 0.1, 24.85, tx + 1.2, ty - tr + 0.2), zA - 0.05, zA + 0.12, true, true)
+    prism(metal, rect(tx - 1.2, 24.85, tx - 0.15, ty - tr - 0.05), zB - 0.1, zB + 0.1, true, true)
   }
 
-  if (detail) {
-    sign(win)
-    // railings: the roof terrace on the south round block, the restaurant's terrace
-    const t = rounded([[-18.6, -23.3], [WING.x0, -23.3], [WING.x0, -11.6], [-18.6, -11.6]], 0, 4.6, 8)
-    for (let i = 0; i < t.length; i++) { const a = t[i], b = t[(i + 1) % t.length]; if (a[0] !== WING.x0 || b[0] !== WING.x0) rail(roof, a, b, Z_WING) }
-    rail(roof, [GR.x0, GR.y1], [GR.x0, GR.y0], Z_GB, 0.25)
+  // ------------------------------------------------------------ the promenade terrace (way/204828568) and its stair
+  {
+    const X0 = -23.7, y0 = -19.1, y1 = 18.6, g0 = -2.4, g1 = 2.6, sx = -21.1
+    for (const [a, b] of [[y0, g0], [g1, y1]]) {
+      box(roof, X0 + 0.5, a + (a === y0 ? 0.5 : 0.3), GR.x0, b - (b === y1 ? 0.5 : 0.3), 0, Z_PT)
+      banded(X0, X0 + 0.5, a, b, GP - 0.2, Z_PTP, 'w')
+    }
+    box(roof, sx, g0, GR.x0, g1, 0, Z_PT)
+    banded(X0 + 0.5, -15.5, y0, y0 + 0.5, GP - 0.2, Z_PTP, 's')
+    banded(X0 + 0.5, -15.5, y1 - 0.5, y1, GP - 0.2, Z_PTP, 'n')
+    for (const [a, b, k] of [[g0 - 0.3, g0 + 0.2, 'n'], [g1 - 0.2, g1 + 0.3, 's']] as [number, number, string][]) banded(X0 + 0.5, sx, a, b, GP, Z_PTP, k)
+    flight(-25.0, sx, g0 + 0.2, g1 - 0.2, GP, Z_PT, detail ? 12 : 6)
+    // the long awning over its southern half, as the 2024 surface model and orthophoto show it
+    prism(wall, rect(-22.6, -14.9, -17.6, -2.7), 5.75, 5.95, true, true)
+    for (const x of [-22.4, -17.8]) for (const y of [-14.7, -8.8, -2.9]) bar(wall, [x, y, Z_PT], [x, y, 5.75], 0.14)
   }
 
+  // ------------------------------------------------------------ the garden front: veranda, two terraces, two flights
+  {
+    const S = 2.4, F = 0.8, T = 0.55, E = 14.2, J = 9.9 // half the stair, the flank walls, a wall's thickness, the terrace's half length, the jog
+    const v0 = -12.9, v1 = 13.8
+    // the glazed veranda under its thin dark eave
+    face(win, [[VX, v0, Z_UP], [VX, v1, Z_UP], [VX, v1, 7.75], [VX, v0, 7.75]], [1, 0, 0]) // its ends close against the garden blocks
+    const e: V3[] = [[HALL.x1, v0, 8.2], [VX + 0.7, v0, 7.8], [VX + 0.7, v1, 7.8], [HALL.x1, v1, 8.2]]
+    face(roof, e, [0.08, 0, 1])
+    face(metal, e.map(([x, y, z]) => [x, y, z - 0.22] as V3), [-0.08, 0, -1])
+    face(metal, [[VX + 0.7, v0, 7.58], [VX + 0.7, v1, 7.58], [VX + 0.7, v1, 7.8], [VX + 0.7, v0, 7.8]], [1, 0, 0])
+    const va: XY = [VX, v0], vb: XY = [VX, v1], VL = v1 - v0, m = detail ? 13 : 6
+    for (let k = 1; k < m; k++) relief(wall, va, vb, (k * VL) / m - 0.06, (k * VL) / m + 0.06, Z_UP, 7.6, 0.07, 0, false)
+    for (const z of detail ? [6.2, 6.9] : [6.5]) panel(wall, va, vb, 0, VL, z, z + (detail ? 0.08 : 0.14), 0.13)
+    // five double doors under the hall's five windows
+    for (let k = -2; k <= 2; k++) {
+      const c = YC - v0 + k * 3.92
+      relief(wall, va, vb, c - 1.0, c + 1.0, Z_UP, 6.0, 0.2, 0, true)
+      if (detail) { for (const s of [-1, 1]) for (let j = 0; j < 3; j++) { const u = c + s * 0.48; panel(win, va, vb, u - 0.38, u + 0.38, Z_UP + 0.35 + j * 0.62, Z_UP + 0.85 + j * 0.62, 0.26) } }
+      else panel(win, va, vb, c - 0.8, c + 0.8, Z_UP + 0.5, 5.8, 0.26)
+    }
+    // floors: the lower terrace, the upper one (narrow by the stair, deeper in front of the garden blocks)
+    box(step, VX - 0.5, YC - E + 0.3, 28.4, YC + E - 0.3, 0, Z_LOW)
+    box(step, HALL.x1 - 0.5, YC - S - 0.1, 21.95, YC + S + 0.1, 0, Z_UP)
+    for (const s of [-1, 1]) {
+      const yy = (a: number, b: number): [number, number] => s < 0 ? [YC - b, YC - a] : [YC + a, YC + b]
+      const N = s < 0 ? 's' : 'n', I = s < 0 ? 'n' : 's' // the outward and the stair side
+      const [a0, a1] = yy(S + 0.1, E - 1.1); box(step, HALL.x1 - 0.5, a0, 22.3, a1, 0, Z_UP)
+      const [b0, b1] = yy(J + 0.1, E - 0.3); box(step, 22.3, b0, 24.1, b1, 0, Z_UP)
+      const W = (xa: number, xb: number, p: number, q: number, zs: number, zt: number, sides: string) => { const [c, d] = yy(p, q); banded(xa, xb, c, d, zs, zt, sides) }
+      // the upper wall: flank beside the stair, the middle stretch, the jog, the end stretch, the return to the block
+      W(21.95, 24.4, S, S + F, Z_LOW - 0.1, Z_UPP, 'e' + N + I)
+      W(22.15, 22.7, S + F, J, Z_LOW - 0.1, Z_UPP, 'e')
+      W(22.15, 24.5, J, J + T, Z_LOW - 0.1, Z_UPP, 'e' + I)
+      W(23.95, 24.5, J + T, E, Z_LOW - 0.1, Z_UPP, 'e' + N)
+      W(GX, 23.95, E - T, E, GG, Z_UPP, N)
+      // the lower wall: flank, front, return
+      W(28.05, 31.4, S, S + F, GG - 0.1, Z_LOWP, 'e' + N + I)
+      W(28.05, 28.6, S + F, E, GG - 0.1, Z_LOWP, 'e' + N)
+      W(24.5, 28.05, E - T, E, GG - 0.1, Z_LOWP, N)
+      // the handrails on the flanks
+      const yh = YC + s * (S - 0.14)
+      if (detail) {
+        bar(metal, [22.0, yh, Z_UP + 0.9], [24.7, yh, Z_LOW + 0.95], 0.07)
+        bar(metal, [28.6, yh, Z_LOW + 0.9], [31.7, yh, GG + 0.95], 0.07)
+        for (const [x, z] of [[22.0, Z_UP], [24.7, Z_LOW], [28.6, Z_LOW], [31.7, GG]]) bar(metal, [x, yh, z - 0.05], [x, yh, z + 0.92], 0.06)
+      }
+      // the low planter wall before the garden block
+      const [p0, p1] = yy(E, s < 0 ? 22.4 : 23.2)
+      banded(23.3, 23.75, p0, p1, GG - 0.1, 1.65, 'e' + N)
+      const pe = s < 0 ? p0 : p1 - 0.45
+      banded(GX, 23.3, pe, pe + 0.45, GG - 0.1, 1.65, N)
+      box(step, GX - 0.1, p0 + 0.1, 23.4, p1 - 0.1, 0, 1.2)
+    }
+    flight(24.6, 21.95, YC - S, YC + S, Z_LOW, Z_UP, detail ? 10 : 5, Z_LOW - 0.1)
+    flight(31.8, 28.4, YC - S, YC + S, GG, Z_LOW, detail ? 12 : 6)
+  }
+
+  // ------------------------------------------------------------ the garden blocks either side of the veranda, and the service wing
+  {
+    prism(wall, [[15.4, -22.0], [GX, -22.0], [GX, -12.9], [HALL.x1, -12.9], [HALL.x1, HALL.y0], [15.4, HALL.y0]], 0, Z_SLAB, false)
+    prism(wall, [[HALL.x0, HALL.y1], [HALL.x1, HALL.y1], [HALL.x1, 13.8], [GX, 13.8], [GX, 24.6], [HALL.x0, 24.6]], 0, Z_SLAB, false)
+    // the flat roof slabs standing 0.7 m out, white-edged round a grey felt
+    const slab = (x0: number, x1: number, y0: number, y1: number) => prism(wall, rect(x0, y0, x1, y1), Z_SLAB, Z_SLAB + 0.32, true, true)
+    slab(15.4, GX + 0.7, -22.7, -12.2)
+    slab(HALL.x0, GX + 0.7, HALL.y1, 25.2)
+    slab(HALL.x1 + 0.36, GX + 0.7, 13.1, HALL.y1)
+    cap(roof, rect(15.8, -21.4, 22.2, -13.9), Z_SLAB + 0.38)
+    cap(roof, rect(10.8, 15.4, 22.2, 24.0), Z_SLAB + 0.38)
+    cap(roof, rect(HALL.x0 + 0.2, 21.3, 10.8, 24.0), Z_SLAB + 0.38)
+    // three broad windows to the garden on each, with their bars, over a sill
+    for (const [y0, y1] of [[-22.0, -12.9], [13.8, 24.6]]) {
+      const a: XY = [GX, y0], b: XY = [GX, y1], c = (Math.max(y0, -21.2) + Math.min(y1, 23.4)) / 2 - y0
+      for (let k = -1; k <= 1; k++) {
+        const u = c + k * 2.35
+        panel(win, a, b, u - 0.98, u + 0.98, 4.75, 7.3, 0.06)
+        if (detail) for (const z of [5.85, 6.35, 6.85]) panel(wall, a, b, u - 0.98, u + 0.98, z, z + 0.1, 0.12)
+      }
+      relief(wall, a, b, c - 3.5, c + 3.5, 4.5, 4.7, 0.2, 0, true, true)
+    }
+    // the taller service block behind the hall, striped like it, and the yard side's small windows
+    box(wall, HALL.x0, HALL.y1, 10.5, 21.0, Z_SLAB, Z_SERV2, false)
+    cap(roof, rect(HALL.x0, HALL.y1, 10.5, 21.0), Z_SERV2 - 0.3)
+    for (const [a, b] of [[[10.5, HALL.y1], [10.5, 21.0]], [[10.5, 21.0], [HALL.x0, 21.0]], [[HALL.x0, 21.0], [HALL.x0, HALL.y1]]] as [XY, XY][]) {
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      relief(wall, a, b, 0, L, Z_SERV2 - 0.3, Z_SERV2, 0, -0.3, true)
+      for (const z of [11.2, 10.2, 9.2]) panel(brick, a, b, 0, L, z, z + (detail ? 0.18 : 0.28), 0.06)
+    }
+    windowsAlong(win, [GX, 24.6], [HALL.x0, 24.6], 4.0, 18.0, 4, 1.3, 5.2, 6.4, 0.06)
+  }
+
+  if (detail) sign(metal)
   return [
     { part: wall, material: finish('kurhaus-white', 0xf1eee6) },
-    { part: brick, material: finish('kurhaus-brick', 0x93574a) },
+    { part: brick, material: finish('kurhaus-brick', 0x86544a) },
     { part: win, material: PALETTE.window },
     { part: roof, material: PALETTE.roof },
+    { part: step, material: finish('kurhaus-granite', 0xc3c0ba) },
+    { part: metal, material: finish('kurhaus-metal', 0x5c6468, 0.6) },
   ]
 }
 

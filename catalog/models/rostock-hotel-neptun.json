@@ -188,6 +188,12 @@
       "url": "https://api.panoramax.xyz/#focus=pic&pic=0a498e69-12e5-445e-9f0e-4fb13caef6c9",
       "author": "!i!",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1987-0901-009, Warnemünde, Hotel \"Neptun\"",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1987-0901-009,_Warnem%C3%BCnde,_Hotel_%22Neptun%22.jpg",
+      "author": "Jürgen Sindermann",
+      "license": "CC BY-SA 3.0 de"
     }
   ],
   "file": "models/rostock-hotel-neptun.glb",

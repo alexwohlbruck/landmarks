@@ -4,10 +4,11 @@
  *
  * Writes two levels of detail in the same frame:
  * - models/rostock-staendehaus.glb, the low model;
- * - models/rostock-staendehaus.detail.glb, drawn from zoom 17: windows per
- *   light and storey, the attic arcades, the glazed string courses, the
- *   pinnacles between the front gables and round the towers, the gablets
- *   round the spires' necks, the vanes, the statues with heads and cloaks.
+ * - models/rostock-staendehaus.detail.glb, drawn from zoom 17: the glass
+ *   roof's full grid of panes, rounder arches, window mullions, the
+ *   corbelled eaves, the frieze's lozenges, the traceried arches in the
+ *   relief gables, the gablets round the spires' belts, the dormers'
+ *   finials, the vanes, the statues with heads and cloaks.
  *
  * Map frame: x east, y north, z up, metres. Bearing -1.3 (the outline's
  * walls run 358.7 / 88.7 degrees). Anchor = the OSM outline's centroid,
@@ -17,19 +18,19 @@
  * One building: the house of the Mecklenburg estates (Landstände), 1889-93
  * by Gotthilf Ludwig Möckel, neo-Gothic in red brick with glazed dark
  * brick bands; today the Oberlandesgericht. A four-winged block round a
- * court that is now covered by a flat roof with a hipped skylight.
+ * court that is now covered by a flat roof with a hipped glass roof on it.
  *
  * Identity, in order: the symmetric south front with two square towers
  * carrying tall slate spires (lucarnes at their foot); between them the
  * centre of five bays with five pointed relief gables (dark glazed
  * copings), four green bronze statues on corbels between them, the arms
  * roundel in the middle gable, a round-arched arcade on the ground floor
- * and grouped round-arched windows above a coloured terracotta frieze;
- * the big steep slate hipped roof over the centre with its rose-window
- * lucarne; the lower outer blocks with pinnacled wall gables on their side
- * faces; the long side wings with paired windows (round-arched below,
- * pointed above, under dark glazed arch rings), a pale terracotta frieze
- * and rows of small slate dormers on steep roofs.
+ * and grouped round-arched windows above a terracotta frieze; the big
+ * steep slate hipped roof over the centre with its rose-window lucarne;
+ * the stepped, pinnacled gables on the side faces over an oriel on three
+ * stone corbels; the long side wings with their three window storeys
+ * (round, pointed, a lancet arcade) and small slate dormers; and from
+ * above the court's pale-barred glass roof in its ring of slate.
  *
  * Evidence
  *  - OSM (© OpenStreetMap contributors, ODbL): outline way/34479532
@@ -42,18 +43,19 @@
  *    https://www.geodaten-mv.de/dienste/dom_wcs) and DGM (WCS
  *    https://www.geodaten-mv.de/dienste/dgm_wcs). Ground flat within
  *    0.3 m (Mapterhorn too), street 0.7 m over the box's lowest cell.
- *    Read above that street: the wings' eaves 19.0 and one ring of steep
- *    roofs round the court, ridges 24.1 about 3.5 m in from the outer walls
- *    (55-60 degree slopes), the court side falling to a flat roof at 19.3
- *    about 6 m in, with a raised skylight to 21.6; the centre roof's ridge
- *    29.0 (DOM 29.1, the Pogge photo 28.7) about 6.8 m behind its front,
- *    from about x -6 to +5; the west risalit's gable roof to about 24; the towers' cells 29 (a 1 m cell misses a
- *    needle) at x -11.5 and +9.5, so the front's axis sits about 0.6 m
- *    west of the outline's centroid.
+ *    Read above that street: the wings' eaves about 18.8 and one ring of
+ *    steep roofs round the court, ridges 24.8 about 4 m in from the outer
+ *    walls, the court side falling to a flat roof at 19.5-19.8 about 7 m
+ *    in; on it the glass roof from 20.0 at its edge to 22.0 at its ridge;
+ *    the centre roof's ridge 29.5-30; the east and west wings' ridges run
+ *    through to the north front, where they end in gables; the towers'
+ *    axis about 0.6 m west of the outline's centroid.
  *  - Orthophoto: © GeoBasis-DE/M-V 2024, 20 cm DOP (WMS
- *    https://www.geodaten-mv.de/dienste/adv_dop): plan, the covered court
- *    and its glass skylight (x -9..9, y -2.5..8), the centre's hipped
- *    roof, seven dormers on the north slope, slate roofs throughout.
+ *    https://www.geodaten-mv.de/dienste/adv_dop): plan; the glass roof,
+ *    18.2 by 11.2 m, hips at 45 degrees in plan, ridge 7.2 m long, with
+ *    pale edges, hips, ridge and bars (about 15 bays by 9); seven dormers
+ *    on the north slope, the middle one larger; the north gables' copings;
+ *    two chimneys.
  *  - Photos:
  *    Dietmar Rabich, "Rostock, Ständehaus -- 2024 -- 5348-51.jpg",
  *      CC BY-SA 4.0,
@@ -90,391 +92,512 @@
  *      (statues and gables close up);
  *    Hansa Luftbild, "Rostock Wallstraße 1931.jpg", CC BY-SA 4.0 (the
  *      roofs from the air).
+ *    Bahnfrend, "Ständehaus Rostock, 2019 (01).jpg" and "(02).jpg",
+ *      CC BY-SA 4.0 (the south-east corner: oriel, stepped gable);
+ *    Martin Kraft, "MJK 84106 Ständehaus Rostock.jpg", CC BY-SA 4.0 (the
+ *      same corner and the whole east front);
+ *    Pixelteufel, "Rostock - Altstadt (26) - Oberlandesgericht.jpg" to
+ *      "(30)", CC BY 2.0 (the front's storeys and portal);
+ *    Oriol Sastre, "Oberlandesgericht Rostock 20180808.jpg", CC BY-SA 4.0;
+ *    Hansa Luftbild, "Rostock (RW 0229 31729).jpg", CC BY-SA 4.0 (from the
+ *      south-west before the war: west front, roofs, chimneys).
  *  - Published: de.wikipedia.org/wiki/Ständehaus_(Rostock): built 1889-93
  *    by G. L. Möckel; statues of four Mecklenburg rulers on the front.
  *
- * Measured (front photo, 22 px/m; DOM): towers 4.6 m square, centres
- *   x -11.25 and +10.05, cornice 20.9, spire neck 27.3, tip 34.3; centre
- *   wall to 20.7, gables' bases 14.6 and apexes 19.7; statues 14.4-16.7;
- *   arcade crowns 7.4, frieze 7.9-8.6; outer blocks' eaves 19.0.
- * Estimated: the window rows of the side wings (from the east wing in
- *   perspective photos; 3.0 m bays); the north side (no photo: drawn like
- *   the east wing, dormers from the orthophoto); the side gables'
- *   heights; the lucarne sizes.
- * Left out: the bronze lamp standards, the railings and planting before
- *   the front, the gargoyles, the colours of the arms (six materials:
- *   drawn in the dark glazed colour), the frieze's ornament (a plain pale
- *   terracotta band), the Pogge monument. The skylight is drawn in the
- *   window colour (no glass material, to keep six).
+ * Measured (front photo, about 23 px/m in the towers' plane; DOM): towers
+ *   4.6 m square, centres x -11.25 and +10.05, cornice 20.9, the spires'
+ *   belt 25.4, tip 33.9; centre wall to 20.5, relief gables 15.9 to 18.9;
+ *   statues 14.4-16.9; arcade crowns 7.0, frieze 7.9-8.6.
+ * Estimated: the storeys of the side wings and the oriel (from perspective
+ *   photos); the side gables' heights; the lucarne sizes. The west side's
+ *   oriel and gable are drawn like the east side's, as the 1931 view shows
+ *   them. No photo shows the north front: it carries the east front's
+ *   storeys. No photo looks down on the glass roof either: its pitch is
+ *   the surface model's, its bars are the orthophoto's.
+ * Left out: the bronze lamp standards, railings and planting, the
+ *   gargoyles, the ridge cresting, the red yard door on the east side, the
+ *   painted arms (a plain shield), the frieze's scrollwork (lozenges in the
+ *   detail model, a pale strip in the low one). The glazed black-brown
+ *   bricks share the slate's colour: the sixth material went to the glass
+ *   roof, which must not be named window, or it would light up at night.
  * Doubts: the OSM outline puts the front's projection 1.5 m further east
  *   than the photos' symmetry; the towers follow the DOM and the photos.
+ *   The glass roof's number of panes is read at 20 cm a pixel, to about
+ *   one bay.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import {
   type Face, type Mat, type Rows, type XY,
-  archRows, at, backBand, ball, band, bandSlab, faceAt, faceBox, fp, loft, octagon, panel, poly, prism, rect, symRows, writeModel,
+  archRows, at, backBand, ball, band, bandSlab, faceAt, faceBox, fp, loft, octagon, panel, poly, prism, rect, symRows, tunnel, wallWithHole, writeModel,
 } from './rostock-steintor'
 
 const AX = -0.6 // the south front's axis
-const EAVE = 19.0 // side wings and outer blocks
-const RIDGE = 24.1
-const CTOP = 20.7 // the centre's wall top
-const CRIDGE = 29.0
-const YF = -18.9 // the centre's front
+const EAVE = 18.8 // side wings and outer blocks
+const RIDGE = 24.8
+const CTOP = 20.5 // the centre's wall top
+const CRIDGE = 29.8
+const YF = -18.1 // the centre's upper wall
+const YA = -18.95 // the arcade and its balcony before it
 const TW = 2.3 // half a tower
 const TX = [AX - 10.65, AX + 10.65] // tower centres
 const TF = -19.3 // the towers' fronts
-const TTOP = 20.9, NECK = 27.3, TIP = 34.3
+const TTOP = 20.9, TIP = 33.9
 const CX0 = TX[0] + TW, CX1 = TX[1] - TW // the centre between the towers
 const BW = (CX1 - CX0) / 5
 
 // the side wings' walls
 const WX = -19.9, EX = 20.3, NY = 18.2, SWY = -17.4, SEY = -16.6
-// the ring of steep roofs round the court: its outer line, the ridge's and the inner eave's insets
-const SY = -17.1, RIN = 3.5, CIN = 6.0, FLAT = 19.3
+const RIN = 4.0, CIN = 7.3, FLAT = 19.6 // the wings' ridge and inner foot, in from the outer walls; the court's flat roof
+const GY = -13.1 // the ridge of the south wing, and the axis of the stepped gables and oriels on its ends
+// the glass roof over the court: centre, half sizes, curb, ridge
+const GL = { x: 0.2, y: 3.0, hx: 9.1, hy: 5.6, z0: 19.95, z1: 22.1 }
 
 /** A bandSlab closed at its back too: a roof or dormer whose back end shows above the slope behind it. */
-function roofSlab(p: Part, f: Face, rows: Rows, d0: number, d1: number) {
-  bandSlab(p, f, rows, d0, d1)
+function roofSlab(p: Part, f: Face, rows: Rows, d0: number, d1: number, bottom = false) {
+  bandSlab(p, f, rows, d0, d1, bottom)
   backBand(p, f, rows, d0)
 }
 
+/** A flat glazing bar lying on a slope from a to b: w wide, standing h over it (n is the slope's normal). */
+function slopeBar(p: Part, a: V3, b: V3, n: V3, w: number, h: number) {
+  const d: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d)
+  if (L < 0.05) return
+  const s: V3 = [(d[1] * n[2] - d[2] * n[1]) / L * w / 2, (d[2] * n[0] - d[0] * n[2]) / L * w / 2, (d[0] * n[1] - d[1] * n[0]) / L * w / 2]
+  const q = (v: V3, i: number, k: number): V3 => [v[0] + s[0] * i + n[0] * k, v[1] + s[1] * i + n[1] * k, v[2] + s[2] * i + n[2] * k]
+  poly(p, [q(a, 1, h), q(b, 1, h), q(b, -1, h), q(a, -1, h)], n)
+  for (const i of [1, -1]) {
+    const m: V3 = [s[0] * i, s[1] * i, s[2] * i], l = Math.hypot(...m)
+    poly(p, [q(a, i, -0.05), q(b, i, -0.05), q(b, i, h), q(a, i, h)], [m[0] / l, m[1] / l, m[2] / l])
+  }
+}
+
 export function build(detail: boolean): Mat[] {
-  const brick = new Part(), slate = new Part(), dark = new Part(), win = new Part(), green = new Part(), stone = new Part()
-  const seg = detail ? 8 : 4
+  const brick = new Part(), slate = new Part(), win = new Part(), green = new Part(), stone = new Part(), glass = new Part()
+  const dark = slate // the glazed black-brown bricks share the slate's colour (six materials)
+  const seg = detail ? 8 : 4, sw = detail ? 4 : 2
 
   // ---- massing --------------------------------------------------------------
   prism(brick, rect(WX, EX, SEY, NY), 0, EAVE)
   prism(brick, rect(WX, -13.0, SWY, SEY + 0.01), 0, EAVE)
-  prism(brick, rect(-20.5, WX + 0.01, -12.6, -7.2), 0, EAVE)
-  prism(brick, rect(CX0, CX1, YF, SEY + 0.01), 0, CTOP)
-  // towers
-  for (const tx of TX) prism(brick, rect(tx - TW, tx + TW, TF, -15.5), 0, TTOP)
+  prism(brick, rect(CX0, CX1, YF, SEY + 0.01), 0, CTOP - 0.1, false)
+  for (const tx of TX) prism(brick, rect(tx - TW, tx + TW, TF, -14.7), 0, TTOP - 0.1, false)
 
   // ---- roofs ------------------------------------------------------------------
-  // the four wings under one ring of steep roofs (DOM: ridges 3.5 m in from the
-  // outer walls, slopes of 55-60 degrees, the court side falling to a flat roof)
+  // four saddle roofs round the court; the east and west ones run through to gables on the north side,
+  // the south one to the stepped gables on the side faces
   {
-    const ov = 0.35
-    const r0 = at(rect(WX - ov, EX + ov, SY - ov, NY + ov), EAVE - 0.3)
-    loft(slate, [r0, at(rect(WX + RIN, EX - RIN, SY + RIN, NY - RIN), RIDGE), at(rect(WX + CIN, EX - CIN, SY + CIN, NY - CIN), FLAT)])
-    const w = at(rect(WX, EX, SY, NY), EAVE - 0.3)
-    for (let i = 0; i < 4; i++) poly(dark, [r0[(i + 1) % 4], r0[i], w[i], w[(i + 1) % 4]], [0, 0, -1])
-    // the covered court: a flat roof and the skylight
-    poly(slate, at(rect(WX + CIN, EX - CIN, SY + CIN, NY - CIN), FLAT), [0, 0, 1])
-    prism(dark, rect(-7.6, 6.6, -3.6, 7.1), FLAT, FLAT + 0.35)
-    loft(win, [at(rect(-7.5, 6.5, -3.5, 7), FLAT + 0.35), at([[-2.25, 1.75], [1.25, 1.75], [1.25, 1.75], [-2.25, 1.75]], 21.6)])
-  }
-  // the west risalit's gabled roof
-  {
-    const f = faceAt(-20.5, 0, -1, 0), uc = 9.9
-    bandSlab(brick, f, symRows(uc, [[2.7, EAVE - 0.4], [0.02, 23.7]]), -0.4, 0)
-    bandSlab(dark, f, symRows(uc, [[2.95, EAVE - 0.2], [0.02, 24.05]]), -0.35, -0.03)
-    roofSlab(slate, f, symRows(uc, [[3.0, EAVE - 0.3], [0.02, 24.0]]), -5.0, -0.35)
-    band(win, f, archRows(uc, 0.5, 19.6, 21.6, 1, seg), 0.03)
-    for (const [pu, z0, z1] of [[uc - 2.7, EAVE - 0.6, 22.0], [uc + 2.7, EAVE - 0.6, 22.0], [uc, 23.2, 26.0]] as [number, number, number][]) {
-      const c = fp(f, pu, 0, 0.1)
-      prism(brick, octagon(c[0], c[1], 0.26), z0, z1 - 1.2, false)
-      loft(slate, [at(octagon(c[0], c[1], 0.3), z1 - 1.2), at(octagon(c[0], c[1], 0.02), z1)])
-    }
-  }
-  // the centre's tall roof between the towers
-  {
-    const x0 = CX0 - 0.1, x1 = CX1 + 0.1, y0 = YF - 0.3, y1 = -5.5, ym = (y0 + y1) / 2
-    const r0 = at(rect(x0, x1, y0, y1), CTOP - 0.2)
-    loft(slate, [r0, at([[x0 + 2.4, ym], [x1 - 2.4, ym], [x1 - 2.4, ym], [x0 + 2.4, ym]], CRIDGE)])
-    prism(brick, rect(CX0, CX1, -11.0, -5.5), FLAT - 0.2, CTOP - 0.2)
-  }
-
-  // small slate dormers on the wings' outer slopes
-  const slope = (RIDGE - EAVE + 0.3) / (RIN + 0.35)
-  const dormer = (f: Face, u: number, a = 0.9, w = 0.75, h = 1.1) => {
-    const zb = EAVE + a * slope - 0.15
-    bandSlab(slate, f, symRows(u, [[w, zb], [w, zb + h], [0.02, zb + h + w * 0.95]]), -a - 2.2, -a)
-    panel(win, f, [[u - w * 0.5, zb + 0.15], [u + w * 0.5, zb + 0.15], [u + w * 0.5, zb + h - 0.05], [u - w * 0.5, zb + h - 0.05]], -a + 0.03)
-  }
-  const N = faceAt(0, NY, 0, 1), E = faceAt(EX, 0, 1, 0), W = faceAt(WX, 0, -1, 0)
-  for (let i = 0; i < 7; i++) dormer(N, -(-15 + i * 5) - 0.5)
-  dormer(faceAt(0, SWY, 0, -1), (WX - 11.1) / 2)
-  dormer(faceAt(0, SEY, 0, -1), (11.5 + EX) / 2)
-  for (const y of [-7.5, -3, 1.5, 6, 10.5, 15]) dormer(E, y)
-  for (const y of [-3, 1.5, 6, 10.5, 15]) dormer(W, -y)
-
-  // ---- side wings' facades ----------------------------------------------------
-  const pane = (f: Face, rows: Rows, off = 0.04) => band(win, f, rows, off)
-  /** A dark glazed arch ring round a window head, as a slab behind it. */
-  const ring = (f: Face, rows: Rows, w: number) => band(dark, f, rows.map(([l, r, z], i) => [l - w, r + w, i === 0 ? z : z + (i === rows.length - 1 ? w : 0)] as [number, number, number]), 0.02)
-  const bay = (f: Face, u: number, opts: { top?: boolean } = {}) => {
-    const s1 = detail ? seg : 3
-    // ground: a pair of round-arched lights under a dark ring
-    ring(f, archRows(u, 0.95, 3.3, 5.9, 0.5, s1), 0.2)
-    for (const k of [-1, 1]) pane(f, archRows(u + k * 0.45, 0.3, 3.3, 5.6, 0.5, detail ? 4 : 2))
-    // first: a tall pointed pair under one pointed arch
-    ring(f, archRows(u, 0.9, 7.3, 9.9, 1, s1), 0.22)
-    pane(f, archRows(u, 0.9, 7.3, 9.9, 1, s1))
-    faceBox(brick, f, u - 0.09, u + 0.09, 7.3, 10.3, 0.08, 0) // the mullion
-    // second: a pointed pair
-    if (detail) for (const k of [-1, 1]) ring(f, archRows(u + k * 0.48, 0.33, 12.3, 14.2, 1, 4), 0.14)
-    else faceBox(dark, f, u - 0.95, u + 0.95, 12.1, 14.75, 0.02, 0, false)
-    for (const k of [-1, 1]) pane(f, archRows(u + k * 0.48, 0.33, 12.3, 14.2, 1, detail ? 4 : 2))
-    // third: the eaves' arcade of small lights
-    if (opts.top !== false) {
-      if (detail) for (const k of [-1, 1]) pane(f, archRows(u + k * 0.42, 0.25, 16.2, 17.3, 0.5, 4))
-      else pane(f, [[u - 0.7, u + 0.7, 16.2], [u - 0.7, u + 0.7, 17.2]])
-    }
-    if (detail) for (const [hw, z0] of [[0.95, 3.3], [0.9, 7.3], [0.81, 12.3]] as const) faceBox(dark, f, u - hw - 0.15, u + hw + 0.15, z0 - 0.18, z0, 0.12, 0)
-  }
-  const courses = (f: Face, u0: number, u1: number) => {
-    faceBox(dark, f, u0, u1, 0, 1.3, 0.08, 0, false) // the glazed plinth
-    faceBox(dark, f, u0 - 0.1, u1 + 0.1, 18.3, EAVE - 0.05, 0.3, 0) // the eaves' corbel table
-    faceBox(stone, f, u0, u1, 6.4, 7.0, 0.1, 0, false) // the terracotta frieze
-    faceBox(dark, f, u0, u1, 11.6, 11.85, 0.1, 0, false)
-    if (detail) for (const z of [15.6, 2.6]) faceBox(dark, f, u0, u1, z, z + 0.22, 0.1, 0)
-  }
-  const bays = (f: Face, u0: number, u1: number, skip: (u: number) => boolean = () => false) => {
-    const n = Math.floor((u1 - u0) / 3.0)
-    const s = (u1 - u0) / n
-    for (let i = 0; i < n; i++) {
-      const u = u0 + (i + 0.5) * s
-      if (!skip(u)) bay(f, u)
-    }
-    courses(f, u0, u1)
-  }
-  bays(E, SEY + 0.3, NY - 0.3)
-  bays(N, -EX + 0.3, -WX - 0.3)
-  bays(W, -NY + 0.3, -SWY - 0.3, (u) => u > 7.2 && u < 12.6)
-  // the west risalit
-  {
-    const f = faceAt(-20.5, 0, -1, 0)
-    for (const u of [8.6, 11.2]) bay(f, u)
-    courses(f, 7.2, 12.6)
-  }
-
-  // ---- outer blocks' south faces --------------------------------------------------
-  const outer = (y: number, u0: number, u1: number) => {
-    const f = faceAt(0, y, 0, -1), uc = (u0 + u1) / 2
-    for (const s of [-1, 1]) pane(f, archRows(uc + s * 1.3, 0.55, 3.3, 5.9, 0.5, seg))
-    pane(f, archRows(uc, 1.0, 7.3, 10.6, 1, seg))
-    const n = detail ? 5 : 3, sp = detail ? 0.85 : 1.3, hw = detail ? 0.3 : 0.45
-    for (let i = 0; i < n; i++) pane(f, archRows(uc + (i - (n - 1) / 2) * sp, hw, 13.4, 15.9 - hw, 0.5, seg))
-    courses(f, u0, u1)
-    if (detail) {
-      faceBox(brick, f, uc - 0.08, uc + 0.08, 7.3, 11.4, 0.1, 0)
-      faceBox(brick, f, uc - 1.0, uc + 1.0, 9.2, 9.35, 0.1, 0)
-    }
-  }
-  outer(SWY, WX, TX[0] - TW)
-  outer(SEY, TX[1] + TW, EX)
-
-  // ---- the pinnacled wall gables on the side faces, by the front corners -------
-  for (const [f, u0] of [[faceAt(EX, 0, 1, 0), SEY + 0.6], [faceAt(WX, 0, -1, 0), -SWY - 5.2]] as [Face, number][]) {
-    const u1 = u0 + 4.6, uc = (u0 + u1) / 2
-    roofSlab(brick, f, [[u0, u1, EAVE - 1.0], [u0, u1, 23.3], [uc - 0.02, uc + 0.02, 27.6]], -0.6, 0.35) // closed: its back stands above the roof
-    roofSlab(dark, f, symRows(uc, [[2.5, 23.1], [0.02, 27.85]]), -0.5, 0.25)
-    roofSlab(slate, f, symRows(uc, [[2.2, 20.0], [2.2, 23.0], [0.02, 27.1]]), -4.5, -0.55) // its saddle roof
-    for (const k of [-1, 1]) band(win, f, archRows(uc + k * 0.6, 0.38, 19.6, 22.0, 1, seg), 0.38)
-    const rose: V3[] = []
-    for (let k = 0; k < 8; k++) rose.push(fp(f, uc + 0.5 * Math.cos((Math.PI * k) / 4), 24.3 + 0.5 * Math.sin((Math.PI * k) / 4), 0.38))
-    poly(win, rose, f.n)
-    // pinnacles at its edges and its apex
-    for (const [pu, z1, r] of [[u0, 27.4, 0.36], [u1, 27.4, 0.36], [uc, 30.0, 0.3]] as [number, number, number][]) {
-      const c = fp(f, pu, 0, pu === uc ? 0.0 : 0.05)
-      prism(brick, octagon(c[0], c[1], r), pu === uc ? 26.3 : EAVE - 1.0, z1 - 1.5, false)
-      loft(slate, [at(octagon(c[0], c[1], r + 0.05), z1 - 1.5), at(octagon(c[0], c[1], 0.02), z1)])
-    }
-    if (detail) {
-      for (const s of [-1, 1]) band(win, f, archRows(uc + s * 1.2, 0.22, 23.6, 24.6, 1, 4), 0.38)
-      for (const pu of [u0 + 1.1, u1 - 1.1]) {
-        const c = fp(f, pu, 0, 0.1)
-        loft(slate, [at(octagon(c[0], c[1], 0.18), 24.4), at(octagon(c[0], c[1], 0.02), 25.6)])
+    const ov = 0.35, ze = EAVE - 0.3, zi = FLAT
+    /** A saddle roof along the axis `along`, between s0 and s1; a/r/b: outer eave, ridge, inner foot across it. */
+    const saddle = (alongX: boolean, s0: number, s1: number, a: number, r: number, b: number, zr: number) => {
+      const P = (s: number, c: number, z: number): V3 => alongX ? [s, c, z] : [c, s, z]
+      for (const [c0, z0] of [[a, ze], [b, zi - 0.1]]) {
+        const n: V3 = P(0, Math.sign(c0 - r) * (zr - z0), Math.abs(c0 - r)), l = Math.hypot(...n)
+        poly(slate, [P(s0, c0, z0), P(s1, c0, z0), P(s1, r, zr), P(s0, r, zr)], [n[0] / l, n[1] / l, n[2] / l])
       }
     }
+    saddle(false, GY, NY - 0.3, WX - ov, WX + RIN, WX + CIN, RIDGE)
+    saddle(false, GY, NY - 0.3, EX + ov, EX - RIN, EX - CIN, RIDGE)
+    saddle(true, WX + RIN, EX - RIN, NY + ov, NY - RIN, NY - CIN, RIDGE - 0.4)
+    // the south roof in two lengths: its eave steps with the two outer blocks
+    for (const [s0, s1, y] of [[WX + 0.3, 0, SWY], [0, EX - 0.3, SEY]]) saddle(true, s0, s1, y - ov, GY, -9.4, RIDGE)
+    // soffits
+    for (const [x0, x1, y0, y1] of [[WX - ov, WX, SWY, NY], [EX, EX + ov, SEY, NY], [WX, EX, NY, NY + ov], [WX, TX[0] - TW, SWY - ov, SWY], [TX[1] + TW, EX, SEY - ov, SEY]]) prism(dark, rect(x0, x1, y0, y1), ze - 0.18, ze + 0.02, false, true)
+    // the north gables of the east and west wings, with their copings and corner pinnacles
+    const nf = faceAt(0, NY, 0, 1)
+    for (const [uo, ur, ui] of [[-WX, -WX - RIN, -WX - CIN], [-EX, -EX + RIN, -EX + CIN]]) {
+      const rows = (o: number): Rows => {
+        const l = Math.min(uo, ui), r = Math.max(uo, ui)
+        const L = uo < ui ? ze : zi, R = uo < ui ? zi : ze, zb = Math.max(L, R), kl = (RIDGE - L) / (ur - l), kr = (RIDGE - R) / (r - ur)
+        return [[l, r, EAVE - 1], [l + Math.max(0, (zb - L) / kl), r - Math.max(0, (zb - R) / kr), zb + o], [ur, ur, RIDGE + o + 0.15]]
+      }
+      roofSlab(brick, nf, rows(0.3), -0.45, 0.06)
+      roofSlab(stone, nf, rows(0.5).slice(1).map(([a, b, z]) => [a - 0.05, b + 0.05, z] as [number, number, number]), -0.38, -0.02)
+      for (const u of [uo + Math.sign(ui - uo) * 0.25]) {
+        const c = fp(nf, u, 0, -0.05)
+        prism(brick, octagon(c[0], c[1], 0.36), EAVE - 2.2, 20.6, false)
+        loft(slate, [at(octagon(c[0], c[1], 0.42), 20.6), at(octagon(c[0], c[1], 0), 22.2)])
+      }
+    }
+    // the court's flat roof and the chimneys on its north side
+    poly(slate, at(rect(WX + CIN - 0.1, EX - CIN + 0.1, -9.5, NY - CIN + 0.1), FLAT), [0, 0, 1])
+    for (const x of [-1.7, 1.8]) { prism(brick, rect(x - 0.45, x + 0.45, 11.0, 11.9), FLAT, 24.2); if (detail) prism(dark, rect(x - 0.55, x + 0.55, 10.9, 12.0), 23.6, 23.85, true, true) }
+  }
+
+  // ---- the glass roof over the court: a hipped lantern on a pale curb, dark by night ----------------
+  {
+    const { x, y, hx, hy, z0, z1 } = GL, rx = hx - hy, K = (z1 - z0) / hy // hips at 45 degrees in plan
+    prism(stone, rect(x - hx - 0.3, x + hx + 0.3, y - hy - 0.3, y + hy + 0.3), FLAT, z0, true)
+    loft(glass, [at(rect(x - hx, x + hx, y - hy, y + hy), z0 + 0.02), at([[x - rx, y], [x + rx, y], [x + rx, y], [x - rx, y]], z1)])
+    const z = (d: number) => z0 + 0.02 + (z1 - z0 - 0.02) * d / hy // d: metres in from the nearest edge, in plan
+    const w = detail ? 0.13 : 0.24, h = 0.07, l = Math.hypot(K, 1)
+    const nS = detail ? 15 : 6, nE = detail ? 9 : 4, rows = detail ? 5 : 3
+    for (const s of [-1, 1]) {
+      const n: V3 = [0, (s * K) / l, 1 / l], m: V3 = [(s * K) / l, 0, 1 / l]
+      for (let i = 1; i < nS; i++) { const px = -hx + (2 * hx * i) / nS, d = Math.min(hy, hx - Math.abs(px)); slopeBar(stone, [x + px, y + s * hy, z(0)], [x + px, y + s * (hy - d), z(d)], n, w, h) }
+      for (let i = 1; i < nE; i++) { const py = -hy + (2 * hy * i) / nE, d = hy - Math.abs(py); slopeBar(stone, [x + s * hx, y + py, z(0)], [x + s * (hx - d), y + py, z(d)], m, w, h) }
+      for (let r = 1; r < rows; r++) {
+        const d = (hy * r) / rows
+        slopeBar(stone, [x - hx + d, y + s * (hy - d), z(d)], [x + hx - d, y + s * (hy - d), z(d)], n, w, h)
+        slopeBar(stone, [x + s * (hx - d), y - hy + d, z(d)], [x + s * (hx - d), y + hy - d, z(d)], m, w, h)
+      }
+      // the hips
+      for (const t of [-1, 1]) slopeBar(stone, [x + s * hx, y + t * hy, z(0)], [x + s * rx, y, z(hy)], [0, 0, 1], w * 1.7, h + 0.06)
+    }
+    slopeBar(stone, [x - rx - 0.1, y, z1], [x + rx + 0.1, y, z1], [0, 0, 1], w * 1.9, h + 0.08)
+  }
+
+  // the centre's tall roof between the towers
+  {
+    const x0 = CX0 - 0.1, x1 = CX1 + 0.1, y0 = YF - 0.35, y1 = -5.5, ym = -11.8, hr = 5.4
+    loft(slate, [at(rect(x0, x1, y0, y1), CTOP - 0.1), at([[AX - hr, ym], [AX + hr, ym], [AX + hr, ym], [AX - hr, ym]], CRIDGE)])
+    prism(brick, rect(CX0, CX1, -11.0, -5.5), FLAT - 0.2, CTOP - 0.1)
+    prism(dark, rect(x0, x1, y0, YF), CTOP - 0.3, CTOP - 0.08, false, true)
+    // the ridge's two finials
+    for (const s of [-1, 1]) prism(dark, octagon(AX + s * hr, ym, 0.06), CRIDGE - 0.2, CRIDGE + 1.6)
+  }
+
+  // small slate dormers on the wings' outer slopes, with sharp gabled roofs
+  const slope = (RIDGE - EAVE + 0.3) / (RIN + 0.35)
+  const dormer = (f: Face, u: number, w = 0.62, h = 1.0, a = 0.9) => {
+    const zb = EAVE + a * slope - 0.25
+    bandSlab(slate, f, symRows(u, [[w, zb], [w, zb + h]]), -a - 1.4, -a)
+    bandSlab(slate, f, symRows(u, [[w + 0.25, zb + h - 0.1], [0, zb + h + w * 2.1]]), -a - 2.0, -a + 0.25, true)
+    panel(win, f, [[u - w * 0.6, zb + 0.15], [u + w * 0.6, zb + 0.15], [u + w * 0.6, zb + h - 0.15], [u - w * 0.6, zb + h - 0.15]], -a + 0.06)
+    if (detail) { const c = fp(f, u, 0, -a + 0.1); prism(dark, octagon(c[0], c[1], 0.035), zb + h + w * 2.0, zb + h + w * 2.1 + 1.2) }
+  }
+  const N = faceAt(0, NY, 0, 1), E = faceAt(EX, 0, 1, 0), W = faceAt(WX, 0, -1, 0)
+  for (const x of [-10.4, -7.0, -3.5, 3.5, 7.0, 10.5]) dormer(N, -x)
+  dormer(N, 0.2, 1.1, 1.7)
+  dormer(faceAt(0, SWY, 0, -1), (WX + TX[0] - TW) / 2)
+  dormer(faceAt(0, SEY, 0, -1), (TX[1] + TW + EX) / 2)
+  for (const y of [-3.4, 3.6, 10.6]) { dormer(E, y); dormer(W, -y) }
+
+  // ---- facades: one set of storeys all round -----------------------------------
+  // cellar windows, the ground floor's round heads, the terracotta frieze, tall pointed windows, the lancet arcade
+  /** A window with its ring of dark glazed bricks, as a slab behind it. */
+  const ringed = (f: Face, uc: number, hw: number, z0: number, zs: number, k: number, s: number, rw = 0.2) => {
+    const r = archRows(uc, hw, z0, zs, k, s)
+    band(dark, f, r.map(([l, q, z], i) => [l - rw, q + rw, i === 0 ? z : z + (i === r.length - 1 ? rw : rw * 0.3)] as [number, number, number]), 0.06)
+    band(win, f, r, 0.12)
+  }
+  const light = (f: Face, uc: number, hw: number, z0: number, zs: number, k = 0.5, s = sw, off = 0.06) => band(win, f, archRows(uc, hw, z0, zs, k, s), off)
+  /** The terracotta frieze: pale scrollwork on a red ground, drawn as a pale band that the detail model cuts into lozenges. */
+  const frieze = (f: Face, u0: number, u1: number, off: number) => {
+    faceBox(brick, f, u0, u1, 7.9, 8.6, off, 0, false)
+    if (!detail) return panel(stone, f, [[u0, 8.1], [u1, 8.1], [u1, 8.42], [u0, 8.42]], off + 0.06)
+    const n = Math.max(1, Math.round((u1 - u0) / 0.72)), w = (u1 - u0) / n
+    for (let i = 0; i < n; i++) { const c = u0 + (i + 0.5) * w; panel(stone, f, [[c - w * 0.46, 8.25], [c, 8.02], [c + w * 0.46, 8.25], [c, 8.48]], off + 0.06) }
+  }
+  /** The string courses, frieze, plinth and corbelled eave along a face. */
+  const courses = (f: Face, u0: number, u1: number, top = EAVE) => {
+    faceBox(dark, f, u0, u1, 0, 1.02, 0.12, 0, false)
+    for (const z of detail ? [2.75, 3.4, 5.2, 14.0] : [2.8, 14.0]) faceBox(dark, f, u0, u1, z, z + (detail ? 0.16 : 0.22), z === 5.2 ? 0.05 : 0.1, 0)
+    frieze(f, u0, u1, 0.1)
+    for (const z of [7.75, 8.55]) faceBox(dark, f, u0, u1, z, z + 0.2, 0.18, 0)
+    faceBox(dark, f, u0, u1, top - 0.75, top - 0.48, 0.24, 0)
+    if (detail) for (let u = u0 + 0.25; u < u1 - 0.2; u += 0.5) faceBox(dark, f, u - 0.1, u + 0.1, top - 1.15, top - 0.75, 0.18, 0)
+  }
+  const bay = (f: Face, u: number, w: number) => {
+    for (const s of [-1, 1]) {
+      if (detail) light(f, u + s * 0.48, 0.32, 1.15, 2.1)
+      else panel(win, f, [[u + s * 0.48 - 0.32, 1.15], [u + s * 0.48 + 0.32, 1.15], [u + s * 0.48 + 0.32, 2.3], [u + s * 0.48 - 0.32, 2.3]], 0.06)
+    }
+    ringed(f, u, 0.75, 3.7, 5.7, 0.5, detail ? 6 : 2)
+    ringed(f, u, 0.85, 9.0, 11.5, 1, detail ? 6 : 2, 0.24)
+    if (detail) {
+      faceBox(brick, f, u - 0.75, u + 0.75, 5.0, 5.12, 0.18, 0.06)
+      faceBox(brick, f, u - 0.06, u + 0.06, 3.7, 6.35, 0.17, 0.06, false)
+      faceBox(brick, f, u - 0.85, u + 0.85, 10.75, 10.9, 0.18, 0.06)
+      faceBox(brick, f, u - 0.06, u + 0.06, 9.0, 10.75, 0.17, 0.06, false)
+      // the string at the tall windows' springing runs between them
+      for (const s of [-1, 1]) faceBox(dark, f, s < 0 ? u - w / 2 : u + 1.12, s < 0 ? u - 1.12 : u + w / 2, 11.55, 11.72, 0.1, 0)
+    }
+    for (let k = -1; k <= 1; k++) {
+      const c = u + (k * w) / 3
+      if (detail) ringed(f, c, 0.36, 14.75, 16.1, 1, 4, 0.13)
+      else light(f, c, 0.38, 14.75, 16.0, 1, 1)
+    }
+  }
+  const bays = (f: Face, u0: number, u1: number, n: number) => { const s = (u1 - u0) / n; for (let i = 0; i < n; i++) bay(f, u0 + (i + 0.5) * s, s); }
+  bays(E, -10.4, NY - 0.5, 7)
+  bays(W, -NY + 0.5, 10.4, 7)
+  bays(N, -EX + 0.6, -WX - 0.6, 10)
+  courses(E, SEY, NY); courses(W, -NY, -SWY); courses(N, -EX, -WX)
+  // the red yard door in the east front's cellar storey is left out; see the header
+
+  // ---- outer blocks' south faces --------------------------------------------------
+  for (const [y, u0, u1] of [[SWY, WX, TX[0] - TW], [SEY, TX[1] + TW, EX]]) {
+    const f = faceAt(0, y, 0, -1), uc = (u0 + u1) / 2
+    light(f, uc, 0.5, 1.1, 1.9, 0.5, seg / 2)
+    for (const s of [-1, 1]) ringed(f, uc + s * 0.62, 0.42, 3.7, 5.8, 0.5, sw, 0.16)
+    ringed(f, uc, 0.95, 9.0, 11.4, 1, seg, 0.3)
+    for (let i = -2; i <= 2; i++) ringed(f, uc + i * 1.12, 0.36, 14.75, 16.2, 0.8, sw, 0.14)
+    courses(f, u0, u1)
+    if (detail) {
+      faceBox(brick, f, uc - 0.07, uc + 0.07, 9.0, 12.4, 0.18, 0.06)
+      faceBox(brick, f, uc - 0.95, uc + 0.95, 11.0, 11.16, 0.19, 0.06)
+    }
+  }
+
+  // ---- the stepped gables on the side faces, over their oriels on stone corbels -------
+  for (const f of [faceAt(EX, 0, 1, 0), faceAt(WX, 0, -1, 0)]) {
+    const uc = GY * f.n[0], us = ((f.n[0] > 0 ? SEY : SWY) - 0.28) * f.n[0]
+    // the brick end wall under the south roof's slope, between the eave and the gable
+    bandSlab(brick, f, [[Math.min(us, uc), Math.max(us, uc), EAVE - 0.25], [Math.min(us, uc), Math.max(us, uc), EAVE + 0.05], [uc, uc, RIDGE + 0.28]], -0.4, 0.02)
+    const Z = EAVE - 0.8
+    // the gable: a tall middle of two gablets and a lower one at each side, closed behind where it stands over the roof
+    const part = (u: number, hw: number, z: number, za: number) => {
+      roofSlab(brick, f, [[u - hw, u + hw, Z], [u - hw, u + hw, z], [u, u, za]], -0.6, 0.15)
+      roofSlab(dark, f, symRows(u, [[hw + 0.05, z - 0.12], [0, za + 0.2]]), -0.5, 0.06)
+      if (!detail) return
+      const c: V3[] = []
+      for (let k = 0; k < 8; k++) c.push(fp(f, u + hw * 0.42 * Math.cos((Math.PI * k) / 4), z - 0.1 + hw * 0.42 * Math.sin((Math.PI * k) / 4), 0.22))
+      poly(dark, c, f.n)
+    }
+    part(uc - 2.15, 0.62, 22.4, 23.7); part(uc + 2.15, 0.62, 22.4, 23.7)
+    part(uc - 0.74, 0.7, 25.2, 26.6); part(uc + 0.74, 0.7, 25.2, 26.6)
+    for (const s of [-1, 1]) {
+      band(dark, f, archRows(uc + s * 0.74, 0.34, 21.2, 23.4, 1, sw), 0.22)
+      band(dark, f, archRows(uc + s * 2.15, 0.28, 19.9, 21.0, 1, sw), 0.22)
+    }
+    const pin = (u: number, z0: number, z1: number, zt: number, r: number) => {
+      const c = fp(f, u, 0, -0.08), sh = (q: number) => detail ? octagon(c[0], c[1], q) : rect(c[0] - q, c[0] + q, c[1] - q, c[1] + q)
+      prism(brick, sh(r), z0, z1, false)
+      loft(slate, [at(sh(r + 0.07), z1), at(sh(0), zt)])
+      poly(slate, at([...sh(r + 0.07)].reverse() as XY[], z1), [0, 0, -1])
+    }
+    for (const s of [-1, 1]) { pin(uc + s * 2.85, EAVE - 0.6, 22.9, 24.7, 0.26); pin(uc + s * 1.47, EAVE, 25.6, 27.4, 0.26) }
+    pin(uc, EAVE, 26.8, 29.0, 0.27)
+
+    // the oriel
+    const D = 1.05, hw = 1.65
+    faceBox(brick, f, uc - hw, uc + hw, 7.2, 17.9, D, 0)
+    for (const k of [-1, 0, 1]) bandSlab(stone, f, [[uc + k * 1.25 - 0.24, uc + k * 1.25 + 0.24, detail ? 6.6 : 6.3], [uc + k * 1.25 - 0.24, uc + k * 1.25 + 0.24, 7.25]], 0, D - 0.05, true)
+    if (detail) for (const k of [-1, 0, 1]) bandSlab(stone, f, [[uc + k * 1.25 - 0.22, uc + k * 1.25 + 0.22, 5.8], [uc + k * 1.25 - 0.22, uc + k * 1.25 + 0.22, 6.6]], 0, D * 0.5, true)
+    // its side faces carry the same bands, so wrap them round as boxes
+    for (const [z, h, o, p] of [[7.12, 0.38, 0.08, dark], [8.0, 0.55, 0.1, dark], [10.95, 0.18, 0.08, dark], [13.95, 0.22, 0.1, dark], [17.1, 0.3, 0.14, dark]] as [number, number, number, Part][]) faceBox(p, f, uc - hw - o, uc + hw + o, z, z + h, D + o, 0)
+    for (const k of [-1, 0, 1]) {
+      light(f, uc + k * 0.8, 0.28, 8.85, 10.4, 0.5, sw, D + 0.06)
+      band(dark, f, archRows(uc + k * 1.0, 0.38, 14.6, 16.1, 0.8, sw), D + 0.06) // the open loggia
+    }
+    const disc = (r: number, z: number, off: number, p: Part, m: number) => { const c: V3[] = []; for (let k = 0; k < m; k++) c.push(fp(f, uc + r * Math.cos((2 * Math.PI * k) / m), z + r * Math.sin((2 * Math.PI * k) / m), off)); poly(p, c, f.n) }
+    disc(1.1, 12.4, D + 0.06, dark, detail ? 16 : 8); disc(0.75, 12.4, D + 0.12, win, detail ? 16 : 8)
+    for (const s of [-1, 1]) {
+      const g = faceAt(...(fp(f, uc + s * hw, 0, 0).slice(0, 2) as XY), f.U[0] * s, f.U[1] * s)
+      const u = s * D / 2 * -1
+      band(dark, g, archRows(u, 0.3, 14.6, 16.1, 0.8, sw), 0.06)
+      if (detail) light(g, u, 0.25, 8.85, 10.4, 0.5, sw, 0.06)
+    }
+    // its hipped roof leaning on the gable
+    const A = fp(f, uc - hw - 0.2, 17.85, D + 0.2), B = fp(f, uc + hw + 0.2, 17.85, D + 0.2), C = fp(f, uc + hw + 0.2, 17.85, 0), O = fp(f, uc - hw - 0.2, 17.85, 0), T = fp(f, uc, 20.6, 0.13)
+    poly(slate, [A, B, T]); poly(slate, [B, C, T]); poly(slate, [O, A, T]); poly(slate, [O, C, B, A], [0, 0, -1])
+    // the door-height pair under the corbels, and the cellar pair
+    for (const s of [-1, 1]) { light(f, uc + s * 0.62, 0.33, 3.7, 5.2, 0.5, 2, 0.13); light(f, uc + s * 0.62, 0.38, 1.1, 1.95, 0.5, 2) }
   }
 
   // ---- the towers --------------------------------------------------------------
   for (const tx of TX) {
-    const f = faceAt(0, TF, 0, -1)
-    pane(f, archRows(tx, 0.6, 3.3, 5.9, 0.5, seg))
-    pane(f, archRows(tx, 0.85, 7.3, 10.6, 1, seg))
-    for (const s of [-1, 1]) pane(f, archRows(tx + s * 0.55, 0.35, 13.2, 15.35, 0.5, seg))
-    faceBox(dark, f, tx - TW, tx + TW, 0, 1.3, 0.08, 0, false)
-    for (let i = -1; i <= 1; i++) pane(f, archRows(tx + i * 1.05, 0.32, 16.0, 17.0, 0.5, detail ? 4 : 2))
-    for (let i = 0; i < 4; i++) pane(f, archRows(tx - 1.35 + i * 0.9, 0.28, 18.3, 19.2, 0.5, detail ? 4 : 2))
-    // its west or east face above the outer block's eave
-    {
-      const sx = tx < 0 ? -1 : 1, sf = faceAt(tx + sx * TW, 0, sx, 0), yc0 = (TF - 15.5) / 2
-      for (let i = -1; i <= 1; i++) pane(sf, archRows(yc0 * sx + i * 0.9, 0.28, 18.3, 19.2, 0.5, detail ? 4 : 2))
-      faceBox(dark, sf, yc0 * sx - TW, yc0 * sx + TW, 19.6, 19.9, 0.2, 0)
-    }
-    // the cornice: corbel table and parapet
-    prism(dark, rect(tx - TW - 0.2, tx + TW + 0.2, TF - 0.2, -15.3), 19.6, 19.9, true, true)
-    prism(brick, rect(tx - TW - 0.25, tx + TW + 0.25, TF - 0.25, -15.25), 19.9, TTOP, true, true)
+    const f = faceAt(0, TF, 0, -1), yc = (TF - 14.7) / 2
+    light(f, tx, 0.55, 1.1, 1.9, 0.5, seg / 2)
+    for (const s of [-1, 1]) ringed(f, tx + s * 0.62, 0.42, 3.7, 5.8, 0.5, sw, 0.16)
+    // the balcony with the frieze, on corbels, before the big round-arched recess
+    faceBox(brick, f, tx - 1.75, tx + 1.75, 7.85, 8.6, 0.55, 0); frieze(f, tx - 1.75, tx + 1.75, 0.56)
+    for (const z of [7.65, 8.6]) faceBox(dark, f, tx - 1.85, tx + 1.85, z, z + 0.2, 0.63, 0)
+    for (const s of [-1, 1]) faceBox(dark, f, tx + s * 1.45 - 0.18, tx + s * 1.45 + 0.18, 6.9, 7.65, 0.4, 0)
+    ringed(f, tx, 1.12, 8.8, 11.7, 0.5, seg, 0.42)
     if (detail) {
-      faceBox(brick, f, tx - 0.08, tx + 0.08, 7.3, 11.3, 0.1, 0)
-      for (const z of [11.8, 15.6]) faceBox(dark, f, tx - TW, tx + TW, z, z + 0.22, 0.1, 0)
+      faceBox(brick, f, tx - 1.12, tx + 1.12, 11.2, 11.38, 0.19, 0.06)
+      faceBox(brick, f, tx - 0.07, tx + 0.07, 8.8, 11.2, 0.18, 0.06)
     }
-    faceBox(stone, f, tx - TW, tx + TW, 6.4, 7.0, 0.1, 0, false)
-    {
-      // corner pinnacles on the parapet
-      for (const sx of [-1, 1]) for (const yy of [TF - 0.05, -15.45]) {
-        const px = tx + sx * (TW + 0.05)
-        const g = (r: number) => detail ? octagon(px, yy, r) : rect(px - r, px + r, yy - r, yy + r)
-        prism(brick, g(0.3), TTOP, TTOP + 1.2, false)
-        loft(slate, [at(g(0.34), TTOP + 1.2), at(g(0.03), TTOP + 2.8)])
-      }
+    for (const s of [-1, 1]) ringed(f, tx + s * 0.68, 0.42, 14.75, 16.2, 0.5, detail ? 6 : 3, 0.17)
+    faceBox(dark, f, tx - TW, tx + TW, 0, 1.02, 0.12, 0, false)
+    for (const z of detail ? [2.75, 3.4, 13.95, 17.6] : [2.8, 13.95, 17.6]) faceBox(dark, f, tx - TW, tx + TW, z, z + (detail ? 0.16 : 0.22), 0.1, 0)
+    for (let i = 0; i < 4; i++) light(f, tx - 1.2 + i * 0.8, 0.27, 18.2, 18.95, 0.5)
+    if (detail) {
+      const sx = tx < 0 ? -1 : 1, sf = faceAt(tx + sx * TW, 0, sx, 0)
+      for (let i = -1; i <= 1; i++) light(sf, (TF + 1.2 + 0.0) * sx + i * 0.8 + (sx > 0 ? 0.15 : -0.15), 0.27, 18.95, 19.35, 0.5)
     }
-    // the spire: a steep slate pyramid to its neck, a needle above
-    const yc = (TF - 15.3) / 2, hs = TW + 0.05
+    // the corbelled cornice
+    prism(dark, rect(tx - TW - 0.14, tx + TW + 0.14, TF - 0.14, -14.56), 19.75, 20.0, true, true)
+    prism(dark, rect(tx - TW - 0.28, tx + TW + 0.28, TF - 0.28, -14.42), TTOP - 0.35, TTOP, true, true)
+    if (detail) for (let i = 0; i < 9; i++) faceBox(dark, f, tx - 2.1 + i * 0.525 - 0.1, tx - 2.1 + i * 0.525 + 0.1, 20.0, 20.55, 0.2, 0)
+    // the spire: a broad slate pyramid cut off at a ledge ringed with gablets, a slender one on it, a needle
     const sq = (h: number, z: number) => at(rect(tx - h, tx + h, yc - h, yc + h), z)
-    loft(slate, [sq(hs, TTOP), sq(0.95, NECK), sq(0.6, NECK + 0.8), sq(0.03, TIP)])
-    // four lucarnes at its foot
+    loft(slate, [sq(TW + 0.22, TTOP - 0.05), sq(1.5, 25.4)])
+    prism(dark, rect(tx - 1.68, tx + 1.68, yc - 1.68, yc + 1.68), 25.4, 25.65, true, true)
+    loft(slate, [sq(1.48, 25.65), sq(0.5, 30.6)])
+    prism(dark, rect(tx - 0.6, tx + 0.6, yc - 0.6, yc + 0.6), 30.6, 30.8, true, true)
+    loft(slate, [sq(0.45, 30.8), sq(0.05, TIP)])
     for (const [nx, ny] of [[0, -1], [0, 1], [1, 0], [-1, 0]] as XY[]) {
-      const lf = nx !== 0 ? faceAt(tx + nx * hs, 0, nx, 0) : faceAt(0, yc + ny * hs, 0, ny)
-      const u = nx !== 0 ? yc * nx : (ny < 0 ? tx : -tx)
-      roofSlab(slate, lf, symRows(u, [[0.95, TTOP - 0.1], [0.95, 23.0], [0.03, 24.6]]), -1.6, -0.2)
-      bandSlab(dark, lf, symRows(u, [[1.05, 22.95], [0.03, 24.75]]), -1.0, -0.23)
-      band(win, lf, archRows(u, 0.45, TTOP + 0.3, 22.4, 0.5, 4), -0.17)
-      {
-        // a ring of gablets round the neck
-        const nf = nx !== 0 ? faceAt(tx + nx * 0.95, 0, nx, 0) : faceAt(0, yc + ny * 0.95, 0, ny)
-        const nu = nx !== 0 ? yc * nx : (ny < 0 ? tx : -tx)
-        bandSlab(slate, nf, symRows(nu, [[0.5, NECK - 1.2], [0.5, NECK], [0.02, NECK + 0.9]]), -0.6, 0.15)
-        if (detail) band(win, nf, archRows(nu, 0.18, NECK - 1.0, NECK - 0.2, 1, 4), 0.17)
-      }
+      const u = nx !== 0 ? yc * nx : (ny < 0 ? tx : -tx), face = (h: number) => nx !== 0 ? faceAt(tx + nx * h, 0, nx, 0) : faceAt(0, yc + ny * h, 0, ny)
+      // the gablets round the second stage's foot, their fronts flush over the ledge
+      const g = face(1.5)
+      if (detail) {
+        for (const s of [-1, 1]) roofSlab(slate, g, symRows(u + s * 0.78, [[0.6, 25.6], [0, 27.5]]), -0.75, 0.1)
+      } else roofSlab(slate, g, symRows(u, [[0.95, 25.6], [0, 27.6]]), -0.8, 0.1)
+      // one small dormer on the pyramid, its window set well before the slate
+      const l = face(1.95)
+      bandSlab(slate, l, symRows(u, [[0.5, 21.6], [0.5, 22.9]]), -0.6, 0.35)
+      bandSlab(slate, l, symRows(u, [[0.75, 22.8], [0, 24.6]]), -0.9, 0.55, true)
+      panel(win, l, [[u - 0.3, 21.9], [u + 0.3, 21.9], [u + 0.3, 22.75], [u - 0.3, 22.75]], 0.42)
     }
-    // vane rod and ball
-    prism(dark, octagon(tx, yc, 0.05), TIP - 0.2, TIP + 1.4)
-    ball(dark, tx, yc, TIP + 0.3, detail ? 0.16 : 0.2, 6)
+    if (detail) for (const sx of [-1, 1]) for (const sy of [-1, 1]) prism(dark, octagon(tx + sx * 1.58, yc + sy * 1.58, 0.05), 25.6, 27.3)
+    // the ball and the gilt banner vane
+    prism(dark, octagon(tx, yc, 0.05), TIP - 0.2, TIP + 1.9)
+    ball(dark, tx, yc, TIP + 0.1, detail ? 0.2 : 0.24, 6)
     if (detail) {
-      const vf = faceAt(0, yc, 0, -1)
-      panel(dark, vf, [[tx, TIP + 0.8], [tx + 0.7, TIP + 0.8], [tx + 0.7, TIP + 1.2], [tx, TIP + 1.2]], 0.02)
-      panel(dark, faceAt(0, yc, 0, 1), [[-tx - 0.7, TIP + 0.8], [-tx, TIP + 0.8], [-tx, TIP + 1.2], [-tx - 0.7, TIP + 1.2]], 0.02)
+      panel(dark, faceAt(0, yc, 0, -1), [[tx, TIP + 1.0], [tx + 0.7, TIP + 1.0], [tx + 0.7, TIP + 1.5], [tx, TIP + 1.5]], 0.02)
+      panel(dark, faceAt(0, yc, 0, 1), [[-tx - 0.7, TIP + 1.0], [-tx, TIP + 1.0], [-tx, TIP + 1.5], [-tx - 0.7, TIP + 1.5]], 0.02)
     }
   }
 
   // ---- the centre of the south front ----------------------------------------------
   {
-    const f = faceAt(0, YF, 0, -1)
-    faceBox(dark, f, CX0, CX1, 0, 1.3, 0.08, 0, false)
-    // the frieze over the arcade and the cornice at the top
-    faceBox(stone, f, CX0, CX1, 7.9, 8.6, 0.14, 0)
-    faceBox(dark, f, CX0 - 0.05, CX1 + 0.05, 20.2, CTOP, 0.3, 0)
-    if (detail) for (const z of [11.2, 13.9]) faceBox(dark, f, CX0, CX1, z, z + 0.22, 0.1, 0)
+    const f = faceAt(0, YF, 0, -1), a = faceAt(0, YA, 0, -1), DA = YF - YA
+    faceBox(dark, f, CX0, CX1, 0, 1.02, 0.12, 0, false)
+    for (const z of detail ? [2.75, 3.4] : [2.8]) for (const [p, q] of [[CX0, CX0 + 2 * BW + 0.35], [CX1 - 2 * BW - 0.35, CX1]]) faceBox(dark, f, p, q, z, z + (detail ? 0.16 : 0.22), 0.1, 0)
+    // the arcade: five round arches standing out before the wall, the balcony with the coloured frieze on top
+    const ZA = 4.9, AR = 1.3, ZS = 5.7
+    for (let b = 0; b < 5; b++) {
+      const u = CX0 + (b + 0.5) * BW, hole = archRows(u, AR, ZA, ZS, 0.5, seg)
+      wallWithHole(brick, a, u - BW / 2, u + BW / 2, ZA, 7.9, hole)
+      tunnel(brick, a, hole, 0, -DA)
+      // the arch's ring of dark bricks
+      const o = archRows(u, AR + 0.26, ZA, ZS, 0.5, seg)
+      for (let r = 1; r < o.length - 1; r++) for (const s of [0, 1] as const) {
+        const A: XY = [o[r][s], o[r][2]], B: XY = [o[r + 1][s], o[r + 1][2]], C: XY = [hole[r + 1][s], hole[r + 1][2]], D: XY = [hole[r][s], hole[r][2]]
+        panel(dark, a, s ? [D, A, B, C] : [A, D, C, B], 0.07)
+      }
+      light(f, u, b === 2 ? 0.001 : 0.45, 1.1, 1.9, 0.5, sw)
+      if (b !== 2) for (const s of [-1, 1]) ringed(f, u + s * 0.6, 0.38, 3.7, 5.75, 0.5, sw, 0.15)
+      if (b !== 2 && detail) for (const s of [-1, 1]) faceBox(brick, f, u + s * 0.6 - 0.38, u + s * 0.6 + 0.38, 5.0, 5.14, 0.18, 0.06)
+    }
+    // the piers' undersides, on pale stone consoles; the portal's two stand on columns
+    for (let k = 0; k <= 5; k++) {
+      const u = CX0 + k * BW, p = Math.max(CX0, u - (BW / 2 - AR)), q = Math.min(CX1, u + (BW / 2 - AR))
+      poly(brick, [fp(a, p, ZA, -DA), fp(a, q, ZA, -DA), fp(a, q, ZA, 0), fp(a, p, ZA, 0)], [0, 0, -1])
+      if (k === 2 || k === 3) {
+        const c = fp(a, u, 0, -0.36)
+        prism(slate, rect(c[0] - 0.42, c[0] + 0.42, c[1] - 0.42, YF), 0, 2.6)
+        prism(brick, octagon(c[0], c[1], 0.27), 2.6, 4.45, false)
+        loft(dark, [at(octagon(c[0], c[1], 0.27), 4.45), at(octagon(c[0], c[1], 0.4), ZA)])
+      } else if (k > 0 && k < 5) {
+        bandSlab(stone, f, [[u - 0.25, u + 0.25, 4.45], [u - 0.25, u + 0.25, ZA]], 0, DA - 0.05, true)
+        bandSlab(stone, f, [[u - 0.22, u + 0.22, 4.0], [u - 0.22, u + 0.22, 4.45]], 0, DA * 0.5, true)
+      }
+    }
+    frieze(f, CX0, CX1, DA + 0.08)
+    for (const z of [7.72, 8.6]) faceBox(dark, f, CX0, CX1, z, z + 0.2, DA + 0.16, 0)
+    // the portal: the doors under their round arch, the rose window over them
+    {
+      const u = AX, rows = archRows(u, 0.95, 1.5, 3.9, 0.5, seg)
+      faceBox(brick, f, u - 1.25, u + 1.25, 0, 5.15, 0.2, 0)
+      band(dark, f, rows, 0.26)
+      for (const s of [-1, 1]) light(f, u + s * 0.42, 0.28, 3.4, 4.0, 0.5, sw, 0.32)
+      const rose = (r: number, off: number, p: Part, m: number) => { const c: V3[] = []; for (let k = 0; k < m; k++) c.push(fp(f, u + r * Math.cos((2 * Math.PI * k) / m), 5.95 + r * Math.sin((2 * Math.PI * k) / m), off)); poly(p, c, f.n) }
+      rose(0.72, 0.06, dark, detail ? 16 : 8); rose(0.55, 0.12, win, detail ? 16 : 8)
+      // the steps up to it, between stepped pedestals
+      const n = detail ? 7 : 4, y0 = YA - 2.3, y1 = YF - 0.2
+      prism(stone, rect(u - 2.9, u + 2.9, y0 - 0.7, YA), 0, 0.5)
+      for (let k = 0; k < n; k++) prism(stone, rect(u - 1.2, u + 1.2, y0 + ((YA - 0.2 - y0) * k) / n, y1), 0.4, 0.5 + (1.0 * (k + 1)) / n)
+      for (const s of [-1, 1]) prism(stone, rect(u + s * 1.65 - 0.43, u + s * 1.65 + 0.43, y0 + 0.5, YA - 0.1), 0, 1.15)
+    }
+    // the two floors of window groups between piers that carry the statues
     for (let b = 0; b < 5; b++) {
       const u = CX0 + (b + 0.5) * BW
-      // the arcade
-      if (b === 2) {
-        pane(f, archRows(u, 1.15, 4.6, 6.25, 0.5, seg))
-        faceBox(dark, f, u - 0.75, u + 0.75, 1.3, 4.4, 0.06, 0, false) // the doors
-      } else {
-        pane(f, archRows(u, 1.15, 2.4, 6.25, 0.5, seg))
-      }
-      // arch ring of the arcade
-      {
-        const o = archRows(u, 1.45, 2.4, 6.25, 0.5, seg), i = archRows(u, 1.15, 2.4, 6.25, 0.5, seg)
-        for (let r = 1; r < o.length - 1; r++) for (const side of [0, 1] as const) {
-          const A: XY = [o[r][side], o[r][2]], B: XY = [o[r + 1][side], o[r + 1][2]], C: XY = [i[r + 1][side], i[r + 1][2]], D: XY = [i[r][side], i[r][2]]
-          panel(dark, f, side ? [D, A, B, C] : [A, D, C, B], 0.07)
-        }
-      }
-      // the first and second floors' window groups
-      if (detail) {
-        for (const [z0, z1] of [[9.2, 11.0], [11.8, 13.7]]) for (let k = -1; k <= 1; k++) pane(f, archRows(u + k * 0.78, 0.3, z0, z1 - 0.3, 0.5, 4))
-      } else {
-        pane(f, archRows(u, 1.15, 9.2, 12.55, 0.5, seg))
-      }
-      // the relief gable with its dark coping and pointed window
-      bandSlab(dark, f, symRows(u, [[BW / 2, 15.0], [0.02, 19.9]]), 0, 0.45)
-      bandSlab(brick, f, symRows(u, [[BW / 2 - 0.35, 15.3], [0.02, 19.4]]), 0, 0.52)
-      // the finial over its apex, standing past the cornice
-      bandSlab(brick, f, [[u - 0.2, u + 0.2, 19.6], [u - 0.2, u + 0.2, 20.9]], 0, 0.5)
-      roofSlab(slate, f, symRows(u, [[0.26, 20.9], [0.02, 22.3]]), 0.05, 0.5)
-      if (b === 2) {
-        // the arms roundel
-        const ring: V3[] = [], inner: V3[] = []
-        for (let k = 0; k < 12; k++) {
-          const a = (2 * Math.PI * k) / 12
-          ring.push(fp(f, u + 0.85 * Math.cos(a), 16.4 + 0.85 * Math.sin(a), 0.38))
-          inner.push(fp(f, u + 0.6 * Math.cos(a), 16.4 + 0.6 * Math.sin(a), 0.4))
-        }
-        poly(dark, ring, f.n)
-        if (detail) poly(green, inner, f.n)
-      } else if (detail) {
-        for (const s of [-1, 1]) band(win, f, archRows(u + s * 0.26, 0.2, 15.7, 17.2, 1, 4), 0.38)
-        const c: V3[] = []
-        for (let k = 0; k < 8; k++) c.push(fp(f, u + 0.28 * Math.cos((Math.PI * k) / 4), 18.0 + 0.28 * Math.sin((Math.PI * k) / 4), 0.38))
-        poly(dark, c, f.n)
-      } else {
-        band(win, f, archRows(u, 0.45, 15.7, 16.82, 1, 4), 0.38)
+      for (const [z0, zs] of [[9.15, 10.5], [11.75, 13.25]]) {
+        if (b === 2 && z0 < 10) { ringed(f, u, 0.5, 9.0, 9.7, 1, sw, 0.3); continue }
+        for (let k = -1; k <= 1; k++) if (detail) ringed(f, u + k * 0.84, 0.31, z0, zs, 0.5, 4, 0.08); else light(f, u + k * 0.84, 0.32, z0, zs)
       }
     }
-    // the attic arcade over the gables
-    if (detail) for (let b = 0; b < 5; b++) for (const s of [-1, 1]) {
-      const u = CX0 + b * BW + (s < 0 ? 0.45 : BW - 0.45)
-      pane(f, archRows(u, 0.18, 18.6, 19.5, 0.5, 4))
+    for (let k = 1; k <= 4; k++) faceBox(brick, f, CX0 + k * BW - 0.3, CX0 + k * BW + 0.3, 8.6, 14.0, 0.25, 0, false)
+    for (const z of [11.15, 13.95]) faceBox(dark, f, CX0, CX1, z, z + 0.2, 0.33, 0)
+    faceBox(dark, f, CX0, CX1, 19.55, 19.8, 0.2, 0)
+    if (detail) for (let u = CX0 + 0.25; u < CX1 - 0.2; u += 0.5) faceBox(dark, f, u - 0.1, u + 0.1, 19.8, 20.2, 0.22, 0)
+    // the five relief gables: dark copings, a pointed window of three lights under an arch
+    for (let b = 0; b < 5; b++) {
+      const u = CX0 + (b + 0.5) * BW
+      bandSlab(brick, f, symRows(u, [[BW / 2, 14.15], [BW / 2, 15.9], [0, 18.9]]), 0, 0.3)
+      bandSlab(dark, f, symRows(u, [[BW / 2, 15.9], [BW / 2, 16.2], [0, 19.45]]), 0, 0.22)
+      // the cresting bar on the coping's edge
+      for (const s of [-1, 1]) {
+        const A: XY = [u + s * BW / 2, 15.95], B: XY = [u, 19.0], C: XY = [u, 19.4], D: XY = [u + s * BW / 2, 16.35]
+        panel(dark, f, s > 0 ? [A, D, C, B] : [A, B, C, D], 0.38)
+      }
+      if (b === 2) {
+        const disc = (r: number, off: number, p: Part) => { const c: V3[] = [], m = detail ? 16 : 10; for (let k = 0; k < m; k++) c.push(fp(f, u + r * Math.cos((2 * Math.PI * k) / m), 15.75 + r * Math.sin((2 * Math.PI * k) / m), off)); poly(p, c, f.n) }
+        disc(1.08, 0.36, dark); disc(0.86, 0.42, stone)
+        if (detail) panel(brick, f, [[u - 0.4, 16.2], [u - 0.4, 15.6], [u, 15.15], [u + 0.4, 15.6], [u + 0.4, 16.2]], 0.48)
+      } else {
+        if (detail) {
+          const o = archRows(u, 1.22, 14.3, 15.3, 0.75, 8), i = archRows(u, 1.04, 14.3, 15.3, 0.75, 8)
+          for (let r = 0; r < o.length - 1; r++) for (const s of [0, 1] as const) {
+            const A: XY = [o[r][s], o[r][2]], B: XY = [o[r + 1][s], o[r + 1][2]], C: XY = [i[r + 1][s], i[r + 1][2]], D: XY = [i[r][s], i[r][2]]
+            panel(dark, f, s ? [D, A, B, C] : [A, D, C, B], 0.36)
+          }
+          for (const s of [-1, 1]) light(f, u + s * 0.68, 0.22, 14.4, 15.1, 0.5, 4, 0.36)
+        }
+        light(f, u, detail ? 0.3 : 0.5, 14.4, detail ? 16.0 : 15.7, 1, sw, 0.36)
+      }
+      if (detail) { const c: V3[] = []; for (let k = 0; k < 8; k++) c.push(fp(f, u + 0.24 * Math.cos((Math.PI * k) / 4), 17.75 + 0.24 * Math.sin((Math.PI * k) / 4), 0.36)); poly(dark, c, f.n) }
     }
-    // statues on corbels between the bays, and pinnacles above them
+    // blind lancets on the attic between the gables
+    if (detail) for (let k = 0; k <= 5; k++) for (const s of k === 0 ? [1] : k === 5 ? [-1] : [-1, 1]) band(dark, f, archRows(CX0 + k * BW + s * 0.42, 0.16, 18.0, 18.9, 0.5, 4), 0.06)
+    // statues on corbels on the piers, crocketed canopies over them
     for (let k = 1; k <= 4; k++) {
-      const u = CX0 + k * BW
-      faceBox(dark, f, u - 0.35, u + 0.35, 13.7, 14.4, 0.75, 0)
+      const u = CX0 + k * BW, d = 0.3
+      bandSlab(dark, f, symRows(u, [[0.14, 13.2], [0.36, 13.85], [0.36, 14.4]]), 0, 0.95)
       if (detail) {
-        bandSlab(dark, f, symRows(u, [[0.12, 13.0], [0.35, 13.7]]), 0, 0.7)
-        bandSlab(green, f, symRows(u, [[0.36, 14.4], [0.42, 15.2], [0.34, 15.9], [0.3, 16.25]]), 0.25, 0.7) // cloak
-        bandSlab(green, f, symRows(u, [[0.16, 16.25], [0.24, 16.4], [0.2, 16.55]]), 0.35, 0.65) // shoulders
-        ball(green, ...(fp(f, u, 16.75, 0.5) as [number, number, number]), 0.16, 8)
-        faceBox(green, f, u + 0.25, u + 0.38, 15.2, 15.9, 0.85, 0.5) // an arm with a staff or sword
-      } else {
-        bandSlab(green, f, symRows(u, [[0.38, 14.4], [0.42, 15.4], [0.3, 16.3], [0.22, 16.95]]), 0.2, 0.75)
-      }
-      // the pinnacle over the statue
-      bandSlab(brick, f, [[u - 0.28, u + 0.28, 17.2], [u - 0.28, u + 0.28, 19.6]], 0, 0.45)
-      bandSlab(slate, f, symRows(u, [[0.34, 19.6], [0.02, 21.9]]), 0, 0.5)
+        bandSlab(green, f, symRows(u, [[0.36, 14.4], [0.42, 15.2], [0.34, 15.9], [0.3, 16.25]]), d + 0.1, d + 0.58) // cloak
+        bandSlab(green, f, symRows(u, [[0.16, 16.25], [0.24, 16.4], [0.2, 16.55]]), d + 0.2, d + 0.5) // shoulders
+        ball(green, ...(fp(f, u, 16.75, d + 0.35) as [number, number, number]), 0.16, 8)
+        faceBox(green, f, u + 0.25, u + 0.38, 15.2, 15.9, d + 0.72, d + 0.35) // an arm with a staff or sword
+      } else bandSlab(green, f, symRows(u, [[0.38, 14.4], [0.42, 15.4], [0.3, 16.3], [0.2, 16.95]]), d + 0.05, d + 0.6)
+      bandSlab(dark, f, symRows(u, [[0.1, 17.1], [0.3, 17.5], [0, 19.5]]), 0, 0.6)
     }
-    // the entrance steps
-    prism(slate, rect(u2(), u3(), YF - 2.1, YF), 0, 0.45)
-    prism(slate, rect(u2() + 0.4, u3() - 0.4, YF - 1.4, YF), 0.45, 0.9)
-    prism(slate, rect(u2() + 0.8, u3() - 0.8, YF - 0.7, YF), 0.9, 1.27) // just under the plinth's top, not level with it
   }
 
   // ---- the lucarnes on the centre roof ---------------------------------------
   {
-    const f = faceAt(0, YF + 0.4, 0, -1)
-    roofSlab(brick, f, symRows(AX, [[1.95, CTOP - 0.2], [1.95, 23.2], [0.02, 25.4]]), -0.6, 0)
-    roofSlab(dark, f, symRows(AX, [[2.1, 23.1], [0.02, 25.55]]), -0.5, -0.05)
-    roofSlab(slate, f, symRows(AX, [[1.8, CTOP], [1.8, 23.0], [0.02, 25.1]]), -5.0, -0.55)
-    const rose: V3[] = []
-    for (let k = 0; k < 12; k++) rose.push(fp(f, AX + 0.6 * Math.cos((2 * Math.PI * k) / 12), 23.5 + 0.6 * Math.sin((2 * Math.PI * k) / 12), 0.03))
-    poly(win, rose, f.n)
-    for (const s of [-1, 0, 1]) band(win, f, archRows(AX + s * 0.6, 0.22, 21.0, 22.4, 0.5, 4), 0.03)
-    for (const s of [-1, 1]) {
-      const pu = AX + s * 2.0
-      prism(brick, octagon(...(fp(f, pu, 0, -0.1).slice(0, 2) as XY), 0.22), CTOP, 24.2, false)
-      loft(slate, [at(octagon(...(fp(f, pu, 0, -0.1).slice(0, 2) as XY), 0.26), 24.2), at(octagon(...(fp(f, pu, 0, -0.1).slice(0, 2) as XY), 0.02), 25.6)])
+    const f = faceAt(0, YF, 0, -1), zb = CTOP - 0.1
+    roofSlab(brick, f, symRows(AX, [[1.75, zb], [1.75, 22.9], [0, 25.6]]), -0.6, 0.1)
+    roofSlab(dark, f, symRows(AX, [[1.9, 22.8], [0, 25.9]]), -0.5, 0.02)
+    roofSlab(slate, f, symRows(AX, [[1.6, zb], [1.6, 22.7], [0, 25.2]]), -4.6, -0.5)
+    for (const [r, off, p] of [[0.8, 0.16, dark], [0.6, 0.22, win]] as [number, number, Part][]) {
+      const c: V3[] = [], m = detail ? 12 : 8
+      for (let k = 0; k < m; k++) c.push(fp(f, AX + r * Math.cos((2 * Math.PI * k) / m), 23.4 + r * Math.sin((2 * Math.PI * k) / m), off))
+      poly(p, c, f.n)
     }
-    prism(dark, octagon(AX, YF + 0.35, 0.06), 25.3, 27.4)
-    if (detail) ball(dark, AX, YF + 0.35, 26.4, 0.18, 6)
-    // two small dormers beside it
-    const slopeC = (CRIDGE - CTOP) / 6.7
+    for (const s of [-1, 0, 1]) light(f, AX + s * 0.8, 0.28, 20.95, 22.0, 0.5, sw, 0.16)
     for (const s of [-1, 1]) {
-      const a = 1.4, zb = CTOP + a * slopeC - 0.15, u = AX + s * 5.4
-      bandSlab(slate, f, symRows(u, [[0.7, zb], [0.7, zb + 1.1], [0.02, zb + 2.0]]), -a - 2.4, -a + 0.4)
-      panel(win, f, [[u - 0.35, zb + 0.15], [u + 0.35, zb + 0.15], [u + 0.35, zb + 1.0], [u - 0.35, zb + 1.0]], -a + 0.43)
+      const c = fp(f, AX + s * 1.85, 0, -0.1)
+      prism(brick, octagon(c[0], c[1], 0.22), zb, 23.6, false)
+      loft(slate, [at(octagon(c[0], c[1], 0.28), 23.6), at(octagon(c[0], c[1], 0), 25.2)])
+      poly(slate, at([...octagon(c[0], c[1], 0.28)].reverse() as XY[], 23.6), [0, 0, -1])
+    }
+    prism(dark, octagon(AX, YF + 0.2, 0.08), 25.6, 27.4)
+    if (detail) ball(dark, AX, YF + 0.2, 27.0, 0.22, 6)
+    // two small dormers beside it
+    const k = (CRIDGE - CTOP) / 6.65
+    for (const s of [-1, 1]) {
+      const d = 1.1, z = CTOP + d * k - 0.3, u = AX + s * 5.5
+      bandSlab(slate, f, symRows(u, [[0.5, z], [0.5, z + 1.1]]), -d - 1.2, -d + 0.35)
+      bandSlab(slate, f, symRows(u, [[0.75, z + 1.0], [0, z + 2.7]]), -d - 1.8, -d + 0.55, true)
+      panel(win, f, [[u - 0.3, z + 0.3], [u + 0.3, z + 0.3], [u + 0.3, z + 0.95], [u - 0.3, z + 0.95]], -d + 0.42)
+      if (detail) { const c = fp(f, u, 0, -d + 0.3); prism(dark, octagon(c[0], c[1], 0.035), z + 2.6, z + 3.9) }
     }
   }
 
   return [
     { part: brick, material: finish('staendehaus-brick', 0xa95c45) },
-    { part: slate, material: finish('staendehaus-slate', 0x5c5f67) },
-    { part: dark, material: finish('staendehaus-glazed', 0x5b403b, 0.6) },
+    { part: slate, material: finish('staendehaus-slate', 0x58555b) },
     { part: win, material: PALETTE.window },
     { part: green, material: finish('staendehaus-bronze', 0x6c9e8a, 0.6) },
-    { part: stone, material: finish('staendehaus-terracotta', 0xc7ae8e) },
+    { part: stone, material: finish('staendehaus-terracotta', 0xd6c2a4) },
+    { part: glass, material: { ...PALETTE.glass, color: 0x8ba6b6 } }, // the court's glass roof; its name keeps it dark at night
   ]
 }
-
-const u2 = () => CX0 + 2 * BW - 0.2
-const u3 = () => CX0 + 3 * BW + 0.2
 
 if (import.meta.main) {
   await writeModel('Ständehaus, Rostock', 'rostock-staendehaus.glb', build(false), 6500, 250_000, 'generators/rostock-staendehaus.ts')
