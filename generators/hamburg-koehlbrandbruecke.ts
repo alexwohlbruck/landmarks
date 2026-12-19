@@ -11,8 +11,8 @@
  * bridge and a slab bridge where it curves north to land). Writes a low
  * model (pylons, girders, piers, four stays a fan and each fan as a faint
  * translucent sheet, lamp beads) and a detail model (all 88 stays, a box
- * section with webs and cantilevers, square parapets, lamp posts), which a
- * map draws from detailZoom 16 up.
+ * section with webs and cantilevers, square parapets, road lamps on posts, the
+ * pylons' red warning lights), which a map draws from detailZoom 16 up.
  *
  * Frame: x across the bridge (+x to the right going east), y along the main
  * span toward Neuhof, z up, metres; origin at midspan on the water. Placed at
@@ -71,12 +71,14 @@
  *   - "Köhlbrandbrücke Ostpylon.jpg", Dirtsc, CC BY-SA 3.0: the east pylon
  *     from the NW: the knee and crossbeam about 5 m under the girder, the
  *     legs meeting at about 105 m, the notched top, stay anchorages from
- *     about 108 to 132 m.
+ *     about 107 to 124 m, the side span's outer stays drawn together over the
+ *     end pier; single lamps on posts on both parapets.
  *     https://commons.wikimedia.org/wiki/File:K%C3%B6hlbrandbr%C3%BCcke_Ostpylon.jpg
  *   - "2013-06-08 Projekt Heißlufftballon DSCF7590.jpg" and "...DSCF7600.jpg",
  *     Martina Nolte, CC BY-SA 3.0 de: aerials; the A in the cross-bridge
  *     plane with the legs well outside the deck, the two stay planes from the
- *     shaft to the deck edges, the tapered piers, the ramps' blade piers.
+ *     shaft to the deck edges, the tapered piers, the ramps' blade piers,
+ *     the ramps' double road lamps on posts in the median.
  *     https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Flufftballon_DSCF7590.jpg
  *     https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Flufftballon_DSCF7600.jpg
  *   - "Köhlbrandbrücke (Hamburg).1.phb.ajb.jpg" and ".3.phb.ajb.jpg",
@@ -90,19 +92,21 @@
  *   - "Phb dt 8043 Breslauer Str.jpg", Dirtsc, CC BY-SA 3.0: the Neuhof end.
  *     https://commons.wikimedia.org/wiki/File:Phb_dt_8043_Breslauer_Str.jpg
  *   - "Köhlbrandbrücke-Nacht-(Hamburg)-msu-2021-4815.jpg", Matthias Süßen,
- *     CC BY-SA 4.0: at night only the road lamps along both parapets are lit;
- *     the pylons and stays stay dark.
+ *     CC BY-SA 4.0: at night only the road lamps are lit, each visibly on its post,
+ *     opposite each other on both parapets of the river bridge, about 8 m over
+ *     the deck and about 27 m apart; the pylons stay dark but for small red warning
+ *     lights at the top and halfway up the legs.
  *     https://commons.wikimedia.org/wiki/File:K%C3%B6hlbrandbr%C3%BCcke-Nacht-(Hamburg)-msu-2021-4815.jpg
  *
  * Estimated from the photos, scaled by the published heights:
  * - pylon: concrete pier 19 x 12 m at its foot tapering to 16 x 9 m at 37 m;
- *   steel legs 3.0 x 4.2 m from +-5.6 m at the pier top out to +-12.8 m at a
- *   knee 5.4 m under the roadway, a crossbeam there with two bearing blocks
- *   under the girder, then in to meet at 105 m; a 4.6 m square shaft to
- *   133.5 m and two prongs to 137.5 m (the notched top);
- * - stays: 11 a fan, anchored on the shaft from 109 to 132 m, landing at the
- *   deck edges from 14 to 150 m out on the main span and 14 to 92 m on the
- *   side spans; drawn 0.42 m thick in the detail model (real ones up to
+ *   steel legs 3.2 x 4.6 m, one mitred member each, from a sill on the pier
+ *   top (+-5.6 m) out to +-12.8 m at a knee 7 m under the roadway, a crossbeam
+ *   there with two bearing blocks under the girder, then in to meet at 103.5 m
+ *   and run into the shaft's faces at 108 m; a 4.6 m square shaft to 133.5 m and two prongs to 137.5 m (the notched top);
+ * - stays: 11 a fan, anchored on the shaft from 107 to 124 m, landing
+ *   inside the parapets from 14 to 150 m out on the main span and 13 to 96 m on
+ *   the side spans, the last two close together over the end pier; drawn 0.42 m thick in the detail model (real ones up to
  *   0.10 m), 0.75 m in the low one;
  * - approach piers: single columns 7.5 x 3.6 m (Waltershof), 7.0 x 3.2 m
  *   (Neuhof main ramp), 6.0 x 2.2 m (ramp bridge); over the last 170 m,
@@ -125,8 +129,12 @@
  * - The Breslauer Straße and Neuhöfer Damm ramp viaducts at the Neuhof end
  *   are separate structures and not drawn; where the outline grazes them the
  *   map may lose their piers.
- * - Night: the low model's lamps sit on the parapets (no posts in the low
- *   model); the detail model has them on 9 m posts.
+ *
+ * Night. Every light stands on something: in the detail model on an 8 m post
+ * with an arm (single lamps on both parapets of the river bridge, double ones
+ * in the ramps' median, every 27 m), and the posts carry a floodlight share as
+ * lit by their own lamps, so they still show after dark. The low model has no
+ * bytes left for posts: its lamps are a light line set into the parapets' tops.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { bead, face, footedLoft, merged, stations, type LoftRing } from './bridge-kit'
@@ -335,6 +343,7 @@ const stays = new Part()         // detail: every stay
 const lowStays = new Part()      // low: four stays per fan
 const veil = new Part()          // low: the fans as translucent sheets
 const lampsLow = new Part(), lampsDetail = new Part(), posts = new Part()
+const aviation = new Part()      // detail: the pylons' red warning lights
 
 const P = (st: St, d: number, z: number): V3 => [st.x + st.nx * d, st.y + st.ny * d, z]
 
@@ -468,8 +477,8 @@ function convexSolid(p: Part, A: V3[], B: V3[]) {
 const PIER_TOP = 37        // the concrete piers (published: 37 m)
 const MERGE = 105, SHAFT_TOP = 133.5, TOP = 137.5   // legs meet; shaft; prongs (published 135 m over MThw, +2.1 m)
 const FOOT_X = 5.6, KNEE_X = 12.8                   // leg centres at the pier top and at the knee under the deck
-const LEG_A = 3.0, LEG_B = 4.2                      // leg section: across x along
-const SHAFT = 4.6
+const LEG_A = 3.2, LEG_B = 4.6                      // leg section: across x along
+const SHAFT = 4.6, JOIN = 108                       // the legs' outer faces run into the shaft's at JOIN
 
 /** One pylon at s. Returns where a stay leaves the shaft on side `side` at height z. */
 function pylon(s: number, detail: boolean) {
@@ -483,34 +492,48 @@ function pylon(s: number, detail: boolean) {
   // The knee and its crossbeam stand about 6 m under the roadway (photos);
   // the girder rests on two bearing blocks on the crossbeam.
   const kneeZ = road(s) - 5.4
+  // Each leg as one mitred member: its foot, the knee, and the taper into the shaft's own faces.
+  const kz = kneeZ - 1.6, HB = LEG_B / 2, HA = LEG_A / 2
   for (const sd of [-1, 1]) {
-    beam(C, at3(sd * FOOT_X, PIER_TOP - 0.4), at3(sd * KNEE_X, kneeZ - 1.2), LEG_A, LEG_B, along)
-    beam(C, at3(sd * KNEE_X, kneeZ - 2.0), at3(sd * 1.6, MERGE + 1.5), LEG_A, LEG_B, along)
+    const solid = (poly: [number, number][]) => convexSolid(blue, poly.map(([d, z]) => at3(sd * d, z, -HB)), poly.map(([d, z]) => at3(sd * d, z, HB)))
+    solid([[FOOT_X - HA, PIER_TOP - 0.4], [FOOT_X + HA, PIER_TOP - 0.4], [KNEE_X + HA, kz], [KNEE_X - HA, kz]])
+    solid([[KNEE_X - HA, kz], [KNEE_X + HA, kz], [SHAFT / 2, JOIN], [0, JOIN], [0, MERGE - 1.5]])
   }
+  // The steel sill the legs stand on, across the pier's top.
+  beam(C, at3(-FOOT_X - 1.9, PIER_TOP + 0.35), at3(FOOT_X + 1.9, PIER_TOP + 0.35), 0.9, LEG_B + 0.6, along)
   // Crossbeam under the girder, between the knees.
-  beam(C, at3(-KNEE_X + 0.6, kneeZ - 1.3), at3(KNEE_X - 0.6, kneeZ - 1.3), 2.4, LEG_B - 0.2, along)
+  beam(C, at3(-KNEE_X + 0.6, kneeZ - 1.3), at3(KNEE_X - 0.6, kneeZ - 1.3), 2.4, LEG_B - 0.6, along)
   for (const sd of [-1, 1]) beam(C, at3(sd * 3.2, kneeZ - 0.3), at3(sd * 3.2, road(s) - depth(s) + 0.3), 1.6, 2.4, along)
   // The shaft above the legs, and the two prongs of its notched top.
-  beam(C, at3(0, MERGE - 1), at3(0, SHAFT_TOP), SHAFT, SHAFT, along)
+  beam(C, at3(0, JOIN), at3(0, SHAFT_TOP), SHAFT, SHAFT, along)
   for (const b of [-1, 1]) {
     const prof = (d: number): V3[] => [at3(d, SHAFT_TOP - 0.3, b * 0.7), at3(d, SHAFT_TOP - 0.3, b * 2.3), at3(d, TOP, b * 2.3), at3(d, SHAFT_TOP + 1.2, b * 0.7)]
     convexSolid(blue, prof(-SHAFT / 2), prof(SHAFT / 2))
+  }
+  // The red warning lights of the night photo, set into the prongs' tips and the legs' outer faces.
+  if (detail) for (const sd of [-1, 1]) {
+    bead(aviation, at3(sd * 1.6, TOP, sd * 2.1), 0.5)
+    const zl = 81, f = (zl - kz) / (JOIN - kz)
+    bead(aviation, at3(sd * (KNEE_X + HA + (SHAFT / 2 - KNEE_X - HA) * f), zl), 0.5)
   }
   return (side: number, z: number): V3 => at3(side * (SHAFT / 2 - 0.4), z)
 }
 
 // ---- Stays ----------------------------------------------------------------------------------
 
-const N_STAYS = 11, Z_LOW = 109, Z_HIGH = 132       // 88 stays: 2 pylons x 2 planes x 2 sides x 11
+const N_STAYS = 11, Z_LOW = 107, Z_HIGH = 124       // 88 stays: 2 pylons x 2 planes x 2 sides x 11
+/** Where the stays land, metres from the pylon: evenly on the main span, drawn together over the end pier on the side span. */
+const MAIN_LANDS = Array.from({ length: N_STAYS }, (_, k) => 14 + 13.6 * k)
+const SIDE_LANDS = [13, 21, 29, 37, 45.5, 54, 63, 72, 81, 92.5, 96]
 const STAY_D = 8.6                                   // stays land at the deck's edges, inside the parapets
 function stayFans(anchor: (side: number, z: number) => V3, sp: number, detail: boolean) {
   const toMid = Math.sign(S_MID - sp)
   for (const side of [-1, 1])
-    for (const [dir, near, far] of [[toMid, 14, 150], [-toMid, 14, 92]] as [number, number, number][]) {
+    for (const [dir, lands] of [[toMid, MAIN_LANDS], [-toMid, SIDE_LANDS]] as [number, number[]][]) {
       const line: [V3, V3][] = []
       for (let k = 0; k < N_STAYS; k++) {
         const z = Z_LOW + ((Z_HIGH - Z_LOW) * k) / (N_STAYS - 1)
-        const s = sp + dir * (near + ((far - near) * k) / (N_STAYS - 1))
+        const s = sp + dir * lands[k]
         const st = at(s)
         line.push([anchor(side, z), P(st, side * STAY_D, road(s) + 0.6)])
       }
@@ -524,17 +547,47 @@ function stayFans(anchor: (side: number, z: number) => V3, sp: number, detail: b
 
 // ---- Lamps -------------------------------------------------------------------------------------
 
+/**
+ * The road lamps (aerial DSCF7600 and the night photo): on the river bridge
+ * single lamps on posts on both parapets, opposite each other; on the ramps
+ * double lamps on posts in the median. Every head sits on its post's arm and
+ * every post stands in the parapet or in the deck's floor. The low model has
+ * no room for posts: its beads are a light line set into the parapets' tops.
+ */
+const POST_H = 8, POST_W = 0.36, LAMP_GAP = 27
 function lamps(detail: boolean) {
-  const gapM = detail ? 36 : 72
-  for (const side of [-1, 1])
-    for (let s = 20 + (side > 0 ? gapM / 2 : 0); s < S_END - 20; s += gapM) {
-      const st = at(s), hw = halfWidth(s), z = road(s)
-      if (detail) {
-        const foot = P(st, side * (hw - 0.25), z + 0.95), head = P(st, side * (hw - 0.25), z + 10)
-        beam(one(posts), foot, head, 0.32, 0.32, [0, 0, 1], 3)
-        bead(lampsDetail, P(st, side * (hw - 0.6), z + 10), 0.55)
-      } else bead(lampsLow, P(st, side * (hw - 0.25), z + 1.6), 0.6, true)
+  if (!detail) {
+    for (const side of [-1, 1])
+      for (let s = 20 + (side > 0 ? 36 : 0); s < S_END - 20; s += 72) bead(lampsLow, P(at(s), side * (halfWidth(s) - 0.05), road(s) + 1.1), 0.6, true)
+    return
+  }
+  const mast = (st: St, d: number, z0: number, zr: number, heads: number[]) => {
+    const along: V3 = [st.tx, st.ty, 0], top = zr + POST_H
+    beam(one(posts), P(st, d, z0), P(st, d, top), POST_W, POST_W, along)
+    // one straight arm, rising a little, through the post's top to its head(s)
+    const a = Math.min(0, ...heads), b = Math.max(0, ...heads)
+    beam(one(posts), P(st, d + a, top - 0.12), P(st, d + b, top - 0.12), 0.24, 0.3, along)
+    for (const h of heads) bead(lampsDetail, P(st, d + h, top - 0.2), 0.45)
+  }
+  const n = Math.round((S_E - S_W) / LAMP_GAP), gap = (S_E - S_W) / n
+  for (let i = 0; i < n; i++) {
+    const s = S_W + gap * (i + 0.5), st = at(s), hw = halfWidth(s), z = road(s)
+    for (const side of [-1, 1]) mast(st, side * (hw - 0.22), z + 0.7, z, [-side * 1.5])
+  }
+  for (const [s0, s1] of [[12, S_W], [S_E, S_END - 12]]) {
+    const m = Math.round((s1 - s0) / LAMP_GAP)
+    for (let i = 0; i < m; i++) {
+      const s = s0 + ((s1 - s0) * (i + 0.5)) / m
+      mast(at(s), 0, road(s) - 0.5, road(s), [-1.7, 1.7])
     }
+  }
+}
+/** Night: each post is lit by its own lamp, brightest at the top, so the heads never seem to hang in the air. */
+const postLight = ([x, y, z]: V3) => {
+  let best = Infinity, s = 0
+  for (let i = 0; i < CX.length; i++) { const d = (CX[i] - x) ** 2 + (CY[i] - y) ** 2; if (d < best) { best = d; s = i * STEP } }
+  const st = at(s), h = z - road(s + (x - st.x) * st.tx + (y - st.y) * st.ty)
+  return h > 1.5 ? 0.85 : 0
 }
 
 // ---- Abutments ----------------------------------------------------------------------------------
@@ -550,7 +603,7 @@ function abutment(p: Part, s: number, sign: number, seg: number) {
 // ---- Build ---------------------------------------------------------------------------------------
 
 function build(detail: boolean) {
-  for (const p of [steelGirder, concrete, blue, stays, lowStays, veil, lampsLow, lampsDetail, posts]) { p.pos.length = 0; p.nrm.length = 0; p.uv.length = 0 }
+  for (const p of [steelGirder, concrete, blue, stays, lowStays, veil, lampsLow, lampsDetail, posts, aviation]) { p.pos.length = 0; p.nrm.length = 0; p.uv.length = 0 }
   const sec = detail ? detailSection : lowSection
   const curved = detail ? 6 : 20, straight = detail ? 12 : 45
   // Waltershof ramp (S-curve), river bridge, Neuhof ramp (curving north at its end)
@@ -575,6 +628,7 @@ const STEEL = finish('girder-steel', 0x8a96a3, 0.6)
 const STAY = finish('stay-steel', 0x5e6670, 0.5)
 const VEIL = { ...finish('stay-fan', 0x5e6670, 0.5), opacity: 0.18, doubleSided: true }
 const LAMP = finish('lamp', 0x8c9196, 0.6)
+const AVIATION = finish('neon-aviation', 0xc8342c)
 
 const extras = {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at midspan, on the water',
@@ -587,8 +641,8 @@ const out: [string, number, number][] = []
 for (const detail of [false, true]) {
   build(detail)
   const list = detail
-    ? [{ part: merged(blue), material: BLUE }, { part: merged(concrete), material: CONCRETE }, { part: merged(steelGirder), material: STEEL },
-      { part: merged(stays, posts), material: STAY }, { part: merged(lampsDetail), material: LAMP }]
+    ? [{ part: merged(blue), material: BLUE }, { part: merged(concrete), material: CONCRETE }, { part: merged(steelGirder, posts), material: { ...STEEL, floodlight: postLight } },
+      { part: merged(stays), material: STAY }, { part: merged(lampsDetail), material: LAMP }, { part: merged(aviation), material: AVIATION }]
     : [{ part: merged(blue), material: BLUE }, { part: merged(concrete), material: CONCRETE }, { part: merged(steelGirder), material: STEEL },
       { part: merged(lowStays), material: STAY }, { part: merged(veil), material: VEIL }, { part: merged(lampsLow), material: LAMP }]
   const file = detail ? 'hamburg-koehlbrandbruecke.detail.glb' : 'hamburg-koehlbrandbruecke.glb'
