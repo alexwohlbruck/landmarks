@@ -5,12 +5,10 @@
  *
  * Writes two levels of detail in the same frame:
  * - models/rostock-hausbaumhaus.glb, the low model;
- * - models/rostock-hausbaumhaus.detail.glb, drawn from zoom 17: each window
- *   with its frame bars, the rounded profile of the gable's strips, the
- *   saw-tooth tile copings of the steps, the flat arches over the first-floor
- *   windows, the striped rings of the ground-floor arches, the door's leaves
- *   and side lights, the cellar windows, the small niche on the south strip,
- *   the vane on the top step, and the wing's dormer-less windows per light.
+ * - models/rostock-hausbaumhaus.detail.glb, drawn from zoom 17: panes and
+ *   transoms, the third roll of the ground-floor arches, the scalloped tile
+ *   copings, the door's side lights, the iron lintels, the small niche by
+ *   No. 41 and the vane on the top step.
  *
  * Map frame: x east, y north, z up, metres, bearing 0. Anchor lng 12.135993,
  * lat 54.090805, the centroid of OSM way/34392373. The street gable faces
@@ -24,14 +22,16 @@
  * maps them in one outline.
  *
  * Identity, in order: the tall stepped street gable in three tiers (the
- * shoulders, the middle tier and a narrow top step like a chimney), with
- * ochre rounded strips rising from the first floor and joining in pointed
- * arches over tall blind niches, the niches holding pairs of small
- * round-headed windows in three rows; the three big pointed arches of the
- * ground floor in striped red and dark glazed brick, holding two large
- * windows and the raised green copper door with its brick steps; the five
- * square first-floor windows over a brick sill band; the steep dark tile
- * roof behind; the plain triangular back gable with blind arches.
+ * shoulders, the middle tier and a narrow top step like a chimney), with five
+ * tall blind niches side by side, each framed by one rounded ochre rod that
+ * rises from the sill band and bends into a pointed arch, so that the rods
+ * read as double strips between the niches and single ones above the lower
+ * arch; pairs of small round-headed windows in three rows in the niches; the
+ * three big pointed arches of the ground floor, foot to foot, in moulded
+ * rolls of dark glazed brick, holding two large windows and the raised green
+ * copper door with its brick steps; the five square first-floor windows over
+ * a sill band; the steep dark tile roof behind; the plain triangular back
+ * gable with four stepped blind niches.
  *
  * Evidence
  *  - OSM (© OpenStreetMap contributors, ODbL): outline way/34392373
@@ -81,11 +81,14 @@
  * Measured from the frontal photo (s along the front from its north corner,
  * z above the street): gable top 17.2 (photo 17.1, OSM 17.7), top step
  * s 3.19-5.21; middle tier top 14.98 over s 1.60-6.90; shoulders 12.36 over
- * s 0-8.46, and a strip s 8.46-9.07 to 9.98 by No. 41; strips at s
- * 0.29-0.53, 1.68-2.05, 3.24-3.61, 4.89-5.25, 6.57-6.90, 7.93-8.17; window
- * rows 8.62-10.10, 10.75-12.0, 12.85-14.04 and a slit at 14.9-15.6; sill band
- * 5.6-5.85; first-floor windows 5.87-7.30 at s 1.08, 2.68, 4.33, 5.97, 7.55;
- * ground-floor arches to 5.25-5.46, door sill 1.48.
+ * s 0-8.46, and a strip s 8.46-9.07 to 9.98 by No. 41; niche frames at s
+ * 0.27-1.85, 1.85-3.45, 3.45-5.13, 5.13-6.78, 6.78-8.42 with apexes at 11.82,
+ * 14.62, 16.73, 14.62, 11.85, the rods 0.23 wide; window rows 8.62-10.2,
+ * 10.78-12.15, 12.88-14.12 and a slit at 14.9-15.67; sill band 5.52-5.87;
+ * first-floor windows 5.87-7.35; ground-floor arches over s 0.44-3.47,
+ * 3.47-6.16, 6.16-8.81 to 5.46, 5.46 and 5.27, their rolls 0.42 together;
+ * door 4.02-5.64 to 3.7, its sill 1.3. The back gable's niches and windows
+ * are read off the yard photo, taken at a slant: good to about 0.3 m.
  *
  * Estimated: the back facade's windows (one photo, partly hidden by a fence
  * and the wing), the wing's windows and its east end (no photo), the side
@@ -101,7 +104,7 @@ import { PALETTE, finish } from './palette'
 import { type XY } from './chi-aon-center'
 import { along, archOn, face, rectOn } from './phl-independence-hall'
 import { wallSlab } from './amsterdam-westerkerk'
-import { saveLods, slabOn, bead } from './rostock-rathaus'
+import { saveLods, slabOn } from './rostock-rathaus'
 
 type Layer = { part: Part; material: MaterialSpec }
 
@@ -136,45 +139,43 @@ function ptArc(c: number, w: number, zs: number, r: number, seg: number, t = 0):
   return out
 }
 
-/** A flat pointed-arch panel on wall a→b, from z0 to its springing zs and apex zs + r. */
-function pointedPanel(p: Part, a: XY, b: XY, c: number, w: number, z0: number, zs: number, r: number, out: number, seg = 5) {
-  const { P, n } = along(a, b)
-  const N: V3 = [n[0], n[1], 0]
-  if (zs > z0) face(p, [P(c - w, z0, out), P(c + w, z0, out), P(c + w, zs, out), P(c - w, zs, out)], N)
-  const arc = ptArc(c, w, zs, r, seg)
-  const ring: XY[] = [...arc, ...arc.slice(0, -1).reverse().map(([s, z]) => [2 * c - s, z] as XY)]
-  face(p, ring.map(([s, z]) => P(s, z, out)), N)
-}
-
-/** A pointed arch ring t wide on wall a→b, its jambs down to z0, standing out by d. */
-function pointedRing(p: Part, a: XY, b: XY, c: number, w: number, z0: number, zs: number, r: number, t: number, d: number, seg = 6) {
-  const { P, n } = along(a, b)
-  const N: V3 = [n[0], n[1], 0]
-  const o = ptArc(c, w, zs, r, seg), i = ptArc(c, w, zs, r, seg, t)
-  for (const sg of [1, -1]) {
-    const S = (q: XY): number => (sg > 0 ? q[0] : 2 * c - q[0])
-    for (let k = 0; k < seg; k++) face(p, [P(S(o[k]), o[k][1], d), P(S(o[k + 1]), o[k + 1][1], d), P(S(i[k + 1]), i[k + 1][1], d), P(S(i[k]), i[k][1], d)], N)
-    if (zs > z0) face(p, [P(S(o[0]), z0, d), P(S(i[0]), z0, d), P(S(i[0]), zs, d), P(S(o[0]), zs, d)], N)
-  }
-}
-
-/** A rounded strip on wall a→b: s0..s1, z0..z1, a half-octagon standing out d. */
-function roundStrip(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d: number) {
+/**
+ * A moulded rod along a path of (s, z) points on wall a→b: w wide, standing out d, its edges
+ * chamfered, mitred at every bend. The gable's strips and the arches they bend into are one rod.
+ */
+function rod(p: Part, a: XY, b: XY, path: XY[], w: number, d: number) {
   const { P, u, n } = along(a, b)
-  const c = (s0 + s1) / 2, h = (s1 - s0) / 2
-  const prof: XY[] = [] // (s, out)
-  for (let k = 0; k <= 4; k++) { const t = Math.PI - (k / 4) * Math.PI; prof.push([c + h * Math.cos(t), d * Math.sin(t)]) }
-  for (let k = 0; k < 4; k++) {
-    const [sa, oa] = prof[k], [sb, ob] = prof[k + 1]
-    const mn: V3 = [n[0] * ((oa + ob) / 2 / d) + u[0] * (((sa + sb) / 2 - c) / h), n[1] * ((oa + ob) / 2 / d) + u[1] * (((sa + sb) / 2 - c) / h), 0]
-    face(p, [P(sa, z0, oa), P(sb, z0, ob), P(sb, z1, ob), P(sa, z1, oa)], mn)
+  const side = path.map((_, i): XY => { // the mitre across the path at each point
+    const dir = (j: number): XY => { const q = path[j], r = path[j + 1], l = Math.hypot(r[0] - q[0], r[1] - q[1]); return [(r[0] - q[0]) / l, (r[1] - q[1]) / l] }
+    const p0 = dir(Math.max(0, i - 1)), p1 = dir(Math.min(path.length - 2, i))
+    const m: XY = [p0[1] + p1[1], -(p0[0] + p1[0])], l = Math.hypot(m[0], m[1])
+    const k = 1 / Math.max(0.5, (m[0] * p0[1] - m[1] * p0[0]) / l)
+    return [(m[0] / l) * k, (m[1] / l) * k]
+  })
+  const prof: XY[] = [[-w / 2, 0], [-w / 4, d], [w / 4, d], [w / 2, 0]]
+  const at = (i: number, k: number): V3 => P(path[i][0] + side[i][0] * prof[k][0], path[i][1] + side[i][1] * prof[k][0], prof[k][1])
+  for (let i = 0; i + 1 < path.length; i++) for (let k = 0; k < 3; k++) {
+    const t = (k - 1) * 1.2, v: V3 = [n[0] + u[0] * side[i][0] * t, n[1] + u[1] * side[i][0] * t, side[i][1] * t]
+    face(p, [at(i, k), at(i + 1, k), at(i + 1, k + 1), at(i, k + 1)], v)
   }
-  face(p, prof.map(([s, o]) => P(s, z1, o)), [0, 0, 1])
 }
 
-const pt = (w: [XY, XY], s: number, z: number, out: number): [number, number, number] => {
-  const q = along(w[0], w[1]).P(s, z, out)
-  return [q[0], q[1], q[2]]
+/** The centre line of a pointed frame: up one leg from z0, over the arch, down the other. s0..s1 and apex are its outer edges. */
+function framePath(s0: number, s1: number, z0: number, zs: number, apex: number, w: number, seg: number): XY[] {
+  const c = (s0 + s1) / 2, arc = ptArc(c, (s1 - s0) / 2, zs, apex - zs, seg, w / 2)
+  return [[s0 + w / 2, z0], ...arc.map(([s, z]): XY => [2 * c - s, z]), ...arc.slice(0, -1).reverse(), [s1 - w / 2, z0]]
+}
+
+/** A round-headed light: the dark reveal and frame, and the glass in it, a step apart. */
+function light1(frame: Part, win: Part, a: XY, b: XY, s: number, hw: number, z0: number, z1: number, detail: boolean) {
+  const n = detail ? 8 : 5
+  archOn(frame, a, b, s, hw, z0, z1 - hw, 0.06, n)
+  const g = hw - 0.06
+  if (detail) { // a transom: two panes with the frame between them
+    const zm = z0 + (z1 - z0) * 0.5
+    rectOn(win, a, b, s, g, z0 + 0.06, zm - 0.02, 0.12)
+    archOn(win, a, b, s, g, zm + 0.02, z1 - hw, 0.12, n)
+  } else archOn(win, a, b, s, g, z0 + 0.06, z1 - hw, 0.12, n)
 }
 
 // ---- the model
@@ -234,161 +235,119 @@ function build(detail: boolean): Layer[] {
   ]
   wallSlab(brick, NW, SW, outline, 0.55, -0.55)
 
-  // tile copings on the step tops
-  const copings: [number, number, number][] = [[SHO[0], MID[0], SHO[2]], [MID[1], SHO[1], SHO[2]], [MID[0], TOP[0], MID[2]], [TOP[1], MID[1], MID[2]], [TOP[0], TOP[1], TOP[2]]]
-  for (const [s0, s1, z] of copings) {
-    // sitting on the step (no bottom face), its back 0.05 inside the slab's back and closed
-    slabOn(light, NW, SW, s0 - 0.04, s1 + 0.04, z, z + 0.14, 0.1, -0.5, true, false)
-    if (detail) {
-      const n = Math.max(2, Math.round((s1 - s0) / 0.32))
-      for (let k = 0; k < n; k++) {
-        const a = s0 + ((k + 0.2) / n) * (s1 - s0), b = s0 + ((k + 0.8) / n) * (s1 - s0)
-        slabOn(light, NW, SW, a, b, z + 0.14, z + 0.3, 0.06, -0.48, true, false)
-      }
-    }
+  // the tile copings on the step tops: a low row of hollow tiles, its upper edge gently scalloped
+  const cope = (s0: number, s1: number, z: number) => {
+    const o: XY[] = [[s0, z], [s1, z], [s1, z + 0.1]]
+    const n = detail ? Math.round((s1 - s0) / 0.24) : 0
+    for (let k = n - 1; k >= 0; k--) { const h = (s1 - s0) / n; o.push([s0 + (k + 0.75) * h, z + 0.18], [s0 + (k + 0.3) * h, z + 0.18], [s0 + k * h, z + 0.1]) }
+    if (!n) o.push([s0, z + 0.14])
+    wallSlab(dark, NW, SW, o, 0.74, -0.62)
   }
-  slabOn(light, NW, SW, SHO[1] - 0.02, L + 0.06, STRIP_S, STRIP_S + 0.14, 0.1, -0.5, true, false)
+  cope(SHO[0] - 0.05, MID[0], SHO[2]); cope(MID[1], SHO[1] + 0.05, SHO[2])
+  cope(MID[0] - 0.05, TOP[0], MID[2]); cope(TOP[1], MID[1] + 0.05, MID[2])
+  cope(TOP[0] - 0.05, TOP[1] + 0.05, TOP[2])
+  cope(SHO[1], L + 0.05, STRIP_S)
 
-  // the strips: rising from the sill band, ending under the tier they frame
-  const strips: [number, number, number][] = [
-    [0.29, 0.53, SHO[2] - 0.55], [7.93, 8.17, SHO[2] - 0.55],
-    [1.68, 2.05, MID[2] - 0.45], [6.57, 6.9, MID[2] - 0.45],
-    [3.24, 3.61, TOP[2] - 0.5], [4.89, 5.25, TOP[2] - 0.5],
-  ]
-  for (const [s0, s1, z1] of strips) {
-    roundStrip(light, NW, SW, s0, s1, 5.85, z1, 0.16)
-  }
-
-  // the niches' pointed arch heads, springing from the strips
-  const niches: { c: number; w: number; apex: number }[] = [
-    { c: 1.105, w: 0.82, apex: 11.78 }, { c: 7.35, w: 0.82, apex: 11.78 },
-    { c: 2.645, w: 0.96, apex: 14.57 }, { c: 5.735, w: 0.98, apex: 14.57 },
-    { c: 4.25, w: 0.82, apex: 16.63 },
-  ]
-  for (const n of niches) {
-    const rise = n.w * 1.45
-    pointedRing(light, NW, SW, n.c, n.w, n.apex - rise, n.apex - rise, rise, 0.22, 0.12, detail ? 7 : 4)
-  }
+  // The five tall blind niches, each framed by one ochre rod that rises from the sill band and bends
+  // into a pointed arch. Neighbours stand side by side, so between niches the rods read as a double
+  // strip up to the lower arch, and above it only the taller niche's rod goes on.
+  const RW = 0.23
+  const niches: [number, number, number][] = [[0.27, 1.85, 11.82], [1.85, 3.45, 14.62], [3.45, 5.13, 16.73], [5.13, 6.78, 14.62], [6.78, 8.42, 11.85]]
+  for (const [s0, s1, apex] of niches) rod(light, NW, SW, framePath(s0, s1, 5.87, apex - 1.3, apex, RW, detail ? 7 : 4), RW, 0.16)
 
   // gable windows: round-headed lights in pairs, three rows, and a slit
-  const pairs = [[2.36, 3.0], [3.96, 4.63], [5.6, 6.24]]
+  const pairs = [[2.36, 3.0], [3.97, 4.62], [5.6, 6.24]]
   const rows: { z0: number; z1: number; s: number[] }[] = [
-    { z0: 8.62, z1: 10.1, s: [1.41, ...pairs.flat(), 7.24] },
-    { z0: 10.75, z1: 12.0, s: pairs.flat() },
-    { z0: 12.85, z1: 14.04, s: pairs[1] },
+    { z0: 8.62, z1: 10.2, s: [1.38, ...pairs.flat(), 7.25] },
+    { z0: 10.78, z1: 12.15, s: pairs.flat() },
+    { z0: 12.88, z1: 14.12, s: pairs[1] },
   ]
-  for (const r of rows) {
-    for (const s of r.s) {
-      const hw = 0.23
-      archOn(win, NW, SW, s, hw, r.z0, r.z1 - hw, 0.05, detail ? 6 : 4)
-      if (detail) {
-        // a pale brick ring over each head, and the frame's bars
-        archOn(light, NW, SW, s, hw + 0.1, r.z1 - hw, r.z1 - hw, 0.02, 6)
-        rectOn(dark, NW, SW, s, 0.025, r.z0, r.z1 - 0.05, 0.08)
-        rectOn(dark, NW, SW, s, hw, r.z0 + (r.z1 - r.z0) * 0.55, r.z0 + (r.z1 - r.z0) * 0.55 + 0.05, 0.08)
-      }
-    }
-  }
-  archOn(win, NW, SW, 4.27, 0.17, 14.9, 15.43, 0.04, detail ? 6 : 4)
+  for (const r of rows) for (const s of r.s) light1(roof, win, NW, SW, s, 0.22, r.z0, r.z1, detail)
+  archOn(roof, NW, SW, 4.22, 0.17, 14.9, 15.5, 0.06, detail ? 8 : 5)
   if (detail) {
-    // small arched niche on the strip by No. 41
-    archOn(dark, NW, SW, 8.76, 0.16, 7.15, 7.6, 0.03, 6)
-    // the vane on the top step
-    slabOn(dark, NW, SW, 4.2, 4.28, TOP[2] + 0.3, TOP[2] + 1.5, 0.04, -0.04)
-    slabOn(dark, NW, SW, 4.28, 4.75, TOP[2] + 1.0, TOP[2] + 1.35, 0.03, -0.03)
+    archOn(win, NW, SW, 4.22, 0.1, 14.96, 15.5, 0.12, 8)
+    // the small arched niche by No. 41, and the vane on the top step
+    archOn(dark, NW, SW, 8.68, 0.17, 6.65, 7.45, 0.06, 8)
+    slabOn(roof, NW, SW, 4.18, 4.24, TOP[2] + 0.1, TOP[2] + 0.95, -0.22, -0.28)
+    slabOn(roof, NW, SW, 4.24, 4.5, TOP[2] + 0.3, TOP[2] + 0.52, -0.23, -0.27)
   }
 
   // ---------------------------------------------------------------- first floor
-  slabOn(light, NW, SW, 0.2, 8.3, 5.6, 5.85, 0.16) // sill band
-  for (const s of [1.08, 2.68, 4.33, 5.97, 7.55]) {
-    const hw = 0.47
-    if (detail) {
-      rectOn(dark, NW, SW, s, hw + 0.04, 5.87, 7.32, 0.03)
-      for (const [a, b] of [[-hw, -0.03], [0.03, hw]]) for (const [z0, z1] of [[5.92, 6.55], [6.62, 7.26]]) rectOn(win, NW, SW, s + (a + b) / 2, (b - a) / 2, z0, z1, 0.06)
-      // flat brick arch over the window
-      slabOn(light, NW, SW, s - hw - 0.1, s + hw + 0.1, 7.45, 7.68, 0.05)
-    } else rectOn(win, NW, SW, s, hw, 5.87, 7.3, 0.06)
+  slabOn(light, NW, SW, 0.2, 8.3, 5.52, 5.79, 0.13, 0, false)
+  slabOn(roof, NW, SW, 0.18, 8.32, 5.79, 5.87, 0.22) // its slate top, the windows' sill
+  for (const [s0, s1] of [[0.62, 1.54], [2.19, 3.17], [3.83, 4.81], [5.48, 6.46], [7.1, 8.02]]) {
+    if (detail) slabOn(roof, NW, SW, s0, s1, 5.87, 7.35, 0.07, 0, true, false); else rectOn(roof, NW, SW, (s0 + s1) / 2, (s1 - s0) / 2, 5.87, 7.35, 0.07)
+    const m = (s0 + s1) / 2
+    for (const [a, b] of [[s0 + 0.08, m - 0.05], [m + 0.05, s1 - 0.08]]) {
+      if (detail) for (const [z0, z1] of [[5.96, 6.58], [6.68, 7.27]]) rectOn(win, NW, SW, (a + b) / 2, (b - a) / 2, z0, z1, 0.13)
+      else rectOn(win, NW, SW, (a + b) / 2, (b - a) / 2, 5.96, 7.27, 0.13)
+    }
   }
 
   // ---------------------------------------------------------------- ground floor
-  const arches = [{ c: 1.91, w: 1.5, apex: 5.42 }, { c: 4.82, w: 1.38, apex: 5.46 }, { c: 7.49, w: 1.33, apex: 5.25 }]
-  for (const a of arches) {
-    const zs = 3.6
-    pointedRing(dark, NW, SW, a.c, a.w, 0.15, zs, a.apex - zs, 0.34, 0.08, detail ? 8 : 5)
-    if (detail) {
-      // the ring's red and dark stripes: a red middle course
-      pointedRing(brick, NW, SW, a.c, a.w - 0.12, 0.15, zs, a.apex - zs - 0.12, 0.1, 0.1, 8)
-    }
+  // three big pointed arches, standing foot to foot, of moulded rolls in dark glazed brick
+  const arches: [number, number, number][] = [[0.44, 3.47, 5.46], [3.47, 6.16, 5.46], [6.16, 8.81, 5.27]]
+  const rolls = detail ? 3 : 2, rw = 0.42 / rolls
+  for (const [s0, s1, apex] of arches) for (let k = 0; k < rolls; k++) {
+    const t = k * rw
+    rod(dark, NW, SW, framePath(s0 + t, s1 - t, 0, 3.6, apex - t * 1.1, rw, detail ? 9 : 5), rw, 0.14 - 0.02 * k)
   }
   // the two big windows
-  for (const [s0, s1, z0, z1] of [[1.15, 2.91, 1.72, 3.9], [6.61, 8.17, 1.8, 3.57]]) {
-    rectOn(dark, NW, SW, (s0 + s1) / 2, (s1 - s0) / 2 + 0.06, z0 - 0.06, z1 + 0.06, 0.03)
-    if (detail) {
-      const nx = s1 - s0 > 1.7 ? 4 : 3, nz = 3
-      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
-        const a = s0 + ((s1 - s0) * i) / nx + 0.04, b = s0 + ((s1 - s0) * (i + 1)) / nx - 0.04
-        const c = z0 + ((z1 - z0) * j) / nz + 0.04, d = z0 + ((z1 - z0) * (j + 1)) / nz - 0.04
-        rectOn(win, NW, SW, (a + b) / 2, (b - a) / 2, c, d, 0.06)
-      }
-    } else rectOn(win, NW, SW, (s0 + s1) / 2, (s1 - s0) / 2 - 0.05, z0, z1, 0.06)
+  for (const [s0, s1, z0, z1, nx] of [[1.13, 2.91, 1.72, 3.94, 4], [6.63, 8.19, 1.8, 3.62, 4]]) {
+    slabOn(roof, NW, SW, s0, s1, z0, z1, 0.07, 0, true, true)
+    if (detail) slabOn(roof, NW, SW, s0 - 0.14, s1 + 0.14, z1, z1 + 0.07, 0.12, 0) // the iron lintel
+    const nz = detail ? 3 : 1, mx = detail ? nx : 2, e = 0.1, m = detail ? 0.06 : 0.1
+    const w = (s1 - s0 - 2 * e - (mx - 1) * m) / mx, h = (z1 - z0 - 2 * e - (nz - 1) * m) / nz
+    for (let i = 0; i < mx; i++) for (let j = 0; j < nz; j++) rectOn(win, NW, SW, s0 + e + i * (w + m) + w / 2, w / 2, z0 + e + j * (h + m), z0 + e + j * (h + m) + h, 0.13)
   }
-  // the door, raised over its steps, under a dark segmental hood
+  // the green copper door: a broad leaf with rounded shoulders in a dark frame, under a low brick hood
   {
-    const c = 4.8, hw = 0.82, z0 = 1.48, zs = 3.5
-    rectOn(dark, NW, SW, c, hw + 0.08, z0, zs + 0.22, 0.03)
-    archOn(dark, NW, SW, c, hw + 0.3, zs + 0.18, zs + 0.18, 0.035, 8)
-    rectOn(door, NW, SW, c, hw, z0, zs, 0.06)
-    archOn(door, NW, SW, c, hw, zs, zs, 0.06, 8)
+    const leaf = (g: number, z0: number): XY[] => [[4.02 + g, z0], [5.64 - g, z0], [5.64 - g, 3.42], [5.42 - g * 0.6, 3.7 - g], [4.24 + g * 0.6, 3.7 - g], [4.02 + g, 3.42]]
+    wallSlab(roof, NW, SW, leaf(0, 1.3), 0.07)
+    const D = leaf(0.1, 1.32), N: V3 = [fr.n[0], fr.n[1], 0]
+    face(door, D.map(([s, z]) => fr.P(s, z, 0.13)), N)
+    rod(dark, NW, SW, [[3.94, 3.5], [4.16, 3.8], [4.83, 3.88], [5.5, 3.8], [5.72, 3.5]], 0.16, 0.14)
     if (detail) {
-      rectOn(dark, NW, SW, c, 0.02, z0, zs + 0.15, 0.09)
-      for (const sg of [-1, 1]) rectOn(win, NW, SW, c + sg * 0.6, 0.12, z0 + 0.95, zs + 0.05, 0.09)
+      slabOn(roof, NW, SW, 4.81, 4.85, 1.34, 3.56, 0.17, 0.1, true, false, false)
+      for (const s of [4.36, 5.3]) rectOn(win, NW, SW, s, 0.1, 1.95, 3.35, 0.19)
     }
-    // the brick steps
-    const steps: [number, number, number, number][] = [[2.26, 6.69, 0.5, 1.4], [3.55, 6.1, 0.85, 1.05], [3.75, 5.9, 1.18, 0.72], [3.85, 5.8, 1.48, 0.38]]
+    // the brick steps, and the low bench wall beside them
+    const steps: [number, number, number, number][] = [[3.47, 6.6, 0.62, 1.2], [3.98, 5.68, 0.86, 0.75], [3.98, 5.68, 1.08, 0.5], [3.98, 5.68, 1.3, 0.28]]
     let zb = 0
-    for (const [s0, s1, z, d] of steps) { slabOn(dark, NW, SW, s0, s1, zb, z, d, -0.1); zb = z }
+    for (const [s0, s1, z, d] of steps) { slabOn(dark, NW, SW, s0, s1, zb, z, d, 0, true, false); zb = z }
+    slabOn(dark, NW, SW, 2.26, 3.42, 0, 0.85, 0.95, 0, true, false)
   }
-  if (detail) {
-    // cellar windows: a low segmental light on the left, two small arches on the right
-    archOn(dark, NW, SW, 1.48, 0.42, 0.25, 0.25, 0.04, 8)
-    archOn(win, NW, SW, 1.48, 0.32, 0.28, 0.28, 0.07, 8)
-    archOn(dark, NW, SW, 6.85, 0.28, 0.0, 0.35, 0.04, 6)
-  }
+  // cellar openings: a low light on the left, a small one and the cellar stair's arch on the right
+  archOn(roof, NW, SW, 1.5, 0.36, 0.6, 0.72, 0.06, detail ? 8 : 5)
+  archOn(roof, NW, SW, 6.75, 0.24, 0.3, 0.6, 0.06, detail ? 8 : 5)
+  archOn(roof, NW, SW, 7.95, 0.36, 0, 0.75, 0.06, detail ? 8 : 5)
+  if (detail) archOn(win, NW, SW, 1.5, 0.26, 0.68, 0.72, 0.12, 8)
 
   // ---------------------------------------------------------------- back gable
   {
     const lb = LB, m = lb / 2 + 0.4, top = RIDGE + 0.3
     const outlineB: XY[] = [[0, 0], [lb, 0], [lb, EAVE + 0.3], [m, top], [0, EAVE + 0.3]]
     wallSlab(brick, SE, NE, outlineB, 0.4, -0.4)
-    // verge copings
-    // three tall pointed blind niches with pale rings (estimated from the yard photo)
-    for (const [c, w, apex] of [[m - 2.6, 1.0, 12.2], [m, 1.05, 14.6], [m + 2.6, 1.0, 12.2]] as [number, number, number][]) {
-      pointedRing(light, SE, NE, c, w, apex - 1.5, apex - 1.5, 1.5, 0.2, 0.06, detail ? 6 : 4)
-    }
-    // round-headed windows in rows; low rows only south of the wing's roof
+    // four pointed blind niches stepped under the verge, in brick rods as on the street side, and
+    // their lights (read off the yard photo; the northern ones stand behind the wing's roof)
+    const frames: [number, number, number, number][] = [[0.75, 2.55, 11.2, 6.2], [2.65, 4.45, 12.75, 5.75], [4.55, 6.35, 14.6, 5.75], [6.45, 8.2, 12.0, 8.6]]
+    for (const [s0, s1, apex, z0] of frames) rod(light, SE, NE, framePath(s0, s1, z0, apex - 1.4, apex, 0.2, detail ? 7 : 4), 0.2, 0.12)
     const wRows: [number, number, number[]][] = [
-      [4.4, 5.6, [0.7, 1.4, 2.6, 3.3, 4.3]],
-      [6.3, 7.6, [0.9, 2.3, 3.0, 4.2]],
-      [8.3, 9.6, [m - 2.95, m - 2.25, m - 0.35, m + 0.35]],
-      [10.2, 11.5, [m - 2.6, m - 0.35, m + 0.35]],
-      [12.2, 13.5, [m]],
+      [6.4, 7.5, [1.25, 1.95]], [5.95, 7.05, [3.2, 3.9]],
+      [8.2, 9.6, [1.65]], [8.0, 9.5, [3.2, 3.9, 5.1, 5.8]],
+      [10.5, 12.0, [3.55]], [10.1, 11.5, [5.1, 5.8]], [10.1, 11.3, [7.3]],
+      [12.2, 13.7, [5.45]],
     ]
-    for (const [z0, z1, ss] of wRows) for (const s of ss) {
-      archOn(win, SE, NE, s, 0.24, z0 + YARD * 0, z1 - 0.24, 0.05, detail ? 6 : 4)
+    for (const [z0, z1, ss] of wRows) for (const s of ss) light1(roof, win, SE, NE, s, 0.24, z0, z1, detail)
+    // the yard floor: two broad windows, each under a low segmental brick arch
+    for (const [s0, s1] of [[0.4, 1.75], [2.2, 4.7]]) {
+      const z0 = YARD + 0.5, z1 = YARD + 2.6, n = detail ? Math.round((s1 - s0) / 0.6) : Math.round((s1 - s0) / 1.2)
+      slabOn(roof, SE, NE, s0, s1, z0, z1, 0.07)
+      const w = (s1 - s0 - 0.2 - (n - 1) * 0.08) / n
+      for (let i = 0; i < n; i++) rectOn(win, SE, NE, s0 + 0.1 + i * (w + 0.08) + w / 2, w / 2, z0 + 0.1, z1 - 0.1, 0.13)
+      const c = (s0 + s1) / 2, h = (s1 - s0) / 2 + 0.15
+      rod(light, SE, NE, Array.from({ length: 7 }, (_, k): XY => [c - h + (k / 3) * h, z1 + 0.18 + 0.42 * (1 - (k / 3 - 1) ** 2)]), 0.2, 0.12)
     }
-    // the yard floor: two broad windows under a segmental arch
-    for (const [s0, s1] of [[0.5, 1.7], [2.2, 4.6]]) {
-      rectOn(dark, SE, NE, (s0 + s1) / 2, (s1 - s0) / 2 + 0.06, YARD + 0.5, YARD + 2.6, 0.03)
-      if (detail) {
-        const n = Math.round((s1 - s0) / 0.6)
-        for (let i = 0; i < n; i++) {
-          const a = s0 + ((s1 - s0) * i) / n + 0.04, b = s0 + ((s1 - s0) * (i + 1)) / n - 0.04
-          rectOn(win, SE, NE, (a + b) / 2, (b - a) / 2, YARD + 0.56, YARD + 2.54, 0.06)
-        }
-      } else rectOn(win, SE, NE, (s0 + s1) / 2, (s1 - s0) / 2 - 0.05, YARD + 0.56, YARD + 2.54, 0.06)
-    }
-    archOn(light, SE, NE, 2.6, 2.4, YARD + 2.8, YARD + 2.8, 0.02, detail ? 10 : 6)
-    void pt
   }
 
   // ---------------------------------------------------------------- the wing
@@ -438,28 +397,27 @@ function build(detail: boolean): Layer[] {
     // two storeys of windows on both long sides (estimated), plinth in brick
     for (const side of [sideS, sideN]) {
       const { L: lw } = along(side[0], side[1])
-      slabOn(brick, side[0], side[1], 0, lw, 0, YARD + 0.5, 0.04)
+      slabOn(brick, side[0], side[1], 0, lw, 0, YARD + 0.5, 0.07)
       for (let s = 2.4; s < lw - 1.2; s += 3.1) {
         for (const [z0, z1] of [[YARD + 0.8, YARD + 2.3], [YARD + 2.9, YARD + 4.4]]) {
           if (detail) {
-            for (const d of [-0.33, 0.33]) rectOn(win, side[0], side[1], s + d, 0.29, z0, z1, 0.04)
-            rectOn(brick, side[0], side[1], s, 0.85, z1 + 0.05, z1 + 0.3, 0.03)
-          } else rectOn(win, side[0], side[1], s, 0.62, z0, z1, 0.04)
+            for (const d of [-0.33, 0.33]) rectOn(win, side[0], side[1], s + d, 0.29, z0, z1, 0.07)
+            if (z1 < W_EAVE - 1) rectOn(brick, side[0], side[1], s, 0.85, z1 + 0.05, z1 + 0.3, 0.07)
+          } else rectOn(win, side[0], side[1], s, 0.62, z0, z1, 0.07)
         }
         {
           // brick piers between the bays, as the yard photo shows
-          slabOn(brick, side[0], side[1], s + 1.15, s + 1.85, YARD + 0.5, W_EAVE, 0.06)
+          slabOn(brick, side[0], side[1], s + 1.15, s + 1.85, YARD + 0.5, W_EAVE, 0.12)
         }
       }
     }
   }
 
-  void bead
   return [
-    { part: brick, material: finish('hausbaum-brick', 0xa36850) },
-    { part: light, material: finish('hausbaum-ochre', 0xbe9a78) },
-    { part: dark, material: finish('hausbaum-glaze', 0x6a4840, 0.6) },
-    { part: roof, material: finish('hausbaum-roof', 0x6f645d) },
+    { part: brick, material: finish('hausbaum-brick', 0xae7058) },
+    { part: light, material: finish('hausbaum-ochre', 0xc6a080) },
+    { part: dark, material: finish('hausbaum-glaze', 0x7a5247, 0.6) },
+    { part: roof, material: finish('hausbaum-roof', 0x615853) },
     { part: door, material: finish('hausbaum-door', 0x3f8068, 0.6) },
     { part: win, material: PALETTE.window },
   ]

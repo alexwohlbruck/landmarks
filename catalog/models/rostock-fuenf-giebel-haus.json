@@ -12,7 +12,7 @@
     "brick"
   ],
   "reviewStatus": "unreviewed",
-  "description": "The Fünf-Giebel-Haus (1986) on Universitätsplatz: a late-GDR housing and shop block in brick whose five tall shouldered gables recall the Hanseatic gabled houses, with shops under a white band and a white rendered corner house with a mansard roof at its west end.",
+  "description": "The Fünf-Giebel-Haus (1986) on Universitätsplatz: a late-GDR housing and shop block in brick whose five tall flat-topped gables, each different recall the Hanseatic gabled houses, with shops under a white band and a white rendered corner house with a steep tile roof at its west end.",
   "credits": [
     {
       "name": "Malte Hilpert",
@@ -82,6 +82,24 @@
       "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "19860909100NR Rostock Kröpeliner Straße 8-10 Fünfgiebelhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:19860909100NR_Rostock_Kr%C3%B6peliner_Stra%C3%9Fe_8-10_F%C3%BCnfgiebelhaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "19860909140NR Rostock Kröpeliner Straße 8-10 Fünfgiebelhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:19860909140NR_Rostock_Kr%C3%B6peliner_Stra%C3%9Fe_8-10_F%C3%BCnfgiebelhaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "19860909150NR Rostock Pädagogienstraße Ecke Kröpeliner Straße",
+      "url": "https://commons.wikimedia.org/wiki/File:19860909150NR_Rostock_P%C3%A4dagogienstra%C3%9Fe_Ecke_Kr%C3%B6peliner_Stra%C3%9Fe.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/rostock-fuenf-giebel-haus.glb",
