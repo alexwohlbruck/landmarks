@@ -157,16 +157,19 @@ export function build(detail: boolean): Mat[] {
       return [p[0] + (dx / l) * ov, p[1] + (dy / l) * ov, 14.5]
     }
     loft(roof, [[grow4(a), grow4(b), grow4(c), grow4(d)], [[r0[0], r0[1], 16.8], [r1[0], r1[1], 16.8], [r1[0], r1[1], 16.8], [r0[0], r0[1], 16.8]]])
+    const eave = [a, b, c, d]
+    for (let i = 0; i < 4; i++) { const p = eave[i], q = eave[(i + 1) % 4]; poly(terra, [grow4(q), grow4(p), [p[0], p[1], 14.5], [q[0], q[1], 14.5]], [0, 0, -1]) }
     // its windows: two rows of framed windows on the south and north sides
     const sF: Face = { o: [a[0], a[1], 0], U: [ex[0], ex[1], 0], n: [ex[1], -ex[0], 0] }
-    const nF: Face = { o: [c[0], c[1], 0], U: [-ex[0], -ex[1], 0], n: [-ex[1], ex[0], 0] }
-    for (const [f, len] of [[sF, L], [nF, Math.hypot(c[0] - d[0], c[1] - d[1])]] as [Face, number][]) {
+    const Ln = Math.hypot(d[0] - c[0], d[1] - c[1]), nx = [(d[0] - c[0]) / Ln, (d[1] - c[1]) / Ln] // not quite parallel to the south side
+    const nF: Face = { o: [c[0], c[1], 0], U: [nx[0], nx[1], 0], n: [nx[1], -nx[0], 0] }
+    for (const [f, len] of [[sF, L], [nF, Ln]] as [Face, number][]) {
       const n = Math.floor((len - 2) / 3.4)
       for (let i = 0; i < n; i++) {
         const u = 1 + (len - 2) * (i + 0.5) / n
         for (const [z0, zs] of [[2.5, 4.7], [6.5, 9.0], [10.6, 12.8]]) {
-          band(terra, f, grow(segRows(u, 0.75, z0, zs, 0.3, 3), 0.22), 0.03)
-          band(win, f, segRows(u, 0.75, z0, zs, 0.3, 3), 0.06)
+          band(terra, f, grow(segRows(u, 0.75, z0, zs, 0.3, 3), 0.22), 0.06)
+          band(win, f, segRows(u, 0.75, z0, zs, 0.3, 3), 0.12)
         }
       }
       faceBox(terra, f, 0, len, 13.8, 14.5, 0.25, 0)
@@ -178,16 +181,17 @@ export function build(detail: boolean): Mat[] {
   const banding = (f: Face, u0: number, u1: number, front: boolean) => {
     if (front) {
       faceBox(terra, f, u0, u1, 0, 3.9, 0.06, 0, false) // rusticated base
-      faceBox(pink, f, u0, u1, 3.9, 8.6, 0.03, 0, false) // the pink storey
+      // the pink storey, ending behind the corner pilasters (but running up to the risalit)
+      faceBox(pink, f, u0 === RY1 ? u0 : u0 + 0.1, u1 === RY0 ? u1 : u1 - 0.1, 3.9, 8.6, 0.06, 0, false)
       faceBox(terra, f, u0, u1, 8.6, 9.7, 0.12, 0, false) // frieze
     } else {
-      faceBox(terra, f, u0, u1, 0, 1.6, 0.05, 0, false)
+      faceBox(terra, f, u0, u1, 0, 1.6, 0.06, 0, false)
       faceBox(terra, f, u0, u1, 8.7, 9.2, 0.1, 0, false)
     }
     faceBox(terra, f, u0, u1, 18.2, 19.6, 0.1, 0, false) // frieze under the cornice
     faceBox(terra, f, u0 - 0.15, u1 + 0.15, 19.6, EAVE, 0.45, 0) // the cornice
     if (detail) {
-      faceBox(terra, f, u0, u1, 13.6, 13.85, 0.055, 0, false) // behind the windows and niches (0.08) it crosses
+      faceBox(terra, f, u0, u1, 13.6, 13.85, 0.06, 0, false) // behind the niches (0.12) it crosses
       if (front) faceBox(terra, f, u0, u1, 3.75, 4.0, 0.12, 0, false)
       // brackets under the cornice
       for (let u = u0 + 0.4; u < u1 - 0.2; u += 0.9) faceBox(terra, f, u - 0.12, u + 0.12, 19.25, 19.6, 0.35, 0.1)
@@ -199,11 +203,12 @@ export function build(detail: boolean): Mat[] {
       ? [segRows(u, 0.7, 1.2, 2.9, 0, 1), segRows(u, hw, 4.6, 7.5, 0, 1), segRows(u, hw, 10.0, 12.7, 0.35, sseg), segRows(u, hw, 14.0, 16.7, 0.35, sseg)]
       : [segRows(u, 0.7, 2.2, 3.8, 0.2, 3), segRows(u, hw * 0.85, 5.2, 7.6, 0.35, sseg), segRows(u, hw * 0.85, 10.3, 12.7, 0.35, sseg), segRows(u, hw * 0.85, 14.3, 16.5, 0.35, sseg)]
     rows.forEach((r, i) => {
-      if (i > 0) band(i === 1 && front ? terra : terra, f, grow(r, 0.24), 0.05)
-      band(win, f, r, 0.08)
+      const d = front && i < 2 ? 0.06 : 0 // the base and the pink storey stand proud of the wall
+      if (i > 0) band(terra, f, grow(r, 0.24), d + 0.06)
+      band(win, f, r, i > 0 ? d + 0.12 : d + 0.06)
       if (detail && i > 0) {
         const [a, b, z0] = r[0], zt = r[1][2]
-        for (const k of [1, 2]) faceBox(terra, f, a + ((b - a) * k) / 3 - 0.06, a + ((b - a) * k) / 3 + 0.06, z0, zt, 0.1, 0.05)
+        for (const k of [1, 2]) faceBox(terra, f, a + ((b - a) * k) / 3 - 0.06, a + ((b - a) * k) / 3 + 0.06, z0, zt, d + 0.18, d + 0.06)
         faceBox(terra, f, a - 0.3, b + 0.3, z0 - 0.38, z0 - 0.2, 0.2, 0) // sill
       }
     })
@@ -211,8 +216,8 @@ export function build(detail: boolean): Mat[] {
   const pilaster = (f: Face, u: number, z1 = EAVE - 0.9, w = 0.45) => faceBox(terra, f, u - w, u + w, 0, z1, 0.22, 0, false)
   /** A niche with a statue in it, in the cream zone. */
   const niche = (f: Face, u: number, off = 0) => {
-    band(terra, f, grow(archRows(u, 0.7, 11.2, 14.1, 0.5, seg), 0.22), off + 0.05)
-    band(pink, f, archRows(u, 0.7, 11.2, 14.1, 0.5, seg), off + 0.08)
+    band(terra, f, grow(archRows(u, 0.7, 11.2, 14.1, 0.5, seg), 0.22), off + 0.06)
+    band(pink, f, archRows(u, 0.7, 11.2, 14.1, 0.5, seg), off + 0.12)
     faceBox(cream, f, u - 0.95, u + 0.95, 10.75, 11.2, off + 0.45, off) // console
     statue(f, u, 11.2, off + 0.1, 1.85)
   }
@@ -224,7 +229,8 @@ export function build(detail: boolean): Mat[] {
   /** A small domed lantern with a finial. */
   const lantern = (cx: number, cy: number, z0: number, z1: number, r = 0.42) => {
     const g = (rr: number): XY[] => detail ? octagon(cx, cy, rr) : Array.from({ length: 6 }, (_, k) => [cx + rr * Math.cos((Math.PI * k) / 3), cy + rr * Math.sin((Math.PI * k) / 3)] as XY)
-    prism(terra, g(r), z0, z1, false)
+    prism(terra, g(r), z0, z1, false, true)
+    poly(terra, at(g(r + 0.06), z1).reverse(), [0, 0, -1]) // under the dome's rim
     loft(terra, [at(g(r + 0.06), z1), at(g(r * 0.75), z1 + r * 0.6), at(g(0.04), z1 + r * 1.2)])
     loft(roof, [at(g(0.07), z1 + r * 1.1), at(g(0.01), z1 + r * 1.1 + 0.8)])
     if (detail) ball(roof, cx, cy, z1 + r * 1.1 + 0.35, 0.13, 5)
@@ -261,13 +267,19 @@ export function build(detail: boolean): Mat[] {
     banding(f, c - 6.3, c + 6.3, front)
     const pil = [-5.85, -2.1, 2.1, 5.85]
     for (const p of pil) faceBox(terra, f, c + p - 0.45, c + p + 0.45, 0, p * p > 9 ? 23.6 : 24.6, 0.3, 0, false)
+    // above the risalit's walls the pilasters go on as piers as deep as the attic
+    for (const p of pil) {
+      const r: Rows = [[c + p - 0.45, c + p + 0.45, 23.3], [c + p - 0.45, c + p + 0.45, p * p > 9 ? 23.6 : 24.6]]
+      bandSlab(terra, f, r, -1.0, 0.0)
+      backBand(terra, f, r, -1.0)
+    }
     // the attic: side bays with lunette gables, the middle under its pediment
     for (const s of [-1, 1]) {
       const uc = c + s * 3.975
       bandSlab(cream, f, archRows(uc, 1.425, 20.5, 23.3, 0.5, seg), -1.0, 0.0)
       backBand(terra, f, grow(archRows(uc, 1.425, 20.5, 23.3, 0.5, seg), 0.25), -1.0)
       bandSlab(terra, f, grow(archRows(uc, 1.425, 23.3, 23.3, 0.5, seg).slice(1), 0.25), -1.0, 0.12)
-      for (const k of [-1, 1]) band(win, f, archRows(uc + k * 0.5, 0.36, 20.0, 21.6, 0.5, seg), 0.04)
+      for (const k of [-1, 1]) band(win, f, archRows(uc + k * 0.5, 0.36, 20.0, 21.6, 0.5, seg), 0.07)
       if (detail) {
         const m = fp(f, uc, 23.9, 0.14), ring: V3[] = []
         for (let k = 0; k < 10; k++) ring.push(fp(f, uc + 0.45 * Math.cos((2 * Math.PI * k) / 10), 23.9 + 0.45 * Math.sin((2 * Math.PI * k) / 10), 0.15))
@@ -283,7 +295,7 @@ export function build(detail: boolean): Mat[] {
     backBand(terra, f, [[c - 2.1, c + 2.1, 24.3], [c - 2.1, c + 2.1, 24.8]], -1.0)
     bandSlab(terra, f, archRows(c, 1.95, 24.8, 24.8, 0.5, seg).slice(1), -1.0, 0.1)
     backBand(terra, f, archRows(c, 1.95, 24.8, 24.8, 0.5, seg).slice(1), -1.0)
-    for (let k = -1; k <= 1; k++) band(win, f, archRows(c + k * 0.95, 0.38, 20.4, 22.4, 0.5, seg), 0.04)
+    for (let k = -1; k <= 1; k++) band(win, f, archRows(c + k * 0.95, 0.38, 20.4, 22.4, 0.5, seg), 0.07)
     prism(roof, octagon(...(fp(f, c, 0, -0.4).slice(0, 2) as XY), 0.05), 26.6, 27.7)
     ball(roof, ...(fp(f, c, 27.2, -0.4) as [number, number, number]), 0.16, 5)
     if (detail) {
@@ -296,18 +308,18 @@ export function build(detail: boolean): Mat[] {
     }
     // middle bay: the tall window; side bays: niches and medallions
     if (front) {
-      band(terra, f, grow(archRows(c, 1.05, 11.2, 15.4, 0.5, seg), 0.22), 0.05)
-      band(win, f, archRows(c, 1.05, 11.2, 15.4, 0.5, seg), 0.08)
-      if (detail) for (const k of [-1, 1]) faceBox(cream, f, c + k * 0.35 - 0.07, c + k * 0.35 + 0.07, 11.2, 15.6, 0.1, 0.05)
+      band(terra, f, grow(archRows(c, 1.05, 11.2, 15.4, 0.5, seg), 0.22), 0.06)
+      band(win, f, archRows(c, 1.05, 11.2, 15.4, 0.5, seg), 0.12)
+      if (detail) for (const k of [-1, 1]) faceBox(cream, f, c + k * 0.35 - 0.07, c + k * 0.35 + 0.07, 11.2, 15.6, 0.18, 0.1)
       for (const s of [-1, 1]) {
         niche(f, c + s * 3.975)
         const ring: V3[] = []
         for (let k = 0; k < 10; k++) ring.push(fp(f, c + s * 3.975 + 0.45 * Math.cos((2 * Math.PI * k) / 10), 15.9 + 0.45 * Math.sin((2 * Math.PI * k) / 10), 0.06))
         poly(terra, ring, f.n)
         // the pink storey's arched windows
-        band(cream, f, grow(archRows(c + s * 3.975, 0.75, 4.3, 6.8, 0.5, seg), 0.22), 0.05)
-        band(win, f, archRows(c + s * 3.975, 0.75, 4.3, 6.8, 0.5, seg), 0.08)
-        band(win, f, segRows(c + s * 3.975, 0.75, 1.2, 2.9, 0, 1), 0.08)
+        band(cream, f, grow(archRows(c + s * 3.975, 0.75, 4.3, 6.8, 0.5, seg), 0.22), 0.12)
+        band(win, f, archRows(c + s * 3.975, 0.75, 4.3, 6.8, 0.5, seg), 0.18)
+        band(win, f, segRows(c + s * 3.975, 0.75, 1.2, 2.9, 0, 1), 0.12)
         // statues on the outer pilasters
         faceBox(cream, f, c + s * 5.85 - 0.5, c + s * 5.85 + 0.5, 9.4, 10.1, 0.75, 0.3)
         statue(f, c + s * 5.85, 10.1, 0.35, 1.75)
@@ -317,19 +329,19 @@ export function build(detail: boolean): Mat[] {
         const pf = faceAt(RXE + 1.5, 0, 1, 0)
         const u0 = 2.3, u1 = 7.3, uc = (u0 + u1) / 2
         prism(pink, rect(RXE, RXE + 1.5, u0, u1), 0, 8.6, true)
-        bandSlab(pink, pf, segRows(uc, 2.9, 8.6, 9.0, 1.9, seg), -1.4, 0.1)
-        band(terra, pf, archRows(uc, 1.7, 0.3, 4.6, 0.5, seg), 0.03)
-        band(win, pf, archRows(uc, 1.3, 0.3, 4.6, 0.5, seg), 0.06)
-        band(win, pf, [[uc - 1.6, uc + 1.6, 7.0], [uc - 1.6, uc + 1.6, 8.0]], 0.03)
+        bandSlab(pink, pf, segRows(uc, 2.9, 8.6, 9.0, 1.9, seg), -1.5, 0.1, true)
+        band(terra, pf, archRows(uc, 1.7, 0.3, 4.6, 0.5, seg), 0.06)
+        band(win, pf, archRows(uc, 1.3, 0.3, 4.6, 0.5, seg), 0.12)
+        band(win, pf, [[uc - 1.6, uc + 1.6, 7.0], [uc - 1.6, uc + 1.6, 8.0]], 0.06)
         faceBox(cream, pf, uc - 2.0, uc + 2.0, 8.0, 8.6, 0.12, 0)
-        for (const k of [-1, 1]) prism(cream, octagon(RXE + 1.75, uc + k * 2.15, 0.3), 0, 8.4)
+        for (const k of [-1, 1]) prism(cream, octagon(RXE + 1.75, uc + k * 2.1, 0.3), 0, 8.4)
         if (detail) {
           for (const k of [-1, 1]) {
-            faceBox(cream, pf, uc + k * 2.15 - 0.4, uc + k * 2.15 + 0.4, 8.4, 8.75, 0.5, -1.4)
+            faceBox(cream, pf, uc + k * 2.1 - 0.46, uc + k * 2.1 + 0.46, 8.4, 8.75, 0.5, -1.4)
           }
-          for (let k = -1; k <= 1; k++) faceBox(pink, pf, uc + k * 0.85 - 0.08, uc + k * 0.85 + 0.08, 6.9, 8.1, 0.06, 0.02)
+          for (let k = -1; k <= 1; k++) faceBox(pink, pf, uc + k * 0.85 - 0.08, uc + k * 0.85 + 0.08, 6.9, 8.0, 0.12, 0.02)
           const ring: V3[] = []
-          for (let k = 0; k < 10; k++) ring.push(fp(pf, uc + 0.55 * Math.cos((2 * Math.PI * k) / 10), 9.6 + 0.55 * Math.sin((2 * Math.PI * k) / 10), 0.14))
+          for (let k = 0; k < 10; k++) ring.push(fp(pf, uc + 0.55 * Math.cos((2 * Math.PI * k) / 10), 9.6 + 0.55 * Math.sin((2 * Math.PI * k) / 10), 0.17))
           poly(cream, ring, pf.n)
         }
       }
@@ -337,13 +349,13 @@ export function build(detail: boolean): Mat[] {
       // the back: three tall blank sgraffito panels over the stair hall, one window per bay below
       for (const k of [-1, 0, 1]) {
         const u = c + k * 3.975, hw = k === 0 ? 1.3 : 1.2
-        band(terra, f, [[u - hw - 0.2, u + hw + 0.2, 9.8], [u - hw - 0.2, u + hw + 0.2, 17.6]], 0.04)
-        band(cream, f, [[u - hw, u + hw, 10.0], [u - hw, u + hw, 17.4]], 0.07)
+        band(terra, f, [[u - hw - 0.2, u + hw + 0.2, 9.8], [u - hw - 0.2, u + hw + 0.2, 17.6]], 0.06)
+        band(cream, f, [[u - hw, u + hw, 10.0], [u - hw, u + hw, 17.4]], 0.12)
         const ring: V3[] = []
-        for (let q = 0; q < 8; q++) ring.push(fp(f, u + 0.42 * Math.cos((Math.PI * q) / 4 + Math.PI / 8), 16.2 + 0.42 * Math.sin((Math.PI * q) / 4 + Math.PI / 8), 0.1))
+        for (let q = 0; q < 8; q++) ring.push(fp(f, u + 0.42 * Math.cos((Math.PI * q) / 4 + Math.PI / 8), 16.2 + 0.42 * Math.sin((Math.PI * q) / 4 + Math.PI / 8), 0.18))
         poly(terra, ring, f.n)
-        band(terra, f, grow(segRows(u, 0.65, 4.8, 7.2, 0.3, sseg), 0.18), 0.05)
-        band(win, f, segRows(u, 0.65, 4.8, 7.2, 0.3, sseg), 0.08)
+        band(terra, f, grow(segRows(u, 0.65, 4.8, 7.2, 0.3, sseg), 0.18), 0.06)
+        band(win, f, segRows(u, 0.65, 4.8, 7.2, 0.3, sseg), 0.12)
         if (detail) faceBox(terra, f, u - hw, u + hw, 9.0, 9.6, 0.1, 0)
       }
     }
@@ -391,20 +403,20 @@ export function build(detail: boolean): Mat[] {
       if (!full) return
       if (i % 2 === 1) {
         niche(f, u)
-        band(win, f, segRows(u, 0.95, 4.6, 7.5, 0, 1), 0.08)
-        band(win, f, segRows(u, 0.7, 1.2, 2.9, 0, 1), 0.08)
+        band(win, f, segRows(u, 0.95, 4.6, 7.5, 0, 1), 0.12)
+        band(win, f, segRows(u, 0.7, 1.2, 2.9, 0, 1), 0.12)
       } else axis(f, u, true)
     })
     // the end's attic: a lunette gable between two lanterns, lanterns at the corners
     bandSlab(cream, f, archRows(0, 2.0, EAVE - 0.4, 21.3, 0.5, seg), -0.8, 0.0)
     backBand(terra, f, grow(archRows(0, 2.0, EAVE - 0.4, 21.3, 0.5, seg), 0.25), -0.8)
     bandSlab(terra, f, grow(archRows(0, 2.0, 21.3, 21.3, 0.5, seg).slice(1), 0.25), -0.8, 0.12)
-    for (const k of [-1, 1]) band(win, f, archRows(k * 0.55, 0.36, 20.9, 22.1, 0.5, seg), 0.04)
+    for (const k of [-1, 1]) band(win, f, archRows(k * 0.55, 0.36, 20.9, 22.1, 0.5, seg), 0.06)
     for (const s of [-1, 1]) {
       const p = fp(f, s * 2.4, 0, -0.3)
       lantern(p[0], p[1], 19.8, 22.6, 0.38)
       const q = fp(f, s * (half - 0.45), 0, -0.3)
-      lantern(q[0], q[1], 19.8, 22.4, 0.4)
+      lantern(q[0], q[1], 20.6, 22.4, 0.4)
     }
   }
 
@@ -412,6 +424,7 @@ export function build(detail: boolean): Mat[] {
   if (detail) {
     for (const y of [-22, -16, -10, 14, 20, 26, 31]) {
       prism(terra, rect(XE - 1.6, XE - 1.0, y - 0.3, y + 0.3), EAVE, EAVE + 1.0)
+      poly(terra, at(rect(XE - 1.65, XE - 0.95, y - 0.35, y + 0.35), EAVE + 1.0).reverse(), [0, 0, -1])
       loft(terra, [at(rect(XE - 1.65, XE - 0.95, y - 0.35, y + 0.35), EAVE + 1.0), at(rect(XE - 1.3, XE - 1.3, y, y), EAVE + 1.5)])
     }
   }

@@ -170,24 +170,70 @@ function nearestOn(line: XY[], p: XY): XY {
   return best
 }
 
+// Every colour lies at least 6 cm in front of the one behind it (closer planes flicker). In the
+// detail model the glazed brick bands are the first layer, so what lies over them starts one further out.
+const STEP = 0.06
+const base = (detail: boolean) => (detail ? STEP : 0)
+
+/** The edge of a pointed panel standing `out` from its wall (jambs and sill, and with `arch` the arch), so nobody sees behind it. */
+function reveal(p: Part, a: XY, b: XY, c: number, hw: number, z0: number, zs: number, out: number, seg: number, arch: boolean) {
+  const { P, u } = along(a, b)
+  const edge = (s0: number, za: number, s1: number, zb: number, ds: number, dz: number) =>
+    face(p, [P(s0, za, 0), P(s1, zb, 0), P(s1, zb, out), P(s0, za, out)], [u[0] * ds, u[1] * ds, dz])
+  for (const s of [-1, 1]) {
+    edge(c + s * hw, z0, c + s * hw, zs, s, 0)
+    if (arch) for (let k = 0; k < seg; k++) {
+      const t0 = ((k / seg) * Math.PI) / 3, t1 = (((k + 1) / seg) * Math.PI) / 3
+      edge(c + s * hw * (2 * Math.cos(t0) - 1), zs + 2 * hw * Math.sin(t0), c + s * hw * (2 * Math.cos(t1) - 1), zs + 2 * hw * Math.sin(t1), s * Math.cos((t0 + t1) / 2), Math.sin((t0 + t1) / 2))
+    }
+  }
+  edge(c - hw, z0, c + hw, z0, 0, -1)
+}
+
+/** A course along a polyline (or ring), one STEP proud, mitred round its corners; with `edges` also its top and underside next to the corners, where one sees behind it. */
+function course(p: Part, line: XY[], closed: boolean, z0: number, z1: number, edges = false) {
+  const n = line.length, N = closed ? n : n - 1
+  const mitre = (i: number) => { // at point i, how far past it the course runs
+    if (!closed && (i === 0 || i === n - 1)) return 0
+    const u = along(line[(i + n - 1) % n], line[i % n]).u, v = along(line[i % n], line[(i + 1) % n]).u
+    const turn = Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1])
+    return STEP * Math.tan(turn / 2)
+  }
+  for (let i = 0; i < N; i++) {
+    const a = line[i], b = line[(i + 1) % n], L = along(a, b).L, e0 = mitre(i), e1 = mitre(i + 1)
+    rectOn(p, a, b, (L + e1 - e0) / 2, (L + e0 + e1) / 2, z0, z1, STEP)
+    if (!edges) continue
+    const { P } = along(a, b)
+    for (const [z, up] of [[z0, -1], [z1, 1]]) {
+      if (e0) face(p, [P(0, z), P(0.4, z), P(0.4, z, STEP), P(-e0, z, STEP)], [0, 0, up])
+      if (e1) face(p, [P(L - 0.4, z), P(L, z), P(L + e1, z, STEP), P(L - 0.4, z, STEP)], [0, 0, up])
+    }
+  }
+}
+
 /**
  * A pointed window on wall a→b: a pale surround, the glass, and (when
  * `lights` > 1) flush tracery bars dividing it into its lights, stopped under
  * the arch.
  */
-function lancet(P: { win: Part; stone: Part }, a: XY, b: XY, c: number, hw: number, z0: number, zs: number, lights = 1, surround = 0.22, detail = false) {
-  if (surround > 0) pointedOn(P.stone, a, b, c, hw + surround, z0 - surround * 0.7, zs, 0.035, 5)
-  pointedOn(P.win, a, b, c, hw, z0, zs, 0.07, 5)
+function lancet(P: { win: Part; stone: Part }, a: XY, b: XY, c: number, hw: number, z0: number, zs: number, lights = 1, surround = 0.22, detail = false, jambs = detail) {
+  const o = base(detail)
+  if (jambs) {
+    if (surround > 0) reveal(P.stone, a, b, c, hw + surround, z0 - surround * 0.7, zs, o + STEP, 5, detail)
+    reveal(P.win, a, b, c, hw, z0, zs, o + 2 * STEP, 5, detail)
+  }
+  if (surround > 0) pointedOn(P.stone, a, b, c, hw + surround, z0 - surround * 0.7, zs, o + STEP, 5)
+  pointedOn(P.win, a, b, c, hw, z0, zs, o + 2 * STEP, 5)
   if (lights > 1) {
     const w = Math.min(0.2, hw * 0.12)
     for (let k = 1; k < lights; k++) {
       const x = c - hw + (2 * hw * k) / lights
-      rectOn(P.stone, a, b, x, w / 2, z0, zs + (detail ? 0.25 * hw : 0), 0.1)
+      rectOn(P.stone, a, b, x, w / 2, z0, zs + (detail ? 0.25 * hw : 0), o + 3 * STEP)
     }
     if (detail && lights >= 3) {
       // A transom at the springing and a ring in the head.
-      rectOn(P.stone, a, b, c, hw, zs - 0.15, zs + 0.05, 0.1)
-      ringOn(P.stone, a, b, c, zs + hw * 0.85, hw * 0.48, 0.16, 0.1)
+      rectOn(P.stone, a, b, c, hw, zs - 0.15, zs + 0.05, o + 3 * STEP)
+      ringOn(P.stone, a, b, c, zs + hw * 0.85, hw * 0.48, 0.16, o + 3 * STEP)
     }
   }
 }
@@ -207,13 +253,15 @@ function ringOn(p: Part, a: XY, b: XY, c: number, z: number, r: number, w: numbe
 function niche(P: { stone: Part; brick: Part }, a: XY, b: XY, c: number, hw: number, z0: number, zs: number, detail: boolean) {
   // Two pale lancets with a brick pier between them, under the niche's arch.
   const lw = hw * 0.38
-  for (const d of [-1, 1]) pointedOn(P.stone, a, b, c + d * hw * 0.5, lw, z0, zs + 0.2 * hw, 0.11, detail ? 5 : 3)
+  for (const d of [-1, 1]) pointedOn(P.stone, a, b, c + d * hw * 0.5, lw, z0, zs + 0.2 * hw, detail ? 4 * STEP : STEP, detail ? 5 : 3)
   if (detail) {
     // The arch's pale outline and the roundel in its head.
-    ringOn(P.stone, a, b, c, zs + hw * 1.05, hw * 0.34, 0.12, 0.11, 10)
-    pointedOn(P.stone, a, b, c, hw + 0.12, z0 - 0.12, zs, 0.05, 6)
-    pointedOn(P.brick, a, b, c, hw, z0, zs, 0.08, 6)
-    rectOn(P.stone, a, b, c, hw + 0.12, z0 - 0.3, z0 - 0.12, 0.05)
+    ringOn(P.stone, a, b, c, zs + hw * 1.05, hw * 0.34, 0.12, 4 * STEP, 10)
+    pointedOn(P.stone, a, b, c, hw + 0.12, z0 - 0.12, zs, 2 * STEP, 6)
+    pointedOn(P.brick, a, b, c, hw, z0, zs, 3 * STEP, 6)
+    reveal(P.stone, a, b, c, hw + 0.12, z0 - 0.12, zs, 2 * STEP, 6, true)
+    reveal(P.brick, a, b, c, hw, z0, zs, 3 * STEP, 6, true)
+    rectOn(P.stone, a, b, c, hw + 0.12, z0 - 0.3, z0 - 0.12, 2 * STEP)
   }
 }
 
@@ -231,6 +279,7 @@ function plate(p: Part, _x0: number, y0: number, ck: XY[]) {
 function turret(P: { brick: Part; roof: Part; stone: Part }, cx: number, cy: number, r: number, z0: number, z1: number, tip: number, detail: boolean) {
   const o = ngon(cx, cy, r, 8)
   walls(P.brick, o, z0, z1)
+  if (z0 > 25) cap(P.brick, o, z0, false) // standing out over its buttress
   const oc = ngon(cx, cy, r + 0.18, 8)
   walls(P.stone, oc, z1 - 0.35, z1)
   cap(P.stone, oc, z1 - 0.35, false)
@@ -257,8 +306,12 @@ function gabledDormer(P: { tile: Part; brick: Part; win: Part }, E: XY, u: XY, n
   face(P.brick, [Q(a + w, t0, zf), Q(a + w, tw, zt), Q(a + w, t0, zt)], [u[0], u[1], 0])
   // the two roof planes, slightly overhanging
   const o = 0.25
-  face(P.tile, [Q(a - w - o, t0 - o, zt - o * gh / w), Q(a, t0 - o, za), Q(a, tb, za), Q(a - w - o, tw + 0.3, zt - o * gh / w)], [-u[0] * gh, -u[1] * gh, w])
-  face(P.tile, [Q(a + w + o, t0 - o, zt - o * gh / w), Q(a + w + o, tw + 0.3, zt - o * gh / w), Q(a, tb, za), Q(a, t0 - o, za)], [u[0] * gh, u[1] * gh, w])
+  for (const s of [-1, 1]) {
+    const e = zt - o * gh / w, q = [Q(a + s * (w + o), t0 - o, e), Q(a, t0 - o, za), Q(a, tb, za), Q(a + s * (w + o), tw + 0.3, e)]
+    const up: V3 = [s * u[0] * gh, s * u[1] * gh, w]
+    face(P.tile, q, up)
+    face(P.tile, q, [-up[0], -up[1], -up[2]]) // seen from below at the overhang
+  }
 }
 
 /** A small box dormer on a metal roof (detail model). */
@@ -266,9 +319,9 @@ function boxDormer(roof: Part, front: Part, E: XY, u: XY, n: XY, z0: number, s: 
   const Q = (aa: number, t: number, z: number): V3 => [E[0] + u[0] * aa - n[0] * t, E[1] + u[1] * aa - n[1] * t, z]
   const zf = z0 + s * t0, zt = zf + h, t1 = t0 + h / s + 0.6
   face(front, [Q(a - w, t0, zf), Q(a + w, t0, zf), Q(a + w, t0, zt), Q(a - w, t0, zt)], [n[0], n[1], 0])
-  face(roof, [Q(a - w, t0 - 0.1, zt), Q(a + w, t0 - 0.1, zt), Q(a + w, t1, z0 + s * t1), Q(a - w, t1, z0 + s * t1)], [n[0] * 0.3, n[1] * 0.3, 1])
-  face(roof, [Q(a - w, t0, zf), Q(a - w, t0, zt), Q(a - w, (zt - z0) / s, zt)], [-u[0], -u[1], 0])
-  face(roof, [Q(a + w, t0, zf), Q(a + w, (zt - z0) / s, zt), Q(a + w, t0, zt)], [u[0], u[1], 0])
+  face(roof, [Q(a - w, t0, zt), Q(a + w, t0, zt), Q(a + w, t1, z0 + s * t1), Q(a - w, t1, z0 + s * t1)], [n[0] * 0.3, n[1] * 0.3, 1])
+  face(roof, [Q(a - w, t0, zf), Q(a - w, t0, zt), Q(a - w, t1, z0 + s * t1)], [-u[0], -u[1], 0])
+  face(roof, [Q(a + w, t0, zf), Q(a + w, t1, z0 + s * t1), Q(a + w, t0, zt)], [u[0], u[1], 0])
 }
 
 /** A cross finial (detail): a post with a cross arm, in plane facing `ax`. */
@@ -276,8 +329,9 @@ function cross(p: Part, x: number, y: number, z0: number, h: number, alongX: boo
   const r = 0.09
   bbox(p, p, x - r, y - r, x + r, y + r, z0, z0 + h, 0.02)
   const za = z0 + h * 0.68, arm = h * 0.28
-  if (alongX) bbox(p, p, x - arm, y - r, x + arm, y + r, za - r, za + r, 0.02)
-  else bbox(p, p, x - r, y - arm, x + r, y + arm, za - r, za + r, 0.02)
+  const [hx, hy] = alongX ? [arm, r] : [r, arm]
+  bbox(p, p, x - hx, y - hy, x + hx, y + hy, za - r, za + r, 0.02)
+  cap(p, rect(x - hx, y - hy, x + hx, y + hy), za - r, false)
 }
 
 /** An open octagonal arcade: posts on a ring with a slim core, z0..z1. */
@@ -312,7 +366,7 @@ function build(detail: boolean) {
   /** A row of small pale pointed arches (the arched frieze) hanging under zTop. */
   const archRow = (a: XY, b: XY, c: number, hw: number, zTop: number) => {
     const n = Math.max(1, Math.round((2 * hw) / 1.15)), w = (2 * hw) / n, ah = w * 0.34
-    for (let k = 0; k < n; k++) pointedOn(stone, a, b, c - hw + w * (k + 0.5), ah, zTop - 0.75, zTop - 1.73 * ah, 0.03, 3)
+    for (let k = 0; k < n; k++) pointedOn(stone, a, b, c - hw + w * (k + 0.5), ah, zTop - 0.75, zTop - 1.73 * ah, STEP, 3)
   }
   const BS = { brick, stone }, WS = { win, stone }, TR = { brick, roof, stone }
 
@@ -337,17 +391,17 @@ function build(detail: boolean) {
   // the aisle roofs, beside the nave).
   for (const zb of [...BANDS, ZW1 - 0.45]) {
     const fr = (a: XY, b: XY, c: number, hw: number) => {
-      rectOn(copper, a, b, c, hw, zb - 0.75, zb, 0.04)
+      rectOn(copper, a, b, c, hw, zb - 0.75, zb, STEP)
       if (detail) archRow(a, b, c, hw, zb - 0.8)
     }
-    for (const [a, b] of [wS, wN, wW]) fr(a, b, along(a, b).L / 2, along(a, b).L / 2)
+    for (const [a, b] of [wS, wN, wW]) fr(a, b, along(a, b).L / 2, along(a, b).L / 2 + STEP)
     if (zb > 25) {
-      for (const [y0, y1] of [[WBS, WC0], [WC1, WBN]]) fr(wE[0], wE[1], sAt(wE[0], wE[1], [WB1, (y0 + y1) / 2]), (y1 - y0) / 2)
+      for (const [y0, y1] of [[WBS - STEP, WC0], [WC1, WBN + STEP]]) fr(wE[0], wE[1], sAt(wE[0], wE[1], [WB1, (y0 + y1) / 2]), (y1 - y0) / 2)
     }
   }
   // Centre block's top storey frieze, west and east.
   const cW: [XY, XY] = [[WB0, WC1], [WB0, WC0]], cE: [XY, XY] = [[WB1, WC0], [WB1, WC1]]
-  for (const [a, b] of [cW, cE]) rectOn(copper, a, b, HN, HN, ZW2 - 1.15, ZW2 - 0.45, 0.04)
+  for (const [a, b] of [cW, cE]) rectOn(copper, a, b, HN, HN, ZW2 - 1.15, ZW2 - 0.45, STEP)
 
   // Niches: three a storey on the north and south faces, two on each side
   // block's west face, one large one on the centre block; the east faces of
@@ -368,8 +422,8 @@ function build(detail: boolean) {
   for (const yc of [(WBS + WC0) / 2, (WC1 + WBN) / 2]) lancet(WS, wW[0], wW[1], sAt(wW[0], wW[1], [WB0, yc]), 1.3, 5.5, 14.3, 2, 0.25, detail)
   {
     const c = sAt(wW[0], wW[1], [WB0, YC])
-    pointedOn(stone, wW[0], wW[1], c, 2.2, 0, 5.2, 0.05, 6)
-    pointedOn(copper, wW[0], wW[1], c, 1.35, 0, 4.4, 0.1, 6)
+    pointedOn(stone, wW[0], wW[1], c, 2.2, 0, 5.2, base(detail) + STEP, 6)
+    pointedOn(copper, wW[0], wW[1], c, 1.35, 0, 4.4, base(detail) + 2 * STEP, 6)
     niche(BS, wW[0], wW[1], c, 1.5, 10.2, BANDS[0] - 1.0 - 1.73 * 1.5, detail)
   }
   // The belfry storey of the centre block: three tall twin openings, west and
@@ -377,9 +431,9 @@ function build(detail: boolean) {
   for (const [a, b] of [cW, cE]) {
     for (const d of [-4.6, 0, 4.6]) {
       const c = HN + d
-      pointedOn(stone, a, b, c, 1.35, ZW1 + 0.2, ZW2 - 1.5 - 1.73 * 1.35, 0.04, 5)
-      pointedOn(copper, a, b, c, 1.05, ZW1 + 0.45, ZW2 - 1.5 - 1.73 * 1.35, 0.08, 5)
-      if (detail) rectOn(stone, a, b, c, 0.11, ZW1 + 0.45, ZW2 - 1.5 - 1.73 * 1.35 + 0.5, 0.12)
+      pointedOn(stone, a, b, c, 1.35, ZW1 + 0.2, ZW2 - 1.5 - 1.73 * 1.35, STEP, 5)
+      pointedOn(copper, a, b, c, 1.05, ZW1 + 0.45, ZW2 - 1.5 - 1.73 * 1.35, 2 * STEP, 5)
+      if (detail) rectOn(stone, a, b, c, 0.11, ZW1 + 0.45, ZW2 - 1.5 - 1.73 * 1.35 + 0.5, 3 * STEP)
     }
   }
 
@@ -455,6 +509,9 @@ function build(detail: boolean) {
   for (let i = 0; i < H.length - 1; i++) wallSeg(brick, H[i], H[i + 1], 20, ZE + 0.25)
   walls(brick, TW, 0, ZE + 0.25)
 
+  /** An eave's underside: level from the fascia's foot (a→b) back to the wall (wa→wb). */
+  const soffit = (a: XY, b: XY, wa: XY, wb: XY, z: number) => face(roof, [[a[0], a[1], z], [b[0], b[1], z], [wb[0], wb[1], z], [wa[0], wa[1], z]], [0, 0, -1])
+
   // Main roofs: the nave and choir gabled against the Westbau and hipped
   // round the apse; the transept gabled at the south front, hipped round
   // the north polygon. Where they cross they meet in valleys.
@@ -463,13 +520,21 @@ function build(detail: boolean) {
     const ring = inset(H, -OV)
     ring[0][0] = WB1 - 0.2; ring[ring.length - 1][0] = WB1 - 0.2
     ridgeRoof(roof, null, ring, ZEV, (v, i) => (i === 0 || i === ring.length - 1 ? [WB1 - 0.2, YC, ZR] : [APX, YC, ZR]))
-    for (let i = 0; i < ring.length - 1; i++) wallSeg(roof, ring[i], ring[i + 1], ZEV - 0.3, ZEV)
+    for (let i = 0; i < ring.length - 1; i++) {
+      wallSeg(roof, ring[i], ring[i + 1], ZEV - 0.3, ZEV)
+      soffit(ring[i], ring[i + 1], H[i], H[i + 1], ZEV - 0.3)
+    }
   }
   {
     const ring = inset(TW, -OV)
     ring[0][1] = TS + 0.6; ring[1][1] = TS + 0.6
     ridgeRoof(roof, null, ring, ZEV, (v, i) => (i <= 1 ? [XC, TS + 0.6, ZR] : [XC, TNC, ZR]))
-    for (let i = 1; i < ring.length; i++) wallSeg(roof, ring[i], ring[(i + 1) % ring.length], ZEV - 0.3, ZEV)
+    for (let i = 1; i < ring.length; i++) {
+      const j = (i + 1) % ring.length
+      wallSeg(roof, ring[i], ring[j], ZEV - 0.3, ZEV)
+      const wall = (k: number): XY => [TW[k][0], Math.max(TW[k][1], TS + 0.6)] // up to the gable
+      soffit(ring[i], ring[j], wall(i), wall(j), ZEV - 0.3)
+    }
   }
 
   // Clerestory windows: two per bay; the apse facets one each.
@@ -509,7 +574,7 @@ function build(detail: boolean) {
       if (H[i][0] < XT1 && H[i + 1][0] < XT1) continue
       const a: XY = H[i][0] < XT1 ? [XT1, H[i][1]] : H[i], b: XY = H[i + 1][0] < XT1 ? [XT1, H[i + 1][1]] : H[i + 1]
       const L = along(a, b).L
-      rectOn(stone, a, b, L / 2, L / 2, ZAM + 0.2, ZAM + 0.6, 0.05)
+      rectOn(stone, a, b, L / 2, L / 2, ZAM + 0.2, ZAM + 0.6, STEP)
     }
   }
 
@@ -522,8 +587,11 @@ function build(detail: boolean) {
     walls(brick, r, 0, ZA0 + 0.15)
     const o = 0.35
     const ye = yo + s * o
-    face(roof, [[WB1 - o, ye, ZA0], [XT0, ye, ZA0], [XT0, yi, ZA1], [WB1 - o, yi, ZA1]], [0, s, Math.abs(yo - yi) / (ZA1 - ZA0)])
-    face(roof, [[WB1 - o, ye, ZA0 - 0.3], [XT0, ye, ZA0 - 0.3], [XT0, ye, ZA0], [WB1 - o, ye, ZA0]], [0, s, 0])
+    face(roof, [[WB1, ye, ZA0], [XT0, ye, ZA0], [XT0, yi, ZA1], [WB1, yi, ZA1]], [0, s, Math.abs(yo - yi) / (ZA1 - ZA0)])
+    face(roof, [[WB1, ye, ZA0 - 0.3], [XT0, ye, ZA0 - 0.3], [XT0, ye, ZA0], [WB1, ye, ZA0]], [0, s, 0])
+    soffit([WB1, ye], [XT0, ye], [WB1, yo], [XT0, yo], ZA0 - 0.3)
+    // the eave's west end
+    face(roof, [[WB1, ye, ZA0 - 0.3], [WB1, yo, ZA0 - 0.3], [WB1, yo, ZA0 + 0.17], [WB1, ye, ZA0]], [-1, 0, 0])
     face(brick, [[WB1, yo, ZA0 + 0.15], [WB1, yi, ZA0 + 0.15], [WB1, yi, ZA1]], [-1, 0, 0])
     const a: XY = s < 0 ? [WB1, YS] : [XT0, YN], b: XY = s < 0 ? [XT0, YS] : [WB1, YN]
     const xs = navePairs(WB1, (XT0 - WB1) / 2)
@@ -532,7 +600,7 @@ function build(detail: boolean) {
       const y0 = s < 0 ? YS - 1.1 : YN, y1 = s < 0 ? YS : YN + 1.1
       bbox(brick, brick, x - 0.6, y0, x + 0.6, y1, 0, ZA0 - 1.5, 0.35)
     }
-    rectOn(stone, a, b, along(a, b).L / 2, along(a, b).L / 2, ZA0 - 1.0, ZA0 - 0.5, 0.04)
+    rectOn(stone, a, b, along(a, b).L / 2, along(a, b).L / 2, ZA0 - 1.0, ZA0 - 0.5, STEP)
   }
 
   // Choir aisles, ambulatory and chapel ring: walls to the eave, one
@@ -558,16 +626,17 @@ function build(detail: boolean) {
       face(roof, [[a[0], a[1], ZA0], [b[0], b[1], ZA0], [tb[0], tb[1], ZAM]], [n[0], n[1], 1.2])
       if (Math.hypot(ta[0] - tb[0], ta[1] - tb[1]) > 0.05) face(roof, [[a[0], a[1], ZA0], [tb[0], tb[1], ZAM], [ta[0], ta[1], ZAM]], [n[0], n[1], 1.2])
       face(roof, [[a[0], a[1], ZA0 - 0.3], [b[0], b[1], ZA0 - 0.3], [b[0], b[1], ZA0], [a[0], a[1], ZA0]], [n[0], n[1], 0])
+      soffit(a, b, O[i], O[i + 1], ZA0 - 0.3)
     }
+    course(stone, O, false, ZA0 - 1.0, ZA0 - 0.5)
     // The pale frieze under the eave, windows: two a bay on the aisle
     // walls, one big two-light window in each chapel facet.
     for (let i = 0; i < O.length - 1; i++) {
       const a = O[i], b = O[i + 1], L = along(a, b).L
-      rectOn(stone, a, b, L / 2, L / 2, ZA0 - 1.0, ZA0 - 0.5, 0.04)
       if (i === 0 || i === O.length - 2) {
         const bay = (APX - XT1) / 2
-        for (const x of navePairs(XT1, bay)) lancet(WS, a, b, sAt(a, b, [x, a[1]]), 1.0, 3.6, 11.6, detail ? 3 : 2, 0.22, detail)
-      } else if (L > 3.4) lancet(WS, a, b, L / 2, Math.min(1.5, L * 0.26), 3.4, 11.4, detail ? 3 : 2, 0.22, detail)
+        for (const x of navePairs(XT1, bay)) lancet(WS, a, b, sAt(a, b, [x, a[1]]), 1.0, 3.6, 11.6, detail ? 3 : 2, 0.22, detail, true)
+      } else if (L > 3.4) lancet(WS, a, b, L / 2, Math.min(1.5, L * 0.26), 3.4, 11.4, detail ? 3 : 2, 0.22, detail, true)
     }
     // Buttresses between the choir aisle bays.
     for (const x of [XT1 + (APX - XT1) / 2]) {
@@ -579,7 +648,9 @@ function build(detail: boolean) {
   // Buttresses from OSM (south front, north polygon, chapel ring), 12 m,
   // with sloped weatherings; the two at the south front are stepped and
   // carry the pinnacle turrets.
-  const buttress = (cx: number, cy: number, nx: number, ny: number, w: number, d: number, z1: number) => {
+  const buttress = (px: number, py: number, nx: number, ny: number, w: number, d0: number, z1: number) => {
+    // its back starts 0.4 inside, so no gap shows at a corner where the walls fall away
+    const cx = px - nx * 0.4, cy = py - ny * 0.4, d = d0 + 0.4
     // a buttress of width w standing d out from a wall whose outward normal is (nx, ny)
     const tx = -ny, ty = nx
     const r: XY[] = ccw([[cx - tx * w / 2, cy - ty * w / 2], [cx + tx * w / 2, cy + ty * w / 2], [cx + tx * w / 2 + nx * d, cy + ty * w / 2 + ny * d], [cx - tx * w / 2 + nx * d, cy - ty * w / 2 + ny * d]])
@@ -624,7 +695,7 @@ function build(detail: boolean) {
     // the gable, standing a little proud of the roof
     const gy0 = TS - 0.05, gy1 = TS + 0.9
     const ZG = ZR + 3.6 // the gable's apex, standing above the ridge
-    const prof: [number, number][] = [[XT0 - 0.2, ZE - 0.5], [XT1 + 0.2, ZE - 0.5], [XT1 + 0.2, ZE + 0.6], [XC, ZG], [XT0 - 0.2, ZE + 0.6]]
+    const prof: [number, number][] = [[XT0 - 0.2, ZE - 0.55], [XT1 + 0.2, ZE - 0.55], [XT1 + 0.2, ZE + 0.6], [XC, ZG], [XT0 - 0.2, ZE + 0.6]]
     const P = (p: [number, number], y: number): V3 => [p[0], y, p[1]]
     face(brick, prof.map((p) => P(p, gy0)), [0, -1, 0])
     face(brick, prof.map((p) => P(p, gy1)).reverse(), [0, 1, 0])
@@ -635,9 +706,9 @@ function build(detail: boolean) {
     }
     // the five-light window, the portal, the blind arcades and the rose
     lancet(WS, a, b, c, 2.9, 10.6, 25.6, 5, 0.32, detail)
-    pointedOn(stone, a, b, c, 2.15, 0, 4.6, 0.06, 6)
-    pointedOn(copper, a, b, c, 1.3, 0, 3.9, 0.1, 6)
-    pointedOn(brick, a, b, c, 1.55, 4.3, 4.6, 0.08, 6)
+    pointedOn(stone, a, b, c, 2.15, 0, 4.6, base(detail) + STEP, 6)
+    pointedOn(copper, a, b, c, 1.3, 0, 3.9, base(detail) + 3 * STEP, 6)
+    pointedOn(brick, a, b, c, 1.55, 4.3, 4.6, base(detail) + 2 * STEP, 6)
     const rake = (d: number) => ZG - ((ZG - ZE - 0.6) * Math.abs(d)) / 7.45
     const panels = detail ? [-5.6, -4.2, -2.8, -1.4, 0, 1.4, 2.8, 4.2, 5.6] : [-4.8, -2.4, 0, 2.4, 4.8]
     const phw = detail ? 0.5 : 0.85
@@ -647,11 +718,11 @@ function build(detail: boolean) {
       if (zs < ZE + 0.6) continue
       const z0 = Math.abs(d) < 0.1 ? 37.8 : ZE + 0.4
       if (Math.abs(d) < 0.1 && zs < z0 + 0.5) continue
-      pointedOn(stone, [XT0 - 0.2, gy0], [XT1 + 0.2, gy0], c + 0.2 + d, phw, z0, zs, 0.04, 4)
+      pointedOn(stone, [XT0 - 0.2, gy0], [XT1 + 0.2, gy0], c + 0.2 + d, phw, z0, zs, STEP, 4)
     }
-    discOn(stone, [XT0 - 0.2, gy0], [XT1 + 0.2, gy0], c + 0.2, 36.1, 1.25, 0.045, 12)
-    rectOn(stone, a, b, c, 7.25, ZE - 1.3, ZE - 0.6, 0.04)
-    if (detail) ringOn(brick, [XT0 - 0.2, gy0], [XT1 + 0.2, gy0], c + 0.2, 36.1, 0.75, 0.15, 0.06, 12)
+    discOn(stone, [XT0 - 0.2, gy0], [XT1 + 0.2, gy0], c + 0.2, 36.1, 1.25, STEP, 12)
+    rectOn(stone, a, b, c, 7.25, ZE - 1.3, ZE - 0.6, STEP)
+    if (detail) ringOn(brick, [XT0 - 0.2, gy0], [XT1 + 0.2, gy0], c + 0.2, 36.1, 0.75, 0.15, 2 * STEP, 12)
     // the stepped corner buttresses and their pinnacle turrets
     for (const [x0, x1] of [[-9.1, -7.4], [3.4, 5.3]]) {
       bbox(brick, brick, x0, TS - 2.9, x1, TS, 0, 12.0, 0.4)
@@ -674,11 +745,7 @@ function build(detail: boolean) {
   // niches sit over them.
   if (detail) {
     const bands = (ring: XY[], z0: number, z1: number, closed: boolean) => {
-      const n = closed ? ring.length : ring.length - 1
-      for (let i = 0; i < n; i++) {
-        const a = ring[i], b = ring[(i + 1) % ring.length], L = along(a, b).L
-        for (let z = z0; z < z1 - 0.6; z += 3.6) rectOn(copper, a, b, L / 2, L / 2, z, z + 0.6, 0.02)
-      }
+      for (let z = z0; z < z1 - 0.6; z += 3.6) course(copper, ring, closed, z, z + 0.6, true)
     }
     bands(H, 24.6, ZE - 1.6, false)
     for (const [ring, closed] of [[H, false], [TW, true], [O, false]] as [XY[], boolean][]) {
@@ -689,10 +756,10 @@ function build(detail: boolean) {
         archRow(a, b, L / 2, L / 2 - 0.2, zt)
       }
     }
-    bands(TW, 1.4, ZE - 1.6, true)
+    bands([...TW, TW[0]], 1.4, ZE - 1.6, false) // starting and ending behind the south-west buttress
     bands(O, 1.4, ZA0 - 1.9, false)
-    for (const s of [-1, 1]) bands(s < 0 ? rect(WB1, YS, XT0, YC - HN) : rect(WB1, YC + HN, XT0, YN), 1.4, ZA0 - 1.6, true)
-    bands(rect(WB0, WBS, WB1, WBN), 1.4, BANDS[0] - 1.6, true)
+    for (const s of [-1, 1]) bands(s < 0 ? [[WB1, YC - HN], [WB1, YS], [XT0, YS]] : [[XT0, YN], [WB1, YN], [WB1, YC + HN]], 1.4, ZA0 - 1.6, false)
+    bands([[WB1, WBN], [WB0, WBN], [WB0, WBS], [WB1, WBS]], 1.4, BANDS[0] - 1.6, false)
   }
 
   // ===================================================== transept sides
@@ -730,9 +797,8 @@ function build(detail: boolean) {
     if (detail) {
       lathe(copper, cx, cy, [[0.05, 63.3], [0.05, 63.9], [0, 63.9]], 4)
       plate(copper, cx, cy, [[cx - 0.35, 63.55], [cx + 0.4, 63.55], [cx + 0.2, 64.05], [cx - 0.15, 63.9]])
-      // crosses on the apse and the south gable, a cock on the north hip
+      // crosses on the apse and the north hip (the south gable ends in its finial)
       cross(copper, APX, YC, ZR, 2.4, false)
-      cross(copper, XC, TS + 0.4, ZR + 0.7, 2.6, true)
       cross(copper, XC, TNC, ZR, 2.0, true)
       // small box dormers on the main roofs (half as dense as the real ones)
       const sl = (ZR - ZEV) / (HN + OV)

@@ -360,14 +360,16 @@ function build(detail: boolean): Layer[] {
     const endOpen = [{ c: (X0 + 0.8 + ARC) / 2, hw: 1.2, zs: ARCH_ZS }]
     arcade(pink, (u, w, z) => [u, Y1 - w, z], X0, XB, 0.8, 0, ZA, endOpen, 8, false)
     arcade(pink, (u, w, z) => [u, Y0 + w, z], X0, XB, 0.8, 0, ZA, endOpen, 8, false)
+    // the north end wall's east end, past the show wall
+    face(pink, [[XB, Y1 - 0.8, 0], [XB, Y1, 0], [XB, Y1, ZA], [XB, Y1 - 0.8, ZA]], [1, 0, 0])
     // inside: the Gothic brick wall at the back and the vault, seen dim
     face(brick, [[ARC, Y0, 0], [ARC, Y1, 0], [ARC, Y1, ZA], [ARC, Y0, ZA]], [-1, 0, 0])
     face(pink, [[X0 + 0.8, Y0, ZA - 0.05], [ARC, Y0, ZA - 0.05], [ARC, Y1, ZA - 0.05], [X0 + 0.8, Y1, ZA - 0.05]], [0, 0, -1])
     if (detail) {
       // doors and windows in the back wall, behind the arches
-      for (const o of BAYS) rectOn(win, [ARC, Y1], [ARC, Y0], Y1 - (YC + o), o === 0 ? 0.9 : 0.6, GW + (o === 0 ? 0 : 1.0), GW + (o === 0 ? 2.6 : 3.2), 0.04)
+      for (const o of BAYS) rectOn(win, [ARC, Y1], [ARC, Y0], Y1 - (YC + o), o === 0 ? 0.9 : 0.6, GW + (o === 0 ? 0 : 1.0), GW + (o === 0 ? 2.6 : 3.2), 0.07)
     } else {
-      rectOn(win, [ARC, Y1], [ARC, Y0], sF(YC), 0.9, GW, GW + 2.6, 0.04)
+      rectOn(win, [ARC, Y1], [ARC, Y0], sF(YC), 0.9, GW, GW + 2.6, 0.07)
     }
     // white plinth and pier bands on the front
     for (const o of PIL) slabOn(trim, ...front, sF(YC + o) - 0.32, sF(YC + o) + 0.32, 0, ZA, 0.12)
@@ -380,7 +382,9 @@ function build(detail: boolean): Layer[] {
       for (let k = 0; k <= 8; k++) { const t = (k / 8) * Math.PI; pts.push([c + Math.cos(t) * (hw + 0.3), ARCH_ZS + Math.sin(t) * (hw + 0.3)]) }
       const inner: XY[] = []
       for (let k = 0; k <= 8; k++) { const t = (k / 8) * Math.PI; inner.push([c + Math.cos(t) * hw, ARCH_ZS + Math.sin(t) * hw]) }
-      const { P, n } = along(...front)
+      const { P, n, u } = along(...front)
+      // their inner edge, back to the wall
+      for (let k = 0; k < 8; k++) { const t = ((k + 0.5) / 8) * Math.PI; face(trim, [P(inner[k][0], inner[k][1], 0), P(inner[k + 1][0], inner[k + 1][1], 0), P(inner[k + 1][0], inner[k + 1][1], 0.06), P(inner[k][0], inner[k][1], 0.06)], [-u[0] * Math.cos(t), -u[1] * Math.cos(t), -Math.sin(t)]) }
       for (let k = 0; k < 8; k++) face(trim, [P(inner[k][0], inner[k][1], 0.06), P(pts[k][0], pts[k][1], 0.06), P(pts[k + 1][0], pts[k + 1][1], 0.06), P(inner[k + 1][0], inner[k + 1][1], 0.06)], [n[0], n[1], 0])
     }
     // arcade entablature, front and ends
@@ -421,8 +425,8 @@ function build(detail: boolean): Layer[] {
   for (const o of [...PIL, 15.6, -15.6, 3.6, -3.6]) slabOn(trim, ...front, sF(YC + o) - 0.32, sF(YC + o) + 0.32, ZC, ZT, 0.12, 0, true, false)
   // windows: two per bay on both storeys, white surrounds
   const winAt = (a: XY, b: XY, c: number, z0: number, z1: number) => {
-    rectOn(trim, a, b, c, 0.5, z0 - 0.1, z1 + 0.1, 0.03)
-    rectOn(win, a, b, c, 0.42, z0, z1, 0.06)
+    rectOn(trim, a, b, c, 0.5, z0 - 0.1, z1 + 0.1, 0.06)
+    rectOn(win, a, b, c, 0.42, z0, z1, 0.12)
   }
   for (const o of BAYS) for (const d of [-0.72, 0.72]) for (const [z0, z1] of [[GW + 7.3, GW + 9.7], [GW + 11.6, GW + 13.3]]) winAt(...front, sF(YC + o) + d, z0, z1)
   for (const e of [north, south]) for (const c of [1.9, 4.2]) for (const [z0, z1] of [[GW + 7.3, GW + 9.7], [GW + 11.6, GW + 13.3]]) winAt(...e, c, z0, z1)
@@ -433,17 +437,17 @@ function build(detail: boolean): Layer[] {
       if (o === 0 && z0 > ZC) continue
       if (detail) {
         // a central shield and two scrolls
-        rectOn(trim, ...front, c, 0.32, z0, z1, 0.05)
+        rectOn(trim, ...front, c, 0.32, z0, z1, 0.07)
         for (const sg of [-1, 1]) {
-          rectOn(trim, ...front, c + sg * 0.68, 0.28, z0 + 0.15, z1 - 0.15, 0.05)
-          discOn(trim, ...front, c + sg * (hw - 0.05), (z0 + z1) / 2, 0.17, 0.05, 8)
+          rectOn(trim, ...front, c + sg * 0.68, 0.28, z0 + 0.15, z1 - 0.15, 0.07)
+          discOn(trim, ...front, c + sg * (hw - 0.05), (z0 + z1) / 2, 0.17, 0.07, 8)
         }
-      } else rectOn(trim, ...front, c, hw, z0, z1, 0.04)
+      } else rectOn(trim, ...front, c, hw, z0, z1, 0.07)
     }
   }
   for (const e of [north, south]) {
-    rectOn(trim, ...e, 3.05, 1.6, GW + 10.3, GW + 11.2, 0.04)
-    rectOn(trim, ...e, 3.05, 1.5, ZC + 0.2, ZT - 0.2, 0.04)
+    rectOn(trim, ...e, 3.05, 1.6, GW + 10.3, GW + 11.2, 0.07)
+    rectOn(trim, ...e, 3.05, 1.5, ZC + 0.2, ZT - 0.2, 0.07)
   }
 
   // ------------------------------------------------------------ the centre bay
@@ -515,7 +519,7 @@ function build(detail: boolean): Layer[] {
     const area = ring.reduce((a, p, i) => { const q = ring[(i + 1) % ring.length]; return a + p[0] * q[1] - q[0] * p[1] }, 0)
     const sgn = area > 0 ? 1 : -1 // outward normal of edge (ds, dz) is sgn * (dz, -ds)
     const rim = ring.map((p, i) => {
-      if (p[1] <= ZT + 1e-6) return p
+      if (p[1] <= ZT + 1e-6) return [p[0], ZT - 0.1] as XY // below the pink slab's foot
       const r0 = ring[(i - 1 + ring.length) % ring.length], q = ring[(i + 1) % ring.length]
       const n1: XY = [sgn * (p[1] - r0[1]), -sgn * (p[0] - r0[0])], n2: XY = [sgn * (q[1] - p[1]), -sgn * (q[0] - p[0])]
       const l1 = Math.hypot(...n1) || 1, l2 = Math.hypot(...n2) || 1
@@ -530,21 +534,21 @@ function build(detail: boolean): Layer[] {
     }
     // the clock
     discOn(pink, ...front, c, GW + 20.2, 1.45, 0.06, detail ? 20 : 14)
-    discOn(trim, ...front, c, GW + 20.2, 1.22, 0.1, detail ? 20 : 14)
+    discOn(trim, ...front, c, GW + 20.2, 1.22, 0.13, detail ? 20 : 14)
     if (detail) {
-      discOn(win, ...front, c, GW + 20.2, 0.08, 0.16, 6)
+      discOn(win, ...front, c, GW + 20.2, 0.08, 0.26, 6)
       const { P, n } = along(...front)
       const hand = (ang: number, L: number, w: number) => {
         const dx = Math.sin(ang), dz = Math.cos(ang)
-        face(roof, [P(c - dz * w, GW + 20.2 + dx * w, 0.14), P(c + dz * w, GW + 20.2 - dx * w, 0.14), P(c + dx * L + dz * w, GW + 20.2 + dz * L - dx * w, 0.14), P(c + dx * L - dz * w, GW + 20.2 + dz * L + dx * w, 0.14)], [n[0], n[1], 0])
+        face(roof, [P(c - dz * w, GW + 20.2 + dx * w, 0.2), P(c + dz * w, GW + 20.2 - dx * w, 0.2), P(c + dx * L + dz * w, GW + 20.2 + dz * L - dx * w, 0.2), P(c + dx * L - dz * w, GW + 20.2 + dz * L + dx * w, 0.2)], [n[0], n[1], 0])
       }
       hand(-Math.PI / 2 + 0.05, 0.75, 0.06)
       hand(0.6, 1.0, 0.04)
-      for (const sg of [-1, 1]) rectOn(trim, ...front, c + sg * 2.95, 0.1, ZT + 0.3, ZS0 - 0.5, 0.05)
-      rectOn(trim, ...front, c, 1.85, ZS0 - 2.25, ZS0 - 2.1, 0.05)
+      for (const sg of [-1, 1]) rectOn(trim, ...front, c + sg * 2.95, 0.1, ZT + 0.3, ZS0 - 0.5, 0.07)
+      rectOn(trim, ...front, c, 1.85, ZS0 - 2.25, ZS0 - 2.1, 0.07)
     }
     // white pilaster strips either side of the clock
-    for (const sg of [-1, 1]) for (const d of [2.45, 3.45]) rectOn(trim, ...front, c + sg * d, 0.14, ZT + 0.3, ZS0 - 0.4, 0.05)
+    for (const sg of [-1, 1]) for (const d of [2.45, 3.45]) rectOn(trim, ...front, c + sg * d, 0.14, ZT + 0.3, ZS0 - 0.4, 0.07)
     // the raised centre roof behind the gable
     roofX(roof, pink, X0 + 0.8, SX0, YC - 4.3, YC + 4.3, ZT + 1.0, GW + 21.6, 0.2, [false, false], 0.25)
     walls(pink, rect(X0 + 0.8, YC - 4.3, SX0, YC + 4.3), ZT - 0.5, ZT + 1.0)
@@ -575,16 +579,22 @@ function build(detail: boolean): Layer[] {
     box(brick, SX0, SY0, SX1, SY1, 0, ZW - 0.35, false, false)
     cap(brick, rect(SX0, SY0, SX1, SY1), ZW - 0.35)
     // dark glazed frieze and the coping, a little proud
-    box(roof, SX0 - 0.1, SY0 - 0.05, SX1 + 0.1, SY1 + 0.05, GW + 20.1, GW + 20.65, false, true) // its ends 0.05 proud of the wall's
-    box(roof, SX0 - 0.18, SY0, SX1 + 0.18, SY1, GW + 20.65, ZW, true, true)
+    box(roof, SX0 - 0.1, SY0 - 0.07, SX1 + 0.1, SY1 + 0.07, GW + 20.1, GW + 20.65, false, true)
+    box(roof, SX0 - 0.18, SY0 - 0.14, SX1 + 0.18, SY1 + 0.14, GW + 20.65, ZW, true, true)
     if (detail) {
       // the coping's teeth
-      for (let y = SY0 + 0.3; y < SY1 - 0.2; y += 0.6) box(roof, SX0 - 0.1, y - 0.15, SX1 + 0.1, y + 0.15, ZW, ZW + 0.3, true, false)
+      // (moved aside where a side would lie almost in a turret's face)
+      const inTurret = (y: number) => TURRETS.some((t) => [-0.15, 0.15].some((e) => Math.abs(Math.abs(y + e - t) - 0.785) < 0.06))
+      for (let y0 = SY0 + 0.3; y0 < SY1 - 0.2; y0 += 0.6) {
+        let y = y0
+        while (inTurret(y)) y += 0.05
+        box(roof, SX0 - 0.1, y - 0.15, SX1 + 0.1, y + 0.15, ZW, ZW + 0.3, true, false)
+      }
       // a row of small dark lozenges in the frieze
       for (let y = SY0 + 0.4; y < SY1 - 0.3; y += 0.8) for (const [a, b] of [[[SX0, SY1], [SX0, SY0]], [[SX1, SY0], [SX1, SY1]]] as [XY, XY][]) {
         const sg = a[1] > b[1] ? 1 : -1
         const s = sg > 0 ? SY1 - y : y - SY0
-        flatOn(brick, a, b, [[s, GW + 20.0], [s + 0.25, GW + 20.25], [s, GW + 20.5], [s - 0.25, GW + 20.25]], 0.15)
+        flatOn(brick, a, b, [[s, GW + 20.0], [s + 0.25, GW + 20.25], [s, GW + 20.5], [s - 0.25, GW + 20.25]], 0.17)
       }
     }
     // blind pointed arches with round rosettes, two between each pair of turrets,
@@ -595,16 +605,16 @@ function build(detail: boolean): Layer[] {
         const y = TURRETS[k] + f * 5.05, c = sOf(y)
         const w = 1.12, zs = GW + 18.15, r = 1.55
         if (Math.abs(y - YC) < 2.6) continue // behind the clock gable
-        flatOn(roof, a, b, pointedOutline(c, w, GW + 16.2, zs, r, detail ? 6 : 4), 0.04)
-        flatOn(brick, a, b, pointedOutline(c, w - 0.2, GW + 16.2, zs, r - 0.22, detail ? 6 : 4), 0.08)
-        discOn(win, a, b, c, GW + 18.25, 0.55, 0.11, detail ? 12 : 8)
+        flatOn(roof, a, b, pointedOutline(c, w, GW + 16.2, zs, r, detail ? 6 : 4), 0.06)
+        flatOn(brick, a, b, pointedOutline(c, w - 0.2, GW + 16.2, zs, r - 0.22, detail ? 6 : 4), 0.12)
+        discOn(win, a, b, c, GW + 18.25, 0.55, 0.18, detail ? 12 : 8)
         if (detail) {
-          discOn(brick, a, b, c, GW + 18.25, 0.14, 0.13, 6)
+          discOn(brick, a, b, c, GW + 18.25, 0.14, 0.24, 6)
           for (let q = 0; q < 6; q++) {
             const t = (q / 6) * Math.PI * 2
             const { P, n } = along(a, b)
             const z = GW + 18.25
-            face(brick, [P(c + Math.cos(t) * 0.12 - Math.sin(t) * 0.04, z + Math.sin(t) * 0.12 + Math.cos(t) * 0.04, 0.13), P(c + Math.cos(t) * 0.12 + Math.sin(t) * 0.04, z + Math.sin(t) * 0.12 - Math.cos(t) * 0.04, 0.13), P(c + Math.cos(t) * 0.5 + Math.sin(t) * 0.04, z + Math.sin(t) * 0.5 - Math.cos(t) * 0.04, 0.13), P(c + Math.cos(t) * 0.5 - Math.sin(t) * 0.04, z + Math.sin(t) * 0.5 + Math.cos(t) * 0.04, 0.13)], [n[0], n[1], 0])
+            face(brick, [P(c + Math.cos(t) * 0.12 - Math.sin(t) * 0.04, z + Math.sin(t) * 0.12 + Math.cos(t) * 0.04, 0.24), P(c + Math.cos(t) * 0.12 + Math.sin(t) * 0.04, z + Math.sin(t) * 0.12 - Math.cos(t) * 0.04, 0.24), P(c + Math.cos(t) * 0.5 + Math.sin(t) * 0.04, z + Math.sin(t) * 0.5 - Math.cos(t) * 0.04, 0.24), P(c + Math.cos(t) * 0.5 - Math.sin(t) * 0.04, z + Math.sin(t) * 0.5 + Math.cos(t) * 0.04, 0.24)], [n[0], n[1], 0])
           }
         }
       }
@@ -620,17 +630,17 @@ function build(detail: boolean): Layer[] {
       octSpire(roof, SXC, y, r + 0.1, z1, tip)
       if (detail) {
         // glazed bands and small lancets near the top
-        for (const zb of [GW + 21.4, GW + 22.0]) walls(roof, ngon(SXC, y, r + 0.03, 8), zb, zb + 0.18)
-        const ring = ngon(SXC, y, r + 0.03, 8)
+        for (const zb of [GW + 21.4, GW + 22.0]) walls(roof, ngon(SXC, y, r + 0.08, 8), zb, zb + 0.18)
+        const ring = ngon(SXC, y, r, 8)
         for (let i = 0; i < 8; i++) {
           const pa = ring[i], pb = ring[(i + 1) % 8]
           const L = Math.hypot(pb[0] - pa[0], pb[1] - pa[1])
-          flatOn(win, pa, pb, pointedOutline(L / 2, 0.14, z1 - 1.35, z1 - 0.85, 0.2, 2), 0.02)
+          flatOn(win, pa, pb, pointedOutline(L / 2, 0.14, z1 - 1.35, z1 - 0.85, 0.2, 2), 0.07)
         }
         bead(trim, SXC, y, tip + 0.15, 0.2, 6)
         box(roof, SXC - 0.03, y - 0.03, SXC + 0.03, y + 0.03, tip, tip + 0.9, true, false)
-        face(trim, [[SXC, y, tip + 0.55], [SXC, y + 0.45, tip + 0.55], [SXC, y + 0.45, tip + 0.85], [SXC, y, tip + 0.85]], [-1, 0, 0])
-        face(trim, [[SXC, y, tip + 0.55], [SXC, y, tip + 0.85], [SXC, y + 0.45, tip + 0.85], [SXC, y + 0.45, tip + 0.55]], [1, 0, 0])
+        face(trim, [[SXC, y + 0.03, tip + 0.55], [SXC, y + 0.45, tip + 0.55], [SXC, y + 0.45, tip + 0.85], [SXC, y + 0.03, tip + 0.85]], [-1, 0, 0])
+        face(trim, [[SXC, y + 0.03, tip + 0.55], [SXC, y + 0.03, tip + 0.85], [SXC, y + 0.45, tip + 0.85], [SXC, y + 0.45, tip + 0.55]], [1, 0, 0])
       } else {
         bead(trim, SXC, y, tip + 0.15, 0.22, 4)
       }
@@ -653,14 +663,14 @@ function build(detail: boolean): Layer[] {
     const rows: [number, number][] = [[4.2, 6.6], [9.0, 11.6]]
     for (const [y0, y1, x1] of houses.slice(0, 2)) {
       const e: [XY, XY] = [[x1, y0], [x1, y1]]
-      for (const c of [2.2, 4.6, 6.9, 9.2].filter((c) => c < y1 - y0 - 1.2)) for (const [z0, z1] of rows) rectOn(win, ...e, c + (y1 - y0 - 9.8 > 0 ? 0.6 : 0), 0.55, z0, z1, 0.05)
-      rectOn(win, ...e, (y1 - y0) / 2, 0.45, 13.5, 15.2, 0.05)
+      for (const c of [2.2, 4.6, 6.9, 9.2].filter((c) => c < y1 - y0 - 1.2)) for (const [z0, z1] of rows) rectOn(win, ...e, c + (y1 - y0 - 9.8 > 0 ? 0.6 : 0), 0.55, z0, z1, 0.07)
+      rectOn(win, ...e, (y1 - y0) / 2, 0.45, 13.5, 15.2, 0.07)
     }
     // H1's north side east of the north wing, H2's south side on the courtyard
     for (let x = 4.5; x < 24; x += 3.4) {
       for (const [z0, z1] of rows) {
-        rectOn(win, [25.6, 10.9], [SX1, 10.9], 25.6 - x, 0.6, z0, z1, 0.05)
-        if (x > 9.5) rectOn(win, [SX1, -12.4], [28.0, -12.4], x - SX1, 0.6, z0, z1, 0.05)
+        rectOn(win, [25.6, 10.9], [SX1, 10.9], 25.6 - x, 0.6, z0, z1, 0.07)
+        if (x > 9.5) rectOn(win, [SX1, -12.4], [28.0, -12.4], x - SX1, 0.6, z0, z1, 0.07)
       }
     }
   }
@@ -671,27 +681,27 @@ function build(detail: boolean): Layer[] {
     walls(trim, rect(NX0, NY0, NX1, NY1), 0, GW + 13.5)
     roofY(roof, trim, NX0, NX1, NY0, NY1, GW + 13.5, GW + 20.3, 0.3, [true, true], 0.25)
     // the passage through to the courtyard, at the south end
-    face(win, [[NX0 - 0.05, 11.4, GW], [NX0 - 0.05, 11.4, GW + 3.2], [NX0 - 0.05, 14.9, GW + 3.2], [NX0 - 0.05, 14.9, GW]], [-1, 0, 0])
+    face(win, [[NX0 - 0.07, 11.4, GW], [NX0 - 0.07, 11.4, GW + 3.2], [NX0 - 0.07, 14.9, GW + 3.2], [NX0 - 0.07, 14.9, GW]], [-1, 0, 0])
     const fr: [XY, XY] = [[NX0, NY1], [NX0, NY0]], bk: [XY, XY] = [[NX1, NY0], [NX1, NY1]]
     // ground floor shop glazing, three floors of windows in pairs (Bahnfrend, Rogowski)
     for (let k = 0; k < 9; k++) {
       const s = 2.6 + k * 4.75
       if (s > NY1 - NY0 - 2) break
-      rectOn(win, ...fr, s + 2.0, 1.7, GW + 0.3, GW + 3.4, 0.05)
+      rectOn(win, ...fr, s + 2.0, 1.7, GW + 0.3, GW + 3.4, 0.07)
       for (const [z0, z1] of [[GW + 4.6, GW + 7.4], [GW + 8.4, GW + 11.2]]) for (const d of [1.1, 2.9]) {
-        rectOn(win, ...fr, s + d, 0.7, z0, z1, 0.05)
-        rectOn(win, ...bk, NY1 - NY0 - (s + d), 0.7, z0 - 0.5, z1 - 0.5, 0.05)
+        rectOn(win, ...fr, s + d, 0.7, z0, z1, 0.07)
+        rectOn(win, ...bk, NY1 - NY0 - (s + d), 0.7, z0 - 0.5, z1 - 0.5, 0.07)
       }
-      rectOn(win, ...bk, NY1 - NY0 - (s + 2.0), 1.6, 1.5, 3.4, 0.05)
+      rectOn(win, ...bk, NY1 - NY0 - (s + 2.0), 1.6, 1.5, 3.4, 0.07)
     }
     // white band at the eaves
-    slabOn(trim, ...fr, -0.2, NY1 - NY0, GW + 12.9, GW + 13.5, 0.25)
+    slabOn(trim, ...fr, -0.27, NY1 - NY0, GW + 12.9, GW + 13.5, 0.2)
     // the north block (standing in the 2024 orthophoto; OSM's construction site "Haus C" overlaps it)
     parapetBlock(trim, roof, rect(-10.6, 55.4, 0.3, 62.1), GW + 18.5, 0.4)
     box(trim, -12.2, 57.6, -10.6, 60.4, 0, GW + 3.0)
     for (const [a, b] of [[[0.3, 62.1], [-10.6, 62.1]], [[-10.6, 62.1], [-10.6, 55.4]], [[0.3, 55.4], [0.3, 62.1]]] as [XY, XY][]) {
       const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      for (let s = 1.6; s < L - 1; s += 2.6) for (const z of [GW + 1.0, GW + 5.0, GW + 9.0, GW + 13.0]) rectOn(win, a, b, s, 0.6, z, z + 2.2, 0.05)
+      for (let s = 1.6; s < L - 1; s += 2.6) for (const z of [GW + 1.0, GW + 5.0, GW + 9.0, GW + 13.0]) rectOn(win, a, b, s, 0.6, z, z + 2.2, 0.07)
     }
   }
 
@@ -703,18 +713,18 @@ function build(detail: boolean): Layer[] {
     const sa: [XY, XY] = [[-14.2, -21.0], [-14.2, -33.0]]
     wallSlab(trim, ...sa, [[0, GW + 15.5], [12, GW + 15.5], [12, GW + 17.8], [9.4, GW + 17.8], [9.4, GW + 20.5], [2.6, GW + 20.5], [2.6, GW + 17.8], [0, GW + 17.8]], 0.5, -0.5)
     for (const c of [3.4, 6.0, 8.6]) {
-      for (const z of [GW + 4.4, GW + 8.2, GW + 12.0]) rectOn(win, ...sa, c, 0.6, z, z + 2.0, 0.05)
-      rectOn(win, ...sa, c, 0.5, GW + 0.9, GW + 2.9, 0.05)
+      for (const z of [GW + 4.4, GW + 8.2, GW + 12.0]) rectOn(win, ...sa, c, 0.6, z, z + 2.0, 0.07)
+      rectOn(win, ...sa, c, 0.5, GW + 0.9, GW + 2.9, 0.07)
     }
-    rectOn(win, ...sa, 6.0, 0.4, GW + 16.0, GW + 17.2, 0.05)
+    rectOn(win, ...sa, 6.0, 0.4, GW + 16.0, GW + 17.2, 0.07)
     rectOn(trim, ...sa, 10.6, 1.0, GW, GW + 3.4, 0.1)
-    rectOn(roof, ...sa, 10.6, 0.7, GW, GW + 2.8, 0.14)
+    rectOn(roof, ...sa, 10.6, 0.7, GW, GW + 2.8, 0.17)
     // SB: south of it, gabled east-west, its gable on the market
     walls(trim, rect(-14.2, -41.5, 1.5, -33.0), 0, GW + 14.0)
     roofX(tile, trim, -14.2, 1.5, -41.5, -33.0, GW + 14.0, GW + 19.7, 0.3, [true, true], 0.25)
     const sb: [XY, XY] = [[-14.2, -33.0], [-14.2, -41.5]]
-    for (const c of [1.6, 4.25, 6.9]) for (const z of [GW + 1.0, GW + 4.6, GW + 8.2, GW + 11.6]) rectOn(win, ...sb, c, 0.55, z, z + 2.0, 0.05)
-    rectOn(win, ...sb, 4.25, 0.5, GW + 15.0, GW + 16.6, 0.05)
+    for (const c of [1.6, 4.25, 6.9]) for (const z of [GW + 1.0, GW + 4.6, GW + 8.2, GW + 11.6]) rectOn(win, ...sb, c, 0.55, z, z + 2.0, 0.07)
+    rectOn(win, ...sb, 4.25, 0.5, GW + 15.0, GW + 16.6, 0.07)
     // SC: the east wing on the south street
     {
       // following the outline's slanting south side; ridge east-west (surface model)
@@ -730,14 +740,14 @@ function build(detail: boolean): Layer[] {
     box(trim, 25.3, -34.4, 30.6, -31.7, 0, GW + 10.0)
     for (const [a, b] of [[[1.3, -41.5], [24.9, -44.0]], [[25.3, -31.8], [8.5, -31.8]]] as [XY, XY][]) {
       const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      for (let s = 1.8; s < L - 1; s += 3.0) for (const z of [GW + 1.0, GW + 4.8, GW + 8.6]) rectOn(win, a, b, s, 0.6, z, z + 2.0, 0.05)
+      for (let s = 1.8; s < L - 1; s += 3.0) for (const z of [GW + 1.0, GW + 4.8, GW + 8.6]) rectOn(win, a, b, s, 0.6, z, z + 2.0, 0.07)
     }
     // the courtyard blocks
     box(trim, -4.5, -27.6, 10.4, -21.0, 0, GW + 12.8)
     box(trim, -4.9, -34.5, 8.5, -27.6, 0, GW + 6.0)
     for (const [a, b] of [[[10.4, -27.6], [10.4, -21.0]], [[-4.5, -27.6], [10.4, -27.6]]] as [XY, XY][]) {
       const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      for (let s = 1.5; s < L - 1; s += 2.8) for (const z of [GW + 7.0, GW + 10.4]) rectOn(win, a, b, s, 0.55, z, z + 1.8, 0.05)
+      for (let s = 1.5; s < L - 1; s += 2.8) for (const z of [GW + 7.0, GW + 10.4]) rectOn(win, a, b, s, 0.55, z, z + 1.8, 0.07)
     }
   }
 
