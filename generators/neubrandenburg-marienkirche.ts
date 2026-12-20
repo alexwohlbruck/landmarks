@@ -16,7 +16,7 @@
  * The north side west of the trees is not in any photo and repeats the south side.
  *
  * Simplified: the gable's traceried niches have a white ground 0.4 m behind the tracery, as the wall there is plastered; the pinnacles are
- * open right through. Tracery has fewer foils than the real one, friezes are hanging points. The fieldstone of the tower's foot, the
+ * open right through. Tracery has fewer foils than the real one, friezes are hanging points. The granite blocks of the tower's foot share the yellow terracotta;
  * doors, bell openings and the roof's vent strip share the spire's dark grey-green: six materials are the limit.
  * Left out: downpipes, the low fieldstone plinth, the trefoil heads of the window lights, the cusps, signs, lightning rods.
  * Night: floodlit as in the night photo, the tower head brightest, the roofs dark, the windows lit.
@@ -478,7 +478,7 @@ export function build(D: boolean): Mats {
     }
     /** Granite blocks of changing length, leaving the recess free. */
     function masonry(g: Face) {
-      const h = D ? 0.78 : 1.15, j = D ? 0.2 : 0.32, n = Math.round(FZ / h), H = FZ / n, mean = D ? 1.1 : 1.7
+      const h = D ? 0.78 : 1.15, j = D ? 0.12 : 0.32, n = Math.round(FZ / h), H = FZ / n, mean = D ? 1.1 : 1.7
       for (let i = 0; i < n; i++) {
         const z0 = i * H + j / 2, z1 = (i + 1) * H - j / 2, e = z1 > 14 ? Math.max(0, 1.6 * (16.7 - z0) / 2.7) : 1.6
         for (const [a, b] of e > 0.2 ? [[-TL, -e], [e, TL]] : [[-TL, TL]]) {
