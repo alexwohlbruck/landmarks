@@ -194,6 +194,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1987-0901-009,_Warnem%C3%BCnde,_Hotel_%22Neptun%22.jpg",
       "author": "Jürgen Sindermann",
       "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1983-0912-022, Warnemünde, Hotel \"Neptun\", Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1983-0912-022,_Warnem%C3%BCnde,_Hotel_%22Neptun%22,_Park.jpg",
+      "author": "Mellahn",
+      "license": "CC BY-SA 3.0 de"
     }
   ],
   "file": "models/rostock-hotel-neptun.glb",
