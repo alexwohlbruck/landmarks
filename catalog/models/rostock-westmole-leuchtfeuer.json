@@ -11,7 +11,7 @@
     "maritime"
   ],
   "reviewStatus": "unreviewed",
-  "description": "The green and white steel pier-head light on the Warnemünde west pier (1998), marking the starboard side of the entrance to the Warnow.",
+  "description": "The green and white steel pier-head light on the Warnemünde west pier (1985, moved to the new pier head in 1998), marking the starboard side of the entrance to the Warnow.",
   "credits": [
     {
       "name": "Malte Hilpert",
@@ -93,6 +93,12 @@
       "url": "https://de.wikipedia.org/wiki/Molenfeuer_Warnem%C3%BCnde",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Molenfeuer West und Ost Warnemünde",
+      "url": "https://commons.wikimedia.org/wiki/File:Molenfeuer_West_und_Ost_Warnem%C3%BCnde.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
     }
   ],
   "file": "models/rostock-westmole-leuchtfeuer.glb",

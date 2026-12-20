@@ -1,0 +1,14 @@
+{
+  "id": "rostock-ostmole-leuchtfeuer",
+  "name": "Molenfeuer Ostmole",
+  "model": "rostock-ostmole-leuchtfeuer",
+  "place": "rostock",
+  "lng": 12.0911054,
+  "lat": 54.1870675,
+  "bearing": 292,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/710730223"
+  ]
+}
