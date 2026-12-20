@@ -5,10 +5,11 @@
  * Writes two levels of detail in the same frame:
  * - models/rostock-kroepeliner-tor.glb, the low model;
  * - models/rostock-kroepeliner-tor.detail.glb, drawn from zoom 17: the
- *   paired lancets of the top arcade each on its own with brick heads, the
- *   openings of the dark frieze, the gables' crenellations, brick rings
- *   round the roundels and the passage, the windows inside the city side's
- *   lancets, the corner pinnacles' stepped tops, the spire's ball and vane.
+ *   stepped orders of the niches and great arches, brick ribs round lancets
+ *   and roundels, the griffin in relief, the tile copings with their teeth,
+ *   the glazed friezes as rows of little piers, spouts, putlog holes and
+ *   loopholes, window bars and sills, the corner dragons, the drum's seams,
+ *   ridge tiles, the weather vane.
  *
  * Map frame: x along the passage (ENE, 69.4 degrees: the city side, at the
  * west end of Kröpeliner Straße, faces +x; the field side faces -x),
@@ -22,16 +23,19 @@
  * brick than the dark brown brick above (de.wikipedia).
  *
  * Identity, in order: the tall plain square brick shaft, red below and dark
- * brown above; the top stage over a dark frieze, with a white blind arcade
- * of paired lancets on every side, a stepped gable rising in the middle of
- * each side to a crenellated top with a big white roundel, slim corner
- * pinnacles and red tile roofs between; the slender green copper spire on
- * an octagonal drum over the crossing; on the city side the two great
- * white blind arches (three lancets and a roundel above, two lancets and a
- * roundel below, flanked by tall lancets); on the field side the white
- * pointed niche with the griffin, the roundels, the row of three white
- * pointed panels and two white rectangles; the pointed passage arch, now
- * glazed.
+ * brown above; the top stage over a glazed ledge and frieze, with a stepped
+ * gable on every side between low corner parapets: on the two street fronts
+ * four white pointed niches with paired lancets under a big white roundel,
+ * on the two side fronts three tall lancets under a roundel and a pair under
+ * a small roundel either side; red tile roofs crossing between the gables;
+ * the slender green copper spire on an octagonal drum over the crossing; on
+ * the city side the two great sunk arches (a white field with three lancets
+ * and a huge roundel above, a brick field with two white lancets and a
+ * roundel below, flanked by tall niches with windows) between green
+ * rainwater pipes; on the field side the white pointed niche with the
+ * griffin, round which the string course steps up, the roundels, the row of
+ * three white leaf-shaped panels and two white rectangles; the pointed
+ * passage arch, now glazed.
  *
  * Evidence
  *  - OSM (© OpenStreetMap contributors, ODbL): outline way/144151649
@@ -74,6 +78,12 @@
  *    Sahnestueck1966m, "Kröpeliner Tor HRO.JPG", CC BY-SA 3.0,
  *      https://commons.wikimedia.org/wiki/File:Kr%C3%B6peliner_Tor_HRO.JPG
  *      (city side, closer);
+ *    Digr, "DE Rostock KropelinerTor.JPG", CC BY 3.0,
+ *      https://commons.wikimedia.org/wiki/File:DE_Rostock_KropelinerTor.JPG
+ *      (city and south sides: both great arches down to the sill);
+ *    Oriol Sastre, "Kroepeliner Tor Rostock 20190808 01.jpg", CC BY-SA 4.0,
+ *      https://commons.wikimedia.org/wiki/File:Kroepeliner_Tor_Rostock_20190808_01.jpg
+ *      (the north side, frontal from below: its windows and gable);
  *    Moahim, "2019 - Kröpeliner Straße und Kröpeliner Tor am Abend.jpg",
  *      CC BY-SA 4.0,
  *      https://commons.wikimedia.org/wiki/File:2019_-_Kr%C3%B6peliner_Stra%C3%9Fe_und_Kr%C3%B6peliner_Tor_am_Abend.jpg
@@ -85,29 +95,34 @@
  *    1905; under scaffolding since 2025 (the model shows it without).
  *
  * Measured (Rabich 5290, 35 px per metre at the face): passage 4.2 m wide,
- * apex 4.1; string courses 11.0 and 16.9; frieze 27.2-28.6; corner
- * sections to 30.6; lancet arcade to 32.9; gable shoulders 33.8; gable
- * tops 37.3; roundels 3.1 m across, centred 34.95; pinnacles to 35.6;
- * griffin niche 3.1 m wide, 12.9-17.9; field-side roundels 1.1 m at 15.3;
- * spire drum 2.5 m across. The spire stands about 5 m behind the face, so
- * its heights are scaled up by 1.07 for the camera's distance: tip 50.3,
- * ball 51.0, vane to 53.6, against the published 54.
- * City side (RaBoe 002, oblique and from below, scaled between the passage
- * apex and the frieze): upper great arch 17.7-26.6, 6.7 m wide; lower
- * arch 6.4-15.6, 3.6 m wide; flanking lancets 8.7-15.8.
+ * apex 4.2; glazed string course 16.9; frieze 27.5-28.2, ledge 28.3; corner
+ * parapets 30.5; niches 28.8-33.0; gable shoulders 33.65, 7.6 wide; gable
+ * tops 37.2, 4.2 wide; roundels 3.2 m across, centred 34.9; griffin niche
+ * 3.0 m wide, 12.9-17.8; field-side roundels 1.1 m at 15.3. The spire stands
+ * about 5 m behind the face, so its heights are scaled up by 1.07 for the
+ * camera's distance: foot 40.3, tip 50.3, ball 51.0, rod to the published 54.
+ * The thin stepped edges at the sides of that photo are the side gables seen
+ * end on, not corner pinnacles (Kraft 36031 and Rabich 5298 show the corners
+ * from both sides).
+ * Side fronts: gables from Rabich 5298 (89 px per metre), windows from
+ * Sastre 01 (north) and Kraft 36031
+ * (south, put back into elevation).
+ * City side (Sahnestueck1966m, 81 px per metre, and RaBoe 002, 50 px per
+ * metre): upper arch 17.1-26.7, 6.3 m wide, roundel 3.8 m; lower arch
+ * 6.2-15.4, 3.2 m wide; flanking niches 8.6-15.8, 5.1 m apart.
  *
- * Estimated: the side faces' small windows and white panels (oblique photos
- * only), the side gables' widths (scaled from the field side's), the cross
- * roofs' pitch and ridge height (DOM and the red slopes seen between
- * gables and pinnacles), the lancet count on the side gables (three).
+ * Estimated: the depths of all niches (from the shadows in the city-side
+ * photos), the gables' thickness, the cross roofs' pitch (ridge 36.2 from the
+ * red slopes seen between the gables), the rows of putlog holes (regular
+ * here, four of about seven), the north side below 11 m (shown plain).
  *
- * Left out: the griffin relief in its niche (pale on a pale ground, too
- * low in contrast to read), the putlog holes of the lost wall-walk, the
- * clock hands, the modern doors' framing.
+ * Left out: the clock hands' stumps, the wall ties, the arms in the lower
+ * roundel, the skylights low on the roofs.
  *
  * Doubts: the city side's lower stage below 6 m (no clear licensed photo
- * past the crowds); the roofs between the gables are drawn as a cross of
- * saddle roofs over a low hipped roof.
+ * past the crowds; the plinth of boulders is carried round from the other
+ * sides). Six materials leave no near-black for the glazed courses, which
+ * are drawn as relief in the brown brick.
  *
  * Night: floodlit (Moahim 2019): brick, plaster and patina carry
  * _FLOODLIGHT; the glazed passage and the windows are `window`.
@@ -117,232 +132,446 @@
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import {
-  archRing, archRows, backBand, ball, band, bandSlab, chamfered, faceAt, faceBox, fp, loft, octagon, panel, poly, prism, rect, at,
-  tunnel, wallWithHole, writeModel, type Face, type Mat, type Rows, type XY,
+  archOut, archRib, archRing, archRows, at, backBand, ball, band, bandSlab, chamfered, closedBox, course, discRib, discRows, faceAt, faceBox, fp,
+  holedWall, loft, niche, octagon, panel, poly, prism, raised, rect, rim, segRows, tunnel, writeModel, type Face, type Mat, type Rows, type XY,
 } from './rostock-steintor'
 
-const HX = 4.84, HY = 5.6 // half-sizes: along the passage, across it
-const SC1 = 11.0, SC2 = 16.9 // string courses
-const FR0 = 27.2, FR1 = 28.6 // the dark frieze
-const CS = 30.6 // corner sections' top
-const GSH = 33.8, GT = 37.3 // gable shoulders, gable tops
-const PIN = 35.6 // pinnacles
-const RIDGE = 34.7
-const DRUM0 = 34.0, DRUM1 = 39.9, TIP = 50.3
+const HX = 4.84, HY = 5.6 // half-sizes of the shaft: along the passage, across it
+const RED = 10.4 // red brick below, brown above
+const SC = 16.9 // the glazed string course
+const LEDGE = 28.3 // the glazed ledge under the top stage
+const SET = 0.15 // the top stage stands back this far
+const CS = 30.5, GSH = 33.65, GT = 37.2 // corner parapets, gable shoulders, gable tops
+const TH = 0.6 // gable thickness
+const EAVES = 30.42, RIDGE = 36.2
+const DRUM0 = 33.5, DRUM1 = 40.2, TIP = 50.3
 
-/** A disc as rows. */
-function discRows(uc: number, zc: number, r: number, n: number): Rows {
-  const rows: Rows = []
-  for (let i = 0; i <= n; i++) {
-    const t = -Math.PI / 2 + (Math.PI * i) / n
-    const h = r * Math.cos(t)
-    rows.push([uc - h, uc + h, zc + r * Math.sin(t)])
-  }
-  return rows
-}
+/** A rectangle as rows. */
+const box = (u0: number, u1: number, z0: number, z1: number): Rows => [[u0, u1, z0], [u0, u1, z1]]
+/** The leaf-shaped panels: a pointed arch drawn in at its foot. */
+const leaf = (u: number, z: number): Rows => [[u - 0.42, u + 0.42, z], [u - 0.5, u + 0.5, z + 0.28], [u - 0.34, u + 0.34, z + 0.66], [u, u, z + 0.98]]
 
-/** A ring between two discs, flat. */
-function discRing(p: Part, f: Face, uc: number, zc: number, r0: number, r1: number, n: number, off: number) {
+/** The griffin of 1905 on the field side, as convex pieces read off the frontal photo (pixels of a 3x crop). */
+const GRIFFIN: number[][][] = [
+  [[598, 505], [645, 470], [700, 488], [706, 560], [692, 640], [640, 652], [600, 570]],
+  [[622, 428], [670, 415], [690, 440], [695, 500], [640, 500], [626, 462]],
+  [[590, 462], [630, 438], [637, 470]],
+  [[640, 630], [700, 630], [737, 690], [700, 722], [650, 700]],
+  [[698, 700], [737, 690], [730, 772], [693, 772]],
+  [[600, 660], [650, 645], [662, 700], [620, 735], [596, 700]],
+  [[558, 704], [600, 690], [622, 735], [572, 737]],
+  [[600, 515], [612, 568], [562, 522], [543, 490], [558, 484]],
+  [[600, 600], [628, 628], [550, 662], [533, 638]],
+  [[690, 488], [755, 428], [768, 450], [702, 522]],
+  [[700, 514], [786, 478], [792, 502], [706, 542]],
+  [[705, 534], [792, 540], [786, 562], [705, 564]],
+  [[700, 560], [757, 600], [742, 614], [694, 592]],
+  [[700, 605], [748, 676], [736, 694], [688, 645]],
+  [[733, 692], [748, 678], [778, 612], [764, 604]],
+  [[760, 618], [797, 608], [790, 652], [770, 650]],
+  [[598, 365], [717, 365], [717, 393], [598, 393]],
+  [[603, 335], [622, 335], [622, 367], [603, 367]],
+  [[632, 335], [650, 335], [650, 367], [632, 367]],
+  [[653, 308], [664, 308], [664, 367], [653, 367]],
+  [[668, 335], [686, 335], [686, 367], [668, 367]],
+  [[694, 335], [712, 335], [712, 367], [694, 367]],
+]
+
+/** A convex piece of relief with sloping edges, `w` wider at its foot. */
+function embossed(p: Part, f: Face, pts: XY[], d0: number, d1: number, w: number) {
+  const n = pts.length
+  const area = pts.reduce((t, a, i) => t + a[0] * pts[(i + 1) % n][1] - a[1] * pts[(i + 1) % n][0], 0)
+  const ring = area < 0 ? [...pts].reverse() : pts // counter-clockwise seen from outside
+  panel(p, f, ring, d1)
+  const out = ring.map((b, i): XY => {
+    const a = ring[(i + n - 1) % n], c = ring[(i + 1) % n]
+    const e = (q: XY, r: XY): XY => { const l = Math.hypot(r[0] - q[0], r[1] - q[1]); return [(r[1] - q[1]) / l, (q[0] - r[0]) / l] }
+    const g = e(a, b), h = e(b, c), k = Math.hypot(g[0] + h[0], g[1] + h[1]) || 1
+    return [b[0] + (w * (g[0] + h[0])) / k, b[1] + (w * (g[1] + h[1])) / k]
+  })
   for (let i = 0; i < n; i++) {
-    const a = (2 * Math.PI * i) / n, b = (2 * Math.PI * (i + 1)) / n
-    const P = (r: number, t: number): XY => [uc + r * Math.cos(t), zc + r * Math.sin(t)]
-    panel(p, f, [P(r0, a), P(r1, a), P(r1, b), P(r0, b)], off)
+    const j = (i + 1) % n
+    poly(p, [fp(f, ...out[i], d0), fp(f, ...out[j], d0), fp(f, ...ring[j], d1), fp(f, ...ring[i], d1)])
   }
 }
 
 export function build(detail: boolean): Mat[] {
   const red = new Part(), dark = new Part(), white = new Part(), tile = new Part(), green = new Part(), win = new Part()
-  const seg = detail ? 8 : 5
+  const D = detail
   const E = faceAt(HX, 0, 1, 0), W = faceAt(-HX, 0, -1, 0), N = faceAt(0, HY, 0, 1), S = faceAt(0, -HY, 0, -1)
-  const half = (f: Face) => (f === E || f === W ? HY : HX) // half-width of a face
   const faces = [E, W, N, S]
+  const half = (f: Face) => (f === E || f === W ? HY : HX) // half-width of a shaft face
 
-  // --- the shaft ------------------------------------------------------------------
-  const hole = archRows(0, 2.1, 0, 1.8, 0.55, seg)
-  for (const f of faces) {
-    const h = half(f)
-    if (f === E || f === W) {
-      wallWithHole(red, f, -h, h, 0, f === E ? 6.4 : SC1, hole)
-      if (f === E) {
-        // the great arch's dark field lies flush between the red brick either side
-        panel(red, f, [[-h, 6.4], [-1.8, 6.4], [-1.8, SC1], [-h, SC1]], 0)
-        panel(dark, f, [[-1.8, 6.4], [1.8, 6.4], [1.8, SC1], [-1.8, SC1]], 0)
-        panel(red, f, [[1.8, 6.4], [h, 6.4], [h, SC1], [1.8, SC1]], 0)
-      }
-      tunnel(red, f, hole, 0, -0.7)
-      band(win, f, hole, -0.7)
-      if (detail) {
-        archRing(dark, f, 0, 2.1, 2.62, 0, 1.8, 0.55, 8, 0.06)
-        faceBox(white, f, -0.05, 0.05, 0, 4.0, -0.62, -0.7) // the glazed screen's middle post
-      }
-    } else panel(red, f, [[-h, 0], [h, 0], [h, SC1], [-h, SC1]], 0)
-    panel(dark, f, [[-h, SC1], [h, SC1], [h, FR0], [-h, FR0]], 0)
-    // string courses, a little proud
-    // (on the city side the white lancets run through the lower one, as in the photos)
-    for (const [u0, u1] of f === E ? [[-h - 0.12, -3.55], [-2.55, -1.8], [1.8, 2.55], [3.55, h + 0.12]] : [[-h - 0.12, h + 0.12]]) faceBox(dark, f, u0, u1, SC1 - 0.12, SC1 + 0.12, 0.12, -0.05)
-    faceBox(dark, f, -h - 0.12, h + 0.12, SC2 - 0.12, SC2 + 0.12, 0.12, -0.05)
-  }
-  // the dark frieze, standing out all round, and the top stage's walls
-  prism(dark, chamfered(0, 0, HX + 0.22, HY + 0.22, 0.12), FR0, FR1, true, true)
-  prism(dark, rect(-HX, HX, -HY, HY), FR1, CS, false)
+  // Openings of each face, collected first, then cut into its wall in one go.
+  type Cut = { hole: Rows; depth: number; back: Part; side?: Part; rise?: number; bars?: boolean }
+  const cuts = new Map<Face, Cut[]>(faces.map((f) => [f, []]))
+  const cut = (f: Face, hole: Rows, depth: number, back: Part, o: Partial<Cut> = {}) => cuts.get(f)!.push({ hole, depth, back, ...o })
+  const small = D ? 5 : 2
 
-  // --- the top stage: arcade, gables, pinnacles, roofs ---------------------------------
-  for (const f of faces) {
-    const h = half(f)
-    const long = f === E || f === W
-    const gw = long ? 3.4 : 2.8, tw = long ? 2.1 : 2.0
-    // the gable, rising in the face's middle
-    const gRows: Rows = [[-gw, gw, CS], [-gw, gw, GSH], [-tw, tw, GSH], [-tw, tw, GT]]
-    bandSlab(dark, f, gRows, -0.85, 0)
-    backBand(dark, f, gRows, -0.85)
-    faceBox(dark, f, -gw - 0.05, gw + 0.05, GSH - 0.12, GSH + 0.05, 0.12, -0.9) // its shoulder ledge
-    backBand(dark, f, [[-gw - 0.05, gw + 0.05, GSH - 0.12], [-gw - 0.05, gw + 0.05, GSH + 0.05]], -0.9)
-    // the roundel
-    band(white, f, discRows(0, 34.95, 1.56, detail ? 14 : 10), 0.06)
-    if (detail) {
-      discRing(dark, f, 0, 34.95, 1.56, 1.8, 20, 0.12)
-      for (let u = -tw + 0.2; u < tw - 0.1; u += 0.52) {
-        faceBox(dark, f, u, u + 0.26, GT, GT + 0.3, 0, -0.85)
-        backBand(dark, f, [[u, u + 0.26, GT], [u, u + 0.26, GT + 0.3]], -0.85) // the merlon's back
-      }
+  // --- what is cut into the shaft: field side -------------------------------------
+  const pass = archRows(0, 2.12, 0, 1.95, 0.55, D ? 10 : 5)
+  for (const f of [W, E]) cut(f, pass, 0.7, win, { side: red })
+  for (const s of [-1, 1]) {
+    cut(W, s < 0 ? box(-5.27, -3.64, 5.97, 9.27) : box(3.6, 5.2, 5.97, 9.27), 0.1, white)
+    cut(W, archRows(s * 2.87, 0.28, 8.1, 9.12, 0.5, small), 0.25, win)
+    cut(W, discRows(s * 3.87, 15.28, 0.54, D ? 12 : 8), 0.12, white)
+    cut(W, archRows(s * 2.28, 0.27, 19.15, 19.9, 0.5, small), 0.25, win)
+    if (D) {
+      cut(W, box(s * 2.53 - 0.08, s * 2.53 + 0.08, 14.95, 15.85), 0.3, dark)
+      cut(W, box(s * 2.36 - 0.08, s * 2.36 + 0.08, 11.1, 11.9), 0.3, dark)
     }
-    // the corner sections' cornice
-    for (const s of [-1, 1]) faceBox(dark, f, s < 0 ? -h - 0.05 : gw, s < 0 ? -gw : h + 0.05, CS - 0.15, CS + 0.05, 0.1, -0.6)
-    // the arcade: pairs of lancets in pointed arches across the gable, single small ones at the corners
-    const n = long ? 4 : 3
-    const span = 2 * gw - 0.4, cell = span / n
-    for (let i = 0; i < n; i++) {
-      const uc = -gw + 0.2 + cell * (i + 0.5), aw = cell / 2 - 0.12
-      const rise = aw * Math.sqrt(3)
-      const zs = 32.9 - rise
-      band(white, f, archRows(uc, aw, 28.85, zs, 1, seg), 0.06)
-      if (!detail) {
-        faceBox(dark, f, uc - 0.11, uc + 0.11, 28.85, zs + 0.25, 0.12, 0)
-      } else {
-        // two lancets with brick heads, a brick pier between them
-        const lw = aw / 2 - 0.08
-        for (const d of [-1, 1]) {
-          const lc = uc + d * (aw / 2 + 0.02)
-          archRing(dark, f, lc, lw, lw + 0.09, 28.85, zs - 0.2, 1, 5, 0.12)
-          if (i === 1 && d === 1 && long) band(win, f, archRows(lc, lw * 0.55, 29.0, 30.0, 0.5, 4), 0.12)
+  }
+  for (const u of [-3.9, 0, 3.9]) cut(W, leaf(u, 18.52), 0.1, white)
+  cut(W, archRows(0, 0.31, 11.15, 11.95, 0.5, small), 0.3, win)
+  cut(W, segRows(0, 0.56, 22.16, 23.82, 0.26, small), 0.35, win, { bars: true })
+  // the griffin's niche
+  cut(W, archRows(0, 1.52, 12.9, 16.0, 0.616, D ? 9 : 5), 0.16, white)
+
+  // --- city side: two great blind arches, two tall niches ---------------------------
+  const UP = { hw: 3.15, z0: 17.1, zs: 22.05, k: 0.794 }, LOW = { hw: 1.62, z0: 6.16, zs: 12.8, k: 0.9 }
+  // the great arches are stepped: an outer order first, the inner one cut behind it
+  const order = D ? 0.14 : 0
+  const great = (a: typeof UP, seg: number, rise: number, depth: number) => {
+    const inner = archRows(0, a.hw, a.z0, a.zs, a.k, seg)
+    if (!order) return { hole: inner, inner, depth, rise }
+    return { hole: archOut(0, a.hw, order, a.z0, a.zs, a.k, seg), inner, depth, rise }
+  }
+  const up = great(UP, D ? 12 : 6, 0.3, 0.45), low = great(LOW, D ? 9 : 5, 0.28, 0.3)
+  for (const s of [-1, 1]) {
+    cut(E, archRows(s * 2.55, 0.48, 8.6, 14.85, 1.2, small), 0.28, white, { rise: 0.15 })
+    cut(E, leaf(s * 4.08, 18.42), 0.1, white)
+  }
+
+  // --- north and south sides, read off Sastre's and Kraft's photos ---------------------
+  // a stair runs up inside: its windows sit left of the middle on the north, right of it on the south
+  for (const f of [N, S]) {
+    const s = f === S ? 1 : -1
+    cut(f, segRows(0, 0.58, 22.2, 23.85, 0.25, small), 0.35, win, { bars: true })
+    cut(f, archRows(s * 1.4, 0.3, 18.9, 19.75, 0.5, small), 0.25, win)
+    cut(f, archRows(s * 1.4, 0.3, 15.0, 15.75, 0.5, small), 0.25, win)
+    if (f === S) {
+      cut(f, archRows(-2.4, 0.35, 11.2, 12.2, 0.5, small), 0.3, win)
+      cut(f, archRows(0.4, 0.24, 8.7, 9.4, 0.5, small), 0.25, win)
+    }
+    if (D) for (const [u, z] of [[-2 * s, 19.3], [-2 * s, 15.05], f === S ? [-0.3, 11.1] : [-1.15, 11.1], f === S ? [1.75, 11.1] : [1.15, 11.1]])
+      cut(f, box(u - 0.08, u + 0.08, z, z + 0.85), 0.3, dark)
+  }
+
+  // the three (two on the sides) spouts in the frieze, the rows of putlog holes
+  const spouts = (f: Face) => (f === E || f === W ? [-2.75, 0, 2.75] : [-1.75, 1.75])
+  if (D) for (const f of faces) {
+    const h = half(f)
+    for (const u of spouts(f)) cut(f, box(u - 0.23, u + 0.23, 27.62, 28.12), 0.35, dark)
+    const taken = [...cuts.get(f)!.map((c) => c.hole), ...(f === E ? [up.hole, low.hole] : [])]
+    const clear = (u: number, z: number) => taken.every((r) => {
+      const a = Math.min(...r.map((q) => q[0])), b = Math.max(...r.map((q) => q[1]))
+      return u + 0.4 < a || u - 0.4 > b || z + 0.45 < r[0][2] || z - 0.25 > r[r.length - 1][2]
+    }) && !(f === E && Math.abs(Math.abs(u) - 4.72) < 0.35) && !(f === W && Math.abs(u) < 2.1 && z > 12.5 && z < 18.6)
+    const n = f === E || f === W ? 8 : 6
+    for (const z of [9.9, 13.6, 21.7, 25.4]) for (let i = 0; i < n; i++) {
+      const u = -h + 0.6 + ((2 * h - 1.2) * i) / (n - 1)
+      if (clear(u, z)) cut(f, box(u - 0.11, u + 0.11, z, z + 0.2), 0.2, dark)
+    }
+  }
+
+  // --- the shaft's walls ---------------------------------------------------------------
+  for (const f of faces) {
+    const h = half(f), list = cuts.get(f)!
+    const holes = [...list.map((c) => c.hole), ...(f === E ? [up.hole, low.hole] : [])]
+    const over = (a: number, b: number) => holes.filter((r) => r[0][2] < b && r[r.length - 1][2] > a)
+    holedWall(red, f, box(-h, h, 0, RED), over(0, RED))
+    // the brown brick in bands, so that each band is cut only by its own openings
+    const zs = [RED, 14.2, SC - 0.12, 18, 21, 24.6, LEDGE]
+    for (let i = 0; i + 1 < zs.length; i++) holedWall(dark, f, box(-h, h, zs[i], zs[i + 1]), over(zs[i], zs[i + 1]))
+    for (const c of list) {
+      niche(c.side ?? (c.hole[c.hole.length - 1][2] < RED ? red : dark), f, c.hole, 0, -c.depth, c.rise ?? 0)
+      band(c.back, f, c.hole, -c.depth)
+      if (c.bars) {
+        // the big windows' frames
+        const [a, b, z] = c.hole[0]
+        faceBox(dark, f, -0.05, 0.05, z, c.hole[c.hole.length - 1][2] - 0.02, -c.depth + 0.1, -c.depth)
+        if (D) faceBox(dark, f, a, b, z + 0.95, z + 1.05, -c.depth + 0.1, -c.depth)
+      }
+      if (D && c.back === win && c.hole !== pass) faceBox(dark, f, c.hole[0][0] - 0.08, c.hole[0][1] + 0.08, c.hole[0][2] - 0.12, c.hole[0][2], 0.07, 0)
+    }
+    // plinth of boulders, string courses
+    if (f === E || f === W) for (const s of [-1, 1]) faceBox(dark, f, s < 0 ? -h - 0.07 : 2.12, s < 0 ? -2.12 : h + 0.07, 0, 0.58, 0.07, 0, false)
+    else faceBox(dark, f, -h - 0.07, h + 0.07, 0, 0.58, 0.07, 0, false)
+    if (f !== E) course(dark, f, -h, h, 10.95, 11.02, 11.08, 0.06, true, true)
+    if (f === W) {
+      course(dark, f, -h, -1.66, SC - 0.12, SC, SC + 0.16, 0.14, true)
+      course(dark, f, 1.66, h, SC - 0.12, SC, SC + 0.16, 0.14, false, true)
+    } else course(dark, f, -h, h, SC - 0.12, SC, SC + 0.16, 0.14, true, true)
+    // the ledge under the top stage, sloping back to it
+    course(dark, f, -h, h, LEDGE - 0.12, LEDGE, LEDGE + 0.42, 0.12, true, true, -SET)
+    if (D) {
+      // the glazed tracery friezes under both, as a row of little piers
+      const piers = (z0: number, z1: number, from: number, skip: (u: number) => boolean) => {
+        const n = Math.round((2 * (h - from)) / 0.5)
+        for (let i = 0; i <= n; i++) {
+          const u = -h + from + ((2 * (h - from)) * i) / n
+          if (!skip(u)) faceBox(dark, f, u - 0.09, u + 0.09, z0, z1, 0.08, 0)
         }
-        faceBox(dark, f, uc - 0.1, uc + 0.1, 28.85, zs + 0.45, 0.12, 0)
+        faceBox(dark, f, -h + from - 0.09, h - from + 0.09, z1 - 0.1, z1, 0.1, 0)
       }
-    }
-    for (const s of [-1, 1]) {
-      const c0 = s * (gw + (h - gw) / 2)
-      for (const d of [-0.32, 0.32]) {
-        band(white, f, archRows(c0 + d, 0.22, 28.85, 30.0, 1, 4), 0.06)
-        if (detail) archRing(dark, f, c0 + d, 0.22, 0.3, 28.85, 30.0, 1, 4, 0.12)
-      }
+      piers(27.5, LEDGE - 0.12, 0.75, (u) => spouts(f).some((q) => Math.abs(u - q) < 0.33))
+      if (f === W) for (const s of [-1, 1]) for (let i = 0; i < 7; i++) faceBox(dark, f, s * (2.1 + i * 0.5) - 0.09, s * (2.1 + i * 0.5) + 0.09, 16.25, SC - 0.12, 0.08, 0)
+      else piers(16.25, SC - 0.12, 0.3, (u) => f === E && Math.abs(Math.abs(u) - 4.72) < 0.22)
     }
   }
-  // the frieze's openings
-  if (detail) for (const f of faces) {
-    const h = half(f)
-    for (let u = -h + 0.6; u < h - 0.3; u += 1.05) panel(win, f, [[u, 27.45], [u + 0.42, 27.45], [u + 0.42, 27.95], [u, 27.95]], 0.28)
-  }
-  // corner pinnacles
-  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
-    const cx = sx * (HX - 0.36), cy = sy * (HY - 0.36)
-    prism(dark, chamfered(cx, cy, 0.38, 0.38, 0.06), CS, PIN, true)
-    if (detail) {
-      prism(dark, chamfered(cx, cy, 0.26, 0.26, 0.05), PIN, PIN + 0.35, true)
-      prism(dark, chamfered(cx, cy, 0.14, 0.14, 0.03), PIN + 0.35, PIN + 0.65, true)
-    } else prism(dark, chamfered(cx, cy, 0.24, 0.24, 0.05), PIN, PIN + 0.45, true)
-  }
-  // roofs: a low hip over the whole stage, a cross of saddle roofs behind the gables
-  loft(tile, [at(rect(-HX + 0.1, HX - 0.1, -HY + 0.1, HY - 0.1), CS - 0.1), at(rect(-0.3, 0.3, -0.3, 0.3), 34.2)])
-  poly(tile, at(rect(-0.3, 0.3, -0.3, 0.3), 34.2), [0, 0, 1])
-  {
-    const e = 31.0
-    // ridge along x (behind the E and W gables), along y (behind N and S)
-    const xr = HX - 0.8, yw = 3.25
-    const yr = HY - 0.8, xw = 2.7
-    const quad = (a: V3, b: V3, c: V3, d: V3) => poly(tile, [a, b, c, d])
-    quad([-xr, -yw, e], [xr, -yw, e], [xr, 0, RIDGE], [-xr, 0, RIDGE])
-    quad([xr, yw, e], [-xr, yw, e], [-xr, 0, RIDGE], [xr, 0, RIDGE])
-    quad([xw, -yr, e], [xw, yr, e], [0, yr, RIDGE], [0, -yr, RIDGE])
-    quad([-xw, yr, e], [-xw, -yr, e], [0, -yr, RIDGE], [0, yr, RIDGE])
+  // passage arches and their glazed screens
+  for (const f of [W, E]) {
+    archRib(dark, f, 0, 2.12, 0.42, 1.95, 0.55, D ? 10 : 5, 0, 0.06)
+    const pl = -0.7
+    faceBox(dark, f, -2.1, 2.1, 2.22, 2.34, pl + 0.12, pl)
+    for (const u of [-1.3, 1.3]) faceBox(dark, f, u - 0.06, u + 0.06, 0, D ? 3.4 : 2.22, pl + 0.12, pl)
+    if (D) faceBox(dark, f, -0.06, 0.06, 0, 2.22, pl + 0.12, pl)
   }
 
-  // --- the spire --------------------------------------------------------------------------
-  prism(green, octagon(0, 0, 1.2), DRUM0, DRUM1, false)
-  prism(green, octagon(0, 0, 1.38), DRUM1, DRUM1 + 0.3, true, true)
-  {
-    const rings: V3[][] = [at(octagon(0, 0, 1.12), DRUM1 + 0.3)]
-    if (detail) rings.push(at(octagon(0, 0, 0.92), DRUM1 + 0.9))
-    rings.push(at(octagon(0, 0, 0.72), DRUM1 + 2.0))
-    if (detail) rings.push(at(octagon(0, 0, 0.45), DRUM1 + 5.5))
-    rings.push(at(octagon(0, 0, 0.06), TIP))
-    loft(green, rings)
-    poly(green, at(octagon(0, 0, 0.06), TIP), [0, 0, 1])
-    prism(green, octagon(0, 0, 0.05), TIP, TIP + 3.3, true)
-    ball(green, 0, 0, TIP + 0.7, detail ? 0.3 : 0.36, detail ? 10 : 6)
-    if (detail) {
-      // the weather vane: a griffin-like flag broadside to the passage
-      // a thin closed plate, its inner end inside the rod
-      const vane = faceAt(0, 0, 0, -1), vr: Rows = [[0, 0.9, TIP + 2.2], [0, 0.9, TIP + 2.9]]
-      bandSlab(green, vane, vr, -0.02, 0.02, true)
-      backBand(green, vane, vr, -0.02)
-    }
-  }
-
-  // --- the field side (-x) ----------------------------------------------------------------
+  // --- field side, in relief ---------------------------------------------------------------
   {
     const f = W
-    for (const s of [-1, 1]) {
-      panel(white, f, s < 0 ? [[-5.25, 5.9], [-3.62, 5.9], [-3.62, 9.2], [-5.25, 9.2]] : [[3.62, 5.9], [5.25, 5.9], [5.25, 9.2], [3.62, 9.2]], 0.06)
-      band(win, f, archRows(s * 3.2, 0.3, 7.9, 9.1, 0.5, 4), 0.06)
-      band(white, f, discRows(s * 3.85, 15.3, 0.55, detail ? 10 : 8), 0.06)
-      if (detail) discRing(dark, f, s * 3.85, 15.3, 0.55, 0.7, 14, 0.12)
-      band(win, f, archRows(s * 2.3, 0.25, 19.2, 19.95, 0.5, 4), 0.06)
+    // the glazed moulding steps up round the niche
+    for (const s of [-1, 1]) faceBox(dark, f, s * 1.76 - 0.1, s * 1.76 + 0.1, SC - 0.12, 18.36, 0.14, 0)
+    faceBox(dark, f, -1.86, 1.86, 18.17, 18.37, 0.15, 0)
+    course(dark, f, -1.62, 1.62, 12.66, 12.76, 12.9, 0.12)
+    // corbel frieze under the two white panels
+    course(red, f, -5.35, 5.35, 5.78, 5.88, 5.96, 0.1)
+    if (D) {
+      for (let i = 0; i < 22; i++) faceBox(red, f, -5.2 + i * 0.4952 - 0.1, -5.2 + i * 0.4952 + 0.1, 5.52, 5.78, 0.07, 0)
+      archRib(dark, f, 0, 1.52, 0.18, 16.0, 0.616, 9, 0, 0.06, 12.9)
+      for (const s of [-1, 1]) discRib(dark, f, s * 3.87, 15.28, 0.54, 0.14, 16, 0, 0.06)
+      // the griffin under its crown, standing out of the plaster, in a raised border
+      const pts = (q: number[][]): XY[] => q.map(([x, y]) => [(420 + x / 3 - 639.7) / 34.9, (718 - y / 3) / 35.2])
+      for (const q of GRIFFIN) embossed(white, f, pts(q), -0.16, -0.07, 0.05)
+      archRib(white, f, 0, 1.37, 0.14, 16.0, 0.65, 9, -0.16, -0.1, 12.9)
     }
-    band(win, f, archRows(0, 0.32, 11.4, 12.0, 0.5, 4), 0.06)
-    // the griffin niche in its brick frame
-    bandSlab(dark, f, archRows(0, 1.72, 12.75, 16.1, 0.6, seg), 0, 0.13, true)
-    band(white, f, archRows(0, 1.43, 12.95, 16.15, 0.6, seg), 0.19)
-    faceBox(dark, f, -1.95, 1.95, 17.95, 18.25, 0.16, -0.05)
-    for (const s of [-1, 1]) faceBox(dark, f, s * 1.95 - 0.15, s * 1.95 + 0.15, 16.6, 18.25, 0.16, -0.05)
-    // three white pointed panels
-    for (const u of [-3.9, 0, 3.9]) band(white, f, archRows(u, 0.5, 18.62, 18.62, 1, 5), 0.06)
-    band(win, f, archRows(0, 0.55, 22.2, 23.55, 0.5, seg), 0.06)
-    if (detail) archRing(dark, f, 0, 0.55, 0.75, 22.2, 23.55, 0.5, 8, 0.12)
   }
 
-  // --- the city side (+x) -----------------------------------------------------------------
+  // --- city side, in relief -------------------------------------------------------------------
   {
-    const f = E
-    faceBox(dark, f, -HY - 0.08, HY + 0.08, 6.0, 6.2, 0.1, -0.05)
-    // lower great arch: two white lancets and a roundel in a dark field (drawn with the wall)
-    for (const d of [-0.78, 0.78]) {
-      band(white, f, archRows(d, 0.55, 6.6, 12.65, 1, seg), 0.06)
-      if (detail) band(win, f, archRows(d, 0.22, 8.6, 11.6, 0.5, 4), 0.12)
+    const f = E, n = D ? 8 : 4
+    for (const g of [up, low]) {
+      const p = dark, d = order ? 0.16 : 0
+      if (order) {
+        niche(p, f, g.hole, 0, -d)
+        holedWall(p, f, g.hole, [g.inner], -d)
+      }
+      niche(p, f, g.inner, -d, -d - g.depth, g.rise)
+      if (g === up) band(white, f, g.inner, -d - g.depth)
     }
-    band(white, f, discRows(0, 14.55, 0.6, detail ? 10 : 8), 0.06)
-    // flanking tall lancets, each with a window
+    if (D) {
+      archRib(dark, f, 0, UP.hw + order, 0.4, UP.zs, UP.k, 12, 0, 0.05)
+      archRib(dark, f, 0, LOW.hw + order, 0.2, LOW.zs, LOW.k, 9, 0, 0.05)
+    }
+    // upper arch: piers, three lancets and the great roundel as brick ribs on the white field
+    const b = -(order ? 0.16 : 0) - 0.45, r = b + 0.2
     for (const s of [-1, 1]) {
-      band(white, f, archRows(s * 3.05, 0.5, 8.7, 14.95, 1, seg), 0.06)
-      band(win, f, archRows(s * 3.05, 0.28, 10.0, 12.6, 0.5, 4), 0.12)
+      bandSlab(dark, f, [[s * 1.1 - 0.25, s * 1.1 + 0.25, UP.z0 + 0.1], [s * 1.1 - 0.25, s * 1.1 + 0.25, 21.6]], b, r)
+      if (D) archRib(dark, f, s * 2.24, 0.87, 0.12, 22.1, 0.9, n, b, r)
+      else archRing(dark, f, s * 2.24, 0.87, 0.99, 22.1, 22.1, 0.9, n, b + 0.07)
+      // the two windows
+      const w = archRows(s * 2.24, 0.2, 18.95, 19.8, 0.5, small)
+      band(win, f, w, b + 0.06)
+      if (D) archRib(white, f, s * 2.24, 0.2, 0.08, 19.8, 0.5, 4, b, b + 0.12, 18.95)
     }
-    // upper great arch: three lancets and a big roundel
-    for (const u of [-2.2, 0, 2.2]) {
-      band(white, f, archRows(u, 0.88, 17.7, 22.25, 1, seg), 0.06)
-      if (detail && u !== 0) band(win, f, archRows(u, 0.25, 19.6, 21.0, 0.5, 4), 0.12)
+    if (D) {
+      archRib(dark, f, 0, 0.84, 0.12, 21.6, 0.5, n, b, r)
+      discRib(dark, f, 0, 24.46, 1.92, 0.13, 28, b, r)
+    } else {
+      archRing(dark, f, 0, 0.84, 0.96, 21.6, 21.6, 0.5, n, b + 0.07)
+      for (let i = 0; i < 16; i++) {
+        const P = (q: number, k: number): XY => [q * Math.cos((Math.PI * k) / 8), 24.46 + q * Math.sin((Math.PI * k) / 8)]
+        panel(dark, f, [P(1.92, i), P(2.06, i), P(2.06, i + 1), P(1.92, i + 1)], b + 0.07)
+      }
     }
-    band(white, f, discRows(0, 24.95, 1.5, detail ? 14 : 10), 0.06)
-    if (detail) discRing(dark, f, 0, 24.95, 1.5, 1.7, 20, 0.12) // clear of the middle lancet's tip
+    // lower arch: a brick field with two white lancets and a roundel sunk into it
+    const c = -(order ? 0.16 : 0) - 0.3, e = c - 0.16
+    const lan = [-0.75, 0.75].map((u) => archRows(u, 0.58, LOW.z0 + 0.28, 13.0, 0.85, D ? 6 : 4)), ro = discRows(0, 14.72, 0.66, D ? 12 : 8)
+    holedWall(dark, f, low.inner, [...lan, ro], c)
+    for (const q of [...lan, ro]) {
+      niche(dark, f, q, c, e)
+      band(white, f, q, e)
+    }
+    for (const s of [-1, 1]) {
+      const u = s * 0.75
+      band(win, f, box(u - 0.2, u + 0.2, 11.45, 12.7), e + 0.06)
+      for (const d of [-0.28, 0.28]) band(win, f, box(u + d - 0.17, u + d + 0.17, 6.75, 7.75), e + 0.06)
+      // tall niches: a window between two plastered panels
+      const v = s * 2.55, g = -0.28
+      band(win, f, archRows(v, 0.42, 10.62, 13.1, 0.5, small), g + 0.06)
+      faceBox(dark, f, v - 0.48, v + 0.48, 10.4, 10.62, g + 0.2, g)
+      if (D) {
+        archRib(dark, f, v, 0.42, 0.06, 13.1, 0.5, 5, g, g + 0.12, 10.62)
+        faceBox(dark, f, v - 0.05, v + 0.05, 10.62, 13.4, g + 0.12, g)
+        faceBox(dark, f, v - 0.42, v + 0.42, 12.0, 12.1, g + 0.12, g)
+        course(dark, f, v - 0.6, v + 0.6, 8.3, 8.42, 8.58, 0.12)
+      }
+    }
+    // the glazed sill under the lower arch
+    course(dark, f, -1.8, 1.8, 5.8, 5.92, 6.15, 0.2)
+    if (D) {
+      for (let i = 0; i < 7; i++) faceBox(dark, f, -1.5 + i * 0.5 - 0.09, -1.5 + i * 0.5 + 0.09, 5.5, 5.8, 0.1, 0)
+      for (const s of [-1, 1]) {
+        course(dark, f, s < 0 ? -4.3 : 2.05, s < 0 ? -2.05 : 4.3, 6.2, 6.28, 6.34, 0.07)
+        // the painted shutters' red foot
+        raised(tile, f, [[s * 4.08 - 0.42, 18.42], [s * 4.08 + 0.42, 18.42], [s * 4.08 + 0.5, 18.7], [s * 4.08 - 0.46, 18.6]], -0.1, -0.03)
+      }
+    }
+    // green rainwater pipes from the ledge to the street
+    for (const s of [-1, 1]) {
+      faceBox(green, f, s * 4.72 - 0.09, s * 4.72 + 0.09, 0.25, 28.0, 0.24, 0)
+      bandSlab(green, f, [[s * 4.72 - 0.12, s * 4.72 + 0.12, 27.95], [s * 4.72 - 0.24, s * 4.72 + 0.24, 28.2], [s * 4.72 - 0.24, s * 4.72 + 0.24, 28.62]], -0.2, 0.36, true)
+    }
   }
 
-  // --- the side faces (estimated) --------------------------------------------------------------
-  for (const f of [N, S]) {
-    band(win, f, archRows(0, 0.45, 22.2, 23.35, 0.5, 5), 0.06)
-    for (const s of [-1, 1]) {
-      band(win, f, archRows(s * 2.0, 0.25, 19.2, 19.95, 0.5, 4), 0.06)
-      band(white, f, archRows(s * 2.9, 0.45, 18.62, 18.62, 1, 5), 0.06)
-      band(win, f, archRows(s * 2.6, 0.28, 7.5, 8.3, 0.5, 4), 0.06)
+  // --- the top stage: four stepped gables between corner parapets ------------------------------
+  const TX = HX - SET, TY = HY - SET
+  const tops: Face[] = [faceAt(TX, 0, 1, 0), faceAt(-TX, 0, -1, 0), faceAt(0, TY, 0, 1), faceAt(0, -TY, 0, -1)]
+  tops.forEach((f, ix) => {
+    const long = ix < 2, H = long ? TY : TX
+    const gw = long ? 3.82 : 3.2, tw = long ? 2.11 : 1.62
+    const rows: Rows = [[-H, H, 28.6], [-H, H, CS], [-gw, gw, CS], [-gw, gw, GSH], [-tw, tw, GSH], [-tw, tw, GT]]
+    const holes: Rows[] = [], B = 28.76
+    const sunk = (hole: Rows, depth: number, side = dark) => {
+      holes.push(hole)
+      niche(side, f, hole, 0, -depth)
+      band(white, f, hole, -depth)
     }
-    band(win, f, archRows(0, 0.3, 13.0, 13.8, 0.5, 4), 0.06)
+    if (long) {
+      // four pointed niches, each with a pair of lancets, the middle ones taller
+      ;[-2.64, -0.88, 0.88, 2.64].forEach((u, i) => {
+        const zs = i === 1 || i === 2 ? 32.0 : 31.57, k = 0.85, hw = 0.67, seg = D ? 6 : 3
+        const inner = archRows(u, hw, B, zs, k, seg), b = D ? -0.3 : -0.2
+        if (D) {
+          const outer = archOut(u, hw, 0.1, B, zs, k, seg)
+          holes.push(outer)
+          niche(dark, f, outer, 0, -0.12)
+          holedWall(dark, f, outer, [inner], -0.12)
+          niche(dark, f, inner, -0.12, b)
+        } else {
+          holes.push(inner)
+          niche(dark, f, inner, 0, b)
+        }
+        band(white, f, inner, b)
+        const ls = zs - 0.33
+        bandSlab(dark, f, box(u - 0.08, u + 0.08, B, ls + 0.12), b, b + 0.15)
+        for (const s of [-1, 1]) {
+          if (D) archRib(dark, f, u + s * 0.33, 0.25, 0.1, ls, 0.8, 5, b, b + 0.15)
+          else archRing(dark, f, u + s * 0.33, 0.25, 0.36, ls, ls, 0.8, 2, b + 0.07)
+        }
+        // the loading door: field side in the second niche, city side in the third
+        if (ix === 0 ? i === 2 : i === 1) {
+          const v = u + (ix === 0 ? -0.33 : 0.33)
+          band(win, f, archRows(v, 0.25, 29.2, 30.4, 0.5, 4), b + 0.07)
+          faceBox(dark, f, v - 0.25, v + 0.25, 29.05, 29.2, b + 0.13, b)
+        }
+      })
+      for (const s of [-1, 1]) for (const d of [3.96, 4.58]) sunk(archRows(s * d, 0.24, B, 29.47, 0.8, small), 0.15)
+      sunk(discRows(0, 34.86, 1.58, D ? 16 : 10), 0.2)
+      if (D) discRib(dark, f, 0, 34.86, 1.58, 0.15, 28, 0, 0.06)
+    } else {
+      // three tall lancets under a roundel, a pair under a small roundel either side, one in each corner
+      for (const u of [-0.81, 0, 0.81]) sunk(archRows(u, 0.3, B, 33.8, 0.8, small), 0.2)
+      const v = ix === 3 ? -0.81 : 0
+      band(win, f, archRows(v, 0.28, 29.55, 30.6, 0.5, 4), -0.13)
+      faceBox(dark, f, v - 0.3, v + 0.3, 29.38, 29.55, -0.07, -0.2)
+      sunk(discRows(0, 35.6, 1.07, D ? 14 : 10), 0.2)
+      if (D) discRib(dark, f, 0, 35.6, 1.07, 0.13, 24, 0, 0.06)
+      for (const s of [-1, 1]) {
+        for (const d of [1.97, 2.6]) sunk(archRows(s * d, 0.23, B, 31.8, 0.8, small), 0.18)
+        sunk(discRows(s * 2.28, 32.95, 0.54, D ? 12 : 8), 0.18)
+        if (D) discRib(dark, f, s * 2.28, 32.95, 0.54, 0.1, 16, 0, 0.06)
+        sunk(archRows(s * 3.6, 0.23, B, 29.6, 0.8, small), 0.15)
+      }
+    }
+    holedWall(dark, f, rows, holes)
+    rim(dark, f, rows.slice(1), -TH, 0)
+    backBand(dark, f, [[-H, H, 30.2], ...rows.slice(1)], -TH)
+    // copings of tile on every step
+    const cope = (u0: number, u1: number, z: number) => {
+      closedBox(dark, f, u0, u1, z - 0.04, z + 0.1, 0.09, -TH - 0.07)
+      if (!D) return
+      const n = Math.max(2, Math.round((u1 - u0) / 0.4))
+      for (let i = 0; i < n; i++) {
+        const u = u0 + ((u1 - u0) * (i + 0.5)) / n
+        closedBox(dark, f, u - 0.1, u + 0.1, z + 0.1, z + 0.22, 0.09, -TH - 0.07)
+        faceBox(dark, f, u - 0.07, u + 0.07, z - 0.2, z - 0.04, 0.07, 0)
+      }
+    }
+    cope(-tw - 0.08, tw + 0.08, GT)
+    for (const s of [-1, 1]) {
+      cope(s < 0 ? -gw - 0.08 : tw, s < 0 ? -tw : gw + 0.08, GSH)
+      cope(s < 0 ? -H - 0.08 : gw, s < 0 ? -gw : H + 0.08, CS)
+    }
+  })
+  if (D) {
+    // wrought dragons leaning out from the ledge's corners
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      const f = faceAt(sx * HX, sy * HY, sx * Math.SQRT1_2, sy * Math.SQRT1_2)
+      faceBox(dark, f, -0.06, 0.06, LEDGE - 0.02, LEDGE + 0.1, 0.8, -0.1)
+      closedBox(dark, f, -0.07, 0.07, LEDGE + 0.1, LEDGE + 0.32, 0.82, 0.5)
+    }
+  }
+
+  // --- roofs: two crossing saddles behind the gables, flat gutters in the corners ------------------
+  {
+    const X0 = 3.25, Y0 = 3.86, X1 = TX - TH + 0.1, Y1 = TY - TH + 0.1
+    const C: V3 = [0, 0, RIDGE]
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      const V: V3 = [sx * X0, sy * Y0, EAVES]
+      const up: V3 = [0, 0, 1]
+      const face = (pts: V3[], nx: number, ny: number, k: number) => {
+        const l = Math.hypot(1, k)
+        poly(tile, pts, [(nx * k) / l, (ny * k) / l, 1 / l])
+      }
+      face([C, V, [sx * X0, sy * Y1, EAVES], [0, sy * Y1, RIDGE]], sx, 0, (RIDGE - EAVES) / X0)
+      face([C, [sx * X1, 0, RIDGE], [sx * X1, sy * Y0, EAVES], V], 0, sy, (RIDGE - EAVES) / Y0)
+      poly(tile, [V, [sx * X1, sy * Y0, EAVES], [sx * X1, sy * Y1, EAVES], [sx * X0, sy * Y1, EAVES]], up)
+    }
+    if (D) {
+      prism(tile, rect(-0.12, 0.12, -Y1, Y1), RIDGE - 0.12, RIDGE + 0.1, true, true)
+      prism(tile, rect(-X1, X1, -0.12, 0.12), RIDGE - 0.12, RIDGE + 0.1, true, true)
+    }
+  }
+
+  // --- the spire ----------------------------------------------------------------------------------
+  prism(green, octagon(0, 0, 1.15), DRUM0, DRUM1, false)
+  prism(green, octagon(0, 0, 1.42), DRUM1, DRUM1 + 0.16, false, true)
+  if (D) {
+    prism(green, octagon(0, 0, 1.24), DRUM1 - 0.18, DRUM1, false, true)
+    // the drum's corner seams
+    for (let i = 0; i < 8; i++) {
+      const a = Math.PI / 8 + (Math.PI * i) / 4, R = 1.15 / Math.cos(Math.PI / 8)
+      const f = faceAt(R * Math.cos(a) * 0.97, R * Math.sin(a) * 0.97, Math.cos(a), Math.sin(a))
+      faceBox(green, f, -0.05, 0.05, DRUM0, DRUM1 - 0.1, 0.1, 0)
+    }
+  }
+  {
+    const rings: V3[][] = [at(octagon(0, 0, 1.42), DRUM1 + 0.16)]
+    if (D) rings.push(at(octagon(0, 0, 1.2), DRUM1 + 0.6))
+    rings.push(at(octagon(0, 0, 1.0), DRUM1 + 1.3), at(octagon(0, 0, 0.76), DRUM1 + 3.5))
+    if (D) rings.push(at(octagon(0, 0, 0.48), DRUM1 + 6.6))
+    rings.push(at(octagon(0, 0, 0.1), TIP - 0.5))
+    loft(green, rings)
+    poly(green, at(octagon(0, 0, 0.1), TIP - 0.5), [0, 0, 1])
+    prism(green, octagon(0, 0, 0.05), TIP - 0.5, TIP + 3.7, true)
+    ball(green, 0, 0, TIP + 0.7, D ? 0.32 : 0.36, D ? 12 : 6)
+    if (D) {
+      prism(green, octagon(0, 0, 0.16), TIP - 0.6, TIP - 0.45, true, true)
+      // the weather vane: a griffin striding, a thin closed plate
+      const v = faceAt(0, 0, 0, -1), z = TIP + 2.3
+      const plate = (pts: XY[]) => {
+        raised(green, v, pts, -0.03, 0.03)
+        raised(green, faceAt(0, 0, 0, 1), pts.map(([a, b]) => [-a, b]), -0.03, 0.03)
+      }
+      plate([[-0.3, z + 0.1], [0.35, z + 0.15], [0.4, z + 0.42], [-0.2, z + 0.45]]) // body
+      plate([[0.3, z + 0.35], [0.5, z + 0.3], [0.72, z + 0.6], [0.5, z + 0.78]]) // neck and beak
+      plate([[-0.1, z + 0.4], [0.2, z + 0.4], [-0.15, z + 0.95], [-0.35, z + 0.8]]) // wing
+      plate([[-0.28, z + 0.25], [-0.22, z + 0.42], [-0.7, z + 0.55], [-0.75, z + 0.4]]) // tail
+      plate([[0.22, z - 0.2], [0.36, z - 0.2], [0.36, z + 0.2], [0.16, z + 0.2]])
+      plate([[-0.34, z - 0.2], [-0.2, z - 0.2], [-0.1, z + 0.2], [-0.3, z + 0.2]])
+    }
   }
 
   const flood = (k: number) => (_p: V3, n: V3) => (n[2] > 0.7 ? 0.3 * k : k)

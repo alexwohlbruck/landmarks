@@ -14,7 +14,7 @@
     "museum"
   ],
   "reviewStatus": "unreviewed",
-  "description": "The Kröpeliner Tor at the west end of Kröpeliner Straße: Rostock's Brick Gothic gate tower of about 1270, raised around 1400 to 54 m, with white blind arches, four gables with roundels, corner pinnacles and a green copper spire.",
+  "description": "The Kröpeliner Tor at the west end of Kröpeliner Straße: Rostock's Brick Gothic gate tower of about 1270, raised around 1400 to 54 m, with white blind arches, four stepped gables with roundels, a pale griffin relief and a green copper spire.",
   "credits": [
     {
       "name": "Malte Hilpert",
@@ -113,6 +113,18 @@
       "title": "Kröpeliner Tor (German Wikipedia)",
       "url": "https://de.wikipedia.org/wiki/Kr%C3%B6peliner_Tor",
       "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DE Rostock KropelinerTor",
+      "url": "https://commons.wikimedia.org/wiki/File:DE_Rostock_KropelinerTor.JPG",
+      "author": "Digr",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kroepeliner Tor Rostock 20190808 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kroepeliner_Tor_Rostock_20190808_01.jpg",
+      "author": "Oriol Sastre",
       "license": "CC BY-SA 4.0"
     }
   ]
