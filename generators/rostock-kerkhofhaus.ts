@@ -137,9 +137,9 @@ function build(detail: boolean): Layer[] {
     // its windows (estimated past the first bay): two storeys, three bays
     for (const s of [2.6, 5.6, 8.6]) {
       for (const [z0, z1] of [[GW + 1.3, GW + 3.6], [GW + 4.8, GW + 6.9]] as [number, number][]) {
-        rectOn(glaze, SW, SE, s, 0.62, z0 - 0.12, z1 + 0.12, 0.03)
-        if (detail) for (const d of [-0.27, 0.27]) rectOn(win, SW, SE, s + d, 0.22, z0, z1, 0.06)
-        else rectOn(win, SW, SE, s, 0.52, z0, z1, 0.06)
+        rectOn(glaze, SW, SE, s, 0.62, z0 - 0.12, z1 + 0.12, 0.06)
+        if (detail) for (const d of [-0.27, 0.27]) rectOn(win, SW, SE, s + d, 0.22, z0, z1, 0.12)
+        else rectOn(win, SW, SE, s, 0.52, z0, z1, 0.12)
       }
     }
   }
@@ -188,7 +188,7 @@ function build(detail: boolean): Layer[] {
     for (const sg of h1 ? [-1, 1] : [1]) {
       // the top step's coping runs right across; the others start inside the next riser
       const a = h1 ? C + sg * (h1 - 0.03) : C - (h + 0.05), b = C + sg * (h + 0.05)
-      slabOn(glaze, NW, SW, Math.min(a, b), Math.max(a, b), GW + z, GW + z + 0.18, 0.12, -0.5, true, false)
+      slabOn(glaze, NW, SW, Math.min(a, b), Math.max(a, b), GW + z, GW + z + 0.18, 0.12, -0.5, true, true)
       if (detail) {
         // saw-tooth: little brick teeth along each step top
         const n = Math.max(1, Math.round(Math.abs(b - a) / 0.42))
@@ -226,21 +226,21 @@ function build(detail: boolean): Layer[] {
     const zs = n.top - n.hw
     if (zs > GW + 8.7) {
       // the niche field in a darker brick tone, its arch head ringed in pale ceramic
-      archOn(light, NW, SW, n.c, n.hw + 0.1, zs, zs, 0.03, detail ? 10 : 6)
+      archBand(light, NW, SW, n.c, n.hw + 0.1, n.hw, zs, zs, 0.06, detail ? 10 : 6)
       archOn(roof, NW, SW, n.c, n.hw, GW + 8.7, zs, 0.06, detail ? 10 : 6)
     }
     for (let r = 0; r < n.rows; r++) {
       const [z0, z1] = rows[r]
       if (GW + z1 > zs) continue
       if (detail && n.hw > 0.6) {
-        for (const d of [-0.32, 0.32]) archOn(win, NW, SW, n.c + d, 0.17, GW + z0, GW + z1 - 0.17, 0.09, 5)
+        for (const d of [-0.32, 0.32]) archOn(win, NW, SW, n.c + d, 0.17, GW + z0, GW + z1 - 0.17, 0.12, 5)
       } else if (detail) {
-        for (const d of [-n.hw * 0.45, n.hw * 0.45]) archOn(win, NW, SW, n.c + d, Math.min(0.15, n.hw * 0.35), GW + z0, GW + z1 - 0.15, 0.09, 5)
-      } else rectOn(win, NW, SW, n.c, Math.min(0.36, n.hw * 0.6), GW + z0, GW + z1, 0.09)
+        for (const d of [-n.hw * 0.45, n.hw * 0.45]) archOn(win, NW, SW, n.c + d, Math.min(0.15, n.hw * 0.35), GW + z0, GW + z1 - 0.15, 0.12, 5)
+      } else rectOn(win, NW, SW, n.c, Math.min(0.36, n.hw * 0.6), GW + z0, GW + z1, 0.12)
     }
     if (detail && n.hw > 0.6) {
       // the wide middle niche is two lancets with a strip between
-      slabOn(brick, NW, SW, n.c - 0.06, n.c + 0.06, GW + 8.7, zs, 0.1)
+      slabOn(brick, NW, SW, n.c - 0.06, n.c + 0.06, GW + 8.7, zs, 0.12)
       for (let z = GW + 9.0; z < zs; z += 0.55) bead(light, ...on(G, n.c, z, 0.12), 0.06, 5)
     }
   }
@@ -248,56 +248,49 @@ function build(detail: boolean): Layer[] {
   // the glazed frieze at the gable's foot
   slabOn(light, NW, SW, 0, GL, GW + 8.0, GW + 8.6, 0.1)
   slabOn(glaze, NW, SW, 0, GL, GW + 7.92, GW + 8.0, 0.12)
-  if (detail) for (let s = 0.45; s < GL; s += 0.62) discOn(glaze, NW, SW, s, GW + 8.3, 0.2, 0.13, 8)
+  if (detail) for (let s = 0.45; s < GL - 0.25; s += 0.62) discOn(glaze, NW, SW, s, GW + 8.3, 0.2, 0.16, 8)
 
   // ---- upper floor: three pairs of round-arched windows under hood arches
   for (const c of [2.52, 5.24, 8.03]) {
-    archOn(glaze, NW, SW, c, 1.08, GW + 5.5, GW + 6.85, 0.03, detail ? 12 : 8)
-    archOn(brick, NW, SW, c, 0.98, GW + 5.5, GW + 6.85, 0.06, detail ? 12 : 8)
+    archBand(glaze, NW, SW, c, 1.08, 0.98, GW + 5.5, GW + 6.85, 0.06, detail ? 12 : 8)
     for (const d of [-0.42, 0.42]) {
-      archOn(glaze, NW, SW, c + d, 0.36, GW + 5.6, GW + 6.86, 0.09, 6)
+      archOn(glaze, NW, SW, c + d, 0.36, GW + 5.6, GW + 6.86, 0.06, 6)
       archOn(win, NW, SW, c + d, 0.29, GW + 5.68, GW + 6.86, 0.12, 6)
-      if (detail) rectOn(glaze, NW, SW, c + d, 0.29, GW + 6.3, GW + 6.36, 0.15)
+      if (detail) rectOn(glaze, NW, SW, c + d, 0.29, GW + 6.3, GW + 6.36, 0.18)
     }
-    if (detail) rectOn(glaze, NW, SW, c, 0.05, GW + 5.68, GW + 7.1, 0.15)
+    if (detail) rectOn(glaze, NW, SW, c, 0.05, GW + 5.68, GW + 7.1, 0.12)
     slabOn(glaze, NW, SW, c - 0.95, c + 0.95, GW + 5.3, GW + 5.55, 0.12)
   }
   for (const s of [0.67, 3.86, 6.64, 9.62]) {
-    discOn(light, NW, SW, s, GW + 6.1, 0.34, 0.06, detail ? 14 : 10)
-    if (detail) discOn(glaze, NW, SW, s, GW + 6.1, 0.16, 0.09, 8)
+    discOn(light, NW, SW, s, GW + 6.1, 0.34, 0.12, detail ? 14 : 10)
+    if (detail) discOn(glaze, NW, SW, s, GW + 6.1, 0.16, 0.18, 8)
   }
 
   // ---- ground floor: portal and two big windows
   {
     const c = 5.58
     // the moulded rings of the portal, glazed and plain courses
-    archOn(glaze, NW, SW, c, 1.78, 0, GW + 2.33, 0.03, detail ? 14 : 10)
-    archOn(brick, NW, SW, c, 1.6, 0, GW + 2.33, 0.06, detail ? 14 : 10)
+    archBand(glaze, NW, SW, c, 1.78, 1.6, 0, GW + 2.33, 0.06, detail ? 14 : 10)
+    if (detail) archBand(glaze, NW, SW, c, 1.42, 1.24, 0, GW + 2.33, 0.06, 14)
+    archOn(roof, NW, SW, c, 1.0, GW, GW + 2.42, 0.06, detail ? 12 : 8)
     if (detail) {
-      archOn(glaze, NW, SW, c, 1.42, 0, GW + 2.33, 0.09, 14)
-      archOn(brick, NW, SW, c, 1.24, 0, GW + 2.33, 0.12, 14)
-    }
-    archOn(roof, NW, SW, c, 1.0, GW, GW + 2.42, 0.15, detail ? 12 : 8)
-    if (detail) {
-      rectOn(glaze, NW, SW, c, 0.03, GW, GW + 3.3, 0.18)
-      for (const d of [-0.5, 0.5]) for (const [z0, z1] of [[0.3, 1.5], [1.75, 2.9]]) rectOn(glaze, NW, SW, c + d, 0.34, GW + z0, GW + z1, 0.18)
+      rectOn(glaze, NW, SW, c, 0.03, GW, GW + 3.3, 0.12)
+      for (const d of [-0.5, 0.5]) for (const [z0, z1] of [[0.3, 1.5], [1.75, 2.9]]) rectOn(glaze, NW, SW, c + d, 0.34, GW + z0, GW + z1, 0.12)
       // the monogram tablet over the portal
-      archOn(light, NW, SW, c, 0.32, GW + 4.3, GW + 4.75, 0.05, 8)
-      rectOn(glaze, NW, SW, c, 0.08, GW + 4.4, GW + 4.85, 0.08)
+      archOn(light, NW, SW, c, 0.32, GW + 4.3, GW + 4.75, 0.06, 8)
+      rectOn(glaze, NW, SW, c, 0.08, GW + 4.4, GW + 4.85, 0.12)
     }
     for (const [cw, hw, z0] of [[2.23, 1.13, 1.38], [8.73, 0.92, 1.53]] as [number, number, number][]) {
-      rectOn(glaze, NW, SW, cw, hw, GW + z0 - 0.1, GW + 4.1, 0.04)
+      rectOn(glaze, NW, SW, cw, hw, GW + z0 - 0.1, GW + 4.1, 0.06)
       if (detail) {
         const n = hw > 1 ? 3 : 2
         for (let k = 0; k < n; k++) {
           const w = (2 * hw - 0.24) / n
           const s0 = cw - hw + 0.12 + k * w
-          rectOn(win, NW, SW, s0 + w / 2, w / 2 - 0.06, GW + z0, GW + 2.95, 0.07)
-          rectOn(win, NW, SW, s0 + w / 2, w / 2 - 0.06, GW + 3.1, GW + 3.95, 0.07)
+          rectOn(win, NW, SW, s0 + w / 2, w / 2 - 0.06, GW + z0, GW + 2.95, 0.12)
+          rectOn(win, NW, SW, s0 + w / 2, w / 2 - 0.06, GW + 3.1, GW + 3.95, 0.12)
         }
-        // relieving arch above
-        archOn(brick, NW, SW, cw, hw + 0.1, GW + 4.1, GW + 4.1, 0.05, 8)
-      } else rectOn(win, NW, SW, cw, hw - 0.12, GW + z0, GW + 3.95, 0.07)
+      } else rectOn(win, NW, SW, cw, hw - 0.12, GW + z0, GW + 3.95, 0.12)
     }
   }
 
@@ -309,6 +302,14 @@ function build(detail: boolean): Layer[] {
     { part: plaster, material: finish('kerkhof-plaster', 0xaeb0a0) },
     { part: win, material: PALETTE.window },
   ]
+}
+
+/** A round-arched band on wall a→b between two half-widths: the arch ring from springline zs, and its jambs down to z0. */
+function archBand(p: Part, a: XY, b: XY, c: number, hwOut: number, hwIn: number, z0: number, zs: number, out: number, seg: number) {
+  const { P, n } = along(a, b), N: V3 = [n[0], n[1], 0]
+  const at = (hw: number, k: number): V3 => P(c + hw * Math.cos((k / seg) * Math.PI), zs + hw * Math.sin((k / seg) * Math.PI), out)
+  for (let k = 0; k < seg; k++) face(p, [at(hwIn, k), at(hwOut, k), at(hwOut, k + 1), at(hwIn, k + 1)], N)
+  if (zs > z0) for (const sg of [-1, 1]) rectOn(p, a, b, c + (sg * (hwOut + hwIn)) / 2, (hwOut - hwIn) / 2, z0, zs, out)
 }
 
 /** A point on wall `w`, s along it, `out` in front, as bead arguments. */

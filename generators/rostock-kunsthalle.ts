@@ -139,17 +139,22 @@ function rooflight(white: Part, glass: Part | null, cx: number, cy: number, alon
   const k = (zr - zc) / (w / 2)
   for (const s of [-1, 1]) {
     const n: V3 = alongX ? [0, s, 1 / k] : [s, 0, 1 / k]
-    poly(white, [P(a0, s * w / 2, zc), P(a1, s * w / 2, zc), P(a1, 0, zr), P(a0, 0, zr)], n)
+    const q = (a: number, f: number) => P(a, s * (w / 2) * (1 - f), zc + (zr - zc) * f)
+    const strip = (p: Part, b0: number, b1: number, f0: number, f1: number) => poly(p, [q(b0, f0), q(b1, f0), q(b1, f1), q(b0, f1)], n)
     if (glass && s === (alongX ? 1 : -1)) {
+      // the panes lie in the slope itself, the white drawn round them
       const m = Math.max(1, Math.round(l / 2)), pw = (l - 0.4) / m
+      strip(white, a0, a1, 0, 0.25)
+      strip(white, a0, a1, 0.85, 1)
+      let from = a0
       for (let i = 0; i < m; i++) {
         const b0 = a0 + 0.2 + pw * i + 0.15, b1 = a0 + 0.2 + pw * (i + 1) - 0.15
-        // 3 cm out along the slope's normal, clear of the white slope under it
-        const nl = Math.hypot(1, 1 / k), o = 0.03 / nl
-        const q = (a: number, f: number) => P(a + 0, s * (w / 2) * (1 - f) + s * o, zc + (zr - zc) * f + o / k)
-        poly(glass, [q(b0, 0.25), q(b1, 0.25), q(b1, 0.85), q(b0, 0.85)], n)
+        strip(white, from, b0, 0.25, 0.85)
+        strip(glass, b0, b1, 0.25, 0.85)
+        from = b1
       }
-    }
+      strip(white, from, a1, 0.25, 0.85)
+    } else strip(white, a0, a1, 0, 1)
   }
 }
 
@@ -161,8 +166,8 @@ function panels(p: Part, f: Face, u0: number, u1: number, n: number, w: number, 
 /** Mullions (frame) across a glazed run u0..u1 every `step`, z0..z1. */
 function mullions(p: Part, f: Face, u0: number, u1: number, step: number, z0: number, z1: number) {
   const n = Math.max(1, Math.round((u1 - u0) / step))
-  for (let i = 0; i <= n; i++) { const u = u0 + ((u1 - u0) * i) / n; faceBox(p, f, u - 0.06, u + 0.06, z0, z1, 0.09, 0.0, false) }
-  faceBox(p, f, u0, u1, z1 - 0.1, z1, 0.09, 0.0, false)
+  for (let i = 0; i <= n; i++) { const u = u0 + ((u1 - u0) * i) / n; faceBox(p, f, u - 0.06, u + 0.06, z0, z1, 0.12, 0.0, false) }
+  faceBox(p, f, u0, u1, z1 - 0.1, z1, 0.12, 0.0, false)
 }
 
 export function build(detail: boolean): Mat[] {
@@ -185,19 +190,19 @@ export function build(detail: boolean): Mat[] {
   {
     const S = F.S, gz = g(10)
     for (const u of [2.0, 4.2, 6.4, 8.6, 10.8, 13.0, 15.2, 17.4]) {
-      panel(win, S.f, rect(u - 0.5, u + 0.5, gz + 1.0, gz + 2.6), 0.07)
-      faceBox(white, S.f, u - 0.62, u + 0.62, gz + 0.88, gz + 2.72, 0.05, -0.02, false)
-      if (detail) faceBox(white, S.f, u - 0.04, u + 0.04, gz + 1.0, gz + 2.6, 0.1, 0.0, false)
+      panel(win, S.f, rect(u - 0.5, u + 0.5, gz + 1.0, gz + 2.6), 0.12)
+      faceBox(white, S.f, u - 0.62, u + 0.62, gz + 0.88, gz + 2.72, 0.06, -0.02, false)
+      if (detail) faceBox(white, S.f, u - 0.04, u + 0.04, gz + 1.0, gz + 2.6, 0.18, 0.0, false)
     }
-    panel(win, S.f, rect(21.9, 27.9, gz, GF - 0.1), 0.04)
+    panel(win, S.f, rect(21.9, 27.9, gz, GF - 0.1), 0.06)
     if (detail) mullions(frame, S.f, 21.9, 27.9, 1.5, gz, GF - 0.1)
   }
   // east face: brick, the entrance under the canopy, the long glazing, brick to the corner (photo 02)
   {
     const E = F.E, gz = 0.1
     // under the canopy (u 7.1-13.1): the glazed doors; north of it the long glazing (photos 02, 2023)
-    panel(win, E.f, rect(7.9, 12.6, gz, 2.6), 0.04)
-    panel(win, E.f, rect(13.6, 32.4, gz, GF - 0.1), 0.04)
+    panel(win, E.f, rect(7.9, 12.6, gz, 2.6), 0.06)
+    panel(win, E.f, rect(13.6, 32.4, gz, GF - 0.1), 0.06)
     if (detail) { mullions(frame, E.f, 13.6, 32.4, 1.7, gz, GF - 0.1); mullions(frame, E.f, 7.9, 12.6, 1.2, gz, 2.6) }
     // the canopy (OSM's part 331633480, 2.9 m in the DOM): a white slab with a brick end wall to the south and a post
     const C = rect(X1, 38.0, -0.8, 5.2)
@@ -207,7 +212,7 @@ export function build(detail: boolean): Mat[] {
     block(white, null, rect(37.55, 37.8, 4.8, 5.05), 0, 2.9)
   }
   // north face: glazing from the north-east corner (photo 01)
-  panel(win, F.N.f, rect(0.4, 8.0, 0.2, GF - 0.1), 0.04)
+  panel(win, F.N.f, rect(0.4, 8.0, 0.2, GF - 0.1), 0.06)
   if (detail) mullions(frame, F.N.f, 0.4, 8.0, 1.6, 0.2, GF - 0.1)
 
   // the roof: the central skylight and the pinwheel of rooflights (orthophoto)
@@ -221,8 +226,8 @@ export function build(detail: boolean): Mat[] {
   if (detail) for (let i = 1; i < 6; i++) {
     const x = 7.8 + (14.1 * i) / 6, y = 3.4 + (14.0 * i) / 6
     const zAt = (yy: number) => RZ + 0.55 + (0.2 * (yy - 3.4)) / 14
-    poly(white, [[x - 0.06, 3.4, zAt(3.4) + 0.03], [x + 0.06, 3.4, zAt(3.4) + 0.03], [x + 0.06, 17.4, zAt(17.4) + 0.03], [x - 0.06, 17.4, zAt(17.4) + 0.03]], [0, -0.014, 1])
-    poly(white, [[7.8, y - 0.06, zAt(y) + 0.03], [21.9, y - 0.06, zAt(y) + 0.03], [21.9, y + 0.06, zAt(y) + 0.03], [7.8, y + 0.06, zAt(y) + 0.03]], [0, -0.014, 1])
+    poly(white, [[x - 0.06, 3.4, zAt(3.4) + 0.07], [x + 0.06, 3.4, zAt(3.4) + 0.07], [x + 0.06, 17.4, zAt(17.4) + 0.07], [x - 0.06, 17.4, zAt(17.4) + 0.07]], [0, -0.014, 1])
+    poly(white, [[7.8, y - 0.06, zAt(y) + 0.07], [21.9, y - 0.06, zAt(y) + 0.07], [21.9, y + 0.06, zAt(y) + 0.07], [7.8, y + 0.06, zAt(y) + 0.07]], [0, -0.014, 1])
   }
   const RL = 1.6, RW = 1.6, gl = detail ? glass : null
   for (const y of [18.5, 15.6, 12.5, 9.5, 6.6, 3.5]) rooflight(white, gl, 2.7, y, true, 6.8, RW, RZ, RL)
@@ -246,7 +251,7 @@ export function build(detail: boolean): Mat[] {
     const L = faces(LX0, X0, LY0, LY1)
     for (const s of [L.S, L.N]) {
       const n = detail ? 6 : 3
-      for (let i = 0; i <= n; i++) { const u = (s.L * i) / n; faceBox(frame, s.f, u - 0.08, u + 0.08, 0, LTOP - 0.8, 0.08, 0.0, false) }
+      for (let i = 0; i <= n; i++) { const u = Math.min(s.L - 0.06, Math.max(0.06, (s.L * i) / n)) /* the end ones stand on the link, clear of the walls' rails */; faceBox(frame, s.f, u - 0.08, u + 0.08, 0, LTOP - 0.8, 0.08, 0.0, false) }
       faceBox(frame, s.f, 0, s.L, 3.7, 3.95, 0.08, 0.0, false)
     }
   }

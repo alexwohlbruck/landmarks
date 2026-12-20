@@ -272,14 +272,13 @@ function build(detail: boolean): Layer[] {
           pts.push([c + hh, zz - (z1 - z0) / steps], [c + hh, zz])
         }
         const right = pts.slice(2), left = [...right].reverse().map(([q, z]) => [2 * c - q, z] as XY)
-        wallFace(dark, ...S, [[c - hw, PL], [c + hw, PL], ...right, [c, z1], ...left], 0.03)
-      } else flatOn(dark, ...S, [[c - hw, PL], [c + hw, PL], [c + hw, z0], [c, z1], [c - hw, z0]], 0.03)
+        wallFace(dark, ...S, [[c - hw, PL], [c + hw, PL], ...right, [c, z1], ...left], 0.06)
+      } else flatOn(dark, ...S, [[c - hw, PL], [c + hw, PL], [c + hw, z0], [c, z1], [c - hw, z0]], 0.06)
     }
     // slits
-    for (const x of [-3.6, -2.6, 2.6, 3.6]) rectOn(dark, ...S, sS(x), detail ? 0.09 : 0.12, 6.2, 7.0, 0.04)
+    for (const x of [-3.6, -2.6, 2.6, 3.6]) rectOn(dark, ...S, sS(x), detail ? 0.09 : 0.12, 6.2, 7.0, 0.06)
     // the double sawtooth frieze under a brick ledge
     if (detail) {
-      rectOn(dark, ...S, sS(0), 5.55, 8.6, 9.0, 0.02)
       const n = 44, Lx = X1 - X0 - 2 * CH
       for (const [z0, z1] of [[8.6, 8.8], [8.8, 9.0]] as [number, number][]) {
         for (let k = 0; k < n; k++) {
@@ -287,13 +286,13 @@ function build(detail: boolean): Layer[] {
           // a tooth: a triangular prism standing out of the wall
           const { P, n: nn, u } = along(...S)
           const d = 0.1
-          face(brick, [P(s0, z0, 0.02), P(s1, z0, 0.02), P(sm, z0, d)], [0, 0, -1])
-          face(brick, [P(s0, z1, 0.02), P(sm, z1, d), P(s1, z1, 0.02)], [0, 0, 1])
-          face(brick, [P(s0, z0, 0.02), P(sm, z0, d), P(sm, z1, d), P(s0, z1, 0.02)], [nn[0] - u[0], nn[1] - u[1], 0])
-          face(brick, [P(sm, z0, d), P(s1, z0, 0.02), P(s1, z1, 0.02), P(sm, z1, d)], [nn[0] + u[0], nn[1] + u[1], 0])
+          face(brick, [P(s0, z0, 0), P(s1, z0, 0), P(sm, z0, d)], [0, 0, -1])
+          face(brick, [P(s0, z1, 0), P(sm, z1, d), P(s1, z1, 0)], [0, 0, 1])
+          face(brick, [P(s0, z0, 0), P(sm, z0, d), P(sm, z1, d), P(s0, z1, 0)], [nn[0] - u[0], nn[1] - u[1], 0])
+          face(brick, [P(sm, z0, d), P(s1, z0, 0), P(s1, z1, 0), P(sm, z1, d)], [nn[0] + u[0], nn[1] + u[1], 0])
         }
       }
-    } else rectOn(dark, ...S, sS(0), 5.45, 8.6, 9.0, 0.03)
+    } else rectOn(dark, ...S, sS(0), 5.4, 8.6, 9.0, 0.06)
     slabOn(brick, ...S, CH, X1 - X0 - CH, 9.0, 9.12, 0.12)
     // three groups of blind lancets, 2-3-2
     const groups: [number, number][] = [[-3.4, 2], [0, 3], [3.4, 2]]
@@ -303,18 +302,18 @@ function build(detail: boolean): Layer[] {
       if (detail) {
         // one shallow panel per group, split by thin strips, two small pointed heads per light
         const ghw = ((n - 1) * pitch) / 2 + lhw + 0.06
-        rectOn(dark, ...S, sS(gc), ghw, z0, zs, 0.02)
+        rectOn(dark, ...S, sS(gc), ghw, z0, zs, 0.06)
         for (const c of cs) {
-          for (const d of [-lhw / 2 - 0.01, lhw / 2 + 0.01]) flatOn(dark, ...S, pointedOutline(sS(c + d), lhw / 2 + 0.03, zs - 0.01, zs, rise * 0.8, 4), 0.02)
+          for (const d of [-lhw / 2 - 0.01, lhw / 2 + 0.01]) flatOn(dark, ...S, pointedOutline(sS(c + d), lhw / 2 + 0.03, zs - 0.01, zs, rise * 0.8, 4), 0.06)
         }
-        for (let k = 0; k + 1 < n; k++) slabOn(brick, ...S, sS((cs[k] + cs[k + 1]) / 2) - 0.07, sS((cs[k] + cs[k + 1]) / 2) + 0.07, z0, zs + 0.35, 0.05)
+        for (let k = 0; k + 1 < n; k++) slabOn(brick, ...S, sS((cs[k] + cs[k + 1]) / 2) - 0.07, sS((cs[k] + cs[k + 1]) / 2) + 0.07, z0, zs + 0.35, 0.12)
       } else {
-        for (const c of cs) flatOn(dark, ...S, pointedOutline(sS(c), lhw, z0, zs, rise, 4), 0.03)
+        for (const c of cs) flatOn(dark, ...S, pointedOutline(sS(c), lhw, z0, zs, rise, 4), 0.06)
       }
     }
     // the five small windows under the eaves
     for (const x of [-3.75, -2.4, 0, 2.4, 3.75]) {
-      rectOn(win, ...S, sS(x), 0.22, 11.45, 12.0, 0.05)
+      rectOn(win, ...S, sS(x), 0.22, 11.45, 12.0, 0.06)
       if (detail) slabOn(brick, ...S, sS(x) - 0.32, sS(x) + 0.32, 12.0, 12.14, 0.06)
     }
   }
@@ -322,7 +321,7 @@ function build(detail: boolean): Layer[] {
   // ---------------------------------------------------------------- town face (north)
   for (const x of [-2.7, -0.9, 0.9, 2.7]) {
     const c = sN(x)
-    archOn(ochre, ...N, c, 0.55, 5.55, 10.5, 0.03, detail ? 10 : 8)
+    archOn(ochre, ...N, c, 0.55, 5.55, 10.5, 0.06, detail ? 10 : 8)
     if (detail) {
       // the header-brick ring round the recess's head, and its jambs
       const outer: XY[] = [], inner: XY[] = []
@@ -333,16 +332,16 @@ function build(detail: boolean): Layer[] {
       }
       wallSlab(brick, ...N, [...outer, ...[...inner].reverse()], 0.05, 0)
       for (const sg of [-1, 1]) slabOn(brick, ...N, c + sg * 0.635 - 0.085, c + sg * 0.635 + 0.085, 5.55, 10.5, 0.05)
-      slabOn(brick, ...N, c - 0.62, c + 0.62, 5.45, 5.6, 0.08) // sill of the recess
+      slabOn(brick, ...N, c - 0.62, c + 0.62, 5.45, 5.6, 0.12) // sill of the recess
     }
     for (const [z0, zs] of [[5.85, 7.27], [8.85, 9.77]] as [number, number][]) {
-      archOn(win, ...N, c, 0.28, z0, zs, 0.06, 6)
+      archOn(win, ...N, c, 0.28, z0, zs, 0.12, 6)
       if (detail) {
-        rectOn(dark, ...N, c, 0.03, z0, zs + 0.2, 0.1)
-        rectOn(dark, ...N, c, 0.28, (z0 + zs) / 2 + 0.1, (z0 + zs) / 2 + 0.16, 0.1)
+        rectOn(dark, ...N, c, 0.03, z0, zs + 0.2, 0.18)
+        rectOn(dark, ...N, c, 0.28, (z0 + zs) / 2 + 0.1, (z0 + zs) / 2 + 0.16, 0.18)
       }
     }
-    rectOn(win, ...N, c, 0.25, 11.45, 12.35, 0.05)
+    rectOn(win, ...N, c, 0.25, 11.45, 12.35, 0.06)
     if (detail) slabOn(brick, ...N, c - 0.36, c + 0.36, 12.35, 12.5, 0.06)
   }
 
@@ -351,18 +350,18 @@ function build(detail: boolean): Layer[] {
     const c = sE(1.9)
     if (detail) wallSlab(brick, ...E, ringBand(passage(c, 0.58, 4.8, 7.25, 0.85, 5), passage(c, 0.42, 4.8, 7.25, 0.7, 5)), 0.09, 0)
     pointedOn(win, ...E, c, 0.42, 4.8, 7.25, 0.06, 5)
-    if (detail) { rectOn(dark, ...E, c, 0.035, 4.8, 7.8, 0.1); rectOn(dark, ...E, c, 0.42, 6.05, 6.12, 0.1) }
-    rectOn(win, ...E, c, 0.33, 9.2, 10.5, 0.05)
-    rectOn(win, ...E, sE(0.5), 0.28, 11.3, 12.2, 0.05)
-    rectOn(win, ...E, sE(2.5), 0.28, 10.9, 11.9, 0.05)
+    if (detail) { rectOn(dark, ...E, c, 0.035, 4.8, 7.8, 0.12); rectOn(dark, ...E, c, 0.42, 6.05, 6.12, 0.12) }
+    rectOn(win, ...E, c, 0.33, 9.2, 10.5, 0.06)
+    rectOn(win, ...E, sE(0.5), 0.28, 11.3, 12.2, 0.06)
+    rectOn(win, ...E, sE(2.5), 0.28, 10.9, 11.9, 0.06)
     if (detail) for (const [cc, hw, z] of [[c, 0.33, 10.5], [sE(0.5), 0.28, 12.2], [sE(2.5), 0.28, 11.9]] as [number, number, number][]) slabOn(brick, ...E, cc - hw - 0.1, cc + hw + 0.1, z, z + 0.14, 0.06)
     // slits by the south corner, as on the field face
-    for (const y of [-3.6]) rectOn(dark, ...E, sE(y), detail ? 0.09 : 0.12, 6.2, 7.0, 0.04)
+    for (const y of [-3.6]) rectOn(dark, ...E, sE(y), detail ? 0.09 : 0.12, 6.2, 7.0, 0.06)
   }
 
   // ---------------------------------------------------------------- west face
-  rectOn(win, ...W, sW(2.6), 0.22, 11.6, 12.2, 0.05)
-  for (const y of [-2.4, -3.4]) rectOn(dark, ...W, sW(y), detail ? 0.09 : 0.12, 6.2, 7.0, 0.04)
+  rectOn(win, ...W, sW(2.6), 0.22, 11.6, 12.2, 0.06)
+  for (const y of [-2.4, -3.4]) rectOn(dark, ...W, sW(y), detail ? 0.09 : 0.12, 6.2, 7.0, 0.06)
 
   // ---------------------------------------------------------------- roof
   {
@@ -399,12 +398,14 @@ function build(detail: boolean): Layer[] {
           const nn: V3 = [sx * (s0 + s1) / 2 + up[0], sy * (s0 + s1) / 2 + up[1], up[2]]
           face(tile, [P(a, s0, u0), P(a, s1, u1), P(b, s1, u1), P(b, s0, u0)], nn)
         }
+        // both ends closed
+        for (const [q, g] of [[a, -1], [b, 1]] as [V3, number][]) face(tile, prof.map(([s, u]) => P(q, s, u)), [t[0] * g, t[1] * g, t[2] * g])
       }
       roll([-RIDGE_HL, 0, RIDGE], [RIDGE_HL, 0, RIDGE])
       for (const [k, r] of [[kick[0], ridge[0]], [kick[1], ridge[1]], [kick[2], ridge[2]], [kick[3], ridge[3]]] as [XY, XY][]) roll(v(k, zk), v(r, RIDGE))
       // gutters along the long sides and downpipes at the corners (as in the photos)
-      slabOn(dark, [X0 - OVER, Y0 - OVER], [X1 + OVER, Y0 - OVER], 0, X1 - X0 + 2 * OVER, EAVE - 0.05, EAVE + 0.12, 0.16, 0)
-      slabOn(dark, [X1 + OVER, Y1 + OVER], [X0 - OVER, Y1 + OVER], 0, X1 - X0 + 2 * OVER, EAVE - 0.05, EAVE + 0.12, 0.16, 0)
+      slabOn(dark, [X0 - OVER, Y0 - OVER], [X1 + OVER, Y0 - OVER], 0, X1 - X0 + 2 * OVER, EAVE - 0.05, EAVE + 0.12, 0.16, 0, true, true, true)
+      slabOn(dark, [X1 + OVER, Y1 + OVER], [X0 - OVER, Y1 + OVER], 0, X1 - X0 + 2 * OVER, EAVE - 0.05, EAVE + 0.12, 0.16, 0, true, true, true)
       slabOn(dark, [X1 - 0.41, Y0], [X1 - 0.29, Y0], 0, 0.12, 0.3, EAVE, 0.12, 0)
       slabOn(dark, [X0, Y1 - 0.29], [X0, Y1 - 0.41], 0, 0.12, 0.3, EAVE, 0.12, 0)
     }

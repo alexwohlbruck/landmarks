@@ -414,6 +414,18 @@ export function build(detail: boolean): Mat[] {
         const e = [skin(i, a, y0, -0.05), skin(i, b, y0, -0.05), skin(i, b, y0, h0), skin(i, a, y0, h0)]
         poly(roof, s > 0 ? [...e].reverse() : e, [0, -s, 0])
         bar(i, a, b, y1 - s * 0.22, y1, h1 + 0.07)
+        // the bar's inner edge, down to the foil: without it the frame's back showed under the bar
+        const yi = y1 - s * 0.22, r = [skin(i, a, yi, h1 - 0.1), skin(i, b, yi, h1 - 0.1), skin(i, b, yi, h1 + 0.07), skin(i, a, yi, h1 + 0.07)]
+        poly(roof, s > 0 ? r : [...r].reverse(), [0, -s, 0])
+      }
+      // the side bars' inner edges and their ends at the ridge, closed the same way
+      if (detail) for (const [t, o, g] of [[0.08, 0.03, 1], [0.92, 0.97, -1]]) {
+        for (const [ya, yb, ha, hb] of [[y0, m, h0, hm], [m, y1 - s * 0.22, hm, h1]]) {
+          const q = [skin(i, t, ya, ha - 0.1), skin(i, t, yb, hb - 0.1), skin(i, t, yb, hb + 0.07), skin(i, t, ya, ha + 0.07)]
+          poly(roof, g * s > 0 ? q : [...q].reverse(), [g, 0, 0])
+        }
+        const [a, b] = t < o ? [t, o] : [o, t], e = [skin(i, a, y0, h0 - 0.05), skin(i, b, y0, h0 - 0.05), skin(i, b, y0, h0 + 0.07), skin(i, a, y0, h0 + 0.07)]
+        poly(roof, s > 0 ? e : [...e].reverse(), [0, -s, 0])
       }
       if (detail) for (const [a, b] of [[0.03, 0.08], [0.92, 0.97]]) for (const [ya, yb, ha, hb] of [[y0, m, h0, hm], [m, y1 - s * 0.22, hm, h1]]) bar(i, a, b, ya, yb, ha + 0.07, hb + 0.07)
     }
@@ -436,7 +448,9 @@ export function build(detail: boolean): Mat[] {
     prism(render, EW, 0, ROOF_E - 0.2, false)
     cap(roof, EW, ROOF_E - 0.3)
     coping(pale, [[HX1 - 0.12, s0[1]], ...inner, screen[0]], false, ROOF_E - 0.2, ROOF_E)
-    coping(pale, notch, false, ROOF_E - 0.2, ROOF_E)
+    // the notch's coping, with the short walls that join it to the screen's end (from just inside it) and the front
+    const se = screen[screen.length - 1], sd = norm([notch[0][0] - se[0], notch[0][1] - se[1]])
+    coping(pale, [[se[0] + sd[0] * 0.34, se[1] + sd[1] * 0.34], ...notch, FRONT_A], false, ROOF_E - 0.2, ROOF_E)
     coping(pale, [[glassW + 0.15, N], [HX1 + 0.4, N]], false, ROOF_E - 0.2, ROOF_E)
     // the screen's wall over the roof, its back and its coping
     for (let i = 0; i + 1 < screen.length; i++) {

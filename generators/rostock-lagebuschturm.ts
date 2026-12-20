@@ -120,8 +120,8 @@ const FL = 2 * R * Math.sin(Math.PI / 8) // face length, 3.71
 function windowOn(win: Part, brick: Part, dark: Part, k: number, z0: number, z1: number, detail: boolean, c = FL / 2, hw = 0.32) {
   const [a, b] = faceOf(k)
   // the deep reveal, then the glass set back in it
-  segOn(dark, a, b, c, hw + 0.1, z0 - 0.08, z1 + 0.06, 0.25, 0.03)
-  segOn(win, a, b, c, hw - 0.04, z0, z1 - 0.02, 0.2, 0.05)
+  segOn(dark, a, b, c, hw + 0.1, z0 - 0.08, z1 + 0.06, 0.25, 0.06)
+  segOn(win, a, b, c, hw - 0.04, z0, z1 - 0.02, 0.2, 0.12)
   if (detail) {
     // the brick relieving arch over the head, and the sill
     const arc = (hw2: number, rise: number) => {
@@ -189,14 +189,14 @@ function build(detail: boolean): Layer[] {
   for (const [k, rows] of Object.entries(plan)) for (const [z0, z1] of rows) windowOn(win, brick, dark, +k, z0, z1, detail)
   // the little square loophole low on the field side, and slits on the town side
   windowOn(win, brick, dark, 6, F1[0], F1[1], detail, FL / 2, 0.16)
-  for (const k of [2]) { const [a, b] = faceOf(k); rectOn(dark, a, b, FL / 2, 0.08, GN + 2.0, GN + 2.4, 0.05) }
+  for (const k of [2]) { const [a, b] = faceOf(k); rectOn(dark, a, b, FL / 2, 0.08, GN + 2.0, GN + 2.4, 0.06) }
   // the door at the foot of the west-south-west face, by the wall
   {
     const [a, b] = faceOf(4), c = FL * 0.62
-    segOn(dark, a, b, c, 0.62, 0, 2.25, 0.2, 0.03)
-    segOn(timber, a, b, c, 0.5, 0, 2.05, 0.15, 0.06)
+    segOn(dark, a, b, c, 0.62, 0, 2.25, 0.2, 0.06)
+    segOn(timber, a, b, c, 0.5, 0, 2.05, 0.15, 0.12)
     if (detail) {
-      rectOn(dark, a, b, c, 0.025, 0, 2.0, 0.09)
+      rectOn(dark, a, b, c, 0.025, 0, 2.0, 0.18)
       // the little lean-to canopy on brackets
       const { P, n } = along(a, b)
       const N: V3 = [n[0], n[1], 0]

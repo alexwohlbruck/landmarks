@@ -141,6 +141,21 @@ function onTower2(p: Part, az: number, r: number, pts: [number, number][]) {
   onTower(p, az, r, pts)
   onTower(p, az + 180, -(r - 0.005), pts.map(([s, z]) => [-s, z] as [number, number]).reverse())
 }
+/** The same panel as a plate, its edges closed back into the tower (`depth` deep). */
+function onTowerPlate(p: Part, az: number, r: number, pts: [number, number][], depth = 0.2) {
+  onTower(p, az, r, pts)
+  const c = [Math.sin(az * D2R), Math.cos(az * D2R)], t = [c[1], -c[0]]
+  const P = (d: number, [s, z]: [number, number]): V3 => [c[0] * d + t[0] * s, c[1] * d + t[1] * s, z]
+  // the panel's front winds clockwise or counter-clockwise by its points: the edges follow it
+  const turn = pts.reduce((q, a, i) => { const b = pts[(i + 1) % pts.length]; return q + a[0] * b[1] - b[0] * a[1] }, 0) > 0 ? 1 : -1
+  pts.forEach((a, i) => {
+    const b = pts[(i + 1) % pts.length], l = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (l < 1e-6) return
+    const s = (turn * (b[1] - a[1])) / l, n: V3 = [t[0] * s, t[1] * s, (-turn * (b[0] - a[0])) / l]
+    const q = [P(r, a), P(r - depth, a), P(r - depth, b), P(r, b)]
+    for (const [i, j, k] of [[0, 1, 2], [0, 2, 3]]) p.tri(q[i], q[j], q[k], undefined, undefined, undefined, [n, n, n])
+  })
+}
 /** A round-headed opening outline, half-width w, sill z0, springing zs. */
 function archPts(w: number, z0: number, zs: number, seg = 8): [number, number][] {
   const pts: [number, number][] = [[-w, z0], [w, z0]]
@@ -185,9 +200,9 @@ function build(detail: boolean): Layer[] {
     // the frieze's dark lozenges
     for (let i = 0; i < 28; i++) {
       const az = (i / 28) * 360
-      onTower(iron, az, 3.0, [[0, 4.5], [0.2, 4.8], [0, 5.1], [-0.2, 4.8]])
+      onTower(iron, az, 3.04, [[0, 4.5], [0.2, 4.8], [0, 5.1], [-0.2, 4.8]])
     }
-  } else lathe(green, [[2.995, 4.7], [2.995, 4.9]], N)
+  } else lathe(green, [[2.98, 4.7], [3.04, 4.7], [3.04, 4.9], [2.98, 4.9]], N)
 
   // ------------------------------------------------------------ lower shaft
   banded(brick, green, 5.3, 12.3, 2.5, 2.27, per, bh, N)
@@ -210,7 +225,7 @@ function build(detail: boolean): Layer[] {
   const G2 = 24.4
   if (detail) {
     lathe(brick, [[1.65, U1], [1.62, G2]], N)
-    lathe(green, [[1.68, U1 + 0.1], [1.68, U1 + 0.25]], N) // 3 cm proud of the brick
+    lathe(green, [[1.64, U1 + 0.1], [1.71, U1 + 0.1], [1.71, U1 + 0.25], [1.64, U1 + 0.25]], N) // 6 cm proud of the brick
     for (let i = 0; i < 20; i++) bracket(sand, (i / 20) * 2 * Math.PI + 0.13, 1.55, 2.35, G2, U1 + 0.2, 24.05, 0.14)
     lathe(sand, [[1.62, 24.0], [2.37, 24.0], [2.37, G2]], N)
   } else {
@@ -231,7 +246,7 @@ function build(detail: boolean): Layer[] {
   }
   // the lantern's bars (white), and the ring over the glazing
   for (let i = 0; i < 16; i += detail ? 1 : 2) bracket(white, (i / 16) * 2 * Math.PI, 1.3, 1.42, LG1, LG0, LG0, detail ? 0.05 : 0.08)
-  if (detail) lathe(white, [[1.4, 26.35], [1.4, 26.45], [1.3, 26.45]], 16)
+  if (detail) lathe(white, [[1.3, 26.35], [1.45, 26.35], [1.45, 26.45], [1.3, 26.45]], 16)
   lathe(white, [[1.36, LG1 - 0.05], [1.58, LG1 - 0.05], [1.58, LG1 + 0.15], [1.5, LG1 + 0.15]], N)
   const DOME: RZ[] = [[1.5, LG1 + 0.15], [1.55, 27.75], [1.45, 28.15], [1.15, 28.6], [0.7, 28.92], [0.25, 29.08], [0, 29.1]]
   lathe(dome, DOME, N)
@@ -267,8 +282,8 @@ function build(detail: boolean): Layer[] {
   // [compass azimuth, sill]: south-south-west face (An-d), north-north-east face (Oberlausitzerin64)
   const wins: [number, number][] = [[200, 8.0], [200, 15.6], [200, 18.8], [200, 21.8], [355, 6.4], [45, 9.6], [10, 17.4]]
   for (const [az, z0] of wins) {
-    const r = rAt(z0 + 0.6) + 0.03, w = z0 > 14 ? 0.32 : 0.38, zs = z0 + (z0 > 14 ? 0.75 : 0.85)
-    onTower2(iron, az, r, archPts(w, z0, zs))
+    const r = rAt(z0 + 0.6) + 0.06, w = z0 > 14 ? 0.32 : 0.38, zs = z0 + (z0 > 14 ? 0.75 : 0.85)
+    onTowerPlate(iron, az, r, archPts(w, z0, zs))
     if (detail) {
       // the brick arch round the head (green on the banded shaft, white above)
       const ring = (z0 < 14 ? green : brick)
@@ -278,14 +293,14 @@ function build(detail: boolean): Layer[] {
         const a0 = (i / 8) * Math.PI, a1 = ((i + 1) / 8) * Math.PI
         onTower2(ring, az, r + 0.01, [[w * Math.cos(a0), zs + w * Math.sin(a0)], [(w + 0.14) * Math.cos(a0), zs + (w + 0.14) * Math.sin(a0)], [(w + 0.14) * Math.cos(a1), zs + (w + 0.14) * Math.sin(a1)], [w * Math.cos(a1), zs + w * Math.sin(a1)]].reverse() as [number, number][])
       }
-      onTower2(sand, az, r + 0.02, [[-w - 0.08, z0 - 0.12], [w + 0.08, z0 - 0.12], [w + 0.08, z0], [-w - 0.08, z0]])
+      onTowerPlate(sand, az, r + 0.02, [[-w - 0.08, z0 - 0.12], [w + 0.08, z0 - 0.12], [w + 0.08, z0], [-w - 0.08, z0]])
     }
   }
   // the plaque on the base, 1897-1898, in a green-brick round-headed frame (south-south-west)
-  onTower2(green, 200, 2.95 - 0.06 + 0.03, archPts(0.85, 1.35, 2.9))
-  onTower2(iron, 200, 2.95 - 0.06 + 0.06, [[-0.62, 1.55], [0.62, 1.55], [0.62, 3.15], [-0.62, 3.15]])
+  onTowerPlate(green, 200, 2.98, archPts(0.85, 1.35, 2.9))
+  onTower2(iron, 200, 3.04, [[-0.62, 1.55], [0.62, 1.55], [0.62, 3.15], [-0.62, 3.15]])
   // the small cellar opening under it
-  onTower2(iron, 200, 2.95 + 0.03, archPts(0.3, 0.05, 0.35, 6))
+  onTowerPlate(iron, 200, 3.01, archPts(0.3, 0.05, 0.35, 6))
 
   return [
     { part: brick, material: finish('leuchtturm-brick', 0xe3d6b8) },

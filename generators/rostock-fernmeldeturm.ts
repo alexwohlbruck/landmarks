@@ -276,7 +276,7 @@ async function build(low: boolean) {
   banded(COLLAR_TOP, tubeR, [[white, 120.1], [red, 124.0], [white, 128.2], [red, 132.6], [white, TUBE_TOP]], TK)
   prism(white, TUBE_TOP - 0.01, TUBE_TOP, tubeR, tubeR, TK, true) // the tube's top, closed
   // Rod to the tip.
-  prism(grey, TUBE_TOP, HEIGHT - (low ? 0.5 : 0.35), low ? 0.16 : 0.08, low ? 0.12 : 0.06, 6, true)
+  prism(grey, TUBE_TOP - 0.2, HEIGHT - (low ? 0.5 : 0.35), low ? 0.16 : 0.08, low ? 0.12 : 0.06, 6, true)
   // Cross arm at 132.6 m.
   box(red, 90, 0, 1.6, 0.22, 132.45, 132.75)
 

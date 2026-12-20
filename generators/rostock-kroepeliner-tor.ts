@@ -162,17 +162,24 @@ export function build(detail: boolean): Mat[] {
   for (const f of faces) {
     const h = half(f)
     if (f === E || f === W) {
-      wallWithHole(red, f, -h, h, 0, SC1, hole)
+      wallWithHole(red, f, -h, h, 0, f === E ? 6.4 : SC1, hole)
+      if (f === E) {
+        // the great arch's dark field lies flush between the red brick either side
+        panel(red, f, [[-h, 6.4], [-1.8, 6.4], [-1.8, SC1], [-h, SC1]], 0)
+        panel(dark, f, [[-1.8, 6.4], [1.8, 6.4], [1.8, SC1], [-1.8, SC1]], 0)
+        panel(red, f, [[1.8, 6.4], [h, 6.4], [h, SC1], [1.8, SC1]], 0)
+      }
       tunnel(red, f, hole, 0, -0.7)
       band(win, f, hole, -0.7)
       if (detail) {
-        archRing(dark, f, 0, 2.1, 2.62, 0, 1.8, 0.55, 8, 0.04)
+        archRing(dark, f, 0, 2.1, 2.62, 0, 1.8, 0.55, 8, 0.06)
         faceBox(white, f, -0.05, 0.05, 0, 4.0, -0.62, -0.7) // the glazed screen's middle post
       }
     } else panel(red, f, [[-h, 0], [h, 0], [h, SC1], [-h, SC1]], 0)
     panel(dark, f, [[-h, SC1], [h, SC1], [h, FR0], [-h, FR0]], 0)
     // string courses, a little proud
-    faceBox(dark, f, -h - 0.12, h + 0.12, SC1 - 0.12, SC1 + 0.12, 0.12, -0.05)
+    // (on the city side the white lancets run through the lower one, as in the photos)
+    for (const [u0, u1] of f === E ? [[-h - 0.12, -3.55], [-2.55, -1.8], [1.8, 2.55], [3.55, h + 0.12]] : [[-h - 0.12, h + 0.12]]) faceBox(dark, f, u0, u1, SC1 - 0.12, SC1 + 0.12, 0.12, -0.05)
     faceBox(dark, f, -h - 0.12, h + 0.12, SC2 - 0.12, SC2 + 0.12, 0.12, -0.05)
   }
   // the dark frieze, standing out all round, and the top stage's walls
@@ -188,11 +195,12 @@ export function build(detail: boolean): Mat[] {
     const gRows: Rows = [[-gw, gw, CS], [-gw, gw, GSH], [-tw, tw, GSH], [-tw, tw, GT]]
     bandSlab(dark, f, gRows, -0.85, 0)
     backBand(dark, f, gRows, -0.85)
-    faceBox(dark, f, -gw - 0.05, gw + 0.05, GSH - 0.12, GSH + 0.05, 0.1, -0.85) // its shoulder ledge
+    faceBox(dark, f, -gw - 0.05, gw + 0.05, GSH - 0.12, GSH + 0.05, 0.12, -0.9) // its shoulder ledge
+    backBand(dark, f, [[-gw - 0.05, gw + 0.05, GSH - 0.12], [-gw - 0.05, gw + 0.05, GSH + 0.05]], -0.9)
     // the roundel
-    band(white, f, discRows(0, 34.95, 1.56, detail ? 14 : 10), 0.04)
+    band(white, f, discRows(0, 34.95, 1.56, detail ? 14 : 10), 0.06)
     if (detail) {
-      discRing(dark, f, 0, 34.95, 1.56, 1.8, 20, 0.08)
+      discRing(dark, f, 0, 34.95, 1.56, 1.8, 20, 0.12)
       for (let u = -tw + 0.2; u < tw - 0.1; u += 0.52) {
         faceBox(dark, f, u, u + 0.26, GT, GT + 0.3, 0, -0.85)
         backBand(dark, f, [[u, u + 0.26, GT], [u, u + 0.26, GT + 0.3]], -0.85) // the merlon's back
@@ -207,32 +215,32 @@ export function build(detail: boolean): Mat[] {
       const uc = -gw + 0.2 + cell * (i + 0.5), aw = cell / 2 - 0.12
       const rise = aw * Math.sqrt(3)
       const zs = 32.9 - rise
-      band(white, f, archRows(uc, aw, 28.85, zs, 1, seg), 0.04)
+      band(white, f, archRows(uc, aw, 28.85, zs, 1, seg), 0.06)
       if (!detail) {
-        faceBox(dark, f, uc - 0.11, uc + 0.11, 28.85, zs + 0.25, 0.07, 0)
+        faceBox(dark, f, uc - 0.11, uc + 0.11, 28.85, zs + 0.25, 0.12, 0)
       } else {
         // two lancets with brick heads, a brick pier between them
         const lw = aw / 2 - 0.08
         for (const d of [-1, 1]) {
           const lc = uc + d * (aw / 2 + 0.02)
-          archRing(dark, f, lc, lw, lw + 0.09, 28.85, zs - 0.2, 1, 5, 0.07)
-          if (i === 1 && d === 1 && long) band(win, f, archRows(lc, lw * 0.55, 29.0, 30.0, 0.5, 4), 0.08)
+          archRing(dark, f, lc, lw, lw + 0.09, 28.85, zs - 0.2, 1, 5, 0.12)
+          if (i === 1 && d === 1 && long) band(win, f, archRows(lc, lw * 0.55, 29.0, 30.0, 0.5, 4), 0.12)
         }
-        faceBox(dark, f, uc - 0.1, uc + 0.1, 28.85, zs + 0.45, 0.08, 0)
+        faceBox(dark, f, uc - 0.1, uc + 0.1, 28.85, zs + 0.45, 0.12, 0)
       }
     }
     for (const s of [-1, 1]) {
       const c0 = s * (gw + (h - gw) / 2)
       for (const d of [-0.32, 0.32]) {
-        band(white, f, archRows(c0 + d, 0.22, 28.85, 30.0, 1, 4), 0.04)
-        if (detail) archRing(dark, f, c0 + d, 0.22, 0.3, 28.85, 30.0, 1, 4, 0.06)
+        band(white, f, archRows(c0 + d, 0.22, 28.85, 30.0, 1, 4), 0.06)
+        if (detail) archRing(dark, f, c0 + d, 0.22, 0.3, 28.85, 30.0, 1, 4, 0.12)
       }
     }
   }
   // the frieze's openings
   if (detail) for (const f of faces) {
     const h = half(f)
-    for (let u = -h + 0.6; u < h - 0.3; u += 1.05) panel(win, f, [[u, 27.45], [u + 0.42, 27.45], [u + 0.42, 27.95], [u, 27.95]], 0.24)
+    for (let u = -h + 0.6; u < h - 0.3; u += 1.05) panel(win, f, [[u, 27.45], [u + 0.42, 27.45], [u + 0.42, 27.95], [u, 27.95]], 0.28)
   }
   // corner pinnacles
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
@@ -284,59 +292,57 @@ export function build(detail: boolean): Mat[] {
   {
     const f = W
     for (const s of [-1, 1]) {
-      panel(white, f, s < 0 ? [[-5.25, 5.9], [-3.62, 5.9], [-3.62, 9.2], [-5.25, 9.2]] : [[3.62, 5.9], [5.25, 5.9], [5.25, 9.2], [3.62, 9.2]], 0.04)
-      band(win, f, archRows(s * 3.2, 0.3, 7.9, 9.1, 0.5, 4), 0.04)
-      band(white, f, discRows(s * 3.85, 15.3, 0.55, detail ? 10 : 8), 0.04)
-      if (detail) discRing(dark, f, s * 3.85, 15.3, 0.55, 0.7, 14, 0.08)
-      band(win, f, archRows(s * 2.3, 0.25, 19.2, 19.95, 0.5, 4), 0.04)
+      panel(white, f, s < 0 ? [[-5.25, 5.9], [-3.62, 5.9], [-3.62, 9.2], [-5.25, 9.2]] : [[3.62, 5.9], [5.25, 5.9], [5.25, 9.2], [3.62, 9.2]], 0.06)
+      band(win, f, archRows(s * 3.2, 0.3, 7.9, 9.1, 0.5, 4), 0.06)
+      band(white, f, discRows(s * 3.85, 15.3, 0.55, detail ? 10 : 8), 0.06)
+      if (detail) discRing(dark, f, s * 3.85, 15.3, 0.55, 0.7, 14, 0.12)
+      band(win, f, archRows(s * 2.3, 0.25, 19.2, 19.95, 0.5, 4), 0.06)
     }
-    band(win, f, archRows(0, 0.32, 11.4, 12.0, 0.5, 4), 0.04)
+    band(win, f, archRows(0, 0.32, 11.4, 12.0, 0.5, 4), 0.06)
     // the griffin niche in its brick frame
-    band(dark, f, archRows(0, 1.72, 12.75, 16.1, 0.6, seg), 0.13)
-    band(white, f, archRows(0, 1.43, 12.95, 16.15, 0.6, seg), 0.16)
+    bandSlab(dark, f, archRows(0, 1.72, 12.75, 16.1, 0.6, seg), 0, 0.13, true)
+    band(white, f, archRows(0, 1.43, 12.95, 16.15, 0.6, seg), 0.19)
     faceBox(dark, f, -1.95, 1.95, 17.95, 18.25, 0.16, -0.05)
     for (const s of [-1, 1]) faceBox(dark, f, s * 1.95 - 0.15, s * 1.95 + 0.15, 16.6, 18.25, 0.16, -0.05)
     // three white pointed panels
-    for (const u of [-3.9, 0, 3.9]) band(white, f, archRows(u, 0.5, 18.62, 18.62, 1, 5), 0.04)
-    band(win, f, archRows(0, 0.55, 22.2, 23.55, 0.5, seg), 0.04)
-    if (detail) archRing(dark, f, 0, 0.55, 0.75, 22.2, 23.55, 0.5, 8, 0.05)
+    for (const u of [-3.9, 0, 3.9]) band(white, f, archRows(u, 0.5, 18.62, 18.62, 1, 5), 0.06)
+    band(win, f, archRows(0, 0.55, 22.2, 23.55, 0.5, seg), 0.06)
+    if (detail) archRing(dark, f, 0, 0.55, 0.75, 22.2, 23.55, 0.5, 8, 0.12)
   }
 
   // --- the city side (+x) -----------------------------------------------------------------
   {
     const f = E
     faceBox(dark, f, -HY - 0.08, HY + 0.08, 6.0, 6.2, 0.1, -0.05)
-    // lower great arch: two white lancets and a roundel in a recessed dark field
-    band(dark, f, archRows(0, 1.8, 6.4, 12.5, 1, seg), 0.03)
+    // lower great arch: two white lancets and a roundel in a dark field (drawn with the wall)
     for (const d of [-0.78, 0.78]) {
       band(white, f, archRows(d, 0.55, 6.6, 12.65, 1, seg), 0.06)
-      if (detail) band(win, f, archRows(d, 0.22, 8.6, 11.6, 0.5, 4), 0.08)
+      if (detail) band(win, f, archRows(d, 0.22, 8.6, 11.6, 0.5, 4), 0.12)
     }
     band(white, f, discRows(0, 14.55, 0.6, detail ? 10 : 8), 0.06)
     // flanking tall lancets, each with a window
     for (const s of [-1, 1]) {
-      band(white, f, archRows(s * 3.05, 0.5, 8.7, 14.95, 1, seg), 0.04)
-      band(win, f, archRows(s * 3.05, 0.28, 10.0, 12.6, 0.5, 4), 0.07)
+      band(white, f, archRows(s * 3.05, 0.5, 8.7, 14.95, 1, seg), 0.06)
+      band(win, f, archRows(s * 3.05, 0.28, 10.0, 12.6, 0.5, 4), 0.12)
     }
     // upper great arch: three lancets and a big roundel
-    band(dark, f, archRows(0, 3.35, 17.4, 21.6, 0.8, detail ? 12 : 8), 0.03)
     for (const u of [-2.2, 0, 2.2]) {
       band(white, f, archRows(u, 0.88, 17.7, 22.25, 1, seg), 0.06)
-      if (detail && u !== 0) band(win, f, archRows(u, 0.25, 19.6, 21.0, 0.5, 4), 0.08)
+      if (detail && u !== 0) band(win, f, archRows(u, 0.25, 19.6, 21.0, 0.5, 4), 0.12)
     }
     band(white, f, discRows(0, 24.95, 1.5, detail ? 14 : 10), 0.06)
-    if (detail) discRing(dark, f, 0, 24.95, 1.5, 1.7, 20, 0.1) // clear of the middle lancet's tip
+    if (detail) discRing(dark, f, 0, 24.95, 1.5, 1.7, 20, 0.12) // clear of the middle lancet's tip
   }
 
   // --- the side faces (estimated) --------------------------------------------------------------
   for (const f of [N, S]) {
-    band(win, f, archRows(0, 0.45, 22.2, 23.35, 0.5, 5), 0.04)
+    band(win, f, archRows(0, 0.45, 22.2, 23.35, 0.5, 5), 0.06)
     for (const s of [-1, 1]) {
-      band(win, f, archRows(s * 2.0, 0.25, 19.2, 19.95, 0.5, 4), 0.04)
-      band(white, f, archRows(s * 2.9, 0.45, 18.62, 18.62, 1, 5), 0.04)
-      band(win, f, archRows(s * 2.6, 0.28, 7.5, 8.3, 0.5, 4), 0.04)
+      band(win, f, archRows(s * 2.0, 0.25, 19.2, 19.95, 0.5, 4), 0.06)
+      band(white, f, archRows(s * 2.9, 0.45, 18.62, 18.62, 1, 5), 0.06)
+      band(win, f, archRows(s * 2.6, 0.28, 7.5, 8.3, 0.5, 4), 0.06)
     }
-    band(win, f, archRows(0, 0.3, 13.0, 13.8, 0.5, 4), 0.04)
+    band(win, f, archRows(0, 0.3, 13.0, 13.8, 0.5, 4), 0.06)
   }
 
   const flood = (k: number) => (_p: V3, n: V3) => (n[2] > 0.7 ? 0.3 * k : k)

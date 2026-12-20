@@ -237,8 +237,8 @@ function shell(top: Part, soffit: Part, edge: Part, na: number, nr: number) {
       const ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey) || 1
       // outward normal: the outline runs clockwise here (increasing azimuth), so outward is (-ey, ex)
       const n: V3 = [-ey / l, ex / l, 0]
-      // (flush with the shell's top: standing 2 cm proud, the far rim showed its back over the shell)
-      face(edge, [[a[0], a[1], a[2]], [a[0], a[1], a[2] - T - 0.08], [b[0], b[1], b[2] - T - 0.08], [b[0], b[1], b[2]]], n)
+      // (flush with the shell's top and its soffit: standing proud, the far rim showed its back)
+      face(edge, [[a[0], a[1], a[2]], [a[0], a[1], a[2] - T], [b[0], b[1], b[2] - T], [b[0], b[1], b[2]]], n)
     }
   }
 }
@@ -343,7 +343,7 @@ function build(detail: boolean): Layer[] {
   if (detail) {
     // the upper hall's transoms and the balustrade rail behind the lowest panes
     for (const z of [G + 5.0, G + 7.4]) ring(edge, RH, 0.07, z - 0.08, z + 0.08, N, az0, true)
-    ring(edge, RH, 0.05, G + 4.65, G + 4.75, N, az0, true)
+    ring(edge, RH, 0.07, G + 4.65, G + 4.75, N, az0, true)
     // ground floor: a transom over the shop fronts, and the doors
     ring(edge, RH, 0.07, G + 2.3, G + 2.42, N, az0)
     for (let i = 0; i < N; i++) {
@@ -351,12 +351,13 @@ function build(detail: boolean): Layer[] {
       mullion(edge, RH, a, 0.05, G + 0.6, BAND0, 0.06, step)
     }
     // doors: the main entrance on the promenade (south-west, photo -14), and two side doors
+    const D0 = G + 0.5 // the terrain the map draws stands 0.5-0.6 m over G at the doors
     for (const az of [228, 186, 300]) {
       const rc = RH + 0.2 // clear of the plinth ring and the mullions (they fought at 0.1)
       const [cx, cy] = dir(az), tx = cy, ty = -cx
       const P = (s: number, z: number): V3 => [cx * rc + tx * s, cy * rc + ty * s, z]
-      face(door, [P(-1.0, G), P(-1.0, G + 2.25), P(1.0, G + 2.25), P(1.0, G)].reverse(), [cx, cy, 0])
-      face(edge, [P(-0.03, G), P(-0.03, G + 2.25), P(0.03, G + 2.25), P(0.03, G)].map(([x, y, z]) => [x + cx * 0.02, y + cy * 0.02, z] as V3).reverse(), [cx, cy, 0])
+      face(door, [P(-1.0, D0), P(-1.0, D0 + 2.25), P(1.0, D0 + 2.25), P(1.0, D0)].reverse(), [cx, cy, 0])
+      face(edge, [P(-0.03, D0), P(-0.03, D0 + 2.25), P(0.03, D0 + 2.25), P(0.03, D0)].map(([x, y, z]) => [x + cx * 0.06, y + cy * 0.06, z] as V3).reverse(), [cx, cy, 0])
     }
   } else {
     for (const z of [G + 5.0, G + 7.4]) ring(edge, RH, 0.07, z - 0.1, z + 0.1, N, az0, true)

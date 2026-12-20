@@ -421,6 +421,15 @@ function upper(L: Parts, detail: boolean, luff: number) {
   yellow.loft(rings)
   yellow.cap(rings[3], true)
   yellow.cap(rings[0], false)
+  // a pane as a thin plate: its edges run back into the cab, so no back shows past a corner
+  const plateGlass = (q: V3[], n: V3, o: number) => {
+    panel(glass, q, n, o)
+    const c = mul(add(add(q[0], q[1]), add(q[2], q[3])), 0.25)
+    q.forEach((a, i) => {
+      const b = q[(i + 1) % q.length]
+      facing(glass, [add(a, mul(n, -0.02)), add(b, mul(n, -0.02)), add(b, mul(n, o)), add(a, mul(n, o))], sub(mul(add(a, b), 0.5), c))
+    })
+  }
   // panes set into the facets: front, its two corners, the first bay of the sides
   const pane = (lo: number, i: number, u0: number, u1: number, v0: number, v1: number) => {
     const [a, b, c, d] = [rings[lo][i], rings[lo][i + 1], rings[lo + 1][i + 1], rings[lo + 1][i]]
@@ -428,7 +437,7 @@ function upper(L: Parts, detail: boolean, luff: number) {
     let n = nrm(crs(sub(b, a), sub(d, a)))
     const m = at(0.5, 0.5)
     if (n[0] * m[0] + n[1] * m[1] < 0) n = mul(n, -1)
-    panel(glass, [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)], n, 0.06)
+    plateGlass([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)], n, 0.06)
   }
   for (const lo of [1, 2]) {
     const [v0, v1] = lo === 1 ? [0.28, 0.93] : [0.1, 0.88]
@@ -437,7 +446,7 @@ function upper(L: Parts, detail: boolean, luff: number) {
     else pane(lo, 2, 0.06, 0.94, v0, v1)
   }
   for (const sd of [-1, 1]) {
-    facing(glass, ([[-1.3, 12.95], [-0.75, 12.85], [-0.6, 13.7], [-1.3, 13.7]] as P2[]).map(([y, z]) => [sd * 1.46, y, z] as V3), [sd, 0, 0])
+    plateGlass(([[-1.3, 12.95], [-0.75, 12.85], [-0.6, 13.7], [-1.3, 13.7]] as P2[]).map(([y, z]) => [sd * 1.4, y, z] as V3), [sd, 0, 0], 0.06)
     if (detail) box(glass, sd * 1.4 - 0.06, sd * 1.4 + 0.06, 0.6, 2.0, 13.4, 13.65)
   }
   if (detail) {

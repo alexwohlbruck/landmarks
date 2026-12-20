@@ -278,11 +278,11 @@ function build(detail: boolean): Layer[] {
     // mullions every 2.6 m and two transoms, flush light grey bars
     const mw = 0.07, out = 0.06
     for (let y = YSG + 2.6; y < YNG - 0.5; y += 2.6) quad(roof, [XG + out, y - mw, 0], [XG + out, y + mw, 0], [XG + out, y + mw, zC], [XG + out, y - mw, zC], [1, 0, 0])
-    for (const z of [3.2, 7.4]) quad(roof, [XG + out, YSG, z - mw], [XG + out, YNG, z - mw], [XG + out, YNG, z + mw], [XG + out, YSG, z + mw], [1, 0, 0])
+    for (const z of [3.2, 7.4]) quad(roof, [XG + out, YSG - out, z - mw], [XG + out, YNG + out, z - mw], [XG + out, YNG + out, z + mw], [XG + out, YSG - out, z + mw], [1, 0, 0]) // meets the ends' transoms at the corners
     for (const [y, s] of [[YSG, -1], [YNG, 1]] as [number, number][]) {
       const yo = y + s * out
       for (let x = XP + 2.6; x < XG - 0.5; x += 2.6) quad(roof, [x - mw, yo, 0], [x + mw, yo, 0], [x + mw, yo, zg(x)], [x - mw, yo, zg(x)], [0, s, 0])
-      for (const z of [3.2, 7.4]) quad(roof, [XP, yo, z - mw], [XG, yo, z - mw], [XG, yo, z + mw], [XP, yo, z + mw], [0, s, 0])
+      for (const z of [3.2, 7.4]) quad(roof, [XP, yo, z - mw], [XG + out, yo, z - mw], [XG + out, yo, z + mw], [XP, yo, z + mw], [0, s, 0])
     }
   }
 
@@ -353,10 +353,10 @@ function build(detail: boolean): Layer[] {
     fan(dark, [P(inner[inner.length - 1], yr), ...inner.slice(0, -1).map((q) => P(q, yr))], [0, s, 0])
     // its window band and, in the detail model, its doors
     const wz0 = 4.6, wz1 = 6.2
-    const yw = yr + s * 0.05
+    const yw = yr + s * 0.06
     fan(win, [[wIn(wz0) + 0.3, yw, wz0], [eIn(wz0) - 0.3, yw, wz0], [eIn(wz1) - 0.3, yw, wz1], [wIn(wz1) + 0.3, yw, wz1]], [0, s, 0])
     if (detail) {
-      const yd = yr + s * 0.08
+      const yd = yr + s * 0.12
       const xa = wIn(wz0) + 0.3, xb = eIn(wz0) - 0.3
       for (let k = 1; k < 3; k++) { const xm = xa + ((xb - xa) * k) / 3; quad(roof, [xm - 0.05, yd, wz0], [xm + 0.05, yd, wz0], [xm + 0.05, yd, wz1], [xm - 0.05, yd, wz1], [0, s, 0]) }
       // the double doors' frame and their meeting stile
@@ -366,14 +366,20 @@ function build(detail: boolean): Layer[] {
       // the dark coping along the frame's top
       for (let k = nW; k < nW + nT; k++) {
         const p = outer[k], q = outer[k + 1]
-        quad(dark, [p[0], yf + s * 0.03, p[1] - 0.25], [q[0], yf + s * 0.03, q[1] - 0.25], [q[0], yf + s * 0.03, q[1]], [p[0], yf + s * 0.03, p[1]], [0, s, 0])
+        // a strip 6 cm proud of the frame, closed above, below and at both ends
+        const yc = yf + s * 0.06, dn = (v: [number, number]): [number, number] => [v[0], v[1] - 0.25]
+        quad(dark, P(dn(p), yc), P(dn(q), yc), P(q, yc), P(p, yc), [0, s, 0])
+        quad(dark, P(p, yc), P(q, yc), P(q, yf), P(p, yf), [0, 0, 1])
+        quad(dark, P(dn(p), yc), P(dn(q), yc), P(dn(q), yf), P(dn(p), yf), [0, 0, -1])
+        if (k === nW) quad(dark, P(p, yc), P(dn(p), yc), P(dn(p), yf), P(p, yf), [-1, 0, 0])
+        if (k === nW + nT - 1) quad(dark, P(q, yc), P(dn(q), yc), P(dn(q), yf), P(q, yf), [1, 0, 0])
       }
     }
   }
 
   // ---------------------------------------------------------------- the land wall's doors: red reveals, dark doors
   for (const yc of [-38, -27, -16, -5, 5, 16, 27, 36]) {
-    const hw = 1.3, h = 3.0, out = 0.05
+    const hw = 1.3, h = 3.0, out = 0.06
     const zs = [0, h / 2, h]
     for (let k = 0; k < zs.length - 1; k++) {
       const za = zs[k], zb = zs[k + 1]

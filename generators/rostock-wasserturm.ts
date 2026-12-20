@@ -370,12 +370,23 @@ function build(detail: boolean): Layer[] {
       face(patina, [Q(r1 + o, w + o, PLINTH - 0.1), Q(r1 + o, 0, ridge), Q(8.9, 0, ridge + 0.4), Q(8.9, w + o, PLINTH + 1.0)], [s[0], s[1], 1])
       face(patina, [Q(r1 + o, -w - o, PLINTH - 0.1), Q(r1 + o, 0, ridge), Q(8.9, 0, ridge + 0.4), Q(8.9, -w - o, PLINTH + 1.0)], [-s[0], -s[1], 1])
       face(patina, [Q(r1 + o, -w - o, PLINTH - 0.1), Q(r1 + o, 0, ridge), Q(r1 + o, w + o, PLINTH - 0.1)], d)
+      // the undersides of the three, seen under the overhang from close by
+      // (each slope is bent along its diagonal: the same two triangles as above, turned over)
+      for (const sg of [1, -1]) {
+        const e0 = Q(r1 + o, sg * (w + o), PLINTH - 0.1), e1 = Q(r1 + o, 0, ridge), e2 = Q(8.9, 0, ridge + 0.4), e3 = Q(8.9, sg * (w + o), PLINTH + 1.0), nd: V3 = [-sg * s[0], -sg * s[1], -1]
+        face(patina, [e0, e1, e2], nd)
+        face(patina, [e0, e2, e3], nd)
+      }
+      face(patina, [Q(r1 + o, -w - o, PLINTH - 0.1), Q(r1 + o, 0, ridge), Q(r1 + o, w + o, PLINTH - 0.1)], [-d[0], -d[1], 0])
       if (detail) {
         // the pale stone pediment with its relief roundel
-        const pd: V3 = [d[0] * 0.05, d[1] * 0.05, 0]
+        const pd: V3 = [d[0] * 0.06, d[1] * 0.06, 0]
         const add = (q: V3): V3 => [q[0] + pd[0], q[1] + pd[1], q[2]]
         face(pale, [add(Q(r1, -0.8, PLINTH + 0.2)), add(Q(r1, 0.8, PLINTH + 0.2)), add(Q(r1, 0, ridge - 0.45))], d)
         face(pale, [add(Q(r1, -w, PLINTH - 0.5)), add(Q(r1, w, PLINTH - 0.5)), add(Q(r1, w, PLINTH - 0.1)), add(Q(r1, -w, PLINTH - 0.1))], d)
+        // the band's ends, round the buttress's corners
+        for (const sg of [1, -1]) face(pale, [Q(r1, sg * w, PLINTH - 0.5), add(Q(r1, sg * w, PLINTH - 0.5)), add(Q(r1, sg * w, PLINTH - 0.1)), Q(r1, sg * w, PLINTH - 0.1)], [sg * s[0], sg * s[1], 0])
+        for (const [z, g] of [[PLINTH - 0.5, -1], [PLINTH - 0.1, 1]]) face(pale, [Q(r1, -w, z), add(Q(r1, -w, z)), add(Q(r1, w, z)), Q(r1, w, z)], [0, 0, g])
       }
     }
   }
@@ -573,7 +584,7 @@ function build(detail: boolean): Layer[] {
     for (const z of big ? [ARC1, 34.5, 39.0] : [ARC1, 35.0]) lathe(patina, detail ? [[r, z], [r + 0.08, z], [r + 0.08, z + 0.25], [r, z + 0.25]] : [[r + 0.08, z], [r + 0.08, z + 0.25], [r, z + 0.25]], seg, 0, cx, cy)
     if (detail) {
       // more rings, and on the big turret a stage of lancet slits under the cornice
-      for (const z of big ? [foot, 28.0, 31.5, 37.0] : [32.5, 38.5]) lathe(dark, [[r, z], [r + 0.05, z], [r + 0.05, z + 0.18], [r, z + 0.18]], seg, 0, cx, cy)
+      for (const z of big ? [foot, 28.0, 31.5, 37.0] : [32.5, 38.5]) lathe(dark, [[r, z], [r + 0.07, z], [r + 0.07, z + 0.18], [r, z + 0.18]], seg, 0, cx, cy)
       if (big) for (let i = 0; i < 6; i++) {
         const t = (i * 360) / 6 + az, d = (0.1 / r) / D2R
         const q = (a: number, z: number): V3 => { const p = P(a, r + 0.02, z); return [p[0] + cx, p[1] + cy, z] }

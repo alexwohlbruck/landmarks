@@ -345,9 +345,9 @@ export function build(detail: boolean): Mat[] {
 
   // granite quoins at the corners and the field side's arch jambs
   // (closed slabs that wrap the corner, so no open edge shows)
-  for (const f of [N, S]) for (const s of [-1, 1]) faceBox(grey, f, s < 0 ? -HX - 0.04 : HX - 1.1, s < 0 ? -HX + 1.1 : HX + 0.04, 0, 2.4, 0.04, -0.05, false)
-  for (const f of [E, W]) for (const s of [-1, 1]) faceBox(grey, f, s < 0 ? -HY - 0.04 : HY - 1.0, s < 0 ? -HY + 1.0 : HY + 0.04, 0, 2.8, 0.04, -0.05, false)
-  for (const s of [-1, 1]) faceBox(grey, S, s < 0 ? -AW - 0.7 : AW, s < 0 ? -AW : AW + 0.7, 0, 2.2, 0.04, 0, false)
+  for (const f of [N, S]) for (const s of [-1, 1]) faceBox(grey, f, s < 0 ? -HX - 0.06 : HX - 1.1, s < 0 ? -HX + 1.1 : HX + 0.06, 0, 2.4, 0.06, -0.05, false)
+  for (const f of [E, W]) for (const s of [-1, 1]) faceBox(grey, f, s < 0 ? -HY - 0.06 : HY - 1.0, s < 0 ? -HY + 1.0 : HY + 0.06, 0, 2.8, 0.06, -0.05, false)
+  for (const s of [-1, 1]) faceBox(grey, S, s < 0 ? -AW - 0.7 : AW, s < 0 ? -AW : AW + 0.7, 0, 2.2, 0.06, 0, false)
 
   // --- the roof: flared eave, steep hipped tile roof, cut off at its top ring --
   const ring = (hx: number, hy: number, z: number): V3[] => at(rect(-hx, hx, -hy, hy), z)
@@ -408,37 +408,38 @@ export function build(detail: boolean): Mat[] {
     return rows
   }
   const gz0 = EAVE + 0.4
-  // the brick attic the gables rise from, standing in front of the eave
-  bandSlab(brick, N, [[-6.45, 6.45, EAVE - 0.25], [-6.45, 6.45, gz0 + 0.02]], -1.3, 0.38, true)
+  // the brick attic the gables rise from, standing in front of the eave: it starts over the copper
+  // fascia, and in the detail model ends inside the light cornice
+  bandSlab(brick, N, [[-6.45, 6.45, EAVE - 0.15], [-6.45, 6.45, gz0 + (detail ? -0.04 : 0.02)]], -1.3, 0.38, true)
   if (detail) faceBox(stucco, N, -6.5, 6.5, gz0 - 0.08, gz0 + 0.04, 0.46, -1.3)
   const gables: [number, number, number, number][] = [[0, 2.1, 1.12, 13.85], [-4.7, 1.55, 0.62, 14.15], [4.7, 1.55, 0.62, 14.15]]
   for (const [uc, w0, rc, zc] of gables) {
     bandSlab(brick, N, gable(uc, w0, rc, zc, gz0), -1.3, 0.38)
     // coping of the crown in light stone
-    if (detail) bandSlab(stucco, N, [[uc - rc - 0.1, uc + rc + 0.1, zc - 0.12], [uc - rc - 0.1, uc + rc + 0.1, zc + 0.04]], -1.2, 0.44, true)
+    if (detail) bandSlab(stucco, N, [[uc - rc - 0.1, uc + rc + 0.1, zc - 0.12], [uc - rc - 0.1, uc + rc + 0.1, zc + 0.06]], -1.2, 0.5, true)
     // two little windows
     const d = uc === 0 ? 0.55 : 0.42, hw = uc === 0 ? 0.22 : 0.17
-    for (const s of [-1, 1]) band(win, N, archRows(uc + s * d, hw, 13.1, 13.55, 0.5, 4), 0.42)
+    for (const s of [-1, 1]) band(win, N, archRows(uc + s * d, hw, 13.1, 13.55, 0.5, 4), 0.44)
     if (detail) {
       // a blind roundel in each crown, the arch frames round the windows
       const ring = archRows(uc, rc * 0.55, zc + 0.05, zc + 0.05, 0.5, 8)
-      band(grey, N, ring, 0.42)
-      for (const s of [-1, 1]) archRing(stucco, N, uc + s * d, hw, hw + 0.1, 13.1, 13.55, 0.5, 4, 0.43)
+      band(grey, N, ring, 0.44)
+      for (const s of [-1, 1]) archRing(stucco, N, uc + s * d, hw, hw + 0.1, 13.1, 13.55, 0.5, 4, 0.44)
     }
   }
 
   // four round-arched windows over the portal, two small ones beside the attic
   for (const u of [-4.5, -1.5, 1.5, 4.5]) {
-    band(win, N, archRows(u, 0.5, 9.9, 11.05, 0.5, detail ? 8 : 5), 0.04)
+    band(win, N, archRows(u, 0.5, 9.9, 11.05, 0.5, detail ? 8 : 5), 0.06)
     if (detail) {
-      faceBox(brick, N, u - 0.06, u + 0.06, 9.9, 11.5, 0.08, 0.0)
-      faceBox(brick, N, u - 0.5, u + 0.5, 10.75, 10.85, 0.08, 0.0)
+      faceBox(brick, N, u - 0.06, u + 0.06, 9.9, 11.5, 0.12, 0.0)
+      faceBox(brick, N, u - 0.5, u + 0.5, 10.75, 10.85, 0.12, 0.0)
       archRing(brick, N, u, 0.5, 0.75, 9.9, 11.05, 0.5, 8, 0.06)
       faceBox(stucco, N, u - 0.62, u + 0.62, 9.78, 9.9, 0.14, 0.0)
     }
   }
   for (const u of [-4.9, 4.9]) {
-    band(win, N, archRows(u, 0.32, 6.6, 7.25, 0.5, 5), 0.04)
+    band(win, N, archRows(u, 0.32, 6.6, 7.25, 0.5, 5), 0.06)
     if (detail) faceBox(brick, N, u - 0.65, u + 0.65, 6.3, 6.4, 0.12, 0.0)
   }
 
@@ -455,7 +456,7 @@ export function build(detail: boolean): Mat[] {
     for (const s of [-1, 1]) {
       const m = (u0: number, u1: number) => (s < 0 ? [-u1, -u0] : [u0, u1]) as [number, number]
       const [g0, g1] = m(2.3, 4.2)
-      panel(grey, f, [[g0, 0.6], [g1, 0.6], [g1, 4.6], [g0, 4.6]], 0.37)
+      panel(grey, f, [[g0, 0.6], [g1, 0.6], [g1, 4.6], [g0, 4.6]], 0.41)
       for (const [p0, p1] of [m(2.45, 3.2), m(3.32, 4.1)]) {
         faceBox(stucco, f, p0, p1, 0, 4.6, 0.6, 0.3)
         faceBox(grey, f, p0 - 0.05, p1 + 0.05, 0, 0.55, 0.66, 0.3, false)
@@ -502,8 +503,9 @@ export function build(detail: boolean): Mat[] {
     if (detail) {
       // keystone, spandrel triangles, dentils under both cornices
       faceBox(stucco, f, -0.22, 0.22, 4.1, 4.75, 0.5, 0.3)
-      for (const s of [-1, 1]) panel(grey, f, s < 0 ? [[-2.1, 4.62], [-0.9, 4.62], [-2.1, 3.9]] : [[0.9, 4.62], [2.1, 4.62], [2.1, 3.9]], 0.37)
-      for (let u = -3.0; u <= 3.01; u += 0.4) faceBox(grey, f, u - 0.09, u + 0.09, 7.72, 7.9, 0.45, 0.3, true)
+      backBand(stucco, f, [[-0.22, 0.22, 4.1], [-0.22, 0.22, 4.75]], 0.3) // its foot hangs below the arch's crown
+      for (const s of [-1, 1]) panel(grey, f, s < 0 ? [[-2.1, 4.62], [-0.9, 4.62], [-2.1, 3.9]] : [[0.9, 4.62], [2.1, 4.62], [2.1, 3.9]], 0.41)
+      for (let u = -2.6; u <= 2.61; u += 0.4) faceBox(grey, f, u - 0.09, u + 0.09, 7.72, 7.9, 0.45, 0.3, true)
       for (let u = -2.85; u <= 2.86; u += 0.45) faceBox(grey, f, u - 0.08, u + 0.08, 8.3, 8.45, 0.42, 0.3, true)
       // the heraldry: three shields, the middle one crested, two lions rampant
       for (const [u, w, z0, z1] of [[-1.45, 0.42, 6.35, 7.25], [0, 0.48, 6.3, 7.3], [1.45, 0.42, 6.35, 7.25]] as [number, number, number, number][]) {
@@ -517,8 +519,8 @@ export function build(detail: boolean): Mat[] {
         faceBox(tile, f, s < 0 ? u : u - 0.55, s < 0 ? u + 0.55 : u, 6.9, 7.05, 0.5, 0.3) // forepaw on the shield
       }
       // the inscription as a lighter strip of lettering
-      faceBox(stucco, f, -1.95, 1.95, 5.55, 5.66, 0.53, 0.5, false)
-      faceBox(stucco, f, -1.75, 1.75, 5.25, 5.36, 0.53, 0.5, false)
+      faceBox(stucco, f, -1.95, 1.95, 5.55, 5.66, 0.56, 0.5)
+      faceBox(stucco, f, -1.75, 1.75, 5.25, 5.36, 0.56, 0.5)
     }
   }
 
@@ -526,7 +528,7 @@ export function build(detail: boolean): Mat[] {
   {
     const f = S
     const slot = (fc: Face, u: number, z0: number, hw = 0.4, h = 1.0) => {
-      band(win, fc, archRows(u, hw, z0, z0 + h - hw, 0.5, detail ? 6 : 4), 0.04)
+      band(win, fc, archRows(u, hw, z0, z0 + h - hw, 0.5, detail ? 6 : 4), 0.06)
       if (detail) archRing(brick, fc, u, hw, hw + 0.22, z0, z0 + h - hw, 0.5, 6, 0.05)
     }
     for (const u of [-4.2, -1.45, 1.45, 4.2]) slot(f, u, 10.0)
@@ -535,8 +537,8 @@ export function build(detail: boolean): Mat[] {
     for (const u of [-4.5, 4.5]) slot(f, u, 2.7)
     // the arms plaque
     faceBox(stucco, f, -0.85, 0.85, 9.95, 10.8, 0.1, 0.0)
-    panel(grey, f, [[-0.72, 10.05], [0.72, 10.05], [0.72, 10.7], [-0.72, 10.7]], 0.12)
-    if (detail) for (const u of [-0.3, 0.3]) bandSlab(tile, f, [[u - 0.06, u + 0.06, 10.12], [u - 0.2, u + 0.2, 10.3], [u - 0.2, u + 0.2, 10.62]], 0.1, 0.18)
+    panel(grey, f, [[-0.72, 10.05], [0.72, 10.05], [0.72, 10.7], [-0.72, 10.7]], 0.16)
+    if (detail) for (const u of [-0.3, 0.3]) bandSlab(tile, f, [[u - 0.06, u + 0.06, 10.12], [u - 0.2, u + 0.2, 10.3], [u - 0.2, u + 0.2, 10.62]], 0.1, 0.22)
     // the projecting granite blocks
     for (const s of [-1, 1]) for (const z of [1.4, 3.1, 4.8, 6.5, 8.2]) faceBox(grey, f, s * 2.75 - 0.3, s * 2.75 + 0.3, z, z + 0.55, 0.42)
     // the arch's brick ring
