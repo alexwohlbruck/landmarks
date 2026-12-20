@@ -4,11 +4,10 @@
  *
  * Writes two levels of detail in the same frame:
  * - models/rostock-wasserturm.glb, the low model;
- * - models/rostock-wasserturm.detail.glb: the zigzag and spiral glazed
- *   stripes at their real count and width, the diamond lattice of the two
- *   friezes, the green glazed string courses, the arcade's corbels, the
- *   slit windows of the shaft, the lancets' slits and the arches' roll
- *   mouldings, the turrets' rings and the big turret's lancets, the
+ * - models/rostock-wasserturm.detail.glb: the glazed stripes at their real
+ *   width, the diamond lattice of the two friezes at its real count, the
+ *   green glazed string courses, the arcade's corbels, the lancets' slits
+ *   and the arches' roll mouldings, the turrets' rings and the big turret's lancets, the
  *   griffin on the shield, the buttress pediments, the weathervane.
  *
  * Frame: x east, y north, z up, metres; bearing 0 (the tower is round, so
@@ -22,8 +21,9 @@
  * turrets with copper spires stand at the crown's corners, one bigger and
  * taller than the rest (with the weathervane); between them the faces carry
  * tall pointed blind arches with a roundel over three lancets, under stepped
- * merlons with copper copings. Glazed (dark) bricks draw spiral stripes on
- * the lower shaft and vertical zigzags above; two diamond-lattice friezes
+ * merlons with copper copings. Glazed (dark) bricks draw oblique stripes on
+ * the lower shaft, all climbing to the right, and between the friezes
+ * zigzags of four long legs that climb right, left, right, left; two diamond-lattice friezes
  * ring the shaft, the lower one broken on the street side by the city arms
  * (the upright griffin, dated 1903).
  *
@@ -109,22 +109,39 @@
  *    (small) and 1.18 m (big) in radius, measured against the crown's width
  *    in Artessa's photo (OSM draws them 1.05 and 1.37);
  *  - estimated: the plinth's portals (round-headed, one per face between
- *    buttresses; Barghaan shows three), the buttresses' gables, the glazed
- *    stripes (21 zigzag lines round the shaft, 1.35 m per zig, and 21
- *    spirals rising at about 57 degrees, counted on the street side and
- *    repeated; 42 of each, alternately thinner, in the detail model), the
- *    slit windows' layout away from the street side, the arcade's four
- *    arches per face (photos show four or five).
+ *    buttresses; Barghaan shows three), the buttresses' gables, the low
+ *    slit windows on the faces no photo shows, the arcade's four arches per
+ *    face (photos show four or five).
  *
- * Doubts: apart from the big spire, the surface model is no help
- * (scaffold), so the heights rest on the photos, the published 40 m roof
+ * The glazed pattern, measured: An-d's photo (2,667 x 4,279 px, from azimuth
+ *  285) was fitted with a pinhole camera to the friezes' edges and the shaft's
+ *  outline and unrolled onto the tapering shaft; the slit windows, one pair a
+ *  face, set the scale in azimuth. Artessa's 2024-2 (near enough parallel,
+ *  from 213) was read by arcsine row by row, and both agree to 1.3 degrees.
+ *  - Below the lower frieze: straight stripes climbing to the reader's right
+ *    (azimuth falling) by 5.4 degrees a metre, about 50 degrees steep; 9.0
+ *    degrees apart, 40 round the shaft.
+ *  - Between the friezes: from the lower frieze up, right, left, right, left,
+ *    four equal legs of 2.8 m, each 15.5 degrees of azimuth (2.2 m) wide, all
+ *    lines in step; 9.7 degrees apart, 37 round the shaft (36 to 38 fit).
+ *  - Stripes 0.27 to 0.30 m wide along the courses (0.36 in the low model),
+ *    flush with the brick: drawn as one skin, not as ribs.
+ *  - Friezes: pale plaster diamonds in a dark glazed net, 82 round in two
+ *    interlocked rows below and 70 in one row above, counted over the visible
+ *    part; the low model draws half as many, in one row.
+ *  - Slits: one a face below the frieze, a pair 23.6 degrees apart above it,
+ *    and a higher one on the faces at 339, 185, 134 and (higher still) 82
+ *    degrees (An-d, Artessa 2024-2, Oberlausitzerin64 2).
+ *
+ * Doubts: no photo shows the shaft from the north-east (azimuth 10 to 70);
+ * the pattern is carried round. Apart from the big spire, the surface model
+ * is no help (scaffold), so the heights rest on the photos, the published 40 m roof
  * and the one spire reading; they should hold to a few percent. Wikipedia
  * counts six gables for seven faces; no photo shows which face differs, so
  * all seven are drawn alike. The arms' griffin is gold on blue: the shield
- * is blue, the griffin drawn pale. The two lattice friezes are drawn as a
- * dark glazed band (pale diamond lattice in the detail model). No night
+ * is blue, the griffin drawn pale, to keep to six materials. No night
  * photo was found on Commons or Openverse: nothing is floodlit; only the
- * plinth's portals and (detail) the shaft's slit windows glow.
+ * plinth's portals and the slit windows glow.
  */
 import { Part, type V3, type MaterialSpec } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -132,6 +149,7 @@ import { face, along } from './phl-independence-hall'
 import { saveLods } from './rostock-rathaus'
 
 type XY = [number, number]
+type XYZ = [number, number, number]
 type Layer = { part: Part; material: MaterialSpec }
 
 const D2R = Math.PI / 180
@@ -247,31 +265,46 @@ function heptCap(p: Part, apo: number, z: number, up: boolean) {
   for (let k = 0; k < 7; k++) face(p, [[0, 0, z], [...h[k], z], [...h[(k + 1) % 7], z]] as V3[], [0, 0, up ? 1 : -1])
 }
 
-/** A glazed stripe on the shaft: a ribbon through (az, z) points, half-width w in metres along the circle. */
-// The glazed ribbons stand clear of the faceted brick by 5 cm or more: in the
-// detail model in pieces of at most 8 degrees (a chord sags 2.5 cm) 8 cm out,
-// in the low one unsplit (sag up to 4.2 cm) 10 cm out, to keep its bytes.
-let STRIPE_STEP = 8, STRIPE_OUT = 0.08
-function stripe(p: Part, path: [number, number][], w: number, out = STRIPE_OUT) {
-  const fine: [number, number][] = [path[0]]
-  for (let i = 0; i + 1 < path.length; i++) {
-    const [a0, z0] = path[i], [a1, z1] = path[i + 1], k = Math.max(1, Math.ceil(Math.abs(a1 - a0) / STRIPE_STEP))
-    for (let j = 1; j <= k; j++) fine.push([a0 + ((a1 - a0) * j) / k, z0 + ((z1 - z0) * j) / k])
+// The glazed bond of the shaft, read off An-d's and Artessa's photos unrolled onto the cylinder (see the
+// header). Azimuths are compass degrees, so a line that climbs to the reader's right has a falling azimuth.
+const N_SPIRAL = 40, SPIRAL_AT = 288.3, SPIRAL_Z = 10.9, SPIRAL_RISE = 5.56 // degrees of azimuth per metre of height
+const N_ZIG = 37, ZIG_AT = 298.0, ZIG_LEG = 15.5 // ZIG_AT: a line's azimuth at the second bend; degrees per leg
+
+/**
+ * A zone of the shaft as a whole: brick and glazed stripes laid side by side in one skin, flush as on the
+ * building. `levels` are [z, azimuth of line 0] from bottom to top; there are n lines, each w metres wide.
+ */
+function bond(brick: Part, dark: Part, levels: XY[], n: number, w: number) {
+  const nrm = (az: number, i: number): V3 => {
+    const [z0] = levels[i], [z1] = levels[i + 1], dr = rShaft(z0) - rShaft(z1), l = Math.hypot(z1 - z0, dr), d = radial(az)
+    return [(d[0] * (z1 - z0)) / l, (d[1] * (z1 - z0)) / l, dr / l]
   }
-  for (let i = 0; i + 1 < fine.length; i++) {
-    const [a0, z0] = fine[i], [a1, z1] = fine[i + 1]
-    const r0 = rShaft(z0) + out, r1 = rShaft(z1) + out
-    const d0 = (w / r0) / D2R, d1 = (w / r1) / D2R
-    const n = radial((a0 + a1) / 2)
-    face(p, [P(a0 - d0, r0, z0), P(a0 + d0, r0, z0), P(a1 + d1, r1, z1), P(a1 - d1, r1, z1)], n)
+  for (let i = 0; i + 1 < levels.length; i++) {
+    const [z0, a0] = levels[i], [z1, a1] = levels[i + 1], r0 = rShaft(z0), r1 = rShaft(z1)
+    const h0 = w / 2 / r0 / D2R, h1 = w / 2 / r1 / D2R, step = 360 / n
+    for (let k = 0; k < n; k++) {
+      const o = k * step
+      // the stripe, then the brick field up to the next one; [azimuth from, to] at the foot and the head
+      for (const [p, f0, f1, g0, g1] of [[dark, -h0, h0, -h1, h1], [brick, h0, step - h0, h1, step - h1]] as [Part, number, number, number, number][]) {
+        const A: [number, number, number] = [a0 + o + f0, r0, z0], B: [number, number, number] = [a0 + o + f1, r0, z0]
+        const C: [number, number, number] = [a1 + o + g1, r1, z1], D: [number, number, number] = [a1 + o + g0, r1, z1]
+        // cut along the shorter diagonal, which sinks less into the round
+        const ts = Math.abs(C[0] - A[0]) < Math.abs(D[0] - B[0]) ? [[A, C, B], [A, D, C]] : [[A, D, B], [B, D, C]]
+        for (const [x, y, q] of ts) p.tri(P(...x), P(...y), P(...q), undefined, undefined, undefined, [nrm(x[0], i), nrm(y[0], i), nrm(q[0], i)])
+      }
+    }
   }
+}
+/** A flat diamond on the shaft at azimuth az, centre height z: half-width hw (metres), half-height hh. */
+function diamond(p: Part, az: number, z: number, hw: number, hh: number, out: number, half: 0 | 1 | -1 = 0) {
+  const at = (da: number, zz: number): V3 => P(az + da, rShaft(zz) + out, zz)
+  const d = hw / rShaft(z) / D2R
+  face(p, half === 1 ? [at(-d, z), at(0, z + hh), at(d, z)] : half === -1 ? [at(d, z), at(0, z - hh), at(-d, z)] : [at(0, z - hh), at(d, z), at(0, z + hh), at(-d, z)], radial(az))
 }
 
 function build(detail: boolean): Layer[] {
   const brick = new Part(), dark = new Part(), pale = new Part(), patina = new Part(), win = new Part(), blue = new Part()
   const SEG = detail ? 56 : 42
-  STRIPE_STEP = detail ? 8 : 360
-  STRIPE_OUT = detail ? 0.08 : 0.1
 
   // ---------------------------------------------------------------- plinth and buttresses
   {
@@ -296,7 +329,7 @@ function build(detail: boolean): Layer[] {
       const hw = 0.8, zs = 3.2, seg = detail ? 10 : 6
       const arch: XY[] = [[L / 2 - hw, 0.9], [L / 2 + hw, 0.9]]
       for (let i = 0; i <= seg; i++) { const t = (Math.PI * i) / seg; arch.push([L / 2 + hw * Math.cos(t), zs + hw * Math.sin(t)]) }
-      flat(win, a, b, arch, 0.04)
+      flat(win, a, b, arch, 0.07)
       if (detail) {
         // a pale stone arch ring round it
         for (let i = 0; i < seg; i++) {
@@ -348,58 +381,53 @@ function build(detail: boolean): Layer[] {
   }
 
   // ---------------------------------------------------------------- the shaft
-  lathe(brick, [[9.3, PLINTH + 0.6], ...SHAFT.filter(([, z]) => z < FRIEZE_L[0]), [rShaft(FRIEZE_L[0]), FRIEZE_L[0]]], SEG)
-  lathe(brick, [[rShaft(FRIEZE_L[1]), FRIEZE_L[1]], [rShaft(FRIEZE_U[0]), FRIEZE_U[0]]], SEG)
-  // the two lattice friezes, a little proud
-  const frieze = (z0: number, z1: number, out: number) => {
-    const r0 = rShaft(z0) + out, r1 = rShaft(z1) + out
-    lathe(dark, [[r0 - out, z0], [r0, z0], [r1, z1], [r1 - out, z1]], SEG)
-    if (detail) {
-      // green glazed edge courses and the dark diamond lattice
-      lathe(patina, [[r0 - 0.02, z0 - 0.14], [r0 + 0.04, z0 - 0.14], [r0 + 0.04, z0], [r0, z0]], SEG)
-      lathe(patina, [[r1, z1], [r1 + 0.04, z1], [r1 + 0.04, z1 + 0.14], [r1 - 0.02, z1 + 0.14]], SEG)
-      const n = Math.round((2 * Math.PI * r0) / ((z1 - z0) * 0.7)), dz = z1 - z0
-      for (let i = 0; i < n; i++) {
-        const a = (i * 360) / n, da = 360 / n
-        for (const dir of [1, -1]) stripe(pale, [[a, z0 + 0.04], [a + (dir * da) / 2, z0 + dz / 2], [a, z1 - 0.04]].map(([az, z]) => [az, z] as [number, number]), 0.07, out + 0.02)
-      }
-    }
-  }
-  frieze(FRIEZE_L[0], FRIEZE_L[1], 0.1)
-  frieze(FRIEZE_U[0], FRIEZE_U[1], 0.1)
-
-  // the glazed stripes: spirals below the lower frieze, zigzags above it
+  // below the frieze every glazed line climbs to the right without a bend; between the friezes it climbs
+  // right, left, right, left in four equal legs, all the lines in step
   {
-    const N = 21, w = detail ? 0.17 : 0.22, P0 = 2.7, amp = 11.5
-    for (let i = 0; i < N; i++) {
-      const a0 = 3 + (i * 360) / N
-      // spirals, rising at about 50 degrees
-      const sp: [number, number][] = []
-      for (let z = SKIRT_TOP - 0.2; z <= FRIEZE_L[0] - 0.05; z += detail ? 0.6 : 1.2) sp.push([a0 + ((z - SKIRT_TOP) / rShaft(z) / D2R) * 0.62, z])
-      sp.push([a0 + ((FRIEZE_L[0] - 0.05 - SKIRT_TOP) / rShaft(FRIEZE_L[0]) / D2R) * 0.62, FRIEZE_L[0] - 0.05])
-      stripe(dark, sp, w)
-      if (detail) {
-        const sp2 = sp.map(([az, z]) => [az + 360 / N / 2, z] as [number, number])
-        stripe(dark, sp2, w * 0.7)
-      }
-      // zigzags, each line running up the shaft
-      const zz: [number, number][] = []
-      const zA = FRIEZE_L[1] + 0.1, zB = FRIEZE_U[0] - 0.1
-      for (let z = zA, j = 0; z < zB; z += P0 / 2, j++) zz.push([a0 + (j % 2 ? amp : 0), Math.min(z, zB)])
-      const last = zz[zz.length - 1]
-      if (last[1] < zB) { const t = (zB - last[1]) / (P0 / 2); zz.push([last[0] + (zz.length % 2 ? 1 : -1) * amp * t, zB]) }
-      stripe(dark, zz, w * (detail ? 1 : 1.15))
-      if (detail) stripe(dark, zz.map(([az, z]) => [az + 360 / N / 2, z] as [number, number]), w * 0.6)
+    const w = detail ? 0.3 : 0.36
+    const z0 = PLINTH + 0.6, z1 = FRIEZE_L[0] + 0.05, m = detail ? 6 : 3
+    bond(brick, dark, Array.from({ length: m + 1 }, (_, i) => { const z = z0 + ((z1 - z0) * i) / m; return [z, SPIRAL_AT - SPIRAL_RISE * (z - SPIRAL_Z)] as XY }), N_SPIRAL, w)
+    const y0 = FRIEZE_L[1] - 0.05, y1 = FRIEZE_U[0] + 0.05, k = detail ? 2 : 1
+    const bends = [ZIG_AT, ZIG_AT - ZIG_LEG, ZIG_AT, ZIG_AT - ZIG_LEG, ZIG_AT]
+    bond(brick, dark, Array.from({ length: 4 * k + 1 }, (_, i) => { const t = i / k, j = Math.min(3, Math.floor(t)); return [y0 + ((y1 - y0) * t) / 4, bends[j] + (bends[j + 1] - bends[j]) * (t - j)] as XY }), N_ZIG, w)
+  }
+  // the two friezes, a little proud: a dark glazed net over pale plaster, drawn as pale diamonds on the dark
+  const frieze = (z0: number, z1: number, out: number, n: number, rows: number) => {
+    const r0 = rShaft(z0) + out, r1 = rShaft(z1) + out, H = z1 - z0
+    lathe(dark, [[r0 - out, z0], [r0, z0], [r1, z1], [r1 - out, z1]], SEG)
+    const at = (i: number) => (i * 360) / n, wide = (2 * Math.PI * r0) / n
+    if (!detail) {
+      for (let i = 0; i < n; i++) diamond(pale, at(i), z0 + H / 2, wide * 0.38, H * 0.38, out + 0.08)
+      return
+    }
+    // green glazed edge courses
+    lathe(patina, [[r0 - 0.02, z0 - 0.14], [r0 + 0.04, z0 - 0.14], [r0 + 0.04, z0], [r0, z0]], SEG)
+    lathe(patina, [[r1, z1], [r1 + 0.04, z1], [r1 + 0.04, z1 + 0.14], [r1 - 0.02, z1 + 0.14]], SEG)
+    const hh = H / rows / 2
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < 2 * rows - 1; j++) diamond(pale, at(i + (j % 2) / 2), z0 + hh * (j + 1), wide * 0.33, hh * 0.66, out + 0.07)
+      // the half diamonds along both edges
+      diamond(pale, at(i + 0.5), z0 + 0.04, wide * 0.3, hh * 0.6, out + 0.07, 1)
+      diamond(pale, at(i + 0.5), z1 - 0.04, wide * 0.3, hh * 0.6, out + 0.07, -1)
     }
   }
+  frieze(FRIEZE_L[0], FRIEZE_L[1], 0.1, detail ? 82 : 41, 2)
+  frieze(FRIEZE_U[0], FRIEZE_U[1], 0.1, detail ? 70 : 35, 1)
 
-  // the slit windows of the shaft (detail): two rows, staggered
-  if (detail) {
-    for (const [z0, z1, off] of [[10.6, 11.9, 0], [19.8, 21.1, 360 / 16], [22.6, 23.6, 0]] as [number, number, number][])
-      for (let i = 0; i < 8; i++) {
-        const az = 20 + off + (i * 360) / 8, r = rShaft(z0) + 0.02, r1 = rShaft(z1) + 0.02, d = (0.13 / r) / D2R
-        face(win, [P(az - d, r, z0), P(az + d, r, z0), P(az + d, r1, z1), P(az - d, r1, z1)], radial(az))
-      }
+  // the slit windows: one low on each face, a pair over the frieze, and a higher one on the faces where the
+  // photos show it (the stair climbs there). [azimuth, foot, head]
+  {
+    const slits: XYZ[] = []
+    for (let k = 0; k < 7; k++) {
+      const c = TURRET_AZ[k] + 180 / 7
+      slits.push([c, 9.95, 11.75], [c - 11.8, 18.3, 20.1], [c + 11.8, 18.3, 20.1])
+      if (k === 2 || k === 3 || k === 6) slits.push([c, 22.1, 24.0])
+      if (k === 1) slits.push([c, 23.6, 25.3])
+    }
+    for (const [az, z0, z1] of slits) {
+      const r = rShaft(z0) + 0.06, r1 = rShaft(z1) + 0.06, d = (0.15 / r) / D2R
+      face(win, [P(az - d, r, z0), P(az + d, r, z0), P(az + d, r1, z1), P(az - d, r1, z1)], radial(az))
+    }
   }
 
   // the arms: a framed blue shield on the street side, breaking the lower frieze
@@ -407,37 +435,43 @@ function build(detail: boolean): Layer[] {
     const az = TURRET_AZ[STREET_FACE] + 360 / 14, d = radial(az), s: V3 = [d[1], -d[0], 0]
     const r = rShaft(15.3)
     const Q = (t: number, z: number, o: number): V3 => [d[0] * (r + o) + s[0] * t, d[1] * (r + o) + s[1] * t, z]
-    const fw = 1.3, z0 = 13.5, z1 = 17.3
-    face(dark, [Q(-fw, z0, 0.2), Q(fw, z0, 0.2), Q(fw, z1, 0.2), Q(-fw, z1, 0.2)], d)
-    face(dark, [Q(-fw, z1, -0.1), Q(-fw, z1, 0.2), Q(fw, z1, 0.2), Q(fw, z1, -0.1)], [0, 0, 1])
-    face(dark, [Q(-fw, z0, -0.2), Q(-fw, z0, 0.2), Q(-fw, z1, 0.2), Q(-fw, z1, -0.2)], [-s[0], -s[1], 0])
-    face(dark, [Q(fw, z0, -0.2), Q(fw, z0, 0.2), Q(fw, z1, 0.2), Q(fw, z1, -0.2)], s)
-    face(dark, [Q(-fw, z0, -0.2), Q(fw, z0, -0.2), Q(fw, z0, 0.2), Q(-fw, z0, 0.2)], [0, 0, -1])
-    // the heater shield
-    const sh: XY[] = [[-1.0, 16.9], [-1.0, 15.2]]
-    const n = detail ? 8 : 4
-    for (let i = 1; i < n; i++) { const t = i / n; sh.push([-1.0 * Math.cos((t * Math.PI) / 2), 15.2 - 1.3 * Math.sin((t * Math.PI) / 2)]) }
-    sh.push([0, 13.85])
-    for (let i = n - 1; i >= 1; i--) { const t = i / n; sh.push([1.0 * Math.cos((t * Math.PI) / 2), 15.2 - 1.3 * Math.sin((t * Math.PI) / 2)]) }
-    sh.push([1.0, 15.2], [1.0, 16.9])
-    face(blue, sh.map(([t, z]) => Q(t, z, 0.24)), d)
+    /** A plate with a convex outline, standing `o` off the wall, its edges closed back into it. */
+    const plate = (p: Part, ring: XY[], o: number) => {
+      face(p, ring.map(([t, z]) => Q(t, z, o)), d)
+      ring.forEach(([t, z], i) => {
+        const [u, v] = ring[(i + 1) % ring.length]
+        face(p, [Q(t, z, -0.3), Q(u, v, -0.3), Q(u, v, o), Q(t, z, o)], [s[0] * (v - z), s[1] * (v - z), -(u - t)])
+      })
+    }
+    // the shield: flat head, straight sides, a round foot drawn to a point (clockwise from the foot's right)
+    const shield = (g: number, n: number): XY[] => {
+      const hw = 1.05 + g, zt = 16.57 + g, zs = 14.35, zb = 13.13 - g
+      const side = Array.from({ length: n }, (_, i) => { const t = (i / n) * (Math.PI / 2); return [hw * Math.cos(t), zs - (zs - zb) * (0.82 * Math.sin(t) + 0.18 * (i / n))] as XY })
+      return [[0, zb], ...side.slice(1).reverse(), [hw, zs], [hw, zt], [-hw, zt], [-hw, zs], ...side.slice(1).map(([t, z]) => [-t, z] as XY)]
+    }
+    // the frieze's green course steps up round the shield's head
+    const zf = FRIEZE_L[1]
+    plate(patina, [[-1.5, zf], [1.5, zf], [1.5, 16.95], [-1.5, 16.95]], 0.2)
+    plate(patina, shield(0.17, detail ? 6 : 3), 0.27)
+    face(blue, shield(0, detail ? 6 : 3).map(([t, z]) => Q(t, z, 0.34)), d)
     if (detail) {
       // the upright griffin as a bold pale silhouette, the date scroll over it
       const griffin: XY[][] = [
-        [[-0.3, 14.3], [0.05, 14.3], [0.25, 15.3], [0.1, 15.9], [-0.15, 15.7], [-0.2, 15.0]], // body and legs
-        [[0.1, 15.9], [0.3, 16.25], [0.15, 16.45], [-0.05, 16.2]], // head
-        [[0.1, 15.4], [0.75, 16.4], [0.7, 15.6], [0.2, 15.0]], // wing
-        [[-0.3, 14.5], [-0.65, 14.9], [-0.6, 15.3], [-0.25, 14.9]], // tail
+        [[-0.3, 14.0], [0.05, 14.0], [0.25, 15.0], [0.1, 15.6], [-0.15, 15.4], [-0.2, 14.7]], // body and legs
+        [[0.1, 15.6], [0.3, 15.95], [0.15, 16.1], [-0.05, 15.9]], // head
+        [[0.1, 15.1], [0.75, 16.1], [0.7, 15.3], [0.2, 14.7]], // wing
+        [[-0.3, 14.2], [-0.65, 14.6], [-0.6, 15.0], [-0.25, 14.6]], // tail
       ]
-      for (const g of griffin) face(pale, g.map(([t, z]) => Q(t, z, 0.27)), d)
-      face(pale, [Q(-0.8, 16.55, 0.27), Q(0.8, 16.55, 0.27), Q(0.8, 16.8, 0.27), Q(-0.8, 16.8, 0.27)], d)
+      for (const g of griffin) face(pale, g.map(([t, z]) => Q(t, z, 0.41)), d)
+      face(pale, [Q(-0.75, 16.15, 0.41), Q(0.75, 16.15, 0.41), Q(0.75, 16.4, 0.41), Q(-0.75, 16.4, 0.41)], d)
     }
   }
 
   // ---------------------------------------------------------------- the transition: bands and arcade
   {
     const r0 = rShaft(FRIEZE_U[1])
-    lathe(pale, [[r0, FRIEZE_U[1]], [8.35, FRIEZE_U[1]], [8.35, 28.1], [8.3, 28.1]], SEG) // stone band
+    const zb = FRIEZE_U[1] + (detail ? 0.14 : 0) // over the green course
+    lathe(pale, [[r0, zb], [8.35, zb], [8.35, 28.1], [8.3, 28.1]], SEG) // stone band
     lathe(dark, [[8.3, 28.1], [8.3, ARC0]], SEG) // dark glazed band under the arcade
     // the arcade storey: the crown heptagon from ARC0, pale with dark pointed openings
     heptWalls(pale, A, ARC0, ARC1)
@@ -447,12 +481,12 @@ function build(detail: boolean): Layer[] {
       const n = 4, span = L - 2 * 1.2, w = span / n
       for (let i = 0; i < n; i++) {
         const c = 1.2 + w * (i + 0.5)
-        flat(dark, a, b, pointed(c, w * 0.32, ARC0 + 0.25, ARC1 - 0.35, detail ? 4 : 2), 0.03)
+        flat(dark, a, b, pointed(c, w * 0.32, ARC0 + 0.25, ARC1 - 0.35, detail ? 4 : 2), 0.07)
         if (detail) {
           // corbels under the piers between the arches
           if (i > 0) boxOn(dark, a, b, c - w / 2 - 0.16, c - w / 2 + 0.16, ARC0 - 0.55, ARC0, -0.2, 0.12, true)
           // the arches' pale rings
-          pointedRing(pale, a, b, c, w * 0.32, ARC1 - 0.35 - w * 0.32 * Math.sqrt(3), w * 0.12, 0.06, 3)
+          pointedRing(pale, a, b, c, w * 0.32, ARC1 - 0.35 - w * 0.32 * Math.sqrt(3), w * 0.12, 0.14, 3)
         }
       }
     }
@@ -480,37 +514,37 @@ function build(detail: boolean): Layer[] {
         boxOn(patina, a, b, s0 - 0.08, s1 + 0.08, top, top + 0.22, -0.58, 0.08, true)
         if (detail && m === 0) {
           // the two slits through the centre merlon
-          for (const t of [-0.2, 0.2]) flat(dark, a, b, [[c + t - 0.06, top - 1.4], [c + t + 0.06, top - 1.4], [c + t + 0.06, top - 0.4], [c + t - 0.06, top - 0.4]], 0.03)
+          for (const t of [-0.2, 0.2]) flat(dark, a, b, [[c + t - 0.06, top - 1.4], [c + t + 0.06, top - 1.4], [c + t + 0.06, top - 0.4], [c + t - 0.06, top - 0.4]], 0.07)
         }
       }
-      // the copings along the parapet between merlons
-      boxOn(patina, a, b, 0.6, L - 0.6, WALL, WALL + 0.12, -0.55, 0.06)
+      // the copings along the parapet between merlons, clear of the arch's point
+      for (const [s0, s1] of [[0.6, c - 0.75], [c + 0.75, L - 0.6]]) boxOn(patina, a, b, s0, s1, WALL, WALL + 0.12, -0.55, 0.06)
 
       // the blind arch: a grey pointed niche, a roundel over three lancets
       const hw = 1.55, sill = 31.4, apex = 38.7
-      flat(pale, a, b, pointed(c, hw, sill, apex, detail ? 8 : 5, 2), 0.03)
+      flat(pale, a, b, pointed(c, hw, sill, apex, detail ? 8 : 5, 2), 0.07)
       // brick tracery: the roundel's ring and the bars between the lancets
       const cz = 37.0, cr = 1.12, seg = detail ? 16 : 10, bw = detail ? 0.13 : 0.17
       for (let i = 0; i < seg; i++) {
         const t0 = (2 * Math.PI * i) / seg, t1 = (2 * Math.PI * (i + 1)) / seg
-        flat(brick, a, b, [[c + cr * Math.cos(t0), cz + cr * Math.sin(t0)], [c + (cr + bw) * Math.cos(t0), cz + (cr + bw) * Math.sin(t0)], [c + (cr + bw) * Math.cos(t1), cz + (cr + bw) * Math.sin(t1)], [c + cr * Math.cos(t1), cz + cr * Math.sin(t1)]], 0.06)
+        flat(brick, a, b, [[c + cr * Math.cos(t0), cz + cr * Math.sin(t0)], [c + (cr + bw) * Math.cos(t0), cz + (cr + bw) * Math.sin(t0)], [c + (cr + bw) * Math.cos(t1), cz + (cr + bw) * Math.sin(t1)], [c + cr * Math.cos(t1), cz + cr * Math.sin(t1)]], 0.14)
       }
       const lw = 0.36 // lancet half-width
       for (const lc of [-0.98, 0, 0.98]) {
         const top = lc === 0 ? 35.7 : 35.3
         // the brick between and round the lancets, as bars with pointed heads over them
-        if (lc !== 0) flat(brick, a, b, [[c + lc / 2 - bw, sill], [c + lc / 2 + bw, sill], [c + lc / 2 + bw, top - 0.5], [c + lc / 2 - bw, top - 0.5]], 0.06)
-        pointedRing(brick, a, b, c + lc, lw, top - lw * Math.sqrt(3), bw, 0.06, detail ? 4 : 2)
+        if (lc !== 0) flat(brick, a, b, [[c + lc / 2 - bw, sill], [c + lc / 2 + bw, sill], [c + lc / 2 + bw, top - 0.5], [c + lc / 2 - bw, top - 0.5]], 0.14)
+        pointedRing(brick, a, b, c + lc, lw, top - lw * Math.sqrt(3), bw, 0.14, detail ? 4 : 2)
         if (detail) {
-          // the slit in each lancet
-          flat(win, a, b, [[c + lc - 0.08, sill + 0.6], [c + lc + 0.08, sill + 0.6], [c + lc + 0.08, top - 0.7], [c + lc - 0.08, top - 0.7]], 0.08)
+          // the slits in the two outer lancets; the middle one is blind
+          if (lc !== 0) flat(win, a, b, [[c + lc - 0.08, sill + 0.6], [c + lc + 0.08, sill + 0.6], [c + lc + 0.08, top - 0.7], [c + lc - 0.08, top - 0.7]], 0.14)
         }
       }
       // a brick bar under the roundel, across the lancet heads
-      flat(brick, a, b, [[c - 1.4, 35.75], [c + 1.4, 35.75], [c + 1.4, 35.75 + bw], [c - 1.4, 35.75 + bw]], 0.06)
+      flat(brick, a, b, [[c - 1.4, 35.75], [c + 1.4, 35.75], [c + 1.4, 35.75 + bw], [c - 1.4, 35.75 + bw]], 0.14)
       if (detail) {
         // the roll moulding round the arch, in dark glazed brick
-        pointedRing(dark, a, b, c, hw, apex - hw * Math.sqrt(3), 0.18, 0.1, 8) // clear of the copings
+        pointedRing(dark, a, b, c, hw, apex - hw * Math.sqrt(3), 0.18, 0.2, 8) // clear of the copings
         // green glazed courses across the face at the sill and at the springing
         boxOn(patina, a, b, 0.5, c - hw - 0.1, 35.0, 35.15, 0, 0.06)
         boxOn(patina, a, b, c + hw + 0.1, L - 0.5, 35.0, 35.15, 0, 0.06)
@@ -524,9 +558,14 @@ function build(detail: boolean): Layer[] {
     const big = k === BIG, az = TURRET_AZ[k], c = P(az, RT, 0), cx = c[0], cy = c[1]
     const r = big ? RT_BIG : RT_SMALL, seg = detail ? 16 : 10
     const top = big ? TOP_BIG : TOP_SMALL, tip = big ? TIP_BIG : TIP_SMALL
-    const foot = big ? 24.1 : ARC0, coneTip = big ? 22.4 : 26.9
+    const foot = big ? 26.6 : ARC0, coneTip = big ? 22.4 : 26.9
     // the corbel cone under the turret, in dark glazed brick and stone
-    lathe(dark, [[0.15, coneTip], [r * 0.55, foot - (foot - coneTip) * 0.45], [r, foot]], seg, 0, cx, cy)
+    if (big) {
+      // the big one: ringed red brick for the upper half, then dark glaze drawn in to the stone tip
+      const zb = foot - (foot - coneTip) * 0.55
+      lathe(dark, [[0.15, coneTip], [r * 0.62, zb]], seg, 0, cx, cy)
+      lathe(brick, [[r * 0.62, zb], [r, foot]], seg, 0, cx, cy)
+    } else lathe(dark, [[0.15, coneTip], [r * 0.55, foot - (foot - coneTip) * 0.45], [r, foot]], seg, 0, cx, cy)
     disc(dark, 0.15, coneTip, seg, false, 0, cx, cy)
     // the shaft, with a cornice under the spire
     lathe(brick, [[r, foot], [r, top - 0.55], [r + 0.15, top - 0.35], [r + 0.15, top]], seg, 0, cx, cy)
@@ -534,14 +573,18 @@ function build(detail: boolean): Layer[] {
     for (const z of big ? [ARC1, 34.5, 39.0] : [ARC1, 35.0]) lathe(patina, detail ? [[r, z], [r + 0.08, z], [r + 0.08, z + 0.25], [r, z + 0.25]] : [[r + 0.08, z], [r + 0.08, z + 0.25], [r, z + 0.25]], seg, 0, cx, cy)
     if (detail) {
       // more rings, and on the big turret a stage of lancet slits under the cornice
-      for (const z of big ? [26.0, 28.0, 31.5, 37.0] : [32.5, 38.5]) lathe(dark, [[r, z], [r + 0.05, z], [r + 0.05, z + 0.18], [r, z + 0.18]], seg, 0, cx, cy)
+      for (const z of big ? [foot, 28.0, 31.5, 37.0] : [32.5, 38.5]) lathe(dark, [[r, z], [r + 0.05, z], [r + 0.05, z + 0.18], [r, z + 0.18]], seg, 0, cx, cy)
       if (big) for (let i = 0; i < 6; i++) {
         const t = (i * 360) / 6 + az, d = (0.1 / r) / D2R
         const q = (a: number, z: number): V3 => { const p = P(a, r + 0.02, z); return [p[0] + cx, p[1] + cy, z] }
         face(dark, [q(t - d, 39.5), q(t + d, 39.5), q(t + d, 41.2), q(t - d, 41.2)], radial(t))
       }
       // the corbel cone's rings
-      for (const f of [0.3, 0.65]) { const z = coneTip + (foot - coneTip) * f, rr = 0.15 + (r - 0.15) * f; lathe(pale, [[rr, z], [rr + 0.07, z], [rr + 0.07, z + 0.12], [rr, z + 0.12]], seg, 0, cx, cy) }
+      for (const f of big ? [0.18, 0.5, 0.64, 0.82] : [0.3, 0.65]) {
+        const z = coneTip + (foot - coneTip) * f
+        const rr = !big ? 0.15 + (r - 0.15) * f : f < 0.45 ? 0.15 + ((r * 0.62 - 0.15) * f) / 0.45 : r * (0.62 + (0.38 * (f - 0.45)) / 0.55)
+        lathe(big && f > 0.45 ? dark : pale, [[rr, z], [rr + 0.07, z], [rr + 0.07, z + 0.12], [rr, z + 0.12]], seg, 0, cx, cy)
+      }
     }
     // the copper spire: a short bell-cast foot, then a tall cone, and a ball
     const rs = r + 0.2
