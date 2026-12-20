@@ -101,6 +101,24 @@
       "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Kloster z Heiligen Kreuz Innenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Kloster_z_Heiligen_Kreuz_Innenhof.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kulturhistorischs Museum Rostock Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhistorischs_Museum_Rostock_Eingang.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kulturhistorisches Museum Rostock 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhistorisches_Museum_Rostock_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/rostock-kloster-zum-heiligen-kreuz.glb",

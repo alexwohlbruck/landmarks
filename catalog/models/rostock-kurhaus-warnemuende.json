@@ -113,6 +113,18 @@
       "url": "https://de.wikipedia.org/wiki/Kurhaus_Warnem%C3%BCnde",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemünde Panorama Neptun Ost",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Panorama_Neptun_Ost.jpg",
+      "author": "MyRobotron",
+      "license": "CC0"
+    },
+    {
+      "title": "Warnemünde, Rostock, Germany - panoramio (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde,_Rostock,_Germany_-_panoramio_(3).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
     }
   ],
   "file": "models/rostock-kurhaus-warnemuende.glb",
