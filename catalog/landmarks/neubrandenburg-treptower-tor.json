@@ -1,0 +1,20 @@
+{
+  "id": "neubrandenburg-treptower-tor",
+  "name": "Treptower Tor",
+  "model": "neubrandenburg-treptower-tor",
+  "place": "neubrandenburg",
+  "lng": 13.25477,
+  "lat": 53.55695,
+  "bearing": 357.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/28009659",
+    "way/896299115",
+    "way/896299114",
+    "way/672842660",
+    "way/896299116",
+    "way/896299122"
+  ],
+  "wikidata": "Q2451781"
+}
