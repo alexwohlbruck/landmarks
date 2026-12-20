@@ -1,0 +1,15 @@
+{
+  "id": "neubrandenburg-neues-tor",
+  "name": "Neues Tor",
+  "model": "neubrandenburg-neues-tor",
+  "place": "neubrandenburg",
+  "wikidata": "Q1746896",
+  "lng": 13.265824634,
+  "lat": 53.556184753,
+  "bearing": 1.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/39810651"
+  ]
+}
