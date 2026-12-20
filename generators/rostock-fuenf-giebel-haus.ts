@@ -131,6 +131,11 @@ function slab(p: Part, F: Fac, o: XY[], o0: number, o1: number, back = true) {
     face(p, [F.P(a[0], a[1], o0), F.P(b[0], b[1], o0), F.P(b[0], b[1], o1), F.P(a[0], a[1], o1)], F.V(b[1] - a[1], a[0] - b[0], 0))
   }
 }
+/** A box off a facade closed on all six sides, for one seen from behind too. */
+function boxB(p: Part, F: Fac, s0: number, s1: number, z0: number, z1: number, o0: number, o1: number) {
+  boxF(p, F, s0, s1, z0, z1, o0, o1)
+  if (o0 <= 0) face(p, [F.P(s0, z0, o0), F.P(s1, z0, o0), F.P(s1, z1, o0), F.P(s0, z1, o0)], F.V(0, 0, -1))
+}
 /** The points of a half disc over a springing line, right to left. */
 const half = (c: number, r: number, z: number, n: number): XY[] => Array.from({ length: n + 1 }, (_, k) => [c + r * Math.cos((k / n) * Math.PI), z + r * Math.sin((k / n) * Math.PI)] as XY)
 
@@ -140,16 +145,18 @@ function build(detail: boolean) {
 
   /**
    * A white casement window over s: `leaves` lights side by side, one white frame round them all.
-   * The detail model gives the frame its thickness and each light its transom.
+   * The detail model gives the frame its thickness and each light its transom. `solid` closes frame and panes
+   * at their edges in both models, where they are seen from the side or past a corner.
    */
-  const win = (F: Fac, [s0, s1]: Span, z0: number, z1: number, leaves = 1, base = 0, frame = true) => {
-    if (frame) { if (detail) boxF(white, F, s0, s1, z0, z1, base, base + O1); else quad(white, F, s0, s1, z0, z1, base + O1) }
+  const win = (F: Fac, [s0, s1]: Span, z0: number, z1: number, leaves = 1, base = 0, frame = true, solid = false) => {
+    const pane = (a: number, b: number, za: number, zb: number) => { if (solid) boxF(glass, F, a, b, za, zb, frame ? base + O1 : base, base + O2); else quad(glass, F, a, b, za, zb, base + O2) }
+    if (frame) { if (detail || solid) boxF(white, F, s0, s1, z0, z1, base, base + O1); else quad(white, F, s0, s1, z0, z1, base + O1) }
     const e = 0.1, m = 0.14, w = (s1 - s0 - 2 * e - (leaves - 1) * m) / leaves
     for (let k = 0; k < leaves; k++) {
       const a = s0 + e + k * (w + m), b = a + w
       const zm = z0 + e + (z1 - z0 - 2 * e) * 0.36
-      if (detail && z1 - z0 > 1.2) { quad(glass, F, a, b, z0 + e, zm - 0.05, base + O2); quad(glass, F, a, b, zm + 0.05, z1 - e, base + O2) }
-      else quad(glass, F, a, b, z0 + e, z1 - e, base + O2)
+      if (detail && z1 - z0 > 1.2) { pane(a, b, z0 + e, zm - 0.05); pane(a, b, zm + 0.05, z1 - e) }
+      else pane(a, b, z0 + e, z1 - e)
     }
   }
   /** A filled half-round head over a window. */
@@ -209,7 +216,7 @@ function build(detail: boolean) {
     // the strip windows behind the terraces, and the parapets in front of them
     const T = fac([g.x0, y1], [g.x1, y1])
     for (const [a, b] of [[0, pl], [pr, W]] as Span[]) if (b - a > 0.9) win(T, [a + 0.12, b - 0.12], ZB + 0.15, ZE - 0.1, Math.round((b - a) / 0.7))
-    for (const [a, b] of [[0, g.foot[0]], [g.foot[1], W]] as Span[]) if (b - a > 0.3) boxF(white, F, a, b, ZB, ZB + 0.16, -0.3, 0.08)
+    for (const [a, b] of [[0, g.foot[0]], [g.foot[1], W]] as Span[]) if (b - a > 0.3) boxB(white, F, a, b, ZB, ZB + 0.16, -0.3, 0.08)
 
     // ---- the steep roof running back from the gable ----------------------------
     const q0 = edgeL(g, ZR) + 0.3, q1 = edgeR(g, ZR) - 0.3, yg = g.yf + GT - 0.1
@@ -231,11 +238,11 @@ function build(detail: boolean) {
       const k = Math.hypot(b - a, g.zt - ZB) / (g.zt - ZB)
       slab(white, F, [[a - sg * e * k, ZB], [a + sg * w * k, ZB], [b + sg * w * k, g.zt + 0.14], [b - sg * e * k, g.zt + 0.14]], -GT - 0.08, 0.1)
     }
-    boxF(white, F, g.top[0], c0 + 0.04, g.zt, g.zt + 0.14, -GT - 0.08, 0.1)
-    boxF(white, F, c1 - 0.04, g.top[1], g.zt, g.zt + 0.14, -GT - 0.08, 0.1)
+    boxB(white, F, g.top[0], c0 + 0.04, g.zt, g.zt + 0.14, -GT - 0.08, 0.1)
+    boxB(white, F, c1 - 0.04, g.top[1], g.zt, g.zt + 0.14, -GT - 0.08, 0.1)
     if (g.slotWin) {
       win(F, [c0 + 0.04, c1 - 0.04], g.slotWin[0] + 0.02, g.slotWin[1], 1, -0.3)
-      quad(green, F, c0 + 0.04, c1 - 0.04, g.slotWin[1] + 0.04, zc, -0.3 + O1)
+      boxF(green, F, c0 + 0.04, c1 - 0.04, g.slotWin[1] + 0.04, zc, -0.3, -0.3 + O1)
     }
     if (g.lantern) {
       // a narrow glazed lantern hung in front of the slot, ending in a point below
@@ -247,7 +254,7 @@ function build(detail: boolean) {
       }
       bayCap(dark, F, b.pts, z1, true)
       bayPoint(dark, F, b.pts, z0, z0 - 0.75)
-      quad(white, F, c0 + 0.04, c1 - 0.04, z1 + 0.05, zc, -0.3 + O1)
+      boxF(white, F, c0 + 0.04, c1 - 0.04, z1 + 0.05, zc, -0.3, -0.3 + O1)
     }
 
     // ---- windows ---------------------------------------------------------------
@@ -284,7 +291,7 @@ function build(detail: boolean) {
       for (const f of b.faces) {
         quad(brick, f, 0, f.L, z0, z1, 0)
         const wide = f === b.faces[1]
-        for (let r = 0; r < rows; r++) win(f, [wide ? 0.08 : 0.12, f.L - (wide ? 0.08 : 0.12)], FL[r] - 0.15, FL[r] + (spire ? 2.1 : WH), wide ? 2 : 1)
+        for (let r = 0; r < rows; r++) win(f, [wide ? 0.08 : 0.12, f.L - (wide ? 0.08 : 0.12)], FL[r] - 0.15, FL[r] + (spire ? 2.1 : WH), wide ? 2 : 1, 0, true, true)
       }
       bayPoint(brick, F, b.pts, z0, z0 - 0.75)
       if (spire) { bayCap(tile, F, b.pts, z1, true); bayPoint(tile, F, b.pts, z1, z1 + 2.1) }
@@ -357,6 +364,7 @@ function build(detail: boolean) {
   lean([-29.9, -5.4], [-19.0, -5.4], [-19.0, Y0], [X0, Y0], [0, -0.5, 1])
   lean([-31.1, YB], [-31.1, -4.0], [X0, Y0], [X0, YB], [-0.5, 0, 1])
   face(dark, [[-31.1, -4.0, 3.4], [-29.9, -5.4, 3.4], [X0, Y0, 4.0]], [-0.5, -0.5, 1])
+  face(dark, [[-31.1, YB, 3.4], [X0, YB, 3.4], [X0, YB, 4.0]], [0, 1, 0]) // its north end
   walls(white, body, 3.4, ZC - 0.2)
   // one steep tile roof, hipped at the street corner, against its neighbours at the other two ends
   const ov = 0.3, eave: XY[] = [[X0 - ov, Y0 - ov], [-19.0, Y0 - ov], [-19.0, YB], [X0 - ov, YB]]
@@ -367,7 +375,7 @@ function build(detail: boolean) {
   cap(dark, crown, ZT)
   const Fs = fac([X0, Y0], [-19.0, Y0]), Fw = fac([X0, YB], [X0, Y0]), Fn = fac([-19.0, YB], [X0, YB])
   const Ps = fac([-29.9, -5.4], [-19.0, -5.4]), Pw = fac([-31.1, YB], [-31.1, -4.0])
-  for (const P of [Ps, Pw]) { const n = Math.round(P.L / 2.2), h = P.L / n; for (let k = 0; k < n; k++) win(P, [k * h + 0.12, (k + 1) * h - 0.12], 0.75, 3.1, 2, 0, false) }
+  for (const P of [Ps, Pw]) { const n = Math.round(P.L / 2.2), h = P.L / n; for (let k = 0; k < n; k++) win(P, [k * h + 0.12, (k + 1) * h - 0.12], 0.75, 3.1, 2, 0, false, true) }
   // windows in tall strips, each between two dark glazed-brick quoins, a third up the middle of a pair
   const strip = (F: Fac, s0: number, s1: number, n: number) => {
     for (const z of [4.95, 7.55, 10.15]) win(F, [s0, s1], z, z + 1.55, n)
@@ -387,15 +395,15 @@ function build(detail: boolean) {
       const a = o[i], b = o[(i + 1) % o.length]
       face(dark, [F.P(a[0], a[1], o1 - 1.1), F.P(b[0], b[1], o1 - 1.1), F.P(b[0], b[1], o1), F.P(a[0], a[1], o1)], F.V(b[1] - a[1], a[0] - b[0], 0))
     }
-    flat(white, F, ring(hw - 0.15, 0.12), o1 + O1)
+    slab(white, F, ring(hw - 0.15, 0.12), o1, o1 + O1, false)
     if (detail) {
       // four lights: two quarter heads over two squares
       for (const sg of [-1, 1]) {
         quad(glass, F, Math.min(c + sg * 0.06, c + sg * 0.6), Math.max(c + sg * 0.06, c + sg * 0.6), z + 0.22, z + 0.55, o1 + O2)
         const q = [...half(0, 0.6, 0, n).filter(([s]) => s > 0.08), [0.06, 0.597] as XY].map(([s, dz]) => [c + sg * s, z + 0.67 + dz * 0.9] as XY)
-        flat(glass, F, [[c + sg * 0.06, z + 0.67], ...q], o1 + O2)
+        slab(glass, F, [[c + sg * 0.06, z + 0.67], ...q], o1 + O1, o1 + O2, false)
       }
-    } else flat(glass, F, ring(hw - 0.27, 0.24), o1 + O2)
+    } else slab(glass, F, ring(hw - 0.27, 0.24), o1 + O1, o1 + O2, false)
   }
   for (const s of [4.9, 8.8]) { dormer(Fs, s, 12.75); dormer(Fs, s + 0.4, 15.5) }
   for (const s of [2.4, 6.0]) { dormer(Fw, s, 12.75); dormer(Fw, s + 0.6, 15.5) }

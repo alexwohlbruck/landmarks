@@ -250,7 +250,19 @@ function build(detail: boolean): Layer[] {
     box(wall, x0, y0, x1, y1, 0, z1 - 0.12, false)
     prism(brick, rect(x0 - 0.07, y0 - 0.07, x1 + 0.07, y1 + 0.07), z1 - 0.12, z1, true, true)
     const E: Record<string, [XY, XY]> = { e: [[x1, y0], [x1, y1]], w: [[x0, y1], [x0, y0]], n: [[x1, y1], [x0, y1]], s: [[x0, y0], [x1, y0]] }
-    for (const k of sides) { const [a, b] = E[k]; for (let z = z1 - 0.12 - bp; z > zs; z -= bp) panel(brick, a, b, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), z, z + bh, 0.06) }
+    // a band runs on round each corner whose other side is striped too, so no band's back shows past it
+    const ring = 'senw'
+    for (const k of sides) {
+      const [a, b] = E[k], i = ring.indexOf(k), L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      const s0 = sides.includes(ring[(i + 3) % 4]) ? -0.06 : 0, s1 = sides.includes(ring[(i + 1) % 4]) ? L + 0.06 : L
+      const { P, n, u } = along(a, b)
+      for (let z = z1 - 0.12 - bp; z > zs; z -= bp) {
+        panel(brick, a, b, s0, s1, z, z + bh, 0.06)
+        for (const [s, e] of [[s0, -1], [s1, 1]]) if (s < 0 || s > L) face(brick, [P(s, z, 0), P(s, z, 0.06), P(s, z + bh, 0.06), P(s, z + bh, 0)], [u[0] * e, u[1] * e, 0])
+        // splayed back to the wall above and below (level ledges would lie in the planes of the stairs' treads)
+        for (const [zo, dz] of [[z + bh, 0.03], [z, -0.03]]) face(brick, [P(s0, zo, 0.06), P(s1, zo, 0.06), P(s1, zo + dz, 0), P(s0, zo + dz, 0)], [n[0] * 0.03, n[1] * 0.03, Math.sign(dz) * 0.06])
+      }
+    }
   }
   /** A flight of n risers climbing from z0 to z1 as it goes from (x0) to (x1); the last riser is the upper floor's edge. */
   const flight = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, n: number, zb = 0) => {
@@ -499,7 +511,7 @@ function build(detail: boolean): Layer[] {
     for (const s of [-1, 1]) {
       const yy = (a: number, b: number): [number, number] => s < 0 ? [YC - b, YC - a] : [YC + a, YC + b]
       const N = s < 0 ? 's' : 'n', I = s < 0 ? 'n' : 's' // the outward and the stair side
-      const [a0, a1] = yy(S + 0.1, E - 1.1); box(step, HALL.x1 - 0.5, a0, 22.3, a1, 0, Z_UP)
+      const [a0, a1] = yy(S + 0.1, E - 0.8); box(step, HALL.x1 - 0.5, a0, 22.3, a1, 0, Z_UP)
       const [b0, b1] = yy(J + 0.1, E - 0.3); box(step, 22.3, b0, 24.1, b1, 0, Z_UP)
       const W = (xa: number, xb: number, p: number, q: number, zs: number, zt: number, sides: string) => { const [c, d] = yy(p, q); banded(xa, xb, c, d, zs, zt, sides) }
       // the upper wall: flank beside the stair, the middle stretch, the jog, the end stretch, the return to the block
@@ -521,9 +533,9 @@ function build(detail: boolean): Layer[] {
       }
       // the low planter wall before the garden block
       const [p0, p1] = yy(E, s < 0 ? 22.4 : 23.2)
-      banded(23.3, 23.75, p0, p1, GG - 0.1, 1.65, 'e' + N)
+      banded(23.3, 23.75, p0, p1, GG + 0.15, 1.65, 'e' + N)
       const pe = s < 0 ? p0 : p1 - 0.45
-      banded(GX, 23.3, pe, pe + 0.45, GG - 0.1, 1.65, N)
+      banded(GX, 23.3, pe, pe + 0.45, GG + 0.15, 1.65, N)
       box(step, GX - 0.1, p0 + 0.1, 23.4, p1 - 0.1, 0, 1.2)
     }
     flight(24.6, 21.95, YC - S, YC + S, Z_LOW, Z_UP, detail ? 10 : 5, Z_LOW - 0.1)

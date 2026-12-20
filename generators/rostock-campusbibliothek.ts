@@ -296,8 +296,8 @@ export function build(detail: boolean): Mat[] {
     if (detail) {
       // the rail between the two storeys and the parapet rail
       for (const z of [LZ + 2.8]) {
-        box(frame, LX, X1 - 0.3, Y0 + 0.12, Y0 + 0.24, z - 0.12, z)
-        box(frame, X1 - 0.24, X1 - 0.12, Y0 + 0.3, LY, z - 0.12, z)
+        box(frame, LX, X1 - 0.3, Y0 + 0.12, Y0 + 0.24, z - 0.12, z, true, true)
+        box(frame, X1 - 0.24, X1 - 0.12, Y0 + 0.3, LY, z - 0.12, z, true, true)
       }
       // mullions on the loggia's glass wall
       for (const [a, b] of [[[LX, Y0], [LX, LY]]] as [XY, XY][]) {
@@ -325,8 +325,9 @@ export function build(detail: boolean): Mat[] {
     for (let k = 1; k < n; k++) { const u = u0 + ((u1 - u0) * k) / n; panel(dark, sw, rect(u - 0.15, u + 0.15, zg, SLAB), 0.18) }
     const pitch = detail ? 0.42 : 0.84, h = detail ? 0.3 : 0.6, d = 0.24, EU = X1 - LX
     const slat = (f: Face, a: number, b: number, z: number) => {
-      if (detail) faceBox(tan, f, a, b, z, z + h, d, d - 0.05, true)
-      else panel(tan, f, rect(a, b, z, z + h), d)
+      // (closed at the back, which shows between the slats and from the roof's edge)
+      if (detail) closedBox(tan, f, a, b, z, z + h, d, d - 0.05)
+      else { panel(tan, f, rect(a, b, z, z + h), d); backBand(tan, f, [[a, b, z], [a, b, z + h]], d) }
     }
     for (let z = GP + 0.1; z + h < ROOF; z += pitch) {
       slat(sw, u0, u1, z)
@@ -434,8 +435,8 @@ export function build(detail: boolean): Mat[] {
   // ------------------------------------------------ the porch at the wing's north-east end (170224 03, 05)
   {
     // grey panels: a closed box at each end, the canopy with its deep fascia between, the doors set back
-    box(roof, XI, QX, QY0, QY0 + 4.4, GP, QZ)
-    box(roof, XI, QX - 0.0, QY1 - 2.6, QY1, GP, QZ + 0.1)
+    box(roof, XI, QX, QY0, QY0 + 4.4, 0, QZ)
+    box(roof, XI, QX - 0.0, QY1 - 2.6, QY1, 0, QZ + 0.1)
     box(roof, XI, QX, QY0 + 4.4, QY1 - 2.6, QZ - 0.9, QZ, true, true)
     const fr: Face = { o: [QX, QY0, 0], U: [0, 1, 0], n: [1, 0, 0] }
     if (detail) {
@@ -443,6 +444,7 @@ export function build(detail: boolean): Mat[] {
       // the doors and their glazing, set back under the canopy
       const back: Face = { o: [XI + 1.2, QY0, 0], U: [0, 1, 0], n: [1, 0, 0] }
       box(win, XI, XI + 1.2, QY0 + 4.4, QY1 - 2.6, GP, QZ - 0.9, false)
+      box(roof, XI, XI + 1.2, QY0 + 4.4, QY1 - 2.6, 0, GP, false) // its foot in the ground
       panel(desk, back, rect(6.2, 8.4, GP, GP + 2.4), 0.07)
       for (let y = QY0 + 5.4; y < QY1 - 2.6; y += 1.2) faceBox(frame, back, y - QY0 - 0.04, y - QY0 + 0.04, GP, QZ - 0.9, 0.14, 0, false)
       // the notice window in the closed box

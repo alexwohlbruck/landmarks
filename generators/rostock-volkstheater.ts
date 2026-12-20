@@ -173,6 +173,8 @@ function coping(p: Part, ring: XY[], z: number, h = 0.35, o = 0.1, w = 0.35) {
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n
     poly(p, [[inn[i][0], inn[i][1], z + 0.1], [out[i][0], out[i][1], z + 0.1], [out[j][0], out[j][1], z + 0.1], [inn[j][0], inn[j][1], z + 0.1]], [0, 0, 1])
+    // the lip's underside
+    poly(p, [[ring[i][0], ring[i][1], z - h], [ring[j][0], ring[j][1], z - h], [out[j][0], out[j][1], z - h], [out[i][0], out[i][1], z - h]], [0, 0, -1])
     // inner face of the lip, looking into the roof
     const a = inn[i], b = inn[j]
     const nx = -(b[1] - a[1]), ny = b[0] - a[0], l = Math.hypot(nx, ny)
@@ -195,10 +197,10 @@ function offset(ring: XY[], d: number): XY[] {
 const norm = (v: XY): XY => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l] }
 
 /** An octagonal column at (x, y), radius r, z0..z1. */
-function column(p: Part, x: number, y: number, r: number, z0: number, z1: number) {
+function column(p: Part, x: number, y: number, r: number, z0: number, z1: number, top = false) {
   const ring: XY[] = []
   for (let k = 0; k < 8; k++) { const a = ((k + 0.5) / 8) * 2 * Math.PI; ring.push([x + r * Math.cos(a), y + r * Math.sin(a)]) }
-  prism(p, ring, z0, z1, false)
+  prism(p, ring, z0, z1, top)
 }
 
 // The brick block 633532387: x -20.8..-8.3, its south end a semicircle about (-14.55, -32.1).
@@ -339,15 +341,15 @@ export function build(detail: boolean): Mat[] {
   const rf = faces(RX0, FX1, RY0, FY1)
   wnd(win, sf, rf.S.f, 6.0, 7.6, ground(RY0), ground(RY0) + 2.7, 5, 0.78)
   wnd(win, sf, rf.W.f, 10.5, 6.0, ground(-27) + 0.4, ground(-27) + 2.6, 4, 0)
-  for (const u of [1.7, 4.8, 8.7, 12.6]) column(steel, FX0 + u, RY0 - 0.6, 0.2, ground(RY0) - 0.5, FBOT)
-  for (const v of [5.5, 11.0]) column(steel, RX0 - 0.6, FY0 + v, 0.2, ground(FY0 + v) - 0.5, FBOT)
+  for (const u of [1.7, 4.8, 8.7, 12.6]) column(steel, FX0 + u, RY0 - 0.6, 0.2, 0, FBOT)
+  for (const v of [5.5, 11.0]) column(steel, RX0 - 0.6, FY0 + v, 0.2, 0, FBOT)
 
   // North wing of the foyer, 633532394: x -45.2..-29.6, y -15..-8: blank brick with a white
   // coping and a steel flue on its west wall (Panoramax 2023)
   const NTOP = 13.6, nw = rect(-45.2, -29.6, -15.0, -8.0), nf = faces(-45.2, -29.6, -15.0, -8.0)
   block(brick, white, nw, 0, NTOP)
   coping(white, nw, NTOP, 0.25, 0.07, 0.3)
-  column(steel, -45.6, -11.6, 0.22, ground(-10), NTOP + 1.3)
+  column(steel, -45.6, -11.6, 0.22, 0, NTOP + 1.3, true)
   if (detail) { cyl(steel, -45.6, -11.6, 0.38, NTOP + 1.3, NTOP + 1.5); for (const z of [6.5, 9.5, 12.5]) block(steel, steel, rect(-45.5, -45.1, -11.7, -11.5), z, z + 0.1) }
   // its north wall to the yard (estimated: a gate and two rows of small windows)
   for (let i = 0; i < 5; i++) for (const z of [6.4, 10.2]) wnd(win, sf, nf.N.f, 1.8 + i * 3.0, 1.2, z, z + 1.3, 2, 0)
@@ -363,7 +365,7 @@ export function build(detail: boolean): Mat[] {
   cap(white, rect(-33.3, -29.7, -31.7, -15.1), 9.0, false)
   poly(white, rect(-33.3, -29.7, -31.7, -31.6).map(([x, y]) => [x, y, 9.6] as V3), [0, 0, 1])
   poly(white, rect(-29.8, -29.7, -31.6, -15.1).map(([x, y]) => [x, y, 9.6] as V3), [0, 0, 1])
-  column(steel, -30.2, -31.2, 0.2, ground(-31.2) - 0.5, 9.0)
+  column(steel, -30.2, -31.2, 0.2, 0, 9.0)
   sides(brick, rect(-33.2, -30.8, -29.4, -15.0), 0, 9.0, [2, 3])
   sides(white, offB, 0, OTOP, [1]); cap(white, offB, OTOP)
   coping(white, offB, OTOP, 0.2, 0.07, 0.3)
@@ -490,7 +492,7 @@ export function build(detail: boolean): Mat[] {
   for (const [x, y] of [[5.4, -5.0], [17.0, -5.6], [9.4, -7.4], [4.9, -10.7], [16.8, -11.3]] as XY[]) {
     const r = rect(x - 1.0, x + 1.0, y - 0.8, y + 0.8)
     block(white, white, r, STOP, STOP + 0.4)
-    cap(steel, offset(r, -0.2), STOP + 0.47) // dark by day, and not lit: they stand over the flies
+    block(steel, steel, offset(r, -0.2), STOP + 0.4, STOP + 0.47) // dark by day, and not lit: they stand over the flies
   }
   // its openings are estimated: louvred vents under the roof, the stairs' windows in the two
   // southern projections, doors on to the low roofs
@@ -564,11 +566,12 @@ export function build(detail: boolean): Mat[] {
   sides(white, rect(HX0, HX1, HY0, HY1), 0, EAVE, [2])
   // the rear and side walls up to the flat top, the steep roof on the street side
   poly(white, [[HX1, HY0, EAVE], [HX1, MY, EAVE], [HX1, MY, HTOP], [HX1, HY0, HTOP]], [1, 0, 0])
-  poly(white, [[HX1, MY, EAVE], [HX1, HY1, EAVE], [HX1, MY, HTOP]], [1, 0, 0])
+  poly(white, [[HX1, MY, EAVE - 0.1], [HX1, HY1 + 0.3, EAVE - 0.1], [HX1, MY, HTOP]], [1, 0, 0])
   poly(white, [[HX0, MY, EAVE], [HX0, HY0, EAVE], [HX0, HY0, HTOP], [HX0, MY, HTOP]], [-1, 0, 0])
-  poly(white, [[HX0, HY1, EAVE], [HX0, MY, EAVE], [HX0, MY, HTOP]], [-1, 0, 0])
+  poly(white, [[HX0, HY1 + 0.3, EAVE - 0.1], [HX0, MY, EAVE - 0.1], [HX0, MY, HTOP]], [-1, 0, 0])
   poly(white, [[HX0, HY0, EAVE], [HX1, HY0, EAVE], [HX1, HY0, HTOP], [HX0, HY0, HTOP]], [0, -1, 0])
   poly(steel, [[HX0, HY1 + 0.3, EAVE - 0.1], [HX1, HY1 + 0.3, EAVE - 0.1], [HX1, MY, HTOP], [HX0, MY, HTOP]].reverse() as V3[], [0, HTOP - EAVE, HY1 - MY])
+  poly(steel, [[HX0, HY1 + 0.3, EAVE - 0.1], [HX1, HY1 + 0.3, EAVE - 0.1], [HX1, MY, HTOP], [HX0, MY, HTOP]], [0, EAVE - HTOP, MY - HY1]) // its underside, seen at the eave and from the yard
   poly(steel, [[HX0, HY0, HTOP], [HX1, HY0, HTOP], [HX1, MY, HTOP], [HX0, MY, HTOP]], [0, 0, 1])
   {
     const N = faces(HX0, HX1, HY0, HY1).N, U = (x: number) => HX1 - x // u runs west from x = 22
@@ -577,7 +580,7 @@ export function build(detail: boolean): Mat[] {
     const porch = [1.3, -1.0], PH = 0.92, PS = 3.65, PZ = 4.95, D = 2.2
     const px = [2.4, 0.15, HX0]
     panel(white, N.f, rect(0, U(px[0]), 0, PZ), 0)
-    panel(white, N.f, rect(0, N.L, PZ, EAVE), 0)
+    panel(white, N.f, rect(0, N.L, PZ, EAVE + 0.4), 0) // up to the underside of the roof
     porch.forEach((x, i) => {
       const hole = archRows(U(x), PH, 0, PS, 0.5, detail ? 8 : 5)
       wallWithHole(white, N.f, U(px[i]), U(px[i + 1]), 0, PZ, hole)
@@ -701,8 +704,11 @@ function gabled(wall: Part, roofP: Part, x0: number, x1: number, y0: number, y1:
   const xm = (x0 + x1) / 2, o = 0.3, k = (zr - eave) / ((x1 - x0) / 2), ze = eave - o * k
   poly(wall, [[x0, y0, eave], [x1, y0, eave], [xm, y0, zr]], [0, -1, 0])
   poly(wall, [[x1, y1, eave], [x0, y1, eave], [xm, y1, zr]], [0, 1, 0])
-  poly(roofP, [[x0 - o, y1 + o, ze], [x0 - o, y0 - o, ze], [xm, y0 - o, zr], [xm, y1 + o, zr]], [-k, 0, 1])
-  poly(roofP, [[x1 + o, y0 - o, ze], [x1 + o, y1 + o, ze], [xm, y1 + o, zr], [xm, y0 - o, zr]], [k, 0, 1])
+  const w: V3[] = [[x0 - o, y1 + o, ze], [x0 - o, y0 - o, ze], [xm, y0 - o, zr], [xm, y1 + o, zr]]
+  const e: V3[] = [[x1 + o, y0 - o, ze], [x1 + o, y1 + o, ze], [xm, y1 + o, zr], [xm, y0 - o, zr]]
+  poly(roofP, w, [-k, 0, 1]); poly(roofP, e, [k, 0, 1])
+  // the undersides, seen where the sheets stand out past the walls
+  poly(roofP, w.reverse(), [k, 0, -1]); poly(roofP, e.reverse(), [-k, 0, -1])
 }
 
 /** A block with a segmental barrel roof along y: springing zs at x0/x1, crown zc. */
@@ -720,6 +726,8 @@ function barrel(wall: Part, roofP: Part, x0: number, x1: number, y0: number, y1:
     const na: V3 = [nxa, 0, nza], nb: V3 = [nxb, 0, nzb]
     roofP.tri([xa, y0 - 0.2, za], [xb, y0 - 0.2, zb], [xb, y1 + 0.2, zb], undefined, undefined, undefined, [na, nb, nb])
     roofP.tri([xa, y0 - 0.2, za], [xb, y1 + 0.2, zb], [xa, y1 + 0.2, za], undefined, undefined, undefined, [na, nb, na])
+    // its underside, seen where it stands out past the end walls
+    poly(roofP, [[xa, y0 - 0.2, za], [xa, y1 + 0.2, za], [xb, y1 + 0.2, zb], [xb, y0 - 0.2, zb]])
   }
   // the end walls under the arch
   for (const [y, n] of [[y0, -1], [y1, 1]] as [number, number][]) {

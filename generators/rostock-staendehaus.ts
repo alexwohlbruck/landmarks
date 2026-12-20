@@ -160,7 +160,7 @@ function roofSlab(p: Part, f: Face, rows: Rows, d0: number, d1: number, bottom =
 }
 
 /** A flat glazing bar lying on a slope from a to b: w wide, standing h over it (n is the slope's normal). */
-function slopeBar(p: Part, a: V3, b: V3, n: V3, w: number, h: number) {
+function slopeBar(p: Part, a: V3, b: V3, n: V3, w: number, h: number, ends = false) {
   const d: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d)
   if (L < 0.05) return
   const s: V3 = [(d[1] * n[2] - d[2] * n[1]) / L * w / 2, (d[2] * n[0] - d[0] * n[2]) / L * w / 2, (d[0] * n[1] - d[1] * n[0]) / L * w / 2]
@@ -170,12 +170,14 @@ function slopeBar(p: Part, a: V3, b: V3, n: V3, w: number, h: number) {
     const m: V3 = [s[0] * i, s[1] * i, s[2] * i], l = Math.hypot(...m)
     poly(p, [q(a, i, -0.05), q(b, i, -0.05), q(b, i, h), q(a, i, h)], [m[0] / l, m[1] / l, m[2] / l])
   }
+  if (ends) for (const [v, i] of [[a, -1], [b, 1]] as [V3, number][]) poly(p, [q(v, 1, -0.05), q(v, -1, -0.05), q(v, -1, h), q(v, 1, h)], [(d[0] / L) * i, (d[1] / L) * i, (d[2] / L) * i])
 }
 
 export function build(detail: boolean): Mat[] {
   const brick = new Part(), slate = new Part(), win = new Part(), green = new Part(), stone = new Part(), glass = new Part()
   const dark = slate // the glazed black-brown bricks share the slate's colour (six materials)
   const seg = detail ? 8 : 4, sw = detail ? 4 : 2
+  const pole = (x: number, y: number, r: number) => detail ? octagon(x, y, r) : rect(x - r, x + r, y - r, y + r)
 
   // ---- massing --------------------------------------------------------------
   prism(brick, rect(WX, EX, SEY, NY), 0, EAVE)
@@ -202,7 +204,7 @@ export function build(detail: boolean): Mat[] {
     // the south roof in two lengths: its eave steps with the two outer blocks
     for (const [s0, s1, y] of [[WX + 0.3, 0, SWY], [0, EX - 0.3, SEY]]) saddle(true, s0, s1, y - ov, GY, -9.4, RIDGE)
     // soffits
-    for (const [x0, x1, y0, y1] of [[WX - ov, WX, SWY, NY], [EX, EX + ov, SEY, NY], [WX, EX, NY, NY + ov], [WX, TX[0] - TW, SWY - ov, SWY], [TX[1] + TW, EX, SEY - ov, SEY]]) prism(dark, rect(x0, x1, y0, y1), ze - 0.18, ze + 0.02, false, true)
+    for (const [x0, x1, y0, y1] of [[WX - ov, WX, SWY, NY], [EX, EX + ov, SEY, NY], [WX, EX, NY, NY + ov], [WX, TX[0] - TW, SWY - ov, SWY], [TX[1] + TW, EX, SEY - ov, SEY]]) prism(dark, rect(x0, x1, y0, y1), ze - 0.18, ze - 0.02, true, true)
     // the north gables of the east and west wings, with their copings and corner pinnacles
     const nf = faceAt(0, NY, 0, 1)
     for (const [uo, ur, ui] of [[-WX, -WX - RIN, -WX - CIN], [-EX, -EX + RIN, -EX + CIN]]) {
@@ -242,7 +244,7 @@ export function build(detail: boolean): Mat[] {
         slopeBar(stone, [x + s * (hx - d), y - hy + d, z(d)], [x + s * (hx - d), y + hy - d, z(d)], m, w, h)
       }
       // the hips
-      for (const t of [-1, 1]) slopeBar(stone, [x + s * hx, y + t * hy, z(0)], [x + s * rx, y, z(hy)], [0, 0, 1], w * 1.7, h + 0.06)
+      for (const t of [-1, 1]) slopeBar(stone, [x + s * hx, y + t * hy, z(0)], [x + s * rx, y, z(hy)], [0, 0, 1], w * 1.7, h + 0.06, true)
     }
     slopeBar(stone, [x - rx - 0.1, y, z1], [x + rx + 0.1, y, z1], [0, 0, 1], w * 1.9, h + 0.08)
   }
@@ -254,7 +256,7 @@ export function build(detail: boolean): Mat[] {
     prism(brick, rect(CX0, CX1, -11.0, -5.5), FLAT - 0.2, CTOP - 0.1)
     prism(dark, rect(x0, x1, y0, YF), CTOP - 0.3, CTOP - 0.08, false, true)
     // the ridge's two finials
-    for (const s of [-1, 1]) prism(dark, octagon(AX + s * hr, ym, 0.06), CRIDGE - 0.2, CRIDGE + 1.6)
+    for (const s of [-1, 1]) prism(dark, pole(AX + s * hr, ym, 0.06), CRIDGE - 0.2, CRIDGE + 1.6)
   }
 
   // small slate dormers on the wings' outer slopes, with sharp gabled roofs
@@ -262,7 +264,7 @@ export function build(detail: boolean): Mat[] {
   const dormer = (f: Face, u: number, w = 0.62, h = 1.0, a = 0.9) => {
     const zb = EAVE + a * slope - 0.25
     bandSlab(slate, f, symRows(u, [[w, zb], [w, zb + h]]), -a - 1.4, -a)
-    bandSlab(slate, f, symRows(u, [[w + 0.25, zb + h - 0.1], [0, zb + h + w * 2.1]]), -a - 2.0, -a + 0.25, true)
+    ;(w > 1 ? roofSlab : bandSlab)(slate, f, symRows(u, [[w + 0.25, zb + h - 0.1], [0, zb + h + w * 2.1]]), -a - 2.0, -a + 0.25, true)
     panel(win, f, [[u - w * 0.6, zb + 0.15], [u + w * 0.6, zb + 0.15], [u + w * 0.6, zb + h - 0.15], [u - w * 0.6, zb + h - 0.15]], -a + 0.06)
     if (detail) { const c = fp(f, u, 0, -a + 0.1); prism(dark, octagon(c[0], c[1], 0.035), zb + h + w * 2.0, zb + h + w * 2.1 + 1.2) }
   }
@@ -344,7 +346,7 @@ export function build(detail: boolean): Mat[] {
   for (const f of [faceAt(EX, 0, 1, 0), faceAt(WX, 0, -1, 0)]) {
     const uc = GY * f.n[0], us = ((f.n[0] > 0 ? SEY : SWY) - 0.28) * f.n[0]
     // the brick end wall under the south roof's slope, between the eave and the gable
-    bandSlab(brick, f, [[Math.min(us, uc), Math.max(us, uc), EAVE - 0.25], [Math.min(us, uc), Math.max(us, uc), EAVE + 0.05], [uc, uc, RIDGE + 0.28]], -0.4, 0.02)
+    roofSlab(brick, f, [[Math.min(us, uc), Math.max(us, uc), EAVE - 0.25], [Math.min(us, uc), Math.max(us, uc), EAVE + 0.05], [uc, uc, RIDGE + 0.28]], -0.4, 0.02)
     const Z = EAVE - 0.8
     // the gable: a tall middle of two gablets and a lower one at each side, closed behind where it stands over the roof
     const part = (u: number, hw: number, z: number, za: number) => {
@@ -444,7 +446,7 @@ export function build(detail: boolean): Mat[] {
     }
     if (detail) for (const sx of [-1, 1]) for (const sy of [-1, 1]) prism(dark, octagon(tx + sx * 1.58, yc + sy * 1.58, 0.05), 25.6, 27.3)
     // the ball and the gilt banner vane
-    prism(dark, octagon(tx, yc, 0.05), TIP - 0.2, TIP + 1.9)
+    prism(dark, pole(tx, yc, 0.05), TIP - 0.2, TIP + 1.9)
     ball(dark, tx, yc, TIP + 0.1, detail ? 0.2 : 0.24, 6)
     if (detail) {
       panel(dark, faceAt(0, yc, 0, -1), [[tx, TIP + 1.0], [tx + 0.7, TIP + 1.0], [tx + 0.7, TIP + 1.5], [tx, TIP + 1.5]], 0.02)

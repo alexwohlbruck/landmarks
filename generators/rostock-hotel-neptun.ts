@@ -223,7 +223,7 @@ function relief(p: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: n
   if (top) face(p, [P(s0, z1, d0), P(s0, z1, d1), P(s1, z1, d1), P(s1, z1, d0)], [0, 0, 1])
   if (bottom) face(p, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z0, d1), P(s0, z0, d1)], [0, 0, -1])
   // a block standing off the wall (a balcony's parapet) is closed at its back too
-  if (d0 > 1e-6) face(p, [P(s1, z0, d0), P(s0, z0, d0), P(s0, z1, d0), P(s1, z1, d0)], [-n[0], -n[1], 0])
+  if (Math.abs(d0) > 1e-6) face(p, [P(s1, z0, d0), P(s0, z0, d0), P(s0, z1, d0), P(s1, z1, d0)], [-n[0], -n[1], 0])
 }
 
 /** A balcony's parapet runs from just under its floor to 0.95 m over it. */
@@ -256,7 +256,13 @@ function balcony(wall: Part, rail: Part, r: XY[], front: number[], z: number, de
     const z0 = z + PAR1 + 0.16, z1 = z0 + 0.07
     face(rail, [P(0, z0, -0.02), P(L, z0, -0.02), P(L, z1, -0.02), P(0, z1, -0.02)], [m[0], m[1], 0])
     face(rail, [P(0, z0, -0.1), P(L, z0, -0.1), P(L, z1, -0.1), P(0, z1, -0.1)], [-m[0], -m[1], 0])
-    face(rail, [P(0, z1, -0.02), P(L, z1, -0.02), P(L, z1, -0.1), P(0, z1, -0.1)], [0, 0, 1])
+    for (const [zr, up] of [[z1, 1], [z0, -1]]) face(rail, [P(0, zr, -0.02), P(L, zr, -0.02), P(L, zr, -0.1), P(0, zr, -0.1)], [0, 0, up])
+    // both closed at their ends
+    for (const [s, e] of [[0, -1], [L, 1]]) {
+      const out: V3 = [((b[0] - a[0]) * e) / L, ((b[1] - a[1]) * e) / L, 0]
+      face(wall, [P(s, z, 0), P(s, z, -t), P(s, z + PAR1, -t), P(s, z + PAR1, 0)], out)
+      face(rail, [P(s, z0, -0.02), P(s, z0, -0.1), P(s, z1, -0.1), P(s, z1, -0.02)], out)
+    }
   }
 }
 
@@ -366,10 +372,10 @@ function build(detail: boolean): Layer[] {
       for (let k = i === 8 ? 1 : 0; k < n; k++) {
         const [x, y] = P(0.5 + ((L - 1.0) * k) / n, 0, -0.5), ring: XY[] = [], m = detail ? 10 : 4
         for (let q = 0; q < m; q++) ring.push([x + 0.3 * Math.cos((q / m) * 2 * Math.PI), y + 0.3 * Math.sin((q / m) * 2 * Math.PI)])
-        prism(wall, ring, PROM - 0.8, Z_F, false)
+        prism(wall, ring, 0, Z_F, false)
       }
       if (detail) relief(roof, PODIUM[i], PODIUM[j], 0.1, L - 0.1, Z_B + 0.25, Z_B + 0.33, -0.1, -0.18) // the gallery's handrail
-      if (detail) for (let s = 0.6; s < L; s += 2.4) relief(roof, PODIUM[i], PODIUM[j], s, s + 0.07, Z_B, Z_B + 0.27, -0.1, -0.18, false, false)
+      if (detail) for (let s = 0.6; s < L - 0.2; s += 2.4) relief(roof, PODIUM[i], PODIUM[j], s, s + 0.07, Z_B, Z_B + 0.27, -0.1, -0.18, false, false)
     }
   }
   if (detail) {
@@ -378,7 +384,7 @@ function build(detail: boolean): Layer[] {
     const at = (k: number, q: number): XY => { const a = a0 + (sweep * k) / n; return [cx + q * Math.cos(a), cy + q * Math.sin(a)] }
     const pole: XY[] = []
     for (let q = 0; q < 8; q++) pole.push([cx + 0.22 * Math.cos((q * Math.PI) / 4), cy + 0.22 * Math.sin((q * Math.PI) / 4)])
-    prism(wall, pole, PROM - 0.8, z1 + 2.4)
+    prism(wall, pole, 0, z1 + 2.4)
     for (let k = 0; k < n; k++) {
       const z = z1 - ((z1 - PROM) * k) / n, a = at(k, r), b = at(k + 1, r), c = at(k + 1, 0.2), d = at(k, 0.2)
       const tread: XY[] = [b, a, d, c] // counter-clockwise: the stair winds down clockwise
@@ -398,6 +404,7 @@ function build(detail: boolean): Layer[] {
   // the upper storeys: glass under a fascia
   for (const [r, fasciaPart, open] of [[UP_W, roof, [0, 2, 3]], [UP_E, roof, [0, 1, 2]]] as [XY[], Part, number[]][]) {
     prism(win, r, Z_POD, Z_UP - 0.7, false)
+    if (r === UP_E) flat(roof, r, Z_POD, false) // it reaches past the podium's walls
     // the roof slab and fascia overhang the glass by 0.6 m
     const o = inset(r, -0.6)
     if (r === UP_W) { o[0][0] -= 1.0; o[3][0] -= 1.0 } // it reaches further out towards the beach (q15)
@@ -417,7 +424,7 @@ function build(detail: boolean): Layer[] {
   if (detail) for (const i of [10, 11, 12]) {
     const a = PODIUM[i], b = PODIUM[(i + 1) % PODIUM.length], L = Math.hypot(b[0] - a[0], b[1] - a[1])
     relief(roof, a, b, 0.2, L - 0.2, Z_POD + 1.0, Z_POD + 1.08, -0.2, -0.28)
-    for (let s = 0.4; s < L; s += 2.6) relief(roof, a, b, s, s + 0.07, Z_POD, Z_POD + 1.02, -0.2, -0.28, false, false)
+    for (let s = 0.4; s < L - 0.3; s += 2.6) relief(roof, a, b, s, s + 0.07, Z_POD, Z_POD + 1.02, -0.2, -0.28, false, false)
   }
   // the two glass pyramids on the restaurant's roof and the skylight on the east one
   for (const [x0, y0, x1, y1] of [[-22.2, 0.4, -19.7, 3.5], [-19.1, 0.6, -16.6, 3.7]]) {
@@ -441,7 +448,7 @@ function build(detail: boolean): Layer[] {
       const { pen, len } = word('RESTAURANT'), k = 0.46, u0 = c.x1 - 1.2
       strokes(gold, pen.paths, { width: 0.16, depth: 0.1, back: true, place: (u, v, w) => [u0 - (u * k) - (9 - len * k) / 2, c.y1 + 0.02 + w * k, c.z0 + 0.12 + v * k] })
     }
-    for (const x of [27.5, 34.6]) for (const y of [c.y0 + 0.5, c.y1 - 0.5]) prism(wall, rect(x - 0.25, y - 0.25, x + 0.25, y + 0.25), PROM - 1.8, c.z0, false)
+    for (const x of [27.5, 34.6]) for (const y of [c.y0 + 0.5, c.y1 - 0.5]) prism(wall, rect(x - 0.25, y - 0.25, x + 0.25, y + 0.25), 0, c.z0, false)
   }
 
   // ------------------------------------------------------------ the slab
@@ -493,14 +500,14 @@ function build(detail: boolean): Layer[] {
     const a = ww[0], b = ww[1], L = Math.hypot(b[0] - a[0], b[1] - a[1])
     const solid = side < 0 && i === BLANK_W
     // the party wall: its south face is a blank white strip, its front edge, its north face inside the next balcony
-    const t = detail ? 0.22 : 0, zf = Z_TOP0 + PAR1
+    const t = detail ? 0.22 : 0, zf = Z_TOP0 + PAR1, zn = i ? zf : Z_TOP1 // the southernmost closes the top floor's end
     const fx0 = Math.min(xi - side * 1.5, xo), fx1 = Math.max(xi - side * 1.5, xo)
     if (i > 0) wallOn(wall, [fx0, ys], [fx1, ys], Z0, zf)
     if (i > 0) wallOn(wall, side > 0 ? [xi - 1.5, ys] : [xi, ys], side > 0 ? [xi, ys] : [xi + 1.5, ys], zf, Z_TOP1) // the top floor's jog
     const e0: XY = [xo, ys], e1: XY = [xo - side * (detail ? 0.1 : 0), ys + t]
-    if (detail) if (side > 0) wallOn(wall, e0, e1, Z0, zf); else wallOn(wall, e1, e0, Z0, zf)
-    if (side > 0) wallOn(wall, e1, [xi - 0.15, ys + t], Z0, zf); else wallOn(wall, [xi + 0.15, ys + t], e1, Z0, zf)
-    if (detail) flat(wall, rect(Math.min(xi, xo), ys, Math.max(xi, xo), ys + t), zf)
+    if (detail) if (side > 0) wallOn(wall, e0, e1, Z0, zn); else wallOn(wall, e1, e0, Z0, zn)
+    if (side > 0) wallOn(wall, e1, [xi - 0.15, ys + t], Z0, zn); else wallOn(wall, [xi + 0.15, ys + t], e1, Z0, zn)
+    if (detail && i > 0) flat(wall, rect(Math.min(xi, xo), ys, Math.max(xi, xo), ys + t), zf)
     if (solid) {
       const f0 = bay[3], f1 = bay[0]
       wallOn(wall, f0, f1, Z0, Z_ROOF)
@@ -525,21 +532,27 @@ function build(detail: boolean): Layer[] {
     }
     for (let k = 0; k <= NFL; k++) balcony(wall, roof, bay, [front], Z_ROOM0 + k * FL, detail, k === 0 ? Z0 : undefined)
     // the top floor: open under the roof's zigzag fascia, which stands on a slim post at each tooth
-    const fs = side > 0 ? [0, 1] : [3, 0]
-    for (const q of fs) wallOn(wall, bay[q], bay[(q + 1) % 4], Z_TOP1, Z_ROOF)
+    // (its step back to the next tooth reaches past the window wall's foot to the slab's edge)
+    wallOn(wall, bay[front], bay[(front + 1) % 4], Z_TOP1, Z_ROOF)
+    wallOn(wall, [side > 0 ? xc : xo, ys], [side > 0 ? xo : xc, ys], Z_TOP1, Z_ROOF)
     flat(wall, bay, Z_TOP1, false)
     const px = xo - side * 0.55
     if (detail) prism(wall, rect(px - 0.1, ys + 0.2, px + 0.1, ys + 0.4), Z_TOP0, Z_TOP1, false)
-    if (i === 0) wallOn(wall, side > 0 ? [xi, ys] : [xo, ys], side > 0 ? [xo, ys] : [xi, ys], zf, Z_TOP1)
+
   }
   // the solid bay's neighbour sees its north flank at the open top floor
   wallOn(wall, [XWI + 1.5, step(BLANK_W + 1)], [XW, step(BLANK_W + 1)], Z_TOP0, Z_ROOF)
-  wallOn(wall, [XWO, step(BLANK_W)], [XWI, step(BLANK_W)], Z_TOP0, Z_ROOF)
+  wallOn(wall, [XWO, step(BLANK_W)], [XW, step(BLANK_W)], Z_TOP0, Z_ROOF)
 
   // the north end: the blank shaft with the trident between two stacks of balconies that run round the cut corners (p03, p05)
   {
     const yi = 20.6
-    prism(wall, rect(SHAFT0, yi - 1, SHAFT1, YNO + 0.1), Z0, Z_ROOF, false)
+    // (its back lies inside the slab; beside the balconies its sides run back to the rooms' wall, under the roof's fascia)
+    wallOn(wall, [SHAFT1, YNO + 0.1], [SHAFT0, YNO + 0.1], Z0, Z_ROOF)
+    for (const [ya, z0, z1] of [[yi, Z0, Z_TOP1], [YNO, Z_TOP1, Z_ROOF]]) {
+      wallOn(wall, [SHAFT1, ya], [SHAFT1, YNO + 0.1], z0, z1)
+      wallOn(wall, [SHAFT0, YNO + 0.1], [SHAFT0, ya], z0, z1)
+    }
     flat(wall, rect(SHAFT0, YNO - 0.1, SHAFT1, YNO + 0.1), Z_ROOF)
     flat(wall, rect(SHAFT0, YNO, SHAFT1, YNO + 0.1), Z0, false)
     trident(roof)
@@ -558,11 +571,16 @@ function build(detail: boolean): Layer[] {
       }
       for (const r of [corner, north]) { const q = cc(r); wallOn(wall, q[e], q[e + 1], Z_TOP1, Z_ROOF); flat(wall, q, Z_TOP1, false) }
       // the party wall closing the last bay to the south of the corner balcony, and the rooms' wall behind
-      const f = cc([[m(9.9), TY1], [m(XE), TY1]])
-      wallOn(wall, side > 0 ? f[0] : f[0], f[1], Z0, Z_ROOF)
+      const xe = XE - 0.16 // (behind the balcony's parapet and rail)
+      const f = cc([[m(9.9), TY1], [m(xe), TY1]])
+      wallOn(wall, f[0], f[1], Z0, Z_TOP1)
       const g: XY[] = cc([ring[5], ring[4]]), h: XY[] = cc([ring[4], ring[3]])
-      const back: XY[] = cc([[m(9.9), TY1 + 0.2], [m(XE), TY1 + 0.2]]).reverse() as XY[]
+      // closed at its back and its outer edge
+      const xb = xe - (1.3 * 0.2) / (YNO - TY1)
+      const back: XY[] = cc([[m(9.9), TY1 + 0.2], [m(xb), TY1 + 0.2]]).reverse() as XY[]
       wallOn(wall, back[0], back[1], Z0, Z_TOP1)
+      const edge = cc([[m(xe), TY1], [m(xb), TY1 + 0.2]])
+      wallOn(wall, edge[0], edge[1], Z0, Z_TOP1)
       if (detail) {
         wallOn(wall, g[0], g[1], Z0, Z_TOP1); wallOn(wall, h[0], h[1], Z0, Z_TOP1)
         const Lh = Math.hypot(h[1][0] - h[0][0], h[1][1] - h[0][1]), Lg = Math.hypot(g[1][0] - g[0][0], g[1][1] - g[0][1])
@@ -592,14 +610,13 @@ function build(detail: boolean): Layer[] {
       }
     }
     southSign(rust, detail)
-    const seg = detail ? 10 : 5, cx = 0.2, r = 1.5
+    const seg = detail ? 10 : 4, cx = 0.2, r = 1.5
     const half: XY[] = [[cx + r, YS + 0.05]]
     for (let k = 1; k < seg; k++) { const t = (k / seg) * Math.PI; half.push([cx + r * Math.cos(t), YS - r * Math.sin(t)]) }
     half.push([cx - r, YS + 0.05])
-    prism(wall, [...half].reverse(), Z_POD, Z_ROOF + 0.7)
+    prism(wall, [...half].reverse(), Z_POD, Z_ROOF + 0.7, true, true) // it and the stack reach past the podium: closed below
     const st = rect(1.8, -30.5, 3.9, YS + 0.05)
-    prism(rust, st, Z_POD, Z_ROOF + 2.6)
-    wallOn(rust, [3.9, YS + 0.05], [1.8, YS + 0.05], Z_ROOF, Z_ROOF + 2.6)
+    prism(rust, st, Z_POD, Z_ROOF + 2.6, true, true)
     if (detail) {
       // its storey-high segments, and the pale flue pipes in a cage on top
       for (let k = 0; k <= NFL + 2; k++) { const z = Z_POD + 1.6 + k * FL; if (z < Z_ROOF + 2.4) prism(rust, rect(1.72, -30.58, 3.98, YS + 0.02), z, z + 0.12, true, true) }

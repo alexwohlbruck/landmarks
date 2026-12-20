@@ -433,7 +433,11 @@ function build(detail: boolean): Layer[] {
     }
     for (const k of [-1, 1]) {
       const yo = yc + k * w, yi = yc + k * (w - 0.25)
-      for (const [y, m] of [[yo, k], [yi, -k]]) for (let i = 0; i < 4; i++) { const [d0, f0, t0] = prof[i], [d1, f1, t1] = prof[i + 1]; quad(white, [[X(d0), y, f0], [X(d1), y, f1], [X(d1), y, t1], [X(d0), y, t0]], [0, m, 0]) }
+      // (the inner faces reach 0.1 m under the lowest steps)
+      for (const [y, m] of [[yo, k], [yi, -k]]) for (let i = 0; i < 4; i++) {
+        const [d0, f0, t0] = prof[i], [d1, f1, t1] = prof[i + 1], low = (i: number) => (y === yi && i > 2 ? 0.2 : 0)
+        quad(white, [[X(d0), y, f0 - low(i)], [X(d1), y, f1 - low(i + 1)], [X(d1), y, t1], [X(d0), y, t0]], [0, m, 0])
+      }
       strip(white, yi, yo, 2, 0, 4, [0, 0, 1])
       quad(white, [[X(6.9), yi, 0], [X(6.9), yo, 0], [X(6.9), yo, G + 1], [X(6.9), yi, G + 1]], [sg, 0, 0])
     }

@@ -158,6 +158,11 @@ function rod(p: Part, a: XY, b: XY, path: XY[], w: number, d: number) {
     const t = (k - 1) * 1.2, v: V3 = [n[0] + u[0] * side[i][0] * t, n[1] + u[1] * side[i][0] * t, side[i][1] * t]
     face(p, [at(i, k), at(i + 1, k), at(i + 1, k + 1), at(i, k + 1)], v)
   }
+  // closed at both ends
+  for (const [i, j] of [[0, 1], [path.length - 1, path.length - 2]]) {
+    const ds = path[i][0] - path[j][0], dz = path[i][1] - path[j][1]
+    face(p, [at(i, 0), at(i, 1), at(i, 2), at(i, 3)], [u[0] * ds, u[1] * ds, dz])
+  }
 }
 
 /** The centre line of a pointed frame: up one leg from z0, over the arch, down the other. s0..s1 and apex are its outer edges. */
@@ -200,7 +205,12 @@ function build(detail: boolean): Layer[] {
   const zS = (q: XY | V3) => RIDGE - kS * off(q), zN = (q: XY | V3) => RIDGE - kN * off(q)
 
   // ---------------------------------------------------------------- body
-  face(brick, [[SW[0], SW[1], 0], [SE[0], SE[1], 0], [SE[0], SE[1], zS(SE)], [SW[0], SW[1], zS(SW)]], [0, -1, 0]) // against No. 41
+  {
+    // against No. 41; over the gable's low strip it starts behind the gable, where the brick under the roof closes it
+    const l = Math.hypot(SE[0] - SW[0], SE[1] - SW[1]), q: XY = [SW[0] + ((SE[0] - SW[0]) * 0.54) / l, SW[1] + ((SE[1] - SW[1]) * 0.54) / l]
+    face(brick, [[SW[0], SW[1], 0], [SE[0], SE[1], 0], [SE[0], SE[1], STRIP_S], [SW[0], SW[1], STRIP_S]], [0, -1, 0])
+    face(brick, [[q[0], q[1], STRIP_S], [SE[0], SE[1], STRIP_S], [SE[0], SE[1], zS(SE)], [q[0], q[1], zS(q)]], [0, -1, 0])
+  }
   face(brick, [[NE[0], NE[1], 0], [NW[0], NW[1], 0], [NW[0], NW[1], zN(NW)], [NE[0], NE[1], zN(NE)]], [0, 1, 0]) // against No. 39
 
   {
@@ -392,6 +402,7 @@ function build(detail: boolean): Layer[] {
     face(roof, [n1, n0, dn(n0), dn(n1)], [0, 1, 0])
     face(roof, [dn(s0), dn(s1), dn(r1), dn(r0)], [0, 0.6, -0.8])
     face(roof, [dn(n1), dn(n0), dn(r0), dn(r1)], [0, -0.6, -0.8])
+    face(roof, [r0, n0, dn(n0), dn(r0)], [-1, 0, 0]) // the north eave's west end stands out past the house's corner
     face(roof, [s1, r1, dn(r1), dn(s1)], [1, 0, 0])
     face(roof, [r1, n1, dn(n1), dn(r1)], [1, 0, 0])
     // two storeys of windows on both long sides (estimated), plinth in brick
