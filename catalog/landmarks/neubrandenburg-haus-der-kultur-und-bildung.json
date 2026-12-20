@@ -1,0 +1,19 @@
+{
+  "id": "neubrandenburg-haus-der-kultur-und-bildung",
+  "name": "Haus der Kultur und Bildung",
+  "model": "neubrandenburg-haus-der-kultur-und-bildung",
+  "place": "neubrandenburg",
+  "lng": 13.260349,
+  "lat": 53.55808,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/110528605",
+    "way/110528603",
+    "way/110528600",
+    "way/110528608",
+    "way/1534422974"
+  ],
+  "wikidata": "Q6443263"
+}
