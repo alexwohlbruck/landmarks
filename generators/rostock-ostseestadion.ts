@@ -26,7 +26,7 @@
  *
  * The pitch is modelled on purpose: the repo owner asked for it in review,
  * which overrides STYLE.md's "Don't model the ground" for this model. It is
- * a closed `grass` slab whose top lies 0.85 m over y = 0. The map puts y = 0
+ * a `grass` slab whose top lies 0.85 m over y = 0. The map puts y = 0
  * 0.3 m below the lowest ground and its terrain rises up to 0.35 m over that
  * inside the bowl (Mapterhorn, 2 m grid), so the ground reaches 0.65 m here;
  * with the fill off it is the same. The walk round it is 0.78 m up.
@@ -160,28 +160,43 @@ const edgeLength = (i: number) => Math.hypot(...vsub(at(front(0), i + 1, 0), at(
 
 const UP: V3 = [0, 0, 1], DOWN: V3 = [0, 0, -1]
 
-/** A thin round bar from A to B: n smooth-shaded sides, closed all round but open at the ends; r1 tapers it. */
-function rod(p: Part, A: V3, B: V3, r: number, n: number, up: V3, r1 = r) {
+/**
+ * A thin round bar from A to B: n smooth-shaded sides; r1 tapers it. `ends`
+ * closes the ends that stand free, A with bit 1 and B with bit 2. An end
+ * shares the sides' vertices, whose normals lean a little toward it, so it
+ * costs no vertex.
+ */
+function rod(p: Part, A: V3, B: V3, r: number, n: number, up: V3, r1 = r, ends = 0) {
   const t = nrm3(vsub(B, A)), s = nrm3(crs(t, up)), u = crs(s, t)
   const dir = (k: number): V3 => { const a = ((k + 0.5) * 2 * Math.PI) / n; return vadd(vmul(s, Math.cos(a)), vmul(u, Math.sin(a))) }
+  const lean = (d: V3, k: number): V3 => (k ? nrm3(vadd(d, vmul(t, k))) : d)
+  const la = ends & 1 ? -0.25 : 0, lb = ends & 2 ? 0.25 : 0
   for (let k = 0; k < n; k++) {
     const a = dir(k), b = dir((k + 1) % n), c = vmul(a, r), d = vmul(b, r), e = vmul(a, r1), f = vmul(b, r1)
-    p.tri(vadd(A, c), vadd(A, d), vadd(B, f), undefined, undefined, undefined, [a, b, b])
-    p.tri(vadd(A, c), vadd(B, f), vadd(B, e), undefined, undefined, undefined, [a, b, a])
+    p.tri(vadd(A, c), vadd(A, d), vadd(B, f), undefined, undefined, undefined, [lean(a, la), lean(b, la), lean(b, lb)])
+    p.tri(vadd(A, c), vadd(B, f), vadd(B, e), undefined, undefined, undefined, [lean(a, la), lean(b, lb), lean(a, lb)])
   }
+  for (const [P, w, l] of [[A, r, la], [B, r1, lb]] as [V3, number, number][])
+    if (l) for (let k = 1; k + 1 < n; k++) {
+      const q = [dir(0), dir(k), dir(k + 1)], v = q.map((d) => vadd(P, vmul(d, w)))
+      p.tri(v[0], v[1], v[2], undefined, undefined, undefined, q.map((d) => lean(d, l)))
+    }
 }
 
-/** An axis-aligned box, without its bottom. */
-function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, bottom = false) {
+/** An axis-aligned box, without its bottom or its top unless they can be seen. */
+function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, bottom = false, top = true) {
   const q = (z: number): V3[] => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]
   const a = q(z0), b = q(z1)
   const n: V3[] = [[0, -1, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0]]
   for (let k = 0; k < 4; k++) face(p, [a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]], n[k])
-  face(p, b, UP)
+  if (top) face(p, b, UP)
   if (bottom) face(p, a, DOWN)
 }
 
 function build(detail: boolean) {
+  /** A square post, closed at its foot A; smooth-shaded in the low model, which halves its vertices. */
+  const post = (p: Part, A: V3, B: V3, w: number, up: V3) => (detail ? bar(p, A, B, w, w, up, true) : rod(p, A, B, w * Math.SQRT1_2, 4, up, undefined, 1))
+
   const white = new Part(), solar = new Part(), win = new Part(), blue = new Part(), red = new Part(), grass = new Part()
   // the lamp faces share the window glass: dark by day, glowing at night
   const lamp = win
@@ -202,7 +217,9 @@ function build(detail: boolean) {
     const field = (i: number, s0: number, s1: number, t0: number, t1: number) => {
       const q = (s: number, t: number): V3 => {
         const g = roofRing(t)
-        return vlerp(at(g, i, roofZ(t) + 0.18), at(g, i + 1, roofZ(t) + 0.18), s)
+        // lower at the ridge, so that nobody looks under the edge from the other slope
+        const z = roofZ(t) + (Math.abs(t - RIDGE_T) < 0.07 ? 0.11 : 0.18)
+        return vlerp(at(g, i, z), at(g, i + 1, z), s)
       }
       face(solar, [q(s0, t0), q(s1, t0), q(s1, t1), q(s0, t1)], UP)
     }
@@ -234,9 +251,9 @@ function build(detail: boolean) {
   {
     const ringAt = (X: number, Y: number, cut: number, z: number): V3[] => oct(X, Y, X - cut, Y - cut).map(([x, y]) => [x, y, z])
     face(white, oct(45.3, 64.3, 39.5, 58.5).map(([x, y]) => [x, y, TURF - 0.08] as V3), UP) // the paved walk round it
+    // its underside lies in the ground and is left out
     const top = ringAt(40, 60.3, 4.5, TURF), foot = ringAt(40, 60.3, 4.5, 0)
     face(grass, top, UP)
-    face(grass, foot, DOWN)
     for (let k = 0; k < 8; k++) {
       const a = foot[k], b = foot[(k + 1) % 8]
       face(grass, [a, b, top[(k + 1) % 8], top[k]], [(b[1] - a[1]), -(b[0] - a[0]), 0])
@@ -265,8 +282,8 @@ function build(detail: boolean) {
         ring(s * 41.5, mid - (Math.PI / 2 - a), mid + (Math.PI / 2 - a), 8)
         // the goal
         const g = (x: number, h: number): V3 => [x, s * 52.6, TURF + h]
-        for (const x of [-3.66, 3.66]) rod(white, g(x, 0), g(x, 2.5), 0.14, 6, [0, 1, 0])
-        rod(white, g(-3.75, 2.5), g(3.75, 2.5), 0.14, 6, UP)
+        for (const x of [-3.66, 3.66]) rod(white, g(x, 0), g(x, 2.5), 0.14, 6, [0, 1, 0], undefined, 2)
+        rod(white, g(-3.75, 2.5), g(3.75, 2.5), 0.14, 6, UP, undefined, 3)
       }
       // the two dugouts before the east stand
       if (detail) for (const [y0, y1] of [[-12, -5.4], [-20.2, -13.4]]) box(blue, 41.4, 43.4, y0, y1, 0, TURF + 2.3)
@@ -293,7 +310,15 @@ function build(detail: boolean) {
       const T = (k: number) => tier.t0 + ((tier.t1 - tier.t0) * k) / tier.rows, Z = (k: number) => tier.z0 + ((tier.z1 - tier.z0) * k) / tier.rows
       if (!detail) {
         const f = (u: number, k: number) => q(i, u, T(k), Z(k) + off)
-        face(p, [f(u0, k0), f(u1, k0), f(u1, k1), f(u0, k1)], up)
+        const ring = [f(u0, k0), f(u1, k0), f(u1, k1), f(u0, k1)]
+        face(p, ring, up)
+        if (off && !tier.t0 && !k0) {
+          // the aisle's front end over the wall, seen from the pitch; it shares the strip's normal and so two vertices
+          const n = nrm3(crs(vsub(ring[1], ring[0]), vsub(ring[2], ring[0]))), m = vmul(n, n[2] < 0 ? -1 : 1)
+          const a = vadd(ring[0], [0, 0, -off]), b = vadd(ring[1], [0, 0, -off])
+          p.tri(ring[0], a, b, undefined, undefined, undefined, [m, m, m])
+          p.tri(ring[0], b, ring[1], undefined, undefined, undefined, [m, m, m])
+        }
         return
       }
       // steps: a riser, then a tread; an overlay stands off both
@@ -314,8 +339,14 @@ function build(detail: boolean) {
       face(white, [q(i, -FAR, T1, WALK), q(i, FAR, T1, WALK), q(i, FAR, T2, WALK), q(i, -FAR, T2, WALK)], UP)
       wall(solar, 1, BACK, 18.6) // the back wall under the roof
       for (const tier of tiers) {
-        strip(blue, i, tier, -FAR, FAR, 0, tier.rows, 0)
-        for (const u of i % 2 ? [0] : i % 4 ? side : end) strip(solar, i, tier, u - 0.7, u + 0.7, 0, tier.rows, detail ? 0.08 : 0.16)
+        const aisles = i % 2 ? [0] : i % 4 ? side : end
+        for (const u of aisles) strip(solar, i, tier, u - 0.7, u + 0.7, 0, tier.rows, detail ? 0 : 0.16)
+        if (!detail) strip(blue, i, tier, -FAR, FAR, 0, tier.rows, 0) // the aisles lie on the seats
+        else {
+          // the seats are cut at the aisles
+          const cuts = [-FAR, ...aisles.flatMap((u) => [u - 0.7, u + 0.7]).sort((a, b) => a - b), FAR]
+          for (let k = 0; k < cuts.length; k += 2) strip(blue, i, tier, cuts[k], cuts[k + 1], 0, tier.rows, 0)
+        }
       }
     }
     // "F.C. HANSA" in white seats on the east stand's lower tier, a letter to
@@ -365,22 +396,28 @@ function build(detail: boolean) {
     face(p, [P(i, s0, d, z0), P(i, s1, d, z0), P(i, s1, d, z1), P(i, s0, d, z1)], outward(i))
   const ledge = (p: Part, i: number, d0: number, d1: number, z: number, n: V3) =>
     face(p, [P(i, 0, d0, z), P(i, 1, d0, z), P(i, 1, d1, z), P(i, 0, d1, z)], n)
-  /** A square column against a front: its face and two sides. */
-  const column = (i: number, s: number, d: number, z0: number, z1: number, w: number, p = white) => {
+  /** A square column against a front: its face and two sides, and its back where the stand behind it is open. */
+  const column = (i: number, s: number, d: number, z0: number, z1: number, w: number, back = true, p = white) => {
     const c = P(i, s, d, 0), o = outward(i), t: V3 = [-o[1], o[0], 0]
     const q = (a: number, b: number, z: number): V3 => [c[0] + (t[0] * a + o[0] * b) * (w / 2), c[1] + (t[1] * a + o[1] * b) * (w / 2), z]
     if (!detail) {
       // one smooth wrap: the corners' normals are shared, which saves a third of its bytes
-      const plan: [number, number, V3][] = [[-1, -1, vmul(t, -1)], [-1, 1, nrm3(vsub(o, t))], [1, 1, nrm3(vadd(o, t))], [1, -1, t]]
-      for (let k = 0; k < 3; k++) {
-        const [a, b, m] = plan[k], [c, d, n] = plan[k + 1]
-        p.tri(q(a, b, z0), q(c, d, z0), q(c, d, z1), undefined, undefined, undefined, [m, n, n])
-        p.tri(q(a, b, z0), q(c, d, z1), q(a, b, z1), undefined, undefined, undefined, [m, n, m])
+      const rear = vmul(o, back ? -0.35 : 0)
+      const foot = (m: V3): V3 => (back ? m : nrm3(vadd(m, [0, 0, -0.25])))
+      const plan: [number, number, V3][] = [[-1, -1, nrm3(vsub(rear, t))], [-1, 1, nrm3(vsub(o, t))], [1, 1, nrm3(vadd(o, t))], [1, -1, nrm3(vadd(rear, t))]]
+      for (let k = 0; k < (back ? 4 : 3); k++) {
+        const [a, b, m] = plan[k], [c, d, n] = plan[(k + 1) % 4]
+        p.tri(q(a, b, z0), q(c, d, z0), q(c, d, z1), undefined, undefined, undefined, [foot(m), foot(n), n])
+        p.tri(q(a, b, z0), q(c, d, z1), q(a, b, z1), undefined, undefined, undefined, [foot(m), n, m])
       }
+      // a foot that hangs on the front is closed, on the same vertices
+      if (!back) for (const [a, b, c] of [[0, 2, 1], [0, 3, 2]].map((ks) => ks.map((k) => plan[k])))
+        p.tri(q(a[0], a[1], z0), q(b[0], b[1], z0), q(c[0], c[1], z0), undefined, undefined, undefined, [a, b, c].map((k) => foot(k[2])))
       return
     }
-    face(p, [q(-1, 1, z0), q(1, 1, z0), q(1, 1, z1), q(-1, 1, z1)], o)
+    for (const b of back ? [1, -1] : [1]) face(p, [q(-1, b, z0), q(1, b, z0), q(1, b, z1), q(-1, b, z1)], vmul(o, b))
     for (const a of [-1, 1]) face(p, [q(a, -1, z0), q(a, 1, z0), q(a, 1, z1), q(a, -1, z1)], vmul(t, a))
+    if (!back) face(p, [q(-1, -1, z0), q(1, -1, z0), q(1, 1, z0), q(-1, 1, z0)], DOWN)
   }
   const D = 13.2 // the inner wall of the open concourse
   // the ribbon of windows under the roof, on a pale sill
@@ -427,31 +464,28 @@ function build(detail: boolean) {
       const s = b / bays
       column(i, s, 0.15, 0, 18.5, 0.7)
       // a raking beam, as a pale stripe on the underside
-      const w = 0.35 / edgeLength(i)
-      face(white, [P(i, s - w, D - 0.12, 8.1), P(i, s + w, D - 0.12, 8.1), P(i, s + w, 0.62, 15.7), P(i, s - w, 0.62, 15.7)], hint)
+      const w = 0.35 / edgeLength(i), a = Math.max(0, s - w), c = Math.min(1, s + w) // half a beam at each side of a corner
+      face(white, [P(i, a, D - 0.12, 8.1), P(i, c, D - 0.12, 8.1), P(i, c, 0.62, 15.7), P(i, a, 0.62, 15.7)], hint)
     }
     // cross bracing in every fourth bay
     for (let b = 1; b < bays; b += 4) {
       const s0 = b / bays, s1 = (b + 1) / bays
       for (const [a, c] of [[s0, s1], [s1, s0]]) {
         if (detail) bar(white, P(i, a, 0.2, 9.75), P(i, c, 0.2, 15.9), 0.3, 0.3, outward(i), false)
-        else face(white, [P(i, a, 0.2, 9.25), P(i, c, 0.2, 15.75), P(i, c, 0.2, 16.05), P(i, a, 0.2, 9.55)], outward(i))
+        else for (const k of [1, -1]) face(white, [P(i, a, 0.2, 9.25), P(i, c, 0.2, 15.75), P(i, c, 0.2, 16.05), P(i, a, 0.2, 9.55)], vmul(outward(i), k))
       }
     }
   }
-  // close the open cross-section where the north and west fronts meet a corner
-  for (const [i, s, d] of [[1, 0, 1.6], [7, 1, 1.6], [1, 1, 0.6], [3, 0, 0.6]] as [number, number, number][]) {
-    const pts: V3[] = [P(i, s, D, 7.1), P(i, s, d, 7.1), P(i, s, d, 15.9), P(i, s, D, 8.3)]
-    const t = nrm3(vsub(P(i, 1, 0, 0), P(i, 0, 0, 0)))
-    // both sides, 2 cm apart so the two faces never lie in one plane
-    for (const k of [-1, 1]) { const nn = vmul(t, k); face(white, pts.map((q) => vadd(q, vmul(nn, 0.01))), nn) }
-  }
-  // and below the deck, between the north and west fronts' ground storeys and the corners' recessed ones
-  for (const [i, s, d] of [[1, 0, 4.5], [7, 1, 4.5], [1, 1, 0.6], [3, 0, 0.6]] as [number, number, number][]) {
-    const pts: V3[] = [P(i, s, D, 0), P(i, s, d, 0), P(i, s, d, 7.1), P(i, s, D, 7.1)]
-    const t = nrm3(vsub(P(i, 1, 0, 0), P(i, 0, 0, 0)))
-    // both sides, 2 cm apart so the two faces never lie in one plane
-    for (const k of [-1, 1]) { const nn = vmul(t, k); face(solar, pts.map((q) => vadd(q, vmul(nn, 0.01))), nn) }
+  // close the open cross-section where the north and west fronts meet a corner:
+  // seen from the corner only, the other side lies inside the closed stand
+  for (const [i, s, d, low] of [[1, 0, 1.6, 4.5], [7, 1, 1.6, 4.5], [1, 1, 0.45, 0.6], [3, 0, 0.45, 0.6]] as [number, number, number, number][]) {
+    const t = vmul(nrm3(vsub(P(i, 1, 0, 0), P(i, 0, 0, 0))), s ? -1 : 1)
+    // the sloping edge runs 0.2 m up past the stand's underside, so no crack stays between them
+    face(white, [P(i, s, D, 7.1), P(i, s, d, 7.1), P(i, s, d, 16.1), P(i, s, D, 8.5)], t)
+    // and below the deck, to the corner's recessed ground storey
+    face(solar, [P(i, s, D, 0), P(i, s, low, 0), P(i, s, low, 7.1), P(i, s, D, 7.1)], t)
+    // the north front is recessed: the end of the corner's underside beside its soffit
+    if (d > 1) face(white, [P(i, s, 1.65, 15.3), P(i, s, 0.6, 15.88), P(i, s, 0.6, 16.1), P(i, s, 1.65, 16.1)], vmul(t, -1))
   }
 
   // ------------------------------------------------------------ north front
@@ -474,8 +508,12 @@ function build(detail: boolean) {
     }
     ribbon(i, bays)
     for (let b = 0; b <= bays; b++) column(i, b / bays, 0.15, 0, 18.5, 0.55)
-    /** A panel standing before the columns, between two x coordinates. */
-    const sign = (p: Part, x0: number, x1: number, z0: number, z1: number, d = -0.25) => strip(p, i, 0.5 - x1 / L, 0.5 - x0 / L, d, z0, z1)
+    /** A panel standing before the columns, between two x coordinates, and its back, seen from the deck. */
+    const sign = (p: Part, x0: number, x1: number, z0: number, z1: number, d = -0.25) => {
+      const s0 = 0.5 - x1 / L, s1 = 0.5 - x0 / L
+      strip(p, i, s0, s1, d, z0, z1)
+      face(p, [P(i, s0, d, z0), P(i, s1, d, z0), P(i, s1, d, z1), P(i, s0, d, z1)], vmul(outward(i), -1))
+    }
     // the blue banner: the taller cloth with the name over the three middle
     // bays, a plain one in the bay on each side
     sign(blue, -12.8, 12.8, 9.4, 15.6, -0.4)
@@ -502,10 +540,10 @@ function build(detail: boolean) {
     for (let y = -52; y <= 52; y += 8) strip(win, i, s(y + 2.8), s(y - 2.8), 0.53, 3.9, 6)
     for (const [z0, z1] of [[11.3, 11.9], [15.3, 16.1]]) strip(white, i, 0, 1, 0.45, z0, z1)
     const step = detail ? 4 : 8
-    for (let y = -56; y <= 56; y += step) column(i, s(y), 0.45, 6.9, 18.4, y % 8 === 0 ? 0.5 : 0.25)
+    for (let y = -56; y <= 56; y += step) column(i, s(y), 0.45, 6.9, 18.4, y % 8 === 0 ? 0.5 : 0.25, false)
     // white end blocks with their windows
     for (const side of [-1, 1]) {
-      box(white, -76, -72, Math.min(side * 55, side * 69.8), Math.max(side * 55, side * 69.8), 0, 18.4)
+      box(white, -76, -72, Math.min(side * 55, side * 69.8), Math.max(side * 55, side * 69.8), 0, 18.4, false, false) // up into the roof; its back shows in the open corner
       for (const z of [4.2, 8.6, 13])
         for (const y of [57.5, 66.5]) face(win, [[-76.07, side * y - 1.4, z], [-76.07, side * y + 1.4, z], [-76.07, side * y + 1.4, z + 2.2], [-76.07, side * y - 1.4, z + 2.2]], [-1, 0, 0])
     }
@@ -513,13 +551,14 @@ function build(detail: boolean) {
     const N = detail ? 24 : 12
     const arc = (k: number, grow: number, z: number): V3 => {
       const a = -Math.PI / 2 + (Math.PI * k) / N
-      return [-75 - (6.2 + grow) * Math.cos(a), (24 + grow) * Math.sin(a), z]
+      // its ends run 0.1 m into the glass front, whose plane is x = -74.8
+      return [-74.7 - (6.5 + grow) * Math.cos(a), (24 + grow) * Math.sin(a), z]
     }
     const drum = (p: Part, grow: number, z0: number, z1: number) => {
       for (let k = 0; k < N; k++) {
         const a = arc(k, grow, z0), b = arc(k + 1, grow, z0)
         // the ellipse's outward direction at the segment's middle
-        face(p, [a, b, arc(k + 1, grow, z1), arc(k, grow, z1)], [(a[0] + b[0]) / 2 + 75, ((a[1] + b[1]) / 2) * 0.067, 0])
+        face(p, [a, b, arc(k + 1, grow, z1), arc(k, grow, z1)], [(a[0] + b[0]) / 2 + 74.7, ((a[1] + b[1]) / 2) * 0.067, 0])
       }
     }
     const lid = (p: Part, grow: number, z: number, n: V3) => face(p, Array.from({ length: N + 1 }, (_, k) => arc(k, grow, z)), n)
@@ -530,8 +569,7 @@ function build(detail: boolean) {
       lid(white, 0.35, z1, UP)
       lid(white, 0.35, z0, DOWN)
     }
-    lid(white, 0, 15.65, UP)
-    for (let k = 2; k < N; k += 2) bar(white, arc(k, 0.1, 3), arc(k, 0.1, 14.8), 0.25, 0.25, [-1, 0, 0], false)
+    for (let k = 2; k < N; k += 2) post(white, arc(k, 0.1, 3), arc(k, 0.1, 14.8), 0.25, [-1, 0, 0])
     // the central tower with the crest, and its cabin on the roof
     box(white, -82, -74.5, -4.6, 4.6, 0, 20.4)
     box(white, -74.5, -64.5, -3.5, 3.5, 20, 23.9)
@@ -542,6 +580,8 @@ function build(detail: boolean) {
     pane(win, -1.4, 1.4, 16.4, 18)
     pane(solar, -1.4, 1.4, 6.9, 15.2)
     for (const k of [-1, 1]) for (const [z0, z1] of [[6.9, 10.9], [11.3, 15.2]]) pane(win, k * 1.7, k * 4.3, z0, z1)
+    // the glazing's outer edge, seen from beside the tower
+    for (const k of [-1, 1]) face(win, [[-82, k * 4.3, 6.9], [-82.06, k * 4.3, 6.9], [-82.06, k * 4.3, 15.2], [-82, k * 4.3, 15.2]], [0, k, 0])
     crest({ white, blue, red }, -82, 10.9, 3.1, detail)
     // entrance doors
     pane(win, -1.6, 1.6, 3.7, 6.2)
@@ -569,10 +609,21 @@ function build(detail: boolean) {
     /** A flight from the deck down to the ground, with solid sides. */
     const flight = (A: V3, B: V3, w: number) => {
       const t = nrm3(vsub(B, A)), side = nrm3(crs(t, UP))
-      bar(white, A, B, w, 0.55, UP, true)
-      for (const s of [-1, 1]) bar(solar, vadd(vadd(A, vmul(side, (s * w) / 2)), [0, 0, 0.7]), vadd(vadd(B, vmul(side, (s * w) / 2)), [0, 0, 0.7]), 0.35, 0.9, UP, true)
+      // cut upright at both ends: closed at the foot, the top ends hidden in the deck and against its balustrade
+      const beam = (p: Part, P: V3, Q: V3, wide: number, high: number) => {
+        const tall = high / Math.hypot(t[0], t[1]), n = nrm3([t[0], t[1], 0])
+        const ring = (c: V3) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => vadd(c, vadd(vmul(side, (a * wide) / 2), [0, 0, (b * tall) / 2])))
+        const a = ring(P), b = ring(Q), out = [DOWN, side, UP, vmul(side, -1)]
+        for (let k = 0; k < 4; k++) face(p, [a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]], out[k])
+        face(p, b, n)
+      }
+      beam(white, vadd(A, [0, 0, -0.06]), B, w, 0.55)
+      for (const s of [-1, 1]) {
+        const off = vadd(vmul(side, (s * w) / 2), [0, 0, 0.7])
+        beam(solar, vadd(A, off), vadd(vadd(B, off), vmul(nrm3([t[0], t[1], 0]), 0.08)), 0.35, 0.9) // 8 cm past the flight's own end
+      }
       const m = vlerp(A, B, 0.5)
-      bar(white, [m[0], m[1], 0], [m[0], m[1], m[2] - 0.2], 0.8, 0.8, t, false)
+      post(white, [m[0], m[1], 0], [m[0], m[1], m[2] - 0.2], 0.8, t)
       if (detail)
         for (let k = 1; k < 12; k++) {
           const p = vlerp(A, B, k / 12)
@@ -580,13 +631,13 @@ function build(detail: boolean) {
         }
     }
     for (const x of [-23.5, 24.5]) {
-      flight([x, 93.6, 8], [x, 114, 0.4], 4.6)
-      flight([x, -93.6, 8], [x, -103, 4.2], 4.4)
+      flight([x, 93.24, 8], [x, 114, 0.4], 4.6)
+      flight([x, -93.24, 8], [x, -103, 4.2], 4.4)
     }
-    for (const y of [-56, -24, 24, 56]) flight([75.4, y, 8], [84, y, 4.1], 4.6)
+    for (const y of [-56, -24, 24, 56]) flight([75.04, y, 8], [84, y, 4.1], 4.6)
     for (const [x, y] of [[78.2, 82.4], [-76.4, -79.1], [78.2, -78.1], [-74.4, 83.5]]) {
-      box(white, x - 2.5, x + 2.5, y - 2.5, y + 2.5, 0, 6.2)
-      box(solar, x - 2.65, x + 2.65, y - 2.65, y + 2.65, 6.2, 6.55)
+      box(white, x - 2.5, x + 2.5, y - 2.5, y + 2.5, 0, 6.2, false, false)
+      box(solar, x - 2.65, x + 2.65, y - 2.65, y + 2.65, 6.2, 6.55, true)
     }
   }
 
@@ -617,8 +668,8 @@ function build(detail: boolean) {
       const chord = detail ? 0.42 : 1.05
       for (let k = 0; k < 4; k++)
         for (const [f0, f1] of [[0, fJ], [fJ, 1]]) {
-          if (detail) bar(blue, corner(f0, k), corner(f1, k), chord, chord, v, false)
-          else rod(blue, corner(f0, k), corner(f1, k), chord * 0.62, 4, v)
+          if (detail) bar(blue, corner(f0, k), corner(f1, k), chord, chord, v, true)
+          else rod(blue, corner(f0, k), corner(f1, k), chord * 0.62, 4, v, undefined, 3)
         }
       const panels = detail ? 30 : 8
       const stations = [0, fJ / 2, ...Array.from({ length: panels - 1 }, (_, k) => fJ + ((1 - fJ) * k) / (panels - 2))]
@@ -627,21 +678,21 @@ function build(detail: boolean) {
           const [a, b] = (j + k) % 2 ? [k, k + 1] : [k + 1, k]
           const out = [n, vmul(v, -1), vmul(n, -1), v][k]
           // three-sided bars, so the bracing shows from inside and behind too
-          rod(blue, corner(stations[j], a), corner(stations[j + 1], b), detail ? 0.15 : 0.36, 3, out)
-          if (detail) rod(blue, corner(stations[j], k), corner(stations[j], k + 1), 0.12, 3, axis)
+          rod(blue, corner(stations[j], a), corner(stations[j + 1], b), detail ? 0.15 : 0.36, 3, out, undefined, j ? (j + 2 < stations.length ? 0 : 2) : 1)
+          if (detail) rod(blue, corner(stations[j], k), corner(stations[j], k + 1), 0.12, 3, axis, undefined, j ? 0 : 3)
         }
       // the foot: two splayed legs from the joint, and the two V arms
       const J = point(fJ)
       const plan = (du: number, dv: number, z: number): V3 => [J[0] + u[0] * du + v[0] * dv, J[1] + u[1] * du + v[1] * dv, z]
       const limb = detail ? 0.75 : 1
-      const strut = (A: V3, B: V3, w: number, up: V3, w1 = w) => (detail ? bar(blue, A, B, w, w, up, true) : rod(blue, A, B, w * 0.62, 4, up, w1 * 0.62))
+      const strut = (A: V3, B: V3, w: number, up: V3, w1 = w) => (detail ? bar(blue, A, B, w, w, up, true) : rod(blue, A, B, w * 0.62, 4, up, w1 * 0.62, 3))
       for (const s of [-1, 1]) {
         strut(J, plan(4, s * 6.6, ZF), limb, v)
         const tip = plan(-8.5, s * 10.3, 23)
         strut(J, tip, limb, UP, 0.2)
         const stay = detail ? 0.1 : 0.19
-        rod(blue, point(0.76), tip, stay, 3, UP)
-        rod(blue, tip, plan(-11, s * 10.6, ZF), stay, 3, v)
+        rod(blue, point(0.76), tip, stay, 3, UP, undefined, 2)
+        rod(blue, tip, plan(-11, s * 10.6, ZF), stay, 3, v, undefined, 3)
       }
       // the head: six lamp platforms stepped up the end of the mast
       for (let k = 0; k < 6; k++) {
@@ -666,12 +717,15 @@ function build(detail: boolean) {
           for (let l = 0; l < 5; l++) lampFace(-3.05 + l * 1.25, -3.05 + l * 1.25 + 1.05)
           // the dark housing seen between the lamps
           face(solar, [Q(1.77, -3.05, -0.6), Q(1.77, 3.05, -0.6), Q(1.77, 3.05, 0.65), Q(1.77, -3.05, 0.65)], u)
+          // and its top, bottom and ends, from the back to the lamps
+          for (const [z, n] of [[0.65, UP], [-0.6, DOWN]] as [number, V3][]) face(solar, [Q(1.7, -3.05, z), Q(FACE, -3.05, z), Q(FACE, 3.05, z), Q(1.7, 3.05, z)], n)
+          for (const k of [-1, 1]) face(solar, [Q(1.7, k * 3.05, -0.6), Q(FACE, k * 3.05, -0.6), Q(FACE, k * 3.05, 0.65), Q(1.7, k * 3.05, 0.65)], vmul(v, k))
         }
         else lampFace(-3.7, 3.7)
         // the tops of the lamp housings, so the heads glow from every side
         face(lamp, [Q(0.7, -half + 0.2, -0.08), Q(1.72, -half + 0.2, -0.08), Q(1.72, half - 0.2, -0.08), Q(0.7, half - 0.2, -0.08)], UP)
         // the lamp housings' backs, dark against the sky
-        const hb = detail ? 3.05 : 3.55
+        const hb = detail ? 3.05 : half
         face(solar, [Q(1.7, -hb, -0.6), Q(1.7, hb, -0.6), Q(1.7, hb, 0.65), Q(1.7, -hb, 0.65)], vmul(u, -1))
       }
     }
