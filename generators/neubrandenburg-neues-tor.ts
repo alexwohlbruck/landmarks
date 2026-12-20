@@ -361,9 +361,10 @@ export function build(D: boolean): Mat[] {
       faceBox(brick, f, -hx + TG, hx - TG, 10.86, 10.96, 0.07, 0)
     }
     // a short length of the town wall, up to where the wall's own model begins
-    const wx = s > 0 ? -0.84 : -1.55, ys = [s * (W - 0.1), s * 5.2].sort((p, q) => p - q), h = 0.7, V2 = (x: number, y: number, z: number): V3 => [x, y, G + z]
-    prism(stone, rect(wx - h, wx + h, ys[0], ys[1]), 0, G + 3.78)
-    prism(brick, rect(wx - h, wx + h, ys[0], ys[1]), G + 3.78, G + 4.75, false)
+    // (the wall north of the gate is about 1.4 m lower than the one south of it)
+    const wx = s > 0 ? -0.84 : -1.55, ys = [s * (W - 0.1), s * 5.2].sort((p, q) => p - q), h = 0.7, dz = s > 0 ? -1.4 : 0, V2 = (x: number, y: number, z: number): V3 => [x, y, G + z + dz]
+    prism(stone, rect(wx - h, wx + h, ys[0], ys[1]), 0, G + 3.78 + dz)
+    prism(brick, rect(wx - h, wx + h, ys[0], ys[1]), G + 3.78 + dz, G + 4.75 + dz, false)
     for (const g of [-1, 1]) {
       poly(brick, [V2(wx + g * h, ys[0], 4.75), V2(wx + g * h, ys[1], 4.75), V2(wx, ys[1], 5.07), V2(wx, ys[0], 5.07)], nz([g * 0.32, 0, h]))
       const y = g > 0 ? ys[1] : ys[0]
