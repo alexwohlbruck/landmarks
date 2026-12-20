@@ -82,6 +82,24 @@
       "url": "https://de.wikipedia.org/wiki/Stadtbefestigung_Rostock",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-02-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=ac2a0fb2-8004-4874-aaf9-ccc0b4135254",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-02-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=a67dcf38-ae25-4514-ab74-8797f6744b0a",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2023-01-25",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=d9cdd1a2-4cb7-4e1b-9c9b-40a3ce3445d0",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/rostock-lagebuschturm.glb",
