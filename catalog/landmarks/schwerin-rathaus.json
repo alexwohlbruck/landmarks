@@ -1,0 +1,28 @@
+{
+  "id": "schwerin-rathaus",
+  "name": "Altstädtisches Rathaus",
+  "model": "schwerin-rathaus",
+  "place": "schwerin",
+  "lng": 11.4155128,
+  "lat": 53.6289325,
+  "bearing": 106.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q836826",
+  "replaces": [
+    "way/97839353",
+    "way/210204634",
+    "way/210204637",
+    "way/210204639",
+    "way/210204644",
+    "way/210204645",
+    "way/210204642",
+    "way/210204646",
+    "way/210204648",
+    "way/210206560",
+    "way/210206562",
+    "way/210206563",
+    "way/210206566",
+    "way/210206561"
+  ]
+}
