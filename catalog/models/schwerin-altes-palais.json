@@ -1,0 +1,111 @@
+{
+  "id": "schwerin-altes-palais",
+  "file": "models/schwerin-altes-palais.glb",
+  "detail": "models/schwerin-altes-palais.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-altes-palais.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "half-timbered",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Altes Palais on Schwerin's Alter Garten, an L-shaped two-storey half-timbered palace of the 18th century with plastered street fronts, pedimented centre bays and a high hipped tile roof with dormers.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Altes Palais (Schwerin).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Palais_%28Schwerin%29.jpg",
+      "author": "Андрей Романенко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20220207 3533 00 Altes Palais.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20220207_3533_00_Altes_Palais.jpg",
+      "author": "Matthias Bethke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Palais (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Palais_%283%29.jpg",
+      "author": "Hinnerk11",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Palais 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Palais_2.jpg",
+      "author": "Hinnerk11",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin am 25.2.2018 71.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_am_25.2.2018_71.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schloßstraße1-3 Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schlo%C3%9Fstra%C3%9Fe1-3_Schwerin.jpg",
+      "author": "Silesia711",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Altes Palais 2009-10-20 011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Altes_Palais_2009-10-20_011.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Altes Palais.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Palais.jpg",
+      "author": "Rosentod, Attribution must include the URL http://de.wikipedia.org/wiki/Benutzer:Rosentod",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin, Altes Palais-9446.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin%2C_Altes_Palais-9446.jpg",
+      "author": "Gymnasium Melle - Foto Gruppe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 96820491 and building parts",
+      "url": "https://www.openstreetmap.org/way/96820491",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}
