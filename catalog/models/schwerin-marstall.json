@@ -1,0 +1,166 @@
+{
+  "id": "schwerin-marstall",
+  "file": "models/schwerin-marstall.glb",
+  "detail": "models/schwerin-marstall.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-marstall.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "stables",
+    "classicism",
+    "government",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Georg Adolph Demmler's former grand-ducal stables of 1838-1843 on the Schweriner See, a cream-rendered classicist ring of two-storey wings and six pavilions around a courtyard, with the riding hall and its raised pedimented attic facing the lake; now a state ministry.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aerial image of Schweriner Marstall (view from the southeast)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Schweriner_Marstall_(view_from_the_southeast).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Marstall volle Breite",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Marstall_volle_Breite.jpg",
+      "author": "Dellex",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marstall in Schwerin (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marstall_in_Schwerin_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marstall in Schwerin (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marstall_in_Schwerin_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marstall in Schwerin (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marstall_in_Schwerin_(3).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marstall in Schwerin (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marstall_in_Schwerin_(4).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweriner Marstall Nordflügel 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Marstall_Nordflügel_01.jpg",
+      "author": "Marcel Rogge",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweriner Marstall Südflügel 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Marstall_Südflügel_01.jpg",
+      "author": "Marcel Rogge",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweriner Marstall 2021 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Marstall_2021_001.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweriner Marstall 2021 002",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Marstall_2021_002.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweriner Marstall 2021 003",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Marstall_2021_003.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweriner Marstall 2021 004",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Marstall_2021_004.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin 2017 by-RaBoe 008",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_2017_by-RaBoe_008.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schwerin 2017 by-RaBoe 010",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_2017_by-RaBoe_010.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schweriner Marstall",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Marstall.jpg",
+      "author": "Wismarczyk",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin-Marstall1-Asio",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin-Marstall1-Asio.jpg",
+      "author": "Asio otus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schweriner Marstall im Frühling",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Marstall_im_Frühling.jpg",
+      "author": "Dr.Xos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin, Marstall-",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_Marstall-.jpg",
+      "author": "Gymnasium Melle - Foto Gruppe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Marstall 2009-10-20 015",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Marstall_2009-10-20_015.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
