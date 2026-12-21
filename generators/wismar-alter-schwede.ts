@@ -294,9 +294,17 @@ function build(detail: boolean) {
       if (detail) {
         // the hood's crockets and finial, the jambs' alternate glazed headers
         const O = head(op, 0.2)
-        for (const i of [1, 2, 3, 5, 6, 7]) F.block(glaze, O[i][0] - 0.06, O[i][0] + 0.06, O[i][1] - 0.07, O[i][1] + 0.07, 0.16, '', 0.02)
+        // crockets as small leaves pointing out from the hood (square blocks met the jambs' headers
+        // in plus signs between the lancets); the lowest pair is left off for the same reason
+        for (const i of [2, 3, 5, 6]) {
+          const ox = O[i][0] - op.c, oz = O[i][1] - op.zs, l = Math.hypot(ox, oz), u: XY = [ox / l, oz / l], t: XY = [-u[1], u[0]]
+          F.plate(glaze, [[O[i][0] - u[0] * 0.04, O[i][1] - u[1] * 0.04], [O[i][0] + t[0] * 0.06, O[i][1] + t[1] * 0.06], [O[i][0] + u[0] * 0.17, O[i][1] + u[1] * 0.17], [O[i][0] - t[0] * 0.06, O[i][1] - t[1] * 0.06]], 0.16, 0.02)
+        }
         F.plate(glaze, [[op.c, op.za + 0.15], [op.c + 0.09, op.za + 0.3], [op.c, op.za + 0.46], [op.c - 0.09, op.za + 0.3]], 0.1)
-        for (let z = op.z0 + 0.04, i = 0; z < op.zs - 0.16; z += 0.26, i++) for (const q of [-1, 1]) F.block(glaze, op.c + q * 0.43 - 0.08, op.c + q * 0.43 + 0.08, z, z + 0.14, 0.07)
+        // (not on the side facing the other lancet of a pair: there the pier's own headers run, and
+        // the two crossed into plus signs)
+        const paired = (q: number) => lancets.some((o) => o.tier === l.tier && [m, -m].some((k: number) => { const e = opOf(o, k).c - op.c; return q * e > 0.01 && Math.abs(e) < 1.3 }))
+        for (let z = op.z0 + 0.04, i = 0; z < op.zs - 0.16; z += 0.26, i++) for (const q of [-1, 1]) if (!paired(q)) F.block(glaze, op.c + q * 0.43 - 0.08, op.c + q * 0.43 + 0.08, z, z + 0.14, 0.07)
       }
       if (l.tier === 4) { // the brick steps that hide the ridge
         const s0 = op.c - m * op.w, s1 = s0 + m * 0.3
