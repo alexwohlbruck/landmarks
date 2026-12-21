@@ -1,0 +1,32 @@
+{
+  "id": "schwerin-saeulengebaeude",
+  "name": "Säulengebäude (Neues Gebäude)",
+  "model": "schwerin-saeulengebaeude",
+  "place": "schwerin",
+  "lng": 11.4150303,
+  "lat": 53.6291803,
+  "bearing": 21.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/210196832",
+    "way/210201408",
+    "way/210201410",
+    "way/210201411",
+    "way/210201427",
+    "way/210201412",
+    "way/210201413",
+    "way/210201414",
+    "way/210201415",
+    "way/210201416",
+    "way/210201417",
+    "way/210201418",
+    "way/210201419",
+    "way/210201420",
+    "way/210201421",
+    "way/210201422",
+    "way/210201423",
+    "way/210201424",
+    "way/210201425"
+  ]
+}
