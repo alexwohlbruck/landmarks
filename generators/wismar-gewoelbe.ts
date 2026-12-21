@@ -113,14 +113,25 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
   // ----- timber kit: everything lies on a face at depth d and stands P0 out of it
   const post = (f: Face, s: number, z0: number, z1: number, d = 0, w = T) => f.block(white, s - w / 2, s + w / 2, z0, z1, d + P0, 'ktb', d)
   const rail = (f: Face, s0: number, s1: number, z: number, d = 0, w = T) => f.block(white, s0, s1, z - w / 2, z + w / 2, d + P0, 'klr', d)
-  const brace = (f: Face, s0: number, z0: number, s1: number, z1: number, d = 0, w = 0.17) => {
-    const h = (w / 2) * Math.hypot(s1 - s0, z1 - z0) / Math.abs(z1 - z0)
-    f.plate(white, [[s0 - h, z0], [s0 + h, z0], [s1 + h, z1], [s1 - h, z1]], d + P0, d)
+  /**
+   * A brace from A to B, each end cut level ('h', on a rail) or plumb ('v', against a post),
+   * so it meets the member it stands on along a full edge instead of stopping short of it.
+   */
+  const strut = (f: Face, A: XY, ca: 'h' | 'v', B: XY, cb: 'h' | 'v', d = 0, w = 0.17) => {
+    const L = Math.hypot(B[0] - A[0], B[1] - A[1]), u: XY = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], n: XY = [(-u[1] * w) / 2, (u[0] * w) / 2]
+    const end = (P: XY, c: 'h' | 'v', k: number): XY => {
+      const o: XY = [P[0] + k * n[0], P[1] + k * n[1]], t = c === 'h' ? (P[1] - o[1]) / u[1] : (P[0] - o[0]) / u[0]
+      return [o[0] + t * u[0], o[1] + t * u[1]]
+    }
+    const pts = [end(A, ca, 1), end(B, cb, 1), end(B, cb, -1), end(A, ca, -1)]
+    const area = pts.reduce((m: number, p: XY, i: number) => { const q = pts[(i + 1) % 4]; return m + p[0] * q[1] - q[0] * p[1] }, 0)
+    f.plate(white, area < 0 ? pts.reverse() : pts, d + P0, d)
   }
-  /** A V between two posts: from their upper corners to the middle of the foot. */
-  const vee = (f: Face, a: number, b: number, z0: number, z1: number, d = 0, gap = 0.16) => {
-    const m = (a + b) / 2, g = Math.min(0.2, (b - a) / 5)
-    brace(f, m - gap / 2 - 0.02, z0, a + g, z1, d, 0.14); brace(f, m + gap / 2 + 0.02, z0, b - g, z1, d, 0.14)
+  /** A V between two posts: from their inner faces under the rail at z1 down to the middle of the foot. */
+  const vee = (f: Face, a: number, b: number, z0: number, z1: number, d = 0, gap = 0.02, pw = T) => {
+    const m = (a + b) / 2
+    strut(f, [m - gap / 2 - 0.08, z0], 'h', [a + pw / 2, z1 - 0.12], 'v', d, 0.14)
+    strut(f, [m + gap / 2 + 0.08, z0], 'h', [b - pw / 2, z1 - 0.12], 'v', d, 0.14)
   }
   /** A casement window: a pane in a pale frame, `n` casements wide, with one transom when tall. */
   const casement = (f: Face, s0: number, s1: number, z0: number, z1: number, n: number, d = 0, transom = false) => {
@@ -180,16 +191,21 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
       const [s0, s1] = pair(U[a] + (a ? 0.1 : 0), U[b] - (b < 12 ? 0.1 : 0))
       rail(f, s0, s1, FLOOR + 0.13, 0, 0.26); rail(f, s0, s1, 5.82, 0, 0.17); rail(f, s0, s1, 7.2, 0, 0.18)
       const m = at(U[a + 1]), mid = a === 5
-      // long braces: a V at the ends of the house, an inverted V in the middle of the lower storey
+      // Every brace runs from a post's face to a rail, as on the photos. In the middle field: an
+      // inverted V below (feet at the outer posts) and a V above (heads at the outer posts). In the
+      // end fields: a V each storey; the outer brace climbs high, the one by the bay stops just over
+      // the middle rail, under the window of that field.
       for (const s of [s0, s1]) {
-        const k = Math.sign(m - s)
-        if (mid) brace(f, s + k * 0.26, 2.0, m - k * 0.22, 3.95); else brace(f, s + k * 0.2, 3.72, m - k * 0.2, 2.0)
-        brace(f, s + k * (mid ? 0.1 : 0.2), 6.6, m - k * 0.2, 4.98)
+        const k = Math.sign(m - s), end = Math.min(Math.abs(s - at(U[0])), Math.abs(s - at(U[12]))) < 0.01
+        const inner = !mid && !end, sp = s + k * (end ? 0.14 : 0), mp = m - k * (T / 2)
+        if (mid) strut(f, [sp + k * 0.18, SILL + 0.2], 'h', [mp, 3.95], 'v')
+        else strut(f, [sp, inner ? 3.05 : 3.72], 'v', [mp - k * 0.16, SILL + 0.2], 'h')
+        strut(f, [sp, inner ? 5.97 : 6.6], 'v', [mp - k * (mid ? 0 : 0.16), FLOOR + 0.26], mid ? 'v' : 'h')
       }
     }
     for (const [a, b] of BAYS) for (let i = a; i < b; i++) { const [s0, s1] = pair(U[i], U[i + 1]); vee(f, s0, s1, 2.0, 2.86) }
     f.block(red, at(f === SE ? 0 : 0.14), at(f === SE ? 0.14 : 0), SILL, 7.2, 0.13, 'k') // the boarding's edge
-    if (detail) for (const [u, k] of [[U[0], 1], [U[12], -1]] as XY[]) brace(f, at(u + k * 0.12), 3.98, at(u + k * 0.5), 4.42)
+    if (detail) for (const [u, k] of [[U[0], 1], [U[12], -1]] as XY[]) { const g = f === SE ? k : -k; strut(f, [at(u) + g * 0.14, 3.95], 'v', [at(u) + g * 0.55, 4.42], 'h', 0, 0.13) }
     // windows between the posts
     const w = (a: number, b: number, z0: number, z1: number, n: number, t = true) => { const [s0, s1] = pair(a, b); casement(f, s0, s1, z0, z1, n, 0, t) }
     if (f === SE) { w(3.95, 4.72, 3.1, 4.36, 2); w(8.7, 9.45, 3.1, 4.36, 2); w(11.03, 11.78, 3.1, 4.36, 2); w(1.52, 2.1, 3.1, 4.3, 1); w(1.52, 2.0, 5.99, 7.04, 1); w(6.6, 7.05, 5.99, 7.04, 1) }
@@ -209,7 +225,7 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
       for (const m of [-1, 1]) {
         const s = m < 0 ? s0 : s1, q = (d: number): XY => [f.P(s, 0, d)[0], f.P(s, 0, d)[1]], r = m < 0 ? face(q(0), q(O)) : face(q(O), q(0))
         rail(r, 0, r.L, FLOOR + 0.13, 0, 0.26); rail(r, 0, r.L, 5.74, 0, 0.17); post(r, m < 0 ? r.L - 0.11 : 0.11, FLOOR, zt, 0, 0.22)
-        if (detail) brace(r, m < 0 ? 0.12 : r.L - 0.12, 5.6, m < 0 ? r.L - 0.35 : 0.35, 4.95, 0, 0.13)
+        if (detail) strut(r, [m < 0 ? r.L - 0.22 : 0.22, 5.55], 'v', [m < 0 ? r.L - 0.48 : 0.48, FLOOR + 0.26], 'h', 0, 0.13)
       }
       // corbels: a beam end on a slanting strut under each post
       for (let i = 0; i < 4; i++) {
@@ -242,7 +258,7 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
     rail(NE, 0, 2 * W, FLOOR + 0.13, d, 0.26); rail(NE, 0, 2 * W, 5.8, d, 0.17); rail(NE, 0, 2 * W, 7.12, d, 0.16)
     NE.block(white, 0.14, 2 * W - 0.14, 7.24, 7.46, g + P0, 'k', 0.1)
     for (const s of [0.13, 1.15, 4.5, 2 * W - 0.13]) post(NE, s, FLOOR, 7.2, d, s > 1 && s < 5 ? 0.2 : 0.26)
-    for (const [a, b] of [[0.3, 0.95], [2 * W - 0.3, 4.75]] as XY[]) brace(NE, b, 5.0, a, 6.7, d)
+    for (const [a, b] of [[0.26, 0.97], [2 * W - 0.26, 4.68]] as XY[]) strut(NE, [b, FLOOR + 0.26], 'h', [a, 6.7], 'v', d)
     for (let i = 0; i < 3; i++) { const a = 1.15 + i * 1.117; if (i) post(NE, a, FLOOR, 5.8, d, 0.18); vee(NE, a, a + 1.117, FLOOR + 0.2, 5.75, d) }
     casement(NE, 1.28, 4.37, 5.97, 7.02, 6, d)
     // the corner posts seen from the sides
@@ -252,12 +268,12 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
     const px = [0.75, 1.47, 2.185, 2.9, 3.615, 4.33, 5.05]
     px.forEach((s: number, i: number) => post(NE, s, 7.46, i === 0 || i === 6 ? 7.75 : 8.3, g, 0.15))
     for (let i = 1; i < 5; i++) vee(NE, px[i], px[i + 1], 7.5, 8.3, g, 0.1)
-    if (detail) for (const m of [-1, 1]) brace(NE, C + m * 1.9, 7.5, C + m * 1.55, 8.25, g, 0.12)
+    if (detail) for (const m of [-1, 1]) strut(NE, [C + m * 2.0, 7.46], 'h', [C + m * 1.355, 8.17], 'v', g, 0.12)
     post(NE, C, 8.4, 10.45, g, 0.15); rail(NE, C - 1.2, C + 1.2, 9.28, g, 0.14)
     for (const m of [-1, 1]) {
       const [a, b] = m < 0 ? [C - 0.62, C - 0.09] : [C + 0.09, C + 0.62]
       casement(NE, a, b, 8.45, 9.2, 1, g, true)
-      brace(NE, C + m * 0.12, 9.95, C + m * 0.62, 9.4, g, 0.12)
+      strut(NE, [C + m * 0.075, 9.95], 'v', [C + m * 0.6, 9.35], 'h', g, 0.12)
       const [p, q] = m < 0 ? [C - 1.17, C - 0.67] : [C + 0.67, C + 1.17]
       NE.block(red, p, q, 8.42, 9.22, g + 0.13, 'k', g)
       const cx = (p + q) / 2, cz = 8.82
