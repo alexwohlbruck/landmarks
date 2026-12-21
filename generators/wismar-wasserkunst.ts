@@ -109,7 +109,7 @@ const STEP = { r: 7.55, z: 0.46 }, WALL = { r0: 7.05, r1: 6.8, z: 1.21 }, COPE =
 const SCALE = 0.925, FLOOR = 2.1
 
 function build(detail: boolean) {
-  const stone = new Part(), patina = new Part(), dark = new Part(), gold = new Part(), red = new Part(), grass = new Part()
+  const stone = new Part(), patina = new Part(), dark = new Part(), gold = new Part(), red = new Part(), grass = new Part(), white = new Part()
   const hi = <T>(a: T, b: T): T => (detail ? a : b)
 
   /** A planar convex polygon, its winding chosen to face `out`. */
@@ -312,7 +312,7 @@ function build(detail: boolean) {
   }
 
   // ===== The twelve-sided pavilion ===========================================
-  const all = [stone, patina, dark, gold, red, grass], from = all.map((p: Part) => p.pos.length)
+  const all = [stone, patina, dark, gold, red, grass, white], from = all.map((p: Part) => p.pos.length)
   const G0 = 2.36, G1 = 4.92, APO = CORE * Math.cos(15 * RAD) // the grille's sill and head; the wall plane
   turned(dark, 12, 15, [[CORE, 1.6], [CORE, 5.75]])
   turned(stone, 12, 15, [[CORE + 0.26, 1.6], [CORE + 0.26, BASE + 0.15], [CORE + 0.16, BASE + 0.15], [CORE + 0.16, G0], [CORE - 0.05, G0]])
@@ -354,11 +354,20 @@ function build(detail: boolean) {
     // the inscription bands: plain red panels
     const band = (CORE + 0.14) * Math.cos(15 * RAD) - APO, foot = (CORE + 0.16) * Math.cos(15 * RAD) - APO
     if (arms) for (const s of [-0.3, 0.3]) {
-      // the two coats of arms with their gilt helmets and mantling
-      f.disc(gold, s, 5.36, 0.25, band + 0.06, 8, 0.2)
-      f.flat(red, [[s - 0.14, 5.33], [s - 0.14, 5.18], [s, 5.04], [s + 0.14, 5.18], [s + 0.14, 5.33]], band + 0.13)
-      if (detail) f.quad(stone, s - 0.1, s + 0.1, 5.19, 5.25, band + 0.2)
-      if (detail) for (const t of [-1, 1]) f.disc(red, s + t * 0.17, 5.4, 0.07, band + 0.13, 6)
+      // the two coats of arms: white shields with Wismar's red bars (the left one with Mecklenburg's
+      // black bull beside them) in red and gilt mantling, under gilt helmets with red crests
+      const sh: XY[] = [[s - 0.13, 5.31], [s + 0.13, 5.31], [s + 0.13, 5.17], [s, 5.05], [s - 0.13, 5.17]]
+      for (const t of [-1, 1]) {
+        f.flat(red, [[s + t * 0.17, 5.33], [s + t * 0.28, 5.27], [s + t * 0.26, 5.1], [s + t * 0.17, 5.1]], band + 0.06)
+        f.flat(gold, [[s + t * 0.1, 5.4], [s + t * 0.22, 5.44], [s + t * 0.27, 5.32], [s + t * 0.12, 5.3]], band + 0.1)
+      }
+      f.flat(gold, [[s - 0.155, 5.33], [s + 0.155, 5.33], [s + 0.155, 5.16], [s, 5.02], [s - 0.155, 5.16]], band + 0.14) // the shield's gilt rim
+      f.flat(white, sh, band + 0.18)
+      const l = s < 0 ? s : s - 0.13
+      for (const h of hi([5.25, 5.15], [5.2])) f.quad(red, l, s + 0.13, h - 0.03, h + 0.03, band + 0.22)
+      if (s < 0 && detail) f.disc(dark, s - 0.065, 5.22, 0.045, band + 0.22, 6)
+      f.disc(gold, s, 5.39, 0.07, band + 0.14, 6) // the helmet
+      if (detail) f.disc(red, s, 5.49, 0.06, band + 0.14, 6) // its crest
     } else f.quad(red, -0.55, 0.55, 5.08, 5.48, band + 0.06)
     if (door) {
       f.block(stone, -0.66, 0.66, BASE, G0 + 0.02, 0.1, foot + 0.07, 'kb')
@@ -472,7 +481,7 @@ function build(detail: boolean) {
       p.pos[k + 2] *= SCALE
     }
   })
-  return { stone, patina, dark, gold, red, grass }
+  return { stone, patina, dark, gold, red, grass, white }
 }
 
 /** The pavilion's carved stone is washed with light at night; the platform, roof and spire are not. */
@@ -487,6 +496,7 @@ for (const detail of [false, true]) {
     { part: m.gold, material: { name: 'window', color: 0xd8a83f, roughness: 0.45 } },
     { part: m.red, material: finish('wasserkunst-red', 0xa1453e) },
     { part: m.grass, material: finish('grass', 0x9aa578) },
+    { part: m.white, material: finish('wasserkunst-arms-white', 0xf2eee6) },
   ]
   const id = 'wismar-wasserkunst'
   const glb = writeGlb(id, parts, { name: 'Wasserkunst, Wismar', license: 'CC0-1.0' })
