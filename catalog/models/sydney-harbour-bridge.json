@@ -21,6 +21,12 @@
       "github": "TheOnlyHudson"
     },
     {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
@@ -118,6 +124,114 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_Transverse_Archways_through_Pylon_Tower_(6994931733).jpg",
       "author": "Photographic Collection from Australia",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sydney Harbour Bridge (Ank Kumar Infosys) 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_(Ank_Kumar_Infosys)_02.jpg",
+      "author": "Ank Kumar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "AUS Sydney, Central Business District, Sydney Harbour Bridge 013",
+      "url": "https://commons.wikimedia.org/wiki/File:AUS_Sydney,_Central_Business_District,_Sydney_Harbour_Bridge_013.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "AUS Sydney, Central Business District, Sydney Harbour Bridge 004",
+      "url": "https://commons.wikimedia.org/wiki/File:AUS_Sydney,_Central_Business_District,_Sydney_Harbour_Bridge_004.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "AUS Sydney, Central Business District, Sydney Harbour Bridge 028",
+      "url": "https://commons.wikimedia.org/wiki/File:AUS_Sydney,_Central_Business_District,_Sydney_Harbour_Bridge_028.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "AUS Sydney, Central Business District, Sydney Harbour Bridge 029",
+      "url": "https://commons.wikimedia.org/wiki/File:AUS_Sydney,_Central_Business_District,_Sydney_Harbour_Bridge_029.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Sydney Harbour Bridge 5 (30051463184)",
+      "url": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_5_(30051463184).jpg",
+      "author": "Tony Hisgett",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sydney Harbour Bridge Bradfield Highway",
+      "url": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_Bradfield_Highway.jpg",
+      "author": "Jason Tong",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Sydney Harbour Bridge (16428807247)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Sydney_Harbour_Bridge_(16428807247).jpg",
+      "author": "Jorge Láscar",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Sydney Harbour Bridge (16448688820)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Sydney_Harbour_Bridge_(16448688820).jpg",
+      "author": "Jorge Láscar",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2017-03-01 Sydney Harbour Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-03-01_Sydney_Harbour_Bridge.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sydney Harbour Bridge, New South Wales (483402) (9443046726)",
+      "url": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge,_New_South_Wales_(483402)_(9443046726).jpg",
+      "author": "Robert Linsdell",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sydney Harbour Bridge Arch from Pylon",
+      "url": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_Arch_from_Pylon.jpg",
+      "author": "Reubentg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "On Sydney Harbour Bridge - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:On_Sydney_Harbour_Bridge_-_panoramio.jpg",
+      "author": "Lobster1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "In the Argyle Cut below the Sydney Harbour Bridge approach",
+      "url": "https://commons.wikimedia.org/wiki/File:In_the_Argyle_Cut_below_the_Sydney_Harbour_Bridge_approach.jpg",
+      "author": "Dicklyon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Former Sydney Harbour Bridge Tram Argyle Cut Overbridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Former_Sydney_Harbour_Bridge_Tram_Argyle_Cut_Overbridge.jpg",
+      "author": "Hpeterswald",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Argyle Cut - The Rocks, Sydney, NSW (7889969492)",
+      "url": "https://commons.wikimedia.org/wiki/File:Argyle_Cut_-_The_Rocks,_Sydney,_NSW_(7889969492).jpg",
+      "author": "sv1ambo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Argyle Street Arch, 1931 (5737931965)",
+      "url": "https://commons.wikimedia.org/wiki/File:Argyle_Street_Arch,_1931_(5737931965).jpg",
+      "author": "Photographic Collection",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sydney Harbour Bridge - massive arch from close to north sid",
+      "url": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_-_massive_arch_from_close_to_north_sid.jpg",
+      "author": "Cash, Edward Francis Nicholson (1887-1964)",
+      "license": "Public domain"
     }
   ],
   "file": "models/sydney-harbour-bridge.glb",
