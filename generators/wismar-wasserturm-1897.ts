@@ -333,8 +333,9 @@ function build(detail: boolean) {
     f.face(glaze, lancet(1.5, 0, 3.75), F + 0.06)
     f.face(roof, lancet(1.1, 0, 3.45), F + 0.13)
   }
-  // The aerial on the roof.
-  if (detail) prism(roof, [[0.4, 0, 30.6], [0.52, 0.2, 30.6], [0.28, 0.2, 30.6]], [[0.4, 0.07, 36], [0.46, 0.17, 36], [0.34, 0.17, 36]])
+  // The aerial on the roof: a thin rod (no flag flies here in any photo, 2008 to 2022), kept
+  // slim so it doesn't read as a bare flagpole.
+  if (detail) prism(roof, [[0.4, 0.05, 30.6], [0.47, 0.17, 30.6], [0.33, 0.17, 30.6]], [[0.4, 0.09, 36], [0.43, 0.15, 36], [0.37, 0.15, 36]])
 
   const parts: Array<{ part: Part; material: MaterialSpec }> = [
     { part: brick, material: finish('wismar-red-brick', 0xaa6b56) },
