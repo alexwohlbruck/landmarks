@@ -1,0 +1,24 @@
+{
+  "id": "stuttgart-hauptbahnhof",
+  "name": "Stuttgart Hauptbahnhof",
+  "model": "stuttgart-hauptbahnhof",
+  "place": "stuttgart",
+  "lng": 9.181682863764442,
+  "lat": 48.78355287769784,
+  "bearing": 31.2,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q613766",
+  "replaces": [
+    "way/334574350",
+    "way/27153443",
+    "way/80504032",
+    "way/80504034",
+    "way/80504035",
+    "way/167511046",
+    "way/3937059",
+    "way/80592710",
+    "way/439658623",
+    "way/439658624"
+  ]
+}
