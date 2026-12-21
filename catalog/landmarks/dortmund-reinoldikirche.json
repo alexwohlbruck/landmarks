@@ -1,0 +1,28 @@
+{
+  "id": "dortmund-reinoldikirche",
+  "name": "St. Reinoldi",
+  "model": "dortmund-reinoldikirche",
+  "place": "dortmund",
+  "lng": 7.467636,
+  "lat": 51.514751,
+  "bearing": 357.1,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q471310",
+  "replaces": [
+    "way/34239929",
+    "way/34239926",
+    "way/698192395",
+    "way/698192396",
+    "way/698192397",
+    "way/698192398",
+    "way/698192399",
+    "way/698192400",
+    "way/698192401",
+    "way/698192402",
+    "way/698192403",
+    "way/698192404",
+    "way/698192405",
+    "way/698192406"
+  ]
+}
