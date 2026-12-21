@@ -1,0 +1,113 @@
+{
+  "id": "neubrandenburg-stadtmauer-suedost",
+  "file": "models/neubrandenburg-stadtmauer-suedost.glb",
+  "detail": "models/neubrandenburg-stadtmauer-suedost.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-stadtmauer-suedost.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The south-eastern stretch of Neubrandenburg's medieval fieldstone town wall, with four half-timbered Wiekhäuser and a blocked arch between the Neues Tor and the Stargarder Tor.",
+  "tags": [
+    "historic",
+    "medieval",
+    "city-wall",
+    "half-timbered"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Neubrandenburg, Wiekhaus-4",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Wiekhaus-4.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Neubrandenburg Stadtmauer Wiekhäuser@199608 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Stadtmauer_Wiekh%C3%A4user%40199608_02.jpg",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20030708290DR Neubrandenburg Wiekhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:20030708290DR_Neubrandenburg_Wiekhaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Neubrandenburg, Wiekhaus - Weinhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Wiekhaus_-_Weinhaus.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "20030708300DR Neubrandenburg Wiekhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:20030708300DR_Neubrandenburg_Wiekhaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Neubrandenburg, Wiekhaus - Restaurant 45",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Wiekhaus_-_Restaurant_45.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Neubrandenburg, Wiekhaus-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Wiekhaus-3.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Neubrandenburg, Wiekhaus-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Wiekhaus-2.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 010",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_010.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neubrandenburg, Stadtmauer und Neues Tor",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Stadtmauer_und_Neues_Tor.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Neubrandenburg - Friedländer Tor - 20200808184628",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_-_Friedl%C3%A4nder_Tor_-_20200808184628.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "neubrandenburg-stadtmauer-suedost",
+  "name": "Stadtmauer, Neues Tor to Stargarder Tor",
+  "model": "neubrandenburg-stadtmauer-suedost",
+  "place": "neubrandenburg",
+  "lng": 13.263634,
+  "lat": 53.555147,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/495248304",
+    "way/264897836",
+    "way/264897835",
+    "way/463686624",
+    "way/289229693",
+    "way/495251305",
+    "way/264897822",
+    "way/264897821",
+    "way/289229682",
+    "way/495251306"
+  ]
+}
