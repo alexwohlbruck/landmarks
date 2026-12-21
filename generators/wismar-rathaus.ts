@@ -89,6 +89,7 @@ const AXES = [-17.83, -14.73, -11.59, -8.48, -5.36] // the window axes left of t
 
 function build(detail: boolean) {
   const wall = new Part(), trim = new Part(), tile = new Part(), zinc = new Part(), win = new Part(), dark = new Part()
+  const gold = new Part(), red = new Part() // the town's arms
   const hi = <T>(a: T, b: T): T => (detail ? a : b)
 
   /** A planar convex polygon, its winding chosen to face `out`. */
@@ -335,11 +336,17 @@ function build(detail: boolean) {
       for (let i = 0; i <= m; i++) { const u = Math.min(l - 0.04, Math.max(0.04, l * i / m)), w = i % m ? hi(0.02, 0.04) : 0.05; box(u - w, u + w, w, z0, z1 - 0.1) }
     }
     if (detail) {
-      // the town's arms on the railing: a shield under its helmet
+      // the town's arms on the railing: gilt mantling and helmet with a red and white crest; the
+      // shield split, Mecklenburg's black bull on gold beside Wismar's red and white bars
       const R = face([c - 1, by - 0.1], [c + 1, by - 0.1])
-      prism(tile, rect(c - 0.2, c + 0.2, by - 0.16, by - 0.02), z0 + 0.15, z0 + 0.62, both)
-      prism(trim, rect(c - 0.3, c + 0.3, by - 0.14, by - 0.02), z0 + 0.62, z0 + 0.95, both)
-      R.quad(trim, 0.86, 1.14, z0 + 0.32, z0 + 0.42, 0.12)
+      prism(gold, rect(c - 0.34, c + 0.34, by - 0.13, by - 0.05), z0 + 0.22, z0 + 0.76, both)
+      prism(gold, rect(c - 0.09, c + 0.09, by - 0.13, by - 0.05), z0 + 0.76, z0 + 0.86, both)
+      R.quad(red, 0.94, 1.06, z0 + 0.86, z0 + 0.97, 0.07)
+      R.flat(dark, [[0.765, z0 + 0.7], [1.235, z0 + 0.7], [1.235, z0 + 0.37], [1.13, z0 + 0.2], [1, z0 + 0.13], [0.87, z0 + 0.2], [0.765, z0 + 0.37]], 0.07) // its rim
+      R.flat(gold, [[0.79, z0 + 0.68], [1, z0 + 0.68], [1, z0 + 0.16], [0.88, z0 + 0.22], [0.79, z0 + 0.38]], 0.11)
+      R.flat(red, [[1, z0 + 0.68], [1.21, z0 + 0.68], [1.21, z0 + 0.38], [1.12, z0 + 0.22], [1, z0 + 0.16]], 0.11)
+      for (const h of [0.5, 0.31]) R.quad(trim, 1, 1.21, z0 + h, z0 + h + 0.08, 0.15)
+      R.disc(dark, 0.9, z0 + 0.47, 0.06, 0.15, 6)
     }
   }
 
@@ -354,19 +361,24 @@ function build(detail: boolean) {
     }
     // the dark relief panel with its white scrolls, and the rosettes of the band
     f.quad(dark, c - 2.5, c + 2.5, 9.68, 10.4, 0.06)
-    const n = hi(8, 6), p = 4.8 / n
+    // A running vine: a stem waving along the panel, a curl into each bend, alternately above and below.
+    const n = hi(8, 6), p = 4.8 / n, x0 = c - 2.4, M = 10.04, AMP = 0.13
+    if (detail) {
+      const k = 6 * n, y = (x: number) => M + AMP * Math.cos((Math.PI * (x - x0)) / p)
+      for (let j = 0; j < k; j++) { const a = x0 + (4.8 * j) / k, b = x0 + (4.8 * (j + 1)) / k; f.bar(trim, [a, y(a)], [b, y(b)], 0.065, 0.12) }
+    }
     for (let i = 0; i < n; i++) {
-      const s = c - 2.4 + p * (i + 0.5)
+      const s = x0 + p * (i + 0.5), u = i % 2 ? -1 : 1, h = M + u * 0.15
       if (detail) {
-        f.arc(trim, s, 10.04, 0.15, 0.26, (i % 2 ? 180 : 0) - 60, (i % 2 ? 180 : 0) + 210, 0.12, 8)
-        f.disc(trim, s, 10.04, 0.08, 0.12, 6)
-        f.bar(trim, [s - p / 2, 10.04 + (i % 2 ? 0.2 : -0.2)], [s + p / 2, 10.04 + (i % 2 ? -0.2 : 0.2)], 0.06, 0.121)
-      } else f.disc(trim, s, 10.04, 0.25, 0.12, 6)
+        f.arc(trim, s, h, 0.12, 0.19, u > 0 ? -60 : 120, u > 0 ? 250 : 430, 0.12, 12)
+        f.disc(trim, s, h, 0.07, 0.12, 6)
+      } else f.disc(trim, s, h, 0.13, 0.12, 6)
     }
     for (let i = 0; i < 9; i++) {
       const s = c + (i - 4) * 1.3
-      f.disc(hi(zinc, wall), s, 10.98, 0.26, 0.17, hi(10, 6))
-      if (detail) { f.disc(trim, s, 10.98, 0.19, 0.23, 8); f.disc(wall, s, 10.98, 0.07, 0.29, 6) }
+      // white rosettes on the white band: a sunk ring, six petals and a boss, read by their depth
+      f.disc(wall, s, 10.98, 0.26, 0.17, hi(10, 6))
+      if (detail) { for (let j = 0; j < 6; j++) { const a = (j * Math.PI) / 3; f.disc(trim, s + 0.13 * Math.cos(a), 10.98 + 0.13 * Math.sin(a), 0.075, 0.22, 6) } f.disc(trim, s, 10.98, 0.07, 0.25, 6) }
     }
     // the fan-shaped lunette in the gable, a flat segment, under its raised archivolt
     const R = 1.8, zc = 14.45 + 1.02 - R, a0 = Math.asin((R - 1.02) / R) * 180 / Math.PI, m = hi(12, 8)
@@ -417,7 +429,7 @@ function build(detail: boolean) {
   for (const s of [0.28, M.L - 0.28]) M.block(dark, s - 0.1, s + 0.1, 0, 13.3, 0.32, 'b')
   if (detail) for (const s of [5.9, 17.4]) E.e.block(dark, s - 0.07, s + 0.07, 0, 12.96, 0.26, 'tb')
 
-  return { wall, trim, tile, zinc, win, dark }
+  return { wall, trim, tile, zinc, win, dark, gold, red }
 }
 
 /** The market front is washed by the square's lamps at night, brightest low down; roofs and rear stay dark. */
@@ -432,6 +444,8 @@ for (const detail of [false, true]) {
     { part: m.zinc, material: PALETTE.roof },
     { part: m.win, material: PALETTE.window },
     { part: m.dark, material: finish('rathaus-iron', 0x4a524f) },
+    { part: m.gold, material: finish('rathaus-gilt', 0xd8b14a) },
+    { part: m.red, material: finish('rathaus-arms-red', 0xb2453c) },
   ]
   const id = 'wismar-rathaus'
   const glb = writeGlb(id, parts, { name: 'Rathaus, Wismar', license: 'CC0-1.0' })
