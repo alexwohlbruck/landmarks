@@ -1,0 +1,24 @@
+{
+  "id": "schwerin-hauptbahnhof",
+  "name": "Schwerin Hauptbahnhof",
+  "model": "schwerin-hauptbahnhof",
+  "place": "schwerin",
+  "lng": 11.4079878,
+  "lat": 53.6343803,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q464303",
+  "replaces": [
+    "way/49042737",
+    "way/218296483",
+    "way/218296505",
+    "way/218296509",
+    "way/218296517",
+    "way/218296521",
+    "way/218296525",
+    "way/218296530",
+    "way/218296551",
+    "way/218296584"
+  ]
+}
