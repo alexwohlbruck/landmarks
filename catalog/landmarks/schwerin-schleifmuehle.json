@@ -1,0 +1,17 @@
+{
+  "id": "schwerin-schleifmuehle",
+  "name": "Schleifmühle",
+  "model": "schwerin-schleifmuehle",
+  "place": "schwerin",
+  "lng": 11.41921,
+  "lat": 53.61759,
+  "bearing": 354,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2238882",
+  "replaces": [
+    "way/96786998",
+    "way/219026084",
+    "way/219026085"
+  ]
+}
