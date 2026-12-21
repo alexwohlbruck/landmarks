@@ -261,19 +261,38 @@ function build(detail: boolean) {
   }
 
   // ===== Friezes =============================================================
-  /** Repeated relief figures on the limestone frieze: two people, then a beast. */
+  /**
+   * Repeated relief figures on the limestone frieze: two robed people, then a rider on his horse,
+   * each a few raised shapes (robe, head; body, legs, neck, head) so they read as figures.
+   */
   function procession(f: Face, s0: number, s1: number, z0: number, z1: number, d: number) {
-    const L = s1 - s0, n = Math.max(1, Math.round(L / 0.62)), p = L / n, h = z1 - z0, part = trim
+    const L = s1 - s0, n = Math.max(1, Math.round(L / 0.62)), p = L / n, h = z1 - z0, part = trim, b = z0 + 0.04
+    /** A raised shape with sloping sides, so it catches the light on a frieze of its own colour. */
+    const slab = (pts: XY[], t: number) => {
+      const cs = pts.reduce((v: number, q: XY) => v + q[0], 0) / pts.length, ch = pts.reduce((v: number, q: XY) => v + q[1], 0) / pts.length
+      const top = pts.map(([x, y]: XY): XY => [cs + (x - cs) * 0.55, ch + (y - ch) * 0.55])
+      f.flat(part, top, d + t)
+      pts.forEach((q: XY, i: number) => {
+        const r = pts[(i + 1) % pts.length], ex = (q[0] + r[0]) / 2 - cs, ey = (q[1] + r[1]) / 2 - ch
+        poly(part, [f.P(...q, d), f.P(...r, d), f.P(...top[(i + 1) % pts.length], d + t), f.P(...top[i], d + t)], f.dir(ex, ey, Math.hypot(ex, ey)))
+      })
+    }
     for (let i = 0; i < n; i++) {
       const c = s0 + p * (i + 0.5), k = i % 2 ? 1 : -1
       if (i % 3 === 2) {
-        f.boss(part, c, z0 + h * 0.5, 0.29, h * 0.2, d, d + 0.1, 6, 0.55)
-        f.boss(part, c + k * 0.24, z0 + h * 0.76, 0.1, h * 0.16, d, d + 0.09, 5, 0.55)
-        for (const q of [-0.18, 0.16]) f.solid(part, [[c + q - 0.05, z0 + 0.05], [c + q + 0.05, z0 + 0.05], [c + q + 0.05, z0 + h * 0.4], [c + q - 0.05, z0 + h * 0.4]], d + 0.07, d, [0, 2])
+        // the horse, walking towards k, and its rider
+        const y = b + h * 0.42
+        slab([[c - 0.24, y - h * 0.1], [c + 0.24, y - h * 0.1], [c + 0.27, y + h * 0.06], [c - 0.25, y + h * 0.08]], 0.08)
+        for (const q of [-0.19, -0.1, 0.12, 0.2]) slab([[c + q - 0.025, b], [c + q + 0.025, b], [c + q + 0.03, y - h * 0.08], [c + q - 0.03, y - h * 0.08]], 0.06)
+        slab([[c + k * 0.18, y], [c + k * 0.27, y + h * 0.06], [c + k * 0.36, y + h * 0.3], [c + k * 0.28, y + h * 0.3]], 0.08) // the neck
+        f.boss(part, c + k * 0.36, y + h * 0.3, 0.07, h * 0.06, d, d + 0.09, 5, 0.6) // the head
+        slab([[c - 0.07, y + h * 0.06], [c + 0.07, y + h * 0.06], [c + 0.05, y + h * 0.38], [c - 0.05, y + h * 0.38]], 0.1) // the rider
+        f.boss(part, c, y + h * 0.45, 0.055, h * 0.06, d, d + 0.11, 6, 0.6)
       } else {
-        f.boss(part, c, z0 + h * 0.34, 0.17, h * 0.3, d, d + 0.08, 6, 0.5)
-        f.boss(part, c + k * 0.03, z0 + h * 0.62, 0.16, h * 0.18, d, d + 0.11, 6, 0.5)
-        f.boss(part, c + k * 0.05, z0 + h * 0.87, 0.085, h * 0.1, d, d + 0.1, 6, 0.6)
+        // a standing figure in a long robe, turned a little
+        slab([[c - 0.1, b], [c + 0.1, b], [c + 0.06 + k * 0.02, b + h * 0.68], [c - 0.06 + k * 0.02, b + h * 0.68]], 0.09)
+        slab([[c - 0.09 + k * 0.02, b + h * 0.62], [c + 0.09 + k * 0.02, b + h * 0.62], [c + 0.07 + k * 0.02, b + h * 0.74], [c - 0.07 + k * 0.02, b + h * 0.74]], 0.1) // the shoulders
+        f.boss(part, c + k * 0.03, b + h * 0.82, 0.06, h * 0.07, d, d + 0.11, 6, 0.6)
       }
     }
   }
