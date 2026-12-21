@@ -19,6 +19,12 @@
       "github": "TheOnlyHudson"
     },
     {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
@@ -92,6 +98,36 @@
       "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm-Berlin-2015.jpg",
       "author": "Tuxyso",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Berlin fernsehturm pavillon.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_fernsehturm_pavillon.jpg",
+      "author": "Dieter Brügmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fernsehturm und Pavillon Berlin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_und_Pavillon_Berlin.jpg",
+      "author": "Conbrio",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "FernsehturmBerlinLuftbild.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:FernsehturmBerlinLuftbild.jpg",
+      "author": "Benjamin Janecke (Rectifier99)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Luftbild Fernsehturm Berlin 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Fernsehturm_Berlin_2019.jpg",
+      "author": "PolizeiBerlin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Luftbild Berlin-Mitte 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Berlin-Mitte_01.jpg",
+      "author": "Olaf Tausch",
+      "license": "CC BY 3.0"
     }
   ],
   "file": "models/berlin-fernsehturm.glb",
