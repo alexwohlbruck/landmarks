@@ -1,0 +1,138 @@
+{
+  "id": "schwerin-schloss",
+  "file": "models/schwerin-schloss.glb",
+  "detail": "models/schwerin-schloss.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-schloss.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "castle",
+    "palace",
+    "historicism",
+    "historic",
+    "parliament"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The former ducal residence of Mecklenburg on its island between Burgsee and Schweriner See, rebuilt in 1845-57 in a historicist Renaissance style with a gilded dome, many turrets and terracotta fronts, and now the seat of the state parliament.",
+  "wikidata": "Q573656",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schwerin - Schweriner Schloss and Schlossbrücke at golden hour",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Schweriner_Schloss_and_Schlossbrücke_at_golden_hour.jpg",
+      "author": "Benjamin Smith",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Castle of Schwerin 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Castle_of_Schwerin_10.jpg",
+      "author": "Dickelbers",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin-Schloss-gp",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin-Schloss-gp.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schweriner Schloss 02 (MK)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Schloss_02_(MK).jpg",
+      "author": "Mathias Krumbholz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aerial image of Schwerin Castle (view from the east)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Schwerin_Castle_(view_from_the_east).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Luftbild Schweriner Schloss",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Schweriner_Schloss.jpg",
+      "author": "Sparmartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweriner Schloss Aerial View (7788102134)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Schloss_Aerial_View_(7788102134).jpg",
+      "author": "Harald Hoyer",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Schwerin Castle Aerial View",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Castle_Aerial_View.jpg",
+      "author": "Harald Hoyer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schweriner Schloss. View from the south-west. Germany",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Schloss._View_from_the_south-west._Germany.jpg",
+      "author": "Ввласенко",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin, das Schloss, Teilansicht, mit Kapelle",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_das_Schloss,_Teilansicht,_mit_Kapelle.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schweriner Schloss Nordseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Schloss_Nordseite.tif",
+      "author": "Hinnerk11",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin, Schloss--8",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_Schloss--8.jpg",
+      "author": "Gymnasium Melle - Foto Gruppe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "08SchwerinSchlossRückansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:08SchwerinSchlossRückansicht.JPG",
+      "author": "RRpublic",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schweriner Schloss September 2020 castle and orangerie",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Schloss_September_2020_castle_and_orangerie.jpg",
+      "author": "Adville",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Castle bridge in Schwerin (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Castle_bridge_in_Schwerin_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Schloss mit Schlossbrücke 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schloss_mit_Schlossbrücke_2022.jpg",
+      "author": "Fridolin freudenfett",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP (digital surface and terrain models, orthophoto)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
