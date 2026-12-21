@@ -1,0 +1,172 @@
+{
+  "id": "schwerin-paulskirche",
+  "file": "models/schwerin-paulskirche.glb",
+  "detail": "models/schwerin-paulskirche.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-paulskirche.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "neo-gothic",
+    "brick",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Schwerin's Paulskirche, a neo-Gothic brick hall church of 1863-69 with a transept, an apse flanked by two small towers, and a west tower with an octagonal slate spire.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Paulskirche (Schwerin)",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulskirche_(Schwerin).jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Paulskirche SN",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulskirche_SN.jpg",
+      "author": "Klebenow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Paulskirche Schwerin 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulskirche_Schwerin_2021.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin St Paul retouched",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_St_Paul_retouched.jpg",
+      "author": "Doris Antony",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Nordseite Paulskirche (SN)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nordseite_Paulskirche_(SN).jpg",
+      "author": "Rosentod",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Nordseite2 Paulskirche (SN)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nordseite2_Paulskirche_(SN).jpg",
+      "author": "Rosentod",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ostseite Paulskirche (SN)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseite_Paulskirche_(SN).jpg",
+      "author": "Rosentod",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Turm Paulskirche (SN)",
+      "url": "https://commons.wikimedia.org/wiki/File:Turm_Paulskirche_(SN).jpg",
+      "author": "Rosentod",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Paulskirche (SN)",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulskirche_(SN).jpg",
+      "author": "Rosentod",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Paulskirche 2014-05-10 39",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Paulskirche_2014-05-10_39.jpg",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Paulskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Paulskirche.JPG",
+      "author": "Anaconda74",
+      "license": "CC0"
+    },
+    {
+      "title": "20200802 Paulskirche und Schweriner Dom",
+      "url": "https://commons.wikimedia.org/wiki/File:20200802_Paulskirche_und_Schweriner_Dom.jpg",
+      "author": "Matthias Bethke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin - Türme der Paulskirche - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Türme_der_Paulskirche_-_panoramio.jpg",
+      "author": "giggel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schwerin, Moritz-Wiggers-Straße und Paulskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_Moritz-Wiggers-Straße_und_Paulskirche.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Paulskirche. Schwerin, Germany",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulskirche._Schwerin,_Germany.jpg",
+      "author": "Ввласенко",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin - Paulskirche - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Paulskirche_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DE Schwerin Paulkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:DE_Schwerin_Paulkirche.JPG",
+      "author": "Digr",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "13-12-07-schwerin-by-RalfR-17",
+      "url": "https://commons.wikimedia.org/wiki/File:13-12-07-schwerin-by-RalfR-17.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Paulskirche (Schwerin) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Paulskirche_(Schwerin)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap way 27066780 (Paulskirche) and its building parts",
+      "url": "https://www.openstreetmap.org/way/27066780",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
