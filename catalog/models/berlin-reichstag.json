@@ -20,6 +20,12 @@
       "role": "creator"
     },
     {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
@@ -81,6 +87,54 @@
       "url": "https://commons.wikimedia.org/wiki/File:Regierungsviertel,_Berlin-Mitte,_170325,_ako.jpg",
       "author": "Ansgar Koreng",
       "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "BundeskanzleramtLuftbild.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BundeskanzleramtLuftbild.jpg",
+      "author": "Benjamin Janecke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "German Reichstag and Brandenburger Tor from air at night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:German_Reichstag_and_Brandenburger_Tor_from_air_at_night.jpg",
+      "author": "Christopher Kyba and Thomas Ruhtz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Berlin, Reichstagsgebäude -- 2019 -- 6310.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin,_Reichstagsgeb%C3%A4ude_--_2019_--_6310.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Berlin, Reichstagsgebäude, Eckturm mit Fahne 2014-07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin,_Reichstagsgeb%C3%A4ude,_Eckturm_mit_Fahne_2014-07.jpg",
+      "author": "HerrAdams",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "190930 Turm des Reichstagsgebäudes.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:190930_Turm_des_Reichstagsgeb%C3%A4udes.jpg",
+      "author": "Ole Neitzel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Exterior of Reichstag dome (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Reichstag_dome_(1).jpg",
+      "author": "Avi1111 dr. avishai teicher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "North-east of the Reichstag building at night 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:North-east_of_the_Reichstag_building_at_night_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Reichstag building from west at night 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reichstag_building_from_west_at_night_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/berlin-reichstag.glb",
