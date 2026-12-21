@@ -234,22 +234,36 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
   for (const s of [-2.65, 2.1]) dormer(SW, W + s, 0.62)
   for (const s of [-3.2, 3.4]) dormer(NE, W + s, 0.62)
 
-  // ----- the Schwedenköpfe ------------------------------------------------------------------
-  for (const [y, plume] of [[-2.3, tile], [2.15, grey]] as [number, Part][]) {
-    const x = W + 1.55, n = hi(10, 8)
-    turned(dark, x, y, 6, [[0.11, 0], [0.11, 1.12]])
-    for (const a of [0.2, 2.3, 4.2]) bar(dark, [x + 0.5 * Math.cos(a), y + 0.5 * Math.sin(a), 0], [x + 0.14 * Math.cos(a), y + 0.14 * Math.sin(a), 1.12], 0.065)
-    turned(white, x, y, n, [[0.32, 1.12], [0.32, 1.18], [0.29, 1.19], [0.25, 1.33], [0.16, 1.42]]) // plate and shoulders
-    turned(plume, x, y, n, [[0.2, 1.36], [0.21, 1.45], [0.15, 1.52]]) // the neckerchief
-    turned(white, x, y, n, [[0.15, 1.5], [0.21, 1.6], [0.24, 1.78], [0.235, 1.94]]) // the face
-    const f = face([x + 0.22, y - 1], [x + 0.22, y + 1]) // looks to the south-east
-    if (detail) f.block(plume, 0.93, 1.05, 1.2, 1.42, 0.1, 'k', -0.1)
-    f.block(dark, 0.86, 1.14, 1.64, 1.7, 0.08, '', -0.06) // moustache
-    for (const s of [0.9, 1.1]) f.block(dark, s - 0.035, s + 0.035, 1.8, 1.85, 0.07, '', -0.05)
-    face([x - 0.14, y + 0.25], [x - 0.14, y - 0.25]).block(dark, 0, 0.5, 1.55, 2.0, 0.13, '', -0.12) // the hair
-    turned(brick, x, y, n, [[0.26, 1.89], [0.3, 1.95], [0.29, 2.1], [0.17, 2.24]]) // the lion-mask cap
-    for (const s of [-0.13, 0.13]) turned(plume, x, y + s, 6, [[0.06, 2.18], [0.095, 2.28], [0.085, 2.41], [0.045, 2.45]])
+  // ----- the gravel beds either side of the door, and what stands in them -------------------
+  // The map sinks the model 0.3 m below its lowest ground, so on this flat quay the ground lies
+  // at z = 0.3 all round. The beds' tops stand just over it, and the heads and the anchor stand
+  // on the beds, not on z = 0, so they don't sink into the paving.
+  const BED = 0.32
+  for (const [a, b] of [[-3.3, -1.45], [1.45, 7.05]] as XY[]) SE.block(grey, L + a, L + b, 0, BED, 2.5, 'kb')
+  const parts = [brick, tile, white, win, grey, dark]
+  const onBed = (draw: () => void) => {
+    const from = parts.map((p: Part) => p.pos.length)
+    draw()
+    parts.forEach((p: Part, i: number) => { for (let k = from[i] + 1; k < p.pos.length; k += 3) p.pos[k] += BED })
   }
+  // ----- the Schwedenköpfe ------------------------------------------------------------------
+  onBed(() => {
+    for (const [y, plume] of [[-2.3, tile], [2.15, grey]] as [number, Part][]) {
+      const x = W + 1.55, n = hi(10, 8)
+      turned(dark, x, y, 6, [[0.11, 0], [0.11, 1.12]])
+      for (const a of [0.2, 2.3, 4.2]) bar(dark, [x + 0.5 * Math.cos(a), y + 0.5 * Math.sin(a), 0], [x + 0.14 * Math.cos(a), y + 0.14 * Math.sin(a), 1.12], 0.065)
+      turned(white, x, y, n, [[0.32, 1.12], [0.32, 1.18], [0.29, 1.19], [0.25, 1.33], [0.16, 1.42]]) // plate and shoulders
+      turned(plume, x, y, n, [[0.2, 1.36], [0.21, 1.45], [0.15, 1.52]]) // the neckerchief
+      turned(white, x, y, n, [[0.15, 1.5], [0.21, 1.6], [0.24, 1.78], [0.235, 1.94]]) // the face
+      const f = face([x + 0.22, y - 1], [x + 0.22, y + 1]) // looks to the south-east
+      if (detail) f.block(plume, 0.93, 1.05, 1.2, 1.42, 0.1, 'k', -0.1)
+      f.block(dark, 0.86, 1.14, 1.64, 1.7, 0.08, '', -0.06) // moustache
+      for (const s of [0.9, 1.1]) f.block(dark, s - 0.035, s + 0.035, 1.8, 1.85, 0.07, '', -0.05)
+      face([x - 0.14, y + 0.25], [x - 0.14, y - 0.25]).block(dark, 0, 0.5, 1.55, 2.0, 0.13, '', -0.12) // the hair
+      turned(brick, x, y, n, [[0.26, 1.89], [0.3, 1.95], [0.29, 2.1], [0.17, 2.24]]) // the lion-mask cap
+      for (const s of [-0.13, 0.13]) turned(plume, x, y + s, 6, [[0.06, 2.18], [0.095, 2.28], [0.085, 2.41], [0.045, 2.45]])
+    }
+  })
 
   if (detail) {
     // the weather vane on its stayed mast
@@ -263,11 +277,13 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
     // the boulder at the west corner
     turned(dark, -W - 0.1, -L - 0.1, 6, [[0.48, 0], [0.42, 0.3], [0.2, 0.55]], false)
     // the old stock anchor, leaning beside the door
-    const A = (s: number, z: number, d: number): V3 => [W + d, s, z]
-    bar(dark, A(4.45, 1.3, 1.5), A(6.75, 0.22, 1.5), 0.09, 0.12); bar(dark, A(4.15, 0.08, 1.35), A(5.55, 2.05, 1.65), 0.055)
-    turned(dark, W + 1.65, 5.55, 6, [[0.06, 1.95], [0.13, 2.03], [0.06, 2.14]])
-    for (const m of [-1, 1]) { bar(dark, A(6.75, 0.22, 1.5), A(6.45, 0.4, 1.5 + m * 0.75), 0.1, 0.07); bar(dark, A(6.62, 0.2, 1.5 + m * 0.6), A(6.3, 0.55, 1.5 + m * 0.85), 0.17, 0.03) }
-    for (const [a, b] of [[[4.5, 1.25], [4.75, 0.5]], [[4.75, 0.5], [5.2, 0.14]], [[5.2, 0.14], [5.5, 0.5]], [[5.5, 0.5], [5.5, 1.85]]] as [XY, XY][]) bar(dark, A(a[0], a[1], 1.78), A(b[0], b[1], 1.78), 0.06) // its chain
+    onBed(() => {
+      const A = (s: number, z: number, d: number): V3 => [W + d, s, z]
+      bar(dark, A(4.45, 1.3, 1.5), A(6.75, 0.22, 1.5), 0.09, 0.12); bar(dark, A(4.15, 0.08, 1.35), A(5.55, 2.05, 1.65), 0.055)
+      turned(dark, W + 1.65, 5.55, 6, [[0.06, 1.95], [0.13, 2.03], [0.06, 2.14]])
+      for (const m of [-1, 1]) { bar(dark, A(6.75, 0.22, 1.5), A(6.45, 0.4, 1.5 + m * 0.75), 0.1, 0.07); bar(dark, A(6.62, 0.2, 1.5 + m * 0.6), A(6.3, 0.55, 1.5 + m * 0.85), 0.17, 0.03) }
+      for (const [a, b] of [[[4.5, 1.25], [4.75, 0.5]], [[4.75, 0.5], [5.2, 0.14]], [[5.2, 0.14], [5.5, 0.5]], [[5.5, 0.5], [5.5, 1.85]]] as [XY, XY][]) bar(dark, A(a[0], a[1], 1.78), A(b[0], b[1], 1.78), 0.06) // its chain
+    })
   }
 
   return [
