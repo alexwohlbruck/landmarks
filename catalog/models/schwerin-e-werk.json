@@ -1,0 +1,107 @@
+{
+  "id": "schwerin-e-werk",
+  "file": "models/schwerin-e-werk.glb",
+  "detail": "models/schwerin-e-werk.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-e-werk.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "power-station",
+    "theatre",
+    "industrial-heritage",
+    "brick",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Schwerin's former municipal power station of 1904 on the Spieltordamm by the Pfaffenteich, a red-brick and cream-plastered machine hall with three tall arched windows under a raking gable, a domed corner turret, a tower with a bell cap and spire and a steep-roofed office block with a Dutch gable, now a theatre venue.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Historische E-Werk Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Historische_E-Werk_Schwerin.jpg",
+      "author": "Silesia711",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023 Historisches E-Werk Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Historisches_E-Werk_Schwerin.jpg",
+      "author": "Bärwinkel, Klaus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin E Werk.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_E_Werk.jpg",
+      "author": "Doris Antony",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ex E-Werk Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ex_E-Werk_Schwerin.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Städtisches Elektrizitätswerk Schwerin.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A4dtisches_Elektrizit%C3%A4tswerk_Schwerin.JPG",
+      "author": "Ashold",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin - Städtisches Elektrizitätswerk - 20211121174340.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_St%C3%A4dtisches_Elektrizit%C3%A4tswerk_-_20211121174340.jpeg",
+      "author": "Jojoo64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "E-Werk Schwerin (5407745529).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:E-Werk_Schwerin_(5407745529).jpg",
+      "author": "Harald Hoyer",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Schwerin E-Werk Pfaffenteich Ziegelsee Blick vom Dom 2014-05-10 31.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_E-Werk_Pfaffenteich_Ziegelsee_Blick_vom_Dom_2014-05-10_31.JPG",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 97670979 and building parts",
+      "url": "https://www.openstreetmap.org/way/97670979",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}
