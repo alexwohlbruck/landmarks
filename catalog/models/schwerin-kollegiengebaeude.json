@@ -1,0 +1,117 @@
+{
+  "id": "schwerin-kollegiengebaeude",
+  "file": "models/schwerin-kollegiengebaeude.glb",
+  "detail": "models/schwerin-kollegiengebaeude.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-kollegiengebaeude.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "neoclassical",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Schwerin's State Chancellery: Demmler's white neoclassical Kollegiengebäude I, completed in 1834, with its Ionic portico and pedimented wings, joined by an arched gateway gallery to the cream courtyard block of Kollegiengebäude II from 1892.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schwerin, Staatskanzlei des Landes Mecklenburg-Vorpommern, Tor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin%2C_Staatskanzlei_des_Landes_Mecklenburg-Vorpommern%2C_Tor.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Staatskanzlei des Landes Mecklenburg-Vorpommern.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatskanzlei_des_Landes_Mecklenburg-Vorpommern.jpg",
+      "author": "Dr.Xos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "State Chancellery of Mecklenburg-Vorpommern in Schwerin (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:State_Chancellery_of_Mecklenburg-Vorpommern_in_Schwerin_%281%29.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "State Chancellery of Mecklenburg-Vorpommern in Schwerin (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:State_Chancellery_of_Mecklenburg-Vorpommern_in_Schwerin_%282%29.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Staatskanzlei Rueckseite 2007-07-04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Staatskanzlei_Rueckseite_2007-07-04.jpg",
+      "author": "Niteshift (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2012.02.26.121156 Staatskanzlei Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.121156_Staatskanzlei_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "Schwerin, Staatskanzlei.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin%2C_Staatskanzlei.jpg",
+      "author": "Berlinschneid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kollegiengebäude II (Schwerin) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kollegiengeb%C3%A4ude_II_%28Schwerin%29_01.jpg",
+      "author": "Marcel Rogge",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ministry of Finance of Mecklenburg-Vorpommern in Schwerin (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ministry_of_Finance_of_Mecklenburg-Vorpommern_in_Schwerin_%281%29.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Staatskanzlei Kollegiengebäude I 2011-06-01 010.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Staatskanzlei_Kollegiengeb%C3%A4ude_I_2011-06-01_010.JPG",
+      "author": "Niteshift (talk)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 25537962, relation 1393936 and parts",
+      "url": "https://www.openstreetmap.org/way/25537962",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}
