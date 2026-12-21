@@ -1,0 +1,22 @@
+{
+  "id": "schwerin-arsenal",
+  "name": "Arsenal am Pfaffenteich",
+  "model": "schwerin-arsenal",
+  "place": "schwerin",
+  "lng": 11.4104094,
+  "lat": 53.6311625,
+  "bearing": 350.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q704546",
+  "replaces": [
+    "relation/32557",
+    "way/218323041",
+    "way/218323042",
+    "way/218323044",
+    "way/218323045",
+    "way/218323046",
+    "way/218323047",
+    "way/218323049"
+  ]
+}
