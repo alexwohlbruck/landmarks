@@ -1,0 +1,135 @@
+{
+  "id": "schwerin-schelfkirche",
+  "file": "models/schwerin-schelfkirche.glb",
+  "detail": "models/schwerin-schelfkirche.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-schelfkirche.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Schwerin's Schelfkirche St. Nikolai, a baroque brick church on a cross plan built in 1708-13, with a west tower carrying a copper bell hood and spire 55 m high.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "1713 Kirchturm Schelfkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:1713_Kirchturm_Schelfkirche.jpg",
+      "author": "Bärwinkel,Klaus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schelfkirche Schwerin 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Schelfkirche_Schwerin_2.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Schelfkirche Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:Schelfkirche_Schwerin.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Schwerin Schelfkirche 2011-11-13 039",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schelfkirche_2011-11-13_039.JPG",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Schelfkirche 2011-11-13 048",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schelfkirche_2011-11-13_048.JPG",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Schelfkirche 2011-11-13 049",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schelfkirche_2011-11-13_049.JPG",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Schelfkirche Blick vom Dom 2014-05-10 27",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schelfkirche_Blick_vom_Dom_2014-05-10_27.JPG",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin – Ev. Lutherische Schelfkirche St. Nikolai - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_–_Ev._Lutherische_Schelfkirche_St._Nikolai_-_panoramio.jpg",
+      "author": "giggel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schwerin, Blick über den Pfaffenteich zur Schelfkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_Blick_über_den_Pfaffenteich_zur_Schelfkirche.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "13-12-07-schwerin-by-RalfR-67",
+      "url": "https://commons.wikimedia.org/wiki/File:13-12-07-schwerin-by-RalfR-67.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schelfkirche St. Nikolai Schwerin retouched",
+      "url": "https://commons.wikimedia.org/wiki/File:Schelfkirche_St._Nikolai_Schwerin_retouched.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Höhenbestimmung Kirche St. Nikolai (Schelfkirche) Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6henbestimmung_Kirche_St._Nikolai_(Schelfkirche)_Schwerin.pdf",
+      "author": "Sven Dattke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schelfkirche (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Schelfkirche",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schelfkirche, building and parts (OpenStreetMap way 580636867)",
+      "url": "https://www.openstreetmap.org/way/580636867",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
