@@ -1,0 +1,21 @@
+{
+  "id": "stuttgart-fernsehturm",
+  "name": "Fernsehturm Stuttgart",
+  "model": "stuttgart-fernsehturm",
+  "place": "stuttgart",
+  "lng": 9.19017,
+  "lat": 48.75576,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q14058",
+  "replaces": [
+    "way/203951586",
+    "way/203951587",
+    "way/203951588",
+    "way/203951589",
+    "way/203951590",
+    "way/1349543682",
+    "way/203951634"
+  ]
+}

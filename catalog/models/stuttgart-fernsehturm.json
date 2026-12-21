@@ -1,0 +1,124 @@
+{
+  "id": "stuttgart-fernsehturm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "tower",
+    "communications-tower",
+    "observation",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The first reinforced-concrete television tower, built in 1954-56 to Fritz Leonhardt's design: a 217 m tapering shaft with a four-storey aluminium-clad basket, two open viewing decks and a red and white lattice mast, over a low foot building.",
+  "detail": "models/stuttgart-fernsehturm.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Stuttgarter Fernsehturm Oktober 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgarter_Fernsehturm_Oktober_2025.jpg",
+      "author": "Pablodbds",
+      "license": "CC0"
+    },
+    {
+      "title": "Stuttgarter Fernsehturm19082025 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgarter_Fernsehturm19082025_1.png",
+      "author": "Zavijava2",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart, televida turo, 62",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart,_televida_turo,_62.jpeg",
+      "author": "Renardo la vulpo",
+      "license": "CC0"
+    },
+    {
+      "title": "Fernsehturm Stuttgart Turmkorb",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Stuttgart_Turmkorb.jpg",
+      "author": "Wladyslaw",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fernsehturm Stuttgart amk",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Stuttgart_amk.jpg",
+      "author": "AngMoKio",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Fernsehturm 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Fernsehturm_02.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Fernsehturm Stuttgart Summer 2013 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Stuttgart_Summer_2013_01.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stuttgarter Fernsehturm September 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgarter_Fernsehturm_September_2011.JPG",
+      "author": "4028mdk09",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fernsehturm-stuttgart by-night",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm-stuttgart_by-night.jpg",
+      "author": "Josh von Staudach",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Stuttgart TV tower at night",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_TV_tower_at_night.jpg",
+      "author": "pjt56",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "StuttgartTVTowerLights-pjt",
+      "url": "https://commons.wikimedia.org/wiki/File:StuttgartTVTowerLights-pjt.jpg",
+      "author": "Pjt56",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgarter Fernsehturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgarter_Fernsehturm.svg",
+      "author": "Maxxl2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart, Degerloch- Restaurant Fernsehturm - LABW - Staatsarchiv Freiburg W 134 Nr. 038494c",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart,_Degerloch-_Restaurant_Fernsehturm_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._038494c.jpeg",
+      "author": "Willy Pragher",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stuttgart, Degerloch- Restaurant Fernsehturm mit Spitzli - LABW - Staatsarchiv Freiburg W 134 Nr. 038494e",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart,_Degerloch-_Restaurant_Fernsehturm_mit_Spitzli_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._038494e.jpeg",
+      "author": "Willy Pragher",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "file": "models/stuttgart-fernsehturm.glb",
+  "source": "generators/stuttgart-fernsehturm.ts"
+}
