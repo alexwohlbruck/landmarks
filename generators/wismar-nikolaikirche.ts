@@ -812,7 +812,10 @@ if (import.meta.main) {
     const m = build(detail)
     const parts: Array<{ part: Part; material: MaterialSpec }> = [
       { part: m.brick, material: { ...finish('nikolai-brick', 0xa87461), floodlight: flood } },
-      { part: m.tile, material: { ...finish('nikolai-tile', 0xc87058), floodlight: flood } },
+      // The tiles take no floodlight: lit by the walls' rules the slopes came out as a patchwork of
+      // orange and maroon. The north night photo lights the nave roof only in patches between the
+      // tower's shadows, which a model can't show, so the roofs stay one even dark red.
+      { part: m.tile, material: finish('nikolai-tile', 0xc87058) },
       { part: m.dark, material: { ...finish('nikolai-copper-brown', 0x544846, 0.7), floodlight: (p, n) => 0.5 * flood(p, n) } },
       { part: m.glaze, material: { ...finish('nikolai-glazed-brick', 0x737770, 0.6), floodlight: flood } },
       { part: m.white, material: { ...finish('nikolai-limewash', 0xf3ece0), floodlight: flood } },
