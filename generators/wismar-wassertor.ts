@@ -86,6 +86,7 @@ const ARCH_Y = 0.12
 
 function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
   const brick = new Part(), white = new Part(), tile = new Part(), dark = new Part(), deep = new Part(), win = new Part()
+  const red = new Part(), gold = new Part() // the arms' paint
   const hi = <X>(a: X, b: X): X => (detail ? a : b)
   const F = face([-H, B], [-H, -B]), G = face([H, -B], [H, B]) // the harbour front (s = B - y) and the town front (s = B + y)
   const N = face([H, B], [-H, B]), S = face([-H, -B], [H, -B])
@@ -100,6 +101,21 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
   }
   const shape = (c: number, w: number, z0: number, zs: number, za: number, k: number, round = false): Op => ({ c, w, z0, zs, za, n: k, round })
   const disc = (part: Part, f: Face, c: number, z: number, r: number, d1: number, d0: number, k = hi(12, 8)) => f.plate(part, ngon(r, k).map(([a, b]: XY): XY => [c + a, z + b]), d1, d0)
+  /**
+   * A painted roundel: a white disc with a shield on it. Wismar's arms are red and white bars; the
+   * other shows Mecklenburg's black bull on yellow beside the bars (`bull`).
+   */
+  const arms = (f: Face, c: number, z: number, r: number, bull: boolean) => {
+    disc(white, f, c, z, r, 0.07, 0)
+    const w = r * 0.6, top = z + r * 0.55, mid = c - (bull ? 0 : w)
+    const shield = (a: number, b: number): XY[] => [[a, top], [b, top], [b, z - r * 0.05], [(a + b) / 2 + (b - a) * 0.25, z - r * 0.5], [(a + b) / 2 - (b - a) * 0.25, z - r * 0.5], [a, z - r * 0.05]]
+    f.plate(red, shield(c - w, c + w), 0.12, 0.07)
+    if (bull) f.plate(gold, [[c - w, top], [c, top], [c, z - r * 0.62], [c - w * 0.5, z - r * 0.5], [c - w, z - r * 0.05]], 0.17, 0.12)
+    // white bars over the red, across the half the bull leaves
+    const bars = hi([[0.3, 0.12], [-0.06, -0.24]], [[0.12, -0.1]])
+    for (const [h0, h1] of bars) f.plate(white, [[mid, z + r * h1], [c + w, z + r * h1], [c + w, z + r * h0], [mid, z + r * h0]], 0.17, 0.12)
+    if (bull && detail) disc(dark, f, c - w * 0.5, z + r * 0.15, r * 0.16, 0.22, 0.17, 6)
+  }
 
   // ----- the passage: an arch in each front, a wider room with a timber ceiling between them
   const DF = 1.3, DG = 1.2, RN = 2.32, RS = -2.12, CEIL = 5.6
@@ -168,8 +184,7 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
     }
     // the two coats of arms
     for (const y of [2.22, -1.72]) {
-      disc(white, F, s(y), 5.32, 0.36, 0.07, 0)
-      if (detail) { for (const z of [5.2, 5.4]) F.block(brick, y > 0 ? s(y) : s(y) - 0.26, s(y) + 0.26, z - 0.05, z + 0.05, 0.13, 'k', 0.07); if (y > 0) F.block(dark, s(y) - 0.24, s(y), 5.12, 5.5, 0.13, 'k', 0.07) }
+      arms(F, s(y), 5.32, 0.36, y > 0)
     }
     // the battered plinth under the north-east half, and the buttress with its brick slope
     const p0 = s(WING), p1 = s(ARCH_Y + 2.17)
@@ -215,7 +230,7 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
     // the moulded sill, the white band under it, the two roundels with the city's arms
     G.block(dark, 0.48, 2 * B - 0.48, Z - 0.28, Z - 0.1, 0.1)
     G.block(white, 0.52, 2 * B - 0.52, Z - 0.72, Z - 0.32, 0.07)
-    for (const y of [-2.2, 2.3]) { disc(white, G, B + y, 5.4, 0.37, 0.07, 0); if (detail) for (const z of [5.28, 5.48]) G.block(brick, B + y - 0.2, B + y + 0.2, z - 0.045, z + 0.045, 0.13, 'k', 0.07) }
+    for (const y of [-2.2, 2.3]) arms(G, B + y, 5.4, 0.37, false)
     if (detail) for (const y of [-2.9, 2.9]) G.block(dark, B + y - 0.04, B + y + 0.04, 4.95, 5.65, 0.1)
   }
 
@@ -245,6 +260,8 @@ function build(detail: boolean): Array<{ part: Part; material: MaterialSpec }> {
     { part: tile, material: finish('wassertor-tile', 0xc26f50) },
     { part: dark, material: finish('wassertor-glaze', 0x4c4542, 0.6) },
     { part: win, material: PALETTE.window },
+    { part: red, material: finish('wassertor-arms-red', 0xa8463f) },
+    { part: gold, material: finish('wassertor-arms-yellow', 0xd2b25a) },
   ]
 }
 
