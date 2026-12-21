@@ -557,7 +557,9 @@ export function buildMuseum(detail: boolean) {
       // side faces: a door under the portico, striped
       const F = g > 0 ? face([POD.u, POD.y0], [POD.u, CY0]) : face([-POD.u, CY0], [-POD.u, POD.y0])
       const c = F.L / 2
-      pane(win, F, c, 1.7, G, G + 3.4, 0.06)
+      // the door's sill is raised to 2.0 on a stone step block: the map's false hump reads 1.3-1.9 here (real street 0.6)
+      pane(win, F, c, 1.7, 2.0, G + 3.4, 0.06)
+      fbox(stone, F, c - 1.05, c + 1.05, 0, 2.0, 0, 0.35, 'kb')
       fbox(wall, F, c - 1.25, c + 1.25, G + 3.4, G + 3.85, 0, 0.18, 'k')
       if (detail) both((h: number) => fbox(wall, F, c + h * 1.05 - 0.2, c + h * 1.05 + 0.2, G, G + 3.4, 0, 0.14, 'k'))
       stripes(F, 0.05, F.L - 0.05, G + 0.6, PF - 0.5, [[c, 2.5, G, G + 3.85]])
