@@ -1,0 +1,208 @@
+{
+  "id": "schwerin-dom",
+  "file": "models/schwerin-dom.glb",
+  "detail": "models/schwerin-dom.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-dom.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "cathedral",
+    "brick-gothic",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Schwerin's brick Gothic cathedral, a basilica of the 13th to 15th centuries with a cloister on its north side and a 117.5 m neo-Gothic west tower added in 1889-93.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schwerin Cathedral Aerial View 2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Cathedral_Aerial_View_2012.jpg",
+      "author": "Harald Hoyer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dom St. Marien und St. Johannis Schwerin 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Dom_St._Marien_und_St._Johannis_Schwerin_01.jpg",
+      "author": "Helmlechner",
+      "license": "CC0"
+    },
+    {
+      "title": "Dom St. Marien und St. Johannis Schwerin 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Dom_St._Marien_und_St._Johannis_Schwerin_02.jpg",
+      "author": "Helmlechner",
+      "license": "CC0"
+    },
+    {
+      "title": "Dom St. Marien und St. Johannis Schwerin 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Dom_St._Marien_und_St._Johannis_Schwerin_03.jpg",
+      "author": "Helmlechner",
+      "license": "CC0"
+    },
+    {
+      "title": "Schwerin Dom Suedost",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Dom_Suedost.jpg",
+      "author": "Rabanus Flavus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cathedral of Schwerin (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Schwerin_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cathedral of Schwerin (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Schwerin_(4).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cathedral of Schwerin (6)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Schwerin_(6).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2012.02.26.145230 Dom Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.145230_Dom_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.26.150628 Dom Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.150628_Dom_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.26.151246 Dom Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.151246_Dom_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "20190908 Schweriner Dom",
+      "url": "https://commons.wikimedia.org/wiki/File:20190908_Schweriner_Dom.jpg",
+      "author": "Matthias Bethke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Nachtansicht der Schlosspromenade und Dom",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Nachtansicht_der_Schlosspromenade_und_Dom.JPG",
+      "author": "Zuarin",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Fotothek df ps 0000703 Kirchen ^ Basiliken",
+      "url": "https://commons.wikimedia.org/wiki/File:Fotothek_df_ps_0000703_Kirchen_%5E_Basiliken.jpg",
+      "author": "Richard Peter",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schweriner Dom Buschstraße 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Dom_Buschstra%C3%9Fe_2021.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Dom aus der Schulstraße 2012-11-26 007",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Dom_aus_der_Schulstra%C3%9Fe_2012-11-26_007.JPG",
+      "author": "Niteshift (talk)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Dom Kreuzgang von oben 2014-05-10 35",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Dom_Kreuzgang_von_oben_2014-05-10_35.JPG",
+      "author": "Niteshift (talk)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kreuzgang Dom Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreuzgang_Dom_Schwerin.jpg",
+      "author": "Häven",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Der Schweriner Dom St. Marien und St. Johannis. Sommer",
+      "url": "https://commons.wikimedia.org/wiki/File:Der_Schweriner_Dom_St._Marien_und_St._Johannis._Sommer.JPG",
+      "author": "Ввласенко",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schwerin Panorama Dom Schloss",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Panorama_Dom_Schloss.JPG",
+      "author": "Oliver Abels (SBT)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schweriner Dom und Dachpanorama",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Dom_und_Dachpanorama.JPG",
+      "author": "Tmv23",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Dom Schloss 9914",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Dom_Schloss_9914.JPG",
+      "author": "Ailura",
+      "license": "CC BY-SA 3.0 at"
+    },
+    {
+      "title": "2019 - Schweriner Dom",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_-_Schweriner_Dom.jpg",
+      "author": "Moahim",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Dom 0067",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Dom_0067.JPG",
+      "author": "Ailura",
+      "license": "CC BY-SA 3.0 at"
+    },
+    {
+      "title": "Schweriner Dom St. Marien und St. Johannis - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Dom_St._Marien_und_St._Johannis_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Schweriner Dom (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Schweriner_Dom",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
