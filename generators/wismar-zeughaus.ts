@@ -68,6 +68,7 @@ const roofZ = (y: number): number => (y < KY ? RIDGE - ((RIDGE - KZ) / KY) * y :
 
 function build(detail: boolean) {
   const plaster = new Part(), trim = new Part(), tile = new Part(), dark = new Part(), win = new Part(), gold = new Part()
+  const blue = new Part(), red = new Part(), pale = new Part() // the arms' colours
   const door = win // the glazed doors share the windows' material
   const hi = <T>(a: T, b: T): T => (detail ? a : b)
 
@@ -208,15 +209,28 @@ function build(detail: boolean) {
       court.block(trim, k < 0 ? c - 1.95 : c + R, k < 0 ? c - R : c + 1.95, z + 0.95, z + 1.15, 0.36)
     }
     for (let i = 0; i < n; i++) court.solid(trim, [arc(-0.06, i), arc(-0.06, i + 1), arc(0.2, i + 1), arc(0.2, i)], 0.36, 0, [1, 3].filter((e: number) => (e === 1 ? i < n - 1 : i > 0)))
-    // the arms of Charles XII: a crowned gilt cartouche on a blue shield between flags
+    // the arms of Charles XII: a crowned gilt cartouche on a blue shield, the gilt double C of his
+    // monogram on it, blue flags and dark cannon barrels either side
     const A = z + 0.52
+    /** A thin ring standing on a face: the monogram's letters drawn as one loop. */
+    const ring = (f: typeof court, part: Part, s: number, h: number, rx: number, ry: number, t: number, d0: number, d1: number, n = 12) => {
+      for (let i = 0; i < n; i++) {
+        const a = (2 * Math.PI * i) / n, b = (2 * Math.PI * (i + 1)) / n
+        const at = (r: number, u: number): XY => [s + (rx + r) * Math.cos(u), h + (ry + r) * Math.sin(u)]
+        f.solid(part, [at(-t, a), at(-t, b), at(0, b), at(0, a)], d1, d0)
+      }
+    }
     court.boss(gold, c, A, 0.46, 0.5, 0.1, 0.24, hi(12, 8), 0.82)
-    court.boss(dark, c, A, 0.32, 0.36, 0.24, 0.31, hi(12, 8), 0.8)
+    court.boss(blue, c, A, 0.32, 0.36, 0.24, 0.31, hi(12, 8), 0.8)
     court.solid(gold, [[c - 0.3, A + 0.5], [c + 0.3, A + 0.5], [c + 0.46, A + 0.86], [c, A + 1.06], [c - 0.46, A + 0.86]], 0.28, 0.1)
-    for (const k of [-1, 1]) court.solid(dark, [[c + k * 0.5, A - 0.35], [c + k * 0.56, A + 0.28], [c + k * 1.2, A + 0.42], [c + k * 1.05, A - 0.05]], 0.18, 0.1)
+    for (const k of [-1, 1]) {
+      court.solid(blue, [[c + k * 0.5, A - 0.2], [c + k * 0.56, A + 0.28], [c + k * 1.2, A + 0.42], [c + k * 1.05, A - 0.05]], 0.18, 0.1)
+      court.solid(dark, [[c + k * 0.48, A - 0.48], [c + k * 0.52, A - 0.3], [c + k * 1.08, A - 0.12], [c + k * 1.06, A - 0.28]], 0.2, 0.1)
+    }
     if (detail) {
+      court.solid(red, [[c - 0.24, A + 0.62], [c + 0.24, A + 0.62], [c + 0.34, A + 0.82], [c, A + 0.96], [c - 0.34, A + 0.82]], 0.32, 0.28) // the crown's cap
       for (const k of [-1, 0, 1]) court.boss(gold, c + k * 0.3, A + 0.92 - Math.abs(k) * 0.1, 0.09, 0.09, 0.28, 0.38, 6)
-      for (const k of [-1, 1]) { court.solid(gold, [[c + k * 0.1, A - 0.2], [c + k * 0.17, A - 0.2], [c + k * 0.17, A + 0.2], [c + k * 0.1, A + 0.2]], 0.38, 0.31); court.boss(gold, c + k * 0.42, A - 0.4, 0.14, 0.14, 0.1, 0.22, 6) }
+      for (const k of [-1, 1]) { ring(court, gold, c + k * 0.05, A, 0.17, 0.13, 0.035, 0.31, 0.35); court.boss(gold, c + k * 0.42, A - 0.4, 0.14, 0.14, 0.1, 0.22, 6) }
     }
   }
   if (detail) for (const x of [-16.1, 16.1]) court.block(dark, cs(x) - 0.06, cs(x) + 0.06, 0, 8.72, 0.42, 'bt', 0.3)
@@ -264,11 +278,21 @@ function build(detail: boolean) {
       // the raking eave is closed at its foot down to the cornice
       poly(trim, [p(w, 0.0, RD + 0.6), p(w, 0.0, -0.4), p(w, 0.1, -0.4), p(w, 0.1, RD + 0.6)], street.dir(k, 0))
     }
-    const A = 9.75
-    street.solid(gold, [[c - 0.62, A - 0.42], [c + 0.62, A - 0.42], [c + 0.5, A + 0.36], [c - 0.5, A + 0.36]], RD + 0.22, RD + 0.1)
-    street.boss(dark, c, A - 0.02, 0.34, 0.34, RD + 0.22, RD + 0.29, hi(12, 8), 0.85)
-    street.solid(gold, [[c - 0.3, A + 0.42], [c + 0.3, A + 0.42], [c + 0.16, A + 0.8], [c - 0.16, A + 0.8]], RD + 0.2, RD + 0.1)
-    if (detail) for (const k of [-1, 1]) street.boss(gold, c + k * 0.62, A + 0.3, 0.13, 0.16, RD + 0.1, RD + 0.24, 6)
+    // the gable's arms: a gilt frame round two oval shields, the right one Wismar's red and white
+    // bars, the left one the bull's head beside the bars, pale blue scrolls either side, a mask on top
+    const A = 9.75, F = RD + 0.1
+    street.solid(gold, [[c - 0.72, A - 0.4], [c + 0.72, A - 0.4], [c + 0.74, A + 0.08], [c + 0.52, A + 0.3], [c - 0.52, A + 0.3], [c - 0.74, A + 0.08]], F + 0.06, F)
+    street.solid(gold, [[c - 0.26, A + 0.28], [c + 0.26, A + 0.28], [c + 0.26, A + 0.52], [c - 0.26, A + 0.52]], F + 0.06, F)
+    for (const k of [-1, 1]) street.boss(pale, c + k * 0.55, A - 0.06, 0.15, 0.24, F + 0.06, F + 0.1, hi(8, 6), 0.8)
+    for (const k of [-1, 1]) {
+      street.boss(gold, c + k * 0.2, A - 0.06, 0.2, 0.27, F + 0.06, F + 0.12, hi(12, 8), 0.88)
+      street.boss(k > 0 ? red : trim, c + k * 0.2, A - 0.06, 0.15, 0.21, F + 0.12, F + 0.17, hi(12, 8), 0.95)
+    }
+    if (detail) {
+      for (const [s0, s1] of [[0.1, 0.3], [-0.2, -0.08]] as XY[]) for (const h of [-0.12, 0.04]) street.block(s0 > 0 ? trim : red, c + s0, c + s1, A + h - 0.04, A + h + 0.03, F + 0.21, '', F + 0.17)
+      street.boss(dark, c - 0.28, A - 0.04, 0.06, 0.08, F + 0.17, F + 0.22, 6) // the bull's head
+      street.boss(pale, c, A + 0.4, 0.09, 0.09, F + 0.06, F + 0.12, 6) // the mask
+    }
   }
 
   // ===== Roof ================================================================
@@ -331,7 +355,7 @@ function build(detail: boolean) {
   light(22.6, -1, 4.9, 1.0, 2.4); light(25.6, -1, 5.3, 2.9, 1.2)
   if (detail) for (const k of [-1, 1]) for (const x of [-16.5, -9.9, -3.3, 3.3, 9.9, 16.5]) light(x, k, 4.0, 0.6, 0.6)
 
-  return { plaster, trim, tile, dark, win, gold }
+  return { plaster, trim, tile, dark, win, gold, blue, red, pale }
 }
 
 const MATERIALS: Record<string, MaterialSpec> = {
@@ -341,6 +365,9 @@ const MATERIALS: Record<string, MaterialSpec> = {
   dark: finish('zeughaus-slate', 0x5f6975),
   win: PALETTE.window,
   gold: finish('zeughaus-gilt', 0xdcb454),
+  blue: finish('zeughaus-arms-blue', 0x34508a),
+  red: finish('zeughaus-arms-red', 0xa8463f),
+  pale: finish('zeughaus-arms-pale-blue', 0x98a6ba),
 }
 
 if (import.meta.main) for (const detail of [false, true]) {
