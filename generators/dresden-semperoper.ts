@@ -398,9 +398,9 @@ export function makeKit(detail: boolean) {
       lp(0, 0, 0.7, 0.1, 0.14, 0.15)
     }
     lp(0.015, 0, 0.91, 0.06, 0.055, 0.09)
-    if (o.pose === 'raise') { limb(part, at(0, 0.12, 0.78), at(0.1, 0.24, 1.06), 0.05 * h, 0.035 * h, 4) }
-    else { limb(part, at(0, 0.14, 0.78), at(0.12, 0.13, 0.54), 0.05 * h, 0.035 * h, 4) }
-    limb(part, at(0, -0.14, 0.78), at(0.03, -0.19, 0.45), 0.05 * h, 0.035 * h, 4)
+    if (o.pose === 'raise') { limb(part, at(0, 0.07, 0.74), at(0.1, 0.24, 1.06), 0.05 * h, 0.035 * h, 4) }
+    else { limb(part, at(0, 0.11, 0.77), at(0.12, 0.13, 0.54), 0.05 * h, 0.035 * h, 4) }
+    limb(part, at(0, -0.11, 0.77), at(0.03, -0.19, 0.45), 0.05 * h, 0.035 * h, 4)
   }
   /** An urn, vase or cone finial from a profile scaled to height h. */
   function finial(part: Part, x: number, y: number, z: number, h: number, kind: 'urn' | 'obelisk' | 'ball' = 'urn') {
