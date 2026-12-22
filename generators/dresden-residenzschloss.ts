@@ -23,7 +23,7 @@ const MAIN: XY[] = [[-77.1, 50.5], [-77.1, 53.2], [-83.5, 53.2], [-83.5, 46.2], 
   [-60.85, -18.25], [-60.8, -30], [-39.4, -30], [-39.4, -44.95], [-40.5, -44.95], [-41.3, -55], [-35.2, -63.3], [9.5, -69.4], [17.3, -62.8], [15.95, -36.65], [16.4, -19.4], [17.7, -7.2], [19.85, -7.55], [27.45, 33.3], [28.3, 37.85], [29.26, 52.4], [29.2, 50.3]]
 const COURT: XY[] = [[-58.75, -6.4], [3.05, -6.4], [11.0, 36.35], [-58.75, 36.35]]
 const GB: XY[] = [[28.3, 37.85], [42.16, 33.16], [39.92, 26.31], [49.45, 23.11], [54.92, 46.26], [61.3, 43.3], [64.61, 47.01], [67.46, 52.66], [56.3, 58.65], [57.5, 61.8], [33.1, 69.6], [31.1, 59.2], [29.26, 52.4]]
-const LG = { s0: [64.61, 47.01] as XY, s1: [154.23, 1.85] as XY, n1: [159.18, 6.48] as XY, n0: [67.46, 52.66] as XY }
+const LG = { s0: [64.61, 47.01] as XY, s1: [154.38, 1.77] as XY, n1: [159.33, 6.4] as XY, n0: [67.46, 52.66] as XY }
 const HM: XY = [-24, 43.3]
 
 export function buildResidenzschloss(detail: boolean, log = false) {
@@ -762,7 +762,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
       win(F, s, { w: 0.95, pair: true, h0: 9.7, h1: 11.9, hood: 'tri', frame: S, low: i % 2 === 0 }); if (detail) fpoly(C, F, [[s + pit / 2 - 0.55, 9.4], [s + pit / 2 + 0.55, 9.4], [s + pit / 2 + 0.3, 11.0], [s + pit / 2 + 0.5, 12.8], [s + pit / 2 - 0.5, 12.8], [s + pit / 2 - 0.3, 11.0]], 0.08)
     }
     // two stone gablets over the wall, little dormers between (positions from the orthophoto)
-    const west = (x: number) => (159.18 - x) / ((159.18 - 67.46) / L)
+    const west = (x: number) => (159.33 - x) / ((159.33 - 67.46) / L)
     for (const x of [74.5, 114]) dormer(F, west(x), 3.4, LGE, 17.4, 2.4, { stone: S, d: 0.02, back: true })
     if (detail) for (const x of [83, 93, 103, 123, 133, 143]) shed(F, west(x), 0.9, 15.6, 0.8, -0.45, (LGR - LGE) / 3.15)
     // the Stallhof side: windows in pedimented frames on a dark painted wall
