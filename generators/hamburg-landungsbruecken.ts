@@ -279,6 +279,14 @@ function build(detail: boolean) {
     const at = (v: number) => Math.abs(t[0]) > 0.5 ? (v - a[0]) / t[0] : (v - a[1]) / t[1]
     const panel = (part: Part, s: number, w: number, z0: number, z1: number, d = 0.06) =>
       poly(part, [P(s - w / 2, z0, d), P(s + w / 2, z0, d), P(s + w / 2, z1, d), P(s - w / 2, z1, d)], N)
+    /** The edges of a panel, back to the wall: b(ottom), t(op), l(eft), r(ight). */
+    const edges = (part: Part, s: number, w: number, z0: number, z1: number, d: number, which: string) => {
+      const a = s - w / 2, b = s + w / 2
+      if (which.includes('l')) poly(part, [P(a, z0, 0), P(a, z0, d), P(a, z1, d), P(a, z1, 0)], [-t[0], -t[1], 0])
+      if (which.includes('r')) poly(part, [P(b, z0, 0), P(b, z0, d), P(b, z1, d), P(b, z1, 0)], [t[0], t[1], 0])
+      if (which.includes('t')) poly(part, [P(a, z1, 0), P(b, z1, 0), P(b, z1, d), P(a, z1, d)], [0, 0, 1])
+      if (which.includes('b')) poly(part, [P(a, z0, 0), P(b, z0, 0), P(b, z0, d), P(a, z0, d)], [0, 0, -1])
+    }
     /** A round-headed opening: jambs to `spring`, then a semicircle of radius w/2. */
     const arch = (part: Part, s: number, w: number, z0: number, spring: number, d = 0.06, n = detail ? 10 : 6) => {
       const r = w / 2, pts: V3[] = [P(s - r, z0, d), P(s + r, z0, d)]
@@ -305,7 +313,7 @@ function build(detail: boolean) {
       poly(part, [P(s1, z0, 0), P(s1, z1, 0), P(s1, z1, d), P(s1, z0, d)], [t[0], t[1], 0])
       if (z0 > 0.01) poly(part, [P(s0, z0, 0), P(s1, z0, 0), P(s1, z0, d), P(s0, z0, d)], [0, 0, -1])
     }
-    return { L, P, N, at, panel, arch, archRing, disc, slab }
+    return { L, P, N, at, panel, edges, arch, archRing, disc, slab }
   }
   type Face = ReturnType<typeof face>
 
@@ -677,6 +685,7 @@ function build(detail: boolean) {
         const s = a + step * (i + 0.5), w = step - (detail ? 0.16 : 0.26)
         for (const [z0, z1] of bands) f.panel(win, s, w, z0, z1, d + 0.06)
         poly(win, [f.P(s - w / 2, 9.15, lean(9.15, 0.08)), f.P(s + w / 2, 9.15, lean(9.15, 0.08)), f.P(s + w / 2, 10.1, lean(10.1, 0.08)), f.P(s - w / 2, 10.1, lean(10.1, 0.08))], up)
+        if (detail) poly(win, [f.P(s - w / 2, 10.1, lean(10.1, 0)), f.P(s + w / 2, 10.1, lean(10.1, 0)), f.P(s + w / 2, 10.1, lean(10.1, 0.08)), f.P(s - w / 2, 10.1, lean(10.1, 0.08))], [0, 0, 1])
       }
       for (let i = 0; i <= n; i++) {
         const w = detail ? 0.06 : 0.12, s = Math.min(b - w - 0.01, Math.max(a + w + 0.01, a + step * i)), o = detail ? 0.26 : 0.09
@@ -689,6 +698,7 @@ function build(detail: boolean) {
           continue
         }
         poly(dark, [f.P(s - w, foot, d), f.P(s + w, foot, d), f.P(s + w, foot, d + o), f.P(s - w, foot, d + o)], [0, 0, -1])
+        poly(dark, [f.P(s - w, T, -BACK), f.P(s + w, T, -BACK), f.P(s + w, T, -BACK + 0.1), f.P(s - w, T, -BACK + 0.1)], [0, 0, 1])
         for (const e of [-1, 1]) poly(dark, [f.P(s + e * w, foot, d), f.P(s + e * w, foot, d + o), f.P(s + e * w, V, d + o), f.P(s + e * w, T, -BACK + 0.1), f.P(s + e * w, T, -BACK), f.P(s + e * w, V, d)], [tx * e, ty * e, 0])
       }
       if (f === north) f.panel(win, (a + b) / 2, L - 0.6, 1.1, 2.5, 0.06)
@@ -709,7 +719,10 @@ function build(detail: boolean) {
       const a = g[i], b = g[(i + 1) % 4], f = face(a, b), n = Math.round(f.L / (detail ? 1.15 : 3.4)), step = f.L / n
       const ia = inn[i], ib = inn[(i + 1) % 4]
       poly(dark, [[a[0], a[1], 12.2], [b[0], b[1], 12.2], [ib[0], ib[1], 13.4], [ia[0], ia[1], 13.4]], [f.N[0], f.N[1], 1])
-      for (let k = 0; k < n; k++) f.panel(win, step * (k + 0.5), step - 0.18, T + 0.4, 12.0)
+      for (let k = 0; k < n; k++) {
+        f.panel(win, step * (k + 0.5), step - 0.18, T + 0.4, 12.0)
+        if (detail) f.edges(win, step * (k + 0.5), step - 0.18, T + 0.4, 12.0, 0.06, 't' + (k ? '' : 'l') + (k === n - 1 ? 'r' : ''))
+      }
     }
   }
 
@@ -828,7 +841,10 @@ function build(detail: boolean) {
     walls(dark, g, TERR, 11.2)
     for (const i of [0, 3, 2]) {
       const p = g[i], q = g[(i + 1) % 4], f = face(p, q), n = Math.max(1, Math.round(f.L / (detail ? 1.5 : 4))), st = f.L / n
-      if (i === 2 || i === 0 || i === 3) for (let k = 0; k < n; k++) f.panel(win, st * (k + 0.5), st - 0.14, TERR + 0.3, 10.8)
+      if (i === 2 || i === 0 || i === 3) for (let k = 0; k < n; k++) {
+        f.panel(win, st * (k + 0.5), st - 0.14, TERR + 0.3, 10.8)
+        if (detail && (!k || k === n - 1)) f.edges(win, st * (k + 0.5), st - 0.14, TERR + 0.3, 10.8, 0.06, (k ? '' : 'l') + (k === n - 1 ? 'r' : ''))
+      }
     }
     const o: XY[] = [[64.2, -11.2], [EX0, -12.1], [EX0, 7.5], [65.3, 7.9]], t: XY[] = [[67.4, -8.0], [EX0, -8.6], [EX0, 4.2], [68.2, 4.5]]
     cap(dark, o, 11.2, false); cap(brown, t, 12.4, true)
@@ -910,7 +926,10 @@ function build(detail: boolean) {
     walls(dark, g, TERR, 10.6)
     for (const i of [0, 1, 3]) { // (the fourth side backs on to the stair houses)
       const f = face(g[i], g[(i + 1) % 4]), n = Math.max(1, Math.round(f.L / (detail ? 1.5 : 4))), st = f.L / n
-      for (let k = 0; k < n; k++) f.panel(win, st * (k + 0.5), st - 0.14, TERR + 0.3, 10.2)
+      for (let k = 0; k < n; k++) {
+        f.panel(win, st * (k + 0.5), st - 0.14, TERR + 0.3, 10.2)
+        if (detail && (!k || k === n - 1)) f.edges(win, st * (k + 0.5), st - 0.14, TERR + 0.3, 10.2, 0.06, (k ? '' : 'l') + (k === n - 1 ? 'r' : ''))
+      }
     }
     hip(brown, -78.8, -63.6, -2.3, 5.35, 10.6, 11.7, 1.4)
   }

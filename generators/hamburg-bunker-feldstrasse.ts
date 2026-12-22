@@ -660,6 +660,7 @@ function build(detail: boolean) {
           const t0 = (L * j) / k, t1 = (L * (j + 1)) / k, z0 = a[2] + (dz * j) / k + (j ? 0 : 0.03), z1 = a[2] + (dz * (j + 1)) / k - 0.02
           poly(conc, [E(a, t0, sw, z0 - 0.03), E(d, t0, -sw, z0 - 0.03), E(d, t0, -sw, z1), E(a, t0, sw, z1)], [-ux, -uy, 0])
           poly(conc, [E(a, t0, sw, z1), E(d, t0, -sw, z1), E(d, t1, -sw, z1), E(a, t1, sw, z1)], [0, 0, 1])
+          if (j === k - 1) poly(conc, [E(a, L, sw, z1), E(d, L, -sw, z1), E(d, L, -sw, b[2]), E(a, L, sw, b[2])], [-ux, -uy, 0]) // the lip up to the deck
         }
         for (const [p, q, s] of [[a, b, 1], [d, c, -1]] as [V3, V3, number][]) {
           const w = (v: V3, z: number): V3 => [v[0] + N[0] * s * sw, v[1] + N[1] * s * sw, v[2] + z]
@@ -920,7 +921,7 @@ function build(detail: boolean) {
     flight(11, TOP, 2.4, 38.4, -31.9, -30.6)
     flight(2.4, 38.4, 10.6, 43.24, -30.4, -29.05)
     const x0 = Math.min(g * 10.6, g * 13.4), x1 = Math.max(g * 10.6, g * 13.4)
-    box(conc, x0, x1, -30.4, -28.9, 42.84, 43.24, 'xXytb')
+    box(conc, x0, x1, -30.4, -28.9, 42.84, 43.24, detail ? 'xXyYtb' : 'xXytb')
     if (detail) railing([x0, -30.4, 43.24], [x1, -30.4, 43.24], [0, -29, 0])
     if (detail) railing([g * 13.4, -30.4, 43.24], [g * 13.4, -28.9, 43.24], [0, -29, 0])
     for (const y of [-30.2]) post(g * 13.2, y, TOP, 42.9)

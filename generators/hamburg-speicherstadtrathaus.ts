@@ -416,7 +416,7 @@ export function build(detail: boolean) {
       // A bracket that leans out from the wall to the corbel.
       const x = s + sg * (w / 2 - 0.15), q = [[0, Z(6.3)], [0.2, Z(6.3)], [p + 0.02, Z(8.35)], [p + 0.02, Z(8.6)], [0, Z(8.6)]]
       for (const e of [-0.2, 0.2]) poly(sand, q.map(([d, h]) => f.P(x + e, h, d)), [f.t[0] * e, f.t[1] * e, 0])
-      for (const [i, n] of [[0, [0, 0, -1]], [1, [f.N[0], f.N[1], -0.3]], [2, f.N]] as [number, V3][]) poly(sand, [f.P(x - 0.2, q[i][1], q[i][0]), f.P(x + 0.2, q[i][1], q[i][0]), f.P(x + 0.2, q[i + 1][1], q[i + 1][0]), f.P(x - 0.2, q[i + 1][1], q[i + 1][0])], n)
+      for (const [i, n] of [[0, [0, 0, -1]], [1, [f.N[0], f.N[1], -0.3]], [2, f.N], [3, [0, 0, 1]]] as [number, V3][]) poly(sand, [f.P(x - 0.2, q[i][1], q[i][0]), f.P(x + 0.2, q[i][1], q[i][0]), f.P(x + 0.2, q[i + 1][1], q[i + 1][0]), f.P(x - 0.2, q[i + 1][1], q[i + 1][0])], n)
     }
     const spring = Z(8.1) - 1.2
     f.arched(win, s, 2.4, SILL, spring, 0.06, NA)
@@ -658,7 +658,7 @@ export function build(detail: boolean) {
       const a = toward + (k * Math.PI) / 4, c: XY = [Math.cos(a), Math.sin(a)]
       const side = (rr: number) => { const ap = rr * Math.cos(Math.PI / 8), h = rr * Math.sin(Math.PI / 8); return face([x + ap * c[0] + h * c[1], y + ap * c[1] - h * c[0]], [x + ap * c[0] - h * c[1], y + ap * c[1] + h * c[0]]) }
       const fl = side(0.44)
-      if (detail) fl.arched(slate, fl.L / 2, 0.2, zl + 0.3, zl + 0.75, 0.05, 4)
+      if (detail) fl.plate(slate, [[fl.L / 2 - 0.1, zl + 0.3], [fl.L / 2 + 0.1, zl + 0.3], ...fl.arc(fl.L / 2, 0.2, zl + 0.75, 4)], 0, 0.05)
       // Only the faces that look out over the street have windows.
       const f = side(r), g = side(r * 0.95), m = f.L / 2
       if (depthIn(f.xy(m, 0.25)) > -0.12 || depthIn(f.xy(m, 0.02)) > 0.1) continue
@@ -689,7 +689,8 @@ export function build(detail: boolean) {
   // Under the niche corbels: a stone niche in the wall.
   for (const [f, s] of [[fW, 0.25], [fW, fW.L - 0.62], [fS, 0.75]] as [Face, number][]) {
     f.box(sand, s - 0.42 < 0 ? 0.02 : s - 0.42, s + 0.42, Z(5.3), Z(7.3), 0.1)
-    f.arched(slate, Math.max(s, 0.24), 0.4, Z(5.55), Z(6.6), 0.16, 4)
+    const m = Math.max(s, 0.24)
+    f.plate(slate, [[m - 0.2, Z(5.55)], [m + 0.2, Z(5.55)], ...f.arc(m, 0.4, Z(6.6), 4)], 0.1, 0.16)
   }
   // Under the north-east turret an arch of the arcade, under the south-east one the side entrance.
   {
