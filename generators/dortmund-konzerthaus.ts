@@ -176,11 +176,12 @@ export function build(detail: boolean) {
     for (let i = detail ? 0 : 1; i < nS; i += step) box(dark, S, vS[i] - jw, vS[i] + jw, HIGH, TOP, 0, pr, 'b')
     for (let r = 1; r < 6; r++) {
       const z = TOP - r * ROW, end = r < 4 ? 0 : KINK + ((HIGH - z + jw) * (FOOT - KINK)) / (HIGH - LOW)
-      box(dark, W, 0, W.L - end - (r < 4 ? 0 : 0.1), z - jw, z + jw, 0, pr - 0.005, 'lr')
+      box(dark, W, 0, W.L - end - (r < 4 ? 0 : 0.1), z - jw, z + jw, 0, pr - 0.005, 'r')
       if (r < 4) box(dark, S, 0, S.L, z - jw, z + jw, 0, pr - 0.005, 'l')
     }
     // the edge trim at the corner and round the slanted lower edge
     for (let i = 0; i < 3; i++) { const [a, b] = [cuts[i], cuts[i + 1]]; slat(dark, W, W.L - b, W.L - a, edge(b), edge(a), 0.12, pr + 0.02) }
+    poly(dark, [W.P(0, LOW, 0), W.P(0, LOW, pr + 0.02), W.P(0, LOW + 0.12, pr + 0.02), W.P(0, LOW + 0.12, 0)], [0, 1, 0]) // the trim's far end
     box(dark, S, 0, S.L, HIGH, HIGH + 0.12, 0, pr + 0.02, 'l')
     // coloured light tubes behind every second pane, stepping by a pane from row to row
     const tw = detail ? 0.13 : 0.2
@@ -223,6 +224,7 @@ export function build(detail: boolean) {
     // paving
     flat(dark, [[GX, 10.9], [GX - 0.35, 10.9], [-22.35, -22.75], [SE[0], -33.0], [SE[0], GY], [GX, GY]], FLOOR)
     for (const [a, b] of [[[GX - 0.35, 10.9], [-22.35, -22.75]], [[-22.35, -22.75], [SE[0], -33.0]]] as [XY, XY][]) { const F = face(a, b); panel(dark, F, { s0: 0, s1: F.L, z0: 0, z1: FLOOR }, 0) }
+    poly(dark, [at([GX, 10.9], 0), at([GX - 0.35, 10.9], 0), at([GX - 0.35, 10.9], FLOOR), at([GX, 10.9], FLOOR)], [0, 1, 0]) // its far end
     // long glass wall under the slanting edge
     const G = face([GX, 10.9], [GX, GY]) // s from the far end
     const zt = (s: number) => edge(G.L - s + off)
@@ -281,7 +283,7 @@ export function build(detail: boolean) {
     poly(pale, [F.P(2.9, zu, 0), F.P(2.9, TOP - 0.6, 0), F.P(2.9, TOP - 0.6, -0.35), F.P(2.9, zu, -0.35)], [0, 1, 0])
     poly(pale, [F.P(0.9, TOP - 0.6, 0), F.P(2.9, TOP - 0.6, 0), F.P(2.9, TOP - 0.6, -0.35), F.P(0.9, TOP - 0.6, -0.35)], down)
     const nb = detail ? 13 : 6
-    for (let i = 1; i < nb; i++) { const z = ((TOP - 0.6) * i) / nb; box(pale, F, 0.9, 2.9, z - 0.05, z + 0.05, -0.35, -0.25, 'lr') }
+    for (let i = 1; i < nb; i++) { const z = ((TOP - 0.6) * i) / nb; box(pale, F, 0.9, 2.9, z - 0.05, z + 0.05, -0.35, -0.25, 'l') }
     if (detail) box(dark, F, 16.6, 17.5, Z(90), Z(91), 0, 0.07)
     // ground floor set back under it
     poly(dark, [F.P(2.9, zu, 0), F.P(F.L, zu, 0), F.P(F.L, zu, -1.9), F.P(2.9, zu, -1.9)], down)
@@ -343,7 +345,7 @@ export function build(detail: boolean) {
   // white tapering block across the back
   {
     const p: XY[] = [[HX1 - 0.2, -5.03], [22, -2.2], [22, 1.4], [HX1 - 0.2, 4.45]], z = Z(111.85)
-    p.forEach((a: XY, i: number) => { if (i === 3) return; const F = face(a, p[(i + 1) % 4]); panel(pale, F, { s0: 0, s1: F.L, z0: 0, z1: z }, 0); box(dark, F, 0, F.L, z - 0.22, z + 0.02, 0, 0.1, 'lr') })
+    p.forEach((a: XY, i: number) => { if (i === 3) return; const F = face(a, p[(i + 1) % 4]); panel(pale, F, { s0: 0, s1: F.L, z0: 0, z1: z }, 0); box(dark, F, 0, F.L, z - 0.22, z + 0.02, 0, 0.1) })
     flat(pale, p, z)
     if (detail) for (const t of [0.5]) bar(dark, [HX1, -0.3, z + 0.02], [21.95, -0.4, z + 0.02], 0.12)
   }

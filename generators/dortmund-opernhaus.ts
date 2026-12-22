@@ -656,7 +656,7 @@ export function build(detail: boolean) {
     q.forEach((a: XY, i: number) => { const F = face(a, q[(i + 1) % 5]); panel(i === 1 ? win : roof, F, { s0: 0, s1: F.L, z0: 0, z1: u0 }, 0) })
     flat(roof, [A, B, Cc, D, E], u0, false)
     panel(roof, face(D, E), { s0: 0, s1: 44.1, z0: u0, z1: top }, 0)
-    if (detail) { const F = face(q[1], q[2]); for (let k = 1; k < 13; k++) box(roof, F, (k * F.L) / 13 - 0.12, (k * F.L) / 13 + 0.12, 0, u0, 0, 0.12, 'tb'); box(roof, F, 0, F.L, 2.9, 3.3, 0, 0.14, 'lr') }
+    if (detail) { const F = face(q[1], q[2]); for (let k = 1; k < 13; k++) box(roof, F, (k * F.L) / 13 - 0.12, (k * F.L) / 13 + 0.12, 0, u0, 0, 0.12, 'tb'); box(roof, F, 0, F.L, 2.9, 3.3, 0, 0.14) }
     for (const [x, y] of [[54.2, 60.5], [54.2, 68], [53.9, 75], [49.6, 82.4], [45.3, 89.8], [41, 97.2]]) block(roof, x - 0.25, x + 0.25, y - 0.25, y + 0.25, 0, u0, 'tb')
     // two window storeys over pale panels, between dark fasciae
     for (const [F, n] of [[face(A, B), 14], [face(B, Cc), 12]] as [Face, number][]) {

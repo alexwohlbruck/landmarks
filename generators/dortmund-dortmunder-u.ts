@@ -196,6 +196,9 @@ function band(part: Part, path: XY[], z0: number, z1: number, d0: number, d1: nu
     if (!skip.includes('t')) poly(part, [at(i0, z1), at(i1, z1), at(o1, z1), at(o0, z1)], [0, 0, 1])
     if (!skip.includes('b')) poly(part, [at(i0, z0), at(i1, z0), at(o1, z0), at(o0, z0)], [0, 0, -1])
     if (!o.closed && i === 0) poly(part, [at(i0, z0), at(o0, z0), at(o0, z1), at(i0, z1)], [-F.t[0], -F.t[1], 0])
+    // where an end runs on past the wall it meets, its back shows
+    if (!o.closed && i === 0 && o.prev && (o.e0 ?? 0) > 0) { const k = mitre(o.prev, path[0], path[1], -0.05, d0); poly(part, [at(i0, z0), at(k, z0), at(k, z1), at(i0, z1)], [-F.n[0], -F.n[1], 0]) }
+    if (!o.closed && i === m - 1 && o.next && (o.e1 ?? 0) > 0) { const k = mitre(path[n - 2], path[n - 1], o.next, d0, -0.05); poly(part, [at(i1, z0), at(k, z0), at(k, z1), at(i1, z1)], [-F.n[0], -F.n[1], 0]) }
     if (!o.closed && i === m - 1) poly(part, [at(i1, z0), at(o1, z0), at(o1, z1), at(i1, z1)], [F.t[0], F.t[1], 0])
   }
 }
