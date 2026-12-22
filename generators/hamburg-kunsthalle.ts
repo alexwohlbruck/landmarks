@@ -113,7 +113,7 @@
  *   0.5 m), above the plateau / entrance level: wing cornice 10.6, wing
  *   parapet 11.7, loggia arches to 7.9, frieze 8.6-9.8, centre cornice 15.5,
  *   centre parapet 16.5, towers 16.9, statue groups to 18.6, corner lanterns
- *   to 13.5. The entrance level stands LIFT_A = 1.5 m over the side streets
+ *   to 13.5. The entrance level stands LIFT_A = 2.2 m over the side streets
  *   (the basement storey with small windows in "Joy of Museums" and "Kunsthalle
  *   night"; the steps at the west corners).
  * - Neubau heights, estimated from "Kunsthalle - panoramio (4)" and the
@@ -146,7 +146,7 @@
  * Neubau's portico and the rotunda's forecourt, the side walks along the
  * Altbau 1.5 m under its entrance level, and the plateau of the Galerie der
  * Gegenwart at that entrance level before the west front. y = 0 is the side
- * walks' level; the Altbau stands on a 1.5 m basement (LIFT_A). The terrain
+ * walks' level; the Altbau stands on a 2.2 m basement (LIFT_A; about 1.5 m really, the rest makes its entrance meet the drawn square of hamburg-galerie-der-gegenwart). The terrain
  * check passes for the base but lists the low tops (the plinth bands, the
  * rotunda's steps, the porch roofs) as buried up to 5.3 m under that hump:
  * the terrain is wrong for the site here, so the model keeps the photos'
@@ -173,7 +173,7 @@ const L = (u: number, v: number): XY => [u * NC - v * NS, u * NS + v * NC]
 const LY = (u: number, Y: number): XY => L(u, (Y - u * NS) / NC)
 
 // ===== Heights ===============================================================
-const LIFT_A = 1.5
+const LIFT_A = 2.2
 const AW_COR = 10.6, AW_TOP = 11.7 // Altbau wing cornice and parapet (above LIFT_A)
 const AC_COR = 15.5, AC_TOP = 16.5 // the raised centre
 const TOW = 16.9 // towers
