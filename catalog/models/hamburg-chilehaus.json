@@ -130,6 +130,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "DGM1 Hamburg",
+      "url": "https://geodienste.hamburg.de/HH_WMS_DGM1",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
     }
   ]
 }

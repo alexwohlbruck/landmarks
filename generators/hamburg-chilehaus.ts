@@ -51,6 +51,7 @@
  *   https://api.hamburg.de/datasets/v1/lod2_hamburg: measuredHeight
  *   31.26 m for the whole house (object DEHHALKAJ00011h1); only that number
  *   is used, not the model's shape.
+ * - DGM1 Hamburg, LGV, dl-de/by-2-0: the real street heights.
  * - LGV Hamburg true orthophoto 2024, 20 cm (DOP Zeitreihe belaubt),
  *   dl-de/by-2-0: plan, roof colours, courtyards, the Fischertwiete.
  * - Published (https://de.wikipedia.org/wiki/Chilehaus): 1922-1924, up to
@@ -109,17 +110,20 @@
  *   between 1 m piers with a 1.7 m way each side, spring 4.3 m, crown 7 m),
  *   the north gate (crown 6 m), the porches, the lantern behind the point
  *   (1.6 m; OSM's 36 m contradicts the 2012 balloon photos).
- * - Ground: the map's ground has a false hump here, 10.7 m over its lowest
- *   point at the prow (really the lowest end of the site), 6.5 m on
- *   Burchardplatz, 4 m at the west corner, 0 to 1 m at the south gate. The
- *   house stands on a level street datum LIFT = 5 m above y = 0 and its
- *   clinker walls run down to y = 0. That clears every upper window and the
- *   whole ground floor on Burchardplatz, Niedernstrasse and the south gate,
- *   at the price of about 4.5 m of plain wall under the south arcade. Still
- *   under the drawn ground: the prow's porches up to the lattice and the
- *   arcade arches of the last 30 m before it. Above the datum the street
- *   rises up to 1.7 m to the north-west, as published; doors start there.
- *   Elevation 0.
+ * - Ground: the streets are nearly level (city survey DGM1: 5.5 m above sea
+ *   level at the prow and along the south, up to 8.4 m north-west), but the
+ *   map draws them as a slope with a false hump: 0.4 m over y = 0 in the
+ *   middle of the south front, 5 to 7 m on Depenau and Burchardplatz, 11.2 m
+ *   at the prow. The house stands on a level street datum LIFT = 8 m above
+ *   y = 0, 6.7 m above sea level, about its true height, and its walls run on
+ *   down to y = 0. So the prow shows its whole lattice, the top metre of the
+ *   porches' glazing and every arcade arch's crown; its lowest 3 m stay under
+ *   the drawn ground, with 67 of 4184 m2 of glass (207 m2 at LIFT = 5).
+ *   The price is up to 7.6 m of base under the south arcade: there the
+ *   arcade's piers run on down as piers, with plain dark brick set back
+ *   between them, and the gate's side ways stand on the drawn pavement. No
+ *   window or door is added. Above the datum the street rises up to 1.7 m to
+ *   the north-west, as published; doors start there. Elevation 0.
  * - Colours: clinker 0x4d3a37 from "Blick von Osten" and "Fischertwiete";
  *   roofs dark grey from the 2012 balloon photos, a little lighter for the
  *   2024 orthophoto; railings from "Spitze".
@@ -310,14 +314,29 @@ export function archPanel(part: Part, a: XY, b: XY, s: number, w: number, z0: nu
   poly(part, pts, N)
 }
 
-/** A box on wall a→b: s0..s1 along, z0..z1, standing d0..d1 out of it (no back). */
-export function rib(part: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d0: number, d1: number, top = true) {
+/** A box on wall a→b: s0..s1 along, z0..z1, standing d0..d1 out of it (a back only if it stands free). */
+export function rib(part: Part, a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, d0: number, d1: number, top = true, back = false, bottom = true) {
   const { P, N, t } = along(a, b)
   poly(part, [P(s0, z0, d1), P(s1, z0, d1), P(s1, z1, d1), P(s0, z1, d1)], N)
   poly(part, [P(s0, z0, d0), P(s0, z0, d1), P(s0, z1, d1), P(s0, z1, d0)], [-t[0], -t[1], 0])
   poly(part, [P(s1, z0, d0), P(s1, z0, d1), P(s1, z1, d1), P(s1, z1, d0)], [t[0], t[1], 0])
+  if (back) poly(part, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z1, d0), P(s0, z1, d0)], [-N[0], -N[1], 0])
   if (top) poly(part, [P(s0, z1, d0), P(s1, z1, d0), P(s1, z1, d1), P(s0, z1, d1)], [0, 0, 1])
-  poly(part, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z0, d1), P(s0, z0, d1)], [0, 0, -1])
+  if (bottom) poly(part, [P(s0, z0, d0), P(s1, z0, d0), P(s1, z0, d1), P(s0, z0, d1)], [0, 0, -1])
+}
+
+/**
+ * A straight flight of steps out of wall a→b, from a landing at z1 down to z0:
+ * n risers, treads `run` deep, closed at the sides down to `foot`.
+ */
+export function stair(part: Part, a: XY, b: XY, s0: number, s1: number, z1: number, z0: number, n: number, run: number, landing: number, foot: number) {
+  const { P, N, t } = along(a, b), rise = (z1 - z0) / n
+  for (let i = 0; i < n; i++) {
+    const z = z1 - rise * i, d0 = i ? landing + run * (i - 1) : 0, d1 = landing + run * i, lo = i === n - 1 ? foot : z - rise
+    poly(part, [P(s0, z, d0), P(s1, z, d0), P(s1, z, d1), P(s0, z, d1)], [0, 0, 1])
+    poly(part, [P(s0, lo, d1), P(s1, lo, d1), P(s1, z, d1), P(s0, z, d1)], N)
+    for (const [s, q] of [[s0, -1], [s1, 1]]) poly(part, [P(s, foot, d0), P(s, foot, d1), P(s, z, d1), P(s, z, d0)], [t[0] * q, t[1] * q, 0])
+  }
 }
 
 /** Bays along a wall of length L: centres, about `bay` apart, `margin` clear of the ends. */
@@ -400,7 +419,7 @@ const COURT_E: Edge[] = [
 const HIGH: Edge[] = [
   ...SOUTH.slice(0, -1), [5.05, 37.63, 'tower'], [5.39, 18.96, 'court'],
   ...COURT_E.slice(1, 15),
-  [-10.46, -6.31, 'well'], [-26.58, -6.78, 'well'], [-40.68, -7.17, 'well'], [-57.32, -7.65, 'well'], [-62.02, -5.33, 'well'], [-68.41, -1.95, 'well'], [-69.0, -3.77, 'party'],
+  [-10.46, -6.31, 'gateB'], [-26.58, -6.78, 'well'], [-40.68, -7.17, 'well'], [-57.32, -7.65, 'well'], [-62.02, -5.33, 'well'], [-68.41, -1.95, 'well'], [-69.0, -3.77, 'party'],
 ]
 const GATE_TOP: XY[] = [[-3.13, -10.25], [-0.78, -12.14], [-0.65, -15.18], [-2.69, -17.33], [-25.75, -18.31], [-33.02, -18.62], [-35.11, -16.59], [-35.15, -13.51], [-33.25, -11.3]] // way/799483288
 const CORE: XY[] = [[44.73, 14.73], [60.78, 6.23], [43.22, 1.87], [41.95, 6.59], [44.24, 7.18], [43.96, 8.33], [44.6, 9.38], [42.6, 10.44]] // way/799483287
@@ -411,12 +430,13 @@ const PORTAL_N: XY[] = [[68.75, 10.71], [72.7, 8.58], [71.44, 6.43], [67.48, 8.5
 
 // ===== Heights, above the street datum ====================================
 /**
- * The map's ground has a false hump here: it stands 10.7 m over its lowest
- * point at the prow, 6.5 m on Burchardplatz, 4 m at the west corner and 0 m
- * along the south gate. The house is built from a level street datum LIFT
- * metres above y = 0, and only its brick walls run on down to y = 0.
+ * The map's ground has a false hump here: 11.2 m over y = 0 at the prow, 5 to
+ * 7 m on Burchardplatz, 4 m at the west corner and 0.4 m on the south front.
+ * The house is built from a level street datum LIFT metres above y = 0, near
+ * its true height, and only its walls and piers run on down to y = 0.
  */
-const LIFT = 5
+const LIFT = 8
+const WAYS = [1.9, 1.1]                            // the drawn pavement over y = 0 at the two side ways of the south gate
 const K = 31.26 / 36                               // OSM storey heights to LoD2
 const MAIN = 24 * K                                // main cornice
 const TIER = [MAIN, 27 * K, 30 * K, 33 * K]        // tops of the setback storeys
@@ -445,6 +465,8 @@ function insets(k: number, kind: Kind, f: number): number {
   }
 }
 type Ring = { r: XY[]; kind: Kind[] }
+/** Tier 0's wall against the Polizeiwache's Klingberg wing. */
+const PARTY_S: [XY, XY] = (() => { const t = tierRing(OUTER, 0).r; return [t[t.length - 1], t[0]] })()
 function tierRing(edges: Edge[], k: number): Ring {
   const pts = edges.map(([x, y]) => [x, y] as XY), kind = edges.map((e) => e[2]), n = pts.length
   const d = kind.map((kd, i) => {
@@ -461,6 +483,12 @@ function tierRing(edges: Edge[], k: number): Ring {
   })
   // the north block's sheer sides meet the stepped fronts beside them
   const moved = d.some((v) => v) ? offset(pts, d) : pts
+  if (k > 0 && kind[n - 1] === 'party') {
+    // the south party wall stays in tier 0's plane all the way up
+    const [a, b] = PARTY_S, u: XY = [pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]], w: XY = [b[0] - a[0], b[1] - a[1]], v = moved[0]
+    const q = ((a[0] - v[0]) * w[1] - (a[1] - v[1]) * w[0]) / (u[0] * w[1] - u[1] * w[0])
+    moved[0] = [v[0] + u[0] * q, v[1] + u[1] * q]
+  }
   const out = weld(moved, kind)
   return { r: out.r, kind: out.kind }
 }
@@ -474,7 +502,17 @@ const steps = (kd: Kind, k: number) => kd === 'turn' ? k < 2 : k < 3 && insets(k
 
 /** The loops of each tier: the outline, then its courts. */
 const TIERS: Ring[][] = [0, 1, 2].map((k) => [OUTER, COURT_M, COURT_E].map((e) => tierRing(e, k)))
-TIERS.push([tierRing(HIGH, 3)])
+{ // over the Fischertwiete's court the top storey stands on the wall below, set back like it
+  const c = TIERS[2][1].r, hi = [...HIGH], at = hi.findIndex((e) => e[2] === 'gateB')
+  const meet = (a: XY, b: XY, p: XY, q: XY): XY => {
+    const r: XY = [b[0] - a[0], b[1] - a[1]], t: XY = [q[0] - p[0], q[1] - p[1]], k = ((p[0] - a[0]) * t[1] - (p[1] - a[1]) * t[0]) / (r[0] * t[1] - r[1] * t[0])
+    return [a[0] + r[0] * k, a[1] + r[1] * k]
+  }
+  const pt = (i: number): XY => [hi[i][0], hi[i][1]]
+  const east = meet(pt(at - 1), pt(at), c[2], c[3]), west = meet(pt(at + 1), pt(at + 2), c[4], c[5])
+  hi.splice(at, 2, [...east, 'well'], [...c[3], 'well'], [...c[4], 'well'], [...west, 'well'])
+  TIERS.push([tierRing(hi, 3)])
+}
 
 // The street walls, for the night wash.
 const streetWalls: { a: XY; b: XY; o: XY }[] = []
@@ -534,7 +572,7 @@ function build(detail: boolean) {
     const rows: [number, number, boolean][] = []
     if (k === 0) for (let j = 0; j < 5; j++) rows.push([BASE + STOREY * j + 0.4, BASE + STOREY * j + 2.3, j === 4 && kd !== 'sheer' && kd !== 'tower' && !(gate && a[1] < 0)])
     else rows.push([TIER[k - 1] + 0.3, TIER[k - 1] + 2.15, kd !== 'sheer' && kd !== 'tower' || k >= 2])
-    const ground2: [number, number, boolean][] = k === 0 && !street ? [[4.2, 6.2, false]] : []
+    const ground2: [number, number, boolean][] = k === 0 && !street && kd !== 'gateB' ? [[4.2, 6.2, false]] : [] // none across a passage's opening
     if (detail) {
       const at = bays(L, bay, 0.3), w = Math.min(1.7, L - 0.65, Math.max(1.15, (L / Math.max(at.length, 1)) * 0.64))
       at.forEach((s, i) => { for (const [lo, hi, arch] of [...ground2, ...rows]) {
@@ -545,13 +583,17 @@ function build(detail: boolean) {
         const step = L / at.length
         for (let p = 0; p <= at.length; p++) {
           const s = Math.min(Math.max(step * p, 0.27), L - 0.27)
-          pier(a, c, s, 0.5, k === 0 ? (gate && a[1] < 0 ? BASE + STOREY : BASE) : TIER[k - 1], TIER[k] - SOFFIT)
+          pier(a, c, s, 0.5, k === 0 ? (gate && a[1] < 0 ? BASE + STOREY : BASE) : TIER[k - 1], TIER[k] - (k < 2 && !steps(kd, k) ? 0 : SOFFIT)) // without an eave it runs on into the next tier's
+          if (k < 2 && (kd === 'gate' || kd === 'sheer')) { // the next tier's piers may stand elsewhere: close the top
+            const { P } = along(a, c)
+            poly(brick, [P(s - 0.25, TIER[k]), P(s, TIER[k], 0.36), P(s + 0.25, TIER[k])], [0, 0, 1])
+          }
         }
       }
       return
     }
     // low: tall panels of two storeys, fewer than the real bays, with piers of brick between
-    const at = bays(L, L > 4 ? (street ? 1.45 : 2.1) * bay : bay, 0.4), w = Math.min((L / Math.max(at.length, 1)) * 0.5, L - 0.6)
+    const at = bays(L, L > 4 ? (street ? 1.45 : 2.4) * bay : bay, 0.4), w = Math.min((L / Math.max(at.length, 1)) * 0.5, L - 0.6)
     const g: [number, number][] = k > 0 ? [[rows[0][0], rows[0][1]]] : [[rows[0][0], rows[1][1]], [rows[2][0], rows[3][1]], [rows[4][0], rows[4][1]]]
     for (const s of at) for (const [lo, hi] of g) window(a, c, s, w, gate && a[1] < 0 && lo < BASE + 1 ? rows[1][0] : lo, hi, false, false)
   }
@@ -565,23 +607,22 @@ function build(detail: boolean) {
     const m = P(L / 2, 0), g = ground(m[0], m[1])
     if (!detail || !at.length) {
       wall(brick, a, c, -LIFT, z1)
-      for (const s of at) archPanel(win, a, c, s, w, g, spring, 0.06, n)
+      for (const s of at) { archPanel(win, a, c, s, w, g, spring, 0.06, n); if (m[1] < 0) panel(door, a, c, s - w / 2, s + w / 2, -LIFT, g) }
     } else {
       // openings cut into the wall, the glass 0.7 m back
       let s0 = 0
       const face = (u0: number, u1: number, v0: number, v1: number) => poly(brick, [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], N)
       for (const s of at) {
         face(s0, s - R, -LIFT, z1)
-        face(s - R, s + R, -LIFT, g)
         const arc = Array.from({ length: n + 1 }, (_, i) => [s - R * Math.cos(Math.PI * i / n), spring + R * Math.sin(Math.PI * i / n)] as XY)
-        const edge: XY[] = [[s - R, g], ...arc, [s + R, g]]
+        const edge: XY[] = [[s - R, -LIFT], ...arc, [s + R, -LIFT]] // the piers run on down either side
         for (let i = 0; i < n; i++) poly(brick, [P(arc[i][0], arc[i][1]), P(arc[i + 1][0], arc[i + 1][1]), P(arc[i + 1][0], z1), P(arc[i][0], z1)], N)
         for (let i = 0; i < edge.length - 1; i++) {
           const [u0, v0] = edge[i], [u1, v1] = edge[i + 1], mu = s - (u0 + u1) / 2, mv = (i === 0 || i === edge.length - 2 ? (v0 + v1) / 2 : spring) - (v0 + v1) / 2
           const t = along(a, c).t
           poly(brick, [P(u0, v0), P(u1, v1), P(u1, v1, -inn), P(u0, v0, -inn)], [t[0] * mu, t[1] * mu, mv])
         }
-        poly(brick, [P(s - R, g), P(s + R, g), P(s + R, g, -inn), P(s - R, g, -inn)], [0, 0, 1])
+        panel(door, a, c, s - R, s + R, -LIFT, g, -inn) // brick under the shop glass, in the arch's shade
         archPanel(win, a, c, s, w, g, spring, -inn, n)
         // bars: a transom at the springing, two mullions
         panel(roof, a, c, s - R, s + R, spring - 0.1, spring + 0.1, -inn + 0.07)
@@ -601,7 +642,7 @@ function build(detail: boolean) {
         const a = r[i], c = r[(i + 1) % n], kd = kind[i]
         if (k === 0 && (kd === 'gate' || kd === 'gateB')) wall(brick, a, c, GATES[a[1] < 0 || (kd === 'gateB' && a[1] < 5) ? 0 : 1].crown, z1)
         else if (k === 0 && isStreet(kd)) { arcade(a, c, kd); wall(brick, a, c, BASE, z1) }
-        else wall(brick, a, c, k === 0 ? -LIFT : z0, z1)
+        else wall(brick, a, c, k === 0 ? -LIFT : kd === 'party' ? z0 - 0.05 : z0, z1) // a party wall laps the one below: no seam
         storeys(a, c, k, kd)
       }
       // ----- eaves: where the next tier steps back, and round the top
@@ -628,10 +669,15 @@ function build(detail: boolean) {
         brick.quad(P(out[i], zb - (detail ? 0.06 : 0)), P(out[j], zb - (detail ? 0.06 : 0)), P(out[j], zt), P(out[i], zt))
         // where the eave ends against a wall or beside an open edge, close its end
         brick.quad(P(r[j], zb), P(out[j], zb), P(out[i], zb), P(r[i], zb))
+        for (const [e, prev, f] of [[i, (i + n - 1) % n, j], [j, j, i]]) if (!eave[prev]) { // the end beside an edge without one
+          poly(brick, [P(r[e], zb), P(out[e], zb), P(out[e], zt), ...(detail ? [P(inn[e], zt), P(inn[e], z1)] : []), P(r[e], z1)], [r[e][0] - r[f][0], r[e][1] - r[f][1], 0])
+          if (detail) poly(brick, [P(strip[e], zb - 0.06), P(out[e], zb - 0.06), P(out[e], zb), P(strip[e], zb)], [r[e][0] - r[f][0], r[e][1] - r[f][1], 0])
+        }
         // the inner lip, over the terrace
-        if (detail) roof.quad(P(inn[i], z1), P(inn[j], z1), P(inn[j], zt), P(inn[i], zt))
+        if (detail) roof.quad(P(inn[j], z1), P(inn[i], z1), P(inn[i], zt), P(inn[j], zt))
         if (detail && isStreet(kind[i])) {
           pale.quad(P(strip[j], zb - 0.06), P(out[j], zb - 0.06), P(out[i], zb - 0.06), P(strip[i], zb - 0.06))
+          if (k === 2 && !(eave[(i + n - 1) % n] && eave[j])) poly(pale, [P(strip[i], zb - 0.06), P(strip[j], zb - 0.06), P(strip[j], zb), P(strip[i], zb)], [r[i][0] - out[i][0], r[i][1] - out[i][1], 0]) // its inner edge, seen past an open end
           const L = Math.hypot(strip[j][0] - strip[i][0], strip[j][1] - strip[i][1]), m = k === 1 ? 0 : Math.round(L / 1.85)
           const mix = (p: XY, q: XY, f: number): XY => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]
           for (let u = 0; u < m; u++) pale.tri(P(mix(strip[i], strip[j], (u + 1) / m), zb - 0.06), P(mix(strip[i], strip[j], u / m), zb - 0.06), P(mix(teeth[i], teeth[j], (u + 0.5) / m), zb - 0.06))
@@ -713,8 +759,8 @@ function build(detail: boolean) {
     poly(brick, [V(fb, -LIFT), V(bb, -LIFT), V(bb, g.spring), V(fb, g.spring)], ub)
     // the flat-headed ways beside the south arch
     const [L0, L1] = g.out > 0 ? [A, B] : [B, A] // left to right seen from the street
-    const { L } = along(L0, L1), gz = ground(A[0], A[1])
-    if (g.pier > 2.5) for (const s of [1.15, L - 1.15]) panel(door, L0, L1, s - 0.85, s + 0.85, gz, gz + 3.2)
+    const { L } = along(L0, L1)
+    if (g.pier > 2.5) for (const [s, h] of [[1.15, WAYS[0]], [L - 1.15, WAYS[1]]]) panel(door, L0, L1, s - 0.85, s + 0.85, -LIFT, h + 3.2 - LIFT)
     if (!detail) continue
     // rusticated piers under the springing, and a brick band over the arch
     for (const s of [g.pier - 0.5, L - g.pier + 0.5]) rib(brick, L0, L1, s - 0.5, s + 0.5, -LIFT, g.spring, 0, 0.35)
@@ -747,6 +793,7 @@ function build(detail: boolean) {
       if (detail && tall) for (let p = 0; p <= at.length; p++) pier(a, c, Math.min(Math.max(L / at.length * p, 0.27), L - 0.27), 0.46, z0, top - SOFFIT, 0.3)
     })
     cap(roof, r, top + DECK)
+    if (!tall) cap(brick, r, z0, false) // the lantern reaches over the east court's tip
     const out = offset(r, r.map(() => -hang))
     r.forEach((_, i) => {
       const j = (i + 1) % r.length, P = (p: XY, z: number): V3 => [p[0], p[1], z]
