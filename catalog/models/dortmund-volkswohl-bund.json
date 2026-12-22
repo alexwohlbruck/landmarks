@@ -1,0 +1,75 @@
+{
+  "id": "dortmund-volkswohl-bund",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Seventeen-storey headquarters of the Volkswohl Bund insurance company, completed in 2010 on Südwall, a tower in a pale stone grid with two cantilevered ends, joined to lower street wings and a court block.",
+  "detail": "models/dortmund-volkswohl-bund.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "VolkswohlBundHochhaus 072017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:VolkswohlBundHochhaus_072017.jpg",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Volkswohl Bund Hochhaus (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Volkswohl_Bund_Hochhaus_(1).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Volkswohl Bund Hochhaus (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Volkswohl_Bund_Hochhaus_(2).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Volkswohl Bund Hochhaus Dezember 2010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Volkswohl_Bund_Hochhaus_Dezember_2010.jpg",
+      "author": "Tbachner",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Volkswohl Bund Hochhaus 023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Volkswohl_Bund_Hochhaus_023.jpg",
+      "author": "Tbachner",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Volkswohl Bund Südwall Ecke Elisabethstraße.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Volkswohl_Bund_S%C3%BCdwall_Ecke_Elisabethstra%C3%9Fe.JPG",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-volkswohl-bund.glb",
+  "source": "generators/dortmund-volkswohl-bund.ts"
+}
