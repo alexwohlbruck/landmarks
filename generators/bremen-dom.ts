@@ -827,12 +827,12 @@ for (let i = 0; i < n; i++) { const a = u0 + w * i; p.push([a + w * 0.18, z - h]
     // chapels: north in sandstone on two storeys, south in brick
     for (const north of [true, false]) {
       // the south chapel ends short of the shared line: way/374115092, the neighbour's low link, stays on the map
-      const XE = north ? 46.1 : 44.75
+      const XE = north ? 46.1 : 44.75, eo = north ? 0.08 : 0 // the south wall planes meet flush, no slit on top
       const m = north ? stone : brick, yo = north ? 13.1 : -17.25, zo = north ? 8.7 : 9.2, zi = north ? 11.7 : 12.6, yi = north ? NN : NS, q = faceAt(0, yo, north ? N : S), s = north ? 1 : -1
       const cc: Cut[] = []
       if (north) { for (const x of [34.85, 37.45, 40.85, 44.0]) cc.push(...window(q, -x, x < 35 ? 0.42 : 0.72, 5.4, x < 35 ? 7.2 : 7.7, x < 35 ? 1 : 2)); for (const x of [37.45, 40.85, 44.0]) cc.push(...window(q, -x, 0.9, 1.9, 4.4, 3)); }
       else for (const x of [41.2, 43.75]) cc.push(...window(q, x, 0.62, 3.6, 7.2, 2))
-      const u0 = Math.min(s * -X1, s * -XE - s * 0.08), u1 = Math.max(s * -X1, s * -XE - s * 0.08)
+      const u0 = Math.min(s * -X1, s * -XE - s * eo), u1 = Math.max(s * -X1, s * -XE - s * eo)
       if (north && D) cc.push({ p: lancet(-34.85, 0.55, 1.2, 4.0, 4), d: -0.4, m: dark })
       relief(m, q, rect(u0, u1, 0, zo - 0.1), 0, cc)
       if (north) string(q, u0, u1, 5.0, 0.16); else if (D) string(q, u0, u1, 3.2, 0.14, stone)
@@ -841,12 +841,12 @@ for (let i = 0; i < n; i++) { const a = u0 + w * i; p.push([a + w * 0.18, z - h]
       for (const [x, t] of [[X1, -999], [XE, 999]] as XY[]) facing(dark, [[x, ye, zq - 0.25], [x, yo, zq - 0.25], [x, yo, zo], [x, ye, zq]], [t, yo, 9])
       const w = faceAt(X1, 0, W); plane(m, w, north ? [[-yo, 0], [-yi, 0], [-yi, zi], [-yo, zo]] : [[-yi, 0], [-yo, 0], [-yo, zo], [-yi, zi]], 0)
       // east wall: a high raking wall with an open arch, a round window below
-      const e = faceAt(XE + 0.08, 0, E), zt0 = north ? 19.4 : 19.8, zt1 = 13.2, y1 = north ? 13.35 : -13.5, lo = Math.min(yi, y1), hi = Math.max(yi, y1)
+      const e = faceAt(XE + eo, 0, E), zt0 = north ? 19.4 : 19.8, zt1 = 13.2, y1 = north ? 13.35 : -13.5, lo = Math.min(yi, y1), hi = Math.max(yi, y1)
       const oy = north ? 10.15 : -10.3, op = north ? arch(oy, 2.0, 11.05, 13.0, 15.1, D ? 6 : 2) : arch(oy, 1.6, 12.25, 13.5, 15.1, D ? 5 : 2)
       const face: XY[] = north ? [[lo, zo - 0.4], [hi, zo - 0.4], [hi, zt1], [lo, zt0]] : [[lo, zo - 0.4], [hi, zo - 0.4], [hi, zt0], [lo, zt1]]
       // clip the opening under the raking top on its low side
       plane(m, e, face, 0, [op]); plane(m, e, face, -1.25, [op], true); rim(m, e, op, -1.25, 0, true)
-      const low = north ? hi : lo; facing(m, [[XE + 0.08, low, zo - 0.4], [XE - 1.17, low, zo - 0.4], [XE - 1.17, low, zt1], [XE + 0.08, low, zt1]], [XE, s * 999, 12])
+      const low = north ? hi : lo; facing(m, [[XE + eo, low, zo - 0.4], [XE + eo - 1.25, low, zo - 0.4], [XE + eo - 1.25, low, zt1], [XE + eo, low, zt1]], [XE, s * 999, 12])
       bar(cu, e, ...((north ? [[lo, zt0], [hi + 0.1, zt1 - 0.08]] : [[lo - 0.1, zt1 - 0.08], [hi, zt0]]) as [XY, XY]), 0.3, -1.4, 0.15, true, true)
       const ec: Cut[] = D ? (north ? [{ p: disc(9.9, 7.6 - 0.4, 1.0, 12), d: -0.45, m: win }, { p: lancet(9.8, 1.0, 1.6, 4.6, 4), d: -0.45, m: win }] : [{ p: lancet(-11.5, 0.9, 3.6, 7.4, 4), d: -0.45, m: win }]) : []
       if (!D) plane(win, e, north ? disc(9.9, 7.2, 1.0, 8) : lancet(-11.5, 0.9, 3.6, 7.4, 2), P)
