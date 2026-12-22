@@ -1,0 +1,25 @@
+{
+  "id": "bremen-speicher-xi",
+  "name": "Speicher XI",
+  "model": "bremen-speicher-xi",
+  "place": "bremen",
+  "wikidata": "Q2308565",
+  "lng": 8.76925,
+  "lat": 53.09759,
+  "bearing": 37.39,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/167453515",
+    "way/55491587",
+    "way/230913816",
+    "way/241559247",
+    "way/241559250",
+    "way/241559251",
+    "way/241559252",
+    "way/241559253",
+    "way/241559254",
+    "way/241559255",
+    "way/241559256"
+  ]
+}
