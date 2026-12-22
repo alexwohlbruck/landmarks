@@ -69,11 +69,20 @@
  *   gable cap 28.6-29.0 m, vase 30.4 m, street gables 22.5 m, ridges about
  *   25.3 m, siren 29.9 m. LoD2's 30.0 m is an independent check.
  * - The same solution puts the Chilehaus's main cornice 20.4-20.7 m over this
- *   house's corner, so its street stands 0.5 m over the Chilehaus's datum.
+ *   house's corner, so its street really stands 0.5 m over the Chilehaus's datum.
  * - Window axes and sizes, portals, dormers: read the same way, +-0.3 m.
- * - Ground: the map's ground has a false hump at the Chilehaus (see
- *   hamburg-chilehaus.ts), so the house stands LIFT over y = 0 on plain brick
- *   walls, level with the Chilehaus beside it. Elevation 0.
+ * - The doors: no steps at either, a stone threshold a few centimetres over
+ *   the pavement ("Altstadt, Hamburg, Germany - panoramio (147)", "Klingberg 1
+ *   Nebeneingang 2016", "Klingberg 1 (Hamburg-Altstadt).ajb."). Measured from
+ *   the plinth band on them: 1.66 m wide, 3.3 m to the crown, the threshold
+ *   0.25 m over the corner's pavement on Klingberg and 0.8 m on Depenau.
+ * - Ground: the map draws the ground falling from 2.3 m at the corner to
+ *   1.2 m before the Klingberg door and 1.7 m before the Depenau door. With
+ *   LIFT = 0.95 m both thresholds lie on it. The house so stands 2.95 m above
+ *   sea level, lower than it should, and 4.2 m lower against the Chilehaus
+ *   than in the photos (that model stands near its true height, for its prow
+ *   under the map's false hump); the party walls run past each other, so no
+ *   gap opens. Elevation 0.
  * - Inferred: the yard walls' windows and the rear wing's height (20.3 m; seen
  *   only from above; OSM says 23, and scales its other heights high).
  * - Night: lit windows only; no night photo was found.
@@ -110,10 +119,10 @@ const ROUND: XY[] = [0, 1, 2, 3, 4].map((i) => { const c: XY = move([-73.62, 3.5
 const REAR: XY[] = ccw([C3, ...ROUND, move([-71.8, 3.26]), move([-66.98, 1.28]), move([-63.85, 9.68]), move([-68.49, 11.53]), N3, N2, N1, move([-79.1, 5.1])])
 
 // ===== Heights over the pavement at the corner of Depenau ==================
-// The map puts y = 0 of the Chilehaus at -1.3 m and its street datum 5 m over
-// that; this house's y = 0 comes to 2.0 m. 2.2 m up, its pavement is 0.5 m over
-// the Chilehaus's datum, as the photos show.
-const LIFT = 2.2                    // pavement over y = 0
+// The map draws the ground at 1.2 m over y = 0 before the Klingberg door and at
+// 1.75 m before the one on Depenau. Their thresholds stand 0.25 and 0.8 m over
+// the pavement at the corner, so with this LIFT both lie on the drawn ground.
+const LIFT = 0.95                   // pavement at the corner over y = 0
 const STRING = 5.4                  // top of the string course
 const EAVE = 17.0                   // top of the main cornice
 const RIDGE = 25.3
@@ -142,13 +151,13 @@ function build(detail: boolean) {
   const DD = Math.hypot(D[0] - move(D0)[0], D[1] - move(D0)[1]) // measured from OSM's corner, not the model's
 
   /** A shape (counter-clockwise in s, z seen from the street) standing d0 to d1 out of a wall. */
-  function block(part: Part, f: Frame, pts: XY[], d0: number, d1: number, back = false) {
+  function block(part: Part, f: Frame, pts: XY[], d0: number, d1: number, back = false, sides = true) {
     const r = ccw(pts)
     for (const t of earcut(r)) {
       poly(part, t.map(([s, z]) => f.P(s, z, d1)), f.N)
       if (back) poly(part, t.map(([s, z]) => f.P(s, z, d0)), [-f.N[0], -f.N[1], 0])
     }
-    r.forEach((a, i) => {
+    if (sides) r.forEach((a, i) => {
       const b = r[(i + 1) % r.length], ds = b[0] - a[0], dz = b[1] - a[1]
       if (Math.hypot(ds, dz) > 1e-3) poly(part, [f.P(a[0], a[1], d0), f.P(b[0], b[1], d0), f.P(b[0], b[1], d1), f.P(a[0], a[1], d1)], [f.t[0] * dz, f.t[1] * dz, -ds])
     })
@@ -159,11 +168,11 @@ function build(detail: boolean) {
   const arcPts = (s: number, z: number, rx: number, rz: number, n: number, a0 = 0, a1 = Math.PI): XY[] => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [s + rx * Math.cos(a), z + rz * Math.sin(a)] })
   const disc = (part: Part, f: Frame, s: number, z: number, r: number, d0: number, d1: number, n = 8) => block(part, f, arcPts(s, z, r, r, n, 0, 2 * Math.PI).slice(0, n), d0, d1, true)
 
-  /** A window: sandstone surround, white frame, panes. `d` is the face it sits on. */
-  function window(f: Frame, s: number, w: number, z0: number, z1: number, d = 0, surround = true) {
-    const h = w / 2
+  /** A window: sandstone surround, white frame, panes. `d` is the face it sits on; `sides` closes its edges, where it is seen from beside the wall. */
+  function window(f: Frame, s: number, w: number, z0: number, z1: number, d = 0, surround = true, sides = false) {
+    const h = w / 2, flat = (part: Part, f: Frame, pts: XY[], d1: number) => block(part, f, pts, sides ? d1 - 0.06 : d1, d1, false, sides)
     if (surround) flat(stone, f, rect(s - h - 0.16, s + h + 0.16, z0 - 0.18, z1 + 0.14), d + 0.06)
-    flat(white, f, rect(s - h, s + h, z0, z1), d + 0.12)
+    block(white, f, rect(s - h, s + h, z0, z1), surround ? d + 0.06 : d, d + 0.12, false, sides)
     const cols = detail && w > 0.8 ? 2 : 1, rows = detail ? 3 : 2, g = detail ? 0.1 : 0.16, e = detail ? 0.1 : 0.12
     const pw = (w - 2 * e - (cols - 1) * g) / cols, ph = (z1 - z0 - 2 * e - (rows - 1) * g) / rows
     for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) flat(win, f, rect(s - h + e + i * (pw + g), s - h + e + i * (pw + g) + pw, z0 + e + j * (ph + g), z0 + e + j * (ph + g) + ph), d + 0.18)
@@ -179,11 +188,11 @@ function build(detail: boolean) {
 
   // ----- string course, plinth, cornice; they turn the corner and stop at the portals and the Chilehaus
   const PK = 16.3, PD = 1.95 + DD, PW = 2.05                  // portal centres and half width
-  const mitre = (d: number) => d * 1.15                       // the corner is 98 degrees
+  const MITRE = Math.tan(Math.acos(K.t[0] * U.t[0] + K.t[1] * U.t[1]) / 2), mitre = (d: number) => d * MITRE // the corner is 98 degrees
   const band = (z0: number, z1: number, d: number, gaps: boolean) => {
     const out = mitre(d)
     for (const [f, s0, s1] of (gaps ? [[K, -out, PK - PW], [K, PK + PW, K.L], [U, PD + PW, U.L + out]] : [[K, -out, K.L], [U, 0, U.L + out]]) as [Frame, number, number][]) {
-      const atA = (s: number, d2: number) => (f === K && s < 0 ? -d2 * 1.15 : f === U && s > U.L ? U.L + d2 * 1.15 : s)
+      const atA = (s: number, d2: number) => (f === K && s < 0 ? -mitre(d2) : f === U && s > U.L ? U.L + mitre(d2) : s)
       const p = (s: number, z: number, d2: number) => f.P(atA(s, d2), z, d2)
       poly(stone, [p(s0, z0, d), p(s1, z0, d), p(s1, z1, d), p(s0, z1, d)], f.N)
       poly(stone, [p(s0, z1, 0), p(s1, z1, 0), p(s1, z1, d), p(s0, z1, d)], [0, 0, 1])
@@ -233,8 +242,8 @@ function build(detail: boolean) {
   }
 
   // ----- the portals
-  for (const [f, s, g, two] of [[K, PK, 0.85, true], [U, PD, 0.15, false]] as [Frame, number, number, boolean][]) {
-    const w = 0.98, sp = g + 2.0, dep = 0.5, n = detail ? 10 : 6, zt = 5.0
+  for (const [f, s, g, two] of [[K, PK, 0.25, true], [U, PD, 0.8, false]] as [Frame, number, number, boolean][]) {
+    const w = 0.83, sp = g + 2.45, dep = 0.5, n = detail ? 10 : 6, zt = 5.0
     // the sandstone block with its round opening
     const arch = arcPts(s, sp, w, w, n).reverse()             // left to right
     const face = (p: XY[]) => flat(stone, f, p, dep)
@@ -246,7 +255,7 @@ function build(detail: boolean) {
     for (const q of [-1, 1]) {
       poly(stone, [f.P(s + q * w, g, 0.12), f.P(s + q * w, sp, 0.12), f.P(s + q * w, sp, dep), f.P(s + q * w, g, dep)], [-q * f.t[0], -q * f.t[1], 0])
       poly(stone, [f.P(s + q * 1.85, -LIFT, 0), f.P(s + q * 1.85, zt, 0), f.P(s + q * 1.85, zt, dep), f.P(s + q * 1.85, -LIFT, dep)], [q * f.t[0], q * f.t[1], 0])
-      box(stone, f, s + q * 1.5 - 0.3, s + q * 1.5 + 0.3, g, zt, dep, dep + 0.2)
+      box(stone, f, s + q * 1.5 - 0.3, s + q * 1.5 + 0.3, -LIFT, zt, dep, dep + 0.2)
     }
     poly(stone, [f.P(s - w, g, 0.12), f.P(s + w, g, 0.12), f.P(s + w, g, dep), f.P(s - w, g, dep)], [0, 0, 1])
     // green doors with white-framed lights, a fanlight over them
@@ -254,11 +263,11 @@ function build(detail: boolean) {
     flat(white, f, [[s - w, sp], [s + w, sp], ...arcPts(s, sp, w, w, n).slice(1, -1)], 0.12)
     const fan = arcPts(s, sp + 0.1, w - 0.14, w - 0.2, n)
     flat(win, f, fan, 0.18)
-    for (const q of [-1, 1]) { flat(white, f, rect(s + q * 0.47 - 0.27, s + q * 0.47 + 0.27, g + 0.75, g + 1.75), 0.18); flat(win, f, rect(s + q * 0.47 - 0.17, s + q * 0.47 + 0.17, g + 0.85, g + 1.65), 0.24) }
+    for (const q of [-1, 1]) { flat(white, f, rect(s + q * 0.4 - 0.25, s + q * 0.4 + 0.25, g + 0.95, g + 2.1), 0.18); flat(win, f, rect(s + q * 0.4 - 0.16, s + q * 0.4 + 0.16, g + 1.04, g + 2.01), 0.24) }
     // entablature, arched in the middle, and its shield
     const top: XY[] = [[s - 2.05, zt], [s + 2.05, zt], [s + 2.05, zt + 0.5], [s + 1.25, zt + 0.5], ...arcPts(s, zt + 0.5, 1.1, 0.75, detail ? 8 : 5), [s - 1.25, zt + 0.5], [s - 2.05, zt + 0.5]]
     block(stone, f, top, 0, 0.85)
-    block(stone, f, arcPts(s, zt - 0.35, 0.5, 0.65, 8, 0, 2 * Math.PI).slice(0, 8), dep, dep + 0.3)
+    block(stone, f, arcPts(s, two ? zt - 0.35 : zt + 0.05, 0.5, 0.65, 8, 0, 2 * Math.PI).slice(0, 8), dep, dep + 0.3)
     // the window over it in its own surround and broken pediment
     const ww = two ? 0.95 : 0.72
     block(stone, f, [[s - ww - 0.55, zt + 0.5], [s + ww + 0.55, zt + 0.5], [s + ww + 0.28, 7.2], [s + ww + 0.28, 8.75], [s - ww - 0.28, 8.75], [s - ww - 0.28, 7.2]], 0, 0.14)
@@ -291,6 +300,7 @@ function build(detail: boolean) {
     const po: XY = [p[0] - n0[0] * O / 0.42, p[1] - n0[1] * O / 0.42], ro: XY = [r[0] - n1[0] * O / 0.42, r[1] - n1[1] * O / 0.42], d = 0.22
     poly(stone, [K.P(...po, d), K.P(...ro, d), K.P(...ri, d), K.P(...pi, d)], K.N)
     const out: V3 = [K.t[0] * -n0[0] - K.t[0] * n1[0], K.t[1] * -n0[0] - K.t[1] * n1[0], -n0[1] - n1[1]]
+    if (i === 0) poly(stone, [K.P(...po, d), K.P(...pi, d), K.P(...pi, -TH - 0.07), K.P(...po, -TH - 0.07)], [0, 0, -1]) // its foot
     poly(stone, [K.P(...po, d), K.P(...ro, d), K.P(...ro, -TH - 0.07), K.P(...po, -TH - 0.07)], out)
     poly(stone, [K.P(...pi, d), K.P(...ri, d), K.P(...ri, 0), K.P(...pi, 0)], [-out[0], -out[1], -out[2]])
     poly(stone, [K.P(...po, -TH - 0.07), K.P(...ro, -TH - 0.07), K.P(...ri, -TH - 0.07), K.P(...pi, -TH - 0.07)], [-K.N[0], -K.N[1], 0])
@@ -356,11 +366,13 @@ function build(detail: boolean) {
   poly(roof, [at(r1, gEnd, RIDGE), at(yS, gEnd, yZ), at(yS, eN(yS), yZ), at(r1, eN(r1), RIDGE)], up)
   poly(roof, [at(0, eN(0), EAVE), at(yS, eN(yS), EAVE), at(yS, eN(yS), yZ), at(r1, eN(r1), RIDGE)], TE.concat(0) as V3)
   poly(brick, [at(yS, gEnd, EAVE), at(yS, eN(yS), EAVE), at(yS, eN(yS), yZ), at(yS, gEnd, yZ)], TS.concat(0) as V3)
+  poly(brick, [at(9, gEnd, EAVE), at(yS, gEnd, EAVE), at(yS, eN(yS), EAVE), at(9, eN(9), EAVE)], [0, 0, -1]) // it stands 0.1 m out over the yard wall
   // the Klingberg wing, likewise
   const eY = (s: number) => eAt(s, YARD), rE = 5.3, zM = RIDGE - 0.35, sP = (e: number) => sAt(e, PS)
   const sR = sP(rE), sF = sP(0), c1: V3 = [C1[0], C1[1], EAVE]
   poly(roof, [at(r2, 0, EAVE), at(sF, 0, EAVE), at(sR, rE, zM), at(r2, rE, zM)], up)
   tri(at(r2, rE, zM), at(sR, rE, zM), c1, up); tri(at(r2, rE, zM), c1, at(r2, eY(r2), EAVE), up)
+  tri(c1, [C2[0], C2[1], EAVE], at(r2, eY(r2), EAVE), up) // the yard wall stands up to 3 cm out of the roof's edge: closed
   poly(roof, [at(sF, 0, EAVE), c1, at(sR, rE, zM)], [TS[0], TS[1], 0])
   poly(roof, [at(r2, 0, EAVE), at(r2, eY(r2), EAVE), at(r2, rE, zM)], [-TS[0], -TS[1], 0])
   cap(roof, ccw([xy(8.2, e0), xy(s3, e0), xy(s3, gEnd + 0.02), C2, xy(8.2, gEnd)]), EAVE + 0.01)
@@ -372,6 +384,7 @@ function build(detail: boolean) {
   }
   prism(roof, 5.5, 8.3, 5.2, 8.3, RIDGE, 27.2)
   prism(roof, 5.3, 8.5, 5.0, 8.5, 27.2, 28.0)
+  cap(roof, ccw([xy(5.3, 5.0), xy(8.5, 5.0), xy(8.5, 8.5), xy(5.3, 8.5)]), 27.2, false) // it stands out all round
   if (detail) {
     prism(roof, 5.75, 5.87, 7.6, 7.72, 28.0, 29.6)
     const c = at(5.81, 7.66, 0), ring = (r: number, z: number): V3[] => Array.from({ length: 8 }, (_, i) => [c[0] + r * Math.cos(i * Math.PI / 4), c[1] + r * Math.sin(i * Math.PI / 4), z])
@@ -386,7 +399,7 @@ function build(detail: boolean) {
     flat(roof, f, face, d)
     face.forEach((a, i) => { if (!i) return; const b = face[(i + 1) % face.length], ds = b[0] - a[0], dz = b[1] - a[1]
       poly(roof, [f.P(a[0], a[1], d), f.P(b[0], b[1], d), f.P(b[0], b[1], back(b[1])), f.P(a[0], a[1], back(a[1]))], [f.t[0] * dz, f.t[1] * dz, -ds]) })
-    window(f, s, 0.92, 17.25, 18.65, d, false)
+    window(f, s, 0.92, 17.25, 18.65, d, false, true)
   }
   for (const s of [15.25, 17.35]) dormer(K, s)
   for (const i of [0, 3, 4, 7]) dormer(U, US[i] + (i === 7 ? 0.2 : 0))
@@ -395,7 +408,7 @@ function build(detail: boolean) {
   for (const [i, j] of [[1, 2], [5, 6]]) {
     const s = (US[i] + US[j]) / 2, h = 2.5, zE = 20.0, zA = 22.5
     block(brick, U, [[s - h + 0.25, EAVE], [s + h - 0.25, EAVE], [s + h - 0.25, zE], [s, zA - 0.2], [s - h + 0.25, zE]], -0.45, 0, false)
-    for (const k of [i, j]) window(U, US[k], 1.0, 17.35, 18.75)
+    for (const k of [i, j]) window(U, US[k], 1.0, 17.35, 18.75, 0, true, true)
     box(stone, U, s - h, s + h, 19.6, zE - 0.05, 0, 0.2)
     for (const q of [-1, 1]) block(stone, U, [[s + q * (h + 0.1), zE - 0.15], [s + q * (h - 0.35), zE - 0.15], [s, zA - 0.35], [s, zA]], -0.3, 0.3, true)
     flat(win, U, arcPts(s, 20.35, 0.5, 0.5, 8), 0.06)
