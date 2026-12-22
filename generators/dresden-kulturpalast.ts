@@ -188,7 +188,7 @@ export function build(hi: boolean) {
   const rail = (f: Side, u0: number, u1: number, d: number) => {
     if (!hi) return
     f.box(W, u0, u1, 7.68, 7.82, d - 0.1, d, 'fklrtb')
-    { f.box(R, u0, u1, 7.52, 7.56, d - 0.07, d - 0.03, 'fklrtb'); for (let u = u0 + 0.75; u < u1; u += 3) f.box(W, u - 0.035, u + 0.035, SLAB[1], 7.68, d - 0.1, d - 0.03, 'fklr') }
+    { f.box(R, u0, u1, 7.52, 7.56, d - 0.07, d - 0.03, 'fklrtb'); for (let u = u0 + 0.75; u < u1; u += 3) f.box(W, u - 0.035, u + 0.035, SLAB[1], 7.68, d - 0.1, d - 0.06, 'fklr') }
   }
   const slab = sides(RX, RY)
   rail(slab[0], -RX + 0.25, RX - 0.25, -0.25)
@@ -210,9 +210,11 @@ export function build(hi: boolean) {
     for (const [k, d, c, h] of [[0, -(y - b), x, a], [1, x + a, y, b], [2, y + b, -x, a], [3, -(x - a), -y, b]] as Array<[number, number, number, number]>) side(k, d).rect(W, c - h, c + h, -G, SLAB[0])
   }
   const ground = sides(WX, WY), CL = 4.45, H = 0.64, TW = 1.28
+  /** Set-back planes stop short of the building's corners, or their backs stand out of the other side. */
+  const inset = (u: number, d: number) => (Math.abs(u) === WX || Math.abs(u) === WY ? u - Math.sign(u) * d : u)
   /** Granite in courses with open joints, from z0 to the clerestory. */
   function granite(f: Side, u0: number, u1: number, z0: number) {
-    f.rect(D, u0, u1, z0, CL, -0.06)
+    f.rect(D, inset(u0, 0.06), inset(u1, 0.06), z0, CL, -0.06)
     const zs = [z0]; for (let z = CL - 7 * H + 0.03 + (hi ? 0 : H); z < CL - 0.1; z += hi ? H : 2 * H) if (z > z0 + 0.1) zs.push(z)
     zs.push(CL)
     const g = hi ? 0.012 : 0.02
@@ -224,17 +226,17 @@ export function build(hi: boolean) {
     }
   }
   function clerestory(f: Side, u0: number, u1: number) {
-    f.rect(O, u0, u1, CL, SLAB[0], -0.1)
+    f.rect(O, inset(u0, 0.1), inset(u1, 0.1), CL, SLAB[0], -0.1)
     f.box(W, u0, u1, CL, CL + 0.09, -0.1, 0.02, 'ftlr'); f.box(W, u0, u1, 5.68, SLAB[0], -0.1, 0.02, 'fb')
     const n = Math.round((u1 - u0) / BAY / (hi ? 1 : 2)), w = (u1 - u0) / n
-    for (let i = 0; i <= n; i++) { const u = u0 + i * w, a = i ? 0.07 : 0, b = i < n ? 0.07 : 0; f.box(W, u - a, u + b, CL + 0.09, 5.68, -0.1, 0.02, hi ? 'flr' : 'f') }
+    for (let i = 0; i <= n; i++) { const u = u0 + i * w, a = i ? (i < n ? 0.07 : 0.12) : 0, b = i < n ? (i ? 0.07 : 0.12) : 0; f.box(W, u - a, u + b, CL + 0.09, 5.68, -0.1, 0.02, hi ? 'flr' : 'f') }
   }
   function glazing(f: Side, u0: number, u1: number, z1: number, lines: number[], pitch: number, doors: number[] = []) {
-    f.rect(O, u0, u1, 0.12, z1, -0.1)
+    f.rect(O, inset(u0, 0.1), inset(u1, 0.1), 0.12, z1, -0.1)
     f.box(W, u0, u1, -G, 0.12, -0.1, 0.02, 'flrt')
     const n = Math.round((u1 - u0) / pitch), w = (u1 - u0) / n
     for (const z of lines) f.box(W, u0, u1, z - 0.04, z + 0.04, -0.1, 0.0, hi ? 'ftb' : 'f')
-    for (let i = 0; i <= n; i++) { const u = u0 + i * w; f.box(W, u - (i ? 0.05 : 0), u + (i < n ? 0.05 : 0), 0.12, z1, -0.1, 0.06, hi || i === 0 || i === n ? 'flr' : 'f') }
+    for (let i = 0; i <= n; i++) { const u = u0 + i * w; f.box(W, u - (i ? (i < n ? 0.05 : 0.12) : 0), u + (i < n ? (i ? 0.05 : 0.12) : 0), 0.12, z1, -0.1, 0.06, hi || i === 0 || i === n ? 'flr' : 'f') }
     f.box(W, u0, u1, z1 - 0.07, z1, -0.1, 0.06, 'ftb')
     for (const i of doors) { // bronze double doors with cast reliefs
       const m = u0 + (i + 0.5) * w

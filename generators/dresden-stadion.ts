@@ -144,14 +144,15 @@ export function build(hi: boolean) {
       const sides = hi ? 6 : 4
       for (let k = 0; k < sides; k++) { const q = (2 * Math.PI * (k + 0.5)) / sides, R = hi ? w : w * 1.3; ring.push([Math.cos(q) * R, Math.sin(q) * R, 0]) }
       const at = (v: V3, z: number): V3 => { const c = pt(s, COL, z); return [c[0] + s.d[0] * v[0] + t[0] * v[1], c[1] + s.d[1] * v[0] + t[1] * v[1], z] }
+      const tip = (v: V3): V3 => [v[0] * 0.8, v[1] * 0.8, 0] // under the arm it carries
       ring.forEach((v: V3, k: number) => {
         const e = ring[(k + 1) % ring.length], m = add(v, e)
-        poly(C, [at(v, DECK), at(e, DECK), at(e, HEAD), at(v, HEAD)], [s.d[0] * m[0] + t[0] * m[1], s.d[1] * m[0] + t[1] * m[1], 0])
+        poly(C, [at(v, DECK), at(e, DECK), at(tip(e), HEAD), at(tip(v), HEAD)], [s.d[0] * m[0] + t[0] * m[1], s.d[1] * m[0] + t[1] * m[1], 0])
       })
       if (!hi) plate(C, s, [[COL, HEAD], [WALL, HEAD - (R3 - WALL) * SL], [WALL, HEAD - (R3 - WALL) * SL - 1.3], [COL, HEAD - 1.4]], 0.7, [0, 1, 3])
       else plate(C, s, [[COL, HEAD], [R3, HEAD], [WALL, HEAD - (R3 - WALL) * SL], [WALL, HEAD - (R3 - WALL) * SL - 1.3], [36.9, HEAD - 1.2], [COL, HEAD - 1.2]], 0.7, [0, 1, 2, 5])
       // The struts lean out from the edge of the deck to the eave.
-      const f = pt(s, FOOT, DECK), h = pt(s, 44.1, 22.0)
+      const f = pt(s, FOOT, DECK), h = pt(s, 44.1 + (44.1 - FOOT) * 0.02, 22.0 + (22 - DECK) * 0.02)
       bar(D, f, h, hi ? 0.42 : 0.5, hi ? 6 : 3)
       if (hi && !main(n, 1)) { bar(D, pt(s, FOOT, DECK + 0.2), pt(n, 44.1, 21.8), 0.09, 3); bar(D, pt(n, FOOT, DECK + 0.2), pt(s, 44.1, 21.8), 0.09, 3) }
     }
@@ -165,7 +166,7 @@ export function build(hi: boolean) {
         bar(C, pt(s, r, lo(r)), pt(s, r, top(r)), 0.16, 3, 'foot')
         if (k < 3) bar(C, pt(s, rs[k + 1], lo(rs[k + 1])), pt(s, r, top(r)), 0.15, 3, 'foot')
       })
-      bar(C, pt(s, 15.6, top(15.6)), pt(s, 5.9, top(5.9)), 0.26, 3)
+      bar(C, pt(s, 15.6, top(15.6)), pt(s, 5.9, top(5.9) + 0.25), 0.26, 3)
       for (const r of [31.8, 20.6]) { bar(C, pt(s, r, lo(r)), pt(n, r, lo(r)), 0.2, 3); if (r > 30) continue; bar(C, pt(s, r, lo(r)), mix(pt(s, r, top(r) + 0.3), pt(n, r, top(r) + 0.3), 0.5), 0.14, 3); bar(C, pt(n, r, lo(r)), mix(pt(s, r, top(r) + 0.3), pt(n, r, top(r) + 0.3), 0.5), 0.14, 3) }
       bar(C, pt(s, 10, top(10)), pt(n, 10, top(10)), 0.16, 3)
     } else if (i % 2 === 0) bar(C, pt(s, 37.4, lo(37.4)), pt(s, 15.6, top(15.6)), 0.5, 3)
@@ -387,7 +388,7 @@ export function build(hi: boolean) {
     for (const y of [-CY, CY]) poly(C, [[CX + R3, y, 17.85], [XF, y, 17.6], [xw, y, 17.6], [xw, y, zw + 0.02], [CX + 38.7, y, HEAD], [CX + R3, y, HEAD]], [0, y, 0]) // and its end
     poly(L, [g(-GY, 0), g(GY, 0), g(GY, 1), g(-GY, 1)], [1, 0, 0])
     const rows = hi ? 9 : 3, posts = hi ? 31 : 6
-    for (let i = 0; i <= rows; i++) { const w = i % 3 === 0 || !hi ? 0.22 : 0.09; bar(S, g(-GY, i / rows, 0.08), g(GY, i / rows, 0.08), w, hi ? 4 : 3, true) }
+    for (let i = 0; i <= rows; i++) { const w = i % 3 === 0 || !hi ? 0.22 : 0.09; bar(S, g(-GY - 0.05, i / rows, 0.08), g(GY + 0.05, i / rows, 0.08), w, hi ? 4 : 3, true) }
     for (let i = 0; i <= posts; i++) { const y = -GY + (2 * GY * i) / posts, e = i === 0 || i === posts; bar(D, g(y, 0, -0.12), g(y, 1, -0.12), e ? 0.3 : 0.1, 3, e && !hi) }
     for (let y = -CY; y < CY + 1; y += (2 * CY) / (hi ? 13 : 6)) { bar(S, [74.6, y, 0], [74.6, y, 4.35], 0.55, hi ? 6 : 4) }
     if (hi) for (let y = -CY + 2; y < CY - 3; y += 4.16) if (Math.abs(y) > 7) poly(L, [[XF + 0.07, y, 1.2], [XF + 0.07, y + 3.6, 1.2], [XF + 0.07, y + 3.6, 4], [XF + 0.07, y, 4]], [1, 0, 0])

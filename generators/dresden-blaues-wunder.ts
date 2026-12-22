@@ -175,11 +175,11 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
             bar(steel, a, b, CW + 0.14, CH + 0.14)
           }
         /** A laced member of the web: two legs with a zigzag between them, or one bar when seen from afar. */
-        const web = (d0: number, z0: number, d1: number, z1: number, wide: number, laced: boolean) => {
+        const web = (d0: number, z0: number, d1: number, z1: number, wide: number, laced: boolean, d = d0) => {
           const a: V3 = [X, Y(d0), z0], b: V3 = [X, Y(d1), z1]
           if (!detail) return rod(steel, a, b, 0.28)
           const g = wide / 2 - 0.07
-          for (const t of [-1, 1]) bar(steel, [X + t * g, a[1], a[2]], [X + t * g, b[1], b[2]], 0.15, 0.32, false)
+          for (const t of [-1, 1]) bar(steel, [X + t * g, a[1], a[2]], [X + t * g, b[1], b[2]], 0.15, 0.32, d === NODES[0])
           if (!laced) return
           const L = len(sub(b, a)), n = Math.max(2, Math.round(L / 2.3))
           for (let i = 0; i < n; i++) {
@@ -280,15 +280,16 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
           const a = ((i + 0.5) / posts) * 2 * Math.PI, x = cx + r * Math.cos(a), y = py + r * Math.sin(a)
           rod(steel, [x, y, base - 0.1], [x, y, gallery + 0.1], 0.07)
         }
-        const rise = gallery - base, turns = Math.round(rise / 2.9), n = turns * 9
+        const rise = gallery - base, turns = Math.round(rise / 2.9), n = turns * 8
         for (let i = 0; i < n; i++) {
           const at = (k: number, q: number, dz: number): V3 => {
-            const a = (k / 9) * 2 * Math.PI * s
+            const a = (k / 8) * 2 * Math.PI * s
             return [cx + q * Math.cos(a), py + q * Math.sin(a), base + (k / n) * rise + dz]
           }
           // Winding treads as one solid ramp: upper and lower face and the outer string.
           poly(steel, [at(i, 0.1, 0.06), at(i, r, 0.06), at(i + 1, r, 0.06), at(i + 1, 0.1, 0.06)], [0, 0, 1])
-          poly(steel, [at(i, 0.1, -0.14), at(i, r, -0.14), at(i + 1, r, -0.14), at(i + 1, 0.1, -0.14)], [0, 0, -1])
+          poly(steel, [at(i, r, -0.14), at(i + 1, r, -0.14), at(i + 1, 0.1, -0.14), at(i, 0.1, -0.14)], [0, 0, -1]) // split along the same diagonal as the top
+          for (const [k, e] of [[0, -1], [n, 1]]) if (i === (k ? n - 1 : 0)) poly(steel, [at(k, 0.1, -0.14), at(k, r, -0.14), at(k, r, 0.06), at(k, 0.1, 0.06)], sub(at(k + e, r, 0), at(k, r, 0)))
           const m = sub(at(i + 0.5, r, 0), [cx, py, at(i + 0.5, r, 0)[2]])
           poly(steel, [at(i, r, -0.14), at(i + 1, r, -0.14), at(i + 1, r, 0.06), at(i, r, 0.06)], m)
         }
@@ -336,7 +337,7 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
     // Between the two sides of the pylon: struts and crossed bars high over the traffic, a gangway on top.
     const levels = [zd + 7.2, zd + 12.4, zd + 17.6, apex - 0.75]
     levels.forEach((z, i) => {
-      bar(steel, [-TRUSS + 0.25, py, z], [TRUSS - 0.25, py, z], detail ? 0.7 : 0.6, 0.55, false)
+      bar(steel, [-TRUSS + 0.25, py, z], [TRUSS - 0.25, py, z], detail ? 0.7 : 0.6, 0.55, detail)
       if (i) for (const s of [-1, 1]) {
         const a: V3 = [-s * (TRUSS - 0.3), py + s * 0.12, levels[i - 1]], b: V3 = [s * (TRUSS - 0.3), py + s * 0.12, z]
         bar(steel, a, b, 0.2, 0.2, false)
@@ -442,7 +443,7 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
     poly(dark, [[-5.4, y, z + UNDER - 0.32], [5.4, y, z + UNDER - 0.32], [5.4, y, z + UNDER], [-5.4, y, z + UNDER]], [0, n, 0])
     for (const s of [-1, 1]) {
       poly(dark, [[s * 5.35, y, z - 1.9], [s * G, y, z - 1.9], [s * G, y, z + 0.16], [s * 5.35, y, z + 0.16]], [0, n, 0])
-      poly(steel, [[s * G, y, z - 0.32], [s * (outer(s, y) + 0.14), y, z - 0.32], [s * (outer(s, y) + 0.14), y, z + 0.26], [s * G, y, z + 0.26]], [0, n, 0])
+      poly(steel, [[s * G, y, z - 0.32], [s * (outer(s, y) + 0.14), y, z - 0.32], [s * (outer(s, y) + 0.14), y, z + 0.26], [s * G, y, z + 0.26]], [0, n, 0]); if (detail) poly(steel, [[s * G, y, z - 0.32], [s * (outer(s, y) + 0.14), y, z - 0.32], [s * (outer(s, y) + 0.14), y, z + 0.26], [s * G, y, z + 0.26]], [0, -n, 0])
     }
   }
   // Cross girders under the slab and brackets under the footways.

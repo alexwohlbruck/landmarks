@@ -127,7 +127,7 @@ export function buildAlbertinum(detail: boolean, log = false) {
       if (k === 'door') { doorway(F, c, 1.7, 5.1); if (detail) { fpoly(S, F, [[c - 0.85, 5.0], [c + 0.85, 5.0], [c + 0.85, 6.2], [c - 0.85, 6.2]], -0.4); extrude(S, F, [[c - 0.4, 6.25], [c + 0.4, 6.25], [c + 0.55, 7.7], [c - 0.55, 7.7]], 0, 0.28, { back: false }) } } else if (!k) groundWin(F, c)
       firstWin(F, c, o.cols)
       if (upper === 'pair') pairWin(F, c)
-      else { if (!detail) fpoly(W, F, arch(c, 2.1, 15.9, 18.3).shape, 0.08); archBand(S, F, c, 2.1, 18.3, 0.42, 0.3, { n: detail ? 8 : 4 }); if (detail) { for (const g of [-1, 1]) { const p = F.P(c + g * 1.28, 0, 0.2); column(S, p[0], p[1], 0.2, 15.6, 18.3, { n: 6, capH: 0.4 }) } bars(F, c, 2.1, 15.9, 18.3, 17.9, 0.5); fbox(S, F, c - 0.2, c + 0.2, 19.2, 20.1, 0, 0.45, 'k') } }
+      else { if (!detail) fpoly(W, F, arch(c, 2.1, 15.9, 18.3).shape, 0.08); archBand(S, F, c, 2.1, 18.3, 0.42, 0.3, { n: detail ? 8 : 4 }); if (detail) { for (const g of [-1, 1]) { const p = F.P(c + g * 1.28, 0, 0.2); column(S, p[0], p[1], 0.2, 15.6, 18.3, { n: 6, capH: 0.4, closed: true }); cap(S, Array.from({ length: 6 }, (_: unknown, k: number): XY => [p[0] + 0.28 * Math.cos((Math.PI * (k + 0.5)) / 3), p[1] + 0.28 * Math.sin((Math.PI * (k + 0.5)) / 3)]), 15.6, false) } bars(F, c, 2.1, 15.9, 18.3, 17.9, 0.5); fbox(S, F, c - 0.2, c + 0.2, 19.2, 20.1, 0, 0.45, 'k') } }
     })
     // second floor: framed panels between the pairs
     if (detail && upper === 'pair') for (let i = 0; i <= cs.length; i++) { const a = (i ? cs[i - 1] : s0 - 2) + 2.2, b = (i < cs.length ? cs[i] : s1 + 2) - 2.2; if (b - a > 0.6) fbox(S, F, a, b, 15.9, 18.0, 0, 0.09, 'k') }
@@ -311,14 +311,14 @@ export function buildAlbertinum(detail: boolean, log = false) {
     for (const g of [-1, 1]) { for (const e of [-0.9, 0]) { const p = F.P(m + g * (hw - 0.45 + e), 0, pr + 0.35); column(S, p[0], p[1], 0.33, NC.sill, NC.b, { n: detail ? 9 : 5, capH: 0.95 }) } fbox(S, F, m + g * (m - 0.5) - 0.45, m + g * (m - 0.5) + 0.45, NC.sill, NC.b, 0, 0.25, 'kb') }
     // portal
     const Pm = { ...F, P: (s: number, h: number, q = 0): V3 => F.P(s, h, q + pr) } as Face
-    fpoly(detail ? D : K, Pm, arch(m, 2.4, detail ? 4.9 : 5.25, 8.6).shape, detail ? 0.05 : 0.14); archBand(S, Pm, m, 2.4, 8.6, 0.5, 0.35, { n: detail ? 9 : 4 }); if (detail) { fpoly(K, Pm, [[m - 1.05, 4.9], [m + 1.05, 4.9], [m + 1.05, 8.4], [m - 1.05, 8.4]], 0.11); fpoly(W, Pm, arch(m, 2.1, 8.6, 8.65).shape, 0.11); for (const g of [-1, 1]) fbox(S, Pm, m + g * 1.45 - 0.25, m + g * 1.45 + 0.25, 4.9, 8.6, 0, 0.35, 'kb') }
+    fpoly(detail ? D : K, Pm, arch(m, 2.4, detail ? 4.9 : 5.25, 8.6).shape, detail ? 0.05 : 0.14); archBand(S, Pm, m, 2.4, 8.6, 0.5, 0.35, { n: detail ? 9 : 4 }); if (detail) { fpoly(K, Pm, [[m - 1.05, 4.9], [m + 1.05, 4.9], [m + 1.05, 8.4], [m - 1.05, 8.4]], 0.2); fpoly(W, Pm, arch(m, 2.1, 8.6, 8.65).shape, 0.2); for (const g of [-1, 1]) fbox(S, Pm, m + g * 1.45 - 0.25, m + g * 1.45 + 0.25, 4.9, 8.6, 0, 0.35, 'kb') }
     for (const g of [-1, 1]) { const p = Pm.P(m + g * 2.15, 0, 0.75); column(S, p[0], p[1], 0.36, 5.4, 10.4, { n: detail ? 9 : 5, capH: 0.8 }); fbox(S, Pm, m + g * 2.15 - 0.5, m + g * 2.15 + 0.5, 0, 5.4, 0, 1.25, 'kb') }
     fbox(S, Pm, m - 2.7, m + 2.7, 10.4, 11.5, 0, 1.2, 'k'); fbox(S, Pm, m - 2.95, m + 2.95, 11.5, 11.85, 0, 1.5, 'k')
     for (let i = 0; i < (detail ? 2 : 1); i++) fbox(D, Pm, m - 1.65, m + 1.65, 0, 4.88 - i * 0.18, i * 0.45, 1.2 + i * 0.45, 'kb')
     // sides
     for (const [a, b] of [[[x1, 19.9], [x1, y]], [[x0, y], [x0, 19.9]]] as XY[][]) {
       const V = face(a, b), out = (s: number) => (a[1] < b[1] ? s : V.L - s), r = (u: number, v: number): [number, number] => [Math.min(out(u), out(v)), Math.max(out(u), out(v))], [s0, s1] = r(7.9, 12.4)
-      rectW(S, V, s0, s1, 0, PA); rectW(S, V, 0, V.L, PA, NC.b + 0.2); fbox(D, V, s0, s1, 0, 5.2, 0, 0.12, 'kblr'); for (const z of [6.6, 8.2, 9.8, 11.4]) fbox(D, V, s0, s1, z, z + 0.55, 0, 0.09, 'klr'); if (detail) rough(V, s0, s1, [], 0, 15.9, 21.2)
+      rectW(S, V, s0, s1, 0, PA); rectW(S, V, 0, V.L, PA, NC.b + 0.2); fbox(D, V, s0, s1, 0, 5.2, 0, 0.12, 'kb'); for (const z of [6.6, 8.2, 9.8, 11.4]) fbox(D, V, s0, s1, z, z + 0.55, 0, 0.09, 'k'); if (detail) rough(V, s0, s1, [], 0, 15.9, 21.2)
     }
     const ring: XY[] = [[x1, 19.9], [x1, y], ...line(F, [[m - hw, 0], [m - hw, pr], [m + hw, pr], [m + hw, 0]]), [x0, y], [x0, 19.9]], low: XY[] = [[x1, 27.8], ...ring.slice(1, 7), [x0, 27.8]]
     run(S, low, bandP(NC.str - 0.35, NC.str + 0.05, 0.3), { ends: false }); run(S, low, bandP(NC.sill - 0.35, NC.sill + 0.05, 0.4), { ends: false }); if (detail) run(S, low, bandP(21.0, 21.25, 0.2), { ends: false })
@@ -326,7 +326,7 @@ export function buildAlbertinum(detail: boolean, log = false) {
     // attic: panels all round, the middle higher under a gable
     const at = offsetLine([[x1, 19.9], [x1, y], [x0, y], [x0, 19.9]], -0.15); cap(M, ring, NC.t)
     for (let i = 0; i < 3; i++) { const V = face(at[i], at[i + 1]); rectW(S, V, 0, V.L, NC.t - 0.02 - dn, NC.att); const n = i === 1 ? [[0.9, 4.6], [V.L - 4.6, V.L - 0.9]] : [[V.L / 2 - 3.8, V.L / 2 - 0.4], [V.L / 2 + 0.4, V.L / 2 + 3.8]]; for (const [a, b] of n) fbox(D, V, a, b, 23.9, 25.4, 0, 0.09, 'k') }
-    run(S, at, [[0, NC.att - 0.3], [0.2, NC.att - 0.2], [0.2, NC.att], [-0.3, NC.att]], { ends: false }); cap(M, at, NC.att - 0.12)
+    run(S, at, [[0, NC.att - 0.3], [0.2, NC.att - 0.2], [0.2, NC.att], [-0.3, NC.att], [-0.3, NC.att - 0.14]], { ends: false }); cap(M, at, NC.att - 0.12)
     const A = { ...F, P: (s: number, h: number, q = 0): V3 => F.P(s, h, q + 0.55) } as Face
     fbox(S, A, m - 3.4, m + 3.4, NC.t - dn, 26.5, -2.6, 0, 'b'); fbox(S, A, m - 3.7, m + 3.7, 26.5, 26.9, -2.8, 0.35); extrude(S, A, [[m - 3.7, 26.9], [m + 3.7, 26.9], [m + 3.7, 27.08], [m, 29.28], [m - 3.7, 27.08]], -2.6, 0.3)
     if (detail) { hood(S, A, m, 7.4, 26.9, 2.2, 0.55); fpoly(D, A, [[m - 2.5, 27.25], [m + 2.5, 27.25], [m, 28.7]], 0.62); fbox(D, A, m - 1.7, m + 1.7, 24.1, 25.8, 0, 0.12, 'k'); fpoly(S, A, [[m - 1.5, 24.3], [m + 1.5, 24.3], [m + 1.5, 25.6], [m - 1.5, 25.6]], 0.19); for (const g of [-1, 1]) fbox(S, A, m + g * 2.6 - 0.45, m + g * 2.6 + 0.45, NC.t, 26.5, 0, 0.25, 'kb') }
@@ -361,7 +361,7 @@ export function buildAlbertinum(detail: boolean, log = false) {
   { const c0: V3 = [-28, 2, BOX + 0.35], c1: V3 = [28, 2, BOX + 0.35], q = bx.map((p: XY): V3 => [...p, BOX]); roofQ(M, [q[0], q[1], c1, c0]); roofQ(M, [q[1], q[2], c1]); roofQ(M, [q[2], q[3], c0, c1]); roofQ(M, [q[3], q[0], c0]) }
   if (detail) { // the maintenance rail along two sides, small lights in the south slope
     const rl = offsetLine([bx[3], bx[0], bx[1]], 0.75).slice(0, 3); for (let i = 0; i < 2; i++) { const V = face(rl[i], rl[i + 1]), a = i ? 1.5 : 1, b = V.L - (i ? 3 : 1); if (i === 0) { fbox(M, V, a, b, 29.05, 29.12, -0.04, 0.04); fbox(M, V, a, b, 28.6, 28.66, -0.03, 0.03); for (let s = a; s <= b; s += (b - a) / 9) fbox(M, V, s - 0.05, s + 0.05, RI, 29.08, -0.05, 0.05, 'b') } }
-    for (const [x, w] of [[-26, 1.8], [-5.5, 1.6], [3.5, 1.2], [14.5, 1.8], [23.5, 1.8], [38, 1.6]]) { const V = (y: number): number => RI - ((y + 15.3) * (RI - ft)) / 5; roofQ(W, [[x - w / 2, -13.9, V(-13.9) + 0.14], [x + w / 2, -13.9, V(-13.9) + 0.14], [x + w / 2, -12.4, V(-12.4) + 0.14], [x - w / 2, -12.4, V(-12.4) + 0.14]]) }
+    for (const [x, w] of [[-26, 1.8], [-5.5, 1.6], [3.5, 1.2], [14.5, 1.8], [23.5, 1.8], [38, 1.6]]) { const V = (y: number): number => RI - ((y + 15.3) * (RI - ft)) / 5; const q: V3[] = [[x - w / 2, -13.9, V(-13.9) + 0.3], [x + w / 2, -13.9, V(-13.9) + 0.3], [x + w / 2, -12.4, V(-12.4) + 0.3], [x - w / 2, -12.4, V(-12.4) + 0.3]]; roofQ(W, q); q.forEach((a: V3, i: number) => { const b = q[(i + 1) % 4]; poly(M, [a, b, [b[0], b[1], b[2] - 0.5], [a[0], a[1], a[2] - 0.5]], [b[1] - a[1], a[0] - b[0], 0]) }) }
   }
   // ridged skylights on the flat: south-west and both short sides
   const ridge = (a: XY, b: XY, w: number) => { // from a to b, w wide, ridge 1.6 up
