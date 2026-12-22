@@ -1,0 +1,25 @@
+{
+  "id": "copenhagen-borsen",
+  "name": "Børsen",
+  "model": "copenhagen-borsen",
+  "place": "copenhagen",
+  "lng": 12.584026,
+  "lat": 55.6755172,
+  "bearing": 22.55,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q326528",
+  "replaces": [
+    "way/25466204",
+    "way/382851844",
+    "way/382851845",
+    "way/382851848",
+    "way/382851850",
+    "way/382851851",
+    "way/382851854",
+    "way/382851856",
+    "way/382851858",
+    "way/382851861",
+    "way/1274452718"
+  ]
+}

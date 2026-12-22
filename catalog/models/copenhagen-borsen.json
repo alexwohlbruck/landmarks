@@ -1,0 +1,106 @@
+{
+  "id": "copenhagen-borsen",
+  "file": "models/copenhagen-borsen.glb",
+  "detail": "models/copenhagen-borsen.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-borsen.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "description": "Børsen, the Old Stock Exchange of Copenhagen, in its complete state before the fire of 16 April 2024, which destroyed the spire, the roof and about half of the building. It is being rebuilt.",
+  "tags": [
+    "historic",
+    "renaissance",
+    "stock-exchange",
+    "spire"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Børsen Copenhagen Denmark.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_Copenhagen_Denmark.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "Børsen from Christiansborg Palace 20180721-4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_from_Christiansborg_Palace_20180721-4.jpg",
+      "author": "Suicasmo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Børsen 2020 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_2020_02.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Børsen 2020 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_2020_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Børsen vest 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_vest_2009.jpg",
+      "author": "JEK",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Børsen Slotsholmsgade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_Slotsholmsgade.jpg",
+      "author": "Canonmanden",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Børsen, København 2014 c.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen,_K%C3%B8benhavn_2014_c.jpg",
+      "author": "FrDr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Børsen from canal 2017-08-16 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_from_canal_2017-08-16_1.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Børsen from canal 2017-08-16 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_from_canal_2017-08-16_3.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen-børsen-spire.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen-b%C3%B8rsen-spire.jpg",
+      "author": "Kmtextor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Børsen, Copenhagen, 20220618 1344 7157.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen,_Copenhagen,_20220618_1344_7157.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Børsen at night, Copenhagen, Denmark (PPL3-Altered) julesvernex2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_at_night,_Copenhagen,_Denmark_(PPL3-Altered)_julesvernex2.jpg",
+      "author": "Jules Verne Times Two",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
