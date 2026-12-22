@@ -97,7 +97,7 @@ export function build(hi: boolean) {
     if (hi) { // the lace: a band with hanging points
       lathe(N, x, y, [[r * 0.86, z - 0.02], [r * 0.93, z + 0.03], [r * 0.93, z + 0.2], [r * 0.9, z + 0.24]], n, { top: false })
       const m = Math.round(r * 13), q = (a: number, u: number, e: number): V3 => [x + e * Math.cos(a), y + e * Math.sin(a), u]
-      for (let i = 0; i < m; i++) { const a = (2 * Math.PI * i) / m, b = (2 * Math.PI * (i + 1)) / m, c = (a + b) / 2, t: V3[] = [q(a + 0.01, z + 0.05, r * 0.94), q(b - 0.01, z + 0.05, r * 0.94), q(c, z - 0.2, r * 0.955)]; poly(N, t, [Math.cos(c), Math.sin(c), 0]); poly(N, t, [-Math.cos(c), -Math.sin(c), 0]) }
+      for (let i = 0; i < m; i++) { const a = (2 * Math.PI * i) / m, b = (2 * Math.PI * (i + 1)) / m, c = (a + b) / 2, t: V3[] = [q(a + 0.01, z + 0.05, r * 0.94), q(b - 0.01, z + 0.05, r * 0.94), q(c, z - 0.2, r * 0.955)]; poly(N, t, [Math.cos(c), Math.sin(c), 0]); poly(N, t.map(([u, v, w]: V3): V3 => [u - 0.003 * Math.cos(c), v - 0.003 * Math.sin(c), w]), [-Math.cos(c), -Math.sin(c), 0]) }
     } else lathe(N, x, y, [[r * 0.86, z - 0.1], [r * 0.95, z], [r * 0.95, z + 0.22], [r * 0.84, z + 0.24]], n, { top: false })
     const k = stem / 1.2, t = z + h - 0.1
     lathe(N, x, y, hi ? [[0.13 * k + 0.05, t], [0.13 * k, t + 0.15 * k], [0.22 * k, t + 0.24 * k], [0.12 * k, t + 0.36 * k], [0.12 * k, t + 0.62 * k], [0.24 * k, t + 0.8 * k], [0.24 * k, t + 1.0 * k], [0.06, t + 1.2 * k + 0.05]] : [[0.18 * k, t], [0.14 * k, t + 0.6 * k], [0.26 * k, t + 0.9 * k], [0.05, t + 1.25 * k]], hi ? 8 : 4, { top: true })
@@ -115,7 +115,7 @@ export function build(hi: boolean) {
     if (hi) { const m = Math.round(r * 14); for (let i = 0; i < m; i++) { const F = side([x, y], r * 1.08, i, m); fbox(S, F, -0.08, 0.08, c + 0.2, c + 0.34, -0.05, 0.12, 'k') } }
   }
   /** A flat frame between two outlines with as many corners, with its outer rim. */
-  const frame = (p: Part, F: Face, a: XY[], b: XY[], d: number, open = false) => { const n = a.length; for (let i = open ? 1 : 0; i < n; i++) { const j = (i + 1) % n; if (open && i === 0) continue; poly(p, [F.P(...a[i], d), F.P(...b[i], d), F.P(...b[j], d), F.P(...a[j], d)], F.N); const dx = b[j][0] - b[i][0], dz = b[j][1] - b[i][1]; poly(p, [F.P(...b[i], d), F.P(...b[j], d), F.P(...b[j], 0), F.P(...b[i], 0)], [F.t[0] * dz, F.t[1] * dz, -dx]) } }
+  const frame = (p: Part, F: Face, a: XY[], b: XY[], d: number, open = false) => { const n = a.length; for (let i = open ? 1 : 0; i < n; i++) { const j = (i + 1) % n; if (open && i === 0) continue; poly(p, [F.P(...a[i], d), F.P(...b[i], d), F.P(...b[j], d), F.P(...a[j], d)], F.N); const dx = b[j][0] - b[i][0], dz = b[j][1] - b[i][1]; poly(p, [F.P(...b[i], d), F.P(...b[j], d), F.P(...b[j], -0.08), F.P(...b[i], -0.08)], [F.t[0] * dz, F.t[1] * dz, -dx]); poly(p, [F.P(...a[i], d), F.P(...a[j], d), F.P(...a[j], 0), F.P(...a[i], 0)], [-F.t[0] * dz, -F.t[1] * dz, dx]) } }
   /** One wall field: openings, window frames and bars, lesenes at `les`, corbel teeth, a carved cross under the windows. */
   const keyW = (s: number, w = 1.5): Open => ({ shape: keyhole(s, w, 2.3, hi), depth: 0.4, back: W })
   const keyD = (F: Face, s: number, w = 1.5) => {
@@ -125,7 +125,7 @@ export function build(hi: boolean) {
     for (const g of [-0.25, 0.25]) fpoly(R, F, rectShape(s + g * w, 0.035, 2.3, 4.2), -0.12)
     fbox(S, F, s - 0.32, s + 0.32, 1.58, 1.72, 0, 0.07, 'k'); fbox(S, F, s - 0.07, s + 0.07, 1.36, 1.94, 0, 0.09, 'k')
   }
-  const lesene = (F: Face, s: number, w = 0.5, z0 = G + 1, z1 = E0) => { if (hi) { fbox(S, F, s - w / 2, s + w / 2, 2.2, z1, 0, 0.13, 'ktb'); fbox(S, F, s - w / 2, s + w / 2, z0, 1.1, 0, 0.13, 'ktb'); fbox(S, F, s - w / 2 - 0.05, s + w / 2 + 0.05, 4.05, 4.2, 0, 0.2, 'k') } }
+  const lesene = (F: Face, s: number, w = 0.5, z0 = G + 1, z1 = E0) => { if (hi) { fbox(S, F, s - w / 2, s + w / 2, 2.2, z1, 0, 0.13, 'ktb'); fbox(S, F, s - w / 2, s + w / 2, z0, 1.1, 0, 0.13, 'kb'); fbox(S, F, s - w / 2 - 0.05, s + w / 2 + 0.05, 4.05, 4.2, 0, 0.2, 'k') } }
   /** Groups of small pointed corbels, the frieze under every cornice. */
   const teeth = (F: Face, s0: number, s1: number, z: number, pitch = 0.42, h = 0.34) => { if (!hi) return; const n = Math.max(1, Math.round((s1 - s0) / pitch)); for (let i = 0; i < n; i++) { const s = s0 + ((i + 0.5) * (s1 - s0)) / n, w = pitch * 0.32, a = F.P(s - w, z + h, 0.12), b = F.P(s + w, z + h, 0.12), c = F.P(s + w, z, 0.1), d = F.P(s - w, z, 0.1); poly(S, [a, b, c, d], F.N); poly(S, [d, c, F.P(s, z - 0.12, 0)], [F.o[0], F.o[1], -1]); poly(S, [a, d, F.P(s - w, z, 0), F.P(s - w, z + h, 0)], [-F.t[0], -F.t[1], 0]); poly(S, [b, c, F.P(s + w, z, 0), F.P(s + w, z + h, 0)], [F.t[0], F.t[1], 0]); poly(S, [a, b, F.P(s + w, z + h, 0), F.P(s - w, z + h, 0)], [0, 0, 1]) } }
   /** Dark stones in small loose groups. */
@@ -174,7 +174,7 @@ export function build(hi: boolean) {
       poly(R, [[X + d0, Y - d0, z0], [X + d0, d0 - Y, z0], [X + d1, d1 - Y, z1], [X + d1, Y - d1, z1]], [-0.6, 0, 1]) }
     if (hi) for (let i = 3; i < 6; i++) for (const g of [-1, 1]) { const x = -13.6 + i * 1.35, q = p.filter(([d]: XY) => X + d < x || d === 0); const top = Math.min(6.5, x - X); const pts: XY[] = [...q, ...(q[q.length - 1][0] < top - 0.1 && top < 6.4 ? [[top, p.reduce((z: number, [d, h]: XY, j: number) => (j && d >= top && p[j - 1][0] < top ? p[j - 1][1] + ((h - p[j - 1][1]) * (top - p[j - 1][0])) / (d - p[j - 1][0]) : z), 9.7)] as XY] : [])]
       for (let k = 0; k < pts.length - 1; k++) { const [d0, z0] = pts[k], [d1, z1] = pts[k + 1]; for (const e of [-1, 1]) poly(R, [[x + e * 0.05, g * (Y - d0), z0], [x, g * (Y - d0), z0 + 0.09], [x, g * (Y - d1), z1 + 0.09], [x + e * 0.05, g * (Y - d1), z1]], [e, g * 0.3, 0.5]) } } }
-  for (const g of [-1, 1]) poly(R, [[-10.4, g * 5.8, E1 - 0.02], [-6.2, g * 5.8, E1 - 0.02], [-6.2, g * 6.52, E1 - 0.02], [-10.4, g * 6.52, E1 - 0.02]], [0, 0, -1])
+  for (const g of [-1, 1]) for (const up of [-1, 1]) poly(R, [[-10.4, g * 5.8, E1 - 0.02], [-6.2, g * 5.8, E1 - 0.02], [-6.2, g * 6.52, E1 - 0.02], [-10.4, g * 6.52, E1 - 0.02]], [0, 0, up])
   const half = (c: XY, r: number, h: number, a0: number, a1: number, n: number) => {
     const p: XY[] = (hi ? [[1, 0], [0.93, 0.32], [0.76, 0.62], [0.5, 0.85], [0.22, 0.97], [0, 1]] : [[1, 0], [0.8, 0.58], [0.42, 0.9], [0, 1]]).map(([a, b]: number[]): XY => [a * r, E1 + 0.02 + b * h])
     rev(R, c, p, n, a0, a1)
@@ -234,7 +234,7 @@ export function build(hi: boolean) {
   }
 
   // rain pipes in the corners of the cube and beside the transept apses
-  if (hi) for (const g of [-1, 1]) for (const x of [-3.75, 3.75]) { limb(R, [x, g * 6.66, G + 0.3], [x, g * 6.66, E0 + 0.3], 0.07, 0.07, 5); limb(R, [x * 0.8, g * 6.6, 7.6], [x * 0.8, g * 6.6, 12.1], 0.065, 0.065, 5) }
+  if (hi) for (const g of [-1, 1]) for (const x of [-3.75, 3.75]) { limb(R, [x, g * 6.66, -1.2], [x, g * 6.66, E0 + 0.3], 0.07, 0.07, 5); limb(R, [x * 0.8, g * 6.6, 7.6], [x * 0.8, g * 6.6, 12.1], 0.065, 0.065, 5) }
 
   // ---- the bell tower
   const T: XY = [TX, 0], H = 3.65, ts: XY[] = [[TX - H, -H], [TX + H, -H], [TX + H, H], [TX - H, H]]
@@ -250,7 +250,7 @@ export function build(hi: boolean) {
       for (const s of [1.15, 5.05]) for (let k = 0; k < 4; k++) { const x = s + k * 0.275, u = k % 2 ? 9.86 : 9.62, v = k % 2 ? 9.62 : 9.86; extrude(S, F, [[x, u], [x + 0.275, v], [x + 0.275, v + 0.09], [x, u + 0.09]], 0, 0.09, { back: false }) } // zigzag frieze
       dent(M, F, 0.1, 2.1, 10.0, 10.2, 0.2); dent(M, F, 2 * c - 2.1, 2 * c - 0.1, 10.0, 10.2, 0.2); stains(F, 0.2, 2.2, 7.3, 8.8, 2); stains(F, 5.0, 7.0, 7.3, 8.8, 2)
     }
-    if (i === 0 || i === 2 || i === 3) kok(F, c, 10.52, 1.42, 1.5, { d: 0.46, n: 6, front: M, band: 0.36, sunk: 0.3 })
+    if (i === 0 || i === 2 || i === 3) kok(F, c, 10.52, 1.42, 1.5, { d: 0.46, n: 6, front: M, band: 0.36, sunk: 0.3, back: true })
   }
   K.run(M, ts, [[0, 7.55], [0.12, 7.6], [0.12, 7.72], [0, 7.8]], { closed: true })
   run(S, ts, hi ? [[0, 9.98], [0.14, 10.02], [0.14, 10.22], [0.36, 10.36], [0.36, 10.62]] : [[0, 10.0], [0.34, 10.4], [0.34, 10.62]], { closed: true })
@@ -265,7 +265,7 @@ export function build(hi: boolean) {
     const F = side(T, ap, i), I = side(T, ap - 0.75, i), hole = archShape(0, 1.25, 12.35, 14.85, hi ? 8 : 4), hi2 = (ap - 0.75) * 0.41421
     fpoly(S, F, [[-hw, 11.8], [hw, 11.8], [hw, bt], [-hw, bt]], 0, 1, [hole]); fpoly(M, I, [[-hi2, 11.8], [hi2, 11.8], [hi2, bt], [-hi2, bt]], 0, -1, [hole]); K.reveal(S, F, hole, -0.75, 0)
     if (hi) {
-      for (const g of [-1, 1]) { const a = Math.min(g * 0.66, g * hw), b = Math.max(g * 0.66, g * hw); fbox(M, F, a, b, 11.85, 12.75, 0, 0.16, 'kb' + (g > 0 ? 'r' : 'l')); fbox(M, F, a, b, 14.5, 14.72, 0, 0.14, 'k' + (g > 0 ? 'r' : 'l')); fbox(S, F, a, b, 14.72, 14.95, 0, 0.24, 'k' + (g > 0 ? 'r' : 'l')); const p = P2(F, g * 0.82, 0.1); lathe(S, ...p, [[0.1, 12.75], [0.1, 14.5]], 5, { top: false }) }
+      for (const g of [-1, 1]) { const a = Math.min(g * 0.66, g * hw), b = Math.max(g * 0.66, g * hw); fbox(M, F, a, b, 11.85, 12.75, 0, 0.16, 'k'); fbox(M, F, a, b, 14.5, 14.72, 0, 0.14, 'k'); fbox(S, F, a, b, 14.72, 14.95, 0, 0.24, 'k'); const p = P2(F, g * 0.82, 0.1); lathe(S, ...p, [[0.1, 12.75], [0.1, 14.5]], 5, { top: false }) }
     }
     kok(F, 0, 14.95, hw * 0.98, 0.5, { d: 0.22, n: 6, front: M, field: null, band: 0.42, sunk: 0.2 })
     if (!hi) continue
@@ -317,7 +317,7 @@ export function build(hi: boolean) {
     extrude(S, F, [...cr.map(([s, z]: XY): XY => [s, z + 0.12]), ...lo.reverse()], -0.3, 0.36, { back: false })
     if (!hi) archRing(M, F, c, aw, sp, 0.45, 0.12, 5)
     const e = X0 - 0.42, top = cr.map(([s, z]: XY): XY => [c - s, z + 0.2]), up = (k: number): V3 => (k === 1 ? [0, 0, 1] : [0, k ? 1 : -1, 1])
-    for (let k = 0; k < 3; k++) { const a = top[k], b = top[k + 1]; poly(R, [[e, a[0], a[1]], [X1, a[0], a[1]], [X1, b[0], b[1]], [e, b[0], b[1]]], up(k)); poly(R, [[e, a[0], a[1]], [e, b[0], b[1]], [e, b[0], b[1] - 0.12], [e, a[0], a[1] - 0.12]], [-1, 0, 0]) }
+    for (let k = 0; k < 3; k++) { const a = top[k], b = top[k + 1]; poly(R, [[e, a[0], a[1]], [X1, a[0], a[1]], [X1, b[0], b[1]], [e, b[0], b[1]]], up(k)); poly(R, [[e, a[0], a[1] - 0.12], [X1, a[0], a[1] - 0.12], [X1, b[0], b[1] - 0.12], [e, b[0], b[1] - 0.12]], up(k).map((q: number) => -q) as V3); poly(R, [[e, a[0], a[1]], [e, b[0], b[1]], [e, b[0], b[1] - 0.12], [e, a[0], a[1] - 0.12]], [-1, 0, 0]) }
     for (const g of [-1, 1]) {
       const s = g < 0 ? face([X0, -Y], [-20.8, -Y]) : face([-20.8, Y], [X0, Y])
       fpoly(S, s, [[0, G], [s.L, G], [s.L, 6.9], [0, 6.9]]); K.run(S, g < 0 ? [[X0, -Y], [X1, -Y]] : [[X1, Y], [X0, Y]], [[0, 5.9], [0.32, 6.3], [0.32, 6.57], [0, 6.6]]); K.run(S, g < 0 ? [[X0, -Y], [X1, -Y]] : [[X1, Y], [X0, Y]], [[0.24, G], [0.24, -1.5], [0, -1.25]], { back: [[0, G]] }); poly(R, [[e, g * 3.5, 6.55], [X1, g * 3.5, 6.55], [X1, g * 3.2, 6.6], [e, g * 3.2, 6.6]], [0, 0, -1])
@@ -357,7 +357,7 @@ export function build(hi: boolean) {
   function archRing(p: Part, F: Face, s: number, w: number, z: number, b: number, d: number, n = 4) { const r = w / 2, at = (q: number, i: number, e: number) => F.P(s + q * Math.cos((Math.PI * i) / n), z + q * Math.sin((Math.PI * i) / n), e); for (let i = 0; i < n; i++) { const a = (Math.PI * (i + 0.5)) / n, c = Math.cos(a), k = Math.sin(a); poly(p, [at(r, i, d), at(r + b, i, d), at(r + b, i + 1, d), at(r, i + 1, d)], F.N); poly(p, [at(r + b, i, 0), at(r + b, i, d), at(r + b, i + 1, d), at(r + b, i + 1, 0)], [F.t[0] * c, F.t[1] * c, k]); poly(p, [at(r, i, 0), at(r, i, d), at(r, i + 1, d), at(r, i + 1, 0)], [-F.t[0] * c, -F.t[1] * c, -k]) } for (const g of [-1, 1]) poly(p, [F.P(s + g * r, z, 0), F.P(s + g * (r + b), z, 0), F.P(s + g * (r + b), z, d), F.P(s + g * r, z, d)], [0, 0, -1]) }
   /** An open band between two ogees, closed below. */
   function frame2(p: Part, F: Face, a: XY[], b: XY[], d: number) { const n = a.length; for (let i = 0; i < n - 1; i++) { const m: XY = [b[i + 1][1] - b[i][1], -(b[i + 1][0] - b[i][0])]; poly(p, [F.P(...a[i], d), F.P(...b[i], d), F.P(...b[i + 1], d), F.P(...a[i + 1], d)], F.N); poly(R, [F.P(...b[i], 0), F.P(...b[i], d), F.P(...b[i + 1], d), F.P(...b[i + 1], 0)], [F.t[0] * m[0], F.t[1] * m[0], m[1]]); poly(p, [F.P(...a[i], 0), F.P(...a[i], d), F.P(...a[i + 1], d), F.P(...a[i + 1], 0)], [-F.t[0] * m[0], -F.t[1] * m[0], -m[1]]) } for (const e of [0, n - 1]) poly(p, [F.P(...a[e], 0), F.P(...b[e], 0), F.P(...b[e], d), F.P(...a[e], d)], [0, 0, -1]) }
-  function ringF(p: Part, F: Face, a: XY[], b: XY[], d: number, d0: number) { const n = a.length; for (let i = 0; i < n; i++) { const j = (i + 1) % n; poly(p, [F.P(...a[i], d), F.P(...b[i], d), F.P(...b[j], d), F.P(...a[j], d)], F.N); const m: XY = [b[j][1] - b[i][1], -(b[j][0] - b[i][0])]; poly(p, [F.P(...b[i], d0), F.P(...b[i], d), F.P(...b[j], d), F.P(...b[j], d0)], [F.t[0] * m[0], F.t[1] * m[0], m[1]]) } }
+  function ringF(p: Part, F: Face, a: XY[], b: XY[], d: number, d0: number) { const n = a.length; for (let i = 0; i < n; i++) { const j = (i + 1) % n; poly(p, [F.P(...a[i], d), F.P(...b[i], d), F.P(...b[j], d), F.P(...a[j], d)], F.N); const m: XY = [b[j][1] - b[i][1], -(b[j][0] - b[i][0])]; poly(p, [F.P(...b[i], d0), F.P(...b[i], d), F.P(...b[j], d), F.P(...b[j], d0)], [F.t[0] * m[0], F.t[1] * m[0], m[1]]); poly(p, [F.P(...a[i], d0), F.P(...a[i], d), F.P(...a[j], d), F.P(...a[j], d0)], [-F.t[0] * m[0], -F.t[1] * m[0], -m[1]]) } }
   /** The middle gable of a cube side: two stepped archivolts on the wall's own face, its back covered in metal. */
   function bigKok(F: Face, s: number, z: number, r: number, tip: number, dep: number) {
     const n = hi ? 6 : 2, a = ogee(s, z, r, n, tip), b = ogee(s, z, r * 0.86, n, tip * 0.98), c = ogee(s, z, r * 0.72, n, 1.1)
