@@ -1,0 +1,15 @@
+{
+  "id": "dresden-russische-kirche",
+  "name": "Russisch-Orthodoxe Kirche Dresden",
+  "model": "dresden-russische-kirche",
+  "place": "dresden",
+  "wikidata": "Q571593",
+  "lng": 13.731193708,
+  "lat": 51.033507294,
+  "bearing": 17,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/42706546"
+  ]
+}
