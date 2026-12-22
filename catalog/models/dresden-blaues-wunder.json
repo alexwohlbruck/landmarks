@@ -1,0 +1,149 @@
+{
+  "id": "dresden-blaues-wunder",
+  "file": "models/dresden-blaues-wunder.glb",
+  "detail": "models/dresden-blaues-wunder.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-blaues-wunder.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "description": "Riveted steel bridge over the Elbe between Blasewitz and Loschwitz in Dresden, officially the Loschwitzer Brücke, built from 1891 to 1893 to designs by Claus Koepcke and Hans Manfred Krüger. Two pylons with stair cages and lookout canopies carry stiffened trusses over a main span of 146.7 metres without a pier in the river.",
+  "tags": [
+    "bridge",
+    "truss-bridge",
+    "suspension-bridge",
+    "steel",
+    "river"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap way 376265021",
+      "url": "https://www.openstreetmap.org/way/376265021",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "2016-06-10 Blaues Wunder",
+      "url": "https://commons.wikimedia.org/wiki/File:2016-06-10_Blaues_Wunder.jpg",
+      "author": "Je-str",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Blaues Wunder 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Blaues_Wunder_01.jpg",
+      "author": "Kuebi = Armin Kübelbeck",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20211001.Dresden.Blaues Wunder.-017",
+      "url": "https://commons.wikimedia.org/wiki/File:20211001.Dresden.Blaues_Wunder.-017.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250226.Dresden.Blaues Wunder.-012",
+      "url": "https://commons.wikimedia.org/wiki/File:20250226.Dresden.Blaues_Wunder.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250226.Dresden.Blaues Wunder.-013",
+      "url": "https://commons.wikimedia.org/wiki/File:20250226.Dresden.Blaues_Wunder.-013.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250226.Dresden.Blaues Wunder.-016",
+      "url": "https://commons.wikimedia.org/wiki/File:20250226.Dresden.Blaues_Wunder.-016.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250226.Dresden.Blaues Wunder.-018",
+      "url": "https://commons.wikimedia.org/wiki/File:20250226.Dresden.Blaues_Wunder.-018.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250226.Dresden.Blaues Wunder.-021",
+      "url": "https://commons.wikimedia.org/wiki/File:20250226.Dresden.Blaues_Wunder.-021.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250226.Dresden.Blaues Wunder.-024",
+      "url": "https://commons.wikimedia.org/wiki/File:20250226.Dresden.Blaues_Wunder.-024.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20251106.Night in Dresden.-013.2",
+      "url": "https://commons.wikimedia.org/wiki/File:20251106.Night_in_Dresden.-013.2.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bridge span of the Loschwitzer Brücke, Dresden",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridge_span_of_the_Loschwitzer_Br%C3%BCcke,_Dresden.jpg",
+      "author": "Robert von Oliva (naruciakk)",
+      "license": "CC0"
+    },
+    {
+      "title": "20240408.Dresden.Blaues Wunder.-012",
+      "url": "https://commons.wikimedia.org/wiki/File:20240408.Dresden.Blaues_Wunder.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20221115.Dresden.Blaues Wunder.-013",
+      "url": "https://commons.wikimedia.org/wiki/File:20221115.Dresden.Blaues_Wunder.-013.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blaues Wunder in Dresden Sachsen Germany 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Blaues_Wunder_in_Dresden_Sachsen_Germany_04.jpg",
+      "author": "Lupus in Saxonia",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20261217.Blue Wonder.-012",
+      "url": "https://commons.wikimedia.org/wiki/File:20261217.Blue_Wonder.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20261217.Blue Wonder.-016",
+      "url": "https://commons.wikimedia.org/wiki/File:20261217.Blue_Wonder.-016.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blaues Wunder (Dresden) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Blaues_Wunder_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
