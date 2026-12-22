@@ -1,0 +1,147 @@
+{
+  "id": "dresden-palais-grosser-garten",
+  "file": "models/dresden-palais-grosser-garten.glb",
+  "detail": "models/dresden-palais-grosser-garten.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-palais-grosser-garten.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The early baroque summer palace in the middle of the Great Garden in Dresden, built from 1679 to 1683 by Johann Georg Starcke. It has an H-shaped plan, a double outside stair on both long sides and richly carved sandstone fronts.",
+  "tags": [
+    "palace",
+    "baroque",
+    "park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "20190919110DR Dresden Palais im Großen Garten.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20190919110DR_Dresden_Palais_im_Gro%C3%9Fen_Garten.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20190919115DR Dresden Palais im Großen Garten.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20190919115DR_Dresden_Palais_im_Gro%C3%9Fen_Garten.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250317.Palais im Großen Garten.-011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250317.Palais_im_Gro%C3%9Fen_Garten.-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250317.Palais im Großen Garten.-014.1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250317.Palais_im_Gro%C3%9Fen_Garten.-014.1.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250317.Palais im Großen Garten.-018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250317.Palais_im_Gro%C3%9Fen_Garten.-018.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Palais im Großen Garten Nr A7 03067 SHoppe2023 DxO.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Palais_im_Gro%C3%9Fen_Garten_Nr_A7_03067_SHoppe2023_DxO.jpg",
+      "author": "Stephan Hoppe",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Dresden, Großer Garten, das Palais-1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Gro%C3%9Fer_Garten,_das_Palais-1.JPG",
+      "author": "Dguendel",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Dresden-Palais-Grosser-Gart.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Palais-Grosser-Gart.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dachverzierung Palais im Großen Garten Dresden 2015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dachverzierung_Palais_im_Gro%C3%9Fen_Garten_Dresden_2015.jpg",
+      "author": "VSchagow",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palais im Großen Garten Tiefflugbild 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_im_Gro%C3%9Fen_Garten_Tiefflugbild_1.jpg",
+      "author": "Patrick Ribeiro",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Palais im Großen Garten Tiefflugbild 1a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_im_Gro%C3%9Fen_Garten_Tiefflugbild_1a.jpg",
+      "author": "Patrick Ribeiro",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Palais im Grossen Garten Dach Relief Süd.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_im_Grossen_Garten_Dach_Relief_S%C3%BCd.jpg",
+      "author": "Rumtreiber123",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Palais Nordwest-Fassade Grosser Garten Dresden-3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_Nordwest-Fassade_Grosser_Garten_Dresden-3.jpg",
+      "author": "Rufus46",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Palais Suedwest-Fassade Grosser Garten Dresden-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_Suedwest-Fassade_Grosser_Garten_Dresden-2.jpg",
+      "author": "Rufus46",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Gurlitt Dresden TecZ 1903 079.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_079.jpg",
+      "author": "Cornelius Gurlitt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Gurlitt Dresden TecZ 1903 080a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_080a.jpg",
+      "author": "Cornelius Gurlitt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Gurlitt Dresden TecZ 1903 080b.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_080b.jpg",
+      "author": "Cornelius Gurlitt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Way 20675812, relation 2779501 and building parts",
+      "url": "https://www.openstreetmap.org/way/20675812",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}
