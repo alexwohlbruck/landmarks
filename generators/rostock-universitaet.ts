@@ -440,6 +440,6 @@ export function build(detail: boolean): Mat[] {
 }
 
 if (import.meta.main) {
-  await writeModel('Universität Rostock, Hauptgebäude', 'rostock-universitaet.glb', build(false), 9000, 400_000, 'generators/rostock-universitaet.ts')
+  await writeModel('Universität Rostock, Hauptgebäude', 'rostock-universitaet.glb', build(false), 6500, 250_000, 'generators/rostock-universitaet.ts')
   await writeModel('Universität Rostock, Hauptgebäude', 'rostock-universitaet.detail.glb', build(true), 40_000, 1_500_000, 'generators/rostock-universitaet.ts')
 }
