@@ -1,0 +1,107 @@
+{
+  "id": "copenhagen-holmens-kirke",
+  "file": "models/copenhagen-holmens-kirke.glb",
+  "detail": "models/copenhagen-holmens-kirke.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-holmens-kirke.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "description": "Holmens Kirke, the naval church of Copenhagen: a cruciform brick church with four curved gables and a copper ridge turret, with the long burial chapel of 1705 along the canal, the corner chapel and the churchyard gate.",
+  "tags": [
+    "church",
+    "lutheran",
+    "historic",
+    "renaissance",
+    "navy"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Holmen Church, Copenhagen, 20220618 1344 7158.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmen_Church,_Copenhagen,_20220618_1344_7158.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Holmens Kirke (Southwest Face - 02).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kirke_(Southwest_Face_-_02).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Church of Holmen, Copenhagen 2017-08-16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_Holmen,_Copenhagen_2017-08-16.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Holmens Kirke 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kirke_02.jpg",
+      "author": "Doug Kerr from Albany, NY, United States",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Holmens Kirke Copenhagen 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kirke_Copenhagen_4.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Holmens Kirke.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kirke.jpg",
+      "author": "Grayswoodsurrey",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Holmens Kirke Copenhagen 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kirke_Copenhagen_3.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Holmens Kirke Copenhagen belfry2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kirke_Copenhagen_belfry2.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Store Gravkapel (Holmens Kirke).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Store_Gravkapel_(Holmens_Kirke).JPG",
+      "author": "Orf3us",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Holmens Kirke Copenhagen chapel south.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kirke_Copenhagen_chapel_south.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Holmens Kirke Copenhagen chapel east.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kirke_Copenhagen_chapel_east.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "The large burial vault - Holmens Kirke - Det store gravkapel - 1705 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_large_burial_vault_-_Holmens_Kirke_-_Det_store_gravkapel_-_1705_-_panoramio.jpg",
+      "author": "Jens Cederskjold",
+      "license": "CC BY 3.0"
+    }
+  ]
+}
