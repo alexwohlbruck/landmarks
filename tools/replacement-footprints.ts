@@ -70,7 +70,12 @@ for (const e of data.elements) {
     const inner = stitch((e.members ?? []).filter(m => m.role === 'inner').map(m => ring(m.geometry)))
     if (outer.length) {
       geometry = clipping.union(outer.map(r => [r]))
-      if (inner.length) geometry = clipping.difference(geometry, inner.map(r => [r]))
+      if (inner.length) {
+        const outside = geometry, holes = clipping.union(inner.map(r => [r]))
+        geometry = clipping.difference(outside, holes)
+        // Nothing left: OSM has the roles swapped (Rumeli Hisarı's walls).
+        if (!geometry.length) geometry = clipping.difference(holes, outside)
+      }
     }
   }
   if (geometry.length) geometries.set(`${e.type}/${e.id}`, geometry)
