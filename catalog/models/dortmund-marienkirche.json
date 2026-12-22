@@ -1,0 +1,142 @@
+{
+  "id": "dortmund-marienkirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "romanesque",
+    "gothic",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Romanesque basilica of the late 12th century with a tall Gothic choir and a single remaining west tower under a copper rhombic roof, restored by 1959 after wartime destruction.",
+  "detail": "models/dortmund-marienkirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Marienkirche (Dortmund) (1).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_(Dortmund)_(1).JPG",
+      "author": "Chris06",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marienkirche (Dortmund) (2).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_(Dortmund)_(2).JPG",
+      "author": "Chris06",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marienkirche 191010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_191010.jpg",
+      "author": "Abbatissa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "NRW, Dortmund, Altstadt - Evangelische Marienkirche 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Altstadt_-_Evangelische_Marienkirche_01.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marienkirche-DSCN6357.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche-DSCN6357.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Dortmund Marienkirchturm von Reinoldi 8030 201709.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Marienkirchturm_von_Reinoldi_8030_201709.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marienkirche-Nordseite-IMG 1957.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche-Nordseite-IMG_1957.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Marienchoransatz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienchoransatz.jpg",
+      "author": "Abbatissa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Marienpforte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienpforte.jpg",
+      "author": "Abbatissa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Tor-IMG 1951.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Tor-IMG_1951.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Marienkirche-Turm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche-Turm.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Marienturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienturm.jpg",
+      "author": "Abbatissa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kirchtuerme St Marien St Reinoldi entzerrt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirchtuerme_St_Marien_St_Reinoldi_entzerrt.jpg",
+      "author": "Tbachner, berab. M. Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Dortmund 2010-02-12 - Evangelische St. Marien-Kirche – 1170 – 1200 erbaut. 1943 zerstört. Wiederaufbau 1948 - 1959 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_2010-02-12_-_Evangelische_St._Marien-Kirche_%E2%80%93_1170_%E2%80%93_1200_erbaut._1943_zerst%C3%B6rt._Wiederaufbau_1948_-_1959_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DO-Reinoldi 8671IMG 9184.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:DO-Reinoldi_8671IMG_9184.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 1.0"
+    },
+    {
+      "title": "NRW, Dortmund, Altstadt - Reinoldikirche and Marienkirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Altstadt_-_Reinoldikirche_and_Marienkirche.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marienkirche Chor Ludorf.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_Chor_Ludorf.jpg",
+      "author": "Albert Ludorff",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-marienkirche.glb",
+  "source": "generators/dortmund-marienkirche.ts"
+}
