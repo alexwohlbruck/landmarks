@@ -1,0 +1,165 @@
+{
+  "id": "dortmund-florianturm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "tv-tower",
+    "observation",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Television tower of 1959 in the Westfalenpark, about 209 m high, a tapering concrete shaft with a restaurant pod, a second pod for the transmitters and a red and white mast.",
+  "detail": "models/dortmund-florianturm.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund - Florianturm (Phoenixpark) 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Florianturm_(Phoenixpark)_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Turmkorb Florianturm Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Turmkorb_Florianturm_Dortmund.jpg",
+      "author": "Frank Escher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund Florianturm 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Florianturm_2.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund Florianturm 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Florianturm_1.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Floriantum Turmkopf.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Floriantum_Turmkopf.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Florianturm Aussichtsebene Okt2015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm_Aussichtsebene_Okt2015.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Florianturm mit Zedern Okt2015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm_mit_Zedern_Okt2015.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Florianturm Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick auf den Florianturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_den_Florianturm.jpg",
+      "author": "SerapioN",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick vom Florianturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Florianturm.jpg",
+      "author": "SerapioN",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Florian Spitze IMG 3612.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florian_Spitze_IMG_3612.jpg",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Florianturm IMG 3625.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm_IMG_3625.jpg",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Florianturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm.jpg",
+      "author": "Wladyslaw",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund - Fernsehturm Florian 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund_-_Fernsehturm_Florian_07.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Florianturm nachts IMGP8456.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Florianturm_nachts_IMGP8456.jpg",
+      "author": "Smial",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Florianturm bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm_bei_Nacht.jpg",
+      "author": "Flofeld",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Florianturm (4995634034).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm_(4995634034).jpg",
+      "author": "Riessdo from Dortmund-Husen",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Florianturm-Dortmund von-Halde-Gotthelf Oktober-2013.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm-Dortmund_von-Halde-Gotthelf_Oktober-2013.JPG",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westfalenpark mit Florianturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenpark_mit_Florianturm.jpg",
+      "author": "G. Rieß",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "GER Dortmund Westfalenpark 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dortmund_Westfalenpark_001.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Florianturm, Dortmund, Germany, 1959.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Florianturm,_Dortmund,_Germany,_1959.jpg",
+      "author": "Walter Koch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-florianturm.glb",
+  "source": "generators/dortmund-florianturm.ts"
+}

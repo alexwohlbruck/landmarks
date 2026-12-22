@@ -1,0 +1,25 @@
+{
+  "id": "dortmund-florianturm",
+  "name": "Florianturm",
+  "model": "dortmund-florianturm",
+  "place": "dortmund",
+  "lng": 7.4765885,
+  "lat": 51.4966201,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/24610663",
+    "way/1153063938",
+    "way/1153063939",
+    "way/1153063940",
+    "way/1153063941",
+    "way/1153063942",
+    "way/1153063943",
+    "way/1153063944",
+    "way/1153063945",
+    "way/1153063946",
+    "way/1153063947"
+  ],
+  "wikidata": "Q450812"
+}
