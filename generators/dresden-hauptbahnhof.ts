@@ -165,11 +165,11 @@ export function buildHauptbahnhof(detail: boolean) {
     const c = (s0 + s1) / 2, b = s1 - s0, big = b > 12
     if (big) { // a portal front: a great arch rising through the parapet
       const r = 5.6, sp = 11.6, q = archShape(c, r * 2, z0 + 1.2, sp, detail ? 12 : 6), R = r + 1.45, hd: XY[] = archShape(c, R * 2, z0, sp, detail ? 12 : 6)
-      wall(D, F, [[s0, z0], [s1, z0], [s1, HD], [c + 5.2, HD], ...hd.slice(2).filter(([, z]: XY) => z > HD + 0.2), [c - 5.2, HD], [s0, HD]], [{ shape: q, depth: 0.35, back: L }])
+      wall(D, F, [[s0, z0], [s1, z0], [s1, HD], [c + 5.2, HD], ...hd.slice(2).filter(([, z]: XY) => z > HD + 0.2), [c - 5.2, HD], [s0, HD]], [{ shape: q, depth: 0.46, back: L }])
       if (detail) { const a = q.slice(2), o = archShape(c, (r + 0.35) * 2, z0, sp, 12).slice(2); for (let k = 0; k < a.length - 1; k++) fpoly(D, F, [a[k], o[k], o[k + 1], a[k + 1]], 0.14)
         { const u = archShape(c, r * 1.42, z0 + 1.2, sp - 0.6, 12).slice(1), v = archShape(c, r * 1.42 + 0.5, z0 + 1.2, sp - 0.6, 12).slice(1); for (let k = 0; k < u.length - 1; k++) fpoly(D, F, [u[k], v[k], v[k + 1], u[k + 1]], -0.2); fpoly(D, F, [[c - r * 0.71 - 0.25, z0 + 1.2], [c - r * 0.71, z0 + 1.2], [c - r * 0.71, sp - 0.6], [c - r * 0.71 - 0.25, sp - 0.6]], -0.2) }
         for (const x of [-1.15, 1.15]) fpoly(D, F, rectShape(c + x, 0.2, z0 + 1.2, sp + Math.sqrt(r * r - x * x) - 0.1), -0.27); for (const z of [z0 + 3, sp - 0.6, sp + 1.6]) { const h = z > sp ? Math.sqrt(r * r - (z - sp) ** 2) : r; fpoly(D, F, rectShape(c, h * 2 - 0.1, z, z + 0.16), -0.27) } }
-      if (detail) fpoly(L, F, q, -0.48, -1)
+      if (detail) fpoly(L, F, q, -0.46, -1)
       // the back of the raised head
       const bk = hd.slice(2).filter(([, z]: XY) => z > HD + 0.2); fpoly(D, F, [[c + 5.2, HD - 1], ...bk, [c - 5.2, HD - 1]], -0.4, -1)
       const ed: XY[] = [[c + 5.2, HD], ...bk, [c - 5.2, HD]]; for (let k = 0; k < ed.length - 1; k++) poly(D, [F.P(...ed[k], 0), F.P(...ed[k + 1], 0), F.P(...ed[k + 1], -0.4), F.P(...ed[k], -0.4)], [0, 0, 1])
@@ -177,7 +177,7 @@ export function buildHauptbahnhof(detail: boolean) {
     }
     const w = Math.min(b - 2.3, 7.4), zt = 14.1, sh = b > 7 ? (detail ? (() => { const h = 2.6, sp = zt - h; return [[c - w / 2, z0 + 1.2], [c + w / 2, z0 + 1.2], ...Array.from({ length: 9 }, (_: unknown, i: number): XY => { const a = (PI * i) / 8; return [c + (w / 2) * Math.cos(a), sp + h * Math.sin(a)] })] as XY[] })() : ([[c - w / 2, z0 + 1.2], [c + w / 2, z0 + 1.2], [c + w / 2, zt - 2.2], [c + w * 0.26, zt], [c - w * 0.26, zt], [c - w / 2, zt - 2.2]] as XY[])) : archShape(c, w, z0 + 1.2, zt - w / 2, detail ? 6 : 3)
     wall(D, F, [[s0, z0], [s1, z0], [s1, HD], [s0, HD]], [{ shape: sh, depth: 0.35, back: L }])
-    lights(F, sh, c, w, z0 + 1.2, zt, -0.35); if (detail) fpoly(L, F, sh, -0.42, -1)
+    lights(F, sh, c, w, z0 + 1.2, zt, -0.35); if (detail) fpoly(L, F, sh, -0.35, -1)
     if (detail) { const a = sh.slice(2), o = offsetLine(a, 0.3); for (let k = 0; k < a.length - 1; k++) fpoly(D, F, [a[k], o[k], o[k + 1], a[k + 1]], 0.12) }
   }
   function steelWall(F: Face, sOf: (x: number) => number, z0: number) {
@@ -243,7 +243,7 @@ export function buildHauptbahnhof(detail: boolean) {
     for (const [y, g] of [[N0, 1], [S0, -1]]) { const F = g > 0 ? face([111.8, y], [XM, y]) : face([XM, y], [111.8, y]); fpoly(S, F, [[0, DK], [F.L, DK], [F.L, 17.3], [0, 17.3]]); fbox(S, F, 0, F.L, 15.2, 17.3, -0.5, 0, 'bf') }
     for (const [a, b] of [[-38, -20.3], [-4, 14]]) { box(S, 53, 78, a, b, 15.2, 16.1); box(G, 53.4, 77.6, a + 0.4, b - 0.4, 16.1, 16.6); if (detail) { for (let i = 1; i < 5; i++) cap(D, rect(53.4 + i * 4.84 - 0.15, 53.4 + i * 4.84 + 0.15, a + 0.4, b - 0.4), 16.68); for (let y = a + 2.3; y < b - 1; y += 1.85) cap(D, rect(53.4, 77.6, y - 0.05, y + 0.05), 16.68) } else for (const i of [1, 2, 3]) cap(D, rect(53.4 + i * 6 - 0.2, 53.4 + i * 6 + 0.2, a + 0.4, b - 0.4), 16.68) }
     const vault = (part: Part, ax: 'x' | 'y', c: number, h: number, a: number, b: number, z0: number, z1: number, e = 0) => { const n = detail ? 10 : 5, p = Array.from({ length: n + 1 }, (_: unknown, i: number): XY => { const t = 0.35 + ((PI - 0.7) * i) / n; return [c - (h * Math.cos(t)) / Math.cos(0.35), z0 + ((z1 - z0) * (Math.sin(t) - Math.sin(0.35))) / (1 - Math.sin(0.35)) + e] }), nn = p.map(([q, z]: XY): V3 => { const d = (q - c) / h, u = unit([0, d * 0.8, 1]); void z; return ax === 'x' ? u : [u[1], 0, u[2]] }), v = (q: XY, s: number): V3 => (ax === 'x' ? [s, q[0], q[1]] : [q[0], s, q[1]]); strip(part, p.map((q: XY) => v(q, a)), p.map((q: XY) => v(q, b)), nn, nn); return p }
-    const nave = vault(D, 'x', -11.55, 7.7, XM, 88.6, 16.2, 19.6); { const F = face([XM, -3.85], [XM, -19.25]); fpoly(S, F, [[0, 15.2], [F.L, 15.2], ...nave.map(([y, z]: XY): XY => [-3.85 - y, z]).sort((a: XY, b: XY) => b[0] - a[0]).reverse().reverse()], 0.02) }
+    const nave = vault(D, 'x', -11.55, 7.7, XM, 88.6, 16.2, 19.6); for (const s of [-1, 1]) poly(D, [[XM, -11.55 + s * 7.7, 15.2], [53, -11.55 + s * 7.7, 15.2], [53, -11.55 + s * 7.7, 16.3], [XM, -11.55 + s * 7.7, 16.3]], [0, s, 0]); { const F = face([XM, -3.85], [XM, -19.25]); fpoly(S, F, [[0, 15.2], [F.L, 15.2], ...nave.map(([y, z]: XY): XY => [-3.85 - y, z]).sort((a: XY, b: XY) => b[0] - a[0]).reverse().reverse()], 0.02) }
     for (const y of [-3.85, -19.25]) { const F = y > -10 ? face([88.6, y], [XM, y]) : face([XM, y], [88.6, y]); fpoly(D, F, [[0, 15.2], [F.L, 15.2], [F.L, 16.2], [0, 16.2]]) }
     { const g = Array.from({ length: 7 }, (_: unknown, i: number): XY => { const y = -15.5 + (7.9 * i) / 6; return [y, lerpZ(nave.slice().sort((a: XY, b: XY) => a[0] - b[0]), y) + 0.12] }), nn = g.map(([y]: XY): V3 => unit([0, (y + 11.55) * 0.1, 1])); strip(G, g.map(([y, z]: XY): V3 => [54, y, z]), g.map(([y, z]: XY): V3 => [87, y, z]), nn, nn) }
     // the cross vaults either side of the crossing
@@ -289,8 +289,9 @@ export function buildHauptbahnhof(detail: boolean) {
     wall(S, F, [[0, 0], [2 * h, 0], [2 * h, 17], [0, 17]], [{ shape: arch, depth: 1, back: L }, { shape: dr, depth: 1, back: L }])
     if (detail) { for (const x of [-3.4, -1.7, 0, 1.7, 3.4]) fpoly(D, F, rectShape(c + x, 0.13, 5.9, sp + Math.sqrt(r * r - x * x) - 0.05), -0.92); for (const z of [7.4, 8.9, 10.4, 11.9, 13.4]) { const w = z > sp ? Math.sqrt(r * r - (z - sp) ** 2) : r; fpoly(D, F, rectShape(c, w * 2 - 0.05, z, z + 0.12), -0.92) } for (const x of [-3.1, -1.6, 0, 1.6, 3.1]) fpoly(D, F, rectShape(c + x, 0.16, 0, 4.6), -0.92) }
     else { for (const x of [-1.8, 1.8]) fpoly(D, F, rectShape(c + x, 0.25, 5.9, sp + 4.6), 0.14); fpoly(D, F, rectShape(c, r * 2, sp - 0.15, sp + 0.15), 0.14) }
-    const ring = (a: number, b: number, d: number, part: Part) => { const q = archShape(c, a * 2, sp, sp, detail ? 14 : 8).slice(2), o = archShape(c, b * 2, sp, sp, detail ? 14 : 8).slice(2); for (let k = 0; k < q.length - 1; k++) { fpoly(part, F, [q[k], o[k], o[k + 1], q[k + 1]], d); if (detail) poly(part, [F.P(...o[k], 0), F.P(...o[k + 1], 0), F.P(...o[k + 1], d), F.P(...o[k], d)], [0, F.t[1] * 0.1, 1]) } }
+    const ring = (a: number, b: number, d: number, part: Part) => { const q = archShape(c, a * 2, sp, sp, detail ? 14 : 8).slice(2), o = archShape(c, b * 2, sp, sp, detail ? 14 : 8).slice(2); for (let k = 0; k < q.length - 1; k++) { fpoly(part, F, [q[k], o[k], o[k + 1], q[k + 1]], d); if (detail) poly(part, [F.P(...o[k], 0), F.P(...o[k + 1], 0), F.P(...o[k + 1], d), F.P(...o[k], d)], [0, F.t[1] * (o[k][0] + o[k + 1][0] - 2 * c), o[k][1] + o[k + 1][1] - 2 * sp]) } }
     ring(r, 6.4, 0.12, S); if (detail) ring(6.4, 7.1, 0.25, S)
+    if (detail) for (const [a, d0, d1] of [[r, 0, 0.12], [6.4, 0.12, 0.25]]) { const q = archShape(c, a * 2, sp, sp, 14).slice(2); for (let k = 0; k < q.length - 1; k++) poly(S, [F.P(...q[k], d0), F.P(...q[k + 1], d0), F.P(...q[k + 1], d1), F.P(...q[k], d1)], [0, F.t[1] * (2 * c - q[k][0] - q[k + 1][0]), 2 * sp - q[k][1] - q[k + 1][1]]) }
     // corner pilasters with their caps, and the joints of the ashlar beside the arch
     for (const o of detail ? [-10.9, 10.9] : []) { fbox(S, F, c + o - 1.2, c + o + 1.2, 5.35, 15.4, 0, 0.22, 'b'); fbox(S, F, c + o - 1.35, c + o + 1.35, 15.4, 16, 0, 0.38, ''); for (const z of [7.4, 9.4, 11.4, 13.4]) fpoly(W, F, rectShape(c + o, 2.4, z, z + 0.07), 0.28) }
     if (detail) { run(S, [[PX, cy - h], [PX, cy - 5.1]], [[0, 4.6], [0.2, 4.7], [0.2, 5.15], [0, 5.3]], {}); run(S, [[PX, cy + 5.1], [PX, cy + h]], [[0, 4.6], [0.2, 4.7], [0.2, 5.15], [0, 5.3]], {}) }

@@ -476,7 +476,7 @@ function inscription(gold: Part, F: Frame, rows: Row[], w0: number, detail: bool
     const line = new Pen(); let u = 0
     for (const ch of text) { const g = glyph(ch); line.add(g.pen, u); u += g.w + (ch === ' ' ? 0.12 : 0.3) }
     u -= 0.3
-    strokes(gold, line.paths, { width: 0.2, depth: 0.025, place: (a: number, b: number, c: number) => F(((a - u / 2) * width) / u, v0 + b * h, w0 - 0.005 + c) })
+    strokes(gold, line.paths, { width: 0.2, depth: 0.05, place: (a: number, b: number, c: number) => F(((a - u / 2) * width) / u, v0 + b * h, w0 - 0.005 + c) })
   }
 }
 

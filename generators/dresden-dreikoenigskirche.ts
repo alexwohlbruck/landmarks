@@ -125,7 +125,7 @@ export function buildDreikoenigskirche(detail: boolean, log = false) {
     extrude(S, F, [...y(lo), ...y(hi).reverse()], 0, 0.5, { back: false })
     for (const g of [-1, 1]) { // lead cover behind the shoulders
       const a = c + g * 1.72, b = c + g * 0.62, e = c + g * 1.62
-      poly(D, [F.P(a, 15.02, 0.56), F.P(b, 15.42, 0.56), F.P(b, 15.62, 0), F.P(e, 15.55, 0)], [F.N[0], F.N[1], 1]); poly(D, [F.P(a, 15.02, 0.56), F.P(e, 15.55, 0), F.P(e, 14.95, 0)], [F.t[0] * g, F.t[1] * g, 0.1])
+      poly(D, [F.P(a, 15.02, 0.56), F.P(b, 15.42, 0.56), F.P(b, 15.62, 0), F.P(e, 15.55, 0)], [F.N[0], F.N[1], 1]); poly(D, [F.P(a, 15.02, 0.56), F.P(e, 15.55, 0), F.P(e, 14.95, 0)], [F.t[0] * g, F.t[1] * g, 0.1]); if (detail) poly(D, [F.P(b, 15.42, 0.56), F.P(b, 15.62, 0), F.P(b, 15.32, 0)], [-F.t[0] * g, -F.t[1] * g, 0])
       poly(D, [F.P(a, 15.02, 0.56), F.P(b, 15.42, 0.56), F.P(b, 15.32, 0.5), F.P(a, 14.92, 0.5)], F.N)
     }
   }
@@ -248,8 +248,8 @@ export function buildDreikoenigskirche(detail: boolean, log = false) {
     for (const h of [-1, 1]) {
       if (detail) { extrude(S, C, rk(h, 0, 0.24, wd - 0.35), -0.3, 0.55); extrude(S, C, rk(h, 0.22, 0.3, wd), -0.3, o) } else extrude(S, C, rk(h, 0, th, wd), -0.3, o + 0.03)
       const a = C.P(m, ap + th + 0.06, o + 0.06), c = C.P(m + h * (wd + 0.06), b + th + 0.06, o + 0.06), a1 = C.P(m, ap + th + 0.06, back), c1 = C.P(m + h * (wd + 0.06), b + th + 0.06, back)
-      poly(D, [a, c, c1, a1], [C.t[0] * h * 0.4, C.t[1] * h * 0.4, 1]); poly(D, [a, c, C.P(m + h * wd, b + th - 0.03, o + 0.02), C.P(m, ap + th - 0.03, o + 0.02)], C.N)
-      poly(D, [c, c1, C.P(m + h * wd, b, back), C.P(m + h * wd, b, o - 0.04)], [C.t[0] * h, C.t[1] * h, 0])
+      poly(D, [a, c, c1, a1], [C.t[0] * h * 0.4, C.t[1] * h * 0.4, 1]); poly(D, [a, c, C.P(m + h * wd, b + th - 0.03, o + 0.02), C.P(m, ap + th - 0.03, o + 0.02)], C.N); if (detail) poly(D, [a1, c1, C.P(m + h * wd, b, back), C.P(m, ap, back)], [-C.N[0], -C.N[1], 0])
+      poly(D, [c, c1, C.P(m + h * wd, b, back), C.P(m + h * wd, b, o - 0.04)], [C.t[0] * h, C.t[1] * h, 0]); if (detail) poly(D, [c, c1, C.P(m + h * wd, b, back), C.P(m + h * wd, b, o - 0.04)], [-C.t[0] * h, -C.t[1] * h, 0])
     }
     const LC = (s: number, z: number, d: number, a: number, q: number, c: number, part: Part = S) => lump(part, ...C.P(m + s, z, d), a, q, c, angle)
     if (e > 0) { // gilded rays round the triangle, two angels
@@ -307,7 +307,7 @@ export function buildDreikoenigskirche(detail: boolean, log = false) {
       wall(S, F, fr2, [win], 0.3); const r = fr2; for (let i = 1; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], ds = b[0] - a[0], dh = b[1] - a[1]; poly(S, [F.P(a[0], a[1], 0), F.P(b[0], b[1], 0), F.P(b[0], b[1], 0.3), F.P(a[0], a[1], 0.3)], [dh * F.t[0], dh * F.t[1], -ds]) }
       const top: XY[] = [[c + w / 2 + 0.2, z + h - rise - 0.18], ...seg(c, w + 0.1, z + h, rise, 0.08), [c - w / 2 - 0.2, z + h - rise - 0.18]]
       extrude(S, F, [...top, ...top.map(([s, t]: XY): XY => [s, t - 0.24]).reverse()], 0.2, 0.5, { back: false })
-      const lid = top.map(([s, t]: XY): XY => [c + (s - c) * 0.985, t - 0.05]); extrude(D, F, [...lid, ...lid.map(([s, t]: XY): XY => [s, t - 0.12]).reverse()], -len, 0.22, { back: false })
+      const lid = top.map(([s, t]: XY): XY => [c + (s - c) * 0.96, t - 0.05]); extrude(D, F, [...lid, ...lid.map(([s, t]: XY): XY => [s, t - 0.12]).reverse()], -len, 0.22, { back: false })
       bars(F, c, w * 0.56, z + 0.4, z + h - 0.5, 2, 4, 0.05, rise * 0.7, D, 0.07)
     }
     both((g: number) => {
@@ -356,8 +356,8 @@ export function buildDreikoenigskirche(detail: boolean, log = false) {
   const at = (u: number, v: number, k: number): XY => { let p: XY = [u, v]; for (let i = 0; i < k; i++) p = [-p[1], p[0]]; return [T[0] + p[0], T[1] + p[1]] } // turned k quarters
   const ccol = (part: Part, p: XY, r: number, z0: number, z1: number, h: number) => { // free column with a leafy capital
     if (!detail) { K.lathe(part, p[0], p[1], [[r, z0], [r * 0.9, z1 - h], [r * 1.35, z1]], 5, { top: false }); return }
-    lathe(part, p[0], p[1], [[r * 1.32, z0], [r * 1.32, z0 + 0.18], [r * 1.05, z0 + 0.36], [r, z0 + 0.6], [r * 0.87, z1 - h - 0.08], [r * 1.05, z1 - h], [r * 0.9, z1 - h + 0.1], [r * 1.12, z1 - h * 0.45], [r * 1.5, z1 - 0.16]], 8, { top: false })
-    lathe(part, p[0], p[1], [[r * 1.7, z1 - 0.16], [r * 1.7, z1]], 4, { bottom: true, ph: Math.PI / 4 })
+    lathe(part, p[0], p[1], [[r * 1.32, z0], [r * 1.32, z0 + 0.18], [r * 1.05, z0 + 0.36], [r, z0 + 0.6], [r * 0.87, z1 - h - 0.08], [r * 1.05, z1 - h], [r * 0.9, z1 - h + 0.1], [r * 1.12, z1 - h * 0.45], [r * 1.4, z1 - 0.16]], 8, { top: false })
+    lathe(part, p[0], p[1], [[r * 2, z1 - 0.16], [r * 2, z1]], 4, { bottom: true, ph: Math.PI / 4 })
   }
   const vase = (part: Part, p: XY, z: number, h: number, r: number) => lathe(part, p[0], p[1], detail ? [[r * 0.55, z], [r * 0.4, z + h * 0.1], [r * 1.0, z + h * 0.3], [r * 1.15, z + h * 0.36], [r * 0.7, z + h * 0.42], [r * 0.42, z + h * 0.5], [r * 0.5, z + h * 0.6], [r * 0.2, z + h * 0.82], [r * 0.25, z + h * 0.88], [0, z + h]] : [[r * 0.5, z], [r, z + h * 0.36], [r * 0.4, z + h * 0.55], [0, z + h]], detail ? 8 : 4, { bottom: true })
   const block = (part: Part, p: XY, w: number, z0: number, z1: number, rot = 0, top = true, bottom = false) => K.lathe(part, p[0], p[1], [[w * Math.SQRT1_2, z0], [w * Math.SQRT1_2, z1]], 4, { ph: Math.PI / 4 + rot, top, bottom })
@@ -415,7 +415,7 @@ export function buildDreikoenigskirche(detail: boolean, log = false) {
   for (let k = 0; k < 4; k++) {
     const part = k === 0 ? S : D
     for (const g of [-1, 1]) { ccol(part, at(5.6, g * 2.05, k), 0.44, 28.4, 36.9, 1.15); const p = at(5.6, g * 2.05, k); block(part, p, 1.2, 26.35, 28.4) }
-    { const a = at(5.45, -1.4, k), b = at(5.45, 1.4, k); K.balustrade(part, [a, b], 26.5, 1.75, { t: 0.4, postW: 0, pitch: 0.45, post: 3 }) }
+    { const a = at(5.45, -1.5, k), b = at(5.45, 1.5, k); K.balustrade(part, [a, b], 26.5, 1.75, { t: 0.4, postW: 0, pitch: 0.45, post: 3 }) }
     // Evangelists on their corner pedestals
     const ep = k === 0 || k === 3 ? S : D, d = Math.PI / 4 + (k * Math.PI) / 2, p = at(4.9, 4.9, k)
     block(ep, at(4.8, 4.8, k), 2.3, 26.35, 28.48, Math.PI / 4); block(ep, p, 1.25, 28.45, 29.85, Math.PI / 4, false); block(ep, p, 1.55, 29.85, 30.1, Math.PI / 4, true, !detail); if (detail) cap(ep, [0, 1, 2, 3].map((i: number): XY => { const a = d + Math.PI / 4 + (i * Math.PI) / 2; return [p[0] + 1.09 * Math.cos(a), p[1] + 1.09 * Math.sin(a)] }), 29.85, false)
@@ -506,11 +506,11 @@ export function buildDreikoenigskirche(detail: boolean, log = false) {
   })
   run(D, LR, detail ? [[0.35, 66.1], [0.35, 66.3], [0.1, 66.45], [0, 66.45]] : [[0.3, 66.1], [0, 66.5]], { closed: true })
   run(D, LR, detail ? [[0, 69.0], [0.15, 69.1], [0.6, 69.35], [0.6, 69.65], [-1.0, 69.85]] : [[0, 69.0], [0.55, 69.35], [0.55, 69.65], [-1.0, 69.85]], { closed: true })
-  for (let k = 0; k < 4; k++) { const p = at(1.62, 1.62, k); lathe(detail && k === 0 ? S : D, p[0], p[1], detail ? [[0.24, 69.6], [0.16, 70.0], [0.36, 70.4], [0.36, 70.75], [0.12, 71.15], [0.14, 71.35], [0, 72.0]] : [[0.24, 69.6], [0.34, 70.6], [0, 72.0]], detail ? 7 : 4) }
+  for (let k = 0; k < 4; k++) { const p = at(1.62, 1.62, k); lathe(detail && k === 0 ? S : D, p[0], p[1], detail ? [[0.24, 69.6], [0.16, 70.0], [0.36, 70.4], [0.36, 70.75], [0.12, 71.15], [0.14, 71.35], [0, 72.0]] : [[0.24, 69.6], [0.34, 70.6], [0, 72.0]], detail ? 6 : 4) }
   { const o = (a: number, c: number): XY[] => quad([[a, c], [c, a]]), b0 = o(1.42, 0.72), b1 = o(0.6, 0.32), z0 = 69.7, z1 = 80.8
     b0.forEach((a: XY, i: number) => { const j = (i + 1) % 8, F = face(a, b0[j]), v: V3[] = [[...a, z0], [...b0[j], z0], [...b1[j], z1], [...b1[i], z1]]; poly(D, v, [F.N[0], F.N[1], 0.08])
       if (detail && i % 2) { const g = (u: number, w: number): V3 => { const l = (p: V3, q: V3, t: number): V3 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t], x = l(l(v[0], v[1], u), l(v[3], v[2], u), w); return [x[0] + F.N[0] * 0.07, x[1] + F.N[1] * 0.07, x[2]] }
-        for (const [u0, u1] of [[0.0, 0.2], [0.8, 1.0]]) { poly(D, [g(u0, 0.02), g(u1, 0.02), g(u1, 0.98), g(u0, 0.98)], F.N); const e = u0 ? u0 : u1, q0 = g(e, 0.02), q1 = g(e, 0.98); poly(D, [q0, q1, [q1[0] - F.N[0] * 0.07, q1[1] - F.N[1] * 0.07, q1[2]], [q0[0] - F.N[0] * 0.07, q0[1] - F.N[1] * 0.07, q0[2]]], [F.t[0] * (u0 ? -1 : 1), F.t[1] * (u0 ? -1 : 1), 0]) }
+        for (const [u0, u1] of [[0.0, 0.2], [0.8, 1.0]]) { poly(D, [g(u0, 0.02), g(u1, 0.02), g(u1, 0.98), g(u0, 0.98)], F.N); for (const [e, h] of [[u0, -1], [u1, 1]]) { const q0 = g(e, 0.02), q1 = g(e, 0.98); poly(D, [q0, q1, [q1[0] - F.N[0] * 0.07, q1[1] - F.N[1] * 0.07, q1[2]], [q0[0] - F.N[0] * 0.07, q0[1] - F.N[1] * 0.07, q0[2]]], [F.t[0] * h, F.t[1] * h, 0]) } }
         for (let n = 0; n < 7; n++) if (rnd() < 0.55) { const w = 0.08 + n * 0.125; poly(F.o[0] > -0.5 ? S : D, [g(0.3, w), g(0.62, w), g(0.62, w + 0.06), g(0.3, w + 0.06)], F.N) } } })
     lathe(D, T[0], T[1], detail ? [[0.62, 80.55], [0.7, 80.75], [0.98, 80.95], [0.98, 81.15], [0.62, 81.35], [0.5, 81.75], [0.3, 82.0], [0.3, 82.75]] : [[0.62, 80.6], [0.98, 81.0], [0.5, 81.7], [0.3, 82.75]], detail ? 10 : 6, { bottom: true })
     lathe(G, T[0], T[1], Array.from({ length: (detail ? 8 : 4) + 1 }, (_: unknown, i: number, ar?: unknown): XY => { void ar; const n = detail ? 8 : 4, a = -Math.PI / 2 + (Math.PI * i) / n; return [i % n ? 0.88 * Math.cos(a) : 0, 83.6 + 0.92 * Math.sin(a)] }), detail ? 14 : 7)

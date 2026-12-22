@@ -248,7 +248,7 @@ export function build(hi: boolean) {
     slab(M, L0 + 0.9, L1 - 0.9, 0.08, 0.6, 3.4, 3.62)
     slab(M, L0 + 1, L1 - 1, 0.1, 0.25, 0.8, 3.45)
     const nd = hi ? 4 : 2, pd = (L1 - L0 - 5) / nd
-    for (let i = 0; i < nd; i++) for (const [a, b, z0, z1] of [[0.05, 0.13, 0.85, 3], [pd - 0.13, pd - 0.05, 0.85, 3], [0.13, pd - 0.13, 2.9, 3], [0.13, pd - 0.13, 0.85, 1]]) if (hi || z0 < 1) slab(S, L0 + 2.5 + i * pd + a, L0 + 2.5 + i * pd + b, 0.2, 0.34, z0, z1)
+    for (let i = 0; i < nd; i++) for (const [a, b, z0, z1] of [[0.05, 0.13, 0.96, 3], [pd - 0.13, pd - 0.05, 0.96, 3], [0.13, pd - 0.13, 2.9, 3], [0.13, pd - 0.13, 0.96, 1.1]]) if (hi || z0 < 1) slab(S, L0 + 2.5 + i * pd + a, L0 + 2.5 + i * pd + b, 0.2, 0.34, z0, z1)
   }
   // low glazed box beside the smaller block
   {
@@ -272,7 +272,7 @@ export function build(hi: boolean) {
   poly(C, [[CC[0], AY, 5.9], [XA, AY, 5.9], [XA, AY, 12.1], [CC[0], AY, 12.1]], [0, -1, 0])
   poly(C, [[CC[0], AY, GF], [-13.6, AY, GF], [-13.6, AY, 5.9], [CC[0], AY, 5.9]], [0, -1, 0])
   poly(C, [[CC[0], AY, GF], [CL[0], CL[1], GF], [-13.6, CL[1], GF], [-13.6, AY, GF]], [0, 0, -1])
-  poly(C, [[-14, -18.4, 5.9], [4, -18.4, 5.9], [4, -13.4, 5.9], [-14, -13.4, 5.9]], [0, 0, -1])
+  for (const s of [-1, 1]) poly(C, [[-14, -18.4, 5.9], [4, -18.4, 5.9], [4, -13.4, 5.9], [-14, -13.4, 5.9]], [0, 0, s])
   poly(C, [[-13.6, AY, GF], [-13.6, -13.4, GF], [-13.6, -13.4, 5.9], [-13.6, AY, 5.9]], [1, 0, 0])
   {
     // glazed ground floor, south-west and street side
@@ -308,7 +308,7 @@ export function build(hi: boolean) {
   box(S, -25, 2.2, -15.2, -2, DA - 0.05, DA + 0.14, 'nsewt')
   const plant = (x0: number, x1: number, y0: number, y1: number, h: number) => {
     box(S, x0, x1, y0, y1, DA, DA + h, 'nsewt')
-    if (hi) for (let k = 0; k < 6; k++) { const z = DA + 0.15 + ((h - 0.35) * k) / 6; for (const [a, b, n] of [[[x0, y0, z], [x1, y0, z], [0, -1, 0]], [[x1, y0, z], [x1, y1, z], [1, 0, 0]], [[x0, y0, z], [x0, y1, z], [-1, 0, 0]], [[x0, y1, z], [x1, y1, z], [0, 1, 0]]] as Array<[V3, V3, V3]>) rib(M, a, b, n, 0.14, 0.07) }
+    if (hi) for (let k = 0; k < 6; k++) { const z = DA + 0.15 + ((h - 0.35) * k) / 6; for (const [a, b, n] of [[[x0, y0, z], [x1, y0, z], [0, -1, 0]], [[x1, y0, z], [x1, y1, z], [1, 0, 0]], [[x0, y0, z], [x0, y1, z], [-1, 0, 0]], [[x0, y1, z], [x1, y1, z], [0, 1, 0]]] as Array<[V3, V3, V3]>) { const e = 0.04 / Math.hypot(b[0] - a[0], b[1] - a[1]); rib(M, mix(a, b, e), mix(b, a, e), n, 0.14, 0.07) } }
   }
   plant(-36.2, -33, -15, -10.4, 2.1); plant(-31, -27.6, -3.6, -1.2, 1.7); box(S, -28.3, -26, -14, -10.6, DA, DA + 1, 'nsewt')
   for (const x of [-15.4, -6.6]) {
@@ -332,7 +332,7 @@ export function build(hi: boolean) {
   cast([XB, BY, ZB], [XA, BY, ZB], [XA, BY, top(XA)], [XB, BY, top(XB)], [0, 1, 0], [0.35, 0.7, 0.94], 10)
   poly(C, [[XA, AY, Z0], [XA, BY, Z0], [XA, BY, ZB], [XA, AY, ZB]], [-1, 0, 0])
   cast([XC, BY, Z0], [XA, BY, Z0], [XA, BY, ZB], [XC, BY, ZB], [0, 1, 0], [0.45, 0.8], 9)
-  poly(C, rim([[XA - 0.36, AY, top(XA)], [XB, AY, top(XB)], [XB, BY, top(XB)], [XA - 0.36, BY, top(XA)]], 0.35, 0.35, [3]), [0, 0, 1])
+  poly(C, rim([[XA - 0.36, AY, top(XA - 0.36)], [XB, AY, top(XB)], [XB, BY, top(XB)], [XA - 0.36, BY, top(XA - 0.36)]], 0.35, 0.35, [3]), [0, 0, 1])
 
   // ---------------------------------------------------------------- mesh screens
   const T = 0.14
@@ -425,8 +425,8 @@ export function build(hi: boolean) {
     box(S, XC, X1 - 0.09, -3.1, -2.92, 5.65, 7.1)
     const n = hi ? 12 : 4, st: XY[] = []
     for (let i = 0; i <= n; i++) { const y = -14.6 + (8.4 * i) / n, z = 1.2 + (4.4 * i) / n; if (i) st.push([y - 8.4 / n, z]); st.push([y, z]) }
-    extrude(C, [[-15, Z0], [-15, 1.2], ...st, [-3.1, 5.6], [-3.1, 5.32], [-6, 5.32], [-12.8, Z0]], (q: XY): V3 => [XC, q[0], q[1]], (q: XY): V3 => [X0 - 0.02, q[0], q[1]])
-    extrude(C, [[-3.1, 5.6], [-5.1, 5.6], [-10.6, 8.3], [-13.4, 9.5], [-14.2, 9.5], [-14.2, 9.25], [-10.6, 8], [-5.1, 5.32], [-3.1, 5.32]], (q: XY): V3 => [X0 + 0.02, q[0], q[1]], (q: XY): V3 => [X1, q[0], q[1]])
+    extrude(C, [[-15, Z0], [-15, 1.2], ...st, [-3.1, 5.6], [-3.1, 5.32], [-6, 5.32], [-12.8, Z0]], (q: XY): V3 => [XC, q[0], q[1]], (q: XY): V3 => [X0 - 0.05, q[0], q[1]])
+    extrude(C, [[-3.1, 5.6], [-5.1, 5.6], [-10.6, 8.3], [-13.4, 9.5], [-14.2, 9.5], [-14.2, 9.25], [-10.6, 8], [-5.1, 5.32], [-3.1, 5.32]], (q: XY): V3 => [X0 + 0.05, q[0], q[1]], (q: XY): V3 => [X1 - 0.05, q[0], q[1]])
     // street side, rising behind the screen
     const sd: XY[] = [[30.3, 1.1], [30.3, 4.3], [25.2, 5.8], [17.5, 9.5], [17.5, 8], [24.4, 4.2], [28.6, 1.1]]
     extrude(S, sd, (q: XY): V3 => [q[0], -18.9, q[1]], (q: XY): V3 => [q[0], -18.72, q[1]])

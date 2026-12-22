@@ -97,7 +97,7 @@ export function build(hi: boolean) {
       } else if (i === 5) { const m: XY = [XH, -32.7]; curtain(a, m, TER, top, rows, hi ? 2.7 : 9, o); curtain(m, b, TER, top, hi ? storeys : [16.4], 12, o) }
       else if (i === 3 || i === 8) { // the outer wings end in glass, with a closed strip where they meet the inner ones
         const m = i === 3 ? lerp(a, b, 0.79) : lerp(a, b, 0.2), [c, d, e, f] = i === 3 ? [a, m, m, b] : [m, b, a, m]
-        curtain(c, d, z0, top, rows, hi ? 2.95 : 12, o); pane(A, e, f, z0, top, o); pane(A, e, f, z0, top - 0.1, [-o[0], -o[1]], 0.1)
+        curtain(c, d, z0, top, rows, hi ? 2.95 : 12, o); pane(A, e, f, z0, top - 0.05, o); pane(A, e, f, z0, top - 0.05, [-o[0], -o[1]], 0.1)
       } else curtain(a, b, z0, top, rows, hi ? 2.95 : 12, o)
       pane(i === 1 ? D : A, a, b, G, inHall || i === 5 ? TER : z0, o)
       // the opaque middle, and the floors that stop just behind the glass
@@ -120,8 +120,8 @@ export function build(hi: boolean) {
     // roofs
     flat(A, [[X0, Y1], [X1, Y1], [X1, Y0], [XR, Y0], [XR, YS], [X0, YS]], 29.45, 1)
     flat(A, [[XB, YS], [XR, YS], [XR, YB], [XH, YB], [XH, YH], [XB, YH]], 25.2, 1)
-    pane(A, [XB, YS], [XR, YS], 25.2, 29.5, [0, -1]); pane(A, [XR, YS], [XR, YB], 25.2, 29.5, [-1, 0])
-    pane(D, [XB, YS], [XR + 0.1, YS], 25.2, 29.3, [0, 1], 0.1); pane(D, [XR, YS + 0.1], [XR, YB + 0.1], 25.2, 29.3, [1, 0], 0.1) // their inner faces, seen through the end glass
+    pane(A, [XB, YS], [XR, YS], 25.2, 29.45, [0, -1]); pane(A, [XR, YS], [XR, YB], 25.2, 29.45, [-1, 0])
+    pane(D, [XB, YS], [XR + 0.1, YS], 25.2, 29.45, [0, 1], 0.1); pane(D, [XR, YS + 0.1], [XR, YB + 0.1], 25.2, 29.45, [1, 0], 0.1) // their inner faces, seen through the end glass
     flat(A, [[XB, YS], [XR, YS], [XR, YS + 3.4], [XB, YS + 3.4]], 29.3, -1); flat(A, [[XR, YB], [XR + 3.4, YB], [XR + 3.4, YS + 3.4], [XR, YS + 3.4]], 29.3, -1)
     // the vaulted lantern: clerestory and low vault round the corner
     const V: [number, number][] = [[-8.7, 28.2], [-5.4, 28.95], [0, 29.3], [5.4, 28.95], [8.7, 28.2]], C: XY = [17, 54.2], E: XY = [-71, 54.2], S: XY = [17, -34.6]
@@ -289,7 +289,7 @@ export function build(hi: boolean) {
         // edges, so that the pane is not a loose sheet
         if (hi && m === N && (i - Math.round(d0 / st)) % 2) bar(A, nx((i + 1) * st), p((i + 1) * st, zb, 0.06), 0.12)
       }
-      if (hi) { const a = Math.round(d0 / st), b = Math.round(d1 / st); for (const z of [za, zb]) for (let i = a; i < b; i++) bar(A, p(i * st, z, 0.05), p((i + 1) * st, z, 0.05), 0.12); bar(A, p(a * st, za, 0.05), p(a * st, zb, 0.05), 0.12) }
+      if (hi) { const a = Math.round(d0 / st), b = Math.round(d1 / st); for (const z of [za, zb]) for (let i = a; i < b; i++) bar(A, p(i * st, z, 0.08), p((i + 1) * st, z, 0.08), 0.12); bar(A, p(a * st, za, 0.08), p(a * st, zb, 0.08), 0.12) }
     }
     band(153, 279, 18.7, 21.3, N); band(153, 198, 14.2, 16.4, N); band(288, 306, 14.0, 16.2, N); band(216, 252, TER + 0.05, 11.4, W)
   }

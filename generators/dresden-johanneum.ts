@@ -205,7 +205,7 @@ export function build(detail: boolean) {
     const niche: Win = { s: ns, w: 1.5, h0: z0, h1: 13.35, head: 'arch' }
     wall(P, F, rectShape(F.L / 2, F.L, ST[1] - 0.1, CO[0] + 0.2), [...cs.map(bw), ...cs.flatMap(pair)].map((o: Win): Open => ({ shape: shape(o), depth: 0.3, back: G })).concat(hi ? [{ shape: shape(niche), depth: 0.6, back: P }] : []))
     cs.forEach((s: number, i: number) => sideTrim(F, s, bw(s), i === 7 || i === 9 ? 0 : east ? 5.22 : -5.22))
-    { const p = pt(F, ns, -0.05); if (hi) { statue(P, p[0], p[1], z0 + 0.35, 2.85, rotO(F), {}); sbox(P, F, ns - 0.95, ns + 0.95, z0 - 0.75, z0, 0, 0.5); blob(P, F, ns, z0 - 0.95, 0.6, 0.65, 0.5, 8, 4); band(P, F, ns, 1.5, 12.6, 0.24, 0.14, 8); blob(P, F, ns, 13.75, 0.7, 0.45, 0.35, 8, 4) } else { fpoly(S, F, archShape(ns, 1.5, z0, 12.6, 4), 0.08); statue(P, pt(F, ns, 0.35)[0], pt(F, ns, 0.35)[1], z0 + 0.3, 2.9, rotO(F), {}) } }
+    { const p = pt(F, ns, -0.05); if (hi) { statue(P, p[0], p[1], z0 - 0.02, 3.0, rotO(F), {}); sbox(P, F, ns - 0.95, ns + 0.95, z0 - 0.75, z0, 0, 0.5); blob(P, F, ns, z0 - 0.95, 0.6, 0.5, 0.42, 8, 4); band(P, F, ns, 1.5, 12.6, 0.24, 0.14, 8); blob(P, F, ns, 13.75, 0.7, 0.45, 0.35, 8, 4) } else { fpoly(S, F, archShape(ns, 1.5, z0, 12.6, 4), 0.08); statue(P, pt(F, ns, 0.35)[0], pt(F, ns, 0.35)[1], z0 - 0.02, 3.0, rotO(F), {}) } }
     fpoly(S, F, discShape(ns, 5.25, 0.72, hi ? 14 : 6), 0.1); if (hi) { blob(S, off(F, 0.1), ns, 5.25, 0.36, 0.48, 0.25, 8, 4); sbox(P, F, ns - 1.0, ns + 1.0, 3.95, 4.15, 0, 0.25); sbox(P, F, ns - 1.35, ns + 1.35, 15.2, 18.1, 0, 0.09); extrude(P, F, discShape(ns, 16.7, 0.7, 12), 0.09, 0.2, { back: false }); for (const q of [-1, 1]) { panel(F, ns + q * 2.15 - 0.45, ns + q * 2.15 + 0.45, 9.2, 14.4) } const cn = at(-27.3); panel(F, cn - 1.4, cn + 1.4, 9.2, 14.4); panel(F, cn - 1.4, cn + 1.4, 15.4, 18.1) }
     for (const y of [-25.35, -19.1, 25.75]) sbox(D, F, at(y) - 0.08, at(y) + 0.08, PL - 0.15, CO[0] + 0.1, 0.02, 0.33, 'kt')
     if (hi) { for (const y of [-25.0, -19.5]) sbox(P, F, at(y) - 0.12, at(y) + 0.12, 8.1, 18.5, 0, 0.1) }
@@ -365,12 +365,12 @@ export function build(detail: boolean) {
       const u0 = Math.min(...loc.map((v: [number, V3]) => v[0])), u1 = Math.max(...loc.map((v: [number, V3]) => v[0])), n = Math.round((u1 - u0) / 2.6)
       for (let i = 1; i < n; i++) { const u = u0 + ((u1 - u0) * i) / n, hit: V3[] = []; loc.forEach(([s, p]: [number, V3], j: number) => { const [s2, p2] = loc[(j + 1) % loc.length]; if ((s - u) * (s2 - u) < 0) { const f = (u - s) / (s2 - s); hit.push([p[0] + (p2[0] - p[0]) * f, p[1] + (p2[1] - p[1]) * f, p[2] + (p2[2] - p[2]) * f + 0.03]) } }); if (hit.length === 2) limb(R, hit[0], hit[1], 0.075, 0.075, 3) }
     }
-    if (hi) for (let i = 0; i < 4; i++) limb(R, at(r[i], RZ + 0.03), at(r[(i + 1) % 4], RZ + 0.03), 0.14, 0.14, 4)
+    if (hi) for (let i = 0; i < 4; i++) limb(R, at(r[i], RZ + 0.03), at(r[(i + 1) % 4], RZ + 0.03), 0.14, 0.14, 3)
     // the court: walls with paired windows above the glazed hall
     h.forEach((a: XY, i: number) => {
       const F = face(h[(i + 1) % h.length], a), n = Math.floor(F.L / 4.2), cs = Array.from({ length: n }, (_: unknown, k: number) => ((k + 0.5) * F.L) / n)
       fpoly(P, F, rectShape(F.L / 2, F.L, 15.4, ez)); for (const s of cs) for (const q of [-0.62, 0.62]) fpoly(G, F, rectShape(s + q, 0.95, 17.5, 19.6), 0.08)
-      run(R, [pt(F, 0, 0), pt(F, F.L, 0)], [[0, ez - 0.35], [0.22, ez - 0.2], [0.22, ez + 0.1], [-0.1, ez + 0.13]])
+      run(R, [pt(F, 0, 0), pt(F, F.L, 0)], [[0, ez - 0.35], [0.22, ez - 0.2], [0.22, ez + 0.1], [-0.1, ez + 0.13], [-0.12, ez - 0.2]])
     })
     const e = 16.3, m0: V3 = [0.2, -7.0, 17.35], m1: V3 = [0.2, 12.8, 17.35], w = (p: XY): V3 => [p[0], p[1], e]
     poly(G, [w(h[3]), w(h[4]), m1, m0], up); poly(G, [w(h[5]), w(h[0]), m0, m1], up); poly(G, [w(h[1]), w(h[2]), m0], up); poly(G, [w(h[2]), w(h[3]), m0], up); poly(G, [w(h[0]), w(h[1]), m0], up)

@@ -100,7 +100,7 @@ export function buildMuseum(detail: boolean, log = false) {
     poly(S, [H.P(0, 15.7, 0), H.P(L, 15.7, 0), H.P(L, 16.15, 0), H.P(m, 18.25, 0), H.P(0, 16.15, 0)], H.N); { const Q = face(g > 0 ? [PI, Y0] : [-PO, Y0], g > 0 ? [PO, Y0] : [-PI, Y0]); quad(S, Q, 0, L, 15.5, 16.95, 0) }
     for (const e of [-1, 1]) { const p = (s: number, z: number): XY => [m + e * s, z]; K.extrude(S, H, [p(m + 0.55, 15.75), p(0, 17.95), p(0, 18.4), p(m + 0.55, 16.2)], -0.3, 0.6) }
     if (detail) { lump(S, ...H.P(m, 16.75, 0.05), 0.95, 0.2, 0.32, 0, 7); lump(S, ...H.P(m + 0.7, 17.15, 0.05), 0.35, 0.18, 0.4, 0, 6); for (const s of [-0.6, 0.7]) lump(S, ...H.P(m + s, 16.4, 0.05), 0.14, 0.12, 0.4, 0, 5) }
-    for (const e of [-1, 1]) { const xe = g * 47.62 + e * (L / 2 + 0.5), xm = g * 47.62; roofQ(Z, [[xe, YP - 0.55, 16.18], [xe, -25.5, 16.18], [xm, -20.5, 18.38], [xm, YP - 0.55, 18.38]]) }
+    for (const e of [-1, 1]) { const xe = g * 47.62 + e * (L / 2 + 0.5), xm = g * 47.62; roofQ(Z, [[xe, YP + 0.31, 16.18], [xe, -25.5, 16.18], [xm, -20.5, 18.38], [xm, YP + 0.31, 18.38]]); poly(Z, [[xe, YP + 0.31, 16.18], [xe, -25.5, 16.18], [xe - e * 0.6, -25.5, 16.18], [xe - e * 0.6, YP + 0.31, 16.18]], [0, 0, -1]) }
   }
   const cw = axes((PI - CX) / 2, 5, 4.82), cp5 = between(cw, PI - CX, 0.6)
   front([CX, Y0], [PI, Y0], cw, { pil: cp5 }); front([-PI, Y0], [-CX, Y0], cw, { pil: [cp5[0], cp5[4], cp5[5]], seg: 1, skip: [[1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 1], [3, 2]] })
@@ -118,7 +118,7 @@ export function buildMuseum(detail: boolean, log = false) {
   run(S, open, detail ? [[-0.03, 14.4], [0.22, 14.5], [0.22, 14.85], [0.42, 15.05], [0.8, 15.4], [0.85, 15.75], [-0.05, 15.85]] : [[-0.03, 14.7], [0.85, 15.4], [0.85, 15.75], [-0.05, 15.85]])
   if (detail) { run(S, open, [[0.18, 0], [0.18, 0.85], [-0.03, 0.95]]); run(S, ring, [[-0.03, 7.1], [0.12, 7.2], [-0.03, 7.32]], { closed: true }) }
   // eaves lip: not across the pediments
-  for (const l of [[[10.3, -32.3], ring[7], ring[8], ring[13], ring[14], ring[15], ring[16], ring[17], ring[18], ring[19], ring[0], ring[5], ring[6], [-10.3, -32.3]]] as XY[][]) run(Z, l, detail ? [[-0.02, 16.7], [0.22, 16.75], [0.22, 17.0], [-0.5, 17.1]] : [[-0.02, 16.7], [0.22, 17.0], [-0.5, 17.1]], { ends: false })
+  for (const l of [[[10.3, -32.3], ring[7], ring[8], ring[13], ring[14], ring[15], ring[16], ring[17], ring[18], ring[19], ring[0], ring[5], ring[6], [-10.3, -32.3]]] as XY[][]) run(Z, l, detail ? [[-0.02, 16.7], [0.22, 16.75], [0.22, 17.0], [-0.5, 17.1], [-0.5, 16.9]] : [[-0.02, 16.7], [0.22, 17.0], [-0.5, 17.1], [-0.5, 16.9]], { ends: false })
   // roofs: ridges meeting at the corners of the U
   const RX = 47.65, RY = -14.2, e0 = 16.95
   roofQ(Z, [[-WI, Y0, e0], [WI, Y0, e0], [RX, RY, RIDGE], [-RX, RY, RIDGE]]); roofQ(Z, [[-WI, YI, e0], [-RX, RY, RIDGE], [RX, RY, RIDGE], [WI, YI, e0]])
@@ -127,6 +127,7 @@ export function buildMuseum(detail: boolean, log = false) {
     roofQ(Z, [[g * WI, YB, e0], [g * X, YB, e0], [g * RX, 26.7, RIDGE]]); roofQ(Z, [[g * X, Y0, e0], [g * WI, Y0, e0], [g * RX, RY, RIDGE]])
     if (detail) for (const y of [-6, 4, 13, 22]) { K.box(Z, g * RX + 2.2, g * RX + 3.1, y - 0.45, y + 0.45, 19, 20.5, 'b'); K.box(D, g * RX - 6.6, g * RX - 5.7, y + 2.6, y + 3.8, 18.2, 19.0, 'b') }
   }
+  for (const [x0, x1, y] of [[-CX, -10.3, -32.3], [10.3, CX, -32.3], [-10.3, 10.3, -30.2]]) cap(Z, [[x0, y], [x1, y], [x1, Y0], [x0, Y0]], e0) // the projecting middle, round its attic
   mark('cornices and roofs')
 
   // ----- the triumphal middle
@@ -232,7 +233,7 @@ export function buildMuseum(detail: boolean, log = false) {
   { // the plastered stair block between the arms
     const N1: XY = [9.9, 24.6], H = face(N1, B4), V = face(G1, N1)
     rectW(S, H, 0, H.L, 0, 16.85, [arched(H, 3.4, 1.5, [0.4, 4.0], D), sq(3.4, 1.5, I[0], I[1], 0.35), sq(11.2, 1.5, I[0], I[1], 0.35)]); rectW(S, V, 0, V.L, 0, 16.85); { const t = 1 - 16.8 / hp(...BE); poly(M, [[...BE, 16.8], top(BE), [BE[0] + (G1[0] - BE[0]) * t, BE[1] + (G1[1] - BE[1]) * t, 16.8]], [-1, -0.3, 0]); const U = face(BE, G1); rectW(S, U, 0, U.L, 0, 16.85) }
-    run(S, [BE, G1, N1, B4], detail ? [[-0.03, 15.9], [0.3, 16.3], [0.3, 16.9], [-0.3, 16.95]] : [[-0.03, 16.0], [0.3, 16.9], [-0.3, 16.95]], { ends: false }); if (detail) run(S, [G1, N1, B4], bp(BAND, BAND + 0.35, 0.2), { ends: false })
+    run(S, [BE, G1, N1, B4], detail ? [[-0.03, 15.9], [0.3, 16.3], [0.3, 16.9], [-0.3, 16.95], [-0.3, 16.75]] : [[-0.03, 16.0], [0.3, 16.9], [-0.3, 16.95], [-0.3, 16.75]], { ends: false }); if (detail) run(S, [G1, N1, B4], bp(BAND, BAND + 0.35, 0.2), { ends: false })
     flat(Z, [B4, NO, BE, G1, N1], () => 16.8); K.box(D, -5, 5, 7.9, 11, 16.8, 19.6, 'b')
   }
   mark('wedge')

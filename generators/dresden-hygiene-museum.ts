@@ -216,9 +216,10 @@ export function build(hi: boolean) {
     const xw = m < 0 ? X0 : X1, x = xw + m * 1.6, y0 = -4.5, y1 = 9.45
     const F = m < 0 ? face([x, y1], [x, y0]) : face([x, y0], [x, y1])
     strip(P, F, 10.7, 16.3); kit.fpoly(L, F, [[0, 16.3], [F.L, 16.3], [F.L, 18.3], [0, 18.3]])
-    strip(P, m < 0 ? face([x, y0], [xw, y0]) : face([xw, y0], [x, y0]), 10.7, 18.3)
+    strip(P, m < 0 ? face([x, y0], [xw, y0]) : face([xw, y0], [x, y0]), 10.7, 18.3); strip(P, m < 0 ? face([xw, y1], [x, y1]) : face([x, y1], [xw, y1]), 10.7, 18.3)
+    kit.cap(Z, rect(Math.min(x, xw), Math.max(x, xw), y0, y1), 18.3)
     kit.cap(P, rect(Math.min(x, xw), Math.max(x, xw), y0, y1), 10.7, false) // it hangs over the side courts
-    const n = hi ? 12 : 5; for (let i = 0; i <= n; i++) { const s = Math.min(F.L - 0.05, Math.max(0.05, (i * F.L) / n)); kit.fbox(Z, F, s - 0.05, s + 0.05, 16.3, 18.3, 0, 0.1, 'ktb') }
+    const n = hi ? 12 : 5; for (let i = 0; i <= n; i++) { const s = Math.min(F.L - 0.05, Math.max(0.05, (i * F.L) / n)); kit.fbox(Z, F, s - 0.05, s + 0.05, 16.3, 18.3, 0, 0.1, 'k') }
     box(Z, Math.min(xw - m * 0.3, x + m * 0.4), Math.max(xw - m * 0.3, x + m * 0.4), y0 - 2.4, 9.32, 18.24, 18.55, '')
   }
 
@@ -303,7 +304,7 @@ export function build(hi: boolean) {
     for (let k = 1; k < ns; k++) box(S, IL, 13.5, 50.6 + (3 * (k - 1)) / (ns - 1), 50.6 + (3 * k) / (ns - 1), 0, 2.95 - (1.75 * k) / ns, 'bf')
     box(P, IL, IR, 86.6, YI + 0.1, 0, 4.75, 'bk'); box(P, -5, 10, 86.4, YI + 0.1, 4, 10, 'bk'); kit.cap(Z, rect(-4.7, 9.7, 86.7, YI), 10.07)
     kit.fpoly(L, face([10, 86.6], [IR, 86.6]), rectShape(7.95, 14, 1.8, 4.1), 0.07); kit.fpoly(L, face([IL, 86.6], [-5, 86.6]), rectShape(8.5, 15, 1.8, 4.1), 0.07); kit.fpoly(L, face([-5, 86.4], [10, 86.4]), rectShape(7.5, 13.4, 5.4, 9.3), 0.07)
-    if (hi) { const E = face([-5, 86.4], [10, 86.4]); for (let k = 0; k <= 10; k++) kit.fbox(Z, E, 0.8 + k * 1.34 - 0.05, 0.8 + k * 1.34 + 0.05, 5.4, 9.3, 0.07, 0.16, 'ktb') }
+    if (hi) { const E = face([-5, 86.4], [10, 86.4]); for (let k = 0; k <= 10; k++) kit.fbox(Z, E, 0.8 + k * 1.34 - 0.05, 0.8 + k * 1.34 + 0.05, 5.4, 9.3, 0.07, 0.16, 'k') }
   }
 
   // ---------------------------------------------------------------- sign tower in the forecourt
