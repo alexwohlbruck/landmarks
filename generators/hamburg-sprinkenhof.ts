@@ -22,7 +22,10 @@
  *    south and north wings, four stair houses at the court's corners, two
  *    dark cooler rows; the court's half-round stair on the south side.
  * 3. The two Springeltwiete passages through the cube's south and north
- *    wings, two storeys high, under flat canopies, pale below.
+ *    wings, two storeys high, under flat canopies, pale below. They lie
+ *    askew, parallel to the court's long walls, on the lanes OSM draws
+ *    (way/649121670, 649121669, 649715790, 24409012), 8 m wide: so each
+ *    ends in a corner of the court, as the paving in the orthophotos does.
  * 4. The east wing (Innenbehörde): a long quarter-round sweep from
  *    Burchardstrasse into Johanniswall, a storey lower; a round-headed
  *    window row, a ledge with a railing over it, and a set-back attic with
@@ -45,14 +48,16 @@
  *
  * LIFT = 4 m. The map's ground stands 5 to 6 m high on Johanniswall and only
  * 0.5 to 3 m on Burchardstrasse, so the house is built level from a street
- * datum 4 m above y = 0 and its walls run straight on down. At 3 m 31 panels
- * are buried, at 4 m 11, at 5 m 1; 4 m keeps the bare brick under the south
- * shops to 3.5 m at its worst. Still hidden: the lower half at most of the
- * shop windows on Johanniswall, the lowest 0.4 m of door 6 on Altstaedter
- * Strasse (ground 4.4 m) and 0.2 to 0.6 m of the porch's arches. The arches
- * start 1 m above the datum because they stand up a flight of steps in the
- * photo "Johanniswall"; the steps themselves are not drawn. All heights below
- * and in the code are above the street datum.
+ * datum 4 m above y = 0 and its walls run straight on down. The real street
+ * climbs too, about 4 m from Burchardstrasse to the north-east corner (DGM1),
+ * so the shop sills, door 6 and the porch's arches rise with it: 0.5 m over
+ * the datum in the south, 2.2 m at the north-east corner. Nothing is under the
+ * drawn ground, and the bare brick under the south shops is 3.5 m at its
+ * worst. Two steps lead to a door here in the photo "3386" (number 6); at
+ * Burchardstrasse 8 the drawn street lies 2.6 m under the door, so its steps
+ * run on down to it: that length is the terrain's, not the building's. The
+ * covered way in at the east wing runs down to the ground as well. All
+ * heights below and in the code are above the street datum.
  *
  * Sources
  * - OSM (c) OpenStreetMap contributors, ODbL: the outlines way/59496121,
@@ -66,6 +71,7 @@
  *   three parts, 35.09 m (central cube, DEHHALKAJ00011px), 32.75 m (west
  *   part, DEHHALKAJ000122h), 35.32 m (east wing, DEHHALKAJ0000zFv). Only
  *   those numbers are used, not the model's shape.
+ * - DGM1 Hamburg, LGV, dl-de/by-2-0: the real street heights.
  * - LGV Hamburg true orthophoto 2024, 20 cm (DOP Zeitreihe belaubt),
  *   dl-de/by-2-0: plan, roof colours, the setback line on the cube, the
  *   glass roof, the round tower and the half-round stair.
@@ -146,7 +152,7 @@
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { type XY, area, earcut, ccw, pointIn, clip, offset, untangle, cap, wall, along, panel, archPanel, rib, poly, bays } from './hamburg-chilehaus'
+import { type XY, area, earcut, ccw, pointIn, clip, offset, untangle, cap, wall, along, panel, archPanel, rib, poly, bays, stair } from './hamburg-chilehaus'
 
 // ===== Plan (OSM, local metres) ==========================================
 const OSM: Record<string, XY[]> = {
@@ -183,8 +189,8 @@ const STRIP_END: XY = [-11.9, -1.3]      // and where it ends
  * The map's ground has a false hump here: 5 to 6 m on Johanniswall, 4 to
  * 4.7 m on Altstaedter Strasse, 1.5 to 4.5 m on Burchardplatz, 0.5 to 3 m on
  * Burchardstrasse, over its lowest point under the house. The house is built
- * from a level street datum LIFT metres above y = 0, and only its brick walls
- * run on down to y = 0.
+ * from a level street datum LIFT metres above y = 0, and only its brick walls,
+ * a stair and a gateway run on down to y = 0.
  */
 const LIFT = 4
 const BASE = 4.8                        // ground storey (shops)
@@ -193,7 +199,20 @@ const EAST = [24.17, 27.4]              // east wing: its ledge, its attic's roo
 const WEST = 28.0                       // west block, north wing
 const SW = [23.0, 25.7, 28.4, 31.1]     // south-west wing and its setbacks
 const PASS = 7.6                        // Springeltwiete passages, clear height
-const PASSAGES: [number, number][] = [[13, 21], [31, 39]]
+/**
+ * The two passages lie askew, as OSM draws the Springeltwiete's lanes: the
+ * x of each lane's middle at the street face and at the court face of the
+ * south and the north wing, and half their width.
+ */
+const HALF = 4
+const LANES: { south: XY; north: XY }[] = [{ south: [18.19, 16.53], north: [11.17, 13.02] }, { south: [38.87, 37.24], north: [31.63, 33.24] }]
+/** The passages' openings, as x0..x1, in the wing face a wall a→c lies in. */
+const openings = (a: XY, c: XY): [number, number][] => {
+  const y = (a[1] + c[1]) / 2, face = y < -20 || y > 34 ? 0 : 1
+  return LANES.map((l) => { const x = (y < 5 ? l.south : l.north)[face]; return [x - HALF, x + HALF] })
+}
+/** Where the pavement stands over the datum: it climbs to the north-east corner (DGM1: 3 m over the datum there, 1 to 2 m on Altstaedter Strasse). */
+const pavement = (x: number, y: number) => Math.max(0.5, y > 36 ? 0.95 : 0, 2.35 - 0.04 * Math.hypot(x - 105, y - 40))
 
 type Kind = 'street' | 'court' | 'inner'
 type Block = {
@@ -261,12 +280,23 @@ const edges = new Map(blocks.map((b) => [b, classify(b)]))
 
 /** Doors: front, place along it, width, height: Altstaedter Strasse 6, Burchardstrasse 8. */
 const doors: [XY, XY, number, number, number][] = [ // Altstaedter Strasse 6, Burchardstrasse 8
-  [[31.63, 42.45], [11.17, 40.94], 5.62, 2.2, 3.4],
-  [[18.19, -29.82], [38.87, -27.88], 7.8, 2.2, 3.4],
+  [[31.63, 42.45], [11.17, 40.94], 10.26, 2.2, 3.4],
+  [[18.19, -29.82], [38.87, -27.88], 10.39, 2.2, 3.4],
 ]
 /** The Innenbehoerde's porch on Johanniswall, and the covered way in where the east wing starts. */
 const PORCH: [XY, XY] = [[104.3, 21.33], [106.47, 34.35]], PORCH_S = [2.2, 12.4]
 const WAY: [XY, XY] = [[60.58, -23.0], [66.27, -22.36]]
+
+/** Panels this near to an outward corner are closed towards it. */
+const CORNER = 0.62
+/** Which edges of a panel are closed back to the wall: start, end, top. */
+type Shut = [boolean, boolean, boolean]
+function returns(part: Part, a: XY, c: XY, s0: number, s1: number, z0: number, z1: number, d0: number, d1: number, shut: Shut) {
+  const { P, t } = along(a, c)
+  if (shut[0]) poly(part, [P(s0, z0, d0), P(s0, z0, d1), P(s0, z1, d1), P(s0, z1, d0)], [-t[0], -t[1], 0])
+  if (shut[1]) poly(part, [P(s1, z0, d0), P(s1, z0, d1), P(s1, z1, d1), P(s1, z1, d0)], [t[0], t[1], 0])
+  if (shut[2]) poly(part, [P(s0, z1, d0), P(s1, z1, d0), P(s1, z1, d1), P(s0, z1, d1)], [0, 0, 1])
+}
 
 // ===== Build ==============================================================
 function build(detail: boolean) {
@@ -294,7 +324,7 @@ function build(detail: boolean) {
           const nt = top(q)
           if (nt < z1 - 0.05) { // over a lower neighbour
             wall(brick, a, c, Math.max(z0, nt), z1)
-            if (k === 0) windows(a, c, Math.max(z0, nt), z1, k, kd)
+            if (k === 0) windows(a, c, Math.max(z0, nt), z1, k, kd, [turns(ring, i), turns(ring, (i + 1) % n)])
           }
           // a stepped neighbour leaves this wall open in the notches its
           // setbacks cut at the ends of the shared edge
@@ -302,13 +332,13 @@ function build(detail: boolean) {
           return
         }
         if (b.pass && k === 0) { // open the two passages
-          const { L, t } = along(a, c), cuts = PASSAGES.map(([x0, x1]) => [(x0 - a[0]) / t[0], (x1 - a[0]) / t[0]].sort((p, q) => p - q)).filter((v) => Math.abs(t[0]) > 0.5 && v[1] > 0 && v[0] < L).sort((p, q) => p[0] - q[0])
+          const { L, t } = along(a, c), cuts = openings(a, c).map(([x0, x1]) => [(x0 - a[0]) / t[0], (x1 - a[0]) / t[0]].sort((p, q) => p - q)).filter((v) => Math.abs(t[0]) > 0.5 && v[1] > 0 && v[0] < L).sort((p, q) => p[0] - q[0])
           wall(brick, a, c, PASS, z1)
           const at = (s: number): XY => [a[0] + t[0] * s, a[1] + t[1] * s]
           let s0 = 0
           for (const [u0, u1] of [...cuts, [L, L]]) { if (u0 > s0) wall(brick, at(s0), at(Math.min(u0, L)), z0, PASS); s0 = Math.max(s0, u1) }
         } else wall(brick, a, c, z0, z1)
-        windows(a, c, Math.max(z0, 0), z1, k, kd)
+        windows(a, c, Math.max(z0, 0), z1, k, kd, [turns(ring, i), turns(ring, (i + 1) % n)])
       })
       cap(b.roof === 'copper' ? green : roof, ring, z1)
       // the edge over each tier: rounded copper eaves on the south-west
@@ -320,13 +350,17 @@ function build(detail: boolean) {
       else if (last) edge(ring, open.map((v, i) => v && kinds[i] === 'street'), z1, 0.14, 0.4, green, false)
     }
     if (b.pass) { // the passages' sides and soffits
-      for (const [x0, x1] of PASSAGES) {
-        const p = clip(clip(ccw(b.ring), [x0, 0], [1, 0]), [x1, 0], [-1, 0])
+      for (const l of LANES) {
+        const [xs, xc] = b.ring[0][1] < 0 ? l.south : l.north, out = b.ring[0][1] < 0 ? -1 : 1 // street and court middle
+        // the lane's two sides, each from the street face to the court face
+        const sides = [-1, 1].map((q) => [[xs + q * HALF, faceY(b.ring, xs + q * HALF, out)], [xc + q * HALF, faceY(b.ring, xc + q * HALF, -out)]] as [XY, XY])
+        let p = b.ring
+        sides.forEach(([u, v], i) => {
+          const d = Math.sign(v[1] - u[1]) * (i ? -1 : 1), n: XY = [(v[1] - u[1]) * d, (u[0] - v[0]) * d]
+          p = clip(p, u, n)
+          poly(brick, [[...u, -LIFT], [...v, -LIFT], [...v, PASS], [...u, PASS]], [n[0], n[1], 0])
+        })
         cap(brick, p, PASS, false)
-        for (const [x, sx] of [[x0, 1], [x1, -1]]) {
-          const y0 = faceY(b.ring, x, -1), y1 = faceY(b.ring, x, 1)
-          poly(brick, [[x, y0, -LIFT], [x, y1, -LIFT], [x, y1, PASS], [x, y0, PASS]], [sx, 0, 0])
-        }
       }
     }
 
@@ -343,6 +377,11 @@ function build(detail: boolean) {
         if (!detail) { // low: one slanted face and a top sloping back to the roof
           part.quad(P(r[i], z - h), P(r[j], z - h), P(out[j], zt), P(out[i], zt))
           part.quad(P(inn[j], z), P(inn[i], z), P(out[i], zt), P(out[j], zt))
+          for (const [e, f, prev] of [[i, j, (i + n - 1) % n], [j, i, j]]) if (!on[prev]) { // close an open end, clear of the wall in its plane
+            const o: V3 = [r[e][0] - r[f][0], r[e][1] - r[f][1], 0]
+            poly(part, [P(r[e], z), P(r[e], z - h), P(out[e], zt)], o)
+            if (b.levels.length === 1) poly(part, [P(r[e], z), P(out[e], zt), P(inn[e], z)], o)
+          }
           continue
         }
         part.quad(P(out[i], z - 0.12), P(out[j], z - 0.12), P(out[j], zt), P(out[i], zt))
@@ -352,34 +391,46 @@ function build(detail: boolean) {
         part.quad(P(inn[j], zt), P(inn[i], zt), P(out[i], zt), P(out[j], zt))
         part.quad(P(inn[j], z), P(inn[i], z), P(inn[i], zt), P(inn[j], zt))
         for (const [e, f, prev] of [[i, j, (i + n - 1) % n], [j, i, j]]) if (!on[prev]) { // close an open end
-          poly(part, [P(r[e], z - h), P(low[e], z - h), P(out[e], z - 0.12), P(out[e], zt), P(r[e], zt)], [r[e][0] - r[f][0], r[e][1] - r[f][1], 0])
+          const o: V3 = [r[e][0] - r[f][0], r[e][1] - r[f][1], 0] // clear of the wall in its plane
+          poly(part, [P(r[e], z - h), P(low[e], z - h), P(out[e], z - 0.12), P(out[e], zt), P(r[e], zt)], o)
+          poly(part, [P(r[e], z), P(r[e], zt), P(inn[e], zt), P(inn[e], z)], o)
         }
         if (!detail || !railed) continue
         const L = Math.hypot(rail[j][0] - rail[i][0], rail[j][1] - rail[i][1])
         if (L < 0.2) continue
-        rib(part, rail[i], rail[j], 0, L, zt + 0.78, zt + 0.9, -0.05, 0.05)
-        rib(part, rail[i], rail[j], 0, L, zt + 0.4, zt + 0.46, -0.03, 0.03)
-        for (const m of bays(L, 1.5, 0.1)) rib(part, rail[i], rail[j], m - 0.04, m + 0.04, zt, zt + 0.78, -0.04, 0.04, false)
+        rib(part, rail[i], rail[j], 0, L, zt + 0.78, zt + 0.9, -0.05, 0.05, true, true)
+        rib(part, rail[i], rail[j], 0, L, zt + 0.4, zt + 0.46, -0.03, 0.03, true, true)
+        for (const m of bays(L, 1.5, 0.1)) rib(part, rail[i], rail[j], m - 0.04, m + 0.04, zt, zt + 0.78, -0.04, 0.04, false, true, false)
       }
     }
 
+    /** Does the house turn outward at this corner, so that panels beside it are seen from the side? */
+    function turns(r: XY[], i: number) {
+      const p = r[(i + r.length - 1) % r.length], q = r[i], e = r[(i + 1) % r.length]
+      return (q[0] - p[0]) * (e[1] - q[1]) - (q[1] - p[1]) * (e[0] - q[0]) > 0.2 * Math.hypot(q[0] - p[0], q[1] - p[1]) * Math.hypot(e[0] - q[0], e[1] - q[1])
+    }
+
     /** One window: a pane in the low model; a pale frame and two panes in detail. */
-    function window(a: XY, c: XY, s: number, w: number, lo: number, hi: number, arch: boolean, fine: boolean) {
+    function window(a: XY, c: XY, s: number, w: number, lo: number, hi: number, arch: boolean, fine: boolean, shut: Shut = [false, false, false]) {
       if (!detail) return panel(win, a, c, s - w / 2, s + w / 2, lo, hi)
       const { P, N } = along(a, c), fr = 0.14, D = 0.12
       if (arch) {
         const R = w / 2, sp = hi - R, r = R - fr
         archPanel(pale, a, c, s, w, lo, sp, 0.06, 6)
+        returns(pale, a, c, s - R, s + R, lo, sp, 0, 0.06, [shut[0], shut[1], false])
+        returns(win, a, c, s - r, s + r, lo + fr, sp, 0.06, D, [shut[0], shut[1], false])
         for (const q of [-1, 1]) poly(win, [P(s + q * 0.06, lo + fr, D), P(s + q * r, lo + fr, D), P(s + q * r, sp, D), P(s + q * r * 0.68, sp + r * 0.72, D), P(s + q * 0.06, sp + r * 0.97, D)], N)
         return
       }
       panel(pale, a, c, s - w / 2, s + w / 2, lo, hi)
+      returns(pale, a, c, s - w / 2, s + w / 2, lo, hi, 0, 0.06, shut)
+      returns(win, a, c, s - w / 2 + fr, s + w / 2 - fr, lo + fr, hi - fr, 0.06, D, shut)
       if (!fine) return panel(win, a, c, s - w / 2 + fr, s + w / 2 - fr, lo + fr, hi - fr, D)
       panel(win, a, c, s - w / 2 + fr, s - 0.06, lo + fr, hi - fr, D)
       panel(win, a, c, s + 0.06, s + w / 2 - fr, lo + fr, hi - fr, D)
     }
 
-    function windows(a: XY, c: XY, z0: number, z1: number, k: number, kd: Kind) {
+    function windows(a: XY, c: XY, z0: number, z1: number, k: number, kd: Kind, turn: [boolean, boolean]) {
       const { L, P, N, t } = along(a, c)
       if (L < 1.6) return
       const street = kd === 'street'
@@ -399,31 +450,33 @@ function build(detail: boolean) {
         }
       } else rows = [[z0 + 0.45, z1 - 0.45, !!b.arched]]
       // clear of the passages: no window in the first storey over an opening
-      const passed = (u: number) => !!b.pass && PASSAGES.some(([x0, x1]) => { const x = P(u, 0)[0]; return x > x0 - 0.9 && x < x1 + 0.9 })
+      const passed = (u: number) => !!b.pass && openings(a, c).some(([x0, x1]) => { const x = P(u, 0)[0]; return x > x0 - 0.9 && x < x1 + 0.9 })
       for (const m of centres) for (const [r0, r1, arch] of rows) {
         if (k === 0 && PORCH[0][0] === a[0] && r0 < 8 && m + w / 2 > PORCH_S[0] - 0.7 && m - w / 2 < PORCH_S[1] + 0.7) continue
         if (r1 > z1 || r0 < z0 || (r0 < PASS && passed(m))) continue
-        window(a, c, m, w, r0, r1, arch, street)
+        window(a, c, m, w, r0, r1, arch, street, [turn[0] && m - w / 2 < CORNER, turn[1] && L - m - w / 2 < CORNER, !street && r1 > z1 - 1])
       }
       if (k !== 0 || !street) return
       if (detail && b.relief) relief(a, c, centres, w)
       // ground storey
       const shopTop = b.base === 'tall' ? 6.2 : BASE - 0.8
-      const clear = PASSAGES.map(([x0, x1]) => [(x0 - a[0]) / t[0], (x1 - a[0]) / t[0]].sort((p, q) => p - q))
+      const clear = openings(a, c).map(([x0, x1]) => [(x0 - a[0]) / t[0], (x1 - a[0]) / t[0]].sort((p, q) => p - q))
       const free: [number, number][] = []
       let u0 = 0
       for (const [p, q] of b.pass && Math.abs(t[0]) > 0.5 ? [...clear.sort((p, q) => p[0] - q[0]), [L, L]] : [[L, L]]) { if (Math.min(p, L) > u0 + 1) free.push([u0, Math.min(p, L)]); u0 = Math.max(u0, q) }
-      for (const [f0, f1] of free) for (const m of bays(f1 - f0, f1 - f0 < 12 ? 3.6 : detail ? 4.7 : 9.4, 0.5)) {
-        const sw = Math.min(f1 - f0 < 12 && b.pass ? 2.5 : detail ? 3.5 : 8.0, f1 - f0 - 1) / 2, g0 = f0 + m - sw, g1 = f0 + m + sw
+      for (const [f0, f1] of free) for (const [m, , all] of bays(f1 - f0, f1 - f0 < 13 ? 3.6 : detail ? 4.7 : 9.4, 0.5).map((m, i, all) => [m, i, all] as const)) {
+        const sw = Math.min(f1 - f0 < 13 || detail ? 3.5 : 8.0, (f1 - f0) / all.length - 1.1) / 2, g0 = f0 + m - sw, g1 = f0 + m + sw
         // not across the two doors, nor behind the porch or the covered way in
         if (doors.some(([p, q, at, dw]) => p[0] === a[0] && q[0] === c[0] && g1 > at - dw / 2 && g0 < at + dw / 2)) continue
         if (PORCH[0][0] === a[0] && g1 > PORCH_S[0] - 0.4 && g0 < PORCH_S[1] + 0.4) continue
         if (WAY[0][0] === a[0] && g0 < 5.6) continue
-        panel(win, a, c, g0, g1, 0.5, shopTop)
+        const sill = pavement(...P(f0 + m, 0).slice(0, 2) as XY)
+        panel(win, a, c, g0, g1, sill, shopTop)
+        if (detail) returns(win, a, c, g0, g1, sill, shopTop, 0, 0.06, [turn[0] && g0 < CORNER, turn[1] && L - g1 < CORNER, false])
         if (detail) { // dark bars: a transom and two mullions
           const zt = b.base === 'tall' ? 3.9 : 3.2
           panel(dark, a, c, g0, g1, zt, zt + (b.base === 'tall' ? 0.6 : 0.16), 0.12)
-          for (const q of [-0.33, 0.33]) panel(dark, a, c, f0 + m + q * sw - 0.06, f0 + m + q * sw + 0.06, 0.5, zt, 0.12)
+          for (const q of [-0.33, 0.33]) panel(dark, a, c, f0 + m + q * sw - 0.06, f0 + m + q * sw + 0.06, sill, zt, 0.12)
         }
       }
       if (detail && b.relief === 'net') for (const [f0, f1] of free) { // the pale sawtooth frieze over the shops
@@ -512,6 +565,7 @@ function build(detail: boolean) {
         sheet(g.up ? pale : brick, half, g.up ? (p) => height(p) + 0.13 : () => GLASS_LOW + 0.22)
       }
     })
+    cap(glass, ATRIUM, GLASS_LOW - 0.25, false) // a dark underside, for a view from down in the court
     // the strip, and its upstand towards the glass
     const west = clip(ATRIUM, uAt(FOLDS[0].u), neg(nU))
     const south = clip(clip(clip(ATRIUM, uAt(FOLDS[0].u), nU), uAt(end), neg(nU)), STRIP_CORNER, neg(up))
@@ -528,7 +582,7 @@ function build(detail: boolean) {
   // ----- the middle courtyard: the half-round stair on its south side; the rest
   // is open paving (orthophotos 2024, 2025)
   {
-    const n = detail ? 12 : 7, cx = 27.4, R = 5.2, cy = -12.4, z1 = CUBE + 0.9
+    const n = detail ? 12 : 6, cx = 26.4, R = 4.1, cy = -12.5, z1 = CUBE + 0.9
     const pts: XY[] = Array.from({ length: n + 1 }, (_, i) => [cx + R * Math.cos(Math.PI * i / n), cy + R * Math.sin(Math.PI * i / n)])
     const bot = (p: XY): XY => [p[0], cy - 1.2]
     const r: XY[] = [bot(pts[n]), bot(pts[0]), ...pts]
@@ -537,14 +591,14 @@ function build(detail: boolean) {
       wall(brick, a, c, i === 0 ? CUBE : -LIFT, z1)
       const { L } = along(a, c)
       if (i < 2 || i === r.length - 1 || !detail || i % 2) return
-      for (let j = 0; j < 8; j++) { const z = BASE + 3.35 * j; panel(pale, a, c, 0.1, L - 0.1, z + 0.8, z + 2.85); panel(win, a, c, 0.22, L - 0.22, z + 0.92, z + 2.73, 0.12) }
+      for (let j = 0; j < 8; j++) { const z = BASE + 3.35 * j; panel(pale, a, c, 0.1, L - 0.1, z + 0.8, z + 2.85); returns(pale, a, c, 0.1, L - 0.1, z + 0.8, z + 2.85, 0, 0.06, [true, true, j === 7]); returns(win, a, c, 0.22, L - 0.22, z + 0.92, z + 2.73, 0.06, 0.12, [true, true, j === 7]); panel(win, a, c, 0.22, L - 0.22, z + 0.92, z + 2.73, 0.12) }
     })
     cap(green, r, z1)
   }
 
   // ----- round stair tower where the west block meets the south-west wing
   {
-    const n = detail ? 20 : 12, R = 3.8, cx = -45.0, cy = 2.4, z1 = 32.7
+    const n = detail ? 20 : 10, R = 3.8, cx = -45.0, cy = 2.4, z1 = 32.7
     const ring = (q: number): XY[] => Array.from({ length: n }, (_, i) => [cx + q * Math.cos(2 * Math.PI * i / n), cy + q * Math.sin(2 * Math.PI * i / n)])
     const pts = ring(R), out = ring(R + 0.25)
     pts.forEach((a, i) => {
@@ -572,8 +626,9 @@ function build(detail: boolean) {
   box(roof, brick, [[90, 34], [98.5, 33.5], [99, 39], [90.5, 39.5]], EAST[1], EAST[1] + 4.6)
 
   // ----- passage canopies: flat slabs over the openings, pale below
-  for (const [x0, x1] of PASSAGES) {
+  for (const l of LANES) {
     for (const [id, s] of [['59496128', -1], ['59496138', 1]] as [string, number][]) {
+      const x0 = (s < 0 ? l.south : l.north)[0] - HALF, x1 = x0 + 2 * HALF
       let y0 = faceY(OSM[id], x0 - 0.6, s), y1 = faceY(OSM[id], x1 + 0.6, s)
       // where the front bends between the ends, set the slab out to clear it
       let pen = 0
@@ -589,11 +644,15 @@ function build(detail: boolean) {
   }
 
   // ----- doors
-  for (const [a, c, s, w, h] of doors) panel(dark, a, c, s - w / 2, s + w / 2, 0, h, 0.19)
+  for (const [a, c, s, w, h] of doors) panel(dark, a, c, s - w / 2, s + w / 2, a[1] > 0 ? 0.8 : 0, h, 0.19)
+  { // number 8's few steps run on down to the lower ground the map draws here
+    const [a, c, s, w] = doors[1]
+    stair(brick, a, c, s - w / 2 - 0.4, s + w / 2 + 0.4, 0, -2.88, detail ? 18 : 4, detail ? 0.28 : 1.26, 0.9, -LIFT)
+  }
   // the way in under a flat canopy where the east wing starts
   {
     const [a, c] = WAY
-    panel(dark, a, c, 0.5, 5.2, 0, 4.1, 0.19)
+    panel(dark, a, c, 0.5, 5.2, -LIFT, 4.1, 0.19)
     rib(roof, a, c, 0.2, 5.5, 4.15, 4.45, 0, 1.6)
   }
   // the Innenbehoerde's porch on Johanniswall: three round arches up a few steps, a window
@@ -604,7 +663,7 @@ function build(detail: boolean) {
     rib(brick, a, c, s0, s1, -LIFT, z, 0, d, false)
     rib(roof, a, c, s0 - 0.5, s1 + 0.5, z, z + 0.3, 0, d + 0.6)
     const W = s1 - s0
-    for (let i = 0; i < 3; i++) archPanel(dark, f0, f1, W * (i + 0.5) / 3, 2.3, 1.0, 3.5, 0.06, detail ? 8 : 5)
+    for (let i = 0; i < 3; i++) archPanel(dark, f0, f1, W * (i + 0.5) / 3, 2.3, 1.75, 3.5, 0.06, detail ? 8 : 5)
     if (detail) { // pale stone imposts between the arches, a corbel over the middle one
       for (let i = 0; i < 4; i++) { const m = i === 0 ? 0.26 : i === 3 ? W - 0.26 : W * i / 3, q = i % 3 ? 0.4 : 0.22; rib(pale, f0, f1, m - q, m + q, 3.05, 3.4, 0, 0.25) }
       rib(pale, f0, f1, W / 2 - 0.3, W / 2 + 0.3, 4.7, 4.95, 0, 0.45)
@@ -635,8 +694,8 @@ function build(detail: boolean) {
       }
     }
     write([-61.51, 35.99], [-58.51, -2.1], 19.1, 10.0, 2.1, 0.75)
-    write([18.19, -29.82], [38.87, -27.88], 7.85, 4.91, 0.86, 0.58)
-    write([31.63, 42.45], [11.17, 40.94], 5.6, 4.91, 0.86, 0.58)
+    write([18.19, -29.82], [38.87, -27.88], 10.39, 4.91, 0.86, 0.58)
+    write([31.63, 42.45], [11.17, 40.94], 10.26, 4.91, 0.86, 0.58)
     // round the east corner, over the first storey: letters at even steps
     // along the facets, kept off the corners
     const bend: XY[] = [[91.98, -10.25], [95.44, -6.38], [98.19, -2.39], [100.41, 1.94], [101.86, 7.02]]
