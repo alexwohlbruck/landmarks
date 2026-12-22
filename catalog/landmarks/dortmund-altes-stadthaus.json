@@ -1,0 +1,26 @@
+{
+  "id": "dortmund-altes-stadthaus",
+  "name": "Altes Stadthaus Dortmund",
+  "model": "dortmund-altes-stadthaus",
+  "place": "dortmund",
+  "lng": 7.46712,
+  "lat": 51.51127,
+  "bearing": 36.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q95437",
+  "replaces": [
+    "way/104749640",
+    "way/699780875",
+    "way/699780876",
+    "way/699780877",
+    "way/699780879",
+    "way/699780882",
+    "way/699780883",
+    "way/699780884",
+    "way/699780885",
+    "way/699780886",
+    "way/699892496",
+    "way/699892497"
+  ]
+}
