@@ -31,18 +31,25 @@
  *    planting strips, rising to the roof garden at 58 m, the first terrace
  *    on sage columns over a recessed colonnade storey.
  * 5. The Bergpfad, one unbroken walk of 4-5 m wide steel decks, concrete
- *    flights between steel strings, railings and wall brackets, from the
+ *    flights between steel strings and railings, from the
  *    street to the roof garden: stairs and a bridge up to the +y face, round the E
  *    corner, along +x in front of the stair tower, up the -y face, round
  *    the W corner, up -x to the old roof (33 m), on posts round the N drum,
  *    up +y to the first terrace, round the E rotunda, up +x and over the S
- *    rotunda's roof to the top (see `route`).
+ *    rotunda's roof to the top (see `route`). What carries it (p50, p52, p02
+ *    at full size): on the corner towers tapered plate arms out of the wall
+ *    at the flights' ends, one on each corner's diagonal; across the
+ *    recessed bays of -y and -x a truss from tower to tower, four wedge
+ *    plates under the deck with an arm each, a straight tie through their
+ *    feet, diagonals, and struts back to the bay's wall; posts elsewhere. On
+ *    -x the deck ends over the recess 2 m under the old roof, joined to it by
+ *    a stair 5.7 m wide, and a narrower stair goes on up from its inner side.
  * 6. The stair tower on +x: two concrete shafts, the taller with a bridge
  *    to the roof garden, and the open steel stair between them.
  * 7. The crossed stairs on -y from the old roof by a middle platform to
  *    two balconies on the first terrace.
  * Detail model adds: every step, the posts and rails of all railings, the
- *   inner railings, the arms of the brackets, the gallery's corbels and
+ *   inner railings, the trusses' struts and diagonals, the gallery's corbels and
  *   railings, window frames, the stair tower's flights, rotunda mullions.
  *
  * Sources
@@ -126,9 +133,14 @@
  * - Bergpfad, read from photos from all sides and the orthophoto: lower
  *   deck 7.2 at the E corner, 10.8 past the stair tower (p24), 15.2 at the
  *   S corner, 17.8 / 20.8-21.7 / 24.7 up the -y face (p49), 27.2 at the W
- *   corner, 30.1 and 33 on -x (p50, p52), 37-38.3 round the N drum; deck 5 m
+ *   corner, 29.1 and 31 on -x (p02 and p52, 3.3-3.7 m over the corner deck;
+ *   p09, about 13 steps from there up to the old roof), 34.1 and 37 on the
+ *   upper stair, 37-38.3 round the N drum; deck 5 m
  *   wide, outer edge +-42 (orthophoto), narrower above the old roof.
- *   Estimated to about half a metre.
+ *   Estimated to about half a metre. The trusses' wedges at 2.9 and 9 m
+ *   either side of the bays' middle and their ties at 16.9 and 26.2 from p49,
+ *   p50 and p52; where the struts meet the bays' walls is inferred. The
+ *   small platforms and hatches inside the recesses are left out.
  * - Windows: rows at 3.5, 8.6, 14.3, 20.0, 25.5 m (p49 and p02, 5.6 m
  *   storeys), three per corner-tower face and five per middle bay.
  * - Colours from the daylight photos pulled to the palette's lightness:
@@ -228,7 +240,7 @@ function build(detail: boolean) {
     if (faces.includes('b')) poly(part, [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [0, 0, -1])
   }
   /** A closed hexahedron from its bottom and top quads; faces point away from its centre. */
-  function hexa(part: Part, b: V3[], t: V3[], skip = '') { // skip: 'b' the underside, 'w' the side on b[0]-b[1]
+  function hexa(part: Part, b: V3[], t: V3[], skip = '') { // skip: 'b' the underside, 't' the top, 'w' the side on b[0]-b[1], 'e' that and the one across
     const all = [...b, ...t]
     const c: V3 = [0, 1, 2].map((k) => all.reduce((s, p) => s + p[k], 0) / 8) as V3
     const face = (q: V3[]) => {
@@ -236,8 +248,8 @@ function build(detail: boolean) {
       poly(part, q, [m[0] - c[0], m[1] - c[1], m[2] - c[2]])
     }
     if (!skip.includes('b')) face(b)
-    face(t)
-    for (let i = skip.includes('w') ? 1 : 0; i < 4; i++) { const j = (i + 1) % 4; face([b[i], b[j], t[j], t[i]]) }
+    if (!skip.includes('t')) face(t)
+    for (let i = skip.includes('w') ? 1 : 0; i < 4; i++) { if (skip.includes('e') && i % 2 === 0) continue; const j = (i + 1) % 4; face([b[i], b[j], t[j], t[i]]) }
   }
   /** Chamfered rectangle (octagon), counter-clockwise from above. */
   const oct = (cx: number, cy: number, ex: number, ey: number, c: number): XY[] => [
@@ -438,7 +450,7 @@ function build(detail: boolean) {
     bands.forEach(([z0, z1], k) => prism(sage, reg(cx, cy, ROT_R + 0.35), z0, z1, k < 2, true))
     // planting on the rotunda roof, a hedge ring inside the parapet
     const pr = reg(cx, cy, ROT_R + 0.35)
-    // the Bergpfad crosses the S rotunda's roof, through two openings
+    // the Bergpfad crosses the S rotunda's roof, through two openings; no hedge on the two sides it crosses
     const open: Gap[] = sx > 0 && sy < 0 ? [{ e: 1, a: 0.55, b: 1 }, { e: 3, a: 0.45, b: 1 }] : []
     if (!detail && !open.length) {
       // from afar the planting covers the whole roof
@@ -449,7 +461,7 @@ function build(detail: boolean) {
     grass.cap(reg(cx, cy, ROT_R).map(([x, y]) => [x, y, ROT_TOP] as V3), true)
     if (open.length) annulus(grass, pr, reg(cx, cy, ROT_R), ROT_TOP) // the sills of the openings
     gapWall(sage, pr, reg(cx, cy, ROT_R), ROT_TOP, ROT_TOP + 0.9, open)
-    gapWall(fol, reg(cx, cy, ROT_R - 0.06), reg(cx, cy, ROT_R - 2.6), ROT_TOP, ROT_TOP + 2.2, open)
+    gapWall(fol, reg(cx, cy, ROT_R - 0.06), reg(cx, cy, ROT_R - 2.6), ROT_TOP, ROT_TOP + 2.2, open.length ? [{ e: 1, a: 0, b: 1 }, { e: 2, a: 27.9, b: 29 }, { e: 3, a: 0, b: 1 }] : [])
     if (detail) {
       // mullions on the glazing: sage fins at each octagon corner and mid-edge
       for (const m of alongRing(reg(cx, cy, ROT_R), 3.9, 0.0, 0.0)) {
@@ -562,15 +574,27 @@ function build(detail: boolean) {
     box(steel, SXI, SXO - 0.5, SH1, SH2, 0, 56, 'xXYt')
   }
   // the steel stair face reads as stacked flights: horizontal slab edges
-  for (let z = 6.4; z < 56; z += detail ? 6.4 : 16) box(steel, SXO - 0.5, SXO - 0.2, SH1, SH2, z - 0.35, z, 'XYyt' + 'b')
+  if (detail) for (let z = 6.4; z < 56; z += 6.4) box(steel, SXO - 0.5, SXO - 0.2, SH1, SH2, z - 0.35, z, 'XYyt' + 'b')
 
   // ===== 6. The Bergpfad ======================================================
   const DT = 0.45 // deck thickness
   /** A straight beam w wide and h deep whose top runs from a to b. */
-  function beam(a: V3, b: V3, w: number, h: number, part = steel) {
+  function beam(a: V3, b: V3, w: number, h: number, part = steel, skip = '') {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, px = (-(b[1] - a[1]) / L) * w / 2, py = ((b[0] - a[0]) / L) * w / 2
     const q = (p: V3, s: number, z: number): V3 => [p[0] + s * px, p[1] + s * py, p[2] - z]
-    hexa(part, [q(a, -1, h), q(a, 1, h), q(b, 1, h), q(b, -1, h)], [q(a, -1, 0), q(a, 1, 0), q(b, 1, 0), q(b, -1, 0)])
+    hexa(part, [q(a, -1, h), q(a, 1, h), q(b, 1, h), q(b, -1, h)], [q(a, -1, 0), q(a, 1, 0), q(b, 1, 0), q(b, -1, 0)], skip)
+  }
+  /** A cantilever arm: a plate girder w wide whose level top runs from a to b, d0 deep at a, d1 at b. */
+  function arm(a: V3, b: V3, d0 = 0.95, d1 = 0.35, w = 0.28) {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), px = (-(b[1] - a[1]) / L) * w / 2, py = ((b[0] - a[0]) / L) * w / 2
+    const q = (p: V3, s: number, z: number): V3 => [p[0] + s * px, p[1] + s * py, p[2] - z]
+    hexa(steel, [q(a, -1, d0), q(a, 1, d0), q(b, 1, d1), q(b, -1, d1)], [q(a, -1, 0), q(a, 1, 0), q(b, 1, 0), q(b, -1, 0)], 'tw') // its top and its foot are hidden in the deck and the wall
+  }
+  /** Where the arms on a corner tower may stand at height top (their upper edge): nudged off a window there. */
+  function besideWindows(v: number, top: number) {
+    if (!ROWS.some((z) => top > z - 1.15 && top - 0.95 < z + 1.15)) return v
+    const s = Math.sign(v), a = Math.abs(v), hit = towerT.find((t) => Math.abs(a - t) < 1.08)
+    return hit === undefined ? v : s * (hit + (a < hit ? -1.08 : 1.08))
   }
   const post = (x: number, y: number, z0: number, z1: number, r = 0.15) => box(steel, x - r, x + r, y - r, y + r, z0, z1, 'xXyY')
   /** A railing along the edge a-b, set `inn` towards c: posts and two rails (detail), or one thin panel. */
@@ -580,16 +604,19 @@ function build(detail: boolean) {
     const ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L
     const sd = Math.sign((c[0] - a[0]) * -uy + (c[1] - a[1]) * ux) || 1
     const P = (t: number, d: number, z: number): V3 => [a[0] + ux * t - uy * sd * d, a[1] + uy * t + ux * sd * d, a[2] + ((b[2] - a[2]) * t) / L + z]
-    const strip = (z0: number, z1: number, d0: number, d1: number) => {
-      poly(steel, [P(0, d0, z0), P(L, d0, z0), P(L, d0, z1), P(0, d0, z1)], [uy * sd, -ux * sd, 0])
-      poly(steel, [P(0, d1, z0), P(L, d1, z0), P(L, d1, z1), P(0, d1, z1)], [-uy * sd, ux * sd, 0])
-      if (detail) poly(steel, [P(0, d0, z1), P(L, d0, z1), P(L, d1, z1), P(0, d1, z1)], [0, 0, 1])
+    const strip = (z0: number, z1: number, d0: number, d1: number, e = 0) => {
+      poly(steel, [P(e, d0, z0), P(L - e, d0, z0), P(L - e, d0, z1), P(e, d0, z1)], [uy * sd, -ux * sd, 0])
+      poly(steel, [P(e, d1, z0), P(L - e, d1, z0), P(L - e, d1, z1), P(e, d1, z1)], [-uy * sd, ux * sd, 0])
+      if (detail) poly(steel, [P(e, d0, z1), P(L - e, d0, z1), P(L - e, d1, z1), P(e, d1, z1)], [0, 0, 1])
+      if (detail) poly(steel, [P(e, d0, z0), P(L - e, d0, z0), P(L - e, d1, z0), P(e, d1, z0)], [0, 0, -1])
+      // the hand rail's ends are closed; the lower rails end inside the posts
+      if (detail && !e) for (const [t, n] of [[0, -1], [L, 1]]) poly(steel, [P(t, d0, z0), P(t, d1, z0), P(t, d1, z1), P(t, d0, z1)], [ux * n, uy * n, 0])
     }
     if (!detail) return strip(-0.02, 1.05, 0.04, 0.04)
     strip(1.0, 1.12, 0.02, 0.16)
-    strip(0.5, 0.56, 0.05, 0.11)
-    strip(0.12, 0.18, 0.05, 0.11)
-    const n = Math.max(1, Math.round(L / 1.9))
+    strip(0.5, 0.56, 0.05, 0.11, 0.08)
+    strip(0.12, 0.18, 0.05, 0.11, 0.08)
+    const n = Math.max(1, Math.round(L / 2.1))
     for (let k = 0; k <= n; k++) {
       const t = Math.min(Math.max((L * k) / n, 0.08), L - 0.08)
       const f = (z: number) => [P(t - 0.04, 0.04, z), P(t + 0.04, 0.04, z), P(t + 0.04, 0.12, z), P(t - 0.04, 0.12, z)]
@@ -627,7 +654,8 @@ function build(detail: boolean) {
       side(d, c, 1); if (st[i].r !== 'o' || st[i].sup !== 'wall' || detail) side(a, b, -1)
       if (stair && detail) {
         const k = Math.round(dz / 0.17), sw = 0.16
-        const E = (p: V3, t: number, s: number, z: number): V3 => [p[0] + ux * t + N[0] * s, p[1] + uy * t + N[1] * s, z]
+        const wn = (d[0] - a[0]) * N[0] + (d[1] - a[1]) * N[1], M: XY = [(d[0] - a[0]) / wn, (d[1] - a[1]) / wn] // along the mitred ends
+        const E = (p: V3, t: number, s: number, z: number): V3 => [p[0] + ux * t + M[0] * s, p[1] + uy * t + M[1] * s, z]
         for (let j = 0; j < k; j++) {
           const t0 = (L * j) / k, t1 = (L * (j + 1)) / k, z0 = a[2] + (dz * j) / k + (j ? 0 : 0.03), z1 = a[2] + (dz * (j + 1)) / k - 0.02
           poly(conc, [E(a, t0, sw, z0 - 0.03), E(d, t0, -sw, z0 - 0.03), E(d, t0, -sw, z1), E(a, t0, sw, z1)], [-ux, -uy, 0])
@@ -656,25 +684,31 @@ function build(detail: boolean) {
         return [p[0] + N[0] * w * s, p[1] + N[1] * w * s, p[2]]
       }
       if (sup === 'wall') {
-        // steel brackets between the windows: an arm under the deck and a brace, both from the wall
-        const onX = Math.abs(ux) > 0.5, t0 = onX ? a[0] : a[1], g = onX ? ux : uy
-        for (const v of detail ? [2.25, 6.75, 11.6, 18.4, 23.2, 28.1, 34] : [6.75, 28.1]) for (const sg of [-1, 1]) {
-          const t = (v * sg - t0) * g
-          if (t < 0.2 || t > L - 0.2) continue
-          const p = at(t, 0), o = at(t, 0.94), back = (onX ? Math.abs(p[1]) : Math.abs(p[0])) - (v < T ? R : W) + 0.1
-          const w0: V3 = [p[0] - N[0] * back, p[1] - N[1] * back, p[2] + 0.04], drop = Math.min(3.6, p[2] - 0.2)
-          if (detail) beam(w0, [o[0], o[1], o[2] + 0.04], 0.26, 0.34)
-          const e = at(t, 0.8)
-          beam([w0[0], w0[1], p[2] - drop + 0.3], [e[0], e[1], e[2] - 0.1], 0.22, 0.3)
+        // tapered arms out of the corner towers' walls, under the level decks, at the flights' ends (p50); the bays have a truss, see bay()
+        if (stair || (!detail && L < 9)) { /* a flight hangs between the decks at its ends */ } else {
+          const onX = Math.abs(ux) > 0.5, t0 = onX ? a[0] : a[1], g = onX ? ux : uy, k = Math.max(1, Math.ceil((L - 0.7) / (detail ? 5.6 : 20)))
+          const vs = Array.from({ length: k + 1 }, (_, j) => t0 + g * (0.35 + ((L - 0.7) * j) / k))
+          if (L > 2 * T) vs.push(-T - 0.45, T + 0.45) // the deck over the whole bay, from tower to tower
+          for (let v of vs) {
+            if (Math.abs(v) < T + 0.3) { if (Math.abs(v) < T - 1 || L > 2 * T) continue; v = Math.sign(v) * (T + 0.45) }
+            v = besideWindows(v, a[2] - DT)
+            const t = (v - t0) * g, p = at(t, 0), o = at(t, 0.95), back = (onX ? Math.abs(p[1]) : Math.abs(p[0])) - W + 0.15
+            arm([p[0] - N[0] * back, p[1] - N[1] * back, p[2] + 0.04], [o[0], o[1], o[2] + 0.04])
+          }
+        }
+        // the arm on the diagonal of a corner
+        if (detail && i > 0 && st[i - 1].sup === 'wall' && Math.abs(nl(i - 1)[0] * N[0] + nl(i - 1)[1] * N[1]) < 0.5) {
+          const c0 = W - 0.1, sx = Math.sign(a[0]), sy = Math.sign(a[1]), z = a[2] - DT + 0.04
+          arm([sx * c0, sy * c0, z], [a[0] + (d[0] - a[0]) * 0.95, a[1] + (d[1] - a[1]) * 0.95, z])
         }
       } else if (sup === 'drum') {
-        for (const f of detail ? [0.2, 0.8] : [0.5]) {
+        if (detail) for (const f of [0.2, 0.8]) {
           const p = at(L * f, 0), o = at(L * f, 0.9)
           beam([p[0] - N[0] * 1.3, p[1] - N[1] * 1.3, p[2] - 2.6], [o[0], o[1], o[2] - 0.05], 0.22, 0.3)
         }
       } else if (sup) {
-        const foot = sup === 'ground' || sup === 'free' ? 0 : sup === 'roof' ? TOP : STEPS[2].z1, k = Math.max(1, Math.round(L / (detail ? 4 : 12)))
-        for (let j = 0; j < k; j++) for (const s of sup === 'ground' ? [0.94] : detail ? [0.08, 0.92] : [0.5]) {
+        const foot = sup === 'ground' || sup === 'free' ? 0 : sup === 'roof' ? TOP : STEPS[2].z1, k = Math.max(1, Math.round(L / (detail ? 4 : 20)))
+        for (let j = 0; j < k; j++) for (const s of sup === 'ground' ? [0.94] : detail ? [0.08, 0.8] : [0.5]) {
           const p = at((L * (j + 0.5)) / k, s)
           if (p[2] - foot > 0.6) post(p[0], p[1], foot, p[2] + 0.04)
         }
@@ -722,6 +756,7 @@ function build(detail: boolean) {
     const q = (z0: (x: number) => number): V3[] => [at(x0, 0.3, z0(x0)), at(x1, 0.3, z0(x1)), at(x1, 5.7, z0(x1)), at(x0, 5.7, z0(x0))]
     hexa(conc, q(() => -LIFT), q(top), 'b') // down to y = 0 once lifted
   }
+  const STAIR0 = -2.6, STAIR1 = 3.1, DECK1 = 9.3 // on -x: the wide stair to the old roof between y STAIR0 and STAIR1, the deck's end
   const route: St[] = [
     ...entry,
     // E corner, +x
@@ -749,16 +784,19 @@ function build(detail: boolean) {
     { x: -34, y: -A, z: 27.2, w: C, r: 'o', sup: 'wall' },
     // W corner, -x, the deck wider here
     { x: -A, y: -A, z: 27.2, w: 5.6, r: 'o', sup: 'wall' },
-    { x: -A, y: -14, z: 27.2, w: 5.6, r: 'oi', sup: 'wall' },
-    { x: -A, y: -9, z: 30.1, w: 5.6, r: 'oi', sup: 'wall' },
-    { x: -A, y: -7.6, z: 30.1, w: 5.6, r: 'oi', sup: 'wall' },
-    { x: -A, y: -2.6, z: 33, w: 5.6, r: 'o', sup: 'wall' }, // the bridge to the old roof leaves here
-    { x: -A, y: 1.4, z: 33, w: 5.6, r: 'oi', sup: 'wall' },
-    { x: -A, y: 3, z: 33, w: 5, r: 'oi', sup: 'wall' },
-    { x: -A, y: 7, z: 35, w: 5, r: 'oi', sup: 'wall' },
-    { x: -A, y: 9.5, z: 35, w: 5, r: 'oi', sup: 'wall' },
-    { x: -A, y: 13.5, z: 37, w: 5, r: 'oi' },
-    { x: -DC - N1, y: 16.5, z: 37, w: 4.2, r: 'oi', sup: 'roof' },
+    { x: -A, y: -14, z: 27.2, w: 5.6, r: 'oi' },
+    { x: -A, y: -10, z: 29.1, w: 5.6, r: 'oi' },
+    { x: -A, y: -7.6, z: 29.1, w: 5.6, r: 'oi' },
+    { x: -A, y: -3.6, z: 31, w: 5.6, r: 'oi' },
+    { x: -A, y: STAIR0, z: 31, w: 5.6, r: 'o' }, // the wide stair to the old roof leaves here
+    { x: -A, y: DECK1, z: 31, w: 5.6, r: '' }, // the deck ends over the recess, 2 m under the old roof
+  ]
+  // The walk goes on from that deck by a narrower stair on its inner side, onto posts over the gallery.
+  const upper: St[] = [
+    { x: -A - 0.03, y: STAIR1 + 0.1, z: 31.01, w: 4.2, r: 'oi' },
+    { x: -A - 0.03, y: 7.2, z: 34.1, w: 4.2, r: 'oi' },
+    { x: -A - 0.03, y: 9.6, z: 34.1, w: 4.2, r: 'oi' },
+    { x: -DC - N1, y: 14.2, z: 37, w: 4.2, r: 'oi', sup: 'roof' },
     // on posts over the gallery round the N drum
     { x: -DC - N1, y: 19.6, z: 37, w: 4.2, r: 'oi' },
     { x: -DC - N1, y: 22.4, z: 38.3, w: 4.2, r: 'oi', sup: 'roof' },
@@ -792,6 +830,53 @@ function build(detail: boolean) {
     { x: -5.5, y: -17.55, z: 54.6, w: 2.7, r: '' },
   ]
   walk(route)
+  walk(upper)
+  {
+    // the deck's end railing, the one under the upper stair, and the posts under that stair's landing (p52)
+    railing([-A - 5.6, DECK1, 31], [-A, DECK1, 31], [-A, 0, 31])
+    if (detail) railing([-A, 5.2, 31], [-A, DECK1, 31], [-A - 3, 6, 31])
+    if (detail) { post(-A - 0.22, 9.05, 30.9, 33.7, 0.18); post(-A - 4, 9.05, 30.95, 33.7, 0.12) }
+    // the wide stair over the recess to the old roof (p09)
+    walk([{ x: -A, y: STAIR0, z: 31.01, w: STAIR1 - STAIR0, r: 'oi' }, { x: -R, y: STAIR0, z: TOP, w: STAIR1 - STAIR0, r: '' }])
+  }
+  /**
+   * The walk crosses the recessed bays on -y and -x on a truss from corner
+   * tower to corner tower (p50, p52): a chord under the deck's inner edge, four
+   * wedge plates hanging from it with an arm each out under the deck, a
+   * straight tie through their feet, diagonals, and a strut and a leg from
+   * each wedge back to the bay's wall. `under`: the deck's underside at v.
+   */
+  function bay(P: (v: number, out: number, z: number) => V3, w: number, line: XY[], tie: number, dir: number) {
+    const C0 = W - 0.32 // the truss's plane, inside the towers' outer faces
+    const under = (v: number) => { const i = Math.max(1, line.findIndex(([x]) => x >= v)), [a, b] = [line[i - 1], line[i]]; return a[1] + ((b[1] - a[1]) * (v - a[0])) / (b[0] - a[0]) }
+    if (detail) for (let i = 1; i < line.length; i++) beam(P(line[i - 1][0], C0, line[i - 1][1] + 0.03), P(line[i][0], C0, line[i][1] + 0.03), 0.5, 0.42)
+    const vs = detail ? [-9, -2.9, 2.9, 9] : [-6, 6]
+    for (const v of vs) {
+      const u = under(v) + 0.04, h = 0.13
+      const sec: XY[] = [[W - 0.5, tie - 0.1], [W - 0.1, tie - 0.1], [W + 1.05, u], [W - 0.5, u]]
+      const q = (s: number) => sec.map(([o, z]) => P(v + s * h, o, z))
+      hexa(steel, q(-1), q(1))
+      arm(P(v, W + 0.1, u), P(v, W + 0.1 + w * 0.95, u))
+      if (!detail) continue
+      const wall = P(Math.sign(v) * (Math.abs(v) > 5 ? 6.75 : 2.25), R - 0.1, u - 0.45)
+      const at = Math.sign(v) * (Math.abs(v) > 5 ? 6.75 : 2.25), pl = (o: number) => [P(at - 0.4, o, u - 0.95), P(at + 0.4, o, u - 0.95), P(at + 0.4, o, u - 0.2), P(at - 0.4, o, u - 0.2)]
+      hexa(steel, pl(R - 0.05), pl(R + 0.12)) // the anchor plate on the wall
+      beam(P(v, C0, u - 0.45), wall, 0.2, 0.24)
+      beam(P(v, C0, tie + 0.12), wall, 0.2, 0.24)
+    }
+    const n = vs.length, end = T + 0.1
+    if (detail) for (const g of [-1, 1]) { // the truss's end plates on the towers' side faces
+      const u = under(g * T), pl = (v: number) => [P(g * v, W - 0.75, u - 0.85), P(g * v, W - 0.08, u - 0.85), P(g * v, W - 0.08, u + 0.02), P(g * v, W - 0.75, u + 0.02)]
+      hexa(steel, pl(T - 0.12), pl(T + 0.05))
+    }
+    const hid = detail ? '' : 'e' // these ends lie inside the plates and the towers
+    beam(P(vs[0], C0, tie + 0.06), P(vs[n - 1], C0, tie + 0.06), 0.16, 0.16, steel, hid)
+    beam(P(-end, C0, under(-T) - 0.3), P(vs[0], C0, tie + 0.1), 0.2, 0.24, steel, hid)
+    beam(P(end, C0, under(T) - 0.3), P(vs[n - 1], C0, tie + 0.1), 0.2, 0.24, steel, hid)
+    if (detail) for (let i = 0; i + 1 < n; i++) { const [a, b] = dir > 0 ? [vs[i], vs[i + 1]] : [vs[i + 1], vs[i]]; beam(P(a, C0, under(a) - 0.4), P(b, C0, tie + 0.1), 0.18, 0.22) }
+  }
+  bay((v, o, z) => [v, -o, z], C, [[-T - 0.1, 21.7 - DT], [T + 0.1, 20.8 - DT]], 16.9, 1)
+  bay((v, o, z) => [-o, v, z], 5.6, [[-T - 0.1, 27.2 - DT], [-14, 27.2 - DT], [-10, 29.1 - DT], [-7.6, 29.1 - DT], [-3.6, 31 - DT], [T + 0.1, 31 - DT]], 26.2, -1)
   {
     // the turn onto the fourth terrace and the last flight back to the roof garden
     const z = 54.6, zt = STEPS[4].z1 + 0.08, e = { x: -5.5, w: 2.7 }
@@ -804,10 +889,6 @@ function build(detail: boolean) {
     railing([6.5, -16.1, zt], [6.5, -13.5, zt], [0, -15, zt])
     box(steel, 4.05, 6.35, -13.5, -12.2, zt - 0.3, zt, 'xXYtb')
     for (const x of [4.3, 6.2]) post(x, -15.8, STEPS[3].z1, zt - DT + 0.04)
-    // the bridge to the old roof on -x, over the recessed bay
-    box(steel, -A, -R + 0.5, -2.5, 1.3, TOP + 0.06 - DT, TOP + 0.06, 'yYtbX')
-    if (detail) railing([-A, -2.5, TOP + 0.06], [-R, -2.5, TOP + 0.06], [-R, 0, 0])
-    if (detail) railing([-A, 1.3, TOP + 0.06], [-R, 1.3, TOP + 0.06], [-R, 0, 0])
     // the bridge from the tall lift shaft to the roof garden
     box(steel, 11.9, SXI + 0.1, -8.9, -6.5, zt - 0.5, zt, 'xyYtb')
     railing([13.4, -8.9, zt], [SXI, -8.9, zt], [SXI, -7, 0])
@@ -823,9 +904,15 @@ function build(detail: boolean) {
         poly(conc, [q(xa, y0, za - 0.01), q(xa, y1, za - 0.01), q(xa, y1, zb), q(xa, y0, zb)], [g * (x0 - x1), 0, 0])
         poly(conc, [q(xa, y0, zb), q(xa, y1, zb), q(xb, y1, zb), q(xb, y0, zb)], [0, 0, 1])
       } else poly(conc, [q(x0, y0, z0), q(x1, y0, z1), q(x1, y1, z1), q(x0, y1, z0)], [0, 0, 1])
-      const up = 0.15
+      const up = detail ? 0.15 : 0
       for (const [y, s] of [[y0, -1], [y1, 1]]) {
         poly(conc, [q(x0, y, z0 - 0.4), q(x1, y, z1 - 0.4), q(x1, y, z1 + up), q(x0, y, z0 + up)], [0, s, 0])
+        if (detail) { // the string's inner side and top
+          const yi = y - s * 0.08
+          poly(conc, [q(x0, yi, z0 - 0.05), q(x1, yi, z1 - 0.05), q(x1, yi, z1 + up), q(x0, yi, z0 + up)], [0, -s, 0])
+          poly(conc, [q(x0, y, z0 + up), q(x1, y, z1 + up), q(x1, yi, z1 + up), q(x0, yi, z0 + up)], [0, 0, 1])
+          for (const [x, z, o] of [[x0, z0, x0 - x1], [x1, z1, x1 - x0]]) poly(conc, [q(x, y, z), q(x, yi, z), q(x, yi, z + up), q(x, y, z + up)], [g * o, 0, 0])
+        }
         if (detail) railing(q(x0, y, z0 + up), q(x1, y, z1 + up), q(x0, (y0 + y1) / 2, 0))
       }
       poly(conc, [q(x0, y0, z0 - 0.4), q(x1, y0, z1 - 0.4), q(x1, y1, z1 - 0.4), q(x0, y1, z0 - 0.4)], [0, 0, -1])
@@ -844,7 +931,7 @@ function build(detail: boolean) {
   if (detail) railing([-2.4, -31.9, 38.4], [2.4, -31.9, 38.4], [0, -30, 0])
   // Railings on the old roof's edge over the recessed bays, and on the gallery (p49, p50).
   if (detail) {
-    for (const [a, b] of [[[-T, -R - 1.1], [T, -R - 1.1]], [[R, -T], [R, -11.4]], [[R, 4.2], [R, T]], [[-R, -T], [-R, -2.6]], [[-R, 1.4], [-R, T]], [[-T, R + 1.1], [T, R + 1.1]]] as [XY, XY][]) railing([a[0], a[1], TOP], [b[0], b[1], TOP], [0, 0, 0])
+    for (const [a, b] of [[[-T, -R - 1.1], [T, -R - 1.1]], [[R, -T], [R, -11.4]], [[R, 4.2], [R, T]], [[-R, -T], [-R, STAIR0]], [[-R, STAIR1], [-R, T]], [[-T, R + 1.1], [T, R + 1.1]]] as [XY, XY][]) railing([a[0], a[1], TOP], [b[0], b[1], TOP], [0, 0, 0])
     const mid = (T + W) / 2
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
       const run = (a: XY, b: XY) => railing([sx * a[0], sy * a[1], TOP], [sx * b[0], sy * b[1], TOP], [0, 0, 0])
