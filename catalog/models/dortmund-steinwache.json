@@ -1,0 +1,63 @@
+{
+  "id": "dortmund-steinwache",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "memorial",
+    "museum",
+    "prison"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Former police prison north of the main station, used by the Gestapo from 1933 to 1945 and now a memorial and museum: a four-storey white cell block on a red ground floor.",
+  "detail": "models/dortmund-steinwache.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Mahn und gedenkstätte steinwache dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mahn_und_gedenkst%C3%A4tte_steinwache_dortmund.jpg",
+      "author": "Tbachner (assumed)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Nordausgang Dortmund HBF.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Nordausgang_Dortmund_HBF.JPG",
+      "author": "DortmunderWestfront",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SteinwacheDortmundEingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SteinwacheDortmundEingang.jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/256207493",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    }
+  ],
+  "file": "models/dortmund-steinwache.glb",
+  "source": "generators/dortmund-steinwache.ts"
+}

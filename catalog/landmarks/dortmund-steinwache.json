@@ -1,0 +1,17 @@
+{
+  "id": "dortmund-steinwache",
+  "name": "Mahn- und Gedenkstätte Steinwache",
+  "model": "dortmund-steinwache",
+  "place": "dortmund",
+  "lng": 7.46073,
+  "lat": 51.51962,
+  "bearing": 10.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/256207493",
+    "way/1526563862",
+    "way/1526563861"
+  ],
+  "wikidata": "Q2341732"
+}
