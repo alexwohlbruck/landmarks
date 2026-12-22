@@ -1,0 +1,159 @@
+{
+  "id": "dresden-staendehaus",
+  "file": "models/dresden-staendehaus.glb",
+  "detail": "models/dresden-staendehaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-staendehaus.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The former Saxon state parliament in Dresden, built by Paul Wallot from 1901 to 1907, a sandstone block around a courtyard with a columned portico and a scrolled gable on Schlossplatz and a domed tower with a gilded figure of Saxonia on Brühl's Terrace.",
+  "tags": [
+    "government",
+    "neo-renaissance",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dresden, Schloßplatz 1, Oberlandesgericht Dresden, 17.6.2.40-060472.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schlo%C3%9Fplatz_1,_Oberlandesgericht_Dresden,_17.6.2.40-060472.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2017-06-02 Sächsisches Ständehaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-06-02_S%C3%A4chsisches_St%C3%A4ndehaus.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2017-06-02 Sächsisches Ständehaus 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-06-02_S%C3%A4chsisches_St%C3%A4ndehaus_2.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20190220.Dresden Schloßplatz Ständehaus.-006.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20190220.Dresden_Schlo%C3%9Fplatz_St%C3%A4ndehaus.-006.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20121007095DR Dresden Augustusstraße Ständehaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20121007095DR_Dresden_Augustusstra%C3%9Fe_St%C3%A4ndehaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20121007090DR Dresden Augustusstraße Ständehaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20121007090DR_Dresden_Augustusstra%C3%9Fe_St%C3%A4ndehaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20121011030DR Dresden Augustusstraße Ständehaus Fürstenzug.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20121011030DR_Dresden_Augustusstra%C3%9Fe_St%C3%A4ndehaus_F%C3%BCrstenzug.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20060625040DR Dresden Sächs Ständehaus und Hofkirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20060625040DR_Dresden_S%C3%A4chs_St%C3%A4ndehaus_und_Hofkirche.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden - Ständehaus Oberlandesgericht Dresden (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_St%C3%A4ndehaus_Oberlandesgericht_Dresden_(4).jpg",
+      "author": "Fred Romero",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Dresden - Ständehaus Oberlandesgericht Dresden (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_St%C3%A4ndehaus_Oberlandesgericht_Dresden_(2).jpg",
+      "author": "Fred Romero",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Dresden Altstadt Luftbild old town (25156494722).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Altstadt_Luftbild_old_town_(25156494722).jpg",
+      "author": "dronepicr",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "DD-Ständehaus-Portal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-St%C3%A4ndehaus-Portal.jpg",
+      "author": "SchiDD",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ständehaus-Turm-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A4ndehaus-Turm-1.jpg",
+      "author": "SchiDD",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ständehaus-Turm-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A4ndehaus-Turm-2.jpg",
+      "author": "SchiDD",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ständehaus-Giebel-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A4ndehaus-Giebel-1.jpg",
+      "author": "SchiDD",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sächsisches Ständehaus Dresden 2025-12-04 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4chsisches_St%C3%A4ndehaus_Dresden_2025-12-04_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Sächsisches Ständehaus bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4chsisches_St%C3%A4ndehaus_bei_Nacht.jpg",
+      "author": "Mwintirew",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "13-12-17-dresden-nacht-RalfR-13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:13-12-17-dresden-nacht-RalfR-13.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "13-12-17-dresden-nacht-RalfR-22.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:13-12-17-dresden-nacht-RalfR-22.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "OpenStreetMap relation 5760",
+      "url": "https://www.openstreetmap.org/relation/5760",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}
