@@ -1,0 +1,24 @@
+{
+  "id": "dortmund-petrikirche",
+  "name": "St. Petri",
+  "model": "dortmund-petrikirche",
+  "place": "dortmund",
+  "lng": 7.460373,
+  "lat": 51.514624,
+  "bearing": 0.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q879916",
+  "replaces": [
+    "way/23641325",
+    "way/698180272",
+    "way/698180273",
+    "way/698180274",
+    "way/698180275",
+    "way/698180276",
+    "way/698180277",
+    "way/698180278",
+    "way/698180279",
+    "way/698180280"
+  ]
+}
