@@ -26,7 +26,7 @@
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
-      "model": "Claude Opus 5.5"
+      "model": "Claude Opus 5.6"
     }
   ],
   "references": [
@@ -77,6 +77,72 @@
       "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss_(Hamburg)-msu-0691-.jpg",
       "author": "Matthias Süßen",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg 20260815 Wasserschloss",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_Wasserschloss.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Hamburg, Barkassenfahrt NIK 3193",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Barkassenfahrt_NIK_3193.jpg",
+      "author": "Nightflyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg, Barkassenfahrt NIK 3179",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Barkassenfahrt_NIK_3179.jpg",
+      "author": "Nightflyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg, Speicherstadt, Wasserschloss -- 2016 -- 2959-65",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Speicherstadt,_Wasserschloss_--_2016_--_2959-65.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserschloss (Hamburg-HafenCity).hf.phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss_(Hamburg-HafenCity).hf.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg-Mitte - Wasserschloss - 20140922213215",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Mitte_-_Wasserschloss_-_20140922213215.jpg",
+      "author": "Anita Janda",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg-Mitte - Wasserschloss - 20151005221919",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Mitte_-_Wasserschloss_-_20151005221919.jpg",
+      "author": "Anita Janda",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserschloss - panoramio (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss_-_panoramio_(2).jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburg Wasserschloss (49978149152)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Wasserschloss_(49978149152).jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hamburg Speicherstadt Wasserschloss 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Speicherstadt_Wasserschloss_03.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg 2025 - 54799649721",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_2025_-_54799649721.jpg",
+      "author": "Karlheinz Klingbeil",
+      "license": "CC BY 4.0"
     },
     {
       "title": "DOP Zeitreihe belaubt 2024, 20 cm",
