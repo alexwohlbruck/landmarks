@@ -18,8 +18,9 @@
  * old building's axis), so +y points north-east from the Erweiterungsbau to
  * the Sievekingplatz front (y = 69.4 at the corner pavilions) and +x points
  * south-east, to the Wallanlagen side. Origin = the area centroid of the
- * outer ring of relation/538432: 9.976191 E, 53.555441 N. z = 0 is the
- * lowest ground, on the Sievekingplatz side.
+ * outer ring of relation/538432: 9.976191 E, 53.555441 N. The heights below
+ * are over the street; build() raises the whole model by LIFT, so that y = 0
+ * is the lowest ground the map draws.
  *
  * Identity and scope: relation/538432 is a multipolygon, building=public,
  * amenity=courthouse, name "Ziviljustizgebäude", architect Zimmermann,
@@ -41,8 +42,9 @@
  * What makes it the Ziviljustizgebäude, and how each is drawn
  * 1. The Sievekingplatz front: the sandstone central risalit with three
  *    round-headed portals, columns and a balcony (detail), the balustrade
- *    with the two trumpeter statues, the stepped Renaissance gable with
- *    obelisks and pediment, and behind it the green copper lantern with its
+ *    with the two trumpeter statues, the broad steps between two lamp piers,
+ *    the stepped Renaissance gable with scrolls, columns, a figure in its
+ *    niche, obelisks and pediment, and behind it the green copper lantern with its
  *    ogee cap, ball and vane (to 45 m).
  * 2. The four corner pavilions under steep hipped slate roofs that rise
  *    above the wing roofs; the north-west and south-east ones (point
@@ -99,22 +101,28 @@
  *   clock towers 22.6, the bridge blocks 14.5 (from 3.6, over the
  *   passages); the Grundbuchhalle 15.6 (four storeys in Grundbuchhalle.1).
  *
- * Estimated: the ground levels (the site falls towards the Sievekingplatz;
- * the model stands at one level, z = 0 on the low side), the hall's window
- * rows, the courtyard elevations (plain windows in a regular rhythm), the
+ * Estimated: the hall's window rows and its missing door (its place in the
+ * yard is not certain from Grundbuchhalle.1), the courtyard elevations (plain windows in a regular rhythm), the
  * wing roofs' pitch, the clock-tower details. The hall's glass skylight is
  * drawn in slate, as it reads dark from above.
  *
- * Terrain: Mapterhorn rises about 6-8 m over the middle of the footprint.
- * The map fills the footprint itself from the ground outside, but not the
- * relation's inner rings (the two courtyards and the yard round the
- * Grundbuchhalle). There the drawn ground stands well above the real yards,
- * which are at grade in the orthophoto (cars parked in the courtyards) and
- * in Grundbuchhalle.1 (the hall at yard level). The model keeps one ground
- * level, true to the photos. On the map the yard faces' lowest course (the
- * 3.6 m plinth on the south front, buried up to 3.2 m) and the passages
- * under the two bridge blocks sink into that ground; the outer faces stand
- * clear.
+ * Position. Checked 2026-12-22 against the OSM outline and the 2024
+ * orthophoto: the outer walls, the courtyards and the hall lie on the ring of
+ * relation/538432 (within about 1 m) and on the building in the photo. The
+ * courtyards' four side recesses (about 5 by 7 m) and their small corner
+ * stair drums are left out.
+ *
+ * Ground and LIFT. The city's survey (DGM1) gives nearly level ground: the
+ * streets and yards along its walls lie within about 3 m of each
+ * other. The map's Mapterhorn terrain is a surface model with a false hump of
+ * up to 12 m, highest over the courtyards and the yard. So the street is
+ * drawn at LIFT = 6 m above y = 0. Below it the building's own foot runs on
+ * down to the drawn ground: the rusticated sandstone basement on the old
+ * building, clinker under a stone ledge on the Erweiterungsbau. The front
+ * steps are the real ones (photo "Sievekingplatz 1": a flight of about five
+ * steps, a landing between two lamp piers, short flights between the
+ * columns' pedestals), the outer flight carried on down. The two curved
+ * carriage ramps beside them are not drawn.
  *
  * Night: the windows of both parts glow (PALETTE.window); the slate, brick
  * and stone go dark; the copper lantern keeps its colour as a dark green
@@ -310,9 +318,12 @@ function face(a: XY, b: XY, ARC: number) {
 }
 type Face = ReturnType<typeof face>
 
-// ===== Heights (m above y = 0, the lowest ground, on the park side) ============
+// ===== Heights (m above the street; build() raises everything by LIFT) ==========
+const LIFT = 6 // the street over y = 0 (see Ground)
+const FOOT = -LIFT // y = 0, the foot of every wall
 // Old building (1897-1903), photo-scaled (see header).
 const H_PL = 3.6 // top of the rusticated sandstone basement
+const LANDING = 0.7 // before the portals, whose sills are at 1.3
 const H_FR = 19.9, H_EAVE = 20.9 // cornice: underside of the frieze, top of the cornice
 const H_BAL = 22.3 // balustrades on the gabled pavilions and the risalits
 const K_ROOF = 1.2 // the wings' slate roofs: pitch (rise per metre in from the eaves)
@@ -389,7 +400,7 @@ const newMats = (): Mats => ({ brick: new Part(), ext: new Part(), sand: new Par
 
 function build(detail: boolean): Mats {
   const full = newMats(), half = newMats()
-  const ARC = detail ? 8 : 4
+  const ARC = detail ? 8 : 3
   const F = (a: XY, b: XY) => face(a, b, ARC)
   const CYL = detail ? 16 : 8
 
@@ -422,18 +433,17 @@ function build(detail: boolean): Mats {
   /** A bay of the old building: basement (detail), arched ground floor, pedimented first floor, second floor. */
   function oldBay(m: Mats, f: Face, s: number, d0 = 0, court = false) {
     const R = ROWS_OLD
-    if (detail && !court) oldWin(m, f, s, 1.1, R.base[0], R.base[1], false, false, d0 + 0.12)
+    if (detail && !court) oldWin(m, f, s, 1.1, R.base[0], R.base[1], false, false, d0 + 0.2, true)
     oldWin(m, f, s, 1.5, court ? 4.3 : R.ground[0], court ? 7.0 : R.ground[1], !court, false, d0, court)
     oldWin(m, f, s, 1.5, R.first[0], R.first[1], false, !court, d0, court)
     oldWin(m, f, s, 1.5, R.second[0], R.second[1], false, false, d0, court)
   }
   /** Rusticated sandstone strips at a face's two ends. */
   function quoins(m: Mats, f: Face, w = 1.3, z0 = H_PL, z1 = H_FR) {
-    f.quad(m.sand, w / 2, w, z0, z1, 0.06)
-    f.quad(m.sand, f.L - w / 2, w, z0, z1, 0.06)
+    for (const s of [w / 2, f.L - w / 2]) detail ? f.block(m.sand, s, w, z0, z1, 0.06, null, false, 0) : f.quad(m.sand, s, w, z0, z1, 0.06)
     if (detail) for (let z = z0 + 0.9; z < z1 - 0.3; z += 1.8) {
-      f.block(m.sand, w / 2 + 0.08, w + 0.16, z - 0.35, z + 0.35, 0.16, m.sand, true, 0.06)
-      f.block(m.sand, f.L - w / 2 - 0.08, w + 0.16, z - 0.35, z + 0.35, 0.16, m.sand, true, 0.06)
+      f.block(m.sand, w / 2 + 0.08, w + 0.16, z - 0.35, z + 0.35, 0.16, m.sand, true, 0)
+      f.block(m.sand, f.L - w / 2 - 0.08, w + 0.16, z - 0.35, z + 0.35, 0.16, m.sand, true, 0)
     }
   }
   /** A balustrade along a face (front d, depth w): low a solid parapet, detail rails on balusters. */
@@ -442,42 +452,100 @@ function build(detail: boolean): Mats {
     if (!detail) { f.block(m.sand, s, L, z0, z1, d, m.sand, false, d - w, true); return }
     f.block(m.sand, s, L, z0, z0 + 0.25, d, m.sand, false, d - w, true)
     f.block(m.sand, s, L, z1 - 0.22, z1, d + 0.04, m.sand, true, d - w - 0.04, true)
-    const n = Math.max(2, Math.round(L / 0.45))
-    for (let i = 0; i < n; i++) f.block(m.sand, s0 + (L * (i + 0.5)) / n, 0.18, z0 + 0.25, z1 - 0.22, d - w / 2 + 0.09, null, false, d - w / 2 - 0.09, true)
+    const n = Math.max(2, Math.round(L / 0.6))
+    for (let i = 0; i < n; i++) f.block(m.sand, s0 + (L * (i + 0.5)) / n, 0.24, z0 + 0.25, z1 - 0.22, d - w / 2 + 0.09, null, false, d - w / 2 - 0.09, true)
     const k = Math.max(1, Math.round(L / 3.2))
     for (let i = 0; i <= k; i++) f.block(m.sand, Math.min(s1 - 0.3, Math.max(s0 + 0.3, s0 + (L * i) / k)), 0.6, z0 + 0.25, z1 - 0.22, d - 0.02, null, false, d - w + 0.02, true)
   }
-  /** A sandstone Renaissance gable of two stages and a pediment, standing in face f's plane at s. */
-  function gable(m: Mats, f: Face, s: number, z0: number, w1: number, z1: number, w2: number, z2: number, zp: number, depth = 1.2, obelisks = true) {
-    const d = 0.35, d0 = d - depth
-    f.block(m.sand, s, w1, z0, z1, d, m.sand, false, d0, true)
-    f.block(m.sand, s, w2, z1, z2, d + 0.1, m.sand, false, d0 + 0.1, true)
+  /**
+   * A sandstone Renaissance gable standing in face f's plane at s: a lower
+   * stage (columns in the detail model) with an arched window between two
+   * scrolls, a narrower upper stage with a round window, and a pediment,
+   * pointed or (seg) round. w1 is the width over the scrolls.
+   */
+  function gable(m: Mats, f: Face, s: number, z0: number, w1: number, z1: number, w2: number, z2: number, zp: number, depth = 1.2, seg = false, niche = false) {
+    const d = 0.35, d0 = d - depth, wb = w1 * 0.8
+    f.block(m.sand, s, wb, z0, z1, d, m.sand, false, d0, true)
+    f.block(m.sand, s, w2, z1, z2, d + 0.1, m.sand, true, d0 + 0.1, true)
+    /** A scroll: a concave wedge from the wall at s0 (height h) out to s1, on z. */
+    const scroll = (s0: number, s1: number, z: number, h: number, dF: number, dB: number) => {
+      const n = detail ? 4 : 1, e = Math.sign(s1 - s0)
+      const hgt = (u: number) => z + 0.3 + (h - 0.3) * (1 - Math.sqrt(1 - (1 - u) * (1 - u)))
+      for (let k = 0; k < n; k++) {
+        const ua = k / n, ub = (k + 1) / n, sa = s0 + (s1 - s0) * ua, sb = s0 + (s1 - s0) * ub, ha = hgt(ua), hb = hgt(ub)
+        poly(m.sand, [f.P(sa, z, dF), f.P(sb, z, dF), f.P(sb, hb, dF), f.P(sa, ha, dF)], f.N)
+        poly(m.sand, [f.P(sa, z, dB), f.P(sb, z, dB), f.P(sb, hb, dB), f.P(sa, ha, dB)], [-f.N[0], -f.N[1], 0])
+        poly(m.sand, [f.P(sa, ha, dF), f.P(sb, hb, dF), f.P(sb, hb, dB), f.P(sa, ha, dB)], [f.t[0] * e, f.t[1] * e, 1])
+      }
+      poly(m.sand, [f.P(s1, z, dF), f.P(s1, z + 0.3, dF), f.P(s1, z + 0.3, dB), f.P(s1, z, dB)], [f.t[0] * e, f.t[1] * e, 0])
+    }
+    const zs = z0 + 1.4 // the scrolls stand on the balustrade's height
+    for (const e of [-1, 1]) {
+      f.block(m.sand, s + e * (wb + w1) / 4, (w1 - wb) / 2, z0, zs, d - 0.1, m.sand, false, d - 0.7, true)
+      scroll(s + e * wb / 2, s + (e * w1) / 2, zs, (z1 - zs) * 0.75, d - 0.15, d - 0.65)
+      if (detail) scroll(s + e * w2 / 2, s + e * (wb / 2 - 0.5), z1, (z2 - z1) * 0.6, d - 0.05, d - 0.55)
+    }
     // pediment
-    const hw = w2 / 2 + 0.25, a = f.P(s - hw, z2, d + 0.2), b = f.P(s + hw, z2, d + 0.2), c = f.P(s, zp, d + 0.2)
-    const A = f.P(s - hw, z2, d0), B = f.P(s + hw, z2, d0), C = f.P(s, zp, d0)
-    poly(m.sand, [a, b, c], f.N)
-    poly(m.sand, [B, A, C], [-f.N[0], -f.N[1], 0])
-    const sl = (zp - z2) / hw
-    poly(m.sand, [b, B, C, c], [f.t[0], f.t[1], 1 / sl])
-    poly(m.sand, [A, a, c, C], [-f.t[0], -f.t[1], 1 / sl])
-    poly(m.sand, [f.P(s - hw, z2, d0), f.P(s + hw, z2, d0), f.P(s + hw, z2, d + 0.2), f.P(s - hw, z2, d + 0.2)], [0, 0, -1])
-    // a round-headed window in the upper stage, a niche/oculus below
-    f.arched(m.win, s, Math.min(1.3, w2 * 0.3), z1 + 0.5, z2 - 0.5 - Math.min(1.3, w2 * 0.3) / 2, d + 0.16)
-    if (obelisks) for (const e of [-1, 1]) {
-      // obelisks on the lower stage's shoulders
-      const ss = s + e * (w1 / 2 - 0.5), c0 = f.P(ss, z1, d - 0.4)
-      const base: XY = [c0[0], c0[1]]
-      prismAt(m.sand, base, 0.35, z1, z1 + 0.6)
-      if (detail) cyl(m.sand, base, 0.28, 0.06, z1 + 0.6, z1 + 2.4, 4, null, Math.PI / 4)
-      else cyl(m.sand, base, 0.3, 0.05, z1 + 0.6, z1 + 2.2, 4, null, Math.PI / 4)
+    const hw = w2 / 2 + 0.25, dp = d + 0.32, k = seg ? (detail ? 8 : 4) : 2
+    const pt = (i: number, dd: number): V3 => {
+      if (!seg) return f.P(s + hw * (i - 1), i === 1 ? zp : z2, dd)
+      const th = Math.PI * (1 - i / k)
+      return f.P(s + hw * Math.cos(th), z2 + (zp - z2) * Math.sin(th), dd)
+    }
+    const idx = Array.from({ length: k + 1 }, (_, i) => i)
+    poly(m.sand, idx.map((i) => pt(i, dp)), f.N)
+    poly(m.sand, idx.map((i) => pt(i, d0)), [-f.N[0], -f.N[1], 0])
+    for (let i = 0; i < k; i++) {
+      const x = Math.sign(i + 0.5 - k / 2)
+      poly(m.sand, [pt(i, dp), pt(i + 1, dp), pt(i + 1, d0), pt(i, d0)], [f.t[0] * x * 0.5, f.t[1] * x * 0.5, 1])
+    }
+    poly(m.sand, [f.P(s - hw, z2, d0), f.P(s + hw, z2, d0), f.P(s + hw, z2, dp), f.P(s - hw, z2, dp)], [0, 0, -1])
+    // the arched window (or the front gable's niche) of the lower stage, the round one of the upper
+    const ww = w2 * 0.3, hs = (z1 - z0) * 0.62
+    f.arched(m.sand, s, ww + 0.6, zs - 0.1, z0 + hs, d + 0.06)
+    f.arched(niche ? m.slate : m.win, s, ww, zs + 0.1, z0 + hs, d + 0.12)
+    {
+      const n = detail ? 12 : 6, zc = (z1 + z2) / 2 + 0.1, r = Math.min(0.62, (z2 - z1) * 0.22)
+      const ring = (rr: number, dd: number) => Array.from({ length: n }, (_, i) => f.P(s + rr * 1.25 * Math.cos((2 * Math.PI * i) / n), zc + rr * Math.sin((2 * Math.PI * i) / n), dd))
+      if (niche) f.block(m.sand, s, w2 * 0.42, z1 + 0.5, z2 - 0.5, d + 0.24, m.sand, true, d + 0.1) // the arms
+      else { if (detail) poly(m.sand, ring(r + 0.25, d + 0.16), f.N); poly(m.win, ring(r, d + 0.22), f.N) }
+    }
+    const spike = (ss: number, z: number, h: number, dd: number) => {
+      const c0 = f.P(ss, z, dd), c: XY = [c0[0], c0[1]]
+      if (detail) prismAt(m.sand, c, 0.3, z, z + h * 0.25)
+      cyl(m.sand, c, 0.26, 0.05, z + (detail ? h * 0.25 : 0), z + h, 4, detail ? m.sand : null, Math.PI / 4)
+    }
+    // obelisks: beside the scrolls on the balustrade, on the lower cornice's ends, on the pediment
+    for (const e of [-1, 1]) {
+      const so = s + e * (w1 / 2 + 0.4)
+      if (detail) f.block(m.sand, so, 0.8, z0, zs + 0.15, d + 0.02, m.sand, false, d - 0.78, true)
+      spike(so, zs + 0.15, 2.2, d - 0.38)
+      if (detail) spike(s + e * (wb / 2 - 0.25), z1, 1.3, d - 0.3)
     }
     if (detail) {
-      // cornices between the stages and pilasters on the lower stage
-      f.block(m.sand, s, w1 + 0.4, z1 - 0.35, z1, d + 0.22, m.sand, true, d0)
-      f.block(m.sand, s, w2 + 0.4, z2 - 0.3, z2, d + 0.3, m.sand, true, d0 + 0.1)
-      for (const e of [-1, 1]) for (const k of [0.32, 0.5]) f.block(m.sand, s + e * w2 * k, 0.45, z0 + 0.3, z1 - 0.35, d + 0.18, m.sand, false, d)
-      for (const e of [-1, 1]) f.block(m.sand, s + e * (w2 / 2 - 0.3), 0.4, z1 + 0.2, z2 - 0.3, d + 0.28, m.sand, false, d + 0.1)
+      spike(s, zp - 0.1, 1.3, d - 0.1)
+      if (niche) { // the figure in the niche
+        const q = f.P(s, 0, d + 0.3), c: XY = [q[0], q[1]]
+        f.block(m.sand, s, ww, zs - 0.1, zs + 0.1, d + 0.55, m.sand, true, d)
+        cyl(m.cu, c, 0.24, 0.2, zs + 0.1, zs + 1.4, 8, m.cu)
+        cyl(m.cu, c, 0.12, 0.1, zs + 1.4, zs + 1.75, 8, m.cu)
+      }
+      // paired columns on pedestals under the lower stage's cornice, pilasters above
+      f.block(m.sand, s, wb + 0.4, z1 - 0.6, z1, d + 0.5, m.sand, true, d0, true)
+      f.block(m.sand, s, w2 + 0.3, z2 - 0.3, z2, d + 0.3, m.sand, true, d0 + 0.1, true)
+      for (const e of [-1, 1]) {
+        const a = wb / 2 - 0.3, b = Math.max(ww / 2 + 0.65, wb / 2 - 1.5)
+        f.block(m.sand, s + (e * (a + b)) / 2, a - b + 0.6, z0, zs - 0.05, d + 0.46, m.sand, true, d)
+        for (const x of [a, b]) cyl(m.sand, f.P(s + e * x, 0, d + 0.2).slice(0, 2) as XY, 0.19, 0.17, zs - 0.05, z1 - 0.6, 6, null)
+        f.block(m.sand, s + e * (w2 / 2 - 0.3), 0.4, z1, z2 - 0.3, d + 0.22, null, false, d + 0.1)
+      }
     }
+  }
+  /** The Erweiterungsbau's foot below the street: clinker one step proud, a sandstone ledge at the street line. */
+  function footing(m: Mats, ring: XY[]) {
+    if (!detail) return
+    band(m.ext, ring, 0, 0.16, FOOT, -0.16, { top: null, bottom: false })
+    band(m.sand, ring, 0, 0.24, -0.16, 0.06)
   }
   /** A small square prism centred at c. */
   function prismAt(part: Part, c: XY, hw: number, z0: number, z1: number) {
@@ -500,9 +568,66 @@ function build(detail: boolean): Mats {
     } else f.quad(m.win, s, w - 0.4, z0 + 0.3, z1 - 0.2, d + 0.06)
   }
 
+  /**
+   * The way up to the three portals: short flights between the columns'
+   * pedestals, the landing, and the broad front flight between two cheeks,
+   * carried on down to the drawn ground. d is measured out of the front.
+   */
+  function frontSteps(m: Mats, f: Face, c: number) {
+    const W = 16.4, dL = 3.3 // the landing's width and front edge
+    const flight = (s: number, w: number, d0: number, zTop: number, zEnd: number, n: number, tread: number) => {
+      const r = (zTop - zEnd) / n // n risers; treads at zTop - r, ...
+      for (let k = 0; k < n; k++) {
+        const z = zTop - r * k, d = d0 + tread * k
+        poly(m.sand, [f.P(s - w / 2, z - r, d), f.P(s + w / 2, z - r, d), f.P(s + w / 2, z, d), f.P(s - w / 2, z, d)], f.N)
+        if (k < n - 1) poly(m.sand, [f.P(s - w / 2, z - r, d), f.P(s + w / 2, z - r, d), f.P(s + w / 2, z - r, d + tread), f.P(s - w / 2, z - r, d + tread)], [0, 0, 1])
+      }
+    }
+    // the landing
+    f.block(m.sand, c, W, FOOT, LANDING, dL, m.sand, false, 0)
+    // up to the doors' sills
+    for (const ds of [-4.3, 0, 4.3]) {
+      const n = detail ? 4 : 2, t = 1.0 / n
+      for (let k = 0; k < n; k++) f.block(m.sand, c + ds, 3.15, LANDING, LANDING + ((1.3 - LANDING) * (k + 1)) / n, 0.7 + t * (n - k), m.sand, false, 0.7)
+    }
+    // the front flight and its cheeks
+    const n = detail ? 31 : 8, run = 8.13 // its last riser stands in the ground
+    flight(c, W - 1.0, dL, LANDING, FOOT, n, run / (n - 1))
+    const top = (d: number) => LANDING + 0.3 - ((LANDING - FOOT) * (1 - 1 / n) * Math.max(0, d - dL)) / run // along the steps' noses
+    for (const e of [-1, 1]) {
+      const a = c + e * (W / 2 - 0.5), b = c + e * (W / 2), D = dL + run + 0.1, zD = Math.max(FOOT, top(D))
+      for (const [q, sg] of [[a, -e], [b, e]] as [number, number][]) poly(m.sand, [f.P(q, FOOT, dL), f.P(q, FOOT, D), f.P(q, zD, D), f.P(q, top(dL), dL)], [f.t[0] * sg, f.t[1] * sg, 0])
+      poly(m.sand, [f.P(a, top(dL), dL), f.P(b, top(dL), dL), f.P(b, zD, D), f.P(a, zD, D)], [f.N[0] * 0.5, f.N[1] * 0.5, 1])
+      if (zD > FOOT) poly(m.sand, [f.P(a, FOOT, D), f.P(b, FOOT, D), f.P(b, zD, D), f.P(a, zD, D)], f.N)
+      // the lamp piers at the landing's front corners
+      const p = c + e * (W / 2 + 0.35)
+      f.block(m.sand, p, 1.7, FOOT, LANDING + 0.5, dL + 0.2, m.sand, false, 0, true)
+      f.block(m.sand, p, 1.15, LANDING + 0.5, LANDING + 2.0, dL - 0.1, m.sand, false, dL - 1.25, true)
+      if (detail) {
+        const q = f.P(p, 0, dL - 0.68), cc: XY = [q[0], q[1]]
+        cyl(m.sand, cc, 0.36, 0.26, LANDING + 2.0, LANDING + 4.6, 4, null, Math.PI / 4)
+        f.block(m.sand, p, 0.75, LANDING + 4.6, LANDING + 4.85, dL - 0.3, m.sand, true, dL - 1.05, true)
+        revolve(m.sand, cc, [[0.12, LANDING + 4.85], [0.28, LANDING + 5.1], [0.12, LANDING + 5.4]], 8, 0, false)
+        f.block(m.cu, p, 1.9, LANDING + 3.3, LANDING + 3.4, dL - 0.63, m.cu, true, dL - 0.73, true) // the lamp arms
+        for (const x of [-0.85, 0.85]) {
+          const l = f.P(p + x, 0, dL - 0.68), lc: XY = [l[0], l[1]]
+          revolve(m.win, lc, [[0.1, LANDING + 3.4], [0.2, LANDING + 3.85]], 6, 0, false)
+          cyl(m.cu, lc, 0.24, 0.05, LANDING + 3.85, LANDING + 4.1, 6, null, 0, true)
+        }
+      }
+    }
+  }
+
   // ===== The old building: walls, plinth, cornice =================================
   walls(full.brick, OLD, 0, H_EAVE)
+  // the rusticated basement: its own courses carried on down, on a footing one step proud below the street line
   band(full.sand, OLD, 0, 0.15, 0, H_PL, { bottom: false })
+  band(full.sand, OLD, 0, 0.36, FOOT, 0.12, { bottom: false })
+  if (detail) {
+    band(full.sand, OLD, 0.15, 0.3, H_PL - 0.3, H_PL)
+    for (const z of [0.45, 1.35, 2.25]) band(full.sand, OLD, 0.15, 0.24, z, z + 0.7)
+    for (let z = -0.85; z > FOOT; z -= 1.15) band(full.sand, OLD, 0.36, 0.45, z, z + 0.95)
+  }
   band(full.sand, OLD, 0, 0.55, H_FR, H_EAVE)
   if (detail) {
     band(full.sand, OLD, 0, 0.12, 8.45, 8.85) // string course over the ground floor
@@ -512,7 +637,7 @@ function build(detail: boolean): Mats {
   for (const sx of [1, -1]) {
     const cr = sx > 0 ? COURT : COURT.map(([x, y]): XY => [-x, y])
     const ring = orient(cr, false) // walls face into the courtyard
-    walls(full.brick, ring, 0, H_EAVE)
+    walls(full.brick, ring, FOOT, H_EAVE)
     if (detail) band(full.sand, ring, 0, 0.35, H_FR + 0.2, H_EAVE)
   }
 
@@ -555,10 +680,10 @@ function build(detail: boolean): Mats {
   if (detail) {
     const crest = (part: Part, x0: number, x1: number, y0: number, y1: number, H = H_TOP) => {
       const r = rect(x0, x1, y0, y1)
-      band(part, orient(r, true), -0.05, 0.0, H + 0.75, H + 0.85, { bottom: true })
-      band(part, orient(r, true), -0.05, 0.0, H + 0.05, H + 0.15, { bottom: true })
+      const inner = orient(rect(x0 + 0.05, x1 - 0.05, y0 + 0.05, y1 - 0.05), false)
+      for (const z of [H + 0.05, H + 0.75]) { band(part, orient(r, true), -0.05, 0.0, z, z + 0.1); walls(part, inner, z, z + 0.1) }
       r.forEach((a, i) => {
-        const b = r[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 3.0)
+        const b = r[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 3.6)
         for (let k = 0; k < n; k++) { const t = k / n; prismAt(part, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], 0.05, H, H + 0.75) }
       })
     }
@@ -587,7 +712,7 @@ function build(detail: boolean): Mats {
     rE.quad(m.sand, rE.L / 2, rE.L, H_PL, H_FR, 0.06)
     for (const ds of [-4.2, 0, 4.2]) oldBay(m, rE, rE.L / 2 + ds, 0.06)
     balustrade(m, rE, 0.3, rE.L - 0.3, H_EAVE, H_BAL, 0.45, 0.55)
-    gable(m, rE, rE.L / 2, H_EAVE, 9.0, 25.6, 4.8, 29.6, 30.8, 1.4)
+    gable(m, rE, rE.L / 2, H_EAVE, 8.2, 26.4, 3.8, 29.4, 30.5, 1.4)
     // the south-east pavilion: gable to the Wallanlagen (east)
     const sE = F([58.6, -21.6], [58.6, -8.3])
     quoins(m, sE)
@@ -610,7 +735,7 @@ function build(detail: boolean): Mats {
   for (const [a, b] of [[[-38.2, 69.4], [-58.8, 69.4]], [[-58.8, 69.4], [-58.8, 55.5]], [[58.6, -21.6], [58.6, -8.3]], [[38.6, -21.6], [58.6, -21.6]]] as [XY, XY][]) {
     const f = F(a, b)
     balustrade(full, f, 0.4, f.L - 0.4, H_EAVE, H_BAL, 0.45, 0.55)
-    gable(full, f, f.L / 2, H_EAVE, 10.4, 26.9, 5.8, 31.8, 33.0, 1.6)
+    gable(full, f, f.L / 2, H_EAVE, 9.8, 27.3, 4.8, 30.9, 32.6, 1.6, true)
   }
 
   // ---- the central risalit on Sievekingplatz -------------------------------------------
@@ -619,7 +744,7 @@ function build(detail: boolean): Mats {
     const f = F([10.7, 67.0], [-10.7, 67.0]), c = f.L / 2
     // the sandstone front: side parts flush, the middle five metres proud
     f.quad(m.sand, c, f.L, H_PL, H_FR, 0.06)
-    f.block(m.sand, c, 13.4, 0, 21.0, 0.7, m.sand, false, 0)
+    f.block(m.sand, c, 13.4, FOOT, 21.0, 0.7, m.sand, false, 0)
     for (const ds of [-8.6, 8.6]) oldBay(m, f, c + ds, 0.06)
     for (const ds of [-4.3, 0, 4.3]) {
       // the three portals, raised up the ramp, and the windows above
@@ -634,14 +759,20 @@ function build(detail: boolean): Mats {
       // the order: columns between the bays, the balcony over the portals
       for (const ds of [-6.45, -2.15, 2.15, 6.45]) {
         cyl(m.sand, f.P(c + ds, 0, 1.05).slice(0, 2) as XY, 0.32, 0.3, 8.9, 18.9, 10, m.sand)
-        cyl(m.sand, f.P(c + ds, 0, 1.05).slice(0, 2) as XY, 0.36, 0.36, 1.3, 7.8, 10, m.sand)
+        // the portal's banded columns on their pedestals
+        const q = f.P(c + ds, 0, 1.22).slice(0, 2) as XY
+        f.block(m.sand, c + ds, 1.15, LANDING, 2.05, 1.85, m.sand, false, 0.7)
+        cyl(m.sand, q, 0.4, 0.4, 2.05, 7.5, 10, null)
+        for (let z = 2.55; z < 7; z += 1.2) cyl(m.sand, q, 0.48, 0.48, z, z + 0.8, 8, m.sand, 0, true)
+        f.block(m.sand, c + ds, 1.15, 7.4, 7.9, 1.85, null, true, 0.7)
       }
-      f.block(m.sand, c, 13.8, 7.9, 8.5, 1.45, m.sand, true, 0.7)
-      balustrade(m, f, c - 6.8, c + 6.8, 8.5, 9.4, 1.4, 0.5)
+      f.block(m.sand, c, 14.0, 7.9, 8.5, 1.9, m.sand, true, 0.7)
+      balustrade(m, f, c - 6.9, c + 6.9, 8.5, 9.4, 1.8, 0.5)
       f.block(m.sand, c, 13.8, 18.9, 21.0, 1.2, m.sand, true, 0.7) // entablature
     }
+    frontSteps(m, f, c)
     balustrade(m, f, c - 6.6, c + 6.6, 21.0, H_BAL + 0.1, 1.0, 0.8)
-    gable(m, f, c, 21.0, 8.9, 27.5, 5.1, 32.3, 33.3, 2.4)
+    gable(m, f, c, 21.0, 10.6, 27.7, 5.0, 32.1, 33.4, 2.4, false, true)
     // the copper lantern on its slate base, behind the gable
     const L: XY = [0, 60.0]
     prism(m.slate, rect(-2.6, 2.6, 57.4, 62.6), 27.0, 32.6, m.slate)
@@ -655,7 +786,7 @@ function build(detail: boolean): Mats {
         cyl(m.cu, [L[0] + 1.62 * Math.cos(t), L[1] + 1.62 * Math.sin(t)], 0.2, 0.18, 33.1, 36.3, 8, null)
       }
       cyl(m.slate, L, 1.18, 1.18, 33.1, 36.2, 8, null) // the dark inside
-      cyl(m.cu, L, 1.95, 1.95, 36.0, 36.6, CYL, m.cu, Math.PI / 8)
+      cyl(m.cu, L, 1.95, 1.95, 36.0, 36.6, CYL, m.cu, Math.PI / 8, true)
     } else {
       cyl(m.cu, L, 1.75, 1.75, 33.1, 36.3, 8, null, Math.PI / 8)
       for (let i = 0; i < 8; i++) {
@@ -664,7 +795,7 @@ function build(detail: boolean): Mats {
         const cc: XY = [L[0] + r * nn[0], L[1] + r * nn[1]]
         poly(m.slate, [[cc[0] - tt[0] * 0.45, cc[1] - tt[1] * 0.45, 33.5], [cc[0] + tt[0] * 0.45, cc[1] + tt[1] * 0.45, 33.5], [cc[0] + tt[0] * 0.45, cc[1] + tt[1] * 0.45, 35.6], [cc[0] - tt[0] * 0.45, cc[1] - tt[1] * 0.45, 35.6]], nn)
       }
-      cyl(m.cu, L, 2.0, 2.0, 36.3, 36.8, 8, m.cu, Math.PI / 8)
+      cyl(m.cu, L, 2.0, 2.0, 36.3, 36.8, 8, m.cu, Math.PI / 8, true)
     }
     // the ogee cap, ball and vane rod
     revolve(m.cu, L, [[1.8, 36.6], [1.85, 37.3], [1.55, 38.3], [0.9, 39.2], [0.35, 39.9], [0.2, 40.3]], CYL, Math.PI / 8, false)
@@ -683,8 +814,10 @@ function build(detail: boolean): Mats {
   // ===== The extension (1928-31) ===================================================
   {
     const m = full
-    const ring = orient(extRing(detail ? 22 : 12), true)
-    walls(m.ext, ring, 0, H_EXT)
+    const ring = orient(extRing(detail ? 22 : 11), true)
+    walls(m.ext, ring, FOOT, H_EXT)
+    // below the street line the same clinker, one step proud under a stone ledge
+    footing(m, ring)
     cap(m.slate, ring, H_EXT)
     if (detail) band(m.sand, ring, 0, 0.2, H_EXT - 0.3, H_EXT) // the coping (10 cm behind the towers' faces)
     ring.forEach((a, i) => {
@@ -694,30 +827,37 @@ function build(detail: boolean): Mats {
       if (Math.abs(mx) > 40.5 && my < -54.5) return // inside a tower
       const inner = Math.hypot(mx - ARC_C[0], my - ARC_C[1]) < (R_OUT + R_INN) / 2 && my < -45 && Math.abs(mx) < 33
       const nb = Math.max(1, Math.round(f.L / 3.0))
+      // on the short corner faces the frames are seen from behind past the corner, so there they get sides
+      const pane = (part: Part, s: number, w: number, z0: number, z1: number, d: number) =>
+        detail && f.L < 3.5 ? f.block(part, s, w, z0, z1, d, part, true, d - 0.06) : f.quad(part, s, w, z0, z1, d)
       for (const s of evenly(f.L, nb)) {
         const p = f.P(s, 0)
         if (Math.abs(Math.abs(p[0]) - 40.6) < 2.8 && p[1] > -31) continue // the links
         if (Math.abs(p[0]) > TOWER[0][0] - 1.2 && p[1] < TOWER[2][1] + 1.2) continue // behind a tower
         for (const [z0, z1] of ROWS_EXT) {
           if (inner && Math.abs(p[0]) < HALL_R + 1.0 && z0 < H_HALL + 0.3) continue // behind the hall
-          if (detail) f.quad(m.sand, s, 2.3, z0 - 0.15, z1 + 0.15, 0.06)
-          f.quad(m.win, s, 2.0, z0, z1, 0.12)
+          if (detail) pane(m.sand, s, 2.3, z0 - 0.15, z1 + 0.15, 0.06)
+          pane(m.win, s, 2.0, z0, z1, 0.12)
         }
         if (detail && !(inner && Math.abs(p[0]) < HALL_R + 1.0)) {
-          f.quad(m.sand, s, 1.0, 0.35, 1.75, 0.06); f.quad(m.win, s, 0.8, 0.45, 1.65, 0.12) // basement
-          f.quad(m.sand, s, 0.8, 17.6, 18.5, 0.06); f.quad(m.win, s, 0.6, 17.7, 18.4, 0.12) // attic
+          pane(m.sand, s, 1.9, 0.9, 2.4, 0.06); pane(m.win, s, 1.7, 1.0, 2.3, 0.12) // basement
+          pane(m.sand, s, 0.8, 17.6, 18.5, 0.06); pane(m.win, s, 0.6, 17.7, 18.4, 0.12) // attic
         }
       }
-      if (detail) for (const z of [2.6, 6.4, 10.2, 14.0, 17.2]) {
-        if (inner && Math.abs(mx) < HALL_R + 1.0 && z < H_HALL) continue
-        f.block(m.sand, f.L / 2, f.L, z - 0.12, z + 0.06, 0.18, m.sand, true, 0)
-      }
+    })
+    // the white stone bands, a pair a storey
+    if (detail) for (const z of [2.6, 6.4, 10.2, 14.0, 17.2]) band(m.sand, ring, 0, 0.18, z - 0.12, z + 0.06, {
+      skip: (i) => {
+        const a = ring[i], b = ring[(i + 1) % ring.length], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2
+        return my < -45 && Math.abs(mx) < HALL_R + 1.0 && Math.hypot(mx - ARC_C[0], my - ARC_C[1]) < (R_OUT + R_INN) / 2 && z < H_HALL
+      },
     })
   }
   // the clock towers (east, mirrored), the links and their passages
   {
     const m = half
-    prism(m.ext, TOWER, 0, H_TOW, m.slate)
+    prism(m.ext, TOWER, FOOT, H_TOW, m.slate)
+    footing(m, orient(TOWER, true))
     if (detail) band(m.sand, orient(TOWER, true), 0, 0.35, H_TOW - 0.35, H_TOW)
     const fo = F([49.9, -65.5], [49.9, -55.4]) // outer face (Wallanlagen / Holstenwall)
     for (const [z0, z1] of [[3.5, 4.8], [7.4, 8.6], [11.0, 12.4], [14.9, 16.2]]) for (const ds of [-0.6, 0.6]) fo.quad(m.win, fo.L * 0.42 + ds, 0.75, z0, z1, 0.06)
@@ -739,7 +879,7 @@ function build(detail: boolean): Mats {
     }
     // link: three storeys over a passage on square posts
     prism(m.ext, LINK, 3.6, H_LINK, m.slate, true)
-    for (const x of [38.9, 42.3]) for (const y of [-24.6, -27.4]) prism(m.sand, rect(x - 0.3, x + 0.3, y - 0.3, y + 0.3), 0, 3.6, null)
+    for (const x of [38.9, 42.3]) for (const y of [-24.6, -27.4]) prism(m.sand, rect(x - 0.3, x + 0.3, y - 0.3, y + 0.3), FOOT, 3.6, null)
     for (const [a, b] of [[[38.6, -21.6], [38.6, -30.4]], [[42.6, -30.4], [42.6, -21.6]]] as [XY, XY][]) {
       const f = F(a, b)
       for (const [z0, z1] of [[5.0, 6.8], [8.4, 10.2], [11.6, 13.4]]) for (const ds of [-2.8, 0, 2.8]) {
@@ -756,7 +896,8 @@ function build(detail: boolean): Mats {
     for (let i = 0; i <= n; i++) { const t = (Math.PI * i) / n; ring.push([HALL_C[0] + HALL_R * Math.cos(t), HALL_C[1] + HALL_R * Math.sin(t)]) }
     ring.push([-HALL_R, -61.6], [HALL_R, -61.6])
     const r = orient(ring, true)
-    walls(m.ext, r, 0, H_HALL)
+    walls(m.ext, r, FOOT, H_HALL)
+    footing(m, r)
     cap(m.slate, r, H_HALL)
     if (detail) band(m.sand, r, 0, 0.3, H_HALL - 0.35, H_HALL)
     // the fan-shaped skylight at its south end (glass, drawn in the roof's slate so it stays dark)
@@ -772,8 +913,8 @@ function build(detail: boolean): Mats {
         if (detail) f.quad(m.sand, f.L / 2, 2.2, z0 - 0.15, z1 + 0.15, 0.06)
         f.quad(m.win, f.L / 2, 1.9, z0, z1, 0.12)
       }
-      if (detail) for (const z of [2.9, 7.2, 11.1]) f.block(m.sand, f.L / 2, f.L, z - 0.12, z + 0.06, 0.18, m.sand, true, 0)
     }
+    if (detail) for (const z of [2.9, 7.2, 11.1]) band(m.sand, r, 0, 0.18, z - 0.12, z + 0.06, { skip: (i) => r[i][1] < -60 || r[(i + 1) % r.length][1] < -60 })
   }
 
   // ===== Statues (detail): the trumpeters and the four jurists, verdigris bronze =====
@@ -796,7 +937,7 @@ function build(detail: boolean): Mats {
 
   // ---- mirror the east half and merge -----------------------------------------------
   const out = newMats()
-  for (const k of Object.keys(out) as (keyof Mats)[]) { append(full[k], out[k]); append(half[k], out[k]); mirrorInto(half[k], out[k]) }
+  for (const k of Object.keys(out) as (keyof Mats)[]) { append(full[k], out[k]); append(half[k], out[k]); mirrorInto(half[k], out[k]); const p = out[k].pos; for (let i = 1; i < p.length; i += 3) p[i] += LIFT }
   return out
 }
 
