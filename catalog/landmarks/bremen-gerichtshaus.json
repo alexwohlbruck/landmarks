@@ -1,0 +1,15 @@
+{
+  "id": "bremen-gerichtshaus",
+  "name": "Gerichtshaus",
+  "model": "bremen-gerichtshaus",
+  "place": "bremen",
+  "lng": 8.81077,
+  "lat": 53.07441,
+  "bearing": 121.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/2193685"
+  ],
+  "wikidata": "Q1802821"
+}

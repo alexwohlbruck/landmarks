@@ -1,0 +1,153 @@
+{
+  "id": "bremen-gerichtshaus",
+  "file": "models/bremen-gerichtshaus.glb",
+  "source": "generators/bremen-gerichtshaus.ts",
+  "detail": "models/bremen-gerichtshaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "government",
+    "renaissance-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Court house of 1891-1895 on the Domsheide in Bremen, a yellow and red brick block with sandstone dressings, round corner towers, a five-arched loggia, a square tower over the carriage way and a cell house with a round hall in its yard.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Altes Gerichtsgebäude - Landgericht Bremen (2024).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Gerichtsgebäude_-_Landgericht_Bremen_(2024).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Landgericht 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Landgericht_01.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Landgericht 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Landgericht_02.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Landgericht 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Landgericht_03.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Landgericht 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Landgericht_04.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domsheide mit Landgericht Bremen und Postamt 1 (2024).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Domsheide_mit_Landgericht_Bremen_und_Postamt_1_(2024).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gerichtsgebäude Bremen Landgericht 0297.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Gerichtsgebäude_Bremen_Landgericht_0297.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Landgericht, Bremen, Germany (5759518800).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landgericht,_Bremen,_Germany_(5759518800).jpg",
+      "author": "yeowatzup",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "LandgerichtBremen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:LandgerichtBremen.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Landgericht Bremen (7282273280).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landgericht_Bremen_(7282273280).jpg",
+      "author": "larsjuh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Landgericht Bremen (7282273878).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landgericht_Bremen_(7282273878).jpg",
+      "author": "larsjuh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Landgericht Bremen (Bremen Courthouse).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landgericht_Bremen_(Bremen_Courthouse).jpg",
+      "author": "CarlDurose",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landgericht Bremen Portal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landgericht_Bremen_Portal.jpg",
+      "author": "Unknown (Commons uploader, \"me\")",
+      "license": "Public domain"
+    },
+    {
+      "title": "Landgericht Bremen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landgericht_Bremen.jpg",
+      "author": "Garitzko",
+      "license": "Public domain"
+    },
+    {
+      "title": "Landgericht Bremen Riss.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landgericht_Bremen_Riss.jpg",
+      "author": "Unknown",
+      "license": "Public domain"
+    },
+    {
+      "title": "Verbindungsbrücke Amtsgericht Landgericht Bremen 0294.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Verbindungsbrücke_Amtsgericht_Landgericht_Bremen_0294.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Verbindungsbrücke Amtsgericht Landgericht Bremen 0295.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Verbindungsbrücke_Amtsgericht_Landgericht_Bremen_0295.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Verbindungsbrücke Amtsgericht Landgericht Bremen 0296.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Verbindungsbrücke_Amtsgericht_Landgericht_Bremen_0296.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}
