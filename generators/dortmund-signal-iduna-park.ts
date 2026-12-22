@@ -526,10 +526,10 @@ function build(detail: boolean) {
     // rakers
     for (const u of [-63, -49, -35, -21, -7, 7, 21, 35, 49, 63]) {
       const a = at(s, u, D - 5.6, Q - 1.2), b = at(s, u, D - 0.7, F0 + 0.1)
-      if (detail) bar(dark, a, b, 0.7, 0.9, dir(s, 0, 0, 1), false)
+      if (detail) bar(dark, a, b, 0.7, 0.9, dir(s, 0, 0, 1))
       else tubeRod(steel, a, b, 0.75, 4)
     }
-    if (detail) for (let k = 0; k < 9; k++) for (const q of [-1, 1]) bar(dark, at(s, -56 + 14 * k + q * 6.8, D - 4.4, 28.1), at(s, -56 + 14 * k + q * 0.3, D - 1.1, F0 - 0.5), 0.35, 0.35, dir(s, 0, 1, 0), false)
+    if (detail) for (let k = 0; k < 9; k++) for (const q of [-1, 1]) bar(dark, at(s, -56 + 14 * k + q * 6.8, D - 4.4, 28.1), at(s, -56 + 14 * k + q * 0.3, D - 1.1, F0 - 0.5), 0.35, 0.35, dir(s, 0, 1, 0))
   }
 
   // --- North: two great glass bays over an undercroft, dark banners at the
