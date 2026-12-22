@@ -1,0 +1,32 @@
+{
+  "id": "dortmund-opernhaus",
+  "name": "Opernhaus Dortmund",
+  "model": "dortmund-opernhaus",
+  "place": "dortmund",
+  "lng": 7.46176,
+  "lat": 51.51098,
+  "bearing": 311.88,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7097864",
+  "replaces": [
+    "way/131570788",
+    "way/700542395",
+    "way/700542396",
+    "way/700542397",
+    "way/23359890",
+    "way/23359928",
+    "way/502647464",
+    "way/502647465",
+    "way/660171165",
+    "way/700542398",
+    "way/700542399",
+    "way/700542400",
+    "way/700542401",
+    "way/700542402",
+    "way/700542403",
+    "way/700542404",
+    "way/700542405",
+    "way/700542406"
+  ]
+}
