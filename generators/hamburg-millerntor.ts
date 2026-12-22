@@ -8,7 +8,7 @@
  *
  * Writes models/hamburg-millerntor.glb (Low, <= 6,500 triangles) and
  * models/hamburg-millerntor.detail.glb (High, drawn from zoom 16): stepped
- * terraces with their aisles, windows per storey, the gallery columns at
+ * terraces with their aisles and the words in the seats, windows per storey, the gallery columns at
  * their real count with rails and stairs, solar panels in rows, the
  * floodlight lamps one by one.
  *
@@ -43,8 +43,41 @@
  *    with the club crest, in the middle of its south front.
  * Secondary: solar panels on the Haupttribüne roof (outer half), the
  * Nordtribüne's 2025-26 "Regenbogensolar" array (see doubts), floodlight
- * gantries on the Gegengerade and Haupttribüne roofs, brown-red seats with
- * grey terraces and aisles, the video wall in the south-east gap.
+ * gantries on the Gegengerade and Haupttribüne roofs, the video wall in the
+ * south-east gap, and the stands' own words:
+ * - Gegengerade: grey standing terrace with red stairs, on the red parapet
+ *   over it "KEIN FUSSBALL DEN FASCHISTEN", in the black seats "FC ST. PAULI
+ *   1910 MILLERNTOR" (photos 2016 and, for the parapet, 2024).
+ * - Südtribüne: "VORAN SANKT PAULI" on its parapet, white blocks at both ends
+ *   of the seats (photos 2024 and 2026).
+ * - Nordtribüne: brown seats to the west, white to the east, with a heart in the
+ *   other colour in each of the two middle fields (photo 2015).
+ * - Haupttribüne: white, red and white seat blocks near its south end (2024,
+ *   2026). Its northern end is hidden in every photo and stays plain.
+ * The low model has the colours without words or hearts.
+ *
+ * Ground
+ * - The place is right: in the 2024 orthophoto the pitch's centre lies within
+ *   0.3 m of the anchor and the four roofs' outer edges within about 1 m of the drawn ones.
+ *   The city's survey (DGM1) has pitch and street level with each other,
+ *   20.6-20.8 m above sea level. The map's ground is what is wrong: up to
+ *   12 m over the real one under the Haupttribüne, falling to 3.5 m under it
+ *   in the middle of the pitch.
+ * - So the street datum stands LIFT = 7.7 m above y = 0 (the lowest drawn
+ *   ground), about 4 m over the real street, and walls, towers and posts run
+ *   plain down to it. Steps lead from the datum down to the drawn ground
+ *   where the doors are: along the Gegengerade, before the Süd's towers and
+ *   the Nord's two doors. These steps are not in reality.
+ * - The pitch is drawn, though STYLE.md leaves pitches to the map: the map's
+ *   lies on that slope, below the first rows on one side and over them on the
+ *   other. It is a level lawn 2.1 m over the street datum (really level
+ *   with it), just clear of the drawn ground everywhere inside the bowl, with
+ *   a solid edge at the open corners. The front row is at 3.2 m instead of
+ *   about 1.4, so the terraces rise a little less; their back row and all
+ *   roofs keep their heights over the street.
+ * - The lawn is laid in squares so that both GLBs have the same lowest
+ *   vertices in the bowl's dip: the map stands each GLB on the ground under
+ *   those, and the model would jump between the two otherwise.
  *
  * Sources
  * - OSM: leisure=stadium way/381109520 (capacity 29,546); grandstands
@@ -112,7 +145,7 @@
  * bunker photos (scaled on its 80 m roof): the same eave within a metre,
  * glazed box 3.5-16.2. Haupt- and Südtribüne rear blocks 17.6 to their
  * parapet (estimated from the 2024 aerials against the roof edge, 5
- * storeys); Kita to the same (OSM 5 levels). Rakes from 1.4 m at the front
+ * storeys); Kita to the same (OSM 5 levels). Rakes from the front
  * row to 16 m at the back, estimated from the inside photos; gantries 7 m
  * over the roof, estimated.
  *
@@ -123,19 +156,17 @@
  *   green, blue, lilac, grey), colours sampled from that photo and a little
  *   deepened, since low evening light washes them out there; the two grey
  *   outer bands share the roof's material.
- * - Ten materials, four over STYLE.md's six: the four solar colours. The
- *   array is the roof's best-known mark and has no likeness in the other six.
+ * - Ten materials, four over STYLE.md's six: the four solar colours, which
+ *   have no likeness among the others. The lawn shares the solar array's
+ *   green, so it is a little lighter, and that band a little deeper, than real.
  * - The mint fascia and the white steel share one pale mint material
  *   (six-material cap): the fascia reads paler and the truss a touch green.
- * - Seat colours are simplified to blocks: brown-red seats, grey terraces
- *   and aisles; the lettering in the seats is left out, as are all murals
- *   (plain pale panels where large) and signs.
+ * - The words are set in a five-row block font. "White" seats and words share the
+ *   pale mint of the fascia; the brown and black seats share the dark slate of
+ *   the solar panels. The stairs' positions on the terraces are spaced evenly, their
+ *   mouths in the terraces left out; murals (plain pale panels where large) and signs are left out.
  * - The Haupttribüne's west front pier rhythm (7.5 m) is read from one
  *   aerial; the Kita's facade from the orthophoto outline only.
- * - The map's terrain (Mapterhorn) is wrong here: it dips 4-5 m into a bowl
- *   at the pitch and carries the Haupttribüne as an 11-15 m hump. DGM1
- *   shows the site level; the model is true to DGM1 and photos, so on the
- *   map its outer walls may stand partly in that false terrain.
  * - Night: the glazing ribbons, glazed boxes, windows and the gantry lamp
  *   faces are `window`; the terraces and the roof soffits carry floodlight.
  */
@@ -154,13 +185,19 @@ const BEARING = 24.6
 const UP: V3 = [0, 0, 1], DOWN: V3 = [0, 0, -1]
 const E = 0.06 // stand-off for every panel on a surface
 
-// Heights
-const ZF = 1.4 // front row of the terraces
+// Heights over the street (the model's own are LIFT higher)
+/** The street datum stands this far above y = 0 (see Ground in the header). */
+const LIFT = 7.7
+/** y = 0 in street heights: where walls, steps and posts end. */
+const G = -LIFT
+/** The drawn lawn, over the street datum it is really level with, so that it clears the map's false ground. */
+const PITCH = 2.1
+const ZF = 3.2 // front row of the terraces (really about 1.4 over the pitch, here 1.1)
 const ZR = 16 // back row
 const RIB0 = 16.8 // glazing ribbon
 const SOFFIT = 20.3 // roof underside at its edges
 const ROOF = 21.4 // fascia top
-const ROOF_TOP = 21.25 // the roof sheet, just under the fascia's top edge
+const ROOF_TOP = ROOF // the roof sheet, flush with the fascia's top edge
 const BLOCK = 17.6 // Haupt/Süd rear blocks and the Kita
 const APEX = 26.6
 
@@ -215,6 +252,41 @@ function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number
 /** The terrace's height at depth v. */
 const rake = (s: Side, v: number) => ZF + ((ZR - ZF) * v) / s.R
 
+// ---------------------------------------------------------------- the seats
+// A 5-row block font, top row first.
+const FONT: Record<string, string[]> = {
+  A: ['XXXX', 'X..X', 'XXXX', 'X..X', 'X..X'], B: ['XXX.', 'X..X', 'XXX.', 'X..X', 'XXX.'], C: ['XXXX', 'X...', 'X...', 'X...', 'XXXX'],
+  D: ['XXX.', 'X..X', 'X..X', 'X..X', 'XXX.'], E: ['XXXX', 'X...', 'XXX.', 'X...', 'XXXX'], F: ['XXXX', 'X...', 'XXX.', 'X...', 'X...'],
+  H: ['X..X', 'X..X', 'XXXX', 'X..X', 'X..X'], I: ['X', 'X', 'X', 'X', 'X'], K: ['X..X', 'X.X.', 'XX..', 'X.X.', 'X..X'],
+  L: ['X...', 'X...', 'X...', 'X...', 'XXXX'], M: ['X...X', 'XX.XX', 'X.X.X', 'X...X', 'X...X'], N: ['X..X', 'XX.X', 'X.XX', 'X..X', 'X..X'],
+  O: ['XXXX', 'X..X', 'X..X', 'X..X', 'XXXX'], P: ['XXXX', 'X..X', 'XXXX', 'X...', 'X...'], R: ['XXX.', 'X..X', 'XXX.', 'X.X.', 'X..X'],
+  S: ['XXXX', 'X...', 'XXXX', '...X', 'XXXX'], T: ['XXX', '.X.', '.X.', '.X.', '.X.'], U: ['X..X', 'X..X', 'X..X', 'X..X', 'XXXX'],
+  V: ['X..X', 'X..X', 'X..X', '.XX.', '.XX.'], '1': ['.X', 'XX', '.X', '.X', '.X'], '9': ['XXXX', 'X..X', 'XXXX', '...X', 'XXXX'],
+  '0': ['XXXX', 'X..X', 'X..X', 'X..X', 'XXXX'], '.': ['.', '.', '.', '.', 'X'], ' ': ['..', '..', '..', '..', '..'],
+}
+/** The text's lit runs in one font row, as [from, to] fractions of its length. */
+const textRuns = (text: string, row: number): [number, number][] => {
+  const line = [...text].map((c) => FONT[c][row]).join('.')
+  return [...line.matchAll(/X+/g)].map((m) => [m.index / line.length, (m.index + m[0].length) / line.length])
+}
+/** Seat patterns on the back rows: text between s0 and s1 (left to right from the pitch), over rows r0..r1 from the bottom. */
+type Text = { text: string; s0: number; s1: number; r0: number; r1: number }
+const SEATS: Partial<Record<Side['name'], Text[]>> = {
+  east: [
+    { text: 'FC ST. PAULI', s0: -51, s1: -14.5, r0: 3, r1: 8 },
+    { text: '1910', s0: -9.5, s1: 5.5, r0: 2, r1: 11 },
+    { text: 'MILLERNTOR', s0: 11, s1: 49, r0: 3, r1: 8 },
+  ],
+}
+/** The parapet between standing terrace and seats: depth (fraction), and the words on it. */
+const BAND: Partial<Record<Side['name'], { f: number; text?: Text }>> = {
+  east: { f: 0.55, text: { text: 'KEIN FUSSBALL DEN FASCHISTEN', s0: -46, s1: 42, r0: 0, r1: 0 } },
+  south: { f: 0.45, text: { text: 'VORAN SANKT PAULI', s0: -34, s1: 31, r0: 0, r1: 0 } },
+  north: { f: 0.42 },
+}
+/** Inside a heart of half-width 1 standing on its tip at h = 0, its top at h = 1. */
+const heart = (x: number, h: number) => (h < 0.6 ? Math.abs(x) < 0.12 + h / 0.68 : ((Math.abs(x) - 0.5) / 0.52) ** 2 + ((h - 0.55) / 0.45) ** 2 < 1)
+
 function build(detail: boolean) {
   const brick = new Part(), pale = new Part(), roof = new Part(), win = new Part(), red = new Part(), slate = new Part()
   const peach = new Part(), lime = new Part(), sky = new Part(), lilac = new Part() // the rainbow solar array
@@ -225,29 +297,69 @@ function build(detail: boolean) {
     const fullRoof = rb >= V
 
     // ---- the terrace
-    // Seat colours by depth: brown-red seats, grey standing terraces.
-    const seatFrom = s.name === 'west' ? 0 : s.name === 'north' ? 0.45 : s.name === 'east' ? 0.55 : 2
-    const redBands: [number, number][] = s.name === 'south' ? [[0.42, 0.5], [0.78, 0.86]] : [[seatFrom, 1]]
-    const isRed = (f: number) => redBands.some(([a, b]) => f >= a && f < b)
-    const aisle = 1.3, block = detail ? 11 : 14
+    // Standing terraces are grey with red stairs, up to a parapet; behind it the seats, near-black.
+    const bandDef = BAND[s.name], fb = bandDef?.f ?? 0
+    const aisle = 1.3, block = detail ? 11 : 20
     {
-      // stepped rows (8 broad tiers in the low model), each split into seat blocks and grey aisles
-      const rows = detail ? Math.round(R / 0.8) : 8
-      const cutsU: number[] = [u0]
-      for (let u = u0 + block; u < u1 - 4; u += block) cutsU.push(u - aisle / 2, u + aisle / 2)
-      cutsU.push(u1)
+      const rows = detail ? Math.round(R / 0.8) : 8, kb = Math.round(rows * fb), up = rows - kb
+      const stairs: number[] = []
+      for (let u = u0 + block; u < u1 - 4; u += block) stairs.push(u)
+      /** The colour at u (s from left to right, seen from the pitch) on row k. */
+      const colour = (u: number, k: number): Part => {
+        const t = -u, stair = stairs.findIndex((a) => Math.abs(u - a) < aisle / 2)
+        if (k < kb) return stair >= 0 ? red : roof
+        const r = k - kb, h = (r + 0.5) / up, st = stairs.filter((a) => a < u).length, nb = stairs.length
+        for (const x of detail ? SEATS[s.name] ?? [] : []) {
+          if (r < x.r0 || r >= x.r1 || t < x.s0 || t > x.s1) continue
+          const f = (t - x.s0) / (x.s1 - x.s0), row = 4 - Math.floor(((r - x.r0) * 5) / (x.r1 - x.r0))
+          if (textRuns(x.text, row).some(([a, b]) => f >= a && f < b)) return pale
+        }
+        if (stair >= 0) return s.name === 'south' ? red : roof
+        // north: brown to the west, white to the east, and a heart of the other colour in each of the middle fields
+        if (s.name === 'north') return (t > 16 || (t > -16 && t < 0)) !== (detail && Math.abs(t) < 16 && heart((Math.abs(t) - 8) / 6.6, (h - 0.06) / 0.88)) ? pale : slate
+        // south: white blocks at both ends
+        if (s.name === 'south') return st === 0 || st >= nb ? pale : slate
+        // west: white, red and white blocks near the southern end
+        if (s.name === 'west') return u > 17.4 && u < 28.4 || u > 39.4 && u < 50.4 ? pale : u > 28.4 && u < 39.4 ? red : slate
+        return slate
+      }
       for (let k = 0; k < rows; k++) {
         const v0 = (k * R) / rows, v1 = ((k + 1) * R) / rows
         const z0 = rake(s, v0), z1 = rake(s, v1)
-        const rowRed = isRed((k + 0.5) / rows)
-        for (let j = 0; j + 1 < cutsU.length; j++) {
-          const a = cutsU[j], b = cutsU[j + 1]
-          const p = j % 2 === 1 || !rowRed ? roof : red
+        // runs of one colour, cut at the stairs and at every half metre of seats
+        const us = [u0, u1, ...stairs.flatMap((a) => [a - aisle / 2, a + aisle / 2])]
+        for (let u = Math.ceil(u0 * 2) / 2; u < u1; u += detail ? 0.5 : 2) us.push(u)
+        for (const x of detail && k >= kb ? SEATS[s.name] ?? [] : []) for (let q = 0; q < 5; q++) for (const [a, b] of textRuns(x.text, q)) us.push(-(x.s0 + a * (x.s1 - x.s0)), -(x.s0 + b * (x.s1 - x.s0)))
+        us.sort((a, b) => a - b)
+        let from = u0, p = colour((us[0] + us[1]) / 2, k)
+        for (let i = 1; i < us.length; i++) {
+          const next = i + 1 < us.length ? (us[i + 1] - us[i] < 1e-4 ? p : colour((us[i] + us[i + 1]) / 2, k)) : null
+          if (next === p) continue
+          const a = from, b = us[i]
           // riser, then tread
           q(p, s, [[a, v0, z0], [b, v0, z0], [b, v0, z1], [a, v0, z1]], [0, -1, 0])
           q(p, s, [[a, v0, z1], [b, v0, z1], [b, v1, z1], [a, v1, z1]], [0, 0, 1])
+          from = b
+          if (next) p = next
         }
-        // the steps' ends sit on the open ends' glass screens, which close their profile
+        // the steps' ends in front of the glass end screens: brick up to the treads
+        if (!s.open0) q(slate, s, [[u0, v0, z0], [u0, v0, z1], [u0, v1, z1]], [-1, 0, 0])
+        if (!s.open1) q(slate, s, [[u1, v0, z0], [u1, v0, z1], [u1, v1, z1]], [1, 0, 0])
+        const vg = 0.3 * R
+        if (v0 < vg - 0.01) for (const [open, u, dir] of [[s.open0, u0, -1], [s.open1, u1, 1]] as [boolean, number, number][])
+          if (open) q(brick, s, v1 <= vg ? [[u, v0, z0], [u, v0, z1], [u, v1, z1]] : [[u, v0, z0], [u, v0, z1], [u, vg, z1], [u, vg, rake(s, vg)]], [dir, 0, 0])
+      }
+      if (bandDef) {
+        // the parapet: a wall standing on the row, with its words
+        const v = (kb * R) / rows, z = rake(s, v), H = 1.9, col = s.name === 'east' ? red : s.name === 'south' ? slate : brick
+        sbox(col, s, u0 + 0.12, u1 - 0.12, v - 0.3, v - 0.02, z - 0.2, z + H, 'b')
+        if (detail && bandDef.text) {
+          const { text, s0, s1 } = bandDef.text
+          for (let r = 0; r < 5; r++) for (const [a, b] of textRuns(text, r)) {
+            const x0 = -(s0 + a * (s1 - s0)), x1 = -(s0 + b * (s1 - s0)), h1 = z + H - 0.18 - r * 0.31, h0 = h1 - 0.31
+            q(pale, s, [[x1, v - 0.3 - E, h0], [x0, v - 0.3 - E, h0], [x0, v - 0.3 - E, h1], [x1, v - 0.3 - E, h1]], [0, -1, 0])
+          }
+        }
       }
     }
     // the low wall to the pitch
@@ -270,7 +382,7 @@ function build(detail: boolean) {
     } else {
       q(win, s, [[u0, V, RIB0], [u1, V, RIB0], [u1, V, SOFFIT], [u0, V, SOFFIT]], [0, 1, 0])
       // mullions in the ribbon
-      const step = detail ? 3.7 : 7.4
+      const step = detail ? 3.7 : 10
       for (let u = u0 + step; u < u1 - 1; u += step) sbox(pale, s, u - 0.12, u + 0.12, V, V + E + 0.04, RIB0, SOFFIT, 'ib')
     }
     // the ribbon's sill: a pale band where brick meets glass (the rear blocks have their parapet instead)
@@ -279,15 +391,17 @@ function build(detail: boolean) {
     // ---- the roof: a closed slab, sheet on top, soffit under, fascia round
     {
       const va = -0.6, vb = fullRoof ? V + 0.4 : rb + 0.3
+      const top1 = s.name === 'east' ? ROOF + 0.08 : s.name === 'north' ? ROOF - 0.08 : ROOF // their corners overlap the neighbours' by half a metre
       const ua = s.open0 ? u0 - 0.4 : u0, ub = s.open1 ? u1 + 0.4 : u1
       // fascia band all round (the closed corner's joins are drawn by the corner)
-      q(pale, s, [[ua, va, SOFFIT], [ub, va, SOFFIT], [ub, va, ROOF], [ua, va, ROOF]], [0, -1, 0])
-      q(pale, s, [[ua, vb, SOFFIT], [ub, vb, SOFFIT], [ub, vb, ROOF], [ua, vb, ROOF]], [0, 1, 0])
-      if (s.open0) q(pale, s, [[ua, va, SOFFIT], [ua, vb, SOFFIT], [ua, vb, ROOF], [ua, va, ROOF]], [-1, 0, 0])
-      if (s.open1) q(pale, s, [[ub, va, SOFFIT], [ub, vb, SOFFIT], [ub, vb, ROOF], [ub, va, ROOF]], [1, 0, 0])
-      q(roof, s, [[ua, va, ROOF_TOP], [ub, va, ROOF_TOP], [ub, vb, ROOF_TOP], [ua, vb, ROOF_TOP]], [0, 0, 1])
+      q(pale, s, [[ua, va, SOFFIT], [ub, va, SOFFIT], [ub, va, top1], [ua, va, top1]], [0, -1, 0])
+      q(pale, s, [[ua, vb, SOFFIT], [ub, vb, SOFFIT], [ub, vb, top1], [ua, vb, top1]], [0, 1, 0])
+      if (s.open0) q(pale, s, [[ua, va, SOFFIT], [ua, vb, SOFFIT], [ua, vb, top1], [ua, va, top1]], [-1, 0, 0])
+      if (s.open1) q(pale, s, [[ub, va, SOFFIT], [ub, vb, SOFFIT], [ub, vb, top1], [ub, va, top1]], [1, 0, 0])
+      q(roof, s, [[ua, va + 0.5, top1], [ub, va + 0.5, top1], [ub, vb, top1], [ua, vb, top1]], [0, 0, 1])
       // the fascia's top lip, so the sheet doesn't show its edge
-      q(pale, s, [[ua, va, ROOF], [ub, va, ROOF], [ub, va + 0.5, ROOF], [ua, va + 0.5, ROOF]], [0, 0, 1])
+      const la = s.open0 ? ua : ua + 0.1, lb = s.open1 ? ub : ub - 0.1 // clear of the other roof's sheet in the closed corner
+      q(pale, s, [[la, va, top1], [lb, va, top1], [lb, va + 0.5, top1], [la, va + 0.5, top1]], [0, 0, 1])
       q(slate, s, [[ua, va, SOFFIT], [ub, va, SOFFIT], [ub, vb, SOFFIT], [ua, vb, SOFFIT]], [0, 0, -1])
       if (detail) {
         // the cantilever girders under the roof, every 7.4 m
@@ -311,7 +425,7 @@ function build(detail: boolean) {
       if (fullRoof) q(win, s, [[u, R, RIB0], [u, V, RIB0], [u, V, SOFFIT], [u, R, SOFFIT]], n)
       else q(win, s, [[u, R, BLOCK], [u, rb, BLOCK], [u, rb, SOFFIT], [u, R, SOFFIT]], n)
       // a pale frame round the screen
-      sbox(pale, s, u - (dir < 0 ? 0.3 : 0), u + (dir > 0 ? 0.3 : 0), vg - 0.3, vg, rake(s, vg), SOFFIT, 'b')
+      sbox(pale, s, u - (dir < 0 ? 0.3 : 0.22), u + (dir > 0 ? 0.3 : 0.22), vg - 0.36, vg + 0.06, rake(s, vg) - 0.3, SOFFIT)
       // windows in the wedge's rear block
       for (const [z0, z1] of [[1.2, 3.4], [6, 8.4], [10.5, 12.9]] as [number, number][]) {
         const vv = (R + V) / 2
@@ -431,6 +545,8 @@ function build(detail: boolean) {
     sbox(win, s, u0, u1, V, V + P, zt0, BLOCK, 'itb')
     q(pale, s, [[u0, V, zt0], [u1, V, zt0], [u1, V + P, zt0], [u0, V + P, zt0]], [0, 0, -1])
     sbox(pale, s, u0, u1, V, V + P + 0.1, BLOCK, BLOCK + 0.7, 'i')
+    // its back over the block's roof, where no tower stands
+    for (const [a, b] of (s.name === 'south' ? [[u0, -7.4], [-2.4, 2.6], [7.6, u1]] : [[u0, u1]]) as XY[]) q(pale, s, [[a, V, BLOCK], [b, V, BLOCK], [b, V, BLOCK + 0.7], [a, V, BLOCK + 0.7]], [0, -1, 0])
     // brick piers and glazed bays below it
     const bay = 7.5
     const n = Math.round((u1 - u0) / bay)
@@ -463,9 +579,15 @@ function build(detail: boolean) {
     q(brick, s, [[s.u0, 32.4, 0], [s.u0, V, 0], [s.u0, V, BLOCK], [s.u0, 32.4, BLOCK]], [-1, 0, 0])
     for (const [z0, z1] of [[4.4, 6.9], [11.2, 13.7]] as XY[]) q(win, s, [[s.u0 - E, 34.5, z0], [s.u0 - E, 37.5, z0], [s.u0 - E, 37.5, z1], [s.u0 - E, 34.5, z1]], [-1, 0, 0])
     const TP = 2.9, TOP = 19.6, NA = detail ? 10 : 6
+    /** The edge of a panel standing off the wall at v0, round its centre (cu, cz). */
+    const rim = (p: Part, pts: [number, number, number][], cu: number, cz: number, v0: number) => pts.forEach((a, k) => {
+      const b = pts[(k + 1) % pts.length]
+      q(p, s, [a, b, [b[0], v0, b[2]], [a[0], v0, a[2]]], [(a[0] + b[0]) / 2 - cu, 0, (a[2] + b[2]) / 2 - cz])
+    })
     for (const [a, b] of [[-7.4, -2.4], [2.6, 7.6]] as XY[]) {
       sbox(brick, s, a, b, V, V + TP, 0, TOP, 'ib')
-      sbox(pale, s, a - 0.1, b + 0.1, V, V + TP + 0.1, TOP, TOP + 0.4, 'i')
+      q(brick, s, [[a, V, BLOCK], [b, V, BLOCK], [b, V, TOP], [a, V, TOP]], [0, -1, 0]) // its back over the block's roof
+      sbox(pale, s, a - 0.1, b + 0.1, V, V + TP + 0.1, TOP, TOP + 0.4)
       // a tall window with a semicircular head
       const c = (a + b) / 2, r = (b - a) / 2 - 0.8, zs = 15.2 - r
       const pts: [number, number, number][] = [[c - r, V + TP + E, 2.5], [c + r, V + TP + E, 2.5]]
@@ -473,12 +595,13 @@ function build(detail: boolean) {
         const t = (k / NA) * Math.PI
         pts.push([c + r * Math.cos(t), V + TP + E, zs + r * Math.sin(t)])
       }
-      q(win, s, pts, [0, 1, 0])
+      q(win, s, pts, [0, 1, 0]); rim(win, pts, c, 8, V + TP)
       // brick string courses (dark band) in detail
-      if (detail) for (const z of [7.2, 11.4]) sbox(slate, s, a, b, V + TP, V + TP + 0.12, z, z + 0.4, 'ib')
+      if (detail) for (const z of [7.2, 11.4]) sbox(slate, s, a, b, V + TP, V + TP + 0.12, z, z + 0.4, 'i')
     }
     // the glazed bay between the towers, the red awning
-    sbox(win, s, -2.4, 2.6, V, V + 1.6, 0, 16.4, 'ilrb')
+    sbox(win, s, -2.4, 2.6, V, V + 1.6, 0.3, 16.4, 'ilrb')
+    sbox(brick, s, -2.4, 2.6, V, V + 1.6, 0, 0.3, 'ilrb')
     sbox(pale, s, -2.4, 2.6, V, V + 1.7, 16.4, 16.9, 'ilr')
     sbox(red, s, -2.2, 2.4, V + 1.6, V + 3.4, 3.1, 3.4, '')
     // the crest: a pale disc with a red centre on the west tower
@@ -490,7 +613,7 @@ function build(detail: boolean) {
           const t = (k / N) * Math.PI * 2
           pts.push([c[0] + rr * Math.cos(t), V + TP + off, c[1] + rr * Math.sin(t)])
         }
-        q(p, s, pts, [0, 1, 0])
+        q(p, s, pts, [0, 1, 0]); rim(p, pts, c[0], c[1], V + TP)
       }
       disc(pale, r, 0.24)
       disc(red, r * 0.6, 0.32)
@@ -544,7 +667,7 @@ function build(detail: boolean) {
     for (let k = 0; k < N; k++) {
       const a = k / N, b = (k + 1) / N
       if (!detail) {
-        face(red, [at(a, 0, ZF), at(a, Rt(a), ZR), at(b, Rt(b), ZR), at(b, 0, ZF)], [0, 0, 1])
+        face(slate, [at(a, 0, ZF), at(a, Rt(a), ZR), at(b, Rt(b), ZR), at(b, 0, ZF)], [0, 0, 1])
       } else {
         const rows = 30
         for (let r = 0; r < rows; r++) {
@@ -553,8 +676,11 @@ function build(detail: boolean) {
           const A0 = at(a, Rt(a) * f0, 0), B0 = at(b, Rt(b) * f0, 0), A1 = at(a, Rt(a) * f1, 0), B1 = at(b, Rt(b) * f1, 0)
           const cz = (p: V3, z: number): V3 => [p[0], p[1], z]
           const out = nrm3([(A0[0] + B0[0]) / 2 - P0[0], (A0[1] + B0[1]) / 2 - P0[1], 0])
-          face(red, [cz(A0, z0), cz(B0, z0), cz(B0, z1), cz(A0, z1)], vmul(out, -1))
-          face(red, [cz(A0, z1), cz(B0, z1), cz(B1, z1), cz(A1, z1)], UP)
+          face(slate, [cz(A0, z0), cz(B0, z0), cz(B0, z1), cz(A0, z1)], vmul(out, -1))
+          face(slate, [cz(A0, z1), cz(B0, z1), cz(B1, z1), cz(A1, z1)], UP)
+          // its two ends, where its steps do not match the stands' own
+          if (!k) face(slate, [cz(A0, z0), cz(A0, z1), cz(A1, z1)], [0, 1, 0])
+          if (k === N - 1) face(slate, [cz(B0, z0), cz(B0, z1), cz(B1, z1)], [1, 0, 0])
         }
       }
       // the inner back wall (boxes) and the outer ribbon
@@ -571,31 +697,35 @@ function build(detail: boolean) {
     {
       const A: V3 = [P0[0] + 0.6, P0[1], 0], B: V3 = [P0[0], P0[1] + 0.6, 0]
       const n = nrm3([1, 1, 0])
-      face(pale, [[A[0], A[1] - 0.4, SOFFIT], [B[0] + 0.4, B[1], SOFFIT], [B[0] + 0.4, B[1], ROOF], [A[0], A[1] - 0.4, ROOF]], n)
-      face(roof, [[A[0], A[1] - 0.4, ROOF_TOP], [P0[0], P0[1], ROOF_TOP], [B[0] + 0.4, B[1], ROOF_TOP]], UP)
+      face(pale, [[A[0], A[1] - 0.4, SOFFIT], [B[0] + 0.4, B[1], SOFFIT], [B[0] + 0.4, B[1], ROOF + 0.08], [A[0], A[1] - 0.4, ROOF + 0.08]], n)
+      face(roof, [[A[0], A[1] - 0.4, ROOF + 0.08], [P0[0], P0[1], ROOF + 0.08], [B[0] + 0.4, B[1], ROOF + 0.08]], UP)
       face(slate, [[A[0], A[1] - 0.4, SOFFIT], [P0[0], P0[1], SOFFIT], [B[0] + 0.4, B[1], SOFFIT]], DOWN)
     }
     // the Kita "Piraten-Nest": from the roof's back curve out to the OSM outline
     const outer: XY[] = [[-71.8, -62.9], [-70.9, -66.5], [-69.2, -74.1], [-64.7, -81.7], [-57.6, -87.5], [-48.2, -92], [-40.6, -92]]
-    // inner curve, sampled to match: the roof's back edge
-    const M = outer.length - 1
-    const inner: V3[] = outer.map((_, k) => { const t = k / M; return at(t, rbt(t), 0) })
     // the outer start meets the Haupt rear block at y -59.4..-62.9
     const outerFull: XY[] = [[-72, -59.4], ...outer]
-    const innerFull: V3[] = [at(0, H.rb, 0), ...inner]
     const L = outerFull.length
     const KT = BLOCK
+    // the deck (the roof playground): from the glazing's own foot out to the outline, so it neither leaves a slit nor
+    // reaches into the stand; the two lines have different points, so it is sewn together by angle
+    {
+      const ins: XY[] = Array.from({ length: N + 1 }, (_, k) => { const p = at(k / N, rbt(k / N), 0); return [p[0], p[1]] })
+      const ang = (p: XY) => Math.atan2(-(p[1] - P0[1]), -(p[0] - P0[0]))
+      let i = 0, o = 0
+      while (i < N || o < L - 1) {
+        const a = ins[i], b = outerFull[o], stepOut = i === N || (o < L - 1 && ang(outerFull[o + 1]) < ang(ins[i + 1])), c = stepOut ? outerFull[++o] : ins[++i]
+        face(roof, [[a[0], a[1], KT], [b[0], b[1], KT], [c[0], c[1], KT]], UP)
+      }
+    }
     for (let k = 0; k + 1 < L; k++) {
       const o0 = outerFull[k], o1 = outerFull[k + 1]
-      const i0 = innerFull[k], i1 = innerFull[k + 1]
       const n: V3 = [o1[1] - o0[1], -(o1[0] - o0[0]), 0]
       const d = nrm3(n)
       // make it face away from the pitch corner
       const mid: XY = [(o0[0] + o1[0]) / 2 - P0[0], (o0[1] + o1[1]) / 2 - P0[1]]
       const out = d[0] * mid[0] + d[1] * mid[1] > 0 ? d : vmul(d, -1)
       face(brick, [[o0[0], o0[1], 0], [o1[0], o1[1], 0], [o1[0], o1[1], KT], [o0[0], o0[1], KT]], out)
-      // the deck (the roof playground)
-      face(roof, [[i0[0], i0[1], KT], [i1[0], i1[1], KT], [o1[0], o1[1], KT], [o0[0], o0[1], KT]], UP)
       // parapet with its fence line
       const po0 = vadd([o0[0], o0[1], 0], vmul(out, 0.12)), po1 = vadd([o1[0], o1[1], 0], vmul(out, 0.12))
       face(pale, [[po0[0], po0[1], KT - 0.5], [po1[0], po1[1], KT - 0.5], [po1[0], po1[1], KT + 0.8], [po0[0], po0[1], KT + 0.8]], out)
@@ -633,19 +763,70 @@ function build(detail: boolean) {
     face(win, [P(-3.7, 1 + E, 6.5), P(3.7, 1 + E, 6.5), P(3.7, 1 + E, 10.7), P(-3.7, 1 + E, 10.7)], f)
   }
 
+  // =================================================================== the pitch: see Ground in the header
+  {
+    const x0 = -40.6, x1 = 40.5, y0 = -59.4, y1 = 59.8, gx = 35.6, gy = 55.5, z = PITCH
+    const f = (p: Part, a: number, b: number, c: number, d: number, h = z) => face(p, [[a, c, h], [b, c, h], [b, d, h], [a, d, h]], UP)
+    // in squares: the map stands each GLB on the ground under its lowest vertices, so both must have the same ones here
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 12; j++) f(lime, -gx + (gx * i) / 4, -gx + (gx * (i + 1)) / 4, -gy + (gy * j) / 6, -gy + (gy * (j + 1)) / 6)
+    f(roof, x0, -gx, y0, y1); f(roof, gx, x1, y0, y1); f(roof, -gx, gx, y0, -gy); f(roof, -gx, gx, gy, y1)
+    // its edge, down to the ground, for the open corners
+    const c: V3[] = [[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]]
+    c.forEach((a, i) => { const b = c[(i + 1) % 4]; face(roof, [a, b, [b[0], b[1], z], [a[0], a[1], z]], [b[1] - a[1], a[0] - b[0], 0]) })
+    // the markings, 105 x 68 m, 6 cm up and a little bold
+    const w = detail ? 0.15 : 0.28, X = 34, Y = 52.5, h = z + E
+    for (const s of [-1, 1]) {
+      f(pale, s * X - w, s * X + w, -Y - w, Y + w, h)
+      f(pale, -X + w, X - w, s * Y - w, s * Y + w, h)
+      for (const [hx, d] of detail ? [[20.16, 16.5], [9.16, 5.5]] : [[20.16, 16.5]]) {
+        const yi = s * (Y - d)
+        f(pale, -hx - w, hx + w, yi - w, yi + w, h)
+        for (const t of [-1, 1]) f(pale, t * hx - w, t * hx + w, Math.min(yi + s * w, s * (Y - w)), Math.max(yi + s * w, s * (Y - w)), h)
+      }
+      if (detail) {
+        for (const t of [-1, 1]) bar(pale, [t * 3.75, s * Y, z], [t * 3.75, s * Y, z + 2.5], 0.22, 0.22, [0, 1, 0], false)
+        bar(pale, [-3.86, s * Y, z + 2.5], [3.86, s * Y, z + 2.5], 0.22, 0.22, UP, true)
+      }
+    }
+    const nc = detail ? 32 : 12, C = (r: number, i: number): V3 => [r * Math.cos((2 * Math.PI * i) / nc), r * Math.sin((2 * Math.PI * i) / nc), h]
+    for (let i = 0; i < nc; i++) face(pale, [C(9.15 - w, i), C(9.15 + w, i), C(9.15 + w, i + 1), C(9.15 - w, i + 1)], UP)
+    f(pale, -X + w, -9.15 - w, -w, w, h); f(pale, -9.15 + w * 1.3, 9.15 - w * 1.3, -w, w, h); f(pale, 9.15 + w, X - w, -w, w, h)
+  }
+
+  // =================================================================== the plinth of steps from the street datum down to the drawn ground
+  {
+    const n = detail ? 10 : 3
+    const flight = (s: Side, a: number, b: number, d: number) => {
+      const run = 3.15 / (n - 1), v0 = s.V + d
+      q(roof, s, [[a, s.V, 0.02], [b, s.V, 0.02], [b, v0, 0.02], [a, v0, 0.02]], [0, 0, 1])
+      for (let i = 0; i < n; i++) {
+        const hi = i ? (G * i) / n : 0.02, lo = (G * (i + 1)) / n, v = v0 + run * i
+        q(roof, s, [[a, v, lo], [b, v, lo], [b, v, hi], [a, v, hi]], [0, 1, 0])
+        if (i + 1 < n) q(roof, s, [[a, v, lo], [b, v, lo], [b, v + run, lo], [a, v + run, lo]], [0, 0, 1])
+        for (const [u, t] of [[a, -1], [b, 1]]) q(roof, s, [[u, i ? v - run : s.V, G], [u, v, G], [u, v, hi], [u, i ? v - run : s.V, hi]], [t, 0, 0])
+      }
+    }
+    flight(SIDES[0], SIDES[0].u0, SIDES[0].u1, 2.6)
+    flight(SIDES[3], -12, 12, 4)
+    flight(SIDES[1], -38, -24, 1.6)
+  }
+
   // At night the terraces and the roof soffits are lit by the floodlights.
   const inBowl = (p: V3) => Math.abs(p[0]) < 80 && Math.abs(p[1]) < 100
-  const terrace = (p: V3, n: V3) => (inBowl(p) && p[2] < ZR + 0.5 && n[2] > 0.3 ? 0.55 : 0)
-  const soffit = (p: V3, n: V3) => (n[2] < -0.5 && p[2] > SOFFIT - 2 ? 0.45 : 0)
+  const terrace = (p: V3, n: V3) => (inBowl(p) && p[2] < LIFT + ZR + 0.5 && n[2] > 0.3 ? 0.55 : 0)
+  const seatsLit = (p: V3, n: V3) => (Math.abs(p[0]) < 64 && Math.abs(p[1]) < 87 ? terrace(p, n) : 0)
+  const soffit = (p: V3, n: V3) => (n[2] < -0.5 && p[2] > LIFT + SOFFIT - 2 ? 0.45 : terrace(p, n))
+  // from street heights to the model's: y = 0 is the lowest drawn ground, and everything that stood on the street runs down to it
+  for (const part of [brick, pale, roof, win, red, slate, peach, lime, sky, lilac]) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = Math.abs(part.pos[i]) < 1e-6 ? 0 : part.pos[i] + LIFT
   return [
     { part: brick, material: finish('millerntor-brick', 0x934f41) },
-    { part: pale, material: finish('millerntor-mint', 0xd0e9da) },
+    { part: pale, material: { ...finish('millerntor-mint', 0xd0e9da), ...(detail && { floodlight: seatsLit }) } },
     { part: roof, material: { ...PALETTE.roof, color: 0xb4b9ba, floodlight: terrace } },
     { part: win, material: { ...PALETTE.window } },
-    { part: red, material: { ...finish('millerntor-red', 0x923838), floodlight: terrace } },
-    { part: slate, material: { ...finish('millerntor-slate', 0x56637a), floodlight: soffit } },
+    { part: red, material: { ...finish('millerntor-red', 0xa33a3a), floodlight: terrace } },
+    { part: slate, material: { ...finish('millerntor-slate', 0x4a4d57), floodlight: soffit } },
     { part: peach, material: finish('millerntor-solar-orange', 0xe0ba97, 0.6) },
-    { part: lime, material: finish('millerntor-solar-green', 0xc6dba0, 0.6) },
+    { part: lime, material: { ...finish('millerntor-solar-green', 0x9cc073, 0.6), floodlight: (p: V3) => (p[2] < LIFT + PITCH + 1 ? 0.6 : 0) } },
     { part: sky, material: finish('millerntor-solar-blue', 0x93b2d3, 0.6) },
     { part: lilac, material: finish('millerntor-solar-lilac', 0xaca4da, 0.6) },
   ]
@@ -660,7 +841,7 @@ if (import.meta.main)
     const parts = build(detail)
     const tris = parts.reduce((n, x) => n + x.part.triangles, 0)
     const glb = writeGlb('Millerntor-Stadion', parts, {
-      license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', bearing: BEARING, elevation: 0, height: APEX,
+      license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', bearing: BEARING, elevation: 0, height: APEX + LIFT,
     })
     if (tris > maxTris || glb.length > maxBytes || parts.length > 10)
       throw new Error(`${file}: over budget, ${tris} triangles, ${glb.length} bytes, ${parts.length} materials`)
