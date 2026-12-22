@@ -1,0 +1,74 @@
+{
+  "id": "stuttgart-porscheplatz",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "sculpture",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A steel sculpture by Gerry Judah on the Porscheplatz roundabout: three white pylons, each folded from two tapering legs, lean apart and carry a white Porsche 911 at the tip.",
+  "detail": "models/stuttgart-porscheplatz.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Kreisverkehr am Porscheplatz mit Skulptur, Stuttgart-Zuffenhausen 2026-07-05",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreisverkehr_am_Porscheplatz_mit_Skulptur,_Stuttgart-Zuffenhausen_2026-07-05.jpg",
+      "author": "Ötzi99",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Porscheplatz Skulptur Stuttgart 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Porscheplatz_Skulptur_Stuttgart_3.jpg",
+      "author": "RudolfSimon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Porscheplatz Skulptur Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Porscheplatz_Skulptur_Stuttgart.jpg",
+      "author": "RudolfSimon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Reaching for the sky at Porsche Museum (48234118446)",
+      "url": "https://commons.wikimedia.org/wiki/File:Reaching_for_the_sky_at_Porsche_Museum_(48234118446).jpg",
+      "author": "Iain Cameron from Ellon, Scotland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "At Porsche Museum (5) (48235417541)",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Porsche_Museum_(5)_(48235417541).jpg",
+      "author": "Iain Cameron from Ellon, Scotland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Skulpturen in Stuttgart, 0137",
+      "url": "https://commons.wikimedia.org/wiki/File:Skulpturen_in_Stuttgart,_0137.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0 de"
+    }
+  ],
+  "file": "models/stuttgart-porscheplatz.glb",
+  "source": "generators/stuttgart-porscheplatz.ts"
+}
