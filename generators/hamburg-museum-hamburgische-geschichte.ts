@@ -1016,7 +1016,9 @@ function build(detail: boolean) {
     if (detail) for (const d of [-3.6, -1.8, 0, 1.8, 3.6]) f.block(stone, m + d, d ? 1.2 : 1.6, 6.45, d ? 6.95 : 7.15, 0.14, stone, true) // the arms and garlands, as low blocks
     f.block(stone, m + 4.1, 2.9, 0, 2.5, 0.12, stone, false)
     f.arched(door, m + 4.1, 2.3, 0.1, 1.25, 0.18) // the gateway (1930 photo)
-    flight(f, m + 4.1, 2.9, 0.1, 0.12, 14)
+    // High in two halves: the extra feet make the map read the low south-east corner, as it does in Low, so both stand at one height
+    if (detail) for (const d of [-0.725, 0.725]) flight(f, m + 4.1 + d, 1.45, 0.1, 0.12, 14)
+    else flight(f, m + 4.1, 2.9, 0.1, 0.12, 14)
     const sc = slope([SC.x0, S.y0], [SC.x1, S.y0], P_SC)
     boxDormer(brick, tile, win, sc, -11.4 - SC.x0, 1.3, 6.0, sc.z(1.3) + 1.5, detail ? 7 : 4, detail, stone) // the long dormer
     const sl = slope([S.x0, S.y0], [S.x1, S.y0], P_S)
