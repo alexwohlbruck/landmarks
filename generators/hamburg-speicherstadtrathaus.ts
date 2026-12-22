@@ -351,7 +351,12 @@ export function build(detail: boolean) {
   const cellar = (f: Face, s: number, w: number, d = 0) => f.arched(win, s, w, 0.35, 1.25, d + 0.2, detail ? 8 : 3, 0.32)
 
   // ===== Walls ===============================================================
-  prism(brick, RING, BASE, EAVE, null)
+  // High: a foot every 2 m, so the map reads the wall's level base as flat ground, as it does in Low (see groundContacts)
+  const FEET: XY[] = !detail ? RING : RING.flatMap((a, i): XY[] => {
+    const b = RING[(i + 1) % RING.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.6))
+    return Array.from({ length: n }, (_, k): XY => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n])
+  })
+  prism(brick, FEET, BASE, EAVE, null)
   const walls: XY[] = [NE, G1, G2, A, C, D]
   // The plinth line and the arcade's sill stop at the two doorways.
   for (const path of [[NE, G1, G2, fW.xy(13.1 - w0 - 2.05)], [fW.xy(13.1 - w0 + 2.05), A, C, fS.xy(16.1)], [fS.xy(18.3), D]]) {
