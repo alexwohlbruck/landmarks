@@ -1,0 +1,171 @@
+{
+  "id": "bremen-muehle-am-wall",
+  "file": "models/bremen-muehle-am-wall.glb",
+  "source": "generators/bremen-muehle-am-wall.ts",
+  "detail": "models/bremen-muehle-am-wall.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "windmill",
+    "smock-mill",
+    "brick",
+    "park"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Gallery smock mill of 1833 on a former bastion in the Bremen Wallanlagen, its timber top rebuilt after a fire in 1898, with a five-storey octagonal clinker base, four shuttered sails and a fantail.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Herdentorswallmühle",
+      "url": "https://de.wikipedia.org/wiki/Herdentorswallmühle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Herdentorswallmühle, Bremen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Herdentorswallm%C3%BChle,_Bremen.jpg",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Herdentorswallmühle (Bremen).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Herdentorswallm%C3%BChle_(Bremen).jpg",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mitte - Am Wall Windmill - 20200820175742.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mitte_-_Am_Wall_Windmill_-_20200820175742.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mitte - Am Wall Windmill - 20200820175713.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mitte_-_Am_Wall_Windmill_-_20200820175713.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen.jpg",
+      "author": "Ihsan Singin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen October 2012-10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_October_2012-10.jpg",
+      "author": "Alvesgaspar",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen windmill Mühle am Wall 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_windmill_M%C3%BChle_am_Wall_01.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen windmill Mühle am Wall 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_windmill_M%C3%BChle_am_Wall_02.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kappe der Wallmühle in Bremen (2014).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kappe_der_Wallm%C3%BChle_in_Bremen_(2014).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Wallmühle.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Wallm%C3%BChle.JPG",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Herdentorswallmühle G1 LfD1174.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Herdentorswallm%C3%BChle_G1_LfD1174.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Herdentorswallmühle G2 LfD1174.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Herdentorswallm%C3%BChle_G2_LfD1174.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Herdentorswallmühle G3 LfD1174.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Herdentorswallm%C3%BChle_G3_LfD1174.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Herdentorswallmühle G4 LfD1174.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Herdentorswallm%C3%BChle_G4_LfD1174.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mühle am Wall-Bremen-2024-msu-7941-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%BChle_am_Wall-Bremen-2024-msu-7941-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mühle am Wall-Bremen-2024-msu-7950-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%BChle_am_Wall-Bremen-2024-msu-7950-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mühle am Wall-Bremen-2024-msu-8342-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%BChle_am_Wall-Bremen-2024-msu-8342-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mühle am Wall, Bremen, July, 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%BChle_am_Wall,_Bremen,_July,_2019.jpg",
+      "author": "Alexey Komarov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Muhle am Wall, Bremen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Muhle_am_Wall,_Bremen.jpg",
+      "author": "Jfromaway",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Mühle am Wall.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_M%C3%BChle_am_Wall.JPG",
+      "author": "Monika Hoerath",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
