@@ -1,0 +1,22 @@
+{
+  "id": "dortmund-propsteikirche",
+  "name": "Propsteikirche St. Johannes Baptist",
+  "model": "dortmund-propsteikirche",
+  "place": "dortmund",
+  "lng": 7.462757,
+  "lat": 51.513603,
+  "bearing": 2.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1438534",
+  "replaces": [
+    "way/139708537",
+    "way/698257018",
+    "way/698257019",
+    "way/698257020",
+    "way/698257021",
+    "way/698257022",
+    "way/698257023",
+    "way/698257024"
+  ]
+}
