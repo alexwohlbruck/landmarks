@@ -1,0 +1,146 @@
+{
+  "id": "stuttgart-porsche-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A car museum of 2009 by Delugan Meissl: a white faceted body with a polished steel underside, carried on three concrete cores above a low folded base, with one glazed front leaning out over the forecourt.",
+  "detail": "models/stuttgart-porsche-museum.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Porsche Museum 1 2013 March",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_Museum_1_2013_March.jpg",
+      "author": "Morio",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Porsche Museum 2 2013 March",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_Museum_2_2013_March.jpg",
+      "author": "Morio",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Porsche-Museum in summer",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche-Museum_in_summer.JPG",
+      "author": "RudolfSimon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Construction of the Porsche-Museum (2009) IMG 2701",
+      "url": "https://commons.wikimedia.org/wiki/File:Construction_of_the_Porsche-Museum_(2009)_IMG_2701.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Porsche Museum in Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_Museum_in_Stuttgart.JPG",
+      "author": "Avi1111 dr. avishai teicher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Porsche-Museum from West in summer",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche-Museum_from_West_in_summer.JPG",
+      "author": "RudolfSimon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2021-10-01-Porsche-Museum",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-10-01-Porsche-Museum.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2021-10-01-Porsche-Museum-Stuttgart-02",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-10-01-Porsche-Museum-Stuttgart-02.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Porsche-Museum in Stuttgart-Zuffenhausen 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche-Museum_in_Stuttgart-Zuffenhausen_05.jpg",
+      "author": "Giftzwerg 88",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bahnhof Neuwirtshaus1",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Neuwirtshaus1.JPG",
+      "author": "Baron2105",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Porsche Museum (27349431760)",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_Museum_(27349431760).jpg",
+      "author": "Christine und Hagen Graf from Fitou, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart 08-2012 - panoramio (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_08-2012_-_panoramio_(3).jpg",
+      "author": "adirricor",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Porschemuseum",
+      "url": "https://commons.wikimedia.org/wiki/File:Porschemuseum.JPG",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "At Porsche Museum (48240421787)",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Porsche_Museum_(48240421787).jpg",
+      "author": "Iain Cameron from Ellon, Scotland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "At Porsche Museum (48234116061)",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Porsche_Museum_(48234116061).jpg",
+      "author": "Iain Cameron from Ellon, Scotland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Porsche Museum at night 2013 March",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_Museum_at_night_2013_March.jpg",
+      "author": "Morio",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Porschemuseum Stahlfassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Porschemuseum_Stahlfassade.JPG",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Porsche-Museum am Porscheplatz Stuttgart-Zuffenhausen 2007 Foto Wolfgang Pehlemann DSCN8511",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Porsche-Museum_am_Porscheplatz_Stuttgart-Zuffenhausen_2007_Foto_Wolfgang_Pehlemann_DSCN8511.jpg",
+      "author": "Wolfgang Pehlemann Wiesbaden Germany",
+      "license": "CC BY-SA 3.0 de"
+    }
+  ],
+  "file": "models/stuttgart-porsche-museum.glb",
+  "source": "generators/stuttgart-porsche-museum.ts"
+}
