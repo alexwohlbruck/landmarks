@@ -59,7 +59,7 @@ import type { Scene } from './render'
 
 const ROOT = join(import.meta.dir, '..')
 const TILES = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
-/** Mapterhorn's z15 covers lidar countries; elsewhere it stops lower (z12 at Giza), so `--zoom` reads that. */
+/** Mapterhorn's z15 covers lidar countries; elsewhere it stops lower (z12 at Giza), and a missing tile is read from the one above it, as the map does. */
 let Z = 15
 const SIZE = 512
 const CACHE = join(homedir(), '.cache', 'landmarks', 'mapterhorn')
@@ -146,21 +146,47 @@ async function tile(x: number, y: number): Promise<Float32Array> {
   return found
 }
 
-async function loadTile(x: number, y: number): Promise<Float32Array> {
+/** Below this zoom a missing tile is open ocean. */
+const COARSEST = 8
+/** The lowest zoom a tile was really read at. */
+let readZoom = Infinity
+
+async function loadTile(x: number, y: number, z = Z): Promise<Float32Array> {
   mkdirSync(CACHE, { recursive: true })
-  const file = join(CACHE, `${Z}-${x}-${y}.webp`)
+  const file = join(CACHE, `${z}-${x}-${y}.webp`)
   if (!existsSync(file)) {
-    const url = TILES.replace('{z}', String(Z)).replace('{x}', String(x)).replace('{y}', String(y))
+    const url = TILES.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))
     const res = await fetch(url)
-    // Mapterhorn has no tiles over open ocean, where the map's ground is sea level.
-    if (res.status === 404) return new Float32Array(SIZE * SIZE)
+    // No tile here: the map stretches the one above it. Mapterhorn has none at
+    // any zoom over open ocean, where the map's ground is sea level.
+    if (res.status === 404) return z <= COARSEST ? new Float32Array(SIZE * SIZE) : quarter(await loadTile(x >> 1, y >> 1, z - 1), x & 1, y & 1)
     if (!res.ok) throw new Error(`${url}: ${res.status}`)
     writeFileSync(file, new Uint8Array(await res.arrayBuffer()))
   }
+  readZoom = Math.min(readZoom, z)
   const { data, info } = await sharp(readFileSync(file)).removeAlpha().raw().toBuffer({ resolveWithObject: true })
   if (info.width !== SIZE || info.height !== SIZE) throw new Error(`${file}: ${info.width}x${info.height}, expected ${SIZE}`)
   const out = new Float32Array(SIZE * SIZE)
   for (let i = 0; i < out.length; i++) out[i] = data[i * 3] * 256 + data[i * 3 + 1] + data[i * 3 + 2] / 256 - 32768
+  return out
+}
+
+/** One quarter of a tile (qx, qy: 0 or 1) stretched to a whole tile, bilinear between pixel centres. */
+export function quarter(parent: Float32Array, qx: number, qy: number, size = SIZE): Float32Array {
+  const out = new Float32Array(size * size), last = size - 1
+  const at = (i: number, q: number) => {
+    const p = Math.min(last, Math.max(0, (i + 0.5 + q * size) / 2 - 0.5)), i0 = Math.floor(p)
+    return [i0, Math.min(last, i0 + 1), p - i0]
+  }
+  for (let y = 0; y < size; y++) {
+    const [y0, y1, fy] = at(y, qy)
+    for (let x = 0; x < size; x++) {
+      const [x0, x1, fx] = at(x, qx)
+      const a = parent[y0 * size + x0] * (1 - fx) + parent[y0 * size + x1] * fx
+      const b = parent[y1 * size + x0] * (1 - fx) + parent[y1 * size + x1] * fx
+      out[y * size + x] = a * (1 - fy) + b * fy
+    }
+  }
   return out
 }
 
@@ -273,23 +299,7 @@ const TERRAIN_COLOUR = [0.37, 0.42, 0.31]
  * the lowest ground, as placed.
  */
 export async function groundScene(scene: Scene, glb: Uint8Array, place: Place): Promise<number> {
-  return atCoveredZoom(() => groundAt(scene, glb, place))
-}
-
-/**
- * Mapterhorn's z15 covers lidar countries only (not Mexico City, not Giza):
- * run `read` a zoom lower where a tile is missing, as the map does.
- */
-async function atCoveredZoom<T>(read: () => Promise<T>): Promise<T> {
-  const start = Z
-  try {
-    for (let z = start; ; z--) {
-      Z = z
-      try { return await read() } catch (err) {
-        if (z <= 10 || !/: 404$/.test((err as Error).message)) throw err
-      }
-    }
-  } finally { Z = start }
+  return groundAt(scene, glb, place)
 }
 
 async function groundAt(scene: Scene, glb: Uint8Array, place: Place): Promise<number> {
@@ -368,12 +378,8 @@ async function check() {
   }
 
   const prims = readGlb(new Uint8Array(readFileSync(file)))
-  // Every read below is at the zoom the placement found tiles at.
-  const asked = Z
-  let placedAt = Z
-  const placed = await atCoveredZoom(async () => { const p = await placeOnTerrain(prims, place); placedAt = Z; return p })
-  Z = placedAt
-  if (Z !== asked) console.log(`Mapterhorn z${Z}: no z${asked} tiles here`)
+  const placed = await placeOnTerrain(prims, place)
+  if (readZoom < Z) console.log(`Mapterhorn z${readZoom}: no z${Z} tiles here`)
   const { lift, shift, ground, lowest, own, contacts, contactGround, fill, raw, rise, n, bounds: { minX, maxX, minZ, maxZ } } = placed
   if (place.elevation <= 0 && !own.follows && !fill) console.log('warning: no fill (ground did not load)')
   console.log(`model ground: ${JSON.stringify(own)}; minimum ${lowest}; whole model moved ${f2(shift)} m`)
