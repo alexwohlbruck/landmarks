@@ -1,0 +1,124 @@
+{
+  "id": "dortmund-adlerturm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "tower",
+    "museum",
+    "city-wall"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "D-shaped tower of the medieval city wall, rebuilt in 1992 on a concrete ring over its excavated foundations, with a slate cone roof topped by an eagle and pieces of town wall on both sides; a children's museum.",
+  "detail": "models/dortmund-adlerturm.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Adlerturm Dortmund (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Adlerturm_Dortmund_(1).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Adlerturm Dortmund (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Adlerturm_Dortmund_(2).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Adlerturm Dortmund (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Adlerturm_Dortmund_(3).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Adlerturm Dortmund historische Fundamente.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Adlerturm_Dortmund_historische_Fundamente.jpg",
+      "author": "Tbachner",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Adlerturm Dortmund, 28.1.14 - panoramio (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Adlerturm_Dortmund,_28.1.14_-_panoramio_(1).jpg",
+      "author": "Sebastian “sebrem” B…",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Adlerturm Dortmund, 28.1.14 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Adlerturm_Dortmund,_28.1.14_-_panoramio.jpg",
+      "author": "Sebastian “sebrem” B…",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Adlerturm Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Adlerturm_Dortmund.jpg",
+      "author": "TijsB",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Denkmalnummer B 0002 Dortmund - Dortmunder Stadtbefestigung - Wachttürme - Adlerturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Denkmalnummer_B_0002_Dortmund_-_Dortmunder_Stadtbefestigung_-_Wachtt%C3%BCrme_-_Adlerturm.jpg",
+      "author": "PfauM",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DO-Mittelalterlicher Laufradkran-Museum Adlerturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO-Mittelalterlicher_Laufradkran-Museum_Adlerturm.jpg",
+      "author": "Dat doris",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Dortmund - Adlerturm 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund_-_Adlerturm_01.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund - Adlerturm 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund_-_Adlerturm_02.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund - Adlerturm 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund_-_Adlerturm_03.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund - Adlerturm 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund_-_Adlerturm_04.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Panoramax picture d40f3094-176d-46ba-9a1f-276665f224ea",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=d40f3094-176d-46ba-9a1f-276665f224ea",
+      "author": "nordmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-adlerturm.glb",
+  "source": "generators/dortmund-adlerturm.ts"
+}

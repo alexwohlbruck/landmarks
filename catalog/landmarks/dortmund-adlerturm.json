@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-adlerturm",
+  "name": "Adlerturm",
+  "model": "dortmund-adlerturm",
+  "place": "dortmund",
+  "lng": 7.46937,
+  "lat": 51.51036,
+  "bearing": 333.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/47070853"
+  ],
+  "wikidata": "Q358498"
+}
