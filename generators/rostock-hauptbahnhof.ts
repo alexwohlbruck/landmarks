@@ -129,6 +129,7 @@
  *   lights glow; logos and clock faces are lit in their own colours
  *   (_FLOODLIGHT). The south building glows only downstairs.
  */
+import { closeBacks } from './close-backs'
 import { Part, type V3, type MaterialSpec, cross, sub } from './mesh'
 import { writeModel } from './london-buckingham-palace'
 import { PALETTE, finish } from './palette'
@@ -1020,7 +1021,7 @@ function platformRoof(k: Platforms, r: Roof, detail: boolean) {
     if (x < from + 3 || x > to - 3) continue
     const [c, sn, ss] = section(x)
     for (const [s, e] of [[c - 1.45, sn], [c + 0.65, ss]]) {
-      const lift = (q: number) => hc + DIP * Math.abs(q - c) / Math.abs(e - c) + 0.15
+      const lift = (q: number) => hc + DIP * Math.abs(q - c) / Math.abs(e - c) + 0.24
       poly(grey, [at(x - 0.6, s, lift(s)), at(x + 0.6, s, lift(s)), at(x + 0.6, s + 0.8, lift(s + 0.8)), at(x - 0.6, s + 0.8, lift(s + 0.8))], UP)
     }
   }
@@ -1072,7 +1073,9 @@ function build<K extends string>(name: string, id: string, origin: readonly [num
     LIT.length = 0
     const keys = Object.keys(materials) as K[], k = Object.fromEntries(keys.map((q) => [q, new Part()])) as Record<K, Part>
     draw(k, detail)
-    writeModel(name, id, keys.map((q) => ({ part: k[q], material: materials[q] })), { bearing: 49, osm, height }, detail ? 40000 : 5000, detail ? `${id}.detail` : id)
+    const layers = keys.map((q) => ({ part: k[q], material: materials[q] }))
+    closeBacks(layers)
+    writeModel(name, id, layers, { bearing: 49, osm, height }, detail ? 40000 : 5000, detail ? `${id}.detail` : id)
   }
 }
 

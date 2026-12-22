@@ -108,6 +108,7 @@ type Layer = { part: Part; material: MaterialSpec }
 
 const GW = 1.15 // foot of the gable above the lowest ground (the south-east corner), as the map's terrain draws it
 const EAVE = GW + 8.0, RIDGE = GW + 15.4
+const WT = EAVE - 0.12 // the walls end inside the roof's thickness, neither through it nor short of it
 
 // Footprint (CCW): gable south corner, south wall east end, north-east, gable north corner.
 const SW: XY = [-4.0, -5.3], SE: XY = [7.2, -5.8], NE: XY = [7.2, 5.3], NW: XY = [-7.0, 5.3]
@@ -129,13 +130,13 @@ function build(detail: boolean): Layer[] {
   // ---- the body, to the eave
   const ring: XY[] = [SW, SE, NE, NW]
   // north wall against No. 4 and east wall against the block behind (plain), one face each, outward
-  face(brick, [[NE[0], NE[1], 0], [NW[0], NW[1], 0], [NW[0], NW[1], EAVE], [NE[0], NE[1], EAVE]], [0, 1, 0])
-  face(brick, [[SE[0], SE[1], 0], [NE[0], NE[1], 0], [NE[0], NE[1], EAVE], [SE[0], SE[1], EAVE]], [1, 0, 0])
+  face(brick, [[NE[0], NE[1], 0], [NW[0], NW[1], 0], [NW[0], NW[1], WT], [NE[0], NE[1], WT]], [0, 1, 0])
+  face(brick, [[SE[0], SE[1], 0], [NE[0], NE[1], 0], [NE[0], NE[1], WT], [SE[0], SE[1], WT]], [1, 0, 0])
   // the south wall: brick corner pier by the gable, then plaster
   {
     const { L, P } = along(SW, SE)
-    face(brick, [P(0, 0), P(1.1, 0), P(1.1, EAVE), P(0, EAVE)], [0, -1, 0])
-    face(plaster, [P(1.1, 0), P(L, 0), P(L, EAVE), P(1.1, EAVE)], [0, -1, 0])
+    face(brick, [P(0, 0), P(1.1, 0), P(1.1, WT), P(0, WT)], [0, -1, 0])
+    face(plaster, [P(1.1, 0), P(L, 0), P(L, WT), P(1.1, WT)], [0, -1, 0])
     // its windows (estimated past the first bay): two storeys, three bays
     for (const s of [2.6, 5.6, 8.6]) {
       for (const [z0, z1] of [[GW + 1.3, GW + 3.6], [GW + 4.8, GW + 6.9]] as [number, number][]) {
@@ -164,7 +165,11 @@ function build(detail: boolean): Layer[] {
     face(roof, [nE, nW, dn(nW), dn(nE)], [0, 1, 0])
     face(roof, [dn(sW), [SW[0] + back, SW[1], EAVE - T], [SE[0] + 0.1, SE[1], EAVE - T], dn(sE)], [0, 0.6, -0.8])
     face(roof, [dn(nW), dn(nE), [NE[0] + 0.1, NE[1], EAVE - T], [NW[0] + back, NW[1], EAVE - T]], [0, -0.6, -0.8])
-    face(brick, [[SE[0], SE[1], EAVE], [NE[0], NE[1], EAVE], [NE[0], yr, RIDGE - 0.05]], [1, 0, 0])
+    face(brick, [[SE[0], SE[1], WT], [NE[0], NE[1], WT], [NE[0], yr, RIDGE - 0.12]], [1, 0, 0])
+    // the underside of the roof where it stands out past the east gable
+    const inn = (p: V3): V3 => [NE[0] - 0.05, p[1], p[2]]
+    face(roof, [dn(sE), dn(rE), inn(dn(rE)), inn(dn(sE))], [0, 0.6, -0.8])
+    face(roof, [dn(nE), dn(rE), inn(dn(rE)), inn(dn(nE))], [0, -0.6, -0.8])
     // the roof's thickness at the east and west ends
     face(roof, [sE, rE, dn(rE), dn(sE)], [1, 0, 0])
     face(roof, [rE, nE, dn(nE), dn(rE)], [1, 0, 0])
@@ -255,7 +260,7 @@ function build(detail: boolean): Layer[] {
     const z0 = i === 2 ? FOOT : GW + STEPS[i - 1][1] + 0.34, z1 = GW + STEPS[i][1] - 0.08, zh = z1 - 0.24
     const inner = i < 4 ? STEPS[i + 1][0] + 0.03 : 0
     for (const sg of [-1, 1]) {
-      const R = (a: number, b: number, za: number, zb: number, p: Part, out: number) => rectOn(p, NW, SW, C + (sg * (a + b)) / 2, (b - a) / 2, za, zb, out)
+      const R = (a: number, b: number, za: number, zb: number, p: Part, out: number) => slabOn(p, NW, SW, C + (sg * (a + b)) / 2 - (b - a) / 2, C + (sg * (a + b)) / 2 + (b - a) / 2, za, zb, out)
       R(d0, d1, z0, zh, light, 0.06)
       R(inner, d1, zh, z1, light, 0.06)
       if (!detail) continue

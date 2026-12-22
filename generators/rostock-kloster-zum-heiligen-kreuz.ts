@@ -125,6 +125,7 @@
  * east of the outline's centre in the 1 m surface model; it is drawn
  * centred, as OSM's walls give it.
  */
+import { closed } from './close-backs'
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { triangulate, type XY } from './chi-aon-center'
@@ -671,4 +672,4 @@ function build(detail: boolean) {
   ]
 }
 
-if (import.meta.main) await writeLods(ID, 'Kloster zum Heiligen Kreuz', [54.087441, 12.132452], BEARING, build(false), build(true))
+if (import.meta.main) await writeLods(ID, 'Kloster zum Heiligen Kreuz', [54.087441, 12.132452], BEARING, closed(build(false), 250_000), closed(build(true), 1_500_000))

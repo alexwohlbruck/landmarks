@@ -109,6 +109,7 @@
  * proportions come from distant photos; the 4 m annexes beside the south
  * front are from OSM only.
  */
+import { closed } from './close-backs'
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { ccw, post, strip, ridgeRoof, walls, cap, inset, rect, lathe, spire, along, face, ngon, rectOn, discOn, bbox, ball, pointedOn, type XY } from './munich-frauenkirche'
@@ -826,4 +827,4 @@ function build(detail: boolean) {
   ]
 }
 
-if (import.meta.main) await writeLods(ID, 'St. Marien', [54.089501, 12.138747], BEARING, build(false), build(true))
+if (import.meta.main) await writeLods(ID, 'St. Marien', [54.089501, 12.138747], BEARING, closed(build(false), 250_000), closed(build(true), 1_500_000))

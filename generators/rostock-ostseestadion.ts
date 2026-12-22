@@ -123,6 +123,7 @@
  *  - Elevation 0: the model's y = 0 is the pitch and the north forecourt,
  *    the lowest ground; the other sides sink 3-4 m into the terrain.
  */
+import { closed } from './close-backs'
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { bar, writeLods } from './milan-san-siro'
@@ -749,6 +750,6 @@ function build(detail: boolean) {
 
 if (import.meta.main)
   await writeLods('Ostseestadion', { bearing: BEARING, elevation: 0, height: 59 }, [
-    { file: 'rostock-ostseestadion.glb', parts: build(false), maxTris: 6500, maxBytes: 250_000 },
-    { file: 'rostock-ostseestadion.detail.glb', parts: build(true), maxTris: 40_000, maxBytes: 1_500_000 },
+    { file: 'rostock-ostseestadion.glb', parts: closed(build(false), 250 * 1024), maxTris: 6500, maxBytes: 250 * 1024 },
+    { file: 'rostock-ostseestadion.detail.glb', parts: closed(build(true), 1_500_000), maxTris: 40_000, maxBytes: 1_500_000 },
   ])

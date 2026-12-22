@@ -450,7 +450,12 @@ function build(detail: boolean): Layer[] {
       face(metal, [[a[0], a[1], a[2] - 0.3], [b[0], b[1], b[2] - 0.3], b, a], [b[1] - a[1], a[0] - b[0], 0])
     }
     const tx = -4.9, ty = 29.2, tr = 1.75, ts = detail ? 16 : 10
-    prism(wall, Array.from({ length: ts }, (_, k) => [tx + tr * Math.cos((2 * Math.PI * k) / ts), ty + tr * Math.sin((2 * Math.PI * k) / ts)] as XY), 0, 12.35, false)
+    // its wall ends inside the sloping roof, not over it
+    const tp = (k: number): XY => [tx + tr * Math.cos((2 * Math.PI * k) / ts), ty + tr * Math.sin((2 * Math.PI * k) / ts)]
+    for (let k = 0; k < ts; k++) {
+      const a = tp(k), b = tp(k + 1)
+      face(wall, [[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], cz(b[0]) - 0.15], [a[0], a[1], cz(a[0]) - 0.15]], [b[1] - a[1], a[0] - b[0], 0])
+    }
     for (const [x, y] of [[c0 + 0.4, 24.3], [c0 + 0.4, 19.5]]) bar(metal, [x, y, Z_RB], [x, y, cz(x) - 0.25], 0.2)
     // the stair winding once round it, from a landing on the block's wall up to the roof terrace
     const ns = detail ? 32 : 12, zA = 2.4, zB = Z_RB, r0 = tr - 0.1, r1 = 2.85

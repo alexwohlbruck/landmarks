@@ -93,6 +93,7 @@
  * 203984887, 203984888, the mast parts way/203984882 and 203984885, the
  * cone way/206309447 and the entrance hall way/204515959.
  */
+import { closeBacks } from './close-backs'
 import { Part, writeGlb, cross, len, sub, type V3 } from './mesh'
 import { finish } from './palette'
 import { lathe } from './berlin-fernsehturm'
@@ -382,6 +383,7 @@ async function build(low: boolean) {
     { part: glazing, material: finish('window', 0x64798a) },
   ].filter((p) => p.part.triangles > 0)
   const extras = { bearing: 0, elevation: 0, height: HEIGHT }
+  closeBacks(used)
   if (low) return save(ID, NAME, used, extras, 5000)
   const triangles = used.reduce((n, p) => n + p.part.triangles, 0)
   const glb = writeGlb(NAME, used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east; metres; origin at the ground anchor', ...extras })

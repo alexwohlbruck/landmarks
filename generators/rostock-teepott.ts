@@ -146,6 +146,8 @@ const G = 1.5
 const ZC = 8.5 + G, A = 0.0095, B = 0.0253
 const T = 0.3 // shell thickness as drawn
 const FOOT = 3.6 // the struts' feet outside the rim (orthophoto: the west strut's white top runs 4.4 m out)
+// the drawn terrain over z = 0 at the north-east, west and south-south-east foot (tools/terrain.ts)
+const FEET = [1.1, 2.2, 2.2]
 const RH = 14.6 // the glass hall's wall
 const BAND0 = G + 2.9, BAND1 = G + 3.8, BAND_OUT = 0.3
 const D2R = Math.PI / 180
@@ -312,15 +314,14 @@ function build(detail: boolean): Layer[] {
     // steeply (about 50 degrees) down to its foot 3.6 m outside the rim (DOP)
     const r0 = RH + 0.15, z0 = shellZ(dx * r0, dy * r0, k) - T
     strut(soffit, P(r0, z0 + 0.1), P(rs, zr + 0.05), 1.8, 1.8, 0.75)
-    // and on along the same line to the model's base: the drawn ground stands
-    // 1.2 m over it at the north-east foot and 2.1-2.2 m at the other two,
-    // so a foot that ended at G hung in the air at the first
-    const drop = zr + 0.05 - (G + 0.75), foot = (FOOT * (drop + G)) / drop
-    strut(soffit, P(rs, zr + 0.05), P(rs + foot, 0.75), 1.8, 0.45, 0.75)
+    // it ends on the ground the map draws there, which lies higher at two feet than at the
+    // third, following the same line; the block's top shows, the rest is let into the ground
+    const drop = zr + 0.05 - (G + 0.75), gz = FEET[k], foot = (FOOT * (drop + G - gz + 0.45)) / drop
+    strut(soffit, P(rs, zr + 0.05), P(rs + foot, gz + 0.3), 1.8, 0.45, 0.75)
     if (detail) {
       // the foot block
       const [fx, fy] = [dx * (rs + foot), dy * (rs + foot)]
-      strut(edge, [fx - dx * 0.6, fy - dy * 0.6, 0.25], [fx + dx * 0.6, fy + dy * 0.6, 0.25], 0.55, 0.55, 0.25)
+      strut(edge, [fx - dx * 0.6, fy - dy * 0.6, gz + 0.14], [fx + dx * 0.6, fy + dy * 0.6, gz + 0.14], 0.55, 0.55, 0.6)
     }
   }
 

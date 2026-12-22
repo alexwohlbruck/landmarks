@@ -61,6 +61,7 @@
  * shop fronts behind the trees are simplified; the corner house's pavilion
  * is drawn as in 1986, its present glazing partly hidden.
  */
+import { closed } from './close-backs'
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { triangulate, type XY } from './chi-aon-center'
@@ -419,4 +420,4 @@ function build(detail: boolean) {
 }
 const AZ5 = 3.1 // the arcade's soffit
 
-if (import.meta.main) await writeLods(ID, 'Fünf-Giebel-Haus', [54.088567, 12.133952], BEARING, build(false), build(true), 5000)
+if (import.meta.main) await writeLods(ID, 'Fünf-Giebel-Haus', [54.088567, 12.133952], BEARING, closed(build(false), 250_000), closed(build(true), 1_500_000), 5000)
