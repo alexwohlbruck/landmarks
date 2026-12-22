@@ -1,0 +1,17 @@
+{
+  "id": "dortmund-stadion-rote-erde",
+  "name": "Stadion Rote Erde",
+  "model": "dortmund-stadion-rote-erde",
+  "place": "dortmund",
+  "lng": 7.454126,
+  "lat": 51.492806,
+  "bearing": 351.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/117696182",
+    "way/652233026",
+    "way/1024885319"
+  ],
+  "wikidata": "Q628059"
+}
