@@ -1,0 +1,143 @@
+{
+  "id": "stuttgart-stiftskirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "tower",
+    "protestant",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The late Gothic Protestant collegiate church on Schillerplatz, with two unequal towers, an octagonal-topped west tower 61 m high and a smaller south tower with a slate spire, and the Apostle door on its south porch.",
+  "detail": "models/stuttgart-stiftskirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Stiftskirche Stuttgart-pjt8",
+      "url": "https://commons.wikimedia.org/wiki/File:Stiftskirche_Stuttgart-pjt8.jpg",
+      "author": "Pjt56",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stiftskirche Stuttgart-pjt9",
+      "url": "https://commons.wikimedia.org/wiki/File:Stiftskirche_Stuttgart-pjt9.jpg",
+      "author": "Pjt56",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stuttgart Stiftskirche Westturm 952",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Stiftskirche_Westturm_952.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Stiftskirche Westturm 396",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Stiftskirche_Westturm_396.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Facade tower - Stiftskirche - Stuttgart - Germany 2017 (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_tower_-_Stiftskirche_-_Stuttgart_-_Germany_2017_(2).jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart-Stiftskirche-Suedturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart-Stiftskirche-Suedturm.JPG",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart - Mitte - Stiftskirche - Ansicht der Türme von Osten an Winterabend",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Mitte_-_Stiftskirche_-_Ansicht_der_T%C3%BCrme_von_Osten_an_Winterabend.jpg",
+      "author": "Roman Eisele",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Stiftskirche 951",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Stiftskirche_951.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Stiftskirche Nordwand Treppenturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Stiftskirche_Nordwand_Treppenturm.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Stuttgart Stiftskirche Nordwand Brunnen",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Stiftskirche_Nordwand_Brunnen.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Stuttgart Stiftskirche Nordwesttür",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Stiftskirche_Nordwestt%C3%BCr.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Stiftskirche Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Stiftskirche_Stuttgart.jpg",
+      "author": "Ikar.us",
+      "license": "CC BY 3.0 de"
+    },
+    {
+      "title": "Stuttgart-AusblickStiftskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart-AusblickStiftskirche.jpg",
+      "author": "BegbertBiggs",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "S Stiftskirche und Fruchtkasten",
+      "url": "https://commons.wikimedia.org/wiki/File:S_Stiftskirche_und_Fruchtkasten.jpg",
+      "author": "Xocolatl",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "S-Stiftskirche-1",
+      "url": "https://commons.wikimedia.org/wiki/File:S-Stiftskirche-1.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S-Stiftskirche-2",
+      "url": "https://commons.wikimedia.org/wiki/File:S-Stiftskirche-2.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aerial image of the Old Castle Stuttgart (view from the east)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Old_Castle_Stuttgart_(view_from_the_east).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/stuttgart-stiftskirche.glb",
+  "source": "generators/stuttgart-stiftskirche.ts"
+}
