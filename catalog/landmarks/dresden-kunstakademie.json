@@ -1,0 +1,23 @@
+{
+  "id": "dresden-kunstakademie",
+  "name": "Kunstakademie Dresden",
+  "model": "dresden-kunstakademie",
+  "place": "dresden",
+  "lng": 13.742666,
+  "lat": 51.052843,
+  "bearing": 7.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q14545380",
+  "replaces": [
+    "relation/5761",
+    "way/23058997",
+    "way/23058998",
+    "way/23058999",
+    "way/23059001",
+    "way/23059002",
+    "way/23059003",
+    "way/23059005",
+    "way/243629857"
+  ]
+}

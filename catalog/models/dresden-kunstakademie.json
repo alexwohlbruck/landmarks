@@ -1,0 +1,185 @@
+{
+  "id": "dresden-kunstakademie",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "academy",
+    "museum",
+    "neo-renaissance",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q14545380",
+  "description": "Dresden's academy of fine arts and its exhibition hall on Brühl's Terrace, built 1887-1894 to Constantin Lipsius's design, with a pleated glass dome nicknamed the Lemon Squeezer.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dresden Germany Brühls-Terrace-seen-from-other-side-of-river-Elbe-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Germany_Br%C3%BChls-Terrace-seen-from-other-side-of-river-Elbe-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden-Kunstakademie2-gp",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Kunstakademie2-gp.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden-Kunstakademie-gp",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Kunstakademie-gp.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20121008108DR DD Blick v d Frauenkirche z Kunstakademie",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008108DR_DD_Blick_v_d_Frauenkirche_z_Kunstakademie.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden Germany City-views-from-tower-of-Frauenkirche-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Germany_City-views-from-tower-of-Frauenkirche-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20121008270MDR Dresden-Innere Altstadt Kunstakademie Lipsiusbau",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008270MDR_Dresden-Innere_Altstadt_Kunstakademie_Lipsiusbau.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, der Lipsiusbau mit seiner Kuppel",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_der_Lipsiusbau_mit_seiner_Kuppel.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20250314.Dresden.Georg-Treu-Platz.-014",
+      "url": "https://commons.wikimedia.org/wiki/File:20250314.Dresden.Georg-Treu-Platz.-014.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick Frauenkirche Dresden 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_Frauenkirche_Dresden_05.jpg",
+      "author": "H.Helmlechner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick auf Dresden (36)",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_Dresden_(36).JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden - Kunstakademie (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Kunstakademie_(2).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "01067 Dresden, Kunstakademie 01 2023-06-10",
+      "url": "https://commons.wikimedia.org/wiki/File:01067_Dresden,_Kunstakademie_01_2023-06-10.jpg",
+      "author": "Hangman'sDeath",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Kunstakademie Dresden 2022-01-15 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie_Dresden_2022-01-15_1.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20121006100DR Dresden Brühlsche Terrasse Lipsiusbau Kunstakademie",
+      "url": "https://commons.wikimedia.org/wiki/File:20121006100DR_Dresden_Br%C3%BChlsche_Terrasse_Lipsiusbau_Kunstakademie.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lipsiusbau",
+      "url": "https://commons.wikimedia.org/wiki/File:Lipsiusbau.jpg",
+      "author": "Frank H. aus B.",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kunstakademie, Dresden - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie,_Dresden_-_panoramio.jpg",
+      "author": "Jynto",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kunstakademie (Dresden) 2020-08-01 (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie_(Dresden)_2020-08-01_(02).jpg",
+      "author": "Nakonana",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kunstakademie (Dresden) 2020-08-01 (03)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie_(Dresden)_2020-08-01_(03).jpg",
+      "author": "Nakonana",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Engel auf der Hochschule für bildende Künste01",
+      "url": "https://commons.wikimedia.org/wiki/File:Engel_auf_der_Hochschule_f%C3%BCr_bildende_K%C3%BCnste01.JPG",
+      "author": "Elrond",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HfBK Dresden bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:HfBK_Dresden_bei_Nacht.jpg",
+      "author": "Pudelek",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden, Frauenkirche, Kunstakademie und Sekundogenitur von der Neustädter Seite gesehen",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Frauenkirche,_Kunstakademie_und_Sekundogenitur_von_der_Neust%C3%A4dter_Seite_gesehen.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2007-04-29 Dresden 14",
+      "url": "https://commons.wikimedia.org/wiki/File:2007-04-29_Dresden_14.jpg",
+      "author": "Szilas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "GER Dresden, Kunstakademie 001",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Kunstakademie_001.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation 5761 and its building parts",
+      "url": "https://www.openstreetmap.org/relation/5761",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/dresden-kunstakademie.glb",
+  "detail": "models/dresden-kunstakademie.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dresden-kunstakademie.ts"
+}
