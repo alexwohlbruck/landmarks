@@ -1,0 +1,124 @@
+{
+  "id": "copenhagen-city-hall",
+  "file": "models/copenhagen-city-hall.glb",
+  "detail": "models/copenhagen-city-hall.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-city-hall.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-hall",
+    "government",
+    "tower",
+    "clock-tower",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Town Hall of Copenhagen (aerial view).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_Hall_of_Copenhagen_(aerial_view).jpg",
+      "author": "Bob Collowan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen City Hall, view from Ny Carlsberg Glyptotek, 20220618 1135 7113.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_City_Hall,_view_from_Ny_Carlsberg_Glyptotek,_20220618_1135_7113.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen City Hall (46985271872).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_City_Hall_(46985271872).jpg",
+      "author": "Torbjorn Toby Jorgensen",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen City Hall - Københavns Rådhus (1892-1905).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_City_Hall_-_K%C3%B8benhavns_R%C3%A5dhus_(1892-1905).jpg",
+      "author": "Jens Cederskjold from København S, Danmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen City Hall - Rådhushaven.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_City_Hall_-_R%C3%A5dhushaven.jpg",
+      "author": "Peter Collins from Maidenhead, UK",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen City Hall on Rådhuspladsen (City Hall Square) 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_City_Hall_on_R%C3%A5dhuspladsen_(City_Hall_Square)_2.jpg",
+      "author": "European Commission",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Copenhagen Townhall 20190621.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Townhall_20190621.jpg",
+      "author": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen brick building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_brick_building.jpg",
+      "author": "Kieran Gallagher",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen townhall tower clock 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_townhall_tower_clock_4.jpg",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kbh Rathaus 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kbh_Rathaus_04.jpg",
+      "author": "Christian Bickel",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Kbh Rathaus Eingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kbh_Rathaus_Eingang.jpg",
+      "author": "Christian Bickel",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Københavns Rådhus (37896574981).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavns_R%C3%A5dhus_(37896574981).jpg",
+      "author": "Jorge Láscar from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Københavns Rådhus - Copenhagen City Hall (37866795452).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavns_R%C3%A5dhus_-_Copenhagen_City_Hall_(37866795452).jpg",
+      "author": "Jorge Láscar from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ratusz w Kopenhadze I.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ratusz_w_Kopenhadze_I.jpg",
+      "author": "Photo Gallery",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rådhushaven København.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:R%C3%A5dhushaven_K%C3%B8benhavn.jpg",
+      "author": "Nils Jepsen /user:Nico",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
