@@ -77,6 +77,24 @@
       "license": "CC BY 3.0"
     },
     {
+      "title": "Hamburg 2023 042",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_2023_042.jpg",
+      "author": "Sebastian Wallroth",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg 2023 034",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_2023_034.jpg",
+      "author": "Sebastian Wallroth",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hamburg Kunsthalle 463-h",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Kunsthalle_463-h.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0"
+    },
+    {
       "title": "DOP Zeitreihe belaubt 2024, 20 cm",
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
@@ -85,6 +103,12 @@
     {
       "title": "LoD2-DE Hamburg (measuredHeight)",
       "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "DGM1 Hamburg",
+      "url": "https://geodienste.hamburg.de/HH_WMS_DGM1",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
     }
