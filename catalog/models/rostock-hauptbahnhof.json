@@ -1,0 +1,155 @@
+{
+  "id": "rostock-hauptbahnhof",
+  "file": "models/rostock-hauptbahnhof.glb",
+  "detail": "models/rostock-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/rostock-hauptbahnhof.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "historic",
+    "brick"
+  ],
+  "description": "The north station building of Rostock Hauptbahnhof: a curved pale blue front of 1913 with white pilasters and an open balustrade, its pedimented entrance carrying the clock, before a cream-banded brick hall under pale metal roofs.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Sonnet 5.5",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock main station",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_main_station.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Rostock Hauptbahnhof, 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof,_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof, 2019 (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof,_2019_(02).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof, 2019 (03)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof,_2019_(03).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof, 2019 (04)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof,_2019_(04).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof - Hauptzugang von Norden (6513102085)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof_-_Hauptzugang_von_Norden_(6513102085).jpg",
+      "author": "IngolfBLN",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof - Hauptzugang von Norden (6513111233)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof_-_Hauptzugang_von_Norden_(6513111233).jpg",
+      "author": "IngolfBLN",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Rostock, Germany - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Germany_-_panoramio.jpg",
+      "author": "Marco M.",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof 20070406",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof_20070406.jpg",
+      "author": "Wieder at Japanese Wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Station clock, Rostock (P1060433)",
+      "url": "https://commons.wikimedia.org/wiki/File:Station_clock,_Rostock_(P1060433).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RostockHbfEilgutgebäudeNO",
+      "url": "https://commons.wikimedia.org/wiki/File:RostockHbfEilgutgeb%C3%A4udeNO.jpg",
+      "author": "Global Fish",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RostockHbfEilgutgebäudeNW",
+      "url": "https://commons.wikimedia.org/wiki/File:RostockHbfEilgutgeb%C3%A4udeNW.jpg",
+      "author": "Global Fish",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RostockHbfEilgutgebäudeGleisseite",
+      "url": "https://commons.wikimedia.org/wiki/File:RostockHbfEilgutgeb%C3%A4udeGleisseite.jpg",
+      "author": "Global Fish",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RostockHbfEilgutgebäudeO",
+      "url": "https://commons.wikimedia.org/wiki/File:RostockHbfEilgutgeb%C3%A4udeO.jpg",
+      "author": "Global Fish",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "IC2, Rostock (LRM 20260103 100457)",
+      "url": "https://commons.wikimedia.org/wiki/File:IC2,_Rostock_(LRM_20260103_100457).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock station 2023 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_station_2023_3.jpg",
+      "author": "Smiley.toerist",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
