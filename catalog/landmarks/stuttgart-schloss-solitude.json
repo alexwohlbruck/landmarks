@@ -1,0 +1,17 @@
+{
+  "id": "stuttgart-schloss-solitude",
+  "name": "Schloss Solitude",
+  "model": "stuttgart-schloss-solitude",
+  "place": "stuttgart",
+  "lng": 9.084331,
+  "lat": 48.786852,
+  "bearing": 33.15,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/18864672",
+    "way/1369392476",
+    "way/16349152"
+  ],
+  "wikidata": "Q561962"
+}
