@@ -1,0 +1,88 @@
+{
+  "id": "dresden-glaeserne-manufaktur",
+  "file": "models/dresden-glaeserne-manufaktur.glb",
+  "detail": "models/dresden-glaeserne-manufaktur.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-glaeserne-manufaktur.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The Gläserne Manufaktur in Dresden, Volkswagen's glass car factory by Henn from 2001: two glass wings round a hall under a floating roof, with a round glass tower of parked cars, a leaning metal cone and a terrace over a pond.",
+  "tags": [
+    "factory",
+    "glass",
+    "modern",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Gläserne Manufaktur Dresden 2024 Luftbild Toni Klemm 2500px.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gl%C3%A4serne_Manufaktur_Dresden_2024_Luftbild_Toni_Klemm_2500px.jpg",
+      "author": "Toniklemm",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Glaserne Manufaktur.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Glaserne_Manufaktur.jpg",
+      "author": "Dušan Smetana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Gläserne Manufaktur 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gl%C3%A4serne_Manufaktur_03.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-Glaeserner-Manu-nig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Glaeserner-Manu-nig.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Gläserne Manufaktur Dresden 2001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gl%C3%A4serne_Manufaktur_Dresden_2001.jpg",
+      "author": "VSchagow",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Großer Garten - Gläserne Manufaktur, Foto Christoph Münch.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Gro%C3%9Fer_Garten_-_Gl%C3%A4serne_Manufaktur,_Foto_Christoph_M%C3%BCnch.jpg",
+      "author": "Christoph Münch",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20260731.Gläserne Manufaktur.-019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20260731.Gl%C3%A4serne_Manufaktur.-019.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpenStreetMap ways 120520646 and 798975642",
+      "url": "https://www.openstreetmap.org/way/120520646",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}
