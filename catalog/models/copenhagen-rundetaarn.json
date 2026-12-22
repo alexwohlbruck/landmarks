@@ -1,0 +1,190 @@
+{
+  "id": "copenhagen-rundetaarn",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tower",
+    "observatory",
+    "church",
+    "baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/copenhagen-rundetaarn.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Copenhagen.1.Rundetårn EDIT.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen.1.Rundetårn_EDIT.jpg",
+      "author": "Erik Christensen; edited by Anne-Sophie Ofrim",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Danemark, Copenhague, la Rundetårn, la tour ronde construite en 1642 par Christian IV (32385018474).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Danemark,_Copenhague,_la_Rundetårn,_la_tour_ronde_construite_en_1642_par_Christian_IV_(32385018474).jpg",
+      "author": "Marie Thérèse Hébert & Jean Robert Thibault fr",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Kopenhagen (DK), Runder Turm -- 2017 -- 1438.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Runder_Turm_--_2017_--_1438.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kopenhagen (DK), Runder Turm -- 2017 -- 1614.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Runder_Turm_--_2017_--_1614.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kopenhagen (DK), Runder Turm -- 2017 -- 1633.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Runder_Turm_--_2017_--_1633.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Okrugli toranj.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Okrugli_toranj.jpg",
+      "author": "August Dominus",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinitatis Kirke Copenhagen 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_Kirke_Copenhagen_2.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Trinitatis Kirke Copenhagen 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_Kirke_Copenhagen_3.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Trinitatis Kirke Copenhagen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_Kirke_Copenhagen.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Views from Christiansborg Palace 18.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Views_from_Christiansborg_Palace_18.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Round Tower, Copenhagen, Denmark (9280358633).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Round_Tower,_Copenhagen,_Denmark_(9280358633).jpg",
+      "author": "Aram Zucker-Scharff from Fairfax, VA, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Trinitatis Kirke Copenhagen annex.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_Kirke_Copenhagen_annex.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Trinitatis Kirke Copenhagen portal northeast.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_Kirke_Copenhagen_portal_northeast.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Trinitatis Kirke Copenhagen portal northwest.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_Kirke_Copenhagen_portal_northwest.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Trinitatis Kirke Copenhagen portal southeast.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_Kirke_Copenhagen_portal_southeast.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Trinitatis Kirke Copenhagen portal southwest.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_Kirke_Copenhagen_portal_southwest.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Christian IVs monogram (Rundetårn).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christian_IVs_monogram_(Rundetårn).jpg",
+      "author": "Orf3us",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Que Dios de la debida sabiduría y justicia en el corazón del Rey coronado.Christian IV, 1642 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Que_Dios_de_la_debida_sabiduría_y_justicia_en_el_corazón_del_Rey_coronado.Christian_IV,_1642_-_panoramio.jpg",
+      "author": "Wamba Wambez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rundetårn - entrance.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rundetårn_-_entrance.jpg",
+      "author": "Charlie from UK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rundetårn - window.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rundetårn_-_window.jpg",
+      "author": "Ann Priestley",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Trinitatis church bell tower, seen from Rundetårn, Copenhagen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinitatis_church_bell_tower,_seen_from_Rundetårn,_Copenhagen.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View from Rundetårn in Copenhagen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Rundetårn_in_Copenhagen.jpg",
+      "author": "John Samuel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Købmagergade - Rundetårn.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Købmagergade_-_Rundetårn.jpg",
+      "author": "Chris Brown",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Runde torn, Copenhagen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Runde_torn,_Copenhagen.jpg",
+      "author": "Peter Lindberg from Stockholm, Sweden",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Aussichtsplattform des Rundetaarn (3612914129).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aussichtsplattform_des_Rundetaarn_(3612914129).jpg",
+      "author": "flöschen",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Denmark. Copenhagen 320 Rundetaarn top.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Denmark._Copenhagen_320_Rundetaarn_top.jpg",
+      "author": "Albertyanks - Albert Jankowski",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/copenhagen-rundetaarn.glb",
+  "source": "generators/copenhagen-rundetaarn.ts"
+}
