@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-westfalenhalle",
+  "name": "Westfalenhalle",
+  "model": "dortmund-westfalenhalle",
+  "place": "dortmund",
+  "lng": 7.45676,
+  "lat": 51.496494,
+  "bearing": 354.97,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23920094"
+  ],
+  "wikidata": "Q516072"
+}
