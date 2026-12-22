@@ -46,8 +46,14 @@
  *    columns), and red tile hipped roofs with eyebrow dormers.
  * 4. The four corner pavilions with a red tile-hung attic storey (three
  *    windows a face) under hipped roofs.
- * 5. The rear centre block with its wall dormer and pediment and a chimney,
- *    the lower side wings, the red tile pent band of the rear wings.
+ * 5. The rear centre block: three axes of lights in pairs and threes with
+ *    pale relief panels between the storeys, a cornice, and an attic storey
+ *    with a broken pediment round its middle window under the unbroken eave of
+ *    the hip; a chimney; the lower side wings, the red tile pent band of the
+ *    rear wings.
+ * 6. The front steps: four risers along the whole colonnade, broken by a dark
+ *    pedestal block under every column pair, with a slightly raised flight and two
+ *    handrails before the middle door.
  *
  * Sources
  * - OSM, (c) OpenStreetMap contributors, ODbL: way/136712408 and its parts
@@ -105,7 +111,7 @@
  * Measured / published / estimated
  * - Plan: OSM, in this frame: corner pavilions x +-22.7..33.1, y -32.7..-16.3
  *   (front) and x +-22.6..32.8, y 18.1..33.75 (rear); front wing y -30..-19.9,
- *   rear wing y 23.55..33.75, side wings x +-22.65..32.35; centre block
+ *   rear wing y 23.55..33.75, side wings x +-22.7..32.35 (OSM 22.65; closed up to the pavilions); centre block
  *   x +-8.65 from the pavilion's curved front (an arc of radius 10.47 about
  *   (0, -24.03)) to y = 35.5; drum radius 12.9 and dome radius 10.6 about
  *   (0, 0.75) (dome copper 10.2, upper drum 10.6 in the DOP); flat link y -7.1..8.8; the colonnade's outer line from OSM's
@@ -125,16 +131,21 @@
  *   (hinten)" by the pavilion's width. Side wings (one storey on a basement,
  *   ridge at the attic's eave) from "Hamburg - Universität 1201" and the
  *   aerials. Lantern to 24.6.
+ * - Position: OSM's outline and dome lie on the eaves and the dome of the 2024
+ *   orthophoto within about 0.3 m, bearing included.
  * - Ground: the site falls 2 m from the plaza on the Edmund-Siemers-Allee to
  *   the park at the rear (DGM1), where a basement storey with small windows
- *   shows. The drawn terrain (Mapterhorn) falls 3 m there, so y = 0 is the
- *   park at the rear, everything above is raised by BASE = 3.0 m (the plaza),
- *   and the walls run down to y = 0: 1 m more plinth than in reality at the
- *   rear, buried at the front. The side wings' small basement windows are not
- *   drawn, on either side. No door is under the drawn ground, and no window
- *   but the small plinth ones of the front pavilion in the north-west;
- *   the front steps sink up to 0.45 m and the rear plinth up to 0.7 m.
- *   elevation 0.
+ *   shows. The map's terrain is wrong here: it keeps a hump of the building,
+ *   up to 9 m over the real ground, that lies over the front's north-west
+ *   half. Over y = 0 the drawn ground stands at 3.8-3.9 m at the north-west
+ *   end of the front steps, 3.1 m at the middle, 2.2 m at the south-east end,
+ *   4.3 m beside the north-west pavilion and 0-1.5 m behind and south-east.
+ *   So the plaza is built LIFT = 4.2 m over y = 0 (it was 3.0, which buried
+ *   half the front steps and some basement windows). The four real risers all
+ *   show, and the same steps run on down until they meet the drawn ground:
+ *   about 2 more at the north-west end, 7 in the middle, 12 in the
+ *   south-east. Walls run plain to y = 0. The side wings' small basement
+ *   windows are not drawn, on either side. elevation 0.
  * - Bays and openings from the photos: colonnade pairs at x = +-2.8, +-7.2 on
  *   the curve and +-12.0, +-15.6, +-19.2 on the straight runs; the pavilion's
  *   giant pairs at x = +-2.6, +-6.6 and windows at 0, +-4.6; drum 16 bays;
@@ -162,22 +173,26 @@ const D_GAL = 15.7, D_UP = 19.0, D_COR = 20.6, D_TOP = 28.4 // drum: gallery flo
 const RAIL = D_GAL + 1.05 // gallery balustrade
 const LINK = 4.3 // flat link
 const FLOOR = 0.6 // colonnade floor
-/** The front plaza stands this far above the park at the rear; heights above are from the plaza. */
-const BASE = 3.0
-const GROUND = -BASE // the rear ground, in plaza heights
+/** The front plaza stands this far over y = 0 (see "Ground"); every height here is from the plaza. */
+const LIFT = 4.2
+const FOOT = -LIFT // y = 0, where walls, steps and pedestals end
+const GROUND = -3 // the rear plinth and basement windows are set out from here
+const RISER = 0.16, TREAD = 0.34 // the front steps: four real risers to the plaza, then on down to the drawn ground
 
 // ===== Plan ==================================================================
 const CW = 8.65 // centre block half width
 const ARC_C: XY = [0, -24.03], ARC_R = 10.47 // pavilion front
 const DC: XY = [0, 0.75], DR = 12.9, UR = 10.6, DOME_R = 10.2
 const FW = { x: 22.7, y0: -30, y1: -19.9 }, RW = { x: 22.6, y0: 23.55, y1: 33.75 }
-const SW = { x0: 22.65, x1: 32.35, y0: -16.3, y1: 18.1 }
+const SW = { x0: 22.7, x1: 32.35, y0: -16.3, y1: 18.1 }
 const PF = { x0: 22.7, x1: 33.1, y0: -32.7, y1: -16.3 }, PR = { x0: 22.6, x1: 32.8, y0: 18.1, y1: 33.75 }
 const C_BACK = 35.5
 const AP_F = -27.4, AP_R = 29.7 // the centre block's ridge ends (front cone, rear hip)
-const LK = { x: 22.65, y0: -7.1, y1: 8.8 }
+const LK = { x: 22.7, y0: -7.1, y1: 8.8 }
 // the colonnade's outer line, right half, from OSM's curve (both halves averaged)
 const COL_HALF: XY[] = [[0, -37.72], [1.6, -37.62], [3.5, -37.25], [5.15, -36.66], [6.4, -35.95], [7.4, -35.4], [8.85, -34.25], [10.1, -33.2], [11.25, -32.72], [12.1, -32.6], [22.7, -32.6]]
+const PAIRS = [-19.2, -15.6, -12.0, -7.2, -2.8, 2.8, 7.2, 12.0, 15.6, 19.2] // the paired columns, by x
+const STEPS = 16 // down to the lowest ground drawn in front, at the south-east end
 const COL_OUT: XY[] = [...COL_HALF.slice(1).reverse().map(([x, y]): XY => [-x, y]), ...COL_HALF]
 
 // ===== Geometry helpers ======================================================
@@ -342,7 +357,7 @@ function cyl(part: Part, c: XY, r0: number, r1: number, z0: number, z1: number, 
   if (bottom && r0 > 1e-6) poly(bottom, ring(r0, z0), [0, 0, -1])
 }
 /** A solid of revolution from a profile [[r, z], ...] bottom to top. */
-function revolve(part: Part, c: XY, prof: [number, number][], n: number, ph = 0, bottom = true) {
+function revolve(part: Part, c: XY, prof: [number, number][], n: number, ph = 0, bottom = true, cap = true) {
   const rings = prof.map(([r, z]) => Array.from({ length: n }, (_, i): V3 => [c[0] + Math.max(r, 1e-4) * Math.cos(ph + (2 * Math.PI * i) / n), c[1] + Math.max(r, 1e-4) * Math.sin(ph + (2 * Math.PI * i) / n), z]))
   for (let k = 0; k < rings.length - 1; k++) for (let i = 0; i < n; i++) {
     const j = (i + 1) % n, a = rings[k][i], b = rings[k][j], A = rings[k + 1][i], B = rings[k + 1][j]
@@ -350,7 +365,7 @@ function revolve(part: Part, c: XY, prof: [number, number][], n: number, ph = 0,
     poly(part, [a, b, B, A], [Math.cos(th) * dz, Math.sin(th) * dz, -dr])
   }
   const top = prof[prof.length - 1]
-  if (top[0] > 1e-3) poly(part, rings[rings.length - 1], [0, 0, 1])
+  if (cap && top[0] > 1e-3) poly(part, rings[rings.length - 1], [0, 0, 1])
   if (bottom && prof[0][0] > 1e-3) poly(part, rings[0], [0, 0, -1])
 }
 
@@ -455,7 +470,7 @@ function build(detail: boolean) {
       cyl(sand, c, r * 1.25, r * 1.25, z0, z0 + 0.3, 4, sand, Math.PI / 4)
       cyl(sand, c, r, r * 0.88, z0 + 0.3, z1 - 0.35, NC, null)
       cyl(sand, c, r * 1.3, r * 1.3, z1 - 0.35, z1, 4, sand, Math.PI / 4, sand)
-    } else cyl(sand, c, r, r * 0.9, z0, z1, NC, null)
+    } else revolveSmooth(sand, c, [[r, z0], [r * 0.9, z1]], NC) // shaded round: six sides, a third of the vertices
   }
   /**
    * An eyebrow dormer (Fledermausgaube) on a roof slope: face f along the
@@ -484,7 +499,7 @@ function build(detail: boolean) {
       const xa = sg > 0 ? P.x0 : -P.x1, xb = sg > 0 ? P.x1 : -P.x0
       const R = rect(xa, xb, P.y0, P.y1)
       // inner face (towards the court) is hidden by the wing: skip it where the wing meets
-      prism(rend, R, 0, P_COR, { top: null })
+      prism(rend, R, FOOT, P_COR, { top: null })
       const att0 = offset(R, -0.25), att1 = offset(R, -0.75)
       // tile-hung attic storey, battered
       for (let i = 0; i < 4; i++) {
@@ -492,8 +507,7 @@ function build(detail: boolean) {
         const out: V3 = [f[1] - e[1], e[0] - f[0], 0.15]
         poly(tile, [[a[0], a[1], P_COR + 0.4], [b[0], b[1], P_COR + 0.4], [B[0], B[1], P_ATT], [A[0], A[1], P_ATT]], out)
       }
-      cap(rend, att0, P_COR + 0.4) // the ledge behind the cornice
-      band(sand, R, -0.02, 0.35, P_COR - 0.55, P_COR + 0.4) // cornice
+      band(sand, R, -0.3, 0.35, P_COR - 0.55, P_COR + 0.4) // cornice, its top running in under the attic walls
       if (!front) band(sand, R, -0.02, 0.12, GROUND + 1.0, GROUND + 1.6) // plinth over the park's ground at the rear
       // hipped roof with eaves
       const roofR = offset(R, -0.75)
@@ -516,7 +530,7 @@ function build(detail: boolean) {
           if (innerY && k === 1) continue
           if (innerX && wy > (front ? FW.y0 : RW.y0) - 0.8 && wy < (front ? FW.y1 : RW.y1) + 0.8) continue
           // the attic leans back: windows stand as small boxes
-          attF.block(rend, s, 1.7, P_COR + 1.2, P_COR + 2.45, 0.1, tile, false, -0.6)
+          attF.block(rend, s, 1.7, P_COR + 1.2, P_COR + 2.45, 0.1, tile, true, -0.6)
           attF.quad(win, s, 1.4, P_COR + 1.32, P_COR + 2.33, 0.16)
         }
         if (innerX || innerY) {
@@ -530,7 +544,7 @@ function build(detail: boolean) {
         if (detail) {
           cornice(f, 5.35, 5.6, 0.14) // architrave under the main cornice
           // corner quoins as pilaster strips
-          for (const s of [0.35, f.L - 0.35]) f.block(sand, s, 0.7, 0.9, P_COR - 0.55, 0.12, null, false, 0)
+          for (const s of [0.35, f.L - 0.35]) f.block(sand, s, 0.7, front ? FOOT : GROUND + 1.6, P_COR - 0.55, 0.12, null, false, 0)
         }
       }
     }
@@ -542,15 +556,21 @@ function build(detail: boolean) {
   // FRONT AND REAR WINGS (between the pavilions and the centre block).
   const wing = (x: number, y0: number, y1: number, rear: boolean) => {
     const R = rect(-x, x, y0, y1)
-    walls(rend, R, 0, W_EAV, (i) => i === 1 || i === 3) // ends are inside the pavilions
+    walls(rend, R, FOOT, W_EAV, (i) => i === 1 || i === 3) // ends are inside the pavilions
     const half = (y1 - y0) / 2
+    // the ends show over the pavilions' ledge, where the attic leans back: close them, and the roof's underside there
+    for (const sg of [-1, 1]) {
+      const X = sg * x, X1 = sg * (x + 3.6)
+      poly(rend, [[X, y0, P_COR], [X, y1, P_COR], [X, y1, W_EAV], [X, y0, W_EAV]], [sg, 0, 0])
+      poly(tile, [[X, y0, W_EAV], [X1, y0, W_EAV], [X1, y1, W_EAV], [X, y1, W_EAV]], [0, 0, -1])
+    }
     // two halves, their inner gables buried in the centre block
     for (const roofR of [rect(-x - 3.6, -CW + 1.0, y0, y1), rect(CW - 1.0, x + 3.6, y0, y1)])
       pitched(tile, rend, roofR, [true, false, true, false], W_EAV, half, (W_RID - W_EAV) / half, { eave: 0.45 })
     // sandstone cornice along both long faces
     for (const [a, b] of [[R[0], R[1]], [R[2], R[3]]] as [XY, XY][]) {
       const f = F(a, b)
-      cornice(f, W_EAV - 0.5, W_EAV, 0.35)
+      cornice(f, W_EAV - 0.75, W_EAV - 0.28, 0.35) // just under the eave's drip
       const outerFace = rear ? a[1] > 0 && b[1] > 0 && a[0] > b[0] : a[0] < b[0]
       // windows: five bays each side of the centre block
       for (const [s0, s1] of [[0.5, x - CW - 0.5], [x + CW + 0.5, 2 * x - 0.5]]) {
@@ -584,12 +604,12 @@ function build(detail: boolean) {
   // SIDE WINGS: lower, two storeys, gabled.
   for (const sg of [-1, 1]) {
     const R = orient(rect(sg > 0 ? SW.x0 : -SW.x1, sg > 0 ? SW.x1 : -SW.x0, SW.y0, SW.y1), true)
-    walls(rend, R, 0, S_EAV, (i) => i === 0 || i === 2)
+    walls(rend, R, FOOT, S_EAV, (i) => i === 0 || i === 2)
     const half = (SW.x1 - SW.x0) / 2
     pitched(tile, rend, rect(R[0][0], R[1][0], SW.y0 - 2.5, SW.y1 + 2.5), [false, true, false, true], S_EAV, half, (S_RID - S_EAV) / half, { eave: 0.4 })
     for (const i of [1, 3]) {
       const f = F(R[i], R[(i + 1) % 4])
-      cornice(f, S_EAV - 0.45, S_EAV, 0.3)
+      cornice(f, S_EAV - 0.68, S_EAV - 0.25, 0.3)
       const outer = (i === 1) === (sg > 0)
       if (outer) { bays(f, 0.6, f.L - 0.6, 8, 1.35, 2.3, 4.7) }
       else {
@@ -602,10 +622,10 @@ function build(detail: boolean) {
 
   // ===========================================================================
   // FLAT LINK across the middle (5 m), roof in grey.
-  prism(rend, rect(-LK.x, LK.x, LK.y0, LK.y1), 0, LINK, { top: grey, skip: (i) => i === 1 || i === 3 })
+  prism(rend, rect(-LK.x, LK.x, LK.y0, LK.y1), FOOT, LINK, { top: grey, skip: (i) => i === 1 || i === 3 })
   for (const [a, b] of [[[-LK.x, LK.y0], [LK.x, LK.y0]], [[LK.x, LK.y1], [-LK.x, LK.y1]]] as [XY, XY][]) {
     const f = F(a, b)
-    cornice(f, LINK - 0.35, LINK + 0.15, 0.2)
+    f.block(sand, f.L / 2, f.L, LINK - 0.35, LINK + 0.15, 0.2, sand, true, 0, true)
     bays(f, 0.5, LK.x - 13.5, 3, 1.4, 0.9, 3.3, false, true)
     bays(f, LK.x + 13.5, f.L - 0.5, 3, 1.4, 0.9, 3.3, false, true)
   }
@@ -616,9 +636,9 @@ function build(detail: boolean) {
   const nArc = detail ? 16 : 8
   const front = arcPts(ARC_C, ARC_R, aStart, aEnd, nArc) // left to right along the front
   const frontRing: XY[] = [...front, [CW, DC[1]], [-CW, DC[1]]]
-  walls(rend, frontRing, 0, C_EAV, (i) => i === nArc + 1) // the back edge lies inside the drum
+  walls(rend, frontRing, FOOT, C_EAV, (i) => i === nArc + 1) // the back edge lies inside the drum
   const rearRing: XY[] = rect(-CW, CW, DC[1], C_BACK)
-  walls(rend, rearRing, 0, C_EAV, (i) => i === 0)
+  walls(rend, rearRing, FOOT, C_EAV, (i) => i === 0)
   // One roof over both parts: the ridge runs from the front cone's apex to the
   // rear hip's, through the drum; the round front is a smooth cone sheet.
   {
@@ -645,28 +665,30 @@ function build(detail: boolean) {
     poly(tile, [[CW, C_BACK, C_EAV], [-CW, C_BACK, C_EAV], [-X, yb, zb], [X, yb, zb]], [0, 0, -1])
   }
   // cornice round both
-  strip(sand, [[-CW, DC[1] - 8.9], [-CW, -29.9]].map((p) => p as XY), -0.02, 0.4, C_EAV - 0.6, C_EAV, { ends: false })
-  strip(sand, [[CW, -29.9], [CW, DC[1] - 8.9]].map((p) => p as XY), -0.02, 0.4, C_EAV - 0.6, C_EAV, { ends: false })
-  strip(sand, front, -0.02, 0.9, C_EAV - 1.1, C_EAV, { ends: false }) // the pavilion's deep curved entablature
-  strip(sand, [[CW, DC[1] + 8.9], [CW, C_BACK], [-CW, C_BACK], [-CW, DC[1] + 8.9]], -0.02, 0.4, C_EAV - 0.6, C_EAV, { ends: false })
+  strip(sand, [[-CW, DC[1] - 8.9], [-CW, -29.9]].map((p) => p as XY), -0.02, 0.4, C_EAV - 0.9, C_EAV - 0.39)
+  strip(sand, [[CW, -29.9], [CW, DC[1] - 8.9]].map((p) => p as XY), -0.02, 0.4, C_EAV - 0.9, C_EAV - 0.39)
+  strip(sand, front, -0.02, 0.9, C_EAV - 1.1, C_EAV) // the pavilion's deep curved entablature
+  strip(sand, [[CW, DC[1] + 8.9], [CW, C_BACK], [-CW, C_BACK], [-CW, DC[1] + 8.9]], -0.02, 0.4, C_EAV - 0.9, C_EAV - 0.39)
   // the pavilion front: giant paired columns, three round-headed windows, niches
   const onArc = (x: number, d: number): { p: XY; n: XY; t: XY } => {
     const a = Math.asin(x / ARC_R), n: XY = [Math.sin(a), -Math.cos(a)]
     return { p: [ARC_C[0] + (ARC_R + d) * n[0], ARC_C[1] + (ARC_R + d) * n[1]], n, t: [-n[1], n[0]] }
   }
   for (const x of [-6.6, -2.6, 2.6, 6.6]) {
-    const { p, t } = onArc(x, 0.55)
-    for (const k of [-0.55, 0.55]) column([p[0] + t[0] * k, p[1] + t[1] * k], detail ? 0.42 : 0.45, COL_B - 0.2, C_EAV - 1.1)
+    const { p, t } = onArc(x, 0.45)
+    for (const k of [-0.55, 0.55]) column([p[0] + t[0] * k, p[1] + t[1] * k], detail ? 0.42 : 0.45, COL_T, C_EAV - 1.1)
   }
   const arcFace = (x: number) => { const { p, t } = onArc(x, 0); return F([p[0] - t[0] * 1.5, p[1] - t[1] * 1.5], [p[0] + t[0] * 1.5, p[1] + t[1] * 1.5]) }
   for (const x of [-4.6, 0, 4.6]) {
     const f = arcFace(x)
-    window(f, f.L / 2, 1.8, 6.6, 9.5, true, 0.25, 0.12)
-    window(f, f.L / 2, 1.5, 10.3, 11.1, false, 0.18, 0.12) // the small lights under the entablature
+    window(f, f.L / 2, 1.8, 6.6, 9.5, true, 0.25)
+    window(f, f.L / 2, 1.5, 10.3, 11.1, false, 0.18) // the small lights under the entablature
     // the ground-floor doors behind the colonnade
     const s = f.L / 2
     f.arched(sand, s, 2.5, FLOOR, 2.85, 0.18)
-    f.arched(grey, s, 2.0, FLOOR, 2.85, 0.24)
+    f.arched(rend, s, 2.0, FLOOR, 2.85, 0.24)
+    f.arched(win, s, 1.7, 2.75, 2.85, 0.3) // the fanlight
+    if (detail) { f.quad(sand, s, 0.07, FLOOR + 0.05, 2.75, 0.3); f.quad(sand, s, 1.9, 2.62, 2.75, 0.3) } // the leaves' seam and transom
   }
   for (const x of [-8.1, 8.1]) {
     // statue niches on the pavilion's flanks
@@ -689,24 +711,44 @@ function build(detail: boolean) {
     for (const s of [4.5, 10.5, 16.5]) dormer(fr, s, 3.4, C_EAV, (C_RID - C_EAV) / CW, 1.4)
   }
   {
-    const f = F([CW, C_BACK], [-CW, C_BACK])
-    for (const [z0, z1] of [[GROUND + 1.6, GROUND + 2.6], [1.2, 3.9], [5.2, 7.9], [9.3, 11.5]] as [number, number][]) {
-      for (const s of [2.0, 5.2, f.L - 5.2, f.L - 2.0]) window(f, s, 1.3, z0, z1)
+    // The rear face (Grau Ros and Pauli-Pirat, from the park): three axes, the
+    // outer lights in pairs, the middle ones in threes; relief panels between
+    // the two main storeys, a baluster panel under the lower one; a cornice, and
+    // over it an attic storey with a broken pediment round its middle window,
+    // under the unbroken eave of the hip.
+    const f = F([CW, C_BACK], [-CW, C_BACK]), sm = f.L / 2
+    const lights = (s: number, n: number, w: number, z0: number, z1: number) => {
+      if (!detail) { f.quad(win, s, n * w + (n - 1) * 0.16, z0, z1); return }
+      for (let k = 0; k < n; k++) f.quad(win, s + (k - (n - 1) / 2) * (w + 0.16), w, z0, z1)
     }
-    // the wall dormer with its pediment over the middle
-    const zw = C_EAV + 2.3
-    f.block(rend, f.L / 2, 7.0, C_EAV - 0.6, zw, 0.08, null, false, -3.2)
-    window(f, f.L / 2 - 1.5, 1.1, C_EAV + 0.3, zw - 0.5, false, 0.18, 0.08)
-    window(f, f.L / 2 + 1.5, 1.1, C_EAV + 0.3, zw - 0.5, false, 0.18, 0.08)
-    window(f, f.L / 2, 1.4, 5.8, 10.9, false, 0.3)
-    // pediment: a triangle and its roof back into the hip
-    const P = f.P, s0 = f.L / 2 - 3.6, s1 = f.L / 2 + 3.6, sm = f.L / 2, zp = zw + 1.9
-    poly(sand, [P(s0, zw, 0.3), P(s1, zw, 0.3), P(sm, zp, 0.3)], f.N)
-    poly(sand, [P(s0, zw - 0.35, 0.3), P(s1, zw - 0.35, 0.3), P(s1, zw, 0.3), P(s0, zw, 0.3)], f.N)
-    poly(sand, [P(s0, zw - 0.35, -3.2), P(s1, zw - 0.35, -3.2), P(s1, zw - 0.35, 0.3), P(s0, zw - 0.35, 0.3)], [0, 0, -1])
-    poly(tile, [P(s0, zw, 0.3), P(sm, zp, 0.3), P(sm, zp, -5.0), P(s0, zw, -5.0)], [-f.t[0], -f.t[1], 1])
-    poly(tile, [P(sm, zp, 0.3), P(s1, zw, 0.3), P(s1, zw, -5.0), P(sm, zp, -5.0)], [f.t[0], f.t[1], 1])
-    for (const s of [s0, s1]) f.block(rend, s, 0.01, zw - 0.35, zw, 0.3, null, false, -3.2) // closes the ends
+    for (const [d, n, w] of [[-5.2, 2, 0.85], [0, 3, 0.72], [5.2, 2, 0.85]] as [number, number, number][]) {
+      const s = sm + d, W = n * w + (n - 1) * 0.16
+      lights(s, n, w, GROUND + 1.7, GROUND + 2.9)
+      lights(s, n, w, 2.1, 4.1)
+      lights(s, n, w, 6.05, 7.95)
+      lights(s, 2, d ? 0.85 : 0.7, 10.05, 11.6)
+      f.quad(sand, s, W + 0.1, 4.3, 5.85, 0.08)
+      if (detail) {
+        f.block(sand, s, W + 0.24, 5.85, 6.0, 0.18) // sills
+        f.block(sand, s, W + 0.24, 1.95, 2.07, 0.18)
+        const nb = Math.round(W / 0.3)
+        for (let k = 0; k < nb; k++) f.block(sand, s - W / 2 + (W * (k + 0.5)) / nb, 0.15, 1.25, 1.95, 0.12, null, false)
+      }
+    }
+    const round = [[CW, RW.y1], [CW, C_BACK], [-CW, C_BACK], [-CW, RW.y1]] as XY[]
+    strip(sand, round, 0, 0.16, 8.1, 8.65) // the frieze over the windows
+    strip(sand, round, 0, 0.45, 9.4, 9.85) // the cornice under the attic storey
+    if (detail) strip(sand, round, 0, 0.16, 0.85, 1.25, { ends: false }) // the band over the basement
+    for (const sg of [-1, 1]) {
+      // a raking half of the broken pediment
+      const q = (d: number): V3[] => [f.P(sm + sg * 3.75, 9.85, d), f.P(sm + sg * 3.05, 9.85, d), f.P(sm + sg * 1.05, 11.4, d), f.P(sm + sg * 1.05, 11.85, d), f.P(sm + sg * 1.25, 11.85, d)]
+      const A = q(0), B = q(0.3), c = [0, 1, 2].map((i) => A.reduce((v, p) => v + p[i], 0) / 5)
+      poly(sand, B, f.N)
+      for (let i = 0; i < 5; i++) {
+        const k = (i + 1) % 5, m = [0, 1, 2].map((v) => (A[i][v] + A[k][v]) / 2 - c[v]) as V3
+        poly(sand, [A[i], A[k], B[k], B[i]], m)
+      }
+    }
     // the chimney astride the ridge, and the lead-covered hatch on the rear roof's
     // east slope through which the gallery is reached (DOP 2024, aerials)
     prism(rend, rect(-0.95, 0.95, 22.5, 24.1), C_RID - 1.2, C_RID + 1.6, { top: null })
@@ -721,7 +763,7 @@ function build(detail: boolean) {
   // THE DRUM AND DOME.
   {
     const ph = Math.PI / ND
-    cyl(rend, DC, DR, DR, 0, D_GAL, ND, sand, ph)
+    cyl(rend, DC, DR, DR, FOOT, D_GAL, ND, sand, ph)
     // The gallery's balustrade, in two arcs. The centre block's roofs rise 3.6 m
     // over the walk and run up to the upper drum, front and rear, so the walk
     // really ends against the tiles on either side of each ridge (DOP 2024, all
@@ -751,7 +793,7 @@ function build(detail: boolean) {
     // main cornice, attic band, the dome's gutter
     revolve(sand, DC, detail
       ? [[UR + 0.15, D_UP - 0.2], [UR + 0.55, D_UP + 0.05], [UR + 0.55, D_UP + 0.3], [UR + 0.12, D_UP + 0.36], [UR + 0.12, D_COR - 0.3], [UR + 0.32, D_COR - 0.2], [UR + 0.32, D_COR], [DOME_R - 0.1, D_COR + 0.02]]
-      : [[UR + 0.5, D_UP - 0.1], [UR + 0.5, D_UP + 0.3], [UR + 0.2, D_UP + 0.35], [UR + 0.2, D_COR], [DOME_R - 0.1, D_COR + 0.02]], ND, ph, true)
+      : [[UR + 0.5, D_UP - 0.1], [UR + 0.5, D_UP + 0.3], [UR + 0.2, D_UP + 0.35], [UR + 0.2, D_COR], [DOME_R - 0.1, D_COR + 0.02]], ND, ph, true, false) // its top is under the dome
     // the dome: a half ellipsoid with a small flat cap
     const nr = detail ? 12 : 7, nd = detail ? 64 : ND, pd = Math.PI / nd, prof: [number, number][] = []
     for (let k = 0; k <= nr; k++) {
@@ -793,11 +835,11 @@ function build(detail: boolean) {
         // each light on its own tangent, so the flat panels hug the round wall
         if (detail) for (const k of [-1, 0, 1]) {
           const f = tangent(DR, th + (k * 1.22) / DR, 1.4)
-          for (const [z0, z1] of rows) { f.quad(sand, f.L / 2, 1.22, z0 - 0.16, z1 + 0.16, 0.08); f.quad(win, f.L / 2, 0.94, z0, z1, 0.14) }
+          for (const [z0, z1] of rows) { f.block(sand, f.L / 2, 1.22, z0 - 0.16, z1 + 0.16, 0.08, sand, true, -0.04); f.block(win, f.L / 2, 0.94, z0, z1, 0.14, win, true, 0.08) }
         }
         else {
           const f = tangent(DR, th, 3)
-          for (const [z0, z1] of [[4.9, 9.2], [10.4, 14.6]]) { f.quad(sand, f.L / 2, 3.2, z0 - 0.2, z1 + 0.2, 0.06); f.quad(win, f.L / 2, 2.7, z0, z1, 0.16) }
+          for (const [z0, z1] of [[4.9, 9.2], [10.4, 14.6]]) { f.block(sand, f.L / 2, 3.2, z0 - 0.2, z1 + 0.2, 0.06, sand, true, -0.12); f.quad(win, f.L / 2, 2.7, z0, z1, 0.12) }
         }
         if (detail) {
           // the plain pilaster strip between two bays, where the link's roof is below it
@@ -808,7 +850,7 @@ function build(detail: boolean) {
         // of the bays behind the centre block's corners only the outermost lights show
         const sg = Math.sign(Math.cos(th)), up = Math.sign(Math.sin(th)), a = up * (Math.PI / 2 - sg * 0.8)
         const f = tangent(DR, a, 1.2)
-        for (const [z0, z1] of rows.slice(0, 3)) { f.quad(sand, f.L / 2, 0.86, z0 - 0.16, z1 + 0.16, 0.08); f.quad(win, f.L / 2, 0.62, z0, z1, 0.14) }
+        for (const [z0, z1] of rows.slice(0, 3)) { f.block(sand, f.L / 2, 0.86, z0 - 0.16, z1 + 0.16, 0.08, sand, true, -0.04); f.block(win, f.L / 2, 0.62, z0, z1, 0.14, win, true, 0.08) }
       }
       // the upper drum: round-headed lights in threes under one arch; the two bays
       // either side of each ridge are behind the roof
@@ -841,40 +883,65 @@ function build(detail: boolean) {
   // ===========================================================================
   // THE COLONNADE along the front, its terrace and balustrade.
   {
+    const COL = detail ? COL_OUT : COL_OUT.filter((_, i) => i % 2 === 0) // every second point of the curve is enough in the low model
     const inner: XY[] = [[FW.x, FW.y0], [CW, FW.y0], ...[...front].reverse(), [-CW, FW.y0], [-FW.x, FW.y0]]
     // ring: outer line left to right, then the inner line right to left
-    const ring: XY[] = [...COL_OUT, ...inner]
-    const outerN = COL_OUT.length
+    const ring: XY[] = [...COL, ...inner]
+    const outerN = COL.length
     const skipInner = (i: number) => i >= outerN - 1 // the inner edges lie on walls; the two ends too
     const R = orient(ring, true)
     const flip = R !== ring
     const sk = (i: number) => { const k = flip ? ring.length - 2 - i : i; return skipInner(((k % ring.length) + ring.length) % ring.length) }
     // floor (with steps out front), entablature slab, terrace top
     prism(sand, ring, COL_E0, COL_T, { top: grey, bottom: sand, skip: sk })
-    prism(grey, ring, 0, FLOOR, { top: grey, skip: sk })
-    strip(grey, COL_OUT, 0, 0.8, 0, FLOOR * 0.5, { top: grey, bottom: false })
-    strip(grey, COL_OUT, 0.8, 1.6, 0, FLOOR * 0.17, { top: grey, bottom: false, ends: false })
+    prism(grey, ring, FOOT, FLOOR, { top: grey, skip: sk })
+    // The steps: every column pair stands on a dark pedestal block that breaks
+    // the upper ones; between the middle pairs a slightly raised flight with two handrails.
+    const j = detail ? 1 : 2 // the low model draws every second step
+    for (let k = 1; k <= STEPS / j; k++)
+      strip(grey, COL, (k - 1) * j * TREAD, k * j * TREAD, FOOT, FLOOR - k * j * RISER, { top: grey, bottom: false })
+    const mid: XY[] = [-1.72, -1, 0, 1, 1.72].map((x) => onLine(COL, x).p)
+    for (let k = 1; k <= STEPS / j; k++)
+      strip(grey, mid, (k - 1) * j * TREAD, k * j * TREAD + 0.06, FOOT, FLOOR - k * j * RISER + 0.06, { top: grey, bottom: false })
+    for (const x of PAIRS) {
+      const { p, n, t } = onLine(COL, x), f = F([p[0] - t[0], p[1] - t[1]], [p[0] + t[0], p[1] + t[1]])
+      f.block(rend, 1, 2.0, FOOT, FLOOR + 0.05, 0.8, rend, false, -1.05, true)
+      if (detail && Math.abs(x) < 3) {
+        // the handrail, from the landing down the flight
+        const s = -Math.sign(x), e = 3.6, w = 0.04, at = (d: number, h: number, k: number): V3 => {
+          const o = 1.13 * s + k
+          return [p[0] + t[0] * o + n[0] * d, p[1] + t[1] * o + n[1] * d, h]
+        }
+        const slope = RISER / TREAD, zr = FLOOR + 0.95
+        const run = (d0: number, h0: number, d1: number, h1: number) => rend.sweep([[d0, h0], [d1, h1]].map(([d, h]) => [at(d, h - w, -w), at(d, h - w, w), at(d, h + w, w), at(d, h + w, -w)]))
+        run(-0.4, zr, 0, zr); run(0, zr, e, zr - e * slope)
+        for (const d of [-0.36, 1.2, 2.4, e - 0.04]) {
+          const top = zr - Math.max(0, d) * slope, c = at(d, 0, 0)
+          cyl(rend, [c[0], c[1]], 0.045, 0.045, top - 1.25, top, 4, rend, Math.PI / 4)
+        }
+      }
+    }
     // balustrade on the outer edge
     if (detail) {
-      strip(sand, COL_OUT, -0.4, 0.02, COL_T, COL_T + 0.22, { bottom: false, back: true })
-      strip(sand, COL_OUT, -0.44, 0.06, COL_B - 0.18, COL_B, { back: true })
+      strip(sand, COL, -0.4, 0.02, COL_T, COL_T + 0.22, { bottom: false, back: true })
+      strip(sand, COL, -0.44, 0.06, COL_B - 0.18, COL_B, { back: true })
       const step = 0.45
       for (let x = -FW.x + 0.3; x <= FW.x - 0.3 + 1e-6; x += step) {
-        const { p, n } = onLine(COL_OUT, Math.max(-FW.x + 0.01, Math.min(FW.x - 0.01, x)))
+        const { p, n } = onLine(COL, Math.max(-FW.x + 0.01, Math.min(FW.x - 0.01, x)))
         const c: XY = [p[0] - n[0] * 0.19, p[1] - n[1] * 0.19]
         cyl(sand, c, 0.08, 0.08, COL_T + 0.22, COL_B - 0.18, 4, null, Math.PI / 4)
       }
-      strip(sand, COL_OUT, 0, 0.2, COL_E0 + 0.55, COL_T, { ends: false }) // cornice lip
-    } else strip(sand, COL_OUT, -0.4, 0.02, COL_T, COL_B, { back: true })
+      strip(sand, COL, 0, 0.2, COL_E0 + 0.55, COL_T, { ends: false }) // cornice lip
+    } else strip(sand, COL, -0.4, 0.02, COL_T, COL_B, { back: true })
     // paired columns
-    for (const x of [-19.2, -15.6, -12.0, -7.2, -2.8, 2.8, 7.2, 12.0, 15.6, 19.2]) {
-      const { p, n, t } = onLine(COL_OUT, x)
+    for (const x of PAIRS) {
+      const { p, n, t } = onLine(COL, x)
       const c: XY = [p[0] - n[0] * 0.55, p[1] - n[1] * 0.55]
-      for (const k of [-0.5, 0.5]) column([c[0] + t[0] * k, c[1] + t[1] * k], 0.34, FLOOR, COL_E0)
+      for (const k of [-0.5, 0.5]) column([c[0] + t[0] * k, c[1] + t[1] * k], 0.34, FLOOR + 0.05, COL_E0)
     }
     // half columns against the pavilions at the ends
     for (const x of [-FW.x + 0.45, FW.x - 0.45]) {
-      const { p, n } = onLine(COL_OUT, x)
+      const { p, n } = onLine(COL, x)
       column([p[0] - n[0] * 0.55, p[1] - n[1] * 0.55], 0.34, FLOOR, COL_E0)
     }
   }
@@ -885,14 +952,13 @@ function build(detail: boolean) {
 const frontLight = (p: V3, n: V3) => {
   if (p[1] > -18 || n[2] > 0.7) return 0
   const s = Math.max(0, Math.min(1, (-18 - p[1]) / 10))
-  return s * Math.max(0.3, 1 - p[2] / 24)
+  return s * Math.max(0.3, 1 - (p[2] - LIFT + 3) / 24)
 }
 
 if (import.meta.main) {
   for (const detail of [false, true]) {
     const m = build(detail)
-    // stand the building on the park at the rear: everything rises by BASE except what touches z = 0, which runs down to it
-    for (const part of Object.values(m)) for (let i = 1; i < part.pos.length; i += 3) if (Math.abs(part.pos[i]) > 1e-6) part.pos[i] += BASE
+    for (const part of Object.values(m)) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] += LIFT
     const parts: Array<{ part: Part; material: MaterialSpec }> = [
       { part: m.rend, material: { ...finish('uhh-render', 0x7d7f7c), floodlight: frontLight } as MaterialSpec },
       { part: m.sand, material: { ...finish('uhh-sandstone', 0xe3dccb), floodlight: frontLight } as MaterialSpec },
