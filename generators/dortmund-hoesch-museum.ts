@@ -375,12 +375,13 @@ export function build(D: boolean) {
     block(rust, 9.35, 9.65, 1.25, 4.45, 0, Z(78.25), 'b')
     if (D) {
       const F = face([9.65, 1.25], [9.65, 4.45])
-      const k = 1.9 / 5.71, o = { cap: 0.34, stroke: 0.08, depth: 0.07 }, z = Z(77.25), c = 0.45 + 3.97 * k, pen = new Pen()
-      lettering(rust, F, 'HOES', { ...o, s0: 0.45, z, width: 3.65 * k }); lettering(rust, F, 'H', { ...o, s0: c + 1.04 * k, z, width: 0.7 * k })
+      // cut through the plate, so dark on the rust (2025 photo)
+      const k = 1.9 / 5.71, o = { cap: 0.34, stroke: 0.1, depth: 0.07 }, z = Z(77.25), c = 0.45 + 3.97 * k, pen = new Pen()
+      lettering(iron, F, 'HOES', { ...o, s0: 0.45, z, width: 3.65 * k }); lettering(iron, F, 'H', { ...o, s0: c + 1.04 * k, z, width: 0.7 * k })
       // the kit has no C: a bowl open to the right
       for (let i = 0; i <= 10; i++) { const g = (Math.PI * (0.25 + (1.5 * i) / 10)), q: [number, number] = [0.41 + 0.41 * Math.cos(g), 0.5 + 0.5 * Math.sin(g)]; if (i) pen.lineTo(q); else pen.moveTo(q) }
-      strokes(rust, pen.paths, { width: o.stroke, depth: o.depth, place: (u: number, v: number, w: number): V3 => F.P(c + u * k, z + v * o.cap, w) })
-      lettering(rust, F, 'MUSEUM', { ...o, s0: 0.45, z: Z(76.75), width: 1.9 })
+      strokes(iron, pen.paths, { width: o.stroke, depth: o.depth, place: (u: number, v: number, w: number): V3 => F.P(c + u * k, z + v * o.cap, w) })
+      lettering(iron, F, 'MUSEUM', { ...o, s0: 0.45, z: Z(76.75), width: 1.9 })
     }
   }
 
@@ -415,9 +416,9 @@ export function specs(D: boolean): { part: Part; material: MaterialSpec }[] {
     { part: P.plaster, material: finish('hoesch-museum-plaster', 0xf1eee4) },
     { part: P.dress, material: finish('hoesch-museum-dressing', 0xd6cebd) },
     { part: P.roof, material: finish('hoesch-museum-tiles', 0x746c69) },
-    { part: P.rust, material: finish('hoesch-museum-corten', 0x9c5437) },
+    { part: P.rust, material: finish('hoesch-museum-corten', 0xb0603c) },
     { part: P.win, material: PALETTE.window },
-    { part: P.iron, material: finish('hoesch-museum-iron', 0x565b61) },
+    { part: P.iron, material: finish('hoesch-museum-iron', 0x4a4f57) },
   ]
 }
 

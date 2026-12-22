@@ -34,7 +34,9 @@
  * Estimated: height of foundation and slot (one photo, no scale), that the east wall runs plainly down,
  * where the slot ends (hidden by the map's ground), the windows of the hidden bays (the visible pattern carried round), the door in the east face (a blurred photo).
  * Raised for the map's terrain, whose mound is wider than the real one: the platform by 0.1 m, the steps (drawn 11 m
- * long instead of 7) and the east door (3.7 m; really at the street, about 2.8 m).
+ * long instead of 7) and the east door (4.35 m; really at the street, about 2.8 m).
+ * Placement: elevation 0.5. The map sinks every model 0.3 m, which put the platform before the entrance level with
+ * the mound's terrain (7.8 m), so the ground cut through it; raised, the platform clears it by about 0.4 m.
  * Left out: the trench's street balustrade and the free-standing wall remains further west (not part of the building).
  * No night photo was found: only the windows and the door glow.
  */
@@ -237,9 +239,9 @@ export function build(D: boolean) {
     for (let j = 0; j <= m; j++) bar(dark, [a[0] + ((b[0] - a[0]) * j) / m, a[1] + ((b[1] - a[1]) * j) / m, PLAT - 0.05], [a[0] + ((b[0] - a[0]) * j) / m, a[1] + ((b[1] - a[1]) * j) / m, PLAT + 1.0], 0.1)
   }
   { // the door in the platform's east face
-    const f = faceAt(XE, 3.9, 0), p = rect(-0.75, 0.75, 3.7, 6.1)
+    const f = faceAt(XE, 3.9, 0), p = rect(-0.75, 0.75, 4.35, 6.75)
     plane(dark, f, p, 0.07); rim(dark, f, p, 0, 0.07)
-    strip(stone, f, [[-0.88, 3.7], [-0.88, 6.23], [0.88, 6.23], [0.88, 3.7]].reverse() as XY[], 0.26, 0, 0.14, false, true)
+    strip(stone, f, [[-0.88, 4.35], [-0.88, 6.88], [0.88, 6.88], [0.88, 4.35]].reverse() as XY[], 0.26, 0, 0.14, false, true)
   }
   // ---- the treadwheel crane
   {
