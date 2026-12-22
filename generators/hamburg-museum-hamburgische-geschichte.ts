@@ -2,8 +2,9 @@
  * Museum für Hamburgische Geschichte (hamburgmuseum), Holstenwall 24,
  * Hamburg-Neustadt: Fritz Schumacher's red-brick museum of 1914-22 on the
  * old Henricus bastion by the Wallanlagen, with its octagonal brick clock
- * tower on the steep hipped roof of the entrance hall, and the glass barrel
- * vault over the inner courtyard (von Gerkan, Marg und Partner, 1989).
+ * tower on the steep hipped roof of the entrance hall, and the glass grid
+ * shell over the L-shaped courtyard (von Gerkan, Marg und Partner with Jörg
+ * Schlaich, 1989).
  * One building as OSM maps it (way/34766557). Original procedural geometry,
  * CC0-1.0.
  *
@@ -33,27 +34,46 @@
  *    roof, an attic storey with statue groups and two eyebrow dormers.
  * 4. The south front of the hall: four tall windows between statues and the
  *    pedimented dormer with the Hamburg arms under the tower.
- * 5. The glass barrel vault over the main courtyard and the smaller glass
- *    roof over the north-east court.
+ * 5. The glass roof over the L-shaped court: one continuous grid shell. A
+ *    barrel over the long arm and a lower one over the short arm (17 and 14 m
+ *    between the walls), swelling into a dome where they meet. Its edge lies
+ *    on the ranges' tiled court slopes just above the eaves; at the north and
+ *    south the barrel runs straight on until the tiles cut it, which gives
+ *    the arched ends seen in the court photo and the round ends of the
+ *    orthophoto. The form is that of an inflated skin over the L (h with
+ *    lap h = -q, zero on the edge). Square grid of about 1.17 m as pale bars
+ *    in the detail model, a few bold arches in the low one; the real bracing
+ *    cables are left out. A tiled half cone closes the short arm's east end
+ *    against a flat pale roof before the hall.
+ * 6. The ranges round the court as one joined roof (joinedRoof): court slopes
+ *    from one eave level, a mansard on the outer sides, ridges, hips and
+ *    valleys as the planes' own intersections.
  * Secondary: the west front on the park (a long hall with five triple
- *    windows and five eyebrow dormers, a lower north block with a portal), the
+ *    windows, five eyebrow dormers and a portal at either end), the
  *    north range with its mansard, three-light dormers and statues in niches,
- *    the stair tower and hall gables on the north, the east range with its
- *    top-storey arcade on the service yard, white-framed windows throughout.
+ *    the stair tower's gable and the hall's hipped north pavilion with its
+ *    pediment, balconies and blind stone portal, the south range with the
+ *    arcade of the Villa Rücker in its taller middle, white-framed windows throughout.
  *
  * Sources
  * - OSM, (c) OpenStreetMap contributors, ODbL: outline way/34766557 (plan,
  *   every jog of the walls) and the glass-roof part way/161885298
- *   (building:part, building:roof=glass), drawn about 2.5 m west of where the
- *   orthophoto shows the vault, so the vault follows the orthophoto.
+ *   (building:part, building:roof=glass), drawn about 2.5 m south-west of where the
+ *   orthophoto shows the glass, so the glass follows the orthophoto.
  * - LGV Hamburg orthophoto 2024 (DOP 20 cm, "DOP Zeitreihe belaubt"),
  *   Freie und Hansestadt Hamburg, LGV, Datenlizenz Deutschland Namensnennung
  *   2.0 (dl-de/by-2-0), https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt:
  *   the roof plan (every ridge, hip and valley, turned into this frame with
  *   the grid convergence 0.78 deg), the tower's position on the hall ridge
- *   (26.75, 10.75) and its eaves (6.5 m across), the vault (x -18.2..-1.0,
- *   ends at y -29.5 and +21), the north-east glass roof and its tiled
- *   half-cone, the dormers, the roof colour.
+ *   (26.75, 10.75) and its eaves (6.5 m across), the glass roof's outline
+ *   (long arm 17.7 m wide, short arm 13.9 m, straight east end, tiled half
+ *   cone beyond it), the dormers, the roof colour. The roofs lie about 0.7 m
+ *   east and 0.9 m north of the OSM walls in it; that is taken off.
+ * - gmp (https://www.gmp.de/de/projekte/410/) and sbp (project page and the
+ *   data sheet of 2012 on web.archive.org): two barrel shells and a
+ *   transition dome over an L of 1000 m2, spans 14 and 17 m, square grid
+ *   1.17 m of 60 x 40 mm flat bars, diagonal cables, single glazing. Their
+ *   photos were looked at only.
  * - LGV LoD2-DE building heights (api.hamburg.de lod2_hamburg, same licence):
  *   35.7 m over the lowest ground at its foot (20.8 m DHHN2016). With the
  *   hall ridge of 31 m below that puts the entrance's street about 4.5 m
@@ -87,7 +107,10 @@
  *     https://commons.wikimedia.org/wiki/File:Hamburg-Museum_R%C3%BCckseite_in_Planten_un_Blomen.JPG
  *   "Hamburg Museum", Reading Tom, CC BY 2.0 (west front)
  *     https://www.flickr.com/photos/16801915@N06/5370380363
- *   "MHG Rückerfassade", UweRohwedder, CC BY-SA 4.0 (east range on the yard, 2019)
+ *   "Hamburgmuseum.innenhof.wmt", Wolfgang Meinhart, CC BY-SA 3.0 (the court from the south under the glass:
+ *     one eave level all round, the shell's arched edge on the north range's tiles, its lattice)
+ *     https://commons.wikimedia.org/wiki/File:Hamburgmuseum.innenhof.wmt.JPG
+ *   "MHG Rückerfassade", UweRohwedder, CC BY-SA 4.0 (south range, 2019)
  *     https://commons.wikimedia.org/wiki/File:MHG_R%C3%BCckerfassade.jpg
  *   "Bundesarchiv B 145 Bild-P066318", Köhler, CC BY-SA 3.0 de (the same, about 1930)
  *     https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-P066318,_Hamburg,_Museum_f%C3%BCr_Hamburgische_Geschichte.jpg
@@ -105,20 +128,28 @@
  * main entrance whole with its upper steps; the walls run down to y = 0 in
  * their own brick, so 1-2 m more wall shows on the north and west and up to
  * 4.4 m on the south, and every outer door has steps down to the drawn
- * ground (real at the entrance and the side doors, extended on the west and
- * north). Nothing stays hidden. Catalog elevation stays 0.
+ * ground (real at the entrance and the side doors, extended on the west). Nothing stays hidden. Catalog elevation stays 0.
  *
  * Heights (z over the street datum, estimated from the photos)
- * - West hall eave 17.0, ridge 25.0: from the two west photos (eave and
- *   ridge at 1.0 : 1.46 of each other in both; facade length from OSM).
- * - Hall block eave 15.5, ridge 31.0; tower base top 32.6, shaft to 37.8,
+ * - The court's eave 17.0 on all sides (court photo: one level, 17.6 m over
+ *   its floor by the 17 m arm). Court slopes 1.22 (51 deg), the south one
+ *   1.03: from where the glass, 4.3-4.7 m high, meets the tiles in the
+ *   orthophoto and the court photo. That gives the ranges' ridges 23.6 and
+ *   the west hall's 27.0, which agrees with the west photos once their
+ *   perspective is allowed for (hall ridge 10 m, side ridges 7 m over the
+ *   eave).
+ * - The glass: crown 4.7 over its foot in the long arm (22.0), 3.5 in the
+ *   short one, 6.1 in the corner (23.5): computed form, +-0.7 m.
+ * - Hall block eave 15.5, ridge 31.0; the north pavilion's eave 16.9, ridge 27.2
+ *   (it dies into the hall's hip 7.7 m up the slope in the orthophoto),
+ *   balconies 10.6; tower base top 32.6, shaft to 37.8,
  *   roof apex 40.9, vane to 43.4: from the entrance photos, scaled by the
  *   14.6 m entrance front (OSM) and checked with a perspective warp of the
  *   render to the photo (SCRATCH/persp.ts); the tower's stages in proportion
  *   to its 5.2 m shaft (orthophoto) from the Ajepbah close-ups.
- * - North range eave 13.5, mansard curb 17.4, ridge 19.6: from the
+ * - The ranges' outer eave 13.5, mansard curb 17.4: from the
  *   Nordfassade photo (storeys in proportion to the 2.2 m window pairs).
- * - East and south ranges eave 16.5, ridge 22.0-23.5; the entrance
+ * - South range's middle eave 16.9, ridge 23.9; link eave 16.5; the entrance
  *   court's wings two storeys, eave 11.1 level with the pent roof over the
  *   portal, ridge 20.6 (both entrance photos); stair tower eave 19.0, ridge 23.5: from photos and the
  *   orthophoto's hip geometry (slopes 40-50 deg).
@@ -126,14 +157,16 @@
  *
  * Doubts
  * - Every height is photo-scaled (+-1.5 m).
- * - The south range's south front is unphotographed: plain windows in the
- *   rhythm of the other fronts. The west portal's real
- *   ground is level with its sill (2010s park photos).
+ * - The east range's yard front is unphotographed: the north range's window
+ *   pairs under the five dormers of the orthophoto. The lower ends of the
+ *   south front stay blank, as far as the photos show them.
+ * - The north pavilion's front is hidden by trees in every photo but at its
+ *   west end: four bays between the balconies, the east balcony as the west.
+ * - The flat roof east of the glass, the lean-to and the flat dormer on the
+ *   link are known only from the orthophoto; their heights are guesses.
  * - The wall with the large lettering and the bronze arms (dantz) is taken
  *   for the north-east wing's east face; the small lettering beside the
  *   window bay (panoramio) stands on the south-east wing.
- * - The east range's yard front is identified from its arcade and the blank
- *   wall beside it; its windows are from the 1930 and 2019 photos.
  * - Statues, reliefs and the lettering are left as plain masses or out
  *   (lettering is not a famous sign).
  * - The museum is closed for renovation until 2028 and was under scaffolding
@@ -321,15 +354,17 @@ const WALL_DROP = 0.22 // the wall stops this far under the eave line; the soffi
  * A roof over a rectangle: hipped or gabled at each end. `axis` is the
  * ridge's direction. Faces are tile; gable ends are brick, in the wall plane.
  */
-function roof(tile: Part, gab: Part, r: { x0: number; x1: number; y0: number; y1: number }, prof: Prof, axis: 'x' | 'y', ends: ['hip' | 'gable', 'hip' | 'gable'], soffit = true) {
+function roof(tile: Part, gab: Part, r: { x0: number; x1: number; y0: number; y1: number }, prof: Prof, axis: 'x' | 'y', ends: ['hip' | 'gable' | 'open', 'hip' | 'gable'], soffit = true, su = 1, sv = 1) {
+  // 'open': the roof starts on the hip plane of an equal roof that ends at v0. su, sv: the insets of the far side and far end, as shares of the profile's
   // local frame: u across the ridge, v along it
   const [u0, u1, v0, v1] = axis === 'y' ? [r.x0, r.x1, r.y0, r.y1] : [r.y0, r.y1, r.x0, r.x1]
   const X = (u: number, v: number, z: number): V3 => (axis === 'y' ? [u, v, z] : [v, u, z])
   const hu: V3 = axis === 'y' ? [1, 0, 0] : [0, 1, 0], hv: V3 = axis === 'y' ? [0, 1, 0] : [1, 0, 0]
   const ov = -prof[0][0], ze = prof[0][1], zw = ze - WALL_DROP
   const rings = prof.map(([d, z]) => {
-    const ua = u0 + d, ub = u1 - d
-    const va = ends[0] === 'hip' ? v0 + d : v0, vb = ends[1] === 'hip' ? v1 - d : v1
+    const ua = u0 + d, ub = u1 - (d > 0 ? d * su : d)
+    const va = ends[0] === 'hip' ? v0 + d : ends[0] === 'open' ? v0 - d : v0, vb = ends[1] === 'hip' ? v1 - (d > 0 ? d * sv : d) : v1
+    if (ends[0] === 'open') return { ua, ub, va, vb, z }
     return { ua, ub, va: Math.min(va, (v0 + v1) / 2), vb: Math.max(vb, (v0 + v1) / 2), z }
   })
   for (let k = 0; k < rings.length - 1; k++) {
@@ -444,42 +479,155 @@ function boxDormer(wall: Part, tile: Part, win: Part, sl: Slope, s: number, d0: 
   }
 }
 
+// ===== The ranges' roofs: one surface ==========================================
+/** A roof plane z = c + gx x + gy y. */
+type Plane = { c: number; gx: number; gy: number }
+const pz = (P: Plane, p: XY) => P.c + P.gx * p[0] + P.gy * p[1]
+type Edge = { prof: Prof; eave?: boolean } | null // eave: has a fascia and soffit; null: no roof plane (an end inside another roof, or a gable)
+type RoofBody = { x0: number; x1: number; y0: number; y1: number; e: [Edge, Edge, Edge, Edge]; flushS?: boolean } // edges S, E, N, W; flushS: its south wall is also its neighbours', whose eaves stop at it
+type Half = (p: XY) => number // kept where >= 0, linear
+const EDGE_IN: XY[] = [[0, 1], [-1, 0], [0, -1], [1, 0]] // inward normals of S, E, N, W
+const edgeD = (b: RoofBody, i: number, p: XY) => (i === 0 ? p[1] - b.y0 : i === 1 ? b.x1 - p[0] : i === 2 ? b.y1 - p[1] : p[0] - b.x0)
+function clipTo(q: XY[], f: Half): XY[] {
+  const res: XY[] = []
+  q.forEach((a, i) => {
+    const b = q[(i + 1) % q.length], fa = f(a), fb = f(b)
+    if (fa >= -1e-9) res.push(a)
+    if ((fa > 1e-9 && fb < -1e-9) || (fa < -1e-9 && fb > 1e-9)) { const k = fa / (fa - fb); res.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]) }
+  })
+  return res.length >= 3 && Math.abs(area(res)) > 2e-3 ? res : []
+}
+/** Every plane of a body; each profile is concave, so the body's roof is the lowest of them. */
+const bodyPlanes = (b: RoofBody) => b.e.flatMap((e, i) => !e ? [] : e.prof.slice(0, -1).map(([d0, z0], k): Plane => {
+  const [d1, z1] = e.prof[k + 1], m = (z1 - z0) / (d1 - d0), n = EDGE_IN[i], o: XY = [i === 1 ? b.x1 : b.x0, i === 2 ? b.y1 : b.y0]
+  return { c: z0 - m * d0 - m * (n[0] * o[0] + n[1] * o[1]), gx: m * n[0], gy: m * n[1] }
+}))
+const overhang = (e: Edge) => (e ? -e.prof[0][0] : 0)
+/** The height of the joined roofs at a point (the highest body there). */
+function roofZ(bodies: RoofBody[], p: XY) {
+  let z = -Infinity
+  for (const b of bodies) if (b.e.every((e, i) => edgeD(b, i, p) >= -overhang(e) - 1e-9)) z = Math.max(z, Math.min(...bodyPlanes(b).map((P) => pz(P, p))))
+  return z
+}
+/**
+ * The joined roof of several bodies: each body's facets, less whatever lies
+ * under another body's roof, so that hips, valleys and abutments are the
+ * planes' own intersection lines and nothing is drawn inside anything else.
+ */
+function joinedRoof(tile: Part, bodies: RoofBody[]) {
+  const planes = bodies.map(bodyPlanes)
+  const cover = (j: number, i: number, P: Plane): Half[] => [
+    ...[0, 1, 2, 3].map((k): Half => (p) => edgeD(bodies[j], k, p) + (k === 0 && bodies[j].flushS ? 0.6 : 0)),
+    ...planes[j].map((Q): Half => (p) => pz(Q, p) - pz(P, p) + (j < i ? 1e-6 : -1e-6)),
+  ]
+  bodies.forEach((b, i) => {
+    const o = b.e.map(overhang)
+    planes[i].forEach((P, k) => {
+      let q: XY[] = rect(b.x0 - o[3], b.x1 + o[1], b.y0 - o[0], b.y1 + o[2])
+      planes[i].forEach((Q, m) => { if (m !== k && q.length) q = clipTo(q, (p) => pz(Q, p) - pz(P, p) - (m < k ? 1e-7 : 0)) })
+      let pieces = q.length ? [q] : []
+      bodies.forEach((_, j) => {
+        if (j === i) return
+        const hs = cover(j, i, P)
+        pieces = pieces.flatMap((piece) => {
+          let inside = piece
+          for (const h of hs) { inside = clipTo(inside, h); if (!inside.length) return [piece] } // untouched
+          const out: XY[][] = []
+          let rest = piece
+          for (const h of hs) { const cutOff = clipTo(rest, (p) => -h(p)); if (cutOff.length) out.push(cutOff); rest = clipTo(rest, h); if (!rest.length) break }
+          return out
+        })
+      })
+      for (const piece of pieces) poly(tile, piece.map((p): V3 => [p[0], p[1], pz(P, p)]), [0, 0, 1])
+    })
+    // the eaves: fascia and soffit, where no other roof covers them
+    b.e.forEach((e, k) => {
+      if (!e?.eave) return
+      const ov = overhang(e), ze = e.prof[0][1], zw = ze - WALL_DROP, n = EDGE_IN[k]
+      const c: XY[] = rect(b.x0, b.x1, b.y0, b.y1), A = c[k], B = c[(k + 1) % 4]
+      const dir: XY = [Math.sign(B[0] - A[0]), Math.sign(B[1] - A[1])]
+      const oa = b.e[(k + 3) % 4] ? overhang(b.e[(k + 3) % 4]) : 0, ob = b.e[(k + 1) % 4] ? overhang(b.e[(k + 1) % 4]) : 0
+      const a0: XY = [A[0] - dir[0] * oa, A[1] - dir[1] * oa], L = Math.hypot(B[0] - A[0], B[1] - A[1]) + oa + ob
+      const at = (s: number, d: number): XY => [a0[0] + dir[0] * s - n[0] * d, a0[1] + dir[1] * s - n[1] * d]
+      let runs: [number, number][] = [[0, L]]
+      bodies.forEach((_, j) => {
+        if (j === i) return
+        let lo = 0, hi = L
+        const flat: Plane = { c: zw, gx: 0, gy: 0 }
+        for (const h of cover(j, i, flat)) {
+          const f0 = h(at(0, ov)), f1 = h(at(L, ov))
+          if (f0 < 0 && f1 < 0) { lo = 1; hi = 0; break }
+          if (f0 < 0) lo = Math.max(lo, (L * f0) / (f0 - f1)); else if (f1 < 0) hi = Math.min(hi, (L * f0) / (f0 - f1))
+        }
+        if (hi - lo < 1e-3) return
+        runs = runs.flatMap(([p, q]): [number, number][] => [[p, Math.min(q, lo)], [Math.max(p, hi), q]]).filter(([p, q]) => q - p > 0.02) as [number, number][]
+      })
+      for (const [p, q] of runs) {
+        const [a1, b1, a2, b2] = [at(p, ov), at(q, ov), at(p, 0), at(q, 0)]
+        poly(tile, [[a1[0], a1[1], zw], [b1[0], b1[1], zw], [b1[0], b1[1], ze], [a1[0], a1[1], ze]], [-n[0], -n[1], 0])
+        poly(tile, [[a1[0], a1[1], zw], [b1[0], b1[1], zw], [b2[0], b2[1], zw], [a2[0], a2[1], zw]], [0, 0, -1])
+        // where the eave stops at a flush wall its end is closed
+        const zr = ze + ov * (e.prof[1][1] - ze) / (e.prof[1][0] - e.prof[0][0])
+        if (k === 0 && bodies.some((o) => o.flushS && o.y0 === b.y0 && o !== b)) for (const [u, v, sg] of [[a1, a2, -1], [b1, b2, 1]] as [XY, XY, number][])
+          if (sg < 0 ? p > 0.01 : q < L - 0.01) poly(tile, [[u[0], u[1], zw], [v[0], v[1], zw], [v[0], v[1], zr], [u[0], u[1], ze]], [dir[0] * sg, dir[1] * sg, 0])
+      }
+    })
+  })
+}
+
 // ===== Plan (model frame, from OSM way/34766557 and the orthophoto) ==========
-// West wing (the hall on the park) and its lower north block
-const W = { x0: -35.43, x1: -17.17, y0: -26.79, y1: 18.5 }
-const NW = { x0: -35.43, x1: -17.17, y0: 15.0, y1: 26.29 }
-// North range (mansard), in two lengths (the north wall jogs at the stair tower)
-const N1 = { x0: -16.1, x1: 16.75, y0: 19.5, y1: 27.81 }
-const N2 = { x0: -31.64, x1: -16.1, y0: 19.5, y1: 28.69 }
-const NP = { x0: -16.1, x1: -8.45, y0: 26.0, y1: 34.42 } // stair tower on the north
-const S = { x0: -30.85, x1: 9.36, y0: -39.95, y1: -23.5 } // south range
-const E = { x0: -0.4, x1: 9.36, y0: -39.95, y1: -9.0 } // east range on the yard
-const C = { x0: -0.4, x1: 17.45, y0: -9.0, y1: 4.0 } // link to the hall
+// The court is an L: a long arm x CW..CE from CS to CN and a short arm east of it from CI to CN.
+const CW = -19.0, CE = -1.6, CS = -24.9, CI = 3.0, CN = 17.0
+const W = { x0: -35.43, x1: CW, y0: -26.79, y1: 18.3 } // the hall on the park
+const N1 = { x0: -12.3, x1: 16.75, y0: CN, y1: 27.81 } // the north range, in two lengths: its north wall
+const N2 = { x0: -31.64, x1: -12.3, y0: CN, y1: 28.69 } // jogs at the stair tower
+const NP = { x0: -16.1, x1: -8.45, y0: 22.41, y1: 34.42 } // stair tower on the north
+const S = { x0: -30.85, x1: 9.36, y0: -39.95, y1: CS } // south range
+const SC = { x0: -20.7, x1: 0.8, y0: -39.95, y1: -28.0 } // its taller middle, the front with the Villa Rücker arches
+const E = { x0: CE, x1: 9.36, y0: -39.95, y1: CI } // east range on the yard
+const C = { x0: CE, x1: 17.45, y0: -9.0, y1: CI } // link to the hall
 const H = { x0: 16.75, x1: 36.75, y0: -12.1, y1: 28.0 } // entrance hall under the big roof
-const HN = { x0: 16.75, x1: 33.78, y0: 26.0, y1: 33.16 } // its north gable
+const HN = { x0: 16.75, x1: 33.78, y0: 28.0, y1: 31.0 } // its narrower north end
+const HP = { x0: 20.4, x1: 31.2, y0: 25.0, y1: 33.16 } // the north pavilion before it
+const ZB = 10.6 // the balconies on the low blocks either side of the pavilion
 const EF = { x0: 36.75, x1: 37.46, y0: 2.16, y1: 16.8 } // the entrance front
 const NE = { x0: 36.75, x1: 48.15, y0: 16.8, y1: 28.51 }
 const SE = { x0: 36.75, x1: 47.66, y0: -9.45, y1: 2.16 }
-const VC = { x0: -17.17, x1: -0.4, y0: -23.5, y1: 19.5 } // main courtyard under the vault
-const NC = { x0: -0.4, x1: 16.75, y0: 4.0, y1: 19.5 } // north-east court under glass
 const TC: XY = [26.75, 10.75] // tower centre
 
+const SHELL: number[] = [] // the court roof's heights, solved once for both models
 const LIFT = 4.4 // the street datum over y = 0 (see Ground)
 
 // ===== Heights and roof profiles =============================================
-const P_W: Prof = [[-0.6, 17.0], [9.13, 25.0]]
-const P_NW: Prof = [[-0.6, 15.5], [5.65, 21.0]]
-const P_N: Prof = [[-0.45, 13.5], [1.5, 17.4], [4.155, 19.6]]
-const P_N2: Prof = [[-0.45, 13.5], [1.5, 17.4], [4.595, 19.6]]
+const EAVE = 17.0, RIDGE = 23.6, KC = (RIDGE - EAVE) / 5.41 // the court's eave (one level all round), the ranges' ridges, the court slopes
+const KS = (RIDGE - EAVE) / 6.4 // the south range's court slope, a little flatter
+const P_CT: Prof = [[-0.3, EAVE - 0.3 * KC], [9, EAVE + 9 * KC]], P_CTS: Prof = [[-0.3, EAVE - 0.3 * KS], [9, EAVE + 9 * KS]]
+/** The mansard on the ranges' outer sides: eave 13.5, curb 17.4 at 1.5 m in, then up to the ridge at inset d. */
+const mansard = (d: number): Prof => [[-0.45, 13.5], [1.5, 17.4], [d, RIDGE]]
+const RX = CW - 5.41 // the ridge of the two short returns beside the hall
+const P_N = mansard(5.4), P_N2 = mansard(6.28), P_NW = mansard(RX - N2.x0)
+const P_S = mansard(8.65), P_SW = mansard(RX - S.x0), P_E = mansard(5.55)
+const P_W: Prof = [[-0.6, EAVE], [8.215, EAVE + 8.215 * KC]], P_WN: Prof = [[-0.6, EAVE], [6.5, EAVE + 8.215 * KC]], P_WS: Prof = [[-0.6, EAVE], [7.9, EAVE + 8.215 * KC]]
 const P_NP: Prof = [[-0.4, 19.0], [3.825, 23.5]]
-const P_S: Prof = [[-0.6, 16.5], [8.225, 23.5]]
-const P_E: Prof = [[-0.6, 16.5], [4.88, 22.0]]
-const P_C: Prof = [[-0.6, 16.5], [6.5, 22.0]]
+const P_SC: Prof = [[-0.6, 16.9], [6.95, 23.9]], P_SCE: Prof = [[-0.6, 16.9], [5.0, 23.9]]
+const P_C: Prof = [[-0.6, 16.5], [6.59, RIDGE]]
+const eave = (prof: Prof): Edge => ({ prof, eave: true }), court = (prof: Prof = P_CT): Edge => ({ prof })
+const RANGES: RoofBody[] = [ // edges S, E, N, W
+  { ...W, e: [eave(P_WS), court(), eave(P_WN), eave(P_W)] },
+  { ...N1, x1: 23.0, e: [court(), null, eave(P_N), null] },
+  { ...N2, e: [court(), null, eave(P_N2), eave(P_NW)] },
+  { ...N2, x1: CW, y0: 8.0, e: [null, court(), eave(P_N2), eave(P_NW)] }, // the return beside the hall
+  { ...NP, e: [null, eave(P_NP), null, eave(P_NP)] },
+  { ...S, e: [eave(P_S), eave(P_E), court(P_CTS), eave(P_SW)] },
+  { ...S, x1: CW, y1: -16.0, e: [eave(P_S), court(), null, eave(P_SW)] }, // the return beside the hall
+  { ...SC, flushS: true, e: [eave(P_SC), eave(P_SCE), court([[0, 23.9 - 5 * 0.927], [5, 23.9]]), eave(P_SCE)] },
+  { ...E, e: [eave(P_S), eave(P_E), court(), court()] },
+  { ...C, x1: 23.0, e: [eave(P_C), null, court(), court()] },
+]
 const P_H: Prof = [[-0.75, 15.5], [1.4, 16.68], [10.0, 31.0]] // bell flare at the eaves
-const P_HN: Prof = [[-0.6, 15.5], [1.2, 16.5], [8.515, 27.0]]
+const P_HP: Prof = [[-0.6, 16.9], [0.9, 17.9], [5.4, 27.2]]
 const P_WING: Prof = [[-0.6, 11.1], [0.8, 12.3], [5.855, 20.6]] // two storeys, then a steep roof
 const P_SEW: Prof = [[-0.6, 11.1], [0.8, 12.3], [5.805, 20.6]]
-const VC_TOP = 17.5, NC_TOP = 16.5
 // tower
 const TB = 32.6, T_APO = 2.6, T_L1 = TB + 3.3, T_L2 = TB + 3.65, T_TOP = TB + 5.2, T_COR = T_TOP + 0.32, T_APEX = T_COR + 3.0
 
@@ -491,79 +639,153 @@ function build(detail: boolean) {
   const F = (a: XY, b: XY) => face(a, b, ARC)
   const dropW = (pr: Prof) => pr[0][1] - WALL_DROP
 
+  /** A pedimented dormer facing north (sg 1) or south (-1): front at yf, foot zf, eaves zt, ridge zp, running `back` into the roof. */
+  const pediment = (sg: number, x0: number, x1: number, yf: number, zf: number, zt: number, zp: number, back: number) => {
+    const fd = sg < 0 ? F([x0, yf], [x1, yf]) : F([x1, yf], [x0, yf]), xm = (x0 + x1) / 2, ov = 0.35
+    const yo = yf + sg * ov, yb = yf - sg * back, dz = (zp - zt) / (xm - x0), ze = zt - ov * dz
+    poly(brick, [[x0, yf, zf], [x1, yf, zf], [x1, yf, zt], [x0, yf, zt]], [0, sg, 0])
+    poly(brick, [[x0, yf, zt], [x1, yf, zt], [xm, yf, zp]], [0, sg, 0])
+    for (const [xw, sx] of [[x0, -1], [x1, 1]] as [number, number][]) {
+      const xx = xw + sx * ov
+      poly(brick, [[xw, yf, zf], [xw, yb, zf], [xw, yb, zt], [xw, yf, zt]], [sx, 0, 0])
+      // tiles, the verge's edge and underside, the eave's underside and edge
+      poly(tile, [[xx, yo, ze], [xx, yb, ze], [xm, yb, zp + 0.05], [xm, yo, zp + 0.05]], [sx * dz, 0, 1])
+      poly(tile, [[xx, yo, ze - 0.15], [xx, yo, ze], [xm, yo, zp + 0.05], [xm, yo, zp - 0.1]], [0, sg, 0])
+      poly(tile, [[xx, yo, ze - 0.15], [xm, yo, zp - 0.1], [xm, yf, zp - 0.1], [xx, yf, ze - 0.15]], [-sx * dz, 0, -1])
+      poly(tile, [[xx, yo, ze - 0.15], [xw, yo, zt - 0.15], [xw, yb, zt - 0.15], [xx, yb, ze - 0.15]], [0, 0, -1])
+      poly(tile, [[xx, yo, ze - 0.15], [xx, yb, ze - 0.15], [xx, yb, ze], [xx, yo, ze]], [sx, 0, 0])
+    }
+    return fd
+  }
   // ---- bodies and roofs -------------------------------------------------------
   const body = (r: { x0: number; x1: number; y0: number; y1: number }, z1: number) => prism(brick, rect(r.x0, r.x1, r.y0, r.y1), 0, z1, null)
-  body(W, dropW(P_W)); roof(tile, brick, W, P_W, 'y', ['hip', 'hip'])
-  body(NW, dropW(P_NW)); roof(tile, brick, NW, P_NW, 'x', ['hip', 'hip'])
-  body(N1, dropW(P_N)); roof(tile, brick, N1, P_N, 'x', ['hip', 'hip'])
-  body(N2, dropW(P_N2)); roof(tile, brick, N2, P_N2, 'x', ['hip', 'hip'])
-  body(NP, dropW(P_NP)); roof(tile, brick, NP, P_NP, 'y', ['hip', 'gable'])
-  body(S, dropW(P_S)); roof(tile, brick, S, P_S, 'x', ['hip', 'hip'])
-  body(E, dropW(P_E)); roof(tile, brick, E, P_E, 'y', ['hip', 'hip'])
-  body(C, dropW(P_C)); roof(tile, brick, C, P_C, 'x', ['hip', 'hip'])
+  for (const [r, z] of [[W, 17.0], [N1, 13.5], [N2, 13.5], [S, 13.5], [SC, 16.9], [E, 13.5], [C, 16.5], [NP, 19.0]] as [typeof W, number][]) body(r, z - WALL_DROP)
+  joinedRoof(tile, RANGES)
+  { // the stair tower's gable
+    const [x0, x1, y] = [NP.x0, NP.x1, NP.y1], zw = P_NP[0][1] - WALL_DROP
+    poly(brick, [[x0 - 0.4, y, zw], [x1 + 0.4, y, zw], [x1 + 0.4, y, 19.0], [(x0 + x1) / 2, y, 23.5], [x0 - 0.4, y, 19.0]], [0, 1, 0])
+  }
   body(H, dropW(P_H)); roof(tile, brick, H, P_H, 'y', ['hip', 'hip'])
-  body(HN, dropW(P_HN)); roof(tile, brick, HN, P_HN, 'y', ['hip', 'gable'])
+  // its north end: the hall's west slope runs on, the east one starts further in; a hip; before it the pavilion's own
+  // hipped roof, and low blocks with a balcony on either side of the pavilion
+  body(HN, dropW(P_H)); roof(tile, brick, HN, P_H, 'y', ['open', 'hip'], true, 0.703, 0.75)
+  prism(brick, rect(HP.x0, HP.x1, HN.y1 - 0.5, HP.y1), ZB, dropW(P_HP), null); roof(tile, brick, HP, P_HP, 'y', ['gable', 'hip'], true, 1, 0.9)
+  prism(brick, rect(HN.x0, HN.x1, HN.y1, HP.y1), 0, ZB, stone)
   body({ ...NE, x0: 33.78 }, dropW(P_WING)); roof(tile, brick, { ...NE, x0: 32.9 }, P_WING, 'x', ['gable', 'hip']) // runs into the hall's roof
   body(SE, dropW(P_SEW)); roof(tile, brick, { ...SE, x0: 32.9 }, P_SEW, 'x', ['gable', 'hip'])
   // the entrance front, a shallow projection under the hall's eaves
   prism(brick, rect(EF.x0, EF.x1, EF.y0, EF.y1), 0, 15.0, tile)
-  // the two courts, filled to the glass roofs' springing
-  prism(brick, rect(VC.x0, VC.x1, VC.y0, VC.y1), 0, VC_TOP, tile)
-  prism(brick, rect(NC.x0, NC.x1, NC.y0, NC.y1), 0, NC_TOP, tile)
-
-  // ---- the glass barrel vault (gmp 1989) ------------------------------------------
+  // ---- the glass roof over the L-shaped court (gmp and Schlaich 1989): one grid shell ----------
   {
-    const xa = -18.2, xb = -1.0, xc = (xa + xb) / 2, R = (xb - xa) / 2, ya = -21.2, yb = 12.7, rise = 4.3, z0 = VC_TOP
-    const K = detail ? 10 : 6, M = detail ? 12 : 6
-    // cross-section: half-widths w_k and heights z_k, a segmental arch from spring (k = 0) to crown
-    const Rc = (R * R + rise * rise) / (2 * rise), a0 = Math.asin(R / Rc)
-    const sec: [number, number][] = Array.from({ length: K + 1 }, (_, k) => { const th = a0 * (1 - k / K); return [Rc * Math.sin(th), z0 + Rc * Math.cos(th) - (Rc - rise)] })
-    for (let k = 0; k < K; k++) {
-      const [w0, z0k] = sec[k], [w1, z1k] = sec[k + 1]
-      for (const sg of [-1, 1]) poly(glass, [[xc + sg * w0, ya, z0k], [xc + sg * w0, yb, z0k], [xc + sg * w1, yb, z1k], [xc + sg * w1, ya, z1k]], [sg * (z1k - z0k), 0, w0 - w1])
-      // the rounded ends: quarter domes over half circles of radius w_k
-      for (const [yc, sg] of [[ya, -1], [yb, 1]] as [number, number][]) {
-        for (let m = 0; m < M; m++) {
-          const p0 = (Math.PI * m) / M, p1 = (Math.PI * (m + 1)) / M
-          const pt = (w: number, p: number, z: number): V3 => [xc + w * Math.cos(p), yc + sg * w * Math.sin(p), z]
-          const pm = (p0 + p1) / 2
-          poly(glass, [pt(w0, p0, z0k), pt(w0, p1, z0k), pt(w1, p1, z1k), pt(w1, p0, z1k)], [Math.cos(pm) * (z1k - z0k), sg * Math.sin(pm) * (z1k - z0k), w0 - w1])
-        }
+    // Its edge lies on the ranges' tiled court slopes, 0.3 m in from the eaves.
+    const xw = CW - 0.3, xe = CE + 0.3, ys = CS - 0.3, yi = CI - 0.3, yn = CN + 0.3, xEnd = 12.7
+    const z0 = EAVE + 0.3 * KC - 0.05, rise = 4.7
+    // The form of an inflated skin over the L: its height h solves lap(h) = -q with h = 0 on the edge. The arms
+    // come out as barrels and the corner swells into a dome between them. Both arms run on past their ends.
+    const hs = 0.3, ix = (x: number) => (x - xw) / hs, y00 = ys - 9, y11 = yn + 9
+    const NX = Math.round((26 - xw) / hs), NY = Math.round((y11 - y00) / hs), q = (8 * rise) / ((xe - xw) * (xe - xw))
+    const hh = SHELL.length ? SHELL : new Array((NX + 1) * (NY + 1)).fill(0) as number[]
+    if (!SHELL.length) {
+      const inside = (x: number, y: number) => x > xw + 0.01 && (x < xe - 0.01 || (y > yi + 0.01 && y < yn - 0.01))
+      const idx: number[] = []
+      for (let j = 0; j <= NY; j++) for (let i = 1; i <= NX; i++) if (inside(xw + i * hs, y00 + j * hs)) idx.push(j * (NX + 1) + i)
+      const w = NX + 1, get = (n: number, d: number, back: number) => (n + d < 0 || n + d >= hh.length ? hh[n + back] : hh[n + d])
+      for (let it = 0; it < 900; it++) for (const n of idx) {
+        const right = n % w === NX ? hh[n - 1] : hh[n + 1]
+        hh[n] += 1.93 * ((hh[n - 1] + right + get(n, -w, w) + get(n, w, -w) + q * hs * hs) / 4 - hh[n])
       }
+      SHELL.push(...hh)
     }
-    // a curb round the foot of the vault, so it sits on the court
-    const curb: XY[] = []
-    for (let m = 0; m <= M; m++) { const p = (Math.PI * m) / M; curb.push([xc + R * Math.cos(p), yb + R * Math.sin(p)]) }
-    for (let m = 0; m <= M; m++) { const p = Math.PI + (Math.PI * m) / M; curb.push([xc + R * Math.cos(p), ya + R * Math.sin(p)]) }
+    const h = (x: number, y: number) => {
+      const u = Math.max(0, Math.min(NX - 1e-6, ix(x))), v = Math.max(0, Math.min(NY - 1e-6, (y - y00) / hs)), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, w = NX + 1
+      return z0 + (hh[j * w + i] * (1 - a) + hh[j * w + i + 1] * a) * (1 - b) + (hh[(j + 1) * w + i] * (1 - a) + hh[(j + 1) * w + i + 1] * a) * b
+    }
+    // Where the long arm's barrel runs into the tiles of the north and south ranges.
+    const meets = (x: number, y: number, dir: number) => {
+      let a = y, b = y + dir * 7
+      if (h(x, a) <= roofZ(RANGES, [x, a]) + 0.02) return a
+      for (let k = 0; k < 40; k++) { const m = (a + b) / 2; if (h(x, m) > roofZ(RANGES, [x, m])) a = m; else b = m }
+      return a
+    }
+    const lines = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n)
+    // The steel grid is 1.17 m square; the mesh follows it (detail) or every second line, longer on the straight barrel (low).
+    const xs = lines(xw, xe, detail ? 16 : 8), yc = lines(yi, yn, detail ? 12 : 6), xc = lines(xe, xEnd, detail ? 12 : 4)
+    const pitch = (yn - yi) / 12
+    const south = detail ? lines(0, 23, 23).map((k) => yi - pitch * (23 - k)) : [20, 16, 12, 8, 4, 2].map((k) => yi - k * pitch)
+    const ends = detail ? 5 : 3
+    const ysAll = [...Array.from({ length: ends }, (_, k) => ys - (ends - k) * (6 / ends)), ...south.filter((y) => y > ys + 0.3 && y < yi - 0.1), ...(detail ? [] : [ys]), ...yc, ...Array.from({ length: ends }, (_, k) => yn + (k + 1) * (5.4 / ends))].sort((a, b) => a - b)
+    const yS = xs.map((x) => meets(x, ys, -1)), yN = xs.map((x) => meets(x, yn, 1))
+    const on = (x: number, y: number): V3 => [x, y, h(x, y)]
+    const main = ysAll.map((y) => xs.map((x, i) => on(x, Math.max(yS[i], Math.min(yN[i], y)))))
+    const arm = yc.map((y) => xc.map((x) => on(x, y)))
+    const nrm = (p: V3): V3 => { const e = 0.35, gx = (h(p[0] + e, p[1]) - h(p[0] - e, p[1])) / (2 * e), gy = (h(p[0], p[1] + e) - h(p[0], p[1] - e)) / (2 * e), l = Math.hypot(gx, gy, 1); return [-gx / l, -gy / l, 1 / l] }
+    const apart = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > 0.02
+    const tri = (a: V3, b: V3, c: V3) => { if (apart(a, b) && apart(b, c) && apart(a, c)) glass.tri(a, b, c, undefined, undefined, undefined, [nrm(a), nrm(b), nrm(c)]) }
+    for (const g of [main, arm]) for (let j = 0; j < g.length - 1; j++) for (let i = 0; i < g[j].length - 1; i++) {
+      const [a, b, c, d] = [g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i]]
+      tri(a, b, c); tri(a, c, d)
+    }
+    // The grid's bars, as thin pale strips just over the glass: every line in the detail model, a few bold arches in the low.
+    const bar = (a: V3, b: V3, w: number) => {
+      if (!apart(a, b)) return
+      const n: V3 = nrm([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0]), t: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...t), off = detail ? 0.12 : 0.2
+      const s: V3 = [((n[1] * t[2] - n[2] * t[1]) / l) * w / 2, ((n[2] * t[0] - n[0] * t[2]) / l) * w / 2, ((n[0] * t[1] - n[1] * t[0]) / l) * w / 2]
+      const P = (p: V3, k: number): V3 => [p[0] + s[0] * k + n[0] * off, p[1] + s[1] * k + n[1] * off, p[2] + s[2] * k + n[2] * off]
+      poly(stone, [P(a, -1), P(b, -1), P(b, 1), P(a, 1)], n)
+    }
+    const J = ysAll.length
     if (detail) {
-      // ribs of the glazing: arches every 2.4 m and the ridge purlins, as thin white bands just over the glass
-      for (let y = ya; y <= yb + 0.01; y += (yb - ya) / 14) {
-        for (let k = 0; k < K; k++) {
-          const [w0, z0k] = sec[k], [w1, z1k] = sec[k + 1]
-          for (const sg of [-1, 1]) {
-            const nx = sg * (z1k - z0k), nz = w0 - w1, l = Math.hypot(nx, nz), ox = (nx / l) * 0.07, oz = (nz / l) * 0.07
-            poly(stone, [[xc + sg * w0 + ox, y - 0.06, z0k + oz], [xc + sg * w0 + ox, y + 0.06, z0k + oz], [xc + sg * w1 + ox, y + 0.06, z1k + oz], [xc + sg * w1 + ox, y - 0.06, z1k + oz]], [nx, 0, nz])
-          }
-        }
+      for (let j = 0; j < J; j++) for (let i = 0; i < xs.length - 1; i++) if (ysAll[j] > yS[i] && ysAll[j] < yN[i] || ysAll[j] > yS[i + 1] && ysAll[j] < yN[i + 1]) bar(main[j][i], main[j][i + 1], 0.09)
+      for (let i = 1; i < xs.length; i++) for (let j = 0; j < J - 1; j++) if (i < xs.length - 1 || (ysAll[j] >= yi - 0.01 && ysAll[j + 1] <= yn + 0.01)) bar(main[j][i], main[j + 1][i], 0.09)
+      for (let j = 1; j < yc.length - 1; j++) for (let i = 0; i < xc.length - 1; i++) bar(arm[j][i], arm[j][i + 1], 0.09)
+      for (let i = 1; i < xc.length - 1; i++) for (let j = 0; j < yc.length - 1; j++) bar(arm[j][i], arm[j + 1][i], 0.09)
+    } else {
+      const bold = [...south.slice(0, 5), yc[0], yc[2], yc[4], yc[6]]
+      for (let j = 0; j < J; j++) if (bold.includes(ysAll[j])) for (let i = 0; i < xs.length - 1; i++) bar(main[j][i], main[j][i + 1], 0.16)
+      for (const i of [2]) for (let j = 0; j < yc.length - 1; j++) bar(arm[j][i], arm[j + 1][i], 0.16)
+    }
+    // The edge beam: a pale kerb along the whole foot of the glass, on the tiles.
+    const kerb = (pts: V3[], out: (p: V3) => XY) => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [a, b] = [pts[i], pts[i + 1]]
+        if (!apart(a, b)) continue
+        const A = (p: V3, d: number, u: number): V3 => { const o = out(p); return [p[0] + o[0] * d, p[1] + o[1] * d, p[2] + u] }
+        const m = out(a)
+        poly(stone, [A(a, -0.1, 0.16), A(b, -0.1, 0.16), A(b, 0.22, 0.16), A(a, 0.22, 0.16)], [0, 0, 1])
+        poly(stone, [A(a, 0.22, -0.3), A(b, 0.22, -0.3), A(b, 0.22, 0.16), A(a, 0.22, 0.16)], [m[0], m[1], 0])
+        poly(stone, [A(a, -0.1, -0.3), A(b, -0.1, -0.3), A(b, -0.1, 0.16), A(a, -0.1, 0.16)], [-m[0], -m[1], 0])
       }
     }
-  }
-  // ---- the north-east court's glass roof and its tiled half-cone -----------------------
-  {
-    const g = rect(0.6, 13.3, 6.0, 19.0), zr = NC_TOP + 1.9
-    // a shallow hipped glass roof with a short ridge along y
-    roof(glass, brick, { x0: 0.6, x1: 13.3, y0: 6.0, y1: 19.0 }, [[0, NC_TOP + 0.02], [6.35, zr]], 'y', ['hip', 'hip'], false)
-    void g
-    // the half-cone against the hall's west wall (dark tile in the orthophoto)
-    const c: XY = [16.75, 11.25], rx = 3.4, ry = 6.2, n = detail ? 10 : 6, zt = NC_TOP + 3.4
-    for (let i = 0; i < n; i++) {
-      const p0 = Math.PI / 2 + (Math.PI * i) / n, p1 = Math.PI / 2 + (Math.PI * (i + 1)) / n
-      const pa: V3 = [c[0] + rx * Math.cos(p0), c[1] + ry * Math.sin(p0), NC_TOP + 0.02], pb: V3 = [c[0] + rx * Math.cos(p1), c[1] + ry * Math.sin(p1), NC_TOP + 0.02]
-      const pm = (p0 + p1) / 2
-      poly(tile, [pa, pb, [c[0], c[1], zt]], [Math.cos(pm), Math.sin(pm), 0.8])
+    const mid = (xw + xe) / 2, R = (xe - xw) / 2
+    const endOut = (sg: number) => (p: V3): XY => { const u = Math.max(-1, Math.min(1, (p[0] - mid) / R)); return [u * 0.8, sg * Math.sqrt(Math.max(0, 1 - u * u * 0.64))] }
+    kerb([on(xw, ys), on(xw, yn)], () => [-1, 0]); kerb([on(xe, ys), on(xe, yi)], () => [1, 0])
+    kerb([on(xe, yi), on(xEnd, yi)], () => [0, -1]); kerb([on(xe, yn), on(xEnd, yn)], () => [0, 1])
+    kerb(xs.map((x, i) => on(x, yN[i])), endOut(1)); kerb(xs.map((x, i) => on(x, yS[i])), endOut(-1))
+    kerb(yc.map((y) => on(xEnd, y)), () => [1, 0])
+    // East of the short arm: a tiled half cone falling from the end arch to a flat pale roof before the hall.
+    const TX1 = 18.6, ym = (yi + yn) / 2, ry = (yn - yi) / 2
+    poly(stone, [[xEnd - 0.5, CI - 0.4, EAVE], [TX1, CI - 0.4, EAVE], [TX1, CN + 0.4, EAVE], [xEnd - 0.5, CN + 0.4, EAVE]], [0, 0, 1])
+    const foot = (y: number): V3 => [xEnd + 0.1 + 3.6 * Math.sqrt(Math.max(0, 1 - ((y - ym) / ry) ** 2)), y, EAVE - 0.05]
+    for (let j = 0; j < yc.length - 1; j++) {
+      const [a, b] = [on(xEnd, yc[j]), on(xEnd, yc[j + 1])], [c, d] = [foot(yc[j + 1]), foot(yc[j])]
+      a[2] += 0.04; b[2] += 0.04
+      const up: V3 = [0.6, (yc[j] + yc[j + 1]) / 2 > ym ? 0.3 : -0.3, 1]
+      poly(tile, [a, b, c], up); poly(tile, [a, c, d], up)
     }
-    poly(brick, [[c[0], c[1] - ry, NC_TOP + 0.02], [c[0], c[1] + ry, NC_TOP + 0.02], [c[0], c[1], zt]], [1, 0, 0])
+    // On the link's court slope: a lean-to over the flat roof's south side, a flat-topped dormer.
+    const cz = (y: number) => EAVE + KC * (CI - y)
+    {
+      const [x0, x1, y1, zt] = [12.9, 17.4, CI + 0.35, 19.0], y0 = CI - (zt + 0.7 - EAVE) / KC
+      poly(brick, [[x0, y1, EAVE - 0.05], [x1, y1, EAVE - 0.05], [x1, y1, zt], [x0, y1, zt]], [0, 1, 0])
+      for (const [x, sg] of [[x0, -1], [x1, 1]]) poly(brick, [[x, y1, EAVE - 0.05], [x, y1, zt], [x, y0, zt + 0.7], [x, CI, EAVE - 0.05]], [sg, 0, 0])
+      poly(tile, [[x0 - 0.15, y1 + 0.2, zt], [x1 + 0.15, y1 + 0.2, zt], [x1 + 0.15, y0 - 0.1, zt + 0.72], [x0 - 0.15, y0 - 0.1, zt + 0.72]], [0, 0.2, 1])
+      poly(tile, [[x0 - 0.15, y1 + 0.2, zt - 0.14], [x1 + 0.15, y1 + 0.2, zt - 0.14], [x1 + 0.15, y1 + 0.2, zt], [x0 - 0.15, y1 + 0.2, zt]], [0, 1, 0])
+      poly(tile, [[x0 - 0.15, y1 + 0.2, zt - 0.14], [x1 + 0.15, y1 + 0.2, zt - 0.14], [x1 + 0.15, y0 - 0.1, zt + 0.58], [x0 - 0.15, y0 - 0.1, zt + 0.58]], [0, 0, -1])
+      for (const [x, sg] of [[x0 - 0.15, -1], [x1 + 0.15, 1]]) poly(tile, [[x, y1 + 0.2, zt - 0.14], [x, y1 + 0.2, zt], [x, y0 - 0.1, zt + 0.72], [x, y0 - 0.1, zt + 0.58]], [sg, 0, 0])
+    }
+    prism(tile, rect(5.3, 7.3, -2.0, 1.6), cz(1.6) - 0.2, 22.6, tile)
   }
+
 
   // ---- windows ---------------------------------------------------------------------
   /** A rectangular window: panel, and in the detail model a sill and a white cross of bars. */
@@ -652,7 +874,7 @@ function build(detail: boolean) {
     }
     // the attic: three pairs of windows between pilasters, the cornice and four statue groups
     for (const s of [mid - 4.4, mid, mid + 4.4]) pair(f, s, 12.05, 13.45, 1.05, 0.38)
-    f.block(stone, mid, f.L + 0.2, 14.55, 14.95, 0.3, stone, true)
+    f.block(stone, mid, f.L, 14.55, 14.95, 0.3, stone, true)
     for (const s of [0.3, 5.0, 9.6, 14.3]) {
       f.block(stone, s, 0.9, 14.95, 15.45, 0.45, stone, false)
       if (detail) {
@@ -740,89 +962,93 @@ function build(detail: boolean) {
     }
     if (detail) for (let k = 0; k < 5; k++) statue(f, cx + (k - 2) * 3.9, 11.0, 1.9)
     // the pedimented dormer (Zwerchhaus) with four arched windows and the Hamburg arms
-    const x0 = 22.45, x1 = 29.95, xm = (x0 + x1) / 2, yf = H.y0, zt = 18.5, zp = 21.1
+    const x0 = 22.45, x1 = 29.95, xm = (x0 + x1) / 2, zt = 18.5
     const sl = slope([H.x0, H.y0], [H.x1, H.y0], P_H)
-    const back = sl.d(zp + 0.3) + 0.3
-    const fd = F([x0, yf], [x1, yf])
-    poly(brick, [fd.P(0, 15.2), fd.P(fd.L, 15.2), fd.P(fd.L, zt), fd.P(0, zt)], fd.N)
-    for (const [xx, sg] of [[x0, -1], [x1, 1]] as [number, number][]) poly(brick, [[xx, yf, 15.2], [xx, yf + back, 15.2], [xx, yf + back, zt], [xx, yf, zt]], [sg, 0, 0])
-    // its gable: brick tympanum, stone coping; tile roof back into the hall roof
-    const ov = 0.35
-    poly(brick, [[x0, yf, zt], [x1, yf, zt], [xm, yf, zp]], [0, -1, 0])
-    for (const [xx, sg] of [[x0 - ov, -1], [x1 + ov, 1]] as [number, number][]) {
-      poly(tile, [[xx, yf - ov, zt - (ov * (zp - zt)) / (xm - x0)], [xx, yf + back, zt - (ov * (zp - zt)) / (xm - x0)], [xm, yf + back, zp + 0.05], [xm, yf - ov, zp + 0.05]], [sg * (zp - zt), 0, xm - x0])
-      poly(tile, [[xx, yf - ov, zt - (ov * (zp - zt)) / (xm - x0) - 0.15], [xx, yf - ov, zt - (ov * (zp - zt)) / (xm - x0)], [xm, yf - ov, zp + 0.05], [xm, yf - ov, zp - 0.1]], [0, -1, 0])
-      poly(tile, [[xx, yf - ov, zt - (ov * (zp - zt)) / (xm - x0) - 0.15], [xm, yf - ov, zp - 0.1], [xm, yf, zp - 0.1], [xx, yf, zt - (ov * (zp - zt)) / (xm - x0) - 0.15]], [sg * -(xm - x0), 0, -(zp - zt)])
-    }
-    f.block(stone, xm - H.x0, x1 - x0 + 0.3, zt - 0.3, zt, 0.25, stone, true) // the pediment's cornice
-    for (let k = 0; k < 4; k++) aw(fd, (k + 0.5) * (fd.L / 4), 0.85, 16.0, 17.75, 2)
+    const fd = pediment(-1, x0, x1, H.y0, 15.2, zt, 21.1, sl.d(21.4) + 0.3)
+    f.block(stone, xm - H.x0, x1 - x0, zt - 0.3, zt, 0.25, stone, true) // the pediment's cornice
+    for (let k = 0; k < 4; k++) aw(fd, 0.6 + (k + 0.5) * ((fd.L - 1.2) / 4), 0.85, 16.0, 17.75, 2)
     if (detail) {
       fd.block(stone, fd.L / 2, 2.6, zt + 0.1, zt + 1.6, 0.25, stone, true) // the arms with the lions
-      for (const s of [-0.35, fd.L + 0.35]) fd.block(stone, s, 0.5, 15.6, 17.9, 0.3, stone, true) // the dolphin volutes
+      for (const s of [0.23, fd.L - 0.23]) fd.block(stone, s, 0.46, 15.6, 17.9, 0.3, stone, true) // the dolphin volutes
     }
   }
 
-  // ---- the link's south face (blank) and the east range on the yard ----------------------------------
-  {
-    const f = F([E.x1, E.y0], [E.x1, E.y1]) // runs north
-    for (let k = 0; k < 8; k++) {
-      const s = 2.6 + k * 3.7
-      rw(f, s, 1.35, 1.7, 4.4)
-      rw(f, s, 1.35, 5.6, 9.0, { transom: 0.7 })
-      if (k < 6) {
-        f.arched(win, s, 1.7, 10.2, 13.6) // the top-storey arcade
-        if (detail) f.block(tile, s, 1.7, 10.2, 11.0, 0.16, tile, true) // its railing
-      } else aw(f, s, 1.35, 10.4, 13.8)
-      if (detail) f.quad(win, s, 1.35, 0.3, 0.9)
-    }
-    if (detail) f.block(stone, 6 * 3.7 + 0.8, 3.6, 9.9, 10.15, 0.7, stone, true) // balcony
-    const sl = slope([E.x1, E.y0], [E.x1, E.y1], P_E)
-    for (let k = 0; k < 6; k++) {
-      if (detail) boxDormer(brick, tile, win, sl, 3.5 + k * 4.8, 0.9, 1.3, sl.z(0.9) + 1.3, 1, detail, stone)
-    }
+  // ---- the ranges' fronts under the mansard: pairs of windows, three-light dormers standing on the eave ----
+  /** One bay: a pair of windows on two floors, a basement light, its dormers. */
+  const bayN = (f: Face, sl: Slope | null, s: number, sd = s, light = true) => {
+    pair(f, s, 2.6, 5.5); pair(f, s, 8.0, 11.2)
+    if (detail && light) for (const ds of [-0.625, 0.625]) f.arched(win, s + ds, 0.95, 0.5, 0.95)
+    if (!sl) return
+    boxDormer(brick, tile, win, sl, sd, -0.1, 2.6, 17.0, 3, detail, stone)
+    if (detail) boxDormer(tile, tile, win, sl, sd, 2.1, 1.2, sl.z(2.1) + 0.95, 1, detail, stone)
+  }
+  { // the east range on the yard: five bays (dormers from the orthophoto; its windows are not photographed)
+    const f = F([E.x1, E.y0], [E.x1, C.y0]), sl = slope([E.x1, E.y0], [E.x1, C.y0], P_E)
+    for (let k = 0; k < 5; k++) bayN(f, sl, -31.3 + k * 4.9 - E.y0, undefined, k < 4) // the map's ground covers the last basement lights
+    if (detail) f.block(stone, f.L / 2, f.L, 12.9, 13.28, 0.2, stone, true) // eaves cornice
   }
 
-  // ---- the south range (unphotographed: plain) --------------------------------------------------------
+  // ---- the south range: its taller middle with the arches of the Villa Rücker, plain lower ends ------------
   {
-    const f = F([S.x0, S.y0], [S.x1, S.y0])
-    for (let k = 0; k < 11; k++) {
-      const s = 2.2 + k * ((f.L - 4.4) / 10)
-      rw(f, s, 1.35, 1.7, 4.4); rw(f, s, 1.35, 5.6, 9.0); rw(f, s, 1.35, 10.2, 13.4)
-      if (detail) f.quad(win, s, 1.35, 0.3, 0.9)
+    const f = F([SC.x0, S.y0], [SC.x1, S.y0]), m = f.L / 2
+    for (let k = -2; k <= 2; k++) {
+      const s = m + k * 2.05
+      rw(f, s, 1.3, 3.3, 6.1); rw(f, s, 1.3, 7.4, 10.0)
+      f.arched(win, s, 1.45, 10.7, 14.2) // the open arcade of the top floor
+      if (detail) {
+        f.block(tile, s, 1.45, 10.7, 11.6, 0.16, tile, true) // its railing
+        if (k < 2) f.block(brick, s + 1.025, 0.4, 7.2, 14.6, 0.14, brick) // the piers between
+        f.quad(win, s, 1.1, 0.5, 1.7)
+      }
     }
+    for (const sg of [-1, 1]) {
+      const c = m + sg * 7.9
+      for (const d of [-0.95, 0.95]) { rw(f, c + d, 1.3, 3.3, 6.1); rw(f, c + d, 1.3, 7.4, 10.0); if (detail) f.quad(win, c + d, 0.9, 0.5, 1.7) }
+      aw(f, c, 1.45, 11.0, 14.6, 2) // the arched window on a balcony
+      f.block(stone, c, 3.0, 10.55, 10.8, 0.7, stone, true)
+      if (detail) {
+        for (let i = 0; i <= 8; i++) f.block(tile, c - 1.4 + 0.35 * i, 0.06, 10.8, 11.65, 0.64, tile, false, 0.58)
+        f.block(tile, c, 2.9, 11.65, 11.73, 0.64, tile, true, 0.58)
+        for (const d of [-1.55, -1.25, 1.25, 1.55]) f.block(brick, c + d, 0.16, 11.9, 16.3, 0.1, brick) // the paired strips
+      }
+    }
+    f.block(stone, m, f.L, 2.6, 2.85, 0.15, stone, true) // the string course over the basement
+    if (detail) for (const d of [-3.6, -1.8, 0, 1.8, 3.6]) f.block(stone, m + d, d ? 1.2 : 1.6, 6.45, d ? 6.95 : 7.15, 0.14, stone, true) // the arms and garlands, as low blocks
+    f.block(stone, m + 4.1, 2.9, 0, 2.5, 0.12, stone, false)
+    f.arched(door, m + 4.1, 2.3, 0.1, 1.25, 0.18) // the gateway (1930 photo)
+    flight(f, m + 4.1, 2.9, 0.1, 0.12, 14)
+    const sc = slope([SC.x0, S.y0], [SC.x1, S.y0], P_SC)
+    boxDormer(brick, tile, win, sc, -11.4 - SC.x0, 1.3, 6.0, sc.z(1.3) + 1.5, detail ? 7 : 4, detail, stone) // the long dormer
     const sl = slope([S.x0, S.y0], [S.x1, S.y0], P_S)
-    // the flat-topped dormer in the middle (orthophoto) and small ones
-    boxDormer(brick, tile, win, sl, -10.0 - S.x0, 1.2, 5.6, sl.z(1.2) + 1.6, 4, detail, stone)
-    if (detail) for (const x of [-24, -18, -2, 4]) boxDormer(brick, tile, win, sl, x - S.x0, 1.0, 1.2, sl.z(1.0) + 1.2, 1, detail, stone)
-    // its west end and the west wing's short south face
-    const fw = F([S.x0, S.y1], [S.x0, S.y0])
-    for (const s of [3.0, 6.6, 10.2]) { rw(fw, s, 1.35, 1.7, 4.4); rw(fw, s, 1.35, 5.6, 9.0); rw(fw, s, 1.35, 10.2, 13.4) }
-    const fws = F([W.x0, W.y0], [S.x0, W.y0])
-    rw(fws, fws.L / 2, 1.3, 1.7, 4.4); rw(fws, fws.L / 2, 1.3, 5.6, 9.0); rw(fws, fws.L / 2, 1.3, 10.2, 13.4)
+    for (const x of [-26.2, 5.1]) boxDormer(brick, tile, win, sl, x - S.x0, -0.1, 2.6, 17.0, 3, detail, stone)
+    // its west end on the park: three windows on two floors, two dormers
+    const fw = F([S.x0, W.y0], [S.x0, S.y0]), sw = slope([S.x0, W.y0], [S.x0, S.y0], P_SW)
+    for (const s of [2.6, 6.6, 10.6]) { rw(fw, s, 1.7, 2.6, 5.5, { bars: 2 }); rw(fw, s, 1.7, 8.0, 11.2, { bars: 2 }); if (detail) fw.arched(win, s, 0.95, 0.3, 0.75) }
+    for (const s of [4.2, 9.0]) boxDormer(brick, tile, win, sw, s, -0.1, 2.4, 17.0, 2, detail, stone)
   }
 
   // ---- the west front on the park ----------------------------------------------------------------------
   {
-    const f = F([W.x0, NW.y1], [W.x0, W.y0]), sAt = (y: number) => NW.y1 - y // runs south
+    const f = F([W.x0, W.y1], [W.x0, W.y0]), ym = -4.2, sAt = (y: number) => W.y1 - y // runs south
     // the hall: five bays of tall triple windows over shorter ones
-    for (let k = 0; k < 5; k++) {
-      const s = sAt(-7.0 + (2 - k) * 6.4)
+    for (let k = -2; k <= 2; k++) {
+      const s = sAt(ym + k * 6.4)
       rw(f, s, 4.4, 9.0, 15.4, { bars: 3, transom: 0.8 })
       rw(f, s, 4.4, 2.6, 7.0, { bars: 3 })
       if (detail) f.quad(win, s, 4.4, 0.5, 1.4)
     }
-    // the lower north block: small windows in three rows and the portal
-    for (const y of [15.0, 19.6, 24.0]) { rw(f, sAt(y), 1.2, 1.4, 3.0); rw(f, sAt(y), 1.2, 6.6, 8.4); rw(f, sAt(y), 1.2, 11.4, 13.2) }
-    f.block(stone, sAt(12.0), 2.7, 0.0, 4.3, 0.3, stone, true)
-    f.arched(door, sAt(12.0), 1.5, 0.3, 2.9, 0.36)
-    flight(f, sAt(12.0), 2.7, 0.3, 0.3, 14)
-    if (detail) poly(stone, [f.P(sAt(12.0) - 1.45, 4.3, 0.24), f.P(sAt(12.0) + 1.45, 4.3, 0.24), f.P(sAt(12.0), 5.1, 0.24)], f.N)
+    // a portal under two small windows at either end
+    for (const sg of [-1, 1]) {
+      const s = sAt(ym + sg * 19.0)
+      rw(f, s, 1.4, 6.5, 8.1); rw(f, s, 1.4, 11.3, 13.5)
+      f.block(stone, s, 2.7, 0.0, 4.3, 0.3, stone, true)
+      f.arched(door, s, 1.5, 0.3, 2.9, 0.36)
+      flight(f, s, 2.7, 0.3, 0.3, 14)
+      if (detail) poly(stone, [f.P(s - 1.45, 4.3, 0.24), f.P(s + 1.45, 4.3, 0.24), f.P(s, 5.1, 0.24)], f.N)
+    }
     // five eyebrow dormers on the hall roof
     const sl = slope([W.x0, W.y1], [W.x0, W.y0], P_W)
-    for (let k = 0; k < 5; k++) eyebrow(tile, win, sl, W.y1 - (-7.0 + (2 - k) * 6.4), 2.4, 2.8, 0.85, ARC + 2)
-    // the north block's short north face
-    const fn = F([NW.x0 + 3.79, NW.y1], [NW.x0, NW.y1])
-    rw(fn, fn.L / 2, 1.2, 1.4, 3.0); rw(fn, fn.L / 2, 1.2, 6.6, 8.4); rw(fn, fn.L / 2, 1.2, 11.4, 13.2)
+    for (let k = -2; k <= 2; k++) eyebrow(tile, win, sl, sAt(ym + k * 6.4), 2.4, 2.8, 0.85, ARC + 2)
   }
 
   // ---- the north range: pairs of windows, statues in niches, a mansard with three-light dormers ----------------
@@ -830,13 +1056,11 @@ function build(detail: boolean) {
     const f1 = F([N1.x1, N1.y1], [NP.x1, N1.y1]) // runs west from the hall gable to the stair tower
     const f2 = F([NP.x0, N2.y1], [N2.x0, N2.y1]) // west of the stair tower
     const sl1 = slope([N1.x1, N1.y1], [N1.x0, N1.y1], P_N), sl2 = slope([N2.x1, N2.y1], [N2.x0, N2.y1], P_N2)
-    const xs1 = [14.15, 9.15, 4.15, -0.85, -5.85], xs2 = [-19.3, -23.9, -28.5]
+    const xs1 = [14.15, 9.15, 4.15, -0.85, -5.85], xs2 = [-17.9, -22.5, -27.1]
     for (const [f, xs, sl, r] of [[f1, xs1, sl1, N1], [f2, xs2, sl2, N2]] as [Face, number[], Slope, typeof N1][]) {
       const sOf = (x: number) => f.a[0] - x
       xs.forEach((x, i) => {
-        pair(f, sOf(x), 2.6, 5.5); pair(f, sOf(x), 8.0, 11.2)
-        if (detail) for (const ds of [-0.625, 0.625]) f.arched(win, sOf(x) + ds, 0.95, 0.3, 0.75)
-        boxDormer(brick, tile, win, sl, r.x1 - x, 0.35, 2.6, 16.3, 3, detail, stone)
+        bayN(f, x < -25 ? null : sl, sOf(x), r.x1 - x) // the orthophoto shows no dormer beside the west corner
         if (detail && i < xs.length - 1) {
           const sn = (sOf(x) + sOf(xs[i + 1])) / 2
           for (const z of [3.3, 8.7]) { f.arched(brick, sn, 0.95, z - 0.3, z + 1.9, 0.03); statue(f, sn, z, 1.7, 0.2) }
@@ -844,9 +1068,16 @@ function build(detail: boolean) {
       })
       if (detail) f.block(stone, f.L / 2, f.L, 12.9, 13.28, 0.2, stone, true) // eaves cornice
     }
-    // the north range's west end (beside the lower north block)
-    const fw = F([N2.x0, N2.y1], [N2.x0, NW.y1])
-    rw(fw, fw.L / 2, 1.0, 2.6, 5.5)
+    // the north range's west end: three windows on two floors and a dormer
+    const fw = F([N2.x0, N2.y1], [N2.x0, W.y1])
+    for (const s of [1.6, 5.2, 8.8]) { rw(fw, s, 1.7, 2.6, 5.5, { bars: 2 }); rw(fw, s, 1.7, 8.0, 11.2, { bars: 2 }); if (detail) fw.arched(win, s, 0.95, 0.3, 0.75) }
+    boxDormer(brick, tile, win, slope([N2.x0, N2.y1], [N2.x0, W.y1], P_NW), 5.2, -0.1, 2.6, 17.0, 3, detail, stone)
+    // small dormers on the court slopes, over the glass
+    if (detail) {
+      const cn = slope([N2.x0, CN], [H.x0, CN], P_CT), ce = slope([CE, CI], [CE, CS], P_CT)
+      for (const x of [2.3, 7.1, 11.9]) boxDormer(tile, tile, win, cn, x - N2.x0, 2.3, 1.2, cn.z(2.3) + 0.95, 1, detail, stone)
+      for (let k = 0; k < 5; k++) boxDormer(tile, tile, win, ce, CI + 4.2 + k * 4.35, 1.7, 1.2, ce.z(1.7) + 0.95, 1, detail, stone)
+    }
   }
 
   // ---- the stair tower on the north (Nordgiebel with the sun relief) ------------------------------------------
@@ -856,7 +1087,7 @@ function build(detail: boolean) {
     for (const ds of [-0.85, 0.85]) aw(f, m + ds, 1.3, 10.9, 13.9); for (const ds of [-0.85, 0.85]) aw(f, m + ds, 1.3, 15.0, 17.9)
     if (detail) {
       f.block(stone, m, 3.6, 19.6, 21.4, 0.18, stone, true) // the sun relief
-      f.block(stone, m, f.L + 0.3, 18.6, 18.78, 0.15, stone, true)
+      f.block(stone, m, f.L, 18.6, 18.78, 0.15, stone, true)
       const c = f.P(m, 0, 0)
       box(brick, c[0] - 0.4, c[0] + 0.4, c[1] - 0.8, c[1], 22.8, 24.0, stone) // apex pier
       revolve(stone, [c[0], c[1] - 0.4], [[0.35, 24.0], [0.5, 24.4], [0.45, 24.9], [0.2, 25.3], [0.02, 25.45]], 8) // the pine-cone finial
@@ -864,28 +1095,46 @@ function build(detail: boolean) {
     for (const f2 of [F([NP.x0, NP.y1], [NP.x0, N2.y1]), F([NP.x1, N1.y1], [NP.x1, NP.y1])]) { rw(f2, f2.L / 2, 1.1, 6.2, 9.4); rw(f2, f2.L / 2, 1.1, 10.9, 13.6) }
   }
 
-  // ---- the hall's north gable (Nordgiebel with LIBERTATEM) and the north side of the north-east wing ---------------
+  // ---- the hall's north end: the pavilion's front, the balconies, the portal in the west return wall ---------------
   {
-    const f = F([HN.x1, HN.y1], [HN.x0, HN.y1]), sOf = (x: number) => HN.x1 - x
-    // the Renaissance portal (a spolia aedicule)
-    f.block(stone, sOf(30.6), 3.0, 0.0, 6.0, 0.45, stone, true)
-    f.arched(door, sOf(30.6), 1.6, 0.4, 3.4, 0.5)
-    flight(f, sOf(30.6), 3.0, 0.4, 0.45, 12)
-    if (detail) { poly(stone, [f.P(sOf(30.6) - 1.6, 6.0, 0.4), f.P(sOf(30.6) + 1.6, 6.0, 0.4), f.P(sOf(30.6), 6.9, 0.4)], f.N) }
-    for (const x of [18.6, 21.0, 23.4, 25.8]) { aw(f, sOf(x), 1.3, 1.6, 6.4, 2); rw(f, sOf(x), 1.3, 7.6, 11.4) }
-    rw(f, sOf(30.6), 1.6, 7.9, 11.4)
-    f.block(stone, sOf(30.6), 2.8, 7.4, 7.65, 0.85, stone, true, 0.0) // balcony
-    if (detail) {
-      for (let i = 0; i <= 8; i++) f.block(tile, sOf(30.6) - 1.3 + (2.6 * i) / 8, 0.06, 7.65, 8.55, 0.8, tile, false, 0.74)
-      f.block(tile, sOf(30.6), 2.7, 8.55, 8.63, 0.8, tile, true, 0.74)
+    const f = F([HN.x1, HP.y1], [HN.x0, HP.y1]), sOf = (x: number) => HN.x1 - x
+    for (const x of [18.55, 22.2, 24.6, 27.0, 29.4, 32.5]) {
+      const end = x < HP.x0 || x > HP.x1
+      aw(f, sOf(x), 1.3, 1.6, 6.4, 2); rw(f, sOf(x), 1.3, 7.4, end ? 9.9 : 10.4)
+      if (!end) rw(f, sOf(x), 1.3, 12.2, 15.6)
     }
-    // windows of the gable: a row under the LIBERTATEM tablet
-    for (const x of [21.0, 23.2, 27.4, 29.6]) rw(f, sOf(x), 0.95, 16.4, 18.0)
-    f.block(stone, sOf(25.27), 3.2, 16.2, 19.2, 0.2, stone, true) // the tablet and the lions
-    if (detail) f.block(stone, sOf(25.27), f.L + 0.3, 15.28, 15.45, 0.2, stone, true)
-    // the north-east wing's west face above the gable's eave line is hidden; its stub north face
-    const fx = F([33.78, NE.y1], [33.78, HN.y1])
-    void fx
+    const fb = F([HN.x1, HN.y1], [HN.x0, HN.y1])
+    for (const x of [18.55, 32.5]) fb.quad(win, sOf(x), 1.2, ZB + 0.15, 13.2) // the balcony doors
+    if (detail) {
+      f.block(stone, sOf((HP.x0 + HP.x1) / 2), HP.x1 - HP.x0, 16.3, 16.6, 0.2, stone, true) // eaves cornice
+      const rail = (a: XY, b: XY) => { // bars and a handrail, closed on every side, just inside the edge from a to b
+        const g = F(a, b), n = Math.max(2, Math.round(g.L / 0.36))
+        const bar = (s: number, w: number, d0: number, d1: number, z0: number, z1: number, under: boolean) => {
+          const u = g.P(s - w / 2, 0, d0), v = g.P(s + w / 2, 0, d1)
+          box(stone, Math.min(u[0], v[0]), Math.max(u[0], v[0]), Math.min(u[1], v[1]), Math.max(u[1], v[1]), z0, z1, under ? stone : null, under)
+        }
+        for (let i = 0; i <= n; i++) bar(0.09 + ((g.L - 0.18) * i) / n, 0.07, -0.12, -0.05, ZB, ZB + 0.95, false)
+        bar(g.L / 2, g.L - 0.08, -0.13, -0.04, ZB + 0.95, ZB + 1.04, true)
+      }
+      rail([HP.x0, HP.y1], [HN.x0, HP.y1]); rail([HN.x0, HP.y1], [HN.x0, HN.y1])
+      rail([HN.x1, HP.y1], [HP.x1, HP.y1]); rail([HN.x1, HN.y1], [HN.x1, HP.y1])
+    }
+    // the pediment with the arms, the lions and the LIBERTATEM tablet, set back behind the pavilion's eaves
+    const sl = slope([HP.x1, HP.y1], [HP.x0, HP.y1], P_HP), fd = pediment(1, 22.6, 29.0, HP.y1 - 0.45, 16.95, 19.2, 21.9, sl.d(22.2) * 0.9)
+    fd.block(stone, fd.L / 2, 2.6, 17.7, 20.6, 0.2, stone, true)
+    if (detail) {
+      fd.block(stone, fd.L / 2, fd.L, 19.0, 19.2, 0.12, stone, true)
+      for (const ds of [-2.25, 2.25]) rw(fd, fd.L / 2 + ds, 1.0, 17.85, 18.75)
+    }
+    // the Baroque portal re-erected round a blind brick panel
+    const fp = F([HN.x0, HP.y1], [HN.x0, N1.y1]), c = fp.L / 2
+    for (const ds of [-1.3, 1.3]) {
+      fp.block(stone, c + ds, 0.55, 0, 4.7, 0.3, stone, true)
+      if (detail) fp.block(stone, c + ds, 0.75, 4.1, 4.75, 0.42, stone, true)
+    }
+    fp.block(stone, c, 3.5, 4.75, 5.5, 0.4, stone, true)
+    fp.arched(stone, c, 3.0, 5.5, 5.5, 0.3, 0.7)
+    fp.block(stone, c, 2.05, 4.35, 4.75, 0.2, stone, true)
   }
 
   // ---- the tower ----------------------------------------------------------------------------------
