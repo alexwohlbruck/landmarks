@@ -1,0 +1,69 @@
+{
+  "id": "dortmund-naturmuseum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "natural-history",
+    "brutalism"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Natural history museum of 1980 in Dortmund: a star of stone-clad octagons on columns with glass skylights, and the Corten steel and glass entrance added in the rebuild that ended in 2020.",
+  "detail": "models/dortmund-naturmuseum.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Eingangsbereich-Naturmuseum-Dortmund-2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingangsbereich-Naturmuseum-Dortmund-2023.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum für Naturkunde Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Naturkunde_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Naturkundemuseum Frontansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Naturkundemuseum_Frontansicht.jpg",
+      "author": "Ralf Hüls",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Dortmund Naturkundemuseum Portal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Naturkundemuseum_Portal.jpg",
+      "author": "Ralf Hüls",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/25405572",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    }
+  ],
+  "file": "models/dortmund-naturmuseum.glb",
+  "source": "generators/dortmund-naturmuseum.ts"
+}
