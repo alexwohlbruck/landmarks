@@ -1,0 +1,131 @@
+{
+  "id": "dortmund-kaiser-wilhelm-denkmal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "monument",
+    "memorial",
+    "statue",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Sandstone tower monument to Emperor Wilhelm I above the Ruhr, built 1893 to 1902 and rebuilt in plainer form in 1935, with an equestrian bronze before its pointed arch and Bismarck and Moltke at its sides, on a walled terrace with two stairs.",
+  "detail": "models/dortmund-kaiser-wilhelm-denkmal.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Blick auf das Kaiser-Wilhelm-Denkmal.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_das_Kaiser-Wilhelm-Denkmal.JPG",
+      "author": "Bärwinkel,Klaus",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hohensyburg Kaiser-Wilhelm-Denkmal PS733.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_Kaiser-Wilhelm-Denkmal_PS733.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "K-W-Denkmal-Hohensyburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K-W-Denkmal-Hohensyburg.jpg",
+      "author": "Pcpanik",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kaiser Wilhelm Denkmal Dortmund Hohensyburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_Denkmal_Dortmund_Hohensyburg.jpg",
+      "author": "Marco Herrmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kaiser-Wilhelm-Denkmal Dortmund-Hohensyburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaiser-Wilhelm-Denkmal_Dortmund-Hohensyburg.jpg",
+      "author": "JoSch095",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kaiser-Wilhelm-Denkmal Dortmund-Syburg 2014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaiser-Wilhelm-Denkmal_Dortmund-Syburg_2014.jpg",
+      "author": "Riessdo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kaiser-Wilhelm-Denkmal Hohensyburg (Dortmund) (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaiser-Wilhelm-Denkmal_Hohensyburg_(Dortmund)_(1).jpg",
+      "author": "DiAuras",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kaiser-Wilhelm-Denkmal Hohensyburg (Dortmund) (7).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaiser-Wilhelm-Denkmal_Hohensyburg_(Dortmund)_(7).jpg",
+      "author": "DiAuras",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kaiser-Wilhelm-Denkmal Hohensyburg (Dortmund) (8).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaiser-Wilhelm-Denkmal_Hohensyburg_(Dortmund)_(8).jpg",
+      "author": "DiAuras",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kaiser-Wilhelm-Denkmal Syburg.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaiser-Wilhelm-Denkmal_Syburg.JPG",
+      "author": "Hobbyboersch",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Reiterstandbild Kaiser-Wilhelm-Denkmal Dortmund-Hohensyburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reiterstandbild_Kaiser-Wilhelm-Denkmal_Dortmund-Hohensyburg.jpg",
+      "author": "JoSch095",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6058.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6058.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6060.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6060.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6069.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6069.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6198.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6198.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-kaiser-wilhelm-denkmal.glb",
+  "source": "generators/dortmund-kaiser-wilhelm-denkmal.ts"
+}
