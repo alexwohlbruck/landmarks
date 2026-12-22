@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-koenigsbau",
+  "name": "Königsbau",
+  "model": "stuttgart-koenigsbau",
+  "place": "stuttgart",
+  "lng": 9.178399,
+  "lat": 48.779074,
+  "bearing": 301,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/9414673"
+  ],
+  "wikidata": "Q1270988"
+}
