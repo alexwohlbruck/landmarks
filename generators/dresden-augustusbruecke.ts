@@ -288,8 +288,10 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
     wall([[s * WALL, y8], [s * WALL, NORTH], [s * 15.9, NORTH], [s * 15.9, END]], DEEP, (dx, dy) => (dx === 0 ? [s, 0, 0] : [0, -1, 0]), 50 + s, lookAt(s, 100))
     poly(stone, [[s * WALL, a8.y1, DEEP], [s * WALL, y8, DEEP], [s * WALL, y8, z8], [s * WALL, a8.y1, a8.spring]], [s, 0, 0])
   }
-  poly(stone, [[-15.9, END, DEEP], [15.9, END, DEEP], [15.9, END, cornice(END)], [-15.9, END, cornice(END)]], [0, 1, 0])
-  poly(stone, [[-WIDE, SOUTH, DEEP], [WIDE, SOUTH, DEEP], [WIDE, SOUTH, cornice(SOUTH)], [-WIDE, SOUTH, cornice(SOUTH)]], [0, -1, 0])
+  for (const f of [-1, 1]) poly(stone, [[-15.9, END, DEEP], [15.9, END, DEEP], [15.9, END, cornice(END)], [-15.9, END, cornice(END)]], [0, f, 0])
+  const south = SOUTH - 0.2 // the first arch's ring reaches a little past the end
+  { const z = cornice(SOUTH); poly(stone, [[-WIDE, south, z], [WIDE, south, z], [WIDE, SOUTH, z], [-WIDE, SOUTH, z]], [0, 0, 1]); for (const s of [-1, 1]) { const a = s * (WIDE - 0.1), b = s * (WIDE + 0.07); box(stone, Math.min(a, b), Math.max(a, b), south - 0.05, SOUTH + 0.05, DEEP, z, true) } }
+  for (const f of [-1, 1]) poly(stone, [[-WIDE, south, DEEP], [WIDE, south, DEEP], [WIDE, south, cornice(SOUTH)], [-WIDE, south, cornice(SOUTH)]], [0, f, 0])
 
   // Undersides of the abutments, closed.
   for (const [x, y0, y1] of [[WIDE, SOUTH, ARCHES[0].y0], [WIDE, ARCHES[0].y1, -150.2], [WALL, ARCHES[8].y1, NORTH], [15.9, NORTH, END]])
@@ -369,7 +371,7 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
       // Upstream a hooded cutwater stands in front of the shaft.
       if (s > 0) {
         const eave = lerp(z, cornice(p.y), 0.5), cw = nose(base, ws - 0.35, r + 0.25, 2.5, n), m2 = nose(base, ws - 0.75, r - 0.05, 2.5, n), tip = nose(base, ws - 1.5, r - 0.5, 2.4, n)
-        const out = nose(base, ws - 0.22, r + 0.4, 2.5, n)
+        const out = nose(base, ws - 0.3, r + 0.4, 2.5, n)
         const nCut = round(cw)
         for (let i = 0; i < cw.length - 1; i++) {
           const a = put(cw[i], 0), b = put(cw[i + 1], 0), dx = cw[i + 1][0] - cw[i][0], dy = cw[i + 1][1] - cw[i][1]
@@ -523,7 +525,7 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
     }
     turned(iron, X, y, [[0.36, z], [0.13, z + 0.62]], 6, false)
     turned(pale, X, y, [[0.16, z + 0.5], [0.12, z + 4.3]], 6, false)
-    turned(iron, X, y, [[0.16, z + 4.2], [0.15, z + 4.5], [0.02, z + 4.85]], 5, false, true)
+    turned(iron, X, y, [[0.21, z + 4.2], [0.2, z + 4.5], [0.02, z + 4.85]], 5, false, true)
     // The arms reach across the parapet, a bell and a globe hanging from each.
     box(iron, X - 0.85, X + 0.85, y - 0.045, y + 0.045, z + 4.32, z + 4.42, true)
     for (const e of [-1, 1]) {

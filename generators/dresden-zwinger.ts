@@ -290,7 +290,7 @@ export function buildZwinger(detail: boolean) {
     { sx: -1, name: 'french', yi: 16.9, yo: 27.2, curve: [[-84.3, 16.9], [-88.1, 15.2], [-90.7, 13.5], [-94.9, 9.6], [-97.6, 5.3]], pav: [-63, -52.5, 23.4, 52.5], roof: 'P' },
     { sx: -1, name: 'math', yi: -29.4, yo: -39, curve: [[-84.1, -29.4], [-88, -27.8], [-90.5, -26.2], [-95.7, -21.1], [-97.9, -17.6]], pav: [-63, -52.3, -66.2, -36.9], roof: 'D' },
     { sx: 1, name: 'german', yi: 16.4, yo: 26.7, curve: [[86.9, 16.4], [89.8, 15.2], [93.2, 13.2], [96.4, 10.3], [99, 6.8], [100.4, 3.1]], pav: [53.4, 63.8, 23.2, 52.5], roof: 'P' },
-    { sx: 1, name: 'porcelain', yi: -32.1, yo: -41.2, curve: [[87.2, -32.1], [91.2, -30.8], [94.5, -28.4], [97.2, -25.5], [99.8, -21.3], [100.3, -19.8]], pav: [53.3, 63.9, -67.5, -38.1], roof: 'D' },
+    { sx: 1, name: 'porcelain', yi: -32.1, yo: -41.2, curve: [[87.2, -32.1], [91.2, -30.8], [94.5, -28.4], [97.2, -25.5], [99.8, -21.3], [100.3, -19.8]], pav: [53.3, 63.9, -67.56, -38.1], roof: 'D' },
   ]
   const terr = (x: number, y: number) => (x < -84 ? (y > 0 ? 5.4 + Math.max(0, -89 - x) * 0.36 : Math.max(5.4, 5.3 + Math.max(0, -94 - x) * 0.48)) : 4) // drawn ground at the rampart galleries
 
@@ -303,8 +303,8 @@ export function buildZwinger(detail: boolean) {
       for (let k = 0; k < nb; k++) {
         const a = (F.L * k) / nb, b = (F.L * (k + 1)) / nb, m = F.P((a + b) / 2, 0), g = terr(m[0], m[1])
         bay(S, F, a, b, { w: nb > 1 ? 2.3 + lw : 2.5, sill: Math.max(SILL, g + 0.35), spr: SPR - lw / 2, h0: BOT })
-        pil(S, F, a + (k ? 0 : 0.28), 0.5, 7.0, 12.0)
-        if (k === nb - 1) pil(S, F, b - 0.28, 0.5, 7.0, 12.0)
+        pil(S, F, a + (k ? 0 : 0.28), 0.5, 6.75, 12.0)
+        if (k === nb - 1) pil(S, F, b - 0.28, 0.5, 6.75, 12.0)
         if (g < 5.6) { herm(F, a + (k ? 0 : 0.42)); }
       }
     }
@@ -335,8 +335,8 @@ export function buildZwinger(detail: boolean) {
     fine(6)
     for (const [z0, z1, sill, spr, w, h0] of [[BOT, 12.4, TER + 0.05, 10.05, 2.3, BOT], [U0, 18.1, 14.35, 16.85, 2.4, U0]] as number[][]) {
       const up = z0 === U0
-      if (!detail) { for (let k = 0; k < 6; k++) bay(S, front, (H * k) / 6, (H * (k + 1)) / 6, { w: w + 0.9, sill, spr: spr - 0.45, h0, h1: z1 }); continue }
-      for (let k = 0; k < 9; k++) bay(S, front, k ? m0 + k * pitch : 0, k === 8 ? H : m0 + (k + 1) * pitch, { w, sill, spr, h0, h1: z1, kind: !up && k === 4 ? 'door' : 'win' })
+      if (!detail) { for (let k = 0; k < 6; k++) bay(S, front, (H * k) / 6, (H * (k + 1)) / 6, { w: w + 0.9, sill, spr: spr - 0.45, h0: up ? U0 - 0.3 : h0, h1: z1 }); continue }
+      for (let k = 0; k < 9; k++) bay(S, front, k ? m0 + k * pitch : 0, k === 8 ? H : m0 + (k + 1) * pitch, { w, sill, spr, h0: up ? U0 - 0.3 : h0, h1: z1, kind: !up && k === 4 ? 'door' : 'win' })
       for (let k = 0; k <= 9; k++) pil(S, front, m0 + k * pitch, 0.52, up ? 14.2 : 7, up ? 17.9 : 12, 0.18)
       
     }
@@ -347,12 +347,12 @@ export function buildZwinger(detail: boolean) {
     // sides and rear, upper storey
     for (const F of [s0, s1]) {
       const outer = (F === s1) === (sy > 0), gal = !outer
-      for (let k = 0; k < 3; k++) bay(S, F, (F.L * k) / 3, (F.L * (k + 1)) / 3, { w: 2.2, sill: gal || q.roof === 'D' ? 13.6 : 14.35, spr: 16.85, h0: outer && q.roof === 'P' ? U0 - 0.5 : U0, h1: 18.1, kind: outer && q.roof === 'P' ? 'blind' : 'win', flat: outer && q.roof === 'P', bar: false })
+      for (let k = 0; k < 3; k++) bay(S, F, (F.L * k) / 3, (F.L * (k + 1)) / 3, { w: 2.2, sill: gal || q.roof === 'D' ? 13.6 : 14.35, spr: 16.85, h0: outer && q.roof === 'P' ? U0 - 0.5 : U0 - 0.3, h1: 18.1, kind: outer && q.roof === 'P' ? 'blind' : 'win', flat: outer && q.roof === 'P', bar: false })
       for (let k = 0; k <= 3; k++) pil(S, F, k === 0 ? 0.35 : k === 3 ? F.L - 0.35 : (F.L * k) / 3, 0.6, 13.4, 18.55, 0.24, false)
     }
     const solid = q.name === 'porcelain' // its rear is a panelled wall with a door
-    if (!detail) for (let k = 0; k < 6; k++) bay(S, back, (H * k) / 6, (H * (k + 1)) / 6, { w: 3.0, sill: 13.8, spr: 16.4, h0: q.name === 'french' ? BOT : U0, h1: 18.1, kind: solid ? 'blind' : 'win' })
-    else for (let k = 0; k < 9; k++) bay(S, back, k ? m0 + k * pitch : 0, k === 8 ? H : m0 + (k + 1) * pitch, { bar: false, flat: q.name !== 'french', w: 2.2, sill: solid && k !== 4 ? 14.2 : 13.7, spr: 16.85, h0: q.name === 'french' ? BOT : U0, h1: 18.1, kind: solid && k !== 4 ? 'blind' : 'win', rich: 0 })
+    if (!detail) for (let k = 0; k < 6; k++) bay(S, back, (H * k) / 6, (H * (k + 1)) / 6, { w: 3.0, sill: 13.8, spr: 16.4, h0: q.name === 'french' ? BOT : U0 - 0.3, h1: 18.1, kind: solid ? 'blind' : 'win' })
+    else for (let k = 0; k < 9; k++) bay(S, back, k ? m0 + k * pitch : 0, k === 8 ? H : m0 + (k + 1) * pitch, { bar: false, flat: q.name !== 'french', w: 2.2, sill: solid && k !== 4 ? 14.2 : 13.7, spr: 16.85, h0: q.name === 'french' ? BOT : U0 - 0.3, h1: 18.1, kind: solid && k !== 4 ? 'blind' : 'win', rich: 0 })
     if (detail) for (let k = 0; k <= 9; k += 3) pil(S, back, m0 + k * pitch, 0.6, 13.4, 18.45, 0.18, false)
     const ring: XY[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
     cornice(ring, 18.1, EAVE, 0.62, { closed: true, deep: 0.4 })
@@ -379,8 +379,8 @@ export function buildZwinger(detail: boolean) {
       for (const g of detail ? [-3, -1, 1, 3] : [-2.2, 2.2]) { // round dormers under scrolled hoods, a vase on each
         const s = c + g * 3.13, p = F.P(s, 0, -0.05)
         if (!detail) { if (rich) turn(S, p[0], p[1], [[1.2, EAVE], [0, EAVE + 3.1]], 4, { sx: 0.5, rot: d }); continue }
-        turn(S, p[0], p[1], [[0.62, EAVE], [0.88, EAVE + 1.4], [0.42, EAVE + 2.1], [0.4, EAVE + 2.7], [0, EAVE + 3.3]], 5, { sx: 0.5, rot: d, ph: 0.3 })
-        fpoly(D, F, Array.from({ length: 4 }, (_: unknown, i: number): XY => [s + 0.38 * Math.cos((i * Math.PI) / 2), EAVE + 1.4 + 0.5 * Math.sin((i * Math.PI) / 2)]), 0.42)
+        turn(S, p[0], p[1], [[0.62, EAVE], [0.88, EAVE + 1.4], [0.42, EAVE + 2.1], [0.4, EAVE + 2.7], [0, EAVE + 3.3]], 5, { sx: 0.5, rot: d })
+        for (const [h, e] of [[EAVE + 1.9, 0.205], [EAVE + 0.9, 0.303]]) poly(D, [F.P(s - 0.38, EAVE + 1.4, 0.34), F.P(s + 0.38, EAVE + 1.4, 0.34), F.P(s, h, e)], F.N) // the light, folded to lie on the dormer's front
       }
       if (detail) for (const g of rich ? [-3.8, -2, 2, 3.8] : [-2, 2]) { const p = F.P(c + g * 3.13, 0, 0.1); putto(S, p[0], p[1], EAVE, 1.7, d, Math.round(g * 10)) }
       // the crest over the middle bay
@@ -409,7 +409,7 @@ export function buildZwinger(detail: boolean) {
   /** The terrace before a pavilion with its horseshoe stair. */
   function terrace(q: Quad) {
     const [, , y0, y1] = q.pav, fx = q.pav[q.sx < 0 ? 1 : 0], X = fx - q.sx * 3.9, sy = Math.sign(y0 + y1), ya = q.yi, yb = sy > 0 ? 55 : LGi(X) - 0.3, cy = (y0 + y1) / 2, r0 = 3.4, r1 = 6.7
-    const TT = TER - 0.02
+    const TT = TER
     // wall line, broken where the stairs leave
     const m = (y: number) => (Math.abs(y) < Math.abs(ya) ? ya : y)
     const ys: [number, number][] = [[ya, cy - sy * r1], [cy + sy * r1, yb]]
@@ -422,8 +422,8 @@ export function buildZwinger(detail: boolean) {
       if (detail) figures(offsetLine(l, -0.12), TER + 1.1, { every: 4, h: 1.25, seq: 'vs' })
     }
     const ends: XY[] = facing([[fx, ya], [X, ya]], [fx, 0]), Fe = face(ends[0], ends[1]) // the end toward the gallery
-    poly(S, [Fe.P(0, BOT), Fe.P(Fe.L, BOT), Fe.P(Fe.L, TT), Fe.P(0, TT)], Fe.N); if (detail) balus(offsetLine(ends, -0.12), TER, {})
-    if (sy > 0) { const f2 = facing([[fx, yb], [X, yb]], [fx, 200]), Fb = face(f2[0], f2[1]); poly(S, [Fb.P(0, BOT), Fb.P(Fb.L, BOT), Fb.P(Fb.L, TT), Fb.P(0, TT)], Fb.N); if (detail) balus(offsetLine(f2, -0.12), TER, {}) }
+    poly(S, [Fe.P(0, BOT), Fe.P(Fe.L, BOT), Fe.P(Fe.L, TT), Fe.P(0, TT)], Fe.N); if (detail) balus(offsetLine(ends, -0.25), TER, {})
+    if (sy > 0) { const f2 = facing([[fx, yb], [X, yb]], [fx, 200]), Fb = face(f2[0], f2[1]); poly(S, [Fb.P(0, BOT), Fb.P(Fb.L, BOT), Fb.P(Fb.L, TT), Fb.P(0, TT)], Fb.N); if (detail) balus(offsetLine(f2, -0.25), TER, {}) }
     const n = detail ? 4 : 2, pt = (r: number, a: number, g: number): XY => [X - q.sx * r * Math.cos(a), cy + g * r * Math.sin(a)]
     // deck, with the balcony between the flights
     const deck: XY[] = [[fx, ya], [X, ya], [X, yb], [fx, yb]]
@@ -472,13 +472,13 @@ export function buildZwinger(detail: boolean) {
     for (let k = 0; k < no; k++) { const a = (Fo.L * k) / no, b = (Fo.L * (k + 1)) / no; bay(S, Fo, a, b, { w: 2.2 + lw, sill: 7.6, spr: SPR - lw / 2, h0: 4.5, bar: false }); pil(S, Fo, a + (k ? 0 : 0.3), 0.6, 7.1, 12.95, 0.3, false); if (k === no - 1) pil(S, Fo, b - 0.3, 0.5, 7.1, 12) }
     figures(offsetLine(out, 0.12), ROOF + 1.1, { post: Fo.L / no, every: 2, seq: 'svv', h: 1.7 })
     // the outer end, round the pavilion's corner
-    const yc = g < 0 ? -58.6 : -69.2, end = facing([[xe, LGo(xe)], [xe, yc]], [g * 300, -70]), Fe = face(end[0], end[1])
+    const yc = g < 0 ? -58.4 : -69.2, end = facing([[xe, LGo(xe)], [xe, yc]], [g * 300, -70]), Fe = face(end[0], end[1])
     if (g < 0) for (let k = 0; k < 3; k++) bay(S, Fe, (Fe.L * k) / 3, (Fe.L * (k + 1)) / 3, { w: 2.3, sill: 7.1, h0: BOT, kind: k === 1 ? 'door' : 'win' })
     else poly(S, [Fe.P(0, BOT), Fe.P(Fe.L, BOT), Fe.P(Fe.L, 12.4), Fe.P(0, 12.4)], Fe.N)
     for (const s of [0.35, Fe.L - 0.35]) pil(S, Fe, s, 0.55, 7.1, 12)
     const lo = facingJoin(out, end); cornice(lo, 12.4, ROOF, 0.55, { deep: 0.05, par: true }); balus(offsetLine(lo, 0.12), ROOF, { par: true, post: Fo.L / no, open: true })
     // walkway roof
-    cap(S, [[xt, LGi(xt)], [xp, LGi(xp)], [xe, g < 0 ? -58.6 : -67.4], [xe, LGo(xe)], [xt, LGo(xt)]].map((p: number[]): XY => [p[0], p[1]]), ROOF - 0.02)
+    cap(S, [[xt, LGi(xt)], [xp, LGi(xp)], [xe, g < 0 ? -58.6 : -67.4], [xe, LGo(xe)], [xt, LGo(xt)]].map((p: number[]): XY => [p[0], p[1]]), ROOF)
   }
   /** The stone bank over the moat, with the lower landing where the bridge arrives. */
   function moatWall() {
@@ -490,10 +490,10 @@ export function buildZwinger(detail: boolean) {
       if (detail && x0 > -80) for (let c = 0; c < 4; c++) if (2.1 + c * 1.35 < z - 0.4) run(W, l, [[0, 0.9 + c * 1.35], [0.1, 0.95 + c * 1.35], [0.1, 2.05 + c * 1.35], [0, 2.1 + c * 1.35]], { ends: x0 < -70 || x1 > 60 })
       if (detail) run(S, l, [[0, z - 0.35], [0.2, z - 0.3], [0.2, z + 0.12], [-0.45, z + 0.12], [-0.45, z]], {})
     }
-    seg(-86, -78.6, 7, () => -63.6); seg(-78.6, -63.3, 7, () => -57.7, 0.45); seg(-63.3, -4.6, 7, LGo); seg(11.2, 64.5, 7, LGo); seg(-4.6, 11.2, 5.1, () => -73.2)
+    seg(-86, -78.6, 7, () => -63.6); seg(-78.6, -63.3, 7, () => -57.7, 0.45); seg(-63.3, -4.6, 7, LGo); seg(11.2, 64.6, 7, LGo); seg(-4.6, 11.2, 5.1, () => -73.2)
     for (const [x, s] of [[-4.6, 1], [11.2, -1]]) poly(W, [[x, yM(x), 5], [x, LGo(x), 5], [x, LGo(x), 7], [x, yM(x), 7]], [s, 0, 0]) // the landing's cheeks
     if (detail) for (const x of [-4.6, 11.2]) { const c: XY = [x + (x < 0 ? -0.6 : 0.6), yM(x) + 1]; turn(W, c[0], c[1], [[0.5, 7], [0.5, 8.1], [0, 8.2]], 4); turn(D, c[0], c[1], [[0.14, 8.1], [0.1, 10.0], [0.32, 10.3], [0.3, 10.9], [0, 11.4]], 5) }
-    poly(W, [[64.5, yM(64.5), BOT], [64.6, -70.9, BOT], [64.6, -70.9, 7], [64.5, yM(64.5), 7]], [1, 0, 0])
+    poly(W, [[64.6, yM(64.6), BOT], [64.6, LGo(64.6), BOT], [64.6, LGo(64.6), 7], [64.6, yM(64.6), 7]], [1, 0, 0])
     poly(W, [[-86, yM(-86), BOT], [-86, -63.6, BOT], [-86, -63.6, 7], [-86, yM(-86), 7]], [-1, 0, 0])
   }
 
@@ -536,7 +536,7 @@ export function buildZwinger(detail: boolean) {
     const st = detail ? 4 : 2
     for (let k = 0; k < st; k++) { const a = y0 - 0.7 + ((y1 + 1.6 - y0) * k) / st, b = y0 - 0.7 + ((y1 + 1.6 - y0) * (k + 1)) / st, z = zo + ((zc - zo) * (k + 0.5)) / st; for (const g of [-1, 1]) { const x = cx + g * (aw / 2 + 0.1); poly(W, [[x, a, BOT], [x, b, BOT], [x, b, z], [x, a, z]], [g, 0, 0]) }; poly(W, [[cx - aw / 2 - 0.1, a, z], [cx + aw / 2 + 0.1, a, z], [cx + aw / 2 + 0.1, b, z], [cx - aw / 2 - 0.1, b, z]], [0, 0, 1]); poly(W, [[cx - aw / 2 - 0.1, b, k === st - 1 ? BOT : z - (zo - zc) / st], [cx + aw / 2 + 0.1, b, k === st - 1 ? BOT : z - (zo - zc) / st], [cx + aw / 2 + 0.1, b, z], [cx - aw / 2 - 0.1, b, z]], [0, 1, 0]) }
     // deck between the two fronts
-    cap(S, [[cx - 6.6, yb + 0.5], [cx - 4.6, yb + 0.5], [cx - 4.6, yb + 0.1], [cx + 4.6, yb + 0.1], [cx + 4.6, yb + 0.5], [cx + 6.6, yb + 0.5], [cx + 6.6, yf - 0.1], [cx + 4.6, yf - 0.1], [cx + 4.6, yf + 0.3], [cx - 4.6, yf + 0.3], [cx - 4.6, yf - 0.1], [cx - 6.6, yf - 0.1]], ROOF - 0.01)
+    cap(S, [[cx - 6.6, yb + 0.5], [cx - 4.6, yb + 0.5], [cx - 4.6, yb + 0.1], [cx + 4.6, yb + 0.1], [cx + 4.6, yb + 0.5], [cx + 6.6, yb + 0.5], [cx + 6.6, yf - 0.1], [cx + 4.6, yf - 0.1], [cx + 4.6, yf + 0.3], [cx - 4.6, yf + 0.3], [cx - 4.6, yf - 0.1], [cx - 6.6, yf - 0.1]], ROOF)
 
     // --- open upper storey: four arches between clustered piers
     const hu = 4.2, ch = 1.35, A2 = 3.2, z0 = ROOF - 0.05, sp2 = 18.7, ze = 19.0, zt = 20.4, T = 1.15
@@ -566,12 +566,12 @@ export function buildZwinger(detail: boolean) {
       const v = C.P(C.L / 2, 0, 0.3); if (detail) sbox(S, C, C.L / 2 - 0.75, C.L / 2 + 0.75, zt, 21.0, -0.8, 0.75); vase(S, v[0], v[1], detail ? 21.0 : zt, detail ? 1.9 : 2.6)
     }
     const oct = (h: number, c: number): XY[] => [[cx + h, cy - h + c], [cx + h, cy + h - c], [cx + h - c, cy + h], [cx - h + c, cy + h], [cx - h, cy + h - c], [cx - h, cy - h + c], [cx - h + c, cy - h], [cx + h - c, cy - h]]
-    cap(S, oct(hu, ch), zt + 0.02); cap(D, oct(hu - 0.3, ch), zt - 0.6, false) // the room's ceiling stays dark
+    cap(S, oct(hu, ch), zt); cap(D, oct(hu - 0.3, ch), zt - 0.1, false) // the room's ceiling stays dark
     prism(S, oct(3.4, 1.4), zt, 21.5, { top: D })
     // --- the crown dome
     const n = detail ? 18 : 8, bulb: XY[] = detail ? [[3.45, 21.4], [3.0, 22.3], [2.72, 23.4], [2.8, 24.3], [3.05, 24.75]] : [[3.4, 21.4], [2.75, 23.4], [3.05, 24.75]]
     turn(D, cx, cy, bulb, n)
-    turn(G, cx, cy, detail ? [[3.0, 24.6], [3.3, 24.85], [3.1, 25.2]] : [[3.0, 24.6], [3.15, 25.2]], n)
+    turn(G, cx, cy, detail ? [[3.0, 24.6], [3.3, 24.85], [3.1, 25.2]] : [[3.25, 24.6], [3.3, 25.2]], n)
     const on: XY[] = detail ? [[3.1, 25.05], [3.5, 25.7], [3.67, 26.6], [3.5, 27.5], [2.95, 28.15], [2.0, 28.6], [1.3, 29.0], [1.05, 29.6]] : [[3.1, 25.05], [3.7, 26.6], [2.9, 28.2], [1.05, 29.6]]
     turn(D, cx, cy, on, n)
     const rAt = (z: number) => { let i = 1; while (i < on.length - 1 && on[i][1] < z) i++; const t = (z - on[i - 1][1]) / (on[i][1] - on[i - 1][1]); return on[i - 1][0] + (on[i][0] - on[i - 1][0]) * t }
@@ -584,7 +584,7 @@ export function buildZwinger(detail: boolean) {
     turn(D, cx, cy, detail ? [[1.0, 29.5], [1.3, 29.75], [0.95, 30.05], [0.95, 30.6], [1.5, 30.85], [1.5, 31.0], [0.95, 31.4], [0.9, 31.75]] : [[0.95, 29.5], [1.5, 30.9], [0.9, 31.75]], 6)
     if (detail) for (let k = 0; k < 4; k++) { const a = (Math.PI * k) / 2; turn(G, cx + 1.0 * Math.cos(a), cy + 1.0 * Math.sin(a), [[0.12, 30.0], [0.26, 30.35], [0.2, 30.65]], 4) }
     // eagles
-    turn(G, cx, cy, [[0.9, 31.65], [0.75, 32.6], [0.45, 33.0], [0.5, 33.5]], detail ? 7 : 4)
+    turn(G, cx, cy, [[1.1, 31.65], [0.75, 32.6], [0.45, 33.0], [0.5, 33.5]], detail ? 7 : 4)
     for (let k = 0; k < 4; k++) { const a = (Math.PI * k) / 2, u: XY = [Math.cos(a), Math.sin(a)], b: XY = [cx + u[0] * 0.95, cy + u[1] * 0.95]
       if (!detail) { turn(G, b[0], b[1], [[0, 31.6], [0.55, 32.4], [0, 33.1]], 4); continue }
       turn(G, b[0], b[1], [[0.12, 31.6], [0.42, 32.2], [0.2, 32.7], [0, 33.1]], 5)
@@ -624,8 +624,8 @@ export function buildZwinger(detail: boolean) {
         for (const s of piers) {
           const p = F.P(s, 0, 0.36)
           const zp = !clock && p[0] < -95 ? 8.0 : 7.2; pil(S, F, s, 0.84, BOT, zp, 0.6, false); poly(S, [F.P(s - 0.42, zp), F.P(s - 0.42, zp, 0.6), F.P(s + 0.42, zp, 0.6), F.P(s + 0.42, zp)], [0, 0, 1])
-          if (court) turn(S, p[0], p[1], [[0.2, 7.1], [0.44, 10.4], [0.2, 11.2], [0.45, 13.12]], 4, { rot: dir }); else pil(S, F, s, 0.7, 7.1, 12.1, 0.35)
-          pil(S, F, s, 0.62, 13.4, UC, 0.3)
+          if (court) turn(S, p[0], p[1], [[0.2, 7.1], [0.44, 10.4], [0.2, 11.2], [0.45, ROOF]], 4, { rot: dir }); else pil(S, F, s, 0.7, 7.1, 12.1, 0.35)
+          pil(S, F, s, 0.62, 13.15, UC, 0.3)
           sbox(S, F, s - 0.55, s + 0.55, UC, UT, 0, 0.75, 0.05)
           if (court) { const v = F.P(s, 0, 0.5); vase(W, v[0], v[1], ROOF, 1.3) }
         }
@@ -670,23 +670,23 @@ export function buildZwinger(detail: boolean) {
       const disc = (rr: number, m: number): XY[] => Array.from({ length: m }, (_: unknown, i: number): XY => [c + rr * Math.cos((2 * Math.PI * i) / m), 18.1 + rr * 1.08 * Math.sin((2 * Math.PI * i) / m)])
       if (!detail) { fpoly(G, F, disc(1.2, 8), 0.14); fpoly(GL, F, disc(0.75, 6), 0.21); continue }
       extrude(G, F, disc(1.25, 16).map(([a, b]: XY, i: number): XY => (i % 2 ? [c + (a - c) * 0.8, 18.1 + (b - 18.1) * 0.8] : [a, b])), -0.1, 0.2, { back: false }); fpoly(S, F, disc(0.9, 12), 0.27); fpoly(GL, F, disc(0.66, 12), 0.34)
-      for (const k of [-1, 1]) for (let q = 0; q < 4; q++) { const u = F.P(c + k * 1.42, 0, -0.2); turn(S, u[0], u[1], [[0, 14.6 + q * 0.78], [0.25, 14.63 + q * 0.78], [0.08, 15.2 + q * 0.78]], 4) }
+      for (const k of [-1, 1]) for (let q = 0; q < 4; q++) { const u = F.P(c + k * 1.42, 0, -0.2); turn(S, u[0], u[1], [[0, 14.6 + q * 0.78], [0.25, 14.63 + q * 0.78], [0, 15.24 + q * 0.78]], 4) }
     }
     // cornice, balcony floor and rear
     for (const L of sides) { cornice(L, 12.3, ROOF, 0.75, { deep: 0.05 }) }
     const ring = [...fpts, ...back]
     if (kind === 'wall') {
-      for (let i = 0; i < back.length - 1; i++) { const F = face(back[i], back[i + 1]); if (detail && F.L > 5) { const nb = F.L > 7 ? 2 : 1; for (let k = 0; k < nb; k++) { bay(S, F, (F.L * k) / nb, (F.L * (k + 1)) / nb, { w: 2.4, sill: 13.5, spr: 17.6, h0: BOT, h1: UT }) } for (const s of [0.4, F.L - 0.4]) pil(S, F, s, 0.7, 13.4, 18.7, 0.2) } else { poly(S, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, UT), F.P(0, UT)], F.N); if (F.L > 5) pane(GL, F, F.L / 2, 2.4, 13.5, 17.6, 0.07) } }
-      cornice(back, 18.7, UT, 0.5, { deep: 0.05, ends: true })
+      for (let i = 0; i < back.length - 1; i++) { const F = face(back[i], back[i + 1]); if (detail && F.L > 5) { const nb = F.L > 7 ? 2 : 1; for (let k = 0; k < nb; k++) { bay(S, F, (F.L * k) / nb, (F.L * (k + 1)) / nb, { w: 2.4, sill: 13.5, spr: 17.6, h0: BOT, h1: UT }) } for (const s of [0.4, F.L - 0.4]) pil(S, F, s, 0.7, 9, 18.7, 0.2) } else { poly(S, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, UT), F.P(0, UT)], F.N); if (F.L > 5) pane(GL, F, F.L / 2, 2.4, 13.5, 17.6, 0.07) } }
+      cornice(back, 18.7, UT, 0.5, { deep: 0, ends: true })
     }
     for (const [i, j] of [[0, 1], [1, 0]]) { // the two narrow ends, over the gallery roofs
       const a = (i ? fpts : back)[(i ? fpts : back).length - 1], b = (j ? fpts : back)[0]
       if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.3) continue
       const F = face(a, b)
-      bay(S, F, 0, F.L, { w: Math.min(2.0, F.L * 0.4), sill: 13.3, spr: 17.4, h0: BOT, h1: UT, kind: 'door' }); cornice([a, b], 18.7, UT, 0.4, { deep: 0.05, ends: true })
+      bay(S, F, 0, F.L, { w: Math.min(2.0, F.L * 0.4), sill: 13.3, spr: 17.4, h0: BOT, h1: UT, kind: 'door' }); cornice([a, b], 18.7, UT, 0.4, { deep: 0, ends: true })
       const p = F.P(F.L / 2, 0, 0); vase(S, p[0], p[1], UT, 2.0)
     }
-    if (detail) cap(W, ring, 12.5, false); cap(D, ring, UT - 0.08)
+    if (detail) cap(W, ring, 12.5, false); cap(D, ring, UT)
     // inside: side walls close the passage towards the galleries
     if (kind === 'wall') {
       const bw = facing([at(-1.4, -11), at(-1.4, 11)], at(60, 0)), F = face(bw[0], bw[1])
@@ -701,7 +701,7 @@ export function buildZwinger(detail: boolean) {
       }
       for (const s of [-1, 1]) { const E = face(...(facing([at(4.4, s * 11.0), at(-1.4, s * 11.0)], at(1, 0)) as [XY, XY])); poly(W, [E.P(0, BOT), E.P(E.L, BOT), E.P(E.L, 12.5), E.P(0, 12.5)], E.N); if (detail) for (const v of [5.2]) { const p = at(3.4, s * v); column(S, p[0], p[1], 0.36, gz(p[0]) - 0.2, 12.5, { n: 8 }) } }
     } else {
-      cap(W, ring, 5.05) // paving through the gate
+      cap(W, offsetLine(ring, 0.06, true), 5.05) // paving through the gate
       for (const s of [-1, 1]) { // stair wells beside the way through: dark-backed walls with columns
         const E = face(...(facing([at(4.5, s * 11.05), at(-4.5, s * 11.05)], at(0, 0)) as [XY, XY])); poly(S, [E.P(0, BOT), E.P(E.L, BOT), E.P(E.L, 12.5), E.P(0, 12.5)], E.N)
         for (const u of detail ? [-2.6, 2.6] : []) { const p = at(u, s * 3.0); column(S, p[0], p[1], 0.36, 5.05, 12.5, { n: 8 }) }
@@ -729,7 +729,7 @@ export function buildZwinger(detail: boolean) {
       xs.forEach((s: number, k: number) => {
         const ped = o.ped && k % 2 === 1, next = k < xs.length - 1 ? xs[k + 1] : s1
         if (!o.flat && k < xs.length - 1) pil(W, F, ed[k + 1], next - s - 2.7, BOT, 14.85, 0.22, false)
-        if (o.cols && k < xs.length - 1) pil(S, F, ed[k + 1], 0.7, 15.3, 21.7, 0.3, true, o.flat ? 0 : 0.9)
+        if (o.cols && k < xs.length - 1) pil(S, F, ed[k + 1], 0.7, 15.3, 21.7, 0.3, true, o.flat ? 0 : 1.2)
         if (detail && o.cols && o.flat && k < xs.length - 1) { const s0 = ed[k + 1]; poly(S, [F.P(s0 - 0.51, 21.7), F.P(s0 - 0.51, 21.7, 0.52), F.P(s0 + 0.51, 21.7, 0.52), F.P(s0 + 0.51, 21.7)], [0, 0, 1]) }
         if (ped) { for (const g of [-1, 1]) if (detail) pil(S, F, s + g * 1.75, 0.6, 15.3, 22.1, 0.3, true, 0); if (detail) K.hood(S, F, s, 5.2, 22.1, 1.2, 0.6); else fpoly(S, F, [[s - 2.6, 22.1], [s + 2.6, 22.1], [s, 23.8]], 0.07) }
       })
@@ -739,9 +739,9 @@ export function buildZwinger(detail: boolean) {
     const Fs = face([a0, yF], [a1, yF]), xs = (l: number[]) => l.map((x: number) => x - a0)
     range(Fs, xs(Array.from({ length: 8 }, (_: unknown, k: number) => -41.0 + 4.07 * k)), 0, xs([-9.2])[0], 21.8, { cols: true })
     range(Fs, xs(Array.from({ length: 8 }, (_: unknown, k: number) => 13.0 + 4.07 * k)), xs([9.2])[0], Fs.L, 21.8, { cols: true })
-    for (const l of [[[a0, yS], [a0, yF], [-9.2, yF]], [[9.2, yF], [a1, yF], [a1, yS]]] as XY[][]) { lineS(l); cornice(l, 21.8, ZL, 0.8, { deep: 0.05, par: true }); balus(offsetLine(l, 0.2), ZL, { par: true, post: 4.07, h: 1.0 }) }
+    for (const l of [[[a0, yS], [a0, yF], [-9.2, yF]], [[9.2, yF], [a1, yF], [a1, yS]]] as XY[][]) { lineS(l); cornice(l, 21.8, ZL, 0.8, { deep: 0, par: true }); balus(offsetLine(l, 0.2), ZL, { par: true, post: 4.07, h: 1.0 }) }
     for (const [a, b] of [[[a0, yS], [a0, yF]], [[a1, yF], [a1, yS]]] as XY[][]) { const F = face(a, b); bay(W, F, 0, F.L, { w: 2.0, sill: 15.9, spr: 19.9, h0: BOT, h1: 21.8, rich: 0 }) }
-    cap(D, [[a0, yF], [a1, yF], [a1, yS], [a0, yS]], ZL - 0.05)
+    cap(D, [[a0, yF], [a1, yF], [a1, yS], [a0, yS]], ZL)
     // main block, seen above the court range and at the ends
     const main: XY[] = [[x0, yS], [x1, yS], [x1, yN], [x0, yN]]
     { const F = face([x0, yS], [x1, yS]); for (const [a, b, z] of [[0, a0 - x0, BOT], [a0 - x0, a1 - x0, ZL - 0.2], [a1 - x0, F.L, BOT]]) poly(W, [F.P(a, z), F.P(b, z), F.P(b, 26.6), F.P(a, 26.6)], F.N)
@@ -762,12 +762,12 @@ export function buildZwinger(detail: boolean) {
     const nl: XY[] = [[x1, yS - 0.1], [x1, yN + 0.8], [52.6, yN + 0.8], [52.6, yN], [9.2, yN]], nr: XY[] = [[-9.2, yN], [-52.6, yN], [-52.6, yN + 0.8], [x0, yN + 0.8], [x0, yS - 0.1]]
     for (const l of [nl, nr]) { cornice(l, 14.4, 15.3, 0.35, { deep: 0.3, ends: true }) }
     const cr: XY[] = [[x0, yS], [x1, yS], [x1, yN + 0.8], [52.6, yN + 0.8], [52.6, yN], [-52.6, yN], [-52.6, yN + 0.8], [x0, yN + 0.8]]
-    cornice(cr, 26.6, ZH - 0.1, 0.9, { closed: true, deep: 0.3, par: true }); balus(offsetLine(cr, 0.15, true), ZH - 0.1, { par: true, closed: true, post: 4.8, h: 1.1 })
+    cornice(cr, 26.6, ZH - 0.1, 0.9, { closed: true, deep: 0, par: true }); balus(offsetLine(cr, 0.15, true), ZH - 0.1, { par: true, closed: true, post: 4.8, h: 1.1 })
     // roof: flat, with a raised lantern strip and skylights
-    cap(D, cr, ZH - 0.15)
+    cap(D, cr, ZH - 0.1)
     for (const g of [-1, 1]) { const u = g < 0 ? -52 : 8.8, v = g < 0 ? -8.8 : 52; prism(detail ? D : P, [[u, 66.5], [v, 66.5], [v, 74], [u, 74]], ZH - 0.2, 29.6); for (let k = 0; k < 3; k++) { if (!detail) break; const c = u + (v - u) * ((k + 0.5) / 3); box(P, c - 4.6, c + 4.6, 67.4, 73.1, 29.55, 30.0, 'b') } if (detail) for (let k = 0; k < 5; k++) { const c = u + (v - u) * ((k + 0.5) / 5); box(P, c - 2.3, c + 2.3, 75.2, 78.8, ZH - 0.2, 28.6, 'b') } }
     // centre: triumphal arch to the court and to the square, passages straight through, octagonal dome
-    const bx = 9.2, yN2 = 82.9, topS = ZH - 0.05
+    const bx = 9.2, yN2 = 82.9, topS = ZH
     const door: [number, number, number][] = [[0, 3.1, 10.9], [-4.3, 1.6, 8.9], [4.3, 1.6, 8.9]], fl = 5.55
     for (const F of [face([-bx, yF], [bx, yF]), face([bx, yN2], [-bx, yN2])]) {
       const N = F.N[1] > 0, ed = [0, bx - 2.6, bx + 2.6, 2 * bx], ord = [[-4.3, 1.6, 8.9], [0, 3.1, 10.9], [4.3, 1.6, 8.9]]
@@ -788,11 +788,11 @@ export function buildZwinger(detail: boolean) {
       const l: XY[] = [[F.a[0] - F.t[0] * 0.1, F.a[1]], [F.b[0] + F.t[0] * 0.1, F.b[1]]]
       cornice(l, 14.4, 15.3, 0.4, { deep: 0.05, ends: true }); cornice(l, 21.8, 22.9, 0.7, { deep: 0.05, ends: true })
       poly(W, [F.P(0, 22.9), F.P(2 * bx, 22.9), F.P(2 * bx, topS), F.P(0, topS)], F.N); if (detail) sbox(S, F, bx - 2.0, bx + 2.0, 23.9, 26.6, 0, 0.15)
-      cornice(l, 27.0, ZH, 0.6, { deep: 0.3, ends: true })
+      cornice([[F.a[0], F.a[1]], [F.b[0], F.b[1]]], 27.0, ZH, 0.6, { deep: 0, ends: true })
       balus(offsetLine(l, 0.1), ZH, { h: 0.9, post: 4.6, p: S })
     }
     for (const [ya, yb] of [[yF, yS], [yN, yN2]]) for (const g of [-1, 1]) { const F = face(...(facing([[g * bx, ya], [g * bx, yb]], [g * 100, ya]) as [XY, XY])), lo = ya === yF ? ZL - 0.2 : BOT; poly(W, [F.P(0, lo), F.P(F.L, lo), F.P(F.L, ZH), F.P(0, ZH)], F.N) }
-    cap(D, [[-bx, yF], [bx, yF], [bx, yS], [-bx, yS]], ZH - 0.05); cap(D, [[-bx, yN], [bx, yN], [bx, yN2], [-bx, yN2]], ZH - 0.05)
+    cap(D, [[-bx, yF], [bx, yF], [bx, yS], [-bx, yS]], ZH); cap(D, [[-bx, yN], [bx, yN], [bx, yN2], [-bx, yN2]], ZH)
     for (const [x, w, spr] of detail ? door : door.slice(0, 1)) { const F = face([x - 5, yF], [x + 5, yF]); archReveal(S, F, 5, w, fl, spr, -(yN2 - yF) - (detail ? 0.15 : 0), detail ? 0.15 : 0, false); cap(S, [[x - w / 2, yF], [x + w / 2, yF], [x + w / 2, yN2], [x - w / 2, yN2]], fl) }
     // steps from the court
     for (let k = 0; k < 2; k++) box(W, -bx - 0.5 - k * 0.6, bx + 0.5 + k * 0.6, yF - 1.7 - k * 0.8, yF, BOT, fl - k * 0.17, 'kb')
@@ -816,40 +816,40 @@ export function buildZwinger(detail: boolean) {
         else poly(S, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, 12.4), F.P(0, 12.4)], F.N)
       }
       const l: XY[] = [sides[0][0], ...sides.map((s: [XY, XY, number]) => s[1])]
-      if (detail) run(W, l, [[0, 6.6], [0.27, 6.72], [0, 7.0]]); cornice(l, 12.4, ROOF, 0.55, { deep: 0.05, par: true }); balus(offsetLine(l, 0.12), ROOF, { par: true, post: 3.6, open: true }); if (detail) figures(offsetLine(l, 0.12), ROOF + 1.1, { post: 3.6, every: 3 })
-      cap(p, r, ROOF - 0.08)
+      if (detail) run(W, l, [[0, 6.6], [0.27, 6.72], [0, 7.0]]); cornice(l, 12.4, ROOF, 0.55, { deep: p === D ? 0 : 0.05, par: true }); balus(offsetLine(l, 0.12), ROOF, { par: true, post: 3.6, open: true }); if (detail) figures(offsetLine(l, 0.12), ROOF + 1.1, { post: 3.6, every: 3 })
+      cap(p, r, ROOF)
       const [x, y] = sky, sq = (h: number, z: number): V3[] => [[x - h, y - h, z], [x + h, y - h, z], [x + h, y + h, z], [x - h, y + h, z]], o: V3[] = [[0, -1, 1], [1, 0, 1], [0, 1, 1], [-1, 0, 1]]
       const st = (part: Part, A: V3[], B: V3[]) => A.forEach((v: V3, i: number) => poly(part, [v, A[(i + 1) % 4], B[(i + 1) % 4], B[i]], o[i]))
       if (g > 0) { if (detail) { st(P, sq(5.2, ROOF - 0.1), sq(5.0, 14.3)); st(P, sq(5.0, 14.3), sq(3.0, 15.3)); st(P, sq(3.0, 15.3), sq(3.0, 16.0)) } else st(P, sq(5.2, ROOF - 0.1), sq(3.0, 16.0)); st(D, sq(3.4, 16.0), sq(0.2, 17.0)); poly(D, sq(3.4, 16.0), [0, 0, -1]); poly(D, sq(0.2, 17), [0, 0, 1]) } else { st(P, sq(4.8, ROOF - 0.1), sq(4.8, 13.6)); st(P, sq(4.8, 13.6), sq(0.1, 15.7)); poly(P, sq(0.1, 15.7), [0, 0, 1]) }
     }
-    hall([[63.8, 27], [86.8, 26.7], [86.6, 50.3], [84, 53.5], [63.8, 53.5]], [[[86.8, 24.4], [86.6, 50.3], 7], [[86.6, 50.3], [84, 53.5], 0], [[84, 53.5], [63.8, 53.5], 5]], [74.8, 39.2], D, 1)
+    hall([[63.8, 27], [86.782, 26.7], [86.6, 50.3], [84, 53.5], [63.5, 53.5]], [[[86.8, 24.4], [86.6, 50.3], 7], [[86.6, 50.3], [84, 53.5], 0], [[84, 53.5], [63.45, 53.5], 5]], [74.8, 39.2], D, 1)
     hall([[63.8, -41.4], [63.8, -69.2], [64.6, -69.2], [83.6, -69.4], [86.8, -66.3], [86.9, -41.1]], [[[64.6, -69.2], [83.6, -69.4], 5], [[83.6, -69.4], [86.8, -66.3], 0], [[86.8, -66.3], [86.9, -40.6], 7]], [74.6, -53.6], S, -1)
     box(W, 86.7, 89.9, 34.2, 41.8, BOT, 6.9, 'lb'); box(W, 86.8, 89.4, -57.2, -49.4, BOT, 6.9, 'lb') // landings before their doors
-    for (const [y0, y1, s] of [[31.6, 34.2, -1], [41.8, 44.4, 1], [-59.8, -57.2, -1], [-49.4, -46.8, 1]]) for (let k = 0; k < (detail ? 3 : 0); k++) { const a = s < 0 ? y0 + k * 0.86 : y1 - (k + 1) * 0.86; box(W, 86.8, 89.4, Math.min(a, a + 0.86), Math.max(a, a + 0.86), BOT, 5.5 + k * 0.5, 'lb') }
+    for (const [y0, y1, s] of [[31.6, 34.2, -1], [41.8, 44.4, 1], [-59.8, -57.2, -1], [-49.4, -46.7, 1]]) for (let k = 0; k < (detail ? 3 : 0); k++) { const a = s < 0 ? y0 + k * 0.86 : y1 - (k + 1) * 0.86; box(W, 86.8, 89.4, Math.min(a, a + 0.86), Math.max(a, a + 0.86), BOT, 5.5 + k * 0.5, 'lb') }
     // the curved street walls of the eastern galleries: blind panels between pilasters
     const N = resample([[108.6, 3], [107.3, 7.8], [104.9, 12.1], [100.7, 17.2], [95.8, 20.9], [89.7, 24.2], [86.8, 24.4]], detail ? 7 : 4), So = resample([[108.5, -19.8], [106.6, -25.4], [103.7, -30.2], [100, -34.5], [96.2, -37.3], [91.1, -40.0], [86.9, -40.6]], detail ? 7 : 4)
     for (const l0 of [N, So]) {
       const l = facing(l0, [140, l0 === N ? 40 : -60])
-      for (let i = 0; i < l.length - 1; i++) { const F = face(l[i], l[i + 1]); poly(W, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, 12.4), F.P(0, 12.4)], F.N); fpoly(S, F, [[0.75, 7.4], [F.L - 0.75, 7.4], [F.L - 0.75, 11.3], [0.75, 11.3]], 0.07); pil(W, F, 0.02, 0.6, 7, 12) }
+      for (let i = 0; i < l.length - 1; i++) { const F = face(l[i], l[i + 1]); poly(W, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, 12.4), F.P(0, 12.4)], F.N); fpoly(S, F, [[0.75, 7.4], [F.L - 0.75, 7.4], [F.L - 0.75, 11.3], [0.75, 11.3]], 0.07); pil(W, F, 0.34, 0.6, 7, 12) }
       if (detail) run(W, l, [[0, 6.6], [0.25, 6.7], [0.25, 6.95], [0, 7]]); cornice(l, 12.4, ROOF, 0.55, { deep: 0.05, par: true }); balus(offsetLine(l, 0.12), ROOF, { par: true, post: 3.8, open: true }); if (detail) figures(offsetLine(l, 0.12), ROOF + 1.1, { post: 3.8, every: 2 })
     }
     // gallery roofs
-    const rf = (q: Quad, out: XY[]) => { const cv = resample(q.curve, 5), front = q.pav[q.sx < 0 ? 1 : 0]; cap(S, [[front, q.yi], ...cv, ...out, [front, q.yi > 0 ? q.pav[2] : q.pav[3]]], ROOF - 0.02) }
+    const rf = (q: Quad, out: XY[]) => { const cv = resample(q.curve, 5), front = q.pav[q.sx < 0 ? 1 : 0]; cap(S, [[front, q.yi], ...cv, ...out, [front, q.yi > 0 ? q.pav[2] : q.pav[3]]], ROOF) }
     rf(Q[0], [[-103.0, 4.6], [-107.4, 8], [-104.8, 12.6], [-99.5, 19.2], [-94.5, 22.8], [-88.9, 25.3], [-85.1, 27.2], [-63, 27.2], [-63, 23.4]])
     rf(Q[1], [[-103.0, -17.6], [-107.7, -19.4], [-104.2, -25.7], [-98.1, -32.2], [-93.1, -35.6], [-85.6, -38.8], [-63, -39.1], [-63, -36.9]])
     rf(Q[2], [...facing(N, [140, 40]).slice().sort((a: XY, b: XY) => a[1] - b[1]), [86.8, 26.7], [63.8, 27], [63.8, 23.2]])
     rf(Q[3], [...So, [86.9, -41.1], [63.9, -41.4], [63.9, -38.1]])
     // outer edges of the rampart galleries, mostly in the ground
-    for (const l0 of [[[-85.2, 27.2], [-88.9, 25.3], [-94.5, 22.8], [-99.5, 19.2], [-104.8, 12.6], [-107.4, 8], [-103.0, 4.6]], [[-103.0, -17.6], [-107.7, -19.4], [-104.2, -25.7], [-98.1, -32.2], [-93.1, -35.6], [-85.6, -38.8]]] as XY[][]) { const l = l0; for (let i = 0; i < l.length - 1; i++) { const F = face(l[i], l[i + 1]); poly(W, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, ROOF - 0.02), F.P(0, ROOF - 0.02)], F.N) } }
+    for (const l0 of [[[-85.2, 27.2], [-88.9, 25.3], [-94.5, 22.8], [-99.5, 19.2], [-104.8, 12.6], [-107.4, 8], [-103.0, 4.6]], [[-103.0, -17.6], [-107.7, -19.4], [-104.2, -25.7], [-98.1, -32.2], [-93.1, -35.6], [-85.6, -38.8]]] as XY[][]) { const l = l0; for (let i = 0; i < l.length - 1; i++) { const F = face(l[i], l[i + 1]); poly(W, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, ROOF), F.P(0, ROOF)], F.N) } }
 
     // --- links between the Sempergalerie and the pavilions
     for (const g of [-1, 1]) {
-      const fx = g < 0 ? -52.5 : 53.4, ax = g < 0 ? -44.3 : 46.3, bx = g < 0 ? -63.3 : 63.6, l: XY[] = [[ax, 57.6], [fx - g * 3.2, 57.0], [fx, 54.6], [fx, 52.4]], q = facing(l, [0, 30])
+      const fx = g < 0 ? -52.5 : 53.4, ax = g < 0 ? -44.3 : 46.3, bx = g < 0 ? -63.3 : 63.5, l: XY[] = [[ax, 57.6], [fx - g * 3.2, 57.0], [fx, 54.6], [fx, 52.4]], q = facing(l, [0, 30])
       for (let i = 0; i < q.length - 1; i++) { const F = face(q[i], q[i + 1]); if (F.L > 3) { bay(S, F, 0, F.L, { w: 2.3, sill: 7.1, h0: BOT, rich: 1 }); pil(S, F, 0.35, 0.5, 7, 12); pil(S, F, F.L - 0.35, 0.5, 7, 12) } else poly(S, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, 12.4), F.P(0, 12.4)], F.N) }
       cornice(q, 12.4, ROOF, 0.55, { deep: 0.05, par: true }); balus(offsetLine(q, 0.12), ROOF, { par: true, post: 3 })
-      cap(S, [...l, [bx, 52.4], [bx, 63.4], [ax, 63.4]], ROOF - 0.03)
+      cap(S, [...l, [bx, 52.4], [bx, 63.4], [ax, 63.4]], ROOF)
       const u = g < 0 ? [-63.2, -57] : [57.6, 63.2]; if (g < 0) { box(D, u[0], u[1], 52.6, 63.3, ROOF - 0.05, 16.6, 'b'); if (detail) box(GL, u[1] - 0.3, u[1] + 0.07, 54, 62, 14, 15.9, 'lkb') }
-      const E = face(...(facing([[bx, 52.4], [bx, 63.4]], [g * 200, 58]) as [XY, XY])); if (g > 0) { poly(S, [E.P(0, BOT), E.P(E.L, BOT), E.P(E.L, 13.17), E.P(0, 13.17)], E.N) }
+      const E = face(...(facing([[bx, 52.4], [bx, 63.3]], [g * 200, 58]) as [XY, XY])); if (g > 0) { poly(S, [E.P(0, BOT), E.P(E.L, BOT), E.P(E.L, ROOF), E.P(0, ROOF)], E.N) }
     }
     box(W, 63.5, 69.2, 56.2, 62.3, BOT, 9.6, 'lb'); box(W, 69.2, 72.9, 56.2, 60.2, BOT, 7.2, 'lb') // the stair to the Theaterplatz side
     if (detail) for (let k = 0; k < 4; k++) box(W, 69.2, 70.1 + k * 0.7, 56.3, 60.1, 7.1, 9.2 - k * 0.55, 'lb')
@@ -873,20 +873,20 @@ export function buildZwinger(detail: boolean) {
     // the low hall north of it
     const at: XY[] = [[-63.6, 63.95], [-85.4, 64.0], [-85.82, 49.37]]
     for (let i = 0; i < 2; i++) { const F = face(at[i], at[i + 1]), n = i ? 3 : 5; for (let k = 0; k < n; k++) bay(W, F, (F.L * k) / n, (F.L * (k + 1)) / n, { w: 1.7, sill: i ? 11.0 : 7.6, spr: i ? 11.1 : 9.8, h0: BOT, h1: 12.5, kind: i ? 'blind' : 'win', rich: 0 }) }
-    cornice(at, 12.5, ROOF + 0.05, 0.4, { p: W, deep: 0.05, par: true }); balus(offsetLine(at, 0.1), ROOF, { par: true, post: 4 })
-    cap(S, [[-63, 49.8], [-85.95, 49.3], [-85.55, 64], [-63.6, 63.95], [-63.3, 63.3]].reverse() as XY[], ROOF - 0.08)
+    cornice(at, 12.5, ROOF + 0.045, 0.4, { p: W, deep: 0, par: true }); balus(offsetLine(at, 0.1), ROOF, { par: true, post: 4 })
+    cap(S, [[-63, 49.8], at[2], at[1], at[0], [-63.3, 63.3]].reverse() as XY[], ROOF)
 
     // --- west of the Salon: the rampart deck, its stair and the small stone house over the moat
-    cap(S, [[-85.4, -57.2], [-63, -58.5], [-63, -39.1], [-85.6, -38.8]], 13.12)
-    const wl = face([-78.6, -57.6], [-63, -58.5]); poly(W, [wl.P(0, BOT), wl.P(wl.L, BOT), wl.P(wl.L, 13.12), wl.P(0, 13.12)], wl.N); if (detail) balus([[-78.6, -57.5], [-63.2, -58.3]], 13.12, {})
-    { const F = face([-85.6, -38.8], [-85.4, -57.2]); poly(W, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, 13.12), F.P(0, 13.12)], F.N) }
+    cap(S, [[-85.4, -57.2], [-63, -58.5], [-63, -39.1], [-85.6, -38.8]], ROOF)
+    const wl = face([-78.6, -57.6], [-63, -58.5]); poly(W, [wl.P(0, BOT), wl.P(wl.L, BOT), wl.P(wl.L, ROOF), wl.P(0, ROOF)], wl.N); if (detail) balus([[-78.6, -57.4], [-63.2, -58.3]], ROOF, {})
+    { const F = face([-85.6, -38.8], [-85.4, -57.2]); poly(W, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, ROOF), F.P(0, ROOF)], F.N) }
     const h0: XY[] = [[-86, -63.6], [-78.6, -63.9], [-78.6, -57.0], [-85.4, -57.0]]
     for (let i = 0; i < 4; i++) {
       const F = face(h0[i], h0[(i + 1) % 4]), sh = (s: number, a: number, b: number): XY[] => [[s - 0.5, a], [s + 0.5, a], [s + 0.5, b], [s - 0.5, b]]
       poly(W, [F.P(0, BOT), F.P(F.L, BOT), F.P(F.L, 12.6), F.P(0, 12.6)], F.N)
       if (detail && i !== 2) for (const k of [1, 3, 5]) for (const [a, b] of [[7.6, 8.9], [10.4, 11.7]]) fpoly(GL, F, sh((F.L * k) / 6, a, b), 0.07)
     }
-    cornice(h0, 12.6, ROOF, 0.4, { closed: true, p: W, deep: 0.2, par: true }); cap(S, h0, ROOF - 0.08); balus(offsetLine(h0, 0.05, true), ROOF, { par: true, closed: true, post: 3.5 })
+    cornice(h0, 12.6, ROOF + 0.06, 0.4, { closed: true, p: W, deep: 0.1, par: true }); cap(S, h0, ROOF + 0.06); balus(offsetLine(h0, 0.05, true), ROOF, { par: true, closed: true, post: 3.5 })
     const ns = detail ? 7 : 4 // the flight up to the deck, and the gallery beside it
     for (let k = 0; k < ns; k++) { const a = -78.4 + (12.2 * k) / ns; box(W, a, a + 12.2 / ns, -61.8, -57.6, BOT, 9.9 + ((k + 0.5) * 3.2) / ns, k ? 'kb' : 'kb') }
   }

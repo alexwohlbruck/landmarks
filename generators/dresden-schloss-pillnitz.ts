@@ -89,9 +89,9 @@ function build(detail: boolean) {
   }
   /** Height of such a roof, and where a slope of it reaches height z (fraction of the way in). */
   const inset = (z0: number, z1: number, p: number, z: number) => { const u = (z - z0) / (z1 - z0); return p < 0.01 ? u : (-(1 - p) + Math.sqrt((1 - p) ** 2 + 4 * p * u)) / (2 * p) }
-  /** Eaves: the roof's edge tucked just under and outside the cornice lip `d`. */
-  const gutter = (part: Part, line: XY[], z: number, d: number, closed = true) => { if (detail) K.run(part, line, [[d - 0.04, z - 0.1], [d + 0.12, z + 0.14]], { closed, ends: false }) }
-  const LIP = detail ? 0.14 : -0.01, OUT = detail ? 0.12 : -0.02 // the roof's foot against the cornice lip: on the gutter (High) or closing on the lip itself
+  /** Eaves: the roof's edge from the cornice lip `d`. */
+  const gutter = (part: Part, line: XY[], z: number, d: number, closed = true) => { if (detail) K.run(part, line, [[d, z], [d + 0.12, z + 0.14]], { closed, ends: false }) }
+  const LIP = detail ? 0.14 : 0, OUT = detail ? 0.12 : 0 // the roof's foot against the cornice lip: on the gutter (High) or closing on the lip itself
 
   // ----- chimneys, dormers ---------------------------------------------------
   /** A lantern chimney: square shaft open near its head, pagoda cap, ball and spike. */
@@ -136,14 +136,15 @@ function build(detail: boolean) {
     }
     const ww = w * 0.5, zs = z1 - 0.18 - ww * 0.3
     const shape: XY[] = [...rectShape(w / 2, ww, z0 + h * 0.28, zs).slice(0, 3), [w / 2, zs + ww * 0.3], [w / 2 - ww / 2, zs]]
-    const outer: XY[] = o.round ? [[0, z0], ...Array.from({ length: 6 }, (_, i): XY => [w / 2 + (w / 2) * Math.cos((Math.PI * i) / 5), z1 - w * 0.12 + w * 0.34 * Math.sin((Math.PI * i) / 5)])] : [[0, z0], [w, z0], [w, z1], [0, z1]]
-    if (o.round) outer.splice(1, 0, [w, z0])
+    const zb = z0 - 0.5 // its foot well inside the roof
+    const outer: XY[] = o.round ? [[0, zb], ...Array.from({ length: 6 }, (_, i): XY => [w / 2 + (w / 2) * Math.cos((Math.PI * i) / 5), z1 - w * 0.12 + w * 0.34 * Math.sin((Math.PI * i) / 5)])] : [[0, zb], [w, zb], [w, z1], [0, z1]]
+    if (o.round) outer.splice(1, 0, [w, zb])
     fpoly(wl, F, outer); fpoly(W, F, shape, 0.05)
-    for (const g of [0, w]) poly(wl, [Q(g, z0), Q(g, o.round ? z1 - w * 0.12 : z1), Q(g, o.round ? z1 - w * 0.12 : z1, -len), Q(g, z0, -len)], g ? Rr : L)
+    for (const g of [0, w]) poly(wl, [Q(g, zb), Q(g, o.round ? z1 - w * 0.12 : z1), Q(g, o.round ? z1 - w * 0.12 : z1, -len), Q(g, zb, -len)], g ? Rr : L)
     if (o.round) {
-      const cv = outer.slice(2), g = (d: number, e: number) => cv.map(([s, z]): V3 => Q(w / 2 + (s - w / 2) * (1 + e), z + e * 0.6, d)), n = cv.map((_, i): V3 => { const a = (Math.PI * i) / 5; return [u[0] * Math.cos(a), u[1] * Math.cos(a), Math.sin(a)] })
+      const cv = outer.slice(2), g = (d: number, e: number) => cv.map(([s, z], i): V3 => { const k = i % 5 ? e : e * 0.15; return Q(w / 2 + (s - w / 2) * (1 + k), z + k * 0.6, d) }), n = cv.map((_, i): V3 => { const a = (Math.PI * i) / 5; return [u[0] * Math.cos(a), u[1] * Math.cos(a), Math.sin(a)] })
       strip(rf, g(0.16, 0.16), g(-len, 0.16), n, n)
-      strip(rf, g(0.16, 0.16), g(0.16, -0.02), cv.map(() => F.N), cv.map(() => F.N))
+      strip(rf, g(0.16, 0.16), g(-0.02, -0.03), cv.map(() => F.N), cv.map(() => F.N))
       return
     }
     // pagoda cap: a hollow hip in front running back into the roof
@@ -153,7 +154,7 @@ function build(detail: boolean) {
     for (let i = 0; i < 3; i++) { const v = [L, F.N, Rr][i]; strip(rf, lev.map((_, k) => row(k)[i]), lev.map((_, k) => row(k)[i + 1]), lev.map((_, k) => nn(k, v)), lev.map((_, k) => nn(k, v))) }
     poly(rf, row(0), [0, 0, -1])
     if (o.tip === null) return
-    const p = Q(w / 2, 0, -w * 0.5), zt = z1 + 0.02 + w * 0.42
+    const p = Q(w / 2, 0, -w * 0.5), zt = z1 + 0.05 + w * 0.42
     lathe(o.tip ?? S, p[0], p[1], [[0.05, zt - 0.05], [0.15, zt + 0.3], [0, zt + 0.7]], 3)
   }
 
@@ -165,24 +166,27 @@ function build(detail: boolean) {
     const N = Array.from({ length: m + 1 }, (_, i): V3 => { const a = Math.PI * (1.08 - (1.16 * i) / m), u = Math.cos(a), v = Math.sin(a); return [F.t[0] * u + F.o[0] * v, F.t[1] * u + F.o[1] * v, 0] })
     for (let k = 0; k < prof.length - 1; k++) strip(part, rw(...prof[k]), rw(...prof[k + 1]), N, N)
     // at a wall's end the column is seen from the side and behind: close its back
-    if (d > 0.3 && Math.min(s, F.L - s) < 1.3) for (let k = 0; k < prof.length - 1; k++) { const A = rw(...prof[k]), B = rw(...prof[k + 1]); poly(part, [A[0], A[m], B[m], B[0]], [-F.o[0], -F.o[1], 0]) }
+    if (d > 0.3 && Math.min(s, F.L - s) < 2) for (let k = 0; k < prof.length - 1; k++) { const A = rw(...prof[k]), B = rw(...prof[k + 1]); poly(part, [A[0], A[m], B[m], B[0]], [-F.o[0], -F.o[1], 0]) }
   }
 
+  /** The underside of a turned column's foot that stands free. */
+  const foot = (part: Part, x: number, y: number, r: number, z: number, n: number) => { if (detail) poly(part, Array.from({ length: n }, (_, i): V3 => { const a = (Math.PI * (2 * i + 1)) / n; return [x + r * 1.4 * Math.cos(a), y + r * 1.4 * Math.sin(a), z] }), [0, 0, -1]) }
+
   // ----- walls ---------------------------------------------------------------
-  type Win = { s: number; w: number; h0: number; h1: number; arch?: boolean; back?: Part; frame?: Part | null; fw?: number; hood?: number; bars?: [number, number]; low?: boolean; cut?: boolean }
-  /** A bevelled frame round an opening: d proud at the opening, falling to the wall at its outer edge. */
-  function ring(part: Part, F: Face, a: XY[], b: XY[], d: number) {
-    const c = <X,>(v: X[]) => [...v, v[0]], n = b.length
+  type Win = { s: number; w: number; h0: number; h1: number; arch?: boolean; back?: Part; frame?: Part | null; fw?: number; hood?: number; bars?: [number, number]; low?: boolean; cut?: boolean; deep?: boolean; sill?: boolean }
+  /** A bevelled frame round an opening: d proud at the opening, falling to the wall at its outer edge, and turning in there to depth `d0`. `sill: false` leaves out its foot on a ledge. */
+  function ring(part: Part, F: Face, a: XY[], b: XY[], d: number, d0 = d, sill = true) {
+    const c = <X,>(v: X[]) => (sill ? [...v, v[0]] : [...v.slice(1), v[0]]), n = b.length
     const m = c(b.map((_, i): V3 => { const p = b[(i + n - 1) % n], q = b[(i + 1) % n], x = q[1] - p[1], y = -(q[0] - p[0]), l = hyp(x, y) * 1.6; return [(F.t[0] * x) / l + F.o[0] * 0.78, (F.t[1] * x) / l + F.o[1] * 0.78, y / l] }))
     strip(part, c(a).map(([s, h]) => F.P(s, h, d)), c(b).map(([s, h]) => F.P(s, h, 0)), c(a).map(() => F.N), m)
+    if (d0 < d) { const q = m.map((v): V3 => { const u = v[0] * F.t[0] + v[1] * F.t[1], l = hyp(u, v[2]); return [(-F.t[0] * u) / l, (-F.t[1] * u) / l, -v[2] / l] }); strip(part, c(a).map(([s, h]) => F.P(s, h, d0)), c(a).map(([s, h]) => F.P(s, h, d)), q, d0 < 0 ? q : c(a).map(() => F.N)) } // a shallow one shades into the frame
   }
   /** A wall from a to b with its windows: cut, framed and barred (High), flat panels (Low). */
   function wall(part: Part, a: XY, b: XY, z0: number, z1: number, wins: Win[] = []): Face {
     const F = face(a, b), n = detail ? 5 : 3, flatHead = (v: Win) => !detail && v.back === S
-    const shp = (v: Win, g = 0): XY[] => (v.arch && !flatHead(v) ? archShape(v.s, v.w + 2 * g, v.h0 - (v.h0 > FLOOR + 0.3 ? g : 0), v.h1 - v.w / 2, n) : rectShape(v.s, v.w + 2 * g, v.h0 - g, v.h1 + g))
+    const shp = (v: Win, g = 0): XY[] => (v.arch && !flatHead(v) ? archShape(v.s, v.w + 2 * g, v.h0 - (v.h0 > FLOOR + 0.3 ? g : 0), v.h1 - v.w / 2, n) : rectShape(v.s, v.w + 2 * g, v.sill === false ? v.h0 : v.h0 - g, v.h1 + g))
     const cut = (v: Win) => v.cut ?? (!!v.arch && v.back !== S)
-    const opens: Open[] = wins.filter(cut).map((v) => ({ shape: shp(v), depth: 0.24, back: v.back ?? W, reveal: (v.frame === undefined ? P : v.frame) ?? part, flat: false }))
-    K.wall(part, F, [[0, z0], [F.L, z0], [F.L, z1], [0, z1]], opens)
+    fpoly(part, F, [[0, z0], [F.L, z0], [F.L, z1], [0, z1]], 0, 1, detail ? wins.filter(cut).map((v) => shp(v)) : [])
     for (const v of wins) {
       const fr = v.frame === undefined ? P : v.frame, fw = v.fw ?? 0.16, back = v.back ?? W
       if (!detail) {
@@ -190,13 +194,17 @@ function build(detail: boolean) {
                 fpoly(back, F, shp(v), 0.06)
         continue
       }
-      if (fr) {
-        ring(fr, F, shp(v), shp(v, fw), cut(v) ? 0.08 : 0.17)
-        if (cut(v)) K.reveal(fr, F, shp(v), 0, 0.08)
+      // cut 24 cm into the wall, or a pane on it: deep in its frame (`deep`) or level with the frame's front
+      const pd = cut(v) ? -0.24 : fr && !v.deep ? 0.11 : 0.05
+      if (fr) ring(fr, F, shp(v), shp(v, fw), cut(v) ? 0.08 : v.deep ? 0.17 : pd, pd, v.sill)
+      else if (cut(v)) K.reveal(part, F, shp(v), pd, 0)
+      fpoly(back, F, shp(v), pd)
+      const bd = pd + 0.06
+      if (v.hood) { // a sloping hood
+        const a = v.s - v.w / 2 - 0.3, b = v.s + v.w / 2 + 0.3, h = v.h1 + v.hood, H = fr ?? P, q = F.P
+        poly(H, [q(a, h, 0), q(b, h, 0), q(b, h + 0.2, 0.22), q(a, h + 0.2, 0.22)], [F.N[0], F.N[1], -0.9]); poly(H, [q(a, h + 0.2, 0), q(b, h + 0.2, 0), q(b, h + 0.2, 0.22), q(a, h + 0.2, 0.22)], [0, 0, 1])
+        for (const [s, g] of [[a, -1], [b, 1]]) poly(H, [q(s, h, 0), q(s, h + 0.2, 0), q(s, h + 0.2, 0.22)], [F.t[0] * g, F.t[1] * g, 0])
       }
-      if (!cut(v)) fpoly(back, F, shp(v), 0.06)
-      const bd = cut(v) ? -0.18 : 0.12
-      if (v.hood) fbox(fr ?? P, F, v.s - v.w / 2 - 0.3, v.s + v.w / 2 + 0.3, v.h1 + v.hood, v.h1 + v.hood + 0.2, 0, 0.22, 'kb')
       const [nx, ny] = v.bars ?? [1, 2], top = v.arch ? v.h1 - v.w / 2 : v.h1, bar = P
       if (back === S && nx) { fpoly(P, F, rectShape(v.s, 0.07, v.h0, v.h1 - 0.02), bd); if (v.arch && v.w < 1.62) fpoly(P, F, rectShape(v.s, v.w, top - 0.05, top + 0.05), bd) }
       if (back === W) {
@@ -218,13 +226,14 @@ function build(detail: boolean) {
     for (let k = 1; k < n; k++) panel(base, F, s, w, z0 + k * c - 0.035, z0 + k * c + 0.035, 0.13)
   }
   /** Iron railing: rails, posts and scrollwork uprights (High), a pale band (Low). */
-  function railing(part: Part, line: XY[], z: number, h = 0.95, o: { pitch?: number; low?: boolean } = {}) {
+  function railing(part: Part, line: XY[], z: number, h = 0.95, o: { pitch?: number; low?: boolean; ends?: boolean } = {}) {
     if (!detail) { if (o.low !== false) K.run(part, line, [[0.05, z - 0.05], [0, z + h], [-0.05, z - 0.05]], { ends: false }); return }
-    K.run(part, line, [[0.05, z + h - 0.1], [0.05, z + h], [-0.05, z + h], [-0.05, z + h - 0.1]], { ends: false }); K.run(part, line, [[0.035, z + 0.06], [0, z + 0.17], [-0.035, z + 0.06]], { ends: false })
+    K.run(part, line, [[0, z + h - 0.12], [0.055, z + h], [-0.055, z + h], [0, z + h - 0.12]], { ends: !!o.ends })
+    for (const [a, b] of [[0.06, 0.15], [0.15, 0.06]]) K.run(part, line, [[0, z + a], [0, z + b]], { ends: false }) // thin iron: both faces in one plane
     for (let i = 0; i < line.length - 1; i++) {
       const F = face(line[i], line[i + 1]), np = Math.max(1, Math.round(F.L / 2.4)), m = Math.max(1, Math.round(F.L / np / (o.pitch ?? 1.3)))
-      for (let k = 0; k <= np; k++) { const c = Math.min(F.L - 0.05, Math.max(0.05, (F.L * k) / np)); for (const g of [1, -1]) fpoly(part, F, rectShape(c, 0.16, z - 0.06, z + h - 0.05), 0.045 * g, g) }
-      for (let k = 0; k < np * m; k++) { if (k % m === 0) continue; const c = (F.L * k) / (np * m); for (const g of [1, -1]) fpoly(part, F, rectShape(c, 0.1, z + 0.12, z + h - 0.05), 0.012 * g, g) }
+      for (let k = 0; k <= np; k++) { const c = Math.min(F.L - 0.05, Math.max(0.05, (F.L * k) / np)); for (const g of [1, -1]) fpoly(part, F, rectShape(c, 0.16, z - 0.06, z + h - 0.05), 0, g) }
+      for (let k = 0; k < np * m; k++) { if (k % m === 0) continue; const c = (F.L * k) / (np * m); for (const g of [1, -1]) fpoly(part, F, rectShape(c, 0.1, z + 0.12, z + h - 0.05), 0, g) }
     }
   }
   /** The hollow painted cornice: a cove rising from the wall at z0 to its lip `o` out at z1, with painted figures (High). */
@@ -253,7 +262,7 @@ function build(detail: boolean) {
   function wing(rf: Part, g: number, river: boolean) {
     const L = 40.1, D = 11, z1 = WEAVE - 1.2
     const pw = [3.2, 6.5, 9.8], xs = [...pw, ...[0, 1, 2, 3, 4].map((i) => 13.93 + i * 3.06), ...pw.map((v) => L - v).reverse()]
-    const tall: Omit<Win, 's'> = { w: 1.6, h0: FLOOR, h1: 12.1, arch: true, back: S, bars: [1, 0] }, small: Omit<Win, 's'> = { w: 1.5, h0: 13.0, h1: 14.1, bars: [1, 0] }
+    const tall: Omit<Win, 's'> = { w: 1.6, h0: FLOOR, h1: 12.1, arch: true, back: S, bars: [1, 0], deep: true, sill: false }, small: Omit<Win, 's'> = { w: 1.5, h0: 13.0, h1: 14.1, bars: [1, 0] }
     const Fg = wall(P, [0, 0], [L, 0], 0, z1, [...list(xs, tall), ...list(xs, { ...small, low: false })])
     const ye = [3.1, 5.5, 7.9]
     const Fe = wall(P, [0, D], [0, 0], 0, z1, [...list(ye, tall), ...list(ye, { ...small, low: false })])
@@ -263,12 +272,11 @@ function build(detail: boolean) {
     // plinth and columns
     const col = [0.62, 1.62, 4.85, 8.15, 11.3, 12.4, 15.46, 18.52, 21.58, 24.64, 27.7, 28.8, 31.95, 35.25, 38.48, 39.48]
     for (const [F, ss] of [[Fg, col], [Fe, [0.62, 4.3, 6.7, 10.38]]] as Array<[Face, number[]]>) {
-      if (detail) fbox(P, F, 0, F.L, g - 1, FLOOR, 0, 0.42, 'kb')
-
-      for (const s of paired(ss)) half3(P, F, s, 0.12, 0.42, FLOOR, z1 - 0.1, 0.95)
+      if (detail) fbox(P, F, 0, F.L, 0, FLOOR, 0, 0.7, 'kb')
+      for (const s of paired(ss)) half3(P, F, s, 0.08, 0.42, FLOOR, z1 - 0.1, 0.95)
     }
     const R0 = rect(0, L, 0, D)
-    if (detail) { K.run(P, R0, [[0, z1 - 0.12], [0.5, z1 - 0.1], [0.56, z1 + 0.16], [0, z1 + 0.2]], { closed: true }); fbox(P, Fr, 0, L, FLOOR - 0.35, FLOOR + 0.05, 0, 0.14, 'k') }
+    if (detail) { K.run(P, R0, [[0, z1 - 0.12], [0.7, z1 - 0.1], [0.74, z1 + 0.14], [0, z1 + 0.24]], { closed: true }); fbox(P, Fr, 0, L, FLOOR - 0.35, FLOOR + 0.05, 0, 0.14, 'k') }
     if (river) { // iron balcony over the basement
       fbox(P, Fr, 0.3, L - 0.3, FLOOR - 0.28, FLOOR, 0, 1.05, 'k')
       const a = Fr.P(0.35, 0, 1), b = Fr.P(L - 0.35, 0, 1); railing(P, [[a[0], a[1]], [b[0], b[1]]], FLOOR)
@@ -296,10 +304,10 @@ function build(detail: boolean) {
   /** x from the axis, garden to -y, river (or park) to +y; garden wall of the end pavilions at y = 0. */
   function palace(o: { g: number; cluster: number; river: boolean }) {
     const HW = 30.3, C0 = 13.3, PV = 17.7, D = 9.4, DC = 10.3, GY = -2.6, PX = 6.3, PY = -7.3, zc = EAVE - 1.35
-    const sh: Omit<Win, 's'> = { w: 1.35, h0: 9.1, h1: 11.35, back: S, bars: [1, 0], fw: 0.2 }
-    const up: Omit<Win, 's'> = { w: 1.35, h0: 13.35, h1: 14.85, bars: [1, 1], fw: 0.2 }
-    const door: Omit<Win, 's'> = { w: 1.55, h0: FLOOR, h1: 11.5, back: S, bars: [1, 0], frame: O, fw: 0.2 }
-    const big: Omit<Win, 's'> = { w: 2.3, h0: FLOOR, h1: 12.15, arch: true, back: S, bars: [1, 0], fw: 0.24 }
+    const sh: Omit<Win, 's'> = { w: 1.35, h0: 9.1, h1: 11.35, back: S, bars: [1, 0], fw: 0.2, deep: true }
+    const up: Omit<Win, 's'> = { w: 1.35, h0: 13.35, h1: 14.85, bars: [1, 1], fw: 0.2, deep: true }
+    const door: Omit<Win, 's'> = { w: 1.55, h0: FLOOR, h1: 11.5, back: S, bars: [1, 0], frame: O, fw: 0.2, deep: true, sill: false }
+    const big: Omit<Win, 's'> = { w: 2.3, h0: FLOOR, h1: 12.15, arch: true, back: S, bars: [1, 0], fw: 0.24, deep: true }
     const arc: Omit<Win, 's'> = { w: 2.1, h0: 13.1, h1: 14.9, arch: true, fw: 0.2, bars: [2, 1] }
     for (const m of [-1, 1]) {
       const X = (v: number) => m * v, W2 = (a: XY, b: XY, z0: number, z1: number, w: Win[] = [], p = O): Face => (m > 0 ? wall(p, a, b, z0, z1, w) : wall(p, [-b[0], b[1]], [-a[0], a[1]], z0, z1, w.map((v) => ({ ...v, s: hyp(b[0] - a[0], b[1] - a[1]) - v.s }))))
@@ -329,11 +337,11 @@ function build(detail: boolean) {
         fbox(P, F, 0, F.L, FLOOR - 0.22, FLOOR, 0, 1.1, 'k')
         railing(P, m > 0 ? [[HW + 1.05, 0.2], [HW + 1.05, D + 1.05], [PV + 0.3, D + 1.05]] : [[-PV - 0.3, D + 1.05], [-HW - 1.05, D + 1.05], [-HW - 1.05, 0.2]], FLOOR)
         const Fx = face([X(HW), 0], [X(HW), D]); fbox(P, Fx, 0, D, FLOOR - 0.22, FLOOR, m > 0 ? 0 : -1.1, m > 0 ? 1.1 : 0, '')
-        if (detail) for (let i = 0; i < 6; i++) fbox(O, F, 1.5 + i * 2.15, 1.85 + i * 2.15, FLOOR - 0.85, FLOOR - 0.22, 0, 0.8, 'kt')
+        if (detail) for (let i = 0; i < 6; i++) fbox(O, F, S1(F, 1.675 + i * 2.15) - 0.175, S1(F, 1.675 + i * 2.15) + 0.175, FLOOR - 0.85, FLOOR - 0.22, 0, 0.8, 'kt')
       }
     }
     // centre: garden wall behind the portico and beside it
-    const side: Omit<Win, 's'> = { ...door, w: 1.4, h0: 9.1, h1: 11.4 }
+    const side: Omit<Win, 's'> = { ...door, sill: true, w: 1.4, h0: 9.1, h1: 11.4 }
     const Fc = face([-C0, GY], [C0, GY])
     for (const x of [-C0, PX]) wall(P, [x, GY], [x + 7, GY], 0, zc, [...list(x < 0 ? [2, 4.7] : [2.3, 5], side), ...list(x < 0 ? [2, 4.7] : [2.3, 5], { ...up, w: 1.3, frame: O })])
     wall(O, [-PX, GY], [PX, GY], 0, zc, [...list([2.7, 9.9], { ...door, arch: true, w: 1.7, h1: 12, frame: P }), { ...door, s: PX, arch: true, w: 2, h1: 12.5, frame: P }, ...list([2.7, 6.3, 9.9], { ...up, w: 1.3, h0: 13.5, frame: P })])
@@ -396,17 +404,17 @@ function build(detail: boolean) {
     const PF: XY[] = detail ? [[0, z], [1.3, 17.9], [2.4, 19.2], [3.1, 20.6], [3.5, 22.3]] : [[0, z], [1.8, 18.3], [3.1, 20.6], [3.5, 22.3]]
     rings(S, sk(C0 + e, GY - e, DC + e, PF), null)
     rings(P, [[-C0 - e + 3.5, C0 + e - 3.5, GY - e + 3.5, DC + e - 3.5, 22.28], [-C0 - e + 3.25, C0 + e - 3.25, GY - e + 3.25, DC + e - 3.25, 22.36], [-C0 - e + 3.25, C0 + e - 3.25, GY - e + 3.25, DC + e - 3.25, 22.52]].filter((_, i) => detail || i !== 1) as Box[], null)
-    rings(S, sweep([-C0 - e + 3.2, C0 + e - 3.2, GY - e + 3.2, DC + e - 3.2, 22.5], [-8, 8, 3.75, 3.95, 25.4], 0.45, detail ? 4 : 2))
+    rings(S, sweep([-C0 - e + 3.25, C0 + e - 3.25, GY - e + 3.25, DC + e - 3.25, 22.52], [-8, 8, 3.75, 3.95, 25.4], 0.45, detail ? 4 : 2))
     // portico wing with its own two stages
     const pk = (i: number, h: number): Box => [-PX - e + i, PX + e - i, PY - e + i, 6, h]
     rings(S, (detail ? [[0, z], [1.1, 17.6], [1.9, 18.7], [2.4, 19.9], [2.7, 21.2]] : [[0, z], [1.5, 18.1], [2.7, 21.2]]).map(([i, h]) => pk(i, h)), null, 'sew')
     if (detail) rings(P, [pk(2.7, 21.18), pk(2.5, 21.26), pk(2.5, 21.4)].filter((_, i) => detail || i !== 1), null, 'sew')
-    const a = detail ? pk(2.45, 21.38) : pk(2.7, 21.2); rings(S, sweep(a, [-0.05, 0.05, -2.2, 6, 23.3], 0.35, detail ? 4 : 2), null, 'sew')
+    const a = detail ? pk(2.5, 21.4) : pk(2.7, 21.2); rings(S, sweep(a, [0, 0, -2.2, 6, 23.3], 0.35, detail ? 4 : 2), null, 'sew')
     // skirt dormers: five to the river, two on the garden slope, two on the portico wing, one per end
     const yi = (h: number) => { for (let k = 1; k < PF.length; k++) if (h <= PF[k][1]) return PF[k - 1][0] + ((h - PF[k - 1][1]) / (PF[k][1] - PF[k - 1][1])) * (PF[k][0] - PF[k - 1][0]); return 3.5 }
     const i = yi(18.7) - 0.4
     for (const x of [-9.8, -4.6, 0, 4.6, 9.8]) dormer(x, DC + e - i, 'n', 18.6, 1.75, 1.65, 2.6, { tip: O })
-    for (const m of [-1, 1]) { dormer(m * 10, GY - e + i, 's', 18.6, 1.75, 1.65, 2.6, { tip: O }); dormer(m * 2.9, PY - e + 1.7, 's', 18.3, 1.75, 1.6, 2.6, { tip: O }); if (detail) dormer(m * (PX + e - 1.95), -5.2, m > 0 ? 'e' : 'w', 18.4, 1.5, 1.5, 2.4, { tip: O }); if (detail) dormer(m * (C0 + e - i), 3.85, m > 0 ? 'e' : 'w', 18.6, 1.75, 1.65, 2.6, { tip: O }) }
+    for (const m of [-1, 1]) { dormer(m * 10, GY - e + i, 's', 18.6, 1.75, 1.65, 2.6, { tip: O }); dormer(m * 2.9, PY - e + 1.7, 's', 18.3, 1.75, 1.6, 2.6, { tip: O }); if (detail) dormer(m * (PX + e - 1.8), -5.2, m > 0 ? 'e' : 'w', 18.4, 1.5, 1.5, 2.4, { tip: O }); if (detail) dormer(m * (C0 + e - i), 3.85, m > 0 ? 'e' : 'w', 18.6, 1.75, 1.65, 2.6, { tip: O }) }
     for (const m of [-1, 1]) lantern(m * 7.2, 3.85, 24.7, 27.6, 0.62, { tip: O, spike: 1.6 })
     lantern(0, 3.85, 24.9, 28.6, 0.8, { tip: O, onion: true, spike: 2.2 })
     if (detail) {
@@ -419,7 +427,7 @@ function build(detail: boolean) {
   function parkTerrace() {
     const y0 = 9.4, y1 = 13.2
     prism(P, rect(-30, 30, y0, y1), 0, FLOOR - 0.06)
-    if (detail) K.run(S, [[30, y0], [30, y1], [-30, y1], [-30, y0]], [[0.05, FLOOR - 0.24], [0.14, FLOOR - 0.2], [0.14, FLOOR - 0.03], [-0.3, FLOOR]], { ends: false })
+    if (detail) K.run(S, [[30, y0], [30, y1], [-30, y1], [-30, y0]], [[-0.02, FLOOR - 0.24], [0.14, FLOOR - 0.2], [0.14, FLOOR - 0.03], [-0.3, FLOOR]], { ends: false })
     const n = detail ? 4 : 1
     for (let k = 1; k <= n; k++) prism(P, rect(-7 - k * 0.1, 7 + k * 0.1, y1 + (k - 1) * (1.4 / n), y1 + k * (1.4 / n)), 0, FLOOR - 0.06 - k * (0.75 / (n + 1)))
     for (const m of [-1, 1]) {
@@ -457,10 +465,10 @@ function build(detail: boolean) {
         poly(P, [[m * x0, y1, k ? z - r : 0], [m * x0, y2, k ? z - r : 0], [m * x0, y2, z], [m * x0, y1, z]], [-m, 0, 0])
       }
       // railings: round the landing, down the flight, along the deck
-      railing(P, M([[X - 0.15, y0], ...corner.map(([x, y]): XY => [x - 0.12, y - 0.12]), [xe, y2 - 0.12]]).filter((p, i, a) => !i || hyp(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 0.02), FLOOR, 0.95)
+      railing(P, M([[X - 0.15, y0], ...corner.map(([x, y]): XY => [x - 0.12, y - 0.12])]).filter((p, i, a) => !i || hyp(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 0.02), FLOOR, 0.95, { ends: true })
       const za = FLOOR + 0.3, zb = PLAZA + 0.35, R = face(m > 0 ? [xe, y2] : [-xe, y2], m > 0 ? [xs, y2] : [-xs, y2])
-      const band = (a: number, b: number) => { for (const g of [1, -1]) poly(P, [R.P(0, za + a, 0.02 * g), R.P(L, zb + a, 0.02 * g), R.P(L, zb + b, 0.02 * g), R.P(0, za + b, 0.02 * g)], [0, g * (m > 0 ? R.N[1] : R.N[1]), 0]) }
-      if (detail) { band(0.72, 0.85); band(0.02, 0.1); for (let k = 0; k <= 16; k++) { const q = Math.min(L - 0.06, Math.max(0.06, (L * k) / 16)), h = za + ((zb - za) * q) / L; for (const g of [1, -1]) fpoly(P, R, rectShape(q, k % 4 ? 0.1 : 0.14, h, h + 0.78), 0.03 * g, g) } } else band(-0.05, 0.75)
+      const band = (a: number, b: number) => { for (const g of [1, -1]) poly(P, [R.P(0, za + a), R.P(L, zb + a), R.P(L, zb + b), R.P(0, za + b)], [0, g * (m > 0 ? R.N[1] : R.N[1]), 0]) }
+      if (detail) { band(0.72, 0.85); band(0.02, 0.1); for (let k = 0; k <= 16; k++) { const q = Math.min(L - 0.06, Math.max(0.06, (L * k) / 16)), h = za + ((zb - za) * q) / L; for (const g of [1, -1]) fpoly(P, R, rectShape(q, k % 4 ? 0.1 : 0.14, h, h + 0.78), 0, g) } } else band(-0.05, 0.75)
     }
     // dark balustrade blocks and white iron between them over the arches
     railing(P, [[xe, y1 - 0.15], [-xe, y1 - 0.15]], FLOOR, 0.95)
@@ -474,7 +482,7 @@ function build(detail: boolean) {
       const q = detail ? l : l.filter((_, i) => i % 2 === 0), ln = flip ? [...q].reverse() : q
       if (!detail) { K.run(P, ln, [[0.5, 0], [0.5, 4.05], [-0.5, 4.05], [-0.5, 0]]); K.run(S, ln, [[0.5, 4.05], [0.5, zt], [-0.5, zt], [-0.5, 4.05]]); continue }
       K.run(P, ln, [[0.45, 0], [0.45, 4.01], [-0.45, 4.01], [-0.45, 0]])
-      K.run(S, ln, [[-0.45, 4.01], [0.45, 4.01], [0.72, 4.2], [0.52, 4.4], [0.52, zt - 0.22], [0.66, zt - 0.18], [0.62, zt], [-0.6, zt], [-0.52, 4.01]])
+      K.run(S, ln, [[-0.52, 4.01], [0.45, 4.01], [0.72, 4.2], [0.52, 4.4], [0.52, zt - 0.22], [0.66, zt - 0.18], [0.62, zt], [-0.6, zt], [-0.52, 4.01]])
     }
     for (const [x, m] of [[-63.2, 1], [-43.7, -1]] as Array<[number, number]>) {
       const y = -106.4
@@ -528,7 +536,7 @@ function build(detail: boolean) {
     wall(P, [x1, y1], [x0, y1], 0, z1, row(3, 0.6, L - 0.6, { w: 1.4, h0: 9, h1: 11.6, arch: true, back: S, low: false }))
     wall(P, [x0, y1], [x0, y0], 0, z1); wall(P, [x1, y0], [x1, y1], 0, z1)
     cap(P, rect(x0, x1, y0, y1), z1)
-    for (const l of [[[x0, y0], [x1, y0]], [[x1, y1], [x0, y1]]] as XY[][]) { K.run(P, l, [[0, z1 - 0.3], [0.22, z1 - 0.1], [0.22, z1 + 0.12], [-0.3, z1 + 0.12]], { ends: false }); railing(P, offsetLine(l, -0.1), z1 + 0.1, 0.9, { low: false }) }
+    for (const l of [[[x0, y0], [x1, y0]], [[x1, y1], [x0, y1]]] as XY[][]) { K.run(P, l, [[0, z1 - 0.3], [0.22, z1 - 0.1], [0.22, z1 + 0.12], [-0.3, z1 + 0.12], [-0.3, z1 - 0.02]]); railing(P, offsetLine(l, -0.1), z1 + 0.1, 0.9, { low: false }) }
   }
 
   // ===== Neues Palais (Schuricht, 1818-1826) =================================
@@ -543,11 +551,11 @@ function build(detail: boolean) {
     const Fn = wall(P, [XC, y1], [x0, y1], 0, zc, [...list([3.3, 6.6, 9.9], arch), ...list([3.3, 6.6, 9.9], small)])
     wall(P, [x0, y0], [XC, y0], 0, zc); wall(P, [XC, y0], [XC, y1], 0, zc)
     for (const [F, ss] of [[Fg, [0.5, 1.5, 4.62, 7.68, 10.8, 11.8]], [Fn, [0.6, 1.6, 4.95, 8.25, 11.6, 12.7]]] as Array<[Face, number[]]>) {
-      if (detail) fbox(P, F, 0, F.L, 5, FLOOR - 0.02, 0, 0.75, 'kb')
+      if (detail) fbox(P, F, 0, F.L, 0, FLOOR - 0.02, 0, 0.9, 'kb')
       for (const s of paired(ss)) half3(P, F, s, 0.32, 0.42, FLOOR - 0.02, zc - 0.2, 0.9)
     }
     const rp = rect(x0, XC, y0, y1)
-    K.run(P, rp, detail ? [[0, zc - 0.22], [0.78, zc - 0.2], [0.82, zc + 0.02], [0.4, zc + 0.08]] : [[0.3, zc - 0.3], [0.3, zc + 0.27]], { closed: true })
+    K.run(P, rp, detail ? [[0, zc - 0.22], [0.94, zc - 0.2], [0.98, zc + 0.02], [0.33, zc + 0.12]] : [[0.3, zc - 0.3], [0.3, zc + 0.27]], { closed: true })
     cove(P, offsetLine(rp, detail ? 0.35 : 0, true), zc, ze, detail ? 1.05 : 1.4, { closed: true }); gutter(S, rp, ze, 1.4)
     const n = detail ? 5 : 3, e = 1.4 + OUT
     const PT: Box = [39.6, 44, 33.6, 37.7, 23.7]
@@ -564,13 +572,13 @@ function build(detail: boolean) {
     // low range between the hall and the pavilion
     const xr = 36.2, ya = 12.2
     const F1 = wall(P, [xr, y0], [xr, ya], 0, 14.6, row(5, 0.6, 17, arch))
-    if (detail) fbox(P, F1, 0, F1.L, 6.5, FLOOR, 0, 0.25, 'kb')
+    if (detail) fbox(P, F1, 0, F1.L, 0, FLOOR, 0, 0.25, 'kb')
     const W2: Omit<Win, 's'> = { w: 1.3, h0: 9.35, h1: 11.7, bars: [1, 1], frame: P, fw: 0.16, hood: 0.35 }, W1: Omit<Win, 's'> = { w: 1.3, h0: 6.2, h1: 7.6, bars: [1, 0], frame: null, low: false }
     const two = (k: number, a: number, b: number) => [...row(k, a, b, W2), ...row(k, a, b, W1)]
     /** Court and outer fronts: plinth, jointed ground floor, sandstone band, cornice. */
     const dress = (F: Face, z: number, door?: [number, number]) => {
       if (detail) {
-        for (const [a, b] of door ? [[0, door[0]], [door[1], F.L]] : [[0, F.L]]) fbox(P, F, a, b, 4, 5.7, 0, 0.16, 'kb'); fbox(P, F, 0, F.L, 8.0, 8.65, 0, 0.1, 'k')
+        for (const [a, b] of door ? [[0, door[0]], [door[1], F.L]] : [[0, F.L]]) fbox(P, F, a, b, 0, 5.7, 0, 0.16, 'kb'); fbox(P, F, 0, F.L, 8.0, 8.65, 0, 0.1, 'k')
           K.run(P, [[F.a[0], F.a[1]], [F.b[0], F.b[1]]], [[0, z - 1.4], [0.12, z - 1.36], [0.12, z - 1.2], [0, z - 1.16]])
       } else { panel(P, F, F.L / 2, F.L, 8, 8.65) }
     }
@@ -589,19 +597,21 @@ function build(detail: boolean) {
       const c = 11.4, sA = [-5.8, -2.9, 0, 2.9, 5.8].map((v) => c + v), F = wall(P, [xb, ym], [xa, ym], 0, zh, [...list(sA, { w: 1.75, h0: 9, h1: 12.9, arch: true, bars: [2, 4], frame: P, fw: 0.14 }), ...row(7, 0.6, 22.2, W1).filter((_, i) => i !== 3), { s: c, w: 2.3, h0: COURT, h1: 7.9, back: S, frame: P, fw: 0.3, bars: [0, 0] }])
       dress(F, zh, [9.9, 12.9])
       for (const s of sA) for (const g of [-1, 1]) panel(S, F, s + g * 1.2, 0.5, 9, 12.6, 0.1)
-      if (detail) { K.run(P, [F.P(2.6, 0), F.P(20.2, 0)].map((p) => [p[0], p[1]]) as XY[], [[0, 14], [0.2, 14.1], [0.35, 14.35], [0, 14.42]]); for (const g of [-1, 1]) column(P, ...(F.P(c + g * 1.6, 0, 0.45).slice(0, 2) as [number, number]), 0.3, COURT - 0.5, 8, { n: 6, closed: true }) }
+      if (detail) { K.run(P, [F.P(2.6, 0), F.P(20.2, 0)].map((p) => [p[0], p[1]]) as XY[], [[0, 14], [0.2, 14.1], [0.35, 14.35], [0, 14.42]]); for (const g of [-1, 1]) { const [x, y] = F.P(c + g * 1.6, 0, 0.45); column(P, x, y, 0.3, COURT - 0.5, 8, { n: 6, closed: true }); foot(P, x, y, 0.3, COURT - 0.5, 6) } }
     } else dress(wall(P, [xb, ym], [xa, ym], 0, zh, mid), zh, [10.1, 12.7])
     for (const [x, d] of [[xa, -1], [xb, 1]] as XY[]) { wall(P, d < 0 ? [x, ym] : [x, yn], d < 0 ? [x, yn] : [x, ym], 0, zh) }
     // eaves and roofs
-    const eave = (l: XY[], z: number, closed = false) => { K.run(P, l, detail ? [[0, z - 0.75], [0.12, z - 0.6], [0.35, z - 0.2], [0.95, z - 0.02]] : [[0, z - 0.7], [0.95, z - 0.02]], { closed, ends: false }); gutter(S, l, z, 0.95, closed) }
+    const eave = (l: XY[], z: number, closed = false) => { K.run(P, l, detail ? [[0, z - 0.75], [0.12, z - 0.6], [0.35, z - 0.2], [0.95, z]] : [[0, z - 0.7], [0.95, z]], { closed, ends: false }); gutter(S, l, z, 0.95, closed) }
     eave([[XC, 10], [XC, RI], [xa, RI]], zl); eave([[xa, RY], [XC, RY]], zl); eave([[xb, RI], [xz, RI], [xz, RY], [xb, RY]], zl); eave(rect(xa, xb, yn, ym), zh, true); eave([[xr, y0], [xr, ya]], 14.6)
     const g = 0.95 + OUT, m = detail ? 4 : 2, zr = 19.75
     rings(S, sweep([XC, xa, RI - g, RY + g, zl + LIP], [XC, xa, 34.3, 35.4, zr], 0.3, m), S, 'sn')
     // where it dies into the taller roofs only its upper part runs on, clear of their walls
     for (const [a, b, p] of [[44, XC, 0.3], [xa, 74, 0.3], [84, xb, 0.35]]) rings(S, sweep([a, b, RI - g, RY + g, zl + LIP], [a, b, 34.3, 35.4, zr], p, m - 1, 1 / m), S, 'sn')
+    // the eaves stand out past the middle pavilion's walls: close their ends beside it
+    if (detail) for (const [x, u] of [[xa, 1], [xb, -1]] as XY[]) for (const [y, q] of [[RI - g, 1], [RY + g, -1]] as XY[]) poly(P, [[x, y, zl + LIP], [x, y + 0.6 * q, zl + LIP + 0.28], [x, y + 0.6 * q, zl - 0.16], [x, y + 0.14 * q, zl]], [u, 0, 0])
     rings(S, sweep([xb, xz + g, RI - g, RY + g, zl + LIP], [xb, 104, 34.3, 35.4, zr], 0.35, m), S, 'sne')
     rings(S, sweep([XC - 0.4, XC + g, 8, 38, zl + LIP], [42.9, 42.95, 8, 38, zr], 0.3, m), null, 'e')
-    rings(S, sweep([xr - g, xr + 1, 8, 32, 14.6 + LIP], [42.4, 42.9, 8, 32, zr], 0.3, m), S, 'w')
+    rings(S, sweep([xr - g, xr + 1, 8, 38, 14.6 + LIP], [42.4, 42.95, 8, 38, zr], 0.3, m), S, 'w')
     rings(S, sweep([xa - g, xb + g, yn - g, ym + g, zh + LIP], [73.6, 84.2, 34, 35.6, 22.75], 0.5, detail ? 5 : 3))
     const sl = (y: number, top: number, z0: number, z1: number, p: number, z: number) => y + (top - y) * inset(z0, z1, p, z)
     const dy = sl(RI - g, 34.3, zl + LIP, zr, 0.3, 16.5), dz = sl(RY + g, 35.4, zl + LIP, zr, 0.3, 16.5)
@@ -618,13 +628,13 @@ function build(detail: boolean) {
     if (north) { // the chapel's copper belfry
       const bx = 78.9, by = 36.4
       prism(C, rect(bx - 1.5, bx + 1.5, by - 1.5, by + 1.5), 20.4, 23.2)
-      rings(C, [[bx - 1.75, bx + 1.75, by - 1.75, by + 1.75, 23.1], [bx - 1.3, bx + 1.3, by - 1.3, by + 1.3, 23.5]])
+      rings(C, [[bx - 1.45, bx + 1.45, by - 1.45, by + 1.45, 22.95], [bx - 1.75, bx + 1.75, by - 1.75, by + 1.75, 23.1], [bx - 1.3, bx + 1.3, by - 1.3, by + 1.3, 23.5]])
       prism(S, rect(bx - 1.15, bx + 1.15, by - 1.15, by + 1.15), 23.4, 25.7)
       if (detail) for (const F of [face([bx - 1.15, by - 1.15], [bx + 1.15, by - 1.15]), face([bx + 1.15, by - 1.15], [bx + 1.15, by + 1.15]), face([bx + 1.15, by + 1.15], [bx - 1.15, by + 1.15]), face([bx - 1.15, by + 1.15], [bx - 1.15, by - 1.15])]) { for (const s of [0.18, 2.12]) fbox(C, F, s - 0.18, s + 0.18, 23.4, 25.7, 0, 0.1, 'ktb'); ring(C, F, archShape(1.15, 1.2, 23.75, 24.9, 6), archShape(1.15, 1.5, 23.6, 24.9, 6), 0.08) }
       lathe(C, bx, by, [[2.05, 25.6], [2, 25.75], [1.25, 26.25], [1.05, 26.8], [0.4, 27.3], [0.1, 27.9]], detail ? 8 : 4, { ph: Math.PI / 4, bottom: true })
       fbox(O, face([bx - 0.05, by], [bx + 0.05, by]), 0, 0.1, 27.8, 28.9, -0.05, 0.05); fbox(O, face([bx - 0.32, by], [bx + 0.32, by]), 0, 0.64, 28.35, 28.48, -0.05, 0.05)
     } else { // small copper cupola on the south wing
-      rings(C, sweep([77.7, 80.1, 33.6, 36, 22.7], [78.5, 79.3, 34.4, 35.2, 23.9], 0.5, detail ? 3 : 1)); prism(S, rect(78.45, 79.35, 34.35, 35.25), 23.8, 24.4); lathe(C, 78.9, 34.8, [[0.95, 24.35], [0.4, 24.8], [0.06, 25.3], [0, 26.2]], 4, { ph: Math.PI / 4, bottom: true })
+      rings(C, [[77.7, 80.1, 33.6, 36, 21.4], ...sweep([77.7, 80.1, 33.6, 36, 22.7], [78.5, 79.3, 34.4, 35.2, 23.9], 0.5, detail ? 3 : 1)]); prism(S, rect(78.45, 79.35, 34.35, 35.25), 23.8, 24.4); lathe(C, 78.9, 34.8, [[0.95, 24.35], [0.4, 24.8], [0.06, 25.3], [0, 26.2]], 4, { ph: Math.PI / 4, bottom: true })
     }
   }
   /** The domed hall's block between the halves. */
@@ -635,21 +645,21 @@ function build(detail: boolean) {
     const F = wall(P, [x0, HY], [x0, -HY], 0, zc, list(bays.map((v) => v + HY), arch))
     for (const m of [-1, 1]) wall(P, m > 0 ? [51, HY] : [x0, -HY], m > 0 ? [x0, HY] : [51, -HY], 0, zc)
     for (const y of [-11.95, ...(detail ? [-10.75, 10.75] : []), -7.62, -4.57, -1.52, 1.52, 4.57, 7.62, 11.95]) half3(P, F, HY - y, 0.5, 0.45, FLOOR - 0.02, zc - 0.2, 0.95)
-    if (detail) for (const m of [-1, 1]) column(P, x0 + 1, m * (HY + 0.3), 0.45, FLOOR - 0.02, zc - 0.2, { n: detail ? 8 : 5, capH: 0.95 })
+    if (detail) for (const m of [-1, 1]) { column(P, x0 + 1, m * (HY + 0.3), 0.45, FLOOR - 0.02, zc - 0.2, { n: 8, capH: 0.95, closed: true }); foot(P, x0 + 1, m * (HY + 0.3), 0.45, FLOOR - 0.02, 8) }
     if (detail) for (const b of bays) ring(P, F, archShape(HY - b, 0.7, 13.8, 14, 6), archShape(HY - b, 1, 13.66, 14, 6), 0.06)
     prism(P, rect(x0 - 1.15, x0, -HY - 0.8, HY + 0.8), 0, FLOOR - 0.02)
     const ns = detail ? 5 : 1
     for (let k = 1; k <= ns; k++) prism(P, rect(x0 - 1.15 - k * (1.9 / ns), x0 - 1.15 - (k - 1) * (1.9 / ns), -HY + 0.4, HY - 0.4), 0, FLOOR - (k * 0.8) / (ns + 1))
     // entablature, then the attic with its two windows and the clock turret
     const l: XY[] = [[51, HY], [x0 - 0.3, HY], [x0 - 0.3, -HY], [51, -HY]]
-    K.run(P, l, detail ? [[-0.3, zc - 0.22], [0.72, zc - 0.2], [0.76, zc + 0.02], [0.3, zc + 0.08]] : [[0.3, zc - 0.3], [0.3, zc + 0.23]], { ends: false })
+    K.run(P, l, detail ? [[-0.3, zc - 0.22], [0.86, zc - 0.2], [0.9, zc + 0.02], [-0.02, zc + 0.12]] : [[0.3, zc - 0.3], [0.3, zc + 0.23]], { ends: detail })
     const all: XY[] = [[x0 - 0.3, -HY], [51, -HY], [51, HY], [x0 - 0.3, HY]]
     cove(P, all, zc - 0.05, ze, 1.2, { closed: true }); gutter(S, all, ze, 1.2)
     // court front: arched saloon windows, relief band, balcony on columns, plain ground floor
     const Fc = wall(P, [51, -HY], [51, HY], 0, zc, [...row(7, 0.9, 24.3, { w: 1.7, h0: 9.3, h1: 12.4, arch: true, bars: [1, 3], frame: P, fw: 0.18 }), ...row(7, 0.9, 24.3, { w: 1.25, h0: 6.2, h1: 7.6, bars: [1, 0], frame: null, low: false }).filter((_, i) => i < 2 || i > 4), ...row(3, 7.7, 17.5, { w: 1.4, h0: COURT, h1: 7.6, back: S, frame: P, bars: [1, 0] })])
-    if (detail) { for (const [a, b] of [[0, 7.6], [17.6, Fc.L]]) fbox(P, Fc, a, b, 4, 5.7, 0, 0.16, 'kb'); fbox(P, Fc, 0, Fc.L, 8, 8.65, 0, 0.1, 'k') } else { panel(P, Fc, Fc.L / 2, Fc.L, 8, 8.65) }
+    if (detail) { for (const [a, b] of [[0, 7.6], [17.6, Fc.L]]) fbox(P, Fc, a, b, 0, 5.7, 0, 0.16, 'kb'); fbox(P, Fc, 0, Fc.L, 8, 8.65, 0, 0.1, 'k') } else { panel(P, Fc, Fc.L / 2, Fc.L, 8, 8.65) }
     panel(T, Fc, Fc.L / 2, 17.5, 14, 14.9, 0.08)
-    fbox(P, Fc, 7.9, 17.3, 8.65, 8.9, 0, 1.6, 'k'); if (detail) for (const s of [8.4, 11.2, 14, 16.8]) column(P, ...(Fc.P(s, 0, 1.25).slice(0, 2) as [number, number]), 0.32, COURT - 0.6, 8.68, { n: 6 })
+    fbox(P, Fc, 7.9, 17.3, 8.65, 8.9, 0, 1.6, 'k'); if (detail) for (const s of [8.4, 11.2, 14, 16.8]) { const [x, y] = Fc.P(s, 0, 1.25); column(P, x, y, 0.32, COURT - 0.6, 8.68, { n: 6 }); foot(P, x, y, 0.32, COURT - 0.6, 6) }
     railing(S, [[51.1, -4.65], [52.5, -4.65], [52.5, 4.65], [51.1, 4.65]], 8.9, 0.9, { low: false })
     const FA = wall(P, [x0 - 0.1, 8.7], [x0 - 0.1, -8.7], ze - 0.2, 21, list([3.2, 14.2], { w: 1.2, h0: 18.7, h1: 20.1, arch: true, frame: P, low: false }))
     for (const m of [-1, 1]) wall(P, m > 0 ? [42, 8.7] : [x0 - 0.1, -8.7], m > 0 ? [x0 - 0.1, 8.7] : [42, -8.7], ze - 0.2, 21)
@@ -686,7 +696,7 @@ function build(detail: boolean) {
     for (const l of [a, [...b].reverse()]) for (let i = 0; i < l.length - 1; i++) {
       const L = hyp(l[i + 1][0] - l[i][0], l[i + 1][1] - l[i][1]), n = Math.max(1, Math.round(L / (detail ? 4 : 5.5)))
       const F = wall(P, l[i], l[i + 1], 0, z1, L < 2.2 ? [] : row(n, 0, L, { w: Math.min(1.7, (L / n) * 0.5), h0: FLOOR + 0.2, h1: 11.5, arch: true, cut: false, bars: [1, 1], frame: P, fw: 0.3 }))
-      if (detail) fbox(P, F, 0, L, 6, FLOOR - 0.1, 0, 0.14, 'kb')
+      if (detail) fbox(P, F, 0, L, 0, FLOOR - 0.1, 0, 0.14, 'kb')
       if (detail) fbox(S, F, 0.05, 1.1, z1 + 0.1, z1 + 1.1, -0.62, -0.08, 'b')
       if (detail) railing(S, [F.P(1.05, 0, -0.35), F.P(L, 0, -0.35)].map((p) => [p[0], p[1]]) as XY[], z1 + 0.12, 0.9)
     }
