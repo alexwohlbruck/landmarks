@@ -1,0 +1,153 @@
+{
+  "id": "dresden-hofkirche",
+  "file": "models/dresden-hofkirche.glb",
+  "detail": "models/dresden-hofkirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-hofkirche.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The Catholic cathedral of Dresden, a baroque sandstone church built from 1739 to 1755, with an open-work bell tower, a high clerestory above lower aisles and 78 statues on its balustrades, tower and walls.",
+  "tags": [
+    "church",
+    "baroque",
+    "cathedral"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "20250409.Views from Hausmannsturm, Dresden.Hofkirche.-011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250409.Views_from_Hausmannsturm,_Dresden.Hofkirche.-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250409.Views from Hausmannsturm, Dresden.Hofkirche.-012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250409.Views_from_Hausmannsturm,_Dresden.Hofkirche.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250409.Views from Hausmannsturm, Dresden.Hofkirche.-014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250409.Views_from_Hausmannsturm,_Dresden.Hofkirche.-014.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250409.Views from Hausmannsturm, Dresden.Hofkirche.-022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250409.Views_from_Hausmannsturm,_Dresden.Hofkirche.-022.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250409.Views from Hausmannsturm, Dresden.Hofkirche.-029.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250409.Views_from_Hausmannsturm,_Dresden.Hofkirche.-029.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250707.Hofkirche (Dresden).-011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250707.Hofkirche_(Dresden).-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250707.Hofkirche (Dresden).-012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250707.Hofkirche_(Dresden).-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20260130.Hofkirche Dresden.-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20260130.Hofkirche_Dresden.-01.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Widok na Katedrę.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Widok_na_Katedr%C4%99.jpg",
+      "author": "Daniel.zolopa",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Widok na Katedrę w Dreźnie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Widok_na_Katedr%C4%99_w_Dre%C5%BAnie.jpg",
+      "author": "Daniel.zolopa",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Katholische Hofkirche (Dresden) 2020-08-01 (01).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Katholische_Hofkirche_(Dresden)_2020-08-01_(01).jpg",
+      "author": "Nakonana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Katholische Hofkirche (Dresden) 2020-08-01 (02).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Katholische_Hofkirche_(Dresden)_2020-08-01_(02).jpg",
+      "author": "Nakonana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Gebäudebrücke zwischen Dresdner Schloss und Hofkirche 2020-08-01 (03).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Geb%C3%A4udebr%C3%BCcke_zwischen_Dresdner_Schloss_und_Hofkirche_2020-08-01_(03).jpg",
+      "author": "Nakonana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden, Katholische Hofkirche -- 2023 -- 9410.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Katholische_Hofkirche_--_2023_--_9410.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "1024 Dresden, Kathedrale-7693.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:1024_Dresden,_Kathedrale-7693.jpg",
+      "author": "Hedwig Storch",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20220602.Night in Dresden.-017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20220602.Night_in_Dresden.-017.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "13-12-17-dresden-nacht-RalfR-27.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:13-12-17-dresden-nacht-RalfR-27.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Katholische Hofkirche, list of statues (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Katholische_Hofkirche",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 14879154",
+      "url": "https://www.openstreetmap.org/way/14879154",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}
