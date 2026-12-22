@@ -240,13 +240,13 @@ export function build(D: boolean): Mats {
   }
   const course = (f: Face, u0: number, u1: number, z: number, d = 0.16, h = 0.26, m: Part = stone) => ledge(m, f, u0, u1, z, d, h)
   /** A long roof body with eased eaves: `sec` is its upper line from one eaves' edge over the ridge to the other, in (d, z) of face f. */
-  const shell = (f: Face, top: XY[], u0: number, u1: number, th: number) => {
+  const shell = (f: Face, top: XY[], u0: number, u1: number, th: number, soffit: XY = [1.1, 1.1]) => { // soffit: how far it runs in from each edge
     const n = top.length
     for (let i = 0; i + 1 < n; i++) { const a = top[i], b = top[i + 1]; slate.quad(at(f, u0, a[1], a[0]), at(f, u1, a[1], a[0]), at(f, u1, b[1], b[0]), at(f, u0, b[1], b[0])) }
     for (const i of [0, n - 1]) { // fascia and soffit
       const a = top[i], s = i ? -1 : 1, q: XY[] = [[a[0], a[1] - th], [a[0], a[1]]], far = i ? -99 : 99
       facing(slate, [at(f, u0, q[0][1], q[0][0]), at(f, u1, q[0][1], q[0][0]), at(f, u1, q[1][1], q[1][0]), at(f, u0, q[1][1], q[1][0])], at(f, 0, a[1], far))
-      facing(slate, [at(f, u0, a[1] - th, a[0]), at(f, u1, a[1] - th, a[0]), at(f, u1, a[1] - th, a[0] - s * 1.1), at(f, u0, a[1] - th, a[0] - s * 1.1)], at(f, 0, -99, a[0]))
+      if (soffit[i ? 1 : 0] > 0) facing(slate, [at(f, u0, a[1] - th, a[0]), at(f, u1, a[1] - th, a[0]), at(f, u1, a[1] - th, a[0] - s * soffit[i ? 1 : 0]), at(f, u0, a[1] - th, a[0] - s * soffit[i ? 1 : 0])], at(f, 0, -99, a[0]))
     }
   }
 
@@ -315,7 +315,9 @@ export function build(D: boolean): Mats {
     stone.quad(at(fW, 8.35, 0, -0.15), at(fW, 8.35, on(8.35) - 0.1, -0.15), at(fW, 8.35, on(8.35) - 0.1), at(fW, 8.35, 0))
     const top: XY[] = [[11.4, ZE], [YK, ZK], [0, ZR], [-YK, ZK], [-11.35, ZE]], x0 = XW - 0.16, x1 = XE + 0.16
     const cut: XY[] = [[8.6, on(8.6)], ...top.slice(2)] // over the turret the slates stop short
-    shell(faceAt(0, 0, S), top, -23.1, x1, 0.28); shell(faceAt(0, 0, S), cut, x0, -23.1, 0.28)
+    // the soffits end just inside the walls: past them they would show from above at the gables' overhang
+    shell(faceAt(0, 0, S), top, -23.1, x1, 0.28, [11.4 + YS, 11.35 - YN])
+    shell(faceAt(0, 0, S), cut, XW, -23.1, 0.28, [0.27, 11.35 - YN]); shell(faceAt(0, 0, S), cut, x0, XW, 0.28, [0, 11.35 - YN])
     // the roof's own thickness over the gables
     for (const [f, d] of [[fW, 0.16], [fE, 0.16]] as [Face, number][]) for (let i = 0; i < (f === fW ? 3 : 4); i++) {
       const flip = f === fW ? 1 : -1, t = f === fW ? cut : top, a = t[i], b = t[i + 1], u = (q: XY) => q[0] * flip
@@ -325,7 +327,7 @@ export function build(D: boolean): Mats {
     }
     for (const [f, s, w, e] of [[fW, -1, YN, 11.35], [fE, 1, YN, 11.35], [fE, -1, -YS, 11.4]] as [Face, number, number, number][]) // the eaves' ends beside the gables
     {
-      const zi = ZE + ((e - w) / (e - YK)) * (ZK - ZE), d = 0.13
+      const zi = ZE + ((e - w) / (e - YK)) * (ZK - ZE), d = 0.16
       facing(slate, [at(f, s * w, ZE - 0.28, d), at(f, s * e, ZE - 0.28, d), at(f, s * e, ZE, d), at(f, s * w, zi, d)], at(f, 0, ZE, 99))
       facing(slate, [at(f, s * w, ZE - 0.28, 0), at(f, s * w, ZE - 0.28, d), at(f, s * w, zi, d), at(f, s * w, zi, 0)], at(f, 0, ZE, 0))
     }

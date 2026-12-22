@@ -458,6 +458,7 @@ export function pinnacle(K: Kit, m: Part, x: number, y: number, deg: number, hw:
   const zk = zt - hw * 1.6
   m.loft([base, post4(x, y, hw * 0.2, deg, zk)])
   m.loft([post4(x, y, hw * 0.2, deg, zk), post4(x, y, hw * 0.62, deg, zk + hw * 0.6), post4(x, y, hw * 0.08, deg, zt)])
+  facing(m, post4(x, y, hw * 1.18, deg, z1 - hw * 0.3), [x, y, z0 - 9]) // underside of the gablets, which stand proud of the shaft
   for (let i = 0; i < 4; i++) { // gablets
     const f = faceAt(x, y, deg + 90 * i), g = hw * 1.18
     const p: XY[] = [[-g, z1 - hw * 0.3], [g, z1 - hw * 0.3], [0, z1 + hw * 1.7]]
@@ -852,7 +853,7 @@ export function build(D: boolean): Mats {
       const st: XY[] = [[1.75, 10.4], [1.2, 14.8], [0.5, 16.6]]
       buttress(K, f, 0, w, st, 17.6, foot)
       if (D) {
-        ledge(stone, shift(f, 0, 1.75), -w / 2 - 0.1, w / 2 + 0.1, 5.0, 0.18, 0.34)
+        ext(stone, shift(f, 0, 1.75), [[-0.05, 4.83], [0.18, 4.83], [0.18, 5.0], [-0.05, 5.17]], -w / 2 - 0.1, w / 2 + 0.1) // closed at the back: it laps over the sides
         ext(stone, f, [[0, 0], [1.95, 0], [1.95, 0.95], [0, 1.2]], -w / 2 - 0.18, w / 2 + 0.18, [0, 3])
       }
       const deg = (Math.atan2(f.ny, f.nx) * 180) / Math.PI, P = (d: number, z0: number, z1: number, zt: number, h: number, u = 0) => { const p = at(f, u, 0, d); pinnacle(K, stone, p[0], p[1], deg, h, z0, z1, zt) }
