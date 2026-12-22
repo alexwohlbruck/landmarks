@@ -1,0 +1,159 @@
+{
+  "id": "dresden-staatskanzlei",
+  "file": "models/dresden-staatskanzlei.glb",
+  "detail": "models/dresden-staatskanzlei.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-staatskanzlei.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Seat of the Saxon State Chancellery on the Neustadt bank of the Elbe in Dresden, built from 1900 to 1904 as a joint ministry building to designs by Edmund Waldow and Heinrich Tscharmann, with long sandstone wings round two courtyards, four mansard-roofed corner pavilions, a river front under a swept gable and a copper-clad central tower that carries a gilded royal crown.",
+  "tags": [
+    "government",
+    "neo-baroque",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap relation 78454",
+      "url": "https://www.openstreetmap.org/relation/78454",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Aerial image of Sächsische Staatskanzlei (view from the southeast)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_S%C3%A4chsische_Staatskanzlei_(view_from_the_southeast).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden Sächsische Staatskanzlei 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_S%C3%A4chsische_Staatskanzlei_01.jpg",
+      "author": "Spike",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, Sächsische Staatskanzlei (April 2024)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_S%C3%A4chsische_Staatskanzlei_(April_2024).jpg",
+      "author": "Romzig",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Dresden-Staatskanzlei-back",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Staatskanzlei-back.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden-Staatskanzlei-side",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Staatskanzlei-side.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden-Kultusministerium",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Kultusministerium.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Sächsische Staatskanzlei Dresden - Turm",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4chsische_Staatskanzlei_Dresden_-_Turm.jpg",
+      "author": "ubahnverleih",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Dresden Gesamtministerium 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Gesamtministerium_1.jpg",
+      "author": "X-Weinzar",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden Gesamtministerium 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Gesamtministerium_2.jpg",
+      "author": "X-Weinzar",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden Gesamtministerium 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Gesamtministerium_3.jpg",
+      "author": "X-Weinzar",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "20140816030DR Dresden-Neustadt Carolaplatz",
+      "url": "https://commons.wikimedia.org/wiki/File:20140816030DR_Dresden-Neustadt_Carolaplatz.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20040422500DR Dresden Forum am Carolaplatz und Staatskanzlei",
+      "url": "https://commons.wikimedia.org/wiki/File:20040422500DR_Dresden_Forum_am_Carolaplatz_und_Staatskanzlei.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Staatskanzlei-Portal",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatskanzlei-Portal.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Staatskanzlei-Detail",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatskanzlei-Detail.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "130123 Staatskanzlei Dresden",
+      "url": "https://commons.wikimedia.org/wiki/File:130123_Staatskanzlei_Dresden.JPG",
+      "author": "HasBS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, Archivstraße 1, Sächsische Staatskanzlei, 17.6.2.40-080466",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Archivstra%C3%9Fe_1,_S%C3%A4chsische_Staatskanzlei,_17.6.2.40-080466.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sächsische Staatskanzlei 01",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4chsische_Staatskanzlei_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Roland Kaiser Concert Dresden 30 July 2016 DSC04633",
+      "url": "https://commons.wikimedia.org/wiki/File:Roland_Kaiser_Concert_Dresden_30_July_2016_DSC04633.jpg",
+      "author": "Redcompote",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Sächsische Staatskanzlei",
+      "url": "https://de.wikipedia.org/wiki/S%C3%A4chsische_Staatskanzlei",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

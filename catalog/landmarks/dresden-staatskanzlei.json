@@ -1,0 +1,15 @@
+{
+  "id": "dresden-staatskanzlei",
+  "name": "Sächsische Staatskanzlei",
+  "model": "dresden-staatskanzlei",
+  "place": "dresden",
+  "wikidata": "Q882821",
+  "lng": 13.7483,
+  "lat": 51.0570363,
+  "bearing": 338.66,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/78454"
+  ]
+}
