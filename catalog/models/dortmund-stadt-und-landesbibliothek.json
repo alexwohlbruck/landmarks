@@ -1,0 +1,148 @@
+{
+  "id": "dortmund-stadt-und-landesbibliothek",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "contemporary",
+    "glass",
+    "sandstone"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "City and state library by Mario Botta, opened in 1999: a leaning glass half-cone in front of a long red sandstone slab, joined to it by a glazed bridge.",
+  "detail": "models/dortmund-stadt-und-landesbibliothek.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund - Stadt- und Landesbibliothek.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Stadt-_und_Landesbibliothek.jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund - Stadt- und Landesbibliothek (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Stadt-_und_Landesbibliothek_(1).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund Stadt- und Landesbibliothek.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Stadt-_und_Landesbibliothek.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dortmund-Bibliothek-1-Asio.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Bibliothek-1-Asio.JPG",
+      "author": "Asio otus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Bibliothek-2-Asio.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Bibliothek-2-Asio.JPG",
+      "author": "Asio otus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund landesbibliothek.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_landesbibliothek.jpg",
+      "author": "Klaus Graf",
+      "license": "CC0"
+    },
+    {
+      "title": "Max-von-der-Grün-Platz in Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Max-von-der-Gr%C3%BCn-Platz_in_Dortmund.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schauraum comic + cartoon, Dortmund 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schauraum_comic_%2B_cartoon,_Dortmund_03.jpg",
+      "author": "Joehawkins",
+      "license": "CC0"
+    },
+    {
+      "title": "Stadtbibliothek Dortmund (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Dortmund_(1).jpg",
+      "author": "Immanuel Giel",
+      "license": "CC0"
+    },
+    {
+      "title": "Stadtbibliothek Dortmund (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Dortmund_(4).jpg",
+      "author": "Immanuel Giel",
+      "license": "CC0"
+    },
+    {
+      "title": "StLB Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:StLB_Dortmund.jpg",
+      "author": "Stadt- und Landesbibliothek Dortmund (uploaded by Nigredo)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Biblitohek-0013-entzerrt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biblitohek-0013-entzerrt.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Biblitohek-0016.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biblitohek-0016.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Biblitohek-0017.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biblitohek-0017.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Dortmund-Innenstadt Bibliothek und RWE Tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Innenstadt_Bibliothek_und_RWE_Tower.jpg",
+      "author": "grafkoks2002",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mit Wikipedia unterwegs Dortmund 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mit_Wikipedia_unterwegs_Dortmund_01.jpg",
+      "author": "Itti",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Platz der Deutschen Einheit.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Platz_der_Deutschen_Einheit.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/1020283783",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    }
+  ],
+  "file": "models/dortmund-stadt-und-landesbibliothek.glb",
+  "source": "generators/dortmund-stadt-und-landesbibliothek.ts"
+}

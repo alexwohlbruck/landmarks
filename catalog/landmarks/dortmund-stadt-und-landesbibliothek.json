@@ -1,0 +1,26 @@
+{
+  "id": "dortmund-stadt-und-landesbibliothek",
+  "name": "Stadt- und Landesbibliothek",
+  "model": "dortmund-stadt-und-landesbibliothek",
+  "place": "dortmund",
+  "lng": 7.46088,
+  "lat": 51.51659,
+  "bearing": 348,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2326332",
+  "replaces": [
+    "way/1020283783",
+    "way/155858523",
+    "way/1344685086",
+    "way/1344685087",
+    "way/1344685088",
+    "way/699177233",
+    "way/699177234",
+    "way/699177235",
+    "way/699177236",
+    "way/699177237",
+    "way/699177238",
+    "way/699177239"
+  ]
+}
