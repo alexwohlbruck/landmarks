@@ -49,7 +49,7 @@
  * is level. At 4 m the terrace stays clear of the hump and the quay walls
  * show as they do from the water; the stair at the tip is under the drawn
  * ground there. The square before the doors is too low in the map for them:
- * its first 2.4 m are drawn as a landing with a railing, an addition, reached
+ * its first metre is drawn as a landing with a railing, an addition (it stops short of the mapped chestnut at x -15.7, y 3.5), reached
  * by the real NW stair, which here runs down to the drawn ground.
  *
  * Night: uplights at the foot of the walls and on the first-floor ledges, as
@@ -283,7 +283,7 @@ function build(detail: boolean) {
       for (const h of tran) flat(render, [[inn[0][0], h - 0.04], [inn[1][0], h - 0.04], [inn[1][0], h + 0.04], [inn[0][0], h + 0.04]], d)
     }
     /** A blind panel: rendered, set back in the brickwork. */
-    const blind = (q: Open, part: Part = render, depth = 0.09, jamb: Part = brick) => { if (!detail) return flat(part, outline(q), 0.12); reveal(jamb, q, depth); flat(part, outline(q), -depth) }
+    const blind = (q: Open, part: Part = render, depth = 0.09, jamb: Part = brick) => { if (!detail) return flat(part, outline(q), L < 3 ? 0.06 : 0.12); reveal(jamb, q, depth); flat(part, outline(q), -depth) }
     /** A round window or dial standing on the wall as stepped discs. */
     function disc(part: Part, s: number, h: number, r: number, d: number, from = 0) {
       const n = detail ? 16 : 8, c = Array.from({ length: n }, (_, i): SH => [s + r * Math.cos((2 * Math.PI * i) / n), h + r * Math.sin((2 * Math.PI * i) / n)])
@@ -559,7 +559,7 @@ function build(detail: boolean) {
   function chimney(x: number, y: number, dx: number, dy: number, h0: number, w0: number, w1: number, h1: number) {
     const r = (g: number) => rect(x - dx / 2 - g, x + dx / 2 + g, y - dy / 2 - g, y + dy / 2 + g)
     prism(brick, r(0), h0, w0, null); prism(render, r(0), w0, w1, null); prism(brick, r(0), w1, h1 - 0.14, null); prism(brick, r(0.06), h1 - 0.14, h1, brick, true)
-    if (detail) { prism(brick, r(0.05), w1 - 0.02, w1 + 0.1, brick, true); for (let h = h0 + 0.3; h < w0 - 0.2; h += 0.24) prism(red, r(0.04), h, h + 0.1, null) }
+    if (detail) { prism(brick, r(0.05), w1 - 0.02, w1 + 0.1, brick, true); for (let h = h0 + 0.3; h < w0 - 0.2; h += 0.24) prism(red, r(0.04), h, h + 0.1, red, true) }
   }
   chimney(-8.75, -3.75, 0.62, 1.45, 14.4, 17.86, 18.74, 19.12)
   chimney(-8.75, 3.2, 0.62, 1.4, 14.4, 17.86, 18.74, 19.12)
@@ -628,7 +628,7 @@ function build(detail: boolean) {
   }
 
   // ===== The quay, the landing before the doors and the stair at the NW corner ==
-  const LX = -16.55, BY = -7.78, BX = 24.5
+  const LX = -15.1, BY = -7.78, BX = 24.5
   const quayWall = (a: XY, b: XY, h1 = 0) => face(a, b).wall([[-LIFT, h1 - 0.07, brick], [h1 - 0.07, h1, brick]]) // the top strip keeps the floodlight off the wall below
   {
     quayWall([LX, -6.6], SW); quayWall(SW, SE); quayWall(SE, [11.88, -7.41]); quayWall([11.88, -7.41], [BX, BY])
