@@ -30,19 +30,20 @@
  * What makes it the Laeiszhalle, and how each is drawn
  * 1. The front pavilion on the Johannes-Brahms-Platz: three tall
  *    round-headed windows with cartouche oculi, a sandstone entablature and
- *    attic balustrade, the curved cartouche gable with the copper putti and
- *    lyre, and its tall slate pavilion roof (a mansard with copper eye
+ *    attic balustrade, the bell-shaped cartouche gable with two volutes and
+ *    the copper putti and lyre, and its tall slate pavilion roof (a mansard with copper eye
  *    dormers under a steep pyramid with one eye dormer) crowned by a square
  *    copper lantern with a railing and a flagpole.
  * 2. The two quarter-round bays either side of it, lower, with a balcony on
  *    iron brackets, round-headed windows and a balustrade, and the iron and
- *    glass canopy over the three main doors.
+ *    glass canopy over the three main doors, hung on scrolled brackets.
  * 3. Deep red-brown brick against light sandstone, grey slate, and the green
  *    copper of the curbs, ridges, dormers and lanterns.
  * 4. The great hall's long mansard roof with its row of copper-framed
  *    dormers, the iron cresting round its flat top, the copper lanterns on
- *    the top's four corners and the big glass skylight; segmental gables
- *    with copper coping on the corner pavilions; small copper turrets on the
+ *    the top's four corners and the big glass skylight; on the corner
+ *    pavilions bell gables in a stone moulding under copper, each before a
+ *    small mansard of its own with a finial; small copper turrets on the
  *    bays' outer corners.
  * 5. The Kleine Halle block: mansard roofs with dormers, the domed bay with
  *    its bell-shaped slate roof and copper lantern on the Gorch-Fock-Wall,
@@ -87,7 +88,8 @@
  *     https://commons.wikimedia.org/wiki/File:Hh-musikhalle.jpg
  *   "Laeiszhalle Hamburg -- Außenansicht bei Tage", Misburg3014, CC BY-SA 3.0 (the Gorch-Fock-Wall side from the west)
  *     https://commons.wikimedia.org/wiki/File:Laeiszhalle_Hamburg_--_Au%C3%9Fenansicht_bei_Tage.JPG
- *   "Laeiszhalle Ansicht Gorch-Fock-Wall" and (2) to (7), Pauli-Pirat, CC BY-SA 4.0 (the Gorch-Fock-Wall side, 2016)
+ *   "Laeiszhalle Ansicht Gorch-Fock-Wall" and (2) to (7), Pauli-Pirat, CC BY-SA 4.0 (the Gorch-Fock-Wall side, 2016);
+ *   "Eingangsdetail Laeiszhalle", Pauli-Pirat, CC BY-SA 4.0 (the front canopy's wall brackets)
  *     https://commons.wikimedia.org/wiki/File:Laeiszhalle_Ansicht_Gorch-Fock-Wall.jpg
  *     https://commons.wikimedia.org/wiki/File:Laeiszhalle_Ansicht_Gorch-Fock-Wall_(3).JPG
  *     https://commons.wikimedia.org/wiki/File:Laeiszhalle_Ansicht_Gorch-Fock-Wall_(5).jpg
@@ -115,8 +117,8 @@
  *   hall long sides (".3.ajb"): plinth band 2.0, ground windows 2.5-4.7,
  *   string course 4.9-5.25, upper windows 5.6-9.0, cornice 10.9, balustrade
  *   12.1; hall mansard curb 15.8, flat top 20.0, then cresting and the
- *   corner lanterns; corner pavilions: cornice 13.8, segmental gables to
- *   15.8; front pavilion (telephoto "20230317 Laeiszhalle"): balconies 5.75,
+ *   corner lanterns; corner pavilions: cornice 13.8, bell gables to 16.5,
+ *   the small mansards' curb 17.1, apex 18.5; front pavilion (telephoto "20230317 Laeiszhalle"): balconies 5.75,
  *   entablature 12.8-14.0, attic 15.6, cartouche and putti to about 18,
  *   mansard curb 18.9, pyramid to the lantern at 23.8, lantern 25.0, railing
  *   25.9, flagpole 32; bay turrets from 10.9; Kleine Halle cornice 11.0,
@@ -124,6 +126,10 @@
  *   rear ridge 18.0, domed bay's lantern to 18.8, chimneys 19.5; entrance
  *   pavilion cornice 11.0, gable to 14.1; canopies at 4.2-4.5.
  *   No LoD2 height was available (service down): re-measure when it is up.
+ * - Ornament is simplified: the lettering in the front cartouche, the
+ *   cartouches over the windows, the garland panels and the reliefs on the
+ *   domed bay are plain blocks or left out; the domed bay's gable over the
+ *   big window is not drawn.
  * - Bays and openings from the photos: the front's three windows and doors,
  *   the bays' three windows a floor, the long sides' seven bays with
  *   balconies on the middle three, the pavilions' door with oculi and two
@@ -137,11 +143,27 @@
  *   (sampled #87b8b6 on the turrets; the curbs and lanterns read the same
  *   green in the 2014-2018 photos), doors and cresting in the slate.
  *
- * Ground. y = 0 is the level of the plaza and the pavements; the photos show
- * a level site with a few steps up on the Dammtorwall side (not drawn: the
- * map's ground). Mapterhorn shows a hump of up to 10 m over the building (a
- * surface model, not ground); the map fills the terrain inside the
- * footprint, and the terrain check is run against it.
+ * Position. Checked 2026-12-22 against the OSM outline and the 2024
+ * orthophoto: the model's outline lies on way/257675372 (within about 1 m;
+ * the rear pavilion on the Dammtorwall is the largest step), and both lie on
+ * the building in the photo.
+ *
+ * Ground and LIFT. The city's survey (DGM1) shows a nearly level site: the
+ * streets round the building vary by 2.7 m, the plaza by less than 1 m. The
+ * map's Mapterhorn terrain is a surface model with a false hump of up to
+ * 12 m here, highest on the Dammtorwall side behind the hall, lowest at the
+ * plaza's east corner. So the street is drawn at LIFT = 6.7 m above y = 0, and
+ * everything belongs to that level. Below it, where the drawn ground lies
+ * lower, the building's own foot is carried on down: the pale stone course
+ * at the street line, under it the banded brick of the real ground floor,
+ * and stone steps with cheeks from the doors to the drawn ground (not on
+ * the Dammtorwall, where the hump stands at the doors). In
+ * reality the doors are level with the pavement; those steps answer the
+ * map's ground, not a photo (the real steps on the plaza and on the
+ * Dammtorwall side are lower and stand a little way off).
+ * On the site's terrain the three doors on the Dammtorwall and the rear door
+ * beside them still lose up to 1 m of their 3.7 m, and four basement windows
+ * there are cut by the hump.
  *
  * Night: the front (pavilion and bays) is floodlit in "Außenansicht bei
  * Nacht": brick and sandstone on the front carry _FLOODLIGHT, brightest low;
@@ -152,13 +174,19 @@ import { PALETTE, finish } from './palette'
 
 type XY = [number, number]
 
-// ===== Heights ===============================================================
+// ===== Heights (over the street; build() raises everything by LIFT) ===========
+const LIFT = 6.7 // the street over y = 0 (see Ground)
+const FOOT = -LIFT // y = 0, the foot of every wall
 const H_COR = 10.9, H_BAL = 12.1 // hall and bays: cornice, balustrade
 const P_ENT = 12.8, P_COR = 14.0, P_ATT = 15.6 // front pavilion
 const C_COR = 13.8, C_RISE = 2.0 // corner pavilions
 const N_COR = 11.0 // Kleine Halle
 const M_CURB = 15.8, M_TOP = 20.0 // hall mansard
 const MTX = 11, MTY0 = -25, MTY1 = 4.7 // hall mansard's flat top
+
+/** Where steps end, below the street: 0.6 m under the ground the map draws there (g, m over y = 0 before the steps were added). */
+const DROP = 1.25 // the steps' toes lower y = 0 by this much
+const stepEnd = (g: number) => Math.min(-0.6, g + DROP - LIFT - 0.6)
 
 // ===== Plan ==================================================================
 const HX0 = -22.15, HX1 = 22.15, HY0 = -32.4, HY1 = 13.0 // the hall
@@ -327,10 +355,11 @@ function face(a: XY, b: XY, ARC: number) {
   /** A round-headed (k = 1) or segmental (k < 1: rise / half width) outline. */
   const arch = (s: number, w: number, h0: number, spring: number, d: number, k = 1, n = ARC): V3[] => {
     const pts: V3[] = [P(s - w / 2, h0, d), P(s + w / 2, h0, d)]
-    if (k >= 0.999) for (let i = 0; i <= n; i++) pts.push(P(s + (w / 2) * Math.cos((Math.PI * i) / n), spring + (w / 2) * Math.sin((Math.PI * i) / n), d))
+    if (k < 0.999 && n < 6) pts.push(P(s + w / 2, spring + (k * w) / 2, d), P(s - w / 2, spring + (k * w) / 2, d)) // the Low model draws a flat head
+    else if (k >= 0.999) for (let i = 0; i <= n; i++) pts.push(P(s + (w / 2) * Math.cos((Math.PI * i) / n), spring + (w / 2) * Math.sin((Math.PI * i) / n), d))
     else {
       const hw = w / 2, rise = k * hw, R = (hw * hw + rise * rise) / (2 * rise), zc = spring + rise - R, a0 = Math.asin(hw / R)
-      const m = Math.max(2, Math.ceil(n / 2))
+      const m = 4
       for (let i = 0; i <= m; i++) { const th = -a0 + (2 * a0 * i) / m; pts.push(P(s + R * Math.sin(-th), zc + R * Math.cos(th), d)) }
     }
     return pts
@@ -355,7 +384,7 @@ function build(detail: boolean) {
   const brick = new Part(), sand = new Part(), slate = new Part(), cu = new Part(), win = new Part(), glass = new Part()
   const ARC = detail ? 8 : 5
   const F = (a: XY, b: XY) => face(a, b, ARC)
-  const CYL = detail ? 12 : 6
+  const CYL = detail ? 12 : 5
 
   // ---- reusable pieces ------------------------------------------------------
   /** A window with a sandstone surround: flat, round (k=1) or segmental head. */
@@ -378,14 +407,14 @@ function build(detail: boolean) {
   /** A door: slate leaves, a window fanlight, a sandstone surround. */
   function door(f: Face, s: number, w: number, z1: number, k = 1, d0 = 0) {
     const spring = z1 - (k >= 0.999 ? w / 2 : (k * w) / 2)
-    f.arched(sand, s, w + 0.6, 0, spring, d0 + 0.18, k)
-    f.quad(slate, s, w, 0, spring - 0.15, d0 + 0.24)
-    f.arched(win, s, w, spring - 0.05, spring, d0 + 0.24, k)
-    if (detail) f.block(sand, s, 0.55, z1 - 0.1, z1 + 0.45, d0 + 0.34, sand, true, d0 + 0.18)
+    f.arched(sand, s, w + 0.6, 0, spring, d0 + 0.26, k)
+    f.quad(slate, s, w, 0, spring - 0.15, d0 + 0.32)
+    f.arched(win, s, w, spring - 0.05, spring, d0 + 0.32, k)
+    if (detail) f.block(sand, s, 0.55, z1 - 0.1, z1 + 0.45, d0 + 0.42, sand, true, d0 + 0.26)
   }
   /** An oculus: a round window in a sandstone ring. */
   function oculus(f: Face, s: number, z: number, r: number, d0 = 0, ry = r) {
-    const n = detail ? 12 : 8
+    const n = detail ? 12 : 6
     const ring = (rr: number, ry2: number, d: number) => Array.from({ length: n }, (_, i) => f.P(s + rr * Math.cos((2 * Math.PI * i) / n), z + ry2 * Math.sin((2 * Math.PI * i) / n), d))
     poly(sand, ring(r + 0.28, ry + 0.28, d0 + 0.06), f.N)
     poly(win, ring(r, ry, d0 + 0.12), f.N)
@@ -396,7 +425,7 @@ function build(detail: boolean) {
     if (!detail) { f.block(sand, s, L, z0, z1, d, sand, false, d - w, true); return }
     f.block(sand, s, L, z0, z0 + 0.22, d, sand, false, d - w, true) // plinth
     f.block(sand, s, L, z1 - 0.2, z1, d + 0.04, sand, true, d - w - 0.04, true) // coping
-    const n = Math.max(2, Math.round(L / 0.42))
+    const n = Math.max(2, Math.round(L / 0.5))
     for (let i = 0; i < n; i++) f.block(sand, s0 + (L * (i + 0.5)) / n, 0.17, z0 + 0.22, z1 - 0.2, d - w / 2 + 0.09, null, false, d - w / 2 - 0.09, true)
     // dies every ~3 m
     const m = Math.max(1, Math.round(L / 3))
@@ -408,24 +437,25 @@ function build(detail: boolean) {
     if (!detail) { f.block(part, s, L, z0, z1, d + tt / 2, part, false, d - tt / 2, true); return }
     f.block(part, s, L, z1 - 0.1, z1, d + 0.06, part, true, d - 0.06, true)
     f.block(part, s, L, z0, z0 + 0.1, d + 0.06, part, true, d - 0.06, true)
-    f.block(part, s, L, (z0 + z1) / 2 - 0.05, (z0 + z1) / 2 + 0.05, d + 0.04, null, true, d - 0.04, true)
+    f.block(part, s, L, (z0 + z1) / 2 - 0.05, (z0 + z1) / 2 + 0.05, d + 0.04, part, true, d - 0.04, true)
     const n = Math.max(2, Math.round(L / 0.55))
     for (let i = 0; i <= n; i++) f.block(part, s0 + 0.04 + ((L - 0.08) * i) / n, 0.08, z0 + 0.1, z1 - 0.1, d + 0.04, null, false, d - 0.04, true)
   }
   /** A copper turret: a drum (with openings in the detail model), a bell cap and a finial. */
   function turret(c: XY, zBase: number, z0: number, r: number, hd: number, hc: number) {
     const n = CYL
-    cyl(cu, c, r * 1.15, r * 1.15, zBase, z0 + 0.35, n, cu, 0.13, true)
+    cyl(cu, c, r * 1.15, r * 1.15, zBase, z0 + 0.35, n, cu, 0.13, detail)
     cyl(cu, c, r, r, z0 + 0.35, z0 + 0.35 + hd, n, null)
     const zc = z0 + 0.35 + hd
     const prof: [number, number][] = detail
       ? [[r * 1.18, zc], [r * 1.18, zc + 0.2], [r * 0.95, zc + hc * 0.35], [r * 0.55, zc + hc * 0.7], [r * 0.25, zc + hc * 0.85], [r * 0.3, zc + hc], [0.06, zc + hc + 0.9]]
-      : [[r * 1.18, zc], [r * 0.75, zc + hc * 0.55], [r * 0.28, zc + hc], [0.06, zc + hc + 0.9]]
+      : [[r * 1.18, zc], [r * 0.75, zc + hc * 0.55], [0.06, zc + hc + 0.9]]
     revolve(cu, c, prof, n)
     if (detail) for (let i = 0; i < 4; i++) {
       const th = (Math.PI / 2) * i + Math.PI / 4
-      const p0: V3 = [c[0] + (r + 0.06) * Math.cos(th - 0.28), c[1] + (r + 0.06) * Math.sin(th - 0.28), z0 + 0.6]
-      const p1: V3 = [c[0] + (r + 0.06) * Math.cos(th + 0.28), c[1] + (r + 0.06) * Math.sin(th + 0.28), z0 + 0.6]
+      const rw = (r * Math.cos(Math.PI / n) + 0.06) / Math.cos(0.2) // on its facet, inside the facet's edges
+      const p0: V3 = [c[0] + rw * Math.cos(th - 0.2), c[1] + rw * Math.sin(th - 0.2), z0 + 0.6]
+      const p1: V3 = [c[0] + rw * Math.cos(th + 0.2), c[1] + rw * Math.sin(th + 0.2), z0 + 0.6]
       poly(win, [p0, p1, [p1[0], p1[1], zc - 0.25], [p0[0], p0[1], zc - 0.25]], [Math.cos(th), Math.sin(th), 0])
     }
   }
@@ -457,61 +487,120 @@ function build(detail: boolean) {
     f.quad(win, s, w - 0.36, z0 + 0.2, z1 - 0.2, d + 0.06)
   }
   /**
-   * A segmental gable on face f (base z0, rise h) with copper coping, and a
-   * slate barrel roof behind it running `depth` back from the face.
+   * The foot of a wall: the pale stone course at the street line, and under it
+   * the brick carried on down to y = 0, in the building's own banded courses.
    */
-  function segGable(f: Face, z0: number, h: number, depth: number, oc = 0) {
-    const W = f.L, R = (W * W / 4 + h * h) / (2 * h), zc = z0 + h - R, a0 = Math.asin(W / 2 / R)
-    const n = detail ? 12 : 6
-    const pt = (i: number, r: number, d: number) => { const th = -a0 + (2 * a0 * i) / n; return f.P(W / 2 + r * Math.sin(th), zc + r * Math.cos(th), d) }
-    // gable wall
-    const g: V3[] = []
-    for (let i = 0; i <= n; i++) g.push(pt(i, R, 0))
-    poly(brick, g, f.N)
-    // barrel roof
+  function foot(ring: XY[], skip: (i: number) => boolean = () => false) {
+    band(brick, ring, 0, detail ? 0.1 : 0.2, FOOT, -0.06, { top: null, bottom: false, skip })
+    band(sand, ring, 0, 0.2, -0.06, 0.5, { skip, bottom: detail })
+    if (detail) for (let z = -1.2; z > FOOT; z -= 1.25) band(brick, ring, 0.1, 0.19, z, z + 1.0, { skip })
+  }
+  /** The same along an open line (ring order). */
+  function footLine(pts: XY[]) {
+    strip(brick, pts, 0, detail ? 0.1 : 0.2, FOOT, -0.06, { top: null, bottom: false })
+    strip(sand, pts, 0, 0.2, -0.06, 0.5, { bottom: detail })
+    if (detail) for (let z = -1.2; z > FOOT; z -= 1.25) strip(brick, pts, 0.1, 0.19, z, z + 1.0)
+  }
+  /**
+   * Stone steps before a door on face f at s: a landing at the street line, dL
+   * deep, and a flight between two cheeks down to zEnd (just under the drawn ground).
+   */
+  function stoop(f: Face, s: number, w: number, dL: number, zEnd: number, tread = 0.27, piers = false) {
+    const n = Math.max(3, Math.round(-zEnd / (detail ? 0.2 : 1.1))), r = -zEnd / n, t = (tread * -zEnd) / 0.2 / (n - 1), run = t * (n - 1)
+    const e0 = w / 2, e1 = w / 2 + 0.4, P = f.P
+    poly(sand, [P(s - e0, 0.02, 0), P(s + e0, 0.02, 0), P(s + e0, 0.02, dL), P(s - e0, 0.02, dL)], [0, 0, 1])
+    for (let k = 0; k < n; k++) {
+      const z = 0.02 - r * k, d = dL + t * k, zb = k === n - 1 ? FOOT : z - r
+      poly(sand, [P(s - e0, zb, d), P(s + e0, zb, d), P(s + e0, z, d), P(s - e0, z, d)], f.N)
+      if (k < n - 1) poly(sand, [P(s - e0, z - r, d), P(s + e0, z - r, d), P(s + e0, z - r, d + t), P(s - e0, z - r, d + t)], [0, 0, 1])
+    }
+    const D = dL + run + 0.15, zD = 0.3 + zEnd + r
+    for (const e of [-1, 1]) {
+      const a = s + e * e0, b = s + e * e1
+      for (const [q, sg] of [[a, -e], [b, e]] as [number, number][]) poly(sand, [P(q, FOOT, 0), P(q, FOOT, D), P(q, zD, D), P(q, 0.3, dL), P(q, 0.3, 0)], [f.t[0] * sg, f.t[1] * sg, 0])
+      poly(sand, [P(a, 0.3, 0), P(b, 0.3, 0), P(b, 0.3, dL), P(a, 0.3, dL)], [0, 0, 1])
+      poly(sand, [P(a, 0.3, dL), P(b, 0.3, dL), P(b, zD, D), P(a, zD, D)], [f.N[0] * 0.5, f.N[1] * 0.5, 1])
+      poly(sand, [P(a, FOOT, D), P(b, FOOT, D), P(b, zD, D), P(a, zD, D)], f.N)
+      // a pier at the foot of the cheek. It also carries the model's lowest contact over two cells of the
+      // map's ground grid, so the Low and the detail model are set on the same ground.
+      if (piers) f.block(sand, s + e * (e0 + 0.5), 1.12, FOOT, zD + 0.95, D + 0.07, sand, false, D - 1.05, true)
+    }
+  }
+  /** A square bar between two points (closed ends). */
+  function limb(part: Part, p0: V3, p1: V3, r0: number, r1: number, n = 6) {
+    const a: V3 = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]], l = Math.hypot(...a), u: V3 = [a[0] / l, a[1] / l, a[2] / l]
+    const h: V3 = Math.abs(u[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1]
+    const cr = (p: V3, q: V3): V3 => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]
+    const v0 = cr(u, h), vl = Math.hypot(...v0), v: V3 = [v0[0] / vl, v0[1] / vl, v0[2] / vl], w = cr(u, v)
+    const ring = (c: V3, r: number): V3[] => Array.from({ length: n }, (_, i) => { const t = (2 * Math.PI * (i + 0.5)) / n, x = r * Math.cos(t), y = r * Math.sin(t); return [c[0] + v[0] * x + w[0] * y, c[1] + v[1] * x + w[1] * y, c[2] + v[2] * x + w[2] * y] })
+    const A = ring(p0, r0), B = ring(p1, r1)
     for (let i = 0; i < n; i++) {
-      const a = pt(i, R, -0.5), b = pt(i + 1, R, -0.5), A = pt(i, R, -depth), B = pt(i + 1, R, -depth)
-      const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], c = f.P(W / 2, zc, -0.5)
-      poly(slate, [a, b, B, A], [m[0] - c[0], m[1] - c[1], m[2] - c[2]])
+      const j = (i + 1) % n, m: V3 = [A[i][0] + A[j][0] - 2 * p0[0], A[i][1] + A[j][1] - 2 * p0[1], A[i][2] + A[j][2] - 2 * p0[2]]
+      poly(part, [A[i], A[j], B[j], B[i]], m)
     }
-    const back: V3[] = []
-    for (let i = 0; i <= n; i++) back.push(pt(i, R, -depth))
-    poly(brick, back, [-f.o[0], -f.o[1], 0])
-    // copper coping: front strip, top, underside, back strip
-    const R2 = R + 0.32
-    for (let i = 0; i < n; i++) {
-      const fi = pt(i, R, 0.22), fj = pt(i + 1, R, 0.22), Fo = pt(i, R2, 0.22), Fj = pt(i + 1, R2, 0.22)
-      poly(cu, [fi, fj, Fj, Fo], f.N)
-      const bo = pt(i, R2, -0.6), bj = pt(i + 1, R2, -0.6)
-      const m = [(Fo[0] + Fj[0]) / 2, (Fo[1] + Fj[1]) / 2, (Fo[2] + Fj[2]) / 2], c = f.P(W / 2, zc, 0)
-      poly(cu, [Fo, Fj, bj, bo], [m[0] - c[0], m[1] - c[1], m[2] - c[2]])
-      const ui = pt(i, R, 0), uj = pt(i + 1, R, 0)
-      poly(cu, [ui, uj, fj, fi], [c[0] - m[0], c[1] - m[1], c[2] - m[2]])
-      const bi = pt(i, R, -0.6), bjj = pt(i + 1, R, -0.6)
-      poly(cu, [bi, bjj, bj, bo], [-f.o[0], -f.o[1], 0])
+    poly(part, A, [-u[0], -u[1], -u[2]]); poly(part, B, u)
+  }
+  /** Half a bell gable's outline, crown to foot: a round head that sweeps out in a hollow curve to the cornice. */
+  function bellOutline(crown: number, rh: number, shoulder: number, half: number): XY[] {
+    const n = detail ? 7 : 2, m = detail ? 6 : 1, out: XY[] = []
+    for (let i = 0; i <= n; i++) { const th = (Math.PI / 2) * (i / n); out.push([rh * Math.sin(th), shoulder + (crown - shoulder) * Math.cos(th)]) }
+    for (let i = 1; i <= m; i++) { const th = (Math.PI / 2) * (i / m); out.push([half - (half - rh) * Math.cos(th), shoulder - (shoulder - 0.1) * Math.sin(th)]) }
+    return out
+  }
+  /**
+   * A curved gable on face f about s, its foot at z0: a wall in `fill` at dF
+   * inside a sandstone moulding along the outline, a copper capping on the
+   * moulding, and the body behind it running `depth` back.
+   */
+  function curvedGable(f: Face, s: number, z0: number, right: XY[], mould: number, dF: number, depth: number, fill: Part, body: Part) {
+    const O: XY[] = [...right.slice(1).reverse().map(([x, z]): XY => [-x, z]), ...right], n = O.length
+    const nrm = O.map((_, i): XY => { const p = O[Math.max(0, i - 1)], q = O[Math.min(n - 1, i + 1)], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [-(q[1] - p[1]) / l, (q[0] - p[0]) / l] })
+    const at = (i: number, k: number, d: number, floor = 0): V3 => f.P(s + O[i][0] + nrm[i][0] * k, z0 + Math.max(floor, O[i][1] + nrm[i][1] * k), d)
+    const dM = detail ? dF + 0.24 : dF, dC = detail ? dM + 0.08 : dM, dB = dF - 0.75 // the Low model's moulding is flush
+    for (let i = 0; i < n - 1; i++) {
+      const j = i + 1, up: V3 = [f.t[0] * (nrm[i][0] + nrm[j][0]), f.t[1] * (nrm[i][0] + nrm[j][0]), nrm[i][1] + nrm[j][1]], dn: V3 = [-up[0], -up[1], -up[2]]
+      const Ii = at(i, -mould, dF), Ij = at(j, -mould, dF)
+      poly(fill, [f.P(s + O[i][0] - nrm[i][0] * mould, z0, dF), f.P(s + O[j][0] - nrm[j][0] * mould, z0, dF), Ij, Ii], f.N)
+      poly(sand, [at(i, -mould, dM), at(j, -mould, dM), at(j, 0, dM), at(i, 0, dM)], f.N)
+      if (detail) poly(sand, [Ii, Ij, at(j, -mould, dM), at(i, -mould, dM)], dn)
+      // the copper capping
+      poly(cu, [at(i, 0, dC), at(j, 0, dC), at(j, 0.12, dC), at(i, 0.12, dC)], f.N)
+      if (detail) poly(cu, [at(i, 0, dM), at(j, 0, dM), at(j, 0, dC), at(i, 0, dC)], dn)
+      poly(cu, [at(i, 0.12, dC), at(j, 0.12, dC), at(j, 0.12, dB), at(i, 0.12, dB)], up)
+      poly(cu, [at(i, 0, dB), at(j, 0, dB), at(j, 0.12, dB), at(i, 0.12, dB)], [-f.N[0], -f.N[1], 0])
+      // the body behind
+      if (depth > 0.75 + 1e-6) poly(body, [at(i, 0, dB), at(j, 0, dB), at(j, 0, dF - depth), at(i, 0, dF - depth)], up)
+      poly(body, [f.P(s + O[i][0], z0, dF - depth), f.P(s + O[j][0], z0, dF - depth), at(j, 0, dF - depth), at(i, 0, dF - depth)], [-f.N[0], -f.N[1], 0])
     }
-    for (const [i, sgn] of [[0, -1], [n, 1]] as [number, number][]) {
-      const q: V3[] = [pt(i, R, 0.22), pt(i, R2, 0.22), pt(i, R2, -0.6), pt(i, R, -0.6)]
-      poly(cu, q, [f.t[0] * sgn, f.t[1] * sgn, 0.3])
+    for (const [i, e] of [[0, -1], [n - 1, 1]] as [number, number][]) {
+      const sd: V3 = [f.t[0] * e, f.t[1] * e, 0], xi = s + O[i][0] - nrm[i][0] * mould, xo = s + O[i][0]
+      poly(sand, [f.P(xi, z0, dM), f.P(xo, z0, dM), at(i, 0, dM), at(i, -mould, dM)], f.N) // the moulding's foot
+      if (detail) poly(sand, [f.P(xi, z0, dF), f.P(xo, z0, dF), f.P(xo, z0, dM), f.P(xi, z0, dM)], [0, 0, -1])
+      poly(sand, [f.P(s + O[i][0], z0, dF - depth), f.P(s + O[i][0], z0, dM), at(i, 0, dM), at(i, 0, dF - depth)], sd)
+      poly(cu, [at(i, 0, dB), at(i, 0, dC), at(i, 0.12, dC), at(i, 0.12, dB)], sd)
     }
-    // the gable's foot: copper end blocks
-    for (const s of [0.25, W - 0.25]) f.block(cu, s, 0.5, z0, z0 + 0.35, 0.3, cu, true, -0.4)
-    if (oc) oculus(f, W / 2, z0 + h * 0.48, oc)
+  }
+  /** A pilaster: brick shaft with a sandstone foot and head. */
+  function pilaster(f: Face, s: number, w: number, z0: number, z1: number, d: number, base = 0.7, head = 0.6) {
+    f.block(brick, s, w, z0, z1, d, null, false, 0)
+    if (!detail) return
+    f.block(sand, s, w + 0.16, z0, z0 + base, d + 0.1, sand, true, 0)
+    f.block(sand, s, w + 0.16, z1 - head, z1, d + 0.1, sand, true, 0)
   }
 
   // ===========================================================================
   // THE HALL: walls, long sides, mansard roof.
   const H = rect(HX0, HX1, HY0, HY1)
-  walls(brick, H, 0, H_COR, (i) => i === 0) // the front face stands behind the pavilion and bays
+  walls(brick, H, FOOT, H_COR, (i) => i === 0) // the front face stands behind the pavilion and bays
   cap(slate, H, H_COR)
   // plinth and cornice along the long sides
   for (const sgn of [-1, 1]) {
     const x = sgn > 0 ? HX1 : HX0
     const f = sgn > 0 ? F([x, -23.6], [x, 3.7]) : F([x, 3.7], [x, -23.7])
-    f.block(sand, f.L / 2, f.L, 0, 1.0, 0.1, sand, false, 0)
+    footLine([f.a, f.b])
     f.block(sand, f.L / 2, f.L, 1.9, 2.15, 0.12, sand, true, 0)
-    f.block(sand, f.L / 2, f.L, 4.9, 5.25, 0.14, sand, true, 0)
-    f.block(sand, f.L / 2, f.L, H_COR - 0.55, H_COR, 0.4, sand, true, 0)
+    f.block(sand, f.L / 2, f.L, 9.75, H_COR - 0.35, 0.24, null, detail, 0) // the deep frieze
+    f.block(sand, f.L / 2, f.L, H_COR - 0.35, H_COR, 0.42, sand, true, 0)
     balustrade(f, 0.1, f.L - 0.1, H_COR, H_BAL, 0.3, 0.45)
     // seven bays: ground windows, tall first-floor windows (balconies on the middle three)
     for (let k = 0; k < 7; k++) {
@@ -522,7 +611,12 @@ function build(detail: boolean) {
         f.block(sand, s, 2.4, 5.3, 5.5, 0.7, sand, true, 0.0)
         railing(f, s - 1.15, s + 1.15, 5.5, 6.4, 0.66)
       }
-      if (detail && k > 0) f.block(sand, (f.L * k) / 7, 0.9, 1.0, H_COR - 0.55, 0.14, null, false, 0)
+      if (detail && (k < 2 || k > 4)) f.block(sand, s, 2.0, 4.95, 5.35, 0.16, sand, true, 0) // the apron under the outer windows
+      if (detail && k > 0) { // brick pilasters: a pedestal, the stone foot, the shaft, the stone head under the frieze
+        const ps = (f.L * k) / 7
+        f.block(brick, ps, 1.0, 2.15, 4.1, 0.2, null, false, 0)
+        pilaster(f, ps, 0.8, 4.1, 9.75, 0.14, 0.55, 0.45)
+      }
     }
   }
   // the mansard
@@ -566,60 +660,87 @@ function build(detail: boolean) {
 
   // ===========================================================================
   // THE CORNER PAVILIONS of the hall, with segmental gables.
-  const pavs: { x: number; y0: number; y1: number; sgn: number }[] = [
-    { x: -23.0, y0: -32.4, y1: -23.7, sgn: -1 },
-    { x: -22.8, y0: 3.7, y1: 12.9, sgn: -1 },
-    { x: 23.9, y0: -32.4, y1: -23.6, sgn: 1 },
-    { x: 22.5, y0: 3.7, y1: 13.0, sgn: 1 },
+  // end: how far below the street its steps run on, to just under the drawn ground (0: the hump stands at the door)
+  const pavs: { x: number; y0: number; y1: number; sgn: number; end: number }[] = [
+    { x: -23.0, y0: -32.4, y1: -23.7, sgn: -1, end: stepEnd(3.0) },
+    { x: -22.8, y0: 3.7, y1: 12.9, sgn: -1, end: stepEnd(3.6) },
+    { x: 23.9, y0: -32.4, y1: -23.6, sgn: 1, end: stepEnd(1.9) },
+    { x: 22.5, y0: 3.7, y1: 13.0, sgn: 1, end: 0 },
   ]
   for (const p of pavs) {
     const xin = p.x - p.sgn * 6.8
     const r = p.sgn > 0 ? rect(xin, p.x, p.y0, p.y1) : rect(p.x, xin, p.y0, p.y1)
-    walls(brick, r, 0, C_COR)
-    cap(slate, r, C_COR)
+    walls(brick, r, FOOT, C_COR)
     const f = p.sgn > 0 ? F([p.x, p.y0], [p.x, p.y1]) : F([p.x, p.y1], [p.x, p.y0])
-    const W = f.L
-    f.block(sand, W / 2, W, 0, 1.0, 0.1, sand, false, 0)
-    f.block(sand, W / 2, W, 4.4, 4.85, 0.16, sand, true, 0)
-    f.block(sand, W / 2, W, C_COR - 0.9, C_COR, 0.4, sand, true, 0)
-    // quoins: sandstone corner strips
-    for (const s of [0.35, W - 0.35]) f.block(sand, s, 0.7, 1.0, C_COR - 0.9, 0.1, null, false, 0)
-    door(f, W / 2, 1.9, 3.5)
-    oculus(f, W / 2 - 2.4, 2.1, 0.45); oculus(f, W / 2 + 2.4, 2.1, 0.45)
-    window(f, W / 2, 1.7, 5.6, 7.9, 0, 0.3)
-    window(f, W / 2, 1.8, 8.9, 12.2, 0.4, 0.3)
+    const W = f.L, C = W / 2
+    foot(orient(r, true), (i) => { const q = orient(r, true), a = q[i], b = q[(i + 1) % 4]; return Math.abs((a[0] + b[0]) / 2 - xin) < 0.01 })
+    // the door between its two oval windows, the two windows over it, the panel between them
+    door(f, C, 2.1, 3.7, 0.5)
+    if (p.end < 0) stoop(f, C, 3.0, 0.9, p.end)
+    oculus(f, C - 2.6, 2.3, 0.4, 0, 0.5); oculus(f, C + 2.6, 2.3, 0.4, 0, 0.5)
+    f.block(sand, C, W, 4.4, 4.75, 0.24, sand, true, 0)
+    window(f, C, 1.7, 5.3, 7.9, 0.35, 0.3)
+    window(f, C, 1.8, 9.3, 12.4, 0.15, 0.3)
+    f.block(sand, C, W, C_COR - 0.45, C_COR, 0.42, sand, true, 0)
     if (detail) {
-      f.block(sand, W / 2, 3.2, 8.3, 8.6, 0.3, sand, true, 0)
-      f.block(sand, W / 2, 2.6, 7.95, 8.3, 0.2, sand, true, 0)
-      for (const s of [W / 2 - 2.0, W / 2 + 2.0]) f.block(brick, s, 0.75, 4.85, C_COR - 0.9, 0.18, null, false, 0)
+      f.block(sand, C, W, 4.75, 5.1, 0.14, sand, true, 0)
+      f.block(sand, C, 2.3, 8.35, 8.85, 0.12, sand, true, 0)
+      f.block(sand, C, 1.5, 8.45, 8.75, 0.2, sand, true, 0.12) // the garland panel
+      f.block(sand, C, 1.3, 12.6, 13.15, 0.3, sand, true, 0) // the cartouche on the upper window's head
+      f.block(sand, C, 0.7, 13.15, 13.4, 0.3, sand, true, 0)
+      // paired brick pilasters either side on a common pedestal, brick bands at the corners
+      for (const e of [-1, 1]) {
+        f.block(brick, C + e * 2.55, 2.3, 5.1, 6.35, 0.2, null, false, 0)
+        for (const x of [1.95, 3.15]) pilaster(f, C + e * x, 0.85, 6.35, C_COR - 0.45, 0.16, 0.6, 1.1)
+        for (let z = 5.3; z < C_COR - 0.8; z += 0.8) f.block(brick, C + e * (W / 2 - 0.3), 0.6, z, z + 0.55, 0.1, brick, true, 0)
+      }
     }
-    segGable(f, C_COR, C_RISE, 6.3, 0.55)
-    // the front face (towards the plaza) of the front pavilions, and the side faces
-    const fy = p.y0 < 0 ? F([Math.min(p.x, xin), p.y0], [Math.max(p.x, xin), p.y0]) : null
-    if (fy) {
-      fy.block(sand, fy.L / 2, fy.L, C_COR - 0.9, C_COR, 0.4, sand, true, 0)
-      const s = p.sgn > 0 ? fy.L - 1.6 : 1.6
-      window(fy, s, 1.4, 8.9, 12.0, 0.4, 0.28)
+    // the front face of the two front pavilions: plain banded brick (no window in the photos)
+    if (p.y0 < 0) {
+      const fy = F([Math.min(p.x, xin), p.y0], [Math.max(p.x, xin), p.y0])
+      fy.block(sand, fy.L / 2, fy.L, C_COR - 0.45, C_COR, 0.42, sand, true, 0)
+      fy.block(sand, fy.L / 2, fy.L, 4.4, 4.75, 0.24, sand, true, 0)
+    } else {
+      const fy = F([Math.max(p.x, xin), p.y1], [Math.min(p.x, xin), p.y1])
+      fy.block(sand, fy.L / 2, fy.L, C_COR - 0.45, C_COR, 0.42, sand, true, 0)
+    }
+    // the bell gable, and behind it the pavilion's own small mansard with copper curb and finial
+    curvedGable(f, C, C_COR, bellOutline(2.7, 2.05, 0.95, W / 2 - 0.35), 0.45, 0.05, 1.7, brick, slate)
+    oculus(f, C, C_COR + 1.35, 0.55, 0.05, 0.38)
+    {
+      const inset = (o: number) => rect(Math.min(p.x, xin) + o, Math.max(p.x, xin) - o, p.y0 + o, p.y1 - o)
+      slate.loft([ring3(r, C_COR), ring3(inset(0.45), C_COR + 0.9), ring3(inset(1.45), C_COR + 3.3)])
+      band(cu, inset(1.45), -0.15, 0.14, C_COR + 3.1, C_COR + 3.36)
+      hip(slate, inset(1.45), C_COR + 3.3, 1.35)
+      const c: XY = [(p.x + xin) / 2, (p.y0 + p.y1) / 2]
+      if (detail) revolve(cu, c, [[0.24, C_COR + 4.4], [0.1, C_COR + 4.8], [0.22, C_COR + 5.1], [0.08, C_COR + 5.35], [0.15, C_COR + 5.55], [0.03, C_COR + 5.9]], 8, 0, false)
     }
   }
 
   // ===========================================================================
   // THE FRONT PAVILION.
   const PR: XY[] = [[-PF, PY0], [PF, PY0], [PW, PYC], [PW, PY1], [-PW, PY1], [-PW, PYC]]
-  walls(brick, PR, 0, P_COR)
+  walls(brick, PR, FOOT, P_COR)
+  foot(PR, (i) => i === 3)
   cap(slate, PR, P_COR)
-  band(sand, PR, 0, 0.1, 0, 1.0, { skip: (i) => i === 3, bottom: false })
-  band(sand, PR, 0, 0.3, P_ENT, P_COR, { skip: (i) => i === 3 })
+  band(sand, PR, 0, 0.3, P_ENT, P_COR)
   band(sand, PR, -0.1, 0.55, 5.4, 5.75, { skip: (i) => i === 3 })
   // the attic: a balustrade on the front and chamfers, a parapet on the sides
   const fFront = F(PR[0], PR[1])
+  /** The front's blind balustrade: brick shows between the balusters. */
+  const blind = (f: Face, a: number, b: number) => {
+    balustrade(f, a, b, P_COR, P_ATT, 0.15, 0.5)
+    if (detail) f.block(brick, (a + b) / 2, b - a - 0.2, P_COR + 0.1, P_ATT - 0.1, -0.1, null, false, -0.26, true)
+  }
   {
     for (let i = 0; i < 6; i++) {
       if (i === 3) continue
       const f = F(PR[i], PR[(i + 1) % 6])
       if (i === 2 || i === 4) { // sides: plain parapet over the hall roof line
         balustrade(f, 0.1, f.L - 0.1, P_COR, P_ATT, 0.15, 0.5)
-      } else balustrade(f, 0.05, f.L - 0.05, P_COR, P_ATT, 0.15, 0.5)
+      } else if (i === 0) { // broken by the cartouche gable
+        for (const [a, b] of [[0.05, f.L / 2 - 2.1], [f.L / 2 + 2.1, f.L - 0.05]]) blind(f, a, b)
+      } else blind(f, 0.05, f.L - 0.05)
     }
     // the front: three windows, cartouche oculi, three doors, giant pilasters
     const f = fFront, C = f.L / 2
@@ -631,46 +752,87 @@ function build(detail: boolean) {
       }
       door(f, C + dx, 2.0, 3.7)
     }
-    for (const dx of [-5.85, -2.05, 2.05, 5.85]) f.block(brick, C + dx, 0.7, 5.0, P_ENT, 0.22, null, false, 0)
-    if (detail) for (const dx of [-5.85, -2.05, 2.05, 5.85]) {
-      f.block(sand, C + dx, 1.0, P_ENT - 0.6, P_ENT, 0.32, sand, true, 0)
-      for (let z = 5.4; z < P_ENT - 0.8; z += 1.1) f.block(sand, C + dx, 0.9, z, z + 0.35, 0.28, sand, true, 0)
+    for (const dx of [-5.6, -2.05, 2.05, 5.6]) pilaster(f, C + dx, 1.05, 5.75, P_ENT, detail ? 0.28 : 0.22, 0.95, 0.75)
+    if (detail) {
+      // the ground floor in banded brick between the doors, triglyphs over the pilasters
+      for (const dx of [-5.55, -2.05, 2.05, 5.55]) for (let z = 0.65; z < 3.7; z += 0.72) f.block(brick, C + dx, Math.abs(dx) > 3 ? 1.25 : 1.4, z, z + 0.52, 0.09, brick, true, 0)
+      for (const dx of [-5.6, -2.05, 2.05, 5.6]) f.block(sand, C + dx, 0.95, P_ENT, P_COR - 0.2, 0.4, sand, true, 0.3)
+      for (const dx of [-4.1, 0, 4.1]) { // the cartouches that frame the oval windows
+        f.block(sand, C + dx, 1.9, 10.75, 11.0, 0.24, sand, true, 0)
+        f.block(sand, C + dx, 1.5, 11.95, 12.25, 0.24, sand, true, 0)
+        f.block(sand, C + dx, 0.7, 12.25, 12.5, 0.24, sand, true, 0)
+      }
     }
-    // the cartouche gable on the attic and the copper putti with the lyre
-    f.block(sand, C, 3.2, P_ATT - 0.1, P_ATT + 0.3, 0.3, sand, true, -0.4)
+    // the steps down to the plaza, the whole width of the three doors
+    stoop(f, C, 11.6, 1.9, stepEnd(0.5), 0.25, true)
+    // the bell gable with the inscribed cartouche (photo "Detail"), breaking through the balustrade
+    curvedGable(f, C, P_COR, bellOutline(2.25, 1.95, 1.35, 3.4), 0.48, 0.3, 0.9, sand, sand)
+    const zc = P_COR + 0.95, zt = P_COR + 2.25
     {
-      const n = detail ? 10 : 6, R = 1.6, zc = P_ATT + 0.3
-      const pts: V3[] = [f.P(C - R, zc, 0.3), f.P(C + R, zc, 0.3)]
-      for (let i = 0; i <= n; i++) pts.push(f.P(C + R * Math.cos((Math.PI * i) / n), zc + 0.5 * R * Math.sin((Math.PI * i) / n), 0.3))
-      poly(sand, pts, f.N)
-      const back = pts.map((q): V3 => [q[0] - f.o[0] * 0.7, q[1] - f.o[1] * 0.7, q[2]])
-      poly(sand, back, [-f.o[0], -f.o[1], 0])
-      for (let i = 2; i < pts.length - 1; i++) {
-        const a = pts[i], b = pts[i + 1], A = back[i], B = back[i + 1]
-        poly(sand, [a, b, B, A], [(a[0] + b[0]) / 2 - f.P(C, zc)[0], (a[1] + b[1]) / 2 - f.P(C, zc)[1], (a[2] + b[2]) / 2 - zc])
-      }
-      if (detail) oculus(f, C, zc + 0.45, 0.55, 0.3, 0.45)
-      const zt = zc + 0.5 * R
+      const n = detail ? 16 : 8, dd = 0.36
+      const el = (rx: number, rz: number, d: number) => Array.from({ length: n }, (_, i): V3 => f.P(C + rx * Math.cos((2 * Math.PI * i) / n), zc + rz * Math.sin((2 * Math.PI * i) / n), d))
       if (detail) {
-        // two seated putti and the lyre between them
-        for (const sg of [-1, 1]) {
-          f.block(cu, C + sg * 0.95, 0.7, zt - 0.1, zt + 0.55, 0.0, cu, false, -0.6)
-          f.block(cu, C + sg * 0.85, 0.48, zt + 0.55, zt + 1.15, -0.1, cu, false, -0.5)
-          f.block(cu, C + sg * 0.85, 0.34, zt + 1.15, zt + 1.5, -0.15, cu, false, -0.45)
-          f.block(cu, C + sg * 0.55, 0.16, zt + 0.7, zt + 1.3, 0.0, cu, false, -0.2)
+        // the scrolled frame: a raised oval ring round the dished field
+        const a0 = el(1.5, 0.92, 0.3), a1 = el(1.4, 0.84, 0.52), a2 = el(1.08, 0.58, 0.52), a3 = el(1.0, 0.52, dd)
+        const mid = f.P(C, zc, 0)
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n, r: V3 = [a0[i][0] + a0[j][0] - 2 * mid[0], a0[i][1] + a0[j][1] - 2 * mid[1], a0[i][2] + a0[j][2] - 2 * mid[2]]
+          const o = f.N, ou: V3 = [r[0] + o[0], r[1] + o[1], r[2]], inn: V3 = [-r[0], -r[1], -r[2]]
+          poly(sand, [a0[i], a0[j], a1[j], a1[i]], ou); poly(sand, [a1[i], a1[j], a2[j], a2[i]], f.N); poly(sand, [a2[i], a2[j], a3[j], a3[i]], inn)
         }
-        f.block(cu, C, 0.55, zt - 0.1, zt + 1.7, -0.15, cu, false, -0.4)
-        f.block(cu, C, 0.85, zt + 1.4, zt + 1.75, -0.15, cu, false, -0.4)
-      } else {
-        f.block(cu, C, 2.2, zt - 0.1, zt + 1.3, -0.05, cu, false, -0.6)
-        f.block(cu, C, 0.6, zt + 1.3, zt + 1.75, -0.15, cu, false, -0.45)
-      }
+        poly(sand, a3, f.N)
+        // the shell hanging over the entablature, the keystone between two volutes
+        for (const [w, z0, z1] of [[0.95, -0.35, 0.1], [0.7, -0.7, -0.35], [0.4, -0.95, -0.7]]) f.block(sand, C, w, P_COR + z0, P_COR + z1, 0.52, sand, true, 0.3)
+        f.block(sand, C, 0.42, P_COR + 1.5, zt + 0.3, 0.72, sand, true, 0.3)
+        for (const e of [-1, 1]) {
+          const q = (d: number, r: number) => Array.from({ length: 12 }, (_, i): V3 => f.P(C + e * 0.5 + r * Math.cos((Math.PI * i) / 6), P_COR + 1.78 + r * Math.sin((Math.PI * i) / 6), d))
+          const a = q(0.3, 0.32), b = q(0.66, 0.32), c0 = f.P(C + e * 0.5, P_COR + 1.78, 0)
+          for (let i = 0; i < 12; i++) { const j = (i + 1) % 12; poly(sand, [a[i], a[j], b[j], b[i]], [a[i][0] + a[j][0] - 2 * f.P(C + e * 0.5, 0, 0.3)[0], a[i][1] + a[j][1] - 2 * f.P(C + e * 0.5, 0, 0.3)[1], a[i][2] + a[j][2] - 2 * c0[2]]) }
+          poly(sand, b, f.N)
+          poly(sand, q(0.72, 0.13), f.N)
+        }
+      } else poly(sand, el(1.2, 0.75, dd), f.N)
     }
-    // chamfers: quoins
-    for (const i of [1, 5]) {
+    // the plinth on the gable's crown, the two seated putti and the lyre between them
+    f.block(sand, C, 2.5, zt - 0.5, zt + 0.35, 0.2, sand, false, -0.55, true)
+    if (detail) {
+      const z = zt + 0.35, Q = (x: number, h: number, d: number): V3 => f.P(C + x, z + h, d)
+      const ball = (x: number, h: number, d: number, r: number, k = 1) => { const c = Q(x, h, d); revolve(cu, [c[0], c[1]], [[r * 0.5, c[2] - r * 0.87 * k], [r * 0.95, c[2] - r * 0.3 * k], [r * 0.95, c[2] + r * 0.3 * k], [r * 0.5, c[2] + r * 0.87 * k]], 8) }
+      for (const e of [-1, 1]) {
+        ball(e * 0.92, 0.5, -0.2, 0.34, 1.45) // the body
+        ball(e * 0.9, 1.2, -0.14, 0.25) // the head
+        limb(cu, Q(e * 0.84, 0.2, -0.15), Q(e * 0.7, 0.24, 0.32), 0.18, 0.15) // the inner leg, over the edge
+        limb(cu, Q(e * 0.7, 0.28, 0.28), Q(e * 0.66, -0.32, 0.36), 0.15, 0.09)
+        limb(cu, Q(e * 1.02, 0.2, -0.15), Q(e * 1.24, 0.18, 0.26), 0.18, 0.15) // the outer leg
+        limb(cu, Q(e * 1.24, 0.22, 0.22), Q(e * 1.38, -0.44, 0.32), 0.15, 0.09)
+        limb(cu, Q(e * 0.76, 0.8, -0.16), Q(e * 0.36, 0.95, -0.05), 0.12, 0.08) // the arm to the lyre
+        limb(cu, Q(e * 1.12, 0.8, -0.16), Q(e * 1.34, 0.46, 0.08), 0.12, 0.09) // the arm with the twig
+        limb(cu, Q(e * 1.34, 0.46, 0.08), Q(e * 1.62, 0.6, 0.14), 0.04, 0.12, 4)
+        limb(cu, Q(e * 1.02, 0.75, -0.36), Q(e * 1.4, 1.05, -0.5), 0.18, 0.05, 4) // the wing
+      }
+      // the lyre: a foot, the shell-shaped body, two bowed arms, the yoke
+      f.block(cu, C, 0.7, z - 0.02, z + 0.25, 0.05, cu, false, -0.35, true)
+      ball(0, 0.5, -0.12, 0.33, 0.85)
+      for (const e of [-1, 1]) {
+        const a: [number, number][] = [[0.3, 0.55], [0.34, 0.85], [0.2, 1.2], [0.24, 1.5], [0.38, 1.68]]
+        for (let i = 0; i < a.length - 1; i++) limb(cu, Q(e * a[i][0], a[i][1], -0.12), Q(e * a[i + 1][0], a[i + 1][1], -0.12), 0.055, 0.05, 5)
+      }
+      limb(cu, Q(-0.24, 1.42, -0.12), Q(0.24, 1.42, -0.12), 0.045, 0.045, 5)
+      for (const x of [-0.09, 0, 0.09]) limb(cu, Q(x, 0.7, -0.12), Q(x, 1.55, -0.12), 0.018, 0.018, 3)
+    } else {
+      f.block(cu, C, 2.2, zt + 0.35, zt + 1.35, 0.0, cu, false, -0.45, true)
+      f.block(cu, C, 0.6, zt + 1.35, zt + 2.0, -0.05, cu, false, -0.3, true)
+    }
+    // the side doors beside the bays (photo "Ansicht Gorch-Fock-Wall")
+    for (const i of [2, 4]) {
+      const g = F(PR[i], PR[(i + 1) % 6]), s = i === 2 ? 1.75 : g.L - 1.75
+      door(g, s, 1.5, 3.4, 0.4)
+      if (detail) stoop(g, s, 2.1, 0.9, stepEnd(i === 2 ? 0.6 : 1.9), 0.25)
+    }
+    // the chamfered corners: banded brick
+    if (detail) for (const i of [1, 5]) {
       const g = F(PR[i], PR[(i + 1) % 6])
-      g.block(sand, g.L / 2, 1.2, 1.0, P_ENT, 0.1, null, false, 0)
-      if (detail) oculus(g, g.L / 2, 8.4, 0.4, 0.1)
+      for (let z = 0.65; z < 11.9; z += 0.72) if (z < 4.7 || z > 5.8) g.block(brick, g.L / 2, g.L - 0.1, z, z + 0.52, 0.09, brick, true, 0)
     }
     // the sides over the bays' roofs
     for (const i of [2, 4]) {
@@ -687,19 +849,24 @@ function build(detail: boolean) {
     const Z0 = P_COR, Z1 = 18.9, Z2 = 23.8
     slate.loft([ring3(R0, Z0), ring3(R1, Z1)])
     slate.loft([ring3(R1, Z1), ring3(R2, Z2)])
-    band(cu, R1, -0.05, 0.14, Z1 - 0.3, Z1 + 0.14)
+    cap(cu, R2, Z2) // the deck under the lantern
+    band(cu, R1, -0.22, 0.14, Z1 - 0.3, Z1 + 0.14)
     // copper ridges on the pyramid's hips
     if (detail) for (let i = 0; i < 6; i++) {
       const a = R1[i], b = R2[i]
+      // a low copper roll over the hip, its edges on the two roof slopes
       const nx = a[0] - C0[0], ny = a[1] - C0[1], l = Math.hypot(nx, ny)
-      const tx = -ny / l * 0.12, ty = nx / l * 0.12
-      const q: V3[] = [[a[0] + tx, a[1] + ty, Z1 + 0.06], [a[0] - tx, a[1] - ty, Z1 + 0.06], [b[0] - tx, b[1] - ty, Z2 + 0.08], [b[0] + tx, b[1] + ty, Z2 + 0.08]]
-      poly(cu, q, [nx, ny, l * 0.8])
+      const top = (p: XY, z: number): V3 => [p[0] + (nx / l) * 0.05, p[1] + (ny / l) * 0.05, z + 0.08]
+      for (const j of [(i + 1) % 6, (i + 5) % 6]) {
+        const k = Math.hypot(R1[j][0] - a[0], R1[j][1] - a[1]), k2 = Math.hypot(R2[j][0] - b[0], R2[j][1] - b[1])
+        const ea: V3 = [a[0] + ((R1[j][0] - a[0]) / k) * 0.16, a[1] + ((R1[j][1] - a[1]) / k) * 0.16, Z1], eb: V3 = [b[0] + ((R2[j][0] - b[0]) / k2) * 0.16, b[1] + ((R2[j][1] - b[1]) / k2) * 0.16, Z2]
+        poly(cu, [ea, top(a, Z1), top(b, Z2), eb], [nx, ny, l * 0.8])
+      }
     }
     // lantern: copper base, glazed sides, railing, flagpole
     const LH = 2.05
     const lr = rect(-LH, LH, C0[1] - LH, C0[1] + LH)
-    prism(cu, lr, Z2, Z2 + 1.2, cu)
+    prism(cu, lr, Z2, Z2 + 1.2, cu, true)
     for (let i = 0; i < 4; i++) {
       const f = F(lr[i], lr[(i + 1) % 4])
       f.quad(win, f.L / 2, f.L - 0.9, Z2 + 0.25, Z2 + 1.0, 0.06)
@@ -717,13 +884,23 @@ function build(detail: boolean) {
       dormer(g, 1.0, 1.1, 0, 20.2, 0, 1.2, true)
     }
   }
-  // the entrance canopy (way/1357562103): glass on an iron frame, on posts
+  // the entrance canopy (way/1357562103): glass on an iron frame
   {
     const cr = rect(-6.15, 6.15, -52.5, PY0)
     prism(glass, cr, 4.25, 4.5, glass, true)
     const f = F([-6.15, -52.5], [6.15, -52.5])
-    f.block(slate, f.L / 2, f.L, 3.95, 4.3, 0.08, null, true, -0.08)
-    for (const s of detail ? [0.15, 4.2, 8.1, 12.15] : [0.15, 12.15]) cyl(slate, f.P(s, 0, -0.15).slice(0, 2) as XY, 0.09, 0.09, 0, 3.95, 6, null)
+    f.block(slate, f.L / 2, f.L, 3.95, 4.3, 0.08, null, true, -0.08, true)
+    // it hangs on scrolled iron brackets on the wall; it has no posts (photo "Eingangsdetail")
+    for (const dx of [-5.6, -2.75, -1.35, 1.35, 2.75, 5.6]) {
+      const P = (d: number, z: number) => fFront.P(PF + dx, z, d)
+      if (detail) {
+        const rod = (a: V3, b: V3, r = 0.045) => limb(slate, a, b, r, r, 4)
+        rod(P(0.1, 4.14), P(3.85, 4.14)); rod(P(0.13, 4.15), P(0.13, 2.05))
+        const c: [number, number][] = [[3.8, 3.98], [2.3, 3.66], [1.2, 3.2], [0.55, 2.65], [0.16, 2.0]]
+        for (let i = 0; i < 4; i++) rod(P(...c[i]), P(...c[i + 1]))
+        for (const [d, z, r] of [[0.72, 3.62, 0.42], [1.65, 3.82, 0.27]]) for (let k = 0; k < 6; k++) rod(P(d + r * Math.cos((k * Math.PI) / 3), z + r * Math.sin((k * Math.PI) / 3)), P(d + r * Math.cos(((k + 1) * Math.PI) / 3), z + r * Math.sin(((k + 1) * Math.PI) / 3)), 0.03)
+      } else for (const e of [-1, 1]) poly(slate, [P(0, 4.25), P(0, 2.4), P(3.6, 4.25)], [e, 0, 0])
+    }
   }
 
   // ===========================================================================
@@ -734,7 +911,7 @@ function build(detail: boolean) {
     for (let i = 0; i <= n; i++) { const th = -Math.PI / 2 + (Math.PI / 2) * (i / n); arc.push([sg * (BC[0] + BR * Math.cos(th)), BC[1] + BR * Math.sin(th)]) }
     const ring: XY[] = [[sg * PW, BC[1] - BR], ...arc, [sg * (BC[0] + BR), -33.7], [sg * BSTEP, -33.7], [sg * BSTEP, HY0], [sg * PW, HY0]]
     const R = orient(ring, true)
-    walls(brick, R, 0, H_COR, (i) => {
+    walls(brick, R, FOOT, H_COR, (i) => {
       const a = R[i], b = R[(i + 1) % R.length]
       return (Math.abs(a[0] - sg * PW) < 0.01 && Math.abs(b[0] - sg * PW) < 0.01) || (Math.abs(a[1] - HY0) < 0.01 && Math.abs(b[1] - HY0) < 0.01)
     })
@@ -746,7 +923,8 @@ function build(detail: boolean) {
     const line: XY[] = [...arc, [sg * (BC[0] + BR), -33.7], [sg * BSTEP, -33.7], [sg * BSTEP, HY0]]
     const L = sg > 0 ? line : [...line].reverse()
     const A = sg > 0 ? arc : [...arc].reverse()
-    strip(sand, L, 0, 0.1, 0, 1.0, { top: sand, bottom: false })
+    footLine(L)
+    if (detail) strip(sand, A, 0, 0.14, 1.75, 1.95)
     strip(sand, L, 0, 0.4, H_COR - 0.6, H_COR, { top: sand })
     strip(sand, A, 0, 0.9, 5.2, 5.5, { top: sand })
     if (!detail) {
@@ -760,23 +938,21 @@ function build(detail: boolean) {
       const f = faces[i]
       window(f, f.L / 2, 1.5, 6.1, 9.1, 1, 0.2)
       window(f, f.L / 2, 1.4, 2.0, 4.1, 0.3, 0.2)
-      if (detail) f.block(sand, f.L / 2, 1.5, 9.4, 10.1, 0.14, sand, true, 0)
+      if (detail) { f.block(sand, f.L / 2, 1.5, 9.4, 9.8, 0.2, sand, true, 0); f.block(sand, f.L / 2, 0.8, 9.8, 10.15, 0.2, sand, true, 0) }
     }
     // a turret on the bay's outer corner
     turret([sg * 18.3, -32.85], H_COR, H_BAL, 0.52, 1.4, 1.9)
-    // the side entrance in the step (the door seen in "Ansicht Gorch-Fock-Wall")
-    if (detail) door(step, step.L / 2, 1.3, 3.2)
   }
 
   // ===========================================================================
   // THE KLEINE HALLE block to the north-east.
   const NR: XY[] = [[-16.7, 13.0], [17.8, 13.0], [17.8, 46.6], [9.3, 46.6], [9.3, 45.0], [-10.7, 45.0], [-10.7, 46.6], [-18.1, 46.6], [-18.1, 17.6], [-16.7, 17.6]]
-  walls(brick, NR, 0, N_COR, (i) => i === 0)
+  walls(brick, NR, FOOT, N_COR, (i) => i === 0)
+  foot(NR, (i) => i === 0)
   poly(brick, [[NR[0][0], NR[0][1], H_COR], [NR[1][0], NR[1][1], H_COR], [NR[1][0], NR[1][1], N_COR], [NR[0][0], NR[0][1], N_COR]], [0, -1, 0])
   cap(slate, NR, N_COR)
-  band(sand, NR, 0, 0.1, 0, 1.0, { bottom: false, skip: (i) => i === 0 })
   band(sand, NR, 0, 0.35, N_COR - 0.5, N_COR, { skip: (i) => i === 0 })
-  band(sand, NR, -0.1, 0.12, 5.9, 6.2, { skip: (i) => i === 0 })
+  band(sand, NR, -0.1, 0.12, 1.9, 2.15, { skip: (i) => i === 0 })
   // windows: three floors on each face, spread at about 3.6 m
   for (let i = 1; i < NR.length; i++) {
     const a = NR[i], b = NR[(i + 1) % NR.length], f = F(a, b)
@@ -789,7 +965,7 @@ function build(detail: boolean) {
       const y = a[1] + (b[1] - a[1]) * (s / f.L)
       if (isNW && y > 26.6 && y < 37.2) continue // the domed bay
       if (isSE && y > 26.6 && y < 37.8) continue // the entrance pavilion
-      if (detail) f.quad(win, s, 1.0, 0.35, 0.95, 0.18)
+      if (detail) window(f, s, 1.05, 0.8, 1.6, 0.3, 0.16)
       window(f, s, 1.35, 2.5, 5.2, 0.3, 0.25)
       window(f, s, 1.2, 7.0, 9.3, 0.3, 0.24)
     }
@@ -822,23 +998,24 @@ function build(detail: boolean) {
   // The domed bay on the Gorch-Fock-Wall side.
   {
     const c: XY = [-19.4, 31.9], r = 4.0
-    const angs = detail ? [90, 100, 110, 120, 130, 140, 150, 210, 220, 230, 240, 250, 260, 270] : [90, 110, 130, 150, 210, 230, 250, 270]
+    const angs = detail ? [90, 100, 110, 120, 130, 140, 150, 210, 220, 230, 240, 250, 260, 270] : [90, 120, 150, 210, 240, 270]
     const arc: XY[] = angs.map((a): XY => [c[0] + r * Math.cos((a * Math.PI) / 180), c[1] + r * Math.sin((a * Math.PI) / 180)])
     const n = arc.length - 1
     const ring: XY[] = [[-18.45, 35.9], ...arc, [-18.45, 27.9]]
-    walls(brick, ring, 0, N_COR, (i) => i === ring.length - 1)
+    walls(brick, ring, FOOT, N_COR, (i) => i === ring.length - 1)
+    footLine(arc)
     cap(slate, ring, N_COR)
     const faces: Face[] = []
     for (let i = 0; i < n; i++) faces.push(F(arc[i], arc[i + 1]))
     for (const f of faces) {
-      f.block(sand, f.L / 2, f.L, 0, 1.0, 0.1, sand, false, 0)
       f.block(sand, f.L / 2, f.L, N_COR - 0.55, N_COR, 0.4, sand, true, 0)
     }
     const mid = faces.reduce((a, b) => (b.L > a.L ? b : a))
     // the arched door with its hood, the big arched window and its balcony, in a sandstone frame
     const M = mid.L / 2
-    mid.block(sand, M, 3.4, 0.0, 10.0, 0.08, null, false, 0)
+    mid.block(sand, M, 3.4, 0.5, 10.0, 0.08, null, false, 0)
     door(mid, M, 1.7, 3.6, 1, 0.08)
+    stoop(mid, M, 2.4, 1.0, stepEnd(2.3))
     window(mid, M, 1.7, 6.2, 9.4, 1, 0.3, 0.08)
     mid.block(slate, M, 3.0, 4.0, 4.2, 1.2, slate, true, 0.08)
     mid.block(sand, M, 2.6, 5.3, 5.65, 0.8, sand, true, 0.08)
@@ -846,11 +1023,11 @@ function build(detail: boolean) {
     for (const f of [faces[1], faces[n - 2]]) { window(f, f.L / 2, 1.0, 2.5, 5.0, 0.3, 0.2); window(f, f.L / 2, 0.9, 7.0, 9.2, 0.3, 0.2) }
     // the bell roof: slate with copper ribs, a copper lantern
     const prof: [number, number][] = [[r + 0.3, N_COR], [r + 0.25, N_COR + 0.4], [r - 0.1, 12.6], [r - 0.7, 14.2], [r - 1.6, 15.5], [r - 2.6, 16.2], [0.95, 16.4]]
-    revolve(slate, c, prof, detail ? 20 : 10, 0, true)
+    revolve(slate, c, prof, detail ? 20 : 8, 0, true)
     revolve(cu, c, [[1.1, 16.4], [1.0, 17.3], [1.2, 17.45], [0.7, 18.0], [0.12, 18.8]], CYL, 0, true)
     // copper ribs on the bell roof's front half
-    for (let k = 1; k < (detail ? 8 : 4); k++) {
-      const th = Math.PI / 2 + (Math.PI * k) / (detail ? 8 : 4)
+    if (detail) for (let k = 1; k < 8; k++) {
+      const th = Math.PI / 2 + (Math.PI * k) / 8
       const u: XY = [Math.cos(th), Math.sin(th)], v: XY = [-u[1] * 0.12, u[0] * 0.12]
       for (let j = 0; j < prof.length - 1; j++) {
         const [ra, za] = prof[j], [rb, zb] = prof[j + 1]
@@ -863,33 +1040,40 @@ function build(detail: boolean) {
   {
     const x0 = 17.8, x1 = 21.2, y0 = 27.1, y1 = 37.3
     const r = rect(14.0, x1, y0, y1)
-    walls(brick, r, 0, N_COR, (i) => i === 3)
+    walls(brick, r, FOOT, N_COR, (i) => i === 3)
+    foot(orient(r, true), (i) => i === 3)
     const f = F([x1, y0], [x1, y1]), W = f.L
-    f.block(sand, W / 2, W, 0, 0.9, 0.1, sand, false, 0)
     f.block(sand, W / 2, W, 4.45, 4.75, 0.2, sand, true, 0)
-    f.block(sand, W / 2, W, N_COR - 1.0, N_COR, 0.4, sand, true, 0)
-    for (const s of [0.35, W - 0.35]) f.block(sand, s, 0.7, 0.9, N_COR - 1.0, 0.12, null, false, 0)
+    f.block(sand, W / 2, W, N_COR - 1.0, N_COR, 0.42, sand, true, 0)
+    for (const ds of [-4.55, -1.6, 1.6, 4.55]) pilaster(f, W / 2 + ds, 1.0, 4.75, N_COR - 1.0, 0.16, 0.5, 0.35)
     for (const ds of [-3.2, 0, 3.2]) {
       door(f, W / 2 + ds, 1.7, 3.7, 0.25)
       window(f, W / 2 + ds, 1.5, 5.4, 8.5, 0.35, 0.25)
       oculus(f, W / 2 + ds, 9.35, 0.5, 0, 0.3)
     }
-    segGable(f, N_COR, 3.1, 5.6)
-    f.quad(sand, W / 2, 2.4, N_COR + 0.35, N_COR + 1.9, 0.06)
-    f.quad(win, W / 2, 1.6, N_COR + 0.5, N_COR + 1.7, 0.12)
+    { // the broad segmental gable: a deep stone moulding under copper, a barrel roof behind, a finial
+      const hw = W / 2, h = 3.0, Rr = (hw * hw + h * h) / (2 * h), a0 = Math.asin(hw / Rr), n = detail ? 9 : 3
+      curvedGable(f, hw, N_COR, Array.from({ length: n + 1 }, (_, i): XY => [Rr * Math.sin((a0 * i) / n), h - Rr + Rr * Math.cos((a0 * i) / n)]), 0.6, 0.02, 5.6, brick, slate)
+      const q = f.P(hw, 0, -0.1)
+      if (detail) revolve(cu, [q[0], q[1]], [[0.2, N_COR + h], [0.08, N_COR + h + 0.3], [0.2, N_COR + h + 0.55], [0.04, N_COR + h + 1.1]], 8, 0, false)
+    }
+    f.quad(sand, W / 2, 2.4, N_COR + 0.35, N_COR + 1.9, 0.1)
+    f.quad(win, W / 2, 1.6, N_COR + 0.5, N_COR + 1.7, 0.16)
     // the iron canopy along the front
     prism(glass, rect(x1 + 0.1, x1 + 3.0, y0 - 0.6, y1 + 0.6), 4.2, 4.42, glass, true)
     const g = F([x1 + 3.0, y0 - 0.6], [x1 + 3.0, y1 + 0.6])
-    g.block(slate, g.L / 2, g.L, 3.9, 4.25, 0.08, null, true, -0.08)
-    for (const s of detail ? [0.2, 4.0, 7.6, 11.2] : [0.2, 11.2]) cyl(slate, g.P(s, 0, -0.15).slice(0, 2) as XY, 0.09, 0.09, 0, 3.9, 6, null)
+    g.block(slate, g.L / 2, g.L, 3.9, 4.25, 0.08, null, true, -0.08, true)
+    for (const s of detail ? [0.2, 4.0, 7.6, 11.2] : [0.2, 11.2]) cyl(slate, g.P(s, 0, -0.15).slice(0, 2) as XY, 0.09, 0.09, FOOT, 3.9, 6, null)
   }
 
+  // up to the street datum (Part keeps glTF's axes: y is up)
+  for (const p of [brick, sand, slate, cu, win, glass]) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] += LIFT
   return { brick, sand, slate, cu, win, glass }
 }
 
 // ===== Materials ==============================================================
 /** Floodlights before the front: the pavilion's and bays' front faces, brightest low. */
-const frontLight = (p: V3, n: V3) => (p[1] > -31 || n[2] > 0.6 || n[1] > 0.2 ? 0 : Math.max(0.3, 1 - 0.04 * p[2]))
+const frontLight = (p: V3, n: V3) => (p[1] > -31 || n[2] > 0.6 || n[1] > 0.2 ? 0 : Math.max(0.3, 1 - 0.04 * Math.max(0, p[2] - LIFT)))
 if (import.meta.main) {
   for (const detail of [false, true]) {
     const m = build(detail)
