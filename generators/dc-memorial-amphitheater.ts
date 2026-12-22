@@ -26,6 +26,9 @@
  * the building:part way/1065498812 (the stage and apse). The Tomb of the
  * Unknown Soldier is not a building in OSM and is not modelled; nor are the
  * plaza, the steps down to it or the sentry box (way/1519132354).
+ * OSM has since deleted that relation and part and maps the building as
+ * way/1573456575 (ring and stage) and way/1573775154 (the hall, "Reception
+ * Building"); the catalog's `replaces` lists those two.
  *
  * Evidence
  * - OSM (measured, in the model frame): the bowl an ellipse 47.2 × 61.0 m

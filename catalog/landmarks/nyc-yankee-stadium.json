@@ -9,6 +9,7 @@
   "minzoom": 14,
   "wikidata": "Q753529",
   "replaces": [
+    "relation/2435389",
     "way/24801630"
   ],
   "place": "new-york-area"
