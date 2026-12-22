@@ -40,7 +40,15 @@
  *     3003", Dietmar Rabich, CC BY-SA 4.0 (the helm close up);
  *   - "Projekt Heißluftballon - Highflyer -IMG-1407", Jean11,
  *     CC BY-SA 3.0 de (from high in the north-east);
- *   - "Hamburg - St. Katharinenkirche", Johan Bakker, CC BY-SA 4.0.
+ *   - "Hamburg - St. Katharinenkirche", Johan Bakker, CC BY-SA 4.0;
+ *   - "2015 Hauptkirche St Katharinen (Hamburg) (1)" to "(3)", Chris06,
+ *     CC BY-SA 4.0 (the annex's copper storey and the south side's lights
+ *     close up; the parish building's pilasters, windows and door);
+ *   - "Altstadt, Hamburg, Germany - panoramio (134)" and "(136)", hh
+ *     oldman, CC BY 3.0 (the east end; the whole south side in one view: the
+ *     bays, the roof's eleven dormers, the annex's rows, the link);
+ *   - "Hamburg St. Katharinen DS771n" and "DS773n", AltSylt, CC BY-SA 4.0
+ *     (the west portal).
  *
  * Measured (ortho, OSM): the plan; the tower 13 m square, the octagon 11.2 m
  * across its flats with its faces to the cardinal points; the hall's ridge
@@ -57,8 +65,9 @@
  * verdigris: samples #5d5552 to #72675f in sun), the hall's roof grey-brown
  * (#736d67 in sun, the ortho #99918c), the brick orange-red, the octagon's
  * quoins, the tower's cornice and the west frontispiece sandstone. OSM tags
- * the roofs green (#8ac4b3); photos and ortho show no green, so they are
- * drawn grey-brown.
+ * the roofs green (#8ac4b3); photos and ortho show the hall and helm brown,
+ * so they are. Only the hipped annex south of the tower has a green copper
+ * roof (2015 photos; "St. Katharinen (Hamburg) 01" shows it pale grey).
  *
  * Features:
  * - The square tower (both): brick shaft to 45 m, a sandstone string course
@@ -84,31 +93,35 @@
  *   the 28 m window in its middle face between buttresses that climb into
  *   the gable; St. Catherine on her pedestal; stepped buttresses with copper
  *   weatherings where OSM and the orthophoto have them; tall windows on the
- *   north and east, on the south paired lights with a round one over them;
- *   the two-stage stair turret beside the tower; the roof's small vent
- *   dormers (detail).
- * - The annexes (both): the two-storey flat-roofed annex along the south
- *   side with its window rows, the glazed link, the hipped parish building
- *   at the south-east, the three-storey hipped annex south of
- *   the tower.
+ *   north and east, on the south a plain window in the first bay and paired
+ *   lights with a round one over them in the next four;
+ *   the two-stage stair turret beside the tower; the copper-clad shaft on the
+ *   ridge; the roof's shed dormers, six over five (detail).
+ * - The annexes (both): the flat-roofed annex along the south side, two
+ *   brick storeys with copper panels between their windows, a glazed copper
+ *   storey over them and an arched stone portal in the third bay; the glazed
+ *   link; the parish building at the south-east under its roof leaning on
+ *   the aisle, with pilasters (detail), two window rows and the white door in
+ *   its south-east face; the three-storey hipped annex south of the tower.
  * - Omitted: the tower's interior and bells, the
- *   church's inner piers, the small chimney on the roof.
+ *   church's inner piers.
  * - Night: the tower and the helm floodlit (the helm fading to the spire),
  *   the walls a little; the windows glow.
  *
  * Ground: the map's terrain (Mapterhorn) under the outline falls about 7 m
  * from the south-west annex to the south-east corner; like the rest of the
  * old town it is a surface model, and the photos show the Katharinenkirchhof
- * level. All heights here are above the street, which stands LIFT = 4.5 m
- * above y = 0: the least that shows the west portal (drawn ground 5.0 m at
- * the door). Walls, buttresses and the step's brick base run down to y = 0,
- * doors and surrounds do not. That leaves 2-3 m of bare wall under the choir
- * and 4-4.5 m under the parish building at the south-east. Still hidden:
- * most of the ground-floor windows of the annex south of the tower.
+ * level. All heights here are above the street, which stands LIFT = 6 m
+ * above y = 0: the least that clears every window and the west portal (drawn
+ * ground 5.0 m at the door). Walls and buttresses run down plain to y = 0,
+ * doors and surrounds do not. That leaves 3.5-5 m of bare wall under the
+ * choir and the parish building on the low side, where a flight of steps
+ * that is not there in reality leads from the parish door to the drawn
+ * ground; shorter ones stand at the portal and the annex's door.
  *
  * No night photo was found; the night look is planned, not matched.
  *
- * Doubts: the hall roof's slight flattening above the eaves is not drawn;
+ * Doubts: the north slope's dormers repeat the south's; the hall roof's slight flattening above the eaves is not drawn;
  * the narrow window beside the parish building is left out (OSM's outline
  * covers it); the north side is seen only at its west end; the south
  * annexes' roofs are read from the ortho and one photo; the west gable's
@@ -119,7 +132,7 @@ import { PALETTE, finish } from './palette'
 
 type XY = [number, number]
 
-const LIFT = 4.5 // the street above y = 0, see Ground
+const LIFT = 6.0 // the street above y = 0, see Ground
 const Z = (h: number) => (h <= 0 ? 0 : h + LIFT)
 
 // ===== Plan and heights ======================================================
@@ -157,8 +170,9 @@ const env = (ps: Plane[], p: XY) => Math.min(...ps.map((P) => ph(P, p)))
 
 function build(detail: boolean) {
   const brick = new Part()
-  const roof = new Part()   // the roofs: grey-brown
-  const copper = new Part() // the helm, broaches, caps, dials
+  const copper = new Part() // the brown sheet copper of the roofs, the helm, broaches, caps, dials
+  const roof = copper
+  const patina = new Part() // the green copper roof of the annex south of the tower
   const gilt = new Part()
   const stone = new Part()  // sandstone
   const win = new Part()
@@ -293,6 +307,24 @@ function build(detail: boolean) {
     }
     /** A doorstep: stone at the street, its base carried down to y = 0 in brick. */
     const step = (s: number, w: number, h: number, d: number) => { block(brick, s, w, 0, 0.02, d - 0.06, null); block(stone, s, w + 0.12, 0.02, h, d) }
+    /** Steps from the sill h of a door down to the ground the map draws (`ground`, metres over y = 0), closed down to y = 0 in
+     *  brick under stone treads: straight out (along 0), or from a landing along the wall to the right (1) or left (-1). */
+    const flight = (s: number, w: number, h: number, ground: number, d0: number, along = 0, tread = 0.3) => {
+      const fine = Math.ceil((h + LIFT - ground + 0.3) / 0.33), n = detail ? fine : Math.ceil(fine / 2)
+      // both models' flights end at the same spot, so that they are set on the same ground
+      const rise = 0.33 * fine / n, going = tread * (fine - 1) / Math.max(1, n - 1), base = -LIFT, part = along ? brick : stone
+      // u runs down the flight from its start, v across it
+      const at = (u: number, v: number, z: number): V3 => { const q = along ? P(s + along * u, 0, v) : P(s + v, 0, u); return [q[0], q[1], Math.max(0, z + LIFT)] }
+      const down: V3 = along ? [along * t[0], along * t[1], 0] : N, side: V3 = along ? N : [t[0], t[1], 0], [v0, v1] = along ? [0, d0] : [-w / 2, w / 2]
+      const run = along ? w / 2 : d0, start = along ? -w / 2 : 0
+      for (let k = 0; k < n; k++) {
+        const top = h - rise * k, a = k ? run + going * (k - 1) : start, b = run + going * k, low = k === n - 1 ? base : top - rise
+        rawPoly(stone, [at(a, v0, top), at(a, v1, top), at(b, v1, top), at(b, v0, top)], [0, 0, 1])
+        rawPoly(part, [at(b, v0, low), at(b, v1, low), at(b, v1, top), at(b, v0, top)], down)
+        for (const [v, sg] of [[v0, -1], [v1, 1]]) rawPoly(part, [at(a, v, base), at(b, v, base), at(b, v, top), at(a, v, top)], [sg * side[0], sg * side[1], 0])
+      }
+      if (along) rawPoly(part, [at(start, v0, base), at(start, v1, base), at(start, v1, h), at(start, v0, h)], [-down[0], -down[1], 0])
+    }
     /** A round-headed ring of brick or stone standing out round an opening (arch only, from the springing). */
     const archRing = (part: Part, s: number, w: number, wo: number, spring: number, d: number, n = detail ? 8 : 4) => {
       for (let i = 0; i < n; i++) {
@@ -319,7 +351,7 @@ function build(detail: boolean) {
       for (const sg of [-1, 1]) block(brick, s + sg * (w / 2 + R / 2), R, h0, spring, D, null)
       const o = pointed(s, w + 2 * R, spring, D, n), i = pointed(s, w, spring, D, n)
       for (let k = 0; k < o.length - 1; k++) poly(brick, [o[k], o[k + 1], i[k + 1], i[k]], N)
-      block(stone, s, w + 2 * R + 0.1, h0 - 0.3, h0, D + 0.08)
+      block(copper, s, w + 2 * R + 0.1, h0 - 0.3, h0, D + 0.08) // sheet-copper sills
       if (!lights) return
       lancet(win, s, w, h0, spring, 0.06)
       if (detail) {
@@ -334,25 +366,28 @@ function build(detail: boolean) {
     /** The south aisle's window: two pointed lights and a round one within one brick arch. */
     const twin = (s: number, w: number, h0: number, spring: number) => {
       big(s, w, h0, spring, 0)
-      for (const sg of [-1, 1]) lancet(win, s + sg * w * 0.235, w * 0.36, h0, spring - 0.5, 0.06)
-      disc(win, s, spring + w * 0.33, w * 0.19, 0.06, detail ? 12 : 8)
+      const e = w * 0.245, lw = w * 0.36, ch = spring + w * 0.4, cr = w * 0.14
+      for (const sg of [-1, 1]) lancet(win, s + sg * e, lw, h0, spring - 0.6, 0.06)
+      disc(win, s, ch, cr, 0.06, detail ? 12 : 8)
       if (detail) {
-        ring(stone, s, spring + w * 0.33, w * 0.19, w * 0.19 + 0.14, 0.12, 12)
-        for (const sg of [-1, 1]) { block(stone, s + sg * w * 0.235, 0.1, h0, spring + 0.2, 0.12, null); quad(stone, s + sg * w * 0.235, w * 0.36, h0 + 2.2, h0 + 2.3, 0.18) }
+        ring(brick, s, ch, cr, cr + 0.22, 0.14, 12)
+        for (const sg of [-1, 1]) { for (const d of [-0.17, 0.17]) block(stone, s + sg * e + d * lw, 0.08, h0, spring + 0.1, 0.12, null); for (const h of [1.6, 3.2]) quad(stone, s + sg * e, lw, h0 + h, h0 + h + 0.08, 0.18) }
       }
     }
-    return { L, t, out, P, N, quad, pointed, lancet, arched, disc, ring, block, big, step, archRing, pediment, oval, twin }
+    return { L, t, out, P, N, quad, pointed, lancet, arched, disc, ring, block, big, step, flight, archRing, pediment, oval, twin }
   }
   type Face = ReturnType<typeof face>
 
   /** A stepped buttress on face f at s: its steps as [depth, height], each weathered in copper. */
-  function buttress(f: Face, s: number, w: number, steps: [number, number][]) {
+  function buttress(f: Face, s: number, w: number, steps: [number, number][], back = 0) { // back: where the top weathering ends
     steps.forEach(([d, h], i) => {
-      const d2 = i + 1 < steps.length ? steps[i + 1][0] : 0, up = (d - d2) * 1.3, a = s - w / 2, b = s + w / 2
+      const d2 = i + 1 < steps.length ? steps[i + 1][0] : back, up = (d - d2) * 1.3, a = s - w / 2, b = s + w / 2, l = detail ? 0.06 : 0, v = detail ? 0.08 : 0
       f.block(brick, s, w, i ? steps[i - 1][1] : 0, h, d, null)
-      poly(copper, [f.P(a - 0.06, h, d + 0.08), f.P(b + 0.06, h, d + 0.08), f.P(b + 0.06, h + up, d2), f.P(a - 0.06, h + up, d2)], [f.N[0], f.N[1], 1])
-      poly(brick, [f.P(a, h, d2), f.P(a, h, d), f.P(a, h + up - 0.08, d2)], [-f.t[0], -f.t[1], 0])
-      poly(brick, [f.P(b, h, d2), f.P(b, h + up - 0.08, d2), f.P(b, h, d)], [f.t[0], f.t[1], 0])
+      poly(copper, [f.P(a - l, h, d + v), f.P(b + l, h, d + v), f.P(b + l, h + up, d2), f.P(a - l, h + up, d2)], [f.N[0], f.N[1], 1])
+      poly(brick, [f.P(a, h, d2), f.P(a, h, d), f.P(a, h + up, d2)], [-f.t[0], -f.t[1], 0])
+      poly(brick, [f.P(b, h, d2), f.P(b, h + up, d2), f.P(b, h, d)], [f.t[0], f.t[1], 0])
+      if (detail) for (const [x0, x1] of [[a - l, a], [b, b + l]]) poly(copper, [f.P(x0, h, d), f.P(x1, h, d), f.P(x1, h + up, d2), f.P(x0, h + up, d2)], [-f.N[0], -f.N[1], -1])
+      if (detail) for (const [x, sg] of [[a - l, -1], [b + l, 1]]) poly(copper, [f.P(x, h, d), f.P(x, h, d + v), f.P(x, h + up, d2)], [sg * f.t[0], sg * f.t[1], 0])
       if (detail) poly(copper, [f.P(a - 0.06, h, d), f.P(b + 0.06, h, d), f.P(b + 0.06, h, d + 0.08), f.P(a - 0.06, h, d + 0.08)], [0, 0, -1])
     })
   }
@@ -363,20 +398,25 @@ function build(detail: boolean) {
   for (let i = 0; i < 7; i++) roofWall(brick, HALL[i], HALL[i + 1], HALL_ROOF)
   roofWall(brick, [W, N], [W, TY + TH], HALL_ROOF)
   roofWall(brick, [W, TY - TH], [W, S], HALL_ROOF)
-  envelope(roof, grow(HALL, 0.4), HALL_ROOF)
+  // It overhangs the eaves only; the gables' copings close its other edges.
+  envelope(roof, [[W, S - 0.4], [24.42, S - 0.4], HALL[2], HALL[3], HALL[4], HALL[5], [28.2, N + 0.4], [W, N + 0.4]], HALL_ROOF)
   // Copper gable copings over the east end's raking walls and the west gable.
-  const coping = (a: XY, b: XY) => {
-    const ha = env(HALL_ROOF, a), hb = env(HALL_ROOF, b), L = Math.hypot(b[0] - a[0], b[1] - a[1])
-    const nx = -(b[1] - a[1]) / L * 0.45, ny = (b[0] - a[0]) / L * 0.45
-    poly(copper, [[a[0] - nx, a[1] - ny, ha + 0.25], [b[0] - nx, b[1] - ny, hb + 0.25], [b[0] + nx, b[1] + ny, hb + 0.25], [a[0] + nx, a[1] + ny, ha + 0.25]], [0, 0, 1])
+  // Each run is one closed bar, mitred at its corners: top, outer edge, underside, inner edge down into the roof, end caps.
+  const coping = (line: XY[]) => {
+    const nor = line.slice(1).map((b, i): XY => { const a = line[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L] }) // inward
+    const sect = line.map((p, i): V3[] => {
+      const m = nor[Math.max(0, i - 1)], n = nor[Math.min(nor.length - 1, i)], k = 0.45 / (1 + m[0] * n[0] + m[1] * n[1]), d: XY = [(m[0] + n[0]) * k, (m[1] + n[1]) * k], h = env(HALL_ROOF, p)
+      return [[p[0] - d[0], p[1] - d[1], h - 0.1], [p[0] - d[0], p[1] - d[1], h + 0.25], [p[0] + d[0], p[1] + d[1], h + 0.25], [p[0] + d[0], p[1] + d[1], h - 0.35]]
+    })
+    for (let i = 0; i + 1 < sect.length; i++) {
+      const A = sect[i], B = sect[i + 1], [x, y] = nor[i], ns: V3[] = [[-x, -y, 0], [0, 0, 1], [x, y, 0], [0, 0, -1]]
+      for (let k = 0; k < 4; k++) { const l = (k + 1) % 4; poly(copper, [A[k], A[l], B[l]], ns[k]); poly(copper, [A[k], B[l], B[k]], ns[k]) }
+    }
+    const e = line.length - 1
+    poly(copper, sect[0], [line[0][0] - line[1][0], line[0][1] - line[1][1], 0]); poly(copper, sect[e], [line[e][0] - line[e - 1][0], line[e][1] - line[e - 1][1], 0])
   }
-  for (let i = 1; i < 6; i++) {
-    const a = HALL[i], b = HALL[i + 1]
-    // split at the ridge so the coping follows the gable's apex
-    const t = (RY - a[1]) / (b[1] - a[1])
-    if (t > 0 && t < 1) { const m: XY = [a[0] + (b[0] - a[0]) * t, RY]; coping(a, m); coping(m, b) } else coping(a, b)
-  }
-  coping([W, N], [W, RY]); coping([W, RY], [W, S])
+  coping([HALL[1], HALL[2], HALL[3], [HALL[3][0], RY], HALL[4], HALL[5], HALL[6]]) // split at the ridge: it follows the gable's apex
+  coping([[W, N + 0.1], [W, RY], [W, S - 0.1]]) // its ends stand proud of the long walls
 
   // The east gable's pedestal and the statue of St. Catherine.
   prism(brick, rect(35.0 - 1.4, 35.06, RY - 0.8, RY + 0.8), RIDGE - 1.8, RIDGE + 1.8)
@@ -399,13 +439,14 @@ function build(detail: boolean) {
   for (const x of [-22.2, 24.4]) buttress(fN, 28.5 - x, 1.5, [[2.1, 10.2], [1.3, 18.2]])
   // Corner buttresses round the east end, standing on the corners' bisectors; the middle face's pair rises into the gable.
   for (let i = 2; i <= 6; i++) {
-    const v = HALL[i], a = HALL[i - 1], b = HALL[i + 1]
+    const v = HALL[i], a = HALL[i - 1], b = HALL[i + 1], k = 0.45 // set back into the corner, so that no slit opens beside the walls
     const e1: XY = [v[0] - a[0], v[1] - a[1]], e2: XY = [b[0] - v[0], b[1] - v[1]]
     const l1 = Math.hypot(...e1), l2 = Math.hypot(...e2)
     const u0: XY = [e1[1] / l1 + e2[1] / l2, -e1[0] / l1 - e2[0] / l2], lu = Math.hypot(...u0), u: XY = [u0[0] / lu, u0[1] / lu]
     const t: XY = [-u[1], u[0]]
-    const steps: [number, number][] = i === 3 || i === 4 ? [[2.3, 9.8], [1.9, 17.6], [1.5, 24.4], [1.0, 30.0]] : [[2.1, 10.2], [1.4, 18.6]]
-    buttress(face([v[0] - t[0] * 0.75, v[1] - t[1] * 0.75], [v[0] + t[0] * 0.75, v[1] + t[1] * 0.75]), 0.75, 1.5, steps)
+    const steps: [number, number][] = i === 3 || i === 4 ? [[2.3, 9.8], [1.9, 17.6], [1.5, 24.4], [1.0, 29.3]] : [[2.1, 10.2], [1.4, 18.6]]
+    const c: XY = [v[0] - u[0] * k, v[1] - u[1] * k]
+    buttress(face([c[0] - t[0] * 0.75, c[1] - t[1] * 0.75], [c[0] + t[0] * 0.75, c[1] + t[1] * 0.75]), 0.75, 1.5, steps.map(([d, h]): [number, number] => [d + k, h]), i === 3 || i === 4 ? 0.3 : 0)
   }
   // The eaves' cornice in brick, a copper drip over the east end's side faces.
   for (const f of [fS, fN]) f.block(brick, f.L / 2, f.L, EAVE - 0.6, EAVE, 0.3) // topped: it stands proud of the roof's overhang
@@ -414,7 +455,8 @@ function build(detail: boolean) {
   // Windows: the south aisle's twin lights over the annexes (the first bay a plain one), the north's full height.
   const BAYS = [-18.4, -10.6, -3.1, 4.4, 12.5, 20.8]
   BAYS.forEach((x, k) => {
-    if (k) fS.twin(x - W, 4.0, 11.4, 15.2); else fS.big(x - W, 3.2, 11.0, 15.4, 3)
+    // the sixth bay's wall is behind the parish building's roof
+    if (k === 5) { /* no window */ } else if (k) fS.twin(x - W, 5.0, 10.0, 14.7); else fS.big(x - W, 3.2, 11.0, 15.4, 3)
     fN.big(28.5 - x, 3.6, 4.5, 15.6, 3)
   })
   // The east end: the tall middle window, the side faces' windows with a small light over each.
@@ -445,15 +487,19 @@ function build(detail: boolean) {
   // Small vent dormers on the roof (detail).
   if (detail) {
     for (const [side, sl] of [[-1, SLOPE_S], [1, SLOPE_N]] as [number, number][]) {
-      for (const row of [3.5, 7.5, 11.0]) {
+      for (const [row, xs] of [[3.5, [-15, -6, 3.4, 13, 22.5]], [10.4, [-17, -8.5, -0.5, 7, 15.5, 23]]] as [number, number[]][]) {
         const y = side < 0 ? S + row : N - row
         const h = EAVE + sl * row
-        for (let k = 0; k < 7; k++) {
-          const x = W + 4 + k * 6.6 + (row === 7.5 ? 3.3 : 0)
-          if (x > 22) continue
-          const d = side * 0.7, w = 0.55
-          poly(roof, [[x - w, y, h], [x + w, y, h], [x + w, y + d * 0.2, h + 0.55], [x - w, y + d * 0.2, h + 0.55]], [0, -side, 0.4])
-          poly(win, [[x - w * 0.7, y - side * 0.02, h + 0.05], [x + w * 0.7, y - side * 0.02, h + 0.05], [x + w * 0.7, y - side * 0.02 + d * 0.15, h + 0.42], [x - w * 0.7, y - side * 0.02 + d * 0.15, h + 0.42]], [0, -side, 0.4])
+        for (const x of xs) {
+          // a small shed dormer: an upright front, cheeks, a flat lid running back into the slope;
+          // its pale louvred opening is not a window, so it stays dark at night
+          const w = 0.55, H = 0.65, q = H / (sl - 0.15), yb = y - side * q, hb = h + sl * q, up: V3 = [0, side, 0]
+          poly(roof, [[x - w, y, h], [x + w, y, h], [x + w, y, h + H], [x - w, y, h + H]], up)
+          const yf = y + side * 0.12
+          poly(roof, [[x - w, yf, h + H], [x + w, yf, h + H], [x + w, yb, hb], [x - w, yb, hb]], [0, 0, 1])
+          poly(roof, [[x - w, yf, h + H], [x + w, yf, h + H], [x + w, y, h + H], [x - w, y, h + H]], [0, 0, -1])
+          for (const e of [-1, 1]) poly(roof, [[x + e * w, y, h], [x + e * w, y, h + H], [x + e * w, yb, hb]], [e, 0, 0])
+          poly(stone, [[x - w * 0.75, y + side * 0.06, h + 0.18], [x + w * 0.75, y + side * 0.06, h + 0.18], [x + w * 0.75, y + side * 0.06, h + 0.36], [x - w * 0.75, y + side * 0.06, h + 0.36]], up)
         }
       }
     }
@@ -461,20 +507,30 @@ function build(detail: boolean) {
 
   // ===== The south annexes ==================================================
   {
-    // The two-storey annex along the south aisle, flat-roofed.
+    // The annex along the south aisle, flat-roofed: two storeys of brick with copper panels between their windows, over them
+    // a glazed band in copper sheet; sixteen window bays, the third from the west an old arched stone portal.
     const H = 9.0
     prism(brick, ANNEX_W, 0, H, roof)
-    const f = face([W, -18.4], [11.6, -18.4])
-    f.block(stone, f.L / 2, f.L + 0.2, H - 0.4, H, 0.15)
-    const n = 14
+    const f = face([W, -18.4], [11.6, -18.4]), wd = detail ? 0.12 : 0.06
+    f.block(copper, f.L / 2, f.L + 0.2, H - 0.3, H, 0.35)
+    f.quad(copper, f.L / 2 - 0.4, f.L - 1.6, 6.0, H - 0.3, 0.06)
+    const n = 17
     for (let k = 0; k < n; k++) {
-      const s = 1.2 + (f.L - 2.4) * (k + 0.5) / n
-      f.quad(win, s, 1.5, 5.8, 7.8)
-      f.quad(win, s, 1.3, 1.5, 3.9)
+      const s = 0.8 + (f.L - 2.2) * (k + 0.5) / n
+      if (detail) f.quad(stone, s, 1.72, 6.95, 8.45, 0.12)
+      f.quad(win, s, 1.56, 7.03, 8.37, detail ? 0.18 : 0.12)
+      if (detail) for (const d of [-0.26, 0.26]) f.quad(stone, s + d, 0.07, 7.03, 8.37, 0.24)
+      if (k === 2) {
+        f.block(stone, s, 2.0, 0.1, 4.9, 0.12); f.flight(s, 2.0, 0.1, 4.6, 0.5)
+        f.quad(copper, s, 1.2, 0.1, 2.7, 0.18); f.arched(win, s, 1.2, 3.1, 3.7, 0.18)
+        if (detail) f.archRing(stone, s, 1.3, 1.8, 3.7, 0.24)
+        continue
+      }
+      if (detail) { f.quad(copper, s, 1.36, 2.46, 3.74, 0.06); for (const h of [0.7, 3.8]) f.quad(stone, s, 1.36, h - 0.06, h + 1.76, 0.06) }
+      for (const h of [0.7, 3.8]) f.quad(win, s, 1.2, h, h + 1.7, wd)
     }
-    if (detail) { f.quad(stone, f.L / 2, f.L - 1.0, 5.4, 5.6, 0.08); f.quad(win, f.L / 2, f.L - 2.4, 8.0, 8.3, 0.06) }
     const fw = face([W, S], [W, -18.4])
-    fw.quad(win, fw.L / 2, 1.4, 5.8, 7.8); fw.quad(win, fw.L / 2, 1.3, 1.5, 3.9)
+    fw.quad(win, fw.L / 2, 1.4, 7.0, 8.4); fw.quad(win, fw.L / 2, 1.2, 3.8, 5.5)
   }
   {
     // The glazed link.
@@ -488,15 +544,27 @@ function build(detail: boolean) {
     const H = 9.6
     prism(brick, PARISH, 0, H, null)
     const r = grow(PARISH, 0.45)
-    envelope(roof, r, planes(r, H, 0.85, [3]))
-    for (const [a, b, n] of [[PARISH[0], PARISH[1], 4], [PARISH[1], PARISH[2], 3]] as [XY, XY, number][]) {
+    soffit(stone, PARISH, r, H)
+    envelope(roof, r, planes(r, H, [1.15, 1.15, 1.15, 0, 4], [3])) // leaning high against the aisle
+    roofWall(brick, r[3], [25.0, r[3][1]], planes(r, H, [1.15, 1.15, 1.15, 0, 4], [3]), H) // its back, where the choir turns away
+    for (const [a, b, n] of [[PARISH[0], PARISH[1], 3], [PARISH[1], PARISH[2], 3]] as [XY, XY, number][]) {
       const f = face(a, b)
       f.block(stone, f.L / 2, f.L + 0.3, H - 0.5, H, 0.2)
       for (let k = 0; k < n; k++) {
         const s = f.L * (k + 0.5) / n
-        f.quad(win, s, 1.5, 5.4, 8.4)
-        f.quad(win, s, 1.5, 1.0, 3.8)
-        if (detail) { f.quad(stone, s, 1.5, 4.9, 5.1, 0.08); f.block(brick, s - f.L / n / 2, 0.5, 0, H - 0.5, 0.15, null) }
+        const glazed = (h0: number, h1: number) => {
+          f.quad(win, s, 1.45, h0, h1, detail ? 0.12 : 0.06)
+          if (detail) { f.quad(stone, s, 1.65, h0 - 0.1, h1 + 0.1, 0.06); f.quad(stone, s, 0.09, h0, h1, 0.18); for (const q of [0.33, 0.67]) f.quad(stone, s, 1.45, h0 + (h1 - h0) * q, h0 + (h1 - h0) * q + 0.08, 0.24) }
+        }
+        glazed(5.3, 8.3)
+        if (n === 3 && a === PARISH[1] && k === 1) { // the white door to the street
+          f.block(stone, s, 1.8, 0.1, 3.9, 0.16); f.quad(copper, s, 1.2, 0.1, 3.0, 0.22); f.quad(stone, s, 1.0, 0.1, 2.9, 0.28)
+          f.flight(s, 1.5, 0.1, 0.7, 1.3, -1, 0.2) // steep, so that it ends at the building's corner: further out it would set the whole model lower
+        } else glazed(0.8, 3.7)
+        if (detail) f.quad(stone, s, 1.6, 4.5, 4.7, 0.08)
+      }
+      // Brick pilasters with sandstone caps between the windows.
+      if (detail) for (let k = 0; k <= n; k++) { const s = Math.min(f.L - 0.3, Math.max(0.3, f.L * k / n)); f.block(brick, s, 0.6, 0, H - 0.9, 0.18, null); f.block(stone, s, 0.66, H - 0.9, H - 0.5, 0.26) 
       }
     }
   }
@@ -506,7 +574,7 @@ function build(detail: boolean) {
     prism(brick, SW_ANNEX, 0, H, null)
     const r = grow(SW_ANNEX, 0.4)
     soffit(stone, SW_ANNEX, r, H)
-    envelope(roof, r, planes(r, H, 0.6))
+    envelope(patina, r, planes(r, H, 0.6))
     const f = face([-32, -19.4], [W, -19.4]), fw = face([-32, TY - TH], [-32, -19.4])
     // Three storeys of plain pale-framed windows (offices), "Katharinen 01" and "Front view".
     for (const g of [f, fw]) {
@@ -522,7 +590,7 @@ function build(detail: boolean) {
     for (const h of [1.0, 3.9, 6.8]) fw.quad(win, 1.5, 1.0, h, h + 1.6)
     if (detail) { fw.block(stone, 0.75, 0.2, 0.02, H - 0.35, 0.12, null); fw.block(stone, 2.25, 0.2, 0.02, H - 0.35, 0.12, null) }
     // Its small roof light.
-    if (detail) prism(roof, rect(-30.2, -29.0, -9.6, -8.4), H + 0.9, H + 2.6)
+    if (detail) prism(patina, rect(-30.2, -29.0, -9.6, -8.4), H + 0.9, H + 2.6)
   }
 
   // ===== The tower ==========================================================
@@ -559,7 +627,7 @@ function build(detail: boolean) {
     // Sandstone quoins up the two eastern corners.
     if (detail) {
       const at = f === tS ? [f.L - 0.45] : f === tN ? [0.45] : f === tE ? [0.45, f.L - 0.45] : []
-      for (let h = f === tE ? 31.5 : 22.6; h < SQ_TOP - 1.2; h += 1.3) if (Math.abs(h + 0.3 - 34.75) > 0.5) for (const s of at) f.block(stone, s, 0.9, h, h + 0.6, 0.06, null)
+      for (let h = f === tE ? 31.5 : 22.6; h < SQ_TOP - 1.2; h += 1.3) if (Math.abs(h + 0.3 - 34.75) > 0.5) for (const s of at) f.block(stone, s, 0.9, h, h + 0.6, 0.06)
     }
   }
 
@@ -592,14 +660,14 @@ function build(detail: boolean) {
     f.block(stone, c, gap, 16.3, 19.9, 0.35, null); f.block(stone, c, gap, 19.9, 20.4, 0.75, null); f.block(stone, c, gap, 20.4, 20.95, 1.15, copper)
     f.block(stone, c, gap + 0.2, 41.6, 43.0, 0.2, null); f.block(stone, c, gap + 0.2, 43.0, 43.6, 0.6, null); f.block(stone, c, gap + 0.2, 43.6, 44.2, 1.0, copper)
     if (detail) {
-      for (const s of [-1.9, 0, 1.9]) { f.block(stone, c + s, 0.85, 17.5, 19.6, 0.45); f.block(stone, c + s, 0.95, 17.25, 17.42, 0.45) }
+      for (const s of [-1.9, 0, 1.9]) { f.block(stone, c + s, 0.95, 17.5, 19.6, 0.62); f.block(stone, c + s, 1.0, 17.25, 17.42, 0.62) }
       f.block(stone, c, gap, 17.0, 17.2, 0.43)
-      for (const sg of [-1, 1]) f.block(stone, c + sg * (c - 1.35), 1.1, 17.5, 19.6, 0.85)
+      for (const sg of [-1, 1]) f.block(stone, c + sg * (c - 1.35), 1.3, 17.5, 19.6, 1.0)
       f.block(brick, c, gap - 0.3, 0, 1.2, 0.2, stone)
     }
     // The portal: a step, the arched surround, paired columns with their pilasters on pedestals, the broken entablature
     // with the halves of a segmental pediment. All of it but the step starts at the street.
-    f.step(c, 7.0, 0.2, 2.1)
+    f.flight(c, 7.0, 0.2, 5.0, 2.1) // the real step, carried on down to the drawn ground
     f.block(stone, c, 4.2, 0.2, 5.9, 0.6, null)
     f.quad(copper, c, 2.6, 0.2, 3.3, 0.68); f.arched(win, c, 2.5, 3.45, 3.5, 0.68)
     f.block(stone, c, 2.6, 3.3, 3.45, 0.74)
@@ -610,7 +678,7 @@ function build(detail: boolean) {
       f.block(stone, sc, 1.9, 0.2, 0.95, 1.65)
       f.block(stone, c + sg * 2.1, 0.55, 0.95, 5.2, 0.95, null)
       const [x, y] = f.P(c + sg * 2.95, 0, 1.2)
-      prism(stone, ngon(x, y, 0.36, detail ? 12 : 6), 0.95, 5.2, null)
+      prism(stone, ngon(x, y, 0.36, detail ? 12 : 5), 0.95, 5.2, null)
       f.block(stone, sc, 1.7, 5.2, 5.9, 1.55)
       f.block(stone, sc, 1.9, 5.9, 6.9, 1.6); f.block(stone, sc, 2.2, 6.9, 7.25, 1.85)
       f.pediment(stone, c + sg * 3.7, c + sg * 1.8, 7.25, 1.5, 1.7)
@@ -674,7 +742,7 @@ function build(detail: boolean) {
       f.arched(win, f.L / 2, 1.2, 50.3, 52.6, detail ? 0.12 : 0.06)
       if (detail) { f.arched(stone, f.L / 2, 1.8, 50.0, 52.6, 0.06); f.quad(stone, f.L / 2, 0.16, 50.3, 53.15, 0.18) }
     }
-    if (detail) for (let h = SQ_TOP + 0.3; h < OCT_TOP - 1.0; h += 1.1) for (const s of [0.3, f.L - 0.3]) f.block(stone, s, 0.6, h, h + 0.55, 0.06, null)
+    if (detail) for (let h = SQ_TOP + 0.3; h < OCT_TOP - 1.0; h += 1.1) for (const s of [0.3, f.L - 0.3]) f.block(stone, s, 0.6, h, h + 0.55, 0.06)
   }
 
   // ===== The helm ===========================================================
@@ -689,9 +757,9 @@ function build(detail: boolean) {
       prism(copper, oct(a + 0.15), h0, h0 + 0.25, copper)
       for (let k = 0; k < 8; k++) {
         const f = face(oct(a + 0.1)[k], oct(a + 0.1)[(k + 1) % 8])
-        for (let j = 1; j < 8; j++) f.block(copper, f.L * j / 8, 0.12, h0 + 0.25, h0 + bal - 0.15, -0.1, null)
+        for (let j = 1; j < 8; j++) { const m = f.L * j / 8, c = [[-0.06, 0], [0.06, 0], [0.06, -0.12], [-0.06, -0.12]].map(([u, d]): XY => { const p = f.P(m + u, 0, d); return [p[0], p[1]] }); prism(copper, c, h0 + 0.25, h0 + bal - 0.15, null) }
       }
-      prism(copper, oct(a + 0.15), h0 + bal - 0.15, h0 + bal, copper)
+      prism(copper, oct(a + 0.15), h0 + bal - 0.15, h0 + bal, copper); capOct(copper, a + 0.15, h0 + bal - 0.15, false)
     } else prism(copper, oct(a + 0.1), h0, h0 + bal, copper)
     // Eight piers with round-arched openings between them, 0.55 m thick: you see the sky through it.
     const C = oct(a), n = detail ? 8 : 3, T = 0.55, sill = h0 + bal
@@ -725,7 +793,7 @@ function build(detail: boolean) {
   capOct(copper, 3.9, 75.4)
   lantern(3.8, 75.4, 81.9, 83.6)
   // The third bell, the neck, the spire.
-  turned8(copper, [[4.2, 83.6], [4.25, 84.0], [4.2, 85.0], [3.6, 86.0], [2.6, 86.9], [1.75, 87.5], [1.45, 87.9], [1.45, 88.1], [1.75, 88.2], [1.75, 88.45], [1.42, 88.6]])
+  turned8(copper, [[4.2, 83.6], [4.25, 84.0], [4.2, 85.0], [3.6, 86.0], [2.6, 86.9], [1.75, 87.5], [1.45, 88.0], ...(detail ? [[1.45, 88.1], [1.75, 88.2], [1.75, 88.45]] as [number, number][] : []), [1.42, 88.6]])
   turned8(copper, [[1.42, SPIRE0], [1.2, 93.0], [0.96, 98.6], [0.9, 100.9], [0.6, 104.6], [0.12, TIP]])
   // The gilt crown on the spire.
   turned8(gilt, [[1.04, 98.5], [1.16, 98.8], [1.16, 99.4], [1.0, 99.6]])
@@ -738,17 +806,19 @@ function build(detail: boolean) {
     }
   }
   // The gilt needle, ball and cross.
-  turnedN(gilt, [[0.18, TIP - 0.6], [0.15, TIP], [0.08, 110.8], [0.3, 110.95], [0.48, 111.4], [0.3, 111.85], [0.07, 112.0], [0.07, 114.95], [0.01, 115.0]], 8)
-  { const f = face([TX - 0.5, TY], [TX + 0.5, TY]); f.quad(gilt, 0.5, 1.1, 113.9, 114.15, 0.04); f.quad(gilt, 0.5, 0.18, 113.2, 115.0, 0.04) }
-  { const f = face([TX, TY + 0.5], [TX, TY - 0.5]); f.quad(gilt, 0.5, 1.1, 113.9, 114.15, 0.04) }
+  turnedN(gilt, [[0.18, TIP - 0.6], [0.15, TIP], [0.08, 110.8], [0.3, 110.95], [0.48, 111.4], [0.3, 111.85], [0.07, 112.0], [0.07, 114.95], [0.01, 115.0]], detail ? 8 : 5)
+  prism(gilt, rect(TX - 0.55, TX + 0.55, TY - 0.05, TY + 0.05), 113.9, 114.15); prism(gilt, rect(TX - 0.09, TX + 0.09, TY - 0.09, TY + 0.09), 113.2, 115.0)
+  for (const side of [1, -1]) poly(gilt, [[TX + 0.1, TY + side * 0.02, 113.0], [TX + 1.1, TY + side * 0.02, 113.05], [TX + 1.1, TY + side * 0.02, 113.45], [TX + 0.1, TY + side * 0.02, 113.5]], [0, side, 0]) // the banner under it
+  // The small copper-clad shaft on the ridge near the east gable.
+  prism(copper, rect(28.6, 29.8, RY - 0.7, RY + 0.7), RIDGE - 1.2, RIDGE + 1.2)
 
-  return { brick, roof, copper, gilt, stone, win }
+  return { brick, patina, copper, gilt, stone, win }
 }
 
 // ===== Materials ============================================================
 /** Floodlight: the tower and the octagon, the helm fading up the spire, the walls a little; never faces that look up. */
 const flood = (p: V3, n: V3) => {
-  if (n[2] > 0.6) return 0
+  if (n[2] > 0.55) return 0 // the hall roof's slopes are at 0.59
   const h = p[2] - LIFT // above the street
   const tower = Math.abs(p[0] - TX) < 9 && Math.abs(p[1] - TY) < 9
   if (tower) return h < OCT_TOP + 1 ? 0.95 : Math.max(0, 0.8 * (1 - (h - OCT_TOP) / 50))
@@ -759,7 +829,7 @@ if (import.meta.main) {
     const m = build(detail)
     const parts = [
       { part: m.brick, material: { ...finish('katharinen-brick', 0x9c5f48), floodlight: flood } as MaterialSpec },
-      { part: m.roof, material: { ...finish('katharinen-roof', 0x5a4c44) } },
+      { part: m.patina, material: { ...finish('katharinen-patina', 0x7a9c8a) } },
       { part: m.copper, material: { ...finish('katharinen-copper', 0x5e534c, 0.6), floodlight: flood } as MaterialSpec },
       { part: m.gilt, material: { ...finish('katharinen-gilt', 0xc9a24a, 0.4), floodlight: flood } as MaterialSpec },
       { part: m.stone, material: { ...finish('katharinen-sandstone', 0xdccdb4), floodlight: flood } as MaterialSpec },
