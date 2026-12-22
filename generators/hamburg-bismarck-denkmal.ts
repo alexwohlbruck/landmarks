@@ -89,10 +89,14 @@
  *    sword 2.0 in front of the axis, cloak back 1.9 behind it at the
  *    shoulders and 2.75 at the hem. The
  *    back view (Wallroth 001) gives the cloak's width and its folds.
- *  - Colours from the sunlit 2023 and 2026 photos: a warm light-grey
- *    granite for the figure, a slightly warmer grey for the upper base, a
- *    darker weathered grey-brown for the rusticated drum and front block,
- *    pulled to the palette's lightness.
+ *  - Colours: one stone throughout, the same warm light-grey granite,
+ *    cleaned in 2020-23. Sampled on sunlit faces in NutzerAusBerlin's 03
+ *    (August 2026), mean grey level: figure 176-192, cap 173, dressed rim of
+ *    the lower drum 169 (#b3aa9d), its rough courses 160, front block 150;
+ *    Dirtsc's 08 (2023) gives front block : upper wall 0.93. So the base is
+ *    drawn 7% darker than the figure and the rough courses 8% darker again,
+ *    all pulled to the palette's lightness. The lower drum looks dark only
+ *    where a photo has it in shade.
  *  - Podium plan: the walls from OSM way/409115186 (barrier=wall, area),
  *    moved by up to 0.8 m to the edges in LGV's leafless orthophoto of
  *    2025, turned into this frame; the stairs (OSM way/22735461 north,
@@ -574,7 +578,7 @@ function podium(granite: Part, dark: Part, path: Part, rail: Part, hi: boolean) 
       const q = rect(-14.75, y0, -11, y1), h = (TERRACE - W.foot) / 4
       const B = (z0: number, d0: number, z1: number, d1: number) => walls(dark, offset(q, d0), z0, z1, offset(q, d1))
       B(0, 0.15, W.foot - 0.07, 0.15); B(W.foot - 0.07, 0.15, W.foot, 0)
-      for (let i = 0; i < 4; i++) { const z = W.foot + i * h; B(z, 0, z + h - 0.1, 0); B(z + h - 0.1, 0, z + h, -0.1) }
+      for (let i = 0; i < 4; i++) { const z = W.foot + i * h; B(z, 0, z + h - 0.1, 0); B(z + h - 0.1, 0, z + h - 0.05, -0.08); B(z + h - 0.05, -0.08, z + h, 0) }
       B(TERRACE, 0, 4.62, 0); B(4.62, 0, 4.72, -0.1); cap(dark, offset(q, -0.1), 4.72)
     } else prism(dark, rect(-14.75, y0, -11, y1), 0, 4.72)
   }
@@ -591,10 +595,24 @@ function forecourt(path: Part, grass: Part) {
   cap(path, [[X, S], [W.x0, S], [W.x0, W.s1], [-12.9, W.s1], [-12.9, W.n1], [W.x0, W.n1], [W.x0, N], [X, N]], 0)
   const E: V3[] = // one edge point per foot point
     [[W.x0, N, 0], [X, N, 0], [X, N, 0], [X, N, 0], [X, 14, 0], [X, 0, 0], [X, -14, 0], [X, S, 0], [X, S, 0], [X, S, 0], [W.x0, S, 0], [-4.5, S, -1.5]]
-  const foot: V3[] = [[W.x0, 28.65, -0.25], [X, 29.35, -0.69], [-19.85, 29.1, -0.75], [-20.3, N, -0.81], [-20.5, 14, -0.94], [-21, 0, -1.25], [-22.4, -14, -2.13], [-24.8, S, -3.62], [-23.31, -33.06, -3.81], [X, -34.15, -3.37], [W.x0, -33.15, -2.75], [-4.5, S, -1.5]]
+  const foot: V3[] = [[W.x0, N, -0.25], [X, 29.35, -0.69], [-19.85, 29.1, -0.75], [-20.3, N, -0.81], [-20.5, 14, -0.94], [-21, 0, -1.25], [-22.4, -14, -2.13], [-24.8, S, -3.62], [-23.31, -33.06, -3.81], [X, -34.15, -3.37], [W.x0, -33.15, -2.75], [-4.5, S, -1.5]]
+  // The bank runs on 0.35 m into the ground at its own fall, so its foot never shows an edge.
   for (let i = 0; i + 1 < foot.length; i++) {
-    if (len(sub(E[i], E[i + 1])) > 1e-6) upTri(grass, E[i], E[i + 1], foot[i])
+    const q = foot[i], fall = E[i][2] - q[2], drop = Math.min(0.35, q[2] + LIFT - 0.02), k = fall > 0.5 ? drop / fall : 0
+    foot[i] = [q[0] + (q[0] - E[i][0]) * k, q[1] + (q[1] - E[i][1]) * k, q[2] - drop]
+  }
+  for (let i = 0; i + 1 < foot.length; i++) {
+    if (len(sub(E[i], E[i + 1])) > 1e-6) i ? upTri(grass, E[i], E[i + 1], foot[i]) : triN(grass, E[0], E[1], foot[0], [0, 1, 0])
     if (len(sub(E[i + 1], foot[i + 1])) > 1e-6) upTri(grass, E[i + 1], foot[i + 1], foot[i])
+  }
+  // A skirt from the bank's foot down to y = 0, under the ground, so nothing looks in below it.
+  const line = foot
+  const out = (a: V3, b: V3): V3 => [b[1] - a[1], a[0] - b[0], 0]
+  for (let i = 0; i + 1 < line.length; i++) {
+    const a = line[i], b = line[i + 1]
+    if (a[2] + LIFT < 0.7 && b[2] + LIFT < 0.7) continue
+    const a0: V3 = [a[0], a[1], -LIFT], b0: V3 = [b[0], b[1], -LIFT]
+    quadN(grass, a, a0, b0, b, out(a, b))
   }
 }
 
@@ -632,7 +650,7 @@ function build(R: number): Layer[] {
   // The fascia, and the coping laid back on it like a roll.
   latheHard(granite, 0, 0, [[10.98, 12.4], [11.05, 12.4], [11.05, 12.7], [10.85, 12.7]], S)
   lathe(granite, 0, 0, hi ? [[10.85, 12.7], [10.9, 12.8], [10.85, 12.92], [10.7, 13.0]] : [[10.85, 12.7], [10.7, 13.0]], S)
-  latheHard(granite, 0, 0, [[10.7, 13.0], [6.2, 13.0]], S)
+  latheHard(granite, 0, 0, [[10.7, 13.0], [6.0, 13.0]], S) // laps under the steps, which have fewer facets
   // --- the steps up to the column drum -----------------------------------
   latheHard(granite, 0, 0, [[6.2, 13.0], [6.2, 13.6], [5.0, 13.6]], SM)
   latheHard(granite, 0, 0, [[5.0, 13.6], [5.0, 14.2], [3.0, 14.2]], SM)
@@ -661,12 +679,16 @@ function build(R: number): Layer[] {
       const b = (i / NC) * TAU, kc = P(3.74, b, 0)
       boxAt(granite, kc[0], kc[1], 0.3, 0.2, 16.95, 17.75, b, 0, 0)
       boxAt(granite, kc[0], kc[1], 0.14, 0.2, 16.6, 16.95, b, 0, 0)
+      for (const [h, z] of [[0.3, 16.95], [0.14, 16.6]]) {
+        const [q0, q1, q2, q3] = ([[-h, -0.2], [h, -0.2], [h, 0.2], [-h, 0.2]] as const).map(([u, v]): V3 => [kc[0] + u * Math.cos(b) - v * Math.sin(b), kc[1] + u * Math.sin(b) + v * Math.cos(b), z])
+        quadN(granite, q0, q1, q2, q3, [0, 0, -1])
+      }
     }
   }
   // The rounded cap, its underside over the columns.
   latheHard(granite, 0, 0, [[3.0, 17.75], [3.98, 17.75]], SM)
   lathe(granite, 0, 0, hi ? [[3.98, 17.75], [4.05, 18.05], [4.05, 18.45], [3.95, 18.85], [3.8, 19.2], [3.6, 19.45]] : [[3.98, 17.75], [4.05, 18.45], [3.9, 19.0], [3.6, 19.45]], SM)
-  latheHard(granite, 0, 0, [[3.6, 19.45], [3.45, 19.5], [3.45, 19.8], [0, 19.8]], SM)
+  latheHard(granite, 0, 0, hi ? [[3.6, 19.45], [3.45, 19.5], [3.45, 19.8], [0, 19.8]] : [[3.6, 19.45], [3.45, 19.8], [0, 19.8]], SM)
 
   // --- 4. The eight pylons with the tribe figures ------------------------
   for (const axis of [0, 0.5, 1, 1.5]) for (const s of [-1, 1]) {
@@ -700,6 +722,7 @@ function build(R: number): Layer[] {
     // Rows of corbels: 6 low, 3 high, standing out from the face at x = -15.5.
     const corb = (y: number, z: number) => {
       boxAt(dark, -15.5 - 0.2 + 0.0, y, 0.26, 0.22, z - 0.25, z + 0.22, 0, 0, 0)
+      quadN(dark, [-15.96, y - 0.22, z - 0.25], [-15.44, y - 0.22, z - 0.25], [-15.44, y + 0.22, z - 0.25], [-15.96, y + 0.22, z - 0.25], [0, 0, -1])
     }
     for (let i = 0; i < 6; i++) corb(-4.0 + i * 1.6, 1.7)
     for (let i = 0; i < 3; i++) corb(-2.6 + i * 2.6, 4.0)
@@ -730,8 +753,8 @@ function build(R: number): Layer[] {
   // Floodlight none: no licensed night photo.
   return [
     { part: fig, material: finish('bismarck-figure-granite', 0xcbc4b9) },
-    { part: granite, material: finish('bismarck-granite', 0xb9ad9e) },
-    { part: dark, material: finish('bismarck-granite-dark', 0x968879) },
+    { part: granite, material: finish('bismarck-granite', 0xbfb5a8) },
+    { part: dark, material: finish('bismarck-granite-rough', 0xb1a699) },
     { part: path, material: finish('path-forecourt', 0xd3c6b1) },
     { part: grass, material: finish('grass-bank', 0x9fae83) },
     ...(hi ? [{ part: rail, material: finish('bismarck-handrail', 0x5f6468) }] : []),
