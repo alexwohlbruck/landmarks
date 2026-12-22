@@ -121,7 +121,8 @@
  * building, clinker under a stone ledge on the Erweiterungsbau. The front
  * steps are the real ones (photo "Sievekingplatz 1": a flight of about five
  * steps, a landing between two lamp piers, short flights between the
- * columns' pedestals), the outer flight carried on down. The two curved
+ * columns' pedestals), the outer flight carried on down,
+ * narrower, clear of the mapped shrubs beside it. The two curved
  * carriage ramps beside them are not drawn.
  *
  * Night: the windows of both parts glow (PALETTE.window); the slate, brick
@@ -591,13 +592,18 @@ function build(detail: boolean): Mats {
       for (let k = 0; k < n; k++) f.block(m.sand, c + ds, 3.15, LANDING, LANDING + ((1.3 - LANDING) * (k + 1)) / n, 0.7 + t * (n - k), m.sand, false, 0.7)
     }
     // the front flight and its cheeks
-    const n = detail ? 31 : 8, run = 8.13 // its last riser stands in the ground
-    flight(c, W - 1.0, dL, LANDING, FOOT, n, run / (n - 1))
+    // the real steps, over the whole width, down to the street
+    const n = detail ? 31 : 8, run = 8.13, wide = detail ? 3 : 1, rise = (LANDING - FOOT) / n, tread = run / (n - 1)
+    for (let k = 0; k < wide; k++) f.block(m.sand, c, W, FOOT, LANDING - rise * (k + 1), dL + tread * (k + 1), m.sand, false, dL + tread * k)
+    // carried on down, narrower: shrubs are mapped 5 to 14 m either side of the way
+    const w2 = 7.6, d2 = dL + tread * wide, z2 = LANDING - rise * wide // the last riser stands in the ground
+    flight(c, w2 - 1.0, d2, z2, FOOT, n - wide, tread)
     const top = (d: number) => LANDING + 0.3 - ((LANDING - FOOT) * (1 - 1 / n) * Math.max(0, d - dL)) / run // along the steps' noses
     for (const e of [-1, 1]) {
-      const a = c + e * (W / 2 - 0.5), b = c + e * (W / 2), D = dL + run + 0.1, zD = Math.max(FOOT, top(D))
-      for (const [q, sg] of [[a, -e], [b, e]] as [number, number][]) poly(m.sand, [f.P(q, FOOT, dL), f.P(q, FOOT, D), f.P(q, zD, D), f.P(q, top(dL), dL)], [f.t[0] * sg, f.t[1] * sg, 0])
-      poly(m.sand, [f.P(a, top(dL), dL), f.P(b, top(dL), dL), f.P(b, zD, D), f.P(a, zD, D)], [f.N[0] * 0.5, f.N[1] * 0.5, 1])
+      const a = c + e * (w2 / 2 - 0.5), b = c + e * (w2 / 2), D = dL + run + 0.1, zD = Math.max(FOOT, top(D))
+      for (const [q, sg] of [[a, -e], [b, e]] as [number, number][]) poly(m.sand, [f.P(q, FOOT, d2), f.P(q, FOOT, D), f.P(q, zD, D), f.P(q, top(d2), d2)], [f.t[0] * sg, f.t[1] * sg, 0])
+      poly(m.sand, [f.P(a, top(d2), d2), f.P(b, top(d2), d2), f.P(b, z2, d2), f.P(a, z2, d2)], [-f.N[0], -f.N[1], 0])
+      poly(m.sand, [f.P(a, top(d2), d2), f.P(b, top(d2), d2), f.P(b, zD, D), f.P(a, zD, D)], [f.N[0] * 0.5, f.N[1] * 0.5, 1])
       if (zD > FOOT) poly(m.sand, [f.P(a, FOOT, D), f.P(b, FOOT, D), f.P(b, zD, D), f.P(a, zD, D)], f.N)
       // the lamp piers at the landing's front corners
       const p = c + e * (W / 2 + 0.35)
