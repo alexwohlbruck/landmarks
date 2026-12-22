@@ -1,0 +1,165 @@
+{
+  "id": "dresden-neues-rathaus",
+  "file": "models/dresden-neues-rathaus.glb",
+  "detail": "models/dresden-neues-rathaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-neues-rathaus.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Dresden's town hall, built from 1905 to 1910 to designs by Karl Roth and Edmund Bräter and rebuilt in simpler form after 1945, with sandstone wings around several courtyards, an arcaded south-east wing of the 1960s with gilded gates, and a blackened octagonal tower 100 metres high with four clocks, a copper dome and a gilded figure on top.",
+  "tags": [
+    "government",
+    "city-hall",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap relation 5789",
+      "url": "https://www.openstreetmap.org/relation/5789",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Dresden, Blick vom Turm der Kreuzkirche zum Rathausturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Blick_vom_Turm_der_Kreuzkirche_zum_Rathausturm.jpg",
+      "author": "Dguendel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden - Neues Rathaus (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Neues_Rathaus_(3).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dresden - Neues Rathaus (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Neues_Rathaus_(4).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dresden - Neues Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Neues_Rathaus.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "20060625250DR Dresden Neues Rathaus Kreuzstraße",
+      "url": "https://commons.wikimedia.org/wiki/File:20060625250DR_Dresden_Neues_Rathaus_Kreuzstra%C3%9Fe.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20060625220MDR Dresden Neues Rathaus und Gewandhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:20060625220MDR_Dresden_Neues_Rathaus_und_Gewandhaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20061115060MDR Dresden Neues Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:20061115060MDR_Dresden_Neues_Rathaus.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, Dr.-Külz-Ring 19, Rathaus, 17.6.2.40-060687",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Dr.-K%C3%BClz-Ring_19,_Rathaus,_17.6.2.40-060687.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dr.-Külz-Ring 19 Dresden Rathaus Goldene Pforte",
+      "url": "https://commons.wikimedia.org/wiki/File:Dr.-K%C3%BClz-Ring_19_Dresden_Rathaus_Goldene_Pforte.JPG",
+      "author": "Paulae",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Rathaus, Dresden 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus,_Dresden_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Neues Rathaus, Dresden 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus,_Dresden_04.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Luftbild Dresden-Altstadt 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Dresden-Altstadt_10.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Neues Rathaus Dresden 2025-12-04 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Dresden_2025-12-04_02.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neues Rathaus Dresden 2025-12-04 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Dresden_2025-12-04_06.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neues Rathaus Dresden 2025-12-04 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Dresden_2025-12-04_09.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "20251106.Neues Rathaus, Dresden.-011",
+      "url": "https://commons.wikimedia.org/wiki/File:20251106.Neues_Rathaus,_Dresden.-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20260306.Neues Rathaus, Dresden.-011.1",
+      "url": "https://commons.wikimedia.org/wiki/File:20260306.Neues_Rathaus,_Dresden.-011.1.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20260416.Neues Rathaus, Dresden.-013",
+      "url": "https://commons.wikimedia.org/wiki/File:20260416.Neues_Rathaus,_Dresden.-013.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MK40015 Goldener Rathausmann (Dresden)",
+      "url": "https://commons.wikimedia.org/wiki/File:MK40015_Goldener_Rathausmann_(Dresden).jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Rathaus (Dresden)",
+      "url": "https://de.wikipedia.org/wiki/Neues_Rathaus_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
