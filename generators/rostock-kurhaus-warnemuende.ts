@@ -475,7 +475,7 @@ function build(detail: boolean): Layer[] {
       box(roof, X0 + 0.5, a + (a === y0 ? 0.5 : 0.3), GR.x0, b - (b === y1 ? 0.5 : 0.3), 0, Z_PT)
       banded(X0, X0 + 0.5, a, b, GP - 0.2, Z_PTP, 'w')
     }
-    box(roof, sx, g0, GR.x0, g1, 0, Z_PT)
+    box(roof, sx, g0 - 0.3, GR.x0, g1 + 0.3, 0, Z_PT) // out to the side floors: they end 0.3 short for the cheek walls
     banded(X0 + 0.5, -15.5, y0, y0 + 0.5, GP - 0.2, Z_PTP, 's')
     banded(X0 + 0.5, -15.5, y1 - 0.5, y1, GP - 0.2, Z_PTP, 'n')
     for (const [a, b, k] of [[g0 - 0.3, g0 + 0.2, 'n'], [g1 - 0.2, g1 + 0.3, 's']] as [number, number, string][]) banded(X0 + 0.5, sx, a, b, GP, Z_PTP, k)

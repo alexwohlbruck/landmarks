@@ -8,7 +8,9 @@
  * - models/rostock-kunsthalle.detail.glb: the rooflights' glazed panes, the
  *   skylight's glazing bars, the ground floor's glazing in its bays, the
  *   window frames, the Schaudepot's horizontal rails, the glass link's
- *   mullions and transom and the plant unit's screen on the hall's roof.
+ *   mullions and transom, the plant unit's screen on the hall's roof, the
+ *   folded relief of the hall's concrete panels, the KUNSTHALLE letters and
+ *   the pattern on the Schaudepot's glass.
  *
  * Map frame: x east, y north, z up, metres, turned to bearing 25.8 (the
  * outline's walls run 25.8 / 115.8 degrees). Anchor = the centroid of the
@@ -26,8 +28,8 @@
  * ground floor; the row of white gabled rooflights that shows over its
  * edge as a jagged crown, laid out on the roof as a pinwheel round the
  * square central skylight; the ground floor's punched windows with white
- * frames, its glazed doors and the long glazing under the flat white
- * entrance canopy on the east side; the pale aqua glass box of the
+ * frames, its glazed doors, and on the east side the long glazing and the
+ * brick entrance porch under its flat white canopy; the pale aqua glass box of the
  * Schaudepot with its horizontal rails, and the dark glazed link.
  *
  * Evidence
@@ -64,12 +66,13 @@
  *      https://commons.wikimedia.org/wiki/File:Kunsthalle_Rostock_02.jpg
  *      (02: the east face: brick, the canopy over the entrance, the long
  *      glazing to 32.4 m, brick to the corner; 01: the north-east corner,
- *      the panels' white sill band, glazing on the north face;
+ *      the panels' white sill band, plain brick with the KUNSTHALLE
+ *      letters on the north face;
  *      03, 04: the Schaudepot's glass and rails, the link, the hall's
  *      south windows with their white frames);
  *    Dottoressa2, "Kunsthalle Rostock Strukturplatten.jpg", 2022, CC BY-SA
  *      4.0, https://commons.wikimedia.org/wiki/File:Kunsthalle_Rostock_Strukturplatten.jpg
- *      (the panels' folded relief, too fine for either model);
+ *      (the panels' folded relief);
  *    Schiwago, "Rostock Kunsthalle.jpg", 2009, CC BY 2.5,
  *      https://commons.wikimedia.org/wiki/File:Rostock_Kunsthalle.jpg
  *      (the south and east faces before the Schaudepot).
@@ -85,15 +88,15 @@
  *
  * Doubts: no photo shows the north and west faces beyond the corners, so
  * they are plain brick under the panels (the glazing at the north-east
- * corner is from photo 01); the panels' relief and joints are not drawn
- * (too fine, and a joint grid would shimmer); the KUNSTHALLE letters are
- * left out (not a famous sign). The Schaudepot's glass is drawn opaque, as
+ * corner is from photo 01); the panels' folds are drawn in the detail model
+ * at about twice their real size, without the joints. The Schaudepot's glass is drawn opaque, as
  * a pale aqua cladding, and kept dark at night (no night photo was found).
  */
+import { lettering } from './block-letters'
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { saveLods } from './rostock-rathaus'
-import { faceAt, faceBox, panel, poly, prism, rect, type Face, type Mat, type XY } from './rostock-steintor'
+import { faceAt, faceBox, fp, panel, poly, prism, rect, type Face, type Mat, type XY } from './rostock-steintor'
 
 const g = (x: number) => Math.max(0, 0.48 - 0.011 * x) // ground over z = 0, west to east
 
@@ -158,6 +161,23 @@ function rooflight(white: Part, glass: Part | null, cx: number, cy: number, alon
   }
 }
 
+/**
+ * The hall's folded concrete plates ("Strukturplatten"), 5 rows of about 0.67 m
+ * wide fields between plain corner strips: each field a low pyramid, its peak
+ * set left and right by turns as the folds of the real plates lean.
+ */
+function relief(p: Part, f: Face, L: number, z0: number, z1: number) {
+  const m = 0.35, n = Math.round((L - 2 * m) / 0.67), w = (L - 2 * m) / n, rows = 5, h = (z1 - z0) / rows, out = 0.1
+  panel(p, f, rect(0, m, z0, z1), 0)
+  panel(p, f, rect(L - m, L, z0, z1), 0)
+  for (let k = 0; k < rows; k++) for (let i = 0; i < n; i++) {
+    const a = m + i * w, b = a + w, c = z0 + k * h, d = c + h
+    const q = [fp(f, a, c), fp(f, b, c), fp(f, b, d), fp(f, a, d)]
+    const peak = fp(f, a + w * ((i + k) % 2 ? 0.3 : 0.7), c + h * 0.3, out)
+    for (let j = 0; j < 4; j++) poly(p, [q[j], q[(j + 1) % 4], peak])
+  }
+}
+
 /** Panels along a face, n of width w evenly between u0 and u1. */
 function panels(p: Part, f: Face, u0: number, u1: number, n: number, w: number, z0: number, z1: number, off = 0.04) {
   const step = (u1 - u0) / n
@@ -178,13 +198,15 @@ export function build(detail: boolean): Mat[] {
   const GF = 3.6, SILL = 4.1, TOP = 10.9
   const hall = rect(X0, X1, Y0, Y1)
   block(brick, null, hall, 0, GF)
-  block(white, null, hall, GF, TOP - 0.3)
+  if (!detail) block(white, null, hall, GF, TOP - 0.3) // the detail model folds these walls, see relief()
   parapet(white, white, roof, X0, X1, Y0, Y1, TOP - 0.3, 0.3, 0.35)
   const F = faces(X0, X1, Y0, Y1)
   // the sill band of plain plates, a little proud, and the coping lip
   for (const s of [F.S, F.E, F.N, F.W]) {
     faceBox(white, s.f, -0.06, s.L + 0.06, GF, SILL, 0.06, -0.02)
-    faceBox(white, s.f, -0.06, s.L + 0.06, TOP - 0.3, TOP, 0.06, -0.02, false)
+    faceBox(white, s.f, -0.06, s.L + 0.06, TOP - 0.3, TOP, 0.06, -0.02)
+    poly(white, [fp(s.f, -0.06, TOP - 0.3, 0.06), fp(s.f, s.L + 0.06, TOP - 0.3, 0.06), fp(s.f, s.L + 0.06, TOP - 0.3, -0.02), fp(s.f, -0.06, TOP - 0.3, -0.02)], [0, 0, -1])
+    if (detail) relief(white, s.f, s.L, SILL, TOP - 0.3)
   }
   // south face: eight punched windows with white frames, the glazed doors (2023 photo)
   {
@@ -192,28 +214,44 @@ export function build(detail: boolean): Mat[] {
     for (const u of [2.0, 4.2, 6.4, 8.6, 10.8, 13.0, 15.2, 17.4]) {
       panel(win, S.f, rect(u - 0.5, u + 0.5, gz + 1.0, gz + 2.6), 0.12)
       faceBox(white, S.f, u - 0.62, u + 0.62, gz + 0.88, gz + 2.72, 0.06, -0.02, false)
-      if (detail) faceBox(white, S.f, u - 0.04, u + 0.04, gz + 1.0, gz + 2.6, 0.18, 0.0, false)
     }
     panel(win, S.f, rect(21.9, 27.9, gz, GF - 0.1), 0.06)
-    if (detail) mullions(frame, S.f, 21.9, 27.9, 1.5, gz, GF - 0.1)
+    if (detail) { mullions(frame, S.f, 21.9, 27.9, 1.5, gz, GF - 0.1); faceBox(frame, S.f, 21.9, 27.9, 2.66, 2.76, 0.12, 0.0, false) }
   }
   // east face: brick, the entrance under the canopy, the long glazing, brick to the corner (photo 02)
   {
     const E = F.E, gz = 0.1
-    // under the canopy (u 7.1-13.1): the glazed doors; north of it the long glazing (photos 02, 2023)
-    panel(win, E.f, rect(7.9, 12.6, gz, 2.6), 0.06)
-    panel(win, E.f, rect(13.6, 32.4, gz, GF - 0.1), 0.06)
-    if (detail) { mullions(frame, E.f, 13.6, 32.4, 1.7, gz, GF - 0.1); mullions(frame, E.f, 7.9, 12.6, 1.2, gz, 2.6) }
-    // the canopy (OSM's part 331633480, 2.9 m in the DOM): a white slab with a brick end wall to the south and a post
+    // the long glazing runs on over the porch as a clerestory (photo 02)
+    panel(win, E.f, rect(7.1, 13.1, 2.95, GF - 0.1), 0.06)
+    panel(win, E.f, rect(13.1, 32.4, gz, GF - 0.1), 0.06)
+    if (detail) {
+      mullions(frame, E.f, 7.1, 13.1, 1.7, 2.95, GF - 0.1)
+      mullions(frame, E.f, 13.1, 32.4, 1.7, gz, GF - 0.1)
+      faceBox(frame, E.f, 13.1, 32.4, 2.5, 2.6, 0.12, 0.0, false)
+    }
+    // the entrance porch (OSM's part 331633480, 2.9 m in the DOM): brick with one glazed door in
+    // its front (2023 photo; its north side is taken as plain), under a white slab
+    const PX = 37.7, PY0 = -0.6, PY1 = 5.0, PZ = 2.6
+    const porch = faces(X1, PX, PY0, PY1)
+    panel(brick, porch.S.f, rect(0, porch.S.L, 0, PZ), 0)
+    panel(brick, porch.E.f, rect(0, 3.1, 0, PZ), 0)
+    panel(win, porch.E.f, rect(3.1, 4.7, 0, PZ), 0)
+    panel(brick, porch.E.f, rect(4.7, porch.E.L, 0, PZ), 0)
+    panel(brick, porch.N.f, rect(0, porch.N.L, 0, PZ), 0)
+    if (detail) {
+      mullions(frame, porch.E.f, 3.16, 4.64, 0.74, 0, PZ)
+      faceBox(frame, porch.E.f, 3.16, 4.64, 2.1, 2.2, 0.12, 0.0, false)
+    }
     const C = rect(X1, 38.0, -0.8, 5.2)
-    block(brick, white, rect(X1, 38.0, -0.8, -0.45), 0, 2.9)
-    block(white, white, C, 2.9, 3.25)
-    poly(white, [...C].reverse().map(([x, y]) => [x, y, 2.9] as V3), [0, 0, -1])
-    block(white, null, rect(37.55, 37.8, 4.8, 5.05), 0, 2.9)
+    block(white, white, C, PZ, 2.95)
+    poly(white, [...C].reverse().map(([x, y]) => [x, y, PZ] as V3), [0, 0, -1])
   }
-  // north face: glazing from the north-east corner (photo 01)
-  panel(win, F.N.f, rect(0.4, 8.0, 0.2, GF - 0.1), 0.06)
-  if (detail) mullions(frame, F.N.f, 0.4, 8.0, 1.6, 0.2, GF - 0.1)
+  // the KUNSTHALLE letters by the north-east corner, on both faces (photos 01, 2023)
+  if (detail) {
+    const cap = 0.45
+    for (const [f, u0] of [[F.N.f, 1.3], [F.E.f, 33.5]] as [Face, number][])
+      lettering(frame, 'KUNSTHALLE', 3, 0.05, (u, v, d) => fp(f, u0 + u * cap * 1.12, 2.5 + v * cap, d))
+  }
 
   // the roof: the central skylight and the pinwheel of rooflights (orthophoto)
   const RZ = TOP - 0.3
@@ -266,6 +304,11 @@ export function build(detail: boolean): Mat[] {
     const D = faces(DX0, DX1, DY0, DY1)
     const rails = detail ? [2.0, 3.05, 4.1, 5.15, 6.2, 7.25, 8.3] : [2.0, 5.15, 8.3]
     for (const s of [D.S, D.E, D.N, D.W]) for (const z of rails) faceBox(white, s.f, -0.05, s.L + 0.05, z - 0.06, z + 0.06, 0.06, 0.0, false)
+    // the pale pattern printed on the glass, drawn as points hanging from each rail (photo 03)
+    if (detail) for (const s of [D.S, D.E, D.N, D.W]) {
+      const n = Math.round(s.L / 0.8), w = s.L / n
+      for (const z of rails) for (let i = 0; i < n; i++) panel(white, s.f, [[w * (i + 0.3), z - 0.06], [w * (i + 0.5), z - 0.66], [w * (i + 0.7), z - 0.06]], 0.045)
+    }
   }
   // the plant block and its louvred screen on the roof
   block(white, white, rect(-33.7, -19.9, -19.4, -6.1), DROOF, 11.6)

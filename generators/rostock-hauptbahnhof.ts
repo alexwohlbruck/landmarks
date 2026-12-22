@@ -479,7 +479,7 @@ function pilaster(k: North, f: Face, u: number, detail: boolean, corner: boolean
     pier(k.grey, f, u, 0.94, 0, PLINTH, 0.38, { top: k.grey, back })
     pier(k.white, f, u, 1.04, CAP, CAP + 0.26, 0.42, { top: k.white, bottom: true, back })
   }
-  pier(k.white, f, u, 0.92, 6.9, BLOCK, 0.28, { back: 0.35, top: k.white })
+  pier(k.white, f, u, 0.92, 6.9, BLOCK, 0.28, { back: 0.35, top: detail ? k.grey : k.white }) // its lead cap is dark
 }
 
 /** The balustrade's openings between two blocks, and the brackets under the cornice. */
@@ -510,6 +510,13 @@ function northFront(k: North, detail: boolean) {
       panel(win, f, 0.45, f.len - 0.45, 0, CAP, D1)
       for (const h of [3.55, 4.6]) panel(grey, f, 0.45, f.len - 0.45, h - 0.07, h + 0.07, D2)
       panel(grey, f, f.len / 2 - 0.07, f.len / 2 + 0.07, GN, CAP, D3)
+      if (detail) {
+        // the panes' dark edge, the sliding doors' pale frames, and the brackets that carry the pediment
+        for (const u of [0.52, f.len - 0.52]) panel(grey, f, u - 0.07, u + 0.07, 3.55, CAP, D3)
+        for (const u of [0.55, f.len * 0.32, f.len * 0.68, f.len - 0.55]) panel(white, f, u - 0.05, u + 0.05, GN, 3.35, D3)
+        panel(white, f, 0.5, f.len - 0.5, 3.35, 3.47, D3)
+        for (const c of [0.75, f.len / 2, f.len - 0.75]) pier(white, f, c, 0.28, 6.0, 6.36, 0.4, { bottom: true })
+      }
       return
     }
     balusters(k, f, 0.62, f.len - 0.62, detail)
@@ -725,17 +732,34 @@ function southBuilding(k: South, detail: boolean) {
   /** The concave front, from the south-east corner westward. */
   const front: XY[] = [[-2.1, 80.8], [-4.8, 80.1], [-7.9, 79.2], [-11.3, 78.2], [-14, 77.9], [-22.5, 77.6], [-26.5, 77.8], [-29.6, 78.6], [-31.8, 79.2], [-36.2, 80.3]]
   const ring: XY[] = [...front, [-35.9, 72.4], [-35.8, 60.7], [-1.4, 61.1], [-1.4, 72.7]]
+  /** The stone's courses, a joint every 0.9 m (every second one built), leaving out a window u0..u1. */
+  const joints = (f: Face, top: number, from = 0.9, gap?: [number, number]) => {
+    if (!detail) return
+    for (let h = from; h < top - 0.3; h += 0.9) for (const [a, b] of gap ? [[0, gap[0]], [gap[1], f.len]] : [[0, f.len]]) if (b - a > 0.1) panel(grey, f, a, b, h - 0.025, h + 0.025, D1)
+  }
+  // Dark shafts stand in the glass, two by the columns and two further out.
+  const shafts = [-27.2, -21.5, -14.9, -9.2]
   // Shops lit downstairs, dark blue mirror glass above, between two stone blocks.
   ring.forEach((a, i) => {
     const b = ring[(i + 1) % ring.length], f = face(a, b), glazed = i > 0 && i < front.length - 2
     const mid: XY = [-18.5, 69]
     if (f.n[0] * (a[0] - mid[0]) + f.n[1] * (a[1] - mid[1]) < 0) f.n = [-f.n[0], -f.n[1]]
-    if (!glazed) return panel(stone, f, 0, f.len, 0, 8, 0)
+    if (!glazed) {
+      panel(stone, f, 0, f.len, 0, 8, 0)
+      if (i === front.length - 1) joints(f, 8, 0.9, [f.len - 4.2, f.len - 3]) // the slim windows further down
+      else if (i === ring.length - 1) joints(f, 8, 0.9, [3, 4.2])
+      else if (i < front.length) joints(f, 8)
+      return
+    }
     panel(win, f, 0, f.len, 0, 2.9, 0)
     panel(sky, f, 0, f.len, 2.9, 7.75, 0)
     panel(grey, f, 0, f.len, 7.75, 8, 0)
     const n = Math.max(1, Math.round(f.len / (detail ? 1.35 : 3)))
     for (let j = 0; j < n; j++) { const u = Math.max(0.05, j * f.len / n); panel(grey, f, u - 0.05, u + 0.05, 0, 7.75, D1) }
+    if (detail) for (const x of shafts) if (x < a[0] && x >= b[0]) {
+      const u = Math.min(f.len - 0.24, Math.max(0.24, ((a[0] - x) / (a[0] - b[0])) * f.len))
+      panel(win, f, u - 0.22, u + 0.22, 4.1, 7.75, D3)
+    }
     for (const h of detail ? [1.7, 2.9, 4.1, 5.3, 6.5] : [2.9, 5.3]) panel(grey, f, 0, f.len, h - 0.05, h + 0.05, D2)
   })
   flat(grey, ring, 7.6)
@@ -753,6 +777,9 @@ function southBuilding(k: South, detail: boolean) {
 
   // The stone portal in front of the glass, the doors in it.
   prism(stone, stone, [[-11.4, 77.6], [-11.4, 78.65], [-14, 78.35], [-22.5, 78.05], [-25, 78.15], [-25, 77.4], [-14, 77.3]], 0, 4.6)
+  joints(face([-14, 78.35], [-11.4, 78.65], [0, 1]), 4.6)
+  joints(face([-25, 78.15], [-22.5, 78.05], [0, 1]), 4.6)
+  joints(face([-22.5, 78.05], [-14, 78.35], [0, 1]), 4.6, 3.6)
   const door = face([-21.9, 78.071], [-14.6, 78.329], [0, 1])
   panel(win, door, 0, door.len, 0, 3.1)
   for (let i = 0; i <= 4; i++) { const u = 0.06 + i * (door.len - 0.12) / 4; panel(grey, door, u - 0.06, u + 0.06, 0, 3.1, D2) }
@@ -765,17 +792,30 @@ function southBuilding(k: South, detail: boolean) {
   const roof = canopy(white, white, grey, oval([[-23.05, 66, 82.2], [-22.1, 63.8, 82.7], [-20.3, 62.8, 83.4], [-18.2, 62.5, 83.7], [-16.1, 62.8, 83.4],
     [-14.3, 63.8, 82.7], [-13.35, 66, 82.2]] as [number, number, number][]), 10.65, 0.9, 0.6)
   if (detail) for (const x of [-19.95, -16.45]) for (const s of [68.6, 71.4]) box(grey, x - 0.95, x + 0.95, s - 0.95, s + 0.95, 10.2, 10.85)
-  for (const x of [-21.9, -14.5]) column(grey, x, 81.3, 0.34, 0, roof.under(x) + 0.15, detail ? 12 : 8)
+  for (const x of [-21.9, -14.5]) {
+    if (!detail) { column(grey, x, 81.3, 0.34, 0, roof.under(x) + 0.15, 8); continue }
+    // stout up to a collar, slimmer above it, with a head plate under the roof
+    column(grey, x, 81.3, 0.34, 0, 8.6, 12)
+    column(grey, x, 81.3, 0.24, 8.55, roof.under(x) + 0.15, 12)
+    column(grey, x, 81.3, 0.42, roof.under(x) - 0.55, roof.under(x) - 0.35, 12)
+    const disk = (r: number): XY[] => Array.from({ length: 12 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 6), 81.3 + r * Math.sin((i * Math.PI) / 6)])
+    flat(grey, disk(0.34), 8.6)
+    flat(grey, disk(0.42), roof.under(x) - 0.35)
+    flat(grey, disk(0.42), roof.under(x) - 0.55, false)
+  }
   // The glazed drum, up to the underside of the oval roof.
   const n = detail ? 16 : 10
   const drum: XY[] = Array.from({ length: n }, (_, i) => [-18.2 + 3.8 * Math.cos(2 * i * Math.PI / n), 69.8 + 4.2 * Math.sin(2 * i * Math.PI / n)])
   drum.forEach((a, i) => {
     const b = drum[(i + 1) % n], f = face(a, b, [(a[0] + b[0]) / 2 + 18.2, (a[1] + b[1]) / 2 - 69.8])
     poly(sky, [on(f, 0, 7.6), on(f, f.len, 7.6), on(f, f.len, roof.under(b[0]) + 0.1), on(f, 0, roof.under(a[0]) + 0.1)], outOf(f))
-    if (detail) panel(grey, f, 0, 0.12, 7.6, roof.under(a[0]) + 0.05, D1)
+    if (detail) {
+      panel(grey, f, 0, 0.12, 7.6, roof.under(a[0]) + 0.05, D1)
+      panel(grey, f, 0, f.len, 8.75, 8.85, D2)
+    }
   })
   // The DB sign stands on the rim.
-  dbSign(red, white, face([-18.4, 77.45], [-16.4, 77.45], [0, 1]), 1, 8.6, 1.7, 0.2, detail, 0)
+  dbSign(red, white, face([-19.2, 77.45], [-17.2, 77.45], [0, 1]), 1, 8.5, 1.3, 0.2, detail, 0)
 
   // The lower stone blocks and open canopies on both flanks.
   const slim = (f: Face, u: number, h0: number, h1: number) => {
@@ -784,7 +824,10 @@ function southBuilding(k: South, detail: boolean) {
   }
   for (const [x0, x1, s0, s1] of [[-38.9, -35.6, 65.7, 72.2], [-1.6, 1.7, 65.8, 72.6]]) {
     prism(stone, grey, rect(x0, x1, s0, s1), 0, 7.3)
-    slim(face([x0, s1], [x1, s1], [0, 1]), x0 < -20 ? 1.35 : 1.95, 0.4, 6.6)
+    const f = face([x0, s1], [x1, s1], [0, 1]), u = x0 < -20 ? 1.35 : 1.95
+    slim(f, u, 0.4, 6.6)
+    joints(f, 7.3, 0.9, [u - 0.6, u + 0.6])
+    joints(x0 < -20 ? face([x0, s0], [x0, s1], [-1, 0]) : face([x1, s0], [x1, s1], [1, 0]), 7.3)
   }
   slim(face([-35.9, 72.4], [-36.2, 80.3], [-1, 0]), 3.6, 0.4, 6.9)
   slim(face([-1.4, 72.7], [-2.1, 80.8], [1, 0]), 3.6, 0.4, 6.9)

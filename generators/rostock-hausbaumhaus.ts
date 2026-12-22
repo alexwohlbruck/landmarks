@@ -79,13 +79,15 @@
  *    oak post (de.wikipedia.org/wiki/Wokrenterstraße#Hausbaumhaus).
  *
  * Measured from the frontal photo (s along the front from its north corner,
- * z above the street): gable top 17.2 (photo 17.1, OSM 17.7), top step
- * s 3.19-5.21; middle tier top 14.98 over s 1.60-6.90; shoulders 12.36 over
- * s 0-8.46, and a strip s 8.46-9.07 to 9.98 by No. 41; niche frames at s
- * 0.27-1.85, 1.85-3.45, 3.45-5.13, 5.13-6.78, 6.78-8.42 with apexes at 11.82,
- * 14.62, 16.73, 14.62, 11.85, the rods 0.23 wide; window rows 8.62-10.2,
+ * z above the street): the gable is symmetric about s 4.23 (the photo's
+ * remaining lean of about 0.1 m is taken out), all but the strip s 8.46-9.07
+ * to 9.98 by No. 41. Gable top 17.2 (photo 17.1, OSM 17.7), top step 1.01
+ * either side of the axis; middle tier top 14.98, 2.65 either side; shoulders
+ * 12.36, 4.23 either side; niche frames meeting at 0.82 and 2.41 and ending
+ * at 4.02 from the axis, apexes at 16.73, 14.62 and 11.84, the rods 0.23 wide; window rows 8.62-10.2,
  * 10.78-12.15, 12.88-14.12 and a slit at 14.9-15.67; sill band 5.52-5.87;
- * first-floor windows 5.87-7.35; ground-floor arches over s 0.44-3.47,
+ * first-floor windows 5.87-7.35; the ground-floor arches do not follow the
+ * gable's axis: s 0.44-3.47,
  * 3.47-6.16, 6.16-8.81 to 5.46, 5.46 and 5.27, their rolls 0.42 together;
  * door 4.02-5.64 to 3.7, its sill 1.3. The back gable's niches and windows
  * are read off the yard photo, taken at a slant: good to about 0.3 m.
@@ -112,17 +114,18 @@ type Layer = { part: Part; material: MaterialSpec }
 const NW: XY = [-16.08, 2.39], SW: XY = [-14.8, -6.59] // the street gable
 const SE: XY = [2.71, -5.75], NE: XY = [1.33, 4.3] // the back gable
 const L = Math.hypot(SW[0] - NW[0], SW[1] - NW[1]) // 9.07
-const C = 4.23 // the gable's middle, s from the north corner
+const C = 4.23 // the gable's axis, s from the north corner: steps, niches, windows and slit are all symmetric about it
 // The wing, east from the back along the yard's north side.
 const WA: XY = [2.0, -0.6], WB: XY = [20.71, 0.2], WC: XY = [20.32, 5.54], WD: XY = [1.48, 4.32]
 
 const EAVE = 10.3, RIDGE = 15.6 // main roof, DOM
+const IN = 0.1 // walls end this far under the roof's face, inside its thickness: ending in the face they flicker through it
 const W_EAVE = 6.4, W_RIDGE = 11.1, YARD = 1.3 // wing and yard, DOM / DGM
 
 // The gable's tiers: [s0, s1, top].
-const TOP: [number, number, number] = [3.19, 5.21, 17.2]
-const MID: [number, number, number] = [1.6, 6.9, 14.98]
-const SHO: [number, number, number] = [0, 8.46, 12.36]
+const TOP: [number, number, number] = [C - 1.01, C + 1.01, 17.2]
+const MID: [number, number, number] = [C - 2.65, C + 2.65, 14.98]
+const SHO: [number, number, number] = [0, 2 * C, 12.36]
 const STRIP_S = 9.98 // the strip by No. 41
 
 // ---- helpers
@@ -208,10 +211,10 @@ function build(detail: boolean): Layer[] {
   {
     // against No. 41; over the gable's low strip it starts behind the gable, where the brick under the roof closes it
     const l = Math.hypot(SE[0] - SW[0], SE[1] - SW[1]), q: XY = [SW[0] + ((SE[0] - SW[0]) * 0.54) / l, SW[1] + ((SE[1] - SW[1]) * 0.54) / l]
-    face(brick, [[SW[0], SW[1], 0], [SE[0], SE[1], 0], [SE[0], SE[1], STRIP_S], [SW[0], SW[1], STRIP_S]], [0, -1, 0])
-    face(brick, [[q[0], q[1], STRIP_S], [SE[0], SE[1], STRIP_S], [SE[0], SE[1], zS(SE)], [q[0], q[1], zS(q)]], [0, -1, 0])
+    face(brick, [[SW[0], SW[1], 0], [q[0], q[1], 0], [q[0], q[1], STRIP_S], [SW[0], SW[1], STRIP_S]], [0, -1, 0])
+    face(brick, [[q[0], q[1], 0], [SE[0], SE[1], 0], [SE[0], SE[1], zS(SE) - IN], [q[0], q[1], zS(q) - IN]], [0, -1, 0])
   }
-  face(brick, [[NE[0], NE[1], 0], [NW[0], NW[1], 0], [NW[0], NW[1], zN(NW)], [NE[0], NE[1], zN(NE)]], [0, 1, 0]) // against No. 39
+  face(brick, [[NE[0], NE[1], 0], [NW[0], NW[1], 0], [NW[0], NW[1], zN(NW) - IN], [NE[0], NE[1], zN(NE) - IN]], [0, 1, 0]) // against No. 39
 
   {
     const o = 0.08, T = 0.2 // party walls: barely any eave; the roof's thickness
@@ -235,7 +238,7 @@ function build(detail: boolean): Layer[] {
     face(roof, [RF, nF, dn(nF), dn(RF)], [-1, 0, 0])
     // behind the low strip by No. 41 the gable stops under the roof: close that gap in brick
     const gq = (s0: number, z: number) => fr.P(s0, z, -0.54)
-    face(brick, [gq(SHO[1], STRIP_S), gq(L, STRIP_S), gq(L, zS(gq(L, 0))), gq(SHO[1], zS(gq(SHO[1], 0)))], [fr.n[0], fr.n[1], 0])
+    face(brick, [gq(SHO[1], STRIP_S), gq(L, STRIP_S), gq(L, zS(gq(L, 0)) - IN), gq(SHO[1], zS(gq(SHO[1], 0)) - IN)], [fr.n[0], fr.n[1], 0])
   }
 
   // ---------------------------------------------------------------- the street gable
@@ -262,30 +265,30 @@ function build(detail: boolean): Layer[] {
   // into a pointed arch. Neighbours stand side by side, so between niches the rods read as a double
   // strip up to the lower arch, and above it only the taller niche's rod goes on.
   const RW = 0.23
-  const niches: [number, number, number][] = [[0.27, 1.85, 11.82], [1.85, 3.45, 14.62], [3.45, 5.13, 16.73], [5.13, 6.78, 14.62], [6.78, 8.42, 11.85]]
+  const niches: [number, number, number][] = [[C - 4.02, C - 2.41, 11.84], [C - 2.41, C - 0.82, 14.62], [C - 0.82, C + 0.82, 16.73], [C + 0.82, C + 2.41, 14.62], [C + 2.41, C + 4.02, 11.84]]
   for (const [s0, s1, apex] of niches) rod(light, NW, SW, framePath(s0, s1, 5.87, apex - 1.3, apex, RW, detail ? 7 : 4), RW, 0.16)
 
   // gable windows: round-headed lights in pairs, three rows, and a slit
-  const pairs = [[2.36, 3.0], [3.97, 4.62], [5.6, 6.24]]
+  const pairs = [[C - 1.94, C - 1.28], [C - 0.32, C + 0.32], [C + 1.28, C + 1.94]]
   const rows: { z0: number; z1: number; s: number[] }[] = [
-    { z0: 8.62, z1: 10.2, s: [1.38, ...pairs.flat(), 7.25] },
+    { z0: 8.62, z1: 10.2, s: [C - 2.87, ...pairs.flat(), C + 2.87] },
     { z0: 10.78, z1: 12.15, s: pairs.flat() },
     { z0: 12.88, z1: 14.12, s: pairs[1] },
   ]
   for (const r of rows) for (const s of r.s) light1(roof, win, NW, SW, s, 0.22, r.z0, r.z1, detail)
-  archOn(roof, NW, SW, 4.22, 0.17, 14.9, 15.5, 0.06, detail ? 8 : 5)
+  archOn(roof, NW, SW, C, 0.17, 14.9, 15.5, 0.06, detail ? 8 : 5)
   if (detail) {
-    archOn(win, NW, SW, 4.22, 0.1, 14.96, 15.5, 0.12, 8)
+    archOn(win, NW, SW, C, 0.1, 14.96, 15.5, 0.12, 8)
     // the small arched niche by No. 41, and the vane on the top step
     archOn(dark, NW, SW, 8.68, 0.17, 6.65, 7.45, 0.06, 8)
-    slabOn(roof, NW, SW, 4.18, 4.24, TOP[2] + 0.1, TOP[2] + 0.95, -0.22, -0.28)
-    slabOn(roof, NW, SW, 4.24, 4.5, TOP[2] + 0.3, TOP[2] + 0.52, -0.23, -0.27)
+    slabOn(roof, NW, SW, C - 0.03, C + 0.03, TOP[2] + 0.1, TOP[2] + 0.95, -0.22, -0.28)
+    slabOn(roof, NW, SW, C + 0.03, C + 0.29, TOP[2] + 0.3, TOP[2] + 0.52, -0.23, -0.27)
   }
 
   // ---------------------------------------------------------------- first floor
-  slabOn(light, NW, SW, 0.2, 8.3, 5.52, 5.79, 0.13, 0, false)
-  slabOn(roof, NW, SW, 0.18, 8.32, 5.79, 5.87, 0.22) // its slate top, the windows' sill
-  for (const [s0, s1] of [[0.62, 1.54], [2.19, 3.17], [3.83, 4.81], [5.48, 6.46], [7.1, 8.02]]) {
+  slabOn(light, NW, SW, C - 4.05, C + 4.05, 5.52, 5.79, 0.13, 0, false)
+  slabOn(roof, NW, SW, C - 4.07, C + 4.07, 5.79, 5.87, 0.22) // its slate top, the windows' sill
+  for (const [s0, s1] of [[C - 3.69, C - 2.77], [C - 2.13, C - 1.15], [C - 0.49, C + 0.49], [C + 1.15, C + 2.13], [C + 2.77, C + 3.69]]) {
     if (detail) slabOn(roof, NW, SW, s0, s1, 5.87, 7.35, 0.07, 0, true, false); else rectOn(roof, NW, SW, (s0 + s1) / 2, (s1 - s0) / 2, 5.87, 7.35, 0.07)
     const m = (s0 + s1) / 2
     for (const [a, b] of [[s0 + 0.08, m - 0.05], [m + 0.05, s1 - 0.08]]) {
@@ -381,9 +384,9 @@ function build(detail: boolean): Layer[] {
     // the long walls run on west to the back gable's face, leaving no slit at the joint
     const into = (a: XY, b: XY): XY => { const x = xg(b[1]), t = (x - a[0]) / (b[0] - a[0]); return [x, a[1] + t * (b[1] - a[1])] }
     const WA2 = into(WB, WA), WD2 = into(WC, WD)
-    face(light, [[WA2[0], WA2[1], 0], [WB[0], WB[1], 0], [WB[0], WB[1], zS(WB)], [WA2[0], WA2[1], zS(WA2)]], [0.04, -1, 0])
-    face(light, [[WC[0], WC[1], 0], [WD2[0], WD2[1], 0], [WD2[0], WD2[1], zN(WD2)], [WC[0], WC[1], zN(WC)]], [-0.06, 1, 0])
-    face(light, [[WB[0], WB[1], 0], [WC[0], WC[1], 0], [WC[0], WC[1], zN(WC)], [WB[0] + ((yE - WB[1]) / (WC[1] - WB[1])) * (WC[0] - WB[0]), yE, W_RIDGE], [WB[0], WB[1], zS(WB)]], [1, 0.07, 0])
+    face(light, [[WA2[0], WA2[1], 0], [WB[0], WB[1], 0], [WB[0], WB[1], zS(WB) - IN], [WA2[0], WA2[1], zS(WA2) - IN]], [0.04, -1, 0])
+    face(light, [[WC[0], WC[1], 0], [WD2[0], WD2[1], 0], [WD2[0], WD2[1], zN(WD2) - IN], [WC[0], WC[1], zN(WC) - IN]], [-0.06, 1, 0])
+    face(light, [[WB[0], WB[1], 0], [WC[0], WC[1], 0], [WC[0], WC[1], zN(WC) - IN], [WB[0] + ((yE - WB[1]) / (WC[1] - WB[1])) * (WC[0] - WB[0]), yE, W_RIDGE - IN], [WB[0], WB[1], zS(WB) - IN]], [1, 0.07, 0])
     // roof: a slab T thick, its west end inside the back gable's slab (0.4 behind the wall line)
     const o = 0.35, T = 0.2
     const xE = (WB[0] + WC[0]) / 2 + 0.25
@@ -407,7 +410,8 @@ function build(detail: boolean): Layer[] {
     face(roof, [r1, n1, dn(n1), dn(r1)], [1, 0, 0])
     // two storeys of windows on both long sides (estimated), plinth in brick
     for (const side of [sideS, sideN]) {
-      const { L: lw } = along(side[0], side[1])
+      const { L: lw, P } = along(side[0], side[1])
+      const zR = side === sideS ? zS : zN
       slabOn(brick, side[0], side[1], 0, lw, 0, YARD + 0.5, 0.07)
       for (let s = 2.4; s < lw - 1.2; s += 3.1) {
         for (const [z0, z1] of [[YARD + 0.8, YARD + 2.3], [YARD + 2.9, YARD + 4.4]]) {
@@ -418,7 +422,9 @@ function build(detail: boolean): Layer[] {
         }
         {
           // brick piers between the bays, as the yard photo shows
-          slabOn(brick, side[0], side[1], s + 1.15, s + 1.85, YARD + 0.5, W_EAVE, 0.12)
+          // up into the roof's thickness: the eave is not level, so each pier takes its own height
+          const top = Math.min(zR(P(s + 1.15, 0, 0.12)), zR(P(s + 1.85, 0, 0.12))) - IN
+          slabOn(brick, side[0], side[1], s + 1.15, s + 1.85, YARD + 0.5, top, 0.12)
         }
       }
     }

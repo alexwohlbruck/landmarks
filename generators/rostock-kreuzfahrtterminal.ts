@@ -7,8 +7,9 @@
  * - models/rostock-kreuzfahrtterminal.glb, the low model;
  * - models/rostock-kreuzfahrtterminal.detail.glb: the curtain walls'
  *   mullions and transoms, the struts as round posts with foot plates, the
- *   skylights' glazed tops, the doors in the end frames and in the land
- *   wall, the land wall's gutter line.
+ *   skylights' glazed tops, the doors in the end frames, the land wall's
+ *   doors sunk 1.1 m deep, its gutter line, and on the canal side the slim
+ *   back posts, the light boxes on the edge band and the doors in the glass.
  *
  * Frame: x toward compass 70.9 degrees (across the hall, toward the
  * Seekanal), y toward compass 340.9 (along the quay, toward the sea), z up,
@@ -103,10 +104,10 @@
  * "ROSTOCK PORT" sign at the south end is not drawn (no recent photo). No
  * night photo: the glass glows, the sign is unlit.
  */
+import { lettering } from './block-letters'
 import { Part, type V3, cross, sub } from './mesh'
 import { PALETTE, finish } from './palette'
 import { saveLods } from './rostock-rathaus'
-import { Pen, strokes, type Pt } from './lettering'
 
 type Layer = { part: Part; material: { name: string; color: number; roughness?: number } }
 
@@ -125,6 +126,7 @@ const SOF = 1.6 // how far the ends' soffit falls from the edge band to the glas
 const roofZ = (x: number) => (x < 18 ? 13.7 - 0.00445 * (18 - x) ** 2 : 13.7)
 const roofDZ = (x: number) => (x < 18 ? 2 * 0.00445 * (18 - x) : 0)
 const ZW = roofZ(XW) // 6.83
+const DOORS = [-38, -27, -16, -5, 5, 16, 27, 36], DOOR_W = 1.3, DOOR_H = 3.0 // the land wall's doors: their middles, half width, height
 /** The land wall's x at height z: vertical at the foot, leaning out to the eave. */
 const flareX = (z: number) => XF + (XW - XF) * (z / ZW) ** 2
 const flareDX = (z: number) => (2 * (XW - XF) * z) / ZW ** 2
@@ -181,46 +183,6 @@ function post(p: Part, a: V3, b: V3, r: number, n: number) {
 // x samples across the roof: denser on the land side, where it curves most
 const XS = [XW, -18.5, -15.5, XP, -7, -2, 3, 8, 13, 18, XG, XE]
 
-// ------------------------------------------------------------------ the sign's letters
-// A bold condensed sans, traced from Bahnfrend's 2019 photo: centre-lines in
-// cap heights (1), each letter's advance in `w`.
-const SW = 0.2 // stroke, in cap heights
-function glyph(ch: string, seg: number): { w: number; pen: Pen } {
-  const p = new Pen(), e = SW / 2
-  const box = (w: number) => ({ x0: e, x1: w - e, y0: e, y1: 1 - e, xm: w / 2 })
-  switch (ch) {
-    case 'W': { const w = 0.86, b = box(w); p.moveTo([b.x0, b.y1]).lineTo([w * 0.28, b.y0]).lineTo([b.xm, 0.7]).lineTo([w * 0.72, b.y0]).lineTo([b.x1, b.y1]); return { w, pen: p } }
-    case 'M': { const w = 0.72, b = box(w); p.moveTo([b.x0, b.y0]).lineTo([b.x0, b.y1]).lineTo([b.xm, 0.32]).lineTo([b.x1, b.y1]).lineTo([b.x1, b.y0]); return { w, pen: p } }
-    case 'A': { const w = 0.6, b = box(w); p.moveTo([b.x0, b.y0]).lineTo([b.xm, b.y1]).lineTo([b.x1, b.y0]); p.moveTo([w * 0.24, 0.32]).lineTo([w * 0.76, 0.32]); return { w, pen: p } }
-    case 'N': { const w = 0.56, b = box(w); p.moveTo([b.x0, b.y0]).lineTo([b.x0, b.y1]).lineTo([b.x1, b.y0]).lineTo([b.x1, b.y1]); return { w, pen: p } }
-    case 'E': { const w = 0.46, b = box(w); p.moveTo([b.x1, b.y1]).lineTo([b.x0, b.y1]).lineTo([b.x0, b.y0]).lineTo([b.x1, b.y0]); p.moveTo([b.x0, 0.5]).lineTo([b.x1 - 0.04, 0.5]); return { w, pen: p } }
-    case 'R': { const w = 0.54, b = box(w); p.moveTo([b.x0, b.y0]).lineTo([b.x0, b.y1]).lineTo([b.x1 - 0.16, b.y1]).arc([b.x1 - 0.16, 0.71], -Math.PI, seg).lineTo([b.x0, 0.47]); p.moveTo([b.x1 - 0.2, 0.47]).lineTo([b.x1, b.y0]); return { w, pen: p } }
-    case 'D': { const w = 0.56, b = box(w); p.moveTo([b.x0, b.y0]).lineTo([b.x0, b.y1]).lineTo([b.x1 - 0.2, b.y1]).cubicTo([b.x1 + 0.02, b.y1], [b.x1 + 0.02, b.y0], [b.x1 - 0.2, b.y0], seg).lineTo([b.x0, b.y0]); return { w, pen: p } }
-    case 'U': case 'Ü': {
-      const w = 0.56, b = box(w), r = (b.x1 - b.x0) / 2
-      p.moveTo([b.x0, b.y1]).lineTo([b.x0, b.y0 + r]).arc([b.xm, b.y0 + r], Math.PI, seg).lineTo([b.x1, b.y1])
-      if (ch === 'Ü') { p.moveTo([b.xm - 0.15, 1.13]).lineTo([b.xm - 0.15, 1.25]); p.moveTo([b.xm + 0.15, 1.13]).lineTo([b.xm + 0.15, 1.25]) }
-      return { w, pen: p }
-    }
-    case 'C': { const w = 0.54, b = box(w); p.moveTo([b.x1, 0.78]).cubicTo([b.x1 - 0.06, b.y1 + 0.03], [b.x0, b.y1 + 0.03], [b.x0, 0.62], seg).lineTo([b.x0, 0.38]).cubicTo([b.x0, b.y0 - 0.03], [b.x1 - 0.06, b.y0 - 0.03], [b.x1, 0.22], seg); return { w, pen: p } }
-    case 'S': { const w = 0.52, b = box(w); p.moveTo([b.x1, 0.8]).cubicTo([b.x1 - 0.05, b.y1 + 0.02], [b.x0, b.y1 + 0.02], [b.x0, 0.74], seg).cubicTo([b.x0, 0.52], [b.x1, 0.52], [b.x1, 0.27], seg).cubicTo([b.x1, b.y0 - 0.02], [b.x0 + 0.05, b.y0 - 0.02], [b.x0, 0.2], seg); return { w, pen: p } }
-    case 'I': { const w = 0.24, b = box(w); p.moveTo([b.xm, b.y0]).lineTo([b.xm, b.y1]); return { w, pen: p } }
-    case 'T': { const w = 0.5, b = box(w); p.moveTo([b.x0 - e, b.y1]).lineTo([b.x1 + e, b.y1]); p.moveTo([b.xm, b.y1]).lineTo([b.xm, b.y0]); return { w, pen: p } }
-    case ' ': return { w: 0.3, pen: p }
-  }
-  throw new Error(`no glyph ${ch}`)
-}
-function line(text: string, seg: number): { pen: Pen; w: number } {
-  const pen = new Pen(), gap = 0.07
-  let u = 0
-  for (const ch of text) {
-    const g = glyph(ch, seg)
-    pen.add(g.pen, u, 0)
-    u += g.w + gap
-  }
-  return { pen, w: u - gap }
-}
-
 // ------------------------------------------------------------------ the model
 function build(detail: boolean): Layer[] {
   const white = new Part(), roof = new Part(), win = new Part(), dark = new Part(), blue = new Part(), red = new Part()
@@ -243,6 +205,8 @@ function build(detail: boolean): Layer[] {
       const a = endXs[i], b = endXs[i + 1]
       quad(white, [a, y, roofZ(a) - FAS], [b, y, roofZ(b) - FAS], [b, y, roofZ(b)], [a, y, roofZ(a)], [0, s, 0])
     }
+    // the joints between the band's sheets, every 2 m (König 2016)
+    if (detail) for (let x = XP + 2; x < XE - 0.5; x += 2) quad(roof, [x - 0.04, y + s * 0.06, roofZ(x) - FAS + 0.14], [x + 0.04, y + s * 0.06, roofZ(x) - FAS + 0.14], [x + 0.04, y + s * 0.06, roofZ(x) - 0.14], [x - 0.04, y + s * 0.06, roofZ(x) - 0.14], [0, s, 0])
   }
   // the soffit under the canal-side overhang (0.8 m band) and under the ends' deeper overhangs (1.5 m band), dark
   const zC = zE - FASE
@@ -288,11 +252,16 @@ function build(detail: boolean): Layer[] {
 
   // ---------------------------------------------------------------- the land wall, flaring out as it rises
   {
-    const zs = [0, 1.5, 2.9, 4.1, 5.1, 6.0, ZW]
+    const zs = [0, 1.5, DOOR_H, 4.1, 5.1, 6.0, ZW]
     for (let k = 0; k < zs.length - 1; k++) {
       const za = zs[k], zb = zs[k + 1]
       const na = norm([-1, 0, flareDX(za)]), nb = norm([-1, 0, flareDX(zb)])
-      squad(white, [flareX(za), YPN, za], [flareX(za), YPS, za], [flareX(zb), YPS, zb], [flareX(zb), YPN, zb], na, na, nb, nb)
+      // in the detail model the doors are openings, so the wall below their heads stands in pieces
+      const cuts = detail && zb <= DOOR_H ? [YPS, ...DOORS.flatMap((y) => [y - DOOR_W, y + DOOR_W]), YPN] : [YPS, YPN]
+      for (let c = 0; c < cuts.length; c += 2) {
+        const y0 = cuts[c], y1 = cuts[c + 1]
+        squad(white, [flareX(za), y1, za], [flareX(za), y0, za], [flareX(zb), y0, zb], [flareX(zb), y1, zb], na, na, nb, nb)
+      }
     }
     if (detail) {
       // the gutter line at the eave
@@ -378,30 +347,41 @@ function build(detail: boolean): Layer[] {
   }
 
   // ---------------------------------------------------------------- the land wall's doors: red reveals, dark doors
-  for (const yc of [-38, -27, -16, -5, 5, 16, 27, 36]) {
-    const hw = 1.3, h = 3.0, out = 0.06
-    const zs = [0, h / 2, h]
+  for (const yc of DOORS) {
+    const hw = DOOR_W, h = DOOR_H
+    if (detail) {
+      // a white reveal 1.1 m deep at the foot; at its back a dark glazed door between two red leaves (Stevy76, Bahnfrend)
+      const xb = XF + 1.1, zs = [0, 1.5, h]
+      for (const s of [-1, 1]) for (let k = 0; k < 2; k++)
+        quad(white, [flareX(zs[k]), yc + s * hw, zs[k]], [xb, yc + s * hw, zs[k]], [xb, yc + s * hw, zs[k + 1]], [flareX(zs[k + 1]), yc + s * hw, zs[k + 1]], [0, -s, 0])
+      quad(white, [flareX(h), yc - hw, h], [flareX(h), yc + hw, h], [xb, yc + hw, h], [xb, yc - hw, h], [0, 0, -1])
+      const strip = (p: Part, x: number, a: number, b: number, z0: number, z1: number) => quad(p, [x, yc + a, z0], [x, yc + b, z0], [x, yc + b, z1], [x, yc + a, z1], [-1, 0, 0])
+      strip(red, xb, -hw, hw, 0, h)
+      strip(dark, xb - 0.06, -0.72, 0.72, 0, 2.6)
+      strip(red, xb - 0.12, -0.05, 0.05, 0, 2.6)
+      for (const s of [-1, 1]) strip(win, xb - 0.12, s * 0.38 - 0.24, s * 0.38 + 0.24, 0.25, 2.4)
+      continue
+    }
+    const out = 0.06, zs = [0, h / 2, h]
     for (let k = 0; k < zs.length - 1; k++) {
       const za = zs[k], zb = zs[k + 1]
       quad(red, [flareX(za) - out, yc + hw, za], [flareX(za) - out, yc - hw, za], [flareX(zb) - out, yc - hw, zb], [flareX(zb) - out, yc + hw, zb], [-1, 0, 0])
     }
     const dw = 0.75, dh = 2.5
     quad(dark, [flareX(0) - 2 * out, yc + dw, 0], [flareX(0) - 2 * out, yc - dw, 0], [flareX(dh) - 2 * out, yc - dw, dh], [flareX(dh) - 2 * out, yc + dw, dh], [-1, 0, 0])
-    if (detail) quad(red, [flareX(0) - 3 * out, yc + 0.03, 0], [flareX(0) - 3 * out, yc - 0.03, 0], [flareX(dh) - 3 * out, yc - 0.03, dh], [flareX(dh) - 3 * out, yc + 0.03, dh], [-1, 0, 0])
   }
 
   // ---------------------------------------------------------------- the sign on the land wall, near the north end
   {
-    const seg = detail ? 6 : 3, cap = 0.7, gapL = 0.22, zb = 2.55
-    const top = line('WARNEMÜNDE', seg), bot = line('CRUISE CENTER', seg)
-    const u0 = 0, y0 = 44.2 // the sign's left (north) edge, seen from the land
-    const plane = (z: number) => flareX(z) - 0.1
-    const place = (v0: number) => (u: number, v: number, w: number): V3 => {
+    const seg = detail ? 4 : 2, cap = 0.7, gapL = 0.26, zb = 2.55
+    const y0 = 44.2 // the sign's left (north) edge, seen from the land
+    // the letters stand 0.1 m off the wall on pins, following its lean
+    const place = (v0: number) => (u: number, v: number, d: number): V3 => {
       const z = zb + v0 + v * cap
-      return [plane(z) - w, y0 - (u0 + u) * cap, z]
+      return [flareX(z) - 0.1 - d, y0 - u * cap, z]
     }
-    strokes(blue, top.pen.paths, { width: SW, depth: 0.16, place: place(cap + gapL) })
-    strokes(blue, bot.pen.paths, { width: SW, depth: 0.16, place: place(0) })
+    lettering(blue, 'WARNEMÜNDE', seg, 0.14, place(cap + gapL))
+    lettering(blue, 'CRUISE CENTER', seg, 0.14, place(0))
   }
 
   // ---------------------------------------------------------------- the struts along the canal side, and the posts under the roof's ends
@@ -410,7 +390,18 @@ function build(detail: boolean): Layer[] {
     for (let k = 0; k < 12; k++) {
       const y = -41.5 + 7 * k
       post(white, [XG + 1.0, y, 0], [XE - 0.4, y + 5, zC], r, n)
-      if (detail) box(white, XG + 0.6, XG + 1.4, y - 0.4, y + 0.4, 0, 0.15)
+      if (detail) {
+        box(white, XG + 0.6, XG + 1.4, y - 0.4, y + 0.4, 0, 0.15)
+        // a slimmer steel post leans back from each head to the glass wall's foot (König 2016)
+        post(roof, [XG + 0.5, Math.min(YNG - 0.4, y + 6.6), 0], [XE - 0.5, y + 5, zC], 0.12, 6)
+        // the pale light boxes on the dark edge band, one between each pair of heads
+        const yb = y + 1.5
+        box(white, XE - 0.05, XE + 0.12, yb - 0.8, yb + 0.8, zE - 0.6, zE - 0.2)
+        quad(white, [XE, yb - 0.8, zE - 0.6], [XE + 0.12, yb - 0.8, zE - 0.6], [XE + 0.12, yb + 0.8, zE - 0.6], [XE, yb + 0.8, zE - 0.6], [0, 0, -1])
+        // and a white-framed door in every bay of the glass
+        const yd = y + 2.4, xd = XG + 0.12
+        for (const [a, b, c, d] of [[-1.0, -0.88, 0, 2.5], [0.88, 1.0, 0, 2.5], [-0.05, 0.05, 0, 2.38], [-0.88, 0.88, 2.38, 2.5]]) quad(white, [xd, yd + a, c], [xd, yd + b, c], [xd, yd + b, d], [xd, yd + a, d], [1, 0, 0])
+      }
     }
     // two raking posts under each end's overhang, a vertical one and one raking toward the canal (König 2016, Stevy76 2007)
     for (const [y, s] of [[YS, -1], [YN, 1]] as [number, number][]) {

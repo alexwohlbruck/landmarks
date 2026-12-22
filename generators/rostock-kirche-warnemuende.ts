@@ -513,9 +513,11 @@ function build(detail: boolean): Layer[] {
   const flat = (s: Seg, z: number): XY[] => [[0, z], [along(s[0], s[1]).L, z]]
 
   // ------------------------------------------------------------ nave and transept bodies
-  for (const x of [NX0, NX1]) wall1(brick, [x, x === NX0 ? NY : -NY], [x, x === NX0 ? -NY : NY], 0, EAVE)
+  // (the east wall 6 cm in, clear of the roof's end in the same plane)
+  for (const x of [NX0, NX1 - 0.06]) wall1(brick, [x, x === NX0 ? NY : -NY], [x, x === NX0 ? -NY : NY], 0, EAVE)
   wall1(brick, [QX1, -QY], [QX1, QY], 0, EAVE)
-  roofX(metal, null, NX0 + 0.4, NX1, -NY, NY, EAVE, RIDGE, 0.4, [false, false])
+  // (its east end stops flush at the apse, whose slopes run on from it without a step; roofX adds 0.2)
+  roofX(metal, null, NX0 + 0.4, NX1 - 0.2, -NY, NY, EAVE, RIDGE, 0.4, [false, false])
   roofY(metal, null, QX0, QX1, -QY + 0.65, QY - 0.65, EAVE, RIDGE, 0.4, [false, false])
   // granite plinth (in the metal's dark grey) and the corbelled friezes under the eaves
   for (const r of [rect(NX0, -NY, NX1, NY), rect(QX0, -QY, QX1, QY)]) {
@@ -583,7 +585,7 @@ function build(detail: boolean): Layer[] {
     // the roof: a half-pyramid to the nave ridge, overhanging 0.4
     const apex: V3 = [15.4, 0, RIDGE]
     const ov = APSE.map(([x, y]) => { const dx = x - 15.4, dy = y, l = Math.hypot(dx, dy); return [x + (dx / l) * 0.4, y + (dy / l) * 0.4] as XY })
-    const ze = EAVE - 0.4 * ((RIDGE - EAVE) / 5.0)
+    const ze = EAVE - 0.4 * ((RIDGE - EAVE) / NY) // the nave eave's height
     for (let i = 0; i + 1 < ov.length; i++) {
       const a = ov[i], b = ov[i + 1]
       face(metal, [[a[0], a[1], ze], [b[0], b[1], ze], apex], [((a[0] + b[0]) / 2 - 15.4), (a[1] + b[1]) / 2, 2])

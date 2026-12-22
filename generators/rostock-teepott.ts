@@ -312,11 +312,15 @@ function build(detail: boolean): Layer[] {
     // steeply (about 50 degrees) down to its foot 3.6 m outside the rim (DOP)
     const r0 = RH + 0.15, z0 = shellZ(dx * r0, dy * r0, k) - T
     strut(soffit, P(r0, z0 + 0.1), P(rs, zr + 0.05), 1.8, 1.8, 0.75)
-    strut(soffit, P(rs, zr + 0.05), P(rs + FOOT, G + 0.75), 1.8, 0.45, 0.75)
+    // and on along the same line to the model's base: the drawn ground stands
+    // 1.2 m over it at the north-east foot and 2.1-2.2 m at the other two,
+    // so a foot that ended at G hung in the air at the first
+    const drop = zr + 0.05 - (G + 0.75), foot = (FOOT * (drop + G)) / drop
+    strut(soffit, P(rs, zr + 0.05), P(rs + foot, 0.75), 1.8, 0.45, 0.75)
     if (detail) {
-      // the foot block in the paving
-      const [fx, fy] = [dx * (rs + FOOT), dy * (rs + FOOT)]
-      strut(edge, [fx - dx * 0.6, fy - dy * 0.6, G + 0.25], [fx + dx * 0.6, fy + dy * 0.6, G + 0.25], 0.55, 0.55, 0.25)
+      // the foot block
+      const [fx, fy] = [dx * (rs + foot), dy * (rs + foot)]
+      strut(edge, [fx - dx * 0.6, fy - dy * 0.6, 0.25], [fx + dx * 0.6, fy + dy * 0.6, 0.25], 0.55, 0.55, 0.25)
     }
   }
 

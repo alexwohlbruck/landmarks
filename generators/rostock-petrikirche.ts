@@ -256,7 +256,7 @@ function arch(u0: number, u1: number, z0: number, zs: number, k = 1, seg = 6): X
 /** Height of an arch's head above a point u, for tracery bars. */
 function archZ(u0: number, u1: number, zs: number, k: number, u: number) {
   const h = (u1 - u0) / 2, m = (u0 + u1) / 2, R = k * 2 * h
-  const c = u < m ? u1 - R : u0 + R // a left point lies on the arc centred on the right
+  const c = u < m ? u0 + R : u1 - R // a left point lies on the arc centred on the right
   const dx = u - c
   return zs + Math.sqrt(Math.max(0, R * R - dx * dx))
 }
