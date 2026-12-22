@@ -1,0 +1,136 @@
+{
+  "id": "dresden-zwinger",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "baroque",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q155107",
+  "description": "Baroque court of galleries and pavilions in Dresden, built 1710-1728 to designs by Matthäus Daniel Pöppelmann with sculpture by Balthasar Permoser; Gottfried Semper's picture gallery of 1847-1855 closes its north-east side.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Zwinger, Dresden, Alemania, 2026-05-01, DD 13",
+      "url": "https://commons.wikimedia.org/wiki/File:Zwinger,_Dresden,_Alemania,_2026-05-01,_DD_13.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zwinger, Dresden, Alemania, 2026-05-01, DD 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Zwinger,_Dresden,_Alemania,_2026-05-01,_DD_12.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zwinger, Dresden, Alemania, 2026-05-01, DD 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Zwinger,_Dresden,_Alemania,_2026-05-01,_DD_07.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zwinger, Dresden, Alemania, 2026-05-01, DD 15",
+      "url": "https://commons.wikimedia.org/wiki/File:Zwinger,_Dresden,_Alemania,_2026-05-01,_DD_15.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zwinger, Dresden, Alemania, 2026-05-01, DD 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Zwinger,_Dresden,_Alemania,_2026-05-01,_DD_05.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden Germany Glockenspielpavillon-of-Zwinger-Dresden-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Germany_Glockenspielpavillon-of-Zwinger-Dresden-02.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20060516020DR Dresden Dresdner Zwinger Glockenspielpavillon",
+      "url": "https://commons.wikimedia.org/wiki/File:20060516020DR_Dresden_Dresdner_Zwinger_Glockenspielpavillon.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20060625085DR Dresden-Altstadt Theaterplatz Sempergalerie",
+      "url": "https://commons.wikimedia.org/wiki/File:20060625085DR_Dresden-Altstadt_Theaterplatz_Sempergalerie.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, Sophienstraße, Dresdner Zwinger, 17.6.2.40-060455",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Sophienstra%C3%9Fe,_Dresdner_Zwinger,_17.6.2.40-060455.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, Sophienstraße, Dresdner Zwinger, 17.6.2.40-060460",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Sophienstra%C3%9Fe,_Dresdner_Zwinger,_17.6.2.40-060460.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Luftbild Zwinger Dresden 2014-03-29",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Zwinger_Dresden_2014-03-29.jpg",
+      "author": "Carsten Pietzsch",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Dresden-Zwinger nacht-gp",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Zwinger_nacht-gp.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Die Bauten von Dresden (1878) Illustrationsseite 024",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Bauten_von_Dresden_(1878)_Illustrationsseite_024.jpg",
+      "author": "Neumann / Richter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Die Bauten von Dresden (1878) Illustrationsseite 025",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Bauten_von_Dresden_(1878)_Illustrationsseite_025.jpg",
+      "author": "Neumann / Richter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gurlitt Dresden TecZ 1903 074",
+      "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_074.jpg",
+      "author": "Cornelius Gurlitt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap relations 4283218 and 3278006 and their building parts",
+      "url": "https://www.openstreetmap.org/relation/4283218",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/dresden-zwinger.glb",
+  "detail": "models/dresden-zwinger.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dresden-zwinger.ts"
+}
