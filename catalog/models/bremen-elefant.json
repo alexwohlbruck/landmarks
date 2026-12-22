@@ -1,0 +1,88 @@
+{
+  "id": "bremen-elefant",
+  "file": "models/bremen-elefant.glb",
+  "source": "generators/bremen-elefant.ts",
+  "detail": "models/bremen-elefant.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "sculpture",
+    "memorial",
+    "brick",
+    "elephant"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Brick elephant of 1931 on a twelve-sided plinth over a crypt in Bremen's Nelson-Mandela-Park, by Fritz Behn and Otto Blendermann, built as a colonial monument and rededicated as an anti-colonial one.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Antikolonialdenkmal 2013-09 (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Antikolonialdenkmal_2013-09_(1).jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Antikolonialdenkmal Bremen -msu-2022-9798-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Antikolonialdenkmal_Bremen_-msu-2022-9798-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Antikolonialdenkmal Bremen-2024-msu-8072-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Antikolonialdenkmal_Bremen-2024-msu-8072-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Antikolonialdenkmal Bremen-2024-msu-8400-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Antikolonialdenkmal_Bremen-2024-msu-8400-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Antikolonialdenkmal-2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Antikolonialdenkmal-2009.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Antikolonialdenkmal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Antikolonialdenkmal.jpg",
+      "author": "Anastasiya Lvova",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Namibia memorial hg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Namibia_memorial_hg.jpg",
+      "author": "Hannes Grobe",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

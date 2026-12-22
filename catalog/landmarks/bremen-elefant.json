@@ -1,0 +1,19 @@
+{
+  "id": "bremen-elefant",
+  "name": "Der Elefant (Antikolonialdenkmal)",
+  "model": "bremen-elefant",
+  "place": "bremen",
+  "lng": 8.817518,
+  "lat": 53.084109,
+  "bearing": 30,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/162564205",
+    "way/373824829",
+    "way/373824830",
+    "way/373824833",
+    "way/1020030862"
+  ],
+  "wikidata": "Q576291"
+}
