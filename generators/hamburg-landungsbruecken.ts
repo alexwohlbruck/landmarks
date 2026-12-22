@@ -4,9 +4,9 @@
  * CC0-1.0.
  * bun generators/hamburg-landungsbruecken.ts
  * Writes models/hamburg-landungsbruecken.glb (Low) and
- * models/hamburg-landungsbruecken.detail.glb (High: windows per storey and
- * opening, the terrace balustrades, the drums' windows, dormers, the
- * tower's corbels and corner knobs, voussoirs round the big arches).
+ * models/hamburg-landungsbruecken.detail.glb (High: the bays set back in the
+ * wall, white window frames with glazing bars, paired columns, every fin of
+ * the bronze facade, the iron railing's bars, clock figures).
  *
  * Model frame: x east, y north, z up, metres, bearing 0. The building's
  * street (north) wall runs due east-west; its river (south) wall closes
@@ -28,27 +28,39 @@
  * street is written LIFT = 3 m above y = 0 and every wall runs down to
  * y = 0: up to 3 m of plain base shows on the river side (where the real
  * quay wall drops to the pontoons), and the street side sinks up to about
- * 1.3 m into the map's slope, so the plinth course is drawn on the river
- * fronts only. Catalog elevation stays 0. terrain.ts check: ok, ok.
+ * 1.3 m into the map's slope, so the street's doors and
+ * portals stand on a sill 0.9 m up, where the map draws the pavement, and
+ * the passages' floors rise to it. Catalog elevation stays 0. terrain.ts check: ok, ok.
  *
  * What makes it the Landungsbrücken, and how each is drawn
- * 1. The long (205 m) low tuff hall on the quay with a roof terrace and a
- *    balustrade, its river front in five bays: arch portals to the bridges
- *    under the two domes and the two end blocks, and two gateways framed
- *    by tall stone pylons, with rows of arched and square windows between.
- * 2. The two domed towers: a square stone block over a bridge arch, a
- *    drum with a ring of windows, a green copper dome.
- * 3. The clock tower (Pegelturm) at the north-east corner: a square stone
- *    shaft with the tide gauge halfway up its river face, clocks on four
- *    faces high under a cornice, an octagonal lantern and a pointed green
- *    copper cap; its stone weathered darker than the hall. The shaft is
- *    7.2 m square (OSM 7.4 x 5.8 m; Steven Lek 3 shows it broad).
- * 4. The two end blocks: the west pavilion with its steep green copper
- *    hipped roof, dormers and a little domed corner turret; the east block
- *    with its brown metal hipped roof over a four-arch arcade.
- * 5. The modern infill between the domes (1970s-80s, dark bronze ribbon
- *    facade with a glazed top storey), and the small copper-roofed stair
- *    houses on the terrace.
+ * 1. The long (205 m) low tuff hall with its roof terrace and iron railing.
+ *    One stone throughout: its ledges are the same tuff, so no pale string
+ *    courses are drawn, and nothing crosses an opening (checked: only
+ *    glazing bars and frames lie in front of glass).
+ *    River front, five bays to a wing: the outer wings with square-headed
+ *    windows in two rows, the inner wings round-headed, three lights to a
+ *    bay, paired columns between.
+ *    Street front: the inner wings in round-headed bays, window and shop
+ *    door in turn; the outer wings with a stair arch between two smaller
+ *    ones; a dark plinth; a raised parapet over the middle.
+ * 2. The bridge portals under the two domes and the two end blocks: wide
+ *    flat arches on the river, round ones on the street, open right through
+ *    the building. The wall round them is plain stone, no pale surround.
+ * 3. The two gateways between tall pylons: a flat arch with set-back
+ *    glazing under a copper-edged segmental gable; on the street a round
+ *    arch and a copper barrel gable between two copper-roofed stair houses.
+ * 4. The two domes: a foot, a ring of small lights, a ledge, a leaning
+ *    storey with its lights in threes, a green copper dome without finial.
+ * 5. The clock tower (Pegelturm) at the north-east corner: a leaning square
+ *    shaft on a battered foot, an oval window between columns, three louvre
+ *    openings, the tide gauge, white-faced clocks under a white band, corner
+ *    knobs, a lantern and a pointed copper cap.
+ * 6. The west block with its flared copper skirt, box dormers, hip and
+ *    corner turret; the east block with its brown metal roof and four-arch
+ *    front, and the glazed restaurant hall beside it.
+ * 7. The modern infill between the domes: a dark bronze curtain wall of
+ *    three glazed floors behind upright fins, the top leaning back, and a
+ *    set-back storey.
  *
  * Sources
  * - OSM way/809288741 (outline, "Abfertigungsgebäude Landungsbrücken") and
@@ -84,32 +96,48 @@
  *   "Hamburg, Blick von der Elbphilharmonie zu den St. Pauli
  *     Landungsbrücken", Dguendel, CC BY 4.0
  *     https://commons.wikimedia.org/wiki/File:Hamburg,_Blick_von_der_Elbphilharmonie_zu_den_St._Pauli_Landungsbrücken.jpg
- *   "Hamburg, Ehemaliges Abfertigungsgebäude der Landungsbrücken 07-11",
- *     Anastasiya Lvova, CC BY-SA 4.0 (the tuff's colour and texture)
+ *   "Hh-bruecke4", Staro1 at German Wikipedia, CC BY-SA 3.0 (the street side
+ *     of the east dome and the bays beside it, close up)
+ *     https://commons.wikimedia.org/wiki/File:Hh-bruecke4.jpg
+ *   "Парковка перед дебаркадерами Санкт-Паули (St. Pauli Landing Stages) -
+ *     panoramio", tiger rus, CC BY 3.0 (the street front from the gateway to
+ *     the infill)
+ *   "Blick auf das Gebäude der Landungsbrücken", Klaus Bärwinkel, CC BY 3.0
+ *     (the tower, the east front, the street side of the east block)
+ *   "Bei den St. Pauli-Landungsbrücken (Hamburg-St. Pauli).29986.29987.ajb",
+ *     Ajepbah, CC BY-SA 3.0 de (the west block's turret, roof and west front)
+ *   "Hamburg, Ehemaliges Abfertigungsgebäude der Landungsbrücken 01-11",
+ *     Anastasiya Lvova, CC BY-SA 4.0 (columns, colonettes, the tuff's colour)
  *     https://commons.wikimedia.org/wiki/File:Hamburg,_Ehemaliges_Abfertigungsgebäude_der_Landungsbrücken_07.jpg
  *   "Landungsbrücken-HH-bei-Nacht", Juicebable, CC BY-SA 4.0 (night)
  *     https://commons.wikimedia.org/wiki/File:Landungsbrücken-HH-bei-Nacht.jpg
  *
  * Measured / published / estimated
- * - From OSM: the outline, the end blocks, the dome blocks, the drums
- *   (radius 6 m) and domes, the modern block and its glazed top, the
- *   terrace stair houses, the tower's place.
- * - From the orthophoto: the east block's hipped roof over x 64-84, the
- *   tower 6.4 m square, the west block's roof and turret.
- * - Measured on the Steinwerder photo (scale from OSM spacings, about
- *   0.09 m a pixel, levels counted up from the terrace parapet's 9 m from
- *   LoD2): pylons 14 m, dome tops 18.5-19 m, drum cornice 15 m, east block
- *   eaves 11.5 m and ridge 17 m (OSM 17 m), west block eaves 11.5 m and
- *   roof top 18.5 m (OSM says 16 m; the photo shows a steeper roof), the
- *   turret's dome to 25 m (OSM 25 m), the tower's cornice 27.5 m, lantern
- *   to 30 m, cap tip 35 m, clocks' centre 24.2 m, gauge 19.8-21.8 m.
- *   No published tower height was found; LoD2 truncates it at 25 m.
- * - Estimated from photos: every window and arch size, the arcade spacing
- *   on the street front, the pylons' and the gateways' shapes.
- * - Not modelled: sculpture and reliefs, lettering, the tide gauge's
- *   digits (a pale panel), the umbrellas and tents on the terrace.
- * - Night: windows and the arch portals' glazing glow. The night photo
- *   shows the building mostly dark, so no floodlight is set.
+ * - From OSM: the outline, the end blocks, the drums (radius 6 m), the
+ *   infill and its set-back storey, the stair houses, the tower's place.
+ * - From the orthophoto: the roofs of the end blocks and the restaurant
+ *   hall, the tower's square.
+ * - Measured on the full-size Steinwerder photo (0.052 m a pixel, fixed on
+ *   the two gateways' axes in OSM; it puts the domes, the west block and the
+ *   east corner within 1 m of OSM), heights counted from the promenade: the
+ *   terrace's ledge 7.9 m and railing 9 m, window rows 1.6-3.6 and
+ *   4.85-6.4 m, every river bay's place and width, the portals' arches (9.7
+ *   and 5.2 m wide, crowns 6.7 and 6.0 m), pylons 13.3 m, gables 10.2 m, the
+ *   dome blocks' parapet 9.15 m, drum ledge 12.4 m, dome tops 18.3 m, the
+ *   infill's bands (glass 1.4-3.2, 4.5-6.4, 7.7-9 m, top 10.5 m), eaves
+ *   11.4 m, east roof 16.6 m, west roof 18.6 m. The dome blocks come out
+ *   13 m wide, a little wider than OSM's 11-12 m; the photo is followed.
+ *   The tower's heights (clock 24 m, tip 35.6 m) as before, from the same
+ *   photo; no published height was found.
+ * - Estimated from photos taken at an angle: the street front's arch sizes
+ *   and bay spacing, the west block's west front, the tower's openings.
+ * - Inferred: the street front of the western outer wing repeats the
+ *   eastern one (no close photo of it); the west block's street windows.
+ * - Not modelled: reliefs and lettering, the gauge's digits, banners in the
+ *   gateways, the ramps and stairs inside the portals. The seated figures on
+ *   the street piers and the bearded head by the east block are plain masses.
+ * - Night: windows and the gateways' glazing glow. The night photo shows the
+ *   building mostly dark, so no floodlight is set.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -122,22 +150,26 @@ type XY = [number, number]
 // ===== Plan (OSM way/809288741, local metres) ===============================
 const NY = 9.3                                   // the street wall
 const SY = (x: number) => -0.91 - 0.0865 * (x + 100.5) // the river wall
-const TERR = 8.0, PARA = 9.0                      // terrace roof, parapet top
+const TERR = 8.0, RAIL = 9.0                      // terrace, top of its railing
 const WB = { x0: -116.6, x1: -100.0, y0: -1.3, y1: 10.7 } // west block
-const EB = { x0: 64.0, x1: 83.4, y1: NY }        // east block (south = SY)
+const EX0 = 75.0, EX1 = 83.7                       // east block (south = SY)
 const TW = { x: 87.5, y: 5.8, h: 3.6 }            // the clock tower
-const DOMES = [{ x: -36.6, y: 1.6, x0: -43.0, x1: -30.4 }, { x: 12.6, y: 1.5, x0: 6.7, x1: 17.4 }]
-const PORTALS = [-71.5, 47.0]
-const PYL = 6.0                                    // pylon centres from the portal axis
+const DOMES = [{ x: -36.5, y: 1.55, x0: -42.9, x1: -29.8 }, { x: 12.85, y: 1.4, x0: 6.2, x1: 18.8 }]
+/** The gateways: axis on the river front, axis on the street front (OSM). */
+const PORTALS = [{ s: -71.6, n: -70.95 }, { s: 46.8, n: 48.55 }]
+const PYL = 5.9                                    // pylon centres from the gateway's axis
+
+type XZ = [number, number]
+/** An opening in a wall: foot from a to b at z0, its head as points from a to b. */
+type Opening = { a: number; b: number; z0: number; top: XZ[]; dep: number; back?: Part }
 
 function build(detail: boolean) {
-  const tuff = new Part()   // walls
-  const trim = new Part()   // cornices, balustrades, dials, sills
+  const tuff = new Part()   // walls, ledges, columns, the tower
+  const trim = new Part()   // white window frames, dials, the tower's white band
   const cop = new Part()    // green copper
-  const brown = new Part()  // brown metal roofs, the modern block's facade
-  const win = new Part()    // windows and openings
-  const deck = brown        // the terrace's paving and flat roofs read the same grey-brown
-  const tower = new Part()  // the clock tower's darker stone
+  const brown = new Part()  // brown metal roofs, the terrace's paving
+  const win = new Part()    // glazing
+  const dark = new Part()   // bronze facade, iron railings, the street plinth, deep shade
 
   /** A planar polygon in street heights, wound to face `out`. Fan from the first point. */
   function poly(part: Part, pts: V3[], out: V3, lift = true) {
@@ -277,117 +309,130 @@ function build(detail: boolean) {
   }
   type Face = ReturnType<typeof face>
 
-  /** A run of square windows: two storeys grouped in the low model, one per storey close up. */
-  function squareBays(f: Face, x0: number, x1: number, n: number, rows: [number, number][], w = 2.2) {
-    const s0 = f.at(x0), s1 = f.at(x1), step = (s1 - s0) / n
-    for (let i = 0; i < n; i++) {
-      const s = s0 + step * (i + 0.5)
-      if (!detail) for (const [z0, z1] of rows) f.panel(win, s, w * 0.8, z0, z1)
-      else {
-        for (const [z0, z1] of rows) {
-          for (const e of [-1, 1]) f.panel(win, s + e * w * 0.24, w * 0.36, z0, z1)
-          f.panel(trim, s, w * 1.0, z0 - 0.22, z0, 0.1)
-        }
-        f.slab(tuff, s + step / 2 - 0.3, s + step / 2 + 0.3, 0.75, TERR - 0.55, 0.22)
+  /** An arch's head: a (half) ellipse of half width h and rise r over `spring`. */
+  const head = (c: number, h: number, spring: number, r: number, n = detail ? 12 : 6): XZ[] =>
+    Array.from({ length: n + 1 }, (_, i) => [c - h * Math.cos(Math.PI * i / n), spring + r * Math.sin(Math.PI * i / n)] as XZ)
+  const arched = (c: number, h: number, z0: number, spring: number, r: number, dep: number, back?: Part, n?: number): Opening =>
+    ({ a: c - h, b: c + h, z0, top: head(c, h, spring, r, n), dep, back })
+  const square = (c: number, h: number, z0: number, z1: number, dep: number, back?: Part): Opening =>
+    ({ a: c - h, b: c + h, z0, top: [[c - h, z1], [c + h, z1]], dep, back })
+  /** The wall of face f from s0 to s1, really cut open at each opening, with reveals and a back. */
+  function wall(f: Face, s0: number, s1: number, zb: number, zt: number, all: Opening[], part = tuff) {
+    const ops = all.filter((o) => o.dep || !o.back)
+    const q = (a: number, b: number, z0: number, z1: number) => { if (b - a > 0.005 && z1 - z0 > 0.005) f.panel(part, (a + b) / 2, b - a, z0, z1, 0) }
+    let s = s0
+    for (const o of [...ops].sort((m, n) => m.a - n.a)) {
+      q(s, o.a, zb, zt)
+      if (o.z0 > 0.03 || zb < o.z0) q(o.a, o.b, zb, o.z0)
+      for (let i = 0; i < o.top.length - 1; i++) {
+        const [a, za] = o.top[i], [b, zb2] = o.top[i + 1]
+        if (b - a > 0.001) poly(part, [f.P(a, za), f.P(b, zb2), f.P(b, zt), f.P(a, zt)], f.N)
+      }
+      s = o.b
+      if (!o.dep) continue
+      const pts: XZ[] = [[o.a, o.z0], ...o.top.filter(([x, z], i) => !(i === 0 && z - o.z0 < 0.01) && !(i === o.top.length - 1 && z - o.z0 < 0.01)), [o.b, o.z0]]
+      for (let i = 0; i < pts.length; i++) {
+        const [a, za] = pts[i], [b, zb2] = pts[(i + 1) % pts.length]
+        if (Math.hypot(a - b, za - zb2) < 0.01) continue
+        // The reveal faces the opening's middle.
+        const nx = zb2 - za, nz = a - b, t = [f.P(1, 0)[0] - f.P(0, 0)[0], f.P(1, 0)[1] - f.P(0, 0)[1]]
+        poly(part, [f.P(a, za), f.P(b, zb2), f.P(b, zb2, -o.dep), f.P(a, za, -o.dep)], [t[0] * nx, t[1] * nx, nz])
+      }
+      if (o.back) poly(o.back, [f.P(o.a, o.z0, -o.dep), f.P(o.b, o.z0, -o.dep), ...[...o.top].reverse().map(([x, z]) => f.P(x, z, -o.dep))], f.N)
+    }
+    q(s, s1, zb, zt)
+  }
+  /** A passage through the building between an opening on face f and one on face g behind it. */
+  function passage(f: Face, o: Opening, g: Face, r: Opening) {
+    const A = [[o.a, o.z0] as XZ, ...o.top, [o.b, o.z0] as XZ].map(([x, z]) => f.P(x, z))
+    const B = [[r.a, r.z0] as XZ, ...r.top, [r.b, r.z0] as XZ].map(([x, z]) => g.P(x, z)).reverse()
+    const mid = (Q: V3[]): V3 => [(Q[0][0] + Q[Q.length - 1][0]) / 2, Q[0][1], 2.4]
+    const ca = mid(A), cb = mid(B)
+    for (let i = 0; i < A.length - 1; i++) {
+      if (Math.hypot(A[i][0] - A[i + 1][0], A[i][2] - A[i + 1][2]) < 0.01) continue
+      for (const t of [[A[i], A[i + 1], B[i + 1]], [A[i], B[i + 1], B[i]]] as V3[][]) {
+        const c = t.reduce((m, v) => [m[0] + v[0] / 3, m[1] + v[1] / 3, m[2] + v[2] / 3], [0, 0, 0])
+        poly(tuff, t, [(ca[0] + cb[0]) / 2 - c[0], 0, 2.4 - c[2]])
       }
     }
-  }
-  /** A run of round-headed windows with small square ones under them. */
-  function archBays(f: Face, x0: number, x1: number, n: number) {
-    const s0 = f.at(x0), s1 = f.at(x1), step = (s1 - s0) / n
-    for (let i = 0; i < n; i++) {
-      const s = s0 + step * (i + 0.5)
-      f.arch(win, s, 2.0, 3.6, 5.3)
-      f.panel(win, s, 1.4, 1.1, 2.8)
-      if (detail) {
-        f.slab(tuff, s + step / 2 - 0.35, s + step / 2 + 0.35, 0.75, TERR - 0.55, 0.22)
-        f.panel(trim, s, 0.12, 1.1, 2.8, 0.12)
-        f.archRing(trim, s, 1.0, 1.3, 5.3, 0.12, 8)
-        f.panel(trim, s, 0.12, 3.6, 6.3, 0.12)
-        f.panel(trim, s, 2.6, 3.35, 3.6, 0.1)
-      }
-    }
-  }
-  /** The street front's arcade: tall round arches at the pavement. */
-  function arcade(f: Face, x0: number, x1: number, n: number, w = 3.4, spring = 3.8) {
-    const s0 = f.at(x0), s1 = f.at(x1), step = (s1 - s0) / n
-    for (let i = 0; i < n; i++) {
-      const s = s0 + step * (i + 0.5)
-      f.arch(win, s, w, 0.05, spring)
-      if (detail) f.archRing(trim, s, w / 2, w / 2 + 0.4, spring, 0.12, 8)
-    }
+    poly(brown, [A[0], A[A.length - 1], B[B.length - 1], B[0]], [0, 0, 1])
   }
 
-  // ===== The hall and its terrace ===========================================
-  const OUT: XY[] = [
-    [WB.x0, WB.y1], [WB.x1, WB.y1], [WB.x1, NY], [EB.x1, NY], [EB.x1, -1], [EB.x1 - 1.4, -14.83], [82.13, SY(82.13)],
-    [WB.x1, SY(WB.x1)], [WB.x1, WB.y0], [WB.x0, WB.y0],
-  ]
-  // The lower hall: everything up to the terrace, plus a plinth course.
-  walls(tuff, OUT, 0, TERR)
-  cap(deck, OUT, TERR, true)
-  // Parapets along both long fronts, between the end blocks.
-  const south = face([-100.5, SY(-100.5)], [EB.x0, SY(EB.x0)])
-  const north = face([EB.x0, NY], [WB.x1, NY])
-  for (const f of [south, north]) {
-    f.slab(trim, -0.1, f.L + 0.1, TERR - 0.55, TERR - 0.15, 0.27)      // cornice
-    if (f === south) f.slab(trim, 0, f.L, 0.35, 0.75, 0.12)            // plinth course
-    // The balustrade: a solid parapet in the low model, rail on posts close up.
-    if (!detail) f.slab(tuff, 0, f.L, TERR, PARA, -0.4)
-    else {
-      f.slab(tuff, 0, f.L, TERR, TERR + 0.25, -0.4)
-      f.slab(trim, 0, f.L, PARA - 0.18, PARA, -0.5)
-      for (let s = 0.6; s < f.L - 0.3; s += 1.5) f.slab(tuff, s - 0.12, s + 0.12, TERR + 0.25, PARA - 0.18, -0.3)
+  /**
+   * One light on face f between s0 and s1: a white frame, the glass, close up
+   * its bars. `cut` rounds the head to a circle [centre, spring, radius].
+   */
+  function light(f: Face, s0: number, s1: number, z0: number, z1: number, d: number, cut?: [number, number, number], bars = 2) {
+    const shape = (part: Part, m: number, off: number) => {
+      const a = s0 + m, b = s1 - m, top = (x: number) => cut ? cut[1] + Math.sqrt(Math.max(0, (cut[2] - m) ** 2 - (x - cut[0]) ** 2)) : z1 - m
+      const n = cut ? (detail ? 4 : 2) : 1, pts: V3[] = [f.P(a, z0 + m, off), f.P(b, z0 + m, off)]
+      for (let i = 0; i <= n; i++) { const x = b + (a - b) * i / n; pts.push(f.P(x, top(x), off)) }
+      poly(part, pts, f.N)
+      return top
+    }
+    if (!detail) { shape(win, 0.03, d + 0.06); return }
+    shape(trim, 0, d + 0.06)
+    const top = shape(win, 0.09, d + 0.12), c = (s0 + s1) / 2, zt = Math.min(top(c), cut ? Math.min(top(s0 + 0.1), top(s1 - 0.1)) : 99)
+    f.panel(trim, c, 0.05, z0 + 0.09, top(c), d + 0.18)
+    for (let i = 1; i <= bars; i++) { const z = z0 + (zt - z0) * i / (bars + 1); f.panel(trim, c, s1 - s0 - 0.18, z - 0.025, z + 0.025, d + 0.24) }
+  }
+  /** The hall's window bay: lights in two rows, the upper row under an arch or square. */
+  const D = detail ? 0.3 : 0 // (the low model paints the bays flat on the wall)
+  function bay(f: Face, c: number, round: boolean, half = 1.5, lights = 3, z0 = 1.6, lower = true): Opening {
+    const w = 2 * half / lights
+    if (!detail && round) {
+      const h = head(c, half - 0.12, 6.4 - half, half - 0.12, 6)
+      poly(win, [f.P(c - half + 0.12, 4.9 - 0.02, -D + 0.06), f.P(c + half - 0.12, 4.9 - 0.02, -D + 0.06), ...[...h].reverse().map(([x, z]) => f.P(x, z, -D + 0.06))], f.N)
+    }
+    for (let i = 0; i < lights; i++) {
+      const a = c - half + w * i + (i ? 0.1 : 0.06), b = c - half + w * (i + 1) - (i < lights - 1 ? 0.1 : 0.06)
+      if (lower) light(f, a, b, z0 + 0.06, 3.6, -D)
+      if (detail || !round) light(f, a, b, 4.85, 6.36, -D, round ? [c, 6.4 - half, half - 0.05] : undefined, 1)
+    }
+    if (detail) for (let i = 1; i < lights; i++) {
+      const m = c - half + w * i, t = f.P(1, 0), u = f.P(0, 0)
+      f.panel(tuff, m, 0.14, 3.6, 4.86, -0.18)
+      for (const e of [-1, 1]) poly(tuff, [f.P(m + e * 0.07, 3.6, -D), f.P(m + e * 0.07, 4.86, -D), f.P(m + e * 0.07, 4.86, -0.18), f.P(m + e * 0.07, 3.6, -0.18)], [(t[0] - u[0]) * e, (t[1] - u[1]) * e, 0])
+      for (const [z, e] of [[3.6, -1], [4.86, 1]]) poly(tuff, [f.P(m - 0.07, z, -D), f.P(m + 0.07, z, -D), f.P(m + 0.07, z, -0.18), f.P(m - 0.07, z, -0.18)], [0, 0, e])
+    }
+    return round ? arched(c, half, z0, 6.4 - half, half, D, tuff, detail ? 12 : 6) : square(c, half, z0, 6.42, D, tuff)
+  }
+  /** A pair of engaged columns with plinth and abacus, in front of the wall. */
+  function pair(f: Face, c: number, z0: number, z1: number) {
+    if (!detail) return
+    f.slab(tuff, c - 0.58, c + 0.58, z0 - 0.4, z0, 0.42)
+    f.slab(tuff, c - 0.55, c + 0.55, z1 - 0.3, z1, 0.4)
+    for (const e of [-1, 1]) {
+      const m = 6, ring = (r: number, z: number): V3[] => Array.from({ length: m + 1 }, (_, i) => f.P(c + e * 0.29 + r * Math.cos(Math.PI * i / m), z, r * 1.25 * Math.sin(Math.PI * i / m)))
+      const A = ring(0.27, z0), B = ring(0.22, z1 - 0.3)
+      for (let i = 0; i < m; i++) { const t = Math.PI * (i + 0.5) / m, q = f.P(Math.cos(t), 0, Math.sin(t)), o = f.P(0, 0, 0); poly(tuff, [A[i], A[i + 1], B[i + 1], B[i]], [q[0] - o[0], q[1] - o[1], 0]) }
     }
   }
-  // South (river) front, west to east.
-  squareBays(south, -100.0, -79.4, 6, [[1.5, 3.4], [4.3, 6.3]])
-  archBays(south, -63.6, -43.0, 6)
-  archBays(south, 17.4, 39.9, 6)
-  squareBays(south, 54.1, EB.x0, 3, [[1.5, 3.4], [4.3, 6.3]])
-  // North (street) front: arcades, west to east.
-  arcade(north, -100.0, -79.4, 5)
-  arcade(north, -63.6, -43.0, 5)
-  arcade(north, 17.4, 39.9, 5)
-  arcade(north, 54.1, EB.x0, 2)
-  for (const f of [south, north]) {
-    // Small windows over the arcade and over the arched rows, a band per section.
-    if (f === north) for (const [x0, x1, n] of [[-100.0, -79.4, 5], [-63.6, -43.0, 5], [17.4, 39.9, 5], [54.1, EB.x0, 2]] as [number, number, number][]) {
-      const s0 = f.at(x0), s1 = f.at(x1), step = (s1 - s0) / n
-      for (let i = 0; i < n; i++) f.panel(win, s0 + step * (i + 0.5), 2.0, 5.6, 6.9)
+  /** The iron terrace railing from s0 to s1 on face f, just inside the wall's edge. */
+  function railing(f: Face, s0: number, s1: number) {
+    const bar = (a: number, b: number, z0: number, z1: number, t: number) => {
+      const Q = (s: number, z: number, d: number) => f.P(s, z, -0.2 + d), I: V3 = [-f.N[0], -f.N[1], 0]
+      poly(dark, [Q(a, z0, t), Q(b, z0, t), Q(b, z1, t), Q(a, z1, t)], f.N)
+      poly(dark, [Q(a, z0, -t), Q(b, z0, -t), Q(b, z1, -t), Q(a, z1, -t)], I)
+      if (b - a > 1) {
+        poly(dark, [Q(a, z1, -t), Q(b, z1, -t), Q(b, z1, t), Q(a, z1, t)], [0, 0, 1])
+        poly(dark, [Q(a, z0, -t), Q(b, z0, -t), Q(b, z0, t), Q(a, z0, t)], [0, 0, -1])
+      } else for (const [x, e] of [[a, -1], [b, 1]]) poly(dark, [Q(x, z0, -t), Q(x, z0, t), Q(x, z1, t), Q(x, z1, -t)], [e * (f.P(1, 0)[0] - f.P(0, 0)[0]), e * (f.P(1, 0)[1] - f.P(0, 0)[1]), 0])
+    }
+    bar(s0, s1, RAIL - 0.08, RAIL, 0.05)
+    if (detail) bar(s0, s1, TERR + 0.12, TERR + 0.18, 0.03)
+    const n = Math.max(1, Math.round((s1 - s0) / (detail ? 0.45 : 5)))
+    for (let i = 0; i <= n; i++) {
+      const s = s0 + (s1 - s0) * i / n, post = i % 5 === 0 || i === n, w = !detail ? 0.06 : post ? 0.04 : 0.018
+      const c = Math.min(s1 - w, Math.max(s0 + w, s))
+      const foot = detail ? TERR + 0.18 : TERR
+      if (post && detail) bar(c - w, c + w, TERR, RAIL - 0.08, 0.03)
+      else for (const g of [1, -1]) poly(dark, [f.P(c - w, foot, -0.2), f.P(c + w, foot, -0.2), f.P(c + w, RAIL - 0.08, -0.2), f.P(c - w, RAIL - 0.08, -0.2)], [f.N[0] * g, f.N[1] * g, 0])
     }
   }
-
-  // ===== The two gateways with their pylons =================================
-  for (const px of PORTALS) {
-    for (const f of [south, north]) {
-      const s = f.at(px)
-      f.arch(win, s, 8.2, 0.05, 3.4)
-      f.archRing(trim, s, 4.1, 4.75, 3.4, 0.12, detail ? 12 : 8)
-      if (f === north) continue
-      // The pylons: tall square piers standing out from the river front.
-      for (const e of [-1, 1]) {
-        const c = s + e * PYL, q = f.P(c, 0, 0.25)
-        turnedSquare(tuff, q[0], q[1], [[0.95, 0], [0.95, 13.4]])
-        turnedSquare(trim, q[0], q[1], [[1.1, 13.4], [1.1, 13.75]])
-        turnedSquare(tuff, q[0], q[1], [[1.0, 13.75], [0.25, 14.6]])
-        if (detail) turnedSquare(trim, q[0], q[1], [[1.1, TERR - 0.55], [1.1, TERR - 0.15]])
-      }
-      // The bridge wall between the pylons over the parapet, with a segmental top.
-      const n = detail ? 10 : 6, pts: V3[] = [f.P(s - PYL + 0.95, PARA, 0.2), f.P(s + PYL - 0.95, PARA, 0.2)]
-      for (let i = 0; i <= n; i++) {
-        const u = -1 + 2 * (1 - i / n)
-        pts.push(f.P(s + u * (PYL - 0.95), PARA + 0.4 + 1.2 * (1 - u * u), 0.2))
-      }
-      poly(tuff, pts, f.N)
-      const back = pts.map(([x, y, z]): V3 => [x - f.N[0] * 0.6, y - f.N[1] * 0.6, z])
-      poly(tuff, back, [-f.N[0], -f.N[1], 0])
-      for (let i = 2; i < pts.length - 1; i++) {
-        const a = pts[i], b = pts[i + 1], c = back[i + 1], d = back[i]
-        poly(tuff, [a, b, c, d], [0, 0, 1])
-      }
-    }
-  }
+  /** The street openings stand on this level, about where the map draws the street. */
+  const SILL = 0.9
+  const ledge = (f: Face, a: number, b: number) => f.slab(tuff, a, b, 7.55, TERR, 0.22)
   /** A square-sectioned stack, [half width, height] steps, closed on top. */
   function turnedSquare(part: Part, x: number, y: number, steps: [number, number][]) {
     part.loft(steps.map(([r, z]) => [[x - r, y - r, Z(z)], [x + r, y - r, Z(z)], [x + r, y + r, Z(z)], [x - r, y + r, Z(z)]] as V3[]))
@@ -395,258 +440,496 @@ function build(detail: boolean) {
     if (r > 0.04) part.cap([[x - r, y - r, Z(z)], [x + r, y - r, Z(z)], [x + r, y + r, Z(z)], [x - r, y + r, Z(z)]], true)
   }
 
+  // ===== The two long fronts ================================================
+  const south = face([-100, SY(-100)], [82.13, SY(82.13)])
+  const north = face([EX1, NY], [WB.x1, NY])
+  /** A wing's wall from x0 to x1 on face f with its window bays. */
+  const span = (f: Face, x0: number, x1: number, zt: number, ops: Opening[]) => {
+    const a = f.at(x0), b = f.at(x1)
+    wall(f, Math.min(a, b), Math.max(a, b), 0, zt, ops)
+  }
+  /** Five river bays between x0 and x1, centred on cs; the first and last may be two-light. */
+  function riverWing(x0: number, x1: number, cs: number[], round: boolean, two: number[] = []) {
+    const ops = cs.map((x, i) => bay(south, south.at(x), round, two.includes(i) ? 1.05 : 1.5, two.includes(i) ? 2 : 3))
+    span(south, x0, x1, TERR, ops)
+    for (let i = 0; i < cs.length - 1; i++) pair(south, (south.at(cs[i]) + south.at(cs[i + 1])) / 2, 2.0, round ? 3.7 : 6.2)
+    const a = south.at(x0), b = south.at(x1)
+    ledge(south, a, b); railing(south, a + 0.1, b - 0.1)
+  }
+  riverWing(-100, -78.5, [-97.2, -93.0, -88.5, -84.1, -80.1], false, [0, 4])
+  riverWing(-64.7, DOMES[0].x0, [-62.6, -58.3, -53.8, -49.4, -45.0], true)
+  riverWing(DOMES[1].x1, 39.9, [21.0, 25.4, 29.8, 34.2, 38.1], true)
+  riverWing(53.7, EX0, [55.5, 59.6, 63.9, 68.3, 72.6], false)
+
+  /** The street plinth, dark, between the doors and arches. */
+  function plinth(f: Face, a: number, b: number, gaps: [number, number][]) {
+    let s = a
+    const piece = (p: number, q: number) => { if (q - p > 0.05) detail ? f.slab(dark, p, q, 0, 1.2, 0.08) : f.panel(dark, (p + q) / 2, q - p, 0, 1.2, 0.08) }
+    for (const [g, h] of [...gaps].sort((p, q) => p[0] - q[0])) { piece(s, g); s = h }
+    piece(s, b)
+  }
+  /** A raised solid parapet with two piers, in the railing's line over the middle bay. */
+  function parapet(f: Face, c: number, h: number) {
+    f.slab(tuff, c - h, c + h, TERR, 9.35, 0.05)
+    poly(tuff, [f.P(c - h, TERR, -0.4), f.P(c + h, TERR, -0.4), f.P(c + h, 9.35, -0.4), f.P(c - h, 9.35, -0.4)], [-f.N[0], -f.N[1], 0])
+    poly(tuff, [f.P(c - h, 9.35, -0.4), f.P(c + h, 9.35, -0.4), f.P(c + h, 9.35, 0), f.P(c - h, 9.35, 0)], [0, 0, 1])
+    for (const e of [-1, 1]) {
+      const q = f.P(c + e * (h + 0.3), 0, -0.1)
+      turnedSquare(tuff, q[0], q[1], [[0.02, 7.2], [0.36, 7.2], [0.36, 9.7]])
+    }
+  }
+  /** Street front beside a dome: three window bays and two shop doors, all round-headed. */
+  function streetArches(x0: number, x1: number) {
+    const f = north, s0 = Math.min(f.at(x0), f.at(x1)), s1 = Math.max(f.at(x0), f.at(x1)), step = (s1 - s0) / 5, gaps: [number, number][] = []
+    const ops = [0, 1, 2, 3, 4].map((i) => {
+      const c = s0 + step * (i + 0.5), door = i % 2 === 1, o = bay(f, c, true, 1.38, 3, door ? SILL : 1.3, !door)
+      if (door) {
+        gaps.push([c - 1.38, c + 1.38])
+        light(f, c - 1.1, c + 1.1, SILL + 0.04, 3.5, -D, undefined, 0)
+        if (detail) f.panel(trim, c, 2.0, 2.9, 3.0, -D + 0.24)
+      }
+      return o
+    })
+    wall(f, s0, s1, 0, TERR, ops)
+    plinth(f, s0, s1, gaps)
+    if (detail) for (let i = 1; i < 5; i++) pair(f, s0 + step * i, 1.7, 3.7)
+    ledge(f, s0, s1)
+    const m = (s0 + s1) / 2
+    parapet(f, m, 2.2)
+    railing(f, s0 + 0.1, m - 2.9); railing(f, m + 2.9, s1 - 0.1)
+  }
+  streetArches(-63.2, DOMES[0].x0)
+  streetArches(DOMES[1].x1, 40.8)
+  /** Street front of the outer wings: narrow windows, a stair arch between two smaller arches, narrow windows. */
+  function streetStairs(x0: number, x1: number) {
+    const f = north, s0 = Math.min(f.at(x0), f.at(x1)), s1 = Math.max(f.at(x0), f.at(x1)), m = (s0 + s1) / 2
+    const ops: Opening[] = [
+      arched(m, 1.7, SILL, 4.9, 1.7, 1.4, dark), arched(m - 3.5, 1.2, SILL, 4.9, 1.2, 1.0, dark), arched(m + 3.5, 1.2, SILL, 4.9, 1.2, 1.0, dark),
+    ]
+    wall(f, s0, s1, 0, TERR, ops)
+    plinth(f, s0, s1, ops.map((o) => [o.a, o.b] as [number, number]))
+    for (const e of [-1, 1]) {
+      // The stairs' sloping stone cheeks inside the smaller arches.
+      const c = m + e * 3.5, o = c - e * 1.2, i = c + e * 1.2
+      poly(tuff, [f.P(o, SILL, -0.3), f.P(i, SILL, -0.3), f.P(i, 3.8, -0.3), f.P(o, 1.6, -0.3)], f.N)
+      for (const k of [-1, 0, 1]) {
+        const w = m + e * 7.4 + k * 1.0
+        if (Math.abs(w - m) + 0.35 > (s1 - s0) / 2) continue
+        light(f, w - 0.33, w + 0.33, 4.1, 6.5, 0)
+        if (detail) light(f, w - 0.33, w + 0.33, 1.7, 2.7, 0, undefined, 1)
+      }
+    }
+    ledge(f, s0, s1)
+    parapet(f, m, 2.4)
+    railing(f, s0 + 0.1, m - 3.1); railing(f, m + 3.1, s1 - 0.1)
+  }
+  streetStairs(WB.x1, -78.7)
+  streetStairs(56.3, EX0)
+
+  // The terrace: one flat deck over the whole hall.
+  cap(brown, [[WB.x1, SY(WB.x1)], [EX0, SY(EX0)], [EX0, NY], [WB.x1, NY]], TERR, true)
+
+  // ===== The two gateways ===================================================
+  for (const p of PORTALS) {
+    // River front: a wide flat arch, set-back glazing, two pylons, a copper-edged gable.
+    const f = south, c = f.at(p.s), n = detail ? 14 : 6, W = 4.95
+    span(f, p.s < 0 ? -78.5 : 39.9, p.s < 0 ? -64.7 : 53.7, TERR, [arched(c, 4.75, 0.02, 4.5, 2.35, 0.9, tuff)])
+    const glass = head(c, 3.95, 4.5, 2.0, n)
+    poly(win, [f.P(c - 3.95, 2.4, -0.84), f.P(c + 3.95, 2.4, -0.84), ...[...glass].reverse().map(([x, z]) => f.P(x, z, -0.84))], f.N)
+    const under = (x: number) => 4.5 + 2.0 * Math.sqrt(Math.max(0, 1 - ((x - c) / 3.95) ** 2))
+    const k = detail ? 9 : 3
+    for (let i = 1; i < k; i++) { const x = c - 3.95 + 7.9 * i / k; f.panel(dark, x, 0.1, 2.4, under(x), -0.78) }
+    for (const z of detail ? [3.4, 4.7] : [4.0]) f.panel(dark, c, 2 * 3.95 * Math.sqrt(Math.max(0, 1 - (Math.max(0, z - 4.5) / 2.0) ** 2)), z - 0.05, z + 0.05, -0.72)
+    // The gable: stone below, a copper band along its curved edge.
+    const top = (u: number) => 8.3 + 1.9 * (1 - u * u)
+    for (let i = 0; i < n; i++) {
+      const u0 = -1 + 2 * i / n, u1 = -1 + 2 * (i + 1) / n, a = c + u0 * W, b = c + u1 * W
+      poly(tuff, [f.P(a, TERR), f.P(b, TERR), f.P(b, top(u1) - 0.5), f.P(a, top(u0) - 0.5)], f.N)
+      poly(cop, [f.P(a, top(u0) - 0.5, 0.12), f.P(b, top(u1) - 0.5, 0.12), f.P(b, top(u1), 0.12), f.P(a, top(u0), 0.12)], f.N)
+      poly(tuff, [f.P(a, top(u0) - 0.5, 0), f.P(b, top(u1) - 0.5, 0), f.P(b, top(u1) - 0.5, 0.12), f.P(a, top(u0) - 0.5, 0.12)], [0, 0, -1])
+      poly(cop, [f.P(a, top(u0), 0.12), f.P(b, top(u1), 0.12), f.P(b, top(u1), -0.7), f.P(a, top(u0), -0.7)], [0, 0, 1])
+      poly(tuff, [f.P(a, TERR, -0.7), f.P(b, TERR, -0.7), f.P(b, top(u1), -0.7), f.P(a, top(u0), -0.7)], [-f.N[0], -f.N[1], 0])
+    }
+    for (const e of [-1, 1]) {
+      const q = f.P(c + e * PYL, 0, 0.2)
+      turnedSquare(tuff, q[0], q[1], [[0.97, 0], [0.97, 10.7], [0.7, 11.3], [0.7, 12.9], [0.8, 12.9], [0.8, 13.3]])
+      if (detail) for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+        poly(dark, dx ? [[q[0] + dx * 0.76, q[1] - 0.18, 11.8], [q[0] + dx * 0.76, q[1] + 0.18, 11.8], [q[0] + dx * 0.76, q[1] + 0.18, 12.7], [q[0] + dx * 0.76, q[1] - 0.18, 12.7]]
+          : [[q[0] - 0.18, q[1] + dy * 0.76, 11.8], [q[0] + 0.18, q[1] + dy * 0.76, 11.8], [q[0] + 0.18, q[1] + dy * 0.76, 12.7], [q[0] - 0.18, q[1] + dy * 0.76, 12.7]], [dx, dy, 0])
+      }
+    }
+    // Street front: two copper-roofed stair houses flush with the wall, a round arch and a barrel gable between.
+    const g = north, sc = g.at(p.n), x0 = p.n - 7.75, x1 = p.n + 7.75, y0 = 5.5, H = 10.7
+    const a0 = Math.min(g.at(x0), g.at(x1)), a1 = Math.max(g.at(x0), g.at(x1))
+    wall(g, a0, a1, 0, TERR, [arched(sc, 2.85, SILL, 3.6, 2.85, 0.6, tuff)])
+    plinth(g, a0, a1, [[sc - 2.85, sc + 2.85]])
+    const inner = head(sc, 2.4, 3.6, 2.4)
+    poly(win, [g.P(sc - 2.4, SILL + 0.04, -0.54), g.P(sc + 2.4, SILL + 0.04, -0.54), ...[...inner].reverse().map(([x, z]) => g.P(x, z, -0.54))], g.N)
+    for (const e of detail ? [-1.6, -0.8, 0, 0.8, 1.6] : [-0.8, 0.8]) g.panel(dark, sc + e, 0.08, SILL + 0.04, 3.6 + Math.sqrt(2.4 ** 2 - e * e), -0.48)
+    for (const z of [2.6, 3.7]) g.panel(dark, sc, 4.75, z - 0.06, z + 0.06, -0.42)
+    for (const e of [-1, 1]) {
+      const cx = p.n + e * 5.95, ring = rect(cx - 1.8, cx + 1.8, y0, NY)
+      walls(tuff, ring, TERR, H)
+      hip(cop, cx - 2.1, cx + 2.1, y0 - 0.3, NY + 0.3, H, 12.3, 0.45)
+      const fs = face([cx - 1.8, y0], [cx + 1.8, y0]), s = g.at(cx)
+      if (p.n > 0) light(fs, 1.8 - 0.55, 1.8 + 0.55, TERR + 0.1, TERR + 2.2, 0) // (the west houses back on to the hall)
+      for (const k of [-0.95, 0, 0.95]) light(g, s + k - 0.28, s + k + 0.28, 9.0, 10.3, 0, undefined, 1)
+    }
+    // The barrel between them, its street gable a round-topped wall with a copper edge.
+    const m = detail ? 10 : 4, R = 4.15, bz = (u: number) => 8.6 + 1.9 * Math.sqrt(Math.max(0, 1 - u * u * 0.96))
+    for (const e of [-1, 1]) poly(cop, [[p.n + e * R, NY, bz(e) - 0.14], [p.n + e * R, NY + 0.2, bz(e) - 0.14], [p.n + e * R, NY + 0.2, bz(e) + 0.12], [p.n + e * R, NY, bz(e) + 0.12]], [e, 0, 0])
+    for (let i = 0; i < m; i++) {
+      const u0 = -1 + 2 * i / m, u1 = -1 + 2 * (i + 1) / m, a = p.n + u0 * R, b = p.n + u1 * R
+      for (const [y, ny] of [[NY, 1], [y0 + 0.3, -1]]) poly(tuff, [[a, y, TERR], [b, y, TERR], [b, y, bz(u1)], [a, y, bz(u0)]], [0, ny, 0])
+      poly(cop, [[a, y0 + 0.1, bz(u0) + 0.12], [b, y0 + 0.1, bz(u1) + 0.12], [b, NY + 0.2, bz(u1) + 0.12], [a, NY + 0.2, bz(u0) + 0.12]], [0, 0, 1])
+      poly(cop, [[a, NY + 0.2, bz(u0) - 0.14], [b, NY + 0.2, bz(u1) - 0.14], [b, NY + 0.2, bz(u1) + 0.12], [a, NY + 0.2, bz(u0) + 0.12]], [0, 1, 0])
+      poly(cop, [[a, NY, bz(u0) - 0.14], [b, NY, bz(u1) - 0.14], [b, NY + 0.2, bz(u1) - 0.14], [a, NY + 0.2, bz(u0) - 0.14]], [0, 0, -1])
+      poly(cop, [[a, y0 + 0.1, bz(u0)], [b, y0 + 0.1, bz(u1)], [b, y0 + 0.1, bz(u1) + 0.12], [a, y0 + 0.1, bz(u0) + 0.12]], [0, -1, 0])
+      poly(cop, [[a, y0 + 0.1, bz(u0)], [b, y0 + 0.1, bz(u1)], [b, y0 + 0.3, bz(u1)], [a, y0 + 0.3, bz(u0)]], [0, 0, -1])
+    }
+  }
+
   // ===== The domed towers ===================================================
-  for (const d of DOMES) {
-    // The stone block over the bridge arch, a little above the parapet.
-    const ring: XY[] = [[d.x0, SY(d.x0)], [d.x1, SY(d.x1)], [d.x1, NY], [d.x0, NY]]
-    walls(tuff, ring, TERR - 0.2, 10.6)
-    cap(deck, ring, 10.6, true)
-    const fs = face([d.x0, SY(d.x0)], [d.x1, SY(d.x1)]), fn = face([d.x1, NY], [d.x0, NY])
-    for (const f of [fs, fn]) {
-      const s = f.L / 2
-      f.arch(win, s, 7.4, 0.05, 3.6)
-      f.archRing(trim, s, 3.7, 4.3, 3.6, 0.12, detail ? 12 : 8)
-      f.slab(trim, -0.15, f.L + 0.15, 10.3, 10.75, 0.2)
-      // Corner piers.
-      for (const c of [0.8, f.L - 0.8]) f.slab(tuff, c - 0.8, c + 0.8, 0, 10.3, 0.33)
+  DOMES.forEach((d) => {
+    const fs = south, a = fs.at(d.x0), b = fs.at(d.x1), c = (a + b) / 2, up = 9.15
+    const fn = north, na = fn.at(d.x1), nb = fn.at(d.x0), nc = (na + nb) / 2
+    const oS = arched(c, 4.7, 0.02, 4.4, 2.35, 0), oN = arched(nc, 3.2, SILL, 2.6, 3.2, 0)
+    wall(fs, a, b, 0, up, [oS])
+    wall(fn, na, nb, 0, TERR, [oN])
+    plinth(fn, na, nb, [[oN.a, oN.b]])
+    passage(fs, oS, fn, oN)
+    // The river side's solid parapet, and its two corner piers.
+    const I: V3 = [-fs.N[0], -fs.N[1], 0]
+    poly(tuff, [fs.P(a, TERR, -0.6), fs.P(b, TERR, -0.6), fs.P(b, up, -0.6), fs.P(a, up, -0.6)], I)
+    poly(tuff, [fs.P(a, up, -0.6), fs.P(b, up, -0.6), fs.P(b, up, 0), fs.P(a, up, 0)], [0, 0, 1])
+    if (d.x < 0) poly(tuff, [fs.P(a, TERR, -0.6), fs.P(a, TERR, 0), fs.P(a, up, 0), fs.P(a, up, -0.6)], [-1, 0, 0])
+    else poly(tuff, [fs.P(b, TERR, -0.6), fs.P(b, TERR, 0), fs.P(b, up, 0), fs.P(b, up, -0.6)], [1, 0, 0])
+    for (const s of [a + 1.0, b - 1.0]) {
+      const q = fs.P(s, 0, -0.68)
+      turnedSquare(tuff, q[0], q[1], [[0.84, 0], [0.84, 10.35], [0.92, 10.35], [0.92, 10.7]])
     }
-    // Drum, cornice, dome.
-    turned(tuff, d.x, d.y, [[6.0, 10.6], [6.0, 14.6]], detail ? 20 : 14)
-    turned(trim, d.x, d.y, [[6.0, 14.6], [6.35, 14.85], [6.35, 15.25], [5.9, 15.25]], detail ? 20 : 14)
-    const prof: [number, number][] = []
-    const R = 5.8, H = 3.6, m = detail ? 8 : 5
-    for (let i = 0; i <= m; i++) {
-      const a = (Math.PI / 2) * i / m
-      prof.push([Math.max(R * Math.cos(a), 0.0), 15.25 + H * Math.sin(a)])
+    // The street side's round gable over the arch (BRÜCKE 4) between two piers with seated figures.
+    const n = detail ? 14 : 6, W = 4.4, gt = (u: number) => TERR + 0.55 * (1 - u * u)
+    for (let i = 0; i < n; i++) {
+      const u0 = -1 + 2 * i / n, u1 = -1 + 2 * (i + 1) / n, p0 = nc + u0 * W, p1 = nc + u1 * W
+      if (gt(u1) + gt(u0) > 2 * TERR + 0.02) {
+        poly(tuff, [fn.P(p0, TERR, -0.5), fn.P(p1, TERR, -0.5), fn.P(p1, gt(u1), -0.5), fn.P(p0, gt(u0), -0.5)], [0, -1, 0])
+        poly(tuff, [fn.P(p0, TERR, 0), fn.P(p1, TERR, 0), fn.P(p1, gt(u1), 0), fn.P(p0, gt(u0), 0)], fn.N)
+      }
+      poly(cop, [fn.P(p0, gt(u0) - 0.2, 0.14), fn.P(p1, gt(u1) - 0.2, 0.14), fn.P(p1, gt(u1) + 0.06, 0.14), fn.P(p0, gt(u0) + 0.06, 0.14)], fn.N)
+      poly(cop, [fn.P(p0, gt(u0) + 0.06, 0.14), fn.P(p1, gt(u1) + 0.06, 0.14), fn.P(p1, gt(u1) + 0.06, -0.5), fn.P(p0, gt(u0) + 0.06, -0.5)], [0, 0, 1])
+      poly(cop, [fn.P(p0, gt(u0) - 0.2, 0), fn.P(p1, gt(u1) - 0.2, 0), fn.P(p1, gt(u1) - 0.2, 0.14), fn.P(p0, gt(u0) - 0.2, 0.14)], [0, 0, -1])
+      poly(tuff, [fn.P(p0, gt(u0), -0.5), fn.P(p1, gt(u1), -0.5), fn.P(p1, gt(u1) + 0.06, -0.5), fn.P(p0, gt(u0) + 0.06, -0.5)], [0, -1, 0])
     }
-    prof[prof.length - 1][0] = 0.7
-    turned(cop, d.x, d.y, prof, detail ? 20 : 14, true)
-    turned(cop, d.x, d.y, [[0.7, prof[prof.length - 1][1]], [0.45, 19.2], [0.1, 19.5]], 8)
-    // The drum's windows: a ring of square lights.
-    const nw = detail ? 12 : 8
-    for (let i = 0; i < nw; i++) {
-      const a = (i + 0.5) * 2 * Math.PI / nw, w = detail ? 1.2 : 1.8
-      const c: XY = [d.x + 6.04 * Math.cos(a), d.y + 6.04 * Math.sin(a)], t: XY = [-Math.sin(a), Math.cos(a)]
-      poly(win, [[c[0] - t[0] * w / 2, c[1] - t[1] * w / 2, 12.1], [c[0] + t[0] * w / 2, c[1] + t[1] * w / 2, 12.1],
-        [c[0] + t[0] * w / 2, c[1] + t[1] * w / 2, 14.0], [c[0] - t[0] * w / 2, c[1] - t[1] * w / 2, 14.0]], [Math.cos(a), Math.sin(a), 0])
+    for (const s of [na + 1.1, nb - 1.1]) {
+      const q = fn.P(s, 0, -0.75), y = q[1]
+      turnedSquare(tuff, q[0], y, [[0.98, 1.2], [0.98, 9.0]])
+      fn.slab(dark, s - 1.0, s + 1.0, 0, 1.2, 0.28)
+      // Arthur Bock's seated figure, as a plain massing: block, body, knees, head.
+      if (detail) box(tuff, q[0] - 0.75, q[0] + 0.75, y - 0.85, y - 0.35, 9.0, 11.1)
+      part4(tuff, q[0], y, detail ? [[0.62, -0.3, 0.45, 9.0], [0.68, -0.3, 0.3, 10.1], [0.5, -0.3, 0.15, 10.7]] : [[0.7, -0.6, 0.5, 9.0], [0.45, -0.5, 0.1, 11.0]])
+      if (detail) box(tuff, q[0] - 0.55, q[0] + 0.55, y + 0.45, y + 0.9, 9.0, 9.95)
+      if (detail) part4(tuff, q[0], y, [[0.22, -0.3, 0.15, 10.7], [0.26, -0.3, 0.25, 11.0], [0.15, -0.25, 0.1, 11.35]])
     }
+    // The drum: a plain foot, a ring of small lights between broad piers, a
+    // ledge, then the leaning upper storey with its lights in threes.
+    const N = detail ? 32 : 12
+    turned(tuff, d.x, d.y, detail ? [[5.75, TERR], [5.75, 9.7], [5.95, 9.75], [5.95, 10.2], [5.6, 10.3], [5.6, 11.8], [6.05, 12.0], [6.05, 12.4], [5.72, 12.5], [5.1, 14.75], [5.35, 14.8], [5.35, 15.05]]
+      : [[5.6, TERR], [5.6, 11.8], [6.05, 12.0], [6.05, 12.4], [5.72, 12.5], [5.1, 14.75], [5.3, 15.05]], N)
+    const prof: [number, number][] = [], m = detail ? 8 : 4
+    for (let i = 0; i <= m; i++) { const t = (Math.PI / 2) * i / m; prof.push([Math.max(5.2 * Math.cos(t), 0.25), 15.05 + 3.3 * Math.sin(t)]) }
+    turned(cop, d.x, d.y, prof, N, true)
+    for (let i = 0; i < N; i++) {
+      const group = detail ? i % 4 : i % 2
+      if (!group) continue
+      const t = 2 * Math.PI * i / N, k = Math.cos(Math.PI / N), T: XY = [-Math.sin(t), Math.cos(t)]
+      const lightAt = (w: number, z0: number, r0: number, z1: number, r1: number) => poly(win, [[-w, r0, z0], [w, r0, z0], [w, r1, z1], [-w, r1, z1]].map(([e, r, z]) =>
+        [d.x + (r * k + 0.07) * Math.cos(t) + T[0] * e, d.y + (r * k + 0.07) * Math.sin(t) + T[1] * e, z] as V3), [Math.cos(t), Math.sin(t), 0.2])
+      const R = (z: number) => 5.72 + (5.1 - 5.72) * (z - 12.5) / 2.25
+      lightAt(detail ? 0.3 : 0.95, 13.0, R(13.0), 14.4, R(14.4))
+      lightAt(detail ? 0.24 : 0.75, 10.75, 5.6, 11.45, 5.6)
+    }
+  })
+  /** A lump lofted through [half width, back, front, height] sections about (x, y). */
+  function part4(part: Part, x: number, y: number, st: [number, number, number, number][]) {
+    part.loft(st.map(([w, b, f, z]) => [[x - w, y + b, Z(z)], [x + w, y + b, Z(z)], [x + w, y + f, Z(z)], [x - w, y + f, Z(z)]] as V3[]))
+    const [w, b, f, z] = st[st.length - 1]
+    part.cap([[x - w, y + b, Z(z)], [x + w, y + b, Z(z)], [x + w, y + f, Z(z)], [x - w, y + f, Z(z)]], true)
   }
 
   // ===== The modern infill between the domes ================================
   {
-    const x0 = DOMES[0].x1, x1 = DOMES[1].x0
-    const ring: XY[] = [[x0, SY(x0)], [x1, SY(x1)], [x1, NY], [x0, NY]]
-    walls(tuff, ring, TERR - 0.2, 10.2)
-    cap(deck, ring, 10.2, true)
-    for (const f of [face([x0, SY(x0)], [x1, SY(x1)]), face([x1, NY], [x0, NY])]) {
-      // Bronze ribbon facade: dark panels across the two upper storeys, glazed at the pavement.
-      f.slab(brown, 0.3, f.L - 0.3, 3.6, 10.0, 0.15)
-      if (!detail) { f.panel(win, f.L / 2, f.L - 1.4, 4.2, 6.2, 0.21); f.panel(win, f.L / 2, f.L - 1.4, 7.2, 9.2, 0.21) }
-      else for (let s = 1.2; s < f.L - 1; s += 1.6) { f.panel(win, s + 0.6, 1.25, 4.2, 6.2, 0.21); f.panel(win, s + 0.6, 1.25, 7.2, 9.2, 0.21) }
-      f.panel(win, f.L / 2, f.L - 1.2, 0.3, 3.2, 0.06)
+    const x0 = DOMES[0].x1, x1 = DOMES[1].x0, V = 9.0, T = 10.4, BACK = 1.2
+    const sides = [{ f: south, a: south.at(x0), b: south.at(x1), foot: 1.4 }, { f: north, a: north.at(x1), b: north.at(x0), foot: 2.7 }]
+    for (const { f, a, b, foot } of sides) {
+      wall(f, a, b, 0, foot, [])
+      // The dark bronze curtain wall stands 0.3 m proud, its top storey leaning back.
+      const d = 0.3, L = b - a
+      poly(dark, [f.P(a, foot, 0), f.P(b, foot, 0), f.P(b, foot, d), f.P(a, foot, d)], [0, 0, -1])
+      f.panel(dark, (a + b) / 2, L, foot, V, d)
+      poly(dark, [f.P(a, V, d), f.P(b, V, d), f.P(b, T, -BACK), f.P(a, T, -BACK)], [f.N[0], f.N[1], 0.6])
+      for (const [s, e] of [[a, -1], [b, 1]]) poly(dark, [f.P(s, foot, 0), f.P(s, foot, d), f.P(s, V, d), f.P(s, V, 0)], [(f.P(1, 0)[0] - f.P(0, 0)[0]) * e, 0, 0])
+      // Three glazed floors between bronze spandrels; the fins run in front of both.
+      const n = detail ? 31 : 9, step = L / n, up: V3 = [f.N[0], f.N[1], 0.6]
+      const bands: XZ[] = f === south ? [[1.55, 3.2], [4.5, 6.3], [7.6, 8.95]] : [[2.9, 3.9], [4.5, 6.3], [7.6, 8.95]]
+      const lean = (z: number, o: number) => f.P(0, 0, 0) && (d - (d + BACK) * (z - V) / (T - V) + o)
+      for (let i = 0; i < n; i++) {
+        const s = a + step * (i + 0.5), w = step - (detail ? 0.16 : 0.26)
+        for (const [z0, z1] of bands) f.panel(win, s, w, z0, z1, d + 0.06)
+        poly(win, [f.P(s - w / 2, 9.15, lean(9.15, 0.08)), f.P(s + w / 2, 9.15, lean(9.15, 0.08)), f.P(s + w / 2, 10.1, lean(10.1, 0.08)), f.P(s - w / 2, 10.1, lean(10.1, 0.08))], up)
+      }
+      for (let i = 0; i <= n; i++) {
+        const w = detail ? 0.06 : 0.12, s = Math.min(b - w - 0.01, Math.max(a + w + 0.01, a + step * i)), o = detail ? 0.26 : 0.09
+        const tx = f.P(1, 0)[0] - f.P(0, 0)[0], ty = f.P(1, 0)[1] - f.P(0, 0)[1]
+        poly(dark, [f.P(s - w, foot, d + o), f.P(s + w, foot, d + o), f.P(s + w, V, d + o), f.P(s - w, V, d + o)], f.N)
+        poly(dark, [f.P(s - w, V, d + o), f.P(s + w, V, d + o), f.P(s + w, T, -BACK + 0.1), f.P(s - w, T, -BACK + 0.1)], up)
+        if (!detail) {
+          // only the outer sides of the two end fins can be looked behind
+          for (const e of i === 0 ? [-1] : i === n ? [1] : []) poly(dark, [f.P(s + e * w, V, d), f.P(s + e * w, V, d + o), f.P(s + e * w, T, -BACK + 0.1), f.P(s + e * w, T, -BACK)], [tx * e, ty * e, 0])
+          continue
+        }
+        poly(dark, [f.P(s - w, foot, d), f.P(s + w, foot, d), f.P(s + w, foot, d + o), f.P(s - w, foot, d + o)], [0, 0, -1])
+        for (const e of [-1, 1]) poly(dark, [f.P(s + e * w, foot, d), f.P(s + e * w, foot, d + o), f.P(s + e * w, V, d + o), f.P(s + e * w, T, -BACK + 0.1), f.P(s + e * w, T, -BACK), f.P(s + e * w, V, d)], [tx * e, ty * e, 0])
+      }
+      if (f === north) f.panel(win, (a + b) / 2, L - 0.6, 1.1, 2.5, 0.06)
     }
-    // The glazed top storey, set back.
-    const g: XY[] = [[-26.5, -5.2], [2.75, -7.5], [2.75, 6.8], [-26.5, 6.8]]
-    walls(brown, g, 10.2, 13.2)
-    cap(deck, g, 13.2, true)
+    const S = sides[0], Nn = sides[1]
+    const pA = S.f.P(S.a, 0, -BACK), pB = S.f.P(S.b, 0, -BACK), pC = Nn.f.P(Nn.a, 0, -BACK), pD = Nn.f.P(Nn.b, 0, -BACK)
+    cap(brown, [[pA[0], pA[1]], [pB[0], pB[1]], [pC[0], pC[1]], [pD[0], pD[1]]], T, true)
+    for (const [p, q, e] of [[S.a, Nn.b, -1], [S.b, Nn.a, 1]]) {
+      const A = (z: number, o: number) => S.f.P(p, z, o), B = (z: number, o: number) => Nn.f.P(q, z, o)
+      poly(dark, [A(TERR, 0.3), B(TERR, 0.3), B(V, 0.3), B(T, -BACK), A(T, -BACK), A(V, 0.3)], [e, 0, 0])
+    }
+    // The set-back top storey: glass under a leaning bronze skirt.
+    const g: XY[] = [[-26.2, -5.0], [2.2, -7.4], [2.7, 6.8], [-25.7, 6.8]], cx = -11.8, cy = -0.2
+    const inn = g.map(([x, y]): XY => [x - Math.sign(x - cx) * 0.9, y - Math.sign(y - cy) * 0.9])
+    walls(dark, g, T, 12.2)
+    cap(brown, inn, 13.4, true)
     for (let i = 0; i < 4; i++) {
-      const a = g[i], b = g[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]), f = face(a, b)
-      if (detail) for (let s = 0.9; s < L - 0.9; s += 1.8) f.panel(win, s + 0.45, 1.4, 10.7, 12.6)
-      else f.panel(win, L / 2, L - 1.2, 10.9, 12.5)
+      const a = g[i], b = g[(i + 1) % 4], f = face(a, b), n = Math.round(f.L / (detail ? 1.15 : 3.4)), step = f.L / n
+      const ia = inn[i], ib = inn[(i + 1) % 4]
+      poly(dark, [[a[0], a[1], 12.2], [b[0], b[1], 12.2], [ib[0], ib[1], 13.4], [ia[0], ia[1], 13.4]], [f.N[0], f.N[1], 1])
+      for (let k = 0; k < n; k++) f.panel(win, step * (k + 0.5), step - 0.18, T + 0.4, 12.0)
     }
   }
 
   // ===== The west block =====================================================
   {
-    const { x0, x1, y0, y1 } = WB
-    box(tuff, x0, x1, y0, y1, 0, 11.5)
+    const { x0, x1, y0, y1 } = WB, E = 11.35
     const fs = face([x0, y0], [x1, y0]), fn = face([x1, y1], [x0, y1]), fw = face([x0, y1], [x0, y0]), fe = face([x1, y0], [x1, y1])
-    for (const f of [fs, fn, fw, fe]) {
-      f.slab(trim, -0.15, f.L + 0.15, 11.2, 11.7, 0.3)
-      if (f === fs) f.slab(trim, 0.08, f.L - 0.08, 0.35, 0.75, 0.12)
-      f.slab(trim, -0.15, f.L + 0.15, 7.6, 7.92, 0.15)
-      for (const c of [0.7, f.L - 0.7]) f.slab(tuff, c - 0.7, c + 0.7, 0, 11.2, 0.22)
+    const oS = arched(fs.at(-107.8), 4.7, 0.02, 4.3, 2.4, 0), oN = arched(fn.at(-106.2), 2.9, SILL, 3.0, 2.9, 0)
+    wall(fs, 0, fs.L, 0, E, [oS]); wall(fn, 0, fn.L, 0, E, [oN]); passage(fs, oS, fn, oN)
+    wall(fw, 0, fw.L, 0, E, [arched(fw.L / 2 + 0.6, 2.2, 0.02, 3.2, 2.2, 0.7, dark)]); wall(fe, 0, fe.L, 0, E, [])
+    plinth(fn, 0, fn.L, [[oN.a, oN.b]])
+    // Over the river arch: one wide window, one single, a row of four; a slit beside the arch.
+    const at = (x: number) => fs.at(x)
+    light(fs, at(-112.7), at(-111.8), 8.8, 10.3, 0); light(fs, at(-111.7), at(-110.8), 8.8, 10.3, 0)
+    light(fs, at(-108.9), at(-108.0), 8.8, 10.6, 0)
+    for (const x of [-105.2, -104.1, -103.0, -101.9]) light(fs, at(x) - 0.4, at(x) + 0.4, 8.8, 10.6, 0)
+    light(fs, at(-101.3) - 0.22, at(-101.3) + 0.22, 4.9, 6.3, 0, undefined, 1)
+    for (const s of [3.6, 5.2, 6.8]) light(fn, s - 0.45, s + 0.45, 8.8, 10.4, 0)
+    // West front: four small lights between corbelled colonettes.
+    for (let i = 0; i < 4; i++) light(fw, 5.0 + i * 1.15, 5.6 + i * 1.15, 9.3, 10.5, 0)
+    if (detail) for (let i = 0; i < 5; i++) { fw.slab(tuff, 4.58 + i * 1.15, 4.86 + i * 1.15, 9.0, 10.9, 0.28); fw.slab(tuff, 4.52 + i * 1.15, 4.92 + i * 1.15, 8.6, 9.0, 0.36) }
+    fs.slab(tuff, 0, fs.L, 10.95, E, 0.2); fe.slab(tuff, 0, fe.L, 10.95, E, 0.2)
+    fn.slab(tuff, 0, fn.L - 4.65, 10.95, E, 0.2); fw.slab(tuff, 4.55, fw.L, 10.95, E, 0.2) // (both stop at the turret)
+    // The copper roof: a steep flared skirt, then a hip that oversails it.
+    const o = 0.55, k = 0.75, q = (e: number, z: number): V3[] => [[x0 - e, y0 - e, z], [x1 + e, y0 - e, z], [x1 + e, y1 + e, z], [x0 - e, y1 + e, z]]
+    const rings = [q(o, E), q(0, 12.1), q(-k, 14.1)]
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4, n = [[0, -1], [1, 0], [0, 1], [-1, 0]][i]
+      poly(cop, [rings[r][i], rings[r][j], rings[r + 1][j], rings[r + 1][i]], [n[0], n[1], 0.3])
     }
-    // River front: the bridge arch and a row of windows over it.
-    fs.arch(win, fs.L / 2, 8.4, 0.05, 3.0)
-    fs.archRing(trim, fs.L / 2, 4.2, 4.85, 3.0, 0.12, detail ? 12 : 8)
-    for (const f of [fs, fn]) for (let i = 0; i < 5; i++) {
-      const s = f.L / 2 + (i - 2) * 2.4
-      if (detail) f.panel(win, s, 1.3, 8.5, 10.6)
-      else if (i % 2 === 0) f.panel(win, s + (i === 0 ? 1.2 : i === 4 ? -1.2 : 0), i === 2 ? 1.3 : 3.7, 8.5, 10.6)
+    poly(tuff, rings[0], [0, 0, -1])
+    hip(cop, x0 + 0.08, x1 - 0.08, y0 + 0.08, y1 - 0.08, 14.1, 18.6, 0)
+    // The dormers: flat boxes of lights standing in the skirt.
+    const dormer = (f: Face, c: number, n: number) => {
+      const w = n * 0.72 + 0.3, d = -0.12
+      poly(cop, [f.P(c - w / 2, 12.45, d), f.P(c + w / 2, 12.45, d), f.P(c + w / 2, 14.1, d), f.P(c - w / 2, 14.1, d)], f.N)
+      for (const e of [-1, 1]) { const t = f.P(1, 0), u = f.P(0, 0); poly(cop, [f.P(c + e * w / 2, 12.45, d), f.P(c + e * w / 2, 14.1, d), f.P(c + e * w / 2, 14.1, -0.8), f.P(c + e * w / 2, 12.45, -0.3)], [(t[0] - u[0]) * e, (t[1] - u[1]) * e, 0]) }
+      for (let i = 0; i < n; i++) { const s = c + (i - (n - 1) / 2) * 0.72; light(f, s - 0.31, s + 0.31, 12.6, 13.9, d) }
     }
-    // Street and end fronts.
-    fn.arch(win, fn.L / 2, 5.6, 0.05, 3.6)
-    fw.arch(win, fw.L / 2, 5.0, 0.05, 3.4)
-    fe.arch(win, fe.L / 2, 4.0, 0.05, 3.2)
-    for (const f of [fw, fe]) for (const e of [-1, 0, 1]) f.panel(win, f.L / 2 + e * 3, 1.3, 8.5, 10.6)
-    fw.arch(win, fw.L / 2, 1.0, 5.2, 6.2)
-    // The steep green copper roof, with dormers.
-    hip(cop, x0 - 0.35, x1 + 0.35, y0 - 0.35, y1 + 0.35, 11.7, 18.3, 0)
-    const dorm = (x: number, y: number, ny: number) => {
-      // A small gabled dormer facing ±y, its window on the face.
-      const w = 1.5, dd = 1.6
-      const yf = y, yb = y - ny * dd
-      for (const xx of [x - w / 2, x + w / 2]) poly(cop, [[xx, yf, 12.7], [xx, yb, 13.9], [xx, yb, 14.6], [xx, yf, 14.6]], [xx < x ? -1 : 1, 0, 0])
-      poly(tuff, [[x - w / 2, yf, 12.7], [x + w / 2, yf, 12.7], [x + w / 2, yf, 14.6], [x, yf, 15.3], [x - w / 2, yf, 14.6]], [0, ny, 0])
-      poly(win, [[x - w * 0.32, yf + ny * 0.06, 13.0], [x + w * 0.32, yf + ny * 0.06, 13.0], [x + w * 0.32, yf + ny * 0.06, 14.3], [x - w * 0.32, yf + ny * 0.06, 14.3]], [0, ny, 0])
-      for (const e of [-1, 1]) poly(cop, [[x + e * (w / 2 + 0.15), yf + ny * 0.1, 14.5], [x, yf + ny * 0.1, 15.4], [x, yb, 15.4], [x + e * (w / 2 + 0.15), yb, 14.5]], [e * 0.6, 0, 1])
+    dormer(fs, at(-112.0), 3); dormer(fs, at(-105.3), 5); dormer(fe, fe.L / 2, 5); dormer(fw, 8.0, 2); dormer(fn, 5.5, 3)
+    // The turret at the north-west corner: a leaning square shaft, corner piers
+    // round a columned opening, a cone, a small round lantern and a copper cap.
+    const tx = -114.35, ty = 8.55
+    turnedSquare(tuff, tx, ty, [[2.32, 0], [2.32, 11.4], [2.1, 17.2]])
+    turnedSquare(tuff, tx, ty, [[1.55, 17.2], [1.55, 19.9]])
+    for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) turnedSquare(tuff, tx + a * 1.5, ty + b * 1.5, [[0.46, 17.2], [0.42, 20.4]])
+    turned(tuff, tx, ty, [[1.3, 19.6], [1.85, 19.6], [1.8, 20.2], [1.35, 21.2], [1.35, 22.7]], detail ? 16 : 8)
+    const cp: [number, number][] = [[1.3, 22.7], [1.5, 22.7]]
+    for (let i = 1; i <= 5; i++) { const a = (Math.PI / 2) * i / 5; cp.push([Math.max(1.45 * Math.cos(a), 0.3), 22.9 + 2.0 * Math.sin(a)]) }
+    turned(cop, tx, ty, cp, detail ? 16 : 8, true)
+    for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+      const c: XY = [tx + dx * 1.55, ty + dy * 1.55], f = face([c[0] + dy * 1, c[1] - dx * 1], [c[0] - dy * 1, c[1] + dx * 1])
+      const g = f.N[0] * dx + f.N[1] * dy > 0 ? f : face([c[0] - dy * 1, c[1] + dx * 1], [c[0] + dy * 1, c[1] - dx * 1])
+      light(g, 0.68, 1.32, 17.7, 19.2, 0)
+      if (detail) for (const e of [0.42, 1.58]) g.slab(tuff, e - 0.14, e + 0.14, 17.2, 19.4, 0.24)
     }
-    const xs = detail ? [-112.6, -110.2, -107.8, -105.4, -103.0] : [-111.4, -108.3, -105.2]
-    for (const x of xs) { dorm(x, y0 + 1.3, -1); dorm(x, y1 - 1.3, 1) }
-    // The domed corner turret at the north-west.
-    const tx = -114.0, ty = 8.7
-    turnedSquare(tuff, tx, ty, [[1.95, 11.5], [1.95, 19.6]])
-    turnedSquare(trim, tx, ty, [[2.1, 19.6], [2.1, 20.0]])
-    turned(tuff, tx, ty, [[1.55, 20.0], [1.55, 22.6]], detail ? 12 : 8)
-    const tp: [number, number][] = []
-    for (let i = 0; i <= 4; i++) { const a = (Math.PI / 2) * i / 4; tp.push([Math.max(1.75 * Math.cos(a), 0.25), 22.6 + 1.9 * Math.sin(a)]) }
-    turned(cop, tx, ty, tp, detail ? 12 : 8, true)
-    turned(cop, tx, ty, [[0.25, 24.5], [0.06, 25.2]], 6)
-    for (let i = 0; i < 4; i++) {
-      const a = i * Math.PI / 2
-      const c: XY = [tx + 1.57 * Math.cos(a), ty + 1.57 * Math.sin(a)], t: XY = [-Math.sin(a), Math.cos(a)]
-      poly(win, [[c[0] - t[0] * 0.4, c[1] - t[1] * 0.4, 20.6], [c[0] + t[0] * 0.4, c[1] + t[1] * 0.4, 20.6], [c[0] + t[0] * 0.4, c[1] + t[1] * 0.4, 22.1], [c[0] - t[0] * 0.4, c[1] - t[1] * 0.4, 22.1]], [Math.cos(a), Math.sin(a), 0])
-    }
+    const tw = face([tx - 2.32, ty + 2.32], [tx - 2.32, ty - 2.32])
+    light(tw, 2.7, 3.7, 9.3, 11.2, 0)
   }
 
   // ===== The east block =====================================================
   {
-    const x0 = EB.x0, x1 = EB.x1, yN = EB.y1
-    const ring: XY[] = [[x0, SY(x0)], [82.13, SY(82.13)], [x1 - 1.4, -14.83], [x1, -1], [x1, yN], [x0, yN]]
-    walls(tuff, ring, 0, 11.4)
-    const fs = face([x0, SY(x0)], [82.13, SY(82.13)]), fe = face([x1 - 1.4, -14.83], [x1, -1]), fn = face([x1, yN], [x0, yN])
-    for (const f of [fs, fe, fn]) {
-      f.slab(trim, -0.15, f.L + 0.15, 11.0, 11.5, 0.3)
-      if (f === fs) f.slab(trim, 0, f.L, 0.35, 0.75, 0.12)
-      f.slab(trim, -0.05, f.L + 0.05, 7.3, 7.65, 0.15)
-    }
-    // River front: two storeys of windows, then the bridge arch.
-    const sArch = fs.at(78.4)
-    fs.arch(win, sArch, 6.6, 0.05, 3.3)
-    fs.archRing(trim, sArch, 3.3, 3.9, 3.3, 0.12, detail ? 12 : 8)
-    const s0 = fs.at(65.2), s1 = fs.at(73.6)
-    for (let i = 0; i < 2; i++) {
-      const s = s0 + (s1 - s0) * (i + 0.5) / 2
-      if (!detail) fs.panel(win, s, 3.0, 1.5, 6.3)
-      else for (const [a, b] of [[1.5, 3.4], [4.3, 6.3]]) for (const e of [-1, 1]) fs.panel(win, s + e * 0.75, 1.2, a, b)
-    }
-    // The upper storey's windows on every front.
-    const upper = (f: Face, n: number, from: number, to: number) => {
-      for (let i = 0; i < n; i++) {
-        const s = from + (to - from) * (i + 0.5) / n
-        if (!detail) f.panel(win, s, 2.4, 8.3, 10.5)
-        else { for (const e of [-1, 0, 1]) f.panel(win, s + e * 0.78, 0.66, 8.3, 10.5); f.panel(trim, s, 2.6, 8.05, 8.3, 0.1) }
-      }
-    }
-    upper(fs, 5, 0.8, fs.L - 0.8)
-    upper(fe, 4, 0.6, fe.L - 0.6)
-    upper(fn, 4, 7.0, fn.L - 0.6)
-    // East front: the four-arch arcade.
+    const E = 11.4, SE: XY = [82.13, SY(82.13)]
+    const fs = south, fe = face(SE, [EX1, 2.6]), fn = north
+    const a = fs.at(EX0), b = fs.at(82.13), na = fn.at(EX1), nb = fn.at(EX0)
+    const oS = arched(fs.at(78.6), 2.6, 0.02, 3.6, 2.3, 0), oN = arched(fn.at(79.3), 2.5, SILL, 2.8, 2.5, 0)
+    wall(fs, a, b, 0, E, [oS]); wall(fn, na, nb, 0, E, [oN]); passage(fs, oS, fn, oN)
+    plinth(fn, na, nb, [[oN.a, oN.b]])
+    const fw = face([EX0, NY], [EX0, SY(EX0)])
+    fw.panel(tuff, fw.L / 2, fw.L, TERR, E, 0)
+    // East front: four round arches to the quay, over them four wide windows on a sloping metal apron.
+    const step = fe.L / 4
+    wall(fe, 0, fe.L, 0, E, [0, 1, 2, 3].map((i) => arched(step * (i + 0.5), 1.5, 0.02, 3.6, 1.5, 0.5, dark)))
+    wall(face([EX1, 2.6], [EX1, NY]), 0, NY - 2.6, 0, E, [])
     for (let i = 0; i < 4; i++) {
-      const s = 0.6 + (fe.L - 1.2) * (i + 0.5) / 4
-      fe.arch(win, s, 2.9, 0.05, 4.0)
-      if (detail) fe.archRing(trim, s, 1.45, 1.85, 4.0, 0.12, 8)
+      const c = step * (i + 0.5)
+      for (let k = 0; k < 4; k++) light(fe, c - 1.56 + k * 0.78 + 0.04, c - 0.78 + k * 0.78 - 0.04, 8.6, 10.6, 0)
+      poly(brown, [fe.P(c - 1.95, 7.6, 0.35), fe.P(c + 1.95, 7.6, 0.35), fe.P(c + 1.95, 8.5, 0.05), fe.P(c - 1.95, 8.5, 0.05)], [fe.N[0], fe.N[1], 0.4])
+      for (const e of [-1, 1]) poly(brown, [fe.P(c + e * 1.95, 7.6, 0), fe.P(c + e * 1.95, 7.6, 0.35), fe.P(c + e * 1.95, 8.5, 0.05), fe.P(c + e * 1.95, 8.5, 0)], [0.1 * e, e, 0])
+      poly(brown, [fe.P(c - 1.95, 7.6, 0), fe.P(c + 1.95, 7.6, 0), fe.P(c + 1.95, 7.6, 0.35), fe.P(c - 1.95, 7.6, 0.35)], [0, 0, -1])
     }
-    // Street front: the big gateway beside the tower, and two arches.
-    const sg = fn.at(80.0)
-    fn.arch(win, sg, 4.6, 0.05, 5.0)
-    fn.archRing(trim, sg, 2.3, 2.9, 5.0, 0.12, detail ? 10 : 8)
-    for (const x of [74.0, 69.0]) fn.arch(win, fn.at(x), 3.0, 0.05, 3.8)
-    // The brown metal hipped roof, a monitor on top, a chimney.
-    hip(brown, x0 - 0.3, x1 + 0.3, SY(x1) - 0.3, yN + 0.3, 11.5, 16.4, 1.2)
-    box(brown, 70.5, 77.0, -9.5, 2.5, 15.4, 17.0)
-    box(tuff, 72.6, 73.6, 1.5, 2.56, 15.0, 18.4)
-    if (detail) box(tuff, 79.5, 80.3, -3.0, -2.2, 14.0, 17.4)
+    // River front over the arch: three pairs of lights.
+    for (const x of [76.7, 78.7, 80.7]) for (const e of [-0.33, 0.33]) light(fs, fs.at(x) + e - 0.3, fs.at(x) + e + 0.3, 8.8, 10.6, 0)
+    // Street front: three small windows, and the round gable line over BRÜCKE 3.
+    for (const x of [77.6, 79.3, 81.0]) light(fn, fn.at(x) - 0.42, fn.at(x) + 0.42, 9.2, 10.5, 0, undefined, 1)
+    {
+      const c = fn.at(79.3), n = detail ? 12 : 6, W = 3.6, t = (u: number) => 7.3 + 1.0 * (1 - u * u)
+      for (let i = 0; i < n; i++) {
+        const u0 = -1 + 2 * i / n, u1 = -1 + 2 * (i + 1) / n, p = c + u0 * W, q = c + u1 * W
+        poly(tuff, [fn.P(p, t(u0) - 0.3, 0.2), fn.P(q, t(u1) - 0.3, 0.2), fn.P(q, t(u1), 0.2), fn.P(p, t(u0), 0.2)], fn.N)
+        poly(tuff, [fn.P(p, t(u0), 0), fn.P(q, t(u1), 0), fn.P(q, t(u1), 0.2), fn.P(p, t(u0), 0.2)], [0, 0, 1])
+        poly(tuff, [fn.P(p, t(u0) - 0.3, 0), fn.P(q, t(u1) - 0.3, 0), fn.P(q, t(u1) - 0.3, 0.2), fn.P(p, t(u0) - 0.3, 0.2)], [0, 0, -1])
+      }
+      for (const [s, e] of [[c - W, 1], [c + W, -1]]) poly(tuff, [fn.P(s, 7.0, 0), fn.P(s, 7.0, 0.2), fn.P(s, 7.3, 0.2), fn.P(s, 7.3, 0)], [e, 0, 0])
+    }
+    // The pier with the bearded head at the block's north-west corner.
+    turnedSquare(tuff, EX0 - 0.1, NY - 0.55, [[0.75, TERR], [0.75, 9.4], [0.5, 9.6], [0.5, 12.3], [0.7, 12.5], [0.7, 13.1]])
+    // Eaves, the steep brown skirt, the long hipped roof along the block, chimneys.
+    const e = 0.45, eave: XY[] = [[EX0 - e, SY(EX0) - e], [SE[0] + e, SE[1] - e], [EX1 + 0.15, 2.6], [EX1 + 0.15, NY + e], [EX0 - e, NY + e]]
+    const kink: XY[] = [[EX0 + 0.25, SY(EX0) + 0.3], [SE[0] - 0.3, SE[1] + 0.3], [EX1 - 0.5, 2.6], [EX1 - 0.5, NY - 0.3], [EX0 + 0.25, NY - 0.3]]
+    const r0: V3 = [78.6, -11.6, 16.6], r1: V3 = [79.4, 5.2, 16.6]
+    cap(tuff, eave, E, false)
+    const N5: V3[] = [[0, -1, 0.4], [1, 0, 0.4], [1, 0, 0.4], [0, 1, 0.4], [-1, 0, 0.4]]
+    for (let i = 0; i < 5; i++) {
+      const j = (i + 1) % 5
+      poly(brown, [[eave[i][0], eave[i][1], E], [eave[j][0], eave[j][1], E], [kink[j][0], kink[j][1], 13.2]], N5[i])
+      poly(brown, [[eave[i][0], eave[i][1], E], [kink[j][0], kink[j][1], 13.2], [kink[i][0], kink[i][1], 13.2]], N5[i])
+    }
+    const K = (i: number): V3 => [kink[i][0], kink[i][1], 13.2]
+    poly(brown, [K(0), K(1), r0], [0, -1, 1]); poly(brown, [K(1), K(2), r0], [1, 0, 1]); poly(brown, [K(2), r1, r0], [1, 0, 1]); poly(brown, [K(2), K(3), r1], [1, 0, 1])
+    poly(brown, [K(3), K(4), r1], [0, 1, 1]); poly(brown, [K(4), K(0), r0], [-1, 0, 1]); poly(brown, [K(4), r0, r1], [-1, 0, 1])
+    box(tuff, 80.6, 81.5, -7.4, -6.5, 14.0, 17.8)
+    if (detail) { box(tuff, 80.5, 81.6, -7.5, -6.4, 17.8, 18.2); poly(tuff, [[80.5, -7.5, 17.8], [81.6, -7.5, 17.8], [81.6, -6.4, 17.8], [80.5, -6.4, 17.8]], [0, 0, -1]) }
+    // The glazed restaurant hall beside it on the terrace, under a flat brown hip.
+    const g: XY[] = [[64.8, -10.6], [EX0, -11.5], [EX0, 6.9], [65.9, 7.3]]
+    walls(dark, g, TERR, 11.2)
+    for (const i of [0, 3, 2]) {
+      const p = g[i], q = g[(i + 1) % 4], f = face(p, q), n = Math.max(1, Math.round(f.L / (detail ? 1.5 : 4))), st = f.L / n
+      if (i === 2 || i === 0 || i === 3) for (let k = 0; k < n; k++) f.panel(win, st * (k + 0.5), st - 0.14, TERR + 0.3, 10.8)
+    }
+    const o: XY[] = [[64.2, -11.2], [EX0, -12.1], [EX0, 7.5], [65.3, 7.9]], t: XY[] = [[67.4, -8.0], [EX0, -8.6], [EX0, 4.2], [68.2, 4.5]]
+    cap(dark, o, 11.2, false); cap(brown, t, 12.4, true)
+    for (const i of [0, 2, 3]) { const j = (i + 1) % 4; poly(brown, [[o[i][0], o[i][1], 11.2], [o[j][0], o[j][1], 11.2], [t[j][0], t[j][1], 12.4], [t[i][0], t[i][1], 12.4]], i === 0 ? [0, -1, 2] : i === 2 ? [0, 1, 2] : [-1, 0, 2]) }
   }
 
   // ===== The clock tower (Pegelturm) ========================================
   {
-    const { x, y, h } = TW
-    const cx0 = x - h, cx1 = x + h, cy0 = y - h, cy1 = y + h
-    turnedSquare(tower, x, y, [[h + 0.35, 0], [h + 0.35, 2.6], [h, 3.1], [h, 25.6]])
-    turnedSquare(trim, x, y, [[h + 0.3, 25.6], [h + 0.3, 26.6], [h + 0.1, 26.6]])
-    turnedSquare(tower, x, y, [[h + 0.1, 26.6], [h + 0.1, 27.5], [1.0, 27.5]])
+    const { x, y, h } = TW, top = 0.28 // the shaft leans in by 0.28 m to the clock stage
+    const H = (z: number) => h - top * Math.max(0, Math.min(1, (z - 7.2) / 14.8))
+    turnedSquare(tuff, x, y, [[h + 0.45, 0], [h + 0.45, 2.6], [h, 4.2], [h, 7.2], [H(22), 22], [H(22) + 0.12, 22.4], [H(22) + 0.12, 25.9]])
+    turnedSquare(trim, x, y, [[H(22) + 0.4, 25.9], [H(22) + 0.4, 26.35]])
+    turnedSquare(tuff, x, y, [[H(22) + 0.3, 26.35], [H(22) + 0.3, 27.5]])
+    { const r = H(22) + 0.4, i = H(22) + 0.1, R = rect(x - r, x + r, y - r, y + r), I = rect(x - i, x + i, y - i, y + i)
+      for (let k = 0; k < 4; k++) { const l = (k + 1) % 4; poly(tuff, [[...R[k], 25.9] as V3, [...R[l], 25.9] as V3, [...I[l], 25.9] as V3, [...I[k], 25.9] as V3], [0, 0, -1]) } }
     // Corner knobs on the parapet.
-    for (const [ex, ey] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) turnedSquare(tower, x + ex * (h - 0.25), y + ey * (h - 0.25), [[0.42, 27.5], [0.42, 28.3], [0.1, 28.8]])
-    const faces = [face([cx0, cy0], [cx1, cy0]), face([cx1, cy0], [cx1, cy1]), face([cx1, cy1], [cx0, cy1]), face([cx0, cy1], [cx0, cy0])]
-    faces.forEach((f, k) => {
-      // Clock dial: a pale disc in a dark ring.
-      f.disc(win, h, 24.2, 1.25, 0.06, detail ? 20 : 14)
-      f.disc(trim, h, 24.2, 1.05, 0.12, detail ? 20 : 14)
+    for (const [ex, ey] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) turnedSquare(tuff, x + ex * (h - 0.4), y + ey * (h - 0.4), [[0.42, 27.5], [0.42, 28.1], [0.15, 28.45]])
+    const F = (r: number) => [face([x - r, y - r], [x + r, y - r]), face([x + r, y - r], [x + r, y + r]), face([x + r, y + r], [x - r, y + r]), face([x - r, y + r], [x - r, y - r])]
+    const clock = F(H(22) + 0.12)
+    clock.forEach((f) => {
+      const c = f.L / 2
+      f.disc(dark, c, 24.0, 1.4, 0.06, detail ? 28 : 14)
+      f.disc(trim, c, 24.0, 1.28, 0.12, detail ? 28 : 14)
       if (detail) {
-        f.panel(win, h, 0.12, 24.2, 25.0, 0.18)
-        f.panel(win, h + 0.25, 0.5, 24.15, 24.27, 0.18)
-        // Corbel band under the clock stage and slit windows.
-        for (let i = 0; i < 5; i++) f.slab(tower, 0.7 + i * (f.L - 1.4) / 4 - 0.25, 0.7 + i * (f.L - 1.4) / 4 + 0.25, 13.4, 14.4, 0.25)
-        f.slab(tower, 0.2, f.L - 0.2, 14.4, 14.8, 0.3)
-        f.panel(win, h, 0.7, 16.0, 17.6)
-      } else f.slab(tower, 0.2, f.L - 0.2, 13.6, 14.6, 0.25)
-      f.arch(win, h, 0.8, 9.0, 9.8, 0.06, 6)
-      if (k === 0) {
-        // The tide gauge, halfway up the river face.
-        f.panel(win, h, 1.9, 19.7, 21.9, 0.06)
-        f.panel(trim, h, 1.5, 19.95, 21.65, 0.12)
-        if (detail) for (const z of [20.5, 21.1]) f.panel(win, h, 1.5, z, z + 0.08, 0.18)
-      }
-      if (k === 2) f.arch(win, h, 1.8, 0.05, 2.0)
+        for (let i = 0; i < 12; i++) {
+          const t = Math.PI * i / 6, u: XZ = [Math.sin(t), Math.cos(t)], w = 0.05
+          poly(dark, [[0.92, -w], [0.92, w], [1.18, w], [1.18, -w]].map(([r, e]) => f.P(c + u[0] * r + u[1] * e, 24.0 + u[1] * r - u[0] * e, 0.18)), f.N)
+        }
+        for (const [t, l, w] of [[0.35, 0.95, 0.05], [-1.9, 0.62, 0.07]]) { const u: XZ = [Math.sin(t), Math.cos(t)]; poly(dark, [[-0.15, -w], [-0.15, w], [l, w], [l, -w]].map(([r, e]) => f.P(c + u[0] * r + u[1] * e, 24.0 + u[1] * r - u[0] * e, 0.24)), f.N) }
+      } else { f.panel(dark, c, 0.1, 24.0, 24.95, 0.18); f.panel(dark, c + 0.3, 0.6, 23.95, 24.05, 0.18) }
     })
-    // The octagonal lantern and the pointed copper cap.
-    turned(tower, x, y, [[1.95, 27.5], [1.95, 30.1]], 8)
-    const nl = 8
-    for (let i = 0; i < nl; i++) {
-      const a = i * 2 * Math.PI / nl, c: XY = [x + 1.862 * Math.cos(a), y + 1.862 * Math.sin(a)], t: XY = [-Math.sin(a), Math.cos(a)]
-      poly(win, [[c[0] - t[0] * 0.35, c[1] - t[1] * 0.35, 28.1], [c[0] + t[0] * 0.35, c[1] + t[1] * 0.35, 28.1], [c[0] + t[0] * 0.35, c[1] + t[1] * 0.35, 29.6], [c[0] - t[0] * 0.35, c[1] - t[1] * 0.35, 29.6]], [Math.cos(a), Math.sin(a), 0])
+    // Every opening follows the shaft's lean: a panel between two heights, d metres off the wall.
+    const onShaft = (part: Part, k: number, s: number, w: number, z0: number, z1: number, d: number) => {
+      const Q = (e: number, z: number) => { const f = F(H(z))[k]; return f.P(f.L / 2 + s + e, z, d) }
+      poly(part, [Q(-w / 2, z0), Q(w / 2, z0), Q(w / 2, z1), Q(-w / 2, z1)], F(H(z0))[k].N)
     }
-    turned(trim, x, y, [[1.95, 30.1], [2.3, 30.3], [2.3, 30.55]], 8)
-    turned(cop, x, y, [[2.3, 30.55], [1.6, 31.6], [0.9, 33.1], [0.2, 34.7]], 8)
-    turned(cop, x, y, [[0.2, 34.7], [0.32, 35.0], [0.08, 35.6]], 6)
+    for (const k of [0, 1, 2, 3]) {
+      // The three louvre openings between stout colonettes over the hall's roof line.
+      for (const e of [-1, 0, 1]) onShaft(dark, k, e * 1.15, 0.75, 11.6, 13.6, 0.06)
+      if (detail) for (const e of [-1, 1]) { onShaft(tuff, k, e * 0.575, 0.3, 11.6, 13.6, 0.18); onShaft(tuff, k, e * 0.575, 0.42, 13.3, 13.6, 0.24) }
+      const gauge = k === 0 || k === 2
+      if (gauge) {
+        // The tide gauge: a dark frame, white fields, dark figures' lines.
+        onShaft(dark, k, 0.3, 1.9, 17.0, 20.0, 0.06)
+        onShaft(trim, k, 0.3, 1.5, 17.25, 19.75, 0.12)
+        for (const z of detail ? [18.05, 18.9] : [18.5]) onShaft(dark, k, 0.3, 1.5, z, z + 0.08, 0.18)
+        if (k === 2) onShaft(dark, k, 0.3, 0.45, 21.0, 21.9, 0.06)
+      } else { onShaft(trim, k, 0.2, 0.75, 17.3, 19.0, 0.06); onShaft(win, k, 0.2, 0.55, 17.4, 18.9, 0.12) }
+    }
+    // The oval window between two squat columns on the free east, north and south faces.
+    for (const k of [0, 1, 2]) {
+      const f = F(h)[k], c = f.L / 2, n = detail ? 20 : 10
+      const oval = (part: Part, a: number, b: number, d: number) => poly(part, Array.from({ length: n }, (_, i) => f.P(c + a * Math.cos(2 * Math.PI * i / n), 5.9 + b * Math.sin(2 * Math.PI * i / n), d)), f.N)
+      if (k !== 2) { oval(trim, 0.6, 1.2, 0.06); oval(win, 0.48, 1.08, 0.12); if (detail) { f.panel(trim, c, 0.05, 4.85, 6.95, 0.18); for (const z of [5.4, 6.4]) f.panel(trim, c, 0.9, z - 0.025, z + 0.025, 0.24) } }
+      if (k !== 2) for (const e of [-1, 1]) {
+        const q = f.P(c + e * 1.9, 0, 0.35)
+        turnedSquare(tuff, q[0], q[1], [[0.02, 1.9], [0.62, 3.1], [0.62, 4.3]])
+        turned(tuff, q[0], q[1], [[0.42, 4.3], [0.36, 6.6]], detail ? 10 : 6)
+        turnedSquare(tuff, q[0], q[1], [[0.3, 6.6], [0.6, 6.6], [0.6, 7.2]])
+      }
+    }
+    // The street door and the plinth's dark foot.
+    { const f = F(h + 0.45)[2]; f.slab(dark, 0, f.L / 2 - 0.65, 0, 1.0, 0.06); f.slab(dark, f.L / 2 + 0.65, f.L, 0, 1.0, 0.06); f.panel(dark, f.L / 2, 1.1, 0.05, 2.4, 0.06) }
+    // The lantern and the pointed copper cap with its ball finial.
+    const m = detail ? 16 : 8
+    turned(tuff, x, y, [[2.1, 27.5], [2.1, 27.9], [1.85, 27.95], [1.85, 30.1], [2.25, 30.35], [2.25, 30.6]], m)
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4, r = 1.85 * Math.cos(Math.PI / m) + 0.06, c: XY = [x + r * Math.cos(a), y + r * Math.sin(a)], w = detail ? 0.3 : 0.42, t: XY = [-Math.sin(a) * w, Math.cos(a) * w]
+      poly(dark, [[c[0] - t[0], c[1] - t[1], 28.2], [c[0] + t[0], c[1] + t[1], 28.2], [c[0] + t[0], c[1] + t[1], 29.8], [c[0] - t[0], c[1] - t[1], 29.8]], [Math.cos(a), Math.sin(a), 0])
+    }
+    turned(cop, x, y, [[2.4, 30.6], [2.3, 31.0], [1.55, 32.3], [0.85, 33.6], [0.3, 34.6], [0.22, 34.9]], m)
+    { const r = 2.4, R0 = ringAt(x, y, r, 30.6, m); cop.cap(R0, false) }
+    turned(tuff, x, y, [[0.22, 34.9], [0.45, 35.15], [0.45, 35.4], [0.2, 35.6]], 8)
   }
 
-  // ===== Stair houses and the west hall on the terrace ======================
+  // ===== The restaurant hall between the west gateway's pylons ==============
   {
-    // West group (OSM 697589996, 697589999, 697590000) and the hall behind it (697590001).
-    for (const [a, b, yc] of [[-78.7, -63.2, 0], [40.8, 56.3, 0]] as [number, number, number][]) {
-      const y0 = 5.5, y1 = 8.9, m0 = a + 3.6, m1 = b - 3.6
-      for (const [p, q] of [[a, m0], [m1, b]]) {
-        box(tuff, p, q, y0, y1, TERR, TERR + 2.6)
-        hip(cop, p - 0.2, q + 0.2, y0 - 0.2, y1 + 0.2, TERR + 2.6, TERR + 4.2, 0)
-      }
-      box(tuff, m0, m1, y0 + 0.2, y1 - 0.2, TERR, TERR + 2.0)
-      // A barrel roof across the middle house.
-      const n = detail ? 8 : 5
-      for (let i = 0; i < n; i++) {
-        const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n, r = (y1 - y0) / 2, yc2 = (y0 + y1) / 2
-        poly(cop, [[m0, yc2 - r * Math.cos(a0), TERR + 2.0 + 0.9 * Math.sin(a0)], [m1, yc2 - r * Math.cos(a0), TERR + 2.0 + 0.9 * Math.sin(a0)],
-          [m1, yc2 - r * Math.cos(a1), TERR + 2.0 + 0.9 * Math.sin(a1)], [m0, yc2 - r * Math.cos(a1), TERR + 2.0 + 0.9 * Math.sin(a1)]], [0, -Math.cos((a0 + a1) / 2), Math.sin((a0 + a1) / 2)])
-      }
-      for (const xx of [m0, m1]) {
-        const pts: V3[] = []
-        for (let i = 0; i <= n; i++) { const t = Math.PI * i / n; pts.push([xx, (y0 + y1) / 2 - (y1 - y0) / 2 * Math.cos(t), TERR + 2.0 + 0.9 * Math.sin(t)]) }
-        poly(tuff, pts, [xx === m0 ? -1 : 1, 0, 0])
-      }
-      if (detail) for (const xx of [a + 1.8, b - 1.8]) { poly(win, [[xx - 0.6, y0 - 0.06, TERR + 0.2], [xx + 0.6, y0 - 0.06, TERR + 0.2], [xx + 0.6, y0 - 0.06, TERR + 2.1], [xx - 0.6, y0 - 0.06, TERR + 2.1]], [0, -1, 0]) }
-      void yc
+    const g: XY[] = [[-78.4, -1.2], [-64.8, -2.0], [-63.8, 5.0], [-78.4, 5.0]]
+    walls(dark, g, TERR, 10.6)
+    for (const i of [0, 1, 3]) { // (the fourth side backs on to the stair houses)
+      const f = face(g[i], g[(i + 1) % 4]), n = Math.max(1, Math.round(f.L / (detail ? 1.5 : 4))), st = f.L / n
+      for (let k = 0; k < n; k++) f.panel(win, st * (k + 0.5), st - 0.14, TERR + 0.3, 10.2)
     }
-    // The west hall's brown roof between the gateway's pylons.
-    box(tuff, -78.6, -64.4, -1.6, 5.3, TERR, TERR + 1.1)
-    hip(brown, -78.9, -64.1, -1.9, 5.5, TERR + 1.1, TERR + 3.3, 0.6)
+    hip(brown, -78.8, -63.6, -2.3, 5.35, 10.6, 11.7, 1.4)
   }
 
-  return { tuff, trim, cop, brown, win, tower }
+  return { tuff, trim, cop, brown, win, dark }
 }
 
-// Colours sampled from the Steinwerder, Steven Lek and 2026 photos (olive grey-brown
-// tuff, the tower's weathered darker), pulled up to palette lightness only.
-const tuffMat: MaterialSpec = finish('lb-tuff', 0x9c8d72)
+// Colours sampled from the Steinwerder, Steven Lek and 2026 photos (olive
+// grey-brown tuff, one stone from the hall to the tower), pulled up to palette
+// lightness only.
+const tuffMat: MaterialSpec = finish('lb-tuff', 0xa39374)
 for (const detail of [false, true]) {
   const m = build(detail)
   const parts = [
     { part: m.tuff, material: tuffMat },
-    { part: m.tower, material: finish('lb-tower-stone', 0x7f7260) },
-    { part: m.trim, material: { ...PALETTE.trim, color: 0xd6cbb6 } },
+    { part: m.trim, material: { ...PALETTE.trim, color: 0xe6e1d5 } },
     { part: m.cop, material: finish('lb-copper', 0x8ab9a1) },
     { part: m.brown, material: finish('lb-roof', 0x80766e) },
+    { part: m.dark, material: finish('lb-bronze', 0x595049) },
     { part: m.win, material: { ...PALETTE.window, color: 0x3d4650 } },
   ]
   const name = detail ? 'hamburg-landungsbruecken.detail' : 'hamburg-landungsbruecken'
