@@ -1,0 +1,141 @@
+{
+  "id": "dresden-kristallpalast",
+  "file": "models/dresden-kristallpalast.glb",
+  "detail": "models/dresden-kristallpalast.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-kristallpalast.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The Ufa-Kristallpalast in Dresden, a cinema of 1998 by Coop Himmelb(l)au with a leaning, faceted glass foyer set against two raw concrete blocks behind folded screens of metal mesh.",
+  "tags": [
+    "cinema",
+    "deconstructivist",
+    "glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Blick von Mosczinskystraße 10 Dresden 2020-11 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_von_Mosczinskystra%C3%9Fe_10_Dresden_2020-11_01.jpg",
+      "author": "Hgzh",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden - Ufa-Kristallpalast.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Ufa-Kristallpalast.jpg",
+      "author": "Fred Romero",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Dresden-UFA-Kristallpalast-sued1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-UFA-Kristallpalast-sued1.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Dresden, St. Petersburger Straße 24a, UFA-Kristallpalast, 17.6.2.40-060627.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_St._Petersburger_Stra%C3%9Fe_24a,_UFA-Kristallpalast,_17.6.2.40-060627.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kristallpalast Dresden 2020-11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kristallpalast_Dresden_2020-11.jpg",
+      "author": "Hgzh",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kristallpalast1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kristallpalast1.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kristallpalast2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kristallpalast2.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kristallpalast3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kristallpalast3.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kristallpalast4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kristallpalast4.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2016-06-13 Ufa-Kristallpalast by DCB.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2016-06-13_Ufa-Kristallpalast_by_DCB.jpg",
+      "author": "DCB",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "2014-10-06-UFA-Kino-Dresden-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2014-10-06-UFA-Kino-Dresden-2.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-Kristallpalast-nigh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Kristallpalast-nigh.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "DD-Kristallpalast-night-pano.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Kristallpalast-night-pano.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20061118115DR Dresden Ufa-Kino Kristallpalast.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20061118115DR_Dresden_Ufa-Kino_Kristallpalast.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Luftbild Dresden-Altstadt 12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Dresden-Altstadt_12.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Panoramax street photos of St. Petersburger Straße, 2022 and 2025",
+      "url": "https://api.panoramax.xyz/#focus=map&map=18/51.0441/13.7381",
+      "author": "Robot8A, thetornado76",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 379553581",
+      "url": "https://www.openstreetmap.org/way/379553581",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}
