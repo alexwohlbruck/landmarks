@@ -254,14 +254,14 @@ function balcony(wall: Part, rail: Part, r: XY[], front: number[], z: number, de
     face(wall, [P(0, z, -t), P(L, z, -t), P(L, z + PAR1, -t), P(0, z + PAR1, -t)], [-m[0], -m[1], 0])
     // the handrail over the parapet
     const z0 = z + PAR1 + 0.16, z1 = z0 + 0.07
-    face(rail, [P(0, z0, -0.02), P(L, z0, -0.02), P(L, z1, -0.02), P(0, z1, -0.02)], [m[0], m[1], 0])
+    face(rail, [P(0, z0, -0.05), P(L, z0, -0.05), P(L, z1, -0.05), P(0, z1, -0.05)], [m[0], m[1], 0])
     face(rail, [P(0, z0, -0.1), P(L, z0, -0.1), P(L, z1, -0.1), P(0, z1, -0.1)], [-m[0], -m[1], 0])
-    for (const [zr, up] of [[z1, 1], [z0, -1]]) face(rail, [P(0, zr, -0.02), P(L, zr, -0.02), P(L, zr, -0.1), P(0, zr, -0.1)], [0, 0, up])
+    for (const [zr, up] of [[z1, 1], [z0, -1]]) face(rail, [P(0, zr, -0.05), P(L, zr, -0.05), P(L, zr, -0.1), P(0, zr, -0.1)], [0, 0, up])
     // both closed at their ends
     for (const [s, e] of [[0, -1], [L, 1]]) {
       const out: V3 = [((b[0] - a[0]) * e) / L, ((b[1] - a[1]) * e) / L, 0]
       face(wall, [P(s, z, 0), P(s, z, -t), P(s, z + PAR1, -t), P(s, z + PAR1, 0)], out)
-      face(rail, [P(s, z0, -0.02), P(s, z0, -0.1), P(s, z1, -0.1), P(s, z1, -0.02)], out)
+      face(rail, [P(s, z0, -0.05), P(s, z0, -0.1), P(s, z1, -0.1), P(s, z1, -0.05)], out)
     }
   }
 }

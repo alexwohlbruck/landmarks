@@ -131,7 +131,7 @@
  *    model), the spandrel ornament over the arches, window glazing bars,
  *    the flagpole, the lettering and griffin over the entrance.
  */
-import { closeBacks, roomFor } from './close-backs'
+import { closeUp, roomFor } from './close-backs'
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { cap, inset, rect, triangulate, walls, type XY } from './chi-aon-center'
@@ -318,7 +318,7 @@ export async function saveLods(id: string, name: string, low: Layer[], detail: L
   for (const [file, layers, maxT, maxB] of out) {
     const used = layers.filter((l) => l.part.triangles > 0)
     let tris = used.reduce((s, l) => s + l.part.triangles, 0)
-    tris += closeBacks(used, roomFor(tris, maxT, writeGlb(name, used, { license: 'CC0-1.0', ...extras }).length, maxB))
+    tris += closeUp(used, roomFor(tris, maxT, writeGlb(name, used, { license: 'CC0-1.0', ...extras }).length, maxB))
     if (tris > maxT) throw new Error(`${file}: ${tris} triangles, over ${maxT}`)
     if (used.length > 6) throw new Error(`${file}: ${used.length} materials`)
     const glb = writeGlb(name, used, { license: 'CC0-1.0', ...extras })

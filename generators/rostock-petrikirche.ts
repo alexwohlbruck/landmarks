@@ -133,7 +133,7 @@
  * brick, copper and white panels carry _FLOODLIGHT. The windows are
  * `window` and glow.
  */
-import { closeBacks, roomFor } from './close-backs'
+import { closeUp, roomFor } from './close-backs'
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
@@ -849,7 +849,7 @@ function ball(p: Part, x: number, y: number, z: number, r: number, n: number) {
 async function writeModel(file: string, parts: Mat[], maxTris: number, maxBytes: number) {
   const used = parts.filter(({ part }) => part.triangles)
   let tris = used.reduce((t, { part }) => t + part.triangles, 0)
-  tris += closeBacks(used, roomFor(tris, maxTris, writeGlb('St. Petri, Rostock', used).length, maxBytes))
+  tris += closeUp(used, roomFor(tris, maxTris, writeGlb('St. Petri, Rostock', used).length, maxBytes))
   if (used.length > 6) throw new Error(`${file}: ${used.length} materials`)
   if (tris > maxTris) throw new Error(`${file}: ${tris} triangles, over ${maxTris}`)
   const glb = writeGlb('St. Petri, Rostock', used, {

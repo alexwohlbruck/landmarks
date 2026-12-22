@@ -108,7 +108,7 @@
  * Exports a small kit (faces, row-profile slabs, arches, lofts) that
  * generators/rostock-kroepeliner-tor.ts uses too.
  */
-import { closeBacks, roomFor } from './close-backs'
+import { closeUp, roomFor } from './close-backs'
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
@@ -476,7 +476,7 @@ export function closedBox(p: Part, f: Face, u0: number, u1: number, z0: number, 
 export async function writeModel(name: string, file: string, parts: Mat[], maxTris: number, maxBytes: number, source: string) {
   const used = parts.filter(({ part }) => part.triangles)
   let tris = used.reduce((t, { part }) => t + part.triangles, 0)
-  tris += closeBacks(used, roomFor(tris, maxTris, writeGlb(name, used).length, maxBytes))
+  tris += closeUp(used, roomFor(tris, maxTris, writeGlb(name, used).length, maxBytes))
   if (used.length > 6) throw new Error(`${file}: ${used.length} materials`)
   if (tris > maxTris) throw new Error(`${file}: ${tris} triangles, over ${maxTris}`)
   const glb = writeGlb(name, used, { license: 'CC0-1.0', source, frame: 'Y up, -Z north, +X east, metres; origin at ground anchor' })

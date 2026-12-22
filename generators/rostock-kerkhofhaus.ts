@@ -99,7 +99,7 @@
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { cap, walls, type XY } from './chi-aon-center'
-import { along, archOn, discOn, face, rectOn } from './phl-independence-hall'
+import { along, face } from './phl-independence-hall'
 import { wallSlab } from './amsterdam-westerkerk'
 import { saveLods, slabOn } from './rostock-rathaus'
 import type { MaterialSpec } from './mesh'
@@ -140,9 +140,8 @@ function build(detail: boolean): Layer[] {
     // its windows (estimated past the first bay): two storeys, three bays
     for (const s of [2.6, 5.6, 8.6]) {
       for (const [z0, z1] of [[GW + 1.3, GW + 3.6], [GW + 4.8, GW + 6.9]] as [number, number][]) {
-        rectOn(glaze, SW, SE, s, 0.62, z0 - 0.12, z1 + 0.12, 0.06)
-        if (detail) for (const d of [-0.27, 0.27]) rectOn(win, SW, SE, s + d, 0.22, z0, z1, 0.12)
-        else rectOn(win, SW, SE, s, 0.52, z0, z1, 0.12)
+        frameOn(glaze, win, SW, SE, box(s, 0.62, z0 - 0.12, z1 + 0.12), box(s, 0.52, z0, z1), 0.05, 0.13)
+        if (detail) rectOn(glaze, SW, SE, s, 0.045, z0, z1, 0.12)
       }
     }
   }
@@ -221,22 +220,23 @@ function build(detail: boolean): Layer[] {
     const a = RODS[i], c = C + (a + b) / 2, hw = (b - a) / 2 - 0.07, k = Math.abs(i - 2)
     const apex = GW + STEPS[4 - k][1] - (k ? 0.72 : 0.62), zs = apex - hw
     const lancet = k ? apex - 0.84 : GW + 14.6, lw = hw / 2 - 0.09
-    archBand(glaze, NW, SW, c, hw, hw - 0.12, FOOT, zs, 0.06, seg)
+    archBand(glaze, NW, SW, c, hw, hw - 0.12, FOOT, zs, 0.12, seg)
     if (!detail) {
       archOn(roof, NW, SW, c, hw - 0.17, FOOT, lancet - hw + 0.17, 0.06, seg)
       discOn(light, NW, SW, c, zs + 0.12, 0.26, 0.12, 8)
-      for (let r = 0; r < 3 - k; r++) rectOn(win, NW, SW, c, 0.34, GW + rows[r][0], GW + rows[r][1], 0.12)
+      for (let r = 0; r < 3 - k; r++) frameOn(glaze, win, NW, SW, box(c, 0.42, GW + rows[r][0] - 0.06, GW + rows[r][1] + 0.06), box(c, 0.34, GW + rows[r][0], GW + rows[r][1]), 0.11, 0.16)
       return
     }
     for (const d of [-1, 1]) {
       const s = c + d * (lw + 0.05)
       archOn(roof, NW, SW, s, lw, FOOT, lancet - lw, 0.06, 6)
       for (let r = 0; r < 3 - k; r++) {
-        archOn(win, NW, SW, s, lw - 0.03, GW + rows[r][0], GW + rows[r][1] - lw + 0.03, 0.12, 6)
-        rectOn(glaze, NW, SW, s, lw - 0.03, GW + (rows[r][0] + rows[r][1]) / 2 - 0.03, GW + (rows[r][0] + rows[r][1]) / 2 + 0.03, 0.18)
+        const w0 = GW + rows[r][0], w1 = GW + rows[r][1] - lw + 0.03, wm = GW + (rows[r][0] + rows[r][1]) / 2
+        frameOn(glaze, win, NW, SW, arch(s, lw, w0 - 0.03, w1, 6), arch(s, lw - 0.05, w0 + 0.02, w1, 6), 0.11, 0.16)
+        rectOn(glaze, NW, SW, s, lw - 0.03, wm - 0.03, wm + 0.03, 0.155)
       }
     }
-    slabOn(glaze, NW, SW, c - 0.05, c + 0.05, FOOT, lancet - lw, 0.16)
+    slabOn(glaze, NW, SW, c - 0.05, c + 0.05, FOOT, lancet - lw, 0.2)
     if (k) roundel(c, zs + 0.12, 0.27, false)
     else {
       // the crucifix in the head of the middle field
@@ -252,7 +252,7 @@ function build(detail: boolean): Layer[] {
   // the small blind niches under the lowest steps
   for (const sg of [-1, 1]) {
     archOn(roof, NW, SW, C + sg * 4.18, 0.25, FOOT, GW + 9.7, 0.06, seg)
-    archBand(glaze, NW, SW, C + sg * 4.18, 0.36, 0.25, FOOT, GW + 9.7, 0.06, seg)
+    archBand(glaze, NW, SW, C + sg * 4.18, 0.36, 0.25, FOOT, GW + 9.7, 0.12, seg)
     if (detail) discOn(light, NW, SW, C + sg * 4.18, GW + 9.55, 0.15, 0.12, 8)
   }
   // pale ceramic plates up the outer edge of each step and along under its coping
@@ -260,14 +260,14 @@ function build(detail: boolean): Layer[] {
     const z0 = i === 2 ? FOOT : GW + STEPS[i - 1][1] + 0.34, z1 = GW + STEPS[i][1] - 0.08, zh = z1 - 0.24
     const inner = i < 4 ? STEPS[i + 1][0] + 0.03 : 0
     for (const sg of [-1, 1]) {
-      const R = (a: number, b: number, za: number, zb: number, p: Part, out: number) => slabOn(p, NW, SW, C + (sg * (a + b)) / 2 - (b - a) / 2, C + (sg * (a + b)) / 2 + (b - a) / 2, za, zb, out)
+      const R = (a: number, b: number, za: number, zb: number, p: Part, out: number, from = 0) => slabOn(p, NW, SW, C + (sg * (a + b)) / 2 - (b - a) / 2, C + (sg * (a + b)) / 2 + (b - a) / 2, za, zb, out, from, true, true, false)
       R(d0, d1, z0, zh, light, 0.06)
       R(inner, d1, zh, z1, light, 0.06)
       if (!detail) continue
       // joints between the plates
       const n = Math.round((zh - z0) / 0.36), m = Math.round((d1 - inner) / 0.3)
-      for (let j = 1; j <= n; j++) { const z = z0 + ((zh - z0) * j) / n; R(d0, d1, z - 0.03, z + 0.03, glaze, 0.12) }
-      for (let j = 1; j < m; j++) { const q = inner + ((d1 - inner) * j) / m; R(q - 0.03, q + 0.03, zh, z1, glaze, 0.12) }
+      for (let j = 1; j <= n; j++) { const z = z0 + ((zh - z0) * j) / n; R(d0, d1, z - 0.03, z + 0.03, glaze, 0.12, 0.06) }
+      for (let j = 1; j < m; j++) { const q = inner + ((d1 - inner) * j) / m; R(q - 0.03, q + 0.03, zh, z1, glaze, 0.12, 0.06) }
     }
   }
 
@@ -277,31 +277,27 @@ function build(detail: boolean): Layer[] {
   slabOn(plaster, NW, SW, C - 3.4, C + 3.4, GW + 8.6, FOOT, 0.12)
   if (detail) for (let i = 0; i < 16; i++) {
     const s = C - 4.85 + (9.7 * (i + 0.5)) / 16
-    discOn(glaze, NW, SW, s, GW + 8.3, 0.21, 0.16, 10)
-    discOn(light, NW, SW, s, GW + 8.3, 0.11, 0.22, 6)
+    button(NW, SW, s, GW + 8.3, [[glaze, 0.21], [light, 0.11]], 0.15, 10)
   }
 
   /** A ceramic roundel; `petals` sets it in a ring of radiating bricks. */
   function roundel(s: number, z: number, r: number, petals: boolean) {
     if (petals) {
-      const { P, n } = along(NW, SW), N: V3 = [n[0], n[1], 0], m = 14
-      const q = (a: number, l: number) => P(s + l * Math.cos(a), z + l * Math.sin(a), 0.06)
-      for (let i = 0; i < m; i++) { const a = ((i - 0.3) / m) * 2 * Math.PI, b = ((i + 0.3) / m) * 2 * Math.PI; face(light, [q(a, r - 0.03), q(a, r + 0.13), q(b, r + 0.13), q(b, r - 0.03)], N) }
+      const m = 14
+      for (let i = 0; i < m; i++) { const a = ((i - 0.3) / m) * 2 * Math.PI, b = ((i + 0.3) / m) * 2 * Math.PI; solidOn(light, NW, SW, [[a, r - 0.03], [a, r + 0.13], [b, r + 0.13], [b, r - 0.03]].map(([w, l]) => [s + l * Math.cos(w), z + l * Math.sin(w)] as XY), 0.06) }
     }
-    discOn(glaze, NW, SW, s, z, r, 0.12, 14)
-    discOn(light, NW, SW, s, z, r - 0.07, 0.18, 12)
-    discOn(glaze, NW, SW, s, z, (r - 0.07) * 0.42, 0.24, 6)
+    button(NW, SW, s, z, [[glaze, r], [light, r - 0.07], [glaze, (r - 0.07) * 0.42]], petals ? 0.1 : 0.07, 12)
   }
 
   // ---- upper floor: three pairs of round-arched windows under hood arches
   for (const c of [2.52, 5.24, 8.03]) {
     archBand(glaze, NW, SW, c, 1.1, 0.98, GW + 6.58, GW + 6.85, 0.06, detail ? 14 : 8)
     for (const d of [-0.42, 0.42]) {
-      archOn(glaze, NW, SW, c + d, 0.36, GW + 5.6, GW + 6.86, 0.06, detail ? 8 : 6)
-      archOn(win, NW, SW, c + d, 0.29, GW + 5.68, GW + 6.86, 0.12, detail ? 8 : 6)
+      const m = detail ? 8 : 6
+      frameOn(glaze, win, NW, SW, arch(c + d, 0.36, GW + 5.6, GW + 6.86, m), arch(c + d, 0.29, GW + 5.68, GW + 6.86, m), 0.05, 0.13)
       if (detail) {
-        rectOn(glaze, NW, SW, c + d, 0.29, GW + 6.42, GW + 6.5, 0.18)
-        rectOn(glaze, NW, SW, c + d, 0.025, GW + 5.68, GW + 7.1, 0.18)
+        rectOn(glaze, NW, SW, c + d, 0.3, GW + 6.42, GW + 6.5, 0.12)
+        rectOn(glaze, NW, SW, c + d, 0.025, GW + 5.66, GW + 7.13, 0.115)
       }
     }
     if (detail) {
@@ -330,7 +326,7 @@ function build(detail: boolean): Layer[] {
     const pt = (r: number, k: number, out: number): V3 => P(c + r * Math.cos((k / pseg) * Math.PI), PS + r * Math.sin((k / pseg) * Math.PI), out)
     for (let i = 1; i < radii.length; i++) {
       const p = i % 2 ? brick : glaze, r = radii[i], d = -dr * i, d1 = i + 1 < radii.length ? d - dr : -0.5
-      archBand(p, NW, SW, c, radii[i - 1], r, 0, PS, d, pseg)
+      archBand(p, NW, SW, c, radii[i - 1], r, 0, PS, d, pseg, true)
       for (let k = 0; k < pseg; k++) {
         const m = ((k + 0.5) / pseg) * Math.PI, q = P(0, 0), u = P(1, 0)
         face(p, [pt(r, k, d), pt(r, k + 1, d), pt(r, k + 1, d1), pt(r, k, d1)], [-(u[0] - q[0]) * Math.cos(m), -(u[1] - q[1]) * Math.cos(m), -Math.sin(m)])
@@ -363,27 +359,25 @@ function build(detail: boolean): Layer[] {
       rectOn(light, NW, SW, c - 0.13, 0.06, GW + 4.62, GW + 4.72, 0.12)
     }
     for (const [cw, hw, z0, cols] of [[2.23, 1.13, 1.38, 4], [8.73, 0.92, 1.53, 3]]) {
-      rectOn(glaze, NW, SW, cw, hw, GW + z0 - 0.1, GW + 4.1, 0.06)
+      frameOn(glaze, win, NW, SW, box(cw, hw, GW + z0 - 0.1, GW + 4.1), box(cw, hw - 0.1, GW + z0, GW + 3.98), 0.05, 0.13)
       // the timber lintel, and the glazed relieving arch over it
       slabOn(roof, NW, SW, cw - hw - 0.14, cw + hw + 0.14, GW + 4.1, GW + 4.27, 0.14)
       segBand(glaze, cw, hw + 0.05, GW + 4.36, 0.42, 0.14, detail ? 10 : 5)
-      if (!detail) { rectOn(win, NW, SW, cw, hw - 0.12, GW + z0, GW + 3.95, 0.12); continue }
+      if (!detail) continue
+      // mullions, the transom, and the thin bars of each sash
       const w = (2 * hw - 0.16) / cols
-      for (let k = 0; k < cols; k++) {
-        const s = cw - hw + 0.08 + (k + 0.5) * w
-        for (const [a, b] of [[z0, 2.62], [2.76, 3.98]]) {
-          rectOn(win, NW, SW, s, w / 2 - 0.05, GW + a, GW + b, 0.12)
-          for (const q of [1 / 3, 2 / 3]) rectOn(glaze, NW, SW, s, w / 2 - 0.05, GW + a + (b - a) * q - 0.02, GW + a + (b - a) * q + 0.02, 0.18)
-        }
-      }
+      for (let k = 1; k < cols; k++) rectOn(glaze, NW, SW, cw - hw + 0.08 + k * w, 0.05, GW + z0, GW + 3.98, 0.12)
+      rectOn(glaze, NW, SW, cw, hw - 0.1, GW + 2.62, GW + 2.76, 0.125)
+      for (const [a, b] of [[z0, 2.62], [2.76, 3.98]]) for (const q of [1 / 3, 2 / 3]) rectOn(glaze, NW, SW, cw, hw - 0.1, GW + a + (b - a) * q - 0.02, GW + a + (b - a) * q + 0.02, 0.09)
     }
   }
 
   /** A flat segmental arch band: half-width hw at z, `rise` high, t thick. */
   function segBand(p: Part, c: number, hw: number, z: number, rise: number, t: number, n: number) {
-    const { P, n: m } = along(NW, SW), r = (hw * hw + rise * rise) / (2 * rise), a = Math.asin(hw / r), zc = z + rise - r
-    const q = (i: number, l: number) => { const b = -a + (2 * a * i) / n; return P(c + l * Math.sin(b), zc + l * Math.cos(b), 0.06) }
-    for (let i = 0; i < n; i++) face(p, [q(i, r), q(i + 1, r), q(i + 1, r + t), q(i, r + t)], [m[0], m[1], 0])
+    const r = (hw * hw + rise * rise) / (2 * rise), a = Math.asin(hw / r), zc = z + rise - r
+    const q = (i: number, l: number) => { const b = -a + (2 * a * i) / n; return [c + l * Math.sin(b), zc + l * Math.cos(b)] as XY }
+    const k = Array.from({ length: n + 1 }, (_, i) => i)
+    bandOn(p, NW, SW, k.map((i) => q(i, r + t)), k.map((i) => q(i, r)), 0.06, false)
   }
 
   return [
@@ -397,11 +391,73 @@ function build(detail: boolean): Layer[] {
 }
 
 /** A round-arched band on wall a→b between two half-widths: the arch ring from springline zs, and its jambs down to z0. */
-function archBand(p: Part, a: XY, b: XY, c: number, hwOut: number, hwIn: number, z0: number, zs: number, out: number, seg: number) {
-  const { P, n } = along(a, b), N: V3 = [n[0], n[1], 0]
-  const at = (hw: number, k: number): V3 => P(c + hw * Math.cos((k / seg) * Math.PI), zs + hw * Math.sin((k / seg) * Math.PI), out)
-  for (let k = 0; k < seg; k++) face(p, [at(hwIn, k), at(hwOut, k), at(hwOut, k + 1), at(hwIn, k + 1)], N)
-  if (zs > z0) for (const sg of [-1, 1]) rectOn(p, a, b, c + (sg * (hwOut + hwIn)) / 2, (hwOut - hwIn) / 2, z0, zs, out)
+function archBand(p: Part, a: XY, b: XY, c: number, hwOut: number, hwIn: number, z0: number, zs: number, out: number, seg: number, flat = false) {
+  const line = (hw: number) => {
+    const q = Array.from({ length: seg + 1 }, (_, k) => [c + hw * Math.cos((k / seg) * Math.PI), zs + hw * Math.sin((k / seg) * Math.PI)] as XY)
+    return zs > z0 ? [[c + hw, z0] as XY, ...q, [c - hw, z0] as XY] : q
+  }
+  bandOn(p, a, b, line(hwOut), line(hwIn), out, false, flat)
+}
+
+// ---- Shapes on a wall a→b, given as (s, z) outlines. Each has closed sides
+// back into what it stands on, so from a shallow angle nothing floats.
+/** Where the sides end: at the wall, or for the door's parts deep in the portal just behind the layer below. */
+const foot = (out: number) => (out > 0 ? 0 : out - 0.08)
+
+const box = (s: number, hw: number, z0: number, z1: number): XY[] => [[s - hw, z0], [s + hw, z0], [s + hw, z1], [s - hw, z1]]
+const arch = (s: number, hw: number, z0: number, zs: number, seg: number): XY[] =>
+  [[s - hw, z0], [s + hw, z0], ...Array.from({ length: seg + 1 }, (_, k) => [s + hw * Math.cos((k / seg) * Math.PI), zs + hw * Math.sin((k / seg) * Math.PI)] as XY)]
+const rectOn = (p: Part, a: XY, b: XY, s: number, hw: number, z0: number, z1: number, out: number) => solidOn(p, a, b, box(s, hw, z0, z1), out)
+const archOn = (p: Part, a: XY, b: XY, s: number, hw: number, z0: number, zs: number, out: number, seg: number) => solidOn(p, a, b, arch(s, hw, z0, zs, seg), out)
+const discOn = (p: Part, a: XY, b: XY, s: number, z: number, r: number, out: number, n: number) =>
+  solidOn(p, a, b, Array.from({ length: n }, (_, k) => [s + r * Math.cos((k / n) * 2 * Math.PI), z + r * Math.sin((k / n) * 2 * Math.PI)] as XY), out)
+
+/** The side of a shape along q0→q1, facing `f` times the right-hand side of that direction. */
+function side(p: Part, a: XY, b: XY, q0: XY, q1: XY, d0: number, d1: number, f: number) {
+  const { P, u } = along(a, b), ds = q1[0] - q0[0], dz = q1[1] - q0[1]
+  if (Math.hypot(ds, dz) < 1e-6 || (q0[1] <= 0 && q1[1] <= 0)) return // nothing on the ground
+  face(p, [P(q0[0], q0[1], d0), P(q1[0], q1[1], d0), P(q1[0], q1[1], d1), P(q0[0], q0[1], d1)], [f * dz * u[0], f * dz * u[1], -f * ds])
+}
+
+/** A convex shape (any winding) standing `out` from the wall. */
+function solidOn(p: Part, a: XY, b: XY, pts: XY[], out: number) {
+  const { P, n } = along(a, b), area = pts.reduce((t, q, i) => { const w = pts[(i + 1) % pts.length]; return t + q[0] * w[1] - w[0] * q[1] }, 0)
+  face(p, pts.map(([s, z]) => P(s, z, out)), [n[0], n[1], 0])
+  pts.forEach((q, i) => side(p, a, b, q, pts[(i + 1) % pts.length], foot(out), out, Math.sign(area)))
+}
+
+/** A band between two lines with as many points each, counter-clockwise; `ring` closes it, otherwise its ends get faces; `flat` leaves the sides away. */
+function bandOn(p: Part, a: XY, b: XY, outer: XY[], inner: XY[], out: number, ring: boolean, flat = false) {
+  const { P, n } = along(a, b), m = outer.length, N: V3 = [n[0], n[1], 0], turn = Math.sign(outer.reduce((t, q, i) => { const w = outer[(i + 1) % m]; return t + q[0] * w[1] - w[0] * q[1] }, 0))
+  for (let i = 0; i < (ring ? m : m - 1); i++) {
+    const j = (i + 1) % m, q = [inner[i], outer[i], outer[j], inner[j]]
+    if (Math.hypot(outer[i][0] - outer[j][0], outer[i][1] - outer[j][1]) < 1e-6) continue
+    face(p, q.map(([s, z]) => P(s, z, out)), N)
+    if (flat) continue
+    side(p, a, b, outer[i], outer[j], foot(out), out, turn)
+    side(p, a, b, inner[i], inner[j], foot(out), out, -turn)
+  }
+  if (!ring && !flat) { side(p, a, b, inner[0], outer[0], foot(out), out, turn); side(p, a, b, outer[m - 1], inner[m - 1], foot(out), out, turn) }
+}
+
+/** A round button of coloured rings, all in one plane, with one closed rim. */
+function button(a: XY, b: XY, s: number, z: number, rings: [Part, number][], out: number, n: number) {
+  const { P, n: m } = along(a, b), N: V3 = [m[0], m[1], 0]
+  const c = (r: number): XY[] => Array.from({ length: n }, (_, k) => [s + r * Math.cos((k / n) * 2 * Math.PI), z + r * Math.sin((k / n) * 2 * Math.PI)])
+  rings.forEach(([p, r], i) => {
+    const o = c(r)
+    if (i === 0) o.forEach((q, k) => side(p, a, b, q, o[(k + 1) % n], foot(out), out, 1))
+    if (i + 1 === rings.length) { face(p, o.map(([x, y]) => P(x, y, out)), N); return }
+    const l = c(rings[i + 1][1])
+    for (let k = 0; k < n; k++) { const j = (k + 1) % n; face(p, [l[k], o[k], o[j], l[j]].map(([x, y]) => P(x, y, out)), N) }
+  })
+}
+
+/** A window: the glass at `at`, its frame standing out to `out` round it. */
+function frameOn(frame: Part, glass: Part, a: XY, b: XY, outer: XY[], inner: XY[], at: number, out: number) {
+  const { P, n } = along(a, b)
+  bandOn(frame, a, b, outer, inner, out, true)
+  face(glass, inner.map(([s, z]) => P(s, z, at)), [n[0], n[1], 0])
 }
 
 function dedupe(r: XY[]): XY[] {

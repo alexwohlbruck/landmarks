@@ -129,8 +129,8 @@
  *   lights glow; logos and clock faces are lit in their own colours
  *   (_FLOODLIGHT). The south building glows only downstairs.
  */
-import { closeBacks } from './close-backs'
-import { Part, type V3, type MaterialSpec, cross, sub } from './mesh'
+import { closeUp, roomFor } from './close-backs'
+import { writeGlb, Part, type V3, type MaterialSpec, cross, sub } from './mesh'
 import { writeModel } from './london-buckingham-palace'
 import { PALETTE, finish } from './palette'
 import { Pen } from './lettering'
@@ -1074,7 +1074,8 @@ function build<K extends string>(name: string, id: string, origin: readonly [num
     const keys = Object.keys(materials) as K[], k = Object.fromEntries(keys.map((q) => [q, new Part()])) as Record<K, Part>
     draw(k, detail)
     const layers = keys.map((q) => ({ part: k[q], material: materials[q] }))
-    closeBacks(layers)
+    const used = layers.filter((l) => l.part.triangles > 0)
+    closeUp(used, roomFor(used.reduce((s, l) => s + l.part.triangles, 0), detail ? 40000 : 5000, writeGlb(name, used).length, detail ? 1_500_000 : 245_000))
     writeModel(name, id, layers, { bearing: 49, osm, height }, detail ? 40000 : 5000, detail ? `${id}.detail` : id)
   }
 }
