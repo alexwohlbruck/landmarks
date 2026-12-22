@@ -68,9 +68,12 @@
  *   turrets 21.8 with their caps to 24.2 (OSM tags 8; every photo shows the
  *   cap just under the upper frieze), the aisles' eave 13.5 (OSM's aisle
  *   part, 21.5 less 8) and their lean-to roofs to 17 under the clerestory,
- *   the apse's eave 23.6 and its roof's apex 30.8 (the "Chor" photo: the
- *   cone reaches nearly to the choir gable's apex), the side blocks by the
- *   apse (eave 9.5, hipped), every window and door.
+ *   the slates' lower edge at one level (22.9) round nave, transept, choir
+ *   and apse, the apse roof's apex 29.4, 2.2 m under the choir gable's (its
+ *   top stands at about three quarters of the gable's height in the "Chor"
+ *   and "Domsakristei" photos), the side blocks by the apse (eave 9.5,
+ *   hipped at 52 deg, windows 5.9-8.3 close under the eave), every window
+ *   and door.
  * - A camera fit of the near-frontal photo (John Samuel 02) put the upper
  *   frieze near 20 m, the telephotos near 25; the telephotos were preferred,
  *   so the west front's middle heights (rose, lower stages) are the least
@@ -109,12 +112,18 @@
  * - Nave and aisles (both): the clerestory with a pair of round-headed
  *   windows a bay, the lean-to aisle roofs, the aisles' two window rows
  *   (gallery basilica); detail: lisenes between the bays, the gallery course.
- * - The transept (both): gables with copings, the large roses (tracery in the
- *   detail model), two small lights in each gable, a window over the aisle
- *   roof on each side; detail: corner lisenes.
+ * - The transept (both): gables, the large roses (tracery in the
+ *   detail model), two small lights in each gable, windowless side walls with
+ *   a two-stage buttress each ("Domsakristei", "Chor" and "Kirchenschiff
+ *   Nordseite" photos); detail: corner lisenes, a slit in each gable.
+ * - Roof edges (both): no parapets. The slates pass over the gables as a thin
+ *   dark verge and end in a dark gutter, on a brick cornice in the detail
+ *   model. Only the choir's east gable shows brick between two roofs: a strip
+ *   over the lower apse roof, widest at the top and gone at the eaves.
  * - The choir and apse (both): the choir's east gable over the apse roof, the
  *   semicircular apse (a true half circle) with its sill course, five tall
- *   windows, the white blind-arcade band under the eaves and the half-cone
+ *   windows, a buttress on the choir wall on either side, the white
+ *   blind-arcade band under the eaves and the half-cone
  *   roof; the lean-to choir aisles and the hipped side blocks by the apse.
  * - Omitted: the Domsakristei and atrium of 2008 that wrap the south and east
  *   sides (a separate building in OSM, way/245072727), the neighbouring
@@ -122,12 +131,12 @@
  * - Night (planned; no licensed night photo was found): the towers and the
  *   west front floodlit, fading up the spires; the windows and roses glow.
  *
- * Ground: the map's terrain (Mapterhorn) under the outline rises about
- * 3.5 m from the west front (0 to 1 m) to the apse (3.5 to 4 m); the photos
- * show level ground round the church, so the model keeps level ground and
- * its lowest point at y = 0 (elevation 0). On the map the east end's base,
- * the apse's lower wall and the side blocks' lower windows stand that much
- * in the drawn ground.
+ * Ground: the map's terrain (Mapterhorn) under the outline rises from 0.3 m
+ * at the west front to 4.9 m on the north; the city's survey shows level
+ * ground round the church. The street datum stands LIFT = 1 m over y = 0,
+ * the smallest that clears every window on the high side; the walls run down
+ * to y = 0 in their brick and the portals get steps to the drawn ground,
+ * where the real ones are level with the square.
  *
  * Doubts: the north side is seen only at its west end; the north tower's
  * north-west and north-east gables and the side blocks' outer faces are not
@@ -160,7 +169,7 @@ const TROSE = 17.0 // the transept roses' centres
 const AE = 13.5, AT = 17.0 // the aisles' eave and the lean-to's top
 const NE = 23.6, RR = 31.6 // eave and ridge of nave, choir and transept
 const TB = 38.5, TG = 44.8, SP = 62.0, CROSS = 64.0 // tower cornice, gables, spire, cross
-const APE = 23.6, APX = 30.8 // apse eave and roof apex
+const APX = 29.4 // the apse roof's apex, 2.2 m under the choir gable's
 const ANE = 9.5 // side blocks' eave
 const TUE = 21.8, TUC = 24.2 // turrets: wall top, cap tip
 
@@ -168,6 +177,11 @@ const KN = (RR - NE) / NX // nave roof slope
 const KT = (RR - NE) / (TRY1 - TRYC) // transept roof slope
 const KG = (TG - TB) / TH // the tower gables' slope
 const KA = (AT - AE) / (AX - NX) // the aisles' lean-to
+const OV = 0.45, ZE = NE - OV * KN // the overhang, and the one level of the slates' lower edge round nave, transept, choir and apse
+const OT = (NE - ZE) / KT // the transept's overhang, which brings its edge to the same level
+const APE = 23.3 // the apse wall's top, under its roof
+const KS = 1.3, OS = 0.4 // the side blocks' roofs
+const LIFT = 1 // the street datum over y = 0 (see Ground)
 
 /** A roof plane h = c + gx x + gy y. */
 type Plane = { c: number; gx: number; gy: number }
@@ -181,6 +195,7 @@ function build(detail: boolean) {
   const gilt = new Part()
   const win = new Part()
   const seg = detail ? 16 : 12
+  const steps: (() => void)[] = [] // the portals' steps, built from y = 0 after the lift
 
   /** A planar polygon, wound to face `out`. */
   function poly(part: Part, q: V3[], out: V3) {
@@ -223,6 +238,34 @@ function build(detail: boolean) {
     ringCap(part, ring, g, h0, false)
   }
   const rect = (x0: number, x1: number, y0: number, y1: number): XY[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+  /** A box section (d0..d1 out of the wall, h0..h1) swept along a wall line, the outside on its right, mitred at the corners and closed at both ends. */
+  function run(part: Part, path0: XY[], d0: number, d1: number, h0: number, h1: number, mirror = false) {
+    const path = mirror ? path0.map(([x, y]): XY => [-x, y]).reverse() : path0
+    const nor = path.slice(0, -1).map((a, i): XY => { const b = path[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[1] - a[1]) / l, (a[0] - b[0]) / l] })
+    const at = (i: number, d: number): XY => {
+      const n = nor[Math.max(0, i - 1)], m = nor[Math.min(nor.length - 1, i)], k = d / (1 + n[0] * m[0] + n[1] * m[1])
+      return [path[i][0] + (n[0] + m[0]) * k, path[i][1] + (n[1] + m[1]) * k]
+    }
+    const V = ([x, y]: XY, h: number): V3 => [x, y, h]
+    for (let i = 0; i < path.length - 1; i++) {
+      const [a, b, c, e] = [at(i, d0), at(i + 1, d0), at(i + 1, d1), at(i, d1)], n = nor[i]
+      poly(part, [V(e, h0), V(c, h0), V(c, h1), V(e, h1)], [n[0], n[1], 0])
+      if (d0 > 0) poly(part, [V(a, h0), V(b, h0), V(b, h1), V(a, h1)], [-n[0], -n[1], 0])
+      poly(part, [V(a, h1), V(b, h1), V(c, h1), V(e, h1)], [0, 0, 1])
+      poly(part, [V(a, h0), V(b, h0), V(c, h0), V(e, h0)], [0, 0, -1])
+    }
+    for (const [i, sg] of [[0, 1], [path.length - 1, -1]]) {
+      const n = nor[Math.min(i, nor.length - 1)], [a, e] = [at(i, d0), at(i, d1)]
+      poly(part, [V(a, h0), V(e, h0), V(e, h1), V(a, h1)], [n[1] * sg, -n[0] * sg, 0])
+    }
+  }
+  /** An eave: a dark gutter on the slates' lower edge (level ze, overhang ov) and, in the detail model, the brick cornice under it. */
+  const eaves = (path: XY[], ze: number, ov: number, cornice: XY[] | null = path) => {
+    for (const mirror of [false, true]) {
+      run(slate, path, 0.2, ov + 0.11, ze - 0.2, ze + 0.03, mirror)
+      if (detail && cornice) run(brick, cornice, 0, 0.24, ze - 0.5, ze - 0.1, mirror)
+    }
+  }
   const ngon = (cx: number, cy: number, r: number, n: number, phase = 0): XY[] =>
     Array.from({ length: n }, (_, i) => [cx + r * Math.cos(phase + 2 * Math.PI * i / n), cy + r * Math.sin(phase + 2 * Math.PI * i / n)] as XY)
   /** Clip a convex polygon to f(p) <= 0, f linear. */
@@ -337,6 +380,10 @@ function build(detail: boolean) {
     }
     f.arched(win, s, w, h0, spring)
   }
+  /** Steps from a portal's sill at the street datum down to the drawn ground. */
+  const flight = (f: Face, s: number, w: number, d0: number) => {
+    for (let k = 0; k * 0.2 < LIFT - 0.25; k++) steps.push(() => f.solid(stone, [[s - w / 2, 0], [s + w / 2, 0], [s + w / 2, LIFT - 0.02 - 0.2 * k], [s - w / 2, LIFT - 0.02 - 0.2 * k]], d0 + 0.36 * k, d0 + 0.36 * (k + 1), [null, undefined, undefined, undefined]))
+  }
   /** A pale lozenge frieze along face f from s0 to s1: a stone band (low), a brick band with white lozenges (detail). */
   const lozenges = (f: Face, s0: number, s1: number, h0: number, h1: number, d: number) => {
     if (!detail) return
@@ -354,10 +401,20 @@ function build(detail: boolean) {
     }
   }
 
+  /** A buttress in two stages with sloped brick weatherings, under the eaves of transept and choir. */
+  const buttress = (f: Face, s: number) => {
+    const a = s - 0.45, b = s + 0.45, prof: XY[] = [[0.7, 0], [0.7, 18.7], [0.35, 19.3], [0.35, 21.5], [0, 22.1]] // depth, height
+    for (let i = 0; i < 4; i++) {
+      const [d0, h0] = prof[i], [d1, h1] = prof[i + 1]
+      poly(brick, [f.P(a, h0, d0), f.P(b, h0, d0), f.P(b, h1, d1), f.P(a, h1, d1)], [f.N[0], f.N[1], 0.3])
+      for (const [e, sg] of [[a, -1], [b, 1]]) poly(brick, [f.P(e, h0, 0), f.P(e, h0, d0), f.P(e, h1, d1), f.P(e, h1, 0)], [f.t[0] * sg, f.t[1] * sg, 0])
+    }
+  }
+
   // ===== Nave, choir and aisles ================================================
   for (const sg of [-1, 1]) {
     // the clerestory walls (and the walls under the aisle roofs), the choir's walls
-    for (const [y0, y1] of [[TY1, TRY0], [TRY1, CHY - 0.6]]) {
+    for (const [y0, y1] of [[TY1, TRY0], [TRY1, CHY]]) {
       const a: XY = [sg * NX, sg > 0 ? y0 : y1], b: XY = [sg * NX, sg > 0 ? y1 : y0]
       poly(brick, [[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], NE], [a[0], a[1], NE]], [sg, 0, 0])
     }
@@ -366,11 +423,16 @@ function build(detail: boolean) {
       const a: XY = [sg * AX, sg > 0 ? y0 : y1], b: XY = [sg * AX, sg > 0 ? y1 : y0]
       poly(brick, [[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], AE], [a[0], a[1], AE]], [sg, 0, 0])
       const P: Plane = { c: AT + KA * NX, gx: -sg * KA, gy: 0 }
-      const xs = [sg * NX, sg * (AX + 0.45)].sort((p, q) => p - q)
-      roofPiece(slate, rect(xs[0], xs[1], y0, y1), P)
+      const xs = [sg * NX, sg * (AX + OV)].sort((p, q) => p - q)
+      if (y0 === TY1) roofPiece(slate, rect(xs[0], xs[1], y0, y1), P)
+      else {
+        // the choir aisles' roofs are hipped at the east end
+        const ke = (AT - AE) / 3.2, H: Plane = { c: AE + ke * ANY0, gx: 0, gy: -ke }, ye = ANY0 + (OV * KA) / ke
+        for (const [A, B] of [[P, H], [H, P]]) roofPiece(slate, clip(rect(xs[0], xs[1], y0, ye), (p) => ph(A, p) - ph(B, p)), A)
+      }
     }
     // the choir aisles' east ends
-    poly(brick, [[sg * NX, ANY0, 0], [sg * AX, ANY0, 0], [sg * AX, ANY0, AE], [sg * NX, ANY0, AT]], [0, 1, 0])
+    poly(brick, [[sg * NX, ANY0, 0], [sg * AX, ANY0, 0], [sg * AX, ANY0, AE], [sg * NX, ANY0, AE]], [0, 1, 0])
 
     // Aisle windows: four bays, two rows (the gallery basilica); a pair in the clerestory over each bay.
     const fa = sg > 0 ? face([AX, TY1], [AX, TRY0]) : face([-AX, TRY0], [-AX, TY1])
@@ -385,28 +447,27 @@ function build(detail: boolean) {
     }
     if (detail) {
       fa.block(brick, fa.L / 2, fa.L, F1, F1 + 0.3, 0.1) // the gallery's course
-      fa.block(brick, fa.L / 2, fa.L, AE - 0.45, AE - 0.05, 0.2) // the eave's cornice
-      fc.block(brick, fc.L / 2, fc.L, NE - 0.45, NE - 0.05, 0.2)
     }
     // the choir aisles: one window each, a window in the choir's wall over them
     const fca = sg > 0 ? face([AX, TRY1], [AX, ANY0]) : face([-AX, ANY0], [-AX, TRY1])
     opening(fca, fca.L / 2, 1.2, 9.5, 12.4)
     const fch = sg > 0 ? face([NX, TRY1], [NX, CHY - 0.6]) : face([-NX, CHY - 0.6], [-NX, TRY1])
-    opening(fch, fch.L / 2 - 0.4, 1.1, AT + 1.0, 21.5)
+    opening(fch, fch.L / 2 - (sg > 0 ? 0.4 : -0.4), 1.1, AT + 1.0, 21.5)
+    buttress(fch, sg > 0 ? fch.L - 0.45 : 0.45) // beside the apse
   }
   // The roof over nave, choir and transept: the nave's two planes and the transept's two, an upper envelope at the crossing.
   {
-    const o = 0.45
+    const o = OV
     const nW: Plane = { c: RR, gx: KN, gy: 0 }, nE: Plane = { c: RR, gx: -KN, gy: 0 }
     const tS: Plane = { c: RR - KT * TRYC, gx: 0, gy: KT }, tN: Plane = { c: RR + KT * TRYC, gx: 0, gy: -KT }
-    const ny0 = FY + 0.3, ny1 = CHY - 0.3, ty0 = TRY0 - o, ty1 = TRY1 + o
+    const ny0 = FY, ny1 = CHY, ty0 = TRY0 - OT, ty1 = TRY1 + OT
     for (const [P, x0, x1] of [[nW, -NX - o, 0], [nE, 0, NX + o]] as [Plane, number, number][]) {
       roofPiece(slate, rect(x0, x1, ny0, ty0), P)
       roofPiece(slate, rect(x0, x1, ty0, TRYC), P, [tS])
       roofPiece(slate, rect(x0, x1, TRYC, ty1), P, [tN])
       roofPiece(slate, rect(x0, x1, ty1, ny1), P)
     }
-    const tx0 = TRX - 0.3, nx = NX + o
+    const tx0 = TRX, nx = NX + o
     for (const [P, y0, y1] of [[tS, ty0, TRYC], [tN, TRYC, ty1]] as [Plane, number, number][]) {
       roofPiece(slate, rect(-tx0, -nx, y0, y1), P)
       roofPiece(slate, rect(-nx, 0, y0, y1), P, [nW])
@@ -414,11 +475,28 @@ function build(detail: boolean) {
       roofPiece(slate, rect(nx, tx0, y0, y1), P)
     }
   }
-  /** A gable wall standing above its roof: a brick block from `foot` to the apex, its copings 0.3 over the roof. */
-  const gable = (f: Face, s0: number, s1: number, foot: number, footRoof: number, apex: number, depth = 0.6, sides = true) => {
-    const c = 0.3, sm = (s0 + s1) / 2
-    const pts: XY[] = [[s0, foot], [s1, foot], [s1, footRoof + c], [sm, apex + c], [s0, footRoof + c]]
-    f.solid(brick, pts, -depth, 0, [null, sides ? undefined : null, slate, slate, sides ? undefined : null])
+  // The eaves: gutter and cornice in one run round transept, choir and apse, and along nave, aisles and choir aisles.
+  {
+    const n = detail ? 15 : 11, half: XY[] = []
+    for (let i = 0; 2 * i <= n; i++) { const u = Math.PI * i / n; half.push([APR * Math.cos(u), APY + APR * Math.sin(u)]) }
+    half.push([0, half[half.length - 1][1]])
+    const VG = 0.14 // the gutters end with the gables' verges
+    eaves([[NX, TY1], [NX, TRY0], [TRX + VG, TRY0]], ZE, OV, [[NX, TY1], [NX, TRY0], [TRX, TRY0], [TRX, TRY1], [NX, TRY1], ...half])
+    eaves([[TRX + VG, TRY1], [NX, TRY1], ...half], ZE, OV, null)
+    eaves([[AX, TY1], [AX, TRY0]], AE - OV * KA, OV)
+    eaves([[AX, TRY1], [AX, ANY0], [NX, ANY0]], AE - OV * KA, OV)
+  }
+  /**
+   * A gable: the brick runs up to the roof's underside, and the roof's edge
+   * passes over it as a thin dark verge; no parapet (Domsakristei and Chor
+   * photos). `ov` carries the verge down past the wall to the gutter.
+   */
+  const gable = (f: Face, s0: number, s1: number, foot: number, footRoof: number, apex: number, ov = 0, verge: Part = slate) => {
+    const sm = (s0 + s1) / 2, k = (apex - footRoof) / (sm - s0), t = 0.27
+    const pts: XY[] = [[s0, foot], [s1, foot], [s1, footRoof], [sm, apex], [s0, footRoof]]
+    f.flat(brick, footRoof > foot ? pts : [pts[0], pts[1], pts[3]], 0)
+    f.solid(verge, [[s0 - ov, footRoof - ov * k - t], [sm, apex - t], [sm, apex], [s0 - ov, footRoof - ov * k]], 0.001, 0.14)
+    f.solid(verge, [[sm, apex - t], [s1 + ov, footRoof - ov * k - t], [s1 + ov, footRoof - ov * k], [sm, apex]], 0.001, 0.14)
   }
 
   // ===== Transept ==============================================================
@@ -426,15 +504,13 @@ function build(detail: boolean) {
     // the end wall and its gable
     const fe = sg > 0 ? face([TRX, TRY0], [TRX, TRY1]) : face([-TRX, TRY1], [-TRX, TRY0])
     poly(brick, [fe.P(0, 0), fe.P(fe.L, 0), fe.P(fe.L, NE), fe.P(0, NE)], fe.N)
-    gable(fe, 0, fe.L, NE, NE, RR)
+    gable(fe, 0, fe.L, NE, NE, RR, OT)
     // the side walls, facing west (towards the towers) and east (the choir)
     for (const [y, n] of [[TRY0, -1], [TRY1, 1]]) {
       const xa = n * sg < 0 ? sg * NX : sg * TRX, xb = n * sg < 0 ? sg * TRX : sg * NX
       const f = face([xa, y], [xb, y])
       poly(brick, [f.P(0, 0), f.P(f.L, 0), f.P(f.L, NE), f.P(0, NE)], f.N)
-      const s = Math.abs((sg * (NX + TRX) / 2) - xa) // the window over the aisle roof, centred on the arm
-      opening(f, s, 1.3, AT + 1.4, 21.8)
-      if (detail) f.block(brick, f.L / 2, f.L, NE - 0.45, NE - 0.05, 0.2)
+      buttress(f, n * sg < 0 ? f.L - 1.7 : 1.7) // no window in these walls
     }
     // the rose, the two small lights in the gable
     const c = fe.L / 2
@@ -449,9 +525,9 @@ function build(detail: boolean) {
     }
     for (const o of [-0.9, 0.9]) opening(fe, c + o, 0.75, 24.6, 26.6)
     if (detail) {
-      // corner lisenes, the eave's cornice
-      for (const s of [0.4, fe.L - 0.4]) fe.block(brick, s, 0.8, 0, NE - 0.5, 0.16)
-      fe.block(brick, fe.L / 2, fe.L, NE - 0.5, NE - 0.1, 0.22)
+      // corner lisenes
+      for (const s of [0.4, fe.L - 0.4]) fe.block(brick, s, 0.8, 0, ZE - 0.5, 0.16)
+      fe.arched(win, fe.L / 2, 0.35, 28.3, 29.2, 0.07, 4) // the slit under the apex
     }
   }
 
@@ -462,7 +538,6 @@ function build(detail: boolean) {
     for (let i = 0; i <= n; i++) { const u = Math.PI * i / n; pts.push([APR * Math.cos(u), APY + APR * Math.sin(u)]) }
     // the straight bits from the choir's gable to the half circle
     for (const sg of [-1, 1]) {
-      poly(brick, [[sg * APR, CHY - 0.6, 0], [sg * APR, CHY, 0], [sg * APR, CHY, APE - 0.6], [sg * APR, CHY - 0.6, APE - 0.6]], [sg, 0, 0])
       poly(brick, [[sg * APR, CHY, 0], [sg * APR, APY, 0], [sg * APR, APY, APE], [sg * APR, CHY, APE]], [sg, 0, 0])
     }
     for (let i = 0; i < n; i++) {
@@ -474,10 +549,9 @@ function build(detail: boolean) {
       // the white blind arcade under the eaves
       f.arched(stone, s, f.L * 0.5, 20.2, 22.3 - f.L * 0.25)
     }
-    // sill course and eave cornice: bands round the half circle (closed by the choir)
+    // the sill course round the half circle
     const g = (d: number) => [[APR + d, CHY - 0.6] as XY, ...pts.map(([x, y]): XY => [x * (APR + d) / APR, APY + (y - APY) * (APR + d) / APR]), [-APR - d, CHY - 0.6] as XY]
-    for (const [h0, h1, d] of [[11.4, 11.8, 0.15], [APE - 0.4, APE, 0.22]] as [number, number, number][]) {
-      if (h1 === APE && !detail) continue
+    for (const [h0, h1, d] of [[11.4, 11.8, 0.15]] as [number, number, number][]) {
       const o = g(d), i0 = [[APR, CHY - 0.6] as XY, ...pts, [-APR, CHY - 0.6] as XY]
       for (let k = 0; k < o.length - 1; k++) {
         const a = o[k], b = o[k + 1]
@@ -485,30 +559,29 @@ function build(detail: boolean) {
         for (const [h, up] of [[h1, 1], [h0, -1]] as [number, number][]) poly(brick, [[i0[k][0], i0[k][1], h], [a[0], a[1], h], [b[0], b[1], h], [i0[k + 1][0], i0[k + 1][1], h]], [0, 0, up])
       }
     }
-    // The half-cone roof, and a short gabled piece back into the choir's gable.
-    const o = 0.4, ks = (APX - APE) / APR, he = APE - o * ks, R = APR + o
+    // The half-cone roof, and its straight start at the choir's gable.
+    const R = APR + OV
     for (let i = 0; i < n; i++) {
       const u = Math.PI * i / n, v = Math.PI * (i + 1) / n
-      poly2(slate, [[R * Math.cos(u), APY + R * Math.sin(u), he], [R * Math.cos(v), APY + R * Math.sin(v), he], [0, APY, APX]])
+      poly2(slate, [[R * Math.cos(u), APY + R * Math.sin(u), ZE], [R * Math.cos(v), APY + R * Math.sin(v), ZE], [0, APY, APX]])
     }
-    for (const sg of [-1, 1]) poly2(slate, [[sg * R, CHY - 0.3, he], [sg * R, APY, he], [0, APY, APX], [0, CHY - 0.3, APX]])
-    // the choir's east gable over the apse roof
+    for (const sg of [-1, 1]) poly2(slate, [[sg * R, CHY, ZE], [sg * R, APY, ZE], [0, APY, APX], [0, CHY, APX]])
+    // The choir's east gable: its brick shows over the lower apse roof as a strip that narrows down to the eaves.
     const fg = face([NX, CHY], [-NX, CHY])
-    gable(fg, 0, fg.L, APE - 0.6, NE, RR)
-    fg.arched(win, fg.L / 2, 0.7, 29.0 - 0.7, 29.9) // a small light in the gable (Domsakristei photo)
+    gable(fg, 0, fg.L, ZE - 0.3, NE, RR, OV)
   }
 
   // ===== The side blocks by the apse ============================================
   for (const sg of [-1, 1]) {
     const r = sg > 0 ? rect(ANX0, ANX1, ANY0, ANY1) : rect(-ANX1, -ANX0, ANY0, ANY1)
     prism(brick, r, 0, ANE, null)
-    hipped(slate, r, ANE, 0.95)
+    hipped(slate, r, ANE, KS, OS)
     const fy = sg > 0 ? face([ANX1, ANY1], [ANX0, ANY1]) : face([-ANX0, ANY1], [-ANX1, ANY1])
-    for (const s of [fy.L * 0.33, fy.L * 0.62]) opening(fy, s + (sg > 0 ? 0 : fy.L * 0.05), 0.85, 2.6, 5.2)
+    for (const s of [fy.L * 0.38, fy.L * 0.57]) opening(fy, s + (sg > 0 ? 0 : fy.L * 0.05), 0.85, 5.9, 8.3)
     const fx = sg > 0 ? face([ANX1, ANY0], [ANX1, ANY1]) : face([-ANX1, ANY1], [-ANX1, ANY0])
-    for (const s of [fx.L * 0.3, fx.L * 0.7]) opening(fx, s, 0.85, 2.6, 5.2)
-    if (detail) for (const f of [fy, fx]) f.block(brick, f.L / 2, f.L, ANE - 0.4, ANE - 0.05, 0.18)
+    for (const s of [fx.L * 0.3, fx.L * 0.7]) opening(fx, s, 0.85, 5.9, 8.3)
   }
+  eaves([[ANX0, ANY0], [ANX1, ANY0], [ANX1, ANY1], [ANX0, ANY1], [ANX0, ANY0 + 2]], ANE - OS * KS, OS)
 
   // ===== The west front ==========================================================
   const front = face([-TX0, FY], [TX0, FY]) // the central bay, s = x + TX0
@@ -516,7 +589,7 @@ function build(detail: boolean) {
     const f = front, c = TX0
     poly(brick, [f.P(0, 0), f.P(f.L, 0), f.P(f.L, F2), f.P(0, F2)], f.N)
     // the central gable, from the upper frieze; its sides meet the towers where the nave roof does
-    gable(f, 0, f.L, F2, RR - KN * TX0, RR, 0.6, false)
+    gable(f, 0, f.L, F2, RR - KN * TX0, RR)
     // the friezes across the bay
     f.block(detail ? brick : stone, c, f.L - 0.24, F1, F1 + 0.5, 0.12)
     lozenges(f, 0.12, f.L - 0.12, F1, F1 + 0.5, 0.12)
@@ -549,23 +622,24 @@ function build(detail: boolean) {
         f.block(brick, c + o + 0.6, 0.16, F2 + 0.6, top - 0.5, 0.1)
       }
     }
-    const cr = f.P(c, RR + 0.3, -0.3)
-    prism(gilt, rect(cr[0] - 0.08, cr[0] + 0.08, cr[1] - 0.08, cr[1] + 0.08), RR + 0.3, RR + 2.0)
-    prism(gilt, rect(cr[0] - 0.45, cr[0] + 0.45, cr[1] - 0.08, cr[1] + 0.08), RR + 1.3, RR + 1.48)
+    const cr = f.P(c, RR, -0.3)
+    prism(gilt, rect(cr[0] - 0.08, cr[0] + 0.08, cr[1] - 0.08, cr[1] + 0.08), RR - 0.2, RR + 1.8)
+    prism(gilt, rect(cr[0] - 0.45, cr[0] + 0.45, cr[1] - 0.08, cr[1] + 0.08), RR + 1.1, RR + 1.28, gilt, gilt)
 
     // The gabled porch with the main portal.
     const PW = 2.7, PD = 0.7, PE = 6.6, PA = 9.6
     f.solid(brick, [[c - PW, 0], [c + PW, 0], [c + PW, PE], [c, PA], [c - PW, PE]], 0, PD, [null, undefined, null, null, undefined])
-    // the stone coping on its gable
+    // the slates' edge over its gable
     {
       const k = (PA - PE) / PW
       for (const sg of [-1, 1]) {
         const s0 = c + sg * (PW + 0.15), s1 = c
-        f.solid(stone, sg < 0 ? [[s0, PE - 0.15 * k], [s1, PA], [s1, PA + 0.3], [s0, PE - 0.15 * k + 0.3]] : [[s1, PA], [s0, PE - 0.15 * k], [s0, PE - 0.15 * k + 0.3], [s1, PA + 0.3]], 0, PD + 0.12)
+        f.solid(slate, sg < 0 ? [[s0, PE - 0.15 * k], [s1, PA], [s1, PA + 0.3], [s0, PE - 0.15 * k + 0.3]] : [[s1, PA], [s0, PE - 0.15 * k], [s0, PE - 0.15 * k + 0.3], [s1, PA + 0.3]], 0, PD + 0.12)
       }
     }
     f.solid(stone, f.archPts(c, 3.8, 0, 4.0, detail ? 10 : 6), PD, PD + 0.12)
-    f.arched(spire, c, 2.6, 0, 4.0, PD + 0.19, detail ? 10 : 6)
+    flight(f, c, 4.4, PD + 0.12)
+    f.arched(spire, c, 2.6, 0.02, 4.0, PD + 0.19, detail ? 10 : 6)
     if (detail) {
       // the archivolt's rolls and the shafts
       for (const r of [1.65, 1.45]) f.arc(brick, c, 4.0, r, r + 0.1, PD + 0.19, 8)
@@ -584,7 +658,11 @@ function build(detail: boolean) {
     const fOut = sg > 0 ? fXp : fXm, fIn = sg > 0 ? fXm : fXp
     const faces = [fW, fOut, fE, fIn]
     // the friezes, courses and cornice, round the shaft
-    friezeRing(sq, F1, F1 + 0.5, 0.12)
+    if (detail) friezeRing(sq, F1, F1 + 0.5, 0.12)
+    else { // in the low model on the front and round the corner to the stair turret; the sliver behind it is left out
+      const back: XY = [sg > 0 ? sq[1][0] : sq[0][0], cy - TH + 1.0]
+      run(stone, sg > 0 ? [sq[0], sq[1], back] : [back, sq[0], sq[1]], 0, 0.12, F1, F1 + 0.5)
+    }
     friezeRing(sq, F2, F2 + 0.6, 0.12)
     for (const h of [C1, C2]) band(brick, sq, h, h + 0.3, 0.1)
     if (detail) band(brick, sq, 15.3, 15.55, 0.1)
@@ -600,7 +678,8 @@ function build(detail: boolean) {
       if (f === fW) {
         // the side portal
         f.solid(stone, f.archPts(m, 2.8, 0, 3.4, detail ? 10 : 6), 0, 0.12)
-        f.arched(spire, m, 1.8, 0, 3.4, 0.19, detail ? 10 : 6)
+        flight(f, m, 3.4, 0.12)
+        f.arched(spire, m, 1.8, 0.02, 3.4, 0.19, detail ? 10 : 6)
         // the arched window over the lower frieze, a wheel in it (detail)
         at(m, 1.7, 9.4, 13.2)
         if (detail) { f.ring(stone, m, 12.2, 0.55, 0.7, 0.14, 12); f.quad(stone, m, 0.14, 9.4, 11.5, 0.14) }
@@ -629,7 +708,7 @@ function build(detail: boolean) {
     // The gables: brick blocks on the four faces, copings over the cross roofs; their ornaments.
     const GO = TB + 2.4
     for (const f of faces) {
-      gable(f, 0, f.L, TB, TB, TG, 0.6, false)
+      gable(f, 0, f.L, TB, TB, TG, 0, spire)
       const m = f.L / 2
       if (detail) {
         // the small lights at the gable's feet and under its apex
@@ -653,7 +732,7 @@ function build(detail: boolean) {
     }
     // The cross roofs: two gabled roofs crossing, the upper envelope of their planes.
     {
-      const r = TH - 0.3
+      const r = TH
       const fxP: Plane = { c: TG + KG * cy, gx: 0, gy: -KG }, fxM: Plane = { c: TG - KG * cy, gx: 0, gy: KG } // ridge along x
       const fyP: Plane = { c: TG + KG * cx, gx: -KG, gy: 0 }, fyM: Plane = { c: TG - KG * cx, gx: KG, gy: 0 } // ridge along y
       const C: XY = [cx, cy]
@@ -701,9 +780,9 @@ function build(detail: boolean) {
     }
     // the ball and cross
     prism(gilt, ngon(cx, cy, 0.2, 8, Math.PI / 8), SP - 0.6, SP + 0.1)
-    prism(gilt, ngon(cx, cy, 0.32, 8, Math.PI / 8), SP + 0.1, SP + 0.6)
+    prism(gilt, ngon(cx, cy, 0.32, 8, Math.PI / 8), SP + 0.1, SP + 0.6, gilt, gilt)
     prism(gilt, rect(cx - 0.08, cx + 0.08, cy - 0.08, cy + 0.08), SP + 0.6, CROSS)
-    prism(gilt, rect(cx - 0.08, cx + 0.08, cy - 0.5, cy + 0.5), CROSS - 0.9, CROSS - 0.7)
+    prism(gilt, rect(cx - 0.08, cx + 0.08, cy - 0.5, cy + 0.5), CROSS - 0.9, CROSS - 0.7, gilt, gilt)
 
     // The stair turret on the outer face, its conical slate cap.
     {
@@ -730,7 +809,9 @@ function build(detail: boolean) {
       }
     }
   }
-  void front
+  // The whole church stands on the street datum, LIFT over y = 0: everything above the walls' foot moves up and the walls run down to y = 0.
+  for (const part of [brick, slate, spire, stone, gilt, win]) for (let i = 1; i < part.pos.length; i += 3) if (part.pos[i] > 1e-4) part.pos[i] += LIFT
+  for (const st of steps) st()
   return { brick, slate, spire, stone, gilt, win }
 }
 
@@ -738,8 +819,9 @@ function build(detail: boolean) {
 /** Floodlight (planned): the towers and the west front, fading up the spires; the rest a little; never faces that look up. */
 const flood = (p: V3, n: V3) => {
   if (n[2] > 0.6) return 0
-  if (p[1] < -17.5) return p[2] < TB + 1 ? 0.9 : Math.max(0, 0.75 * (1 - (p[2] - TB) / 26))
-  return p[2] < NE + 0.5 ? 0.35 : 0
+  const h = p[2] - LIFT
+  if (p[1] < -17.5) return h < TB + 1 ? 0.9 : Math.max(0, 0.75 * (1 - (h - TB) / 26))
+  return h < NE + 0.5 ? 0.35 : 0
 }
 if (import.meta.main) {
   for (const detail of [false, true]) {
