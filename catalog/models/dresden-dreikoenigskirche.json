@@ -1,0 +1,129 @@
+{
+  "id": "dresden-dreikoenigskirche",
+  "file": "models/dresden-dreikoenigskirche.glb",
+  "detail": "models/dresden-dreikoenigskirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-dreikoenigskirche.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Lutheran church in Dresden's Inner Neustadt, built from 1732 to 1739 by Matthäus Daniel Pöppelmann and George Bähr and rebuilt from 1984 to 1990, a white and sandstone hall with tall arched windows under a red mansard roof, with a blackened tower of 1857 that is 87.5 metres high and carries statues, four clocks, an open belfry, a stone dome and a gilded ball.",
+  "tags": [
+    "church",
+    "baroque",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap way 24249616",
+      "url": "https://www.openstreetmap.org/way/24249616",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Dresden, Blick vom Turm der Kreuzkirche zur Dreikönigskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Blick_vom_Turm_der_Kreuzkirche_zur_Dreik%C3%B6nigskirche.jpg",
+      "author": "Dguendel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2016121001 Turm Dreikoenigskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:2016121001_Turm_Dreikoenigskirche.jpg",
+      "author": "VSchagow",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dresden, Hauptstraße 23, Dreikönigskirche, 17.6.2.40-080718",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Hauptstra%C3%9Fe_23,_Dreik%C3%B6nigskirche,_17.6.2.40-080718.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, Hauptstraße 23, Dreikönigskirche, 17.6.2.40-080719",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Hauptstra%C3%9Fe_23,_Dreik%C3%B6nigskirche,_17.6.2.40-080719.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, An der Dreikönigskirche 12, Dreikönigskirche, 17.6.2.40-080751",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_An_der_Dreik%C3%B6nigskirche_12,_Dreik%C3%B6nigskirche,_17.6.2.40-080751.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "GER Dresden, Dreikönigskirche 001",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Dreik%C3%B6nigskirche_001.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "GER Dresden, Dreikönigskirche 002",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Dreik%C3%B6nigskirche_002.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "GER Dresden, Dreikönigskirche 003",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Dreik%C3%B6nigskirche_003.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "GER Dresden, Dreikönigskirche 005",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Dreik%C3%B6nigskirche_005.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "GER Dresden, Dreikönigskirche 008",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Dreik%C3%B6nigskirche_008.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dreikönigskirche (August 2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dreik%C3%B6nigskirche_(August_2025).jpg",
+      "author": "Romzig",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Dreikönigskirche (Dresden) '21",
+      "url": "https://commons.wikimedia.org/wiki/File:Dreik%C3%B6nigskirche_(Dresden)_'21.jpg",
+      "author": "Ricardalovesmonuments",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20070119050MDR Dresden-Neustadt Dreikönigskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:20070119050MDR_Dresden-Neustadt_Dreik%C3%B6nigskirche.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gurlitt Dresden TecZ 1903 021a",
+      "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_021a.jpg",
+      "author": "Cornelius Gurlitt",
+      "license": "Public domain"
+    }
+  ]
+}
