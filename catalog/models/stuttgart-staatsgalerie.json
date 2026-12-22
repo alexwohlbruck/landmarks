@@ -1,0 +1,184 @@
+{
+  "id": "stuttgart-staatsgalerie",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-museum",
+    "postmodern",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The neoclassical Alte Staatsgalerie of 1843 and James Stirling's Neue Staatsgalerie of 1984, with its open rotunda, wavy green foyer glazing and fat pink and blue handrails, joined by a bridge wing.",
+  "detail": "models/stuttgart-staatsgalerie.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "2024-07-19-Neue-Staatsgalerie-Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-07-19-Neue-Staatsgalerie-Stuttgart.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neue Staatsgalerie Stuttgart 2014 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_Staatsgalerie_Stuttgart_2014_01.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Neue Staatsgalerie",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_Staatsgalerie.jpg",
+      "author": "Jaimrsilva",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neue Staatsgalerie Stuttgart 2014 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_Staatsgalerie_Stuttgart_2014_02.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Neue Staatsgalerie Stuttgart 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_Staatsgalerie_Stuttgart_03.jpg",
+      "author": "Immanuel Giel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neue Staatsgalerie Stuttgart 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_Staatsgalerie_Stuttgart_04.jpg",
+      "author": "Immanuel Giel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neue Staatsgalerie Stuttgart 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_Staatsgalerie_Stuttgart_05.jpg",
+      "author": "Immanuel Giel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neue Staatsgalerie Stuttgart 16",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_Staatsgalerie_Stuttgart_16.jpg",
+      "author": "Immanuel Giel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hochterrasse Neue Staatsgalerie Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Hochterrasse_Neue_Staatsgalerie_Stuttgart.jpg",
+      "author": "Walt.cleanhard",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart-Neue Nationalgalerie-06-2007-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart-Neue_Nationalgalerie-06-2007-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alte Staatsgalerie Stuttgart 2013 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_Staatsgalerie_Stuttgart_2013_01.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Alte Staatsgalerie Stuttgart 2013 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_Staatsgalerie_Stuttgart_2013_02.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20240519 Alte Staatsgalerie Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:20240519_Alte_Staatsgalerie_Stuttgart.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stuttgart Alte Staatsgalerie 411",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Alte_Staatsgalerie_411.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart-Alte Nationalgalerie-02-2007-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart-Alte_Nationalgalerie-02-2007-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rotunde Neue Staatsgalerie Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Rotunde_Neue_Staatsgalerie_Stuttgart.jpg",
+      "author": "Walt.cleanhard",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart - Neue Staatsgalerie (35097435353)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Neue_Staatsgalerie_(35097435353).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Neue Staatsgalerie (35097448353)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Neue_Staatsgalerie_(35097448353).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Neue Staatsgalerie (35736940202)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Neue_Staatsgalerie_(35736940202).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Neue Staatsgalerie (35736927202)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Neue_Staatsgalerie_(35736927202).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Neue Staatsgalerie (35865740176)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Neue_Staatsgalerie_(35865740176).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Neue Staatsgalerie (35906640945)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Neue_Staatsgalerie_(35906640945).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Neue Staatsgalerie (35518540220)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Neue_Staatsgalerie_(35518540220).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart 2053",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_2053.JPG",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/stuttgart-staatsgalerie.glb",
+  "source": "generators/stuttgart-staatsgalerie.ts"
+}
