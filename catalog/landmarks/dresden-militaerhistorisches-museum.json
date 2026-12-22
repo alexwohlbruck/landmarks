@@ -1,0 +1,19 @@
+{
+  "id": "dresden-militaerhistorisches-museum",
+  "name": "Militärhistorisches Museum der Bundeswehr",
+  "model": "dresden-militaerhistorisches-museum",
+  "place": "dresden",
+  "wikidata": "Q459416",
+  "lng": 13.760112355,
+  "lat": 51.078514047,
+  "bearing": 27.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/8283747",
+    "way/43279647",
+    "way/822687586",
+    "way/174994675",
+    "way/586705324"
+  ]
+}
