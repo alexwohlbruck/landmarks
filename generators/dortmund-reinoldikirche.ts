@@ -441,7 +441,7 @@ export function buttress(K: Kit, f: Face, u: number, w: number, stages: XY[], zt
   stages.forEach(([d, z]: XY, i: number) => {
     const nx = stages[i + 1]
     sec.push([d, i ? stages[i - 1][1] + (stages[i - 1][0] - d) * 1.3 : z0], [d, z])
-    if (nx && K.D) ext(K.wall, f, [[nx[0] - 0.05, z - 0.1], [d + 0.09, z - 0.1], [d + 0.09, z + 0.06], [nx[0] - 0.05, z + (d - nx[0]) * 1.3 + 0.22]], u - w / 2 - 0.08, u + w / 2 + 0.08, [3])
+    if (nx && K.D) ext(K.wall, f, [[nx[0] - 0.05, z - 0.1], [d + 0.09, z - 0.1], [d + 0.09, z + 0.06], [nx[0] - 0.05, z + (d - nx[0]) * 1.3 + 0.22]], u - w / 2 - 0.08, u + w / 2 + 0.08) // back closed: it laps over the sides
   })
   sec.push([0, ztop], [bk, ztop])
   ext(K.wall, f, sec, u - w / 2, u + w / 2, [0, sec.length - 1])
