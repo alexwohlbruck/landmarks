@@ -15,7 +15,7 @@
  * both faces (68 m in all; published 69 m). Not drawn: the Kennedybrücke
  * (1953) about 50 m north, a separate plain bridge; the overhead line masts
  * and signals of the railway; the embankment wing walls and stairs beyond
- * s = ±34 (with the waiting room's doorway); the small pavilion at the north-east corner (no photo shows it
+ * y = ±34 (with the waiting room's doorway); the small pavilion at the north-east corner (no photo shows it
  * clearly).
  *
  * Frame: y along the bridge (BEARING 114.15, the outline's long sides; +y to
@@ -25,23 +25,31 @@
  * the outline's area centroid. Outline faces at x = +24.34 and -24.27, ends
  * at y = ±30.3.
  *
- * Heights. z = 0 is the Alster's water (held at about 3.0 m NHN; the map's
- * terrain reads its lowest point, 3.00 m, on the water south-east of the
- * bridge). Roadway built to R = 6.15 m over the water, level across the
- * bridge (ESTIMATED from Spekking's near-orthographic south elevation,
- * scaled by the 20.0 m pier pitch measured on the orthophoto: cornice top
- * and walkways 6.3 m, the road a kerb lower). The deck under the road and
- * the tracks tops out at 5.9 m, 0.25 m under it. OSM has no height or ele on
- * the bridge.
+ * Heights. Those below are over the Alster's water (about 3.0 m NHN; DGM1
+ * reads 3.2-3.4 m on the quays). Roadway built to R = 6.15 m over the water,
+ * level across the bridge (ESTIMATED from Spekking's near-orthographic south
+ * elevation, scaled by the 20.0 m pier pitch measured on the orthophoto:
+ * cornice top and walkways 6.3 m, the road a kerb lower). The city's survey
+ * (DGM1) agrees: the street ends at 8.3-8.5 m NHN, the tracks at 9.2-9.8 m.
+ * The deck under the road and the tracks tops out at 5.9 m. OSM has no
+ * height or ele on the bridge.
  *
- * The map's terrain is wrong here: Mapterhorn draws no water under the
- * bridge but a ramp across it, from about 1 m over the water on the south
- * face to about 7 m on the north face (8.9 m at x = -50). The model keeps
- * y = 0 at the water, true to the photos, and stands flat; the terrain check
- * reports the north half buried by that ramp (`terrain.ts check`: relief
- * 6.7 m over the plan; 171 m² of tops buried, the north face's plinths and
- * abutment plinths by up to 5.7 m; no point of the base floating). Not
- * corrected in the model: the photos show open water under both faces.
+ * Ground, and LIFT. The map's terrain is wrong here: Mapterhorn draws no
+ * water under the bridge but a slope across it, from 0.4-2.1 m over y = 0
+ * along the south face (Binnenalster) up to 5.7-6.4 m along the north face
+ * (Außenalster), where the real ground is level at both ends and water
+ * between. A bridge built to y = 0 = water, as this one was, therefore showed
+ * its arches on the south side only; the north side was in the ground to its
+ * cornice. The map moves a model as one rigid body, so the whole bridge
+ * stands LIFT = 4.0 m higher: the north arches then show 2.2-2.7 m of their
+ * 3.2 m rise, and the south ones stand on piers that run down to y = 0. The
+ * roadway comes to 10.15 m over y = 0; the site's own bridge decks
+ * (web/bridge-decks.ts) solve to 10.0-10.2 m at midspan here. The price is at
+ * the ends: the deck was already 2.7-4 m over the drawn street there and is
+ * now 6.7-8 m, closed by a plain wall (in reality the embankment's fill; its
+ * plinth and coping are made up). Ramps down to the drawn street would need
+ * 70 m at 10% over the map's own roads, so there are none. With 3 m the
+ * north arches were slivers; 5 m adds little but end wall.
  *
  * Sources:
  * - OSM (ODbL): the outline way/370478529 (wikidata Q1868756); the road
@@ -125,7 +133,7 @@
  *   2.0 m wide to 7.65 m over every pilaster on both faces;
  * - candelabra: cast base 1.0 m square to 8.9 m, column to 11.1 m, four
  *   arms to globes at 0.62 m, the centre globe higher, top 12.5 m;
- * - abutments: walls 2.5 m deep on each face to y = ±34 (3.7 m past the
+ * - abutments: the body runs square to y = ±34 (3.7 m past the
  *   outline; the real walls run on to about ±42 with the old waiting
  *   room's doorway at ±37.6, left out to keep the model near the outline
  *   and the published 69 m), oculus at 32.6 m (south face);
@@ -135,11 +143,12 @@
  *   south face as cleaned after 2016 (Spekking 2025, St. Petri 2026: piers
  *   #b9ae9d, spandrels #aca091; Llez 2026 close up #c8ae94 / #b28f7b),
  *   drawn a mid warm grey granite #b5aa9a and a dull rose-grey sandstone
- *   #a68f82; the north face sooty in every photo of it (Nordseite 2018
- *   #675c59, Staro1 #6b5e4f, Diener 2018 #3e3d37), one weathered tone
- *   #6b625a for all its stone. The soffits are drawn in the same dark
- *   tone so the three openings read as arches. The walkways are in the
- *   granite (the sixth material went to the weathered stone).
+ *   #a68f82. The north face is sooty (Nordseite 2018, Staro1 2006, Diener
+ *   2018), but its spandrels show the same red sandstone and its arch rings a
+ *   paler grey than its piers: sandstone, granite rings, and piers, cornice
+ *   and balustrade in a weathered tone #6b625a. The soffits and the piers'
+ *   inner sides are in that dark tone so the openings read as arches. The
+ *   walkways are in the granite.
  *
  * Surfaces. The map draws the road; the deck under it tops out at
  * R - 0.25. The model draws the walkways (the south sidewalk, the path
@@ -181,8 +190,10 @@ const ARCHES = [-20, 0, 20]
 const PIERS = [-10, 10]
 const ENDS = [-30, 30]
 const PIL = 1.0                     // half a pilaster's width
-const ABUT = 34                     // abutment walls run to ±ABUT, 3.7 m past the outline
-const CORE_END = 31                 // the core's ends (outer edge of the end pilasters)
+const ABUT = 34                     // the body and its abutment walls run to ±ABUT, 3.7 m past the outline
+/** The whole bridge stands this far over y = 0 (see "Heights"); heights here are over the real water, and whatever stands on the ground runs down to G. */
+export const LIFT = 4
+const G = -LIFT                     // y = 0, in heights over the real water
 const LAMPS = [-30, -10, 10, 30]    // candelabra, south face only
 const TRACK = R + 0.05              // top of the track bed's ballast
 const TRACKS = [-1.7, -5.8, -11.2, -15.2]   // OSM track centre lines
@@ -191,10 +202,10 @@ const TRACKS = [-1.7, -5.8, -11.2, -15.2]   // OSM track centre lines
 
 const granite = new Part(), sandstone = new Part(), weathered = new Part(), iron = new Part(), ballast = new Part(), lamp = new Part()
 const IR = one(iron), LA = one(lamp)
-/** The face being drawn: the cleaned south face in granite and sandstone, the sooty north face in one weathered tone. */
+/** The face being drawn: sandstone panels on both, dressings in clean granite on the south face, in weathered stone on the north one; the arch rings are granite on both. */
 let stone = granite, sand = sandstone, ST = one(granite), SA = one(sandstone)
 function useFace(sg: number) {
-  stone = sg > 0 ? granite : weathered; sand = sg > 0 ? sandstone : weathered
+  stone = sg > 0 ? granite : weathered; sand = sandstone
   ST = one(stone); SA = one(sand)
 }
 const BED: Skin = (n) => (n[2] > 0.7 ? ballast : stone)
@@ -238,7 +249,7 @@ const fx = (sg: number, proud: number, inside = 0): [number, number] =>
 /** An upright box on face sg. */
 function fbox(skin: Skin, sg: number, y0: number, y1: number, z0: number, z1: number, proud: number, inside = 0, r = 0, top = 0) {
   const [x0, x1] = fx(sg, proud, inside)
-  box(skin, x0, x1, y0, y1, z0, z1, { r, top, bottom: false })
+  box(skin, x0, x1, y0, y1, z0, z1, { r, top, bottom: z0 > G })
 }
 
 /** A disc lying in face sg's plane: an n-gon of radius r at (y, z), proud of the face. */
@@ -256,18 +267,18 @@ function disc(p: Part, sg: number, y: number, z: number, r: number, proud: numbe
 function core(seg: number) {
   const poly: XY[] = [], edges: Edge[] = []
   const push = (q: XY, e: Edge) => { poly.push(q); edges.push(e) }
-  push([-CORE_END, 0], { part: stone })                 // bottom to the first arch
+  push([-ABUT, G], { part: stone })                 // bottom to the first arch
   for (const c of ARCHES) {
-    push([c - HALF, 0], { part: stone })                 // pier side up to the springing
+    push([c - HALF, G], { part: weathered })             // pier side up to the springing
     const pts = arch(c, seg)
-    pts.forEach(([q, n], i) => push(q, i < seg ? { part: weathered, n: [[-n[0], -n[1]], [-pts[i + 1][1][0], -pts[i + 1][1][1]]] } : { part: stone }))
-    push([c + HALF, 0], { part: stone })                 // bottom under the next pier
+    pts.forEach(([q, n], i) => push(q, i < seg ? { part: weathered, n: [[-n[0], -n[1]], [-pts[i + 1][1][0], -pts[i + 1][1][1]]] } : { part: weathered }))
+    push([c + HALF, G], { part: stone })                 // bottom under the next pier
   }
-  push([CORE_END, 0], { part: stone })                  // east end
-  push([CORE_END, DECK], { part: stone })               // deck top
-  push([-CORE_END, DECK], { part: stone })              // west end
+  push([ABUT, G], { part: sandstone })              // east end
+  push([ABUT, DECK], { part: stone })               // deck top
+  push([-ABUT, DECK], { part: sandstone })          // west end
   // The springing points sit at c ± HALF; the polygon steps straight up to them.
-  extrudeX(poly, XN, XS, weathered, sandstone, edges)
+  extrudeX(poly, XN, XS, sandstone, sandstone, edges)
 }
 
 /** The intrados of arch c, left springing to right, with its outward (away from the opening's centre) normals. */
@@ -282,13 +293,13 @@ function arch(c: number, seg: number): [XY, XY][] {
 
 /** A voussoir ring on face sg: an annular sector round arch c. */
 function ring(sg: number, c: number, seg: number) {
-  const poly: XY[] = [], edges: Edge[] = []
+  const poly: XY[] = [], edges: Edge[] = [] // its two feet are open: they stand on the pilaster plinths
   const pts = arch(c, seg)
   const outer = pts.map(([q, n]) => [[q[0] + RING * n[0], q[1] + RING * n[1]], n] as [XY, XY]).reverse()
-  outer.forEach(([q, n], i) => { poly.push(q); edges.push(i < seg ? { part: stone, n: [n, outer[i + 1][1]] } : { part: stone }) })
-  pts.forEach(([q, n], i) => { poly.push(q); edges.push(i < seg ? { part: stone, n: [[-n[0], -n[1]], [-pts[i + 1][1][0], -pts[i + 1][1][1]]] } : { part: stone }) })
+  outer.forEach(([q, n], i) => { poly.push(q); edges.push(i < seg ? { part: granite, n: [n, outer[i + 1][1]] } : { part: null }) })
+  pts.forEach(([q, n], i) => { poly.push(q); edges.push(i < seg ? { part: granite, n: [[-n[0], -n[1]], [-pts[i + 1][1][0], -pts[i + 1][1][1]]] } : { part: null }) })
   const [x0, x1] = fx(sg, 0.15)
-  extrudeX(poly, x0, x1, sg < 0 ? stone : null, sg > 0 ? stone : null, edges)
+  extrudeX(poly, x0, x1, sg < 0 ? granite : null, sg > 0 ? granite : null, edges)
 }
 
 // ---- Faces --------------------------------------------------------------------------------
@@ -298,12 +309,14 @@ function face(sg: number, detail: boolean) {
   for (const c of ARCHES) {
     ring(sg, c, seg)
     // keystone with its plaque
-    fbox(ST, sg, c - 0.45, c + 0.45, CROWN - 0.1, CROWN + RING + 0.15, 0.27, 0, 0.05)
+    fbox(PATH, sg, c - 0.45, c + 0.45, CROWN - 0.1, CROWN + RING + 0.15, 0.27, 0, 0.05)
   }
   // Pilasters and their plinths, on the piers and at the ends.
   for (const c of [...PIERS, ...ENDS]) {
     fbox(ST, sg, c - PIL, c + PIL, 1.2, 5.85, 0.3, 0, detail ? 0.08 : 0)
-    fbox(ST, sg, c - PIL - 0.5, c + PIL + 0.5, 0, 1.2, 1.0, 0, 0.7, detail ? 0.12 : 0)
+    fbox(ST, sg, c - PIL - 0.5, c + PIL + 0.5, -0.4, 1.2, 1.0, 0.8, 0.7, detail ? 0.12 : 0)
+    // the pier runs on down to the drawn ground as a plain, slightly wider footing
+    fbox(ST, sg, c - PIL - 0.65, c + PIL + 0.65, G, -0.4, 1.15, 0.85, 0.75, detail ? 0.1 : 0)
   }
   // Medallions beside each pilaster, above the rings.
   for (const c of [...PIERS, ...ENDS]) for (const d of [-1, 1]) {
@@ -314,10 +327,8 @@ function face(sg: number, detail: boolean) {
   }
   // Abutment walls past the ends.
   for (const e of [-1, 1]) {
-    const y0 = e < 0 ? -ABUT : CORE_END, y1 = e < 0 ? -CORE_END : ABUT
-    const [x0, x1] = fx(sg, 0, 2.5)
-    box(SA, x0, x1, y0, y1, 0, DECK, { r: 0, bottom: false })
-    fbox(ST, sg, y0, y1, 0, 1.1, 0.1)                               // plinth
+    const y0 = e < 0 ? -ABUT : 31.65, y1 = e < 0 ? -31.65 : ABUT
+    fbox(ST, sg, y0, y1, G, 1.1, 0.1)                               // plinth
     if (sg > 0) {
       // oculus with its small window under it
       const yo = e * 32.6
@@ -389,28 +400,29 @@ function baluster(x: number, y: number) {
 
 function deck(detail: boolean) {
   // walkways: south sidewalk, the path between road and rail, the north footway
-  box(PATH, 19.8, XS, -CORE_END, CORE_END, DECK, WALK, { r: 0, bottom: false })
-  box(PATH, 0.5, 4.3, -CORE_END, CORE_END, DECK, WALK, { r: 0, bottom: false })
-  box(PATH, XN, -19.7, -CORE_END, CORE_END, DECK, WALK, { r: 0, bottom: false })
+  box(PATH, 19.8, XS, -ABUT, ABUT, DECK, WALK, { r: 0, bottom: false })
+  box(PATH, 0.5, 4.3, -ABUT, ABUT, DECK, WALK, { r: 0, bottom: false })
+  box(PATH, XN, -19.7, -ABUT, ABUT, DECK, WALK, { r: 0, bottom: false })
+  // The closed ends: a plinth at the real water line and a coping under the deck, so the end walls read as abutments.
   for (const e of [-1, 1]) {
-    const y0 = e < 0 ? -ABUT : CORE_END, y1 = e < 0 ? -CORE_END : ABUT
-    box(PATH, XS - 2.5, XS, y0, y1, DECK, WALK, { r: 0, bottom: false })
-    box(PATH, XN, XN + 2.5, y0, y1, DECK, WALK, { r: 0, bottom: false })
+    const y = (d: number) => e < 0 ? [-ABUT - d, -ABUT] as const : [ABUT, ABUT + d] as const
+    box(PATH, XN - 0.1, XS + 0.1, ...y(0.1), G, 1.1, { r: 0, bottom: false })
+    box(PATH, XN - 0.18, XS + 0.18, ...y(0.18), 5.45, DECK, { r: 0, bottom: true })
   }
   // The track bed between the rail walls, its ballast 0.05 m over the road
   // (the tracks sit at the walkways' height behind the fences), and in the
   // detail model the four tracks' rails as bold bars at OSM's positions.
-  box(BED, -19.7, 0.0, -CORE_END, CORE_END, DECK, TRACK, { r: 0, bottom: false })
+  box(BED, -19.7, 0.0, -ABUT, ABUT, DECK, TRACK, { r: 0, bottom: false })
   if (detail) for (const xt of TRACKS) for (const d of [-0.75, 0.75])
-    box(IR, xt + d - 0.05, xt + d + 0.05, -CORE_END + 0.1, CORE_END - 0.1, TRACK, TRACK + 0.16, { r: 0, bottom: false })
+    box(IR, xt + d - 0.05, xt + d + 0.05, -ABUT + 0.1, ABUT - 0.1, TRACK, TRACK + 0.16, { r: 0, bottom: false })
   // concrete walls each side of the tracks, with their mesh fences (detail)
   for (const [x0, x1, fence] of [[0.0, 0.5, 8.6], [-20.2, -19.7, 8.9]] as [number, number, number][]) {
-    box(ST, x0, x1, -CORE_END, CORE_END, DECK, 7.3, { r: 0, bottom: false, top: 0.05 })
+    box(ST, x0, x1, -ABUT, ABUT, DECK, 7.3, { r: 0, bottom: false, top: 0.05 })
     if (!detail) continue
     const xc = (x0 + x1) / 2
-    for (let y = -CORE_END + 0.4; y <= CORE_END - 0.3; y += (2 * CORE_END - 0.8) / 24)
+    for (let y = -ABUT + 0.4; y <= ABUT - 0.3; y += (2 * ABUT - 0.8) / 24)
       box(IR, xc - 0.05, xc + 0.05, y - 0.05, y + 0.05, 7.3, fence, { r: 0, bottom: false })
-    for (const z of [7.55, fence - 0.1]) beam(IR, [xc, -CORE_END + 0.4, z], [xc, CORE_END - 0.4, z], 0.08, 0.08, [1, 0, 0])
+    for (const z of [7.55, fence - 0.1]) beam(IR, [xc, -ABUT + 0.4, z], [xc, ABUT - 0.4, z], 0.08, 0.08, [1, 0, 0])
   }
 }
 
@@ -467,6 +479,8 @@ function build(detail: boolean) {
   useFace(1)
   deck(detail)
   for (const y of LAMPS) candelabrum(y, detail)
+  for (const p of [granite, sandstone, weathered, iron, ballast, lamp])
+    for (let i = 1; i < p.pos.length; i += 3) p.pos[i] += LIFT
 }
 
 const STONE = finish('granite', 0xb5aa9a)
@@ -478,7 +492,7 @@ const LAMP = finish('lamp', 0x3d4046, 0.6)
 
 const extras = {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the outline centroid, on the water',
-  bearing: BEARING, elevation: 0, roadway: R,
+  bearing: BEARING, elevation: 0, roadway: R + LIFT,
 }
 
 if (import.meta.main) {
