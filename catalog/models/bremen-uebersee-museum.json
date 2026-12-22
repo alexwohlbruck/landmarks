@@ -1,0 +1,135 @@
+{
+  "id": "bremen-uebersee-museum",
+  "file": "models/bremen-uebersee-museum.glb",
+  "source": "generators/bremen-uebersee-museum.ts",
+  "detail": "models/bremen-uebersee-museum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "renaissance-revival",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Museum of overseas trade, natural history and ethnography beside Bremen's main station, begun in 1891, opened in 1896 and enlarged in 1908-1911, a long brick and sandstone block with a pedimented front, corner attics and two glass-roofed courts.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Überseemuseum Bremen-IMG 9778.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Cberseemuseum_Bremen-IMG_9778.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Der blaue Kontinent - Überseemuseum Bremen (2025).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Der_blaue_Kontinent_-_%C3%9Cberseemuseum_Bremen_(2025).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-Uebersee-Museum 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-Uebersee-Museum_1.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Bremen Uebersee Museum 0029.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Uebersee_Museum_0029.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Bremen Uebersee Museum 0030.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Uebersee_Museum_0030.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Bremen Uebersee Museum 0032.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Uebersee_Museum_0032.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Bremen Uebersee Museum 0035.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Uebersee_Museum_0035.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Übersee-Museum 7.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Cbersee-Museum_7.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Übersee-Museum 8.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Cbersee-Museum_8.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Bremen, Überseemuseum und Hauptbahnhof.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_%C3%9Cberseemuseum_und_Hauptbahnhof.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Übersee-Museum Bremen 2026-01-31 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Cbersee-Museum_Bremen_2026-01-31_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Übersee-Museum Bremen 2026-02-01 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Cbersee-Museum_Bremen_2026-02-01_02.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Bremen, Blick zum Bahnhofsplatz.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Blick_zum_Bahnhofsplatz.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen zweiter flug 1146.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_zweiter_flug_1146.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen zweiter flug 1150.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_zweiter_flug_1150.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}
