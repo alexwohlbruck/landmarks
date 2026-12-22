@@ -403,12 +403,6 @@ export function buildPalace(detail: boolean) {
   const stone = new Part(), trim = new Part(), render = new Part(), slate = new Part(), patina = new Part(), win = new Part()
   const parts = [stone, trim, render, slate, patina, win]
   const both = (f: (g: number) => void) => { f(-1); f(1) }
-  let last = 0
-  const mark = (label: string) => {
-    const n = parts.reduce((s: number, p: Part) => s + p.triangles, 0)
-    if (process.env.PROFILE) console.log(`${detail ? 'D' : 'L'} ${label}: ${n - last}`)
-    last = n
-  }
 
   // ----- small parts ---------------------------------------------------------------
   /** A moulding along an open polyline, d proud, with front, top, underside and ends. */
@@ -609,7 +603,6 @@ export function buildPalace(detail: boolean) {
   run(trim, outline, 0.5, C + Z.cor1 - 0.4, C + Z.cor1, patina, true, 0, detail)
   run(trim, outline, 0.24, C + Z.str0, C + Z.str1, trim, true, 0, detail)
   if (detail) run(stone, outline, 0.16, C + 0.6, C + Z.sill, stone, true, 0)
-  mark('walls, cornices')
 
   // ===== Roofs ===========================================================================
   /**
@@ -673,7 +666,6 @@ export function buildPalace(detail: boolean) {
     for (const [k, g] of [[0, 1], [3, -1]]) { const z = C + 17.6; poly(slate, [[...kn[k], z], pk, [pk[0], pk[1], pk[2] - 1.2], [...kn[k], z - 1.2]] as V3[], [1, g, 0]) }
     lathe(patina, -58.3, -11.1, detail ? [[0.22, C + 22.7], [0.12, C + 23.3], [0.24, C + 23.6], [0, C + 24.4]] : [[0.3, C + 22.6], [0, C + 24.4]], detail ? 6 : 4)
   }
-  mark('roofs')
 
   // ===== The attic storeys: wall, cornice, parapet with baluster panels, copper deck ==============
   /** `front` is the visible wall line; `rest` closes the ring behind (buried in the roof). */
@@ -718,7 +710,6 @@ export function buildPalace(detail: boolean) {
     for (const F of cornerFaces) { bay(F, F.L / 2, 1.4, true, true); attic(F, F.L / 2); }
     for (const F of bulgeFaces) { bay(F, F.L / 2, 1.05); attic(F, F.L / 2, 1.05); both((g) => detail && fbox(stone, F, F.L / 2 + g * 0.95 - 0.16, F.L / 2 + g * 0.95 + 0.16, C + Z.str1, C + Z.cor0, 0, 0.14, 'ktb')) }
   }
-  mark('court corps')
 
   // --- the centre pavilion: portico, balcony, pediment
   {
@@ -804,7 +795,6 @@ export function buildPalace(detail: boolean) {
       if (detail) { lump(trim, g * 5.0, yS, zr(5) + 0.2, 0.7, 0.4, 0.45, 6); limb(trim, [g * 5.0, yS, zr(5) + 0.1], [g * 6.3, yS, zr(6.3) + 0.4], 0.24, 0.12, 5) }
     })
   }
-  mark('centre pavilion')
 
   // --- the dome: a stretched octagon, convex, a railed cornice, a concave neck, a railed top
   {
@@ -831,7 +821,6 @@ export function buildPalace(detail: boolean) {
     if (detail) { railing(oct(5.85, 4.65, D + 23.75), 1.05); railing(oct(1.7, 1.4, D + 27.65), 1.0) }
     K.cyl(slate, 0, cy, detail ? 0.09 : 0.14, detail ? 0.06 : 0.1, D + 27.6, D + 37.2, detail ? 6 : 3)
   }
-  mark('dome')
 
   // ===== The wings' court sides (mirrored) ============================================
   const wingBays = [-0.4, 3.0, 6.35, 9.75, 13.1, 16.55, 20.0].map((v) => v - 0.3)
@@ -862,7 +851,6 @@ export function buildPalace(detail: boolean) {
     A(-61.75, -46.65, endBays, [-47.3, -50.6, -54.2, -57.7, -61.1])
     for (const y of [17.6, 10.6, 3.6, -20.4, -27.2, -34, -40.8]) lucarne(F, Y(y), -2.6, C + 17.7, 0.68)
   })
-  mark('wings, court side')
 
   // ===== The fronts to the square ======================================================
   both((g) => {
@@ -899,7 +887,6 @@ export function buildPalace(detail: boolean) {
     ;[54.3, 59.33, 63.97, 69.0].forEach((x, i) => figure(g * x, YF + 0.62, zd, -Math.PI / 2, i === 0 || i === 3 ? 3 : i === 1 ? 0 : 5, 2.35, g))
     for (const x of [49.7, 57, 66.2, 75]) lucarne(F, X(x), -2.6, C + 17.7, 0.7)
   })
-  mark('fronts')
 
   // ===== The ends of the end blocks, their rears, the garden fronts of the corps ========
   /** One | three | one, quoins and render strips round the outer windows, dormers over the middle three. */
@@ -945,7 +932,6 @@ export function buildPalace(detail: boolean) {
     const Sd = g > 0 ? face([31.5, YR], [31.5, YG]) : face([-31.5, YG], [-31.5, YR])
     attic(Sd, 1.7, 1.3); bay(Sd, 1.7, 1.3, false)
   })
-  mark('ends and garden rows')
 
   // --- the garden pavilion
   {
@@ -1033,7 +1019,6 @@ export function buildPalace(detail: boolean) {
     if (detail) { fbox(trim, F, m - 2.2, m + 2.2, C + 1.0, C + 1.9, 0, 0.15, 'k'); boss(F, ([[-2.1, 1.92], [2.1, 1.92], [0.9, 2.2], [0, 2.4], [-0.9, 2.2]] as XY[]).map(([a, b]): XY => [m + a, C + b]), 0.25) }
     for (const [i, e] of [0, 0.4, 0.8].entries()) box(stone, -3.9 - e, 3.9 + e, i ? 60.4 : 55, 60.4 + i * 0.4, 0, C - 0.72 - i * 0.16, 's')
   }
-  mark('garden pavilion and stair')
 
   // ===== The wings' outer sides =========================================================
   both((g) => {
@@ -1086,7 +1071,6 @@ export function buildPalace(detail: boolean) {
   }
   // chimneys on the ridges (orthophoto)
   for (const [x, y] of [[-64.8, 34.2], [64.0, 34.2], [-65, -56], [64, -56]] as XY[]) box(stone, x - 0.45, x + 0.45, y - 0.9, y + 0.9, C + 21.6, C + 23.6, 'b')
-  mark('outer sides')
   return { stone, trim, render, slate, patina, win }
 }
 
