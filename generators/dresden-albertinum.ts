@@ -11,6 +11,8 @@
  * and the tops of the sculpture groups from DOM1; window axes counted and spaced on photos from all four sides.
  * Estimated: storey heights scaled from photos between the measured ground and parapet; depths of mouldings.
  * The court: the 2010 roof is a flat box over the old court, 2 to 7 m of slot open towards the two long wings.
+ * Night: no photo was found. The windows glow, as STYLE.md has it for facade windows; the roof lights are drawn in the
+ * bronze and zinc colours, so that they stay dark.
  * Left out: lettering, banners, meander friezes, drainpipes, roof railing posts of the maintenance walk.
  */
 import { Part, type V3 } from './mesh'
@@ -30,9 +32,11 @@ const BANDS = [9.85, 11.05, 12.18, 13.35] // the dark rough courses of the first
 const NC = { str: 13.0, sill: 15.4, b: 21.9, t: 23.3, att: 26.0 } // the terrace front's centre block
 
 export function buildAlbertinum(detail: boolean, log = false) {
-  /** S sandstone, D dark rough stone, R tiles, M roof metal, W glass (dark at night), K bronze and the brown doors */
+  /** S sandstone, D dark rough stone, R tiles, M roof metal, W windows, K bronze and the brown doors */
   const S = new Part(), D = new Part(), R = new Part(), M = new Part(), W = new Part(), K = new Part(), all = [S, D, R, M, W, K]
-  const { fpoly, cap, prism, extrude, column: openColumn, hood, balustrade, lump, limb, fbox: plateBox, K: kit, run, brackets, archBand, statue, rectW, arch, sq, segm, roofQ, skylight, P2, line, outA, bandP, wings, bars } = softKit(detail, { D, R: M, W })
+  const { fpoly, cap, prism, extrude, column: openColumn, hood, balustrade, lump, limb, fbox: plateBox, K: kit, run, brackets, archBand, statue, rectW, arch, sq, segm, roofQ, P2, line, outA, bandP, wings, bars } = softKit(detail, { D, R: M, W })
+  /** Roof lights stay dark at night: zinc panes with dark bars on the tiles, dark panes with zinc bars on the flat. */
+  const onTiles = softKit(detail, { D, R: K, W: M }).skylight, onFlat = softKit(detail, { D, R: M, W: K }).skylight
   /** Columns whose capitals can be seen from above. */
   const column: typeof openColumn = (part, x, y, r, z0, z1, o = {}) => openColumn(part, x, y, r, z0, z1, { ...o, closed: true })
   /** Boxes that stand free of a wall keep all their sides in the Low model too. */
@@ -347,7 +351,7 @@ export function buildAlbertinum(detail: boolean, log = false) {
   cap(M, [...SW, ...SE, ...NE, ...NW.slice(0, -1), wA], PA, true, [ev])
   ev.forEach((p: XY, i: number) => {
     const j = (i + 1) % 4, q: V3[] = [[...p, PA], [...ev[j], PA], [...rg[j], RI], [...rg[i], RI]]; roofQ(R, q)
-    if (i === 2) { const at = (x: number) => (ev[2][0] - x) / (ev[2][0] - ev[3][0]); skylight(q, at(44.5), at(8.6), 0.06, 0.52, 0.13); skylight(q, at(-15.8), at(-52.5), 0.06, 0.52, 0.13) } // the glass of the picture galleries
+    if (i === 2) { const at = (x: number) => (ev[2][0] - x) / (ev[2][0] - ev[3][0]); onTiles(q, at(44.5), at(8.6), 0.06, 0.52, 0.13); onTiles(q, at(-15.8), at(-52.5), 0.06, 0.52, 0.13) } // the glass of the picture galleries
     if (detail) { const a: V3[] = [q[1], q[2]]; limb(R, [a[0][0], a[0][1], a[0][2] + 0.05], [a[1][0], a[1][1], a[1][2] + 0.05], 0.16, 0.16, 4) } // hip tiles
   })
   if (detail) run(M, rg, [[0.3, RI - 0.25], [0.12, RI + 0.28], [-0.25, RI + 0.28], [-0.25, RI]], { closed: true })
@@ -361,13 +365,13 @@ export function buildAlbertinum(detail: boolean, log = false) {
   { const c0: V3 = [-28, 2, BOX + 0.35], c1: V3 = [28, 2, BOX + 0.35], q = bx.map((p: XY): V3 => [...p, BOX]); roofQ(M, [q[0], q[1], c1, c0]); roofQ(M, [q[1], q[2], c1]); roofQ(M, [q[2], q[3], c0, c1]); roofQ(M, [q[3], q[0], c0]) }
   if (detail) { // the maintenance rail along two sides, small lights in the south slope
     const rl = offsetLine([bx[3], bx[0], bx[1]], 0.75).slice(0, 3); for (let i = 0; i < 2; i++) { const V = face(rl[i], rl[i + 1]), a = i ? 1.5 : 1, b = V.L - (i ? 3 : 1); if (i === 0) { fbox(M, V, a, b, 29.05, 29.12, -0.04, 0.04); fbox(M, V, a, b, 28.6, 28.66, -0.03, 0.03); for (let s = a; s <= b; s += (b - a) / 9) fbox(M, V, s - 0.05, s + 0.05, RI, 29.08, -0.05, 0.05, 'b') } }
-    for (const [x, w] of [[-26, 1.8], [-5.5, 1.6], [3.5, 1.2], [14.5, 1.8], [23.5, 1.8], [38, 1.6]]) { const V = (y: number): number => RI - ((y + 15.3) * (RI - ft)) / 5; const q: V3[] = [[x - w / 2, -13.9, V(-13.9) + 0.3], [x + w / 2, -13.9, V(-13.9) + 0.3], [x + w / 2, -12.4, V(-12.4) + 0.3], [x - w / 2, -12.4, V(-12.4) + 0.3]]; roofQ(W, q); q.forEach((a: V3, i: number) => { const b = q[(i + 1) % 4]; poly(M, [a, b, [b[0], b[1], b[2] - 0.5], [a[0], a[1], a[2] - 0.5]], [b[1] - a[1], a[0] - b[0], 0]) }) }
+    for (const [x, w] of [[-26, 1.8], [-5.5, 1.6], [3.5, 1.2], [14.5, 1.8], [23.5, 1.8], [38, 1.6]]) { const V = (y: number): number => RI - ((y + 15.3) * (RI - ft)) / 5; const q: V3[] = [[x - w / 2, -13.9, V(-13.9) + 0.3], [x + w / 2, -13.9, V(-13.9) + 0.3], [x + w / 2, -12.4, V(-12.4) + 0.3], [x - w / 2, -12.4, V(-12.4) + 0.3]]; roofQ(K, q); q.forEach((a: V3, i: number) => { const b = q[(i + 1) % 4]; poly(M, [a, b, [b[0], b[1], b[2] - 0.5], [a[0], a[1], a[2] - 0.5]], [b[1] - a[1], a[0] - b[0], 0]) }) }
   }
   // ridged skylights on the flat: south-west and both short sides
   const ridge = (a: XY, b: XY, w: number) => { // from a to b, w wide, ridge 1.6 up
     const F = face(a, b), z0 = RI + 0.25, L = F.L, e = [F.P(0, z0, w / 2), F.P(L, z0, w / 2), F.P(L, z0, -w / 2), F.P(0, z0, -w / 2)], r0 = F.P(0, 29.65, 0), r1 = F.P(L, 29.65, 0)
     prism(M, e.map((p: V3): XY => [p[0], p[1]]), RI - 0.05, z0, { top: null })
-    for (const q of [[e[0], e[1], r1, r0], [e[2], e[3], r0, r1]] as V3[][]) { if (detail) roofQ(M, q); if (detail) skylight(q, 0.01, 0.99, 0.06, 0.94, 0.08); else roofQ(W, q) }
+    for (const q of [[e[0], e[1], r1, r0], [e[2], e[3], r0, r1]] as V3[][]) { if (detail) roofQ(M, q); if (detail) onFlat(q, 0.01, 0.99, 0.06, 0.94, 0.08); else roofQ(K, q) }
     if (detail) fbox(M, F, 0, L, 29.6, 29.8, -0.16, 0.16, 'b') // ridge bar
     if (detail) for (const [a, b] of [[e[0], r0], [e[3], r0], [e[1], r1], [e[2], r1]] as Array<[V3, V3]>) limb(M, a, b, 0.13, 0.13, 4) // end frames
     poly(M, [e[3], e[0], r0], [-F.t[0], -F.t[1], 0]); poly(M, [e[1], e[2], r1], [F.t[0], F.t[1], 0])
@@ -385,7 +389,7 @@ if (import.meta.main) {
       { part: m.D, material: finish('sandstone-old', 0x867762) },
       { part: m.R, material: finish('roof-tiles', 0xb0705a) },
       { part: m.M, material: finish('zinc-roof', 0x9aa6ae) },
-      { part: m.W, material: { ...finish('glass-2', 0x728b90), roughness: PALETTE.window.roughness } },
+      { part: m.W, material: { ...PALETTE.window, color: 0x728b90 } },
       { part: m.K, material: finish('bronze', 0x665746) },
     ])
   }
