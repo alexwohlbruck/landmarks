@@ -351,6 +351,13 @@ function build(detail: boolean) {
       for (const sg of [-1, 1]) block(brick, s + sg * (w / 2 + R / 2), R, h0, spring, D, null)
       const o = pointed(s, w + 2 * R, spring, D, n), i = pointed(s, w, spring, D, n)
       for (let k = 0; k < o.length - 1; k++) poly(brick, [o[k], o[k + 1], i[k + 1], i[k]], N)
+      if (detail) { // the arch's outer and inner edges, back to the wall
+        const o0 = pointed(s, w + 2 * R, spring, 0, n), i0 = pointed(s, w, spring, 0, n), c = P(s, spring - 0.1)
+        for (let k = 0; k < o.length - 1; k++) {
+          const u = [0, 1, 2].map((v) => (o0[k][v] + o0[k + 1][v]) / 2 - c[v]) as V3
+          poly(brick, [o0[k], o0[k + 1], o[k + 1], o[k]], u); poly(brick, [i0[k], i0[k + 1], i[k + 1], i[k]], [-u[0], -u[1], -u[2]])
+        }
+      }
       block(copper, s, w + 2 * R + 0.1, h0 - 0.3, h0, D + 0.08) // sheet-copper sills
       if (!lights) return
       lancet(win, s, w, h0, spring, 0.06)
@@ -639,14 +646,14 @@ function build(detail: boolean) {
     const grown = (q: [number, number, number, number], d: number) => rect(q[0] - d, q[1], q[2] - d, q[3] + d) // not eastward: it ends in the tower's side
     /** A box standing out, closed under and over. */
     const tier = (part: Part, q: [number, number, number, number], d0: number, d: number, h0: number, h1: number, top: Part | null = part) => {
-      if (h0 > 0.1 && d > d0) soffit(part, grown(q, d0), grown(q, d), h0)
+      if ((detail ? h0 > 0.01 : h0 > 0.1) && d > d0) soffit(part, grown(q, d0), grown(q, d), h0)
       prism(part, grown(q, d), h0, h1, top)
     }
     const order = (q: [number, number, number, number], h: number[], plinth: boolean) => {
       const [foot, cap, ent, cor, top] = h
       if (plinth) { tier(brick, q, 0, 0.19, 0, 0.02, null); tier(stone, q, 0, 0.25, 0.02, foot) }
       tier(brick, q, 0, 0, plinth ? foot : foot, cap, null)
-      tier(stone, q, 0, 0.1, cap, ent, null)
+      tier(stone, q, 0, 0.1, cap, ent, detail ? stone : null) // its top shows as a ledge round the next tier
       tier(stone, q, 0.1, 0.06, ent, cor, null)
       tier(stone, q, 0.06, 0.5, cor, (cor + top) / 2, null)
       tier(stone, q, 0.5, 0.95, (cor + top) / 2, top, copper)
@@ -803,12 +810,21 @@ function build(detail: boolean) {
       const a = C0[k], b = C0[(k + 1) % 8], m: XY = [(a[0] + b[0]) / 2 * 1.08 - TX * 0.08, (a[1] + b[1]) / 2 * 1.08 - TY * 0.08]
       const n: V3 = [m[0] - TX, m[1] - TY, 0.1]
       poly(gilt, [[a[0] * 1.12 - TX * 0.12, a[1] * 1.12 - TY * 0.12, 99.5], [b[0] * 1.12 - TX * 0.12, b[1] * 1.12 - TY * 0.12, 99.5], [m[0], m[1], 101.0]], n)
+      if (detail) { // each point is solid: its two inner sides
+        const A: V3 = [a[0] * 1.12 - TX * 0.12, a[1] * 1.12 - TY * 0.12, 99.5], B: V3 = [b[0] * 1.12 - TX * 0.12, b[1] * 1.12 - TY * 0.12, 99.5], M: V3 = [m[0], m[1], 101.0]
+        const I: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 99.5], e: V3 = [b[0] - a[0], b[1] - a[1], 0]
+        poly(gilt, [A, I, M], [-e[0] - n[0], -e[1] - n[1], 0]); poly(gilt, [B, I, M], [e[0] - n[0], e[1] - n[1], 0])
+      }
     }
   }
   // The gilt needle, ball and cross.
   turnedN(gilt, [[0.18, TIP - 0.6], [0.15, TIP], [0.08, 110.8], [0.3, 110.95], [0.48, 111.4], [0.3, 111.85], [0.07, 112.0], [0.07, 114.95], [0.01, 115.0]], detail ? 8 : 5)
   prism(gilt, rect(TX - 0.55, TX + 0.55, TY - 0.05, TY + 0.05), 113.9, 114.15); prism(gilt, rect(TX - 0.09, TX + 0.09, TY - 0.09, TY + 0.09), 113.2, 115.0)
   for (const side of [1, -1]) poly(gilt, [[TX + 0.1, TY + side * 0.02, 113.0], [TX + 1.1, TY + side * 0.02, 113.05], [TX + 1.1, TY + side * 0.02, 113.45], [TX + 0.1, TY + side * 0.02, 113.5]], [0, side, 0]) // the banner under it
+  if (detail) { // its edges
+    const y0 = TY - 0.02, y1 = TY + 0.02, q: [number, number][] = [[0.1, 113.0], [1.1, 113.05], [1.1, 113.45], [0.1, 113.5]]
+    q.forEach(([x, h], i) => { const [u, v] = q[(i + 1) % 4]; poly(gilt, [[TX + x, y0, h], [TX + u, y0, v], [TX + u, y1, v], [TX + x, y1, h]], [v - h, 0, x - u]) })
+  }
   // The small copper-clad shaft on the ridge near the east gable.
   prism(copper, rect(28.6, 29.8, RY - 0.7, RY + 0.7), RIDGE - 1.2, RIDGE + 1.2)
 

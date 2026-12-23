@@ -310,6 +310,11 @@ function build(detail: boolean) {
       const pts: V3[] = [P(s - w / 2, h0, d), P(s + w / 2, h0, d)]
       for (let i = 0; i <= n; i++) pts.push(P(s + (w / 2) * Math.cos(Math.PI * i / n), spring + (w / 2) * Math.sin(Math.PI * i / n), d))
       poly(part, pts, N)
+      if (detail) pts.forEach((p, i) => { // its edge, back to the wall; a door stands on its step
+        if (!i && h0 < 0.5) return
+        const q = pts[(i + 1) % pts.length], o = (v: V3): V3 => [v[0] - out[0] * d, v[1] - out[1] * d, v[2]], ds = (q[0] - p[0]) * t[0] + (q[1] - p[1]) * t[1], dh = q[2] - p[2]
+        poly(part, [o(p), o(q), q, p], [t[0] * dh, t[1] * dh, -ds])
+      })
     }
     const disc = (part: Part, s: number, h: number, r: number, d = 0.06, n = seg) =>
       poly(part, Array.from({ length: n }, (_, i) => P(s + r * Math.cos(2 * Math.PI * i / n), h + r * Math.sin(2 * Math.PI * i / n), d)), N)
@@ -320,13 +325,13 @@ function build(detail: boolean) {
       }
     }
     /** A block standing out of the wall. */
-    const block = (part: Part, s: number, w: number, h0: number, h1: number, d: number, top: Part | null = part) => {
+    const block = (part: Part, s: number, w: number, h0: number, h1: number, d: number, top: Part | null = part, from = 0) => {
       const [p, q] = [s - w / 2, s + w / 2]
       poly(part, [P(p, h0, d), P(q, h0, d), P(q, h1, d), P(p, h1, d)], N)
-      poly(part, [P(p, h0, 0), P(p, h0, d), P(p, h1, d), P(p, h1, 0)], [-t[0], -t[1], 0])
-      poly(part, [P(q, h0, 0), P(q, h0, d), P(q, h1, d), P(q, h1, 0)], [t[0], t[1], 0])
-      if (top) poly(top, [P(p, h1, 0), P(q, h1, 0), P(q, h1, d), P(p, h1, d)], [0, 0, 1])
-      if (h0 > 0) poly(part, [P(p, h0, 0), P(q, h0, 0), P(q, h0, d), P(p, h0, d)], [0, 0, -1])
+      poly(part, [P(p, h0, from), P(p, h0, d), P(p, h1, d), P(p, h1, from)], [-t[0], -t[1], 0])
+      poly(part, [P(q, h0, from), P(q, h0, d), P(q, h1, d), P(q, h1, from)], [t[0], t[1], 0])
+      if (top) poly(top, [P(p, h1, from), P(q, h1, from), P(q, h1, d), P(p, h1, d)], [0, 0, 1])
+      if (h0 > 0) poly(part, [P(p, h0, from), P(q, h0, from), P(q, h0, d), P(p, h0, d)], [0, 0, -1])
     }
     /** A doorstep: stone at the street, its base carried down to y = 0 in brick. */
     const step = (s: number, w: number, h: number, d: number) => { block(brick, s, w, 0, 0.02, d - 0.06, null); block(stone, s, w + 0.12, 0.02, h, d) }
@@ -440,13 +445,19 @@ function build(detail: boolean) {
   // No overhang over the west gable: it would cut across the tower's west face, which stands in the same plane.
   envelope(tile, HALL, HALL_ROOF, 0.35, WEST, EV)
   { const h = EAVE_N - 0.35 * SLOPE_N; poly(brick, [[WEST, NORTH, h], [EV, NORTH, h], [EV, NORTH + 0.35, h], [WEST, NORTH + 0.35, h]], [0, 0, -1]) } // under the north eaves
+  { const h = EAVE_S - 0.35 * SLOPE_S; poly(brick, [[WEST, SOUTH - 0.35, h], [21.0, SOUTH - 0.35, h], [21.0, SOUTH, h], [WEST, SOUTH, h]], [0, 0, -1]) } // and the south ones
   // A flat tile coping along the gable's two raking edges, up to the tower.
   for (const [ya, yb] of [[NORTH + 0.35, TY + TH], [TY - TH, SOUTH - 0.35]]) {
     const f = face([WEST, ya], [WEST, yb]), ha = env(HALL_ROOF, [WEST, ya]), hb = env(HALL_ROOF, [WEST, yb]), out: V3 = [-1, 0, 0]
     poly(tile, [f.P(0, ha - 0.35, 0.15), f.P(f.L, hb - 0.35, 0.15), f.P(f.L, hb + 0.12, 0.15), f.P(0, ha + 0.12, 0.15)], out)
     poly(tile, [f.P(0, ha + 0.12, 0.15), f.P(f.L, hb + 0.12, 0.15), f.P(f.L, hb + 0.12, -0.3), f.P(0, ha + 0.12, -0.3)], [0, 0, 1])
     poly(tile, [f.P(0, ha - 0.35, 0.15), f.P(f.L, hb - 0.35, 0.15), f.P(f.L, hb - 0.35, 0), f.P(0, ha - 0.35, 0)], [0, 0, -1])
+    if (detail) poly(tile, [f.P(0, ha - 0.1, -0.3), f.P(f.L, hb - 0.1, -0.3), f.P(f.L, hb + 0.12, -0.3), f.P(0, ha + 0.12, -0.3)], [1, 0, 0]) // its back, over the tiles
     for (const [s, h, sg] of [[0, ha, -1], [f.L, hb, 1]]) poly(tile, [f.P(s, h - 0.35, 0), f.P(s, h - 0.35, 0.15), f.P(s, h + 0.12, 0.15), f.P(s, h + 0.12, -0.3)], [0, -sg, 0])
+    if (detail) { // the back of its foot, past the wall's corner
+      const z = (s: number) => ha + ((hb - ha) * s) / f.L, [s0, s1] = ya > yb && ya > NORTH ? [0, 0.35] : [f.L - 0.35, f.L]
+      poly(tile, [f.P(s0, z(s0) - 0.35), f.P(s1, z(s1) - 0.35), f.P(s1, z(s1)), f.P(s0, z(s0))], [1, 0, 0])
+    }
   }
   // The east gable, tiled down to the lower roofs that lean against it.
   poly(brick, [[HALL_E, SOUTH, 0], [HALL_E, NORTH, 0], [HALL_E, NORTH, EAVE_S - 0.4], [HALL_E, SOUTH, EAVE_S - 0.4]], [1, 0, 0])
@@ -455,6 +466,14 @@ function build(detail: boolean) {
   // north aisle's counterpart behind the sacristy (seen only as roof). Steep tile triangles join them to the main roof's verge.
   SECH.forEach((a, i) => { if (i < 4) roofWall(brick, i === 0 ? [HALL_E, SOUTH] : a, SECH[i + 1], SECH_ROOF) })
   envelope(tile, SECH, SECH_ROOF, 0.3)
+  if (detail) { // under its eaves, 0.3 m out from the walls
+    const e = SECH.map((p, i): XY => {
+      const n = (a: XY, b: XY): XY => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[1] - a[1]) / l, (a[0] - b[0]) / l] }
+      const u = n(SECH[(i + 5) % 6], p), v = n(p, SECH[(i + 1) % 6]), k = 0.3 / (1 + u[0] * v[0] + u[1] * v[1])
+      return [p[0] + (u[0] + v[0]) * k, p[1] + (u[1] + v[1]) * k]
+    }), h = EAVE_S - 0.3 * 1.4
+    for (let i = 0; i < 4; i++) poly(brick, [[...SECH[i], h], [...SECH[i + 1], h], [...e[i + 1], h], [...e[i], h]], [0, 0, -1])
+  }
   APSE.forEach((a, i) => { if (i) { const b = APSE[i - 1]; poly(brick, [[b[0], b[1], 0], [a[0], a[1], 0], [a[0], a[1], EAVE_E + 0.2], [b[0], b[1], EAVE_E + 0.2]], [a[1] - b[1], b[0] - a[0], 0]) } })
   {
     const H = EAVE_E - 0.6, A: V3 = [EV, RY, RIDGE], hall = (y: number) => env(HALL_ROOF, [EV, y])
@@ -629,9 +648,9 @@ function build(detail: boolean) {
           }
           if (detail) {
             f.arched(stone, s, 2.1, h0 - 0.1, h1 + 0.05, 0.06)
-            f.quad(win, s, 1.86, h0, h1, 0.12)
-            for (const u of [-0.31, 0.31]) f.quad(stone, s + u, 0.09, h0, h1, 0.18)
-            f.quad(stone, s, 1.86, h0 + (h1 - h0) * 0.62, h0 + (h1 - h0) * 0.62 + 0.1, 0.24)
+            f.block(win, s, 1.86, h0, h1, 0.12, win, 0.06)
+            for (const u of [-0.31, 0.31]) f.block(stone, s + u, 0.09, h0, h1, 0.18, stone, 0.12)
+            f.block(stone, s, 1.86, h0 + (h1 - h0) * 0.62, h0 + (h1 - h0) * 0.62 + 0.1, 0.24, stone, 0.12)
             f.archRing(brick, s, 2.14, 2.5, h1 + 0.05, 0.14)
           } else f.arched(win, s, 1.9, h0, h1, 0.06)
         }
@@ -661,8 +680,9 @@ function build(detail: boolean) {
     const fa = face(c, d), fb = face(b, c)
     // The windows as "11866" shows them: narrow, tall below, short above, three baroque portals between them.
     const pane = (f: Face, s: number, w: number, h0: number, h1: number) => {
-      f.quad(win, s, w, h0, h1, detail ? 0.12 : 0.06)
-      if (detail) { f.quad(stone, s, w + 0.24, h0 - 0.12, h1 + 0.12, 0.06); f.quad(stone, s, 0.09, h0, h1, 0.18); f.quad(stone, s, w, h0 + (h1 - h0) * 0.6, h0 + (h1 - h0) * 0.6 + 0.09, 0.24) }
+      if (!detail) return f.quad(win, s, w, h0, h1, 0.06)
+      f.block(stone, s, w + 0.24, h0 - 0.12, h1 + 0.12, 0.06); f.block(win, s, w, h0, h1, 0.12, win, 0.06)
+      f.block(stone, s, 0.09, h0, h1, 0.18, stone, 0.12); f.block(stone, s, w, h0 + (h1 - h0) * 0.6, h0 + (h1 - h0) * 0.6 + 0.09, 0.24, stone, 0.12)
     }
     for (const u of [0.067, 0.15, 0.21, 0.265, 0.36, 0.43, 0.475, 0.575, 0.62, 0.665, 0.72, 0.81, 0.86, 0.95]) {
       const s = u * fa.L, door = [0.067, 0.36, 0.86].includes(u)
@@ -713,8 +733,10 @@ function build(detail: boolean) {
     I.forEach((a, i) => { const b = I[(i + 1) % 4]; poly(copper, [[a[0], a[1], TOP], [a[0], a[1], TOP + 1.2], [b[0], b[1], TOP + 1.2], [b[0], b[1], TOP]], [-(b[1] - a[1]), b[0] - a[0], 0]) })
     P.forEach((a, i) => { const b = P[(i + 1) % 4], c = I[(i + 1) % 4], d = I[i]; poly(copper, [[a[0], a[1], TOP + 1.2], [b[0], b[1], TOP + 1.2], [c[0], c[1], TOP + 1.2], [d[0], d[1], TOP + 1.2]], [0, 0, 1]) })
     tFaces.forEach((f) => {
-      f.quad(stone, f.L / 2, f.L, TOP + 1.0, TOP + 1.2, 0.08); f.quad(stone, f.L / 2, f.L, TOP, TOP + 0.12, 0.08)
-      if (detail) for (let k = 0; k <= 20; k++) f.quad(stone, 0.1 + k * (f.L - 0.2) / 20, 0.2, TOP + 0.12, TOP + 1.0, 0.08)
+      if (!detail) { f.quad(stone, f.L / 2, f.L, TOP + 1.0, TOP + 1.2, 0.08); f.quad(stone, f.L / 2, f.L, TOP, TOP + 0.12, 0.08); return }
+      // solid rails and posts: from above one looks in behind them at the corners
+      f.block(stone, f.L / 2, f.L, TOP + 1.0, TOP + 1.2, 0.08); f.block(stone, f.L / 2, f.L, TOP, TOP + 0.12, 0.08)
+      for (let k = 0; k <= 20; k++) f.block(stone, 0.1 + k * (f.L - 0.2) / 20, 0.2, TOP + 0.12, TOP + 1.0, 0.08)
     })
   }
   tFaces.forEach((f, k) => {

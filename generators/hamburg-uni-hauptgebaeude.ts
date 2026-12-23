@@ -756,6 +756,7 @@ function build(detail: boolean) {
     const hx0 = 1.5, hx1 = 3.3, hy0 = DC[1] + 10, hy1 = 12.9, h0 = C_RID - 0.6, h1 = C_RID - 1.45
     poly(grey, [[hx0, hy0, h0], [hx1, hy0, h1], [hx1, hy1, h1], [hx0, hy1, h0]], [0, 0, 1])
     poly(rend, [[hx0, hy1, h0 - 1.6], [hx1, hy1, h1 - 1.6], [hx1, hy1, h1], [hx0, hy1, h0]], [0, 1, 0])
+    poly(rend, [[hx0, hy0, h0 - 1.6], [hx0, hy1, h0 - 1.6], [hx0, hy1, h0], [hx0, hy0, h0]], [-1, 0, 0]) // half a metre of it stands over the tiles
     poly(rend, [[hx1, hy0, h1 - 1.6], [hx1, hy1, h1 - 1.6], [hx1, hy1, h1], [hx1, hy0, h1]], [1, 0, 0])
   }
 
@@ -802,7 +803,7 @@ function build(detail: boolean) {
     }
     prof.push([1.05, D_TOP - 0.45], [1.05, D_TOP], [0, D_TOP + 0.01])
     revolveSmooth(cu, DC, prof.slice(0, nr + 1), nd, pd)
-    revolve(cu, DC, prof.slice(nr), nd / 2, pd, false)
+    revolve(cu, DC, prof.slice(nr), detail ? nd : nd / 2, pd, false) // as many sides as the shell below it, or a slit opens between them
     if (detail) {
       // ribs on the dome, 0.06 m proud
       const nRib = 32

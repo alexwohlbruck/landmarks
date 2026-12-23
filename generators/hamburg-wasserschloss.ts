@@ -316,7 +316,7 @@ function build(detail: boolean) {
         }
         free = free.flatMap(([a, b]): [number, number][] => [[a, Math.min(b, l - m)], [Math.max(a, r + m), b]]).filter(([a, b]) => b - a > 0.1)
       }
-      for (const [a, b] of free) f.flat(red, [[a, h], [b, h], [b, h + 0.1], [a, h + 0.1]], 0.06)
+      for (const [a, b] of free) f.block(red, a, b, h, h + 0.1, 0.06)
     }
   }
 
@@ -385,12 +385,16 @@ function build(detail: boolean) {
     fN.block(red, 0, NS(-10) - 0.25, 2.36, 2.54, 0.06); fT.block(red, 0, fT.L, 2.36, 2.54, 0.06)
     courses(fN, 3.1, 10.5, [...all, slot(NS(-11.9), 4.5, 0, 3.6)])
     courses(fN, 0.5, 2.3, [corbel, slot((a0 + a1) / 2, a1 - a0 + 0.3, 0, 1.75), slot(NS(-11.9), 4.6, 0, 5.5)])
-    // The flank of the masonry between the corbels and the arch.
-    poly(brick, [[-5.5, 4.9, 0], [-5.5, 5.98, 0], [-5.5, 5.98, 1.95], [-5.5, 4.9, 1.95]], [1, 0, 0])
+    // The flank of the masonry between the corbels and the arch, out to the wall's face.
+    const yf = detail ? 6.0255 : 5.98
+    poly(brick, [[-5.5, 4.9, 0], [-5.5, yf, 0], [-5.5, yf, 1.95], [-5.5, 4.9, 1.95]], [1, 0, 0])
+    // The step between the annex's long wall and the chamfer's edge.
+    if (detail) poly(brick, [[-2.83, 4.97, 1.9], [-2.83, 5.0, 1.9], [-2.83, 5.0, 5.2], [-2.83, 4.97, 5.2]], [1, 0, 0])
     // The house overhangs the slanting quay here: granite corbels under the turret.
-    for (const [h0, h1, k] of [[1.5, 1.92, 1], [1.02, 1.5, 0.78], [0.52, 1.02, 0.53], [0, 0.52, 0.27]]) {
+    const xe = detail ? -2.83 : -2.84 // flush with the annex wall's end
+    for (const [h0, h1, k] of [[1.5, detail ? 1.9 : 1.92, 1], [1.02, 1.5, 0.78], [0.52, 1.02, 0.53], [0, 0.52, 0.27]]) {
       const y = (x: number) => 4.98 + (-2.83 - x) * 0.1838, p = (x: number, Y: number): XY => [x, y(x) + (Y - y(x)) * k]
-      const ring: XY[] = [[-2.84, 4.9], p(-2.84, 5.0), p(-3.5, 5.95), p(-5.5 + (1 - k) * 0.6, 6.02), [-5.5 + (1 - k) * 0.6, 5.2]]
+      const ring: XY[] = [[xe, 4.9], p(xe, 5.0), p(-3.5, 5.95), p(-5.5 + (1 - k) * 0.6, 6.02), [-5.5 + (1 - k) * 0.6, 5.2]]
       prism(red, ring, h0, h1, red, true)
     }
   }
@@ -476,7 +480,7 @@ function build(detail: boolean) {
     for (const o of bl) fS.blind(o)
     // The one narrow window in the middle arch.
     fS.block(render, 5.26, 5.74, 8.86, 10.36, 0.0, -0.09); fS.flat(win, [[5.34, 8.94], [5.66, 8.94], [5.66, 10.28], [5.34, 10.28]], 0.05)
-    courses(fS, 0.42, 10.5, all)
+    courses(fS, 0.42, 10.5, [...all, ...[1.2, 10.05].map((s) => slot(s, 0.02, -5, 13))]) // and stopped at the downpipes
     for (const [h0, h1] of [[3.58, 3.76]]) for (const [p, q] of [[0, 1.85], [3.59, 4.63], [6.37, 7.28], [9.02, fS.L]]) fS.block(red, p, q, h0, h1, 0.06)
     fS.block(red, 0, fS.L, -0.12, 0.3, 0.08)
     if (detail) for (const s of [1.2, 10.05]) { fS.block(slate, s - 0.055, s + 0.055, -3.4, 11.95, 0.15); fS.block(slate, s - 0.14, s + 0.14, 11.9, 12.2, 0.24) }
@@ -544,6 +548,12 @@ function build(detail: boolean) {
     poly(slate, [v(cNW), v(cSW), RS[3], RS[2]], [-1, 0, 1])
     poly(slate, [v(cSW), v(cSE), RS[0], RS[3]], [0, -1, 1])
     poly(slate, RS, [0, 0, 1])
+    if (detail) {
+      // Where these two slopes run past the turret's walls, the gap under their open edge.
+      const a = v([cSE[0], 3.7]), b = v([-4.9, 6.27]), on = (p: V3, t: number): V3 => [p[0] + (K[0] - p[0]) * t, p[1] + (K[1] - p[1]) * t, p[2] + (K[2] - p[2]) * t]
+      const pa = on(a, (a[0] + 2.86) / (a[0] - K[0])), pb = on(b, (b[1] - 5.97) / (b[1] - K[1]))
+      poly(slate, [a, pa, [pa[0], pa[1], EH]], [0, 1, 0]); poly(slate, [b, pb, [pb[0], pb[1], EH]], [1, 0, 0])
+    }
     // The iron cresting on the crest.
     const [y0, y1] = [ry0 + 0.08, ry1 - 0.08], sd = detail ? [-0.16, 0.16] : [0]
     for (const y of [y0, y1]) for (const d of sd) bar(slate, [rx + d, y, RIDGE - 0.02], [rx + d, y, RIDGE + (detail ? 1.35 : 1.1)], detail ? 0.07 : 0.12)
@@ -595,7 +605,7 @@ function build(detail: boolean) {
   dormer(-1, 3.35, 1.3, 1, 0.95); dormer(-1, -3.65, 1.3, 1, 0.95)
   { // The bay's lantern: three arched lights under a dome that runs back into the roof.
     const c: XY = [-14.0, BAY.y], r = grow(bay, c, 0.94), H1 = 14.05
-    poly(copper, at([...bay, [-13.4, bs1], [-13.4, bs0]], 12.6), [0, 0, 1])
+    poly(copper, at([...bay, [-13.4, bs1], [-13.4, bs0]], detail ? 12.58 : 12.6), [0, 0, 1]) // level with the cornice, so no slit stays between them
     for (let j = 0; j < 3; j++) {
       const f = face(r[j], r[j + 1]), w = j === 1 ? 0.62 : 0.5, m = j === 1 ? f.L / 2 : f.L / 2 + (j === 0 ? 0.05 : -0.05), o = lancet(m, w, 12.78, 13.9, 1)
       f.wall([[12.55, H1, copper]], [o]); f.glaze(o, 0, detail ? [13.35] : [], copper, 0.075, 0.12)
@@ -681,7 +691,7 @@ function build(detail: boolean) {
     const g = face(ASE, ANE), as = face(SE, ASE), an = face(ANE, [-2.83, 4.98])
     // The gable to the ENE.
     const lights: Open[] = [[2.2, 0.99], [3.47, 0.99], [5.47, 1.02], [6.72, 1.0]].map(([s, w]) => slot(s, w, 3.6, 4.46)), door = cut(slot(5.86, 1.9, 0, 2.43)), side = cut(slot(3.35, 0.75, 0, 2.05))
-    g.wall([[0, 6.7, red]], [...lights, door, side], [[0, 5.15], [4.92, 6.62], [g.L, 5.15]])
+    g.wall([[0, 6.7, red]], [...lights, door, side], [[0, 5.15], [4.92, detail ? 6.7 : 6.62], [g.L, 5.15]])
     for (const o of lights) { g.glaze(o, 2, [4.05], red, 0.06, 0.16); if (detail) g.block(slate, o.top[0][0] - 0.05, o.top[1][0] + 0.05, 3.48, 3.6, 0.08) }
     g.reveal(red, door, 0.3); g.flat(win, g.outline(door), -0.3); g.reveal(red, side, 0.25); g.flat(slate, g.outline(side), -0.25)
     for (const [p, q, h0, h1] of [[4.91, 5.03, 0, 2.43], [6.69, 6.81, 0, 2.43], [5.8, 5.92, 0, 2.31], [4.91, 6.81, 2.31, 2.43]] as const) g.block(slate, p, q, h0, h1, 0.06 - 0.3, -0.3)
@@ -695,9 +705,9 @@ function build(detail: boolean) {
     const N0: [number, number][] = [[1.7, 0.86], [3.02, 0.8], [4.37, 0.86], [5.73, 0.84], [12.1, 0.88], [13.66, 0.94]], N1: [number, number][] = [[2.99, 0.88], [4.4, 0.86], [10.6, 0.95], [12.18, 0.96]]
     for (const [f, lo, hi] of [[as, S0, S1], [an, N0, N1]] as [Face, [number, number][], [number, number][]][]) {
       const o0 = lo.map(([s, w]) => slot(s, w, 0.86, 1.98)), o1 = hi.map(([s, w]) => slot(s, w, 3.5, 4.44))
-      f.wall([[0, 5.2, red]], [...o0, ...o1])
+      f.wall([[0, detail ? 5.1 : 5.2, red]], [...o0, ...o1]) // up into the roof slab, not through it
       for (const o of o0) f.glaze(o, 1, [1.45], red, 0.08, 0.16); for (const o of o1) f.glaze(o, 1, [], red, 0.08, 0.16)
-      f.block(slate, 0, f.L, -0.12, 0.12, 0.07)
+      f.block(slate, detail ? 0.01 : 0, f.L, -0.12, 0.12, 0.07)
       if (detail) for (const o of [...o0, ...o1]) f.block(red, o.top[0][0] - 0.06, o.top[1][0] + 0.06, o.sill - 0.12, o.sill, 0.07)
     }
     // The gabled roof: a 16 cm slab, its ridge falling a little towards the house.
@@ -712,7 +722,7 @@ function build(detail: boolean) {
     // The low chimney on the ridge.
     prism(red, rect(3.75, 4.65, -1.75, -1.2), 6.0, 7.2, null); prism(slate, rect(3.67, 4.73, -1.83, -1.12), 7.2, 7.32, slate, true)
     // The shed under its pent roof, and the flue stack in the corner behind it.
-    const sh: XY[] = [[11.95, -7.42], [19.17, -7.62], [19.24, -4.77], [11.95, -4.57]]
+    const sh: XY[] = [[detail ? 11.87 : 11.95, -7.42], [19.17, -7.62], [19.24, -4.77], [11.95, -4.57]]
     const top = [3.02, 3.02, 3.42, 3.42]
     sh.forEach((a, i) => { const k = (i + 1) % 4, b = sh[k], n: V3 = [b[1] - a[1], a[0] - b[0], 0]; if (i < 3) poly(red, [[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], top[k]], [a[0], a[1], top[i]]], n) })
     const e: V3[] = [[11.9, -7.8, 3.1], [19.5, -8.0, 3.1], [19.57, -4.42, 3.6], [11.9, -4.22, 3.6]]
