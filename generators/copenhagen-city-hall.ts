@@ -113,23 +113,23 @@ function build(detail: boolean) {
     const f = 0.14, b = 0.065
     if (kind === 'arch') {
       const sp = z1 - hw
-      w.poly(frame, arched(u, hw + f, z0 - f, sp, 7), d + 0.06)
-      w.poly(win, arched(u, hw, z0, sp, 7), d + 0.1)
-      w.rect(frame, u - b, u + b, z0, z1 - 0.05, d + 0.14); w.rect(frame, u - hw, u + hw, sp - b, sp + b, d + 0.14)
+      w.poly(frame, arched(u, hw + f, z0 - f, sp, 7), d + 0.09)
+      w.poly(win, arched(u, hw, z0, sp, 7), d + 0.12)
+      w.rect(frame, u - b, u + b, z0, z1 - 0.05, d + 0.15); w.rect(frame, u - hw, u + hw, sp - b, sp + b, d + 0.15)
       return
     }
     if (kind === 'lunette') {
       // A square light under a dark round-headed panel.
       const top = z1 - hw * 0.8
-      w.poly(slate, arched(u, hw + 0.12, z0, top, 7).map(([a, z]) => [a, z > top ? top + (z - top) * 0.8 : z] as XY), d + 0.04)
+      w.poly(slate, arched(u, hw + 0.12, z0, top, 7).map(([a, z]) => [a, z > top ? top + (z - top) * 0.8 : z] as XY), d + 0.06)
       z1 = top
     }
-    if (kind === 'twin') for (const s of [-1, 1]) w.poly(slate, arched(u + s * hw * 0.52, hw * 0.52 + 0.06, z0, z1, 6), d + 0.04)
-    w.rect(frame, u - hw - f, u + hw + f, z0 - f, z1 + f, d + 0.06)
-    w.rect(win, u - hw, u + hw, z0, z1, d + 0.1)
-    for (const m of kind === 'dark' ? [-hw / 3, hw / 3] : [0]) w.rect(frame, u + m - b, u + m + b, z0, z1, d + 0.14)
+    if (kind === 'twin') for (const s of [-1, 1]) w.poly(slate, arched(u + s * hw * 0.52, hw * 0.52 + 0.06, z0, z1, 6), d + 0.06)
+    w.rect(frame, u - hw - f, u + hw + f, z0 - f, z1 + f, d + 0.09)
+    w.rect(win, u - hw, u + hw, z0, z1, d + 0.12)
+    for (const m of kind === 'dark' ? [-hw / 3, hw / 3] : [0]) w.rect(frame, u + m - b, u + m + b, z0, z1, d + 0.15)
     const zs = kind === 'dark' ? [0.36, 0.7] : [0.42]
-    for (const t of zs) w.rect(frame, u - hw, u + hw, z0 + (z1 - z0) * t - b, z0 + (z1 - z0) * t + b, d + 0.14)
+    for (const t of zs) w.rect(frame, u - hw, u + hw, z0 + (z1 - z0) * t - b, z0 + (z1 - z0) * t + b, d + 0.15)
   }
   /** A moulding along a wall: a chamfered ledge close up, a flat band from afar. */
   function band(p: Part, w: Wall, z0: number, z1: number, d = 0.16, u0 = 0, u1 = w.L) {
@@ -183,7 +183,7 @@ function build(detail: boolean) {
     if (detail) {
       for (const u of [...ls]) pane(w, u, 0.45, 2.3, 3.2, 'white', 0.18)
       // Rainwater pipes.
-      if (w === front) for (const x of [19.9, -19.9]) w.rect(slate, w.ux(x) - 0.13, w.ux(x) + 0.13, 0, 24.7, 0.2)
+      if (w === front) for (const x of [19.9, -19.9]) w.rect(slate, w.ux(x) - 0.13, w.ux(x) + 0.13, 0, 24.7, 0.24)
     }
   }
   // The corner oriels of the front, corbelled out under copper caps.
@@ -251,7 +251,7 @@ function build(detail: boolean) {
     if (detail) {
       for (let u = 1.2; u < w.L - 0.8; u += 1.2) w.rect(brick, u - 0.13, u + 0.13, 17.9, 19.2, 0.1)
       w.box(brick, 0, w.L, 19.1, 19.6, 0, 0.25)
-      for (const z of [5.4, 6.4, 7.4]) w.rect(pale, 0.02, w.L - 0.02, z - 0.07, z + 0.07, 0.02)
+      for (const z of [5.4, 6.4, 7.4]) w.rect(pale, 0.02, w.L - 0.02, z - 0.07, z + 0.07, 0.03)
       band(slate, w, 3.4, 3.8, 0.12)
     }
     const us = w === rear ? bay.map((x) => w.ux(x)) : bayY.map((y) => w.uy(y))
@@ -293,6 +293,7 @@ function build(detail: boolean) {
     for (const s of [-1, 1]) {
       const over = 0.25
       face(slate, [w.at(u + s * (h + 0.2), ze - 0.2, d + over), w.at(u, zt + 0.08, d + over), w.at(u, zt + 0.08, back(zt)), w.at(u + s * (h + 0.2), ze - 0.2, back(ze - 0.2))], [w.t[0] * s, w.t[1] * s, 1])
+      face(slate, [w.at(u + s * (h + 0.2), ze - 0.2, d + over), w.at(u, zt + 0.08, d + over), w.at(u, zt + 0.08, 0), w.at(u + s * (h + 0.2), ze - 0.2, 0)], [-w.t[0] * s, -w.t[1] * s, -1]) // the verge from below
       face(brick, [w.at(u + s * h, E2 - 0.2, 0), w.at(u + s * h, ze, 0), w.at(u + s * h, ze, back(ze))], [w.t[0] * s, w.t[1] * s, 0])
     }
     const t = w.at(u, zt, 0.1)
@@ -324,6 +325,11 @@ function build(detail: boolean) {
   face(slate, [[-A, B, E1 + 0.05], [-A, G1, E1 + 0.05], [XI0, G1, R1], [XI0, 54.7, R1]], [-1, 0, 1])
   face(slate, [[XI1, 54.7, R1], [XI1 - 1, 54.7, R1], [XI1 - 1, YI, R1], [XI1, YI, R1]], [0, 0, 1])
   face(slate, [[XI0, 54.7, R1], [XI0 + 1, 54.7, R1], [XI0 + 1, YI, R1], [XI0, YI, R1]], [0, 0, 1])
+  // The sides of those corner pieces over the valley.
+  face(slate, [[XI1 - 1, 54.7, R1], [XI1 - 1, YI, R1], [XI1 - 1, YI, 33.2]], [-1, 0, 0])
+  face(slate, [[XI0 + 1, 54.7, R1], [XI0 + 1, YI, R1], [XI0 + 1, YI, 33.2]], [1, 0, 0])
+  // The south-west slope's end over the cross range.
+  face(brick, [[-A, G1, E1 + 0.05], [XI0, G1, E1 + 0.05], [XI0, G1, R1]], [0, -1, 0])
   const zr = E2 + 0.05
   face(slate, [[A, C, zr], [A, G0, zr], [XI1, G0, 29], [XI1, YR, 29]], [1, 0, 1])
   face(slate, [[-A, C, zr], [-A, G0, zr], [XI0, G0, 29], [XI0, YR, 29]], [-1, 0, 1])
@@ -332,6 +338,7 @@ function build(detail: boolean) {
   {
     const p = new Wall([24.5, yp], [-22.2, yp]), y = yp
     p.rect(copper, 0, p.L, 31, 31.75, 0.06); face(copper, [[24.5, y, 31.75], [-22.2, y, 31.75], [-22.2, y - 0.4, 31.75], [24.5, y - 0.4, 31.75]], [0, 0, 1])
+    face(copper, [[24.5, y - 0.4, 30.9], [-22.2, y - 0.4, 30.9], [-22.2, y - 0.4, 31.75], [24.5, y - 0.4, 31.75]], [0, -1, 0])
     if (detail) p.box(gilt, 0, p.L, 31.55, 31.75, 0.06, 0.2)
     for (const x of [-20.8, -11.6, -3.6 - 0.2, 5.9, 14.4, 23.4]) {
       prism(copper, rectRing(x - 0.28, y - 0.2, x + 0.28, y + 0.36), 30.6, 32.4)
@@ -339,6 +346,7 @@ function build(detail: boolean) {
     }
     const s: XY[] = [[-1.7, 31.4], [1.7, 31.4], [1.75, 33.2], [1.2, 34.4], [0, 35.4], [-1.2, 34.4], [-1.75, 33.2]]
     p.solid(gilt, s.map(([a, z]) => [p.ux(0.7) + a, z] as XY), -0.3, 0.3)
+    face(gilt, s.map(([a, z]) => p.at(p.ux(0.7) + a, z, -0.3)), [0, -1, 0])
     if (detail) for (const [a, h] of [[-0.75, 33.4], [0, 34.2], [0.75, 33.4]]) p.box(copper, p.ux(0.7) + a - 0.26, p.ux(0.7) + a + 0.26, 32.0, h, 0.3, 0.42)
   }
   // Roof lights on the slopes.
@@ -364,7 +372,7 @@ function build(detail: boolean) {
     w.rect(brick, 0, w.L, foot, z)
     face(brick, [w.at(0, foot, -T), w.at(w.L, foot, -T), w.at(w.L, z, -T), w.at(0, z, -T)], [-w.n[0], -w.n[1], 0])
     face(slate, [w.at(0, z, 0), w.at(w.L, z, 0), w.at(w.L, z, -T), w.at(0, z, -T)], [0, 0, 1])
-    if (detail) w.rect(pale, 0, w.L, z - 0.45, z - 0.15, 0.03)
+    if (detail) w.rect(pale, 0, w.L, z - 0.45, z - 0.15, 0.08)
     const step = (w.L - trimEnds * 2) / n
     for (let i = 0; i < n; i++) {
       const u = trimEnds + (i + 0.5) * step, h = z > 34 ? 1.95 : 1.6
@@ -380,6 +388,7 @@ function build(detail: boolean) {
   }
   const bf = battlement([XI1 - 0.2, YI], [XI0 + 0.2, YI], 27, W1, 12, 2.1, 2.2)
   battlement([XI0, YI], [XI0, G1 - 0.2], 29, W1, 6, 2.1, 2)
+  face(brick, [[XI0, G1 - 0.2, 29], [XI0 + T, G1 - 0.2, 29], [XI0 + T, G1 - 0.2, W1], [XI0, G1 - 0.2, W1]], [0, -1, 0])
   battlement([XI1, 19.2], [XI1, YI], 29, W1, 6, 2.1, 2)
   battlement([XI0, G0 + 0.2], [XI0, YR], 27, W2, detail ? 14 : 11, detail ? 2.0 : 2.3, 1)
   battlement([XI1, YR], [XI1, G0 + 0.2], 27, W2, detail ? 14 : 11, detail ? 2.0 : 2.3, 1)
@@ -399,14 +408,22 @@ function build(detail: boolean) {
 
   /** A lantern turret on a corner of the battlements: open granite stage, broach spire. */
   function lantern(x: number, y: number, z: number, tip: number, foot: number) {
-    const r = rectRing(x - 1.35, y - 1.35, x + 1.35, y + 1.35), s = rectRing(x - 1.1, y - 1.1, x + 1.1, y + 1.1), zc = z + 2.9
+    // On the floodlit front the base stands clear of the battlement's face.
+    const fy = y > 0 ? 0.05 : 0
+    const r = rectRing(x - 1.35, y - 1.35, x + 1.35, y + 1.35 + fy), s = rectRing(x - 1.1, y - 1.1, x + 1.1, y + 1.1), zc = z + 2.9
     prism(brick, r, foot, z + 0.4, slate)
     const ws = wallsOf(s)
     for (const w of ws) {
-      const hw = 0.62
-      for (const [a, b] of [[0, w.L / 2 - hw], [w.L / 2 + hw, w.L]]) w.rect(slate, a, b, z + 0.4, zc)
+      const hw = 0.62, inner = -0.3 // the stage is seen through, so close up its piers have inner faces
+      for (const [a, b] of [[0, w.L / 2 - hw], [w.L / 2 + hw, w.L]]) {
+        w.rect(slate, a, b, z + 0.4, zc)
+        if (detail) face(slate, [w.at(a, z + 0.4, inner), w.at(b, z + 0.4, inner), w.at(b, zc, inner), w.at(a, zc, inner)], [-w.n[0], -w.n[1], 0])
+      }
       const A1 = arc(w.L / 2, z + 1.95, hw, 180, 0, detail ? 6 : 3)
-      for (let i = 0; i < A1.length - 1; i++) w.poly(slate, [A1[i], A1[i + 1], [A1[i + 1][0], zc], [A1[i][0], zc]])
+      for (let i = 0; i < A1.length - 1; i++) {
+        const s: XY[] = [A1[i], A1[i + 1], [A1[i + 1][0], zc], [A1[i][0], zc]]
+        w.poly(slate, s); if (detail) face(slate, s.map(([a, z]) => w.at(a, z, inner)), [-w.n[0], -w.n[1], 0])
+      }
       if (detail) {
         for (const e of [-1, 1]) face(slate, [w.at(w.L / 2 + e * hw, z + 0.4, 0), w.at(w.L / 2 + e * hw, z + 0.4, -0.3), w.at(w.L / 2 + e * hw, z + 1.95, -0.3), w.at(w.L / 2 + e * hw, z + 1.95, 0)], [-w.t[0] * e, -w.t[1] * e, 0])
         w.box(slate, w.L / 2 - hw, w.L / 2 + hw, z + 0.4, z + 0.9, -0.2, 0)
@@ -426,7 +443,6 @@ function build(detail: boolean) {
     const g = new Wall([x0, G1], [x0, G0]), L = g.L, u = L / 2
     const face5: XY[] = [[0, 0], [L, 0], [L, ze], [u, zt], [0, ze]]
     g.poly(brick, face5)
-    new Wall([-26.9, G1], [x0, G1]).rect(brick, 0, 10.7, 20, ze)
     for (const [y, s] of [[G1, 1], [G0, -1]] as XY[]) {
       face(brick, [[x0, y, 0], [XI0, y, 0], [XI0, y, ze], [x0, y, ze]], [0, s, 0])
       face(slate, [[x0 - 0.15, y + s * 0.35, ze - 0.35], [XI0, y + s * 0.35, ze - 0.35], [XI0, ym, zt - 0.15], [x0 - 0.15, ym, zt - 0.15]], [0, s, 1])
@@ -482,6 +498,8 @@ function build(detail: boolean) {
     for (const [x, xw, s] of [[x0, XI0 + T, -1], [x1, XI1 - T, 1]]) {
       face(copper, [P(x, 0), P(x, 1), [x, y1, 28.5], [x, y0, 26]], [s, 0, 0])
       face(slate, [[x, y0 - 1.1, 25.8], [x, y1, 28.5], [xw, y1, 34.5], [xw, y0 - 1.1, 34.4]], [-s, 0, 1])
+      face(slate, [[x, y0 - 1.1, 25.8], [xw, y0 - 1.1, 25.8], [xw, y0 - 1.1, 34.4]], [0, -1, 0])
+      if (s < 0) face(slate, [[xw, y0 - 1.1, 25.8], [xw, G1 - 0.2, 25.8], [xw, G1 - 0.2, 34.4], [xw, y0 - 1.1, 34.4]], [-1, 0, 0])
     }
     face(copper, [P(x0, 0), P(x1, 0), [x1, y0, 24], [x0, y0, 24]], [0, -1, 0])
     // A deck under the valleys around the cross range, so no gap shows the ground.
@@ -534,8 +552,9 @@ function build(detail: boolean) {
   // The two octagonal stair towers in the court, under tall slate caps.
   for (const s of [-1, 1]) {
     const x = s < 0 ? -18.6 : 20.9 - 2.2, y = s < 0 ? -8.35 : -8.6, r = ngon(x, y, 3.05), ws = wallsOf(r)
-    brick.loft([up(r, 0), up(r, 24)])
-    slate.loft([up(grow(r, 0.06), 0), up(grow(r, 0.06), 2.6)])
+    // Without the side buried in the wing.
+    for (const w of ws) if (w.n[0] * s < 0.9) w.rect(brick, 0, w.L, 0, 24)
+    for (const w of wallsOf(grow(r, 0.06))) if (w.n[0] * s < 0.9) w.rect(slate, 0, w.L, 0, 2.6)
     for (const w of ws) if (w.n[0] * -s > -0.1) {
       for (const z of detail ? [4.4, 5.4, 6.4, 7.4, 8.4, 13.5] : [5.4, 7.4, 13.5]) w.rect(pale, 0, w.L, z - 0.16, z + 0.16, 0.04)
       if (detail) band(pale, w, 21.0, 21.35, 0.12)
@@ -581,7 +600,8 @@ function build(detail: boolean) {
     // Round-headed copper gable and the bay under its crown dome.
     w.solid(brick, [[uc - 3.4, 22], [uc + 3.4, 22], ...arc(uc, 25.0, 3.4, 0, 180, detail ? 12 : 7)], -4, 0.35)
     const Oa = arc(uc, 25.0, 3.8, 0, 180, detail ? 12 : 7)
-    w.solid(copper, Oa, -4.2, 0.3); 
+    w.solid(copper, Oa, -4.2, 0.3)
+    if (detail) face(copper, Oa.map(([a, z]) => w.at(a, z, -4.2)), [0, 1, 0])
     w.poly(brick, arc(uc, 25.0, 3.3, 0, 180, detail ? 12 : 7), 0.4)
     if (detail) { w.rect(win, uc - 1.4, uc - 0.7, 25.5, 26.4, 0.45); w.rect(win, uc + 0.7, uc + 1.4, 25.5, 26.4, 0.45); w.box(copper, uc - 0.6, uc + 0.6, 28.5, 30.0, -0.3, 0.3) }
     const n = detail ? 16 : 6, by = ym - 0.1
@@ -609,7 +629,7 @@ function build(detail: boolean) {
         for (let k = 0; k <= 8; k++) w.box(slate, u - 2.8 + k * 0.68, u - 2.62 + k * 0.68, 59.35, 60.35, 1.08, 1.22)
         for (const s of [-1, 1]) w.box(slate, u + s * 2.78 - 0.08, u + s * 2.78 + 0.08, 59.35, 60.5, 0, 1.05)
         w.box(slate, 0, w.L, 57.2, 57.5, 0, 0.2); w.box(slate, 0, w.L, 62.95, 63.15, 0, 0.12)
-        corbels(brick, w, 56.7, 57.2, 0.8, 0.4, 0.18)
+        corbels(brick, w, 56.7, 57.2, 0.8, 0.34, 0.18)
       } else {
         w.solid(slate, [[u - 2.7, 58.9], [u - 2.7, 56.9], [u + 2.7, 56.9], [u + 2.7, 58.9]], 0, 0.5)
         w.rect(slate, u - 2.85, u + 2.85, 59.35, 60.5, 1.2)
@@ -685,6 +705,17 @@ function build(detail: boolean) {
     brick.loft([up(ngon(tx, ty, 1.6), 24), up(ngon(tx, ty, 1.6), 40.6)])
     for (const w of wallsOf(ngon(tx, ty, 1.6))) if (w.n[1] < 0.3 && w.n[0] < 0.8) w.rect(pale, 0.22, w.L - 0.22, 36.8, 39.4, 0.05)
     turned(slate, tx, ty, [[40.3, 1.6], [40.8, 1.9], [41.2, 1.85], [45.4, 0.05]])
+  }
+
+  // The low model drops the slivers at the spires' tips, a few centimetres wide, and undersides on the ground.
+  if (!detail) for (const p of [slate, copper, gilt, pale]) {
+    const keep = Array.from({ length: p.triangles }, (_, t) => t).filter((t) => {
+      const [a, b, c] = [0, 3, 6].map((k) => p.pos.slice(t * 9 + k, t * 9 + k + 3))
+      if (Math.max(a[1], b[1], c[1]) < 1e-6) return false
+      const e = b.map((v, k) => v - a[k]), f = c.map((v, k) => v - a[k])
+      return Math.hypot(e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]) > 0.15
+    })
+    p.pos = keep.flatMap((t) => p.pos.slice(t * 9, t * 9 + 9)); p.nrm = keep.flatMap((t) => p.nrm.slice(t * 9, t * 9 + 9)); p.uv = keep.flatMap((t) => p.uv.slice(t * 6, t * 6 + 6))
   }
 
   // Everything above the ground line stands FOOT higher; the walls run down.
