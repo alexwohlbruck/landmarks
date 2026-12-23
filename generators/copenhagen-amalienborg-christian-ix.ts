@@ -121,7 +121,7 @@ const spec: Palace = {
 
 /** Harsdorff's colonnade over Amaliegade, from this palace's pavilion to Christian VII's. */
 function colonnade(K: ReturnType<typeof palace>) {
-  const { P, D, ccw, wall, shelf } = K
+  const { P, D, ccw, wall, shelf, scroll } = K
   // s runs along the colonnade from this palace, t back from the square.
   const Q: XY = [50.44, 32.11], O: XY = [35.94, 17.57], N: XY = [42.68, 10.87]
   const L = Math.hypot(Q[0] - O[0], Q[1] - O[1]), W = Math.hypot(N[0] - O[0], N[1] - O[1])
@@ -131,8 +131,8 @@ function colonnade(K: ReturnType<typeof palace>) {
   const S = [2.55, 7.7, 12.85, 18] // column rows, evenly under the beam
   // Closed end walls, rusticated lightly.
   for (const [s0, s1] of [[0, a], [L - a, L]]) {
-    block(P.stone, s0, e, s1, W - e, -FOOT, 10.1, false)
-    block(P.dormer, s0, e - 0.1, s1 - (s0 ? 0.03 : -0.1), W - e + 0.1, -FOOT, 0.75)
+    block(P.stone, s0, e, s1, W - e, 0.75, 10.1, false)
+    block(P.dormer, s0 ? s0 - 0.1 : 0, e - 0.1, s0 ? s1 : s1 + 0.1, W - e + 0.1, -FOOT, 0.75)
   }
   if (D) for (const v of [e, W - e]) for (const [s0, s1] of [[0, a], [L - a, L]]) {
     const w = wall(p(s0, v), p(s1, v), p(s0, W / 2)).w
@@ -141,11 +141,11 @@ function colonnade(K: ReturnType<typeof palace>) {
   // Doors with pediments in the passage walls.
   for (const [s, k] of [[a, 1], [L - a, -1]]) {
     const { w } = wall(p(s, 1), p(s, W - 1), p(s - k * 5, W / 2)), u = w.L / 2
-    w.rect(P.door, u - 0.75, u + 0.75, 0.3, 3.6, D ? 0.1 : 0.05)
+    w.box(P.door, u - 0.75, u + 0.75, 0.3, 3.6, 0, 0.16) // proud of the plinth
     const tri: XY[] = [[u - 1.6, 4.3], [u + 1.6, 4.3], [u, 5.25]]
     if (D) {
       for (const j of [-1, 1]) w.box(P.stone, u + j * 1.02 - 0.24, u + j * 1.02 + 0.24, 0, 3.85, 0, 0.28)
-      w.box(P.stone, u - 1.35, u + 1.35, 3.85, 4.3, 0, 0.3); w.solid(P.stone, tri, 0, 0.5); w.poly(P.old, [[u - 1.05, 4.45], [u + 1.05, 4.45], [u, 5.05]], 0.52)
+      w.box(P.stone, u - 1.35, u + 1.35, 3.85, 4.3, 0, 0.3); w.solid(P.stone, tri, 0, 0.5); w.poly(P.old, [[u - 1.05, 4.45], [u + 1.05, 4.45], [u, 5.05]], 0.54)
     } else w.solid(P.stone, tri, 0, 0.35)
   }
   // Ionic columns: free ones four deep, and one against each end of the walls.
@@ -158,7 +158,7 @@ function colonnade(K: ReturnType<typeof palace>) {
       // Scrolls to the square and to the street, with fillets for the flutes.
       for (const [v, c] of [[t - 0.5, 1], [t + 0.5, -1]]) {
         const { w, s: d } = wall(p(s - 1, v), p(s + 1, v), p(s, v + c))
-        for (const j of [-1, 1]) w.solid(P.stone, ngon(d(1 + j * 0.62), 9.68, 0.27, 8), -0.15, 0.2)
+        for (const j of [-1, 1]) scroll(w, d(1 + j * 0.62), 9.68, 0.27, -0.15, 0.2)
       }
     } else turned(P.stone, x, y, [[0.8, 0.68], [9.4, 0.54], [9.6, 0.74], [10.1, 0.74]], 8, true)
   }
@@ -171,8 +171,8 @@ function colonnade(K: ReturnType<typeof palace>) {
     const { w } = wall(p(0, t), p(L, t), p(0, W / 2))
     w.rect(P.stone, 0, w.L, 10.1, 11.75)
     if (D) { shelf(P.stone, w, 0, w.L, 10.42, 10.75, 0, 0.06); shelf(P.stone, w, 0, w.L, 10.75, 10.9, 0, 0.16) }
-    shelf(P.stone, w, 0, w.L, D ? 11.75 : 11.65, 12.05, 0, 0.4)
-    shelf(P.stone, w, 0, w.L, 12.05, 12.3, 0, 0.62)
+    shelf(P.stone, w, 0, w.L, D ? 11.75 : 11.65, 12.05, 0, 0.4, true)
+    shelf(P.stone, w, 0, w.L, 12.05, 12.3, 0, 0.62, true)
     if (D) {
       const n = Math.round(w.L / 0.55)
       for (let i = 0; i < n; i++) w.box(P.stone, ((i + 0.22) * w.L) / n, ((i + 0.78) * w.L) / n, 11.52, 11.75, 0, 0.26)
@@ -194,8 +194,8 @@ function colonnade(K: ReturnType<typeof palace>) {
 function build(D: boolean) {
   const K = palace(spec, D), { P, wall } = K
   const rear = wall([22.77, -13.32], [-23.75, -13.32], [0, 0]), u = rear.s(22.77 - M)
-  rear.w.rect(P.white, u - 0.85, u + 0.85, 1.5, 5.3, D ? 0.1 : 0.05)
-  rear.w.rect(P.glass, u - 0.68, u + 0.68, 2.6, 5.15, D ? 0.14 : 0.1)
+  rear.w.rect(P.white, u - 0.85, u + 0.85, 1.5, 5.3, D ? 0.13 : 0.05)
+  rear.w.rect(P.glass, u - 0.68, u + 0.68, 2.6, 5.15, D ? 0.17 : 0.1)
   gardenSteps(K, M, -13.32, 1.5)
   colonnade(K)
   return stand(K.parts)

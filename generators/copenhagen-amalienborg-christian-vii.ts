@@ -142,13 +142,23 @@ export function palace(S: Palace, D: boolean) {
   }
   const box = (p: Part, u0: number, v0: number, u1: number, v1: number, z0: number, z1: number, top = true) =>
     prism(p, ccw([[u0, v0], [u1, v0], [u1, v1], [u0, v1]]), z0, z1, top ? p : null)
-  const shelf = (p: Part, w: Wall, u0: number, u1: number, z0: number, z1: number, d0: number, d1: number) => {
-    // A ledge without its back and, from afar, without its underside.
+  const shelf = (p: Part, w: Wall, u0: number, u1: number, z0: number, z1: number, d0: number, d1: number, ends = false) => {
+    // A ledge without its back and, from afar, without its underside and, unless asked, its ends.
     w.rect(p, u0, u1, z0, z1, d1)
     face(p, [w.at(u0, z1, d0), w.at(u1, z1, d0), w.at(u1, z1, d1), w.at(u0, z1, d1)], [0, 0, 1])
-    if (!D) return
-    face(p, [w.at(u0, z0, d0), w.at(u1, z0, d0), w.at(u1, z0, d1), w.at(u0, z0, d1)], [0, 0, -1])
+    // Where it runs past the wall's corner it needs a back, and an end.
+    for (const [a, b, u, k] of [[u0, Math.min(0, u1), u0, -1], [Math.max(w.L, u0), u1, u1, 1]]) if (b - a > 0.01) {
+      face(p, [w.at(a, z0, d0), w.at(b, z0, d0), w.at(b, z1, d0), w.at(a, z1, d0)], [-w.n[0], -w.n[1], 0])
+      if (!D) face(p, [w.at(u, z0, d0), w.at(u, z0, d1), w.at(u, z1, d1), w.at(u, z1, d0)], [w.t[0] * k, w.t[1] * k, 0])
+    }
+    if (!D && !ends) return
+    if (D) face(p, [w.at(u0, z0, d0), w.at(u1, z0, d0), w.at(u1, z0, d1), w.at(u0, z0, d1)], [0, 0, -1])
     for (const [u, k] of [[u0, -1], [u1, 1]]) face(p, [w.at(u, z0, d0), w.at(u, z0, d1), w.at(u, z1, d1), w.at(u, z1, d0)], [w.t[0] * k, w.t[1] * k, 0])
+  }
+  /** A capital's scroll, seen from behind too. */
+  const scroll = (w: Wall, u: number, z: number, q: number, d0: number, d1: number) => {
+    w.solid(stone, ngon(u, z, q, 8), d0, d1)
+    face(stone, ngon(u, z, q, 8).map(([a, b]) => w.at(a, b, d0)), [-w.n[0], -w.n[1], 0])
   }
   type Head = 'flat' | 'seg' | 'arch'
   const headed = (u: number, hw: number, z0: number, z1: number, h: Head): XY[] => {
@@ -216,7 +226,7 @@ export function palace(S: Palace, D: boolean) {
   const urn = (p: XY, z: number, h = 1.7, r = 0.46) => {
     const [x, y] = m(p)
     if (D) turned(old, x, y, [[z, r * 0.62], [z + h * 0.13, r * 0.62], [z + h * 0.15, r * 0.34], [z + h * 0.24, r * 0.34], [z + h * 0.45, r * 0.95], [z + h * 0.68, r], [z + h * 0.76, r * 0.62], [z + h * 0.84, r * 0.95], [z + h * 0.88, r * 0.6], [z + h, 0]], 8)
-    else turned(old, x, y, [[z, r * 0.45], [z + h * 0.6, r * 1.1], [z + h, r * 0.4]], 4)
+    else turned(old, x, y, [[z, r * 0.45], [z + h * 0.6, r * 1.1], [z + h, r * 0.4], [z + h, 0]], 4)
     if (D) for (const k of [-1, 1]) turned(old, x + k * r * 0.98, y, [[z + h * 0.55, 0], [z + h * 0.72, r * 0.2], [z + h * 0.92, 0]], 4)
   }
   const blob = (p: Part, c: V3, r: V3, n = 6) => {
@@ -285,17 +295,23 @@ export function palace(S: Palace, D: boolean) {
       w.rect(old, u0, u1, z0, z1, d1)
       face(old, [w.at(u0, z1, d1), w.at(u1, z1, d1), w.at(u1, z1, d0), w.at(u0, z1, d0)], [0, 0, 1])
       face(old, [w.at(u0, z0, d0), w.at(u1, z0, d0), w.at(u1, z1, d0), w.at(u0, z1, d0)], [-w.n[0], -w.n[1], 0])
+      for (const [u, k] of [[u0, -1], [u1, 1]]) face(old, [w.at(u, z0, d0), w.at(u, z0, d1), w.at(u, z1, d1), w.at(u, z1, d0)], [w.t[0] * k, w.t[1] * k, 0])
       return
     }
-    w.box(old, u0, u1, z0, z0 + 0.42, d0, d1)
-    w.box(old, u0, u1, z1 - 0.28, z1, d0 - 0.05, d1 + 0.05)
+    // Seen over the roof from behind, so everything has a back.
+    const solid2 = (a: number, b: number, z: number, y: number, e0: number, e1: number) => {
+      w.box(old, a, b, z, y, e0, e1)
+      face(old, [w.at(a, z, e0), w.at(b, z, e0), w.at(b, y, e0), w.at(a, y, e0)], [-w.n[0], -w.n[1], 0])
+    }
+    solid2(u0, u1, z0, z0 + 0.42, d0, d1)
+    solid2(u0, u1, z1 - 0.28, z1, d0 - 0.05, d1 + 0.05)
     const n = Math.max(1, Math.round((u1 - u0) / gap)), step = (u1 - u0) / n
     for (let i = 0; i <= n; i++) {
       const c = Math.min(u1 - 0.42, Math.max(u0 + 0.42, u0 + i * step))
-      w.box(old, c - 0.42, c + 0.42, z0, z1 - 0.28, d0 - 0.06, d1 + 0.07)
+      solid2(c - 0.42, c + 0.42, z0, z1 - 0.28, d0 - 0.06, d1 + 0.07)
       if (i === n) break
       const a = c + 0.42, e = Math.min(u1 - 0.42, u0 + (i + 1) * step) - 0.42, k = Math.max(1, Math.round((e - a) / 0.62))
-      for (let j = 0; j < k; j++) { const x = a + ((j + 0.5) * (e - a)) / k; w.box(old, x - 0.19, x + 0.19, z0 + 0.42, z1 - 0.28, d0 + 0.08, d1 - 0.08) }
+      for (let j = 0; j < k; j++) { const x = a + ((j + 0.5) * (e - a)) / k; solid2(x - 0.19, x + 0.19, z0 + 0.42, z1 - 0.28, d0 + 0.08, d1 - 0.08) }
     }
   }
 
@@ -320,7 +336,7 @@ export function palace(S: Palace, D: boolean) {
   flat(stone, porchPlan, BAND)
   flat(stone, porchPlan, 14.6, false)
   mould(sideMat, RT, D ? [[6.0, 0], [6.12, 0.16], [6.35, 0.2], [6.42, 0.3], [BAND, 0.3], [BAND, 0]] : [[6.05, 0], [6.4, 0.25], [BAND, 0]])
-  if (D) { RT.forEach((p, i) => { const w = new Wall(p, RT[(i + 1) % RT.length]); shelf(sideMat(w), w, -0.05, w.L + 0.05, B, 1.5, 0, 0.09) }); mould(sideMat, RT, [[14.6, 0.05], [14.85, 0.08], [15, 0.16], [15.05, 0]]) }
+  if (D) { mould(sideMat, RT, [[B, 0.09], [1.5, 0.09], [1.5, 0]]); mould(sideMat, RT, [[14.6, 0.05], [14.85, 0.08], [15, 0.16], [15.05, 0]]) }
   mould(sideMat, RT, D ? [[15.35, 0], [15.55, 0.22], [15.65, 0.55], [15.9, 0.62], [CORNICE, 0.78], [CORNICE, -0.5]] : [[15.35, 0], [CORNICE, 0.72], [CORNICE, -0.5]])
   RT.forEach((p, i) => {
     const w = new Wall(p, RT[(i + 1) % RT.length])
@@ -334,6 +350,7 @@ export function palace(S: Palace, D: boolean) {
   // Hipped roof of black glazed tiles, its foot behind the parapet.
   const o = S.roof, ze = 16.3, h = (o.f - o.b) / 2, vm = (o.f + o.b) / 2
   flat(tile, [[l + 0.3, b + 0.3], [r - 0.3, b + 0.3], [r - 0.3, f - 0.1], [l + 0.3, f - 0.1]], ze - 0.05)
+  flat(tile, [[pl + 0.3, f - 0.1], [pr - 0.3, f - 0.1], [pr - 0.3, pf - 0.3], [pl + 0.3, pf - 0.3]], ze - 0.05) // over the porch
   const E1: XY = [o.l + h, vm], E2: XY = [o.r - h, vm]
   for (const [pts, n] of [
     [[at([o.l, o.f], ze), at([o.r, o.f], ze), at(E2, RIDGE), at(E1, RIDGE)], [0, 1, 1]],
@@ -363,14 +380,16 @@ export function palace(S: Palace, D: boolean) {
     const out = ({ back: [0, -1], front: [0, 1], left: [1, 0], right: [-1, 0] } as Record<string, XY>)[q.side]
     const z0 = ze + slope * q.d, z1 = z0 + h2, d1 = q.d + h2 / (slope - 0.3), z2 = ze + slope * d1
     const W2 = wall(put(-3, q.d), put(3, q.d), put(0, 9)), u = W2.s(3)
-    W2.w.poly(P[q.roof === 'dormer' ? 'white' : 'old'], q.round ? headed(u, w / 2, z0 - 0.1, z1, 'arch') : headed(u, w / 2, z0 - 0.1, z1, 'flat'), 0)
+    const e = w / 2 + 0.12, zs = q.round ? z1 - w * 0.3 : z1
+    // The cheeks' top: under the eaves line of a gabled roof. The front fills the gable.
+    const zc = q.round ? z1 + 0.12 - ((0.12 + w * 0.3) * w) / 2 / e : z1, dc = q.d + (zc - z0) / (slope - 0.3)
+    W2.w.poly(P[q.roof === 'dormer' ? 'white' : 'old'], q.round ? [[u - w / 2, z0 - 0.1], [u + w / 2, z0 - 0.1], [u + w / 2, zc], [u, z1 + 0.12], [u - w / 2, zc]] : headed(u, w / 2, z0 - 0.1, z1, 'flat'), 0)
     if (q.round) { W2.w.poly(white, ngon(u, z0 + h2 * 0.52, w * 0.36, D ? 12 : 8), 0.04); W2.w.poly(glass, ngon(u, z0 + h2 * 0.52, w * 0.28, D ? 12 : 8), 0.08) }
     else light(W2.w, u, z0 + 0.12, z1 - 0.12, w / 2 - 0.12, 'flat', 0, false)
-    const e = w / 2 + 0.12, zs = q.round ? z1 - w * 0.3 : z1
     for (const k of [-1, 1]) {
-      const [a, b2, c] = [put((k * w) / 2, q.d), put((k * w) / 2, d1), put((k * w) / 2, q.d)]
+      const [a, b2, c] = [put((k * w) / 2, q.d), put((k * w) / 2, dc), put((k * w) / 2, q.d)]
       const t = put(k, q.d), t0 = put(0, q.d)
-      face(tile, [at(a, z0 - 0.1), at(b2, z2), at(c, z1)], [-(t[0] - t0[0]), t[1] - t0[1], 0])
+      face(tile, [at(a, z0 - 0.1), at(b2, ze + slope * dc), at(c, zc)], [-(t[0] - t0[0]), t[1] - t0[1], 0])
     }
     if (q.round) for (const k of [-1, 1]) face(P[q.roof], [at(put(0, q.d - 0.15), z1 + 0.12), at(put(0, d1 + 0.1), z2 + 0.12), at(put(k * e, d1 - 0.2), zs + 0.3 * (d1 - q.d)), at(put(k * e, q.d - 0.15), zs)], [0, 0, 1])
     else face(P[q.roof], [at(put(-e, q.d - 0.15), z1), at(put(e, q.d - 0.15), z1), at(put(e, d1), z2 + 0.03), at(put(-e, d1), z2 + 0.03)], [out[0], out[1], 3])
@@ -398,8 +417,8 @@ export function palace(S: Palace, D: boolean) {
         if (D) shelf(stone, w, u - 0.55, u + 0.55, 7.25, 7.85, RP, RP + 0.2)
         shelf(stone, w, u - 0.44, u + 0.44, D ? 7.85 : 7.8, 14.6, RP, RP + 0.14)
         if (D) {
-          w.box(stone, u - 0.5, u + 0.5, 14.35, 14.6, RP, RP + 0.26)
-          for (const t of [-1, 1]) w.solid(stone, ngon(u + t * 0.46, 14.28, 0.2, 8), RP + 0.1, RP + 0.32)
+          shelf(stone, w, u - 0.5, u + 0.5, 14.35, 14.6, RP, RP + 0.26)
+          for (const t of [-1, 1]) scroll(w, u + t * 0.46, 14.28, 0.2, RP + 0.1, RP + 0.32)
         }
         if (D) shelf(stone, w, u - 0.72, u + 0.72, 1.6, 5.9, RP, RP + 0.09)
       }
@@ -444,7 +463,7 @@ export function palace(S: Palace, D: boolean) {
         box(stone, C + x - 0.42, pf - 0.97, C + x + 0.42, pf - 0.13, 14.38, 14.6, false)
         for (const v of [pf - 0.2, pf - 0.9]) for (const t of [-1, 1]) {
           const q = wall([C + x - 1, v], [C + x + 1, v], [C, v - 5])
-          q.w.solid(stone, ngon(q.s(1 + t * 0.42), 14.3, 0.21, 8), -0.1, 0.12)
+          scroll(q.w, q.s(1 + t * 0.42), 14.3, 0.21, -0.1, 0.12)
         }
       } else turned(stone, cx, cy, [[7.45, 0.42], [14.2, 0.33], [14.3, 0.46], [14.6, 0.46]], 8, true)
     }
@@ -461,10 +480,16 @@ export function palace(S: Palace, D: boolean) {
 
     // The coat of arms over the porch, with its supporters, and putti along the parapet.
     const v = pf - 0.3
-    const stepped: XY[] = [[-3.6, RAIL], [3.6, RAIL], [3.5, 18.1], [2.9, 18.35], [2.75, 19.1], [2.2, 19.3], [2.05, 20.1], [2.35, 20.5], [1.7, 20.8], [1.75, 21.5], [1.2, 21.7], [0.9, 22.2], [-0.9, 22.2], [-1.2, 21.7], [-1.75, 21.5], [-1.7, 20.8], [-2.35, 20.5], [-2.05, 20.1], [-2.2, 19.3], [-2.75, 19.1], [-2.9, 18.35], [-3.5, 18.1]]
+    // Its stepped outline, (half-width, z) upwards; drawn in level strips, as it is not convex.
+    const stepped: XY[] = [[3.6, RAIL], [3.5, 18.1], [2.9, 18.35], [2.75, 19.1], [2.2, 19.3], [2.05, 20.1], [2.35, 20.5], [1.7, 20.8], [1.75, 21.5], [1.2, 21.7], [0.9, 22.2]]
     const cs = wall([C - 5, v], [C + 5, v], mid)
-    cs.w.solid(old, stepped.map(([x, z]) => [5 + x, z]), -0.5, 0.35)
-    face(old, stepped.map(([x, z]) => cs.w.at(5 + x, z, -0.5)), [0, -1, 0])
+    for (let i = 0; i + 1 < stepped.length; i++) {
+      const [h0, z0] = stepped[i], [h1, z1] = stepped[i + 1], q: XY[] = [[5 - h0, z0], [5 + h0, z0], [5 + h1, z1], [5 - h1, z1]]
+      cs.w.poly(old, q, 0.35)
+      face(old, q.map(([x, z]) => cs.w.at(x, z, -0.5)), [0, -1, 0])
+      for (const k of [-1, 1]) face(old, [cs.w.at(5 + k * h0, z0, -0.5), cs.w.at(5 + k * h0, z0, 0.35), cs.w.at(5 + k * h1, z1, 0.35), cs.w.at(5 + k * h1, z1, -0.5)], [cs.w.t[0] * k * (z1 - z0), cs.w.t[1] * k * (z1 - z0), h0 - h1])
+    }
+    face(old, [cs.w.at(4.1, 22.2, -0.5), cs.w.at(5.9, 22.2, -0.5), cs.w.at(5.9, 22.2, 0.35), cs.w.at(4.1, 22.2, 0.35)], [0, 0, 1])
     if (S.clock) {
       const K = wall([C - 5, pf], [C + 5, pf], mid)
       K.w.poly(white, ngon(5, 16.85, D ? 0.5 : 0.62, D ? 16 : 8), 0.12)
@@ -527,15 +552,18 @@ export function palace(S: Palace, D: boolean) {
     }
     const skinned = (rg: XY[], z: number, pick: (w: Wall) => Skin | undefined) => rg.forEach((p, i) => {
       const w = new Wall(p, rg[(i + 1) % rg.length]), [g, u] = pick(w) ?? ['stone', 'stone']
-      w.rect(P[g], 0, w.L, B, 6.1); if (D) shelf(P[g], w, -0.08, w.L + 0.08, B, 1.45, 0, 0.08)
+      w.rect(P[g], 0, w.L, B, 6.1);
       w.rect(P[u], 0, w.L, 6.1, z)
+      if (i === 0 && D) mould((q) => P[(pick(q) ?? ['stone'])[0]], rg, [[B, 0.08], [1.45, 0.08], [1.45, 0]]) // the plinth, mitred at the corners
     })
     skinned(link, LINK - 0.45, (w) => (near(w, W.front[0], W.front[1]) ? K.front : K.back))
     skinned(pav, LINK - 0.35, (w) => (near(w, IF, OF) || near(w, OF, OB) ? K.pavilion : K.pavilionBack ?? K.pavilion))
     const linkSkin = (w: Wall) => P[(near(w, W.front[0], W.front[1]) ? undefined : K.back?.[1]) ?? 'stone']
     const pavSkin = (w: Wall) => P[(near(w, IF, OF) || near(w, OF, OB) ? undefined : K.pavilionBack?.[1]) ?? 'stone']
     for (const [q, z, t, stone] of [[link, LINK - 0.5, LINK, linkSkin], [pav, LINK - 0.4, LINK + 0.12, pavSkin]] as [XY[], number, number, (w: Wall) => Part][]) {
-      mould(stone, q, D ? [[5.95, 0], [6.08, 0.15], [6.25, 0.24], [6.38, 0.24], [6.38, 0]] : [[6, 0], [6.35, 0.2], [6.4, 0]])
+      // The link's band ends a little lower, so that the two never share a plane where they meet.
+      const zb = q === link ? 6.34 : 6.38
+      mould(stone, q, D ? [[5.95, 0], [6.08, 0.15], [6.25, 0.24], [zb, 0.24], [zb, 0]] : [[6, 0], [6.35, 0.2], [6.4, 0]])
       mould(stone, q, D ? [[z, 0], [z + 0.15, 0.15], [z + 0.25, 0.4], [t, 0.52], [t, -0.4]] : [[z, 0], [t, 0.48], [t, -0.4]])
     }
     // The link's metal roof falls back from the parapet.
@@ -543,7 +571,7 @@ export function palace(S: Palace, D: boolean) {
     sheet.cap(up(grow(link, 0.1), LINK + 0.03), true)
     const [fa, fb] = [F.s(0), F.s(Math.hypot(W.front[1][0] - W.front[0][0], W.front[1][1] - W.front[0][1]))].sort((p, q) => p - q)
     F.w.box(stone, fa, fb, LINK, WING, -0.45, -0.05)
-    face(sheet, [F.w.at(fa, WING - 0.02, -0.45), F.w.at(fb, WING - 0.02, -0.45), F.w.at(fb, LINK + 0.05, -3.6), F.w.at(fa, LINK + 0.05, -3.6)], [0, 0, 1])
+    face(sheet, [F.w.at(fa, WING, -0.45), F.w.at(fb, WING, -0.45), F.w.at(fb, LINK + 0.05, -3.6), F.w.at(fa, LINK + 0.05, -3.6)], [0, 0, 1])
     for (const x of [1.5, 4.9, 8.35]) light(F.w, F.s(x), 7.45, 10.5, 0.82)
     for (const x of [1.5, 8.35]) light(F.w, F.s(x), 2.55, 5.1, 0.82, 'seg')
     for (const x of W.linkCellar) light(F.w, F.s(x), 0.3, 1.1, 0.78, 'flat', 0, false)
@@ -598,7 +626,7 @@ export function palace(S: Palace, D: boolean) {
     for (const { face: i, gate: g } of W.gates) gate(drawn[i].w, drawn[i].s(g.at), g)
   }
 
-  return { P, D, C, m, at, wall, relief, headed, box, light, gate, urn, statue, blob, chimney, mould, balustrade, shelf, flat, ccw, slope, ze, bays,
+  return { P, D, C, m, at, wall, relief, scroll, headed, box, light, gate, urn, statue, blob, chimney, mould, balustrade, shelf, flat, ccw, slope, ze, bays,
     parts: swatches.map((s) => ({ part: parts.get(s)!, material: { ...s } })) }
 }
 
@@ -685,7 +713,7 @@ function build(D: boolean) {
   gardenSteps(K, 0.5, -13.45, 1.6)
   // The cellar door on the yard side, under a small curved hood.
   const side = wall([24.2, -13.45], [24.19, 5.9], [0, 0]), y = side.s(9.85)
-  side.w.rect(P.tile, y - 0.7, y + 0.7, -FOOT, 1.75, 0.07)
+  side.w.rect(P.tile, y - 0.7, y + 0.7, -FOOT, 1.75, d ? 0.13 : 0.07)
   if (d) side.w.solid(P.old, [[y - 1.2, 1.85], [y + 1.2, 1.85], [y + 0.7, 2.2], [y - 0.7, 2.2]], 0, 0.9)
   return stand(K.parts)
 }

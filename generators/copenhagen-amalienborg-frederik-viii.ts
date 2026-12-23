@@ -103,9 +103,9 @@ function build(D: boolean) {
   light(side.w, side.s(SIDE[2]), 12.1, 14.2, 0.8, 'flat', 0, true, P.old)
   // The garden door in the middle of the back.
   const rear = wall([23.94, -13.17], [-23.57, -13.17], [0, 0]), u = rear.s(23.94 - M)
-  rear.w.rect(P.white, u - 0.85, u + 0.85, 1.5, 5.3, D ? 0.1 : 0.05)
-  rear.w.rect(P.glass, u - 0.68, u + 0.68, 2.6, 5.15, D ? 0.14 : 0.1)
-  gardenSteps(K, M, -13.17, 1.5)
+  rear.w.rect(P.white, u - 0.85, u + 0.85, 1.5, 5.3, D ? 0.13 : 0.05)
+  rear.w.rect(P.glass, u - 0.68, u + 0.68, 2.6, 5.15, D ? 0.17 : 0.1)
+  gardenSteps(K, M, -13.17, D ? 1.53 : 1.5) // clear of the plinth's top
   // The terrace in the angle by the harbour-side wing, behind a parapet.
   const [l, r, b, f] = [23.94, 30.63, -8.9, 1.23]
   box(P.white, l, b, r, f, -FOOT, 6.3, false)
