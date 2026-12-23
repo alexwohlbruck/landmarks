@@ -354,13 +354,13 @@ export function build(D: boolean): Mats {
       for (const y of [-10.4, 9.15]) facing(tile, [E(y), dn(E(y), 0, 0.16), dn(E(y), 0.5, 0.16), [X(y, ZE + 0.5), y, ZE + 0.5]], [0, y * 99, 5])
       // two rows of dormers, four each
       for (const [y0, y1] of dor) for (const [zb, zt, sl] of [[12.85, 14.35, 0.55], [15.75, 17.25, 0.6]]) {
-        const ym = (y0 + y1) / 2, k = (ZR + 0.12 - ZE) / Math.abs(xr(ym) - wall(ym)), xf = wall(ym) - s * (zb - ZE - 0.12) / k, dd = (zt - zb) / (k - sl), xb = xf - s * dd, zk = zt + dd * sl
-        const f = side(s < 0 ? [xf, y1] : [xf, y0], s < 0 ? [xf, y0] : [xf, y1])[0], hw = (y1 - y0) / 2, lo = zb - 0.35
+        const ym = (y0 + y1) / 2, k = (ZR + 0.12 - ZE) / Math.abs(xr(ym) - wall(ym)), xf = (y: number) => wall(y) - s * (zb - ZE - 0.12) / k, dd = (zt - zb) / (k - sl), xb = (y: number) => xf(y) - s * dd, zk = zt + dd * sl // the front follows the skewed eaves
+        const [f, hw] = side(s < 0 ? [xf(y1), y1] : [xf(y0), y0], s < 0 ? [xf(y0), y0] : [xf(y1), y1]), lo = zb - 0.35
         if (!D) { relief(dark, f, rect(-hw, hw, lo, zt), 0, [{ p: rect(-hw + 0.14, hw - 0.14, zb + 0.18, zt - 0.14), d: -0.1, m: win, side: stone }]); strip(stone, f, [0, zb + 0.18], [0, zt - 0.14], 0.12, -0.04) } else relief(dark, f, rect(-hw, hw, lo, zt), 0, [{ p: rect(-hw + 0.14, hw - 0.14, zb + 0.18, zt - 0.14), d: -0.1, m: win, side: stone }])
         if (D) { for (const e of [-1, 0, 1]) strip(stone, f, [(e * hw) / 2, zb + 0.18], [(e * hw) / 2, zt - 0.14], e ? 0.05 : 0.1, -0.04); for (const e of [1, 2]) strip(stone, f, [-hw + 0.14, zb + 0.18 + ((zt - zb - 0.32) * e) / 3], [hw - 0.14, zb + 0.18 + ((zt - zb - 0.32) * e) / 3], 0.04, -0.04); band(stone, f, rect(-hw + 0.14, hw - 0.14, zb + 0.18, zt - 0.14), 0.07, 0, 0.05, false, true) }
-        for (const [y, d] of [[y0, -1], [y1, 1]]) facing(dark, [[xf, y, lo], [xb, y, zk - 0.35], [xb, y, zk], [xf, y, zt]], [xf, y + d * 99, zt])
-        const p = 0.22, a: V3 = [xf + s * p, y0 - 0.14, zt - p * sl + 0.07], b: V3 = [xf + s * p, y1 + 0.14, zt - p * sl + 0.07], c: V3 = [xb - s * 0.4, y1 + 0.14, zk + 0.07 + 0.4 * sl], e: V3 = [xb - s * 0.4, y0 - 0.14, zk + 0.07 + 0.4 * sl], u = (q: V3): V3 => [q[0], q[1], q[2] - 0.13]
-        up(tile, [a, b, c, e]); facing(dark, [a, b, u(b), u(a)], [s * 999, 0, zt]); facing(dark, [a, e, u(e), u(a)], [xf, -999, zt]); facing(dark, [b, c, u(c), u(b)], [xf, 999, zt]); facing(dark, [u(a), u(b), u(c), u(e)], [xf, 0, -999])
+        for (const [y, d] of [[y0, -1], [y1, 1]]) facing(dark, [[xf(y), y, lo], [xb(y), y, zk - 0.35], [xb(y), y, zk], [xf(y), y, zt]], [xf(y), y + d * 99, zt])
+        const p = 0.22, a: V3 = [xf(y0) + s * p, y0 - 0.14, zt - p * sl + 0.07], b: V3 = [xf(y1) + s * p, y1 + 0.14, zt - p * sl + 0.07], c: V3 = [xb(y1) - s * 0.4, y1 + 0.14, zk + 0.07 + 0.4 * sl], e: V3 = [xb(y0) - s * 0.4, y0 - 0.14, zk + 0.07 + 0.4 * sl], u = (q: V3): V3 => [q[0], q[1], q[2] - 0.13]
+        up(tile, [a, b, c, e]); facing(dark, [a, b, u(b), u(a)], [s * 999, 0, zt]); facing(dark, [a, e, u(e), u(a)], [xf(ym), -999, zt]); facing(dark, [b, c, u(c), u(b)], [xf(ym), 999, zt]); facing(dark, [u(a), u(b), u(c), u(e)], [xf(ym), 0, -999])
       }
     }
     if (D) for (const s of [-1, 1]) up(tile, [[xr(-10.4) + s * 0.2, -10.4, ZR - 0.06], [xr(9.15) + s * 0.2, 9.15, ZR - 0.06], [xr(9.15), 9.15, ZR + 0.27], [xr(-10.4), -10.4, ZR + 0.27]])

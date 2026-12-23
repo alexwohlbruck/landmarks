@@ -56,7 +56,9 @@
  * coping stands for black brick sills too.
  *
  * Ground: z = 0 is the lowest map terrain under the plan (the street side). The yard lies
- * about 0.4 m up, and the map has a false hump in the west half, so the steps there are few.
+ * about 0.4 m up. The map's ground includes the real loading platform, up to 1.9 m high, and in
+ * the west half a hump before it: the platform is set at 1.95 m to stay clear of it, the steps
+ * in the west are few.
  */
 import { Part, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -64,8 +66,8 @@ import { Pen, strokes } from './lettering'
 import { type Face, type XY, face, makeKit, poly, rect, save, shift, triangulate } from './bremen-baumwollboerse'
 
 // ===== Levels, metres over the lowest map ground (street front about 0.1, yard about 0.4) ====
-const P = 1.62 // loading platform and ground floor
-const FL = [P, 4.8, 8.05, 11.3] // floors
+const P = 1.95 // loading platform: the map's ground carries the real one, up to 1.9 m
+const FL = [1.62, 4.8, 8.05, 11.3] // floors
 const ZS = 14.15, ZN = 15.25 // eaves over the yard and over the street: the roof falls to the yard
 const PAR = 15.4 // end walls
 const H1 = 5.0, B0 = 10.95, B1 = 11.28, B2 = 13.72 // render from H1; brick band B0 to B1; cornice from B2
@@ -231,13 +233,13 @@ function build(detail: boolean) {
   }
   /** The front of a hatch bay: outline and the holes in it. */
   function hatches(c: number, i: number, wide: boolean): XY[] {
-    const f = FL[i], dp = detail ? (wide ? 1.7 : 0.95) : 0
+    const f = i ? FL[i] : P, dp = detail ? (wide ? 1.7 : 0.95) : 0
     if (i === 0) {
-      const O = rect(c - HW / 2, c + HW / 2, f + (detail ? 0.06 : 0), f + 2.75)
-      if (detail) fbox(green, T, c - HW / 2 - 0.1, c + HW / 2 + 0.1, f + 2.75, f + 3.0, 0, 0.06, 'klr')
+      const O = rect(c - HW / 2, c + HW / 2, f + (detail ? 0.06 : 0), 4.37)
+      if (detail) fbox(green, T, c - HW / 2 - 0.1, c + HW / 2 + 0.1, 4.37, 4.62, 0, 0.06, 'klr')
       if (!detail) { flat(dark, T, O, 0.06); return O }
-      reveal(brick, T, O, -dp, 0); flat(dark, T, O, -dp); flat(wide ? roof : win, T, rect(c - 0.95, c + 0.95, f, f + 2.35), -dp + 0.07)
-      if (!wide) flat(green, T, rect(c - 0.04, c + 0.04, f, f + 2.35), -dp + 0.14)
+      reveal(brick, T, O, -dp, 0); flat(dark, T, O, -dp); flat(wide ? roof : win, T, rect(c - 0.95, c + 0.95, f, f + 2.3), -dp + 0.07)
+      if (!wide) flat(green, T, rect(c - 0.04, c + 0.04, f, f + 2.3), -dp + 0.14)
       return O
     }
     if (wide) {

@@ -110,10 +110,10 @@ export function build(D: boolean): Mats {
     return [{ p: lancet(c, hw + w, z0 + 0.05, zt + w * 1.45, N), d: -0.2, in: [{ p: lancet(c, hw + w / 2, z0 + 0.07, zt + w * 0.72, N), d: -0.4, in: [{ p: lancet(c, hw, z0 + 0.09, zt, N), d: g, m: win, side: stone }] }] }]
   }
   /** A buttress with stone weatherings: [depth, top] from the ground up. */
-  function buttress(f: Face, u: number, w: number, steps: XY[], zt: number, back = -0.35, foot = 0) {
+  function buttress(f: Face, u: number, w: number, steps: XY[], zt: number, back = -0.35, foot = 0, from = B) {
     if (!D) steps = steps.slice(-2)
-    const sec: XY[] = [[back, B]], kind: number[] = [9]
-    steps.forEach(([d, z]: XY, i: number) => { const z0 = i ? steps[i - 1][1] + (steps[i - 1][0] - d) * 1.3 : B; if (i) kind.push(1); sec.push([d, z0]); kind.push(0); sec.push([d, z]) })
+    const sec: XY[] = [[back, from]], kind: number[] = [9]
+    steps.forEach(([d, z]: XY, i: number) => { const z0 = i ? steps[i - 1][1] + (steps[i - 1][0] - d) * 1.3 : from; if (i) kind.push(1); sec.push([d, z0]); kind.push(0); sec.push([d, z]) })
     kind.push(1); sec.push([0, zt]); kind.push(1); sec.push([back, zt]); kind.push(9)
     for (let i = 0; i < sec.length; i++) { const a = sec[i], b = sec[(i + 1) % sec.length]; if (kind[i] === 9) continue; (kind[i] ? stone : brick).quad(at(f, u - w / 2, a[1], a[0]), at(f, u + w / 2, a[1], a[0]), at(f, u + w / 2, b[1], b[0]), at(f, u - w / 2, b[1], b[0])) }
     for (const t of triangulate(sec)) { fan(brick, t.map((q: XY) => at(f, u - w / 2, q[1], q[0]))); fan(brick, [...t].reverse().map((q: XY) => at(f, u + w / 2, q[1], q[0]))) }
@@ -246,7 +246,7 @@ export function build(D: boolean): Mats {
       ext(stone, f, [[0, 4.4], [0.2, 4.4], [0.2, 4.55], [0, 4.85]], u - 1.9, u + 1.9, [3])
     }
     relief(brick, fs, rect(-25.9, XE, B, ZW), 0, cs); relief(brick, fn, rect(-XE, 25.5, B, ZW), 0, cn)
-    for (const x of bs) buttress(fs, x, 1.15, [[1.1, 4.6], [1.0, 10.2], [0.85, 14.6]], 16.0)
+    for (const x of bs) buttress(fs, x, 1.15, [[1.1, 4.6], [1.0, 10.2], [0.85, 14.6]], 16.0, -0.35, 0, x === -8.4 ? 4.2 : B) // the third stands on the steel entrance, whose door it would block
     for (const x of bn) buttress(fn, -x, 1.15, [[1.05, 4.6], [0.95, 10.2], [0.8, 14.5]], 16.0)
     // the corner towards the choir
     buttress(fs, XE - 0.6, 1.15, [[1.1, 4.6], [1.0, 10.2], [0.85, 14.6]], 16.0); buttress(fn, -XE + 0.87, 1.25, [[1.05, 4.6], [0.95, 10.2], [0.8, 14.5]], 16.0)

@@ -269,7 +269,7 @@ function build(detail: boolean) {
   const block = (p: Part, q: XY[], z0: number, z1: number) => { q.forEach((a: XY, i: number) => wall(p, a, q[(i + 1) % q.length], z0, z1)); for (const t of triangulate(q)) poly(roof, t.map(([x, y]: XY): V3 => [x, y, z1]), [0, 0, 1]) }
   block(stone, [[-34.8, -43.2], [-25.1, -43.2], [-25.1, -22.1], [-34.8, -22.1]], RF, RF + 2.8); block(stone, [[13, -9.1], [20, -8.9], [18.8, 0.8], [13, 0.7]], RF, RF + 2.7)
   block(stone, [[XT + 0.25, 12.1], [-24.8, 12.1], [-24.8, 26.9], [-31.5, 26.9], [-31.5, 34], [-37.4, 34], [-37.4, 37.2], [XT + 0.25, 37.2]], RF, 26 + LG)
-  for (const [x, y] of [[2.3, -15.3], [2.3, -22.3], [2.4, -29.6]] as XY[]) lathe(win, x, y, [[1.9, RF + 0.1], [0, RF + 2.2]], 4, { flat: true, ph: 0, top: false, bottom: true })
+  for (const [x, y] of [[2.3, -15.3], [2.3, -22.3], [2.4, -29.6]] as XY[]) lathe(win, x, y, [[1.9, CT], [1.9, RF + 0.1], [0, RF + 2.2]], 4, { flat: true, ph: 0, top: false, bottom: true })
   if (detail) {
     for (const [x, y, z] of [[-41.5, 21, 26 + LG], [-41.5, 15.2, 26 + LG], [-27, 38.3, RF], [-27.5, 32.4, RF], [-37.2, -31, RF], [-37.2, -34.6, RF], [14.2, -47, RF], [27, -45.2, RF]] as V3[]) lathe(stone, x, y, [[0.6, z], [0.6, z + 0.8], [1.2, z + 1.5], [1.2, z + 1.8]], 8)
     const sky: XY[] = [...range(9).map((i: number): XY => [-27.5 + i * 4.45, 42]), ...[36, 33.6, 31.2, 28.5, 25.6, 23, 20.6, 17.4, 14, 11.6, 9, 6.6].map((y: number): XY => [12.2, y]), ...[20.6, 17.4, 14, 11.6, 9, 6.6].map((y: number): XY => [8.4, y]), ...range(9).map((i: number): XY => [20, -28.4 + i * 1.6]), [18, -34], [22.4, -34], [25.8, -38], [14.2, -38], [14.2, -42]]

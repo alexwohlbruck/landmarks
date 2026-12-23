@@ -47,7 +47,7 @@
  * side, and a planted bank as high as the terrace hides its foot in reality. The map
  * has no such bank, so the plain end wall and the terrace block stand free here.
  * The supports of the tube follow Universum Bremen091.jpg, their places the aerial.
- * A shingle here covers several real ones.
+ * A shingle here covers several real ones. The stair's open treads are drawn closed.
  * Colour: the two shells are the same steel; the lower one mirrors the water and the
  * ground and reads darker and warmer in every daylight photo. Both are kept neutral.
  * Night: lit slit, golden soffit, floodlit north-west flank and the lit tube as in the
@@ -59,7 +59,7 @@
  */
 import { Part, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { face, makeKit, poly, save, type Face, type XY } from './bremen-baumwollboerse'
+import { face, makeKit, poly, save, triangulate, type Face, type XY } from './bremen-baumwollboerse'
 
 // ===== Frame ================================================================
 const OU = -1.41, OV = 1.94 // the shell's centre in the fitted axes
@@ -266,12 +266,14 @@ export function build(detail: boolean) {
     for (const k of [1, -1]) poly(part, [q(a, k, 0), q(b, k, 0), q(b, k, -d), q(a, k, -d)], [s[0] * k, s[1] * k, 0])
     poly(part, [q(a, 1, 0), q(a, -1, 0), q(a, -1, -d), q(a, 1, -d)], [-f[0], -f[1], 0]); poly(part, [q(b, 1, 0), q(b, -1, 0), q(b, -1, -d), q(b, 1, -d)], f)
   }
-  /** A convex landing. */
+  /** A landing, d thick. */
   function plate(part: Part, pts: XY[], z: number, d: number) {
-    const c: XY = [pts.reduce((s: number, p: XY) => s + p[0], 0) / pts.length, pts.reduce((s: number, p: XY) => s + p[1], 0) / pts.length]
-    poly(part, pts.map(([x, y]: XY) => [x, y, z] as V3), [0, 0, 1]); poly(part, pts.map(([x, y]: XY) => [x, y, z - d] as V3), [0, 0, -1])
-    pts.forEach((p: XY, i: number) => { const q = pts[(i + 1) % pts.length]; poly(part, [[p[0], p[1], z - d], [q[0], q[1], z - d], [q[0], q[1], z], [p[0], p[1], z]], [(p[0] + q[0]) / 2 - c[0], (p[1] + q[1]) / 2 - c[1], 0]) })
+    const turn = pts.reduce((t: number, p: XY, i: number) => { const q = pts[(i + 1) % pts.length]; return t + p[0] * q[1] - q[0] * p[1] }, 0) < 0 ? -1 : 1
+    for (const t of triangulate(pts)) for (const [h, k] of [[z, 1], [z - d, -1]]) poly(part, t.map(([x, y]: XY) => [x, y, h] as V3), [0, 0, k])
+    pts.forEach((p: XY, i: number) => { const q = pts[(i + 1) % pts.length]; poly(part, [[p[0], p[1], z - d], [q[0], q[1], z - d], [q[0], q[1], z], [p[0], p[1], z]], [(q[1] - p[1]) * turn, (p[0] - q[0]) * turn, 0]) })
   }
+  /** The rounded outer edge of a landing, given in the aerial's axes. */
+  const curve = (p: XY[], n = detail ? 2 : 0): XY[] => n ? curve([p[0], ...p.slice(1).flatMap((b: XY, i: number): XY[] => { const a = p[i], q = (t: number): XY => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; return [...(i ? [q(0.25)] : []), ...(i < p.length - 2 ? [q(0.75)] : [])] }), p[p.length - 1]], n - 1) : p
   function rail(path: V3[]) {
     if (!detail) return
     for (let i = 0; i < path.length - 1; i++) {
@@ -282,28 +284,41 @@ export function build(detail: boolean) {
   }
   const off = (a: V3, b: V3, k: number): [V3, V3] => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n: V3 = [(-(b[1] - a[1]) / l) * k, ((b[0] - a[0]) / l) * k, 0]; return [plus(a, n), plus(b, n)] }
   function flight(a: V3, b: V3, w: number, sides: number[] = [-1, 1]) {
-    if (!detail) { beam(dark, a, b, w, 0.42); return }
-    for (const k of [-1, 1]) { const [p, q] = off(a, b, k * (w / 2 - 0.08)); beam(dark, plus(p, [0, 0, -0.02]), plus(q, [0, 0, -0.02]), 0.16, 0.38) }
-    const n = Math.round((b[2] - a[2]) / 0.27), l = Math.hypot(b[0] - a[0], b[1] - a[1]), e = unit([b[0] - a[0], b[1] - a[1], 0])
-    for (let i = 0; i < n; i++) { const c = mix(a, b, (i + 0.5) / n), h = (l / n) * 0.46; beam(dark, plus(plus(c, e, -h), [0, 0, 0.1]), plus(plus(c, e, h), [0, 0, 0.1]), w - 0.3, 0.09) }
+    const n = Math.round((b[2] - a[2]) / 0.2), r = (b[2] - a[2]) / n, foot = plus(a, [0, 0, r])
+    if (!detail) { beam(dark, foot, b, w, 0.34); return }
+    for (const k of [-1, 1]) { const [p, q] = off(foot, b, k * (w / 2 - 0.05)); beam(dark, p, q, 0.1, 0.34) }
+    const [p, q] = off([a[0], a[1], 0], [b[0], b[1], 0], w / 2 - 0.1), [u, v] = off([a[0], a[1], 0], [b[0], b[1], 0], 0.1 - w / 2), e: V3 = [b[0] - a[0], b[1] - a[1], 0], up = (c: V3, z: number): V3 => [c[0], c[1], z]
+    for (let i = 0; i < n - 1; i++) {
+      const s0 = i / (n - 1), s1 = (i + 1) / (n - 1), z = a[2] + (i + 1) * r, [p0, p1, u0, u1] = [mix(p, q, s0), mix(p, q, s1), mix(u, v, s0), mix(u, v, s1)]
+      poly(dark, [up(p0, z), up(p1, z), up(u1, z), up(u0, z)], [0, 0, 1]); poly(dark, [up(p0, z - r), up(u0, z - r), up(u0, z), up(p0, z)], [-e[0], -e[1], 0])
+    }
+    poly(dark, [up(p, foot[2] - 0.3), up(q, b[2] - 0.3), up(v, b[2] - 0.3), up(u, foot[2] - 0.3)], [0, 0, -1])
     for (const k of sides) rail(off(a, b, k * (w / 2 - 0.08)))
   }
   const deck = (a: V3, b: V3, w: number, sides: number[] = [-1, 1]) => { beam(dark, a, b, w, 0.3); for (const k of sides) rail(off(a, b, k * (w / 2 - 0.08))) }
   const pile = (e: number, n: number, z: number) => { const p = EN(e, n); limb(dark, [p[0], p[1], 0], [p[0], p[1], z - 0.2], 0.13, 0.13, 5) }
 
   // ----- the stair over the water, north-west ---------------------------------------------
-  deck(at(-18.6, 28.9, 0.8), at(-24.0, 20.6, 0.8), 1.9); deck(at(-24.6, 21.3, 0.8), at(-13.6, 12.6, 0.8), 1.9)
-  for (const [e, n] of [[-19.4, 27.4], [-22.0, 23.4], [-24.0, 20.7], [-20.0, 17.6], [-16.4, 14.8]]) pile(e, n, 0.8)
-  const f1a = at(-16.3, 28.8, 0.5), f1b = at(-18.4, 20.9, 3.75)
-  flight(f1a, f1b, 1.8); deck(at(-18.33, 21.1, 3.75), at(-20.0, 13.4, 3.75), 1.8)
-  plate(dark, [EN(-21.4, 13.7), EN(-20.6, 11.3), EN(-17.6, 8.6), EN(-16.2, 9.4), EN(-18.6, 14.0)], 3.76, 0.3)
-  flight(at(-20.4, 12.2, 3.75), at(-25.4, 8.1, 8.45), 1.7, [1])
-  plate(dark, [EN(-24.9, 9.2), EN(-28.0, 10.3), EN(-29.4, 8.6), EN(-28.6, 6.0), EN(-25.6, 3.0), EN(-23.6, 4.6)], 8.55, 0.32)
-  rail([at(-28.0, 10.2, 8.55), at(-29.3, 8.6, 8.55), at(-28.5, 6.1, 8.55), at(-26.6, 4.1, 8.55)])
-  flight(at(-28.4, 9.3, 8.55), at(-25.2, 12.9, 10.85), 1.8)
-  plate(dark, [EN(-26.1, 13.0), EN(-25.0, 14.2), EN(-22.9, 14.1), EN(-17.3, 8.8), EN(-18.9, 7.4), EN(-24.4, 12.2)], 10.95, 0.32)
+  { // the lower deck, from the bank path round a corner to the lowest door
+    const A: XY = [-18.1, 29.7], C: XY = [-24.3, 20.95], B: XY = [-13.6, 12.6], n = (p: XY, q: XY): XY => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [-(q[1] - p[1]) / l, (q[0] - p[0]) / l] }, [m, o] = [n(A, C), n(C, B)], c = 1 + m[0] * o[0] + m[1] * o[1]
+    const line = (k: number): XY[] => [[A[0] + m[0] * k, A[1] + m[1] * k], [C[0] + ((m[0] + o[0]) * k) / c, C[1] + ((m[1] + o[1]) * k) / c], [B[0] + o[0] * k, B[1] + o[1] * k]]
+    plate(dark, [...line(0.95), ...line(-0.95).reverse()].map(([e, n]: XY) => EN(e, n)), 0.9, 0.3); for (const k of [0.87, -0.87]) rail(line(k).map(([e, n]: XY) => at(e, n, 0.9)))
+  }
+  for (const [e, n] of [[-19.4, 27.4], [-22.0, 23.4], [-24.0, 20.7], [-20.0, 17.6], [-16.4, 14.8]]) pile(e, n, 0.9)
+  const pts = (l: XY[]) => l.map(([e, n]: XY) => EN(e, n)), along = (l: XY[], z: number) => rail(l.map(([e, n]: XY) => at(e, n, z)))
+  flight(at(-16.3, 28.8, 0.8), at(-18.4, 20.9, 3.75), 1.8); deck(at(-18.4, 20.9, 3.75), at(-20.0, 13.4, 3.75), 1.8)
+  // each landing takes up the ends of its flights
+  plate(dark, pts([[-20.88, 13.59], [-20.94, 12.86], [-19.86, 11.54], [-17.6, 8.6], [-16.2, 9.4], [-19.12, 13.2]]), 3.75, 0.34)
+  along([[-19.12, 13.2], [-17.2, 10.7]], 3.75); along([[-19.86, 11.54], [-18.5, 9.8]], 3.75)
+  flight(at(-20.4, 12.2, 3.75), at(-25.4, 8.1, 8.55), 1.7, [1])
+  const l2 = curve([[-29.07, 9.9], [-30.1, 8.3], [-28.7, 6.0], [-26.6, 4.0]])
+  plate(dark, pts([[-25.94, 8.76], [-27.73, 8.7], ...l2, [-25.6, 3.0], [-23.6, 4.6], [-24.86, 7.44]]), 8.55, 0.34)
+  along(l2, 8.55); along([[-25.94, 8.76], [-27.73, 8.7]], 8.55)
+  flight(at(-28.4, 9.3, 8.55), at(-25.2, 12.9, 10.95), 1.8)
+  const l3 = curve([[-25.87, 13.5], [-25.0, 14.7], [-22.9, 14.4], [-19.0, 10.5]])
+  plate(dark, pts([...l3, [-17.3, 8.8], [-18.9, 7.4], [-24.53, 12.3]]), 10.95, 0.34)
   { const F = EN(-18.75, 8.5), G = EN(-19.1, 10.9); beam(dark, [G[0], G[1], sillZ], [F[0], F[1], sillZ], 1.7, sillZ - 10.9) } // the step up to the door
-  rail([at(-25.0, 14.1, 10.95), at(-22.9, 14.0, 10.95), at(-19.0, 10.3, 10.95)]); rail([at(-23.9, 12.0, 10.95), at(-20.6, 9.1, 10.95)])
+  along(l3, 10.95); along([[-24.53, 12.3], [-20.6, 8.9]], 10.95)
   // two leaning masts carry the landings
   const m1a = at(-21.0, 15.2, 0.08), m1b = at(-22.9, 16.3, 14.6), m2a = at(-25.1, 12.7, 0.08), m2b = at(-21.5, 10.2, 18.3)
   for (const [a, b] of [[m1a, m1b], [m2a, m2b]]) limb(dark, a, b, 0.27, 0.24, detail ? 10 : 7)
@@ -311,7 +326,8 @@ export function build(detail: boolean) {
   limb(dark, mix(m2a, m2b, 0.42), at(-26.4, 8.8, 8.3), 0.14, 0.14, 5); limb(dark, mix(m2a, m2b, 0.52), at(-23.4, 13.0, 10.7), 0.14, 0.14, 5); limb(dark, mix(m2a, m2b, 0.17), at(-20.6, 12.8, 3.55), 0.12, 0.12, 5)
 
   // ----- the footbridge to the main door, south-east --------------------------------------
-  deck(at(17.2, -7.2, 0.65), at(28.0, -12.0, 0.65), 2.4); for (const [e, n] of [[21.4, -9.5], [25.6, -11.1]]) for (const k of [-0.9, 0.9]) pile(e + k * 0.36, n + k * 0.93, 0.65)
+  deck(at(17.2, -7.2, 0.65), at(28.5, -12.22, 1.0), 2.4); beam(dark, at(27.9, -11.95, 0.9), at(28.5, -12.22, 0.9), 2.2, 0.9); // rises to the round forecourt on the bank
+  for (const [e, n] of [[21.4, -9.5], [25.6, -11.1]]) for (const k of [-0.9, 0.9]) pile(e + k * 0.36, n + k * 0.93, 0.65)
 
   // ----- the terrace on the bank and the tube to the SchauBox ---------------------------------
   const uv = (u: number, v: number): XY => [u - OU, v - OV]

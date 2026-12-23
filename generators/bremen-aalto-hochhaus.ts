@@ -281,7 +281,10 @@ function build(detail: boolean) {
   // the ramp with its white parapet in the two northern bays
   for (let i = 0; i < 2; i++) {
     const F = face(J[i], J[i + 1]), z = (s: number) => 2.55 - 0.9 * i - (s / F.L) * 0.9
-    const a = i === 0 ? 0.95 : 0.24, b = F.L - 0.24, o = [-0.75, -0.95], h = 0.5
+    const a = i === 0 ? 0.85 : 0.24, b = F.L - 0.24, o = [-0.75, -0.95], h = 0.5
+    // the ramp's side wall under it, down to the ground
+    for (const [d, k] of [[o[0] - 0.03, 1], [o[1] + 0.03, -1]]) poly(frame, [F.P(a, G, d), F.P(b, G, d), F.P(b, z(b), d), F.P(a, z(a), d)], [F.N[0] * k, F.N[1] * k, 0])
+    for (const [x, k] of [[a, -1], [b, 1]] as XY[]) poly(frame, [F.P(x, G, o[0] - 0.03), F.P(x, G, o[1] + 0.03), F.P(x, z(x), o[1] + 0.03), F.P(x, z(x), o[0] - 0.03)], [F.t[0] * k, F.t[1] * k, 0])
     poly(white, [F.P(a, z(a), o[0]), F.P(b, z(b), o[0]), F.P(b, z(b) + h, o[0]), F.P(a, z(a) + h, o[0])], F.N)
     poly(white, [F.P(a, z(a), o[1]), F.P(b, z(b), o[1]), F.P(b, z(b) + h, o[1]), F.P(a, z(a) + h, o[1])], [-F.N[0], -F.N[1], 0])
     poly(white, [F.P(a, z(a) + h, o[0]), F.P(b, z(b) + h, o[0]), F.P(b, z(b) + h, o[1]), F.P(a, z(a) + h, o[1])], [0, 0, 1])

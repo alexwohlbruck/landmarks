@@ -20,7 +20,11 @@
  * the wall facing the platforms (regular bays, no open photo shows it whole).
  * Simplified: figures, spandrel reliefs and coats of arms are blocked out; the
  * dark red brick courses appear only as shallow bands on the pylons.
- * Left out: platform roofs, platforms and tracks, the 20th-century building on
+ * Simplified: the four platforms under the train shed are plain slabs, outlines
+ * from OpenStreetMap, height estimated from the map's ground; their stairs down
+ * to the tunnel are closed. The shed ends' pale edges and eaves girders are
+ * painted steel and share the sandstone, so that they do not light up at night.
+ * Left out: platform roofs and tracks, the 20th-century building on
  * the Buergerweide side, shop signs and the DB sign.
  *
  * Sources: LoD2 building model and DOP20 orthophoto 2023, Landesamt
@@ -53,6 +57,7 @@ import { Part, type V3, type MaterialSpec } from './mesh'
 import { PALETTE, finish } from './palette'
 import { Pen, strokes } from './lettering'
 import { type XY, type Face, face, rect, poly, triangulate, makeKit, save } from './bremen-baumwollboerse'
+import { dropHidden } from './bremen-hidden'
 
 const YF = -68.7 // wall of the hall front
 const YS = -29.4 // station wall under the train shed's south eave
@@ -433,7 +438,7 @@ function build(detail: boolean) {
         const N = [nrm[i], nrm[i + 1]], M = N.map((n: V3): V3 => [0, -n[1], -n[2]])
         roof.tri(q(-LX, a), q(LX, a), q(LX, b), u0, u0, u0, [N[0], N[0], N[1]]); roof.tri(q(-LX, a), q(LX, b), q(-LX, b), u0, u0, u0, [N[0], N[1], N[1]])
         roof.tri(q(-LX, a, T), q(LX, b, T), q(LX, a, T), u0, u0, u0, [M[0], M[1], M[0]]); roof.tri(q(-LX, a, T), q(-LX, b, T), q(LX, b, T), u0, u0, u0, [M[0], M[1], M[1]])
-        for (const k of sides) poly(white, [q(k * LX, a), q(k * LX, b), q(k * LX, b, T), q(k * LX, a, T)], [k, 0, 0])
+        for (const k of sides) poly(stone, [q(k * LX, a), q(k * LX, b), q(k * LX, b, T), q(k * LX, a, T)], [k, 0, 0])
       }
     }
     const e0 = SHED[0], e1 = north[north.length - 1]
@@ -463,7 +468,7 @@ function build(detail: boolean) {
       for (const z of D([21.1, 24.3, 27.5], [22.6, 27.2])) { const ys = [-28, 33.2].map((y: number) => { let v = y; for (let t = 0; t < 400; t++) { if (zP(big, v) - T - 1.2 > z) break; v += y < 0 ? 0.1 : -0.1 } return v }); slat(roof, G, m([ys[0], z]), m([ys[1], z]), D(0.24, 0.4), -0.55, -0.3, false, true) }
       const nv = D(14, 7); for (const i of range(nv - 1)) { const y = -28.4 + (62 * (i + 1)) / nv; slat(roof, G, m([y, 13.4]), m([y, zP(big, y) - T]), D(0.2, 0.36), -0.55, D(-0.34, -0.35)) }
       const beam = (p: Part, y0: number, y1: number, z0: number, z1: number, d0: number, d1: number) => fbox(p, G, Math.min(s(y0), s(y1)), Math.max(s(y0), s(y1)), z0, z1, d0, d1, '')
-      beam(white, -27.6, 33.4, 17.45, 17.9, -0.9, 0.35); beam(roof, -28.3, 33.5, 12.95, 13.4, -0.95, 0.05)
+      beam(stone, -27.6, 33.4, 17.45, 17.9, -0.9, 0.35); beam(roof, -28.3, 33.5, 12.95, 13.4, -0.95, 0.05)
       // the northern gable: steel plate with a wide glazed arch
       const sp: XY[] = [...north.map(([y, z]: XY): XY => [y, z - T + 0.05]), [56.4, 10.5], [33.8, 10.5]], h = arch(44.95, 9.75, 11.2, 11.3, 20.75, D(18, 10))
       const pts = sp.map(m), hm = h.map(m)
@@ -475,6 +480,12 @@ function build(detail: boolean) {
       const nn = D(10, 5); for (const i of range(nn - 1)) { const y = 35.2 + (19.5 * (i + 1)) / nn, z = 11.3 + Math.sqrt(Math.max(0, 9.5 * 9.5 - (y - 44.95) ** 2)); slat(roof, G, m([y, 11.2]), m([y, z]), D(0.14, 0.3), -0.42, -0.24) }
       if (detail) { beam(roof, 34, 56.4, 12.2, 12.32, 0.1, 0.2); for (const i of range(6)) { const y = 34.4 + i * 4.2; beam(roof, y, y + 0.1, 10.7, 12.2, 0.1, 0.2) } }
       beam(roof, 33.8, 56.5, 10.5, 10.75, -0.1, 0.35)
+    }
+    // the platforms: tracks 1, 2 and 3, 5 and 6, 7 and 8 (the map's ground reaches 4.1 m at the tracks)
+    for (const [w0, w1, e0, e1] of [[YS + 0.6, -18.3, YS + 0.6, -18.5], [-10.9, -1.0, -11.3, -1.6], [15.9, 28.4, 15.5, 28.0], [36.8, 47.9, 36.8, 47.4]]) {
+      const z = 4.9, p: XY[] = [[-LX, w0], [LX, e0], [LX, e1], [-LX, w1]], n: V3[] = [[0, -1, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0]]
+      poly(stone, p.map(([x, y]: XY): V3 => [x, y, z]), [0, 0, 1])
+      for (const i of range(4)) { const [a, b] = [p[i], p[(i + 1) % 4]]; poly(stone, [[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], z], [a[0], a[1], z]], n[i]) }
     }
     // supports between the two sheds, ribs under the roofs
     const nr = D(11, 6)
@@ -659,4 +670,4 @@ function build(detail: boolean) {
     const q = Math.SQRT2; lathe(stone, x, y, ([[1.15 * q, 32.75], [0.98 * q, 33.6], [0.62 * q, 34.9], [0.42 * q, 35.7], [0.5 * q, 35.8], [0.5 * q, 36.05], [0.22, 36.3], [0.3, 36.7], [0, 37.3]] as [number, number][]).filter((_: [number, number], i: number) => detail || [0, 2, 3, 5, 8].includes(i)), 4, { flat: true, ph: Math.PI / 4, top: false })
   }
 }
-if (import.meta.main) await save('bremen-hauptbahnhof', build)
+if (import.meta.main) await save('bremen-hauptbahnhof', (detail: boolean) => (detail ? build(detail) : dropHidden(build(detail))))
