@@ -17,8 +17,9 @@
  *   facets came out flat to 0.13 m. Also from rays through the photos: canopy, poster band, letters,
  *   south-west stair, rows (2.09 m) and posts (2.35 m) of the grids.
  * Estimated: the stairs' inner sides, the low side of the crystal towards the smaller block (no photo
- *   shows it, only orthophoto and DOM1), depth of the ground floor, the inside: lift tower, bridges,
- *   the hanging double cone and the red canvases stand about where photos show them.
+ *   shows it, only orthophoto and DOM1), depth of the ground floor, the inside: the folded concrete
+ *   tower, lift, stairs, gallery, hanging double cone and red canvases stand about where night photos show them;
+ *   how the flights and landings join up is inferred.
  * Simplified: the mesh is drawn solid, so of the stairs behind it only one plain flight is there; posters are plain colour
  *   fields, since they change; the kink in the south-west glass is left out.
  */
@@ -196,15 +197,57 @@ export function build(hi: boolean) {
   // ---------------------------------------------------------------- inside the crystal
   box(C, -4.6, -1.6, 9.5, 12.5, 0.8, 27.2, 'nsew') // lift tower
   {
-    // folded concrete fronts of the stair landings, with red canvases
-    const z1 = hi ? 22 : 20
-    extrude(C, [[2.6, 0.8], [6.6, 0.8], [7.4, 9], [6.2, 14], [6.8, z1], [2.6, z1]], (q: XY): V3 => [q[0], 2.6, q[1]], (q: XY): V3 => [q[0] - 1.2, 6.8, q[1]])
-    poly(R, [[1.2, 7, 14.4], [4.2, 7, 14.4], [5, 7, 20], [1.8, 7, 21]], [0, 1, 0])
-    if (hi) { poly(R, [[-8.4, 2.6, 8], [-5, 2.6, 7], [-5.4, 2.6, 14], [-8, 2.6, 13]], [0, 1, 0]); poly(R, [[-13, 2.6, 17], [-9.5, 2.6, 16], [-9.8, 2.6, 22], [-12.5, 2.6, 23]], [0, 1, 0]) }
-    // stairs and bridges
-    for (const [a, b] of [[[8.5, 14, 5], [-2, 17.5, 10]], [[-2, 17.5, 10], [-8, 14, 11]], [[-8, 14, 11], [3, 8, 16.2]], [[3, 8, 16.2], [-10, 6, 19]], [[12, 18, 0.9], [8.5, 14, 5]]].slice(0, hi ? 5 : 3) as Array<[V3, V3]>) bar(S, a, b, 1.7, 1.15)
+    // The folded concrete tower the landings are fixed to. Its back edge leans clear of the glass, which meets the
+    // smaller block along H2-H3. Rings of west-back, east-back, east-front, west-front from the floor up.
+    const YF = 6.9, tower = ([[0.8, 7, 6.6], [9, 5.4, 7.4], [14, 3, 5.6], [21.5, -1.1, 6.2]] as V3[]).map(([z, b, f]: V3): V3[] => [[-1.7, 2.4, z], [b, 2.4, z], [f, YF, z], [-0.5, YF, z]])
+    for (let k = 0; k + 1 < tower.length; k++) for (const [a, n] of [[1, [1, -0.8, 0]], [2, [0, 1, 0]], [3, [-1, 0.2, 0]]] as Array<[number, V3]>) {
+      const b = (a + 1) % 4, q = [tower[k][a], tower[k][b], tower[k + 1][b], tower[k + 1][a]]
+      if (a === 1) { poly(C, [q[0], q[1], q[2]], n); poly(C, [q[0], q[2], q[3]], n) } else poly(C, q, n)
+    }
+    poly(C, tower[3], [0, 0, 1])
+    // red canvases, flat on the tower's front and on the back wall
+    const red = (y: number, ring: XY[]) => poly(R, ring.map(([x, z]: XY): V3 => [x, y, z]), [0, 1, 0])
+    red(YF + 0.06, [[0.6, 9.4], [4.4, 9.4], [4.4, 14.6], [0.6, 14.6]])
+    if (hi) { red(YF + 0.06, [[1.2, 17.4], [4.6, 17.4], [5, 21], [1.8, 21]]); red(2.46, [[-14.4, 17.6], [-10.6, 17.6], [-11.2, 23], [-13.6, 24]]) }
+
+    // Stairs with solid parapets. Each flight ends flush on a landing, each landing sits on the concrete.
+    const T = 0.14, PH = 1.05, SL = 0.32
+    /** A flight along x from (x0, z0) up to (x1, z1) between y0 and y1. */
+    const flight = (x0: number, z0: number, x1: number, z1: number, y0: number, y1: number) => {
+      const g = Math.sign(x1 - x0), side: XY[] = [[x0, z0 - SL], [x1, z1 - SL], [x1, z1 + PH], [x0, z0 + PH]]
+      if (!hi) { // one beam as deep as slab and parapets
+        for (const [y, n] of [[y0, -1], [y1, 1]]) poly(S, side.map(([x, z]: XY): V3 => [x, y, z]), [0, n, 0])
+        for (const [h, n] of [[-SL, -1], [PH, 1]]) poly(S, [[x0, y0, z0 + h], [x1, y0, z1 + h], [x1, y1, z1 + h], [x0, y1, z0 + h]], [0, 0, n])
+        return
+      }
+      for (const y of [y0, y1 - T]) extrude(S, side, ([x, z]: XY): V3 => [x, y, z], ([x, z]: XY): V3 => [x, y + T, z])
+      poly(C, [[x0, y0, z0 - SL], [x1, y0, z1 - SL], [x1, y1, z1 - SL], [x0, y1, z0 - SL]], [0, 0, -1])
+      const n = Math.round((z1 - z0) / 0.36), dx = (x1 - x0) / n, dz = (z1 - z0) / n
+      for (let k = 0; k < n; k++) {
+        const x = x0 + k * dx, z = z0 + (k + 1) * dz
+        poly(C, [[x, y0 + T, z], [x + dx, y0 + T, z], [x + dx, y1 - T, z], [x, y1 - T, z]], [0, 0, 1]); poly(C, [[x, y0 + T, z - dz], [x, y1 - T, z - dz], [x, y1 - T, z], [x, y0 + T, z]], [-g, 0, 0])
+      }
+    }
+    /** A landing slab with parapets along the given stretches of its rim, each `[x0, y0, x1, y1]` along one axis. */
+    const landing = (x0: number, x1: number, y0: number, y1: number, z: number, rails: number[][]) => {
+      box(C, x0, x1, y0, y1, z - SL, z)
+      for (const [a, b, c, d] of rails) {
+        if (hi) box(S, a, c === a ? a + T : c, b, d === b ? b + T : d, z - SL - 0.02, z + PH)
+        else for (const n of [-1, 1]) poly(S, [[a, b, z - SL], [c, d, z - SL], [c, d, z + PH], [a, b, z + PH]], a === c ? [n, 0, 0] : [0, n, 0])
+      }
+    }
+    // From the foyer to the first landing before the tower, on past the lift to the second one over the soffit,
+    // back between lift and tower to the third; a gallery along the back wall at the same level.
+    const ya = 13.2, yb = 15.4, yc = 6.95, yd = 9.15
+    flight(13.4, 0.95, 5.8, 5, ya, yb); landing(3.4, 5.8, YF, yb, 5, [[3.4, YF, 3.4, ya], [5.8 - T, YF, 5.8 - T, ya], [3.4, yb - T, 5.8, yb - T]])
+    flight(3.4, 5, -6.8, 10, ya, yb); landing(-9.2, -6.8, 2.4, yb, 10, [[-9.2, 2.4, -9.2, yb], [-9.2, yb - T, -6.8, yb - T], [-6.8 - T, 2.4, -6.8 - T, yc]])
+    landing(-6.8, -4.6, 9.7, 12.3, 10, hi ? [[-6.8, 9.7, -4.6, 9.7], [-6.8, 12.3 - T, -4.6, 12.3 - T]] : []) // to the lift
+    flight(-6.8, 10, 1.6, 16, yc, yd); landing(1.6, 5.2, YF, yd, 16, [[1.6, yd - T, 5.2, yd - T], [5.2 - T, YF, 5.2 - T, yd]])
+    landing(-15, -1.6, 2.4, 4.7, 16, [[-15, 4.7 - T, -1.6, 4.7 - T], [-15, 2.4, -15, 4.7]])
+    // raking props under the long flight and the second landing
+    if (hi) for (const [a, b] of [[[3.2, 17.4, 0.95], [1, 14.6, 5.8]], [[3.2, 17.4, 0.95], [-3, 14.6, 7.75]], [[-7, 11, 0.95], [-8, 14, 9.7]], [[-7, 11, 0.95], [-8, 7, 9.7]]] as Array<[V3, V3]>) bar(S, a, b, 0.26)
     // the hanging double cone: two rings, a platform and cables
-    const ring = (c: V3, r: number, t: number) => { const n = hi ? 16 : 10, q = (i: number): V3 => [c[0] + r * Math.cos((i / n) * 2 * Math.PI), c[1] + r * Math.sin((i / n) * 2 * Math.PI), c[2]]; for (let i = 0; i < n; i++) bar(S, q(i), q(i + 1), t) }
+    const ring = (c: V3, r: number, t: number) => { const n = hi ? 16 : 8, q = (i: number): V3 => [c[0] + r * Math.cos((i / n) * 2 * Math.PI), c[1] + r * Math.sin((i / n) * 2 * Math.PI), c[2]]; for (let i = 0; i < n; i++) bar(S, q(i), q(i + 1), t) }
     const cx = -8, cy = 17.5; ring([cx, cy, 20.2], 3.1, 0.2); ring([cx, cy, 13.6], 2.2, 0.2)
     const nn = hi ? 10 : 4
     for (let i = 0; i < nn; i++) { const t = (i / nn) * 2 * Math.PI; bar(S, [cx + 3.1 * Math.cos(t), cy + 3.1 * Math.sin(t), 20.2], [cx + 2.2 * Math.cos(t + Math.PI * 0.8), cy + 2.2 * Math.sin(t + Math.PI * 0.8), 13.6], hi ? 0.07 : 0.12) }
