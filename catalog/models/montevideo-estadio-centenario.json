@@ -24,6 +24,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -62,8 +74,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:Estadio_Centenario,_Montevideo,_Uruguay.JPG",
       "author": "Ismael Cordero",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Estadio Centenario por dentro.png",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Centenario_por_dentro.png",
+      "author": "JohnnyLBDP",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Visita ao estádio do Nacional em Montevidéu (94459).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Visita_ao_est%C3%A1dio_do_Nacional_em_Montevid%C3%A9u_(94459).jpg",
+      "author": "Alebasi24",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Visita ao estádio do Nacional em Montevidéu (52852).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Visita_ao_est%C3%A1dio_do_Nacional_em_Montevid%C3%A9u_(52852).jpg",
+      "author": "Alebasi24",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Recorrida por obras del Estadio Centenario - 20211207dicimouysm2004.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Recorrida_por_obras_del_Estadio_Centenario_-_20211207dicimouysm2004.jpg",
+      "author": "Intendencia de Montevideo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Recorrida por Estadio Centenario por previa de final de copa Libertadores - 20261127dicimouypd7354.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Recorrida_por_Estadio_Centenario_por_previa_de_final_de_copa_Libertadores_-_20261127dicimouypd7354.jpg",
+      "author": "Intendencia de Montevideo",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/montevideo-estadio-centenario.glb",
-  "source": "generators/montevideo-estadio-centenario.ts"
+  "source": "generators/montevideo-estadio-centenario.ts",
+  "detail": "models/montevideo-estadio-centenario.detail.glb",
+  "detailZoom": 16
 }
