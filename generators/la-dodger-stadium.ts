@@ -39,18 +39,12 @@
  *   discs 33.6 m; centre-field building 8.8 and 12.3 m, its loudspeaker
  *   towers 24.5 m, flagpoles 31.9 m; foul poles at least 31.6 m.
  *
- * LIFTED FOR THE MAP'S GROUND: the terrain the map draws under the stands is
- * one straight slope from the field wall to the top of the hill (the bare
- * earth is interpolated there), 6-10.5 m high at the back of the field level
- * where the real rows are at 3.7 m. The field level's back is therefore
- * raised by up to 7.6 m, the loge's lip by up to 6.1 m and its back row by
- * up to 5.3 m, the press level's lettered band (foot at 14.1 m) by 1.3 m,
- * from |s| 0 to about 150 m, fading to nothing at the ends of the stand, just
- * enough to clear the drawn ground (table GF, GB, GL below). The
- * decks stay separate steps with their fascias; the opening between loge and
- * reserve is lower than it is. On the sides the reserve concourse stands at
- * 28.4 instead of 27.5 m for the same reason. Reserve, top deck, canopy and
- * everything in the outfield are at their true heights.
+ * UNDER THE MAP'S GROUND: the terrain the map draws under the stands is one
+ * straight slope from the field wall to the top of the hill (the bare earth
+ * is interpolated there), 6-10.5 m high at the back of the field level where
+ * the real rows are at 3.7 m. So the map hides the back of the field level,
+ * most of the loge and parts of the dugout roofs. Every level is
+ * drawn at its measured height all the same; none is lifted clear.
  *
  * Sources (Commons unless named; the year says what each part rests on):
  * - Plan and colours: USGS NAIP orthophoto; LARIAC 2020 footprint
@@ -86,7 +80,7 @@
  * Estimated: the depth under each overhang, step counts (one step is about
  * three rows), post sections, rack depth, flagpole heights on the top-deck
  * building, openings in the outer wall and in the ends (from the 2012 and
- * 2016 photos), dugout height (raised over the drawn ground).
+ * 2016 photos).
  * The centre-field building is charcoal; it is drawn in the walls' blue, as
  * the one dark material here is the one that is lit at night.
  * Left out: the plaza buildings of 2013-2020 outside the outline, the 76
@@ -199,15 +193,13 @@ function plan(s: number): { p: DZ, n: DZ } {
 const at = (s: number, d: number, z: number): V3 => { const { p, n } = plan(s); return [p[0] + n[0] * d, p[1] + n[1] * d, z] }
 const outw = (s: number): V3 => { const { n } = plan(s); return [n[0], n[1], 0] }
 
-// Tables along |s| (metres). W: the field wall. GF, GB, GL: the least heights
-// that clear the drawn terrain at the field level's front and back and at the
-// loge's back row (see LIFTED in the header).
+// The field wall along |s|, and the measured heights of the tiers under the
+// reserve level (lidar), the same all round the stand: field level front and
+// back, loge front and back, the foot of the press level's band.
 const W: DZ[] = [[0, -31], [128, -29.5], [133, -27.5], [138, -26.3], [147, -24.2], [156, -22.2], [SE, -22]]
-const GF: DZ[] = [[0, 1.8], [46, 1.5], [64, 1.6], [83, 3.1], [110, 3.5], [119, 4], [128, 3.4], [138, 2.5], [147, 1.7], [156, 1.2], [165, 0.9]]
-const GB: DZ[] = [[0, 10], [28, 10], [64, 10], [83, 10.4], [92, 10.8], [119, 11.2], [128, 10.3], [133, 9.4], [138, 8], [147, 6.3], [156, 5], [165, 3.8]]
-const GL: DZ[] = [[0, 13.7], [64, 13.7], [83, 13.8], [110, 14.1], [119, 14.3], [128, 13.4], [138, 10.2], [147, 9.4], [152, 9], [SE, 9]]
-/** Foot of the press level's band. */
-const band = (s: number) => tab([[125, 15.4], [142, 14.1]], Math.abs(s))
+/** The field wall's top: under the roof along the dugouts, where the lidar has no wall. */
+const WH: DZ[] = [[44, 1.35], [46.5, 0.85], [65.5, 0.85], [68, 1.35]]
+const GF = 0.9, GB = 3.7, LL = 7, LB = 9, BAND = 14.1
 /** Where the top deck and the high canopy end (lidar: between 55 and 64 m). */
 const ST = 59.2
 
@@ -228,31 +220,29 @@ function section(s0: number, home: boolean, detail: boolean): Pn[] {
       go(mix(d0, d1, i / n), z, m, m)
     }
   }
-  const w = tab(W, s), f = Math.max(-20.6, w + 0.9), lo = detail ? 0.15 : 0.5, gf = Math.max(1.1, tab(GF, s) + lo), gb = tab(GB, s) + lo
-  const lb = tab(GL, s) + (detail ? 0 : 0.25), ll = Math.min(Math.max(7, gb + 1.9), lb - 0.9)
+  const w = tab(W, s), f = Math.max(-20.6, w + 0.9), h = tab(WH, s)
   // field wall and the light-blue dugout-club rows
-  go(w, 0, 'sky'); go(w, 1.35, 'sky')
+  go(w, 0, 'sky'); go(w, h, 'sky')
   if (detail) {
-    go(w + 0.3, 1.35, 'sky')
-    const c0 = 0.95, c1 = Math.max(1.3, gf - 0.55), a = Math.min(w + 0.31, f - 0.3), b = f - 0.28
+    go(w + 0.3, h, 'sky')
+    const c0 = 0.3, c1 = 0.9, a = Math.min(w + 0.31, f - 0.3), b = f - 0.28
     go(w + 0.3, c0, 'sky', 'sky'); rake(a, c0, b, c1, 2, 'sky'); go(b, c1, 'sky')
-    go(f - 0.28, gf + 0.75, 'sky'); go(f, gf + 0.75, 'sky')
-  } else go(f, gf, 'field')
+    go(f - 0.28, GF + 0.75, 'sky'); go(f, GF + 0.75, 'sky')
+  } else go(f, GF, 'field')
   // field level, running back under the loge
   const LF = -5.7
-  rake(f, gf, -5.2, gb, 6, 'field'); go(-5.2, gb, 'conc')
-  const bk = -3.9 // the walkway rises with the ground behind the last row
-  go(bk, gb + 1.15, 'navy'); go(bk, ll - 0.75, 'conc')
+  rake(f, GF, -5.2, GB, 6, 'field'); go(-5.2, GB, 'conc')
+  const bk = -3.9 // the walkway behind the last row
+  go(bk, GB + 1.15, 'navy'); go(bk, LL - 0.75, 'conc')
   // loge: lip with its ribbon board, rows, walkway under the reserve level
-  go(LF, ll - 0.75, 'navy'); go(LF, ll + (detail ? 0.55 : 0.05), detail ? 'navy' : 'loge')
-  if (detail) { go(LF + 0.3, ll + 0.55, 'navy'); go(LF + 0.3, ll, 'loge') }
-  rake(detail ? LF + 0.3 : LF, ll, 0.6, lb, 3, 'loge'); go(0.6, lb, 'conc')
-  const rb = band(s)
-  go(1.9, lb + 0.95, 'navy')
+  go(LF, LL - 0.75, 'navy'); go(LF, LL + (detail ? 0.55 : 0.05), detail ? 'navy' : 'loge')
+  if (detail) { go(LF + 0.3, LL + 0.55, 'navy'); go(LF + 0.3, LL, 'loge') }
+  rake(detail ? LF + 0.3 : LF, LL, 0.6, LB, 3, 'loge'); go(0.6, LB, 'conc')
+  go(1.9, LB + 0.95, 'navy')
   if (detail) {
     // press and club level: the lettered band, a sill, the glass
-    go(1.9, rb, 'conc'); go(0.1, rb, 'navy'); go(0.1, rb + 1.1, 'conc'); go(1.1, rb + 1.1, 'navy'); go(1.1, 17.15, 'conc')
-  } else { go(1.9, rb, 'conc'); go(0.1, rb, 'navy'); go(0.1, 17.15, 'conc') }
+    go(1.9, BAND, 'conc'); go(0.1, BAND, 'navy'); go(0.1, BAND + 1.1, 'conc'); go(1.1, BAND + 1.1, 'navy'); go(1.1, 17.15, 'conc')
+  } else { go(1.9, BAND, 'conc'); go(0.1, BAND, 'navy'); go(0.1, 17.15, 'conc') }
   // reserve level
   go(0.1, 17.15, 'conc'); go(0.1, detail ? 18.35 : 17.6, 'conc')
   if (detail) { go(0.4, 18.35, 'conc'); go(0.4, 17.6, 'res') }
@@ -270,7 +260,7 @@ function section(s0: number, home: boolean, detail: boolean): Pn[] {
     if (detail) { go(36.5, 39.1, 'conc'); go(36.8, 39.1, 'conc') }
     go(detail ? 36.8 : 36.5, 0, 'conc')
   } else {
-    const zf = tab([[128, 28.4], [138, 27.5]], s), dO = tab([[112, 32], [132, 36.3]], s)
+    const zf = 27.5, dO = tab([[112, 32], [132, 36.3]], s)
     rake(detail ? 0.4 : 0.1, 17.6, 18, 27.5, 8, 'res'); go(18, 27.5, 'res')
     if (detail) { go(18, zf + 0.95, 'res'); go(18.25, zf + 0.95, 'res'); go(18.25, zf, 'conc') } else go(18, zf, 'conc')
     go(dO, zf, 'conc'); go(dO, zf + 1, 'conc'); go(dO + 0.3, zf + 1, 'sky')
@@ -457,11 +447,11 @@ function tower(p: P, detail: boolean) {
 /** "WELCOME TO DODGER STADIUM" on the press level's band, first-base side of home plate, and the window posts over it. */
 function pressLevel(p: P) {
   const { pen, w } = word('WELCOME TO DODGER STADIUM', 0.62), S0 = 34.4, S1 = 6.7, k = (S0 - S1) / w
-  strokes(p.conc, pen.paths, { width: 0.24, depth: 0.2, place: (u, v, z) => { const s = S0 - u * k; return at(s, 0.1 - z, band(s) + 0.13 + v * 0.86) } })
+  strokes(p.conc, pen.paths, { width: 0.24, depth: 0.2, place: (u, v, z) => { const s = S0 - u * k; return at(s, 0.1 - z, BAND + 0.13 + v * 0.86) } })
   for (let i = -AIS + 1; i < AIS; i++) {
     if (Math.abs(i * AP) > ST && i % 2) continue
     const s = (i + 0.5) * AP, c = at(s, 0.72, 0), o = outw(s)
-    post(p.conc, c[0], c[1], band(s) + 1.05, 17.25, 0.16, unit(cross(UP, o)), 0.45, '')
+    post(p.conc, c[0], c[1], BAND + 1.05, 17.25, 0.16, unit(cross(UP, o)), 0.45, '')
   }
   // columns in the open concourses: behind the reserve level at home, and under the loge and reserve lips
   for (let i = -9; i <= 9; i++) {
@@ -471,25 +461,25 @@ function pressLevel(p: P) {
     post(p.conc, c[0], c[1], 24.9, 28.6, 0.35, side, 0.45, '')
   }
   for (let i = -AIS + 1; i < AIS; i += 2) {
-    const s = i * AP, side = unit(cross(UP, outw(s))), c = at(s, 1.1, 0), a = Math.abs(s)
-    post(p.conc, c[0], c[1], tab(GL, a) - 0.1, band(s) + 0.1, 0.3, side, 0.4, '')
+    const s = i * AP, side = unit(cross(UP, outw(s))), c = at(s, 1.1, 0)
+    post(p.conc, c[0], c[1], LB - 0.1, BAND + 0.1, 0.3, side, 0.4, '')
   }
 }
 
-/** Dugouts: a dark opening to the field under a blue roof lettered to be read from the seats. */
+/** Dugouts: a dark opening to the field under a blue roof about 1 m up (lidar), d -31 to -24, lettered to be read from the seats. */
 function dugouts(p: P, detail: boolean) {
   for (const sg of [1, -1]) {
     const a = at(sg * 46.5, -27.9, 0), b = at(sg * 65.5, -27.9, 0)
     const u = unit(sub(b, a)), o = unit(cross(u, mul(UP, sg))), c = mul(add(a, b), 0.5), hl = Math.hypot(...sub(b, a)) / 2
     const oo = dot(o, outw(sg * 56)) > 0 ? o : mul(o, -1)
-    box(p.sky, [c[0], c[1], 1.05], [u, oo, UP], [hl, 1.7, 1.05], '-2', { key: '-1', part: p.navy })
+    box(p.sky, [c[0], c[1], 0.42], [u, oo, UP], [hl, 3.35, 0.42], '-2', { key: '-1', part: p.navy })
     if (!detail) continue
-    box(p.conc, [c[0], c[1], 2.16], [u, oo, UP], [hl + 0.45, 2.05, 0.1])
-    box(p.sky, [c[0], c[1], 2.3], [u, oo, UP], [hl + 0.2, 1.8, 0.1], '-2')
+    box(p.conc, [c[0], c[1], 0.9], [u, oo, UP], [hl + 0.45, 3.6, 0.1])
+    box(p.sky, [c[0], c[1], 1.04], [u, oo, UP], [hl + 0.2, 3.35, 0.1], '-2')
     // read from the seats: the letters' tops point to the field
     const r = unit(cross(mul(oo, -1), UP))
     const flat = (k: number, v0: number) => (x: number, v: number, w: number): V3 => {
-      const q = add(c, add(mul(r, x * k), mul(oo, -(v * k + v0)))); return [q[0], q[1], 2.4 + w]
+      const q = add(c, add(mul(r, x * k), mul(oo, -(v * k + v0)))); return [q[0], q[1], 1.14 + w]
     }
     if (sg > 0) {
       const t = word('DODGER STADIUM', 0.32); t.pen.translate(-t.w / 2, -0.5)
@@ -721,9 +711,8 @@ function build(detail: boolean) {
   const parts: P = { field: new Part(), loge: new Part(), res: new Part(), top: new Part(), sky: new Part(), conc: new Part(), navy: new Part() }
   parts.sky = parts.top // one sky blue for the top deck's seats, the front rows and the painted walls
   grandstand(parts, detail)
-  const side = (s: number) => tab([[128, 28.4], [138, 27.5]], Math.abs(s))
   canopy(parts, 5.4, ST, 42.4, () => 38.1, detail); canopy(parts, -ST, -3.1, 42.4, () => 38.1, detail)
-  canopy(parts, ST, SE - 4, 36.7, side, detail); canopy(parts, -SE + 4, -ST, 36.7, side, detail)
+  canopy(parts, ST, SE - 4, 36.7, () => 27.5, detail); canopy(parts, -SE + 4, -ST, 36.7, () => 27.5, detail)
   for (const sg of [1, -1]) for (const [c, u, l, n, z] of RACKS) standard(parts, [sg * c[0], c[1]], [sg * u[0], u[1]], l, 53.3, z, n, detail)
   tower(parts, detail)
   topDeckBuilding(parts, detail)
