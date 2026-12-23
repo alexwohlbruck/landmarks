@@ -188,6 +188,8 @@ export function build(D: boolean): Mats {
       facing(stone, [a2, b2, up(b2), up(a2)], at(f, c + s * hw, z0, dp + 5))
       facing(stone, [at(f, c + s * hw, z0, dp), at(f, c, zt, dp), b2, a2], at(f, c + s * hw, z0 - 5, dp + 0.03))
     }
+    // the copings' lower ends
+    for (const s of [-1, 1]) { const u = c + s * hw; facing(stone, [at(f, u, z0, 0), at(f, u, z0, dp + 0.06), at(f, u, z0 + 0.2, dp + 0.06), at(f, u, z0 + 0.2, 0)], at(f, u + s * 5, z0, dp / 2)) }
     if (D) for (let t = 0.2; t < 0.95; t += 0.25) for (const s of [-1, 1]) { const u = c + s * hw * (1 - t), z = z0 + (zt - z0) * t; box(stone, f, u - 0.1, u + 0.1, z + 0.15, z + 0.45, dp - 0.1, dp + 0.12) }
     box(stone, f, c - 0.16, c + 0.16, zt + 0.1, zt + 0.75, 0.05, dp + 0.05) // the finial
   }

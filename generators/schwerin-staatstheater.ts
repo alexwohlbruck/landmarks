@@ -334,13 +334,15 @@ export function makeKit(detail: boolean) {
   function disc(part: Part, F: Face, s: number, h: number, r: number, d = 0.06, n = ARC + 4) {
     poly(part, Array.from({ length: n }, (_, i) => F.P(s + r * Math.cos((2 * Math.PI * i) / n), h + r * Math.sin((2 * Math.PI * i) / n), d)), F.N)
   }
-  /** A ring moulding round a round panel (detail), from radius r0 to r1, d proud. */
-  function discRing(part: Part, F: Face, s: number, h: number, r0: number, r1: number, d: number, n = ARC + 4) {
+  /** A ring moulding round a round panel (detail), from radius r0 to r1, d proud; `reveal` adds its inner side. */
+  function discRing(part: Part, F: Face, s: number, h: number, r0: number, r1: number, d: number, n = ARC + 4, reveal = false) {
     for (let i = 0; i < n; i++) {
       const a0 = (2 * Math.PI * i) / n, a1 = (2 * Math.PI * (i + 1)) / n
       const p = (r: number, a: number, dd: number) => F.P(s + r * Math.cos(a), h + r * Math.sin(a), dd)
       poly(part, [p(r0, a0, d), p(r1, a0, d), p(r1, a1, d), p(r0, a1, d)], F.N)
-      poly(part, [p(r1, a0, 0), p(r1, a1, 0), p(r1, a1, d), p(r1, a0, d)], [Math.cos((a0 + a1) / 2) * F.t[0], Math.cos((a0 + a1) / 2) * F.t[1], Math.sin((a0 + a1) / 2)])
+      const m: V3 = [Math.cos((a0 + a1) / 2) * F.t[0], Math.cos((a0 + a1) / 2) * F.t[1], Math.sin((a0 + a1) / 2)]
+      poly(part, [p(r1, a0, 0), p(r1, a1, 0), p(r1, a1, d), p(r1, a0, d)], m)
+      if (reveal) poly(part, [p(r0, a0, 0), p(r0, a1, 0), p(r0, a1, d), p(r0, a0, d)], [-m[0], -m[1], -m[2]])
     }
   }
   /** An archivolt band round a round head (w the opening), R wide, d proud. */

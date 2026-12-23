@@ -535,7 +535,12 @@ export function buildRathaus(detail: boolean) {
     horseman([XP1 + cs, YM + mt / 2], MID.top + 0.6)
     // the tiled roof behind the parapet, its ends shown as rendered gables over the pavilions
     // the front range's back wall up to its ridge, closing it off from the valleys over the houses
-    fpoly(wall, face([XP2 - 0.07, YP], [XP1 + 0.07, YP]), [[0, 0], [L - 0.14, 0], [L - 0.14, RIDGE_F - 0.25], [0, RIDGE_F - 0.25]], 0)
+    // (over the full width: it also closes the 7 cm between the roof's gables and the pavilions)
+    fpoly(wall, face([XP2, YP], [XP1, YP]), [[0, 0], [L, 0], [L, RIDGE_F - 0.25], [0, RIDGE_F - 0.25]], 0)
+    for (const [x0, x1] of [[XP1, XP1 + 0.07], [XP2 - 0.07, XP2]] as XY[]) {
+      const y0 = YM + mt - 0.05, z0 = MID.cn1 + 0.1, z1 = RIDGE_F - 0.25
+      poly(wall, [[x0, y0, z0], [x1, y0, z0], [x1, YP, z1], [x0, YP, z1]], [0, -(z1 - z0), YP - y0])
+    }
     gableX(roof, XP1 + 0.07, XP2 - 0.07, YM + mt - 0.05, YP, -0.2, MID.cn1 + 0.35, RIDGE_F, 9.5, 0.25, wall, PAV.cn1 - 0.1)
   }
 

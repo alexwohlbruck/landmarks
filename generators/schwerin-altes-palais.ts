@@ -33,8 +33,8 @@
  *    the storey rail and the eaves cornice; the framing shows as faint
  *    relief (posts, rails, braces) in the High model.
  * 5. The carriage passage at the north end of Schloßstraße (a flat
- *    segmental arch, open, with jambs, a vault and the brick wall at its
- *    back), and the door with its fanlight, hood and stone landing.
+ *    segmental arch), open right through to the courtyard, its north side
+ *    timber-framed brick over a rendered foot; and the door with its fanlight, hood and stone landing.
  * 6. The courtyard: dark timber frame with red brick infill (Low: posts and
  *    rails; High: braces and window rails too).
  *
@@ -51,6 +51,10 @@
  *   https://www.geodaten-mv.de/dienste/dom_wcs and .../dgm_wcs) for the
  *   heights; 20 cm orthophoto (WMS https://www.geodaten-mv.de/dienste/adv_dop)
  *   for the plan, the roof colour and the gable positions.
+ * - OSM ways 112565694 and 112565695 (highway=path, tunnel=building_passage,
+ *   bicycle and foot designated): the public way through the passage. It goes
+ *   on under the courtyard building way/598950969, which stays on the map.
+ *   OSM draws it 4-5 m too far south; the arch is where the photos show it.
  * - Map terrain: Mapterhorn via tools/terrain.ts (see Ground).
  * - Published: https://de.wikipedia.org/wiki/Altes_Palais_(Schwerin)
  *   (built 1799 as a timber-framed town palace).
@@ -94,15 +98,15 @@
  *   one photo of the courtyard), the risalit projection (0.15 m).
  * - Invented / plain: the east end wall (no photo shows it: plain render,
  *   no windows), the party walls at the north end and against the
- *   courtyard building way/598950969, the back of the passage (a brick
- *   wall with a grey gate, as far as the photos see into it).
+ *   courtyard building way/598950969, the passage's south side and vault,
+ *   the shape of its courtyard mouth (drawn like the street arch).
  * - Colours from the photos: cream render 0xeadcc4, grey-blue window
  *   frames, door and plinth 0x8d9ba7, red tiles 0xb5704f (pulled to the
  *   batch's tile), courtyard brick 0xa96f5a and timber 0x5c4b40.
  * - Ground: the map terrain falls from 1.6 at the north end of
  *   Schloßstraße to 0.0 at the east end of the front (the DGM agrees
  *   within 0.1). The floor, the landing and the plinth top are at 1.36
- *   (the street at the door is 1.13); the passage and its gate start at
+ *   (the street at the door is 1.13); the passage starts at
  *   the street there (1.6); the grey plinth stops where Schloßstraße
  *   rises over it (15 m from the corner); walls run plain down to the
  *   model's z = 0. Elevation 0.
@@ -241,7 +245,11 @@ export function buildAltesPalais(detail: boolean) {
   quadWall(brick, FBW, ZW)
   quadWall(brick, FJ, ZB)
   const zBackN = EW + kB * (DW - DN) // the courtyard slope over the passage bay's back wall
-  quadWall(brick, FBN, zBackN)
+  // the back of the passage bay: the passage runs right through it into the courtyard
+  {
+    const c1 = FBN.L - (LW - ARCH.s1), c0 = c1 - (ARCH.s1 - ARCH.s0), n = detail ? 8 : 5
+    fpoly(brick, FBN, [[0, 0], [c0, 0], ...segArc(c0, c1, ARCH.spring, ARCH.top, n), [c1, 0], [FBN.L, 0], [FBN.L, zBackN], [0, zBackN]], 0)
+  }
   // the north party wall up to the roof line (the roof stops 6 cm short of it)
   fpoly(wall, FN, [[0, 0], [FN.L, 0], [FN.L, EW], [FN.L - 4.8, RIDGE], [0, zBackN]], 0)
   // caps over the 6 cm between these walls and the roof that stops short of them
@@ -396,7 +404,7 @@ export function buildAltesPalais(detail: boolean) {
 
   // ---- the passage ---------------------------------------------------------
   {
-    const a0 = sw(ARCH.s1), a1 = sw(ARCH.s0), dB = -(DN - 0.3), n = detail ? 8 : 5
+    const a0 = sw(ARCH.s1), a1 = sw(ARCH.s0), dB = -DN, n = detail ? 8 : 5
     const arc = segArc(a0, a1, ARCH.spring, ARCH.top, n)
     // jambs, facing into the passage
     poly(wall, [FW.P(a0, 0, 0), FW.P(a0, 0, dB), FW.P(a0, ARCH.spring, dB), FW.P(a0, ARCH.spring, 0)], [FW.t[0], FW.t[1], 0])
@@ -408,11 +416,13 @@ export function buildAltesPalais(detail: boolean) {
       const nn: V3 = [-(m[0] - (a0 + a1) / 2) * FW.t[0], -(m[0] - (a0 + a1) / 2) * FW.t[1], -(m[1] - cz)]
       poly(wall, [FW.P(p[0], p[1], 0), FW.P(q[0], q[1], 0), FW.P(q[0], q[1], dB), FW.P(p[0], p[1], dB)], nn)
     }
-    // the brick wall at its back, with a grey gate
-    fpoly(brick, FW, [[a0, 0], [a1, 0], ...[...arc].reverse()], dB)
-    pane(grey, FW, (a0 + a1) / 2, 2.4, 0, ARCH.street + 1.9, dB + 0.06)
+    // its north side as the photos show it: brick panels in dark timber over a rendered foot
+    const Fi = face(fp(FW, a0, 0), fp(FW, a0, dB)), foot = ARCH.street + 1.25, L = Fi.L
+    fbox(brick, Fi, 0.4, L - 0.4, foot, ARCH.spring - 0.18, 0, 0.07, 'kb')
+    fbox(timber, Fi, 0.35, L - 0.35, foot - 0.02, foot + 0.18, 0, 0.14, 'k')
+    for (let k = 0; k <= 5; k++) { const p = 0.45 + (k * (L - 0.9)) / 5; fbox(timber, Fi, p - 0.1, p + 0.1, foot + 0.18, ARCH.spring - 0.12, 0, 0.14, 'kb') }
     if (detail) {
-      // a plain surround and keystone on the street face
+      // a plain surround on the street face (the photos show no keystone)
       const arcO = segArc(a0 - 0.25, a1 + 0.25, ARCH.spring, ARCH.top + 0.25, n)
       for (let i = 0; i < n; i++) {
         const [p, q, pi, qi] = [arcO[i], arcO[i + 1], arc[i], arc[i + 1]]
@@ -420,7 +430,6 @@ export function buildAltesPalais(detail: boolean) {
         poly(wall, [FW.P(p[0], p[1], 0), FW.P(p[0], p[1], 0.06), FW.P(q[0], q[1], 0.06), FW.P(q[0], q[1], 0)], [0, 0, 1])
       }
       for (const [s0, s1] of [[a0 - 0.25, a0], [a1, a1 + 0.25]] as [number, number][]) fbox(wall, FW, s0, s1, FLOOR, ARCH.spring, 0, 0.06, 'k')
-      fbox(wall, FW, (a0 + a1) / 2 - 0.2, (a0 + a1) / 2 + 0.2, ARCH.top - 0.1, ARCH.top + 0.32, 0, 0.12, 'k')
     }
   }
   mark('passage')

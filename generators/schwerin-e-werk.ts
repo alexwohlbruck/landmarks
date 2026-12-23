@@ -78,7 +78,7 @@ const TC = 17.0, TCT = 17.4 // tower cornice
 // office block
 const OX0 = 10.8, OX1 = 18.7, OY0 = -24.9, OY1 = 4.0, OE = 12.4, OR = 19.6
 // turret
-const RX = -3.45, RY = -22.6, RR = 1.6, RT = 12.6
+const RX = -3.45, RY = -22.45, RR = 1.6, RT = 12.6
 
 export function buildEWerk(detail: boolean) {
   const K = makeKit(detail)
@@ -138,6 +138,8 @@ export function buildEWerk(detail: boolean) {
     K.fbox(brick, fW(HX0, HY0, -24.2), 0, -24.2 - HY0, 0, HE + PAR, -0.4, 0, 'kb')
     poly(brick, [[HX1, OY1, 4.9], [HX1, HY1, 4.9], [HX1, HY1, HE], [HX1, OY1, HE]], [1, 0, 0])
     poly(brick, [[HX0, -24.2, 8.0], [HX0, HY1, 8.0], [HX0, HY1, HE], [HX0, -24.2, HE]], [-1, 0, 0])
+    // the rear gable stands 0.1 proud of the aisle: its return down to the ground
+    poly(brick, [[HX0, HY1 - 0.15, 0], [HX0, HY1, 0], [HX0, HY1, 8.0], [HX0, HY1 - 0.15, 8.0]], [-1, 0, 0])
     for (const [x, y0, y1, o] of [[HX1, HY1 - 0.4, HY1, 1], [HX0, HY1 - 0.4, HY1, -1]] as number[][]) poly(brick, [[x, y0, HE], [x, y1, HE], [x, y1, HE + PAR], [x, y0, HE + PAR]], [o, 0, 0])
     roofY(roof, HX0, HX1, HXR, HY0 + 0.4, HY1 - 0.4, HE, HR)
     for (const front of [true, false]) {
@@ -195,7 +197,7 @@ export function buildEWerk(detail: boolean) {
           }
           if (detail) {
             // a cream reveal inside the archivolt
-            K.archBand(plaster, F, s, w - 0.16, sp, 0.1, 0.15, na)
+            K.archBand(plaster, F, s, w - 0.16, sp, 0.1, 0.18, na)
           }
         }
         // the central pier with its plaque and gablet
@@ -235,7 +237,7 @@ export function buildEWerk(detail: boolean) {
         for (const s of [3.2, 6.5, 9.8]) arched(F, s, 1.8, 2.0, 7.2)
         K.disc(win, F, L / 2, 11.2, 0.7, 0.06, detail ? 12 : 6)
         if (detail) {
-          K.discRing(brick, F, L / 2, 11.2, 0.7, 0.95, 0.12, 12)
+          K.discRing(brick, F, L / 2, 11.2, 0.7, 0.95, 0.12, 12, true)
           // the same stepped band under the rakes as on the front
           for (let s = 1.0; s < L - 1.0; s += 0.55) {
             const h = Math.min(z(xs(s - 0.27)), z(xs(s + 0.27))) + PAR - 0.5
@@ -394,12 +396,12 @@ export function buildEWerk(detail: boolean) {
     K.archBand(brick, F, c, 1.15, 2.4, 0.3, 0.14, ARC)
     for (const g of [-0.42, 0.42]) arched(F, c + g, 0.6, 4.4, 6.2)
     K.disc(win, F, c, 8.4, 0.6, 0.06, detail ? 12 : 8)
-    K.discRing(brick, F, c, 8.4, 0.6, 0.85, 0.12, detail ? 12 : 8)
+    K.discRing(brick, F, c, 8.4, 0.6, 0.85, 0.12, detail ? 12 : 8, true)
     for (const g of [-0.42, 0.42]) arched(F, c + g, 0.62, 10.3, 12.7, 0.06, brick)
     if (!detail) K.archBand(brick, F, c, 1.5, 12.7, 0.25, 0.12, 4)
     for (const G of [F, fW(TX0, TY0, TY1)]) {
       K.disc(win, G, c, 15.0, 0.45, 0.06, detail ? 12 : 8)
-      K.discRing(brick, G, c, 15.0, 0.45, 0.65, 0.12, detail ? 12 : 8)
+      K.discRing(brick, G, c, 15.0, 0.45, 0.65, 0.12, detail ? 12 : 8, true)
     }
     if (detail) {
       // brick quoins up the plastered corners, where the tower stands free
@@ -408,14 +410,14 @@ export function buildEWerk(detail: boolean) {
         let k = 0
         for (let h = Math.max(z0, TB) + 0.15; h + 0.3 < TC - 0.1; h += 0.6, k++) {
           const a = k % 2 ? 0.35 : 0.6
-          K.fbox(brick, G, -0.05, a, h, h + 0.3, 0, 0.05, 'k')
-          K.fbox(brick, G, G.L - a, G.L + 0.05, h, h + 0.3, 0, 0.05, 'k')
+          K.fbox(brick, G, -0.07, a, h, h + 0.3, 0, 0.07, 'k')
+          K.fbox(brick, G, G.L - a, G.L + 0.07, h, h + 0.3, 0, 0.07, 'k')
         }
       }
       // tracery on the paired windows: a colonette and a brick label over each pair
       for (const [h, t] of [[4.4, 6.2], [10.3, 12.7]]) {
-        K.fbox(plaster, F, c - 0.1, c + 0.1, h, t + 0.1, 0, 0.12, 'k')
-        K.archBand(brick, F, c, 1.5, t, 0.22, 0.16, 10)
+        K.fbox(plaster, F, c - 0.1, c + 0.1, h, t + 0.1, 0, 0.18, 'k')
+        K.archBand(brick, F, c, 1.5, t, 0.22, 0.22, 10)
         K.fbox(brick, F, c - 0.95, c + 0.95, h - 0.3, h - 0.14, 0, 0.14, 'k')
         for (const g of [-0.42, 0.42]) K.fbox(plaster, F, c + g - 0.3, c + g + 0.3, t - 0.03, t + 0.03, 0.06, 0.1, 'k')
       }
@@ -484,11 +486,11 @@ export function buildEWerk(detail: boolean) {
     {
       const corners: [Face, number][] = [[Fs, Fs.L], [Fe, 0], [Fe, Fe.L], [Fn, 0]]
       for (const [F, at] of corners) {
-        if (!detail) { K.fbox(brick, F, at === 0 ? -0.04 : at - 0.45, at === 0 ? 0.45 : at + 0.04, 5.8, OE - 0.35, 0, 0.04, 'kt'); continue }
+        if (!detail) { K.fbox(brick, F, at === 0 ? -0.07 : at - 0.45, at === 0 ? 0.45 : at + 0.07, 5.8, OE - 0.35, 0, 0.07, 'kt'); continue }
         let k = 0
         for (let h = 5.95; h + 0.3 < OE - 0.4; h += 0.6, k++) {
           const a = k % 2 ? 0.3 : 0.55
-          K.fbox(brick, F, at === 0 ? -0.05 : at - a, at === 0 ? a : at + 0.05, h, h + 0.3, 0, 0.05, 'k')
+          K.fbox(brick, F, at === 0 ? -0.07 : at - a, at === 0 ? a : at + 0.07, h, h + 0.3, 0, 0.07, 'k')
         }
       }
     }
@@ -509,7 +511,7 @@ export function buildEWerk(detail: boolean) {
     for (const g of [-1.0, 0, 1.0]) arched(Fs, c + g, 0.7, 1.4, 3.4, 0.96)
     if (detail) {
       // the balcony's cream parapet with small blind arches over the bay
-      K.fbox(plaster, Fs, c - 1.75, c + 1.75, 4.75, 5.35, 0.85, 1.05, 'k')
+      K.fbox(plaster, Fs, c - 1.75, c + 1.75, 4.75, 5.35, 0.85, 1.05)
       K.fbox(brick, Fs, c - 1.8, c + 1.8, 5.35, 5.45, 0.8, 1.1, 'k')
       for (let i = 0; i < 7; i++) K.archBand(brick, Fs, c - 1.5 + i * 0.5, 0.3, 4.95, 0.06, 1.1, 6)
     }

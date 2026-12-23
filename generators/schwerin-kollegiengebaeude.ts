@@ -388,7 +388,7 @@ export function buildKollegien(detail: boolean) {
       pts.push([F.L, FOOT], [F.L, top], [0, top])
       fpoly(cream, F, pts, 0)
       fbox(cream, F, 0, F.L, g + 7.3, g + 7.9, 0, 0.25, 'klr')
-      fbox(cream, F, 0, F.L, top - 0.6, top + 0.05, 0, 0.35, 'klr')
+      fbox(cream, F, 0, F.L, top - 0.6, top + 0.05, 0, 0.35, 'lr') // its back shows over the roof
       for (let k = 0; k < 6; k++) for (const dx of [-0.4, 0.4]) pane(win, F, (F.L * (k + 0.5)) / 6 + dx, 0.55, g + 8.6, g + 10.5, 0.06)
       if (detail) {
         for (const o of ops) {
