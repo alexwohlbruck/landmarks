@@ -1,0 +1,82 @@
+{
+  "id": "neubrandenburg-belvedere",
+  "file": "models/neubrandenburg-belvedere.glb",
+  "detail": "models/neubrandenburg-belvedere.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-belvedere.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "An open Greek-temple pavilion of 1823 by Friedrich Wilhelm Buttel on the bluff above the Tollensesee, with four Doric columns towards the lake and four square pillars towards the land.",
+  "tags": [
+    "historic",
+    "neoclassical",
+    "pavilion",
+    "viewpoint"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "NB-Belvedere-15-09-2008-098.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Belvedere-15-09-2008-098.jpg",
+      "author": "Botaurus stellaris",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Belvedere-15-09-2008-100.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Belvedere-15-09-2008-100.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Broda's Belvedere.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Broda%27s_Belvedere.jpg",
+      "author": "Accessfalk",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "NB-Belvedere-15-09-2008-104.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Belvedere-15-09-2008-104.jpg",
+      "author": "Botaurus stellaris",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Belvedere-15-09-2008-111.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Belvedere-15-09-2008-111.jpg",
+      "author": "Botaurus-stellaris",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way 263943782",
+      "url": "https://www.openstreetmap.org/way/263943782",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Belvedere (Neubrandenburg)",
+      "url": "https://de.wikipedia.org/wiki/Belvedere_(Neubrandenburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
