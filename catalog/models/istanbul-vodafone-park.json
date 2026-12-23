@@ -132,6 +132,24 @@
       "url": "https://www.openstreetmap.org/relation/6554433",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Vodafone Arena resmen açıldı",
+      "url": "https://www.ntv.com.tr/spor/vodafone-arena-resmen-acildi,aCLxsb_dLEGalWjLETM-Eg",
+      "author": "NTV",
+      "license": "All rights reserved; facts only"
+    },
+    {
+      "title": "Kartal 5'ten havalanacak",
+      "url": "https://www.sporx.com/kartal-5ten-havalanacak-SXHBQ500317SXQ",
+      "author": "Sporx",
+      "license": "All rights reserved; facts only"
+    },
+    {
+      "title": "How Besiktas JK created its own construction company to deliver Vodafone Arena",
+      "url": "https://www.stadiumbusinesssummit.com/besiktas-jk-created-construction-company-deliver-vodafone-arena/",
+      "author": "TheStadiumBusiness",
+      "license": "All rights reserved; facts only"
     }
   ],
   "file": "models/istanbul-vodafone-park.glb",

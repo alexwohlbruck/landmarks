@@ -13,11 +13,20 @@
  * Frame: x across the pitch (towards world 52.5), y along it (towards world
  * 322.5, the Maçka end), z up; placed with bearing 322.5. Origin at the
  * centroid of the grandstand outline (relation/6554433), 28.994412,
- * 41.039443. y = 0 is the field and the Dolmabahçe street, the lowest
- * ground; the bowl is cut into the Maçka slope on the north-west, where the
- * walls run down into the hill. Elevation 0 (the field is drawn at
- * the Dolmabahçe street's level, as p01 and p02 seemed to show; see Doubts). The terrain
- * check could not run (no Mapterhorn z15 here).
+ * 41.039443. y = 0 is the field, 6.4 m below the Dolmabahçe street, the
+ * lowest ground outside, so elevation -6.4 (AN ESTIMATE, see Field depth).
+ * The bowl is cut into the Maçka slope on the north-west, where the walls
+ * run down into the hill. The heights in this file count from the street;
+ * toField() puts them over the field at the end.
+ *
+ * Field depth. No source gives it against the street. Published against the
+ * sea, and not agreeing: 3.5 m below it (NTV, 11 April 2016, and Karar), 4 m
+ * (the club's president, same NTV article), 5 m (Sporx, 2 November 2015),
+ * "10 metres below the Bosphorous" (the club, stadiumbusinesssummit.com,
+ * August 2016). So it is taken from the stands: at their true proportions
+ * the last row is 29.2 m over the field, and i1 and the panorama show it
+ * about 1 m under the walkway, which is 23.8 m over the street. That leaves
+ * 6.4 m, +-2 m.
  *
  * OSM (ODbL), fetched 2026-11: relation/6554433 building=grandstand,
  * height 25, wikidata Q14914703 (outer way/440558676, 161 x 213 m; inner
@@ -62,8 +71,8 @@
  *   (2025-05-31, seen edge-on: crest, ring and letters).
  * - Old İnönü stand: windows and terraces (e2, e6); east tower and wing
  *   from e2/e3, west tower and wing from e9 and i4, each on its own.
- * Estimated: every height (photo ratios, about 1.5 m); inside heights are
- * pressed to 0.78 because field and street share y = 0 here; row counts
+ * Estimated: every height (photo ratios, about 1.5 m); the tiers' rakes, 25
+ * and 39 degrees (NTV has 26 and 38, printed as per cent); row counts
  * (23 + 23); tower rotation (kept from the low; photos suggest more).
  * Drawn, not seen: the scattered odd-coloured seats follow a fixed hash with i1's density, not
  * real seats; raking frames under the upper tier; roof bays sit half a
@@ -105,9 +114,8 @@
  * - n1 "Vodafone Park gece.jpg", Artemco, CC BY-SA 4.0, 2020-11-02 (night)
  * Look-only: none.
  *
- * Doubts: the field's depth. The club's builders say the pitch lies "10 metres
- * below the Bosphorous" (stadiumbusinesssummit.com, August 2016), so it is
- * really well below the street; here both share y = 0. Heights are photo ratios; the towers' exact places; the opening's
+ * Doubts: the field's depth (above). The map's terrain is z12 here and does
+ * not show the pit, so it hides the lower stand. Heights are photo ratios; the towers' exact places; the opening's
  * height.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
@@ -175,10 +183,17 @@ function box(p: Part, c: XY, u: XY, hw: number, hd: number, z0: number, z1: numb
 }
 
 // Shared heights (see "Low model, four corrections" in the header).
+const FIELD = -6.4 // over the Dolmabahçe street
 const COL = 21.9, ENT = 23.8, EAVE0 = 28.5, EAVE = 30, H_OLD = 9, H_TOWER = 22.5
 /** Roof surface: the valley line over a truss at t (0 outer edge, 1 opening). */
 const VT = [0, 0.25, 0.62, 1], VZ = [EAVE, 31.6, 31.8, 32.6]
 const valley = (t: number) => { let k = 0; while (k < 2 && t > VT[k + 1]) k++; return VZ[k] + ((VZ[k + 1] - VZ[k]) * (t - VT[k])) / (VT[k + 1] - VT[k]) }
+
+/** From heights over the street to heights over the field; whatever stands on the street's level runs on down to the field's. */
+function toField<T extends { part: Part }>(parts: T[]): T[] {
+  for (const { part: { pos } } of parts) for (let i = 1; i < pos.length; i += 3) pos[i] = pos[i] === 0 ? 0 : pos[i] - FIELD
+  return parts
+}
 
 export function build() {
   const stone = new Part(), win = new Part(), membrane = new Part(), steel = new Part(), seats = new Part()
@@ -241,8 +256,8 @@ export function build() {
   const back = inset(out, 4.5)
   for (let i = 0; i < N; i++) {
     const o = onrm(inn, i)
-    face(seats, [P(inn, i, 1.5), P(inn, i + 1, 1.5), P(back, i + 1, BACK), P(back, i, BACK)], [-o[0] * 0.7, -o[1] * 0.7, 1])
-    face(seats, [P(inn, i, 0), P(inn, i + 1, 0), P(inn, i + 1, 1.5), P(inn, i, 1.5)], neg(o))
+    face(seats, [P(inn, i, FIELD + 1.9), P(inn, i + 1, FIELD + 1.9), P(back, i + 1, BACK), P(back, i, BACK)], [-o[0] * 0.7, -o[1] * 0.7, 1])
+    face(seats, [P(inn, i, FIELD), P(inn, i + 1, FIELD), P(inn, i + 1, FIELD + 1.9), P(inn, i, FIELD + 1.9)], neg(o))
   }
 
   // Roof: dark edge beam, then cushions sloping in to the inner edge.
@@ -317,13 +332,13 @@ export function build() {
   }
 
   const lit = (_p: V3, n: V3) => (n[2] > 0.8 ? 0.25 : 0.85)
-  return [
+  return toField([
     { part: stone, material: { ...finish('travertine', 0xede3d3), floodlight: lit } },
     { part: win, material: PALETTE.window },
     { part: membrane, material: { ...finish('membrane', 0xe9dccb), floodlight: () => 0.35 } },
     { part: steel, material: finish('roof-steel', 0x5b6169) },
     { part: seats, material: finish('seats', 0x8a8f96) },
-  ]
+  ])
 }
 
 // ---------------------------------------------------------------- detail
@@ -545,12 +560,13 @@ export function buildDetail() {
     const m = mit[j], l = Math.hypot(m[0], m[1]), n: V3 = [m[0] / l, m[1] / l, 0], t: V3 = [-n[1], n[0], 0]
     const at = (d: number, s: number, z: number): V3 => [inn[j][0] + m[0] * d + t[0] * s * A, inn[j][1] + m[1] * d + t[1] * s * A, z]
     face(amber, [at(d0, -1, z0 + h), at(d0, 1, z0 + h), at(d1, 1, z1 + h), at(d1, -1, z1 + h)], UP)
-    for (const s of [-1, 1]) face(amber, [at(d0, s, z0 - 0.5), at(d1, s, z1 - 0.5), at(d1, s, z1 + h), at(d0, s, z0 + h)], [t[0] * s, t[1] * s, 0])
-    face(amber, [at(d0, -1, z0 - 0.5), at(d0, 1, z0 - 0.5), at(d0, 1, z0 + h), at(d0, -1, z0 + h)], neg(n))
-    face(amber, [at(d1, -1, z1 - 0.5), at(d1, 1, z1 - 0.5), at(d1, 1, z1 + h), at(d1, -1, z1 + h)], n)
+    for (const s of [-1, 1]) face(amber, [at(d0, s, z0 - 0.65), at(d1, s, z1 - 0.65), at(d1, s, z1 + h), at(d0, s, z0 + h)], [t[0] * s, t[1] * s, 0])
+    face(amber, [at(d0, -1, z0 - 0.65), at(d0, 1, z0 - 0.65), at(d0, 1, z0 + h), at(d0, -1, z0 + h)], neg(n))
+    face(amber, [at(d1, -1, z1 - 0.65), at(d1, 1, z1 - 0.65), at(d1, 1, z1 + h), at(d1, -1, z1 + h)], n)
   }
   /** A vomitory at ring corner j: floor, side walls, dark back with a lintel. */
-  function vomitory(j: number, d0: number, d1: number, z0: number, z1: number) {
+  function vomitory(j: number, d0: number, d1: number, z0: number, z1: number, rise: number) {
+    const h0 = rise + 0.5, h1 = Math.max(0.75, rise * 0.91) // the side walls clear the edges of the steps beside them
     const m = mit[j], l = Math.hypot(m[0], m[1]), n: V3 = [m[0] / l, m[1] / l, 0], t: V3 = [-n[1], n[0], 0]
     const at = (d: number, s: number, z: number): V3 => [inn[j][0] + m[0] * d + t[0] * s, inn[j][1] + m[1] * d + t[1] * s, z]
     // the floor starts on the bent edge of the row in front, point for point
@@ -559,11 +575,11 @@ export function buildDetail() {
     const e0 = d0 - 0.15 // the side walls start on the row in front
     for (const s of [-1, 1]) {
       const a = s * (V - 0.22), b = s * (V + 0.12), side: V3 = [t[0] * s, t[1] * s, 0]
-      const prof: [number, number][] = [[e0, z0 - 0.4], [d1 + 0.2, z0 - 0.4], [d1 + 0.2, z1 + 0.75], [e0, z0 + 1]]
+      const prof: [number, number][] = [[e0, z0 - 0.4], [d1 + 0.2, z0 - 0.4], [d1 + 0.2, z1 + h1], [e0, z0 + h0]]
       face(stone, prof.map(([d, z]) => at(d, a, z)), neg(side)); face(stone, prof.map(([d, z]) => at(d, b, z)), side)
-      face(stone, [at(e0, a, z0 + 1), at(e0, b, z0 + 1), at(d1 + 0.2, b, z1 + 0.75), at(d1 + 0.2, a, z1 + 0.75)], UP)
-      face(stone, [at(e0, a, z0 - 0.4), at(e0, b, z0 - 0.4), at(e0, b, z0 + 1), at(e0, a, z0 + 1)], neg(n))
-      face(stone, [at(d1 + 0.2, a, z0 - 0.4), at(d1 + 0.2, b, z0 - 0.4), at(d1 + 0.2, b, z1 + 0.75), at(d1 + 0.2, a, z1 + 0.75)], n)
+      face(stone, [at(e0, a, z0 + h0), at(e0, b, z0 + h0), at(d1 + 0.2, b, z1 + h1), at(d1 + 0.2, a, z1 + h1)], UP)
+      face(stone, [at(e0, a, z0 - 0.4), at(e0, b, z0 - 0.4), at(e0, b, z0 + h0), at(e0, a, z0 + h0)], neg(n))
+      face(stone, [at(d1 + 0.2, a, z0 - 0.4), at(d1 + 0.2, b, z0 - 0.4), at(d1 + 0.2, b, z1 + h1), at(d1 + 0.2, a, z1 + h1)], n)
     }
     const a = V - 0.2, zl = z1 - 0.15
     face(black, [at(d1 - 0.3, -a, z0), at(d1 - 0.3, a, z0), at(d1 - 0.3, a, zl), at(d1 - 0.3, -a, zl)], neg(n))
@@ -571,53 +587,53 @@ export function buildDetail() {
   }
 
   // Lower tier: 23 real rows (15 single, then 4 pairs), 0.72 m deep.
-  const ZF = 1.2, RL = 0.257, TL = 0.72, lz = (r: number) => ZF + RL * r
-  wall(stone, off(0), 0, ZF, -1)
+  const ZF = FIELD + 1.55, RL = 0.33, TL = 0.72, lz = (r: number) => ZF + RL * r
+  wall(stone, off(0), FIELD, ZF, -1)
   // Single rows only where there is lettering, pairs elsewhere (the change
   // falls under an aisle).
   for (let r = 0; r < 15; r++) step(false, r * TL, (r + 1) * TL, r ? lz(r - 1) : ZF, lz(r), r, r, false, 'lettered')
   for (let r = 0; r < 15; r += 2) { const b = Math.min(14, r + 1); step(false, r * TL, (b + 1) * TL, r ? lz(r - 1) : ZF, lz(b), r, b, false, 'plain') }
   for (let r = 15; r < 23; r += 2) step(false, r * TL, (r + 2) * TL, lz(r === 15 ? 14 : r - 1), lz(r + 1), r, r + 1, true)
-  const DL = 23 * TL, ZL = lz(22) // 16.56, 6.85
+  const DL = 23 * TL, ZL = lz(22) // 16.56, 8.8 over the field
   // Upper tier: 23 rows (4 pairs, then 15 single), 0.7 m deep, from d 15.5.
-  const DU = 15.5, ZU = 12.9, RU = 0.45, TU = 0.7, uz = (r: number) => ZU + RU * r, ud = (r: number) => DU + 0.3 + r * TU
+  const DU = 15.5, ZU = FIELD + 16.55, RU = 0.577, TU = 0.7, uz = (r: number) => ZU + RU * r, ud = (r: number) => DU + 0.3 + r * TU
   for (let r = 0; r < 8; r += 2) step(true, ud(r), ud(r + 2), r ? uz(r - 1) : ZU - 0.02, uz(r + 1), r, r + 1, r > 0)
   for (let r = 8; r < 23; r++) step(true, ud(r), ud(r + 1), uz(r - 1), uz(r), r, r, false, 'lettered')
   for (let r = 8; r < 23; r += 2) { const b = Math.min(22, r + 1); step(true, ud(r), ud(b + 1), uz(r - 1), uz(b), r, b, false, 'plain') }
-  const DB = ud(23), ZB = uz(22) // 31.9, 22.8
+  const DB = ud(23), ZB = uz(22) // 31.9, 29.2 over the field
   for (const j of aisleAt) {
     const v = vomAt.has(j), e0 = v ? 15 : 23, u0 = v ? 8 : 0
     // over paired rows the step edges lie one row higher
-    const [x, y] = inn[j], pl = !(x > 30 && Math.abs(y) < 30) && !(y < -60 && Math.abs(x) < 5), hl = pl ? RL + 0.07 : 0.14, hu = pl ? RU + 0.07 : 0.16
+    const [x, y] = inn[j], pl = !(x > 30 && Math.abs(y) < 30) && !(y < -60 && Math.abs(x) < 5), hl = pl ? RL + 0.07 : 0.16, hu = pl ? RU + 0.07 : 0.18
     flight(j, -0.12, lz(0) - 0.05, e0 * TL - 0.05, lz(e0) - 0.02, hl)
     flight(j, ud(u0) - 0.1, uz(u0), ud(23) - 0.05, uz(23) - 0.05, hu)
     if (v) flight(j, ud(0) - 0.05, uz(1), ud(2) - 0.02, uz(1) + 0.02, 0.14)
   }
-  for (const j of vomAt) { vomitory(j, 15 * TL, DL, lz(14), ZL); vomitory(j, ud(2), ud(8), uz(1), uz(7)) }
+  for (const j of vomAt) { vomitory(j, 15 * TL, DL, lz(14), ZL, 2 * RL); vomitory(j, ud(2), ud(8), uz(1), uz(7), 2 * RU) }
 
   // Between them two floors of boxes: seats, glass, slab edges; the ribbon.
-  const gz: [number, number][] = [[ZL, 9.3], [10, 12.1]]
+  const gz: [number, number][] = [[ZL, FIELD + 11.9]]
   const S = [DL, DL + 1.5, DL + 3]
   flat(black, off(S[0]), ZL, off(S[2] + 1), ZL, UP); wall(black, off(S[1]), ZL, ZL + 0.45, -1); flat(black, off(S[1]), ZL + 0.45, off(S[2] + 1), ZL + 0.45, UP)
   wall(win, off(S[2] + 0.6), ZL + 0.4, gz[0][1], -1)
-  { const a = off(DL - 0.4), b = off(S[2] + 0.7); wall(black, a, 9.1, 10.3, -1); flat(black, a, 9.1, b, 9.1, DOWN); flat(black, a, 10.3, off(DL), 10.3, UP); flat(black, off(DL), 9.95, b, 9.95, UP); wall(black, off(DL), 9.95, 10.3, 1) }
-  wall(win, off(S[2] + 0.6), 9.9, 12.2, -1)
-  { const a = off(DU), b = off(DU + 0.3); wall(black, a, 11.9, ZU + 0.25, -1); flat(black, a, ZU + 0.25, b, ZU + 0.25, UP); wall(black, b, ZU - 0.1, ZU + 0.25, 1); flat(stone, a, 11.9, off(S[2] + 0.7), 12.1, DOWN) }
+  { const a = off(DL - 0.4), b = off(S[2] + 0.7); const z = FIELD + 11.7; wall(black, a, z, z + 1.5, -1); flat(black, a, z, b, z, DOWN); flat(black, a, z + 1.5, off(DL), z + 1.5, UP); flat(black, off(DL), z + 1.05, b, z + 1.05, UP); wall(black, off(DL), z + 1.05, z + 1.5, 1) }
+  wall(win, off(S[2] + 0.6), FIELD + 12.7, FIELD + 15.6, -1)
+  { const a = off(DU), b = off(DU + 0.3); wall(black, a, FIELD + 15.25, ZU + 0.25, -1); flat(black, a, ZU + 0.25, b, ZU + 0.25, UP); wall(black, b, ZU - 0.1, ZU + 0.25, 1); flat(stone, a, FIELD + 15.25, off(S[2] + 0.7), FIELD + 15.5, DOWN) }
 
   // Behind the upper tier: parapet, raking soffit, the dark wall of the
   // concourse with its floor edges, raking frames.
   {
-    const a = off(DB), b = off(DB + 0.35), c = off(22.5)
+    const a = off(DB), b = off(DB + 0.35), c = off(22.5), ZC = FIELD + 17.2
     wall(stone, a, ZB - 0.02, ZB + 0.9, -1); flat(stone, a, ZB + 0.9, b, ZB + 0.9, UP); wall(stone, b, ZB - 1.4, ZB + 0.9, 1)
-    flat(stone, b, ZB - 1.4, c, 13.4, DOWN)
-    wall(black, c, 0, 13.6, 1)
+    flat(stone, b, ZB - 1.4, c, ZC, DOWN)
+    wall(black, c, 0, ZC + 0.2, 1)
     for (let k = 0; k < K; k++) for (const f of [0, 0.5]) {
       const L = (r: XY[]): XY => { const p = r[k], q = r[(k + 1) % K]; return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f] }
       const p = L(b), q = L(c)
-      { const b: V3 = [p[0], p[1], ZB - 1.9], d = nor(dif(b, [q[0], q[1], 12.7])), a = add([q[0], q[1], 12.7], d, -0.7), e = nor(crs(d, UP)); solid(stone, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], d, e, crs(e, d), Math.hypot(...dif(b, a)) / 2, 0.25, 0.65, 'uW') }
+      { const b: V3 = [p[0], p[1], ZB - 1.9], d = nor(dif(b, [q[0], q[1], ZC - 0.7])), a = add([q[0], q[1], ZC - 0.7], d, -0.7), e = nor(crs(d, UP)); solid(stone, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], d, e, crs(e, d), Math.hypot(...dif(b, a)) / 2, 0.25, 0.65, 'uW') }
       if (f) continue
       const m: XY = [p[0] * 0.8 + q[0] * 0.2, p[1] * 0.8 + q[1] * 0.2]
-      solid(stone, [m[0], m[1], 14.6], nor([p[0] - q[0], p[1] - q[1], 0]), nor([q[1] - p[1], p[0] - q[0], 0]), UP, 0.45, 0.25, 5.6, 'wW')
+      solid(stone, [m[0], m[1], 14.35], nor([p[0] - q[0], p[1] - q[1], 0]), nor([q[1] - p[1], p[0] - q[0], 0]), UP, 0.45, 0.25, 5.35, 'wW')
     }
   }
 
@@ -784,8 +800,8 @@ export function buildDetail() {
   }
   // Dugouts, sunk into the front of the south-west stand.
   for (const y of [-9, 9]) {
-    solid(white, [-37.3, y, 1.15], [1, 0, 0], [0, 1, 0], UP, 1.3, 4.6, 0.14)
-    solid(black, [-37.7, y, 0.55], [1, 0, 0], [0, 1, 0], UP, 0.8, 4.4, 0.55, 'w')
+    solid(white, [-37.3, y, FIELD + 1.15], [1, 0, 0], [0, 1, 0], UP, 1.3, 4.6, 0.14)
+    solid(black, [-37.7, y, FIELD + 0.55], [1, 0, 0], [0, 1, 0], UP, 0.8, 4.4, 0.55, 'w')
   }
 
   // The name on the entablature: crest, ring, letters, bridge mark
@@ -825,15 +841,15 @@ export function buildDetail() {
     for (let k = 0; k < 6; k++) strokes(black, [[[x + 1.9 + k * 0.5, 21.9], [x + 1.9 + k * 0.5, 23.6 - k * 0.06]]], { width: 0.15, depth: 0.32, place: P, back: true })
   }
 
-  const lit = (p: V3, n: V3) => (p[2] > EAVE0 - 1 || Math.hypot(p[0] / 74, p[1] / 100) < 0.95 ? 0.35 : n[2] > 0.8 ? 0.25 : 0.85)
-  return [
+  const lit = (p: V3, n: V3) => (p[2] + FIELD > EAVE0 - 1 || Math.hypot(p[0] / 74, p[1] / 100) < 0.95 ? 0.35 : n[2] > 0.8 ? 0.25 : 0.85)
+  return toField([
     { part: stone, material: { ...finish('travertine', 0xebdfcd), floodlight: lit } },
     { part: win, material: { ...PALETTE.window, color: 0x4d5c69 } },
     { part: white, material: finish('white-seats', 0xf1efea) },
     { part: black, material: finish('charcoal', 0x4a4f57) },
     { part: amber, material: finish('aisle-amber', 0xd9a04a) },
     { part: red, material: finish('neon-red', 0xc93a3e) },
-  ]
+  ])
 }
 
 if (import.meta.main) {
@@ -843,13 +859,13 @@ if (import.meta.main) {
     if (triangles > maxT) throw new Error(`Triangle budget exceeded: ${triangles}`)
     const glb = writeGlb('Tüpraş Stadium', parts, {
       license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor',
-      bearing: 322.5, elevation: 0, height,
+      bearing: 322.5, elevation: FIELD, height,
     })
     if (glb.length > maxB) throw new Error(`Size budget exceeded: ${glb.length} bytes`)
     const out = new URL(`../models/${file}`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
   }
-  await write('istanbul-vodafone-park.glb', build(), 33, 6500, 250_000)
-  await write('istanbul-vodafone-park.detail.glb', buildDetail(), 33, 40_000, 1_460_000)
+  await write('istanbul-vodafone-park.glb', build(), 33 - FIELD, 6500, 250_000)
+  await write('istanbul-vodafone-park.detail.glb', buildDetail(), 33 - FIELD, 40_000, 1_460_000)
 }
