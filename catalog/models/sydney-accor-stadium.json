@@ -25,6 +25,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "wikidata": "Q295886",
@@ -100,8 +112,64 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sydney_Olympic_Park_(7188330805).jpg",
       "author": "Simon_sees",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Accor Stadium 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Accor_Stadium_2.jpg",
+      "author": "Roadrunnerz45",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Accor Stadium - IMG 6191",
+      "url": "https://commons.wikimedia.org/wiki/File:Accor_Stadium_-_IMG_6191.jpg",
+      "author": "芳蘭 徐芳蘭",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Olympic Stadion Sydney - Olympiasation (23187126325)",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympic_Stadion_Sydney_-_Olympiasation_(23187126325).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Panorama-TelstraStadium-Oct2005",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama-TelstraStadium-Oct2005.jpg",
+      "author": "Chuq",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadium Australia 07-04-23",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadium_Australia_07-04-23.jpg",
+      "author": "Jason L",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023 NRLGF Accor Stadium",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_NRLGF_Accor_Stadium.jpg",
+      "author": "Storm machine",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2025 NRL Grand Final (Stadium)",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_NRL_Grand_Final_(Stadium).jpg",
+      "author": "Storm machine",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "WAC2026 Final",
+      "url": "https://commons.wikimedia.org/wiki/File:WAC2026_Final.jpg",
+      "author": "Storm machine",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2025 NRL Grand Final Accor Stadium Crowd",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_NRL_Grand_Final_Accor_Stadium_Crowd.jpg",
+      "author": "DLow23Wiki",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sydney-accor-stadium.glb",
-  "source": "generators/sydney-accor-stadium.ts"
+  "source": "generators/sydney-accor-stadium.ts",
+  "detail": "models/sydney-accor-stadium.detail.glb",
+  "detailZoom": 16
 }
