@@ -239,16 +239,18 @@ export function strip(m: Part, f: Face, a: XY, b: XY, w: number, d: number) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (-(b[1] - a[1]) / l) * (w / 2), y = ((b[0] - a[0]) / l) * (w / 2)
   fan(m, [at(f, a[0] - x, a[1] - y, d), at(f, b[0] - x, b[1] - y, d), at(f, b[0] + x, b[1] + y, d), at(f, a[0] + x, a[1] + y, d)])
 }
+/** An open outline's first or last point: one edge meets there, so its offset is not mitred. */
+const free = (i: number, n: number) => i === 0 || i === n - 1
 /** A thin moulding round an open outline: its front only, a hand's breadth proud, its inner side drawn by the recess' lip. */
 export function mould(m: Part, f: Face, path: XY[], w: number, d: number) {
-  const n = path.length, off = path.map((p: XY, i: number): XY => { const n1 = nrm(path[Math.max(0, i - 1)], p), n2 = nrm(p, path[Math.min(n - 1, i + 1)]), q: XY = [n1[0] + n2[0], n1[1] + n2[1]], k = 2 / Math.max(0.5, q[0] * q[0] + q[1] * q[1]); return [p[0] + q[0] * k * w, p[1] + q[1] * k * w] })
+  const n = path.length, off = path.map((p: XY, i: number): XY => { const n1 = nrm(path[Math.max(0, i - 1)], p), n2 = nrm(p, path[Math.min(n - 1, i + 1)]), q: XY = [n1[0] + n2[0], n1[1] + n2[1]], k = (free(i, n) ? 1 : 2) / Math.max(0.5, q[0] * q[0] + q[1] * q[1]); return [p[0] + q[0] * k * w, p[1] + q[1] * k * w] })
   for (let i = 0; i + 1 < n; i++) fan(m, [at(f, ...path[i], d), at(f, ...off[i], d), at(f, ...off[i + 1], d), at(f, ...path[i + 1], d)])
 }
 /** A band of width w outside an open outline (an arch without its sill edge), standing from d0 to d1; its inner side too if asked. */
 export function band(m: Part, f: Face, path: XY[], w: number, d0: number, d1: number, inner = false, closed = false) {
   const n = path.length, off: XY[] = path.map((p: XY, i: number): XY => {
     const a = closed ? path[(i + n - 1) % n] : path[Math.max(0, i - 1)], b = closed ? path[(i + 1) % n] : path[Math.min(n - 1, i + 1)]
-    const n1 = nrm(a, p), n2 = nrm(p, b), s: XY = [n1[0] + n2[0], n1[1] + n2[1]], k = 2 / Math.max(0.5, s[0] * s[0] + s[1] * s[1])
+    const n1 = nrm(a, p), n2 = nrm(p, b), s: XY = [n1[0] + n2[0], n1[1] + n2[1]], k = (!closed && free(i, n) ? 1 : 2) / Math.max(0.5, s[0] * s[0] + s[1] * s[1])
     return [p[0] + s[0] * k * w, p[1] + s[1] * k * w]
   })
   for (let i = 0; i < (closed ? n : n - 1); i++) {

@@ -94,7 +94,7 @@ export function build(D: boolean): Mats {
     relief(brick, f, p, 0, [...more, ...ws.map(({ c, z0, z1, w, bare }: Win): Cut => ({ p: rect(c - w / 2, c + w / 2, z0, z1), d: -0.24, m: win, side: bare ? brick : stone, lip: bare ? 0 : 0.07 }))])
     for (const { c, z0, z1, w, n = 2, bars = [0.5], bare } of ws) {
       const q = rect(c - w / 2, c + w / 2, z0, z1), F = -0.16, h = z1 - z0
-      if (!bare) mould(stone, f, [...q.slice(1), q[0], q[1]], 0.13, 0.07)
+      if (!bare) mould(stone, f, q, 0.13, 0.07, true)
       for (const x of [c - w / 2 + 0.055, c + w / 2 - 0.055]) strip(white, f, [x, z0], [x, z1], 0.11, F)
       for (const z of [z0 + 0.055, ...bars.map((b: number) => z0 + b * h), z1 - 0.055]) strip(white, f, [c - w / 2 + 0.11, z], [c + w / 2 - 0.11, z], 0.11, F)
       for (let i = 1; i < n; i++) strip(white, f, [c - w / 2 + (w * i) / n, z0 + 0.11], [c - w / 2 + (w * i) / n, z1 - 0.11], 0.09, F + 0.02)

@@ -23,6 +23,8 @@
  *     https://geodienste.bremen.de/wms_dop20_2023
  *   The front: from cameras fitted to the photos. The four visible tiers of
  *     the north-east gable: from three photos fitted together.
+ *   The street eaves (OSM wall line) run 4 degrees off the ridge (LoD2, and
+ *     sunlit in the orthophoto), so the street slope is slightly warped.
  * Estimated: relief depths, the window spacing on the street side, the foot of
  *   the north-east gable, hidden behind the terrace wall.
  * Invented: the windows of the court side and the south-east end. No open photo
@@ -195,14 +197,17 @@ export function build(D: boolean): Mats {
     const v = (p: XY, z: number): V3 => [p[0], p[1], z]
     const a = v(pt(wall(W0, F1), 0, -0.2), ZE), b = v(R0, ZR), c = v(pt(wall(W0, F1), L, -0.2), 11.2), n = v(N0, ZE), r = v(R1, ZR)
     const g = wall(N0, W0), eav = (u: number): V3 => at(g, u, ZE + 0.04, 0.4)
-    facing(tile, [n, a, b, r], [0, 20, 60]); facing(tile, [eav(0.0), eav(g.l - 0.1), a, n], [0, 20, 80])
-    facing(tile, [b, c, v(S0, ZE)], [20, -20, 60]); facing(tile, [b, v(S0, ZE), v(S1, ZE), r], [20, -20, 60])
-    // tile courses as low steps, the ridge
-    const rows = D ? 13 : 0
-    for (let i = 1; i < rows; i++) for (const [p, q, s, t, m] of [[n, a, r, b, 1], [v(S1, ZE), v(S0, ZE), r, b, -1]] as [V3, V3, V3, V3, number][]) {
-      const k = i / rows, A = [0, 1, 2].map((j: number) => p[j] + (s[j] - p[j]) * k) as V3, B = [0, 1, 2].map((j: number) => q[j] + (t[j] - q[j]) * k) as V3, o: XY = [-0.72 * 0.06 * m, 0.72 * 0.06 * m]
-      const lift = (w: V3, h: number): V3 => [w[0] + (h ? o[0] : 0), w[1] + (h ? o[1] : 0), w[2] + h], up2 = (w: V3, x: V3, y: V3): V3 => [w[0] + (x[0] - y[0]) * 0.05, w[1] + (x[1] - y[1]) * 0.05, w[2] + (x[2] - y[2]) * 0.05]
-      const A1 = lift(A, 0.07), B1 = lift(B, 0.07); facing(tile, [A, B, B1, A1], [m * -40 + A[0], m * 40 + A[1], A[2] + 5]); facing(tile, [A1, B1, up2(B, t, q), up2(A, s, p)], [m * -40 + A[0], m * 40 + A[1], A[2] + 60])
+    const low = (p: XY, q: V3): V3 => [p[0] + (p[0] - q[0]) * 0.015, p[1] + (p[1] - q[1]) * 0.015, ZE - (ZR - ZE) * 0.015], eS0 = low(S0, b), eS1 = low(S1, r) // the court slope laps over its wall and the flat roof
+    facing(tile, [eav(0.0), eav(g.l - 0.1), a, n], [0, 20, 80]); facing(tile, [b, c, eS0], [20, -20, 60])
+    // The eaves are not parallel to the ridge (4 and 1.5 degrees off), so both slopes are warped. They are drawn
+    // course by course on straight lines from gable to gable; two large triangles would swallow the courses.
+    const rows = D ? 13 : 6, step = D ? 0.07 : 0
+    const mix = (p: V3, q: V3, k: number): V3 => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k]
+    for (const [p, q, s, t, m] of [[n, a, r, b, 1], [eS1, eS0, r, b, -1]] as [V3, V3, V3, V3, number][]) for (let i = 0; i < rows; i++) {
+      const A = mix(p, s, i / rows), B = mix(q, t, i / rows), h = i ? step : 0, lift = (w: V3): V3 => [w[0] - 0.62 * h * m, w[1] + 0.62 * h * m, w[2] + h]
+      if (h) facing(tile, [A, B, lift(B), lift(A)], [m * -40 + A[0], m * 40 + A[1], A[2] + 5])
+      if (h && m < 0) facing(tile, [B, lift(B), mix(q, t, (i + 1) / rows)], [B[0] - 40, B[1] - 40, B[2]]) // this end stands free beside the gable
+      facing(tile, [lift(A), lift(B), mix(q, t, (i + 1) / rows), mix(p, s, (i + 1) / rows)], [m * -40 + A[0], m * 40 + A[1], A[2] + 60])
     }
     { const h = wall([R0[0] + 0.3, R0[1] + 0.3], [R1[0] - 0.3, R1[1] - 0.3]), e = wall([R1[0] - 0.3, R1[1] - 0.3], [R0[0] + 0.3, R0[1] + 0.3]); for (const w of [h, e]) box(tile, w, 0, w.l, ZR - 0.25, ZR + 0.1, -0.01, 0.12) }
     // the block over the court entry, behind the turret of the next house
