@@ -406,6 +406,7 @@ release host.
 | `python3 tools/lidar_frame.py` | Read a lidar grid in a model's turned frame |
 | `python3 tools/bridge_ele.py measure\|osc` | Lidar roadway heights along a bridge's ways; an osmChange adding `ele` ([`bridge-heights.md`](bridge-heights.md)) |
 | `python3 tools/bridge_roadway.py <id>`, then `bun tools/roadways.ts <id> --write` | A bridge's roadway profile from lidar, and whether its model stands in the way of it ([`bridge-heights.md`](bridge-heights.md)) |
+| `python3 tools/interchange_survey.py <id> <w,s,e,n>` | The heights of every road of an interchange from lidar, as a file for Barrelman's "Build Interchanges" |
 | `bun tools/terrain.ts grid\|check` | The map's terrain (Mapterhorn) in a model's frame; tops it buries |
 | `python3 tools/usgs.py naip\|dem` | NAIP aerial; bare-earth ground table |
 | `python3 tools/lacounty.py buildings\|dsm` | LA County lidar footprints and surface model |
