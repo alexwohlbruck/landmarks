@@ -492,7 +492,7 @@ function build(detail: boolean) {
       for (const [u, v] of [[a, vf], [a, vb], [b, vf], [b, vb]] as XY[]) bar(pale, W(s, u, v, zr), apex, tube, tube, UP, true)
       bar(pale, W(s, m, vm, zr), apex, tube * 0.8, tube * 0.8, Wn(s, 1, 0, 0), true)
       // shoes on the roof
-      for (const [u, v] of [[a, vf], [a, vb], [b, vf], [b, vb]] as XY[]) sbox(pale, s, u - 0.6, u + 0.6, v - 0.6, v + 0.6, ROOF_TOP, zr + 0.3, 'b')
+      for (const [u, v] of [[a, vf], [a, vb], [b, vf], [b, vb]] as XY[]) sbox(pale, s, u - 0.6, u + 0.6, v - 0.6, v + 0.6, ROOF_TOP, zr + 0.3, u === nodes[0] || u === nodes[4] ? '' : 'b') // the end ones stand 20 cm over the roof's edge
       // ties along the roof between the feet, front and back, and across under the apex
       const tie = detail ? 0.3 : 0.5
       bar(pale, W(s, a, vf, zr + 0.25), W(s, b, vf, zr + 0.25), tie, tie, UP, true)
@@ -560,7 +560,7 @@ function build(detail: boolean) {
           for (let j = 0; j < 2; j++) q(win, s, [[ca + j * w + 0.15, V + E, z0], [ca + (j + 1) * w - 0.15, V + E, z0], [ca + (j + 1) * w - 0.15, V + E, z1], [ca + j * w + 0.15, V + E, z1]], [0, 1, 0])
         }
         // pale spandrels between the storeys
-        for (const z of [3.9, 7.4, 10.8]) sbox(pale, s, ca, cb, V, V + 0.15, z - 0.3, z + 0.3, 'ib')
+        for (const z of [3.9, 7.4, 10.8]) sbox(pale, s, ca, cb, V, V + 0.15, z - 0.3, z + 0.3, 'i')
       } else {
         q(win, s, [[ca, V + E, 0.4], [cb, V + E, 0.4], [cb, V + E, 6.9], [ca, V + E, 6.9]], [0, 1, 0])
         q(win, s, [[ca, V + E, 7.9], [cb, V + E, 7.9], [cb, V + E, 13.7], [ca, V + E, 13.7]], [0, 1, 0])
@@ -632,7 +632,7 @@ function build(detail: boolean) {
       for (let k = 0; k < 8; k++) {
         const uc = u - w + 0.7 + ((2 * w - 1.4) * k) / 7
         sbox(slate, s, uc - 0.5, uc + 0.5, v - 1.2, v - 0.6, zt - 0.1, zt + 0.9, '')
-        q(win, s, [[uc - 0.45, v - 1.2 - E, zt], [uc + 0.45, v - 1.2 - E, zt], [uc + 0.45, v - 1.2 - E, zt + 0.8], [uc - 0.45, v - 1.2 - E, zt + 0.8]], [0, -1, 0])
+        sbox(win, s, uc - 0.45, uc + 0.45, v - 1.2 - E, v - 1.2, zt, zt + 0.8, 'o')
       }
     } else {
       sbox(slate, s, u - w + 0.3, u + w - 0.3, v - 1.3, v - 0.6, zt - 0.1, zt + 1, '')
@@ -718,6 +718,12 @@ function build(detail: boolean) {
         face(roof, [[a[0], a[1], KT], [b[0], b[1], KT], [c[0], c[1], KT]], UP)
       }
     }
+    // the parapet's outer line, 12 cm out, mitred at the bends so that no slit opens between two lengths
+    const nor = (k: number): XY => { const [a, b] = [outerFull[k], outerFull[k + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(a[1] - b[1]) / l, (b[0] - a[0]) / l] }
+    const rail = outerFull.map(([x, y], k): V3 => {
+      const a = nor(Math.max(0, k - 1)), b = nor(Math.min(L - 2, k)), m = 1 + a[0] * b[0] + a[1] * b[1], side = (x - P0[0]) * (a[0] + b[0]) + (y - P0[1]) * (a[1] + b[1]) > 0 ? 0.12 : -0.12
+      return [x + (side * (a[0] + b[0])) / m, y + (side * (a[1] + b[1])) / m, 0]
+    })
     for (let k = 0; k + 1 < L; k++) {
       const o0 = outerFull[k], o1 = outerFull[k + 1]
       const n: V3 = [o1[1] - o0[1], -(o1[0] - o0[0]), 0]
@@ -727,10 +733,11 @@ function build(detail: boolean) {
       const out = d[0] * mid[0] + d[1] * mid[1] > 0 ? d : vmul(d, -1)
       face(brick, [[o0[0], o0[1], 0], [o1[0], o1[1], 0], [o1[0], o1[1], KT], [o0[0], o0[1], KT]], out)
       // parapet with its fence line
-      const po0 = vadd([o0[0], o0[1], 0], vmul(out, 0.12)), po1 = vadd([o1[0], o1[1], 0], vmul(out, 0.12))
+      const po0 = rail[k], po1 = rail[k + 1]
       face(pale, [[po0[0], po0[1], KT - 0.5], [po1[0], po1[1], KT - 0.5], [po1[0], po1[1], KT + 0.8], [po0[0], po0[1], KT + 0.8]], out)
       face(pale, [[o0[0], o0[1], KT + 0.8], [o1[0], o1[1], KT + 0.8], [po1[0], po1[1], KT + 0.8], [po0[0], po0[1], KT + 0.8]], UP)
       face(pale, [[o0[0], o0[1], KT], [o1[0], o1[1], KT], [o1[0], o1[1], KT + 0.8], [o0[0], o0[1], KT + 0.8]], vmul(out, -1))
+      if (k === L - 2) face(pale, [[o1[0], o1[1], KT], [po1[0], po1[1], KT], [po1[0], po1[1], KT + 0.8], [o1[0], o1[1], KT + 0.8]], [1, 0, 0]) // its end over the Südtribüne's roof
       // window bands per storey (grouped two-and-two in the low model)
       const seg = Math.hypot(o1[0] - o0[0], o1[1] - o0[1])
       if (seg < 2) continue

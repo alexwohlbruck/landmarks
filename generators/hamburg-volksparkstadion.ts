@@ -670,8 +670,9 @@ function build(detail: boolean) {
       face(white, [bayPt(g, u0, 0, botZ(u0, 0)), bayPt(g, u1, 0, botZ(u1, 0)), d, c], [-c[0] - d[0], -c[1] - d[1], 0])
     }
     if (detail) {
-      // the girder on the roof, along the valley
-      const pts = Array.from({ length: 5 }, (_, j) => bayPt(g, 0, j / 4, 0.15))
+      // the girder on the roof, along the valley, its inner end 10 cm proud of the membrane's edge
+      const [i0, i1] = [IN[2 * g], EDGE[2 * g]], s0 = -0.1 / Math.hypot(i1[0] - i0[0], i1[1] - i0[1])
+      const pts = Array.from({ length: 5 }, (_, j) => bayPt(g, 0, j ? j / 4 : s0, 0.15))
       for (let j = 0; j < 4; j++) bar(steel, pts[j], pts[j + 1], 0.45, 0.3, [0, 0, 1], j === 0 || j === 3)
     }
   }
@@ -806,9 +807,13 @@ function build(detail: boolean) {
       bar(steel, [a[0], a[1], WEDGE], [a[0], a[1], 29.5], 0.5, 0.5, n, true)
       rod([a[0], a[1], WEDGE + 0.3], [b[0], b[1], 29.2], 0.17)
       rod([b[0], b[1], WEDGE + 0.3], [a[0], a[1], 29.2], 0.17)
-      // the raking beam under the upper tier
-      const r0 = rFac[k] - 14, r1 = rFac[k]
-      bar(steel, at(k, r0 + 0.3, WEDGE - 0.25), at(k, r1 - 0.2, 29.5 - 0.35), 0.4, 0.5, [0, 0, -1], false)
+      // the raking beam under the upper tier: sides, underside and outer end (open on top, where its sides run on into the tier; its foot is in the floor)
+      const lo = at(k, rFac[k] - 13.7, WEDGE - 0.25), hi = at(k, rFac[k] - 0.2, 29.5 - 0.35), t = nrm3([hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]])
+      const h = Math.hypot(t[0], t[1]), w: V3 = [t[1] / h, -t[0] / h, 0], d: V3 = [(t[0] / h) * t[2], (t[1] / h) * t[2], -h] // sideways and down, square to the beam
+      const c = (p: V3, a: number, b: number) => vadd(p, vadd(vmul(w, a * 0.2), vmul(d, b * 0.25)))
+      for (const s of [-1, 1]) face(steel, [c(lo, s, -2.4), c(lo, s, 1), c(hi, s, 1), c(hi, s, -2.4)], vmul(w, s))
+      face(steel, [c(lo, -1, 1), c(lo, 1, 1), c(hi, 1, 1), c(hi, -1, 1)], d)
+      face(steel, [c(hi, -1, -2.4), c(hi, 1, -2.4), c(hi, 1, 1), c(hi, -1, 1)], t)
     }
   }
 
