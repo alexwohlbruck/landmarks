@@ -82,11 +82,14 @@
  *
  * Ramps: both come down on the quays, the photos show, with their sides
  * closed. Each foot is solid down to the water, as the quay wall is there.
+ * The lidar terrain holds the ramps themselves, and the map draws it as it
+ * is, on a coarser mesh. So the model's ramps and deck lie 5 to 35 cm over
+ * it, and each foot ends 0.2 to 0.3 m over the quay instead of level with it.
  *
  * Ground: the deck lies 2.9 m above the water and about 0.95 m over the
  * quays, in the photos and in Mapterhorn alike. The walls and posts run down
- * to 0.3 m under the water (FOOT), the level the map stands the model on, so
- * the model is 33.9 m tall to the tower's edge.
+ * to 0.6 m under the water (FOOT), the level the map stands the model on, so
+ * the model is 34.2 m tall to the tower's edge.
  *
  * Night: lamps on the roof wash the copper from below, the glazed storey and
  * the foyer glow with the struts dark against them, and the soffit catches
@@ -97,7 +100,7 @@ import { PALETTE, finish } from './palette'
 import { type XY, Wall, face, rectRing, ship, up, wallsOf } from './copenhagen-rosenborg'
 
 /** How far the walls and posts run down below the promenade deck (see "Ground" above). */
-const FOOT = 3.2
+const FOOT = 3.5
 
 // ---------------------------------------------------------------- measured frame
 // x runs along the harbour front to the south-south-west, y out over the water,
@@ -157,7 +160,7 @@ const N_REAR: Hole[] = [[-38.2, -35.2, 6.35, 6.8], [-40.9, -38.9, 4.6, 5], [-37.
 const ROOFLIGHTS: XY[] = [[30.1, 35.2], [16, 34.1], [5.2, 33.9], [-8.3, 35], [-27.5, 35.2], [-28, 31.1], [-20.6, 26.6], [-28.9, 23.9], [-18.8, 19.1], [-28.1, 17.7], [-18, 11.9], [-9.4, 5.4], [-10, 1.6], [-30.1, 13.3], [-36.1, 13.2], [-26.5, 8.6], [-14, 3.8], [-9, -4], [-16, -0.1], [-24.6, 3.1], [-29.5, 1.8], [-18, -4.4], [-9.4, -10.4], [-29.5, -2.8], [-7.2, -15], [-24.4, -7.8], [-32, -6.3], [-17.2, -13.7], [-25.3, -11.5], [-31.5, -10.9], [-3.4, -24.7], [-21.6, -17.7], [-7.4, -26.5], [-15.4, -22.8], [-31, -15.1], [17.4, -38.6], [-4.1, -30.2], [-21.8, -22.7], [-2.7, -34.8], [-11.7, -31.2], [-23.4, -27.3], [-32, -23.5], [-14, -35.4], [-20.6, -32], [-33.5, -28], [-24, -34.6], [-15.9, -39.8]]
 
 /** The promenade deck in convex pieces: x, y, z. The two ramps come down to the quays. */
-const N_END = -0.95, S_END = -0.95, D0 = 0.04
+const N_END = -0.88, S_END = -0.78, D0 = 0.04
 const DECK: V3[][] = [
   [[-21.9, FF, D0], [FS, FF, D0], [36.3, 44.95, D0], [-21.9, 44, D0]],
   [[-18.7, 44, D0], [30.6, 44.85, D0], [29.7, 47.6, D0], [-18.6, 46.2, D0]],
