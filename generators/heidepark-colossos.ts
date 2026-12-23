@@ -49,8 +49,7 @@
  *   "Colossos Lift.JPG" (2011, from the tower), "Colossos Lift 2012.JPG",
  *     "Colossos Liberty.JPG", YanCoasterman, CC BY-SA 3.0
  *   "Colossos Gesamtüberblick.jpg", Joydealer / Sven Hunzinger, 2004, public domain
- *   "Heide Park Colossos Start.jpg", Stefan Scheer, GFDL 1.2, and "HePa
- *     Colossos Panorama.jpg", Stefan Scheer, 2003, CC BY-SA 3.0
+ *   "HePa Colossos Panorama.jpg", Stefan Scheer, 2003, CC BY-SA 3.0
  *   "Heide Park Resort , Soltau. - panoramio (78).jpg", Sami The Jaguar, CC BY 3.0
  *   "Heide-Park Soltau Colossos.JPG", Dirk Thierfelder, 2003, CC BY-SA 2.5
  * Station photos are from 2003 to 2012; the 2026 aerial shows the same roof
@@ -322,7 +321,8 @@ function station(parts: { roof: Part; wood: Part; timber: Part; deck: Part; wind
   const [n, w, s, ea] = inset
   wall(n, w); wall(s, ea)
   for (const [a, b, t0, t1] of [[w, s, 0.42, 0.93], [ea, n, 0.07, 0.4]] as const) { wall(a, mix(a, b, t0)); wall(mix(a, b, t1), b) }
-  // Low window bands under the eaves on the front, the back and beside the opening.
+  // Low window bands under the eaves on the front and the back; no open photo
+  // shows the end towards the brake run, so its wall stays plain.
   const panes = (a: V3, b: V3, ts: number[], half: number, z0: number, z1: number) => {
     const d = unit(sub(b, a)), nrm: V3 = [d[1], -d[0], 0], out = dot(nrm, sub(mix(a, b, 0.5), c)) > 0 ? nrm : mul(nrm, -1)
     for (const t of ts) {
@@ -331,8 +331,8 @@ function station(parts: { roof: Part; wood: Part; timber: Part; deck: Part; wind
     }
   }
   if (detail) {
-    panes(n, w, [0.12, 0.27, 0.42, 0.73, 0.88], 0.9, 1.5, 3); panes(s, ea, [0.15, 0.32, 0.5, 0.68, 0.85], 0.9, 1.5, 3); panes(w, s, [0.12, 0.29], 0.9, 1.5, 3)
-  } else { panes(n, w, [0.25, 0.75], 2.4, 1.4, 3.1); panes(s, ea, [0.25, 0.75], 2.6, 1.4, 3.1); panes(w, s, [0.2], 1.8, 1.4, 3.1) }
+    panes(n, w, [0.12, 0.27, 0.42, 0.73, 0.88], 0.9, 1.5, 3); panes(s, ea, [0.15, 0.32, 0.5, 0.68, 0.85], 0.9, 1.5, 3)
+  } else { panes(n, w, [0.25, 0.75], 2.4, 1.4, 3.1); panes(s, ea, [0.25, 0.75], 2.6, 1.4, 3.1) }
   // The transfer track (way/279248575), level with the brake run.
   const a = M([290, -159.5], 2.4), b = M([318.4, -139], 2.4)
   beam(deck, a, b, [0, 0, 1], 0.8, 2.8, [], true)
