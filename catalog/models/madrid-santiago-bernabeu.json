@@ -145,6 +145,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:2026_NFL_Madrid_Game_2.jpg",
       "author": "Badefa",
       "license": "CC0"
+    },
+    {
+      "title": "OpenStreetMap way/1446479375, way/1507411898, relation/21041481",
+      "url": "https://www.openstreetmap.org/way/1446479375",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/madrid-santiago-bernabeu.glb",

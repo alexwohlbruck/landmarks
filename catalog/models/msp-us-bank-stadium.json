@@ -96,6 +96,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:US_Bank_Stadium_(26210663307).jpg",
       "author": "Greg Gjerdingen from Willmar, USA",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar MN_CentralMissRiver_4_B22",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/743461508",
+      "url": "https://www.openstreetmap.org/way/743461508",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/msp-us-bank-stadium.glb",

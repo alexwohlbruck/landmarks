@@ -109,6 +109,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:MLS_All-Star_(35537985414).jpg",
       "author": "Cole Camplese",
       "license": "CC-BY-2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar USGS_LPC_IL_4County_Cook_2017",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/172686057",
+      "url": "https://www.openstreetmap.org/way/172686057",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ]
 }

@@ -145,6 +145,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium%2C_Tottenham_-_geograph.org.uk_-_7396731.jpg",
       "author": "Bryn Holmes",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Environment Agency LIDAR Composite DSM/DTM 1 m",
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "author": "Environment Agency",
+      "license": "OGL-UK-3.0"
+    },
+    {
+      "title": "OpenStreetMap way/538300255, relation/7708006, way/538304818",
+      "url": "https://www.openstreetmap.org/way/538300255",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/london-tottenham-hotspur-stadium.glb",

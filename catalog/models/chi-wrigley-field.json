@@ -127,6 +127,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:Cubs_036_(30718036035).jpg",
       "author": "GabboT",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar IL_4County_Cook_2017",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap relation/17238872, way/1265638385, way/1265638386, way/1265761900 and 1 more, named in the generator",
+      "url": "https://www.openstreetmap.org/relation/17238872",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ]
 }

@@ -115,6 +115,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Estadio_La_Bombonera.jpg",
       "author": "Arzam879",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap way/105653198, way/503647155, way/369948707, way/248598885",
+      "url": "https://www.openstreetmap.org/way/105653198",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/buenos-aires-la-bombonera.glb",

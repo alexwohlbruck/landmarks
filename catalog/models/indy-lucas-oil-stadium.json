@@ -78,6 +78,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:A_steeply-angled-up_shot_of_Lucas_Oil_Stadium_in_Indianapolis_at_night.jpg",
       "author": "Shocksingularity",
       "license": "CC0-1.0"
+    },
+    {
+      "title": "USGS 3DEP lidar USGS_LPC_IN_Central_MarionCo_2016_LAS_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/27258709",
+      "url": "https://www.openstreetmap.org/way/27258709",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/indy-lucas-oil-stadium.glb",

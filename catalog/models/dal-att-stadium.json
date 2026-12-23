@@ -132,6 +132,12 @@
       "url": "https://www.usgs.gov/3d-elevation-program",
       "author": "USGS",
       "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/126704934, way/47086748, way/126702663",
+      "url": "https://www.openstreetmap.org/way/126704934",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/dal-att-stadium.glb",

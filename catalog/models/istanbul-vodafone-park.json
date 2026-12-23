@@ -126,6 +126,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Vodafone_Park_gece.jpg",
       "author": "Artemco",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation/6554433, way/440558676, way/440558677, way/1328815936 and 1 more, named in the generator",
+      "url": "https://www.openstreetmap.org/relation/6554433",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/istanbul-vodafone-park.glb",

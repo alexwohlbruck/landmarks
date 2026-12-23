@@ -166,6 +166,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:2025_NRL_Grand_Final_Accor_Stadium_Crowd.jpg",
       "author": "DLow23Wiki",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap way/4385777, relation/1641135, relation/1641134, way/119389038 and 4 more, named in the generator",
+      "url": "https://www.openstreetmap.org/way/4385777",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/sydney-accor-stadium.glb",

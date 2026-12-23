@@ -127,6 +127,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Seoul_vs._Jeonbuk.jpg",
       "author": "Korece",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation/2241251, way/168102974, way/26314080, way/168102971",
+      "url": "https://www.openstreetmap.org/relation/2241251",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/seoul-world-cup-stadium.glb",

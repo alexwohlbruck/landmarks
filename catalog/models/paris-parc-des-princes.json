@@ -151,6 +151,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Entretien_de_la_pelouse_du_Parc_des_Princes.jpg",
       "author": "Like tears in rain",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation/152838, way/87946639, way/35470731, way/53559935",
+      "url": "https://www.openstreetmap.org/relation/152838",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/paris-parc-des-princes.glb",

@@ -15,8 +15,8 @@
  * centroid of the grandstand outline (relation/6554433), 28.994412,
  * 41.039443. y = 0 is the field and the Dolmabahçe street, the lowest
  * ground; the bowl is cut into the Maçka slope on the north-west, where the
- * walls run down into the hill. Elevation 0 (the field is at the
- * Dolmabahçe street's level in p01 and p02, not dug below it). The terrain
+ * walls run down into the hill. Elevation 0 (the field is drawn at
+ * the Dolmabahçe street's level, as p01 and p02 seemed to show; see Doubts). The terrain
  * check could not run (no Mapterhorn z15 here).
  *
  * OSM (ODbL), fetched 2026-11: relation/6554433 building=grandstand,
@@ -105,7 +105,9 @@
  * - n1 "Vodafone Park gece.jpg", Artemco, CC BY-SA 4.0, 2020-11-02 (night)
  * Look-only: none.
  *
- * Doubts: heights are photo ratios; the towers' exact places; the opening's
+ * Doubts: the field's depth. The club's builders say the pitch lies "10 metres
+ * below the Bosphorous" (stadiumbusinesssummit.com, August 2016), so it is
+ * really well below the street; here both share y = 0. Heights are photo ratios; the towers' exact places; the opening's
  * height.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'

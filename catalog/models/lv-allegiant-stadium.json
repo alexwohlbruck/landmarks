@@ -109,6 +109,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:Las_Vegas_(51526599009).jpg",
       "author": "Jeffrey Hayes",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar NV_ClarkCo_2_B22",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/691478555",
+      "url": "https://www.openstreetmap.org/way/691478555",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ]
 }

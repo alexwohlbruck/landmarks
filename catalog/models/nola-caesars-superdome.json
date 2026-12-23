@@ -113,6 +113,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:Caesars_Superdome_logo.svg",
       "author": "Caesars Entertainment",
       "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar LA_2021GNO_1_C22",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/126815370, relation/4598860, way/25890330, relation/4597536",
+      "url": "https://www.openstreetmap.org/way/126815370",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/nola-caesars-superdome.glb",

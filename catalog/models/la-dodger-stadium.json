@@ -127,6 +127,30 @@
       "url": "https://commons.wikimedia.org/wiki/File:Entrance,_Dodger_Stadium,_Los_Angeles,_California_(14516759572).jpg",
       "author": "Ken Lund",
       "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar CA_LosAngeles_1_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "LARIAC 2020 building footprint 2014092851630000 (Los Angeles County), plan only",
+      "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/LARIAC_Buildings_2020/MapServer",
+      "author": "LARIAC, County of Los Angeles, Pictometry, EagleView",
+      "license": "Not stated by the county; measured from only, nothing copied"
+    },
+    {
+      "title": "OpenStreetMap way/1353249584",
+      "url": "https://www.openstreetmap.org/way/1353249584",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ]
 }

@@ -119,6 +119,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:PNCParkPittsburgh2.jpg",
       "author": "Dr EG",
       "license": "CC-BY-2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar PA_WesternPA_2_2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap relation/2947501, way/24722803, way/222405398",
+      "url": "https://www.openstreetmap.org/relation/2947501",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/pit-pnc-park.glb",

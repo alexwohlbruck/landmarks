@@ -67,6 +67,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Memorial_Coliseum,_3911_S._Figueroa_St._University_Park_29.jpg",
       "author": "MikeJiroch",
       "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "USGS 3DEP lidar CA_LosAngeles_1_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap relation/6100581",
+      "url": "https://www.openstreetmap.org/relation/6100581",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ]
 }

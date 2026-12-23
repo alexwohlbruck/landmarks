@@ -135,6 +135,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium_with_Video_Scoreboard.jpg",
       "author": "GoBlue9",
       "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/40976130, relation/1637002, way/118928958, relation/21070731 and 5 more, named in the generator",
+      "url": "https://www.openstreetmap.org/way/40976130",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "detail": "models/a2-michigan-stadium.detail.glb",

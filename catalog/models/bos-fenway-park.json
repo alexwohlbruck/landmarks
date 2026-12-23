@@ -157,6 +157,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park_-_Boston_07.jpg",
       "author": "Farragutful",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar MA_CentralEastern_1_2021",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap relation/11188464",
+      "url": "https://www.openstreetmap.org/relation/11188464",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/bos-fenway-park.glb",

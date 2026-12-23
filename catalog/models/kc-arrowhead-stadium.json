@@ -115,6 +115,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_logo.svg",
       "author": "The Hunt Family; vectorized by Kj1595",
       "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar MO_FEMANRCS_1_2020",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/65960012, relation/4587811",
+      "url": "https://www.openstreetmap.org/way/65960012",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/kc-arrowhead-stadium.glb",

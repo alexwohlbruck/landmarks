@@ -104,6 +104,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Recorrida_por_Estadio_Centenario_por_previa_de_final_de_copa_Libertadores_-_20261127dicimouypd7354.jpg",
       "author": "Intendencia de Montevideo",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mapterhorn terrain, z12 (Copernicus DEM GLO-30)",
+      "url": "https://mapterhorn.com/attribution/",
+      "author": "DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+      "license": "Copernicus full, free and open licence"
+    },
+    {
+      "title": "OpenStreetMap way/179533172, relation/8725753, relation/8725750, way/1552527230 and 3 more, named in the generator",
+      "url": "https://www.openstreetmap.org/way/179533172",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/montevideo-estadio-centenario.glb",

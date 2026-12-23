@@ -90,6 +90,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Camp_Nou_2018_100.jpg",
       "author": "Nicholas Gemini",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap way/34607291, relation/5503051, relation/4094584",
+      "url": "https://www.openstreetmap.org/way/34607291",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/barcelona-camp-nou.glb",

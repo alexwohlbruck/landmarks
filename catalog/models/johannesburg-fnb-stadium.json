@@ -103,6 +103,18 @@
       "url": "https://www.flickr.com/photos/shine2010/4574312701",
       "author": "2010 World Cup - Shine 2010",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mapterhorn terrain, z12 (Copernicus DEM GLO-30)",
+      "url": "https://mapterhorn.com/attribution/",
+      "author": "DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+      "license": "Copernicus full, free and open licence"
+    },
+    {
+      "title": "OpenStreetMap relation/1639587, way/119208352, way/119208354, way/48848017",
+      "url": "https://www.openstreetmap.org/relation/1639587",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/johannesburg-fnb-stadium.glb",
