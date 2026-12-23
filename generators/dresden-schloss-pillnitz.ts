@@ -468,7 +468,7 @@ function build(detail: boolean) {
       railing(P, M([[X - 0.15, y0], ...corner.map(([x, y]): XY => [x - 0.12, y - 0.12])]).filter((p, i, a) => !i || hyp(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 0.02), FLOOR, 0.95, { ends: true })
       const za = FLOOR + 0.3, zb = PLAZA + 0.35, R = face(m > 0 ? [xe, y2] : [-xe, y2], m > 0 ? [xs, y2] : [-xs, y2])
       const band = (a: number, b: number) => { for (const g of [1, -1]) poly(P, [R.P(0, za + a), R.P(L, zb + a), R.P(L, zb + b), R.P(0, za + b)], [0, g * (m > 0 ? R.N[1] : R.N[1]), 0]) }
-      if (detail) { band(0.72, 0.85); band(0.02, 0.1); for (let k = 0; k <= 16; k++) { const q = Math.min(L - 0.06, Math.max(0.06, (L * k) / 16)), h = za + ((zb - za) * q) / L; for (const g of [1, -1]) fpoly(P, R, rectShape(q, k % 4 ? 0.1 : 0.14, h, h + 0.78), 0, g) } } else band(-0.05, 0.75)
+      if (detail) { band(0.72, 0.85); band(0.02, 0.1); for (let k = 0; k <= 14; k++) { const q = Math.min(L - 0.06, Math.max(0.06, (L * k) / 14)), h = za + ((zb - za) * q) / L; for (const g of [1, -1]) fpoly(P, R, rectShape(q, k % 4 ? 0.1 : 0.14, h, h + 0.78), 0, g) } } else band(-0.05, 0.75)
     }
     // dark balustrade blocks and white iron between them over the arches
     railing(P, [[xe, y1 - 0.15], [-xe, y1 - 0.15]], FLOOR, 0.95)
@@ -482,7 +482,7 @@ function build(detail: boolean) {
       const q = detail ? l : l.filter((_, i) => i % 2 === 0), ln = flip ? [...q].reverse() : q
       if (!detail) { K.run(P, ln, [[0.5, 0], [0.5, 4.05], [-0.5, 4.05], [-0.5, 0]]); K.run(S, ln, [[0.5, 4.05], [0.5, zt], [-0.5, zt], [-0.5, 4.05]]); continue }
       K.run(P, ln, [[0.45, 0], [0.45, 4.01], [-0.45, 4.01], [-0.45, 0]])
-      K.run(S, ln, [[-0.52, 4.01], [0.45, 4.01], [0.72, 4.2], [0.52, 4.4], [0.52, zt - 0.22], [0.66, zt - 0.18], [0.62, zt], [-0.6, zt], [-0.52, 4.01]])
+      K.run(S, ln, [[0.45, 4.01], [0.72, 4.2], [0.52, 4.4], [0.52, zt - 0.22], [0.66, zt - 0.18], [0.62, zt], [-0.6, zt], [-0.52, 4.01]])
     }
     for (const [x, m] of [[-63.2, 1], [-43.7, -1]] as Array<[number, number]>) {
       const y = -106.4
@@ -495,16 +495,24 @@ function build(detail: boolean) {
       lump(S, x - 0.25 * f, y, 6.0, 0.95, 0.46, 0.5, 0, detail ? 7 : 5, detail ? 4 : 3)
       if (detail) lump(S, x - 0.75 * f, y, 6.05, 0.5, 0.55, 0.52, 0, 7, 4)
       lathe(S, x + 0.42 * f, y, [[0.42, 5.55], [0.38, 6.3], [0.2, 6.62]], detail ? 8 : 5, { sy: 1.05, sx: 0.85 })
-      lump(S, x + 0.46 * f, y, 6.95, 0.27, 0.3, 0.38, 0, detail ? 7 : 5, detail ? 4 : 3)
+      lump(S, x + 0.46 * f, y, 6.95, 0.27, 0.3, 0.38, 0, detail ? 6 : 5, detail ? 4 : 3)
       if (detail) { for (const g of [-1, 1]) { K.limb(S, [x + 0.35 * f, y + 0.27 * g, 5.72], [x + 1.02 * f, y + 0.27 * g, 5.7], 0.15, 0.12, 4); lump(S, x - 0.75 * f, y + 0.42 * g, 5.85, 0.42, 0.18, 0.32, 0, 5, 3) } }
     }
-    // steps bend up beside the walls: straight between the piers, then back along the walls to the top
-    const n = detail ? 14 : 4, zs = 4.25, cx = -53.45
-    const wl = (l: XY[], t: number): XY => { const u = t * (l.length - 1), i = Math.min(l.length - 2, Math.floor(u)), f = u - i; return [l[i][0] + (l[i + 1][0] - l[i][0]) * f, l[i][1] + (l[i + 1][1] - l[i][1]) * f] }
-    const LL = L.slice(3), RR = R.slice(3)
-    const edge = (k: number): XY[] => { const t = k / n, y = -96.3 - 10.2 * t, a = wl(LL, t), b = wl(RR, t), w = 9.3 - 1 * t; const mid = (p: XY, x: number): XY => [p[0] * 0.45 + x * 0.55, Math.min(y, p[1] * 0.22 + y * 0.78)]; return [a, mid(a, cx - w), [cx - w * 0.72, y], [cx + w * 0.72, y], mid(b, cx + w), b].filter((_, i) => detail || (i !== 1 && i !== 4)) as XY[] }
-    const e0 = edge(0)
-    for (let i = 0; i < e0.length - 1; i++) { const G = face(e0[i + 1], e0[i]); poly(P, [G.P(0, 0), G.P(G.L, 0), G.P(G.L, zs), G.P(0, zs)], G.N) }
+    // The steps run straight in the middle and sweep round to meet the walls along their length, as in the photos. Each
+    // row is one level's edge from the west wall to the straight part and on to the east wall, laid on DGM1's contour
+    // for that level so that the map's terrain never covers a tread.
+    const n = detail ? 12 : 4, zs = 4.25, cx = -53.45
+    const rows: XY[][] = [
+      [[-75.2, -101.3], [-71, -101.6], [-68.8, -100.3], [-66.5, -97.8], [-61.6, -96.4], [-45.3, -96.4], [-40.5, -98.3], [-37.6, -100.9], [-35, -101.1], [-31.6, -100.7]],
+      [[-73.2, -102.4], [-70.3, -102.9], [-67.4, -101.6], [-64.5, -99.1], [-61.6, -98.4], [-45.3, -98.4], [-41.3, -100], [-38, -102.2], [-35.5, -102.2], [-33, -101.7]],
+      [[-70.6, -103.8], [-68.1, -103.8], [-65.9, -103.2], [-63.8, -101.4], [-61.6, -100.7], [-45.3, -100.7], [-42, -102.7], [-39.5, -103.4], [-37, -103.3], [-35, -103]],
+      [[-68.7, -104.7], [-66.9, -104.8], [-65.1, -104.8], [-63.4, -104], [-61.6, -103], [-45.3, -103.1], [-43.2, -104.6], [-41.1, -104.9], [-39.5, -104.7], [-37.5, -104.4]],
+      [[-65.6, -106], [-64.8, -106.2], [-64, -106.4], [-63, -106.5], [-61.6, -106.5], [-45.3, -106.5], [-44, -106.5], [-43, -106.4], [-42.2, -106.2], [-41.3, -106]],
+    ]
+    const edge = (k: number): XY[] => {
+      const u = (k / n) * (rows.length - 1), i = Math.min(rows.length - 2, Math.floor(u)), f = u - i
+      return rows[i].map(([x, y]: XY, q: number): XY => [x + (rows[i + 1][q][0] - x) * f, y + (rows[i + 1][q][1] - y) * f]).filter((_: XY, q: number) => detail || [0, 1, 3, 4, 5, 6, 8, 9].includes(q))
+    }
     for (let k = 0; k < n; k++) {
       const a = edge(k), b = edge(k + 1), z = zs - (k * (zs - 0.55)) / n
       for (let i = 0; i < a.length - 1; i++) {
@@ -564,10 +572,26 @@ function build(detail: boolean) {
     const q = inset(ze + LIP, 23.7, 0.72, 17.9)
     dormer(x0 - e + q * (PT[0] - x0 + e) - 0.1, 35.6, 'w', 17.8, 1.6, 1.5, 3); dormer(41.8, y1 + e - q * (y1 + e - PT[3]) + 0.1, 'n', 17.8, 1.6, 1.5, 3)
     if (detail) dormer(XC + e - q * (XC + e - PT[1]) + 0.1, 35.6, 'e', 17.8, 1.6, 1.5, 3)
-    // steps up to its outer front
-    const ns = detail ? 6 : 1
-    for (let k = 1; k <= ns; k++) prism(P, rect(37, 47, y1 + (detail ? 0.7 : 0) + (k - 1) * (2.4 / ns), y1 + 0.7 + k * (2.4 / ns)), 0, FLOOR - (k * 1.25) / (ns + 1))
-    if (detail) for (const x of [36.6, 47.4]) prism(P, rect(x - 0.4, x + 0.4, y1 + 0.6, y1 + 3.3), 0, FLOOR - 0.5)
+    // Steps up to its outer front between raking cheeks that end in square pedestals (photos of both sides). The ground
+    // falls away along the front, so the lower steps start further along, where they come out of it (`from`, off DGM1).
+    const ns = 7, ys = y1 + 0.9, run = 2.98, drop = 1.36, yo = ys + run, zo = FLOOR - drop
+    const from = (y: number, z: number) => (z > 7.6 ? 37 : Math.max(37, 39 + (7.4 - z) * 3.3 + (y - 44) * 1.1)), xo = from(yo, zo)
+    if (detail) for (let k = 1; k <= ns; k++) {
+      const a = ys + ((k - 1) * run) / ns, b = ys + (k * run) / ns, z = FLOOR - (k * drop) / ns, up = z + drop / ns, l = from(b, z)
+      poly(P, [[l, a, z], [47, a, z], [47, b, z], [l, b, z]], [0, 0, 1]); poly(P, [[37, a, z], [47, a, z], [47, a, up], [37, a, up]], [0, 1, 0])
+    } else { // one slope
+      const t = 0.55, m = from(ys + run * t, FLOOR - drop * t)
+      poly(P, [[37, ys, FLOOR], [47, ys, FLOOR], [47, yo, zo], [xo, yo, zo], [m, ys + run * t, FLOOR - drop * t]], [0, 0, 1])
+      poly(P, [[47, y1, 0], [47, yo, 0], [47, yo, zo], [47, ys, FLOOR], [47, y1, FLOOR]], [1, 0, 0]); cap(P, rect(37, 47, y1, ys), FLOOR)
+      poly(P, [[37, y1, 0], [37, ys, 0], [37, ys, FLOOR], [37, y1, FLOOR]], [-1, 0, 0])
+    }
+    poly(P, [[xo, yo, 0], [47, yo, 0], [47, yo, zo], [xo, yo, zo]], [0, 1, 0])
+    if (detail) for (const [x, yb, zb] of [[36.7, ys + 1.3, 8.05], [47.3, yo - 0.5, zo + 0.45]]) {
+      const e = 0.3, za = FLOOR + 0.12, q = (y: number, z: number): V3[] => [[x - e, y, z], [x + e, y, z]]
+      for (const g of [-1, 1]) poly(P, [[x + g * e, y1, 0], [x + g * e, yb, 0], [x + g * e, yb, zb], [x + g * e, ys, za], [x + g * e, y1, za]], [g, 0, 0])
+      poly(P, [...q(ys, za), ...q(yb, zb).reverse()], [0, 0, 1]); poly(P, [...q(y1, za), ...q(ys, za).reverse()], [0, 0, 1])
+      prism(P, rect(x - 0.45, x + 0.45, yb - 0.1, yb + 0.8), 0, zb + 0.55)
+    }
 
     // low range between the hall and the pavilion
     const xr = 36.2, ya = 12.2
