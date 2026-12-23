@@ -53,6 +53,7 @@
 import { ShapeUtils, Vector2 } from 'three'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { closeBacks } from './close-backs'
 import { cross, Part, sub, writeGlb, type V3 } from './mesh'
 import { finish, PALETTE } from './palette'
 
@@ -207,7 +208,9 @@ export function save(title: string, name: string, m: Mats) {
     { ...finish('roof-tile', 0x8f5b4a), part: m.tile }, { ...finish('fieldstone', 0xa79d90), part: m.stone },
     { ...PALETTE.window, part: m.win }, { ...finish('timber', 0x6f5b49), part: m.wood },
   ].filter((s) => s.part.triangles)
-  const glb = writeGlb(title, spec.map(({ part, ...material }) => ({ part, material })))
+  const parts = spec.map(({ part, ...material }) => ({ part, material }))
+  if (name.endsWith('.detail')) closeBacks(parts, 1500) // where the back of a face shows
+  const glb = writeGlb(title, parts)
   writeFileSync(join(import.meta.dir, '..', 'models', name + '.glb'), glb)
   console.log(name, spec.reduce((t, s) => t + s.part.triangles, 0), 'triangles', glb.length, 'bytes')
 }
@@ -627,7 +630,7 @@ function build(D: boolean): Mats {
   }
 
   function telegraph() {
-    const g = 1.0, x0 = -3.35, x1 = 7.3, yn = -1.1, ys = -10.6, cx = 1.98, hw = (x1 - x0) / 2, ev = 6.1, rz = 10.3
+    const g = 1.0, x0 = -3.35, x1 = 7.3, yn = -1.1, ys = -10.6, cx = (x0 + x1) / 2, hw = (x1 - x0) / 2, ev = 6.1, rz = 10.3
     const N = faceTo(cx, yn, 'N', g), S = faceTo(cx, ys, 'S', g), T = 0.45
     const P: XY[] = [[-hw, -g], [hw, -g], [hw, ev + 0.75], [hw - 0.55, ev + 0.75], [0.95, rz + 0.1], [0.95, rz + 0.55], [0.42, rz + 0.55], [0.42, rz + 1.35], [-0.42, rz + 1.35], [-0.42, rz + 0.55], [-0.95, rz + 0.55], [-0.95, rz + 0.1], [-hw + 0.55, ev + 0.75], [-hw, ev + 0.75]]
     // stepped-headed brick niches of 1856, five to seven across the gable

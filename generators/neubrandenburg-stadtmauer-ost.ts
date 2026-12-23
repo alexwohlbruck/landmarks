@@ -82,6 +82,7 @@
  * this stretch, so none is drawn.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { closeBacks } from './close-backs'
 import { PALETTE, finish } from './palette'
 import { earcut, type XY } from './sf-de-young'
 
@@ -169,12 +170,12 @@ export class Kit {
     if (this.flat) for (let i = 1; i < lights; i++) this.front('timber', f, s - w / 2 + (w * i) / lights - 0.07, s - w / 2 + (w * i) / lights + 0.07, z0, z0 + h, 0.25)
     if (!this.detail) return
     const b = 0.035
-    for (let i = 1; i < lights; i++) this.rect('timber', f, s - w / 2 + (w * i) / lights - 0.06, s - w / 2 + (w * i) / lights + 0.06, z0, z0 + h, 0.25, 0.1)
+    for (let i = 1; i < lights; i++) this.rect('timber', f, s - w / 2 + (w * i) / lights - 0.06, s - w / 2 + (w * i) / lights + 0.06, z0 + 0.04, z0 + h - 0.04, 0.25, 0.1)
     for (let i = 0; i < lights; i++) {
       const c = s - w / 2 + (w * (i + 0.5)) / lights
-      this.rect('timber', f, c - b, c + b, z0, z0 + h, 0.24, 0.1)
+      this.rect('timber', f, c - b, c + b, z0 + 0.04, z0 + h - 0.04, 0.24, 0.1)
     }
-    this.rect('timber', f, s - w / 2, s + w / 2, z0 + h * 0.55 - b, z0 + h * 0.55 + b, 0.24, 0.1)
+    this.rect('timber', f, s - w / 2 + 0.04, s + w / 2 - 0.04, z0 + h * 0.55 - b, z0 + h * 0.55 + b, 0.24, 0.1)
   }
 }
 
@@ -324,13 +325,13 @@ export type House = {
 }
 export type Side = { posts: number[]; braces?: [number, number, number, number][]; windows?: [number, number, number, number, number?][] }
 
-const FRONT = -0.74 // the house's masonry on the lane, just proud of the wall's foot
-
 export function house(k: Kit, s: Section, h: House, idx: number) {
   const hyp = Math.hypot(...h.dir), e: XY = [h.dir[0] / hyp, h.dir[1] / hyp], o: XY = [-e[1], e[0]]
   const c: XY = [h.c[0] - s.origin[0], h.c[1] - s.origin[1]], g = level(s, h.ground)
   const at = (u: number, v: number, z: number): V3 => [c[0] + e[0] * u + o[0] * v, c[1] + e[1] * u + o[1] * v, z <= -50 ? 0 : g + z]
   const E: V3 = [e[0], e[1], 0], O: V3 = [o[0], o[1], 0], nE: V3 = [-e[0], -e[1], 0], nO: V3 = [-o[0], -o[1], 0]
+  // The house's masonry on the lane, proud of the wall's foot; further in the low model, whose wall runs straighter.
+  const FRONT = k.detail ? -0.74 : -0.86
   const H = h.L / 2, mid = h.ridgeAt ?? (h.vi + h.vo) / 2, eaveL = h.eaveLane ?? h.eave
   const pitch = (h.ridge - h.eave) / (h.vo - mid), pitchL = (h.ridge - eaveL) / (mid - h.vi)
   const under = (v: number) => h.ridge - (v > mid ? (v - mid) * pitch : (mid - v) * pitchL)
@@ -373,10 +374,10 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
   extrude('plaster', [[h.vi, zk], [zk > h.base ? FRONT + 0.3 : FRONT, zk], [zk > h.base ? FRONT + 0.3 : FRONT, h.base - 0.1], [h.vo, h.base - 0.1], [h.vo, h.eave], [mid, h.ridge], [h.vi, eaveL]], -H, H)
   if (h.bay) box('plaster', h.bay.u0, h.bay.u1, h.vi, FRONT + 0.1, h.jetty, zk + 0.05, false, true)
   const t = 0.24, ov = 0.28, ve = 0.26
-  // In the detail model the slopes step down in broad laps of tile.
+  // In the detail model the slopes step down in broad laps of tile, the upper over the lower.
   const slope = (q: number, half: number): XY[] => {
     const laps = k.detail ? (k.lean ? 6 : 9) : 0, out: XY[] = [[half, h.ridge - half * q + t]]
-    for (let i = 1; i < laps; i++) { const x = half * (1 - i / laps), z = h.ridge + t - x * q; out.push([x, z + 0.07], [x, z]) }
+    for (let i = 1; i < laps; i++) { const x = half * (1 - i / laps), z = h.ridge + t - x * q; out.push([x, z - 0.03], [x, z + 0.04]) }
     return out
   }
   const R = h.vo + ov - mid, Q = mid - h.vi + ov
@@ -443,7 +444,7 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
   }
   if (h.mason) {
     const f = h.mason.side === 'south' ? faces.south : faces.north, a = h.mason.from
-    k.board('brick', f, [[a, h.base], [h.vo + 0.14, h.base], [h.vo + 0.14, under(h.vo + 0.14)], ...(a < mid ? [[mid, h.ridge] as XY] : []), [a, under(a)]], 0.14)
+    k.board('brick', f, [[a, h.base], [h.vo + 0.14, h.base], [h.vo + 0.14, under(h.vo + 0.14)], ...(a < mid ? [[mid, h.ridge] as XY] : []), [a, under(a)]], 0.22)
   }
   for (const [u, z, n] of h.slits ?? []) {
     // The slots stand back between the bricks of their frame.
@@ -468,28 +469,33 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
     k.quad('timber', N[0], S[0], S[1], N[1], [nO[0], nO[1], -0.6])
     k.quad('timber', N[3], S[3], S[2], N[2], [O[0], O[1], 0.6])
   }
+  // Beside the door and the windows, never in front of them.
+  const taken: XY[] = [[h.shop.door, h.shop.brick ? 0.95 : 0.62], ...h.shop.windows.map(([u, , ww]: number[]): XY => [u, ww / 2 + 0.26])], set: number[] = []
   for (let i = 0; i < n; i++) {
-    // Beside the door, never in front of it.
-    const u = b0 + 0.2 + ((b1 - b0 - 0.4) * i) / (n - 1), off = u - h.shop.door
-    const q = Math.abs(off) < 0.62 ? h.shop.door + (off < 0 ? -0.62 : 0.62) : u
-    if (q > b0 + 0.05 && q < b1 - 0.05) bracket(q, h.jetty)
+    const u = b0 + 0.2 + ((b1 - b0 - 0.4) * i) / (n - 1)
+    const spots = [u, ...taken.flatMap(([c, r]: XY) => [c - r, c + r])].filter((q: number) => q > b0 + 0.05 && q < b1 - 0.05 && taken.every(([c, r]: XY) => Math.abs(q - c) > r - 1e-6))
+    const q = spots.sort((x: number, y: number) => Math.abs(x - u) - Math.abs(y - u))[0]
+    if (q === undefined || Math.abs(q - u) > 0.9 || set.some((x: number) => Math.abs(x - q) < 0.35)) continue
+    set.push(q)
+    bracket(q, h.jetty)
   }
   if (h.bay && h.bay.u1 < H - 0.5) bracket(H - 0.2, zk)
   if (h.bay && h.bay.u0 > 0.5 - H) bracket(0.2 - H, zk)
 
   // The timbered ground floor on the lane, its door over two brick steps.
-  const { u0, u1, door, windows } = h.shop, F = faces.shop, z0 = 0.48, z1 = h.jetty + 0.06
+  // A brick doorway at its end takes the place of the last post.
+  const { u1, door, windows } = h.shop, u0 = h.shop.brick && door - 0.8 - h.shop.u0 < 0.5 ? door - 0.8 : h.shop.u0, F = faces.shop, z0 = 0.48, z1 = h.jetty + 0.06
   k.rect('plaster', F, u0 + 0.07, u1 - 0.07, z0, z1 + (h.shop.brick ? -0.05 : 0.06), 0.06)
   const W = k.detail ? 0.17 : 0.22
-  if (h.shop.brick) k.rect('brick', F, door - 0.8, door + 0.8, z0 - 0.2, z1 - 0.1, 0.12)
+  if (h.shop.brick) k.rect('brick', F, door - 0.8, door + 0.8, z0 - 0.2, z1 - 0.1, 0.18)
   for (const u of [u0 + W / 2, door - 0.55, door + 0.55, u1 - W / 2]) if (!h.shop.brick || Math.abs(u - door) > 0.9) k.beam(F, [u, z0 - 0.06], [u, z1], W, 0.12)
-  const jamb = h.shop.brick ? 0.74 : 0.55
+  const jamb = h.shop.brick ? 0.74 : 0.55, leaf = h.shop.brick ? 0.24 : 0.18
   for (const [a, b] of [[u0, door - jamb], [door + jamb, u1]]) if (b - a > 0.5) {
     if (k.detail) k.beam(F, [a, z0 + W / 2 - 0.06], [b, z0 + W / 2 - 0.06], W, 0.12)
     if (k.detail) k.beam(F, [a, z0 + 0.85], [b, z0 + 0.85], 0.14, 0.12)
   }
-  if (k.flat) k.front('oak', F, door - 0.45, door + 0.45, z0 - 0.1, z0 + 1.8, 0.18)
-  else k.rect('oak', F, door - 0.45, door + 0.45, z0 - 0.1, z0 + 1.8, 0.18)
+  if (k.flat) k.front('oak', F, door - 0.45, door + 0.45, z0 - 0.1, z0 + 1.8, leaf)
+  else k.rect('oak', F, door - 0.45, door + 0.45, z0 - 0.1, z0 + 1.8, leaf)
   if (z1 - z0 > 2.05 && !h.shop.brick) k.beam(F, [door - 0.55, z0 + 1.92], [door + 0.55, z0 + 1.92], 0.14, 0.12)
   for (const [u, z, a, b] of windows) k.window(F, u, z, a, b)
   const step = (d: number, z: number, half: number) => box('brick', door - half, door + half, FRONT - d, FRONT + 0.05, -99, z)
@@ -508,8 +514,8 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
   if (h.arch) {
     const u = h.arch.side === 'south' ? H + h.arch.off : -H - h.arch.off, N = k.detail ? 10 : 6
     const arc = (r: number, zs: number, foot: number): XY[] => [[u - r, foot], [u + r, foot], ...Array.from({ length: N + 1 }, (_: unknown, i: number) => [u + r * Math.cos((Math.PI * i) / N), zs + r * Math.sin((Math.PI * i) / N)] as XY)]
-    k.board('brick', F, arc(0.95, 1.7, -0.2), 0.06, -0.2)
-    k.board('oak', F, arc(0.6, 1.7, 0.1), 0.12, 0)
+    k.board('brick', F, arc(0.95, 1.7, -0.2), 0.18, -0.2)
+    k.board('oak', F, arc(0.6, 1.7, 0.1), 0.24, 0)
   }
 }
 
@@ -525,6 +531,7 @@ export function build(s: Section, detail: boolean): Kit {
 export async function save(id: string, name: string, s: Section, maxTri = 6500) {
   for (const [detail, file, cap, bytes] of [[false, `${id}.glb`, maxTri, 250_000], [true, `${id}.detail.glb`, 40_000, 1_500_000]] as [boolean, string, number, number][]) {
     const k = build(s, detail), parts = k.parts()
+    if (detail) closeBacks(parts, 1500) // where the back of a face shows
     if (parts.length > 6 || k.triangles > cap) throw new Error(`${file}: ${parts.length} materials, ${k.triangles} triangles`)
     const glb = writeGlb(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east; metres; origin at the ground anchor' })
     if (glb.length > bytes) throw new Error(`${file}: ${glb.length} bytes`)
@@ -573,7 +580,7 @@ const HOUSES: House[] = [
     jetty: 2.55, base: 3.1, eave: 5.4, ridge: 9.3, rails: [3.2, 4.0, 6.8, 8.0],
     lane: { posts: [-3.3, -2.1, -1.0, 0.1, 1.2, 2.3, 3.3], braces: [[-3.0, 2.8, -2.4, 5.1], [3.05, 2.8, 2.5, 5.1]], windows: [[0.65, 4.0, 0.75, 1.05]] },
     field: { posts: [-3.3, -2.0, -0.7, 0.7, 2.0, 3.3], braces: [[3.1, 3.3, 2.2, 5.1], [-3.1, 3.3, -2.2, 5.1]], windows: [[0, 4.1, 1.0, 0.85, 2]] },
-    south: { posts: [-1.5, 0.4, 1.4, 2.6, 4.2], windows: [[0.9, 5.65, 0.7, 0.8]] },
+    south: { posts: [-1.5, 0.3, 1.4, 2.6, 4.2], windows: [[0.9, 5.65, 0.7, 0.8]] },
     north: { posts: [-1.5, 0.4, 1.4, 2.6, 4.2], windows: [[-1.13, 4.12, 0.42, 0.9]] },
     shop: { u0: -2.7, u1: 2.6, door: -0.35, windows: [[-1.6, 1.4, 0.55, 0.85], [1.4, 1.35, 0.6, 0.9]] },
   },

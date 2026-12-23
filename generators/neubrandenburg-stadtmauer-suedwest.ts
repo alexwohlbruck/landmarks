@@ -149,7 +149,7 @@ const WIEKE = { c: [-288, -250.1] as XY, dir: [-22.8, 5.6] as XY, R: 3.85, r: 2.
 function wieke(k: Kit, s: Section) {
   const w = WIEKE, D = Math.hypot(...w.dir), e: XY = [w.dir[0] / D, w.dir[1] / D], n: XY = [-e[1], e[0]]
   const C: XY = [w.c[0] - s.origin[0] + n[0] * w.v, w.c[1] - s.origin[1] + n[1] * w.v], g = level(s, w.ground), top = g + w.top, foot = level(s, w.out) + w.foot
-  const N = k.detail ? 18 : 8, BACK = -0.75 - w.v
+  const N = k.detail ? 18 : 8, BACK = -0.84 - w.v
   /** The plan at radius r: a leg, half a circle, a leg; u along the wall, v outwards from the circle's middle. */
   const plan = (r: number): XY[] => [[-r, BACK], ...Array.from({ length: N + 1 }, (_: unknown, i: number): XY => [-r * Math.cos((Math.PI * i) / N), r * Math.sin((Math.PI * i) / N)]), [r, BACK]]
   const at = ([u, v]: XY, z: number): V3 => [C[0] + e[0] * u + n[0] * v, C[1] + e[1] * u + n[1] * v, z]

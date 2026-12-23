@@ -43,6 +43,7 @@
  * brick, so that relief and roofs stand apart from the walls on a map; the
  * green shutters and doors share the timber colour.
  */
+import { closeBacks } from './close-backs'
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
@@ -408,6 +409,7 @@ export function closedBox(p: Part, f: Face, u0: number, u1: number, z0: number, 
 /** Check budgets and write a GLB to models/. */
 export async function writeModel(name: string, file: string, parts: Mat[], maxTris: number, maxBytes: number, source: string) {
   const used = parts.filter(({ part }) => part.triangles)
+  if (file.endsWith('.detail.glb')) closeBacks(used, 1500) // where the back of a face shows
   const tris = used.reduce((t, { part }) => t + part.triangles, 0)
   if (used.length > 6) throw new Error(`${file}: ${used.length} materials`)
   if (tris > maxTris) throw new Error(`${file}: ${tris} triangles, over ${maxTris}`)
@@ -831,7 +833,7 @@ export function build(detail: boolean): Mat[] {
       const pb = pr.map(([x, , z]): V3 => [x, yo, z])
       poly(brick, s > 0 ? pr : [...pr].reverse(), [0, -s, 0])
       poly(brick, s > 0 ? [...pb].reverse() : pb, [0, s, 0])
-      plate(deep, [[a - 0.05, y0, zt + 0.1], [X1, y0, GL + 5.72], [X1, y1, GL + 5.72], [a - 0.05, y1, zt + 0.1]], 0.16)
+      plate(deep, [[a - 0.05, y0 - 0.05, zt + 0.1], [X1, y0 - 0.05, GL + 5.72], [X1, y1 + 0.05, GL + 5.72], [a - 0.05, y1 + 0.05, zt + 0.1]], 0.16)
     }
   }
 
@@ -855,6 +857,14 @@ export function build(detail: boolean): Mat[] {
     if (D) { faceBox(white, f, u - 0.03, u + 0.03, z0, z0 + h, 0.27, 0.2); faceBox(white, f, u - hw, u + hw, z0 + h * 0.5 - 0.03, z0 + h * 0.5 + 0.03, 0.26, 0.2) }
   }
 
+  /** Closes a house's two ends over the lane wall's head, up into the roof: an outline (y, z) counter-clockwise from the east. */
+  function wallHead(X0: number, X1: number, o: XY[]) {
+    if (!D) return
+    const end = (x: number) => o.map(([y, z]): V3 => [x, y, GL + z])
+    poly(brick, end(X1), [1, 0, 0])
+    poly(brick, end(X0).reverse(), [-1, 0, 0])
+  }
+
   function northHouse() {
     const X0 = 2, X1 = 22.2, XA = 16, YN = 9.4, YA = 12.0, YS = 3.98
     const R: P2 = [6.2, 7.45], S0: P2 = [2.25, 2.85], S1: P2 = [3.1, 3.75], N1: P2 = [9.6, 3.65], N0: P2 = [10.1, 3.25], A1: P2 = [12.3, 2.45]
@@ -869,6 +879,7 @@ export function build(detail: boolean): Mat[] {
     slope(x0, XA, N1, N0)
     slope(XA - ov, x1, [N1[0] - 0.05, N1[1] + 0.02], A1)
     prism(brick, rect(X0, X1, 3.5, 3.98), GL + 3.3, GL + 4.1) // the lane wall carried up to the rafters
+    wallHead(X0, X1, [[3.52, 4.05], [3.98, 4.05], [3.98, 4.66], [3.52, 4.12]])
     if (D) ridge(x0 + hip, x1, R[0], GL + R[1])
     // eaves board under the wide overhang over the lane
     if (D) plate(white, [V(x0 + 0.1, S0[0] + 0.1, 2.62), V(x1 - 0.1, S0[0] + 0.1, 2.62), V(x1 - 0.1, 3.55, 3.2), V(x0 + 0.1, 3.55, 3.2)], 0.06)
@@ -942,6 +953,7 @@ export function build(detail: boolean): Mat[] {
     const ov = 0.22, x0 = X0 - ov, x1 = X1 + ov, V = (x: number, y: number, z: number): V3 => [x, y, GL + z]
     slope(x0, x1, N0, N1); slope(x0, x1, N1, R); slope(x0, x1, S1, R); slope(x0, x1, S0, S1)
     prism(brick, rect(X0, X1, -4.9, -4.38), GL + 3.3, GL + 4.05)
+    wallHead(X0, X1, [[-4.9, 4], [-4.42, 4], [-4.42, 4.03], [-4.9, 4.6]])
     if (D) ridge(x0, x1, R[0], GL + R[1])
     if (D) plate(white, [V(x0 + 0.1, N0[0] - 0.1, 2.57), V(x1 - 0.1, N0[0] - 0.1, 2.57), V(x1 - 0.1, -4.5, 3.15), V(x0 + 0.1, -4.5, 3.15)], 0.06)
     const kn = (R[1] - N1[1]) / (N1[0] - R[0]), ks = (R[1] - S1[1]) / (R[0] - S1[0]), u = 0.12, W = D ? 0.2 : 0.24
