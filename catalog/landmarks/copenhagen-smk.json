@@ -1,0 +1,15 @@
+{
+  "id": "copenhagen-smk",
+  "name": "Statens Museum for Kunst",
+  "model": "copenhagen-smk",
+  "place": "copenhagen",
+  "lng": 12.5783542,
+  "lat": 55.6887908,
+  "bearing": 352.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q671384",
+  "replaces": [
+    "way/25451395"
+  ]
+}
