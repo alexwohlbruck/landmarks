@@ -23,7 +23,7 @@
  * Simplified: the red-brown door is drawn in the darker stone (six materials); friezes are wider spaced than built, the crosses keep their three bars and the crescent only.
  * Invented: the exact place of the darker stones. Not seen in any photo: the apse side at eye level, drawn like the south side.
  * The domes are plain blue today, without stars; the small onion over the apse in the 1878 section is gone.
- * No night photo was found, so the windows stay dark.
+ * No night photo was found, so the windows and the porch lanterns glow, as STYLE.md has it.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -48,7 +48,7 @@ const keyhole = (s: number, w: number, z0: number, hi: boolean): XY[] => {
 }
 
 export function build(hi: boolean) {
-  /** S pale sandstone, M weathered sandstone and door, B blue domes, N gilding, R sheet roofs and iron, W slate and glass */
+  /** S pale sandstone, M weathered sandstone and door, B blue domes, N gilding, R sheet roofs and iron, W windows */
   const S = new Part(), M = new Part(), B = new Part(), N = new Part(), R = new Part(), W = new Part()
   const kit = softKit(hi, { D: M, R, W }), { K, fpoly, wall, cap, extrude, lathe, lump, limb, fbox, strip, run, rev, P2 } = kit
   let seed = 7
@@ -271,22 +271,22 @@ export function build(hi: boolean) {
     if (!hi) continue
   }
   cap(M, arcP(TX, 0, 2.5, 22.5, 337.5, 7), 12.0); cap(M, arcP(TX, 0, 2.5, 22.5, 337.5, 7), 15.95, false)
-  lathe(W, TX, 0, hi ? [[0.62, 13.2], [0.52, 13.4], [0.36, 13.75], [0.3, 14.1], [0.1, 14.25], [0.05, 15.95]] : [[0.6, 13.2], [0.32, 14.1], [0.05, 14.4]], hi ? 8 : 5, { top: false, bottom: true })
+  lathe(M, TX, 0, hi ? [[0.62, 13.2], [0.52, 13.4], [0.36, 13.75], [0.3, 14.1], [0.1, 14.25], [0.05, 15.95]] : [[0.6, 13.2], [0.32, 14.1], [0.05, 14.4]], hi ? 8 : 5, { top: false, bottom: true })
   if (hi) for (const g of [-1, 1]) { limb(M, [TX - 2.4, g * 0.7, 14.3], [TX + 2.4, g * 0.7, 14.3], 0.09, 0.09, 4); limb(M, [TX - 2.4, g * 0.5, 12.2], [TX + 2.4, -g * 0.5, 14.2], 0.08, 0.08, 4) }
   oct(M, T, [[3.02, 16.0], [2.92, 16.35], [2.6, 17.0], [2.3, 17.9], [2.12, 18.85]])
   tier(T, 2.86, 16.42, true, { front: S, field: M, d: 0.14, n: 5 }); tier(T, 2.42, 17.88, false, { field: S, d: 0.14, n: 5 })
   { const a0 = 2.1, z0 = 18.6, a1 = 0.62, z1 = 25.2, at = (z: number) => a0 + ((a1 - a0) * (z - z0)) / (z1 - z0), k = 1.0824
-    oct(W, T, [[a0, z0], [a1, z1]])
+    oct(R, T, [[a0, z0], [a1, z1]]) // the slate tent, in the roofs' colour: slate in the windows' material would glow
     for (let i = 0; i < 8; i++) {
       const a = rad(22.5 + 45 * i), t: XY = [-Math.sin(a), Math.cos(a)], o: XY = [Math.cos(a), Math.sin(a)], q = (z: number, e: number, u: number): V3 => [TX + o[0] * (at(z) * k + u) + t[0] * e, o[1] * (at(z) * k + u) + t[1] * e, z], w = hi ? 0.12 : 0.15
       for (const g of [-1, 1]) poly(R, [q(z0, g * w, -0.03), q(z0, g * 0.05, 0.09), q(z1, g * 0.04, 0.09), q(z1, g * w * 0.8, -0.03)], [t[0] * g + o[0], t[1] * g + o[1], 0.1])
       poly(R, [q(z0, -0.05, 0.09), q(z0, 0.05, 0.09), q(z1, 0.04, 0.09), q(z1, -0.04, 0.09)], [o[0], o[1], 0.2])
       const F = side(T, at(22.2), i), n = hi ? 10 : 6
-      if (hi) { extrude(R, F, ogee(0, 22.2, 0.44, 4).concat(discShape(0, 22.2, 0.44, 10).filter(([, z]: XY) => z < 22.15).sort((u: XY, v: XY) => u[0] - v[0])), -0.35, 0.2, { back: false }); fpoly(W, F, discShape(0, 22.22, 0.24, n), 0.26); ringF(R, F, discShape(0, 22.22, 0.24, n), discShape(0, 22.22, 0.34, n), 0.32, 0.2) } else { extrude(R, F, discShape(0, 22.25, 0.45, n), -0.3, 0.16, { back: false }); fpoly(W, F, discShape(0, 22.25, 0.24, n), 0.22) }
+      if (hi) { extrude(R, F, ogee(0, 22.2, 0.44, 4).concat(discShape(0, 22.2, 0.44, 10).filter(([, z]: XY) => z < 22.15).sort((u: XY, v: XY) => u[0] - v[0])), -0.35, 0.2, { back: false }); fpoly(M, F, discShape(0, 22.22, 0.24, n), 0.26); ringF(R, F, discShape(0, 22.22, 0.24, n), discShape(0, 22.22, 0.34, n), 0.32, 0.2) } else { extrude(R, F, discShape(0, 22.25, 0.45, n), -0.3, 0.16, { back: false }); fpoly(W, F, discShape(0, 22.25, 0.24, n), 0.22) }
       if (hi) { const E = side(T, at(24.9), i), h = at(24.9) * 0.41; poly(R, [E.P(-h, 25.25, 0.06), E.P(h, 25.25, 0.06), E.P(0, 24.55, 0.16)], E.N) }
     }
     oct(R, T, hi ? [[0.6, 25.05], [0.74, 25.15], [0.74, 25.3], [0.66, 25.4], [0.66, 25.85], [0.92, 26.0], [0.92, 26.3], [0.72, 26.4]] : [[0.6, 25.0], [0.7, 25.8], [0.92, 26.1], [0.8, 26.9], [0.5, 27.0]])
-    if (hi) { tier(T, 0.88, 26.3, false, { front: R, field: W, d: 0.05, n: 3 }); oct(R, T, [[0.76, 26.25], [0.66, 26.7], [0.52, 27.05]]) }
+    if (hi) { tier(T, 0.88, 26.3, false, { front: R, field: M, d: 0.05, n: 3 }); oct(R, T, [[0.76, 26.25], [0.66, 26.7], [0.52, 27.05]]) }
     lathe(R, TX, 0, hi ? [[0.52, 26.8], [0.5, 27.2], [0.62, 27.45], [0.62, 27.55], [0.8, 27.8], [0.8, 27.88], [0.98, 28.05]] : [[0.52, 26.8], [0.5, 27.2], [0.96, 28.0]], hi ? 12 : 8, { top: true })
     onion(TX, 0, 28.0, 1.24, 2.5, N, 1.3, 2.5) }
   for (const [i, p] of [S, M, B, N, R, W].entries()) for (let j = from[i] + 1; j < p.pos.length; j += 3) { const z = p.pos[j], k = LIFT.findIndex(([a]: XY) => a > z); if (k > 0) { const [a, u] = LIFT[k - 1], [b, v] = LIFT[k]; p.pos[j] = u + ((v - u) * (z - a)) / (b - a) } }
@@ -302,8 +302,8 @@ export function build(hi: boolean) {
     if (hi) {
       for (const [w, d] of [[3.1, -0.5], [2.65, -0.9]]) { const r0 = w / 2, r1 = r0 + 0.3, a = archShape(c, w, 0, sp, 10).slice(1), b = archShape(c, 2 * r1, 0, sp, 10).slice(1), lead = (q: XY[]): XY[] => [q[0], ...q.slice(1)]; const A = [...lead(a), [c - r0, 0] as XY], O = [...lead(b), [c - r1, 0] as XY]; for (let i = 0; i < A.length - 1; i++) { poly(S, [F.P(...A[i], d), F.P(...O[i], d), F.P(...O[i + 1], d), F.P(...A[i + 1], d)], F.N); const m: XY = [c - (A[i][0] + A[i + 1][0]) / 2, i === 0 || i === A.length - 2 ? 0 : sp - (A[i][1] + A[i + 1][1]) / 2]; poly(S, [F.P(...A[i], d), F.P(...A[i + 1], d), F.P(...A[i + 1], d - 0.42), F.P(...A[i], d - 0.42)], [F.t[0] * m[0], F.t[1] * m[0], m[1]]) } }
       // the door leaves: panels, middle post and the round icon
-      fpoly(W, F, rectShape(c, 0.05, 0, 3.3), -dep + 0.13); for (const g of [-1, 1]) for (const [z0, z1] of [[0.3, 1.0], [1.3, 2.0], [2.2, 3.0]]) fbox(M, F, c + g * 0.58 - 0.36, c + g * 0.58 + 0.36, z0, z1, -dep + 0.05, -dep + 0.14, 'k')
-      fpoly(N, F, discShape(c, 3.82, 0.36, 12), -dep + 0.13); fpoly(R, F, discShape(c, 3.82, 0.27, 10), -dep + 0.17); fpoly(W, F, [[c - 0.13, 3.66], [c + 0.13, 3.66], [c + 0.12, 3.95], [c, 4.03], [c - 0.12, 3.95]], -dep + 0.21)
+      fpoly(R, F, rectShape(c, 0.05, 0, 3.3), -dep + 0.13); for (const g of [-1, 1]) for (const [z0, z1] of [[0.3, 1.0], [1.3, 2.0], [2.2, 3.0]]) fbox(M, F, c + g * 0.58 - 0.36, c + g * 0.58 + 0.36, z0, z1, -dep + 0.05, -dep + 0.14, 'k')
+      fpoly(N, F, discShape(c, 3.82, 0.36, 12), -dep + 0.13); fpoly(R, F, discShape(c, 3.82, 0.27, 10), -dep + 0.17); fpoly(M, F, [[c - 0.13, 3.66], [c + 0.13, 3.66], [c + 0.12, 3.95], [c, 4.03], [c - 0.12, 3.95]], -dep + 0.21)
       archRing(M, F, c, aw, sp, 0.42, 0.16, 10); archRing(S, F, c, aw + 0.84, sp, 0.14, 0.26, 10)
       for (const g of [-1, 1]) { const p = P2(F, c + g * 2.02, 0.14); lathe(M, ...p, [[0.26, 0], [0.26, 0.3], [0.17, 0.45], [0.17, 1.5], [0.21, 1.6], [0.16, 1.75], [0.16, 2.6], [0.28, 3.0], [0.28, sp]], 7, { top: true }); fbox(S, F, c + g * 2.78 - 0.34, c + g * 2.78 + 0.34, G + 0.8, 6.3, 0, 0.18, 'kb'); fbox(M, F, c + g * 2.78 - 0.4, c + g * 2.78 + 0.4, 3.5, 3.7, 0, 0.28, 'k'); fbox(M, F, c + g * 2.78 - 0.4, c + g * 2.78 + 0.4, 1.1, 1.3, 0, 0.28, 'k') }
       // blind arches rising to the middle, stepped frieze along the gable
@@ -378,8 +378,8 @@ if (import.meta.main) {
       { part: m.M, material: finish('sandstone-weathered', 0x8b7c62) },
       { part: m.B, material: finish('dome-blue', 0x4480b6) },
       { part: m.N, material: finish('gold', 0xd9ae4a, 0.4) },
-      { part: m.R, material: finish('metal-roof', 0x969da1) },
-      { part: m.W, material: { ...PALETTE.window, name: 'glass-slate', color: 0x5a626b } },
+      { part: m.R, material: finish('metal-roof', 0x878f95) },
+      { part: m.W, material: { ...PALETTE.window, color: 0x5a626b } },
     ])
   }
 }
