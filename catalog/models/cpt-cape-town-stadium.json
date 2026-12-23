@@ -122,6 +122,18 @@
       "url": "https://www.flickr.com/photos/warrenski/4508238161",
       "author": "Warren Rohner",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Mapterhorn terrain, z12 (Copernicus DEM GLO-30)",
+      "url": "https://mapterhorn.com/attribution/",
+      "author": "DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+      "license": "Copernicus full, free and open licence"
+    },
+    {
+      "title": "OpenStreetMap relation/8706182, way/626140250, way/626138763, way/44948355",
+      "url": "https://www.openstreetmap.org/relation/8706182",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/cpt-cape-town-stadium.glb",

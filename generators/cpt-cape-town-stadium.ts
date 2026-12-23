@@ -127,9 +127,15 @@
  * itself as a mound that stood in the open bowl and buried the lower tier.
  * To keep six materials the white rim, tension ring and roof ceiling now
  * share the membrane's swatch (one silver-white between the two, both
- * floodlit as before). Still buried by up to about 3 m on the map (the
- * south stair's foot, the pitch's east edge): the z12 ground is uneven and
- * the map sets y = 0 on the lowest ground under the model.
+ * floodlit as before).
+ * Corrected in December 2026: the whole stadium stood about 4 m too low. The
+ * map puts y = 0 on the lowest ground at the podium's foot (12.2 m above
+ * the sea, on the north side), but the pitch is not sunk (see Elevation), and
+ * the ground filled in from round the podium (mean 14 to 16 m) lies at about
+ * 16 m there. So the generator lifts everything by LIFT
+ * = 4 m and the podium's walls run on down to y = 0; heights in this header
+ * count from the field. (A catalog elevation above 0 would switch off the
+ * map's filling of the ground.) Heights on the z12 ground are good to +-1 m.
  * Doubts: the height of the roof's inner edge (see Heights); the podium's height
  * and its northern and eastern extent; the clear ring is drawn darker than
  * the fritted roof (it reads darker from low angles, lighter from high
@@ -160,12 +166,8 @@
  * facade: none seen (q2 shows only sponsor boards at the gates).
  * MEASURED: rim, opening, rings (p10, in6); tier fronts and heights (in6,
  * p3; +-1.5 m, the two photos differ by up to 2 m, the mean is drawn).
- * NOT AS MEASURED, for the map's sake: the map's ground (z12) stands about
- * 3 m over the model's zero in the bowl, so the front row is at 4.3 m, not
- * 1.8 m (in6), with the lower tier flatter to match; the tops of the
- * colonnade's openings are at 5.25 m and the gates and pylons at the stair
- * grow eastward with the ground; the colonnade stops at compass 256 (it
- * goes on to 277), as the drawn ground stands over the deck there.
+ * On the west the ground rises to about 3 m over the podium's foot and covers
+ * the lower part of the colonnade there (compass 256 to 277).
  * ESTIMATED OR ASSUMED: the gap in the WEST side (seen only in the east;
  * taken from the published text and symmetry), the north-west tunnel, tier
  * depths, number of lamps (three a bay; four or five in p3), the arched
@@ -231,6 +233,19 @@ const RF = (phi: number) => se(phi, 46.6, 73.7, 3.2) // arena floor: the OSM inn
 const H = (phi: number) => 38.5 + 11.5 * Math.cos(phi) ** 2
 /** Height of the roof's inner edge (the tension ring). */
 const HI = (phi: number) => 41.3 + 1.7 * Math.cos(phi) ** 2
+
+/** The field's level over the lowest ground at the podium's foot (see Terrain in the header). */
+const LIFT = 4
+/** The detail's feet touch lower ground (the gates at the stair), so the map sets it 0.2 to 0.5 m deeper: lifted that much more, both stand at one height. */
+const LIFT_DETAIL = 4.4
+/** Raise a finished model; what stands at z = 0 is a wall's foot and stays there, so walls run down to the ground. */
+function lifted<T extends { part: Part; material: object }>(slots: T[], by = LIFT): T[] {
+  return slots.map(({ part, material, ...rest }) => {
+    for (let i = 1; i < part.pos.length; i += 3) if (part.pos[i] !== 0) part.pos[i] += by
+    const light = (material as { floodlight?: (p: V3, n: V3) => number }).floodlight
+    return { ...rest, part, material: light ? { ...material, floodlight: (p: V3, n: V3) => light([p[0], p[1], p[2] - by], n) } : material } as T
+  })
+}
 
 const Z_POD = 6 // podium (plateau) deck
 const Z_LOBBY = 9.5 // top of the recessed glazed base under the membrane
@@ -328,14 +343,17 @@ function build() {
   // p10): from the deck edge down 30 m outwards, between compass 169 and 194.
   {
     const f0 = polar(194), f1 = polar(169), NS = 5, RUN = 30
-    const top = (f: number): V3 => at(f, RP(f), Z_POD), foot = (f: number): V3 => at(f, RP(f) + RUN, 0)
+    const top = (f: number): V3 => at(f, RP(f), Z_POD), foot = (f: number): V3 => at(f, RP(f) + RUN, 0.01), down = (f: number): V3 => at(f, RP(f) + RUN, 0) // 1 cm up: lifted with the stair, its wall runs down
     for (let k = 0; k < NS; k++) {
       const a = f0 + ((f1 - f0) * k) / NS, b = f0 + ((f1 - f0) * (k + 1)) / NS
       face(podium, [top(a), foot(a), foot(b), top(b)], [0, 0, 1])
+      face(podium, [foot(a), down(a), down(b), foot(b)], [Math.cos(a), Math.sin(a), 0])
+      face(podium, [at(a, RP(a) - BEV - 1, Z_POD), top(a), top(b), at(b, RP(b) - BEV - 1, Z_POD)], [0, 0, 1]) // over the deck's bevel, and under its curved edge
     }
     for (const [f, s] of [[f0, -1], [f1, 1]] as [number, number][]) {
       const t: V3 = [-Math.sin(f) * s, Math.cos(f) * s, 0]
-      face(podium, [top(f), foot(f), at(f, RP(f), 0)], t)
+      face(podium, [top(f), foot(f), down(f), at(f, RP(f), 0)], t)
+      face(podium, [top(f), at(f, RP(f) - BEV - 1, Z_POD), at(f, RP(f) - BEV - 1, Z_POD - 1), at(f, RP(f), Z_POD - 1)], t) // and into the bevel
     }
   }
   // The colonnade of parking openings along the south-west and west edge
@@ -604,9 +622,8 @@ function buildDetail() {
     for (let i = 0; i < NS; i++) if (use(i)) lay(typeof p === 'function' ? p(i) : p, [S(i, d0, z0), S(i + 1, d0, z0), S(i + 1, d1, z1), S(i, d1, z1)], d0, dir === 'up' ? UP3 : dir === 'down' ? DN3 : [IN3(i), IN3(i + 1), IN3(i + 1), IN3(i)], cut)
   }
   const all = () => true, solid = (i: number) => !inGap(i)
-  // lower tier, walkway, dark concourse. The front row is raised from 1.8 m
-  // (in6) to 4.3 m: the map's ground stands some 3 m over the model's zero here.
-  const LF = 4.3
+  // lower tier, walkway, dark concourse. The front row is at 1.8 m (in6).
+  const LF = 1.8
   ring(mem, 0, 0, 0, LF, 'in', all, tunnels)
   tier(0, 0, LF, () => 17, () => 9.6, 6, all, tunnels)
   ring(dark, 17, 9.6, 20, 9.6, 'up'); ring(dark, 20, 9.6, 20, 11.2, 'in')
@@ -668,10 +685,10 @@ function buildDetail() {
     const along = (d: number, w = 0) => { for (let i = 0; i < NS; i++) { const a = S(i, d, 0), b = S(i + 1, d, 0), x = dot(a, u) - w, y = dot(b, u) - w; if (x * y <= 0 && dot(a, v) > 0) { const f = x / (x - y); return dot(mix3(a, b, f), v) } } return 0 }
     const r0 = Math.min(along(0), along(0, 2.9), along(0, -2.9)) - 0.3, r1 = along(TUN) + 0.9, zt = LF + ((9.6 - LF) * TUN) / 17 + 1.6, p = (r: number, w: number, z: number): V3 => [v[0] * r + u[0] * w, v[1] * r + u[1] * w, z]
     quadN(seats, p(r0, -2.47, 0.4), p(r1, -2.47, 0.4), p(r1, 2.47, 0.4), p(r0, 2.47, 0.4), UP3)
-    quadN(seats, p(r0, -2.47, 0), p(r0, 2.47, 0), p(r0, 2.47, 0.4), p(r0, -2.47, 0.4), [-v[0], -v[1], 0])
+    quadN(seats, p(r0, -2.45, 0), p(r0, 2.45, 0), p(r0, 2.45, 0.4), p(r0, -2.45, 0.4), [-v[0], -v[1], 0])
     quadN(dark, p(r1 - 1.1, -2.6, 0), p(r1 - 1.1, 2.6, 0), p(r1 - 1.1, 2.6, zt - 1.3), p(r1 - 1.1, -2.6, zt - 1.3), [-v[0], -v[1], 0])
     boxUV(mem, p(r1 + 0.3, 0, 0), u, v, 2.95, 1.7, zt - 1.4, zt)
-    for (const w of [-1, 1]) { const sec = (r: number, z: number): V3[] => [p(r, w * 2.45, 0), p(r, w * 2.9, 0), p(r, w * 2.9, z), p(r, w * 2.45, z)]; bar4(mem, sec(r0, LF + 0.9), sec(r1 + 1.6, zt + 0.05)) }
+    for (const w of [-1, 1]) { const sec = (r: number, z: number): V3[] => [p(r, w * 2.45, 0), p(r, w * 2.9, 0), p(r, w * 2.9, z), p(r, w * 2.45, z)]; bar4(mem, sec(r0, LF + 1.5), sec(r1 + 1.6, zt + 1.1)) }
   }
 
   // --- The pitch fan, as in the low model (for the map's terrain).
@@ -690,12 +707,12 @@ function buildDetail() {
       quadN(mem, pq(k, a, Z_DECK + 1), pq(l, b, Z_DECK + 1), pq(l, b - 0.35, Z_DECK + 1), pq(k, a - 0.35, Z_DECK + 1), UP3)
       quadN(mem, pq(k, a - 0.35, Z_DECK), pq(l, b - 0.35, Z_DECK), pq(l, b - 0.35, Z_DECK + 1), pq(k, a - 0.35, Z_DECK + 1), [-o0[0], -o0[1], 0], [-o1[0], -o1[1], 0])
     }
-    // The colonnade (p10) runs on to compass 277, but the map's ground stands over the deck there.
-    if (!span(k, 201, 256)) { quadN(seats, pq(k, a, 0), pq(l, b, 0), pq(l, b, Z_DECK), pq(k, a, Z_DECK), o0, o1); continue }
-    const w = (s: number, z: number, back = 0): V3 => { const q = plus(mix3(pq(k, a, 0), pq(l, b, 0), s), om, -back); return [q[0], q[1], z] }, sd = nrm3(plus(w(1, 0), w(0, 0), -1)), s0 = 0.1, s1 = 0.9, zb = 5.25 // tops as high as the deck allows: up to 3 m of them lie under the map's ground
+    if (!span(k, 201, 277)) { quadN(seats, pq(k, a, 0), pq(l, b, 0), pq(l, b, Z_DECK), pq(k, a, Z_DECK), o0, o1); continue }
+    const w = (s: number, z: number, back = 0): V3 => { const q = plus(mix3(pq(k, a, 0), pq(l, b, 0), s), om, -back); return [q[0], q[1], z] }, sd = nrm3(plus(w(1, 0), w(0, 0), -1)), s0 = 0.1, s1 = 0.9, zb = 4.4
     quadN(seats, w(0, 0), w(s0, 0), w(s0, Z_DECK), w(0, Z_DECK), om); quadN(seats, w(s1, 0), w(1, 0), w(1, Z_DECK), w(s1, Z_DECK), om); quadN(seats, w(s0, zb), w(s1, zb), w(s1, Z_DECK), w(s0, Z_DECK), om)
-    quadN(dark, w(s0, 0, 4), w(s1, 0, 4), w(s1, 4.35, 4), w(s0, 4.35, 4), om); quadN(win, w(s0, 4.35, 4), w(s1, 4.35, 4), w(s1, zb, 4), w(s0, zb, 4), om)
+    quadN(dark, w(s0, 0, 4), w(s1, 0, 4), w(s1, 3.6, 4), w(s0, 3.6, 4), om); quadN(win, w(s0, 3.6, 4), w(s1, 3.6, 4), w(s1, zb, 4), w(s0, zb, 4), om)
     quadN(dark, w(s0, zb), w(s1, zb), w(s1, zb, 4), w(s0, zb, 4), DN3); quadN(dark, w(s0, 0.05), w(s1, 0.05), w(s1, 0.05, 4), w(s0, 0.05, 4), UP3)
+    quadN(seats, w(s0, 0), w(s1, 0), w(s1, 0.05), w(s0, 0.05), om) // the wall under the bay's floor, down to the ground
     quadN(seats, w(s0, 0), w(s0, 0, 4), w(s0, zb, 4), w(s0, zb), sd); quadN(seats, w(s1, 0), w(s1, 0, 4), w(s1, zb, 4), w(s1, zb), [-sd[0], -sd[1], 0])
   }
   const ks = Array.from({ length: NP }, (_, k) => k).filter((k) => span(k, 169, 194)), STEP = 12, RUN = 26.2 // ends where the low's stair ends, so both stand at one height on the map
@@ -712,8 +729,7 @@ function buildDetail() {
   const f0 = Q(ks[0]), f1 = Q(ks[ks.length - 1] + 1)
   for (let q = 0; q < 12; q++) {
     const f = f0 + ((f1 - f0) * (q + 0.5)) / 12, v: V3 = [Math.cos(f), Math.sin(f), 0], u: V3 = [-v[1], v[0], 0], c = at(f, RP(f) + RUN + 2.6, 0)
-    const g = Math.max(0.5, 0.5 + 0.052 * (c[0] - 4)) // the map's ground rises eastward here; gates and pylons rise with it
-    boxUV(mem, c, u, v, 0.45, 0.45, 0, 4.8 + g); boxUV(dark, plus(c, u, 1.9), u, v, 1.45, 1, 0, 2.3 + g)
+    boxUV(mem, c, u, v, 0.45, 0.45, 0, 5.3); boxUV(dark, plus(c, u, 1.9), u, v, 1.45, 1, 0, 2.8)
   }
 
   // Night (k1): the membrane glows warm, brightest at its foot; the bowl is
@@ -732,6 +748,6 @@ function buildDetail() {
 }
 
 if (import.meta.main) {
-  await save('cpt-cape-town-stadium', 'Cape Town Stadium', [-33.9034476, 18.4111472], BEARING, build(), 5000)
-  await writeModel('cpt-cape-town-stadium.detail.glb', 'Cape Town Stadium', buildDetail() as Slot[], { anchor: [18.4111472, -33.9034476], bearing: BEARING }, 40_000, 1_500_000)
+  await save('cpt-cape-town-stadium', 'Cape Town Stadium', [-33.9034476, 18.4111472], BEARING, lifted(build()), 5000)
+  await writeModel('cpt-cape-town-stadium.detail.glb', 'Cape Town Stadium', lifted(buildDetail() as Slot[], LIFT_DETAIL), { anchor: [18.4111472, -33.9034476], bearing: BEARING }, 40_000, 1_500_000)
 }
