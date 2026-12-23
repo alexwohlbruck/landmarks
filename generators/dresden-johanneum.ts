@@ -16,8 +16,8 @@
  * Augustusstrasse and Stallhof sides (from oblique photos), portal depths. Invented: the ground floor of the west
  * side (built like the east side; an aerial photo shows only its upper floors) and the north-west wing's end and court
  * face (blind like the north-east wing's, which a photo shows); what stands in the hall is not modelled.
- * The roof has no dormers. Night: no photo shows the lit fronts whole, so the windows stay dark and front and stair
- * take a weak wash (one night photo shows a lit sliver). Simplified: reliefs, coats of arms and garlands are masses
+ * The roof has no dormers. Night: no photo shows the lit fronts whole, so the windows glow, as STYLE.md has it, and front and
+ * stair take a weak wash (one night photo shows a lit sliver). Simplified: reliefs, coats of arms and garlands are masses
  * of the right size and place; banners, lamps, the stair's iron gates and the lettering's words are left out.
  * Seam: the north end of the north-east wing is the plain wall where dresden-residenzschloss begins.
  */
@@ -373,7 +373,8 @@ export function build(detail: boolean) {
       run(R, [pt(F, 0, 0), pt(F, F.L, 0)], [[0, ez - 0.35], [0.22, ez - 0.2], [0.22, ez + 0.1], [-0.1, ez + 0.13], [-0.12, ez - 0.2]])
     })
     const e = 16.3, m0: V3 = [0.2, -7.0, 17.35], m1: V3 = [0.2, 12.8, 17.35], w = (p: XY): V3 => [p[0], p[1], e]
-    poly(G, [w(h[3]), w(h[4]), m1, m0], up); poly(G, [w(h[5]), w(h[0]), m0, m1], up); poly(G, [w(h[1]), w(h[2]), m0], up); poly(G, [w(h[2]), w(h[3]), m0], up); poly(G, [w(h[0]), w(h[1]), m0], up)
+    // the hall's glass roof stays dark at night, so it is not in the windows' material
+    poly(D, [w(h[3]), w(h[4]), m1, m0], up); poly(D, [w(h[5]), w(h[0]), m0, m1], up); poly(D, [w(h[1]), w(h[2]), m0], up); poly(D, [w(h[2]), w(h[3]), m0], up); poly(D, [w(h[0]), w(h[1]), m0], up)
     if (hi) { limb(R, m0, m1, 0.12, 0.12, 4); for (let i = 0; i <= 12; i++) { const y = -7.0 + (19.7 * i) / 12; limb(R, [-5.8, y, e + 0.05], [0.2, y, 17.38], 0.06, 0.06, 3); limb(R, [6.2, y, e + 0.05], [0.2, y, 17.38], 0.06, 0.06, 3) } }
   }
   return { P, S, D, R, G, B }
@@ -389,7 +390,7 @@ if (import.meta.main) {
       { part: m.S, material: { ...finish('sandstone', 0xbfae8e), floodlight: flood(0.6) } },
       { part: m.D, material: finish('sandstone-black', 0x6f665a) },
       { part: m.R, material: finish('zinc-roof', 0xb4b5af) },
-      { part: m.G, material: { ...PALETTE.window, name: 'glass' } },
+      { part: m.G, material: PALETTE.window },
       { part: m.B, material: finish('oak-door', 0x7d5637) },
     ])
   }
