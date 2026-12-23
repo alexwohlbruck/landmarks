@@ -27,22 +27,22 @@
  * of travel to Rügen (southeast).
  *
  * Plan. The axis is OSM's road (ways 29315157 and 241169598), because that is
- * where the map draws the road the model carries. The orthophoto and the
- * surface model agree with each other and with it to 0.5 m from the pylon to
- * Altefähr, but show the real deck up to 6.9 m northwest of it in the curve
- * (s = 60..750). OSM's outline has the same shift. When OSM's way is redrawn,
- * AXIS here has to follow.
+ * where the map draws the road the model carries. In the curve (s = 0..750)
+ * OSM had it up to 7.4 m southeast of the real deck; the axis here is the
+ * corrected line, on the deck's middle in the surface model and the
+ * orthophoto to 0.35 m, as corrected in OSM changeset 193710406. On it the two
+ * mainland viaducts measure 328.3 and 317.5 m, against 327.5 and 317 published.
  *
  * Roadway heights (ROAD): measured, metres above DHHN2016, which is what the
  * map's terrain uses here and within a few centimetres of EGM96's zero: 9.6 m
- * at the south abutment, 45.9 m at the crest (s = 985), 8.6 m at the north one.
+ * at the south abutment, 45.8 m at the crest (s = 987), 8.6 m at the north one.
  * The same readings are in catalog/roadways/stralsund-ruegen-bridge.json.
  * y = 0 is the water of the Strelasund.
  *
  * Sources:
  * - © GeoBasis-DE/M-V (CC BY 4.0): DOM1 surface model, 1 m (road heights, rms
  *   3 cm off the profile; the deck's 16 m width; the cheeks, 3.1 m over the
- *   road at s = 641 and 1224); DGM (the ground under every pier); orthophoto,
+ *   road at s = 643 and 1226); DGM (the ground under every pier); orthophoto,
  *   0.2 m (expansion joints, sign gantries, stay anchors, pier shadows).
  * - OSM: the axis; outlines way/1251128364, 1251128369, 696903103; pylon parts
  *   way/697273397..697273402 (legs 3.1 m thick, a pier 4.3 m by 22 m).
@@ -61,13 +61,13 @@
  *   Pfeiler, 1, 2 (2007-03-12)" (CC BY-SA 2.5; the piers in the Strelasund);
  *   "Rügendamm - panoramio (4)" (CC BY-SA 3.0; the cheeks from the road).
  *
- * Measured from photos: the first Y pier at s = 425, by resecting the panoramio
+ * Measured from photos: the first Y pier at s = 424, by resecting the panoramio
  * photo against the pylon, a gantry and the pier at the joint.
  * Estimated: the box's depth (3.5 m) and the viaducts' (2.1, 3.5, 3.3 m); the
  * columns' sizes; equal spans within the 532 and 539 m viaducts (two pier
  * shadows at 53 m from the joint and from each other bear this out) and within
- * the first one; the piers at s = 544 and 593.
- * Doubts: no photo shows the piers of the first viaduct (s = 0..328) clearly:
+ * the first one; the piers at s = 545 and 594.
+ * Doubts: no photo shows the piers of the first viaduct (s = 0..326) clearly:
  * they are plain pairs of columns under its two webs. The abutments are plain
  * walls. The road's crossfall (1 to 2 %) is left out, as the map draws it flat.
  *
@@ -82,21 +82,21 @@ import { finish, PALETTE } from './palette'
 export const ANCHOR: [number, number] = [13.1098638, 54.3077084]
 
 /** OSM's road, south to north: way/166260495's start, then 29315157 and 241169598. */
-const AXIS: [number, number][] = [[13.1011508, 54.3012555], [13.1017881, 54.3015299], [13.1020989, 54.3016766], [13.1022503, 54.3017582], [13.1023866, 54.3018361], [13.1025879, 54.3019654], [13.1027474, 54.3020722], [13.1029098, 54.302189], [13.103055, 54.3023034], [13.1031838, 54.302413], [13.1032805, 54.3025045], [13.103389, 54.3026144], [13.1034804, 54.3027118], [13.1035876, 54.3028314], [13.1036799, 54.3029498], [13.1037793, 54.303082], [13.103853, 54.3031955], [13.1039707, 54.3034056], [13.1040316, 54.3035353], [13.1041914, 54.3038954], [13.1043405, 54.3042543], [13.1044427, 54.3044703], [13.1046009, 54.304742], [13.1047762, 54.3049829], [13.104981, 54.3052167], [13.1051927, 54.3054176], [13.1053669, 54.3055585], [13.1055975, 54.305722], [13.105811, 54.3058641], [13.106123, 54.3060455], [13.1064425, 54.3062076], [13.1067108, 54.3063328], [13.1084811, 54.3071202], [13.1088516, 54.3072794], [13.111517, 54.3084092], [13.1118855, 54.3085623], [13.1123945, 54.3087757], [13.1130719, 54.3090648], [13.1143619, 54.3096194], [13.1147012, 54.3097747], [13.115274, 54.3100492], [13.1324024, 54.3191885], [13.1328826, 54.3194442]]
+const AXIS: [number, number][] = [[13.1011508, 54.3012555], [13.1017881, 54.3015299], [13.1020873, 54.3016845], [13.1022339, 54.3017683], [13.1023678, 54.3018467], [13.1025661, 54.3019768], [13.1027222, 54.3020846], [13.1028794, 54.3022028], [13.103019, 54.3023184], [13.103143, 54.3024286], [13.1032362, 54.30252], [13.1033415, 54.3026301], [13.1034295, 54.3027278], [13.1035311, 54.3028476], [13.103617, 54.3029663], [13.103709, 54.3030988], [13.1037764, 54.3032113], [13.1038859, 54.3034205], [13.1039425, 54.3035492], [13.1040922, 54.30391], [13.1042357, 54.3042702], [13.1043366, 54.3044894], [13.1044952, 54.3047656], [13.1046769, 54.3050101], [13.1048885, 54.3052471], [13.105107, 54.3054511], [13.1052877, 54.3055943], [13.1055253, 54.3057579], [13.1057476, 54.305899], [13.1060732, 54.3060768], [13.1064049, 54.306234], [13.1066806, 54.3063555], [13.1084811, 54.3071202], [13.1088516, 54.3072794], [13.111517, 54.3084092], [13.1118855, 54.3085623], [13.1123945, 54.3087757], [13.1130719, 54.3090648], [13.1143619, 54.3096194], [13.1147012, 54.3097747], [13.115274, 54.3100492], [13.1324024, 54.3191885], [13.1328826, 54.3194442]]
 
 /** The road's height every 30 m from s = -10, metres above the water. */
-const ROAD = [9.38, 10.62, 11.8, 12.97, 14.16, 15.37, 16.56, 17.76, 18.95, 20.13, 21.34, 22.56, 23.8, 25.04, 26.2, 27.45, 28.69, 29.92, 31.14, 32.35, 33.58, 34.81, 35.99, 37.17, 38.35, 39.55, 40.77, 41.99, 43.15, 44.11, 44.86, 45.31, 45.68, 45.85, 45.82, 45.57, 45.11, 44.41, 43.53, 42.46, 41.26, 40.1, 38.88, 37.68, 36.47, 35.28, 34.09, 32.87, 31.63, 30.43, 29.23, 28.03, 26.85, 25.64, 24.44, 23.24, 22.04, 20.88, 19.76, 18.89, 18.07, 17.24, 16.54, 15.97, 15.44, 15.01, 14.68, 14.42, 14.2, 13.98, 13.77, 13.56, 13.35, 13.13, 12.94, 12.74, 12.54, 12.35, 12.1, 11.89, 11.68, 11.47, 11.27, 11.06, 10.84, 10.61, 10.43, 10.19, 10.0, 9.83, 9.6, 9.38, 9.16, 8.95, 8.71]
+const ROAD = [9.42, 10.63, 11.81, 12.99, 14.19, 15.4, 16.59, 17.8, 19.0, 20.2, 21.42, 22.65, 23.9, 25.11, 26.28, 27.49, 28.71, 29.91, 31.11, 32.3, 33.51, 34.71, 35.9, 37.08, 38.27, 39.46, 40.68, 41.89, 43.08, 44.06, 44.79, 45.27, 45.66, 45.84, 45.84, 45.6, 45.15, 44.47, 43.6, 42.54, 41.35, 40.18, 38.97, 37.76, 36.57, 35.38, 34.18, 32.97, 31.73, 30.52, 29.32, 28.12, 26.94, 25.73, 24.53, 23.33, 22.13, 20.97, 19.83, 18.95, 18.13, 17.3, 16.59, 16.0, 15.48, 15.05, 14.69, 14.44, 14.22, 13.99, 13.79, 13.58, 13.36, 13.14, 12.95, 12.77, 12.55, 12.36, 12.12, 11.9, 11.7, 11.48, 11.28, 11.07, 10.85, 10.63, 10.44, 10.2, 10.01, 9.84, 9.62, 9.4, 9.18, 8.97, 8.72]
 /** The ground (DGM) every 25 m from s = 0, metres above the water. */
-const GROUND = [5.6, 5.9, 4.5, 3.9, 3.5, 2.9, 2.6, 2.5, 2.4, 2.4, 2.3, 2.4, 2.7, 2.8, 2.6, 2.9, 3.1, 3.1, 3.2, 2.9, 3.0, 2.6, 2.7, 3.0, 3.6, 4.1, 3.7, 3.9, 3.5, 3.6, 3.1, 2.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.6, 0, 0, 1.8, 1.9, 2.3, 2.8, 2.9, 3.1, 3.1, 2.9, 2.6, 2.8, 2.6, 3.9, 4.5, 2.4, 2.5, 2.5, 2.2, 2.2, 2.2, 2.2, 2.3, 2.2, 2.4, 2.1, 1.6, 1.4, 1.4]
+const GROUND = [6.0, 5.9, 4.5, 3.9, 3.5, 2.9, 2.7, 2.6, 2.5, 2.4, 2.3, 2.5, 2.7, 2.9, 2.7, 2.9, 3.1, 3.1, 3.2, 2.9, 3.1, 2.7, 2.7, 3.0, 3.6, 4.1, 3.9, 3.9, 3.6, 3.7, 3.1, 2.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.7, 0, 0, 1.8, 1.9, 2.3, 2.7, 2.9, 3.1, 3.2, 3.0, 2.6, 2.8, 2.6, 3.8, 4.9, 2.5, 2.5, 2.5, 2.2, 2.1, 2.2, 2.2, 2.3, 2.2, 2.4, 2.1, 1.7, 1.5, 1.4]
 
 const table = (v: number[], from: number, step: number) => (s: number) => {
   const f = Math.min(Math.max((s - from) / step, 0), v.length - 1.0001), i = Math.floor(f)
   return v[i] + (v[i + 1] - v[i]) * (f - i)
 }
-export const road = (s: number) => s > 2810 ? 8.71 - (s - 2810) * 0.0065 : table(ROAD, -10, 30)(s)
+export const road = (s: number) => s > 2810 ? 8.72 - (s - 2810) * 0.0065 : table(ROAD, -10, 30)(s)
 const ground = (s: number) => s > 1840 ? 0 : table(GROUND, 0, 25)(s)
-/** Where a pier's shaft ends: on the ground; the one at s = 1437 stands on a bank and goes down to its low side. */
-const footing = (s: number) => ground(s) - (Math.abs(s - 1436.8) < 1 ? 0.8 : 0)
+/** Where a pier's shaft ends: on the ground; the one at s = 1439 stands on a bank and goes down to its low side. */
+const footing = (s: number) => ground(s) - (Math.abs(s - 1439) < 1 ? 0.8 : 0)
 
 // ---- The axis ----------------------------------------------------------------
 
@@ -190,8 +190,8 @@ const nosed = (half: number, gap: number, out: number, nose: number, seg: number
 
 // ---- The six bridges --------------------------------------------------------------
 
-const JOINTS = [-2.5, 328, 641, 1224, 1756, 2288, 2829]
-const PYLON = 894.1
+const JOINTS = [-2.5, 325.8, 643.3, 1226.2, 1758.2, 2290.2, 2831.2]
+const PYLON = 896.3
 const EDGE = 8, KERB = 6.2
 /** Under each deck edge; the pale edge beam above is the same on all six. */
 const EDGE_BEAM: Pt[] = [[KERB, -0.3], [KERB, 0.15], [EDGE, 0.15], [EDGE, -0.6], [7.7, -0.6]]
@@ -200,7 +200,7 @@ const SLAB: Pt[] = [[7.7, -0.6], [3.8, -1.1]]
 const BLUE_BOX: Pt[] = [[3.8, -1.1], [3.4, -3.5], [0, -3.5]]
 const STEEL_BOX: Pt[] = [[7.7, -0.6], [7.7, -1.5], [4.3, -3.5], [0, -3.5]]
 const HOLLOW_BOX: Pt[] = [[7.7, -0.6], [4.1, -1.1], [3.5, -3.3], [0, -3.3]]
-const GANTRIES = [160, 377.5, 544, 764, 1055.6, 1331, 1597, 1916, 2235, 2558]
+const GANTRIES = [159.2, 375.6, 545.2, 766.2, 1057.8, 1333.2, 1599.2, 1918.2, 2237.2, 2560.2]
 
 /** Harp anchors: height on the leg, and where the stay meets the deck, from the pylon. */
 const STAYS = Array.from({ length: 8 }, (_, i) => ({ z: 66.5 + 8 * i, side: -(36 + 12.86 * i), main: 44.2 + 16.07 * i }))
@@ -274,21 +274,21 @@ function build(detail: boolean) {
     if (beam) block(concrete, s, -half, half, -gap, gap, z1 - beam, z1)
   }
   for (const s of even(JOINTS[0], JOINTS[1], 10)) pier({ s, half: 0.9, gap: 2.5, out: 4.5, nose: 0.9, soffit: 2.1 })
-  for (const s of [377, 545, 593]) pier({ s, half: 1.6, gap: 1.1, out: 4.1, nose: 1.4, soffit: 3.5, beam: 1.8 })
-  for (const s of [695.6, 767.6, 1092.1, 1164.1]) pier({ s, half: 1.6, gap: 1.5, out: 4.9, nose: 1.5, soffit: 3.5, beam: 1.8, base: 3 })
+  for (const s of [374.9, 545.1, 594.2]) pier({ s, half: 1.6, gap: 1.1, out: 4.1, nose: 1.4, soffit: 3.5, beam: 1.8 })
+  for (const s of [697.8, 769.8, 1094.3, 1166.3]) pier({ s, half: 1.6, gap: 1.5, out: 4.9, nose: 1.5, soffit: 3.5, beam: 1.8, base: 3 })
   for (const s of even(JOINTS[3], JOINTS[4], 10)) pier({ s, half: 1.4, gap: 1.2, out: 4.3, nose: 1.4, soffit: 3.3, base: 2.5 })
   for (const s of even(JOINTS[4], JOINTS[5], 10)) pier({ s, half: 1.15, gap: 1.2, out: 4.2, nose: 1.2, soffit: 3.3, base: 2.6 })
   for (const s of even(JOINTS[5], JOINTS[6], 10)) pier({ s, half: 0.95, gap: 1.2, out: 4.1, nose: 1.1, soffit: 3.3, base: 2.6 })
-  for (const s of [1756, 2288]) pier({ s, half: 1.85, gap: 1.2, out: 4.3, nose: 1.3, soffit: 3.3, base: 2.6 })
+  for (const s of [JOINTS[4], JOINTS[5]]) pier({ s, half: 1.85, gap: 1.2, out: 4.3, nose: 1.3, soffit: 3.3, base: 2.6 })
 
   // The joint of the two mainland viaducts: its columns rise past the webs to the slab.
   {
-    const s = 328, z = road(s)
+    const s = JOINTS[1], z = road(s)
     pier({ s, half: 2, gap: 2.2, out: 6.9, nose: 1.6, soffit: 3.5, beam: 2.2 })
     for (const m of [1, -1]) shaft(concrete, s, nosed(2, 5.1, 6.9, 1.6, SEG, m), z - 3.5, z - 0.75, { top: true })
   }
   // Both ends of the main bridge: cheeks beside the road, highest at the road and falling away.
-  for (const s of [641, 1224]) {
+  for (const s of [JOINTS[2], JOINTS[3]]) {
     const z = road(s)
     pier({ s, half: 2.2, gap: 3.2, out: 11, nose: 2.6, soffit: 3.5, beam: 3.6, base: 3 })
     for (const m of [1, -1]) {
@@ -299,7 +299,7 @@ function build(detail: boolean) {
     }
   }
   // Y piers: one shaft, and four blue struts that take the box on either side of it.
-  for (const s of [425, 497]) {
+  for (const s of [424, 496]) {
     const z = road(s) - 3.5, head = z - 6.8, ring: Ring = [...nosed(1.7, 0, 3.5, 1.5, SEG, 1).slice(1, -1), ...nosed(1.7, 0, 3.5, 1.5, SEG, -1).slice(1, -1).reverse()]
     shaft(concrete, s, ring, footing(s), head, { top: true })
     for (const m of [1, -1]) for (const e of [1, -1])
