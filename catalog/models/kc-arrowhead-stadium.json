@@ -23,6 +23,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -67,8 +79,46 @@
       "url": "https://commons.wikimedia.org/wiki/File:Netherlands_vs_Tunisia_-_2026_FIFA_World_Cup,_Kansas_City.jpg",
       "author": "CNC33",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Arrowhead Stadium (Kansas City).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(Kansas_City).jpg",
+      "author": "Quintin Soloviev",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "KC-135 performs flyover at Kansas City Chiefs game (7579866).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:KC-135_performs_flyover_at_Kansas_City_Chiefs_game_(7579866).jpg",
+      "author": "Airman 1st Class Brenden Beezley",
+      "license": "Public domain"
+    },
+    {
+      "title": "Arrowhead Stadium (October 27, 2019 - 5).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(October_27,_2019_-_5).jpg",
+      "author": "Kj1595",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arrowhead Stadium (October 27, 2019 - 6).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(October_27,_2019_-_6).jpg",
+      "author": "Kj1595",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arrowhead Stadium (October 27, 2019 - 8).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(October_27,_2019_-_8).jpg",
+      "author": "Kj1595",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arrowhead Stadium logo.svg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_logo.svg",
+      "author": "The Hunt Family; vectorized by Kj1595",
+      "license": "Public domain"
     }
   ],
   "file": "models/kc-arrowhead-stadium.glb",
-  "source": "generators/kc-arrowhead-stadium.ts"
+  "source": "generators/kc-arrowhead-stadium.ts",
+  "detail": "models/kc-arrowhead-stadium.detail.glb",
+  "detailZoom": 16
 }
