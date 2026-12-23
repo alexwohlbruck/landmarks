@@ -21,7 +21,7 @@
  * detail model, 1.6 m in the low one, about 0.35 m in reality) on a closed
  * skin, so the steel frame does not show through; reliefs, wreaths, capitals.
  * Left out: the terrace with its stairs, the red figures, downpipes, vents.
- * No night photo was found, so the windows stay dark.
+ * No night photo was found, so the windows glow, as STYLE.md has it for facade windows.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -247,7 +247,7 @@ if (import.meta.main) for (const detail of [false, true]) {
     { part: m.M, material: finish('metal', 0x989792) },
     { part: m.D, material: finish('metal-dark', 0x3f4244) },
     { part: m.Z, material: finish('zinc', 0x9aa6aa) },
-    { part: m.W, material: { ...PALETTE.window, name: 'glass' } },
+    { part: m.W, material: PALETTE.window },
     { part: m.F, material: finish('frames', 0x7a3c38) },
   ])
 }
