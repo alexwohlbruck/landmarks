@@ -1,0 +1,94 @@
+{
+  "id": "copenhagen-sas-royal-hotel",
+  "file": "models/copenhagen-sas-royal-hotel.glb",
+  "detail": "models/copenhagen-sas-royal-hotel.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-sas-royal-hotel.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "modernist",
+    "high-rise",
+    "curtain-wall",
+    "arne-jacobsen"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "SAS Hotel Royal Copenhagen 2",
+      "url": "https://commons.wikimedia.org/wiki/File:SAS_Hotel_Royal_Copenhagen_2.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SAS Royal Hotel, Copenhagen, 1955-1960",
+      "url": "https://commons.wikimedia.org/wiki/File:SAS_Royal_Hotel,_Copenhagen,_1955-1960.jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 223",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_223.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Movia bus line 26 on Vesterbrogade",
+      "url": "https://commons.wikimedia.org/wiki/File:Movia_bus_line_26_on_Vesterbrogade.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SAS Royal Hotel, Copenhagen (1961)",
+      "url": "https://commons.wikimedia.org/wiki/File:SAS_Royal_Hotel,_Copenhagen_(1961).jpg",
+      "author": "SAS Scandinavian Airlines",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 526",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_526.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Radisson Collection Hotel, Royal Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Radisson_Collection_Hotel,_Royal_Copenhagen.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Curtain Wall SAS Royal Hotel",
+      "url": "https://commons.wikimedia.org/wiki/File:Curtain_Wall_SAS_Royal_Hotel.jpg",
+      "author": "Lisa Risager from Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bernstorffsgade (37189826354)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bernstorffsgade_(37189826354).jpg",
+      "author": "Jorge Láscar from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen sas hotel IMG 5658",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_sas_hotel_IMG_5658.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}
