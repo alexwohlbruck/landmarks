@@ -28,7 +28,8 @@
 import { writeFileSync } from 'node:fs'
 import { archFrame, archLine, archPanel, at, bar, bar4, block, ring, sphere, turned, wall, type P2, type Wall } from './copenhagen-vor-frelsers-kirke'
 import { Pen, strokes, type Pt } from './lettering'
-import { Part, writeGlb, type V3 } from './mesh'
+import { Part, type V3 } from './mesh'
+import { writeClosed } from './copenhagen-backs'
 import { finish, PALETTE } from './palette'
 
 class Kit {
@@ -493,10 +494,10 @@ function build(fine: boolean) {
   const k = new Kit(fine)
   tower(k); nave(k)
   for (const p of [k.brick, k.stone, k.tile, k.patina, k.green, k.window]) for (let i = 0; i < p.pos.length; i += 3) { p.pos[i] -= ANCHOR[0]; p.pos[i + 2] += ANCHOR[1] }
-  return writeGlb('copenhagen-rundetaarn', [
+  return writeClosed('copenhagen-rundetaarn', [
     { part: k.brick, material: BRICK }, { part: k.stone, material: STONE }, { part: k.tile, material: TILE },
     { part: k.patina, material: PATINA }, { part: k.green, material: GREEN }, { part: k.window, material: PALETTE.window },
-  ])
+  ], {}, fine)
 }
 if (import.meta.main) {
   const dir = `${import.meta.dir}/../models/copenhagen-rundetaarn`

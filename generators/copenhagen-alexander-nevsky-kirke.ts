@@ -69,7 +69,8 @@
 // iron gate and fence, the bust of Maria Feodorovna.
 // Doubts: OSM gives the domes 25 and 27 m and the ridge 19 m; the photos put
 // them higher (30.3, 34.4 and about 20.4) and were followed.
-import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { Part, type MaterialSpec, type V3 } from './mesh'
+import { writeClosed } from './copenhagen-backs'
 import { bandTris, beam as bar, box, flat, lathe, planar, report, type XY } from './sf-de-young'
 import { PALETTE, finish } from './palette'
 
@@ -520,7 +521,7 @@ if (import.meta.main) for (const detail of [false, true]) {
   const parts = build(detail)
   if (process.env.PARTS) console.log(parts.map((q) => `${q.material.name}:${q.part.triangles}`).join(' '))
   const name = 'Alexander Nevsky Church, Copenhagen'
-  const glb = writeGlb(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor' })
+  const glb = writeClosed(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor' }, detail)
   const tris = detail ? parts.reduce((n, q) => n + q.part.triangles, 0) : report(name, parts, glb, process.env.PARTS ? 1e6 : 6500)
   if (detail && (tris > 40000 || glb.length > 1.5e6)) throw new Error(`detail over budget: ${tris} ${glb.length}`)
   const out = new URL(`../models/${ID}${detail ? '.detail' : ''}.glb`, import.meta.url).pathname

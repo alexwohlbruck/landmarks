@@ -61,7 +61,8 @@
  * scaffolded in September 2026; the model shows it without.
  */
 import { writeFileSync } from 'node:fs'
-import { Part, writeGlb, type V3 } from './mesh'
+import { Part, type V3 } from './mesh'
+import { writeClosed } from './copenhagen-backs'
 import { finish, PALETTE } from './palette'
 
 export type P2 = [number, number]
@@ -626,14 +627,14 @@ const lit = (p: V3) => (p[2] > 46 ? 0.8 : 0)
 function build(fine: boolean) {
   const k = new Kit(fine)
   body(k); tower(k); spiral(k)
-  return writeGlb('copenhagen-vor-frelsers-kirke', [
+  return writeClosed('copenhagen-vor-frelsers-kirke', [
     { part: k.brick, material: BRICK },
     { part: k.trim, material: PALETTE.trim },
     { part: k.tile, material: TILE },
     { part: k.spire, material: { ...SPIRE, floodlight: lit } },
     { part: k.gold, material: { ...GOLD, floodlight: lit } },
     { part: k.window, material: PALETTE.window },
-  ])
+  ], {}, fine)
 }
 if (import.meta.main) {
   const dir = `${import.meta.dir}/../models/copenhagen-vor-frelsers-kirke`

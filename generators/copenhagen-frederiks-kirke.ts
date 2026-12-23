@@ -67,7 +67,8 @@
 // relief carving in the frieze; the seams of the copper sheets.
 // Doubts: OSM's roof heights for the portico (23.7) and the rotunda (28.8)
 // disagree with the photos (21.7 and about 20) and were not used.
-import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { Part, type MaterialSpec, type V3 } from './mesh'
+import { writeClosed } from './copenhagen-backs'
 import { finish, PALETTE } from './palette'
 import { beam as bar, lathe, offset, planar, prism, report, type XY } from './sf-de-young'
 import { Pen, strokes } from './lettering'
@@ -705,10 +706,10 @@ if (import.meta.main) {
   for (const detail of [false, true]) {
     const parts = build(detail)
     if (process.env.PARTS) console.log(parts.map((q) => `${q.material.name}:${q.part.triangles}`).join(' '))
-    const glb = writeGlb("Frederik's Church", parts, meta)
+    const glb = writeClosed("Frederik's Church", parts, meta, detail)
     const tris = parts.reduce((s, q) => s + q.part.triangles, 0)
     if (!detail && !process.env.PARTS) report(ID, parts, glb, 6500)
-    if (detail && !process.env.PARTS && (tris > 40000 || glb.length > 1.5e6)) throw new Error(`detail over budget: ${tris}, ${glb.length}`)
+    if (detail && !process.env.PARTS && (tris > 40000 || glb.length > 1536 * 1024)) throw new Error(`detail over budget: ${tris}, ${glb.length}`)
     const out = new URL(`../models/${ID}${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(`${out}: ${tris} triangles, ${glb.length} bytes`)

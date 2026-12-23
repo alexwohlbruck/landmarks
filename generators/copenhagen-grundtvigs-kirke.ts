@@ -75,7 +75,8 @@
 // the leaded grids (a mullion and a few bars stand for them), the plinth's
 // lunettes under the chancel, the broken tile cap on the south stair (built as
 // the whole one on the north), the housing of Paa Bjerget, which stands apart.
-import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { Part, type MaterialSpec, type V3 } from './mesh'
+import { writeClosed } from './copenhagen-backs'
 import { finish, PALETTE } from './palette'
 import { bandTris, planar, report, type XY } from './sf-de-young'
 
@@ -537,7 +538,7 @@ export function build(detail: boolean) {
 
 if (import.meta.main) for (const detail of [false, true]) {
   const parts = build(detail)
-  const glb = writeGlb(ID, parts, { license: 'CC0-1.0' })
+  const glb = writeClosed(ID, parts, { license: 'CC0-1.0' }, detail)
   const file = `models/${ID}${detail ? '.detail' : ''}.glb`
   await Bun.write(new URL(`../${file}`, import.meta.url), glb)
   const n = detail ? parts.reduce((s, { part }) => s + part.triangles, 0) : report(ID, parts, glb, 6500)

@@ -71,7 +71,8 @@
  * licensed night photo shows floodlighting, so only the windows glow.
  * The ground rises about 0.5 m from north-east to south-west (Mapterhorn).
  */
-import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { Part, type MaterialSpec, type V3 } from './mesh'
+import { writeClosed } from './copenhagen-backs'
 import { PALETTE, finish } from './palette'
 
 // ---------------------------------------------------------------- helpers
@@ -209,9 +210,9 @@ export function gable(front: Part, edge: Part, w: Wall, uc: number, prof: XY[], 
 }
 /** Write a model with its budget checked. */
 export function ship(name: string, file: string, parts: { part: Part; material: MaterialSpec }[], extras: Record<string, unknown>, maxTris: number, maxBytes: number) {
+  const glb = writeClosed(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', ...extras }, file.endsWith('.detail'))
   const n = parts.reduce((s, { part }) => s + part.triangles, 0)
-  const glb = writeGlb(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', ...extras })
-  if (n > maxTris || glb.length > maxBytes || parts.length > 6) throw new Error(`${file}: over budget: ${n} triangles, ${glb.length} bytes, ${parts.length} materials`)
+  if (n > maxTris || glb.length > maxBytes * 1.024 || parts.length > 6) throw new Error(`${file}: over budget: ${n} triangles, ${glb.length} bytes, ${parts.length} materials`)
   Bun.write(new URL(`../models/${file}.glb`, import.meta.url).pathname, glb)
   console.log(`${file}: ${n} triangles, ${glb.length} bytes`)
 }

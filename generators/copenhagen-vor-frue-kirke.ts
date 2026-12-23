@@ -73,7 +73,8 @@
 // Left out: the drawn joints of the lower storey and of the portico's wall, the
 // coffers, the folds of the reliefs (blocks stand for the figures), the choir's
 // downpipes, roof hatches, lamps and the plaque on the west front.
-import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { Part, type MaterialSpec, type V3 } from './mesh'
+import { writeClosed } from './copenhagen-backs'
 import { finish, PALETTE } from './palette'
 import { bandTris, box, lathe, offset, prism, report, splitX, type XY } from './sf-de-young'
 import { at, cut, face, poly, rect, rim, round, type Face } from './copenhagen-grundtvigs-kirke'
@@ -467,7 +468,7 @@ export function build(detail: boolean) {
 
 if (import.meta.main) for (const detail of [false, true]) {
   const parts = build(detail)
-  const glb = writeGlb(ID, parts, { license: 'CC0-1.0' })
+  const glb = writeClosed(ID, parts, { license: 'CC0-1.0' }, detail)
   const file = `models/${ID}${detail ? '.detail' : ''}.glb`
   await Bun.write(new URL(`../${file}`, import.meta.url), glb)
   const n = detail ? parts.reduce((s, { part }) => s + part.triangles, 0) : report(ID, parts, glb, 6500)
