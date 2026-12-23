@@ -82,7 +82,7 @@ function build(detail: boolean) {
       const n = new Wall(r[i], r[i + 1]).n
       for (let k = 0; k < st.length - 1; k++) { const dz = st[k + 1][0] - st[k][0], dd = st[k + 1][1] - st[k][1]; face(p, [L[k][i], L[k][i + 1], L[k + 1][i + 1], L[k + 1][i]], [n[0] * dz, n[1] * dz, -dd]) }
     }
-    for (const [i, s] of [[0, -1], [r.length - 1, 1]]) { const w = new Wall(r[i ? i - 1 : 0], r[i ? i : 1]); for (let k = 1; k < st.length - 1; k++) face(p, [L[0][i], L[k][i], L[k + 1][i]], [w.t[0] * s, w.t[1] * s, 0]) }
+    for (const [i, s] of [[0, -1], [r.length - 1, 1]]) { const w = new Wall(r[i ? i - 1 : 0], r[i ? i : 1]); for (let k = 1; k < st.length - 1; k++) face(p, [L[0][i], L[k][i], L[k + 1][i]], [w.t[0] * s, w.t[1] * s, 0]); if (!st[0][1]) face(p, [L[0][i], L[st.length - 1][i], [r[i][0], r[i][1], st[st.length - 1][0]]], [w.t[0] * s, w.t[1] * s, 0]) }
   }
   /** A round-backed ridge or hip tile line. */
   const cap = (a: V3, b: V3, r = 0.13) => {
@@ -95,19 +95,20 @@ function build(detail: boolean) {
   }
   /** A casement window: `cols` leaves, a transom at 0.56 of the height if `tall`, leaded sill. */
   const window = (w: Wall, u: number, hw: number, z0: number, z1: number, cols = 2, tall = true, d = 0) => {
-    w.box(grey, u - hw, u + hw, z0, z1, d, d + 0.03)
+    const fr = d + (detail ? 0.03 : 0.05), gl = fr + (detail ? 0.03 : 0.05)
+    w.box(grey, u - hw, u + hw, z0, z1, d, fr)
     const f = 0.07, m = 0.05, tr = z0 + (z1 - z0) * 0.57
     const rows = tall ? [[z0 + f, tr - m, 3], [tr + m, z1 - f, 2]] : [[z0 + f, z1 - f, 2]]
     for (let c = 0; c < cols; c++) {
       const a = u - hw + f + (c * (2 * hw - 2 * f)) / cols + (c ? m : 0), b = u - hw + f + ((c + 1) * (2 * hw - 2 * f)) / cols - (c < cols - 1 ? m : 0)
       for (const [r0, r1, k] of rows) {
-        if (!detail) { w.rect(glass, a, b, r0, r1, d + 0.045); continue }
+        if (!detail) { w.rect(glass, a, b, r0, r1, gl); continue }
         const g = 0.015
-        for (let i = 0; i < 2; i++) for (let j = 0; j < k; j++) w.rect(glass, a + ((b - a) * i) / 2 + g, a + ((b - a) * (i + 1)) / 2 - g, r0 + ((r1 - r0) * j) / k + g, r0 + ((r1 - r0) * (j + 1)) / k - g, d + 0.045)
+        for (let i = 0; i < 2; i++) for (let j = 0; j < k; j++) w.rect(glass, a + ((b - a) * i) / 2 + g, a + ((b - a) * (i + 1)) / 2 - g, r0 + ((r1 - r0) * j) / k + g, r0 + ((r1 - r0) * (j + 1)) / k - g, gl)
       }
-      if (detail && c) w.box(grey, a - 2 * m + 0.015, a - 0.015, z0 + f, z1 - f, d + 0.03, d + 0.08)
+      if (detail && c) w.box(grey, a - 2 * m + 0.015, a - 0.015, z0 + f, z1 - f, fr, d + 0.09)
     }
-    if (detail) { if (tall) w.box(grey, u - hw + 0.03, u + hw - 0.03, tr - 0.045, tr + 0.045, d + 0.03, d + 0.085); w.box(dark, u - hw - 0.03, u + hw + 0.03, z0 - 0.06, z0, d, d + 0.09) }
+    if (detail) { if (tall) w.box(grey, u - hw + 0.03, u + hw - 0.03, tr - 0.045, tr + 0.045, fr, d + 0.095); w.box(dark, u - hw - 0.03, u + hw + 0.03, z0 - 0.06, z0, d, d + 0.09) }
   }
 
   // ---- walls
@@ -118,7 +119,7 @@ function build(detail: boolean) {
     for (const q of [[[0, F], [gable.L, F], [gable.L, z], [0, z]], [[0, z], [gable.L, z], [c + 4.2, BRK], [c - 4.2, BRK]], [[c - 4.2, BRK], [c + 4.2, BRK], [c + 2.54, HIP], [c - 2.54, HIP]]] as XY[][]) gable.poly(yellow, q)
   }
   // The verge's foot, between the gable and the eaves moulding.
-  for (const [y, e] of [[N, N + 0.47], [WS, WS - 0.47]]) face(yellow, [[WE, y, EAVE - 0.05], [WE, e, EAVE - 0.05], [WE, y, EAVE + 0.41]], [1, 0, 0])
+  for (const [y, e] of [[N, N + 0.47], [WS, WS - 0.47]]) face(yellow, [[WE, y, EAVE], [WE, e, EAVE], [WE, y, EAVE + 0.41]], [1, 0, 0])
   // Granite footing.
   for (const w of [west, south, north, court, wingS]) w.box(grey, 0, w.L, F, 0.14, 0, 0.05)
   const run: XY[] = [[WE, N], [W, N], [W, S], [E, S], [E, WS], [WE, WS]]
@@ -148,9 +149,9 @@ function build(detail: boolean) {
   window(gable, gable.uy(YW), 0.88, 8.0, 9.85, 3); window(gable, gable.uy(14.58), 0.7, 4.2, 6.22); window(gable, gable.uy(16.6), 0.7, 4.2, 6.22)
   { // The door on the north side, with its light above.
     const u = north.ux(0.95)
-    north.box(grey, u - 0.55, u + 0.55, -0.02, 2.44, 0, 0.05); north.rect(dark, u - 0.45, u + 0.45, 0, 2.02, 0.065); north.rect(glass, u - 0.43, u + 0.43, 2.1, 2.36, 0.065)
+    north.box(grey, u - 0.55, u + 0.55, -0.02, 2.44, 0, 0.05); north.rect(dark, u - 0.45, u + 0.45, 0, 2.02, 0.1); north.rect(glass, u - 0.43, u + 0.43, 2.1, 2.36, 0.1)
     north.box(grey, u - 0.7, u + 0.7, F, 0.0, 0, 0.35)
-    if (detail) { for (const z of [0.25, 0.85, 1.45]) north.box(dark, u - 0.34, u + 0.34, z, z + 0.42, 0.065, 0.085); const l = north.ux(-0.87); north.box(dark, l - 0.03, l + 0.03, 2.62, 2.68, 0, 0.6); north.box(dark, l - 0.13, l + 0.13, 2.2, 2.6, 0.45, 0.72) }
+    if (detail) { for (const z of [0.25, 0.85, 1.45]) north.box(dark, u - 0.34, u + 0.34, z, z + 0.42, 0.1, 0.13); const l = north.ux(-0.87); north.box(dark, l - 0.03, l + 0.03, 2.62, 2.68, 0, 0.6); north.box(dark, l - 0.13, l + 0.13, 2.2, 2.6, 0.45, 0.72) }
   }
 
   // ---- the roof: one ridge along the house, one over the wing, all planes breaking to a flatter foot
@@ -180,17 +181,19 @@ function build(detail: boolean) {
   {
     const c = west.uy(5.5), hw = 4.4, A = 10.14, D = 0.12, y0 = 5.5
     west.poly(yellow, [[c - hw, EAVE], [c + hw, EAVE], [c, A - 0.1]], D)
-    face(dark, [west.at(c - hw, EAVE + 0.02, D), west.at(c + hw, EAVE + 0.02, D), west.at(c + hw, EAVE + 0.02, 0.56), west.at(c - hw, EAVE + 0.02, 0.56)], UP)
-    west.box(white, c - hw, c + hw, 6.62, EAVE + 0.01, 0, 0.52)
+    west.box(dark, c - hw, c + hw, EAVE - 0.03, EAVE + 0.02, D, 0.56)
+    west.box(white, c - hw, c + hw, 6.62, EAVE - 0.03, 0, 0.52)
     for (const s of [1, -1]) {
       west.solid(white, [[c + s * hw, 7.02], [c + s * (hw - 0.72), 7.02], [c, A - 0.52], [c, A]], D, 0.44)
       if (detail) west.solid(white, [[c + s * hw, 7.02], [c + s * (hw - 0.34), 7.02], [c, A - 0.25], [c, A]], 0.44, 0.54)
-      west.solid(dark, [[c + s * (hw + 0.2), 7.02], [c + s * hw, 7.02], [c, A], [c, A + 0.15]], D, 0.6)
+      // The barge board: its front and underside. The roof itself is its top.
+      west.poly(dark, [[c + s * (hw + 0.2), EAVE], [c + s * hw, EAVE], [c, A], [c, A + 0.15]], 0.6)
+      face(dark, [west.at(c + s * hw, EAVE, D), west.at(c, A, D), west.at(c, A, 0.6), west.at(c + s * hw, EAVE, 0.6)], [0, -s * west.t[1], -1])
       const k = (A + 0.15 - EAVE) / (hw + 0.2), y = (z: number) => y0 - s * ((A + 0.15 - z) / k), xz = (z: number) => XR - ((TOP - z) * 5.56) / (TOP - BRK), T = A + 0.15
       const f = W - 0.6, a: V3 = [f, y0, T], b: V3 = [f, y(EAVE), EAVE]
       roof(a, b, [eW, y(EAVE), EAVE], [bW, y(BRK), BRK]); roof(a, [bW, y(BRK), BRK], [xz(T), y0, T])
     }
-    cap([W - 0.6, y0, A + 0.15], [XR - ((TOP - A - 0.15) * 5.56) / (TOP - BRK), y0, A + 0.15])
+    cap([W - 0.64, y0, A + 0.15], [XR - ((TOP - A - 0.15) * 5.56) / (TOP - BRK), y0, A + 0.15])
     // The arms: trophies either side of a crowned cartouche, on a stone shelf with the year plate.
     const P = (q: XY[], p: Part, d0: number, d1: number) => west.solid(p, q.map(([u, z]) => [c + u, z]), d0, d1)
     P([[-2.2, 7.03], [2.2, 7.03], [2.2, 7.32], [-2.2, 7.32]], grey, D, 0.36)
@@ -204,11 +207,11 @@ function build(detail: boolean) {
       }
     }
     P(oval(0.68, 0.72, 8.02, detail ? 14 : 8), grey, D, 0.32)
-    P(oval(0.52, 0.5, 8.02, detail ? 14 : 8), white, 0.32, 0.35); P(oval(0.44, 0.42, 8.02, detail ? 14 : 8), dark, 0.35, 0.37)
+    P(oval(0.52, 0.5, 8.02, detail ? 14 : 8), white, 0.32, 0.36); P(oval(0.44, 0.42, 8.02, detail ? 14 : 8), dark, 0.36, 0.4)
     P(oval(0.5, 0.44, 9.02, 8), grey, D, 0.2)
     if (detail) {
-      for (const s of [1, -1]) { P([[s * 0.3, 8.26], [s * 0.2, 8.26], [-s * 0.05, 7.74], [s * 0.05, 7.74]], yellow, 0.37, 0.39); P([[s * 0.34, 8.0], [s * 0.34, 8.07], [0, 8.07], [0, 8.0]], yellow, 0.37, 0.385) }
-      P([[-0.36, 7.08], [0.36, 7.08], [0.36, 7.28], [-0.36, 7.28]], dark, 0.36, 0.38)
+      for (const s of [1, -1]) { P([[s * 0.3, 8.26], [s * 0.2, 8.26], [-s * 0.05, 7.74], [s * 0.05, 7.74]], yellow, 0.4, 0.45); P([[s * 0.34, 8.0], [s * 0.34, 8.07], [0, 8.07], [0, 8.0]], yellow, 0.4, 0.43) }
+      P([[-0.36, 7.08], [0.36, 7.08], [0.36, 7.28], [-0.36, 7.28]], dark, 0.36, 0.4)
       P([[-0.3, 8.74], [0.3, 8.74], [0.38, 9.05], [-0.38, 9.05]], yellow, D, 0.42)
       for (const u of [-0.28, 0, 0.28]) P([[u - 0.1, 9.05], [u + 0.1, 9.05], [u, 9.22]], yellow, D, 0.4)
       P(oval(0.13, 0.12, 9.27, 8), dark, D, 0.38); P([[-0.035, 9.36], [0.035, 9.36], [0.035, 9.62], [-0.035, 9.62]], yellow, 0.2, 0.3); P([[-0.11, 9.47], [0.11, 9.47], [0.11, 9.54], [-0.11, 9.54]], yellow, 0.2, 0.3)
@@ -227,7 +230,7 @@ function build(detail: boolean) {
       const n: V3 = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]], k = n[2] < 0 ? -1 : 1
       const P = (a: number, b: number, d: number): V3 => [0, 1, 2].map((m) => o[m] + t[m] * a + u[m] * b + n[m] * k * d) as V3
       const q = (w: number, v: number, d: number) => [P(-w, -v, d), P(w, -v, d), P(w, v, d), P(-w, v, d)]
-      const A = q(hw, h, -0.05), B = q(hw, h, 0.08); face(grey, B, UP); face(glass, q(hw - 0.07, h - 0.07, 0.095), UP)
+      const A = q(hw, h, -0.05), B = q(hw, h, 0.08); face(grey, B, UP); face(glass, q(hw - 0.07, h - 0.07, 0.11), UP)
       for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; face(grey, [A[i], A[j], B[j], B[i]], [A[i][0] + A[j][0] - 2 * o[0], A[i][1] + A[j][1] - 2 * o[1], 0]) }
     }
     const nl = Math.hypot(4.2, TOP - BRK), wl = Math.hypot(5.56, TOP - BRK), cN: V3 = [0, -4.2 / nl, (TOP - BRK) / nl], cW: V3 = [5.56 / wl, 0, (TOP - BRK) / wl]
@@ -257,7 +260,7 @@ function build(detail: boolean) {
     const B: XY[] = [[x0 - st, ym], [x0 - st, ys], [x1 + st, ys], [x1 + st, ym]]
     B.slice(1).forEach((b, i) => { const w = new Wall(B[i], b); w.rect(yellow, 0, w.L, F, 2.75) })
     for (const s of [1, -1]) face(yellow, [[xc + s * (H - 0.1), ym, F], [xc + s * (H + st), ym, F], [xc + s * (H + st), ym, 2.75], [xc + s * (H - 0.1), ym, 3.1]], [0, 1, 0])
-    const g = 0.28, k = (bk - e) / (H + g - bz), el = e - k * st, yv = yn + 0.012, yh = ys + 4.6, R1: V3 = [xc, yv - 1.8, t], R2: V3 = [xc, yh, t], ysb = ys - st - g + (H + st + g - bz)
+    const g = 0.28, k = (bk - e) / (H + g - bz), el = e - k * st, yv = yn + 0.05, yh = ys + 4.6, R1: V3 = [xc, yv - 1.8, t], R2: V3 = [xc, yh, t], ysb = ys - st - g + (H + st + g - bz)
     for (const s of [1, -1]) {
       const X = (d: number) => xc + s * d
       roof([X(H + g), yv, e], [X(H + g), ym, e], [X(bz), ym, bk], [X(bz), yv, bk]); roof([X(H + g + st), ym, el], [X(H + g + st), ys - g, el], [X(bz), ysb + 0.2, bk], [X(bz), ym, bk])
@@ -268,7 +271,8 @@ function build(detail: boolean) {
       const w2 = s > 0 ? new Wall([x1 + st, ys], [x1 + st, ym]) : new Wall([x0 - st, ym], [x0 - st, ys]); w2.box(dark, 0, w2.L, el - 0.13, el + 0.01, 0, g + 0.02)
       const q: V3[] = [[X(H + g), yv, e], [X(bz), yv, bk], [X(hh), yv, hz]]
       for (let i = 0; i < 2; i++) face(tile, [q[i], q[i + 1], [q[i + 1][0], yv, q[i + 1][2] - 0.1], [q[i][0], yv, q[i][2] - 0.1]], [0, 1, 0])
-      face(yellow, [[X(H), yn, e - 0.1], [X(H + g), yn, e - 0.1], [X(H + g), yn, e], [X(H), yn, 3.22]], [0, 1, 0])
+      for (let i = 0; i < 2; i++) face(tile, [[q[i][0], yv, q[i][2] - 0.1], [q[i + 1][0], yv, q[i + 1][2] - 0.1], [q[i + 1][0], yn, q[i + 1][2] - 0.1], [q[i][0], yn, q[i][2] - 0.1]], [0, 0, -1])
+      face(yellow, [[X(H), yn + 0.03, e - 0.13], [X(H + g), yn + 0.03, e - 0.13], [X(H + g), yn + 0.03, e], [X(H), yn + 0.03, 3.22]], [0, 1, 0])
       cap(R1, [X(hh), yv + 0.1, hz]); cap(R2, [X(bz), ysb + 0.2, bk]); cap([X(bz), ysb + 0.2, bk], [X(H + g + st), ys - g, el])
     }
     roof([xc - H - g - st, ys - g, el], [xc + H + g + st, ys - g, el], [xc + bz, ysb + 0.2, bk], [xc - bz, ysb + 0.2, bk]); roof([xc - bz, ysb + 0.2, bk], [xc + bz, ysb + 0.2, bk], R2)
@@ -287,8 +291,8 @@ function build(detail: boolean) {
     const c = (z: number, d: number) => [l.at(0, z, d), l.at(l.L, z, d)]
     for (const [d0, z0, d1, z1, o] of [[0.12, 2.58, -0.15, 2.8, 1], [-0.42, 2.58, -0.15, 2.8, -1]]) { const [p, q] = c(z0, d0), [r, s] = c(z1, d1); face(tile, [p, q, s, r], [0, o, 1]) }
     for (const [d0, d1] of [[0.12, 0], [-0.42, -0.3]]) { const [p, q] = c(2.58, d0), [r, s] = c(2.58, d1); face(tile, [p, q, s, r], [0, 0, -1]) }
-    const u = l.ux(19.1); l.box(dark, u - 0.5, u + 0.5, -0.25, 2.12, 0, 0.04)
-    if (detail) { l.box(yellow, 0, l.L, 2.28, 2.36, 0, 0.05); for (const v of [-0.17, 0.17]) l.box(dark, u + v - 0.02, u + v + 0.02, -0.2, 2.08, 0.04, 0.055) }
+    const u = l.ux(19.1); l.box(dark, u - 0.5, u + 0.5, -0.25, 2.12, 0, detail ? 0.04 : 0.05)
+    if (detail) { l.box(yellow, 0, l.L, 2.28, 2.36, 0, 0.05); for (const v of [-0.17, 0.17]) l.box(dark, u + v - 0.02, u + v + 0.02, -0.2, 2.08, 0.04, 0.075) }
   }
 
   // ---- the painted board gate at the south end of the front
@@ -298,9 +302,9 @@ function build(detail: boolean) {
     a.poly(grey, q); b.poly(grey, q)
     for (const [w, u] of [[a, 0], [a, a.L]] as [Wall, number][]) face(grey, [w.at(u, F, 0), w.at(u, z, 0), w.at(u, z, -0.14), w.at(u, F, -0.14)], [0, u ? -1 : 1, 0])
     const tops: XY[] = big ? [[0, z], [a.L / 2, z + 0.14], [a.L, z]] : [[0, z], [a.L, z]]
-    for (let i = 0; i < tops.length - 1; i++) { const [s, t] = [tops[i], tops[i + 1]]; a.solid(grey, [[s[0] - (big ? 0.1 : 0), s[1]], [t[0] + (big ? 0.1 : 0), t[1]], [t[0] + (big ? 0.1 : 0), t[1] + 0.09], [s[0] - (big ? 0.1 : 0), s[1] + 0.09]], -0.24, 0.12) }
+    for (let i = 0; i < tops.length - 1; i++) { const [s, t] = [tops[i], tops[i + 1]]; a.solid(grey, [[s[0] - (big ? 0.1 : 0), s[1]], [t[0] + (big ? 0.1 : 0), t[1]], [t[0] + (big ? 0.1 : 0), t[1] + 0.09], [s[0] - (big ? 0.1 : 0), s[1] + 0.09]], -0.24, 0.12); b.poly(grey, [[a.L - t[0] - (big ? 0.1 : 0), t[1]], [a.L - s[0] + (big ? 0.1 : 0), s[1]], [a.L - s[0] + (big ? 0.1 : 0), s[1] + 0.09], [a.L - t[0] - (big ? 0.1 : 0), t[1] + 0.09]], 0.1) }
     if (big) for (const u of [0, a.L]) { a.box(grey, u - 0.13, u + 0.13, F, z, 0, 0.12); if (detail) { a.box(dark, u - 0.02, u + 0.02, 2.62, 2.67, 0.1, 0.5); a.box(dark, u - 0.13, u + 0.13, 2.2, 2.6, 0.36, 0.62) } }
-    if (detail) { const m = Math.round(a.L / 0.3); for (let i = 1; i < m; i++) a.box(dark, (i * a.L) / m - 0.012, (i * a.L) / m + 0.012, 0.1, z - 0.15, 0, 0.012); if (big) a.box(grey, a.L / 2 - 0.04, a.L / 2 + 0.04, 0.05, z - 0.1, 0, 0.05) }
+    if (detail) { const m = Math.round(a.L / 0.3); for (let i = 1; i < m; i++) a.box(dark, (i * a.L) / m - 0.012, (i * a.L) / m + 0.012, 0.1, z - 0.15, 0, 0.03); if (big) a.box(grey, a.L / 2 - 0.04, a.L / 2 + 0.04, 0.05, z - 0.1, 0, 0.05) }
   }
   const parts = { yellow, white, tile, glass, grey, dark }
   for (const p of Object.values(parts)) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] += G
