@@ -23,6 +23,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -55,8 +67,58 @@
       "url": "https://commons.wikimedia.org/wiki/File:Palcos_en_2012.JPG",
       "author": "Nandofer18",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea del Estadio Alberto J. Armando \"La Bombonera\" 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Alberto_J._Armando_%22La_Bombonera%22_03.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea del Estadio Alberto J. Armando \"La Bombonera\" 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Alberto_J._Armando_%22La_Bombonera%22_07.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea del Estadio Alberto J. Armando \"La Bombonera\" 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Alberto_J._Armando_%22La_Bombonera%22_10.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea del Estadio Alberto J. Armando \"La Bombonera\" 11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Alberto_J._Armando_%22La_Bombonera%22_11.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vista aérea del Estadio Alberto J. Armando \"La Bombonera\" 12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Alberto_J._Armando_%22La_Bombonera%22_12.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "La Bombonera 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Bombonera_2025.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estadio Alberto J. Armando field view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Alberto_J._Armando_field_view.jpg",
+      "author": "Ministerio de Cultura de la Nación",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Estadio La Bombonera.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_La_Bombonera.jpg",
+      "author": "Arzam879",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/buenos-aires-la-bombonera.glb",
-  "source": "generators/buenos-aires-la-bombonera.ts"
+  "source": "generators/buenos-aires-la-bombonera.ts",
+  "detail": "models/buenos-aires-la-bombonera.detail.glb",
+  "detailZoom": 16
 }
