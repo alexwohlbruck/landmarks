@@ -1,0 +1,29 @@
+{
+  "id": "copenhagen-axel-towers",
+  "name": "Axel Towers",
+  "model": "copenhagen-axel-towers",
+  "place": "copenhagen",
+  "lng": 12.565565,
+  "lat": 55.67554,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/13536600",
+    "way/439372413",
+    "way/439372414",
+    "way/439372415",
+    "way/439372416",
+    "way/439372417",
+    "way/1011047353",
+    "way/1011047354",
+    "way/1011047355",
+    "way/1011047356",
+    "way/1011047357",
+    "way/1011047358",
+    "way/1011047359",
+    "way/1011047360",
+    "way/1011047361"
+  ],
+  "wikidata": "Q28913258"
+}

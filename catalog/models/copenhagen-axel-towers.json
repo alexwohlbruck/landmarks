@@ -1,0 +1,124 @@
+{
+  "id": "copenhagen-axel-towers",
+  "file": "models/copenhagen-axel-towers.glb",
+  "detail": "models/copenhagen-axel-towers.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-axel-towers.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "contemporary",
+    "high-rise",
+    "copper",
+    "roof-garden"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "202110 Gorrissen Federspiel Advokatpartnerselskab Building Copenhagen 50A8646 (51617976356)",
+      "url": "https://commons.wikimedia.org/wiki/File:202110_Gorrissen_Federspiel_Advokatpartnerselskab_Building_Copenhagen_50A8646_(51617976356).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "202110 Tivoli Gorrissen Federspiel Advokatpartnerselskab Building Copenhagen 50A8650 (51617141197)",
+      "url": "https://commons.wikimedia.org/wiki/File:202110_Tivoli_Gorrissen_Federspiel_Advokatpartnerselskab_Building_Copenhagen_50A8650_(51617141197).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "202110 Copenhagen København udsigt 50A8648 (51617141977)",
+      "url": "https://commons.wikimedia.org/wiki/File:202110_Copenhagen_K%C3%B8benhavn_udsigt_50A8648_(51617141977).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Axel Towers 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Axel Towers, Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers,_Copenhagen.jpg",
+      "author": "Maria  Eklind",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Axel Towers (28075141434)",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers_(28075141434).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Axel Towers (35110526626)",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers_(35110526626).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Axel Towers (34340623323)",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers_(34340623323).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Axel Towers (34819398392)",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers_(34819398392).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Axel Towers (34819760312)",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers_(34819760312).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Axel Towers (34942021172)",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers_(34942021172).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Axel Towers (34942996016)",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers_(34942996016).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Gorrissen Federspiels kontor i København, Axel Towers",
+      "url": "https://commons.wikimedia.org/wiki/File:Gorrissen_Federspiels_kontor_i_K%C3%B8benhavn,_Axel_Towers.jpg",
+      "author": "Josuaekberg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20190619 Copenhagen 6527 (48445684987)",
+      "url": "https://commons.wikimedia.org/wiki/File:20190619_Copenhagen_6527_(48445684987).jpg",
+      "author": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Axel Towers",
+      "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers.jpg",
+      "author": "Orf3us",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
