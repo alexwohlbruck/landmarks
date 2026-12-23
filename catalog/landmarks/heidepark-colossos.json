@@ -1,0 +1,23 @@
+{
+  "id": "heidepark-colossos",
+  "name": "Colossos - Kampf der Giganten",
+  "model": "heidepark-colossos",
+  "place": "heide-park",
+  "lng": 9.8835837,
+  "lat": 53.0223226,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q449936",
+  "replaces": [
+    "way/129108250",
+    "way/279248634",
+    "way/279248576",
+    "way/279248578",
+    "way/279248574",
+    "way/279248575",
+    "way/279248577",
+    "way/39363115",
+    "way/39363116"
+  ]
+}

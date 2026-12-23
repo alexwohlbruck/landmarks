@@ -1,0 +1,122 @@
+{
+  "id": "heidepark-colossos",
+  "file": "models/heidepark-colossos.glb",
+  "detail": "models/heidepark-colossos.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/heidepark-colossos.ts",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "theme-park",
+    "roller-coaster",
+    "wooden-coaster"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Colossos - Kampf der Giganten Gigant",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos_-_Kampf_der_Giganten_Gigant.jpg",
+      "author": "Keno Drosdatis",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Colossos - Kampf der Giganten Gigant mit Flammen",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos_-_Kampf_der_Giganten_Gigant_mit_Flammen.jpg",
+      "author": "Keno Drosdatis",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Colossos Kampf der Giganten Gigant",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos_Kampf_der_Giganten_Gigant.jpg",
+      "author": "Trifonneke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Colossos Kampf der Giganten",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos_Kampf_der_Giganten.jpg",
+      "author": "Trifonneke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Colossos, prefab Woodie von Intamin",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos%2C_prefab_Woodie_von_Intamin.jpg",
+      "author": "3coastersde",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Colossos Lift",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos_Lift.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Colossos Lift 2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos_Lift_2012.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Colossos Liberty",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos_Liberty.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Colossos Gesamtüberblick",
+      "url": "https://commons.wikimedia.org/wiki/File:Colossos_Gesamt%C3%BCberblick.jpg",
+      "author": "Joydealer, Sven Hunzinger",
+      "license": "Public domain"
+    },
+    {
+      "title": "Heide Park Colossos Start",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Colossos_Start.jpg",
+      "author": "Stefan Scheer",
+      "license": "GFDL-1.2"
+    },
+    {
+      "title": "HePa Colossos Panorama",
+      "url": "https://commons.wikimedia.org/wiki/File:HePa_Colossos_Panorama.jpg",
+      "author": "Stefan Scheer",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (78)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_%2878%29.jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heide-Park Soltau Colossos",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide-Park_Soltau_Colossos.JPG",
+      "author": "Dirk Thierfelder",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "DOP20 orthophoto, 2026-05-02",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}
