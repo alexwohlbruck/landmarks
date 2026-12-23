@@ -1,0 +1,14 @@
+{
+  "id": "heidepark-kapitol",
+  "name": "Kapitol",
+  "model": "heidepark-kapitol",
+  "place": "heide-park",
+  "lng": 9.8803434,
+  "lat": 53.0234415,
+  "bearing": 7.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/127585702"
+  ]
+}
