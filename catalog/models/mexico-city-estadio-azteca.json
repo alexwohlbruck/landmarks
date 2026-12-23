@@ -23,6 +23,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -61,8 +73,94 @@
       "url": "https://commons.wikimedia.org/wiki/File:Interior_Estadio_Azteca_CDMX.jpg",
       "author": "AnatGutman",
       "license": "CC0"
+    },
+    {
+      "title": "Vista aérea del Estadio Azteca - 2026 - 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Azteca_-_2026_-_08.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vista aérea del Estadio Azteca - 2026 - 12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Azteca_-_2026_-_12.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vista aérea del Estadio Azteca - 2026 - 14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Azteca_-_2026_-_14.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vista aérea del Estadio Azteca - 2026 - 18.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Azteca_-_2026_-_18.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Azteca, Mexico City, Mexico.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Azteca%2C_Mexico_City%2C_Mexico.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Azteca como Ciudad de México - 2026 - 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Azteca_como_Ciudad_de_M%C3%A9xico_-_2026_-_05.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Azteca 2026 - 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Azteca_2026_-_01.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "BUENOS DÍAS, MÉXICO ASÍ DESPIERTA EL ESTADIO CIUDAD DE MÉXICO PARA EL MUNDIAL (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BUENOS_D%C3%8DAS%2C_M%C3%89XICO_AS%C3%8D_DESPIERTA_EL_ESTADIO_CIUDAD_DE_M%C3%89XICO_PARA_EL_MUNDIAL_%283%29.jpg",
+      "author": "Selección Nacional de México",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "BUENOS DÍAS, MÉXICO ASÍ DESPIERTA EL ESTADIO CIUDAD DE MÉXICO PARA EL MUNDIAL (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BUENOS_D%C3%8DAS%2C_M%C3%89XICO_AS%C3%8D_DESPIERTA_EL_ESTADIO_CIUDAD_DE_M%C3%89XICO_PARA_EL_MUNDIAL_%284%29.jpg",
+      "author": "Selección Nacional de México",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "BUENOS DÍAS, MÉXICO ASÍ DESPIERTA EL ESTADIO CIUDAD DE MÉXICO PARA EL MUNDIAL (5).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BUENOS_D%C3%8DAS%2C_M%C3%89XICO_AS%C3%8D_DESPIERTA_EL_ESTADIO_CIUDAD_DE_M%C3%89XICO_PARA_EL_MUNDIAL_%285%29.jpg",
+      "author": "Selección Nacional de México",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "BUENOS DÍAS, MÉXICO ASÍ DESPIERTA EL ESTADIO CIUDAD DE MÉXICO PARA EL MUNDIAL (7).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BUENOS_D%C3%8DAS%2C_M%C3%89XICO_AS%C3%8D_DESPIERTA_EL_ESTADIO_CIUDAD_DE_M%C3%89XICO_PARA_EL_MUNDIAL_%287%29.jpg",
+      "author": "Selección Nacional de México",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "BUENOS DÍAS, MÉXICO ASÍ DESPIERTA EL ESTADIO CIUDAD DE MÉXICO PARA EL MUNDIAL (9).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BUENOS_D%C3%8DAS%2C_M%C3%89XICO_AS%C3%8D_DESPIERTA_EL_ESTADIO_CIUDAD_DE_M%C3%89XICO_PARA_EL_MUNDIAL_%289%29.jpg",
+      "author": "Selección Nacional de México",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Panorama Estadio Azteca Norte.png",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Estadio_Azteca_Norte.png",
+      "author": "Selección Nacional de México",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Panorama Estadio Azteca Sur.png",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Estadio_Azteca_Sur.png",
+      "author": "Selección Nacional de México",
+      "license": "CC BY 4.0"
     }
   ],
   "file": "models/mexico-city-estadio-azteca.glb",
-  "source": "generators/mexico-city-estadio-azteca.ts"
+  "source": "generators/mexico-city-estadio-azteca.ts",
+  "detail": "models/mexico-city-estadio-azteca.detail.glb",
+  "detailZoom": 16
 }
