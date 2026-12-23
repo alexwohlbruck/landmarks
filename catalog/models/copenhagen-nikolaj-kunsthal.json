@@ -1,0 +1,126 @@
+{
+  "id": "copenhagen-nikolaj-kunsthal",
+  "file": "models/copenhagen-nikolaj-kunsthal.glb",
+  "detail": "models/copenhagen-nikolaj-kunsthal.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-nikolaj-kunsthal.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "description": "Nikolaj Kunsthal, the former St Nicholas Church of Copenhagen: a square brick tower with stepped buttresses and a tall copper spire of 1909-10, and a rebuilt nave with twin-gabled side blocks and a curved east gable, now an arts centre.",
+  "tags": [
+    "church",
+    "arts-centre",
+    "museum",
+    "brick",
+    "spire",
+    "neo-baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Skt Nicolai Kirke (København).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Skt_Nicolai_Kirke_(K%C3%B8benhavn).jpg",
+      "author": "Orf3us",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Views from Christiansborg Palace 17.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Views_from_Christiansborg_Palace_17.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sankt Nikolaj Kirke København.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sankt_Nikolaj_Kirke_K%C3%B8benhavn.jpg",
+      "author": "Mahlum",
+      "license": "Public domain"
+    },
+    {
+      "title": "Copenhagen 2014-06-08 (14404653143).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2014-06-08_(14404653143).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen 2016-10-15 (30577195452).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2016-10-15_(30577195452).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Nikolaj Kirke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaj_Kirke.JPG",
+      "author": "Orf3us",
+      "license": "Public domain"
+    },
+    {
+      "title": "Nikolaj Copenhagen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaj_Copenhagen.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Copenhagen 2016-10-15 (30577194932).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2016-10-15_(30577194932).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhague (23097745383).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhague_(23097745383).jpg",
+      "author": "Lunna Campos",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Sankt Nicolai Kirke - Copenhagen - DSC07752.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Sankt_Nicolai_Kirke_-_Copenhagen_-_DSC07752.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Nikolaj Plads - outdoor service 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaj_Plads_-_outdoor_service_01.jpg",
+      "author": "Ramblersen2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nikolaj Plads - outdoor service 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaj_Plads_-_outdoor_service_02.jpg",
+      "author": "Ramblersen2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nikolaj Plads, Copenhagen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaj_Plads,_Copenhagen.jpg",
+      "author": "cofiem from Brisbane, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen 2014-10-05 (15423644328).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2014-10-05_(15423644328).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhaguen building.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhaguen_building.JPG",
+      "author": "MrsVanDort",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
