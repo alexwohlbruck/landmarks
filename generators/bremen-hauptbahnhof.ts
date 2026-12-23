@@ -48,6 +48,8 @@
  *     Train sheds at Bremen Hbf.jpg
  *   Hwyrd, CC BY-SA 4.0:
  *     Bremen HBF Nacht.jpg
+ *   Thomas Kniess, CC BY-SA 4.0:
+ *     Bremen Hauptbahnhof mit Umsteigebahnhof bei Nacht.jpg (the shed ends are dark)
  *   Godewind, CC BY-SA 3.0:
  *     Bremen Hauptbahnhof - Allegorie Eisenbahnverkehr (2013).jpg
  *     Bremen Hauptbahnhof - Eckpfeiler links (2013).jpg
