@@ -1,0 +1,167 @@
+{
+  "id": "stralsund-ruegen-bridge",
+  "detail": "models/stralsund-ruegen-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "cable-stayed",
+    "highway",
+    "viaduct"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "wikidata": "Q46998414",
+  "references": [
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, a.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_a.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, b.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_b.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, c.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_c.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, d.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_d.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, e.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_e.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, f.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_f.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, g.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_g.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, h.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_h.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, i.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_i.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Detail, j.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Detail,_j.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, vom Dänholm aus, a.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_vom_D%C3%A4nholm_aus,_a.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, vom Dänholm aus, b.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_vom_D%C3%A4nholm_aus,_b.JPG",
+      "author": "Klugschnacker",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neue Rügenbrücke Stralsund-20170927- MG 7871.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_R%C3%BCgenbr%C3%BCcke_Stralsund-20170927-_MG_7871.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rügenbrücke04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:R%C3%BCgenbr%C3%BCcke04.jpg",
+      "author": "Nikater",
+      "license": "Public domain"
+    },
+    {
+      "title": "Most w Stralsundzie - panoramio - 7alaskan (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Most_w_Stralsundzie_-_panoramio_-_7alaskan_(1).jpg",
+      "author": "7alaskan",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rügenbrücke von Mahnkesche Wiese.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:R%C3%BCgenbr%C3%BCcke_von_Mahnkesche_Wiese.jpg",
+      "author": "Strubbl",
+      "license": "CC0"
+    },
+    {
+      "title": "Rügenbrücke von Dänholm Richtung Rügen Bild 1 2025-08-18.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:R%C3%BCgenbr%C3%BCcke_von_D%C3%A4nholm_Richtung_R%C3%BCgen_Bild_1_2025-08-18.jpg",
+      "author": "Strubbl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rügendamm - panoramio (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:R%C3%BCgendamm_-_panoramio_(4).jpg",
+      "author": "Renato Pietsch",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Pfeiler, 1 (2007-03-12).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Pfeiler,_1_(2007-03-12).JPG",
+      "author": "de:Benutzer:Klugschnacker",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Stralsund, Rügenbrücke, Pfeiler, 2 (2007-03-12).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stralsund,_R%C3%BCgenbr%C3%BCcke,_Pfeiler,_2_(2007-03-12).JPG",
+      "author": "de:Benutzer:Klugschnacker",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "DOM1 surface model and DGM1 terrain model, Mecklenburg-Vorpommern",
+      "url": "https://www.geoportal-mv.de/",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Digital orthophotos (DOP20), Mecklenburg-Vorpommern",
+      "url": "https://www.geoportal-mv.de/",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "file": "models/stralsund-ruegen-bridge.glb",
+  "source": "generators/stralsund-ruegen-bridge.ts"
+}

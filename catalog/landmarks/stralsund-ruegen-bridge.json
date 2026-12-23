@@ -1,0 +1,24 @@
+{
+  "id": "stralsund-ruegen-bridge",
+  "name": "Rügenbrücke",
+  "model": "stralsund-ruegen-bridge",
+  "place": "stralsund",
+  "lng": 13.1098638,
+  "lat": 54.3077084,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q46998414",
+  "replaces": [
+    "way/1251128364",
+    "way/1251128369",
+    "way/696903103",
+    "way/697273397",
+    "way/697273398",
+    "way/697273399",
+    "way/697273400",
+    "way/697273401",
+    "way/697273402",
+    "way/219547014"
+  ]
+}
