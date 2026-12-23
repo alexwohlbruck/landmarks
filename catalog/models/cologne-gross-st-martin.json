@@ -1,0 +1,154 @@
+{
+  "id": "cologne-gross-st-martin",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-gross-st-martin.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q564520",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Gross Sankt Martin, Koeln, from SE.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gross_Sankt_Martin,_Koeln,_from_SE.jpg",
+      "author": "author not given on the file page",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Église Saint Martin - Cologne (DEA2) - 2026-09-29 - 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Église_Saint_Martin_-_Cologne_(DEA2)_-_2026-09-29_-_8.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Groß St Martin Westseite Frühling.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Groß_St_Martin_Westseite_Frühling.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln - Groß St. Martin vom Dom.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_-_Groß_St._Martin_vom_Dom.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fischmarkt mit Groß St. Martin, Köln-6037.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischmarkt_mit_Groß_St._Martin,_Köln-6037.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gross St Martin - Westportal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gross_St_Martin_-_Westportal.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Groß St. Martin bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Groß_St._Martin_bei_Nacht.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Groß St. Martin, Fischmarkt, Ratshausturm und Rheinpromenade Köln in der blauen Stunde-8850.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Groß_St._Martin,_Fischmarkt,_Ratshausturm_und_Rheinpromenade_Köln_in_der_blauen_Stunde-8850.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gross St Martin - südwestliches Türmchen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gross_St_Martin_-_südwestliches_Türmchen.jpg",
+      "author": "Raymond - Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gross St Martin - Aussenansicht Nordschiff.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gross_St_Martin_-_Aussenansicht_Nordschiff.jpg",
+      "author": "Raymond - Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gross St Martin - Nordportal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gross_St_Martin_-_Nordportal.jpg",
+      "author": "Raymond - Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Groß St. Martin Nordseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Groß_St._Martin_Nordseite.jpg",
+      "author": "Photo.s",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Groß St. Martin vom Rheinufer aus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Groß_St._Martin_vom_Rheinufer_aus.jpg",
+      "author": "TeKappa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koelner Altstadt im Schnee.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Koelner_Altstadt_im_Schnee.jpg",
+      "author": "Franz Gerd Frank",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0423.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0423.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0425.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0425.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "Gross St Martin - Zeichnung 1896.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gross_St_Martin_-_Zeichnung_1896.jpg",
+      "author": "E. v. Rechenberg",
+      "license": "Public domain"
+    },
+    {
+      "title": "Groß St. Martin, Zwerggalerie, Zeichnung von Oscar Bluemner.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Groß_St._Martin,_Zwerggalerie,_Zeichnung_von_Oscar_Bluemner.jpg",
+      "author": "Oscar Bluemner",
+      "license": "Public domain"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Groß St. Martin (tower height)",
+      "url": "https://www.kuladig.de/Objektansicht/Drucken/KLD-343488",
+      "author": "KuLaDig, Landschaftsverband Rheinland",
+      "license": "All rights reserved, cited for a fact"
+    }
+  ],
+  "file": "models/cologne-gross-st-martin.glb",
+  "source": "generators/cologne-gross-st-martin.ts"
+}
