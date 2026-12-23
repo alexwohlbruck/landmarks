@@ -109,8 +109,8 @@ function build(detail: boolean) {
       }
       z = zt
     }
-    for (const [a, b] of spans) w.rect(panel, a, b, z, north ? G + 63.7 : TOP)
-    if (north) { w.rect(dark, g0, g1, BOT, G + 63.7); w.rect(panel, 0, w.L, G + 63.7, TOP) }
+    for (const [a, b] of spans) w.rect(panel, a, b, z, north ? HEAD : TOP)
+    if (north) { w.rect(dark, g0, g1, BOT, HEAD); w.rect(panel, 0, w.L, HEAD, TOP) }
     // The aluminium profiles: every second one in the detail model.
     const lines = detail ? n : side % 2 ? 4 : 8
     for (let i = 0; i <= lines; i++) {
@@ -121,7 +121,7 @@ function build(detail: boolean) {
       if (detail) { alu.quad(w.at(a, BOT), w.at(a, BOT, d), w.at(a, TOP, d), w.at(a, TOP)); alu.quad(w.at(b, BOT, d), w.at(b, BOT), w.at(b, TOP), w.at(b, TOP, d)) }
     }
     // Louvres in the blank top on the south front.
-    if (detail && side === 0) for (let i = 0; i < 6; i++) w.rect(dark, 4 + i * 0.6 - 0.07, 4 + i * 0.6 + 0.07, HEAD + 0.05, TOP - 0.2, 0.105)
+    if (detail && side === 0) for (let i = 0; i < 6; i++) w.rect(dark, 4 + i * 0.6 - 0.07, 4 + i * 0.6 + 0.07, HEAD + 0.05, TOP - 0.2, 0.13)
     // The sign at the inner end of both long fronts, as three plain blocks.
     if (side % 2 === 0) for (let i = 0; i < 3; i++) {
       const u = (north ? w.ux(15.45) : w.ux(8.2)) + i * 2.5
@@ -185,7 +185,7 @@ function build(detail: boolean) {
     // The dark stone slot between the green wall and the south wing.
     if (i === 5) w.rect(dark, w.L - 1.4, w.L, UNDER, ROOF - 0.02, 0.03)
     // Joints between the enamelled plates.
-    if (detail) for (const z of g ? [G + 4.2, G + 7.9, G + 8.95] : [4.2, 5.2, 6.2, 7.2, 8.2, 9.2].map((z) => G + z)) w.rect(dark, 0.02, w.L - 0.02, z - 0.02, z + 0.02, 0.012)
+    if (detail) for (const z of g ? [G + 4.2, G + 7.9, G + 8.95] : [4.2, 5.2, 6.2, 7.2, 8.2, 9.2].map((z) => G + z)) w.rect(dark, 0.02, w.L - 0.02, z - 0.02, z + 0.02, 0.03)
   })
   // Roof with a shallow edge, and the soffit.
   const IN: XY[] = [[15.5, -50.8], [15.5, 53.9], [-11.25, 56.2], [-11.3, 3.6], [-20.8, 3.6], [-20.8, -36.35], [-11.28, -36.35], [-11.28, -50.8]]
@@ -208,12 +208,12 @@ function build(detail: boolean) {
   const shop = (w: Wall, u0: number, u1: number, sill: number, white: boolean) => {
     w.rect(win, u0, u1, sill, F0, 0.03)
     if (white) w.box(alu, u0, u1, F0, F1, 0, 0.12)
-    if (detail) for (let u = u0 + P; u < u1 - 0.5; u += P) w.rect(dark, u - 0.05, u + 0.05, sill, F0, 0.05)
+    if (detail) for (let u = u0 + P; u < u1 - 0.5; u += P) w.rect(dark, u - 0.05, u + 0.05, sill, F0, 0.07)
   }
   /** A pair of glazed doors in a pale frame, standing on the street at `z`. */
   const door = (w: Wall, u: number, z: number) => {
-    w.rect(alu, u - 0.95, u + 0.95, z, z + 2.35, 0.05)
-    for (const s of [-1, 1]) w.rect(win, u + s * 0.44 - 0.36, u + s * 0.44 + 0.36, z + 0.1, z + 2.22, 0.08)
+    w.rect(alu, u - 0.95, u + 0.95, z, z + 2.35, 0.08)
+    for (const s of [-1, 1]) w.rect(win, u + s * 0.44 - 0.36, u + s * 0.44 + 0.36, z + 0.1, z + 2.22, 0.15)
   }
   bw.forEach((w) => w.rect(dark, 0, w.L, 0, UNDER))
   const S = STREET
