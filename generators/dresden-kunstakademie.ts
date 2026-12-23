@@ -9,7 +9,7 @@
  * Measured: plan from OpenStreetMap relation 5761 and its parts; roof heights from Saxony's LoD2 and DOM1; the
  * dome's profile, ring, ball and figure from a level photo across the river, checked against DOM1 (top 164.5 m);
  * 24 pleats counted on the DOP20 orthophoto. Storey heights scaled from photos between those levels.
- * Estimated: the south-east pavilion mirrors the south one about the dome's axis; the outside stair's flights; the
+ * Estimated: the south-east pavilion mirrors the south one about the dome's axis; the outside stair's flights, whose layout follows a photo; the
  * small outer court, the hall's rear and the walls against the western neighbours, which few photos show.
  * Left out: ivy, hedge, gate, railings, roof plant, relief figures (blocks stand in), the inscriptions' wording.
  * Night: the terrace front and the gilding are floodlit, the dome pale and dim, the windows dark, as in the one photo.
@@ -742,38 +742,71 @@ export function buildKunstakademie(detail: boolean, log = false) {
       const v = (x: number, y: number, z: number): V3 => [...f([x, y]), z], o = [v(6.6, -43.4, 27.88), v(21.4, -43.4, 27.88), v(21.4, -31, 27.88), v(6.6, -20, 27.88)], t0 = v(14, -35.6, 30.1), t1 = v(13.4, -27.6, 30.1)
       roofQ(R, [o[0], o[1], t0]); roofQ(R, [o[1], o[2], t1, t0]); roofQ(R, [o[3], o[0], t0, t1]); glaze([o[3], o[0], t0, t1], 0.16, 0.86, 0.1, 0.88); glaze([o[1], o[2], t1, t0], 0.2, 0.75, 0.1, 0.88); roofQ(R, [o[3], t1, o[2]])
     }
-    // stair to the exedra: podium, two inner flights falling from the door, two outer ones coming back
-    const rr = (r0: number, r1: number, a0: number, a1: number, z: number) => prism(D, [...arcPts(DC, r1, ax + a0, ax + a1, detail ? 2 : 1), ...arcPts(DC, r0, ax + a1, ax + a0, detail ? 2 : 1)], 0, z, { top: S })
-    /** A sloping parapet from angle a0 at z0 to a1 at z1: rail and balusters (High), a plain parapet (Low). */
-    const rail = (r: number, a0: number, z0: number, a1: number, z1: number) => {
-      const p = pol(DC, r, ax + a0), q = pol(DC, r, ax + a1), n = Math.max(3, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.95)), F = a0 < a1 ? face(p, q) : face(q, p), up = (s: number) => { const t = a0 < a1 ? s / F.L : 1 - s / F.L; return z0 + (z1 - z0) * t }
-      const beam = (h0: number, h1: number, d: number) => extrude(S, F, [[0, up(0) + h0], [F.L, up(F.L) + h0], [F.L, up(F.L) + h1], [0, up(0) + h1]], -d, d)
-      beam(0.85, 1.08, 0.2); for (let k = 0; k < n; k++) { const c = ((k + 0.5) * F.L) / n; fbox(S, F, c - 0.13, c + 0.13, up(c) - 0.1, up(c) + 0.87, -0.12, 0.12, 'tb') }
-    }
-    rr(16.0, 19.6, -7, 7, 7.55); if (detail) rail(19.4, -7, 7.55, 0, 7.55); if (detail) rail(19.4, 0, 7.55, 7, 7.55)
-    const steps = 5
-    /** One flight as a solid with its parapet: a ring piece whose top slopes from z0 at angle a0 to z1 at a1. */
-    const flight = (r0: number, r1: number, a0: number, z0: number, a1: number, z1: number) => {
-      const P = (q: number, a: number, z: number): V3 => [...pol(DC, q, ax + a), z], o = pol([0, 0], 1, ax + (a0 + a1) / 2), g = Math.sign(a1 - a0), t = pol([0, 0], g, ax + a1 + 90)
-      poly(D, [P(r1, a0, 0), P(r1, a1, 0), P(r1, a1, z1), P(r1, a0, z0)], [...o, 0]); poly(D, [P(r0, a1, 0), P(r1, a1, 0), P(r1, a1, z1), P(r0, a1, z1)], [...t, 0])
-      poly(S, [P(r0, a0, z0), P(r1, a0, z0), P(r1, a1, z1)], [0, 0, 1]); poly(S, [P(r0, a0, z0), P(r1, a1, z1), P(r0, a1, z1)], [0, 0, 1]); poly(D, [P(r0, a0, 0), P(r0, a1, 0), P(r0, a1, z1), P(r0, a0, z0)], [-o[0], -o[1], 0]); poly(D, [P(r0, a0, 0), P(r1, a0, 0), P(r1, a0, z0), P(r0, a0, z0)], [-t[0], -t[1], 0])
-    }
-    for (const g of [-1, 1]) {
-      if (!detail) { flight(16.0, 19.5, 6.9 * g, 8.5, 22 * g, 5.7); flight(19.3, 22.2, 22 * g, 5.7, 5 * g, 3.2); continue }
-      for (let i = 0; i < steps; i++) { const a = 7 + (15 * i) / steps, b = 7 + (15 * (i + 1)) / steps; rr(16.0, 19.2, g < 0 ? -b : a, g < 0 ? -a : b, 7.4 - (2.6 * (i + 0.5)) / steps) }
-      for (let i = 0; i < steps; i++) { const a = 22 - (17 * i) / steps, b = 22 - (17 * (i + 1)) / steps; rr(19.7, 22.2, g < 0 ? -a : b, g < 0 ? -b : a, 4.7 - (2.5 * (i + 0.5)) / steps) }
-      rail(19.0, 7 * g, 7.4, 22 * g, 4.8); rail(22.0, 22 * g, 4.7, 5 * g, 2.3)
+    // Stair to the exedra: a balcony before the door, an inner flight down each side to a landing against the
+    // pavilion, and an outer flight from there back towards the middle. Angles g * a off the axis, radii about the dome.
+    {
+      const ZT = 7.55, ZL = 5.0, ZF = ST + 0.1, aB = 5.5, aL = 17, aW = 26.2, aF = 4.6, r0 = 15.9, rm = 19.2, r1 = 22.3, t = 0.34
+      const P = (g: number, r: number, a: number, z: number): V3 => [...pol(DC, r, ax + g * a), z]
+      const rn = (g: number, a: number, o = 1): V3 => [...pol([0, 0], o, ax + g * a), 0], tn = (g: number, a: number, o: number): V3 => [...pol([0, 0], o, ax + g * (a + 90)), 0]
+      const quad = (part: Part, a: V3, b: V3, c: V3, d: V3, n: V3) => { if (n[2]) { poly(part, [a, b, c], n); poly(part, [a, c, d], n) } else poly(part, [a, b, c, d], n) } // sloping tops are not flat
+      type H = (a: number) => number
+      /** A curved wall between two radii from angle a to b, foot and head given by angle; faces f(ront) b(ack) t(op) u(nder) and the ends a, e. */
+      const ring = (part: Part, g: number, q0: number, q1: number, a: number, b: number, lo: H, hi: H, faces: string, n = 1) => {
+        for (let i = 0; i < n; i++) {
+          const u = a + ((b - a) * i) / n, v = a + ((b - a) * (i + 1)) / n, m = (u + v) / 2
+          if (faces.includes('f')) quad(part, P(g, q1, u, lo(u)), P(g, q1, v, lo(v)), P(g, q1, v, hi(v)), P(g, q1, u, hi(u)), rn(g, m))
+          if (faces.includes('b')) quad(part, P(g, q0, u, lo(u)), P(g, q0, v, lo(v)), P(g, q0, v, hi(v)), P(g, q0, u, hi(u)), rn(g, m, -1))
+          if (faces.includes('t')) quad(part, P(g, q0, u, hi(u)), P(g, q1, u, hi(u)), P(g, q1, v, hi(v)), P(g, q0, v, hi(v)), [0, 0, 1])
+          if (faces.includes('u')) quad(part, P(g, q0, u, lo(u)), P(g, q1, u, lo(u)), P(g, q1, v, lo(v)), P(g, q0, v, lo(v)), [0, 0, -1])
+        }
+        for (const [k, c, o] of [['a', a, -1], ['e', b, 1]] as Array<[string, number, number]>) if (faces.includes(k)) quad(part, P(g, q0, c, lo(c)), P(g, q1, c, lo(c)), P(g, q1, c, hi(c)), P(g, q0, c, hi(c)), tn(g, c, o))
+      }
+      /** Wall under the outer edge with a dark band along the steps, and the parapet over it: balusters, or `plain`. */
+      const edge = (g: number, r: number, a: number, b: number, z: H, plain = false) => {
+        const up = (h: number): H => (d: number) => z(d) + h
+        ring(D, g, r - t, r, a, b, () => 0, up(0.12), 'f')
+        if (!detail) { ring(S, g, r - t, r, a, b, up(0.12), up(1.05), plain ? 'ft' : 'fbt'); return }
+        ring(D, g, r, r + 0.14, a, b, up(-0.42), up(0.12), 'ftuae'); ring(S, g, r - t, r + 0.05, a, b, up(0.02), up(0.3), 'fbt')
+        ring(S, g, r - t, r + 0.05, a, b, up(0.88), up(1.08), 'fbtuae')
+        if (plain) { ring(S, g, r - t + 0.06, r - 0.03, a, b, up(0.3), up(0.88), 'fb'); return }
+        const n = Math.round((Math.abs(b - a) * rad(1) * r) / 0.55), w = 0.1 / rad(1) / r
+        for (let k = 0; k < n; k++) { const c = a + ((b - a) * (k + 0.5)) / n; ring(S, g, r - 0.25, r - 0.07, c - w, c + w, up(0.3), up(0.88), 'fbae') }
+      }
+      /** The treads between two radii, falling from z0 at angle a to z1 at b; one slope in the Low model. */
+      const treads = (g: number, q0: number, q1: number, a: number, z0: number, b: number, z1: number) => {
+        const n = detail ? 11 : 1, h = (z0 - z1) / n, at = (k: number) => a + ((b - a) * k) / n, o = Math.sign(b - a)
+        if (!detail) { ring(S, g, q0, q1, Math.min(a, b), Math.max(a, b), () => 0, (d: number) => z0 + ((z1 - z0) * (d - a)) / (b - a), 't'); return }
+        for (let k = 0; k < n; k++) {
+          const z = z0 - (k + 1) * h, u = at(k), v = at(k + 1)
+          quad(S, P(g, q0, u, z), P(g, q1, u, z), P(g, q1, v, z), P(g, q0, v, z), [0, 0, 1])
+          quad(D, P(g, q0, u, z), P(g, q1, u, z), P(g, q1, u, z + h), P(g, q0, u, z + h), tn(g, u, o))
+        }
+      }
+      const fall = (a: number, z0: number, b: number, z1: number): H => (d: number) => z0 + ((z1 - z0) * (d - a)) / (b - a)
+      ring(S, 1, r0, rm, -aB, aB, () => 0, () => ZT, 't'); edge(1, rm, -aB, aB, () => ZT)
+      for (const g of [-1, 1]) {
+        const lower = fall(aL, ZL, aF, ZF)
+        treads(g, r0, rm - t, aB, ZT, aL, ZL); edge(g, rm, aB, aL, fall(aB, ZT, aL, ZL))
+        ring(S, g, r0, r1 - t, aL, aW, () => 0, () => ZL, 't'); edge(g, r1, aL, aW, () => ZL, true)
+        treads(g, rm, r1 - t, aL, ZL, aF, ZF); edge(g, r1, aF, aL, lower)
+        if (detail) ring(D, g, rm, r1 - t, aF, aL, () => 0, () => ZF, 'a')
+        if (!detail) { ring(D, g, r1 - t, r1, aF, aL, () => 0, () => ZF + 1.05, 'a'); continue }
+        // posts where the flights turn, a round pedestal at the foot, the door under the landing
+        for (const [r, a, z] of [[rm, aB, ZT], [rm, aL, ZL], [r1, aL, ZL]]) ring(S, g, r - t - 0.08, r + 0.1, a - 0.9, a + 0.9, () => z - 0.02, () => z + 1.2, 'fbtae')
+        const [px, py] = pol(DC, r1 - 0.2, ax + g * (aF - 0.6)); lathe(D, px, py, [[0.72, 0], [0.7, ST + 0.95]], 8); lathe(S, px, py, [[0.5, ST + 0.95], [0.5, ST + 1.7], [0.66, ST + 1.85], [0.66, ST + 2.05]], 8, { top: true })
+        ring(W, g, r1, r1 + 0.03, 21.2, 24, () => ST, () => ST + 2, 'f')
+      }
     }
     mark('Lipsius pavilions')
 
     // the drum and the pleated dome
-    const n = detail ? 28 : 12
+    const n = detail ? 24 : 12
     rev(S, DC, [[9.0, SF.attTop - 1], [9.0, 32.3]], n); rev(S, DC, detail ? [[9.0, 32.3], [9.25, 32.4], [9.55, 32.8], [9.55, 33.1], [9.3, 33.1]] : [[9.0, 32.3], [9.55, 32.8], [9.38, 33.12]], n)
     rev(R, DC, detail ? [[9.4, 33.1], [9.35, 33.7], [9.05, 34.0], [9.0, 34.7], [8.75, 35.0], [7.2, 35.35]] : [[9.4, 33.1], [9.2, 35.0], [7.2, 35.35]], n)
     for (let i = 0; i < 8; i += detail ? 1 : 2) { const a = i * 45 + 22.5, V = faceAt(pol(DC, 9.02, a), [Math.cos(rad(a)), Math.sin(rad(a))], 1); fbox(W, V, 0.1, 1.9, 30.5, 31.7, -0.3, 0.06, 'k'); if (detail) for (const g of [-1, 1]) { const q = a + g * 14.5, U = faceAt(pol(DC, 9.02, q), [Math.cos(rad(q)), Math.sin(rad(q))], 1.1); fbox(S, U, 0, 2.2, 30.3, 31.9, -0.3, 0.02, 'k') } }
     if (detail) rev(S, DC, [[9.0, 29.2], [9.2, 29.3], [9.2, 29.7], [9.0, 29.8]], n)
     const NP = 24, zb = 35.2, zt = 46.0, RB = 8.55
-    const pro: XY[] = [[0, 1], [0.1, 0.985], [0.21, 0.96], [0.3, 0.935], [0.39, 0.905], [0.48, 0.86], [0.57, 0.81], [0.68, 0.715], [0.79, 0.61], [0.93, 0.4], [1, 0.19]], low: XY[] = [pro[0], pro[5], pro[8], pro[10]], pf = (detail ? pro : low).map(([t, r]: XY, k: number): XY => [zb + (zt - zb) * t - (k ? 0 : 0.45), r * RB]) // the foot stands in the metal ring
+    const pro: XY[] = [[0, 1], [0.1, 0.985], [0.21, 0.96], [0.3, 0.935], [0.43, 0.887], [0.57, 0.81], [0.68, 0.715], [0.79, 0.61], [0.93, 0.4], [1, 0.19]], low: XY[] = [pro[0], [0.48, 0.86], pro[7], pro[9]], pf = (detail ? pro : low).map(([t, r]: XY, k: number): XY => [zb + (zt - zb) * t - (k ? 0 : 0.45), r * RB]) // the foot stands in the metal ring
     const fold = (r: number) => r * 0.105 // depth of the pleats, fading towards the crown
     const rg = (k: number, i: number): V3 => { const [z, r] = pf[k], p = pol(DC, r, (i * 360) / NP); return [p[0], p[1], z] }
     const vl = (k: number, i: number): V3 => { const [z, r] = pf[k], p = pol(DC, r - fold(r), ((i + 0.5) * 360) / NP); return [p[0], p[1], z] }
@@ -792,7 +825,7 @@ export function buildKunstakademie(detail: boolean, log = false) {
       if (detail) strip(R, q(-1, 0.12), q(1, 0.12), qn(-0.4, 1), qn(0.4, 1)); else { strip(R, q(-1, -0.12), q(0, 0.06), qn(-0.4, 1), qn(0, 1)); strip(R, q(0, 0.06), q(1, -0.12), qn(0, 1), qn(0.4, 1)) } // folded over the ridge
       if (detail) {
         strip(R, q(1, 0.12), q(1, -0.14), qn(0.4, 1), qn(1, 0.4)); strip(R, q(-1, -0.14), q(-1, 0.12), qn(-1, 0.4), qn(-0.4, 1))
-        for (let k = 1; k < 9; k += 2) { const w = (p: V3, z: number): V3 => { const dx = p[0] - DC[0], dy = p[1] - DC[1], l = Math.hypot(dx, dy); return [p[0] + (dx / l) * 0.09, p[1] + (dy / l) * 0.09, p[2] + z + 0.03] }, n0 = qn(0, 1)[k], pts = [rg(k, i), vl(k, i), rg(k, i + 1)]; strip(R, pts.map((p: V3) => w(p, 0)), pts.map((p: V3) => w(p, 0.15)), [n0, n0, n0], [n0, n0, n0]) }
+        for (let k = 1; k < 8; k += 2) { const w = (p: V3, z: number): V3 => { const dx = p[0] - DC[0], dy = p[1] - DC[1], l = Math.hypot(dx, dy); return [p[0] + (dx / l) * 0.09, p[1] + (dy / l) * 0.09, p[2] + z + 0.03] }, n0 = qn(0, 1)[k], pts = [rg(k, i), vl(k, i), rg(k, i + 1)]; strip(R, pts.map((p: V3) => w(p, 0)), pts.map((p: V3) => w(p, 0.15)), [n0, n0, n0], [n0, n0, n0]) }
       }
     }
     rev(R, DC, detail ? [[1.7, 45.8], [1.75, 46.15], [1.0, 46.5], [0.85, 46.9], [1.05, 47.1], [0.95, 47.3], [0.6, 47.5], [0.36, 47.95]] : [[1.75, 45.8], [1.0, 46.5], [0.36, 47.95]], detail ? 12 : 8)
