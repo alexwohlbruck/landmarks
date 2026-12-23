@@ -75,6 +75,11 @@
  * photo shows it), and the southern third of the garden court's west side,
  * drawn like the northern third.
  *
+ * Roofs: the tower and aerial views show plain hipped roofs that run into
+ * each other in clean hips and valleys, so wings that turn a corner share
+ * their ridge's end, hip and valley. The corner on Ny Vestergade by the
+ * forecourt is seen from the tower only; its eaves are estimated.
+ *
  * Plain because no licensed photo shows them: the back of the main house,
  * the south wing towards both courts, the ground storey on the north side of
  * the garden court, and the small north courts.
@@ -110,24 +115,44 @@ function build(detail: boolean) {
   /**
    * One wing: a counter-clockwise ring of four corners whose first side runs along the ridge, and the
    * two ridge ends. Walls take a part per side. `low` is the ring of the ground storey where it stands
-   * back behind a colonnade, `shut` its side that another wing's wall already closes. Wings run into each other, so the valleys form themselves.
+   * back behind a colonnade, `shut` its side that another wing's wall already closes.
+   * `roof` says how the roof ends where the wing meets another, at its sides 1 and 3 (a hipped end if left out):
+   * 'open' runs on to the other wing's ridge, and a pair of normals is a turn: there the ring's end goes from the outer to
+   * the inner corner and the normals are those of the other wing's walls at its two corners, so both roofs share one hip and one valley.
+   * `at` sets a corner's eave and the point above its sweep by hand.
    */
-  function wing(r: XY[], P: XY, Q: XY, zE: number, zR: number, mats: Part[], low?: XY[], shut = -1) {
+  function wing(r: XY[], P: XY, Q: XY, zE: number, zR: number, mats: Part[], low?: XY[], shut = -1, roof: { r?: XY[]; at?: Record<number, [XY, XY]>; 1?: 'open' | [XY, XY]; 3?: 'open' | [XY, XY] } = {}) {
     const w = wallsOf(r), foot = low ? S - 0.1 : F
     w.forEach((q, i) => q.rect(mats[i], 0, q.L, foot, zE))
     if (low) { wallsOf(low).forEach((q, i) => { if (i !== shut) q.rect(plaster, 0, q.L, F, foot) }); face(plaster, up(r, foot), [0, 0, -1]) }
     profile(plaster, r, detail ? [[zE - 0.62, 0], [zE - 0.5, 0.12], [zE - 0.3, 0.18], [zE - 0.05, 0.45], [zE, 0.45]] : [[zE - 0.55, 0], [zE - 0.02, 0.45]])
     if (!low) profile(plaster, r, [[S - 0.16, 0], [S - 0.04, 0.14], [S + 0.14, 0]])
     else if (detail) profile(plaster, r, [[S - 0.5, 0.02], [S - 0.5, 0.12], [S - 0.05, 0.12], [S, 0.24], [S + 0.16, 0]])
-    const a = up(grow(r, 0.55), zE), b = up(grow(r, -0.95), zE + 0.98) // the eaves are swept
-    tile.loft([a, b])
-    face(plaster, up(grow(r, 0.55), zE), [0, 0, -1])
+    const o = roof.r ?? r, n = wallsOf(o).map((q): XY => [q.n[0], q.n[1]]), end = [undefined, roof[1], undefined, roof[3]]
+    // The ring moved out by d, each corner by the two walls that meet there.
+    const eave = (d: number, z: number) => o.map((c, i): V3 => {
+      const set = roof.at?.[i]
+      if (set) return [...set[d > 0 ? 0 : 1], z]
+      const j = (i + 3) % 4, e = end[i % 2 ? i : j], long = i % 2 ? j : i, m = Array.isArray(e) ? e[i % 2 ? 0 : 1] : n[i % 2 ? i : j]
+      const g = e === 'open' ? 0 : d, k = n[long][0] * m[1] - n[long][1] * m[0]
+      return [c[0] + (d * m[1] - g * n[long][1]) / k, c[1] + (g * n[long][0] - d * m[0]) / k, z]
+    })
+    const a = eave(0.55, zE), b = eave(-0.95, zE + 0.98) // the eaves are swept
+    face(plaster, a, [0, 0, -1])
     const p: V3 = [...P, zR], q: V3 = [...Q, zR]
-    const out = (i: number): V3 => [w[i].n[0], w[i].n[1], 0.7]
-    face(tile, [b[0], b[1], q, p], out(0)); face(tile, [b[1], b[2], q], out(1))
-    face(tile, [b[2], b[3], p, q], out(2)); face(tile, [b[3], b[0], p], out(3))
-    // ridge and hip tiles
-    if (detail) for (const [m, n] of [[p, q], [b[1], q], [b[2], q], [b[3], p], [b[0], p]] as [V3, V3][]) rib(tile, m, n, 0.14)
+    const out = (i: number): V3 => [n[i][0], n[i][1], 0.7]
+    ;[[b[0], b[1], q, p], [b[1], b[2], q], [b[2], b[3], p, q], [b[3], b[0], p]].forEach((f, i) => {
+      if (end[i]) return
+      face(tile, f, out(i)); face(tile, [a[i], a[(i + 1) % 4], b[(i + 1) % 4], b[i]], out(i))
+    })
+    // ridge and hip tiles; a turn has a hip at its outer corner only
+    const hip = (i: number, e: number) => {
+      const t = end[e], [c, f] = e === 1 ? [Q, P] : [P, Q]
+      if (!t || t === 'open') return !t
+      const m = t[i % 2 ? 0 : 1]
+      return m[0] * (c[0] - f[0]) + m[1] * (c[1] - f[1]) > 0
+    }
+    if (detail) { rib(tile, p, q, 0.14); for (const [i, e] of [[1, 1], [2, 1], [3, 3], [0, 3]]) if (hip(i, e)) rib(tile, b[i], e === 1 ? q : p, 0.14) }
     return w
   }
   /** A thin raised strip along a roof edge. */
@@ -213,15 +238,15 @@ function build(detail: boolean) {
 
   // ---------------------------------------------------------------- the Prince's Mansion, 1743-44
   // South wing: brick to the canal and the court, plaster along Ny Vestergade.
-  const sv = wing([[46, -43.67], [85.8, -44.2], [85.8, -33.97], [46, -33.6]], [46, -38.7], [79.8, -39.1], E, 18.4, [plaster, brick, brick, plaster])
+  const sv = wing([[46, -43.67], [85.8, -44.2], [85.8, -33.97], [46, -33.6]], [46, -38.7], [79.8, -39.1], E, 18.4, [plaster, brick, brick, plaster], undefined, -1, { 3: 'open' })
   // Its longer western part, a little higher, ending at the forecourt.
-  const sw = wing([[-10.9, -42.93], [46.3, -43.67], [46.3, -32.95], [-10.9, -32.95]], [-4.5, -38], [46.3, -38.4], E + 0.5, 19.5, [plaster, plaster, plaster, plaster])
+  const sw = wing([[-11.2, -42.93], [46.3, -43.67], [46.3, -32.95], [-8, -32.95]], [-1.28, -38], [46.3, -38.4], E + 0.5, 19.5, [plaster, plaster, plaster, plaster], undefined, -1, { 1: 'open', 3: 'open', at: { 0: [[-11.75, -43.48], [-11.75, -41.98]], 3: [[2, -32.4], [2, -33.9]] } })
   // Main house between the court of honour and the garden.
-  const mh = wing([[58.24, -38.7], [58.24, 12], [44.1, 12], [44.1, -38.7]], [51.2, -38.7], [51.2, 12], 12.0, 18.3, [brick, brick, plaster, plaster])
+  const mh = wing([[58.24, -38.7], [58.24, 12], [44.1, 12], [44.1, -38.7]], [51.2, -38.7], [51.2, 13.5], 12.0, 18.3, [brick, brick, plaster, plaster], undefined, -1, { r: [[58.24, -38.7], [58.24, 13.5], [44.1, 13.5], [44.1, -38.7]], 1: 'open', 3: 'open' })
   // North wing, and the corner house on the canal and Stormgade.
-  const nw = wing([[44, 7.6], [80, 7.6], [80, 16.6], [44, 16.6]], [44, 13.4], [80, 14], E, 18.2, [brick, brick, plaster, plaster])
-  const nc = wing([[85.8, 7.6], [85.7, 37.1], [74.3, 36.85], [74.3, 7.6]], [80, 13.8], [80, 32], E, 18.4, [plaster, plaster, plaster, brick], [[85.8, 7.6], [85.8, 27.4], [74.3, 27.4], [74.3, 7.6]], 3)
-  const sg = wing([[50, 26.9], [80, 27], [80, 36.98], [50, 36.36]], [54.6, 31.8], [80, 32], E, 18.2, [plaster, plaster, plaster, plaster], [[50, 26.9], [81.8, 27], [81.8, 33.5], [50, 32.9]])
+  const nw = wing([[44, 7.6], [80, 7.6], [80, 16.6], [44, 16.6]], [44, 13.4], [80, 13.8], E, 18.4, [brick, brick, plaster, plaster], undefined, -1, { r: [[44, 7.6], [85.8, 7.6], [74.3, 16.6], [44, 16.6]], 1: [[1, 0], [-1, 0]], 3: 'open' })
+  const nc = wing([[85.8, 7.6], [85.7, 37.1], [74.3, 36.85], [74.3, 7.6]], [80, 13.8], [80, 32], E, 18.4, [plaster, plaster, plaster, brick], [[85.8, 7.6], [85.8, 27.4], [74.3, 27.4], [74.3, 7.6]], 3, { r: [[85.8, 7.6], [85.7, 37.1], [74.3, 26.98], [74.3, 16.6]], 1: [[0, 1], [0, -1]], 3: [[0, 1], [0, -1]] })
+  const sg = wing([[50, 26.9], [80, 27], [80, 36.98], [50, 36.36]], [54.6, 31.8], [80, 32], E, 18.4, [plaster, plaster, plaster, plaster], [[50, 26.9], [81.8, 27], [81.8, 33.5], [50, 32.9]], -1, { r: [[50, 26.9], [74.3, 26.98], [85.7, 37.1], [50, 36.36]], 1: [[-1, 0], [1, 0]] })
 
   // Canal front of the three-bay pavilion and of the corner house. u runs north.
   const canal = new Wall([85.8, -44.2], [85.8, 37.1]), cu = (y: number) => y + 44.2
@@ -339,24 +364,38 @@ function build(detail: boolean) {
   nv.rect(brick, nv.L - 0.75, nv.L, F, E - 0.62, 0.05)
   pipes(nv, [1.1, 18.4, 35.6, 53, 74, 95.6].map((q) => nv.L - q))
   for (const x of [38.1, 29.2, 20.3, 11.4, 2.6]) dormer(x, -41.0, 14.6, [0, -1])
-  // The fire wall between the two parts of the wing.
-  prism(plaster, rectRing(45.9, -43.9, 46.4, -33.3), F, E + 0.5)
-  for (const s of [-1, 1]) for (const f of [-1, 1]) face(plaster, [[46.15 + f * 0.25, -38.5 + s * 5.5, E], [46.15 + f * 0.25, -38.5, E], [46.15 + f * 0.25, -38.5, 20.1], [46.15 + f * 0.25, -38.5 + s * 5.5, E + 1.0]], [f, 0, 0])
-  for (const s of [-1, 1]) face(plaster, [[45.9, -38.5, 20.1], [46.4, -38.5, 20.1], [46.4, -38.5 + s * 5.5, E + 1.0], [45.9, -38.5 + s * 5.5, E + 1.0]], [0, s, 1])
+  // The higher roof ends in a slated verge over the lower one, as the aerial view shows.
+  { const X0 = 46.0, X1 = 46.78, top: XY[] = [[-44.2, E + 0.55], [-42.7, E + 1.65], [-38.4, 19.68], [-33.9, E + 1.65], [-32.4, E + 0.55]]
+    for (let i = 0; i < 4; i++) {
+      const [[y0, z0], [y1, z1]] = [top[i], top[i + 1]]
+      face(tile, [[X0, y0, z0], [X1, y0, z0], [X1, y1, z1], [X0, y1, z1]], [0, z0 - z1, y1 - y0])
+      for (const [x, n] of [[X0, -1], [X1, 1]]) face(tile, [[x, y0, z0], [x, y1, z1], [x, y1, z1 - 2.2], [x, y0, z0 - (i === 0 ? 0 : 2.2)]], [n, 0, 0])
+    }
+    prism(plaster, rectRing(45.9, -43.6, 46.37, -33.3), F, E + 0.5)
+    const foot = rectRing(X0 - 0.05, -44.25, X1 + 0.05, -43.5); prism(plaster, foot, E - 0.1, E + 0.55, null); face(plaster, up(foot, E - 0.1), [0, 0, -1]) } // the foot closes the cornices
 
   // ---------------------------------------------------------------- the museum's wings of 1929-38
   const W = 13.8, R = 21.6
-  const gw = wing([[4.45, -42.5], [4.45, 22.2], [-11.2, 22.2], [-11.2, -42.75]], [-3.4, -35], [-3.4, 14.6], W, R, [plaster, plaster, plaster, plaster])
-  const gn = wing([[0, 6.9], [46, 7.05], [46, 22.2], [0, 22.1]], [0, 14.6], [46, 14.6], W, R, [plaster, plaster, plaster, plaster])
-  const fb = wing([[-34, -19.1], [-4, -19.9], [-4, -5], [-34, -5]], [-34, -12.6], [-4, -12.6], W, R - 0.05, [plaster, plaster, plaster, plaster])
-  const fw = wing([[-28.05, -42.6], [-28.05, 27], [-42.6, 27], [-42.6, -42.4]], [-35.3, -35], [-35.3, 27], W, R - 0.05, [plaster, plaster, plaster, plaster])
-  const ny = wing([[-68, -42.1], [-28.1, -42.9], [-28.1, -27.6], [-68, -27.2]], [-68, -34.6], [-35.4, -35], W, R, [plaster, plaster, plaster, plaster])
-  // Vester Voldgade, askew to the rest, and Stormgade over its long colonnade.
+  // Vester Voldgade's corners, askew to the rest: `on` goes a metres along it and b into the block.
   const SWc: XY = [-72.7, -42.0], NWc: XY = [-93.6, 33.4], dv: XY = [-0.2671, 0.9637], iv: XY = [0.9637, 0.2671]
   const on = (o: XY, a: number, b: number): XY => [o[0] + dv[0] * a + iv[0] * b, o[1] + dv[1] * a + iv[1] * b]
-  const vv = wing([on(SWc, -4.45, 15), on(NWc, -3.95, 15), NWc, SWc], on(SWc, 5.5, 7.5), on(NWc, -9.4, 7.5), W, R, [plaster, plaster, plaster, plaster], [on(SWc, -4.45, 15), on(NWc, -7.2, 15), on(NWc, -3.4, 0), SWc])
+  // Its ridge's ends, and the courtyard corners of the two turns.
+  const vi: XY = [-iv[0], -iv[1]], SR = on(SWc, 5.5, 7.5), NR = on(NWc, -9.4, 7.5), SWi = on(SWc, 11.2, 15), NWi = on(NWc, -19.21, 15)
+  const gw = wing([[4.45, -41], [4.45, 22.2], [-11.2, 22.2], [-11.2, -41]], [-3.4, -36.56], [-3.4, 14.6], W, R, [plaster, plaster, plaster, plaster], undefined, -1, { r: [[4.45, -42.5], [4.45, 6.97], [-11.2, 22.2], [-11.2, -42.75]], 1: [[0, -1], [0, 1]], 3: 'open', at: { 0: [[5, -41.26], [3.5, -41.26]], 3: [[-11.75, -41.9], [-10.25, -41.23]] } })
+  // Towards Ny Vestergade the slope of the lower wing runs on up into this one's hip, one plane, as the tower view shows.
+  { const e = E + 0.5, hip: V3[] = [[-11.75, -41.98, e + 0.98], [-11.75, -41.9, W], [-10.25, -41.23, W + 0.98], [-3.4, -36.56, R], [-1.28, -38, 19.5]]
+    face(tile, hip, [0, -1, 0.7])
+    face(tile, [[-11.75, -43.48, e], hip[0], hip[1], [-11.75, -41.9, e]], [-1, 0, 0])
+    prism(plaster, rectRing(-11.2, -42.85, -8, -40.9), F, e - 0.05, null)
+    if (detail) { rib(tile, hip[2], hip[3], 0.14) } }
+  const gn = wing([[0, 6.9], [46, 7.05], [46, 22.2], [0, 22.1]], [-3.4, 14.6], [46, 14.6], W, R, [plaster, plaster, plaster, plaster], undefined, -1, { r: [[4.45, 6.97], [46, 7.05], [46, 22.2], [-11.2, 22.2]], 3: [[-1, 0], [1, 0]] })
+  const fb = wing([[-34, -19.1], [-4, -19.9], [-4, -5], [-34, -5]], [-35.3, -12.6], [-3.4, -12.6], W, R, [plaster, plaster, plaster, plaster], undefined, -1, { r: [[-35.3, -19.07], [-3.4, -19.92], [-3.4, -5], [-35.3, -5]], 1: 'open', 3: 'open' })
+  const fw = wing([[-28.05, -42.6], [-28.05, 27], [-42.6, 27], [-42.6, -42.4]], [-35.3, -35], [-35.3, 27.3], W, R, [plaster, plaster, plaster, plaster], undefined, -1, { r: [[-28.05, -42.9], [-28.05, 27.3], [-42.6, 27.3], [-42.6, -27.45]], 1: 'open', 3: [[0, 1], [0, -1]] })
+  const ny = wing([[-68, -42.1], [-28.1, -42.9], [-28.1, -27.6], [-68, -27.2]], SR, [-35.3, -35], W, R, [plaster, plaster, plaster, plaster], undefined, -1, { r: [SWc, [-28.05, -42.9], [-42.6, -27.45], SWi], 1: [[1, 0], [-1, 0]], 3: [iv, vi] })
+  // Vester Voldgade, and Stormgade over its long colonnade.
+  const vv = wing([on(SWc, -4.45, 15), on(NWc, -3.95, 15), NWc, SWc], SR, NR, W, R, [plaster, plaster, plaster, plaster], [on(SWc, -4.45, 15), on(NWc, -7.2, 15), on(NWc, -3.4, 0), SWc], -1, { r: [SWi, NWi, NWc, SWc], 1: [[0, -1], [0, 1]], 3: [[0, -1], [0, 1]] })
   const EX = -2.5, sy = (x: number) => 33.4 + (x + 93.6) * 0.02064
-  const sgw = wing([on(NWc, -15.4, 0), [EX, 20.4], [EX, sy(EX)], NWc], [-83.3, 26.1], [EX - 7.6, 27.8], W, R, [plaster, plaster, plaster, plaster], [on(NWc, -15.4, 0), [EX, 20.4], [EX, sy(EX) - 3.4], on(NWc, -3.5, 0)])
+  const sgw = wing([on(NWc, -15.4, 0), [EX, 20.4], [EX, sy(EX)], NWc], NR, [EX - 7.6, 27.8], W, R, [plaster, plaster, plaster, plaster], [on(NWc, -15.4, 0), [EX, 20.4], [EX, sy(EX) - 3.4], on(NWc, -3.5, 0)], -1, { r: [NWi, [EX, 20.4], [EX, sy(EX)], NWc], 3: [vi, iv] })
 
   // Stormgade: thirty-nine bays, a column to each; then the open colonnade under a balustrade.
   const sl = new Wall([EX, sy(EX)], NWc), SN = 36, sp = (sl.L - 1.9) / SN
@@ -424,7 +463,7 @@ function build(detail: boolean) {
   for (const x of [-26.3, -13.0]) chimney(x, -12.6, 18.5, 23.6, 0.55, 1.1)
 
   // The garden court: the west side in three fives, the north side in two rows over the bushes.
-  const gWest = gw[0], gy = (y: number) => y + 42.5
+  const gWest = gw[0], gy = (y: number) => y + 41
   plain.add(gWest); plain.add(gn[0])
   for (const y of [...seq(5, -4.2, 2.42), ...seq(5, -32.0, 2.42)]) for (const z of [TOP2, MID2, GF2]) window(gWest, gy(y), 0.66, z[0], z[1], { sill: true })
   for (const y of seq(5, -19.6, 3.15)) { window(gWest, gy(y), 0.6, TOP2[0] + 0.9, TOP2[1], { sill: true }); window(gWest, gy(y), 0.75, 6.3, 9.8, { frame: 0.12, head: 0.65 }); window(gWest, gy(y), 0.66, GF2[0], GF2[1], { sill: true }) }
@@ -463,7 +502,7 @@ function build(detail: boolean) {
 
   // Chimneys, where the tower and the aerial view show them.
   chimney(78.9, -39.1, 16.5, 20.2, 0.45, 0.45, brick); chimney(61, -38.9, 16.5, 19.7, 0.4, 0.4, brick); chimney(46.2, -38.5, 16, 21.2, 0.5, 1.2)
-  chimney(80, 17.2, 16.5, 20.1, 0.45, 0.55, brick); chimney(80, 25.4, 16.5, 19.7, 0.5, 1.5); chimney(56.6, 13.4, 15.5, 20.1, 0.5, 0.9); chimney(45.2, 14.6, 17.5, 22.9, 0.5, 1.3)
+  chimney(80, 17.2, 16.5, 20.1, 0.45, 0.55, brick); chimney(80, 25.4, 16.5, 19.7, 0.5, 1.5); chimney(56.6, 13.4, 15.5, 20.1, 0.5, 0.9); chimney(44.2, 14.6, 17.5, 22.9, 0.5, 1.3)
   chimney(-3.4, -32.9, 19.5, 23.2, 0.9, 0.45); chimney(-3.4, -12.6, 19.5, 23.3, 0.6, 1.6); chimney(-3.4, 9.8, 19.5, 22.7, 0.5, 1.1); chimney(1.2, 14.9, 19.5, 23.1, 0.6, 1.3)
   chimney(-35.3, -11.9, 19.5, 22.9, 0.6, 1.8); chimney(-35.3, -32.4, 19.5, 23.2, 0.9, 0.45)
   for (const a of [10, 38, 67.2]) { const p = on(SWc, a, 7.5); chimney(p[0], p[1], 19.5, 23.2, 0.6, 1.3) }
