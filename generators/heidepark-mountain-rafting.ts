@@ -41,8 +41,9 @@
  * its gable, which trees and roofs hide; the lift's side stairs; the number
  * of trestles; the rock's facets.
  * Left out: the river, its kerbs at ground level, lakes, rafts, guide booms,
- * boulders, planting. Stand apart: the footbridge way/38147656, 6 m of path
- * short of the covered bridge; the round hall (heidepark-grottenblitz); the
+ * boulders, planting. A conifer hides the footbridge's last 8 m before the
+ * covered bridge in the aerials; drawn straight on, as OpenStreetMap has it.
+ * Stand apart: the round hall (heidepark-grottenblitz); the
  * beer garden; and the half-timbered hall north of the river.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
@@ -191,6 +192,12 @@ function coveredBridge(P: Parts, fine: boolean) {
   gable(P.shingle, f.q(-L - 0.3, 0, 75.65), f.q(L + 0.3, 0, 75.65), [{ h: 2.15, dz: 0.8 }, { h: 2.15, dz: 0.8 }], 0.16, P.timber)
   for (let i = 0; i <= 8; i += fine ? 1 : 2) { const u = -L + 0.2 + (i / 8) * (2 * L - 0.4); for (const s of [1, -1]) { post(P, f, u, s * W, z - 0.4, 74.95); if (fine) for (const e of [1, -1]) if (Math.abs(u + e) < L) tube(P.timber, [f.q(u, s * W, 74.2), f.q(u + e * 0.8, s * W, 74.9)], [0.07, 0.07], 4) } }
   for (const u of [-6.5, 2.5, 9.5]) { slab(P.rock, f.q(u, 0, 69.7), mul(f.u, 0.6), mul(f.v, 1.3), [0, 0, 0.5], 'd'); for (const s of [1, -1]) { tube(P.timber, [f.q(u, s * 0.8, 70), f.q(u, s * 1.4, z - 0.4)], [0.17, 0.17], fine ? 6 : 4); tube(P.timber, [f.q(u, s * 0.9, 70.1), f.q(u + 1.7, s * 1.3, z - 0.4)], [0.12, 0.12], fine ? 5 : 3); tube(P.timber, [f.q(u, s * 0.9, 70.1), f.q(u - 1.7, s * 1.3, z - 0.4)], [0.12, 0.12], fine ? 5 : 3) } }
+}
+
+/** The covered bridge goes on west as an open one, round the lake's end to the bank (way/38147656, 38147657). */
+function footbridge(P: Parts, fine: boolean) {
+  const west: V3[] = [[85.54, -250.7, 71.95], [82.8, -251.6, 72.05], [80, -251.3, 72.1], [76.9, -250.3, 72.1], [73.4, -248.5, 72.1], [69.1, -246.5, 72.1], [64.8, -244.5, 72.1], [60.5, -242.7, 72.1], [56.2, -241.2, 72.1], [52.3, -240.4, 72.1], [48.8, -241, 72.1], [46.5, -242.5, 72.1], [44, -245, 72.1], [41.6, -247, 72.1]]
+  bridge(P, stations(west, fine ? 2 : 4.5), 2.6, fine, { base: 69.4, bay: 5.5, lamps: true, from: 9 })
 }
 
 function station(P: Parts, fine: boolean) {
@@ -352,4 +359,4 @@ export function save(m: Model, fine: boolean) {
   Bun.write(new URL(`../models/${file}.glb`, import.meta.url).pathname, glb)
   console.log(`${file}: ${Object.values(P).reduce((s, p) => s + p.triangles, 0)} triangles, ${glb.length} bytes; height ${height.toFixed(2)} m; anchor ${ll[0].toFixed(7)}, ${ll[1].toFixed(7)}`)
 }
-if (import.meta.main) for (const fine of [false, true]) save({ id: 'heidepark-mountain-rafting', name: 'Mountain Rafting', anchor: [118, -234], parts: [station, terrace, lift, shed, coveredBridge, cliff] }, fine)
+if (import.meta.main) for (const fine of [false, true]) save({ id: 'heidepark-mountain-rafting', name: 'Mountain Rafting', anchor: [118, -234], parts: [station, terrace, lift, shed, coveredBridge, footbridge, cliff] }, fine)

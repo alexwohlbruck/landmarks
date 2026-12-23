@@ -6,7 +6,8 @@
  * Mack bobsled coaster, 1993: the cars run free in a steel half-pipe between
  * two lifts and two block brakes on rails; the station is in a castle. All
  * geometry is this file's own, with small helpers from ./heidepark-krake.ts,
- * which must be merged with or before it.
+ * which must be merged with or before it,
+ * and the gabled roof from ./heidepark-wildwasserbahn.ts.
  *
  * Frame: x east, y north, z up, metres; bearing 0; park frame about
  * 53.0244 N, 9.8785 E; origin at ANCHOR. Heights are written in m NHN; y = 0
@@ -23,6 +24,8 @@
  *   129229925, 129229929, 129229934, 129229941, 129229943, 129229944,
  *   129229946, 503628094, 503628095, 503628097, 503628098, 671599134 to
  *   671599137. Tagged very_inaccurate, so used for the ride order only.
+ *   Footbridge way/38151567; path way/38151564, which runs over the timber
+ *   tunnel and along the bank, so nothing is drawn for it.
  * - LGLN (2017), DOM1 and DGM1, flown 2017-03-22, CC BY 4.0,
  *   https://ni-lgln-opengeodata.hub.arcgis.com : plan and height of the trough
  *   every 4 m, castle ridge, eaves, lanterns, balconies, timber roofs, ground.
@@ -51,6 +54,7 @@
 import type { TrackFrame } from './coaster-kit'
 import { ORIGIN, add, catwalk, dot, mul, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
+import { gable } from './heidepark-wildwasserbahn'
 import { PALETTE, finish, type Swatch } from './palette'
 
 /** DGM1, m NHN, medians: rows south to north from y 165, columns west to east from x 90. */
@@ -381,6 +385,29 @@ function castle(P: Parts, fine: boolean) {
   { const c = At(118, 282); box(P.rubble, c, [3.6, -0.36, 0], [0.13, 1.35, 0], H(82.4), H(86)) }
 }
 
+/** The roofed timber footbridge over the run from the last circle (way/38151567). */
+function footbridge(P: Parts, fine: boolean) {
+  const H = (z: number) => z - DATUM, o = At(140.85, 202.95), u = unit([8.7, 5.3, 0]), v: V3 = [-u[1], u[0], 0], q = (i: number, j: number, z: number): V3 => add([o[0], o[1], H(z)], add(mul(u, i), mul(v, j)))
+  const a = -7.4, b = 7.8, W = 1.3, z = 75, R = 5.1, posts = fine ? [-4.8, -1.6, 1.6, 4.8] : [-4.8, 4.8]
+  // Deck on two beams, with railings.
+  slab(P.rubble, q((a + b) / 2, 0, z - 0.1), mul(u, (b - a) / 2), mul(v, W), [0, 0, 0.1])
+  for (const s of [1, -1]) {
+    slab(P.dark, q((a + b) / 2, s * (W - 0.1), z - 0.4), mul(u, (b - a) / 2), mul(v, 0.12), [0, 0, 0.22])
+    if (fine) for (const h of [0.35, 0.7, 1.05]) slab(P.dark, q((a + b) / 2, s * (W - 0.08), z + h), mul(u, (b - a) / 2), mul(v, 0.05), [0, 0, 0.07])
+    else slab(P.dark, q((a + b) / 2, s * (W - 0.08), z + 0.7), mul(u, (b - a) / 2), mul(v, 0.05), [0, 0, 0.4])
+    for (const i of posts) {
+      box(P.dark, q(i, s * (W + 0.02), 0), mul(u, 0.1), mul(v, 0.1), H(z - 0.5), H(77.45), 'dD')
+      if (fine) for (const e of [1, -1]) if (Math.abs(i + e * 0.7) < R) tube(P.dark, [q(i, s * W, 76.8), q(i + e * 0.7, s * W, 77.4)], [0.06, 0.06], 4)
+    }
+    if (fine) for (const i of [a + 0.1, b - 0.1]) box(P.dark, q(i, s * (W - 0.08), 0), mul(u, 0.08), mul(v, 0.08), H(z), H(z + 1.12), 'd')
+    if (fine) slab(P.dark, q(0, s * W, 77.42), mul(u, R), mul(v, 0.08), [0, 0, 0.08])
+  }
+  if (fine) for (const i of posts) slab(P.dark, q(i, 0, 77.42), mul(u, 0.08), mul(v, W), [0, 0, 0.08])
+  // A pier each side of the trough.
+  for (const i of [-4.8, 4.8]) for (const s of [1, -1]) box(P.dark, q(i, s * 0.95, 0), mul(u, 0.16), mul(v, 0.16), H(71.6), H(z - 0.5), 'dD')
+  gable(P.dark, q(-R - 0.2, 0, 78.35), q(R + 0.2, 0, 78.35), [{ h: 1.95, dz: 1.05 }, { h: 1.95, dz: 1.05 }], 0.14, P.dark)
+}
+
 /** The timber roofs over the low track by the hillside, and the mouths of its two tunnels. */
 function sheds(P: Parts, fine: boolean) {
   const H = (z: number) => z - DATUM, up: V3 = [0, 0, 1]
@@ -408,8 +435,7 @@ function sheds(P: Parts, fine: boolean) {
   const thinOut = (l: P2[]) => (fine ? l : l.filter((_, i) => i % 2 === 0 || i === l.length - 1))
   cover(thinOut([[142.7, 233.6], [142.6, 236.5], [142.7, 239.5], [143.2, 242.5], [144.4, 245.4], [146.6, 248], [149.6, 249.8], [152.8, 250.4]]), 2.9, 77.4, 78.7, 72.4)
   cover(thinOut([[172, 234.4], [173.4, 231.8], [174, 229], [173.4, 226.2], [171.8, 224.2], [169, 223]]), 2.6, 76.4, 77.6, 72.4)
-  // Footbridge over the run from the last circle.
-  { const a = At(134.4, 200.4), b = At(146.2, 206.2), m = mul(add(a, b), 0.5), h = mul(sub(b, a), 0.5), n = unit([-h[1], h[0], 0]); slab(P.dark, add(m, [0, 0, H(77.9)]), h, mul(n, 1.5), [0, 0, 0.18]); for (const s of [1, -1]) slab(P.dark, add(add(m, mul(n, s * 1.4)), [0, 0, H(78.6)]), h, mul(n, 0.07), [0, 0, fine ? 0.55 : 0.6]); for (const s of [-0.92, 0.92]) for (const j of [1, -1]) box(P.dark, add(add(m, mul(h, s)), mul(n, j * 1.1)), [0.16, 0, 0], [0, 0.16, 0], H(71.6), H(77.8), 'dD') }
+  footbridge(P, fine)
   // Tunnel mouths: concrete frames in the slope.
   for (const [x, y, dx, dy, z] of [[118.8, 236.8, 0, 1, 78.3], [137.9, 247.7, -0.2, 0.98, 76.3]]) {
     const c = At(x, y), u: V3 = [dx, dy, 0], v: V3 = [dy, -dx, 0]
