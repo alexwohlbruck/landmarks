@@ -20,7 +20,7 @@
  * Measured: outline, eaves, roof (LoD2's upper mansard is 3.7 m too high, so the DOM was used), terrace. Scaled from photos:
  * tower stages (one telephoto from the Kreuzkirche), storeys, openings, mouldings, dormers. Estimated: tower plan, the
  * tower front's lower openings (taken from the other front, which Gurlitt's plan supports). Invented: which stones are pale,
- * the time on the dials. No night photo was found: the windows stay dark.
+ * the time on the dials. No night photo was found: the windows glow, as STYLE.md has it for facade windows.
  *
  *   bun generators/dresden-dreikoenigskirche.ts
  */
@@ -528,7 +528,7 @@ if (import.meta.main) for (const detail of [false, true]) {
     { part: m.P, material: finish('plaster', 0xeeeae0) },
     { part: m.D, material: finish('sandstone-black', 0x6f665a) },
     { part: m.R, material: finish('roof-tile', 0xb0705a) },
-    { part: m.W, material: { ...PALETTE.window, name: 'glass' } },
+    { part: m.W, material: PALETTE.window },
     { part: m.G, material: finish('gold', 0xd9ae4a) },
   ])
 }
