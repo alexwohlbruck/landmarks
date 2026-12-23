@@ -231,13 +231,13 @@ function build(detail: boolean) {
   const ROWS: XY[] = [[2.2, 4.4], [6.0, 8.25], [10.5, 12.85]]
 
   /** A cross window: sandstone frame, dark lights, and its small pediment. */
-  function cross(w: Wall, u: number, z0: number, z1: number, hw = 0.66, pediment = true) {
+  function cross(w: Wall, u: number, z0: number, z1: number, hw = 0.66, pediment = true, pw = hw + 0.42) {
     const f = 0.2
     if (!detail) {
       if (hw < 0.5) { w.rect(win, u - hw, u + hw, z0, z1, 0.07); return }
       w.rect(stone, u - hw - f, u + hw + f, z0 - 0.14, z1 + 0.16, 0.05)
       w.rect(win, u - hw, u + hw, z0, z1, 0.09)
-      if (pediment) w.poly(stone, [[u - hw - 0.4, z1 + 0.16], [u + hw + 0.4, z1 + 0.16], [u, z1 + 0.72]], 0.12)
+      if (pediment) w.poly(stone, [[u - pw, z1 + 0.16], [u + pw, z1 + 0.16], [u, z1 + 0.72]], 0.12)
       return
     }
     w.box(stone, u - hw - f, u + hw + f, z0 - 0.16, z1 + 0.16, 0, 0.1)
@@ -246,12 +246,15 @@ function build(detail: boolean) {
     if (m) w.rect(stone, u - m, u + m, z0, z1, 0.17)
     const zt = z0 + (z1 - z0) * 0.55
     if (m) w.rect(stone, u - hw, u + hw, zt - 0.075, zt + 0.075, 0.17)
-    if (pediment) w.solid(stone, [[u - hw - 0.42, z1 + 0.16], [u + hw + 0.42, z1 + 0.16], [u, z1 + 0.72]], 0, 0.26)
+    if (pediment) w.solid(stone, [[u - pw, z1 + 0.16], [u + pw, z1 + 0.16], [u, z1 + 0.72]], 0, 0.26)
   }
+  /** How far a band standing `d` proud runs past a corner to meet the next wall's: octagons turn less. */
+  const mitre = (ring: XY[], d: number) => d * (ring.length === 8 ? Math.tan(Math.PI / 8) : 1)
   /** A string course: a chamfered ledge close up, a plain raised band from afar. */
-  function line(ring: XY[], z: number) {
+  function line(ring: XY[], z: number, hidden: number[] = []) {
     if (detail) return course(stone, ring, z)
-    for (const w of wallsOf(ring)) w.rect(stone, 0, w.L, z - 0.17, z + 0.17, 0.05)
+    // Run out to meet the next wall's band at the corner; `hidden` walls stand against another volume.
+    wallsOf(ring).forEach((w, i) => { if (!hidden.includes(i)) w.rect(stone, -mitre(ring, 0.05), w.L + mitre(ring, 0.05), z - 0.17, z + 0.17, 0.05) })
   }
   /** A moulding across a gable: a box close up, a flat band from afar. */
   function ledge(w: Wall, u0: number, u1: number, z0: number, z1: number, d0: number, d1: number) {
@@ -259,8 +262,8 @@ function build(detail: boolean) {
     else w.rect(stone, u0, u1, z0, z1, d0 + 0.07)
   }
   /** The foot of a wall: a granite plinth under a sandstone weathering. */
-  function plinth(ring: XY[], d = 0.22) {
-    if (!detail) { for (const w of wallsOf(ring)) w.rect(stone, 0, w.L, 0.75, 1.1, 0.05); return }
+  function plinth(ring: XY[], d = 0.22, hidden: number[] = []) {
+    if (!detail) { wallsOf(ring).forEach((w, i) => { if (!hidden.includes(i)) w.rect(stone, -mitre(ring, 0.05), w.L + mitre(ring, 0.05), 0.75, 1.1, 0.05) }); return }
     profile(brick, ring, [[0, d], [0.75, d]])
     profile(stone, ring, [[0.75, d], [1.0, d], [1.15, 0]])
   }
@@ -269,7 +272,7 @@ function build(detail: boolean) {
     if (!detail) return
     wallsOf(ring).forEach((w, i) => {
       if (walls && !walls.includes(i)) return
-      for (const z of zs) w.rect(stone, 0.02, w.L - 0.02, z - 0.08, z + 0.08, 0.035)
+      for (const z of zs) w.rect(stone, -mitre(ring, 0.035), w.L + mitre(ring, 0.035), z - 0.08, z + 0.08, 0.035)
     })
   }
   /** Alternating quoin blocks up a tower's corners. */
@@ -279,12 +282,26 @@ function build(detail: boolean) {
     for (const i of corners) for (let z = z0, k = 0; z < z1 - 0.3; z += 0.95, k++) {
       const h = 0.5
       const m = Math.min(0.9, w[i].L * 0.26), long = k % 2 ? m : m * 0.6, short = k % 2 ? m * 0.6 : m
-      w[i].rect(stone, 0, long, z, Math.min(z + h, z1), 0.045)
+      w[i].rect(stone, -mitre(ring, 0.045), long, z, Math.min(z + h, z1), 0.045)
       const v = w[(i + n - 1) % n]
-      v.rect(stone, v.L - short, v.L, z, Math.min(z + h, z1), 0.045)
+      v.rect(stone, v.L - short, v.L + mitre(ring, 0.045), z, Math.min(z + h, z1), 0.045)
     }
   }
   const BANDS = [3.4, 6.7, 8.0, 11.3, 12.4]
+
+  /** Brick walls round a ring, but for the `hidden` ones that stand against another volume. */
+  function walls(r: XY[], z1: number, hidden: number[]) {
+    wallsOf(r).forEach((w, i) => { if (!hidden.includes(i)) w.rect(brick, 0, w.L, 0, z1) })
+  }
+  /** `turned` ending in a true point: one triangle a side at the tip instead of two. */
+  function spike(p: Part, x: number, y: number, prof: XY[], n: number) {
+    const body = prof.slice(0, -1), [zt] = prof[prof.length - 1], [zb, rb] = body[body.length - 1], b = up(ngon(x, y, rb, n), zb)
+    if (body.length > 1) turned(p, x, y, body, n)
+    for (let i = 0; i < n; i++) p.tri(b[i], b[(i + 1) % n], [x, y, zt])
+  }
+  /** A figure: posed masses close up, a plain pointed post from afar. */
+  const statue = (x: number, y: number, z: number, h: number) =>
+    detail ? figure(stone, x, y, z, h) : spike(stone, x, y, [[z, h * 0.17], [z + h * 0.8, h * 0.15], [z + h, 0]], 4)
 
   // ---- the main block
   const X0 = -21.95, X1 = 23.6, Y0 = -5, Y1 = 5.6, YR = 0.3
@@ -304,7 +321,33 @@ function build(detail: boolean) {
     face(copper, [[X0 + G, ye, EAVE - 0.25], [X1 - G, ye, EAVE - 0.25], [X1 - G, s < 0 ? Y0 : Y1, EAVE - 0.25], [X0 + G, s < 0 ? Y0 : Y1, EAVE - 0.25]], [0, 0, -1])
   }
 
+  // The roof's ends: the slopes show past the gables' shoulders, so they are closed.
+  for (const [x, e] of [[X0 + G, -1], [X1 - G, 1]]) {
+    face(copper, [[x, Y0 - o, EAVE - 0.25], [x, Y1 + o, EAVE - 0.25], [x, Y1 + o, EAVE], [x, YR, RIDGE], [x, Y0 - o, EAVE]], [e, 0, 0])
+  }
+
   // ---- the curved end gables
+  /** As `gable`, but the coping reaches out as far as the rim stands proud, so the rim has an edge. */
+  function curved(w: Wall, uc: number, prof: XY[], thick: number, rim: number, d = 0) {
+    const f = d + 0.05, inn: V3 = [-w.n[0], -w.n[1], 0]
+    for (let k = 0; k < prof.length - 1; k++) {
+      const [z0, h0] = prof[k], [z1, h1] = prof[k + 1]
+      if (Math.abs(z1 - z0) + Math.abs(h1 - h0) < 1e-6) continue
+      for (const s of [-1, 1]) {
+        const m: V3 = [w.t[0] * s * (z1 - z0), w.t[1] * s * (z1 - z0), h0 - h1]
+        face(stone, [w.at(uc + s * h0, z0, f), w.at(uc + s * h1, z1, f), w.at(uc + s * h1, z1, d - thick), w.at(uc + s * h0, z0, d - thick)], m)
+      }
+      if (z1 - z0 < 1e-6) continue
+      const pts: XY[] = [[uc - h0, z0], [uc + h0, z0], [uc + h1, z1], [uc - h1, z1]]
+      const small = Math.max(h0, h1) < 0.45 // finials are all stone, and flush with the rim
+      if (z1 > 14.6) face(small ? stone : brick, pts.map(([u, z]) => w.at(u, z, d - thick)), inn) // lower down it is inside the roof
+      w.poly(small ? stone : brick, pts, small ? f : d)
+      if (!small) for (const s of [-1, 1]) w.poly(stone, [[uc + s * h0, z0], [uc + s * h1, z1], [uc + s * Math.max(0, h1 - rim), z1], [uc + s * Math.max(0, h0 - rim), z0]], f)
+      if (!small && detail) for (const s of [-1, 1]) if (Math.min(h0, h1) > rim) face(stone, [w.at(uc + s * (h0 - rim), z0, f), w.at(uc + s * (h1 - rim), z1, f), w.at(uc + s * (h1 - rim), z1, d), w.at(uc + s * (h0 - rim), z0, d)], [-w.t[0] * s, -w.t[1] * s, 0])
+    }
+    const [zt, ht] = prof[prof.length - 1]
+    if (ht > 0) face(stone, [w.at(uc - ht, zt, f), w.at(uc + ht, zt, f), w.at(uc + ht, zt, d - thick), w.at(uc - ht, zt, d - thick)], [0, 0, 1])
+  }
   const q = detail ? 8 : 4
   const swell = (z0: number, h0: number, z1: number, h1: number, n = q): XY[] =>
     // A quarter ellipse bulging out from (z0, h0) to (z1, h1).
@@ -315,13 +358,13 @@ function build(detail: boolean) {
   const big: XY[] = [
     [EAVE, 5.3], [15.0, 4.95], [15.0, 4.3], ...swell(15.05, 4.3, 16.75, 2.95), [16.75, 2.85], [18.2, 2.85], [18.2, 3.05], [18.5, 3.05],
     [18.5, 2.2], ...swell(18.55, 2.2, 20.15, 1.25), [20.15, 1.4], [20.4, 1.4], [20.4, 0.95], [20.9, 1.12], [21.4, 0.8], [22.2, 0.72], [22.2, 1.0], [22.5, 1.0],
-    [22.5, 0.32], [23.4, 0.3], [23.4, 0.42], [23.6, 0.3], [24.6, 0.03],
+    [22.5, 0.32], [23.4, 0.3], [23.4, 0.42], [23.6, 0.3], [24.6, 0],
   ]
   for (const w of [SE, NW]) {
     const uc = w.L / 2
-    gable(brick, stone, w, uc, big, G, 0.28)
+    curved(w, uc, big, G, 0.28)
     ledge(w, 0, w.L, EAVE - 0.18, EAVE + 0.14, 0, 0.2)
-    ledge(w, uc - 2.95, uc + 2.95, 16.6, 16.85, 0, 0.14)
+    ledge(w, uc - 2.85, uc + 2.85, 16.6, 16.85, 0, 0.14)
     ledge(w, uc - 3.05, uc + 3.05, 18.2, 18.5, 0, 0.2)
     ledge(w, uc - 1.4, uc + 1.4, 20.15, 20.4, 0, 0.14)
     // The niche with its figure, the ring ornaments and the attic lights.
@@ -330,7 +373,7 @@ function build(detail: boolean) {
       w.rect(stone, uc + s * 1.7 - 0.55, uc + s * 1.7 + 0.55, 16.95, 18.1, 0.05)
       w.rect(win, uc + s * 1.7 - 0.38, uc + s * 1.7 + 0.38, 17.1, 18.0, 0.09)
       const g = w.at(uc + s * 2.75, 18.5, -0.4)
-      figure(stone, g[0], g[1], 18.5, 1.6, detail)
+      statue(g[0], g[1], 18.5, 1.6)
       if (detail) {
         const R = arc(uc + s * 2.25, 15.95, 0.62, 0, 360, 14), r = arc(uc + s * 2.25, 15.95, 0.42, 0, 360, 14)
         for (let i = 0; i < 14; i++) w.poly(stone, [R[i], R[i + 1], r[i + 1], r[i]], 0.06)
@@ -356,7 +399,7 @@ function build(detail: boolean) {
       const at = (d: number, z: number): V3[] => { const g = grow(ring, d); return up(g, z) }
       for (const [i, s] of sides.entries()) {
         s.rect(stone, 0, s.L, 0, EAVE - 0.1)
-        for (const [z0, z1] of ROWS) cross(s, s.L / 2, z0, z1 - 0.05, i === 1 ? 0.68 : 0.24, i === 1)
+        for (const [z0, z1] of ROWS) cross(s, s.L / 2, z0, z1 - 0.05, i === 1 ? 0.68 : 0.24, i === 1, 0.93)
       }
       for (const z of [1.1, S1, S2, EAVE - 0.2]) {
         const a = at(0, z - 0.16), b = at(0.16, z), c = at(0, z + 0.16)
@@ -364,14 +407,14 @@ function build(detail: boolean) {
       }
       const base = at(0.12, EAVE - 0.05), mid1 = at(-0.12, EAVE + 0.55), top = w.at(u, 15.0, 0.05), tip = w.at(u, 15.75, 0.05)
       for (let i = 0; i < 3; i++) { lead.quad(base[i], base[i + 1], mid1[i + 1], mid1[i]); lead.tri(mid1[i], mid1[i + 1], top) }
-      turned(stone, top[0], top[1], [[14.9, 0.14], [tip[2], 0]], 4)
+      spike(stone, top[0], top[1], [[14.9, 0.14], [tip[2], 0]], 4)
     }
   }
 
   // ---- windows of the long fronts
   const swX = [-19.6, -16.3, -12.95, -9.55, -6.25, 5.9, 8.95, 12.0, 14.95, 17.9, 20.9]
   for (const x of swX) for (const [z0, z1] of ROWS) cross(SW, SW.ux(x), z0, z1)
-  const neX = [20.4, 6.1, 3.5, -4.3, -19.7]
+  const neX = [20.4, 5.6, 3.5, -4.3, -19.7]
   for (const x of neX) for (const [z0, z1] of ROWS) if (!(x === 3.5 && z0 > 9)) cross(NE, NE.ux(x), z0, z1, x === 3.5 ? 0.5 : 0.66)
   if (detail) {
     // Bronze busts between the ground-floor windows of the front.
@@ -379,9 +422,9 @@ function build(detail: boolean) {
     for (const x of all) { turned(dark, x, Y0 - 0.3, [[2.1, 0.08], [2.45, 0.24], [2.75, 0.1], [2.95, 0.15], [3.15, 0]], 6) }
   }
   // Two side doors on the court, up a few steps.
-  for (const x of [7.05, -6.6]) {
-    const u = NE.ux(x), d = x > 0 ? 0.72 : 0.62
-    NE.solid(stone, arched(u, d + 0.2, 0, 2.9, q), 0, 0.1)
+  for (const x of [7.12, -6.6]) {
+    const u = NE.ux(x), d = x > 0 ? 0.42 : 0.62
+    NE.solid(stone, arched(u, d + (x > 0 ? 0.14 : 0.2), 0, 2.9, q), 0, 0.1)
     NE.poly(dark, arched(u, d, 0.6, 2.85, q), 0.14)
     NE.box(stone, u - 1.0, u + 1.0, 0, 0.6, 0, 0.9)
   }
@@ -389,11 +432,11 @@ function build(detail: boolean) {
   // ---- dormer gables
   const small: XY[] = [
     [EAVE - 0.3, 2.95], [14.5, 2.7], [15.0, 2.25], [16.5, 2.25], [16.5, 2.5], [16.75, 2.5], [16.75, 2.3], ...swell(16.8, 2.3, 18.4, 1.35, detail ? 7 : 4),
-    [18.4, 1.5], [18.65, 1.5], [18.65, 1.15], [19.3, 1.05], [19.9, 0.5], [19.9, 0.65], [20.1, 0.65], [20.1, 0.25], [21.3, 0.03],
+    [18.4, 1.5], [18.65, 1.5], [18.65, 1.15], [19.3, 1.05], [19.9, 0.5], [19.9, 0.65], [20.1, 0.65], [20.1, 0.25], [21.3, 0],
   ]
   for (const [x, w] of [[-13.2, SW], [14.7, SW], [1.5, NE]] as [number, Wall][]) {
     const u = w.ux(x), s = w === SW ? -1 : 1, yf = s < 0 ? Y0 : Y1
-    gable(brick, stone, w, u, small, 0.55, 0.22, 0.08)
+    curved(w, u, small, 0.55, 0.22, 0.08)
     ledge(w, u - 2.45, u + 2.45, 16.5, 16.75, 0.08, 0.24)
     ledge(w, u - 1.45, u + 1.45, 18.4, 18.65, 0.08, 0.2)
     if (w === SW) cross(new Wall([w.a[0], w.a[1] - 0.08], [w.b[0], w.b[1] - 0.08]), u, 14.15, 16.1, 0.66, false)
@@ -405,7 +448,7 @@ function build(detail: boolean) {
     for (const e of [-1, 1]) {
       const y0 = yf - s * 0.45
       face(copper, [[x + e * h, y0, ze], [x, y0, zr], [x, back(zr), zr], [x + e * h, back(ze), ze]], [e, 0, 1])
-      face(dark, [[x + e * h, y0, ze], [x + e * h, back(ze), ze], [x + e * h, y0, EAVE + 0.6]], [e, 0, 0])
+      face(copper, [[x + e * h, y0, ze], [x + e * h, back(ze), ze], [x + e * h, y0, EAVE + 0.6]], [e, 0, 0])
     }
   }
 
@@ -418,11 +461,12 @@ function build(detail: boolean) {
 
   // ---- openwork copper lanterns
   /** Eight piers with round arches between them, open to the sky, under a cornice. */
-  function lantern(x: number, y: number, r: number, z0: number, z1: number, tall: number, open: boolean) {
+  function lantern(x: number, y: number, r: number, z0: number, z1: number, tall: number, open: boolean, floor: number) {
     const c = ngon(x, y, r), ws = wallsOf(c)
     if (!open) {
       // Too small to open up in the low model: a solid drum with sunk panels.
       dark.loft([up(ngon(x, y, r * 0.86), z0), up(ngon(x, y, r * 0.86), z1)])
+      copper.cap(up(ngon(x, y, floor), z0), true)
       return
     }
     const pw = r * 0.15, t = r * 0.13, W = ws[0].L, sp = z1 - tall
@@ -430,12 +474,20 @@ function build(detail: boolean) {
       // A pier each side of the corner, and the arch's head between.
       for (const [a, b] of [[0, pw], [W - pw, W]]) {
         w.rect(dark, a, b, z0, z1)
+        const back = detail ? t : 0 // no thickness from afar, but both faces
+        face(dark, [w.at(a, z0, -back), w.at(b, z0, -back), w.at(b, z1, -back), w.at(a, z1, -back)], [-w.n[0], -w.n[1], 0])
         if (!detail) continue
-        face(dark, [w.at(a, z0, -t), w.at(b, z0, -t), w.at(b, z1, -t), w.at(a, z1, -t)], [-w.n[0], -w.n[1], 0])
         const e = a === 0 ? b : a, sgn = a === 0 ? 1 : -1
         face(dark, [w.at(e, z0), w.at(e, z0, -t), w.at(e, sp, -t), w.at(e, sp)], [w.t[0] * sgn, w.t[1] * sgn, 0])
       }
       const hw = W / 2 - pw, A = arc(W / 2, sp, hw, 180, 0, detail ? 6 : 4)
+      if (!detail) {
+        // The spandrel as two fans from its top corners and one triangle between, seen from both sides.
+        const l: XY = [pw, z1], r2: XY = [W - pw, z1]
+        for (const f of [[l, A[0], A[1]], [l, A[1], A[2]], [l, A[2], r2], [r2, A[2], A[3]], [r2, A[3], A[4]]]) {
+          w.poly(dark, f); face(dark, f.map(([u, z]) => w.at(u, z)), [-w.n[0], -w.n[1], 0])
+        }
+      } else
       for (let i = 0; i < A.length - 1; i++) {
         const [a, b] = [A[i], A[i + 1]]
         w.poly(dark, [a, b, [b[0], z1], [a[0], z1]])
@@ -452,7 +504,7 @@ function build(detail: boolean) {
       }
     }
     // Floor and ceiling.
-    copper.cap(up(ngon(x, y, r * 1.12), z0), true)
+    copper.cap(up(ngon(x, y, floor), z0), true)
     dark.cap(up(ngon(x, y, r), z1), false)
   }
   const cornice = (x: number, y: number, r: number, z0: number, z1: number, d: number) =>
@@ -481,8 +533,8 @@ function build(detail: boolean) {
   const TX = 1.0, TY = -8.3, T = rectRing(-2.3, -11.6, 4.3, -5)
   const SQ = 25.7, OCT = 29.5, TC = [S1, S2, 14.65, 18.5, 22.45]
   brick.loft([up(T, 0), up(T, SQ)])
-  plinth(T)
-  for (const z of TC) line(T, z)
+  plinth(T, 0.22, [2])
+  for (const z of TC) line(T, z, z < EAVE ? [2] : [])
   profile(stone, T, [[SQ - 0.3, 0], [SQ - 0.1, 0.2], [SQ + 0.1, 0.2]], true)
   bands(T, [...BANDS, 13.3, 15.8, 17.4, 19.7, 21.3, 23.5, 24.8])
   quoins(T, 1.2, SQ - 0.3, [0, 1]); quoins(T, 21, SQ - 0.3, [2, 3])
@@ -507,21 +559,21 @@ function build(detail: boolean) {
   for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
     const cx = TX + sx * 2.75, cy = TY + sy * 2.75
     if (detail) turned(lead, cx, cy, [[SQ + 0.1, 0.62], [SQ + 0.4, 0.4], [SQ + 0.55, 0.02]], 6)
-    figure(stone, cx, cy, SQ + 0.35, 1.9, detail)
+    statue(cx, cy, SQ + 0.35, 1.9)
   }
   // Copper skirt and the three open lanterns.
   turned(copper, TX, TY, [[OCT - 0.02, 3.75], [OCT + 0.12, 3.75], [30.3, 3.05], [31.25, 2.4]])
   turned(dark, TX, TY, [[OCT - 0.25, 3.25], [OCT - 0.02, 3.75]])
   turned(dark, TX, TY, [[31.2, 2.45], [31.45, 2.45]])
-  lantern(TX, TY, 2.25, 31.45, 34.35, 0.85, true)
+  lantern(TX, TY, 2.25, 31.45, 34.35, 0.85, true, 2.45)
   cornice(TX, TY, 2.25, 34.25, 35.0, 0.4)
   turned(copper, TX, TY, [[35.0, 2.68], [35.45, 2.1], [36.0, 1.68]])
   turned(dark, TX, TY, [[35.98, 1.7], [36.15, 1.7]])
-  lantern(TX, TY, 1.52, 36.15, 38.4, 0.62, true)
+  lantern(TX, TY, 1.52, 36.15, 38.4, 0.62, true, 1.7)
   cornice(TX, TY, 1.52, 38.3, 38.95, 0.24)
   turned(copper, TX, TY, [[38.95, 1.8], [39.4, 1.3], [39.75, 1.0]])
   turned(dark, TX, TY, [[39.73, 1.0], [39.9, 1.0]])
-  lantern(TX, TY, 0.85, 39.9, 41.3, 0.42, detail)
+  lantern(TX, TY, 0.85, 39.9, 41.3, 0.42, detail, 1.0)
   cornice(TX, TY, 0.8, 41.2, 41.6, 0.2)
   turned(copper, TX, TY, [[41.6, 1.02], [42.2, 0.6], [43.3, 0.14]])
   mast(TX, TY, 43.3, 50.6, 1)
@@ -530,20 +582,20 @@ function build(detail: boolean) {
   {
     const r: XY[] = [[4.3, -8.4], [5.25, -7.45], [5.25, -5], [4.3, -5]]
     const zt = 24.4
-    brick.loft([up(r, 0), up(r, zt)])
-    for (const z of TC.slice(0, 5)) line(r, z)
+    walls(r, zt, [3])
+    for (const z of TC.slice(0, 5)) line(r, z, z < EAVE ? [2, 3] : [3])
     bands(r, [...BANDS, 13.3, 15.8, 17.4, 19.7, 21.3, 23.5], [0, 1])
     profile(stone, r, [[zt - 0.3, 0], [zt - 0.1, 0.15], [zt + 0.05, 0.15]])
     const g = up(grow(r, 0.12), zt + 0.05), apex: V3 = [4.3, -6.3, zt + 0.95]
     for (let i = 0; i < 2; i++) lead.tri(g[i], g[i + 1], apex)
     lead.tri(g[2], g[3], apex)
     const w = wallsOf(r)
-    for (const [z0, z1] of [[1.4, 3.2], ...tr.slice(1).map(([a]) => [a + 0.2, a + 1.7])]) cross(w[1], 1.1, z0, z1 - (z0 < 2 ? 0 : 0.1), 0.34, false)
+    for (const [z0, z1] of [[1.4, 3.2], ...tr.slice(1).map(([a]) => [a + 0.2, Math.min(a + 1.7, 24.1)])]) cross(w[1], 1.1, z0, z1 - (z0 < 2 ? 0 : 0.1), 0.34, false)
   }
   {
     const r = rectRing(-5.0, -7.85, -2.3, -5), w = wallsOf(r)
-    brick.loft([up(r, 0), up(r, 13.9)])
-    for (const z of [S1, S2]) line(r, z)
+    walls(r, 13.9, [1, 2])
+    for (const z of [S1, S2]) line(r, z, [1, 2])
     bands(r, BANDS, [0, 3])
     quoins(r, 1.2, 13.6, detail ? [0] : [])
     profile(stone, r, [[13.6, 0], [13.8, 0.18], [13.95, 0.18]])
@@ -555,10 +607,12 @@ function build(detail: boolean) {
     const g = grow(r, over), cx = (g[0][0] + g[2][0]) / 2, cy = (g[0][1] + g[2][1]) / 2
     const k = detail ? 5 : 3
     const rings = Array.from({ length: k + 1 }, (_, i) => {
-      const a = (i / k) * (Math.PI / 2), s = Math.max(0.02, Math.cos(a))
+      const a = (i / k) * (Math.PI / 2), s = Math.cos(a)
       return g.map(([x, y]) => [cx + (x - cx) * s, cy + (y - cy) * s, z + h * Math.sin(a)] as V3)
     })
-    p.loft(rings)
+    p.loft(rings.slice(0, -1))
+    const last = rings[k - 1]
+    for (let i = 0; i < 4; i++) p.tri(last[i], last[(i + 1) % 4], [cx, cy, z + h])
   }
 
   // ---- the two garden-side towers
@@ -566,8 +620,8 @@ function build(detail: boolean) {
   for (const [x0, x1, cx, first] of [[9.3, 16.1, 12.7, -1], [-15.0, -8.6, -11.8, 1]]) {
     const y1 = 10.35, y0 = y1 - 6.4, cy = (y0 + y1) / 2, r = rectRing(x0, y0, x1, y1), w = wallsOf(r)
     brick.loft([up(r, 0), up(r, SEAVE)])
-    plinth(r)
-    for (const z of [S1, S2, 14.6, 18.2]) line(r, z)
+    plinth(r, 0.22, [0])
+    for (const z of [S1, S2, 14.6, 18.2]) line(r, z, z < EAVE ? [0] : [])
     profile(stone, r, [[SEAVE - 0.45, 0], [SEAVE - 0.2, 0.2], [SEAVE, 0.2]])
     bands(r, [...BANDS, 13.3, 15.8, 17.3, 19.4, 20.6])
     quoins(r, 1.2, SEAVE - 0.5, [2, 3]); quoins(r, 15.5, SEAVE - 0.5, [0, 1])
@@ -592,11 +646,11 @@ function build(detail: boolean) {
     copper.cap(up(rectRing(cx - hx * 0.42, cy - hy * 0.42, cx + hx * 0.42, cy + hy * 0.42), 24.6), true)
     if (detail) dark.loft([up(grow(r, 0.2), SEAVE - 0.02), up(rectRing(cx - hx * 1.13, cy - hy * 1.13, cx + hx * 1.13, cy + hy * 1.13), SEAVE + 0.01)])
     turned(dark, cx, cy, [[24.55, 1.45], [24.8, 1.45]])
-    lantern(cx, cy, 1.25, 24.8, 26.65, 0.52, true)
+    lantern(cx, cy, 1.25, 24.8, 26.65, 0.52, true, 1.45)
     cornice(cx, cy, 1.25, 26.55, 27.1, 0.24)
     turned(copper, cx, cy, [[27.1, 1.52], [27.6, 1.05], [28.2, 0.75]])
     turned(dark, cx, cy, [[28.18, 0.76], [28.32, 0.76]])
-    lantern(cx, cy, 0.64, 28.32, 29.6, 0.32, detail)
+    lantern(cx, cy, 0.64, 28.32, 29.6, 0.32, detail, 0.76)
     cornice(cx, cy, 0.6, 29.5, 29.85, 0.17)
     turned(copper, cx, cy, [[29.85, 0.8], [30.3, 0.45], [31.1, 0.11]])
     mast(cx, cy, 31.1, 36.4, 0.78)
@@ -608,8 +662,8 @@ function build(detail: boolean) {
     }
     // The narrow annexes beside them, under lead domes.
     const an = first > 0 ? rectRing(-17.3, 5.6, -15.0, 7.9) : rectRing(7.7, 5.6, 9.3, 7.0), aw = wallsOf(an), zt = 14.2
-    brick.loft([up(an, 0), up(an, zt)])
-    for (const z of [S1, S2]) line(an, z)
+    walls(an, zt, [0, 1])
+    for (const z of [S1, S2]) line(an, z, [0, 1])
     bands(an, BANDS, first > 0 ? [2, 3] : [2, 3])
     profile(stone, an, [[zt - 0.35, 0], [zt - 0.15, 0.16], [zt, 0.16]])
     domed(lead, an, zt, 1.0, 0.16)
@@ -627,7 +681,7 @@ function build(detail: boolean) {
     profile(stone, r, [[zt - 0.4, 0], [zt - 0.15, 0.16], [zt, 0.16]])
     // Low walls to the block: arched landings under a copper hood.
     const link = rectRing(0.15, 5.6, 2.35, 7.1)
-    brick.loft([up(link, 0), up(link, 14.9)]); domed(copper, link, 14.9, 1.1, 0.2)
+    walls(link, 14.9, [2]); domed(copper, link, 14.9, 1.1, 0.2)
     const lw = wallsOf(link)
     for (const w of [lw[1], lw[3]]) for (const z of [6.2, 10.0]) {
       w.poly(stone, arched(w.L / 2, 0.66, z, z + 2.1, q), 0.05); w.poly(dark, arched(w.L / 2, 0.48, z + 0.1, z + 2.1, q), 0.09)
