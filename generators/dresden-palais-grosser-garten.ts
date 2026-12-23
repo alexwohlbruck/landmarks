@@ -24,7 +24,7 @@
  * Simplified: garlands are two or three tapering tiers of leaves, reliefs a few figures, dentils and frieze rosettes wider spaced than
  * built, balusters fewer. The pattern of light and dark stones is invented, only its density follows the photos.
  * Doubts: no photo of the north-east front was found; it is drawn like the south-west one, as Gurlitt's plan shows.
- * No night photo was found, so the windows stay dark. The banner on the south-east front is left out.
+ * No night photo was found, so the windows glow, as STYLE.md has it for facade windows. The banner on the south-east front is left out.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -564,7 +564,7 @@ if (import.meta.main) {
       { part: m.M, material: finish('sandstone-weathered', 0x937f60) },
       { part: m.D, material: finish('dark-sculpture', 0x5f574c) },
       { part: m.R, material: finish('metal-roof', 0x777973) },
-      { part: m.W, material: { ...PALETTE.window, name: 'glass', color: 0x55656f } },
+      { part: m.W, material: { ...PALETTE.window, color: 0x55656f } },
     ])
   }
 }
