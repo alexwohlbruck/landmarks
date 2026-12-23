@@ -72,7 +72,7 @@ export function buildRathaus(detail: boolean, log = false) {
     for (const c of tri) {
       const dr = K.ARC; void dr; extra.push(arch(c, 2.7, 1.7, 4.45, 0.7, W), sq(c, 3.0, 7.75, 10.6, 0.45), sq(c, 3.0, 11.5, 19.5, 0.45))
       if (detail) {
-        for (const [z0, z1] of [[7.75, 10.6], [11.5, 19.5]]) for (const g of [-1, 1]) { fbox(S, F, c + g * 0.82 - 0.14, c + g * 0.82 + 0.14, z0, z1, -0.45, 0.22, 'bk'); cross(F, c + g * 1.24, 0.5, z0, z1, 1, Math.round((z1 - z0) / 1.6), 0.45) }
+        for (const [z0, z1] of [[7.75, 10.6], [11.5, 19.5]]) for (const g of [-1, 1]) { fbox(S, F, c + g * 0.82 - 0.14, c + g * 0.82 + 0.14, z0, z1, -0.45, 0.22, 'k'); cross(F, c + g * 1.24, 0.5, z0, z1, 1, Math.round((z1 - z0) / 1.6), 0.45) }
         cross(F, c, 1.36, 7.75, 10.6, 2, 2, 0.45); cross(F, c, 1.36, 11.5, 15.6, 2, 3, 0.45); cross(F, c, 1.36, 16.3, 19.5, 2, 3, 0.45); fbox(S, F, c - 1.5, c + 1.5, 15.6, 16.2, -0.45, 0.05, 'k'); fbox(Dk, F, c - 0.68, c + 0.68, 12.35, 12.45, -0.2, -0.1, ''); fbox(Dk, F, c - 0.68, c + 0.68, 17.1, 17.2, -0.2, -0.1, '')
         cross(F, c, 2.7, 1.7, 4.45, 4, 1, 0.7); fbox(Dk, F, c - 1.35, c + 1.35, 4.3, 4.6, -0.7, -0.5, 'k'); ringBand(F, c, 1.35, 4.45, 0.35, 0.1, S, true, true)
         for (const s of [c - 1.15, c - 0.4, c + 0.4, c + 1.15]) fbox(G, F, s - 0.03, s + 0.03, 2.4, 3.3, -0.62, -0.52, 'kb')
@@ -108,7 +108,7 @@ export function buildRathaus(detail: boolean, log = false) {
     for (const [i, c] of cs.entries()) {
       if (detail) { // the framed middle light of the first floor, arch bands, a shield between the arches
         for (const [s0, s1, z0, z1] of [[-1.0, -0.77, 7.2, 9.6], [0.77, 1.0, 7.2, 9.6], [-0.77, 0.77, 7.2, 7.45], [-0.77, 0.77, 9.35, 9.6]]) fbox(S, F, c + s0, c + s1, z0, z1, 0, 0.26, 'k')
-        ringBand(F, c, 1.425, 5.1, 0.48, 0.1, S, true); fbox(S, F, c - 0.2, c + 0.2, 6.5, 7.05, 0, 0.2, 'k')
+        ringBand(F, c, 1.425, 5.1, 0.48, 0.1, S, true, true); fbox(S, F, c - 0.2, c + 0.2, 6.5, 7.05, 0, 0.2, 'k')
         for (const g of [-1, 1]) fbox(S, F, c + g * 1.84 - 0.42, c + g * 1.84 + 0.42, 4.95, 5.15, 0, 0.09, 'k')
         if (i > 1 && i < 10) { const s = c - u / 2; K.extrude(S, F, [[s, 5.75], [s + 0.45, 6.0], [s + 0.5, 7.0], [s - 0.5, 7.0], [s - 0.45, 6.0]], 0, 0.14, { back: false }); K.lump(S, ...F.P(s, 6.5, 0.14), 0.28, 0.06, 0.34, Math.atan2(F.t[1], F.t[0]), 6) }
       }
@@ -159,8 +159,8 @@ export function buildRathaus(detail: boolean, log = false) {
   const low = (i: number, cs: number[]) => { const F = face(P[i], P[i + 1]); rectW(S, F, 0, F.L, 0, 20.9, flat(cs.flatMap((c: number) => NR.map(([z0, z1]: Row) => win(F, c, 1.45, z0, z1, { nx: 2, nz: 2, flush: true }))))); return F }
   low(8, [2.6]); low(9, axes(0.8, 9.6, 2)); low(10, axes(1, 31, 7))
   run(S, [P[8], P[9], P[10], P[11]], detail ? [[-0.1, 20.2], [0.08, 20.25], [0.2, 20.5], [0.55, 20.7], [0.6, 21.0], [-0.1, 21.05]] : [[-0.1, 20.2], [0.6, 20.8], [0.6, 21.0], [-0.1, 21.05]], {})
-  run(R, [P[8], P[9], P[10], P[11]], [[0.45, 20.95], [0.03, Z.e - 0.01], [-0.35, Z.e + 0.32]], {})
-  for (const [i, cs] of [[9, axes(0.8, 9.6, 2)], [10, axes(1, 31, 7)]] as Array<[number, number[]]>) { const F = face(P[i], P[i + 1]); for (const c of cs) { K.fbox(S, F, c - 0.75, c + 0.75, 21.2, 23.1, -0.2, 0.5, 'kb'); K.fpoly(W, F, [[c - 0.5, 21.45], [c + 0.5, 21.45], [c + 0.5, 22.85], [c - 0.5, 22.85]], 0.57); if (detail) { fbox(S, F, c - 0.05, c + 0.05, 21.45, 22.85, 0.5, 0.63, 'kbt'); fbox(R, F, c - 0.9, c + 0.9, 23.05, 23.2, -0.2, 0.65, 'k') } } }
+  run(R, [P[8], P[9], P[10], P[11]], [[0.45, 20.95], [0.03, Z.e - 0.01], [-0.35, Z.e + 0.32]], { ends: false })
+  for (const [i, cs] of [[9, axes(0.8, 9.6, 2)], [10, axes(1, 31, 7)]] as Array<[number, number[]]>) { const F = face(P[i], P[i + 1]); for (const c of cs) { K.fbox(S, F, c - 0.75, c + 0.75, 21.2, 23.1, -0.2, 0.5, detail ? 'kt' : 'kb'); K.fpoly(W, F, [[c - 0.5, 21.45], [c + 0.5, 21.45], [c + 0.5, 22.85], [c - 0.5, 22.85]], 0.57); if (detail) { fbox(S, F, c - 0.05, c + 0.05, 21.45, 22.85, 0.5, 0.63, 'kbt'); fbox(R, F, c - 0.9, c + 0.9, 23.05, 23.2, -0.2, 0.65, 'k') } } }
 
   mark('ne block')
   // ================= the fronts of 1910 in the old streets =================
@@ -176,7 +176,7 @@ export function buildRathaus(detail: boolean, log = false) {
       opens.push(arch(c, 2.5, 0.5, 2.8, 0.45, gate ? Dk : W), ...(detail ? [fl(sq(c, 1.2, 4.95, 6.1))] : []), win(F, c, 1.5, 8.0, 9.85, { flush: true }), win(F, c, 1.5, 11.85, 14.6, { rim: 0 }), win(F, c, 1.5, 16.75, 18.65, { flush: true }), detail ? win(F, c, 1.5, 21.35, 23.0, { flush: true }) : sq(c, 1.5, 21.35, 23.0))
       if (!detail) continue
       ringBand(F, c, 1.25, 2.8, 0.42, 0.1); if (!gate) { fbox(Dk, F, c - 1.25, c + 1.25, 2.75, 2.95, -0.45, -0.3, 'k'); cross(F, c, 2.5, 0.5, 2.8, 2, 1, 0.45) }
-      for (const g of [-1, 1]) { K.fpoly(S, F, [[c + g * 0.95 - 0.16, 11.85], [c + g * 0.95 + 0.16, 11.85], [c + g * 0.95 + 0.16, 14.7], [c + g * 0.95 - 0.16, 14.7]], 0.1); fbox(S, F, c + g * 0.95 - 0.26, c + g * 0.95 + 0.26, 14.7, 15.1, 0, 0.36, 'kt') }
+      for (const g of [-1, 1]) { K.fpoly(S, F, [[c + g * 0.95 - 0.16, 11.85], [c + g * 0.95 + 0.16, 11.85], [c + g * 0.95 + 0.16, 14.7], [c + g * 0.95 - 0.16, 14.7]], 0.1); fbox(S, F, c + g * 0.95 - 0.26, c + g * 0.95 + 0.26, 14.7, 15.1, 0, 0.36, 'k') }
       { // the bowed hood: a wedge leaning out from the wall and its smooth back
         const a = 6, q = (r: number, j: number, d: number): V3 => { const f = 1 - (2 * j) / a; return F.P(c + r * 1.32 * f, 15.08 + r * 1.0 * (1 - f * f), d) }, js = Array.from({ length: a + 1 }, (_: unknown, j: number) => j), nn = (o: number, u: number) => js.map((): V3 => [F.o[0] * o, F.o[1] * o, u])
         strip(S, js.map((j: number) => q(0.74, j, -0.01)), js.map((j: number) => q(1.02, j, 0.36)), nn(0.8, -0.6), nn(0.8, -0.6)); strip(S, js.map((j: number) => q(1.02, j, 0.36)), js.map((j: number) => q(1.06, j, -0.01)), nn(0.2, 0.98), nn(0.2, 0.98))
@@ -188,7 +188,7 @@ export function buildRathaus(detail: boolean, log = false) {
     // one run round each stretch of old fronts, so the corners are mitred
     const way = i === 11 ? P.slice(11, 16) : i === 16 ? [P[16], P[17], P[0]] : null
     if (way) { cn(19.75, 21.0, 0.55, S, way); cn(10.6, 10.95, 0.22, S, way); if (detail) { cn(6.4, 6.65, 0.15, S, way); cn(11.62, 11.82, 0.18, S, way) } }
-    for (let k = 0; k <= n; k++) { const s = m0 + k * u; fbox(S, F, s - 0.5, s + 0.5, 11.0, 19.8, 0, 0.16, 'kb'); if (detail) { fbox(S, F, s - 0.6, s + 0.6, 18.95, 19.3, 0, 0.26, 'kt'); if (k % n) K.fpoly(S, F, [[s - 0.42, 21.05], [s + 0.42, 21.05], [s + 0.42, 23.2], [s - 0.42, 23.2]], 0.12); else fbox(S, F, s - 0.42, s + 0.42, 20.98, 23.25, 0, 0.12, 'kbt') } }
+    for (let k = 0; k <= n; k++) { const s = m0 + k * u; fbox(S, F, s - 0.5, s + 0.5, 11.0, 19.8, 0, 0.16, 'kb'); if (detail) { fbox(S, F, s - 0.6, s + 0.6, 18.95, 19.3, 0, 0.26, 'k'); if (k % n) K.fpoly(S, F, [[s - 0.42, 21.05], [s + 0.42, 21.05], [s + 0.42, 23.2], [s - 0.42, 23.2]], 0.12); else fbox(S, F, s - 0.42, s + 0.42, 20.98, 23.25, 0, 0.12, 'kbt') } }
     if (o.balcony !== undefined) {
       const c = cs[o.balcony], h = u * 1.7; K.fbox(S, F, c - h, c + h, 6.55, 7.05, -0.05, 1.35, 'k'); for (const k of [-1.5, -0.5, 0.5, 1.5]) K.extrude(S, F, [[c + k * u - 0.3, 5.35], [c + k * u + 0.3, 5.35], [c + k * u + 0.42, 6.55], [c + k * u - 0.42, 6.55]], 0, 0.85, { back: false })
       K.fbox(S, F, c - h + 0.05, c + h - 0.05, detail ? 7.75 : 7.05, 7.95, 1.05, 1.3, ''); if (detail) { for (let k = 0; k < 21; k++) lathe(S, ...P2(F, c - h + 0.4 + ((2 * h - 0.8) * k) / 20, 1.17), [[0.1, 7.05], [0.06, 7.25], [0.12, 7.45], [0.06, 7.75]], 5, { top: false }); for (const g of [-1, 1]) K.fbox(S, F, c + g * (h - 0.2) - 0.16, c + g * (h - 0.2) + 0.16, 7.05, 7.95, 0, 1.3, 'k'); for (const k of [-1, 0, 1]) fbox(S, F, c + k * u - 1.3, c + k * u + 1.3, 10.35, 10.6, 0, 0.5, 'k') }
@@ -215,8 +215,9 @@ export function buildRathaus(detail: boolean, log = false) {
   eaves([...P.slice(11), ...P.slice(0, 9)], false)
   { // the ends of the high eaves and of the tiled storey where the two meet
     const end = (part: Part, i: number, far: boolean, q: XY[]) => { const F = face(P[i], P[i + 1]), g = far ? 1 : -1; poly(part, q.map(([d, z]: XY) => F.P(far ? F.L : 0, z, d)), [F.t[0] * g, F.t[1] * g, 0]) }
-    const hi: XY[] = [[0, 22.9], [0.1, 22.9], ...(detail ? [[0.1, Z.wall], [0.2, Z.wall + 0.4], [0.6, Z.wall + 0.6]] as XY[] : [[0.05, Z.wall]] as XY[]), [0.7, Z.cor], [0, 24.58]], back: XY[] = [[-0.6, 22.9], [0, 22.9], [0, 24.58], [-0.35, Z.e + 0.32], [-0.6, Z.e + 0.32]], lo: XY[] = [[-0.02, 21.045], [0.444, 21.01], [0.219, 22.9], [-0.02, 22.9]], up: XY[] = [[0.1, 22.9], [0.219, 22.9], [0.184, 23.2], [0.1, 23.2]]
+    const hi: XY[] = [[0, Z.wall], ...(detail ? [[0.1, Z.wall], [0.2, Z.wall + 0.4], [0.6, Z.wall + 0.6]] as XY[] : [[0.05, Z.wall]] as XY[]), [0.7, Z.cor], [0, 24.58]], back: XY[] = [[-0.6, 22.9], [0, 22.9], [0, 24.58], [-0.35, Z.e + 0.32], [-0.6, Z.e + 0.32]], lo: XY[] = [[0, 21.045], [0.444, 21.01], [0.219, 22.9], [0, 22.9]], up: XY[] = [[0, 22.9], [0.219, 22.9], [0.03, Z.e - 0.01], [0, Z.e - 0.01]]
     end(S, 11, false, hi); end(S, 7, true, hi); end(R, 11, false, back); end(R, 7, true, back); end(R, 10, true, lo); end(R, 8, false, lo); end(R, 10, true, up); end(R, 8, false, up)
+    const top: XY[] = [[0.03, Z.e - 0.01], [-0.35, Z.e + 0.32], [-0.35, Z.e - 0.01]]; end(R, 10, true, top); end(R, 8, false, top)
   }
   mark('walls')
 
@@ -283,8 +284,7 @@ export function buildRathaus(detail: boolean, log = false) {
   mark('t shaft')
   // the storey with the paired columns, over a balustrade
   const star = (r: number, d: number): XY[] => Array.from({ length: 8 }, (_: unknown, k: number): XY[] => { const a = crn(r, k, -9), b = crn(r, k, 9), u = crn(r + d, k, -8.4), v = crn(r + d, k, 8.4); return [a, u, v, b] }).flat()
-  run(Dk, detail ? star(T0 + 0.05, 0.6) : oct(T0 + 0.6), detail ? [[-0.5, 53.4], [0.02, 54.1], [0.02, 55.1], [0.16, 55.2], [0.16, 55.45], [-0.95, 55.5]] : [[-0.9, 53.4], [0.12, 54.3], [0.12, 55.45], [-0.95, 55.5]], { closed: true })
-  if (detail) ring(oct(T0), (F: Face) => { for (let i = 0; i < 6; i++) { const s = F.L / 2 + (i - 2.5) * 0.7; fbox(Dk, F, s - 0.1, s + 0.1, 54.2, 55.15, 0, 0.2, 'kbt') } })
+  run(Dk, detail ? star(T0 + 0.05, 0.6) : oct(T0 + 0.6), detail ? [[-0.75, 53.4], [0.02, 54.1], [0.02, 55.1], [0.16, 55.2], [0.16, 55.45], [-0.95, 55.5]] : [[-0.9, 53.4], [0.12, 54.3], [0.12, 55.45], [-0.95, 55.5]], { closed: true })
   stone(T0 - 0.25, 55.3, 64.4, (F: Face, c: number) => { frame(F, c, 2.1, 55.7, 59.8, 0.35); frame(F, c, 1.6, 61.1, 62.4, 0.3); cross(F, c, 2.1, 55.7, 59.8, 3, 3, 0.5); cross(F, c, 1.6, 61.1, 62.4, 2, 1, 0.4); return [sq(c, 2.1, 55.7, 59.8, 0.5), sq(c, 1.6, 61.1, 62.4, 0.4)] })
   for (let k = 0; k < 8; k++) for (const g of [-1, 1]) {
     const a = crn(T0 + 0.05, k, g * 5.2)
@@ -293,7 +293,7 @@ export function buildRathaus(detail: boolean, log = false) {
   // the main entablature, broken forward over the columns, under a copper ledge
   const CR = T0 + 0.05
   run(Dk, detail ? star(CR, 0.6) : oct(CR + 0.6), detail ? [[-0.9, 62.5], [0.1, 62.5], [0.1, 63.7], [0.3, 64.1], [0.72, 64.35], [0.78, 64.85]] : [[-0.9, 62.5], [0.1, 62.5], [0.1, 63.7], [0.76, 64.85]], { closed: true })
-  { const o = offsetLine(detail ? star(CR, 0.6) : oct(CR + 0.6), 0.82, true), v = oct(T1 - 0.2); o.forEach((q: XY, i: number) => { const j = (i + 1) % o.length, k = detail ? Math.floor(i / 4) : i, A: V3 = [...q, 64.85], B: V3 = [...o[j], 64.85], c0: V3 = [...v[k], 65.75], c1: V3 = [...v[(k + 1) % 8], 65.75]; poly(Cu, !detail || i % 4 === 3 ? [A, B, c1, c0] : [A, B, c0], [0, 0, 1]) }) }
+  { const o = offsetLine(detail ? star(CR, 0.6) : oct(CR + 0.6), detail ? 0.78 : 0.82, true), v = oct(T1 - 0.2); o.forEach((q: XY, i: number) => { const j = (i + 1) % o.length, k = detail ? Math.floor(i / 4) : i, A: V3 = [...q, 64.85], B: V3 = [...o[j], 64.85], c0: V3 = [...v[k], 65.75], c1: V3 = [...v[(k + 1) % 8], 65.75]; poly(Cu, !detail || i % 4 === 3 ? [A, B, c1, c0] : [A, B, c0], [0, 0, 1]) }) }
   mark('t columns')
   // the attic with round windows, scrolls at its corners and a balustrade
   stone(T1, 65.3, 70.0, () => [])
@@ -303,7 +303,7 @@ export function buildRathaus(detail: boolean, log = false) {
   cap(Dk, oct(T1), 69.2)
   for (let k = 0; k < 8; k++) {
     const g = ((-4.6 + 45 * k) * Math.PI) / 180, a = crn(T1 + 0.1, k), tx = -Math.sin(g), ty = Math.cos(g), F = face([a[0] - tx * 0.75, a[1] - ty * 0.75], [a[0] + tx * 0.75, a[1] + ty * 0.75])
-    fbox(Dk, F, 0, 1.5, 65.2, 70.6, -0.9, 0.12, 'b'); if (detail) { const u: XY[] = [[0.12, 65.2], [1.05, 65.2], [0.95, 66.3], [0.45, 67.3], [0.3, 68.6], [0.12, 68.7]]; for (const s of [0, 1.5]) poly(Dk, (s ? u : [...u].reverse()).map(([d, z]: XY) => F.P(s, z, d)), [F.t[0] * (s ? 1 : -1), F.t[1] * (s ? 1 : -1), 0]); for (let i = 1; i < 5; i++) poly(Dk, [F.P(0, u[i][1], u[i][0]), F.P(1.5, u[i][1], u[i][0]), F.P(1.5, u[i + 1][1], u[i + 1][0]), F.P(0, u[i + 1][1], u[i + 1][0])], [F.o[0], F.o[1], 0.3]) }
+    fbox(Dk, F, 0, 1.5, detail ? 64.9 : 65.2, 70.6, -0.9, 0.12, 'b'); if (detail) { const u: XY[] = [[0.12, 64.9], [1.05, 64.9], [0.95, 66.3], [0.45, 67.3], [0.3, 68.6], [0.12, 68.7]]; for (const s of [0, 1.5]) poly(Dk, (s ? u : [...u].reverse()).map(([d, z]: XY) => F.P(s, z, d)), [F.t[0] * (s ? 1 : -1), F.t[1] * (s ? 1 : -1), 0]); for (let i = 1; i < 5; i++) poly(Dk, [F.P(0, u[i][1], u[i][0]), F.P(1.5, u[i][1], u[i][0]), F.P(1.5, u[i + 1][1], u[i + 1][0]), F.P(0, u[i + 1][1], u[i + 1][0])], [F.o[0], F.o[1], 0.3]) }
     for (const s of detail && k % 2 ? [-0.42, 0.42] : [0]) statue(Dk, a[0] + tx * s - Math.cos(g) * 0.35, a[1] + ty * s - Math.sin(g) * 0.35, 70.55, s > 0 ? 2.25 : 2.4, g + s * 0.8, { side: s > 0 ? 1 : -1, pose: s > 0 && k % 2 ? 'raise' : 'stand' })
   }
   mark('t attic')
@@ -316,7 +316,7 @@ export function buildRathaus(detail: boolean, log = false) {
     const bow: XY[] = Array.from({ length: n + 1 }, (_: unknown, i: number): XY => { const u = Math.cos((Math.PI * i) / n); return [c + w * u, 77.1 + 2.9 * Math.sin((Math.PI * i) / n) ** 0.85] })
     K.extrude(Dk, F, [[c - w + 0.1, 72.6], [c + w - 0.1, 72.6], ...bow], -1.9, 0.7)
     for (let i = 0; i < n; i++) { const o = bow.map(([s, z]: XY): XY => [c + (s - c) * 1.1, z + 0.45]); if (detail) K.extrude(Dk, F, [bow[i], o[i], o[i + 1], bow[i + 1]], -1.8, 1.15, { back: true }) }
-    if (detail) for (const s of [0.35, 1.0, F.L - 1.0, F.L - 0.35]) lathe(Dk, ...P2(F, s, 0.85), [[0.3, 72.6], [0.3, 72.9], [0.24, 73.0], [0.2, 76.4], [0.32, 76.75]], 6, { top: false, bottom: true })
+    if (detail) for (const s of [0.35, 1.0, F.L - 1.0, F.L - 0.35]) lathe(Dk, ...P2(F, s, 0.85), [[0.3, 72.6], [0.3, 72.9], [0.24, 73.0], [0.2, 76.4], [0.32, 76.75]], 6)
     if (detail) fbox(Dk, F, 0.05, F.L - 0.05, 72.25, 72.65, 0.3, 1.2, '')
     const disc = (r: number, m: number): XY[] => Array.from({ length: m }, (_: unknown, i: number): XY => [c + r * Math.cos((2 * Math.PI * i) / m), zc + r * Math.sin((2 * Math.PI * i) / m)]), m = detail ? 24 : 10
     if (detail) K.extrude(G, F, disc(2.2, m), 0.65, 0.84, { back: false }); K.fpoly(S, F, disc(2.02, m), detail ? 0.91 : 0.86)

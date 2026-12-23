@@ -513,7 +513,7 @@ export function buildSemperoper(detail: boolean) {
   /** A column pair of the main floor on its pedestal, at plan point c, facing dir (unit), axes at +-e. */
   function pair(c: XY, dir: XY, e: number, z0 = BAND[1], out = 0.42, r = 0.32) {
     const t: XY = [-dir[1], dir[0]], F = face([c[0] - t[0] * 2, c[1] - t[1] * 2], [c[0] + t[0] * 2, c[1] + t[1] * 2])
-    fbox(S, F, 2 - e - 0.45, 2 + e + 0.45, z0, z0 + 1.55, -0.2, out + 0.42, 'kb')
+    fbox(S, F, 2 - e - 0.45, 2 + e + 0.45, z0, z0 + 1.55, -0.2, out + 0.42, detail ? 'k' : 'kb')
     if (detail) fbox(S, F, 2 - e - 0.52, 2 + e + 0.52, z0 + 1.4, z0 + 1.55 + 0.03, -0.2, out + 0.5, 'k')
     for (const g of [-e, e]) { const p = F.P(2 + g, 0, out); column(S, p[0], p[1], r, z0 + 1.55, CAP, { rot: Math.atan2(t[1], t[0]) }) }
   }
@@ -622,7 +622,7 @@ export function buildSemperoper(detail: boolean) {
     for (const [y, dir] of [[Y0, 1], [Y1, -1]]) {
       const F = dir > 0 ? fa([XF, y], [X1, y]) : fa([X1, y], [XF, y])
       const sx = (x: number) => ((dir > 0) === (side > 0) ? x - XF : X1 - x)
-      fpoly(W, F, notched(F.L, BAND[0], [sx(ex)], ew)); jambs(F, sx(ex), ew, 1.0)
+      fpoly(W, F, notched(F.L, BAND[0] + 0.1, [sx(ex)], ew)); jambs(F, sx(ex), ew, 1.0)
       const Fb = dir > 0 ? fa([X1 - TW, y + 1.0], [X0, y + 1.0]) : fa([X0, y - 1.0], [X1 - TW, y - 1.0])
       const sb = (x: number) => ((dir > 0) === (side > 0) ? X1 - TW - x : x - X0), q = arch(sb(ex), ew)
       // inside, over the end arch (the drive is hardly wider than the arch)
@@ -673,7 +673,8 @@ export function buildSemperoper(detail: boolean) {
       for (const y of bays) archBand(S, F, so(y), 1.45, 14.6, 0.24, 0.12, { n: 4 })
       for (const y of [28.9, 32.8]) { rustic(W, F, so(y) - 0.95, so(y) + 0.95, 0.9, 9.9, { d: 0.26, joint: 0.3, soft: true }); rustic(W, F, so(y) - 0.95, so(y) + 0.95, 11.1, 17.7, { d: 0.26, joint: 0.3, soft: true }) }
     }
-    poly(W, [[side * XW, YL, 0], [side * XF, YL, 0], [side * XF, YL, COR[0]], [side * XW, YL, COR[0]]], [0, 1, 0]) // the step back from the loggia wall
+    poly(W, [[side * XW, YL, 0], [side * XF, YL, 0], [side * XF, YL, COR[0] + 0.45], [side * XW, YL, COR[0] + 0.45]], [0, 1, 0]) // the step back from the loggia wall, up into the cornice
+    if (detail) poly(S, [[side * (XF - 0.02), YL, COR[0] - 0.05], [side * (XF + 0.35), YL, COR[0] - 0.05], [side * (XF + 0.35), YL, COR[0] + 0.45], [side * (XF - 0.02), YL, COR[0] + 0.45]], [0, 1, 0]) // the chink over the end of the loggia's beam
     // the rear end of the wing
     const E0 = side > 0 ? face([XW, YW], [RX, YW]) : face([-RX, YW], [-XW, YW]), c = side > 0 ? XW - 27.1 : 27.1 - RX
     const lv = side > 0 ? c + 8.6 : c - 8.6
@@ -764,7 +765,7 @@ export function buildSemperoper(detail: boolean) {
       if (detail) {
         fbox(S, F, 2.4, L - 2.4, 30.6, 30.95, 0, 0.25, 'k')
         const p0 = cs[0] - (cs[1] - cs[0]) / 2
-        for (let k = 0; k <= cs.length; k++) fbox(S, F, p0 + k * (cs[1] - cs[0]) - 0.35, p0 + k * (cs[1] - cs[0]) + 0.35, 30.95, 33.8, 0, 0.18, 'ktb')
+        for (let k = 0; k <= cs.length; k++) fbox(S, F, p0 + k * (cs[1] - cs[0]) - 0.35, p0 + k * (cs[1] - cs[0]) + 0.35, 30.95, SG.cor, 0, 0.18, 'ktb')
       }
     })
     run(S, ring, detail ? [[0, SG.cor - 0.3], [0.3, SG.cor], [1.0, SG.eave - 0.3], [1.0, SG.eave], [0, SG.eave]] : [[0, SG.cor], [1.0, SG.eave - 0.25], [1.0, SG.eave], [0, SG.eave]], { closed: true, top: P })
@@ -779,7 +780,7 @@ export function buildSemperoper(detail: boolean) {
       extrude(P, F, [[c - h - 0.05, ze + 0.02], [c - h + 0.6, ze + 0.08], [c, za - 0.12], [c + h - 0.6, ze + 0.08], [c + h + 0.05, ze + 0.02], [c + h + 0.05, ze + 0.14], [c, za + 0.16], [c - h - 0.05, ze + 0.14]], -0.95, 1.02)
     }
     // copper roof between them, just under the copings
-    for (const g of [-1, 1]) poly(P, [[g * h, SY0 + 0.9, ze + 0.02], [g * h, SY1 - 0.9, ze + 0.02], [0, SY1 - 0.9, SG.ridge], [0, SY0 + 0.9, SG.ridge]], [g, 0, 2])
+    for (const g of [-1, 1]) poly(P, [[g * h, SY0 + 0.9, ze + (detail ? 0.02 : -0.03)], [g * h, SY1 - 0.9, ze + (detail ? 0.02 : -0.03)], [0, SY1 - 0.9, SG.ridge], [0, SY0 + 0.9, SG.ridge]], [g, 0, 2])
     // acroteria: a lyre on each gable, a griffin on each corner
     for (const y of [SY0 + 0.05, SY1 - 0.05]) {
       box(S, -0.85, 0.85, y - 0.75, y + 0.75, za - 0.6, za + 0.75, 'b')

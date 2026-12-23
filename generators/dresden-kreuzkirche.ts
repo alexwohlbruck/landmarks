@@ -118,7 +118,7 @@ export function buildKreuzkirche(detail: boolean, log = false) {
     for (const g of [-1, 0, 1]) lump(part, ...(F.P(s + g * w * 0.32, z0 + h * 0.3, d + 0.05) as V3), 0.15, w * 0.185, h * 0.28, Math.atan2(F.o[1], F.o[0]), 5)
     for (const g of [-1, 1]) extrude(part, F, discShape(s + g * (w / 2 - 0.02), z1 - h * 0.32, h * 0.21, 6), 0.05, d + 0.26, { back: false })
     fbox(part, F, s - w / 2 - 0.04, s + w / 2 + 0.04, z0 + 0.06, z1 - h * 0.26, 0, d + 0.06, 'kb'); fbox(D, F, s - w / 2 - 0.08, s + w / 2 + 0.08, z1 - h * 0.26, z1 - h * 0.14, 0, d + 0.1, 'kb')
-    fbox(part, F, s - w / 2 - 0.2, s + w / 2 + 0.2, z1 - h * 0.14, z1, 0, d + 0.24, 'kt')
+    fbox(part, F, s - w / 2 - 0.2, s + w / 2 + 0.2, z1 - h * 0.14, z1, 0, d + 0.24, 'k')
   }
   /** Giant pilaster: side strips, shaft, dark base and capital, with some odd stones. */
   const pil = (F: Face, s: number, w: number, z0: number, z1: number, d = 0.5, capH = 1.9, o: { side?: number; p?: number } = {}) => {
@@ -132,12 +132,12 @@ export function buildKreuzkirche(detail: boolean, log = false) {
   const col = (cx: number, cy: number, r: number, z0: number, z1: number, capH: number, rot: number, tones: Part[], n = 8) => {
     const zc = z1 - capH, rr = (z: number) => r * (1 - 0.14 * Math.max(0, (z - z0) / (zc - z0)) ** 1.6)
     if (!detail) { lathe(tones[0], cx, cy, [[r, z0], [r * 0.88, zc + capH * 0.3]], r < 0.5 ? 5 : 6, { top: false }); lathe(tones[0], cx, cy, [[r * 0.88, zc + capH * 0.1], [r * 1.35, z1]], 4, { top: false, rot, ph: Math.PI / 4 }); return }
-    lathe(D, cx, cy, [[r * 1.32, z0], [r * 1.32, z0 + r * 0.4], [r * 1.1, z0 + r * 0.55], [r * 1.18, z0 + r * 0.75], [r, z0 + r * 0.95]], n, { top: false })
+    lathe(D, cx, cy, [[r * 1.32, z0], [r * 1.32, z0 + r * 0.4], ...(r < 0.6 ? [] : [[r * 1.1, z0 + r * 0.55] as XY]), [r * 1.18, z0 + r * 0.75], [r, z0 + r * 0.95]], n, { top: false })
     let z = z0 + r * 0.95
     while (z < zc - 0.01) { let e = z + (zc - z0) * (0.07 + 0.16 * rnd()); if (zc - e < (zc - z0) * 0.08) e = zc; lathe(pick(tones), cx, cy, [[rr(z), z], [rr(e), e]], n, { top: false }); z = e }
-    const q = r * 0.86; lathe(tones[0], cx, cy, [[q * 1.12, zc - 0.1], [q * 1.12, zc + 0.06], [q, zc + 0.1], [q * 1.34, zc + capH * 0.42]], n, { top: false, bottom: true }); lathe(D, cx, cy, [[q * 1.02, zc + capH * 0.36], [q * 1.32, zc + capH * 0.86]], n, { top: false })
+    const q = r * 0.86; lathe(tones[0], cx, cy, [[q * 0.98, zc - 0.1], [q * 1.12, zc + 0.02], [q, zc + 0.1], [q * 1.34, zc + capH * 0.42]], n); lathe(D, cx, cy, [[q * 1.02, zc + capH * 0.36], [q * 1.32, zc + capH * 0.86]], n, { top: false })
     for (let i = 0; i < 4; i++) { const a = rot + Math.PI / 4 + (i * Math.PI) / 2, x = cx + Math.cos(a) * r * 1.22, y = cy + Math.sin(a) * r * 1.22; lump(tones[0], x, y, z1 - capH * 0.34, r * 0.42, r * 0.26, capH * 0.2, a, 6) }
-    lathe(tones[0], cx, cy, [[r * 1.62, z1 - capH * 0.14], [r * 1.62, z1]], 4, { top: false, bottom: true, rot, ph: Math.PI / 4 })
+    lathe(tones[0], cx, cy, [[r * 1.62, z1 - capH * 0.14], [r * 1.62, z1 + 0.08]], 4, { bottom: true, rot, ph: Math.PI / 4 })
   }
 
   // ================= profiles =================
@@ -208,14 +208,14 @@ export function buildKreuzkirche(detail: boolean, log = false) {
       const ln: XY[] = [[-9.6, -19.4], [-9.6, -23.1], [4.9, -23.1], [4.9, -19.4]], L = g < 0 ? ln : [...ln].reverse().map(my)
       archit(S, L, Z.arc, Z.cor, 0.9, { ends: false }); run(S, L, entab(Z.arc, Z.cor, 0.75, 0.9), { ends: false }); run(D, L, gutter(Z.cor, Z.cor - Z.arc, 0.75), { ends: false })
       const H = mk(g, [-9.6, -23.1], [4.9, -23.1]), m = 7.25, ez = Z.cor, rz = 22.55, e = 0.8
-      fpoly(S, H, [[0, ez - 0.1], [14.5, ez - 0.1], [14.5, ez + 0.4], [m, rz + 0.25], [0, ez + 0.4]], -0.25)
+      fpoly(S, H, [[-0.7, ez - 0.1], [15.2, ez - 0.1], [15.2, ez + 0.3], [m, rz + 0.25], [-0.7, ez + 0.3]], -0.25)
       if (detail) { extrude(S, H, segm(m, 2.0, ez + 0.15, ez + 1.45, 0.7).shape, -0.25, -0.1, { back: false }); fpoly(W, H, segm(m, 1.6, ez + 0.2, ez + 1.25, 0.6).shape, -0.03) }
       { const z = ez + (detail ? 0.03 : 0), o = detail ? 0.65 : 0.75; poly(C, [H.P(-o, z, o), H.P(14.5 + o, z, o), H.P(14.5 + o, z, -0.3), H.P(-o, z, -0.3)], [0, 0, 1]) } // ledge under the tympanum
       const chev: XY[] = [[-e, ez], [m, rz], [14.5 + e, ez], [14.5 + e, ez + 0.5], [m, rz + 0.55], [-e, ez + 0.5]]
       const deep = -0.4
       for (const k of [0, 1]) extrude(S, H, k ? [chev[1], chev[2], chev[3], chev[4]] : [chev[0], chev[1], chev[4], chev[5]], deep, e, {}) // raking cornice
       if (detail) { for (const k of [-1, 1]) for (let i = 1; i < 9; i++) { const s = m + k * i * 0.8, h = rz - (Math.abs(s - m) * (rz - ez)) / (m + e); fbox(S, H, s - 0.15, s + 0.15, h - 0.42, h - 0.02, -0.25, 0.35, 'k') }
-        for (const [a, b2] of [[ln[0], ln[1]], [ln[1], ln[2]], [ln[2], ln[3]]] as Array<[XY, XY]>) { const Q = mk(g, a, b2), k = Math.round(Q.L / 0.75); for (let i = 0; i < k; i++) { const s = ((i + 0.5) * Q.L) / k; fbox(S, Q, s - 0.15, s + 0.15, Z.arc + 1.72, Z.arc + 2.05, 0, 0.6, 'kt') } } }
+        for (const [a, b2] of [[ln[0], ln[1]], [ln[1], ln[2]], [ln[2], ln[3]]] as Array<[XY, XY]>) { const Q = mk(g, a, b2), k = Math.round(Q.L / 0.75); for (let i = 0; i < k; i++) { const s = ((i + 0.5) * Q.L) / k; fbox(S, Q, s - 0.15, s + 0.15, Z.arc + 1.72, Z.arc + (Z.cor - Z.arc) * 0.85, 0, 0.6, 'kt') } } }
       const y0 = 23.1 + e, y1 = 19.0, q = (x: number, y: number, z: number): V3 => [x, g * y, z], xm = -2.35
       for (const k of [-1, 1]) poly(C, [q(xm, y0, rz + 0.6), q(xm + k * (m + e), y0, ez + 0.55), q(xm + k * (m + e), y1, ez + 0.55), q(xm, y1, rz + 0.6)], [k * 0.4, 0, 1])
       for (const k of [-1, 1]) { const x = xm + k * (m + e); poly(D, [q(x, y0 - 1.2, ez), q(x, y1, ez), q(x, y1, ez + 0.55), q(x, y0 - 1.2, ez + 0.55)], [k, 0, 0]) }
@@ -272,14 +272,14 @@ export function buildKreuzkirche(detail: boolean, log = false) {
   const z0A = Z.cor + 0.2, zA = Z.att - 0.6
   AR.forEach((_: XY, i: number) => {
     const F = AW(i), south = i < nA - 1, j = south ? i : i === nA - 1 ? 14 : 2 * nA - 2 - i, g = south ? -1 : 1, cs: number[] = []
-    if (i === 2 * nA - 1) { rectW(S, F, 0, F.L, z0A, zA); if (detail) { fbox(S, F, 0.9, F.L - 0.9, 21.6, 23.8, 0, 0.12, 'k'); oddW(F, 0.1, F.L - 0.1, 21.4, 24.2, [[0.6, F.L - 0.6, 21, 24.2]], [[D, 0.6], [P, 0.4]]) } return }
+    if (i === 2 * nA - 1) { rectW(S, F, 0, F.L, z0A, zA + 0.1); if (detail) { fbox(S, F, 0.9, F.L - 0.9, 21.6, 23.8, 0, 0.12, 'k'); oddW(F, 0.1, F.L - 0.1, 21.4, 24.2, [[0.6, F.L - 0.6, 21, 24.2]], [[D, 0.6], [P, 0.4]]) } return }
     if (j === 4) cs.push(at(g, F, 6.1)); if (j === 5) for (const x of [-21.9, -13.1, -2.35, 8.15, 17.05]) cs.push(at(g, F, x + 27.25))
     if (j === 10 || j === 12 || j === 14) cs.push(F.L / 2)
     const w = 2.1
-    rectW(S, F, 0, F.L, z0A, zA, cs.map((c: number) => segm(c, w, 21.35, 23.6, 0.55, 0.4, W)))
+    rectW(S, F, 0, F.L, z0A, zA + 0.1, cs.map((c: number) => segm(c, w, 21.35, 23.6, 0.55, 0.4, W)))
     for (const c of cs) atticTrim(F, c, w)
     const piers = j === 5 ? [1.0, 9.55, 18.6, 31.2, 40.1, 48.6].map((t: number) => at(g, F, t)) : j === 4 ? [1.1, 9.4].map((t: number) => at(g, F, t)) : j === 11 ? [F.L / 2] : []
-    for (const s of piers) { const h = j === 11 ? 0.6 : 0.85; K.fbox(S, F, s - h, s + h, z0A, zA, 0, 0.28, 'kbt'); odd(D, F, s - h + 0.04, s + h - 0.04, 21, zA - 0.1, 0.4, [], 0.28 + 0.065) }
+    for (const s of piers) { const h = j === 11 ? 0.6 : 0.85; K.fbox(S, F, s - h, s + h, z0A, zA + (detail ? 0.112 : 0.28), 0, 0.28, 'kbt'); odd(D, F, s - h + 0.15, s + h - 0.15, 21, zA - 0.1, 0.4, [], 0.28 + 0.065) }
     if (F.L > 1) oddW(F, 0.13, F.L - 0.13, 21.0, zA - 0.1, [...cs.map((c: number) => [c - w / 2 - 0.4, c + w / 2 + 0.4, 20, 25]), ...piers.map((s: number) => [s - 0.95, s + 0.95, 20, 25])], j < 5 ? [[D, 0.6], [P, 0.35]] : [[D, 0.22], [P, 0.08]])
   })
   run(D, AR, detail ? [[-0.05, zA], [0.3, zA + 0.12], [0.3, zA + 0.3], [0.42, zA + 0.36], [0.42, Z.att], [-0.5, Z.att + 0.05]] : [[-0.05, zA], [0.36, zA + 0.3], [0.36, Z.att], [-0.5, Z.att + 0.05]], { closed: true })
@@ -442,7 +442,7 @@ export function buildKreuzkirche(detail: boolean, log = false) {
     if (detail) { const q = oval(c, 1.2, 1.7, n), p = oval(c, 0.88, 1.35, n); for (let i = 0; i < n; i++) extrude(D, F, [p[i], q[i], q[(i + 1) % n], p[(i + 1) % n]], 0, 0.22, { back: false }); fpoly(D, F, rectShape(c, 0.1, LA.oval - 1.25, LA.oval + 1.25), -0.72); fpoly(D, F, rectShape(c, 1.7, LA.oval - 0.5, LA.oval - 0.4), -0.66) }
     const top = arc.map(([s, z]: XY): XY => [c + (s - c) * 1.22, z + 0.0 + 0.42 * Math.max(0, (z - h + 0.55) / R)]); extrude(D, F, [...arc, ...[...top].reverse()], -0.9, 0.5) // the hood
     const cu = top.map(([s, z]: XY): XY => [c + (s - c) * 1.05, z + 0.1])
-    for (let i = 0; i < top.length - 1; i++) { const m = (Math.PI * (i + 0.5)) / (top.length - 1); if (detail) poly(C, [F.P(cu[i][0], cu[i][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1], -0.9), F.P(cu[i][0], cu[i][1], -0.9)], [F.t[0] * Math.cos(m), F.t[1] * Math.cos(m), Math.sin(m)]); if (detail) poly(C, [F.P(cu[i][0], cu[i][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1] - 0.16, 0.6), F.P(cu[i][0], cu[i][1] - 0.16, 0.6)], F.N) }
+    for (let i = 0; i < top.length - 1; i++) { const m = (Math.PI * (i + 0.5)) / (top.length - 1); if (detail) poly(C, [F.P(cu[i][0], cu[i][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1], -0.9), F.P(cu[i][0], cu[i][1], -0.9)], [F.t[0] * Math.cos(m), F.t[1] * Math.cos(m), Math.sin(m)]); if (detail) poly(C, [F.P(cu[i][0], cu[i][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1], 0), F.P(cu[i][0], cu[i][1], 0)], [-F.t[0] * Math.cos(m), -F.t[1] * Math.cos(m), -Math.sin(m)]); if (detail) poly(C, [F.P(cu[i][0], cu[i][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1], 0.6), F.P(cu[i + 1][0], cu[i + 1][1] - 0.16, 0.6), F.P(cu[i][0], cu[i][1] - 0.16, 0.6)], F.N) }
     const a = F.P(c, 0, 0.1); lathe(C, a[0], a[1], [[0.16, h + R * 0.92 - 0.35], [0.12, h + R * 0.92 + 0.15], [0.27, h + R * 0.92 + 0.5], [0, h + R * 0.92 + 1.1]], detail ? 7 : 4)
   }, 0.4)
   { const n = R4.length / 4; for (let i = 0; i < 4; i++) { const seg = R4.slice(i * n, i * n + n); run(D, seg, detail ? [[-0.05, LA.cor - 0.6], [0.3, LA.cor - 0.4], [0.45, LA.cor - 0.3], [0.45, LA.cor], [-0.6, LA.cor + 0.1]] : [[-0.05, LA.cor - 0.6], [0.42, LA.cor - 0.25], [0.42, LA.cor], [-0.6, LA.cor + 0.1]]) } }
