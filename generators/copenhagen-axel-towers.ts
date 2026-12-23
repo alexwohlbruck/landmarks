@@ -77,7 +77,10 @@
  *
  * Ground: flat, 0.3 to 0.4 m over the model's lowest point on every street
  * front (Mapterhorn). The street line, the lowest step and the door sills
- * stand at 0.38 (FT) and the walls run down to 0.
+ * stand at 0.38 (FT) and the walls run down to 0. The lidar terrain holds the
+ * stairs too: the south-west one climbs in about 8.7 m and the north-west one
+ * in about 6.2 m, both shorter than the OSM lines, which include landings. The
+ * garden is flat at the first ledge, 0.5 to 0.7 m over that terrain.
  *
  * Night: the windows glow; nothing on the building is floodlit in the photos.
  */
@@ -372,12 +375,12 @@ function build(detail: boolean) {
 
   // ---------------------------------------------------------------- the raised garden and its three stairs
   const G: XY[] = [
-    [-7, -25.7], [-5, -16], [0, -13], [4, -12.5], [9, -14], [10.5, -15], [12, -14.9], [12.55, -13.8], [13.6, -12.85], [15, -12], [9, -3], [7.5, 5], [12, 12], [18, 13.3],
+    [-7.6, -27.5], [-5, -16], [0, -13], [4, -12.5], [9, -14], [10.5, -15], [12, -14.9], [12.55, -13.8], [13.6, -12.85], [15, -12], [9, -3], [7.5, 5], [12, 12], [18, 13.3],
     [19.1, 15.3], [15.5, 21.3], [13.5, 21], [8.5, 15.2], [2.5, 14.5], [-1, 17], [-4, 17], [-7, 16.7], [-10.5, 13], [-12, 8], [-11.5, 4.5], [-16.6, 0.5],
-    [-16.6, -7.5], [-15, -11], [-14.9, -15], [-16.3, -17.5], [-17.5, -22],
+    [-16.6, -7.5], [-15, -11], [-14.9, -15], [-16.3, -17.5], [-18.1, -23.8],
   ]
   const zg = F(1), steps = detail ? 14 : 6
-  const dx = 0.333, dy = 0.943, s0 = -12.2 * dx - 23.9 * dy, run = 18.3
+  const dx = 0.333, dy = 0.943, s0 = -12.2 * dx - 23.9 * dy - 1.9, run = 8.7
   // South-west stair, 29 steps to the garden, drawn as fewer and higher ones.
   for (let i = 0; i <= steps; i++) {
     const a = s0 + (run * i) / steps - (i === 0 ? 0.6 : 0), b = s0 + (run * (i + 1)) / steps, z = FT + ((zg - FT) * (i + 0.5)) / (steps + 0.5), prev = i ? FT + ((zg - FT) * (i - 0.5)) / (steps + 0.5) : 0
@@ -398,8 +401,11 @@ function build(detail: boolean) {
       prism(deck, [p(a, i), p(a, i + 1), p(b, i + 1), p(b, i)], 0, z)
     }
   }
-  stair([-16.6, 1.5], [-16.6, -6], [-1, 0.03], 12.1, detail ? 12 : 5, FT) // north-west, under the link, to Axeltorv
-  stair([19.1, 15.3], [15.5, 21.3], [0.86, 0.51], 6.05, detail ? 12 : 5, FT) // north-east
+  // North-west, under the link, to Axeltorv: a landing at the garden's height, then the stair.
+  const NW: XY[] = [[-23.2, -5.8], [-16.6, -6], [-16.6, 1.5], [-23.2, 1.7]]
+  prism(deck, NW, 0, zg)
+  stair(NW[3], NW[0], [-1, 0.03], 6.2, detail ? 12 : 5, FT)
+  stair([19.1, 15.3], [15.5, 21.3], [0.86, 0.51], 6.4, detail ? 12 : 5, FT) // north-east
   // The footbridge to the lift pavilion.
   const BR: XY[] = [[11.9, -15.1], [19.6, -19], [20.3, -17.2], [12.7, -13.3]]
   prism(deck, BR, zg - 0.4, zg - 0.01); deck.cap(up(BR, zg - 0.4), false)

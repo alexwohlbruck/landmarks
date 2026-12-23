@@ -20,6 +20,8 @@
 //     Daderot, DSC07187 / 07191, CC0; Jin Zan, CC BY-SA 3.0; Marco Almbauer, CC0 (the top pool from behind)
 //     Esther Westerveld, CC BY 2.0 (serpent); Fred Romero, CC BY 2.0 (stone spouts at the lower weir)
 //
+// The map draws the lidar terrain as it is, pools and all, so OFF stands 0.15 m over the fitted height to keep the water in sight.
+//
 // MEASURED (outline, terrain): plan of the outer wall. FITTED TO PHOTOS: rims, weirs, bollards, great basin, height and width
 // of the group. ESTIMATED: the depth of each ox, the west ox (taken as a near mirror of the east one), the floor heights.
 // INVENTED: which field boulder lies where and its colour. SIMPLIFIED: faces, folds, traces and harness; the stone spouts are
@@ -82,7 +84,7 @@ import { finish } from './palette'
 import { type XY, face, ship } from './copenhagen-rosenborg'
 
 /** Model height of the 0.44 m level the terrain table and every height below count from. */
-const OFF = -0.7
+const OFF = -0.55
 
 // ---------------------------------------------------------------- figures
 /** A limb: a cone with rounded ends between two balls, [centre, radius] each. */
@@ -415,14 +417,16 @@ function build(detail: boolean) {
     const q: XY[] = [[3.4, 5.2], [7.0, 5.9], [7.0, 6.9], [3.4, 6.9]], r = s > 0 ? q : q.map(([x, y]): XY => [-x, y]).reverse()
     grey.loft([r.map(([x, y]): V3 => [x, y, 0]), r.map(([x, y]): V3 => [x, y, lift(5.78)])]); grey.cap(r.map(([x, y]): V3 => [x, y, lift(5.78)]), true)
     // The ledge at its foot, where the slope comes up through the pool.
-    const l: XY[] = [[3.6, 3.45], [7.0, 3.45], [7.1, 6.0], [3.3, 5.4]], b = s > 0 ? l : l.map(([x, y]): XY => [-x, y]).reverse()
-    const low = b.map(([x, y]): V3 => [x, y, lift(y > 4 ? 4.35 : 3.62)]); grey.loft([b.map(([x, y]): V3 => [x, y, 0]), low]); grey.cap(low, true)
-    const R: [number, number, number, number, number, number, number][] = [[4.3, 4.9, 3.3, 0.7, 0.6, 2.2, 0], [5.3, 5.1, 3.3, 0.65, 0.55, 1.9, 1], [6.3, 5.3, 3.3, 0.6, 0.6, 2.9, 0], [4.9, 4.2, 3.3, 0.6, 0.5, 1.1, 0], [6.1, 4.4, 3.3, 0.55, 0.5, 1.0, 1], [4.2, 5.7, 5.2, 0.7, 0.5, 0.85, 0], [6.2, 6.1, 5.2, 0.6, 0.7, 1.05, 0]]
-    const more: typeof R = [[5.5, 3.6, 3.3, 0.4, 0.35, 0.65, 0], [6.3, 3.4, 3.3, 0.35, 0.4, 0.55, 0], [5.9, 2.6, 3.3, 0.35, 0.3, 0.5, 1], [6.35, 1.6, 3.3, 0.3, 0.35, 0.45, 0], [6.3, 0.2, 3.3, 0.28, 0.35, 0.45, 0], [6.1, -1.2, 3.3, 0.3, 0.3, 0.4, 1], [5.3, 6.0, 5.2, 0.45, 0.4, 0.7, 1]]
+    const l: XY[] = [[4.2, 2.5], [7.0, 3.4], [7.1, 6.0], [3.3, 5.4]], b = s > 0 ? l : l.map(([x, y]): XY => [-x, y]).reverse()
+    const tall = [3.7, 3.62, 3.75, 5.8], low = b.map(([x, y], i): V3 => [x, y, lift(s > 0 ? tall[i] : tall[3 - i])]), top = s > 0 ? low[3] : low[0]
+    grey.loft([b.map(([x, y]): V3 => [x, y, 0]), low])
+    for (let i = 0; i < 2; i++) face(grey, [top, low[s > 0 ? i : i + 1], low[s > 0 ? i + 1 : i + 2]], [0, 0, 1])
+    const R: [number, number, number, number, number, number, number][] = [[4.3, 4.9, 3.6, 0.7, 0.6, 2.2, 0], [5.3, 5.1, 3.3, 0.65, 0.55, 1.9, 1], [6.3, 5.3, 3.3, 0.6, 0.6, 2.9, 0], [4.9, 4.2, 4.0, 0.6, 0.5, 1.1, 0], [6.1, 4.4, 3.7, 0.55, 0.5, 1.0, 1], [4.2, 5.7, 5.2, 0.7, 0.5, 0.85, 0], [6.2, 6.1, 5.2, 0.6, 0.7, 1.05, 0]]
+    const more: typeof R = [[5.5, 3.6, 3.6, 0.4, 0.35, 0.65, 0], [6.3, 3.4, 3.4, 0.35, 0.4, 0.55, 0], [5.9, 2.6, 3.3, 0.35, 0.3, 0.5, 1], [6.35, 1.6, 3.3, 0.3, 0.35, 0.45, 0], [6.3, 0.2, 3.3, 0.28, 0.35, 0.45, 0], [6.1, -1.2, 3.3, 0.3, 0.3, 0.4, 1], [5.3, 6.0, 5.2, 0.45, 0.4, 0.7, 1]]
     for (const [x, y, z, a, b, h, c] of detail ? [...R, ...more] : R) rock(s * x, y, z, a, b, h, c ? rose : grey)
   }
   // Boulders lying in the top pool.
-  if (detail) for (const [x, y, k] of [[-2.6, 9.6, 0.42], [-1.4, 10.6, 0.36], [-0.2, 11, 0.45], [1.1, 10.8, 0.4], [2.3, 9.9, 0.35], [-4.6, 8.4, 0.5], [-5.4, 9.5, 0.45], [-5.9, 10.8, 0.4], [4.8, 8.3, 0.4], [5.6, 9.4, 0.36], [-6.1, 12.5, 0.38], [6.0, 11.4, 0.34], [0.8, 13.6, 0.3], [-2.4, 14.6, 0.3]]) rock(x, y, 5.6, k * 1.3, k, k * 1.1, (x * 7 + y) % 3 > 1.6 ? rose : grey)
+  if (detail) for (const [x, y, k] of [[-2.6, 9.6, 0.42], [-1.4, 10.6, 0.36], [-0.4, 13.2, 0.45], [1.4, 13.5, 0.4], [3.9, 11.6, 0.35], [-4.6, 8.4, 0.5], [-5.4, 9.5, 0.45], [-5.9, 10.8, 0.4], [4.8, 8.3, 0.4], [5.6, 9.4, 0.36], [-6.1, 12.5, 0.38], [6.0, 11.4, 0.34], [2.9, 14.2, 0.3], [-2.4, 14.6, 0.3]]) rock(x, y, 5.6, k * 1.3, k, k * 1.1, (x * 7 + y) % 3 > 1.6 ? rose : grey)
 
   // ---- the granite waves curling forward on the wall of the top pool
   for (const s of [1, -1]) {
@@ -461,6 +465,15 @@ function build(detail: boolean) {
       for (const s of [1, -1]) { const p = grey; face(p, [[s * w0, y0, lift(z0)], [s * w1, y1, lift(z1)], [s * (w1 + k), y1, lift(5.7)]], [s, 0, 0.3]); face(p, [[s * w0, y0, lift(z0)], [s * (w1 + k), y1, lift(5.7)], [s * (w0 + k), y0, lift(5.7)]], [s, 0, 0.3]) }
     }
     face(grey, [[-1.6, -1, lift(6.05)], [1.6, -1, lift(6.05)], [1.9, -1.25, lift(5.7)], [-1.9, -1.25, lift(5.7)]], [0, -1, 0.3])
+    // The broad smooth back of rock running down into the pool behind her; its place and height are the lidar's.
+    {
+      const n = detail ? 28 : 12, rings: [number, number][] = detail ? [[1, 5.66], [0.88, 5.9], [0.72, 6.09], [0.5, 6.27], [0.25, 6.4]] : [[1, 5.66], [0.75, 6.08], [0.4, 6.33]]
+      const P = (i: number, [r, z]: [number, number]): V3 => { const a = (i / n) * 2 * Math.PI, w = r * (1 + 0.05 * Math.sin(3 * a + 1) * r); return [1 + 3.1 * w * Math.cos(a), 7.8 + 5 * w * Math.sin(a), lift(z)] }
+      for (let i = 0; i < n; i++) {
+        for (let k = 0; k < rings.length - 1; k++) { const a = P(i, rings[k]), b = P(i + 1, rings[k]), c = P(i + 1, rings[k + 1]), d = P(i, rings[k + 1]); face(grey, [a, b, c], [0, 0, 1]); face(grey, [a, c, d], [0, 0, 1]) }
+        face(grey, [P(i, rings[rings.length - 1]), P(i + 1, rings[rings.length - 1]), [1, 7.8, lift(6.45)]], [0, 0, 1])
+      }
+    }
     // Boulders over the slope behind her, and where the great basin's rim runs out.
     for (const [x, y, z, k, h] of detail
       ? [[-1.1, 6.9, 6.3, 0.62, 0.5], [0.1, 7.3, 6.2, 0.7, 0.5], [1.2, 7.0, 6.3, 0.6, 0.45], [-0.7, 8.2, 5.8, 0.68, 0.55], [0.7, 8.4, 5.8, 0.66, 0.5], [-1.5, 7.7, 5.7, 0.55, 0.7], [1.6, 7.9, 5.7, 0.55, 0.7], [0, 9.2, 5.6, 0.7, 0.45], [-1.3, 9.0, 5.6, 0.5, 0.45], [1.3, 9.2, 5.6, 0.5, 0.42], [3.7, 5.7, 5.4, 0.55, 0.85], [-3.7, 5.7, 5.4, 0.55, 0.85], [0.95, 5.3, 6.75, 0.3, 0.25], [-0.9, 5.6, 6.8, 0.35, 0.25]]

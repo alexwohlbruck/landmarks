@@ -77,8 +77,9 @@
  * strips or single panes, scrolls to straight slopes, and herms to strips.
  *
  * Doubts: the harbour half of the south side is hidden by trees in most photos,
- * so its lucarnes follow the western half's. The ground rises about 1.4 m at the
- * foot of the ramp (Mapterhorn), so the ramp's foot stops where it would go under.
+ * so its lucarnes follow the western half's. The lidar terrain (Mapterhorn) holds
+ * the ramp itself, 3.4 m up at the steps and 2.2 m at its foot; the map draws that
+ * terrain as it is, so the ramp lies 0.15 to 0.2 m over it to stay in sight.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -444,19 +445,24 @@ function build(detail: boolean) {
   {
     const nW: XY[] = [[-70.45, 2.6], [-73.5, 3.2], [-77.7, 4.4], [-84.2, 7.2], [-90.1, 10.4]]
     const sW: XY[] = [[-70.95, -2.4], [-73.8, -3.2], [-77.5, -4.5], [-84.2, -7.6], [-90.6, -11.3]]
-    const zs = [4.35, 3.3, 2.95, 2.4, 1.85]
+    const zs = [4.35, 3.55, 3.2, 2.7, 2.4]
     const T = rectRing(-70.6, -3.95, -63.9, 3.95)
     prism(stone, T, 0, 4.35)
     if (detail) profile(stone, T, [[4.1, 0], [4.18, 0.12], [4.35, 0.12]], true)
     lead.cap(up(rectRing(-71.2, -2.45, -64.6, 2.65), 4.4), true)
     // Steps from the terrace down to the ramp.
-    const n = detail ? 6 : 1
-    for (let k = 0; k < n; k++) {
-      const x0 = -71.2 - (1.5 * k) / n, x1 = x0 - 1.5 / n, z1 = 4.35 - (1.0 * (k + 1)) / n, z0 = k ? 4.35 - k / n : 4.4
+    const n = 5, drop = 0.75, run = 1.9
+    if (!detail) face(lead, [[-71.2, -3, 4.4], [-71.2, 3, 4.4], [-73.1, 3.1, 3.6], [-73.1, -3.1, 3.6]], [0, 0, 1])
+    else for (let k = 0; k < n; k++) {
+      const x0 = -71.2 - (run * k) / n, x1 = x0 - run / n, z1 = 4.35 - (drop * (k + 1)) / n, z0 = k ? 4.35 - (drop * k) / n : 4.4
       face(lead, [[x0, -3, z0], [x0, 3, z0], [x0, 3, z1], [x0, -3, z1]], [-1, 0, 0])
       face(lead, [[x0, -3, z1], [x0, 3, z1], [x1, 3.1, z1], [x1, -3.1, z1]], [0, 0, 1])
     }
-    face(lead, [[-72.69, -3.05, 3.35], [-73.6, -3.15, 3.3], [-73.5, 3.2, 3.3], [-72.69, 3.05, 3.35]], [0, 0, 1])
+    face(lead, [[-73.09, -3.1, 3.6], [-73.6, -3.15, 3.55], [-73.5, 3.2, 3.55], [-73.09, 3.1, 3.6]], [0, 0, 1])
+    // A short slope takes it down to the ground as the viewer fills it in under the model.
+    const [A, B] = [nW[4], sW[4]], C: V3 = [A[0] - 2.6, A[1], 1.68], D: V3 = [B[0] - 2.6, B[1], 1.68], C0: V3 = [C[0], C[1], 0], D0: V3 = [D[0], D[1], 0]
+    face(lead, [[...A, zs[4]], [...B, zs[4]], D, C], [-0.3, 0, 1]); face(lead, [C, D, D0, C0], [-1, 0, 0])
+    face(stone, [[...A, zs[4]], [...A, 0], C0, C], [0, 1, 0]); face(stone, [[...B, zs[4]], [...B, 0], D0, D], [0, -1, 0])
     for (let k = 1; k < 4; k++) face(lead, [[nW[k][0], nW[k][1], zs[k]], [sW[k][0], sW[k][1], zs[k]], [sW[k + 1][0], sW[k + 1][1], zs[k + 1]], [nW[k + 1][0], nW[k + 1][1], zs[k + 1]]], [0, 0, 1])
     for (const [P, s] of [[nW, 1], [sW, -1]] as [XY[], number][]) for (let k = 0; k < 4; k++) {
       const t = 0.42, off = (i: number): XY => { const a = P[Math.max(0, i - 1)], b = P[Math.min(4, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [P[i][0] + (s * (b[1] - a[1]) * t) / l * 1, P[i][1] + (s * -(b[0] - a[0]) * t) / l] }

@@ -84,7 +84,7 @@
  * closed. Each foot is solid down to the water, as the quay wall is there.
  * The lidar terrain holds the ramps themselves, and the map draws it as it
  * is, on a coarser mesh. So the model's ramps and deck lie 5 to 35 cm over
- * it, and each foot ends 0.2 to 0.3 m over the quay instead of level with it.
+ * it, and a short slope takes each foot down into the quay.
  *
  * Ground: the deck lies 2.9 m above the water and about 0.95 m over the
  * quays, in the photos and in Mapterhorn alike. The walls and posts run down
@@ -386,8 +386,9 @@ function build(detail: boolean) {
     const o: V3 = [a[0] - c[0], a[1] - c[1], 0], back: V3 = [0, 1, 0]
     face(brick, [dz(a, -0.6), dz(e, -0.6), low(e), low(a)], o); face(brick, [dz(c, -0.6), dz(f, -0.6), low(f), low(c)], [-o[0], -o[1], 0])
     face(brick, [dz(e, -0.5), dz(f, -0.5), low(f), low(e)], back)
-    face(oak, [a, c, dz(c, -0.2), dz(a, -0.2)], [0, -1, 0]); face(dark, [dz(a, -0.2), dz(c, -0.2), dz(c, -0.6), dz(a, -0.6)], [0, -1, 0])
-    face(brick, [dz(a, -0.6), dz(c, -0.6), low(c), low(a)], [0, -1, 0])
+    // A short slope takes the oak down to the ground as the viewer fills it in under the model.
+    const [len, fall] = a[2] === S_END ? [3.3, 0.84] : [2.8, 0.62], run = (p: V3): V3 => [p[0], p[1] - len, p[2] - fall], g = run(a), h = run(c), side: V3 = [Math.sign(o[0]), 0, 0]
+    face(oak, [a, c, h, g], [0, 0, 1]); face(brick, [a, low(a), low(g), g], side); face(brick, [c, low(c), low(h), h], [-side[0], 0, 0]); face(brick, [g, h, low(h), low(g)], [0, -1, 0])
   }
   const post = (x: number, y: number, z: number, lx: number, ly: number) => {
     const r = 0.17, sq: XY[] = [[-r, -r], [r, -r], [r, r], [-r, r]]
