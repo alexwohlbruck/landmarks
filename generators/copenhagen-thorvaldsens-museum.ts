@@ -89,12 +89,14 @@ function build(D: boolean) {
   const BAY = 4.92, YB = 29.55 // side windows: first bay from the chapel end, spacing
   const STR = 7.95, WT = 12.72 // string course, underside of the wings' cornice
 
+  /** How far one painted layer lies over the next, so that they never flicker. */
+  const O = D ? 0.03 : 0.05
   /** A painted band or panel: flush on the low model, a little proud on the detail one. */
   const put = (p: Part, w: Wall, pts: XY[], d: number, thick = true) => (D && thick ? w.solid(p, pts, 0, d) : w.poly(p, pts, d))
   const rc = (a: number, b: number, z0: number, z1: number): XY[] => [[a, z0], [b, z0], [b, z1], [a, z1]]
   type Sur = { eo: number; bw: number; top: number; ear: number; z0: number; lt: number; lb: number }
   /** The white eared surround: a lintel, two ears and two legs that spread towards the foot. */
-  function surround(p: Part, w: Wall, u: number, s: Sur, d = 0.07) {
+  function surround(p: Part, w: Wall, u: number, s: Sur, d = D ? 0.07 : 0.1) {
     put(p, w, rc(u - s.eo, u + s.eo, s.top - s.bw, s.top), d)
     for (const k of [-1, 1]) {
       const a = [u + k * s.eo, u + k * (s.eo - s.bw)].sort((x, y) => x - y)
@@ -104,13 +106,13 @@ function build(D: boolean) {
     }
   }
   /** Glass in a green frame with a stone sill; dark glazing bars on the detail model. */
-  function light(w: Wall, u: number, hw: number, z0: number, z1: number, nx: number, nz: number, d = 0.03) {
+  function light(w: Wall, u: number, hw: number, z0: number, z1: number, nx: number, nz: number, d = O) {
     w.rect(green, u - hw - 0.12, u + hw + 0.12, z0 - 0.02, z1 + 0.12, d)
-    w.rect(win, u - hw, u + hw, z0, z1, d + 0.03)
-    if (!D) { w.rect(stone, u - hw - 0.15, u + hw + 0.15, z0 - 0.2, z0, d + 0.04); return }
+    w.rect(win, u - hw, u + hw, z0, z1, d + O)
+    if (!D) { w.rect(stone, u - hw - 0.15, u + hw + 0.15, z0 - 0.2, z0, d + O); return }
     w.box(stone, u - hw - 0.18, u + hw + 0.18, z0 - 0.2, z0, d, d + 0.12)
-    for (let i = 1; i < nx; i++) { const x = u - hw + (2 * hw * i) / nx; w.rect(slate, x - 0.022, x + 0.022, z0, z1, d + 0.05) }
-    for (let i = 1; i < nz; i++) { const z = z0 + ((z1 - z0) * i) / nz; w.rect(slate, u - hw, u + hw, z - 0.022, z + 0.022, d + 0.05) }
+    for (let i = 1; i < nx; i++) { const x = u - hw + (2 * hw * i) / nx; w.rect(slate, x - 0.022, x + 0.022, z0, z1, d + 0.06) }
+    for (let i = 1; i < nz; i++) { const z = z0 + ((z1 - z0) * i) / nz; w.rect(slate, u - hw, u + hw, z - 0.022, z + 0.022, d + 0.06) }
   }
   /** The painted frieze: a dark ground with standing masses in its three colours, no scene. */
   let seed = 7
@@ -128,11 +130,11 @@ function build(D: boolean) {
       // A crowd, highest in the middle: overlapping upright masses in turn.
       const c = a + (i + 0.5) * s + (rnd() - 0.5) * s * 0.4, t = u * (0.36 + 0.18 * Math.sin((Math.PI * (i + 0.5)) / n) + 0.18 * rnd()), q = rnd(), p = q < 0.48 ? ochre : q < 0.93 ? brown : stone
       const k = 0.17 + 0.09 * rnd(), l = Math.max(a, c - k), r = Math.min(b, c + k), v = (rnd() - 0.5) * 0.16
-      w.poly(p, [[l, z0 + h * 0.05], [r, z0 + h * 0.05], [Math.min(r, c + v + 0.17), z0 + t * 0.8], [c + v + 0.09, z0 + t], [c + v - 0.09, z0 + t], [Math.max(l, c + v - 0.17), z0 + t * 0.8]], d + 0.01 + (i % 3) * 0.008)
+      w.poly(p, [[l, z0 + h * 0.05], [r, z0 + h * 0.05], [Math.min(r, c + v + 0.17), z0 + t * 0.8], [c + v + 0.09, z0 + t], [c + v - 0.09, z0 + t], [Math.max(l, c + v - 0.17), z0 + t * 0.8]], d + 0.03 + (i % 3) * 0.022)
     }
   }
-  const line = (w: Wall, a: number, b: number, z: number, d = 0.03) => w.rect(stone, a, b, z - 0.05, z + 0.05, d)
-  const seam = (w: Wall, u: number, z0: number, z1: number, d = 0.03) => w.rect(stone, u - 0.04, u + 0.04, z0, z1, d)
+  const line = (w: Wall, a: number, b: number, z: number, d = O) => w.rect(stone, a, b, z - 0.05, z + 0.05, d)
+  const seam = (w: Wall, u: number, z0: number, z1: number, d = O) => w.rect(stone, u - 0.04, u + 0.04, z0, z1, d)
 
   // ================================================================ walls
   const canal = new Wall([-WX, Y1], [-WX, YJ]), court = new Wall([WX, YJ], [WX, Y1]), back = new Wall([WX, Y1], [-WX, Y1])
@@ -140,10 +142,13 @@ function build(D: boolean) {
   for (const w of [canal, court, back]) w.rect(ochre, 0, w.L, STR, WT)
   for (const w of [canal, court, back]) {
     w.rect(ochre, 0, w.L, 3.84, STR); w.rect(slate, 0, w.L, 1.2, 3.84); w.rect(w === canal ? stone : slate, 0, w.L, -FOOT, 1.2)
-    if (w === court) w.rect(brown, 0, w.L, 0.61, 1.2, 0.03) // the red band on the court side
+    if (w === court) w.rect(brown, 0, w.L, 0.61, 1.2, O) // the red band on the court side
     if (w === back) { w.box(slate, 0, w.L, -FOOT, 0.65, 0, 0.26); face(slate, [w.at(0, -FOOT, 0), w.at(0, 0.65, 0), w.at(0, 0.65, 0.26), w.at(0, -FOOT, 0.26)], [1, 0, 0]) } // the plinth
     if (D) { w.box(stone, 0, w.L, 8.17, 8.45, 0, 0.16); w.rect(brown, 0, w.L, 8.07, 8.17, 0.03); w.rect(stone, 0, w.L, STR, 8.05, 0.03) } else w.rect(stone, 0, w.L, 8.12, 8.45, 0.06)
-    w.rect(green, 0, w.L, 3.78, 3.92, 0.02)
+    // The green line over the slate, between the bays only.
+    const gaps = (w === back ? [[-10.9, 1.9], [0, 2.9], [10.9, 1.9]].map(([x, h]) => [w.ux(x), h]) : Array.from({ length: 11 }, (_, i) => [w.uy(YB - i * BAY), 1.58])).sort((p, q) => p[0] - q[0])
+    let g0 = 0
+    for (const [u, h] of [...gaps, [w.L, 0]]) { if (u - h > g0) w.rect(green, g0, u - h, 3.78, 3.9, O); g0 = u + h }
   }
   // Wings' cornice, run past the corners by mitring the whole outline.
   /** A cornice round three sides of a block, closed flat at its two open ends. */
@@ -156,64 +161,69 @@ function build(D: boolean) {
     }
   }
   cornice(WX, YJ, Y1, D ? [[WT, 0], [WT + 0.02, 0.1], [12.95, 0.14], [12.97, 0.08], [13.05, 0.08], [13.07, 0.4], [13.12, 0.48], [13.36, 0.52], [13.52, 0.62]] : [[WT, 0.02], [12.95, 0.14], [13.07, 0.42], [13.52, 0.62]])
-  if (D) for (const w of [canal, court, back]) { w.rect(slate, -0.1, w.L + 0.1, 12.97, 13.05, 0.1); w.rect(brown, 0, w.L, 12.66, WT, 0.02) }
+  if (D) for (const w of [canal, court, back]) { w.rect(slate, -0.1, w.L + 0.1, 12.97, 13.05, 0.115); w.rect(brown, 0, w.L, 12.66, WT, O) }
 
   // ---- the eleven bays on each long side
   for (const w of [canal, court]) for (let i = 0; i < 11; i++) {
     const y = YB - i * BAY, u = w.uy(y), door = w === court && i === 10
-    w.poly(ochre, [[u - 1.8, 1.2], [u + 1.8, 1.2], [u + 1.55, 4.3], [u - 1.55, 4.3]], 0.03)
-    w.rect(slate, u - 1.12, u + 1.12, 1.2, 4.45, 0.05); if (D) w.rect(green, u - 1.12, u + 1.12, 3.97, 4.07, 0.06)
+    // An ochre strip either side of the slate, which runs up a little into the ochre wall.
+    for (const s of [-1, 1]) w.poly(ochre, [[u + s * 1.8, 1.2], [u + s * 1.12, 1.2], [u + s * 1.12, 3.95], [u + s * 1.58, 3.95]], O)
+    w.rect(slate, u - 1.12, u + 1.12, 3.82, 4.45, O); if (D) w.rect(green, u - 1.12, u + 1.12, 3.97, 4.07, 0.06)
     surround(stone, w, u, { eo: 2.05, bw: 0.31, top: 7.85, ear: 7.15, z0: 1.2, lt: 1.82, lb: 1.99 })
     light(w, u, 0.98, 4.7, 7.05, 4, 4)
     surround(stone, w, u, { eo: 1.84, bw: 0.28, top: 12.6, ear: 11.72, z0: 8.45, lt: 1.6, lb: 1.72 })
     light(w, u, 0.94, 9.5, 11.7, 4, 4)
     if (door) { // the side door by the front block, up a few steps
-      w.rect(green, u - 0.95, u + 0.95, 1.05, 4.0, 0.08); w.rect(slate, u - 0.8, u + 0.8, 1.05, 3.8, 0.1)
+      w.rect(green, u - 0.95, u + 0.95, 1.05, 4.0, 2 * O); w.rect(slate, u - 0.8, u + 0.8, 1.05, 3.8, 3 * O)
       for (let k = 0; k < (D ? 5 : 2); k++) { const n = D ? 5 : 2; w.box(stone, u - 1.5 - k * 0.3 * (5 / n), u + 1.5 + k * 0.3 * (5 / n), -FOOT, 1.05 - (1.05 * k) / n, 0, 0.8 + k * 0.3 * (5 / n)) }
       continue
     }
-    figures(w, u - 1.05, u + 1.05, w === canal ? 1.95 : 1.25, 3.85, 0.075)
+    figures(w, u - 1.05, u + 1.05, w === canal ? 1.95 : 1.25, 3.85, O)
     if (D) { w.rect(green, u - 1.12, u - 1.06, 1.2, 4.0, 0.06); w.rect(green, u + 1.06, u + 1.12, 1.2, 4.0, 0.06) }
-    w.rect(w === canal ? slate : win, u - 0.85, u + 0.85, 0.05, 0.42, 0.03)
+    w.rect(w === canal ? slate : win, u - 0.85, u + 0.85, 0.05, 0.42, O)
     if (i === 10) continue
     // Between two bays: a narrow panel of the frieze, white seams above.
     const m = u + (w === canal ? BAY / 2 : -BAY / 2)
-    if (D) { figures(w, m - 0.42, m + 0.42, w === canal ? 1.95 : 1.25, 3.7, 0.03); line(w, m - 0.62, m + 0.62, 6.6); line(w, m - 0.75, m + 0.75, 11.6); w.rect(green, m - 0.75, m + 0.75, 9.15, 9.22, 0.02) }
+    if (D) { figures(w, m - 0.42, m + 0.42, w === canal ? 1.95 : 1.25, 3.7, 0.03); line(w, m - 0.62, m + 0.62, 6.6); line(w, m - 0.75, m + 0.75, 11.6); w.rect(green, m - 0.75, m + 0.75, 9.15, 9.22, O) }
   }
-  for (const w of [canal, court]) { const a = w.uy(YB + 2.1), b = w.uy(Y1); line(w, Math.min(a, b), Math.max(a, b), 6.6); line(w, Math.min(a, b), Math.max(a, b), 11.6); figures(w, Math.min(a, b) + 0.1, Math.max(a, b) - 0.1, w === canal ? 1.95 : 1.25, 3.6, 0.03) }
-  if (D) for (const [w, y] of [[canal, YB - 4.5 * BAY], [court, YB - 4.5 * BAY]] as [Wall, number][]) w.box(slate, w.uy(y) - 0.07, w.uy(y) + 0.07, -FOOT, WT, 0, 0.16) // downpipes
-  if (D) for (const y of [Y1 - 0.12, YJ + 0.2]) for (const w of [canal, court]) w.box(slate, w.uy(y) - 0.07, w.uy(y) + 0.07, -FOOT, WT, 0, 0.16)
+  for (const w of [canal, court]) { const a = w.uy(YB + 2.1), b = w.uy(Y1); line(w, Math.min(a, b), Math.max(a, b), 6.6); line(w, Math.min(a, b), Math.max(a, b), 11.6); figures(w, Math.min(a, b) + 0.1, Math.max(a, b) - 0.1, w === canal ? 1.95 : 1.25, 3.6, O) }
+  if (D) for (const [w, y] of [[canal, YB - 4.5 * BAY], [court, YB - 4.5 * BAY]] as [Wall, number][]) w.box(slate, w.uy(y) - 0.07, w.uy(y) + 0.07, -FOOT, WT, 0, 0.2) // downpipes
+  if (D) for (const [y, k] of [[Y1 - 0.12, 0.07], [YJ + 0.205, 0.04]]) for (const w of [canal, court]) w.box(slate, w.uy(y) - k, w.uy(y) + k, -FOOT, WT, 0, 0.2) // the second stands clear of the leaning frame's edges
 
   // ---- the end towards the palace chapel: two windows, a tall louvred one, no more
   {
     const w = back, big = w.ux(0)
     const sur = (u: number, hw: number, top: number) => surround(stone, w, u, { eo: hw, bw: 0.28, top, ear: top - 0.85, z0: 0.65, lt: hw - 0.24, lb: hw - 0.05 }, 0.1)
-    for (const x of [10.9, -10.9]) { const u = w.ux(x); w.poly(ochre, [[u - 2.0, 0.65], [u + 2.0, 0.65], [u + 1.8, 7.0], [u - 1.8, 7.0]], 0.04); w.rect(slate, u - 1.1, u + 1.1, 0.65, 3.9, 0.06); sur(u, 2.2, 7.85); light(w, u, 1.0, 4.2, 6.65, 4, 4, 0.05) }
-    w.poly(ochre, [[big - 2.9, 0.65], [big + 2.9, 0.65], [big + 2.7, 9.7], [big - 2.7, 9.7]], 0.19); w.rect(slate, big - 1.7, big + 1.7, 0.65, 4.0, 0.21); surround(stone, w, big, { eo: 3.2, bw: 0.32, top: 10.6, ear: 9.6, z0: 0.65, lt: 2.95, lb: 3.1 }, 0.24)
-    w.rect(green, big - 1.65, big + 1.65, 4.95, 8.9, 0.22); w.rect(slate, big - 1.5, big + 1.5, 5.1, 8.75, 0.24); w.rect(stone, big - 1.75, big + 1.75, 4.75, 4.95, 0.25)
-    if (D) for (let z = 5.35; z < 8.7; z += 0.3) w.rect(green, big - 1.45, big + 1.45, z, z + 0.05, 0.26)
+    for (const x of [10.9, -10.9]) { const u = w.ux(x); for (const s of [-1, 1]) w.poly(ochre, [[u + s * 2.0, 0.65], [u + s * 1.1, 0.65], [u + s * 1.1, 3.95], [u + s * 1.9, 3.95]], O); w.rect(slate, u - 1.1, u + 1.1, 3.82, 3.9, O); sur(u, 2.2, 7.85); light(w, u, 1.0, 4.2, 6.65, 4, 4) }
+    w.poly(ochre, [[big - 2.9, 0.65], [big + 2.9, 0.65], [big + 2.7, 9.7], [big - 2.7, 9.7]], 0.19); w.rect(slate, big - 1.7, big + 1.7, 0.65, 4.0, 0.24); surround(stone, w, big, { eo: 3.2, bw: 0.32, top: 10.6, ear: 9.6, z0: 0.65, lt: 2.95, lb: 3.1 }, 0.24)
+    w.rect(green, big - 1.65, big + 1.65, 4.95, 8.9, 0.24); w.rect(slate, big - 1.5, big + 1.5, 5.1, 8.75, 0.29); w.rect(stone, big - 1.75, big + 1.75, 4.75, 4.95, 0.29)
+    if (D) for (let z = 5.35; z < 8.7; z += 0.3) w.rect(green, big - 1.45, big + 1.45, z, z + 0.05, 0.32)
     for (const [a, b] of [[-WX, -13.2], [-8.6, -3.3], [3.3, 8.6], [13.2, WX]]) {
       const p = w.ux(b), q = w.ux(a)
       line(w, p + 0.05, q - 0.05, 6.55); line(w, p + 0.05, q - 0.05, 3.95)
-      if (D) { figures(w, p + 0.2, q - 0.2, 1.3, 3.4, 0.03); const n = Math.round((q - p) / 1.7); for (let i = 1; i < n; i++) seam(w, p + ((q - p) * i) / n, 3.95, 6.55); for (let i = 0; i < n; i++) seam(w, p + ((q - p) * (i + 0.5)) / n, 6.55, 7.85) }
+      if (D) { figures(w, p + 0.2, q - 0.2, 1.3, 3.4, O); const n = Math.round((q - p) / 1.7); for (let i = 1; i < n; i++) seam(w, p + ((q - p) * i) / n, 3.95, 6.55); for (let i = 0; i < n; i++) seam(w, p + ((q - p) * (i + 0.5)) / n, 6.55, 7.85) }
     }
     for (const [a, b] of [[-WX, -3.3], [3.3, WX]]) {
-      const p = w.ux(b), q = w.ux(a); line(w, p, q, 11.45); w.rect(green, p, q, 9.08, 9.16, 0.02)
-      if (D) { const n = 8; for (let i = 1; i < n; i++) seam(w, p + ((q - p) * i) / n, 9.12, 11.45); for (let i = 0; i < n; i++) seam(w, p + ((q - p) * (i + 0.5)) / n, 11.45, 12.65) }
+      const p = w.ux(b), q = w.ux(a); line(w, p, q, 11.45); w.rect(green, p, q, 9.08, 9.16, O)
+      if (D) { const n = 8; for (let i = 1; i < n; i++) seam(w, p + ((q - p) * i) / n, 9.16, 11.45); for (let i = 0; i < n; i++) seam(w, p + ((q - p) * (i + 0.5)) / n, 11.45, 12.65) }
     }
   }
 
   // ================================================================ front block
   const FW = 13.3 // underside of its dentil course
+  /** The ends of a pier's blocks `d` proud: mitred past the corner at `c`, lapping `e` over the pier elsewhere. */
+  const blocks = (w: Wall, p: number, q: number, c: number) => (d: number, e = 0.03): [number, number] => [p - (p === c ? d : e), q + (q === c ? d : e)]
   for (const w of [fCanal, fCourt]) {
     const V = (y: number) => w.uy(y), a = Math.min(V(-23.35), V(-32.3)), b = Math.max(V(-23.35), V(-32.3))
     w.rect(ochre, 0, w.L, 4.3, FW); w.rect(slate, a, b, 1.74, 4.3); w.rect(ochre, 0, a, 1.74, 4.3); w.rect(ochre, b, w.L, 1.74, 4.3); w.rect(stone, 0, w.L, -FOOT, 1.74)
     // Corner piers with carved capitals and stone feet, a panel of the frieze between.
     for (const [p, q] of [[0, a], [b, w.L]]) {
-      if (D) put(ochre, w, rc(p, q, 1.74, FW - 0.02), 0.1)
-      if (D) { w.box(stone, p, q, 11.02, 11.75, 0, 0.2); w.box(stone, p, q, 11.75, 11.95, 0, 0.3); w.box(slate, p + 0.25, q - 0.25, 11.15, 11.6, 0.2, 0.24); w.box(stone, p, q, 1.2, 1.5, 0, 0.32); w.box(stone, p, q, 1.5, 1.74, 0, 0.2) } else { w.rect(stone, p, q, 11.02, 11.95, 0.05); w.rect(stone, p, q, 1.2, 1.74, 0.05) }
+      // Round the front corner the blocks run on to meet the front's; elsewhere the stone laps the pier's end.
+      const lap = blocks(w, p, q, w === fCanal ? w.L : 0)
+      if (D) put(ochre, w, rc(...lap(0.1, 0), 1.74, FW - 0.02), 0.1)
+      if (D) { w.box(stone, ...lap(0.2), 11.02, 11.75, 0, 0.2); w.box(stone, ...lap(0.3), 11.75, 11.95, 0, 0.3); w.box(slate, p + 0.25, q - 0.25, 11.15, 11.6, 0.2, 0.24); w.box(stone, ...lap(0.32), 1.2, 1.5, 0, 0.32); w.box(stone, ...lap(0.2), 1.5, 1.74, 0, 0.2) } else { w.rect(stone, ...lap(0.05, 0), 11.02, 11.95, 0.05); w.rect(stone, ...lap(0.05, 0), 1.2, 1.74, 0.05) }
     }
-    w.rect(green, a, b, 4.12, 4.34, 0.03); figures(w, a + 0.1, b - 0.1, 1.86, 3.9, 0.03)
+    w.rect(green, a, b, 4.12, 4.34, O); figures(w, a + 0.1, b - 0.1, 1.86, 3.9, O)
     if (D) { w.box(stone, a, b, 8.62, 8.88, 0, 0.18); w.box(stone, a, b, 8.5, 8.62, 0, 0.1); w.box(stone, a, b, 1.55, 1.78, 0, 0.14); w.box(stone, a, b, 11.8, 11.95, 0, 0.1) } else { w.rect(stone, a, b, 8.5, 8.88, 0.05); w.rect(stone, a, b, 11.8, 11.95, 0.05) }
     for (const z of [4.4, 7.14, 9.53]) line(w, a, b, z)
     if (D) {
@@ -224,6 +234,8 @@ function build(D: boolean) {
       for (const t of [0.25, 0.7]) w.rect(slate, a + (b - a) * t - 0.8, a + (b - a) * t + 0.8, 0.05, 0.42, 0.03)
     }
   }
+  // The front block's back, where it is wider than the wings.
+  for (const s of [-1, 1]) for (const [p, z0, z1] of [[stone, -FOOT, 1.74], [ochre, 1.74, 13.42]] as [Part, number, number][]) face(p, [[s * (WX - 0.05), YJ, z0], [s * FX, YJ, z0], [s * FX, YJ, z1], [s * (WX - 0.05), YJ, z1]], [0, 1, 0])
   // The front wall with its five tapering openings, half a metre deep.
   const P = [-13.4, -6.7, 0, 6.7, 13.4].map((x) => front.ux(x)), ht = 1.65, hb = 1.83, OT = 10.2, R = 0.55
   front.rect(ochre, 0, front.L, OT, FW); front.rect(stone, 0, front.L, -FOOT, FL)
@@ -237,45 +249,46 @@ function build(D: boolean) {
     face(ochre, [A(-ht, OT, 0), A(ht, OT, 0), A(ht, OT, -R), A(-ht, OT, -R)], [0, 0, -1])
     face(stone, [A(-hb, FL, 0), A(hb, FL, 0), A(hb, FL, -R), A(-hb, FL, -R)], [0, 0, 1])
     front.poly(green, [[u - hb, FL], [u + hb, FL], [u + ht, OT], [u - ht, OT]], -R)
-    front.rect(win, u - 1.32, u + 1.32, 7.25, 9.7, -R + 0.03)
+    front.rect(win, u - 1.32, u + 1.32, 7.25, 9.7, -R + O)
     front.poly(brown, [[u - 1.55, FL], [u + 1.55, FL], [u + 1.42, 6.43], [u - 1.42, 6.43]], -R + 0.05)
     if (D) {
       front.box(stone, u - 1.72, u + 1.72, 6.94, 7.2, -R, -R + 0.2); front.box(green, u - 1.74, u + 1.74, 6.47, 6.94, -R, -R + 0.1)
       for (const s of [-1, 1]) {
         front.box(green, u + s * 1.5 - 0.17, u + s * 1.5 + 0.17, 7.2, OT, -R, -R + 0.12); front.box(stone, u + s * 1.6 - 0.12, u + s * 1.6 + 0.12, 6.3, 6.45, -R, -R + 0.16)
         const x = u + s * 0.75
-        for (const [z0, z1] of [[4.55, 6.0], [2.3, 4.05]]) { front.box(brown, x - 0.42, x + 0.42, z0, z1, -R + 0.05, -R + 0.1); front.rect(win, x - 0.25, x + 0.25, z0 + 0.18, z1 - 0.1, -R + 0.12) }
+        for (const [z0, z1] of [[4.55, 6.0], [2.3, 4.05]]) { front.box(brown, x - 0.42, x + 0.42, z0, z1, -R + 0.05, -R + 0.1); front.rect(win, x - 0.25, x + 0.25, z0 + 0.18, z1 - 0.1, -R + 0.13) }
         front.box(brown, x - 0.42, x + 0.42, 1.3, 2.15, -R + 0.05, -R + 0.1)
       }
-      front.box(green, u - 1.65, u + 1.65, 9.8, OT, -R, -R + 0.12); front.rect(slate, u - 0.03, u + 0.03, FL, 6.43, -R + 0.07)
-      for (let i = 1; i < 5; i++) front.rect(slate, u - 1.32 + i * 0.528 - 0.025, u - 1.32 + i * 0.528 + 0.025, 7.25, 9.7, -R + 0.05)
-      for (let i = 1; i < 4; i++) front.rect(slate, u - 1.32, u + 1.32, 7.25 + i * 0.61 - 0.025, 7.25 + i * 0.61 + 0.025, -R + 0.05)
+      front.box(green, u - 1.65, u + 1.65, 9.8, OT, -R, -R + 0.12); front.rect(slate, u - 0.03, u + 0.03, FL, 6.43, -R + 0.08)
+      for (let i = 1; i < 5; i++) front.rect(slate, u - 1.32 + i * 0.528 - 0.025, u - 1.32 + i * 0.528 + 0.025, 7.25, 9.7, -R + 0.06)
+      for (let i = 1; i < 4; i++) front.rect(slate, u - 1.32, u + 1.32, 7.25 + i * 0.61 - 0.025, 7.25 + i * 0.61 + 0.025, -R + 0.06)
     } else {
       front.rect(stone, u - 1.7, u + 1.7, 6.94, 7.2, -R + 0.05)
-      for (const s of [-1, 1]) front.rect(win, u + s * 0.75 - 0.25, u + s * 0.75 + 0.25, 2.5, 5.9, -R + 0.08)
+      for (const s of [-1, 1]) front.rect(win, u + s * 0.75 - 0.25, u + s * 0.75 + 0.25, 2.5, 5.9, -R + 0.1)
     }
     surround(stone, front, u, { eo: 2.97, bw: 0.46, top: 11.6, ear: 10.24, z0: FL, lt: 2.78, lb: 3.0 }, 0.08)
     if (D) { // the fine line in the band
-      for (const s of [-1, 1]) front.poly(slate, [[u + s * 2.8, FL], [u + s * 2.75, FL], [u + s * 2.55, 10.5], [u + s * 2.6, 10.5]], 0.095)
-      front.rect(slate, u - 2.75, u + 2.75, 11.36, 11.41, 0.095)
+      for (const s of [-1, 1]) front.poly(slate, [[u + s * 2.8, FL], [u + s * 2.75, FL], [u + s * 2.55, 10.5], [u + s * 2.6, 10.5]], 0.11)
+      front.rect(slate, u - 2.75, u + 2.75, 11.36, 11.41, 0.11)
     }
-    front.rect(brown, u - 2.97, u + 2.97, 11.62, 11.8, 0.03)
+    front.rect(brown, u - 2.97, u + 2.97, 11.62, 11.8, O)
     if (D) front.box(stone, u - 3.0, u + 3.0, 11.82, 12.1, 0, 0.12); else front.rect(stone, u - 3.0, u + 3.0, 11.82, 12.1, 0.05)
   }
   for (let i = 0; i < 4; i++) { const m = (P[i] + P[i + 1]) / 2; if (D) { put(ochre, front, rc(m - 0.3, m + 0.3, 10.24, 11.82), 0.08); front.solid(stone, [[m - 0.24, 12.14], [m + 0.24, 12.14], [m + 0.32, 11.86], [m - 0.32, 11.86]], 0, 0.14); front.rect(brown, m - 0.34, m + 0.34, FL, 1.5, 0.03) } }
   for (const [p, q] of [[0, 1.6], [front.L - 1.6, front.L]]) {
-    if (D) put(ochre, front, rc(p, q, 1.74, FW - 0.02), 0.1)
-    if (D) { front.box(stone, p, q, 11.02, 11.75, 0, 0.2); front.box(stone, p, q, 11.75, 11.95, 0, 0.3); front.box(stone, p + 0.12, q - 0.12, 11.2, 11.6, 0.2, 0.27); front.box(stone, p, q, FL, 1.5, 0, 0.32); front.box(stone, p, q, 1.5, 1.74, 0, 0.2) } else { front.rect(stone, p, q, 11.02, 11.95, 0.05); front.rect(stone, p, q, FL, 1.74, 0.05) }
+    const lap = blocks(front, p, q, p ? front.L : 0)
+    if (D) put(ochre, front, rc(...lap(0.1, 0), 1.74, FW - 0.02), 0.1)
+    if (D) { front.box(stone, ...lap(0.2), 11.02, 11.75, 0, 0.2); front.box(stone, ...lap(0.3), 11.75, 11.95, 0, 0.3); front.box(stone, p + 0.12, q - 0.12, 11.2, 11.6, 0.2, 0.27); front.box(stone, ...lap(0.32), FL, 1.5, 0, 0.32); front.box(stone, ...lap(0.2), 1.5, 1.74, 0, 0.2) } else { front.rect(stone, ...lap(0.05, 0), 11.02, 11.95, 0.05); front.rect(stone, ...lap(0.05, 0), FL, 1.74, 0.05) }
   }
   // Entablature: discs, dentils, a dark line and the deep stone cornice with its painted edge.
   cornice(FX, YJ, Y0, D ? [[FW, 0], [FW + 0.02, 0.12], [13.45, 0.14], [13.46, 0.06], [13.85, 0.06], [13.86, 0.2], [13.95, 0.22], [13.96, 0.14], [14.05, 0.14], [14.07, 0.6], [14.12, 0.68], [14.32, 0.74], [14.36, 0.84], [14.75, 0.88]] : [[FW, 0.02], [13.95, 0.16], [14.07, 0.6], [14.36, 0.84], [14.75, 0.88]])
   const SIDES: [Wall, number, number][] = [[front, 23, 0.35], [fCanal, 7, 0.55], [fCourt, 7, 0.55]]
   for (const [w, n, e] of SIDES) {
-    for (let i = 0; i < n; i++) { const u = e + ((w.L - 2 * e) * i) / (n - 1), q = D ? 10 : 6; w.poly(stone, arc(u, 13.02, 0.17, 0, 360, q).slice(0, q), 0.12) }
-    if (!D) { w.rect(brown, 0, w.L, 14.45, 14.66, 0.9); continue }
+    for (let i = 0; i < n; i++) { const u = e + ((w.L - 2 * e) * i) / (n - 1), q = D ? 10 : 6; w.poly(stone, arc(u, 13.02, 0.17, 0, 360, q).slice(0, q), 0.13) }
+    if (!D) { w.rect(brown, 0, w.L, 14.45, 14.66, 0.92); continue }
     for (let u = 0.1; u < w.L - 0.1; u += 0.34) w.box(stone, u, u + 0.19, 13.5, 13.84, 0.06, 0.17)
-    w.rect(slate, -0.12, w.L + 0.12, 13.96, 14.05, 0.16); w.rect(ochre, 0.05, w.L - 0.05, 12.72, 12.75, 0.12)
-    const m = Math.round((w.L + 1.4) / 0.55); for (let i = 0; i < m; i++) { const u = (w === front ? -0.7 : w === fCanal ? 0 : -0.7) + ((w.L + (w === front ? 1.4 : 0.7)) * i) / m; w.poly(i % 2 ? brown : slate, [[u + 0.06, 14.44], [u + 0.46, 14.44], [u + 0.36, 14.64], [u + 0.16, 14.64]], 0.895) }
+    w.rect(slate, -0.12, w.L + 0.12, 13.96, 14.05, 0.17); w.rect(ochre, 0.05, w.L - 0.05, 12.72, 12.75, 0.13)
+    const m = Math.round((w.L + 1.4) / 0.55); for (let i = 0; i < m; i++) { const u = (w === front ? -0.7 : w === fCanal ? 0 : -0.7) + ((w.L + (w === front ? 1.4 : 0.7)) * i) / m; w.poly(i % 2 ? brown : slate, [[u + 0.06, 14.44], [u + 0.46, 14.44], [u + 0.36, 14.64], [u + 0.16, 14.64]], 0.9) }
   }
 
   // The front steps, running round both ends.
@@ -300,7 +313,9 @@ function build(D: boolean) {
     face(slate, [[-f, y0, 14.75], [f, y0, 14.75], [RX, RF, RZ], [-RX, RF, RZ]], [0, -1, 3])
     for (const s of [-1, 1]) {
       face(slate, [[s * f, y0, 14.75], [s * f, y1, 14.75], [s * RX, y1, RZ], [s * RX, RF, RZ]], [s, 0, 3])
-      face(stone, [[s * f, y1, 14.75], [s * RX, y1, RZ], [s * RX, y1, 13.4], [s * f, y1, 13.4]], [0, 1, 0])
+      // Its end over the wings; outside the wall the cornice closes itself.
+      const zf = 14.75 + ((RZ - 14.75) * (f - FX)) / (f - RX)
+      face(stone, [[s * FX, y1, zf], [s * RX, y1, RZ], [s * RX, y1, 13.4], [s * FX, y1, 13.4]], [0, 1, 0]); face(stone, [[s * FX, y1, zf], [s * FX, y1, 14.75], [s * f, y1, 14.75]], [0, 1, 0])
     }
     const o: V3[] = up(rectRing(-RX, RF, RX, RB), RZ), c: V3[] = up(rectRing(-CX, C0, CX, C1), CE)
     for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; face(slate, [o[i], o[j], c[j], c[i]], [0, 0, 1]) }
@@ -321,35 +336,35 @@ function build(D: boolean) {
     for (const w of [cw, cn, ce, cs]) {
       w.rect(ochre, 0, w.L, w === cn ? 8.45 : FC, 13.3)
       if (w === cn) w.rect(slate, 0, w.L, FC, 8.45)
-      if (D) { w.box(stone, 0, w.L, 12.85, 13.1, 0, 0.12); w.box(stone, 0, w.L, 13.25, CE, 0, 0.2); if (w !== cn) w.box(stone, 0, w.L, 8.1, 8.45, 0, 0.15); else for (const s of [0, w.L / 2 + 3.4]) line(w, s, s + w.L / 2 - 3.4, 8.4) } else { w.rect(stone, 0, w.L, 12.85, 13.1, 0.04); if (w !== cn) w.rect(stone, 0, w.L, 8.1, 8.45, 0.05) }
-      w.rect(stone, 0, w.L, 13.25, CE, 0.02)
+      if (D) { w.box(stone, 0, w.L, 12.85, 13.1, 0, 0.12); w.box(stone, 0, w.L, 13.25, CE, 0, 0.2); if (w !== cn) w.box(stone, 0, w.L, 8.1, 8.45, 0, 0.15); else for (const s of [0, w.L / 2 + 3.4]) line(w, s, s + w.L / 2 - 3.4, 8.4) } else { w.rect(stone, 0, w.L, 12.85, 13.1, 0.05); if (w !== cn) w.rect(stone, 0, w.L, 8.1, 8.45, 0.05) }
+      if (!D) { w.rect(stone, 0, w.L, 13.25, CE, 0.05); face(stone, [w.at(0, CE, 0), w.at(w.L, CE, 0), w.at(w.L, CE, 0.05), w.at(0, CE, 0.05)], [0, 0, 1]) }
     }
     const bay = (w: Wall, u: number) => {
-      w.poly(slate, [[u - 1.85, FC], [u + 1.85, FC], [u + 1.65, 7.4], [u - 1.65, 7.4]], 0.03)
+      w.poly(slate, [[u - 1.85, FC], [u + 1.85, FC], [u + 1.65, 7.4], [u - 1.65, 7.4]], O)
       surround(stone, w, u, { eo: 2.08, bw: 0.34, top: 7.95, ear: 7.25, z0: FC, lt: 1.84, lb: 2.0 })
-      light(w, u, 0.92, 5.95, 7.15, 4, 2, 0.05)
-      w.rect(green, u - 0.98, u + 0.98, FC + 0.15, 5.45, 0.07)
-      if (D) { w.rect(slate, u - 0.03, u + 0.03, FC + 0.15, 5.4, 0.09); for (const s of [-0.48, 0.48]) for (const [a, b] of [[4.0, 5.1], [2.7, 3.75]]) w.rect(win, u + s - 0.2, u + s + 0.2, a, b, 0.1) }
+      light(w, u, 0.92, 5.95, 7.15, 4, 2, 2 * O)
+      w.rect(green, u - 0.98, u + 0.98, FC + 0.15, 5.45, 2 * O)
+      if (D) { w.rect(slate, u - 0.03, u + 0.03, FC + 0.15, 5.4, 0.09); for (const s of [-0.48, 0.48]) for (const [a, b] of [[4.0, 5.1], [2.7, 3.75]]) w.rect(win, u + s - 0.2, u + s + 0.2, a, b, 0.09) }
       surround(stone, w, u, { eo: 1.84, bw: 0.32, top: 12.6, ear: 11.7, z0: 8.45, lt: 1.6, lb: 1.72 })
       light(w, u, 0.94, 9.7, 11.55, 4, 3)
-      w.rect(slate, u - 1.1, u + 1.1, 8.5, 9.4, 0.04)
-      if (D) for (const [a, b, t] of [[-0.85, -0.1, 0.62], [0.05, 0.9, 0.5]]) w.poly(ochre, [[u + a, 8.6], [u + b, 8.6], [u + b - 0.12, 8.6 + t], [u + a + 0.25, 8.6 + t + 0.1]], 0.06); else w.poly(ochre, [[u - 0.8, 8.6], [u + 0.8, 8.6], [u + 0.5, 9.2], [u - 0.4, 9.25]], 0.06)
+      w.rect(slate, u - 1.1, u + 1.1, 8.5, 9.4, O)
+      if (D) for (const [a, b, t] of [[-0.85, -0.1, 0.62], [0.05, 0.9, 0.5]]) w.poly(ochre, [[u + a, 8.6], [u + b, 8.6], [u + b - 0.12, 8.6 + t], [u + a + 0.25, 8.6 + t + 0.1]], 2 * O); else w.poly(ochre, [[u - 0.8, 8.6], [u + 0.8, 8.6], [u + 0.5, 9.2], [u - 0.4, 9.25]], 2 * O)
     }
     for (const w of [cw, ce]) for (let i = 0; i < 6; i++) bay(w, w.uy(14.2 - i * 5.2))
     for (const x of [-4.75, 0, 4.75]) bay(cs, cs.ux(x))
     // The end wall: one tall door and window in a double white frame, palms painted beside.
     const u = cn.L / 2
-    surround(stone, cn, u, { eo: 3.38, bw: 0.4, top: 12.75, ear: 11.6, z0: FC, lt: 3.0, lb: 3.36 }, 0.07)
-    cn.poly(ochre, [[u - 2.96, FC], [u + 2.96, FC], [u + 2.6, 12.3], [u - 2.6, 12.3]], 0.03)
+    surround(stone, cn, u, { eo: 3.38, bw: 0.4, top: 12.75, ear: 11.6, z0: FC, lt: 3.0, lb: 3.36 })
+    cn.poly(ochre, [[u - 2.96, FC], [u + 2.96, FC], [u + 2.6, 12.3], [u - 2.6, 12.3]], O)
     put(stone, cn, [[u - 2.7, FC], [u - 1.7, FC], [u - 1.7, 11.6], [u - 2.35, 11.6]], 0.12); put(stone, cn, [[u + 1.7, FC], [u + 2.7, FC], [u + 2.35, 11.6], [u + 1.7, 11.6]], 0.12); put(stone, cn, rc(u - 2.5, u + 2.5, 11.6, 12.3), 0.12)
-    cn.rect(green, u - 1.7, u + 1.7, FC, 11.6, 0.05); light(cn, u, 1.42, 8.75, 11.25, 5, 4, 0.06)
-    if (D) { cn.rect(slate, u - 0.03, u + 0.03, FC, 7.4, 0.08); cn.box(green, u - 1.7, u + 1.7, 7.45, 8.4, 0.05, 0.12); for (const s of [-0.75, 0.75]) for (const [a, b] of [[5.6, 7.0], [3.3, 5.0]]) cn.rect(win, u + s - 0.24, u + s + 0.24, a, b, 0.09) } else for (const s of [-0.75, 0.75]) cn.rect(win, u + s - 0.24, u + s + 0.24, 3.4, 6.9, 0.08)
+    cn.rect(green, u - 1.7, u + 1.7, FC, 11.6, 2 * O); light(cn, u, 1.42, 8.75, 11.25, 5, 4, 0.09)
+    if (D) { cn.rect(slate, u - 0.03, u + 0.03, FC, 7.4, 0.09); cn.box(green, u - 1.7, u + 1.7, 7.45, 8.4, 0.06, 0.12); for (const s of [-0.75, 0.75]) for (const [a, b] of [[5.6, 7.0], [3.3, 5.0]]) cn.rect(win, u + s - 0.24, u + s + 0.24, a, b, 0.09) } else for (const s of [-0.75, 0.75]) cn.rect(win, u + s - 0.24, u + s + 0.24, 3.4, 6.9, 0.15)
     for (const s of [-1, 1]) {
       const x = u + s * 5.2
-      cn.poly(green, [[x + s * 0.2 - 0.1, FC + 0.3], [x + s * 0.2 + 0.1, FC + 0.3], [x + 0.08, 10.6], [x - 0.08, 10.6]], 0.03)
+      cn.poly(green, [[x + s * 0.2 - 0.1, FC + 0.3], [x + s * 0.2 + 0.1, FC + 0.3], [x + 0.08, 10.6], [x - 0.08, 10.6]], 2 * O)
       const fan = (p: Part, cx: number, cz: number, r: number, n: number, d: number) => { for (let i = 0; i < n; i++) { const a = ((-25 + (230 * i) / (n - 1)) * Math.PI) / 180, C = Math.cos(a), S = Math.sin(a), h = r * 0.13; cn.poly(p, [[cx, cz], [cx + C * r * 0.6 - S * h, cz + S * r * 0.6 + C * h], [cx + C * r, cz + S * r - 0.1 * r], [cx + C * r * 0.6 + S * h, cz + S * r * 0.6 - C * h]], d) } }
-      fan(green, x, 10.7, 1.5, D ? 11 : 5, 0.045)
-      fan(ochre, x - s * 0.9, 3.6, 1.0, D ? 7 : 3, 0.045); if (D) fan(ochre, x + s * 0.7, 4.7, 0.95, 7, 0.055)
+      fan(green, x, 10.7, 1.5, D ? 11 : 5, 2 * O)
+      fan(ochre, x - s * 0.9, 3.6, 1.0, D ? 7 : 3, 3 * O); if (D) fan(ochre, x + s * 0.7, 4.7, 0.95, 7, 0.12)
     }
     // Floor: dark paving, two light lanes, and the sculptor's planted grave.
     const F = (p: Part, x0: number, y0: number, x1: number, y1: number, z: number) => p.cap(up(rectRing(x0, y0, x1, y1), z), true)
@@ -360,9 +375,9 @@ function build(D: boolean) {
     G(-1, 26.7, 6, Y1, 7, 7)
     if (D) { G(-WX, Y0, WX, 26.7, 9, 15); G(-WX, 26.7, -1, Y1, 4, 2); G(6, 26.7, WX, Y1, 3, 2) } else G(-CX, C0, CX, C1, 1, 1)
     for (const w of [cw, cn, ce, cs]) w.rect(stone, 0, w.L, -FOOT, FC, -0.01)
-    for (const s of [-1, 1]) F(stone, Math.min(s * 2.1, s * 4.9), C0 + 3, Math.max(s * 2.1, s * 4.9), C1 - 0.4, FC + 0.03)
-    F(stone, -2.1, C1 - 2.4, 2.1, C1 - 0.4, FC + 0.03); F(stone, -2.1, C0 + 3, 2.1, C0 + 5, FC + 0.03)
-    const g = rectRing(-0.95, -0.6, 0.95, 2.0); slate.loft([up(g, FC), up(g, FC + 0.4)]); profile(green, rectRing(-0.85, -0.5, 0.85, 1.9), [[FC + 0.4, 0], [FC + 0.75, -0.05], [FC + 0.95, -0.35]], true)
+    for (const s of [-1, 1]) F(stone, Math.min(s * 2.1, s * 4.9), C0 + 3, Math.max(s * 2.1, s * 4.9), C1 - 0.4, FC + 0.05)
+    F(stone, -2.1, C1 - 2.4, 2.1, C1 - 0.4, FC + 0.05); F(stone, -2.1, C0 + 3, 2.1, C0 + 5, FC + 0.05)
+    const g = rectRing(-0.95, -0.6, 0.95, 2.0); slate.loft([up(g, FC), up(g, FC + 0.4)]); slate.cap(up(g, FC + 0.4), true); profile(green, rectRing(-0.85, -0.5, 0.85, 1.9), [[FC + 0.4, 0], [FC + 0.75, -0.05], [FC + 0.95, -0.35]], true)
   }
 
   // ================================================================ the quadriga
@@ -402,7 +417,7 @@ function build(D: boolean) {
     turned(green, 0, vy, D ? [[B + 0.35, 0.42], [B + 0.95, 0.36], [B + 1.5, 0.26], [B + 1.7, 0.24], [B + 2.05, 0.31], [B + 2.3, 0.28], [B + 2.42, 0.11], [B + 2.5, 0.09], [B + 2.58, 0.15], [B + 2.75, 0.18], [B + 2.92, 0.11], [B + 2.96, 0]] : [[B + 0.35, 0.42], [B + 1.6, 0.24], [B + 2.15, 0.31], [B + 2.42, 0.1], [B + 2.7, 0.18], [B + 2.96, 0]], n)
     for (const s of [-1, 1]) {
       const W: V3[][] = [[[s * 0.12, vy + 0.2, B + 2.2], [s * 0.6, vy + 0.45, B + 2.62], [s * 0.7, vy + 0.5, B + 1.75], [s * 0.2, vy + 0.25, B + 1.5]], [[s * 0.6, vy + 0.45, B + 2.62], [s * 1.3, vy + 0.85, B + 2.72], [s * 1.1, vy + 0.75, B + 2.15], [s * 0.7, vy + 0.5, B + 1.75]]]
-      for (const q of W) { face(green, q, [0, -1, 0]); face(green, q.map(([x, y, z]) => [x, y + 0.06, z] as V3), [0, 1, 0]) }
+      for (const q of W) { face(green, q, [0, -1, 0]); face(green, q.map(([x, y, z]) => [x, y + 0.06, z] as V3), [0, 1, 0]); face(green, [q[0], q[1], [q[1][0], q[1][1] + 0.06, q[1][2]], [q[0][0], q[0][1] + 0.06, q[0][2]]], [0, 0, 1]) }
       if (D) { // arms towards the reins
         const L = new Wall([s * 0.26, vy - 0.05], [s * 0.3, vy - 0.55]); L.box(green, 0, 0.5, B + 1.75, B + 1.87, -0.05, 0.05); face(green, [L.at(0, B + 1.75, -0.05), L.at(0.5, B + 1.75, -0.05), L.at(0.5, B + 1.87, -0.05), L.at(0, B + 1.87, -0.05)], [-L.n[0], -L.n[1], 0]); L.box(green, -0.1, 0.05, B + 1.75, B + 2.2, -0.06, 0.06)
         for (const x of [0.6, 1.95]) { const A: V3 = [s * 0.3, vy - 0.55, B + 1.8], E: V3 = [s * x, QY - (x > 1 ? 1.1 : 1.3), B + 1.95]; for (const d of [0, 1]) face(green, [A, [A[0], A[1], A[2] + 0.05], [E[0], E[1], E[2] + 0.05], E], [d ? 1 : -1, 0, 0]) }
