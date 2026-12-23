@@ -487,12 +487,12 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
     }
   }
   /** A pair of six-sided lanterns on a cross arm at height z. */
-  const lanterns = (x: number, y: number, z: number, lit: boolean, along: boolean) => {
+  const lanterns = (x: number, y: number, z: number, along: boolean) => {
     for (const t of [-1, 1]) {
       const [lx, ly] = along ? [x, y + t * 0.55] : [x + t * 0.55, y]
       turned(dark, lx, ly, [[0.08, z - 0.05], [0.16, z + 0.12]], 6)
       turned(steel, lx, ly, [[0.15, z + 0.1], [0.24, z + 0.62]], 6)
-      if (lit) turned(lamp, lx, ly, [[0.19, z + 0.1], [0.285, z + 0.61]], 6) // the light, drawn at night only
+      turned(lamp, lx, ly, [[0.19, z + 0.1], [0.285, z + 0.61]], 6) // the light, drawn at night only
       turned(dark, lx, ly, [[0.31, z + 0.6], [0.12, z + 0.84], [0.03, z + 1.08]], 6)
     }
     if (along) bar(steel, [x, y - 0.62, z - 0.06], [x, y + 0.62, z - 0.06], 0.07, 0.07)
@@ -502,23 +502,23 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
     for (const t of [-1, 1]) {
       // The plate over the hinge.
       if (detail && t > 0) box(blue, s * TRUSS - 0.34, s * TRUSS + 0.34, MID - 1.2, MID + 1.2, 121 - SEA - 0.1, 121 - SEA + 0.2)
-      // On the low girders at mid-span: these four light the bridge at night.
+      // On the low girders at mid-span: the low model keeps these four alone.
       const y = MID + t * 9, x = s * TRUSS, z = 121 - SEA
       if (detail) {
         turned(blue, x, y, [[0.24, z - 0.1], [0.2, z + 0.25], [0.09, z + 0.6], [0.07, z + 2.6]], 6)
-        lanterns(x, y, z + 2.55, true, false)
+        lanterns(x, y, z + 2.55, false)
       } else {
         bar(blue, [x, y, z - 0.1], [x, y, z + 2.6], 0.16, 0.16)
         turned(lamp, x, y, [[0.1, z + 2.5], [0.34, z + 3.0], [0.1, z + 3.5]], 4)
         turned(dark, x, y, [[0.06, z + 2.55], [0.26, z + 3.0], [0.05, z + 3.45]], 4)
       }
-      // And on the trusses, over the footways.
+      // And on the trusses, over the footways, lit like the others.
       if (detail)
         for (const way of [-1, 1])
           for (const i of [1, 4]) {
             const Y = MID + t * PYLON + t * way * lerp(NODES[i], STRUT[i], 0.78)
             bar(steel, [s * (TRUSS + 0.2), Y, road(Y) + 4.6], [s * (TRUSS + 0.95), Y, road(Y) + 4.6], 0.08, 0.08)
-            lanterns(s * (TRUSS + 0.95), Y, road(Y) + 4.66, false, true)
+            lanterns(s * (TRUSS + 0.95), Y, road(Y) + 4.66, true)
           }
     }
 
