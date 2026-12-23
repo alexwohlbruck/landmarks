@@ -102,6 +102,7 @@ function build(detail: boolean) {
     // From afar: the front, the sides and the top, which is all that shows.
     const [a, b, A, B] = [u - hw, u + hw, d0, d1]
     w.rect(p, a, b, z0, z1, B)
+    if (B - A < 0.15) { p.quad(w.at(a, z1, B), w.at(b, z1, B), w.at(b, z1, A), w.at(a, z1, A)); return } // a plate
     p.quad(w.at(a, z0, A), w.at(a, z0, B), w.at(a, z1, B), w.at(a, z1, A)); p.quad(w.at(b, z0, B), w.at(b, z0, A), w.at(b, z1, A), w.at(b, z1, B)); p.quad(w.at(a, z1, B), w.at(b, z1, B), w.at(b, z1, A), w.at(a, z1, A))
   }
   /** A ball, as on every gable: a faceted globe, or a diamond from afar. */
@@ -115,9 +116,9 @@ function build(detail: boolean) {
   }
   /**
    * A curved gable: (z, half-width) from the bottom up. Sandstone, with the
-   * brick field laid inside its rim; `back` is the height its rear shows from.
+   * brick field laid inside its rim, closed behind, below and on top.
    */
-  function crest(w: Wall, uc: number, prof: XY[], thick: number, rim: number, back: number) {
+  function crest(w: Wall, uc: number, prof: XY[], thick: number, rim: number) {
     const m = prof.length
     const dir = (k: number): XY => { const a = prof[Math.max(0, k)], b = prof[Math.min(m - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, -(b[1] - a[1]) / l] }
     for (let k = 0; k < m - 1; k++) {
@@ -131,19 +132,26 @@ function build(detail: boolean) {
         stone.tri(p[0], p[1], p[2], undefined, undefined, undefined, [a, b, b]); stone.tri(p[0], p[2], p[3], undefined, undefined, undefined, [a, b, a])
       }
       if (z1 - z0 < 1e-6) continue
-      w.poly(stone, [[uc - h0, z0], [uc + h0, z0], [uc + h1, z1], [uc - h1, z1]])
-      if (z1 > back) face(stone, [w.at(uc - h0, z0, -thick), w.at(uc + h0, z0, -thick), w.at(uc + h1, z1, -thick), w.at(uc - h1, z1, -thick)], [-w.n[0], -w.n[1], 0])
+      face(stone, [w.at(uc - h0, z0, -thick), w.at(uc + h0, z0, -thick), w.at(uc + h1, z1, -thick), w.at(uc - h1, z1, -thick)], [-w.n[0], -w.n[1], 0])
       const a = h0 - rim, b = h1 - rim
-      if (Math.min(a, b) > 0.3) w.poly(brick, [[uc - a, z0], [uc + a, z0], [uc + b, z1], [uc - b, z1]], 0.045)
+      // The rim and the brick lie side by side in one plane, so neither covers the other; from afar the brick is a plate on the stone.
+      if (!detail) {
+        w.poly(stone, [[uc - h0, z0], [uc + h0, z0], [uc + h1, z1], [uc - h1, z1]])
+        if (Math.min(a, b) > 0.3) w.poly(brick, [[uc - a, z0], [uc + a, z0], [uc + b, z1], [uc - b, z1]], 0.05)
+      } else if (Math.min(a, b) > 0.3) {
+        w.poly(brick, [[uc - a, z0], [uc + a, z0], [uc + b, z1], [uc - b, z1]])
+        for (const s of [-1, 1]) w.poly(stone, [[uc + s * a, z0], [uc + s * h0, z0], [uc + s * h1, z1], [uc + s * b, z1]])
+      } else w.poly(stone, [[uc - h0, z0], [uc + h0, z0], [uc + h1, z1], [uc - h1, z1]])
     }
+    if (prof[0][0] > EAVE) { const [z, h] = prof[0]; face(stone, [w.at(uc - h, z), w.at(uc + h, z), w.at(uc + h, z, -thick), w.at(uc - h, z, -thick)], [0, 0, -1]) }
     const [zt, ht] = prof[m - 1]
-    if (ht > 0.3) face(stone, [w.at(uc - ht, zt), w.at(uc + ht, zt), w.at(uc + ht, zt, -thick), w.at(uc - ht, zt, -thick)], [0, 0, 1])
+    if (ht > 0) face(stone, [w.at(uc - ht, zt), w.at(uc + ht, zt), w.at(uc + ht, zt, -thick), w.at(uc - ht, zt, -thick)], [0, 0, 1])
   }
   /** Stone-framed lights: `cols` by `rows`, in a flush frame. */
   function lights(w: Wall, u: number, hw: number, z0: number, z1: number, cols: number, rows: number) {
     const f = 0.14
     quad(w, stone, u, hw + f, z0 - 0.06, z1 + f, 0.055)
-    const d = 0.085, m = 0.07
+    const d = detail ? 0.085 : 0.105, m = 0.07
     const cw = (2 * hw - (cols - 1) * 2 * m) / cols
     if (!detail) { for (let c = 0; c < cols; c++) { const a = u - hw + c * (cw + 2 * m); w.rect(win, a, a + cw, z0, z1, d) } return }
     quad(w, win, u, hw, z0, z1, d)
@@ -168,7 +176,7 @@ function build(detail: boolean) {
   /** A herm: tapering shaft, bust and head. A flat pilaster from afar. */
   function herm(w: Wall, u: number, z0: number, z1: number, hw = 0.24) {
     const H = z1 - z0, k = hw / 0.24
-    if (!detail) { quad(w, stone, u, hw, z0, z1, 0.07); return }
+    if (!detail) { quad(w, stone, u, hw, z0, z1, 0.1); return }
     const P = [[0, 0.2, 0.15], [0.6, 0.17, 0.14], [0.78, 0.25, 0.26], [1, 0.19, 0.22]].map(([t, h, d]) => [z0 + H * t, h * k, d])
     for (let i = 0; i < 3; i++) {
       const [za, ha, da] = P[i], [zb, hb, db] = P[i + 1]
@@ -182,22 +190,22 @@ function build(detail: boolean) {
   profile(lead, body, detail ? [[0, 0.16], [PL - 0.18, 0.16]] : [[0, 0.12], [PL, 0.12], [PL + 0.05, 0]])
   if (detail) profile(stone, body, [[PL - 0.18, 0.2], [PL - 0.06, 0.2], [PL + 0.06, 0]])
   // Frieze and sill course between the storeys, entablature under the eave.
-  profile(stone, body, detail ? [[F0, 0], [F0, 0.05], [F1, 0.05], [F1 + 0.08, 0.24], [ST - 0.06, 0.24], [ST, 0]] : [[F0, 0.045], [F1, 0.045], [F1 + 0.08, 0.2], [ST, 0.2], [ST + 0.02, 0]])
-  profile(stone, body, detail ? [[A0, 0], [A0, 0.05], [EAVE - 0.24, 0.05], [EAVE - 0.14, 0.26], [EAVE, 0.3]] : [[A0, 0.045], [EAVE - 0.22, 0.045], [EAVE - 0.12, 0.28], [EAVE, 0.3]])
-  for (const w of [S, EW, NW, WW]) for (const z of detail ? [2.72, 3.58, 6.33, 7.28] : [2.72, 6.33, 7.28]) w.rect(stone, 0, w.L, z - 0.075, z + 0.075, 0.03)
+  profile(stone, body, detail ? [[F0, 0], [F0, 0.05], [F1, 0.05], [F1 + 0.08, 0.24], [ST - 0.06, 0.24], [ST, 0]] : [[F0, 0.05], [F1, 0.05], [F1 + 0.08, 0.2], [ST, 0.2], [ST + 0.02, 0]])
+  profile(stone, body, detail ? [[A0, 0], [A0, 0.05], [EAVE - 0.24, 0.05], [EAVE - 0.14, 0.26], [EAVE, 0.3]] : [[A0, 0.05], [EAVE - 0.22, 0.05], [EAVE - 0.12, 0.28], [EAVE, 0.3]])
+  for (const w of [S, EW, NW, WW]) for (const z of detail ? [2.72, 3.58, 6.33, 7.28] : [2.72, 6.33, 7.28]) w.rect(stone, 0, w.L, z - 0.075, z + 0.075, detail ? 0.03 : 0.05)
   if (detail) for (const [i, w] of [S, EW, NW, WW].entries()) for (const e of [0, 1]) {
     for (let k = 0; k < 11; k++) {
       const z = [1.7, 2.2, 2.75, 3.3, 3.85, 4.35, 5.45, 5.95, 6.5, 7.05, 7.6][k], l = (k + i) % 2 ? 0.75 : 0.45
-      w.rect(stone, e ? w.L - l : 0, e ? w.L : l, z, z + 0.4, 0.045)
+      w.rect(stone, e ? w.L - l : -0.045, e ? w.L + 0.045 : l, z, z + 0.4, 0.045)
     }
   }
   for (const w of [S, NW]) {
     for (let k = -19; k <= 19; k++) {
       const u = w.ux(k * BAY), door = Math.abs(k) % 2 === 1
       if (detail) lights(w, u, 0.52, ST + 0.06, A0 - 0.12, 2, 3)
-      else { quad(w, stone, u, 0.68, ST, A0, 0.055); quad(w, win, u, 0.5, ST + 0.12, A0 - 0.12, 0.085) }
+      else { quad(w, stone, u, 0.68, ST, A0, 0.055); quad(w, win, u, 0.5, ST + 0.12, A0 - 0.12, 0.105) }
       if (detail) lights(w, u, door ? 0.44 : 0.52, door ? 2.82 : 1.95, 3.52, 2, door ? 1 : 2)
-      else { quad(w, win, u, 0.5, door ? 2.86 : 1.95, 3.52, 0.085) }
+      else { quad(w, win, u, 0.5, door ? 2.86 : 1.95, 3.52, 0.1) }
       pediment(w, u, 0.95, 3.68, 0.52)
       if (door) {
         // The office doors: round arches in stone, down to the pavement.
@@ -209,7 +217,7 @@ function build(detail: boolean) {
     for (let k = -20; k < 20; k++) {
       const u = w.ux((k + 0.5) * BAY)
       if (detail) { herm(w, u, 1.75, F0, 0.22); herm(w, u, ST, A0, 0.22); quad(w, stone, u, 0.2, F0 + 0.04, F1 - 0.02, 0.09) }
-      else quad(w, stone, u, 0.22, PL, A0, 0.04)
+      else quad(w, stone, u, 0.22, PL, A0, 0.05)
     }
   }
 
@@ -221,10 +229,10 @@ function build(detail: boolean) {
   }
   const narrow: XY[] = detail
     ? [[12.35, 2.1], [12.6, 2.35], [13.0, 2.34], [13.35, 1.95], [13.42, 1.6], [14.18, 1.6], [14.2, 1.15], [14.7, 1.22], [15.1, 1.12], [15.4, 0.7], [16.5, 0.66], [16.5, 0.92], [16.66, 0.92], [16.95, 0.64], [17.2, 0.3], [17.5, 0.1]]
-    : [[12.35, 2.15], [12.75, 2.42], [13.4, 1.65], [15.2, 0.85], [16.6, 0.8], [17.85, 0.12]]
+    : [[12.35, 2.15], [12.75, 2.42], [13.4, 1.65], [15.2, 0.85], [16.6, 0.8], [17.85, 0]]
   const wide: XY[] = detail
     ? [[12.1, 4.75], [12.35, 5.02], [12.75, 5.02], [13.1, 4.5], [13.15, 3.75], [13.4, 3.4], [14.0, 3.2], [14.4, 2.7], [14.5, 2.4], [15.2, 2.45], [15.2, 1.7], [15.6, 1.88], [16.1, 1.8], [16.5, 1.3], [16.65, 0.8], [17.85, 0.72], [17.85, 1.0], [18.02, 1.0], [18.3, 0.66], [18.55, 0.3], [18.8, 0.1]]
-    : [[12.1, 4.85], [12.6, 5.1], [13.15, 4.0], [14.3, 2.6], [15.2, 2.5], [15.3, 1.85], [15.9, 1.85], [16.6, 0.85], [17.9, 0.8], [19.1, 0.12]]
+    : [[12.1, 4.85], [12.6, 5.1], [13.15, 4.0], [14.3, 2.6], [15.2, 2.5], [15.3, 1.85], [15.9, 1.85], [16.6, 0.85], [17.9, 0.8], [19.1, 0]]
   for (const x of [-53.9, -41.1, -28.5, -16, 0, 16, 28.5, 41.1, 53.9]) {
     const big = x === 0, h = big ? 5.08 : 1.88, top = big ? 12.1 : 12.35, zr = big ? 15.7 : 16.5, o = big ? 5.35 : 2.15
     const yb = 9.95
@@ -239,7 +247,7 @@ function build(detail: boolean) {
       }
     }
     for (const w of [S, NW]) {
-      const u = w.ux(x), d0 = -1.05
+      const u = w.ux(x), d0 = -1, up1 = detail ? 0 : 0.03 // the copper cheeks start here
       // The lower stage, a brick block with banded stone corners.
       const pts: XY[] = [[u - h, EAVE - 0.05], [u + h, EAVE - 0.05], [u + h, top], [u - h, top]]
       w.poly(brick, pts, 0.04)
@@ -253,9 +261,9 @@ function build(detail: boolean) {
       if (detail) quad(w, stone, u, h, top - 0.55, top - 0.12, 0.08), box(w, stone, u, h + 0.26, top - 0.12, top + 0.02, d0 * 0.4, 0.28)
       else quad(w, stone, u, h + 0.1, top - 0.45, top, 0.09)
       const v = new Wall(xy(w, 0, 0.04), xy(w, w.L, 0.04))
-      crest(v, u, big ? wide : narrow, 0.55, detail ? 0.2 : 0.26, detail ? 15 : 16.7)
+      crest(v, u, big ? wide : narrow, 0.55, detail ? 0.2 : 0.26)
       if (big) {
-        archWin(v, u, 0.44, 9.95, 11.5); archWin(v, u, 0.44, 12.95, 14.75)
+        archWin(v, u, 0.44, 9.95, 11.5); archWin(v, u, 0.44, 12.95, 14.75, up1)
         for (const e of [-1, 1]) {
           lights(v, u + e * 2.35, 0.42, 9.85, 11.0, 2, 2); if (detail) pediment(v, u + e * 2.35, 0.75, 11.12, 0.38)
           if (detail) { for (const p of [1.15, 3.6, 4.75]) herm(v, u + e * p, EAVE, 11.55, 0.2); herm(v, u + e * 1.35, 12.2, 14.9, 0.2); quad(v, stone, u + e * 3.2, 0.1, 12.3, 13.4, 0.05) }
@@ -263,10 +271,10 @@ function build(detail: boolean) {
           if (detail) scroll(v, u + e * 4.3, 12.62, 0.4)
         }
         box(v, stone, u, 2.6, 14.95, 15.2, 0, detail ? 0.2 : 0.1)
-        quad(v, stone, u, 0.32, 15.5, 16.5, 0.05)
-        for (const z of [12.75, 13.7]) quad(v, stone, u, z < 13 ? 4.9 : 3.1, z - 0.06, z + 0.06, 0.03)
+        quad(v, stone, u, 0.32, 15.5, 16.5, detail ? 0.05 : 0.1)
+        if (detail) for (const z of [12.75, 13.7]) quad(v, stone, u, z < 13 ? 4.9 : 3.1, z - 0.06, z + 0.06, 0.03)
       } else {
-        archWin(v, u, detail ? 0.42 : 0.46, 9.95, 11.5); archWin(v, u, detail ? 0.42 : 0.46, 12.98, 14.65)
+        archWin(v, u, detail ? 0.42 : 0.46, 9.95, 11.5); archWin(v, u, detail ? 0.42 : 0.46, 12.98, 14.65, up1)
         if (detail) for (const e of [-1, 1]) {
           herm(v, u + e * 1.62, EAVE, top - 0.55, 0.21)
           v.poly(stone, [[u + e * 1.0 - 0.24, 11.2], [u + e * 1.0, 10.88], [u + e * 1.0 + 0.24, 11.2], [u + e * 1.0, 11.52]], 0.06)
@@ -282,7 +290,7 @@ function build(detail: boolean) {
   /** The eye of a stone volute. */
   function scroll(w: Wall, u: number, z: number, r: number) {
     w.poly(stone, arc(u, z, r * 0.75, 0, 360, 8).slice(0, 8), 0.075)
-    if (r > 0.3) w.poly(brick, arc(u, z, r * 0.36, 0, 360, 6).slice(0, 6), 0.095)
+    if (r > 0.3) w.poly(brick, arc(u, z, r * 0.36, 0, 360, 6).slice(0, 6), 0.11)
   }
   // The little copper lucarnes between the gables.
   for (const x of [58.9, 47.5, 34.8, 22.25, 12.0]) for (const sx of [-1, 1]) for (const w of [S, NW]) {
@@ -293,13 +301,13 @@ function build(detail: boolean) {
       // On the quay side the harbour half has only low flat-topped ones.
       const u = v.ux(cx)
       copper.quad(v.at(u - 0.7, 10.6), v.at(u + 0.7, 10.6), v.at(u + 0.7, 11.0, -1.4), v.at(u - 0.7, 11.0, -1.4))
-      v.rect(copper, u - 0.6, u + 0.6, 9.9, 10.6); v.rect(win, u - 0.42, u + 0.42, 10.1, 10.5, 0.03)
+      v.rect(copper, u - 0.6, u + 0.6, 9.9, 10.6); v.rect(win, u - 0.42, u + 0.42, 10.1, 10.5, detail ? 0.03 : 0.06)
       for (const e of [-1, 1]) face(copper, [v.at(u + e * 0.6, 10.0), v.at(u + e * 0.6, 10.6), v.at(u + e * 0.6, 10.95, -1.35)], [e, 0, 0])
       continue
     }
     if (detail) copper.loft([r(0.62, 7.5, yf, 9.9), r(0.62, 7.5, yf, 11.05)])
     else v.rect(copper, v.ux(cx) - 0.6, v.ux(cx) + 0.6, 10, 11.05)
-    v.rect(win, v.ux(cx) - 0.38, v.ux(cx) + 0.38, 10.25, 10.95, 0.03)
+    v.rect(win, v.ux(cx) - 0.38, v.ux(cx) + 0.38, 10.25, 10.95, detail ? 0.03 : 0.06)
     if (detail) copper.loft([r(1.0, 6.9, yf + 0.3, 11.0), r(0.66, 7.2, yf, 11.4), r(0.3, 7.6, 8.35, 11.95), r(0.02, 7.95, 8.0, 12.7)])
     else { const b = r(1.05, 6.7, yf + 0.3, 11.0), tip: V3 = [cx, s * 8.1, 12.3]; for (let i = 0; i < 4; i++) copper.tri(b[i], b[(i + 1) % 4], tip) }
     if (detail) copper.cap(r(1.0, 6.9, yf + 0.3, 11.0), false)
@@ -322,13 +330,14 @@ function build(detail: boolean) {
     : [[8.95, 10.4], [9.6, 10.6], [10.12, 9.6], [11.3, 8.2], [12.3, 8.4], [12.3, 7.2], [12.65, 6.0], [13.65, 4.65], [15.4, 4.8], [15.4, 4.1], [15.75, 2.9], [16.5, 1.8], [17.95, 1.95]]
   for (const w of [WW, EW]) {
     const c = N, west = w === WW
-    crest(w, c, endL, G, detail ? 0.26 : 0.34, 11)
+    crest(w, c, endL, G, detail ? 0.26 : 0.34)
+    face(stone, [w.at(-0.3, EAVE, 0.3), w.at(w.L + 0.3, EAVE, 0.3), w.at(w.L + 0.3, EAVE, -G), w.at(-0.3, EAVE, -G)], [0, 0, 1]) // top of the entablature
     // Cornices at each stage, stone courses between them.
     for (const [z0, z1, h, d] of [[12.0, 12.3, 8.55, 0.26], [15.1, 15.4, 4.95, 0.26], [17.68, 17.95, 2.08, 0.26]]) {
       if (detail) { w.rect(stone, c - h + 0.35, c + h - 0.35, z0 - 0.35, z0, 0.05); box(w, stone, c, h, z0 + 0.08, z1, 0, d); box(w, stone, c, h - 0.12, z0 - 0.05, z0 + 0.08, 0, d * 0.5) }
       else box(w, stone, c, h, z0 - 0.1, z1, 0, 0.16)
     }
-    for (const [z, h] of [[9.75, 8.1], [10.6, 8.1], [13.05, 4.6], [13.9, 4.6], [16.3, 1.75]]) if (detail || h > 5) w.rect(stone, c - h, c + h, z - 0.075, z + 0.075, 0.06)
+    for (const [z, h] of [[9.75, 8.1], [10.6, 8.1], [13.05, 4.6], [13.9, 4.6], [16.3, 1.75]]) if (detail || h > 5) w.rect(stone, c - h, c + h, z - 0.075, z + 0.075, detail ? 0.06 : 0.1)
     for (const e of [-1, 1]) {
       const U = (y: number) => c + e * y
       for (const y of [4.55, 8.25]) { herm(w, U(y), 1.75, F0, 0.26); herm(w, U(y), ST, A0, 0.26) }
@@ -340,9 +349,9 @@ function build(detail: boolean) {
       lights(w, U(6.35), 0.82, 1.95, 3.52, 3, 2)
       pediment(w, U(6.35), 1.25, 3.68, 0.62)
       // Medallions and tablets.
-      w.poly(stone, arc(U(6.3), 10.45, 0.78, 0, 360, detail ? 14 : 8).slice(0, detail ? 14 : 8), 0.06)
+      w.poly(stone, arc(U(6.3), 10.45, 0.78, 0, 360, detail ? 14 : 8).slice(0, detail ? 14 : 8), detail ? 0.06 : 0.1)
       if (detail) w.poly(stone, [[U(6.3) - 0.75, 9.1], [U(6.3) + 0.75, 9.1], [U(6.3) + 0.3, 9.8], [U(6.3) - 0.3, 9.8]], 0.06)
-      quad(w, stone, U(3.0), 0.68, 13.15, 13.85, 0.075)
+      quad(w, stone, U(3.0), 0.68, 13.15, 13.85, detail ? 0.075 : 0.1)
       if (detail) {
         quad(w, stone, U(3.0), 0.42, 13.02, 13.98, 0.065)
         w.solid(stone, arc(U(6.3), 10.45, 0.5, 0, 360, 12).slice(0, 12), 0, 0.16)
@@ -373,12 +382,13 @@ function build(detail: boolean) {
       const horn: XY[] = (detail ? [[0.72, 17.95], [2.0, 17.95], [1.95, 18.25], [1.7, 18.55], [1.3, 18.74], [0.72, 18.8]] : [[0.72, 17.95], [2.0, 17.95], [1.8, 18.5], [0.72, 18.8]]).map(([y, z]) => [U(y), z] as XY)
       w.solid(stone, horn, -0.55, 0.1)
       face(stone, horn.map(([u, z]) => w.at(u, z, -0.55)), [-w.n[0], -w.n[1], 0])
-      w.poly(brick, [[U(0.95), 17.98], [U(1.72), 17.98], [U(1.5), 18.35], [U(0.95), 18.52]], 0.13)
+      w.poly(brick, [[U(0.95), 17.98], [U(1.72), 17.98], [U(1.5), 18.35], [U(0.95), 18.52]], detail ? 0.13 : 0.15)
     }
-    box(w, stone, c, 0.85, 15.95, 17.0, 0, detail ? 0.13 : 0.07)
-    if (detail) { box(w, stone, c, 0.5, 15.8, 17.2, 0, 0.1); w.poly(stone, arc(c, 15.85, 0.75, 180, 360, 8), 0.06); w.poly(brick, arc(c, 15.9, 0.55, 180, 360, 8), 0.085) }
+    box(w, stone, c, 0.85, 15.95, 17.0, 0, detail ? 0.13 : 0.11)
+    if (detail) { box(w, stone, c, 0.5, 15.8, 17.2, 0, 0.1); w.poly(stone, arc(c, 15.85, 0.75, 180, 360, 8), 0.06); w.poly(brick, arc(c, 15.8, 0.55, 180, 360, 8), 0.09) }
     // Pedestal and the lead figure: Mercury on the west, Neptune on the east.
     w.solid(stone, [[c - 0.55, 17.95], [c + 0.55, 17.95], [c + 0.32, 18.6], [c - 0.32, 18.6]], -0.7, 0.1)
+    face(stone, [w.at(c - 0.55, 17.95, -0.7), w.at(c + 0.55, 17.95, -0.7), w.at(c + 0.32, 18.6, -0.7), w.at(c - 0.32, 18.6, -0.7)], [-w.n[0], -w.n[1], 0])
     { const f = w.at(c, 0, -0.3); prism(stone, rectRing(f[0] - 0.35, f[1] - 0.35, f[0] + 0.35, f[1] + 0.35), 18.3, 18.65); if (detail) figure(lead, f[0], f[1], 18.65, 1.95); else lead.loft(([[18.65, 0.3], [19.6, 0.2], [20.1, 0.32], [20.25, 0.12], [20.62, 0.1]] as XY[]).map(([z, h]) => up(rectRing(f[0] - h, f[1] - h, f[0] + h, f[1] + h), z))) }
 
     // ---- the portal: two storeys of columns round an arch and an inscription
@@ -392,7 +402,7 @@ function build(detail: boolean) {
       const o = w.at(c + y, 0, 0.18 + r * 1.35), n = detail ? 6 : 4
       const rg = (R: number, z: number): V3[] => Array.from({ length: n }, (_, i) => { const a = ((i + 0.5) * 2 * Math.PI) / n; return [o[0] + R * Math.cos(a), o[1] + R * Math.sin(a), z] })
       if (detail) { p.loft([rg(r * 1.02, z0 + 0.12), rg(r * 0.86, z1 - 0.12)]); stone.loft([rg(r * 1.3, z0), rg(r, z0 + 0.16)]); stone.loft([rg(r * 0.86, z1 - 0.2), rg(r * 1.3, z1)]) }
-      else p.loft([rg(r * 1.1, z0), rg(r * 1.1, z1)])
+      else { const A = rg(r * 1.1, z0), B = rg(r * 1.1, z1); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; if (((A[i][0] + A[j][0]) / 2 - o[0]) * w.n[0] > -0.01) p.quad(A[i], A[j], B[j], B[i]) } } // the rear stands against the wall
     }
     for (const e of [-1, 1]) {
       for (const [y, p] of [[2.85, stone], [1.72, west ? lead : stone]] as [number, Part][]) {
@@ -403,7 +413,7 @@ function build(detail: boolean) {
       col(e * 1.62, 10.0, 11.75, 0.17, west ? lead : stone)
       box(w, stone, c + e * 1.62, 0.27, 9.2, 10.0, 0.1, 0.62)
       const b = w.at(c + e * 2.85, 9.6, 0.45); if (detail) ball(stone, b[0], b[1], 9.62, 0.24)
-      if (detail) { w.solid(stone, [[c + e * 2.0 - 0.12, 9.2], [c + e * 2.0 + 0.12, 9.2], [c + e * 2.0 + 0.1, 10.7], [c + e * 2.0 - 0.1, 10.7]], 0, 0.14); w.poly(lead, arched(c + e * 2.28, 0.2, 5.6, 7.0, 6), 0.2) }
+      if (detail) { w.solid(stone, [[c + e * 2.0 - 0.12, 9.2], [c + e * 2.0 + 0.12, 9.2], [c + e * 2.0 + 0.1, 10.7], [c + e * 2.0 - 0.1, 10.7]], 0, 0.14); w.poly(lead, arched(c + e * 2.28, 0.2, 5.6, 7.0, 6), 0.215) }
       if (detail) { const p = w.at(c + e * 1.62, 0, 0.35), sq = (h: number) => rectRing(p[0] - h, p[1] - h, p[0] + h, p[1] + h); stone.loft([up(sq(0.16), 12.3), up(sq(0.12), 12.55), up(sq(0.02), 13.5)]) }
     }
     box(w, stone, c, 3.32, 8.92, 9.2, 0, D + 0.1)
@@ -437,11 +447,12 @@ function build(detail: boolean) {
     const zs = [4.35, 3.3, 2.95, 2.4, 1.85]
     const T = rectRing(-70.6, -3.95, -63.9, 3.95)
     prism(stone, T, 0, 4.35)
-    lead.cap(up(rectRing(-71.2, -2.45, -64.6, 2.65), 4.37), true)
+    if (detail) profile(stone, T, [[4.1, 0], [4.18, 0.12], [4.35, 0.12]], true)
+    lead.cap(up(rectRing(-71.2, -2.45, -64.6, 2.65), 4.4), true)
     // Steps from the terrace down to the ramp.
     const n = detail ? 6 : 1
     for (let k = 0; k < n; k++) {
-      const x0 = -71.2 - (1.5 * k) / n, x1 = x0 - 1.5 / n, z1 = 4.35 - (1.0 * (k + 1)) / n, z0 = 4.35 - k / n
+      const x0 = -71.2 - (1.5 * k) / n, x1 = x0 - 1.5 / n, z1 = 4.35 - (1.0 * (k + 1)) / n, z0 = k ? 4.35 - k / n : 4.4
       face(lead, [[x0, -3, z0], [x0, 3, z0], [x0, 3, z1], [x0, -3, z1]], [-1, 0, 0])
       face(lead, [[x0, -3, z1], [x0, 3, z1], [x1, 3.1, z1], [x1, -3.1, z1]], [0, 0, 1])
     }
@@ -459,9 +470,8 @@ function build(detail: boolean) {
     const tw = wallsOf(T)
     for (const w of [tw[0], tw[2]]) {
       const u = w.ux(-68)
-      w.poly(stone, arched(u, 0.72, 0, 1.75, q), 0.05); w.poly(win, arched(u, 0.48, 0, 1.75, q), 0.08)
+      w.poly(stone, arched(u, 0.72, 0, 1.75, q), 0.05); w.poly(win, arched(u, 0.48, 0, 1.75, q), detail ? 0.08 : 0.1)
       if (detail) {
-        profile(stone, T, [[4.1, 0], [4.18, 0.12], [4.35, 0.12]])
         // Wrought-iron rail along the terrace sides.
         const r = new Wall([w.a[0], w.a[1] - w.n[1] * 0.15], [w.b[0], w.b[1] - w.n[1] * 0.15])
         for (let k = 0; k <= 10; k++) { const x = 0.1 + (k * (r.L - 0.2)) / 10; r.solid(lead, [[x - 0.035, 4.35], [x + 0.035, 4.35], [x + 0.035, 5.3], [x - 0.035, 5.3]], -0.05, 0); face(lead, [r.at(x - 0.035, 4.35, -0.05), r.at(x + 0.035, 4.35, -0.05), r.at(x + 0.035, 5.3, -0.05), r.at(x - 0.035, 5.3, -0.05)], [-r.n[0], -r.n[1], 0]) }
