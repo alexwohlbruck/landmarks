@@ -130,14 +130,11 @@
  *    south), its content left out;
  *  - the podium with the ring canopy over the turnstiles, orange-red below
  *    (f8, k5; c1, k2 for its height and 150 m radius, with OSM).
- * NOT AS MEASURED, for the map's sake (both models): f7 puts the front row
- * about 1.3 m over the pitch and the lower tier's back at 8.6 m, the middle
- * tier at 11-15 m. The map's terrain here is z12 and smears the pit's sides
- * inward; at those heights up to 4 m of seats lay under it. So the front
- * row stands at 5.7 m behind a plain wall (as in the first version), the
- * lower tier ends at 11.2, the middle tier runs 13.4-16.2, and the suites
- * and the upper tier close the difference (22.4 against f7's 22; its top,
- * 34.6, and the roof are as measured).
+ * TIER HEIGHTS (both models), from f7: the front row about 1.3 m over the
+ * pitch, the lower tier's back at 8.6 m, the middle tier 11-15 m, the upper
+ * tier 22 to 34.6 m. The map's terrain here is z12 and smears the pit's
+ * sides inward, so it hides the first rows of the lower tier; they are drawn
+ * where they are all the same.
  * SEAT LETTERING: none seen (f7, k1, fin, and the aerials f2, f2b).
  * ESTIMATED: tier depths and heights (f7, +-1.5 m), 44 aisles, the number of
  * middle-tier entrances and lamps, the canopy's posts and screens.
@@ -270,12 +267,12 @@ function build() {
     const R = (t: number, f: number) => PITCH(t) + (SHELL(t) * 0.9 - PITCH(t)) * f
     const S = (t: number, f: number, z: number) => at(t, R(t, f), z)
     const run = (p: Part, f0: number, z0: number, f1: number, z1: number, n: (q: V3) => V3) => quadCell(p, S(t0, f0, z0), S(t1, f0, z0), S(t1, f1, z1), S(t0, f1, z1), n)
-    run(tan, 0, 0, 0, 5.7, inn)
-    run(seats, 0, 5.7, 0.52, 11.2, inw)
-    run(tan, 0.52, 11.2, 0.54, 13.6, inn)
-    run(seats, 0.54, 13.6, 0.72, 16.2, inw)
-    run(tan, 0.72, 16.2, 0.74, 22.4, inn)
-    run(seats, 0.74, 22.4, 0.99, 34.6, inw)
+    run(tan, 0, 0, 0, 1.3, inn)
+    run(seats, 0, 1.3, 0.52, 8.6, inw)
+    run(tan, 0.52, 8.6, 0.54, 11, inn)
+    run(seats, 0.54, 11, 0.72, 15, inw)
+    run(tan, 0.72, 15, 0.74, 22, inn)
+    run(seats, 0.74, 22, 0.99, 34.6, inw)
     run(tan, 0.99, 34.6, 1, 40.4, inn)
   }
   return [
@@ -546,26 +543,26 @@ function buildDetail(): Slot[] {
   }
 
   // the lower tier, its walkway and the dark concourse behind
-  const L0 = 5.7, L1 = 11.2, DL = 29.6
+  const L0 = 1.3, L1 = 8.6, DL = 29.6
   ring(sand, 0, 0, 0, L0, 'in', tunnels)
   ring(sand, 0, L0, 0.8, L0, 'up', tunnels)
   tier(0.8, L0, DL, L1, 7, [...tunnels, ...lines])
   ring(sand, DL, L1, 34, L1, 'up')
-  ring(grey, 34, L1, 34, 12.6, 'in')
+  ring(grey, 34, L1, 34, 10.2, 'in')
   // the middle tier
-  front(31, 12.6, 14.1, 13.4, 34)
-  tier(31.4, 13.4, 41.4, 16.2, 3, lines)
+  front(31, 10.2, 11.7, 11, 34)
+  tier(31.4, 11, 41.4, 15, 3, lines)
   // two storeys of suites: glass between pale piers, a balcony with a row of seats
   const glazed = (i: number) => (st[i].aisle ? sand : win)
-  ring(grey, 41.4, 16.2, 44, 16.2, 'up')
-  ring(glazed, 44, 16.2, 44, 18.4, 'in')
-  front(40.6, 18.4, 19.7, 19.0, 44)
-  ring((i) => (st[i].aisle ? sand : seats), 41, 19.0, 42.6, 19.4, 'up', lines)
-  ring(grey, 42.6, 19.4, 44, 19.4, 'up')
-  ring(glazed, 44, 19.4, 44, 21.6, 'in')
+  ring(grey, 41.4, 15, 44, 15, 'up')
+  ring(glazed, 44, 15, 44, 17.6, 'in')
+  front(40.6, 17.6, 18.9, 18.2, 44)
+  ring((i) => (st[i].aisle ? sand : seats), 41, 18.2, 42.6, 18.6, 'up', lines)
+  ring(grey, 42.6, 18.6, 44, 18.6, 'up')
+  ring(glazed, 44, 18.6, 44, 21.2, 'in')
   // the upper tier, up to the gap where the ring truss shows
-  front(40, 21.6, 23.1, 22.4, 44)
-  tier(40.4, 22.4, 57, 34.6, 7, lines)
+  front(40, 21.2, 22.7, 22, 44)
+  tier(40.4, 22, 57, 34.6, 7, lines)
   ring(grey, 57, 34.6, 58.4, 34.6, 'up')
   ring(grey, 58.4, 34.6, 58.4, 41, 'in') // through the ceiling, so nothing opens at the corners
   for (let i = 0; i < NS; i++) if (st[i].aisle) for (const s of [-1, 1]) {
@@ -595,8 +592,8 @@ function buildDetail(): Slot[] {
   // entrances through the middle tier: a low box with a dark door at every second aisle (f7)
   for (let i = 0, a = 0; i < NS; i++) if (st[i].aisle && a++ % 2 === 0) {
     const n = SN(i), u: V3 = [-n[1], n[0], 0], c = lerp3(S3(i, 35.5, 0), S3(i + 1, 35.5, 0), 0.5)
-    boxUV(sand, c, u, n, 1.7, 1.7, 13.6, 16.2)
-    boxUV(grey, add(c, n, -1.72), u, n, 1.1, 0.08, 14.0, 15.9)
+    boxUV(sand, c, u, n, 1.7, 1.7, 11.6, 14.9)
+    boxUV(grey, add(c, n, -1.72), u, n, 1.1, 0.08, 12.0, 14.6)
   }
   // the two video walls in the suites' storeys behind the goals (f7: north, k1: south)
   for (const s of [1, -1]) {
