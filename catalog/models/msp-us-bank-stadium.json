@@ -22,6 +22,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -78,8 +90,16 @@
       "url": "https://commons.wikimedia.org/wiki/File:US_Bank_Stadium_(Southeast)_-_Sep._5,_2015.jpg",
       "author": "Pipdipchip",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "US Bank Stadium (26210663307).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:US_Bank_Stadium_(26210663307).jpg",
+      "author": "Greg Gjerdingen from Willmar, USA",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/msp-us-bank-stadium.glb",
-  "source": "generators/msp-us-bank-stadium.ts"
+  "source": "generators/msp-us-bank-stadium.ts",
+  "detail": "models/msp-us-bank-stadium.detail.glb",
+  "detailZoom": 16
 }
