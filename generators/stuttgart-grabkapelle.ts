@@ -16,6 +16,14 @@
  * y = 0 (z here) lies 0.3 m under the path at the foot of the great stair, the
  * lowest map terrain in the footprint; the chapel's terrace is Q = 4.05 higher.
  *
+ * The map fills the ground under a model from the ground round it, which takes
+ * the mound out from under the great stair: there it draws an even slope, 0.4 at
+ * the stair's foot, 1.7 at its landing and 2.4 at its top, where the survey has
+ * 0.4, 2.1 and 3.6. The great stair is built to that drawn slope, with its real
+ * plan and count of steps, so it rises 2.2 m, not the measured 3.6 m. The west
+ * portico's steps start at the drawn ground too, 1 m under the terrace. Over the
+ * unfilled terrain the great stair's upper flight is partly covered.
+ *
  * Sources
  * - OSM (ODbL): way/77096076, plan.
  * - DOM1, DGM1, LoD2, DOP20: LGL-BW (2026), www.lgl-bw.de, Datenlizenz
@@ -42,7 +50,7 @@
  * photos on those heights: column order and size, door, niches, windows, dome
  * profile, glass cone, ball and cross, tripods. Estimated: mouldings' depths,
  * the depth of the portico's back wall, number of risers (10 + 10 on the great
- * stair as counted, 14 in the porticoes), the two basement windows no photo shows.
+ * stair as counted, 14 in the porticoes, 18 in the west one), the two basement windows no photo shows.
  * Left out: inscriptions, the hedge and the terrace paving (the map's ground),
  * benches, relief patterns on the bronze tripods.
  * Night: the chapel is floodlit ("Grabkapelle bei Nacht.jpg"), the great stair is not;
@@ -365,6 +373,7 @@ export function writeModel(path: string, name: string, parts: Array<{ part: Part
 
 // ===== The chapel ================================================================
 const Q = 4.05 // the chapel's terrace over y = 0
+const QW = 3.1 // the map's ground at the foot of the west portico: its fill sags between the chapel and the great stair
 const FL = Q + 2.3 // portico floor
 const CT = Q + 9.65, EV = Q + 11.1, RG = Q + 13.1 // capitals' top, eaves, ridge of the porticoes
 const HW = 4.65, BW = 4.2, YF = -12.0, YO = -12.45 // half widths of cornice and entablature; their front planes
@@ -463,7 +472,8 @@ export function buildChapel(detail: boolean): Set {
   }
 
   // ----- one arm, its front towards -y ------------------------------------------------
-  const arm = (open: boolean) => {
+  /** `q0` is the ground its steps start from. */
+  const arm = (open: boolean, q0 = Q) => {
     // podium under the floor, stairs between cheek walls
     const x0 = 3.45, x1 = HW, yE = -16.3
     both((g) => {
@@ -473,9 +483,9 @@ export function buildChapel(detail: boolean): Set {
       box(A.stone, a, b, yE, yE + 1.15, FL - 0.1, FL + 0.12, 'b')
     })
     // steps from the terrace up to the floor
-    const n = detail ? 14 : 6, y1 = -16.05, y2 = -12.2
+    const n = q0 < Q ? (detail ? 18 : 8) : detail ? 14 : 6, y1 = -16.05, y2 = -12.2
     for (let i = 0; i < n; i++) {
-      const ya = y1 + ((y2 - y1) * i) / n, yb = y1 + ((y2 - y1) * (i + 1)) / n, za = i === 0 ? 0 : Q + ((FL - Q) * i) / n, zb = Q + ((FL - Q) * (i + 1)) / n
+      const ya = y1 + ((y2 - y1) * i) / n, yb = y1 + ((y2 - y1) * (i + 1)) / n, za = i === 0 ? 0 : q0 + ((FL - q0) * i) / n, zb = q0 + ((FL - q0) * (i + 1)) / n
       poly(A.stone, [[-x0, ya, za], [x0, ya, za], [x0, ya, zb], [-x0, ya, zb]], [0, -1, 0])
       poly(A.trim, [[-x0, ya, zb], [x0, ya, zb], [x0, yb, zb], [-x0, yb, zb]], [0, 0, 1])
     }
@@ -609,8 +619,8 @@ export function buildChapel(detail: boolean): Set {
   // ----- arms ---------------------------------------------------------------------------
   const M = newSet()
   const take = (f: () => void) => { const s = newSet(); (Object.keys(A) as (keyof Set)[]).forEach((k) => { A[k] = s[k] }); f(); return s }
-  const op = take(() => arm(true)), cl = take(() => arm(false))
-  addTurned(M, op, -90); addTurned(M, op, 0); addTurned(M, op, 180); addTurned(M, cl, 90)
+  const we = take(() => arm(true, QW)), op = take(() => arm(true)), cl = take(() => arm(false))
+  addTurned(M, we, -90); addTurned(M, op, 0); addTurned(M, op, 180); addTurned(M, cl, 90)
 
   // ----- drum and dome --------------------------------------------------------------------
   const rest = take(() => {
@@ -708,7 +718,7 @@ export function buildChapel(detail: boolean): Set {
 
   // ----- the great stair up the mound, west ---------------------------------------------------
   const stair = take(() => {
-    const X0 = -30.7, X1 = -27.35, X2 = -24.6, X3 = -21.2, W = 9.65, L0 = 0.3, L1 = 2.05, L2 = 3.9
+    const X0 = -30.7, X1 = -27.35, X2 = -24.6, X3 = -21.2, W = 9.65, L0 = 0.55, L1 = 1.85, L2 = 2.6
     const n = detail ? 10 : 4
     const flight = (xa: number, xb: number, za: number, zb: number, foot: number) => {
       for (let i = 0; i < n; i++) {
@@ -749,7 +759,7 @@ export function buildChapel(detail: boolean): Set {
       }
       const on = (xa: number, xb: number, za: number, zb: number, y: number, k: number): V3[] => Array.from({ length: k }, (_: unknown, i: number): V3 => [xa + ((xb - xa) * i) / (k - 1), y, za + ((zb - za) * i) / (k - 1)])
       rail(on(X0 + 0.15, X1 + 0.3, L0 + 0.15, L1, -5.3, 4)); rail(on(X2 + 0.15, X3 - 0.1, L1 + 0.15, L2, -5.3, 4))
-      rail(on(-15.9, -12.4, Q + 0.15, FL, -0.75, 4))
+      rail(on(-15.9, -12.4, QW + 0.15, FL, -0.75, 4))
     }
   })
   addTurned(M, stair, 0)

@@ -721,7 +721,7 @@ function build(detail: boolean) {
     // steps from the forecourt
     const st = detail ? 12 : 2
     for (let k = 0; k < st; k++) { const h = floor - ((floor - 6.6) * (k + 1)) / (st + 1), y = Y0 - (7.2 * k) / st, y2 = Y0 - (7.2 * (k + 1)) / st; quad(dark, P([-33, y2], h), P([-23.6, y2], h), P([-23.6, y], h), P([-33, y], h)); face(dark, [-33, y2], [-23.6, y2], k === st - 1 ? FOOT : h - (floor - 6.6) / (st + 1), h); face(dark, [-23.6, y2], [-23.6, y], FOOT, h); face(dark, [-33, y], [-33, y2], FOOT, h) }
-    bar(pink, P([-33.35, Y0], floor + 0.5), P([-33.35, Y0 - 7.4], 7.0), [0, 0, 1], 0.62, -0.4, 0.45); bar(pink, P([-33.35, Y0 - 7.4], 7.0), P([-33.35, Y0 - 11.4], 6.8), [0, 0, 1], 0.62, -0.4, 0.45)
+    bar(pink, P([-33.35, Y0], floor + 0.5), P([-33.35, Y0 - 7.4], 7.0), [0, 0, 1], 0.62, -0.4, 0.45); bar(pink, P([-33.35, Y0 - 7.4], 7.0), P([-33.35, Y0 - 11.46], 6.8), [0, 0, 1], 0.62, -0.4, 0.45)
     face(dark, [-33.6, Y0], [-33.6, Y0 - 11.4], FOOT, 6.75); face(dark, [-33.1, Y0 - 11.4], [-33.1, Y0 - 7.2], FOOT, 6.75); face(dark, [-33.6, Y0 - 11.4], [-33.1, Y0 - 11.4], FOOT, 6.75)
   }
   // glazed workshop roof between theatre and gallery, music block, their joints

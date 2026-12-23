@@ -270,9 +270,9 @@ function build(detail: boolean) {
     // the window's gablet and its rose
     wimperg(a, b, { ...big }, 2.6, 21.0, 0.3, 0.02, 0.0, 1.0)
     if (detail) {
-      const yr = 15.75, R = 1.42; ringArc(wall, a, b, m, yr, R, 0, Math.PI * 2, -0.6, -0.44, 0.15, 14); for (let k = 0; k < 6; k++) { const t = Math.PI / 6 + k * Math.PI / 3; bar(a, b, m + 0.84 * Math.cos(t), yr + 0.84 * Math.sin(t), 0.46, 0, Math.PI * 2, -0.49, 0.12, 7) } bar(a, b, m, yr, 0.45, 0, Math.PI * 2, -0.53, 0.1, 8)
+      const yr = 15.75, R = 1.42; ringArc(wall, a, b, m, yr, R, 0, Math.PI * 2, -0.6, -0.44, 0.15, 14); for (let k = 0; k < 6; k++) { const t = Math.PI / 6 + k * Math.PI / 3; bar(a, b, m + 0.84 * Math.cos(t), yr + 0.84 * Math.sin(t), 0.46, 0, Math.PI * 2, -0.49, 0.12, 7) } bar(a, b, m, yr, 0.45, 0, Math.PI * 2, -0.45, 0.1, 8)
       for (let k = 0; k < 4; k++) bar(a, b, m + (k - 1.5) * 0.975, 13.35, 0.49, 0, Math.PI, -0.48, 0.13, 6)
-      for (const x of [-1.25, 1.25]) bar(a, b, m + x, 14.35, 0.34, 0, Math.PI * 2, -0.52, 0.1, 6)
+      for (const x of [-1.25, 1.25]) bar(a, b, m + x, 14.35, 0.34, 0, Math.PI * 2, -0.45, 0.1, 6)
       for (const x of [-1, 1]) for (const h of [8.6]) { // statue niches beside the window
         const s = m + x * 2.75; block(wall, a, b, s - 0.42, s - 0.3, 0, 0.22, h, h + 3.4); block(wall, a, b, s + 0.3, s + 0.42, 0, 0.22, h, h + 3.4); slabV(wall, on(a, b)(s - 0.5), on(a, b)(s + 0.5), [[0, h + 3.3], [1, h + 3.3], [0.5, h + 5.0]], 0, 0.26); block(wall, a, b, s - 0.4, s + 0.4, 0, 0.3, h - 0.3, h) }
       for (const x of [-2, -1.35, -0.7, 0.7, 1.35, 2]) { const h1 = RT - 0.5 - Math.abs(x) * (RT - ES) / m; block(wall, a, b, m + x - 0.07, m + x + 0.07, 0, 0.1, Math.max(21.1 - Math.abs(x) * 2.6, 18) + 0.4, h1) } // blind panels of the gable
@@ -367,7 +367,7 @@ function build(detail: boolean) {
     facade([x0, YF + 0.35], [-x0, YF + 0.35], 7.6, G, [o]) // the wall between the buttresses, with its great arch
     const y1 = YF - 0.35; splay([x0, YF + 0.35], [-x0, YF + 0.35], o, wi, 1.1, 3, detail ? 12 : 8); { const a: P2 = [x0, y1 - 0.4], b: P2 = [-x0, y1 - 0.4]; panel(glass, a, b, wi, detail ? 12 : 8, 0); for (let k = 1; k < 4; k++) block(wall, a, b, x0 - 1.625 + k * 0.8125 - 0.07, x0 - 1.625 + k * 0.8125 + 0.07, 0, 0.14, 8, k === 2 ? 14.4 : 13.9, { bottom: false, top: false }) }
     if (detail) { const a: P2 = [x0, y1], b: P2 = [-x0, y1], f: P2 = [x0, YF + 0.35], g: P2 = [-x0, YF + 0.35]
-      for (const x of [-0.81, 0.81]) { bar(a, b, x0 + x, 14.0, 0.81, 0, Math.PI, -0.33, 0.14, 8); bar(a, b, x0 + x, 14.05, 0.4, 0, Math.PI * 2, -0.36, 0.1, 6) } ringArc(wall, a, b, x0, 15.4, 0.68, 0, Math.PI * 2, -0.45, -0.3, 0.13, 12); for (let k = 0; k < 5; k++) { const t = Math.PI / 2 + k * Math.PI * 0.4; bar(a, b, x0 + 0.36 * Math.cos(t), 15.4 + 0.36 * Math.sin(t), 0.24, 0, Math.PI * 2, -0.37, 0.08, 6) }
+      for (const x of [-0.81, 0.81]) { bar(a, b, x0 + x, 14.0, 0.81, 0, Math.PI, -0.33, 0.14, 8); bar(a, b, x0 + x, 14.05, 0.4, 0, Math.PI * 2, -0.3, 0.1, 6) } ringArc(wall, a, b, x0, 15.4, 0.68, 0, Math.PI * 2, -0.45, -0.3, 0.13, 12); for (let k = 0; k < 5; k++) { const t = Math.PI / 2 + k * Math.PI * 0.4; bar(a, b, x0 + 0.36 * Math.cos(t), 15.4 + 0.36 * Math.sin(t), 0.24, 0, Math.PI * 2, -0.3, 0.08, 6) }
       ring(wall, f, g, o, 0.16, 0.2)
       for (const x of [-2.12, 2.12]) { ringArc(wall, f, g, x0 + x, 18.78, 0.5, 0, Math.PI * 2, 0, 0.2, 0.16, 10); for (let k = 0; k < 4; k++) { const t = k * Math.PI / 2; bar(f, g, x0 + x + 0.2 * Math.cos(t), 18.78 + 0.2 * Math.sin(t), 0.2, 0, Math.PI * 2, 0.1, 0.08, 5) } }
       for (let k = 1; k < 9; k += 2) for (const e of [-1, 1]) { const A = arch(o, 20), p = A[e > 0 ? k : A.length - 1 - k]; block(wall, f, g, p[0] - 0.11, p[0] + 0.11, 0.0, 0.2, p[1] + 0.12, p[1] + 0.34) } }

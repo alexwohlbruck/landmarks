@@ -104,7 +104,7 @@ function build(detail: boolean) {
       const d = k === 1 || k === 9 || k === 11
       os.push(d ? { s, w: 2.3, h0: 1.65, h1: 4.4, fill: brown, d: 0.3, lights: detail ? 3 : 1, barPart: stone } : { s, w: 2.7, h0: 2.3, h1: 4.8, head: 'seg', rise: 0.5, d: 0.25, lights: detail ? 4 : 1, barPart: brown }) }
     facade(NB[0], NB[1], FOOT, CEIL, os, stone) }
-  { const a: P2 = [E0, SE], b: P2 = [E0, N0]; facade(a, b, FOOT, CEIL, [-7.3, -2.8, 1.8, 6.4, 11, 15.4].map((y: number, i: number): Hole => i === 2 || i === 4 ? { s: y - SE, w: 2.2, h0: 1.3, h1: 4.3, fill: brown, d: 0.3, lights: detail ? 3 : 1, barPart: stone } : { s: y - SE, w: 2.4, h0: 2.2, h1: 4.7, head: 'seg', rise: 0.5, d: 0.25, lights: detail ? 3 : 1, barPart: brown }), stone) }
+  { const a: P2 = [E0, SE], b: P2 = [E0, N0]; facade(a, b, FOOT, CEIL, [-7.3, -2.8, 1.8, 6.4, 11, 15.4].map((y: number, i: number): Hole => i === 2 || i === 4 ? { s: y - SE, w: 2.2, h0: 1.45, h1: 4.3, fill: brown, d: 0.3, lights: detail ? 3 : 1, barPart: stone } : { s: y - SE, w: 2.4, h0: 2.2, h1: 4.7, head: 'seg', rise: 0.5, d: 0.25, lights: detail ? 3 : 1, barPart: brown }), stone) }
   face(stone, [38.9, SE], [E0, SE], FOOT, CEIL)
   flat(stone, [[W0, N0], [E0, N0], [E0, SE], [38.9, SE], [38.9, SE + 0.9], [E1 - 0.9, SE + 0.9], [E1 - 0.9, N1 - 0.9], [W0 + 0.9, N1 - 0.9], [W0 + 0.9, N0]], CEIL, false)
 
@@ -289,7 +289,7 @@ function build(detail: boolean) {
   const eavesS = (path: P2[]) => { if (detail) for (let i = 0; i < path.length - 1; i++) { const [a, b] = [path[i], path[i + 1]], l = dist(a, b), n = Math.round(l / 0.85); for (let k = 0; k < n; k++) block(brown, a, b, l * (k + 0.5) / n - 0.08, l * (k + 0.5) / n + 0.08, 0, 0.55, eS - 0.4, eS - 0.18, { top: false }) } }
   const dc: P2 = [34.6, -20], dR = 4.35
   { const a: P2 = [0.6, S1], b: P2 = [dc[0], S1], ss = Array.from({ length: 6 }, (_: unknown, i: number) => G * (i + 0.5)), pr = Array.from({ length: 6 }, (_: unknown, i: number) => G * (i + 1) - 0.1)
-    const hs = ss.flatMap((s: number, i: number) => bayS(s, 0.45, i === 3))
+    const hs = ss.flatMap((s: number, i: number) => bayS(s, 0.58, i === 3))
     hs.push({ s: 31.95, w: 2.4, h0: 4.65, h1: 6.2, head: 'round', d: 0.4, fill: wall, low: false })
     facade(a, b, FOOT, eS - 0.15, hs); niche(a, b, ss, pr); string([a, b], 7.15, 0.09)
     // the slanting wing on Sporerstrasse and its short return

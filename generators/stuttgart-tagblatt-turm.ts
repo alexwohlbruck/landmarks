@@ -181,7 +181,7 @@ function build(detail: boolean) {
       if (!panes[i]) continue
       const N = panes[i], w = 0.34, x0 = i ? 0 : 0.05
       for (let k = 0; k <= N; k++) {
-                const end = k === 0 || k === N, x = x0 + (l - x0) * k / N, s0 = k === 0 ? 0 : k === N ? l - w : x - w / 2, s1 = k === 0 ? w : k === N ? l : x + w / 2
+                const end = k === 0 || k === N, x = x0 + (l - x0) * k / N, s0 = k === 0 ? (i ? 0 : 0.08) : k === N ? l - w : x - w / 2, s1 = k === 0 ? w : k === N ? (i < n - 2 ? l : l - 0.08) : x + w / 2 // clear of the jambs, which lie in the neighbouring walls' planes
         if (detail) block(dark, a, b, s0, s1, 0, end ? D - 0.06 : D - 0.09, h0, h1)
         else { const c = (s: number): P2 => { const q = at(a, b, s / l), m = out(a, b); return [q[0] + m[0] * 0.08, q[1] + m[1] * 0.08] }; face(dark, c(s0), c(s1), h0, h1) }
       }
@@ -390,7 +390,7 @@ function build(detail: boolean) {
     ...wb.flatMap((s) => lv.slice(1, 3).map(([h0, h1]): Hole => ({ s, w: 1.95, h0, h1, kind: 'wing', bars: 2 }))),
     ...wb.map((s, i): Hole => ({ s, w: i > 0 && i < 4 ? 2.95 : 1.95, h0: 6.1, h1: 8.25, kind: 'wing', bars: i > 0 && i < 4 ? 4 : 2 })),
     ...wb.slice(0, 4).map((s): Hole => ({ s, w: 3.1, h0: grd(38.1 - s) + 0.3, h1: 4.2, kind: 'shop', bars: 1 })),
-    { s: 19.0, w: 2.6, h0: grd(19.7), h1: 3.9, kind: 'shop', bars: 1 },
+    { s: 19.0, w: 2.6, h0: grd(19.7) + 0.14, h1: 3.9, kind: 'shop', bars: 1 },
   ])
   parapet([Z, J], 15.95, 16.6, { lip: 0.15 })
   const J1b = inZ(1.1)[1], J2b = inZ(3.1)[1]

@@ -33,6 +33,10 @@
  * taken to be the same. The shell at the tower was still a bare lattice in
  * 2026 and is shown glazed like the other two.
  *
+ * Night: the eyes and shells glow, lit from the hall below, as on the dusk
+ * aerial by DB Projekt Stuttgart-Ulm on seele.com/project/stuttgart-21-stuttgart-germany
+ * (all rights reserved: looked at only, not copied). So the glazing is `window`.
+ *
  * The map's terrain is still the building pit, up to 13 m below and not
  * level, so each eye and shell stands level on its own drum, cut to the
  * ground point by point. On the finished square the collars are 0.8 m high.
@@ -220,7 +224,7 @@ function build(detail: boolean) {
     { part: concrete, material: finish('concrete', 0xc4c0b6) },
     { part: dark, material: finish('dark-metal', 0x585d62) },
     { part: frame, material: finish('steel-frame', 0xcdd1d1) },
-    { part: glass, material: { ...PALETTE.glass, color: 0xb4c6d0 } },
+    { part: glass, material: { ...PALETTE.window, color: 0xb4c6d0 } },
   ])
 }
 

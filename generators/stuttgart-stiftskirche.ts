@@ -88,12 +88,28 @@ function build(detail: boolean) {
       if (nx > 0) { if (i === st.length - 1) { stone.quad(P(e1, h), P(e0, h), P(c0, h), P(c1, h)) } }
     })
     if (tip) { const m = q(0, st[st.length - 1][0] / 2 - 0.05), w = Math.min(hw, 0.36), ph = Math.atan2(n[1], n[0]) + Math.PI / 4, k = Math.SQRT2
-      turned(stone, m, detail ? [[w * k, h - 0.1], [w * k, h + tip * 0.3], [w * k * 1.2, h + tip * 0.34], [w * k * 0.8, h + tip * 0.42], [0.09, h + tip * 0.9], [0.2, h + tip * 0.94], [0.04, h + tip]] : [[w * k, h - 0.1], [w * k, h + tip * 0.3], [0.05, h + tip]], 4, { smooth: false, phase: ph }) }
+      turned(stone, m, detail ? [[w * k, h - 0.1], [w * k, h + tip * 0.3], [w * k * 1.2, h + tip * 0.34], [w * k * 0.8, h + tip * 0.42]] : [[w * k, h - 0.1], [w * k, h + tip * 0.3], [0.05, h + tip]], 4, { smooth: false, phase: ph })
+      if (detail) carved(stone, m, [[w * k * 0.8, h + tip * 0.42], [0.09, h + tip * 0.9], [0.2, h + tip * 0.94], [0.04, h + tip]], 4, ph) }
+  }
+  /** Small carved work turned on an axis, one soft normal to a point: crockets, finials, figures. */
+  const carved = (p: Part, c: P2, rings: [number, number][], n: number, ph = 0) => {
+    const V = (k: number, i: number) => P([c[0] + rings[k][0] * Math.cos(ph + (i % n) / n * 2 * Math.PI), c[1] + rings[k][0] * Math.sin(ph + (i % n) / n * 2 * Math.PI)], rings[k][1])
+    const slope = rings.map((_, k) => { let a = 0, b = 0; for (const i of [k - 1, k]) if (i >= 0 && i < rings.length - 1) { const dr = rings[i][0] - rings[i + 1][0], dh = rings[i + 1][1] - rings[i][1], l = Math.hypot(dr, dh); a += dh / l; b += dr / l } const l = Math.hypot(a, b); return [a / l, b / l] })
+    const N = (k: number, i: number): V3 => { const t = ph + (i % n) / n * 2 * Math.PI; return [slope[k][0] * Math.cos(t), slope[k][0] * Math.sin(t), slope[k][1]] }
+    for (let k = 0; k < rings.length - 1; k++) for (let i = 0; i < n; i++) {
+      p.tri(V(k, i), V(k, i + 1), V(k + 1, i + 1), undefined, undefined, undefined, [N(k, i), N(k, i + 1), N(k + 1, i + 1)])
+      p.tri(V(k, i), V(k + 1, i + 1), V(k + 1, i), undefined, undefined, undefined, [N(k, i), N(k + 1, i + 1), N(k + 1, i)])
+    }
   }
   /** A slender stone pinnacle: shaft, gablet and a crocketed spire; foot at h, H high. */
   const pinnacle = (c: P2, h: number, w: number, H: number, ph: number) => {
     const y = (f: number) => h + H * f, k = Math.SQRT2 * w
-    turned(stone, c, detail ? [[k, h], [k, y(0.36)], [k * 1.35, y(0.38)], [k * 1.35, y(0.41)], [k * 0.72, y(0.47)], [k * 0.56, y(0.6)], [k * 0.95, y(0.63)], [k * 0.46, y(0.66)], [k * 0.34, y(0.78)], [k * 0.68, y(0.81)], [k * 0.24, y(0.84)], [0.05, y(0.94)], [0.2, y(0.965)], [0.03, y(1)]] : [[k, h], [k, y(0.4)], [0.04, y(1)]], 4, { smooth: false, base: true, phase: ph + Math.PI / 4 })
+    if (detail) {
+      turned(stone, c, [[k, h], [k, y(0.36)], [k * 1.35, y(0.38)], [k * 1.35, y(0.41)], [k * 0.72, y(0.47)]], 4, { smooth: false, base: true, phase: ph + Math.PI / 4 })
+      carved(stone, c, [[k * 0.72, y(0.47)], [k * 0.56, y(0.6)], [k * 0.95, y(0.63)], [k * 0.46, y(0.66)], [k * 0.34, y(0.78)], [k * 0.68, y(0.81)], [k * 0.24, y(0.84)], [0.05, y(0.94)], [0.2, y(0.965)], [0.03, y(1)]], 4, ph + Math.PI / 4)
+      return
+    }
+    turned(stone, c, [[k, h], [k, y(0.4)], [0.04, y(1)]], 4, { smooth: false, base: true, phase: ph + Math.PI / 4 })
   }
   /** A traceried stone parapet: posts, rails and diagonal lattice; solid when far. */
   const parapet = (part: Part, path: P2[], h: number, H: number) => {
@@ -266,13 +282,13 @@ function build(detail: boolean) {
     shed(tile, [24.5, 9.0], 15.6, [0, 1], 0.95, 0.7, 0.85, { back: 0.3, front: slate }) }
 
   // ---- the north cross-gable block and its polygonal stair
-  { const q: P2[] = [[15.1, 5], [15.1, 12.5], [8.0, 12.5], [8.0, 11]], E = 17.0, R = 22.8, xm = 11.55
+  { const q: P2[] = [[15.1, 5], [15.1, 12.62], [8.0, 12.62], [8.0, 11]], E = 17.0, R = 22.8, xm = 11.55
     face(wall, q[0], q[1], FOOT, E); face(wall, q[1], q[2], FOOT, E); face(wall, q[2], q[3], FOOT, E + 0.2)
-    poly(wall, [[15.1, 12.5, E], [8.0, 12.5, E], [xm, 12.5, R]])
+    poly(wall, [[15.1, 12.62, E], [8.0, 12.62, E], [xm, 12.62, R]])
     const y1 = YN - (R - EN) / kN - 0.4, g = 0.3, V = (x: number, y: number, h: number): V3 => [x, y, h]
-    roof(tile, [[V(15.1 + g, 5.4, E - 0.35), V(15.1 + g, 12.35, E - 0.35), V(xm, 12.35, R), V(xm, y1, R)], [V(8 - g, 12.35, E - 0.35), V(8 - g, 8.0, E - 0.35), V(xm, y1, R), V(xm, 12.35, R)]], [[V(15.1 + g, 5.4, E - 0.35), V(15.1 + g, 12.35, E - 0.35)], [V(8 - g, 12.35, E - 0.35), V(8 - g, 10.2, E - 0.35)]], 0.2, 0.3)
+    roof(tile, [[V(15.1 + g, 5.4, E - 0.35), V(15.1 + g, 12.47, E - 0.35), V(xm, 12.47, R), V(xm, y1, R)], [V(8 - g, 12.47, E - 0.35), V(8 - g, 8.0, E - 0.35), V(xm, y1, R), V(xm, 12.47, R)]], [[V(15.1 + g, 5.4, E - 0.35), V(15.1 + g, 12.47, E - 0.35)], [V(8 - g, 12.47, E - 0.35), V(8 - g, 10.2, E - 0.35)]], 0.2, 0.3)
     // coping on the gable
-    slabV(wall, [15.5, 12.5], [7.6, 12.5], [[0, E - 0.5], [0.5, E - 0.7], [3.95, R - 0.1], [7.4, E - 0.7], [7.9, E - 0.5], [7.9, E], [3.95, R + 0.45], [0, E]], -0.25, 0.12)
+    slabV(wall, [15.5, 12.62], [7.6, 12.62], [[0, E - 0.5], [0.5, E - 0.7], [3.95, R - 0.1], [7.4, E - 0.7], [7.9, E - 0.5], [7.9, E], [3.95, R + 0.45], [0, E]], -0.25, 0.12)
     const c: P2 = [15.6, 11.0], w = ngon(c, 1.3)
     for (let i = 0; i < 8; i++) { const a = w[i], b = w[(i + 1) % 8], lift = [0, 0.9, 1.8][i - 1 < 0 ? 0 : i - 1] ?? 0; facade(a, b, FOOT, 16.2, i >= 0 && i <= 2 ? [4.2, 7.4, 10.6].map((h): Hole => ({ s: dist(a, b) / 2, w: 0.62, h0: h + lift, h1: h + lift + 1.5, d: 0.22, low: false })) : []) }
     turned(slate, c, [[1.1, 16.15], [1.6, 16.15], [1.6, 16.3], [0.05, 18.6]], 8, { smooth: false, phase: Math.PI / 8 }) }
@@ -328,7 +344,7 @@ function build(detail: boolean) {
     })
     if (detail && base === FOOT) for (const [h, r] of [[4.6, 1.8], [12.9, 1.4], [21.4, 1.0]]) { // canopied figures on the faces of the stages
       const m = q(0, r + 0.12)
-      turned(wall, m, [[0.06, h - 0.5], [0.27, h], [0.27, h + 0.12]], 6, { smooth: false, cap: true }); turned(wall, m, [[0.2, h + 0.1], [0.25, h + 0.7], [0.18, h + 1.45], [0.1, h + 1.55], [0.14, h + 1.75], [0.05, h + 1.9]], 6)
+      turned(wall, m, [[0.06, h - 0.5], [0.27, h], [0.27, h + 0.12]], 6, { smooth: false, cap: true }); carved(wall, m, [[0.2, h + 0.1], [0.25, h + 0.7], [0.18, h + 1.45], [0.1, h + 1.55], [0.14, h + 1.75], [0.05, h + 1.9]], 6)
       turned(wall, m, [[0.34, h + 2.1], [0.34, h + 2.5], [0.2, h + 2.75], [0.05, h + 4.3]], 4, { smooth: false, base: true, phase: ph + Math.PI / 4 }) } }
   // stair turret in the south-west corner
   { const c: P2 = [-27.75, -5.75], q = ngon(c, 1.45)
@@ -339,7 +355,7 @@ function build(detail: boolean) {
   const oct = (ap: number) => ngon(wc, ap), gallery = (ap: number, h: number, H: number, inn: number) => {
     const g = oct(ap)
     if (detail) { for (let i = 0; i < 8; i++) { const a = g[i], b = g[(i + 1) % 8], a0 = oct(inn)[i], b0 = oct(inn)[(i + 1) % 8]; wall.quad(P(a0, h - 0.95), P(b0, h - 0.95), P(b, h - 0.3), P(a, h - 0.3)); face(wall, a, b, h - 0.3, h)
-        const l = dist(a0, b0), k = 7, c = on(a0, b0); for (let j = 0; j < k; j++) { void c; block(wall, a0, b0, l * (j + 0.28) / k, l * (j + 0.72) / k, 0, 0.3, h - 0.95, h - 0.62) } } } else { const lo = oct(inn); for (let i = 0; i < 8; i++) wall.quad(P(lo[i], h - 0.8), P(lo[(i + 1) % 8], h - 0.8), P(g[(i + 1) % 8], h), P(g[i], h)) }
+        const l = dist(a0, b0), k = 7, c = on(a0, b0); for (let j = 0; j < k; j++) { void c; block(wall, a0, b0, l * (j + 0.28) / k, l * (j + 0.72) / k, 0, 0.3, h - 0.95, h - 0.62, { top: false }) } } } else { const lo = oct(inn); for (let i = 0; i < 8; i++) wall.quad(P(lo[i], h - 0.8), P(lo[(i + 1) % 8], h - 0.8), P(g[(i + 1) % 8], h), P(g[i], h)) }
     flat(wall, g, h); parapet(wall, offset(g, -0.04, true), h, H) }
   gallery(5.3, 43.3, 1.2, 4.6); gallery(4.95, 49.7, 1.2, 4.15); gallery(4.85, 55.9, 1.15, 4.12)
   const o1 = oct(4.35), o2 = oct(4.2)
@@ -360,13 +376,15 @@ function build(detail: boolean) {
   slabV(slate, [wc[0] - 0.5, wc[1]], [wc[0] + 0.5, wc[1]], [[0.4, 62.95], [0.6, 62.95], [0.8, 63.2], [0.95, 63.5], [0.72, 63.4], [0.5, 63.25], [0.28, 63.55], [0.12, 63.4], [0.25, 63.15]], -0.04, 0.04)
   }
 
+  // night: warm light from the square, strongest on the lower walls; the towers fainter
+  const lit = (p: V3, n: V3) => (n[2] > 0.6 ? 0.1 : p[2] < 17 ? 0.65 - 0.01 * p[2] : 0.4)
   return writeGlb('stuttgart-stiftskirche', [
-    { part: wall, material: finish('stiftskirche-stone', 0xc3ae8b) },
-    { part: pale, material: finish('trim', 0xe6dac2) },
+    { part: wall, material: { ...finish('stiftskirche-stone', 0xc3ae8b), floodlight: lit } },
+    { part: pale, material: { ...finish('trim', 0xe6dac2), floodlight: lit } },
     { part: tile, material: finish('stiftskirche-tile', 0x9f5f4c) },
     { part: slate, material: finish('stiftskirche-slate', 0x64676a) },
     { part: glass, material: PALETTE.window },
-    { part: tower, material: finish('stiftskirche-tower-stone', 0xa38c6b) },
+    { part: tower, material: { ...finish('stiftskirche-tower-stone', 0xa38c6b), floodlight: lit } },
   ])
 }
 

@@ -18,7 +18,8 @@
  * Estimated: the legs' depths and the fold a third of the way down, matched by eye over the photos; the car bodies are
  *   simplified, without badges, plates or lettering, and carry no coloured lamps.
  * Left out: the small lamps and rusty planters in the lawn, the gravel ring and kerb round the wall.
- * Night: no night photo of it was found, so nothing is lit.
+ * Night: the sculpture and its cars stand in white light (night photo "Porsche in
+ * Zuffenhausen - Kreisverkehr ... panoramio.jpg", qwesy qwesy, CC BY 3.0).
  *
  * Photos (Wikimedia Commons):
  *   Kreisverkehr am Porscheplatz mit Skulptur, Stuttgart-Zuffenhausen 2026-07-05, Ötzi99, CC BY 4.0
@@ -182,16 +183,16 @@ function build(detail: boolean) {
     }
     // side windows, one long drop shape
     for (const s of [-1, 1]) {
-      const wAt = (z: number) => lowW + (half * 0.6 - lowW) * (z - 0.74) / (high - 0.74) + 0.065
+      const wAt = (z: number) => lowW + (half * 0.6 - lowW) * (z - 0.74) / (high - 0.74) + 0.1
       const g: [number, number][] = detail ? [[-0.86, 0.94], [-1.2, high - 0.13], [-1.5, high - 0.09], [-1.85, high - 0.13], [-2.3, 1.02], [-2.36, 0.94]] : [[-0.86, 0.94], [-1.2, high - 0.13], [-1.85, high - 0.13], [-2.32, 0.94]]
-      const o = add([0, 0, 0], r, s), q = g.map(([x, z]) => at(x, s * wAt(z), z)), b = g.map(([x, z]) => at(x, s * (wAt(z) - 0.1), z)), m = mix(q[0], q[q.length - 1], 0.5)
+      const o = add([0, 0, 0], r, s), q = g.map(([x, z]) => at(x, s * wAt(z), z)), b = g.map(([x, z]) => at(x, s * (wAt(z) - 0.135), z)), m = mix(q[0], q[q.length - 1], 0.5)
       face(dark, q, o); q.forEach((p, j) => { const k = (j + 1) % q.length; face(dark, [p, q[k], b[k], b[j]], j === q.length - 1 ? [-u[0], -u[1], -u[2]] : sub(mix(p, q[k], 0.5), m)) })
     }
     // wheels
     const M = detail ? 14 : 8
     for (const x of [0, -wb]) for (const s of [-1, 1]) {
       const o = add([0, 0, 0], r, s), ring = (rad: number, off: number): V3[] => Array.from({ length: M }, (_, i) => { const t = (i + 0.5) / M * 2 * Math.PI; return at(x + rad * Math.cos(t), s * off, tyre + rad * Math.sin(t)) })
-      const wo = half + 0.012, a = ring(tyre, track - 0.12), b = ring(tyre, wo - 0.03), hub = at(x, s * wo, tyre)
+      const wo = half + 0.07, a = ring(tyre, track - 0.12), b = ring(tyre, wo - 0.03), hub = at(x, s * wo, tyre)
       for (let i = 0; i < M; i++) { const j = (i + 1) % M; face(dark, [a[i], a[j], b[j], b[i]], sub(mix(b[i], b[j], 0.5), at(x, s * (wo - 0.03), tyre))) }
       face(dark, b, o); face(dark, a, [-o[0], -o[1], -o[2]])
       if (!detail || !c.spokes) { const e = ring(tyre * 0.62, wo + 0.035); face(rim, e, o); const g = ring(tyre * 0.62, wo - 0.03); for (let i = 0; i < M; i++) { const j = (i + 1) % M; face(rim, [e[i], e[j], g[j], g[i]], sub(mix(e[i], e[j], 0.5), hub)) } }
@@ -211,9 +212,10 @@ function build(detail: boolean) {
     for (const s of [-1, 1]) { const q = (x: number, k: number, dz: number): V3[] => Array.from({ length: 8 }, (_, i) => { const t = (i + 0.5) / 8 * 2 * Math.PI; return at(x, s * half * 0.68 + k * Math.cos(t), 0.62 + dz + k * Math.sin(t)) }); skin(rim, [q(nose - 0.42, 0.13, 0.02), q(nose - 0.1, 0.1, 0)]) }
   }
 
+  const lit = () => 0.9
   return writeGlb('stuttgart-porscheplatz', [
-    { part: steel, material: finish('sculpture-steel', 0xefeee8) },
-    { part: paint, material: finish('car-paint', 0xe6e5de, 0.35) },
+    { part: steel, material: { ...finish('sculpture-steel', 0xefeee8), floodlight: lit } },
+    { part: paint, material: { ...finish('car-paint', 0xe6e5de, 0.35), floodlight: lit } },
     { part: dark, material: finish('car-dark', 0x2b2d30, 0.5) },
     { part: rim, material: finish('car-rim', 0xb7babc, 0.4) },
     { part: lawn, material: finish('lawn', 0x8ea468) },

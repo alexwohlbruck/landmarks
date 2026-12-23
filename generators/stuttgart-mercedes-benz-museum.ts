@@ -339,8 +339,8 @@ export function build(detail: boolean) {
   const B0 = ground(45.5, S1, FTi), B1 = row(cIn, 45.5, S1), base2: Skin = (t, v) => { const a = on(B0, t), b = on(B1, t), k = (5.9 + v * (b[2] - 5.9)) / b[2]; return [0, 1, 2].map((c) => a[c] + (b[c] - a[c]) * k) as V3 }
   const E0 = ground(-7, 45.5, flat), E1 = row({ i: flat, h: CBh }, -7, 45.5), east = between(E0, E1)
   const step = detail ? 2.35 : 4.7
-  for (let t = 166; t < 210.5; t += step) if (!(t > 190 && t < 195.3)) bar(shade, base2, t, 0, t, 1, detail ? 0.16 : 0.3, 0.17, !detail)
-  for (let t = 166; t + step < 211.5; t += step) bar(shade, base2, t, 0.45, t + step, 0.45, detail ? 0.14 : 0.25, 0.16, !detail, false)
+  for (let t = 166; t < 210.5; t += step) if (!(t > 190 && t < 195.3)) bar(shade, base2, t, 0, t, 1, detail ? 0.16 : 0.3, 0.24, !detail)
+  for (let t = 166; t + step < 211.5; t += step) bar(shade, base2, t, 0.45, t + step, 0.45, detail ? 0.14 : 0.25, 0.26, !detail, false)
   for (let t = -5; t < 35; t += detail ? 3.3 : 6.6) bar(shade, east, t, 0.02, t, 1, detail ? 0.16 : 0.3, 0.17, !detail)
   if (detail) { // leaning bars of the dark glazing
     for (let t = 48; t < 86; t += 3.3) bar(shade, base2, t, -0.35, t + 0.9, 1, 0.14, 0.17)
@@ -351,12 +351,12 @@ export function build(detail: boolean) {
   }
   for (const [b, t] of [[89.2, 88.6], [95.4, 94.6], [101, 100.9], [106.6, 106.7], [112.7, 112.9], [118.6, 118.1]] as [number, number][]) bar(shade, base2, b, -0.02, t, 0.99, 0.95, 0.45)
   for (const [a, b] of [[89.2, 95.4], [95.4, 101], [101, 106.6], [106.6, 112.7], [112.7, 118.6]] as [number, number][]) { // the transom over the doors, and door frames
-    bar(shade, base2, a + 0.55, 0.42, b - 0.55, 0.42, 0.45, 0.2, false, false)
+    bar(shade, base2, a + 0.55, 0.42, b - 0.55, 0.42, 0.45, 0.3, false, false)
     if (detail) for (let i = 1; i < 4; i++) bar(shade, base2, a + (b - a) * i / 4, 0, a + (b - a) * i / 4, 0.4, 0.12, 0.12)
   }
   { const d: Skin = (t, v) => base2(t, v * 0.36) // the door on the plaza side
-    bar(shade, d, 192.65, 0, 192.65, 1, 5, 0.16)
-    if (detail) for (const t of [191.5, 193.8]) bar(dark, d, t, 0.03, t, 0.86, 2.0, 0.24) }
+    bar(shade, d, 192.65, 0, 192.65, 1, 5, 0.3)
+    if (detail) for (const t of [191.5, 193.8]) bar(dark, d, t, 0.03, t, 0.86, 2.0, 0.46) }
   if (detail) {
     // roof lights and plant on the gravel, from the orthophoto
     for (const [x, y, w, d] of [[-4.2, 11.8, 1.6, 1.4], [17.2, 0.7, 1.7, 1.4], [14.2, -14.6, 1.7, 1.4], [-12.2, -16, 1.5, 1.8], [12.8, 23.4, 1.7, 1.7], [14.6, 22, 1.7, 1.7], [10.1, -1.4, 2.2, 3]] as [number, number, number, number][]) {

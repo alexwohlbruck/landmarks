@@ -385,7 +385,7 @@ export function buildOper(detail: boolean) {
 
   // --- the steps, dying into the wings' faces
   {
-    const n = detail ? 11 : 3, ground = 0.05
+    const n = detail ? 11 : 3, ground = detail ? 0.4 : 0.33 // the lowest tread clears the terrain, 0.3 here
     const arcOf = (apex: number, hx: number): XY[] => { // a circular arc through (+-hx, YF) and (0, apex)
       const sg = YF - apex, R = (hx * hx + sg * sg) / (2 * sg), yc = apex + R, a = Math.asin(hx / R), m = detail ? 20 : 12
       return Array.from({ length: m + 1 }, (_: unknown, i: number): XY => { const t = -a + (2 * a * i) / m; return [R * Math.sin(t), yc - R * Math.cos(t)] })
@@ -591,7 +591,7 @@ export function buildOper(detail: boolean) {
     K.cap(stone, pr, [], 6.46)
     const cps = [-6.4, -2.13, 2.13, 6.4]
     for (const c of cps) {
-      box(stone, x1 - 1.0, x1 - 0.02, my + c - 1.05, my + c + 1.05, 0, 0.6, 'b')
+      box(stone, x1 - 1.0, x1 - 0.02, my + c - 1.05, my + c + 1.05, 0, 0.9, 'b')
       both((g) => {
         const cx = x1 - 0.5, cy = my + c + g * 0.5
         if (!detail) { K.cyl(stone, cx, cy, 0.37, 0.32, 0.6, zc, 6); return }

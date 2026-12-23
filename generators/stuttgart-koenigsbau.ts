@@ -9,8 +9,10 @@
  * -y is the front to Schlossplatz (compass 121), +x the north end, -x the south
  * end to the Kunstmuseum, +y the rear to the mall. y = 0 (z here) lies at about
  * 246.4 m a.s.l., 0.3 m under the lowest map terrain in the footprint; the
- * walk's floor is FL = 2.25 higher. The street climbs to the south, so the
- * steps run out under the ground there, as they do on site.
+ * walk's floor is FL = 2.72 higher, clear of the ground the map draws under it
+ * (up to 2.5 at the south end; the survey has the walk at 2.0 to 2.6). The street
+ * climbs to the south, so the steps run out under the ground there, as they do on
+ * site, and the floors at the south end and its rear corner lie higher (3.15, 3.35).
  *
  * The front: 8 + 10 + 8 Ionic columns, and two porticoes each of two round
  * Corinthian columns between two square piers: 34 supports, as counted.
@@ -53,7 +55,8 @@ import { finish } from './palette'
 import { face, makeKit, poly, writeModel, type Face, type XY } from './stuttgart-grabkapelle'
 import { sweep, wallOpen, type Opening } from './stuttgart-opernhaus'
 
-const FL = 2.25 // floor of the colonnade walk
+const FL = 2.72 // floor of the colonnade walk
+const FP = 3.15, FR = 3.35 // bases of the end porticoes' and of the corner bays' columns
 const ZC = 12.35, CE = 12.95, ZG = 13.85, ZE = 14.55 // capitals' top, ceiling, roof over the walk, cornice top
 const YW = -10.1, YB = 9.8, XE = 55.3 // front, rear and end walls
 const YC = -14.2, YF = -14.7 // colonnade: column axis, face of the entablature
@@ -307,13 +310,13 @@ export function buildKoenigsbau(detail: boolean): Set {
     fbox(stone, F, F.L - 0.92, F.L + 0.15, 0, ZC, 0, 0.18, 'kbt'); cap(F, F.L - 0.92, F.L + 0.15, 0.18)
     for (const [s0, s1] of [[0, 1.15], [E.L - 1.15, E.L]]) fbox(stone, E, s0, s1, ZG, A1 + 0.05, 0, 0.12, 'kb')
     // end portico
-    for (const d of [-5.2, -1.73, 1.73, 5.2]) ionic(QX - 0.5, QY + d, FL + 0.25, 1)
+    for (const d of [-5.2, -1.73, 1.73, 5.2]) ionic(QX - 0.5, QY + d, FP, 1)
     gable(face([QX, QY - QW], [QX, QY + QW]), ZE, 14.75, 16.2, 0.8, QX - XE)
     // rear: plain wall behind the two columns of the corner bay, windows further in (inferred)
     const B = face([XE, YB], [XC, YB]), n = [0, 1, 2, 3, 4].map((k: number) => B.L - 2.2 - k * BO)
     wallOpen(detail, stone, B, 0, B.L, 0, A1, n.flatMap((s: number): Opening[] => [{ s, w: 1.7, h0: 9.7, h1: 12.2, nx: 1, ny: 1 }, { s, w: 1.7, h0: 13.7, h1: 16.0, nx: 1, ny: 1 }]), win, frame)
     fbox(stone, B, 6.6, 7.6, 8, A1, 0, 0.3, 'kb')
-    for (const x of [50.4, 54.9]) ionic(x, 13.5, FL + 0.25)
+    for (const x of [50.4, 54.9]) ionic(x, 13.5, FR)
     box(stone, 47.6, 48.2, YB, 14.0, 0, CE, 'b')
     flat(roof, 0, 47.6, YB, 13.7, 9.15); poly(stone, [[0, 13.7, 0], [47.6, 13.7, 0], [47.6, 13.7, 9.15], [0, 13.7, 9.15]], [0, 1, 0]) // low link to the arcade behind
     poly(stone, [[48.2, YB, ZC], [48.2, 13.2, ZC], [48.2, 13.2, ZG], [48.2, YB, ZG]], [-1, 0, 0]) // the corner bay's inner end
@@ -324,7 +327,7 @@ export function buildKoenigsbau(detail: boolean): Set {
 
   // --- steps and floors
   {
-    const n = detail ? 8 : 3, zb = 0.81, q: [number, number][] = [[2.4, 0]]
+    const n = detail ? 10 : 4, zb = 0.72, q: [number, number][] = [[2.4, 0]]
     for (let i = 0; i < n; i++) { const o = 2.4 * (1 - i / n), z = zb + ((FL - zb) * i) / n; q.push([o, z], [o - 2.4 / n, z]) }
     q.push([0, FL])
     sweep(stone, [[0, -14.95], [PX - 6.2, -14.95], [PX - 6.2, -16.4], [PX + 6.2, -16.4], [PX + 6.2, -14.95], [56.0, -14.95], [56.0, YW]], q, { caps: 'end' })
@@ -369,9 +372,9 @@ export function buildKoenigsbau(detail: boolean): Set {
       for (const [o1, z0, z1] of detail ? [[0.3, 17.2, A1], [0.12, 16.95, 17.08]] : [[0.3, 17.2, A1]]) K.band(stone, O, 0, o1, z0, z1)
       if (g > 0) hip(XC, XE + 0.3, XC, 48.6, A1, R1, 0.3); else hip(-XE - 0.3, -XC, -48.6, -XC, A1, R1, 0.3)
       // the floors of the end portico and the corner bay follow the street: higher on the south
-      const G = g > 0 ? 1.3 : 2.5, X = (a: number, b: number): [number, number] => (g > 0 ? [a, b] : [-b, -a])
-      box(stone, ...X(XE, 61.0), QY - 6.3, QY + 6.3, 0, G, 'b'); box(stone, ...X(48.2, 56.0), YB, 14.5, 0, G, 'b')
-      if (g > 0) { for (const d of [-5.2, -1.73, 1.73, 5.2]) box(stone, QX - 1.28, QX + 0.28, QY + d - 0.78, QY + d + 0.78, G, FL + 0.25, 'b'); for (const x of [50.4, 54.9]) box(stone, x - 0.78, x + 0.78, 12.72, 14.28, G, FL + 0.25, 'b') }
+      const G = g > 0 ? 1.3 : FP, H = g > 0 ? 1.8 : FR, X = (a: number, b: number): [number, number] => (g > 0 ? [a, b] : [-b, -a])
+      box(stone, ...X(XE, 61.0), QY - 6.3, QY + 6.3, 0, G, 'b'); box(stone, ...X(48.2, 56.0), YB, 14.5, 0, H, 'b')
+      if (g > 0) { for (const d of [-5.2, -1.73, 1.73, 5.2]) box(stone, QX - 1.28, QX + 0.28, QY + d - 0.78, QY + d + 0.78, G, FP, 'b'); for (const x of [50.4, 54.9]) box(stone, x - 0.78, x + 0.78, 12.72, 14.28, H, FR, 'b') }
     }
     // skylight, vents and hatches on the roofs (orthophoto)
     const rz = (y: number) => R2 - ((R2 - A2) * Math.abs(y - rm)) / 10.2

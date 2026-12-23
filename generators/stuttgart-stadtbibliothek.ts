@@ -9,8 +9,8 @@
  * metres above the paving round the building, 255.68 m a.s.l., which is level
  * on all four sides; LIFT turns them into y. The map's
  * terrain has a false 5 m pit in the path south of the building; its ground fill
- * drags y = 0 about 1.2 m under the paving, so LIFT is 1.1. Where the terrain is
- * drawn unfilled (the website) the plinth shows about 0.7 m more than it should.
+ * drags y = 0 about 1.2 m under the paving, so LIFT is 1.4. Where the terrain is
+ * drawn unfilled (the website) the plinth shows about 1 m more than it should.
  *
  * Sources
  * - OSM (ODbL): way/107760990: a 44.4 m square, 9 levels.
@@ -50,7 +50,8 @@ import { writeFileSync } from 'node:fs'
 import { Part, writeGlb, type V3 } from './mesh'
 import { finish } from './palette'
 
-const LIFT = 1.1, FOOT = -LIFT
+// The entrance floors stand 0.14 to 0.2 m over the ground the map draws round the walls (1.22 to 1.28).
+const LIFT = 1.4, FOOT = -LIFT
 const R = 22.2, TOP = 38.8, DECK = 38.7, GUTTER = 36.8
 const BAY = 4.87, FLOOR = 4.0, W = 3.95, H = 3.15 // pitch, storey, glass-block field
 const sBay = (i: number) => R + (i - 4) * BAY, zBay = (k: number) => 0.2 + k * FLOOR

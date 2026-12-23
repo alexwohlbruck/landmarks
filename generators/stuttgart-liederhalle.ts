@@ -481,7 +481,7 @@ function build(detail: boolean) {
     paint(w, rect(8, Le - 0.25, 3.4, 6.8), 'concrete') // the rod mosaic in its concrete frame
     paint(w, [[8.7, 3.9], [10.7, 3.9], [11.1, 6.6], [8.4, 6.6]], 'clinker')
     for (const [a, b] of [[8.75, 9.6], [9.4, 9.5], [10.5, 9.9], [9.1, 10.6]] as P2[]) line(w, [a, 4.1], [b, 6.45], detail ? 0.12 : 0.25, a === 9.4 ? 'blue' : 'quartz')
-    hole(w, 8, Le - 0.4, 7.45, 10.7, { bars: 1, rails: [9.4] })
+    hole(w, 8, Le - 0.5, 7.45, 10.7, { bars: 1, rails: [9.4] })
     emit(w)
     const edge = [R1, R2, R3, R4]
     band(dark, edge, 1.25, 0, 10.85, 11.08, { inner: false }) // eave

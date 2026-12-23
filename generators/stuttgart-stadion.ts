@@ -276,7 +276,7 @@ function build(detail: boolean) {
 
   // ---- pitch ---------------------------------------------------------------------
   {
-    const T = 0.55, r = (X: number, Y: number, z: number): V3[] => [[-X, -Y, z + LIFT], [X, -Y, z + LIFT], [X, Y, z + LIFT], [-X, Y, z + LIFT]]
+    const T = 0.7, r = (X: number, Y: number, z: number): V3[] => [[-X, -Y, z + LIFT], [X, -Y, z + LIFT], [X, Y, z + LIFT], [-X, Y, z + LIFT]]
     face(conc, FRONT.map((p) => at(p, T - 0.08)), UP)
     face(grass, r(57.5, 37.6, T), UP)
     for (let k = 0; k < 4; k++) { const a = r(57.5, 37.6, T - 0.08), b = r(57.5, 37.6, T), j = (k + 1) % 4; face(grass, [a[k], a[j], b[j], b[k]], [a[k][0] + a[j][0], a[k][1] + a[j][1], 0]) }
@@ -353,7 +353,7 @@ function build(detail: boolean) {
     aisle(lowT, k, f0, NL, 0.02 + 1.3 / wide, 1)
     if (cor) {
       // gangway: floor on the walk's level, two side walls and a dark mouth
-      const e = (j: number, z: number) => at(mix(MID[w(j)], FRONT[w(j)], 1 - CUT), z), h = lowT(k, CUT)[2] - LIFT, zf = 0.47
+      const e = (j: number, z: number) => at(mix(MID[w(j)], FRONT[w(j)], 1 - CUT), z), h = lowT(k, CUT)[2] - LIFT, zf = 0.8
       strip(conc, (j) => e(j, 1.6), Fr(zf), k)
       strip(dark, (j) => e(j, h), (j) => e(j, 1.6), k)
       const t = unit(sub(at(FRONT[w(k + 1)], 0), at(FRONT[w(k)], 0)))
@@ -437,6 +437,19 @@ function build(detail: boolean) {
       S: ['.###', '#...', '.##.', '...#', '###.'], T: ['#####', '..#..', '..#..', '..#..', '..#..'], U: ['#..#', '#..#', '#..#', '#..#', '.##.'],
       G: ['.###', '#...', '#.##', '#..#', '.###'], A: ['.##.', '#..#', '####', '#..#', '#..#'], R: ['###.', '#..#', '###.', '#.#.', '#..#'],
     }
+    /** Height of the lower tier under a point: it curves up towards the corners. */
+    const tier = (x: number, y: number) => {
+      for (let k = 0; k < N; k++) {
+        const [a, b, c, e] = [lowT(k, 1), lowT(k + 1, 1), lowT(k + 1, 0), lowT(k, 0)]
+        if (Math.min(e[1], c[1]) < 0) continue
+        for (const [p, q, r] of [[a, b, c], [a, c, e]]) {
+          const D = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]), s = ((x - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (y - p[1])) / D, t = ((q[0] - p[0]) * (y - p[1]) - (x - p[0]) * (q[1] - p[1])) / D
+          if (s >= -1e-6 && t >= -1e-6 && s + t <= 1 + 1e-6) return p[2] + (q[2] - p[2]) * s + (r[2] - p[2]) * t - LIFT
+        }
+      }
+      return 0
+    }
+    const poly3 = (v: V3[]) => { face(white, [v[0], v[1], v[2]], UP); face(white, [v[0], v[2], v[3]], UP) }
     const word = 'STUTTGART', pitch = 10.6, x0 = -((word.length - 1) * pitch) / 2, f0 = 0.6, f1 = 0.92
     ;[...word].forEach((c, i) => {
       const r = G[c], n = r[0].length, cw = 7 / n, cx = x0 + i * pitch
@@ -450,8 +463,8 @@ function build(detail: boolean) {
           let e = j
           while (run(e + 1)) e++
           const u0 = cx - 3.5 + a * cw, u1 = cx - 3.5 + (b + 1) * cw, y = (f: number) => 41.8 + (65.8 - 41.8) * f, zz = (f: number) => Z.front + (Z.mid - Z.front) * (detail ? f ** 1.12 : f)
-          const fa = f1 - ((f1 - f0) * (e + 1)) / 5, fb = f1 - ((f1 - f0) * j) / 5, d = detail ? 0.82 : 0.19
-          face(white, [at([u0, y(fa)], zz(fa) + d), at([u1, y(fa)], zz(fa) + d), at([u1, y(fb)], zz(fb) + d), at([u0, y(fb)], zz(fb) + d)], UP)
+          const fa = f1 - ((f1 - f0) * (e + 1)) / 5, fb = f1 - ((f1 - f0) * j) / 5, d = detail ? 0.82 : 0.24
+          const v = ([[u0, fa], [u1, fa], [u1, fb], [u0, fb]] as P2[]).map(([u, f]): V3 => at([u, y(f)], Math.max(zz(f), tier(u, y(f))) + d)); poly3(v)
         }
       })
     })

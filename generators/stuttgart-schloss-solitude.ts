@@ -65,7 +65,7 @@ const CEIL = 5.1
 const EAV = 12.05, RDG = 15.3, PK = 15.9 // wings: top of cornice, ridge, the pavilions' peak
 const HC0 = 15.35, HC = 16.4, HP = 17.8 // the hall's cornice and parapet
 const PLAT = 22.5
-const GN = 0.5, GS = 1.15 // ground on the meadow side and in the court
+const GN = 0.5, GS = 1.32 // foot of the stairs on the meadow side and in the court (terrain up to 1.25)
 // plan
 const A = 9.9, B = 7.7 // the hall's oval
 const YW = 5.4, YP = 8.0, XP = 27.6, X0 = 18.95 // wings, pavilions

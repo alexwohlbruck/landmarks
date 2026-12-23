@@ -157,9 +157,9 @@ function build(detail: boolean) {
     if (steep) { dark.quad(A0, A1, M1, M0); pale.quad(M0, M1, B1, B0) } // north lights in the upper part, sheet metal below them
     else pale.quad(A0, A1, B1, B0)
     if (b.h > RIDGE - 0.05) { // ridge capping: it draws the folds from the side where the steep faces hide
-      const c = (p: V3, q: V3, f: number): V3 => [q[0] + (p[0] - q[0]) * f, q[1] + (p[1] - q[1]) * f, q[2] + (p[2] - q[2]) * f + 0.075]
+      const c = (p: V3, q: V3, f: number): V3 => [q[0] + (p[0] - q[0]) * f, q[1] + (p[1] - q[1]) * f, q[2] + (p[2] - q[2]) * f + 0.14]
       const f = (detail ? 0.55 : 0.8) / (b.t - a.t)
-      const e0 = c(A0, B0, 0), e1 = c(A1, B1, 0), g0 = c(A0, B0, f), g1 = c(A1, B1, f), low = (p: V3): V3 => [p[0], p[1], p[2] - 0.075]
+      const e0 = c(A0, B0, 0), e1 = c(A1, B1, 0), g0 = c(A0, B0, f), g1 = c(A1, B1, f), low = (p: V3): V3 => [p[0], p[1], p[2] - 0.14]
       clad.quad(g0, g1, e1, e0); clad.quad(low(e1), low(e0), e0, e1); clad.quad(low(g0), low(g1), g1, g0)
       clad.quad(low(e0), low(g0), g0, e0); clad.quad(low(g1), low(e1), e1, g1)
     }
@@ -237,7 +237,7 @@ function build(detail: boolean) {
   if (detail) for (let k = 0; k < 9; k++) for (const s of [1, -1]) for (const f of [0.31, 0.69]) { // sheet joints of skirt and wall
     const u = -91.55 + 12.57 * (k + f) + (k === 0 ? 0.3 : 0), [vo, ho] = edgeV(half, u)
     if (!(s < 0 && (k === 2 || k === 6))) {
-      const at = (x: number, v: number, h: number) => P([x, v * s], h + 0.058)
+      const at = (x: number, v: number, h: number) => P([x, v * s], h + 0.13)
       const slope = (x: number): [number, number, number, number] => { const [a, b] = edgeV(half, x), [c, d] = edgeV(inHalf, x); return [a - 0.02, b, c + 0.5, d - 0.5 * (d - b) / (a - c)] }
       const [a, b, c, d] = slope(u - 0.09), [a2, b2, c2, d2] = slope(u + 0.09)
       if (s > 0) pale.quad(at(u + 0.09, a2, b2), at(u - 0.09, a, b), at(u - 0.09, c, d), at(u + 0.09, c2, d2)); else pale.quad(at(u - 0.09, a, b), at(u + 0.09, a2, b2), at(u + 0.09, c2, d2), at(u - 0.09, c, d))

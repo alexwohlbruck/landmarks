@@ -259,11 +259,13 @@ export function buildColumn(detail: boolean) {
 }
 
 if (import.meta.main) {
+  /** Lit from the square at night, the bronzes only faintly. */
+  const lit = (f: number) => (_p: V3, n: V3) => (n[2] > 0.6 ? 0.2 : 1) * f
   for (const detail of [false, true]) {
     const m = buildColumn(detail)
     writeModel(`models/stuttgart-jubilaeumssaeule${detail ? '.detail' : ''}.glb`, 'stuttgart-jubilaeumssaeule', [
-      { part: m.granite, material: finish('jubilaeum-granite', 0xb4a99a) }, { part: m.pale, material: finish('jubilaeum-granite-cornice', 0xc6bcad) },
-      { part: m.verdigris, material: finish('jubilaeum-verdigris', 0x4c7a74) }, { part: m.bronze, material: finish('jubilaeum-dark-bronze', 0x495c55) },
+      { part: m.granite, material: { ...finish('jubilaeum-granite', 0xb4a99a), floodlight: lit(0.7) } }, { part: m.pale, material: { ...finish('jubilaeum-granite-cornice', 0xc6bcad), floodlight: lit(0.7) } },
+      { part: m.verdigris, material: { ...finish('jubilaeum-verdigris', 0x4c7a74), floodlight: lit(0.4) } }, { part: m.bronze, material: finish('jubilaeum-dark-bronze', 0x495c55) },
       { part: m.gold, material: finish('jubilaeum-gilding', 0xc7a45c) },
     ])
   }

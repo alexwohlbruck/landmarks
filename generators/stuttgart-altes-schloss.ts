@@ -468,7 +468,7 @@ function build(detail: boolean) {
   // the terrace: deck, box over the lift, railing to the square
   flat(wall, [W2, B2, B3, W1], 13.9); face(wall, B2, B3, F2, 13.9)
   balustrade(wall, [[-32.75, 8.5], [-32.65, -1.7]], 13.9, { post: 3.4 })
-  { const q: P2[] = [[-27.9, -1.4], [-24.4, -1.4], [-24.6, 8.4], [-28.1, 8.4]]; for (let i = 0; i < 4; i++) facade(q[i], q[(i + 1) % 4], 13.9, 16.8, i % 2 ? Array.from({ length: detail ? 6 : 3 }, (_, k): Hole => ({ s: (k + 0.5) * 9.8 / (detail ? 6 : 3), w: detail ? 1.3 : 2.7, h0: 14.3, h1: 16.3, d: 0.12 })) : [], slate); flat(pale, q, 16.8); if (detail) band(slate, q, 0.2, -0.2, 16.8, 17.0, { closed: true }) }
+  { const q: P2[] = [[-27.9, -1.4], [-24.48, -1.4], [-24.68, 8.4], [-28.1, 8.4]]; for (let i = 0; i < 4; i++) facade(q[i], q[(i + 1) % 4], 13.9, 16.8, i % 2 ? Array.from({ length: detail ? 6 : 3 }, (_, k): Hole => ({ s: (k + 0.5) * 9.8 / (detail ? 6 : 3), w: detail ? 1.3 : 2.7, h0: 14.3, h1: 16.3, d: 0.12 })) : [], slate); flat(pale, q, 16.8); if (detail) band(slate, q, 0.2, -0.2, 16.8, 17.0, { closed: true }) }
 
   // ---- the two gate passages: vaults that climb with the floor to the court
   const passage = (a: P2, b: P2, n: P2, m: P2, w: number, h0: number, t0: number, t1: number, steps: number, skewB: P2, skewA: P2) => {
@@ -626,7 +626,7 @@ function build(detail: boolean) {
     if (detail) for (const w of wins) { K.ring(wall, a, b, w, 0.12, 0.24); block(wall, a, b, w.s - 0.08, w.s + 0.08, d1 + 0.07, d1 + 0.16, w.h0, w.h1) }
   }
   face(wall, [3.72, 23.2], [11.5, 23.0], EV - 1, EG); face(wall, [11.5, -21.7], [5.8, -21.9], EV - 1, EG)
-  cross([3.4, 29.6], [3.72, 23.2], 29.5, 23.2, 14, 1.4); cross([5.8, -21.9], [6.0, -28.7], -21.9, -28.6, 15)
+  cross([3.4, 29.6], [3.66, 23.2], 29.5, 23.2, 14, 1.4); cross([5.8, -21.9], [6.0, -28.7], -21.9, -28.6, 15)
   // small tile dormers in staggered rows
   const uE = (v: number, up: number) => 30.0 - 0.068 * (v + 0) + 0.45 - up / 1.12, uW = (v: number, up: number) => (v > -4.2 ? 4.4 - 0.044 * v : v > -14.1 ? 6.1 + (-4.2 - v) * 0.087 : 6.9 + (-14.1 - v) * 0.053) + up / 1.07
   const rowsE: [number, number[]][] = [[2.6, [-12.6, -6.2, 0.2, 12.2]], [6.0, [-15.8, -9.4, -3.0, 3.4]], [9.4, detail ? [-12.6, -6.2, 0.2, 6.6, 13.0] : [-9.4, 0.2, 9.8]]]
@@ -668,7 +668,7 @@ function build(detail: boolean) {
     low([[21.4, 31.0], [4.9, 32.0]], 4.8)
     // stair bay with a lean copper roof on the north wall
     const q: P2[] = [[16.6, 30.4], [13.4, 30.6], [13.3, 28.0], [16.5, 27.9]]; for (const i of [0, 1, 3]) facade(q[i], q[(i + 1) % 4], 0, 18.4, i ? [] : [{ s: 1.6, w: 0.9, h0: 15.4, h1: 17.2, low: false }, { s: 1.6, w: 0.9, h0: 10.4, h1: 12.2, low: false }])
-    roof(copper, [[[16.61, 30.7, 18.4], [13.39, 30.9, 18.4], [13.29, 28.5, 20.2], [16.51, 28.3, 20.2]]], [[[16.61, 30.7, 18.4], [13.39, 30.9, 18.4]]], 0.2, 0.5, true); wall.tri(P([16.6, 30.4], 18.4), P([16.5, 28.3], 20.1), P([16.5, 28.3], 18.4)); wall.tri(P([13.4, 30.6], 18.4), P([13.3, 28.5], 18.4), P([13.3, 28.5], 20.1)) }
+    roof(copper, [[[16.7, 30.7, 18.4], [13.3, 30.9, 18.4], [13.2, 28.5, 20.2], [16.6, 28.3, 20.2]]], [[[16.7, 30.7, 18.4], [13.3, 30.9, 18.4]]], 0.2, 0.5, true); wall.tri(P([16.6, 30.4], 18.4), P([16.5, 28.3], 20.1), P([16.5, 28.3], 18.4)); wall.tri(P([13.4, 30.6], 18.4), P([13.3, 28.5], 18.4), P([13.3, 28.5], 20.1)) }
 
   // ---- court side: the low annexe with its walkway, and the tall stair block
   { const q: P2[] = [[-3.2, 23.0], [-4.2, 9.6], [-1.0, 9.75], [4.3, 10]]

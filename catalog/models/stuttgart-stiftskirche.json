@@ -136,6 +136,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Old_Castle_Stuttgart_(view_from_the_east).jpg",
       "author": "Carsten Steger",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fruchtkasten und Stiftskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Fruchtkasten_und_Stiftskirche.jpg",
+      "author": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Stuttgart-Stiftskirche-04",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart-Stiftskirche-04.jpg",
+      "author": "STephan Kambor",
+      "license": "CC BY-SA 3.0"
     }
   ],
   "file": "models/stuttgart-stiftskirche.glb",

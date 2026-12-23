@@ -380,7 +380,7 @@ function build(detail: boolean) {
       if (m === 1) continue
       const N = normal([s[0], s[1], s[2]], o), w = detail ? 0.32 : 0.6, X = (x: number, y: number) => mix(mix(s[0], s[1], x), mix(s[3], s[2], x), y)
       const lines: [P2, P2][] = detail ? [[[0, 0.2], [1, 0.2]], [[0, 0.62], [1, 0.62]], [[0.08, 0.1], [0.4, 0.9]], [[0.4, 0.9], [0.62, 0.1]], [[0.62, 0.1], [0.92, 0.9]]] : [[[0.05, 0.1], [0.5, 0.88]], [[0.5, 0.88], [0.95, 0.1]]]
-      for (const [y, z] of lines) bar(clad, X(...y), X(...z), w, 0.3, N)
+      for (const [y, z] of lines) bar(clad, X(...y), X(...z), w, 0.5, N)
     } }
 
   // ---- yard stair at the end, with black rails
@@ -392,7 +392,7 @@ function build(detail: boolean) {
       for (const [p, o] of [[m0, [-0.5, -0.8, 0]], [m1, [0.5, 0.8, 0]]] as [V3, V3][]) face(base, [at(p, x0 - (m ? 0 : 0.03), FOOT), at(p, x1, FOOT), at(p, x1, ze), at(p, x0 - (m ? 0 : 0.03), z)], o)
     }
     if (detail) for (const p of [m0, m1]) {
-      const q = mix(p, m0 === p ? m1 : m0, 0.05), top: V3 = [q[0] - 0.1, q[1], 10.8], bot: V3 = [q[0] + s[0] * 0.97, q[1] + s[1] * 0.97, 2.9]
+      const q = mix(p, m0 === p ? m1 : m0, 0.09), top: V3 = [q[0] - 0.1, q[1], 10.8], bot: V3 = [q[0] + s[0] * 0.97, q[1] + s[1] * 0.97, 2.9]
       const side = unit(cross(unit(sub(bot, top)), UP)); bar(dark, top, bot, 0.14, 0.14, side, 0, true); bar(dark, add(top, UP, -0.55), add(bot, UP, -0.55), 0.09, 0.09, side, 0, true)
       for (let m = 0; m <= 6; m++) { const x = mix(top, bot, 0.02 + 0.96 * m / 6); bar(dark, add(x, UP, -1.75), x, 0.12, 0.12, side, 0, true) }
     }

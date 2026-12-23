@@ -240,12 +240,23 @@ export function makeKit(detail: boolean) {
     fbox(part, face([x0, y0], [x1, y0]), 0, x1 - x0, z0, z1, -(y1 - y0), 0, skip.replace(/[nsew]/g, (c) => ({ s: 'f', n: 'k', w: 'l', e: 'r' })[c] as string))
   }
   /** A surface of revolution: profile [r, z] from bottom to top; capped where the radius doesn't close. */
-  function lathe(part: Part, cx: number, cy: number, prof: [number, number][], n: number, opts: { bottom?: boolean; ph?: number } = {}) {
+  function lathe(part: Part, cx: number, cy: number, prof: [number, number][], n: number, opts: { bottom?: boolean; ph?: number; soft?: boolean } = {}) {
     const ph = opts.ph ?? Math.PI / n
     const ring = (r: number, z: number): V3[] => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(ph + (2 * Math.PI * i) / n), cy + r * Math.sin(ph + (2 * Math.PI * i) / n), z])
+    // soft: one normal to a point, the mean of the bands above and below it
+    const slope = prof.map((_, k): XY => { let a = 0, b = 0; for (const i of [k - 1, k]) if (i >= 0 && i < prof.length - 1) { const dr = prof[i + 1][0] - prof[i][0], dz = prof[i + 1][1] - prof[i][1], l = Math.hypot(dr, dz); a += dz / l; b -= dr / l } const l = Math.hypot(a, b) || 1; return [a / l, b / l] })
+    const nrm = (k: number, i: number): V3 => prof[k][0] < 1e-6 ? [0, 0, k ? 1 : -1] : [slope[k][0] * Math.cos(ph + (2 * Math.PI * (i % n)) / n), slope[k][0] * Math.sin(ph + (2 * Math.PI * (i % n)) / n), slope[k][1]]
     for (let k = 0; k < prof.length - 1; k++) {
       const [r0, z0] = prof[k], [r1, z1] = prof[k + 1]
       const A = ring(r0, z0), B = ring(r1, z1)
+      if (opts.soft) {
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n
+          if (r0 > 1e-6) part.tri(A[i], A[j], r1 > 1e-6 ? B[j] : B[i], undefined, undefined, undefined, [nrm(k, i), nrm(k, j), nrm(k + 1, r1 > 1e-6 ? j : i)])
+          if (r1 > 1e-6) part.tri(A[i], B[j], B[i], undefined, undefined, undefined, [nrm(k, i), nrm(k + 1, j), nrm(k + 1, i)])
+        }
+        continue
+      }
       for (let i = 0; i < n; i++) {
         const j = (i + 1) % n
         const mid: V3 = [(A[i][0] + A[j][0] + B[i][0] + B[j][0]) / 4 - cx, (A[i][1] + A[j][1] + B[i][1] + B[j][1]) / 4 - cy, 0]
@@ -339,7 +350,7 @@ export function makeKit(detail: boolean) {
     }
   }
   /** A limb or drapery fold: a tapering tube between two points. */
-  function limb(part: Part, a: V3, b: V3, r0: number, r1: number, n = detail ? 6 : 4) {
+  function limb(part: Part, a: V3, b: V3, r0: number, r1: number, n = detail ? 6 : 4, soft = false) {
     const d: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(d[0], d[1], d[2])
     const w: V3 = [d[0] / l, d[1] / l, d[2] / l]
     const up: V3 = Math.abs(w[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]
@@ -351,7 +362,11 @@ export function makeKit(detail: boolean) {
       return [c[0] + r * (Math.cos(t) * u[0] + Math.sin(t) * v[0]), c[1] + r * (Math.cos(t) * u[1] + Math.sin(t) * v[1]), c[2] + r * (Math.cos(t) * u[2] + Math.sin(t) * v[2])] as V3
     })
     const A = ring(a, r0), B = ring(b, r1)
-    for (let i = 0; i < n; i++) {
+    if (soft) {
+      const N = ring([0, 0, 0], 1)
+      for (let i = 0; i < n; i++) { const j = (i + 1) % n; part.tri(A[i], A[j], B[j], undefined, undefined, undefined, [N[i], N[j], N[j]]); part.tri(A[i], B[j], B[i], undefined, undefined, undefined, [N[i], N[j], N[i]]) }
+    }
+    else for (let i = 0; i < n; i++) {
       const j = (i + 1) % n
       const m: V3 = [(A[i][0] + A[j][0]) / 2 - a[0], (A[i][1] + A[j][1]) / 2 - a[1], (A[i][2] + A[j][2]) / 2 - a[2]]
       poly(part, [A[i], A[j], B[j], B[i]], m)
@@ -552,12 +567,12 @@ export function buildPalace(detail: boolean) {
   const figure = (x: number, y: number, z: number, a: number, kind: number, h = 2.3, m = 1) => {
     const k = h / 2.3
     const P = (u: number, v: number, w: number): V3 => [x + k * (u * Math.cos(a) - m * v * Math.sin(a)), y + k * (u * Math.sin(a) + m * v * Math.cos(a)), z + k * w] // u ahead, v to its side
-    const lathe2 = (u: number, v: number, prof: [number, number][], n: number, bottom = false) => { const p = P(u, v, 0); lathe(trim, p[0], p[1], prof.map(([r, w]): [number, number] => [r * k, z + w * k]), n, { ph: a, bottom }) }
-    if (!detail) { // a slim shaft for a figure, a low pyramid for the rest
-      lathe2(0, 0, kind === 0 || kind === 4 || kind === 5 ? [[0.46, 0], [0.26, 2.25]] : [[0.72, 0], [0, 2.0]], 3, true)
+    const lathe2 = (u: number, v: number, prof: [number, number][], n: number, bottom = false) => { const p = P(u, v, 0); lathe(trim, p[0], p[1], prof.map(([r, w]): [number, number] => [r * k, z + w * k]), n, { ph: a, bottom, soft: true }) }
+    if (!detail) { // a slim spike for a figure, a low pyramid for the rest
+      lathe2(0, 0, kind === 0 || kind === 4 || kind === 5 ? [[0.5, 0], [0, 2.7]] : [[0.72, 0], [0, 2.0]], 3)
       return
     }
-    const l = (p: V3, q: V3, r0: number, r1: number, n = 3) => limb(trim, p, q, r0 * k, r1 * k, n)
+    const l = (p: V3, q: V3, r0: number, r1: number, n = 3) => limb(trim, p, q, r0 * k, r1 * k, n, true)
     const head = (u: number, v: number, w: number, r = 0.17) => lathe2(u, v, [[0, w - r * 1.4], [r, w], [0, w + r * 1.4]], 4)
     if (kind === 0 || kind === 4 || kind === 5) {
       lathe2(0, 0, [[0.36, 0], [0.24, 0.45], [0.33, 1.05], [0.22, 1.32]], 5, true) // robe, narrow at the shins
@@ -602,7 +617,7 @@ export function buildPalace(detail: boolean) {
   K.walls(stone, outline, 0, C + Z.cor1)
   run(trim, outline, 0.5, C + Z.cor1 - 0.4, C + Z.cor1, patina, true, 0, detail)
   run(trim, outline, 0.24, C + Z.str0, C + Z.str1, trim, true, 0, detail)
-  if (detail) run(stone, outline, 0.16, C + 0.6, C + Z.sill, stone, true, 0)
+  if (detail) run(stone, outline, 0.16, C + 0.6, C + Z.sill - 0.05, stone, true, 0)
 
   // ===== Roofs ===========================================================================
   /**
@@ -728,7 +743,7 @@ export function buildPalace(detail: boolean) {
       box(stone, x - 0.85, x + 0.85, 14.65, 16.15, C + 0.2, C + 1.0, 'b')
       both((g) => { // Tuscan columns in pairs
         const cx = x + g * 0.42
-        lathe(trim, cx, 15.4, detail ? [[0.41, C + 1.0], [0.35, C + 1.2], [0.29, C + 5.75], [0.37, C + 5.88]] : [[0.36, C + 1.0], [0.3, C + 6.05]], detail ? 8 : 5)
+        lathe(trim, cx, 15.4, detail ? [[0.41, C + 1.0], [0.35, C + 1.2], [0.29, C + 5.75], [0.37, C + 5.88]] : [[0.36, C + 1.0], [0.3, C + 6.05]], detail ? 8 : 4, { soft: true })
         if (detail) { box(trim, cx - 0.4, cx + 0.4, 15.0, 15.8, C + 5.88, C + 6.05, 't'); }
       })
       if (detail) figure(x, 15.3, C + 8.2, -Math.PI / 2, 2, 2.0)
@@ -880,7 +895,7 @@ export function buildPalace(detail: boolean) {
       const L: XY[] = [[53.75, YF], [53.75, YF - 1.25], [58.15, YF - 1.25], [58.15, YF - 1.8], [65.15, YF - 1.8], [65.15, YF - 1.25], [69.55, YF - 1.25], [69.55, YF]].map(([x, y]): XY => [g * x, y])
       const Q = g > 0 ? L : [...L].reverse()
       for (let i = 0; i < Q.length - 1; i++) rl(Q[i], Q[i + 1], i > 0)
-      for (let i = 0; i < 4; i++) { const o = 1.7 + i * 0.4; box(stone, g * 61.65 - 6.9 - i * 0.4, g * 61.65 + 6.9 + i * 0.4, YF - o, YF, 0, C + 0.8 - i * 0.19, 'bn') }
+      for (let i = 0; i < 4; i++) { const o = 1.7 + i * 0.4; box(stone, g * 61.65 - 6.9 - i * 0.4, g * 61.65 + 6.9 + i * 0.4, YF - o, YF, 0, C + 0.88 - i * 0.16, 'bn') }
     } else box(stone, g * 61.65 - 8.2, g * 61.65 + 8.2, YF - 2.9, YF - 1.7, 0, C + 0.4, 'bn')
     const pts: XY[] = [[g * FR[0], YF], [g * FR[1], YF]], rest: XY[] = [[g * FR[1], YF + 4], [g * FR[0], YF + 4]]
     atticBox(g > 0 ? pts : [pts[1], pts[0]], g > 0 ? rest : [rest[1], rest[0]], mid.map((x): [Face, number] => [F, X(x)]))
@@ -1080,11 +1095,14 @@ if (import.meta.main) {
   const RENDER = finish('schloss-render', 0xdfb08d)
   const SLATE = finish('schloss-slate', 0x757b82)
   const PATINA = finish('schloss-patina', 0x9db8a9)
+  /** Night: the fronts towards the court and the Schlossplatz are washed warm, the dome in its own green. */
+  const lit = (p: V3, n: V3) => (n[2] > 0.6 || p[1] > YR ? 0 : n[1] < -0.3 ? 0.8 : Math.abs(p[0]) < WC + 2 && p[1] < YC + 1 ? 0.8 : 0)
+  const dome = (p: V3) => (Math.hypot(p[0], p[1] - (YC + YG) / 2) < 14 ? 0.7 : 0)
   for (const detail of [false, true]) {
     const m = buildPalace(detail)
     writeModel(`models/stuttgart-neues-schloss${detail ? '.detail' : ''}.glb`, 'stuttgart-neues-schloss', [
-      { part: m.stone, material: STONE }, { part: m.trim, material: TRIM }, { part: m.render, material: RENDER },
-      { part: m.slate, material: SLATE }, { part: m.patina, material: PATINA }, { part: m.win, material: PALETTE.window },
+      { part: m.stone, material: { ...STONE, floodlight: lit } }, { part: m.trim, material: { ...TRIM, floodlight: lit } }, { part: m.render, material: RENDER },
+      { part: m.slate, material: SLATE }, { part: m.patina, material: { ...PATINA, floodlight: dome } }, { part: m.win, material: PALETTE.window },
     ])
   }
 }
