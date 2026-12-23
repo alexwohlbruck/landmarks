@@ -83,7 +83,7 @@ function build(detail: boolean) {
   const flat = (p: Part, x0: number, x1: number, y0: number, y1: number, z: number, d = 1) =>
     face(p, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], [0, 0, d])
   /** A square bar between two points, seen from every side. */
-  const bar = (p: Part, a: V3, b: V3, r: number) => {
+  const bar = (p: Part, a: V3, b: V3, r: number, caps = true) => {
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d), t = d.map((v) => v / l)
     const s: V3 = Math.abs(t[2]) > 0.95 ? [1, 0, 0] : [-t[1] / Math.hypot(t[0], t[1]), t[0] / Math.hypot(t[0], t[1]), 0]
     const w: V3 = [t[1] * s[2] - t[2] * s[1], t[2] * s[0] - t[0] * s[2], t[0] * s[1] - t[1] * s[0]]
@@ -93,7 +93,7 @@ function build(detail: boolean) {
       const j = (k + 1) % 4, m = [0, 1, 2].map((i) => (c[k][0] + c[j][0]) * s[i] + (c[k][1] + c[j][1]) * w[i]) as V3
       face(p, [q(a, k), q(a, j), q(b, j), q(b, k)], m)
     }
-    face(p, [0, 1, 2, 3].map((k) => q(a, k)), d.map((v) => -v) as V3); face(p, [0, 1, 2, 3].map((k) => q(b, k)), d as V3)
+    if (caps) { face(p, [0, 1, 2, 3].map((k) => q(a, k)), d.map((v) => -v) as V3); face(p, [0, 1, 2, 3].map((k) => q(b, k)), d as V3) }
   }
 
   // ================================================================ the Diamond
@@ -107,34 +107,79 @@ function build(detail: boolean) {
   panel(granite, SW, 0, 0, ZB, H)
   for (const [f, s] of [[SW, -1], [NE, 1]] as [Lean, number][])
     face(granite, [f.pt(at(YF, ZB), ZB), f.pt(at(YB, ZB), ZB), f.pt(at(YB, H), H), f.pt(at(YF, H), H)], [s, 0, 0])
-  // The cleft's flanks, and its lining further in.
-  const LINE_A: XY[] = [[-22.2, -5.55], [-22.2, 7], [-21, 11.2], [-18.6, 15.5], [-18.6, 19.4]]
-  const LINE_B: XY[] = [[-3.2, -5.5], [-3.5, 7.1], [-5.8, 11.7], [-6, 19.4]]
+  // The atrium behind the cleft: one closed room. Its two sides start on the leaning edges
+  // at the glass and settle into upright walls (OSM's plan) that run to the back wall; floor
+  // and ceiling share their corners. After interior photos on Commons: pale concrete strips
+  // beside the glass, glazed gallery walls, and a pale wave of parapet on every storey that
+  // ends in the back wall. How deep the room is and what closes it at the back is estimated.
+  const ZF = ZB + 0.1, ZC = H - 0.5, YR = 17, inner = (z: number) => at(YF, z) + REC
+  const LINE_A: XY[] = [[-22.2, -5.5], [-22.2, 7], [-20.85, 11.5], [-18.6, 15.5], [-18.6, YR]]
+  const LINE_B: XY[] = [[-3.2, -5.5], [-3.5, 7], [-5.7, 11.5], [-5.9, 15.5], [-6, YR]]
+  /** The room's outline on one side at height z, from the glass to the back wall. */
+  const outline = (e: XY, line: XY[], z: number): V3[] => [[at(e, z), inner(z), z], ...line.map(([x, y]): V3 => [x, y, z])]
+  const sideX = (o: V3[], y: number) => {
+    for (let i = 0; i < o.length - 1; i++) if (y <= o[i + 1][1]) return o[i][0] + ((o[i + 1][0] - o[i][0]) * (y - o[i][1])) / (o[i + 1][1] - o[i][1])
+    return o[o.length - 1][0]
+  }
+  const LV = [1, 2, 3, 4, 5].map((k) => ZB + 0.3 + k * 3.55) // gallery floors
+  const wave: ((y: number, k: number) => number)[] = []
   for (const [e, s, line] of [[XA, 1, LINE_A], [XB, -1, LINE_B]] as [XY, number, XY[]][]) {
-    face(granite, [[at(e, ZB), at(YF, ZB), ZB], [at(e, H), at(YF, H), H], [line[0][0], line[0][1], H], [at(e, ZB), line[0][1], ZB]], [s, 0, 0])
-    for (let i = 0; i < line.length - 1; i++) face(granite, [[...line[i], ZB], [...line[i + 1], ZB], [...line[i + 1], H], [...line[i], H]] as V3[], [s, 0, 0])
-    // Curved balconies on every storey, seen through the glass.
-    const n = detail ? 9 : 4, side = (y: number, z: number) => {
-      const p: XY[] = [[at(e, z), at(YF, z) + REC], ...line]
-      for (let i = 0; i < p.length - 1; i++) if (y <= p[i + 1][1]) return p[i][0] + ((p[i + 1][0] - p[i][0]) * (y - p[i][1])) / (p[i + 1][1] - p[i][1])
-      return line[line.length - 1][0]
+    // Outside the glass the edge is granite; above the ceiling so are the sides of the roof opening.
+    face(granite, [[at(e, ZB), at(YF, ZB), ZB], [at(e, H), at(YF, H), H], [at(e, H), inner(H), H], [at(e, ZB), inner(ZB), ZB]], [s, 0, 0])
+    const c = [...outline(e, line, ZC).slice(0, 5), [line[4][0], 19.4, ZC] as V3].filter((_, i) => s < 0 || i !== 3) // on the roof's edge, which is straight there
+    for (let i = 0; i < c.length - 1; i++) face(granite, [c[i], c[i + 1], [c[i + 1][0], c[i + 1][1], H], i ? [c[i][0], c[i][1], H] : [at(e, H), inner(H), H]], [s, 0, 0])
+    const lo = outline(e, line, ZF), hi = outline(e, line, ZC), nz = detail ? 6 : 3
+    const pier = (z: number): V3[] => { const o = outline(e, line, z), y = inner(z) + 3; return [o[0], [sideX(o, y), y, z], o[1]] }
+    for (let i = 0; i < nz; i++) { // the concrete strip beside the glass, then the wall turning from leaning to upright
+      const p = pier(ZF + ((ZC - ZF) * i) / nz), q = pier(ZF + ((ZC - ZF) * (i + 1)) / nz)
+      face(pale, [p[0], p[1], q[1], q[0]], [s, 0, 0]); face(win, [p[1], p[2], q[2], q[1]], [s, 0, 0])
     }
-    for (let k = 1; k < 6; k++) {
-      const z = ZB + 0.3 + k * 3.55
-      const e2 = (y: number, zz: number): V3 => [side(y, zz) + s * (1.5 + 0.9 * Math.sin(y * 0.33 + k * 0.9 + (s < 0 ? 1 : 0))), y, zz]
-      for (let i = 0; i < n; i++) {
-        const y0 = -17.6 + (i * 33) / n, y1 = y0 + 33 / n
-        face(win, [e2(y0, z), e2(y1, z), e2(y1, z + 1), e2(y0, z + 1)], [s, -0.4, 0])
-        face(granite, [e2(y0, z), e2(y1, z), [side(y1, z), y1, z], [side(y0, z), y0, z]], [0, 0, -1])
-        face(win, [e2(y0, z), e2(y1, z), e2(y1, z + 1), e2(y0, z + 1)], [-s, 0.4, 0])
-        face(granite, [e2(y0, z), e2(y1, z), [side(y1, z), y1, z], [side(y0, z), y0, z]], [0, 0, 1])
+    for (let i = 1; i < lo.length - 1; i++) face(win, [lo[i], lo[i + 1], hi[i + 1], hi[i]], [s, 0, 0])
+
+    const T = detail ? Array.from({ length: 15 }, (_, i) => i / 14) : [0, 0.17, 0.4, 0.64, 1], th = 0.2
+    const lip = (y: number, k: number) => {
+      const z = LV[k], g = inner(z), r = Math.min(1, (y - g) / 6)
+      return sideX(outline(e, line, z), y) + s * (r * (2 - r) * (1.6 + 0.9 * Math.sin(y * 0.33 + (k + 1) * 0.9 + (s < 0 ? 1 : 0))) - 0.1) // it grows out of the wall
+    }
+    wave.push(lip)
+    LV.forEach((z, k) => {
+      const g = inner(z), o = outline(e, line, z), zu = detail ? z - 0.35 : z, d = detail ? th : 0
+      for (let i = 0; i < T.length - 1; i++) {
+        const [y0, y1] = [T[i], T[i + 1]].map((t) => g + (YR - g) * t), x0 = lip(y0, k), x1 = lip(y1, k)
+        const w0 = sideX(o, y0) - s, w1 = sideX(o, y1) - s // the slab runs on into the wall
+        face(pale, [[x0, y0, zu], [x1, y1, zu], [x1, y1, z + 1], [x0, y0, z + 1]], [s, 0, 0])
+        face(pale, [[x0 - s * d, y0, z], [x1 - s * d, y1, z], [x1 - s * d, y1, z + 1], [x0 - s * d, y0, z + 1]], [-s, 0, 0])
+        if (detail) face(pale, [[x0, y0, z + 1], [x1, y1, z + 1], [x1 - s * d, y1, z + 1], [x0 - s * d, y0, z + 1]], [0, 0, 1])
+        face(granite, [[x0, y0, z], [x1, y1, z], [w1, y1, z], [w0, y0, z]], [0, 0, 1])
+        face(detail ? pale : granite, [[x0, y0, zu], [x1, y1, zu], [w1, y1, zu], [w0, y0, zu]], [0, 0, -1])
+      }
+    })
+  }
+  { // floor and ceiling, row by row between the two sides; the back wall and its galleries
+    for (const [z, d] of [[ZF, 1], [ZC, -1]]) {
+      const l = outline(XA, LINE_A, z), r = outline(XB, LINE_B, z)
+      for (let i = 0; i < l.length - 1; i++) face(granite, [l[i], r[i], r[i + 1], l[i + 1]], [0, 0, d])
+    }
+    face(win, [[-18.6, YR, ZF], [-6, YR, ZF], [-6, YR, ZC], [-18.6, YR, ZC]], [0, -1, 0])
+    for (const z of LV) face(pale, [[-18.6, YR - 0.06, z], [-5.99, YR - 0.06, z], [-5.99, YR - 0.06, z + 1], [-18.6, YR - 0.06, z + 1]], [0, -1, 0])
+    // The slanting footbridge between the first galleries.
+    const z = LV[0] + 0.06, zb = z - 0.55, ya = 1.2, yb = -3.4, w = 2
+    const [a0, a1, b0, b1] = [wave[0](ya, 0) - 0.1, wave[0](ya + w, 0) - 0.1, wave[1](yb, 0) + 0.1, wave[1](yb + w, 0) + 0.1]
+    const q = (h: number): V3[] => [[a0, ya, h], [b0, yb, h], [b1, yb + w, h], [a1, ya + w, h]], t = q(z), u = q(zb)
+    face(pale, t, [0, 0, 1]); face(granite, u, [0, 0, -1]); face(granite, [u[0], u[1], t[1], t[0]], [0, -1, 0]); face(granite, [u[3], u[2], t[2], t[3]], [0, 1, 0])
+    if (detail) {
+      for (const x of [-13.9, -12]) { // the travelators up to the bridge over the street
+        const p = (k: number, y: number, h: number): V3 => [x + k * 0.55, y, h], y0 = -8, zt = LV[0]
+        face(pale, [p(-1, y0, ZF), p(1, y0, ZF), p(1, YR, zt), p(-1, YR, zt)], [0, 0, 1])
+        for (const k of [-1, 1]) face(granite, [p(k, y0, ZF), p(k, YR, ZF), p(k, YR, zt)], [k, 0, 0])
+      }
+      for (const y of [-13, -8, -3, 2, 7, 12]) { // beams under the rooflights
+        const o = [outline(XA, LINE_A, ZC), outline(XB, LINE_B, ZC)], b = (h: number, m: number): V3[] => o.map((v, i) => [sideX(v, y) + (i ? 1 : -1), y + m, h])
+        const [f, k, F, K] = [b(ZC - 0.6, 0), b(ZC - 0.6, 0.7), b(ZC, 0), b(ZC, 0.7)]
+        face(pale, [f[0], f[1], k[1], k[0]], [0, 0, -1]); face(pale, [f[0], f[1], F[1], F[0]], [0, -1, 0]); face(pale, [k[0], k[1], K[1], K[0]], [0, 1, 0])
       }
     }
   }
-  face(win, [[-18.6, 17, ZB], [-6, 17, ZB], [-6, 17, H - 0.5], [-18.6, 17, H - 0.5]], [0, -1, 0])
-  for (let k = 1; k < 6; k++) face(pale, [[-18.2, 16.8, ZB + k * 3.55], [-6.4, 16.8, ZB + k * 3.55], [-6.4, 16.8, ZB + 0.8 + k * 3.55], [-18.2, 16.8, ZB + 0.8 + k * 3.55]], [0, -1, 0])
-  face(granite, [[-22.2, -18, ZB + 0.1], [2, -18, ZB + 0.1], [-3, 17, ZB + 0.1], [-19, 17, ZB + 0.1]], [0, 0, 1])
-  face(granite, [[-22.3, -18.6, H - 0.5], [1, -18.6, H - 0.5], [1, 17.1, H - 0.5], [-22.3, 17.1, H - 0.5]], [0, 0, -1])
   // The atrium's glass front, its joints, the sill and the truss behind its top.
   const G: Lean = { pt: (u, z, d = 0) => FRONT.pt(u, z, d - REC), out: FRONT.out }
   const GT = 25.3
@@ -145,17 +190,16 @@ function build(detail: boolean) {
     const x = -21.6 + i * 2.46
     if (!detail && i % 2 === 1) continue
     let z0 = ZB + 0.1
-    while (z0 < GT && !inCleft(x - 0.1, z0)) z0 += 0.2
-    while (z0 < GT && !inCleft(x + 0.1, z0)) z0 += 0.2
+    while (z0 < GT && !inCleft(x - jw, z0) && !inCleft(x + jw, z0)) z0 += 0.05 // down to the granite edge
     if (z0 < GT - 1) panel(granite, G, x - jw, x + jw, z0, GT, 0.06)
   }
   for (let k = 1; k < 13; k++) if (detail || k % 2 === 0) { const z = ZB + 0.45 + k * 1.76; panel(granite, G, at(XA, z), at(XB, z), z - jw, z + jw, 0.05) }
-  panel(pale, G, at(XA, 3.2) - 0.1, at(XB, 3.2) + 0.1, 2.9, 3.35, 0.35); flat(pale, at(XA, 3.2), at(XB, 3.2), -16.45, -15.3, 3.35); flat(pale, at(XA, 3.2), at(XB, 3.2), -16.45, -14, 2.9, -1)
-  panel(pale, G, at(XA, H), at(XB, H), GT - 0.05, H - 0.2, 0.05); flat(pale, at(XA, H), at(XB, H), at(YF, H) + REC, -17.4, H - 0.2)
+  panel(pale, G, at(XA, 3.2) - 0.1, at(XB, 3.2) + 0.1, 2.9, 3.35, 0.95); flat(pale, at(XA, 3.2), at(XB, 3.2), -16.45, -15.3, 3.35); flat(pale, at(XA, 3.2), at(XB, 3.2), -16.39, -14, 2.9, -1)
+  panel(pale, G, at(XA, H), at(XB, H), GT - 0.15, H - 0.2, 0.11); flat(pale, at(XA, H), at(XB, H), at(YF, H) + REC - 0.12, -17.4, H - 0.2)
   const tr = detail ? 0.12 : 0.2, ty = at(YF, 23) + 2.1
-  for (const z of [21.6, 24.9]) bar(pale, [-22, ty, z], [1, ty, z], tr)
+  for (const z of [21.6, 24.9]) bar(pale, [-22, ty, z], [1, ty, z], tr, false)
   const tn = detail ? 9 : 5
-  for (let i = 0; i < tn; i++) { const x = -21.8 + (i * 22.6) / tn; bar(pale, [x, ty, 21.6], [x + 22.6 / tn / (detail ? 1 : 1), ty, 24.9], tr * 0.8); if (detail) bar(pale, [x, ty, 21.6], [x, ty, 24.9], tr * 0.7) }
+  for (let i = 0; i < tn; i++) { const x = -21.8 + (i * 22.6) / tn; bar(pale, [x, ty, 21.6], [x + 22.6 / tn / (detail ? 1 : 1), ty, 24.9], tr * 0.8, false); if (detail) bar(pale, [x, ty, 21.6], [x, ty, 24.9], tr * 0.7) }
 
   // Window bands.
   for (const { f, main, hi } of BANDS) {
@@ -256,14 +300,14 @@ function build(detail: boolean) {
       for (let i = 0; i < n; i++) {
         const A = P(s, i / n, f1), B = P(s, (i + 1) / n, top((i + 1) / n) - 0.45), q = detail ? 0.08 : 0.12
         const inn = (v: V3, d: number): V3 => [v[0] - o[0] * d, v[1], v[2]]
-        if (truss) bar(pale, inn(i % 2 ? A : P(s, i / n, top(i / n) - 0.45), 0.35), inn(i % 2 ? B : P(s, (i + 1) / n, f1), 0.35), q)
+        if (truss) bar(pale, inn(i % 2 ? A : P(s, i / n, top(i / n) - 0.45), 0.35), inn(i % 2 ? B : P(s, (i + 1) / n, f1), 0.35), q, detail)
         if (i && (detail || !truss)) bar(pale, inn(A, 0.02), inn(P(s, i / n, top(i / n) - 0.45), 0.02), q * 0.8)
       }
     }
     face(pale, [P(0, 0, f0), P(1, 0, f0), P(1, 1, f0), P(0, 1, f0)], [0, 0, -1])
     face(granite, [P(0, 0, f1), P(1, 0, f1), P(1, 1, f1), P(0, 1, f1)], [0, 0, 1])
     face(pale, [P(0, 0, top(0)), P(1, 0, top(0)), P(1, 1, top(1)), P(0, 1, top(1))], [0, 0, 1])
-    face(granite, [P(0, 0, top(0) - 0.3), P(1, 0, top(0) - 0.3), P(1, 1, top(1) - 0.3), P(0, 1, top(1) - 0.3)], [0, 0, -1])
+    face(granite, [P(0, 0, top(0) - 0.45), P(1, 0, top(0) - 0.45), P(1, 1, top(1) - 0.45), P(0, 1, top(1) - 0.45)], [0, 0, -1])
   }
   link([-38.4, -34.7, -43.3, -39.8], [16.2, 17.1, 0, 0], 20.1, 38, [20.3, 20.3], true)
   link([7.5, 11.3, 12, 15.7], [18.8, 19.7, 0, 0], 19.8, 38.2, [22.8, 22.8], true)
