@@ -852,17 +852,18 @@ export function buildDetail(): Mats {
     }
     const bw = 0.45 / L
     for (const w of [0.5]) hexa(m.concrete, [PB(k, w - bw, -9.6, Z_CONC - 0.1), PB(k, w + bw, -9.6, Z_CONC - 0.1), PB(k, w + bw, -11.4, Z_CONC + 1.6), PB(k, w - bw, -11.4, Z_CONC + 1.6)], [PB(k, w - bw, -2.4, Z_SHELL0 - 1.9), PB(k, w + bw, -2.4, Z_SHELL0 - 1.9), PB(k, w + bw, -2.4, Z_SHELL0 + 0.5), PB(k, w - bw, -2.4, Z_SHELL0 + 0.5)])
-    // the concourse: a base with doors, two pale parapets, glass between and above
+    // the concourse: a base with doors, two pale parapets, glass between and above. The map's ground
+    // stands 1 to 2 m over G all round, so the doors run up to G + 4.2 to keep a door's height clear of it.
     quad(m.concrete, PB(k, 0, -4, 0), PB(k, 1, -4, 0), PB(k, 1, -4, Z_CONC), PB(k, 0, -4, Z_CONC), h)
     quad(m.roof, PB(k, 0, -4, Z_CONC), PB(k, 1, -4, Z_CONC), PB(k, 1, -12, Z_CONC), PB(k, 0, -12, Z_CONC), UP)
     const e = 1.7 / L, slab = (p: Part, w0: number, w1: number, o0: number, o1: number, z0: number, z1: number) => hexa(p, [PB(k, w0, o0, z0), PB(k, w1, o0, z0), PB(k, w1, o1, z0), PB(k, w0, o1, z0)], [PB(k, w0, o0, z1), PB(k, w1, o0, z1), PB(k, w1, o1, z1), PB(k, w0, o1, z1)])
     const glass = (w0: number, w1: number, z0: number, z1: number) => quad(m.win, PB(k, w0, -3.92, z0), PB(k, w1, -3.92, z0), PB(k, w1, -3.92, z1), PB(k, w0, -3.92, z1), h)
-    slab(m.concrete, e * 0.6, 1 - e * 0.6, -4.05, -3.3, G + 3.1, G + 4.3)
+    slab(m.concrete, e * 0.6, 1 - e * 0.6, -4.05, -3.3, G + 4.2, G + 5.2)
     slab(m.concrete, e * 0.6, 1 - e * 0.6, -4.05, -3.4, G + 6.7, G + 8.35)
-    glass(e, 1 - e, G + 4.3, G + 6.7)
-    for (let q = 0; q < 3; q++) glass(e + ((1 - 2 * e) * (q + 0.12)) / 3, e + ((1 - 2 * e) * (q + 0.88)) / 3, G, G + 2.7)
+    glass(e, 1 - e, G + 5.2, G + 6.7)
+    for (let q = 0; q < 3; q++) glass(e + ((1 - 2 * e) * (q + 0.12)) / 3, e + ((1 - 2 * e) * (q + 0.88)) / 3, G, G + 3.9)
     for (let q = 1; q < 6; q++) {
-      const c = e + ((1 - 2 * e) * q) / 6, a = c - 0.09 / L, b = c + 0.09 / L, z0 = G + 4.3, z1 = G + 6.7
+      const c = e + ((1 - 2 * e) * q) / 6, a = c - 0.09 / L, b = c + 0.09 / L, z0 = G + 5.2, z1 = G + 6.7
       quad(m.concrete, PB(k, a, -3.84, z0), PB(k, b, -3.84, z0), PB(k, b, -3.84, z1), PB(k, a, -3.84, z1), h)
     }
   }
