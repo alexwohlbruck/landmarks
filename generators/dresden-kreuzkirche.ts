@@ -378,8 +378,8 @@ export function buildKreuzkirche(detail: boolean, log = false) {
 
   // clock stage
   const R2 = quad([[6.05, 2.1], [5.45, 2.7], [6.2, 3.3], [6.1, 4.3], [4.8, 6.05], [3.75, 6.35], [2.8, 5.7], [2.1, 6.2]])
-  run(C, E1, detail ? [[0.7, ST1.cor + 0.03], [-0.2, ST1.cor + 0.4], [-2.2, ST1.cu]] : [[0.8, ST1.cor], [-2.2, ST1.cu]], { closed: true })
-  cap(C, E1, ST1.cor + 0.1)
+  run(C, E1, detail ? [[0.7, ST1.cor + 0.03], [-0.2, ST1.cor + 0.4], [-1.6, ST1.cor + 0.75]] : [[0.8, ST1.cor], [-2.2, ST1.cu]], { closed: true })
+  cap(C, E1, ST1.cor + (detail ? 0.3 : 0.1))
   stage(R2, ST1.cor, CL.cor - 0.7, (F: Face, c: number) => {
     rectW(D, F, 0, F.L, ST1.cor, CL.cor - 0.7)
     const n = detail ? 18 : 8, R = 1.66

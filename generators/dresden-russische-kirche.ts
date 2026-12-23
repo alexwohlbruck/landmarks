@@ -93,7 +93,7 @@ export function build(hi: boolean) {
   /** Gilded lace band, onion, stem with ball, cross. */
   const onion = (x: number, y: number, z: number, r: number, h: number, p: Part, stem: number, cr: number) => {
     const n = hi ? 16 : 8, prof = (hi ? ON : ON.filter((_: XY, i: number) => i !== 1 && i !== 4 && i !== 6)).map(([a, b]: XY): XY => [a * r, z + (b / 1.85) * h])
-    lathe(p, x, y, prof, n, { top: true })
+    lathe(p, x, y, prof, n, { top: true, bottom: hi })
     if (hi) { // the lace: a band with hanging points
       lathe(N, x, y, [[r * 0.86, z - 0.02], [r * 0.93, z + 0.03], [r * 0.93, z + 0.2], [r * 0.9, z + 0.24]], n, { top: false })
       const m = Math.round(r * 13), q = (a: number, u: number, e: number): V3 => [x + e * Math.cos(a), y + e * Math.sin(a), u]
@@ -168,7 +168,7 @@ export function build(hi: boolean) {
   { const g = offsetLine(ring, 0.48, true); if (hi) { const o = offsetLine(ring, 0.54, true); ring.forEach((_: XY, i: number) => { const j = (i + 1) % nr, F = face(ring[i], ring[j]); poly(R, [[...g[i], 7.1], [...g[j], 7.1], [...o[j], 7.14], [...o[i], 7.14]], [F.o[0], F.o[1], -1]); poly(R, [[...o[i], 7.14], [...o[j], 7.14], [...o[j], 7.24], [...o[i], 7.24]], F.N); poly(R, [[...o[i], 7.24], [...o[j], 7.24], [...g[j], 7.27], [...g[i], 7.27]], [0, 0, 1]) }); cap(R, g, 7.27) } }
 
   // ---- low roofs: the nave's hipped vault, half domes over the apses
-  { const p: XY[] = hi ? [[0, 7.25], [1.4, 7.75], [2.4, 8.4], [3.5, 9.05], [4.6, 9.45], [6.5, 9.7]] : [[0, 7.2], [2.4, 8.4], [4.0, 9.25], [6.5, 9.7]], Y = 6.5, X = -14.95, xe = -6.2
+  { const p: XY[] = hi ? [[0, 7.25], [1.4, 7.75], [2.4, 8.4], [3.5, 9.05], [4.6, 9.45], [6.5, 9.7]] : [[0, 7.2], [2.4, 8.4], [4.0, 9.25], [6.5, 9.7]], Y = 6.5, X = -14.95, xe = -5.8
     for (let k = 0; k < p.length - 1; k++) { const [d0, z0] = p[k], [d1, z1] = p[k + 1]
       for (const g of [-1, 1]) poly(R, [[X + d0, g * (Y - d0), z0], [xe, g * (Y - d0), z0], [xe, g * (Y - d1), z1], [X + d1, g * (Y - d1), z1]], [0, g * 0.6, 1])
       poly(R, [[X + d0, Y - d0, z0], [X + d0, d0 - Y, z0], [X + d1, d1 - Y, z1], [X + d1, Y - d1, z1]], [-0.6, 0, 1]) }

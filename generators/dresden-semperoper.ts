@@ -674,7 +674,7 @@ export function buildSemperoper(detail: boolean) {
       for (const y of [28.9, 32.8]) { rustic(W, F, so(y) - 0.95, so(y) + 0.95, 0.9, 9.9, { d: 0.26, joint: 0.3, soft: true }); rustic(W, F, so(y) - 0.95, so(y) + 0.95, 11.1, 17.7, { d: 0.26, joint: 0.3, soft: true }) }
     }
     poly(W, [[side * XW, YL, 0], [side * XF, YL, 0], [side * XF, YL, COR[0] + 0.45], [side * XW, YL, COR[0] + 0.45]], [0, 1, 0]) // the step back from the loggia wall, up into the cornice
-    if (detail) poly(S, [[side * (XF - 0.02), YL, COR[0] - 0.05], [side * (XF + 0.35), YL, COR[0] - 0.05], [side * (XF + 0.35), YL, COR[0] + 0.45], [side * (XF - 0.02), YL, COR[0] + 0.45]], [0, 1, 0]) // the chink over the end of the loggia's beam
+    poly(S, [[side * (XF - 0.02), YL, COR[0] - 0.05], [side * (XF + 0.35), YL, COR[0] - 0.05], [side * (XF + 0.35), YL, COR[0] + 0.45], [side * (XF - 0.02), YL, COR[0] + 0.45]], [0, 1, 0]) // the chink over the end of the loggia's beam
     // the rear end of the wing
     const E0 = side > 0 ? face([XW, YW], [RX, YW]) : face([-RX, YW], [-XW, YW]), c = side > 0 ? XW - 27.1 : 27.1 - RX
     const lv = side > 0 ? c + 8.6 : c - 8.6
@@ -935,7 +935,7 @@ export function buildSemperoper(detail: boolean) {
   /** Dionysus and Ariadne in the chariot drawn by four panthers, on its round pedestal, facing the square. */
   function quadriga(x: number, y: number, z: number) {
     const b = z + 3.1
-    lathe(W, x, y, detail ? [[2.5, z], [2.5, z + 0.35], [2.2, z + 0.6], [2.15, z + 2.4], [2.45, z + 2.75], [2.45, b]] : [[2.4, z], [2.15, z + 0.5], [2.15, z + 2.4], [2.45, b]], detail ? 16 : 7)
+    lathe(W, x, y, detail ? [[2.5, z], [2.5, z + 0.35], [2.2, z + 0.6], [2.15, z + 2.4], [2.45, z + 2.75], [2.45, b]] : [[2.4, z], [2.15, z + 0.5], [2.15, z + 2.4], [2.45, b]], detail ? 16 : 6)
     // the group is drawn at life size and a half, then enlarged about its base to the height the DOM shows
     const sc = (p: V3): V3 => [x + (p[0] - x) * 1.1, y + (p[1] - y) * 1.1, b + (p[2] - b) * 1.1]
     const Q = { tri: (a: V3, c: V3, d: V3, u?: undefined, v?: undefined, w?: undefined, n?: [V3, V3, V3]) => B.tri(sc(a), sc(c), sc(d), u, v, w, n) } as unknown as Part

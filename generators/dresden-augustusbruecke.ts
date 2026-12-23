@@ -496,7 +496,7 @@ function build(detail: boolean): { part: Part; material: MaterialSpec }[] {
   for (const [y, n, x] of [[END, 1, 15.9], [SOUTH, -1, WIDE]]) {
     const z = road(y), low = z - 0.5
     poly(stone, [[-KERB, y, low], [KERB, y, low], [KERB, y, z - 0.33], [-KERB, y, z - 0.33]], [0, n, 0])
-    for (const s of [-1, 1]) poly(stone, [[s * KERB, y, low], [s * (x + INNER), y, low], [s * (x + INNER), y, z + WALK], [s * KERB, y, z + WALK]], [0, n, 0])
+    for (const s of [-1, 1]) poly(stone, [[s * KERB, y, low], [s * (x - 0.35), y, low], [s * (x - 0.35), y, z - 0.3], [s * (x + INNER), y, z + WALK], [s * KERB, y, z + WALK]], [0, n, 0])
   }
 
   // ---- lamps and masts --------------------------------------------------------
