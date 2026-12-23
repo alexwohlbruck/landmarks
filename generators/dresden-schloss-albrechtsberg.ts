@@ -42,8 +42,8 @@ export function build(hi: boolean) {
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
 
   type Rect = [number, number, number, number, 1?]
-  /** Ashlar over s0..s1, z0..z1: courses with soft joints, broken round `skip` boxes [s0, s1, h0, h1]; single stones in `odd`. High only. */
-  function ashlar(part: Part, odd: Part | null, F: Face, s0: number, s1: number, z0: number, z1: number, skip: Rect[], o: { course?: number; share?: number; d?: number } = {}) {
+  /** Ashlar over s0..s1, z0..z1: courses with soft joints, broken round `skip` boxes [s0, s1, h0, h1]; single stones in `odd`. `ends` closes the courses at a corner (l, r) where the next wall is plain, up to the corner blocks' decks. High only. */
+  function ashlar(part: Part, odd: Part | null, F: Face, s0: number, s1: number, z0: number, z1: number, skip: Rect[], o: { course?: number; share?: number; d?: number; ends?: string } = {}) {
     if (!hi) return
     const n = Math.max(1, Math.round((z1 - z0) / (o.course ?? 1.45))), c = (z1 - z0) / n
     for (let k = 0; k < n; k++) {
@@ -59,7 +59,8 @@ export function build(hi: boolean) {
           cuts.push([at, g, part], [g, g + w, odd]); at = g + w
         }
         cuts.push([at, v, part])
-        for (const [a, b, p] of cuts) stoneRow(p, F, a === 0 ? -0.06 : a, b === F.L ? F.L + 0.06 : b, h0 + 0.035, h1 - 0.035, 0.06, skip.some((q: Rect) => q[4] === 1 && Math.abs(q[1] - a) < 1e-6), skip.some((q: Rect) => q[4] === 1 && Math.abs(q[0] - b) < 1e-6))
+        const cl = h0 < Z.bCor && !!o.ends?.includes('l'), cr = h0 < Z.bCor && !!o.ends?.includes('r') // open ends run 6 cm on to meet the courses round the corner
+        for (const [a, b, p] of cuts) stoneRow(p, F, a === 0 && !cl ? -0.06 : a, b === F.L && !cr ? F.L + 0.06 : b, h0 + 0.035, h1 - 0.035, 0.06, (a === 0 && cl) || skip.some((q: Rect) => q[4] === 1 && Math.abs(q[1] - a) < 1e-6), (b === F.L && cr) || skip.some((q: Rect) => q[4] === 1 && Math.abs(q[0] - b) < 1e-6))
       }
     }
   }
@@ -86,7 +87,8 @@ export function build(hi: boolean) {
     const f = [P(a, h0, d), P(b, h0, d), P(b, h1, d), P(a, h1, d)], w = [P(a, h0), P(b, h0), P(b, h1), P(a, h1)]
     t(f[0], f[1], f[2], [F.N, F.N, F.N]); t(f[0], f[2], f[3], [F.N, F.N, F.N])
     t(w[0], w[1], f[1], [dn, dn, F.N]); t(w[0], f[1], f[0], [dn, F.N, F.N]); t(f[3], f[2], w[2], [F.N, F.N, up]); t(f[3], w[2], w[3], [F.N, up, up])
-    if (ea) poly(part, [w[0], f[0], f[3], w[3]], [-F.t[0], -F.t[1], 0]); if (eb) poly(part, [w[1], f[1], f[2], w[2]], [F.t[0], F.t[1], 0])
+    const zt = (ea && a === 0) || (eb && b === F.L) ? Math.min(h1, Z.bCor + 0.03) : h1 // corner ends stop at the decks, where the next wall's own courses begin
+    if (ea) poly(part, [w[0], f[0], P(a, zt, d), P(a, zt)], [-F.t[0], -F.t[1], 0]); if (eb) poly(part, [w[1], f[1], P(b, zt, d), P(b, zt)], [F.t[0], F.t[1], 0])
   }
   const S = (F: Face, x: number, y: number) => (x - F.a[0]) * F.t[0] + (y - F.a[1]) * F.t[1]
   /** The bars of a sash window in its recess. */
@@ -110,7 +112,7 @@ export function build(hi: boolean) {
       return
     }
     const t = 0.1
-    fb(pale, F, a - m, a, h0, h1 + m, 0, t, 'kbl'); fb(pale, F, b, b + m, h0, h1 + m, 0, t, 'kbr'); fb(pale, F, a, b, h1, h1 + m, 0, t, 'klrt')
+    fb(pale, F, a - m, a, h0, h1 + m, 0, t, 'kb'); fb(pale, F, b, b + m, h0, h1 + m, 0, t, 'kb'); fb(pale, F, a, b, h1, h1 + m, 0, t, 'klrt')
     fb(pale, F, a - m - 0.06, b + m + 0.06, h0 - m, h0, 0, kind === 'cellar' ? t : 0.2, kind === 'cellar' ? 'kb' : 'k')
     if (kind === 'cellar') return
     sash(F, s, w, h0, h1, -0.38, h1 - h0 > 2.4 ? [h0 + (h1 - h0) * 0.36, h0 + (h1 - h0) * 0.7] : [h0 + (h1 - h0) * 0.62])
@@ -126,16 +128,16 @@ export function build(hi: boolean) {
     }
   }
   /** One straight front: ground floor in pale rustic, plinth, a pale band, the upper wall in ashlar; windows by storey. */
-  function front(a: XY, b: XY, z0: number, ws: W[], o: { top?: number; odd?: Part | null; upper?: Part; ex?: Open[]; exBox?: Rect[]; plinth?: number; low?: number } = {}) {
+  function front(a: XY, b: XY, z0: number, ws: W[], o: { top?: number; odd?: Part | null; upper?: Part; ex?: Open[]; exBox?: Rect[]; plinth?: number; low?: number; ends?: string } = {}) {
     const F = face(a, b), top = o.top ?? Z.cor - 0.1, up = o.upper ?? stone, odd = o.odd === undefined ? pale : o.odd, lo = ws.filter((q: W) => q.h0 < Z.sill), hiW = ws.filter((q: W) => q.h0 >= Z.sill)
     const ex = o.ex ?? [], bx = [...boxes(ws), ...(o.exBox ?? [])], pl = o.plinth ?? 0
     if (z0 < Z.sill) {
       K.wall(pale, F, [[0, z0], [F.L, z0], [F.L, Z.sill], [0, Z.sill]], [...opens(lo), ...ex])
-      ashlar(pale, stone, F, 0, F.L, Math.max(z0, pl), Z.band, bx, { course: 1.15, share: 0.12 })
+      ashlar(pale, stone, F, 0, F.L, Math.max(z0, pl), Z.band, bx, { course: 1.15, share: 0.12, ends: o.ends })
       if (pl) fb(stone, F, 0, F.L, z0, pl, 0, 0.0601, 'kflrtb')
     }
     K.wall(up, F, [[0, Math.max(z0, Z.sill)], [F.L, Math.max(z0, Z.sill)], [F.L, top], [0, top]], opens(hiW))
-    ashlar(up, odd, F, 0, F.L, Math.max(z0, Z.sill + 0.15), Math.min(top, o.low ?? Z.arch), bx)
+    ashlar(up, odd, F, 0, F.L, Math.max(z0, Z.sill + 0.15), Math.min(top, o.low ?? Z.arch), bx, { ends: o.ends })
     for (const q of ws) dress(F, q)
     return F
   }
@@ -150,7 +152,7 @@ export function build(hi: boolean) {
   // ===== north front =====
   for (const g of [1, -1]) {
     const A: XY = [g > 0 ? XO : -XI + 0.5, NY], B: XY = [g > 0 ? XI - 0.5 : -XO, NY], E: [XY, XY] = [A, B]
-    front(A, B, 0, wing.flatMap((x: number) => [w(E, g * x, NY, 0.95, GF[0], GF[1], 'plain'), w(E, g * x, NY, 0.98, F1[0], F1[1], 'hood'), w(E, g * x, NY, 0.92, F2[0], F2[1], 'plain')]))
+    front(A, B, 0, wing.flatMap((x: number) => [w(E, g * x, NY, 0.95, GF[0], GF[1], 'plain'), w(E, g * x, NY, 0.98, F1[0], F1[1], 'hood'), w(E, g * x, NY, 0.92, F2[0], F2[1], 'plain')]), { ends: g > 0 ? 'l' : 'r' })
     const C: XY = [g > 0 ? XI - 0.5 : -PX, NM], D: XY = [g > 0 ? PX : -XI + 0.5, NM], H: [XY, XY] = [C, D]
     front(C, D, 0, [6.75, 9.1].flatMap((x: number) => [w(H, g * x, NM, 0.95, GF[0], GF[1], 'plain'), w(H, g * x, NM, 0.98, F1[0], F1[1], 'hood'), w(H, g * x, NM, 0.92, F2[0], F2[1], 'plain')]))
   }
@@ -192,7 +194,7 @@ export function build(hi: boolean) {
     poly(roof, [[-5.4, c1, 6.4], [5.4, c1, 6.4], [5.4, c1, 6.52], [-5.4, c1, 6.52]], [0, 1, 0])
     for (const g of [-1, 1]) poly(roof, [[g * 5.4, c0, 6.7], [g * 5.4, c1, 6.4], [g * 5.4, c1, 6.52], [g * 5.4, c0, 6.82]], [g, 0, 0])
     if (hi) {
-      for (let i = 0; i < 24; i++) { const x = -5.17 + i * 0.4496; poly(roof, [[x - 0.17, c1, 6.42], [x + 0.17, c1, 6.42], [x, c1, 6.12]], [0, 1, 0]); poly(roof, [[x - 0.17, c1 - 0.03, 6.42], [x + 0.17, c1 - 0.03, 6.42], [x, c1 - 0.03, 6.12]], [0, -1, 0]) }
+      for (let i = 0; i < 24; i++) { const x = -5.17 + i * 0.4496; poly(roof, [[x - 0.17, c1, 6.42], [x + 0.17, c1, 6.42], [x, c1, 6.12]], [0, 1, 0]); poly(roof, [[x - 0.17, c1, 6.42], [x + 0.17, c1, 6.42], [x, c1, 6.12]], [0, -1, 0]) }
       for (const x of [-5.2, -1.525, 1.525, 5.2]) { K.limb(dark, [x, PY, 5.3], [x, PY + 1.7, 6.5], 0.09, 0.07, 4); K.limb(dark, [x, PY, 6.55], [x, c1 - 0.1, 6.32], 0.07, 0.07, 4) }
     }
     // the loggia: great arched windows behind four Ionic columns
@@ -253,7 +255,7 @@ export function build(hi: boolean) {
   // ===== south front =====
   for (const g of [-1, 1]) {
     const A: XY = [g < 0 ? -XO : XI, SY], B: XY = [g < 0 ? -XI : XO, SY], E: [XY, XY] = [A, B]
-    front(A, B, 0, wing.flatMap((x: number) => [w(E, g * x, SY, 0.5, 2.0, 2.55, 'cellar'), w(E, g * x, SY, 0.95, GF[0], GF[1], 'shutter'), w(E, g * x, SY, 0.98, F1[0], F1[1], 'hood'), w(E, g * x, SY, 0.92, F2[0], F2[1], 'plain')]))
+    front(A, B, 0, wing.flatMap((x: number) => [w(E, g * x, SY, 0.5, 2.0, 2.55, 'cellar'), w(E, g * x, SY, 0.95, GF[0], GF[1], 'shutter'), w(E, g * x, SY, 0.98, F1[0], F1[1], 'hood'), w(E, g * x, SY, 0.92, F2[0], F2[1], 'plain')]), { ends: g < 0 ? 'l' : 'r' })
     const C: XY = [g < 0 ? -XI : 5.85, SM], D: XY = [g < 0 ? -5.85 : XI, SM], H: [XY, XY] = [C, D], pr = [7.6, 8.95]
     front(C, D, 0, pr.flatMap((x: number, i: number) => [w(H, g * x, SM, 0.45, 2.0, 2.55, 'cellar'), { ...w(H, g * x, SM, 0.92, GF[0], GF[1], 'bare') }, w(H, g * x, SM, 0.92, F2[0], F2[1], 'plain')])
       .concat(pr.map((x: number) => w(H, g * x, SM, 0.98, 8.55, 11.3, 'bare'))))
@@ -299,9 +301,9 @@ export function build(hi: boolean) {
     for (let i = 0; i < n - 1; i++) {
       const F = face(B[i], B[i + 1]), c = F.L / 2, big = i > 0 && i < 4, mid = i === 2, dw = mid ? 1.9 : 1.35, ww = mid ? 2.9 : 2.2, sp = mid ? 12.95 : 13.1
       K.wall(pale, F, [[0, 0], [F.L, 0], [F.L, 7.0], [0, 7.0]], big ? [{ shape: rectShape(c, dw, fl, 6.0), depth: 0.4, back: win, reveal: pale }] : [])
-      if (!big) { ashlar(pale, stone, F, 0, F.L, fl, 6.7, [], { course: 1.15, share: 0 }); K.fpoly(stone, F, [[0, 7], [F.L, 7], [F.L, 17.2], [0, 17.2]]); continue }
+      if (!big) { ashlar(pale, stone, F, 0, F.L, fl, 6.7, [], { course: 1.15, share: 0, ends: 'lr' }); K.fpoly(stone, F, [[0, 7], [F.L, 7], [F.L, 17.2], [0, 17.2]]); continue }
       const sw = mid ? 1.0 : 0.72
-      ashlar(pale, stone, F, 0, F.L, fl, 6.7, [[c - dw / 2 - 0.12 - sw, c + dw / 2 + 0.12 + sw, 2, 6.1]], { course: 1.15, share: 0.1 })
+      ashlar(pale, stone, F, 0, F.L, fl, 6.7, [[c - dw / 2 - 0.12 - sw, c + dw / 2 + 0.12 + sw, 2, 6.1]], { course: 1.15, share: 0.1, ends: 'lr' })
       if (!hi) K.fpoly(win, F, rectShape(c, dw, fl, 6.0), 0.07)
       for (const g of [-1, 1]) fb(red, F, c + g * (dw / 2 + sw / 2 + 0.05) - sw / 2, c + g * (dw / 2 + sw / 2 + 0.05) + sw / 2, fl, 6.0, 0, 0.13, 'kb')
       if (hi) {
@@ -339,9 +341,9 @@ export function build(hi: boolean) {
     }
     K.run(pale, B, hi ? [[0, 6.6], [0.12, 6.7], [0.12, 6.95], [0, 7.0]] : [[0, 6.65], [0.12, 6.75], [0.12, 7.0]], { ends: false })
     K.run(pale, B, hi ? [[0, 15.95], [0.07, 16.0], [0.07, 16.35], [0, 16.4]] : [], { ends: false })
-    K.run(pale, B, hi ? [[0, 17.1], [0.2, 17.22], [0.55, 17.32], [0.6, 17.6], [-0.3, 17.72]] : [[0, 17.1], [0.6, 17.32], [0.6, 17.6], [-0.3, 17.72]], { ends: false })
+    K.run(pale, B, hi ? [[0, 17.1], [0.2, 17.22], [0.55, 17.32], [0.6, 17.6], [0.5, 17.6]] : [[0, 17.1], [0.6, 17.32], [0.6, 17.6], [0.5, 17.6]], { ends: false })
     const e = offsetLine(B, 0.5), a: V3 = [0, SM + 0.02, 18.6]
-    for (let i = 0; i < n - 1; i++) poly(roof, [[...e[i], 17.62], [...e[i + 1], 17.62], a] as V3[], [0, -0.1, 1])
+    for (let i = 0; i < n - 1; i++) poly(roof, [[...e[i], 17.6], [...e[i + 1], 17.6], a] as V3[], [0, -0.1, 1])
     crest(e.slice(1, 5), 17.6)
     // steps round it and the four short columns with urns
     K.run(stone, B, hi ? [[1.3, 0], [1.3, 1.75], [0.97, 1.75], [0.97, 1.98], [0.64, 1.98], [0.64, 2.15], [0.32, 2.15], [0.32, 2.34], [0, 2.34]] : [[1.3, 0], [1.3, 1.8], [0.65, 1.8], [0.65, 2.34], [0, 2.34]], { ends: false })
@@ -373,7 +375,7 @@ export function build(hi: boolean) {
     K.run(pale, MAIN, cor, { closed: true })
     teeth(pale, [...MAIN, MAIN[0]], Z.corU + 0.12, Z.corU + 0.46, 0.2, 0.62, 1.15, 0.4)
     for (const [z0, z1, d] of [[Z.band - 0.12, Z.band + 0.18, 0.2], [Z.sill - 0.08, Z.sill + 0.12, 0.12]]) for (const l of [[[-XO, SY], [-XI, SY], [-XI, SM], [-5.85, SM]], [[5.85, SM], [XI, SM], [XI, SY], [XO, SY]], [[XO, NY], [XI - 0.5, NY], [XI - 0.5, NM], [PX, NM]], [[-PX, NM], [-XI + 0.5, NM], [-XI + 0.5, NY], [-XO, NY]]] as XY[][])
-      K.run(pale, l, hi ? [[0, z0], [d * 0.6, z0 + 0.05], [d, z0 + 0.14], [d, z1], [0, z1 + 0.04]] : [[0, z0], [d, z0 + 0.08], [d, z1], [0, z1 + 0.04]], { ends: false })
+      K.run(pale, l, hi ? [[0, z0], [d * 0.6, z0 + 0.05], [d, z0 + 0.14], [d, z1], [0, z1 + 0.04]] : [[0, z0], [d, z0 + 0.08], [d, z1], [0, z1 + 0.04]], { ends: hi })
     const L = offsetLine(MAIN, -0.32, true), t = 0.2
     { const zt = hi ? Z.base : Z.rail - 0.2; K.run(stone, L, [[t, Z.cor - 0.25], [t, zt], [-t, zt], [-t, Z.cor - (hi ? 1 : 0.2)]], { closed: true }); if (!hi) K.run(pale, L, [[t, zt], [t + 0.14, zt + 0.02], [t + 0.14, Z.rail + 0.12], [-t, Z.rail + 0.12], [-t, zt]], { closed: true }) }
     const posts: XY[] = [], X = [19.72, 15.5, 11.1, 6.7, 2.1], yN = (x: number) => (Math.abs(x) > XI - 0.55 ? NY : NM) - 0.32, yS = (x: number) => (Math.abs(x) > XI + 0.1 ? SY : SM) + 0.32
@@ -425,11 +427,11 @@ export function build(hi: boolean) {
     const gate = (x: number, y: number, ww: number, sp: number, E: [XY, XY], floor: number, dep: number, back: Part | null): Open => ({ shape: archShape(S(face(E[0], E[1]), g * x, y), ww, floor, sp, K.ARC), depth: dep, back, reveal: dep > 1 ? dark : pale, cut: true })
     if (east) {
       const a = gate(22.1, sy, 2.7, 4.75, s0, 1.6, 0.45, red), c = 2.0
-      const F = front(s0[0], s0[1], z0, [pw(s0, 22.4, sy, 0.98, F1[0], F1[1], 'hood')], { ...opt, ex: [a], exBox: [[c - 1.7, c + 1.7, 1, 6.45, 1]] })
+      const F = front(s0[0], s0[1], z0, [pw(s0, 22.4, sy, 0.98, F1[0], F1[1], 'hood')], { ...opt, ends: 'r', ex: [a], exBox: [[c - 1.7, c + 1.7, 1, 6.45, 1]] })
       if (hi) { K.archBand(pale, F, c, 2.7, 4.75, 0.34, 0.1, { n: 9, gap: 0.12 }); fb(dark, F, c - 0.04, c + 0.04, 1.6, 4.7, -0.45, -0.37, 'ktb'); fb(dark, F, c - 1.35, c + 1.35, 4.6, 4.78, -0.45, -0.3, 'klr'); for (const q of [-1, 1]) for (const [u, v] of [[1.8, 2.9], [3.1, 4.4]]) fb(red, F, c + q * 0.67 - 0.42, c + q * 0.67 + 0.42, u, v, -0.45, -0.38, 'k') }
       // the drive-through under the north-east block: an open vaulted passage, shut by a gate 5.5 m in
       const b = gate(22.6, by, 2.7, 4.4, n0, 1.1, 5.5, red), q = S(face(n0[0], n0[1]), 22.6, by)
-      const N = front(n0[0], n0[1], z0, [pw(n0, 22.4, by, 0.98, F1[0], F1[1], 'hood')], { ...opt, ex: [b], exBox: [[q - 1.7, q + 1.7, 0, 6.1, 1]] })
+      const N = front(n0[0], n0[1], z0, [pw(n0, 22.4, by, 0.98, F1[0], F1[1], 'hood')], { ...opt, ends: 'l', ex: [b], exBox: [[q - 1.7, q + 1.7, 0, 6.1, 1]] })
       if (hi) K.archBand(pale, N, q, 2.7, 4.4, 0.34, 0.1, { n: 9, gap: 0.12 })
     } else {
       front(s0[0], s0[1], z0, [pw(s0, 22.4, sy, 0.5, 2.0, 2.55, 'cellar'), pw(s0, 22.4, sy, 0.95, GF[0], GF[1], 'shutter'), pw(s0, 22.4, sy, 0.98, F1[0], F1[1], 'hood')], opt)
@@ -441,7 +443,7 @@ export function build(hi: boolean) {
       if (east) {
         const fl = G.deck + 0.28
         K.wall(stone, F, [[0, 5], [F.L, 5], [F.L, bz], [0, bz]], [{ shape: rectShape(s, 1.75, fl, 11.4), depth: 0.45, back: red, reveal: pale }])
-        ashlar(stone, pale, F, 0, F.L, G.deck, Z.bCorU - 0.1, [[s - 1.66, s + 1.66, 7, 12.56, 1]])
+        ashlar(stone, pale, F, 0, F.L, G.deck, Z.bCorU - 0.1, [[s - 1.66, s + 1.66, 7, 12.56, 1]], { ends: 'lr' })
         for (const q of [-1, 1]) fb(pale, F, s + q * 1.07 - 0.2, s + q * 1.07 + 0.2, fl, 11.8, 0, 0.14, 'kb')
         fb(pale, F, s - 0.87, s + 0.87, 11.4, 11.8, 0, 0.14, 'klr'); fb(pale, F, s - 1.3, s + 1.3, 11.8, 12.2, 0, 0.16, 'k'); fb(pale, F, s - 1.65, s + 1.65, 12.2, 12.5, 0, 0.5, 'k')
         if (!hi) K.fpoly(red, F, rectShape(s, 1.75, fl, 11.4), 0.07)
@@ -456,7 +458,7 @@ export function build(hi: boolean) {
     { const E = F2f(line[3], line[4]), F = face(E[0], E[1]), c = F.L / 2, fl = G.deck + 0.28
       if (east) {
         K.wall(stone, F, [[0, 5], [F.L, 5], [F.L, bz], [0, bz]], [{ shape: rectShape(c, 1.75, fl, 11.5), depth: 0.6, back: red, reveal: pale }])
-        ashlar(stone, pale, F, 0, F.L, G.deck, Z.bCorU - 0.1, [[c - 2.15, c + 2.15, 7, 13.45, 1]])
+        ashlar(stone, pale, F, 0, F.L, G.deck, Z.bCorU - 0.1, [[c - 2.15, c + 2.15, 7, 13.45, 1]], { ends: 'lr' })
         for (const q of [-1, 1]) fb(pale, F, c + q * 1.05 - 0.18, c + q * 1.05 + 0.18, fl, 11.9, 0, 0.12, 'kb')
         fb(pale, F, c - 0.87, c + 0.87, 11.5, 11.9, 0, 0.12, 'klr')
         if (!hi) K.fpoly(red, F, rectShape(c, 1.75, fl, 11.5), 0.07)
@@ -480,7 +482,7 @@ export function build(hi: boolean) {
     K.run(pale, lc, hi ? [[0, Z.bCorU - 0.1], [0.06, Z.bCorU], [0.1, Z.bCorU + 0.16], [0.4, Z.bCorU + 0.3], [0.45, Z.bCor], [-0.6, Z.bCor + 0.02]] : [[0, Z.bCorU], [0.42, Z.bCorU + 0.25], [0.45, Z.bCor], [-0.6, Z.bCor + 0.02]], { ends: false })
     teeth(pale, ln, Z.bCorU + 0.04, Z.bCorU + 0.2, 0.05, 0.24, 1.25, 0.55)
     const low = east ? [line.slice(0, 2), line.slice(6)] : [ln]
-    for (const l of low) for (const [a, b, d] of [[Z.band - 0.12, Z.band + 0.18, 0.2], [Z.sill - 0.08, Z.sill + 0.12, 0.12]]) K.run(pale, l, [[0, a], [d, a + 0.1], [d, b], [0, b + 0.04]], { ends: false })
+    for (const l of low) for (const [a, b, d] of [[Z.band - 0.12, Z.band + 0.18, 0.2], [Z.sill - 0.08, Z.sill + 0.12, 0.12]]) K.run(pale, l, [[0, a], [d, a + 0.1], [d, b], [0, b + 0.04]], { ends: hi && east })
     for (const [y0, y1] of [[3.9, by - 0.1], [sy + 0.1, -1.94]]) K.cap(roof, rect(Math.min(g * X0, g * X1), Math.max(g * X0, g * X1), y0, y1), Z.bCor + 0.08)
     const zb = Z.bCor + 0.02
     for (const q of [1, -1]) {
@@ -526,7 +528,7 @@ export function build(hi: boolean) {
         for (const h of [27.4, 28.15, 28.9, 29.6]) fb(red, F, c - 0.85, c + 0.85, h - 0.05, h + 0.05, -0.4, -0.31, 'klr')
         for (const a of [0.25, 0.5, 0.75]) K.limb(red, F.P(c, 29.6, -0.35), F.P(c + 0.82 * Math.cos(Math.PI * a), 29.6 + 0.82 * Math.sin(Math.PI * a), -0.35), 0.045, 0.045, 3)
         // meander frieze as a row of raised blocks
-        for (let k = 0; k < 10; k++) { const s = (F.L * (k + 0.5)) / 10; fb(stone, F, s - 0.18, s + 0.18, Z.meander + 0.12, Z.meander + 0.38, 0.08, 0.15, 'ktb') }
+        for (let k = 0; k < 10; k++) { const s = (F.L * (k + 0.5)) / 10; fb(stone, F, s - 0.18, s + 0.18, Z.meander + 0.12, Z.meander + 0.38, 0.08, 0.15, 'kt') }
       }
       // little balcony
       const P = (s: number, d: number) => F.P(s, 0, d).slice(0, 2) as XY
@@ -539,10 +541,10 @@ export function build(hi: boolean) {
     }
     K.run(stone, R, hi ? [[0, Z.meander - 0.08], [0.08, Z.meander], [0.08, Z.meander + 0.5], [0.42, Z.meander + 0.62], [0.45, Z.bel - 0.03], [0.14, Z.bel], [0.14, Z.pil - 0.1], [0.02, Z.pil]] : [[0, Z.meander], [0.08, Z.meander + 0.45], [0.45, Z.bel - 0.2], [0.45, Z.bel], [0.12, Z.bel + 0.03], [0.12, Z.pil], [0, Z.pil + 0.02]], { closed: true })
     K.run(stone, R, hi ? [[0, Z.ent], [0.2, Z.ent + 0.03], [0.2, Z.ent + 0.4], [0.27, Z.ent + 0.44], [0.27, Z.ent + 0.9], [0.4, Z.ent + 1.1], [0.62, Z.eave - 0.42], [0.68, Z.eave - 0.06], [0.3, Z.eave]] : [[0, Z.ent], [0.24, Z.ent + 0.05], [0.24, Z.ent + 1.1], [0.62, Z.eave - 0.42], [0.68, Z.eave], [0.3, Z.eave]], { closed: true })
-    if (hi) teeth(dark, [...R, R[0]], Z.ent + 0.92, Z.ent + 1.12, 0.26, 0.46, 1.2, 0.5)
-    const E = ring(0.66), ap: V3 = [cx, cy, 34.75]
-    for (let i = 0; i < 4; i++) { const a = E[i], b = E[(i + 1) % 4]; poly(roof, [[...a, Z.eave - 0.02], [...b, Z.eave - 0.02], ap] as V3[], [0, 0, 1]) }
-    crest([...ring(0.62), ring(0.62)[0]], Z.eave - 0.03)
+    if (hi) teeth(dark, [...R, R[0]], Z.ent + 0.92, Z.ent + 1.24, 0.26, 0.46, 1.2, 0.5)
+    const E = ring(0.68), ze = hi ? Z.eave - 0.06 : Z.eave, ap: V3 = [cx, cy, 34.75]
+    for (let i = 0; i < 4; i++) { const a = E[i], b = E[(i + 1) % 4]; poly(roof, [[...a, ze], [...b, ze], ap] as V3[], [0, 0, 1]) }
+    crest([...ring(0.62), ring(0.62)[0]], Z.eave - (hi ? 0.08 : 0.03))
     // akroterion and flagpole
     K.lathe(pale, cx, cy, hi ? [[0.55, 34.4], [0.75, 34.75], [0.6, 35.1], [0.25, 35.45], [0.12, 35.6]] : [[0.6, 34.4], [0.6, 35], [0.1, 35.6]], hi ? 8 : 5)
     K.lathe(pale, cx, cy, [[0.11, 35.4], [0.07, 42.4]], hi ? 6 : 3)
@@ -569,10 +571,10 @@ export function build(hi: boolean) {
     const Wn = face([x0, y1], [x0, 9.9])
     K.fpoly(pale, Wn, [[0, 0], [Wn.L, 0], [Wn.L, D + 0.1], [0, D + 0.1]])
     const nw: W[] = [3.2, 8.6].map((s: number): W => ({ s, w: 0.95, h0: 3.6, h1: 5.0, kind: 'plain' }))
-    K.wall(pale, N, [[0, 0], [N.L, 0], [N.L, D + 0.1], [0, D + 0.1]], opens(nw)); ashlar(pale, stone, N, 0, N.L, 0, D - 0.25, boxes(nw), { course: 1.15, share: 0.15 }); nw.forEach((q: W) => dress(N, q))
-    K.wall(pale, So, [[0, 0], [So.L, 0], [So.L, D + 0.1], [0, D + 0.1]]); ashlar(pale, stone, So, 0, So.L, 1.2, D - 0.25, [], { course: 1.15, share: 0.15 })
-    const Ea = face([x1, y0], [x1, y1]); K.wall(pale, Ea, [[0, 0], [Ea.L, 0], [Ea.L, D + 0.1], [0, D + 0.1]])
-    for (const l of [[[x1, y1], [x0, y1]], [[x0, y0], [x1, y0]]] as XY[][]) K.run(pale, l, [[0, D - 0.25], [0.16, D - 0.15], [0.16, D + 0.08], [0, D + 0.1]])
+    K.wall(pale, N, [[0, 0], [N.L, 0], [N.L, D + 0.1], [0, D + 0.1]], opens(nw)); ashlar(pale, stone, N, 0, N.L, 0, D - 0.25, boxes(nw), { course: 1.15, share: 0.15, ends: 'lr' }); nw.forEach((q: W) => dress(N, q))
+    K.wall(pale, So, [[0, 0], [So.L, 0], [So.L, D], [0, D]]); ashlar(pale, stone, So, 0, So.L, 1.2, D - 0.25, [], { course: 1.15, share: 0.15, ends: 'lr' })
+    const Ea = face([x1, y0], [x1, y1]); K.wall(pale, Ea, [[0, 0], [Ea.L, 0], [Ea.L, D], [0, D]])
+    for (const l of [[[x1, y1], [x0, y1]], [[x0 + 0.62, y0], [x1, y0]]] as XY[][]) K.run(pale, l, [[0, D - 0.25], [0.16, D - 0.15], [0.16, D + 0.08], [0, D + 0.1]])
     // parapets: panelled slabs north and south, open to the steps on the east
     const para = (a: XY, b: XY, z = D + 1.05) => { const F = face(a, b); fb(pale, F, 0, F.L, D - 0.05, z, -0.3, 0, 'b'); fb(pale, F, 0, F.L, z - 0.02, z + 0.16, -0.38, 0.08, hi ? '' : 'b'); if (hi) { const n = Math.max(1, Math.round(F.L / 2.6)); for (let i = 0; i <= n; i++) { const s = Math.min(F.L - 0.2, Math.max(0.2, (F.L * i) / n)); fb(pale, F, s - 0.2, s + 0.2, D + 0.12, z - 0.02, -0.36, 0.06, 'tb') } } }
     para([x0, y1 - 0.32], [x0, 9.86]); para([x1, y1], [x0 + 0.02, y1]); para([x0 + 0.62, y0], [x1, y0]); para([x1, 9.1], [x1, y1 - 0.32], D + 1.05); para([x1, y0 + 0.32], [x1, -8.1], D + 1.05)

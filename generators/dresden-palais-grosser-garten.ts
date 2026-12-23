@@ -55,9 +55,10 @@ export function build(hi: boolean) {
     if (!hi) return
     const len = pts.slice(1).map((q: XY, i: number) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), tot = len.reduce((a: number, b: number) => a + b, 0)
     const at = (u: number): [XY, XY] => { let r = u * tot, i = 0; while (i < len.length - 1 && r > len[i]) { r -= len[i]; i++ } const a = pts[i], b = pts[i + 1], f = r / len[i]; return [[a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], [(b[0] - a[0]) / len[i], (b[1] - a[1]) / len[i]]] }
+    const bend = (i: number): XY => { const a = [0, 1].map((k) => (pts[i][k] - pts[i - 1][k]) / len[i - 1] + (pts[i + 1][k] - pts[i][k]) / len[i]), l = Math.hypot(a[0], a[1]); return [-a[1] / l, a[0] / l] } // square to the middle of the bend, so sharp ones do not fold over
     const n = beads ? beads * 2 : pts.length - 1, L: V3[] = [], C: V3[] = [], Q: V3[] = [], nl: V3[] = [], nc: V3[] = [], nr: V3[] = []
     for (let i = 0; i <= n; i++) {
-      const [c, t] = beads ? at(i / n) : [pts[i], at(Math.min(0.999, Math.max(0.001, len.slice(0, i).reduce((a: number, b: number) => a + b, 0) / tot)))[1]], k = beads ? (i % 2 ? 1 : 0.55) : i === 0 || i === n ? 0.5 : 1, m: XY = [-t[1], t[0]], h = (w / 2) * k
+      const [c, t] = beads ? at(i / n) : [pts[i], at(Math.min(0.999, Math.max(0.001, len.slice(0, i).reduce((a: number, b: number) => a + b, 0) / tot)))[1]], k = beads ? (i % 2 ? 1 : 0.55) : i === 0 || i === n ? 0.5 : 1, m = beads || i === 0 || i === n ? ([-t[1], t[0]] as XY) : bend(i), h = (w / 2) * k
       L.push(F.P(c[0] + m[0] * h, c[1] + m[1] * h, d0)); C.push(F.P(c[0], c[1], d0 + d * (beads ? (i % 2 ? 1 : 0.5) : i === 0 || i === n ? 0.2 : 1))); Q.push(F.P(c[0] - m[0] * h, c[1] - m[1] * h, d0))
       const nn = (g: number): V3 => { const a = m[0] * g, b = m[1] * g, e = 0.8, l = Math.hypot(a, b, e); return [(F.t[0] * a + F.o[0] * e) / l, (F.t[1] * a + F.o[1] * e) / l, b / l] }
       nl.push(nn(1)); nr.push(nn(-1)); nc.push(F.N)
@@ -73,6 +74,10 @@ export function build(hi: boolean) {
     const nn = (g: number): V3 => [F.t[0] * g * 0.75 + F.o[0] * 0.66, F.t[1] * g * 0.75 + F.o[1] * 0.66, 0], L = rows.map(([z, q]: XY) => F.P(s + q * w, z, d0)), C = rows.map(([z, q]: XY) => F.P(s, z, d0 + d * Math.min(1, 0.3 + q * 1.2))), Q = rows.map(([z, q]: XY) => F.P(s - q * w, z, d0)), nl = rows.map(() => nn(1)), nr = rows.map(() => nn(-1)), nc = rows.map((): V3 => F.N)
     strip(p, C, L, nc, nl); strip(p, Q, C, nr, nc)
   }
+  /** The same part, but what lies wholly behind the plane `d` of a face is left out: the backs of reliefs on a wall. */
+  const relief = (p: Part, F: Face, d = 0): Part => ({ tri: (a: V3, b: V3, c: V3, ua?: number[], ub?: number[], uc?: number[], n?: V3[]) => { if ([a, b, c].some((v: V3) => (v[0] - F.a[0]) * F.o[0] + (v[1] - F.a[1]) * F.o[1] > d + 1e-6)) p.tri(a, b, c, ua, ub, uc, n) } }) as unknown as Part
+  /** A baluster of a window parapet: two sides meeting in front, nothing towards the glass. */
+  const baluster = (F: Face, s: number, d: number) => lathe(relief(S, F, d - 0.03), ...P2(F, s, d), [[0.14, B1 + 0.1], [0.07, SO - 0.12]], 3, { top: false, ph: 0, rot: outA(F) })
   /** Carved in the wall's own stone; a few pieces are still black from the fire and the city air. */
   const carved = (few = 0.06) => (rnd() < few ? M : S)
   /** A bust on its foot in a round niche. */
@@ -85,7 +90,7 @@ export function build(hi: boolean) {
   const rod = (p0: Part, a: V3, b: V3, r0: number, r1: number) => { const v = Math.abs(b[2] - a[2]) > Math.hypot(b[0] - a[0], b[1] - a[1]), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u: V3 = v ? [1, 0, 0] : [-(b[1] - a[1]) / l, (b[0] - a[0]) / l, 0], w: V3 = v ? [0, 1, 0] : up, q = (p: V3, r: number, i: number): V3 => { const t = (2 * Math.PI * i) / 3 + 0.5, c = Math.cos(t) * r, e = Math.sin(t) * r; return [p[0] + u[0] * c + w[0] * e, p[1] + u[1] * c + w[1] * e, p[2] + u[2] * c + w[2] * e] }
     for (let i = 0; i < 3; i++) { const t = (2 * Math.PI * (i + 0.5)) / 3 + 0.5; poly(p0, [q(a, r0, i), q(a, r0, i + 1), q(b, r1, i + 1), q(b, r1, i)], [u[0] * Math.cos(t) + w[0] * Math.sin(t), u[1] * Math.cos(t) + w[1] * Math.sin(t), u[2] * Math.cos(t) + w[2] * Math.sin(t)]) } }
   /** The dentils under the main cornice: front and underside only. */
-  const dentils = (F: Face) => { const n = Math.round(F.L / 1.3), l = 0.7; for (let i = 0; i < n; i++) { const a = ((i + 0.28) * F.L) / n, b = ((i + 0.72) * F.L) / n, z0 = C0 - 0.05, z1 = C0 + 0.14, lo: V3 = [F.o[0] * l, F.o[1] * l, -l], P = [F.P(a, z0, 0.1), F.P(b, z0, 0.1), F.P(b, z0, 0.3), F.P(a, z0, 0.3), F.P(b, z1, 0.3), F.P(a, z1, 0.3)]; S.tri(P[0], P[1], P[2], undefined, undefined, undefined, [lo, lo, lo]); S.tri(P[0], P[2], P[3], undefined, undefined, undefined, [lo, lo, lo]); S.tri(P[3], P[2], P[4], undefined, undefined, undefined, [lo, lo, F.N]); S.tri(P[3], P[4], P[5], undefined, undefined, undefined, [lo, F.N, F.N]) } }
+  const dentils = (F: Face) => { const n = Math.round(F.L / 1.3), l = 0.7; for (let i = 0; i < n; i++) { const a = ((i + 0.28) * F.L) / n, b = ((i + 0.72) * F.L) / n, z0 = C0 - 0.05, z1 = C0 + 0.14, lo: V3 = [F.o[0] * l, F.o[1] * l, -l], P = [F.P(a, z0, 0.1), F.P(b, z0, 0.1), F.P(b, z0, 0.3), F.P(a, z0, 0.3), F.P(b, z1, 0.3), F.P(a, z1, 0.3)]; S.tri(P[0], P[1], P[2], undefined, undefined, undefined, [lo, lo, lo]); S.tri(P[0], P[2], P[3], undefined, undefined, undefined, [lo, lo, lo]); S.tri(P[3], P[2], P[4], undefined, undefined, undefined, [lo, lo, F.N]); S.tri(P[3], P[4], P[5], undefined, undefined, undefined, [lo, F.N, F.N]); for (const [s, g, u, v] of [[a, -1, 3, 5], [b, 1, 2, 4]]) poly(S, [F.P(s, z0, 0.1), P[u], P[v]], [F.t[0] * g, F.t[1] * g, 0]) } }
   /** Olive window bars before the glass: frame, mullions and transoms. */
   const bars = (F: Face, c: number, w: number, z0: number, z1: number, dep: number, trs: number[], muls: number[] = [0]) => {
     if (!hi) return
@@ -99,7 +104,7 @@ export function build(hi: boolean) {
 
   /** The ground floor's ashlar: courses with sunk joints, single stones replaced pale or left dark. `gaps` = [s0, s1, z0, z1] of openings. */
   const HD = hi ? 0 : 0.06
-  function ashlar(F: Face, s0: number, s1: number, z0: number, z1: number, gaps: number[][] = [], d = 0.1, base = 0, mitre = false) {
+  function ashlar(F: Face, s0: number, s1: number, z0: number, z1: number, gaps: number[][] = [], d = 0.1, base = 0, mitre = false, trim: XY = [0, 0]) {
     const n = Math.max(1, Math.round((z1 - z0) / (hi ? 0.8 : 0.9))), c = (z1 - z0) / n, j = 0.1, ph = rnd() * 9
     const tone = (s: number, z: number) => { const v = Math.sin(s * 0.9 + ph) + Math.sin(z * 1.4 - s * 0.35 + ph * 2) * 0.8 + (rnd() - 0.5) * 3.6; return v > 2.05 ? S : v < -1.5 ? M : H }
     if (!hi) { // a few single stones
@@ -111,7 +116,7 @@ export function build(hi: boolean) {
       let iv: XY[] = [[s0, s1]]
       for (const g of gaps) if (g[2] < h1 - 0.02 && g[3] > h0 + 0.02) iv = iv.flatMap(([p, q]: XY): XY[] => ([[p, Math.min(q, g[0])], [Math.max(p, g[1]), q]] as XY[]).filter((v: XY) => v[1] - v[0] > 0.12))
       for (const [p0, q0] of iv) {
-        const me = mitre && p0 === s0, mf = mitre && q0 === s1, p = me ? p0 - d : p0, q = mf ? q0 + d : q0, e = base + d, cut = [p]; let x = p + (k % 2 ? 0.5 : 0.95) * (0.7 + 0.5 * rnd()); while (x < q - 0.45) { cut.push(x); x += 0.9 + rnd() * 1.0 } cut.push(q)
+        const me = mitre && p0 === s0, mf = mitre && q0 === s1, e = base + d; let p = me ? p0 - d : p0, q = mf ? q0 + d : q0; const cut = [p]; let x = p + (k % 2 ? 0.5 : 0.95) * (0.7 + 0.5 * rnd()); while (x < q - 0.45) { cut.push(x); x += 0.9 + rnd() * 1.0 } cut.push(q); p = cut[0] += trim[0]; q = cut[cut.length - 1] -= trim[1]
         for (let i = 0; i < cut.length - 1; i++) { const t = tone(cut[i], h0); let m = i; while (m < cut.length - 2 && t === H && tone(cut[m + 1], h0) === H) m++; fpoly(t, F, [[cut[i], a], [cut[m + 1], a], [cut[m + 1], b], [cut[i], b]], e); i = m }
         const N = (u: number): V3 => [F.o[0] * 0.7, F.o[1] * 0.7, u * 0.7]
         strip(H, [F.P(p, b, e), F.P(q, b, e)], [F.P(p, h1 + j / 2, base), F.P(q, h1 + j / 2, base)], [N(1), N(1)], [N(1), N(1)]); if (k === 0 || base) strip(H, [F.P(p, a - 0.04, base), F.P(q, a - 0.04, base)], [F.P(p, a, e), F.P(q, a, e)], [N(-1), N(-1)], [N(-1), N(-1)])
@@ -125,20 +130,29 @@ export function build(hi: boolean) {
     for (let i = 0; i < n; i++) { // face and the two radial sides
       const g = 0.012, A = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180 + g, B = ((a0 + ((a1 - a0) * (i + 1)) / n) * Math.PI) / 180 - g, R1 = r1 * (i % 2 ? 0.93 : 1), v = rnd(), p = v < 0.18 ? M : v > 0.85 ? S : H, q = (r: number, a: number, e: number) => F.P(s + r * Math.cos(a), z + r * Math.sin(a), e)
       poly(p, [q(r0, A, d), q(R1, A, d), q(R1, B, d), q(r0, B, d)], F.N); poly(p, [q(R1, A, d), q(R1, A, 0), q(R1, B, 0), q(R1, B, d)], [F.t[0] * Math.cos((A + B) / 2), F.t[1] * Math.cos((A + B) / 2), Math.sin((A + B) / 2)])
+      poly(p, [q(r0, A, 0), q(r0, B, 0), q(r0, B, d), q(r0, A, d)], [-F.t[0] * Math.cos((A + B) / 2), -F.t[1] * Math.cos((A + B) / 2), -Math.sin((A + B) / 2)])
       for (const [a, k] of [[A, -1], [B, 1]]) poly(p, [q(r0, a, d), q(R1, a, d), q(R1, a, 0), q(r0, a, 0)], [-F.t[0] * Math.sin(a) * k, -F.t[1] * Math.sin(a) * k, Math.cos(a) * k])
     }
   }
   /** The ground floor wall behind everything. */
   const base = (F: Face, s0: number, s1: number, opens: Open[] = [], z0 = 0) => rectW(H, F, s0 - (hi ? 0 : HD), s1 + (hi ? 0 : HD), z0, hi ? B0 + 0.2 : B1 - 0.02, opens, HD)
   /** Stones of another tone let into a pilaster or a wall. */
-  const patch = (F: Face, s: number, w: number, z0: number, z1: number, d: number) => { const v = rnd(); if (v < 0.36) { const h = 0.55 + rnd() * 0.75, z = z0 + 0.1 + rnd() * (z1 - z0 - h - 0.2); fpoly(v < 0.07 ? M : H, F, rectShape(s, w, z, z + h), d + 0.06) } }
+  /** The front and sides of a pilaster, some with a stone of another tone let in flush. `odds` = the share that may have one. */
+  const shaft = (F: Face, s: number, w: number, z0: number, z1: number, p0: number, p1: number, d: number, odds = 1) => {
+    const col = (p: Part, a: number, b: number) => { const q = (i: number, z: number, k: number) => F.P(s + (i ? w : -w) / 2, z, k ? d : 0), nn = (i: number, k: number): V3 => { const t = i ? 0.6 : -0.6, o = k ? 1 : 0.4, l = Math.hypot(t, o); return [(F.t[0] * t + F.o[0] * o) / l, (F.t[1] * t + F.o[1] * o) / l, 0] }
+      for (const [i, k, u, v] of p === S && a === z0 && b === z1 ? [[0, 1, 1, 1], [0, 0, 0, 1], [1, 1, 1, 0]] : [[0, 1, 1, 1]]) { p.tri(q(i, a, k), q(u, a, v), q(u, b, v), undefined, undefined, undefined, [nn(i, k), nn(u, v), nn(u, v)]); p.tri(q(i, a, k), q(u, b, v), q(i, b, k), undefined, undefined, undefined, [nn(i, k), nn(u, v), nn(i, k)]) } }
+    const v = odds < 1 && rnd() >= odds ? 1 : rnd()
+    if (v >= 0.36) { col(S, z0, z1); return }
+    const h = 0.55 + rnd() * 0.75, z = p0 + 0.1 + rnd() * (p1 - p0 - h - 0.2)
+    fbox(S, F, s - w / 2, s + w / 2, z0, z1, 0, d, 'fktb'); col(S, z0, z); col(v < 0.07 ? M : H, z, z + h); col(S, z + h, z1)
+  }
   const pil = (F: Face, s: number, w = 0.55, d = 0.16) => {
     if (!hi) return
-    fbox(S, F, s - w / 2, s + w / 2, SO, CA - 0.4, 0, d, 'ktb'); patch(F, s, w, SO, CA - 0.4, d); fbox(S, F, s - w / 2 - 0.1, s + w / 2 + 0.1, CA - 0.4, CA, 0, d + 0.12, 'k')
+    shaft(F, s, w, SO, CA - 0.4, SO, CA - 0.4, d); fbox(S, F, s - w / 2 - 0.1, s + w / 2 + 0.1, CA - 0.4, CA, 0, d + 0.12, 'k')
   }
   /** The upper walls' sill zone, frieze and mezzanine strips shared by all fronts. */
   const frieze = (F: Face, s0: number, s1: number, d = 0) => { if (hi) { const n = Math.round((s1 - s0) / 1.5); for (let i = 0; i < n; i++) rosette(S, F, s0 + ((i + 0.5) * (s1 - s0)) / n, (FR + C0) / 2 - 0.02, 0.19, 0.16 + d, 5) } }
-  const mpil = (F: Face, s: number, w = 0.5) => { if (hi) { fbox(S, F, s - w / 2, s + w / 2, C1 - 0.05, E0 + 0.05, 0, 0.12, 'ktb'); if (rnd() < 0.7) patch(F, s, w, C1, E0, 0.12) } }
+  const mpil = (F: Face, s: number, w = 0.5) => { if (hi) { shaft(F, s, w, C1 - 0.05, E0 + 0.05, C1, E0, 0.12, 0.7) } }
   const pane = (F: Face, s: number, w: number) => { if (hi) { ribbon(S, F, [[s - w / 2 + 0.08, M1 + 0.36], [s, M1 + 0.24], [s + w / 2 - 0.08, M1 + 0.36]], 0.24, 0.1, 0, 0.09); bars(F, s, w, M0, M1, 0.35, [15.6]) } }
 
   /** One wing front, the motif all twelve share: an arched window between two straight ones, coupled pilasters at the ends. */
@@ -149,7 +163,7 @@ export function build(hi: boolean) {
       base(F, 0, L, [slot(c, 1.25, G0, 3.05, M, 0.5)])
       ashlar(F, 0, L, G0 + 0.45, B0, [[c - 1.12, c + 1.12, 0, 5.05], [c - 0.45, c + 0.45, 4, B0]], 0.1, 0, true)
       if (hi) {
-        fbox(S, F, c - 1.0, c - 0.62, G0, 3.05, 0, 0.16, 'kb'); fbox(S, F, c + 0.62, c + 1.0, G0, 3.05, 0, 0.16, 'kb'); fbox(S, F, c - 1.0, c + 1.0, 3.05, 3.75, 0, 0.18, 'k')
+        fbox(S, F, c - 1.0, c - 0.62, G0, 3.05, 0, 0.16, 'kbt'); fbox(S, F, c + 0.62, c + 1.0, G0, 3.05, 0, 0.16, 'kbt'); fbox(S, F, c - 1.0, c + 1.0, 3.05, 3.75, 0, 0.18, 'k')
         for (const q of [0.31, -0.31]) for (const z of [0.75, 1.6, 2.4]) fbox(M, F, c + q - 0.2, c + q + 0.2, z - 0.28, z + 0.28, -0.5, -0.42, 'kbl')
         fpoly(D, F, rectShape(c, 0.04, G0, 3.05), -0.43)
         wedges(F, c, 3.6, 1.28, 2.75, 5, 0.17, 12, 168)
@@ -163,7 +177,7 @@ export function build(hi: boolean) {
       for (const g of [-1, 1]) {
         const s = c + g * w2
         if (hi) {
-          for (const i of [-1.5, -0.5, 0.5, 1.5]) for (const e of [-1, 1]) { const a = s + i * 0.42, b = a + e * 0.9; const q0 = Math.max(s - gw / 2, Math.min(s + gw / 2, a)), q1 = Math.max(s - gw / 2, Math.min(s + gw / 2, b)); if (Math.abs(q1 - q0) < 0.15) continue; const f = (u: number) => 1.4 + ((u - a) / (b - a)) * 2.6; thin(D, F, [q0, f(q0)], [q1, f(q1)], 0.075, e > 0 ? 0.02 : 0.05) } // the basket grille
+          for (const i of [-1.5, -0.5, 0.5, 1.5]) for (const e of [-1, 1]) { const a = s + i * 0.42, b = a + e * 0.9; const q0 = Math.max(s - gw / 2, Math.min(s + gw / 2, a)), q1 = Math.max(s - gw / 2, Math.min(s + gw / 2, b)); if (Math.abs(q1 - q0) < 0.15) continue; const f = (u: number) => 1.4 + ((u - a) / (b - a)) * 2.6; thin(D, F, [q0, f(q0)], [q1, f(q1)], 0.075, e > 0 ? 0.04 : 0.07) } // the basket grille
           fbox(D, F, s - gw / 2, s + gw / 2, 3.98, 4.08, -0.06, 0.04, 'k'); fbox(D, F, s - gw / 2, s + gw / 2, 1.33, 1.42, -0.06, 0.04, 'k')
           for (let i = 0; i < 3; i++) { const p = P2(F, s + (i - 1) * 0.42, 0.02); lathe(S, ...p, [[0.13, 0.62], [0.06, 1.2]], 4, { top: false }) }
           fbox(S, F, s - 0.85, s + 0.85, 1.2, 1.35, 0, 0.16, 'k'); fbox(H, F, s - 0.85, s + 0.85, 0.3, 0.62, 0, 0.16, 'kb')
@@ -171,12 +185,12 @@ export function build(hi: boolean) {
           wedges(F, s, 4.1, 0.78, 1.18, 5, 0.16)
         } else fpoly(S, F, archShape(s, 1.5, 4.15, 4.3, 4), 0.12)
       }
-      if (hi) { fbox(H, F, c - 0.42, c + 0.42, G0, 1.35, -0.4, 0.22, 'b'); statue(S, ...P2(F, c, -0.08), 1.35, 2.15, outA(F)); wedges(F, c, 3.9, 0.6, 1.75, 5, 0.17, 25, 155); fbox(M, F, c - 0.24, c + 0.24, 4.7, 5.9, 0, 0.3, 'k') }
+      if (hi) { fbox(H, F, c - 0.42, c + 0.42, G0, 1.35, -0.4, 0.22, 'b'); statue(S, ...P2(F, c, -0.08), 1.35, 2.15, outA(F)); wedges(F, c, 3.9, 0.6, 1.75, 5, 0.22, 25, 155); fbox(M, F, c - 0.24, c + 0.24, 4.7, 5.9, 0, 0.3, 'k') }
       else { const p = P2(F, c, 0.2); lathe(S, ...p, [[0.42, G0], [0.4, 1.35], [0.27, 1.36], [0.31, 2.8], [0.12, 3.1], [0.16, 3.3], [0, 3.5]], 6) }
     } else {
-      base(F, 0, L); if (hi) { ashlar(F, 0, L, 2.4, B0, [[c - 0.45, c + 0.45, 4.5, B0]], 0.1, 0, true); extrude(M, F, [[c - 0.24, 4.9], [c + 0.24, 4.9], [c + 0.4, B0 - 0.02], [c - 0.4, B0 - 0.02]], 0, 0.3, { back: false }) }
+      base(F, 0, L); if (hi) { ashlar(F, 0, L, B0 - (5 * (B0 - G0 - 0.45)) / 7, B0, [[c - 0.45, c + 0.45, 4.5, B0]], 0.1, 0, true) /* courses level with the wing's end */; extrude(M, F, [[c - 0.24, 4.9], [c + 0.24, 4.9], [c + 0.4, B0 - 0.02], [c - 0.4, B0 - 0.02]], 0, 0.3, { back: false }) }
     }
-    if (kind !== 'court') fbox(H, F, hi ? 0 : -HD, hi ? L : L + HD, 0, G0 + 0.45, 0, 0.2, kind === 'end' ? 'kblr' : 'kblr')
+    if (kind !== 'court') { const l = Math.abs(F.a[0]) + Math.abs(F.a[1]) > WO + WY - 0.1, r = Math.abs(F.b[0]) + Math.abs(F.b[1]) > WO + WY - 0.1; fbox(H, F, hi ? (l ? -0.2 : 0) : -HD, hi ? (r ? L + 0.2 : L) : L + HD, 0, G0 + 0.45, 0, 0.2, !hi ? 'kblr' : l ? 'kbl' : 'kbr') } // round the corner of the wing
     if (kind === 'end' && hi) fbox(M, F, c - 0.62, c + 0.62, 0, G0 + 0.02, 0, 0.36, 'kb') // the door sill
     // --- main floor
     const sill = hi ? B1 + 0.35 : SO
@@ -184,9 +198,9 @@ export function build(hi: boolean) {
     for (const g of [-1, 1]) { for (const o of [3.55, 4.68]) pil(F, c + g * o); }
     if (hi) {
       // the pedestal zone, open before the arched window
-      for (const g of [-1, 1]) { const a = g < 0 ? 0 : c + 0.83, b = g < 0 ? c - 0.83 : L; const m = (e: number): XY => (g < 0 ? [a - e, b] : [a, b + e]); fbox(S, F, ...m(0.1), B1, SO - 0.1, 0, 0.1, 'kblr'); fbox(S, F, ...m(0.26), SO - 0.12, SO, 0, 0.26, g < 0 ? 'kl' : 'kr'); fbox(S, F, c + g * 1.08 - 0.25, c + g * 1.08 + 0.25, B1, SO, 0, 0.24, 'ktb'); for (const o of [3.55, 4.68]) fbox(S, F, c + g * o - 0.36, c + g * o + 0.36, B1, SO, 0, 0.24, 'ktb'); if (kind !== 'court') swag(S, F, c + g * w2 - 0.5, c + g * w2 + 0.5, 7.75, 0.28, 0.24, 0.12, 0.1) }
-      for (let i = 0; i < 4; i++) lathe(S, ...P2(F, c + (i - 1.5) * 0.38, -0.02), [[0.125, B1 + 0.1], [0.06, SO - 0.12]], 4, { top: false, rot: 0.785 })
-      fbox(S, F, c - 0.83, c + 0.83, SO - 0.14, SO, -0.2, 0.16); fbox(S, F, c - 0.83, c + 0.83, B1 - 0.1, B1 + 0.12, -0.45, 0.1, 'kb')
+      for (const g of [-1, 1]) { const a = g < 0 ? 0 : c + 0.83, b = g < 0 ? c - 0.83 : L; const m = (e: number): XY => (g < 0 ? [a - e, b] : [a, b + e]); fbox(S, F, ...m(0.1), B1, SO - 0.1, 0, 0.1, 'kblrt'); fbox(S, F, ...m(0.26), SO - 0.12, SO, 0, 0.26, g < 0 ? 'kl' : 'kr'); fbox(S, F, c + g * 1.08 - 0.25, c + g * 1.08 + 0.25, B1, SO, 0, 0.24, 'ktb'); for (const o of [3.55, 4.68]) fbox(S, F, c + g * o - 0.36, c + g * o + 0.36, B1, SO, 0, 0.24, 'ktb'); if (kind !== 'court') swag(S, F, c + g * w2 - 0.5, c + g * w2 + 0.5, 7.75, 0.28, 0.24, 0.12, 0.1) }
+      for (let i = 0; i < 4; i++) baluster(F, c + (i - 1.5) * 0.38, -0.02)
+      fbox(S, F, c - 0.83, c + 0.83, SO - 0.14, SO, -0.2, 0.16, 'klr'); fbox(S, F, c - 0.83, c + 0.83, B1 - 0.1, B1 + 0.12, -0.45, 0.1, 'kblrf')
       bars(F, c - w2, ww, SO, HE, 0.35, [9.95, 9.0]); bars(F, c + w2, ww, SO, HE, 0.35, [9.95, 9.0]); bars(F, c, 1.66, SO, 11.55, 0.45, [10.6, 9.75, 8.9], [-0.27, 0.27])
       // garlands: down the arched window from its mask, in the pilaster pairs, festoons over the straight windows
       const K = S
@@ -196,8 +210,8 @@ export function build(hi: boolean) {
         ribbon(carved(0.08), F, [[c + g * w2 - 0.56, 11.45], [c + g * w2 - 0.5, 12.18], [c + g * w2, 11.93], [c + g * w2 + 0.5, 12.18], [c + g * w2 + 0.56, 11.45]], 0.24, 0.13); drop(S, F, c + g * w2, 11.35, 12.05, 0.3, 0.15, 0, 1)
         if (kind !== 'court' || g > 0) { drop(carved(), F, c + g * 4.115, 8.5, 10.8, 0.36, 0.14); drop(carved(), F, c + g * 4.115, 11.3, 12.5, 0.32, 0.13) }
       }
-      lmp(D, F, c, 0.22, 12.3, 0.24, 0.26, 0.4); lmp(D, F, c, 0.12, 12.55, 0.4, 0.2, 0.2, 5)
-      fbox(S, F, 0, L, CA, FR, 0, 0.1, 'klrb'); if (kind !== 'court') frieze(F, 0.1, L - 0.1)
+      lmp(relief(D, F), F, c, 0.22, 12.3, 0.24, 0.26, 0.4); lmp(relief(D, F), F, c, 0.12, 12.55, 0.4, 0.2, 0.2, 5)
+      fbox(S, F, -0.1, L + 0.1, CA, FR, 0, 0.1, 'klr'); if (kind !== 'court') frieze(F, 0.1, L - 0.1)
       dentils(F)
       // --- mezzanine
       rectW(S, F, 0, L, C0, E1, [slot(c - w2, 1.3, M0, M1), slot(c + w2, 1.3, M0, M1), roundel(F, c, 15.45, 0.86)])
@@ -222,17 +236,17 @@ export function build(hi: boolean) {
     for (const s of [c - 6.75, c - 5.6, c - P / 2, c + P / 2, c + 5.6, c + 6.75]) pil(F, s, 0.55)
     if (hi) {
       const e = [0, ...cs.flatMap((s: number) => [s - 1.3, s + 1.3]), L]
-      for (let i = 0; i < 8; i += 2) { fbox(S, F, e[i], e[i + 1], B1, SO - 0.1, 0, 0.1, 'kblr'); fbox(S, F, e[i], e[i + 1], SO - 0.12, SO, 0, 0.26, 'k') }
+      for (let i = 0; i < 8; i += 2) { fbox(S, F, e[i], e[i + 1], B1, SO - 0.1, 0, 0.1, 'kblrt'); fbox(S, F, e[i], e[i + 1], SO - 0.12, SO, 0, 0.26, 'k') }
       for (const s of cs) {
-        for (let i = 0; i < 5; i++) lathe(S, ...P2(F, s + (i - 2) * 0.47, -0.02), [[0.125, B1 + 0.1], [0.06, SO - 0.12]], 4, { top: false, rot: 0.785 })
-        fbox(S, F, s - 1.3, s + 1.3, SO - 0.14, SO, -0.2, 0.16); fbox(S, F, s - 1.3, s + 1.3, B1 - 0.1, B1 + 0.12, -0.45, 0.1, 'kb')
+        for (let i = 0; i < 5; i++) baluster(F, s + (i - 2) * 0.47, -0.02)
+        fbox(S, F, s - 1.3, s + 1.3, SO - 0.14, SO, -0.2, 0.16, 'klr'); fbox(S, F, s - 1.3, s + 1.3, B1 - 0.1, B1 + 0.12, -0.45, 0.1, 'kblr')
         bars(F, s, 2.6, SO, 11.5, 0.45, [10.75, 9.85, 8.95], [-0.45, 0.45])
         const o = win(s).shape.slice(2); ribbon(S, F, o.filter((_: XY, i: number) => i % 2 === 0).map(([a, z]: XY): XY => [s + (a - s) * 1.12, z + 0.14]), 0.3, 0.12)
         for (const g of [-1, 1]) { swag(S, F, s + g * 0.25, s + g * 1.35, 12.45, 0.18, 0.3, 0.14); fbox(S, F, s + g * 1.42 - 0.12, s + g * 1.42 + 0.12, SO, HE - 0.1, 0, 0.09, 'kb') }
         fbox(S, F, s - 0.2, s + 0.2, 11.75, CA, 0, 0.26, 'k')
       }
       for (const g of [-1, 1]) { drop(S, F, c + g * 6.17, 8.5, 10.8, 0.32, 0.14); drop(S, F, c + g * 6.17, 11.3, 12.5, 0.3, 0.13) }
-      fbox(S, F, 0, L, CA, FR, 0, 0.1, 'klrb'); frieze(F, 0.1, L - 0.1); dentils(F)
+      fbox(S, F, 0, L, CA, FR, 0, 0.1, 'kt'); frieze(F, 0.1, L - 0.1); dentils(F)
       rectW(S, F, 0, L, C0, E1, [slot(cs[0], 1.4, M0, M1), slot(cs[2], 1.4, M0, M1), roundel(F, c, 15.45, 0.86)])
       for (const g of [-1, 1]) { pane(F, c + g * P, 1.4); for (const o of [1.75, 5.65, 6.75]) mpil(F, c + g * o); drop(carved(0.08), F, c + g * 6.2, 14.4, 16.2, 0.34, 0.14); drop(S, F, c + g * 1.15, 14.5, 16.35, 0.3, 0.14); swag(S, F, c + g * 0.15, c + g * 1.1, 16.6, 0.12, 0.24, 0.14) }
       bust(F, c, 14.62, 1.12, -0.08, D)
@@ -248,8 +262,8 @@ export function build(hi: boolean) {
       vase(...P2(F, c + g * 6.6, -0.1), 17.3, 2.0)
     }
     if (hi) { // the oval monogram under its crown among reclining figures
-      lmp(M, F, c, 0.14, 18.45, 0.62, 0.26, 0.72, 6, 4); ribbon(D, F, [[c - 0.62, 19.05], [c - 0.3, 19.28], [c, 19.36], [c + 0.3, 19.28], [c + 0.62, 19.05]], 0.34, 0.3, 0, 0.02)
-      for (const g of [-1, 1]) for (const [s, z, k] of [[1.3, 18.25, 1.0], [2.35, 18.0, 0.85], [3.35, 17.78, 0.68], [4.4, 17.55, 0.42]]) { const p = k > 0.8 ? D : M; lmp(p, F, c + g * s, 0.12, z - 0.15 * k, 0.36 * k, 0.26, 0.58 * k, 5); lmp(p, F, c + g * (s - 0.12), 0.18, z + 0.55 * k, 0.17, 0.2, 0.2, 5); limb(p, F.P(c + g * (s + 0.1), z - 0.35 * k, 0.16), F.P(c + g * (s + 0.95 * k), z - 0.55 * k, 0.14), 0.18 * k, 0.1, 3) }
+      lmp(relief(M, F, 0.02), F, c, 0.14, 18.45, 0.62, 0.26, 0.72, 6, 4); ribbon(D, F, [[c - 0.62, 19.05], [c - 0.3, 19.28], [c, 19.36], [c + 0.3, 19.28], [c + 0.62, 19.05]], 0.34, 0.3, 0, 0.02)
+      for (const g of [-1, 1]) for (const [s, z, k] of [[1.3, 18.25, 1.0], [2.35, 18.0, 0.85], [3.35, 17.78, 0.68], [4.4, 17.55, 0.42]]) { const p = relief(k > 0.8 ? D : M, F, 0.02); lmp(p, F, c + g * s, 0.12, z - 0.15 * k, 0.36 * k, 0.26, 0.58 * k, 5); lmp(p, F, c + g * (s - 0.12), 0.18, z + 0.55 * k, 0.17, 0.2, 0.2, 5); limb(p, F.P(c + g * (s + 0.1), z - 0.35 * k, 0.16), F.P(c + g * (s + 0.95 * k), z - 0.55 * k, 0.14), 0.18 * k, 0.1, 3) }
     } else fpoly(D, F, [[c - 4.2, z0 + 0.12], [c + 4.2, z0 + 0.12], [c + 1.6, 18.5], [c, 19.45], [c - 1.6, 18.5]], 0.09)
     fbox(S, F, c - 0.42, c + 0.42, za + 0.1, za + 0.75, -0.75, 0.2, 'b'); figure(S, F, c, -0.32, za + 0.75, 2.5)
   }
@@ -299,7 +313,7 @@ export function build(hi: boolean) {
       for (let i = 1; i < 6; i++) { const a = (Math.PI * i) / 6; thin(D, F, [c + 0.35 * Math.cos(a), 3.65 + 0.35 * Math.sin(a)], [c + 1.28 * Math.cos(a), 3.65 + 1.28 * Math.sin(a)], 0.08, -0.5) }
       ribbon(D, F, Array.from({ length: 7 }, (_: unknown, i: number): XY => [c + 0.75 * Math.cos((Math.PI * i) / 6), 3.65 + 0.75 * Math.sin((Math.PI * i) / 6)]), 0.12, 0.05, 0, -0.52)
       archBand(H, F, c, 2.6, 3.65, 0.2, 0.12, { n: 8 }); for (const g of [-1, 1]) { fbox(H, F, c + g * 1.4 - 0.1, c + g * 1.4 + 0.1, G0, 3.65, 0, 0.12, 'kb'); swag(H, F, c + g * 0.4, c + g * 1.4, 6.1, 0.35, 0.36, 0.16) }
-      lmp(S, F, c, 0.3, 5.65, 0.4, 0.32, 0.52, 8); lmp(S, F, c, 0.15, 5.95, 0.62, 0.25, 0.26, 7); lmp(S, F, c, 0.5, 5.6, 0.12, 0.2, 0.14, 5); for (const g of [-1, 1]) lmp(S, F, c + g * 0.42, 0.25, 6.0, 0.16, 0.2, 0.26, 5)
+      lmp(relief(S, F), F, c, 0.3, 5.65, 0.4, 0.32, 0.52, 8); lmp(relief(S, F), F, c, 0.15, 5.95, 0.62, 0.25, 0.26, 7); lmp(S, F, c, 0.5, 5.6, 0.12, 0.2, 0.14, 5); for (const g of [-1, 1]) lmp(relief(S, F), F, c + g * 0.42, 0.25, 6.0, 0.16, 0.2, 0.26, 5)
     } else { fpoly(M, F, rectShape(c, 2.6, G0, 3.55), 0.2); lathe(S, ...P2(F, c, 0.25), [[0, 5.1], [0.5, 5.6], [0.6, 6.0], [0, 6.4]], 6) }
     // the coupled columns in two storeys and what they carry
     for (const g of [-1, 1]) {
@@ -339,15 +353,15 @@ export function build(hi: boolean) {
       if (hi) {
         statue(S, ...P2(F, c + g * nx, -0.1), SO + 0.05, 2.05, outA(F)); archBand(S, F, c + g * nx, 1.05, 10.25, 0.1, 0.07); fbox(S, F, c + g * nx - 0.55, c + g * nx + 0.55, 11.45, 12.5, 0, 0.09, 'k'); swag(S, F, c + g * nx - 0.48, c + g * nx + 0.48, 12.35, 0.45, 0.34, 0.12, 0.09); for (const e of [-0.38, 0.38]) drop(S, F, c + g * nx + e, 11.6, 12.35, 0.2, 0.1, 0.09, 1)
         swag(S, F, c + g * nx - 0.45, c + g * nx + 0.45, 7.75, 0.25, 0.24, 0.12, 0.1); swag(S, F, c + g * nx - 0.5, c + g * nx + 0.5, 11.3, 0.12, 0.34, 0.1)
-        const a = g < 0 ? 0 : c + 1.33, b = g < 0 ? c - 1.33 : L; fbox(S, F, a, b, B1, SO - 0.1, 0, 0.1, 'kblr'); fbox(S, F, a, b, SO - 0.12, SO, 0, 0.2, 'k'); fbox(S, F, c + g * 5.1 - 0.4, c + g * 5.1 + 0.4, B1, SO, 0, 0.24, 'kb')
+        const a = g < 0 ? 0 : c + 1.33, b = g < 0 ? c - 1.33 : L; fbox(S, F, a, b, B1, SO - 0.1, 0, 0.1, 'kblrt'); fbox(S, F, a, b, SO - 0.12, SO, 0, 0.2, 'k'); fbox(S, F, c + g * 5.1 - 0.4, c + g * 5.1 + 0.4, B1, SO, 0, 0.24, 'kb')
         swag(S, F, c + g * 0.3, c + g * 1.35, 12.6, 0.32, 0.3, 0.16); drop(S, F, c + g * 1.18, 11.7, 12.6, 0.24, 0.14, 0, 1)
       } else lathe(S, ...P2(F, c + g * nx, 0.12), [[0.24, SO + 0.1], [0.28, SO + 1.35], [0.12, SO + 1.65], [0.14, SO + 1.85], [0, SO + 2.05]], 5, { sy: 0.6, rot: outA(F) + Math.PI / 2 })
     }
     if (hi) {
       archBand(S, F, c, 2.65, 10.65, 0.2, 0.12, { n: 8 }); bars(F, c, 2.65, SO, 11.9, 0.5, [10.65, 9.75, 8.9], [-0.45, 0.45])
-      for (let i = 0; i < 6; i++) lathe(S, ...P2(F, c + (i - 2.5) * 0.4, 0.05), [[0.125, B1 + 0.1], [0.06, SO - 0.12]], 4, { top: false, rot: 0.785 }); fbox(S, F, c - 1.36, c + 1.36, SO - 0.14, SO, -0.15, 0.24); fbox(S, F, c - 1.36, c + 1.36, B1 - 0.1, B1 + 0.12, -0.5, 0.24, 'kb')
-      lmp(D, F, c, 0.25, 12.35, 0.3, 0.28, 0.42); lmp(D, F, c, 0.12, 12.6, 0.42, 0.2, 0.2, 5)
-      fbox(S, F, 0, L, CA, FR, 0, 0.1, 'klrb'); frieze(F, 0.1, c - 3.45); frieze(F, c - 1.3, c + 1.3); frieze(F, c + 3.45, L - 0.1); dentils(F)
+      for (let i = 0; i < 6; i++) baluster(F, c + (i - 2.5) * 0.4, 0.05); fbox(S, F, c - 1.36, c + 1.36, SO - 0.14, SO, -0.15, 0.24); fbox(S, F, c - 1.36, c + 1.36, B1 - 0.1, B1 + 0.12, -0.5, 0.24, 'kb')
+      lmp(relief(D, F), F, c, 0.25, 12.35, 0.3, 0.28, 0.42); lmp(relief(D, F), F, c, 0.12, 12.6, 0.42, 0.2, 0.2, 5)
+      fbox(S, F, 0, L, CA, FR, 0, 0.1, 'k'); frieze(F, 0.1, c - 3.45); frieze(F, c - 1.3, c + 1.3); frieze(F, c + 3.45, L - 0.1); dentils(F)
       rectW(S, F, 0, L, C0, E1, [slot(c - nx, 1.1, M0, 15.95), slot(c + nx, 1.1, M0, 15.95), roundel(F, c, 15.45, 0.86)])
       for (const g of [-1, 1]) { pane(F, c + g * nx, 1.1); mpil(F, c + g * 5.1, 0.6); drop(S, F, c + g * 1.18, 14.5, 16.3, 0.32, 0.15); swag(S, F, c + g * 0.12, c + g * 1.1, 16.58, 0.1, 0.24, 0.15) }
       bust(F, c, 14.62, 1.12, -0.08, M)
@@ -359,12 +373,12 @@ export function build(hi: boolean) {
     extrude(S, F, [...out, [c - a - 0.26, z0], ...[...inn].reverse(), [c + a + 0.26, z0]], 0, 0.55, { back: false })
     { const o = arc(0.4), nn = o.map((_: XY, i: number): V3 => { const t = th - (2 * th * i) / n; return [F.t[0] * Math.sin(t), F.t[1] * Math.sin(t), Math.cos(t)] }), P = (d: number) => o.map(([s, z]: XY) => F.P(s, z, d)); strip(R, P(0.56), P(depth), nn, nn); const f = o.map((): V3 => F.N); strip(R, arc(0.36).map(([s, z]: XY) => F.P(s, z, 0.56)), P(0.56), f, f); for (const e of [0, n]) poly(R, [F.P(o[e][0], o[e][1], 0.56), F.P(o[e][0], o[e][1], depth), F.P(o[e][0], 17.3, depth), F.P(o[e][0], 17.3, 0.56)], [F.t[0] * (e ? -1 : 1), F.t[1] * (e ? -1 : 1), 0]) }
     if (hi) { // arms and trophies, half of them black with age
-      lmp(S, F, c, 0.14, 18.25, 0.62, 0.3, 0.78, 7, 4); ribbon(D, F, [[c - 0.8, 18.9], [c - 0.4, 19.08], [c, 19.14], [c + 0.4, 19.08], [c + 0.8, 18.9]], 0.36, 0.34, 0, 0.02)
-      for (const g of [-1, 1]) for (const [s, z, k, d] of [[1.15, 18.25, 1.0, 1], [1.95, 18.05, 0.95, 0], [2.7, 17.9, 0.72, 1], [3.45, 17.62, 0.45, 0]]) { const p = d === (g > 0 ? 1 : 0) || k > 0.95 ? D : M; lmp(p, F, c + g * s, 0.14, z - 0.2 * k, 0.34 * k, 0.3, 0.6 * k, 5); lmp(p, F, c + g * (s + 0.08), 0.24, z + 0.5 * k, 0.17, 0.2, 0.2, 5); limb(p, F.P(c + g * (s - 0.05), z + 0.2 * k, 0.24), F.P(c + g * (s - 0.6 * k), z + 0.45 * k, 0.2), 0.1, 0.07, 3); limb(p, F.P(c + g * s, z - 0.4 * k, 0.2), F.P(c + g * (s + 0.75 * k), z - 0.55 * k, 0.16), 0.16 * k, 0.1, 3) }
+      lmp(relief(S, F, 0.02), F, c, 0.14, 18.25, 0.62, 0.3, 0.78, 7, 4); ribbon(D, F, [[c - 0.8, 18.9], [c - 0.4, 19.08], [c, 19.14], [c + 0.4, 19.08], [c + 0.8, 18.9]], 0.36, 0.34, 0, 0.02)
+      for (const g of [-1, 1]) for (const [s, z, k, d] of [[1.15, 18.25, 1.0, 1], [1.95, 18.05, 0.95, 0], [2.7, 17.9, 0.72, 1], [3.45, 17.62, 0.45, 0]]) { const p = relief(d === (g > 0 ? 1 : 0) || k > 0.95 ? D : M, F, 0.02); lmp(p, F, c + g * s, 0.14, z - 0.2 * k, 0.34 * k, 0.3, 0.6 * k, 5); lmp(p, F, c + g * (s + 0.08), 0.24, z + 0.5 * k, 0.17, 0.2, 0.2, 5); limb(p, F.P(c + g * (s - 0.05), z + 0.2 * k, 0.24), F.P(c + g * (s - 0.6 * k), z + 0.45 * k, 0.2), 0.1, 0.07, 3); limb(p, F.P(c + g * s, z - 0.4 * k, 0.2), F.P(c + g * (s + 0.75 * k), z - 0.55 * k, 0.16), 0.16 * k, 0.1, 3) }
     } else fpoly(D, F, [[c - 3.3, z0 + 0.12], [c + 3.3, z0 + 0.12], [c + 2, 18.55], [c, 19.0], [c - 2, 18.55]], 0.09)
     const zt = z0 + rise + 0.36; fbox(M, F, c - 0.5, c + 0.5, zt - 0.15, zt + 0.32, -0.6, 0.35, 'b'); figure(M, F, c, -0.12, zt + 0.32, 2.55)
     for (const g of [-1, 1]) vase(...P2(F, c + g * 5.1, 0.02), 17.3, 1.95)
-    cap(R, rng(F, -0.55, L + 0.55, -4.0, 0.55), 17.3)
+    cap(R, rng(F, -0.1, L + 0.1, -4.0, 0.1), 17.3)
   }
   function rng(F: Face, s0: number, s1: number, d0: number, d1: number): XY[] { return [P2(F, s0, d0), P2(F, s1, d0), P2(F, s1, d1), P2(F, s0, d1)] }
   /** The face standing at right angles on F at s: its s runs out of the wall, its outside looks along F. */
@@ -383,7 +397,7 @@ export function build(hi: boolean) {
       const bot = (u: number): V3 => at(u, 0)
       for (let i = 0; i < n; i++) { const a = u0 + f * i, b = a + f, z = za + r * (i + 1); poly(hi ? H : M, [bot(a), bot(b), at(b, z), at(a, z), ...(i ? [at(a, z - r)] : [])], o) }
       void T
-      if (hi) { const lo = 0.42, hiB = 0.14, e = 0.07, q = (u: number, z: number): V3 => { const v = at(u, z); return [v[0] + o[0] * e, v[1] + o[1] * e, v[2]] }, k = (zb - za) / (u1 - u0), zz = (u: number) => za + (u - u0) * k; const A = [q(u0, Math.max(0, zz(u0) - lo)), q(u1, zz(u1) - lo), q(u1, zz(u1) - hiB), q(u0, zz(u0) - hiB + 0.12)]; poly(M, A, o); poly(M, [at(u0, zz(u0) - hiB + 0.12), at(u1, zz(u1) - hiB), A[2], A[3]], up) }
+      if (hi) { const lo = 0.42, hiB = 0.14, e = 0.07, q = (u: number, z: number): V3 => { const v = at(u, z); return [v[0] + o[0] * e, v[1] + o[1] * e, v[2]] }, k = (zb - za) / (u1 - u0), zz = (u: number) => za + (u - u0) * k; const A = [q(u0, Math.max(0, zz(u0) - lo)), q(u1, zz(u1) - lo), q(u1, zz(u1) - hiB), q(u0, zz(u0) - hiB + 0.12)]; poly(M, A, o); { const g = at(u0, 0), h = at(u1, 0); poly(M, [at(u0, Math.max(0, zz(u0) - lo)), A[0], A[3], at(u0, zz(u0) - hiB + 0.12)], [g[0] - h[0], g[1] - h[1], 0]) } poly(M, [at(u0, zz(u0) - hiB + 0.12), at(u1, zz(u1) - hiB), A[2], A[3]], up) }
     }
     const steps = (at: (u: number, v: number, z: number) => [number, number, number], u0: number, u1: number, v0: number, v1: number, za: number, zb: number, back: V3) => {
       const f = (u1 - u0) / n, r = (zb - za) / n
@@ -397,7 +411,7 @@ export function build(hi: boolean) {
     const LF = sg * m > 0 ? (sg > 0 ? face([XB, Y0], [WI, Y0]) : face([-XB, -Y0], [-WI, -Y0])) : sg > 0 ? face([-WI, Y0], [-XB, Y0]) : face([WI, -Y0], [XB, -Y0])
     if (hi) fpoly(H, LF, [[0, 0], [LF.L, 0], [LF.L, Z[1]], [0, Z[1]]])
     else flat(M, [[XB, Y0, 0], [WI - 0.07, Y0, 0], [WI - 0.07, Y0, Z[1]], [XB, Y0, Z[1]]], N(0, -1))
-    if (hi) { ashlar(LF, 0.02, LF.L - 0.02, 0.3, Z[1] - 0.22, [], 0.05); fbox(M, LF, 0, LF.L, Z[1] - 0.2, Z[1] + 0.02, 0, 0.12, 'k') }
+    if (hi) { ashlar(LF, 0.02, LF.L - 0.02, 0.3, Z[1] - 0.22, [], 0.05, 0, false, Math.abs(LF.a[0]) > Math.abs(LF.b[0]) ? [0.12, 0] : [0, 0.12]); fbox(M, LF, 0, LF.L, Z[1] - 0.2, Z[1], 0, 0.12, 'k') }
     // middle flight along the wing
     steps((u: number, v: number, z: number) => [v, u, z], Y1, Y2, XB, WI, Z[1], Z[2], N(0, -1)); sideW((u: number, z: number) => V(XB, u, z), Y1, Y2, Z[1], Z[2], N(-1, 0))
     flat(hi ? M : H, [[XB, Y2, Z[2]], [WI, Y2, Z[2]], [WI, -BY, Z[2]], [XB, -BY, Z[2]]], up)
@@ -439,15 +453,15 @@ export function build(hi: boolean) {
         if (hi) { // lintel, sloping cornices and a sunk field with a mask
           fbox(S, F, s - 1.22, s + 1.22, 11.3, 11.46, 0, 0.42, 'k')
           for (const g of [-1, 1]) extrude(S, F, [[s + g * 1.22, 11.46], [s + g * 1.22, 11.6], [s, 12.28], [s, 12.1], [s + g * 0.92, 11.46]], 0, 0.42, { back: false }); for (const g of [-1, 1]) extrude(M, F, [[s + g * 1.3, 11.58], [s + g * 1.3, 11.67], [s, 12.39], [s, 12.28]], 0, 0.5, { back: false })
-          fpoly(H, F, [[s - 0.95, 11.46], [s + 0.95, 11.46], [s, 12.12]], 0.08); lmp(M, F, s, 0.18, 11.6, 0.26, 0.16, 0.24, 6)
+          fpoly(H, F, [[s - 0.95, 11.46], [s + 0.95, 11.46], [s, 12.12]], 0.08); lmp(relief(M, F), F, s, 0.18, 11.6, 0.26, 0.16, 0.24, 6)
         } else { fbox(S, F, s - 0.95, s + 0.95, HE, 11.3, 0, 0.3, 'kt'); extrude(M, F, [[s - 1.25, 11.3], [s + 1.25, 11.3], [s + 1.25, 11.45], [s, 12.35], [s - 1.25, 11.45]], 0, 0.4, { back: false }); fpoly(S, F, [[s - 1.0, 11.42], [s + 1.0, 11.42], [s, 12.14]], 0.46) }
         if (!hi) continue
         for (const e of [-1, 1]) fbox(S, F, s + e * 0.8 - 0.13, s + e * 0.8 + 0.13, B1, 11.35, 0, 0.1, 'kbt'); fbox(S, F, s - 0.93, s + 0.93, HE, 11.35, 0, 0.12, 'kt')
-        for (let i = 0; i < 4; i++) lathe(S, ...P2(F, s + (i - 1.5) * 0.34, -0.05), [[0.12, B1 + 0.1], [0.06, SO - 0.12]], 4, { top: false, rot: 0.785 }); fbox(S, F, s - 0.68, s + 0.68, SO - 0.14, SO, -0.2, 0.12); fbox(S, F, s - 0.68, s + 0.68, B1 - 0.1, B1 + 0.12, -0.35, 0.08, 'kb')
+        for (let i = 0; i < 4; i++) baluster(F, s + (i - 1.5) * 0.34, -0.05); fbox(S, F, s - 0.68, s + 0.68, SO - 0.14, SO, -0.2, 0.12, 'k'); fbox(S, F, s - 0.68, s + 0.68, B1 - 0.1, B1 + 0.12, -0.35, 0.08, 'kblr')
         bars(F, s, 1.36, SO, HE, 0.35, [9.95, 9.0]); bars(F, s, 1.36, M0 - 0.1, M1 - 0.1, 0.35, [15.5])
-        for (const e of [-1, 1]) fbox(S, F, s + e * 0.78 - 0.1, s + e * 0.78 + 0.1, M0 - 0.2, M1 + 0.05, 0, 0.08, 'k'); fbox(S, F, s - 0.98, s + 0.98, M1 + 0.02, M1 + 0.22, 0, 0.14, 'k')
+        for (const e of [-1, 1]) fbox(S, F, s + e * 0.78 - 0.1, s + e * 0.78 + 0.1, M0 - 0.2, M1 + 0.05, 0, 0.08, 'kt'); fbox(S, F, s - 0.98, s + 0.98, M1 + 0.02, M1 + 0.22, 0, 0.14, 'k')
       }
-      if (hi) { fbox(S, F, 0, F.L, CA, FR, 0, 0.08, 'klrb'); frieze(F, 0.1, F.L - 0.1); dentils(F)
+      if (hi) { fbox(S, F, 0, F.L, CA, FR, 0, 0.08, 'klr'); frieze(F, 0.1, F.L - 0.1); dentils(F)
         for (let i = 0; i < 5; i++) { const s = 0.4 + rnd() * (F.L - 2), z = 8.4 + rnd() * 6.8; if ([7.45, 10.75].some((x: number) => Math.abs(q(x) - s - 0.45) < 1.75)) continue; fpoly(H, F, rectShape(s + 0.45, 0.9, z, z + 0.5), 0.065) } }
       // the risalit's flank with its door at the head of the stair
       const K = g > 0 ? f([RX, -RY], [RX, -BY]) : f([-RX, -BY], [-RX, -RY]), c = K.L / 2
@@ -491,7 +505,6 @@ export function build(hi: boolean) {
   }
   function dorm(F: Face, s: number) {
     rough.dormer(S, R, W, F, s, 1.12, 17.7, 18.95, 2.6, 'round')
-    if (hi) { fpoly(M, F, rectShape(s, 0.07, 18.05, 19.2), -0.2); fpoly(M, F, rectShape(s, 0.6, 18.7, 18.77), -0.18) }
     const p = P2(F, s, -0.3); if (hi) { lathe(R, p[0], p[1], [[0.06, 19.5], [0.05, 19.86], [0.21, 20.02], [0, 20.24]], 5) }
   }
 
@@ -521,7 +534,7 @@ export function build(hi: boolean) {
       // standing seams
       for (const [i, len] of [[0, x1 - x0], [1, y1 - y0], [2, x1 - x0], [3, y1 - y0]]) { const n = Math.round(len / 3.5), A = rg(prof[0]), a = A[i], b = A[(i + 1) % 4], t: XY = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], o: XY = [-t[1], t[0]]
         for (let q = 1; q < n; q++) { const u = (len * q) / n, top = Math.min(u, len - u, D0), zs = [[0.3, roofZ(0.3)] as XY, ...prof.filter((p: XY) => p[0] > 0.3 && p[0] < top - 0.2), [top, roofZ(top)] as XY], at = ([d, z]: XY): V3 => [a[0] + t[0] * u + o[0] * d, a[1] + t[1] * u + o[1] * d, z]
-          for (let k = 0; k < zs.length - 1; k++) { const p = at(zs[k]), r = at(zs[k + 1]); if (hidden(p) && hidden(r)) continue; const w = 0.07, L = (v: V3, g: number, e: number): V3 => [v[0] + t[0] * g, v[1] + t[1] * g, v[2] + e]; poly(R, [L(p, -w, 0.01), L(r, -w, 0.01), L(r, w, 0.09), L(p, w, 0.09)], [-t[0], -t[1], 0.8]); void 0 } } }
+          for (let k = 0; k < zs.length - 1; k++) { const p = at(zs[k]), r = at(zs[k + 1]); if (hidden(p) && hidden(r)) continue; const w = 0.07, L = (v: V3, g: number, e: number): V3 => [v[0] + t[0] * g, v[1] + t[1] * g, v[2] + e]; poly(R, [L(p, -w, 0.01), L(r, -w, 0.01), L(r, w, 0.045), L(p, w, 0.045)], [-t[0], -t[1], 0.8]); void 0 } } }
     }
   }
   hip(-SX - EO, SX + EO, -BY - EO, BY + EO)
@@ -530,14 +543,14 @@ export function build(hi: boolean) {
   { const x1 = 15.8, F = face([-x1, 0], [x1, 0]), z0 = 22.25, z1 = 23.7, piers = [0, 1, 2, 3, 4, 5, 6].map((i: number) => x1 + (i - 3) * 4.05)
     fbox(D, F, 0, 2 * x1, z0, z0 + 0.36, -0.2, 0.2, 'lr'); raw.fbox(D, F, 0, 2 * x1, z1 - 0.2, z1, -0.2, 0.2, 'lr')
     const e = [0, ...piers, 2 * x1]
-    piers.forEach((s: number) => { fbox(D, F, s - 0.3, s + 0.3, z0, z1 + 0.05, -0.28, 0.28, 'b'); if (hi) fbox(D, F, s - 0.36, s + 0.36, z1 + 0.05, z1 + 0.15, -0.34, 0.34); leafUrn(...P2(F, s, 0), z1 + (hi ? 0.14 : 0), 1.0) })
+    piers.forEach((s: number) => { fbox(D, F, s - 0.3, s + 0.3, z0, z1 + 0.05, -0.28, 0.28, hi ? 'tb' : 'b'); if (hi) fbox(D, F, s - 0.36, s + 0.36, z1 + 0.05, z1 + 0.15, -0.34, 0.34); leafUrn(...P2(F, s, 0), z1 + (hi ? 0.14 : 0), 1.0) })
     for (let i = 0; i < e.length - 1; i++) {
       const a = e[i] + (i ? 0.3 : 0), b = e[i + 1] - (i < 7 ? 0.3 : 0), k = i === 0 || i === 7 ? 3 : 3, w = (b - a) / k
       if (!hi) { for (let q = 1; q < k; q++) raw.fbox(D, F, a + q * w - 0.2, a + q * w + 0.2, z0 + 0.3, z1 - 0.15, -0.09, 0.09, 'tb'); continue }
       const hole = (c: number): XY[] => { const r = Math.min(0.46, w / 2 - 0.1), v = 0.36, z = (z0 + z1 + 0.16) / 2, m = 0.42; void m; return [[c - r, z - v], [c + r, z - v], [c + r, z + v], [c - r, z + v]] }
       const hs = Array.from({ length: k }, (_: unknown, q: number) => hole(a + (q + 0.5) * w)), O: XY[] = [[a, z0 + 0.34], [b, z0 + 0.34], [b, z1 - 0.18], [a, z1 - 0.18]]
       fpoly(D, F, O, 0.08, 1, hs); fpoly(D, F, O, -0.08, -1, hs); for (const h of hs) kit.K.reveal(D, F, h, -0.08, 0.08)
-      hs.forEach((_: XY[], q: number) => { const s = a + (q + 0.5) * w, z = (z0 + z1 + 0.16) / 2; for (const g of [1, -1]) { const n: V3 = [0, -g, 0], e = 0.015 * g; for (const [u, v] of [[1, 1], [1, -1]]) poly(D, [F.P(s - 0.46 * u - 0.07, z - 0.36 * v, e), F.P(s - 0.46 * u + 0.07, z - 0.36 * v, e), F.P(s + 0.46 * u + 0.07, z + 0.36 * v, e), F.P(s + 0.46 * u - 0.07, z + 0.36 * v, e)], n); poly(D, Array.from({ length: 6 }, (_: unknown, i: number) => F.P(s + 0.19 * Math.cos((i * Math.PI) / 3), z + 0.19 * Math.sin((i * Math.PI) / 3), e * 1.6)), n) } })
+      hs.forEach((_: XY[], q: number) => { const s = a + (q + 0.5) * w, z = (z0 + z1 + 0.16) / 2; for (const g of [1, -1]) { const n: V3 = [0, -g, 0], e = 0; for (const [u, v] of [[1, 1], [1, -1]]) poly(D, [F.P(s - 0.46 * u - 0.07, z - 0.36 * v, e), F.P(s - 0.46 * u + 0.07, z - 0.36 * v, e), F.P(s + 0.46 * u + 0.07, z + 0.36 * v, e), F.P(s + 0.46 * u - 0.07, z + 0.36 * v, e)], n); poly(D, Array.from({ length: 6 }, (_: unknown, i: number) => F.P(s + 0.19 * Math.cos((i * Math.PI) / 3), z + 0.19 * Math.sin((i * Math.PI) / 3), e)), n) } })
     } }
   return { S, H, M, D, R, W }
 }
