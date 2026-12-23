@@ -136,7 +136,7 @@ const OUTER: Node[] = [
   n(-43.1, -41.6, 31.4, 2.6, F(0, 7.2, 4.6, 3.5)),
   n(-50.2, -49.9, 33.4, 2.1, F(0, 7.4, 5.2, 3.5), undefined, [-47, -47.5]),
   n(-54.2, -54.6, 28.4, 1.9, F(0, 7.8, 6.6, 5), undefined, [-48.6, -55]),
-  n(-56, -60.6, 23.8, 1.7, Sl(0, 2, 2.4, [[-50, -61.8], [-56.6, -92.4]], { below: 'flat', top1: 21.6 })),
+  n(-56, -60.6, 23.8, 1.7, Sl(0, 2.4, 2.4, [[-50, -61.8], [-56.6, -92.4]], { below: 'flat', top1: 21.6 })),
   n(-64.5, -89, 3.3, 0.1, F(0, 0, 0, 0)),
 ]
 /** The north court, clockwise. */
@@ -150,7 +150,7 @@ const NORTH: Node[] = [
 /** The south court, clockwise; the first two edges belong to the sloping wings. */
 const SOUTH: Node[] = [
   n(-43.6, -100.4, 3.3, -0.5, F(1.4, 1.4, 0.9, 0), 5.4),
-  n(-39.3, -70, 22.6, -0.5, Sl(0, 7, 0.8, [[-39.3, -70], [-36.8, -52.8]], { below: 'grid', stair: 18.5 }), 5.4),
+  n(-39.3, -70, 22.6, -0.5, Sl(0, 6.5, 0.8, [[-39.3, -70], [-36.8, -52.8]], { below: 'grid', stair: 18.5 }), 5.4),
   n(-24.4, -52.8, 33.6, 1.6, G(0, 6.5, 0.8, 9.6)),
   n(12.1, -10.3, 27, 5.2, G(0, 6.5, 2.6, 8.5)),
   n(23.4, -19.9, 27.8, 5.2, G(0, 7, 4, 9.6)),
@@ -335,7 +335,7 @@ function build(detail: boolean) {
       const a = Math.max(u0, u - hw), b = Math.min(u1, u + hw)
       if (t < -0.6) continue
       if (detail) bar(e.fins ? alu : pave, w, a, b, -FOOT, t + post, 0, e.fins ? 0.16 : 0.45, post > 0)
-      else w.rect(e.fins ? alu : pave, a, b, -FOOT, t, 0.07)
+      else w.rect(e.fins ? alu : pave, a, b, -FOOT, t, 0.11)
     }
     for (let z = 2.3; (detail || e.fins) && z < Math.max(zd(u0), zd(u1)) - 1; z += 3.9) {
       const q = clip(rect(u0, u1, z, z + (e.fins ? 0.6 : 0.22)), (p) => zd(p[0]) - 0.45 - p[1])
@@ -345,6 +345,8 @@ function build(detail: boolean) {
 
   /** Undersides of the middle floors at each edge's start and end, to close the corners with. */
   const under = new Map<string, [number, number]>()
+  /** Undersides of the flush bands at each edge's start and end, likewise. */
+  const bandAt = new Map<string, [number, number]>()
   const key = (R: Ring, i: number) => `${[RO, RN, RS].indexOf(R)}/${i}`
   const both = (p: Part, a: XY, b: XY, z0: number, z1: number) => {
     if (!detail && z1 - z0 < 0.8) return
@@ -352,13 +354,21 @@ function build(detail: boolean) {
     const q: V3[] = [[a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]], n: V3 = [b[1] - a[1], a[0] - b[0], 0]
     face(p, q, n); face(p, q, [-n[0], -n[1], 0])
   }
+  /** The end of whichever of two neighbours comes down lower, facing the other. */
+  const end = (R: Ring, j: number, i: number, a: XY, b: XY, za: number, zb: number, least?: number) => {
+    const [z0, z1] = [Math.min(za, zb), Math.max(za, zb)], t = za > zb ? R.wall(i).t.map((v) => -v) : R.wall(j).t
+    if (z1 - z0 < (least ?? (detail ? 0.03 : 0.8)) || Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.03) return
+    face(alu, [[...a, z0], [...b, z0], [...b, z1], [...a, z1]], [t[0], t[1], 0])
+  }
   /** Close the returns where two edges with different depths or levels meet. */
   function close(R: Ring, i: number) {
     const j = (i + R.N - 1) % R.N, a = R.v[j], b = R.v[i], c = (k: Layer) => R.corner(i, k), ua = under.get(key(R, j)), ub = under.get(key(R, i))
-    if (ua && ub) both(alu, c('mid'), c('town'), Math.min(ua[1], ub[0]), Math.max(ua[1], ub[0]))
+    if (ua && ub) end(R, j, i, c('mid'), c('town'), ua[1], ub[0])
     const da = a.e.dEnd ?? b.d, db = b.e.dStart ?? b.d
     if (R !== RO || i !== 9) both(alu, c('base'), c('town'), Math.min(da, db) - 0.5, Math.max(da, db)); else both(alu, c('base'), c('town'), -FOOT, b.d)
-    if (a.e.kind !== b.e.kind && a.e.kind !== 'S' && b.e.kind !== 'S') both(alu, c('mid'), c('top'), b.r - BAND, b.r - PATH)
+    // The end of a band where the next edge's band, street or stair leaves it open.
+    const low = (e: Edge, z?: number) => (e.kind === 'F' ? z : e.kind === 'G' ? b.r - PATH : b.r), za = low(a.e, bandAt.get(key(R, j))?.[1]), zb = low(b.e, bandAt.get(key(R, i))?.[0])
+    if (za !== undefined && zb !== undefined && (a.e.kind === 'F' || b.e.kind === 'F')) if (R === RO && i === 15) both(alu, c('mid'), c('top'), za, zb) /* a free-standing screen at the stair's head */; else end(R, j, i, c('mid'), c('top'), za, zb, detail ? 0.03 : 0.25)
     if (a.e.kind === 'S' || b.e.kind === 'S' || (a.e.base === a.e.town) !== (b.e.base === b.e.town)) both(alu, c('base'), c('town'), -FOOT, b.d)
   }
 
@@ -370,7 +380,8 @@ function build(detail: boolean) {
     if (e.base !== e.town) {
       base(R, i, B, zdB)
       if (e.town > e.base) strip(pave, B, zdB, T, zdT, 1, 2); else strip(alu, B, zdB, T, zdT, -1)
-      if (e.town > e.base) strip(dark, B, (u) => zdB(u) - 0.5, T, (u) => zdT(u) - 0.5, -1)
+      // Its underside shows only in the passages.
+      if (e.town > e.base && (detail || GAPS.some(([ring, k]) => ring === R.v && k === i))) strip(dark, B, (u) => zdB(u) - 0.5, T, (u) => zdT(u) - 0.5, -1)
     } else if (!e.roof || e.below === 'grid') T.poly(alu, [[0, -FOOT], [T.L, -FOOT], [T.L, zdT(T.L)], [0, zdT(0)]])
     const doors = !e.noDoors
     if (e.kind === 'S') { slope(R, i); return }
@@ -426,6 +437,7 @@ function build(detail: boolean) {
       return { bz, gz: m ? g : bz, m, low: bz <= zd }
     })
     under.set(key(R, i), [bays[0].gz, bays[k - 1].gz])
+    bandAt.set(key(R, i), [slopeE || bays[0].low ? bays[0].bz : zr(0) - BAND, slopeE || bays[k - 1].low ? bays[k - 1].bz : zr(A.L) - BAND])
     const depth = (j: number, z: number) => (bays[j].m && z > bays[j].gz - 1e-6 ? M : T)
     bays.forEach((b, j) => {
       const a0 = at(A, j), a1 = at(A, j + 1), bot = (s: number) => (b.low ? Math.min(b.bz, zdT(at(T, s))) : slopeE ? b.bz : zr(at(A, s)) - BAND)
@@ -433,6 +445,8 @@ function build(detail: boolean) {
       if (b.low) A.poly(alu, [[a0, -FOOT], [a1, -FOOT], [a1, bot(j + 1)], [a0, bot(j)]])
       const W = depth(j, b.bz), soff = (o: Wall, w: Wall, z: number, y = z) => face(dark, [o.at(at(o, j), z), o.at(at(o, j + 1), y), w.at(at(w, j + 1), y), w.at(at(w, j), z)], [0, 0, -1])
       if (!b.low) soff(A, W, bot(j), bot(j + 1))
+      // Beside the western stair the floors below stand out past the band.
+      if (R === RO && i === 14) face(pave, [A.at(a0, b.bz), A.at(a1, b.bz), W.at(at(W, j + 1), b.bz), W.at(at(W, j), b.bz)], [0, 0, 1])
       if (b.m) {
         M.poly(alu, [[at(M, j), b.gz], [at(M, j + 1), b.gz], [at(M, j + 1), bot(j + 1)], [at(M, j), bot(j)]])
         soff(M, T, b.gz)
@@ -498,6 +512,8 @@ function build(detail: boolean) {
   }
 
   // ------------------------------------------------------------ a slope with its stair and gardens
+  /** Where the southern stair's solid foot ends and the open quay under it begins. */
+  let quayFrom = 0
   function slope(R: Ring, i: number) {
     const e = R.v[i].e, a = R.v[i], b = R.v[(i + 1) % R.N], M = R.at(i, 'mid'), T = R.at(i, 'town')
     const rise = b.r > a.r, roof = e.roof!.map(([x, y]) => [x - CX, y - CY] as XY)
@@ -511,12 +527,16 @@ function build(detail: boolean) {
     const g0 = e.town, SW = 1.9
     // Front wall below the stair.
     const zd = R.val(i, (n) => n.d, M), zg = R.val(i, (n) => n.g ?? n.d + 5.9, M)
+    // The deck's level at the houses, which start and end elsewhere along it than the front wall.
+    const zdT = R.val(i, (n) => n.d, T), uT = (T.a[0] - M.a[0]) * M.t[0] + (T.a[1] - M.a[1]) * M.t[1]
+    const deckT: Line = (u) => zdT(Math.min(T.L, Math.max(0, u - uT)))
     if (e.below === 'grid') {
       const k = Math.max(1, Math.round(M.L / (detail ? 7.4 : 12))), p = M.L / k
       let was: number | null = null
       for (let j = 0; j < k; j++) {
         const u0 = p * j, u1 = p * (j + 1), g = zg((u0 + u1) / 2), low = Math.min(hiLine(u0), hiLine(u1)) < g + 0.6
         if (low) {
+          if (R === RO && i === 0) quayFrom = u1
           M.poly(alu, clip([[u0, -FOOT], [u1, -FOOT], [u1, hiLine(u1)], [u0, hiLine(u0)]], () => 1))
           for (const [x, w] of [[0.6, 2.2], [3.4, 2.8]]) for (const [z0, z1] of [[0.3, 2.6], [3.2, 5.4]])
             pane(M, clip(rect(u0 + x, u0 + x + w, zd(u0) + z0, zd(u0) + z1), (q) => hiLine(q[0]) - 0.8 - q[1]))
@@ -529,8 +549,8 @@ function build(detail: boolean) {
         grid(M, u0, u1, g, hiLine, STOREY)
         face(dark, [M.at(u0, g), M.at(u1, g), M.at(u1, g, -g0), M.at(u0, g, -g0)], [0, 0, -1])
         const Tw = new Wall([M.at(u0, 0, -g0 + e.mid)[0], M.at(u0, 0, -g0 + e.mid)[1]], [M.at(u1, 0, -g0 + e.mid)[0], M.at(u1, 0, -g0 + e.mid)[1]])
-        town(Tw, (u) => zd(u0 + u), () => g, true)
-        if (e.base === e.town || !e.base) Tw.rect(alu, 0, Tw.L, -FOOT, Math.min(zd(u0), zd(u1)))
+        town(Tw, (u) => deckT(u0 + u), () => g, true)
+        if (!e.base) Tw.rect(alu, 0, Tw.L, -FOOT, Math.min(deckT(u0), deckT(u1)))
         was = g
         under.set(key(R, i), [under.get(key(R, i))?.[0] ?? g, g])
       }
@@ -551,9 +571,11 @@ function build(detail: boolean) {
       return mixP(f, r, Math.min(w / g, 0.55))
     }
     const E3 = ([x, y]: XY, z: number): V3 => [x, y, z]
-    const run = Math.hypot(f1[0] - f0[0], f1[1] - f0[1]), steps = detail ? Math.round((s1 - s0) / 0.52) : 2
+    const run = Math.hypot(f1[0] - f0[0], f1[1] - f0[1]), steps = detail ? Math.round((s1 - s0) / 0.52) : R === RS ? 3 : 2
+    // The south court's stair narrows at its foot, so the low model cuts it where its beds are cut.
+    const cutAt = (j: number) => (detail || R !== RS || j === 3 ? j / steps : j / Math.max(2, Math.round(run / 8)))
     for (let j = 0; j < steps; j++) {
-      const t0 = j / steps, t1 = (j + 1) / steps
+      const t0 = cutAt(j), t1 = cutAt(j + 1)
       if (!detail) { face(pave, [E3(P(t0, 0), zs(t0)), E3(P(t1, 0), zs(t1)), E3(P(t1, SW), zs(t1)), E3(P(t0, SW), zs(t0))], [0, 0, 1]); continue }
       const z = zs(t1), q = [P(t0, 0), P(t1, 0), P(t1, SW), P(t0, SW)], d: V3 = [f0[0] - f1[0], f0[1] - f1[1], 0]
       face(pave, [E3(q[0], z), E3(q[1], z), E3(q[2], z), E3(q[3], z)], [0, 0, 1])
@@ -573,10 +595,14 @@ function build(detail: boolean) {
     let last = s0
     for (let j = 0; j < k; j++) {
       const t0 = j / k, t1 = (j + 1) / k, top = Math.min(zs(t1) + 0.4 + (e.top1 ? 0.2 : 1.2) * t1, zr(t0) - 0.1)
-      const A = P(t0, SW), B = P(t1, SW), C = mixP(r0, r1, t1), D = mixP(r0, r1, t0), d: V3 = [f0[0] - f1[0], f0[1] - f1[1], 0]
+      const A = P(t0, SW), B = P(t1, SW), C = mixP(r0, r1, t1), D0 = mixP(r0, r1, t0), D = (D0[0] - A[0]) * M.n[0] + (D0[1] - A[1]) * M.n[1] > 0 ? A : D0, d: V3 = [f0[0] - f1[0], f0[1] - f1[1], 0]
       face(alu, [E3(A, j ? last - 0.8 : -FOOT), E3(D, j ? last - 0.8 : -FOOT), E3(D, top), E3(A, top)], d)
       if (!j && !rise && R === RO) { const q = mixP(A, D, 0.72); face(wood, [E3(q, -FOOT), E3(D, -FOOT), E3(D, 2.9), E3(q, 2.9)].map((x) => [x[0] + d[0] * 0.002, x[1] + d[1] * 0.002, x[2]]) as V3[], d) }
-      face(alu, [E3(B, zs(t1)), E3(A, zs(t0)), E3(A, top), E3(B, top)], M.out)
+      if (top >= zs(t1)) face(alu, [E3(B, zs(t1)), E3(A, zs(t0)), E3(A, top), E3(B, top)], M.out)
+      else { // the stair climbs past the bed: the bed's side below, the stair's above
+        const x = E3(mixP(A, B, (top - zs(t0)) / (zs(t1) - zs(t0))), top)
+        face(alu, [E3(A, zs(t0)), x, E3(A, top)], M.out); face(alu, [x, E3(B, zs(t1)), E3(B, top)], [-M.n[0], -M.n[1], 0])
+      }
       const s = 0.45, A2 = mixP(A, D, s), B2 = mixP(B, C, s), fl = top - 1.2
       if (detail) {
         // A planted bed at the front, the terrace a step lower behind it.
@@ -592,8 +618,7 @@ function build(detail: boolean) {
       last = fl
     }
     // The end of the top terrace.
-    { const A = P(1, SW), C = r1, z = zs(1); face(alu, [E3(A, z), E3(C, z), E3(C, z + 1.5), E3(A, z + 1.5)], [f1[0] - f0[0], f1[1] - f0[1], 0]) }
-    void T
+    if (R !== RO || i !== 15) { const A = P(1, SW), C = r1, z = zs(1); face(alu, [E3(A, z), E3(C, z), E3(C, z + 1.5), E3(A, z + 1.5)], [f1[0] - f0[0], f1[1] - f0[1], 0]) }
   }
 
   const GAPS: [Node[], number, boolean][] = [
@@ -602,7 +627,11 @@ function build(detail: boolean) {
   ]
   const RO = new Ring(OUTER, false), RN = new Ring(NORTH, true), RS = new Ring(SOUTH, true)
   for (const R of [RO, RN, RS]) { for (let i = 0; i < R.edges; i++) edge(R, i); for (let i = R.closed ? 0 : 1; i < (R.closed ? R.N : R.N - 1); i++) close(R, i) }
-  both(alu, RS.corner(1, 'top'), RS.corner(1, 'mid'), -FOOT, 18.5)
+  both(alu, RS.corner(1, 'top'), RS.corner(1, 'mid'), -FOOT, bandAt.get(key(RS, 0))![1])
+  { // the wall at the foot of the court stair, under the north-west leg's band
+    const a = RN.corner(0, 'mid'), r = RN.corner(0, 'top'), b = mixP(a, r, 1.9 / Math.hypot(r[0] - a[0], r[1] - a[1])), z = bandAt.get(key(RN, 4))![1], t = RN.wall(0).t
+    face(alu, [[...a, 10.8], [...b, 10.8], [...b, z], [...a, z]], [t[0], t[1], 0])
+  }
   both(alu, RO.at(15, 'mid').a, RO.corner(15, 'town'), -FOOT, 21.6)
 
   // ------------------------------------------------------------ roofs
@@ -649,14 +678,18 @@ function build(detail: boolean) {
     pave.cap(up(c, 3.3), true)
     c.forEach((a, i) => {
       const w = new Wall(a, c[(i + 1) % 4])
-      w.rect(win, 0, w.L, -0.1, 2.5); w.rect(alu, 0, w.L, -FOOT, -0.1); w.rect(alu, 0, w.L, 2.5, 3.3, 0.05)
-      face(alu, [w.at(0, 3.3, 0.05), w.at(w.L, 3.3, 0.05), w.at(w.L, 3.3, -0.3), w.at(0, 3.3, -0.3)], [0, 0, 1])
+      // The third side is buried in the western slope.
+      if (i !== 2) { w.rect(win, 0, w.L, -0.1, 2.5); w.rect(alu, 0, w.L, -FOOT, -0.1) }
+      w.rect(alu, 0, w.L, 2.5, 3.38, 0.05)
+      // A low rim round the paved roof.
+      face(alu, [w.at(0, 3.38, 0.05), w.at(w.L, 3.38, 0.05), w.at(w.L, 3.38, -0.3), w.at(0, 3.38, -0.3)], [0, 0, 1])
+      face(alu, [w.at(0, 3.3, -0.3), w.at(w.L, 3.3, -0.3), w.at(w.L, 3.38, -0.3), w.at(0, 3.38, -0.3)], [-w.n[0], -w.n[1], 0])
       if (i > 2 || i === 0) {
         if (detail) for (let j = 0; j <= 6; j++) w.rect(alu, Math.max(0, (w.L * j) / 6 - 0.07), Math.min(w.L, (w.L * j) / 6 + 0.07), -0.1, 2.5, 0.04)
         rail(w, () => 3.3, -0.15)
       }
       if (i === 0) w.rect(wood, w.L - 2.6, w.L - 0.4, -0.1, 2.4, 0.06)
-      if (i === 3) { w.rect(wood, w.L - 3, w.L - 0.3, -0.1, 2.5, 0.06); w.rect(win, w.L - 2.75, w.L - 0.55, 0, 2.3, 0.08) }
+      if (i === 3) { w.rect(wood, w.L - 3, w.L - 0.3, -0.1, 2.5, 0.06); w.rect(win, w.L - 2.75, w.L - 0.55, 0, 2.3, 0.12) }
     })
   }
 
@@ -677,9 +710,9 @@ function build(detail: boolean) {
   }
   for (const i of [0, 1]) { // the quay in front of the south wing
     const w = RO.wall(i), b = RO.at(i, 'town'), z = 0.1
-    w.rect(alu, 0, w.L, -FOOT, z)
+    w.rect(alu, i ? 0 : quayFrom, w.L, -FOOT, z)
     face(pave, [w.at(0, z), w.at(w.L, z), b.at(b.L, z), b.at(0, z)], [0, 0, 1])
-    if (i) rail(w, () => z, -0.15)
+    if (i) { rail(w, () => z, -0.15); face(alu, [w.at(w.L, -FOOT), w.at(w.L, z), b.at(b.L, z), b.at(b.L, -FOOT)], [w.t[0], w.t[1], 0]) }
   }
   { // the walkway through the south wing, and the drive through the east wing
     const w = RO.at(1, 'town'); w.rect(dark, 1.4, 4.2, 0.1, 3.4, 0.08); w.rect(wood, 4.2, 5.4, 0.1, 2.6, 0.08)
@@ -698,7 +731,7 @@ function build(detail: boolean) {
   }
   for (const [i, us] of [[6, [6, 18]], [7, [7, 18]]] as [number, number[]][]) {
     const w = RO.at(i, 'base')
-    for (const u of us) { w.rect(alu, u - 1.2, u + 1.2, -FOOT, 1.5, 0.18); w.rect(win, u - 0.95, u + 0.95, -1.1, 1.25, 0.2) }
+    for (const u of us) { w.rect(alu, u - 1.2, u + 1.2, -FOOT, 1.5, 0.18); w.rect(win, u - 0.95, u + 0.95, -1.1, 1.25, 0.23) }
   }
   { // the west end of the glazed north front, beside the balconies of the side street
     const w = RO.at(8, 'base'), q = RO.at(9, 'town').a
