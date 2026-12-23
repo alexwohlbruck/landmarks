@@ -1,0 +1,16 @@
+{
+  "id": "copenhagen-8-tallet",
+  "name": "8 Tallet (8 House)",
+  "model": "copenhagen-8-tallet",
+  "place": "copenhagen",
+  "lng": 12.57157,
+  "lat": 55.617413,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q3360208",
+  "replaces": [
+    "relation/910959",
+    "way/994959866"
+  ]
+}
