@@ -19,8 +19,96 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/chi-soldier-field.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Soldier Field W 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field_W_2022.jpg",
+      "author": "Sea Cow",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Soldier Field S",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field_S.jpg",
+      "author": "Sea Cow",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20210220 Soldier from NEMA",
+      "url": "https://commons.wikimedia.org/wiki/File:20210220_Soldier_from_NEMA.jpg",
+      "author": "TonyTheTiger",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Soldier Field (51247881374)",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field_(51247881374).jpg",
+      "author": "Joe Passe",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Soldier Field on June 26, 2020",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field_on_June_26,_2020.jpg",
+      "author": "Moses8910",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Soldier Field, Chicago, Illinois (14207354361)",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field,_Chicago,_Illinois_(14207354361).jpg",
+      "author": "Ken Lund",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Soldier Field and the Field Museum, Chicago, Illinois (14208210352)",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field_and_the_Field_Museum,_Chicago,_Illinois_(14208210352).jpg",
+      "author": "Ken Lund",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Soldier Field west colonnade, photographed looking south in September 2024 (54285543867)",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field_west_colonnade,_photographed_looking_south_in_September_2024_(54285543867).jpg",
+      "author": "Nairn McWilliams",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Soldier Field east colonnade, photographed looking south in September 2024 (54286428756)",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field_east_colonnade,_photographed_looking_south_in_September_2024_(54286428756).jpg",
+      "author": "Nairn McWilliams",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Soldier Field, Lake Shore Drive, Chicago, IL; November 2023 (54216749188) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field,_Lake_Shore_Drive,_Chicago,_IL;_November_2023_(54216749188)_(2).jpg",
+      "author": "Warren LeMay",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Soldier Field (51762250554)",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field_(51762250554).jpg",
+      "author": "Ryan Dickey",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "MLS All-Star (35537985414)",
+      "url": "https://commons.wikimedia.org/wiki/File:MLS_All-Star_(35537985414).jpg",
+      "author": "Cole Camplese",
+      "license": "CC-BY-2.0"
+    }
+  ]
 }
