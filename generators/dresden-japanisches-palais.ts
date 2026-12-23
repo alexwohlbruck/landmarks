@@ -66,8 +66,9 @@ export function build(detail: boolean) {
   }
   const shape = (k: Kind, s: number, w: number, z0: number, z1: number): XY[] => [[s - w / 2, z0], [s + w / 2, z0], ...head(k, s, w, z1)]
   /** The raised stone frame round a window, with mullion and transom. */
-  function frame(F: Face, k: Kind, s: number, w: number, z0: number, z1: number, o: { b?: number; band?: boolean; bars?: boolean; part?: Part } = {}) {
+  function frame(F: Face, k: Kind, s: number, w: number, z0: number, z1: number, o: { b?: number; band?: boolean; bars?: boolean; part?: Part; sill?: number } = {}) {
     if (!detail) return
+    const k0 = o.sill ?? -0.34 // where the sill starts; 0 over a deep opening, whose own floor runs on
     const b = o.b ?? 0.22, d = 0.1, Q = o.part ?? S
     if (o.band !== false) {
       const inn: XY[] = [[s + w / 2, z0], ...head(k, s, w, z1), [s - w / 2, z0]], out: XY[] = [[s + w / 2 + b, z0], ...head(k, s, w, z1, b), [s - w / 2 - b, z0]]
@@ -77,7 +78,7 @@ export function build(detail: boolean) {
         poly(Q, [F.P(f[0], f[1], 0), F.P(e[0], e[1], 0), F.P(e[0], e[1], d), F.P(f[0], f[1], d)], N)
         poly(Q, [F.P(a[0], a[1], -0.34), F.P(c[0], c[1], -0.34), F.P(c[0], c[1], d), F.P(a[0], a[1], d)], [-N[0], -N[1], -N[2]])
       }
-      poly(W, [F.P(s - w / 2 - b, z0, -0.34), F.P(s + w / 2 + b, z0, -0.34), F.P(s + w / 2 + b, z0 + 0.02, d + 0.06), F.P(s - w / 2 - b, z0 + 0.02, d + 0.06)], [0, 0, 1])
+      poly(W, [F.P(s - w / 2 - b, z0, k0), F.P(s + w / 2 + b, z0, k0), F.P(s + w / 2 + b, z0 + 0.02, d + 0.06), F.P(s - w / 2 - b, z0 + 0.02, d + 0.06)], [0, 0, 1])
       poly(W, [F.P(s - w / 2 - b, z0 - 0.14, 0), F.P(s + w / 2 + b, z0 - 0.14, 0), F.P(s + w / 2 + b, z0 + 0.02, d + 0.06), F.P(s - w / 2 - b, z0 + 0.02, d + 0.06)], [F.N[0], F.N[1], -0.4])
     }
     if (z1 - z0 > 1 && o.bars !== false) {
@@ -135,6 +136,7 @@ export function build(detail: boolean) {
     } else if (z0 < 1) {
       wall(W, F, [[-0.12, 0], [L + 0.12, 0], [L + 0.12, PL - 0.12], [-0.12, PL - 0.12]], bo, 0.12)
       poly(W, [F.P(-0.12, PL - 0.12, 0.12), F.P(L + 0.12, PL - 0.12, 0.12), F.P(L, PL, 0), F.P(0, PL, 0)], [F.N[0], F.N[1], 1])
+      if (L < 1 && (detail || (a[0] > 0 && a[1] < -29))) for (const [g, s] of [[-1, 0], [1, L]]) poly(W, [F.P(s + g * 0.12, 0, 0.12), F.P(s + g * 0.12, PL - 0.12, 0.12), F.P(s, PL, 0), F.P(s, 0, 0)], [g * F.t[0], g * F.t[1], 0])
       wall(S, F, [[0, PL - 0.3], [L, PL - 0.3], [L, zs], [0, zs]], go)
     }
     wall(S, F, [[0, Math.max(z0, zs)], [L, Math.max(z0, zs)], [L, 18.5], [0, 18.5]], uo)
@@ -241,7 +243,7 @@ export function build(detail: boolean) {
   {
     const bal: XY[] = [[GE, CNO], [GE, CSO + 1.05], [7.9, CSO + 1.05], [7.9, CSM + 1.0], [-7.9, CSM + 1.0], [-7.9, CSO + 1.05], [GW, CSO + 1.05], [GW, CNO]]
     run(W, bal, [[0, ST[0]], [0.28, ST[1] - 0.3], [0.28, ST[1] - 0.05], [-0.4, ST[1] - 0.04]], { ends: false })
-    for (const [x0, x1, y] of [[GW, -7.9, CSO], [-7.9, 7.9, CSM], [7.9, GE, CSO]]) { cap(W, [[x0, y], [x1, y], [x1, y + 1.06], [x0, y + 1.06]], ST[0] + 0.02, false); cap(W, [[x0, y], [x1, y], [x1, y + 1.06], [x0, y + 1.06]], ST[1] - 0.25) }
+    for (const [x0, x1, y] of [[GW, -7.9, CSO], [-7.9, 7.9, CSM], [7.9, GE, CSO]]) { cap(W, [[x0, y], [x1, y], [x1, y + (y === CSM ? 1 : 1.05)], [x0, y + (y === CSM ? 1 : 1.05)]], ST[0] + 0.02, false); cap(W, [[x0, y], [x1, y], [x1, y + 1.06], [x0, y + 1.06]], ST[1] - 0.25) }
     balustrade(W, bal, ST[1] - 0.05, 0.95, { t: 0.26, post: 3.75, postW: 0.6, pitch: 0.95 })
     const Fo = face([GE, CSO], [GW, CSO]), Fm = face([7.9, CSM], [-7.9, CSM])
     for (const q of [19.6, 15.4, 11.2]) for (const g of [-1, 1]) herm(Fo, GE - g * q, 0.7)
@@ -263,7 +265,7 @@ export function build(detail: boolean) {
     }
     // the projecting ground floor with the garden door
     const B = face([-5.12, -31.76], [5.05, -31.76]), bm = 5.12
-    wall(S, B, [[0, 0], [B.L, 0], [B.L, ST[0] + 0.3], [0, ST[0] + 0.3]], [{ ...hole('arch', bm, 2.2, 2.08, 6.85), depth: 0.6 }]); frame(B, 'arch', bm, 2.2, 2.08, 6.85, { b: 0.3 })
+    wall(S, B, [[0, 0], [B.L, 0], [B.L, ST[0] + 0.3], [0, ST[0] + 0.3]], [{ ...hole('arch', bm, 2.2, 2.08, 6.85), depth: 0.6 }]); frame(B, 'arch', bm, 2.2, 2.08, 6.85, { b: 0.3, sill: 0 })
     if (detail) { rustic(S, B, 0.05, bm - 1.45, PL + 0.05, 7.1, { soft: true, course: 0.88, d: 0.07, joint: 0.13 }); rustic(S, B, bm + 1.45, B.L - 0.05, PL + 0.05, 7.1, { soft: true, course: 0.88, d: 0.07, joint: 0.13 }) }
     for (const [a, b] of [[0, bm - 1.45], [bm + 1.45, B.L]]) { fbox(W, B, a - (a ? 0 : 0.1), b + (a ? 0.1 : 0), 0, PL, 0, 0.12, 'kb');  }
     for (const [a, b] of [[[-5.12, -30.42], [-5.12, -31.76]], [[5.05, -31.76], [5.05, -30.42]]] as XY[][]) { const Q = face(a, b); wall(S, Q, [[0, 0], [Q.L, 0], [Q.L, ST[0] + 0.3], [0, ST[0] + 0.3]]) }
@@ -273,7 +275,7 @@ export function build(detail: boolean) {
     for (const g of [-1, 1]) {
       const x = g * 3.5; fbox(W, face([x - 1.45, -31.72], [x + 1.45, -31.72]), 0, 2.9, ST[1] - 0.05, 9.6, -1.32, 0, 'kb')
       for (const q of [-0.76, 0.76]) column(W, x + q, -31.12, 0.45, 9.6, CO[0] + 0.05, { cap: W, capH: 1.15, n: detail ? 10 : 5 })
-      cap(S, [[x - 1.46, -31.68], [x + 1.46, -31.68], [x + 1.46, -30.4], [x - 1.46, -30.4]], CO[0] + 0.02, false)
+      cap(S, [[x - 1.46, -31.68], [x + 1.46, -31.68], [x + 1.46, -30.4], [x - 1.46, -30.4]], CO[0] + 0.02, false); cap(S, [[x - 1.46, -31.68], [x + 1.46, -31.68], [x + 1.46, -30.4], [x - 1.46, -30.4]], CO[0] + 0.1)
     }
     // medallion over the middle window
     carve(F, m, 14.85, 2.6, 1.7)
@@ -314,13 +316,13 @@ export function build(detail: boolean) {
     // loggia: the wall behind the columns, with the great arch and two doors
     const X2 = 9.0, Y2 = 30.55, L = face([X2, Y2], [-X2, Y2]), l = X2
     wall(S, L, [[0, ST[1] - 0.2], [2 * X2, ST[1] - 0.2], [2 * X2, CO[0] + 0.1], [0, CO[0] + 0.1]], [deep(l - 5.35, 1.5, 9.4, 13.1, 'rect', W, 0.7), deep(l, 2.9, 9.4, 15.2, 'arch', D), deep(l + 5.35, 1.5, 9.4, 13.1, 'rect', W, 0.7)])
-    frame(L, 'arch', l, 2.9, 9.4, 15.2, { b: 0.35 })
+    frame(L, 'arch', l, 2.9, 9.4, 15.2, { b: 0.35, sill: 0 })
     for (const g of [-1, 1]) {
-      const s = l + g * 5.35; if (detail) { frame(L, 'rect', s, 1.5, 9.4, 13.1, { b: 0.24, bars: false }); fbox(W, L, s - 1.25, s + 1.25, 13.7, 14.0, 0, 0.35, 'k') }
+      const s = l + g * 5.35; if (detail) { frame(L, 'rect', s, 1.5, 9.4, 13.1, { b: 0.24, bars: false, sill: 0 }); fbox(W, L, s - 1.25, s + 1.25, 13.7, 14.0, 0, 0.35, 'k') }
     }
     carve(L, l, 15.45, 3.4, 1.35)
     for (const Q of [face([X2, 24.9], [X2, Y2]), face([-X2, Y2], [-X2, 24.7])]) {
-      wall(S, Q, [[0, ST[1] - 0.2], [Q.L, ST[1] - 0.2], [Q.L, CO[0] + 0.1], [0, CO[0] + 0.1]], [deep(Q.L / 2, 2.5, 9.4, 14.6)]); frame(Q, 'arch', Q.L / 2, 2.5, 9.4, 14.6, { b: 0.3, bars: false })
+      wall(S, Q, [[0, ST[1] - 0.2], [Q.L, ST[1] - 0.2], [Q.L, CO[0] + 0.1], [0, CO[0] + 0.1]], [deep(Q.L / 2, 2.5, 9.4, 14.6)]); frame(Q, 'arch', Q.L / 2, 2.5, 9.4, 14.6, { b: 0.3, bars: false, sill: 0 })
       for (const s of [0.55, Q.L - 0.55]) { fbox(S, Q, s - 0.55, s + 0.55, ST[1] - 0.05, 9.7, 0, 0.36, 'kb'); fbox(S, Q, s - 0.45, s + 0.45, 9.7, 15.95, 0, 0.2, 'kb'); fbox(W, Q, s - 0.55, s + 0.55, 15.95, CO[0] + 0.05, 0, 0.3, 'k') }
       carve(Q, Q.L / 2, 14.95, 2.8, 1.3)
     }
@@ -389,6 +391,7 @@ export function build(detail: boolean) {
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, s: XY = [(-(b[1] - a[1]) / l) * 0.06, ((b[0] - a[0]) / l) * 0.06], up = 0.08
     const A: V3 = [a[0], a[1], a[2] + up], B: V3 = [b[0], b[1], b[2] + up]
     for (const g of [-1, 1]) poly(part, [[a[0] + g * s[0], a[1] + g * s[1], a[2] - 0.02], [b[0] + g * s[0], b[1] + g * s[1], b[2] - 0.02], B, A], [g * s[0] * 9, g * s[1] * 9, 0.3])
+    poly(part, [[a[0] - s[0], a[1] - s[1], a[2] - 0.02], [a[0] + s[0], a[1] + s[1], a[2] - 0.02], A], [a[0] - b[0], a[1] - b[1], 0])
   }
   const wo = -36.6, eo = 36.4, so = -31.4, no = 26, ci = [CW + OV, CE - OV, CSO + OV, CNO - OV]
   slope([[wo, 24.76], [eo, 24.95]], 'y', RN)

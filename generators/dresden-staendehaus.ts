@@ -77,7 +77,7 @@ export function build(detail: boolean) {
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
   /** A box on a face whose sides share their corner vertices: soft edges, half the bytes. Thin plates are one quad in the Low model. */
   const sbox = (part: Part, F: Face, s0: number, s1: number, h0: number, h1: number, d0: number, d1: number, skip = 'k') => {
-    if (!hi && d1 <= 0.2 && d0 >= 0) { fpoly(part, F, [[s0, h0], [s1, h0], [s1, h1], [s0, h1]], Math.max(d1, 0.08)); return }
+    if (!hi && d1 <= 0.2 && d0 >= 0) { fpoly(part, F, [[s0, h0], [s1, h0], [s1, h1], [s0, h1]], Math.max(d1, 0.06)); return }
     const has = (c: string) => !skip.includes(c)
     const N = (i: number, j: number): V3 => { const t = has(i ? 'r' : 'l') ? (i ? 0.55 : -0.55) : 0, u = has(j ? 't' : 'b') ? (j ? 0.6 : -0.6) : 0, l = Math.hypot(t, u, 1); return [(F.t[0] * t + F.o[0]) / l, (F.t[1] * t + F.o[1]) / l, u / l] }
     const Q = (c: number[][]) => { const v = c.map(([i, j, k]: number[]) => F.P(i ? s1 : s0, j ? h1 : h0, k ? d1 : d0)), n = c.map(([i, j]: number[]) => N(i, j)); part.tri(v[0], v[1], v[2], undefined, undefined, undefined, [n[0], n[1], n[2]]); part.tri(v[0], v[2], v[3], undefined, undefined, undefined, [n[0], n[2], n[3]]) }
@@ -151,7 +151,7 @@ export function build(detail: boolean) {
   }
   const line = (...p: XY[]) => p
   const plinth = (l: XY[], z = PL, d = 0.28) => run(W, l, hi ? [[d, 0], [d, z - 0.15], [d - 0.13, z], [0, z]] : [[d, 0], [d, z], [0, z]], { ends: true, back: [[0, 0]] })
-  const string = (l: XY[]) => { run(W, l, hi ? [[0, ST[0]], [0.16, ST[0]], [0.16, ST[0] + 0.55], [0.1, ST[0] + 0.6], [0.1, ST[1] - 0.4], [0.42, ST[1] - 0.18]] : [[0, ST[0]], [0.35, ST[1] - 0.3]]); run(D, l, hi ? [[0.42, ST[1] - 0.18], [0.42, ST[1]], [0, ST[1] + 0.05]] : [[0.35, ST[1] - 0.3], [0.35, ST[1]], [0, ST[1]]]) }
+  const string = (l: XY[]) => { run(W, l, hi ? [[0, ST[0]], [0.16, ST[0]], [0.16, ST[0] + 0.55], [0.1, ST[0] + 0.6], [0.1, ST[1] - 0.4], [0.42, ST[1] - 0.18]] : [[0, ST[0]], [0.35, ST[1] - 0.3]], { back: [[0, ST[1] - (hi ? 0.18 : 0.3)]] }); run(D, l, hi ? [[0.42, ST[1] - 0.18], [0.42, ST[1]], [0, ST[1] + 0.05]] : [[0.35, ST[1] - 0.3], [0.35, ST[1]], [0, ST[1]]], { back: [[0, ST[1] - (hi ? 0.18 : 0.3)]] }) }
   const sill = (l: XY[]) => { if (hi) run(W, l, [[0, HL - 0.12], [0.3, HL], [0.3, HL + 0.1], [0, HL + 0.14]]) }
   /** The big cornice: bed moulding, dentil blocks, dark weathered crown. */
   const cornice = (l: XY[]) => {
@@ -165,7 +165,7 @@ export function build(detail: boolean) {
     if (rich && hi) for (let i = 0; i < l.length - 1; i++) {
       const F = face(l[i], l[i + 1]); if (F.L < 2) continue
       const n = Math.max(1, Math.round(F.L / 4.1)), p = F.L / n
-      for (let k = 0; k <= n; k++) { const s = Math.max(0.5, Math.min(F.L - 0.5, k * p)); sbox(D, F, s - 0.5, s + 0.5, CO[1], PA + 0.08, 0.1, 0.3) }
+      for (let k = 0; k <= n; k++) { const s = Math.max(0.5, Math.min(F.L - 0.5, k * p)); sbox(D, F, s - 0.5, s + 0.5, CO[1], PA + 0.08, 0.1, 0.3); fpoly(D, F, [[s - 0.5, PA - 0.02], [s + 0.5, PA - 0.02], [s + 0.5, PA + 0.08], [s - 0.5, PA + 0.08]], 0.1, -1) }
       for (let k = 0; k < n; k++) {
         const c = (k + 0.5) * p; fpoly(W, F, rectShape(c, p - 1.5, CO[1] + 0.3, PA - 0.25), 0.17)
 for (const q of [-1, 0, 1]) { const e = (p - 1.6) / 3, m = c + q * e, z = (CO[1] + PA) / 2 + 0.02; fpoly(D, F, [[m - e * 0.46, z], [m - e * 0.2, z - 0.3], [m + e * 0.2, z - 0.3], [m + e * 0.46, z], [m + e * 0.2, z + 0.3], [m - e * 0.2, z + 0.3]], 0.235) }
@@ -319,7 +319,7 @@ for (const q of [-1, 0, 1]) { const e = (p - 1.6) / 3, m = c + q * e, z = (CO[1]
       for (const i of [1, 2, 3]) { const X = face(ring[i], ring[(i + 1) % 4]); fpoly(i === 2 ? R : D, X, rectShape(X.L / 2, X.L, z0, z1)) }
       run(D, ring, hi ? [[0, z1 - 0.1], [0.3, z1], [0.3, z1 + 0.45], [0.85, z1 + 0.65], [0.85, z1 + 1.1], [0.7, z1 + 1.15]] : [[0, z1 - 0.1], [0.85, z1 + 0.65], [0.85, z1 + 1.1], [0.7, z1 + 1.15]], { closed: true })
       brackets(W, [ring[0], ring[1]], z1 + 0.02, z1 + 0.6, 0.25, 0.7, 0.8, 0.32)
-      const o = offsetLine(ring, 0.75, true), top: V3[] = [F.P(e, 31.9, -3.0), F.P(e, 31.9, -4.6)], q = o.map(([x, y]: XY): V3 => [x, y, z1 + 1.12])
+      const o = offsetLine(ring, 0.7, true), top: V3[] = [F.P(e, 31.9, -3.0), F.P(e, 31.9, -4.6)], q = o.map(([x, y]: XY): V3 => [x, y, z1 + 1.15])
       poly(R, [q[0], q[1], top[0]], [F.o[0], F.o[1], 2]); poly(R, [q[1], q[2], top[1], top[0]], [F.t[0], F.t[1], 2]); poly(R, [q[2], q[3], top[1]], [-F.o[0], -F.o[1], 2]); poly(R, [q[3], q[0], top[0], top[1]], [-F.t[0], -F.t[1], 2])
     }
   }
@@ -372,7 +372,7 @@ for (const q of [-1, 0, 1]) { const e = (p - 1.6) / 3, m = c + q * e, z = (CO[1]
     const rot = Math.atan2(F.t[1], F.t[0]), p = pt(H, c, 0.2)
     if (hi) { extrude(W, H, [[c - 0.8, z1 + 3.0], [c - 0.8, z1 + 1.7], [c, z1 + 1.05], [c + 0.8, z1 + 1.7], [c + 0.8, z1 + 3.0]], 0.05, 0.3, { back: false }); for (const g of [-1, 1]) { const u = pt(H, c + g * 1.35, 0.15); lump(D, u[0], u[1], z1 + 1.9, 0.45, 0.35, 0.95, rot); const v = pt(H, c + g * 2.6, -0.3); lump(D, v[0], v[1], z1 + 2.2, 0.5, 0.5, 0.5) } ; lump(D, p[0], p[1], z1 + 3.5, 0.6, 0.35, 0.5, rot); lump(D, p[0], p[1], z1 + 4.9, 0.3, 0.3, 0.4) } else fpoly(W, H, [[c - 0.8, z1 + 3.0], [c - 0.8, z1 + 1.7], [c, z1 + 1.05], [c + 0.8, z1 + 1.7], [c + 0.8, z1 + 3.0]], 0.15)
     const e = z1 + 0.88, tz = 32.3, a = pt(H, c - h - 0.7, -0.5), b = pt(H, c + h + 0.7, -0.5), a2 = pt(H, c - h - 0.7, -8.9), b2 = pt(H, c + h + 0.7, -8.9), m = pt(H, c, -0.5), m2 = pt(H, c, -8.9)
-    poly(R, [[...a, e], [...m, tz], [...m2, tz], [...a2, e]], [-F.t[0] * 0.5, -F.t[1] * 0.5, 1]); poly(R, [[...m, tz], [...b, e], [...b2, e], [...m2, tz]], [F.t[0] * 0.5, F.t[1] * 0.5, 1]); poly(R, [[...a, e], [...b, e], [...m, tz]], [F.o[0], F.o[1], 0])
+    poly(R, [[...a, e], [...m, tz], [...m2, tz], [...a2, e]], [-F.t[0] * 0.5, -F.t[1] * 0.5, 1]); poly(R, [[...m, tz], [...b, e], [...b2, e], [...m2, tz]], [F.t[0] * 0.5, F.t[1] * 0.5, 1]); poly(R, [[...a, e], [...b, e], [...b2, e], [...a2, e]], [0, 0, -1]); poly(R, [[...a, e], [...b, e], [...m, tz]], [F.o[0], F.o[1], 0])
   }
   {
     const F = face(N4, N5), pitch = F.L / 8, cs = Array.from({ length: 8 }, (_: unknown, i: number) => (i + 0.5) * pitch), r = rows(cs, 1.75)
@@ -380,7 +380,7 @@ for (const q of [-1, 0, 1]) { const e = (p - 1.6) / 3, m = c + q * e, z = (CO[1]
     front(F, ST[1] - 0.1, CO[0] + 0.1, cs.map((s: number): Win => ({ s, w: 2.4, h0: 16.4, h1: 20.55, arch: true })), { age: 0 })
     for (const s of cs) { archBand(S, F, s, 2.4, 19.35, 0.45, 0.16, { n: hi ? 8 : 5 }); if (hi) for (const g of [-1, 1]) { sbox(S, F, s + g * 1.42 - 0.2, s + g * 1.42 + 0.2, 16.3, 19.1, 0, 0.14, 'kb'); sbox(W, F, s + g * 1.42 - 0.24, s + g * 1.42 + 0.24, 19.1, 19.36, 0, 0.24) } }
     for (let i = 1; i < 8; i++) {
-      const s = i * pitch, p = pt(F, s, 0.2); if (hi) lathe(W, p[0], p[1], [[0.42, 16.2], [0.42, 16.5], [0.33, 16.65], [0.28, 20.7], [0.42, 21.1]], 8, { top: false }); else lathe(W, p[0], p[1], [[0.36, 16.2], [0.32, 21.1]], 4, { top: false })
+      const s = i * pitch, p = pt(F, s, 0.2); if (hi) lathe(W, p[0], p[1], [[0.42, 16.2], [0.42, 16.5], [0.33, 16.65], [0.28, 20.7], [0.42, 21.1]], 8, { top: false, bottom: true }); else lathe(W, p[0], p[1], [[0.36, 16.2], [0.32, 21.1]], 4, { top: false })
       sbox(W, F, s - 0.42, s + 0.42, 21.1, CO[0] + 0.48, 0, 0.76, 'kt')
       if (hi) { const q = pt(F, s, 0.6); lump(D, q[0], q[1], 21.75, 0.32, 0.25, 0.36, Math.atan2(F.t[1], F.t[0])) }
     }
@@ -396,7 +396,7 @@ for (const q of [-1, 0, 1]) { const e = (p - 1.6) / 3, m = c + q * e, z = (CO[1]
     // annex beside the tower door
     const b0: XY = [-22.2, 31.6], b1: XY = [-27.01, 30.72], b2: XY = [-26.13, 25.9], X = face(b0, b1), Y = face(b1, b2)
     front(X, 0, ST[0] + 0.1, [{ s: 2.2, w: 1.35, h0: 11.6, h1: 14.0, trim: 'frame' }, { s: 2.2, w: 1.7, h0: 8.0, h1: 10.9, trim: 'frame', bars: 'none' }], { age: 6, ageFrom: 9 }); front(Y, 0, ST[0] + 0.1, [{ s: 2.5, w: 1.35, h0: MW[0], h1: MW[1], trim: 'plain' }], { age: 6, ageFrom: 4 })
-    string([b0, b1, b2]); cap(R, [b0, b1, b2, [-21.4, 26.8]], ST[1] + 0.12)
+    string([b0, b1, b2]); cap(R, [b0, b1, b2, [-21.4, 26.8]], ST[1] + 0.05)
   }
 
   // ===== tower =====
@@ -429,7 +429,7 @@ for (const q of [-1, 0, 1]) { const e = (p - 1.6) / 3, m = c + q * e, z = (CO[1]
   const ress = (h: number, a0: number, a1: number, o: number): XY[] => { if (!hi) return sq(o - 0.25)
     const q: XY[] = [[a0, -h], [a0, -o], [a1, -o], [a1, -a1], [o, -a1], [o, -a0], [h, -a0]], out: XY[] = []; for (let i = 0; i < 4; i++) for (const [x, y] of q) { let v: XY = [x, y]; for (let k = 0; k < i; k++) v = [-v[1], v[0]]; out.push(tpt(v[0], v[1])) } return out }
   {
-    cap(D, offsetLine(orient([N7, T1, T2, T3], true), -0.3, true), CO[1] - 0.08)
+    cap(D, offsetLine(orient([N7, T1, T2, T3], true), 0.3, true), CO[1] - 0.08); run(D, orient([N7, T1, T2, T3], true), [[0.3, CO[1] - 0.4], [0.3, CO[1] - 0.08]], { closed: true })
     prism(W, sq(3.88), CO[0] + 0.5, 26.0, { top: null }); run(D, sq(3.88), [[0, 25.7], [0.25, 25.8], [0.25, 26.1], [-1.2, 26.15]], { closed: true })
     prism(D, sq(4.13), 26.0, 26.9, { top: null }); cap(D, sq(4.13), 26.9)
     const h = 3.35; stage(S, h, 26.85, 34.1, archShape(h, 3.0, 27.0, 31.2, hi ? 10 : 4), 0.95, 26.97)
@@ -458,7 +458,7 @@ for (const q of [-1, 0, 1]) { const e = (p - 1.6) / 3, m = c + q * e, z = (CO[1]
     run(D, r8, hi ? [[0, 47.3], [0.35, 47.5], [0.35, 47.85], [-0.6, 48.0]] : [[0, 47.3], [0.35, 47.85], [-0.6, 48.0]], { closed: true })
     if (hi) for (let i = 0; i < 16; i++) { const a = (Math.PI * i) / 8, p = tpt(2.95 * Math.cos(a), 2.95 * Math.sin(a)); lump(D, p[0], p[1], 48.05, 0.38, 0.38, 0.4, 0, 5) }
     const dome: XY[] = hi ? [[2.95, 47.7], [2.93, 48.4], [2.8, 49.2], [2.55, 50.0], [2.15, 50.8], [1.6, 51.5], [0.95, 52.0], [0.55, 52.15]] : [[2.95, 47.7], [2.85, 49.0], [2.2, 50.7], [1.1, 51.9], [0.55, 52.15]]
-    lathe(D, TC[0], TC[1], dome, hi ? 20 : 12, { top: false }); if (hi) for (const [q, z] of [[2.9, 48.75], [2.7, 49.6], [2.36, 50.45], [1.86, 51.2]]) lathe(D, TC[0], TC[1], [[q + 0.02, z - 0.05], [q + 0.09, z], [q - 0.02, z + 0.07]], 20, { top: false })
+    lathe(D, TC[0], TC[1], dome, hi ? 20 : 12, { top: false }); if (hi) for (const [q, z] of [[2.9, 48.75], [2.7, 49.6], [2.36, 50.45], [1.86, 51.2]]) lathe(D, TC[0], TC[1], [[q + 0.02, z - 0.05], [q + 0.09, z], [q - 0.12, z + 0.07]], 20, { top: false })
     lathe(D, TC[0], TC[1], hi ? [[0.75, 51.95], [0.75, 52.25], [0.42, 52.5], [0.5, 53.0]] : [[0.75, 51.95], [0.5, 53.0]], hi ? 8 : 5)
     const fa = Math.atan2(TN[1], TN[0]); if (hi) { statue(A, TC[0], TC[1], 52.95, 2.7, fa, { pose: 'stand' }); const p = tpt(0.62, 0.2); limb(A, [p[0], p[1], 52.95], [p[0], p[1], 56.1], 0.06, 0.05, 4) } else lathe(A, TC[0], TC[1], [[0.52, 53.0], [0.36, 54.2], [0.5, 55.0], [0.12, 55.3], [0.22, 55.55], [0, 55.8]], 5)
   }
