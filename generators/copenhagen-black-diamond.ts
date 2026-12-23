@@ -14,6 +14,10 @@
  * Oresund CC BY 2.0, and others; the catalog lists them). They put the roof
  * 25.7 m above the pavement, the granite's underside at 3.15 m, and the four
  * faces out of plumb by 2.1 to 5.5 m.
+ * The two upper bridges pass through the open part of the annexe's screen,
+ * above its roof; the photo from the square (Den Sorte Diamant 7, by Thue,
+ * public domain) shows something dark and closed behind the glass there but
+ * not its form, so the closed landings each bridge enters are estimated.
  * Not photographed, so kept plain or estimated: the middle of the Diamond's
  * north-east face, the land side of the low wing beyond its first bay, the old
  * library's courts and its low addition at the north-east end. The old
@@ -89,6 +93,7 @@ function build(detail: boolean) {
       const j = (k + 1) % 4, m = [0, 1, 2].map((i) => (c[k][0] + c[j][0]) * s[i] + (c[k][1] + c[j][1]) * w[i]) as V3
       face(p, [q(a, k), q(a, j), q(b, j), q(b, k)], m)
     }
+    face(p, [0, 1, 2, 3].map((k) => q(a, k)), d.map((v) => -v) as V3); face(p, [0, 1, 2, 3].map((k) => q(b, k)), d as V3)
   }
 
   // ================================================================ the Diamond
@@ -121,6 +126,8 @@ function build(detail: boolean) {
         const y0 = -17.6 + (i * 33) / n, y1 = y0 + 33 / n
         face(win, [e2(y0, z), e2(y1, z), e2(y1, z + 1), e2(y0, z + 1)], [s, -0.4, 0])
         face(granite, [e2(y0, z), e2(y1, z), [side(y1, z), y1, z], [side(y0, z), y0, z]], [0, 0, -1])
+        face(win, [e2(y0, z), e2(y1, z), e2(y1, z + 1), e2(y0, z + 1)], [-s, 0.4, 0])
+        face(granite, [e2(y0, z), e2(y1, z), [side(y1, z), y1, z], [side(y0, z), y0, z]], [0, 0, 1])
       }
     }
   }
@@ -171,14 +178,14 @@ function build(detail: boolean) {
   // Street side: a glass curtain wall in dark frames.
   const bl = (z: number) => at(X0, z) + 0.35, br = (z: number) => at(X1, z) - 0.35
   face(win, [BACK.pt(at(X0, ZB), ZB), BACK.pt(at(X1, ZB), ZB), BACK.pt(at(X1, H), H), BACK.pt(at(X0, H), H)], BACK.out)
-  for (const s of [0, 1]) face(s ? granite : pale, (s ? [br(ZB), at(X1, ZB), at(X1, H), br(H)] : [at(X0, ZB), bl(ZB), bl(H), at(X0, H)]).map((x, i) => BACK.pt(x, i < 2 ? ZB : H, 0.07)), BACK.out)
+  for (const s of [0, 1]) face(s ? granite : pale, (s ? [br(ZB), at(X1, ZB), at(X1, H), br(H)] : [at(X0, ZB), bl(ZB), bl(H), at(X0, H)]).map((x, i) => BACK.pt(x, i < 2 ? ZB : H, 0.05)), BACK.out)
   for (let k = 0; k < 7; k++) {
     const z = ZB + 0.05 + k * 3.6
     panel(granite, BACK, at(X0, z), at(X1, z), z, z + 0.5, 0.1)
     if (detail) for (const o of [1.4, 2.5]) if (z + o < H) panel(granite, BACK, at(X0, z + o), at(X1, z + o), z + o, z + o + 0.12, 0.08)
   }
   const nm = detail ? 27 : 9
-  for (let i = 1; i < nm; i++) { const x = -52.9 + (i * 79.5) / nm; panel(granite, BACK, x - jw, x + jw, ZB, H, 0.07) }
+  for (let i = 1; i < nm; i++) { const x = -52.9 + (i * 79.5) / nm; panel(granite, BACK, x - jw, x + jw, ZB, H, 0.05) }
 
   // Underside, ground storey and the granite leg at the harbour corner.
   face(granite, [[at(X0, ZB), at(YF, ZB), ZB], [at(X1, ZB), at(YF, ZB), ZB], [at(X1, ZB), at(YB, ZB), ZB], [at(X0, ZB), at(YB, ZB), ZB]], [0, 0, -1])
@@ -188,11 +195,11 @@ function build(detail: boolean) {
   for (const w of [GF, GW]) { w.rect(win, 0, w.L, 0.25, ZB); w.rect(pale, 0, w.L, 0, 0.25); w.rect(pale, 0, w.L, 0.25, 0.4, 0.05) }
   GE.rect(granite, 0, GE.L, 0, ZB); GB.rect(pale, 0, GB.L, 0, ZB)
   GB.rect(win, 0.5, 9, 0.2, 2.9, 0.06); GB.rect(win, 27, 33, 0.2, 2.9, 0.06) // glazed bays in the stone street wall
-  for (const w of [GF, GW]) { const n = Math.round(w.L / (detail ? 3.6 : 9)); for (let i = 1; i < n; i++) { const u = (i * w.L) / n; w.rect(granite, u - (detail ? 0.12 : 0.25), u + (detail ? 0.12 : 0.25), 0.25, ZB, 0.06) } }
+  for (const w of [GF, GW]) { const n = Math.round(w.L / (detail ? 3.6 : 9)); for (let i = 1; i < n; i++) { const u = (i * w.L) / n; w.rect(granite, u - (detail ? 0.12 : 0.25), u + (detail ? 0.12 : 0.25), 0.25, ZB, 0.08) } }
   // Doors: two in the atrium front, one each side of it (harbour), one to the square.
   const door = (w: Wall, u: number, hw: number) => {
-    if (detail) { w.rect(pale, u - hw - 0.12, u + hw + 0.12, 0.1, 2.7, 0.1); w.rect(win, u - hw, u - 0.05, 0.12, 2.55, 0.14); w.rect(win, u + 0.05, u + hw, 0.12, 2.55, 0.14) }
-    else { w.rect(pale, u - hw - 0.2, u + hw + 0.2, 0.1, 2.75, 0.08); w.rect(win, u - hw + 0.1, u + hw - 0.1, 0.12, 2.5, 0.12) }
+    if (detail) { w.rect(pale, u - hw - 0.12, u + hw + 0.12, 0.1, 2.7, 0.12); w.rect(win, u - hw, u - 0.05, 0.12, 2.55, 0.16); w.rect(win, u + 0.05, u + hw, 0.12, 2.55, 0.16) }
+    else { w.rect(pale, u - hw - 0.2, u + hw + 0.2, 0.1, 2.75, 0.13); w.rect(win, u - hw + 0.1, u + hw - 0.1, 0.12, 2.5, 0.18) }
   }
   for (const x of [-30.5, -15.1, -5.6, 11.2, 18.6]) door(GF, GF.ux(x), 1.25)
   for (const y of [-6, 7]) door(GW, GW.uy(y), 1.25)
@@ -218,6 +225,7 @@ function build(detail: boolean) {
     }
   }
   face(granite, [[-18.6, YB[0], H], [-6, YB[0], H], [-6, YB[0] - 1, H], [-18.6, YB[0] - 1, H]], [0, 0, 1])
+  flat(pale, -22.3, 1, -19, YB[0] - 0.9, R - 0.03) // the roof under the rooflights, seen between them and the granite
   const teeth = detail ? 10 : 7, half = (y: number): XY => {
     const l = y < -5.5 ? -22.09 : y < 7 ? -22.2 : y < 15.5 ? -22.2 + ((y - 7) / 8.5) * 3.6 : -18.6
     return [l, y < -5.5 ? 0.92 - ((y + 20.1) / 14.6) * 4.1 : y < 7 ? -3.3 : y < 11.7 ? -3.4 - ((y - 7) / 4.7) * 2.5 : -6]
@@ -257,14 +265,14 @@ function build(detail: boolean) {
     face(pale, [P(0, 0, top(0)), P(1, 0, top(0)), P(1, 1, top(1)), P(0, 1, top(1))], [0, 0, 1])
     face(granite, [P(0, 0, top(0) - 0.3), P(1, 0, top(0) - 0.3), P(1, 1, top(1) - 0.3), P(0, 1, top(1) - 0.3)], [0, 0, -1])
   }
-  link([-38.4, -34.7, -43.3, -39.8], [16.2, 17.1, 0, 0], 20.4, 37.1, [20.3, 20.3], true)
-  link([7.5, 11.3, 12, 15.7], [18.8, 19.7, 0, 0], 20.2, 37.3, [22.8, 22.8], true)
-  link([-22.37, -4, -22.37, -4], [7.1, 8.1, 0, 0], 21.4, 36.5, [16.1, 13.4], false)
+  link([-38.4, -34.7, -43.3, -39.8], [16.2, 17.1, 0, 0], 20.1, 38, [20.3, 20.3], true)
+  link([7.5, 11.3, 12, 15.7], [18.8, 19.7, 0, 0], 19.8, 38.2, [22.8, 22.8], true)
+  link([-22.37, -4, -22.37, -4], [7.1, 8.1, 0, 0], 20.6, 36.7, [16.1, 13.4], false)
 
   // ================================================================ the annexe in front of the old library
   const core = 15.4, SX0 = -54.8, SX1 = 27.7, TH = 1.1
   for (const x of [SX0, SX1 - TH]) { // leaning granite end walls
-    const r = (z: number): V3[] => { const k = (z * 2.7) / 25.6; return [[x, 35.2 + k, z], [x + TH, 35.2 + k, z], [x + TH, 43.5 + k, z], [x, 43.5 + k, z]] }
+    const r = (z: number): V3[] => { const k = (z * 2.7) / 25.6; return [[x, 35.12 + k, z], [x + TH, 35.12 + k, z], [x + TH, 43.5 + k, z], [x, 43.5 + k, z]] }
     granite.loft([r(0), r(25.6)]); granite.cap(r(25.6), true)
   }
   const sx0 = SX0 + TH, sx1 = SX1 - TH
@@ -275,10 +283,27 @@ function build(detail: boolean) {
   const posts = detail ? 20 : 8
   for (let i = 1; i < posts; i++) { const u = sx0 + ((sx1 - sx0) * i) / posts; panel(pale, SCREEN, u - (detail ? 0.08 : 0.14), u + (detail ? 0.08 : 0.14), 0.8, 25.2, 0.06) }
   for (let z = detail ? 2.55 : 4.35; z < 25; z += detail ? 1.8 : 3.6) panel(pale, SCREEN, sx0, sx1, z - 0.07, z + 0.07, 0.05)
+  { // the bars seen from behind, above the annexe's roof
+    const rear: Lean = { pt: SCREEN.pt, out: [0, 1, 0] }
+    for (let i = 1; i < posts; i++) { const u = sx0 + ((sx1 - sx0) * i) / posts, h = detail ? 0.08 : 0.14; panel(pale, rear, u - h, u + h, core, 25.2, 0.06) }
+    for (let z = detail ? 2.55 : 4.35; z < 25; z += detail ? 1.8 : 3.6) if (z > core + 0.1) panel(pale, rear, sx0, sx1, z - 0.07, z + 0.07, 0.05)
+  }
   { // slit window in the south-west end wall
     const k = (z: number) => (z * 2.7) / 25.6
     face(win, [[SX0 - 0.05, 42.0 + k(1), 1], [SX0 - 0.05, 42.6 + k(1), 1], [SX0 - 0.05, 42.6 + k(14.7), 14.7], [SX0 - 0.05, 42.0 + k(14.7), 14.7]], [-1, 0, 0])
     if (detail) for (const z of [3.4, 6.2, 9, 11.8]) face(granite, [[SX0 - 0.08, 41.95 + k(z), z], [SX0 - 0.08, 42.65 + k(z), z], [SX0 - 0.08, 42.65 + k(z), z + 0.15], [SX0 - 0.08, 41.95 + k(z), z + 0.15]], [-1, 0, 0])
+  }
+  // The landings of the two upper bridges: a closed room behind the screen, standing on
+  // the annexe's roof and running back to the old library, which each bridge enters.
+  for (const [x0, x1, zt] of [[-44.1, -39, 21], [11.2, 16.5, 23.1]]) {
+    const fr = (z: number) => SCREEN.pt(0, z)[1] + 0.3, back = 46.5 // the back stands in the old library's roof
+    const ring = (z: number, o = 0): V3[] => [[x0 - o, fr(z) - o * 0.5, z], [x1 + o, fr(z) - o * 0.5, z], [x1 + o, back, z], [x0 - o, back, z]]
+    granite.loft([ring(core - 0.1), ring(zt - 0.4)])
+    pale.loft([ring(zt - 0.4, 0.15), ring(zt, 0.15)]); pale.cap(ring(zt, 0.15), true); pale.cap(ring(zt - 0.4, 0.15), false)
+    for (const [x, s] of [[x0, -1], [x1, 1]]) { // a window band on each side, at the bridge's own glazing height
+      const n = detail ? 3 : 1, a = 38.9, w = (43.6 - a) / n, z0 = zt - 3, z1 = zt - 0.8, X = x + s * 0.06
+      for (let i = 0; i < n; i++) { const y = a + i * w; face(win, [[X, y, z0], [X, y + w - (detail ? 0.15 : 0), z0], [X, y + w - (detail ? 0.15 : 0), z1], [X, y, z1]], [s, 0, 0]) }
+    }
   }
   // The steel frame that carries the open part of the screen.
   const fn = detail ? 9 : 5
@@ -318,7 +343,7 @@ function build(detail: boolean) {
   hip(13.95, LY0 - 0.1, LX1 + EV, 83, 21.4, false, [6.8, 0.1])
   hip(-20.4, 50, -8.2, 84, 21.2, false, [0.1, 0.1])
   hip(LX0 - EV, 75.7, LX1 + EV, LY1 + EV, 25.6, true, [12.3, 12.3])
-  for (const [x0, y0, x1, y1] of [[LX0 - EV, LY0, LX1 + EV, LY1 + EV]]) { // gutter and eave soffit
+  for (const [x0, y0, x1, y1] of [[LX0 - EV, LY0 - 0.06, LX1 + EV, LY1 + EV]]) { // gutter and eave soffit
     const g = rectRing(x0, y0, x1, y1), i4 = rectRing(LX0, LY0, LX1, LY1)
     g.forEach((p, i) => {
       const j = (i + 1) % 4, w = new Wall(p, g[j])
@@ -390,7 +415,10 @@ function build(detail: boolean) {
       const e0 = w.at(u + s * (hw + 0.2), sh - 0.1, o + 0.15), e1 = w.at(u, tip + 0.15, o + 0.15), b0 = w.at(u + s * (hw + 0.2), sh - 0.1, -0.45), b1 = w.at(u, tip + 0.15, -0.45)
       face(pale, [e0, e1, b1, b0], [w.t[0] * s, w.t[1] * s, 1.2])
       w.poly(pale, [[u + s * (hw + 0.2), sh - 0.1], [u, tip + 0.15], [u, tip - 0.5], [u + s * (hw + 0.2), sh - 0.75]], o + 0.15)
+      face(pale, [w.at(u + s * (hw + 0.2), sh - 0.1, -0.45), w.at(u, tip + 0.15, -0.45), w.at(u, tip - 0.5, -0.45), w.at(u + s * (hw + 0.2), sh - 0.75, -0.45)], [-w.n[0], -w.n[1], 0])
+      face(pale, [w.at(u + s * (hw + 0.2), sh - 0.75, o + 0.15), w.at(u + s * hw, sh - 0.65, o), w.at(u + s * hw, sh - 0.65, -0.45), w.at(u + s * (hw + 0.2), sh - 0.75, -0.45)], [0, 0, -1])
     }
+    face(brick, [w.at(u - hw, sh, -back), w.at(u + hw, sh, -back), w.at(u, tip - 0.3, -back)], [-w.n[0], -w.n[1], 0]) // the roof's far end
     w.rect(brick, u - hw, u + hw, 0, 14.1, o)
     if (window) {
       w.poly(win, arched(u, 3, 5.4, 11, 10), o + 0.06)
@@ -486,8 +514,8 @@ function build(detail: boolean) {
     w.poly(pale, [[0, 0], [w.L, 0], [w.L - s1, FT], [s0, FT]])
     const back = (k: number) => (k < 0 || k > 2 ? null : mid[k])
     const ml = back(i - 1), mr = back(i)
-    if (ml) face(pale, [[x0, y0, 0], [x0, ml[3], 0], [x0 + s0, ml[3], FT], [x0 + s0, y0, FT]], [-1, 0, 0])
-    if (mr) face(pale, [[x1, y1, 0], [x1, mr[2], 0], [x1 - s1, mr[2], FT], [x1 - s1, y1, FT]], [1, 0, 0])
+    if (ml) face(pale, [[x0, y0, 0], [x0, ml[3] + 0.3, 0], [x0 + s0, ml[3] + 0.3, FT], [x0 + s0, y0, FT]], [-1, 0, 0])
+    if (mr) face(pale, [[x1, y1, 0], [x1, mr[2] + 0.3, 0], [x1 - s1, mr[2] + 0.3, FT], [x1 - s1, y1, FT]], [1, 0, 0])
     if (i) lid(x0 + s0, x1 - s1, y0, y1)
     else { // the first block has a small open court
       const c = [36.1, 42.2, -10.4, 6.2], xe = x1 - s1
@@ -505,7 +533,7 @@ function build(detail: boolean) {
     } else if (i < 3) { w.rect(win, 4.6, 7.8, 0.1, 2.6, o); w.rect(win, 4.7, 5.2, 3.2, 5.7, o) }
     else { w.rect(win, 4.6, 7.6, 0.1, 2.6, o); w.rect(win, 4.7, 5.2, 3.2, 5.7, o); if (detail) for (const u of [12, 14.4]) for (const z of [2.6, 4.2]) w.rect(win, u, u + 0.8, z, z + 0.8, o) }
   })
-  mid.forEach(([x0, x1, y0, y1]) => { const w = new Wall([x0, y0], [x1, y1]); w.rect(pale, 0, w.L, 0, FT); w.rect(win, 0.6, w.L - 0.6, 0.2, 6.2, 0.06); if (detail) for (let k = 1; k < 4; k++) w.rect(pale, (k * w.L) / 4 - 0.08, (k * w.L) / 4 + 0.08, 0.2, 6.2, 0.1); lid(x0 - notch, x1 + notch, y0, y1) })
+  mid.forEach(([x0, x1, y0, y1]) => { const w = new Wall([x0, y0], [x1, y1]); w.poly(pale, [[0, 0], [w.L, 0], [w.L + notch, FT], [-notch, FT]]); w.rect(win, 0.6, w.L - 0.6, 0.2, 6.2, 0.06); if (detail) for (let k = 1; k < 4; k++) w.rect(pale, (k * w.L) / 4 - 0.08, (k * w.L) / 4 + 0.08, 0.2, 6.2, 0.1); lid(x0 - notch, x1 + notch, y0, y1) })
   // The street side: one long louvred window and the service door.
   { const w = new Wall(north[1], north[0]); w.rect(win, 1, 8.6, 5, 6.3, 0.06); w.rect(granite, 5.6, 7.8, 0.1, 3.2, 0.06) }
   { const w = new Wall(north[2], north[1]); w.rect(win, 0.6, w.L, 5, 6.3, 0.06) }
