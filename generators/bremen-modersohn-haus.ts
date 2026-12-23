@@ -38,7 +38,8 @@
  * Simplified: the gilded relief keeps the large bodies (figure, sword, dragon)
  *   placed from a rectified photo, its clouds and crowds are a few small
  *   solids; the bronzes are turned posts, the arms of 1571 lost their lions'
- *   detail. Six materials: the cobalt lanterns have their own, so carved stone
+ *   detail. Six materials: the cobalt lanterns and the museum's blue sign board at
+ *   the entrance have their own (no night photo shows either lit), so carved stone
  *   (tablet, arms) shares the grey-green render, and the egg, a paler
  *   brown in life, and the court wall's string course share the brick.
  * Low model: flat windows, a few broad ledges for the courses, a plain railing,
@@ -69,8 +70,9 @@
  *   Böttcherstraße in Bremen 1.JPG - Dr. Bernd Gross, CC BY-SA 3.0
  */
 import { Part, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish, windowVariant } from './palette'
+import { PALETTE, finish } from './palette'
 import { type Cut, type Face, type XY, at, band, bar, box, disc, facing, fan, lathe, plane, plate, post, rect, relief, rim, round, open, save, strip, triangulate } from './bremen-liebfrauenkirche'
+import { dropHidden } from './bremen-hidden'
 
 // ================================================================ kit of the four Böttcherstrasse houses
 /** A wall from plan point a to b, left to right seen from outside; u runs from 0 at a to l at b. */
@@ -176,7 +178,7 @@ export function write(id: string, c: XY, bearing: number, low: [Part, MaterialSp
       const e = v[i] - o * c[0], n = -v[i + 2] - o * c[1]
       v[i] = e * Math.cos(b) - n * Math.sin(b); v[i + 2] = -(e * Math.sin(b) + n * Math.cos(b))
     }
-    save(file, id, used)
+    save(file, id, dropHidden(used.map(([part, material]: [Part, MaterialSpec]) => ({ part, material }))).map(({ part, material }: { part: Part; material: MaterialSpec }): [Part, MaterialSpec] => [part, material]))
   }
   const a = anchor(c); console.log(id, 'lng', a.lng.toFixed(7), 'lat', a.lat.toFixed(7), 'bearing', bearing)
 }
@@ -626,7 +628,7 @@ export function build(D: boolean): Mats {
 }
 export const spec = (m: Mats): [Part, MaterialSpec][] => [
   [m.brick, BRICK],
-  [m.blue, windowVariant(2, 0x4444b4)],
+  [m.blue, finish('cobalt-glass', 0x34508f)],
   [m.dark, IRON],
   [m.green, finish('green-render-and-copper', 0x7f9f8d)],
   [m.gold, finish('gilding', 0xc6a24c, 0.5)],

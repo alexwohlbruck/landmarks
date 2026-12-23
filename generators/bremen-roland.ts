@@ -43,6 +43,7 @@
 import { writeFileSync } from 'node:fs'
 import { Part, cross, sub, len, writeGlb, type V3, type MaterialSpec } from './mesh'
 import { finish } from './palette'
+import { dropHidden } from './bremen-hidden'
 
 // ===== Sculpture kit =========================================================
 export type XY = [number, number]
@@ -491,13 +492,13 @@ function build(detail: boolean) {
 if (import.meta.main) {
   for (const detail of [false, true]) {
     const m = build(detail)
-    writeModel(`models/bremen-roland${detail ? '.detail' : ''}.glb`, 'bremen-roland', [
+    writeModel(`models/bremen-roland${detail ? '.detail' : ''}.glb`, 'bremen-roland', dropHidden([
       { part: m.lime, material: finish('limestone', 0xddd5c5) },
       { part: m.sand, material: finish('sandstone', 0x9c8d78) },
       { part: m.red, material: finish('cloak-red', 0xa9604f) },
       { part: m.green, material: finish('lantern-green', 0x6f9f82) },
       { part: m.gold, material: finish('gilding', 0xd2a94f) },
       { part: m.dark, material: finish('iron-black', 0x4a4a4b) },
-    ])
+    ]))
   }
 }

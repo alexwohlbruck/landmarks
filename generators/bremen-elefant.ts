@@ -35,13 +35,14 @@
  * Estimated: how far the relief stands out, the far flank (mirrored), the
  * crypt door behind its hedge. No photo shows the north-east end of the
  * plinth: left plain. Invented: the exact places of the single standing-out
- * bricks. Left out: the stair pit below the lawn, the plaques.
+ * bricks, fewer than in life. Left out: the stair pit below the lawn, the plaques.
  */
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { face, makeKit, orient, poly, rect, triangulate, type Open } from './bremen-baumwollboerse'
+import { dropHidden } from './bremen-hidden'
 
 type XY = [number, number]
 
@@ -178,11 +179,32 @@ function build(detail: boolean) {
       if (p.length < 3) { cells[j].push(null); continue }
       const c: XY = [p.reduce((t: number, q: XY) => t + q[0], 0) / p.length, p.reduce((t: number, q: XY) => t + q[1], 0) / p.length], l = layerAt(c[0], c[1])
       cells[j].push({ l, p })
-      for (const g of [1, -1]) for (const t of triangulate(p)) {
-        const u: number[] = [0, 0], n = t.map(([s, h]: XY) => normal(l, s, h, g)), v = t.map(([s, h]: XY) => P(s, g * layerW(l, s, h), h))
-        ;(inShade(l, c) ? shade : body).tri(v[0], v[1], v[2], u, u, u, n)
-      }
     }
+  }
+  // Four cells of one layer are laid as one; a midpoint stays on every side whose neighbour needs it, so nothing gapes.
+  const mid = (c: Cell): XY => [c.p.reduce((t: number, q: XY) => t + q[0], 0) / c.p.length, c.p.reduce((t: number, q: XY) => t + q[1], 0) / c.p.length]
+  const area = (p: XY[]) => p.reduce((t: number, a: XY, i: number) => { const b = p[(i + 1) % p.length]; return t + (a[0] * b[1] - b[0] * a[1]) / 2 }, 0)
+  const block = (i: number, j: number): Cell | null => {
+    if (!detail || i < 0 || j < 0) return null
+    const four = [cells[j]?.[i], cells[j]?.[i + 1], cells[j + 1]?.[i], cells[j + 1]?.[i + 1]]
+    if (four.some((c: Cell | null | undefined) => !c || Math.abs(area(c.p)) < DS * DH * 0.999 || c.l !== four[0]!.l || inShade(c.l, mid(c)) !== inShade(four[0]!.l, mid(four[0]!)))) return null
+    return { l: four[0]!.l, p: rect(S0 + i * DS, S0 + (i + 2) * DS, H0 + j * DH, H0 + (j + 2) * DH).map(([s, h]: XY) => pt(s, h)) }
+  }
+  const lay = (l: number, c: XY, tris: XY[][]) => {
+    for (const g of [1, -1]) for (const t of tris) {
+      const u: number[] = [0, 0], n = t.map(([s, h]: XY) => normal(l, s, h, g)), v = t.map(([s, h]: XY) => P(s, g * layerW(l, s, h), h))
+      ;(inShade(l, c) ? shade : body).tri(v[0], v[1], v[2], u, u, u, n)
+    }
+  }
+  for (let j = 0; j < nH; j += 2) for (let i = 0; i < nS; i += 2) {
+    const B = block(i, j)
+    if (!B) { for (const c of [cells[j][i], cells[j][i + 1], cells[j + 1]?.[i], cells[j + 1]?.[i + 1]]) if (c) lay(c.l, mid(c), triangulate(c.p)); continue }
+    const m = mid(B), ring: XY[] = []
+    B.p.forEach((a: XY, k: number) => {
+      const b = B.p[(k + 1) % 4], e: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], n = block(i + 2 * Math.sign(Math.round((e[0] - m[0]) * 1e3)), j + 2 * Math.sign(Math.round((e[1] - m[1]) * 1e3)))
+      ring.push(a); if (n?.l !== B.l) ring.push(pt(e[0], e[1]))
+    })
+    lay(B.l, mid(cells[j][i]!), ring.length === 4 ? triangulate(ring) : ring.map((a: XY, k: number): XY[] => [m, a, ring[(k + 1) % ring.length]]))
   }
   /** The step between two layers along an edge, facing the lower one. */
   function cliff(a: XY, b: XY, lo: number, hi: number, to: XY) {
@@ -322,12 +344,12 @@ function build(detail: boolean) {
   /** Single bricks left standing out of the face, in slanting rows. */
   const studs = (F: ReturnType<typeof face>, h0: number, h1: number, keep: Open[], st = 0.95, off = 0) => {
     if (!detail) return
-    for (let r = 0, h = h0 + 0.14; h < h1 - 0.12; r++, h += 0.2) for (let s = 0.35 + ((r * 0.37 + off) % 1) * st; s < F.L - 0.25; s += st) if (!keep.some((o: Open) => Math.abs(o.s - s) < o.w / 2 + 0.2 && h > o.h0 - 0.12 && h < o.h1 + 0.12)) fbox(brick, F, s - 0.09, s + 0.09, h - 0.035, h + 0.035, 0, 0.07)
+    for (let r = 0, h = h0 + 0.14; h < h1 - 0.12; r++, h += 0.26) for (let s = 0.35 + ((r * 0.37 + off) % 1) * st; s < F.L - 0.25; s += st) if (!keep.some((o: Open) => Math.abs(o.s - s) < o.w / 2 + 0.2 && h > o.h0 - 0.12 && h < o.h1 + 0.12)) fbox(brick, F, s - 0.09, s + 0.09, h - 0.035, h + 0.035, 0, 0.07)
   }
   ring12.forEach((a: XY, i: number) => {
     const b = ring12[(i + 1) % 12], F = side(a, b), flank = Math.abs(a[1]) > 2.5 && Math.abs(b[1]) > 2.5
     const o = flank ? [lattice(F, F.L / 2, ZC + 0.4, detail ? 4 : 3, detail ? 5 : 3, detail ? 0.1 : 0.13, detail ? 0.085 : 0.14)] : []
-    wall(F, ZC + D0 - 0.05, ZC + D1, o); studs(F, ZC + D0, ZC + D1, o, 0.9, i * 0.31)
+    wall(F, ZC + D0 - 0.05, ZC + D1, o); studs(F, ZC + D0, ZC + D1, o, 1.15, i * 0.31)
   })
   const lv = (r: XY[], h: number) => r.map(([s, u]: XY) => P(s, u, h))
   const skirt = (part: Part, r0: XY[], h0: number, r1: XY[], h1: number, up: number) => r0.forEach((a: XY, i: number) => {
@@ -363,12 +385,12 @@ function build(detail: boolean) {
         for (let k = 0; k < 9; k++) fbox(door, F, x0 + 0.24 + k * 0.105, x0 + 0.28 + k * 0.105, 0, d.h1 - 0.2, -0.33, -0.27, 'kb')
         fbox(band, F, x0 - 0.08, x1 + 0.08, d.h1, d.h1 + 0.26, 0, 0.05) // the lintel of upright bricks
       }
-      studs(F, 0.35, ZC, [{ ...d, w: 1.6, h1: ZC }], 1.05, 0.4)
+      studs(F, 0.35, ZC, [{ ...d, w: 1.6, h1: ZC }], 1.35, 0.4)
       // the low walls beside the stair
       for (const [c, w] of [[x0 - 0.2, 0.4], [x1 + 0.2, 0.4]]) { fbox(brick, F, c - w / 2, c + w / 2, 0, 0.26, 0, 3.7, 'kb'); fbox(cap, F, c - w / 2 - 0.05, c + w / 2 + 0.05, 0.26, 0.36, 0, 3.75, 'k') }
       return
     }
-    wall(F, 0, ZC, o); studs(F, 0.35, ZC, o, 1.05, i * 0.23)
+    wall(F, 0, ZC, o); studs(F, 0.35, ZC, o, 1.35, i * 0.23)
   })
   skirt(cap, R, 0, RO, 0, -1); skirt(cap, RO, 0, RO, D0, 0)
   // its top, round the twelve-sided plinth
@@ -376,16 +398,16 @@ function build(detail: boolean) {
 
   // Floodlit from the lawn after dark (photos of June 2024): strongest low on the flanks and the head.
   const lit = (p: V3, n: V3) => (p[2] < ZC + D2 ? 0 : (0.75 - 0.055 * (p[2] - 3)) * Math.max(0.15, 1 - Math.max(0, n[2]) * 1.4))
-  const bytes = writeGlb('bremen-elefant', ([
+  const bytes = writeGlb('bremen-elefant', dropHidden(([
     { part: body, material: { ...finish('klinker', 0x9c7c70), floodlight: lit } },
     { part: shade, material: { ...finish('klinker-shade', 0x7f6259), floodlight: lit } },
     { part: band, material: { ...finish('klinker-band', 0xb59584), floodlight: lit } },
     { part: cap, material: finish('klinker-paving', 0x8d655c) },
     { part: dark, material: finish('opening', 0x4a4f57) },
     { part: door, material: { ...PALETTE.metal, color: 0x8a9298 } },
-  ] as { part: Part; material: MaterialSpec }[]).filter((x: { part: Part }) => x.part.triangles > 0), { source: 'generators/bremen-elefant.ts', license: 'CC0-1.0' })
+  ] as { part: Part; material: MaterialSpec }[]).filter((x: { part: Part }) => x.part.triangles > 0)), { source: 'generators/bremen-elefant.ts', license: 'CC0-1.0' })
   const out = join(import.meta.dir, '..', 'models', `bremen-elefant${detail ? '.detail' : ''}.glb`)
   writeFileSync(out, bytes)
-  console.log(out, [body, shade, band, cap, dark, door].reduce((t: number, p: Part) => t + p.triangles, 0), 'triangles', bytes.length, 'bytes', [body, shade, band, cap, dark, door].map((p: Part) => p.triangles).join(' '))
+  console.log(out, bytes.length, 'bytes')
 }
 if (import.meta.main) { build(false); build(true) }

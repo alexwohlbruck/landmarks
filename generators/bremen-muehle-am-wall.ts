@@ -78,6 +78,7 @@
 import { Part, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { type Face, type Open, type XY, makeKit, poly, rect, save, triangulate } from './bremen-baumwollboerse'
+import { dropHidden } from './bremen-hidden'
 
 const rad = (d: number) => (d * Math.PI) / 180
 const T = Math.tan(rad(22.5)), C = Math.cos(rad(22.5))
@@ -448,4 +449,4 @@ function build(detail: boolean) {
   const S = (part: Part, material: MaterialSpec) => ({ part, material })
   return [S(brick, finish('clinker', 0x875b47)), S(slate, finish('slate-timber', 0x968e84)), S(white, finish('white-paint', 0xe8e3d9)), S(red, finish('mill-red', 0x9c3a3b)), S(teal, finish('door-teal', 0x3f7d84)), S(win, PALETTE.window)]
 }
-if (import.meta.main) await save('bremen-muehle-am-wall', build)
+if (import.meta.main) await save('bremen-muehle-am-wall', (detail: boolean) => dropHidden(build(detail)))

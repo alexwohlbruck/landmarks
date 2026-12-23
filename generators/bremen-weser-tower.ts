@@ -56,6 +56,7 @@
 import { Part, type MaterialSpec, type V3 } from './mesh'
 import { finish } from './palette'
 import { face, makeKit, poly, save, triangulate, type Face, type XY } from './bremen-baumwollboerse'
+import { dropHidden } from './bremen-hidden'
 
 const G = 0.45 // street level above the lowest map terrain (at the foot of the south screen)
 const X = 9.1, Y = 21.3 // glass planes; frames stand 0.3 to 0.55 proud
@@ -225,4 +226,4 @@ function build(detail: boolean) {
   const Sx = (part: Part, material: MaterialSpec) => ({ part, material })
   return [Sx(win, { name: 'window', color: 0x3e5a69, roughness: 0.35 }), Sx(frame, finish('steel-grey', 0x767a82)), Sx(trim, finish('aluminium', 0xa6a8a8)), Sx(roof, finish('gravel', 0xaca496)), Sx(glass, { name: 'glass', color: 0x9cc6d2, roughness: 0.2, opacity: 0.28, doubleSided: true }), Sx(led, finish('neon-light-strips', 0xc9d3e6))]
 }
-if (import.meta.main) await save('bremen-weser-tower', build)
+if (import.meta.main) await save('bremen-weser-tower', (detail: boolean) => dropHidden(build(detail)))

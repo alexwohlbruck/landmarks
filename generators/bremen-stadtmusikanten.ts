@@ -43,13 +43,14 @@
 import { Part, type V3 } from './mesh'
 import { finish } from './palette'
 import { ears, limb, plate, prism, rect, skin, smooth, writeModel, type XY } from './bremen-roland'
+import { dropHidden } from './bremen-hidden'
 
 const G = 0.35, PLINTH = 1.4, BASE = G + PLINTH
 const X0 = -0.76 // where the bronze plate's front edge (x = 0 in the photo grid) stands
 
 function build(detail: boolean) {
   const green = new Part(), rubbed = new Part(), brown = new Part(), gold = new Part(), stone = new Part()
-  const N = detail ? 18 : 10, L = detail ? 10 : 6, S = detail ? 4 : 1
+  const N = detail ? 14 : 10, L = detail ? 8 : 6, S = detail ? 3 : 1
   const at = (r: number[]): number[] => [r[0] + X0, r[1], r[2] + BASE, ...r.slice(3)]
   /** An animal's trunk: rows of x, top, bottom, half-width; upright egg-shaped rings. */
   const trunk = (to: Part, rows: number[][], pick?: (x: number) => Part) => {
@@ -60,7 +61,7 @@ function build(detail: boolean) {
     }))
     skin(to, rings, pick ? (k: number) => pick(R[Math.min(k, R.length - 1)][0]) : undefined)
   }
-  const tube = (to: Part, rows: number[][], n = L, side: V3 = [0, 1, 0], pick?: (t: number) => Part) => limb(to, rows.map(at), n, side, S > 1 ? 3 : 1, true, pick)
+  const tube = (to: Part, rows: number[][], n = L, side: V3 = [0, 1, 0], pick?: (t: number) => Part) => limb(to, rows.map(at), n, side, S > 1 ? 2 : 1, true, pick)
   const slab = (to: Part, poly: XY[], y: number, half: number) =>
     plate(to, poly, -half, half, (u: number, v: number, d: number): V3 => [u + X0, y - d, v + BASE])
 
@@ -163,12 +164,12 @@ function build(detail: boolean) {
 if (import.meta.main) {
   for (const detail of [false, true]) {
     const m = build(detail)
-    writeModel(`models/bremen-stadtmusikanten${detail ? '.detail' : ''}.glb`, 'bremen-stadtmusikanten', [
+    writeModel(`models/bremen-stadtmusikanten${detail ? '.detail' : ''}.glb`, 'bremen-stadtmusikanten', dropHidden([
       { part: m.stone, material: finish('plinth-sandstone', 0xb7ab99) },
       { part: m.brown, material: finish('bronze', 0x625747) },
       { part: m.rubbed, material: finish('bronze-rubbed', 0x776545) },
       { part: m.green, material: finish('bronze-patina', 0x5d665b) },
       { part: m.gold, material: finish('bronze-polished', 0xb08d4e) },
-    ])
+    ]))
   }
 }
