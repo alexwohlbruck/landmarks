@@ -1,0 +1,68 @@
+{
+  "landmark": "montreal-jacques-cartier-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [420427004, 1208000512],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [420427009, 1208000508],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [420427010, 852435427, 1208000506],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [426366140, 1331433208, 852435426, 852435428],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [426646173],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [426646174, 1208000505, 1208000504, 1208000503, 1208000502],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [426646175],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [544901382, 1208000507],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1185154892, 1185154893, 1185154894, 1185154895, 727475395],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1208000510, 1208000509],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

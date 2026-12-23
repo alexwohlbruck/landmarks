@@ -12,6 +12,7 @@
  *   /models/<id>/<sha256>/low.glb                the model, content-addressed
  *   /models/<id>/<sha256>/low.glb.gz             the same, as a gzip file
  *   /assets/<id>/<revision>/asset.json           one record on its own
+ *   /roadways/<id>/<sha256>.json                 a bridge's surveyed roadways, where it has them
  *
  * Writing exactly that means any Open Landmarks client, Barrelman's importer
  * among them, reads this dataset with no special case.
@@ -42,6 +43,7 @@ import { DEFAULT_MIN_ZOOM, creditsFor, licenseFor, validateCatalog, type Catalog
 import { bakePlacement, glbBounds, invertedFaces, triangleCount } from './glb'
 import { inspectGlb, type ModelInfo } from './model-info'
 import { readCatalog } from './catalog-files'
+import { publishedRoadways, readRoadways, roadwayProblems, type Roadways } from './roadways'
 import { osmRef, placementBounds, type OsmRef } from './placement'
 
 export const SCHEMA_VERSION = 1
@@ -112,6 +114,12 @@ export type Asset = {
    * and omitted when 0, which is what a reader should assume when it is absent.
    */
   elevation?: number
+  /**
+   * Not in Open Landmarks' schema: for a bridge, the heights of the roadways,
+   * paths and tracks it was built round, which the model leaves for the map to
+   * draw. The file is described in docs/bridge-heights.md.
+   */
+  roadways?: { url: string; bytes: number; sha256: string }
   /** Not in Open Landmarks' schema: the catalog model and the placement baked into the GLB. */
   model: string
   placement: { bearing: number; scale: number }
@@ -153,8 +161,8 @@ export class CatalogError extends Error {
  * Everything wrong is reported at once.
  */
 export type ReadFile = (file: string) => Uint8Array
-export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile): string[] {
-  const problems = validateCatalog(catalog)
+export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile, roadways: Map<string, Roadways> = new Map()): string[] {
+  const problems = [...validateCatalog(catalog), ...roadwayProblems(roadways, catalog)]
   for (const m of catalog.models ?? []) {
     for (const file of [m.file, ...(m.detail ? [m.detail] : [])]) {
       const path = join(root, file ?? '')
@@ -191,7 +199,10 @@ export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile
  * every problem rather than publishing a partial release.
  */
 export function buildRelease(root: string, catalog: Catalog = readCatalog(root), readFile: ReadFile = file => new Uint8Array(readFileSync(join(root, file)))): Release {
-  const problems = checkCatalog(root, catalog, readFile)
+  // Of the landmarks built: a scoped catalog leaves the others out.
+  const built = new Set(catalog.landmarks.map(l => l.id))
+  const roadways = new Map([...readRoadways(root)].filter(([id]) => built.has(id)))
+  const problems = checkCatalog(root, catalog, readFile, roadways)
   if (problems.length) throw new CatalogError(problems)
 
   const files = new Map<string, Uint8Array>()
@@ -244,6 +255,14 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
       }
     }
 
+    let roads: Asset['roadways']
+    if (roadways.get(l.id)?.roadways.length) {
+      const bytes = json(publishedRoadways(roadways.get(l.id)!))
+      const sha = sha256(bytes)
+      roads = { url: `/roadways/${l.id}/${sha}.json`, bytes: bytes.length, sha256: sha }
+      files.set(roads.url.slice(1), bytes)
+    }
+
     const [first, ...rest] = (l.replaces ?? []).map(osmRef)
     const place = catalog.places?.find(p => p.id === l.place)
     const placeParents: Place[] = []
@@ -270,6 +289,7 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
       ...(l.wikidata ? { wikidata: l.wikidata } : {}),
       ...(model.attribution ? { attribution: model.attribution } : {}),
       ...(elevation ? { elevation } : {}),
+      ...(roads ? { roadways: roads } : {}),
       authors: creditsFor(model).map(c => c.name),
       credits: creditsFor(model),
       collection: { ...COLLECTION, ...(model.collection && model.collection !== COLLECTION.id ? { id: model.collection, name: model.collection } : {}) },

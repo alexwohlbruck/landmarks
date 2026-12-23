@@ -209,3 +209,58 @@ the mesh eases an end that lands on the ground onto the map's terrain so
 the road meets it without a step, and the terrain there is 78.0 m. Tag a
 landed end only to set the grade into the deck, as here, and expect it
 drawn at the terrain.
+
+## Roadway profiles
+
+`ele` tags hold a few nodes of a bridge. A roadway profile holds all of it:
+`catalog/roadways/<landmark-id>.json` gives the height of every roadway, path
+and track on a modelled bridge, at places at most 20 m apart. The release
+publishes it beside the model, Barrelman holds its decks to it ahead of `ele`
+and of any guess, and every map that draws those decks meets the model.
+
+```json
+{
+  "landmark": "nyc-brooklyn-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": -1.69,
+  "roadways": [
+    { "kind": "road", "layer": 2, "ways": [5669034], "spread": 0.02,
+      "line": [[-74.0033, 40.7118, 12.41], [-74.0031, 40.7117, 12.9]] }
+  ],
+  "unsurveyed": [{ "kind": "road", "layer": 1, "ways": [1], "why": "under the deck of way 5669034" }]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `datum` | What heights are measured from: `NAVD88` (lidar in the US) or `EGM96` |
+| `zero` | The height, in that datum, at which the map stands the model's y = 0 |
+| `kind`, `layer`, `ways` | `road`, `path` or `rail`; OSM's `layer`; the OSM ways, end to end |
+| `spread` | How far the readings lie off the profile (root mean square, metres) |
+| `line` | Longitude, latitude and height of the surface |
+| `source` on a roadway | Where its heights come from when not the file's `source` |
+| `unsurveyed` | Ways on the bridge without a profile, and why |
+
+Survey a bridge, then set `zero` and check the model against it:
+
+```sh
+.venv/bin/python tools/bridge_roadway.py nyc-brooklyn-bridge --redo
+bun tools/roadways.ts nyc-brooklyn-bridge --write
+```
+
+The first reads OSM's bridge ways and the newest 3DEP point cloud. `spread`
+should be under 0.1 m. Look at what it lists as `unsurveyed`: a deck under
+another deck can't be seen from the air, and a bridge outside the US has no
+3DEP survey. Where the generator records such a deck's heights from drawings,
+add it by hand with its own `source`; otherwise leave it listed. Don't guess.
+Where readings step from one deck to another, only the longest stretch without a
+step is kept.
+
+The second lists every stretch where a solid part of the model stands in the
+room the traffic takes. `test/roadways.test.ts` fails when a road has one, so
+fix the model, or the profile where the profile is wrong. Paths and tracks are
+listed but not failed, since the model draws their surfaces and rails itself.
+
+Survey again when OSM's ways across the bridge are redrawn or a new lidar
+survey shows a rebuilt deck. A renumbered way is still found by its line.

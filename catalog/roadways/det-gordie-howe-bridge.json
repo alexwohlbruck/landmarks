@@ -1,0 +1,20 @@
+{
+  "landmark": "det-gordie-howe-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [168055476, 1545225837, 1152542218],
+      "why": "built after the lidar was flown"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [1213883004],
+      "why": "built after the lidar was flown"
+    }
+  ]
+}

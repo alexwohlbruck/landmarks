@@ -1,0 +1,140 @@
+{
+  "landmark": "sydney-harbour-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [1579152742, 39159515],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1347193291, 64624495],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [142518144],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1530532873, 1530532876, 142518145, 1530533293],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [142518149, 173190540],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "rail",
+      "layer": 1,
+      "ways": [1082805667, 1082805665, 142518151, 995099437],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [169914141, 142518156, 1465246920],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "rail",
+      "layer": 1,
+      "ways": [142518159, 1082805668, 1063656771, 1082805666],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1530533294, 1530532875, 1530532878, 171978153, 1530530701, 1530530700],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1530530698, 1530530699, 388949144, 1530532877, 1530532874, 1530533292],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [1004163828],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [1243925189],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1452495983],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1452495984],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1452495985],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1530531820],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1530531821],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 3,
+      "ways": [1564616738],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [1564616739],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [1564616740],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 3,
+      "ways": [1564616741],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 3,
+      "ways": [1564616744],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

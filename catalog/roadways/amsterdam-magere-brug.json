@@ -1,0 +1,14 @@
+{
+  "landmark": "amsterdam-magere-brug",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [601096320, 27311768, 601096318],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

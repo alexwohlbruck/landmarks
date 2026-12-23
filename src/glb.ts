@@ -82,6 +82,17 @@ function floatElements(gltf: Gltf, index: number): { get(i: number): number[]; s
   }
 }
 
+/** Which vertex is the n-th corner of a primitive's triangles; without indices, the n-th itself. */
+function indexReader({ json, bin }: Gltf, indices?: number): (n: number) => number {
+  if (indices === undefined) return (n) => n
+  const accessor = json.accessors[indices], view = json.bufferViews[accessor.bufferView]
+  const data = new DataView(bin.buffer, bin.byteOffset, bin.byteLength)
+  const start = (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0)
+  if (accessor.componentType === 5125) return (n) => data.getUint32(start + n * 4, true)
+  if (accessor.componentType === 5123) return (n) => data.getUint16(start + n * 2, true)
+  return (n) => data.getUint8(start + n)
+}
+
 /** Recompute an accessor's min/max after its values moved, where it has them. */
 function refreshMinMax(gltf: Gltf, index: number) {
   const accessor = gltf.json.accessors[index]
@@ -451,20 +462,12 @@ function floats(json: any, bin: Uint8Array, index: number | undefined): Float32A
  */
 export function invertedFaces(glb: Uint8Array): { material: string; inverted: number; triangles: number }[] {
   const gltf = parseGlb(glb), { json } = gltf
-  const data = new DataView(gltf.bin.buffer, gltf.bin.byteOffset, gltf.bin.byteLength)
   const out = new Map<string, { inverted: number; triangles: number }>()
   for (const mesh of json.meshes ?? []) for (const p of mesh.primitives) {
     const material = json.materials?.[p.material ?? -1]
     if ((p.mode ?? 4) !== 4 || material?.doubleSided || p.attributes.NORMAL === undefined) continue
     const pos = floatElements(gltf, p.attributes.POSITION), nrm = floatElements(gltf, p.attributes.NORMAL)
-    let index = (i: number) => i, count = pos.count
-    if (p.indices !== undefined) {
-      const a = json.accessors[p.indices], view = json.bufferViews[a.bufferView]
-      const size = a.componentType === 5125 ? 4 : a.componentType === 5123 ? 2 : 1
-      const start = (view.byteOffset ?? 0) + (a.byteOffset ?? 0)
-      index = (i) => size === 4 ? data.getUint32(start + i * 4, true) : size === 2 ? data.getUint16(start + i * 2, true) : data.getUint8(start + i)
-      count = a.count
-    }
+    const index = indexReader(gltf, p.indices), count = p.indices === undefined ? pos.count : json.accessors[p.indices].count
     const tally = out.get(material?.name ?? '') ?? { inverted: 0, triangles: 0 }
     for (let t = 0; t + 2 < count; t += 3) {
       const ids = [index(t), index(t + 1), index(t + 2)], v = ids.map((i) => pos.get(i))
@@ -478,4 +481,25 @@ export function invertedFaces(glb: Uint8Array): { material: string; inverted: nu
     out.set(material?.name ?? '', tally)
   }
   return [...out].map(([material, t]) => ({ material, ...t }))
+}
+
+/** Calls `each` with the corners, in the model's own space, and the material's name of every triangle a model draws at rest. */
+export function drawnTriangles(glb: Uint8Array, each: (corners: [number, number, number][], material: string) => void) {
+  const gltf = parseGlb(glb), { json } = gltf
+  const nodes: any[] = json.nodes ?? []
+  const visit = (index: number, parent: number[]) => {
+    const node = nodes[index], world = multiply(parent, nodeMatrix(node))
+    for (const p of node.mesh !== undefined ? json.meshes[node.mesh].primitives : []) {
+      if ((p.mode ?? 4) !== 4) continue
+      const position = floatElements(gltf, p.attributes.POSITION)
+      const at = Array.from({ length: position.count }, (_, i) => transform(world, position.get(i)) as [number, number, number])
+      const corner = indexReader(gltf, p.indices)
+      const count = p.indices === undefined ? position.count : json.accessors[p.indices].count
+      const material = json.materials?.[p.material ?? -1]?.name ?? ''
+      for (let i = 0; i + 2 < count; i += 3) each([at[corner(i)], at[corner(i + 1)], at[corner(i + 2)]], material)
+    }
+    for (const child of node.children ?? []) visit(child, world)
+  }
+  const children = new Set(nodes.flatMap((n) => n.children ?? []))
+  for (const root of json.scenes?.[json.scene ?? 0]?.nodes ?? nodes.map((_, i) => i).filter((i) => !children.has(i))) visit(root, IDENTITY)
 }

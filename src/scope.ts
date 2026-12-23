@@ -2,9 +2,9 @@
  * Which landmarks a local check needs to look at: the ones a branch adds or
  * changes, found with Git, rather than all 2,000-odd.
  *
- * A landmark is in scope when its placement, its model entry, a GLB of its
- * model, its model's generator or its place changed since the branch left
- * main. Everything is in scope when the check code itself changed (src/,
+ * A landmark is in scope when its placement, its surveyed roadways, its model
+ * entry, a GLB of its model, its model's generator or its place changed since
+ * the branch left main. Everything is in scope when the check code itself changed (src/,
  * test/, package.json, bun.lock, tsconfig.json), on CI, with --all or
  * LANDMARKS_ALL=1, or when Git can't say what changed.
  */
@@ -47,8 +47,8 @@ export function landmarksTouchedBy(paths: string[], catalog: Catalog): Set<strin
   const places = new Set<string>()
   const landmarks = new Set<string>()
   for (const p of paths) {
-    const m = /^catalog\/(landmarks|models|places)\/(.+)\.json$/.exec(p)
-    if (m?.[1] === 'landmarks') landmarks.add(m[2])
+    const m = /^catalog\/(landmarks|models|places|roadways)\/(.+)\.json$/.exec(p)
+    if (m?.[1] === 'landmarks' || m?.[1] === 'roadways') landmarks.add(m[2])
     else if (m?.[1] === 'models') models.add(m[2])
     else if (m?.[1] === 'places') places.add(m[2])
   }

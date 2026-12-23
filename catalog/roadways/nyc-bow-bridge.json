@@ -1,0 +1,21 @@
+{
+  "landmark": "nyc-bow-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 16.26,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [306771373],
+      "spread": 0.12,
+      "line": [
+        [-73.9719075, 40.7759305, 19.38],
+        [-73.9717981, 40.7757936, 19.84],
+        [-73.9716886, 40.7756567, 19.53],
+        [-73.9716339, 40.7755882, 19.38]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}
