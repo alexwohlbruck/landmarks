@@ -1,0 +1,130 @@
+{
+  "id": "copenhagen-royal-theatre",
+  "file": "models/copenhagen-royal-theatre.glb",
+  "detail": "models/copenhagen-royal-theatre.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-royal-theatre.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "opera",
+    "culture",
+    "neo-renaissance",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Royal Danish Theatre 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Danish_Theatre_2.jpg",
+      "author": "European Commission",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Royal Danish Theatre.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Danish_Theatre.jpg",
+      "author": "European Commission",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20191213 Det Kongelige Teater Kongens Nytorv Kopenhamn 0189 (49214684913).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20191213_Det_Kongelige_Teater_Kongens_Nytorv_Kopenhamn_0189_(49214684913).jpg",
+      "author": "Johan Wessman / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Det Kongelige Teater, Kopenhagen Mai 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Det_Kongelige_Teater,_Kopenhagen_Mai_2009.jpg",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Holmens Kanal - Royal Danish Theatre.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Holmens_Kanal_-_Royal_Danish_Theatre.jpg",
+      "author": "Alf Melin from Glasgow, United Kingdom",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Det Kongelige Teater set fra Magasin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Det_Kongelige_Teater_set_fra_Magasin.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Det Kongelige Teater 2015, København.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Det_Kongelige_Teater_2015,_K%C3%B8benhavn.jpg",
+      "author": "Jan M",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Det Kongelige Teater, Holmens Kanal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Det_Kongelige_Teater,_Holmens_Kanal.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kgl Teater Oct 06.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kgl_Teater_Oct_06.JPG",
+      "author": "Heje",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stærekassen stage tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A6rekassen_stage_tower.jpg",
+      "author": "Illya Kondratyuk from Warsaw, Poland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "August Bournonvilles Passage 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:August_Bournonvilles_Passage_02.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tordenskjoldsgade from Stærekassen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tordenskjoldsgade_from_St%C3%A6rekassen.jpg",
+      "author": "discosour from New York, NY",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Stærekassen passageway.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St%C3%A6rekassen_passageway.jpg",
+      "author": "Susanne Nilsson from Trelleborg, Sweden",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Heibergsgade 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heibergsgade_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heibergsgade 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heibergsgade_02.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "August Bournonvilles Passage 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:August_Bournonvilles_Passage_04.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
