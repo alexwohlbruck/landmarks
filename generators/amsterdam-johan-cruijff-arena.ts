@@ -120,6 +120,12 @@
  *    underside, concourse, escalators.
  *  - Alf van Beem's aerial, CC0, 2014: roof, solar panels, drums, tubes.
  *    xlibber, "Amsterdam ArenA1.jpg", CC BY 2.0, 2014: the south end.
+ *    The tubes on the end blocks are escalators under glass vaults on concrete
+ *    troughs, not pipes. Read from van Beem's aerial and panoramio (1), at 19.7
+ *    px a metre of the 22.6 m block: axes at 25.6, 14.8 and 3.6 m, slopes from
+ *    0.8 to 17.5 and 8.9 to 27.4 m off the block. How the tube at half height
+ *    runs back behind the first one is seen in the aerial; that it enters the
+ *    block, and the plan depth of all three, are estimated.
  *  - Fons Heijnsbroek, "Photo of the Johann Cruijff Arena ... 5 April
  *    2022.tif", CC BY 4.0: the crest between the north-east masts (the rim falls away to the
  *    right of them, as only at that corner).
@@ -536,9 +542,54 @@ function beam(p: Part, path: V3[], w: number, h: number) {
 /** A face whose outline may hold a point twice, as clipping leaves it. */
 const facet = (p: Part, pts: V3[], n: V3) => { const q = pts.filter((a, i) => { const b = pts[(i + 1) % pts.length]; return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > 1e-4 }); if (q.length > 2) face(p, q, n) }
 
-/** A round glazed tube with end caps along a path. */
-function pipe(p: Part, path: V3[], r: number, seg = 8) {
-  for (let i = 0; i + 1 < path.length; i++) tube(p, path[i], path[i + 1], r, seg, true)
+/**
+ * An escalator under a glass vault, along a path that is straight in plan:
+ * the vault (a round of radius R open at the bottom) sits in a concrete
+ * trough as wide as it, and thin hoops run over it every 2.6 m. Sections at
+ * the bends stand on the bisector, so the pieces meet without a step.
+ * `from` and `to` close the ends that stand free.
+ */
+function vault(glass: Part, trough: Part, hoop: Part, path: V3[], from: boolean, to: boolean) {
+  const R = 1.6, S = 7, FOOT = -0.55, W = 1.72, DEEP = -1.75
+  const a = path[0], z = path[path.length - 1], l = Math.hypot(z[0] - a[0], z[1] - a[1]), h: V3 = [(z[0] - a[0]) / l, (z[1] - a[1]) / l, 0], side: V3 = [h[1], -h[0], 0]
+  const dirs = path.slice(1).map((q, i) => nrm3([q[0] - path[i][0], q[1] - path[i][1], q[2] - path[i][2]]))
+  /** The section's own "up" at a path point: across the run, and longer on a bend. */
+  const lift = (t: V3): V3 => nrm3(crs(side, t)), ups = path.map((_, i): V3 => {
+    const p = lift(dirs[Math.max(0, i - 1)]), q = lift(dirs[Math.min(dirs.length - 1, i)]), m = nrm3([p[0] + q[0], p[1] + q[1], p[2] + q[2]]), k = 1 / (m[0] * p[0] + m[1] * p[1] + m[2] * p[2])
+    return [m[0] * k, m[1] * k, m[2] * k]
+  })
+  const at = (o: V3, up: V3, u: number, v: number): V3 => [0, 1, 2].map((k) => o[k] + side[k] * u + up[k] * v) as V3
+  const a0 = Math.asin(FOOT / R), ang = (k: number) => a0 + ((Math.PI - 2 * a0) * k) / S
+  const arc = (part: Part, o: V3, uo: V3, q: V3, uq: V3, r: number) => {
+    for (let k = 0; k < S; k++) {
+      const [c0, s0, c1, s1] = [Math.cos(ang(k)), Math.sin(ang(k)), Math.cos(ang(k + 1)), Math.sin(ang(k + 1))]
+      const A = at(o, uo, r * c0, r * s0), B = at(o, uo, r * c1, r * s1), C = at(q, uq, r * c1, r * s1), D = at(q, uq, r * c0, r * s0)
+      const n0 = nrm3(at([0, 0, 0], uo, c0, s0)), n1 = nrm3(at([0, 0, 0], uo, c1, s1))
+      const f = crs([B[0] - A[0], B[1] - A[1], B[2] - A[2]], [C[0] - A[0], C[1] - A[1], C[2] - A[2]]), out = f[0] * n0[0] + f[1] * n0[1] + f[2] * n0[2] > 0
+      if (out) { part.tri(A, B, C, undefined, undefined, undefined, [n0, n1, n1]); part.tri(A, C, D, undefined, undefined, undefined, [n0, n1, n0]) }
+      else { part.tri(A, C, B, undefined, undefined, undefined, [n0, n1, n1]); part.tri(A, D, C, undefined, undefined, undefined, [n0, n0, n1]) }
+    }
+  }
+  const U: [number, number][] = [[W, FOOT], [W, DEEP], [-W, DEEP], [-W, FOOT]]
+  dirs.forEach((t, i) => {
+    const [o, q, uo, uq, n] = [path[i], path[i + 1], ups[i], ups[i + 1], lift(t)]
+    arc(glass, o, uo, q, uq, R)
+    U.forEach(([u, v], k) => {
+      const [u1, v1] = U[(k + 1) % 4], out: V3 = k === 1 ? [-n[0], -n[1], -n[2]] : k === 3 ? n : side.map((c) => c * Math.sign(u)) as V3
+      face(trough, [at(o, uo, u, v), at(o, uo, u1, v1), at(q, uq, u1, v1), at(q, uq, u, v)], out)
+    })
+    const L = Math.hypot(q[0] - o[0], q[1] - o[1], q[2] - o[2]), m = Math.max(1, Math.round(L / 2.6))
+    for (let k = 0; k <= m; k++) {
+      if (k === m && i + 1 < dirs.length) continue // the next piece starts with it
+      const c = Math.min(L - 0.12, Math.max(0.12, (L * k) / m)), g = (d: number): V3 => [o[0] + t[0] * d, o[1] + t[1] * d, o[2] + t[2] * d]
+      arc(hoop, g(c - 0.12), n, g(c + 0.12), n, R + 0.1)
+    }
+  })
+  for (const [on, k, d] of [[from, 0, -1], [to, path.length - 1, 1]] as const) if (on) {
+    const out: V3 = [h[0] * d, h[1] * d, 0]
+    face(glass, Array.from({ length: S + 1 }, (_, i) => at(path[k], ups[k], R * Math.cos(ang(i)), R * Math.sin(ang(i)))), out)
+    face(trough, U.map(([u, v]) => at(path[k], ups[k], u, v)), out)
+  }
 }
 
 // --- Lettering: each capital as straight strokes on a unit cap height.
@@ -1130,18 +1181,28 @@ function buildDetail() {
     cube(white, x0 + 0.8, Math.min(y0, y1), x1 - 0.8, Math.max(y0, y1), 3.9, 4.5, true, true)
     for (let k = 0; k <= 6; k++) { const x = x0 + 1.2 + (k * (x1 - x0 - 2.4)) / 6; tube(white, [x, Yf + s * 3.7, 0], [x, Yf + s * 3.7, 4], 0.22, 5) }
     face(win, [[x0 + 1.4, Yf + s * 0.07, 0.2], [x1 - 1.4, Yf + s * 0.07, 0.2], [x1 - 1.4, Yf + s * 0.07, 3.7], [x0 + 1.4, Yf + s * 0.07, 3.7]], [0, s, 0])
-    // the glazed escalator tubes: two going down to the west at the north end (av, p1), one the other way at the south (xl)
-    const e = s > 0 ? -1 : 1, X = (d: number) => (s > 0 ? x0 : x1) + e * d
-    const runs: [number, number, number][][] = s > 0 ? [[[-4, 121, 23.9], [1, 121, 23.9], [17, 121, 13.8], [24, 121, 13.8]], [[-0.5, 124.6, 13.6], [9, 124.6, 13.6], [28, 124.6, 2.7], [34, 124.6, 2.7]]] : [[[-4, -121, 23.9], [1, -121, 23.9], [17, -121, 13.8], [24, -121, 13.8]]]
-    for (const run of runs) {
-      const p = run.map(([d, y, z]): V3 => [X(d), y, z])
-      pipe(win, p, 1.75, 8)
-      for (let i = 0; i < p.length; i++) { const a = p[i], b = p[Math.min(i + 1, p.length - 1)], l = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(l / 9)); for (let k = 0; k < n && l; k++) { const c = mix(a, b, (k + 0.5) / n), t = mix([0, 0, 0], [b[0] - a[0], 0, b[2] - a[2]], 0.2 / l); tube(grey, [c[0] - t[0], c[1], c[2] - t[2]], [c[0] + t[0], c[1], c[2] + t[2]], 1.95, 8, true) } }
-      // the concrete soffit under the slope and its props
-      bar(grey, [p[1][0], p[1][1], p[1][2] - 1.9], [p[2][0], p[2][1], p[2][2] - 1.9], 2.2, 0.5)
-      for (const c of [mix(p[1], p[2], 0.5), p[2]]) if (c[2] > 5) tube(grey, [c[0], c[1], 0], [c[0], c[1], c[2] - 1.6], 0.5, 6)
-      const last = p[3]
-      if (last[2] > 5) { const back = at3([last[0] - e * 1.5, last[1] - s * 13.7], last[2] - 1.4); bar(grey, [last[0] - e * 1.5, last[1], last[2] - 1.4], back, 2.6, 1.2) }
+    // the glazed boxes either side of the plant room, which the top tube leaves from (av, xl)
+    const e = s > 0 ? -1 : 1, X = (d: number) => (s > 0 ? x0 : x1) + e * d, box = (part: Part, d0: number, d1: number, ya: number, yb: number, z0: number, z1: number) =>
+      cube(part, Math.min(X(d0), X(d1)), Math.min(s * ya, s * yb), Math.max(X(d0), X(d1)), Math.max(s * ya, s * yb), z0, z1, true, true)
+    box(win, -17.5, -5.6, 119.1, 122.9, 24, 26.9)
+    // the escalators: from the roof down to a landing at half height and, turned round there, level back into the block;
+    // at the north a second one from the block down to the stairs by the west gate (av, p1). At the south only the first is seen (xl).
+    const run = (y: number, pts: [number, number][], from: boolean, to: boolean) => vault(win, grey, white, pts.map(([d, z]): V3 => [X(d), s * y, z]), from, to)
+    run(121, [[-5.6, 25.65], [0.8, 25.65], [17.5, 14.75], [23.6, 14.75]], false, true)
+    run(117.2, [[23.6, 14.75], [0, 14.75]], true, false)
+    const post = (d: number, y: number, z: number) => { // a round column with a cross-head under the trough
+      tube(grey, [X(d), s * y, 0], [X(d), s * y, z - 1.4], 0.45, 6)
+      for (const k of [1, -1]) bar(grey, [X(d), s * y, z - 2.6], [X(d + k * 1.9), s * y, z - 0.25], 0.5, 0.5)
+    }
+    post(20.5, 119.1, 12.9)
+    box(grey, 18.4, 22.6, 116, 122.2, 12.65, 12.95)
+    if (s > 0) {
+      run(124.8, [[0, 14.75], [8.9, 14.75], [27.4, 3.65], [31.8, 3.65]], false, true)
+      post(6.2, 124.8, 12.9)
+      // the landing it ends on, and the steps from there down to the forecourt
+      box(grey, 31.8, 36, 123.3, 126.5, 1.5, 2.1)
+      box(grey, 33.6, 34.2, 124.6, 125.2, 0, 1.5)
+      for (let k = 0; k < 4; k++) box(grey, 32.4, 36, 126.5 + k * 0.7, 126.5 + (k + 1) * 0.7, 0, 1.68 - k * 0.42)
     }
   }
   // The two round stair drums of the north end (av, open), banded, with a bridge to the concourse.
