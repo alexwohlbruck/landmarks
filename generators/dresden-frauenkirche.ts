@@ -73,16 +73,17 @@ function build(detail: boolean): Uint8Array {
     return e.map((_, i) => [v3(i, i - 1), v3(i, i + 1)])
   }
   /** Convex polygon (counter-clockwise from outside) pushed out from d0 to d1; back left open. */
-  const push = (P: Part, F: Face, poly: XY[], d0: number, d1: number, side: Part = P, open = false) => {
+  const push = (P: Part, F: Face, poly: XY[], d0: number, d1: number, side: Part = P, open = false, skip: number[] = []) => {
     if (!open) for (let i = 1; i < poly.length - 1; i++) tri(P, at(F, ...poly[0], d1), at(F, ...poly[i], d1), at(F, ...poly[i + 1], d1))
     if (d1 - d0 > 0.1) { const S = sides(F, poly, true); poly.forEach((a, i) => {
+      if (skip.includes(i)) return
       const b = poly[(i + 1) % poly.length], [m, k] = S[i]
       quad(side, at(F, ...a, d0), at(F, ...b, d0), at(F, ...b, d1), at(F, ...a, d1), [m, k, k, m])
     }) }
   }
   const rect = (v0: number, v1: number, z0: number, z1: number): XY[] => [[v0, z0], [v1, z0], [v1, z1], [v0, z1]]
-  /** A hollow or solid closed box on a face. */
-  const box = (P: Part, F: Face, v0: number, v1: number, z0: number, z1: number, d0: number, d1: number) => push(P, F, rect(v0, v1, z0, z1), d0, d1)
+  /** A box on a face; `skip` leaves out its bottom (b) or top (t) where something covers it. */
+  const box = (P: Part, F: Face, v0: number, v1: number, z0: number, z1: number, d0: number, d1: number, skip = '') => push(P, F, rect(v0, v1, z0, z1), d0, d1, P, false, [...(skip.includes('b') ? [0] : []), ...(skip.includes('t') ? [2] : [])])
   /** The head of an opening from right to left: half width w, springing zs, rise r. */
   const head = (c: number, w: number, zs: number, r: number, n: number): XY[] => {
     if (r < 0.01) return [[c + w, zs], [c - w, zs]]
@@ -358,15 +359,19 @@ function build(detail: boolean): Uint8Array {
     }
     return out
   }
-  /** A shaft with odd stones as thin plates 7 cm in front of it; those at an edge turn the corner. */
+  /** A shaft built with odd stones flush in its front; those at an edge turn the corner. */
   const quoin = (P: Part, Q: Part, F: Face, v0: number, v1: number, z0: number, z1: number, d: number, seed: number, p: number) => {
-    shaft(P, F, v0, v1, z0, z1, d)
-    const g = 0.07, e = d + g
-    for (const [a, b, k, x] of courses(z0, z1, seed, p)) if (k) {
-      const l = k === 3 ? v1 - (v1 - v0) * x : v0 - g, u = k === 2 ? v0 + (v1 - v0) * x : v1 + g
-      bar(Q, F, l, u, a, b, e)
-      if (k !== 3) quad(Q, at(F, l, a), at(F, l, a, e), at(F, l, b, e), at(F, l, b))
-      if (k !== 2) quad(Q, at(F, u, a, e), at(F, u, a), at(F, u, b), at(F, u, b, e))
+    const C = courses(z0, z1, seed, p)
+    for (const [a, b, k, x] of C) {
+      const m = k === 3 ? v1 - (v1 - v0) * x : v0 + (v1 - v0) * x
+      if (k < 2) bar(k ? Q : P, F, v0, v1, a, b, d)
+      else { bar(k === 2 ? Q : P, F, v0, m, a, b, d); bar(k === 3 ? Q : P, F, m, v1, a, b, d) }
+    }
+    for (const s of [0, 1]) {
+      const v = s ? v1 : v0, side = (R: Part, a: number, b: number) => b - a > 1e-6 && (s ? quad(R, at(F, v, a, d), at(F, v, a), at(F, v, b), at(F, v, b, d)) : quad(R, at(F, v, a), at(F, v, a, d), at(F, v, b, d), at(F, v, b)))
+      let z = z0
+      for (const [a, b, k] of C) if (k && k !== (s ? 2 : 3)) { side(P, z, a); side(Q, a, b); z = b }
+      side(P, z, z1)
     }
   }
   /** Facets of a plan built of courses at offset d. */
@@ -439,7 +444,6 @@ function build(detail: boolean): Uint8Array {
   const BL: XY[] = [[13.6, 44.7], [13.3, 49.0], [12.2, 53.8], [10.0, 57.7], [6.85, 60.75]]
   const bell = detail ? BELL : BL
   revolve(stone, [0, 0], bell, N)
-  if (detail) revolve(stone, [0, 0], [[6.85, 60.75], [5.2, 60.8]], N) // closes the dome under the lead steps
   const rAt = (z: number) => { for (let i = 0; i + 1 < bell.length; i++) if (z <= bell[i + 1][1]) return bell[i][0] + ((bell[i + 1][0] - bell[i][0]) * (z - bell[i][1])) / (bell[i + 1][1] - bell[i][1]); return 6.85 }
   // lead steps
   const step: XY[] = detail
@@ -489,7 +493,7 @@ function build(detail: boolean): Uint8Array {
     const o: Open = { c: 0, w: 0.72, z0: 45.45, zs: 48.75, r: 0.72 }
     const body: XY[] = [[-1.12, 44.95], [1.12, 44.95], [1.12, 49.45], [0, 50.3], [-1.12, 49.45]]
     if (detail) {
-      push(stone, F, body, -1.5, 0, stone, true)
+      push(stone, F, body, -1.5, 0, stone, true, [0])
       const H = head(0, o.w, o.zs, o.r, a), top: XY[] = body.slice(2), W = outline(o, a)
       // front with the opening
       quad(stone, at(F, -1.12, 44.95), at(F, 1.12, 44.95), at(F, o.w, o.z0), at(F, -o.w, o.z0))
@@ -516,7 +520,7 @@ function build(detail: boolean): Uint8Array {
     push(stone, G, hood, 0, 0)
     for (const s of [-1, 1]) { const q = [at(G, s, 54.7, 0), at(G, s, 54.7, -2.6), at(G, s, 57.15, -2.6), at(G, s, 57.15, 0)]; if (s > 0) quad(stone, q[0], q[1], q[2], q[3]); else quad(stone, q[1], q[0], q[3], q[2]) }
     const oN = detail ? 10 : 8
-    if (detail) ringBand(stone, G, circle(0, 56.8, 0.6, 0.88, oN), circle(0, 56.8, 0.78, 1.06, oN), 0, 0.16)
+    if (detail) ringBand(stone, G, circle(0, 56.8, 0.6, 0.88, oN), circle(0, 56.8, 0.78, 1.06, oN), 0, 0.16, true, true)
     push(win, G, circle(0, 56.8, 0.6, 0.88, oN), 0, PR)
     bar(stone, G, -0.07, 0.07, 55.96, 57.64, PR + 0.07); if (detail) bar(stone, G, -0.56, 0.56, 56.74, 56.86, PR + 0.07)
     // lead hood
@@ -535,7 +539,7 @@ function build(detail: boolean): Uint8Array {
       const Q = (R: Part, x: V3, y: V3, z: V3, u: V3) => (s > 0 ? quad(R, x, y, z, u) : quad(R, u, z, y, x))
       Q(edge, q(a, d1), q(a1, d1), q(b1, d1), q(b, d1))
       Q(P, q(a1, d1), q(a1, d0), q(b1, d0), q(b1, d1))
-      if (t) Q(edge, q(b, d0), q(b1, d0), q(a1, d0), q(a, d0))
+      if (t && d0 > -1) Q(edge, q(b, d0), q(b1, d0), q(a1, d0), q(a, d0))
       if (t) Q(edge, q(a, d1), q(b, d1), q(b, d0), q(a, d0))
       if (detail) Q(edge, q(a, d0), q(a1, d0), q(a1, d1), q(a, d1))
     }
@@ -547,7 +551,7 @@ function build(detail: boolean): Uint8Array {
     for (let k = 0; k < 4; k++) {
       const n = spin([0, -1], k), F = face([n[0] * H, n[1] * H], n), I = face([n[0] * inn, n[1] * inn], n), a = detail ? 10 : 4
       const o: Open = { c: 0, w: W, z0: 65.6, zs: ZS, r: W }
-      const E = head(0, W, ZS, W, a), T = 77.0
+      const E = head(0, W, ZS, W, a), T = 77.2 // into the arched cornice
       const skin = (G: Face, q: number, back: boolean) => {
         const t = (x: V3, y: V3, z: V3) => (back ? tri(stone, x, z, y) : tri(stone, x, y, z))
         for (const s of [-1, 1]) {
@@ -572,24 +576,24 @@ function build(detail: boolean): Uint8Array {
       quad(stone, zq(I0, 65.6), zq(I1, 65.6), zq(I1, T), zq(I0, T))
       // pilaster and pedestal on the splay
       const rr = ((H + Q) / 2) * Math.SQRT2, G = face([m[0] * rr, m[1] * rr], m)
-      if (detail) box(stone, G, -0.55, 0.55, 67.7, 76.3, 0, 0.22)
+      if (detail) box(stone, G, -0.55, 0.55, 67.7, 76.3, 0, 0.22, 'b')
       if (detail) { box(stone, G, -0.68, 0.68, 75.2, 76.3, 0, 0.36); box(stone, G, -0.3, 0.3, 74.1, 75.2, 0.2, 0.4) }
-      if (detail) box(stone, G, -1.0, 1.0, 65.5, 67.7, -0.9, 0.55)
+      if (detail) box(stone, G, -1.0, 1.0, 65.5, 67.7, -0.9, 0.55, 'b')
       else { shaft(stone, G, -1.0, 1.0, 65.5, 67.7, 0.55); quad(stone, at(G, -1.0, 67.7, 0.55), at(G, 1.0, 67.7, 0.55), at(G, 1.0, 67.7), at(G, -1.0, 67.7)) }
       // balustrade between the pedestals
       const B = face([n[0] * 4.35, n[1] * 4.35], n), zb = 65.6
       if (detail) {
-        box(stone, B, -2.95, 2.95, zb, zb + 0.25, -0.15, 0.15); bar3(B, -2.95, 2.95, zb + 1.5, zb + 1.75, -0.17, 0.17)
-        for (let i = 0; i < 7; i++) { const v = -2.4 + (4.8 * i) / 6; push(stone, B, rect(v - 0.11, v + 0.11, zb + 0.2, zb + 1.55), -0.1, 0.1); backs(stone, B, v - 0.11, v + 0.11, zb + 0.2, zb + 1.55, -0.1) }
+        box(stone, B, -2.95, 2.95, zb, zb + 0.25, -0.15, 0.15, 'b'); bar3(B, -2.95, 2.95, zb + 1.5, zb + 1.75, -0.17, 0.17)
+        for (let i = 0; i < 7; i++) { const v = -2.4 + (4.8 * i) / 6; push(stone, B, rect(v - 0.11, v + 0.11, zb + 0.2, zb + 1.55), -0.1, 0.1, stone, false, [0, 2]); backs(stone, B, v - 0.11, v + 0.11, zb + 0.2, zb + 1.55, -0.1) }
         // archivolt
-        ringBand(stone, F, [[W + 0.12, 67.8], ...head(0, W + 0.12, ZS, W + 0.12, 12), [-W - 0.12, 67.8]], [[W + 0.42, 67.8], ...head(0, W + 0.42, ZS, W + 0.42, 12), [-W - 0.42, 67.8]], 0, 0.12, false)
-      } else { bar(stone, B, -2.95, 2.95, zb, zb + 1.7, 0.1); backs(stone, B, -2.95, 2.95, zb, zb + 1.7, -0.1); quad(stone, at(B, -2.95, zb + 1.7, 0.1), at(B, 2.95, zb + 1.7, 0.1), at(B, 2.95, zb + 1.7, -0.1), at(B, -2.95, zb + 1.7, -0.1)) }
+        ringBand(stone, F, [[W + 0.12, 67.8], ...head(0, W + 0.12, ZS, W + 0.12, 12), [-W - 0.12, 67.8]], [[W + 0.42, 67.8], ...head(0, W + 0.42, ZS, W + 0.42, 12), [-W - 0.42, 67.8]], 0, 0.12, false, true)
+      } else { bar(stone, B, -2.95, 2.95, zb, zb + 1.7, 0.1); backs(stone, B, -2.95, 2.95, zb, zb + 1.7, -0.1); for (const v of [-2.95, 2.95]) { const e = v < 0 ? -0.1 : 0.1; quad(stone, at(B, v, zb, e), at(B, v, zb, -e), at(B, v, zb + 1.7, -e), at(B, v, zb + 1.7, e)) } quad(stone, at(B, -2.95, zb + 1.7, 0.1), at(B, 2.95, zb + 1.7, 0.1), at(B, 2.95, zb + 1.7, -0.1), at(B, -2.95, zb + 1.7, -0.1)) }
       // drum windows, volute brackets
       const D = face([n[0] * 5.35, n[1] * 5.35], n), dw: Open = { c: 0, w: 0.62, z0: 62.7, zs: 64.0, r: 0.4 }
       if (detail) push(stone, D, outline(dw, 6, 0.2, 0.15), -0.5, 0.06)
       push(win, D, outline(dw, detail ? 6 : 2), 0.06, 0.06 + PR)
       if (detail) bar(stone, D, -0.05, 0.05, 62.7, 64.3, 0.2)
-      if (detail) for (const j of [-17, 0, 17]) { const V = radial(-45 + 90 * k + j, 5.3); box(stone, V, detail ? -0.32 : -0.9, detail ? 0.32 : 0.9, 62.4, 64.7, -0.2, 0.18); if (detail) box(stone, V, -0.34, 0.34, 63.7, 64.75, 0, 0.42) }
+      if (detail) for (const j of [-17, 0, 17]) { const V = radial(-45 + 90 * k + j, 5.3); box(stone, V, detail ? -0.32 : -0.9, detail ? 0.32 : 0.9, 62.4, 64.7, -0.2, 0.18, 't'); if (detail) box(stone, V, -0.34, 0.34, 63.7, 64.75, 0, 0.42) }
     }
     // ceiling and floor
     const oct = (h: number, q: number, z: number): Ring => { const r: Ring = []; for (let k = 0; k < 4; k++) for (const p of [[-q, -h], [q, -h]] as XY[]) { const s = spin(p, k); r.push([s[0], s[1], z]) } return r }
@@ -616,18 +620,20 @@ function build(detail: boolean): Uint8Array {
       : [[1.25, 82.6], [1.98, 83.25], [0.65, 85.0], [0.25, 87.4]]
     revolve(lead, [0, 0], spire, detail ? 9 : 5)
     const orb: XY[] = Array.from({ length: detail ? 9 : 4 }, (_, i): XY => { const t = -Math.PI / 2 + (Math.PI * i) / (detail ? 8 : 3); return [Math.max(0.001, 0.6 * Math.cos(t)), 88.05 + 0.78 * Math.sin(t)] })
-    revolve(gold, [0, 0], orb, detail ? 10 : 6)
+    revolve(gold, [0, 0], detail ? orb.slice(1) : orb, detail ? 10 : 6)
     // the cross, its arms along the church's cross axis
     const X = face([0, 0], [1, 0]), g = detail ? 0.09 : 0.13
     const post = (v0: number, v1: number, z0: number, z1: number) => { box(gold, X, v0, v1, z0, z1, -g, g); backs(gold, X, v0, v1, z0, z1, -g) }
     post(-g, g, 88.6, 90.0); post(-0.8, 0.8, 90.0, 90.0 + 2 * g); post(-g, g, 90.0 + 2 * g, 91.03)
     if (detail) {
       const C1 = circle(0, 90.09, 0.34, 0.34, 10), C2 = circle(0, 90.09, 0.46, 0.46, 10), Y = face([0, 0], [-1, 0])
-      ringBand(gold, X, C1, C2, 0, 0.06); ringBand(gold, Y, C1, C2, 0, 0.06)
+      ringBand(gold, X, C1, C2, -0.06, 0.06, true, true); for (let i = 0; i < 10; i++) { const j = (i + 1) % 10; quad(gold, at(Y, ...C2[i], 0.06), at(Y, ...C2[j], 0.06), at(Y, ...C1[j], 0.06), at(Y, ...C1[i], 0.06)) }
     }
   }
   function backs(P: Part, F: Face, v0: number, v1: number, z0: number, z1: number, d: number) { quad(P, at(F, v1, z0, d), at(F, v0, z0, d), at(F, v0, z1, d), at(F, v1, z1, d)) }
   function bar3(F: Face, v0: number, v1: number, z0: number, z1: number, d0: number, d1: number, P: Part = stone) { box(P, F, v0, v1, z0, z1, d0, d1); backs(P, F, v0, v1, z0, z1, d0) }
+
+  function lid(P: Part, F: Face, v0: number, v1: number, z: number, d: number) { quad(P, at(F, v0, z, d), at(F, v1, z, d), at(F, v1, z), at(F, v0, z)) }
 
   // ===== urns =================================================================
   const urn = (P: Part, c: XY, z: number, s: number, seg = detail ? 6 : 4, fine = detail) => revolve(P, c, fine
@@ -653,10 +659,10 @@ function build(detail: boolean): Uint8Array {
       const bay: XY[] = [[-1.3, 28.9], [1.3, 28.9], ...head(0, 1.3, 32.85, 1.3, n)]
       if (detail && i !== 2) {
         const E = outline(o, n), M = E.length
-        for (let j = 0; j < M; j++) { const j2 = (j + 1) % M; quad(stone, at(F, ...bay[j], D), at(F, ...bay[j2], D), at(F, ...E[j2], D), at(F, ...E[j], D)); quad(stone, at(F, ...E[j], D), at(F, ...E[j2], D), at(F, ...E[j2], D - 0.25), at(F, ...E[j], D - 0.25)) }
-        push(stone, F, bay, -0.6, D, stone, true)
+        for (let j = 1; j < M; j++) { const j2 = (j + 1) % M; quad(stone, at(F, ...bay[j], D), at(F, ...bay[j2], D), at(F, ...E[j2], D), at(F, ...E[j], D)); quad(stone, at(F, ...E[j], D), at(F, ...E[j2], D), at(F, ...E[j2], D - 0.25), at(F, ...E[j], D - 0.25)) }
+        push(stone, F, bay, -0.6, D, stone, true, bay.map((_, j) => j).filter((j) => j !== 1 && j !== bay.length - 1)) // the cheeks only: roof below, lead above
         push(old, F, E, D - 0.25, D - 0.25)
-        for (let j = 0; j < 5; j++) { const z = 30.2 + j * 0.6, w = z > o.zs ? Math.sqrt(Math.max(0, 0.85 ** 2 - (z + 0.1 - o.zs) ** 2)) - 0.02 : 0.85; quad(old, at(F, -w, z, D - 0.06), at(F, w, z, D - 0.06), at(F, w, z + 0.3, D - 0.2), at(F, -w, z + 0.3, D - 0.2)) }
+        for (let j = 1; j < 5; j++) { const z = 30.2 + j * 0.6, w = z > o.zs ? Math.sqrt(Math.max(0, 0.85 ** 2 - (z + 0.1 - o.zs) ** 2)) - 0.02 : 0.85; quad(old, at(F, -w, z, D - 0.06), at(F, w, z, D - 0.06), at(F, w, z + 0.3, D - 0.2), at(F, -w, z + 0.3, D - 0.2)) }
       } else if (detail || i !== 2) { // the bay towards the dome, half sunk in the roof, stays plain
         push(stone, F, bay, D, D); push(old, F, outline(o, n), D, D + PR)
         for (const s of [-1, 1]) { const q = [at(F, s * 1.3, 28.9, D), at(F, s * 1.3, 28.9, -0.4), at(F, s * 1.3, 32.85, -0.4), at(F, s * 1.3, 32.85, D)]; if (s > 0) quad(stone, q[0], q[1], q[2], q[3]); else quad(stone, q[1], q[0], q[3], q[2]) }
@@ -665,15 +671,15 @@ function build(detail: boolean): Uint8Array {
       if (detail) revolve(old, [F.o[0] + F.n[0] * 0.45, F.o[1] + F.n[1] * 0.45], [[0.14, 34.3], [0.22, 34.65], [0, 35.05]], 5)
       if (front) {
         if (detail) {
-          box(stone, F, -1.75, 1.75, 28.6, 29.2, 0.5, 2.1); bar3(F, -1.75, 1.75, 29.95, 30.15, 1.6, 1.95)
-          for (let j = 0; j < 5; j++) { const v = -1.35 + (2.7 * j) / 4; bar3(F, v - 0.09, v + 0.09, 29.15, 30.0, 1.68, 1.87) }
-          for (const s of [-1, 1]) bar3(F, s * 1.95 - 0.22, s * 1.95 + 0.22, 28.6, 30.25, 1.55, 2.05)
+          box(stone, F, -1.75, 1.75, 28.6, 29.2, 0.5, 2.1, 'b'); push(stone, F, rect(-1.75, 1.75, 29.95, 30.15), 1.6, 1.95, stone, false, [1, 3]); backs(stone, F, -1.75, 1.75, 29.95, 30.15, 1.6)
+          for (let j = 0; j < 5; j++) { const v = -1.35 + (2.7 * j) / 4; box(stone, F, v - 0.09, v + 0.09, 29.15, 30.0, 1.68, 1.87, 'bt'); backs(stone, F, v - 0.09, v + 0.09, 29.15, 30.0, 1.68) }
+          for (const s of [-1, 1]) { box(stone, F, s * 1.95 - 0.22, s * 1.95 + 0.22, 28.6, 30.25, 1.55, 2.05, 'b'); backs(stone, F, s * 1.95 - 0.22, s * 1.95 + 0.22, 28.6, 30.25, 1.55) }
         } else { shaft(stone, { ...F, o: [F.o[0] + F.n[0] * 0.8, F.o[1] + F.n[1] * 0.8] }, -1.8, 1.8, 28.6, 30.1, 1.1); quad(stone, at(F, -1.8, 30.1, 1.9), at(F, 1.8, 30.1, 1.9), at(F, 1.8, 30.1, 0.8), at(F, -1.8, 30.1, 0.8)) }
       }
       // clock or round window
       const nc = detail ? 10 : 8, R1 = circle(0, 37.0, 0.95, 0.95, nc), clock = k === 0
       if (detail) {
-        ringBand(clock ? lead : stone, F, R1, circle(0, 37.0, 1.22, 1.22, nc), 0, 0.16, true, i !== 0)
+        ringBand(clock ? lead : stone, F, R1, circle(0, 37.0, 1.22, 1.22, nc), 0, 0.16, true, true)
         if (clock) dial(F, R1, 0.09); else push(win, F, R1, 0.09, 0.09)
         if (clock) { for (let j = 0; j < 12; j++) { const t = j * 30 * RAD, q = (r: number, w: number): V3 => at(F, Math.sin(t) * r - Math.cos(t) * w, 37 + Math.cos(t) * r + Math.sin(t) * w, 0.152); quad(lead, q(0.68, 0.035), q(0.68, -0.035), q(0.88, -0.035), q(0.88, 0.035)) }
           for (const [t, l] of [[205, 0.45], [250, 0.7]] as XY[]) { const s = Math.sin(t * RAD), e = Math.cos(t * RAD), q = (r: number, w: number): V3 => at(F, s * r - e * w, 37 + e * r + s * w, 0.156); quad(lead, q(0, 0.05), q(0, -0.05), q(l, -0.05), q(l, 0.05)) } }
@@ -681,8 +687,8 @@ function build(detail: boolean): Uint8Array {
         // corner pilaster strips
         for (const s of [-1, 1]) {
           const sd = 900 + k * 8 + i * 2 + (s + 1) / 2
-          shaft(stone, F, s * 1.9 - 0.25, s * 1.9 + 0.25, 34.4, 39.1, 0.13)
-          for (const [a, b, g, x] of courses(34.4, 39.0, sd, k === 0 ? 0.3 : 0.42)) if (g) { const w = 0.1 + 0.11 * x, c = s * 1.88 + (0.2 - w) * (g === 2 ? 1 : -1); bar(old, F, c - w, c + w, a, b, 0.2) }
+          shaft(stone, F, s * 1.9 - 0.25, s * 1.9 + 0.25, 34.4, 39.65, 0.13)
+          for (const [a, b, g, x] of courses(34.4, 39.0, sd, k === 0 ? 0.3 : 0.42)) if (g) { const w = 0.1 + 0.11 * x, c = s * 1.88 + (0.2 - w) * (g === 2 ? 1 : -1); bar(old, F, c - w, c + w, a, b, 0.17) }
         }
       } else {
         if (i === 2) { /* turned to the dome, not seen */ } else if (clock) push(lead, F, circle(0, 37.0, 1.25, 1.25, nc), 0, PR)
@@ -696,7 +702,7 @@ function build(detail: boolean): Uint8Array {
         const cl = (v: number) => Math.max(-2.2, Math.min(2.2, v))
         quad(stone, at(F, cl(lo[j + 1][0]), 39.0, 0.02), at(F, cl(lo[j][0]), 39.0, 0.02), at(F, cl(lo[j][0]), lo[j][1], 0.02), at(F, cl(lo[j + 1][0]), lo[j + 1][1], 0.02))
       }
-      if (detail) ringBand(k > 1 ? old : stone, F, lo, hi, -0.4, 0.45, false)
+      if (detail) { const G = k > 1 ? old : stone; ringBand(G, F, lo, hi, -0.4, 0.45, false); for (const [a, b] of [[0, 1], [ns, ns - 1]]) { const t = [at(F, ...lo[a], -0.4), at(F, ...lo[b], -0.4), at(F, lo[a][0], lo[b][1], -0.4)]; a ? tri(G, t[0], t[2], t[1]) : tri(G, t[0], t[1], t[2]) } }
       else push(k > 1 ? old : stone, F, [[-2.65, 38.9], [2.65, 38.9], ...hi], 0.45, 0.45)
       if (!detail) quad(stone, at(F, -2.2, 38.9), at(F, 2.2, 38.9), at(F, 2.65, 38.9, 0.45), at(F, -2.65, 38.9, 0.45))
       for (let j = 0; j < ns; j++) quad(lead, at(F, ...hi[j + 1], 0.45), at(F, ...hi[j], 0.45), at(F, hi[j][0] * 0.4717, hi[j][1] + 0.12, -0.95), at(F, hi[j + 1][0] * 0.4717, hi[j + 1][1] + 0.12, -0.95))
@@ -730,10 +736,10 @@ function build(detail: boolean): Uint8Array {
     if (detail) {
       const E = outline(o, n), m = n / 2, H = E.slice(2)
       quad(stone, at(F, -2.05, z0), at(F, 2.05, z0), at(F, o.w, o.z0), at(F, -o.w, o.z0))
-      quad(stone, at(F, 2.05, z0), at(F, 2.05, ze), at(F, o.w, o.zs), at(F, o.w, o.z0))
-      quad(stone, at(F, -2.05, ze), at(F, -2.05, z0), at(F, -o.w, o.z0), at(F, -o.w, o.zs))
-      for (let i = 0; i < m; i++) { tri(stone, at(F, 2.05, ze), at(F, ...H[i + 1]), at(F, ...H[i])); tri(stone, at(F, -2.05, ze), at(F, ...H[n - i]), at(F, ...H[n - i - 1])) }
-      tri(stone, at(F, 2.05, ze), at(F, 0, za), at(F, ...H[m])); tri(stone, at(F, 0, za), at(F, -2.05, ze), at(F, ...H[m]))
+      quad(stone, at(F, 2.05, z0), at(F, 2.05, ze + 0.1), at(F, o.w, o.zs), at(F, o.w, o.z0))
+      quad(stone, at(F, -2.05, ze + 0.1), at(F, -2.05, z0), at(F, -o.w, o.z0), at(F, -o.w, o.zs))
+      for (let i = 0; i < m; i++) { tri(stone, at(F, 2.05, ze + 0.1), at(F, ...H[i + 1]), at(F, ...H[i])); tri(stone, at(F, -2.05, ze + 0.1), at(F, ...H[n - i]), at(F, ...H[n - i - 1])) }
+      tri(stone, at(F, 2.05, ze + 0.1), at(F, 0, za + 0.2), at(F, ...H[m])); tri(stone, at(F, 0, za + 0.2), at(F, -2.05, ze + 0.1), at(F, ...H[m]))
       E.forEach((p, i) => { const q = E[(i + 1) % E.length]; quad(stone, at(F, ...p), at(F, ...q), at(F, ...q, -0.35), at(F, ...p, -0.35)) })
       push(win, F, E, -0.35, -0.35); bars(stone, F, o, 3, -0.25)
       box(stone, F, -1.5, 1.5, 31.05, 31.3, -0.1, 0.18)
@@ -783,7 +789,7 @@ function build(detail: boolean): Uint8Array {
       // capital: two flaring tiers of leaves, abacus; volutes under its corners
       const leaf = hash(seed, 77) < p * 2 ? Q : cp
       mould((_, j) => (j === 0 ? leaf : cp), F, v, [[w, 20.4, D + 0.03], [w + fl * 0.55, 21.12, D + 0.27], [w + 0.02, 21.16, D + 0.08], [w + fl * 0.8, 21.7, D + 0.42], [w + fl, 21.75, D + 0.56], [w + fl, 22.02, D + 0.56], [w, 22.06, D * 0.3]], back)
-      for (const s of [-1, 1]) cushion(cp, F, [v + s * w * 0.72, 21.42], circle(v + s * w * 0.72, 21.42, 0.29, 0.3, 7), D + 0.27, 0.22)
+      for (const s of [-1, 1]) cushion(cp, F, [v + s * w * 0.72, 21.42], circle(v + s * w * 0.72, 21.42, 0.29, 0.3, 7), D + 0.21, 0.28)
     } else {
       shaft(P, F, v - w, v + w, 6.95, 20.6, D)
       mould(cp, F, v, [[w, 20.5, D], [w + fl, 21.9, D + 0.48], [w + fl, 21.9, 0]], back)
@@ -821,7 +827,7 @@ function build(detail: boolean): Uint8Array {
     const T: Face = { ...F, o: [F.o[0] + F.n[0] * 0.05, F.o[1] + F.n[1] * 0.05] }, nr = detail ? 12 : 8
     if (kind === 'bay') {
       const q: XY[] = rect(c - 1.05, c + 1.05, 23.35, 24.65)
-      if (detail) { ringBand(P, T, q, rect(c - 1.25, c + 1.25, 23.17, 24.83), 0, 0.18); push(win, T, q, 0, PR); for (const v of [-0.35, 0.35]) bar(stone, T, c + v - 0.06, c + v + 0.06, 23.35, 24.65, 0.16); bar(stone, T, c - 1.05, c + 1.05, 23.94, 24.06, 0.16) } else push(win, T, q, 0, PR)
+      if (detail) { ringBand(P, T, q, rect(c - 1.25, c + 1.25, 23.17, 24.83), 0, 0.18, true, true); push(win, T, q, 0, PR); for (const v of [-0.35, 0.35]) bar(stone, T, c + v - 0.06, c + v + 0.06, 23.35, 24.65, 0.16); bar(stone, T, c - 1.05, c + 1.05, 23.94, 24.06, 0.16) } else push(win, T, q, 0, PR)
     } else {
       const f = kind === 'front', zc = f ? 24.55 : 25.05, rv = f ? 1.18 : 1.2, rz = f ? 1.18 : 1.72, I = circle(c, zc, rv, rz, nr)
       if (detail) ringBand(f && k === 2 ? old : stone, T, I, circle(c, zc, rv + 0.4, rz + 0.4, nr), 0, 0.3); else if (f && k === 2) push(stone, T, circle(c, zc, rv + 0.3, rz + 0.3, nr), 0.062, 0.062)
@@ -832,7 +838,7 @@ function build(detail: boolean): Uint8Array {
       for (const z of detail ? [-0.4, 0.1, 0.55] : [0]) { const y = zc + z * rz, e = rv * Math.sqrt(1 - z * z) - 0.03; bx(c - e, c + e, y - 0.06, y + 0.06) }
       if (!f) { // the broken horizontal cornice of the pediment, the keystone over the oval
         const D = wall(plan, 'ris' + k, 0)
-        for (const s of [-1, 1]) { const a = s < 0 ? D.v0 : 2.0, e = s < 0 ? -2.0 : D.v1; if (detail) box(P, D.F, a, e, 24.95, 25.3, -0.4, 0.35); if (detail) box(P, D.F, a - (s < 0 ? 0.3 : 0), e + (s > 0 ? 0.3 : 0), 25.3, 25.75, -0.4, 1.05); else push(P, D.F, [[s < 0 ? a - 0.3 : a, 25.0], [s < 0 ? e : e + 0.3, 25.0], [s < 0 ? e : e + 0.3, 25.7], [s < 0 ? a - 0.3 : a, 25.7]], -0.3, 0.95); if (detail) quad(lead, at(D.F, a - (s < 0 ? 0.3 : 0), 25.75, 1.05), at(D.F, e + (s > 0 ? 0.3 : 0), 25.75, 1.05), at(D.F, e + (s > 0 ? 0.3 : 0), 25.8, -0.32), at(D.F, a - (s < 0 ? 0.3 : 0), 25.8, -0.32)) }
+        for (const s of [-1, 1]) { const a = s < 0 ? D.v0 : 2.0, e = s < 0 ? -2.0 : D.v1; if (detail) box(P, D.F, a, e, 24.95, 25.3, -0.4, 0.35); if (detail) box(P, D.F, a - (s < 0 ? 0.3 : 0), e + (s > 0 ? 0.3 : 0), 25.3, 25.75, -0.4, 1.05, 't'); else push(P, D.F, [[s < 0 ? a - 0.3 : a, 25.0], [s < 0 ? e : e + 0.3, 25.0], [s < 0 ? e : e + 0.3, 25.7], [s < 0 ? a - 0.3 : a, 25.7]], -0.3, 0.95); if (detail) quad(lead, at(D.F, a - (s < 0 ? 0.3 : 0), 25.75, 1.05), at(D.F, e + (s > 0 ? 0.3 : 0), 25.75, 1.05), at(D.F, e + (s > 0 ? 0.3 : 0), 25.8, -0.32), at(D.F, a - (s < 0 ? 0.3 : 0), 25.8, -0.32)) }
         if (detail) push(old, T, [[-0.35, 26.85], [0.35, 26.85], [0.55, 27.75], [-0.55, 27.75]], 0, 0.75)
       }
     }
@@ -852,7 +858,7 @@ function build(detail: boolean): Uint8Array {
         })
         if (detail && vs.length) { // the entablature breaks forward over the pilasters
           const x0 = vs[0] - pw - 0.12, x1 = Math.min(vs[vs.length - 1] + pw + 0.12, kind === 'ris' ? v1 : 9), a = s < 0 ? -x1 : x0, e = s < 0 ? -x0 : x1
-          box(P, F, a, e, 22.0, 22.75, kind === 'front' ? -0.2 : 0, 0.62); box(P, F, a - 0.08, e + 0.08, 22.72, 23.14, kind === 'front' ? -0.2 : 0, 1.0)
+          box(P, F, a, e, 22.0, 22.75, kind === 'front' ? -0.2 : 0, 0.62, 't'); box(P, F, a - 0.08, e + 0.08, 22.72, 23.14, kind === 'front' ? -0.2 : 0, 1.0)
         }
       }
     }
@@ -867,7 +873,7 @@ function build(detail: boolean): Uint8Array {
         // leaves, transom, fanlight bars
         const DF: Face = { ...G, o: [G.o[0] - G.n[0] * dep, G.o[1] - G.n[1] * dep] }
         for (const s of [-1, 1]) { const x0 = s < 0 ? -oo.w : 0.02, x1 = s < 0 ? -0.02 : oo.w; box(oak, DF, x0, x1, 0.97, 3.75, 0, 0.1); bar(oak, DF, x0 + 0.18, x1 - 0.18, 1.25, 2.1, 0.19); bar(oak, DF, x0 + 0.18, x1 - 0.18, 2.35, 3.5, 0.19) }
-        box(stone, DF, -oo.w, oo.w, 3.75, 4.1, 0, 0.22); for (const x of [-0.33, 0.33]) box(stone, DF, oo.w * x * 1.0 - 0.05, oo.w * x + 0.05, 4.1, 5.1, 0, 0.12)
+        box(stone, DF, -oo.w, oo.w, 3.75, 4.1, 0, 0.22); for (const x of [-0.33, 0.33]) box(stone, DF, oo.w * x * 1.0 - 0.05, oo.w * x + 0.05, 4.1, 5.1, 0, 0.12, 'b')
       } else {
         panel(Pb, G, g.v0, g.v1, 0.97, 6.45, [{ o: oo, rows: 3, sur: stone, lip: 0.2 }], 0.4)
       }
@@ -882,8 +888,8 @@ function build(detail: boolean): Uint8Array {
       strew(Qo, G, oo.c + e0, g.v1 - e1, 1.05, 6.2, 0, sd, age); strew(Qo, G, g.v0 + e1, oo.c - e0, 1.05, 6.2, 0, sd + 1, age)
     }
     if (kind === 'ris') { // the portal's tall jambs carry the raised cornice
-      for (const s of [-1, 1]) { shaft(k === 3 || k === 2 ? old : stone, G, s * 2.05 - 0.42, s * 2.05 + 0.42, -LIFT, 6.9, k === 3 ? 0.62 : 0.34) }
-      if (detail) push(Pb, G, head(0, 2.6, 6.38, 0.85, 8), -0.1, 0.02)
+      for (const s of [-1, 1]) { shaft(k === 3 || k === 2 ? old : stone, G, s * 2.05 - 0.42, s * 2.05 + 0.42, -LIFT, 6.9, k === 3 ? 0.62 : 0.34); if (k === 3) lid(old, G, s * 2.05 - 0.42, s * 2.05 + 0.42, 6.9, 0.62) }
+      if (detail) push(Pb, G, head(0, 2.6, 6.38, 0.85, 8), 0.02, 0.02)
       if (detail && k === 3) urn(old, [G.o[0] + G.n[0] * -0.35, G.o[1] + G.n[1] * -0.35], 7.75, 0.75)
     }
     if (door) { // steps between two blocks with stone balls
@@ -928,13 +934,13 @@ function build(detail: boolean): Uint8Array {
     push(stone, E, [[-w, 28.5], [w, 28.5], [w, ze], [-w, ze]], 19.4, 19.4)
     quad(stone, [19.4, -w - 0.3, ze - 0.1], [19.4, w + 0.3, ze - 0.1], [x1, w * 0.45, 37.1], [x1, -w * 0.45, 37.1])
     tri(stone, [x1, -w * 0.45, 37.1], [x1, w * 0.45, 37.1], [x1, 0, zr])
-    for (const s of [-1, 1]) { const F = face([17.0, s * w], [0, s]); push(win, F, rect(-1.0, 1.0, 31.8, 33.9), 0, PR); if (detail) { ringBand(stone, F, rect(-1.0, 1.0, 31.8, 33.9), rect(-1.2, 1.2, 31.6, 34.1), 0, 0.16); box(stone, F, -0.06, 0.06, 31.8, 33.9, PR, 0.15) } }
+    for (const s of [-1, 1]) { const F = face([17.0, s * w], [0, s]); push(win, F, rect(-1.0, 1.0, 31.8, 33.9), 0, PR); if (detail) { ringBand(stone, F, rect(-1.0, 1.0, 31.8, 33.9), rect(-1.2, 1.2, 31.6, 34.1), 0, 0.16, true, true); box(stone, F, -0.06, 0.06, 31.8, 33.9, PR, 0.15) } }
     urn(old, O, 39.35, 0.75)
     // the round-headed dormer on the axis
     {
       const F = face([28.05, 0], [1, 0]), n = detail ? 8 : 3, o: Open = { c: 0, w: 0.9, z0: detail ? 27.45 : 27.8, zs: 29.35, r: 0.9 }
       const D: XY[] = [[-1.4, 26.4], [1.4, 26.4], ...head(0, 1.4, 29.35, 1.4, n)]
-      if (detail) push(stone, F, D, -4.6, 0)
+      if (detail) push(stone, F, D, -4.6, 0, stone, false, D.map((_, j) => j).filter((j) => j > 1 && j < D.length - 1))
       else { push(stone, F, D, 0, 0); for (const y of [-1.4, 1.4]) { const q: V3[] = [[28.05, y, 26.4], [23.45, y, 26.4], [23.45, y, 29.35], [28.05, y, 29.35]]; if (y > 0) quad(stone, q[0], q[1], q[2], q[3]); else quad(stone, q[1], q[0], q[3], q[2]) } }
       push(win, F, outline(o, n), 0, PR)
       if (detail) { ringBand(stone, F, outline(o, n), outline(o, n, 0.18, 0.18), 0, 0.2, true, true); bars(stone, F, o, 2, 0.16) }
@@ -946,10 +952,10 @@ function build(detail: boolean): Uint8Array {
       const bo: Open = { c: cg, w: w2, z0: 1.75, zs: 4.9, r: 0.5 }
       if (detail) {
         // the choir's window fields are of new stone in the old wall
-        panel(old, F, m.v0, m.v1, 8.7, 22.15, ms.map((x) => ({ ...x, sur: stone })), 0.42)
+        panel(old, F, m.v0, m.v1, 8.7, 22.15, ms.map((x) => ({ ...x, sur: stone, lip: 0.12 })), 0.42)
         const e = run === 'cE' ? 0.62 : 0.4
-        ringBand(stone, F, [[c + w2 + 0.02, 8.8], ...head(c, w2 + 0.02, Z.t1 - w2, w2 + 0.02, 12), [c - w2 - 0.02, 8.8]], [[c + w2 + e, 8.8], ...head(c, w2 + e, Z.t1 - w2, w2 + e, 12), [c - w2 - e, 8.8]], 0, 0.12, false)
-        box(stone, F, c - w2, c + w2, Z.t2, Z.b1, 0, 0.12)
+        ringBand(stone, F, [[c + w2, Z.b2], ...head(c, w2, Z.t1 - w2, w2, 8), [c - w2, Z.b2]], [[c + w2 + e, Z.b2], ...head(c, w2 + e, Z.t1 - w2, w2 + e, 8), [c - w2 - e, Z.b2]], 0, 0.12, false)
+        push(stone, F, rect(c - w2, c + w2, Z.t2, Z.b1), 0, 0.12, stone, false, [1, 3])
         const sd = 1300 + run.charCodeAt(1), gw = w2 + 0.4
         strew(stone, F, m.v0 + 0.08, c - w2 - e - 0.04, 9.0, 20.4, 0, sd, 0.13); strew(stone, F, c + w2 + e + 0.04, m.v1 - 0.08, 9.0, 20.4, 0, sd + 40, 0.13)
         strew(stone, g.F, g.v0 + 0.08, cg - gw, 1.05, 6.2, 0, sd + 80, 0.4); strew(stone, g.F, cg + gw, g.v1 - 0.08, 1.05, 6.2, 0, sd + 120, 0.4)
@@ -961,7 +967,7 @@ function build(detail: boolean): Uint8Array {
       }
       // blind attic panel
       const T: Face = { ...F, o: [F.o[0] + F.n[0] * 0.05, F.o[1] + F.n[1] * 0.05] }
-      if (detail) ringBand(old, T, rect(c - 1.1, c + 1.1, 23.5, 24.6), rect(c - 1.3, c + 1.3, 23.3, 24.8), 0, 0.14)
+      if (detail) ringBand(old, T, rect(c - 1.1, c + 1.1, 23.5, 24.6), rect(c - 1.3, c + 1.3, 23.3, 24.8), 0, 0.14, true, true)
     }
     for (const a of detail ? [-34 + 4.6, -34 - 4.6, 34 - 4.6, 34 + 4.6, -78, 78] : [-60, -20, 20, 60]) { const d = dir(a); pilaster(old, face([O[0] + d[0] * 7.62, O[1] + d[1] * 7.62], d), 0, 0.52, old, 0.45, 0.16, 1400 + a, 0.12, -0.35) }
   }

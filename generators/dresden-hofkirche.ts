@@ -71,13 +71,18 @@ function grow(poly: P2[], d: number): P2[] {
     m = [m[0] * s, m[1] * s]
     return add(p, m, d)
   })
-  // an edge that the offset has turned round collapses to a point, so rings never fold over themselves
+  // an edge that the offset has turned round collapses to the point where its neighbours meet, so rings never fold over themselves
   for (let r = 0; r < 12; r++) {
     let turned = false
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n, a = o[i], b = o[j]
       if ((b[0] - a[0]) * (poly[j][0] - poly[i][0]) + (b[1] - a[1]) * (poly[j][1] - poly[i][1]) >= -1e-9) continue
-      const m: P2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+      let m: P2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+      let h = (i + n - 1) % n, g = (j + 1) % n
+      while (h !== i && dist(poly[h], poly[i]) < 1e-6) h = (h + n - 1) % n
+      while (g !== j && dist(poly[g], poly[j]) < 1e-6) g = (g + 1) % n
+      const u = unit(poly[h], poly[i]), v = unit(poly[j], poly[g]), c = u[0] * v[1] - u[1] * v[0]
+      if (Math.abs(c) > 0.3) { const t = ((b[0] - a[0]) * v[1] - (b[1] - a[1]) * v[0]) / c; if (Math.abs(t) < 1.5 * Math.abs(d)) m = add(a, u, t) }
       o[i] = m; o[j] = m; turned = true
     }
     if (!turned) break
@@ -93,7 +98,7 @@ function sweep(part: Part, poly: P2[], prof: [number, number][]) {
 function band(part: Part, lo: V3[], hi: V3[], upOnly = false, only: (i: number) => boolean = () => true) {
   const n = lo.length
   const flat = lo.map((a: V3, i: number): V3 => {
-    const j = (i + 1) % n, u = [lo[j][0] - a[0], lo[j][1] - a[1]], w = [hi[i][0] - a[0], hi[i][1] - a[1], hi[i][2] - a[2]]
+    const j = (i + 1) % n, e = Math.hypot(lo[j][0] - a[0], lo[j][1] - a[1]) < 1e-4 ? hi : lo, u = [e[j][0] - e[i][0], e[j][1] - e[i][1]], w = [hi[i][0] - a[0], hi[i][1] - a[1], hi[i][2] - a[2]]
     const c: V3 = [u[1] * w[2], -u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...c) || 1
     return [c[0] / l, c[1] / l, c[2] / l]
   })
@@ -106,10 +111,12 @@ function band(part: Part, lo: V3[], hi: V3[], upOnly = false, only: (i: number) 
   }
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n
-    if (L[i] < 1e-4 || !only(i)) continue
+    const point = L[i] < 1e-4 // an edge that starts from one point is a single triangle
+    if (!only(i) || (point && Math.hypot(hi[j][0] - hi[i][0], hi[j][1] - hi[i][1]) < 1e-4)) continue
     const up: V3 = [0, 0, 1], fold = upOnly && flat[i][2] < 0.2 // tri() turns a folded roof face upwards
     const a = fold ? up : corner(i, i), b = fold ? up : corner(j, i)
-    part.tri(lo[i], lo[j], hi[j], undefined, undefined, undefined, [a, b, b]); part.tri(lo[i], hi[j], hi[i], undefined, undefined, undefined, [a, b, a])
+    if (!point) part.tri(lo[i], lo[j], hi[j], undefined, undefined, undefined, [a, b, b])
+    part.tri(lo[i], hi[j], hi[i], undefined, undefined, undefined, [a, b, a])
   }
 }
 /** Fan cap from a centre the polygon is star-shaped about. */
@@ -256,9 +263,9 @@ const push = (w: Plane, o: number): Plane => ({ ...w, c: add(w.c, w.n, o) })
 type Tone = 'S' | 'M' | 'D'
 /** One sandstone in uneven courses: odd stones a shade browner, a few black, in small clusters and never as a stack.
  *  They are plates 6.5 cm in front of the plain face, one quad each. */
-function mottle(k: Kit, a: P2, b: P2, z0: number, z1: number, p: number, base: Tone = 'S', course = 0.52) {
+function mottle(k: Kit, a: P2, b: P2, z0: number, z1: number, p: number, base: Tone = 'S', course = 0.52, cut = z1, from = z0) { // only the part between from and cut shows
   const W = dist(a, b), m = Math.min(0.22, W * 0.12), w = W - 2 * m, u = unit(a, b), n: P2 = [u[1], -u[0]] // plates stay off the corners
-  k[base].quad(at(a, z0), at(b, z0), at(b, z1), at(a, z1))
+  k[base].quad(at(a, from), at(b, from), at(b, cut), at(a, cut))
   if (!p) return
   let z = z0, run = 0, s = 0
   while (z < z1 - 0.01) {
@@ -268,7 +275,7 @@ function mottle(k: Kit, a: P2, b: P2, z0: number, z1: number, p: number, base: T
       const l = Math.min(w, course * (1.1 + 1.6 * rnd())), free = w - l
       s = run ? Math.max(0, Math.min(free, s + (rnd() - 0.5) * 1.6 * course)) : rnd() < 0.5 ? free * rnd() : rnd() < 0.5 ? 0 : free
       const A = add(add(a, u, m + s), n, 0.065), B = add(add(a, u, m + s + l), n, 0.065)
-      k[t].quad(at(A, z), at(B, z), at(B, e), at(A, e)); run++
+      const lo = Math.max(z, from), hi = Math.min(e, cut); if (lo < hi - 0.01) k[t].quad(at(A, lo), at(B, lo), at(B, hi), at(A, hi)); run++
     } else run = 0
     z = e
   }
@@ -324,13 +331,14 @@ function oculus(k: Kit, w: Plane, z: number, a: number, b: number, n: number) {
   }
 }
 /** Curled ears that carry a hood down to the surround. */
-function ears(part: Part, w: Plane, hw: number, z0: number, z1: number, out: number, o: number) {
-  for (const s of [1, -1]) { const p: P2[] = [[(hw - 0.12) * s, z0], [(hw + out * 0.45) * s, z0], [(hw + out) * s, z1], [(hw - 0.12) * s, z1]]; slab(part, w, s > 0 ? p : p.reverse(), o, 0, [s > 0 ? 2 : 0]) }
+function ears(part: Part, w: Plane, hw: number, z0: number, out: number, o: number, HW: number, Z: number, rise: number) {
+  const top = (x: number) => Z + (rise * 4 / 3) * (1 - x / HW) + 0.05 // just inside the hood (half-width HW, foot Z)
+  for (const s of [1, -1]) { const p: P2[] = [[(hw - 0.12) * s, z0], [(hw + out * 0.45) * s, z0], [(hw + out) * s, top(hw + out)], [(hw - 0.12) * s, top(hw - 0.12)]]; slab(part, w, s > 0 ? p : p.reverse(), o, 0, [s > 0 ? 2 : 0]) }
 }
 /** Flared capitals round every projecting pier of a plan, mitred at the corners. */
 function capitals(part: Part, vs: Vert[], z0: number, z1: number, flare: number) {
   const n = vs.length, poly = vs.map((v: Vert) => v.p)
-  const R = [[0.06, z0], [flare, z1 - 0.1], [0, z1]].map(([d, z]: number[]) => grow(poly, d).map((p: P2) => at(p, z)))
+  const R = [[0, z0], [flare, z1 - 0.1], [0, z1]].map(([d, z]: number[]) => grow(poly, d).map((p: P2) => at(p, z)))
   const kind = (i: number) => vs[(i + n) % n].k
   for (let q = 0; q + 1 < R.length; q++) band(part, R[q], R[q + 1], false, (i: number) => kind(i) === 'p')
   for (let i = 0; i < n; i++) {
@@ -501,11 +509,11 @@ const mirror4 = (q: P2[]): P2[] => {
 const rel = (q: P2[]): P2[] => q.map((p: P2): P2 => [p[0] + T[0], p[1] + T[1]])
 
 /** Walls round an outline between two heights; pilasters are the same stone as the wall. */
-function walls(k: Kit, vs: Vert[], z0: number, z1: number, p: number, detail: boolean, skip: (i: number) => boolean = () => false) {
+function walls(k: Kit, vs: Vert[], z0: number, z1: number, p: number, detail: boolean, skip: (i: number) => boolean = () => false, cap = z1) { // cap: foot of the capitals, which replace the pier behind them
   vs.forEach((v: Vert, i: number) => {
     if (skip(i)) return
     const q = vs[(i + 1) % vs.length].p, L = dist(v.p, q)
-    mottle(k, v.p, q, z0, z1, !detail ? (v.k === 'p' && L > 1.6 ? p : 0) : L < 1.1 ? 0 : p, 'S', detail ? 0.52 : 1.1)
+    mottle(k, v.p, q, z0, z1, !detail ? (v.k === 'p' && L > 1.6 ? p : 0) : L < 1.1 ? 0 : p, 'S', detail ? 0.52 : 1.1, v.k === 'p' ? cap : z1)
   })
 }
 
@@ -604,7 +612,7 @@ function build(detail: boolean): Kit {
   if (detail) {
     ringWall(k, grow(oP, 0.42), 0, 2.1, 0.4, 'D', 0.7); sweep(k.D, oP, [[0.42, 2.1], [0, 2.7]])
     const cutBay = (i: number) => { const a = O[i], b = O[(i + 1) % O.length].p, L = dist(a.p, b), c = planeOf(a.p, b).c; return a.k === 'w' && L >= 1.4 && L < 20 && !(c[1] < -25 && c[0] < -21) }
-    walls(k, O, 2.7, 14.4, 0.2, true, cutBay)
+    walls(k, O, 2.7, 14.4, 0.2, true, cutBay, 13.15)
     capitals(k.M, O, 13.15, 14.4, 0.42)
     // architrave, frieze, cornice
     sweep(k.S, oP, [[0, 14.4], [0.05, 16.1], [0.85, 17]])
@@ -665,7 +673,7 @@ function build(detail: boolean): Kit {
   // ---------------------------------------------------------------- clerestory
   if (detail) {
     sweep(k.D, cP, [[0.18, 23.4], [0.18, 25.1], [0, 25.3]])
-    walls(k, C.poly, 25.3, 34.3, 0.23, true, (i: number) => C.bays.some((b: Bay) => dist(C.poly[i].p, b.a) < 1e-6))
+    walls(k, C.poly, 25.3, 34.3, 0.23, true, (i: number) => C.bays.some((b: Bay) => dist(C.poly[i].p, b.a) < 1e-6), 33.2)
     capitals(k.M, C.poly, 33.2, 34.3, 0.4)
     sweep(k.S, cP, [[0, 34.3], [0.05, 35.6], [0.75, 36.3]])
     sweep(k.D, cP, [[0.75, 36.3], [0.75, 36.5], [-0.12, 37]])
@@ -693,7 +701,7 @@ function build(detail: boolean): Kit {
     const u: P2 = [-p.n[1], p.n[0]]
     saint(k, add(p.c, p.n, detail ? -0.05 : 0.0), detail ? 39.42 : 39.15, 3.3, p.n, detail)
     if (detail) {
-      box(k.D, add(p.c, p.n, -0.03), u, 0.75, 0.52, 39.18, 39.44, false)
+      box(k.D, add(p.c, p.n, -0.03), u, 0.75, 0.52, 39.18, 39.44)
       // swept foot under the pilaster
       const w: Plane = { c: add(p.c, p.n, -0.05), u, n: p.n }
       const f: P2[] = [[0.5, 25.4], [0.75, 24.6], [1.25, 24.0], [1.75, 23.7]]
@@ -719,11 +727,11 @@ function build(detail: boolean): Kit {
     for (const s of [-1, 1]) k.S.quad(on(w, s * 1.36, 25.78, s > 0 ? 0 : -DEEP), on(w, s * 1.36, 25.78, s > 0 ? -DEEP : 0), on(w, s * 1.36, 28.35, s > 0 ? -DEEP : 0), on(w, s * 1.36, 28.35, s > 0 ? 0 : -DEEP))
     for (const s of [-1, 1]) {
       glazed(k, w, archPts(s * 1.74, 0.39, 25.78, 28.32, 0, 0), 0.39, 25.78, 28.32, 0, 0, 2, s * 1.74)
-      wbox(k.S, w, s > 0 ? 1.22 : -2.32, s > 0 ? 2.32 : -1.22, 28.32, 28.72, 0.36, -DEEP, s > 0 ? [3] : [1])
+      wbox(k.S, w, s > 0 ? 1.22 : -2.32, s > 0 ? 2.32 : -1.22, 28.32, 28.72, 0.36, -DEEP)
       wbox(k.S, w, s * 2.22 - 0.1, s * 2.22 + 0.1, 25.78, 28.32, 0.26, -DEEP, [0, 2])
     }
     wbox(k.S, w, -2.38, 2.38, 25.42, 25.78, 0.4, -DEEP)
-    ears(k.S, w, 1.3, 29.7, 30.6, 0.4, 0.42)
+    ears(k.S, w, 1.3, 29.7, 0.4, 0.42, 1.95, 30.55, 0.6)
     hood(k.S, w, 0, 1.95, 30.55, 0.6, 0.32, 0.62)
     slab(k.M, w, [[-0.35, 30.12], [0.35, 30.12], [0.55, 30.9], [-0.55, 30.9]], 0.5)
     oculus(k, w, 33.0, 0.8, 0.88, 8)
@@ -790,7 +798,7 @@ function build(detail: boolean): Kit {
         wbox(k.S, w, -nr - 0.45, nr + 0.45, 10.1, 10.48, 0.4, -DEEP)
         glazed(k, w, archPts(0, lo, 4.28, 8.0, 0.3, 4), lo, 4.28, 8.0, 0.3, 2, 3)
         splay(k.S, w, archPts(0, lo, 4.28, 8.0, 0.3, 4), archPts(0, nr + 0.36, 4.28, 8.0, 0.62, 4), 0.28, true)
-        ears(k.S, w, nr + 0.3, 8.0, 8.95, 0.3, 0.34)
+        ears(k.S, w, nr + 0.3, 8.0, 0.3, 0.34, nr + 0.65, 8.9, 0.42)
         hood(k.S, w, 0, nr + 0.65, 8.9, 0.42, 0.28, 0.55)
         wbox(k.S, w, -nr - 0.45, nr + 0.45, 3.9, 4.28, 0.4, -DEEP)
         // side door in the bay next to the corner on the river side ("Eingang D")
@@ -807,7 +815,7 @@ function build(detail: boolean): Kit {
       if (detail) {
         holed(k, w, L, 2.7, 14.4, [archHole(hw + 0.18, 3.5, 6.7, hw + 0.18), ...(tower || L < 2.3 ? [] : [ovalHole(11.6, 1.16, 0.86)])], 0.17)
         splay(k.S, w, archPts(0, hw, 3.68, 6.7, hw, 6), archPts(0, hw + 0.4, 3.68, 6.7, hw + 0.4, 6), 0.4, true, -0.6)
-        ears(k.S, w, hw + 0.3, 7.4, 8.65, 0.42, 0.44)
+        ears(k.S, w, hw + 0.3, 7.4, 0.42, 0.44, hw + 0.8, 8.6, 0.55)
         hood(k.S, w, 0, hw + 0.8, 8.6, 0.55, 0.34, 0.66)
       }
       wbox(k.S, w, -hw - 0.5, hw + 0.5, 3.3, 3.68, 0.72, detail ? -0.6 : 0)
@@ -818,7 +826,7 @@ function build(detail: boolean): Kit {
       holed(k, w, L, 2.7, 14.4, [archHole(1.16, 3.45, 6.8, 1.16), ...(L < 2.3 ? [] : [ovalHole(11.6, 1.16, 0.86)])], 0.17)
       glazed(k, w, archPts(0, 0.98, 3.58, 6.8, 0.98, 6), 0.98, 3.58, 6.8, 0.98, 3, 3)
       splay(k.S, w, archPts(0, 0.98, 3.58, 6.8, 0.98, 6), archPts(0, 1.36, 3.58, 6.8, 1.36, 6), 0.3, true)
-      ears(k.S, w, 1.28, 7.4, 8.55, 0.4, 0.42)
+      ears(k.S, w, 1.28, 7.4, 0.4, 0.42, 1.72, 8.5, 0.5)
       hood(k.S, w, 0, 1.72, 8.5, 0.5, 0.32, 0.62); wbox(k.S, w, -1.45, 1.45, 3.2, 3.58, 0.42, -DEEP)
     }
     if (L < 2.3) continue
@@ -886,7 +894,7 @@ function build(detail: boolean): Kit {
     if (i === nS1 - 1) return
     const b = S1[i + 1], face = i === 3 || i === nS1 - 5
     if (face && detail) holed(k, planeOf(a, b), dist(a, b), 17, 30.9, [archHole(0.94, 23.1, 26.3, 0.94)], 0.24)
-    else mottle(k, a, b, 17, 30.9, dist(a, b) < 1 ? 0 : detail ? 0.24 : 0.07, 'S', detail ? 0.6 : 1.2)
+    else mottle(k, a, b, 17, 30.9, dist(a, b) < 1 ? 0 : detail ? 0.24 : 0.07, 'S', detail ? 0.6 : 1.2, 30.9, detail && a[0] > 41 && b[0] > 41 ? 20.6 : 17) // the attic stands in front of the foot
     if (face) { // Peter and Paul in their niches
       const w = planeOf(a, b)
       pane(detail ? k.M : k.D, w, archPts(0, 0.8, 23.28, 26.3, 0.8, detail ? 8 : 5), detail ? -0.55 : 0.06)
@@ -951,7 +959,7 @@ function build(detail: boolean): Kit {
   const par = grow(S2m, -0.25)
   fan(k.D, grow(S2m, 0.4), T, 46.65, true)
   if (detail) ringWall(k, par, 45.6, 48.6, 0.18, 'M'); else sweep(k.M, par, [[0, 45.6], [0, 48.6]])
-  fan(k.D, par, T, 48.6, true, 48.75)
+  fan(k.D, grow(par, 0.05), T, 48.6, true, 48.75)
   if (detail) for (const [c, u, hw] of [[[4.2, 0], [0, 1], 1.9], [[-4.2, 0], [0, -1], 1.9]] as [P2, P2, number][]) {
     const w: Plane = { c: rel([c])[0], u, n: [u[1], -u[0]] }
     slab(k.S, w, [[-hw, 47.0], [hw, 47.0], [hw, 48.4], [hw * 0.6, 49.1], [0, 49.4], [-hw * 0.6, 49.1], [-hw, 48.4]], 0.25, -0.7)
@@ -959,7 +967,7 @@ function build(detail: boolean): Kit {
   }
   for (const sx of [1, -1]) for (const sy of [1, -1]) for (const c of [[4.25, 3.75], [1.3, 6.35]] as P2[]) {
     const p: P2 = [T[0] + sx * c[0], T[1] + sy * c[1]], f = unit(T, p)
-    if (detail) box(k.D, p, [-f[1], f[0]], 0.55, 0.45, 48.5, 48.95, false)
+    if (detail) box(k.D, p, [-f[1], f[0]], 0.55, 0.45, 48.5, 48.95)
     saint(k, p, detail ? 48.93 : 48.55, 2.7, f, detail)
   }
   // pedestal of the belfry with the founder's inscription
