@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -59,8 +71,58 @@
       "url": "https://commons.wikimedia.org/wiki/File:PNC_Park_(14089233288).jpg",
       "author": "Barry Wise",
       "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "PNC Park, 2024-06-08",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Park,_2024-06-08.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "PNC park with 6th street bridge and Pittsburgh skyline",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_park_with_6th_street_bridge_and_Pittsburgh_skyline.jpg",
+      "author": "JMTEH",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "PNC Park exterior at dusk May 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Park_exterior_at_dusk_May_2019.jpg",
+      "author": "Y2kcrazyjoker4",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "PNC Park (16190813495)",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Park_(16190813495).jpg",
+      "author": "redlegsfan21",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "PNC Park (25509297558)",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Park_(25509297558).jpg",
+      "author": "redlegsfan21",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "PNC Park - Pittsburgh, PA (14570963901)",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Park_-_Pittsburgh,_PA_(14570963901).jpg",
+      "author": "Dan Gaken",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "PNC Park P6210268",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Park_P6210268.JPG",
+      "author": "Chris Light",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "PNCParkPittsburgh2",
+      "url": "https://commons.wikimedia.org/wiki/File:PNCParkPittsburgh2.jpg",
+      "author": "Dr EG",
+      "license": "CC-BY-2.0"
     }
   ],
   "file": "models/pit-pnc-park.glb",
-  "source": "generators/pit-pnc-park.ts"
+  "source": "generators/pit-pnc-park.ts",
+  "detail": "models/pit-pnc-park.detail.glb",
+  "detailZoom": 16
 }
