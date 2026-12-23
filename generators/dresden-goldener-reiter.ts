@@ -14,12 +14,12 @@
  * Measured: outline and bearing (OSM); from the camera fits, good to about 0.1 m: attic top 4.25 m over the
  * platform, attic 2.06 x 4.6, cornice 2.6 x 5.0 at 3.82, figure 3.5 m, hooves, knees, heads, sword, baton.
  * Read off photos: mouldings, consoles, inscriptions, colours, the drape and the armour.
- * Estimated: the steps' plan, the armour's scale size (drawn bolder than real), the south end's shield.
- * Invented: strand patterns of mane, tail and hair, folds under the saddle cloth.
+ * Estimated: the steps' plan, the south end's shield.
  * No published height was found for the figure or the pedestal. No photo shows a wreath, so none is drawn.
  * The map's terrain already carries a hump of up to 0.5 m under the monument, so the lowest step is drawn
  * 0.40 m high and the others 0.24 to stay above it; the pedestal rises with them by about 0.2 m.
- * Left out: the bollards, the stays and wires, the harness buckles, the coat's leaf ornament.
+ * Left out: the bollards, the stays and wires, the harness buckles, the coat's leaf ornament. Kept
+ * plain on purpose, at this size: the armour's scales, strands and folds are not cut, the inscription is gilt bars.
  */
 import { writeFileSync } from 'node:fs'
 import { Part, writeGlb, type V3 } from './mesh'
@@ -196,7 +196,7 @@ function simplify(m: Mesh, target: number, weight: (p: V3) => number): Mesh {
 // ===== Horse and rider ======================================================
 // Frame: +y the way the horse faces, +x its right, z from the top of the attic;
 // lengths in the metres of the profile photo's grid (see the header), scaled by K.
-export function statue(detail: boolean) {
+export function statue() {
   const S2 = [-1, 1]
   // The horse turns its head to its right and the king leans a little to his left (four photos triangulated).
   const turn = (y: number, z: number) => 0.13 * smoothstep(1.7, 2.6, z) * smoothstep(0.55, 0.95, y) + 0.12 * smoothstep(1.15, 1.5, y) * smoothstep(1.85, 2.1, z)
@@ -248,50 +248,18 @@ export function statue(detail: boolean) {
       limb([[s * 0.29, -0.48 + o, 0.55, 0.028], [s * 0.28, -0.67 + o, 0.31, 0.045]], 0.05), // the tendon above the hock
     )
   }
-  if (detail) for (const s of S2) horse.push( // muscles that catch the light in the photos
-    limb([[s * 0.36, 0.98, 1.72, 0.07], [s * 0.4, 1.14, 1.52, 0.09], [s * 0.38, 1.3, 1.42, 0.07]], 0.06), // shoulder
-    limb([[s * 0.27, 1.02, 1.36, 0.08], [s * 0.3, 1.24, 1.34, 0.08], [s * 0.3, 1.42, 1.42, 0.05]], 0.06), // upper arm
-    ell([s * 0.38, -0.3, 1.46], [0.1, 0.15, 0.09], 0.1), // hip
-    limb([[s * 0.44, -0.42, 1.2, 0.1], [s * 0.47, -0.24, 1.0, 0.09], [s * 0.43, -0.2, 0.8, 0.07]], 0.1), // thigh
-    limb([[s * 0.1, 1.28, 1.88, 0.03], [s * 0.13, 1.22, 2.1, 0.035], [s * 0.13, 1.22, 2.3, 0.03]], 0.05), // windpipe
-  )
-  // Folds: flank, buttock, breast, jaw and throat.
-  const folds: Prim[] = []
-  if (detail) for (const s of S2) folds.push(
-    limb([[s * 0.5, 0.1, 1.42, 0.02], [s * 0.53, 0.13, 1.2, 0.03], [s * 0.5, 0.17, 0.98, 0.035], [s * 0.36, 0.2, 0.8, 0.03]], 0.02),
-    limb([[s * 0.42, -0.82, 1.25, 0.012], [s * 0.5, -0.62, 1.02, 0.022], [s * 0.47, -0.42, 0.76, 0.03]], 0.02),
-    limb([[s * 0.45, 0.93, 1.6, 0.02], [s * 0.5, 0.98, 1.4, 0.025], [s * 0.42, 1.05, 1.24, 0.025]], 0.02),
-    limb([[s * 0.42, 1.32, 1.56, 0.014], [s * 0.4, 1.42, 1.72, 0.018], [s * 0.26, 1.42, 1.85, 0.02]], 0.02),
-    limb([[s * 0.17, 1.2, 2.3, 0.014], [s * 0.18, 1.12, 2.42, 0.016], [s * 0.16, 1.14, 2.58, 0.012]], 0.02),
-  )
-  if (detail) folds.push(limb([[0, 1.56, 1.66, 0.02], [0, 1.52, 1.45, 0.025], [0, 1.4, 1.22, 0.02]], 0.02))
-  const flesh0 = union(horse), cut = union(folds)
-  const horseF: Field = (x: number, y: number, z: number) => {
-    const a = flesh0(x, y, z); if (!detail || a > 0.1 || a < -0.12) return a
-    const b = -cut(x, y, z), k = 0.05, h = Math.max(k - Math.abs(a - b), 0) / k
-    return Math.max(a, b) + h * h * k * 0.25
-  }
-  // --- Mane, tail, forelock (cut strands) ---
+  const horseF = union(horse)
+  // --- Mane, tail, forelock ---
   const mane: Prim[] = [
     limb([[0.02, 1.26, 2.76, 0.05], [0.02, 1.08, 2.76, 0.07], [0, 0.88, 2.66, 0.085], [0, 0.72, 2.45, 0.1], [0, 0.64, 2.2, 0.11], [0, 0.66, 2.0, 0.09]], 0.05),
     limb([[-0.1, 0.98, 2.68, 0.06], [-0.19, 0.84, 2.5, 0.085], [-0.23, 0.76, 2.25, 0.09], [-0.23, 0.74, 2.02, 0.06]], 0.05),
     limb([[0.1, 0.98, 2.68, 0.05], [0.17, 0.82, 2.5, 0.065], [0.2, 0.72, 2.25, 0.07], [0.2, 0.7, 2.05, 0.04]], 0.05),
     limb([[0, 1.3, 2.76, 0.04], [0, 1.42, 2.66, 0.03], [0, 1.46, 2.55, 0.012]], 0.03), // forelock
   ]
-  if (detail) for (const [y, z] of [[0.7, 2.52], [0.63, 2.36], [0.58, 2.2]]) mane.push(limb([[-0.08, y + 0.08, z + 0.08, 0.05], [-0.06, y - 0.02, z, 0.035], [-0.05, y - 0.05, z - 0.07, 0.012]], 0.03))
   const tail: Prim[] = [limb([[0, -0.94, 1.22, 0.06], [0, -1.08, 1.27, 0.075], [0, -1.2, 1.17, 0.105], [0, -1.24, 0.85, 0.135], [0, -1.31, 0.48, 0.16], [0, -1.45, 0.16, 0.19], [0, -1.56, -0.02, 0.2]], 0, 0.82)]
   tail.push(limb([[0, -1.33, 0.4, 0.1], [0.02, -1.6, 0.13, 0.1], [0.02, -1.82, -0.01, 0.06]], 0.08))
-  if (detail) for (const [x, y, z, l] of [[0.05, -1.38, 0.82, 0.2], [-0.05, -1.44, 0.6, 0.2], [0.06, -1.55, 0.35, 0.2]]) tail.push(limb([[x, y + 0.05, z + 0.08, 0.045], [x, y - 0.02, z - l * 0.4, 0.035], [x * 1.2, y - 0.05, z - l, 0.008]], 0.03))
-  const mf = union(mane), tf = union(tail)
-  const strands: Field = (x: number, y: number, z: number) => {
-    const a = mf(x, y, z), b = tf(x, y, z)
-    if (!detail || Math.min(a, b) > 0.12) return Math.min(a, b)
-    const ph = Math.atan2(y - 0.95, z - 2.0) // the mane's strands comb back and down from the crest
-    const m = a + 0.013 * Math.sin((z * 0.55 + y * 1.1 + Math.abs(x) * 1.5) * 42 + 2 * Math.sin(ph * 6 + z * 5))
-    const cy = z > 0.85 ? -1.24 : -1.24 - (0.85 - z) * 0.3, an = Math.atan2(x, -(y - cy))
-    return Math.min(m, b + 0.013 * Math.sin(an * 9 + z * 5 + 1.2 * Math.sin(z * 7)))
-  }
-  // --- The king: Roman scale armour, bare arms and knees, sandals ---
+  const strands = union([...mane, ...tail])
+  // --- The king: Roman armour, bare arms and knees, sandals ---
   const torso: Prim[] = [
     limb([[0, 0.12, 1.85, 0.22], [0, 0.17, 2.08, 0.21], [0, 0.2, 2.4, 0.265], [0, 0.16, 2.62, 0.235], [0, 0.14, 2.74, 0.15]], 0, 1.22),
   ]
@@ -314,23 +282,9 @@ export function statue(detail: boolean) {
   skin.push(ell([-0.15, 0.6, 2.05], [0.06, 0.08, 0.055], 0.03)) // the rein hand
   arm([[0.37, 0.1, 2.6, 0.11], [0.52, 0.01, 2.45, 0.095], [0.6, -0.03, 2.32, 0.082], [0.625, 0.07, 2.13, 0.068], [0.625, 0.17, 1.99, 0.05]])
   skin.push(ell([0.625, 0.22, 1.925], [0.055, 0.07, 0.065], 0.03)) // the baton hand
-  if (detail) for (const s of S2) skin.push( // greaves: a top roll and lacing
-    limb([[s * 0.655, 0.86, 1.47, 0.03], [s * 0.57, 0.965, 1.44, 0.035], [s * 0.48, 0.86, 1.47, 0.03]], 0.02),
-    limb([[s * 0.665, 0.93, 1.28, 0.016], [s * 0.6, 1.03, 1.22, 0.018], [s * 0.525, 0.95, 1.18, 0.016]], 0.01),
-    limb([[s * 0.69, 1.01, 1.1, 0.014], [s * 0.64, 1.085, 1.06, 0.016], [s * 0.575, 1.02, 1.03, 0.014]], 0.01),
-  )
   const cuirass = union(torso), flesh = union(skin)
-  // Overlapping scales: rows 10 cm high (bolder than the real ones), each scale round at its lower edge.
-  const scaled: Field = (x: number, y: number, z: number) => {
-    const d = cuirass(x, y, z); if (!detail || d > 0.08 || z < 2.02 || z > 2.72) return d
-    const u = Math.atan2(x, y - 0.12) * 0.3 / 0.125, row = Math.floor(z / 0.1), n = [0, 1].map((o: number) => {
-      const r = row + o, fu = u + (r & 1) * 0.5, a = (fu - Math.floor(fu)) * 2 - 1, drop = z / 0.1 - r + 0.45 * a * a // 0 at this scale's lower rim
-      return drop > 0 && drop < 1.35 ? (1.35 - drop) / 1.35 : 0
-    })
-    return d - 0.036 * Math.max(...n) * smoothstep(2.02, 2.08, z) * (1 - smoothstep(2.62, 2.72, z)) * (1 - smoothstep(0.27, 0.33, Math.abs(x)))
-  }
   const king: Field = (x: number, y: number, z: number) => {
-    const a = scaled(x, y, z), b = flesh(x, y, z), k = 0.03, h = Math.max(k - Math.abs(a - b), 0) / k
+    const a = cuirass(x, y, z), b = flesh(x, y, z), k = 0.03, h = Math.max(k - Math.abs(a - b), 0) / k
     return Math.min(a, b) - h * h * k * 0.25
   }
   // --- Hair, sleeves, belt, tunic skirt, saddle cloth and lion skin ---
@@ -341,15 +295,13 @@ export function statue(detail: boolean) {
     cloth.push(limb([[s * 0.4, 0.6, 1.92, 0.055], [s * 0.35, 0.8, 1.86, 0.06], [s * 0.31, 0.97, 1.84, 0.06], [s * 0.29, 1.08, 1.9, 0.055], [s * 0.285, 1.06, 1.97, 0.035]], 0.02)) // fore paws of the skin at the pommel
     // hind paws hanging down the quarters
     cloth.push(limb([[s * 0.45, -0.02, 1.5, 0.05], [s * 0.475, -0.1, 1.38, 0.045], [s * 0.5, -0.22, 1.32, 0.04], [s * 0.51, -0.34, 1.2, 0.05]], 0.03))
-    for (const o of [-0.045, 0, 0.045]) if (detail || o === 0) cloth.push(limb([[s * 0.51, -0.31 + o, 1.22 + o * 0.6, 0.035], [s * 0.515, -0.41 + o, 1.09 + o * 0.6, detail ? 0.022 : 0.05]], 0.02))
-    if (detail) cloth.push(limb([[s * 0.44, 0.42, 1.52, 0.07], [s * 0.47, 0.36, 1.43, 0.035], [s * 0.47, 0.34, 1.38, 0.01]], 0.03), limb([[s * 0.44, 0.58, 1.55, 0.07], [s * 0.47, 0.53, 1.46, 0.035], [s * 0.47, 0.51, 1.41, 0.01]], 0.03), limb([[s * 0.44, 0.26, 1.5, 0.07], [s * 0.47, 0.2, 1.42, 0.035], [s * 0.47, 0.18, 1.37, 0.01]], 0.03))
+    cloth.push(limb([[s * 0.51, -0.31, 1.22, 0.035], [s * 0.515, -0.41, 1.09, 0.05]], 0.02))
   }
   cloth.push(limb([[0, 0.12, 3.2, 0.07], [0, 0.03, 3.1, 0.1], [0, -0.02, 2.93, 0.11], [0, -0.05, 2.78, 0.08]], 0.05, 1.2)) // back of the hair
   const cf = union(cloth)
   const skirt: Field = (x: number, y: number, z: number) => {
     const t = Math.max(0, Math.min(1, (2.06 - z) / 0.42)), a = 0.275 + 0.2 * t, cy = 0.15 - 0.13 * t, b = 0.245 + 0.26 * t
-    const an = Math.atan2(x, y - cy), pleat = detail ? 0.02 * t * Math.sin(an * 14) : 0
-    const r = (Math.hypot(x / a, (y - cy) / b) - 1) * a - pleat - (detail && z > 1.98 ? 0.018 : 0)
+    const r = (Math.hypot(x / a, (y - cy) / b) - 1) * a
     return Math.max(r * 0.85, z - 2.07, 1.62 - z)
   }
   // The cloth follows the horse's back, cut along the bordered edge the profile photos show.
@@ -359,24 +311,16 @@ export function statue(detail: boolean) {
     const e = edgeZ(y) - z, rim = smoothstep(-0.085, -0.06, e)
     return Math.max(barrel(x, y, z) - 0.062 - 0.03 * rim, e * 0.8, -0.47 - y, y - 0.6)
   }
-  const dress: Field = (x: number, y: number, z: number) => {
-    let a = cf(x, y, z)
-    if (detail && a < 0.1) {
-      if (z > 2.74) a += 0.016 * (1 - smoothstep(3.05, 3.15, z)) * Math.sin(z * 62 + 2.5 * Math.sin(x * 30) + y * 25) // curls
-      else if (z > 2.36 && Math.abs(x) > 0.3) a += 0.01 * Math.sin(Math.atan2(y - 0.06, Math.abs(x) - 0.45) * 11) // sleeve strips
-    }
-    return Math.min(a, skirt(x, y, z), saddle(x, y, z))
-  }
+  const dress: Field = (x: number, y: number, z: number) => Math.min(cf(x, y, z), skirt(x, y, z), saddle(x, y, z))
   // --- Baton, sword, reins, girth ---
   const props: Prim[] = [
     limb([[0.66, -0.11, 1.8, 0.033], [0.6, 0.57, 2.05, 0.033]], 0, 1, 1),
-    limb([[-0.6, 0.12, 1.94, detail ? 0.03 : 0.036], [-0.74, 0.2, 1.04, detail ? 0.024 : 0.03]], 0, 0.8, 1),
+    limb([[-0.6, 0.12, 1.94, 0.036], [-0.74, 0.2, 1.04, 0.03]], 0, 0.8, 1),
     limb([[-0.6, 0.115, 1.94, 0.024], [-0.58, 0.11, 2.08, 0.026]], 0, 1, 1), ell([-0.576, 0.108, 2.11], [0.036, 0.036, 0.036], 0.01),
     limb([[-0.6, 0.04, 1.95, 0.02], [-0.6, 0.19, 1.945, 0.02]], 0.01, 1, 1),
   ]
   for (const s of S2) props.push(limb(([[s * 0.07 + 0.085, 1.42 - s * 0.03, 2.13, 0.018], [s * 0.2, 1.2, 2.1, 0.018], [s * 0.245, 0.95, 2.07, 0.018], [s * 0.2 - 0.06, 0.62, 2.05, 0.018]] as Node4[]).map(([x, y, z, q]: Node4): Node4 => [x + turn(y, z), y, z, q]), 0, 1, 3))
-  const girth: Field = (x: number, y: number, z: number) => Math.max(barrel(x, y, z) - 0.018, Math.abs(y - 0.86 + (z - 1.2) * 0.16) - 0.04)
-  const pf = union(props), gear: Field = detail ? (x: number, y: number, z: number) => Math.min(pf(x, y, z), girth(x, y, z)) : pf
+  const gear = union(props)
   return { horse: bent(horseF), king: leant(king), strands: bent(strands), dress: leant(dress), gear }
 }
 
@@ -435,48 +379,13 @@ function plate(part: Part, F: Frame, out: Pt[], t0: number, t: number, inset = 0
   for (let i = 0; i < n; i++) part.tri(m, F(...top[i], t), F(...top[(i + 1) % n], t))
 }
 
-/** Capitals as the inscription has them: even-stroked, wide round letters, V for U. */
-function glyph(ch: string): { pen: Pen; w: number } {
-  const p = new Pen(), L = (...q: Pt[]) => { p.moveTo(q[0]); for (const v of q.slice(1)) p.lineTo(v); return p }
-  switch (ch) {
-    case 'A': L([0, 0], [0.33, 1], [0.66, 0]); L([0.12, 0.32], [0.54, 0.32]); return { pen: p, w: 0.66 }
-    case 'C': p.moveTo([0.6, 0.8]).quadTo([0.45, 1], [0.32, 1], 1).quadTo([0, 1], [0, 0.5], 2).quadTo([0, 0], [0.32, 0], 2).quadTo([0.45, 0], [0.6, 0.2], 1); return { pen: p, w: 0.6 }
-    case 'D': p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.28, 1]).quadTo([0.62, 1], [0.62, 0.5], 2).quadTo([0.62, 0], [0.28, 0], 2).lineTo([0, 0]); return { pen: p, w: 0.62 }
-    case 'E': L([0.48, 1], [0, 1], [0, 0], [0.48, 0]); L([0, 0.52], [0.4, 0.52]); return { pen: p, w: 0.48 }
-    case 'F': L([0.48, 1], [0, 1], [0, 0]); L([0, 0.52], [0.4, 0.52]); return { pen: p, w: 0.46 }
-    case 'G': p.moveTo([0.6, 0.8]).quadTo([0.45, 1], [0.32, 1], 1).quadTo([0, 1], [0, 0.5], 2).quadTo([0, 0], [0.32, 0], 2).lineTo([0.62, 0.12]).lineTo([0.62, 0.45]).lineTo([0.38, 0.45]); return { pen: p, w: 0.64 }
-    case 'H': L([0, 0], [0, 1]); L([0.6, 0], [0.6, 1]); L([0, 0.52], [0.6, 0.52]); return { pen: p, w: 0.6 }
-    case 'I': L([0, 0], [0, 1]); return { pen: p, w: 0 }
-    case 'L': L([0, 1], [0, 0], [0.46, 0]); return { pen: p, w: 0.46 }
-    case 'M': L([0, 0], [0.06, 1], [0.38, 0.2], [0.7, 1], [0.76, 0]); return { pen: p, w: 0.76 }
-    case 'N': L([0, 0], [0, 1], [0.6, 0], [0.6, 1]); return { pen: p, w: 0.6 }
-    case 'O': case 'Q': p.circle([0.35, 0.5], 0.35, 0.5, 8); if (ch === 'Q') L([0.4, 0.2], [0.7, -0.08]); return { pen: p, w: 0.7 }
-    case 'P': case 'R': p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.28, 1]).quadTo([0.54, 1], [0.54, 0.74], 1).quadTo([0.54, 0.48], [0.28, 0.48], 1).lineTo([0, 0.48]); if (ch === 'R') L([0.28, 0.48], [0.56, 0]); return { pen: p, w: 0.55 }
-    case 'S': p.moveTo([0.5, 0.84]).lineTo([0.27, 1]).lineTo([0.03, 0.78]).lineTo([0.08, 0.6]).lineTo([0.46, 0.4]).lineTo([0.5, 0.2]).lineTo([0.27, 0]).lineTo([0, 0.16]); return { pen: p, w: 0.5 }
-    case 'T': L([0, 1], [0.58, 1]); L([0.29, 1], [0.29, 0]); return { pen: p, w: 0.58 }
-    case 'V': L([0, 1], [0.32, 0], [0.64, 1]); return { pen: p, w: 0.64 }
-    case 'X': L([0, 0], [0.58, 1]); L([0, 1], [0.58, 0]); return { pen: p, w: 0.58 }
-    case '.': L([0, 0], [0.001, 0.1]); return { pen: p, w: 0 }
-  }
-  return { pen: p, w: 0.25 }
-}
-
-/** `[text, cap height, baseline]` rows, centred. */
-type Row = [string, number, number, number] // text, cap height, baseline height, width of the row
-function inscription(gold: Part, F: Frame, rows: Row[], w0: number, detail: boolean) {
-  for (const [text, h, v0, width] of rows) {
-    if (!detail) { // a plain gilt bar per row
-      const a = width / 2, b = h * 0.42, vm = v0 + h / 2
-      for (const q of [[[-a, vm - b], [a, vm - b], [a, vm + b], [-a, vm + b]] as Pt[]]) {
-        const c = q.map(([u, v]: Pt) => F(u, v, w0 + 0.04)), d = q.map(([u, v]: Pt) => F(u, v, w0 - 0.01))
-        gold.quad(c[0], c[1], c[2], c[3]); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; gold.quad(d[i], d[j], c[j], c[i]) }
-      }
-      continue
-    }
-    const line = new Pen(); let u = 0
-    for (const ch of text) { const g = glyph(ch); line.add(g.pen, u); u += g.w + (ch === ' ' ? 0.12 : 0.3) }
-    u -= 0.3
-    strokes(gold, line.paths, { width: 0.2, depth: 0.05, place: (a: number, b: number, c: number) => F(((a - u / 2) * width) / u, v0 + b * h, w0 - 0.005 + c) })
+/** The gilt inscription as plain bars, `[baseline height, cap height, width]` per row: letters would be too fine here. */
+type Row = [number, number, number]
+function inscription(gold: Part, F: Frame, rows: Row[], w0: number) {
+  for (const [v0, h, width] of rows) {
+    const a = width / 2, b = h * 0.42, vm = v0 + h / 2, q: Pt[] = [[-a, vm - b], [a, vm - b], [a, vm + b], [-a, vm + b]]
+    const c = q.map(([u, v]: Pt) => F(u, v, w0 + 0.04)), d = q.map(([u, v]: Pt) => F(u, v, w0 - 0.01))
+    gold.quad(c[0], c[1], c[2], c[3]); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; gold.quad(d[i], d[j], c[j], c[i]) }
   }
 }
 
@@ -521,25 +430,15 @@ function pedestal(stone: Part, warm: Part, metal: Part, steps: Part, gold: Part,
       }
     }
     for (const q of [-1, 1]) {
-      blob(stone, F, [q * 1.68, 3.02, 0.24], [0.27, 0.29, 0.17], detail ? 10 : 6, detail ? 6 : 4)
-      if (detail) {
-        blob(stone, F, [q * 1.68, 2.93, 0.38], [0.12, 0.12, 0.11], 8, 5) // muzzle
-        blob(stone, F, [q * 1.68, 3.1, 0.37], [0.17, 0.06, 0.06], 8, 4) // brow
-        blob(stone, F, [q * 1.68, 1.72, 0.27], [0.24, 0.34, 0.1], 10, 5) // acanthus
-        for (const e of [-1, 1]) blob(stone, F, [q * 1.68 + e * 0.29, 1.22, 0.26], [0.05, 0.15, 0.13], 8, 5) // eyes of the volutes
-      }
+      blob(stone, F, [q * 1.68, 3.02, 0.24], [0.27, 0.29, 0.17], detail ? 8 : 6, 4)
     }
     // The inscription cartouche: a scrolled shield, wider at the ears.
     const half: Pt[] = [[0, 1.42], [0.3, 1.46], [0.62, 1.62], [0.8, 1.86], [0.84, 2.02], [1.0, 2.04], [1.02, 2.5], [0.88, 2.58], [0.84, 2.78], [0.55, 2.86], [0.3, 2.98], [0, 3.02]]
     const shape: Pt[] = [...half, ...half.slice(1, -1).reverse().map(([u, v]: Pt): Pt => [-u, v])]
     plate(stone, F, shape, -0.02, 0.13, 0.06)
-    if (detail) { // the shell and mask at its head and foot
-      plate(stone, F, [[-0.26, 2.9], [0.26, 2.9], [0.2, 3.08], [0, 3.16], [-0.2, 3.08]], 0, 0.2, 0.06)
-      plate(stone, F, [[-0.2, 1.52], [-0.13, 1.36], [0, 1.3], [0.13, 1.36], [0.2, 1.52]], 0, 0.2, 0.05)
-    }
     inscription(gold, F, s > 0
-      ? [['FRID. AVGVSTVS I.', 0.155, 2.62, 1.06], ['DVX SAXONIAE S.R.I.PRINCEPS', 0.1, 2.43, 1.42], ['ELECTOR ARCHIMARESCHALCVS', 0.1, 2.26, 1.46], ['IDEMQVE REX POLONIAE', 0.1, 2.09, 1.08], ['AVGVSTVS II.', 0.13, 1.87, 0.76]]
-      : [['FRID. AVGVSTI II', 0.155, 2.62, 1.0], ['DVCIS SAXON. S.R.I.ELECTORIS', 0.1, 2.43, 1.42], ['NEC NON REGIS POLONIAE CVRA', 0.1, 2.27, 1.46], ['PATRI ET ANTECESSORI', 0.1, 2.11, 1.06], ['POSITVM.', 0.08, 1.96, 0.42], ['A.D.MDCCXXXVI.', 0.12, 1.76, 0.8]], 0.13, detail)
+      ? [[2.62, 0.155, 1.06], [2.43, 0.1, 1.42], [2.26, 0.1, 1.46], [2.09, 0.1, 1.08], [1.87, 0.13, 0.76]]
+      : [[2.62, 0.155, 1.0], [2.43, 0.1, 1.42], [2.27, 0.1, 1.46], [2.11, 0.1, 1.06], [1.96, 0.08, 0.42], [1.76, 0.12, 0.8]], 0.13)
     // The crowned arms on both ends, in a sunk field between two ornamented strips.
     const E: Frame = (u: number, v: number, w: number) => [-s * u, s * (2.04 + w), Z + v]
     if (s > 0) {
@@ -553,15 +452,9 @@ function pedestal(stone: Part, warm: Part, metal: Part, steps: Part, gold: Part,
       ar.moveTo([-0.3, 1.74]).quadTo([-0.18, 1.72], [-0.1, 2.0], 3).lineTo([0.04, 2.58]).lineTo([0.2, 1.95]).quadTo([0.26, 1.74], [0.36, 1.8], 3)
       ar.moveTo([-0.06, 2.12]).lineTo([0.16, 2.12])
       ar.moveTo([-0.2, 1.72]).lineTo([-0.2, 2.48]).quadTo([0.16, 2.62], [0.18, 2.36], 3).quadTo([0.16, 2.16], [-0.18, 2.14], 3).lineTo([0.24, 1.7])
-      strokes(gold, ar.paths, { width: detail ? 0.06 : 0.1, depth: 0.05, place: (u: number, v: number, w: number) => E(u * 0.72, 2.18 + (v - 2.18) * 0.8, w + 0.115) })
+      strokes(gold, ar.paths, { width: 0.1, depth: 0.05, place: (u: number, v: number, w: number) => E(u * 0.72, 2.18 + (v - 2.18) * 0.8, w + 0.115) })
     }
     plate(stone, E, [[-0.2, 2.86], [0.2, 2.86], [0.27, 3.12], [0.13, 3.18], [0, 3.22], [-0.13, 3.18], [-0.27, 3.12]], 0.05, 0.2, 0.06)
-    if (detail) for (const q of [-1, 1]) {
-      plate(stone, E, [[q * 0.8 - 0.07, 1.3], [q * 0.8 + 0.07, 1.3], [q * 0.8 + 0.07, 3.1], [q * 0.8 - 0.07, 3.1]], -0.02, 0.06, 0.02)
-      const leaf: Pt[] = q > 0 ? [[0.3, 1.72], [0.62, 1.95], [0.68, 2.3], [0.58, 2.62], [0.44, 2.3]] : [[-0.3, 1.72], [-0.44, 2.3], [-0.58, 2.62], [-0.68, 2.3], [-0.62, 1.95]]
-      plate(stone, E, leaf, 0, 0.16, 0.05)
-      plate(stone, E, [[q * 0.6 - 0.07, 1.3], [q * 0.6 + 0.07, 1.3], [q * 0.6 + 0.04, 1.55], [q * 0.6 - 0.04, 1.55]], -0.02, 0.08, 0.02)
-    }
   }
 }
 /** A low-poly ellipsoid on a side face: centre and radii in (u, v, w). */
@@ -590,18 +483,17 @@ function triOut(part: Part, a: V3, b: V3, c: V3, away: V3) {
 // ===== Build ================================================================
 export function buildGoldenerReiter(detail: boolean) {
   const gold = new Part(), deep = new Part(), stone = new Part(), warm = new Part(), metal = new Part(), steps = new Part()
-  const f = statue(detail), t0 = performance.now(), log: string[] = []
+  const f = statue(), t0 = performance.now(), log: string[] = []
   const near = (c: V3, r: number, w: number) => (p: V3) => (Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) < r ? w : 1)
-  const chestW = (p: V3) => Math.max(faceW(p), p[2] > 2 && p[2] < 2.75 && Math.abs(p[0]) < 0.36 ? (detail ? 3 : 1) : 1)
-  const headW = near([0, 1.42, 2.4], 0.5, detail ? 5 : 4), faceW = near([0, 0.2, 3.05], 0.25, detail ? 14 : 10)
+  const headW = near([0, 1.42, 2.4], 0.5, 4), faceW = near([0, 0.2, 3.05], 0.25, 10)
   const legs = (p: V3) => (p[1] > 1.55 || p[2] < 0.35 ? 3 : headW(p))
-  const go = (name: string, part: Part, g: Field, o: Field[], lo: V3, hi: V3, cell: number, tris: number, w: (p: V3) => number) => log.push(`${name} ${sculpt(part, g, o, lo, hi, cell, tris, detail ? 0.012 : 0.03, w)}`)
+  const go = (name: string, part: Part, g: Field, o: Field[], lo: V3, hi: V3, cell: number, tris: number, w: (p: V3) => number) => log.push(`${name} ${sculpt(part, g, o, lo, hi, cell, tris, detail ? 0.02 : 0.03, w)}`)
   const d = detail
-  go('horse', gold, f.horse, [f.dress, f.king, f.strands], [-0.75, -1.2, -0.12], [0.75, 2.2, 3.05], d ? 0.02 : 0.03, d ? 8800 : 1650, legs)
-  go('king', gold, f.king, [f.dress, f.horse], [-0.9, -0.2, 0.75], [0.9, 1.6, 3.35], d ? 0.0145 : 0.024, d ? 11000 : 1200, chestW)
-  go('strands', deep, f.strands, [f.horse], [-0.4, -2.05, -0.15], [0.4, 1.6, 2.95], d ? 0.018 : 0.028, d ? 4600 : 400, () => 1)
-  go('dress', deep, f.dress, [f.horse, f.king], [-0.75, -0.65, 0.95], [0.75, 1.35, 3.4], d ? 0.016 : 0.028, d ? 6000 : 680, () => 1)
-  go('gear', gold, f.gear, [f.horse, f.king, f.dress], [-0.9, -0.3, 0.6], [0.9, 1.6, 2.35], d ? 0.013 : 0.018, d ? 1300 : 270, () => 1)
+  go('horse', gold, f.horse, [f.dress, f.king, f.strands], [-0.75, -1.2, -0.12], [0.75, 2.2, 3.05], d ? 0.02 : 0.03, d ? 2400 : 900, legs)
+  go('king', gold, f.king, [f.dress, f.horse], [-0.9, -0.2, 0.75], [0.9, 1.6, 3.35], d ? 0.018 : 0.024, d ? 2300 : 750, faceW)
+  go('strands', deep, f.strands, [f.horse], [-0.4, -2.05, -0.15], [0.4, 1.6, 2.95], d ? 0.018 : 0.028, d ? 800 : 220, () => 1)
+  go('dress', deep, f.dress, [f.horse, f.king], [-0.75, -0.65, 0.95], [0.75, 1.35, 3.4], d ? 0.016 : 0.028, d ? 1300 : 400, () => 1)
+  go('gear', gold, f.gear, [f.horse, f.king, f.dress], [-0.9, -0.3, 0.6], [0.9, 1.6, 2.35], d ? 0.013 : 0.018, d ? 350 : 140, () => 1)
   pedestal(stone, warm, metal, steps, gold, detail)
   if (process.env.LOG) console.log(log.join(', '), 'stone', stone.triangles, 'steps', steps.triangles, `${((performance.now() - t0) / 1000).toFixed(1)} s`)
   return { gold, deep, stone, warm, metal, steps }
