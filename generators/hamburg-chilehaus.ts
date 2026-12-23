@@ -562,6 +562,17 @@ function build(detail: boolean) {
     poly(door, [P(s, z0, d), P(s + w / 2, z0), P(s + w / 2, z1), P(s, z1, d)], [N[0] + t[0], N[1] + t[1], 0])
   }
 
+  const UPRIGHT: Kind[] = ['gate', 'sheer', 'tower'] // these walls rise through three tiers in one plane
+  /** Has tier k a pier on its upright walls at this spot? */
+  function stands(k: number, [x, y]: V3) {
+    const { r, kind } = TIERS[k][0]
+    return r.some((a, i) => {
+      if (!UPRIGHT.includes(kind[i])) return false
+      const { L, P } = along(a, r[(i + 1) % r.length]), m = bays(L, a[0] < 4 && a[1] > 25 ? 2.2 : BAY, 0.3).length
+      return Array.from({ length: m + 1 }, (_, p) => P(Math.min(Math.max(L / m * p, 0.27), L - 0.27), 0)).some((q) => Math.hypot(q[0] - x, q[1] - y) < 0.02)
+    })
+  }
+
   /** The upper storeys of one wall: windows and piers between z0 and z1. */
   function storeys(a: XY, c: XY, k: number, kd: Kind) {
     const { L } = along(a, c)
@@ -584,7 +595,12 @@ function build(detail: boolean) {
         for (let p = 0; p <= at.length; p++) {
           const s = Math.min(Math.max(step * p, 0.27), L - 0.27)
           pier(a, c, s, 0.5, k === 0 ? (gate && a[1] < 0 ? BASE + STOREY : BASE) : TIER[k - 1], TIER[k] - (k < 2 && !steps(kd, k) ? 0 : SOFFIT)) // without an eave it runs on into the next tier's
-          if (k < 2 && (kd === 'gate' || kd === 'sheer')) { // the next tier's piers may stand elsewhere: close the top
+          const upright = UPRIGHT.includes(kd), here = along(a, c).P(s, 0)
+          if (gate && k === 0 || upright && (k === 1 || k === 2) && !stands(k - 1, here)) { // no cornice or pier under it: close the foot
+            const { P } = along(a, c), z = k ? TIER[k - 1] : a[1] < 0 ? BASE + STOREY : BASE
+            poly(brick, [P(s - 0.25, z), P(s, z, 0.36), P(s + 0.25, z)], [0, 0, -1])
+          }
+          if (k < 2 && upright && !stands(k + 1, here)) { // the next tier's piers stand elsewhere: close the top
             const { P } = along(a, c)
             poly(brick, [P(s - 0.25, TIER[k]), P(s, TIER[k], 0.36), P(s + 0.25, TIER[k])], [0, 0, 1])
           }
@@ -660,6 +676,13 @@ function build(detail: boolean) {
       const out = at((h) => -h), inn = at(() => 0.5), rail = at((h) => -(h - 0.1))
       const strip = detail ? at((h) => -h * 0.5) : out, teeth = detail ? at((h) => -h * 0.2) : out
       const zt = z1 + DECK, zb = z1 - SOFFIT
+      // is the inner lip of edge e hidden from beyond its neighbour f? Not past a sharp corner or an open end
+      const hides = (e: number, f: number) => {
+        if ((UPRIGHT.includes(kind[f]) && !eave[f]) || (kind[f] === 'turn' && kind[e] === 'flank')) return true // the wall there, or the short terrace before it
+        if (k === 2 && !highEdge(r[f], r[(f + 1) % n], kind[f])) return false // no storey behind that one
+        const s = along(r[e], r[(e + 1) % n]).t, t = along(r[f], r[(f + 1) % n]).t
+        return eave[f] && (s[0] * t[0] + s[1] * t[1] > 0.95 || (s[0] * t[1] - s[1] * t[0]) * ((f - e + n) % n === 1 ? 1 : -1) < 0) // gentle, or an inner corner
+      }
       const P = (p: XY, z: number): V3 => [p[0], p[1], z]
       for (let i = 0; i < n; i++) {
         if (!eave[i]) continue
@@ -668,14 +691,15 @@ function build(detail: boolean) {
         roof.quad(P(inn[j], zi), P(inn[i], zi), P(out[i], zt), P(out[j], zt))
         brick.quad(P(out[i], zb - (detail ? 0.06 : 0)), P(out[j], zb - (detail ? 0.06 : 0)), P(out[j], zt), P(out[i], zt))
         // where the eave ends against a wall or beside an open edge, close its end
-        brick.quad(P(r[j], zb), P(out[j], zb), P(out[i], zb), P(r[i], zb))
+        const street = isStreet(kind[i]), zs = zb - (detail && !street ? 0.06 : 0) // a street eave has its pale strip below; a court's underside lies at the edge's foot
+        brick.quad(P(r[j], zs), P(out[j], zs), P(out[i], zs), P(r[i], zs))
         for (const [e, prev, f] of [[i, (i + n - 1) % n, j], [j, j, i]]) if (!eave[prev]) { // the end beside an edge without one
-          poly(brick, [P(r[e], zb), P(out[e], zb), P(out[e], zt), ...(detail ? [P(inn[e], zt), P(inn[e], z1)] : []), P(r[e], z1)], [r[e][0] - r[f][0], r[e][1] - r[f][1], 0])
-          if (detail) poly(brick, [P(strip[e], zb - 0.06), P(out[e], zb - 0.06), P(out[e], zb), P(strip[e], zb)], [r[e][0] - r[f][0], r[e][1] - r[f][1], 0])
+          poly(brick, [P(r[e], zs), P(out[e], zs), P(out[e], zt), ...(detail ? [P(inn[e], zt), P(inn[e], z1)] : []), P(r[e], z1)], [r[e][0] - r[f][0], r[e][1] - r[f][1], 0])
+          if (detail && street) poly(brick, [P(strip[e], zb - 0.06), P(out[e], zb - 0.06), P(out[e], zb), P(strip[e], zb)], [r[e][0] - r[f][0], r[e][1] - r[f][1], 0])
         }
-        // the inner lip, over the terrace
-        if (detail) roof.quad(P(inn[j], z1), P(inn[i], z1), P(inn[i], zt), P(inn[j], zt))
-        if (detail && isStreet(kind[i])) {
+        // the inner lip, over the terrace; where a storey stands on the terrace it is at most 0.9 m off and hides it, but for the edges beside a corner or an end
+        if (detail && !(railed && hides(i, (i + n - 1) % n) && hides(i, j))) roof.quad(P(inn[j], z1), P(inn[i], z1), P(inn[i], zt), P(inn[j], zt))
+        if (detail && street) {
           pale.quad(P(strip[j], zb - 0.06), P(out[j], zb - 0.06), P(out[i], zb - 0.06), P(strip[i], zb - 0.06))
           if (k === 2 && !(eave[(i + n - 1) % n] && eave[j])) poly(pale, [P(strip[i], zb - 0.06), P(strip[j], zb - 0.06), P(strip[j], zb), P(strip[i], zb)], [r[i][0] - out[i][0], r[i][1] - out[i][1], 0]) // its inner edge, seen past an open end
           const L = Math.hypot(strip[j][0] - strip[i][0], strip[j][1] - strip[i][1]), m = k === 1 ? 0 : Math.round(L / 1.85)
@@ -763,7 +787,7 @@ function build(detail: boolean) {
     if (g.pier > 2.5) for (const [s, h] of [[1.15, WAYS[0]], [L - 1.15, WAYS[1]]]) panel(door, L0, L1, s - 0.85, s + 0.85, -LIFT, h + 3.2 - LIFT)
     if (!detail) continue
     // rusticated piers under the springing, and a brick band over the arch
-    for (const s of [g.pier - 0.5, L - g.pier + 0.5]) rib(brick, L0, L1, s - 0.5, s + 0.5, -LIFT, g.spring, 0, 0.35)
+    for (const s of [g.pier - 0.5, L - g.pier + 0.5]) rib(brick, L0, L1, s - 0.5, s + 0.5, -LIFT, g.spring, 0, 0.35, true, false, false)
     const { P, N } = along(L0, L1), name = 'CHILEHAUS', cw = 0.62, gap = 0.52, x0 = L / 2 - (name.length * (cw + gap) - gap) / 2, zn = g.crown + (g.pier > 2.5 ? 0.45 : 0.35), h = 0.75, t = 0.13
     if (g.pier > 2.5) {
       rib(brick, L0, L1, 1.9, L - 1.9, g.crown + 0.15, BASE + STOREY, 0, 0.16)
@@ -849,7 +873,8 @@ function build(detail: boolean) {
       panel(door, a, c, 0.12, L - 0.12, zp - 0.2, zc - 0.6)
       if (!detail) return
       const { P, N } = along(a, c), z0 = zp - 0.2, z1 = zc - 0.6, h = z1 - z0, cells = n * 2, cw = (L - 0.24) / cells
-      for (let q = 0; q <= n; q++) rib(brick, a, c, Math.max(0.05, e + p * q - 0.1), Math.min(L - 0.05, e + p * q + 0.1), -LIFT, zp - 0.2, 0, 0.22)
+      for (let q = 0; q <= n; q++) rib(brick, a, c, Math.max(0.05, e + p * q - 0.1), Math.min(L - 0.05, e + p * q + 0.1), -LIFT, zp - 0.2, 0, 0.22, true, false, false)
+      for (const s of [0.05, L - 0.12]) rib(brick, a, c, s, s + 0.07, z0, zc - 0.45, 0, 0.2, false, false, false) // a slim post closes the lattice at either end
       for (let q = 0; q < cells; q++) for (const s of [1, -1]) {
         const u0 = 0.12 + cw * (s > 0 ? q : q + 1), u1 = 0.12 + cw * (s > 0 ? q + 1 : q), b = 0.13
         for (let v = 0; v < 2; v++) {
@@ -867,7 +892,7 @@ function build(detail: boolean) {
   if (detail) { // the condor on the prow's edge, below the base cornice
     const t: XY = [75.96, 4.01], d: XY = [0.936, 0.351], s: XY = [-0.351, 0.936]
     const q: XY[] = [[t[0] - d[0] * 0.9 - s[0] * 0.45, t[1] - d[1] * 0.9 - s[1] * 0.45], [t[0] + d[0] * 0.45 - s[0] * 0.4, t[1] + d[1] * 0.45 - s[1] * 0.4], [t[0] + d[0] * 0.45 + s[0] * 0.4, t[1] + d[1] * 0.45 + s[1] * 0.4], [t[0] - d[0] * 0.9 + s[0] * 0.45, t[1] - d[1] * 0.9 + s[1] * 0.45]]
-    for (let i = 0; i < 3; i++) wall(brick, q[i], q[i + 1], 5.2, BASE + 0.5)
+    for (let i = 0; i < 4; i++) wall(brick, q[i], q[(i + 1) % 4], 5.2, BASE + 0.5) // its back too: it is wider than the prow there
     cap(brick, q, BASE + 0.5); cap(brick, q, 5.2, false)
   }
 

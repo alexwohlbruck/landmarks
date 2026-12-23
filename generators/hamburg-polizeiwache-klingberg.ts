@@ -214,7 +214,7 @@ function build(detail: boolean) {
   const KS = [2.29, 4.51, GC, 9.71, 11.92, 15.26, 17.42], US = [PD, 4.65, 6.85, 9.4, 11.7, 14.4, 16.6, 19.2].map((s, i) => (i ? s + DD : s))
   ROWS.forEach(([z0, z1], j) => {
     KS.forEach((s, i) => { if (i < 5 || j > 1) window(K, s, 1.34, z0, z1, i === 2 && j ? 0.14 : 0, i !== 2 || j === 0) })
-    US.forEach((s, i) => { if (i || j) window(U, s, 1.2, z0, z1, (i === 3 || i === 4) && (j === 1 || j === 2) ? 0.14 : 0, !((i === 3 || i === 4) && (j === 1 || j === 2))) })
+    US.forEach((s, i) => { if (i || j > 1) window(U, s, 1.2, z0, z1, (i === 3 || i === 4) && (j === 1 || j === 2) ? 0.14 : 0, !((i === 3 || i === 4) && (j === 1 || j === 2))) })
   })
   // the sandstone bays: the gable's axis, and the two middle axes on Depenau
   box(stone, K, GC - 0.95, GC + 0.95, STRING, 16.2, 0, 0.14)
@@ -417,7 +417,8 @@ function build(detail: boolean) {
     const bk = (z: number) => -(z - EAVE) * slope(U) - 0.3
     for (const q of [-1, 1]) {
       const a = s + q * (h + 0.1)
-      poly(roof, [U.P(a, zE - 0.1, -0.25), U.P(s, zA + 0.02, -0.25), U.P(s, zA + 0.02, bk(zA)), U.P(a, zE - 0.1, bk(zE))], [U.t[0] * q, U.t[1] * q, 1])
+      poly(roof, [U.P(a, zE - 0.15, -0.3), U.P(s, zA, -0.3), U.P(s, zA + 0.02, -0.3), U.P(a, zE - 0.1, -0.3)], U.N) // it begins behind the sandstone and stands a little over it
+      poly(roof, [U.P(a, zE - 0.1, -0.3), U.P(s, zA + 0.02, -0.3), U.P(s, zA + 0.02, bk(zA)), U.P(a, zE - 0.1, bk(zE))], [U.t[0] * q, U.t[1] * q, 1])
       const c = s + q * (h - 0.25)
       poly(roof, [U.P(c, EAVE, -0.45), U.P(c, zE, -0.45), U.P(c, zE, bk(zE)), U.P(c, EAVE, -0.45)], [U.t[0] * q, U.t[1] * q, 0])
       poly(roof, [U.P(c, zE - 0.1, -0.3), U.P(a, zE - 0.1, -0.3), U.P(a, zE - 0.1, bk(zE)), U.P(c, zE - 0.1, bk(zE))], [0, 0, -1])

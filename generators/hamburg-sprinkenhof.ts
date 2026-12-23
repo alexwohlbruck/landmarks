@@ -287,6 +287,9 @@ const doors: [XY, XY, number, number, number][] = [ // Altstaedter Strasse 6, Bu
 const PORCH: [XY, XY] = [[104.3, 21.33], [106.47, 34.35]], PORCH_S = [2.2, 12.4]
 const WAY: [XY, XY] = [[60.58, -23.0], [66.27, -22.36]]
 
+/** The middle courtyard's half-round stair: its middle's x, radius, the middle's y. */
+const STAIR = [26.4, 4.1, -12.5]
+
 /** Panels this near to an outward corner are closed towards it. */
 const CORNER = 0.62
 /** Which edges of a panel are closed back to the wall: start, end, top. */
@@ -306,6 +309,7 @@ function build(detail: boolean) {
   const glass = detail ? roof : new Part() // the west court's roof; see the materials below
   const dark = roof
 
+  const joints: XY[] = []
   for (const b of blocks) {
     const { kind, nb } = edges.get(b)!
     let ring = b.ring, kinds = kind, nbs = nb
@@ -315,16 +319,21 @@ function build(detail: boolean) {
         // step back on the street
         const d = b.ring.map((_, i) => (kind[i] === 'street' ? b.steps[k] : 0))
         const r2 = untangle(offset(b.ring, d), kind.map((_, i) => i))
-        ring = [...r2]; kinds = r2.tags!.map((i) => kind[i]); nbs = r2.tags!.map((i) => nb[i])
+        ring = detail ? r2.map((p) => { const o = joints.find((o) => Math.hypot(o[0] - p[0], o[1] - p[1]) < 0.05); if (!o) joints.push(p); return o ?? p }) : [...r2] // neighbours' setbacks meet without a slit
+        kinds = r2.tags!.map((i) => kind[i]); nbs = r2.tags!.map((i) => nb[i])
       }
       const n = ring.length
+      // from what height each end of a wall is an open corner: beside a
+      // neighbour that carries the wall on, only over its roof
+      const corners = (i: number) => ([[i, (i + n - 1) % n], [(i + 1) % n, (i + 1) % n]]).map(([at, e]) =>
+        !turns(ring, at) ? Infinity : kinds[e] === 'inner' && nbs[e] ? top(nbs[e]!) : -Infinity) as [number, number]
       ring.forEach((a, i) => {
         const c = ring[(i + 1) % n], q = nbs[i], kd = kinds[i]
         if (kd === 'inner' && q) {
           const nt = top(q)
           if (nt < z1 - 0.05) { // over a lower neighbour
             wall(brick, a, c, Math.max(z0, nt), z1)
-            if (k === 0) windows(a, c, Math.max(z0, nt), z1, k, kd, [turns(ring, i), turns(ring, (i + 1) % n)])
+            if (k === 0) windows(a, c, Math.max(z0, nt), z1, k, kd, corners(i))
           }
           // a stepped neighbour leaves this wall open in the notches its
           // setbacks cut at the ends of the shared edge
@@ -338,7 +347,7 @@ function build(detail: boolean) {
           let s0 = 0
           for (const [u0, u1] of [...cuts, [L, L]]) { if (u0 > s0) wall(brick, at(s0), at(Math.min(u0, L)), z0, PASS); s0 = Math.max(s0, u1) }
         } else wall(brick, a, c, z0, z1)
-        windows(a, c, Math.max(z0, 0), z1, k, kd, [turns(ring, i), turns(ring, (i + 1) % n)])
+        windows(a, c, Math.max(z0, 0), z1, k, kd, corners(i))
       })
       cap(b.roof === 'copper' ? green : roof, ring, z1)
       // the edge over each tier: rounded copper eaves on the south-west
@@ -370,6 +379,7 @@ function build(detail: boolean) {
       const at = (d: number) => offset(r, on.map((v) => (v ? d : 0)))
       const out = at(-hang), low = at(-hang * 0.35), inn = at(0.35), rail = at(-hang + 0.12), zt = z + 0.15, n = r.length
       const P = (p: XY, y: number): V3 => [p[0], p[1], y]
+      const gentle = (e: number, f: number) => { const s = along(r[e], r[(e + 1) % n]).t, t = along(r[f], r[(f + 1) % n]).t; return on[e] && on[f] && s[0] * t[0] + s[1] * t[1] > 0.95 }
       for (let i = 0; i < n; i++) {
         if (!on[i]) continue
         const j = (i + 1) % n
@@ -389,7 +399,8 @@ function build(detail: boolean) {
         const under = part === roof ? pale : part // the east wing's eaves are pale below
         under.quad(P(r[j], z - h), P(low[j], z - h), P(low[i], z - h), P(r[i], z - h))
         part.quad(P(inn[j], zt), P(inn[i], zt), P(out[i], zt), P(out[j], zt))
-        part.quad(P(inn[j], z), P(inn[i], z), P(inn[i], zt), P(inn[j], zt))
+        // the inner lip; lower down the next storey stands close behind and hides it, but for the edges beside a corner or an end
+        if (z === top(b) || !gentle((i + n - 1) % n, i) || !gentle(i, j)) part.quad(P(inn[j], z), P(inn[i], z), P(inn[i], zt), P(inn[j], zt))
         for (const [e, f, prev] of [[i, j, (i + n - 1) % n], [j, i, j]]) if (!on[prev]) { // close an open end
           const o: V3 = [r[e][0] - r[f][0], r[e][1] - r[f][1], 0] // clear of the wall in its plane
           poly(part, [P(r[e], z - h), P(low[e], z - h), P(out[e], z - 0.12), P(out[e], zt), P(r[e], zt)], o)
@@ -398,8 +409,20 @@ function build(detail: boolean) {
         if (!detail || !railed) continue
         const L = Math.hypot(rail[j][0] - rail[i][0], rail[j][1] - rail[i][1])
         if (L < 0.2) continue
-        rib(part, rail[i], rail[j], 0, L, zt + 0.78, zt + 0.9, -0.05, 0.05, true, true)
-        rib(part, rail[i], rail[j], 0, L, zt + 0.4, zt + 0.46, -0.03, 0.03, true, true)
+        // the two bars run on round a gentle bend; their ends are closed only where they stop or turn sharply
+        const f = along(rail[i], rail[j]), runsOn = (e: number) => {
+          const g = along(rail[e], rail[(e + 1) % n])
+          return on[e] && g.L >= 0.2 && g.t[0] * f.t[0] + g.t[1] * f.t[1] > 0.95
+        }
+        const goesOn = [runsOn((i + n - 1) % n), runsOn(j)]
+        for (const [lo, hi, d] of [[zt + 0.78, zt + 0.9, 0.05], [zt + 0.4, zt + 0.46, 0.03]]) {
+          const Q = (s: number, a: number, b: number, c: number, e: number): V3[] => [f.P(s, a, b), f.P(s, a, c), f.P(s, e, c), f.P(s, e, b)]
+          for (const q of [-1, 1]) poly(part, [f.P(0, lo, q * d), f.P(L, lo, q * d), f.P(L, hi, q * d), f.P(0, hi, q * d)], [f.N[0] * q, f.N[1] * q, 0])
+          poly(part, [f.P(0, hi, -d), f.P(L, hi, -d), f.P(L, hi, d), f.P(0, hi, d)], [0, 0, 1])
+          poly(part, [f.P(0, lo, -d), f.P(L, lo, -d), f.P(L, lo, d), f.P(0, lo, d)], [0, 0, -1])
+          if (!goesOn[0]) poly(part, Q(0, lo, -d, d, hi), [-f.t[0], -f.t[1], 0])
+          if (!goesOn[1]) poly(part, Q(L, lo, -d, d, hi), [f.t[0], f.t[1], 0])
+        }
         for (const m of bays(L, 1.5, 0.1)) rib(part, rail[i], rail[j], m - 0.04, m + 0.04, zt, zt + 0.78, -0.04, 0.04, false, true, false)
       }
     }
@@ -423,14 +446,16 @@ function build(detail: boolean) {
         return
       }
       panel(pale, a, c, s - w / 2, s + w / 2, lo, hi)
-      returns(pale, a, c, s - w / 2, s + w / 2, lo, hi, 0, 0.06, shut)
-      returns(win, a, c, s - w / 2 + fr, s + w / 2 - fr, lo + fr, hi - fr, 0.06, D, shut)
+      const side = shut[0] || shut[1], over = side || shut[2] // at a corner both edges and the top are closed: the back of one is seen through the other
+      returns(pale, a, c, s - w / 2, s + w / 2, lo, hi, 0, 0.06, [side, side, over])
+      if (!fine) returns(win, a, c, s - w / 2 + fr, s + w / 2 - fr, lo + fr, hi - fr, 0.06, D, [side, side, over])
+      else [[s - w / 2 + fr, s - 0.06], [s + 0.06, s + w / 2 - fr]].forEach(([u0, u1], q) => { if (shut[q]) returns(win, a, c, u0, u1, lo + fr, hi - fr, 0.06, D, [true, true, true]) }) // the pane by the corner
       if (!fine) return panel(win, a, c, s - w / 2 + fr, s + w / 2 - fr, lo + fr, hi - fr, D)
       panel(win, a, c, s - w / 2 + fr, s - 0.06, lo + fr, hi - fr, D)
       panel(win, a, c, s + 0.06, s + w / 2 - fr, lo + fr, hi - fr, D)
     }
 
-    function windows(a: XY, c: XY, z0: number, z1: number, k: number, kd: Kind, turn: [boolean, boolean]) {
+    function windows(a: XY, c: XY, z0: number, z1: number, k: number, kd: Kind, turn: [number, number]) {
       const { L, P, N, t } = along(a, c)
       if (L < 1.6) return
       const street = kd === 'street'
@@ -453,8 +478,9 @@ function build(detail: boolean) {
       const passed = (u: number) => !!b.pass && openings(a, c).some(([x0, x1]) => { const x = P(u, 0)[0]; return x > x0 - 0.9 && x < x1 + 0.9 })
       for (const m of centres) for (const [r0, r1, arch] of rows) {
         if (k === 0 && PORCH[0][0] === a[0] && r0 < 8 && m + w / 2 > PORCH_S[0] - 0.7 && m - w / 2 < PORCH_S[1] + 0.7) continue
+        if (detail && kd === 'court' && Math.abs(P(m, 0)[0] - STAIR[0]) < STAIR[1] - w / 2 - 0.1 && Math.abs(P(m, 0)[1] - STAIR[2]) < 1) continue // walled up inside the half-round stair
         if (r1 > z1 || r0 < z0 || (r0 < PASS && passed(m))) continue
-        window(a, c, m, w, r0, r1, arch, street, [turn[0] && m - w / 2 < CORNER, turn[1] && L - m - w / 2 < CORNER, !street && r1 > z1 - 1])
+        window(a, c, m, w, r0, r1, arch, street, [r1 > turn[0] && m - w / 2 < CORNER, r1 > turn[1] && L - m - w / 2 < CORNER, !street && r1 > z1 - 1 || turn.some((z) => Number.isFinite(z) && r1 > z)])
       }
       if (k !== 0 || !street) return
       if (detail && b.relief) relief(a, c, centres, w)
@@ -472,7 +498,8 @@ function build(detail: boolean) {
         if (WAY[0][0] === a[0] && g0 < 5.6) continue
         const sill = pavement(...P(f0 + m, 0).slice(0, 2) as XY)
         panel(win, a, c, g0, g1, sill, shopTop)
-        if (detail) returns(win, a, c, g0, g1, sill, shopTop, 0, 0.06, [turn[0] && g0 < CORNER, turn[1] && L - g1 < CORNER, false])
+        const side = shopTop > turn[0] && g0 < CORNER || shopTop > turn[1] && L - g1 < CORNER // both edges: one is seen through the other
+        if (detail) returns(win, a, c, g0, g1, sill, shopTop, 0, 0.06, [side, side, side])
         if (detail) { // dark bars: a transom and two mullions
           const zt = b.base === 'tall' ? 3.9 : 3.2
           panel(dark, a, c, g0, g1, zt, zt + (b.base === 'tall' ? 0.6 : 0.16), 0.12)
@@ -482,6 +509,7 @@ function build(detail: boolean) {
       if (detail && b.relief === 'net') for (const [f0, f1] of free) { // the pale sawtooth frieze over the shops
         const z = BASE - 0.75, m = Math.max(1, Math.round((f1 - f0) / 1.0)), tw = (f1 - f0) / m
         poly(pale, [P(f0, z, 0.06), P(f1, z, 0.06), P(f1, z + 0.22, 0.06), P(f0, z + 0.22, 0.06)], N)
+        returns(pale, a, c, f0, f1, z, z + 0.22, 0, 0.06, [true, true, false])
         for (let u = 0; u < m; u++) poly(pale, [P(f0 + u * tw, z + 0.22, 0.06), P(f0 + (u + 1) * tw, z + 0.22, 0.06), P(f0 + (u + 0.5) * tw, z + 0.8, 0.06)], N)
       }
 
@@ -493,7 +521,7 @@ function build(detail: boolean) {
           const q = [P(u + r, v), P(u, v + r), P(u - r, v), P(u, v - r)], tip = P(u, v, d)
           q.forEach((p, i) => { const e = q[(i + 1) % 4]; poly(part, [p, e, tip], [p[0] + e[0] - 2 * P(u, v)[0] + N[0] * 0.1, p[1] + e[1] - 2 * P(u, v)[1] + N[1] * 0.1, p[2] + e[2] - 2 * v]) })
         }
-        const hw = w / 2 + 0.06
+        const hw = w / 2 + 0.08 // the bars' square ends stop just short of the frames
         for (let j = 0; j < s.length; j++) {
           const lo = s[j] + 0.8, hi = s[j] + h - 0.5, mid = (lo + hi) / 2, half = (hi - lo) / 2 + 0.06
           for (let p = 0; p <= at.length; p++) { // the piers between the windows
@@ -565,6 +593,7 @@ function build(detail: boolean) {
         sheet(g.up ? pale : brick, half, g.up ? (p) => height(p) + 0.13 : () => GLASS_LOW + 0.22)
       }
     })
+    if (detail) sheet(glass, clip(ATRIUM, uAt(FOLDS[FOLDS.length - 1].u), nU), height) // the last ridge stands just off the wall: glass up to it
     cap(glass, ATRIUM, GLASS_LOW - 0.25, false) // a dark underside, for a view from down in the court
     // the strip, and its upstand towards the glass
     const west = clip(ATRIUM, uAt(FOLDS[0].u), neg(nU))
@@ -582,7 +611,7 @@ function build(detail: boolean) {
   // ----- the middle courtyard: the half-round stair on its south side; the rest
   // is open paving (orthophotos 2024, 2025)
   {
-    const n = detail ? 12 : 6, cx = 26.4, R = 4.1, cy = -12.5, z1 = CUBE + 0.9
+    const n = detail ? 12 : 6, [cx, R, cy] = STAIR, z1 = CUBE + 0.9
     const pts: XY[] = Array.from({ length: n + 1 }, (_, i) => [cx + R * Math.cos(Math.PI * i / n), cy + R * Math.sin(Math.PI * i / n)])
     const bot = (p: XY): XY => [p[0], cy - 1.2]
     const r: XY[] = [bot(pts[n]), bot(pts[0]), ...pts]
@@ -591,7 +620,7 @@ function build(detail: boolean) {
       wall(brick, a, c, i === 0 ? CUBE : -LIFT, z1)
       const { L } = along(a, c)
       if (i < 2 || i === r.length - 1 || !detail || i % 2) return
-      for (let j = 0; j < 8; j++) { const z = BASE + 3.35 * j; panel(pale, a, c, 0.1, L - 0.1, z + 0.8, z + 2.85); returns(pale, a, c, 0.1, L - 0.1, z + 0.8, z + 2.85, 0, 0.06, [true, true, j === 7]); returns(win, a, c, 0.22, L - 0.22, z + 0.92, z + 2.73, 0.06, 0.12, [true, true, j === 7]); panel(win, a, c, 0.22, L - 0.22, z + 0.92, z + 2.73, 0.12) }
+      for (let j = 0; j < 8; j++) { const z = BASE + 3.35 * j; panel(pale, a, c, 0.1, L - 0.1, z + 0.8, z + 2.85); returns(pale, a, c, 0.1, L - 0.1, z + 0.8, z + 2.85, 0, 0.06, [true, true, true]); returns(win, a, c, 0.22, L - 0.22, z + 0.92, z + 2.73, 0.06, 0.12, [true, true, true]); panel(win, a, c, 0.22, L - 0.22, z + 0.92, z + 2.73, 0.12) }
     })
     cap(green, r, z1)
   }
