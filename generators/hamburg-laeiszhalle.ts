@@ -614,7 +614,7 @@ function build(detail: boolean) {
       if (detail && (k < 2 || k > 4)) f.block(sand, s, 2.0, 4.95, 5.35, 0.16, sand, true, 0) // the apron under the outer windows
       if (detail && k > 0) { // brick pilasters: a pedestal, the stone foot, the shaft, the stone head under the frieze
         const ps = (f.L * k) / 7
-        f.block(brick, ps, 1.0, 2.15, 4.1, 0.2, null, false, 0)
+        f.block(brick, ps, 1.0, 2.15, 4.1, 0.2, null, true, 0)
         pilaster(f, ps, 0.8, 4.1, 9.75, 0.14, 0.55, 0.45)
       }
     }
@@ -625,8 +625,9 @@ function build(detail: boolean) {
     const R1 = ring3(rect(HX0 + 2.4, HX1 - 2.4, HY0 + 2.4, HY1 - 2.4), M_CURB)
     const R2 = ring3(rect(-MTX, MTX, MTY0, MTY1), M_TOP)
     slate.loft([R0, R1]); slate.loft([R1, R2]); cap(slate, rect(-MTX, MTX, MTY0, MTY1), M_TOP)
-    band(cu, rect(HX0 + 2.4, HX1 - 2.4, HY0 + 2.4, HY1 - 2.4), -0.05, 0.12, M_CURB - 0.25, M_CURB + 0.08)
+    band(cu, rect(HX0 + 2.4, HX1 - 2.4, HY0 + 2.4, HY1 - 2.4), -0.17, 0.12, M_CURB - 0.25, M_CURB + 0.08)
     band(cu, rect(-MTX, MTX, MTY0, MTY1), -0.05, 0.1, M_TOP - 0.2, M_TOP + 0.05, { bottom: false })
+    walls(cu, orient(rect(-MTX + 0.05, MTX - 0.05, MTY0 + 0.05, MTY1 - 0.05), false), M_TOP, M_TOP + 0.05) // its edge towards the flat top
     // the cresting round the flat top, and the copper lanterns at its corners
     const top = rect(-MTX + 0.3, MTX - 0.3, MTY0 + 0.3, MTY1 - 0.3)
     top.forEach((a, i) => { const b = top[(i + 1) % 4], f = F(a, b); railing(f, 1.0, f.L - 1.0, M_TOP + 0.05, M_TOP + 0.95, 0) })
@@ -690,7 +691,7 @@ function build(detail: boolean) {
       f.block(sand, C, 0.7, 13.15, 13.4, 0.3, sand, true, 0)
       // paired brick pilasters either side on a common pedestal, brick bands at the corners
       for (const e of [-1, 1]) {
-        f.block(brick, C + e * 2.55, 2.3, 5.1, 6.35, 0.2, null, false, 0)
+        f.block(brick, C + e * 2.55, 2.3, 5.1, 6.35, 0.2, null, true, 0)
         for (const x of [1.95, 3.15]) pilaster(f, C + e * x, 0.85, 6.35, C_COR - 0.45, 0.16, 0.6, 1.1)
         for (let z = 5.3; z < C_COR - 0.8; z += 0.8) f.block(brick, C + e * (W / 2 - 0.3), 0.6, z, z + 0.55, 0.1, brick, true, 0)
       }
@@ -889,7 +890,7 @@ function build(detail: boolean) {
     const cr = rect(-6.15, 6.15, -52.5, PY0)
     prism(glass, cr, 4.25, 4.5, glass, true)
     const f = F([-6.15, -52.5], [6.15, -52.5])
-    f.block(slate, f.L / 2, f.L, 3.95, 4.3, 0.08, null, true, -0.08, true)
+    f.block(slate, f.L / 2, f.L + 0.12, 3.95, 4.3, 0.08, slate, true, -0.08, true)
     // it hangs on scrolled iron brackets on the wall; it has no posts (photo "Eingangsdetail")
     for (const dx of [-5.6, -2.75, -1.35, 1.35, 2.75, 5.6]) {
       const P = (d: number, z: number) => fFront.P(PF + dx, z, d)
@@ -975,11 +976,12 @@ function build(detail: boolean) {
     const r0 = rect(-17.7, 17.4, 29.0, 44.6), r1 = rect(-16.2, 15.9, 30.5, 43.1)
     slate.loft([ring3(r0, N_COR), ring3(r1, 14.8)])
     hip(slate, r1, 14.8, 3.2)
-    band(cu, r1, -0.05, 0.12, 14.55, 14.88)
+    band(cu, r1, -0.17, 0.12, 14.55, 14.88) // its top runs in to the slope
     const f0 = rect(-17.7, 17.4, 17.9, 30.0), f1 = rect(-16.3, 16.0, 19.3, 28.6)
     slate.loft([ring3(f0, N_COR), ring3(f1, 14.6)])
     cap(slate, f1, 14.6)
     band(cu, f1, -0.05, 0.1, 14.4, 14.66, { bottom: false })
+    walls(cu, orient(offset(f1, -0.05), false), 14.6, 14.66) // its edge towards the flat top
     prism(glass, rect(-6.0, 9.0, 20.0, 22.4), 14.6, 15.1, glass)
     // dormers: on the NW and SE slopes of both roofs, and on the NE end
     const slopeD = (depth: number) => N_COR + ((-depth - 0.4) / 1.45) * 3.7
@@ -1062,7 +1064,7 @@ function build(detail: boolean) {
     // the iron canopy along the front
     prism(glass, rect(x1 + 0.1, x1 + 3.0, y0 - 0.6, y1 + 0.6), 4.2, 4.42, glass, true)
     const g = F([x1 + 3.0, y0 - 0.6], [x1 + 3.0, y1 + 0.6])
-    g.block(slate, g.L / 2, g.L, 3.9, 4.25, 0.08, null, true, -0.08, true)
+    g.block(slate, g.L / 2, g.L + 0.12, 3.9, 4.25, 0.08, slate, true, -0.08, true)
     for (const s of detail ? [0.2, 4.0, 7.6, 11.2] : [0.2, 11.2]) cyl(slate, g.P(s, 0, -0.15).slice(0, 2) as XY, 0.09, 0.09, FOOT, 3.9, 6, null)
   }
 

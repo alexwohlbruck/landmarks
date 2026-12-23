@@ -417,7 +417,7 @@ function build(detail: boolean): Mats {
       else f.quad(m.sand, s, w + 0.5, z0 - 0.25, z1 + 0.25, d0 + 0.06)
       if (arched) f.arched(m.win, s, w, z0, spring, d0 + 0.12)
       else f.quad(m.win, s, w, z0, z1, d0 + 0.12)
-      f.block(m.sand, s, w + 0.7, z0 - 0.45, z0 - 0.25, d0 + 0.2, m.sand, false, d0) // sill
+      f.block(m.sand, s, w + 0.7, z0 - 0.45, z0 - 0.25, d0 + 0.2, m.sand, true, d0) // sill
       if (ped) {
         // a pediment: a triangular hood over the window
         const z = z1 + 0.3, hw = w / 2 + 0.45, dd = d0 + 0.24
@@ -425,7 +425,7 @@ function build(detail: boolean): Mats {
         poly(m.sand, [f.P(s - hw, z, dd), f.P(s + hw, z, dd), f.P(s, z + 0.55, dd)], f.N)
         poly(m.sand, [f.P(s + hw, z, dd), f.P(s + hw, z, d0), f.P(s, z + 0.55, d0), f.P(s, z + 0.55, dd)], [f.N[0] * 0.3 + f.t[0], f.N[1] * 0.3 + f.t[1], 1])
         poly(m.sand, [f.P(s - hw, z, d0), f.P(s - hw, z, dd), f.P(s, z + 0.55, dd), f.P(s, z + 0.55, d0)], [f.N[0] * 0.3 - f.t[0], f.N[1] * 0.3 - f.t[1], 1])
-      } else if (!arched) f.block(m.sand, s, w + 0.7, z1 + 0.25, z1 + 0.45, d0 + 0.2, m.sand, false, d0) // lintel cornice
+      } else if (!arched) f.block(m.sand, s, w + 0.7, z1 + 0.25, z1 + 0.45, d0 + 0.2, m.sand, true, d0) // lintel cornice
     } else {
       if (arched) f.arched(m.win, s, w, z0, spring, d0 + 0.06)
       else f.quad(m.win, s, w, z0, z1, d0 + 0.06)
@@ -439,11 +439,18 @@ function build(detail: boolean): Mats {
     oldWin(m, f, s, 1.5, R.first[0], R.first[1], false, !court, d0, court)
     oldWin(m, f, s, 1.5, R.second[0], R.second[1], false, false, d0, court)
   }
-  /** Rusticated sandstone strips at a face's two ends. */
-  function quoins(m: Mats, f: Face, w = 1.3, z0 = H_PL, z1 = H_FR) {
-    for (const s of [w / 2, f.L - w / 2]) detail ? f.block(m.sand, s, w, z0, z1, 0.06, null, false, 0) : f.quad(m.sand, s, w, z0, z1, 0.06)
+  /**
+   * Rusticated sandstone strips at a face's two ends; the first one only from zA up, where a lower building
+   * stands against it. The strips of two faces meet at the corner that they share: this face's start (-1) or end (1).
+   */
+  function quoins(m: Mats, f: Face, shared: -1 | 1, zA = H_PL, w = 1.3, z0 = H_PL, z1 = H_FR) {
+    for (const e of [-1, 1] as const) {
+      const s = e < 0 ? w / 2 : f.L - w / 2, g = e === shared ? 0.06 : 0
+      if (detail) f.block(m.sand, s, w, e < 0 ? zA : z0, z1, 0.06, null, false, 0)
+      else f.quad(m.sand, s + (e * g) / 2, w + g, z0, z1, 0.06)
+    }
     if (detail) for (let z = z0 + 0.9; z < z1 - 0.3; z += 1.8) {
-      f.block(m.sand, w / 2 + 0.08, w + 0.16, z - 0.35, z + 0.35, 0.16, m.sand, true, 0)
+      if (z - 0.35 >= zA) f.block(m.sand, w / 2 + 0.08, w + 0.16, z - 0.35, z + 0.35, 0.16, m.sand, true, 0)
       f.block(m.sand, f.L - w / 2 - 0.08, w + 0.16, z - 0.35, z + 0.35, 0.16, m.sand, true, 0)
     }
   }
@@ -549,8 +556,8 @@ function build(detail: boolean): Mats {
     band(m.sand, ring, 0, 0.24, -0.16, 0.06)
   }
   /** A small square prism centred at c. */
-  function prismAt(part: Part, c: XY, hw: number, z0: number, z1: number) {
-    prism(part, rect(c[0] - hw, c[0] + hw, c[1] - hw, c[1] + hw), z0, z1, part)
+  function prismAt(part: Part, c: XY, hw: number, z0: number, z1: number, bottom = false) {
+    prism(part, rect(c[0] - hw, c[0] + hw, c[1] - hw, c[1] + hw), z0, z1, part, bottom)
   }
   /** A copper dormer standing on a slope whose eave is face f (slope k per metre in from the eave). */
   function dormer(m: Mats, f: Face, s: number, zE: number, k: number, eye = false) {
@@ -704,10 +711,10 @@ function build(detail: boolean): Mats {
     const fN = F([38.2, 65.9], [10.7, 65.9])
     for (const s of evenly(fN.L, 8)) oldBay(m, fN, s)
     const pN = F([58.8, 69.4], [38.2, 69.4])
-    quoins(m, pN)
+    quoins(m, pN, -1)
     for (const ds of [-3.8, 0, 3.8]) oldBay(m, pN, pN.L / 2 + ds)
     const pE = F([58.8, 55.5], [58.8, 69.4])
-    quoins(m, pE)
+    quoins(m, pE, 1)
     for (const ds of [-3.6, 0, 3.6]) oldBay(m, pE, pE.L / 2 + ds)
     for (const [a, b] of [[[58.1, 30.8], [58.1, 55.5]], [[58.1, -8.3], [58.1, 16.9]]] as [XY, XY][]) {
       const f = F(a, b)
@@ -721,10 +728,10 @@ function build(detail: boolean): Mats {
     gable(m, rE, rE.L / 2, H_EAVE, 8.2, 26.4, 3.8, 29.4, 30.5, 1.4)
     // the south-east pavilion: gable to the Wallanlagen (east)
     const sE = F([58.6, -21.6], [58.6, -8.3])
-    quoins(m, sE)
+    quoins(m, sE, -1)
     for (const ds of [-3.6, 0, 3.6]) oldBay(m, sE, sE.L / 2 + ds)
     const sS = F([38.6, -21.6], [58.6, -21.6])
-    quoins(m, sS)
+    quoins(m, sS, 1, H_LINK) // the link stands against its west end
     for (const s of [8.0, 12.0, 16.0]) oldBay(m, sS, s)
     const fS = F([12.6, -18.0], [38.6, -18.0])
     for (const s of evenly(fS.L, 7)) oldBay(m, fS, s)
@@ -764,13 +771,13 @@ function build(detail: boolean): Mats {
     if (detail) {
       // the order: columns between the bays, the balcony over the portals
       for (const ds of [-6.45, -2.15, 2.15, 6.45]) {
-        cyl(m.sand, f.P(c + ds, 0, 1.05).slice(0, 2) as XY, 0.32, 0.3, 8.9, 18.9, 10, m.sand)
+        cyl(m.sand, f.P(c + ds, 0, 1.05).slice(0, 2) as XY, 0.32, 0.3, 8.5, 18.9, 10, m.sand)
         // the portal's banded columns on their pedestals
         const q = f.P(c + ds, 0, 1.22).slice(0, 2) as XY
         f.block(m.sand, c + ds, 1.15, LANDING, 2.05, 1.85, m.sand, false, 0.7)
         cyl(m.sand, q, 0.4, 0.4, 2.05, 7.5, 10, null)
         for (let z = 2.55; z < 7; z += 1.2) cyl(m.sand, q, 0.48, 0.48, z, z + 0.8, 8, m.sand, 0, true)
-        f.block(m.sand, c + ds, 1.15, 7.4, 7.9, 1.85, null, true, 0.7)
+        f.block(m.sand, c + ds, 1.15, 7.4, 7.9, 1.85, m.sand, true, 0.7)
       }
       f.block(m.sand, c, 14.0, 7.9, 8.5, 1.9, m.sand, true, 0.7)
       balustrade(m, f, c - 6.9, c + 6.9, 8.5, 9.4, 1.8, 0.5)
@@ -805,9 +812,9 @@ function build(detail: boolean): Mats {
     }
     // the ogee cap, ball and vane rod
     revolve(m.cu, L, [[1.8, 36.6], [1.85, 37.3], [1.55, 38.3], [0.9, 39.2], [0.35, 39.9], [0.2, 40.3]], CYL, Math.PI / 8, false)
-    revolve(m.cu, L, [[0.12, 40.2], [0.4, 40.45], [0.48, 40.8], [0.4, 41.15], [0.12, 41.4]], CYL, 0, true)
+    revolve(m.cu, L, [[0.12, 40.2], [0.4, 40.45], [0.48, 40.8], [0.4, 41.15], [0.12, 41.4]], CYL, 0, false)
     cyl(m.cu, L, detail ? 0.09 : 0.14, detail ? 0.07 : 0.1, 41.4, 45.0, 6, m.cu)
-    if (detail) prism(m.slate, [[L[0] - 0.05, L[1] - 0.2], [L[0] + 0.05, L[1] - 0.2], [L[0] + 0.05, L[1] + 1.1], [L[0] - 0.05, L[1] + 1.1]], 43.2, 43.8, m.slate)
+    if (detail) prism(m.slate, [[L[0] - 0.05, L[1] - 0.2], [L[0] + 0.05, L[1] - 0.2], [L[0] + 0.05, L[1] + 1.1], [L[0] - 0.05, L[1] + 1.1]], 43.2, 43.8, m.slate, true)
   }
   // the south front's risalit (to the extension's yard)
   {
@@ -884,7 +891,9 @@ function build(detail: boolean): Mats {
       else fs.quad(m.win, 2.6, 3.4, z, z + 3.1, 0.12)
     }
     // link: three storeys over a passage on square posts
-    prism(m.ext, LINK, 3.6, H_LINK, m.slate, true)
+    walls(m.ext, LINK, 3.6, H_LINK, (i) => i === 2) // its north end stands against the old building
+    cap(m.slate, LINK, H_LINK)
+    cap(m.ext, LINK, 3.6, false)
     for (const x of [38.9, 42.3]) for (const y of [-24.6, -27.4]) prism(m.sand, rect(x - 0.3, x + 0.3, y - 0.3, y + 0.3), FOOT, 3.6, null)
     for (const [a, b] of [[[38.6, -21.6], [38.6, -30.4]], [[42.6, -30.4], [42.6, -21.6]]] as [XY, XY][]) {
       const f = F(a, b)
@@ -927,9 +936,9 @@ function build(detail: boolean): Mats {
   if (detail) {
     const figure = (c: XY, z: number, h: number, face: number, arm = 0) => {
       const fx = Math.cos(face), fy = Math.sin(face)
-      prismAt(full.sand, c, 0.45, z, z + 0.4)
+      prismAt(full.sand, c, 0.45, z, z + 0.4, true) // it stands out past the rail
       cyl(full.cu, c, 0.28, 0.22, z + 0.4, z + 0.4 + h * 0.5, 8, null) // legs and robe
-      cyl(full.cu, c, 0.24, 0.26, z + 0.4 + h * 0.5, z + 0.4 + h * 0.82, 8, full.cu) // torso
+      cyl(full.cu, c, 0.24, 0.26, z + 0.4 + h * 0.5, z + 0.4 + h * 0.82, 8, full.cu, 0, true) // torso
       revolve(full.cu, c, [[0.08, z + 0.4 + h * 0.82], [0.15, z + 0.4 + h * 0.86], [0.15, z + 0.4 + h * 0.95], [0.05, z + 0.4 + h]], 8) // head
       if (arm) {
         const s: V3 = [c[0] - fy * 0.28, c[1] + fx * 0.28, z + 0.4 + h * 0.78]
