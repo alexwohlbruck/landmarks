@@ -69,8 +69,11 @@
 // disagree with the photos (21.7 and about 20) and were not used.
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { finish, PALETTE } from './palette'
-import { beam, lathe, offset, planar, prism, report, type XY } from './sf-de-young'
+import { beam as bar, lathe, offset, planar, prism, report, type XY } from './sf-de-young'
 import { Pen, strokes } from './lettering'
+
+/** The shared bar winds its faces inwards; a negative width mirrors it, so they face out. */
+const beam = (p: Part, a: V3, b: V3, w: number, h = w) => bar(p, a, b, -w, h)
 
 const ID = 'copenhagen-frederiks-kirke'
 const RAD = Math.PI / 180
