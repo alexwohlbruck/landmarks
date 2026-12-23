@@ -1,0 +1,15 @@
+{
+  "id": "heidepark-piratenarena",
+  "name": "Piratenarena",
+  "model": "heidepark-piratenarena",
+  "place": "heide-park",
+  "lng": 9.8764477,
+  "lat": 53.0247462,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1191781143",
+    "way/129229958"
+  ]
+}
