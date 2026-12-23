@@ -150,6 +150,14 @@ function build(D: boolean) {
     }
   }
   const shelf = (p: Part, w: Wall, u0: number, u1: number, z0: number, z1: number, d0: number, d1: number) => ledge(p, w, [[u0, z0], [u1, z0], [u1, z1], [u0, z1]], d0, d1)
+  /** The back of something standing free on a wall, at depth d. */
+  const rear = (p: Part, w: Wall, u0: number, u1: number, z0: number, z1: number, d: number) =>
+    face(p, [w.at(u0, z0, d), w.at(u1, z0, d), w.at(u1, z1, d), w.at(u0, z1, d)], [-w.n[0], -w.n[1], 0])
+  /** The top and back of a parapet whose front is the wall itself. */
+  const parapet = (p: Part, w: Wall, z0: number, z1: number, t = 0.35) => {
+    rear(p, w, 0, w.L, z0, z1, -t)
+    face(p, [w.at(0, z1), w.at(w.L, z1), w.at(w.L, z1, -t), w.at(0, z1, -t)], [0, 0, 1])
+  }
   /** A moulding over or under a window, close up only. */
   function hood(p: Part, w: Wall, u: number, z: number, hw: number, kind: 'bar' | 'seg' | 'gable', d = 0.4, d0 = 0) {
     if (!D) return
@@ -184,8 +192,8 @@ function build(D: boolean) {
   }
   /** A balustrade between two points of a wall: solid from afar, a rail on balusters close up. */
   function balustrade(p: Part, w: Wall, u0: number, u1: number, z: number, h: number, d0: number, d1: number) {
-    if (!D) { shelf(p, w, u0, u1, z, z + h, d0, d1); return }
-    w.box(p, u0, u1, z, z + h * 0.22, d0, d1)
+    if (!D) { shelf(p, w, u0, u1, z, z + h, d0, d1); rear(p, w, u0, u1, z, z + h, d0); return }
+    shelf(p, w, u0, u1, z, z + h * 0.22, d0, d1); rear(p, w, u0, u1, z, z + h * 0.22, d0); rear(p, w, u0, u1, z + h * 0.8, z + h, d0)
     w.box(p, u0, u1, z + h * 0.8, z + h, d0, d1)
     const n = Math.max(2, Math.round((u1 - u0) / 1.4))
     for (let i = 0; i < n; i++) {
@@ -335,7 +343,7 @@ function build(D: boolean) {
     }
     if (D) for (const [a, b] of [[4.2, 8.05], [9.35, 13.35], [14.65, 17.95]]) {
       for (const z of [0.4, 2.3]) box(brown, 22.22, my(s, a), 22.38, my(s, b), z, z + 0.14)
-      for (let k = 1; k < 7; k++) { const y = my(s, a + ((b - a) * k) / 7); box(brown, 22.25, y - 0.05, 22.35, y + 0.05, 0, 2.9) }
+      for (let k = 1; k < 7; k++) { const y = my(s, a + ((b - a) * k) / 7); box(brown, 22.25, y - 0.05, 22.35, y + 0.05, 0, 2.9, false) }
     }
   }
 
@@ -346,7 +354,7 @@ function build(D: boolean) {
   if (D) for (let i = 0; i < roof.length; i++) {
     // A pale moulding along the break.
     const g0 = grow(roof, -IN + 0.22), j = (i + 1) % roof.length
-    granite.quad(at(brk[i], BREAK - 0.05), at(g0[i], BREAK - 0.2), at(g0[j], BREAK - 0.2), at(brk[j], BREAK - 0.05))
+    face(granite, [at(brk[i], BREAK + 0.03), at(g0[i], BREAK + 0.12), at(g0[j], BREAK + 0.12), at(brk[j], BREAK + 0.03)], [0, 0, 1])
     face(granite, [at(g0[i], BREAK - 0.2), at(g0[j], BREAK - 0.2), at(g0[j], BREAK + 0.12), at(g0[i], BREAK + 0.12)], [roof[j][1] - roof[i][1], roof[i][0] - roof[j][0], 0])
   }
   const RW = 47.1, RX = 114, BX = 15.5
@@ -482,8 +490,8 @@ function build(D: boolean) {
         w.poly(stone, arched(c, 1.75, 0, 4.9), 0.55); w.poly(brown, arched(c, 1.35, 0, 4.9), 0.62)
         if (D) { w.box(granite, c - 3.4, c + 3.4, 7.4, 8.4, 0.4, 1.4); w.solid(granite, [[c - 1, 6.3], [c + 1, 6.3], [c + 0.7, 7.8], [c - 0.7, 7.8]], 0.5, 1) }
         balustrade(granite, w, c - 3, c + 3, 9.2, 1.1, 0.7, 1.4)
-        light(w, c, 10.6, 14.9, 1.15); hood(granite, w, c, 15.6, 2.3, 'seg', 0.6)
-        light(w, c, 20.9, 23.6, 1.05); if (D) balustrade(granite, w, c - 1.8, c + 1.8, 19.9, 0.95, 0.3, 0.8)
+        light(w, c, 10.6, 14.9, 1.15, 'flat', 0.1); hood(granite, w, c, 15.6, 2.3, 'seg', 0.6)
+        light(w, c, 20.9, 23.6, 1.05, 'flat', 0.04); if (D) balustrade(granite, w, c - 1.8, c + 1.8, 19.9, 0.95, 0.3, 0.8)
       }
       light(w, c, 27.9, 32, 1.3)
       if (D) { w.poly(granite, arc(c, 33, 2.1, 0, 180, 8), 0.12); w.solid(granite, arc(c, 33, 1.6, 0, 180, 8), 0, 0.3); w.box(granite, c - 2.1, c + 2.1, 32.4, 32.85, 0, 0.35) }
@@ -583,15 +591,14 @@ function build(D: boolean) {
     box(green, X - 0.13, Y - 0.75, X + 0.13, Y + 0.75, 104.7, 105); green.cap(up(rectRing(X - 0.13, Y - 0.75, X + 0.13, Y + 0.75), 104.7), false)
     const vane = new Wall([X, Y - 3], [X, Y + 3])
     vane.solid(green, [[3.1, 101.6], [5, 101.4], [5, 103], [3.1, 103.3]], -0.06, 0.06)
-    vane.poly(green, [[3.1, 101.6], [3.1, 103.3], [5, 103], [5, 101.4]], -0.06)
     face(green, [[X - 0.06, Y + 0.1, 101.6], [X - 0.06, Y + 2, 101.4], [X - 0.06, Y + 2, 103], [X - 0.06, Y + 0.1, 103.3]], [-1, 0, 0])
-    if (D) vane.solid(green, [[1.5, 102.9], [2.9, 102.3], [2.9, 102.7], [1.5, 103.4]], -0.08, 0.08)
+    if (D) vane.solid(green, [[1.5, 102.9], [2.9, 102.3], [2.9, 102.7], [1.5, 103.4]], -0.08, 0.08); if (D) face(green, ([[1.5, 102.9], [2.9, 102.3], [2.9, 102.7], [1.5, 103.4]] as XY[]).map(([u, z]) => vane.at(u, z, -0.08)), [-1, 0, 0])
   }
 
   // -------------------------------------------------------------- the riding ground's wings
   const AZ = 6.6, TOP = 7.5, SPR = 3.85 // the arcade's cornice, its parapet, the arches' springing
   /** A run of arcade along `w`, n even bays between u0 and u1. */
-  function arcade(w: Wall, u0: number, u1: number, n: number, depth = 0.8) {
+  function arcade(w: Wall, u0: number, u1: number, n: number, back = false, depth = 0.8) {
     const p = (u1 - u0) / n, hw = Math.min(1.6, p * 0.35)
     if (D && u0 > 0.01) w.rect(stone, 0, u0, B, AZ)
     if (D && u1 < w.L - 0.01) w.rect(stone, u1, w.L, B, AZ)
@@ -599,9 +606,11 @@ function build(D: boolean) {
       const c = u0 + (i + 0.5) * p
       if (D) {
         bay(stone, w, c - p / 2, c + p / 2, c, hw, B, SPR, AZ, depth, granite)
+        // Seen from behind through the arches round the corner.
+        if (back) { rear(stone, w, c - p / 2, c - hw, B, AZ, -depth); rear(stone, w, c + hw, c + p / 2, B, AZ, -depth); rear(stone, w, c - hw, c + hw, SPR + hw, AZ, -depth) }
       } else w.poly(granite, arched(c, hw, B, SPR, 3), 0.06)
     }
-    if (D) { shelf(stone, w, 0, w.L, AZ, TOP, -0.3, 0.22) } else w.rect(stone, 0, w.L, B, TOP)
+    if (D) { shelf(stone, w, 0, w.L, AZ, TOP, -0.3, 0.22); rear(stone, w, 0, w.L, 6.85, TOP, -0.3) } else { w.rect(stone, 0, w.L, B, TOP); parapet(stone, w, 6.85, TOP) }
   }
   const outerArc: XY[] = [[-104, 85.6], [-112.5, 84.6], [-120.7, 82.2], [-129.3, 77.6], [-136.3, 70.7], [-141.5, 62], [-145.1, 52.9], [-146.4, 42.2]]
   const innerArc: XY[] = [[-104, 60.4], [-106.3, 64.2], [-108.9, 65.8], [-113.6, 66.8], [-119.1, 64.7], [-123.9, 60.9], [-127.8, 55.3], [-130.5, 48.8], [-131.2, 40.6]]
@@ -642,11 +651,11 @@ function build(D: boolean) {
     // Its arcade, fifteen arches, with the terrace on top.
     const af = mk(s, -107.1, 57.1, -34.5, 57.1)
     arcade(af, af.L * 0.008, af.L * 0.992, 15)
-    const e0 = mk(s, -107.1, 59.4, -107.1, 57.1); if (D) arcade(e0, 0, 0.001, 1)
+    const e0 = mk(s, -107.1, 59.4, -107.1, 57.1); if (D) { e0.rect(stone, 0, e0.L, B, AZ); rear(stone, e0, 0, e0.L, B, AZ, -0.8); shelf(stone, e0, 0, e0.L, AZ, TOP, -0.3, 0.22); rear(stone, e0, 0, e0.L, 6.85, TOP, -0.3) } else { e0.rect(stone, 0, e0.L, B, TOP); parapet(stone, e0, 6.85, TOP) }
     // ---- the wing on towards the palace
     const EX = 13.5
     const sideArc: XY[] = !D ? [[-34.5, 57.1], [-33.6, 63.4], [-28, 66.2]] : [[-34.5, 57.1], [-34.5, 60.6], [-33.4, 63.4], [-31, 65.4], [-28, 66.2]]
-    for (const w of chain(sideArc)) arcade(w, 0, w.L, 1)
+    for (const [i, w] of chain(sideArc).entries()) arcade(w, 0, w.L, 1, i < 2)
     const as = mk(s, -28, 66.2, EX, 66.2)
     arcade(as, 0, as.L, 9)
     const upIn: XY[] = [[-37.7, 62], [-36, 66.4], [-33.4, 68.8], [-30.3, 69.8]]
@@ -671,6 +680,7 @@ function build(D: boolean) {
       // Terraces over the arcades.
       face(stone, [P(-107.1, 57.1, 6.9), P(-34.5, 57.1, 6.9), P(-34.5, 60.4, 6.9), P(-107.1, 60.4, 6.9)], [0, 0, 1])
       const tf = sideArc.slice(1), tb: XY[] = D ? [[-37.7, 60.6], upIn[1], upIn[2], [-28, 69.8]] : [[-37.7, 60.6], [-28, 69.8]]
+      if (!D) face(stone, [P(-34.5, 57.1, 6.9), P(-33.6, 63.4, 6.9), P(-37.7, 60.6, 6.9)], [0, 0, 1])
       for (let i = 0; i < tf.length - 1; i++) face(stone, [P(tf[i][0], tf[i][1], 6.9), P(tf[i + 1][0], tf[i + 1][1], 6.9), P(tb[i + 1][0], tb[i + 1][1], 6.9), P(tb[i][0], tb[i][1], 6.9)], [0, 0, 1])
       face(stone, [P(-28, 66.2, 6.9), P(EX, 66.2, 6.9), P(EX, 69.8, 6.9), P(-28, 69.8, 6.9)], [0, 0, 1])
       for (const x of [-29.9, -20, 3.4]) if (s > 0 || x > 0) box(stone, x - 0.55, my(s, 77.7) - 0.7, x + 0.55, my(s, 77.7) + 0.7, 12.8, 15.4)
@@ -682,7 +692,12 @@ function build(D: boolean) {
       const u = w.L / 2
       light(w, u, 7.2, 9.6, 0.8, 'flat', 0, 1)
       if (i === (D ? 7 : 5)) { w.poly(granite, arched(u, 1.35, B, 4.3), 0.06); if (D) w.poly(win, arc(u, 4.35, 1.1, 0, 180, 8), 0.1) } else if (D) light(w, u, 3.8, 5.2, 0.8, 'flat', 0, 0)
-      if (D) { w.box(stone, 0, w.L, 6.5, 6.8, 0, 0.14); w.box(stone, 0, w.L, 10.2, 10.6, 0, 0.4) }
+      if (D) {
+        // The string course runs on round the bend, so its pieces need no ends.
+        w.rect(stone, 0, w.L, 6.5, 6.8, 0.14)
+        for (const [z, o] of [[6.5, -1], [6.8, 1]]) face(stone, [w.at(0, z), w.at(w.L, z), w.at(w.L, z, 0.14), w.at(0, z, 0.14)], [0, 0, o])
+        w.box(stone, 0, w.L, 10.2, 10.6, 0, 0.4)
+      }
     }
     for (const w of chain(IA, true)) {
       w.rect(stone, 0, w.L, B, 10.6)
@@ -690,13 +705,13 @@ function build(D: boolean) {
       if (D) light(w, w.L / 2, 7.9, 9.8, 0.75, 'flat', 0, 1)
       if (D) w.box(stone, 0, w.L, 10.2, 10.6, 0, 0.35)
     }
-    for (const w of chain(FA, true)) arcade(w, 0, w.L, 1)
+    for (const [i, w] of chain(FA, true).entries()) arcade(w, 0, w.L, 1, i < 2 || i > ni - 3)
     for (let i = 0; i < ni; i++) face(stone, [FA[i], FA[i + 1], IA[i + 1], IA[i]].map((p) => at(M(p), 6.9)), [0, 0, 1])
     {
       const n = D ? 13 : 6, a = resample(outerArc, n), b = resample(innerArc, n)
       const g = (p: XY, c: XY, d: number): XY => { const l = Math.hypot(p[0] - c[0], p[1] - c[1]); return [p[0] + ((p[0] - c[0]) * d) / l, p[1] + ((p[1] - c[1]) * d) / l] }
       const m = a.map((p, i) => [(p[0] + b[i][0]) / 2, (p[1] + b[i][1]) / 2] as XY)
-      m[n] = [m[n][0] + 0.2, m[n][1] + 5.5]
+      m[n] = [m[n][0] + 0.2, m[n][1] + (D ? 3.5 : 5.5)]
       for (let i = 0; i < n; i++) {
         face(green, [at(M(g(a[i], b[i], 0.4)), 10.6), at(M(g(a[i + 1], b[i + 1], 0.4)), 10.6), at(M(m[i + 1]), 13.4), at(M(m[i]), 13.4)], [0, 0, 1])
         face(green, [at(M(g(b[i], a[i], 0.35)), 10.6), at(M(g(b[i + 1], a[i + 1], 0.35)), 10.6), at(M(m[i + 1]), 13.4), at(M(m[i]), 13.4)], [0, 0, 1])
@@ -711,20 +726,21 @@ function build(D: boolean) {
     }
     // ---- the low gallery along the canal
     const cw = mk(s, -151.1, 42.2, -151.1, 10.8)
-    cw.rect(stone, 0, cw.L, B, 7.7)
+    cw.rect(stone, 0, cw.L, B, 7.7); parapet(stone, cw, 6.95, 7.7)
     for (let i = 0; i < 7; i++) {
       const u = cw.uy(my(s, 39.8 - 4.1 * i))
       light(cw, u, 2.3, 5.5, 0.92)
       if (D) { shelf(stone, cw, u - 1.3, u + 1.3, 5.8, 6.05, 0, 0.2); if (i < 6) cw.box(stone, u + (s > 0 ? 1 : -1) * 2.05 - 0.4, u + (s > 0 ? 1 : -1) * 2.05 + 0.4, 1, 6.3, 0, 0.12) }
     }
     if (D) { cw.box(stone, 0, cw.L, 6.4, 6.8, 0, 0.35); shelf(stone, cw, 0, cw.L, B, 1, 0, 0.14) }
-    mk(s, -146.4, 42.2, -151.1, 42.2).rect(stone, 0, 4.7, B, 7.7)
+    const cn = mk(s, -146.4, 42.2, -151.1, 42.2); cn.rect(stone, 0, 4.7, B, 7.7); parapet(stone, cn, 6.95, 7.7)
     const ag = mk(s, -136.2, 14, -136.2, 37)
-    arcade(ag, 0, ag.L, 5)
-    const ar = mk(s, -136.2, 37, -128, 37); arcade(ar, ar.ux(-134.8), ar.ux(-129.6) < ar.ux(-134.8) ? ar.ux(-134.8) + 0.001 : ar.ux(-129.6), 1)
-    const ab = mk(s, -144.9, 13, -136.2, 14); arcade(ab, ab.L - (s > 0 ? 5 : ab.L), s > 0 ? ab.L : 5, 1)
+    arcade(ag, 0, ag.L, 5); if (D) rear(stone, ag, s > 0 ? ag.L - 0.7 : 0, s > 0 ? ag.L : 0.7, B, AZ, -0.8) // the corner pier
+    const ar = mk(s, -136.2, 37, -128, 37); arcade(ar, ar.ux(-134.8), ar.ux(-129.6) < ar.ux(-134.8) ? ar.ux(-134.8) + 0.001 : ar.ux(-129.6), 1, true)
+    if (D) for (const [a, b] of [[-136.2, -134.8], [-129.6, -128]]) rear(stone, ar, ar.ux(a), ar.ux(b), B, AZ, -0.8)
+    const ab = mk(s, -144.9, 13, -136.2, 14); arcade(ab, ab.L - (s > 0 ? 5 : ab.L), s > 0 ? ab.L : 5, 1, true)
     const bg = mk(s, -140.6, 14, -140.6, 41); bg.rect(D ? granite : stone, 0, bg.L, B, 7)
-    for (const w of [mk(s, -145, 10.8, -144.9, 13)]) w.rect(stone, 0, w.L, B, 7.5)
+    for (const w of [mk(s, -145, 10.8, -144.9, 13)]) { w.rect(stone, 0, w.L, B, 7.5); parapet(stone, w, 6.95, 7.5) }
     face(stone, [[-151.1, 10.8], [-145, 10.8], [-144.9, 13], [-136.2, 14], [-136.2, 37], [-128, 37], [-131.2, 41], [-151.1, 42.2]].slice(0, 2).concat([[-144.9, 13], [-144.9, 42.2], [-151.1, 42.2]]).map((p) => at(M(p as XY), 7)), [0, 0, 1])
     face(stone, ([[-144.9, 13], [-136.2, 14], [-136.2, 41.5], [-144.9, 42]] as XY[]).map((p) => at(M(p), 7)), [0, 0, 1])
     face(stone, ([[-136.2, 37], [-128, 37], [-131.2, 41], [-136.2, 41.4]] as XY[]).map((p) => at(M(p), 7)), [0, 0, 1])
@@ -773,7 +789,7 @@ function build(D: boolean) {
         if (D) { light(w, v, 10.8, 12.1, 0.85, 'flat', 0, 0); w.rect(win, v - 0.7, v + 0.7, 0.8, 1.6, 0.05) }
               }
       if (D) { w.box(stone, 0, w.L, 9.7, 10, 0, 0.12); w.box(stone, 0, w.L, 12.8, 13.2, 0, 0.4) }
-      if (D) w.box(stone, 0, w.L, 13.2, 14.1, -0.4, 0.15); else w.rect(granite, 0, w.L, 12.8, 13.3, 0.08)
+      if (D) { w.box(stone, 0, w.L, 13.2, 14.1, -0.4, 0.15); rear(stone, w, 0, w.L, 13.4, 14.1, -0.4); rear(stone, w, u - 5, u + 5, 14.1, 14.6, -0.4) } else w.rect(granite, 0, w.L, 12.8, 13.3, 0.08)
       if (D) w.box(stone, u - 5, u + 5, 14.1, 14.6, -0.4, 0.15)
     }
     const xm = (x0 + x1) / 2, ov = D ? -0.3 : 0.2, ez = D ? 13.6 : 13.4
@@ -800,7 +816,7 @@ function build(D: boolean) {
     for (const y of cuts) light(e, e.uy(y), 11.1, 12.2, 0.75)
     new Wall([x0, y0], [x1, y0]).rect(stone, 0, x1 - x0, B, Z)
     granite.cap(up(rectRing(x0, y0, x1, y1), Z), true)
-    if (D) for (const v of [e, w]) v.box(stone, 0, v.L, 12.7, Z + 0.4, -0.4, 0.25)
+    if (D) for (const v of [e, w]) { v.box(stone, 0, v.L, 12.7, Z + 0.4, -0.4, 0.25); rear(stone, v, 0, v.L, Z, Z + 0.4, -0.4) }
   }
   // Chapel side: the link and the Supreme Court's temple-fronted entrance.
   {
