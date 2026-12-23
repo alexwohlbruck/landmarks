@@ -70,8 +70,11 @@
 // Doubts: OSM gives the domes 25 and 27 m and the ridge 19 m; the photos put
 // them higher (30.3, 34.4 and about 20.4) and were followed.
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { bandTris, beam, box, flat, lathe, planar, report, type XY } from './sf-de-young'
+import { bandTris, beam as bar, box, flat, lathe, planar, report, type XY } from './sf-de-young'
 import { PALETTE, finish } from './palette'
+
+/** The shared bar winds its faces inwards; a negative width mirrors it, so they face out. */
+const beam = (p: Part, a: V3, b: V3, w: number, h = w) => bar(p, a, b, -w, h)
 
 const ID = 'copenhagen-alexander-nevsky-kirke'
 const F = 10.3 // the Bredgade front
