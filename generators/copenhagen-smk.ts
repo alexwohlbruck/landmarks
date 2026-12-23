@@ -84,7 +84,7 @@
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { type XY, Wall, arc, face, prism, profile, rectRing, ship, turned, up } from './copenhagen-rosenborg'
+import { type XY, Wall, arc, face, ngon, prism, profile, rectRing, ship, turned, up } from './copenhagen-rosenborg'
 
 /** The string course round the whole old building, above the model's base; heights below are given from it. */
 const S = 16.7
@@ -121,7 +121,23 @@ function build(detail: boolean) {
     w.solid(stone, [[u - hw, z1 - 0.75], [u + hw, z1 - 0.75], [u + hw + 0.17, z1], [u - hw - 0.17, z1]], 0, d + 0.12)
   }
   /** A brick panel on a stone wall. */
-  const panel = (w: Wall, u0: number, u1: number, z0: number, z1: number, d = 0.03) => w.rect(brick, Math.min(u0, u1), Math.max(u0, u1), z0, z1, d)
+  const panel = (w: Wall, u0: number, u1: number, z0: number, z1: number, d = detail ? 0.03 : 0.05) => w.rect(brick, Math.min(u0, u1), Math.max(u0, u1), z0, z1, d)
+  /**
+   * A brick side wall with stone at its front corner (at y), base and head. They
+   * meet edge to edge: nothing laid over the brick stands out past the corner.
+   */
+  function sideWall(w: Wall, y: number, strip: number) {
+    const c = w.uy(y), far = c > 1 ? 0 : w.L, e = c > 1 ? c - strip : strip
+    w.rect(brick, Math.min(e, far), Math.max(e, far), S - 8.2, CORN - 1.4)
+    w.rect(stone, Math.min(c, e), Math.max(c, e), S - 8.2, CORN - 1.4)
+    w.rect(stone, 0, w.L, 0, S - 8.2); w.rect(stone, 0, w.L, CORN - 1.4, PAR)
+  }
+  /** A flat solar field: its corners on the roof, raised by `h` along `out`, with its edges closed. */
+  function field(g: V3[], out: V3, h: number) {
+    const l = Math.hypot(...out), q = g.map((p) => p.map((v, k) => v + (out[k] / l) * h) as V3), m = [0, 1, 2].map((k) => g.reduce((t, p) => t + p[k], 0) / g.length)
+    face(glass, q, out)
+    g.forEach((a, i) => { const j = (i + 1) % g.length, b = g[j]; face(glass, [a, b, q[j], q[i]], [0, 1, 2].map((k) => (a[k] + b[k]) / 2 - m[k]) as V3) })
+  }
   /** Rusticated blocks up a stone strip: alternate courses stand out. */
   function quoins(w: Wall, u0: number, u1: number, z0: number, z1: number) {
     if (!detail) return
@@ -163,23 +179,21 @@ function build(detail: boolean) {
         F.solid(pale, [[c + k * 1.0, S + 5.0], [c + k * 1.75, S + 4.9], [c + k * 1.7, S + 5.85], [c + k * 1.1, S + 5.7]], 0.05, 0.2)
         F.box(stone, c + k * 2.08 - 0.1, c + k * 2.08 + 0.1, S + 0.6, S + 6.2, 0, 0.16)
       }
-    } else F.poly(copper, oval(0.8, 1.1, 12), 0.1)
+    } else F.poly(copper, oval(0.8, 1.1, 12), 0.12)
     courses(F, true, 0.42)
     if (detail) for (let u = 3; u < F.L - 1; u += 3.2) F.rect(win, u - 0.5, u + 0.5, S - 9.55, S - 8.95, 0.05)
 
     // The outer sides: brick, the west one with three pilastered bays, the east one with plain framed windows.
-    outer.rect(brick, 0, outer.L, 0, CORN - 0.6); outer.rect(stone, 0, outer.L, CORN - 1.4, PAR, 0.01)
+    sideWall(outer, YP, 1.5)
     if (detail) panel(outer, 1, outer.L - 1, CORN + 0.25, PAR - 0.22)
-    outer.rect(stone, 0, outer.L, 0, S - 8.2, 0.04)
-    outer.rect(stone, 0, outer.L, S - 1.25, S - 0.5, 0.03)
     const corner = outer.uy(YP), dir = corner > 1 ? -1 : 1
+    outer.rect(stone, dir < 0 ? 0 : 1.5, dir < 0 ? corner - 1.5 : outer.L, S - 1.25, S - 0.5, 0.05)
     for (const [z0, z1] of [[S - 7.9, S - 0.6], [S, S + 6.2]]) {
-      outer.rect(stone, Math.min(corner, corner + dir * 1.5), Math.max(corner, corner + dir * 1.5), z0, z1, 0.05)
       quoins(outer, Math.min(corner, corner + dir * 1.5), Math.max(corner, corner + dir * 1.5), z0, z1)
     }
     for (const [i, y] of (s < 0 ? [-32.0, -25.1, -17.4, -9.7] : [-30.5, -24.1, -17.7, -11.3]).entries()) {
       const u = outer.uy(y) + (i === 0 && s < 0 ? dir * 0.45 : 0)
-      if (i && s < 0) { outer.rect(stone, u - 2.3, u + 2.3, S, S + 6.3, 0.02); for (const k of [-1, 1]) pilaster(outer, u + k * 2.05, 0.36, S + 0.05, S + 6.2, 0.18) }
+      if (i && s < 0) { outer.rect(stone, u - 2.3, u + 2.3, S, S + 6.2, 0.05); for (const k of [-1, 1]) pilaster(outer, u + k * 2.05, 0.36, S + 0.05, S + 6.2, 0.18) }
       const fr = (hw: number, z0: number, z1: number) => { if (detail) outer.box(stone, u - hw - 0.3, u + hw + 0.3, z0 - 0.3, z1 + 0.35, 0, 0.12); else outer.rect(stone, u - hw - 0.3, u + hw + 0.3, z0 - 0.25, z1 + 0.3, 0.05); pane(outer, u, hw, z0, z1, detail ? 0.12 : 0.05) }
       fr(1.2, S + 0.7, S + 5.4)
       fr(1.05, S - 7.6, S - 4.5)
@@ -188,10 +202,7 @@ function build(detail: boolean) {
     }
     courses(outer, true)
     // The inner side stands over the wing and shows only at its front end.
-    inner.rect(brick, 0, inner.L, 0, CORN - 0.6); inner.rect(stone, 0, inner.L, CORN - 1.4, PAR, 0.01)
-    const ic = inner.uy(YP), id = ic > 1 ? -1 : 1
-    inner.rect(stone, Math.min(ic, ic + id * 1.5), Math.max(ic, ic + id * 1.5), 0, CORN - 1.4, 0.04)
-    inner.rect(stone, Math.min(ic, inner.uy(YW)), Math.max(ic, inner.uy(YW)), 0, S - 8.2, 0.04)
+    sideWall(inner, YP, 1.5)
     if (detail) panel(inner, 1, inner.L - 1, CORN + 0.25, PAR - 0.22)
     courses(inner, true)
 
@@ -201,15 +212,11 @@ function build(detail: boolean) {
     face(copper, [A, B, P], [0, -1, 1]); face(copper, [B, C, Q, P], [1, 0, 1]); face(copper, [C, D, Q], [0, 1, 1]); face(copper, [D, A, P, Q], [-1, 0, 1])
     for (const w of [new Wall([A[0], A[1]], [B[0], B[1]]), new Wall([B[0], B[1]], [B[0], YR]), new Wall([A[0], YR], [A[0], A[1]])]) w.rect(copper, 0, w.L, PAR - 0.05, E)
     face(copper, [[x0 - o, YN, E], [x1 + o, YN, E], [x1 + o, YR, E], [x0 - o, YR, E]], [0, 0, 1])
+    { const e = s < 0 ? [-70.6, x0 - o] : [x1 + o, 70.6]; new Wall([e[0], YR], [e[1], YR]).rect(copper, 0, Math.abs(e[0] - e[1]), PAR, E) } // its north edge past the glazed street
     /** A solar field on a hip slope: a quad inset between two heights, raised a little. */
     const pv = (e0: V3, e1: V3, r0: V3, r1: V3, out: V3, t0: number, t1: number, a: number, b: number) => {
-      const at = (u: number, t: number, h: number): V3 => {
-        const p = [0, 1, 2].map((k) => (e0[k] * (1 - u) + e1[k] * u) * (1 - t) + (r0[k] * (1 - u) + r1[k] * u) * t)
-        const l = Math.hypot(...out); return [p[0] + (out[0] / l) * h, p[1] + (out[1] / l) * h, p[2] + (out[2] / l) * h]
-      }
-      const h = 0.3, q = [at(a, t0, h), at(b, t0, h), at(b, t1, h), at(a, t1, h)], g = [at(a, t0, 0), at(b, t0, 0), at(b, t1, 0), at(a, t1, 0)]
-      face(glass, q, out)
-      if (detail) face(glass, [q[0], q[1], g[1], g[0]], [out[0], out[1], 0])
+      const at = (u: number, t: number) => [0, 1, 2].map((k) => (e0[k] * (1 - u) + e1[k] * u) * (1 - t) + (r0[k] * (1 - u) + r1[k] * u) * t) as V3
+      field([at(a, t0), at(b, t0), at(b, t1), at(a, t1)], out, 0.3)
     }
     if (s < 0) { pv(A, B, P, P, [0, -4.5, 7.4], 0.17, 0.72, 0.02, 0.98); pv(D, A, Q, P, [-4.5, 0, 9.5], 0.17, 0.72, 0.03, 0.98); pv(B, C, P, Q, [4.5, 0, 9.5], 0.17, 0.72, 0.02, 0.97) }
     else pv(D, A, Q, P, [-4.5, 0, 9.5], 0.2, 0.75, 0.12, 0.7)
@@ -228,8 +235,8 @@ function build(detail: boolean) {
     const st = w.L / 6
     for (let i = 0; i < 6; i++) {
       const u = (i + 0.5) * st
-      pane(w, u, 1.08, S - 7.3, S - 2.35)
-      if (!detail) w.rect(pale, u - 1.3, u + 1.3, S - 7.5, S - 2.12, 0.04)
+      pane(w, u, 1.08, S - 7.3, S - 2.35, detail ? 0 : 0.05)
+      if (!detail) w.rect(pale, u - 1.3, u + 1.3, S - 7.5, S - 2.12, 0.05)
       if (detail) { w.box(stone, u - 1.4, u + 1.4, S - 2.3, S - 2.0, 0, 0.14); for (const k of [-1, 1]) w.box(stone, u + k * 1.24 - 0.14, u + k * 1.24 + 0.14, S - 7.5, S - 2.3, 0, 0.1) }
       for (const k of [-1, 1]) pilaster(w, u + k * 2.02, 0.4, S - 7.9, S - 1.95)
       if (i) panel(w, u - st / 2 - 0.46, u - st / 2 + 0.46, S - 7.7, S - 2.0)
@@ -241,8 +248,8 @@ function build(detail: boolean) {
     w.rect(pale, 0.5, w.L - 0.5, S + 1.65, S + 3.35, 0.05)
     if (detail) {
       for (const z of [S + 1.45, S + 3.35]) w.box(stone, 0.3, w.L - 0.3, z, z + 0.2, 0, 0.16)
-      for (let i = 0; i < 6; i++) { const u = (i + 0.5) * st; w.solid(pale, arc(u, S + 2.5, 0.72, 0, 360, 12).slice(0, -1), 0.05, 0.22); w.poly(stone, arc(u, S + 2.5, 0.5, 0, 360, 10).slice(0, -1), 0.24)
-        w.solid(pale, [[u - 0.2, S + 2.15], [u + 0.2, S + 2.15], [u + 0.24, S + 2.7], [u, S + 2.92], [u - 0.24, S + 2.7]], 0.24, 0.34)
+      for (let i = 0; i < 6; i++) { const u = (i + 0.5) * st; w.solid(pale, arc(u, S + 2.5, 0.72, 0, 360, 12).slice(0, -1), 0.05, 0.22); w.poly(stone, arc(u, S + 2.5, 0.5, 0, 360, 10).slice(0, -1), 0.26)
+        w.solid(pale, [[u - 0.2, S + 2.15], [u + 0.2, S + 2.15], [u + 0.24, S + 2.7], [u, S + 2.92], [u - 0.24, S + 2.7]], 0.26, 0.36)
         // Scrolls either side, as low blocks.
         for (const k of [-1, 1]) for (const [a, z, r] of [[1.35, 2.35, 0.42], [2.2, 2.65, 0.38]] as [number, number, number][]) w.solid(pale, arc(u + k * a, S + z, r, 0, 360, 6).slice(0, -1), 0.05, 0.14)
       }
@@ -268,9 +275,8 @@ function build(detail: boolean) {
     // Flanks and the brick strips beside the porch.
     const L = new Wall([-XC, YR], [-XC, YC]), Rr = new Wall([XC, YC], [XC, YR])
     for (const w of [L, Rr]) {
-      w.rect(brick, 0, w.L, 0, CORN - 0.6); w.rect(stone, 0, w.L, CORN - 1.4, PAR, 0.01)
-      const c = w.uy(YC), d = c > 1 ? -1 : 1, e = w.uy(YW)
-      w.rect(stone, Math.min(c, c + d * 1.3), Math.max(c, c + d * 1.3), 0, CORN - 1.4, 0.04); w.rect(stone, Math.min(c, e), Math.max(c, e), 0, S - 8.2, 0.05)
+      sideWall(w, YC, 1.3)
+      const c = w.uy(YC), d = c > 1 ? -1 : 1
       quoins(w, Math.min(c, c + d * 1.3), Math.max(c, c + d * 1.3), S - 7.9, S - 0.6); quoins(w, Math.min(c, c + d * 1.3), Math.max(c, c + d * 1.3), S, S + 6.2)
       courses(w, true)
     }
@@ -331,6 +337,7 @@ function build(detail: boolean) {
         turned(brick, x, y, [[zp, 0.46], [S - 2.2, 0.39]], detail ? 12 : 8, true)
         if (detail) turned(pale, x, y, [[S - 2.2, 0.4], [S - 2.05, 0.46], [S - 1.55, 0.66], [S - 1.35, 0.7]], 8)
         else turned(pale, x, y, [[S - 2.2, 0.42], [S - 1.35, 0.68]], 4)
+        pale.cap(up(ngon(x, y, detail ? 0.7 : 0.68, detail ? 8 : 4), S - 1.35), true)
       }
       // Pilaster strips, roundel in a brick field.
       for (const x of [k * 12.1, k * 5.5]) { m.rect(pale, mu(x) - 0.4, mu(x) + 0.4, S + 0.1, S + 6.0, 0.08); if (detail) { m.box(pale, mu(x) - 0.4, mu(x) + 0.4, S, S + 6.05, 0, 0.3); m.box(pale, mu(x) - 0.5, mu(x) + 0.5, S + 5.75, S + 6.1, 0, 0.42); band(stone, m, S - 1.35, S, 0.75, mu(x) - 0.95, mu(x) + 0.95) } }
@@ -377,22 +384,22 @@ function build(detail: boolean) {
     const e = 0.35, Rz = S + 15.5, a: V3 = [-12.9 - e, YM + 0.4, AT], b: V3 = [12.9 + e, YM + 0.4, AT], c: V3 = [12.9 + e, 0.4, AT], d: V3 = [-12.9 - e, 0.4, AT], p: V3 = [0, -16.5, Rz], q: V3 = [0, -6.5, Rz]
     face(copper, [a, b, p], [0, -1, 2]); face(copper, [b, c, q, p], [1, 0, 1]); face(copper, [c, d, q], [0, 1, 1]); face(copper, [d, a, p, q], [-1, 0, 1])
     // Grey fields on the west and south slopes.
-    const W = (y: number, t: number): V3 => [a[0] * (1 - t) - 0.18, y, AT + (Rz - AT) * t + 0.35]
-    face(glass, [W(-20.5, 0.28), W(-6.5, 0.28), W(-7, 0.78), W(-17.5, 0.78)], [-1, 0, 2]); 
-    const Sf = (x: number, t: number): V3 => [x, a[1] + (p[1] - a[1]) * t - 0.08, AT + (Rz - AT) * t + 0.3]
-    if (detail) face(glass, [Sf(6.2, 0.18), Sf(8.8, 0.18), Sf(6.2, 0.42), Sf(4.2, 0.42)], [0, -1, 4])
+    const W = (y: number, t: number): V3 => [a[0] * (1 - t), y, AT + (Rz - AT) * t]
+    field([W(-20.5, 0.28), W(-6.5, 0.28), W(-7, 0.78), W(-17.5, 0.78)], [-(Rz - AT), 0, -a[0]], 0.3) 
+    const Sf = (x: number, t: number): V3 => [x, a[1] + (p[1] - a[1]) * t, AT + (Rz - AT) * t]
+    if (detail) field([Sf(6.2, 0.18), Sf(8.8, 0.18), Sf(6.2, 0.42), Sf(4.2, 0.42)], [0, -(Rz - AT), p[1] - a[1]], 0.25)
     // The plant room behind, and the flagpole.
     prism(pale, rectRing(-9, 0.5, 5, YR), PAR, S + 12.3); turned(pale, -1.2, -9.5, [[S + 14, 0.14], [S + 22.5, detail ? 0.08 : 0.12]], 6)
     if (detail) prism(brick, rectRing(-8.6, 1.2, -7.4, 2.4), S + 12.3, S + 14.0)
   }
 
   // ---------------------------------------------------------------- the glazed street
-  const YE = 12.2, ZH = S + 11.0, ZL = S + 9.0, XS = 70.6
+  const YE = 12.2, ZH = S + 11.0, ZL = S + 9.0, XS = 70.6, T = 25.3 // T: the extension's roof
   {
     // Old rear wall up to the glass, then the glazed upstand and the sloping roof.
     const back = new Wall([-XS, YR], [XS, YR])
-    back.rect(stone, 0, back.L, S + 6.5, S + 8.9)
-    new Wall([XO, YR], [-XO, YR]).rect(stone, 0, 2 * XO, 0, PAR)
+    back.rect(stone, 0, back.L, S + 6.5, PAR)
+    for (const [a, b] of [[XO, XS], [-XS, -XO]]) new Wall([a, YR], [b, YR]).rect(stone, 0, a - b, 0, PAR) // the pavilions' rear past the glass
     face(glass, [[-XS, YR, PAR], [XS, YR, PAR], [XS, YR, ZH], [-XS, YR, ZH]], [0, -1, 0])
     face(glass, [[-XS, YR, ZH], [XS, YR, ZH], [XS, YE, ZL], [-XS, YE, ZL]], [0, 1, 4])
     const nb = detail ? 30 : 20
@@ -404,6 +411,9 @@ function build(detail: boolean) {
     }
     if (detail) for (const t of [0.25, 0.5, 0.75]) { const y = YR + (YE - YR) * t, z = ZH + (ZL - ZH) * t; face(pale, [[-XS, y - 0.08, z + 0.09], [XS, y - 0.08, z + 0.05], [XS, y + 0.08, z + 0.05], [-XS, y + 0.08, z + 0.05]], [0, 0, 1]) }
     back.box(pale, 0, back.L, ZH - 0.05, ZH + 0.2, -0.15, 0.12)
+    const street = new Wall([XS, YR], [-XS, YR]); street.rect(pale, 0, street.L, ZH - 0.05, ZH + 0.2, 0.15) // its north side
+    // The curb that carries the glass over the extension's flat roof.
+    new Wall([XS, YE], [-XS, YE]).rect(pale, 0, 2 * XS, T, ZL)
     for (const s of [-1, 1]) {
       const e = s < 0 ? new Wall([-XS, YE], [-XS, YR]) : new Wall([XS, YR], [XS, YE])
       const zt = (u: number) => (s < 0 ? ZL + ((ZH - ZL) * u) / e.L : ZH + ((ZL - ZH) * u) / e.L)
@@ -416,7 +426,7 @@ function build(detail: boolean) {
 
   // ---------------------------------------------------------------- the 1998 extension
   {
-    const T = 25.3, U = 15.2
+    const U = 15.2
     const nc = detail ? 10 : 7
     // The prow: a 4 m wide end face and a curved flank running back to the west wall.
     const cv: XY[] = Array.from({ length: nc + 1 }, (_, i) => { const t = i / nc, a = (1 - t) ** 2, b = 2 * t * (1 - t), c = t * t; return [a * -83.3 + b * -77.0 + c * -71.4, a * 26.9 + b * 24.2 + c * 23.3] })
@@ -425,11 +435,12 @@ function build(detail: boolean) {
     const XE = 62, G1: XY = [XE, along(XE) - 4.2]
     const ring: [XY, XY, number][] = [[N0, cv[0], 0]]
     for (let i = 0; i < nc; i++) ring.push([cv[i], cv[i + 1], 0])
-    ring.push([cv[nc], [-71.4, YE], 0], [[70.6, YE], [80.4, YE], 0], [[80.4, YE], [80.5, 18.4], 0], [[80.5, 18.4], [91.4, 18.5], 0], [[91.4, 18.5], NE, 0], [NE, [XE, along(XE)], 0], [[XE, along(XE)], NC, U], [NC, NB, U], [NB, N0, 0])
+    // The wing's west wall returns to the glass, which is set back from it as from the old wall (OSM).
+    ring.push([cv[nc], [-71.4, YE], 0], [[-71.4, YE], [-70.6, YE], 0], [[70.6, YE], [80.4, YE], 0], [[80.4, YE], [80.5, 18.4], 0], [[80.5, 18.4], [91.4, 18.5], 0], [[91.4, 18.5], NE, 0], [NE, [XE, along(XE)], 0], [[XE, along(XE)], NC, U], [NC, NB, U], [NB, N0, 0])
     for (const [a, b, z0] of ring) {
       const w = new Wall(a, b)
       w.rect(pale, 0, w.L, z0, T)
-      if (detail) w.box(pale, 0, w.L, T - 0.05, T + 0.14, -0.4, 0.05) // coping
+      if (detail) { w.box(pale, 0, w.L, T - 0.05, T + 0.14, -0.4, 0.05); new Wall(b, a).rect(pale, 0, w.L, T, T + 0.14, 0.4) } // coping, with its inner side
     }
     // Flat roof in convex pieces, and the soffit over the colonnade.
     face(pale, up([...cv, [-71.4, 31.1], N0], T), [0, 0, 1])
@@ -439,7 +450,7 @@ function build(detail: boolean) {
     face(pale, up([NB, G1, [XE, along(XE)], NC], U), [0, 0, -1])
     // Glass monitor over the end gallery (seen over the west wall from the Round Tower).
     prism(glass, rectRing(-70, 14, -58, 21), T, T + 1.5)
-    if (detail) for (let x = -70; x < -58.1; x += 2) for (const y of [14, 21]) prism(pale, rectRing(x - 0.08 + 0.1, y - 0.06, x + 0.1 + 0.08, y + 0.06), T, T + 1.55)
+    if (detail) for (let x = -70; x < -58.1; x += 2) for (const y of [14, 21]) prism(pale, rectRing(x + 0.12, y - 0.06, x + 0.28, y + 0.06), T, T + 1.55)
     // The glass wall behind the colonnade, with its mullions and transoms, and the solid end.
     const g = new Wall(G1, NB)
     g.rect(win, 0, g.L, 2.8, U); g.rect(pale, 0, g.L, 0, 2.8)
@@ -459,7 +470,7 @@ function build(detail: boolean) {
     const n = new Wall(NB, N0), nu = (x: number) => n.ux(x)
     const lit = (x0: number, x1: number, z0: number, z1: number, step: number, zs: number[]) => {
       const a = nu(x1), b = nu(x0)
-      n.rect(win, a, b, z0, z1, 0.05); lines(n, a, b, z0, z1, step, detail ? zs : [], 0.09)
+      n.rect(win, a, b, z0, z1, 0.05); lines(n, a, b, z0, z1, step, detail ? zs : [], 0.1)
     }
     lit(-46.5, -24.6, 2.8, U - 0.3, detail ? 2.75 : 11, [5.8, 8.9, 12.0])
     lit(-78.9, -73.6, 12.2, 22.3, 2.7, [15.5, 19])
