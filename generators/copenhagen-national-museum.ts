@@ -110,12 +110,12 @@ function build(detail: boolean) {
   /**
    * One wing: a counter-clockwise ring of four corners whose first side runs along the ridge, and the
    * two ridge ends. Walls take a part per side. `low` is the ring of the ground storey where it stands
-   * back behind a colonnade. Wings run into each other, so the valleys form themselves.
+   * back behind a colonnade, `shut` its side that another wing's wall already closes. Wings run into each other, so the valleys form themselves.
    */
-  function wing(r: XY[], P: XY, Q: XY, zE: number, zR: number, mats: Part[], low?: XY[]) {
+  function wing(r: XY[], P: XY, Q: XY, zE: number, zR: number, mats: Part[], low?: XY[], shut = -1) {
     const w = wallsOf(r), foot = low ? S - 0.1 : F
     w.forEach((q, i) => q.rect(mats[i], 0, q.L, foot, zE))
-    if (low) { wallsOf(low).forEach((q) => q.rect(plaster, 0, q.L, F, foot)); face(plaster, up(r, foot), [0, 0, -1]) }
+    if (low) { wallsOf(low).forEach((q, i) => { if (i !== shut) q.rect(plaster, 0, q.L, F, foot) }); face(plaster, up(r, foot), [0, 0, -1]) }
     profile(plaster, r, detail ? [[zE - 0.62, 0], [zE - 0.5, 0.12], [zE - 0.3, 0.18], [zE - 0.05, 0.45], [zE, 0.45]] : [[zE - 0.55, 0], [zE - 0.02, 0.45]])
     if (!low) profile(plaster, r, [[S - 0.16, 0], [S - 0.04, 0.14], [S + 0.14, 0]])
     else if (detail) profile(plaster, r, [[S - 0.5, 0.02], [S - 0.5, 0.12], [S - 0.05, 0.12], [S, 0.24], [S + 0.16, 0]])
@@ -147,10 +147,10 @@ function build(detail: boolean) {
       const W = hw + g, H = h, R = (W * W + H * H) / (2 * H), a = (Math.asin(Math.min(1, W / R)) * 180) / Math.PI
       return [[u - W, z0 - g], [u + W, z0 - g], ...arc(u, z1 + g - R, R, 90 - a, 90 + a, detail ? 6 : 3)]
     }
-    if (o.frame) { if (detail) w.solid(plaster, shape(o.frame), d, d + 0.09); else w.poly(plaster, shape(o.frame), d + 0.04) }
-    const f = o.frame ? 0.09 : 0
-    w.poly(white, shape(0), d + f + 0.03)
-    const e = d + f + 0.06, b = 0.09, top = z1 - h
+    if (o.frame) { if (detail) w.solid(plaster, shape(o.frame), d, d + 0.09); else w.poly(plaster, shape(o.frame), d + 0.05) }
+    const f = o.frame ? 0.09 : 0, k = detail ? 0.03 : 0.05
+    w.poly(white, shape(0), d + f + k)
+    const e = d + f + 2 * k, b = 0.09, top = z1 - h
     if (!detail) { w.rect(win, u - hw + 0.17, u + hw - 0.17, z0 + 0.17, z1 - 0.17 - h * 0.6, e); return }
     if (o.sill) { const a = u - hw - 0.12, c = u + hw + 0.12; w.rect(plaster, a, c, z0 - 0.16, z0, d + 0.14); face(plaster, [w.at(a, z0, d), w.at(c, z0, d), w.at(c, z0, d + 0.14), w.at(a, z0, d + 0.14)], [0, 0, 1]) }
     const tall = z1 - z0 > 1.6, mid = tall ? z0 + (z1 - z0) * 0.62 : z1
@@ -160,27 +160,39 @@ function build(detail: boolean) {
   }
   const row = (w: Wall, us: number[], hw: number, z: XY, o = {}) => { for (const u of us) window(w, u, hw, z[0], z[1], o) }
   /** Small cellar lights at the foot of a wall. */
-  const cellar = (w: Wall, us: number[], hw = 0.6) => { if (detail) for (const u of us) { w.rect(white, u - hw, u + hw, 0.12, 0.6, 0.04); w.rect(win, u - hw + 0.1, u + hw - 0.1, 0.2, 0.52, 0.07) } }
+  const cellar = (w: Wall, us: number[], hw = 0.6, d = 0) => { if (detail) for (const u of us) { w.rect(white, u - hw, u + hw, 0.12, 0.6, d + 0.04); w.rect(win, u - hw + 0.1, u + hw - 0.1, 0.2, 0.52, d + 0.07) } }
   /** Downpipes. */
   const pipes = (w: Wall, us: number[], z0 = 0.1, z1 = E - 0.5) => { if (detail) for (const u of us) w.box(tile, u - 0.07, u + 0.07, z0, z1, 0, 0.16) }
 
+  /** A convex piece that stands free: front, back and edges. Its foot is on something and is left out. */
+  function free(m: Part, w: Wall, pts: XY[], d0: number, d1: number, lid = true) {
+    w.poly(m, pts, d1); face(m, pts.map(([u, z]) => w.at(u, z, d0)), [-w.n[0], -w.n[1], 0])
+    const low = Math.min(...pts.map((q) => q[1])) + 1e-6, um = pts.reduce((s, q) => s + q[0], 0) / pts.length, zm = pts.reduce((s, q) => s + q[1], 0) / pts.length
+    pts.forEach((q, i) => {
+      const r = pts[(i + 1) % pts.length], a = (q[0] + r[0]) / 2 - um, b = (q[1] + r[1]) / 2 - zm
+      if ((q[1] <= low && r[1] <= low) || (!lid && Math.abs(a) < 1e-6)) return
+      face(m, [w.at(...q, d0), w.at(...r, d0), w.at(...r, d1), w.at(...q, d1)], [w.t[0] * a, w.t[1] * a, b])
+    })
+  }
+  const freeBox = (m: Part, w: Wall, u0: number, u1: number, z0: number, z1: number, d0: number, d1: number, lid = true) => free(m, w, [[u0, z0], [u1, z0], [u1, z1], [u0, z1]], d0, d1, lid)
+
   function balustrade(w: Wall, u0: number, u1: number, z0: number, z1: number, step: number, d = 0, m_ = plaster) {
-    if (!detail) { w.box(m_, u0, u1, z0, z1, d - 0.36, d); return }
+    if (!detail) { freeBox(m_, w, u0, u1, z0, z1, d - 0.36, d); return }
     const th = 0.36, n = Math.max(1, Math.round((u1 - u0) / step)), k = (u1 - u0) / n
-    w.box(m_, u0, u1, z0, z0 + 0.16, d - th, d); w.box(m_, u0, u1, z1 - 0.16, z1, d - th - 0.05, d + 0.05)
-    for (let i = 0; i <= n; i++) w.box(m_, Math.max(u0, u0 + i * k - 0.32), Math.min(u1, u0 + i * k + 0.32), z0, z1, d - th - 0.04, d + 0.04)
+    freeBox(m_, w, u0, u1, z0, z0 + 0.16, d - th, d); freeBox(m_, w, u0, u1, z1 - 0.16, z1, d - th - 0.05, d + 0.05)
+    for (let i = 0; i <= n; i++) freeBox(m_, w, Math.max(u0, u0 + i * k - 0.32), Math.min(u1, u0 + i * k + 0.32), z0, z1 - 0.08, d - th - 0.04, d + 0.04, false)
     for (let i = 0; i < n; i++) {
       const a = u0 + i * k + 0.32, b = a + k - 0.64
       const m = Math.max(2, Math.round((b - a) / 0.42))
-      for (let j = 0; j < m; j++) { const c = a + ((j + 0.5) * (b - a)) / m; w.box(m_, c - 0.08, c + 0.08, z0 + 0.12, z1 - 0.12, d - 0.27, d - 0.1) }
+      for (let j = 0; j < m; j++) { const c = a + ((j + 0.5) * (b - a)) / m; freeBox(m_, w, c - 0.08, c + 0.08, z0 + 0.12, z1 - 0.12, d - 0.27, d - 0.1, false) }
     }
   }
   const urn = (x: number, y: number, z: number) => turned(plaster, x, y, detail ? [[z, 0.26], [z + 0.2, 0.14], [z + 0.45, 0.32], [z + 0.8, 0.36], [z + 0.95, 0.2], [z + 1.15, 0.12], [z + 1.35, 0]] : [[z, 0.18], [z + 0.7, 0.34], [z + 1.3, 0]], detail ? 8 : 4)
   /** The royal arms with a crown and two seated figures. */
   function arms(w: Wall, u: number, z: number, d: number) {
     const p = w.at(u, z, d - 0.25)
-    w.solid(plaster, [[u - 1.6, z], [u + 1.6, z], [u + 1.0, z + 0.5], [u - 1.0, z + 0.5]], d - 0.5, d)
-    w.solid(plaster, [[u - 0.6, z + 0.4], [u + 0.6, z + 0.4], [u + 0.72, z + 1.1], [u + 0.4, z + 1.6], [u - 0.4, z + 1.6], [u - 0.72, z + 1.1]], d - 0.45, d + 0.05)
+    free(plaster, w, [[u - 1.6, z], [u + 1.6, z], [u + 1.0, z + 0.5], [u - 1.0, z + 0.5]], d - 0.5, d)
+    free(plaster, w, [[u - 0.6, z + 0.4], [u + 0.6, z + 0.4], [u + 0.72, z + 1.1], [u + 0.4, z + 1.6], [u - 0.4, z + 1.6], [u - 0.72, z + 1.1]], d - 0.45, d + 0.05)
     turned(plaster, p[0], p[1], [[z + 1.55, 0.3], [z + 1.75, 0.36], [z + 1.98, 0.12], [z + 2.1, 0]], 6)
     if (detail) for (const s of [-1, 1]) { const q = w.at(u + s * 1.02, z, d - 0.25); figure(plaster, q[0], q[1], z + 0.3, 1.25) }
   }
@@ -188,15 +200,16 @@ function build(detail: boolean) {
   function dormer(x: number, y: number, z: number, n: XY, m = copper) {
     const t: XY = [-n[1], n[0]], c: XY = [x + n[0] * 0.55, y + n[1] * 0.55]
     const w = new Wall([c[0] - t[0] * 0.62, c[1] - t[1] * 0.62], [c[0] + t[0] * 0.62, c[1] + t[1] * 0.62])
-    if (!detail) { w.box(m, 0, 1.24, z - 0.6, z + 0.75, -1.7, 0); w.rect(win, 0.2, 1.04, z - 0.4, z + 0.55, 0.03); return }
+    if (!detail) { w.box(m, 0, 1.24, z - 0.6, z + 0.75, -1.7, 0); w.rect(win, 0.2, 1.04, z - 0.4, z + 0.55, 0.05); return }
     w.solid(m, [[0, z - 0.6], [1.24, z - 0.6], [1.24, z + 0.62], [0.95, z + 0.78], [0.62, z + 0.84], [0.29, z + 0.78], [0, z + 0.62]], -1.7, 0)
-    w.rect(white, 0.16, 1.08, z - 0.42, z + 0.6, 0.02); w.rect(win, 0.24, 0.58, z - 0.34, z + 0.52, 0.04); w.rect(win, 0.66, 1.0, z - 0.34, z + 0.52, 0.04)
+    w.rect(white, 0.16, 1.08, z - 0.42, z + 0.6, 0.03); w.rect(win, 0.24, 0.58, z - 0.34, z + 0.52, 0.06); w.rect(win, 0.66, 1.0, z - 0.34, z + 0.52, 0.06)
   }
   const chimney = (x: number, y: number, z0: number, z1: number, hx: number, hy: number, m = plaster) => {
     prism(m, rectRing(x - hx, y - hy, x + hx, y + hy), z0, z1)
     if (detail) prism(m, rectRing(x - hx - 0.08, y - hy - 0.08, x + hx + 0.08, y + hy + 0.08), z1 - 0.3, z1 - 0.12)
   }
-  const column = (x: number, y: number) => turned(plaster, x, y, detail ? [[F, 0.36], [2.0, 0.35], [3.62, 0.3], [3.72, 0.4], [3.84, 0.44], [3.96, 0.44]] : [[F, 0.37], [3.96, 0.32]], detail ? 8 : 4, detail)
+  /** Up to the soffit: that of a wing at S - 0.1 (in the detail model its architrave hides the gap), of the open colonnade at 4. */
+  const column = (x: number, y: number, top = S - 0.1) => turned(plaster, x, y, detail ? [[F, 0.36], [2.0, 0.35], [3.62, 0.3], [3.72, 0.4], [3.84, 0.44], [4, 0.44]] : [[F, 0.37], [top, 0.32]], detail ? 8 : 4, detail)
 
   // ---------------------------------------------------------------- the Prince's Mansion, 1743-44
   // South wing: brick to the canal and the court, plaster along Ny Vestergade.
@@ -207,22 +220,22 @@ function build(detail: boolean) {
   const mh = wing([[58.24, -38.7], [58.24, 12], [44.1, 12], [44.1, -38.7]], [51.2, -38.7], [51.2, 12], 12.0, 18.3, [brick, brick, plaster, plaster])
   // North wing, and the corner house on the canal and Stormgade.
   const nw = wing([[44, 7.6], [80, 7.6], [80, 16.6], [44, 16.6]], [44, 13.4], [80, 14], E, 18.2, [brick, brick, plaster, plaster])
-  const nc = wing([[85.8, 7.6], [85.7, 37.1], [74.3, 36.85], [74.3, 7.6]], [80, 13.8], [80, 32], E, 18.4, [plaster, plaster, plaster, brick], [[85.8, 7.6], [85.8, 27.4], [74.3, 27.4], [74.3, 7.6]])
+  const nc = wing([[85.8, 7.6], [85.7, 37.1], [74.3, 36.85], [74.3, 7.6]], [80, 13.8], [80, 32], E, 18.4, [plaster, plaster, plaster, brick], [[85.8, 7.6], [85.8, 27.4], [74.3, 27.4], [74.3, 7.6]], 3)
   const sg = wing([[50, 26.9], [80, 27], [80, 36.98], [50, 36.36]], [54.6, 31.8], [80, 32], E, 18.2, [plaster, plaster, plaster, plaster], [[50, 26.9], [81.8, 27], [81.8, 33.5], [50, 32.9]])
 
   // Canal front of the three-bay pavilion and of the corner house. u runs north.
   const canal = new Wall([85.8, -44.2], [85.8, 37.1]), cu = (y: number) => y + 44.2
   const PAV = [-41.75, -39.1, -36.4], N1 = [9.98, 12.6, 15.2], N2 = [19.15, 21.5, 23.75, 26.05], N3 = [29.9, 32.3, 34.7]
   for (const [ys, fr] of [[PAV, 0.24], [N1, 0.2], [N2, 0.16], [N3, 0.18]] as [number[], number][]) {
-    const us = ys.map(cu)
-    row(canal, us, 0.76, TOP, { frame: fr }); row(canal, us, 0.76, MID, { frame: fr })
-    if (ys !== N3) { row(canal, us, 0.78, GF, { frame: fr, head: 0.24 }); cellar(canal, us) }
-    if (detail && ys !== N2) for (const u of us) canal.box(ys === N3 ? plaster : brick, u - 0.95, u + 0.95, 8.75, 9.7, 0, 0.06)
+    const us = ys.map(cu), d = ys === N1 ? 0.05 : 0 // N1 stands in a brick facing
+    row(canal, us, 0.76, TOP, { frame: fr, d }); row(canal, us, 0.76, MID, { frame: fr, d })
+    if (ys !== N3) { row(canal, us, 0.78, GF, { frame: fr, head: 0.24, d }); cellar(canal, us, 0.6, d) }
+    if (detail && ys !== N2) for (const u of us) canal.box(ys === N3 ? plaster : brick, u - 0.95, u + 0.95, 8.75, 9.7, d, d + 0.06)
   }
   // The north house's first three bays are brick, the rest plaster.
-  canal.rect(brick, cu(7.6), cu(17.87), F, S - 0.17, 0.02); canal.rect(brick, cu(7.6), cu(17.87), S + 0.14, E - 0.62, 0.02)
+  canal.rect(brick, cu(7.6), cu(17.87), F, S - 0.1, 0.05); canal.rect(brick, cu(7.6), cu(17.87), S + 0.09, E - 0.57, 0.05)
   pipes(canal, [cu(17.87), cu(27.4)]); 
-  if (detail) for (const [a, b] of [[-44.2, -43.3], [-34.9, -33.97], [7.6, 8.6]]) for (const z of seq(9, 0.7, 0.42)) canal.box(brick, cu(a), cu(b), z, z + 0.34, 0, 0.06)
+  if (detail) for (const [a, b] of [[-44.2, -43.3], [-34.9, -33.97], [7.6, 8.6]]) for (const z of seq(a > 0 ? 8 : 9, 0.7, 0.42)) canal.box(brick, cu(a), cu(b), z, z + 0.34, a > 0 ? 0.05 : 0, a > 0 ? 0.11 : 0.06)
   // Loggia at the corner of Stormgade: a pier at each end and two columns.
   for (const [a, b] of [[27.4, 28.5], [35.7, 37.1]]) prism(plaster, rectRing(84.5, a, 85.76, b), F, S - 0.1)
   for (const y of [30.9, 33.3]) column(85.2, y)
@@ -237,7 +250,7 @@ function build(detail: boolean) {
   const OUT = [-32.75, -30.35, -27.95, -25.6, -23.15], IN = [-19.35, -16.1]
   const all = (l: number[]) => [...l, ...l.map((y) => 2 * MIDY - y)]
   front.box(brick, fy(-21.85), fy(-4.1), F, 4.6, 0, 0.3)
-  profile(plaster, gateRing, [[4.5, 0], [4.62, 0.2], [4.85, 0.42], [4.9, 0.42], [4.9, 0]])
+  profile(plaster, gateRing, [[4.5, 0], [4.62, 0.2], [4.85, 0.42], [4.9, 0.42], [4.9, 0]], true) // closed, for the gutter behind the balustrade shows
   front.box(plaster, fy(-21.95), fy(-4.0), 4.5, 4.9, 0.3, 0.7)
   row(front, all(OUT).map(fy), 0.76, [1.55, 3.92], { head: 0.24 }); cellar(front, all(OUT).map(fy))
   row(front, all(IN).map(fy), 0.74, [1.58, 4.0], { frame: 0.24, head: 0.26, d: 0.3 })
@@ -246,17 +259,17 @@ function build(detail: boolean) {
   // The gate, black doors in a stone frame, on both sides.
   for (const [w, u, d] of [[front, fy(MIDY), 0.3], [back, by(MIDY), 0]] as [Wall, number, number][]) {
     const g = (hw: number, top: number): XY[] => { const R = (hw * hw + 0.36) / 1.2, a = (Math.asin(hw / R) * 180) / Math.PI; return [[u - hw, F], [u + hw, F], ...arc(u, top - R, R, 90 - a, 90 + a, detail ? 8 : 4)] }
-    w.solid(plaster, g(1.78, 4.12), d, d + 0.16); w.poly(tile, g(1.42, 3.8), d + 0.18)
+    w.solid(plaster, g(1.78, 4.12), d, d + 0.16); w.poly(tile, g(1.42, 3.8), d + (detail ? 0.2 : 0.21))
     if (detail) {
       w.box(plaster, u - 0.95, u + 0.95, 4.0, 4.5, d, d + 0.2)
-      if (w === front) for (const s of [-1, 1]) for (const z of seq(6, 0.1, 0.5)) for (const x of [0.12, 0.76]) w.box(tile, s > 0 ? u + x : u - x - 0.5, s > 0 ? u + x + 0.5 : u - x, z, z + 0.4, d + 0.18, d + 0.24)
+      if (w === front) for (const s of [-1, 1]) for (const z of seq(6, 0.1, 0.5)) for (const x of [0.12, 0.76]) w.box(tile, s > 0 ? u + x : u - x - 0.5, s > 0 ? u + x + 0.5 : u - x, z, z + 0.4, d + 0.2, d + 0.26)
     }
-    w.box(plaster, u - 1.85, u + 1.85, 4.9, 5.95, d - 0.4, d + 0.12)
+    freeBox(plaster, w, u - 1.85, u + 1.85, 4.9, 5.95, d - 0.4, d + 0.12)
     arms(w, u, 5.95, d)
   }
-  balustrade(front, 0, fy(-21.85), 4.9, 5.8, 2.6, 0.05); balustrade(front, fy(-21.85), fy(MIDY) - 1.85, 4.9, 5.8, 3.0, 0.35)
-  balustrade(front, fy(MIDY) + 1.85, fy(-4.05), 4.9, 5.8, 3.0, 0.35); balustrade(front, fy(-4.05), front.L, 4.9, 5.8, 2.6, 0.05)
-  balustrade(back, 0, by(MIDY) - 1.85, 4.9, 5.8, 2.6, 0.05); balustrade(back, by(MIDY) + 1.85, back.L, 4.9, 5.8, 2.6, 0.05)
+  balustrade(front, 0.25, fy(-21.85), 4.9, 5.8, 2.6, 0.05); balustrade(front, fy(-21.85), fy(MIDY) - 1.85, 4.9, 5.8, 3.0, 0.35)
+  balustrade(front, fy(MIDY) + 1.85, fy(-4.05), 4.9, 5.8, 3.0, 0.35); balustrade(front, fy(-4.05), front.L - 0.31, 4.9, 5.8, 2.6, 0.05)
+  balustrade(back, 0.31, by(MIDY) - 1.85, 4.9, 5.8, 2.6, 0.05); balustrade(back, by(MIDY) + 1.85, back.L - 0.25, 4.9, 5.8, 2.6, 0.05)
   for (const y of [-20.2, -17.3, -8.5, -5.5]) figure(plaster, 85.88, y, 5.8, 1.75, detail)
   for (const y of [-31.6, -29.0, -26.4, -23.9]) for (const q of [y, 2 * MIDY - y]) urn(85.62, q, 5.8)
   // Its copper roof, with standing seams.
@@ -275,12 +288,12 @@ function build(detail: boolean) {
   cellar(court, sides.map(mu), 0.5)
   for (const y of C5) window(court, mu(y), 0.8, 6.1, 9.9, { frame: 0.2, head: 0.72, d: 0.45 })
   for (const y of C5) if (y !== C5[2]) window(court, mu(y), 0.75, 1.8, 4.1, { frame: 0.15, d: 0.45 })
-  court.box(plaster, mu(-14.3), mu(-11.7), F, 3.6, 0.45, 0.65); court.rect(tile, mu(-13.75), mu(-12.25), F, 3.1, 0.67); court.box(plaster, mu(-14.6), mu(-11.4), 3.6, 3.85, 0.45, 0.95)
+  court.box(plaster, mu(-14.3), mu(-11.7), F, 3.6, 0.45, 0.65); court.rect(tile, mu(-13.75), mu(-12.25), F, 3.1, 0.7); court.box(plaster, mu(-14.6), mu(-11.4), 3.6, 3.85, 0.45, 0.95)
   court.box(plaster, mu(-21.7), mu(-4.25), S - 0.15, S + 0.12, 0.45, 0.58)
   {
     const a = mu(-22.0), b = mu(-3.95), c = (a + b) / 2
     court.box(plaster, a, b, 11.95, 12.35, 0, 0.8)
-    court.poly(plaster, [[a + 0.5, 12.35], [b - 0.5, 12.35], [c, 15.65]], 0.5)
+    court.poly(plaster, [[a, 12.35], [b, 12.35], [c, 15.75]], 0.5)
     for (const [m, n] of [[[a, 12.35], [c, 16]], [[c, 16], [b, 12.35]]] as [XY, XY][]) {
       court.solid(plaster, [[m[0], m[1]], [n[0], n[1]], [n[0], n[1] - 0.42], [m[0], m[1] - 0.05]], 0.45, 0.8)
       const s = m[0] < c - 1 ? -1 : 1 // copper over the pediment, running back into the tiles
@@ -320,10 +333,10 @@ function build(detail: boolean) {
     const u = nv.L - q, up_ = q > 39.7 ? 0.25 : 0
     window(nv, u, 0.6, 9.95 + up_, 11.6 + up_, { sill: true }); window(nv, u, 0.6, MID[0] + up_, MID[1] + up_, { sill: true })
     if (k !== 11) window(nv, u, 0.6, GF[0], GF[1], { sill: true })
-    else { nv.solid(plaster, [[u - 1.25, F], [u + 1.25, F], ...arc(u, 2.75, 1.25, 0, 180, detail ? 8 : 5)], 0, 0.12); nv.poly(tile, [[u - 0.98, F], [u + 0.98, F], ...arc(u, 2.7, 0.98, 0, 180, detail ? 8 : 5)], 0.14) }
+    else { nv.solid(plaster, [[u - 1.25, F], [u + 1.25, F], ...arc(u, 2.75, 1.25, 0, 180, detail ? 8 : 5)], 0, 0.12); nv.poly(tile, [[u - 0.98, F], [u + 0.98, F], ...arc(u, 2.7, 0.98, 0, 180, detail ? 8 : 5)], 0.17) }
   })
   if (detail) cellar(nv, NV.filter((_, k) => k !== 11).map((q) => nv.L - q), 0.42)
-  nv.rect(brick, nv.L - 0.75, nv.L, F, E - 0.62, 0.03)
+  nv.rect(brick, nv.L - 0.75, nv.L, F, E - 0.62, 0.05)
   pipes(nv, [1.1, 18.4, 35.6, 53, 74, 95.6].map((q) => nv.L - q))
   for (const x of [38.1, 29.2, 20.3, 11.4, 2.6]) dormer(x, -41.0, 14.6, [0, -1])
   // The fire wall between the two parts of the wing.
@@ -341,7 +354,7 @@ function build(detail: boolean) {
   // Vester Voldgade, askew to the rest, and Stormgade over its long colonnade.
   const SWc: XY = [-72.7, -42.0], NWc: XY = [-93.6, 33.4], dv: XY = [-0.2671, 0.9637], iv: XY = [0.9637, 0.2671]
   const on = (o: XY, a: number, b: number): XY => [o[0] + dv[0] * a + iv[0] * b, o[1] + dv[1] * a + iv[1] * b]
-  const vv = wing([on(SWc, -4.45, 15), on(NWc, -3.8, 15), NWc, SWc], on(SWc, 5.5, 7.5), on(NWc, -9.4, 7.5), W, R, [plaster, plaster, plaster, plaster], [on(SWc, -4.45, 15), on(NWc, -7.2, 15), on(NWc, -3.4, 0), SWc])
+  const vv = wing([on(SWc, -4.45, 15), on(NWc, -3.95, 15), NWc, SWc], on(SWc, 5.5, 7.5), on(NWc, -9.4, 7.5), W, R, [plaster, plaster, plaster, plaster], [on(SWc, -4.45, 15), on(NWc, -7.2, 15), on(NWc, -3.4, 0), SWc])
   const EX = -2.5, sy = (x: number) => 33.4 + (x + 93.6) * 0.02064
   const sgw = wing([on(NWc, -15.4, 0), [EX, 20.4], [EX, sy(EX)], NWc], [-83.3, 26.1], [EX - 7.6, 27.8], W, R, [plaster, plaster, plaster, plaster], [on(NWc, -15.4, 0), [EX, 20.4], [EX, sy(EX) - 3.4], on(NWc, -3.5, 0)])
 
@@ -359,10 +372,10 @@ function build(detail: boolean) {
   const tr = new Wall([50, 36.36], [EX, sy(EX)]), TN = 21, tp = tr.L / TN
   {
     const c = (d: number, u: number): XY => { const p = tr.at(u, 0, d); return [p[0], p[1]] }
-    const beam = [c(-3.4, 0), c(0, 0), c(0, tr.L), c(-3.4, tr.L)].reverse()
+    const beam = [c(-3.4, 0), c(0, 0), c(0, tr.L), c(-3.4, tr.L)]
     prism(plaster, beam, S - 0.45, 5.0); face(plaster, up(beam, S - 0.45), [0, 0, -1])
-    tr.rect(plaster, 0, tr.L, F, S - 0.45, -3.4); tr.box(plaster, 0, tr.L, S - 0.1, S + 0.1, 0, 0.18)
-    for (let i = 1; i < TN; i++) column(...c(-0.45, i * tp))
+    tr.rect(plaster, 0, tr.L, F, S - 0.45, -3.3); face(plaster, [tr.at(0, F, -3.4), tr.at(tr.L, F, -3.4), tr.at(tr.L, S - 0.45, -3.4), tr.at(0, S - 0.45, -3.4)], [-tr.n[0], -tr.n[1], 0]); tr.box(plaster, 0, tr.L, S - 0.1, S + 0.1, 0, 0.18)
+    for (let i = 1; i < TN; i++) column(...c(-0.45, i * tp), 4)
     balustrade(tr, 0, tr.L, 5.0, 5.95, tp * 2, 0)
   }
   // The gable end over it.
@@ -379,8 +392,8 @@ function build(detail: boolean) {
     if (i > 0 && i !== 15) { window(vf, u, 0.64, GF2[0], GF2[1], { sill: true }); if (detail) cellar(vf, [u], 0.45) }
   }
   { const c = vf.L / 2
-    vf.box(plaster, c - 1.6, c + 1.6, F, 4.2, 0, 0.18); vf.rect(tile, c - 0.95, c + 0.95, F, 3.5, 0.2)
-    balustrade(vf, c - 4.7, c + 4.7, W, W + 1.4, 9.4, 0.3, white); vf.box(white, c - 4.7, c + 4.7, W, W + 1.4, 0, 0.2)
+    vf.box(plaster, c - 1.6, c + 1.6, F, 4.2, 0, 0.18); vf.rect(tile, c - 0.95, c + 0.95, F, 3.5, 0.23)
+    balustrade(vf, c - 4.7, c + 4.7, W, W + 1.4, 9.4, 0.3, white); freeBox(white, vf, c - 4.7, c + 4.7, W, W + 1.4, 0, 0.2)
     pipes(vf, [3, 8, 13, 18, 23, 28].map((k) => 1.2 + k * VP), 0.1, W - 0.5) }
 
   // Ny Vestergade, western block.
@@ -404,7 +417,7 @@ function build(detail: boolean) {
       bk.box(plaster, u - 0.95, u + 0.95, 8.85, 9.1, 0, 0.35); bk.solid(plaster, [[u - 0.7, 9.1], [u + 0.7, 9.1], [u + 0.3, 9.7], [u, 9.9], [u - 0.3, 9.7]], 0, 0.22); bk.box(plaster, u - 0.9, u + 0.9, 5.5, 5.8, 0, 0.3)
     }
   }
-  bk.solid(plaster, [[bc - 1.25, F], [bc + 1.25, F], ...arc(bc, 2.65, 1.25, 0, 180, detail ? 10 : 6)], 0, 0.1); bk.poly(tile, [[bc - 1.02, F], [bc + 1.02, F], ...arc(bc, 2.6, 1.02, 0, 180, detail ? 10 : 6)], 0.12)
+  bk.solid(plaster, [[bc - 1.25, F], [bc + 1.25, F], ...arc(bc, 2.65, 1.25, 0, 180, detail ? 10 : 6)], 0, 0.1); bk.poly(tile, [[bc - 1.02, F], [bc + 1.02, F], ...arc(bc, 2.6, 1.02, 0, 180, detail ? 10 : 6)], 0.15)
   { const RR = 5.2, a = (Math.asin(2.95 / RR) * 180) / Math.PI, top = W + 1.65
     bk.solid(plaster, [[bc - 2.95, W - 0.1], [bc + 2.95, W - 0.1], ...arc(bc, top - RR, RR, 90 - a, 90 + a, detail ? 10 : 6)], -1.6, 0.5)
     if (detail) bk.solid(white, arc(bc, W + 0.75, 0.42, 0, 324, 9), 0.5, 0.58) }
