@@ -336,6 +336,9 @@ class Cloud:
 def surfaces(returns):
     """The surfaces the returns at a place show: (height, returns, whether the survey calls it ground or water)."""
     out = []
+    # Water under a bridge that was down for rebuilding is not its deck.
+    if len(returns):
+        returns = returns[returns[:, 1] != 9]
     if len(returns) < LEAST:
         return out
     r = returns[np.argsort(returns[:, 0])]
