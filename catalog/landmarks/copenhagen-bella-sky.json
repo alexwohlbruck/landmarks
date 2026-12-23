@@ -1,0 +1,20 @@
+{
+  "id": "copenhagen-bella-sky",
+  "name": "AC Hotel Bella Sky",
+  "model": "copenhagen-bella-sky",
+  "place": "copenhagen",
+  "lng": 12.57826,
+  "lat": 55.63947,
+  "bearing": 14.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q545283",
+  "replaces": [
+    "way/178572487",
+    "way/178572488",
+    "way/179404267",
+    "way/445431611",
+    "way/445431613",
+    "way/1092646295"
+  ]
+}
