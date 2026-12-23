@@ -23,8 +23,8 @@
  *
  * ESTIMATED: the fourth hall (between the west and south-west wings; two part
  * views), how far the base stops short under each tip, the V columns under the
- * north-west, west and south-west tips (their number is seen, not their feet), the four flues'
- * place along the south wing, the solar panels' spacing, the depth of the
+ * north-west, west and south-west tips (their number is seen, not their feet), how far the
+ * four flues stand behind the south wing's tip (one photograph, of 2020), the solar panels' spacing, the depth of the
  * shutters, the podium's sloping east end.
  *
  * PLAIN BECAUSE NO PHOTO SHOWS THEM: the west wing's south side, the inner 30 m
@@ -123,6 +123,8 @@ const WINGS: { t: [number, number]; n: number; back: [number, number]; roots: [n
   { t: [43, 0], n: 3, back: [8, 8], roots: [42, 1] }, { t: [3, 4], n: 0, back: [0.2, 0.2], roots: [2, 5] }, { t: [8, 9], n: 2, back: [1.5, 4], roots: [6, 11] }, { t: [14, 15], n: 4, back: [2, 16], roots: [12, 18] },
   { t: [22, 23], n: 3, back: [8, 8], roots: [19, 25] }, { t: [28, 29], n: 2, back: [6, 6], roots: [26, 32] }, { t: [35, 36], n: 2, back: [12, 5], roots: [33, 37] }, { t: [39, 40], n: 2, back: [6, 6], roots: [38, 41] },
 ]
+/** Four slender flues on the south wing's roof, seen in one photograph only: on its sight lines, where their tops agree on one height. */
+const FLUES: XY[] = [[-6.8, -62.2], [-4.2, -58.95], [-1.4, -55.9], [1.4, -52.85]]
 /** Ground-floor glazing in the rust-red base: facade, from, to. */
 const GLAZED: [string, number, number][] = [['0-1', 9, 38], ['0-1', 41, 58], ['2-3', 2, 17], ['2-3', 31, 37.5], ['3-4', 1, 13], ['6-8', 10, 17.5], ['12-14', 46, 52], ['23-25', 14, 37], ['26-28', 20, 26], ['29-32', 7, 12], ['36-37', 6, 10], ['36-37', 13.5, 34], ['38-39', 3, 20], ['42-43', 4, 20]]
 
@@ -168,21 +170,22 @@ function build(detail: boolean) {
     else { rect(white, w, 0, w.L, Z0, F0 + 0.12); rect(white, w, 0, w.L, F0 + 5 * F - 0.12, TOP) }
     for (let k = 0; k < 5; k++) {
       const z0 = F0 + k * F + 0.12, z1 = F0 + (k + 1) * F - 0.12, zt = z1 - 0.82, R = 0.16
-      if (detail && k) { rect(white, w, 0, w.L, z0 - 0.24, z0); rect(grey, w, 0, w.L, z0 - 0.15, z0 - 0.09, 0.015) }
+      if (detail && k) { rect(white, w, 0, w.L, z0 - 0.24, z0); rect(grey, w, 0, w.L, z0 - 0.15, z0 - 0.09, 0.035) }
       let u = 0
       for (const [c, b] of lights(key, k)) {
         const a = Math.max(0.12, c - b / 2), e = Math.min(w.L - 0.12, c + b / 2)
         if (!detail) { rect(win, w, a, e, z0 + 0.05, z1 - 0.05, 0.05); continue }
         rect(white, w, u, a, z0, z1); u = e
-        rect(win, w, a, e, z0, zt, -R); rect(win, w, a, e, zt + 0.09, z1, -R); rect(white, w, a, e, zt, zt + 0.09, -R + 0.02)
+        rect(win, w, a, e, z0, z1, -R); rect(white, w, a, e, zt, zt + 0.09, -R + 0.04)
         const q = (p0: V3, p1: V3, p2: V3, p3: V3, out: V3) => face(white, [p0, p1, p2, p3], out), t: V3 = [-w.n[1], w.n[0], 0]
         q(w.at(a, z0), w.at(a, z1), w.at(a, z1, -R), w.at(a, z0, -R), t); q(w.at(e, z0), w.at(e, z1), w.at(e, z1, -R), w.at(e, z0, -R), [-t[0], -t[1], 0])
-        q(w.at(a, z1), w.at(e, z1), w.at(e, z1, -R), w.at(a, z1, -R), [0, 0, -1])
+        q(w.at(a, z1), w.at(e, z1), w.at(e, z1, -R), w.at(a, z1, -R), [0, 0, -1]); q(w.at(a, z0), w.at(e, z0), w.at(e, z0, -R), w.at(a, z0, -R), [0, 0, 1])
         // the opened shutter, folded back beside the window
         for (const [s, o] of [[e, 0.4]]) {
           if (s + o < 0.05 || s + o > w.L - 0.05) continue
           face(white, [w.at(s, z0), w.at(s, z1), w.at(s + o * 0.3, z1, 0.24), w.at(s + o * 0.3, z0, 0.24)], o < 0 ? t : [-t[0], -t[1], 0])
           face(white, [w.at(s + o, z0), w.at(s + o, z1), w.at(s + o * 0.3, z1, 0.24), w.at(s + o * 0.3, z0, 0.24)], w.n)
+          for (const [z, d] of [[z0, -1], [z1, 1]]) face(white, [w.at(s, z), w.at(s + o, z), w.at(s + o * 0.3, z, 0.24)], [0, 0, d])
         }
       }
       if (detail) rect(white, w, u, w.L, z0, z1)
@@ -203,14 +206,17 @@ function build(detail: boolean) {
       const p0 = mix(mix(C[a], C[b], k), mix(C[d], C[c], k), inset), p1 = mix(mix(C[a], C[b], k), mix(C[d], C[c], k), 1 - inset), q0 = mix(mix(C[a], C[b], k1), mix(C[d], C[c], k1), inset), q1 = mix(mix(C[a], C[b], k1), mix(C[d], C[c], k1), 1 - inset)
       const south = dir[1] < 0, [lo0, lo1, hi0, hi1] = south ? [q0, q1, p0, p1] : [p0, p1, q0, q1]
       face(solar, [[...lo0, z], [...lo1, z], [...hi1, z + 0.55], [...hi0, z + 0.55]], [0, 0, 1])
-      face(solar, [[...hi0, z - 0.4], [...hi1, z - 0.4], [...hi1, z + 0.55], [...hi0, z + 0.55]], [hi0[0] - lo0[0], hi0[1] - lo0[1], 0])
-      if (detail) for (const [l, h] of [[lo0, hi0], [lo1, hi1]]) face(solar, [[...l, z], [...h, z + 0.55], [...h, z - 0.4]], h === hi0 ? [p0[0] - p1[0], p0[1] - p1[1], 0] : [p1[0] - p0[0], p1[1] - p0[1], 0])
+      // a closed wedge standing on the roof
+      const foot = TOP - (detail ? 0.3 : 0.05), away = (a: XY, b: XY): V3 => [a[0] - b[0], a[1] - b[1], 0]
+      face(solar, [[...hi0, foot], [...hi1, foot], [...hi1, z + 0.55], [...hi0, z + 0.55]], away(hi0, lo0))
+      face(solar, [[...lo0, foot], [...lo1, foot], [...lo1, z], [...lo0, z]], away(lo0, hi0))
+      face(solar, [[...lo0, foot], [...hi0, foot], [...hi0, z + 0.55], [...lo0, z]], away(lo0, lo1)); face(solar, [[...lo1, foot], [...hi1, foot], [...hi1, z + 0.55], [...lo1, z]], away(lo1, lo0))
     }
   }
   const block = (p: Part, r: XY[], z0: number, z1: number) => { r.forEach((a, i) => { const b = r[(i + 1) % r.length]; face(p, [[...a, z0], [...b, z0], [...b, z1], [...a, z1]], [b[1] - a[1], a[0] - b[0], 0]) }); plan(p, r, z1) }
   const box = (x: number, y: number, a: number, b: number): XY[] => [[x - a, y - b], [x + a, y - b], [x + a, y + b], [x - a, y + b]]
   block(grey, box(-2.1, -21.1, 2.1, 2), TOP - 0.3, 28.3)
-  for (const y of [-62.7, -58.7, -55.5, -51.8]) block(grey, box(-3, y, 0.3, 0.3), TOP - 0.3, 27)
+  for (const [x, y] of FLUES) block(grey, box(x, y, 0.2, 0.2), TOP - 0.3, 26.8)
 
   // ---- the ground floor: rust-red steel, set back, cut away under the wing tips
   const D = 1.3, base = Object.fromEntries(grow(RING, -D).map((p, i) => [IDS[i], p])) as Record<number, XY>, bent = { ...base }
@@ -221,7 +227,11 @@ function build(detail: boolean) {
     face(win, [w.at(u0 + lean * 0.2, z0, d), w.at(u1 + lean, z0, d), w.at(u1, z1, d), w.at(u0, z1, d)], w.n)
     if (detail) { const n = Math.max(2, Math.round((u1 - u0) / 1.9)); for (let i = 1; i < n; i++) { const u = u0 + ((u1 - u0) * i) / n; rect(grey, w, u - 0.05, u + 0.05, z0, z1, d + 0.03) } }
   }
-  for (const [key, a, b] of GLAZED) { const [i, j] = key.split('-').map(Number); strip(wallOf(C[i], C[j]), a, b, 0.25, 3.7, -D + 0.05) }
+  for (const [key, a, b] of GLAZED) { const [i, j] = key.split('-').map(Number); 
+    // the glass ends where the base stops short under a tip
+    const w = wallOf(C[i], C[j]), on = (q: XY) => ((q[0] - C[i][0]) * (C[j][0] - C[i][0]) + (q[1] - C[i][1]) * (C[j][1] - C[i][1])) / w.L
+    strip(w, Math.max(a, on(bent[i]) + 0.3), Math.min(b, on(bent[j]) - 1.2), 0.25, 3.7, -D + 0.05)
+  }
   strip(wallOf(bent[14], bent[15]), 4, 26, 0.25, 3.7, 0.05); strip(wallOf(bent[22], bent[23]), 4, 12, 0.25, 3.7, 0.05); strip(wallOf(bent[39], bent[40]), 2, 11, 0.25, 3.7, 0.05)
 
   // ---- V columns
@@ -238,11 +248,14 @@ function build(detail: boolean) {
   }
 
   // ---- the glazed stair halls between the wings: a sloping rust-red roof over a glass front
+  const cheek = (a: XY, b: XY, za: number, zb: number) => { const w = wallOf(a, b); face(rust, [w.at(0, -FOOT), w.at(w.L, -FOOT), w.at(w.L, zb), w.at(0, za)], w.n) }
   /** ring: plan; first `n` edges are the outside front. */
   const hall = (front: V3[], back: V3[]) => {
     const all = [...front, ...back]
     const z = (x: number, y: number) => all.find((v) => v[0] === x && v[1] === y)![2]
     plan(roof, all.map((v) => [v[0], v[1]] as XY), z)
+    // its sides under the wings, where the base is set back and one can look in
+    for (const [a, b] of [[front[front.length - 1], back[0]], [back[back.length - 1], front[0]]]) cheek([a[0], a[1]], [b[0], b[1]], Math.min(Z0, a[2]), Math.min(Z0, b[2]))
     for (let i = 0; i < front.length - 1; i++) {
       const p = front[i], q = front[i + 1], w0 = wallOf([p[0], p[1]], [q[0], q[1]]), w = w0, zt = (u: number) => p[2] + ((q[2] - p[2]) * u) / w.L, B = 1
       face(rust, [w.at(0, -FOOT), w.at(w.L, -FOOT), w.at(w.L, q[2]), w.at(0, p[2])], w.n)
@@ -262,10 +275,11 @@ function build(detail: boolean) {
   // ---- terraces: the south deck beside its hall, and the podium in the north-east notch
   {
     const deck: XY[] = [[46.7, -2.6], [66.7, 13.33], [45.5, 5.88]], w = wallOf(deck[0], deck[1])
-    plan(roof, deck, 4.2); rect(rust, w, 0, w.L, -FOOT, 4.2); strip(w, 1, 19, 0.2, 3.1, 0.05)
+    plan(roof, deck, 4.2); rect(rust, w, 0, w.L, -FOOT, 4.2); cheek(deck[1], deck[2], Z0, Z0); strip(w, 1, 19, 0.2, 3.1, 0.05)
     const T1: XY = [94.8, 58.38], T2: XY = [89.6, 40], G1: XY = [99.4, 59.2], G2: XY = [101.9, 55], Z = 4.2
     const r: XY[] = [[29.7, 17], T2, T1, [56.7, 51.6], [52, 48.9], [28.4, 20.3]]
     plan(roof, r, Z)
+    cheek([29.7, 17], T2, Z0, Z0); cheek([52, 48.9], [28.4, 20.3], Z0, Z0)
     const f = wallOf(T1, [56.7, 51.6]); rect(rust, f, 0, f.L, -FOOT, Z); strip(f, 1, 17, 0.2, 3.1, 0.05)
     const g = wallOf([56.7, 51.6], [52, 48.9]); rect(rust, g, 0, g.L, -FOOT, Z)
     face(rust, [[...G1, 0], [...T1, 0], [...T1, Z]], [-0.17, 0.98, 0]); face(rust, [[...T2, 0], [...G2, 0], [...T2, Z]], [0.77, -0.63, 0])
