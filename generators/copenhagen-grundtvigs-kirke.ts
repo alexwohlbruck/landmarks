@@ -162,7 +162,10 @@ export function build(detail: boolean) {
       const b = ring[(i + 1) % ring.length]
       if (Math.abs(a[1] - b[1]) > 0.01 || a[1] < zmin || b[0] > a[0]) return
       const s = (a[0] + b[0]) / 2, w = a[0] - b[0]
-      if (detail) block(shade, f, s, w + 0.12, a[1] - 0.2, a[1] + 0.06, d0 - 0.08, d1 + 0.08, brick)
+      if (detail) {
+        block(shade, f, s, w + 0.12, a[1] - 0.2, a[1] + 0.06, d0 - 0.08, d1 + 0.08, brick)
+        poly(shade, { o: f.o, u: [-f.u[0], -f.u[1]], n: [-f.n[0], -f.n[1]] }, 0.08 - d0, rect(-s, w + 0.12, a[1] - 0.2, a[1] + 0.06))
+      }
       else if (w > 0.2) poly(shade, f, d1 + 0.04, rect(s, w, a[1] - 0.24, a[1]))
     })
   }
@@ -273,7 +276,7 @@ export function build(detail: boolean) {
     for (const q of [-1, 1]) {
       const A: V3 = [x0, 0, zr], B: V3 = [x1, 0, zr], C: V3 = [x1, q * ye, ze], D: V3 = [x0, q * ye, ze], E: V3 = [xe, q * YS, ZS], F: V3 = [xw, q * YS, ZS]
       const C2: V3 = [xe, C[1], ze + 0.35], D2: V3 = [xw, D[1], ze + 0.35]
-      if (q < 0) { tile.quad(A, D, C, B); tile.quad(D2, F, E, C2); tile.quad(D, C, C2, D2) } else { tile.quad(A, B, C, D); tile.quad(D2, C2, E, F); tile.quad(C, D, D2, C2) }
+      if (q < 0) { tile.quad(A, D, C, B); tile.quad(D2, F, E, C2); tile.quad(C, D, D2, C2) } else { tile.quad(A, B, C, D); tile.quad(D2, C2, E, F); tile.quad(D, C, C2, D2) }
       if (q < 0) brick.quad([xw, -YS, ZS - 0.35], [xe, -YS, ZS - 0.35], E, F); else brick.quad([xe, YS, ZS - 0.35], [xw, YS, ZS - 0.35], F, E)
     }
   }
@@ -385,6 +388,8 @@ export function build(detail: boolean) {
       const y = -0.1 + q * 10.0, f2 = q < 0 ? wall([xa, y], [xb, y], 0, 3.0) : wall([xb, y], [xa, y], 0, 3.0)
       for (const s of [-1.1, 0, 1.1]) { if (detail) poly(shade, f2, 0.03, round(s, 0.8, 1.25, 2.65, 6)); poly(win, f2, 0.06, round(s, 0.55, 1.4, 2.5, detail ? 6 : 4)) }
       plinth(f2, 0, 5)
+      // the gable's edge from behind, where it stands clear of this wall
+      { const g = face(-33.5, -0.1 + q * 10.15, 1, 0); poly(brick, g, 0, rect(0, 0.3, 0, 2.9)) }
       // tile-topped steps where the roof runs into the tower
       if (detail) for (let k = 0; k < 5; k++) {
         const yy = q * (6.7 + k * 0.85), zz = zr - ((Math.abs(yy) - 0.1) * (zr - ze)) / ye + 1.35
@@ -497,7 +502,7 @@ export function build(detail: boolean) {
         const x = bx + e * (HB - 0.05), z1 = 14.1
         const a: XY = [x, q * yi], c: XY = [x, q * y], fs = e * q < 0 ? wallOf(c, a) : wallOf(a, c)
         poly(brick, fs, 0, rect(0, y - yi, 0, z1))
-        plinth(fs, 0, y - yi)
+        if (detail) block(shade, fs, 0, y - yi + 0.1, 0, 0.75, 0, 0.11) // round the corner, clear of the gable and its buttress
         const V = (s: number, yy: number, z: number): V3 => [bx + s, q * yy, z]
         const yr = 5.4
         const Q = (p: V3, r: V3, t: V3, v: V3) => { const nz = (r[0] - p[0]) * (t[1] - p[1]) - (r[1] - p[1]) * (t[0] - p[0]); nz > 0 ? tile.quad(p, r, t, v) : tile.quad(p, v, t, r) }
