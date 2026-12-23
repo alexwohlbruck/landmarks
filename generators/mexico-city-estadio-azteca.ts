@@ -37,7 +37,7 @@
  *   (49 m) but not the ends (39 m here): the photo was followed.
  * - Published (es.wikipedia "Estadio Azteca"; Excélsior / ADN40 renovation
  *   coverage 2025–26): field 9.5 m below the street ("imposible bajar más
- *   allá de los 9.5 metros", the groundwater limit) → elevation −9.5;
+ *   allá de los 9.5 metros", the groundwater limit);
  *   steel roof of 1,200 t; capacity 87,000 after the renovation; new
  *   membrane façade on the upper ring with lighting (2026).
  * - Heights (estimated from photos; no lidar in Mexico, no published
@@ -53,11 +53,13 @@
  *   15 m, red at the ends and corners, dark along the sides (a07, b3, b5).
  *   Under the fascia the bare raking underside of the upper tier, then two
  *   dark strips for the open galleries (v14).
- * - Terrain: Mapterhorn has no z15 tiles here (tools/terrain.ts 404s), so
- *   the site could not be read; the Pedregal around the stadium is gently
- *   sloping. Elevation −9.5 (published field depth) puts the street-level
- *   parts on the street; the columns run on down into the moat round the
- *   stadium (visible in a07), hidden by the map below street level.
+ * - Terrain: Mapterhorn has only z12 here (z13 to z15 are 404, which
+ *   tools/terrain.ts check reads as 0 m: pass --zoom 12). It already holds the
+ *   bowl: 2,238 m at the field, 2,250 m on average round the stadium. The map
+ *   puts z = 0 on the lowest ground under the model, which is the field, so
+ *   elevation is 0. Corrected in December 2026: it was −9.5, which took the
+ *   published depth off a second time. The columns run on down into the moat
+ *   round the stadium (visible in a07), partly under the map's ground.
  * - Photos (Wikimedia Commons; EVIDENCE):
  *   a07 ProtoplasmaKid, "Vista aérea del Estadio Azteca - 2026 - 19.jpg",
  *     CC BY 4.0, 2026-05-14 (aerial from the east-south-east: plan, roof,
@@ -84,8 +86,8 @@
  *   solid A-section ribs), the access ramps between the columns, the moat
  *   and plaza, Calder's "Sol Rojo" (a separate sculpture), the pitch.
  * Doubts: all heights are photo-scaled (±3 m); the roof opening's
- *   length (photo vs OSM); the column count (68, ± 2). The lower
- *   tier's front rows lie under the map's street-level ground (known, left).
+ *   length (photo vs OSM); the column count (68, ± 2). The z12
+ *   ground is smeared and still covers part of the west stand's lower rows.
  *
  * THE DETAIL MODEL
  * State: the finished building of May–July 2026, without the World Cup's
@@ -109,11 +111,9 @@
  * Measured on v14 (bay = 11.7 m): underside beams z 42.4–44.4 and 36.2–38.4,
  *   promenade edge 24.9–26, dark parapet 22.8–24.9, gallery windows
  *   18.9–22.8, lower beam 11–13.4.
- * Compressed: the field lies 9.5 m under the street, but the map draws the
- *   street (z 9.8) over the whole plan. The bowl therefore starts just above
- *   it, at z 10.6, and the lower tier rises to 16.6 only (really about 0 to
- *   15); boxes and upper tier stand at their estimated heights.
- *   Outer wall, field wall and columns run on down to z 0, unseen.
+ * The lower tier stands at its estimated heights, z 2.2 to 16.6, as in the
+ *   low model. (Until the review of December 2026 it was squeezed into z 10.6
+ *   to 16.6, because the model stood 9.5 m too low; see Terrain.)
  * Estimated: row counts (about a third of the real rows), all depths under
  *   the roof, the roof deck's slope, the ramps away from the east front, the
  *   video walls' size, the tunnel on the north side only.
@@ -418,12 +418,13 @@ function buildDetail() {
   }
   const ends = TJ.findIndex((t) => Math.sin(t) * RF(t) > 50), half = M / 2
   const zones: [Part, number, number][] = [[dark, -ends, ends], [red, ends, half - ends], [dark, half - ends, half + ends], [red, half + ends, M - ends]]
-  const G = 10.6 // the field wall's top: the map draws the street (z 9.8) over the sunken field
-  const low1 = stepUp(0.03, G, 0.17, 12.5, 4), low2 = stepUp(0.19, 12.5, 0.32, 14.4, 4), low3 = stepUp(0.35, 15.2, 0.43, 16.6, 2)
+  const G = 2.2 // the field wall's top
+  const L1 = 7.4, L2 = 12.6, L3 = 13.4 // the walkways: back of the first and second block, foot of the third
+  const low1 = stepUp(0.03, G, 0.17, L1, 4), low2 = stepUp(0.19, L1, 0.32, L2, 4), low3 = stepUp(0.35, L3, 0.43, 16.6, 2)
   loftRing(TJ, [{ r: S(0), z: 0, part: concrete }, { r: S(0), z: G + 0.3, part: concrete }, { r: S(0.006), z: G + 0.3, part: concrete }, { r: S(0.006), z: G, part: concrete }, { r: S(0.03), z: G, part: null }])
-  for (const [p, a, b] of zones) { loftRing(TJ, rowsProf(low1, G, 0.19, p), true, [a, b]); loftRing(TJ, rowsProf(low2, 12.5, 0.32, p), true, [a, b]) }
-  loftRing(TJ, [{ r: S(0.32), z: 14.4, part: concrete }, { r: S(0.35), z: 14.4, part: concrete }, { r: S(0.35), z: 15.2, part: null }])
-  loftRing(TJ, rowsProf(low3, 15.2, 0.45, red))
+  for (const [p, a, b] of zones) { loftRing(TJ, rowsProf(low1, G, 0.19, p), true, [a, b]); loftRing(TJ, rowsProf(low2, L1, 0.32, p), true, [a, b]) }
+  loftRing(TJ, [{ r: S(0.32), z: L2, part: concrete }, { r: S(0.35), z: L2, part: concrete }, { r: S(0.35), z: L3, part: null }])
+  loftRing(TJ, rowsProf(low3, L3, 0.45, red))
   // Three floors of boxes, open to the field: dark glass at the back, plain dark ribbon boards on the slab fronts.
   const bx: Prof[] = [{ r: S(0.45), z: 16.6, part: concrete }, { r: S(0.45), z: 17.2, part: concrete }, { r: S(0.5), z: 17.2, part: win }]
   for (const z of [19.2, 22]) bx.push({ r: S(0.5), z, part: concrete }, { r: S(0.442), z, part: dark }, { r: S(0.442), z: z + 1, part: concrete }, { r: S(0.5), z: z + 1, part: win })
@@ -486,6 +487,7 @@ function buildDetail() {
     const q = [P(f - g, r.s + ds, r.z - 0.35), P(f + g, r.s + ds, r.z - 0.35), P(f + g, r.s + ds, z), P(f - g, r.s + ds, z)], u = [P(f - g, b, r.z - 0.03), P(f + g, b, r.z - 0.03)]
     const n0 = unit3(add3(y, [0, 0, 0.3])), n1: V3 = unit3(add3([0, 0, 1], y, 0.3))
     quad(white, q, y, [n0, n0, n1, n1]); quad(white, [q[3], q[2], u[1], u[0]], [0, 0, 1], [n1, n1, n1, n1])
+    if (r.z < L2) for (const [k, l, e] of [[3, 0, -1], [2, 1, 1]]) { const n: V3 = [-Math.sin(m) * e, Math.cos(m) * e, 0]; white.tri(q[k], u[l], [q[k][0], q[k][1], r.z - 0.03], undefined, undefined, undefined, [n, n, n]) } // its open ends, which show in the lower tier
   }
   const scatter = (rows: Row[], id: number, dens: number, ok: (j: number) => boolean) => rows.forEach((r, i) => { if (i === rows.length - 1) return; for (let j = 0; j < M; j++) for (let c = 0; c < 4; c++) if (ok(j) && hash(j + id * 200, i, c) < dens) spot(j, 0.2 + c * 0.17 + 0.09 * hash(j, i + id * 40, c + 7), r, rows[i + 1].s) })
   const isRed = (j: number) => (j >= ends && j < half - ends) || (j >= half + ends && j < M - ends)
@@ -494,8 +496,8 @@ function buildDetail() {
   scatter(up2.slice(0, 5), 5, 0.055, (j) => j < wA || j >= wB); scatter(up2.slice(5), 6, 0.055, () => true)
   // Tunnel mouth behind the north goal and the two video walls at the ends.
   for (const y of [1]) {
-    hexa(concrete, [[-4, 67.4 * y, 0], [4, 67.4 * y, 0], [4, 72 * y, 0], [-4, 72 * y, 0]], [[-4, 67.4 * y, 11.9], [4, 67.4 * y, 11.9], [4, 72 * y, 12.3], [-4, 72 * y, 12.3]])
-    quad(dark, [[-3.2, 67.3 * y, 9.7], [3.2, 67.3 * y, 9.7], [3.2, 67.3 * y, 11.5], [-3.2, 67.3 * y, 11.5]], [0, -y, 0])
+    hexa(concrete, [[-4, 67.4 * y, 0], [4, 67.4 * y, 0], [4, 72 * y, 0], [-4, 72 * y, 0]], [[-4, 67.4 * y, 5], [4, 67.4 * y, 5], [4, 72 * y, 5.6], [-4, 72 * y, 5.6]])
+    quad(dark, [[-3.2, 67.3 * y, 0.2], [3.2, 67.3 * y, 0.2], [3.2, 67.3 * y, 3.6], [-3.2, 67.3 * y, 3.6]], [0, -y, 0])
   }
   for (const y of [-1, 1]) {
     const bxz = (p: Part, x: number, y0: number, y1: number, z0: number, z1: number) => { const o: [number, number][] = [[-x, y0 * y], [x, y0 * y], [x, y1 * y], [-x, y1 * y]]; hexa(p, o.map(([a, b]): V3 => [a, b, z0]), o.map(([a, b]): V3 => [a, b, z1]), true) }
@@ -588,6 +590,6 @@ if (import.meta.main) {
   for (const { part, material } of fine) console.log(material.name.padEnd(18), part.triangles)
   const glb = writeGlb('Estadio Azteca', fine, { frame: 'Y up, -Z north, +X east; metres; ground anchor', anchor: ANCHOR, bearing: BEARING })
   console.log(`detail: ${triangles} triangles, ${glb.length} bytes`)
-  if (triangles > 40_000 || glb.length > 1_460_000) throw new Error('detail budget exceeded')
+  if (triangles > 40_000 || glb.length > 1_500_000) throw new Error('detail budget exceeded')
   await Bun.write(new URL('../models/mexico-city-estadio-azteca.detail.glb', import.meta.url).pathname, glb)
 }

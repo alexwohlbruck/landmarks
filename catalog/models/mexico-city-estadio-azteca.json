@@ -157,6 +157,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Panorama_Estadio_Azteca_Sur.png",
       "author": "Selección Nacional de México",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Mapterhorn terrain, z12 (Copernicus DEM GLO-30)",
+      "url": "https://mapterhorn.com/attribution/",
+      "author": "DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+      "license": "Copernicus full, free and open licence"
+    },
+    {
+      "title": "OpenStreetMap way/4758704, relation/8774593, way/630629268, relation/9715516 and 1 more, named in the generator",
+      "url": "https://www.openstreetmap.org/way/4758704",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/mexico-city-estadio-azteca.glb",
