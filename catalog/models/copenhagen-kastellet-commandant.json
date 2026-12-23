@@ -1,0 +1,111 @@
+{
+  "id": "copenhagen-kastellet-commandant",
+  "file": "models/copenhagen-kastellet-commandant.glb",
+  "detail": "models/copenhagen-kastellet-commandant.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-kastellet-commandant.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "baroque",
+    "military",
+    "house"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kopenhagen (DK), Kastell von Kopenhagen, Kommandantgården -- 2017 -- 1757",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Kastell_von_Kopenhagen,_Kommandantg%C3%A5rden_--_2017_--_1757.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kopenhagen (DK), Kastell von Kopenhagen, Kommandantgården -- 2017 -- 1594",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Kastell_von_Kopenhagen,_Kommandantg%C3%A5rden_--_2017_--_1594.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kastellet Kommandantboligen Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Kastellet_Kommandantboligen_Copenhagen.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kastellet bag Kommandantgården, Copenhagen 275",
+      "url": "https://commons.wikimedia.org/wiki/File:Kastellet_bag_Kommandantg%C3%A5rden,_Copenhagen_275.jpg",
+      "author": "Albertyanks - Albert Jankowski",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kommandantgården October 2017 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kommandantg%C3%A5rden_October_2017_01.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kommandantgården October 2017 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Kommandantg%C3%A5rden_October_2017_02.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kommandantgården October 2017 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Kommandantg%C3%A5rden_October_2017_03.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kommandantgården, Kastellet buildings",
+      "url": "https://commons.wikimedia.org/wiki/File:Kommandantg%C3%A5rden,_Kastellet_buildings.jpg",
+      "author": "Christine und Hagen Graf from Fitou, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Citadellet - Kommandantur",
+      "url": "https://commons.wikimedia.org/wiki/File:Citadellet_-_Kommandantur.jpg",
+      "author": "Wolfgang Sauber",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kastellet Kommandantboligen Copenhagen - DSC07236",
+      "url": "https://commons.wikimedia.org/wiki/File:Kastellet_Kommandantboligen_Copenhagen_-_DSC07236.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Kommandantgården, Kastellet - (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kommandantg%C3%A5rden,_Kastellet_-_(4).jpg",
+      "author": "krysi@",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "RK 2508 2160546 Kopenhagen Kastell",
+      "url": "https://commons.wikimedia.org/wiki/File:RK_2508_2160546_Kopenhagen_Kastell.jpg",
+      "author": "Reinhard Kraasch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kastellet aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Kastellet_aerial.jpg",
+      "author": "CucombreLibre",
+      "license": "CC BY 2.0"
+    }
+  ]
+}
