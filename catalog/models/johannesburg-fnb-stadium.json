@@ -23,6 +23,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -55,8 +67,46 @@
       "url": "https://www.flickr.com/photos/17509603@N00/4719159322",
       "author": "Celso Flores",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "\"Soccer City\" FNB Stadium",
+      "url": "https://www.flickr.com/photos/andreaswulff/49081279541",
+      "author": "Andreas Wulff",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Soccer City 2010 jun 10 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Soccer_City_2010_jun_10_4.jpg",
+      "author": "Marcello Casal Jr/ABr",
+      "license": "CC BY 3.0 br"
+    },
+    {
+      "title": "Vantage point - Flickr - Al Jazeera English",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_point_-_Flickr_-_Al_Jazeera_English.jpg",
+      "author": "Al Jazeera English",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Soccer Stadium",
+      "url": "https://www.flickr.com/photos/56192190@N05/5203688754",
+      "author": "martha_chapa95",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Soccer City stadium night view",
+      "url": "https://www.flickr.com/photos/shine2010/4757515013",
+      "author": "2010 World Cup - Shine 2010",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Soccer City Stadium turnstile entrances",
+      "url": "https://www.flickr.com/photos/shine2010/4574312701",
+      "author": "2010 World Cup - Shine 2010",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/johannesburg-fnb-stadium.glb",
-  "source": "generators/johannesburg-fnb-stadium.ts"
+  "source": "generators/johannesburg-fnb-stadium.ts",
+  "detail": "models/johannesburg-fnb-stadium.detail.glb",
+  "detailZoom": 16
 }
