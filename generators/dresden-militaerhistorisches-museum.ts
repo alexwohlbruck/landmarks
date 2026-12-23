@@ -100,7 +100,7 @@ export function buildMuseum(detail: boolean, log = false) {
     poly(S, [H.P(0, 15.7, 0), H.P(L, 15.7, 0), H.P(L, 16.15, 0), H.P(m, 18.25, 0), H.P(0, 16.15, 0)], H.N); { const Q = face(g > 0 ? [PI, Y0] : [-PO, Y0], g > 0 ? [PO, Y0] : [-PI, Y0]); quad(S, Q, 0, L, 15.5, 16.95, 0) }
     for (const e of [-1, 1]) { const p = (s: number, z: number): XY => [m + e * s, z]; K.extrude(S, H, [p(m + 0.55, 15.75), p(0, 17.95), p(0, 18.4), p(m + 0.55, 16.2)], -0.3, 0.6) }
     if (detail) { lump(S, ...H.P(m, 16.75, 0.05), 0.95, 0.2, 0.32, 0, 7); lump(S, ...H.P(m + 0.7, 17.15, 0.05), 0.35, 0.18, 0.4, 0, 6); for (const s of [-0.6, 0.7]) lump(S, ...H.P(m + s, 16.4, 0.05), 0.14, 0.12, 0.4, 0, 5) }
-    for (const e of [-1, 1]) { const xe = g * 47.62 + e * (L / 2 + 0.5), xm = g * 47.62; roofQ(Z, [[xe, YP + 0.31, 16.18], [xe, -25.5, 16.18], [xm, -20.5, 18.38], [xm, YP + 0.31, 18.38]]); poly(Z, [[xe, YP + 0.31, 16.18], [xe, -25.5, 16.18], [xe - e * 0.6, -25.5, 16.18], [xe - e * 0.6, YP + 0.31, 16.18]], [0, 0, -1]) }
+    for (const e of [-1, 1]) { const xe = g * 47.62 + e * (L / 2 + 0.5), xm = g * 47.62; roofQ(Z, [[xe, YP + 0.3, 16.18], [xe, -25.5, 16.18], [xm, -20.5, 18.38], [xm, YP + 0.3, 18.38]]); poly(Z, [[xe, YP + 0.3, 16.18], [xe, -25.5, 16.18], [xe - e * 0.6, -25.5, 16.18], [xe - e * 0.6, YP + 0.3, 16.18]], [0, 0, -1]) }
   }
   const cw = axes((PI - CX) / 2, 5, 4.82), cp5 = between(cw, PI - CX, 0.6)
   front([CX, Y0], [PI, Y0], cw, { pil: cp5 }); front([-PI, Y0], [-CX, Y0], cw, { pil: [cp5[0], cp5[4], cp5[5]], seg: 1, skip: [[1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 1], [3, 2]] })
