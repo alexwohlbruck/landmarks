@@ -75,10 +75,21 @@
 // downpipes, roof hatches, lamps and the plaque on the west front.
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { finish, PALETTE } from './palette'
-import { bandTris, beam, box, lathe, offset, prism, report, splitX, type XY } from './sf-de-young'
+import { bandTris, box, lathe, offset, prism, report, splitX, type XY } from './sf-de-young'
 import { at, cut, face, poly, rect, rim, round, type Face } from './copenhagen-grundtvigs-kirke'
 
 const ID = 'copenhagen-vor-frue-kirke'
+
+/** A square bar from a to b, w across and h the other way, capped; its faces look outwards (sf-de-young's `beam` is wound inside out). */
+function beam(p: Part, a: V3, b: V3, w: number, h = w) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), u = [0, 1, 2].map((k) => (b[k] - a[k]) / l), e = Math.abs(u[2]) > 0.95 ? [1, 0, 0] : [0, 0, 1]
+  const x = (m: number[], n: number[]) => { const c = [m[1] * n[2] - m[2] * n[1], m[2] * n[0] - m[0] * n[2], m[0] * n[1] - m[1] * n[0]], q = Math.hypot(...c); return c.map((v) => v / q) }
+  const s = x(u, e), t = x(s, u)
+  const ring = (o: V3) => [[-1, -1], [-1, 1], [1, 1], [1, -1]].map(([i, j]) => [0, 1, 2].map((k) => o[k] + (s[k] * i * w + t[k] * j * h) / 2) as V3)
+  const A = ring(a), B = ring(b)
+  for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; p.quad(A[i], A[j], B[j], B[i]) }
+  p.quad(A[3], A[2], A[1], A[0]); p.quad(B[0], B[1], B[2], B[3])
+}
 
 export function build(detail: boolean) {
   const wall = new Part(), pale = new Part(), slate = new Part(), copper = new Part(), win = new Part(), gold = new Part()
@@ -91,7 +102,7 @@ export function build(detail: boolean) {
   }
   const disc = (s: number, z: number, r: number, n: number): XY[] => Array.from({ length: n }, (_, k) => [s + r * Math.cos((2 * Math.PI * k) / n), z + r * Math.sin((2 * Math.PI * k) / n)] as XY)
   /** A recess: rim and back. Returns the ring, for the wall to leave out. */
-  const recess = (f: Face, d: number, ring: XY[], deep: number, back: Part, side: Part = wall): XY[] => { rim(side, f, ring, d, d - deep); poly(back, f, d - deep, ring); return ring }
+  const recess = (f: Face, d: number, ring: XY[], deep: number, back: Part, side: Part = wall, foot = -1): XY[] => { rim(side, f, ring, d, d - deep, (a, b) => a[1] === foot && b[1] === foot); poly(back, f, d - deep, ring); return ring }
 
   // --- round things about the choir's centre --------------------------------
   const CX = 31.4
@@ -192,7 +203,7 @@ export function build(detail: boolean) {
         holes.push(recess(f, 0, r, 0.4, win)); block(slate, f, s, 0.1, z0, z1, -0.4, -0.32)
         for (const e of [-1, 1]) block(pale, f, s + e * 1.05, 0.4, z0, z1 + 0.5, 0, 0.12)
         block(pale, f, s, 1.7, z1, z1 + 0.5, 0, 0.12); block(pale, f, s, 3.0, z1 + 0.5, z1 + 0.75, 0, 0.35); block(pale, f, s, 2.8, z0 - 0.28, z0, 0, 0.28)
-      } else { poly(pale, f, 0.05, rect(s, 2.5, z0 - 0.2, z1 + 0.6)); poly(win, f, 0.09, r) }
+      } else { poly(pale, f, 0.05, rect(s, 2.5, z0 - 0.2, z1 + 0.6)); poly(win, f, 0.1, r) }
     }
     if (detail) cut(wall, f, 0, [rect(0, LN, 0, 17), ...holes]); else poly(wall, f, 0, rect(0, LN, 0, 17))
     // the pale course over the lower storey stops at the west block
@@ -226,11 +237,14 @@ export function build(detail: boolean) {
     slate.quad([xw, e, EAVE], [xw, -e, EAVE], [xr, -r, ZR], [xr, r, ZR])
     copper.quad([xr, -r - 0.15, ZR + 0.06], [xe, -r - 0.15, ZR + 0.06], [xe, 0, ZT], [xr, 0, ZT])
     copper.quad([xe, r + 0.15, ZR + 0.06], [xr, r + 0.15, ZR + 0.06], [xr, 0, ZT], [xe, 0, ZT])
+    // the copper's turned-down edge, onto the slates
+    const lo = ZR - 0.06 - (0.15 * (ZR - EAVE)) / (e - r), yr = r + 0.15
+    copper.quad([xr, -yr, lo], [xe, -yr, lo], [xe, -yr, ZR + 0.06], [xr, -yr, ZR + 0.06]); copper.quad([xe, yr, lo], [xr, yr, lo], [xr, yr, ZR + 0.06], [xe, yr, ZR + 0.06])
     const g: XY[] = [[-Y, EAVE], [Y, EAVE], [Y, EAVE + 0.35], [5.5, 27.35], [-5.5, 27.35], [-Y, EAVE + 0.35]]
     poly(wall, east, 0, g)
     const wb: Face = { o: [CX - 0.8, 0], u: [0, -1], n: [-1, 0] }
     poly(wall, wb, 0, g)
-    for (let i = 1; i < 5; i++) { const a = g[i], b = g[i + 1]; copper.quad(at(east, a[0], -0.85, a[1] + 0.05), at(east, b[0], -0.85, b[1] + 0.05), at(east, b[0], 0.12, b[1] + 0.05), at(east, a[0], 0.12, a[1] + 0.05)); if (i > 1) copper.quad(at(east, a[0], 0.12, a[1] + 0.05), at(east, b[0], 0.12, b[1] + 0.05), at(east, b[0], 0.12, b[1] - 0.2), at(east, a[0], 0.12, a[1] - 0.2)) }
+    for (let i = 1; i < 6; i++) { const a = g[i], b = g[(i + 1) % 6]; copper.quad(at(east, a[0], -0.85, a[1] + 0.05), at(east, b[0], -0.85, b[1] + 0.05), at(east, b[0], 0.12, b[1] + 0.05), at(east, a[0], 0.12, a[1] + 0.05)); if (i > 1 && i < 5) for (const [d, q, w] of [[0.12, a, b], [-0.85, b, a]] as [number, XY, XY][]) copper.quad(at(east, q[0], d, q[1] + 0.05), at(east, w[0], d, w[1] + 0.05), at(east, w[0], d, w[1] - 0.2), at(east, q[0], d, q[1] - 0.2)) }
     if (detail) for (const x of [14.1, 0.8, -12.3]) {
       // ridge skylights: a glazed slope to the south-west, copper round it
       const a = 1.9, y = 2.6, z0 = ZR + 0.3, z1 = 28.15
@@ -261,14 +275,14 @@ export function build(detail: boolean) {
     sweep(pale, [[RA, 5.85], [RA + 0.14, 5.85], [RA + 0.14, 6.4], [RA, 6.4]], n)
     sweep(pale, [[RA, 12.15], [RA + 0.12, 12.15], [RA + 0.12, 12.65], [RA + 0.9, 12.65], [RA + 0.9, 13.05]], n)
     if (detail) for (let i = 0; i < 42; i++) { const t = (((i + 0.5) / 42) - 0.5) * Math.PI; block(pale, face(CX + RA * Math.cos(t), RA * Math.sin(t), Math.cos(t), Math.sin(t)), 0, 0.42, 12.27, 12.65, 0.1, 0.72) }
-    sweep(copper, [[RA + 0.92, 13.05], [RA + 0.92, 13.13], [9.3, 15.2]], n)
+    sweep(copper, [[RA + 0.95, 13.05], [RA + 0.95, 13.13], [9.3, 15.2]], n)
     sweep(wall, [[9.35, 15.0], [9.35, 17.4]], n)
     sweep(wall, [[9.35, 17.2], [9.6, 17.2], [9.6, 17.85], [10.15, 17.85], [10.15, 18.3], [9.5, 18.4]], n)
-    sweep(slate, [[10.1, 18.2], [10.2, 18.2], [10.2, 18.33], [9.5, 18.42]], n)
+    sweep(slate, [[10.1, 18.2], [10.2, 18.2], [10.2, 18.36], [9.5, 18.46]], n)
     sweep(wall, [[9.5, 18.35], [9.5, 19.1], [9.1, 19.1]], n)
     const m = D(12, 6), HZ = 8.15, dome: XY[] = Array.from({ length: m }, (_, k) => { const t = (k / m) * 1.42; return [9.2 * Math.cos(t), 19.1 + HZ * Math.sin(t)] as XY })
     dome.push([1.35, 19.1 + HZ * 0.989])
-    sweep(copper, [[9.3, 19.1], ...dome, [0, 19.1 + HZ]], D(36, 18), 18.6)
+    sweep(copper, [...dome, [0, 19.1 + HZ]], D(36, 18), 18.6)
     sweep(slate, [[1.35, 27.1], [1.35, 27.32], [0, 27.4]], D(12, 6))
     if (detail) for (let i = 1; i < 36; i++) {
       const t = -Math.PI / 2 + (Math.PI * i) / 36, V = (r: number, z: number, o: number, l: number): V3 => [CX + (r + l) * Math.cos(t) - o * Math.sin(t), (r + l) * Math.sin(t) + o * Math.cos(t), z + l * 0.8]
@@ -284,7 +298,7 @@ export function build(detail: boolean) {
   {
     // the low plinth behind the west cornice
     const f = face(X0 + 0.7, TY, -1, 0)
-    block(wall, f, 0, 18.6, EAVE - 0.8, 19.6, -5, 0); block(slate, f, 0, 19.0, 19.7, 19.9, -5.2, 0.2)
+    block(wall, f, 0, 18.6, EAVE - 0.8, 19.7, -5, 0); block(slate, f, 0, 19.0, 19.7, 19.9, -5.2, 0.2)
     const sq = (h: number): XY[] => [[TX - h, TY - h], [TX + h, TY - h], [TX + h, TY + h], [TX - h, TY + h]]
     const HB = 6.95, H1 = 6.8, H2 = 5.98, LED = 28.5, GAL = 40.7, TOP = 56.3
     for (const [k, [nx, ny]] of ([[-1, 0], [1, 0], [0, 1], [0, -1]] as XY[]).entries()) {
@@ -305,29 +319,29 @@ export function build(detail: boolean) {
       // belfry stage: an arch between two columns set in the wall
       const f1 = g(H1), arch = round(0, 2.4, LED, 34.0, D(10, 5)), key: XY[] = [[-2.2, LED], [2.2, LED], [2.2, 32.5], [1.2, 32.5], ...arch.slice(2), [-1.2, 32.5], [-2.2, 32.5]]
       const ring = key.filter((p, i) => { const q = key[(i + 1) % key.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.05 })
-      s1.push(ring); rim(wall, f1, ring, 0, -0.95)
+      s1.push(ring); rim(wall, f1, ring, 0, -0.95, (a, b) => a[1] === LED && b[1] === LED)
       poly(slate, f1, -0.95, arch)
       for (const e of [-1, 1]) {
         poly(wall, f1, -0.95, rect(e * 1.7, 1.0, LED, 32.5))
-        lathe(wall, [[0.5, LED + 0.1], [0.4, 32.1]], D(12, 6), at(f1, e * 1.62, -0.42, 0).slice(0, 2) as XY)
+        lathe(wall, [[0.5, LED], [0.4, 32.1]], D(12, 6), at(f1, e * 1.62, -0.42, 0).slice(0, 2) as XY)
         block(pale, f1, e * 1.7, 1.05, 32.1, 32.55, -0.9, 0.16)
       }
       if (detail) { block(slate, f1, 0, 2.4, 29.6, 29.68, -0.9, -0.8); for (let i = -4; i <= 4; i++) block(slate, f1, i * 0.27, 0.05, LED, 29.6, -0.9, -0.83) }
       // clock and the two small round holes beside it
-      poly(slate, f1, 0.06, disc(0, 36.9, 1.48, D(24, 14)))
+      poly(slate, f1, D(0.06, 0.05), disc(0, 36.9, 1.48, D(24, 14)))
       if (detail) {
         for (let i = 0; i < 12; i++) { const t = (i * Math.PI) / 6, c = Math.cos(t), s = Math.sin(t), w = i % 3 ? 0.14 : 0.2; poly(gold, f1, 0.09, [[0.92, -w], [1.4, -w], [1.4, w], [0.92, w]].map(([r, o]) => [r * c - o * s, 36.9 + r * s + o * c] as XY)) }
         poly(pale, f1, 0.09, disc(0, 36.9, 0.85, 20))
         for (const [t, l] of [[0.9, 1.2], [2.5, 0.8]]) { const c = Math.cos(t), s = Math.sin(t); poly(gold, f1, 0.13, [[-0.25, -0.07], [l, -0.07], [l, 0.07], [-0.25, 0.07]].map(([r, o]) => [r * c - o * s, 36.9 + r * s + o * c] as XY)) }
         for (const e of [-1, 1]) s1.push(recess(f1, 0, disc(e * 4.0, 36.9, 0.32, 10), 0.4, slate))
-      } else { poly(gold, f1, 0.1, disc(0, 36.9, 1.28, 12)); poly(pale, f1, 0.14, disc(0, 36.9, 0.7, 8)); for (const e of [-1, 1]) poly(slate, f1, 0.05, disc(e * 4.0, 36.9, 0.34, 6)) }
-      cut(wall, f1, 0, [rect(0, 2 * H1, LED, 39.6), ...s1])
+      } else { poly(gold, f1, 0.1, disc(0, 36.9, 1.28, 12)); poly(pale, f1, 0.15, disc(0, 36.9, 0.7, 8)); for (const e of [-1, 1]) poly(slate, f1, 0.05, disc(e * 4.0, 36.9, 0.34, 6)) }
+      cut(wall, f1, 0, [rect(0, 2 * H1, LED, 40.2), ...s1])
       // gallery brackets
       for (let i = 0; i < D(9, 7); i++) block(pale, f1, -6.45 + (i * 12.9) / D(8, 6), D(0.55, 0.7), 39.45, 40.15, 0, 0.95)
       // upper stage: pedimented doorway onto the gallery
       const f2 = g(H2), dr = rect(0, 1.7, GAL, 45.4)
-      if (detail) s2.push(recess(f2, 0, dr, 0.7, slate)); else poly(slate, f2, 0.05, dr)
-      for (const e of [-1, 1]) { block(pale, f2, e * 1.15, 0.6, GAL, 45.9, 0, 0.25); if (detail) block(pale, f2, e * 1.5, 0.28, 44.4, 46.0, 0, 0.45) }
+      if (detail) s2.push(recess(f2, 0, dr, 0.7, slate, wall, GAL)); else poly(slate, f2, 0.05, dr)
+      for (const e of [-1, 1]) { block(pale, f2, e * 1.15, 0.6, GAL, 45.9, 0, 0.25, pale, false); if (detail) block(pale, f2, e * 1.5, 0.28, 44.4, 46.0, 0, 0.45) }
       block(pale, f2, 0, 1.7, 45.4, 45.9, 0, 0.25)
       const ped: XY[] = [[-2.2, 45.95], [2.2, 45.95], [2.2, 46.25], [0, 47.15], [-2.2, 46.25]]
       poly(pale, f2, 0.65, ped); ped.forEach((a, i) => { const c = ped[(i + 1) % 5]; (i === 2 || i === 3 ? copper : pale).quad(at(f2, a[0], 0, a[1]), at(f2, c[0], 0, c[1]), at(f2, c[0], 0.65, c[1]), at(f2, a[0], 0.65, a[1])) })
@@ -337,7 +351,7 @@ export function build(detail: boolean) {
         if (detail) {
           s2.push(recess(f2, 0, o, 1.2, slate)); block(pale, f2, s, 2.0, 51.05, 51.25, -0.5, -0.05); block(pale, f2, s, 2.0, 50.4, 50.52, -0.5, -0.05)
           for (let i = 0; i < 6; i++) lathe(pale, [[0.08, 50.5], [0.12, 50.72], [0.07, 51.05]], 5, at(f2, s - 0.83 + i * 0.332, -0.27, 0).slice(0, 2) as XY)
-        } else { poly(slate, f2, 0.05, o); poly(pale, f2, 0.09, rect(s, 2.0, 50.4, 51.2)) }
+        } else { poly(slate, f2, 0.05, o); poly(pale, f2, 0.1, rect(s, 2.0, 50.4, 51.2)) }
       }
       cut(wall, f2, 0, [rect(0, 2 * H2, GAL, 55.8), ...s2])
       for (let i = 0; i < D(12, 0); i++) block(pale, f2, -5.75 + (i * 11.5) / 11, 0.42, 55.15, 55.7, 0.12, 0.8)
@@ -348,7 +362,7 @@ export function build(detail: boolean) {
       }
     }
     prism(pale, sq(HB + 0.12), LED - 0.4, LED + 0.05, pale, 0, true)
-    prism(wall, sq(H1 + 0.12), 39.1, 39.45, pale, 0, true)
+    prism(wall, sq(H1 + 0.12), 39.1, 39.45, wall, 0, true)
     prism(wall, sq(H1 + 1.15), 40.15, GAL - 0.12, null, 0, true); prism(slate, sq(H1 + 1.2), GAL - 0.12, GAL, slate, 0, true)
     for (const [h, a, b] of [[H2 + 0.3, 54.3, 54.6], [H2 + 0.12, 54.6, 55.7], [H2 + 1.0, 55.7, TOP]]) prism(wall, sq(h), a, b, wall, 0, true)
     // pyramid roof and the gilded cross, arms north and south
@@ -393,7 +407,7 @@ export function build(detail: boolean) {
     for (const { g, L, d, list } of sides) {
       if (detail) block(pale, g, 0, 2 * L + 0.12, 9.78, 9.92, d, d + 0.1)
       for (const s of list) {
-        if (detail) { for (const o of [-0.24, 0, 0.24]) block(pale, g, s + o, 0.17, 9.92, 10.95, d, d + 0.13); block(pale, g, s, 0.72, 9.66, 9.78, d, d + 0.1); block(pale, g, s, 0.8, 11.0, 11.18, d, d + 0.6) } else poly(wall, g, d + 0.04, rect(s, 0.62, 9.9, 10.95))
+        if (detail) { for (const o of [-0.24, 0, 0.24]) block(pale, g, s + o, 0.17, 9.92, 10.95, d, d + 0.13); block(pale, g, s, 0.72, 9.66, 9.78, d, d + 0.1); block(pale, g, s, 0.8, 11.0, 11.18, d, d + 0.6) } else poly(wall, g, d + 0.05, rect(s, 0.62, 9.9, 10.95))
       }
       if (detail) for (const s of list.slice(1)) block(pale, g, s - (list[1] - list[0]) / 2, 0.8, 11.0, 11.18, d, d + 0.6)
     }
