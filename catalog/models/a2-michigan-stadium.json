@@ -18,6 +18,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [
@@ -87,6 +99,44 @@
       "url": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium_Entry_(8295130075).jpg",
       "author": "Ajay Suresh",
       "license": "CC-BY-2.0"
+    },
+    {
+      "title": "View from box 20181006 125308",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_box_20181006_125308.jpg",
+      "author": "SecretName101",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "UM Northwestern 10.23.21 0016 (51628468694)",
+      "url": "https://commons.wikimedia.org/wiki/File:UM_Northwestern_10.23.21_0016_(51628468694).jpg",
+      "author": "Maize & Blue Nation",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "UM Rutgers 09.25.21 973 (51524499580)",
+      "url": "https://commons.wikimedia.org/wiki/File:UM_Rutgers_09.25.21_973_(51524499580).jpg",
+      "author": "Maize & Blue Nation",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Big House Michigan Football Game vs Oregon State (21391804311)",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_House_Michigan_Football_Game_vs_Oregon_State_(21391804311).jpg",
+      "author": "Steven Depolo",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "New Michigan Stadium Video Scoreboard Facade",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Michigan_Stadium_Video_Scoreboard_Facade.jpg",
+      "author": "GoBlue9",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Michigan Stadium with Video Scoreboard",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium_with_Video_Scoreboard.jpg",
+      "author": "GoBlue9",
+      "license": "CC-BY-SA-4.0"
     }
-  ]
+  ],
+  "detail": "models/a2-michigan-stadium.detail.glb",
+  "detailZoom": 16
 }
