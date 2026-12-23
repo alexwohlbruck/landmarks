@@ -681,6 +681,8 @@ export function build(detail: boolean) {
 
   // centre the model on the outline's centroid
   for (const p of [stone, trim, copper, gold, win, lead]) for (let i = 0; i < p.pos.length; i += 3) p.pos[i] += CX
+  // The steps start on the ground round the church, a little over its lowest point; the base runs down.
+  for (const p of [stone, trim, copper, gold, win, lead]) for (let i = 1; i < p.pos.length; i += 3) if (p.pos[i] > 1e-6) p.pos[i] += 0.22
 
   // floodlit masonry and dome
   const lit = (p: V3, n: V3) => (n[2] > 0.8 ? 0.15 : p[2] > DRUM0 - 2 ? 0.6 : 0.4)

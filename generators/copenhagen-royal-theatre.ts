@@ -75,7 +75,9 @@
  *
  * Left out: the two seated bronze statues on plinths before the front, which
  * are monuments of their own, and the changing billboards. The ground is not
- * modelled; it rises about half a metre to the back.
+ * modelled; it rises about a metre from the back to the square, so everything
+ * above the ground line stands FOOT higher and the walls run down to the lowest
+ * ground. The heights above are over the square.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -190,7 +192,7 @@ function build(detail: boolean) {
       w.solid(pale, [[u - 0.16, spring + hw + 0.1], [u + 0.16, spring + hw + 0.1], [u + 0.24, spring + hw + 0.75], [u - 0.24, spring + hw + 0.75]], 0, 0.26)
     } else archRing(pale, w, u, spring, hw, hw + 0.42, 0.05)
     w.poly(win, arched(u, hw, door ? spring - 0.35 : z0, spring, Q), 0.07)
-    if (door) w.rect(leaf, u - hw, u + hw, z0, spring - 0.35, 0.07)
+    if (door) { w.rect(leaf, u - hw, u + hw, z0, spring - 0.35, 0.07); w.rect(sand, u - hw, u + hw, 0, z0, 0.07) }
     bars(w, u, hw, door ? spring - 0.35 : z0, spring + hw * 0.92, 2, door ? [spring - 0.3] : [spring - 0.3, (z0 + spring) / 2], 0.11)
     if (door && D) w.rect(leaf === dark ? sand : dark, u - 0.07, u + 0.07, z0, spring - 0.35, 0.11)
   }
@@ -330,6 +332,7 @@ function build(detail: boolean) {
     f.rect(sand, last, a1, Z.imp, Z.cap)
     const back = -4.0, zf = 6.5
     f.rect(sand, a0, a1, zf, Z.cap, back)
+    f.rect(sand, a0, a1, zf - 0.4, zf, -0.02) // the edge of the loggia floor
     for (const [u, q] of [[a0, 1], [a1, -1]]) face(sand, [f.at(u, zf, 0), f.at(u, zf, back), f.at(u, Z.cap, back), f.at(u, Z.cap, 0)], [f.t[0] * q, f.t[1] * q, 0])
     roof(pale, [f.at(a0, zf, 0), f.at(a1, zf, 0), f.at(a1, zf, back), f.at(a0, zf, back)])
     roof(sand, [f.at(a0, Z.cap - 0.02, 0), f.at(a1, Z.cap - 0.02, 0), f.at(a1, Z.cap - 0.02, back), f.at(a0, Z.cap - 0.02, back)], [0, 0, -1])
@@ -748,8 +751,13 @@ function build(detail: boolean) {
     function ring(w: Wall, u: number) { const n = 14, a = arc(u, 30.4, 1.15, 0, 360, n), b = arc(u, 30.4, 0.98, 0, 360, n); for (let i = 0; i < n; i++) w.poly(sand, [a[i], a[i + 1], b[i + 1], b[i]], 0.05) }
   }
 
+  // Everything above the ground line stands FOOT higher; the walls run down.
+  const FOOT = 1.35
+  for (const p of [sand, pale, zinc, dark, win, copper]) for (let i = 1; i < p.pos.length; i += 3) if (p.pos[i] > 1e-6) p.pos[i] += FOOT
+
   // Night: the front is washed from the square, brightest at the doors and inside the loggia.
-  const lit = (p: V3, n: V3) => {
+  const lit = (q: V3, n: V3) => {
+    const p: V3 = [q[0], q[1], q[2] - FOOT]
     if (p[1] < 66.5 || p[2] > 20) return 0
     if (p[1] < 74.6 && Math.abs(p[0] - AX) < 6.8 && p[2] > 6.4 && p[2] < 14.8) return 1
     if (n[1] < 0.3) return 0
@@ -762,6 +770,6 @@ function build(detail: boolean) {
     { part: dark, material: finish('teater-bronze', 0x55585e) },
     { part: win, material: PALETTE.window },
     { part: copper, material: finish('teater-copper', 0x4a7a70) },
-  ], { bearing: 342.2, osm: 'way/25466133', height: 37.3 }, D ? 40000 : 6500, D ? 1_500_000 : 250_000)
+  ], { bearing: 342.2, osm: 'way/25466133', height: 38.65 }, D ? 40000 : 6500, D ? 1_500_000 : 250_000)
 }
 if (import.meta.main) { build(false); build(true) }

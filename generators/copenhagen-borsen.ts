@@ -422,7 +422,7 @@ function build(detail: boolean) {
       if (detail) {
         for (const e of [-1, 1]) for (const y of [2.95, 1.75]) box(w, stone, c + e * y, 0.26, 0.1, 4.2, 0.62, 0.78)
         quad(w, stone, c, 0.03, 0.25, 2.7, 0.69); quad(w, stone, c, 0.98, 2.72, 2.84, 0.69)
-        box(w, lead, c, 1.2, 0, 0.25, 0.62, 1.1)
+        box(w, lead, c, 1.2, 0, 0.42, 0.62, 1.1)
         for (let k = -7; k <= 7; k++) quad(w, lead, c + k * 0.17, 0.035, 4.7, 5.6, 0.62)
         quad(w, lead, c, 1.25, 5.55, 5.65, 0.63)
       }

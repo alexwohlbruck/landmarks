@@ -300,7 +300,7 @@ function body(k: Kit) {
   for (const m of [-1, 1]) {
     const w = wall([m * 4, END.n + 2.2], [m, 0])
     archPanel(win, w, 0, 0.65, 4.6, 5.3, 0.05, 6)
-    if (fine) { block(tile, w, -0.55, 0.55, 0.6, 3.2, 0.06); block(trim, w, -0.9, 0.9, 0, 0.6, 0.9) }
+    if (fine) { block(tile, w, -0.55, 0.55, 0.65, 3.2, 0.06); block(trim, w, -0.9, 0.9, 0, 0.65, 0.9) }
   }
   portal(k)
 }

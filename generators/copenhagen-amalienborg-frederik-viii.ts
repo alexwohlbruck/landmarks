@@ -114,7 +114,7 @@ function build(D: boolean) {
   const out = wall([r, b], [r, f], [l, -4]), end = wall([r, b], [l, b], [25, 0])
   for (const x of [2, 5.05, 8.1]) light(out.w, out.s(x), 2.6, 5.2, 0.8, 'seg', 0, true, P.old)
   for (const q of [out, end]) shelf(P.white, q.w, 0, q.w.L, 6, 6.25, 0, 0.18)
-  return stand(K.parts, 0.5)
+  return stand(K.parts, 0.65)
 }
 
 if (import.meta.main) {
