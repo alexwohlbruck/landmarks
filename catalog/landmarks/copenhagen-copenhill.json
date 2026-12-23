@@ -1,0 +1,21 @@
+{
+  "id": "copenhagen-copenhill",
+  "name": "CopenHill (Amager Bakke)",
+  "model": "copenhagen-copenhill",
+  "place": "copenhagen",
+  "lng": 12.620555,
+  "lat": 55.684807,
+  "bearing": 327.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q16002749",
+  "replaces": [
+    "way/429610236",
+    "way/553936099",
+    "way/662898356",
+    "way/662898357",
+    "way/668833220",
+    "way/1091006782",
+    "way/1097062687"
+  ]
+}
