@@ -67,9 +67,14 @@
  * Plain on purpose: the great arm's north-east gable, the north arm's east
  * wall and the east arm's end wall, which no photo shows.
  *
- * Simplified: the shingles are drawn several times life size with fine open
- * joints, and only close up; from afar the shells are smooth, as in the photos. The water is left to the map; the pool's
- * concrete wall is drawn. No snow rails, cameras, fences or signs.
+ * Simplified: the shingles are drawn several times life size, and only close
+ * up; from afar the shells are smooth, as in the photos. Their joints run as
+ * in the photos, along the arm and slanting across it, and both end on the
+ * ridge or valley where two arms meet. The roofs meet in one point over the
+ * foyer. The dark well below the south-east peak is real, but its depth is a
+ * guess and its floor is drawn lighter than its shade in the photos, so that
+ * it reads as a floor. The water is left to the map; the pool's concrete wall
+ * is drawn. No snow rails, cameras, fences or signs.
  *
  * One building: the seal and otter enclosure to the east (way/1066404933,
  * its own basin and glass) and the service building to the south
@@ -113,87 +118,117 @@ function curve(p: V3[]): Line {
     return [0, 1, 2].map((k) => (2 * t3 - 3 * t2 + 1) * p[i][k] + (t3 - 2 * t2 + t) * h * tan[i][k] + (3 * t2 - 2 * t3) * p[i + 1][k] + (t3 - t2) * h * tan[i + 1][k]) as V3
   }
 }
-type Surface = (s: number, t: number) => V3
-/** The ruled surface between two curves. */
-const ruled = (a: Line, b: Line): Surface => (s, t) => { const p = a(s), q = b(s); return add([p[0] * (1 - t), p[1] * (1 - t), p[2] * (1 - t)], q, t) }
-/** A surface through three curves, smooth across the middle one. */
-const arched3 = (a: Line, m: Line, b: Line): Surface => (s, t) => curve([a(s), m(s), b(s)])(t)
-
-/** Clip a convex polygon to the unit square. */
-function clip(pts: XY[]): XY[] {
-  for (const f of [(q: XY) => q[0], (q: XY) => 1 - q[0], (q: XY) => q[1], (q: XY) => 1 - q[1]]) {
-    const out: XY[] = []
-    pts.forEach((a, i) => {
-      const b = pts[(i + 1) % pts.length], fa = f(a), fb = f(b)
-      if (fa >= -1e-9) out.push(a)
-      if (fa * fb < -1e-14) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) }
-    })
-    pts = out
-  }
-  return pts
-}
+const mix = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+/** Nodes: n + 1 points along a curve, from share a to share b. */
+const nodes = (l: Line, n: number, a = 0, b = 1) => Array.from({ length: n + 1 }, (_, i) => l(a + ((b - a) * i) / n))
+const straight = (a: V3, b: V3, n: number) => nodes((t) => mix(a, b, t), n)
+/** The ruled surface between two chains of nodes, as columns of nv + 1 nodes. */
+const between = (a: V3[], b: V3[], nv: number): V3[][] => a.map((q, i) => straight(q, b[i], nv))
 
 function build(detail: boolean) {
   const alu = new Part(), skirt = new Part(), seam = new Part(), white = new Part(), win = new Part(), conc = new Part()
 
   /**
-   * A shell clad in diamond shingles: a dark backing, and the shingles laid
-   * on it with their joints left open. w and h are a shingle's diagonals.
+   * A shell over a grid of nodes, clad in the slanted shingles of the photos:
+   * joints along the rows and along one diagonal of the cells. The joints are
+   * part of the surface, cut out of the shingles, so they cannot float or
+   * cross; and neighbouring shells share their boundary nodes, so both
+   * patterns end on the common ridge or valley. Where a shell narrows, every
+   * other joint ends on one that goes on. `way` 1 or -1 is the diagonal.
    */
-  function shell(p: Part, S: Surface, hint: V3, w: number, h: number, tiles = detail, way = 0) {
-    const e = 1e-3
-    const raw = (s: number, t: number) => {
-      const a = Math.min(1 - e, Math.max(e, s)), b = Math.min(1 - e, Math.max(e, t))
-      return unit(cross(sub(S(a + e, b), S(a - e, b)), sub(S(a, b + e), S(a, b - e))))
+  function shell(p: Part, grid: V3[][], hint: V3, way = 1, clad = detail) {
+    const g = way > 0 ? grid : grid.map((c) => [...c].reverse()), nu = g.length - 1, nv = g[0].length - 1
+    const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], area = (a: V3, b: V3, c: V3) => cross(sub(b, a), sub(c, a))
+    const N = g.map((c) => c.map((): V3 => [0, 0, 0]))
+    let sum: V3 = [0, 0, 0]
+    const cells: [number, number][] = []
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) cells.push([i, j])
+    const corners = (i: number, j: number): XY[][] => [[[i, j], [i + 1, j], [i + 1, j + 1]], [[i, j], [i + 1, j + 1], [i, j + 1]]]
+    for (const [i, j] of cells) for (const t of corners(i, j)) {
+      const n = area(...(t.map(([a, b]) => g[a][b]) as [V3, V3, V3]))
+      sum = add(sum, n, 1)
+      for (const [a, b] of t) N[a][b] = add(N[a][b], n, 1)
     }
-    const c = raw(0.5, 0.5), sign = way || (c[0] * hint[0] + c[1] * hint[1] + c[2] * hint[2] < 0 ? -1 : 1)
-    // Where a shell narrows, split it, so its shingles keep their size.
-    const along = (t: number) => { let l = 0; for (let i = 0; i < 12; i++) l += dist(S(i / 12, t), S((i + 1) / 12, t)); return l }
-    const l0 = along(0.02), l1 = along(0.98), w0 = dist(S(0.02, 0), S(0.02, 1)), w1 = dist(S(0.98, 0), S(0.98, 1))
-    if (tiles && Math.max(w0, w1) > 1.7 * Math.min(w0, w1) && Math.max(l0, l1) > w && Math.max(w0, w1) > h * 1.2) {
-      shell(p, (a, b) => S(a / 2, b), hint, w, h, tiles, sign); shell(p, (a, b) => S(0.5 + a / 2, b), hint, w, h, tiles, sign); return
-    }
-    if (tiles && Math.max(l0, l1) > 1.7 * Math.min(l0, l1) && Math.max(w0, w1) > h && Math.max(l0, l1) > w * 1.2) {
-      shell(p, (a, b) => S(a, b / 2), hint, w, h, tiles, sign); shell(p, (a, b) => S(a, 0.5 + b / 2), hint, w, h, tiles, sign); return
-    }
-    const N = (s: number, t: number) => raw(s, t).map((x) => x * sign) as V3
-    let Ls = 0, Lt = 0
-    for (let i = 0; i < 20; i++) { Ls += dist(S(i / 20, 0.5), S((i + 1) / 20, 0.5)); Lt = Math.max(Lt, dist(S(i / 20, 0), S(i / 20, 1))) }
-    // Smooth shells all divide alike, so neighbours meet without cracks.
-    const nu = tiles ? Math.max(2, Math.round(Ls / (w / 2))) : 24, nv = tiles ? Math.max(1, Math.round(Lt / (h / 2))) : 2
-    // backing
-    const gs = nu, gt = nv, bp = !tiles ? p : p === skirt ? seam : skirt
-    for (let i = 0; i < gs; i++) for (let j = 0; j < gt; j++) {
-      const q = ([[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]] as XY[]).map(([a, b]) => [a / gs, b / gt] as XY)
-      const P = q.map((x) => S(...x)), M = q.map((x) => N(...x))
-      for (const [a, b, d] of [[0, 1, 2], [0, 2, 3]]) if (Math.hypot(...cross(sub(P[b], P[a]), sub(P[d], P[a]))) > 1e-3) bp.tri(P[a], P[b], P[d], undefined, undefined, undefined, [M[a], M[b], M[d]])
-    }
-    if (!tiles) return
-    const gap = 0.035, lift = 0.09
-    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
-      if ((i + j) % 2) continue
-      const q = clip([[(i - 1) / nu, j / nv], [i / nu, (j - 1) / nv], [(i + 1) / nu, j / nv], [i / nu, (j + 1) / nv]])
-      if (q.length < 3) continue
-      const m: XY = [q.reduce((a, b) => a + b[0], 0) / q.length, q.reduce((a, b) => a + b[1], 0) / q.length], C = S(...m)
-      const r = Math.min(...q.map((x, k) => { // the inscribed circle, to cut an even joint
-        const a = S(...x), b = S(...q[(k + 1) % q.length]), g = Math.hypot(...cross(sub(b, a), sub(C, a))), l = dist(a, b)
-        return l < 0.05 ? 9 : g / l
-      }))
-      if (r < gap * 1.6) continue
-      const f = 1 - gap / r, v = q.map((x) => [m[0] + (x[0] - m[0]) * f, m[1] + (x[1] - m[1]) * f] as XY)
-      const V = v.map((x) => add(S(...x), N(...x), lift)), M = v.map((x) => N(...x))
-      {
-        const O = add(C, N(...m), lift), n = N(...m)
-        v.forEach((_, k) => { const l = (k + 1) % v.length; p.tri(O, V[k], V[l], undefined, undefined, undefined, [n, M[k], M[l]]) })
+    const sign = dot(sum, hint) < 0 ? -1 : 1
+    // At a point where a whole side meets, each node keeps its neighbour's normal.
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) N[i][j] = unit(add([0, 0, 0], N[i][j], sign))
+    const put = (q: Part, v: V3[], n: V3[]) => { for (let k = 1; k < v.length - 1; k++) if (Math.hypot(...area(v[0], v[k], v[k + 1])) > 2e-5) q.tri(v[0], v[k], v[k + 1], undefined, undefined, undefined, [n[0], n[k], n[k + 1]]) }
+    // Which joints are drawn: on (i, j) the row joint to (i + 1, j) and the slanted one to (i + 1, j + 1).
+    const row = g.map(() => Array(nv + 1).fill(false) as boolean[]), dia = g.map(() => Array(nv + 1).fill(false) as boolean[])
+    if (clad) {
+      const step = (d: number) => { let k = 1; while (d * k < 1.45 && k < 16) k *= 2; return k }
+      for (let i = 0; i < nu; i++) {
+        let A = 0, r = 0, d = 0
+        for (let j = 0; j < nv; j++) { A += (Math.hypot(...area(g[i][j], g[i + 1][j], g[i + 1][j + 1])) + Math.hypot(...area(g[i][j], g[i + 1][j + 1], g[i][j + 1]))) / 2; r += dist(g[i][j], g[i + 1][j]); d += dist(g[i][j], g[i + 1][j + 1]) }
+        const sr = step(A / r), sd = step(A / d)
+        for (let j = 0; j <= nv; j++) { row[i][j] = j % sr === 0 || j === nv; if (j < nv) dia[i][j] = (i - j + 64) % sd === 0 }
+      }
+      for (const [m, k] of [[row, 0], [dia, 1]] as [boolean[][], number][]) for (let c = -nv; c <= nu; c++) { // no joint breaks off and starts again
+        const line: XY[] = []
+        if (k) { for (let i = 0; i < nu; i++) if (i - c >= 0 && i - c < nv) line.push([i, i - c]) } else if (c >= 0 && c <= nv) for (let i = 0; i < nu; i++) line.push([i, c])
+        const on = line.map(([i, j]) => m[i][j]), a = on.indexOf(true), b = on.lastIndexOf(true)
+        if (a >= 0) for (let q = a; q <= b; q++) m[line[q][0]][line[q][1]] = true
+      }
+      for (let more = true; more;) { // a joint runs on until it ends on one that goes on
+        more = false
+        for (let i = 1; i < nu; i++) for (let j = 1; j < nv; j++) {
+          const r0 = row[i - 1][j], r1 = row[i][j], d0 = dia[i - 1][j - 1], d1 = dia[i][j]
+          if (r0 !== r1 && !(d0 && d1)) { row[i - 1][j] = row[i][j] = true; more = true }
+          if (d0 !== d1 && !(r0 && r1)) { dia[i - 1][j - 1] = dia[i][j] = true; more = true }
+        }
       }
     }
+    type Tri = { v: V3[]; n: V3[]; on: boolean[]; key: string[]; w: number }
+    const tris: Tri[] = []
+    for (const [i, j] of cells) {
+      const [A, B, C, D] = [g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]], same = (a: V3, b: V3) => dist(a, b) < 1e-3
+      const on = dia[i][j] || (same(B, C) && row[i][j]) || (same(A, D) && row[i][j + 1])
+      corners(i, j).forEach((t, k) => {
+        const v = t.map(([a, b]) => g[a][b]), S = Math.hypot(...area(v[0], v[1], v[2]))
+        if (S < 2e-3) return
+        const n = t.map(([a, b]) => N[a][b]), alt = S / Math.max(dist(v[0], v[1]), dist(v[1], v[2]), dist(v[2], v[0]))
+        tris.push({ v, n, on: !clad ? [false, false, false] : k ? [on, row[i][j + 1], i === 0] : [row[i][j], i === nu - 1, on], key: t.map((a, q) => [a.join(), t[(q + 1) % 3].join()].sort().join('|')), w: Math.min(0.045, alt * 0.12) })
+      })
+    }
+    // A joint of half width w beside an edge; where it runs into an edge without one, both sides agree on the spot.
+    const spots = new Map<string, number[]>(), sin = (t: Tri, k: number) => { const a = unit(sub(t.v[(k + 1) % 3], t.v[k])), b = unit(sub(t.v[(k + 2) % 3], t.v[k])); return Math.max(0.05, Math.hypot(...cross(a, b))) }
+    const spot = (t: Tri, k: number, edge: number) => `${t.key[edge]}@${t.v[k].map((x) => x.toFixed(3)).join()}`
+    for (const t of tris) for (let k = 0; k < 3; k++) {
+      const next = k, prev = (k + 2) % 3
+      if (t.on[next] && !t.on[prev]) { const s = spot(t, k, prev); spots.set(s, [...(spots.get(s) ?? []), t.w / sin(t, k)]) }
+      if (t.on[prev] && !t.on[next]) { const s = spot(t, k, next); spots.set(s, [...(spots.get(s) ?? []), t.w / sin(t, k)]) }
+    }
+    const joint = p === skirt ? seam : skirt
+    for (const t of tris) {
+      if (!clad) { put(p, t.v, t.n); continue }
+      const V: V3[] = [], M: V3[] = [], first: V3[] = [], last: V3[] = []
+      t.v.forEach((x, k) => {
+        const next = k, prev = (k + 2) % 3, far = (edge: number) => { const l = spots.get(spot(t, k, edge)); return l ? l.reduce((a, b) => a + b, 0) / l.length : 0 }
+        const toNext = unit(sub(t.v[(k + 1) % 3], x)), toPrev = unit(sub(t.v[prev], x)), q = t.w / sin(t, k)
+        if (!t.on[next] && !t.on[prev]) { // a joint passes by outside this corner: cut the tip off
+          first[k] = add(x, toPrev, far(prev)); last[k] = add(x, toNext, far(next))
+          put(joint, [x, last[k], first[k]], [t.n[k], t.n[k], t.n[k]]); V.push(first[k], last[k]); M.push(t.n[k], t.n[k])
+          return
+        }
+        first[k] = last[k] = add(add(x, toPrev, t.on[next] ? (t.on[prev] ? q : far(prev)) : 0), toNext, t.on[prev] ? (t.on[next] ? q : far(next)) : 0)
+        V.push(first[k]); M.push(t.n[k])
+      })
+      put(p, V, M)
+      for (let k = 0; k < 3; k++) if (t.on[k]) { const l = (k + 1) % 3; put(joint, [t.v[k], t.v[l], first[l], last[k]], [t.n[k], t.n[l], t.n[l], t.n[k]]) }
+    }
+  }
+  /** Round the bend in the rows where an arm's outer part meets its inner part; the edges stay. */
+  const smooth = (g: V3[][]) => {
+    for (let k = 0; k < 14; k++) g = g.map((c, i) => (i && i < g.length - 1 ? c.map((q, j) => mix(q, mix(g[i - 1][j], g[i + 1][j], 0.5), 0.5 * Math.sin((Math.PI * j) / (c.length - 1)))) : c))
+    return g
   }
   /** A strip between two chains of points, facing o (or up). */
   const strip = (p: Part, a: V3[], b: V3[], o: V3 | ((i: number) => V3)) => {
     for (let i = 0; i < a.length - 1; i++) face(p, [a[i], a[i + 1], b[i + 1], b[i]], typeof o === 'function' ? o(i) : o)
   }
-  const sample = (l: Line, n: number) => Array.from({ length: n + 1 }, (_, i) => l(i / n))
-  const W = detail ? 4.4 : 8.8, H = detail ? 2.5 : 5 // shingles, drawn larger than life
+  const sample = nodes
+  /** A polygon with an inward corner, as triangles from its first point, which sees all of it. */
+  const fan = (p: Part, v: V3[], o: V3) => { for (let i = 1; i < v.length - 1; i++) face(p, [v[0], v[i], v[i + 1]], o) }
   const down = (v: V3[], z = -FOOT) => v.map((q) => [q[0], q[1], z] as V3)
 
   // ---------------------------------------------------------------- the great west arm
@@ -205,55 +240,65 @@ function build(detail: boolean) {
   const aFoot = curve(inset(0.9, A.map(() => 0)))
   const aFold = curve(inset(0, [2.7, 2.8, 2.9, 3, 3.1, 3.1, 3.1, 2.9, 2.7, 2.3, 1.9, 1.6, 1.3]))
   const aRim = curve(inset(1.8, [9.7, 10.3, 10.9, 11.2, 11.4, 11.4, 11.1, 10.3, 9.4, 8.2, 6.7, 5.3, 3.9]))
-  const aRidge = curve([[-29, 36, 11.6], [-33, 21, 13.1], [-34, 9, 13.7], [-32, 2, 13.4], [-27, -5, 12], [-20, -8.5, 10.4], [-11, -11, 8], [-4, -14, 4.8]])
-  const valley = curve([[-12, 22.4, 8], [-14.5, 15, 7.6], [-14, 8, 7.2], [-10.5, 1, 6.6], [-6, -6, 5.8], [-3, -14, 4.2]])
-  shell(skirt, ruled(aFoot, aFold), [-1, -0.3, 0], W * 0.62, H * 1.3)
-  shell(alu, ruled(aFold, aRim), [-1, -0.3, 0], W, H)
-  shell(alu, ruled(aRim, aRidge), [0, 0, 1], W, H)
-  shell(alu, ruled(aRidge, valley), [0, 0, 1], W, H)
-  const foot = sample(aFoot, 40)
+  // All roofs turn round the hub, where they meet in one point. The seams
+  // between them are shared: 28 steps from the outer wall in to the hub.
+  const HUB: V3 = [6, -12, 9.4], NC = 28
+  const E0 = aRim(1), end = (a: V3, b: V3, z: number) => mix(a, b, (z - a[2]) / (b[2] - a[2]))
+  const K0: V3 = [-11.6, 22.7, 0], K1: V3 = [-12.3, 23.6, 10.9], V0 = end(K0, K1, 8) // the corner between the great arm's gable and the north arm
+  const aRidge = curve([[-29, 36, 11.6], [-33, 21, 13.1], [-34, 9, 13.7], [-32, 2, 13.4], [-27, -5, 12], [-20, -8.5, 10.4], [-11, -11.6, 7.8], E0])
+  const valley = sample(curve([V0, [-14.5, 15, 7.6], [-14, 8, 7.2], [-10.5, 1, 6.6], [-6.4, -6, 5.8], [-4.4, -11.5, 4.9], E0]), NC)
+  const valley2 = valley.flatMap((q, i) => (i ? [mix(valley[i - 1], q, 0.5), q] : [q])) // twice as many, on the same line
+  const NA = 2 * NC, foot = sample(aFoot, NA), fold = sample(aFold, NA), rim = sample(aRim, NA), top = sample(aRidge, NA)
+  const R = (d: number, l: number) => (detail ? d : l)
+  shell(skirt, between(foot, fold, 1), [-1, -0.3, 0], -1)
+  shell(alu, between(fold, rim, R(4, 1)), [-1, -0.3, 0], -1)
+  shell(alu, between(rim, top, R(8, 2)), [0, 0, 1], -1)
+  shell(alu, between(top, valley2, R(8, 2)), [0, 0, 1], 1)
   strip(conc, down(foot), foot, (i) => [foot[i][1] - foot[i + 1][1] > 0 ? -1 : 0.0001, foot[i][1] - foot[i + 1][1] > 0 ? -0.2 : -1, 0])
   // Its north-east gable: no photo, left plain.
-  const g0 = aRim(0), g1 = aRidge(0), g2 = valley(0)
-  face(white, [[-37.2, 42.3, -FOOT], [-11.6, 22.7, -FOOT], g2, g1, g0, aFold(0)], [0.6, 0.8, 0])
+  fan(white, [[K0[0], K0[1], -FOOT], K0, V0, top[0], rim[0], fold[0], foot[0], [foot[0][0], foot[0][1], -FOOT]], [0.6, 0.8, 0])
 
   // ---------------------------------------------------------------- the north arm
   const bFoot = curve([[-11.6, 22.7, 0], [-5.4, 29.3, 0], [0.7, 36.6, 0], [9.8, 45.4, 0], [19.1, 53.2, 0]])
   const bRim = curve([[-12.3, 23.6, 10.9], [-6.3, 30.1, 11.3], [-0.3, 37.4, 11], [9, 46.4, 10.3], [20.1, 54.8, 9.6]])
-  const bIn = curve([[-12.3, 23.6, 10.9], [-14.5, 15, 10.5], [-14, 8, 9.6], [-10.5, 1, 8.7], [-6, -6, 7.6], [-3, -14, 5.2]])
+  const bIn = sample(curve([K1, [-14.5, 15, 10.5], [-14, 8, 9.6], [-10.5, 1, 8.7], [-6.4, -6, 7.6], [-4.4, -11.5, 5.9], E0]), NC)
   const bEast = curve([[20.1, 54.8, 9.6], [24.6, 39, 8.7], [28.4, 28, 8.1], [30.9, 21, 7.8]])
-  const bFold = curve([0, 0.25, 0.5, 0.75, 1].map((q) => { const a = bFoot(q), b = bRim(q); return add([a[0] * 0.55, a[1] * 0.55, 0], b, 0.45) }))
-  shell(alu, ruled(bFoot, bFold), [-0.7, 0.7, 0], W * 0.62, H * 1.3)
-  shell(alu, ruled(bFold, bRim), [-0.7, 0.7, 0], W, H)
+  const NB = 16, bf = sample(bFoot, NB), br = sample(bRim, NB), bm = bf.map((q, i) => mix(q, br[i], 0.45))
+  shell(alu, between(bf, bm, R(2, 1)), [-0.7, 0.7, 0], -1)
+  shell(alu, between(bm, br, R(3, 1)), [-0.7, 0.7, 0], 1)
   { // the tall three-pane window near the tip
-    const S = ruled(bFold, bRim), at = (q: number, t: number, d: number) => add(S(q, t), unit([-0.65, 0.76, -0.1]), d)
-    const pane = (p: Part, a: number, b: number, t0: number, t1: number, d: number) => face(p, [at(a, t0, d), at(b, t0, d), at(b, t1, d), at(a, t1, d)], [-0.65, 0.76, 0])
-    pane(white, 0.68, 0.87, 0.02, 0.985, 0.22)
-    for (let k = 0; k < 3; k++) pane(win, 0.688, 0.862, 0.05 + k * 0.313, 0.33 + k * 0.313, 0.27)
+    const out = unit([-0.65, 0.76, -0.1])
+    const at = (q: number, t: number, d: number) => { const k = Math.min(NB - 1, Math.floor(q * NB)), f = q * NB - k; return add(mix(mix(bm[k], bm[k + 1], f), mix(br[k], br[k + 1], f), t), out, d) }
+    const U = [0.68, 0.688, 0.75, 0.8125, 0.862, 0.87] // broken where the wall is
+    const pane = (p: Part, u: number[], t0: number, t1: number, d: number) => strip(p, u.map((q) => at(q, t0, d)), u.map((q) => at(q, t1, d)), [-0.65, 0.76, 0])
+    pane(white, U, 0.02, 0.985, 0.14)
+    for (const [t, o] of [[0.02, -1], [0.985, 1]]) strip(white, U.map((q) => at(q, t, 0)), U.map((q) => at(q, t, 0.14)), [0, 0, o])
+    for (const [q, o] of [[0.68, -1], [0.87, 1]]) face(white, [at(q, 0.02, 0), at(q, 0.02, 0.14), at(q, 0.985, 0.14), at(q, 0.985, 0)], [0.76 * o, 0.65 * o, 0])
+    for (let k = 0; k < 3; k++) pane(win, U.slice(1, -1), 0.05 + k * 0.313, 0.33 + k * 0.313, 0.2)
   }
-  strip(conc, down(sample(bFoot, 6)), sample(bFoot, 6), [-0.7, 0.7, 0])
-  shell(alu, ruled(valley, bIn), [-1, 0, 0.2], W, H)
+  strip(conc, down(bf), bf, [-0.7, 0.7, 0])
+  shell(alu, between(valley, bIn, 1), [-1, 0, 0.2], 1)
   // Roof: from the west rim over to the east eave, and on round to the hub.
-  const cValley = curve([[30.9, 21, 7.8], [22, 16.5, 7.9], [14, 9, 8], [7, 0, 7.6], [0, -9, 6.4]])
-  shell(alu, ruled((s) => bRim(1 - s), bEast), [0, 0, 1], W, H)
-  shell(alu, ruled(bIn, cValley), [0, 0, 1], W, H)
-  const bE = sample(bEast, 4), bEf = sample(curve([[19.1, 53.2, 0], [30.9, 21, 0]]), 4)
-  for (const o of [1, -1]) face(alu, [[-12.3, 23.6, -FOOT], [-11.6, 22.7, -FOOT], [-12, 22.4, 8], [-12.3, 23.6, 10.9]], [-o, -o * 0.3, 0])
+  const cValley = sample(curve([[30.9, 21, 7.8], [22, 16.5, 7.9], [14, 9, 8], [8, 0, 8.3], HUB]), NC)
+  const bE = sample(bEast, NB)
+  shell(alu, smooth(between([...[...br].reverse(), ...bIn.slice(1)], [...bE, ...cValley.slice(1)], R(16, 4))), [0, 0, 1], 1)
+  const bEf = straight(bf[NB], [30.9, 21, 0], NB)
   strip(conc, down(bEf), bEf, [1, 0.3, 0])
   strip(white, bEf, bE, [1, 0.3, 0])
 
   // ---------------------------------------------------------------- the east arm
   const cFoot = curve([[30.9, 21, 0], [34.7, 20.5, 0], [38.9, 19.2, 0], [42.4, 16.9, 0], [45.9, 14.4, 0], [52.5, 8.7, 0], [56.6, 4, 0]])
-  const cHead = curve([[30.9, 21, 6.9], [34.7, 20.5, 6.7], [38.9, 19.2, 6.4], [42.4, 16.9, 5.9], [45.9, 14.4, 5.3], [52.5, 8.7, 3.7], [56.6, 4, 2.6]])
-  const cRim = curve([[30.9, 21.2, 10.2], [34.8, 21, 10.4], [39.2, 19.7, 10.6], [42.8, 17.4, 10.6], [46.3, 14.9, 10.2], [52.9, 9.1, 7.2], [56.9, 4, 4.7]])
-  const cIn = curve([[30.9, 21.2, 10.2], [22, 16.5, 10], [14, 9, 9.6], [7, 0, 8.9], [0, -9, 6.8]])
+  const cHead = curve([[30.9, 21, 6.9], [34.7, 20.5, 6.7], [38.9, 19.2, 6.4], [42.4, 16.9, 5.9], [45.9, 14.4, 5.3], [52.5, 8.7, 3.7], [56.766, 4, 2.6]])
+  const cRim = curve([[30.9, 21, 10.2], [34.8, 21, 10.4], [39.2, 19.7, 10.6], [42.8, 17.4, 10.6], [46.3, 14.9, 10.2], [52.9, 9.1, 7.2], [56.9, 4, 4.7]])
+  const cIn = sample(curve([[30.9, 21, 10.2], [22, 16.5, 10], [14, 9, 9.6], [8, 0, 9.3], HUB]), NC)
   const cEnd = curve([[56.9, 4, 4.7], [48.6, -3.8, 6.8], [40.7, -11.6, 8.6]])
-  const dValley = curve([[40.7, -11.6, 8.6], [34, -12, 8.8], [24, -8, 8.8], [14, -4, 8.6], [6, -12, 9.4]])
+  const dValley = sample(curve([[40.7, -11.6, 8.6], [34, -12, 8.8], [24, -8.5, 8.8], [15, -8, 8.9], HUB]), NC)
   const n = 14 // the same foot in both models, so both meet the terrain alike
   const cf = sample(cFoot, n), ch = sample(cHead, n), no = (i: number): V3 => [cf[i][1] - cf[i + 1][1], cf[i + 1][0] - cf[i][0], 0]
   strip(conc, down(cf), cf, no)
   strip(win, cf, ch, no)
-  shell(alu, ruled(cHead, cRim), [0.3, 1, 0], W, H)
+  const cr = sample(cRim, n), ce = sample(cEnd, n)
+  shell(alu, between(ch, cr, R(2, 1)), [0.3, 1, 0], -1)
   /** Glazing bars along a curved front, between its foot and head. */
   const bars = (f: V3[], h: V3[], o: (i: number) => V3, z: number[], t = 0.09) => {
     for (const z0 of z) for (let i = 0; i < f.length - 1; i++) {
@@ -265,43 +310,47 @@ function build(detail: boolean) {
     }
   }
   bars(cf, ch, no, detail ? [0.15, 1, 1.9, 2.8, 3.7, 4.6, 5.5] : [1.4, 2.9, 4.4], detail ? 0.08 : 0.14)
-  shell(alu, ruled((s) => cRim(1 - s), (s) => cEnd(s)), [0, 0, 1], W, H)
-  shell(alu, ruled(cValley, cIn), [0, 1, 0.3], W, H)
-  shell(alu, ruled(cIn, dValley), [0, 0, 1], W, H)
-  face(white, [[56.6, 4, -FOOT], [40.7, -11.6, -FOOT], [40.7, -11.6, 8.6], [48.6, -3.8, 6.8], [56.9, 4, 4.7]], [0.7, -0.7, 0])
+  shell(alu, smooth(between([...[...cr].reverse(), ...cIn.slice(1)], [...ce, ...dValley.slice(1)], R(12, 3))), [0, 0, 1], 1)
+  shell(alu, between(cValley, cIn, 1), [0, 1, 0.3], -1)
+  strip(white, down(straight([56.6, 4, 0], [40.7, -11.6, 0], n)), straight([56.6, 4, 0], [40.7, -11.6, 0], n), [0.7, -0.7, 0])
+  strip(white, straight([56.6, 4, 0], [40.7, -11.6, 0], n), ce, [0.7, -0.7, 0])
 
   // ---------------------------------------------------------------- the south-east wedge
   const dFoot = curve([[40.7, -11.6, 0], [44, -17.4, 0], [45.2, -21.4, 0], [45.2, -27.1, 0], [44.2, -32.1, 0], [43.9, -34, 0]])
-  const dRim = curve([[40.9, -11.6, 11.4], [44.2, -17.2, 9.2], [45.5, -21.4, 7.9], [45.6, -27.1, 6.4], [44.8, -32.1, 5.3], [44.5, -35.2, 4.9]])
-  const eaveS: V3[] = [[18.4, -33.2, 7.1], [44.5, -35.2, 4.9]]
-  shell(alu, ruled(dFoot, dRim), [1, 0, 0], W, H)
-  strip(conc, down(sample(dFoot, 5)), sample(dFoot, 5), [1, 0, 0])
-  // The roof rises from the south eave to the ridge, with the dark panel under the peak.
-  const dSouth = curve([[44.5, -35.2, 4.9], [31.5, -34.2, 6], [18.4, -33.2, 7.1]])
-  // The entrance arm's outer edge runs on inside as the seam between the two roofs.
-  const roofOut = curve([[-27.1, -51.9, 0.3], [-17, -52.3, 1.6], [-7.8, -50.6, 3.2], [1.3, -48.2, 4.7], [8.3, -45.1, 5.8], [14.6, -39.9, 6.6], [18.4, -32, 7.3], [18.2, -22, 8.6], [14, -12, 9.4]])
-  let q0 = 0
-  for (let q = 0; q < 1; q += 0.002) if (Math.hypot(roofOut(q)[0] - 18.4, roofOut(q)[1] + 32) < Math.hypot(roofOut(q0)[0] - 18.4, roofOut(q0)[1] + 32)) q0 = q
-  const west0: V3 = [18.4, -33.2, 7.1]
-  const dWest: Line = (q) => (q < 0.05 ? curve([west0, roofOut(q0)])(q / 0.05) : q < 0.7 ? roofOut(q0 + ((1 - q0) * (q - 0.05)) / 0.65) : curve([[14, -12, 9.4], [6, -12, 9.4]])((q - 0.7) / 0.3))
-  const pk: V3 = [35, -17, 12.1], pw: V3 = [28.5, -15.5, 10.6]
-  const ridgeW = curve([pw, [18, -10, 9.8], [6, -12, 9.4]])
-  shell(alu, ruled((s) => dRim(1 - s), () => pk), [0, -0.3, 1], W, H)
-  shell(alu, ruled(dSouth, curve([pk, pw])), [0, -0.3, 1], W, H)
-  shell(alu, ruled(dWest, ridgeW), [0, 0, 1], W, H)
-  const joint: V3 = [40.7, -11.6, 11.4]
-  const ridge: Line = (q) => (q < 0.2 ? curve([joint, pk])(q / 0.2) : q < 0.4 ? curve([pk, pw])((q - 0.2) / 0.2) : ridgeW((q - 0.4) / 0.6))
-  shell(alu, ruled(dValley, ridge), [0, 1, 0.5], W, H)
-  { // dark strip of roof below the ridge
-    const S = ruled(dSouth, curve([pk, pw])), k = 0.3, a = (s: number, t: number) => add(S(s, t), [0, -0.1, 1], k)
-    face(seam, [a(0.05, 0.99), a(0.98, 0.99), a(1, 0.74), a(0.4, 0.84)], [0, -0.3, 1])
+  const dRim = curve([[40.7, -11.6, 11.4], [44.2, -17.2, 9.2], [45.5, -21.4, 7.9], [45.6, -27.1, 6.4], [44.8, -32.1, 5.3], [44.5, -35.2, 4.9]])
+  const C0: V3 = [44.5, -35.2, 4.9], W0: V3 = [18.4, -33.2, 7.1]
+  const ND = 10, df = sample(dFoot, ND), dr = sample(dRim, ND)
+  shell(alu, between(df, dr, R(3, 1)), [1, 0, 0], 1)
+  strip(conc, down(df), df, [1, 0, 0])
+  // The entrance arm's outer edge: its eave, then on inside as the seam between the two roofs.
+  const OUT: V3[] = [[-27.1, -51.9, 0.5], [-17, -52.3, 1.7], [-7.8, -50.6, 3.2], [1.3, -48.2, 4.7], [8.3, -45.1, 5.8], [12, -42.3, 6.3], [14.6, -39.9, 6.6], [16.5, -37.7, 6.8], [18.4, -32, 7.3], [18.3, -22, 8.5], [14.5, -15, 9.2], HUB]
+  const outer = curve(OUT), lens = OUT.map((q, i) => (i ? dist(OUT[i - 1], q) : 0)), sQ = lens.slice(0, 9).reduce((a, b) => a + b) / lens.reduce((a, b) => a + b)
+  const N1 = 22, N2 = 17, share = [...Array.from({ length: N1 }, (_, i) => (sQ * i) / N1), ...Array.from({ length: N2 + 1 }, (_, i) => sQ + ((1 - sQ) * i) / N2)]
+  const ro = share.map(outer)
+  // The roof rises from the south eave to a ridge. Below the peak a long dark
+  // well is cut into it (photos 2 and 3 look into it): its upper edge is the
+  // ridge from the peak pk down to pw, its lower edge q2-q1. q2 is where the
+  // sight lines of the two photos cross; q1 and pw are seen in one only.
+  const pk: V3 = [35, -17, 12.1], pw: V3 = [28.5, -15.5, 10.1], q1: V3 = [29.7, -20.2, 8.9], q2: V3 = [38, -20, 11.4], J0: V3 = [40.7, -11.6, 11.4]
+  const NV = 6, ridgeW = sample(curve([pw, [18, -10.5, 9.6], HUB]), N2 - 1), wellE = straight(q1, pw, 2)
+  const cq = straight(C0, q2, NV)
+  shell(alu, cq.map((_, i) => dr.map((q) => mix(q, q2, i / NV)).reverse()), [1, 0, 1], 1) // from the east rim up to q2
+  shell(alu, [0, 1, 2, 3, 4, 5, 6].map((i) => straight(mix(pk, J0, i / NV), mix(q2, J0, i / NV), 2)), [0, 0, 1], 1) // and from q2 to the ridge
+  shell(alu, between(straight(C0, W0, ND), straight(q2, q1, ND), NV), [0, -0.3, 1], 1)
+  shell(alu, smooth(between([W0, ...ro.slice(N1)], [...wellE, ...ridgeW.slice(1)], NV)), [0, 0, 1], 1)
+  shell(alu, between(dValley, [...straight(J0, pk, NV), ...straight(pk, pw, NC - NV - N2 + 1).slice(1), ...ridgeW.slice(1)], 1), [0, 1, 0.5], 1)
+  { // the well: a floor sunk below the roof, and its four sides
+    const w = [q2, pk, pw, q1], b = w.map((q): V3 => [q[0], q[1], q[2] - 1.1])
+    shell(skirt, between(straight(b[1], b[2], 4), straight(b[0], b[3], 4), 2), [0, 0, 1])
+    w.forEach((q, i) => { const l = (i + 1) % 4; face(seam, [b[i], b[l], w[l], q], [q[1] - w[l][1], w[l][0] - q[0], 0]) }) // the corners run anticlockwise
   }
   // South wall: flat pale panels under a dark eave.
-  const s0: V3 = [18.4, -32, 0], s1: V3 = [43.9, -34, 0]
+  const s0: V3 = [18.4, -32, 0], s1: V3 = [43.9, -34, 0], CB = mix(s1, C0, 4.4 / 4.9)
   face(white, [[s0[0], s0[1], -FOOT], [s1[0], s1[1], -FOOT], [s1[0], s1[1], 4.5], [s0[0], s0[1], 6.7]], [0, -1, 0])
-  face(seam, [eaveS[0], eaveS[1], [44.5, -35.2, 4.4], [18.4, -33.2, 6.4]], [0, -1, 0])
-  face(seam, [[18.4, -33.2, 6.4], [44.5, -35.2, 4.4], [43.9, -34, 4.5], [18.4, -32, 6.7]], [0, 0, -1])
-  face(white, [[s1[0], s1[1], 0], [44.5, -35.2, 4.4], [s1[0], s1[1], 4.5]], [0.5, -1, 0])
+  face(seam, [W0, C0, CB, [18.4, -33.2, 6.4]], [0, -1, 0])
+  face(seam, [W0, [18.4, -33.2, 6.4], [18.4, -32, 6.7], [18.4, -32, 7.3]], [-1, 0, 0])
+  face(seam, [[18.4, -33.2, 6.4], CB, [43.9, -34, 4.5], [18.4, -32, 6.7]], [0, 0, -1])
+  face(white, [[s1[0], s1[1], 0], CB, [s1[0], s1[1], 4.5]], [-1, -0.5, 0])
   // A hidden floor over the delivery yard, the lowest ground, 2 cm deeper than
   // the rest: the map samples a model's feet, and this way it grounds the low
   // and the detail model on the same spot.
@@ -319,40 +368,39 @@ function build(detail: boolean) {
   }
 
   // ---------------------------------------------------------------- the entrance arm
-  const eFoot = curve([[-27.1, -51.9, 0], [-17, -52.3, 0], [-7.8, -50.6, 0], [1.3, -48.2, 0], [8.3, -45.1, 0], [12, -42.3, 0], [14.6, -39.9, 0], [16.5, -37.7, 0], [18.4, -32, 0]])
-  const eEave = curve([[-27.1, -51.9, 0.3], [-17, -52.3, 1.6], [-7.8, -50.6, 3.2], [1.3, -48.2, 4.7], [8.3, -45.1, 5.8], [12, -42.3, 6.3], [14.6, -39.9, 6.6], [16.5, -37.7, 6.8], [18.4, -32, 7.3]])
-  const crest = curve([[-26.5, -48, 0.8], [-18, -46.8, 3.4], [-11, -43.6, 5.9], [-5, -39, 8.1], [0, -33.5, 9.8], [3.4, -27, 10.5], [5.4, -20, 10.3], [6, -12, 9.4]])
-  const lip = curve([[-25.8, -43.5, 0.3], [-19.4, -43.1, 1.9], [-15, -41.2, 3.1], [-10.4, -37.9, 4.6], [-7.4, -35, 5.7], [-4.9, -28.8, 6.7], [-3.4, -23, 5.8], [-2.9, -17.8, 4]])
-  const sill = curve([[-25.8, -43.5, 0.05], [-19.2, -43.6, 0.3], [-14, -42.2, 1], [-9.2, -39, 1.8], [-6, -36, 2.4], [-3.2, -29.5, 3], [-1.8, -23, 3], [-1.6, -17.8, 2.9]])
-  shell(alu, arched3(roofOut, crest, lip), [0, 0, 1], W, H)
-  shell(alu, ruled(lip, sill), [-0.7, 0.7, 0], W, H)
-  shell(alu, ruled(eFoot, eEave), [0.4, -1, 0], W, H)
-  strip(conc, down(sample(eFoot, 36)), sample(eFoot, 36), (i) => (i > 27 ? [1, -0.3, 0] : [0.2, -1, 0]))
-  face(alu, [[-27.1, -51.9, -FOOT], [-25.8, -43.5, -FOOT], [-25.8, -43.5, 0.3], [-26.5, -48, 0.8], [-27.1, -51.9, 0.3]], [-1, 0.15, 0])
-  { // the hub: the arms' roofs meet over the foyer
-    const ring: V3[] = [[-3, -14, 5.2], [0, -9, 6.8], [4, -9, 8.2], [6, -12, 9.4], [5.4, -16, 10], [-2.9, -17.8, 4]]
-    face(alu, ring, [0, 0, 1])
-    face(alu, [[-5, -16.5, 3.4], [-3, -8, 5], [6, -7, 7.4], [9, -12, 8.4], [4, -20, 8.4]], [0, 0, 1]) // closes the seams from above
-    face(alu, [[4, -18, 8.2], [6, -10, 8.0], [14, -4.8, 8.0], [24, -9.5, 8.2], [18, -20, 8.1]], [0, 0, 1]) // and those round the south-east roof
-  }
+  const eEave: Line = (s) => outer(s * sQ), eFoot: Line = (s) => { const q = eEave(s); return [q[0], q[1], 0] }
+  const crest = curve([[-26.5, -48, 1], [-18, -46.8, 3.4], [-11, -43.6, 5.9], [-5, -39, 8.1], [0, -33.5, 9.8], [3.4, -27, 10.5], [5.4, -20, 10.3], HUB])
+  const lip = curve([[-25.8, -43.5, 0.55], [-19.4, -43.1, 2], [-15, -41.2, 3.1], [-10.4, -37.9, 4.6], [-7.4, -35, 5.7], [-4.9, -28.8, 6.7], [-3.4, -23, 5.8], E0])
+  const sill = curve([[-25.8, -43.5, 0.25], [-19.2, -43.6, 0.3], [-14, -42.2, 1], [-9.2, -39, 1.8], [-6, -36, 2.4], [-3.2, -29.5, 3], [-1.8, -23, 3], end(fold[NA], E0, 2.9)])
+  const NE = R(16, 4), le = share.map(lip), sl = share.map(sill)
+  // One smooth hump from the outer edge over the crest to the lip; at the hub it closes on the north arm's roof.
+  const hump = share.map((s, i) => { const a = curve([ro[i], crest(s), le[i]].filter((q, k, l) => !k || dist(q, l[k - 1]) > 0.01)), m = i === share.length - 1 ? 0 : dist(ro[i], crest(s)) / (dist(ro[i], crest(s)) + dist(crest(s), le[i])); return Array.from({ length: NE + 1 }, (_, j) => a(j < NE / 2 ? (m * j * 2) / NE : m + (1 - m) * ((j * 2) / NE - 1))) })
+  shell(alu, hump, [0, 0, 1], 1)
+  shell(alu, between(le, sl, R(2, 1)), [-0.7, 0.7, 0], -1)
+  const eo2 = ro.slice(0, N1 + 1), ef = eo2.map((q): V3 => [q[0], q[1], 0])
+  shell(alu, between(ef, eo2, R(3, 1)), [0.4, -1, 0], 1)
+  strip(conc, down(ef), ef, (i) => [ef[i + 1][1] - ef[i][1], ef[i][0] - ef[i + 1][0], 0])
+  strip(alu, down(hump[0]), hump[0], [-1, 0.15, 0])
   // The long window under the clad band, on its south-east side.
   const band = Array.from({ length: detail ? 15 : 7 }, (_, i, a = detail ? 14 : 6) => 0.53 + (0.42 * i) / a)
   const eo = (s: number): V3 => { const a = eFoot(s - 0.01), b = eFoot(s + 0.01); return unit([b[1] - a[1], a[0] - b[0], 0]) }
   const bandAt = (s: number, z: number, d: number) => { const e = eEave(s), f = eFoot(s); return add([f[0] + (e[0] - f[0]) * (z / 7), f[1] + (e[1] - f[1]) * (z / 7), z], eo(s), d) }
   const bTop = (s: number) => 0.9 + 2.2 * Math.min(1, (s - 0.53) / 0.16 + 0.05)
-  strip(win, band.map((s) => bandAt(s, 0.8, 0.24)), band.map((s) => bandAt(s, bTop(s), 0.24)), (i) => eo(band[i]))
+  strip(win, band.map((s) => bandAt(s, 0.8, 0.12)), band.map((s) => bandAt(s, bTop(s), 0.12)), (i) => eo(band[i]))
+  strip(win, band.map((s) => bandAt(s, bTop(s), 0)), band.map((s) => bandAt(s, bTop(s), 0.12)), [0, 0, 1])
+  for (const [s, o] of [[band[0], -1], [band[band.length - 1], 1]]) { const e = eo(s); face(win, [bandAt(s, 0.8, 0), bandAt(s, 0.8, 0.12), bandAt(s, bTop(s), 0.12), bandAt(s, bTop(s), 0)], [-e[1] * o, e[0] * o, 0]) }
   for (const z of detail ? [1.3, 1.85, 2.4] : [1.55, 2.3]) for (let i = 0; i < band.length - 1; i++) if (bTop(band[i]) > z + 0.1)
-    face(white, [bandAt(band[i], z - 0.06, 0.32), bandAt(band[i + 1], z - 0.06, 0.32), bandAt(band[i + 1], z + 0.06, 0.32), bandAt(band[i], z + 0.06, 0.32)], eo(band[i]))
+    face(white, [bandAt(band[i], z - 0.06, 0.18), bandAt(band[i + 1], z - 0.06, 0.18), bandAt(band[i + 1], z + 0.06, 0.18), bandAt(band[i], z + 0.06, 0.18)], eo(band[i]))
 
   // The entrance: a glazed front set back under the lip, a clad wall at each end.
-  const inner = curve([[-19, -44.6, 0], [-14.5, -44.4, 0], [-9, -42.5, 0], [-3.8, -38.8, 0], [0, -33, 0], [1.6, -27, 0], [1.6, -22, 0], [0.2, -17.6, 0], [-2.4, -16.2, 0]])
-  const m = 28, inn = sample(inner, m)
+  const inner = curve([[-19, -44.6, 0], [-14.5, -44.4, 0], [-9, -42.5, 0], [-3.8, -38.8, 0], [0, -33, 0], [1.6, -27, 0], [1.6, -22, 0], [0.2, -18.2, 0], [sl[N1 + N2][0], sl[N1 + N2][1], 0]])
+  const m = share.length - 1, inn = share.map(inner)
   const io = (i: number): V3 => [inn[i][1] - inn[i + 1][1], inn[i + 1][0] - inn[i][0], 0]
-  const sl = sample(sill, m), head = inn.map((q, i) => [q[0], q[1], Math.max(0.25, sl[i][2] + 0.15)] as V3)
+  const head = inn.map((q, i) => [q[0], q[1], i === m ? sl[i][2] : Math.max(0.25, sl[i][2] + 0.15)] as V3)
   strip(seam, sl, head, [0, 0, -1])
-  face(conc, [[-25.8, -43.5, -FOOT], [-19, -44.6, -FOOT], [-19, -44.6, 0.3], [-25.8, -43.5, 0.3]], [0, 1, 0])
-  for (const o of [1, -1]) face(alu, [[-2.8, -17.8, -FOOT], [-3, -14, -FOOT], [-3, -14, 5.2], [-3.1, -16.2, 4.2], [-2.9, -17.8, 4]], [o, 0, 0])
-  const glassy = (i: number) => i / m > 0.27 && i / m < 0.73
+  face(conc, [[-25.8, -43.5, -FOOT], [-19, -44.6, -FOOT], [-19, -44.6, 0.45], [-25.8, -43.5, 0.25]], [0, 1, 0])
+  for (const o of [1, -1]) fan(alu, [sl[m], [inn[m][0], inn[m][1], -FOOT], [foot[NA][0], foot[NA][1], -FOOT], foot[NA], fold[NA]], [o, 0, 0]) // the end of the great arm's wall
+  const glassy = (i: number) => share[i] > 0.27 && share[i] < 0.73
   for (let i = 0; i < m; i++) {
     face(glassy(i) ? win : skirt, [inn[i], inn[i + 1], head[i + 1], head[i]], io(i))
     face(conc, [[inn[i][0], inn[i][1], -FOOT], [inn[i + 1][0], inn[i + 1][1], -FOOT], inn[i + 1], inn[i]], io(i))
