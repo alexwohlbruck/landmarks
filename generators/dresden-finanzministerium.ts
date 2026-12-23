@@ -73,7 +73,7 @@ export function buildFinanzministerium(detail: boolean, log = false) {
   const all = [S, O, R, W, G, X]
   let last = 0
   const mark = (n: string) => { const t = all.reduce((s: number, p: Part) => s + p.triangles, 0); if (log) console.log(`  ${n}: ${t - last}`); last = t }
-  const { K, fpoly, cap, prism, extrude, lathe, lump, column, fbox, run, archBand, rectW, arch, sq, fl, roofQ, balustrade } = softKit(detail, { D: O, R, W })
+  const { K, fpoly, cap, prism, extrude, lathe, lump, column, fbox, run, archBand, rectW, arch, sq, fl, roofQ, balustrade, strip } = softKit(detail, { D: O, R, W })
   let seed = 11
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
   const both = (f: (g: number) => void) => { f(-1); f(1) }
@@ -86,8 +86,7 @@ export function buildFinanzministerium(detail: boolean, log = false) {
     return r
   }
   /** A course: its face and the slanting underside, smooth over the edge; the slit above it shows the wall. */
-  const course = (part: Part, F: Face, a0: number, b0: number, h0: number, h1: number, d: number) => {
-    const a = a0 < 0.001 ? -d : a0, b = b0 > F.L - 0.001 ? F.L + d : b0 // meets its neighbour round the corner
+  const course = (part: Part, F: Face, a: number, b: number, h0: number, h1: number, d: number) => {
     const P: V3[] = [F.P(a, h0 - 0.1, 0), F.P(b, h0 - 0.1, 0), F.P(b, h0, d), F.P(a, h0, d), F.P(b, h1, d), F.P(a, h1, d)], u: V3 = [F.o[0] * 0.6, F.o[1] * 0.6, -0.8], m: V3 = [F.o[0] * 0.9, F.o[1] * 0.9, -0.43]
     part.tri(P[0], P[1], P[2], undefined, undefined, undefined, [u, u, m]); part.tri(P[0], P[2], P[3], undefined, undefined, undefined, [u, m, m]); part.tri(P[3], P[2], P[4], undefined, undefined, undefined, [m, m, F.N]); part.tri(P[3], P[4], P[5], undefined, undefined, undefined, [m, F.N, F.N])
   }
@@ -153,10 +152,10 @@ export function buildFinanzministerium(detail: boolean, log = false) {
       const out = (a: number): XY => { const x = Math.cos(a), y = Math.sin(a), r = Math.min((top - spring) / Math.max(y, 0.01), (w / 2 + 0.78) / Math.max(Math.abs(x), 0.01)); return [c + r * x, spring + r * y] }
       const inn = (a: number): XY => [c + r0 * Math.cos(a), spring + r0 * Math.sin(a)]
       const q = [inn(a0), out(a0), out(a1), inn(a1)], d = i === 2 ? 0.2 : 0.13, tone = part
-const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x, z, 0)), m = (a0 + a1) / 2, nn = [-1, -1, 1, 1].map((g: number, k: number): V3 => { const u = -Math.sin(m) * g, v = Math.cos(m) * g - (k === 0 || k === 3 ? 0.4 : 0); return [F.o[0] * 0.75 + F.t[0] * u * 0.6, F.o[1] * 0.75 + F.t[1] * u * 0.6, v * 0.6] })
+const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x, z, 0)), m = (a0 + a1) / 2, nn = [-1, -1, 1, 1].map((g: number, k: number): V3 => { const h = k % 3 ? 0.35 : -0.35, u = -Math.sin(m) * g + Math.cos(m) * h, v = Math.cos(m) * g + Math.sin(m) * h; return [F.o[0] * 0.75 + F.t[0] * u * 0.6, F.o[1] * 0.75 + F.t[1] * u * 0.6, v * 0.6] })
       const T3 = (a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3) => { const l = (n: V3): V3 => { const h = Math.hypot(...n) || 1; return [n[0] / h, n[1] / h, n[2] / h] }; tone.tri(a, b, c, undefined, undefined, undefined, [l(na), l(nb), l(nc)]) }
       T3(f[0], f[1], f[2], nn[0], nn[1], nn[2]); T3(f[0], f[2], f[3], nn[0], nn[2], nn[3])
-      for (const [k, e] of [[0, 1], [2, 3]]) { T3(g0[k], g0[e], f[e], nn[k], nn[e], nn[e]); T3(g0[k], f[e], f[k], nn[k], nn[e], nn[k]) }
+      for (const [k, e] of [[0, 1], [1, 2], [2, 3], [3, 0]]) { T3(g0[k], g0[e], f[e], nn[k], nn[e], nn[e]); T3(g0[k], f[e], f[k], nn[k], nn[e], nn[k]) }
     }
   }
   const lowerOpens = (b: Bay): Open[] => {
@@ -185,7 +184,7 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     }
     const w = b.g === 'big' ? 2.2 : GW, z0 = b.g === 'big' ? 6.3 : GS, sp = b.g === 'big' ? 8.5 : GP
     fpoly(X, F, rectShape(b.s, w, sp - 0.08, sp + 0.08), -0.29); fpoly(X, F, rectShape(b.s, 0.14, z0, sp + w / 2 - 0.05), -0.22)
-    fan(F, b.s, w, sp, Z.belt - 0.03); fbox(S, F, b.s - w / 2 - 0.22, b.s + w / 2 + 0.22, z0 - 0.2, z0, 0, 0.2, 'klr')
+    fan(F, b.s, w, sp, Z.belt - 0.03); fbox(S, F, b.s - w / 2 - 0.22, b.s + w / 2 + 0.22, z0 - 0.2, z0, 0, 0.2, 'k')
   }
   /** `one` joins the lights of a window into one opening, the mullions are set in later. */
   const upperOpens = (b: Bay, one = false): Open[] => one ? [sq(b.s, span(b.p ?? 1, 1.6, 1.05), P0, P1, 0.35), ...(b.u === 0 ? [] : [sq(b.s, span(b.u ?? 2, 1.3, 1.0), U0, U1, 0.35)])] : [
@@ -209,24 +208,27 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     }
     for (const [o, w] of lights(b.p ?? 1, 1.6, 1.05)) sash(F, c + o, w, P0, P1, -0.35, w > 1.1)
     for (const g of [-1, 1]) fpoly(S, F, rectShape(c + g * (wp / 2 + 0.17), 0.34, P0, P1), 0.09)
-    fbox(S, F, c - wp / 2 - 0.36, c + wp / 2 + 0.36, P1, P1 + 0.4, 0, 0.14, 'klr')
-    fbox(S, F, c - wp / 2 - 0.45, c + wp / 2 + 0.45, P0 - 0.2, P0, 0, 0.24, 'klr')
-    if (hood === 'flat') fbox(S, F, c - wp / 2 - 0.62, c + wp / 2 + 0.62, 15.3, 15.6, 0, 0.42, 'klr')
+    fbox(S, F, c - wp / 2 - 0.36, c + wp / 2 + 0.36, P1, P1 + 0.4, 0, 0.14, (hood === 'tri' || hood === 'seg') && (b.p ?? 1) === 1 ? 'klrt' : 'k')
+    fbox(S, F, c - wp / 2 - 0.45, c + wp / 2 + 0.45, P0 - 0.2, P0, 0, 0.24, 'k')
+    if (hood === 'flat') fbox(S, F, c - wp / 2 - 0.62, c + wp / 2 + 0.62, 15.3, 15.6, 0, 0.42, 'k')
     if (hood === 'tri' || hood === 'seg') {
       const w = wp + 1.5
-      if ((b.p ?? 1) === 1) for (const g of [-1, 1]) { fbox(S, F, c + g * (wp / 2 + 0.52) - 0.17, c + g * (wp / 2 + 0.52) + 0.17, P0 - 0.1, 15.0, 0, 0.34, 'kbt') }
-      fbox(S, F, c - w / 2, c + w / 2, 15.0, 15.24, 0, 0.45, 'kt')
+      if ((b.p ?? 1) === 1) for (const g of [-1, 1]) { fbox(S, F, c + g * (wp / 2 + 0.52) - 0.17, c + g * (wp / 2 + 0.52) + 0.17, P0 - 0.1, 15.0, 0, 0.34, 'kt') }
+      fbox(S, F, c - w / 2, c + w / 2, 15.0, 15.24, 0, 0.45, 'k')
       const o = hoodShape(c, w, 15.24, 0.95, hood), i = hoodShape(c, w - 0.8, 15.24, 0.66, hood)
       if (hood === 'tri') for (const g of [-1, 1]) {
         const x = c + (g * w) / 2, y = c + g * (w / 2 - 0.66), n: V3 = [F.t[0] * g, F.t[1] * g, 1.2]
         fpoly(S, F, [[x, 15.24], [c, 16.19], [c, 15.9], [y, 15.24]], 0.45); poly(S, [F.P(x, 15.24, 0), F.P(x, 15.24, 0.45), F.P(c, 16.19, 0.45), F.P(c, 16.19, 0)], n); poly(S, [F.P(y, 15.24, 0), F.P(y, 15.24, 0.45), F.P(c, 15.9, 0.45), F.P(c, 15.9, 0)], [-n[0], -n[1], -n[2]])
       }
-      else E(S, F, [...o.slice(1), o[0], i[0], ...i.slice(1).reverse()], 0, 0.45)
+      else {
+        const ring = (q: XY[], d: number): V3[] => [...q.slice(1), q[0]].map(([x, z]: XY): V3 => F.P(x, z, d)), m = o.length, N = o.map((): V3 => F.N), up = Array.from({ length: m }, (_: unknown, k: number): V3 => { const u = 1 - (2 * k) / (m - 1), l = Math.hypot(u, 1); return [(F.t[0] * u) / l, (F.t[1] * u) / l, 1 / l] })
+        strip(S, ring(o, 0.45), ring(i, 0.45), N, N); strip(S, ring(o, 0), ring(o, 0.45), up, up); strip(S, ring(i, 0.45), ring(i, 0), up.map(([x, y, z]: V3): V3 => [-x, -y, -z]), up.map(([x, y, z]: V3): V3 => [-x, -y, -z]))
+      }
       fpoly(S, F, i, 0.08)
     }
     if (b.u === 0) return
     const l = lights(b.u ?? 2, 1.3, 1.0); sash(F, c, wu, U0, U1, -0.35, false)
-    fbox(S, F, c - wu / 2 - 0.3, c + wu / 2 + 0.3, U1, U1 + 0.34, 0, 0.14, 'klr')
+    fbox(S, F, c - wu / 2 - 0.3, c + wu / 2 + 0.3, U1, U1 + 0.34, 0, 0.14, 'k')
     for (const g of [-1, 1]) fpoly(S, F, rectShape(c + g * (wu / 2 + 0.13), 0.26, U0 - 0.14, U1), 0.09)
     for (let i = 0; i < l.length - 1; i++) { const a = c + l[i][0] + l[i][1] / 2, e = c + l[i + 1][0] - l[i + 1][1] / 2; fpoly(S, F, [[a, U0], [e, U0], [e, U1], [a, U1]], -0.04) }
     const lp = lights(b.p ?? 1, 1.6, 1.05); for (let i = 0; i < lp.length - 1; i++) fpoly(S, F, [[c + lp[i][0] + lp[i][1] / 2, P0], [c + lp[i + 1][0] - lp[i + 1][1] / 2, P0], [c + lp[i + 1][0] - lp[i + 1][1] / 2, P1], [c + lp[i][0] + lp[i][1] / 2, P1]], -0.04)
@@ -254,10 +256,23 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
   const pilaster = (F: Face, c: number, w: number, part: Part, d = 0.2) => {
     if (!detail) { fpoly(part, F, rectShape(c, w - 0.15, Z.up, Z.cap), 0.07); return }
     fbox(part, F, c - w / 2 - 0.12, c + w / 2 + 0.12, Z.up, 12.6, 0, d + 0.12, 'kb'); K.fbox(part, F, c - w / 2, c + w / 2, 12.6, 19.4, 0, d, 'ktb')
-    fbox(S, F, c - w / 2 - 0.04, c + w / 2 + 0.04, 19.4, 19.72, 0, d + 0.06, 'k'); fbox(S, F, c - w / 2 - 0.17, c + w / 2 + 0.17, 19.72, 20.1, 0, d + 0.17, 'k')
+    fbox(S, F, c - w / 2 - 0.04, c + w / 2 + 0.04, 19.4, 19.72, 0, d + 0.06, 'kt'); fbox(S, F, c - w / 2 - 0.17, c + w / 2 + 0.17, 19.72, 20.1, 0, d + 0.17, 'k')
   }
   /** A rusticated corner strip on the upper storeys. */
-  const pier = (F: Face, s0: number, s1: number, pale = 0.35, d = 0.16) => { if (detail) { courses(F, s0, s1, Z.up + 0.45, 19.5, [], 0.86, d, O, pale * 0.6); fbox(S, F, s0, s1, 19.55, 20.1, 0, d + 0.07, 'kt') } }
+  const pier = (F: Face, s0: number, s1: number, pale = 0.35, d = 0.16, open = 0, wrap = false) => { // open: -1 or 1 where no courses go on round the corner; the strip ends flat there. wrap: its cap meets another round the corner
+    if (!detail) return
+    const a = open < 0 ? s0 + 0.002 : s0, b = open > 0 ? s1 - 0.002 : s1
+    courses(F, a, b, Z.up + 0.45, 19.5, [], 0.86, d, O, pale * 0.6); fbox(S, F, wrap && s0 < 0.001 ? -d - 0.07 : a, wrap && s1 > F.L - 0.001 ? F.L + d + 0.07 : b, 19.55, 20.1, 0, d + 0.07, 'k')
+    if (open) cheek(F, open < 0 ? a : b, d)
+  }
+  /** The flat end of a rusticated strip, seen from both sides through its joints. */
+  const cheek = (F: Face, q: number, d: number) => { for (const g of [-1, 1]) poly(O, [F.P(q, Z.up, 0), F.P(q, Z.up, d + 0.005), F.P(q, 19.55, d + 0.005), F.P(q, 19.55, 0)], [F.t[0] * g, F.t[1] * g, 0]) }
+  /** A square bead filling the outer corner between two rusticated fronts that look towards u and v, flush with their courses. */
+  const corner = (p: XY, u: XY, v: XY, e: number, z0: number, z1: number, top = false) => {
+    const m = 1 + u[0] * v[0] + u[1] * v[1]
+    const at = (z: number): V3[] => [[p[0] + u[0] * e, p[1] + u[1] * e, z], [p[0] + ((u[0] + v[0]) * e) / m, p[1] + ((u[1] + v[1]) * e) / m, z], [p[0] + v[0] * e, p[1] + v[1] * e, z], [p[0], p[1], z], [p[0] + u[0] * e, p[1] + u[1] * e, z]], N: V3[] = [[u[0], u[1], 0], [(u[0] + v[0]) * Math.SQRT1_2, (u[1] + v[1]) * Math.SQRT1_2, 0], [v[0], v[1], 0], [-(u[0] + v[0]) * Math.SQRT1_2, -(u[1] + v[1]) * Math.SQRT1_2, 0], [u[0], u[1], 0]] // its inner sides close the joints
+    strip(O, at(z0), at(z1), N, N); if (top) poly(O, at(z1).slice(0, 4), [0, 0, 1])
+  }
 
   // ================= the river front =================
   const hoods = (k: number): Hood => (k % 2 ? 'seg' : 'tri')
@@ -265,7 +280,7 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     const at = (y: number, a: number, b: number) => (g > 0 ? face([a, y], [b, y]) : face([-b, y], [-a, y]))
     const sx = (F: Face, x: number) => (g > 0 ? x - F.a[0] : -x - F.a[0])
     // side bay of the centre block and its return
-    { const F = at(CY, PW, CB), c = sx(F, 17.2); front(F, [{ s: c, hood: 'flat', p: 1, u: 2 }], { lowPale: 0.3 }); pier(F, ...(g > 0 ? [F.L - 1.15, F.L] : [0, 1.15]) as XY, 0.25)
+    { const F = at(CY, PW, CB), c = sx(F, 17.2); front(F, [{ s: c, hood: 'flat', p: 1, u: 2 }], { lowPale: 0.3 }); pier(F, ...(g > 0 ? [F.L - 1.15, F.L] : [0, 1.15]) as XY, 0.25, 0.16, g)
       const T = g > 0 ? face([CB, CY], [CB, SW]) : face([-CB, SW], [-CB, CY]); front(T, [], { lowPale: 0.3 }) }
     // wing with its portal
     { const F = at(SW, CB, 50.9), ax = Array.from({ length: 7 }, (_: unknown, k: number) => 21.95 + k * 4.45), pc = sx(F, ax[3])
@@ -278,8 +293,8 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
   function portal(F: Face, c: number) {
     if (detail) { fpoly(W, F, rectShape(c, 2.4, 5.0, 6.5), -0.52); fpoly(X, F, rectShape(c, 0.2, 1.9, 7.9), -0.44) }
     both((g: number) => {
-      fbox(O, F, c + g * 2.35 - 0.8, c + g * 2.35 + 0.8, 0, 8.6, 0, 0.55, 'kb')
-      const p = F.P(c + g * 2.35, 0, 0.95); column(S, p[0], p[1], 0.42, 3.1, 8.6, { n: 8, capH: 0.6 })
+      fbox(O, F, c + g * 2.35 - 0.8, c + g * 2.35 + 0.8, 0, 8.6, 0, 0.55, 'kbt')
+      const p = F.P(c + g * 2.35, 0, 0.95); column(S, p[0], p[1], 0.42, 3.1, 8.6, { n: 8, capH: 0.6, closed: true })
       fbox(O, F, c + g * 2.35 - 0.62, c + g * 2.35 + 0.62, 0, 3.1, 0.5, 1.5, 'kb')
     })
     archBand(S, F, c, 2.7, 6.7, 0.35, 0.18); if (detail) { E(S, F, [[c - 0.25, 7.95], [c + 0.25, 7.95], [c + 0.4, 8.6], [c - 0.4, 8.6]], 0, 0.5) }
@@ -295,12 +310,12 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     front(M, [{ s: M.L / 2, g: 'twin', p: 3, u: 3, hood: south ? 'none' : 'seg' }], { up: o.up, upF: face([F.P(mid[0], 0)[0], F.P(mid[0], 0)[1]], [F.P(mid[1], 0)[0], F.P(mid[1], 0)[1]]) })
     for (const e of [0, 1]) { const s0 = e ? M.L : 0, T = e ? face([M.P(M.L, 0)[0], M.P(M.L, 0)[1]], [F.P(mid[1], 0)[0], F.P(mid[1], 0)[1]]) : face([F.P(mid[0], 0)[0], F.P(mid[0], 0)[1]], [M.P(0, 0)[0], M.P(0, 0)[1]]); rectW(O, T, 0, T.L, 0, Z.belt + 0.1); courses(T, 0, T.L, Z.pl, Z.s1, [], 1.05, 0.13, O, 0); courses(T, 0, T.L, Z.g0, Z.belt, [], 0.66)
       const p = M.P(s0 + (e ? -0.75 : 0.75), 0, -0.55); K.fbox(S, M, s0 + (e ? -1.45 : 0.05), s0 + (e ? -0.05 : 1.45), Z.up, 12.5, -0.9, 0.1, 'kb')
-      column(S, p[0], p[1], 0.52, 12.5, Z.cap, { n: 10, capH: 1.0 }); if (detail) lathe(S, p[0], p[1], [[0.48, 12.98], [0.65, 13.1], [0.65, 14.3], [0.44, 14.62]], 10, { top: false }) }
-    { const q = (s: number, d: number): V3 => { const r = M.P(s, Z.cap, d); return r }; poly(S, [q(0, 0.02), q(M.L, 0.02), q(M.L, -0.95), q(0, -0.95)], [0, 0, -1]); poly(O, [q(0, 0), q(M.L, 0), q(M.L, -0.95), q(0, -0.95)].map((v: V3): V3 => [v[0], v[1], Z.up]), [0, 0, 1]) }
+      column(S, p[0], p[1], 0.52, 12.5, Z.cap, { n: 9, capH: 1.0 }); if (detail) lathe(S, p[0], p[1], [[0.48, 12.98], [0.65, 13.1], [0.65, 14.3], [0.44, 14.62]], 8, { top: false }) }
+    { const q = (s: number, d: number): V3 => { const r = M.P(s, Z.cap, d); return r }; poly(S, [q(0, 0), q(M.L, 0), q(M.L, -0.95), q(0, -0.95)], [0, 0, -1]); poly(O, [q(0, 0), q(M.L, 0), q(M.L, -0.95), q(0, -0.95)].map((v: V3): V3 => [v[0], v[1], Z.up]), [0, 0, 1]) }
     // the strip at the wing's side ends flat against a cheek, the outer one turns the corner
-    const inner = Math.abs(L.a[0]) < 60 ? [L, 0.002, -1] as const : [Q, Q.L - 0.002, 1] as const, I = inner[0], q0 = inner[1]
-    pier(L, I === L ? q0 : 0, 1.0, 0.4); pier(Q, Q.L - 1.0, I === Q ? q0 : Q.L, 0.4)
-    if (detail) poly(O, [I.P(q0, Z.up, 0), I.P(q0, Z.up, 0.165), I.P(q0, 19.56, 0.165), I.P(q0, 19.56, 0)], [I.t[0] * inner[2], I.t[1] * inner[2], 0])
+    const inner = Math.abs(L.a[0]) < 60 ? [L, 0.002] as const : [Q, Q.L - 0.002] as const, I = inner[0], q0 = inner[1]
+    pier(L, I === L ? q0 : 0, 1.0, 0.4, 0.16, 0, true); pier(Q, Q.L - 1.0, I === Q ? q0 : Q.L, 0.4, 0.16, 0, true)
+    if (detail) cheek(I, q0, 0.16)
   }
   mark('river front')
 
@@ -314,21 +329,21 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
         const a = i ? s - 2.5 : 1, b = i < 4 ? s + 2.5 : B.L - 1
         rectW(S, B, a, b, Z.belt, 22.5, [sq(s, 1.65, 11.9, 14.7, 0.3), sq(s - 0.85, 1.35, 17.4, 19.85, 0.3), sq(s + 0.85, 1.35, 17.4, 19.85, 0.3)])
         sash(B, s, 1.65, 11.9, 14.7, -0.3); both((g: number) => sash(B, s + g * 0.85, 1.35, 17.4, 19.85, -0.3))
-        both((g: number) => fbox(S, B, s + g * 1.03 - 0.18, s + g * 1.03 + 0.18, 11.9, 14.7, 0, 0.12, 'kb')); fbox(S, B, s - 1.25, s + 1.25, 14.7, 15.1, 0, 0.16, 'k')
+        both((g: number) => fbox(S, B, s + g * 1.03 - 0.18, s + g * 1.03 + 0.18, 11.9, 14.7, 0, 0.12, 'kbt')); fbox(S, B, s - 1.25, s + 1.25, 14.7, 15.1, 0, 0.16, 'k')
         fbox(S, B, s - 1.85, s + 1.85, 19.95, 20.35, 0, 0.14, 'k'); fbox(S, B, s - 1.8, s + 1.8, 17.1, 17.35, 0, 0.18, 'k')
       })
       K.fbox(S, B, 1, B.L - 1, 16.3, 16.6, 0, 0.12, 'klr')
     } else { rectW(S, B, 1, B.L - 1, Z.belt, 22.5); for (const s of cs) { fpoly(W, B, rectShape(s, 1.65, 11.9, 14.7), 0.07); both((g: number) => fpoly(W, B, rectShape(s + g * 0.85, 1.35, 17.4, 19.85), 0.07)) } }
     cap(S, [[-PW, PY], [PW, PY], [PW, y0], [-PW, y0]], Z.up); cap(S, [[-PW, PY], [PW, PY], [PW, y0], [-PW, y0]], 22.2, false)
     for (const x of [-7.6, -2.55, 2.55, 7.6]) column(S, x, PY + 0.85, 0.62, 11.95, 22.2, { n: 12, capH: 1.5 })
-    for (const x of [-7.6, -2.55, 2.55, 7.6]) K.box(S, x - 0.85, x + 0.85, PY + 0.02, PY + 1.7, Z.up, 11.95, 'b')
+    for (const x of [-7.6, -2.55, 2.55, 7.6]) K.box(S, x - 0.85, x + 0.85, PY + 0.02, PY + 1.7, Z.up, 11.95, 'bk')
     both((g: number) => { // corner piers
-      const a = g > 0 ? PW - 2.35 : -PW + 0.05, b = a + 2.3, P = K.box; P(O, a, b, PY + 0.1, y0 + 0.02, Z.up, 20.7, 'tb'); P(S, a - 0.05, b + 0.05, PY + 0.05, CY, 20.7, 22.2, 't')
+      const a = g > 0 ? PW - 2.35 : -PW + 0.05, b = a + 2.3, P = K.box; P(O, a, b, PY + 0.1, y0 + 0.02, Z.up, 20.7, 'tb'); P(S, a - 0.05, b + 0.05, PY + 0.05, y0 + 0.02, 20.7, 22.2, 't')
       if (detail) { const f = face([a, PY + 0.1], [b, PY + 0.1]), i = g > 0 ? face([a, y0], [a, PY + 0.1]) : face([b, PY + 0.1], [b, y0]), e = g > 0 ? face([b, PY + 0.1], [b, CY]) : face([a, CY], [a, PY + 0.1])
         for (const [q, p] of [[f, 0.35], [i, 0.7], [e, 0.25]] as Array<[Face, number]>) courses(q, 0, q.L, 12.0, 20.6, [], 0.72, 0.13, O, p)
-        for (const x of [a, b]) { const h = x > a ? 0.03 : -0.03; lathe(O, x + h, PY + 0.07, [[0.042, 12.0], [0.042, 20.7]], 4, { top: false }) }
-        for (const q of [f, i, e]) { fbox(S, q, -0.12, q.L + 0.12, 21.8, 22.2, 0, 0.3, 'kt'); for (let k = 0; k < 4; k++) { const s = (q.L * (k + 0.5)) / 4; E(S, q, [[s - 0.22, 20.9], [s + 0.22, 20.9], [s + 0.3, 21.5], [s, 21.75], [s - 0.3, 21.5]], 0.05, 0.24) } }
-        K.fbox(S, f, -0.05, f.L + 0.05, Z.up, 12, 0, 0.1, 'kb') }
+        for (const x of [a, b]) corner([x, PY + 0.1], [0, -1], [x > a ? 1 : -1, 0], 0.13, 12.0, 20.7, true)
+        for (const q of [f, i, e]) { fbox(S, q, -0.12, q.L + 0.12, 21.8, 22.2, 0, 0.3, 'k'); for (let k = 0; k < 4; k++) { const s = (q.L * (k + 0.5)) / 4; E(S, q, [[s - 0.22, 20.9], [s + 0.22, 20.9], [s + 0.3, 21.5], [s, 21.75], [s - 0.3, 21.5]], 0.05, 0.24) } }
+        K.fbox(S, f, -0.14, f.L + 0.14, Z.up, 12, 0, 0.14, 'kb') }
     })
     for (const [a, b] of [[-PW + 2.35, -8.45], [-6.75, -3.4], [-1.7, 1.7], [3.4, 6.75], [8.45, PW - 2.35]]) balustrade(S, [[a, PY + 0.45], [b, PY + 0.45]], Z.up, 1.05, { postW: 0, post: 9, pitch: 0.62, t: 0.3 })
     // entablature
@@ -351,7 +366,8 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     const sl = h / hw, inn = hw - t / sl
     fpoly(S, F, [[c - inn - 0.3, z], [c + inn + 0.3, z], [c, z + h - t + 0.15]], 0.1)
     both((g: number) => {
-      E(rake, F, [[c + g * hw, z], [c, z + h], [c, z + h - t], [c + g * inn, z]], 0, over)
+      const rk: XY[] = [[c + g * hw, z], [c, z + h], [c, z + h - t], [c + g * inn, z]]; fpoly(rake, F, rk, over) // its joint at the apex stays open, and so does the top of the small ones under their roofs
+      for (const [i, j, u, w] of [[2, 3, -g * sl, -1], [3, 0, 0, -1], ...(hw < 6 ? [] : [[0, 1, g * sl, 1]])]) poly(rake, [F.P(...rk[i], 0), F.P(...rk[j], 0), F.P(...rk[j], over), F.P(...rk[i], over)], [F.t[0] * u, F.t[1] * u, w])
       const o = 0.07, a = F.P(c + g * (hw + 0.16), z - 0.16 * sl + o, over + 0.08), b = F.P(c, z + h + o, over + 0.08), d = F.P(c, z + h + o, -back), e = F.P(c + g * (hw + 0.16), z - 0.16 * sl + o, -back)
       roofQ(R, [a, b, d, e]); poly(R, [a, b, F.P(c, z + h - 0.12, over + 0.08), F.P(c + g * (hw + 0.16), z - 0.16 * sl - 0.12, over + 0.08)], F.N)
       poly(R, [a, e, F.P(c + g * (hw + 0.16), z - 0.16 * sl - 0.12, -back), F.P(c + g * (hw + 0.16), z - 0.16 * sl - 0.12, over + 0.08)], [F.t[0] * g, F.t[1] * g, 0])
@@ -380,7 +396,7 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     at(S, C, [[1122, 392], [1138, 285], [1192, 285], [1184, 392]])
     // huntsman, miner with his truck
     at(O, A, [[505, 402], [520, 330], [525, 255], [575, 225], [625, 250], [640, 330], [625, 402]]); at(X, B, [[510, 400], [535, 345], [600, 312], [640, 322], [620, 400]]); at(S, B, [[575, 238], [580, 205], [610, 205], [612, 245], [592, 258]])
-    at(O, A, [[355, 378], [362, 332], [500, 332], [500, 378]]); at(R, A, [[395, 332], [410, 295], [480, 290], [500, 332]])
+    at(O, A, [[355, 378], [367, 332], [500, 332], [500, 378]]); at(R, A, [[395, 332], [410, 295], [480, 290], [500, 332]])
     for (const x of [382, 465]) at(R, B, [[x - 24, 384], [x, 362], [x + 24, 384], [x, 406]])
     at(R, A, [[92, 402], [110, 380], [210, 360], [260, 330], [345, 290], [395, 292], [355, 345], [330, 404]]); at(S, B, [[368, 302], [395, 296], [396, 330], [380, 340]])
     // builder with the model of the house, bridge, reclining figure with a wheel
@@ -399,12 +415,12 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
       const lo = h < 0 ? SP : c + RH, hi = h < 0 ? c - RH : NP, F = ln(e * EP, lo, hi), n = 6, y0 = c + h * (RH + 1.55), y1 = h < 0 ? SP + 2.75 : NP - 2.95, ys = Array.from({ length: n }, (_: unknown, k: number) => y0 + ((y1 - y0) * k) / (n - 1))
       front(F, ys.map((y: number): Bay => ({ s: sy(F, y), hood: 'flat' })).sort((a: Bay, b: Bay) => a.s - b.s), { pale: e > 0 ? 0.08 : 0.03, lowPale: e > 0 ? 0.3 : 0.1 })
       for (let k = 0; k < n - 1; k++) pilaster(F, sy(F, (ys[k] + ys[k + 1]) / 2), 0.95, pp)
-      const q = sy(F, h < 0 ? SP : NP); pier(F, Math.min(q, q + (q > 1 ? -1.35 : 1.35)), Math.max(q, q + (q > 1 ? -1.35 : 1.35)), e > 0 ? 0.3 : 0.1)
-      const T = face(e * h < 0 ? [e * EP, c + h * RH] : [xw, c + h * RH], e * h < 0 ? [xw, c + h * RH] : [e * EP, c + h * RH]); front(T, [], { lowPale: 0.2, pale: 0 }); if (T.L > 3) courses(T, 0, T.L, Z.up + 0.45, 19.5, [], 0.86, 0.1, O, 0)
+      const q = sy(F, h < 0 ? SP : NP); pier(F, Math.min(q, q + (q > 1 ? -1.35 : 1.35)), Math.max(q, q + (q > 1 ? -1.35 : 1.35)), e > 0 ? 0.3 : 0.1, 0.16, 0, true)
+      const T = face(e * h < 0 ? [e * EP, c + h * RH] : [xw, c + h * RH], e * h < 0 ? [xw, c + h * RH] : [e * EP, c + h * RH]); front(T, [], { lowPale: 0.2, pale: 0 }); if (T.L > 3) courses(T, 0, T.L, Z.up + 0.45, 19.5, [], 0.86, 0.16, O, 0)
     }
     const F = ln(xw, c - RH, c + RH), m = F.L / 2, sill = e > 0 ? 2.2 : 1.3 // the map's ground stands at 1.8 before the east door
     front(F, [{ s: m - 5.35, g: 'none', p: 1, u: 2, b: false }, { s: m, g: 'none', b: false, p: 3, u: 3 }, { s: m + 5.35, g: 'none', p: 1, u: 2, b: false }], { up: O, keep: [[m - 2.5, m + 2.5, 0, 9.9], [m - 6.35, m - 4.35, 2.4, 9.2], [m + 4.35, m + 6.35, 2.4, 9.2]], extra: [arch(m, 3.5, sill, 6.2, 0.8, X)], lowPale: 0.2 })
-    pier(F, 0, 1.75, 0.2); pier(F, F.L - 1.75, F.L, 0.2)
+    pier(F, 0, 1.75, 0.2, 0.16, e > 0 ? 0 : -1); pier(F, F.L - 1.75, F.L, 0.2, 0.16, e > 0 ? 0 : 1)
     both((g: number) => { pilaster(F, m + g * 3.25, 1.35, pp, 0.24) })
     if (e > 0 && detail) both((g: number) => { fpoly(S, F, rectShape(m + g * 5.35, 1.9, 14.95, 16.9), 0.066) })
     // portal: oak doors under an iron lunette, a round window over a basket grille on each side
@@ -419,12 +435,12 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
       fpoly(S, F, disc(0.95, 8.0, detail ? 12 : 6), 0.07); fpoly(R, F, disc(0.7, 8.0, detail ? 12 : 6), 0.14); fpoly(S, F, rectShape(s, 1.75, 3.0, 6.7), 0.07); fpoly(W, F, rectShape(s, 1.3, 3.5, 6.3), 0.14)
       if (detail) { for (let i = -2; i <= 2; i++) fbox(R, F, s + i * 0.36 - 0.05, s + i * 0.36 + 0.05, 3.0, 5.6, 0.14, i % 2 ? 0.42 : 0.5, 'k'); for (const z of [3.2, 4.2, 5.4]) fbox(R, F, s - 0.85, s + 0.85, z, z + 0.12, 0.14, 0.55, 'k') } })
     // steps up from the street
-    { const n = detail ? 3 : 1, g0 = e > 0 ? 1.75 : 0.1, st = e > 0 ? 0.98 : 1.4; for (let k = 0; k < n; k++) fbox(S, F, m - 2.9 - k * 0.3, m + 2.9 + k * 0.3, 0, sill - ((sill - g0) * k) / n, 0, (st * (k + 1)) / n, 'kb') }
+    { const n = detail ? 3 : 1, g0 = e > 0 ? 1.75 : 0.1, st = e > 0 ? 1.2 : 1.4; for (let k = 0; k < n; k++) fbox(S, F, m - 2.9 - k * 0.3, m + 2.9 + k * 0.3, 0, sill - ((sill - g0) * k) / n, 0, (st * (k + 1)) / n, 'kb') }
     // cornice pediment with the arms and two lions
     pediment(F, m, RH + 0.95, Z.top - 0.02, 3.95, 1.05, 0.95, e > 0 ? 9.5 : 7.2, e > 0 ? S : O)
-    if (detail) { const l = (part: Part, s: number, z: number, a: number, b: number) => { const p = F.P(s, z, part === S ? 0.26 : 0.16); lump(part, p[0], p[1], p[2], 0.3, a, b, Math.atan2(F.o[1], F.o[0]), 7) }
-      l(O, m, 24.35, 0.72, 0.95); l(S, m, 24.45, 0.42, 0.55); lump(O, ...F.P(m, 25.35, 0.2), 0.3, 0.42, 0.28)
-      both((g: number) => { l(O, m + g * 1.45, 24.2, 0.55, 0.62); l(O, m + g * 1.3, 24.95, 0.34, 0.36); l(O, m + g * 2.35, 23.85, 0.85, 0.36); l(O, m + g * 3.5, 23.6, 0.6, 0.22) }) } else fpoly(O, F, [[m - 2.6, 23.5], [m + 2.6, 23.5], [m + 1.4, 25.2], [m - 1.4, 25.2]], 0.18)
+    if (detail) { const l = (part: Part, s: number, z: number, a: number, b: number, n = 6) => { const p = F.P(s, z, part === S ? 0.26 : 0.16); lump(part, p[0], p[1], p[2], 0.3, a, b, Math.atan2(F.o[1], F.o[0]), n) }
+      l(O, m, 24.35, 0.72, 0.95); l(S, m, 24.45, 0.42, 0.55); lump(O, ...F.P(m, 25.35, 0.2), 0.3, 0.42, 0.28, 0, 5)
+      both((g: number) => { l(O, m + g * 1.45, 24.2, 0.55, 0.62); l(O, m + g * 1.3, 24.95, 0.34, 0.36, 5); l(O, m + g * 2.35, 23.85, 0.85, 0.36, 5); l(O, m + g * 3.5, 23.6, 0.6, 0.22, 5) }) } else fpoly(O, F, [[m - 2.6, 23.5], [m + 2.6, 23.5], [m + 1.4, 25.2], [m - 1.4, 25.2]], 0.18)
   }
   mark('side fronts')
 
@@ -453,13 +469,13 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     if (detail) run(O, l, [[0, Z.s1], [0.3, Z.s1 + 0.1], [0.3, Z.g0 - 0.12], [0, Z.g0]])
   }
   run(O, RING, detail ? [[-0.02, Z.belt - 0.02], [0.18, Z.belt + 0.1], [0.2, Z.up - 0.3], [0.44, Z.up - 0.22], [0.46, Z.up - 0.04], [-0.3, Z.up + 0.04]] : [[-0.02, Z.belt], [0.44, Z.up - 0.15], [-0.3, Z.up + 0.04]], { closed: true })
-  // small posts in the outer corners, so that the open joints of two fronts do not look into each other
+  // beads in the outer corners, where the courses of two fronts end
   if (detail) RING.forEach((p: XY, i: number) => {
     const n = RING.length, a = RING[(i + n - 1) % n], b = RING[(i + 1) % n], u = face(a, p), v = face(p, b)
     if (u.t[0] * v.t[1] - u.t[1] * v.t[0] < 0.5) return
-    const post = (z0: number, z1: number, d: number) => { const e = d - 0.041; lathe(O, p[0] + ((u.o[0] + v.o[0]) * e) / 2, p[1] + ((u.o[1] + v.o[1]) * e) / 2, [[e * Math.SQRT1_2, z0], [e * Math.SQRT1_2, z1]], 4, { top: false }) }
+    const post = (z0: number, z1: number, d: number) => corner(p, u.o, v.o, d, z0, z1)
     post(Z.pl - 0.05, Z.s1 + 0.05, 0.13); post(Z.g0 - 0.1, Z.belt + 0.05, 0.1)
-    if (Math.abs(p[0]) > 70 || Math.abs(Math.abs(p[0]) - CB) < 0.1 && p[1] < 0) post(Z.up, 19.6, 0.16)
+    if (p[0] > 70 || p[0] < -70 && p[0] > -71) post(Z.up, p[0] > 71 ? 20.58 : 19.6, 0.16)
   })
   // pale frieze, sill course, architrave, the main cornice
   for (let i = 0; i < OPEN.length - 1; i++) {
@@ -473,9 +489,9 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
   cornice(O, OPEN, Z.cor, Z.top)
   // low attic behind the cornice with its iron snow guard
   const ATT = OPEN.slice(2, OPEN.length - 2)
-  run(O, ATT, [[-0.08, Z.top], [-0.08, Z.att], [-0.75, Z.att + 0.05]], { ends: false })
+  run(O, ATT, [[0.05, Z.top], [0.05, Z.att], [-0.75, Z.att + 0.05]], { ends: false })
   if (detail) for (let i = 0; i < ATT.length - 1; i++) { const F = face(ATT[i], ATT[i + 1]); if (F.L < 4 || (Math.abs(ATT[i][1]) > 34.2 && Math.abs(ATT[i][1]) < 35.6) || Math.abs(ATT[i][0]) > 71) continue; const n = Math.max(1, Math.round(F.L / 9.5))
-    K.fbox(R, F, 0, F.L, Z.att + 0.02, Z.att + 0.42, -0.4, -0.32, 'b'); for (let k = 0; k <= n; k++) { const s = Math.min(F.L - 0.35, Math.max(0.35, (F.L * k) / n)); fbox(O, F, s - 0.3, s + 0.3, Z.top + 0.05, Z.att + 0.12, -0.1, 0.05, 'b') } }
+    K.fbox(R, F, 0, F.L, Z.att + 0.02, Z.att + 0.42, -0.4, -0.32, 'b'); for (let k = 0; k <= n; k++) { const s = Math.min(F.L - 0.35, Math.max(0.35, (F.L * k) / n)); fbox(O, F, s - 0.3, s + 0.3, Z.top + 0.05, Z.att + 0.12, 0, 0.18, 'b') } }
   mark('mouldings')
 
   // ================= roofs =================
@@ -487,7 +503,7 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     if (top) roofQ(part, t)
     return t.map((p: V3): XY => [p[0], p[1]])
   }
-  const lip = (r: XY[], z: number, d = 0.28) => run(R, r, detail ? [[0, z - 0.18], [d, z - 0.1], [d, z + 0.12], [-0.3, z + 0.16]] : [[0, z - 0.2], [d, z + 0.1], [-0.3, z + 0.16]], { closed: true })
+  const lip = (r: XY[], z: number, d = 0.28) => run(R, r, detail ? [[0, z - 0.18], [d, z - 0.1], [d, z + 0.12], [-0.45, z - 0.01]] : [[0, z - 0.2], [d, z + 0.1], [-0.45, z - 0.01]], { closed: true })
   /** Iron cresting on posts between urns. */
   const urn = (x: number, y: number, z: number, h: number) => lathe(R, x, y, detail ? [[0.22, z], [0.17, z + h * 0.4], [0.3, z + h * 0.62], [0, z + h]] : [[0.24, z], [0.26, z + h * 0.6], [0, z + h]], detail ? 5 : 4)
   const crest = (a: XY, b: XY, z: number, urns: number, h = 1.9) => {
@@ -495,20 +511,20 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     for (let k = 0; k <= urns; k++) { if (!detail && urns === 6 && k !== 3) continue; const p = F.P((F.L * k) / urns, 0); urn(p[0], p[1], z, k === urns / 2 ? h * 1.35 : h) }
     if (!detail) return
     for (const u of [0.25, 0.72]) K.fbox(R, F, 0, F.L, z + u, z + u + 0.07, -0.035, 0.035, 'lr')
-    const n = Math.round(F.L / 2.4); for (let k = 1; k < n; k++) { const s = (F.L * k) / n; fpoly(R, F, [[s - 0.055, z], [s + 0.055, z], [s, z + 1.15]], 0.02); fpoly(R, F, [[s - 0.055, z], [s + 0.055, z], [s, z + 1.15]], -0.02, -1) }
+    const n = Math.round(F.L / 2.4); for (let k = 1; k < n; k++) { const s = (F.L * k) / n; fpoly(R, F, [[s - 0.055, z], [s + 0.055, z], [s, z + 1.15]]); fpoly(R, F, [[s - 0.055, z], [s + 0.055, z], [s, z + 1.15]], 0, -1) }
   }
   both((g: number) => { // end wings
     const [x0, x1] = g > 0 ? [CO.x1 - 0.2, EP] : [-EP, -CO.x1 + 0.2], t = loft(R, x0, x1, SP, NP, Z.top, HIGH, g > 0 ? { w: 4.8, e: 6.4, s: 6.2, n: 6.4 } : { w: 6.4, e: 4.8, s: 6.2, n: 6.4 })
     lip(t, HIGH); const [a, b, c, d] = t, q = 0.55, ex = g > 0 ? b[0] - q : a[0] + q, ix = g > 0 ? a[0] + q : b[0] - q
-    crest([ex, a[1] + q], [ex, d[1] - q], HIGH + 0.15, 6); crest([Math.min(ex, ix), a[1] + q], [Math.max(ex, ix), a[1] + q], HIGH + 0.15, 2); crest([Math.max(ex, ix), c[1] - q], [Math.min(ex, ix), c[1] - q], HIGH + 0.15, 2)
+    crest([ex, a[1] + q], [ex, d[1] - q], HIGH, 6); crest([Math.min(ex, ix), a[1] + q], [Math.max(ex, ix), a[1] + q], HIGH, 2); crest([Math.max(ex, ix), c[1] - q], [Math.min(ex, ix), c[1] - q], HIGH, 2)
   })
   { // the H of lower roofs: one flat top, slopes to the streets and to the courts
     const mx = 16.4, ix = 10, ys = -27.9, yi = -22, yn = 23, yo = 28.8, xe = 54.3
     cap(R, [[-xe, ys], [xe, ys], [xe, yi], [mx, yi], [mx, yn], [xe, yn], [xe, yo], [-xe, yo], [-xe, yn], [-mx, yn], [-mx, yi], [-xe, yi]], ROOF, true, [[[-ix, -17], [-ix, 17.9], [ix, 17.9], [ix, -17]]])
     poly(R, [[-xe, SW, Z.top], [xe, SW, Z.top], [xe, ys, ROOF], [-xe, ys, ROOF]], [0, -1, 1]); poly(R, [[-xe, NW, Z.top], [xe, NW, Z.top], [xe, yo, ROOF], [-xe, yo, ROOF]], [0, 1, 1])
     both((g: number) => {
-      poly(R, [[g * CO.x0, CO.y0, 23], [g * (CO.x1 + 1.3), CO.y0, 23], [g * xe, yi, ROOF], [g * mx, yi, ROOF]], [0, 1, 1]); poly(R, [[g * CO.x0, CO.y1, 23], [g * (CO.x1 + 1.3), CO.y1, 23], [g * xe, yn, ROOF], [g * mx, yn, ROOF]], [0, -1, 1])
-      poly(R, [[g * CO.x0, CO.y0, 23], [g * CO.x0, CO.y1, 23], [g * mx, yn, ROOF], [g * mx, yi, ROOF]], [g, 0, 1])
+      poly(R, [[g * CO.x0, CO.y0, 22.94], [g * (CO.x1 + 1.3), CO.y0, 22.94], [g * xe, yi, ROOF], [g * mx, yi, ROOF]], [0, 1, 1]); poly(R, [[g * CO.x0, CO.y1, 22.94], [g * (CO.x1 + 1.3), CO.y1, 22.94], [g * xe, yn, ROOF], [g * mx, yn, ROOF]], [0, -1, 1])
+      poly(R, [[g * CO.x0, CO.y0, 22.94], [g * CO.x0, CO.y1, 22.94], [g * mx, yn, ROOF], [g * mx, yi, ROOF]], [g, 0, 1])
       // roof edge and wall over the glazed hall
       poly(R, [[g * ix, -17, ROOF], [g * ix, 17.9, ROOF], [g * 8.4, 17.9, 24.6], [g * 8.4, -17, 24.6]], [-g, 0, 1]); poly(S, [[g * 8.4, -17, 24.6], [g * 8.4, 17.9, 24.6], [g * 8.4, 17.9, 21.4], [g * 8.4, -17, 21.4]], [-g, 0, 0])
       // wooden lip of the lower roofs along the streets
@@ -519,20 +535,22 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     // glass vault
     const n = detail ? 10 : 6, zv = (x: number) => 21.7 + 4.4 * Math.sqrt(Math.max(0, 1 - (x / 9.4) ** 2)) - 4.4 * Math.sqrt(1 - (8.4 / 9.4) ** 2), vx = Array.from({ length: n + 1 }, (_: unknown, i: number) => -8.4 + (16.8 * i) / n), top = (x: number) => 21.7 + ((zv(x) - 21.7) * 4.4) / (zv(0) - 21.7)
     for (let i = 0; i < n; i++) roofQ(W, [[vx[i], -17, top(vx[i])], [vx[i + 1], -17, top(vx[i + 1])], [vx[i + 1], 17.9, top(vx[i + 1])], [vx[i], 17.9, top(vx[i])]])
-    if (detail) { for (let k = 1; k < 8; k++) { const y = -17 + (34.9 * k) / 8; for (let i = 0; i < n; i++) roofQ(R, [[vx[i], y - 0.09, top(vx[i]) + 0.08], [vx[i + 1], y - 0.09, top(vx[i + 1]) + 0.08], [vx[i + 1], y + 0.09, top(vx[i + 1]) + 0.08], [vx[i], y + 0.09, top(vx[i]) + 0.08]]) }
+    if (detail) { for (let k = 1; k < 8; k++) { const y = -17 + (34.9 * k) / 8, bar = (e: number): V3[] => vx.map((x: number): V3 => [x, y + e, top(x) + 0.08]), N = vx.map((x: number): V3 => { const q = (top(x + 0.1) - top(x - 0.1)) / 0.2, l = Math.hypot(q, 1); return [-q / l, 0, 1 / l] }); strip(R, bar(-0.09), bar(0.09), N, N) }
       for (let i = 1; i < n; i++) roofQ(R, [[vx[i] - 0.06, -17, top(vx[i]) + 0.05], [vx[i] + 0.06, -17, top(vx[i]) + 0.05], [vx[i] + 0.06, 17.9, top(vx[i]) + 0.05], [vx[i] - 0.06, 17.9, top(vx[i]) + 0.05]]) }
     // flat skylight box behind the north block
     loft(R, -8.4, 8.4, 18.0, 23.4, ROOF - 0.02, 29.4, { w: 0.5, e: 0.5, s: 0.5, n: 0.5 })
     // north block: a wide part and a deeper middle
-    const a = loft(R, -19.8, 19.8, 23.6, 33.6, Z.top, HIGH, { w: 5.7, e: 5.7, s: 0.8, n: 6.0 }), b = loft(R, -13.9, 13.9, 23.2, 35.6, Z.top, 31.65, { w: 5, e: 5, s: 1.0, n: 6 }); lip(a, HIGH); lip(b, 31.65); crest([8.3, 29.0], [-8.3, 29.0], 31.8, 2)
+    const a = loft(R, -19.8, 19.8, 23.6, 33.6, Z.top, HIGH, { w: 5.7, e: 5.7, s: 0.8, n: 6.0 }), b = loft(R, -13.9, 13.9, 23.2, 35.6, Z.top, 31.65, { w: 5, e: 5, s: 1.0, n: 6 }); lip(a, HIGH); lip(b, 31.65); crest([8.3, 29.0], [-8.3, 29.0], 31.65, 2)
     // urns and cresting on the north wings
-    if (detail) both((g: number) => crest(g > 0 ? [48, 28.2] : [-25, 28.2], g > 0 ? [25, 28.2] : [-48, 28.2], ROOF + 0.12, 2))
+    if (detail) both((g: number) => crest(g > 0 ? [48, 28.2] : [-25, 28.2], g > 0 ? [25, 28.2] : [-48, 28.2], ROOF, 2))
   }
   // roof windows
-  const roofLight = (F: Face, s: number, w: number, d0: number, z0: number, d1: number, z1: number) => { const l = Math.hypot(d1 - d0, z1 - z0), n: XY = [-(z1 - z0) / l * Math.sign(d1 - d0), Math.abs(d1 - d0) / l], q = (e: number, h: number): V3[] => { const u = e / l, at = (t: number): XY => [d0 + (d1 - d0) * t + n[0] * h, z0 + (z1 - z0) * t + n[1] * h], a = at(-u), b = at(1 + u); return [F.P(s - w / 2 - e, a[1], a[0]), F.P(s + w / 2 + e, a[1], a[0]), F.P(s + w / 2 + e, b[1], b[0]), F.P(s - w / 2 - e, b[1], b[0])] }
-    const nn: V3 = [F.o[0] * 0.6, F.o[1] * 0.6, 0.8]; poly(S, q(0.12, 0.07), nn); poly(R, q(0, 0.14), nn) }
+  const roofLight = (F: Face, s: number, w: number, d0: number, z0: number, d1: number, z1: number, hip = false) => { const l = Math.hypot(d1 - d0, z1 - z0), n: XY = [-(z1 - z0) / l * Math.sign(d1 - d0), Math.abs(d1 - d0) / l], q = (e: number, h: number): V3[] => { const u = e / l, at = (t: number): XY => [d0 + (d1 - d0) * t + n[0] * h, z0 + (z1 - z0) * t + n[1] * h], a = at(-u), b = at(1 + u); return [F.P(s - w / 2 - e, a[1], a[0]), F.P(s + w / 2 + e, a[1], a[0]), F.P(s + w / 2 + e, b[1], b[0]), F.P(s - w / 2 - e, b[1], b[0])] }
+    const nn: V3 = [F.o[0] * 0.6, F.o[1] * 0.6, 0.8]; poly(S, q(0.12, 0.07), nn); poly(R, q(0, 0.14), nn)
+    if (hip) { const t = q(0, 0.14), b = q(0, 0); poly(R, [t[2], t[3], b[3], b[2]], [-F.o[0], -F.o[1], 0.5]); for (const [i, o, e] of [[1, 2, 1], [0, 3, -1]]) poly(R, [t[i], t[o], b[o], b[i]], [F.t[0] * e, F.t[1] * e, 0]) }
+  } // the edges are for those beside a hip, where one looks along the roof under them
   if (detail) { const sl = (HIGH - Z.top) / 6.4, wd = (ROOF - Z.top) / 3.8
-    for (const e of [1, -1]) { const F = e > 0 ? face([EP, SP], [EP, NP]) : face([-EP, NP], [-EP, SP]), c = e > 0 ? 0 : RWc; for (const h of [-1, 1]) for (let k = 0; k < 6; k++) { const y = c + h * (RH + 2.2 + k * 3.6), s = e > 0 ? y - SP : NP - y; for (const j of detail ? [-0.45, 0.45] : [0]) roofLight(F, s + j, detail ? 0.75 : 1.65, -1.6, Z.top + 1.6 * sl, -2.7, Z.top + 2.7 * sl) } }
+    for (const e of [1, -1]) { const F = e > 0 ? face([EP, SP], [EP, NP]) : face([-EP, NP], [-EP, SP]), c = e > 0 ? 0 : RWc; for (const h of [-1, 1]) for (let k = 0; k < 6; k++) { const y = c + h * (RH + 2.2 + k * 3.6), s = e > 0 ? y - SP : NP - y; for (const j of detail ? [-0.45, 0.45] : [0]) roofLight(F, s + j, detail ? 0.75 : 1.65, -1.6, Z.top + 1.6 * sl, -2.7, Z.top + 2.7 * sl, k === 5) } }
     const N = face([50.9, NW], [-50.9, NW]); if (detail) both((g: number) => { for (let k = 0; k < 7; k++) roofLight(N, 50.9 + g * (22.1 + k * 4.4), 0.85, -1.7, Z.top + 1.7 * (ROOF - Z.top) / 3.8, -2.7, Z.top + 2.7 * wd) })
     if (detail) both((g: number) => { for (let k = 0; k < 4; k++) loft(S, g * (25 + k * 6.4) - 0.7, g * (25 + k * 6.4) + 0.7, -25.6, -24.2, ROOF, ROOF + 0.45, { w: 0.15, e: 0.15, s: 0.15, n: 0.15 }) }) }
   mark('roofs')
@@ -550,7 +568,8 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
         const rows: number[][] = g < 0 ? [[7, 0.36], [7, 0.24], [7, 0.36]] : [[8, 0.36], [7, 0.24], [9, 0.3]]
         rows.forEach(([n, h]: number[], i: number) => { const z = 26.5 - i * 0.72, w = [2.3, 1.6, 2.2][i] / n; for (let k = 0; k < n; k++) { const s = c + (k - (n - 1) / 2) * w; fpoly(G, F, k % 3 === 1 ? [[s - w * 0.32, z], [s - w * 0.02, z], [s + w * 0.3, z + h], [s, z + h]] : k % 3 ? [[s - w * 0.3, z], [s + w * 0.3, z], [s + w * 0.3, z + h * 0.34], [s - w * 0.02, z + h * 0.34], [s - w * 0.02, z + h], [s - w * 0.3, z + h]] : [[s - w * 0.14, z], [s + w * 0.14, z], [s + w * 0.14, z + h], [s - w * 0.14, z + h]], 0.26) } })
       } else { fpoly(R, F, rectShape(c, 3.2, 24.5, 27.2), 0.07) }
-      for (const s of [c + 2.2, c - 2.2]) patches(F, Math.max(0, s - 0.45), Math.min(F.L, s + 0.45), 24, 28, 0.3)
+      for (const s of [c + 2.2, c - 2.2]) patches(F, Math.max(0.25, s - 0.45), Math.min(F.L - 0.25, s + 0.45), 24, 28, 0.3)
+      if (detail) { const s = g > 0 ? F.L - 0.25 : 0.25, [z0, z1] = g > 0 ? [26, 28] : [24.8, 26.4]; for (const e of [-1, 1]) poly(S, [F.P(s, z0, 0), F.P(s, z1, 0), F.P(s, z1, 0.065), F.P(s, z0, 0.065)], [F.t[0] * e, F.t[1] * e, 0]) } // closes them towards the corner
       const T = g > 0 ? face([x0, y0], [x0, y1]) : face([-x0, y1], [-x0, y0]); patches(T, 1, 5, 24, 28, 0.25); patches(T, 6, 11, 24.5, 28, 0.2)
     })
     // four-sided curved roof
@@ -558,7 +577,7 @@ const f = q.map(([x, z]: XY) => F.P(x, z, d)), g0 = q.map(([x, z]: XY) => F.P(x,
     const R0 = { x: x0 - 0.1, y0: y0 + 0.1, y1: y1 - 0.1 }, k = (d: number, z: number): V3[] => { const f = 0.88 * d; return [[-R0.x + d, R0.y0 + f, z], [R0.x - d, R0.y0 + f, z], [R0.x - d, R0.y1 - f, z], [-R0.x + d, R0.y1 - f, z]] }
     const nr = (i: number, j: number): V3 => { const s = (a: XY, b: XY): XY => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[1] - a[1]) / l, (b[0] - a[0]) / l] }, a = s(prof[Math.max(0, j - 1)], prof[Math.max(1, j)]), b = s(prof[Math.min(prof.length - 2, j)], prof[Math.min(prof.length - 1, j + 1)]), h = (a[0] + b[0]) / 2, u = (a[1] + b[1]) / 2, l = Math.hypot(h, u), d: XY = [[0, -1], [1, 0], [0, 1], [-1, 0]][i] as XY; return [(d[0] * h) / l, (d[1] * h) / l, u / l] }
     for (let j = 0; j < prof.length - 1; j++) { const a = k(...prof[j]), b = k(...prof[j + 1]); for (let i = 0; i < 4; i++) { const m = (i + 1) % 4; R.tri(a[i], a[m], b[m], undefined, undefined, undefined, [nr(i, j), nr(i, j), nr(i, j + 1)]); R.tri(a[i], b[m], b[i], undefined, undefined, undefined, [nr(i, j), nr(i, j + 1), nr(i, j + 1)]) } }
-    const t = k(4.7, 35.75).map((p: V3): XY => [p[0], p[1]]); run(R, t, detail ? [[0.01, 35.7], [-0.03, 36.3], [0.45, 36.55], [0.45, 36.75], [-0.4, 36.85]] : [[0.01, 35.7], [-0.03, 36.3], [0.45, 36.6], [-0.4, 36.85]], { closed: true }); cap(R, t.map(([x, y]: XY): XY => [x * 0.985, y + (y < -29 ? 0.2 : -0.2)]), 36.84)
+    const t = k(4.7, 35.75).map((p: V3): XY => [p[0], p[1]]); run(R, t, detail ? [[0.01, 35.7], [-0.03, 36.3], [0.45, 36.55], [0.45, 36.75], [-0.4, 36.85]] : [[0.01, 35.7], [-0.03, 36.3], [0.45, 36.6], [-0.4, 36.85]], { closed: true }); cap(R, t.map(([x, y]: XY): XY => [x - Math.sign(x) * 0.38, y + (y < -29 ? 0.38 : -0.38)]), 36.84)
     if (detail) { // standing seams
       const seam = (q: (d: number, e: number) => XY, N: V3) => { for (let j = 0; j < prof.length - 1; j++) { const p = (i: number, e: number): V3 => { const n = nr([[0, -1], [1, 0], [0, 1], [-1, 0]].findIndex(([a, b]: number[]) => a === N[0] && b === N[1]), i), v = q(prof[i][0], e); return [v[0] + n[0] * 0.13, v[1] + n[1] * 0.13, prof[i][1] + n[2] * 0.13] }; const T: V3 = [Math.abs(N[1]), Math.abs(N[0]), 0], o = (e: number, i: number): V3 => { const v = q(prof[i][0], e); return [v[0], v[1], prof[i][1]] }; if (N[0] && j === prof.length - 2) poly(R, [o(-0.12, j + 1), o(0.12, j + 1), p(j + 1, 0)], [-N[0], -N[1], 0.5]); for (const e of [-1, 1]) poly(R, [o(e * 0.12, j), p(j, 0), p(j + 1, 0), o(e * 0.12, j + 1)], [T[0] * e, T[1] * e, 0.2]) } }
       for (let i = -5; i <= 5; i++) { const u = i * 2.45; seam((d: number, e: number): XY => [u + e, R0.y0 + 0.88 * d], [0, -1, 0]) }
@@ -588,7 +607,7 @@ lump(O, p[0], p[1], 24.45, 0.62, 0.58, 0.55, dir, 6); lump(O, c[0], c[1], 24.95,
   both((g: number) => {
     const x0 = g > 0 ? CO.x0 : -CO.x1, x1 = g > 0 ? CO.x1 : -CO.x0, r: XY[] = [[x0, CO.y0], [x0, CO.y1], [x1, CO.y1], [x1, CO.y0]]
     for (let i = 0; i < 4; i++) { const F = face(r[i], r[(i + 1) % 4]), n = Math.round(F.L / 4.4), ax = Array.from({ length: n }, (_: unknown, k: number) => ((k + 0.5) * F.L) / n)
-      rectW(S, F, 0, F.L, 0, 22.9, ax.flatMap((s: number): Open[] => [sq(s, 1.5, 6.0, 8.7), sq(s, 1.5, 11.5, 14.4), sq(s, 2.0, 17.3, 19.4)].slice(0, detail ? 4 : 0).map(fl)))
+      rectW(S, F, 0, F.L, 0, Math.abs(F.a[0]) > 51 && Math.abs(F.b[0]) > 51 ? 23.4 : 22.9, ax.flatMap((s: number): Open[] => [sq(s, 1.5, 6.0, 8.7), sq(s, 1.5, 11.5, 14.4), sq(s, 2.0, 17.3, 19.4)].slice(0, detail ? 4 : 0).map(fl)))
       if (!detail) for (const s of ax) for (const [z0, z1] of [[11.5, 14.4], [17.3, 19.4]]) fpoly(W, F, rectShape(s, 1.6, z0, z1), 0.07)
       if (detail) for (const s of ax) { fpoly(S, F, rectShape(s, 0.24, 17.3, 19.4), 0.14) }
     }
@@ -608,7 +627,7 @@ lump(O, p[0], p[1], 24.45, 0.62, 0.58, 0.55, dir, 6); lump(O, c[0], c[1], 24.95,
     if (detail) { run(O, PL, [[-0.05, zt + 0.82], [0.08, zt + 0.86], [0.08, zt + 1.05], [-0.45, zt + 1.05], [-0.45, zt + 0.9]])
       for (let i = 0; i < PL.length - 1; i++) { const Q = face(PL[i], PL[i + 1]), n = Math.max(1, Math.round(Q.L / 0.62)); for (let k = 0; k < n; k++) { const s = ((k + 0.5) * Q.L) / n; fpoly(S, Q, Array.from({ length: 8 }, (_: unknown, j: number): XY => [s + 0.24 * Math.cos((j * Math.PI) / 4), zt + 0.45 + 0.24 * Math.sin((j * Math.PI) / 4)]), 0.05); fpoly(R, Q, Array.from({ length: 6 }, (_: unknown, j: number): XY => [s + 0.13 * Math.cos((j * Math.PI) / 3), zt + 0.45 + 0.13 * Math.sin((j * Math.PI) / 3)]), 0.12) } }
       courses(F, 0, F.L, 1.6, zt - 0.4, [[F.L / 2 - 1.35, F.L / 2 + 1.35, 0, 4.3]], 0.62, 0.1, O, 0.1)
-      for (const [i, j] of [[1, 2], [3, 4]]) { const Q = face(T[i], T[j]); courses(Q, 0, Q.L, 1.6, zt - 0.4, [], 0.62, 0.1, O, 0.1) } }
+      for (const [i, j] of [[1, 2], [3, 4]]) { const Q = face(T[i], T[j]); courses(Q, 0, Q.L, 1.6, zt - 0.4, [], 0.62, 0.1, O, 0.1); corner(i === 1 ? T[2] : T[3], i === 1 ? Q.o : F.o, i === 1 ? F.o : Q.o, 0.1, 1.6, zt - 0.27) } }
     // grotto niche with a mask on its keystone
     fpoly(R, F, arch(F.L / 2, 2.1, 1.6, 2.9, 0.1).shape, 0.07); archBand(O, F, F.L / 2, 2.1, 2.9, 0.32, 0.14)
     if (detail) { lump(S, ...F.P(F.L / 2, 4.15, 0.2), 0.28, 0.3, 0.42) }

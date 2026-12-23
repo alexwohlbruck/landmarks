@@ -19,7 +19,7 @@ const GBE = 25.4 // Georgenbau cornice
 const LGE = 14.6, LGR = 19.0 // Langer Gang eaves, ridge
 
 // ---- plan rings (counter-clockwise)
-const MAIN: XY[] = [[-77.1, 50.5], [-77.1, 53.2], [-83.5, 53.2], [-83.5, 46.2], [-81.05, 46.2], [-81.05, 6], [-80.6, 6], [-80.6, -15.1], [-84.75, -15.1], [-84.75, -22.2], [-77.77, -22.2], [-77.77, -18.3],
+const MAIN: XY[] = [[-76.8, 50.5], [-76.8, 53.2], [-83.8, 53.2], [-83.8, 46.2], [-81.05, 46.2], [-81.05, 6], [-80.6, 6], [-80.6, -15.1], [-84.75, -15.1], [-84.75, -22.2], [-77.77, -22.2], [-77.77, -18.3],
   [-60.85, -18.25], [-60.8, -30], [-39.4, -30], [-39.4, -44.95], [-40.5, -44.95], [-41.3, -55], [-35.2, -63.3], [9.5, -69.4], [17.3, -62.8], [15.95, -36.65], [16.4, -19.4], [17.7, -7.2], [19.85, -7.55], [27.45, 33.3], [28.3, 37.85], [29.26, 52.4], [29.2, 50.3]]
 const COURT: XY[] = [[-58.75, -6.4], [3.05, -6.4], [11.0, 36.35], [-58.75, 36.35]]
 const GB: XY[] = [[28.3, 37.85], [42.16, 33.16], [39.92, 26.31], [49.45, 23.11], [54.92, 46.26], [61.3, 43.3], [64.61, 47.01], [67.46, 52.66], [56.3, 58.65], [57.5, 61.8], [33.1, 69.6], [31.1, 59.2], [29.26, 52.4]]
@@ -38,19 +38,24 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   const column = (part: Part, x: number, y: number, r: number, z0: number, z1: number, o: { n?: number } = {}) => lathe(part, x, y, [[r * 1.15, z0], [r * 0.85, z1 - r * 2], [r * 1.45, z1]], o.n ?? 6, { top: false })
   const plain = makeKit(false)
   /** A light balustrade: a rail, posts and slim balusters `pitch` apart (Low: a thin parapet). */
-  function balustrade(part: Part, l: XY[], z: number, h: number, o: { t?: number; post?: number; closed?: boolean; postW?: number; pitch?: number } = {}) {
+  function balustrade(part: Part, l: XY[], z: number, h: number, o: { t?: number; post?: number; closed?: boolean; postW?: number; pitch?: number; hid?: (x: number, y: number) => boolean } = {}) { // hid: where posts and balusters stand inside other masonry
     const t = (o.t ?? 0.24) / 2, n = l.length, pw = o.postW ?? 0.5
     if (!detail) { // a solid parapet block, closed on top
       const q = offsetLine(l, t, o.closed)
       for (let i = 0; i < (o.closed ? n : n - 1); i++) { const F = face(q[i], q[(i + 1) % n]); poly(part, [F.P(0, z), F.P(F.L, z), F.P(F.L, z + h), F.P(0, z + h)], F.N) }
       cap(part, orient([...q], true), z + h); return
     }
-    run(part, l, [[-t, z + h - 0.2], [t, z + h - 0.2], [t, z + h], [-t, z + h], [-t, z + h - 0.2]], { closed: o.closed, ends: false })
+    let rl = l, ring = o.closed
+    if (o.hid && ring) { // a rail that runs into the building: only its free stretch
+      const h = l.map((p: XY) => o.hid!(p[0], p[1])), a = h.findIndex((x: boolean, i: number) => x && !h[(i + 1) % n])
+      if (a >= 0) { rl = [l[a]]; ring = false; for (let i = a + 1; ; i++) { rl.push(l[i % n]); if (h[i % n]) break } }
+    }
+    run(part, rl, [[-t, z + h - 0.2], [t, z + h - 0.2], [t, z + h], [-t, z + h], [-t, z + h - 0.2]], { closed: ring, ends: false })
     for (let i = 0; i < (o.closed ? n : n - 1); i++) {
       const F = face(l[i], l[(i + 1) % n]), np = Math.max(1, Math.round(F.L / (o.post ?? 3.2)))
-      if (pw > 0) for (let k = i ? 1 : 0; k <= np; k++) { const c = Math.min(F.L - pw / 2, Math.max(pw / 2, (F.L * k) / np)); fbox(part, F, c - pw / 2, c + pw / 2, z, z + h + 0.08, -t - 0.04, t + 0.04, 'b') }
+      if (pw > 0) for (let k = i ? 1 : 0; k <= np; k++) { const c = Math.min(F.L - pw / 2, Math.max(pw / 2, (F.L * k) / np)); if (!o.hid?.(...at(F, c))) fbox(part, F, c - pw / 2, c + pw / 2, z, z + h + 0.08, -t - 0.04, t + 0.04, 'b') }
       const m = Math.max(2, Math.round(F.L / ((o.pitch ?? 0.85) * 1.6)))
-      for (let k = 0; k < m; k++) { const q = F.P(((k + 0.5) * F.L) / m, 0); lathe(part, q[0], q[1], [[0.17, z], [0.13, z + h - 0.2]], 3, { top: false }) }
+      for (let k = 0; k < m; k++) { const q = F.P(((k + 0.5) * F.L) / m, 0); if (!o.hid?.(q[0], q[1])) lathe(part, q[0], q[1], [[0.17, z], [0.13, z + h - 0.2]], 3, { top: false }) }
     }
   }
   /** A face from a to b on the same wall line, by the distance along it. */
@@ -72,7 +77,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
       else fpoly(G, F, rectShape(s, w, o.h0, o.h1), d + 0.17)
     }
     if (o.hood === 'tri' || o.hood === 'seg') { const k = (tw + 1.1) / 2, z = o.h1 + 0.45; extrude(fr, F, o.hood === 'tri' ? [[s - k, z], [s + k, z], [s, z + 0.95]] : [[s - k, z], [s + k, z], [s + k * 0.55, z + 0.75], [s - k * 0.55, z + 0.75]], 0, d + 0.4, { back: false }) }
-    else if (o.hood === 'flat') fbox(fr, F, s - tw / 2 - b - 0.1, s + tw / 2 + b + 0.1, o.h1 + 0.35, o.h1 + 0.6, d, d + 0.32, 'klr')
+    else if (o.hood === 'flat') fbox(fr, F, s - tw / 2 - b - 0.1, s + tw / 2 + b + 0.1, o.h1 + 0.35, o.h1 + 0.6, d, d + 0.32, 'k')
   }
   const row = (F: Face, ss: number[], o: Win) => ss.forEach((s: number) => win(F, s, o))
   const spread = (a: number, b: number, n: number) => Array.from({ length: n }, (_: unknown, i: number) => a + ((i + 0.5) * (b - a)) / n)
@@ -86,9 +91,10 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   function gable(F: Face, s: number, z0: number, tiers: Tier[], apex: number, o: { stone?: Part; upper?: Part; trim?: Part; t?: number; wins?: Array<[number, number, number, number, boolean?]>; fin?: number; eye?: boolean; grey?: boolean } = {}) {
     const st = o.stone ?? S, up = o.upper ?? st, tr = o.trim ?? W, t = o.t ?? 0.6, n = tiers.length
     // the storey
-    const q = tiers[0]
-    fpoly(st, F, [[s - q.w, z0], [s + q.w, z0], [s + q.w, q.h], [s - q.w, q.h]])
-    if (z0 === GBE) fpoly(st, F, [[s - q.w, z0], [s + q.w, z0], [s + q.w, q.h], [s - q.w, q.h]], detail ? -0.04 : 0, -1)
+    const q = tiers[0], qh = detail ? q.h - 0.17 : q.h // High: the tiers start behind the cornice, down on the roof behind
+    fpoly(st, F, [[s - q.w, z0], [s + q.w, z0], [s + q.w, qh], [s - q.w, qh]])
+    if (z0 === GBE) fpoly(st, F, [[s - q.w, z0], [s + q.w, z0], [s + q.w, qh], [s - q.w, qh]], detail ? -0.04 : 0, -1)
+    if (detail && z0 === GBE) for (const g of [-1, 1]) quad(st, [F.P(s + g * q.w, z0, 0), F.P(s + g * q.w, qh, 0), F.P(s + g * q.w, qh, -0.04), F.P(s + g * q.w, z0, -0.04)], [g * F.t[0], g * F.t[1], 0])
     // volute tiers in one silhouette above the storey
     const right: XY[] = []
     for (let i = 1; i < n; i++) {
@@ -102,16 +108,16 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     right.push([0, apex])
     const sil: XY[] = [...right.map(([x, h]: XY): XY => [s + x, h]), ...right.slice(0, -1).reverse().map(([x, h]: XY): XY => [s - x, h])]
     if (right.length > 1 && n > 1) {
-      const c = sil.map(([x, h]: XY): XY => [x, !detail && h === q.h ? h - 0.12 : h]); const r = orient(c, true)
+      const c = sil.map(([x, h]: XY): XY => [x, h === q.h ? (detail ? qh : h - 0.12) : h]); const r = orient(c, true)
       fpoly(up, F, c, detail ? 0 : 0.06); fpoly(up, F, c, detail ? -t : 0.06, -1) // seen from the courts too
       // its edge, shaded smoothly round the volutes (each point's vertices are shared)
       const m = r.length, nm = r.map((p: XY, i: number): V3 => { const q = r[(i + m - 1) % m], e = r[(i + 1) % m], l1 = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, l2 = Math.hypot(e[0] - p[0], e[1] - p[1]) || 1, ds = (p[0] - q[0]) / l1 + (e[0] - p[0]) / l2, dh = (p[1] - q[1]) / l1 + (e[1] - p[1]) / l2, l = Math.hypot(ds, dh) || 1; return [(dh / l) * F.t[0], (dh / l) * F.t[1], -ds / l] })
-      if (detail) r.forEach((p: XY, i: number) => { const j = (i + 1) % m, e = r[j]; if (Math.abs(e[1] - p[1]) < 1e-6 && p[1] === q.h) return
+      if (detail) r.forEach((p: XY, i: number) => { const j = (i + 1) % m, e = r[j]; if (Math.abs(e[1] - p[1]) < 1e-6 && p[1] === qh) return
         const A = F.P(p[0], p[1], -t), B = F.P(e[0], e[1], -t), D = F.P(e[0], e[1], 0), E = F.P(p[0], p[1], 0), k = up === S ? S : tr
         k.tri(A, D, B, undefined, undefined, undefined, [nm[i], nm[j], nm[j]]); k.tri(A, E, D, undefined, undefined, undefined, [nm[i], nm[i], nm[j]]) })
     }
     // cornices, pediment, obelisks
-    tiers.forEach((a: Tier, i: number) => { if (detail) fbox(tr, F, s - a.w, s + a.w, a.h - 0.45, a.h + 0.02, 0, 0.32, 'k'); })
+    tiers.forEach((a: Tier, i: number) => { if (detail) fbox(tr, F, s - a.w, s + a.w, a.h - 0.45, a.h + 0.02, 0, 0.32, !i && z0 === GBE ? '' : 'k') })
     if (detail) {
       const L = tiers[n - 1], k = L.w + 0.35
       extrude(tr, F, [[s - k, L.h + 0.02], [s - k + 0.75, L.h + 0.02], [s, apex - 0.35], [s + k - 0.75, L.h + 0.02], [s + k, L.h + 0.02], [s, apex + 0.12]], -t - 0.05, 0.3)
@@ -128,7 +134,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     if (!a) z0 += 0.1 // Low: the roof closes flush on the storey's top, the gable a plate before it
     const slope = (z1 - z0) / w
     if (detail) quad(T, [F.P(s - w, z0 - 0.06, 0), F.P(s + w, z0 - 0.06, 0), F.P(s + w, z0 - 0.06, -a), F.P(s - w, z0 - 0.06, -a)], [0, 0, 1])
-    if (back) fpoly(T, F, z0 > foot + 0.2 ? [[s - w, foot], [s + w, foot], [s + w, z0], [s, z1], [s - w, z0]] : [[s - w, z0], [s + w, z0], [s, z1]], -len, -1) // higher than the ridge it meets
+    if (back) fpoly(T, F, !detail && z0 > foot + 0.2 ? [[s - w, foot], [s + w, foot], [s + w, z0], [s, z1], [s - w, z0]] : [[s - w, z0], [s + w, z0], [s, z1]], -len, -1) // higher than the ridge it meets
     quad(T, [F.P(s - w, z0, -a), F.P(s + w, z0, -a), F.P(s, z1, -a)], F.N)
     for (const g of [-1, 1]) {
       quad(T, [F.P(s + g * w, z0, -a), F.P(s, z1, -a), F.P(s, z1, -len), F.P(s + g * w, z0, -len)], [g * F.t[0] * slope, g * F.t[1] * slope, 1])
@@ -138,12 +144,12 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   /** A small stone dormer: front with a pediment, volutes hinted by a wider foot, tile roof behind. */
   function dormer(F: Face, s: number, w: number, z0: number, z1: number, len: number, o: { stone?: Part; d?: number; ob?: boolean; back?: boolean } = {}) {
     const st = o.stone ?? S, d = o.d ?? 0.02, tr = W, h = w * 0.42
-    if (!detail) { fbox(st, F, s - w / 2, s + w / 2, z0, z1 + h * 0.6, -len, d, 'b'); fpoly(G, F, rectShape(s, w * 0.5, z0 + 0.5, z1 - 0.2), d + 0.07); return }
+    if (!detail) { fbox(st, F, s - w / 2, s + w / 2, z0, z1 + h * 0.6, -len, d, 'bk'); fpoly(G, F, rectShape(s, w * 0.5, z0 + 0.5, z1 - 0.2), d + 0.07); return }
     const foot: XY[] = [[s - w * 0.72, z0], [s + w * 0.72, z0], [s + w * 0.62, z0 + 0.7], [s + w / 2, z0 + 0.9], [s - w / 2, z0 + 0.9], [s - w * 0.62, z0 + 0.7]], big = w > 3 // volutes hinted on the large ones
     fpoly(st, F, big ? [...foot.slice(0, 4), [s + w / 2, z1], [s - w / 2, z1], ...foot.slice(4)] : rectShape(s, w, z0, z1), d)
     for (const g of [-1, 1]) {
       quad(st, [F.P(s + g * w / 2, z0, d), F.P(s + g * w / 2, z1, d), F.P(s + g * w / 2, z1, -len), F.P(s + g * w / 2, z0, -len)], [g * F.t[0], g * F.t[1], 0])
-      quad(T, [F.P(s + g * w / 2, z1 + 0.02, d - 0.2), F.P(s, z1 + h + 0.02, d - 0.2), F.P(s, z1 + h + 0.02, -len), F.P(s + g * w / 2, z1 + 0.02, -len)], [g * F.t[0], g * F.t[1], 1])
+      quad(T, [F.P(s + g * w / 2, z1, d - 0.2), F.P(s, z1 + h + 0.02, d - 0.2), F.P(s, z1 + h + 0.02, -len), F.P(s + g * w / 2, z1, -len)], [g * F.t[0], g * F.t[1], 1])
     }
     extrude(tr, F, [[s - w / 2 - 0.2, z1 - 0.1], [s + w / 2 + 0.2, z1 - 0.1], [s + w / 2 + 0.2, z1 + 0.12], [s, z1 + h + 0.25], [s - w / 2 - 0.2, z1 + 0.12]], d - 0.3, d + 0.2)
     if (o.back) fpoly(st, F, [[s - w / 2, z0], [s + w / 2, z0], [s + w / 2, z1], [s, z1 + h], [s - w / 2, z1]], -len, -1)
@@ -162,10 +168,15 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     quad(T, [F.P(s - w / 2, top(d), d), F.P(s + w / 2, top(d), d), F.P(s + w / 2, top(back), back), F.P(s - w / 2, top(back), back)], [F.N[0] * 0.3, F.N[1] * 0.3, 1])
     fpoly(G, F, rectShape(s, w - 0.35, z + 0.25, z + h - 0.12), d + 0.07)
   }
+  /** A dormer's front with its sides and roof run back to d0; its foot stands in the roof and stays open. */
+  function dormerFront(part: Part, F: Face, pts: XY[], d0: number, d1: number) {
+    fpoly(part, F, pts, d1)
+    for (let i = 1; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; quad(part, [F.P(p[0], p[1], d0), F.P(q[0], q[1], d0), F.P(q[0], q[1], d1), F.P(p[0], p[1], d1)], [(q[1] - p[1]) * F.t[0], (q[1] - p[1]) * F.t[1], p[0] - q[0]]) }
+  }
   function chimney(x: number, y: number, along: boolean, z = RIDGE, w = 1.0, h = 2.3) {
     if (!detail && w < 1.4) return
     const a = along ? w : 0.45, b = along ? 0.45 : w, r = (e: number): XY[] => [[x - a - e, y - b - e], [x + a + e, y - b - e], [x + a + e, y + b + e], [x - a - e, y + b + e]]
-    prism(S, r(0), z - 1.3, z + h, {}); if (detail) prism(C, r(0.14), z + h, z + h + 0.4, { bottom: true })
+    prism(S, r(0), z - 1.3, z + h, { top: detail ? null : S }); if (detail) prism(C, r(0.14), z + h, z + h + 0.4, { bottom: true })
   }
 
   // ===== massing ==============================================================
@@ -173,21 +184,23 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   function ringBand(part: Part, F: Face, s: number, w: number, spr: number, R: number, d: number, n = 6) {
     const a = archShape(s, w, 0, spr, n).slice(2), b = archShape(s, w + 2 * R, 0, spr, n).slice(2)
     for (let i = 0; i < n; i++) fpoly(part, F, [a[i], b[i], b[i + 1], a[i + 1]], d)
+    soffit(part, F, b, 0, d, -1) // its outer edge
   }
   /** The soffit of an arch that stands on z0, from depth d0 to d1, shaded smoothly round the curve. */
-  function soffit(part: Part, F: Face, jamb: XY[], d0: number, dz: number) {
-    const m = jamb.length, nm = jamb.map((p: XY, i: number): V3 => { const q = jamb[Math.max(0, i - 1)], e = jamb[Math.min(m - 1, i + 1)], ds = e[0] - q[0], dh = e[1] - q[1], l = Math.hypot(ds, dh); return i === 0 || i === m - 1 ? [F.t[0] * (i ? -1 : 1), F.t[1] * (i ? -1 : 1), 0] : [(dh / l) * F.t[0], (dh / l) * F.t[1], -ds / l] })
+  function soffit(part: Part, F: Face, jamb: XY[], d0: number, dz: number, out = 1) { // out = -1: the outer edge of a band
+    const m = jamb.length, nm = jamb.map((p: XY, i: number): V3 => { const q = jamb[Math.max(0, i - 1)], e = jamb[Math.min(m - 1, i + 1)], ds = e[0] - q[0], dh = e[1] - q[1], l = Math.hypot(ds, dh); return out < 0 ? [(dh / l) * F.t[0], (dh / l) * F.t[1], -ds / l] : i === 0 || i === m - 1 ? [F.t[0] * (i ? -1 : 1), F.t[1] * (i ? -1 : 1), 0] : [(dh / l) * F.t[0], (dh / l) * F.t[1], -ds / l] })
     for (let i = 0; i < m - 1; i++) {
-      const d1 = i === 0 || i === m - 2 ? Math.min(dz, 0) : dz // the jambs end flush
+      const d1 = out > 0 && i === 0 || out > 0 && i === m - 2 ? Math.min(dz, 0) : dz // the jambs end flush
       const A = F.P(jamb[i][0], jamb[i][1], d0), B = F.P(jamb[i + 1][0], jamb[i + 1][1], d0), D = F.P(jamb[i + 1][0], jamb[i + 1][1], d1), E = F.P(jamb[i][0], jamb[i][1], d1)
       part.tri(A, B, D, undefined, undefined, undefined, [nm[i], nm[i + 1], nm[i + 1]]); part.tri(A, D, E, undefined, undefined, undefined, [nm[i], nm[i + 1], nm[i]])
     }
   }
   const seg = (r: XY[], i: number) => face(r[i], r[(i + 1) % r.length])
+  const seam = detail ? FL.str - 0.2 : FL.str // where the ground floor's stone ends: behind the string course
   const mainFaces: Face[] = MAIN.slice(0, -1).map((_: XY, i: number) => seg(MAIN, i))
-  mainFaces.forEach((F: Face, i: number) => { if (i < 26) { const k = i < 4 || (i > 6 && i < 11) ? W : S; fpoly(W, F, [[0, 0], [F.L, 0], [F.L, FL.str], [0, FL.str]]); fpoly(k, F, [[0, FL.str], [F.L, FL.str], [F.L, EAVE], [0, EAVE]]) } }) // the corner towers' square feet in dark stone
+  mainFaces.forEach((F: Face, i: number) => { if (i < 26) { const k = i < 4 || (i > 6 && i < 11) ? W : S; fpoly(W, F, [[0, 0], [F.L, 0], [F.L, seam], [0, seam]]); fpoly(k, F, [[0, seam], [F.L, seam], [F.L, EAVE], [0, EAVE]]) } }) // the corner towers' square feet in dark stone
   const NF = face(MAIN[28], MAIN[0]) // the north front, east to west
-  fpoly(W, NF, [[0, 0], [NF.L, 0], [NF.L, FL.str], [0, FL.str]]); fpoly(S, NF, [[0, FL.str], [NF.L, FL.str], [NF.L, EAVE], [0, EAVE]])
+  fpoly(W, NF, [[0, 0], [NF.L, 0], [NF.L, seam], [0, seam]]); fpoly(S, NF, [[0, seam], [NF.L, seam], [NF.L, EAVE], [0, EAVE]])
   // court walls face inward: walk the ring clockwise
   const CR = [...COURT].reverse(), courtF = CR.map((_: XY, i: number) => face(CR[i], CR[(i + 1) % 4])) // the north, east, south and west wall
   const [cN, cE, cS, cW] = courtF
@@ -212,10 +225,10 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   R3([[-58.75, 36.35, EAVE], [28.0, 36.35, EAVE], [28.7, rN, RIDGE], [-69.8, rN, RIDGE]], [0, -1, 1])
   R3([[28.02, 36.35, EAVE], [28.7, 50.3, EAVE], [28.7, rN, RIDGE]], [1, 0, 0], S) // its east end, up to the Georgenbau
   // west wing
-  const rW = -69.8
-  R3([[-81.05, 50.5, EAVE], [-80.8, -18.25, EAVE], [rW, -18.25, RIDGE], [rW, rN, RIDGE]], [-1, 0, 1]) // hipped into the north wing
-  R3([[-58.75, 36.35, EAVE], [-58.75, -18.25, EAVE], [rW, -18.25, RIDGE], [rW, rN, RIDGE]], [1, 0, 1])
-  R3([[-80.8, -18.25, EAVE], [-58.75, -18.25, EAVE], [rW, -18.25, RIDGE]], [0, -1, 0]) // its south end
+  const rW = -69.8, sE = -18.0
+  R3([[-81.05, 50.5, EAVE], [-80.8, sE, EAVE], [rW, sE, RIDGE], [rW, rN, RIDGE]], [-1, 0, 1]) // hipped into the north wing
+  R3([[-58.75, 36.35, EAVE], [-58.75, sE, EAVE], [rW, sE, RIDGE], [rW, rN, RIDGE]], [1, 0, 1])
+  R3([[-80.8, sE, EAVE], [-58.75, sE, EAVE], [rW, sE, RIDGE]], [0, -1, 0]) // its south end, behind the gable wall
   // south court wing with the flat solar roof of the small west court, and the front towards the Baerengarten
   R3([[-58.75, -6.4, EAVE], [12.0, -6.4, EAVE], [12.0, -12.2, 29.3], [-67.7, -12.2, 29.3]], [0, 1, 1]); R3([[-67.7, -12.2, 29.3], [-54.4, -12.2, 29.3], [-59.97, -12.2, 20.5]], [0, -1, 0])
   R3([[-60.8, -30, EAVE], [-36.4, -30, EAVE], [-33.86, -23.6, 29.3], [-54.4, -23.6, 29.3]], [0, -1, 1])
@@ -243,11 +256,10 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   const n0: V3 = [-26.8, -43.17, MZ]
   R3([n0, r4, well[2], well[3]], [0, -1, 1]); R3([r1, n0, well[3], well[0]], [1, 0, 1])
   R3([w1, r1, n0, w2], [0, 0, 1], C)
-  // the membrane over the Small Court, closed down to the eaves
-  M.forEach((a: XY, i: number) => { const F = face(a, M[(i + 1) % 4]); fpoly(C, F, [[0, EAVE], [F.L, EAVE], [F.L, MZ], [0, MZ]]) })
+  // the membrane over the Small Court, its foot on the roofs' edges
   { const nu = detail ? 10 : 6, nv = detail ? 6 : 4, f = (u: number, v: number): V3 => {
       const A = M.map((p: XY) => p), x0 = A[0][0] + (A[3][0] - A[0][0]) * v, x1 = A[1][0] + (A[2][0] - A[1][0]) * v, y0 = A[0][1] + (A[1][1] - A[0][1]) * u, y1 = A[3][1] + (A[2][1] - A[3][1]) * u, g = 2 * u - 1, h = 2 * v - 1
-      return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * v, MZ + 0.02 + 7.7 * (1 - Math.pow(Math.abs(g), 3.2)) * (1 - Math.pow(Math.abs(h), 2.6))] }
+      return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * v, MZ + 7.7 * (1 - Math.pow(Math.abs(g), 3.2)) * (1 - Math.pow(Math.abs(h), 2.6))] }
     // lozenge cushions: each cell's centre lifted, so the steel diagonals read as creases
     for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
       const a = f(i / nu, j / nv), b = f((i + 1) / nu, j / nv), c = f((i + 1) / nu, (j + 1) / nv), d = f(i / nu, (j + 1) / nv)
@@ -333,7 +345,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     } else arches.forEach((sh: XY[]) => fpoly(W, lS, sh, -1.6))
     void r
     fpoly(S, lS, [[0, top], [lS.L, top], [lS.L, LGE], [0, LGE]])
-    run(W, [LG.s0, LG.s1], line(top + 0.35, 0.35, 0.2), {}); run(W, [LG.s0, LG.s1], cor(LGE, 0.5, 0.35), { ends: false }); run(W, [LG.n1, LG.n0], cor(LGE, 0.6, 0.45), { ends: false })
+    run(W, [LG.s0, LG.s1], line(top + 0.35, 0.35, 0.2), {}); run(W, [LG.s0, LG.s1], cor(LGE, 0.5, 0.35)); run(W, [LG.n1, LG.n0], cor(LGE, 0.6, 0.45))
   }
   mark('langer gang mass')
 
@@ -375,9 +387,9 @@ export function buildResidenzschloss(detail: boolean, log = false) {
       const F2 = ring(c, q, 8), v = F2[i * 2], w = F2[(i * 2 + 1) % 8]
       quad(C, [F.P(F.L, z0), p3(v, z1), p3(w, z1)], [o[0] + t[0], o[1] + t[1], 1])
       if (i === 1) { fbox(W, F, 0, F.L, FL.str - 0.45, FL.str, 0, 0.3, 'k'); fbox(W, F, 0, F.L, EAVE - 0.9, EAVE, 0, 0.5, 'k'); for (const [h0, h1] of [[FL.a0, FL.a1], [FL.b0, FL.b1], [21.6, 24]]) win(F, q, { w: 1.2, pair: true, h0, h1, frame: S, low: false }) }
-      if (detail && i !== 1) fbox(S, F, -0.15, F.L + 0.15, 24.7, 25.1, 0, 0.2, 'k')
+      if (detail && i !== 1) fbox(S, F, i === 2 ? 0 : -0.15, i ? F.L + 0.15 : F.L, 24.7, 25.1, 0, 0.2, 'k')
     }
-    stages(W, c, lite([[q, z1], [q, 35.5], [7.95, 36.1], [8.0, 36.5], [8.7, 37.0], [8.7, 37.5]], [[q, z1], [q, 35.5], [8.7, 37.0], [8.7, 37.5]]), 8, 0, true)
+    stages(W, c, lite([[q, z1], [q, 35.5], [7.95, 36.1], [8.0, 36.5], [8.7, 37.0], [8.7, 37.5]], [[q, z1], [q, 35.5], [8.7, 37.0], [8.7, 37.5]]), 8, 0, detail)
     rail(S, ring(c, 8.5, 8), 37.5, 1.15, 0.09) // the gilded railing
     stages(W, c, lite([[7.0, 37.5], [7.0, 43.4], [7.25, 43.5], [7.25, 43.9], [7.0, 44.0], [7.0, 49.0], [7.35, 49.3], [7.5, 50.0], [8.7, 50.7]], [[7.0, 37.5], [7.0, 49.2], [8.7, 50.7]]))
     stages(C, c, lite([[8.7, 50.7], [8.75, 51.1], [8.5, 51.4], [8.45, 53.3], [8.0, 55.6], [7.0, 57.8], [5.6, 59.6], [4.5, 60.5], [4.35, 60.9], [4.35, 62.4], [4.05, 62.6]], [[8.7, 50.7], [8.6, 51.3], [8.3, 54.5], [6.6, 58.4], [4.35, 60.8], [4.05, 62.6]]))
@@ -416,7 +428,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   for (const c of [[-80.3, 49.7], [-81.25, -18.65]] as XY[]) {
     const sq = (e: number): XY[] => [[c[0] - e, c[1] - e], [c[0] + e, c[1] - e], [c[0] + e, c[1] + e], [c[0] - e, c[1] + e]]
     run(W, sq(3.5), detail ? [[0, 18.3], [0.35, 18.9], [0.75, 19.3], [0.75, 19.8]] : [[0, 18.6], [0.75, 19.4], [0.75, 19.8]], { closed: true })
-    cap(W, sq(4.25), 19.8); if (detail) balustrade(W, [...sq(4.05), sq(4.05)[0]], 19.8, 1.1, { t: 0.24, postW: 0.5, post: 4, pitch: 0.8 }); else rail(W, sq(4.05), 19.8, 1.1)
+    if (detail) cap(W, sq(4.25), 19.8); if (detail) balustrade(W, [...sq(4.05), sq(4.05)[0]], 19.8, 1.1, { t: 0.24, postW: 0.5, post: 4, pitch: 0.8, hid: (x: number, y: number) => c[1] > 0 ? x > -79.9 && y < 49.5 : x > -79.5 && y > -18.2 }); else rail(W, sq(4.05), 19.8, 1.1)
     for (const z of detail ? [FL.str, 13.4] : [FL.str]) run(W, sq(3.55), [[-0.4, z - 0.4], [0.3, z - 0.3], [0.3, z], [-0.4, z]], { closed: true })
     stages(W, c, lite([[3.35, 19.8], [3.35, 22.6], [3.5, 22.9], [3.3, 23.1], [3.3, 29.0], [3.85, 29.8], [3.85, 30.2]], [[3.3, 19.8], [3.3, 29.0], [3.85, 29.8], [3.85, 30.2]]))
     stages(C, c, lite([[3.85, 30.2], [3.6, 31.6], [3.2, 32.8], [2.2, 34.0], [1.2, 35.0]], [[3.85, 30.2], [3.55, 31.7], [2.3, 33.8], [1.2, 34.9]]), 8, 0, false, true)
@@ -429,14 +441,14 @@ export function buildResidenzschloss(detail: boolean, log = false) {
       if (detail) {
         const N = sideF(c, 3.31, 8, i); fpoly(G, N, rectShape(m, 0.9, 20.9, 22.1), 0.08)
         const La = sideF(c, 1.075, 8, i); fpoly(G, La, archShape(La.L / 2, 0.52, 35.7, 36.9, 4), 0.07)
-        if (i % 2 === 0) { const D = sideF(c, 3.75, 8, i), k = D.L / 2; extrude(W, D, [[k - 1.0, 30.2], [k + 1.0, 30.2], [k + 1.0, 31.8], [k, 32.7], [k - 1.0, 31.8]], -1.0, 0, { back: false }); fpoly(G, D, discShape(k, 31.4, 0.45, 8), 0.07); const p = at(D, k, -0.2); lathe(W, p[0], p[1], [[0.16, 32.5], [0.16, 32.8], [0, 33.7]], 4) }
+        if (i % 2 === 0) { const D = sideF(c, 3.75, 8, i), k = D.L / 2; dormerFront(W, D, [[k - 1.0, 30.2], [k + 1.0, 30.2], [k + 1.0, 31.8], [k, 32.7], [k - 1.0, 31.8]], -1.0, 0); fpoly(G, D, discShape(k, 31.4, 0.45, 8), 0.07); const p = at(D, k, -0.2); lathe(W, p[0], p[1], [[0.16, 32.5], [0.16, 32.8], [0, 33.7]], 4) }
       }
     }
     // the shaft below the balcony: corner pilasters and tall windows on the free sides
     for (const [a, b] of c[1] > 0 ? [[2, 3], [3, 0]] : [[3, 0], [0, 1]] as Array<[number, number]>) {
       const r = sq(3.5), F = face(r[a], r[b]); if (c[1] > 0) void 0
       row(F, [F.L / 2], { w: 1.7, h0: 14.2, h1: 17.4, frame: S, hood: 'tri', d: 0.06 }); row(F, [F.L / 2], { w: 1.7, h0: 9.3, h1: 12.4, frame: S, d: 0.06 })
-      if (detail) { row(F, [F.L / 2], { w: 1.6, h0: 2.4, h1: 6.0, arch: true, frame: S, d: 0.06 }); for (const g of [0.8, F.L - 0.8]) for (const [u, v] of [[FL.str, 13.0], [13.4, 18.3]]) fbox(W, F, g - 0.45, g + 0.45, u, v, 0, 0.2, 'ktb') }
+      if (detail) { row(F, [F.L / 2], { w: 1.6, h0: 2.4, h1: 6.0, arch: true, frame: S, d: 0.06 }); for (const g of [0.8, F.L - 0.8]) for (const [u, v] of [[FL.str, 13.0], [13.4, 18.65]]) fbox(W, F, g - 0.45, g + 0.45, u, v, 0, 0.2, 'ktb') }
     }
   }
   mark('corner towers')
@@ -446,7 +458,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     const c: XY = [x, y], lo = north < 0 ? 3.85 : 3.7
     stages(S, c, [[lo, 0], [lo, EAVE + 0.3]], 8, 0, true)
     if (detail) for (const z of [FL.str, 13.6, EAVE + 0.3]) stages(W, c, [[lo, z - 0.6], [lo + 0.42, z - 0.1], [lo, z + 0.02]], 8, 0, false, true)
-    if (detail) { rail(C, ring(c, lo + 0.25, 8), EAVE + 0.3, 1.0, 0.05); if (north < 0) rail(C, ring(c, lo + 0.25, 8), FL.str, 1.0, 0.05) }
+    if (detail) { rail(C, ring(c, lo + 0.25, 8), EAVE + 0.2, 1.1, 0.05); if (north < 0) rail(C, ring(c, lo + 0.25, 8), FL.str - 0.1, 1.1, 0.05) }
     const cx = -26, cy = 15
     for (let i = 0; i < 8; i++) {
       const F = sideF(c, lo, 8, i), m = F.L / 2, seen = F.o[0] * (cx - x) + F.o[1] * (cy - y) > 6
@@ -458,7 +470,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     }
     const n = 6
     if (detail) { // octagonal, so that the windows lie on the walls
-      stages(S, c, [[3.25, EAVE + 0.3], [3.25, 26.2]]); stages(C, c, [[3.31, 25.2], [3.31, 25.9]]); stages(W, c, [[3.25, 26.0], [3.6, 26.3], [3.6, 26.6]], 8, 0, false, true)
+      stages(S, c, [[3.25, EAVE + 0.3], [3.25, 25.2]]); stages(C, c, [[3.25, 25.2], [3.25, 26.0]]); stages(W, c, [[3.25, 26.0], [3.6, 26.3], [3.6, 26.6]], 8, 0, false, true)
       stages(C, c, [[3.6, 26.6], [3.35, 27.9], [2.4, 29.5], [0.95, 30.4]], 8, 0, false, true)
     } else { lathe(S, x, y, [[3.25, EAVE + 0.3], [3.25, 26.2]], n, { top: false }); lathe(C, x, y, [[3.25, 25.9], [3.6, 26.3], [3.1, 28.6], [0.95, 30.4]], n, { top: false }) }
     lathe(C, x, y, lite([[1.05, 30.1], [0.95, 32.6], [1.4, 32.9], [0.55, 34.1], [0, 38.1]], [[1.36, 29.9], [1.2, 32.9], [0.45, 34.3], [0, 38.1]]), detail ? 8 : 4)
@@ -467,7 +479,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
         const F = sideF(c, 3.215, 8, i), m = F.L / 2
         fpoly(C, F, rectShape(m, 1.6, 20.6, 24.9), 0.08); fpoly(S, F, rectShape(m, 1.2, 22.2, 24.6), 0.12); fpoly(G, F, rectShape(m, 0.85, 22.4, 24.3), 0.16)
         const L2 = sideF(c, 0.925, 8, i); fpoly(G, L2, rectShape(L2.L / 2, 0.36, 31.1, 32.2), 0.045)
-        if (i % 4 === (north < 0 ? 1 : 3) || (i === 5 && north > 0)) { const D = sideF(c, 3.2, 8, i), k = D.L / 2; extrude(C, D, [[k - 0.5, 27.6], [k + 0.5, 27.6], [k + 0.5, 28.7], [k, 29.2], [k - 0.5, 28.7]], -1.0, 0.1, { back: false }); fpoly(G, D, rectShape(k, 0.5, 27.9, 28.6), 0.14) }
+        if (i % 4 === (north < 0 ? 1 : 3) || (i === 5 && north > 0)) { const D = sideF(c, 3.2, 8, i), k = D.L / 2; dormerFront(C, D, [[k - 0.5, 27.6], [k + 0.5, 27.6], [k + 0.5, 28.7], [k, 29.2], [k - 0.5, 28.7]], -1.0, 0.1); fpoly(G, D, rectShape(k, 0.5, 27.9, 28.6), 0.14) }
       }
     }
   })
@@ -478,22 +490,22 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     const n = detail ? 16 : 8, [x, y] = c, R = 4.55, fat = detail ? 1 : 1 / Math.cos(Math.PI / 8) // the low octagon's flats lie on the drum
     const turn = { ph: detail ? Math.PI / 16 : 0 } // the low octagon's flats face the windows
     const band = (z: number, r: number, h = 0.45, d = 0.3) => lathe(W, x, y, [[r, z - h], [r + d, z - h * 0.2], [r, z + 0.02]], n, { top: false, ...turn })
-    lathe(W, x, y, lite([[R + 0.2, 0], [R + 0.2, 2.0], [R, 2.2], [R, 17.7], [R + 0.85, 18.9], [R + 0.85, 19.3]], [[R * fat, 0], [R * fat, 17.8], [5.78, 19.3]]), n, turn)
-    const br = ring(c, detail ? 4.85 : 5.15, detail ? 10 : 8, detail ? 0 : -Math.PI / 8); if (detail) balustrade(W, br, 19.3, 1.1, { t: 0.24, closed: true, postW: 0.45, post: 99, pitch: 1.15 }); else rail(W, br, 19.3, 1.1)
-    if (c[0] > 0) { band(8.4, R, 0.9, 0.9); if (detail) balustrade(W, ring(c, 4.9, 10), 8.4, 0.95, { t: 0.22, closed: true, postW: 0.45, post: 99, pitch: 1.4 }) } else if (detail) band(FL.str, R)
+    lathe(W, x, y, lite([[R + 0.2, 0], [R + 0.2, 2.0], [R, 2.2], [R, 17.7], [R + 0.85, 18.9], [R + 0.85, 19.3]], [[R * fat, 0], [R * fat, 17.8], [5.78, 19.3]]), n, { ...turn, top: detail })
+    const br = ring(c, detail ? 4.85 : 5.15, detail ? 10 : 8, detail ? 0 : -Math.PI / 8); if (detail) balustrade(W, br, 19.3, 1.1, { t: 0.24, closed: true, postW: 0.45, post: 99, pitch: 1.15, hid: (x: number, y: number) => c[0] < 0 ? x > -34.3 || (y > -54.7 && x > -40) : x < 8.6 || y > -62.5 }); else rail(W, br, 19.3, 1.1)
+    if (c[0] > 0) { band(8.4, R, 0.9, 0.9); if (detail) balustrade(W, ring(c, 4.9, 10), 8.2, 1.15, { t: 0.22, closed: true, postW: 0.45, post: 99, pitch: 1.4 }) } else if (detail) band(FL.str, R)
     if (detail) band(13.4, R)
     lathe(S, x, y, [[3.95 * fat, 19.3], [3.95 * fat, 30.2]], n, { top: false, ...turn })
     if (detail) for (const z of [23.9]) lathe(W, x, y, [[3.9, z - 0.7], [4.08, z - 0.4], [3.9, z]], n, { top: false, ...turn })
-    if (detail) band(30.7, 3.95, 0.7, 0.45)
+    if (detail) lathe(W, x, y, [[3.95, 30.0], [4.4, 30.54]], n, { top: false, ...turn })
     lathe(C, x, y, lite([[4.4, 30.54], [4.05, 31.3], [3.85, 32.9], [3.05, 34.3], [1.2, 35.4]], [[4.2, 30.1], [4.5, 30.7], [4.0, 32.2], [2.9, 34.3], [1.2, 35.4]]), n, { top: false, ...turn })
     lathe(P, x, y, lite([[1.35, 35.3], [1.05, 35.9], [1.05, 37.6], [1.6, 38.0], [1.25, 38.9], [0.5, 39.5], [0.24, 40.4], [0, 45.2]], [[1.5, 35.2], [1.05, 37.6], [1.6, 38.1], [0.4, 39.8], [0, 45.2]]), detail ? 8 : 5)
     if (detail) ball(S, x, y, 43.6, 0.26)
     for (let i = 0; i < 8; i++) {
       const F = sideF(c, detail ? 3.875 : 3.95, 8, i, Math.PI / 8), m = F.L / 2
       if (detail) {
-        fpoly(W, F, archShape(m, 1.4, 24.4, 27.4, 5), 0.045); for (const g of [-0.7, 0.7]) quad(W, [F.P(m + g, 24.4, 0), F.P(m + g, 24.4, 0.045), F.P(m + g, 27.4, 0.045), F.P(m + g, 27.4, 0)], [g * F.t[0], g * F.t[1], 0]); fpoly(G, F, archShape(m, 0.95, 24.7, 27.4, 5), 0.09); fpoly(G, F, archShape(m, 1.0, 20.2, 21.6, 4), 0.06)
+        fpoly(W, F, archShape(m, 1.4, 24.4, 27.4, 5), 0.045); fpoly(G, F, archShape(m, 0.95, 24.7, 27.4, 5), 0.09); fpoly(G, F, archShape(m, 1.0, 20.2, 21.6, 4), 0.06)
         const L2 = sideF(c, 0.965, 8, i, Math.PI / 8); fpoly(G, L2, discShape(L2.L / 2, 36.8, 0.28, 6), 0.055)
-        if (i % 2 === 0) { const D = sideF(c, 4.15, 8, i, Math.PI / 8), k = D.L / 2; extrude(W, D, [[k - 0.75, 30.8], [k + 0.75, 30.8], [k + 0.75, 32.7], [k, 33.5], [k - 0.75, 32.7]], -1.4, 0.05, { back: false }); fpoly(G, D, rectShape(k, 0.65, 31.3, 32.4), 0.13) }
+        if (i % 2 === 0) { const D = sideF(c, 4.15, 8, i, Math.PI / 8), k = D.L / 2; dormerFront(W, D, [[k - 0.75, 30.8], [k + 0.75, 30.8], [k + 0.75, 32.7], [k, 33.5], [k - 0.75, 32.7]], -1.4, 0.05); fpoly(G, D, rectShape(k, 0.65, 31.3, 32.4), 0.13) }
       } else if (i % 2 === 0) fpoly(G, F, rectShape(m, 1.5, 24.6, 28), 0.1)
       const E = sideF(c, detail ? R * Math.cos(Math.PI / 16) - 0.03 : R + 0.03, 8, i, Math.PI / 8), outward = E.o[0] * (x + 12) + E.o[1] * (y + 40)
       if (outward < 2) continue
@@ -561,7 +573,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
       win(F, b.s, { w, pair: b.pair, h0: FL.a0, h1: FL.a1, frame: o.frame, hood: b.hood ? 'tri' : null })
       if (o.ground !== null) { if (o.ground === 'arch' && detail) win(F, b.s, { w: 1.6, h0: 2.7, h1: 6.6, arch: true, frame: S }); else win(F, b.s, { w: 1.35, pair: b.pair, h0: 3.0, h1: 5.9, low: false, frame: S }) }
     }
-    if (detail) for (const s of o.quoins ?? []) for (let k = 0; k < 5; k += 1) for (const [z0, z1, u] of [[FL.str + 0.15 + k * 2.0, FL.str + 1.05 + k * 2.0, 0.75]]) fpoly(W, F, [[s - u, z0], [s + u, z0], [s + u, z1], [s - u, z1]], 0.08)
+    if (detail) for (const s of o.quoins ?? []) for (let k = 0; k < 5; k += 1) for (const [z0, z1, u] of [[FL.str + 0.15 + k * 2.0, FL.str + 1.05 + k * 2.0, 0.75]]) fbox(W, F, s - u, s + u, z0, z1, 0, 0.08, 'k')
   }
   const B = (ss: number[], pair = false, hd: number[] = []): Bay[] => ss.map((s: number, i: number) => ({ s, pair, hood: hd.includes(i) }))
   facade(mw[0], B([3.2, 7.4, 12.6, 17.4, 23.8, 30.4, 37.0], true, [0, 4, 5, 6]), { quoins: [0.8] })
@@ -575,7 +587,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   facade(NF, B([9.4, 15.0, 21.6, 27.2, 65.4, 70.8, 77.2, 83.6, 89.8, 95.4, 101.0], true, [0, 1, 6, 7, 9, 10]), { quoins: [44.2, 62.0] })
   facade(NF, B([32.5, 41.6]))
   // the Green Gate under the tower
-  { const F = NF, s = 53.2; fpoly(S, F, archShape(s, 4.6, 0, 4.0, 6), 0.5); fpoly(C, F, archShape(s, 3.6, 0, 4.0, 6), 0.58)
+  { const F = NF, s = 53.2; fpoly(S, F, archShape(s, 4.6, 0, 4.0, 6), 0.62); fpoly(C, F, archShape(s, 3.6, 0, 4.0, 6), 0.7) // clear of the tower's front, 0.5 before this wall
     for (const g of [-3.4, 3.4]) { if (detail) for (const e2 of [-0.55, 0.55]) { const p = at(F, s + g + e2, 0.95); column(W, p[0], p[1], 0.36, 0, 6.2, { n: 6 }) } else fbox(W, F, s + g - 0.7, s + g + 0.7, 0, 6.2, 0.3, 1.0, 'kb') }
     fbox(W, F, s - 4.4, s + 4.4, 6.2, 7.4, 0.3, 1.5, 'k'); if (detail) fbox(S, F, s - 1.7, s + 1.7, 7.4, 9.6, 0.0, 0.9, 'kb') }
   // west front: the terrace on its atlantes
@@ -584,7 +596,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
   // Taschenberg door
   { const F = sf[18]; fbox(W, F, 20.3, 25.3, 0, 7.4, 0, 0.8, 'kb'); fpoly(C, F, archShape(22.8, 2.2, 0, 3.6, 6), 0.88); if (detail) balustrade(W, [at(F, 20.4, 0.05), at(F, 20.4, 0.65), at(F, 25.2, 0.65), at(F, 25.2, 0.05)], 7.4, 0.95, { t: 0.2, postW: 0.4, post: 2.4 }) }
   // the lion portal on Schlossstrasse
-  { const F = face([18.6, -35.8], [18.9, -20.3]); prism(W, [[15.6, -35.8], [18.6, -35.8], [18.9, -20.3], [16.0, -20.3]], 0, 13.0); run(W, [[15.8, -35.8], [18.6, -35.8], [18.9, -20.3], [16.0, -20.3]], [[0, 12.2], [0.45, 12.7], [0.45, 13.1], [0, 13.1]], { ends: false })
+  { const F = face([18.6, -35.8], [18.9, -20.3]); prism(W, [[15.6, -35.8], [18.6, -35.8], [18.9, -20.3], [16.0, -20.3]], 0, 13.0); run(W, [[15.8, -35.8], [18.6, -35.8], [18.9, -20.3], [16.0, -20.3]], [[0, 12.2], [0.45, 12.7], [0.45, 13.0], [0, 13.0]], { ends: false })
     if (detail) balustrade(S, [[16.2, -35.6], [18.5, -35.6], [18.8, -20.5], [16.6, -20.5]], 13.0, 1.0, { t: 0.24, postW: 0.6, post: 3.8, pitch: 0.95 })
     const m = F.L / 2; fpoly(C, F, archShape(m, 3.0, 0, 3.6, 6), 0.1)
     if (detail) { for (const g of [-1, 1]) { K.rustic(S, F, g < 0 ? 0 : F.L - 1.3, g < 0 ? 1.3 : F.L, 0.6, 12, { course: 1.6, d: 0.14, joint: 0.8 }); for (const e2 of [2.1, 3.2]) { const p = at(F, m + g * e2, 0.55); column(W, p[0], p[1], 0.42, 0, 6.0, { n: 6 }) } win(F, m + g * 5, { w: 1.1, h0: 2.6, h1: 5.6, frame: S }); win(F, m + g * 5, { w: 1.1, h0: 8.6, h1: 11, frame: S, hood: 'tri' }); K.lump(C, ...at(F, m + g * 2.6, 0.7), 8.4, 0.75, 0.9, 1.7, 0) }
@@ -638,17 +650,17 @@ export function buildResidenzschloss(detail: boolean, log = false) {
       if (detail) for (const s of [0, F.L]) fbox(S, F, s ? s - 0.02 : 0, s ? s : 0.02, z0, z1, -0.5, 0, 'fktb')
       fbox(S, F, -0.12, F.L + 0.12, z1, zs[k + 1], yf - yb, 0.14, 'k')
       if (detail) {
-        for (let i = 0; i <= n; i++) { const p = at(F, Math.min(F.L - 0.28, Math.max(0.28, i * pit)), 0.02); lathe(W, p[0], p[1], [[0.36, z0], [0.27, spr - 0.5], [0.44, spr]], 5) }
+        for (let i = 0; i <= n; i++) { const p = at(F, Math.min(F.L - 0.16, Math.max(0.16, i * pit)), 0.02); lathe(W, p[0], p[1], [[0.32, z0], [0.27, spr - 0.5], [0.44, spr]], 5, { bottom: k > 0 }) }
         if (k) for (let i = 0; i < n; i++) { const s0 = (i + 0.5) * pit; balustrade(S, [at(F, s0 - w / 2, -0.15), at(F, s0 + w / 2, -0.15)], z0, 1.0, { t: 0.18, post: 9, postW: 0, pitch: 1.45 }) }
         for (const s of [pit * 0.5, pit * 4.5]) fpoly(C, Bk, archShape(s, 1.3, z0, z0 + 2.7, 5), 0.08)
         if (k) for (const s of [pit * 1.5, pit * 2.5, pit * 3.5]) fpoly(C, Bk, rectShape(s, 2.9, z0 + 1.0, z1 - 1.0), 0.08)
       }
       if (!k) fpoly(C, Bk, archShape(pit * 2.5, 2.8, 0, 3.6, 5), 0.1) // the gateway through the tower's foot
     }
-    for (let i = 0; i <= n; i += detail ? 1 : 5) { const p = at(F, Math.min(F.L - 0.25, Math.max(0.25, i * pit)), -0.2); if (detail) lathe(S, p[0], p[1], [[0.2, 19.5], [0.16, 22.5], [0.3, 22.9]], 5); else fbox(S, F, Math.min(F.L - 0.4, i * pit), Math.min(F.L, i * pit + 0.4), 19.5, 22.9, -0.4, 0, 'tb') }
+    for (let i = 0; i <= n; i += detail ? 1 : 5) { const p = at(F, Math.min(F.L - 0.25, Math.max(0.25, i * pit)), -0.2); if (detail) lathe(S, p[0], p[1], [[0.2, 19.5], [0.16, 22.5], [0.3, 22.9]], 5, { top: false }); else fbox(S, F, Math.min(F.L - 0.4, i * pit), Math.min(F.L, i * pit + 0.4), 19.5, 22.9, -0.4, 0, 'tb') }
     balustrade(S, [at(F, 0.2, -3.47), at(F, 0.2, -0.2), at(F, F.L - 0.2, -0.2), at(F, F.L - 0.2, -3.47)], 19.5, 1.0, { t: 0.18, post: 4, postW: 0.4, pitch: 0.85 })
     fpoly(C, Bk, rectShape(F.L / 2, 10.5, 20.2, 22.7), 0.08)
-    fbox(S, F, -0.2, F.L + 0.2, 22.9, 23.5, yf - yb, 0.25, 'k')
+    fbox(S, F, -0.2, F.L + 0.2, 22.9, 23.5, yf - yb, 0.25)
     { const a = F.P(-0.4, 23.5, 0.45), b = F.P(F.L + 0.4, 23.5, 0.45), c0 = Bk.P(F.L - 1.5, 25, -0.4), d = Bk.P(1.5, 25, -0.4), e0 = Bk.P(-0.4, 23.5, -0.4), f = Bk.P(F.L + 0.4, 23.5, -0.4); quad(C, [a, b, c0, d], [0, -1, 1]); quad(C, [a, d, e0], [-1, 0, 1]); quad(C, [b, c0, f], [1, 0, 1]); quad(C, [a, b, f, e0], [0, 0, -1]) }
   }
   mark('large court')
@@ -662,10 +674,10 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     for (const [F, s, o, half] of [[gN, gateN.s, 7.3, 10.6], [gS, gate.s, 5.05, 7.0]] as Array<[Face, number, number, number]>) {
       const N = F === gN
       fbox(W, F, s - half, s + half, lvl.fl - 0.75, lvl.fl, 0, N && detail ? 1.35 : 0.95, 'k')
-      balustrade(W, [at(F, s - half + 0.1, 0.05), at(F, s - half + 0.1, detail ? 0.78 : 0.83), at(F, s + half - 0.1, detail ? 0.78 : 0.83), at(F, s + half - 0.1, 0.05)], lvl.fl, 1.1, { t: 0.24, postW: 0.7, post: 3.4, pitch: 0.78 })
+      balustrade(W, [at(F, s - half + 0.1, 0.05), at(F, s - half + 0.1, detail ? 0.78 : 0.83), at(F, s + half - 0.1, detail ? 0.78 : 0.83), at(F, s + half - 0.1, 0.05)], lvl.fl, 1.1, { t: 0.24, postW: 0.7, post: 3.4, pitch: 0.78, hid: (x: number, y: number) => N ? Math.hypot(x - 34.1, y - 68.9) < 1.9 || Math.hypot(x - 57.1, y - 61.2) < 2.45 || (x > 44.2 && x < 46.9) : x < 29.3 || x > 41.5 })
       if (detail) {
         for (const g of [-1, 1]) { ringBand(W, F, s + g * o, 2.7, 3.0, 0.45, 0.1); for (const e2 of [-1, 1]) fbox(W, F, s + g * o + e2 * 1.57 - 0.22, s + g * o + e2 * 1.57 + 0.22, 0, 3.0, 0, 0.16, 'ktb') }
-        const b = basket(s).slice(2), ex = b.map(([x, h]: XY): XY => [s + (x - s) * 1.17, 3.4 + (h - 3.4) * 1.26]); for (let i = 0; i < b.length - 1; i++) extrude(W, F, [b[i], ex[i], ex[i + 1], b[i + 1]], 0, 0.2, { back: false })
+        const b = basket(s).slice(2), ex = b.map(([x, h]: XY): XY => [s + (x - s) * 1.17, 3.4 + (h - 3.4) * 1.26]); for (let i = 0; i < b.length - 1; i++) { fpoly(W, F, [b[i], ex[i], ex[i + 1], b[i + 1]], 0.2); for (const [p, q, g] of [[b[i], b[i + 1], -1], [ex[i], ex[i + 1], 1]] as Array<[XY, XY, number]>) quad(W, [F.P(...p, 0), F.P(...q, 0), F.P(...q, 0.2), F.P(...p, 0.2)], [g * (p[1] - q[1]) * F.t[0] * -1, g * (p[1] - q[1]) * F.t[1] * -1, g * Math.abs(p[0] - q[0])]) }
         if (N) for (const g of [-1, 1]) { const p = at(F, s + g * 3.75, 0.55); fbox(W, F, s + g * 3.75 - 0.6, s + g * 3.75 + 0.6, 0, 1.5, 0, 1.2, 'kb'); statue(C, p[0], p[1], 1.5, 3.9, Math.atan2(F.o[1], F.o[0]), { pose: 'raise', side: g as 1 | -1 }) } // the two warriors
         else for (const g of [-1, 1]) fbox(W, F, s + g * 3.15 - 0.3, s + g * 3.15 + 0.3, 0, lvl.fl - 0.75, 0, 0.45, 'kb')
       }
@@ -674,7 +686,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
         for (const g of [-1, 1]) { mull(F, s + g * 6.6, 2.7, lvl.a0, lvl.a1, 'flat'); mull(F, s + g * 6.6, 2.7, lvl.b0, lvl.b1, 'seg'); mull(F, s + g * 5.0, 3.0, lvl.c0, lvl.c1); }
         // the middle bay: paired orders, triple windows, a bell roof
         fbox(S, F, s - 3.6, s + 3.6, lvl.fl, 18.4, 0, 0.7, 'kb')
-        for (const g of [-3.3, -1.25, 1.25, 3.3]) if (detail) { const p = at(F, s + g, 0.95); column(W, p[0], p[1], 0.3, lvl.fl, 12.1, { n: 6 }); fbox(W, F, s + g - 0.28, s + g + 0.28, 12.9, 17.2, 0.7, 0.95, 'ktb') } else fbox(W, F, s + g - 0.28, s + g + 0.28, lvl.fl, 17.8, 0.7, 1.0, 'ktb')
+        for (const g of [-3.3, -1.25, 1.25, 3.3]) if (detail) { const p = at(F, s + g, 0.95); column(W, p[0], p[1], 0.3, lvl.fl, 12.1, { n: 6 }); fbox(W, F, s + g - 0.28, s + g + 0.28, 12.6, 17.3, 0.7, 0.95, 'ktb') } else fbox(W, F, s + g - 0.28, s + g + 0.28, lvl.fl, 17.8, 0.7, 1.0, 'ktb')
         if (detail) for (const z of [12.6, 17.8]) fbox(W, F, s - 3.8, s + 3.8, z - 0.5, z, 0, 1.3, 'k')
         for (const [x, w] of [[-2.25, 1.3], [0, 1.8], [2.25, 1.3]]) for (const [a, b] of [[8.2, 11.6], [13.3, 16.8]]) fpoly(G, F, rectShape(s + x, w, a, b), 0.78)
         if (detail) extrude(C, F, [[s - 3.9, 17.8], [s + 3.9, 17.8], [s + 2.4, 18.8], [s + 1.5, 20.4], [s - 1.5, 20.4], [s - 2.4, 18.8]], 0, 1.1, { back: false }); else fbox(C, F, s - 3.8, s + 3.8, 17.8, 19.6, 0, 1.15, 'k')
@@ -721,7 +733,7 @@ export function buildResidenzschloss(detail: boolean, log = false) {
     }
     // ---- the copper turret on the ridge
     const c: XY = [43.1, 57.7]
-    stages(P, c, lite([[4.4, 33.2], [3.2, 37.2], [2.85, 38.8], [3.1, 39.2], [3.7, 39.8], [3.7, 40.2]], [[4.4, 33.2], [2.85, 38.8], [3.7, 39.8], [3.7, 40.2]]), 8, 0, true, true)
+    stages(P, c, lite([[4.4, 33.2], [3.2, 37.2], [2.85, 38.8], [3.1, 39.2], [3.7, 39.8], [3.7, 40.2]], [[4.4, 33.2], [2.85, 38.8], [3.7, 39.8], [3.7, 40.2]]), 8, 0, detail, true)
     if (detail) balustrade(P, ring(c, 3.5, 8), 40.2, 1.0, { t: 0.2, closed: true, postW: 0.4, post: 3, pitch: 0.72 }); else rail(P, ring(c, 3.5, 8), 40.2, 1.0)
     stages(P, c, lite([[2.3, 40.2], [2.3, 45.2], [2.5, 45.4], [2.85, 45.9], [2.85, 46.4], [2.5, 47.2], [1.95, 48.4], [1.5, 49.8], [1.3, 50.9], [1.5, 51.1], [1.04, 51.12]], [[2.3, 40.2], [2.3, 45.2], [2.85, 46.2], [1.5, 49.8], [1.3, 50.9]]), 8, 0, false, true)
     stages(P, c, lite([[1.05, 51.05], [1.05, 52.6], [1.45, 52.9], [1.45, 53.2]], [[1.35, 50.6], [1.05, 52.6], [1.45, 53.2]]), 8, 0, true, true)
