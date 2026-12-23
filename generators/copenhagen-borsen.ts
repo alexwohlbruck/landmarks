@@ -77,9 +77,14 @@
  * strips or single panes, scrolls to straight slopes, and herms to strips.
  *
  * Doubts: the harbour half of the south side is hidden by trees in most photos,
- * so its lucarnes follow the western half's. The lidar terrain (Mapterhorn) holds
- * the ramp itself, 3.4 m up at the steps and 2.2 m at its foot; the map draws that
- * terrain as it is, so the ramp lies 0.15 to 0.2 m over it to stay in sight.
+ * so its lucarnes follow the western half's.
+ *
+ * Raised on purpose: the ramp lies 0.15 to 0.2 m over its measured height. The
+ * lidar terrain (Mapterhorn) holds the ramp itself, 3.4 m up at the steps and
+ * 2.2 m at its foot, and the viewer's Map view draws that terrain as it is, so at
+ * the measured height it covers the ramp. Once
+ * https://github.com/alexwohlbruck/landmarks/issues/332 is solved, the ramp
+ * can go back to it: 3.39, 3.05, 2.53 and 2.23 in `zs`, after the terrace.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'

@@ -20,7 +20,10 @@
 //     Daderot, DSC07187 / 07191, CC0; Jin Zan, CC BY-SA 3.0; Marco Almbauer, CC0 (the top pool from behind)
 //     Esther Westerveld, CC BY 2.0 (serpent); Fred Romero, CC BY 2.0 (stone spouts at the lower weir)
 //
-// The map draws the lidar terrain as it is, pools and all, so OFF stands 0.15 m over the fitted height to keep the water in sight.
+// RAISED ON PURPOSE. The whole fountain stands 0.15 m over its measured height, which was fitted to the photos and the terrain
+// of the paths. The lidar terrain (Mapterhorn) holds the pools and the rock too, and the viewer's Map view draws it as it is, so
+// at the measured height it covers parts of the water. Once https://github.com/alexwohlbruck/landmarks/issues/332 is solved, OFF can
+// go back to -0.7.
 //
 // MEASURED (outline, terrain): plan of the outer wall. FITTED TO PHOTOS: rims, weirs, bollards, great basin, height and width
 // of the group. ESTIMATED: the depth of each ox, the west ox (taken as a near mirror of the east one), the floor heights.

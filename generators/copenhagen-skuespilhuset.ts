@@ -82,14 +82,19 @@
  *
  * Ramps: both come down on the quays, the photos show, with their sides
  * closed. Each foot is solid down to the water, as the quay wall is there.
- * The lidar terrain holds the ramps themselves, and the map draws it as it
- * is, on a coarser mesh. So the model's ramps and deck lie 5 to 35 cm over
- * it, and a short slope takes each foot down into the quay.
+ * A short slope takes each foot down to the ground.
  *
  * Ground: the deck lies 2.9 m above the water and about 0.95 m over the
  * quays, in the photos and in Mapterhorn alike. The walls and posts run down
- * to 0.6 m under the water (FOOT), the level the map stands the model on, so
- * the model is 34.2 m tall to the tower's edge.
+ * to the model's lowest level (FOOT), about 0.25 m under the water, so the
+ * model is 34.2 m tall to the tower's edge.
+ *
+ * Raised on purpose: the deck stands up to 0.35 m and the ramps 0.05 to 0.35 m
+ * over the lidar terrain (Mapterhorn), and the whole building goes up with the
+ * deck, by 0.30 m. That terrain holds the real deck and ramps, and the
+ * viewer's Map view draws it as it is, so at the measured height it covers
+ * them. Once https://github.com/alexwohlbruck/landmarks/issues/332
+ * is solved, go back to the measured height: FOOT 3.2, N_END and S_END -0.95.
  *
  * Night: lamps on the roof wash the copper from below, the glazed storey and
  * the foyer glow with the struts dark against them, and the soffit catches
