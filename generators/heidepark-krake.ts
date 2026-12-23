@@ -61,6 +61,8 @@
  * the south-east); shop walls are seen from the south only; the small shed by
  * the station is plain; the Halloween 2011 photo shows light chains on the
  * lift, taken as event lighting and left out.
+ *
+ * Clearance (estimated): Supports that met the track or a train's way are routed round it.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
@@ -87,7 +89,7 @@ export function poly(p: Part, pts: V3[], out: V3) {
   }
 }
 /** A tapered round tube through points, smooth-shaded; `cap` closes its far end. */
-export function tube(p: Part, pts: V3[], radii: number[], sides = 6, cap = false) {
+export function tube(p: Part, pts: V3[], radii: number[], sides = 6, cap: boolean | 'both' = false) {
   const n = pts.length
   let u: V3 | undefined
   const rings = pts.map((c, i) => {
@@ -107,6 +109,7 @@ export function tube(p: Part, pts: V3[], radii: number[], sides = 6, cap = false
     else if (radii[i] > 0.02 && radii[i + 1] <= 0.02) continue
   }
   if (cap) poly(p, rings[n - 1].map((q) => q.P), sub(pts[n - 1], pts[n - 2]))
+  if (cap === 'both') poly(p, rings[0].map((q) => q.P), sub(pts[0], pts[1]))
 }
 /** A closed box from its centre and three half axes. */
 export function slab(p: Part, c: V3, a: V3, b: V3, d: V3, skip = '') {
@@ -257,17 +260,169 @@ export function fineTrack(rail: Part, spine: Part, F: TrackFrame[], o: { gauge: 
 }
 
 export interface Leg { to: V3; feet: P2[]; gz?: number[]; r: number; join?: number }
+/** What a support keeps out of: the trains' way, `hw` either side and `hi` over the rails, and the track itself, `w` wide and `depth` deep. */
+export interface Way { hw: number; hi: number; w: number; depth: number }
+export type Clear = (pts: V3[], r: number, own: number, skip?: number) => boolean
+/** Tells whether a tube through `pts` stays clear of the ride. Frame `own` is the one it carries: within `skip` m of it the tube may touch the track's underside, never the rails. */
+export function clearOf(F: TrackFrame[], way: Way): Clear {
+  const S = [0], C = 4, grid = new Map<string, number[]>()
+  for (let i = 1; i < F.length; i++) S.push(S[i - 1] + Math.hypot(...sub(F[i].p, F[i - 1].p)))
+  const total = S[S.length - 1]
+  // Straights come with few frames: fill them in, so nothing slips between two.
+  const D: TrackFrame[] = [], T: number[] = []
+  F.forEach((f, i) => {
+    D.push(f); T.push(S[i])
+    const g = F[i + 1], n = g ? Math.ceil((S[i + 1] - S[i]) / 0.6) : 0
+    for (let m = 1; m < n; m++) { const w = (a: V3, b: V3) => add(a, mul(sub(b, a), m / n)), t = unit(w(f.t, g.t)), up = unit(sub(w(f.up, g.up), mul(t, dot(w(f.up, g.up), t)))); D.push({ ...f, p: w(f.p, g.p), t, up, left: cross(up, t) }); T.push(S[i] + ((S[i + 1] - S[i]) * m) / n) }
+  })
+  D.forEach((f, i) => { const k = `${Math.floor(f.p[0] / C)},${Math.floor(f.p[1] / C)}`, g = grid.get(k); if (g) g.push(i); else grid.set(k, [i]) })
+  return (pts, r, own, skip = 7) => {
+    for (let n = 0; n + 1 < pts.length; n++) {
+      const d = sub(pts[n + 1], pts[n]), L = Math.hypot(...d), N = Math.max(1, Math.ceil(L / 0.35))
+      for (let m = 0; m <= N; m++) {
+        const c = add(pts[n], mul(d, m / N)), x = Math.floor(c[0] / C), y = Math.floor(c[1] / C)
+        for (let a = x - 1; a <= x + 1; a++) for (let b = y - 1; b <= y + 1; b++) for (const j of grid.get(`${a},${b}`) ?? []) {
+          const f = D[j], v = sub(c, f.p)
+          if (Math.abs(v[2]) > 4.5 || Math.abs(dot(v, f.t)) > 0.45) continue
+          const l = Math.abs(dot(v, f.left)), u = dot(v, f.up), ds = Math.abs(T[j] - S[own]), mine = Math.min(ds, total - ds) < skip
+          if (l < way.hw + r && u < way.hi + r && u > (mine ? -r * 0.7 - 0.1 : -0.3)) return false
+          if (!mine && l < way.w / 2 + r + 0.1 && u <= 0 && u > -way.depth - r - 0.1) return false
+        }
+      }
+    }
+    return true
+  }
+}
+/** Ways a leg can be moved to stay clear, the smallest change first: along the track, at the foot, or with a bent head that comes to the spine from the side. */
+const MOVES = (() => {
+  const out: { cost: number; along: number; foot: P2; bend?: [number, number] }[] = []
+  const feet: P2[] = [[0, 0]]
+  for (const d of [1, 2, 3, 4.5]) for (let k = 0; k < 8; k++) feet.push([d * Math.cos((k * Math.PI) / 4), d * Math.sin((k * Math.PI) / 4)])
+  for (const along of [0, 1, -1, 2, -2, 3.5, -3.5, 5, -5]) for (const foot of feet) {
+    const c = 0.5 * Math.abs(along) + 0.8 * Math.hypot(...foot)
+    out.push({ cost: c, along, foot })
+    for (const deg of [0, 35, -35, 65, -65, 90, -90]) for (const len of [1.7, 2.5, 3.4]) out.push({ cost: c + 1 + 0.25 * len + Math.abs(deg) / 120, along, foot, bend: [(deg * Math.PI) / 180, len] })
+  }
+  return out.sort((a, b) => a.cost - b.cost)
+})()
+const lengths = new WeakMap<TrackFrame[], number[]>()
+/**
+ * The points of a support from `foot` to the track's spine at frame `i`,
+ * `depth` under the rails, clear of every train and every other stretch.
+ * Undefined when nothing within reach is.
+ */
+export function reach(free: Clear, F: TrackFrame[], i: number, foot: V3, depth: number, r: number, moves = MOVES): V3[] | undefined {
+  let S = lengths.get(F)
+  if (!S) { S = [0]; for (let k = 1; k < F.length; k++) S.push(S[k - 1] + Math.hypot(...sub(F[k].p, F[k - 1].p))); lengths.set(F, S) }
+  const step = S[S.length - 1] / (F.length - 1)
+  for (const m of moves) {
+    const j = Math.max(0, Math.min(F.length - 1, i + Math.round(m.along / step))), f = F[j], top = add(f.p, mul(f.up, -depth)), a: V3 = [foot[0] + m.foot[0], foot[1] + m.foot[1], foot[2]]
+    let pts: V3[] = [a, top]
+    if (m.bend) {
+      const [g, len] = m.bend, e = add(top, mul(add(mul(f.up, -Math.cos(g)), mul(f.left, Math.sin(g))), len)), rise = e[2] - a[2]
+      if (e[2] > top[2] + 0.8 || rise < 2 || Math.hypot(e[0] - a[0], e[1] - a[1]) > rise * 0.8) continue
+      pts = [a, e, top]
+    } else if (top[2] - a[2] < 0.6) continue
+    if (free(pts, r, j)) return pts
+  }
+}
+/** Draws what `reach` found: a straight tube, or a capped column with an arm across to the spine. */
+export function support(p: Part, pts: V3[], r: number, sides: number) {
+  if (pts.length < 3) { tube(p, pts, [r, r], sides); return }
+  const [a, e, top] = pts
+  tube(p, [a, add(e, mul(unit(sub(e, a)), r * 1.25))], [r, r], sides, true)
+  tube(p, [e, top], [r * 0.85, r * 0.85], sides)
+}
+/**
+ * A bored tunnel: everything of `cut` inside the section (offset to the left,
+ * height over the rails; counter-clockwise, convex) swept along `F` is taken
+ * away, lined dark, and wrapped in a `wall` thick shell of `skin`. A `blind`
+ * one is closed at its far end.
+ */
+export function bore(cut: Part[], skin: Part, dark: Part, F: { p: V3; left: V3 }[], section: P2[], wall: number, blind = false) {
+  const L = F.map((f) => unit([f.left[0], f.left[1], 0])), T = L.map((l): V3 => [l[1], -l[0], 0])
+  const at = (i: number, [l, u]: P2): V3 => add(F[i].p, add(mul(L[i], l), [0, 0, u]))
+  const mid = mul(section.reduce((a, q): V3 => [a[0] + q[0], a[1] + q[1], 0], [0, 0, 0] as V3), 1 / section.length)
+  const wide = section.map(([l, u]): P2 => { const d = Math.hypot(l - mid[0], u - mid[1]); return [l + ((l - mid[0]) / d) * wall, u + ((u - mid[1]) / d) * wall] })
+  const n = section.length
+  type C = { q: V3; n: V3 }
+  for (let i = 0; i + 1 < F.length; i++) {
+    const c = mul(add(at(i, [mid[0], mid[1]]), at(i + 1, [mid[0], mid[1]])), 0.5)
+    // Half spaces the bored piece lies in: q inside when dot(q - o, m) < 0.
+    const planes = section.map((s, k) => { const a = at(i, s), b = at(i + 1, s), d = at(i, section[(k + 1) % n]), m = unit(cross(sub(d, a), sub(b, a))); return { o: a, m: dot(sub(c, a), m) < 0 ? m : mul(m, -1) } })
+    planes.push({ o: F[i].p, m: mul(T[i], dot(sub(c, F[i].p), T[i]) < 0 ? 1 : -1) }, { o: F[i + 1].p, m: mul(T[i + 1], dot(sub(c, F[i + 1].p), T[i + 1]) < 0 ? 1 : -1) })
+    for (const p of cut) {
+      const pos = p.pos, nrm = p.nrm, uv = p.uv
+      p.pos = []; p.nrm = []; p.uv = []
+      for (let t = 0; t < pos.length; t += 9) {
+        let rest: C[] = [0, 3, 6].map((j) => ({ q: [pos[t + j], -pos[t + j + 2], pos[t + j + 1]], n: [nrm[t + j], -nrm[t + j + 2], nrm[t + j + 1]] }))
+        const out: C[][] = []
+        for (const { o, m } of planes) {
+          const h = rest.map((v) => dot(sub(v.q, o), m)), a: C[] = [], b: C[] = []
+          rest.forEach((v, k) => {
+            const w = rest[(k + 1) % rest.length], x = h[k], y = h[(k + 1) % rest.length]
+            ;(x >= 0 ? a : b).push(v)
+            if (x >= 0 !== y >= 0) { const g = x / (x - y), e = { q: add(v.q, mul(sub(w.q, v.q), g)), n: unit(add(v.n, mul(sub(w.n, v.n), g))) }; a.push(e); b.push(e) }
+          })
+          if (a.length > 2) out.push(a)
+          rest = b
+          if (rest.length < 3) break
+        }
+        if (rest.length < 3) { p.pos.push(...pos.slice(t, t + 9)); p.nrm.push(...nrm.slice(t, t + 9)); p.uv.push(...uv.slice((t / 9) * 6, (t / 9) * 6 + 6)); continue }
+        for (const g of out) for (let k = 1; k + 1 < g.length; k++) if (Math.hypot(...cross(sub(g[k].q, g[0].q), sub(g[k + 1].q, g[0].q))) > 1e-4) p.tri(g[0].q, g[k].q, g[k + 1].q, undefined, undefined, undefined, [g[0].n, g[k].n, g[k + 1].n])
+      }
+    }
+  }
+  for (let i = 0; i + 1 < F.length; i++) for (let k = 0; k < n; k++) {
+    const j = (k + 1) % n, e = sub(at(i, section[j]), at(i, section[k])), o = cross(T[i], e), c = sub(at(i, section[k]), at(i, [mid[0], mid[1]])), out = dot(o, c) > 0 ? o : mul(o, -1)
+    poly(dark, [at(i, section[k]), at(i, section[j]), at(i + 1, section[j]), at(i + 1, section[k])], mul(out, -1))
+    poly(skin, [at(i, wide[k]), at(i, wide[j]), at(i + 1, wide[j]), at(i + 1, wide[k])], out)
+  }
+  if (blind) poly(dark, section.map((q) => at(F.length - 1, q)), sub(F[0].p, F[F.length - 1].p))
+  for (const [i, s] of [[0, -1], [F.length - 1, 1]]) for (let k = 0; k < n; k++) { const j = (k + 1) % n; poly(skin, [at(i, section[k]), at(i, section[j]), at(i, wide[j]), at(i, wide[k])], mul(T[i], s * Math.sign(dot(T[i], sub(F[F.length - 1].p, F[0].p))))) }
+}
+/** Walls round a plan ring with a doorway wherever the track `F` runs through them, dark behind. */
+export function openWalls(p: Part, dark: Part, ring: P2[], z0: number, z1: number, F: TrackFrame[], o = { half: 1.7, under: 1.5, over: 2.3 }) {
+  const area = ring.reduce((s, q, i) => s + q[0] * ring[(i + 1) % ring.length][1] - ring[(i + 1) % ring.length][0] * q[1], 0)
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), d: V3 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L, 0], n = mul([d[1], -d[0], 0], Math.sign(area))
+    const W = (x: number, z: number, inn = 0): V3 => [a[0] + d[0] * x - n[0] * inn, a[1] + d[1] * x - n[1] * inn, z]
+    const cuts: [number, number, number, number][] = []
+    for (let j = 0; j + 1 < F.length; j++) {
+      const P = F[j].p, Q = F[j + 1].p, u = dot(sub(P, W(0, 0)) as V3, n), v = dot(sub(Q, W(0, 0)) as V3, n)
+      if (u * v > 0 || u === v || Math.hypot(...sub(Q, P)) > 3) continue
+      const c = add(P, mul(sub(Q, P), u / (u - v))), x = dot(sub(c, W(0, 0)) as V3, d), h = o.half / Math.max(0.5, Math.abs(dot(F[j].t, n)))
+      if (x < -h || x > L + h || c[2] < z0 || c[2] - o.under > z1) continue
+      cuts.push([Math.max(0.05, x - h), Math.min(L - 0.05, x + h), Math.max(z0, c[2] - o.under), Math.min(z1 - 0.12, c[2] + o.over)])
+    }
+    cuts.sort((x, y) => x[0] - y[0])
+    let x = 0
+    const face = (x0: number, x1: number, y0: number, y1: number) => { if (x1 - x0 > 0.01 && y1 - y0 > 0.01) poly(p, [W(x0, y0), W(x1, y0), W(x1, y1), W(x0, y1)], n) }
+    for (const [x0, x1, y0, y1] of cuts) {
+      face(x, x0, z0, z1); face(x0, x1, z0, y0); face(x0, x1, y1, z1); x = x1
+      const D = 1.4
+      poly(dark, [W(x0, y0, D), W(x1, y0, D), W(x1, y1, D), W(x0, y1, D)], n)
+      poly(p, [W(x0, y0), W(x0, y0, D), W(x0, y1, D), W(x0, y1)], d); poly(p, [W(x1, y0), W(x1, y0, D), W(x1, y1, D), W(x1, y1)], mul(d, -1))
+      poly(dark, [W(x0, y1), W(x1, y1), W(x1, y1, D), W(x0, y1, D)], [0, 0, -1]); poly(p, [W(x0, y0), W(x1, y0), W(x1, y0, D), W(x0, y0, D)], [0, 0, 1])
+    }
+    face(x, L, z0, z1)
+  })
+}
 /**
  * Hand-placed supports: from the track nearest `to` (park x, y and height
  * over the datum) down to each foot. Feet stop at the datum, never below.
  */
 export function legs(p: Part, k: CoasterKit, F: TrackFrame[], list: Leg[], depth: number, sides: number, plinth?: Part, low = 0) {
+  const free = clearOf(F, { hw: 0.85, hi: 1.9, w: k.track.W, depth: k.track.DEPTH }), lost: string[] = []
   // Feet stop at grade; `cutAtDatum` then sinks every base FOOTING under it.
   for (const l of list) {
-    const [x, y] = k.toModel([l.to[0], l.to[1]]), f = nearest(F, [x, y, l.to[2]]), top = add(f.p, mul(f.up, -depth + 0.25))
+    const [x, y] = k.toModel([l.to[0], l.to[1]]), f = nearest(F, [x, y, l.to[2]]), i = F.indexOf(f)
     for (const [n, q] of l.feet.entries()) {
-      const [fx, fy] = k.toModel(q), grade = l.gz ? l.gz[n] : k.ground(fx, fy), g = Math.max(low, grade - FOOTING)
-      tube(p, [[fx, fy, g], top], [l.r, l.r], sides)
+      const at = k.toModel(q), grade = l.gz ? l.gz[n] : k.ground(at[0], at[1]), g = Math.max(low, grade - FOOTING)
+      const pts = reach(free, F, i, [at[0], at[1], g], depth - 0.25, l.r)
+      if (!pts) { lost.push(q.join(',')); continue }
+      const [fx, fy] = pts[0], top = pts[1]
+      support(p, pts, l.r, sides)
       if (plinth) {
         const s = l.r * 1.9
         walls(plinth, [[fx - s, fy - s], [fx + s, fy - s], [fx + s, fy + s], [fx - s, fy + s]], g, grade + 0.7)
@@ -278,6 +433,7 @@ export function legs(p: Part, k: CoasterKit, F: TrackFrame[], list: Leg[], depth
       }
     }
   }
+  if (lost.length) console.log('no clear way for the legs at', lost.join(' | '))
 }
 
 /** Walkways beside the track: a plate `w` wide outside each rail, `off` m out, and in the detail model its handrail. */
@@ -412,6 +568,7 @@ const LEGS: Leg[] = [
   { to: [74.6, 68.8, 6], feet: [[77.4, 72.1]], gz: [73.0], r: 0.4 },
 ]
 
+const STATION: P2[] = [[-55.4, 66.6], [-49.8, 71.3], [-44.4, 66.3], [-39.3, 71.2], [-35.9, 67.6], [-37.4, 63.2], [-36.4, 58.6], [-41.2, 57.4], [-46.6, 56.8]]
 /** Everything but the track, the station's walls and its track and station roof. `fine` is the detail model. */
 function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' | 'timber' | 'flesh' | 'bone' | 'stone' | 'roof', Part>) {
   const D = k.track.DEPTH, g = k.ground
@@ -435,7 +592,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     const f = nearest(F, M(41.9, 31, 14.6)), top = add(f.p, mul(f.up, -D)), n: V3 = [-U[1], U[0], 0]
     const A = add(top, mul(n, 1.25)), B = add(top, mul(n, -1.25)), foot = (sg: number): V3 => { const q = add(add(top, mul(n, sg * 3.4)), [-0.6, -0.7, 0]); return [q[0], q[1], 0] }
     tube(P.steel, [foot(1), A], [0.5, 0.5], fine ? 10 : 6); tube(P.steel, [foot(-1), B], [0.5, 0.5], fine ? 10 : 6)
-    tube(P.steel, [add(A, mul(n, 0.35)), add(B, mul(n, -0.35))], [0.55, 0.55], fine ? 10 : 6)
+    tube(P.steel, [add(A, mul(n, 0.35)), add(B, mul(n, -0.35))], [0.55, 0.55], fine ? 10 : 6, 'both')
   }
 
   // ---- the wreck, going down by the bow, and the kraken's mouth in its stern.
@@ -448,7 +605,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     [8.2, 12, 6.8, 2.6, 0, 4.6],
     [8.6, 7.6, 6.9, 3.2, 0, 4.8],
     [15.6, 6.3, 5.4, 11.5, 0, 3.6],
-    [21.6, 8.4, 0.7, 18.6, 0, 0.5],
+    [21.6, 8.4, 1.75, 18.6, 0, 1.6],
   ]
   const ring = (q: typeof SEC[0]) => [H(q[0], q[2], q[1]), H(q[0], -q[2], q[1]), H(q[3], -q[5], q[4]), H(q[3], q[5], q[4])]
   for (let i = 0; i + 1 < SEC.length; i++) {
@@ -459,6 +616,12 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
       poly(P.timber, [A[a], A[b], B[b]], n); poly(P.timber, [A[a], B[b], B[a]], n)
     }
     if (i === 0) poly(P.timber, [A[2], A[3], B[3], B[2]], add(mul(dirU, -1), [0, 0, -1]))
+  }
+  {
+    // The bow stands open where the train splashes out: planks across the top, the dark hold behind.
+    const B = ring(SEC[4]), A = ring(SEC[3]), half = (a: V3, b: V3, k: number) => add(a, mul(sub(b, a), k))
+    poly(P.timber, [B[0], B[1], half(B[1], B[2], 0.42), half(B[0], B[3], 0.42)], dirU)
+    poly(P.steel, B.map((q, i) => half(A[i], q, 0.45)), dirU)
   }
   const st = ring(SEC[0]), aft = unit([-U[0] * 9.2, -U[1] * 9.2, 7])
   poly(P.timber, [st[0], st[1], st[2], st[3]], aft)
@@ -475,7 +638,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
   }
   wale(2.3, 15.3, 5.2, 8, 12.1, 6.6, 1, 7)
   wale(9, 7.6, 6.7, 15.5, 6.3, 5.3, 0.9, 8)
-  wale(15.8, 6.3, 5.2, 21.3, 8.3, 0.8, 0.9, 6)
+  wale(15.8, 6.3, 5.2, 21.3, 8.3, 1.75, 0.9, 6)
 
   // Windows of the stern gallery, and gun ports, on both sides of the hull.
   const side = (u: number, z: number, sg: number) => {
@@ -533,7 +696,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
 
   // The mouth: a pink lip round a dark throat, teeth standing up out of it.
   {
-    const c = H(-1.1, 0, 11.35), e1 = dirV, e2 = unit(sub(st[0], st[3]) as V3), e2f = unit(sub(e2, mul(dirV, dot(e2, dirV))))
+    const e1 = dirV, e2 = unit(sub(st[0], st[3]) as V3), e2f = unit(sub(e2, mul(dirV, dot(e2, dirV)))), c = add(H(-1.1, 0, 11.35), mul(e2f, 0.9))
     const N = fine ? 28 : 16
     // Lip profile: throat edge, crest, outer skirt hanging over the timber.
     const prof: [number, number][] = fine ? [[0.62, 0.2], [0.68, 1.0], [0.78, 1.35], [0.92, 1.1], [1.04, 0.1]] : [[0.63, 0.2], [0.76, 1.3], [1.04, 0.1]]
@@ -547,7 +710,8 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
       poly(P.flesh, [q[0], q[1], q[2]], n); poly(P.flesh, [q[0], q[2], q[3]], n)
     }
     poly(P.steel, Array.from({ length: N }, (_, i) => pt(i, [0.66, 0.25])), aft)
-    const T = fine ? 30 : 16
+    poly(P.flesh, Array.from({ length: N }, (_, i) => pt(i, prof[prof.length - 1])), mul(aft, -1))
+    const T = fine ? 30 : 16, way = clearOf(F, { hw: 0.85, hi: 1.7, w: k.track.W, depth: D })
     for (let i = 0; i < T; i++) {
       const a = ((i + 0.5) / T) * 2 * Math.PI, big = fine ? (i % 3 === 1 ? 0.62 : 1) : 1, r = fine && i % 3 === 1 ? 0.7 : 0.8
       const b = add(c, add(add(mul(e1, Math.cos(a) * 4.9 * r), mul(e2f, Math.sin(a) * 5.7 * r)), mul(aft, 0.9)))
@@ -555,7 +719,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
       // The tusks stand up out of the lip and curl in over the throat.
       const lean = unit(add(aft, [0, 0, 0.75])) as V3
       const m1 = add(b, add(mul(lean, L * 0.5), mul(inw, -L * 0.02))), m2 = add(b, add(mul(lean, L * 0.95), mul(inw, L * 0.16)))
-      tube(P.bone, [b, m1, m2], [w, w * 0.72, 0.02], fine ? 6 : 4)
+      if (way([b, m1, m2], w, -1)) tube(P.bone, [b, m1, m2], [w, w * 0.72, 0.02], fine ? 6 : 4)
     }
   }
 
@@ -599,6 +763,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     // Arrow slits.
     for (let i = 0; i < 4; i++) { const a = -2.6 + i * 0.75, d: V3 = [Math.cos(a), Math.sin(a), 0]; slab(P.steel, add([c[0], c[1], Z(82.6)], mul(d, 3.95)), mul(d, 0.12), [-d[1] * 0.35, d[0] * 0.35, 0], [0, 0, 0.9]) }
   }
+  { const R = R2(STATION), top = Math.min(...P.roof.pos.filter((_, i) => i % 3 === 1 && Math.abs(P.roof.pos[i - 1] - R[0][0]) < 0.01)); openWalls(P.stone, P.steel, R, Math.min(...R.map(([x, y]) => g(x, y))) - 1, Number.isFinite(top) ? top : Z(81.4), F) }
   // Ragged parapet over the station's outer walls, and the low wall by the lift.
   const ruin = (a: P2, b: P2, z: number, hs: number[]) => {
     const A = k.toModel(a), B = k.toModel(b), d: V3 = [B[0] - A[0], B[1] - A[1], 0], n = hs.length, o = mul(unit([d[1], -d[0], 0]), 0.35)
@@ -607,8 +772,8 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
   ruin([-46.6, 56.9], [-55.2, 66.5], Z(81.6), fine ? [1.6, 0.9, 1.9, 1.2, 0.7, 1.4, 1.0] : [1.6, 0.9, 1.6])
   ruin([-49.8, 71.4], [-55.4, 66.8], Z(81.6), fine ? [1.2, 2.0, 1.5, 1.8] : [1.6, 1.9])
   ruin([-39.3, 71.2], [-44.4, 66.4], Z(81.6), fine ? [1.4, 0.8, 1.5] : [1.4, 1])
-  walls(P.stone, R2([[-37.4, 63.2], [-34, 60.2], [-32.5, 56.2], [-36.4, 58.6]]), Z(77), Z(80.4))
-  poly(P.stone, R2([[-37.4, 63.2], [-34, 60.2], [-32.5, 56.2], [-36.4, 58.6]]).map(([x, y]) => [x, y, Z(80.4)] as V3), [0, 0, 1])
+  walls(P.stone, R2([[-37.9, 61.8], [-35.2, 59.2], [-33.2, 55.8], [-36.4, 58.2]]), Z(77), Z(80.4))
+  poly(P.stone, R2([[-37.9, 61.8], [-35.2, 59.2], [-33.2, 55.8], [-36.4, 58.2]]).map(([x, y]) => [x, y, Z(80.4)] as V3), [0, 0, 1])
 
   // ---- the shop and queue hall under its shallow green roof (way/280441701).
   // Walls that follow the bank: each corner runs 0.9 m into its own ground.
@@ -684,8 +849,7 @@ if (import.meta.main) {
     // Every support is placed by hand (LEGS); this leaves the kit's own out.
     bents: [{ from: 0, to: line.total - 0.5, at: [] }],
     losses: [0.012, 0.0006], track: TRACK,
-    station: { ring: [[-55.4, 66.6], [-49.8, 71.3], [-44.4, 66.3], [-39.3, 71.2], [-35.9, 67.6], [-37.4, 63.2], [-36.4, 58.6], [-41.2, 57.4], [-46.6, 56.8]], posts: [], roofZ: 3.6 },
-    stationWalls: true,
+    station: { ring: STATION, posts: [], roofZ: 3.6 },
     colours: { deck: ['krake-steel', STEEL.color], spine: 'deck', supports: ['kraken-bone', BONE.color], station: ['ruin-stone', STONE.color], stationRoof: ['slate-green', ROOF.color] },
     supportR: [0.35, 0.5, 0.6], meta: { height: 41, trackLength: 476 },
     extras: (k) => {

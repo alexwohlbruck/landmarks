@@ -49,8 +49,10 @@
  * photographed under an open licence and is not modelled.
  * Left out: the train, ivy, trees, paths, the footbridge and terraces west of
  * the hall, the monorail that passes over.
+ *
+ * Clearance (estimated): The opening in the cliff where the track leaves the hall.
  */
-import { add, mul, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { add, bore, clearOf, mul, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { lowTrack, pipeTrack, spline, trackLength } from './heidepark-indy-blitz'
 import { Part, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
@@ -101,17 +103,19 @@ function build(fine: boolean) {
     for (let i = 1; i < seen.length; i++) { d += Math.hypot(...sub(seen[i].p, seen[i - 1].p)); if (d < 1.1) continue; d = 0; const f = seen[i]; slab(P.timber, add(f.p, mul(f.up, -0.3)), mul(f.left, 0.85), mul(f.t, 0.13), mul(f.up, 0.1)) }
   } else lowTrack(P.grey, seen, 0.75, 0.35, 11, true)
   // Timber trestles, where the track is not on the viaduct or in the station.
+  const free = clearOf(seen, { hw: 0.6, hi: 1.6, w: 1.5, depth: 0.45 })
   let d = 0
   for (let i = 1; i < seen.length; i++) {
     d += Math.hypot(...sub(seen[i].p, seen[i - 1].p)); if (d < 4) continue; d = 0
     const f = seen[i], x = f.p[0] + ANCHOR[0], y = f.p[1] + ANCHOR[1]; if (x < 156 && y > -181) continue
     const h = unit([f.left[0], f.left[1], 0]), z = f.p[2] - 0.45, gr = Math.min(g(x, y), z - 0.4)
-    slab(P.timber, [f.p[0], f.p[1], z], mul(h, 1.15), mul(unit([f.t[0], f.t[1], 0]), 0.14), [0, 0, 0.14])
-    // The upper track's posts straddle the lower one.
-    const over = F.some((q) => f.p[2] - q.p[2] > 1.6 && Math.hypot(q.p[0] - f.p[0], q.p[1] - f.p[1]) < 1.6)
-    if (over) continue
-    for (const s of [0.95, -0.95]) tube(P.timber, [[f.p[0] + h[0] * s * 1.2, f.p[1] + h[1] * s * 1.2, Math.max(0, gr - 0.5)], [f.p[0] + h[0] * s, f.p[1] + h[1] * s, z]], [0.16, 0.16], fine ? 6 : 4)
-    if (fine && z - gr > 1.6) slab(P.timber, [f.p[0], f.p[1], (z + gr) / 2], mul(h, 1.05), mul(unit([f.t[0], f.t[1], 0]), 0.06), [0, 0, 0.1])
+    // The upper track's posts straddle the lower one, under a wider head.
+    const post = (s: number): V3[] => [[f.p[0] + h[0] * s * 1.2, f.p[1] + h[1] * s * 1.2, Math.max(0, gr - 0.5)], [f.p[0] + h[0] * s, f.p[1] + h[1] * s, z]]
+    const [l, r] = [1, -1].map((s) => [0.95, 1.3, 1.7, 2.1, 2.5, 3].map((w) => s * w).find((w) => free(post(w), 0.16, i, 4)))
+    if (l === undefined || r === undefined) { if (fine) console.log('no clear footing at', x.toFixed(1), y.toFixed(1)); d = 3.5; continue }
+    slab(P.timber, add([f.p[0], f.p[1], z], mul(h, (l + r) / 2)), mul(h, (l - r) / 2 + 0.2), mul(unit([f.t[0], f.t[1], 0]), 0.14), [0, 0, 0.14])
+    for (const s of [l, r]) tube(P.timber, post(s), [0.16, 0.16], fine ? 6 : 4)
+    if (fine && z - gr > 1.6 && l - r < 2) slab(P.timber, [f.p[0], f.p[1], (z + gr) / 2], mul(h, 1.05), mul(unit([f.t[0], f.t[1], 0]), 0.06), [0, 0, 0.1])
   }
 
   // ---- stone viaduct from the hall to the trees before the station
@@ -147,6 +151,9 @@ function build(fine: boolean) {
       for (const [p, q] of [['top', 'sh'], ['sh', 'mid'], ['mid', 'foot']] as const) { if (i % 2) { tri(P.rock, a[p], b[p], b[q], o); tri(P.rock, a[p], b[q], a[q], o) } else { tri(P.rock, a[p], b[p], a[q], o); tri(P.rock, b[p], b[q], a[q], o) } }
       if (fine && i % 2 === 0) { const s = M(H[0] + (a.in[0] + ANCHOR[0] - H[0]) * 0.2, H[1] + (a.in[1] + ANCHOR[1] - H[1]) * 0.2, 83.1); slab(P.grey, mul(add(s, a.in), 0.5), mul(sub(a.in, s), 0.5), mul([-a.c[1], a.c[0], 0], 0.07), [0, 0, 0.07], 'aAd') }
     }
+    // The way out through the cliff, on to the viaduct.
+    const way = seen.filter((_, i) => i <= 22 && i % 5 === 1)
+    bore([P.rock], P.rock, P.timber, way, [[-1.75, -0.5], [1.75, -0.5], [1.75, 1.5], [0.9, 2.3], [-0.9, 2.3], [-1.75, 1.5]], 0.45)
     // The shingled cap at the middle.
     const n = fine ? 20 : 10
     for (let i = 0; i < n; i++) { const p = (r: number, k: number, z: number) => M(H[0] + Math.cos((k / n) * 2 * Math.PI) * r, H[1] + Math.sin((k / n) * 2 * Math.PI) * r, z), o: V3 = [Math.cos(((i + 0.5) / n) * 2 * Math.PI), Math.sin(((i + 0.5) / n) * 2 * Math.PI), 0]
@@ -187,7 +194,7 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
   // Chalet front (north-north-west gable): bands of balcony and shuttered windows.
   {
     const a = unit([0.415, -0.91, 0]), b: V3 = [-a[1], a[0], 0], c = M(140.39, -170.97, 0), F = (v: number, z: number, d = 0): V3 => add([c[0], c[1], z - D], add(mul(b, v), mul(a, -d))), o = mul(a, -1)
-    for (const z of [75.6, 78.8]) { slab(P.timber, F(5.5, z, 0.45), mul(b, 5.3), mul(a, 0.45), [0, 0, 0.12]); slab(P.timber, F(5.5, z + 0.75, 0.85), mul(b, 5.3), mul(a, 0.06), [0, 0, fine ? 0.1 : 0.45]); if (fine) for (let v = 0.4; v < 10.8; v += 0.45) slab(P.timber, F(v, z + 0.4, 0.85), mul(b, 0.13), mul(a, 0.03), [0, 0, 0.36]) }
+    for (const z of [75.6, 78.8]) { const v0 = z < 76 ? 2.4 : 0.2, vm = (v0 + 10.8) / 2, vh = (10.8 - v0) / 2; slab(P.timber, F(vm, z, 0.45), mul(b, vh), mul(a, 0.45), [0, 0, 0.12]); slab(P.timber, F(vm, z + 0.75, 0.85), mul(b, vh), mul(a, 0.06), [0, 0, fine ? 0.1 : 0.45]); if (fine) for (let v = v0 + 0.2; v < 10.8; v += 0.45) slab(P.timber, F(v, z + 0.4, 0.85), mul(b, 0.13), mul(a, 0.03), [0, 0, 0.36]) }
     for (const z of [73.6, 77.3, 80.5]) for (const v of [1.7, 4.2, 6.8, 9.3]) { pane(P.window, F(v, z), b, o, 1.1, 1.4); if (fine) for (const s of [-0.85, 0.85]) pane(P.timber, F(v + s, z), b, o, 0.5, 1.5, 0.1) }
     slab(P.timber, F(5.5, 82.1, 0.05), mul(b, 5.5), mul(a, 0.1), [0, 0, 0.2])
     for (const v of [4.4, 5.5, 6.6]) pane(P.white, F(v, 83.1), b, o, 0.55, 0.9)
@@ -242,6 +249,7 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
   {
     const zb = 70.4
     for (const [x0, x1, y1] of [[173, 186, -163.6], [193, 205, -161.8]]) {
+      const yp = y1 < -163 ? -162.1 : y1 + 0.5 // the last run home passes under the lean-to's edge
       plane([M(x0 - 0.5, -150.9, 78.5), M(x1, -150.9, 78.5), M(x1, -155.2, 80), M(x0 - 0.5, -155.2, 80)]); plane([M(x0 - 0.5, -159.3, 78.5), M(x1, -159.3, 78.5), M(x1, -155.2, 80), M(x0 - 0.5, -155.2, 80)])
       plane([M(x0 - 0.5, y1, 75.4), M(x1, y1, 75.4), M(x1, -159, 76.6), M(x0 - 0.5, -159, 76.6)])
       const c = (x0 + x1) / 2, w = (x1 - x0) / 2
@@ -249,14 +257,14 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
       slab(P.white, M(c, -151.8, (zb + 78.7) / 2), [w - 0.2, 0, 0], [0, 0.12, 0], [0, 0, (78.7 - zb) / 2]); slab(P.timber, M(c, -159, 77.5), [w, 0, 0], [0, 0.1, 0], [0, 0, 0.95])
       const n = Math.round((x1 - x0) / 2.6)
       for (let i = 0; i < n; i++) { const x = x0 + ((i + 0.5) * (x1 - x0)) / n; pane(P.window, M(x, -159.1, 77.6), [1, 0, 0], [0, -1, 0], 1.7, 1.1); pane(P.window, M(x, -151.68, 76.2), [1, 0, 0], [0, 1, 0], 1, 1.5) }
-      for (let i = 0; i <= n; i++) { const x = x0 + 0.2 + (i * (x1 - x0 - 0.4)) / n; slab(P.timber, M(x, -151.75, (zb + 78.7) / 2), [0.13, 0, 0], [0, 0.18, 0], [0, 0, (78.7 - zb) / 2]); if (fine || i % 2 === 0) slab(P.timber, M(x, y1 + 0.5, (zb + 75.5) / 2), [0.14, 0, 0], [0, 0.14, 0], [0, 0, (75.5 - zb) / 2]) }
+      for (let i = 0; i <= n; i++) { const x = x0 + 0.2 + (i * (x1 - x0 - 0.4)) / n; slab(P.timber, M(x, -151.75, (zb + 78.7) / 2), [0.13, 0, 0], [0, 0.18, 0], [0, 0, (78.7 - zb) / 2]); if (fine || i % 2 === 0) slab(P.timber, M(x, yp, (zb + 75.5) / 2), [0.14, 0, 0], [0, 0.14, 0], [0, 0, (75.5 - zb) / 2]) }
       for (const z of [73.8, 78.4]) slab(P.timber, M(c, -151.7, z), [w, 0, 0], [0, 0.16, 0], [0, 0, 0.13])
       // Platforms either side of the track, and the end walls over the track.
-      for (const [ya, yb] of [[-156.4, -152], [y1 + 0.3, -158.7]]) slab(P.timber, M(c, (ya + yb) / 2, (zb + 73.9) / 2), [w - 0.2, 0, 0], [0, Math.abs(yb - ya) / 2, 0], [0, 0, (73.9 - zb) / 2], 'd')
+      for (const [ya, yb] of [[-156.4, -152], [yp - 0.2, -158.7]]) slab(P.timber, M(c, (ya + yb) / 2, (zb + 73.9) / 2), [w - 0.2, 0, 0], [0, Math.abs(yb - ya) / 2, 0], [0, 0, (73.9 - zb) / 2], 'd')
       for (const [x, s] of [[x0, -1], [x1, 1]]) { if (x > 185 && x < 194) continue
         tri(P.white, M(x, -151.7, 78.6), M(x, -159, 78.6), M(x, -155.2, 79.95), [s, 0, 0]); tri(P.white, M(x, -151.7, 78.6), M(x, -159, 78.6), M(x, -155.2, 79.95), [-s, 0, 0]); slab(P.timber, M(x, -155.3, 78.5), [0.12, 0, 0], [0, 3.8, 0], [0, 0, 0.14])
         if (fine) for (const [y0, y] of [[-151.8, -153.6], [-158.9, -157.1]]) tube(P.timber, [M(x, y0, 76.6), M(x, (y0 + y) / 2 + (y0 > y ? 0.4 : -0.4), 77.8), M(x, y, 78.4)], [0.1, 0.1, 0.1], 5) }
-      if (fine) for (const y of [-156.5, -158.5]) for (let x = x0 + 0.5; x < x1; x += 0.6) slab(P.timber, M(x, y === -156.5 ? -152.2 : y1 + 0.5, 74.4), [0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.5])
+      if (fine) for (const y of [-156.5, -158.5]) for (let x = x0 + 0.5; x < x1; x += 0.6) slab(P.timber, M(x, y === -156.5 ? -152.2 : yp, 74.4), [0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.5])
     }
     // Cross wing: ridge north to south, on posts where the track passes.
     plane([M(185, -149.6, 80.6), M(185, -162.4, 80.6), M(189.2, -162.4, 83.1), M(189.2, -149.6, 83.1)]); plane([M(193.6, -149.6, 80.6), M(193.6, -162.4, 80.6), M(189.2, -162.4, 83.1), M(189.2, -149.6, 83.1)])

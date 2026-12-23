@@ -63,15 +63,20 @@
  * tower that flares to the ground, so the trestle is drawn here, in the same
  * manner: broad bents and ledgers with large regular openings, no lattice.
  * Bents stand closest on the lift and first drop, a dense dark wall in every
- * photo (6.8 m apart, 4 m in the detail model), and wider along the hills and
+ * photo (7 m apart, 4.35 m in the detail model), and wider along the hills and
  * the brake run. A sill ties the feet of the raking legs. The detail model has
  * the bents as pairs of posts, handrails and separate rails. The real X-bracing is left out on purpose.
  *
  * Night: the Gigant's eyes are lit orange-red (neon). The flames it throws as
  * a train passes are an effect, not modelled. No night photo of the trestle
  * was found; it stays dark.
+ *
+ * Clearance (estimated): Where the track passes under itself, the bents straddle the lower
+ * run under a wider head. The hollow through the Gigant is shaped after the
+ * track's course; only its mouth beside the head shows in a photo.
  */
 import { buildCoaster, type TrackFrame } from './coaster-kit'
+import { bore, clearOf } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
@@ -177,28 +182,39 @@ function trestle(p: Part, frames: TrackFrame[], detail: boolean) {
   // The lift, the crest turn and the first drop are a dense dark wall in every
   // photo, so their bents stand closest; the low brake run needs the fewest.
   const tall = (s: number) => s > 20 && s < 178
-  const every = (q: TrackFrame) => tall(q.s) ? (detail ? 4 : 6.8) : q.p[2] > 6 ? (detail ? 8.4 : 15) : detail ? 11 : 20
+  const every = (q: TrackFrame) => tall(q.s) ? (detail ? 4.35 : 7) : q.p[2] > 6 ? (detail ? 8.8 : 16) : detail ? 11 : 20
   const levelOf = (s: number) => tall(s) ? (detail ? 4 : 7) : detail ? 5 : 9
   const LOW = 0.9 // the sill that ties the raking legs' feet
-  type Bent = { q: TrackFrame; l: V3; d: V3; z: number; floor: number; at: (o: number, z: number) => V3; top: (o: number) => V3; e: number; rake: { sg: number; foot: V3; head: V3; tier: number }[] }
+  const free = clearOf(frames, { hw: 1.5, hi: 2, w: 3, depth: DEPTH }), lost: string[] = []
+  type Bent = { o: [number, number]; wide: boolean; own: number; q: TrackFrame; l: V3; d: V3; z: number; floor: number; at: (o: number, z: number) => V3; top: (o: number) => V3; e: number; rake: { sg: number; foot: V3; head: V3; tier: number }[] }
   const bents: Bent[] = []
   for (let pos = 0; pos < n - 5; pos += every(frames[Math.floor(pos)])) {
-    const q = frames[Math.floor(pos)]
-    const l = unit([q.left[0], q.left[1], 0]), d = unit([q.t[0], q.t[1], 0])
-    const base = add(q.p, mul(q.up, -DEPTH + 0.15))
-    let floor = 0
-    for (const o of frames) {
-      const ds = Math.abs(o.s - q.s)
-      if (Math.min(ds, n - ds) < 12 || o.p[2] >= q.p[2] - DEPTH - 1.5) continue
-      if (Math.hypot(o.p[0] - base[0], o.p[1] - base[1]) < W * 0.72) floor = Math.max(floor, o.p[2])
+    // Where another stretch passes below, the posts straddle it under a wider
+    // head, or the bent moves along: whichever changes least.
+    const here = (i: number) => {
+      const q = frames[i], l = unit([q.left[0], q.left[1], 0]), base = add(q.p, mul(q.up, -DEPTH + 0.15)), flat = Math.hypot(q.left[0], q.left[1])
+      const at = (o: number, z: number): V3 => [base[0] + l[0] * o, base[1] + l[1] * o, z]
+      const top = (o: number): V3 => add(base, mul(q.left, o / (flat || 1)))
+      const e = (W / 2 - 0.2) * flat, head = Math.min(top(e)[2], top(-e)[2]) - 0.35
+      const side = (s: number) => { for (let o = e; o < 6; o += 0.35) if (free([at(s * o, 0), at(s * o, head)], 0.25, i)) return s * o }
+      return { q, l, at, top, e, head, a: side(1), b: side(-1) }
     }
-    const at = (o: number, z: number): V3 => [base[0] + l[0] * o, base[1] + l[1] * o, z]
-    const top = (o: number): V3 => add(base, mul(q.left, o / (Math.hypot(q.left[0], q.left[1]) || 1)))
+    const p0 = Math.floor(pos), low = frames[p0].p[2] < DEPTH + 0.6
+    let pick = here(p0), best = Infinity
+    if (!low) for (const m of [0, 1, -1, 2, -2, 3, -3]) {
+      const h = here((p0 + m + n) % n)
+      if (h.a === undefined || h.b === undefined) continue
+      const extra = h.a - h.b - 2 * h.e, cost = extra + Math.abs(m) * 0.5
+      if (extra > 0.01 && !free([h.at(h.a, h.head), h.at(h.b, h.head)], 0.3, frames.indexOf(h.q))) continue
+      if (cost < best) { best = cost; pick = h }
+    }
+    if (!low && best === Infinity) { lost.push(String(p0)); continue }
+    const { q, l, at, top } = pick, d = unit([q.t[0], q.t[1], 0]), floor = 0, own = frames.indexOf(q)
     const rk = rakes(q.s, q.p[2])
     const rake = ([[1, rk.left], [-1, rk.right]] as const).filter(([, t]) => t >= 8)
-      .map(([sg, tier]) => ({ sg, tier, head: at(sg * (W / 2), tier), foot: at(sg * (W / 2 + tier / 2.4), 0) }))
+      .map(([sg, tier]) => ({ sg, tier, head: at(sg * (W / 2), tier), foot: at(sg * (W / 2 + tier / 2.4), 0) })).filter((r) => free([r.foot, r.head], 0.25, own))
     // A banked track is narrower in plan, so its posts stand closer together.
-    bents.push({ q, l, d, z: q.p[2], floor, at, top, e: (W / 2 - 0.2) * Math.hypot(q.left[0], q.left[1]), rake })
+    bents.push({ o: low ? [pick.e, -pick.e] : [pick.a!, pick.b!], wide: !low && pick.a! - pick.b! > 2 * pick.e + 0.01, own, q, l, d, z: q.p[2], floor, at, top, e: (W / 2 - 0.2) * Math.hypot(q.left[0], q.left[1]), rake })
   }
   bents.forEach((b, k) => {
     const E = b.e
@@ -206,8 +222,14 @@ function trestle(p: Part, frames: TrackFrame[], detail: boolean) {
     const inStation = (s: number) => s < 10 || s > n - 9
     if (b.z - DEPTH - b.floor > 0.5 && !inStation(b.q.s)) {
       if (detail) {
-        for (const o of [E, -E]) beam(p, at0(b, o), b.top(o), b.d, 0.4, 0.4)
-        for (let z = b.floor + LEVEL; z < Math.min(b.top(E)[2], b.top(-E)[2]) - 1; z += LEVEL) beam(p, b.at(-E, z), b.at(E, z), b.d, 0.3, 0.4)
+        const hz = Math.min(b.top(E)[2], b.top(-E)[2]) - 0.35
+        for (const o of b.o) beam(p, at0(b, o), b.wide ? b.at(o, hz) : b.top(o), b.d, 0.4, 0.4)
+        if (b.wide) { beam(p, b.at(b.o[1] - 0.3, hz), b.at(b.o[0] + 0.3, hz), b.d, 0.5, 0.5, [], true); for (const o of [E, -E]) beam(p, b.at(o, hz), b.top(o), b.d, 0.36, 0.36) }
+        for (let z = b.floor + LEVEL; z < hz - 0.65; z += LEVEL) if (free([b.at(b.o[1], z), b.at(b.o[0], z)], 0.2, b.own)) beam(p, b.at(b.o[1], z), b.at(b.o[0], z), b.d, 0.3, 0.4)
+      } else if (b.wide) {
+        const hz = Math.min(b.top(E)[2], b.top(-E)[2]) - 0.35
+        for (const o of b.o) beam(p, at0(b, o), b.at(o, hz), b.d, 0.9, 0.5)
+        beam(p, b.at(b.o[1] - 0.3, hz), b.at(b.o[0] + 0.3, hz), b.d, 0.9, 0.7, [], true)
       } else {
         // One broad wall across the track, its top following the bank and the slope.
         const rise = b.q.t[2] / Math.hypot(b.q.t[0], b.q.t[1])
@@ -221,8 +243,8 @@ const ring = (up: boolean) => [P(E, -A, up), P(E, A, up), P(-E, A, up), P(-E, -A
     const lo = Math.max(b.floor, c.floor), hi = Math.min(b.z, c.z) - DEPTH - 0.9
     for (let z = LEVEL; z < hi; z += LEVEL) {
       if (z < lo + 1.5 || inStation(b.q.s) || inStation(c.q.s)) continue
-      if (detail) for (const o of [1, -1]) beam(p, b.at(o * E, z), c.at(o * c.e, z), [0, 0, 1], tall(b.q.s) ? 0.5 : 0.36, 0.3)
-      else beam(p, b.at(0, z), c.at(0, z), [0, 0, 1], 1.3, W - 0.6, [2])
+      if (detail) { for (const o of [0, 1]) if (free([b.at(b.o[o], z), c.at(c.o[o], z)], 0.2, b.own)) beam(p, b.at(b.o[o], z), c.at(c.o[o], z), [0, 0, 1], tall(b.q.s) ? 0.5 : 0.36, 0.3) }
+      else if (!b.wide && !c.wide && free([b.at(0, z), c.at(0, z)], 1, b.own)) beam(p, b.at(0, z), c.at(0, z), [0, 0, 1], 1.3, W - 0.6, [2])
     }
     // Raking outer legs, tied back to the trestle at each tier and to each other.
     for (const r of b.rake) {
@@ -233,11 +255,12 @@ const ring = (up: boolean) => [P(E, -A, up), P(E, A, up), P(-E, A, up), P(-E, -A
       // Ledgers along the slope: the sill at the feet, then a band at each tier, so the flare reads as one wall.
       for (const z of detail ? [LOW, 4, 8, 12, 16, 20, 24, 28] : [LOW, 8, 16, 24]) {
         if (z >= r.tier) break
-        if (detail && z !== LOW) beam(p, on(r, z), b.at((r.sg * W) / 2, z), [0, 0, 1], 0.35, 0.3, z % 8 ? [0, 2] : [])
+        if (detail && z !== LOW) beam(p, on(r, z), b.at((r.sg * W) / 2, z), [0, 0, 1], 0.35, 0.3, z % 8 ? [2] : [])
         if (z < next.tier) beam(p, on(r, z), on(next, z), [0, 0, 1], detail ? (z === LOW ? 0.7 : 0.5) : 1.2, detail ? 0.3 : 0.5, detail ? [] : [2])
       }
     }
   })
+  if (lost.length) console.log('no clear footing for the bents at', lost.join(', '))
   function at0(b: Bent, o: number) { return b.at(o, b.floor) }
 }
 
@@ -345,6 +368,7 @@ function station(parts: { roof: Part; wood: Part; timber: Part; deck: Part; wind
 
 // -------------------------------------------------------------- Gigant -----
 /** The root giant the track runs through: head with horns, brow and open mouth, one hand gripping the track, one raised, and a mound of roots behind. */
+const HOLLOW = [1055, 1078.5]
 function gigant(wood: Part, dark: Part, eyes: Part, detail: boolean) {
   const F: V3 = unit([0.79, 0.61, 0]), L: V3 = [-F[1], F[0], 0] // forward (at the oncoming train) and its left
   const HEAD: [number, number] = [294, -184.8]
@@ -462,6 +486,9 @@ function gigant(wood: Part, dark: Part, eyes: Part, detail: boolean) {
   // Neck and shoulders: two thick roots from the back of the skull to the mound.
   limb(wood, [at(-1.8, 1.2, 11.6), at(-4.4, 1.6, 9.6), at(-7, 2.6, 9.8), at(-9.6, 2.2, 7)], [1.5, 1.35, 1.7, 0.8], detail ? 7 : 5)
   limb(wood, [at(-1.8, -1.4, 10.8), at(-4.6, -1.8, 8.6), at(-7.2, -3.4, 8.8), at(-9.4, -5, 6.4)], [1.4, 1.25, 1.5, 0.7], detail ? 7 : 5)
+  // The hollow the trains run through, from beside the neck to the tail.
+  const run = frames.filter((f) => f.s >= HOLLOW[0] && f.s <= HOLLOW[1]), step = detail ? 3 : 10
+  bore([wood], wood, dark, run.filter((_, i) => i % step === 0 || i === run.length - 1).filter((_, i, a) => i !== a.length - 2 || a.length < 3), [[-1.8, -1.15], [1.8, -1.15], [1.8, 1.6], [1, 2.5], [-1, 2.5], [-1.8, 1.6]], 0.4)
 }
 
 /** Nothing under the ground: raking legs and round limbs end flat on it. */
@@ -539,8 +566,8 @@ await buildCoaster({
   station({ roof: deck, wood, timber, deck, window }, true)
   // The eaves' edge and soffit, which the kit draws for the low model.
   const ring = STATION.map((q) => M(q)), c = M([325.1, -122.6])
-  ring.forEach((a, i) => { const b = ring[(i + 1) % 4], m = mix(a, b, 0.5); face(wood, [[a[0], a[1], 4.5], [b[0], b[1], 4.5], [b[0], b[1], 5], [a[0], a[1], 5]], [m[0] - c[0], m[1] - c[1], 0]) })
-  face(wood, ring.map((q) => [q[0], q[1], 4.5] as V3), [0, 0, -1])
+  ring.forEach((a, i) => { const b = ring[(i + 1) % 4], m = mix(a, b, 0.5); face(wood, [[a[0], a[1], 4.7], [b[0], b[1], 4.7], [b[0], b[1], 5], [a[0], a[1], 5]], [m[0] - c[0], m[1] - c[1], 0]) })
+  face(wood, ring.map((q) => [q[0], q[1], 4.7] as V3), [0, 0, -1])
   gigant(wood, dark, eyes, true)
   level(timber, wood)
   const parts = [

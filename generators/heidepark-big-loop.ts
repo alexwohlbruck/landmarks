@@ -63,9 +63,13 @@
  * Left out: the trains; the plant in and beside the lake; the photo shop
  * (way/279477284) and the two sheds under the first drop, separate buildings.
  * Night: no night photo; the station's strings of bulbs hang inside. Unlit.
+ *
+ * Clearance (estimated): Legs and columns stand clear of every train's way, so some are moved;
+ * the low turns' columns are placed every 9 m or so. The loops' exits lie
+ * 2.3 m beside their entries, or the two would run through each other.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
-import { ORIGIN, add, along, catwalk, clear, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { ORIGIN, add, along, catwalk, clear, clearOf, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish, type Swatch } from './palette'
 
@@ -252,7 +256,9 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
   const g = k.ground
   const near = (x: number, y: number, z: number) => { const [a, b] = M([x, y]), q: V3 = [a, b, z]; return F.reduce((u, v) => (Math.hypot(...sub(v.p, q)) < Math.hypot(...sub(u.p, q)) ? v : u)) }
   /** A column from the ground at a park point to `top`, with a flange or two in the detail model. */
-  const column = (foot: P2, top: V3, r: number, cap = fine) => {
+  const free = clearOf(F, { hw: 0.85, hi: 1.8, w: TRACK.W, depth: TRACK.DEPTH }), lost: string[] = [], tops: V3[] = []
+  const column = (foot: P2, top: V3, r: number, cap = true) => {
+    tops.push(top)
     const [x, y] = M(foot), z = Math.max(0, g(x, y) - 0.5), f: V3 = [x, y, z], L = Math.hypot(...sub(top, f)), d = unit(sub(top, f))
     tube(P.green, [f, top], [r, r], sides, cap)
     if (!fine) return
@@ -288,8 +294,10 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
     for (const s of [1, -1]) {
       const top = add([M(c)[0], M(c)[1], h], mul(across, s * (isC ? 0.95 : 0.4)))
       column([c[0] + across[0] * s * sp, c[1] + across[1] * s * sp], top, isC ? 0.3 : 0.26)
-      if (isC && q.p[2] - 1.2 > BEAM + 0.4) tube(P.green, [top, [top[0], top[1], q.p[2] - 1]], [0.24, 0.24], 4)
+      if (isC && q.p[2] - 1.2 > BEAM + 0.4) tube(P.green, [top, [top[0], top[1], q.p[2] - 0.95]], [0.24, 0.24], 4, true)
     }
+    // The cross-head the track's tube rests on.
+    { const z = isC ? q.p[2] - 1.15 : h - 0.1, c0: V3 = [M(c)[0], M(c)[1], z], w = isC ? 1.15 : 0.75; if (!isC || q.p[2] - 1.2 > BEAM + 0.4) tube(P.green, [add(c0, mul(across, w)), add(c0, mul(across, -w))], [0.2, 0.2], fine ? 8 : 4, 'both') }
     if (h > 9 && fine) tube(P.green, [add([M(c)[0], M(c)[1], h * 0.86], mul(across, 0.8)), add([M(c)[0], M(c)[1], h * 0.86], mul(across, -0.8))], [0.16, 0.16], 4)
   }
   // The green platform that ties the three crest frames, below the lift motor.
@@ -313,10 +321,15 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
       const head = add(q.p, mul(q.up, -1.0)), o = mul(axis, dir)
       // A tapered steel head welded to the tube.
       const low = add(add(head, mul(o, 0.75)), [0, 0, -2.6])
-      tube(P.green, [add(head, [0, 0, 0.9]), add(add(head, mul(o, 0.3)), [0, 0, -0.8]), low], [0.16, 0.45, 0.8], fine ? 6 : 4, true)
+      tube(P.green, [add(head, [0, 0, 0.45]), add(add(head, mul(o, 0.3)), [0, 0, -0.8]), low], [0.16, 0.45, 0.8], fine ? 6 : 4, true)
       for (const s of [1, -1]) {
-        const foot = add(add(head, mul(o, reach)), mul(across, s * 3))
-        column([foot[0] + ANCHOR[0], foot[1] + ANCHOR[1]], add(low, add(mul(across, s * 0.45), [0, 0, 0.35])), 0.42)
+        // Out and across, wherever the leg clears the tracks that cross at the loop's foot.
+        const top_ = add(low, add(mul(across, s * 0.45), [0, 0, 0.35])), own = F.reduce((m, f, j) => (Math.hypot(...sub(f.p, q.p)) < Math.hypot(...sub(F[m].p, q.p)) ? j : m), 0)
+        const at_ = (a: number, b: number): V3 => { const w = add(add(head, mul(o, a)), mul(across, s * b)); return [w[0], w[1], 0.1] }
+        const spots = Array.from({ length: 23 * 15 }, (_, j) => [-3 + (j % 23) * 0.5, 1.2 + Math.floor(j / 23) * 0.5]).sort((u, v) => Math.hypot(u[0] - reach, u[1] - 3) - Math.hypot(v[0] - reach, v[1] - 3))
+        const high = add(low, add(mul(across, s * 0.35), [0, 0, 1.7])), way = [top_, high].flatMap((t) => spots.map(([a, b]) => [at_(a, b), t])).find((v) => free(v, 0.42, own, 4)), foot = way?.[0]
+        if (!foot) { lost.push(`loop ${i} leg ${dir}/${s}`); continue }
+        column([foot[0] + ANCHOR[0], foot[1] + ANCHOR[1]], way![1], 0.42)
       }
       if (fine) { const u = add(add(head, mul(o, 1.45)), [0, 0, -4.4]); tube(P.green, [add(u, mul(across, 0.8)), add(u, mul(across, -0.8))], [0.15, 0.15], 5) }
     }
@@ -324,12 +337,26 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
     for (const [a, xs] of [[up, [-7.4, -2.8, 1.7]], [dn, [-1.7, 2.8, 7.4]]] as [TrackFrame[], number[]][]) for (const dx of xs) {
       const lowHalf = a.filter((q) => q.p[2] < 9)
       const q = lowHalf.reduce((u, v) => (Math.abs(v.p[0] - x0 - dx) < Math.abs(u.p[0] - x0 - dx) ? v : u))
-      saddle(add(q.p, mul(q.up, -0.92)), 0.42, 1.1)
+      // Where the other branch passes under or beside it, the column moves along.
+      const near_ = lowHalf.filter((v) => v.p[2] > 1.6 && Math.abs(v.p[0] - q.p[0]) < 3).sort((u, v) => Math.abs(u.p[0] - q.p[0]) - Math.abs(v.p[0] - q.p[0]))
+      const ok = near_.map((v) => add(v.p, mul(v.up, -0.92))).find((t) => { const own = F.reduce((m, f, j) => (Math.hypot(...sub(f.p, t)) < Math.hypot(...sub(F[m].p, t)) ? j : m), 0); return free([[t[0], t[1], 0.1], add(t, [0, 0, -0.3])], 0.45, own, 4) })
+      if (ok) saddle(ok, 0.42, 1.1); else lost.push(`loop ${i} column ${dx}`)
     }
   })
   // Corkscrews: a stout column where the track stands on its side, one either way out.
   for (const [x, y, z] of [[241.4, 51, 5.9], [228.4, 61.1, 6], [213.4, 57.8, 5.9], [201.8, 68.2, 5.6]] as V3[]) { const f = near(x, y, z); saddle(add(f.p, mul(f.up, -0.92)), 0.46, 1.5) }
   { const f = near(220.3, 59.5, 2), t = add(f.p, mul(f.up, -D)); column([t[0] + ANCHOR[0], t[1] + ANCHOR[1]], t, 0.42) }
+
+  // Level stretches still without a column within reach get one about every 9 m,
+  // clear of the station, whose platform carries the track.
+  const inStation = ([x, y]: V3) => { const [cx, cy] = M([78.4, 109.5]), d = Math.hypot(32.6, 7.95), u = (32.6 * (x - cx) - 7.95 * (y - cy)) / d, w = (7.95 * (x - cx) + 32.6 * (y - cy)) / d; return Math.abs(u) < 17.5 && Math.abs(w) < 7 }
+  let bare = 0
+  F.forEach((f, i) => {
+    const t = add(f.p, mul(f.up, -D))
+    bare = tops.some((q) => Math.hypot(...sub(q, t)) < 4.5) || f.up[2] < 0.8 || t[2] - g(t[0], t[1]) < 0.25 || inStation(f.p) ? 0 : bare + (i ? Math.hypot(...sub(f.p, F[i - 1].p)) : 0)
+    if (bare > 4 && free([[t[0], t[1], 0], t], 0.33, i)) { column([t[0] + ANCHOR[0], t[1] + ANCHOR[1]], t, 0.33); bare = 0 }
+  })
+  if (lost.length) console.log('no clear footing:', lost.join(' | '))
 
   // Walkways up both sides of the lift and beside the brakes.
   const part = (a: number, b: number) => F.filter((f) => f.s >= k.at(a).s && f.s <= k.at(b).s)
@@ -357,8 +384,8 @@ if (import.meta.main) {
     lift: [1, S(118.4, 117.4)],
     brakes: [{ from: S(127, 96.6, HX), to: line.total - 1, z: rel(line.total - 6, 78.2), head: 0.5 }],
     inversions: [
-      { kind: 'loop', name: 'first loop', from: S(180, 101.6), to: S(203.6, 97.7), height: 16, rTop: 3.6, offset: 0.7 },
-      { kind: 'loop', name: 'second loop', from: S(203.6, 97.7) + 0.5, to: S(227, 93.7), height: 14.9, rTop: 3.4, offset: 0.7 },
+      { kind: 'loop', name: 'first loop', from: S(180, 101.6), to: S(203.6, 97.7), height: 16, rTop: 3.6, offset: 2.3 },
+      { kind: 'loop', name: 'second loop', from: S(203.6, 97.7) + 0.5, to: S(227, 93.7), height: 14.9, rTop: 3.4, offset: 2.3 },
       { kind: 'path', name: 'corkscrews', from: c0, to: c1, points: CORK.map(({ p }) => [p[0], p[1], p[2] + LAKE - gnd(p[0], p[1])]) },
     ],
     banks: [{ from: S(119, 93.2, EAST, HX), to: S(135.2, 91.5, HX), deg: 40, name: 'helix' }],

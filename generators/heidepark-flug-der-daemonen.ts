@@ -70,6 +70,8 @@
  * photographed: they repeat the front's plaster, shutters and boards, at
  * guessed places; the queue hut is known from OSM and its height only, the
  * queue roof from the 2026 aerial only (height guessed, 3 m).
+ *
+ * Clearance (estimated): Supports that met the track or a train's way are routed round it.
  */
 import { buildCoaster, type CoasterKit, type TrackFrame } from './coaster-kit'
 import {
@@ -269,7 +271,7 @@ function theme(k: CoasterKit, F: TrackFrame[], D: number, fine: boolean, P: Part
   const Q = (u: number, v: number, z: number) => M(63.4 + E[0] * u + N[0] * v, 157.4 + E[1] * u + N[1] * v, z)
   const eu: V3 = [E[0], E[1], 0], nv: V3 = [N[0], N[1], 0], L = 19.4, B = 19.9, floor = 73.6
   const roof: [number, number][] = [[0, 79.7], [3.4, 82.1], [8.6, 83.0], [B, 80.9]]
-  const door = { a: 4.6, b: 12.4, top: 79.3, sill: 73.6 }
+  const door = { a: 4.6, b: 12.4, top: 80, sill: 73.6 }
   for (const [u, out] of [[0, mul(eu, -1)], [L, eu]] as [number, V3][]) {
     const g = (a: number, b: number, za: number) => {
       // A strip of the end wall from v = a to b, from za up to the roof line.

@@ -30,8 +30,10 @@
  * Measured: plan, rail heights, roofs. Estimated: column places (every 4 m or
  * so; the photo shows about that), station interior, the hut's far sides.
  * Left out: the train with its chief's head, palisade fence, wagon, rocks.
+ *
+ * Clearance (estimated): Columns stand wide of the track below them.
  */
-import { add, catwalk, dot, mul, poly, slab, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { add, catwalk, clearOf, dot, mul, poly, slab, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import type { TrackFrame } from './coaster-kit'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
@@ -99,17 +101,34 @@ function build(fine: boolean) {
   const M = (x: number, y: number, z: number): V3 => [x - ANCHOR[0], y - ANCHOR[1], z - D]
   const F = spline(RIDE.map((q) => M(...q)), 0.4, 20, 1.7)
   if (fine) { console.log(`Indy-Blitz: track ${trackLength(F).toFixed(0)} m, top ${Math.max(...F.map((f) => f.p[2])).toFixed(1)} m`); pipeTrack(P.ochre, F, { gauge: 0.95, r: 0.09, tie: 0.95, dip: 0.2 }) } else lowTrack(P.ochre, F, 0.6, 0.3)
-  // Columns: straight down, or as a portal where the track below is in the way.
+  // Columns: straight down, or as a portal wide of the track below where it is in the way.
   const near = (q: V3) => F.reduce((m, f, i) => (Math.hypot(...sub(f.p, q)) < Math.hypot(...sub(F[m].p, q)) ? i : m), 0)
   const st0 = near(M(-66.5, -142.4, 74.8)), st1 = near(M(-57.4, -136, 75))
+  const free = clearOf(F, { hw: 0.55, hi: 1.35, w: 1.15, depth: 0.4 }), sides = fine ? 8 : 5, r = 0.15, U = -0.42, lost: string[] = []
+  const foot = (q: V3) => { if (fine) slab(P.ochre, [q[0], q[1], 0.06], [0.32, 0, 0], [0, 0.32, 0], [0, 0, 0.06]) }
+  /** The cross-head under both rails that a column carries. */
+  const head = (f: TrackFrame, w: number) => slab(P.ochre, add(f.p, mul(f.up, -0.31)), mul(f.left, w), mul(f.t, 0.11), mul(f.up, 0.13))
+  const stand = (i: number) => {
+    for (const o of [0, 2, -2, 4, -4]) {
+      const j = i + o, f = F[Math.max(0, Math.min(F.length - 1, j))], top = add(f.p, mul(f.up, U)), h = unit([f.left[0], f.left[1], 0])
+      if (top[2] < 0.3) return true
+      if (free([[top[0], top[1], 0.1], top], r, F.indexOf(f), 3)) { tube(P.ochre, [[top[0], top[1], 0], top], [r, r], sides, true); foot(top); head(f, 0.5); return true }
+      for (const w of [1.35, 1.6, 1.9, 2.2]) {
+        const legs = [1, -1].map((s): V3[] => { const q = add(top, mul(h, s * w)); return [[q[0], q[1], 0], [q[0], q[1], top[2] - 0.55], add(top, mul(h, s * 0.3))] })
+        if (!legs.every((l) => free(l, r, F.indexOf(f), 3))) continue
+        for (const l of legs) { tube(P.ochre, l, [r, r, r], sides, true); foot(l[0]) }
+        head(f, 0.5)
+        return true
+      }
+    }
+    return false
+  }
   let d = 0
   for (let i = 1; i < F.length; i++) {
     d += Math.hypot(...sub(F[i].p, F[i - 1].p)); if (d < 4.1 || (i > st0 && i < st1)) continue; d = 0
-    const f = F[i], sides = fine ? 8 : 5, r = 0.15, low = F.some((g) => f.p[2] - g.p[2] > 1.2 && Math.hypot(g.p[0] - f.p[0], g.p[1] - f.p[1]) < 0.95), h = unit([f.left[0], f.left[1], 0])
-    const foot = (q: V3) => { if (fine) slab(P.ochre, [q[0], q[1], 0.06], [0.32, 0, 0], [0, 0.32, 0], [0, 0, 0.06]) }
-    if (!low) { tube(P.ochre, [[f.p[0], f.p[1], 0], add(f.p, mul(f.up, -0.25))], [r, r], sides); foot(f.p) }
-    else { const z = f.p[2] - 0.5; for (const s of [1.35, -1.35]) { const q = add(f.p, mul(h, s)); tube(P.ochre, [[q[0], q[1], 0], [q[0], q[1], z - 0.7], [f.p[0] + h[0] * s * 0.35, f.p[1] + h[1] * s * 0.35, z]], [r, r, r], sides); foot(q) } }
+    if (!stand(i)) lost.push(F[i].p.map((v) => v.toFixed(1)).join(','))
   }
+  if (lost.length) console.log('no clear way for the columns at', lost.join(' | '))
   // The stairs beside the lift.
   const l0 = near(M(-56.6, -135.4, 75.2)), l1 = near(M(-49.4, -129.6, 78.2))
   catwalk(P.ochre, F.slice(l0, l1 + 1).map((f) => { const up = unit(sub([0, 0, 1], mul(f.t, f.t[2]))); return { ...f, up, left: cross(up, f.t) } }), { off: 0.7, w: 0.8, dz: -0.1, sides: [1], rail: fine ? P.ochre : undefined })

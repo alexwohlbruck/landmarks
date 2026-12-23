@@ -63,9 +63,11 @@
  * Doubts: the close photos are from 2010 to 2012; the 2026 aerial shows the
  * same layout, roofs and helicopter, but not whether anything was repainted.
  * The hall's east side is taken to match its west side.
+ *
+ * Clearance (estimated): The helicopter deck's columns stand clear of the launch track.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
-import { ORIGIN, add, along, allFrames, catwalk, clear, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { ORIGIN, add, along, allFrames, catwalk, clear, clearOf, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 
@@ -212,9 +214,9 @@ function supports(P: Parts, k: CoasterKit, F: TrackFrame[], fine: boolean) {
       const r = h > 9 ? 0.42 : 0.33
       if (launch) {
         // The launch stands on short twin posts.
-        for (const s of [1, -1]) { const c = add(t, mul(q.left, s * 0.9)); tube(P.yellow, [[c[0], c[1], z], [c[0], c[1], t[2] + 0.35]], [0.24, 0.24], sides) }
+        for (const s of [1, -1]) { const c = add(t, mul(q.left, s * 0.62)); tube(P.yellow, [[c[0], c[1], z], [c[0], c[1], t[2] + 0.72]], [0.24, 0.24], sides) }
       } else {
-        tube(P.yellow, [foot, t], [r, r], sides)
+        tube(P.yellow, [foot, t], [r, r], sides, true)
         if (fine) { plinth(t[0], t[1], r); tube(P.yellow, [add(t, [0, 0, -0.75]), add(t, [0, 0, -0.45])], [r * 1.35, r * 1.35], sides) }
       }
       if (h > 5.5 && !launch) {
@@ -285,7 +287,7 @@ function cut(q: V3[], f: (v: V3) => number): [V3[], V3[]] {
 }
 
 /** The "Race control" helicopter, a Mil Mi-8 in red and yellow, on its round platform over the launch. */
-function helicopter(P: Parts, k: CoasterKit, fine: boolean) {
+function helicopter(P: Parts, k: CoasterKit, F: TrackFrame[], fine: boolean) {
   const DECK = 5.9 + FLOOR - BASE, [mx, my] = M([169, -281.6]), d = unit([-13.6, -10.6, 0]), n: V3 = [-d[1], d[0], 0]
   // x ahead of the mast towards the nose, y to the machine's left, z over the platform.
   const at = (x: number, y: number, z: number): V3 => [mx + d[0] * x + n[0] * y, my + d[1] * x + n[1] * y, DECK + z]
@@ -294,12 +296,20 @@ function helicopter(P: Parts, k: CoasterKit, fine: boolean) {
   const ring = (r: number, z: number) => Array.from({ length: N }, (_, i) => at(c + r * Math.cos((i / N) * 2 * Math.PI), r * Math.sin((i / N) * 2 * Math.PI), z))
   poly(P.roof, ring(R, 0), [0, 0, 1]); poly(P.roof, ring(R, -0.35), [0, 0, -1])
   walls(P.roof, ring(R, 0).map((q) => [q[0], q[1]] as P2), DECK - 0.35, DECK)
-  for (const [x, y] of [[-1.9, 2.4], [-1.9, -2.6], [4.9, 2.4], [4.6, -3.2]]) { const t = at(x, y, -0.3), g = Math.max(0, k.ground(t[0], t[1]) - 0.6); tube(P.yellow, [[t[0], t[1], g], t], [0.34, 0.34], fine ? 12 : 6) }
+  // Each column steps aside, still under the deck, where the launch track runs through its place.
+  const free = clearOf(F, { hw: 0.85, hi: 1.9, w: TRACK.W, depth: TRACK.DEPTH })
+  const spots: P2[] = []
+  for (const [x, y] of [[-1.9, 2.4], [-1.9, -2.6], [4.9, 2.4], [4.6, -3.2]]) {
+    const tries = [0, 0.4, 0.8, 1.2, 1.6, 2, 2.5].flatMap((m) => [0, 1, 2, 3, 4, 5, 6, 7].map((a): P2 => [x + m * Math.cos((a * Math.PI) / 4), y + m * Math.sin((a * Math.PI) / 4)]))
+    const spot = tries.find(([a, b]) => Math.hypot(a - c, b) < R - 0.4 && spots.every((s) => Math.hypot(s[0] - a, s[1] - b) > 2) && free([[...at(a, b, 0).slice(0, 2), 0] as V3, at(a, b, -0.35)], 0.34, -1))
+    if (spot) spots.push(spot); else console.log('no clear footing for the helicopter deck at', x, y)
+  }
+  for (const [x, y] of spots) { const t = at(x, y, -0.3), g = Math.max(0, k.ground(t[0], t[1]) - 0.6); tube(P.yellow, [[t[0], t[1], g], t], [0.34, 0.34], fine ? 12 : 6) }
   if (fine) {
     const rl = ring(R - 0.1, 1.05), md = ring(R - 0.1, 0.55), ft = ring(R - 0.1, 0)
     for (let i = 0; i < N; i++) { const j = (i + 1) % N; if (i > N * 0.4 && i < N * 0.6) continue; bar(P.roof, rl[i], rl[j], 0.05); bar(P.roof, md[i], md[j], 0.04); bar(P.roof, ft[i], rl[i], 0.05) }
     // The spiral stair on the station side.
-    const s: V3 = at(5.6, 4.2, 0); bar(P.roof, [s[0], s[1], k.ground(s[0], s[1])], add(s, [0, 0, 1.2]), 0.16, 8)
+    const s: V3 = at(5.4, 4.9, 0); bar(P.roof, [s[0], s[1], k.ground(s[0], s[1])], add(s, [0, 0, 1.2]), 0.16, 8)
     for (let i = 0; i < 16; i++) { const a = i * 0.42, z = (DECK - k.ground(s[0], s[1])) * ((i + 1) / 16) + k.ground(s[0], s[1]) - 0.1, o: V3 = [Math.cos(a), Math.sin(a), 0]; slab(P.roof, [s[0] + o[0] * 0.75, s[1] + o[1] * 0.75, z], mul(o, 0.65), [-o[1] * 0.24, o[0] * 0.24, 0], [0, 0, 0.05]) }
   }
   // Fuselage: rings from nose to tail; [x, centre height, half width, half height].
@@ -379,8 +389,8 @@ function buildings(P: Parts, k: CoasterKit, fine: boolean) {
   const u = unit([h[1][0] - h[0][0], h[1][1] - h[0][1], 0]), v: V3 = [-u[1], u[0], 0] // u south along the hall, v east
   for (const t of [-6, 0, 6]) slab(P.roof, [c[0] + u[0] * t, c[1] + u[1] * t, H + 0.15], mul(u, 0.6), mul(v, 0.6), [0, 0, 0.25], 'd')
   for (const s of [1, -1]) for (let i = 0; i < 4; i++) {
-    const t = -9 + i * 6, q = add([c[0], c[1], 0], add(mul(u, t), mul(v, s * 3.65))), g = [1.5, 0.9, 1.3, 0.7][i]
-    tube(P.sand, [q, add(q, [0, 0, H + g - 0.5]), add(q, [0, 0, H + g])], [0.75, 0.55, 0.2], fine ? 10 : 6, true)
+    const t = -9 + i * 6, q = add([c[0], c[1], 0], add(mul(u, t), mul(v, s * 3.4))), g = [1.5, 0.9, 1.3, 0.7][i]
+    tube(P.sand, [q, add(q, [0, 0, H + g - 0.5]), add(q, [0, 0, H + g])], [0.62, 0.48, 0.2], fine ? 10 : 6, true)
   }
   // Roller doors at both ends, on the transfer track.
   for (const e of [-1, 1]) {
@@ -393,7 +403,7 @@ function buildings(P: Parts, k: CoasterKit, fine: boolean) {
     walls(P.track, deck, t - 0.3, t)
     for (const [x, y] of ([[134.6, -312.2], [138.3, -310.6], [141.4, -309.6]] as P2[]).map(M)) tube(P.yellow, [[x, y, Math.max(0, k.ground(x, y) - 0.6)], [x, y, t - 0.3]], [0.24, 0.24], fine ? 10 : 6)
     const ax = (d: number): V3 => add([c[0], c[1], z(1.95)], mul(u, d))
-    stub(P.track, ax(-13.4), ax(-9.3), v, fine, false); stub(P.track, ax(9.3), ax(16.2), v, fine, true)
+    stub(P.track, ax(-13.4), ax(-9.3), v, fine, false); stub(P.track, ax(9.3), ax(15.7), v, fine, true)
     { const [x, y, h] = add(ax(15), [0, 0, -1.05]); tube(P.yellow, [[x, y, Math.max(0, k.ground(x, y) - 0.6)], [x, y, h]], [0.28, 0.28], fine ? 10 : 6) }
   }
 }
@@ -436,7 +446,7 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
   catwalk(P.track, part(S(167.5, -285.6, 0, 200), S(222.5, -243.2, 0, 200)), o)
   catwalk(P.track, part(S(176.6, -284.7, HOP), S(163, -294.5, HOP)), { ...o, sides: [1] })
   station(P, k, fine)
-  helicopter(P, k, fine)
+  helicopter(P, k, F, fine)
   buildings(P, k, fine)
 }
 

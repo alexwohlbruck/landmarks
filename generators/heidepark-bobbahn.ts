@@ -50,9 +50,11 @@
  * form there. Left out: flags, trains, flower boxes on small windows, planting,
  * the court's paving and walls, the platform under the second lift, and
  * whatever the Transsilvanien retheme added, which no open photo shows.
+ *
+ * Clearance (estimated): The doorway where the return run enters the castle.
  */
 import type { TrackFrame } from './coaster-kit'
-import { ORIGIN, add, catwalk, dot, mul, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { ORIGIN, add, bore, catwalk, dot, mul, openWalls, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { gable } from './heidepark-wildwasserbahn'
 import { PALETTE, finish, type Swatch } from './palette'
@@ -240,7 +242,7 @@ function column(P: Parts, f: Frame, fine: boolean, depth: number) {
   slab(P.green, [c[0], c[1], top - 0.2], mul(l, 0.95), mul(t, 0.32), [0, 0, 0.24], fine ? '' : 'D')
   const n = Math.max(1, Math.round(h / (fine ? 3.4 : 7)))
   for (let j = 1; j <= n; j++) { const z = top - (h * j) / (n + 0.6); slab(P.green, [c[0], c[1], z], mul(l, X(z) - 0.1), mul(t, 0.2), [0, 0, fine ? 0.22 : 0.3], fine ? '' : 'aA') }
-  if (fine) for (const e of [1, -1]) box(P.rubble, add(c, mul(l, e * wb)), mul(l, 0.45), mul(t, 0.5), foot, Math.max(gz + 0.5, ...[[2, 0], [-2, 0], [0, 2], [0, -2]].map(([a, b]) => G(add(c, [a, b, 0])) + 0.2)), 'd')
+  if (fine) for (const e of [1, -1]) box(P.rubble, add(c, mul(l, e * wb)), mul(l, 0.45), mul(t, 0.5), foot, Math.min(top - 0.5, Math.max(gz + 0.5, ...[[2, 0], [-2, 0], [0, 2], [0, -2]].map(([a, b]) => G(add(c, [a, b, 0])) + 0.2))), 'd')
 }
 /** Columns every `step` m, moved along where another stretch of the ride passes below. */
 function columns(P: Parts, F: Frame[], all: Frame[], from: number, to: number, step: number, fine: boolean, depth: number) {
@@ -388,9 +390,9 @@ function castle(P: Parts, fine: boolean) {
 /** The roofed timber footbridge over the run from the last circle (way/38151567). */
 function footbridge(P: Parts, fine: boolean) {
   const H = (z: number) => z - DATUM, o = At(140.85, 202.95), u = unit([8.7, 5.3, 0]), v: V3 = [-u[1], u[0], 0], q = (i: number, j: number, z: number): V3 => add([o[0], o[1], H(z)], add(mul(u, i), mul(v, j)))
-  const a = -7.4, b = 7.8, W = 1.3, z = 75, R = 5.1, posts = fine ? [-4.8, -1.6, 1.6, 4.8] : [-4.8, 4.8]
+  const a = -7.4, b = 7.8, W = 1.3, z = 75.25, R = 5.1, posts = fine ? [-4.8, -1.6, 1.6, 4.8] : [-4.8, 4.8]
   // Deck on two beams, with railings.
-  slab(P.rubble, q((a + b) / 2, 0, z - 0.1), mul(u, (b - a) / 2), mul(v, W), [0, 0, 0.1])
+  slab(P.rubble, q((a + b) / 2, 0, z - 0.1), mul(u, (b - a) / 2), mul(v, W - 0.07), [0, 0, 0.1])
   for (const s of [1, -1]) {
     slab(P.dark, q((a + b) / 2, s * (W - 0.1), z - 0.4), mul(u, (b - a) / 2), mul(v, 0.12), [0, 0, 0.22])
     if (fine) for (const h of [0.35, 0.7, 1.05]) slab(P.dark, q((a + b) / 2, s * (W - 0.08), z + h), mul(u, (b - a) / 2), mul(v, 0.05), [0, 0, 0.07])
@@ -409,17 +411,17 @@ function footbridge(P: Parts, fine: boolean) {
 }
 
 /** The timber roofs over the low track by the hillside, and the mouths of its two tunnels. */
-function sheds(P: Parts, fine: boolean) {
+function sheds(P: Parts, all: Frame[], fine: boolean) {
   const H = (z: number) => z - DATUM, up: V3 = [0, 0, 1]
   /** A hipped roof on posts or walls over a rectangle (centre, half length, half width, bearing of the length). */
   const hip = (x: number, y: number, a: number, b: number, deg: number, e: number, t: number, base: number, wall: boolean) => {
     const c = At(x, y), u: V3 = [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180), 0], v: V3 = [u[1], -u[0], 0], q = (i: number, j: number, z: number) => add([c[0], c[1], H(z)], add(mul(u, i), mul(v, j)))
     const r = Math.max(0, a - b), E = [q(-a, -b, e), q(a, -b, e), q(a, b, e), q(-a, b, e)], X = q(-r, 0, t), Y = q(r, 0, t)
     poly(P.dark, [E[0], E[1], Y, X], add(mul(v, -1), up)); poly(P.dark, [E[2], E[3], X, Y], add(v, up)); poly(P.dark, [E[1], E[2], Y], add(u, up)); poly(P.dark, [E[3], E[0], X], add(mul(u, -1), up)); poly(P.dark, E, [0, 0, -1])
-    if (wall) walls(P.dark, [q(-a + 0.4, -b + 0.4, 0), q(a - 0.4, -b + 0.4, 0), q(a - 0.4, b - 0.4, 0), q(-a + 0.4, b - 0.4, 0)].map((k): P2 => [k[0], k[1]]), H(base), H(e))
+    if (wall) openWalls(P.dark, P.dark, [q(-a + 0.4, -b + 0.4, 0), q(a - 0.4, -b + 0.4, 0), q(a - 0.4, b - 0.4, 0), q(-a + 0.4, b - 0.4, 0)].map((k): P2 => [k[0], k[1]]), H(base), H(e), all)
     else for (const i of [-1, 1]) for (const j of [-1, 1]) box(P.dark, q(i * (a - 0.4), j * (b - 0.4), 0), [0.16, 0, 0], [0, 0.16, 0], H(base), H(e), 'dD')
   }
-  hip(141.6, 230.8, 3.6, 2.9, 97, 81.9, 84.3, 72.6, false)
+  hip(141.6, 230.8, 3.6, 2.9, 97, 83.4, 84.9, 72.6, false)
   hip(141.8, 224.6, 3.6, 2.5, 2, 78.4, 79.3, 72.2, true)
   /** A low vaulted timber tunnel along a line: board walls under a shallow roof. */
   const cover = (line: P2[], w: number, e: number, t: number, base: number) => {
@@ -460,8 +462,8 @@ function build(fine: boolean) {
   }
   // Raked struts either side of the tall straight and the lift.
   for (const [F, i, j, back] of [[A, near(A, 160, 277.7, 97.6), 0, -9], [A, near(A, 140, 279.8, 95.3), 0, 8], [A, b0 - 2, 0, 9], [A, b1 + 2, 0, -8]] as [Frame[], number, number, number][]) {
-    const f = F[i + j], t = unit([f.t[0], f.t[1], 0]), l: V3 = [-t[1], t[0], 0], h = f.p[2] - 1
-    for (const s of [0.55, -0.55]) { const a = add([f.p[0], f.p[1], h], mul(l, s)), e = add(add(a, mul(t, -back * (h / 22 + 0.25))), mul(l, s * 0.8)); tube(P.green, [[e[0], e[1], Math.max(0, G(e) - 0.8)], a], [0.2, 0.2], fine ? 6 : 4) }
+    const f = F[i + j], t = unit([f.t[0], f.t[1], 0]), l: V3 = [-t[1], t[0], 0], h = f.p[2] - (F === A && i + j < lift ? 0.8 : 0.45)
+    for (const s of [0.55, -0.55]) { const a = add([f.p[0], f.p[1], h], mul(l, s)), e = add(add(a, mul(t, -back * (h / 22 + 0.25))), mul(l, s * 0.8)); tube(P.green, [[e[0], e[1], Math.max(0, G(e) - 0.8)], a], [0.2, 0.2], fine ? 6 : 4, true) }
   }
   if (fine) {
     // Wind gauge at the crest, and the stair up to the brakes from the court.
@@ -477,7 +479,10 @@ function build(fine: boolean) {
       q = add(e, mul(l, n % 2 ? -1 : 1))
     }
   }
-  castle(P, fine); sheds(P, fine)
+  castle(P, fine); sheds(P, all, fine)
+  // The run back goes into the castle by a doorway at the corner of its south bay.
+  const last = C[C.length - 1].s, way = C.filter((f) => f.s >= last - 3.3)
+  bore([P.white], P.white, P.dark, [way[0], way[Math.floor(way.length / 2)], way[way.length - 1]], [[-1.5, -1.1], [1.5, -1.1], [1.5, 2.2], [-1.5, 2.2]], 0.12, true)
   // Nothing runs under the datum.
   for (const p of Object.values(P)) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i])
   if (!fine) console.log(`drawn ${A[A.length - 1].s.toFixed(0)} + ${B[B.length - 1].s.toFixed(0)} + ${C[C.length - 1].s.toFixed(0)} m; crest ${(Math.max(...A.map((f) => f.p[2])) + DATUM).toFixed(1)} m NHN; no column at ${lost.join(' | ') || '-'}`)
