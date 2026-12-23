@@ -147,7 +147,7 @@ function tower(k: Kit) {
   turned(green, O, [[3.1, PLAT], [3.1, 40.0]], n)
   turned(patina, O, [[3.1, 39.9], [3.35, 39.98], [3.3, 40.12], [2.66, 40.2], [2.6, 40.6], [2.3, 41.45], [1.75, 42.1], [0.95, 42.55], [0, 42.7]], n)
   const S: P2 = [2.65, 2.45], m = fine ? 14 : 8
-  turned(green, S, [[1.3, PLAT], [1.3, 35.7]], m); turned(win, S, [[1.26, 35.7], [1.26, 36.7]], m); turned(patina, S, [[1.45, 36.7], [1.45, 36.9], [0, 37.05]], m)
+  turned(green, S, [[1.3, PLAT], [1.3, 35.7], [1.2, 35.72]], m); turned(win, S, [[1.26, 35.7], [1.26, 36.7]], m); turned(patina, S, [[1.45, 36.7], [1.45, 36.9], [0, 37.05]], m)
   if (fine) {
     for (let i = 0; i < 12; i++) { // seams of the dome
       const a = i * 30 * DEG, q = (r: number, z: number): V3 => [O[0] + r * Math.cos(a), O[1] + r * Math.sin(a), z]
@@ -337,7 +337,10 @@ function nave(k: Kit) {
   const o = church(0.45), z = CEAVE - 0.05, e = at(o, z), A: V3 = [X0, YC, CRIDGE], B: V3 = [52.8, YC, CRIDGE]
   tile.quad(e[0], e[1], B, A); tile.quad(e[4], e[5], A, B)
   tile.tri(e[1], e[2], B); tile.tri(e[2], e[3], B); tile.tri(e[3], e[4], B)
-  tile.loft([at(church(0.45), z - 0.18), at(church(0.45), z)])
+  // the eaves' edge and soffit, starting just behind the gable's face
+  const lip = (d: number, h: number) => at(church(d), h).map(([x, y, q]): V3 => [Math.max(x, X0 + 0.06), y, q]), E = lip(0.45, z - 0.18), W = lip(-0.05, z - 0.18)
+  tile.loft([E, lip(0.45, z)])
+  for (let i = 0; i < 5; i++) tile.quad(W[i], W[i + 1], E[i + 1], E[i])
   if (fine) bar(tile, [X0, YC, CRIDGE + 0.05], [52.8, YC, CRIDGE + 0.05], 0.16, 0.16, 5)
 
   // the west gable, a coped parapet the tower stands against
@@ -347,11 +350,15 @@ function nave(k: Kit) {
   brick.quad(f[0], fl, f[2], f[2]); brick.tri(f[1], f[0], f[2]); brick.tri(fr, f[1], f[2]); brick.tri(b[0], b[1], b[2]); brick.tri(b[1], br, b[2]); brick.tri(bl, b[0], b[2])
   brick.quad(fl, bl, b[2], f[2]); brick.quad(br, fr, f[2], b[2])
   brick.quad(f[0], b[0], bl, fl); brick.quad(b[1], f[1], fr, br)
+  for (const m of [-1, 1]) { // the kneelers' undersides
+    const y0 = YC + m * HW, y1 = YC + m * (HW + 0.4), q: V3[] = [[X0 - 0.35, y0, z], [X0 + 0.45, y0, z], [X0 + 0.45, y1, z], [X0 - 0.35, y1, z]]
+    m > 0 ? brick.quad(q[3], q[2], q[1], q[0]) : brick.quad(q[0], q[1], q[2], q[3])
+  }
   const west = wall([X0, YC], [-1, 0])
   brick.quad(west(-HW, 0, 0.35), west(HW, 0, 0.35), west(HW, z, 0.35), west(-HW, z, 0.35))
   for (const m of [-1, 1]) {
     brick.quad([X0 - (m > 0 ? 0 : 0.35), YC + m * HW, 0], [X0 - (m > 0 ? 0.35 : 0), YC + m * HW, 0], [X0 - (m > 0 ? 0.35 : 0), YC + m * HW, z], [X0 - (m > 0 ? 0 : 0.35), YC + m * HW, z])
-    turned(stone, [X0 + 0.05, YC + m * (HW + 0.05)], [[0.3, 21.2], [0.22, 21.6]], fine ? 8 : 5)
+    turned(stone, [X0 + 0.05, YC + m * (HW + 0.05)], [[0.3, 21.2], [0.22, 21.75]], fine ? 8 : 5)
     sphere(stone, [X0 + 0.05, YC + m * (HW + 0.05), 22.0], 0.42, fine ? 10 : 6, fine ? 7 : 4)
     pairAttic(k, west, m * 8.55, 0.35)
   }
@@ -363,8 +370,12 @@ function nave(k: Kit) {
   const butt = (w: Wall, s: number, hw = 0.68, D = 1.35, d0 = -0.02) => {
     block(brick, w, s - hw, s + hw, 0, 17.7, D, d0, false, false)
     block(stone, w, s - hw - 0.1, s + hw + 0.1, 0, 2.6, D + 0.1, d0, false)
-    patina.quad(w(s - hw - 0.08, 17.6, D + 0.16), w(s + hw + 0.08, 17.6, D + 0.16), w(s + hw + 0.08, 19.15, d0), w(s - hw - 0.08, 19.15, d0))
-    brick.tri(w(s - hw, 17.7, d0), w(s - hw, 17.7, D), w(s - hw, 19.0, d0)); brick.tri(w(s + hw, 17.7, D), w(s + hw, 17.7, d0), w(s + hw, 19.0, d0))
+    // The cap is a slab lying on the brick and running into the wall behind.
+    const a = s - hw - 0.08, b = s + hw + 0.08, lo = 17.6, hi = 19.15, e = D + 0.16, t = 0.14
+    patina.quad(w(a, lo, e), w(b, lo, e), w(b, hi, d0), w(a, hi, d0)); patina.quad(w(a, lo - t, e), w(b, lo - t, e), w(b, lo, e), w(a, lo, e))
+    patina.quad(w(a, lo - t, e), w(a, lo, e), w(a, hi, d0), w(a, hi - t, d0)); patina.quad(w(b, lo, e), w(b, lo - t, e), w(b, hi - t, d0), w(b, hi, d0))
+    patina.quad(w(b, lo - t, e), w(a, lo - t, e), w(a, hi - t, d0), w(b, hi - t, d0))
+    brick.tri(w(s - hw, 17.7, d0), w(s - hw, 17.7, D), w(s - hw, 19.05, d0)); brick.tri(w(s + hw, 17.7, D), w(s + hw, 17.7, d0), w(s + hw, 19.05, d0))
   }
   for (const m of [-1, 1]) butt(west, m * (HW - 0.6), 0.6, 1.5, 0.3)
   const tall = (w: Wall, s: number, z0: number) => {
