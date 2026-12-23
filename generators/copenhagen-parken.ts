@@ -175,7 +175,7 @@ function build(detail: boolean) {
     for (const u of c) w.rect(roof, u - HW + 0.7, u + HW - 0.7, g(u), 3.1, 0.04)
     if (detail) w.box(white, 0.2, L - 0.2, 3.25, 4.3, 0, 0.55, true); else w.rect(white, 0, L, 3.25, 4.3, 0.06)
     // the grey plant boxes over the pilasters
-    for (const u of c) w.box(roof, u - HW, u + HW, 14.4, 18.4, -3.2, 0.3, true)
+    for (const [i, u] of c.entries()) w.box(roof, u - HW - (i ? 0 : 0.08), u + HW + (i === n - 1 ? 0.08 : 0), 14.4, 18.4, -3.2, 0.3, true) // the outer ones clear of the end walls
 
     // glazing behind the columns, and the raked underside of the upper tier
     w.rect(win, 0, L, BASE, 24.5, -5)
@@ -203,7 +203,7 @@ function build(detail: boolean) {
     w.slope(win, -0.3, L + 0.3, [3.7, 31.2], [2.4, RIDGE - 0.25], [1, 0.4])
     w.slope(white, -0.3, L + 0.3, [2.4, RIDGE - 0.25], [2.4, RIDGE], [1, 0])
     if (detail) {
-      w.box(white, -0.3, L + 0.3, 31.08, 31.32, 3.4, 3.85, true)
+      w.box(white, -0.36, L + 0.36, 31.08, 31.32, 3.4, 3.85, true)
       const m = Math.round(L / 2.1)
       for (let k = 1; k < m; k++) w.slope(white, (L * k) / m - 0.06, (L * k) / m + 0.06, [3.77, 31.2], [2.47, RIDGE - 0.25], [1, 0.4])
       w.slope(white, -0.3, L + 0.3, [3.15, 32.45], [3.08, 32.6], [1, 0.4])
@@ -221,16 +221,16 @@ function build(detail: boolean) {
       if (detail) {
         for (let d = D + 2.6; d < 1; d += 2.6) w.side(roof, e + sg * 0.05, d - 0.07, d + 0.07, Math.max(rake(-16), rake(d) + 1), RIDGE, sg)
         for (let z = 16.4; z < 33; z += 2.6) w.side(roof, e + sg * 0.05, D, Math.min(2.6, 1.5 + (z - 29.6) / 0.75), z - 0.07, z + 0.07, sg)
-        w.side(white, e + sg * 0.06, D, 2.4, RIDGE - 0.3, RIDGE, sg)
+        w.side(white, e + sg * 0.09, D, 2.4, RIDGE - 0.3, RIDGE, sg)
       }
       const u0 = Math.min(u - sg * 0.6, u + sg * 0.8), u1 = Math.max(u - sg * 0.6, u + sg * 0.8)
-      w.section(stone, u0, u1, [[-16, B], [-3.3, B], [-3.3, rake(-3.3)], [-16, rake(-16)]], [1])
+      w.section(stone, u0, u1, [[-16, B], [-3.3, B], [-3.3, rake(-3.3)], [-16, rake(-16)]], [1, 3])
       w.section(stone, u0, u1, [[-3.3, rake(-3.3)], [-3.3, 21.6], [1.9, 26.9], [1.9, 28.3], [1.5, 28.9]], [1, 2])
       // the stair: a pale stepped strip
       const m = detail ? 13 : 1, H = 1.5
       for (let q = 0; q < m; q++) {
         const d0 = -16 + (16.6 * q) / m, d1 = -16 + (16.6 * (q + 1)) / m
-        if (detail) w.box(white, Math.min(u + sg * 0.3, u + sg * 1.3), Math.max(u + sg * 0.3, u + sg * 1.3), rake(d0) - 0.2, rake(d1) + H - 0.5, d0, d1, true)
+        if (detail) { const s0 = Math.min(u + sg * 0.3, u + sg * 1.3); w.box(white, s0, s0 + 1, rake(d0) - 0.2, rake(d1) + H - 0.5, d0, d1, true); w.rect(white, s0, s0 + 1, rake(d0) - 0.2, rake(d1) + H - 0.5, d0, -1) }
         else w.section(white, u0, u1, [[d0, rake(d0)], [d1, rake(d1)], [d1, rake(d1) + H], [d0, rake(d0) + H]], [2])
       }
       w.rect(stone, Math.min(u - sg * 0.6, e), Math.max(u - sg * 0.6, e), B, 33.4, D, -1)
@@ -275,9 +275,9 @@ function build(detail: boolean) {
     const P = (x: number, y: number, z = Z): V3 => [x, y, z]
     const polys = (z: number, k = 1): V3[][] => [
       ...[-1, 1].flatMap((s) => [
-        [P(s * 83.2, -53.3, z), P(s * 83.2, 62.1, z), P(s * IN, 62.1, z), P(s * IN, -53.3, z)],
+        [P(s * 83.2, -53.4, z), P(s * 83.2, 62.2, z), P(s * IN, 62.2, z), P(s * IN, -53.4, z)],
       ]),
-      [P(-40.5, -97.4, z), P(37.5, -97.4, z), P(37.5, YS, z), P(-40.5, YS, z)],
+      [P(-40.6, -97.4, z), P(37.6, -97.4, z), P(37.6, YS, z), P(-40.6, YS, z)],
       [P(-53.3, -53.3, z), P(-40.5, -64.3, z), P(-40.5, YS, z), P(-IN, -53.3, z)],
       [P(53.3, -53.3, z), P(IN, -53.3, z), P(37.5, YS, z), P(37.5, -64.3, z)],
     ]
@@ -310,9 +310,10 @@ function build(detail: boolean) {
   for (const s of [-1, 1]) {
     const a: XY = [s * 53.3, -53.3], b: XY = [s < 0 ? -40.5 : 37.5, -64.3], l = Math.hypot(b[0] - a[0], b[1] - a[1]), t: XY = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
     const n: XY = s < 0 ? [t[1], -t[0]] : [-t[1], t[0]], f = new Fr(a, t, n, l) // n points out, to the tower
-    for (const g of [1, -1]) { f.rect(win, 0, l, 4.5, 33, 0.1 * g, g); f.rect(stone, 0, l, B, 4.5, 0.1 * g, g); f.rect(stone, 0, l, 33, RIDGE, 0, g) }
+    // The outer face stands right under the roof's edge, back to back with the inner one.
+    for (const [g, d] of [[1, 0], [-1, 0]]) { f.rect(win, 0, l, 4.5, 33, d, g); f.rect(stone, 0, l, B, 4.5, d, g); f.rect(stone, 0, l, 33, RIDGE, d, g) }
     if (detail) {
-      for (const g of [1, -1]) { for (let k = 1; k < 7; k++) f.rect(roof, (l * k) / 7 - 0.07, (l * k) / 7 + 0.07, 4.5, 33, 0.15 * g, g); for (let z = 7.6; z < 33; z += 3.2) f.rect(roof, 0, l, z - 0.08, z + 0.08, 0.15 * g, g) }
+      for (const [g, d] of [[1, 0.05], [-1, -0.05]]) { for (let k = 1; k < 7; k++) f.rect(roof, (l * k) / 7 - 0.07, (l * k) / 7 + 0.07, 4.5, 33, d, g); for (let z = 7.6; z < 33; z += 3.2) f.rect(roof, 0, l, z - 0.08, z + 0.08, d, g) }
       for (const u of [0.8, l - 0.8]) bar(white, f.at(u, B, -1.4), f.at(u, 33, -1.4), 1.1)
     }
     // the scoreboard hung in the corner
@@ -370,7 +371,7 @@ function build(detail: boolean) {
       f.rect(stone, N0, N1, 4.2, 4.7, -DP + 0.02)
       f.box(roof, N0 - 0.5, N1 + 0.5, 4.2, 4.65, -DP, 1.7, true)
       if (detail) {
-        for (const u of [N0 + 1.45, N0 + 2.9, N0 + 4.35]) f.rect(stone, u - 0.09, u + 0.09, g, NT, -DP + 0.06)
+        for (const u of [N0 + 1.45, N0 + 2.9, N0 + 4.35]) f.rect(stone, u - 0.09, u + 0.09, g, NT, -DP + 0.09)
         for (const z of TOPS.slice(1)) f.rect(roof, N0, N1, z - 2.6, z - 1.5, -DP + 0.05)
       }
       rows(f, 0.15, long ? f.L - 2.6 : f.L - 0.4, TOPS.slice(0, 1)); rows(f, 0.15, N0 - 0.7, TOPS.slice(1), 0.04, false)
@@ -388,6 +389,8 @@ function build(detail: boolean) {
       lid(f1, 0, L1, -W, 0, TOWER, stone); if (detail) lid(f2, W, L2, -W, 0, TOWER, stone); else f2.flat(roof, W, L2, -W, 0, TOWER)
       const o: XY = [c[0] - sx * 13.6, c[1] - sy * 13.6], R = 4.6, n = detail ? 10 : 6, pt = (k: number): XY => { const q = Math.PI * (-0.25 + (1.5 * k) / n) - Math.PI / 4; const u = Math.cos(q + Math.PI / 4), v = Math.sin(q + Math.PI / 4); return [o[0] - sx * R * u, o[1] - sy * R * v] }
       for (let k = 0; k < n; k++) { const [p, q] = [pt(k), pt(k + 1)], m: V3 = [(p[0] + q[0]) / 2 - o[0], (p[1] + q[1]) / 2 - o[1], 0]; face(win, [[...p, B], [...q, B], [...q, TOWER - 0.6], [...p, TOWER - 0.6]], m); face(white, [[...p, TOWER - 0.6], [...q, TOWER - 0.6], [...q, TOWER + 0.2], [...p, TOWER + 0.2]], m); face(roof, [[...p, TOWER + 0.2], [...q, TOWER + 0.2], [...o, TOWER + 0.2]], [0, 0, 1]) }
+      // the drum's roof and rim closed on the side of the wings
+      { const p = pt(n), q = pt(0), z = TOWER + 0.2; face(roof, [[...p, z], [...q, z], [...o, z]], [0, 0, 1]); face(white, [[...p, TOWER - 0.6], [...q, TOWER - 0.6], [...q, z], [...p, z]], [sx, sy, 0]) }
       // rooftop plant
       const hut = (x0: number, x1: number, y0: number, y1: number, h: number, p: Part) => { const f = new Fr([c[0] - sx * x0, c[1] - sy * y0], [-sx, 0], [0, sy], x1 - x0); f.box(p, 0, x1 - x0, TOWER - 0.6, TOWER + h, -(y1 - y0), 0); f.rect(p, 0, x1 - x0, TOWER - 0.6, TOWER + h, -(y1 - y0), -1) }
       hut(9.2, 14.6, 4.2, 9.2, 2, white); hut(24.6, 32, 5.4, 11, 2.3, white); hut(1, 11, 30.4, 34.1, 2.3, white)
@@ -426,13 +429,13 @@ function build(detail: boolean) {
     // west office
     office(NW, X(-38), X(-62.7), 13); lid(NW, X(-38), X(-62.7), -35.3, 0, 30.4, white); NW.rect(roof, X(-38), X(-62.7), 8, 30.4, -35.3, -1); NW.side(white, X(-62.7), -35.3, 0, 28, 30.4, 1)
     // the dark glazed links that close the gaps between the long stands and the offices
-    for (const k of [-1, 1]) { const f = new Fr([k * 41, 61.8], [k, 0], [0, 1], 23); f.flat(roof, 0, 23, 0, 3.7, 29.6); f.side(win, 0, 0, 3.7, B, 29.6, -1); f.side(win, 23, 0, 3.7, B, 29.6, 1) }
+    for (const k of [-1, 1]) { const f = new Fr([k * 41, 61.8], [k, 0], [0, 1], 23), d = k < 0 ? 4.55 : 3.7; f.flat(roof, 0, 23, 0, d, 29.6); f.side(win, 0, 0, d, B, 29.6, -1); f.side(win, 0, 0, d, B, 29.6, 1); f.side(win, 23, 0, d, B, 29.6, 1) }
     // the long middle block: darker, with pale glass panels
     const M0 = X(38), M1 = X(-36)
     NW.rect(win, M0, M1, 13, 31.2, 0); NW.rect(white, M0, M1, 31.2, 32.6)
     lid(NW, X(40), X(-38), -27.8, 0, 32.6, white)
     NW.side(roof, X(40), -27.8, 0, 30.4, 32.6, -1); NW.side(roof, X(-38), -27.8, 0, 30.4, 32.6, 1)
-    for (const [a, b] of [[X(40), X(37)], [X(-36), X(-38.6)]]) NW.box(roof, a, b, 13, 33.4, -1, 0.6)
+    for (const [a, b] of [[X(40), X(37)], [X(-36), X(-38.6)]]) { NW.box(roof, a, b, 13, 33.4, -1, 0.6); NW.rect(roof, a, b, 32, 33.4, -1, -1) }
     for (const z of detail ? [28.6, 25.4, 22, 18.7] : [25.4, 18.7]) NW.rect(white, M0 + 1, M1, z - 0.13, z + 0.13, 0.07)
     if (detail) { const n = 42; for (let k = 1; k < n; k++) { const u = M0 + ((M1 - M0) * k) / n; NW.rect(roof, u - (k % 2 ? 0.3 : 0.14), u + (k % 2 ? 0.3 : 0.14), 15.2, 31.2, 0.05) } }
     for (const [x0, x1, z0, z1] of [[10.5, 28, 25.5, 31.2], [-13, -2, 18.8, 25.3], [-26, -17, 22, 28.5]]) NW.rect(white, X(x1), X(x0), z0, z1, 0.1)
@@ -472,7 +475,7 @@ function build(detail: boolean) {
   // -------------------------------------------------- the moving roof parked over that end, and its arched trusses
   {
     const X0 = 49.5, X1 = 52.8, Y0 = YN, Y1 = 82.2, T = 38.5, q = 33.8
-    face(roof, [[-X0, Y0, T], [X0, Y0, T], [X0, Y1, T], [-X0, Y1, T]], [0, 0, 1])
+    face(roof, [[-X0, Y0 - 0.06, T], [X0, Y0 - 0.06, T], [X0, Y1, T], [-X0, Y1, T]], [0, 0, 1])
     face(roof, [[-X1, Y0, q], [X1, Y0, q], [X1, Y1, q], [-X1, Y1, q]], [0, 0, -1])
     face(white, [[-X1, Y0, q], [X1, Y0, q], [X0, Y0, T], [-X0, Y0, T]], [0, -1, 0])
     face(roof, [[-X1, Y1, 32], [X1, Y1, 32], [X1, Y1, q], [X0, Y1, T], [-X0, Y1, T], [-X1, Y1, q]], [0, 1, 0])
@@ -481,7 +484,7 @@ function build(detail: boolean) {
       face(white, [[s * X1, Y0, q], [s * X1, Y1, q], [s * X0, Y1, T], [s * X0, Y0, T]], [s, 0, 0.5])
       face(white, [[s * X1, 62.1, 30.4], [s * X1, Y1, 30.4], [s * X1, Y1, q], [s * X1, 62.1, q]], [s, 0, 0])
       face(win, [[s * 40, 65.6, 30.3], [s * X1, 65.6, 30.3], [s * X1, 65.6, q], [s * 40, 65.6, q]], [0, -1, 0]); face(win, [[s * 40, 65.6, 30.3], [s * 40, 73, 30.3], [s * 40, 73, q], [s * 40, 65.6, q]], [-s, 0, 0])
-      face(roof, [[s * X1, Y1, 30.4], [s * 47, Y1, 30.4], [s * 47, Y1, 33], [s * X1, Y1, 33]], [0, 1, 0])
+      face(roof, [[s * X1, Y1, 30.4], [s * 40, Y1, 30.4], [s * 40, Y1, 33], [s * X1, Y1, 33]], [0, 1, 0])
     }
     if (detail) { face(roof, [[-47.4, Y0 - 0.1, 33.8], [-47.1, Y0 - 0.1, 33.8], [-47.1, Y0 - 0.1, 37.7], [-47.4, Y0 - 0.1, 37.7]], [0, -1, 0]); face(roof, [[47.1, Y0 - 0.1, 33.8], [47.4, Y0 - 0.1, 33.8], [47.4, Y0 - 0.1, 37.7], [47.1, Y0 - 0.1, 37.7]], [0, -1, 0]) }
     // the glass slope between it and the west tower
