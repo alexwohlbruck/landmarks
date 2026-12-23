@@ -1,0 +1,23 @@
+{
+  "id": "copenhagen-black-diamond",
+  "name": "Royal Library (The Black Diamond)",
+  "model": "copenhagen-black-diamond",
+  "place": "copenhagen",
+  "lng": 12.5829518,
+  "lat": 55.6735521,
+  "bearing": 326.87,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1142174",
+  "replaces": [
+    "relation/19856927",
+    "relation/19856926",
+    "relation/18181484",
+    "way/1326107307",
+    "way/1326107308",
+    "way/1326107309",
+    "way/416721425",
+    "way/421170927",
+    "way/421170930"
+  ]
+}

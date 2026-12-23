@@ -1,0 +1,154 @@
+{
+  "id": "copenhagen-black-diamond",
+  "file": "models/copenhagen-black-diamond.glb",
+  "detail": "models/copenhagen-black-diamond.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-black-diamond.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "cultural-centre",
+    "contemporary",
+    "deconstructivist",
+    "waterfront"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Black Diamond, Copenhagen, 20220618 1531 7321",
+      "url": "https://commons.wikimedia.org/wiki/File:Black_Diamond,_Copenhagen,_20220618_1531_7321.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Christians Brygge - Black Diamond",
+      "url": "https://commons.wikimedia.org/wiki/File:Christians_Brygge_-_Black_Diamond.jpg",
+      "author": "Marco Zanferrari from Doha, Qatar",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen Diamanten IMG 5644",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Diamanten_IMG_5644.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen Diamanten IMG 5645",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Diamanten_IMG_5645.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "110914 SHL Black Diamond 00 (7000197966)",
+      "url": "https://commons.wikimedia.org/wiki/File:110914_SHL_Black_Diamond_00_(7000197966).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2014-04-19-Den er altså skæv (13946140215)",
+      "url": "https://commons.wikimedia.org/wiki/File:2014-04-19-Den_er_alts%C3%A5_sk%C3%A6v_(13946140215).jpg",
+      "author": "Ole Palnatoke Andersen",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "20210927 Den Sorte Diamant Kobenhavn 02 (51527278563)",
+      "url": "https://commons.wikimedia.org/wiki/File:20210927_Den_Sorte_Diamant_Kobenhavn_02_(51527278563).jpg",
+      "author": "Johan Wessman / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "A Winter Sunset on the Black Diamond (46102760255)",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Winter_Sunset_on_the_Black_Diamond_(46102760255).jpg",
+      "author": "Drouyn Cambridge",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Black Diamond (Royal Danish Library)",
+      "url": "https://commons.wikimedia.org/wiki/File:Black_Diamond_(Royal_Danish_Library).jpg",
+      "author": "OleNeitzel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Black Diamond Copenhagen 2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Black_Diamond_Copenhagen_2013.jpg",
+      "author": "Aram Zucker-Scharff from Fairfax, VA, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen 2016-11-13 (31186159101)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2016-11-13_(31186159101).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Danemark, Copenhague, Den Sorte Diamant (le Diamant noir), l'extension de la Bibliothèque royale, posée sur le bord de l'Inderhavnen, achevée en 1999 (33207957976)",
+      "url": "https://commons.wikimedia.org/wiki/File:Danemark,_Copenhague,_Den_Sorte_Diamant_(le_Diamant_noir),_l%27extension_de_la_Biblioth%C3%A8que_royale,_pos%C3%A9e_sur_le_bord_de_l%27Inderhavnen,_achev%C3%A9e_en_1999_(33207957976).jpg",
+      "author": "Marie Thérèse Hébert &amp; Jean Robert Thibault fr",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "20210812 Bibliotekshaven Live Det Kgl Bibliotek Kobenhavn 23 (51381111377)",
+      "url": "https://commons.wikimedia.org/wiki/File:20210812_Bibliotekshaven_Live_Det_Kgl_Bibliotek_Kobenhavn_23_(51381111377).jpg",
+      "author": "Johan Wessman / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Christians Brygge 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Christians_Brygge_2.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Den Sorte Diamant 7",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Sorte_Diamant_7.jpg",
+      "author": "No machine-readable author provided. Thue assumed ",
+      "license": "Public domain"
+    },
+    {
+      "title": "Det Kongelige Bibliotek, 1906",
+      "url": "https://commons.wikimedia.org/wiki/File:Det_Kongelige_Bibliotek,_1906.jpg",
+      "author": "Peter Elfelt",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Royal Library, Slotsholmen, 1909",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Library,_Slotsholmen,_1909.jpg",
+      "author": "Peter Elfelt",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Biblioteca Real Danesa 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Biblioteca_Real_Danesa_09.jpg",
+      "author": "Alberto-g-rovi",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Det Kongelige Bibliotek",
+      "url": "https://commons.wikimedia.org/wiki/File:Det_Kongelige_Bibliotek.jpg",
+      "author": "Arne List",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen City",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_City.JPG",
+      "author": "Thue C. Leibrandt",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}
