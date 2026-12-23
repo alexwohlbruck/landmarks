@@ -56,7 +56,13 @@ function build(detail: boolean) {
 
   const [S, E, N, W] = rectRing(-HX, -HY, HX, HY).map((a, i, r) => new Wall(a, r[(i + 1) % 4]))
   const sides: [Wall, number, Open[]][] = [[S, BX, SOUTH], [E, BY, EAST], [N, BX, NORTH], [W, BY, WEST]]
-  const jw = detail ? 0.07 : 0.12
+  const jw = detail ? 0.07 : 0.12, jd = 0.065
+  /** The rear of something standing in the see-through storey, which shows from across the roof. */
+  const rear = (w: Wall, u0: number, u1: number, z0: number, z1: number, d: number) => face(dark, [w.at(u0, z0, d), w.at(u1, z0, d), w.at(u1, z1, d), w.at(u0, z1, d)], [-w.n[0], -w.n[1], 0])
+  /** The rear of a pier, seen through the open corner. */
+  const back = (w: Wall, u0: number, u1: number, z0: number, z1: number, d: number) => face(pale, [w.at(u0, z0, d), w.at(u1, z0, d), w.at(u1, z1, d), w.at(u0, z1, d)], [-w.n[0], -w.n[1], 0])
+  /** A member of the frame, closed on all four long sides. */
+  const post = (w: Wall, u0: number, u1: number, z0: number, z1: number, d0: number, d1: number) => { w.box(dark, u0, u1, z0, z1, d0, d1); rear(w, u0, u1, z0, z1, d0) }
 
   for (const [w, bay, opens] of sides) {
     const n = Math.round(w.L / bay)
@@ -71,20 +77,22 @@ function build(detail: boolean) {
     // Joints between the screens.
     for (const z of [J1, J2]) {
       const cut = opens.filter((q) => q.z0 < z - 0.2 && q.top > z + 0.2)
-      if (!cut.length) w.rect(dark, 0, w.L, z - jw, z + jw, 0.05)
+      if (!cut.length) w.rect(dark, 0, w.L, z - jw, z + jw, jd)
     }
-    if (detail) { let u = 0; for (const q of [...opens.filter((q) => q.z0 === P && !q.gate).sort((a, b) => a.a - b.a).map((q) => [q.a, q.b]), [n, n]]) { if (q[0] * bay > u + 0.1) { const z = w === W ? P + 2.5 : J0; w.rect(dark, u, q[0] * bay, z - jw, z + jw, 0.05) } u = q[1] * bay } }
+    rear(w, 0, w.L, J2, J2 + jw, jd)
+    if (detail) { let u = 0; for (const q of [...opens.filter((q) => q.z0 === P && !q.gate).sort((a, b) => a.a - b.a).map((q) => [q.a, q.b]), [n, n]]) { if (q[0] * bay > u + 0.1) { const z = w === W ? P + 2.5 : J0; w.rect(dark, u, q[0] * bay, z - jw, z + jw, jd) } u = q[1] * bay } }
     for (let i = 1; i < n; i++) {
       if (!detail && i % 2) continue
       const u = i * bay
       let z = P
-      for (const q of [...opens.filter((q) => q.a < i && q.b > i).sort((a, b) => a.z0 - b.z0).map((q) => [q.z0, q.top]), [H, H]]) { if (q[0] > z + 0.1) w.rect(dark, u - jw, u + jw, z, q[0], 0.05); z = q[1] }
+      for (const q of [...opens.filter((q) => q.a < i && q.b > i).sort((a, b) => a.z0 - b.z0).map((q) => [q.z0, q.top]), [H, H]]) { if (q[0] > z + 0.1) w.rect(dark, u - jw, u + jw, z, q[0], jd); z = q[1] }
+      rear(w, u - jw, u + jw, J2, H, jd)
     }
-    w.rect(dark, 0, w.L, H - 0.35, H, 0.06)
+    w.rect(dark, 0, w.L, H - 0.35, H, 0.07); rear(w, 0, w.L, H - 0.35, H, 0.07)
 
     // Openings: posts and glass or the offices' concrete wall, set back behind the screen, and the raised blinds.
     for (const q of opens) {
-      const u0 = q.a * bay, u1 = q.b * bay, D = q.gate ? 1 : 2, wrap0 = u0 < 0.1, wrap1 = u1 > w.L - 0.1
+      const u0 = q.a * bay, u1 = q.b * bay, D = q.gate ? 1 : 2, wrap0 = u0 < 0.1, wrap1 = u1 > w.L - 0.1 && w !== E // the north side is closed at that corner
       const a = wrap0 ? D : u0, b = wrap1 ? w.L - D : u1
       w.rect(q.back === 'glass' ? win : pale, a, b, q.z0, q.top, -D)
       for (const [z, d] of [[q.z0, 1], [q.z1, -1]]) face(pale, [w.at(u0, z, 0), w.at(u1, z, 0), w.at(b, z, -D), w.at(a, z, -D)], [0, 0, d])
@@ -92,14 +100,14 @@ function build(detail: boolean) {
       if (!wrap1) face(dark, [w.at(u1, q.z0, 0), w.at(u1, q.z1, 0), w.at(u1, q.z1, -D), w.at(u1, q.z0, -D)], [-w.t[0], -w.t[1], 0])
       // the blind, rolled up
       if (detail) { w.rect(screen, u0, u1, q.z1 + 0.35, q.top + 0.08, 0.03); w.solid(dark, [[u0, q.z1 - 0.05], [u1, q.z1 - 0.05], [u1, q.z1 + 0.35], [u0, q.z1 + 0.35]], 0, 0.22) }
-      else w.rect(dark, u0, u1, q.z1, q.top + 0.08, 0.04)
+      else w.rect(dark, u0, u1, q.z1, q.top + 0.08, 0.06)
       if (q.gate) { w.rect(win, u0 + bay * 0.4, u0 + bay * 0.8, q.z0, q.z1 - 0.1, -D + 0.05); continue }
       const lo = Math.ceil(q.a - 0.01), hi = Math.floor(q.b + 0.01)
       for (let i = lo; i <= hi; i++) {
         if (!detail && (i - lo) % 2) continue
-        const c = Math.min(Math.max(i * bay, u0 + 0.18), u1 - 0.18), r = detail ? 0.17 : 0.25
-        if ((i === 0 && wrap0) || (i === n && wrap1)) { if (i === n) w.box(pale, w.L - 0.5, w.L, q.z0, q.z1, -0.5, -0.02); continue }
-        w.box(pale, c - r, c + r, q.z0, q.z1, -0.4, -0.02)
+        const r = detail ? 0.17 : 0.25, c = Math.min(Math.max(i * bay, u0 + 0.18), u1 - (u1 > w.L - 0.1 ? r + 0.06 : 0.18))
+        if ((i === 0 && wrap0) || (i === n && wrap1)) { if (i === n) { w.box(pale, w.L - 0.5, w.L, q.z0, q.z1, -0.5, -0.02); back(w, w.L - 0.5, w.L, q.z0, q.z1, -0.5) } continue }
+        w.box(pale, c - r, c + r, q.z0, q.z1, -0.4, -0.02); back(w, c - r, c + r, q.z0, q.z1, -0.4)
         if (detail && q.back === 'glass' && i > lo && i < hi) w.box(pale, c + bay * 0.42, c + bay * 0.42 + 0.28, q.z0, q.z1, -D, -D + 0.3)
       }
       if (q.back === 'wall') { // the offices' upright windows, irregularly set
@@ -118,12 +126,12 @@ function build(detail: boolean) {
 
     // The frame seen through the top storey: a ladder of posts 2.3 m deep.
     const IN = -2.3, r = detail ? 0.16 : 0.24, top = H - 0.5
-    w.box(dark, 2.3, w.L - 2.3, top - 0.4, top, IN - 0.2, IN + 0.2)
-    if (detail) w.box(dark, 2.3, w.L - 2.3, J2 - 0.2, J2 + 0.2, IN - 0.15, IN + 0.15)
+    post(w, 2.3, w.L - 2.3, top - 0.4, top, IN - 0.2, IN + 0.2)
+    if (detail) post(w, 2.3, w.L - 2.3, J2 - 0.2, J2 + 0.2, IN - 0.15, IN + 0.15)
     for (let i = 1; i < n; i++) {
       const u = i * bay, pair = i % 2 === 1
-      if (detail || pair) w.box(dark, u - r, u + r, J2 - 1, top, -0.45, -0.12)
-      if (pair) w.box(dark, u - r, u + r, J2 - 6, top, IN - 0.16, IN + 0.16)
+      if (detail || pair) post(w, u - r, u + r, J2 - 1, top, -0.45, -0.12)
+      if (pair) post(w, u - r, u + r, J2 - 6, top, IN - 0.16, IN + 0.16)
       if (detail) { w.box(dark, u - 0.1, u + 0.1, top - 0.35, top, IN, -0.2); if (pair) for (const z of [J2 + 5, J2 + 10]) w.box(dark, u - 0.1, u + 0.1, z - 0.15, z + 0.15, IN, -0.2) }
     }
   }
@@ -136,12 +144,13 @@ function build(detail: boolean) {
   }
 
   // Roof decks inside the screen, and the office block's lower one at the north end.
-  const D0 = J2 - 0.5, D1 = P + 21.9, step = 23
-  flat(pale, -HX + 0.05, HX - 0.05, -HY + 0.05, step, D0)
-  flat(pale, -HX + 0.05, HX - 0.05, step, HY - 0.05, D1)
-  face(pale, [[-HX + 0.05, step, D1], [HX - 0.05, step, D1], [HX - 0.05, step, D0], [-HX + 0.05, step, D0]], [0, 1, 0])
-  for (const [w, a, b] of [[E, HY + step, 2 * HY], [N, 0, 2 * HX], [W, 0, HY - step]] as [Wall, number, number][]) // the screen's inner face over the lower deck
-    face(screen, [w.at(a, D1, -0.06), w.at(b, D1, -0.06), w.at(b, J2, -0.06), w.at(a, J2, -0.06)], [-w.n[0], -w.n[1], 0])
+  const D0 = J2 - 0.5, D1 = P + 22, step = 23
+  flat(pale, -HX, HX, -HY, step, D0)
+  flat(pale, -HX, HX, step, HY, D1)
+  face(pale, [[-HX, step, D1], [HX, step, D1], [HX, step, D0], [-HX, step, D0]], [0, 1, 0])
+  // The screen's inner face over the decks.
+  for (const [w, a, b, z] of [[E, HY + step, 2 * HY, D1], [N, 0, 2 * HX, D1], [W, 0, HY - step, D1], [E, 0, HY + step, D0], [S, 0, 2 * HX, D0], [W, HY - step, 2 * HY, D0]] as [Wall, number, number, number][])
+    face(screen, [w.at(a, z), w.at(b, z), w.at(b, J2), w.at(a, J2)], [-w.n[0], -w.n[1], 0])
 
   // The concert hall: overlapping upright scales round a flat crown.
   const pts = SHELL, m = pts.length, base = D1 - 0.5
@@ -159,19 +168,22 @@ function build(detail: boolean) {
     face(hall, [[...Ai, ca], [...Bi, cb], [...Bi, t], [...Ai, t]], [a[1] - b[1], b[0] - a[0], 0])
     face(hall, [[...Ai, ca], [...Bi, cb], [c[0], c[1], P + 40.2]], [0, 0, 1])
     // The step to the scale before.
-    const pz = pts[(i + m - 1) % m][2] + P, s = Math.sign(t - pz)
-    face(hall, [[...push(a, -1.5), base], [...A0, base], [...A1, t], [...push(a, detail ? -0.3 : 0), Math.min(t, pz)]], [a[0] - b[0], a[1] - b[1], 0])
-    face(hall, [[...A1, t], [...Ai, t], [...Ai, pz], [...A1, pz]], [(a[0] - b[0]) * s, (a[1] - b[1]) * s, 0])
+    const pz = pts[(i + m - 1) % m][2] + P, s = Math.sign(t - pz), lo = Math.min(t, pz), e1 = detail ? -0.3 : 0
+    // where the neighbour's leaning edge stands at the lower of the two tops
+    const E: V3 = [...push(a, -1.5 + ((e1 + 1.5) * (lo - base)) / (pz - base)), lo], Et: V3 = s > 0 ? [...A1, t] : [...push(a, e1), pz]
+    face(hall, [[...push(a, -1.5), base], [...A0, base], [...A1, t], E], [a[0] - b[0], a[1] - b[1], 0])
+    face(hall, [E, Et, [...Ai, Math.max(t, pz)], [...Ai, lo]], [(a[0] - b[0]) * s, (a[1] - b[1]) * s, 0])
   })
 
   // The fabric awning over the entrance, tilted out from the south side.
   {
-    const a = 7 * BX, b = 12 * BX - 0.3, zi = J0, zo = P + 3.3, zb = P + 2.2, d = 2.7
+    const a = 7 * BX - 0.04, b = 12 * BX - 0.3, zi = J0, zo = P + 3.3, zb = P + 2.2, d = 2.7
     face(screen, [S.at(a, zi, 0.05), S.at(b, zi, 0.05), S.at(b, zo, d), S.at(a, zo, d)], [0, -0.3, 1])
     face(screen, [S.at(a, zb, 0.05), S.at(b, zb, 0.05), S.at(b, zo - 0.12, d), S.at(a, zo - 0.12, d)], [0, -0.5, -1])
+    face(screen, [S.at(a, zb, 0.05), S.at(b, zb, 0.05), S.at(b, zi, 0.05), S.at(a, zi, 0.05)], [0, 1, 0])
     S.rect(pale, a, b, zo - 0.14, zo + 0.06, d + 0.02)
     for (const u of [a, b]) face(screen, [S.at(u, zi, 0.05), S.at(u, zb, 0.05), S.at(u, zo - 0.12, d), S.at(u, zo, d)], [u === a ? -1 : 1, 0, 0])
-    if (detail) for (let i = 8; i < 12; i++) { const u = i * BX; face(dark, [S.at(u - 0.06, zb, 0.02), S.at(u + 0.06, zb, 0.02), S.at(u + 0.06, zo - 0.16, d), S.at(u - 0.06, zo - 0.16, d)], [0, -0.5, -1]) }
+    if (detail) for (let i = 8; i < 12; i++) { const u = i * BX; face(dark, [S.at(u - 0.06, zb - 0.04, 0.05), S.at(u + 0.06, zb - 0.04, 0.05), S.at(u + 0.06, zo - 0.16, d), S.at(u - 0.06, zo - 0.16, d)], [0, -0.5, -1]) }
     // The doors: three glazed pairs with pale frames.
     for (const i of [9.25, 10.25, 11.15]) {
       const u = i * BX
