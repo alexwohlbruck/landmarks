@@ -19,8 +19,8 @@
  * Simplified: the weathering, drawn as darker corners and columns towards the
  * garden and the sides, where single stones are blackened in reality.
  * Left out: the faint frieze inscription, rainwater pipes, lamps, banners, the
- * court's garden and furniture. The windows stay dark at night, as in the dusk
- * photo used here; no floodlighting is documented.
+ * court's garden and furniture. No night photo was found: the windows glow, as
+ * STYLE.md has it for facade windows; no floodlighting is documented.
  *
  *   bun generators/dresden-japanisches-palais.ts
  */
@@ -481,7 +481,7 @@ if (import.meta.main) {
       { part: m.D, material: finish('sandstone-black', 0x6f665a) },
       { part: m.P, material: finish('patina', 0x9cbaa6) },
       { part: m.C, material: finish('copper-grey', 0x8a9079) },
-      { part: m.G, material: { ...PALETTE.window, name: 'glass' } },
+      { part: m.G, material: PALETTE.window },
     ])
   }
 }
