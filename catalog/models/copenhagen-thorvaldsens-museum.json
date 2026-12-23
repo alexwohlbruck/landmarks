@@ -1,0 +1,108 @@
+{
+  "id": "copenhagen-thorvaldsens-museum",
+  "file": "models/copenhagen-thorvaldsens-museum.glb",
+  "detail": "models/copenhagen-thorvaldsens-museum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-thorvaldsens-museum.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "description": "Thorvaldsens Museum in Copenhagen, completed in 1848: ochre walls with white eared window frames, five tall tapering portals under a bronze quadriga, a painted frieze round the outer walls and a painted courtyard with the sculptor's grave.",
+  "tags": [
+    "museum",
+    "art-museum",
+    "sculpture",
+    "neoclassical",
+    "frieze",
+    "quadriga"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Thorvaldsens Museum back 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thorvaldsens_Museum_back_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Thoraldsens Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thoraldsens_Museum.jpg",
+      "author": "Mahlum",
+      "license": "Public domain"
+    },
+    {
+      "title": "Facade af Thorvaldens Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_af_Thorvaldens_Museum.jpg",
+      "author": "Villy Fink Isaksen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Murfrisen mod kanalen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Murfrisen_mod_kanalen.jpg",
+      "author": "Villy Fink Isaksen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "M.g. bindesbøll, thorvaldsens museum, copenhagen,1839-1847 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M.g._bindesb%C3%B8ll,_thorvaldsens_museum,_copenhagen,1839-1847_2.jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "CENTRAL COURT, THORVALDSEN MUSEUM, COPENHAGEN.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:CENTRAL_COURT,_THORVALDSEN_MUSEUM,_COPENHAGEN.jpg",
+      "author": "JERRYE & ROY KLOTZ MD",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Museo Thorvaldsen, cortile 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museo_Thorvaldsen,_cortile_01.jpg",
+      "author": "Francesco Bini",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "City Circle Line being built - Gammel Strand.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Circle_Line_being_built_-_Gammel_Strand.jpg",
+      "author": "Dragør Luftfoto ( http://www.dragoerluftfoto.dk/ )",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Thorvaldsens Museum back.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thorvaldsens_Museum_back.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Danemark, Copenhague, le Musée Thorvaldsens (33035772742).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Danemark,_Copenhague,_le_Mus%C3%A9e_Thorvaldsens_(33035772742).jpg",
+      "author": "Marie Thérèse Hébert & Jean Robert Thibault fr",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Kopenhagen (DK), Thorvaldsens-Museum -- 2017 -- 1482.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Thorvaldsens-Museum_--_2017_--_1482.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Quadriga Thorvaldsen Museum.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Quadriga_Thorvaldsen_Museum.JPG",
+      "author": "Orf3us",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
