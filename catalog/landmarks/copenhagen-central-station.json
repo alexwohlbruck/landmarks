@@ -1,0 +1,18 @@
+{
+  "id": "copenhagen-central-station",
+  "name": "Copenhagen Central Station",
+  "model": "copenhagen-central-station",
+  "place": "copenhagen",
+  "lng": 12.564979,
+  "lat": 55.672762,
+  "bearing": 328.93,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/91260821",
+    "way/25678722",
+    "way/91275428",
+    "way/653186048"
+  ],
+  "wikidata": "Q1495052"
+}

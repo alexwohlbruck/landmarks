@@ -1,0 +1,178 @@
+{
+  "id": "copenhagen-central-station",
+  "file": "models/copenhagen-central-station.glb",
+  "detail": "models/copenhagen-central-station.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-central-station.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "national-romantic",
+    "heinrich-wenck",
+    "brick",
+    "train-shed"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "202110 Hovedbanegården Copenhagen 50A8672 (51618207968)",
+      "url": "https://commons.wikimedia.org/wiki/File:202110_Hovedbaneg%C3%A5rden_Copenhagen_50A8672_(51618207968).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen Central Station 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_2.jpg",
+      "author": "European Commission",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "København H 3",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_H_3.JPG",
+      "author": "Thue C. Leibrandt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen Central Station birdseye view SE 2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_birdseye_view_SE_2015.jpg",
+      "author": "Philaweb",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Banegården i Kbh",
+      "url": "https://commons.wikimedia.org/wiki/File:Baneg%C3%A5rden_i_Kbh.jpg",
+      "author": "Orf3us",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "København Station (5707074532)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_Station_(5707074532).jpg",
+      "author": "Hugh Llewelyn",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen Central Station - main entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_-_main_entrance.jpg",
+      "author": "Blake Handley",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen Central Station (Bernstorffgade)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_(Bernstorffgade).jpg",
+      "author": "Marco Zanferrari from Doha, Qatar",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen Central Station - Bernstorffsgade",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_-_Bernstorffsgade.jpg",
+      "author": "Blake Handley from Victoria, Canada",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen Central Station - northern side wing",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_-_northern_side_wing.jpg",
+      "author": "Ramblersen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen Central Station - northern side wing, west side",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_-_northern_side_wing,_west_side.jpg",
+      "author": "Ramblersen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen Central Station - southern side wing",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_-_southern_side_wing.jpg",
+      "author": "Ramblersen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen Central Station - northern side wing extension",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Central_Station_-_northern_side_wing_extension.jpg",
+      "author": "Ramblersen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estacion central de Copenhague 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Estacion_central_de_Copenhague_01.jpg",
+      "author": "Alberto-g-rovi",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estacion central de Copenhague 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Estacion_central_de_Copenhague_03.jpg",
+      "author": "Alberto-g-rovi",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estacion central de Copenhague 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Estacion_central_de_Copenhague_05.jpg",
+      "author": "Alberto-g-rovi",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Istedgade - Copenhagen Central Station",
+      "url": "https://commons.wikimedia.org/wiki/File:Istedgade_-_Copenhagen_Central_Station.jpg",
+      "author": "Doug Kerr from Albany, NY, United States",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Københavns Hovedbanegård fra Reventlowsgade",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavns_Hovedbaneg%C3%A5rd_fra_Reventlowsgade.jpg",
+      "author": "User:Nillerdk",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Reventlowsgade 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Reventlowsgade_07.jpg",
+      "author": "Ramblersen2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Reventlowsgade 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Reventlowsgade_08.jpg",
+      "author": "Ramblersen2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Volvo 8500 n°1031 Movia, Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Volvo_8500_n%C2%B01031_Movia,_Copenhagen.jpg",
+      "author": "Kevin.B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kulturnatten 2023 - Udsigt fra Postbyen 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturnatten_2023_-_Udsigt_fra_Postbyen_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koebenhavns Hovedbanegaard",
+      "url": "https://commons.wikimedia.org/wiki/File:Koebenhavns_Hovedbanegaard.JPG",
+      "author": "Pejft",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Night-koebenhavn",
+      "url": "https://commons.wikimedia.org/wiki/File:Night-koebenhavn.jpg",
+      "author": "en:user:Rdo-ksj",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}
