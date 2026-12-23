@@ -12,7 +12,7 @@
  * Frame: x east, y north, z up, metres, about the middle of the section's
  * bounding box (13.26, 53.558664), bearing 0. The tables are in metres east
  * and north of 53.5570, 13.2605, and `origin` is the anchor in them; the kit
- * (walls, houses, stones) comes from neubrandenburg-stadtmauer-ost.ts, whose
+ * (walls, houses) comes from neubrandenburg-stadtmauer-ost.ts, whose
  * header explains it. The wall runs clockwise round the town, so the field is
  * on its left; a house's `north` gable is the one the wall arrives at and
  * `south` the one it leaves by, whatever the compass says.
@@ -76,18 +76,14 @@
  * and the DOM1 show a path through the gap. At the Treptower Tor the short
  * jamb of the open gateway ends just inside the tower's battered face.
  *
- * Detail model: the fieldstones as packed, flat, irregular cushions in the
- * wall's own colour, about three times their real size, on the whole lane
- * side, on the bastions and on the field side of the first 35 m, beside the
- * Fangelturm and from there to x -15. The rest of the field side is left
- * plain to keep the file small, though it is fieldstone too and a footpath
- * runs along the moat below it. Also the tower's frieze, the tracery of the
- * gable, glazing bars, every rail, laps in the tile. Left out: street lamps on
- * the wall, gutters, signs, the roof lights of house 22, the low brick door
- * blocked up at the tower's foot.
+ * The fieldstone is a plain face in both models (see the eastern section).
+ * Detail model: the tower's frieze, the tracery of the gable, glazing bars,
+ * every rail, laps in the tile. Left out: street lamps on the wall, gutters,
+ * signs, the roof lights of house 22, the low brick door blocked up at the
+ * tower's foot.
  */
 import type { V3 } from './mesh'
-import { boulders, level, portal, save, type Face, type House, type Kit, type Mat, type Node, type Section, type XY } from './neubrandenburg-stadtmauer-ost'
+import { level, portal, save, type Face, type House, type Kit, type Mat, type Node, type Section, type XY } from './neubrandenburg-stadtmauer-ost'
 
 /** The pedestrian gateway beside the Treptower Tor, and the high one under the stepped gable beside the Fangelturm. */
 const TREPTOWER: [Node, Node] = [[-358.6, 5.75, 17.01, 5.5, 0.6, 17.01, 17.0], [-358.6, 7.75, 16.99, 5.5, 0.6, 16.99, 17.0]]
@@ -136,7 +132,7 @@ const RUNS: Node[][] = [
 
 const HOUSES: House[] = [
   { // "Neubrandenburg, Wiekhaus.jpg", from the lane to the south of it
-    way: 495069500, c: [-344.56, 109.28], dir: [3.1, 8.2], ground: 16.98, L: 8.2, vi: -1.9, vo: 3.8, fall: 0.3,
+    way: 495069500, c: [-344.56, 109.28], dir: [3.1, 8.2], ground: 16.98, L: 8.2, vi: -1.9, vo: 3.8,
     jetty: 2.6, base: 3.4, eave: 7.2, eaveLane: 6.3, ridgeAt: 1.3, ridge: 10.4, rails: [3.55, 5.0, 7.9, 9.1],
     lane: { posts: [-4.1, -1.9, 1.9, 4.1], windows: [[-0.9, 3.75, 1.15, 1.1, 2], [0.95, 3.75, 1.15, 1.1, 2]] },
     field: { posts: [-4.1, -1.4, 1.4, 4.1], braces: [[3.85, 3.6, 2.8, 6.9], [-3.85, 3.6, -2.8, 6.9]], windows: [[0, 4.6, 1.0, 0.9, 2]] },
@@ -144,7 +140,7 @@ const HOUSES: House[] = [
     shop: { u0: -2.6, u1: 2.6, door: 1.5, windows: [[-0.9, 1.3, 1.1, 0.95]] }, mason: { side: 'north', from: -0.65 },
   },
   { // 2. Ringstraße 21
-    way: 480832499, c: [-335.68, 132.85], dir: [4.9, 8.6], ground: 17.12, L: 9.6, vi: -1.6, vo: 5.2, fall: 0.8,
+    way: 480832499, c: [-335.68, 132.85], dir: [4.9, 8.6], ground: 17.12, L: 9.6, vi: -1.6, vo: 5.2,
     jetty: 2.7, base: 3.9, eave: 7.2, ridge: 11.4, rails: [4.7, 5.5, 8.5, 9.8],
     lane: { posts: [-4.8, -3.2, -1.6, 0, 1.6, 3.2, 4.8], windows: [[-2.4, 3.3, 0.8, 1.1], [0.8, 3.3, 0.8, 1.1], [-2.4, 5.7, 0.8, 1.0], [0.8, 5.7, 0.8, 1.0]] },
     field: { posts: [-4.8, -1.6, 1.6, 4.8], braces: [[4.55, 4.1, 3.4, 6.9], [-4.55, 4.1, -3.4, 6.9]], windows: [[0, 5.1, 1.0, 0.9, 2]] },
@@ -152,7 +148,7 @@ const HOUSES: House[] = [
     shop: { u0: -2.8, u1: 2.8, door: 0.4, windows: [[-1.5, 1.3, 0.7, 0.95]] },
   },
   { // 2. Ringstraße 18
-    way: 480831957, c: [-270.63, 209.22], dir: [5.5, 5.2], ground: 16.7, L: 7.2, vi: -1.4, vo: 4.2, fall: 0.3,
+    way: 480831957, c: [-270.63, 209.22], dir: [5.5, 5.2], ground: 16.7, L: 7.2, vi: -1.4, vo: 4.2,
     jetty: 2.6, base: 3.8, eave: 7.1, ridge: 11.2, rails: [4.6, 5.4, 8.3, 9.5],
     lane: { posts: [-3.6, -2.0, -0.7, 0.7, 2.0, 3.6], windows: [[-1.35, 3.2, 0.7, 1.05], [1.35, 3.2, 0.7, 1.05], [-1.35, 5.6, 0.7, 1.0], [1.35, 5.6, 0.7, 1.0]] },
     field: { posts: [-3.6, -1.3, 1.3, 3.6], braces: [[3.35, 4.0, 2.4, 6.8], [-3.35, 4.0, -2.4, 6.8]], windows: [[0, 5.0, 1.0, 0.9, 2]] },
@@ -160,7 +156,7 @@ const HOUSES: House[] = [
     shop: { u0: -2.5, u1: 2.5, door: -0.3, windows: [[1.45, 1.3, 0.65, 0.95]] },
   },
   { // "Die Neubrandenburger Stadtmauer mit Wiekhäusern und Fangelturm.jpg", the near house
-    way: 542482148, c: [-208.92, 257.82], dir: [7.5, 4.8], ground: 17.5, L: 8.4, vi: -1.56, vo: 4.7, fall: 1.5,
+    way: 542482148, c: [-208.92, 257.82], dir: [7.5, 4.8], ground: 17.5, L: 8.4, vi: -1.56, vo: 4.7,
     jetty: 2.75, base: 4.0, eave: 7.5, ridge: 11.2, rails: [5.75, 8.8],
     lane: { posts: [-4.2, -2.8, -1.4, 0, 1.4, 2.8, 4.2], windows: [[-2.1, 3.5, 0.75, 1.1], [0.7, 3.5, 0.75, 1.1], [-2.1, 6.0, 0.75, 1.0], [0.7, 6.0, 0.75, 1.0]] },
     field: { posts: [-4.2, -1.4, 1.4, 4.2], braces: [[3.95, 4.2, 2.9, 7.2], [-3.95, 4.2, -2.9, 7.2]], windows: [[0, 5.3, 1.0, 0.9, 2]] },
@@ -168,7 +164,7 @@ const HOUSES: House[] = [
     shop: { u0: -2.6, u1: 2.6, door: -1.4, windows: [[0.4, 1.35, 0.7, 0.95], [1.7, 1.35, 0.7, 0.95]] },
   },
   { // Bundesarchiv 183-1984-1228-020, the near house; 183-1986-0521-010, the first
-    way: 542482150, c: [-179.78, 276.23], dir: [6.7, 4.3], ground: 17.54, L: 7.4, vi: -1.5, vo: 3.9, fall: 1.5,
+    way: 542482150, c: [-179.78, 276.23], dir: [6.7, 4.3], ground: 17.54, L: 7.4, vi: -1.5, vo: 3.9,
     jetty: 2.5, base: 3.2, eave: 5.35, ridge: 8.95, rails: [3.5, 6.1, 7.3],
     lane: { posts: [-3.7, -2.2, -1.4, -0.6, 0.6, 1.8, 3.7], braces: [[3.45, 2.8, 2.9, 5.0]], windows: [[-2.95, 3.65, 0.85, 1.1, 2], [1.2, 3.75, 0.7, 0.95]] },
     field: { posts: [-3.7, -1.3, 1.3, 3.7], braces: [[3.45, 3.4, 2.5, 5.0], [-3.45, 3.4, -2.5, 5.0]], windows: [[0, 4.0, 1.0, 0.8, 2]] },
@@ -177,7 +173,7 @@ const HOUSES: House[] = [
     arch: { side: 'north', off: 0.95 },
   },
   { // 183-1986-0521-010, the second house
-    way: 542482151, c: [-150.74, 294.56], dir: [6.7, 4.1], ground: 17.44, L: 7.2, vi: -1.5, vo: 3.8, fall: 1.4,
+    way: 542482151, c: [-150.74, 294.56], dir: [6.7, 4.1], ground: 17.44, L: 7.2, vi: -1.5, vo: 3.8,
     jetty: 2.6, base: 3.3, eave: 5.6, ridge: 9.7, rails: [3.75, 6.8, 8.1],
     lane: { posts: [-3.6, -2.4, 0.3, 1.5, 3.6], braces: [[3.35, 2.9, 2.6, 5.3]], windows: [[-1.05, 3.95, 2.1, 1.15, 3]] },
     field: { posts: [-3.6, -1.2, 1.2, 3.6], braces: [[3.35, 3.5, 2.4, 5.3], [-3.35, 3.5, -2.4, 5.3]], windows: [[0, 4.2, 1.0, 0.8, 2]] },
@@ -185,7 +181,7 @@ const HOUSES: House[] = [
     shop: { u0: -2.5, u1: 2.5, door: -0.6, windows: [[1.2, 1.35, 0.75, 0.95]] },
   },
   { // 183-1986-0521-010, the third house
-    way: 267092454, c: [-123.19, 311.46], dir: [6.2, 3.7], ground: 17.26, L: 6.7, vi: -1.55, vo: 3.7, fall: 1.4,
+    way: 267092454, c: [-123.19, 311.46], dir: [6.2, 3.7], ground: 17.26, L: 6.7, vi: -1.55, vo: 3.7,
     jetty: 2.7, base: 4.0, eave: 7.8, ridge: 11.8, rails: [4.9, 5.6, 9.0, 10.3],
     lane: { posts: [-3.35, -2.0, -0.7, 0.7, 2.0, 3.35], windows: [[-1.35, 3.35, 0.7, 1.15], [1.35, 3.35, 0.7, 1.15], [-1.35, 5.95, 0.7, 1.15], [1.35, 5.95, 0.7, 1.15]] },
     field: { posts: [-3.35, -1.2, 1.2, 3.35], braces: [[3.1, 4.2, 2.2, 7.5], [-3.1, 4.2, -2.2, 7.5]], windows: [[0, 5.4, 1.0, 0.9, 2]] },
@@ -193,7 +189,7 @@ const HOUSES: House[] = [
     shop: { u0: -2.4, u1: 2.4, door: -0.4, windows: [[1.35, 1.35, 0.65, 0.95]] },
   },
   { // 183-1986-0521-010, the fourth house, beside the Fangelturm
-    way: 267092453, c: [-94.58, 327.36], dir: [7, 3.9], ground: 17.01, L: 7.4, vi: -1.5, vo: 3.9, fall: 0.5,
+    way: 267092453, c: [-94.58, 327.36], dir: [7, 3.9], ground: 17.01, L: 7.4, vi: -1.5, vo: 3.9,
     jetty: 2.6, base: 3.8, eave: 7.6, ridge: 11.8, rails: [4.7, 5.4, 8.9, 10.2],
     lane: { posts: [-3.7, -2.3, -0.8, 0.8, 2.3, 3.7], windows: [[-1.55, 3.25, 0.75, 1.1], [1.55, 3.25, 0.75, 1.1], [-1.55, 5.75, 0.75, 1.1], [1.55, 5.75, 0.75, 1.1]] },
     field: { posts: [-3.7, -1.3, 1.3, 3.7], braces: [[3.45, 4.0, 2.5, 7.3], [-3.45, 4.0, -2.5, 7.3]], windows: [[0, 5.1, 1.0, 0.9, 2]] },
@@ -201,7 +197,7 @@ const HOUSES: House[] = [
     shop: { u0: -2.6, u1: 2.6, door: 0.3, windows: [[-1.5, 1.35, 0.7, 0.95]] },
   },
   { // "Neubrandenburg, Stadtmauer mit Wiekhaus.jpg", Bundesarchiv 183-Z0210-017 and 183-K0507-0002-001, from the east; "Neubrandenburg Mönchenturm.JPG" for the field side
-    way: 1050422452, c: [-36.73, 353.86], dir: [6.5, 2.9], ground: 17.41, L: 6.6, vi: -2.0, vo: 3.6, fall: 1.4,
+    way: 1050422452, c: [-36.73, 353.86], dir: [6.5, 2.9], ground: 17.41, L: 6.6, vi: -2.0, vo: 3.6,
     jetty: 2.5, base: 3.2, eave: 5.6, eaveLane: 5.5, ridgeAt: 0.7, ridge: 8.9, rails: [4.0, 5.55, 6.6, 7.75],
     lane: { posts: [-3.3, -1.9, 0.9, 3.3], windows: [[-0.5, 3.75, 2.1, 1.25, 3]] },
     field: { posts: [-3.3, -1.2, 1.2, 3.3], braces: [[3.05, 3.4, 2.2, 5.3], [-3.05, 3.4, -2.2, 5.3]], windows: [[0, 4.1, 1.0, 0.85, 2]] }, slits: [[1.2, 1.5, 1]],
@@ -209,7 +205,7 @@ const HOUSES: House[] = [
     shop: { u0: -2.2, u1: 2.6, door: -0.3, windows: [[1.4, 1.3, 1.0, 0.95]] },
   },
   { // "NB - Rekonstruierte Wiekhäuser 2024-08-01.jpg", the timber-framed house at the far right
-    way: 311402127, c: [187.6, 335.35], dir: [6.2, -4.1], ground: 17.57, L: 6.9, vi: -1.35, vo: 3.8, fall: 0.2,
+    way: 311402127, c: [187.6, 335.35], dir: [6.2, -4.1], ground: 17.57, L: 6.9, vi: -1.35, vo: 3.8,
     jetty: 2.5, base: 3.2, eave: 5.35, ridge: 9.2, rails: [3.6, 6.5, 7.8],
     lane: { posts: [-3.45, -2.1, -0.7, 0.7, 2.1, 3.45], windows: [[-1.4, 3.8, 0.75, 1.0], [1.4, 3.8, 0.75, 1.0]] },
     field: { posts: [-3.45, -1.2, 1.2, 3.45], braces: [[3.2, 3.4, 2.3, 5.1], [-3.2, 3.4, -2.3, 5.1]], windows: [[0, 4.0, 1.0, 0.8, 2]] },
@@ -396,8 +392,6 @@ function gallery(k: Kit, s: Section) {
     const side: Face = { at: (v: number, z: number, d: number) => p.at(u + q * d, v, z), s: p.O, n }
     pane(k, 'timber', side, 1.1, 1.75, 9.1, 9.8, 0.08)
     pane(k, 'timber', side, 1.35, 1.5, 4.6, 5.5, 0.08)
-    const base: Face = { at: (v: number, z: number, d: number) => p.at(u + q * (0.1 + (b - 0.1) * Math.max(0, 1 - z / (p.g + foot)) + d), v, z - p.g), s: p.O, n }
-    boulders(k, base, 0.75 * 1, V + 0.05, p.g - 0.2, () => p.g + foot, 900 + q)
   }
   k.quad('stone', p.at(-H - b, V + b, -99), p.at(H + b, V + b, -99), p.at(H + 0.1, V + 0.1, foot), p.at(-H - 0.1, V + 0.1, foot), p.O)
   k.quad('stone', p.at(-H - 0.1, V + 0.1, foot), p.at(H + 0.1, V + 0.1, foot), p.at(H, V, foot + 0.1), p.at(-H, V, foot + 0.1), [p.O[0], p.O[1], 1])
@@ -432,8 +426,7 @@ function tower6(k: Kit, s: Section) {
   box(k, p, 'stone', -H - 0.1, H + 0.1, F, V + 0.1, -99, foot)
   box(k, p, 'brick', -H, H, F + 0.06, V, foot, hi, 't')
   const lane: Face = { at: (u: number, z: number, d: number) => p.at(u, F + 0.06 - d, z), s: p.E, n: neg(p.O) }, field: Face = { at: (u: number, z: number, d: number) => p.at(u, V + d, z), s: p.E, n: p.O }
-  const low: Face = { at: (u: number, z: number, d: number) => p.at(u, F - d, z - p.g), s: p.E, n: neg(p.O) }, out: Face = { at: (u: number, z: number, d: number) => p.at(u, V + 0.1 + d, z - p.g), s: p.E, n: p.O }
-  boulders(k, low, -H, H, p.g + 0.05, () => p.g + foot, 931); boulders(k, out, -H, H, p.g - 1.2, () => p.g + foot, 932)
+  const out: Face = { at: (u: number, z: number, d: number) => p.at(u, V + 0.1 + d, z - p.g), s: p.E, n: p.O }
   for (const u of [-2.5, -1.25, 0, 1.25, 2.5]) niche(k, lane, 'timber', u, 0.2, 6.9, 8.4, 8.75, 0.13)
   for (const u of [-2.1, -0.7, 0.7, 2.1]) pane(k, 'timber', field, u - 0.22, u + 0.22, 7.3, 8.85, 0.08)
   pane(k, 'timber', out, -0.1, 0.1, p.g + 2.6, p.g + 3.6, 0.24)
@@ -457,11 +450,8 @@ function slots(k: Kit, s: Section) {
   niche(k, h, 'timber', -1.2, 0.5, 1.6, 2.3, 2.8, 0.2)
 }
 
-/** Where the drawn stones stop: most of the field side, to keep the file small, but for the stretches beside the Treptower Tor and the Fangelturm and the first one east of the Bahnhof gap. */
-const bare = (run: number, i: number, sign: number) => sign > 0 && ((run === 1 && i > 2 && i < 36) || (run === 3 && i > 4) || run > 5)
-
 export const SECTION: Section = {
-  origin: [-33.03, 185.03], datum: 15.944, runs: RUNS, houses: HOUSES, band: 0.7, stone: [1.54, 1.15, 5], lean: true, bare,
+  origin: [-33.03, 185.03], datum: 15.944, runs: RUNS, houses: HOUSES, band: 0.7, lean: true,
   extras: (k: Kit, s: Section) => { portal(k, s, ...TREPTOWER, 2.6, 4.0); portal(k, s, ...FANGEL, 1.9, 3.9); gable(k, s); fangelturm(k, s); gallery(k, s); tower6(k, s); trims(k, s); slots(k, s) },
 }
 

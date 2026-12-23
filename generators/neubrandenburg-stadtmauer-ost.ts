@@ -73,12 +73,13 @@
  * The one beside the Friedländer Tor's stair tower (1.8 m wide, 2.8 m high,
  * also open) is scaled from its photo by the wall there, 4 m high in the DOM1.
  *
- * Detail model: the fieldstones as packed, flat cushions in the wall's own
- * colour, about twice their real size, on every wall and bastion face; the
- * coping's lip, glazing bars, every rail and brace, laps in the tile. Left
- * out: street lamps on the wall, gutters, signs, flower boxes, the café's
- * terrace. No loophole or field-side opening shows in any photo of this
- * stretch, so none is drawn.
+ * The fieldstone is a plain face in both models, as on the gates' plinths:
+ * single stones vanish at map distance and took up to 87% of a detail model.
+ *
+ * Detail model: the coping's lip, glazing bars, every rail and brace, laps in
+ * the tile. Left out: street lamps on the wall, gutters, signs, flower boxes,
+ * the café's terrace. No loophole or field-side opening shows in any photo of
+ * this stretch, so none is drawn.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -108,7 +109,7 @@ export type Face = { at: (s: number, z: number, d: number) => V3; s: V3; n: V3 }
 export class Kit {
   P: Record<Mat, Part> = { stone: new Part(), brick: new Part(), plaster: new Part(), timber: new Part(), oak: new Part(), window: new Part() }
   /** `lean`: for a long section, timbers and panes in the low model are their fronts alone; nothing shows behind them. */
-  constructor(public detail: boolean, public stone: Stone = [0.9, 0.66, 6], public lean = false) {}
+  constructor(public detail: boolean, public lean = false) {}
   get flat() { return this.lean && !this.detail }
   /** The front of a board alone, s0 to s1 and z0 to z1, d proud. */
   front(m: Mat, f: Face, s0: number, s1: number, z0: number, z1: number, d: number) { this.quad(m, f.at(s0, z0, d), f.at(s1, z0, d), f.at(s1, z1, d), f.at(s0, z1, d), f.n) }
@@ -181,11 +182,9 @@ export class Kit {
 
 /** A wall vertex: x, y (metres east/north of the OSM frame), terrain there (m a.s.l.), wall height over it to the coping's underside, half thickness at the top, and the terrain at the wall's inner and outer foot where it differs. */
 export type Node = [x: number, y: number, ground: number, h: number, half?: number, inside?: number, outside?: number]
-export type Section = { origin: XY; datum: number; runs: Node[][]; houses: House[]; extras?: (k: Kit, s: Section) => void; band?: number; stone?: Stone
+export type Section = { origin: XY; datum: number; runs: Node[][]; houses: House[]; extras?: (k: Kit, s: Section) => void; band?: number
   /** Spend less on every timber and window (see Kit). */
-  lean?: boolean
-  /** Stretches left without drawn stones: run, segment, and 1 for the field side or -1 for the lane. */
-  bare?: (run: number, segment: number, sign: number) => boolean }
+  lean?: boolean }
 
 export const level = (s: Section, g: number) => g - s.datum + SINK
 
@@ -201,8 +200,6 @@ function mitres(p: XY[]): XY[] {
 
 /** Courses of brick on top of the fieldstone, under the coping, unless the section gives its own `band`. */
 const BRICK = 0.85
-/** Width and height of a drawn stone, and its corners: six, or five for a mix in which some stones lack one. */
-export type Stone = [w: number, h: number, sides: 5 | 6]
 const BATTER = 0.12
 
 /** One run of wall: fieldstone from y = 0, brick courses, and a saddle coping. Town side to the right of travel. */
@@ -285,50 +282,6 @@ export function portal(k: Kit, s: Section, a: Node, b: Node, zs: number, apex: n
   }
 }
 
-/** A small seeded generator, so the stones are the same at every build. */
-export function random(seed: number) {
-  let a = seed >>> 0
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-/**
- * Detail only: the fieldstones, packed over the whole face as a bond of
- * irregular cushions in the stone's own colour, shaded smoothly, so the wall
- * reads by its relief alone. A stone is a fan of five or six triangles and
- * about twice the size of a real one. `free(s)` says where they may sit.
- */
-export function boulders(k: Kit, f: Face, s0: number, s1: number, z0: number, z1: (s: number) => number, seed: number, free: (s: number, z: number) => boolean = () => true) {
-  if (!k.detail) return
-  const STONE = k.stone, mixed = STONE[2] === 5
-  const n = Math.max(1, Math.round((s1 - s0) / STONE[0])), half = (s1 - s0) / n / 2, dz = STONE[1], rise = STONE[1] / 6.6
-  const any = (a: number, b: number, c: number) => random(seed * 7919 + a * 613 + b * 31 + c)()
-  // Corners shared by neighbouring stones: i counts half stones, odd rows are shifted by one.
-  const corner = (row: number, i: number): XY => [
-    Math.min(s1, Math.max(s0, s0 + i * half + (any(row, i, 1) - 0.5) * half * 0.75)),
-    row * dz + ((i + row) % 2 ? -rise : rise) + (any(row, i, 2) - 0.5) * dz * 0.42,
-  ]
-  for (let row = Math.floor(z0 / dz); row < 16; row++) for (let i = row % 2 ? -1 : 0; i < 2 * n; i += 2) {
-    const skip = mixed ? Math.floor(any(row, i, 5) * 14) : 9
-    const o = [[row, i], [row, i + 1], [row, i + 2], [row + 1, i + 2], [row + 1, i + 1], [row + 1, i]].filter((_: number[], c: number) => c !== skip).map(([a, b]: number[]) => corner(a, b))
-      .map(([s, z]: XY) => [s, Math.min(Math.max(z, z0), z1(s) - 0.03)] as XY)
-    const cs = o.reduce((q: number, p: XY) => q + p[0], 0) / o.length, cz = o.reduce((q: number, p: XY) => q + p[1], 0) / o.length
-    const w = Math.max(...o.map((p: XY) => p[0])) - Math.min(...o.map((p: XY) => p[0])), h = Math.max(...o.map((p: XY) => p[1])) - Math.min(...o.map((p: XY) => p[1]))
-    if (w < 0.25 || h < 0.22 || !free(cs, cz)) continue
-    const q = 0.84 + any(row, i, 3) * 0.1, tilt = 0.75
-    const O: V3[] = o.map(([s, z]: XY) => f.at(cs + (s - cs) * q, cz + (z - cz) * q, -0.01))
-    const M: V3[] = o.map(([s, z]: XY) => {
-      const l = Math.hypot(s - cs, z - cz) || 1, c = ((s - cs) / l) * tilt, d = ((z - cz) / l) * tilt
-      return [f.n[0] + f.s[0] * c, f.n[1] + f.s[1] * c, f.n[2] + d].map((v: number, _: number, w3: number[]) => v / Math.hypot(...w3)) as V3
-    })
-    const top = f.at(cs, cz, 0.07 + any(row, i, 4) * 0.04)
-    for (let a = 0; a < o.length; a++) { const b = (a + 1) % o.length; k.P.stone.tri(O[a], O[b], top, undefined, undefined, undefined, [M[a], M[b], f.n]) }
-  }
-}
 // --------------------------------------------------------------- the houses
 
 /**
@@ -346,8 +299,6 @@ export type House = {
   jetty: number; base: number; eave: number; ridge: number
   /** Where the two eaves differ: the lane's, and the ridge's place across the house. */
   eaveLane?: number; ridgeAt?: number
-  /** How far the ground falls from the lane to the field front. */
-  fall?: number
   /** Loopholes in the bastion's field face, framed in brick: along u, foot over the lane, how many side by side. */
   slits?: [u: number, z: number, n: number][]
   /** Length at the `north` end where the field-side masonry runs up to the upper storey. */
@@ -382,7 +333,7 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
   const E: V3 = [e[0], e[1], 0], O: V3 = [o[0], o[1], 0], nE: V3 = [-e[0], -e[1], 0], nO: V3 = [-o[0], -o[1], 0]
   const H = h.L / 2, mid = h.ridgeAt ?? (h.vi + h.vo) / 2, eaveL = h.eaveLane ?? h.eave
   const pitch = (h.ridge - h.eave) / (h.vo - mid), pitchL = (h.ridge - eaveL) / (mid - h.vi)
-  const under = (v: number) => h.ridge - (v > mid ? (v - mid) * pitch : (mid - v) * pitchL), low = g + 0.05 - (h.fall ?? 0)
+  const under = (v: number) => h.ridge - (v > mid ? (v - mid) * pitch : (mid - v) * pitchL)
   // A lean section is hundreds of metres long and its file rounds to about a centimetre, so its timbers stand out further.
   const K = k.lean ? 1.35 : 1, lap = 0.07 * K, foot0 = k.lean ? 0.17 : 0.14
   const faces = {
@@ -392,8 +343,6 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
     north: { at: (v: number, z: number, d: number) => at(-H - d * K, v, z), s: O, n: nE } as Face,
     shop: { at: (u: number, z: number, d: number) => at(u, FRONT - d * K, z), s: E, n: nO } as Face,
     base: { at: (u: number, z: number, d: number) => at(u, h.vo + foot0 + d, z - g), s: E, n: O } as Face,
-    baseS: { at: (v: number, z: number, d: number) => at(H + foot0 + d, v, z - g), s: O, n: E } as Face,
-    baseN: { at: (v: number, z: number, d: number) => at(-H - foot0 - d, v, z - g), s: O, n: nE } as Face,
   }
   const box = (m: Mat, u0: number, u1: number, v0: number, v1: number, z0: number, z1: number, top = true, bottom = false) => {
     k.quad(m, at(u0, v0, z0), at(u1, v0, z0), at(u1, v0, z1), at(u0, v0, z1), nO)
@@ -419,13 +368,6 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
   // Masonry: the bastion down to y = 0, and the wall carried up under the jetty.
   box('stone', -H - foot0, H + foot0, FRONT, h.vo + foot0, -99, h.base)
   if (zk > h.base) box('stone', -H - foot0, H + foot0, FRONT, 0.8, h.base - 0.1, zk)
-  boulders(k, faces.base, -H - 0.1, H + 0.1, low, () => g + h.base, 31 * idx + 7, (u: number, z: number) => !(h.slits ?? []).some(([p, q, n]: number[]) => Math.abs(u - p) < 0.65 + n * 0.22 && z - g > q - 0.5 && z - g < q + 1.2))
-  boulders(k, faces.baseS, 0.75, h.vo + 0.1, low, () => g + h.base, 31 * idx + 8)
-  boulders(k, faces.baseN, 0.75, h.vo + 0.1, low, () => g + h.base, 31 * idx + 9)
-
-  // The wall's own face on the lane, on both sides of the timbered ground floor.
-  const front: Face = { at: (u: number, z: number, d: number) => at(u, FRONT - d, z - g), s: E, n: nO }
-  for (const [a, b, q] of [[-H - 0.1, h.shop.u0, 10], [h.shop.u1, H + 0.1, 11]]) if (b - a > 0.5) boulders(k, front, a, b, g + 0.05, (u: number) => g + (h.bay && (u > h.bay.u1 + 0.1 || u < h.bay.u0) ? zk : h.jetty) - 0.05, 31 * idx + q)
 
   // The timber-framed body and the roof.
   extrude('plaster', [[h.vi, zk], [zk > h.base ? FRONT + 0.3 : FRONT, zk], [zk > h.base ? FRONT + 0.3 : FRONT, h.base - 0.1], [h.vo, h.base - 0.1], [h.vo, h.eave], [mid, h.ridge], [h.vi, eaveL]], -H, H)
@@ -498,7 +440,6 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
 
   if (h.notch) {
     box('stone', -H - 0.14, -H + h.notch, 0.5, h.vo + 0.22, h.base - 0.1, zk)
-    boulders(k, { at: (u: number, z: number, d: number) => at(u, h.vo + 0.22 + d, z - g), s: E, n: O }, -H - 0.1, -H + h.notch, g + h.base, () => g + zk, 31 * idx + 13)
   }
   if (h.mason) {
     const f = h.mason.side === 'south' ? faces.south : faces.north, a = h.mason.from
@@ -561,8 +502,6 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
     if (p.slim) extrude('stone', [[v0 - 0.2, -g], [v1, -g], [v1, zb], [v0, zb]], a, b)
     else box('stone', a, b, v0, v1, -99, zb, false)
     box('brick', a, b, v0, v1, zb, p.h, false)
-    const side: Face = { at: (u: number, z: number, d: number) => at(u, v0 - (p.slim ? 0.2 * Math.max(0, 1 - z / (g + zb)) : 0) - d, z - g), s: E, n: nO }
-    boulders(k, side, p.side === 'south' ? H + 0.14 : a, p.side === 'south' ? b : -H - 0.14, g + 0.05, () => g + zb, 31 * idx + 12)
     const top: XY[] = [[v0 - r, p.h], [v1 + r, p.h], [(v0 + v1) / 2, p.h + (p.slim ? 0.72 : 0.85)]]
     extrude('brick', top, a - (p.side === 'north' ? 0.06 : 0), b + (p.side === 'north' ? 0 : 0.06), 'stone')
   }
@@ -576,40 +515,8 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
 
 /** Builds a section: its walls, its houses, and what is its own. */
 export function build(s: Section, detail: boolean): Kit {
-  const k = new Kit(detail, s.stone, s.lean)
-  s.runs.forEach((run: Node[], r: number) => {
-    ribbon(k, s, run)
-    for (let i = 0; i + 1 < run.length; i++) {
-      const a = run[i], b = run[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      if (L < 2) continue
-      const e: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n: XY = [-e[1], e[0]], t = Math.min(a[4] ?? 0.6, b[4] ?? 0.6)
-      const top = (u: number) => { const q = u / L; return (level(s, a[2]) + a[3]) * (1 - q) + (level(s, b[2]) + b[3]) * q - (s.band ?? BRICK) }
-      const free = (u: number, lane: boolean) => s.houses.every((h: House) => {
-        const D = Math.hypot(...h.dir), x = a[0] + e[0] * u - h.c[0], y = a[1] + e[1] * u - h.c[1], q = (x * h.dir[0] + y * h.dir[1]) / D
-        const past = (side: string) => h.L / 2 + 0.3 + Math.max(0, ...(h.piers ?? []).filter((p: { side: string; slim?: boolean }) => p.side === side && (lane || !p.slim)).map((p: { len: number }) => p.len), lane && h.arch?.side === side ? h.arch.off + 0.9 : 0)
-        return Math.abs(x * h.dir[1] - y * h.dir[0]) / D > 4 || q > past('south') || q < -past('north')
-      })
-      for (const sign of [1, -1]) {
-        if (s.bare?.(r, i, sign)) continue
-        const f: Face = {
-          at: (u: number, z: number, d: number) => {
-            const v = sign * (t + BATTER * Math.max(0, 1 - z / Math.max(1, top(u))) + d)
-            return [a[0] - s.origin[0] + e[0] * u + n[0] * v, a[1] - s.origin[1] + e[1] * u + n[1] * v, z]
-          },
-          s: [e[0], e[1], 0], n: [n[0] * sign, n[1] * sign, 0],
-        }
-        // Round a sharp corner or a run's end the stones keep clear of the edge; elsewhere they run on.
-        const turn = (p: Node | undefined, q: Node, w: Node | undefined) => {
-          if (!p || !w) return true
-          const x = [q[0] - p[0], q[1] - p[1]], y = [w[0] - q[0], w[1] - q[1]]
-          return (x[0] * y[0] + x[1] * y[1]) / Math.hypot(...x) / Math.hypot(...y) < 0.9
-        }
-        const m0 = turn(run[i - 1], a, b) ? 0.1 : 0, m1 = turn(a, b, run[i + 2]) ? 0.1 : 0
-        const foot = sign > 0 ? Math.max(a[6] ?? a[2], b[6] ?? b[2]) : Math.max(a[5] ?? a[2], b[5] ?? b[2])
-        boulders(k, f, m0, L - m1, level(s, foot) + 0.05, top, 1000 * r + 10 * i + sign + 5, (u: number) => free(u, sign < 0))
-      }
-    }
-  })
+  const k = new Kit(detail, s.lean)
+  for (const run of s.runs) ribbon(k, s, run)
   s.houses.forEach((h: House, i: number) => house(k, s, h, i + 1))
   s.extras?.(k, s)
   return k

@@ -9,7 +9,7 @@
  * Frame: x east, y north, z up, metres, about the middle of the section's
  * bounding box (13.2581, 53.555552), bearing 0. The tables are in metres
  * east and north of 53.5570, 13.2605, and `origin` is the anchor in them; the
- * kit (walls, houses, stones) comes from neubrandenburg-stadtmauer-ost.ts,
+ * kit (walls, houses) comes from neubrandenburg-stadtmauer-ost.ts,
  * whose header explains it. The wall runs clockwise round the town, so the
  * field is on its left; a house's `north` gable is the one the wall arrives
  * at and `south` the one it leaves by, whatever the compass says.
@@ -61,10 +61,9 @@
  * Two streets pass through real openings in the wall: at the south-west
  * corner (y -217 to -194) and at y -104 to -99.
  *
- * Detail model: the stones are irregular, five- and six-sided, about 1.2 by
- * 0.86 m, larger than in the eastern section because this wall is longer and
- * the file has to stay under 1.45 MB. The low model leaves out the
- * half-round Wieke's slots. Left out: lamps, gutters, signs, ivy.
+ * The fieldstone is a plain face in both models (see the eastern section).
+ * The low model leaves out the half-round Wieke's slots. Left out: lamps,
+ * gutters, signs, ivy.
  */
 import type { V3 } from './mesh'
 import { level, portal, save, type Face, type House, type Kit, type Node, type Section, type XY } from './neubrandenburg-stadtmauer-ost'
@@ -115,7 +114,7 @@ const RUNS: Node[][] = [
 
 const HOUSES: House[] = [
   { // "19 Neubrandenburg 034.jpg" and "035.jpg", "Wiekhaus 28"
-    way: 270805912, c: [-362.7, -135.4], dir: [0, 1], ground: 16.7, L: 6.4, vi: -1.7, vo: 4.0, fall: 0.8,
+    way: 270805912, c: [-362.7, -135.4], dir: [0, 1], ground: 16.7, L: 6.4, vi: -1.7, vo: 4.0,
     jetty: 2.8, base: 4.2, eave: 7.0, ridge: 10.1, rails: [3.75, 4.95, 8.3],
     lane: { posts: [-3.2, -2.1, -1.0, 0.1, 1.1, 2.15, 3.2], windows: [[-1.55, 3.85, 0.6, 0.85], [-1.55, 5.5, 0.6, 0.85], [1.65, 5.5, 0.6, 0.85]] },
     field: { posts: [-3.2, -1.9, -0.65, 0.65, 1.9, 3.2], braces: [[2.95, 4.4, 2.15, 6.7], [-2.95, 4.4, -2.15, 6.7]], windows: [[0, 5.3, 0.95, 0.95, 2]] },
@@ -125,7 +124,7 @@ const HOUSES: House[] = [
     piers: [{ side: 'north', len: 0.5, h: 6.7, brick: 1.4, slim: true }],
   },
   { // "19 Neubrandenburg 035.jpg", the house in the distance
-    way: 463732842, c: [-362.1, -68.4], dir: [0.4, 10.6], ground: 16.5, L: 7.4, vi: -1.7, vo: 3.7, fall: 0.6,
+    way: 463732842, c: [-362.1, -68.4], dir: [0.4, 10.6], ground: 16.5, L: 7.4, vi: -1.7, vo: 3.7,
     jetty: 2.7, base: 3.6, eave: 5.3, ridge: 8.9, rails: [3.55, 6.6, 7.7],
     lane: { posts: [-3.7, -2.5, -1.2, 0, 1.2, 2.5, 3.7], braces: [[3.4, 2.9, 2.7, 5.0]], windows: [[0.6, 3.8, 0.75, 0.95]] },
     field: { posts: [-3.7, -2.2, -0.75, 0.75, 2.2, 3.7], braces: [[3.4, 3.8, 2.5, 5.0], [-3.4, 3.8, -2.5, 5.0]], windows: [[0, 4.0, 1.0, 0.8, 2]] },
@@ -135,7 +134,7 @@ const HOUSES: House[] = [
     mason: { side: 'north', from: -0.28 },
   },
   { // no photo: the plain typical house
-    way: 463732841, c: [-359.35, -30.3], dir: [0.7, 6.3], ground: 16.95, L: 7.2, vi: -1.4, vo: 3.0, fall: 0.4,
+    way: 463732841, c: [-359.35, -30.3], dir: [0.7, 6.3], ground: 16.95, L: 7.2, vi: -1.4, vo: 3.0,
     jetty: 2.6, base: 3.5, eave: 5.5, ridge: 8.9, rails: [3.75, 6.6, 7.7],
     lane: { posts: [-3.6, -2.4, -1.2, 0, 1.2, 2.4, 3.6], braces: [[-3.35, 2.8, -2.6, 5.2], [3.35, 2.8, 2.6, 5.2]], windows: [[0.6, 4.0, 0.7, 0.95]] },
     field: { posts: [-3.6, -2.15, -0.7, 0.7, 2.15, 3.6], braces: [[3.3, 3.7, 2.45, 5.2], [-3.3, 3.7, -2.45, 5.2]], windows: [[0, 4.1, 0.95, 0.85, 2]] },
@@ -201,6 +200,6 @@ function head(k: Kit, s: Section) {
   k.tri('brick', at(1.07, -0.92, g + 5.75), at(1.07, 0.92, g + 5.75), at(1.07, 0, g + 6.2), E)
 }
 
-export const SECTION: Section = { origin: [-158.5, -161], datum: 15.79, runs: RUNS, houses: HOUSES, band: 0.6, stone: [1.2, 0.86, 5], extras: (k: Kit, s: Section) => { wieke(k, s); head(k, s); portal(k, s, ...STARGARDER, 2.0, 3.1); portal(k, s, ...TREPTOWER, 2.3, 3.5, 2.2) } }
+export const SECTION: Section = { origin: [-158.5, -161], datum: 15.79, runs: RUNS, houses: HOUSES, band: 0.6, extras: (k: Kit, s: Section) => { wieke(k, s); head(k, s); portal(k, s, ...STARGARDER, 2.0, 3.1); portal(k, s, ...TREPTOWER, 2.3, 3.5, 2.2) } }
 
 if (import.meta.main) await save('neubrandenburg-stadtmauer-suedwest', 'Stadtmauer, Stargarder Tor to Treptower Tor', SECTION)

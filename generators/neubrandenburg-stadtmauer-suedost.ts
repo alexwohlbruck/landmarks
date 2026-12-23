@@ -9,7 +9,7 @@
  * Frame: x east, y north, z up, metres, about the middle of the section's
  * bounding box (13.263634, 53.555147), bearing 0. The tables are in metres
  * east and north of 53.5570, 13.2605, and `origin` is the anchor in them; the
- * kit (walls, houses, stones) comes from neubrandenburg-stadtmauer-ost.ts,
+ * kit (walls, houses) comes from neubrandenburg-stadtmauer-ost.ts,
  * whose header explains it. The wall runs clockwise round the town, so the
  * field is on its left; a house's `north` gable is the one the wall arrives
  * at and `south` the one it leaves by, whatever the compass says.
@@ -57,10 +57,8 @@
  * square Wieke at x 166.6 to 172.1 and the two stubs beside the blocked arch
  * are drawn from the orthophoto and the DOM1 alone, plain.
  *
- * Detail model: the stones are irregular, five- and six-sided, about 1.08 by
- * 0.8 m, larger than in the eastern section because this wall is longer and
- * the file has to stay under 1.45 MB. Left out: lamps, gutters,
- * signs, flower boxes, terraces, ivy.
+ * The fieldstone is a plain face in both models (see the eastern section).
+ * Left out: lamps, gutters, signs, flower boxes, terraces, ivy.
  */
 import type { V3 } from './mesh'
 import { level, portal, save, type Face, type House, type Kit, type Node, type Section, type XY } from './neubrandenburg-stadtmauer-ost'
@@ -97,7 +95,7 @@ const STUBS: Node[][] = [
 
 const HOUSES: House[] = [
   { // "Neubrandenburg, Wiekhaus-4.jpg" and "Neubrandenburg Stadtmauer Wiekhäuser@199608 02.jpg"
-    way: 264897822, c: [339.8, -169.3], dir: [-1.4, -7], ground: 18.5, L: 6.8, vi: -1.7, vo: 4.1, fall: 0.5,
+    way: 264897822, c: [339.8, -169.3], dir: [-1.4, -7], ground: 18.5, L: 6.8, vi: -1.7, vo: 4.1,
     jetty: 2.7, base: 4.0, eaveLane: 5.25, eave: 6.9, ridgeAt: 1.9, ridge: 10.7, rails: [3.7, 5.4, 8.15, 9.45],
     lane: { posts: [-3.4, -2.4, -1.0, 0.2, 1.2, 2.3, 3.4], braces: [[2.95, 2.9, 2.45, 5.0]], windows: [[-1.7, 3.85, 0.95, 1.0, 2]] },
     field: { posts: [-3.4, -2.1, -0.7, 0.7, 2.1, 3.4], braces: [[3.2, 4.2, 2.3, 6.6], [-3.2, 4.2, -2.3, 6.6]], windows: [[0, 5.0, 1.0, 1.0, 2]] },
@@ -129,7 +127,7 @@ const HOUSES: House[] = [
     piers: [{ side: 'south', len: 1.9, h: 5.8, brick: 0.6 }, { side: 'north', len: 1.3, h: 6.0, brick: 0.6 }], slits: [[2.0, 2.7, 1]],
   },
   { // "Neubrandenburg, Wiekhaus-2.jpg", its field side; the lane side is not photographed
-    way: 495251306, c: [95.4, -313.1], dir: [-7.2, 0.2], ground: 17.7, L: 7.1, vi: -1.4, vo: 3.7, fall: 0.2,
+    way: 495251306, c: [95.4, -313.1], dir: [-7.2, 0.2], ground: 17.7, L: 7.1, vi: -1.4, vo: 3.7,
     jetty: 2.6, base: 3.6, eaveLane: 6.0, eave: 7.6, ridgeAt: 2.1, ridge: 9.3, bay: { u0: -2.7, u1: 2.7, upper: 5.35 }, rails: [4.2, 6.5],
     lane: { posts: [-3.55, -2.7, -1.35, 0, 1.35, 2.7], windows: [[0.68, 3.75, 0.8, 0.95]] },
     field: { posts: [-3.55, -2.5, -1.4, -0.1, 2.2, 3.55], braces: [[3.3, 3.75, 2.5, 5.3], [-1.2, 3.75, -0.5, 5.3], [3.3, 5.6, 2.5, 7.4], [-3.3, 5.6, -2.75, 7.4]], windows: [[1.05, 3.85, 1.5, 1.2, 2], [0.75, 6.1, 0.7, 1.1]] },
@@ -162,6 +160,6 @@ function blockedArch(k: Kit, s: Section) {
   for (const m of [-1, 1]) k.quad('brick', q(m * 1.35, Z - 0.12, 1.32), q(m * 1.35, Z, 1.32), q(m * 1.35, Z + 0.75, 0.2), q(m * 1.35, Z - 0.12, 0.2), [e[0] * m, e[1] * m, 0])
 }
 
-export const SECTION: Section = { origin: [207, -206], datum: 16.51, runs: [EAST, WIEKE, SOUTH, JAMB, ...STUBS], houses: HOUSES, band: 0.45, stone: [1.08, 0.8, 5], extras: (k: Kit, s: Section) => { blockedArch(k, s); portal(k, s, ...GATEWAY, 2.1, 3.1) } }
+export const SECTION: Section = { origin: [207, -206], datum: 16.51, runs: [EAST, WIEKE, SOUTH, JAMB, ...STUBS], houses: HOUSES, band: 0.45, extras: (k: Kit, s: Section) => { blockedArch(k, s); portal(k, s, ...GATEWAY, 2.1, 3.1) } }
 
 if (import.meta.main) await save('neubrandenburg-stadtmauer-suedost', 'Stadtmauer, Neues Tor to Stargarder Tor', SECTION)
