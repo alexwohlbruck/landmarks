@@ -1,0 +1,20 @@
+{
+  "id": "neubrandenburg-st-johannis",
+  "name": "St. Johannis",
+  "model": "neubrandenburg-st-johannis",
+  "place": "neubrandenburg",
+  "wikidata": "Q2319479",
+  "lng": 13.26072,
+  "lat": 53.55965,
+  "bearing": 2.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/110528602",
+    "way/239726961",
+    "way/325712123",
+    "way/110528601",
+    "way/110528607",
+    "way/495220750"
+  ]
+}
