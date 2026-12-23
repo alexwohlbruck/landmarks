@@ -1,0 +1,18 @@
+{
+  "id": "heidepark-krake",
+  "name": "Krake",
+  "model": "heidepark-krake",
+  "place": "heide-park",
+  "wikidata": "Q291124",
+  "lng": 9.8786794,
+  "lat": 53.0248946,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/365184417",
+    "way/266286325",
+    "way/280441701",
+    "way/1565554803"
+  ]
+}
