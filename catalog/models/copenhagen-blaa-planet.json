@@ -1,0 +1,129 @@
+{
+  "id": "copenhagen-blaa-planet",
+  "file": "models/copenhagen-blaa-planet.glb",
+  "detail": "models/copenhagen-blaa-planet.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-blaa-planet.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "aquarium",
+    "contemporary",
+    "waterfront",
+    "3xn"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Den Blå Planet, Kastrup (East Face - 01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet,_Kastrup_(East_Face_-_01).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Blue Planet (16701120141)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Blue_Planet_(16701120141).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Den Blå Planet",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet.JPG",
+      "author": "Orf3us",
+      "license": "Public domain"
+    },
+    {
+      "title": "Den Blå Planet - view from south",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet_-_view_from_south.jpg",
+      "author": "Thue",
+      "license": "CC0"
+    },
+    {
+      "title": "Den Blå Planet (Danmarks Akvarium)",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet_(Danmarks_Akvarium).JPG",
+      "author": "Orf3us",
+      "license": "Public domain"
+    },
+    {
+      "title": "Blue Planet Aquarium Copenhagen)",
+      "url": "https://commons.wikimedia.org/wiki/File:Blue_Planet_Aquarium_Copenhagen).jpg",
+      "author": "Miguel Mendez from Malahide, Ireland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Den Blå Planet, Kastrup (East Face - 02)",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet,_Kastrup_(East_Face_-_02).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Blue Planet (16701018491)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Blue_Planet_(16701018491).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Den Blå Planet (Kastrup)",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet_(Kastrup).JPG",
+      "author": "Orf3us",
+      "license": "Public domain"
+    },
+    {
+      "title": "National Aquarium Denmark, Kastrup, Denmark (Unsplash)",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Aquarium_Denmark,_Kastrup,_Denmark_(Unsplash).jpg",
+      "author": "Sandro Katalina sandrokatalina",
+      "license": "CC0"
+    },
+    {
+      "title": "The Blue Planet (16080025644)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Blue_Planet_(16080025644).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Blue Planet (Copenhagen)",
+      "url": "https://commons.wikimedia.org/wiki/File:Blue_Planet_(Copenhagen).jpg",
+      "author": "Daniel from Melrose, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Den Blå Planet, Kastrup (East Face - 03)",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet,_Kastrup_(East_Face_-_03).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Den Blå Planet (106275691)",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet_(106275691).jpeg",
+      "author": "Rune Myreng",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Den Blå Planet (oversigt)",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet_(oversigt).JPG",
+      "author": "Orf3us",
+      "license": "Public domain"
+    },
+    {
+      "title": "Den Blå Planet (Amager)",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet_(Amager).JPG",
+      "author": "Orf3us",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}
