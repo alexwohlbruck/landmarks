@@ -1,0 +1,129 @@
+{
+  "id": "kiel-rathaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "tower",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-rathaus.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Kieler Rathaus (relation 1982060 and its building parts)",
+      "url": "https://www.openstreetmap.org/relation/1982060",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Kieler Rathaus",
+      "url": "https://de.wikipedia.org/wiki/Kieler_Rathaus",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ayuntamiento, Kiel, Alemania, 2019-09-10, DD 44.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ayuntamiento,_Kiel,_Alemania,_2019-09-10,_DD_44.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kieler-Rathaus-msu-2020-9-8983.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kieler-Rathaus-msu-2020-9-8983.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rathausplatz-Kiel-msu-5593-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausplatz-Kiel-msu-5593-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rathaus-Kiel-msu-2021-209-5245.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus-Kiel-msu-2021-209-5245.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2019-09-11 Luftbildaufnahmen Kieler Foerde Hiroshima Park Sonnenaufgang-02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-09-11_Luftbildaufnahmen_Kieler_Foerde_Hiroshima_Park_Sonnenaufgang-02.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rathausturm (01) (24038177904).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausturm_(01)_(24038177904).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Rathaus (04) (45258515872).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_(04)_(45258515872).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Rathausstraße (12) (53677343598).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausstraße_(12)_(53677343598).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Rathausstraße (15) (53677579910).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausstraße_(15)_(53677579910).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Treppenstraße (21) (53333612009).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Treppenstraße_(21)_(53333612009).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Kieler Rathausturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kieler_Rathausturm.jpg",
+      "author": "Chrender",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kiel Landtagsprojekt Schleswig-Holstein by-RaBoe-216.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Landtagsprojekt_Schleswig-Holstein_by-RaBoe-216.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Kiel Landtagsprojekt Schleswig-Holstein by-RaBoe-218.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Landtagsprojekt_Schleswig-Holstein_by-RaBoe-218.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ],
+  "file": "models/kiel-rathaus.glb",
+  "source": "generators/kiel-rathaus.ts"
+}
