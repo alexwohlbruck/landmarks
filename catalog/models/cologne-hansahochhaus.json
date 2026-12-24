@@ -1,0 +1,93 @@
+{
+  "id": "cologne-hansahochhaus",
+  "file": "models/cologne-hansahochhaus.glb",
+  "detail": "models/cologne-hansahochhaus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-hansahochhaus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "brick-expressionism"
+  ],
+  "description": "Jacob Koerfer's 65 m clinker tower of 1925 on the Hansaring, with triangular-headed windows, slanting corner piers and the stepped office block round its foot.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hansahochhaus Köln Hansaring 97",
+      "url": "https://commons.wikimedia.org/wiki/File:Hansahochhaus_K%C3%B6ln_Hansaring_97.jpg",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hansahochhaus, Köln-7259",
+      "url": "https://commons.wikimedia.org/wiki/File:Hansahochhaus,_K%C3%B6ln-7259.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln - Hansahochhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_-_Hansahochhaus.jpg",
+      "author": "Hermann.Kl2019",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hansahochhaus aus der Vogelperspektive",
+      "url": "https://commons.wikimedia.org/wiki/File:Hansahochhaus_aus_der_Vogelperspektive.JPG",
+      "author": "Coldrerio",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "14-02-16 Saturn building Cologne 01",
+      "url": "https://commons.wikimedia.org/wiki/File:14-02-16_Saturn_building_Cologne_01.jpg",
+      "author": "Achim Raschka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Haltepunkt Köln Hansaring und Hansahochhaus-3938",
+      "url": "https://commons.wikimedia.org/wiki/File:Haltepunkt_K%C3%B6ln_Hansaring_und_Hansahochhaus-3938.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hansahochhaus Köln, DB-Werk Köln Betriebsbahnhof, Haltepunkt Köln Hansaring-7747",
+      "url": "https://commons.wikimedia.org/wiki/File:Hansahochhaus_K%C3%B6ln,_DB-Werk_K%C3%B6ln_Betriebsbahnhof,_Haltepunkt_K%C3%B6ln_Hansaring-7747.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saturn Gebäude Hansaring",
+      "url": "https://commons.wikimedia.org/wiki/File:Saturn_Geb%C3%A4ude_Hansaring.jpg",
+      "author": "Geolina163",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Colonius und KölnTurm in der Abenddämmerung-2036",
+      "url": "https://commons.wikimedia.org/wiki/File:Colonius_und_K%C3%B6lnTurm_in_der_Abendd%C3%A4mmerung-2036.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Surface model, bare earth and orthophoto, Geobasis NRW",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}
