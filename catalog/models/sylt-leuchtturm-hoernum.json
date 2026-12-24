@@ -1,0 +1,92 @@
+{
+  "id": "sylt-leuchtturm-hoernum",
+  "file": "models/sylt-leuchtturm-hoernum.glb",
+  "source": "generators/sylt-leuchtturm-hoernum.ts",
+  "detail": "models/sylt-leuchtturm-hoernum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "historic",
+    "cast-iron"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hoernum Sylt Lighthouse 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoernum_Sylt_Lighthouse_01.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hoernum Sylt Lighthouse 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoernum_Sylt_Lighthouse_03.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leuchtturm Hörnum 2012 PD 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Hörnum_2012_PD_1.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leuchtturm Hörnum 2012 PD 3a.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Hörnum_2012_PD_3a.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leuchtturm Sylt-Hörnum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Sylt-Hörnum.jpg",
+      "author": "Optimist4343",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hoernum Leuchtturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoernum_Leuchtturm.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sylt 2021-4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_2021-4.jpg",
+      "author": "-jkb-",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "bDOM20 surface model, DGM1, aerial photo and LoD2 buildings of Schleswig-Holstein",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leuchtturm Hörnum 1969.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Hörnum_1969.jpg",
+      "author": "Bundesanstalt für Wasserbau",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hörnum Sylt Leuchtturm@20151229 08.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Hörnum_Sylt_Leuchtturm@20151229_08.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}
