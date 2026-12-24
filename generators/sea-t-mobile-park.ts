@@ -310,6 +310,8 @@ export function build(detail: boolean): Parts {
   for (const [i, k] of [[0, 1], [NS - 1, NS - 2]]) {
     const s = S[i], n: V3 = [s.rim[0] - S[k].rim[0], s.rim[1] - S[k].rim[1], 0]
     const cap = (P: [XY, number][]) => poly(roof, P.map(([p, z]) => at(p, z)), n)
+    // The plain model cuts these from the notch behind the parapet, so that no triangle folds over the seats.
+    const notch = (P: [XY, number][], i: number) => cap(detail ? P : [...P.slice(i), ...P.slice(0, i)])
     const zu = (d: number) => mix(32.4, 24.9, (d - 1) / (Math.hypot(s.rim[0] - s.out[0], s.rim[1] - s.out[1]) - 0.2))
     cap([[O(3)(s), 0], [O(9)(s), 0], [O(9)(s), ZW], [O(3)(s), ZW]])
     cap([[O(0.6)(s), 31], [O(9)(s), 25.6], [O(9)(s), zu(9)], [O(1)(s), 32.4], [O(1)(s), 33.4], [O(0.6)(s), 33.4]])
@@ -320,8 +322,8 @@ export function build(detail: boolean): Parts {
     cap([[s.rim, 0], [Rm(0.8)(s), 0], [Rm(0.8)(s), 24.9], [s.rim, 24.9]])
     cap([[Rm(0.8)(s), 0], [Rm(2.6)(s), 0], [Rm(2.6)(s), 23], [Rm(0.8)(s), 23]])
     cap([[Rm(2.6)(s), 0], [Fr(-6.3)(s), 0], [Fr(-6.3)(s), 17.8], [Rm(2.6)(s), 17.8]])
-    cap([[Rm(2.6)(s), 17.8], [Fr(-6.3)(s), 17.8], [Fr(-0.4)(s), 18.4], [Fr(-0.4)(s), 20.6], [Fr(-0.7)(s), 20.6], [Fr(-0.7)(s), 20.2], [Rm(2.6)(s), 23]])
-    cap([[Fr(-6.3)(s), 8.3], [Fr(1.2)(s), 8.3], [Fr(1.2)(s), 10], [Fr(0.9)(s), 10], [Fr(0.9)(s), 9.6], [Fr(-6.3)(s), 13.3]])
+    notch([[Rm(2.6)(s), 17.8], [Fr(-6.3)(s), 17.8], [Fr(-0.4)(s), 18.4], [Fr(-0.4)(s), 20.6], [Fr(-0.7)(s), 20.6], [Fr(-0.7)(s), 20.2], [Rm(2.6)(s), 23]], 5)
+    notch([[Fr(-6.3)(s), 8.3], [Fr(1.2)(s), 8.3], [Fr(1.2)(s), 10], [Fr(0.9)(s), 10], [Fr(0.9)(s), 9.6], [Fr(-6.3)(s), 13.3]], 4)
     cap([[Fr(-6.3)(s), 0], [Fr(-6)(s), 0], [Fr(-6)(s), 8.3], [Fr(-6.3)(s), 8.3]])
     cap([[Fr(-6)(s), -1.4], [field(s), -1.4], [field(s), -1], [Fr(-6)(s), 4.8]])
   }
@@ -508,7 +510,7 @@ export function build(detail: boolean): Parts {
     const P = (x: number, i: number): V3 => ([[x, 86.6, 13.5], [x, 86.2, 36.8], [x, 77.6, 41], [x, 82.6, 10.5], [x, 83, 33.6], [x, 76.6, 38.8]] as V3[])[i]
     for (const x of xs) {
       const h = detail ? 0.24 : 0.5
-      for (const [a, b] of [[0, 1], [1, 2], [3, 4], [4, 5]]) for (const o of detail ? [-0.9, 0.9] : [0]) bar(steel, P(x + o, a), P(x + o, b), h, detail || (a % 3 === 0 && 'top'))
+      for (const [a, b] of [[0, 1], [1, 2], [3, 4], [4, 5]]) for (const o of detail ? [-0.9, 0.9] : [0]) { const e = P(x + o, b); if (!detail && a % 3 === 0) e[2] += 0.5; bar(steel, P(x + o, a), e, h, detail || (a !== 1 && 'top')) }
       for (const o of detail ? [-0.9, 0.9] : [0]) bar(steel, P(x + o, 2), P(x + o, 5), h, true)
       if (!detail) continue
       for (let k = 0; k < 7; k++) {
@@ -653,12 +655,16 @@ export function build(detail: boolean): Parts {
     for (const s of TRUSS) {
       const T = (i: number): V3 => { const y = YC - 106.5 + (213 * i) / N; return [s + SK * y, y, zTop(y)] }
       const low = (i: number, k: number): V3 => { const y = YC - 106.5 + (213 * (i - 0.5)) / N; return [s + SK * y + k * 4.2, y, zSkin(y) + (detail ? 0.45 : -0.5)] }
-      for (let i = 0; i < N; i++) { const a = T(i), b = T(i + 1), e = 0.006; bar(steel, mix3(a, b, -e), mix3(a, b, 1 + e), detail ? 0.5 : 0.95, i === 0 || i === N - 1) }
+      // In the plain model the bars' ends are open: they stop inside the chord
+      // and inside the roof.
+      const J = (i: number): V3 => detail || (i > 0 && i < N) ? T(i) : mix3(T(i), T(i ? N - 1 : 1), 0.055)
+      const foot = (i: number, k: number): V3 => { const q = low(i, k); return detail ? q : [Math.min(q[0], xEast(q[1]) - 1), q[1], q[2]] }
+      for (let i = 0; i < N; i++) { const a = T(i), b = T(i + 1), e = 0.006; const end = detail ? e : 0.0175; bar(steel, mix3(a, b, i ? -e : -end), mix3(a, b, 1 + (i === N - 1 ? end : e)), detail ? 0.5 : 0.95, i === 0 || i === N - 1) }
       for (const k of [-1, 1]) {
         for (let i = 1; i < N; i++) if (detail) bar(steel, mix3(low(i, k), low(i + 1, k), i === 1 ? -0.05 : -0.006), mix3(low(i, k), low(i + 1, k), i === N - 1 ? 1.05 : 1.006), 0.36, i === 1 || i === N - 1)
         for (let i = 0; i <= N; i++) {
-          if (i > 0 && (detail || i % 2 === (k > 0 ? 0 : 1))) bar(steel, T(i), low(i, k), detail ? 0.25 : 0.55)
-          if (i < N && (detail || i % 2 === (k > 0 ? 0 : 1))) bar(steel, T(i), low(i + 1, k), detail ? 0.25 : 0.55)
+          if (i > 0 && (detail || i % 2 === (k > 0 ? 0 : 1))) bar(steel, J(i), foot(i, k), detail ? 0.25 : 0.55)
+          if (i < N && (detail || i % 2 === (k > 0 ? 0 : 1))) bar(steel, J(i), foot(i + 1, k), detail ? 0.25 : 0.55)
         }
       }
       // Legs, narrow at the wheels, wide under the truss.
@@ -666,7 +672,7 @@ export function build(detail: boolean): Parts {
         const north = e === N, yf = north ? 94.3 : -103.1, zf = north ? 20.4 : 34.2, xf = s + SK * yf, t = T(e), kk = [-1, 1]
         const y1 = north ? YN - 1 : YS + 1
         const B = kk.map((k): V3 => [s + SK * y1 + k * 4, y1, zSkin(y1) - 0.5]), F = kk.map((k): V3 => [xf + k * 1.1, yf - (north ? 1 : -1) * 0.8, zf]), Q: V3 = [xf, yf + (north ? 1.2 : -1.2), zf]
-        if (!detail) { bar(steel, Q, t, 0.8); bar(steel, F[0], B[0], 0.7); bar(steel, F[1], B[1], 0.7); box(steel, xf - 3, xf + 3, yf - 1.6, yf + 1.6, zf - 2.5, zf + 0.4); continue }
+        if (!detail) { bar(steel, Q, J(e), 0.8); bar(steel, F[0], B[0], 0.7); bar(steel, F[1], B[1], 0.7, s === 164 && 'top'); box(steel, xf - 3, xf + 3, yf - 1.6, yf + 1.6, zf - 2.5, zf + 0.4); continue }
         bar(steel, Q, t, 0.42, true); bar(steel, F[0], B[0], 0.42, true); bar(steel, F[1], B[1], 0.42, true)
         const nk = north ? 3 : 2
         for (let i = 1; i <= nk; i++) {
