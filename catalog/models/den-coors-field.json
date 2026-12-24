@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -71,8 +83,76 @@
       "url": "https://commons.wikimedia.org/wiki/File:Coors_field_1.JPG",
       "author": "Matt Kozlowski",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Coors Field 1 2023-04-24.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_1_2023-04-24.jpeg",
+      "author": "FASTILY",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coors Field July 2015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_July_2015.jpg",
+      "author": "Thelastcanadian",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coors Field one-mile elevation point.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_one-mile_elevation_point.jpg",
+      "author": "User Hey Paul on Flickr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Coors Field stitched panorama - June 10, 2012 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_stitched_panorama_-_June_10,_2012_-_panoramio.jpg",
+      "author": "Diarrhea",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Denver, Colorado (2025) - 118.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Denver,_Colorado_(2025)_-_118.jpg",
+      "author": "Another Believer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Denver, Colorado (2025) - 119.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Denver,_Colorado_(2025)_-_119.jpg",
+      "author": "Another Believer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coors Field (24826485634).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_(24826485634).jpg",
+      "author": "Matt Boulton",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Coors Field (25338638722).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_(25338638722).jpg",
+      "author": "Matt Boulton",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Coors Field 2 (25364136201).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_2_(25364136201).jpg",
+      "author": "Matt Boulton",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Colorado Rockies vs Los Angeles Dodgers (April 17, 2026) 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Colorado_Rockies_vs_Los_Angeles_Dodgers_(April_17,_2026)_04.jpg",
+      "author": "SDudley",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Colorado Rockies vs Los Angeles Dodgers (April 17, 2026) 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Colorado_Rockies_vs_Los_Angeles_Dodgers_(April_17,_2026)_08.jpg",
+      "author": "SDudley",
+      "license": "CC BY 4.0"
     }
   ],
   "file": "models/den-coors-field.glb",
-  "source": "generators/den-coors-field.ts"
+  "source": "generators/den-coors-field.ts",
+  "detail": "models/den-coors-field.detail.glb",
+  "detailZoom": 16
 }
