@@ -1,0 +1,100 @@
+{
+  "id": "cologne-guerzenich",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "concert-hall",
+    "event-venue",
+    "gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-guerzenich.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q153450",
+  "references": [
+    {
+      "title": "Gürzenich Anbau Westfassade (8575-77).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gürzenich_Anbau_Westfassade_(8575-77).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gürzenich Köln - Südseite-4864.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gürzenich_Köln_-_Südseite-4864.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gürzenich mit Aufzug (9099 100 101).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gürzenich_mit_Aufzug_(9099_100_101).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gürzenich Köln - 3 Kronen in der Fassade-2391.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gürzenich_Köln_-_3_Kronen_in_der_Fassade-2391.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gürzenich Ostfassade (8834-36).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gürzenich_Ostfassade_(8834-36).jpg",
+      "author": "Raymond - Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln, Gürzenich -- 2014 -- 1893.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Gürzenich_--_2014_--_1893.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bâtiment Gürzenich - Cologne (DEA2) - 2026-09-29 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bâtiment_Gürzenich_-_Cologne_(DEA2)_-_2026-09-29_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bâtiment Gürzenich - Cologne (DEA2) - 2026-09-29 - 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bâtiment_Gürzenich_-_Cologne_(DEA2)_-_2026-09-29_-_5.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gürzenich.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gürzenich.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne Gürzenich night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Gürzenich_night.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-guerzenich.glb",
+  "source": "generators/cologne-guerzenich.ts"
+}
