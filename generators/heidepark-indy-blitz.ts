@@ -164,6 +164,7 @@ function build(fine: boolean) {
     const R: P2[] = [[-48, -139.4], [-47.5, -135.6], [-52.6, -134.8], [-55, -136.2], [-53.2, -139], [-52.2, -138.6]]
     const m = R.map(([x, y]) => { const q = M(x, y, 0); return [q[0], q[1]] as P2 })
     walls(P.board, m, 0, 2.75)
+    poly(P.roof, [m[5], m[2], m[3], m[4]].map(([x, y]): V3 => [x, y, 2.75]), [0, 0, 1]) // the lean-to behind it
     const S = M(-48, -139.4, D), a = unit([-5, 0.8, 0]), b: V3 = [-a[1], a[0], 0].map((v) => -v) as V3
     const H = (u: number, v: number, z: number): V3 => [S[0] + a[0] * u + b[0] * v, S[1] + a[1] * u + b[1] * v, z]
     roof(H, 5.4, 3.85, 2.72, 3.3, 0.45, a, b)

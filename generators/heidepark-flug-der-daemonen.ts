@@ -404,6 +404,10 @@ function theme(k: CoasterKit, F: TrackFrame[], D: number, fine: boolean, P: Part
         poly(P.timber, [O(0.7, 83), O(vr, 83), O(vr, zr), O(0.7, zAt(0.7))], f)
         poly(P.timber, [O(vr, 83), O(8.2, 83), O(8.2, zAt(8.2)), O(vr, zr)], f)
       }
+      // The edges of the opening.
+      const t = (v: number, z: number, d: number) => add(W(u, v, z), mul(o, d))
+      for (const [v, s] of [[0.7, 1], [8.2, -1]]) poly(P.timber, [t(v, g0, 0), t(v, g0, 0.12), t(v, 83, 0.12), t(v, 83, 0)], mul(b, s))
+      poly(P.timber, [t(0.7, 83, 0), t(8.2, 83, 0), t(8.2, 83, 0.12), t(0.7, 83, 0.12)], [0, 0, -1])
     }
     for (const [v0, z0, v1, z1] of [[-0.7, zw - 0.45, vr, zr], [wid + 0.7, ze - 0.5, vr, zr]]) {
       const q = [W(-0.6, v0, z0), W(len + 0.6, v0, z0), W(len + 0.6, v1, z1), W(-0.6, v1, z1)], T: V3 = [0, 0, 0.3]

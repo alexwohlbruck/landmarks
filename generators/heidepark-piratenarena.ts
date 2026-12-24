@@ -69,7 +69,7 @@ function build(fine: boolean) {
     const o = [mul(N, -1), E, N, mul(E, -1)]
     q.forEach((a, i) => { const b = q[(i + 1) % 4]; poly(edge, [a, b, add(b, T), add(a, T)], o[i]) })
     // Pantile rolls.
-    if (fine && p === P.tile) for (let u = u0 + 0.2; u < u1; u += 0.36) { const a = L(u, v0, z0 + 0.02), b = L(u, v1 + 0.03, z1 + 0.02); slab(p, mul(add(a, b), 0.5), mul(sub(b, a), 0.5), mul(E, 0.08), [0, 0, 0.06], 'd') }
+    if (fine && p === P.tile) for (let u = u0 + 0.2; u < u1; u += 0.36) { const a = L(u, v0 - 0.03, z0 + 0.02), b = L(u, v1 + 0.03, z1 + 0.02); slab(p, mul(add(a, b), 0.5), mul(sub(b, a), 0.5), mul(E, 0.08), [0, 0, 0.06], 'd') }
   }
 
   // ---- stage: a round apron cut off along the set
@@ -78,7 +78,7 @@ function build(fine: boolean) {
     for (let i = 0; i <= n; i++) top.push(pt(i, STAGE))
     poly(P.plank, top, [0, 0, 1])
     for (let i = 0; i < n; i++) { const a = a0 + ((a1 - a0) * (i + 0.5)) / n; poly(P.plaster, [pt(i, GROUND), pt(i + 1, GROUND), pt(i + 1, STAGE), pt(i, STAGE)], dir(Math.cos(a), Math.sin(a))) }
-    if (fine) for (let v = 3.2; v < 12.4; v += 0.75) { const h = Math.sqrt(Math.max(0, r * r - (v - c[1]) ** 2)) - 0.1; if (h > 0.6) box(P.plaster, c[0] - h, c[0] + h, v - 0.015, v + 0.015, STAGE, STAGE + 0.012, 'd') }
+    if (fine) for (let v = 3.2; v < 12.4; v += 0.75) { const h = Math.sqrt(Math.max(0, r * r - (v - c[1]) ** 2)) - 0.1; if (h > 0.6) box(P.plaster, c[0] - h, c[0] + h, v - 0.015, v + 0.015, STAGE, STAGE + 0.03, 'd') }
   }
 
   // ---- seats: paved steps with benches, three aisles, and the brick rim
@@ -100,7 +100,7 @@ function build(fine: boolean) {
     /** A bench of the given profile (distance out, height over the tread), front to back. */
     const bench = (prof: P2[], rr: number, z: number, end: number) => { for (const [a0, a1] of runs(rr, 0.68, end)) {
       for (const [a, b] of cut(a0, a1)) prof.slice(1).forEach((v, i) => { const u = prof[i], m = out((a + b) / 2), dz = v[1] - u[1], dr = v[0] - u[0]; poly(P.dark, [q(rr + u[0], a, z + u[1]), q(rr + u[0], b, z + u[1]), q(rr + v[0], b, z + v[1]), q(rr + v[0], a, z + v[1])], [-m[0] * dz, -m[1] * dz, dr]) })
-      for (const [a, k] of [[a0, -1], [a1, 1]]) poly(P.dark, prof.map(([d, h]) => q(rr + d, a, z + h)), side(a, k))
+      for (const [a, k] of [[a0, -1], [a1, 1]]) poly(P.dark, [prof[prof.length - 1], ...prof.slice(0, -1)].map(([d, h]) => q(rr + d, a, z + h)), side(a, k))
     } }
     const last = (k: number, r1: number) => (k === 13 ? RIM + 0.4 : r1)
     if (fine) for (let k = 0; k < 14; k++) { const r1 = row(k); step(r1 - 0.8, last(k, r1 + 0.055), level(k), to(r1)); bench([[-0.48, 0], [-0.5, 0.42], [-0.12, 0.4], [-0.02, 0.8], [0.04, 0.8], [0, 0]], r1, level(k), to(r1)) }
@@ -147,7 +147,7 @@ function build(fine: boolean) {
     box(P.plank, 14.3, 15.2, -0.7, -0.6, 78.45, 80.7); box(P.plank, 15.9, 16.9, -0.7, -0.6, GROUND, 77.9); box(P.plank, 10.9, 11.9, -0.7, -0.6, GROUND, 77.8)
     if (fine) for (const [u0, u1, z] of [[15.9, 17.4, 79.4], [16.2, 17.6, 78.9], [20.4, 21.6, 79.9], [20.2, 21.2, 79.3], [16, 17.2, 80.6]]) for (let k = 0; k < 3; k++) box(P.plank, u0 + k * 0.1, u1 - k * 0.07, -0.7, -0.63, z + k * 0.17, z + k * 0.17 + 0.13)
     // Gallery on posts, with hanging board screens and a rail at its south-west end.
-    box(P.plank, 7.9, 17.9, -0.7, 2.45, 78.25, 78.45)
+    box(P.plank, 7.84, 17.9, -0.7, 2.45, 78.25, 78.45)
     for (const u of [17.75, 15.6, 13.4, 11.9, 9.6, 8]) post(P.plank, u, 2.3, GROUND, u > 10.5 ? zAt(2.7) - 0.1 : 79.6)
     for (const [u0, u1, z0, z1] of [[15.2, 16.1, 77.4, 81], [13.4, 14.2, 77.4, 79.9]]) {
       if (fine) for (let z = z0, k = 0; z < z1; z += 0.25, k++) box(P.plank, u0 - 0.06 * (k % 2), u1 + 0.05 * (k % 3), 2.42, 2.5 + 0.03 * (k % 2), z, z + 0.21)
@@ -171,7 +171,7 @@ function build(fine: boolean) {
   // ---- steel mast before the gallery: cage, furled sail, crow's nest
   {
     const m = (z: number, u = 10.35, v = 2.75) => L(u, v, z), k = fine ? 10 : 6
-    tube(P.red, [m(STAGE), m(86.6)], [0.2, 0.15], k); for (const s of [0, 0.35]) tube(P.red, [m(86.4, 10.35 - s), m(87.8 - s, 10.35 - s)], [0.05, 0.05], 4)
+    tube(P.red, [m(STAGE), m(86.6)], [0.2, 0.15], k, true); for (const s of [0, 0.35]) tube(P.red, [m(86.4, 10.35 - s), m(87.8 - s, 10.35 - s)], [0.05, 0.05], 4, true)
     const ring = (z: number, r: number, u = 10.35, v = 2.75, n = 8) => Array.from({ length: n }, (_, i) => L(u + r * Math.cos(((i + 0.5) / n) * 2 * Math.PI), v + r * Math.sin(((i + 0.5) / n) * 2 * Math.PI), z))
     const F0 = ring(85.5, 0.75), F1 = ring(85.7, 0.95), F2 = ring(86.9, 1.05), F3 = ring(86.3, 1)
     poly(P.red, F1, [0, 0, 1]); poly(P.red, F0, [0, 0, -1])
@@ -196,6 +196,7 @@ function build(fine: boolean) {
       const p = j === 1 ? P.plaster : P.red, q = (c: typeof a, k: number) => { const [f, z] = lv(c[2])[k]; return S(c[0] - (k === 0 && c[0] > 6 ? 0.9 : k === 1 && c[0] > 7.5 ? 0.35 : 0), w * c[1] * f, z) }
       poly(p, [q(a, j), q(b, j), q(b, j + 1), q(a, j + 1)], add(mul(X, w), mul(T, 0.05))) } })
     poly(P.red, [S(0, -0.6, GROUND), S(0, 0.6, GROUND), S(0, 1.2, 76.35), S(0, 1.45, 77.35), S(0, 1.4, 78.25), S(0, -1.4, 78.25), S(0, -1.45, 77.35), S(0, -1.2, 76.35)], mul(T, -1))
+    poly(P.red, [S(0.02, -1.4, 77.7), S(0.02, 1.4, 77.7), S(0.02, 1.4, 78.25), S(0.02, -1.4, 78.25)], T)
     poly(P.plank, [...st.map(([s, w]) => S(s, w * 0.95, 77.75)), ...[...st].reverse().map(([s, w]) => S(s, -w * 0.95, 77.75))], [0, 0, 1])
     // Rails: the inside of the bulwark and its cap.
     st.slice(1).forEach((b, i) => { const a = st[i]; for (const w of [1, -1]) { poly(P.red, [S(a[0], w * a[1] * 0.95, 77.75), S(b[0], w * b[1] * 0.95, 77.75), S(b[0], w * b[1] * 0.95, b[2]), S(a[0], w * a[1] * 0.95, a[2])], mul(X, -w)); tube(P.red, [S(a[0], w * a[1], a[2]), S(b[0], w * b[1], b[2])], [0.08, 0.08], 4); if (fine) tube(P.plank, [S(a[0], w * (a[1] + 0.02), 77.35), S(b[0], w * (b[1] + 0.02), 77.35)], [0.06, 0.06], 4) } })

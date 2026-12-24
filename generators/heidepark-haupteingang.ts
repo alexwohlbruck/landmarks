@@ -121,19 +121,26 @@ function build(detail: boolean) {
         poly(S.red, [arc(i, 0, o), arc(i + 1, 0, o), arc(i + 1, RING, o), arc(i, RING, o)], dir(f, 0, 1, 0))
         poly(S.red, [arc(i, RING, o), arc(i + 1, RING, o), arc(i + 1, RING, -0.7), arc(i, RING, -0.7)], inward)
         if (detail) { poly(S.red, [arc(i, 0, o), arc(i + 1, 0, o), arc(i + 1, 0, 0), arc(i, 0, 0)], dir(f, Math.cos(t), 0, Math.sin(t)))
-          const m = (q: number, e: number) => { const a = Math.PI * (1 - (i + 0.5 + e) / N); return P(f, c + (r - q) * Math.cos(a), o + 0.012, SPR + (RISE - q) * Math.sin(a)) }
+          const m = (q: number, e: number) => { const a = Math.PI * (1 - (i + 0.5 + e) / N); return P(f, c + (r - q) * Math.cos(a), o + 0.02, SPR + (RISE - q) * Math.sin(a)) }
           poly(S.yellow, [m(0.02, -0.06), m(0.02, 0.06), m(RING - 0.02, 0.06), m(RING - 0.02, -0.06)], dir(f, 0, 1, 0)) } // mortar joints
       }
       for (const q of [-1, 1]) {
         const a = c + q * r, b = c + q * (r - RING)
         panel(S.red, f, Math.min(a, b), Math.max(a, b), 0.3, SPR, o)
+        if (detail) poly(S.red, [P(f, a, 0, 0.3), P(f, a, o, 0.3), P(f, a, o, SPR), P(f, a, 0, SPR)], dir(f, q, 0, 0))
         poly(S.red, [P(f, b, o, -G), P(f, b, -0.7, -G), P(f, b, -0.7, SPR), P(f, b, o, SPR)], dir(f, -q, 0, 0))
         box(S.yellow, f, Math.min(a, b) - 0.04, Math.max(a, b) + 0.04, 0, o + 0.05, -G, 0.3, 'abft')
       }
-      if (detail) for (const h of [0.55, 0.8, 1.05]) for (const q of [-1, 1]) { const a = c + q * r, b = c + q * (r - RING); panel(S.yellow, f, Math.min(a, b), Math.max(a, b), h - 0.012, h + 0.012, o + 0.012) }
+      if (detail) for (const h of [0.55, 0.8, 1.05]) for (const q of [-1, 1]) { const a = c + q * r, b = c + q * (r - RING); panel(S.yellow, f, Math.min(a, b), Math.max(a, b), h - 0.012, h + 0.012, o + 0.02) }
     }
     // The back of the arcade wall, so the passage has an inside.
-    for (const [c, r] of [[-3.75, 0.55], [0, 0.6], [3.75, 0.55]]) panel(S.yellow, { ...f, u: f.u, v: neg(f.v) }, c - r, c + r, -G, FL - 0.2, 0.7)
+    const inside: F = { ...f, v: neg(f.v) }
+    s = -HWG
+    for (const [c, r] of [...arches, [HWG + 9, 9 + RING] as [number, number]]) { panel(S.yellow, inside, s, c - r + RING, -G, FL - 0.1, 0.7); s = c + r - RING }
+    for (const [c, r] of arches) for (let i = 0; i < N; i++) {
+      const [a, b] = [i, i + 1].map((k) => { const t = Math.PI * (1 - k / N); return [c + (r - RING) * Math.cos(t), SPR + (RISE - RING) * Math.sin(t)] })
+      poly(S.yellow, [P(inside, a[0], 0.7, a[1]), P(inside, b[0], 0.7, b[1]), P(inside, b[0], 0.7, FL - 0.1), P(inside, a[0], 0.7, FL - 0.1)], dir(inside, 0, 1, 0))
+    }
 
     // The timbered storey, jettied out over the arches.
     const g: F = { ...f, o: [f.o[0], f.o[1] + f.v[1] * JET] }
@@ -152,7 +159,8 @@ function build(detail: boolean) {
   poly(S.timber, [P(front, -HWG, 0, FL - 0.1), P(front, HWG, 0, FL - 0.1), P(front, HWG, -9, FL - 0.1), P(front, -HWG, -9, FL - 0.1)], [0, 0, -1])
   for (const q of [-1, 1]) {
     const x = q * 3.75
-    poly(S.yellow, [[x, -3.9, 0], [x, 3.7, 0], [x, 3.7, FL + G], [x, -3.9, FL + G]], [-q, 0, 0])
+    // The passage walls and the end walls, seen from inside the outer bays too.
+    for (const [at, k] of [[x, -q], [x + q * 0.1, q], [q * (HWG - 0.1), -q]]) poly(S.yellow, [[at, -3.9, 0], [at, 3.7, 0], [at, 3.7, FL + G], [at, -3.9, FL + G]], [k, 0, 0])
     for (const [f, d] of [[front, -2.4], [rear, -2.4]] as [F, number][]) {
       panel(S.yellow, f, Math.min(x, q * HWG), Math.max(x, q * HWG), -G, FL, d)
       panel(S.red, f, q * 5.6 - 0.8, q * 5.6 + 0.8, 0.9, 2.1, d + 0.03)
@@ -162,7 +170,7 @@ function build(detail: boolean) {
     panel(S.yellow, e, -4.5, 4.5, -G, FL, 0); panel(S.white, e, -4.78, 4.78, FL, TOP, 0)
     beam(e, -4.78, 4.78, FL - 0.1, FL + 0.16); beam(e, -4.78, 4.78, 3.72, 3.86)
     for (const p of [-4.7, -3.1, -1.4, 1.4, 3.1, 4.7]) beam(e, p - 0.08, p + 0.08, FL, TOP)
-    pane(e, 0, 4.68, 0.7, 0.6)
+    pane(e, 2.25, 4.68, 0.7, 0.6) // clear of the wings' roofs
     if (detail) for (const p of [-3.9, 3.9]) poly(S.timber, [P(e, p - 0.7, 0.055, 3.86), P(e, p - 0.5, 0.055, 3.86), P(e, p + 0.7, 0.055, TOP), P(e, p + 0.5, 0.055, TOP)], dir(e, 0, 1, 0))
   }
   // Hipped roof.
@@ -174,21 +182,22 @@ function build(detail: boolean) {
   poly(S.red, [c3(1, EAVE), c3(2, EAVE), B], [1, 0, 1]); poly(S.red, [c3(3, EAVE), c3(0, EAVE), A], [-1, 0, 1])
   for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; poly(S.timber, [c3(i, EAVE), c3(j, EAVE), c3(j, EAVE - T), c3(i, EAVE - T)], [[0, -1, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0]][i] as V3) }
   poly(S.timber, [0, 1, 2, 3].map((i) => c3(i, EAVE - T)), [0, 0, -1])
-  /** A tile roll along a hip or ridge. */
-  const roll = (a: V3, b: V3, r = 0.11, m: K = 'red') => {
+  /** A tile roll along a hip or ridge; its edges `drop` into the roof on both sides. */
+  const roll = (a: V3, b: V3, r = 0.11, m: K = 'red', drop = r) => {
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n: P2 = [-(b[1] - a[1]) / l * r, (b[0] - a[0]) / l * r], up = (p: V3, q: number, h: number): V3 => [p[0] + n[0] * q, p[1] + n[1] * q, p[2] + h]
-    for (const q of [-1, 1]) poly(S[m], [up(a, q, -0.02), up(b, q, -0.02), up(b, 0, r), up(a, 0, r)], [n[0] * q, n[1] * q, r])
+    for (const q of [-1, 1]) poly(S[m], [up(a, q, -drop), up(b, q, -drop), up(b, 0, r), up(a, 0, r)], [n[0] * q, n[1] * q, r])
   }
   if (detail) { roll(A, B); for (const [i, e] of [[0, A], [3, A], [1, B], [2, B]] as [number, V3][]) roll(c3(i, EAVE), e) }
   // Small gables on both ends.
   for (const q of [-1, 1]) {
     const e: F = { o: [0, -0.1], u: [0, 1], v: [q, 0] }, d = 8.35, w = 1.25, top = 7.95, lo = 6.35, back = 6.2
-    panel(S.white, e, -w + 0.2, w - 0.2, EAVE, lo, d - 0.2); poly(S.white, [P(e, -w + 0.2, d - 0.2, lo), P(e, w - 0.2, d - 0.2, lo), P(e, 0, d - 0.2, top - 0.1)], [q, 0, 0])
+    const eave = lo - 0.09 + (0.2 * (top - lo)) / w; poly(S.white, [P(e, 0, d - 0.2, top - 0.09), P(e, -w + 0.2, d - 0.2, eave), P(e, -w + 0.2, d - 0.2, EAVE), P(e, w - 0.2, d - 0.2, EAVE), P(e, w - 0.2, d - 0.2, eave)], [q, 0, 0])
     pane(e, 0, 6.75, 0.3, 0.36, d - 0.2, 2, 2)
     for (const k of [-1, 1]) {
       poly(S.red, [P(e, k * w, d, lo), P(e, 0, d, top), P(e, 0, back, top), P(e, k * w, back + 1, lo)], [0, k, 1])
+      poly(S.timber, [P(e, k * w, d, lo - 0.1), P(e, 0, d, top - 0.1), P(e, 0, d - 0.2, top - 0.1), P(e, k * w, d - 0.2, lo - 0.1)], [0, -k, -1])
       poly(S.timber, [P(e, k * w, d, lo), P(e, 0, d, top), P(e, 0, d, top - 0.2), P(e, k * w, d, lo - 0.18)], [q, 0, 0])
-      poly(S.white, [P(e, k * (w - 0.2), d - 0.2, EAVE), P(e, k * (w - 0.2), d - 0.2, lo + 0.1), P(e, k * (w - 0.2), 7, lo + 0.1), P(e, k * (w - 0.2), 7, EAVE)], [0, k, 0])
+      poly(S.white, [P(e, k * (w - 0.2), d - 0.2, EAVE), P(e, k * (w - 0.2), d - 0.2, eave), P(e, k * (w - 0.2), 7, eave), P(e, k * (w - 0.2), 7, EAVE)], [0, k, 0])
     }
   }
 
@@ -204,7 +213,7 @@ function build(detail: boolean) {
     loft(S.timber, [at(r, head - 0.02), at(r * 1.42, head - 0.02), at(r * 1.42, head + 0.08)])
     const skin = [at(r * 1.42, head + 0.08), at(r * 0.98, head + 0.42), at(r * 0.68, head + 1.0), at(0.06, tip)]
     loft(S.red, skin)
-    for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) roll(skin[j][i], skin[j + 1][i], detail ? 0.045 : 0.07, 'slate') // metal hips
+    for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { const a = skin[j][i], b = skin[j + 1][i], w = detail ? 0.045 : 0.07; roll(a, b, w, 'slate', 0.02 + (w * Math.tan(Math.PI / n) * (b[2] - a[2])) / Math.hypot(b[0] - a[0], b[1] - a[1])) } // metal hips
     lathe(S.yellow, x, y, detail ? [[0.0, tip - 0.08], [0.13, tip], [0.06, tip + 0.1], [0.12, tip + 0.2], [0.1, tip + 0.3], [0.02, tip + 0.42], [0, tip + 0.75]] : [[0.12, tip - 0.05], [0.12, tip + 0.25], [0, tip + 0.6]], detail ? 8 : 4)
     lathe(S.yellow, x, y, detail ? [[0, foot - 0.12], [0.11, foot - 0.04], [0.11, foot + 0.06], [0.05, foot + 0.14]] : [[0, foot - 0.12], [0.12, foot], [0.06, foot + 0.14]], detail ? 8 : 4)
     for (let i = 0; i < n; i++) {
@@ -256,24 +265,26 @@ function build(detail: boolean) {
   }
 
   // ---------------------------------------------------------------- wings ----
-  type Wing = { pts: P2[]; W: number; H: number; E: number; hip: number; roof: K; far?: K; over: number }
-  /** A mitred gable roof along a ridge line, its far end hipped. Returns wall frames on both sides, `side` 1 to the right of the line. */
-  const wing = ({ pts, W, H, E, hip, roof: near, far = near, over }: Wing) => {
+  type Wing = { pts: P2[]; W: number; H: number; E: number; hip: number; roof: K; far?: K; over: number; cut?: [0 | 1, number] }
+  /** A mitred gable roof along a ridge line, its far end hipped. `cut` ends its near end on the plane x or y = a value, along the gate house. Returns wall frames on both sides, `side` 1 to the right of the line, `s` where each wall starts. */
+  const wing = ({ pts, W, H, E, hip, roof: near, far = near, over, cut }: Wing) => {
     const n = pts.length, d = pts.slice(1).map((p, i) => { const q = pts[i], l = Math.hypot(p[0] - q[0], p[1] - q[1]); return [(p[0] - q[0]) / l, (p[1] - q[1]) / l] as P2 })
     const off = (i: number, w: number): P2 => {
       const a = d[Math.max(0, i - 1)], b = d[Math.min(d.length - 1, i)], na: P2 = [a[1], -a[0]], nb: P2 = [b[1], -b[0]]
       const k = w / (1 + na[0] * nb[0] + na[1] * nb[1]); return [pts[i][0] + (na[0] + nb[0]) * k, pts[i][1] + (na[1] + nb[1]) * k]
     }
     const at = (p: P2, h: number): V3 => [p[0], p[1], h <= -G ? 0 : z(h)]
-    const e = d[n - 2], ridge = pts.map((p, i) => i === n - 1 ? [p[0] - e[0] * hip, p[1] - e[1] * hip] as P2 : p)
-    const walls: Record<string, { f: F; l: number }> = {}
+    /** How far along the first run the cut lies from a near corner, and that corner moved onto it. */
+    const slip = (p: P2) => cut ? (cut[1] - p[cut[0]]) / d[0][cut[0]] : 0, on = (p: P2): P2 => [p[0] + d[0][0] * slip(p), p[1] + d[0][1] * slip(p)]
+    const e = d[n - 2], ridge = pts.map((p, i) => i === n - 1 ? [p[0] - e[0] * hip, p[1] - e[1] * hip] as P2 : i ? p : on(p))
+    const walls: Record<string, { f: F; l: number; s?: number }> = {}
     for (let i = 0; i < n - 1; i++) for (const q of [1, -1]) {
-      const roof = i ? far : near, v: V3 = [d[i][1] * q, -d[i][0] * q, 0], a = off(i, W * q), b = off(i + 1, W * q)
+      const roof = i ? far : near, v: V3 = [d[i][1] * q, -d[i][0] * q, 0], a = i ? off(i, W * q) : on(off(i, W * q)), b = off(i + 1, W * q)
       poly(S[roof], [at(a, E), at(b, E), at(ridge[i + 1], H), at(ridge[i], H)], [v[0], v[1], 1])
       poly(S.timber, [at(a, E), at(b, E), at(b, E - T), at(a, E - T)], v)
       const wa = off(i, (W - over) * q), wb0 = off(i + 1, (W - over) * q), wb: P2 = i === n - 2 ? [wb0[0] - e[0] * over, wb0[1] - e[1] * over] : wb0
-      poly(S.timber, [at(a, E - T), at(b, E - T), at(wb0, E - T), at(wa, E - T)], [0, 0, -1])
-      walls[`${i}${q > 0 ? 'r' : 'l'}`] = { f: { o: wa, u: d[i], v: [v[0], v[1]] }, l: Math.hypot(wb[0] - wa[0], wb[1] - wa[1]) }
+      poly(S.timber, [at(a, E - T), at(b, E - T), at(wb0, E - T), at(i ? wa : on(wa), E - T)], [0, 0, -1])
+      walls[`${i}${q > 0 ? 'r' : 'l'}`] = { f: { o: wa, u: d[i], v: [v[0], v[1]] }, l: Math.hypot(wb[0] - wa[0], wb[1] - wa[1]), s: i ? 0 : slip(wa) }
       if (detail) roll(at(ridge[i], H), at(ridge[i + 1], H), 0.1, roof)
     }
     const a = off(n - 1, W), b = off(n - 1, -W), out: V3 = [e[0], e[1], 0]
@@ -284,9 +295,11 @@ function build(detail: boolean) {
     return walls
   }
   /** A low timbered wall: filling, stone plinth, posts and rails. */
-  const wall = ({ f, l }: { f: F; l: number }, top: number, fill: K, posts: number, s0 = 0) => {
+  const wall = ({ f, l, s: s0 = 0 }: { f: F; l: number; s?: number }, top: number, fill: K, posts: number) => {
     panel(S[fill], f, s0, l, -G, top, 0); panel(S.red, f, s0, l, -G, 0.45, 0.02)
-    for (let i = 0; i <= posts; i++) { const s = s0 + 0.08 + ((l - s0 - 0.16) * i) / posts; beam(f, s - 0.08, s + 0.08, 0.45, top) }
+    const gap = (l - 0.16) / posts
+    for (let s = l - 0.08; s > s0 + 0.3; s -= gap) beam(f, s - 0.08, s + 0.08, 0.45, top)
+    beam(f, s0, s0 + 0.16, 0.45, top)
     beam(f, s0, l, 0.45, 0.57); beam(f, s0, l, top - 0.72, top - 0.6)
   }
   /** Small round-headed panels under the eaves. */
@@ -306,25 +319,39 @@ function build(detail: boolean) {
     poly(S[awn], [a[3], a[2], P(f, s + hw + 0.12, 0.75, 1.97), P(f, s - hw - 0.12, 0.75, 1.97)], dir(f, 0, 1, 0))
   }
 
+  /** The ticket wing's own back wall beside the gate house (outline: OSM; its timbering is invented). */
+  const back = (y: number, x0: number, side: { f: F; s?: number }, W: number, over: number, H: number, E: number, p: P2, q: P2) => {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]), dx = (q[0] - p[0]) / l, dy = (q[1] - p[1]) / l
+    const rx = p[0] + (dx * (y - p[1])) / dy, run = W / -dy, wx = side.f.o[0] + side.f.u[0] * side.s!, ex = rx + run, f: F = { o: [0, y], u: [1, 0], v: [0, 1] }
+    const h0 = H - ((rx - x0) / run) * (H - E)
+    panel(S.red, f, x0, wx, -G, E - T, 0)
+    poly(S.red, [P(f, x0, 0, E - T), P(f, ex, 0, E - T), P(f, ex, 0, E), P(f, rx, 0, H), P(f, x0, 0, h0)], [0, 1, 0])
+    beam(f, x0, wx, 0.45, 0.57); beam(f, x0, wx, E - T - 0.12, E - T); for (const s of [x0 + 0.08, (x0 + wx) / 2, wx - 0.08]) beam(f, s - 0.08, s + 0.08, 0.57, E - T - 0.12)
+    poly(S.timber, [P(f, rx, 0.04, H), P(f, ex, 0.04, E), P(f, ex, 0.04, E - T), P(f, rx, 0.04, H - 0.2)], [0, 1, 0]); poly(S.timber, [P(f, rx, 0.04, H), P(f, ex, 0.04, E), P(f, ex, 0.04, E - T), P(f, rx, 0.04, H - 0.2)], [0, -1, 0])
+  }
+
   const TC: P2 = [-17.25, -7.3]
   { // Shop wing between gate house and tower.
-    const E = 3.15, top = E - T, w = wing({ pts: [[-7.4, -0.83], [-17.0, -5.63]], W: 3.2, H: 4.7, E, hip: 0, roof: 'red', over: 0.6 })
+    const E = 3.15, top = E - T, w = wing({ pts: [[-7.4, -0.83], [-17.0, -5.63]], W: 3.2, H: 4.7, E, hip: 0, roof: 'red', over: 0.6, cut: [0, -7.5] })
+    { const e = w.end, m = e.l / 2; poly(S.white, [P(e.f, 0, 0, -G), P(e.f, e.l, 0, -G), P(e.f, e.l, 0, top + 0.1), P(e.f, m, 0, 4.6), P(e.f, 0, 0, top + 0.1)], dir(e.f, 0, 1, 0)) } // its far end, beside the tower
     // Walking from the gate to the tower the forecourt lies on the left.
     wall(w['0l'], top, 'white', 7); wall(w['0r'], top, 'white', 7)
     const f = w['0l'].f
     for (const s of [2.55, 4.45, 6.35]) stall(f, s, 0.72, 'white')
     pane(f, 1.15, 1.5, 0.3, 0.55, 0, 2, 4)
-    for (const s of [2.2, 4.9, 7.6]) pane(w['0r'].f, s, 1.5, 0.5, 0.55)
-    if (detail) { arcs(w['0l'], 0.3, 7.5, top, 9); arcs(w['0r'], 0.3, 9.5, top, 11) }
+    for (const s of [2.2, 4.9, 7.6]) pane(w['0r'].f, s, 1.5, 0.5, 0.55, 0.03)
+    if (detail) { arcs(w['0l'], 0.3, 7.5, top, 9); arcs(w['0r'], w['0r'].s! + 0.3, 9.5, top, 12) }
   }
   { // Pavilion left of the tower, blue glazed tiles.
     const E = 2.95, top = E - T, w = wing({ pts: [[-18.6, -6.87], [-27.4, -11.49]], W: 2.85, H: 5.05, E, hip: 2.5, roof: 'slate', over: 0.5 })
     for (const k of ['0l', '0r', 'end']) wall(w[k], top, 'red', k === 'end' ? 3 : 4)
+    { const [a, b] = [w['0l'].f.o, w['0r'].f.o], q = (p: P2, h: number): V3 => [p[0], p[1], h <= -G ? 0 : z(h)], m: P2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], k = 0.5 / Math.hypot(b[0] - a[0], b[1] - a[1]), a1: P2 = [a[0] - (b[0] - a[0]) * k, a[1] - (b[1] - a[1]) * k], b1: P2 = [b[0] + (b[0] - a[0]) * k, b[1] + (b[1] - a[1]) * k], o: V3 = [-w.end.f.v[0], -w.end.f.v[1], 0]; poly(S.red, [q(a, -G), q(b, -G), q(b, top), q(a, top)], o); poly(S.red, [q(a1, top), q(b1, top), q(b1, E), q(m, 5.05), q(a1, E)], o) } // its near end, beside the tower
     stall(w['0l'].f, 5.0, 1.3, 'red', 'red'); stall(w.end.f, 2.3, 1.0, 'red', 'red')
     pane(w['0r'].f, 5, 1.55, 0.5, 0.5)
   }
   { // Ticket wing on the right, turning the corner.
-    const E = 3.45, top = E - T, w = wing({ pts: [[8.0, 0.75], [13.05, -11.05], [20.4, -13.05]], W: 2.25, H: 5.6, E, hip: 1.9, roof: 'slate', far: 'red', over: 0.45 })
+    const E = 3.45, top = E - T, w = wing({ pts: [[8.0, 0.75], [13.05, -11.05], [20.4, -13.05]], W: 2.25, H: 5.6, E, hip: 1.9, roof: 'slate', far: 'red', over: 0.45, cut: [1, 0.84] })
+    back(0.84, 7.5, w['0l'], 2.25, 0.45, 5.6, E, [8.0, 0.75], [13.05, -11.05])
     for (const [k, n] of [['0r', 6], ['0l', 6], ['1r', 4], ['1l', 4], ['end', 2]] as const) wall(w[k], top, k === 'end' ? 'white' : 'red', n)
     for (const s of [6.4, 9.6]) stall(w['0r'].f, s, 1.1, 'red')
     for (const s of [2.6, 5.4]) stall(w['1r'].f, s, 1.0, 'red')
@@ -338,7 +365,7 @@ function build(detail: boolean) {
   loft(S.timber, [hex(R1, F2 - 0.12), hex(R2 + 0.08, F2 - 0.12), hex(R2 + 0.08, F2 + 0.08), hex(R2, F2 + 0.08)])
   loft(S.timber, [hex(R2, TE - T), hex(4.6, TE - T), hex(4.6, TE)])
   loft(S.slate, detail ? [hex(4.6, TE), hex(3.0, 7.92), hex(2.05, 8.72), hex(0.36, 11.9)] : [hex(4.6, TE), hex(2.05, 8.65), hex(0.36, 11.9)])
-  if (detail) for (let i = 0; i < 6; i++) { const a = [hex(4.6, TE)[i], hex(3.0, 7.92)[i], hex(2.05, 8.72)[i], hex(0.36, 11.9)[i]]; for (let j = 0; j < 3; j++) roll(a[j], a[j + 1], 0.09, 'slate') }
+  if (detail) for (let i = 0; i < 6; i++) { const a = [hex(4.6, TE)[i], hex(3.0, 7.92)[i], hex(2.05, 8.72)[i], hex(0.36, 11.9)[i]]; for (let j = 0; j < 3; j++) roll(a[j], a[j + 1], 0.09, 'slate', 0.02 + (0.09 * Math.tan(Math.PI / 6) * (a[j + 1][2] - a[j][2])) / Math.hypot(a[j + 1][0] - a[j][0], a[j + 1][1] - a[j][1])) }
   loft(S.red, [hex(0.36, 11.86), hex(0.5, 11.86), hex(0.48, 11.98), hex(0.24, 12.4)])
   lathe(S.yellow, TC[0], TC[1], detail ? [[0.27, 12.4], [0.27, 12.47], [0.1, 12.5], [0.2, 12.66], [0.18, 12.82], [0.04, 13.0], [0, 13.05]] : [[0.27, 12.4], [0.22, 12.75], [0, 13.05]], detail ? 10 : 6)
   for (let i = 0; i < 6; i++) {
@@ -359,11 +386,12 @@ function build(detail: boolean) {
     beam(b, -h2, h2, 5.02, 5.14); beam(b, -h2, h2, 6.62, 6.78)
     for (const s of [-0.88, 0.88]) {
       pane(b, s, 5.88, 0.36, 0.56, 0, 3, 4)
-      for (const q of [-1, 1]) { panel(S.yellow, b, s + q * 0.6 - 0.14, s + q * 0.6 + 0.14, 5.25, 6.5, detail ? 0.07 : 0.04); if (detail) panel(S.slate, b, s + q * 0.6 - 0.17, s + q * 0.6 + 0.17, 5.21, 6.54, 0.06) }
+      for (const q of [-1, 1]) { panel(S.yellow, b, s + q * 0.6 - 0.14, s + q * 0.6 + 0.14, 5.25, 6.5, detail ? 0.07 : 0.04); if (detail) panel(S.slate, b, s + q * 0.6 - 0.17, s + q * 0.6 + 0.17, 5.21, 6.54, 0.045) }
     }
     if (detail) for (const s of [-h2 + 0.09, 0, h2 - 0.09]) { // eaves and jetty brackets
       poly(S.timber, [P(b, s - 0.06, 0.05, 6.1), P(b, s + 0.06, 0.05, 6.1), P(b, s + 0.06, 0.62, TE - T), P(b, s - 0.06, 0.62, TE - T)], dir(b, 0, 1, -1))
       for (const q of [-1, 1]) poly(S.timber, [P(b, s + q * 0.06, 0, 6.1), P(b, s + q * 0.06, 0, TE - T), P(b, s + q * 0.06, 0.62, TE - T)], dir(b, q, 0, 0))
+      poly(S.timber, [P(b, s - 0.06, 0, 6.1), P(b, s + 0.06, 0, 6.1), P(b, s + 0.06, 0.05, 6.1), P(b, s - 0.06, 0.05, 6.1)], [0, 0, -1])
     }
     // Balconies on every other side.
     if (i % 2 === 0) {

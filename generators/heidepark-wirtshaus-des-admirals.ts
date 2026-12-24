@@ -67,12 +67,12 @@ function build(detail: boolean) {
   // ------------------------------------------------------- walls, windows ----
   const pane = (f: F, s: number, h: number, hw: number, hh: number, d: number, cols = 2, rows = 3) => {
     const e = detail ? 0.09 : 0.13
-    panel(S.white, f, s - hw - e, s + hw + e, h - hh - e, h + hh + e, d + 0.03)
+    panel(S.white, f, s - hw - e, s + hw + e, h - hh - e, h + hh + e, d + 0.042)
     if (!detail) hw -= 0.03
-    panel(S.window, f, s - hw, s + hw, h - hh, h + hh, d + 0.055)
+    panel(S.window, f, s - hw, s + hw, h - hh, h + hh, d + 0.062)
     if (!detail) return
-    for (let i = 1; i < cols; i++) { const x = s - hw + (2 * hw * i) / cols; panel(S.white, f, x - 0.022, x + 0.022, h - hh, h + hh, d + 0.075) }
-    for (let i = 1; i < rows; i++) { const y = h - hh + (2 * hh * i) / rows; panel(S.white, f, s - hw, s + hw, y - 0.02, y + 0.02, d + 0.075) }
+    for (let i = 1; i < cols; i++) { const x = s - hw + (2 * hw * i) / cols; panel(S.white, f, x - 0.022, x + 0.022, h - hh, h + hh, d + 0.082) }
+    for (let i = 1; i < rows; i++) { const y = h - hh + (2 * hh * i) / rows; panel(S.white, f, s - hw, s + hw, y - 0.02, y + 0.02, d + 0.082) }
   }
   /** A half-timbered wall on d=0 of a frame, with windows and doors. */
   const wall = (f: F, s0: number, s1: number, top: number, wins: number[], doors: number[] = [], h1 = top) => {
@@ -94,7 +94,7 @@ function build(detail: boolean) {
 
   // --------------------------------------------------------------- roofs ----
   const T = 0.38 // the thatch's cut edge
-  type End = { kind: 'open' } | { kind: 'gable'; ridge: number } | { kind: 'hip'; run: number } | { kind: 'round' }
+  type End = { kind: 'open' } | { kind: 'gable'; ridge: number; wall: number } | { kind: 'hip'; run: number } | { kind: 'round' }
   /**
    * A ridged thatch roof: ridge from s=0 to s=L on d=0, half width W, one end
    * buried in its neighbour. Verge at s=L; the ridge may run on past it.
@@ -105,10 +105,12 @@ function build(detail: boolean) {
     for (const [i, q] of [f, g].entries()) {
       poly(S.thatch, [P(q, 0, 0, H), P(q, rl, 0, H), P(q, el, W, E), P(q, 0, W, E)], dir(q, 0, 0.5, 1))
       poly(S.thatch, [P(q, 0, W, E), P(q, el, W, E), P(q, el - (end.kind === 'hip' ? 0.1 : 0), W - 0.12, E - T), P(q, 0, W - 0.12, E - T)], dir(q, 0, 1, 0))
-      poly(S.timber, [P(q, 0, W - 0.12, E - T), P(q, el, W - 0.12, E - T), P(q, el, W - 1.3, E - T + 0.02), P(q, 0, W - 1.3, E - T + 0.02)], [0, 0, -1])
+      const sl = end.kind === 'gable' ? end.wall : end.kind === 'hip' ? el - 0.12 : el // the level soffit stops at a gable's wall
+      poly(S.timber, [P(q, 0, W - 0.12, E - T), P(q, sl, W - 0.12, E - T), P(q, sl, W - 1.3, E - T + 0.02), P(q, 0, W - 1.3, E - T + 0.02)], [0, 0, -1])
       if (end.kind === 'gable') { // verge: the cut edge of the thatch and its underside
         const t = T * 1.25, a = P(q, rl, 0, H), b = P(q, L, W, E), c = P(q, L, W, E - t), d = P(q, rl, 0, H - t)
         poly(S.thatch, [a, b, c, d], dir(q, 1, 0, 0))
+        poly(S.thatch, [b, c, P(q, L - 1.6, W, E - t), P(q, L - 1.6, W, E)], dir(q, 0, 1, 0)); poly(S.thatch, [P(q, L - 1.6, W, E - t), P(q, L - 1.6, W, E - T), P(q, L - 1.6, W - 0.12, E - T)], dir(q, -1, 0, 0))
         poly(S.timber, [d, c, P(q, L - 1.6, W, E - t), P(q, L - 1.6, 0, H - t)], dir(q, 0, -0.5, -1))
       }
       if (i === 0 && end.kind === 'round') {
@@ -125,7 +127,7 @@ function build(detail: boolean) {
       const h: F = { o: [f.o[0] + f.u[0] * L, f.o[1] + f.u[1] * L], u: f.v, v: f.u }
       poly(S.thatch, [P(h, 0, 0, H), P(h, -W, end.run, E), P(h, W, end.run, E)], dir(h, 0, 0.5, 1))
       poly(S.thatch, [P(h, -W, end.run, E), P(h, W, end.run, E), P(h, W - 0.1, end.run - 0.12, E - T), P(h, -W + 0.1, end.run - 0.12, E - T)], dir(h, 0, 1, 0))
-      poly(S.timber, [P(h, -W, end.run - 0.12, E - T), P(h, W, end.run - 0.12, E - T), P(h, W, end.run - 1.3, E - T), P(h, -W, end.run - 1.3, E - T)], [0, 0, -1])
+      poly(S.timber, [P(h, -W + 0.12, end.run - 0.12, E - T), P(h, W - 0.12, end.run - 0.12, E - T), P(h, W - 0.12, end.run - 1.3, E - T), P(h, -W + 0.12, end.run - 1.3, E - T)], [0, 0, -1])
     }
     if (heather) { // the rolled heather ridge
       const w = 0.62, dh = 0.95 * ((H - E) / W) * w
@@ -164,9 +166,12 @@ function build(detail: boolean) {
     if (detail) box(S.brick, f, s - hw - 0.5, s + hw + 0.5, d, d + 0.12, base - 0.12, base + 0.05, 'ft')
   }
   /** A half-timbered gable: a wall to the eaves and its triangle, on d=0. */
-  const gable = (f: F, W: number, E: number, H: number, rows: [number, number[]][], wins: number[], doors: number[] = []) => {
+  /** `under`: the verge's underside at the ridge and its fall, `out` how far the eaves run past the wall; the brick is closed up to them. */
+  const gable = (f: F, W: number, E: number, H: number, under: number, fall: number, out: number, rows: [number, number[]][], wins: number[], doors: number[] = []) => {
     wall(f, -W, W, E, wins, doors)
-    poly(S.brick, [P(f, -W, 0, E), P(f, W, 0, E), P(f, 0, 0, H)], dir(f, 0, 1, 0))
+    const u = (s: number) => under + 0.02 - Math.abs(s) * fall, X = W + out
+    poly(S.brick, [P(f, 0, 0, u(0)), P(f, -W, 0, u(W)), P(f, -W, 0, E), P(f, W, 0, E), P(f, W, 0, u(W))], dir(f, 0, 1, 0))
+    for (const q of [-1, 1]) poly(S.brick, [P(f, q * W, 0, u(X)), P(f, q * W, 0, u(W)), P(f, q * X, 0, u(X))], dir(f, 0, 1, 0))
     const half = (h: number) => (W * (H - h)) / (H - E)
     for (let h = E + 0.02; h < H - 1.2; h += detail ? 1.5 : 3) panel(S.timber, f, -half(h + 0.18), half(h + 0.18), h, h + 0.18, 0.022)
     const step = detail ? 1.3 : 2.6
@@ -202,8 +207,8 @@ function build(detail: boolean) {
   wall({ o: [RX - wS, 0], u: [0, -1], v: [-1, 0] }, 11.5, SL + RUN - J[1] - back, eave, [14.5, 15.9, 18.3, 21, 23.4, 24.8, 27.6, 29], [19.7])
   // The gabled porch towards the road.
   const pch: F = { o: [9, -19.8], u: [1, 0], v: [0, 1] }
-  roof(pch, 9.4, 4.1, 8.7, 3.95, { kind: 'gable', ridge: 9.8 })
-  gable({ o: [17.6, -19.8], u: [0, 1], v: [1, 0] }, 3.3, 3.95, 7.7, [[4.8, [-0.6, 0.6]]], [-2, 2], [-0.55, 0.55])
+  roof(pch, 9.4, 4.1, 8.7, 3.95, { kind: 'gable', ridge: 9.8, wall: 8.6 })
+  gable({ o: [17.6, -19.8], u: [0, 1], v: [1, 0] }, 3.3, 3.95, 7.7, 8.225, 4.75 / 4.1, 0.8, [[4.8, [-0.6, 0.6]]], [-2, 2], [-0.55, 0.55])
   for (const q of [-1, 1]) wall({ o: [0, -19.8 + q * 3.3], u: [1, 0], v: [0, q] }, RX + wS, 17.6, 3.55, [])
 
   // -------------------------------------------------- the north-west hall ----
@@ -229,18 +234,18 @@ function build(detail: boolean) {
   // Its gabled porch to the north.
   const sP = 18.0 // station along the hall's ridge
   const po: P2 = [J[0] + uB[0] * sP, J[1] + uB[1] * sP]
-  roof({ o: po, u: vB, v: uB }, 14.3, 4.6, 8.6, 3.2, { kind: 'gable', ridge: 14.8 })
-  gable({ o: [po[0] + vB[0] * 13.4, po[1] + vB[1] * 13.4], u: uB, v: vB }, 3.8, 3.25, 7.7, [[4.7, [-0.6, 0.6]]], [-2.4, 2.4], [-0.55, 0.55])
+  roof({ o: po, u: vB, v: uB }, 14.3, 4.6, 8.6, 3.2, { kind: 'gable', ridge: 14.8, wall: 13.4 })
+  gable({ o: [po[0] + vB[0] * 13.4, po[1] + vB[1] * 13.4], u: uB, v: vB }, 3.8, 3.25, 7.7, 8.125, 5.4 / 4.6, 0.8, [[4.7, [-0.6, 0.6]]], [-2.4, 2.4], [-0.55, 0.55])
   for (const q of [-1, 1]) wall({ o: [po[0] + uB[0] * q * 3.8, po[1] + uB[1] * q * 3.8], u: vB, v: q > 0 ? uB : neg(uB) }, wB, 13.4, 2.85, q > 0 ? [] : [11.6])
 
   // ----------------------------------------------------- north-east wing ----
   const uC: P2 = [0.889, 0.457], vC: P2 = [0.457, -0.889]
   const ne: F = { o: J, u: uC, v: vC }
   const LC = 11.6, WC = 9.7, mC = (HB - EB) / WC, wC = WC - back
-  roof(ne, LC, WC, HB, EB, { kind: 'gable', ridge: 12.8 })
+  roof(ne, LC, WC, HB, EB, { kind: 'gable', ridge: 12.8, wall: LC - 0.6 })
   eyebrow(ne, 8.1, 1.7, 6.4, HB, mC, 2.7, 0.55, 3, 1.2)
   const gl = LC - 0.6
-  gable({ o: [J[0] + uC[0] * gl, J[1] + uC[1] * gl], u: vC, v: uC }, wC, EB - 0.36 + 0.9, HB - 0.55, [[5.2, [-3.7, -2.4, -0.65, 0.65, 2.4, 3.7]], [8.7, [-1.9, -0.65, 0.65, 1.9]], [12, [0]]], [-6.6, -5.3, -2.6, 2.6, 5.3, 6.6], [-0.55, 0.55])
+  gable({ o: [J[0] + uC[0] * gl, J[1] + uC[1] * gl], u: vC, v: uC }, wC, EB - 0.36 + 0.9, HB - 0.55, HB - 0.475, mC, back, [[5.2, [-3.7, -2.4, -0.65, 0.65, 2.4, 3.7]], [8.7, [-1.9, -0.65, 0.65, 1.9]], [12, [0]]], [-6.6, -5.3, -2.6, 2.6, 5.3, 6.6], [-0.55, 0.55])
   wall({ o: [J[0] + vC[0] * wC, J[1] + vC[1] * wC], u: uC, v: vC }, 4.5, gl, EB - 0.36, [6.2, 7.5, 9.6])
   wall({ o: [J[0] - vC[0] * wC, J[1] - vC[1] * wC], u: uC, v: neg(vC) }, 4.5, gl, EB - 0.36, [6.4, 7.7, 9.7])
 

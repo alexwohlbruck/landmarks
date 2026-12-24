@@ -189,7 +189,7 @@ function vekoma(p: Part, F: TrackFrame[], tie: number) {
       const T = [at(f, sg * 0.18, -0.75), at(f, sg * 0.86, -0.34), at(f, sg * 0.86, -0.14), at(f, sg * 0.6, -0.14)]
       const s = (v: number) => T.map((q) => add(q, mul(f.t, v))), X = s(0.15), Y = s(-0.15)
       poly(p, X, f.t); poly(p, Y, mul(f.t, -1))
-      poly(p, [X[0], X[1], Y[1], Y[0]], add(mul(f.left, sg), mul(f.up, -1))); poly(p, [X[1], X[2], Y[2], Y[1]], mul(f.left, sg)); poly(p, [X[3], X[0], Y[0], Y[3]], add(mul(f.left, -sg), f.up))
+      poly(p, [X[0], X[1], Y[1], Y[0]], add(mul(f.left, sg), mul(f.up, -1))); poly(p, [X[1], X[2], Y[2], Y[1]], mul(f.left, sg)); poly(p, [X[2], X[3], Y[3], Y[2]], f.up); poly(p, [X[3], X[0], Y[0], Y[3]], add(mul(f.left, -sg), f.up))
     }
   }
 }
@@ -220,7 +220,7 @@ function station(P: Parts, fine: boolean, g: (x: number, y: number) => number) {
     const m: V3 = add(mul(n, (A[0] + B[0]) / 2), [0, 0, ((A[1] + B[1]) / 2 - EAVE) * 1.5])
     poly(P.glass, q, m); poly(P.glass, q.map((v) => sub(v, mul(unit(m), 0.06))), mul(m, -1))
   }
-  const strut = (p: V3, q: V3, r: number) => tube(P.green, [p, q], [r, r], 4)
+  const strut = (p: V3, q: V3, r: number) => tube(P.green, [p, q], [r, r], 4, fine && r > 0.1 ? 'both' : false)
   // Arched ribs over the glass, purlins, eaves beams and posts down to the parapet.
   for (const t of fine ? [-L, -12.4, -8, -4, 0, 4, 8, 12.4, L] : [-L, 0, L]) {
     for (let k = 0; k < N; k++) strut(at(t, ...arch(k, HW + 0.05, RISE + 0.05)), at(t, ...arch(k + 1, HW + 0.05, RISE + 0.05)), fine ? 0.13 : 0.2)
@@ -241,7 +241,7 @@ function station(P: Parts, fine: boolean, g: (x: number, y: number) => number) {
     const F = 7.35, c = at(t, s * F, EAVE - 0.35)
     for (let k = 0; k < K; k++) {
       const m = sub(mul(add(pt(k, 0), pt(k + 1, 0)), 0.5), at(t, 0, EAVE - 0.35)), q = [pt(k, F), pt(k + 1, F), pt(k + 1, 3.4), pt(k, 3.4)]
-      poly(P.glass, q, m); poly(P.glass, [c, pt(k, F), pt(k + 1, F)], mul(n, s)); poly(P.glass, [c, pt(k, F), pt(k + 1, F)].map((v) => add(v, mul(n, -s * 0.06))), mul(n, -s))
+      poly(P.glass, q, m, true); poly(P.glass, [c, pt(k, F), pt(k + 1, F)], mul(n, s)); poly(P.glass, [c, pt(k, F), pt(k + 1, F)].map((v) => add(v, mul(n, -s * 0.06))), mul(n, -s))
       strut(pt(k, F + 0.03), pt(k + 1, F + 0.03), fine ? 0.09 : 0.15)
       if (fine && k) { strut(c, pt(k, F + 0.03), 0.045); strut(pt(k, F, R + 0.03), pt(k, 4.2, R + 0.03), 0.045) }
       if (fine) strut(pt(k, F + 0.03, R * 0.55), pt(k + 1, F + 0.03, R * 0.55), 0.045)
@@ -265,7 +265,7 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
     const u = g(x, y) + 0.25 // the foot's plate on its plinth
     walls(P.stone, [[x - r * 1.9, y - r * 1.9], [x + r * 1.9, y - r * 1.9], [x + r * 1.9, y + r * 1.9], [x - r * 1.9, y + r * 1.9]], z, u)
     poly(P.stone, [[x - r * 1.9, y - r * 1.9, u], [x + r * 1.9, y - r * 1.9, u], [x + r * 1.9, y + r * 1.9, u], [x - r * 1.9, y + r * 1.9, u]], [0, 0, 1])
-    if (L > 9) for (const t of [L * 0.5]) { const c = add(f, mul(d, t)); tube(P.green, [c, add(c, mul(d, 0.28))], [r * 1.25, r * 1.25], sides) }
+    if (L > 9) for (const t of [L * 0.5]) { const c = add(f, mul(d, t)); tube(P.green, [c, add(c, mul(d, 0.28))], [r * 1.25, r * 1.25], sides, 'both') }
   }
   /** A column that stops `drop` short of a sloping tube at `t` and runs up into it as a tapered saddle. */
   const saddle = (t: V3, r: number, drop: number) => {
@@ -298,15 +298,15 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
     }
     // The cross-head the track's tube rests on.
     { const z = isC ? q.p[2] - 1.15 : h - 0.1, c0: V3 = [M(c)[0], M(c)[1], z], w = isC ? 1.15 : 0.75; if (!isC || q.p[2] - 1.2 > BEAM + 0.4) tube(P.green, [add(c0, mul(across, w)), add(c0, mul(across, -w))], [0.2, 0.2], fine ? 8 : 4, 'both') }
-    if (h > 9 && fine) tube(P.green, [add([M(c)[0], M(c)[1], h * 0.86], mul(across, 0.8)), add([M(c)[0], M(c)[1], h * 0.86], mul(across, -0.8))], [0.16, 0.16], 4)
+    if (h > 9 && fine) tube(P.green, [add([M(c)[0], M(c)[1], h * 0.86], mul(across, 0.8)), add([M(c)[0], M(c)[1], h * 0.86], mul(across, -0.8))], [0.16, 0.16], 4, 'both')
   }
   // The green platform that ties the three crest frames, below the lift motor.
   {
     const A = lifty(112.6), B = lifty(127), A2 = lifty(112.4), B2 = lifty(119.8)
     for (const s of [1, -1]) {
       const o = mul(across, s * 1.0), v = (q: P2, z: number): V3 => add([M(q)[0], M(q)[1], z], o)
-      tube(P.green, [v(A, BEAM), v(B, BEAM)], [0.26, 0.26], 4)
-      if (fine) { tube(P.green, [v(A2, 23.6), v(B2, 24.1)], [0.17, 0.17], 4); tube(P.green, [v(B2, 24.1), v(lifty(123.4), BEAM)], [0.12, 0.12], 4) }
+      tube(P.green, [v(A, BEAM), v(B, BEAM)], [0.26, 0.26], 4, 'both')
+      if (fine) { tube(P.green, [v(A2, 23.6), v(B2, 24.1)], [0.17, 0.17], 4, 'both'); tube(P.green, [v(B2, 24.1), v(lifty(123.4), BEAM)], [0.12, 0.12], 4) }
     }
     const c = lifty(125.4), z = BEAM + 0.75
     slab(P.stone, [M(c)[0], M(c)[1], z], mul(axis, 1.1), mul(across, 0.85), [0, 0, 0.55])

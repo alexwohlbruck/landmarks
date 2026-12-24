@@ -147,7 +147,7 @@ const M = ([x, y]: P2): P2 => [x - ANCHOR[0], y - ANCHOR[1]]
 interface Parts { track: Part; yellow: Part; red: Part; sand: Part; stucco: Part; roof: Part }
 
 /** A bar of three sides, cheap enough for the truss's web. */
-const bar = (p: Part, a: V3, b: V3, r: number, n = 3) => tube(p, [a, b], [r, r], n)
+const bar = (p: Part, a: V3, b: V3, r: number, n = 3, cap: boolean | 'both' = false) => tube(p, [a, b], [r, r], n, cap)
 
 /** Intamin's three-chord truss: two rails, a chord under them, a sleeper at each node and the web between. */
 function truss(p: Part, F: TrackFrame[], bay: number) {
@@ -214,10 +214,10 @@ function supports(P: Parts, k: CoasterKit, F: TrackFrame[], fine: boolean) {
       const r = h > 9 ? 0.42 : 0.33
       if (launch) {
         // The launch stands on short twin posts.
-        for (const s of [1, -1]) { const c = add(t, mul(q.left, s * 0.62)); tube(P.yellow, [[c[0], c[1], z], [c[0], c[1], t[2] + 0.72]], [0.24, 0.24], sides) }
+        for (const s of [1, -1]) { const c = add(t, mul(q.left, s * 0.62)); tube(P.yellow, [[c[0], c[1], z], [c[0], c[1], t[2] + 0.72]], [0.24, 0.24], sides, true) }
       } else {
         tube(P.yellow, [foot, t], [r, r], sides, true)
-        if (fine) { plinth(t[0], t[1], r); tube(P.yellow, [add(t, [0, 0, -0.75]), add(t, [0, 0, -0.45])], [r * 1.35, r * 1.35], sides) }
+        if (fine) { plinth(t[0], t[1], r); tube(P.yellow, [add(t, [0, 0, -0.75]), add(t, [0, 0, -0.45])], [r * 1.35, r * 1.35], sides, 'both') }
       }
       if (h > 5.5 && !launch) {
         // Towards the outside of the bend: away from where the riders lean.
@@ -261,10 +261,10 @@ function station(P: Parts, k: CoasterKit, fine: boolean) {
       poly(P.roof, q, add(mul(B, s * 0.1), [0, 0, 1])); poly(P.stucco, q.map((v) => add(v, [0, 0, -T])), [0, 0, -1])
       poly(P.roof, [q[2], q[3], add(q[3], [0, 0, -T]), add(q[2], [0, 0, -T])], mul(B, s))
       for (const t of fine ? [t0 + 0.8, (t0 + t1) / 2 - (t1 - t0) / 5, (t0 + t1) / 2 + (t1 - t0) / 5, t1 - 0.8] : [t0 + 0.9, t1 - 0.9]) if (s < 0) bar(P.track, at(t, s * 4.5, z(2)), at(t, s * 4.5, z(e)), fine ? 0.16 : 0.22, 4)
-      if (fine) for (let i = 0; i < 4; i++) { const w = s * (0.7 + i * 1.2); bar(P.stucco, at(t0 - 0.2, w, z(e + R - (Math.abs(w) / H) * R - T - 0.1)), at(t1 + 0.2, w, z(e + R - (Math.abs(w) / H) * R - T - 0.1)), 0.13, 5) }
+      if (fine) for (let i = 0; i < 4; i++) { const w = s * (0.7 + i * 1.2); bar(P.stucco, at(t0 - 0.2, w, z(e + R - (Math.abs(w) / H) * R - T - 0.1)), at(t1 + 0.2, w, z(e + R - (Math.abs(w) / H) * R - T - 0.1)), 0.13, 5, 'both') }
     }
-    for (const [t, d] of [[t0, -1], [t1, 1]]) poly(P.stucco, [at(t, -H, z(e - T)), at(t, H, z(e - T)), at(t, H, z(e)), at(t, 0, z(e + R)), at(t, -H, z(e))], mul(A, d))
-    if (fine) for (const t of [t0 + 0.8, (t0 + t1) / 2, t1 - 0.8]) bar(P.track, at(t, -4.6, z(e - 0.45)), at(t, 4.6, z(e - 0.45)), 0.15, 4)
+    for (const [t, d] of [[t0, -1], [t1, 1]]) poly(P.stucco, [at(t, -H, z(e - T)), at(t, H, z(e - T)), at(t, H, z(e)), at(t, 0, z(e + R)), at(t, -H, z(e))], mul(A, d), true)
+    if (fine) for (const t of [t0 + 0.8, (t0 + t1) / 2, t1 - 0.8]) bar(P.track, at(t, -4.6, z(e - 0.45)), at(t, 4.6, z(e - 0.45)), 0.15, 4, 'both')
   }
   // The block-built piers that carry the roof on the side of the paths.
   for (const [t, e] of [[L - 1, 8.1], [L - 7, 8.1], [L - 13, 8.1], [-6, 7], [-L + 0.8, 7]]) box(P.sand, t - 0.55, t + 0.55, 3.85, 4.95, 0, z(e), 'd')
@@ -328,7 +328,7 @@ function helicopter(P: Parts, k: CoasterKit, F: TrackFrame[], fine: boolean) {
   }
   poly(P.red, Array.from({ length: K }, (_, j) => pt(SEC[0], j)), d)
   // Engine housing, exhausts, rotor head.
-  for (const s of [1, -1]) tube(P.red, [at(3.8, s * 0.42, 3.4), at(3.4, s * 0.42, 3.4), at(-0.9, s * 0.42, 3.4)], [0.34, 0.45, 0.45], fine ? 12 : 6)
+  for (const s of [1, -1]) tube(P.red, [at(3.8, s * 0.42, 3.4), at(3.4, s * 0.42, 3.4), at(-0.9, s * 0.42, 3.4)], [0.34, 0.45, 0.45], fine ? 12 : 6, 'both')
   for (const s of [1, -1]) tube(P.yellow, [at(-0.9, s * 0.42, 3.4), at(-3.4, s * 0.2, 2.9)], [0.45, 0.15], fine ? 12 : 6)
   for (const s of [1, -1]) {
     poly(P.red, [at(3.3, s * 0.8, 3.3), at(-0.9, s * 0.8, 3.3), at(-0.9, s * 1, 2.85), at(3.3, s * 1, 2.85)], mul(n, s))
@@ -348,7 +348,7 @@ function helicopter(P: Parts, k: CoasterKit, F: TrackFrame[], fine: boolean) {
   slab(P.red, at(-10.9, 0, 3.3), mul(d, 0.35), mul(n, 1.35), [0, 0, 0.06])
   for (const a of [0.5, 0.5 + 2.094, 0.5 + 4.189]) { const o = add(mul(d, Math.cos(a)), [0, 0, Math.sin(a)]), h = at(-13.6, 0.35, 5); slab(P.track, add(h, mul(o, 0.85)), mul(o, 0.85), mul(cross(o, n), 0.13), mul(n, 0.05)) }
   for (const s of [1, -1]) {
-    tube(P.track, [at(-1.9, s * 2.05, 0.5), at(-1.9, s * 2.35, 0.5)], [0.48, 0.48], fine ? 14 : 8, true); if (fine) tube(P.yellow, [at(-1.9, s * 2.2, 0.5), at(-1.9, s * 2.38, 0.5)], [0.26, 0.26], 10, true)
+    tube(P.track, [at(-1.9, s * 2.05, 0.5), at(-1.9, s * 2.35, 0.5)], [0.48, 0.48], fine ? 14 : 8, 'both'); if (fine) tube(P.yellow, [at(-1.9, s * 2.2, 0.5), at(-1.9, s * 2.38, 0.5)], [0.26, 0.26], 10, true)
     bar(P.yellow, at(-1.9, s * 2.1, 0.5), at(-1.6, s * 1.2, 2.2), 0.09, 4)
     // The long side tank, the cockpit glass and the cabin's portholes.
     tube(P.yellow, [at(3.1, s * 1.35, 1), at(2.7, s * 1.4, 1), at(-1, s * 1.4, 1), at(-1.4, s * 1.35, 1)], [0.12, 0.42, 0.42, 0.12], fine ? 10 : 6)
@@ -400,11 +400,11 @@ function buildings(P: Parts, k: CoasterKit, fine: boolean) {
   { // The transfer deck from the main track to the north door, and the track through the hall and out of its south end.
     const deck: P2[] = ([[132.6, -313.9], [142.6, -306.1], [142, -309.5], [141.4, -311.9], [136.3, -311.3], [134.6, -312.2]] as P2[]).map(M), t = z(1.72)
     for (const tri of earcut(deck)) { poly(P.roof, tri.map(([x, y]) => [x, y, t] as V3), [0, 0, 1]); poly(P.track, tri.map(([x, y]) => [x, y, t - 0.3] as V3), [0, 0, -1]) }
-    walls(P.track, deck, t - 0.3, t)
-    for (const [x, y] of ([[134.6, -312.2], [138.3, -310.6], [141.4, -309.6]] as P2[]).map(M)) tube(P.yellow, [[x, y, Math.max(0, k.ground(x, y) - 0.6)], [x, y, t - 0.3]], [0.24, 0.24], fine ? 10 : 6)
+    walls(P.track, deck, t - 0.3, t); walls(P.track, deck, t - 0.3, t, false)
+    for (const [x, y] of ([[134.6, -312.2], [138.3, -310.6], [141.4, -309.6]] as P2[]).map(M)) tube(P.yellow, [[x, y, Math.max(0, k.ground(x, y) - 0.6)], [x, y, t - 0.3]], [0.24, 0.24], fine ? 10 : 6, true)
     const ax = (d: number): V3 => add([c[0], c[1], z(1.95)], mul(u, d))
     stub(P.track, ax(-13.4), ax(-9.3), v, fine, false); stub(P.track, ax(9.3), ax(15.7), v, fine, true)
-    { const [x, y, h] = add(ax(15), [0, 0, -1.05]); tube(P.yellow, [[x, y, Math.max(0, k.ground(x, y) - 0.6)], [x, y, h]], [0.28, 0.28], fine ? 10 : 6) }
+    { const [x, y, h] = add(ax(15), [0, 0, -1.05]); tube(P.yellow, [[x, y, Math.max(0, k.ground(x, y) - 0.6)], [x, y, h]], [0.28, 0.28], fine ? 10 : 6, true) }
   }
 }
 

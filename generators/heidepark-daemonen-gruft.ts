@@ -41,6 +41,9 @@ const RIDGES = [23, 54, 85, 117, 147, 177, 206, 234, 262, 290, 318, 350]
 const pol = (r: number, a: number, z: number): V3 => [Math.cos(a) * r, Math.sin(a) * r, z - D]
 const rad = (d: number) => (d * Math.PI) / 180
 
+/** A thin board, seen from both sides. */
+const both = (p: Part, q: V3[], o: V3) => { poly(p, q, o); poly(p, q, mul(o, -1)) }
+
 function build(fine: boolean) {
   const P = { slate: new Part(), timber: new Part(), brick: new Part(), stone: new Part(), window: new Part() }
   const n = RIDGES.length, valley = RIDGES.map((a, i) => rad((a + RIDGES[(i + 1) % n] + (i === n - 1 ? 360 : 0)) / 2))
@@ -57,8 +60,8 @@ function build(fine: boolean) {
       poly(P.slate, [hub, mid, e], up); poly(P.slate, [hub, e, lo], up)
       // Verge boards, and the soffit behind them.
       const dn: V3 = [0, 0, -0.32]
-      for (const [p, q] of [[tip, mid], [mid, e]]) { poly(P.timber, [p, q, add(q, dn), add(p, dn)], out); poly(P.slate, [add(p, dn), add(q, dn), add(add(q, dn), mul(out, -0.9)), add(add(p, dn), mul(out, -0.9))], [0, 0, -1]) }
-      if (fine) tube(P.slate, [add(tip, [0, 0, 0.05]), add(mid, [0, 0, 0.05]), add(e, [0, 0, 0.05])], [0.17, 0.17, 0.17], 5)
+      for (const [p, q] of [[tip, mid], [mid, e]]) { both(P.timber, [p, q, add(q, dn), add(p, dn)], out); both(P.slate, [add(p, dn), add(q, dn), add(add(q, dn), mul(out, -0.9)), add(add(p, dn), mul(out, -0.9))], [0, 0, -1]) }
+      if (fine) tube(P.slate, [add(tip, [0, 0, 0.05]), add(mid, [0, 0, 0.05]), add(e, [0, 0, 0.05])], [0.17, 0.17, 0.17], 5, 'both')
       // Gable wall: brick over a slate-hung foot.
       const w = (p: V3, k = 1): V3 => add(add([p[0], p[1], p[2]], mul(out, -0.75)), mul(left, -sg * (1 - k) * half))
       const base = (p: V3): V3 => [p[0], p[1], 0], c0 = w(pol(END, a, RIDGE - 0.3)), m0 = w(add(mid, dn)), e0 = w(add(e, dn), 0.94), foot = pol(END - 0.75, a, EAVE - 0.3)
@@ -67,7 +70,7 @@ function build(fine: boolean) {
       const wr = mul([Math.cos(v), Math.sin(v), 0], 11.3), side: V3 = [wr[0], wr[1], e0[2]]
       poly(P.slate, [e0, side, base(side), base(e0)], mul(left, sg))
     }
-    if (fine) tube(P.slate, [add(inner, [0, 0, 0.06]), add(tip, [0, 0, 0.06])], [0.17, 0.17], 5)
+    if (fine) tube(P.slate, [add(inner, [0, 0, 0.06]), add(tip, [0, 0, 0.06])], [0.17, 0.17], 5, true)
     // Framing and the pair of arched windows.
     const F = (u: number, z: number, d = 0.06): V3 => add(add(pol(END - 0.75, a, z), mul(left, u)), mul(out, d))
     const bar = (u0: number, z0: number, u1: number, z1: number, w = 0.11) => { const p = F(u0, z0), q = F(u1, z1), t = sub(q, p), k = mul(t, 0.5); slab(P.timber, mul(add(p, q), 0.5), k, mul(cross(unit(t), out), w), mul(out, 0.07), fine ? '' : 'd') }
@@ -76,8 +79,8 @@ function build(fine: boolean) {
     bar(-1.2, 79.8, 1.2, 79.8)
     if (fine) { bar(0, EAVE - 0.2, 0, 81.1); bar(-1.9, EAVE - 0.2, -1.9, 79.0, 0.08); bar(1.9, EAVE - 0.2, 1.9, 79.0, 0.08); bar(-0.75, 79.85, 0, 80.9, 0.08); bar(0.75, 79.85, 0, 80.9, 0.08); bar(-1.8, 79.05, -1.15, 79.05, 0.08); bar(1.8, 79.05, 1.15, 79.05, 0.08) }
     for (const u of [-0.55, 0.55]) {
-      const m = fine ? 6 : 3, q: V3[] = [F(u - 0.4, 78.6, 0.12), F(u + 0.4, 78.6, 0.12)]
-      for (let k = 0; k <= m; k++) q.push(F(u + 0.4 * Math.cos((k / m) * Math.PI), 79.3 + 0.38 * Math.sin((k / m) * Math.PI), 0.12))
+      const m = fine ? 6 : 3, q: V3[] = [F(u - 0.4, 78.6, 0.105), F(u + 0.4, 78.6, 0.105)]
+      for (let k = 0; k <= m; k++) q.push(F(u + 0.4 * Math.cos((k / m) * Math.PI), 79.3 + 0.38 * Math.sin((k / m) * Math.PI), 0.105))
       poly(P.window, q, out)
       if (fine) { bar(u, 78.6, u, 79.65, 0.035); bar(u - 0.38, 79.05, u + 0.38, 79.05, 0.035) }
     }
@@ -85,13 +88,13 @@ function build(fine: boolean) {
   // Close the valley between each pair of verges.
   RIDGES.forEach((deg, i) => {
     const v = valley[i], lo = pol(12.15, v, EAVE), end = (d: number) => { const o: V3 = [Math.cos(rad(d)), Math.sin(rad(d)), 0]; return add(lo, mul(o, END - (lo[0] * o[0] + lo[1] * o[1]))) }
-    poly(P.slate, [lo, end(deg), end(RIDGES[(i + 1) % n])], [0, 0, 1])
+    both(P.slate, [lo, end(deg), end(RIDGES[(i + 1) % n])], [0, 0, 1])
     // The wall head runs on round the corner, up into the soffit, so no light shows past the post.
     const o: V3 = [Math.cos(v), Math.sin(v), 0], side: V3 = [-o[1], o[0], 0], dn: V3 = [0, 0, -0.3]
     tube(P.slate, [pol(12, v, EAVE - 0.9), pol(12, v, EAVE - 0.02)], [0.42, 0.42], 6, true)
     const e0 = add(end(deg), dn), e1 = add(end(RIDGES[(i + 1) % n]), dn), h0 = add(pol(11.75, v, EAVE), mul(side, -1.5)), h1 = add(pol(11.75, v, EAVE), mul(side, 1.5))
-    poly(P.slate, [e0, add(lo, dn), e1, add(h1, dn), add(h0, dn)], [0, 0, -1])
-    poly(P.slate, [add(h0, [0, 0, -0.75]), add(h1, [0, 0, -0.75]), add(h1, [0, 0, 0.25]), add(h0, [0, 0, 0.25])], o)
+    both(P.slate, [e0, add(lo, dn), e1, add(h1, dn), add(h0, dn)], [0, 0, -1])
+    both(P.slate, [add(h0, [0, 0, -0.75]), add(h1, [0, 0, -0.75]), add(h1, [0, 0, 0.25]), add(h0, [0, 0, 0.25])], o)
   })
   // The slate skirt between the gables and the tower.
   for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * Math.PI, b = ((i + 1) / 24) * 2 * Math.PI; poly(P.slate, [pol(5.2, a, 81.3), pol(5.2, b, 81.3), pol(3.4, b, 82.5), pol(3.4, a, 82.5)], [Math.cos(a), Math.sin(a), 1]) }
@@ -103,15 +106,15 @@ function build(fine: boolean) {
     slab(P.timber, at(0, (z0 + z1) / 2), [0.17, 0, 0], [0, 0.17, 0], [0, 0, (z1 - z0) / 2], 'dD')
     for (const z of fine ? [82.55, 83.05, 84.25] : [82.6, 84.25]) slab(P.timber, at(L / 2, z, 0.02), mul(t, L / 2), mul(o, 0.07), [0, 0, 0.11])
     if (fine) for (const u of [L * 0.25, L * 0.75]) slab(P.timber, at(u, 83.4, 0.02), mul(t, 0.09), mul(o, 0.07), [0, 0, 0.85])
-    const m = fine ? 6 : 3, q: V3[] = [at(L / 2 - 0.45, 83.1, 0.08), at(L / 2 + 0.45, 83.1, 0.08)]
-    for (let k = 0; k <= m; k++) q.push(at(L / 2 + 0.45 * Math.cos((k / m) * Math.PI), 83.6 + 0.4 * Math.sin((k / m) * Math.PI), 0.08))
+    const m = fine ? 6 : 3, q: V3[] = [at(L / 2 - 0.45, 83.1, 0.07), at(L / 2 + 0.45, 83.1, 0.07)]
+    for (let k = 0; k <= m; k++) q.push(at(L / 2 + 0.45 * Math.cos((k / m) * Math.PI), 83.6 + 0.4 * Math.sin((k / m) * Math.PI), 0.07))
     poly(P.window, q, o)
     if (fine) { slab(P.timber, at(L / 2, 83.55, 0.1), mul(t, 0.035), mul(o, 0.04), [0, 0, 0.42]); slab(P.timber, at(L / 2, 83.5, 0.1), mul(t, 0.45), mul(o, 0.04), [0, 0, 0.035]) }
     const prof: P2[] = [[4.75, 84.2], [3.7, 85.25], [0.12, 89.9]], n0: V3 = add(mul(o, 1), [0, 0, 0.8])
     for (let j = 0; j < 2; j++) poly(P.slate, [pol(prof[j][0], A(i), prof[j][1]), pol(prof[j][0], A(i + 1), prof[j][1]), pol(prof[j + 1][0], A(i + 1), prof[j + 1][1]), pol(prof[j + 1][0], A(i), prof[j + 1][1])], n0)
     poly(P.timber, [pol(4.75, A(i), 84.2), pol(4.75, A(i + 1), 84.2), pol(4.75, A(i + 1), 83.95), pol(4.75, A(i), 83.95)], o)
     poly(P.timber, [pol(4.75, A(i), 83.95), pol(4.75, A(i + 1), 83.95), pol(R, A(i + 1), 83.95), pol(R, A(i), 83.95)], [0, 0, -1])
-    if (fine) tube(P.slate, prof.map(([r, z]) => pol(r, A(i), z + 0.05)), [0.17, 0.17, 0.1], 5)
+    if (fine) tube(P.slate, prof.map(([r, z]) => pol(r, A(i), z + 0.05)), [0.17, 0.17, 0.1], 5, 'both')
   }
   tube(P.slate, [[0, 0, 89.7 - D], [0, 0, 90.3 - D]], [0.2, 0.02], 5)
   // The rubble wall round the south side, with its coping.

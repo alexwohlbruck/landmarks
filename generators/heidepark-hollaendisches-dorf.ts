@@ -263,7 +263,13 @@ function build(detail: boolean) {
   poly('slate', [[X0, YF, z(6.15)], [X1, YF, z(6.15)], [X1, YB, z(5.5)], [X0, YB, z(5.5)]], [0, 0, 1])
   panel('brick', south, X0, X1, -G, 6.15, 0)
   box('brick', north, -HX, -X0, 0, 0, -G, 5.5, 'f'); box('white', north, -HX, -X0 + 0.06, -0.3, 0.06, 5.4, 5.7)
-  poly('brick', [[X0, YF, 0], [X0, YB, 0], [X0, YB, z(5.5)], [X0, YF, z(6.15)]], [-1, 0, 0]); box('white', west, -YB, 4.95, -0.25, 0.05, 6.1, 6.3)
+  poly('brick', [[X0, YF, 0], [X0, YB, 0], [X0, YB, z(5.5)], [X0, YF, z(6.15)]], [-1, 0, 0])
+  { // West coping, falling with the roof from the shops to the back.
+    const c = (s: number, d: number, up: number): V3 => { const p = P(west, s, d, 0); return [p[0], p[1], z(5.5 + (0.65 * (YB + s)) / (YB - YF) + up)] }, a = -YB - 0.06, b = -YF - 0.55
+    for (const [d, q] of [[0.06, 1], [-0.25, -1]]) poly('white', [c(a, d, -0.1), c(b, d, -0.1), c(b, d, 0.2), c(a, d, 0.2)], dir(west, 0, q, 0))
+    for (const [h, q] of [[0.2, 1], [-0.1, -1]]) poly('white', [c(a, -0.25, h), c(b, -0.25, h), c(b, 0.06, h), c(a, 0.06, h)], [0, 0, q])
+    for (const [s, q] of [[a, -1], [b, 1]]) poly('white', [c(s, -0.25, -0.1), c(s, 0.06, -0.1), c(s, 0.06, 0.2), c(s, -0.25, 0.2)], dir(west, q, 0, 0))
+  }
   for (const x of [17.5, 20.8, 24]) win(north, x, 1.6, 2.9, 0.55, { fr: 'white' })
   { // Store hall: brick panels between white posts, light sheet roof.
     const E = 5.45, R = 6.05, o = 0.25, hn = frame(0, HY, 0, 1), hw = frame(HX, 0, -1, 0), XE = 25.2
@@ -343,7 +349,7 @@ function build(detail: boolean) {
       for (const [y, e] of [[0.14, 1], [-D - 0.14, -1]]) poly('tile', [P(f, c - b - 0.08, y, h - 0.42), P(f, c + b + 0.08, y, h - 0.42), P(f, c + b + 0.08, -D / 2, h), P(f, c - b - 0.08, -D / 2, h)], dir(f, 0, e, 0.5))
       for (const e of [-1, 1]) poly('ochre', [P(f, c + e * (b + 0.08), 0.14, h - 0.42), P(f, c + e * (b + 0.08), -D - 0.14, h - 0.42), P(f, c + e * (b + 0.08), -D / 2, h)], dir(f, e, 0, 0))
       box('ochre', f, c - b - 0.08, c + b + 0.08, -D - 0.14, 0.14, h - 0.42, h - 0.42, 'u')
-      if (detail) { for (let j = -2; j <= 2; j++) for (const y of [0.14, -D - 0.14]) bar('tile', P(f, c + j * 0.2, y, h - 0.4), P(f, c + j * 0.2, -D / 2, h + 0.02), 0.045); box('slate', f, c - 0.03, c + 0.03, 0, 0.06, h - 1.25, h - 0.6, 'abftu'); box('slate', f, c - 0.15, c + 0.15, 0, 0.06, h - 0.92, h - 0.85, 'abftu') }
+      if (detail) { for (let j = -2; j <= 2; j++) for (const y of [0.14, -D - 0.14]) bar('tile', P(f, c + j * 0.2, y, h - 0.4), P(f, c + j * 0.2, -D / 2, h + 0.02), 0.045, true); box('slate', f, c - 0.03, c + 0.03, 0, 0.06, h - 1.25, h - 0.6, 'abftu'); box('slate', f, c - 0.15, c + 0.15, 0, 0.06, h - 0.92, h - 0.85, 'abftu') }
     }
     for (const x of [-1.6, 1.6]) { win(f, x, 8.3, 8.95, 0.36, { arch: 0.2, cols: 2, rows: 2, fr: 'brick' }); win(f, x, 5.4, 7.0, 0.55); shutters('tile', f, x, 5.35, 7.05, 0.55) }
     win(f, 0, 8.6, 9.7, 0.42, { arch: 0.3, cols: 2, rows: 3, fr: 'brick' })

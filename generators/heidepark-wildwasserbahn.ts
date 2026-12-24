@@ -138,7 +138,7 @@ function trough(fs: F[], P: Parts, fine: boolean) {
     quad(P.timber, A.ol, A.bl, B.bl, B.ol, a.l, b.l)
     quad(P.timber, A.br, A.or, B.or, B.br, m(a.l), m(b.l))
     if (a.k === 'air') quad(P.timber, A.bl, A.br, B.br, B.bl, [0, 0, -1], [0, 0, -1])
-    if (a.k !== b.k) for (const c of [[B.br, B.or, B.ir, B.fr], [B.bl, B.ol, B.il, B.fl], [B.bl, B.br, B.fr, B.fl]]) poly(P.timber, c, b.t)
+    if (a.k !== b.k) for (const [E, s] of [[B, 1], [sec(b), -1]] as const) for (const c of [[E.br, E.or, E.ir, E.fr], [E.bl, E.ol, E.il, E.fl], [E.bl, E.br, E.fr, E.fl]]) poly(P.timber, c, mul(b.t, s))
   }
   if (!fine) return
   // Frames that carry the raised trough, and stakes along the low ones.
@@ -161,8 +161,8 @@ function walk(fs: F[], P: Parts, sg: number, o: { w: number; dz: number; rail: b
   const q = (f: F, l: number, u: number) => at(f, sg * (f.w / 2 + SIDE + l), u)
   const sec = (f: F) => [q(f, 0, o.dz), q(f, o.w, o.dz), q(f, o.w, o.dz - 0.3), q(f, 0, o.dz - 0.3)]
   for (let i = 0; i + 1 < fs.length; i++) {
-    const a = fs[i], b = fs[i + 1], A = sec(a), B = sec(b), n = unit(cross(a.t, a.l)), N = [n, mul(a.l, sg), mul(n, -1)]
-    for (let j = 0; j < 3; j++) poly(P.timber, [A[j], A[j + 1], B[j + 1], B[j]], N[j])
+    const a = fs[i], b = fs[i + 1], A = sec(a), B = sec(b), n = unit(cross(a.t, a.l)), N = [n, mul(a.l, sg), mul(n, -1), mul(a.l, -sg)]
+    for (let j = 0; j < 4; j++) poly(P.timber, [A[j], A[(j + 1) % 4], B[(j + 1) % 4], B[j]], N[j])
     if (o.steps && o.fine) { const L = Math.hypot(...sub(b.p, a.p)), m = Math.max(1, Math.round(L / 0.9)); for (let j = 0; j < m; j++) { const c = mul(add(add(mul(A[0], 1 - j / m), mul(B[0], j / m)), add(mul(A[1], 1 - j / m), mul(B[1], j / m))), 0.5); slab(P.shingle, add(c, [0, 0, 0.07]), mul(a.l, o.w / 2), [a.t[0] * 0.16, a.t[1] * 0.16, 0], [0, 0, 0.07], 'd') } }
     if (!o.rail) continue
     const h = (f: F, u: number) => q(f, o.w - 0.05, o.dz + u)
@@ -228,7 +228,7 @@ function station(P: Parts, fine: boolean) {
   // Bargeboards.
   for (const [X, Y, Z, s] of [[-146.45, wy, wR, -1], [-123.35, ey, eR, 1]] as const) for (const q of [1, -1]) {
     const h = X < -130 ? 3.55 : 6.6, dz = X < -130 ? 2.95 : 4.9
-    poly(P.timber, [[X + s * 0.04, Y, Z + 0.08], [X + s * 0.04, Y + q * h, Z - dz + 0.08], [X + s * 0.04, Y + q * h, Z - dz - 0.32], [X + s * 0.04, Y, Z - 0.32]], [s, 0, 0])
+    poly(P.timber, [[X + s * 0.04, Y, Z + 0.08], [X + s * 0.04, Y + q * h, Z - dz + 0.08], [X + s * 0.04, Y + q * h, Z - dz - 0.32], [X + s * 0.04, Y, Z - 0.32]], [s, 0, 0], true)
   }
 }
 
@@ -254,10 +254,10 @@ function boathouse(P: Parts, fine: boolean) {
   gable(P.tile, q(-5.4, 0, r2), q(5.2, 0, r2), [{ h: h2, dz: d2 }, { h: h2, dz: d2 }], 0.2, P.timber)
   for (const [u0, u1] of [[-4.9, -2], [2, 4.8]]) for (const s of [1, -1]) {
     const a = q(u0, s * 2.35, 0), b = q(u1, s * 2.35, 0), lo = (u: number) => R - Math.abs(u) * k - 0.4
-    poly(P.timber, [[a[0], a[1], lo(u0)], [b[0], b[1], lo(u1)], [b[0], b[1], 80.45], [a[0], a[1], 80.45]], mul(V, s))
+    poly(P.timber, [[a[0], a[1], lo(u0)], [b[0], b[1], lo(u1)], [b[0], b[1], 80.45], [a[0], a[1], 80.45]], mul(V, s), true)
   }
   // Boards under the loft's floor at the two ends; the trough leaves above.
-  for (const [u, s] of [[-4.9, -1], [4.8, 1]] as const) poly(P.timber, [q(u, -2.35, 78.0), q(u, 2.35, 78.0), q(u, 2.35, 79.0), q(u, -2.35, 79.0)], mul(U, s)), poly(P.timber, [q(u, -2.35, 80.45), q(u, 2.35, 80.45), q(u, 0, r2 - 0.3)].map((p) => p), mul(U, s))
+  for (const [u, s] of [[-4.9, -1], [4.8, 1]] as const) poly(P.timber, [q(u, -2.35, 78.0), q(u, 2.35, 78.0), q(u, 2.35, 79.0), q(u, -2.35, 79.0)], mul(U, s), true), poly(P.timber, [q(u, -2.35, 80.45), q(u, 2.35, 80.45), q(u, 0, r2 - 0.3)], mul(U, s), true)
   // Front, seen from the plaza: +u is the left-hand side.
   const f = (u: number, z: number, d = 0.045): V3 => q(u, vF + d, z), beam = (a: P2, b: P2, w: number) => {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (-(b[1] - a[1]) / L) * w, nz = ((b[0] - a[0]) / L) * w
@@ -270,8 +270,8 @@ function boathouse(P: Parts, fine: boolean) {
   for (const u of [-5.4, -1.9, 1.5]) beam([u, 74.2], [u, F1], 0.12)
   const win = (u: number, z: number, w: number, h: number) => {
     const o = (e: number, d: number) => [f(u - w / 2 - e, z - e, d), f(u + w / 2 + e, z - e, d), f(u + w / 2 + e, z + h + e, d), f(u - w / 2 - e, z + h + e, d)]
-    poly(P.white, o(0.12, 0.05), V); poly(P.window, o(0, 0.06), V)
-    if (fine) for (const c of [-w / 6, w / 6]) poly(P.white, [f(u + c - 0.04, z, 0.08), f(u + c + 0.04, z, 0.08), f(u + c + 0.04, z + h, 0.08), f(u + c - 0.04, z + h, 0.08)], V)
+    poly(P.white, o(0.12, 0.065), V); poly(P.window, o(0, 0.085), V)
+    if (fine) for (const c of [-w / 6, w / 6]) poly(P.white, [f(u + c - 0.04, z, 0.105), f(u + c + 0.04, z, 0.105), f(u + c + 0.04, z + h, 0.105), f(u + c - 0.04, z + h, 0.105)], V)
   }
   for (const u of [-1.4, 0, 1.4]) win(u, 78.1, 1.05, 1.05)
   win(0, 79.95, 1.05, 1.05)
@@ -296,9 +296,9 @@ function boathouse(P: Parts, fine: boolean) {
     for (const u of [4.1, 5.0]) beam([u, 74.2], [u, F1], 0.08)
     beam([3.6, 75.6], [uW, 75.6], 0.08)
     for (const [a, b] of [[-5.4, 1], [-1.9, -1], [-1.9, 1], [1.5, -1]]) beam([a, 76.1], [a + b * 0.8, 76.85], 0.08)
-    for (const s of [1, -1]) poly(P.timber, [f(0, R + 0.08, 0.78), f(s * H, R - DZ + 0.08, 0.78), f(s * H, R - DZ - 0.32, 0.78), f(0, R - 0.32, 0.78)], V)
+    for (const s of [1, -1]) poly(P.timber, [f(0, R + 0.08, 0.78), f(s * H, R - DZ + 0.08, 0.78), f(s * H, R - DZ - 0.32, 0.78), f(0, R - 0.32, 0.78)], V, true)
     // Ridge tiles.
-    for (const [a, b] of [[q(0, 2.5, R + 0.04), q(0, 4.8, R + 0.04)], [q(0, -4.7, R + 0.04), q(0, -2.5, R + 0.04)], [q(-5.45, 0, r2 + 0.04), q(5.25, 0, r2 + 0.04)]]) tube(P.tile, [a, b], [0.14, 0.14], 5, true)
+    for (const [a, b] of [[q(0, 2.5, R + 0.04), q(0, 4.8, R + 0.04)], [q(0, -4.7, R + 0.04), q(0, -2.5, R + 0.04)], [q(-5.45, 0, r2 + 0.04), q(5.25, 0, r2 + 0.04)]]) tube(P.tile, [a, b], [0.14, 0.14], 5, 'both')
   }
   // Landing beside the lift's top.
   slab(P.timber, q(6.6, 1.2, 79.6), mul(U, 1.7), mul(V, 1.0), [0, 0, 0.13])
@@ -316,11 +316,11 @@ function build(fine: boolean): Parts {
   walk(range(fs, -172, -160, -217.4, -208.6, 'air'), P, -1, { w: 1.3, dz: -0.2, rail: true, fine })
   walk(range(fs, -172, -160, -209.6, -196.5, 'air'), P, -1, { w: 0.9, dz: -0.35, rail: false, fine, steps: true })
   // Posts under both lifts and the drop.
-  const post = (f: F, off: number, r: number, base = 72.6) => { const b = at(f, off, 0); tube(P.timber, [[b[0], b[1], base], [b[0], b[1], f.p[2] - DEPTH - 0.35]], [r, r], sides) }
+  const post = (f: F, off: number, r: number, base = 72.6) => { const b = at(f, off, 0); tube(P.timber, [[b[0], b[1], base], [b[0], b[1], f.p[2] - DEPTH - 0.35]], [r, r], sides, true) }
   for (const [y, x, off, r] of [[-205.2, -177, 0, 0.2], [-199.6, -180, 0, 0.22], [-194, -182, 0, 0.22], [-192.6, -183, -1.7, 0.16], [-191.2, -183, -1.7, 0.16], [-236.5, -167, 0, 0.24], [-228.5, -166, 0, 0.26], [-218.7, -164, 0, 0.28], [-214, -164, 1.6, 0.2], [-214, -164, -1.6, 0.2], [-203.4, -162, 0, 0.26], [-198.6, -161, 0, 0.24]] as const) post(near(fs, y, 'air', x), off, r)
   // The broad double pier under the head of the drop, and the pump's block.
   const pier = near(fs, -207.6, 'air', -163)
-  for (const s of [0.62, -0.62]) slab(P.timber, [pier.p[0] + pier.l[0] * s, pier.p[1] + pier.l[1] * s, 77.6], mul(pier.l, 0.42), [pier.t[0] * 0.4, pier.t[1] * 0.4, 0], [0, 0, 5.1], 'dD')
+  for (const s of [0.62, -0.62]) slab(P.timber, [pier.p[0] + pier.l[0] * s, pier.p[1] + pier.l[1] * s, 77.6], mul(pier.l, 0.42), [pier.t[0] * 0.4, pier.t[1] * 0.4, 0], [0, 0, 5.1], 'd')
   slab(P.timber, [-160.2, -205.6, 73.9], [0.9, 0, 0], [0, 0.9, 0], [0, 0, 1.2], 'd')
   // White floodlight box on the crest, and the lamps on their poles.
   const c = near(fs, -210.6, 'air', -163), box = at(c, -2.35, 0.35)
@@ -357,6 +357,7 @@ function build(fine: boolean): Parts {
   for (let i = 0; i < bend.length; i++) {
     const p = at(bend[i], off, 0), pl = (z: number, o = 0): V3 => { const r = at(bend[i], off + o, 0); return [r[0], r[1], z] }
     if (i + 1 < bend.length) {
+      if (!i) poly(P.tile, [pl(73), pl(73, 0.3), pl(75.75, 0.3), pl(75.75)], mul(bend[i].t, -1))
       const n = (z: number, o = 0): V3 => { const r = at(bend[i + 1], off + o, 0); return [r[0], r[1], z] }, li = mul(bend[i].l, -1)
       poly(P.tile, [pl(73), n(73), n(75.75), pl(75.75)], li); poly(P.tile, [pl(73, 0.3), n(73, 0.3), n(75.75, 0.3), pl(75.75, 0.3)], mul(li, -1)); poly(P.white, [pl(75.75), n(75.75), n(75.75, 0.3), pl(75.75, 0.3)], [0, 0, 1])
       if (fine) for (const z of [76.25, 76.75]) tube(P.trough, [pl(z, 0.15), n(z, 0.15)], [0.05, 0.05], 4)

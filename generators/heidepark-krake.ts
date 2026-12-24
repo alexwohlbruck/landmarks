@@ -77,7 +77,8 @@ export const unit = (a: V3): V3 => mul(a, 1 / (Math.hypot(...a) || 1))
 export type P2 = [number, number]
 
 /** A convex polygon, flat, facing `out`. */
-export function poly(p: Part, pts: V3[], out: V3) {
+export function poly(p: Part, pts: V3[], out: V3, both = false) {
+  if (both) poly(p, pts, mul(out, -1))
   const n = unit(out)
   for (let i = 1; i + 1 < pts.length; i++) {
     const a = pts[0], b = pts[i], c = pts[i + 1]
@@ -99,7 +100,7 @@ export function tube(p: Part, pts: V3[], radii: number[], sides = 6, cap: boolea
     const v = cross(t, u)
     return Array.from({ length: sides }, (_, k) => {
       const a = (k / sides) * 2 * Math.PI, nn = add(mul(u!, Math.cos(a)), mul(v, Math.sin(a)))
-      return { P: add(c, mul(nn, radii[i])), N: nn }
+      return { P: radii[i] > 0.02 ? add(c, mul(nn, radii[i])) : c, N: nn }
     })
   })
   for (let i = 0; i + 1 < n; i++) for (let k = 0; k < sides; k++) {
@@ -328,10 +329,10 @@ export function reach(free: Clear, F: TrackFrame[], i: number, foot: V3, depth: 
 }
 /** Draws what `reach` found: a straight tube, or a capped column with an arm across to the spine. */
 export function support(p: Part, pts: V3[], r: number, sides: number) {
-  if (pts.length < 3) { tube(p, pts, [r, r], sides); return }
+  if (pts.length < 3) { tube(p, pts, [r, r], sides, true); return }
   const [a, e, top] = pts
   tube(p, [a, add(e, mul(unit(sub(e, a)), r * 1.25))], [r, r], sides, true)
-  tube(p, [e, top], [r * 0.85, r * 0.85], sides)
+  tube(p, [e, top], [r * 0.85, r * 0.85], sides, true)
 }
 /**
  * A bored tunnel: everything of `cut` inside the section (offset to the left,
@@ -429,7 +430,7 @@ export function legs(p: Part, k: CoasterKit, F: TrackFrame[], list: Leg[], depth
         poly(plinth, [[fx - s, fy - s, grade + 0.7], [fx + s, fy - s, grade + 0.7], [fx + s, fy + s, grade + 0.7], [fx - s, fy + s, grade + 0.7]], [0, 0, 1])
         // The bolted flanges that break up the real columns.
         const L = Math.hypot(...sub(top, [fx, fy, g])), d = unit(sub(top, [fx, fy, g]))
-        for (let z = 9; z < L - 4; z += 11) { const c: V3 = add([fx, fy, g], mul(d, z)); tube(p, [c, add(c, mul(d, 0.3))], [l.r * 1.28, l.r * 1.28], sides); }
+        for (let z = 9; z < L - 4; z += 11) { const c: V3 = add([fx, fy, g], mul(d, z)); tube(p, [c, add(c, mul(d, 0.3))], [l.r * 1.28, l.r * 1.28], sides, 'both') }
       }
     }
   }
@@ -613,7 +614,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     // The deck, weathered grey planks; the sides and the bottom of black timber.
     poly(i === 1 ? P.timber : P.roof, [A[0], A[1], B[1], B[0]], i === 1 ? dirU : [0, 0, 1])
     for (const [a, b, n] of [[1, 2, mul(dirV, -1)], [3, 0, dirV]] as [number, number, V3][]) {
-      poly(P.timber, [A[a], A[b], B[b]], n); poly(P.timber, [A[a], B[b], B[a]], n)
+      poly(P.timber, [A[a], A[b], B[b]], n, i === 3); poly(P.timber, [A[a], B[b], B[a]], n, i === 3) // the open bow shows its inside
     }
     if (i === 0) poly(P.timber, [A[2], A[3], B[3], B[2]], add(mul(dirU, -1), [0, 0, -1]))
   }
@@ -621,7 +622,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     // The bow stands open where the train splashes out: planks across the top, the dark hold behind.
     const B = ring(SEC[4]), A = ring(SEC[3]), half = (a: V3, b: V3, k: number) => add(a, mul(sub(b, a), k))
     poly(P.timber, [B[0], B[1], half(B[1], B[2], 0.42), half(B[0], B[3], 0.42)], dirU)
-    poly(P.steel, B.map((q, i) => half(A[i], q, 0.45)), dirU)
+    poly(P.steel, B.map((q, i) => half(A[i], q, 0.45)), dirU, true)
   }
   const st = ring(SEC[0]), aft = unit([-U[0] * 9.2, -U[1] * 9.2, 7])
   poly(P.timber, [st[0], st[1], st[2], st[3]], aft)
@@ -790,9 +791,9 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     footed(P.stone, grow(HALL, 0.15), Z(78.9))
     const eave = grow(HALL, 0.7), ridge = HALL.map(([x, y]) => [cx + (x - cx) * 0.42, cy + (y - cy) * 0.5] as P2)
     walls(P.timber, eave, e - 0.4, e + 0.25)
-    poly(P.timber, eave.map(([x, y]) => [x, y, e - 0.4] as V3), [0, 0, -1])
+    eave.forEach((a, i) => poly(P.timber, [[cx, cy, e - 0.4], [...a, e - 0.4], [...eave[(i + 1) % 8], e - 0.4]] as V3[], [0, 0, -1])) // from the middle: the plan has a hollow side
     eave.forEach((a, i) => { const j = (i + 1) % 8, b = eave[j], q: V3[] = [[a[0], a[1], e + 0.25], [b[0], b[1], e + 0.25], [...ridge[j], e + 1.9] as V3, [...ridge[i], e + 1.9] as V3]; poly(P.roof, [q[0], q[1], q[2]], [0, 0, 1]); poly(P.roof, [q[0], q[2], q[3]], [0, 0, 1]) })
-    poly(P.roof, ridge.map(([x, y]) => [x, y, e + 1.9] as V3), [0, 0, 1])
+    ridge.forEach((a, i) => poly(P.roof, [[cx, cy, e + 1.9], [...a, e + 1.9], [...ridge[(i + 1) % 8], e + 1.9]] as V3[], [0, 0, 1]))
     // Shop fronts along the path on the south, and the splintered prow boards over them.
     const a = HALL[0], b = HALL[1], d: V3 = [b[0] - a[0], b[1] - a[1], 0], o = unit([d[1], -d[0], 0]), n = 5
     for (let i = 0; i < n; i++) {

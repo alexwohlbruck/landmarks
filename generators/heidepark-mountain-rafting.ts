@@ -36,10 +36,10 @@
  *   and the queue's cabin.
  *
  * Measured: all roofs and decks in plan and height, the terrace's edges by
- * the bridge.
+ * the bridge, the lift's crest under the gate and its fall to the river.
  * Estimated: the hall's walls and upper floor, and the terrace in front of
- * its gable, which trees and roofs hide; the lift's side stairs; the number
- * of trestles; the rock's facets.
+ * its gable, which trees and roofs hide; the lift's side stairs and the
+ * landings they end on, which its gate hides; the number of trestles; the rock's facets.
  * Left out: the river, its kerbs at ground level, lakes, rafts, guide booms,
  * boulders, planting. A conifer hides the footbridge's last 8 m before the
  * covered bridge in the aerials; drawn straight on, as OpenStreetMap has it.
@@ -87,12 +87,12 @@ export function rail(P: Parts, pts: V3[], fine: boolean, brace = false, h = 1.1)
     slab(P.timber, at(0.5, 0.25), d, mul(n, 0.05), [0, 0, 0.06], 'aA')
     const m = Math.max(1, Math.round(L / 2))
     for (let k = 0; k < m; k++) {
-      slab(P.timber, at(k / m, h / 2), mul(n, 0.08), mul(unit(sub(b, a)), 0.08), [0, 0, h / 2], 'dD')
+      slab(P.timber, at(k / m, h / 2), mul(n, 0.08), mul(unit(sub(b, a)), 0.08), [0, 0, h / 2], 'd')
       if (brace) for (const [u, v] of [[0.25, h - 0.14], [h - 0.14, 0.25]]) { const A = at(k / m, u), B = at((k + 1) / m, v); for (const s of [1, -1]) poly(P.timber, [up(A, -0.06), up(B, -0.06), up(B, 0.06), up(A, 0.06)], mul(n, s)) }
       else { const q = Math.max(2, Math.round(L / m / 0.5)); for (let j = 1; j < q; j++) { const c = at((k + j / q) / m, 0), w = mul(unit(sub(b, a)), 0.07); for (const s of [1, -1]) poly(P.timber, [sub(up(c, 0.25), w), add(up(c, 0.25), w), add(up(c, h - 0.1), w), sub(up(c, h - 0.1), w)], mul(n, s)) } }
     }
   }
-  if (fine) { const e = pts[pts.length - 1]; tube(P.timber, [e, [e[0], e[1], e[2] + h]], [0.1, 0.1], 4) }
+  if (fine) { const e = pts[pts.length - 1]; slab(P.timber, [e[0], e[1], e[2] + h / 2], [0.09, 0, 0], [0, 0.09, 0], [0, 0, h / 2 + 0.01], 'd') }
 }
 
 /** A plank bridge: deck, side beams, railings, trestles down to `base` every `bay` m. */
@@ -155,8 +155,8 @@ export function weir(P: Parts, chain: V3[], w: number, base: number, sides: numb
       if (fine) poly(P.falls, [at(0, 0.12, -0.2), at(1, 0.12, -0.2), at(1, 0.3, z(a) + 0.1), at(0, 0.3, z(a) + 0.1)], n)
       for (let k = 0; k < m; k++) {
         const j = fine ? hash(seed + i * 5 + k) * 0.22 : 0.1, f0 = k / m, f1 = (k + 1) / m, foot = z(a) + 0.15
-        poly(P.falls, [at(f0, 0.04, 0.03), at(f1, 0.04, 0.03), at(f1, 0.18 + j, -0.35), at(f0, 0.18 + j, -0.35)], [n[0], n[1], 0.6])
-        poly(P.falls, [at(f0, 0.18 + j, -0.35), at(f1, 0.18 + j, -0.35), at(f1, 0.4 + j, foot), at(f0, 0.4 + j, foot)], n)
+        poly(P.falls, [at(f0, 0.04, 0.03), at(f1, 0.04, 0.03), at(f1, 0.18 + j, -0.35), at(f0, 0.18 + j, -0.35)], [n[0], n[1], 0.6], true)
+        poly(P.falls, [at(f0, 0.18 + j, -0.35), at(f1, 0.18 + j, -0.35), at(f1, 0.4 + j, foot), at(f0, 0.4 + j, foot)], n, true)
         poly(P.falls, [at(f0, 0.04, 0.03), at(f1, 0.04, 0.03), at(f1, -0.5, 0.03), at(f0, -0.5, 0.03)], [0, 0, 1])
       }
     }
@@ -220,7 +220,7 @@ function station(P: Parts, fine: boolean) {
   const G = 75.6, k = frame([141.2, -230], [0.955, 0.297]), a0 = -9, a1 = 9.2
   gable(P.shingle, k.q(a0 - 0.6, 0, 79.4), k.q(3.3, 0, 79.4), [{ h: 2.35, dz: 0.95 }, { h: 2.35, dz: 0.95 }], 0.18, P.timber, [true, false])
   gable(P.shingle, k.q(3.3, 0, 79.42), k.q(a1 + 0.9, 0, 79.42), [{ h: 3.55, dz: 1.35 }, { h: 3.55, dz: 1.35 }], 0.18, P.timber)
-  slab(P.deck, k.q(-2.6, 0, G - 0.15), mul(k.u, 6.4), mul(k.v, 1.75), [0, 0, 0.15])
+  slab(P.deck, k.q(-2.6, 0, G - 0.15), mul(k.u, 6.4), mul(k.v, 1.71), [0, 0, 0.15])
   for (const s of [1, -1]) {
     rail(P, [k.q(a0, s * 1.75, G), k.q(3.8, s * 1.75, G)], fine, true)
     for (const u of fine ? [-8.8, -5.7, -2.6, 0.5, 3.6] : [-8.8, -3, 3.6]) post(P, k, u, s * 1.75, 71, 78.45, 0.15)
@@ -279,24 +279,35 @@ function terrace(P: Parts, fine: boolean) {
 }
 
 function lift(P: Parts, fine: boolean) {
-  const f = frame([106, -250.2], [0.965, 0.262]), z = (u: number) => (u < 11 ? 69.75 : 69.75 + ((u - 11) * 2.75) / 18.5), E = 30
-  const strip = (p: Part, v0: number, v1: number, up: number, a = 8) => { const c = [a, 11, 29.5, E].filter((x, i, l) => !i || x > l[i - 1]); for (let i = 0; i + 1 < c.length; i++) poly(p, [f.q(c[i], v0, z(c[i]) + up), f.q(c[i], v1, z(c[i]) + up), f.q(c[i + 1], v1, z(c[i + 1]) + up), f.q(c[i + 1], v0, z(c[i + 1]) + up)], [0, 0, 1]) }
+  // The climb runs on under the gate to a crest and down to the river behind it (DOM1 along the belt).
+  const f = frame([106, -250.2], [0.965, 0.262]), prof: P2[] = [[8, 69.75], [11, 69.75], [35, 73.32], [38, 73], [44, 71.6]], TOP = 29.5, HEAD = 35
+  const z = (u: number) => { const i = Math.max(1, prof.findIndex((p) => p[0] >= u)), [a, b] = [prof[i - 1], prof[i]]; return a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]) }
+  const cuts = (a: number, b: number) => { const c = [a, ...prof.map((p) => p[0]).filter((u) => u > a && u < b), b]; return c.slice(1).map((u, i) => [c[i], u]) }
+  const strip = (p: Part, v0: number, v1: number, up: number, a: number, b: number) => { for (const [c, d] of cuts(a, b)) poly(p, [f.q(c, v0, z(c) + up), f.q(c, v1, z(c) + up), f.q(d, v1, z(d) + up), f.q(d, v0, z(d) + up)], [0, 0, 1]) }
   // Belt between two low walls, broad stairs on its right, narrow ones left.
-  strip(P.timber, -1.7, 1.7, 0.1); strip(P.deck, -5, -2, 0.05, 10); strip(P.deck, 2, 3.1, 0.35, 12)
-  for (const [v, w, h] of [[1.85, 0.15, 0.6], [-1.85, 0.15, 0.6], [-5.15, 0.2, 0.7], [3.2, 0.12, 0.5]]) for (const [a, b] of [[8, 11], [11, 29.5]]) {
+  strip(P.timber, -1.7, 1.7, 0.1, 8, 44); strip(P.deck, -5, -2, 0.05, 10, TOP); strip(P.deck, 2, 3.1, 0.35, 12, TOP)
+  poly(P.shingle, [f.q(44, -1.7, 69), f.q(44, 1.7, 69), f.q(44, 1.7, z(44) + 0.1), f.q(44, -1.7, z(44) + 0.1)], f.u)
+  for (const [v, w, h, end] of [[1.85, 0.15, 0.6, 44], [-1.85, 0.15, 0.6, 44], [-5.15, 0.2, 0.7, TOP], [3.2, 0.12, 0.5, TOP]]) for (const [a, b] of cuts(8, end)) {
     const A = [f.q(a, v - w, z(a) + h), f.q(a, v + w, z(a) + h), f.q(b, v + w, z(b) + h), f.q(b, v - w, z(b) + h)]
     poly(P.shingle, A, [0, 0, 1])
     for (const s of [1, -1]) poly(P.shingle, [f.q(a, v + s * w, 69), f.q(b, v + s * w, 69), f.q(b, v + s * w, z(b) + h), f.q(a, v + s * w, z(a) + h)], mul(f.v, s))
-    poly(P.shingle, [f.q(a, v - w, 69), f.q(a, v + w, 69), A[1], A[0]], mul(f.u, -1)); if (b > 12) poly(P.shingle, [f.q(b, v - w, 69), f.q(b, v + w, 69), A[2], A[3]], f.u)
+    if (a === 8) poly(P.shingle, [f.q(a, v - w, 69), f.q(a, v + w, 69), A[1], A[0]], mul(f.u, -1)); if (b === end) poly(P.shingle, [f.q(b, v - w, 69), f.q(b, v + w, 69), A[2], A[3]], f.u)
+  }
+  // Both stairs end on a landing under the gate (estimated: its roof hides them).
+  for (const [v0, v1, y, out, inn] of [[-5.35, -2, z(TOP) + 0.05, -5.22, -2.1], [2, 3.32, z(TOP) + 0.35, 3.2, 2.1]]) {
+    const u = (TOP + HEAD) / 2, h = (HEAD - TOP) / 2, v = (v0 + v1) / 2, w = (v1 - v0) / 2
+    slab(P.deck, f.q(u, v, y - 0.12), mul(f.u, h), mul(f.v, w), [0, 0, 0.12], 'd'); slab(P.shingle, f.q(u, v, (y - 0.24 + 69) / 2), mul(f.u, h - 0.06), mul(f.v, w - 0.06), [0, 0, (y - 0.24 - 69) / 2], 'dD')
+    rail(P, [f.q(TOP + 0.1, out, y), f.q(HEAD - 0.1, out, y), f.q(HEAD - 0.1, inn, y)], fine, false, 1)
   }
   if (fine) {
-    for (let u = 12; u < 29; u += 0.9) { slab(P.deck, f.q(u, 0, z(u) + 0.14), mul(f.u, 0.09), mul(f.v, 1.68), [0, 0, 0.06], 'dbB'); slab(P.shingle, f.q(u, -3.5, z(u) + 0.1), mul(f.u, 0.2), mul(f.v, 1.48), [0, 0, 0.08], 'dbB') }
-    rail(P, [f.q(11, 2.05, z(11) + 0.1), f.q(29.4, 2.05, z(29.4) + 0.1)], fine, false, 1)
+    for (let u = 12; u < 43; u += 0.9) slab(P.deck, f.q(u, 0, z(u) + 0.14), mul(f.u, 0.09), mul(f.v, 1.68), [0, 0, 0.06], 'dbB')
+    for (let u = 12; u < 29; u += 0.9) slab(P.shingle, f.q(u, -3.5, z(u) + 0.1), mul(f.u, 0.2), mul(f.v, 1.48), [0, 0, 0.08], 'dbB')
+    rail(P, [f.q(11, 2.05, z(11) + 0.1), f.q(TOP - 0.1, 2.05, z(TOP - 0.1) + 0.1)], fine, false, 1)
   }
   // The gate over its head.
   const k = frame([136.8, -242.6], [0.16, -0.987]), g = 71.5
   gable(P.shingle, k.q(-5.4, 0, 78.2), k.q(5.4, 0, 78.2), [{ h: 2.6, dz: 2.1 }, { h: 2.6, dz: 2.1 }], 0.2, P.timber)
-  for (const e of [-1, 1]) for (const s of [1, -1]) { for (const u of [4.8, 3.1]) post(P, k, e * u, s * 1.6, g - 1.5, 76.7, 0.17); xbrace(P, k.q(e * 3.1, s * 1.6, 0), k.q(e * 4.8, s * 1.6, 0), g + 0.4, 74.6); if (fine) tube(P.timber, [k.q(e * 3.1, s * 1.6, 74.9), k.q(e * 1.7, s * 1.6, 76.35)], [0.12, 0.12], 4) }
+  for (const e of [-1, 1]) for (const s of [1, -1]) { for (const u of [4.8, 3.1]) post(P, k, e * u, s * 1.6, g - 1.5, 76.55, 0.17); xbrace(P, k.q(e * 3.1, s * 1.6, 0), k.q(e * 4.8, s * 1.6, 0), g + 0.4, 74.6); if (fine) tube(P.timber, [k.q(e * 3.1, s * 1.6, 74.9), k.q(e * 1.7, s * 1.6, 76.35)], [0.12, 0.12], 4) }
   for (const s of [1, -1]) slab(P.timber, k.q(0, s * 1.6, 76.45), mul(k.u, 5), mul(k.v, 0.14), [0, 0, 0.16])
   // A small gable facing the climb, and the bell turret on the ridge.
   gable(P.shingle, k.q(0, -2.75, 77.75), k.q(0, 0, 77.75), [{ h: 1.5, dz: 1.5 }, { h: 1.5, dz: 1.5 }], 0.16, P.timber, [true, false])
@@ -320,7 +331,7 @@ function shed(P: Parts, fine: boolean) {
   for (const [u, s] of [[u0, -1], [u1, 1]] as const) poly(P.timber, [f.q(u, -v1, t(v1)), f.q(u, v1, t(v1)), f.q(u, 0, t(0))], mul(f.u, s))
   // Second wing, eastwards.
   const k = frame([115.2, -261.2], [1, 0.02]), r2 = 75.2, w2 = 4.4, d2 = 2.6
-  gable(P.shingle, k.q(-4.6, 0, r2), k.q(5.2, 0, r2), [{ h: w2, dz: d2 }, { h: w2, dz: d2 }], 0.22, P.timber, [false, true])
+  gable(P.shingle, k.q(-4.6, 0, r2), k.q(5.2, 0, r2), [{ h: w2, dz: d2 }, { h: w2, dz: d2 }], 0.22, P.timber)
   walls(P.timber, [k.q(-2, -3.5, 0), k.q(4.2, -3.5, 0), k.q(4.2, 3.5, 0), k.q(-2, 3.5, 0)].map((p) => [p[0], p[1]] as P2), g, t(3.5, r2, w2, d2))
   poly(P.timber, [k.q(4.2, -3.5, t(3.5, r2, w2, d2)), k.q(4.2, 3.5, t(3.5, r2, w2, d2)), k.q(4.2, 0, r2 - 0.2)], k.u)
   spire(P, f, -1.2, 0, 74.6, 76.7, 78.95, 0.8, 1.5, fine)
@@ -328,6 +339,7 @@ function shed(P: Parts, fine: boolean) {
   // Lake gable: the dark way in under its own little roof, and a shutter.
   const o = (v: number) => f.q(u0, v, 0)
   poly(P.shingle, [f.q(u0, -2.9, 73.3), f.q(u0, 2.9, 73.3), f.q(u0 - 1.7, 2.9, 72.4), f.q(u0 - 1.7, -2.9, 72.4)], [n[0], n[1], 1.5]); poly(P.timber, [f.q(u0, -2.9, 73.12), f.q(u0, 2.9, 73.12), f.q(u0 - 1.7, 2.9, 72.22), f.q(u0 - 1.7, -2.9, 72.22)], [0, 0, -1])
+  poly(P.timber, [f.q(u0 - 1.7, -2.9, 72.4), f.q(u0 - 1.7, 2.9, 72.4), f.q(u0 - 1.7, 2.9, 72.22), f.q(u0 - 1.7, -2.9, 72.22)], n); for (const s of [1, -1]) poly(P.timber, [f.q(u0, s * 2.9, 73.3), f.q(u0 - 1.7, s * 2.9, 72.4), f.q(u0 - 1.7, s * 2.9, 72.22), f.q(u0, s * 2.9, 73.12)], mul(f.v, s))
   for (const v of [-2.6, 2.6]) post(P, f, u0 - 1.4, v, g, 72.4, 0.12)
   panel(P.shingle, o(0.6), f.v, 1, 73.6, 74.7, n, 0.05)
   if (fine) for (const s of [1, -1]) { xbrace(P, f.q(u0 - 0.06, s * 2.4, 0), f.q(u0 - 0.06, s * 5, 0), g + 0.6, 71.9); tube(P.timber, [f.q(u0 - 0.1, s * 3.6, 72.2), f.q(u0 - 1, s * 3.6, 73.2)], [0.09, 0.09], 4); slab(P.timber, f.q(u0 - 0.6, s * 3.6, 73.15), mul(f.u, 0.6), mul(f.v, 0.1), [0, 0, 0.1]) }

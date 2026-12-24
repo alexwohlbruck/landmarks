@@ -185,19 +185,23 @@ function trough(p: Part, F: Frame[], fine: boolean) {
       p.tri(a.P, b.P, c.P, undefined, undefined, undefined, [a.N, b.N, c.N]); p.tri(a.P, c.P, d.P, undefined, undefined, undefined, [a.N, c.N, d.N])
     }
   }
+  // Its two ends.
+  for (const [f, s] of [[K[0], -1], [K[K.length - 1], 1]] as const) { const a = arc(f, no); for (let j = 0; j < no; j++) { const r = (i: number) => (i === 0 || i === no ? R : R + T); poly(p, [rim(f, a[j], R), rim(f, a[j + 1], R), rim(f, a[j + 1], r(j + 1)), rim(f, a[j], r(j))].slice(0, j ? 4 : 3).filter((_, k) => k !== 1 || j + 1 < no), mul(f.t, s)) } }
   if (!fine) return
   // Rim pipes, and the big pipe low on each flank.
-  for (const e of [0, 1]) tube(p, K.map((f) => { const a = arc(f, 1)[e]; return rim(f, a, R + 0.04) }), K.map(() => 0.1), 4)
-  for (const e of [-1, 1]) tube(p, K.map((f) => rim(f, (e * 33 * Math.PI) / 180, R + T + 0.1)), K.map(() => 0.14), 5)
-  // Ribs every 1.6 m round the outside.
+  for (const e of [0, 1]) tube(p, K.map((f) => { const a = arc(f, 1)[e]; return rim(f, a, R + 0.04) }), K.map(() => 0.1), 4, 'both')
+  for (const e of [-1, 1]) tube(p, K.map((f) => rim(f, (e * 33 * Math.PI) / 180, R + T + 0.1)), K.map(() => 0.14), 5, 'both')
+  // Ribs every 1.8 m round the outside.
   const L = F[F.length - 1].s
-  for (let s = F[0].s + 0.8, i = 0; s < L; s += 1.6) {
+  for (let s = F[0].s + 0.8, i = 0; s < L; s += 1.8) {
     while (F[i].s < s) i++
+    if (F[i].s > L - 0.1) break // it would stand out past the end
     const f = F[i], a = arc(f, 5), h = mul(f.t, 0.07)
     for (let j = 0; j + 1 < a.length; j++) {
       const r = R + T + 0.09, c = (q: number, u: number) => rim(f, a[q], q === 0 || q === a.length - 1 ? u - 0.1 : u), x = c(j, r), y = c(j + 1, r), X = c(j, R + 0.08), Y = c(j + 1, R + 0.08), o = mul(inward(f, (a[j] + a[j + 1]) / 2), -1)
       poly(p, [sub(x, h), sub(y, h), add(y, h), add(x, h)], o)
       poly(p, [add(x, h), add(y, h), add(Y, h), add(X, h)], f.t); poly(p, [sub(x, h), sub(y, h), sub(Y, h), sub(X, h)], mul(f.t, -1))
+      for (const [end, u, U, w] of [[j === 0, x, X, y], [j + 2 === a.length, y, Y, x]] as const) if (end) poly(p, [sub(u, h), add(u, h), add(U, h), sub(U, h)], sub(u, w))
     }
   }
 }
@@ -220,7 +224,7 @@ function rails(P: Parts, F: Frame[], fine: boolean, sides = [1, -1]) {
       prev = f
     }
     // The chain and its trough, or the brake fins, down the middle.
-    for (let i = 0; i + 1 < K.length; i++) { const q = (f: Frame, l: number, u: number) => at(f, l, u), a = K[i], b = K[i + 1]; poly(P.dark, [q(a, 0.16, 0.1), q(a, -0.16, 0.1), q(b, -0.16, 0.1), q(b, 0.16, 0.1)], [0, 0, 1]); for (const e of [1, -1]) poly(P.dark, [q(a, e * 0.16, 0.1), q(b, e * 0.16, 0.1), q(b, e * 0.16, -0.05), q(a, e * 0.16, -0.05)], mul(a.left, e)) }
+    for (let i = 0; i + 1 < K.length; i++) { const q = (f: Frame, l: number, u: number) => at(f, l, u), a = K[i], b = K[i + 1]; poly(P.dark, [q(a, 0.16, 0.1), q(a, -0.16, 0.1), q(b, -0.16, 0.1), q(b, 0.16, 0.1)], [0, 0, 1]); poly(P.dark, [q(a, 0.16, -0.05), q(a, -0.16, -0.05), q(b, -0.16, -0.05), q(b, 0.16, -0.05)], [0, 0, -1]); for (const e of [1, -1]) poly(P.dark, [q(a, e * 0.16, 0.1), q(b, e * 0.16, 0.1), q(b, e * 0.16, -0.05), q(a, e * 0.16, -0.05)], mul(a.left, e)) }
   }
   catwalk(P.white, K, { off: 0.95, w: 0.65, dz: -0.05, sides, rail: fine ? P.white : undefined })
 }
@@ -300,11 +304,15 @@ function castle(P: Parts, fine: boolean) {
       const S = (t: number, z: number, b: V3 = [0, 0, 0]) => add(add([c[0], c[1], z], mul(r, t)), b)
       poly(P.white, [S(-w, z0), S(w, z0), S(w, z1), S(-w, z1)], out)
       if (i) poly(P.white, [S(-w, z0, back), S(w, z0, back), S(w, z1, back), S(-w, z1, back)], mul(out, -1))
+      else { // the gable stands proud of the house's corners, down to the ground
+        poly(P.white, [S(-w, EAV - 1, back), S(w, EAV - 1, back), S(w, z1, back), S(-w, z1, back)], mul(out, -1))
+        for (const g of [1, -1]) poly(P.white, [S(g * hw, z0, back), S(g * w, z0, back), S(g * w, EAV - 1, back), S(g * hw, EAV - 1, back)], mul(out, -1))
+      }
       const inner = i === n - 1 ? 0 : hw * (1 - (i + 1) / n) + 0.35
       for (const g of [1, -1]) {
-        poly(P.white, [S(g * w, i ? z0 : EAV - 1), S(g * w, z1), S(g * w, z1, back), S(g * w, i ? z0 : EAV - 1, back)], mul(r, g))
+        poly(P.white, [S(g * w, z0), S(g * w, z1), S(g * w, z1, back), S(g * w, z0, back)], mul(r, g))
         // Coping of each step.
-        if (inner || g > 0) slab(P.dark, add(S(inner ? (g * (w + inner)) / 2 : 0, z1 + 0.06), mul(back, 0.5)), mul(r, inner ? (w - inner) / 2 + 0.08 : w + 0.08), mul(out, th / 2 + 0.1), [0, 0, 0.09], fine ? 'd' : 'dbaA')
+        if (inner || g > 0) slab(P.dark, add(S(inner ? (g * (w + inner)) / 2 : 0, z1 + 0.06), mul(back, 0.5)), mul(r, inner ? (w - inner) / 2 + 0.08 : w + 0.08), mul(out, th / 2 + 0.1), [0, 0, 0.09], fine ? 'd' : 'daA')
       }
     }
   }
@@ -432,7 +440,7 @@ function sheds(P: Parts, all: Frame[], fine: boolean) {
       const a = S[j], b = S[j + 1], o = add(mul(n[i], b[1] - a[1]), [0, 0, a[0] - b[0]])
       poly(P.dark, [k(i, ...a), k(i, ...b), k(i + 1, ...b), k(i + 1, ...a)], a[1] === b[1] && a[1] === e ? [0, 0, -1] : o)
     }
-    for (const [i, s] of [[0, -1], [p.length - 1, 1]]) poly(P.dark, S.map((q) => k(i, ...q)), [n[i][1] * s, -n[i][0] * s, 0])
+    for (const [i, s] of [[0, -1], [p.length - 1, 1]]) for (const c of [[0, 1, 6, 7], [2, 3, 4, 5]]) poly(P.dark, c.map((j) => k(i, ...S[j])), [n[i][1] * s, -n[i][0] * s, 0])
   }
   const thinOut = (l: P2[]) => (fine ? l : l.filter((_, i) => i % 2 === 0 || i === l.length - 1))
   cover(thinOut([[142.7, 233.6], [142.6, 236.5], [142.7, 239.5], [143.2, 242.5], [144.4, 245.4], [146.6, 248], [149.6, 249.8], [152.8, 250.4]]), 2.9, 77.4, 78.7, 72.4)
@@ -443,7 +451,7 @@ function sheds(P: Parts, all: Frame[], fine: boolean) {
     const c = At(x, y), u: V3 = [dx, dy, 0], v: V3 = [dy, -dx, 0]
     for (const s of [1, -1]) box(P.rubble, add(add(c, mul(v, s * 2.1)), mul(u, 0.6)), mul(v, 0.35), mul(u, 0.8), H(z - 1.6), H(z + 2.6), 'd')
     slab(P.rubble, add(add(c, mul(u, 0.6)), [0, 0, H(z + 2.9)]), mul(v, 2.45), mul(u, 0.8), [0, 0, 0.35])
-    poly(P.dark, [[-1.8, -1.2], [1.8, -1.2], [1.8, 2.6], [-1.8, 2.6]].map(([a, b]) => add(add(c, mul(v, a)), add(mul(u, 0.7), [0, 0, H(z + b)]))), mul(u, -1))
+    poly(P.dark, [[-1.8, -1.2], [1.8, -1.2], [1.8, 2.6], [-1.8, 2.6]].map(([a, b]) => add(add(c, mul(v, a)), add(mul(u, 0.7), [0, 0, H(z + b)]))), mul(u, -1), true)
   }
 }
 

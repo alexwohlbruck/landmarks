@@ -333,7 +333,7 @@ function build(detail: boolean) {
     if (detail) {
       for (let i = 0; i < 4; i++) {
         const u = (i + 0.5) / 4, q = (e: [number, number], l: number) => add(mix(P(e[0], bay(s), z(e[1])), P(e[0], bay(s + 1), z(e[1])), u), [0, 0, l])
-        bar(S.timber, q(E2, 0), q(E3, 0), 0.06, 0.09, 'ab')
+        bar(S.timber, mix(q(E2, 0), q(E3, 0), 0.08), q(E3, 0), 0.06, 0.09, 'b')
       }
       const c = slope(s, 0.5, 0.52, 0.04), r = unit(sub(slope(s, 1, 0.5), slope(s, 0, 0.5))), u = unit(sub(slope(s, 0.5, 0), slope(s, 0.5, 1)))
       emblem(S.steel, c, r, u, unit(out[2] ? cross(r, u)[2] > 0 ? cross(r, u) : cross(u, r) : out), 0.62, 12, 0.05)
@@ -459,7 +459,7 @@ function build(detail: boolean) {
       for (const s of [-1, 1]) {
         const q = [at(i, 0, r0), at(j, 0, r1), at(j, s * o, r1 - ev), at(i, s * o, r0 - ev)]
         poly(S.red, q, [s, 0, 1]); poly(S.timber, q.map((x) => add(x, [0, 0, -0.12])), [-s, 0, -1])
-        poly(S.timber, [at(i, s * o, r0 - ev), at(j, s * o, r1 - ev), at(j, s * o, r1 - ev - 0.25), at(i, s * o, r0 - ev - 0.25)], [s, 0, 0])
+        for (const e of [s, -s]) poly(S.timber, [at(i, s * o, r0 - ev), at(j, s * o, r1 - ev), at(j, s * o, r1 - ev - 0.25), at(i, s * o, r0 - ev - 0.25)], [e, 0, 0])
         // Balustrade and posts.
         const b0 = at(i, s * w, f0 + 0.53), b1 = at(j, s * w, f1 + 0.53)
         if (detail) {
@@ -473,9 +473,9 @@ function build(detail: boolean) {
       // Floor on a stone base.
       const top = [at(i, -w, f0), at(i, w, f0), at(j, w, f1), at(j, -w, f1)]
       poly(S.timber, top, [0, 0, 1])
-      for (const s of [-1, 1]) poly(S.rock, [at(i, s * w, -G), at(j, s * w, -G), at(j, s * w, f1), at(i, s * w, f0)], [s, 0, 0])
+      for (const s of [-1, 1]) { const back = (h: number) => (i ? at(i, s * w, h) : mix(at(0, s * w, h), at(1, s * w, h), -0.2)); poly(S.rock, [back(-G), at(j, s * w, -G), at(j, s * w, f1), back(f0)], [s, 0, 0]) } // in under the gallery
       if (i === 1) poly(S.rock, [at(2, -w, -G), at(2, w, -G), at(2, w, f1), at(2, -w, f1)], [0, -1, 0])
-      for (const e of i ? [2] : []) poly(S.timber, [at(e, -o, r1 - ev), at(e, o, r1 - ev), at(e, 0, r1)], [0, -1, 0])
+      for (const e of i ? [2] : []) for (const d of [-1, 1]) poly(S.timber, [at(e, -o, r1 - ev), at(e, o, r1 - ev), at(e, 0, r1)], [0, d, 0])
       if (detail) bar(S.red, at(i, 0, r0 + 0.03), at(j, 0, r1 + 0.03), 0.12, 0.1)
     }
     if (detail) for (const s of [-1, 1]) bar(S.red, at(1, 0, 7.33), at(1, s * (w + 0.35), 7.3 - 1.32), 0.14, 0.08)
@@ -504,7 +504,7 @@ function build(detail: boolean) {
   }
   // The frame that joins the ring to its brake shoes on the rails.
   const o8 = az(138) - TAU / 16
-  lathe([[2.45, 1.15], [2.05, 1.9], [1.75, 1.9], [1.75, -0.35], [2.45, -0.35]], () => g.steel, 8, true, o8)
+  lathe([[2.66, 1.15], [2.05, 1.9], [1.75, 1.9], [1.75, -0.35], [2.66, -0.35]], () => g.steel, 8, true, o8)
   if (detail) for (let i = 0; i < 8; i++) bar(g.steel, P(2.6, o8 + (i / 8) * TAU, 1.1), P(2.05, o8 + ((i + 0.5) / 8) * TAU, 1.95), 0.07, 0.07, 'ab')
 
   // ------------------------------------------------------ lift carriage ----

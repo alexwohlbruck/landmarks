@@ -122,6 +122,7 @@ function build(fine: boolean) {
   {
     const K = seen.filter((f) => { const x = f.p[0] + ANCHOR[0], y = f.p[1] + ANCHOR[1]; return x < 156 && y > -176.5 }).filter((_, i, a) => i % 6 === 0 || i === a.length - 1)
     const e = (f: (typeof K)[0], s: number, z: number): V3 => { const h = unit([f.left[0], f.left[1], 0]); return [f.p[0] + h[0] * s, f.p[1] + h[1] * s, z] }
+    for (const [f, h, s] of [[K[0], K[1], 1], [K[K.length - 1], K[K.length - 2], 1]] as const) { const z = Math.max(0, g(f.p[0] + ANCHOR[0], f.p[1] + ANCHOR[1]) - 0.8), t = f.p[2] - 0.45; poly(P.rock, [e(f, 1.7, z), e(f, -1.7, z), e(f, -1.7, t), e(f, 1.7, t)], mul(sub(f.p, h.p), s)) } // its two ends
     K.slice(1).forEach((b, i) => {
       const a = K[i], ga = Math.max(0, g(a.p[0] + ANCHOR[0], a.p[1] + ANCHOR[1]) - 0.8), gb = Math.max(0, g(b.p[0] + ANCHOR[0], b.p[1] + ANCHOR[1]) - 0.8), za = a.p[2] - 0.45, zb = b.p[2] - 0.45, o = unit([a.left[0], a.left[1], 0])
       poly(P.rock, [e(a, 1.7, za), e(a, -1.7, za), e(b, -1.7, zb), e(b, 1.7, zb)], [0, 0, 1])
@@ -146,7 +147,7 @@ function build(fine: boolean) {
     for (let i = 0; i < N; i++) {
       const a = ring(i), b = ring(i + 1), o = add(a.c, [0, 0, 0.5])
       tri(P.grey, M(H[0], H[1], 83.35), a.in, b.in, [0, 0, 1])
-      const inn = add(mul(a.c, -1), [0, 0, 0.3])
+      const inn: V3 = [0, 0, 1]
       tri(P.rock, a.in, b.in, b.lip, inn); tri(P.rock, a.in, b.lip, a.lip, inn); tri(P.rock, a.lip, b.lip, b.top, [0, 0, 1]); tri(P.rock, a.lip, b.top, a.top, [0, 0, 1])
       for (const [p, q] of [['top', 'sh'], ['sh', 'mid'], ['mid', 'foot']] as const) { if (i % 2) { tri(P.rock, a[p], b[p], b[q], o); tri(P.rock, a[p], b[q], a[q], o) } else { tri(P.rock, a[p], b[p], a[q], o); tri(P.rock, b[p], b[q], a[q], o) } }
       if (fine && i % 2 === 0) { const s = M(H[0] + (a.in[0] + ANCHOR[0] - H[0]) * 0.2, H[1] + (a.in[1] + ANCHOR[1] - H[1]) * 0.2, 83.1); slab(P.grey, mul(add(s, a.in), 0.5), mul(sub(a.in, s), 0.5), mul([-a.c[1], a.c[0], 0], 0.07), [0, 0, 0.07], 'aAd') }
@@ -196,7 +197,7 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
     const a = unit([0.415, -0.91, 0]), b: V3 = [-a[1], a[0], 0], c = M(140.39, -170.97, 0), F = (v: number, z: number, d = 0): V3 => add([c[0], c[1], z - D], add(mul(b, v), mul(a, -d))), o = mul(a, -1)
     for (const z of [75.6, 78.8]) { const v0 = z < 76 ? 2.4 : 0.2, vm = (v0 + 10.8) / 2, vh = (10.8 - v0) / 2; slab(P.timber, F(vm, z, 0.45), mul(b, vh), mul(a, 0.45), [0, 0, 0.12]); slab(P.timber, F(vm, z + 0.75, 0.85), mul(b, vh), mul(a, 0.06), [0, 0, fine ? 0.1 : 0.45]); if (fine) for (let v = v0 + 0.2; v < 10.8; v += 0.45) slab(P.timber, F(v, z + 0.4, 0.85), mul(b, 0.13), mul(a, 0.03), [0, 0, 0.36]) }
     for (const z of [73.6, 77.3, 80.5]) for (const v of [1.7, 4.2, 6.8, 9.3]) { pane(P.window, F(v, z), b, o, 1.1, 1.4); if (fine) for (const s of [-0.85, 0.85]) pane(P.timber, F(v + s, z), b, o, 0.5, 1.5, 0.1) }
-    slab(P.timber, F(5.5, 82.1, 0.05), mul(b, 5.5), mul(a, 0.1), [0, 0, 0.2])
+    slab(P.timber, F(5.5, 82.1, 0.05), mul(b, 5.55), mul(a, 0.1), [0, 0, 0.2])
     for (const v of [4.4, 5.5, 6.6]) pane(P.white, F(v, 83.1), b, o, 0.55, 0.9)
     // The flank towards the path, and the chimney with its little red-brown roof.
     const w0 = F(0, 0), west = mul(b, -1), q = (u: number, z: number, d = 0): V3 => add([w0[0], w0[1], z - D], add(mul(a, u), mul(west, d)))
@@ -208,10 +209,11 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
   {
     const R1 = M(126.4, -188.2, 84.7), R2 = M(131.6, -187.6, 84.3), P1 = M(122.4, -181, 80), P2_ = M(132.2, -180.4, 77.4), P3 = M(119.9, -188.8, 80.3), P4 = M(122.9, -196.5, 76.9), P5 = M(131.5, -199.6, 77.6)
     plane([P1, P3, R1]); plane([P3, P4, R1]); plane([P2_, P1, R1, R2]); plane([P4, P5, R2, R1])
+    poly(P.timber, [P2_, P5, add(R2, [0, 0, 0.1])], [1, 0, 0]) // closed against the hall
     const W: P2[] = [[123.6, -182.4], [121.4, -188.7], [124.2, -195.4], [132, -198], [134, -183]], m = W.map(([x, y]) => { const q = M(x, y, 0); return [q[0], q[1]] as P2 }), base = g(122, -190)
     walls(P.timber, m, Math.max(0, base - 1.2), [79.7, 80.6, 77.4, 77.6, 78.6].map((z) => z - D))
     // Stone foot, gallery, arched gate and side door on the front (west-south-west) wall.
-    walls(P.rock, [[123.5, -182.3], [121.2, -188.7], [124.1, -195.6], [132, -198.2], [134, -183]].map(([x, y]) => { const q = M(x, y, 0); return [q[0], q[1]] as P2 }), Math.max(0, base - 1.2), base + 0.9)
+    walls(P.rock, [[123.5, -182.3], [121.2, -188.7], [124.1, -195.6], [132.15, -198.25], [134.15, -182.85]].map(([x, y]) => { const q = M(x, y, 0); return [q[0], q[1]] as P2 }), Math.max(0, base - 1.2), base + 0.9)
     const a = M(121.4, -188.7, 0), b = M(124.2, -195.4, 0), t = unit([b[0] - a[0], b[1] - a[1], 0]), o: V3 = [t[1], -t[0], 0].map((v) => v * (t[1] * -1 > 0 ? -1 : 1)) as V3, out: V3 = o[0] > 0 ? mul(o, -1) : o
     const Q = (u: number, z: number, d = 0): V3 => [a[0] + t[0] * u + out[0] * d, a[1] + t[1] * u + out[1] * d, z]
     const n = fine ? 10 : 5, q: V3[] = [Q(2.4, base, 0.2), Q(5.4, base, 0.2)]
@@ -239,8 +241,8 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
   {
     const S = [M(163, -212.6, 77.7), M(182.2, -204, 78), M(179.8, -194.6, 84.2), M(164.5, -201.5, 84.4)], N = [M(179.8, -194.6, 84.2), M(176.3, -186.6, 78.7), M(170, -189.6, 79.6), M(164.5, -201.5, 84.4)]
     plane(S); plane(N)
-    const W = [M(164, -211.2, 0), M(180.9, -203.5, 0), M(178.9, -194.9, 0), M(175.6, -187.8, 0), M(168, -191, 0)].map((q) => [q[0], q[1]] as P2)
-    walls(P.timber, W, 0, [78.4, 78.5, 83.9, 79.4, 80.4].map((z) => z - D))
+    const W = [M(164, -211.2, 0), M(180.9, -203.5, 0), M(178.9, -194.9, 0), M(175.6, -187.8, 0), M(170, -191.2, 0), M(165.2, -201.7, 0)].map((q) => [q[0], q[1]] as P2)
+    walls(P.timber, W, 0, [78.8, 78.8, 84.25, 79.55, 80.3, 84.35].map((z) => z - D))
     const a = M(164, -211.2, 0), t = unit(sub(M(180.9, -203.5, 0), a)), o: V3 = [t[1], -t[0], 0], b = M(180.9, -203.5, 0), t2 = unit(sub(M(178.9, -194.9, 0), b)), o2: V3 = [t2[1], -t2[0], 0]
     for (let u = 2; u < 18; u += 3.4) pane(P.white, add([a[0], a[1], 76.4 - D], mul(t, u)), t, o, 2.4, 2.2)
     for (const u of [2.2, 5.6]) pane(P.white, add([b[0], b[1], 76.6 - D], mul(t2, u)), t2, o2, 2.4, 2.4)
@@ -257,7 +259,7 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
       slab(P.white, M(c, -151.8, (zb + 78.7) / 2), [w - 0.2, 0, 0], [0, 0.12, 0], [0, 0, (78.7 - zb) / 2]); slab(P.timber, M(c, -159, 77.5), [w, 0, 0], [0, 0.1, 0], [0, 0, 0.95])
       const n = Math.round((x1 - x0) / 2.6)
       for (let i = 0; i < n; i++) { const x = x0 + ((i + 0.5) * (x1 - x0)) / n; pane(P.window, M(x, -159.1, 77.6), [1, 0, 0], [0, -1, 0], 1.7, 1.1); pane(P.window, M(x, -151.68, 76.2), [1, 0, 0], [0, 1, 0], 1, 1.5) }
-      for (let i = 0; i <= n; i++) { const x = x0 + 0.2 + (i * (x1 - x0 - 0.4)) / n; slab(P.timber, M(x, -151.75, (zb + 78.7) / 2), [0.13, 0, 0], [0, 0.18, 0], [0, 0, (78.7 - zb) / 2]); if (fine || i % 2 === 0) slab(P.timber, M(x, yp, (zb + 75.5) / 2), [0.14, 0, 0], [0, 0.14, 0], [0, 0, (75.5 - zb) / 2]) }
+      for (let i = 0; i <= n; i++) { const x = x0 + 0.2 + (i * (x1 - x0 - 0.4)) / n; slab(P.timber, M(x, -151.8, (zb + 78.66) / 2), [0.13, 0, 0], [0, 0.2, 0], [0, 0, (78.66 - zb) / 2]); if (fine || i % 2 === 0) slab(P.timber, M(x, yp, (zb + 75.5) / 2), [0.14, 0, 0], [0, 0.14, 0], [0, 0, (75.5 - zb) / 2]) }
       for (const z of [73.8, 78.4]) slab(P.timber, M(c, -151.7, z), [w, 0, 0], [0, 0.16, 0], [0, 0, 0.13])
       // Platforms either side of the track, and the end walls over the track.
       for (const [ya, yb] of [[-156.4, -152], [yp - 0.2, -158.7]]) slab(P.timber, M(c, (ya + yb) / 2, (zb + 73.9) / 2), [w - 0.2, 0, 0], [0, Math.abs(yb - ya) / 2, 0], [0, 0, (73.9 - zb) / 2], 'd')
@@ -268,7 +270,7 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
     }
     // Cross wing: ridge north to south, on posts where the track passes.
     plane([M(185, -149.6, 80.6), M(185, -162.4, 80.6), M(189.2, -162.4, 83.1), M(189.2, -149.6, 83.1)]); plane([M(193.6, -149.6, 80.6), M(193.6, -162.4, 80.6), M(189.2, -162.4, 83.1), M(189.2, -149.6, 83.1)])
-    for (const y of [-150.4, -161.6]) { const s = y > -155 ? 1 : -1; tri(P.white, M(185.9, y, 80.9), M(192.7, y, 80.9), M(189.2, y, 83), [0, s, 0]); slab(P.white, M(189.3, y, (74 + 80.9) / 2), [3.4, 0, 0], [0, 0.12, 0], [0, 0, 3.45]); for (const x of [186, 189.3, 192.6]) slab(P.timber, M(x, y + s * 0.05, (zb + 80.9) / 2), [0.16, 0, 0], [0, 0.17, 0], [0, 0, (80.9 - zb) / 2]); for (const z of [77.2, 80.8]) slab(P.timber, M(189.3, y + s * 0.05, z), [3.4, 0, 0], [0, 0.17, 0], [0, 0, 0.14]); for (const x of [187.6, 191]) { pane(P.window, M(x, y + s * 0.12, 79), [1, 0, 0], [0, s, 0], 1.3, 1.6); if (y > -155) pane(P.window, M(x, y + s * 0.12, 75.3), [1, 0, 0], [0, s, 0], 1.3, 2) } }
+    for (const y of [-150.4, -161.6]) { const s = y > -155 ? 1 : -1; tri(P.white, M(185.9, y, 80.9), M(192.7, y, 80.9), M(189.2, y, 83), [0, s, 0]); slab(P.white, M(189.3, y, (74 + 80.9) / 2), [3.4, 0, 0], [0, 0.12, 0], [0, 0, 3.45]); for (const x of [186, 189.3, 192.6]) slab(P.timber, M(x, y + s * 0.03, (zb + 80.9) / 2), [0.2, 0, 0], [0, 0.19, 0], [0, 0, (80.9 - zb) / 2]); for (const z of [77.2, 80.8]) slab(P.timber, M(189.3, y + s * 0.03, z), [3.5, 0, 0], [0, 0.19, 0], [0, 0, 0.14]); for (const x of [187.6, 191]) { pane(P.window, M(x, y + s * 0.12, 79), [1, 0, 0], [0, s, 0], 1.3, 1.6); if (y > -155) pane(P.window, M(x, y + s * 0.12, 75.3), [1, 0, 0], [0, s, 0], 1.3, 2) } }
     for (const x of [185.95, 192.65]) slab(P.white, M(x, -156, 79.9), [0.1, 0, 0], [0, 5.6, 0], [0, 0, 1])
     plane([M(186, -143.6, 76.6), M(186, -150.4, 76.6), M(189.2, -150.4, 78.4), M(189.2, -143.6, 78.4)]); plane([M(192.4, -143.6, 76.6), M(192.4, -150.4, 76.6), M(189.2, -150.4, 78.4), M(189.2, -143.6, 78.4)])
     for (const x of [186.7, 191.7]) for (const y of [-144.4, -147.4]) slab(P.timber, M(x, y, (70.6 + 76.9) / 2), [0.16, 0, 0], [0, 0.16, 0], [0, 0, 3.15])

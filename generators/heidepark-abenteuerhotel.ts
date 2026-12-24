@@ -153,8 +153,8 @@ function build(detail: boolean) {
     const b = [at(-out, -G, -0.95), at(inB, -G, -0.1), at(inT, top, -0.1), at(-0.12, top, -0.95)]
     poly(S[colour], a, w.n)
     poly(S[colour], [a[0], b[0], b[3], a[3]], mul(w.d, -dir)); poly(S[colour], [a[1], b[1], b[2], a[2]], mul(w.d, dir))
-    poly(S[colour], [a[3], a[2], b[2], b[3]], [0, 0, 1])
-    if (detail) slab(S.grey, w, s + dir * (inT - 0.12) / 2, top + 0.06, (inT + 0.12) / 2 + 0.08, 0.08, -0.05, 0.4)
+    poly(S[colour], [a[3], a[2], b[2], b[3]], [0, 0, 1]); poly(S[colour], b, mul(w.n, -1))
+    if (detail) { const c = s + dir * (inT - 0.12) / 2, hw = (inT + 0.12) / 2 + 0.08; slab(S.grey, w, c, top + 0.06, hw, 0.08, -0.05, 0.4); poly(S.grey, [on(w, c - hw, top - 0.02, -0.05), on(w, c + hw, top - 0.02, -0.05), on(w, c + hw, top + 0.14, -0.05), on(w, c - hw, top + 0.14, -0.05)], mul(w.n, -1)) }
   }
   /** Quoins up an outside corner, as seen on wall `w` from s inward. */
   const quoins = (colour: K, w: Wall, s: number, dir: number, h0: number, h1: number) => {
@@ -312,19 +312,24 @@ function build(detail: boolean) {
 
   // ---------------------------------------------- the halls at the back ----
   // Plan of the tall hall, counter-clockwise, from the OSM outline.
-  const hall: [number, number][] = [[1.8, -15.8], [8, -15.8], [8.6, -12.7], [12.2, -12.7], [12.2, -7.5], [14.5, -7.5], [14.5, -2], [9.2, -2], [9.2, 4.1], [18, 4.1], [18, 8.8], [22.8, 14.4], [28.2, 14.6], [32.3, 21.1], [36.4, 21.1], [36.4, 34.7], [-1.7, 34.7], [-1.7, 3.8], [1.8, 3.8]]
+  const hall: [number, number][] = [[1.8, -15.8], [8, -15.8], [8.6, -12.7], [12.2, -12.7], [12.2, -7.5], [14.5, -7.5], [14.5, -2], [9.2, -2], [9.2, 4.1], [18, 4.1], [18, 8.8], [22.8, 14.4], [28.2, 14.6], [32.3, 21.1], [36.4, 21.1], [36.4, 34.8], [-1.7, 34.8], [-1.7, 3.8], [1.8, 3.8]]
   const HALL = 8.7, n = hall.length
   for (let i = 0; i < n; i++) {
     if (i >= 15) continue // against the taller wings
     const a = hall[i], b = hall[i + 1], d: V3 = [b[0] - a[0], b[1] - a[1], 0], l = Math.hypot(d[0], d[1]), nn: V3 = [d[1] / l, -d[0] / l, 0], k = 0.4
     const q = (p: [number, number], h: number, off = 0): V3 => add(pt(p[0], p[1], h), mul(nn, off))
     poly(S.white, [q(a, -G), q(b, -G), q(b, HALL), q(a, HALL)], nn)
-    poly(S.white, [q(a, HALL - 0.6, -k), q(b, HALL - 0.6, -k), q(b, HALL, -k), q(a, HALL, -k)], mul(nn, -1))
-    poly(S.white, [q(a, HALL), q(b, HALL), q(b, HALL, -k), q(a, HALL, -k)], [0, 0, 1])
+    // Behind an inner corner the parapet runs on by its own thickness.
+    const past = (j: number) => { const [p, c, e] = [hall[(j + n - 1) % n], hall[j % n], hall[(j + 1) % n]]; return (c[0] - p[0]) * (e[1] - c[1]) - (c[1] - p[1]) * (e[0] - c[0]) < 0 ? k / l : 0 }
+    const a1: [number, number] = [a[0] - d[0] * past(i), a[1] - d[1] * past(i)], b1: [number, number] = [b[0] + d[0] * past(i + 1), b[1] + d[1] * past(i + 1)]
+    poly(S.white, [q(a1, HALL - 0.6, -k), q(b1, HALL - 0.6, -k), q(b1, HALL, -k), q(a1, HALL, -k)], mul(nn, -1))
+    poly(S.white, [q(a1, HALL), q(b1, HALL), q(b1, HALL, -k), q(a1, HALL, -k)], [0, 0, 1])
+    for (const [e, on, s] of [[a1, past(i), -1], [b1, past(i + 1), 1]] as const) if (on) poly(S.white, [q(e, HALL - 0.6), q(e, HALL), q(e, HALL, -k), q(e, HALL - 0.6, -k)], mul(d, s))
   }
   poly(S.white, [pt(20.6, 34.8, -G), pt(36.4, 34.8, -G), pt(36.4, 34.8, HALL), pt(20.6, 34.8, HALL)], [0, 1, 0])
+  box(S.white, 20.6, 36.4, 34.4, 34.8, HALL - 0.6, HALL, 'stw')
   for (const q of [ // the roof, in convex pieces
-    [[1.8, -15.8], [8, -15.8], [8.6, -12.7], [8.6, 4.1], [1.8, 4.1]], [[8.6, -12.7], [12.2, -12.7], [12.2, -2], [8.6, -2]], [[12.2, -7.5], [14.5, -7.5], [14.5, -2], [12.2, -2]],
+    [[1.8, -15.8], [8, -15.8], [8.6, -12.7], [8.6, 4.1], [1.8, 4.1]], [[8.6, -12.7], [12.2, -12.7], [12.2, -2], [8.6, -2]], [[8.6, -2], [9.2, -2], [9.2, 4.1], [8.6, 4.1]], [[12.2, -7.5], [14.5, -7.5], [14.5, -2], [12.2, -2]],
     [[-1.7, 3.8], [18, 3.8], [18, 8.8], [22.8, 14.4], [22.8, 34.7], [-1.7, 34.7]], [[22.8, 14.4], [28.2, 14.6], [32.3, 21.1], [32.3, 34.7], [22.8, 34.7]], [[32.3, 21.1], [36.4, 21.1], [36.4, 34.7], [32.3, 34.7]],
   ] as [number, number][][]) poly(S.grey, q.map(([x, y]) => pt(x, y, 8.15)), [0, 0, 1])
   // Rooflights: square kerbs with a glazed top.

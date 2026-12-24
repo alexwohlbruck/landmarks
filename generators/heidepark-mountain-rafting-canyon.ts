@@ -37,19 +37,23 @@
  * north-west weir.
  */
 import type { V3 } from './mesh'
-import { mul, slab, tube } from './heidepark-krake'
+import { mul, poly, slab, tube } from './heidepark-krake'
 import { gable } from './heidepark-wildwasserbahn'
 import { bridge, frame, post, rail, rock, save, stations, weir, type Parts } from './heidepark-mountain-rafting'
 
 function outlook(P: Parts, fine: boolean) {
+  const f = frame([-7.6, -195.6], [0.74, -0.67]), L = 4.9, W = 2.35, z = 72.5, OUT = -0.6
+  /** Square a run's end to the outlook's edge. */
+  const square = (st: ReturnType<typeof stations>, i: number) => { st[i].t = [f.u[0], f.u[1]]; st[i].n = [f.v[0], f.v[1]]; return st }
   // The ramp, off the paved path (its first 10 m lie on the bank), round to the roof, then straight over the river.
-  const ramp: V3[] = [[17, -187.6, 72.6], [12.5, -185.4, 72.55], [8.6, -182.4, 72.5], [5.2, -179.4, 72.5], [1.6, -177.3, 72.5], [-3, -176.6, 72.5], [-7.4, -177.9, 72.5], [-10.8, -180.9, 72.5], [-12.5, -184.8, 72.5], [-12.3, -188.6, 72.5], [-11, -191.8, 72.5]]
-  bridge(P, stations(ramp, fine ? 2 : 4), 2.7, fine, { base: 69.4, bay: 6, lamps: true, from: 10 })
-  const straight: V3[] = [[-4.3, -199.4, 72.5], [-0.6, -202.7, 72.5], [3.6, -206.9, 72.5], [8, -211.6, 72.5], [10.4, -215.4, 72.5]]
-  bridge(P, stations(straight, fine ? 2 : 6), 2.6, fine, { base: 69.4, bay: 5.5, lamps: true, to: fine ? 3 : 1 })
+  const ramp: V3[] = [[17, -187.6, 72.6], [12.5, -185.4, 72.55], [8.6, -182.4, 72.5], [5.2, -179.4, 72.5], [1.6, -177.3, 72.5], [-3, -176.6, 72.5], [-7.4, -177.9, 72.5], [-10.8, -180.9, 72.5], [-12.5, -184.8, 72.5], [-12.7, -188.4, 72.5], [-12.4, -191, 72.5], f.q(-L, 0, 72.5)]
+  const rs = stations(ramp, fine ? 2 : 4); bridge(P, square(rs, rs.length - 1), 2.7, fine, { base: 69.4, bay: 6, lamps: true, from: 10 })
+  const straight: V3[] = [f.q(L, OUT, 72.5), [-0.6, -202.7, 72.5], [3.6, -206.9, 72.5], [8, -211.6, 72.5], [10.4, -215.4, 72.5]]
+  bridge(P, square(stations(straight, fine ? 2 : 6), 0), 2.6, fine, { base: 69.4, bay: 5.5, lamps: true, to: fine ? 3 : 1 })
   // The roofed outlook: a wider deck, posts with braces, a plain gabled roof.
-  const f = frame([-7.6, -195.6], [0.74, -0.67]), L = 4.9, W = 2.35, z = 72.5
-  slab(P.deck, f.q(0, 0, z - 0.2), mul(f.u, L), mul(f.v, W), [0, 0, 0.2])
+  slab(P.timber, f.q(0, 0, z - 0.225), mul(f.u, L), mul(f.v, W), [0, 0, 0.225], 'D'); poly(P.deck, [f.q(-L, -W, z), f.q(L, -W, z), f.q(L, W, z), f.q(-L, W, z)], [0, 0, 1])
+  // The ends' railings, from the corner posts to those of the ramp and the bridge.
+  for (const [u, c, h] of [[-L + 0.1, 0, 1.27], [L - 0.1, OUT, 1.22]]) for (const s of [1, -1]) rail(P, [f.q(u, s * W, z), f.q(u, c + s * h, z)], fine, true)
   gable(P.shingle, f.q(-5.5, 0, 76.55), f.q(5.5, 0, 76.55), [{ h: 3.05, dz: 1.3 }, { h: 3.05, dz: 1.3 }], 0.18, P.timber)
   for (const s of [1, -1]) {
     rail(P, [f.q(-L + 0.1, s * W, z), f.q(L - 0.1, s * W, z)], fine, true)

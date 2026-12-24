@@ -95,8 +95,9 @@ function build(detail: boolean) {
   const FRIEZE = 2.82, ROOF = 3.42, RAIL = 4.16
   ring(S.white, 0, -G, 0, FRIEZE)
   ring(S.white, 0, FRIEZE, 0.1, FRIEZE); ring(S.shade, 0.1, FRIEZE, 0.1, 3.18)
-  ring(S.white, 0.1, 3.18, 0.32, 3.2); ring(S.white, 0.32, 3.2, 0.32, ROOF); ring(S.white, 0.32, ROOF, -0.5, ROOF + 0.02)
-  S.roof.cap(off(-0.45, ROOF + 0.03), true)
+  ring(S.white, 0.1, 3.18, 0.32, 3.2); ring(S.white, 0.32, 3.2, 0.32, ROOF); ring(S.white, 0.32, ROOF, -0.45, ROOF + 0.03)
+  // The flat roof, in convex pieces inside the cornice.
+  for (const [x0, x1, y0, y1] of [[-X, X, -Y, Y], [C0, C1, -YP, YP], [0, XP, -4.6, 3.7], [-XP, 0, -4.0, 4.4]]) { const k = 0.45, a = x0 ? x0 + k : 0, b = x1 ? x1 - k : 0; poly(S.roof, [pt(a, y0 + k, ROOF + 0.03), pt(b, y0 + k, ROOF + 0.03), pt(b, y1 - k, ROOF + 0.03), pt(a, y1 - k, ROOF + 0.03)], [0, 0, 1]) }
 
   // A run of wall: start, direction, outward normal, length.
   type Wall = { o: V3; d: V3; n: V3; l: number }
@@ -136,12 +137,12 @@ function build(detail: boolean) {
     slab(S.shade, w, s, HW, 0.22, 0.6, 0.03)
   }
   const pilaster = (w: Wall, s: number) => {
-    if (!detail) { slab(S.white, w, s, 0.17, -0.1, FRIEZE, 0.2, 'fs'); slab(S.shade, w, s, 0.25, 2.6, FRIEZE, 0.26, 'fb'); return }
+    if (!detail) { slab(S.white, w, s, 0.17, -0.1, FRIEZE, 0.2, 'fs'); slab(S.shade, w, s, 0.25, 2.6, FRIEZE, 0.26, 'fbt'); return }
     slab(S.white, w, s, 0.25, -0.1, 0.12, 0.28); slab(S.white, w, s, 0.21, 0.12, 0.22, 0.25)
     // A half-round shaft with a scroll capital.
     const N = 6, c = (i: number, h: number, r: number) => on(w, s + r * Math.cos(Math.PI * (1 - i / N)), h, 0.06 + r * Math.sin((Math.PI * i) / N) * 0.95)
     for (let i = 0; i < N; i++) S.white.quad(c(i, 0.22, 0.17), c(i + 1, 0.22, 0.17), c(i + 1, 2.6, 0.145), c(i, 2.6, 0.145))
-    slab(S.white, w, s, 0.24, 2.74, FRIEZE, 0.27, 'fsb')
+    slab(S.white, w, s, 0.24, 2.74, FRIEZE, 0.27)
     for (const q of [-1, 1]) slab(S.shade, w, s + q * 0.17, 0.075, 2.58, 2.74, 0.25, 'fsb')
     slab(S.white, w, s, 0.1, 2.62, 2.74, 0.22, 'fb')
   }
@@ -181,23 +182,25 @@ function build(detail: boolean) {
   }
   for (let i = 0; i < n; i++) {
     const w = wall(i), W = { ...w, o: add(w.o, mul(w.n, -0.17)) as V3 }
+    // The rails sit back from the edge: shorter at outer corners, longer at inner ones.
+    const turn = (j: number) => { const [p, c, e] = [O[(j + n - 1) % n], O[j % n], O[(j + 1) % n]]; return (c[0] - p[0]) * (e[1] - c[1]) - (c[1] - p[1]) * (e[0] - c[0]) > 0 ? 0.17 : -0.17 }, s0 = turn(i), s1 = w.l - turn(i + 1)
     // Rails: outer and inner faces and a top.
     const prism = (h0: number, h1: number, half: number, bottom: boolean) => {
       const q = (s: number, h: number, o: number) => on(W, s, h, o)
-      S.white.quad(q(0, h0, half), q(w.l, h0, half), q(w.l, h1, half), q(0, h1, half))
-      if (detail || bottom || h0 > ROOF) S.white.quad(q(w.l, h0, -half), q(0, h0, -half), q(0, h1, -half), q(w.l, h1, -half))
-      S.white.quad(q(0, h1, half), q(w.l, h1, half), q(w.l, h1, -half), q(0, h1, -half))
-      if (bottom) S.white.quad(q(0, h0, -half), q(w.l, h0, -half), q(w.l, h0, half), q(0, h0, half))
+      S.white.quad(q(s0, h0, half), q(s1, h0, half), q(s1, h1, half), q(s0, h1, half))
+      if (detail || bottom || h0 > ROOF) S.white.quad(q(s1, h0, -half), q(s0, h0, -half), q(s0, h1, -half), q(s1, h1, -half))
+      S.white.quad(q(s0, h1, half), q(s1, h1, half), q(s1, h1, -half), q(s0, h1, -half))
+      if (bottom) S.white.quad(q(s0, h0, -half), q(s1, h0, -half), q(s1, h0, half), q(s0, h0, half))
     }
     prism(ROOF, ROOF + 0.12, 0.13, false); prism(RAIL - 0.13, RAIL, 0.14, detail)
-    const bays = Math.max(1, Math.round(w.l / (detail ? 2.1 : 3))), step = w.l / bays
+    const bays = Math.max(1, Math.round(w.l / (detail ? 2.1 : 3))), step = (s1 - s0) / bays
     for (let b = 0; b <= bays; b++) {
-      const c = on(W, b * step, 0, 0)
+      const c = on(W, s0 + b * step, 0, 0)
       if (b < bays) box(S.white, c[0] - 0.19, c[0] + 0.19, c[1] - 0.19, c[1] + 0.19, ROOF, RAIL + 0.04)
       if (b === bays) continue
       const k = Math.max(1, Math.round((step - 0.4) / (detail ? 0.38 : 0.85)))
       for (let j = 0; j < k; j++) {
-        const p = on(W, b * step + 0.2 + ((step - 0.4) * (j + 0.5)) / k, 0, 0)
+        const p = on(W, s0 + b * step + 0.2 + ((step - 0.4) * (j + 0.5)) / k, 0, 0)
         if (detail) lathe(S.white, p[0], p[1], [[0.055, ROOF + 0.12], [0.085, ROOF + 0.27], [0.04, ROOF + 0.48], [0.06, RAIL - 0.13]], 5)
         else upright(p[0], p[1], 0.085, ROOF + 0.12, RAIL - 0.13, 3)
       }
@@ -213,7 +216,7 @@ function build(detail: boolean) {
     }
     box(S.white, x - 0.27, x + 0.27, y - 0.27, y + 0.27, -G, 0.08)
     lathe(S.white, x, y, [[0.26, 0.08], [0.26, 0.15], [0.2, 0.18], [0.23, 0.24], [0.18, 0.28], [0.15, 2.58]], 10)
-    box(S.white, x - 0.24, x + 0.24, y - 0.22, y + 0.22, 2.74, FRIEZE, 'senwb')
+    box(S.white, x - 0.24, x + 0.24, y - 0.22, y + 0.22, 2.74, FRIEZE, 'senwbt')
     for (const q of [-1, 1]) box(S.shade, x + q * 0.17 - 0.08, x + q * 0.17 + 0.08, y - 0.21, y + 0.21, 2.56, 2.74, 'senwb')
     box(S.white, x - 0.1, x + 0.1, y - 0.19, y + 0.19, 2.6, 2.74, 'snb')
   }
@@ -295,7 +298,7 @@ function build(detail: boolean) {
     const nrm: V3 = [Math.cos(ang(i)), Math.sin(ang(i)), 0], r = flat(RD)
     poly(S.shade, shape(detail ? 0.09 : 0.11, r + 0.02), nrm); poly(S.window, shape(0, r + 0.045), nrm)
     if (detail) {
-      const bar = (a: number, b: number, c: number, d: number) => poly(S.white, [cyl(i, a, r + 0.055, c), cyl(i, b, r + 0.055, c), cyl(i, b, r + 0.055, d), cyl(i, a, r + 0.055, d)], nrm)
+      const bar = (a: number, b: number, c: number, d: number) => poly(S.white, [cyl(i, a, r + 0.065, c), cyl(i, b, r + 0.065, c), cyl(i, b, r + 0.065, d), cyl(i, a, r + 0.065, d)], nrm)
       bar(-0.015, 0.015, h0, h1)
       for (const v of [0.33, 0.66]) bar(-hw, hw, h0 + (h1 - h0) * v - 0.015, h0 + (h1 - h0) * v + 0.015)
     }
@@ -303,7 +306,7 @@ function build(detail: boolean) {
   for (let i = 0; i < B; i++) { arch(i, 3.75, 4.8, 0.28); arch(i, 6.02, 7.1, 0.29) }
   // Cornice, then the ribbed dome.
   lathe(S.white, DX, DY, detail ? [[RD, 7.5], [3.12, 7.5], [3.12, 7.68], [3.3, 7.72], [3.3, 7.86], [2.95, 7.95]] : [[RD, 7.6], [3.3, 7.65], [3.3, 7.88], [2.9, 7.95]], seg, false, turn)
-  if (detail) lathe(S.shade, DX, DY, [[3.13, 7.52], [3.13, 7.58]], seg, true, turn)
+  if (detail) lathe(S.shade, DX, DY, [[3.145, 7.52], [3.145, 7.58]], seg, true, turn)
   const DR = 2.93, H0 = 7.93, HD = 2.83, prof = (t: number): [number, number] => [DR * Math.cos(t), H0 + HD * Math.sin(t)]
   const T1 = 1.4, J = detail ? 9 : 5
   lathe(S.white, DX, DY, Array.from({ length: J + 1 }, (_, j) => prof((j / J) * T1)), seg, true, turn)
@@ -327,7 +330,7 @@ function build(detail: boolean) {
   for (let i = 0; i < (detail ? 8 : 6); i++) { const t = (i / (detail ? 8 : 6)) * 2 * Math.PI; upright(DX + 0.38 * Math.cos(t), DY + 0.38 * Math.sin(t), 0.06, top + 0.12, 11.72, detail ? 6 : 3) }
   if (detail) lathe(S.shade, DX, DY, [[0.2, top + 0.12], [0.2, 11.72]], 8)
   const cap = Array.from({ length: detail ? 7 : 4 }, (_, i): [number, number] => { const t = (i / (detail ? 6 : 3)) * (Math.PI / 2); return [i === (detail ? 6 : 3) ? 0 : 0.47 * Math.cos(t), 11.86 + 0.5 * Math.sin(t)] })
-  lathe(S.white, DX, DY, [[0, 11.7], [0.5, 11.7], [0.5, 11.86]], detail ? 18 : 8, false)
+  lathe(S.white, DX, DY, [[0, 11.7], [0.5, 11.7], [0.5, 11.86], [0.45, 11.86]], detail ? 18 : 8, false)
   lathe(S.white, DX, DY, cap, detail ? 18 : 8)
   lathe(S.white, DX, DY, [[0.025, 12.3], [0.015, 13.0], [0, 13.0]], detail ? 6 : 3)
 

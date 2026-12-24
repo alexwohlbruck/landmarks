@@ -206,6 +206,7 @@ function vekoma(p: Part, F: TrackFrame[], tie: number) {
         p.tri(P(a, k), P(b, k + 1), P(b, k), undefined, undefined, undefined, [N(a, k), N(b, k + 1), N(b, k)])
       }
     }
+    for (const [f, s] of [[keep[0], -1], [keep[keep.length - 1], 1]] as const) poly(p, Array.from({ length: n }, (_, j) => { const g = ((j + 0.5) / n) * 2 * Math.PI; return add(at(f, l, u), add(mul(f.left, r * Math.cos(g)), mul(f.up, r * Math.sin(g)))) }), mul(f.t, s))
   }
   bar(0.62, 0, 0.1, 5); bar(-0.62, 0, 0.1, 5); bar(0, -TUBE, 0.26, 8)
   let d = 0
@@ -219,7 +220,7 @@ function vekoma(p: Part, F: TrackFrame[], tie: number) {
       const T = [at(f, sg * 0.15, -TUBE + 0.12), at(f, sg * 0.15, -TUBE - 0.12), at(f, sg * 0.86, -0.62), at(f, sg * 0.86, -0.05), at(f, sg * 0.62, -0.05), at(f, sg * 0.62, -0.5)]
       const s = (v: number) => T.map((q) => add(q, mul(f.t, v))), X = s(0.11), Y = s(-0.11)
       for (const q of [[0, 1, 2, 5], [5, 2, 3, 4]]) { poly(p, q.map((j) => X[j]), f.t); poly(p, q.map((j) => Y[j]), mul(f.t, -1)) }
-      const out = [[1, 2, add(mul(f.left, sg * 0.5), mul(f.up, -1))], [2, 3, mul(f.left, sg)], [4, 5, mul(f.left, -sg)], [5, 0, add(mul(f.left, -sg * 0.5), f.up)]] as [number, number, V3][]
+      const out = [[1, 2, add(mul(f.left, sg * 0.5), mul(f.up, -1))], [2, 3, mul(f.left, sg)], [3, 4, f.up], [4, 5, mul(f.left, -sg)], [5, 0, add(mul(f.left, -sg * 0.5), f.up)]] as [number, number, V3][]
       for (const [a, b, o] of out) poly(p, [X[a], X[b], Y[b], Y[a]], o)
     }
   }
@@ -266,9 +267,9 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
     const s = r * 1.9, u = g + 0.35, q: P2[] = [[x - s, y - s], [x + s, y - s], [x + s, y + s], [x - s, y + s]]
     walls(P.wall, q, z, u); poly(P.wall, q.map(([a, b]): V3 => [a, b, u]), [0, 0, 1])
     const L = Math.hypot(...sub(top, foot)), d = unit(sub(top, foot))
-    for (let v = 7; v < L - 3; v += 9) { const c = add(foot, mul(d, v)); tube(P.violet, [c, add(c, mul(d, 0.25))], [r * 1.25, r * 1.25], sides) }
+    for (let v = 7; v < L - 3; v += 9) { const c = add(foot, mul(d, v)); tube(P.violet, [c, add(c, mul(d, 0.25))], [r * 1.25, r * 1.25], sides, 'both') }
   }
-  const beam = (a: V3, b: V3, r: number) => tube(P.violet, [a, b], [r, r], fine ? 8 : 4)
+  const beam = (a: V3, b: V3, r: number) => tube(P.violet, [a, b], [r, r], fine ? 8 : 4, fine ? 'both' : false)
   const lost: string[] = []
 
   // Columns beside the track with a short arm to the spine, on the side the track leans to if a train clears it.
@@ -287,7 +288,7 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
       const from: V3 = [c[0], c[1], s[2] * 0.93]
       for (const dir of [mul(o, sg), add(mul(o, sg), al), sub(mul(o, sg), al), al, mul(al, -1)]) {
         const e = add(c, mul(unit(dir), 0.3 * s[2]))
-        if (free([e[0], e[1], 0.2], from, i, r)) { leg(e[0], e[1], from, r * 0.85); break }
+        if (free([e[0], e[1], 0.2], from, i, r)) { leg(e[0], e[1], from, r * 0.85, true); break }
       }
     }
     if (!done) lost.push(`${x},${y}`)
@@ -370,7 +371,7 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
       if (done) continue
       const d = add(mul(o, Math.cos(rot)), mul(al, Math.sin(rot))), E = [1, -1].map((sg) => add(s, mul(d, sg * w * s[2])))
       if (!E.every((e) => free([e[0], e[1], 0.2], s, i, 0.4, 3))) continue
-      for (const e of E) leg(e[0], e[1], s, 0.48)
+      for (const e of E) leg(e[0], e[1], s, 0.48, true)
       const c = 0.55, A = E.map((e): V3 => add([e[0], e[1], 0], mul(sub(s, [e[0], e[1], 0]), c)))
       beam(A[0], A[1], 0.2)
       done = true

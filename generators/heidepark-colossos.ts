@@ -146,8 +146,8 @@ function beam(p: Part, a: V3, b: V3, side: V3, w: number, h: number, skip: numbe
   band(p, ring(a), ring(b), [u, v, mul(u, -1), mul(v, -1)], skip)
   if (ends) for (const [q, s] of [[a, -1], [b, 1]] as const) face(p, ring(q), mul(ax, s))
 }
-/** A tapered limb through points with radii, closed at the tip. */
-function limb(p: Part, pts: V3[], r: number[], sides: number) {
+/** A tapered limb through points with radii, closed at the tip, and at the root from six sides up or when asked. */
+function limb(p: Part, pts: V3[], r: number[], sides: number, root = sides > 5) {
   const rings = pts.map((q, i) => {
     const t = unit(sub(pts[Math.min(i + 1, pts.length - 1)], pts[Math.max(i - 1, 0)]))
     const u = unit(cross(t, Math.abs(t[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), v = cross(t, u)
@@ -162,7 +162,7 @@ function limb(p: Part, pts: V3[], r: number[], sides: number) {
     soft(p, [rings[i][k], rings[i][j], rings[i + 1][j], rings[i + 1][k]], [N(i, k), N(i, j), N(i + 1, j), N(i + 1, k)], sub(m, c))
   }
   const L = rings.length - 1, t = sub(pts[L], pts[L - 1])
-  for (let k = 1; k + 1 < sides; k++) tri(p, rings[L][0], rings[L][k], rings[L][k + 1], t)
+  for (let k = 1; k + 1 < sides; k++) { tri(p, rings[L][0], rings[L][k], rings[L][k + 1], t); if (root) tri(p, rings[0][0], rings[0][k], rings[0][k + 1], sub(pts[0], pts[1])) }
 }
 
 // ------------------------------------------------------------- trestle -----
@@ -194,8 +194,8 @@ function trestle(p: Part, frames: TrackFrame[], detail: boolean) {
     const here = (i: number) => {
       const q = frames[i], l = unit([q.left[0], q.left[1], 0]), base = add(q.p, mul(q.up, -DEPTH + 0.15)), flat = Math.hypot(q.left[0], q.left[1])
       const at = (o: number, z: number): V3 => [base[0] + l[0] * o, base[1] + l[1] * o, z]
-      const top = (o: number): V3 => add(base, mul(q.left, o / (flat || 1)))
-      const e = (W / 2 - 0.2) * flat, head = Math.min(top(e)[2], top(-e)[2]) - 0.35
+      const top = (o: number): V3 => add(add(base, mul(q.up, 0.3)), mul(q.left, o / (flat || 1))) // well into the stringer, whose underside rises to its edge
+      const e = (W / 2 - 0.2) * flat, head = Math.min(top(e)[2], top(-e)[2]) - 0.65
       const side = (s: number) => { for (let o = e; o < 6; o += 0.35) if (free([at(s * o, 0), at(s * o, head)], 0.25, i)) return s * o }
       return { q, l, at, top, e, head, a: side(1), b: side(-1) }
     }
@@ -222,12 +222,12 @@ function trestle(p: Part, frames: TrackFrame[], detail: boolean) {
     const inStation = (s: number) => s < 10 || s > n - 9
     if (b.z - DEPTH - b.floor > 0.5 && !inStation(b.q.s)) {
       if (detail) {
-        const hz = Math.min(b.top(E)[2], b.top(-E)[2]) - 0.35
+        const hz = Math.min(b.top(E)[2], b.top(-E)[2]) - 0.65
         for (const o of b.o) beam(p, at0(b, o), b.wide ? b.at(o, hz) : b.top(o), b.d, 0.4, 0.4)
         if (b.wide) { beam(p, b.at(b.o[1] - 0.3, hz), b.at(b.o[0] + 0.3, hz), b.d, 0.5, 0.5, [], true); for (const o of [E, -E]) beam(p, b.at(o, hz), b.top(o), b.d, 0.36, 0.36) }
         for (let z = b.floor + LEVEL; z < hz - 0.65; z += LEVEL) if (free([b.at(b.o[1], z), b.at(b.o[0], z)], 0.2, b.own)) beam(p, b.at(b.o[1], z), b.at(b.o[0], z), b.d, 0.3, 0.4)
       } else if (b.wide) {
-        const hz = Math.min(b.top(E)[2], b.top(-E)[2]) - 0.35
+        const hz = Math.min(b.top(E)[2], b.top(-E)[2]) - 0.65
         for (const o of b.o) beam(p, at0(b, o), b.at(o, hz), b.d, 0.9, 0.5)
         beam(p, b.at(b.o[1] - 0.3, hz), b.at(b.o[0] + 0.3, hz), b.d, 0.9, 0.7, [], true)
       } else {
@@ -255,7 +255,7 @@ const ring = (up: boolean) => [P(E, -A, up), P(E, A, up), P(-E, A, up), P(-E, -A
       // Ledgers along the slope: the sill at the feet, then a band at each tier, so the flare reads as one wall.
       for (const z of detail ? [LOW, 4, 8, 12, 16, 20, 24, 28] : [LOW, 8, 16, 24]) {
         if (z >= r.tier) break
-        if (detail && z !== LOW) beam(p, on(r, z), b.at((r.sg * W) / 2, z), [0, 0, 1], 0.35, 0.3, z % 8 ? [2] : [])
+        if (detail && z !== LOW) beam(p, on(r, z), b.at((r.sg * W) / 2, z), [0, 0, 1], 0.35, 0.3)
         if (z < next.tier) beam(p, on(r, z), on(next, z), [0, 0, 1], detail ? (z === LOW ? 0.7 : 0.5) : 1.2, detail ? 0.3 : 0.5, detail ? [] : [2])
       }
     }
@@ -269,7 +269,7 @@ function detailTrack(deck: Part, timber: Part, frames: TrackFrame[]) {
   const n = frames.length, keep: TrackFrame[] = [frames[0]]
   for (const q of frames.slice(1)) {
     const l = keep[keep.length - 1]
-    if (Math.hypot(...sub(q.p, l.p)) >= 7 || dot(q.t, l.t) < Math.cos(0.12) || dot(q.up, l.up) < Math.cos(0.15)) keep.push(q)
+    if (Math.hypot(...sub(q.p, l.p)) >= 8.2 || dot(q.t, l.t) < Math.cos(0.14) || dot(q.up, l.up) < Math.cos(0.18)) keep.push(q)
   }
   const on = (q: TrackFrame, o: number, u: number) => add(q.p, add(mul(q.left, o), mul(q.up, u)))
   /** A swept strip: section points (offset, up) joined pairwise, each with its own facing. */
@@ -296,13 +296,13 @@ function detailTrack(deck: Part, timber: Part, frames: TrackFrame[]) {
   sweep(deck, [
     [[0.95, 0.22], [0.5, 0.22], [0, 1]], [[-0.95, 0.22], [-0.5, 0.22], [0, 1]],
     [[0.95, 0.22], [0.95, 0], [1, 0]], [[-0.95, 0.22], [-0.95, 0], [-1, 0]],
-    [[0.5, 0.05], [-0.5, 0.05], [0, 1]],
+    [[0.5, 0.05], [-0.5, 0.05], [0, 1]], [[0.5, 0.22], [0.5, 0.05], [-1, 0]], [[-0.5, 0.22], [-0.5, 0.05], [1, 0]],
   ])
-  for (const sg of [1, -1]) sweep(timber, [[[sg * H, 1.15], [sg * H, 0.93], [sg, 0]], [[sg * (H - 0.18), 1.15], [sg * (H - 0.18), 0.93], [-sg, 0]], [[sg * H, 1.15], [sg * (H - 0.18), 1.15], [0, 1]]])
+  for (const sg of [1, -1]) sweep(timber, [[[sg * H, 1.15], [sg * H, 0.93], [sg, 0]], [[sg * (H - 0.18), 1.15], [sg * H, 0.93], [-sg * 0.77, -0.63]], [[sg * H, 1.15], [sg * (H - 0.18), 1.15], [0, 1]]])
   for (let i = 0; i < n; i += 6) {
     const q = frames[i]
     if (q.s < 10 || q.s > n - 9) continue
-    for (const sg of [1, -1]) beam(timber, on(q, sg * (H - 0.09), -0.3), on(q, sg * (H - 0.09), 0.95), q.t, 0.2, 0.18)
+    for (const sg of [1, -1]) beam(timber, on(q, sg * (H - 0.09), -0.3), on(q, sg * (H - 0.05), 1.05), q.t, 0.2, 0.07)
   }
 }
 
@@ -328,13 +328,14 @@ function station(parts: { roof: Part; wood: Part; timber: Part; deck: Part; wind
   ]
   for (const [at, z, top, r] of turrets) {
     const sq = (k: number, h: number) => [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([i, j]) => { const m = M(at, h); return add(m, add(mul(along, i * k), mul(across, j * k))) })
-    const rings = [sq(r * 1.75, z + 1.4), sq(r * 0.85, z + 2.4), sq(r * 0.12, top)]
+    const rings = [sq(r * 1.75, z + 1.4), sq(r * 0.85, z + 2.4)]
     const o = M(at)
     const box = [sq(r, z - 1.6), sq(r, z + 1.6)]
     for (let k = 0; k < 4; k++) {
       const j = (k + 1) % 4, out = (a: V3, b: V3): V3 => { const m = mix(a, b, 0.5); return [m[0] - o[0], m[1] - o[1], 0.3] }
       face(wood, [box[0][k], box[0][j], box[1][j], box[1][k]], out(box[0][k], box[0][j]))
-      for (let i = 0; i < 2; i++) face(roof, [rings[i][k], rings[i][j], rings[i + 1][j], rings[i + 1][k]], out(rings[i][k], rings[i][j]))
+      face(roof, [rings[0][k], rings[0][j], rings[1][j], rings[1][k]], out(rings[0][k], rings[0][j]))
+      tri(roof, rings[1][k], rings[1][j], M(at, top), out(rings[1][k], rings[1][j]))
       if (detail) face(roof, [rings[0][k], rings[0][j], box[1][j], box[1][k]], [0, 0, -1])
     }
   }
@@ -484,8 +485,8 @@ function gigant(wood: Part, dark: Part, eyes: Part, detail: boolean) {
     limb(wood, [at(4.1, 0, 10.9), at(4.65, 0, 9.4), at(4.8, 0, 8.3)], [0.3, 0.32, 0.4], 6)
   }
   // Neck and shoulders: two thick roots from the back of the skull to the mound.
-  limb(wood, [at(-1.8, 1.2, 11.6), at(-4.4, 1.6, 9.6), at(-7, 2.6, 9.8), at(-9.6, 2.2, 7)], [1.5, 1.35, 1.7, 0.8], detail ? 7 : 5)
-  limb(wood, [at(-1.8, -1.4, 10.8), at(-4.6, -1.8, 8.6), at(-7.2, -3.4, 8.8), at(-9.4, -5, 6.4)], [1.4, 1.25, 1.5, 0.7], detail ? 7 : 5)
+  limb(wood, [at(-1.8, 1.2, 11.6), at(-4.4, 1.6, 9.6), at(-7, 2.6, 9.8), at(-9.6, 2.2, 7)], [1.5, 1.35, 1.7, 0.8], detail ? 7 : 5, true)
+  limb(wood, [at(-1.8, -1.4, 10.8), at(-4.6, -1.8, 8.6), at(-7.2, -3.4, 8.8), at(-9.4, -5, 6.4)], [1.4, 1.25, 1.5, 0.7], detail ? 7 : 5, true)
   // The hollow the trains run through, from beside the neck to the tail.
   const run = frames.filter((f) => f.s >= HOLLOW[0] && f.s <= HOLLOW[1]), step = detail ? 3 : 10
   bore([wood], wood, dark, run.filter((_, i) => i % step === 0 || i === run.length - 1).filter((_, i, a) => i !== a.length - 2 || a.length < 3), [[-1.8, -1.15], [1.8, -1.15], [1.8, 1.6], [1, 2.5], [-1, 2.5], [-1.8, 1.6]], 0.4)
