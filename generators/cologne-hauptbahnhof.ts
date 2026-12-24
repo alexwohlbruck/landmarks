@@ -541,9 +541,10 @@ function build(hi: boolean) {
   }
   if (hi) for (const [k, o] of [['e1', 1.75], ['w2', -1.75], ['e3', 1.75], ['w4', -1.75], ['e5', 1.75], ['w6', -1.75], ['e7', 1.75], ['w8', -1.75], ['e9', 1.75], ['w10', -1.75], ['e11', 1.75]] as [string, number][]) for (const g of [-0.72, 0.72]) {
     let end = k === 'e11' ? -165 : -200; if (k !== 'e11') for (let i = 0; i < 30; i++) end = southY(edge(k, end) + o + g) + 0.1
-    const ys = [128.5, -130, -156, -182, -208].filter((y) => y > end + 3).concat(end)
+    const ys = [128.5, ...EDGE[k].map(([y]) => y).filter((y) => y < 128 && y > end + 1), end] // every bend of the platform edge, or the rail cuts into it
     for (let i = 0; i + 1 < ys.length; i++) ridge(pale, [edge(k, ys[i]) + o + g, ys[i], BED], [edge(k, ys[i + 1]) + o + g, ys[i + 1], BED], 0.3, 0.2, UP)
     { const x = edge(k, end) + o + g; face(pale, [[x - 0.15, end, BED - 0.03], [x + 0.15, end, BED - 0.03], [x, end, BED + 0.2]], [0, -1, 0]) }
+    { const x = edge(k, 128.5) + o + g; face(pale, [[x - 0.15, 128.5, BED - 0.03], [x + 0.15, 128.5, BED - 0.03], [x, 128.5, BED + 0.2]], [0, 1, 0]) }
   }
 
   // ── 7. Breslauer Platz: shops under the tracks ─────────────────────────────
