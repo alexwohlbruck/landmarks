@@ -1,0 +1,63 @@
+{
+  "id": "neubrandenburg-st-josef-st-lukas-glockenturm",
+  "file": "models/neubrandenburg-st-josef-st-lukas-glockenturm.glb",
+  "detail": "models/neubrandenburg-st-josef-st-lukas-glockenturm.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-st-josef-st-lukas-glockenturm.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The free-standing 28-metre bell tower of Neubrandenburg's Catholic church: a concrete spine with a gilt cross between slant-topped slabs of yellow clinker, with louvred belfries and a glazed stair.",
+  "tags": [
+    "church",
+    "bell-tower",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "NB-Kath.-Kirche- St.-Josef - St.-Lukas-04-09-2009-039.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Kath.-Kirche-_St.-Josef_-_St.-Lukas-04-09-2009-039.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kath-NB.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kath-NB.jpg",
+      "author": "Tnemtsoni",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "OpenStreetMap way 466740565",
+      "url": "https://www.openstreetmap.org/way/466740565",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "St. Josef – St. Lukas",
+      "url": "https://de.wikipedia.org/wiki/St._Josef_%E2%80%93_St._Lukas",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
