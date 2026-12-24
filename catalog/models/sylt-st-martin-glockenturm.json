@@ -1,0 +1,56 @@
+{
+  "id": "sylt-st-martin-glockenturm",
+  "file": "models/sylt-st-martin-glockenturm.glb",
+  "source": "generators/sylt-st-martin-glockenturm.ts",
+  "detail": "models/sylt-st-martin-glockenturm.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "bell-tower",
+    "timber",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Morsum St. Martin (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Morsum_St._Martin_(3).jpg",
+      "author": "Wikiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Glockenturm Sankt Martin, Morsum",
+      "url": "https://commons.wikimedia.org/wiki/File:Glockenturm_Sankt_Martin,_Morsum.jpg",
+      "author": "Oliver Hoffmann",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Martinskirche Morsum",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinskirche_Morsum.jpg",
+      "author": "Holger Weinandt",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ]
+}
