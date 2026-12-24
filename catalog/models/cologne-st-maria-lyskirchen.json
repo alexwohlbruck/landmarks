@@ -1,0 +1,148 @@
+{
+  "id": "cologne-st-maria-lyskirchen",
+  "file": "models/cologne-st-maria-lyskirchen.glb",
+  "detail": "models/cologne-st-maria-lyskirchen.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-st-maria-lyskirchen.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque"
+  ],
+  "description": "The smallest of Cologne's twelve Romanesque churches, on the bank of the Rhine, with its single north-eastern tower and the sexton's house in front of the apse.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Facade - St. Maria Lyskirchen (Köln) - Cologne - Germany 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_-_St._Maria_Lyskirchen_%28K%C3%B6ln%29_-_Cologne_-_Germany_2017.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Side view - St. Maria Lyskirchen (Köln) - Cologne - Germany 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Side_view_-_St._Maria_Lyskirchen_%28K%C3%B6ln%29_-_Cologne_-_Germany_2017.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kirche St. Maria in Lyskirchen 3-edit",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_St._Maria_in_Lyskirchen_3-edit.jpg",
+      "author": "Johan Bakker, edited by MenkinAlRire",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St-Maria-Lyskirchen-Südosten",
+      "url": "https://commons.wikimedia.org/wiki/File:St-Maria-Lyskirchen-S%C3%BCdosten.jpg",
+      "author": "Willy Horsch (HOWI)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "St. Maria Lyskirchen 2013-08-10",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Maria_Lyskirchen_2013-08-10.JPG",
+      "author": "Rolf Heinrich, Köln",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Küsterhaus und Sakristei von St. Maria Lyskirchen, Am Leystapel 1, Köln-6511",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%BCsterhaus_und_Sakristei_von_St._Maria_Lyskirchen%2C_Am_Leystapel_1%2C_K%C3%B6ln-6511.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Maria in Lyskirchen (8548-8556)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Maria_in_Lyskirchen_%288548-8556%29.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Exterior of St. Maria Lyskirchen (Köln)",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_St._Maria_Lyskirchen_%28K%C3%B6ln%29.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria Lyskirchen (Außenansicht) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_St._Maria_Lyskirchen_%28Au%C3%9Fenansicht%29_%281%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria Lyskirchen (Außenansicht) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_St._Maria_Lyskirchen_%28Au%C3%9Fenansicht%29_%282%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria Lyskirchen (Außenansicht) (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_St._Maria_Lyskirchen_%28Au%C3%9Fenansicht%29_%283%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria Lyskirchen (Außenansicht) (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_St._Maria_Lyskirchen_%28Au%C3%9Fenansicht%29_%284%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria Lyskirchen (Außenansicht) (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_St._Maria_Lyskirchen_%28Au%C3%9Fenansicht%29_%285%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lyskirchen Köln 184",
+      "url": "https://commons.wikimedia.org/wiki/File:Lyskirchen_K%C3%B6ln_184.jpg",
+      "author": "Arabsalam",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln St. Maria in Lyskirchen Front",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_St._Maria_in_Lyskirchen_Front.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln, Sankt Maria Lyskirchen, Portal mit Hochwassermarken 1",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_Sankt_Maria_Lyskirchen%2C_Portal_mit_Hochwassermarken_1.jpg",
+      "author": "MenkinAlRire",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundriss St. Maria Lyskirchen",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundriss_St._Maria_Lyskirchen.jpg",
+      "author": "Triptychon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/36785191",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}
