@@ -55,7 +55,9 @@ const PIER = [259.5, 251.3, 243.5] // the western anchor pier: ends and the poin
 const bulge: P2[] = [[-T - 9.9, 13.75], [-T - 4.7, 16.1], [-T + 4.7, 16.1], [-T + 9.9, 13.75], [T - 9.9, 13.75], [T - 4.7, 16.1], [T + 4.7, 16.1], [T + 9.9, 13.75]]
 const NORTH = piecewise([[-460.5, 27.6], [-456.3, 25.5], [-450.5, 22.9], [-444.7, 20.6], [-438.8, 18.6], [-433, 17.1], [-422.9, 15.1], [-411, 13.9], [-405, 13.75], ...bulge])
 const SOUTH = piecewise([[-460.5, -31.4], [-451, -27], [-442, -22.9], [-433.7, -20], [-420, -16.2], [-411, -14.4], [-400, -13.75], ...bulge.map(([x, y]): P2 => [x, -y])])
-const DIKE = [-451, -442, -433.5, -422.9, -411, -403, -385, -366.65], FLOOD = [-361.35, -312, -259.75]
+const DIKE = [-460.35, -451, -442, -433.5, -422.9, -411, -403, -385, -366.65], FLOOD = [-361.35, -312, -259.75]
+const FAN = [[-5.6, -3.9, -2.65, -2.05, -1.6], [-2.6, -0.9, -0.35, -0.85, -1.5], [4.2, 1.9, 1.0, 1.2, 1.5], [7.5, 5.2, 3.4, 2.4, 1.75]]
+  .map((y) => piecewise([...[-460.35, -451, -442, -433.5, -422.9].map((x, i): P2 => [x, y[i]]), [-411, Math.sign(y[4]) * 1.55]]))
 const EDGE = (s: number, x: number) => (s > 0 ? NORTH(x) : SOUTH(x))
 
 type F = number | ((x: number) => number)
@@ -76,9 +78,26 @@ function fin(p: Part, a: V3, b: V3, w: number, d: V3, tip = false) {
   for (const s of [-1, 1]) face(p, q(a, s, 0), q(b, s, 0), q(b, s, 1), q(a, s, 1), [s, 0, 0])
 }
 
+/**
+ * Roadbeds, tram bed, rails and guard rails over a pier. `xs` starts and ends at the stations of the decks beside it:
+ * each layer stops exactly where the same layer of `top` ends there, so no slit opens and no faces share a plane.
+ */
+function across(L: Layer, xs: number[], fine: boolean, short = 0) {
+  band(L.deck, xs, -3.2, 3.2, -0.62, 0.02, -0.08)
+  for (const s of [1, -1]) {
+    band(L.deck, xs, s * 3.1, s * 10.03, -0.9, -0.3, -0.08)
+    if (!fine) continue
+    band(L.concrete, xs, s * 9.97, s * 10.17, 0.42, 0.72, -0.1)
+    const a = xs[0], l = xs[xs.length - 1] - a, n = Math.max(2, Math.round(l / 6))
+    for (let k = 0; k < n; k++) { const x = a + (l * (k + 0.5)) / n; post(L.concrete, x, s * 10.07, ROAD(x) - 0.05, ROAD(x) + 0.5, 0.09) }
+    const rail = xs.map((x, i) => (i === xs.length - 1 ? x - short : x)) // `short` of a free end
+    for (const r of [-0.72, 0.72]) band(L.path, rail, s * 1.55 + r - 0.045, s * 1.55 + r + 0.045, 0, 0.14, -0.06)
+  }
+}
+
 /** Everything that lies on top: roadbeds, tram bed, rails, footways, fascia, railings. */
 function top(L: Layer, xs: number[], fine: boolean, solidDeck = true) {
-  const fan = xs[0] < -400, tn = (x: number) => (x < -412 ? 3.2 + (-412 - x) * 0.09 : 3.2), ts = (x: number) => (x < -412 ? -3.2 - (-412 - x) * 0.07 : -3.2)
+  const fan = xs[0] < -400, tn = (x: number) => (x < -412 ? 3.2 + (-412 - x) * 0.116 : 3.2), ts = (x: number) => (x < -412 ? -3.2 - (-412 - x) * 0.077 : -3.2)
   band(L.deck, xs, ts, tn, -0.62, 0.02, 0.08)
   for (const s of [1, -1]) {
     const inner = (x: number) => (s > 0 ? tn(x) : ts(x)) - s * 0.1, walkIn = (x: number) => EDGE(s, x) - s * (EDGE(1, 0) - 9.95) * (Math.abs(Math.abs(x) - T) < 11 ? 0 : 1)
@@ -98,8 +117,9 @@ function top(L: Layer, xs: number[], fine: boolean, solidDeck = true) {
       }
     }
   }
-  if (fine) for (const s of [1, -1]) for (const r of [-0.72, 0.72]) {
-    const c = (x: number) => s * 1.55 + (x < -412 ? (s * (-412 - x) * 0.066) : 0) + r
+  // two tracks; in the fan each parts in two (axes from OSM)
+  if (fine) for (const c0 of fan ? FAN : [() => 1.55, () => -1.55]) for (const r of [-0.72, 0.72]) {
+    const c = (x: number) => c0(x) + r
     band(L.path, xs, (x) => c(x) - 0.045, (x) => c(x) + 0.045, 0, 0.14, 0.06)
   }
   if (solidDeck) band(L.steel, xs, (x) => SOUTH(x) + 0.2, (x) => NORTH(x) - 0.2, -0.98, -0.55, -0.03)
@@ -183,7 +203,7 @@ function cables(L: Layer, fine: boolean) {
     const ring = (x: number, r: number): V3[] => { const k = cable(x + 0.5) - cable(x - 0.5), f = Math.sqrt(1 + (Math.abs(Math.abs(x) - T) < 1 ? 0 : k * k)); return Array.from({ length: n }, (_, i): V3 => { const g = ((i + 0.5) * 2 * Math.PI) / n; return [x, y + r * Math.cos(g), cable(x) + r * f * Math.sin(g)] }) }
     solid(p, xs.map((x) => ring(x, fine ? 0.36 : 0.42)), true)
     for (const e of [-1, 1]) { // the casing each cable ends in, dying into the footway's edge
-      const c = [237, 243, 249, 252.5]; solid(p, (fine ? c : [237, 252.5]).map((u) => { const w = 0.44 + ((u - 237) / 15.5) * 0.28, z = cable(e * Math.min(u, END)); return [[e * u, y - w, z - 0.5], [e * u, y - w * 0.4, z - 0.75], [e * u, y + w * 0.4, z - 0.75], [e * u, y + w, z - 0.5], [e * u, y + w, z + 0.15], [e * u, y + w * 0.4, z + 0.62], [e * u, y - w * 0.4, z + 0.62], [e * u, y - w, z + 0.15]] as V3[] }))
+      const c = [237, 243, 249, 252.5]; solid(p, (fine ? c : [237, 252.5]).map((u) => { const w = 0.44 + ((u - 237) / 15.5) * 0.16, z = cable(e * Math.min(u, END)); return [[e * u, y - w, z - 0.5], [e * u, y - w * 0.4, z - 0.75], [e * u, y + w * 0.4, z - 0.75], [e * u, y + w, z - 0.5], [e * u, y + w, z + 0.15], [e * u, y + w * 0.4, z + 0.62], [e * u, y - w * 0.4, z + 0.62], [e * u, y - w, z + 0.15]] as V3[] }))
     }
     for (const x of hang) {
       const z = cable(x), z0 = ROAD(x)
@@ -207,13 +227,12 @@ function west(L: Layer, fine: boolean) {
   if (fine) solid(S, [0, ...[2, 4, 6, 8, 10, 12, 13.9].flatMap((z) => [z - 0.1, z - 0.04, z + 0.04, z + 0.1])].slice(0, -2).map((z, i) => hex(i % 4 === 2 || i % 4 === 3 ? 0.02 : 0.11).map(([x, y]): V3 => [x, y, z]))) // courses
   // its paved top: the footways widen to the points, a parapet railing stands on a pale coping
   const xs = [-a + 0.06, -m, -b - 0.06], e = (x: number) => 20.1 - (Math.abs(x + m) / 8.2) * 5.1
-  band(L.deck, xs, -9.9, 9.9, -0.9, -0.3); band(L.deck, xs, -3.2, 3.2, -0.6, 0.02, -0.03)
+  const run = [FLOOD[2], -m, -J]; across(L, run, fine)
   for (const s of [1, -1]) {
-    band(L.path, xs, s * 9.8, (x) => s * (e(x) - 0.3), -0.82, WALK, -0.07); band(L.concrete, xs, (x) => s * (e(x) - 0.45), (x) => s * (e(x) + 0.22), -1.05, WALK + 0.1, 0.02)
+    band(L.path, run, s * 9.95, (x) => s * (e(x) - 0.3), -0.76, WALK, -0.15); band(L.concrete, [xs[0], -m, -J - 0.02], (x) => s * (e(x) - 0.45), (x) => s * (e(x) + 0.22), -1.05, WALK + 0.1, 0.02)
     if (!fine) { band(L.steel, xs, (x) => s * (e(x) - 0.2), (x) => s * (e(x) - 0.08), WALK, WALK + 1.1, -0.08); continue }
     for (const [h0, h1, d] of [[1.0, 1.11, 0.09], [0.16, 0.23, 0.04]]) band(L.steel, xs, (x) => s * (e(x) - 0.14 - d), (x) => s * (e(x) - 0.14 + d), WALK + h0, WALK + h1)
     for (let k = 0; k < 14; k++) { const x = -a + 0.6 + (k * 15) / 13; post(L.steel, x, s * (e(x) - 0.14), ROAD(x) + WALK + 0.05, ROAD(x) + WALK + 1.05, k % 3 ? 0.045 : 0.075) }
-    for (const r of [-0.72, 0.72]) band(L.path, xs, s * 1.55 + r - 0.045, s * 1.55 + r + 0.045, 0, 0.14, -0.05)
   }
   // flood bridge: two spans of plate girders over one pier
   top(L, FLOOD, fine)
@@ -229,9 +248,9 @@ function west(L: Layer, fine: boolean) {
   // separating pier with its two stairs
   const C = L.concrete
   box(C, -366.4, -361.6, -13.6, 13.6, 0, ROAD(-364) - 1.0)
-  band(L.deck, [-366.3, -361.7], -9.9, 9.9, -0.78, -0.3, -0.07); band(L.deck, [-366.3, -361.7], -3.2, 3.2, -0.78, 0.02, -0.03)
+  const gap = [DIKE[DIKE.length - 1], FLOOD[0]]; across(L, gap, fine)
   for (const s of [1, -1]) {
-    band(L.path, [-366.3, -361.7], s * 9.8, s * 16.02, -0.86, WALK)
+    band(L.path, gap, s * 9.95, s * 16.02, -0.76, WALK, -0.15)
     const Z = ROAD(-364) + WALK, n = fine ? 34 : 1, y0 = 16.1, y1 = 30.5, bot = 7.35
     if (!fine) solid(C, [-366.4, -361.8].map((x) => [[x, s * y0, 0], [x, s * y1, 0], [x, s * y1, bot], [x, s * y0, Z]] as V3[]))
     else for (let k = 0; k < n; k++) { // treads and risers between two walls that hide what is under them
@@ -246,29 +265,24 @@ function west(L: Layer, fine: boolean) {
     }
   }
   // dyke bridge: four spans of box girders on round columns, fanning out to the west
-  const xs2 = fine ? DIKE : [-451, -438, -422.9, -407, -366.65]
-  top(L, xs2, fine, false)
+  const xs2 = fine ? DIKE.slice(1) : [-451, -438, -422.9, -407, -366.65]
+  top(L, [DIKE[0], ...xs2], fine, false) // on over the abutment, tracks and all
   band(L.concrete, xs2, (x) => SOUTH(x) + 0.2, (x) => NORTH(x) - 0.2, -0.98, -0.55, -0.03)
   for (const k of [0.12, 0.37, 0.63, 0.88]) {
     const c = (x: number) => SOUTH(x) + (NORTH(x) - SOUTH(x)) * k
     band(L.steel, xs2, (x) => c(x) - 1.3, (x) => c(x) + 1.3, -2.1, -0.9, 0.05)
     for (const x of [-387.5, -409, -430.5]) { box(C, x - 0.8, x + 0.8, c(x) - 0.8, c(x) + 0.8, ROAD(x) - 2.35, ROAD(x) - 2.02); post(C, x, c(x), 0, ROAD(x) - 2.3, 0.75) }
   }
-  prism(C, [[-460.5, SOUTH(-460.5) + 0.4], [-450.9, SOUTH(-451) + 0.1], [-450.9, NORTH(-451) - 0.1], [-460.5, NORTH(-460.5) - 0.4]], 0, 0.5)
-  const end = [-460.35, -451.35]
-  band(L.deck, end, (x) => SOUTH(x) + 3.5, (x) => NORTH(x) - 3.5, -0.9, -0.3)
-  for (const s of [1, -1]) { band(L.path, end, (x) => EDGE(s, x) - s * 3.8, (x) => EDGE(s, x) - s * 0.3, -0.83, WALK, -0.07); side(C, s, end, 0, 0.36, -1.02, WALK + 0.09, -0.02, true); side(L.steel, s, end, 0.12, 0.24, WALK + (fine ? 0.98 : 0), WALK + 1.09, -0.1, true)
-    if (fine) for (let k = 0; k <= 7; k++) { const x = -460 + 1.2 * k; post(L.steel, x, EDGE(s, x) - s * 0.18, ROAD(x) + WALK, ROAD(x) + WALK + 1.05, 0.06) } }
+  prism(C, [[-460.35, SOUTH(-460.35) + 0.4], [-450.9, SOUTH(-451) + 0.1], [-450.9, NORTH(-451) - 0.1], [-460.35, NORTH(-460.35) - 0.4]], 0, 0.5)
 }
 function east(L: Layer, fine: boolean) {
-  const C = L.concrete, a = J + 0.35, b = 266.6, far = 274.5, xs = [a, b]
+  const C = L.concrete, a = J + 0.35, b = 266.6, far = 274.5
   prism(C, [[a, -14.6], [b, -14.6], [b, 15.4], [a, 15.4]], 0, 0.5)
-  band(L.deck, [a + 0.16, b - 0.1], -9.9, 9.9, -0.9, -0.3); band(L.deck, [a + 0.1, b - 0.1], -3.2, 3.2, -0.8, 0.02, -0.03)
-  if (fine) for (const s of [1, -1]) for (const r of [-0.72, 0.72]) band(L.path, xs, s * 1.55 + r - 0.045, s * 1.55 + r + 0.045, 0, 0.14, -0.05)
+  across(L, [J, b - 0.02], fine, 0.12)
   if (fine) for (const y of [-8.9, 8.9]) box(C, a - 1.4, a + 0.1, y - 1.1, y + 1.1, 0, ROAD(a) - DEPTH - 0.06) // bearings of the girders
   for (const [s, e] of [[1, 15.7], [-1, 14.9]]) {
     const y = (v: number) => s * v, Bx = (p: Part, x0: number, x1: number, u: number, v: number, z0: number, z1: number) => box(p, x0, x1, Math.min(y(u), y(v)), Math.max(y(u), y(v)), z0, z1)
-    band(L.path, [a + 0.06, 268.09], y(9.8), y(e - 0.1), -0.83, WALK)
+    band(L.path, [J, 268.24], y(9.95), y(e - 0.1), -0.76, WALK, -0.15)
     band(C, [a, 268], y(e - 0.25), y(e + 0.1), -1.2, WALK + 0.09, 0.02)
     // the stair along the wall, up from the street to the footway
     const x0 = 242.5, x1 = 268, bot = s > 0 ? 6.1 : 5.2, Z = ROAD(268) + WALK, u = e + 0.12, v = e + 4.1
