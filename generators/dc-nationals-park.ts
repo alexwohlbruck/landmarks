@@ -68,7 +68,7 @@
 
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { box as cuboid, mix, quad as face } from './la-dodger-stadium'
+import { box as cuboid, mix, quad as face } from './stadium-kit'
 import { UP, bar, chain, facade, insetRing, mass, strokes, v3, type Op } from './nyc-citi-field'
 import { Ring, arc, lerp2, round, sect, word, type Go } from './atl-truist-park'
 

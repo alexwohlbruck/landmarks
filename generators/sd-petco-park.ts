@@ -112,7 +112,7 @@
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { Pen } from './lettering'
-import { add, box, dot, mix, mul, post, quad, tri, unit } from './la-dodger-stadium'
+import { add, box, dot, mix, mul, post, quad, tri, unit } from './stadium-kit'
 import { UP, bank, bar, chain, course, facade, loft, mass, sectionPen, sign, text, v3, type Hole, type Op, type Pn, type Sec, type XY } from './sf-oracle-park'
 
 type Mat = 'sand' | 'white' | 'seats' | 'brick' | 'win' | 'roof'

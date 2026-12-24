@@ -101,7 +101,7 @@
  */
 import { Part, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { add, box, earclip, mix, mul, quad, unit } from './la-dodger-stadium'
+import { add, box, earclip, mix, mul, quad, unit } from './stadium-kit'
 import { UP, bar, chain, facade, loft, mass, ringWalls, sectionPen, strokes, v3, type Op, type Pn, type XY } from './nyc-citi-field'
 
 const F = 1 // the playing field, above y = 0; every height below is over the field

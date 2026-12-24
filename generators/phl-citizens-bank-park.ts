@@ -62,7 +62,7 @@
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { add, box, earclip, mix, mul, post, quad, tri, unit } from './la-dodger-stadium'
+import { add, box, earclip, mix, mul, post, quad, tri, unit } from './stadium-kit'
 import { UP, bar, course, facade, lid, mass, ringWalls, strokes, v3, type Op, type XY } from './nyc-citi-field'
 
 type Mat = 'brick' | 'mint' | 'steel' | 'navy' | 'win' | 'neon'

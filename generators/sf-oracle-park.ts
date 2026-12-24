@@ -83,7 +83,7 @@
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { Pen } from './lettering'
-import { add, box, dot, earclip, mix, mul, post, quad, tri, unit } from './la-dodger-stadium'
+import { add, box, dot, earclip, mix, mul, post, quad, tri, unit } from './stadium-kit'
 
 export type XY = [number, number]
 export const UP: V3 = [0, 0, 1]
