@@ -124,10 +124,10 @@ const width = (t: St) => Math.hypot(t.s[0] - t.n[0], t.s[1] - t.n[1])
 const at = (t: St, w: number, dz: number): V3 => { const k = w / width(t); return [t.n[0] + (t.s[0] - t.n[0]) * k, t.n[1] + (t.s[1] - t.n[1]) * k, t.zn + (t.zs - t.zn) * k + dz] }
 /** A solid swept along the stations, its section given as [offset, height above the road]. */
 export const sweep = (p: Part, sts: St[], sec: (t: St, i: number) => P2[]) => solid(p, sts.map((t, i) => sec(t, i).map(([w, dz]) => at(t, w, dz))), true)
-/** The same stations with both ends pushed out by `d`, so that end faces of stacked layers never share a plane. */
-export function grow(sts: St[], d: number): St[] {
+/** The same stations with both ends pushed out by `d` (the first by `d0`), so that end faces of stacked layers never share a plane. */
+export function grow(sts: St[], d: number, d0 = d): St[] {
   const push = (u: P2, v: P2): P2 => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]); return [v[0] + ((v[0] - u[0]) / l) * d, v[1] + ((v[1] - u[1]) / l) * d] }, k = sts.length - 1, e = (a: St, b: St): St => ({ ...b, n: push(a.n, b.n), s: push(a.s, b.s) })
-  return [e(sts[1], sts[0]), ...sts.slice(1, k), e(sts[k - 1], sts[k])]
+  return [d0 === d ? e(sts[1], sts[0]) : ((q) => ({ ...sts[0], n: q(sts[1].n, sts[0].n), s: q(sts[1].s, sts[0].s) }))((u: P2, v: P2): P2 => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]); return [v[0] + ((v[0] - u[0]) / l) * d0, v[1] + ((v[1] - u[1]) / l) * d0] }), ...sts.slice(1, k), e(sts[k - 1], sts[k])]
 }
 export const rect = (w0: number, w1: number, z0: number, z1: number): P2[] => [[w0, z0], [w1, z0], [w1, z1], [w0, z1]]
 /** Stations between two edge lines given as polylines, sampled at the same share of their length. */
@@ -145,14 +145,17 @@ export const layer = (): Layer => ({ steel: new Part(), stone: new Part(), concr
 
 // What every deck carries: footways at an edge, the bed under the map's road, tram tracks, railings, lamps.
 const PAN = -0.3
-function pan(L: Layer, sts: St[], i0 = 0.2, i1 = 0.2) { sweep(L.deck, grow(sts, 0.07), (t) => rect(i0, width(t) - i1, PAN - 0.35, PAN)) }
+/** How far a layer that grows by `d` is pushed out at its start: `after` lets it begin exactly where the deck before ends its own. */
+type Start = (d: number) => number
+const free: Start = (d) => d, after: Start = (d) => -d, joint: Start = (d) => 0.3 - d
+function pan(L: Layer, sts: St[], i0 = 0.2, i1 = 0.2, from = free) { sweep(L.deck, grow(sts, 0.07, from(0.07)), (t) => rect(i0, width(t) - i1, PAN - 0.35, PAN)) }
 /** A footway along the north (side 0) or south (1) edge. */
-function footway(L: Layer, sts: St[], side: 0 | 1, wide: (t: St) => number) {
-  sweep(L.path, grow(sts, 0.14), (t, i) => { const W = width(t), w = wide(sts[i]); return side ? rect(W - w, W - 0.3, PAN - 0.1, 0.22) : rect(0.3, w, PAN - 0.1, 0.22) })
+function footway(L: Layer, sts: St[], side: 0 | 1, wide: (t: St) => number, from = free) {
+  sweep(L.path, grow(sts, 0.14, from(0.14)), (t, i) => { const W = width(t), w = wide(sts[i]); return side ? rect(W - w, W - 0.3, PAN - 0.1, 0.22) : rect(0.3, w, PAN - 0.1, 0.22) })
 }
 /** Two tram tracks on their bed, `c` the offset of the bed's middle. */
-function tram(L: Layer, sts: St[], c: (t: St) => number, fine: boolean) {
-  const g = grow(sts, 0.21), h = grow(sts, 0.28)
+function tram(L: Layer, sts: St[], c: (t: St) => number, fine: boolean, from = free) {
+  const g = grow(sts, 0.21, from(0.21)), h = grow(sts, 0.28, from(0.28))
   sweep(L.deck, g, (_, i) => rect(c(sts[i]) - 3.05, c(sts[i]) + 3.05, PAN - 0.1, 0.1))
   if (fine) for (const o of [-1.65, 1.65]) for (const r of [-0.72, 0.72]) sweep(L.steel, h, (_, i) => rect(c(sts[i]) + o + r - 0.07, c(sts[i]) + o + r + 0.07, 0.02, 0.2))
 }
@@ -295,7 +298,7 @@ function abutment(L: Layer, side: -1 | 1, fine: boolean) {
   box(S, Math.min(xf, back), Math.max(xf, back), -13.9, 13.9, 0, seat)
   for (const s of [-1, 1]) { const y = s > 0 ? yN : -yS, a = 13.9
     box(S, x0, x1, Math.min(s * a, s * y), Math.max(s * a, s * y), 0, z - 0.1)
-    box(L.path, x0 + 0.15, x1 - 0.15, Math.min(s * 13.4, s * (y - 0.1)), Math.max(s * 13.4, s * (y - 0.1)), z - 0.45, z + 0.12)
+    box(L.path, x0 + 0.24, x1 - 0.24, Math.min(s * 13.4, s * (y - 0.1)), Math.max(s * 13.4, s * (y - 0.1)), z - 0.45, z + 0.12)
     const mid = (x0 + x1) / 2, ends: [V3, V3][] = [[[x0 + 0.2, s * HALF, 0], [x0 + 0.2, s * (y - 0.2), 0]], [[x1 - 0.2, s * HALF, 0], [x1 - 0.2, s * (y - 0.2), 0]], [[x0 + 0.2, s * (y - 0.2), 0], [mid - 1.2, s * (y - 0.2), 0]], [[mid + 1.2, s * (y - 0.2), 0], [x1 - 0.2, s * (y - 0.2), 0]]]
     if (fine) for (const [u, v] of ends) { for (const h of [0.55, 1.25]) bar(L.steel, plus(u, [0, 0, z + h]), plus(v, [0, 0, z + h]), 0.1, 0.1); for (const e of [u, v]) post(L.steel, e[0], e[1], z + 0.15, z + 1.28, 0.08) }
     if (fine) { // rough courses on the face over the street, set 7 cm proud
@@ -316,7 +319,7 @@ function ramp(L: Layer, { sts, first, last, beam, bare = [] }: Ramp, fine: boole
   sweep(C, sts, (t) => rect(0.04, width(t) - 0.04, -0.97, PAN - 0.3))
   for (const s of [0, 1]) {
     const m = (t: St, a: number, b: number, z0: number, z1: number) => { const W = width(t); return s ? rect(W - b, W - a, z0, z1) : rect(a, b, z0, z1) }
-    sweep(C, sts, (t) => m(t, 0, 0.32, -0.9, 0.3))
+    for (const q of s && bare.length ? [sts.slice(0, 2), sts.slice(2)] : [sts]) sweep(C, q, (t) => m(t, 0, 0.32, -0.9, 0.3)) // open where the slip path leaves
     sweep(C, sts, (t) => m(t, beam, beam + B, -1.95, -0.9))
     if (fine && s && bare.length) { railing(L, sts.slice(0, 2), 1, 0.24); railing(L, sts.slice(2), 1, 0.24) } else if (fine) railing(L, sts, s as 0 | 1, 0.24)
     for (const [i, t] of sts.entries()) {
@@ -350,19 +353,25 @@ function ramps(L: Layer, fine: boolean) {
   // no piers between 441 and 466: the link road on way/375986797 passes under there
   const S0 = [416.8, 430.6, 431.6, 440, 467, 485], tail = between(y4([[500, 0.9], [516.2, 0.3], [531.4, -1.7], [546.8, -5.7], [561.6, -12.6], [572.5, -19.3]]), y4([[500, -11.2], [504.1, -11.2], [521.3, -13.1], [536.7, -16.7], [549.8, -21.3], [564.5, -29.6]]), n(4), SOUTHR)
   const flat = S0.map((x): St => ({ n: [x, sN(x)], s: [x, sS(x)], zn: SOUTHR(x), zs: SOUTHR(x) })), S = [...flat, ...tail]
-  ramp(L, { sts: west, first: false, last: false, beam: 2.4 }, fine); const wx = [mainSt(W0 + 0.1), ...west]; pan(L, wx)
-  footway(L, wx, 0, (t) => (t === wx[0] ? 5.7 : 4.7)); footway(L, wx, 1, (t) => (t === wx[0] ? 5.7 : 4.7))
-  tram(L, wx, (t) => (t.n[1] + 0.1 * +(t !== wx[0])) * (width(t) / (t.n[1] - t.s[1])), fine)
-  ramp(L, { sts: east, first: false, last: false, beam: 2.4 }, fine); const ex = [mainSt(E0 - 0.1), ...east]; pan(L, ex)
-  const rail = piecewise([[320, 0], [345, 0.4], [370, 1.4], [398, 4.3], [416.8, 6.5]])
-  footway(L, ex, 0, (t) => (t === ex[0] ? 5.7 : 4.9)); footway(L, ex, 1, (t) => (t === ex[0] ? 5.7 : 5.2)); tram(L, ex, (t) => t.n[1] - rail(t.n[0]), fine)
-  ramp(L, { sts: north, first: true, last: false, beam: 1.6 }, fine); pan(L, north)
-  footway(L, north, 0, (t) => 4.9 - Math.max(0, (t.n[0] - 417) / 90)); tram(L, north, (t) => width(t) - 4.3 + Math.min(0, (440 - t.s[0]) / 100), fine)
+  // at the fork the common deck still tilts from the south road down to the north one: both branches start on that slope and level out by their next station
+  const last = east[east.length - 1], tilt = (y: number) => last.zn + ((last.zs - last.zn) * (last.n[1] - y)) / (last.n[1] - last.s[1])
+  for (const t of [north[0], S[0]]) { t.zn = tilt(t.n[1]); t.zs = tilt(t.s[1]) }
+  ramp(L, { sts: west, first: false, last: false, beam: 2.4 }, fine); const wx = [mainSt(W0 + 0.1), ...west]; pan(L, wx, 0.2, 0.2, joint)
+  footway(L, wx, 0, (t) => (t === wx[0] ? 5.7 : 4.7), joint); footway(L, wx, 1, (t) => (t === wx[0] ? 5.7 : 4.7), joint)
+  tram(L, wx, (t) => (t.n[1] + 0.1 * +(t !== wx[0])) * (width(t) / (t.n[1] - t.s[1])), fine, joint)
+  ramp(L, { sts: east, first: false, last: false, beam: 2.4 }, fine); const ex = [mainSt(E0 - 0.1), ...east]; pan(L, ex, 0.2, 0.2, joint)
+  const rail = piecewise([[320, 0], [345, 0.4], [370, 1.4], [398, 4.3], [416.8, 6.5], [425, 7.65], [440, 10.15], [460, 14.15], [480, 19.05], [500, 24.65]])
+  footway(L, ex, 0, (t) => (t === ex[0] ? 5.7 : 4.9), joint); footway(L, ex, 1, (t) => (t === ex[0] ? 5.7 : 5.2), joint); tram(L, ex, (t) => t.n[1] - rail(t.n[0]), fine, joint)
+  ramp(L, { sts: north, first: true, last: false, beam: 1.6 }, fine); pan(L, north, 0.2, 0.2, after)
+  footway(L, north, 0, (t) => 4.9 - Math.max(0, (t.n[0] - 417) / 90), after)
+  const onRail = (t: St) => { let k = 0.5; for (let i = 0; i < 40; i++) k += (t.n[1] + (t.s[1] - t.n[1]) * k - rail(t.n[0] + (t.s[0] - t.n[0]) * k)) / 60; return k * width(t) } // where the slanted section meets the tracks (OSM)
+  tram(L, north, onRail, fine, after)
   // the south branch bends at stations of its own: beams and slab follow all of them, piers stand at every third bay
-  ramp(L, { sts: S, first: true, last: false, beam: 1.3, bare: [1, 2] }, fine); pan(L, S, 0.2, 0.24); footway(L, S.slice(0, 2), 1, () => 3.2)
+  ramp(L, { sts: S, first: true, last: false, beam: 1.3, bare: [1, 2] }, fine); pan(L, S, 0.2, 0.24, after); footway(L, S.slice(0, 2), 1, (t) => (t === S[0] ? 5.2 : 3.2), after)
   // slip path down to the bank at the south edge
   const slip = ([[430.3, -13.05, 13.98], [450, -17.0, 12.2], [469.5, -20.6, 10.85], [475, -20.6, 10.5]] as V3[]).map(([x, y, z], i, a): St => { const [u, v] = [a[Math.max(0, i - 1)], a[Math.min(a.length - 1, i + 1)]], k = Math.hypot(v[0] - u[0], v[1] - u[1]), m: P2 = [-(v[1] - u[1]) / k, (v[0] - u[0]) / k]; return { n: [x + m[0] * 1.5, y + m[1] * 1.5 + 0.4], s: [x - m[0] * 1.5, y - m[1] * 1.5 + 0.4], zn: z, zs: z } })
-  sweep(L.concrete, slip, () => rect(0, 3, -0.75, 0.05)); sweep(L.path, grow(slip, 0.07), () => rect(0.2, 2.8, -0.1, 0.22))
+  slip[0] = { n: [430.81, -10.6], s: [430.81, -14.0], zn: SOUTHR(430.6), zs: SOUTHR(430.6) } // flush with the end of the branch's footway
+  sweep(L.concrete, slip, (t) => rect(0, width(t), -0.75, 0.05)); sweep(L.path, grow(slip, 0.07), (t) => rect(0.2, width(t) - 0.2, -0.1, 0.22))
   if (fine) { railing(L, slip, 0, 0.12); railing(L, slip, 1, 0.12) }
   for (const t of slip.slice(1, 3)) { const c = at(t, 1.5, 0); box(L.concrete, c[0] - 0.45, c[0] + 0.45, c[1] - 0.8, c[1] + 0.8, 0, c[2] - 0.7) }
   sweep(L.concrete, [slip[3], { ...slip[3], n: [476.2, slip[3].n[1]], s: [476.2, slip[3].s[1]] }], () => rect(0.02, 2.98, -10.5, 0.12))
