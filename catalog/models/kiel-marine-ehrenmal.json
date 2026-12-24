@@ -1,0 +1,100 @@
+{
+  "id": "kiel-marine-ehrenmal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "memorial",
+    "tower",
+    "historic",
+    "museum",
+    "expressionist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-marine-ehrenmal.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Marineehrenmal Laboe April 2015 A1",
+      "url": "https://commons.wikimedia.org/wiki/File:Marineehrenmal_Laboe_April_2015_A1.jpg",
+      "author": "Marseille77",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Marineehrenmal Laboe April 2015 A2",
+      "url": "https://commons.wikimedia.org/wiki/File:Marineehrenmal_Laboe_April_2015_A2.jpg",
+      "author": "Marseille77",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Marineehrenmal Laboe April 2015 A3",
+      "url": "https://commons.wikimedia.org/wiki/File:Marineehrenmal_Laboe_April_2015_A3.jpg",
+      "author": "Marseille77",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2016 marine-ehrenmal laboe rückseite",
+      "url": "https://commons.wikimedia.org/wiki/File:2016_marine-ehrenmal_laboe_rückseite.jpg",
+      "author": "Ziko van Dijk",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Marineehrenmal-Laboe-2019-msu-6691",
+      "url": "https://commons.wikimedia.org/wiki/File:Marineehrenmal-Laboe-2019-msu-6691.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Monumento Naval Laboe, Kiel, Alemania, 2019-09-11, DD 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Monumento_Naval_Laboe,_Kiel,_Alemania,_2019-09-11,_DD_07.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Marineehrenmal Laboe (2012)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marineehrenmal_Laboe_(2012).jpg",
+      "author": "James Steakley",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Marine-Ehrenmal in 24235 Laboe",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine-Ehrenmal_in_24235_Laboe.jpg",
+      "author": "Dr Altendorf",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Section drawings of the tower, 1929",
+      "url": "https://commons.wikimedia.org/wiki/File:Marinehrenmal-laboe-schnittzeichnungen-turm.gif",
+      "author": "Max Giese Eisenbetonbau, Kiel",
+      "license": "Copyrighted free use"
+    },
+    {
+      "title": "Marine-Ehrenmal Laboe",
+      "url": "https://de.wikipedia.org/wiki/Marine-Ehrenmal_Laboe",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-marine-ehrenmal.glb",
+  "source": "generators/kiel-marine-ehrenmal.ts"
+}
