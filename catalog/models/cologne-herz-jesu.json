@@ -1,0 +1,107 @@
+{
+  "id": "cologne-herz-jesu",
+  "file": "models/cologne-herz-jesu.glb",
+  "detail": "models/cologne-herz-jesu.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-herz-jesu.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "gothic-revival",
+    "tower"
+  ],
+  "description": "The neo-Gothic parish church on Zülpicher Platz by Friedrich von Schmidt, begun in 1893. The slender tower of 1906-09 with its stone spire and the first bays of the nave survived the war; transept and choir were replaced after the war by a plain hall of concrete frames, brick and glass.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Herz-Jesu-Kirche Cologne",
+      "url": "https://commons.wikimedia.org/wiki/File:Herz-Jesu-Kirche_Cologne.jpg",
+      "author": "Tohma",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Herz-Jesu-Kirche Köln-0383",
+      "url": "https://commons.wikimedia.org/wiki/File:Herz-Jesu-Kirche_K%C3%B6ln-0383.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Herz Jesu (Außenansicht) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_Herz_Jesu_%28Au%C3%9Fenansicht%29_%281%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Herz Jesu (Außenansicht) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_Herz_Jesu_%28Au%C3%9Fenansicht%29_%282%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Herz Jesu (Außenansicht) (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_Herz_Jesu_%28Au%C3%9Fenansicht%29_%283%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Herz Jesu (Außenansicht) (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_Herz_Jesu_%28Au%C3%9Fenansicht%29_%284%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Herz-Jesu-Kirche (Köln) 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Herz-Jesu-Kirche_%28K%C3%B6ln%29_01.jpg",
+      "author": "Thomas Hummel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Herz-Jesu-Kirche (Köln) 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Herz-Jesu-Kirche_%28K%C3%B6ln%29_02.jpg",
+      "author": "Thomas Hummel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Herz-Jesu-Kirche (Köln) 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Herz-Jesu-Kirche_%28K%C3%B6ln%29_03.jpg",
+      "author": "Thomas Hummel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Herz-Jesu, Zülpicher-Platz, Köln, Südost",
+      "url": "https://commons.wikimedia.org/wiki/File:Herz-Jesu%2C_Z%C3%BClpicher-Platz%2C_K%C3%B6ln%2C_S%C3%BCdost.jpg",
+      "author": "Carolus Ludovicus",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Herz-Jesu, Zülpicher-Platz, Köln, Südportal",
+      "url": "https://commons.wikimedia.org/wiki/File:Herz-Jesu%2C_Z%C3%BClpicher-Platz%2C_K%C3%B6ln%2C_S%C3%BCdportal.jpg",
+      "author": "Carolus Ludovicus",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}
