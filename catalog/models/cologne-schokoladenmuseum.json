@@ -1,0 +1,142 @@
+{
+  "id": "cologne-schokoladenmuseum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "postmodern",
+    "heritage",
+    "riverside"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "wikidata": "Q55399",
+  "detail": "models/cologne-schokoladenmuseum.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Schokoladenmuseum Köln Luftbild (33881551611).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schokoladenmuseum_Köln_Luftbild_(33881551611).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Schokoladenmuseum Köln, Deutschland (48986429708).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schokoladenmuseum_Köln,_Deutschland_(48986429708).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Schokoladenmuseum Köln mit Riesenrad, Rheinauhafen, Rhein - Luftaufnahme-0143.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schokoladenmuseum_Köln_mit_Riesenrad,_Rheinauhafen,_Rhein_-_Luftaufnahme-0143.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Imhoff-Schokoladenmuseum, Köln-0988.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Imhoff-Schokoladenmuseum,_Köln-0988.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Riesenrad Schokoladenmuseum, Rheinauhafen Köln-8878.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Riesenrad_Schokoladenmuseum,_Rheinauhafen_Köln-8878.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hafenzollamt Köln - Schokoladenmuseum-3075.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hafenzollamt_Köln_-_Schokoladenmuseum-3075.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hafenzollamt Köln - Schokoladenmuseum-3078.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hafenzollamt_Köln_-_Schokoladenmuseum-3078.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Imhoff-Schokoladenmuseum, nordwestliche Seite mit Glasfassade und Aussichtsplattform-7423.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Imhoff-Schokoladenmuseum,_nordwestliche_Seite_mit_Glasfassade_und_Aussichtsplattform-7423.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rheinauhafen Köln - Drehbrücke und Schokoladenmuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rheinauhafen_Köln_-_Drehbrücke_und_Schokoladenmuseum.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Schokoladenmuseum -- 2014 -- 1818.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Schokoladenmuseum_--_2014_--_1818.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Imhoff-Schokoladenmuseum Dach 7148.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Imhoff-Schokoladenmuseum_Dach_7148.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schokoladenmuseum Eingang Koeln2007.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schokoladenmuseum_Eingang_Koeln2007.jpg",
+      "author": "VollwertBIT",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Schokoladenmuseum koeln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schokoladenmuseum_koeln.jpg",
+      "author": "Mkill",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Cologne Germany Chocolate-Museum-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Chocolate-Museum-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schokoladenmuseum Köln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schokoladenmuseum_Köln.jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schokoladenmuseum Köln (55701124582).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schokoladenmuseum_Köln_(55701124582).jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Cologne Am Schokoladenmuseum (55693300455).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Am_Schokoladenmuseum_(55693300455).jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-schokoladenmuseum.glb",
+  "source": "generators/cologne-schokoladenmuseum.ts"
+}
