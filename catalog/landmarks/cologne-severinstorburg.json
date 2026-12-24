@@ -1,0 +1,26 @@
+{
+  "id": "cologne-severinstorburg",
+  "name": "Severinstorburg",
+  "model": "cologne-severinstorburg",
+  "place": "cologne",
+  "lng": 6.95936,
+  "lat": 50.921957,
+  "bearing": 346.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/42693266",
+    "way/1364099251",
+    "way/1364099252",
+    "way/1364099253",
+    "way/1364099256",
+    "way/1364099258",
+    "way/1364099259",
+    "way/1364099262",
+    "way/1364099263",
+    "way/1364099265",
+    "way/1364099266",
+    "way/1364099267"
+  ],
+  "wikidata": "Q1650912"
+}
