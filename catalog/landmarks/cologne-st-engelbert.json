@@ -1,0 +1,22 @@
+{
+  "id": "cologne-st-engelbert",
+  "name": "St. Engelbert",
+  "model": "cologne-st-engelbert",
+  "place": "cologne",
+  "lng": 6.974358,
+  "lat": 50.9655275,
+  "bearing": 308.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/323315361",
+    "way/318745819",
+    "way/318745499",
+    "way/318745630",
+    "way/59221471",
+    "way/318745617",
+    "way/59221453",
+    "way/318745592"
+  ],
+  "wikidata": "Q2318128"
+}
