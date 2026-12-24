@@ -21,6 +21,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -65,8 +77,46 @@
       "url": "https://commons.wikimedia.org/wiki/File:Reliant_Stadium_(3421156423).jpg",
       "author": "Randall Chancellor",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "170131-H-NI589-0597.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:170131-H-NI589-0597.jpg",
+      "author": "CBP Photography",
+      "license": "Public domain"
+    },
+    {
+      "title": "NRG Park in Houston, Texas (The 2026 Houston Livestock Show and Rodeo).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRG_Park_in_Houston,_Texas_(The_2026_Houston_Livestock_Show_and_Rodeo).jpg",
+      "author": "Alexis Doine",
+      "license": "CC0"
+    },
+    {
+      "title": "NRG Stadium SBLI Outside.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRG_Stadium_SBLI_Outside.jpg",
+      "author": "VOA News, B Allen",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar TX_Coastal_B1_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP Plus orthophoto",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USGS / USDA",
+      "license": "Public domain"
+    },
+    {
+      "title": "OSM way/119422708, way/1073734303",
+      "url": "https://www.openstreetmap.org/way/119422708",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
     }
   ],
   "file": "models/hou-nrg-stadium.glb",
-  "source": "generators/hou-nrg-stadium.ts"
+  "source": "generators/hou-nrg-stadium.ts",
+  "detail": "models/hou-nrg-stadium.detail.glb",
+  "detailZoom": 16
 }

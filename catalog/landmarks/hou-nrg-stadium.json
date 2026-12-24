@@ -1,6 +1,6 @@
 {
   "id": "hou-nrg-stadium",
-  "name": "NRG Stadium",
+  "name": "Reliant Stadium",
   "model": "hou-nrg-stadium",
   "place": "houston-area",
   "lng": -95.410834,
@@ -10,6 +10,7 @@
   "minzoom": 14,
   "wikidata": "Q1058864",
   "replaces": [
-    "way/119422708"
+    "way/119422708",
+    "way/1073734303"
   ]
 }
