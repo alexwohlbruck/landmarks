@@ -1,0 +1,142 @@
+{
+  "id": "cologne-st-pantaleon",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-st-pantaleon.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q565187",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cologne Germany St-Pantaleon-04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_St-Pantaleon-04.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany St-Pantaleon-05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_St-Pantaleon-05.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Pantaleon Köln Nordseite 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Pantaleon_Köln_Nordseite_2009.jpg",
+      "author": "Elke Wetzig",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Pantaleon Köln Westwerk Nordannex Nordturm 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Pantaleon_Köln_Westwerk_Nordannex_Nordturm_2009.jpg",
+      "author": "Elke Wetzig",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Pantaleon Westwerk Südannex Südturm 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Pantaleon_Westwerk_Südannex_Südturm_2009.jpg",
+      "author": "Elke Wetzig",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Pantaleon Giebelfassade Südannex 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Pantaleon_Giebelfassade_Südannex_2009.jpg",
+      "author": "Elke Wetzig",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Pantaleon Köln Südannex mit Südturm 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Pantaleon_Köln_Südannex_mit_Südturm_2009.jpg",
+      "author": "Elke Wetzig",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Pantaleon Köln Übergang Saalkirche Westwerk Südannex Südturm 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Pantaleon_Köln_Übergang_Saalkirche_Westwerk_Südannex_Südturm_2009.jpg",
+      "author": "Elke Wetzig",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne, exterior of St Pantaleon (9).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne,_exterior_of_St_Pantaleon_(9).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne, exterior of St Pantaleon (10).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne,_exterior_of_St_Pantaleon_(10).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne, exterior of St Pantaleon (13).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne,_exterior_of_St_Pantaleon_(13).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne, exterior of St Pantaleon (14).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne,_exterior_of_St_Pantaleon_(14).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne, exterior of St Pantaleon (15).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne,_exterior_of_St_Pantaleon_(15).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 St. Pantaleon (Köln) (01).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Pantaleon_(Köln)_(01).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 St. Pantaleon (Köln) (02).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Pantaleon_(Köln)_(02).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ballonfahrt Köln 20130810 238.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_Köln_20130810_238.JPG",
+      "author": "Atamari",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grundriss St. Pantaleon Köln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundriss_St._Pantaleon_Köln.jpg",
+      "author": "Triptychon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-st-pantaleon.glb",
+  "source": "generators/cologne-st-pantaleon.ts"
+}
