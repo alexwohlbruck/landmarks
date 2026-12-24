@@ -1,0 +1,104 @@
+{
+  "id": "sylt-friesenkapelle",
+  "file": "models/sylt-friesenkapelle.glb",
+  "source": "generators/sylt-friesenkapelle.ts",
+  "detail": "models/sylt-friesenkapelle.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "chapel",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "20231019 xl 1439-Friesenkapelle Wenningstedt 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20231019_xl_1439-Friesenkapelle_Wenningstedt_2.jpg",
+      "author": "Molgreen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20231019 xl 1439-Friesenkapelle Wenningstedt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20231019_xl_1439-Friesenkapelle_Wenningstedt.jpg",
+      "author": "Molgreen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Friesenkapelle Wennigstedt Sylt@20180914 (1).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Friesenkapelle_Wennigstedt_Sylt@20180914_(1).JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Friesenkapelle Wenningstedt 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friesenkapelle_Wenningstedt_2026.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Friesenkapelle Wenningstedt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friesenkapelle_Wenningstedt.jpg",
+      "author": "Helmlechner",
+      "license": "CC0"
+    },
+    {
+      "title": "Friesenkapelle-Wenningstedt-Sylt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friesenkapelle-Wenningstedt-Sylt.jpg",
+      "author": "Berlin1011",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Friesenkapelle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friesenkapelle.jpg",
+      "author": "Dr. Hans-Günther Bernstein",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Friesenkappelle Wenningstedt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friesenkappelle_Wenningstedt.jpg",
+      "author": "Orca FR",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kirche Weningstedt 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Weningstedt_1.jpg",
+      "author": "The original uploader was John N. at German Wikipedia.",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wenningstedt church.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wenningstedt_church.jpg",
+      "author": "Magnus Manske",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wenningstedt-Braderup-Friesenkapelle-1953-08-29.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wenningstedt-Braderup-Friesenkapelle-1953-08-29.jpg",
+      "author": "Willi Kampf / Lizenzinhaber: SteveK",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "bDOM20, DGM1, LoD2 and aerial photo, (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC BY 4.0"
+    }
+  ]
+}
