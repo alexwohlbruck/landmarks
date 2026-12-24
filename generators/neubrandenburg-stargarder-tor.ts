@@ -347,10 +347,14 @@ function build(D: boolean): Mats {
     for (const [f, a, b] of [[W, -y1, -y0], [N, -x1, -x0], [E, y0, y1], [S, x0, x1]] as [Face, number, number][]) {
       box(stone, f, a - 0.04, b + 0.04, -G, 0.3, -0.1, 0.04)
       const skip = f === W ? [[-4.0, -3.1], [-2.2, -1.3], [-0.4, 0.55]] : f === E ? [[0.15, 1.15], [3.15, 4.15]] : []
-      box(wood, f, a, b, 0.3, 0.46, 0, 0.06, 'b'); box(wood, f, a, b, ev - 0.3, ev - 0.14, 0, 0.07)
+      box(wood, f, a - 0.065, b + 0.065, 0.3, 0.46, 0, 0.06, 'b'); box(wood, f, a - 0.065, b + 0.065, ev - 0.3, ev - 0.14, 0, 0.07) // round the corners
       if (D) {
         const n = Math.round((b - a) / 0.95)
-        for (let i = 0; i <= n; i++) { const u = Math.min(b - 0.09, Math.max(a + 0.09, a + (i * (b - a)) / n)); if (!skip.some(([p, q]) => u > p - 0.1 && u < q + 0.1)) box(wood, f, u - 0.09, u + 0.09, 0.46, ev - 0.3, 0, 0.065, 'bt') }
+// a post on either side of every opening, and the rest evenly between them
+        const jambs = skip.flatMap(([p, q]) => [p - 0.05, q + 0.05])
+        const posts = Array.from({ length: n - 1 }, (_, i) => a + ((i + 1) * (b - a)) / n).filter((u) => !jambs.some((v) => Math.abs(u - v) < 0.4) && !skip.some(([p, q]) => u > p && u < q))
+        for (const u of [...jambs, ...posts]) box(wood, f, u - 0.09, u + 0.09, 0.46, ev - 0.3, 0, 0.065, 'bt')
+        box(wood, f, a - 0.065, a + 0.18, 0.46, ev - 0.3, 0, 0.065, 'bt'); box(wood, f, b - 0.18, b + 0.065, 0.46, ev - 0.3, 0, 0.065, 'bt')
         let at0 = a; for (const [p, q] of [...skip, [b, b]]) { if (p - at0 > 0.3) box(wood, f, at0, p, 1.35, 1.5, 0, 0.05); at0 = q }
       }
     }

@@ -55,6 +55,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { closeBacks } from './close-backs'
 import { cross, Part, sub, writeGlb, type V3 } from './mesh'
+import { carpenter } from './neubrandenburg-timber'
 import { finish, PALETTE } from './palette'
 
 // --- shared kit, also used by neubrandenburg-stargarder-tor.ts ---------------------------
@@ -580,43 +581,60 @@ function build(D: boolean): Mats {
     poly(brick, [[x1, yn - 0.5, 0], [tx, yn - 0.5, 0], [tx, yn - 0.5, Z(3.35)], [x1, yn - 0.5, Z(3.35)]])
     poly(brick, [[tx, yn - 0.5, 0], [tx, yn, 0], [tx, yn, Z(3.35)], [tx, yn - 0.5, Z(3.35)]])
     coped(yn - 0.5, yn, x1 + 0.02, tx, g, 3.35, 0.55)
-    prism(stone, rect(yn - 0.6, -7.2, -g, 5.1), x1 - 0.3, tx + 0.1, (s, t, v) => [v, s, g + t])
+    prism(stone, rect(yn - 0.6, -7.2, -g, 3.7), x1 - 0.3, tx + 0.1, (s, t, v) => [v, s, g + t])
     poly(win, [[x1 + 0.35, -7.27, 0.3 + g], [tx - 0.35, -7.27, 0.3 + g], [tx - 0.35, -7.27, Z(2.6)], [x1 + 0.35, -7.27, Z(2.6)]])
-    // gables and south front: timber frame on a fieldstone footing
-    const gable = (f: Face, s: number, full: boolean) => {
-      const P: XY[] = [[s * ys, full ? -g : 0.6], [s * yn, full ? -g : 0.6], [s * yn, 4.0], [s * ry, rz - 0.18], [s * ys, 4.0]]
-      const c: Cut[] = full ? [{ p: rect(s * -3.3 - 0.45, s * -3.3 + 0.45, 4.6, 5.8), d: -0.12, m: win }] : [{ p: rect(s * -5.55 - 0.45, s * -5.55 + 0.45, 4.55, 5.9), d: -0.12, m: win }]
-      relief(white, f, s > 0 ? P : [P[1], P[0], P[4], P[3], P[2]], 0, c)
-      const h = (zz: number) => { const t = (rz - 0.18 - zz) / (rz - 4.18); const a = zz < 4 ? [ys, yn] : [ry + (ys - ry) * t, ry + (yn - ry) * t]; return [Math.min(s * a[0], s * a[1]) + 0.12, Math.max(s * a[0], s * a[1]) - 0.12] }
-      const beams = full ? [4.05, 6.6] : [0.72, 1.9, 3.0, 4.05, 5.2, 6.6]
-      for (const zz of D ? beams : beams.filter((_, i) => i % 2 === 0 || full)) {
-        const [a, b] = h(zz + 0.18), w = -5.55 * s
-        if (full || zz !== 5.2) box(wood, f, a, b, zz, zz + 0.2, 0, 0.07)
-        else for (const [c, e] of [[a, w - 0.65], [w + 0.65, b]]) if (e - c > 0.15) box(wood, f, c, e, zz, zz + 0.2, 0, 0.07) // the window stands in its way
-      }
-      const hi = (y: number) => rz - 0.4 - ((rz - 4.2) * Math.abs(y - ry)) / (y < ry ? ry - ys : yn - ry)
-      const post = (y: number, a: number, b: number) => box(wood, f, s * y - 0.1, s * y + 0.1, a, b, 0, 0.065, '')
-      const sm = s * (full ? -3.3 : -5.55)
-      for (const t of [-1, 1]) box(wood, f, sm + t * 0.55 - 0.1, sm + t * 0.55 + 0.1, 4.25, 6, 0, 0.1)
-      box(wood, f, sm - 0.65, sm + 0.65, 5.9, 6.05, 0, 0.1); box(wood, f, sm - 0.65, sm + 0.65, 4.38, 4.52, 0, 0.12)
+    // gables and south front: timber frame on a fieldstone footing. West gable as on QCA7's 20200808182437, the east one as on
+    // Tilman2007's 029; behind the outer gate and the telegraph office the rails just run on.
+    const W = D ? 0.2 : 0.24, top = rz - 0.15, xw = V.x1 + 0.12
+    const kick: XY = [-7.6, 4.7], ends = top - ((top - kick[1]) / (ry - kick[0])) * (ry - ys) // the roof flares at the eaves
+    const window = (f: Face, u: number, hw: number, z0: number, z1: number) => { // a cased window between its posts
+      box(wood, f, u - hw - 0.1, u + hw + 0.1, z0 - 0.12, z0, 0, 0.12)
+      if (D) { box(white, f, u - 0.03, u + 0.03, z0, z1, -0.12, -0.05); box(white, f, u - hw, u + hw, z0 + (z1 - z0) * 0.55 - 0.03, z0 + (z1 - z0) * 0.55 + 0.03, -0.12, -0.05) }
+    }
+    { // west
+      const f = faceTo(xw, 0, 'W', g), kn = (top - 4) / (yn - ry), wy = -5.63
+      const P: XY[] = [[ys, 0.6], [yn, 0.6], [yn, 4.18], [-1.3, 4.8], [ry, top], kick, [ys, 4]]
+      relief(white, f, P.map(([y, z]): XY => [-y, z]).reverse(), 0, [{ p: rect(-wy - 0.3, -wy + 0.3, 4.58, 5.66), d: -0.12, m: win }])
+      const c = carpenter(wood, { at: (y, z, d) => at(f, -y, z, d), flip: true, outline: [[ys, 0.6], [yn - 0.1, 0.6], [yn - 0.1, 4 + kn * 0.1], [ry, top], [ys, ends]] }, W, D)
+      for (const z of [0.7, 1.73, 2.74, 3.75, 5.75, 6.75]) c.rail(z, ys, yn)
+      c.rail(4.75, ys, -5.96); c.rail(4.75, wy + 0.3, yn)
+      c.corner(ys, -1, 0.6, 3.9); c.post(-6.45, 0.6, 3.75); c.post(-5.23, 0.6, 9)
+      c.post(-6.03, 3.75, 5.75); c.post(-6.8, 3.75, 4.75)
+      c.brace([-6.6, 3.75], [-8.2, 0.7])
+      c.rafter([ys - 0.02, 3.98], kick, W * 1.4); c.rafter(kick, [ry, top], W * 1.7); if (D) c.rafter([ry, top], [yn - 0.1, 4 + kn * 0.1], W * 1.7)
+      window(f, -wy, 0.3, 4.58, 5.66)
+    }
+    { // east: the gable runs out over the street to the eaves
+      const f = faceTo(x1, 0, 'E', g), wy = -3.47, e0 = 3.1, tip: XY = [0.3, 3.29], bend: XY = [-1.3, 4.8], kn = (top - bend[1]) / (bend[0] - ry)
+      relief(white, f, [[ys, -g], [yn, -g], [yn, e0], [tip[0], e0], tip, bend, [ry, top], kick, [ys, 4]], 0, [{ p: rect(wy - 0.42, wy + 0.42, 4.7, 5.6), d: -0.12, m: win }])
+      const c = carpenter(wood, { at: (y, z, d) => at(f, y, z, d), flip: false, outline: [[ys, 0.6], [bend[0] + (bend[1] - 0.6) / kn, 0.6], [ry, top], [ys, ends]] }, W, D)
+      c.board([[ys, e0], [tip[0], e0], tip, [tip[0] - 0.15, e0 + W], [ys, e0 + W]], 0.07, false)
+      c.rail(4.5, ys, yn + 2); c.rail(5.75, ys, 0); c.rail(6.95, ys, 0)
+      for (const y of [-4.05, -2.89]) c.post(y, 4.5, 9)
+      c.post(-2.89, e0, 4.5); c.post(-1.45, e0, 9); c.post(-5.6, e0, 9); c.post(-6.9, e0, 9)
+      c.corner(ys, -1, 0.6, 3.9)
+      if (D) for (const z of [0.7, 1.73]) c.rail(z, ys, -7.1)
+      c.rafter([ys - 0.02, 3.98], kick, W * 1.4); c.rafter(kick, [ry, top]); c.rafter([ry, top], bend); c.rafter(bend, tip, W * 0.9)
+      window(f, wy, 0.42, 4.7, 5.6)
+      // boarded soffit over the street
+      poly(white, [[x0, yn, Z(e0)], [x0, tip[0] + 0.12, Z(e0)], [x1, tip[0] + 0.12, Z(e0)], [x1, yn, Z(e0)]])
+    }
+    const S = faceTo(0, ys, 'S', g), sw = [-19.5, -16, -12.5, -9.2]
+    relief(white, S, rect(xw, x1, 0.6, 3.75), 0, sw.map((x): Cut => ({ p: rect(x - 0.45, x + 0.45, 1.84, 3.0), d: -0.12, m: win })))
+    {
+      const c = carpenter(wood, { at: (x, z, d) => at(S, x, z, d), flip: false, outline: rect(xw - 0.07, x1 + 0.07, 0.6, 3.75) }, W, D)
+      for (const z of [0.7, 1.73, 3.6]) c.rail(z, xw - 0.07, x1 + 0.07)
+      c.corner(xw, -1, 0.6, 3.75); c.corner(x1, 1, 0.6, 3.75)
+      for (const x of sw) for (const q of [-0.55, 0.55]) c.post(x + q, 0.6, 3.75)
       if (D) {
-        box(white, f, sm - 0.03, sm + 0.03, full ? 4.6 : 4.55, full ? 5.8 : 5.9, -0.12, -0.05); box(white, f, sm - 0.45, sm + 0.45, 5.3, 5.36, -0.12, -0.05)
-        if (full) { for (const y of [-1.6, -2.35, -4.4, -5.6, -6.9]) post(y, 4.25, hi(y)); post(ry, 6.8, hi(ry)) } else {
-          for (const y of [-4.75, -6.1, -8.2]) post(y, 0.6, Math.min(hi(y), 4.05))
-          for (const y of [-4.75, -6.6]) post(y, 4.25, hi(y) - 0.1)
-          bar(wood, f, [s * -8.05, 0.95], [s * -6.45, 4.0], 0.2, 0, 0.065)
-        }
+        const stops = [xw, ...sw.flatMap((x) => [x - 0.55, x + 0.55]), x1]
+        for (let i = 0; i < stops.length; i += 2) { c.rail(2.74, stops[i], stops[i + 1]); if (stops[i + 1] - stops[i] > 1.8) c.post((stops[i] + stops[i + 1]) / 2, 0.6, 3.75) }
       }
     }
-    gable(faceTo(x1, 0, 'E', g), 1, true); gable(faceTo(V.x1 + 0.12, 0, 'W', g), -1, false)
-    const S = faceTo(0, ys, 'S', g)
-    relief(white, S, rect(V.x1 + 0.12, x1, 0.6, 3.75), 0, [-19.5, -16, -12.5, -9.2].map((x): Cut => ({ p: rect(x - 0.5, x + 0.5, 1.6, 2.8), d: -0.12, m: win })))
-    for (const zz of D ? [0.62, 1.25, 2.95, 3.5] : [0.62, 3.4]) box(wood, S, V.x1 + 0.15, x1, zz, zz + 0.2, 0, 0.07)
-    if (D) for (let i = 0; i < 12; i++) { const x = -21.8 + i * 1.315; if (![-19.5, -16, -12.5, -9.2].some((q) => Math.abs(q - x) < 0.6)) box(wood, S, x - 0.1, x + 0.1, 0.6, 3.6, 0, 0.065) }
-    box(stone, faceTo(x1, 0, 'E', g), ys - 0.1, -7.1, -g, 0.62, -0.1, 0.1)
-    box(stone, S, V.x1 + 0.02, x1 + 0.09, -g, 0.62, -0.1, 0.1); box(stone, faceTo(V.x1 + 0.12, 0, 'W', g), -(V.cy - V.hw) - 0.1, -ys + 0.1, -g, 0.62, -0.1, 0.1)
+    box(stone, faceTo(x1, 0, 'E', g), ys - 0.13, -7.1, -g, 0.62, -0.1, 0.13)
+    box(stone, S, V.x1 + 0.02, x1 + 0.12, -g, 0.62, -0.1, 0.13); box(stone, faceTo(V.x1 + 0.12, 0, 'W', g), -(V.cy - V.hw) - 0.1, -ys + 0.13, -g, 0.62, -0.1, 0.13)
     // roof, flared at the eaves
-    const sec: [number, number][] = [[-9.2, 3.35], [-7.6, 4.85], [ry, rz], [-1.3, 4.95], [0.45, 3.3]], a0 = V.x1 + 0.0, a1 = x1 + 0.3, TH = 0.18
+    const sec: [number, number][] = [[-9.2, 3.35], [-7.6, 4.85], [ry, rz], [-1.3, 4.95], [0.45, 3.3]], a0 = V.x1 - 0.12, a1 = x1 + 0.3, TH = 0.18
     for (let i = 0; i < 4; i++) {
       const [p, q] = [sec[i], sec[i + 1]]
       poly(tile, [[a0, p[0], Z(p[1])], [a1, p[0], Z(p[1])], [a1, q[0], Z(q[1])], [a0, q[0], Z(q[1])]])

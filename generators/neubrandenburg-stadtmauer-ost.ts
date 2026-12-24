@@ -403,7 +403,15 @@ export function house(k: Kit, s: Section, h: House, idx: number) {
       // Round the corner, over the edge of the gable's own timbers.
       else if (!gable) k.beam(f, [a - lap, z], [b + lap, z], w)
     }
-    for (const [a, b, q, r] of k.detail || k.lean || f !== faces.field ? side.braces ?? [] : []) k.beam(f, [a, b], [q, r], w * 0.85, 0.065, !k.detail || k.lean)
+    // A brace runs on until each end lies under a post, a rail, the sill or the eaves.
+    const held = (u: number, z: number) => z > z1(u) - 0.1 || z < z0(u) + 0.08 || rails.some((r: number) => Math.abs(z - r) < 0.05)
+      || side.posts.some((p: number) => Math.abs(u - Math.min(Math.max(p, s0 + w / 2), s1 - w / 2)) < 0.05)
+    const run = (a: XY, b: XY): XY => {
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1])
+      for (let t = 0; t < 1.2; t += 0.02) { const q: XY = [b[0] + ((b[0] - a[0]) * t) / l, b[1] + ((b[1] - a[1]) * t) / l]; if (held(...q)) return q }
+      return b
+    }
+    for (const [a, b, q, r] of k.detail || k.lean || f !== faces.field ? side.braces ?? [] : []) k.beam(f, run([q, r], [a, b]), run([a, b], [q, r]), w * 0.85, 0.065, !k.detail || k.lean)
     for (const [p, z, ww, hh, n] of side.windows ?? []) k.window(f, p, z, ww, hh, n ?? 1, k.lean && (p - ww / 2 < s0 + 0.4 || p + ww / 2 > s1 - 0.4))
   }
   const sill = w / 2 - 0.06 // its foot a little under the jetty's floor

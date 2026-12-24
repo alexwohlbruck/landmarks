@@ -45,6 +45,7 @@
  */
 import { closeBacks } from './close-backs'
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { carpenter } from './neubrandenburg-timber'
 import { PALETTE, finish } from './palette'
 
 export type XY = [number, number]
@@ -843,8 +844,9 @@ export function build(detail: boolean): Mat[] {
   function slope(x0: number, x1: number, a: P2, b: P2, t = 0.2) {
     plate(deep, [[x0, a[0], GL + a[1]], [x1, a[0], GL + a[1]], [x1, b[0], GL + b[1]], [x0, b[0], GL + b[1]]], t)
   }
-  /** Half-timbering on a wall: sill, rails and posts at given places, then braces. */
+  /** Half-timbering on a long side from corner to corner: rails and end posts lap round the corners, over the gables' own. */
   function frame(f: Face, u0: number, u1: number, rails: number[], posts: [number, number, number][], braces: [XY, XY][], w: number) {
+    u0 -= 0.07; u1 += 0.07
     for (const z of rails) faceBox(dark, f, u0, u1, z - w / 2, z + w / 2, 0.07, 0, D)
     for (const [u, a, b] of posts) faceBox(dark, f, u - w / 2, u + w / 2, a, b, 0.075, 0, false)
     for (const [a, b] of braces) beam(dark, f, a, b, w * 0.9, 0.065)
@@ -897,20 +899,32 @@ export function build(detail: boolean): Mat[] {
       const U = (y: number) => (east ? y : -y)
       const W = D ? 0.2 : 0.24
       faceBox(stone, f, east ? YS : -YN, east ? YA : -YS, -GL, 0.3, 0.12, 0, false)
+      const at3 = (y: number, z: number, d: number): V3 => [(east ? X1 : X0) + (east ? d : -d), y, GL + z], top = R[1] - u
       if (east) {
-        frame(f, YS + 0.05, YN + 0.1, [0.45, 2.95], [[4.6, 0.4, 2.9], [5.9, 0.4, 6.7], [7.9, 0.4, 5.2], [YN, 0.4, 3.5]], [[[6.1, 0.6], [7.75, 2.85]]], W)
-        faceBox(dark, f, 4.75, 7.45, 5.1 - W / 2, 5.1 + W / 2, 0.07, 0)
-        faceBox(dark, f, YN, YA, 0.45 - W / 2, 0.45 + W / 2, 0.07, 0)
-        faceBox(dark, f, YA - W, YA, 0.4, 2.35, 0.075, 0)
-        if (D) {
-          faceBox(dark, f, YS + 0.05, YA, 1.75 - W / 2, 1.75 + W / 2, 0.06, 0)
-          frame(f, 0, 0, [], [[10.7, 0.4, 2.95], [6.9, 2.9, 6.5]], [[[7.95, 3.0], [8.9, 4.0]], [[10.8, 2.4], [11.7, 0.6]]], W)
-        }
-        shutterWindow(f, 5.25, 1.2, 0.45, 1.3, false)
-        faceBox(dark, f, 5.85, 6.4, 1.15, 2.55, 0.13, 0)
-        shutterWindow(f, 5.35, 3.4, 0.28, 0.9, false)
+        // as on Tilman2007's 014: a beam at the eaves, two long braces, rafters under the tiles
+        const c = carpenter(dark, { at: at3, flip: false, outline: [[YS, 0.3], [10.6, 0.3], [R[0] + (top - 2.4) / kn, 2.4], [R[0], top], [YS, top - ks * (R[0] - YS)]] }, W, D)
+        const a = carpenter(dark, { at: at3, flip: false, outline: [[YN, 0.3], [YA, 0.3], [YA, 2.5], [YN, zN]] }, W, D)
+        c.rail(0.42, YS, 10.2); a.rail(0.42, 10.2, YA); c.rail(1.02, YS, 10.2); a.rail(1.02, 10.2, YA)
+        c.rail(1.93, 9, 10.2); a.rail(1.93, 10.2, YA); c.rail(2.8, YS, 10.25)
+        c.rail(4.3, YS, YN); if (D) c.rail(5.1, YS, YN)
+        if (D) { c.rail(3.3, YS, 8.05); c.rail(3.3, 9, 10.2) }
+        c.post(4.6, 0.3, 2.8); c.post(6.2, 0.3, top); c.post(8.6, 0.3, 2.8); c.post(8.05, 2.8, 4.3); c.post(9.0, 2.8, 4.3); a.post(10.15, 0.3, 2.9)
+        if (D) a.post(11.05, 0.3, 3.5)
+        a.corner(YA, 1, 0.3, 2.5)
+        c.brace([9.93, 2.8], [8.95, 0.42]); a.brace([11.25, 1.93], [11.85, 0.42])
+        c.rafter([YS, top - ks * (R[0] - YS)], [R[0], top]); c.rafter([R[0], top], [10.12, top - kn * (10.12 - R[0])]); a.rafter([YN, zN], [YA + 0.04, 2.5 - 0.018])
+        shutterWindow(f, 8.08, 1.16, 0.36, 0.95, false)
+        faceBox(dark, f, 8.52, 9.0, 1.1, 2.18, 0.13, 0)
+        shutterWindow(f, 7.62, 3.42, 0.27, 0.72, false)
       } else {
-        frame(f, -YN, -YS, [0.45, 2.95], [[U(4.6), 2.9, 4.6], [U(6.2), 0.4, 5.1], [U(7.8), 0.4, 5.1], [U(YN) + W / 2, 0.4, 3.6]], [[[U(8.9), 0.6], [U(7.95), 2.8]]], W)
+        const c = carpenter(dark, { at: at3, flip: true, outline: [[YS, 0.3], [YN, 0.3], [YN, zN], [nAt(hipZ - 0.1), hipZ - 0.1], [yAt(hipZ - 0.1), hipZ - 0.1], [YS, top - ks * (R[0] - YS)]] }, W, D)
+        for (const z of [0.42, 2.95]) c.rail(z, YS, YN)
+        if (D) c.rail(1.75, 7.8, YN)
+        c.rail(hipZ - 0.1 - W / 2, YS, YN)
+        for (const y of [4.6, 6.2, 7.8]) c.post(y, 0.3, 5.2)
+        c.corner(YN, 1, 0.3, zN - 0.04)
+        c.brace([9.2, 0.42], [7.85, 2.95])
+        c.rafter([nAt(hipZ - 0.1), hipZ - 0.1], [YN, zN], W * 1.6); c.rafter([YS, top - ks * (R[0] - YS)], [yAt(hipZ - 0.1), hipZ - 0.1])
         shutterWindow(f, U(7.0), 3.5, 0.35, 0.9, false)
         shutterWindow(f, U(7.0), 1.1, 0.45, 1.2, false)
       }
@@ -926,8 +940,8 @@ export function build(detail: boolean): Mat[] {
     faceBox(stone, n2, -b, b, -GL, 0.3, 0.12, 0, false)
     faceBox(stone, w1, -c, c, -GL, 0.3, 0.12, 0, false)
     const W = D ? 0.2 : 0.24
-    const np = D ? 8 : 4, posts = (h: number, k: number, top: number): [number, number, number][] => Array.from({ length: k + 1 }, (_, i): [number, number, number] => [-h + 0.12 + ((2 * h - 0.24) * i) / k, 0.4, top])
-    frame(n1, -a, a, D ? [0.45, 1.9, 3.4] : [0.45, 3.4], posts(a, np, 3.35), [[[-a + 0.3, 0.6], [-a + 1.5, 3.2]], [[a - 0.3, 0.6], [a - 1.5, 3.2]]], W)
+    const np = D ? 8 : 4, posts = (h: number, k: number, top: number): [number, number, number][] => Array.from({ length: k + 1 }, (_, i): [number, number, number] => [-h - 0.075 + W / 2 + ((2 * h + 0.15 - W) * i) / k, 0.45 - W / 2, top])
+    frame(n1, -a, a, D ? [0.45, 1.9, 3.4] : [0.45, 3.4], posts(a, np, 3.35), [[[-a + 0.2, 0.45], [-a + 1.55, 3.4]], [[a - 0.2, 0.45], [a - 1.55, 3.4]]], W)
     frame(n2, -b, b, [0.45, 2.2], posts(b, 3, 2.2), [], W)
     for (const q of [-4.4, -0.9, 2.6]) shutterWindow(n1, q, 1.0, 0.42, 1.1, false)
     shutterWindow(n2, 0, 1.0, 0.42, 0.95, false)
@@ -964,17 +978,24 @@ export function build(detail: boolean): Mat[] {
       const U = (y: number) => (east ? y : -y)
       if (east) {
         faceBox(stone, f, YS, YN, -GL, 0.22, 0.12, 0, false)
-        // the gable to the field: sill, three rails, posts, braces (Botaurus 04, Anaconda74)
-        faceBox(dark, f, sAt(3.75), YN, 3.46 - W / 2, 3.46 + W / 2, 0.07, 0)
-        frame(f, YS, YN, [0.4, 1.75], [[YS + W / 2, 0.35, 2.9], [-10.3, 0.35, 3.4], [-8.4, 0.35, 7.2], [-6.6, 0.35, 6.2], [-5.2, 0.35, 3.4]], [[[-11.9, 3.2], [-10.8, 0.5]]], W)
-        faceBox(dark, f, sAt(5.0) + 0.1, nAt(5.0) - 0.1, 5.0 - W / 2, 5.0 + W / 2, 0.07, 0)
-        if (D) faceBox(dark, f, sAt(6.4) + 0.1, nAt(6.4) - 0.1, 6.4 - W / 2, 6.4 + W / 2, 0.07, 0)
-        if (D) frame(f, 0, 0, [], [[-9.9, 3.4, 5.0]], [], W)
-        shutterWindow(f, -9.35, 0.8, 0.6, 0.8, true)
-        shutterWindow(f, -7.5, 3.75, 0.5, 0.95, false)
+        // the gable to the field (Botaurus 04): sill, rails, a post under the ridge, two windows on each floor, rafters
+        const c = carpenter(dark, { at: (y, z, d) => [X1 + d, y, GL + z], flip: false, outline: [[YS, 0.2], [YN, 0.2], [YN, 4.6], [R[0], R[1] - u], [YS, R[1] - u - ks * (R[0] - YS)]] }, W, D)
+        c.rail(0.4, YS, YN); c.rail(1.28, YS, YN); c.rail(3.62, YS, YN); c.rail(4.85, YS, YN); c.rail(6.05, YS, YN)
+        if (D) { c.rail(2.36, YS, YN); c.rail(7.05, YS, YN) }
+        c.post(-9.7, 0.3, 9); c.post(-8.3, 0.3, 3.62); c.post(R[0], 3.62, 9); c.post(-6.1, 0.3, 9)
+        c.corner(YS, -1, 0.4 - W / 2, 2.84)
+        c.brace([-11.75, 3.55], [-11.15, 2.36]); c.brace([-10.5, 1.28], [-10.2, 0.4])
+        c.rafter([YS, R[1] - u - ks * (R[0] - YS)], [R[0], R[1] - u]); c.rafter([R[0], R[1] - u], [YN, R[1] - u - kn * (YN - R[0])])
+        for (const y of [-10.1, -9.3]) shutterWindow(f, y, 1.5, 0.22, 0.7, false)
+        for (const [a, b] of [[-11.15, -10.44], [-8.96, -8.25]]) faceBox(dark, f, a, b, 1.42, 2.28, 0.12, 0)
+        for (const y of [-8.2, -7.4]) shutterWindow(f, y, 5.02, 0.22, 0.85, false)
       } else {
-        frame(f, sAt(4.2) < 0 ? U(-5.0) : 0, U(-10.7), [4.35], [[U(-7.8), 4.2, 7.7], [U(-6.2), 4.2, 5.9], [U(-9.4), 4.2, 6.0]], [], W)
-        faceBox(dark, f, U(nAt(6.0)) + 0.1, U(sAt(6.0)) - 0.1, 6.0 - W / 2, 6.0 + W / 2, 0.07, 0)
+        const c = carpenter(dark, { at: (y, z, d) => [X0 - d, y, GL + z], flip: true, outline: [[YS, 0.2], [YN, 0.2], [YN, 4.6], [R[0], R[1] - u], [YS, R[1] - u - ks * (R[0] - YS)]] }, W, D)
+        c.rail(4.35, YS, YN); c.rail(6, YS, YN)
+        c.post(R[0], 4.35, 9); c.post(-6.2, 4.35, 6); c.post(-9.4, 4.35, 6.1)
+        c.rafter([YS, R[1] - u - ks * (R[0] - YS)], [R[0], R[1] - u]); c.rafter([R[0], R[1] - u], [YN, R[1] - u - kn * (YN - R[0])])
+        // the strip beside the low range
+        c.corner(YS, -1, 0.4 - W / 2, 2.84); c.rail(0.4, YS, YL); c.rail(2.74, YS, YL + 0.9); if (D) c.rail(1.75, YS, YL)
         if (D) shutterWindow(f, U(-7.0), 4.65, 0.35, 0.9, false)
       }
     }
@@ -982,7 +1003,7 @@ export function build(detail: boolean): Mat[] {
     band(white, s, box(-h, h, -GL, 2.9), 0)
     faceBox(stone, s, -h, h, -GL, 0.22, 0.12, 0, false)
     const n = D ? 6 : 4
-    frame(s, -h, h, [0.4, 1.75, 2.7], Array.from({ length: n + 1 }, (_, i): [number, number, number] => [-h + 0.12 + ((2 * h - 0.24) * i) / n, 0.35, 2.7]), [], W)
+    frame(s, -h, h, [0.4, 1.75, 2.7], Array.from({ length: n + 1 }, (_, i): [number, number, number] => [-h - 0.075 + W / 2 + ((2 * h + 0.15 - W) * i) / n, 0.4 - W / 2, 2.7]), [], W)
     for (const q of [-2.1, 1.5]) shutterWindow(s, q, 0.65, 0.45, 1.0, true)
     prism(brick, rect(17.4, 18.1, R[0] - 0.35, R[0] + 0.35), GL + 7.2, GL + 9.1)
     // the low white range against the wall, under one lean-to roof
