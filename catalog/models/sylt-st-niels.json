@@ -1,0 +1,80 @@
+{
+  "id": "sylt-st-niels",
+  "file": "models/sylt-st-niels.glb",
+  "source": "generators/sylt-st-niels.ts",
+  "detail": "models/sylt-st-niels.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kirche St. Niels Westerland Sylt@20180918.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_St._Niels_Westerland_Sylt@20180918.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Niels Westerland 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Niels_Westerland_01.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "St. Niels.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Niels.jpg",
+      "author": "Afforever",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westerland Sankt Niels Eingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Sankt_Niels_Eingang.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westerland Sankt Niels NE.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Sankt_Niels_NE.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westerland Sankt Niels SO.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Sankt_Niels_SO.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westerland Sankt Niels Sonnenuhr.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Sankt_Niels_Sonnenuhr.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "bDOM20, DGM1, LoD2 and aerial photo, (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC BY 4.0"
+    }
+  ]
+}
