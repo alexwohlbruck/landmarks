@@ -1,0 +1,112 @@
+{
+  "id": "cologne-suedbruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "railway-bridge",
+    "arch-bridge",
+    "truss"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-suedbruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q884146",
+  "references": [
+    {
+      "title": "Südbrücke 2013-06-14-01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Südbrücke_2013-06-14-01.JPG",
+      "author": "Rolf Heinrich",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "South Bridge over the Rhine in Cologne, Germany (48987602248).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Bridge_over_the_Rhine_in_Cologne,_Germany_(48987602248).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Köln Südbrücke – Drohnenaufnahme von Norden 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Südbrücke_–_Drohnenaufnahme_von_Norden_2019.jpg",
+      "author": "Maximilian Schönherr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kölner Südbrücke, Ostseite v S, 3.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kölner_Südbrücke,_Ostseite_v_S,_3.jpeg",
+      "author": "Renardo la vulpo",
+      "license": "CC0"
+    },
+    {
+      "title": "Südbrücke Köln, rechtsrheinische Vorlandbrücke-1074.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Südbrücke_Köln,_rechtsrheinische_Vorlandbrücke-1074.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Südbrücke Köln, rechtsrheinischer Brückenpfeiler-1086.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Südbrücke_Köln,_rechtsrheinischer_Brückenpfeiler-1086.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rechtsrheinische Flusspfeiler der Südbrücke Köln-1017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rechtsrheinische_Flusspfeiler_der_Südbrücke_Köln-1017.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Südbrücke Köln 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Südbrücke_Köln_1.jpg",
+      "author": "Gerd Fahrenhorst",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Südbrücke Köln 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Südbrücke_Köln_2.jpg",
+      "author": "Gerd Fahrenhorst",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Köln südbrücke tuerme rechtsrheinisch.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_südbrücke_tuerme_rechtsrheinisch.jpg",
+      "author": "Hans Peter Schaefer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Befestigung der Bahnstromleitung an den neu-romanischen Treppen-Türmen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Befestigung_der_Bahnstromleitung_an_den_neu-romanischen_Treppen-Türmen.jpg",
+      "author": "Lippenrother",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RE 9 Köln Südbrücke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:RE_9_Köln_Südbrücke.JPG",
+      "author": "Bahnthaler",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Digitales Oberflächenmodell, Geländemodell und Orthophotos Nordrhein-Westfalen",
+      "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-suedbruecke.glb",
+  "source": "generators/cologne-suedbruecke.ts"
+}
