@@ -1,0 +1,78 @@
+{
+  "id": "delhi-lotus-temple",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "religious",
+    "bahai",
+    "temple",
+    "marble",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "New Delhi’s Bahá’í House of Worship, with 27 marble-clad shells arranged in three rings of nine around a central skylight.",
+  "author": "d-sanoj",
+  "credits": [
+    {
+      "name": "d-sanoj",
+      "kind": "person",
+      "role": "creator",
+      "github": "d-sanoj"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "role": "modeling assistance",
+      "model": "GPT-6"
+    }
+  ],
+  "references": [
+    {
+      "title": "Lotus Temple (Architectural Beauty).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_Temple_(Architectural_Beauty).jpg",
+      "author": "Danish971",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lotus Temple-Panoroma-Visit During WCI 2016- IMG 6471.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_Temple-Panoroma-Visit_During_WCI_2016-_IMG_6471.jpg",
+      "author": "Bijay chaurasia",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Lotus temple in Delhi, India (11).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Lotus_temple_in_Delhi,_India_(11).jpg",
+      "author": "Shagil Kannur",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lotus temple India 09.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_temple_India_09.jpg",
+      "author": "Gannu03",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lotus Temple-New Delhi India-Andres Larin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_Temple-New_Delhi_India-Andres_Larin.jpg",
+      "author": "Saaremees",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lotus Temple Evening.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_Temple_Evening.JPG",
+      "author": "Prabhat114",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Lotus Temple-Delhi, India.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_Temple-Delhi,_India.jpg",
+      "author": "Abdul Hannan Faruqi",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/delhi-lotus-temple.glb",
+  "detail": "models/delhi-lotus-temple.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/delhi-lotus-temple.ts"
+}
