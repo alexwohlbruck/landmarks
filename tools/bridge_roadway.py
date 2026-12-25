@@ -63,6 +63,17 @@ LEVELS = {
     'sf-bay-bridge-west': 8.1,
 }
 
+# Layers OSM has wrong, by way, as the ways around them and the lidar show.
+LAYERS = {
+    16247690: 3,  # southern half of Brent Spence's upper roadway, which way/159588797 brings on layer 3
+}
+
+# Ways whose readings are not of their deck, and what they are of.
+MISREAD = {
+    1173588200: 'both places read the truss over the deck',
+    1076039724: 'reads the truss over the deck, 20 m above it',
+}
+
 # Bridges newer than the lidar over them, which shows the river: by the start of the landmark's id.
 UNBUILT = ('det-gordie-howe-bridge',)
 
@@ -205,15 +216,16 @@ class Frame:
 
 def chains(ways):
     """Ways joined end to end where just two of a kind and layer meet: (kind, layer, way ids, nodes)."""
+    layer_at = lambda w: LAYERS.get(w['id'], layer_of(w['tags']))
     ends = {}
     for w in ways:
         for n in {w['nodes'][0], w['nodes'][-1]}:
-            ends.setdefault((kind_of(w['tags']), layer_of(w['tags']), n), []).append(w['id'])
+            ends.setdefault((kind_of(w['tags']), layer_at(w), n), []).append(w['id'])
     by_id, done, out = {w['id']: w for w in ways}, set(), []
     for w in ways:
         if w['id'] in done:
             continue
-        kind, layer = kind_of(w['tags']), layer_of(w['tags'])
+        kind, layer = kind_of(w['tags']), layer_at(w)
         ids, nodes, geo = [w['id']], list(w['nodes']), list(w['geometry'])
         done.add(w['id'])
         for _ in range(2):  # on from its end, then from its start
@@ -474,6 +486,9 @@ def decks(lines, spans, places, returns, level):
                 hidden.append(max(tops)[1])
             options.append(opts)
         z = follow(options, at)
+        if any(w in MISREAD for w in lines[k]['ways']):
+            found[k] = (None, None, next(MISREAD[w] for w in lines[k]['ways'] if w in MISREAD), None)
+            continue
         read = sum(v is not None for v in z)
         why = heights = off = None
         if read < max(2, WHOLE * len(z)):

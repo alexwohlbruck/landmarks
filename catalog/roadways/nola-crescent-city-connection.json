@@ -211,16 +211,6 @@
         [-90.0644218, 29.9385793, 38.54],
         [-90.0645206, 29.9385692, 38.07]
       ]
-    },
-    {
-      "kind": "road",
-      "layer": 2,
-      "ways": [1173588200],
-      "spread": 0.0,
-      "line": [
-        [-90.0613087, 29.9387877, 69.15],
-        [-90.0612977, 29.9389379, 69.29]
-      ]
     }
   ],
   "unsurveyed": [
@@ -228,7 +218,13 @@
       "kind": "road",
       "layer": 1,
       "ways": [1076039724],
-      "why": "under the deck of way 1173588200"
+      "why": "reads the truss over the deck, 20 m above it"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [1173588200],
+      "why": "both places read the truss over the deck"
     }
   ]
 }
