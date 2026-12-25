@@ -1,0 +1,135 @@
+{
+  "id": "kiel-nikolaikirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "gothic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-nikolaikirche.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 28199918 and building parts",
+      "url": "https://www.openstreetmap.org/way/28199918",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Nikolaikirche (Kiel 37.771)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_%28Kiel_37.771%29.jpg",
+      "author": "Christoph Freitag",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Nikolaikirche, Kiel-Altstadt - 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche%2C_Kiel-Altstadt_-_2026.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "NIcolaikirche Kiel entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:NIcolaikirche_Kiel_entrance.JPG",
+      "author": "Helge Høifødt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kiel IMG 3753 nikolaikirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_IMG_3753_nikolaikirche.JPG",
+      "author": "Bjoertvedt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "2010-07-28 - Kieler Nikolai-Kirche - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:2010-07-28_-_Kieler_Nikolai-Kirche_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Nikolaikirche Kiel 0345",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Kiel_0345.JPG",
+      "author": "Arne List",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Fast freie Sicht 1 (22474181234)",
+      "url": "https://commons.wikimedia.org/wiki/File:Fast_freie_Sicht_1_%2822474181234%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Rathausturm (03) (26482247074)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausturm_%2803%29_%2826482247074%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Nikolaikirche Kiel (20) (53289194913)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Kiel_%2820%29_%2853289194913%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Nikolaikirche Kiel (22) (53343993323)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Kiel_%2822%29_%2853343993323%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Nikolaikirche Kiel (25) (53348403523)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Kiel_%2825%29_%2853348403523%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Nikolaikirche Kiel (28) (53348494789)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Kiel_%2828%29_%2853348494789%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Kirche und Kran (2) (27832943764)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_und_Kran_%282%29_%2827832943764%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "An der Nikolaikirche (48478344802)",
+      "url": "https://commons.wikimedia.org/wiki/File:An_der_Nikolaikirche_%2848478344802%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Am Alten Markt (08) (29701506228)",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Alten_Markt_%2808%29_%2829701506228%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    }
+  ],
+  "file": "models/kiel-nikolaikirche.glb",
+  "source": "generators/kiel-nikolaikirche.ts"
+}

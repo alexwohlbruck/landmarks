@@ -1,0 +1,27 @@
+{
+  "id": "kiel-nikolaikirche",
+  "name": "St. Nikolai",
+  "model": "kiel-nikolaikirche",
+  "place": "kiel",
+  "lng": 10.14019,
+  "lat": 54.32282,
+  "bearing": 1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1991117",
+  "replaces": [
+    "way/28199918",
+    "way/731117435",
+    "way/731117436",
+    "way/731117437",
+    "way/731117438",
+    "way/731117439",
+    "way/731117440",
+    "way/731117441",
+    "way/731117442",
+    "way/731117443",
+    "way/731117444",
+    "way/731117445",
+    "way/731117446"
+  ]
+}
