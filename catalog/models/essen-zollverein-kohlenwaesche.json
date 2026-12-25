@@ -1,0 +1,125 @@
+{
+  "id": "essen-zollverein-kohlenwaesche",
+  "description": "The former coal washing plant of Zeche Zollverein's Shaft XII, built in 1930-32 to designs by Fritz Schupp and Martin Kremmer, houses the Ruhr Museum, which visitors enter by a long glazed escalator.",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "coal-washery",
+    "unesco",
+    "industrial-heritage",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-zollverein-kohlenwaesche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Ruhrmuseum Kohlenwäscheanlage Coalwash Zeche Zollverein Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruhrmuseum_Kohlenw%C3%A4scheanlage_Coalwash_Zeche_Zollverein_Essen.jpg",
+      "author": "Helen Simonsson",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kohlenwäsche-Ruhrmuseum-Zeche-Zollverein-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Kohlenw%C3%A4sche-Ruhrmuseum-Zeche-Zollverein-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollverein Kohlenwäsche",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollverein_Kohlenw%C3%A4sche.jpg",
+      "author": "Der Be Pix",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1374 zeche zollverein",
+      "url": "https://commons.wikimedia.org/wiki/File:1374_zeche_zollverein.JPG",
+      "author": "Spyrosdrakopoulos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20181007 essen083",
+      "url": "https://commons.wikimedia.org/wiki/File:20181007_essen083.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RuhrMuseum",
+      "url": "https://commons.wikimedia.org/wiki/File:RuhrMuseum.jpg",
+      "author": "Nordenfan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ruhrmusem schraeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruhrmusem_schraeg.jpg",
+      "author": "Maik Meid",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen (DE), Zeche Zollverein, Schacht XII -- 2022 -- 0014",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_(DE),_Zeche_Zollverein,_Schacht_XII_--_2022_--_0014.jpg",
+      "author": "Anil Öztas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_01.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen - Zollverein (2)",
+      "url": "https://www.flickr.com/photos/17997014@N00/4959901846",
+      "author": "TijsB",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ruhrmuseum Zollverein",
+      "url": "https://www.flickr.com/photos/63457884@N04/5785205361",
+      "author": "Bochum1805",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "RuhrMuseumPanorama 01",
+      "url": "https://commons.wikimedia.org/wiki/File:RuhrMuseumPanorama_01.jpg",
+      "author": "Jedesto",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "0 Standort Schacht XII Kokskohlenbunker(A16)",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Standort_Schacht_XII_Kokskohlenbunker(A16).jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Ruhr Museum - Zeche Zollverein Essen-7533",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruhr_Museum_-_Zeche_Zollverein_Essen-7533.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/essen-zollverein-kohlenwaesche.glb",
+  "source": "generators/essen-zollverein-kohlenwaesche.ts"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "essen-zollverein-kohlenwaesche",
+  "name": "Kohlenwäsche Zollverein (Ruhr Museum)",
+  "model": "essen-zollverein-kohlenwaesche",
+  "place": "essen",
+  "lng": 7.04224,
+  "lat": 51.48616,
+  "bearing": 9.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/35573623",
+    "way/344134931",
+    "way/344134930",
+    "way/344134932",
+    "way/60098479",
+    "way/35573624"
+  ]
+}
