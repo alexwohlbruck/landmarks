@@ -59,3 +59,8 @@ test('the tiles under a fill are found at every zoom', () => {
   for (const z of [0, 12, 15]) expect(ids).toContainEqual({ z, x: Math.floor(mx * 2 ** z), y: Math.floor(my * 2 ** z) })
   expect(ids.length).toBeLessThan(64)
 })
+
+test('level ground needs no fill', async () => {
+  const level = async () => new Float32Array(SIZE * SIZE).fill(200)
+  expect((await standOn(model, level)).fill).toBeNull()
+})

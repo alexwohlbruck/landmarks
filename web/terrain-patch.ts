@@ -46,7 +46,12 @@ export const fetchTile: TileSource = async (z, x, y) => {
   const response = await fetch(demTileUrl(z, x, y))
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`terrain tile HTTP ${response.status}`)
-  const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+  return decodeTile(await response.blob())
+}
+
+/** A terrarium image's heights in metres. */
+export async function decodeTile(blob: Blob): Promise<Float32Array> {
+  const image = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
   const canvas = new OffscreenCanvas(image.width, image.height)
   const context = canvas.getContext('2d', { willReadFrequently: true })!
   context.drawImage(image, 0, 0)
@@ -61,13 +66,13 @@ export class Dem {
   private tiles = new Map<string, Float32Array | null>()
   constructor(private source: TileSource, readonly z: number) {}
 
-  /** Load every tile under a box of mercator points. */
-  async load(points: [number, number][]): Promise<void> {
+  /** Load every tile under a box of mercator points, and `round` more tiles each way. */
+  async load(points: [number, number][], round = 1): Promise<void> {
     const n = 2 ** this.z
     const xs = points.map(p => Math.floor(p[0] * n)), ys = points.map(p => Math.floor(p[1] * n))
     const wanted: Promise<void>[] = []
-    for (let x = Math.min(...xs) - 1; x <= Math.max(...xs) + 1; x++)
-      for (let y = Math.min(...ys) - 1; y <= Math.max(...ys) + 1; y++) {
+    for (let x = Math.min(...xs) - round; x <= Math.max(...xs) + round; x++)
+      for (let y = Math.min(...ys) - round; y <= Math.max(...ys) + round; y++) {
         const key = `${x}/${y}`
         if (!this.tiles.has(key)) wanted.push(this.source(this.z, x, y).then(t => { this.tiles.set(key, t) }))
       }
