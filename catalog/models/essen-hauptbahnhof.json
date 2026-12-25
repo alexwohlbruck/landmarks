@@ -1,0 +1,99 @@
+{
+  "id": "essen-hauptbahnhof",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "modern",
+    "railway",
+    "station"
+  ],
+  "description": "North entrance building of Essen's main railway station, completed in 1959: a glazed hall behind a wide canopy of 2010, an office block with an oversailing roof and a long stone-clad wing.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DOP Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 25019213",
+      "url": "https://www.openstreetmap.org/way/25019213",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap relation 7562830",
+      "url": "https://www.openstreetmap.org/relation/7562830",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 439020936",
+      "url": "https://www.openstreetmap.org/way/439020936",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Essen Hauptbahnhof",
+      "url": "https://de.wikipedia.org/wiki/Essen_Hauptbahnhof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen - Essen Hauptbahnhof (49394430676)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Essen_Hauptbahnhof_(49394430676).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Essen Hauptbahnhof (49394632352)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Essen_Hauptbahnhof_(49394632352).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen Hauptbahnhof 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Hauptbahnhof_01.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen Hauptbahnhof, Verwaltungsgebäude 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Hauptbahnhof,_Verwaltungsgeb%C3%A4ude_1.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Clp 20140717 1848 Bf Essen Hbf EG",
+      "url": "https://commons.wikimedia.org/wiki/File:Clp_20140717_1848_Bf_Essen_Hbf_EG.jpg",
+      "author": "Christian Liebscher (Platte)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Hauptbahnhof, Nordseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Hauptbahnhof,_Nordseite.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-hauptbahnhof.glb",
+  "source": "generators/essen-hauptbahnhof.ts"
+}
