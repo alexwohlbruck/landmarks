@@ -1,0 +1,15 @@
+{
+  "id": "wismar-werfthalle",
+  "name": "Werfthalle Wismar",
+  "model": "wismar-werfthalle",
+  "place": "wismar",
+  "lng": 11.44004,
+  "lat": 53.89845,
+  "bearing": 58.8,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/89375270",
+    "way/89375265"
+  ]
+}

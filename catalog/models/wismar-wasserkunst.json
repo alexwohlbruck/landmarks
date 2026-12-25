@@ -1,0 +1,131 @@
+{
+  "id": "wismar-wasserkunst",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "fountain",
+    "pavilion",
+    "renaissance",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/wismar-wasserkunst.detail.glb",
+  "detailZoom": 16,
+  "description": "The twelve-sided Dutch Renaissance pump house of 1602 on Wismar's market square, with its herm pillars, gilded grilles and bell-shaped copper roof; the city's emblem.",
+  "references": [
+    {
+      "title": "Wismar, Wasserkunst -- 2024 -- 4761",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Wasserkunst_--_2024_--_4761.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, Wasserkunst -- 2024 -- 4758",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Wasserkunst_--_2024_--_4758.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brunnenhaus, Wasserkunst Seitenansicht, Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Brunnenhaus,_Wasserkunst_Seitenansicht,_Wismar.jpg",
+      "author": "Holger Krause",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brunnenhaus, Wasserkunst, Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Brunnenhaus,_Wasserkunst,_Wismar.jpg",
+      "author": "Holger Krause",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserkunst in Wismar (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserkunst_in_Wismar_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserkunst in Wismar (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserkunst_in_Wismar_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserkunst Wismar 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserkunst_Wismar_2026.jpg",
+      "author": "Андрей Романенко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brunnen Am Markt (Wismar) Wasserkunst",
+      "url": "https://commons.wikimedia.org/wiki/File:Brunnen_Am_Markt_(Wismar)_Wasserkunst.jpg",
+      "author": "OTFW, Berlin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar Wasserkunst 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wasserkunst_08.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar - Wasserkunst Wismar - 20200816170244",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_Wasserkunst_Wismar_-_20200816170244.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brunnenhaus, Wasserkunst Detail, Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Brunnenhaus,_Wasserkunst_Detail,_Wismar.jpg",
+      "author": "Holger Krause",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brunnen Am Markt (Wismar) Wasserkunst3",
+      "url": "https://commons.wikimedia.org/wiki/File:Brunnen_Am_Markt_(Wismar)_Wasserkunst3.jpg",
+      "author": "OTFW, Berlin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wasserkunst Wismar 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserkunst_Wismar_02.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Bare-earth model, 1 m (DGM)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-wasserkunst.glb",
+  "source": "generators/wismar-wasserkunst.ts"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "wismar-fuerstenhof",
+  "name": "Fürstenhof",
+  "model": "wismar-fuerstenhof",
+  "place": "wismar",
+  "wikidata": "Q1483313",
+  "lng": 11.4615987,
+  "lat": 53.8907351,
+  "bearing": 350.87,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/91845313",
+    "way/688827222",
+    "way/688827223",
+    "way/688827224"
+  ]
+}

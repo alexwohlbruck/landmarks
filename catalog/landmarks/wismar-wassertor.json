@@ -1,0 +1,15 @@
+{
+  "id": "wismar-wassertor",
+  "name": "Wassertor",
+  "model": "wismar-wassertor",
+  "place": "wismar",
+  "lng": 11.461361,
+  "lat": 53.896358,
+  "bearing": 28.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2551590",
+  "replaces": [
+    "way/95798547"
+  ]
+}

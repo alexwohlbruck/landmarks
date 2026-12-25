@@ -1,0 +1,15 @@
+{
+  "id": "wismar-wasserturm-1897",
+  "name": "Wasserturm am Turnplatz",
+  "model": "wismar-wasserturm-1897",
+  "place": "wismar",
+  "lng": 11.471165,
+  "lat": 53.888156,
+  "bearing": 27.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1792774",
+  "replaces": [
+    "way/89704407"
+  ]
+}

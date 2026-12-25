@@ -1,0 +1,17 @@
+{
+  "id": "wismar-phantechnikum",
+  "name": "phanTECHNIKUM",
+  "model": "wismar-phantechnikum",
+  "place": "wismar",
+  "lng": 11.4310484,
+  "lat": 53.8936189,
+  "bearing": 316.45,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2399460",
+  "replaces": [
+    "way/184056040",
+    "way/390476052",
+    "way/390476054"
+  ]
+}

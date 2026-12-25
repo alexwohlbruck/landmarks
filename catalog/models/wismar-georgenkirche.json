@@ -1,0 +1,166 @@
+{
+  "id": "wismar-georgenkirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick-gothic",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Wismar's huge Brick Gothic church, a war ruin rebuilt between 1990 and 2010, with four turreted transept corners and a viewing platform on its unfinished west tower.",
+  "detail": "models/wismar-georgenkirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wismar-St-Georgen-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-St-Georgen-01.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar-St-Georgen-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-St-Georgen-02.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar-St-Georgen-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-St-Georgen-03.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar-St-Georgen-05",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-St-Georgen-05.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "St George church in Wismar (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:St_George_church_in_Wismar_(5).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St George church in Wismar (6)",
+      "url": "https://commons.wikimedia.org/wiki/File:St_George_church_in_Wismar_(6).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St George church in Wismar (7)",
+      "url": "https://commons.wikimedia.org/wiki/File:St_George_church_in_Wismar_(7).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St George church in Wismar (8)",
+      "url": "https://commons.wikimedia.org/wiki/File:St_George_church_in_Wismar_(8).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St George church in Wismar (10)",
+      "url": "https://commons.wikimedia.org/wiki/File:St_George_church_in_Wismar_(10).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Marienkirche Panorama Georgenkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Marienkirche_Panorama_Georgenkirche.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9292",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9292.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9306",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9306.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, Blick vom Hafen auf den Ort. 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Blick_vom_Hafen_auf_den_Ort._4.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar Georgenkirche vom Hafen",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Georgenkirche_vom_Hafen.jpg",
+      "author": "Assenmacher, cut Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Georgenkirche2",
+      "url": "https://commons.wikimedia.org/wiki/File:Georgenkirche2.jpg",
+      "author": "Ahkazemi58",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2012.02.25.111926 St. Georgen Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.111926_St._Georgen_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.25.111434 St. Georgenkirche Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.111434_St._Georgenkirche_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "WismarGeorgenkirche2",
+      "url": "https://commons.wikimedia.org/wiki/File:WismarGeorgenkirche2.jpg",
+      "author": "LigaDue",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, St. Georgen, Grundriss",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_St._Georgen,_Grundriss.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-georgenkirche.glb",
+  "source": "generators/wismar-georgenkirche.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wismar-ohlerich-speicher",
+  "name": "Ohlerich-Speicher",
+  "model": "wismar-ohlerich-speicher",
+  "place": "wismar",
+  "lng": 11.4586125,
+  "lat": 53.8990026,
+  "bearing": 48.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q99190162",
+  "replaces": [
+    "way/89530288"
+  ]
+}
