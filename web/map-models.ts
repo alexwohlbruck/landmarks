@@ -5,6 +5,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Asset } from '../src/release'
 import { nightGlb } from './night-model'
 import { BuildingTiles } from './building-tiles'
+import { planCoverage, type Coverage } from '../tools/parchment/landmark-coverage'
+import { GroundFills } from './ground-fills'
+import { TERRAIN_SOURCE } from './terrain-style'
 import { groundContacts, groundModel, groundSink, modelGround, type Contact, type Footprint, type ModelGround } from './landmark-ground'
 
 /** OpenFreeMap uses Planetiler IDs: OSM ID * 10 + node/way/relation type. */
@@ -73,12 +76,12 @@ export function planTriangles(plan: Set<string>, position: ArrayLike<number>, in
   }
 }
 
-function groundOf(scene: Object3D, animations: readonly AnimationClip[]): { footprint: Footprint; contacts: Contact[]; plan: Set<string> } {
+function groundOf(scene: Object3D, animations: readonly AnimationClip[]): { footprint: Footprint; contacts: Contact[]; plan: Set<string>; coverage: Coverage } {
   scene.updateMatrixWorld(true)
   const box = new Box3().setFromObject(scene)
   const footprint = { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z }
   const moving = new Set(animations.flatMap(clip => clip.tracks.map(track => track.name.split('.')[0])))
-  const primitives: { position: Float32Array; node: number }[] = []
+  const primitives: { position: Float32Array; index: Uint32Array; node: number }[] = []
   const plan = new Set<string>()
   const v = new Vector3()
   const instance = new Matrix4()
@@ -92,12 +95,17 @@ function groundOf(scene: Object3D, animations: readonly AnimationClip[]): { foot
     for (const matrix of matrices) {
       const position = new Float32Array(attribute.count * 3)
       for (let i = 0; i < attribute.count; i++) v.fromBufferAttribute(attribute, i).applyMatrix4(matrix).toArray(position, i * 3)
-      primitives.push({ position, node: -1 })
+      const index = object.geometry.index ? Uint32Array.from(object.geometry.index.array) : Uint32Array.from({ length: attribute.count }, (_, i) => i)
+      primitives.push({ position, index, node: -1 })
       planTriangles(plan, position, object.geometry.index?.array)
     }
   })
-  return { footprint, contacts: groundContacts(primitives, footprint), plan }
+  const coverage = planCoverage({ min: box.min.toArray(), max: box.max.toArray(), primitives })
+  return { footprint, contacts: groundContacts(primitives, footprint), plan, coverage }
 }
+
+/** One ground per placed model, whichever LOD is drawn. */
+const groundKey = (asset: Asset) => `${asset.id} ${asset.anchor} ${asset.elevation ?? 0} ${asset.lods.low.url}`
 
 type Model = {
   asset: Asset; url: string; root: Group; mixer?: AnimationMixer; size: Vector3
@@ -128,6 +136,7 @@ export class LandmarkModels implements CustomLayerInterface {
   private lastFrame = 0
   private removed = false
   private buildings!: BuildingTiles
+  private fills!: GroundFills
   private frameRequest?: number
   private replacementKey?: string
 
@@ -143,6 +152,7 @@ export class LandmarkModels implements CustomLayerInterface {
     sun.position.set(-500, 1000, 500)
     this.scene.add(sun)
     this.buildings = new BuildingTiles(map, replacementIds)
+    this.fills = new GroundFills(map, TERRAIN_SOURCE)
     const before = map.getStyle().layers.find(l => l.type === 'symbol')?.id
     map.addLayer({
       id: 'buildings-3d', type: 'fill-extrusion', source: this.buildings.sourceId, 'source-layer': 'building', minzoom: 14,
@@ -271,8 +281,8 @@ export class LandmarkModels implements CustomLayerInterface {
       // The map supplies a composed projection/view matrix, so Three's own
       // frustum extraction is unsuitable; visibility is determined geographically.
       root.traverse(object => { object.frustumCulled = false })
-      const model: Model = { asset, url, root, size: new Box3().setFromObject(root).getSize(new Vector3()),
-        ...groundOf(gltf.scene, gltf.animations), base: 0 }
+      const { coverage, ...ground } = groundOf(gltf.scene, gltf.animations)
+      const model: Model = { asset, url, root, size: new Box3().setFromObject(root).getSize(new Vector3()), ...ground, base: 0 }
       if (gltf.animations.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         model.mixer = new AnimationMixer(gltf.scene)
         gltf.animations.forEach(clip => model.mixer!.clipAction(clip).play())
@@ -281,6 +291,8 @@ export class LandmarkModels implements CustomLayerInterface {
       const old = this.models.get(asset.id)
       if (old) this.dispose(old)
       this.models.set(asset.id, model)
+      if (this.map.getTerrain())
+        void this.fills.add(groundKey(asset), { anchor: asset.anchor, elevation: asset.elevation, contacts: model.contacts, coverage }).then(this.schedule)
       this.scene.add(root)
       this.position(model)
       this.frameModel(model)
@@ -302,14 +314,16 @@ export class LandmarkModels implements CustomLayerInterface {
    * Stands a model on the terrain the way Parchment does (its `place`), as one
    * rigid body: its origin on the lowest ground under its contacts, moved
    * by its own ground's offset and the base sink, then by its elevation (see
-   * `groundModel`). The site draws the terrain unfilled. Without the terrain,
-   * or before any of it has loaded, it stands flat at its anchor.
+   * `groundModel`), over the fill `GroundFills` lays under it. Without the
+   * terrain, or before any of it has loaded, it stands flat at its anchor.
    */
   private position(model: Model) {
     const { asset } = model
     model.base = 0
     if (this.map.getTerrain()) {
       const at = (p: readonly number[]) => this.terrainAt(asset, p)
+      // Judged on the bare DEM, as the drawn ground is filled under it.
+      model.own = this.fills.own(groundKey(asset)) ?? model.own
       if (!model.own) {
         // Unloaded ground reads 0, as does the sea, so the model's ground is
         // judged for good only once the terrain has loaded.
@@ -413,6 +427,7 @@ export class LandmarkModels implements CustomLayerInterface {
     this.pending.forEach(p => p.controller.abort())
     this.models.forEach(model => this.dispose(model))
     this.buildings.dispose()
+    this.fills.remove()
     this.renderer.dispose()
   }
 }

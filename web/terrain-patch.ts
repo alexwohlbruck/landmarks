@@ -24,24 +24,26 @@ export type TileSource = (z: number, x: number, y: number) => Promise<Float32Arr
 /** The map's DEM: Mapterhorn terrarium tiles, 512 px, z15 where there is lidar. */
 const TILES = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'
 const SIZE = 512
-const MAX_ZOOM = 15, MIN_ZOOM = 10
+export const DEM_MAX_ZOOM = 15
+const MIN_ZOOM = 10
+export const demTileUrl = (z: number, x: number, y: number) => TILES.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))
 /** As tools/terrain.ts: the map's coarse grid, and the ground drawn round a model. */
 const GROUND_GRID = 7
 const SURROUND = 0.35, SURROUND_MIN = 12
 const TERRAIN_COLOUR = [0.37, 0.42, 0.31, 1]
 
-const mercator = (lng: number, lat: number): [number, number] => {
+export const mercator = (lng: number, lat: number): [number, number] => {
   const s = Math.sin((lat * Math.PI) / 180)
   return [(lng + 180) / 360, 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)]
 }
 
 /** A point in the model's frame (x east, z south, metres) on the map. */
-const toLngLat = ({ lng, lat }: Anchor, x: number, z: number): [number, number] =>
+export const toLngLat = ({ lng, lat }: Anchor, x: number, z: number): [number, number] =>
   [lng + x / (Math.cos((lat * Math.PI) / 180) * 111320), lat - z / 110574]
 
 /** Decode a terrarium tile as the map does, without the browser's colour management. */
 export const fetchTile: TileSource = async (z, x, y) => {
-  const response = await fetch(TILES.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y)))
+  const response = await fetch(demTileUrl(z, x, y))
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`terrain tile HTTP ${response.status}`)
   const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
@@ -55,7 +57,7 @@ export const fetchTile: TileSource = async (z, x, y) => {
 }
 
 /** The DEM at one zoom, read synchronously once its tiles are loaded. */
-class Dem {
+export class Dem {
   private tiles = new Map<string, Float32Array | null>()
   constructor(private source: TileSource, readonly z: number) {}
 
@@ -95,12 +97,12 @@ class Dem {
 
 /** The finest zoom with a tile at the anchor: Mapterhorn's z15 covers lidar countries only. */
 const zooms = new Map<string, Promise<number>>()
-function zoomAt(source: TileSource, anchor: Anchor): Promise<number> {
+export function zoomAt(source: TileSource, anchor: Anchor): Promise<number> {
   const [mx, my] = mercator(anchor.lng, anchor.lat)
   const key = `${Math.floor(mx * 2 ** MIN_ZOOM)}/${Math.floor(my * 2 ** MIN_ZOOM)}`
   let found = zooms.get(key)
   if (!found) zooms.set(key, found = (async () => {
-    for (let z = MAX_ZOOM; z > MIN_ZOOM; z--)
+    for (let z = DEM_MAX_ZOOM; z > MIN_ZOOM; z--)
       if (await source(z, Math.floor(mx * 2 ** z), Math.floor(my * 2 ** z))) return z
     return MIN_ZOOM
   })())
