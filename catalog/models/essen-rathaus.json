@@ -1,0 +1,136 @@
+{
+  "id": "essen-rathaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "modern",
+    "office",
+    "tower",
+    "town-hall"
+  ],
+  "description": "City hall of Essen by Theodor Seifert, opened in 1979: a 106 m office tower on a Y-shaped plan with a council wing in front, on a raised plaza.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-rathaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 55418567",
+      "url": "https://www.openstreetmap.org/way/55418567",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 238339554",
+      "url": "https://www.openstreetmap.org/way/238339554",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Rathaus Essen",
+      "url": "https://de.wikipedia.org/wiki/Rathaus_Essen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus-Essen-Abendlicht-2026-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus-Essen-Abendlicht-2026-01.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus-Essen-Abendlicht-2026-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus-Essen-Abendlicht-2026-02.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus-Essen-Schuetzenbahn-2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus-Essen-Schuetzenbahn-2021.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Rathaus Essen (49383984737)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Rathaus_Essen_(49383984737).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Rathaus Essen (49383984802)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Rathaus_Essen_(49383984802).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rathaus-Essen-2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus-Essen-2012.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Townhall-Essen-2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Townhall-Essen-2012.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Essen, Stadtkern - Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen,_Stadtkern_-_Rathaus.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rathaus Essen 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Essen_2.jpg",
+      "author": "Baseking",
+      "license": "CC BY 2.0 de"
+    },
+    {
+      "title": "Essen CityHall",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_CityHall.jpg",
+      "author": "Doco",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Essen Rathaus 2003",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Rathaus_2003.jpg",
+      "author": "Markus Baumer",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "2020-10-12 Rathaus-Essen von NW",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-10-12_Rathaus-Essen_von_NW.jpg",
+      "author": "Pentaclebreaker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Light Festival 2019, Lichter der Stadt",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Light_Festival_2019,_Lichter_der_Stadt.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/essen-rathaus.glb",
+  "source": "generators/essen-rathaus.ts"
+}
