@@ -1,0 +1,99 @@
+{
+  "id": "kiel-portalkran",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "infrastructure",
+  "tags": [
+    "industrial",
+    "crane",
+    "gantry-crane",
+    "shipyard"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-portalkran.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "2018 09 04 German Naval Yards IMG 9266",
+      "url": "https://commons.wikimedia.org/wiki/File:2018_09_04_German_Naval_Yards_IMG_9266.JPG",
+      "author": "Karl-Heinz Hochhaus",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Kiel - 20260806 - 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_-_20260806_-_01.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "HDW Kran",
+      "url": "https://commons.wikimedia.org/wiki/File:HDW_Kran.jpg",
+      "author": "Isderion",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Matthias Suessen Kiel-6726",
+      "url": "https://commons.wikimedia.org/wiki/File:Matthias_Suessen_Kiel-6726.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wahrzeichen (43710432562)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wahrzeichen_(43710432562).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "2018-05-26 - ThyssenKrupp Kräne Kiel",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-05-26_-_ThyssenKrupp_Kräne_Kiel.jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "HDW Kiel Westansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:HDW_Kiel_Westansicht.jpg",
+      "author": "Sechmet",
+      "license": "CC-BY-2.5"
+    },
+    {
+      "title": "Kiel HWDW IMG 3691",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_HWDW_IMG_3691.JPG",
+      "author": "Bjoertvedt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Montage Portalkran für das neue Trockendock der Howaldtswerke Deutsche Werft AG (HDW) (Kiel 66.455)",
+      "url": "https://commons.wikimedia.org/wiki/File:Montage_Portalkran_für_das_neue_Trockendock_der_Howaldtswerke_Deutsche_Werft_AG_(HDW)_(Kiel_66.455).jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "German Naval Yards Kiel",
+      "url": "https://de.wikipedia.org/wiki/German_Naval_Yards_Kiel",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-portalkran.glb",
+  "source": "generators/kiel-portalkran.ts"
+}
