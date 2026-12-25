@@ -1,0 +1,110 @@
+{
+  "id": "kiel-schloss",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "castle",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-schloss.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 28081257",
+      "url": "https://www.openstreetmap.org/way/28081257",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Kiel schloss IMG 3746",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_schloss_IMG_3746.JPG",
+      "author": "Bjoertvedt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Castillo de Kiel, Alemania, 2019-09-10, DD 28",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Kiel,_Alemania,_2019-09-10,_DD_28.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Castillo de Kiel, Alemania, 2019-09-10, DD 23-27 PAN",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Kiel,_Alemania,_2019-09-10,_DD_23-27_PAN.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rantzaubau-msu-2023-0I9A--5785",
+      "url": "https://commons.wikimedia.org/wiki/File:Rantzaubau-msu-2023-0I9A--5785.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rantzaubau (Kiel)-msu-2020-9-9053",
+      "url": "https://commons.wikimedia.org/wiki/File:Rantzaubau_%28Kiel%29-msu-2020-9-9053.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kieler Schloss - Rantzaubau Freitreppe (29918695091)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kieler_Schloss_-_Rantzaubau_Freitreppe_%2829918695091%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Kieler Schloss - Rantzaubau (06) (29888176572)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kieler_Schloss_-_Rantzaubau_%2806%29_%2829888176572%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Kieler Schloss - Rantzaubau 1 (16711346372)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kieler_Schloss_-_Rantzaubau_1_%2816711346372%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Kieler Schloss - Rantzaubau (09) (29913655842)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kieler_Schloss_-_Rantzaubau_%2809%29_%2829913655842%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Rantzaubau (38415636985)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rantzaubau_%2838415636985%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Burgstrasse 3-5 Kiel Schlosshof",
+      "url": "https://commons.wikimedia.org/wiki/File:Burgstrasse_3-5_Kiel_Schlosshof.jpg",
+      "author": "Siegbert Brey",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-schloss.glb",
+  "source": "generators/kiel-schloss.ts"
+}
