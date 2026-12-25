@@ -1,0 +1,22 @@
+{
+  "id": "neubrandenburg-stadtmauer-suedwest",
+  "name": "Stadtmauer, Stargarder Tor to Treptower Tor",
+  "model": "neubrandenburg-stadtmauer-suedwest",
+  "place": "neubrandenburg",
+  "lng": 13.2581,
+  "lat": 53.555552,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/39810152",
+    "way/270805918",
+    "way/471118455",
+    "way/463732843",
+    "way/463732844",
+    "way/39810445",
+    "way/270805912",
+    "way/463732842",
+    "way/463732841"
+  ]
+}

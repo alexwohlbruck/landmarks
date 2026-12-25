@@ -1,0 +1,191 @@
+{
+  "id": "neubrandenburg-marienkirche",
+  "file": "models/neubrandenburg-marienkirche.glb",
+  "detail": "models/neubrandenburg-marienkirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-marienkirche.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "A brick Gothic hall church in Neubrandenburg, now a concert hall, with a traceried east gable and a 90 m west tower.",
+  "tags": [
+    "historic",
+    "medieval",
+    "church",
+    "concert-hall",
+    "brick-gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "19 Neubrandenburg 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_001.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_002.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 003.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_003.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20030708270DR Neubrandenburg Marienkirche Konzerthalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20030708270DR_Neubrandenburg_Marienkirche_Konzerthalle.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Konzertkirche Neubrandenburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzertkirche_Neubrandenburg.jpg",
+      "author": "Wikinette",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Marienkirche 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_3.jpg",
+      "author": "Jörg Fuhrmann (Intermerker)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Marienkirche bei nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_bei_nacht.jpg",
+      "author": "A.Kuhfeldt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Marienkirche in Neubrandenburg 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_in_Neubrandenburg_1.jpg",
+      "author": "Claus-Joachim Dickow",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Marienkirche in Neubrandenburg 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_in_Neubrandenburg_2.jpg",
+      "author": "Claus-Joachim Dickow",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Marienkirche Neubrandenburg1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_Neubrandenburg1.jpg",
+      "author": "Jacob Köhler",
+      "license": "CC-BY-SA-2.0-DE"
+    },
+    {
+      "title": "NB-St-Marien-Kirche-11-IV-2007-087.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-St-Marien-Kirche-11-IV-2007-087.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-St-Marien-Kirche-11-IV-2007-089.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-St-Marien-Kirche-11-IV-2007-089.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-St-Marien-Kirche-11-IV-2007-105.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-St-Marien-Kirche-11-IV-2007-105.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-St-Marien-Kirche-11-IV-2007-138.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-St-Marien-Kirche-11-IV-2007-138.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-St-Marien-Kirche-11-IV-2007-091.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-St-Marien-Kirche-11-IV-2007-091.jpg",
+      "author": "Botaurus stellaris",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "NB-St-Marien-Kirche-11-IV-2007-092.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-St-Marien-Kirche-11-IV-2007-092.jpg",
+      "author": "Botaurus stellaris",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "NB-St-Marien-Kirche-11-IV-2007-094.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-St-Marien-Kirche-11-IV-2007-094.jpg",
+      "author": "Botaurus stellaris",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "NB-St-Marien-Kirche-11-IV-2007-099.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-St-Marien-Kirche-11-IV-2007-099.jpg",
+      "author": "Botaurus stellaris",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Neubrandenburg Marienkirche Ostgiebel.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Marienkirche_Ostgiebel.JPG",
+      "author": "Anaconda74",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neubrandenburg Marienkirche.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Marienkirche.JPG",
+      "author": "Anaconda74",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neubrandenburg Konzertkirche St. Marien.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Konzertkirche_St._Marien.jpg",
+      "author": "Cosal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg, die Konzertkirche St. Marien.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_die_Konzertkirche_St._Marien.jpg",
+      "author": "Dguendel",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Neubrandenburg, Kirche St. Marien.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Kirche_St._Marien.jpg",
+      "author": "Dguendel",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "OpenStreetMap way 23559521",
+      "url": "https://www.openstreetmap.org/way/23559521",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Marienkirche (Neubrandenburg)",
+      "url": "https://de.wikipedia.org/wiki/Marienkirche_(Neubrandenburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "neubrandenburg-marienkirche",
+  "name": "Marienkirche",
+  "model": "neubrandenburg-marienkirche",
+  "place": "neubrandenburg",
+  "lng": 13.260441,
+  "lat": 53.555702,
+  "bearing": -9,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23559521"
+  ],
+  "wikidata": "Q880162"
+}

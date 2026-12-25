@@ -1,0 +1,14 @@
+{
+  "id": "neubrandenburg-zingel",
+  "name": "Zingel",
+  "model": "neubrandenburg-zingel",
+  "place": "neubrandenburg",
+  "lng": 13.266100461,
+  "lat": 53.559191474,
+  "bearing": 61,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/110658109"
+  ]
+}

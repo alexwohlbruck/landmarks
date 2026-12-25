@@ -1,0 +1,15 @@
+{
+  "id": "neubrandenburg-st-josef-st-lukas",
+  "name": "St. Josef – St. Lukas",
+  "model": "neubrandenburg-st-josef-st-lukas",
+  "place": "neubrandenburg",
+  "lng": 13.275375,
+  "lat": 53.554276,
+  "bearing": 0.6,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/95781020"
+  ],
+  "wikidata": "Q2319644"
+}

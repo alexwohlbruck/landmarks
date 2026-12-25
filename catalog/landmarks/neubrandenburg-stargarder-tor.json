@@ -1,0 +1,21 @@
+{
+  "id": "neubrandenburg-stargarder-tor",
+  "name": "Stargarder Tor",
+  "model": "neubrandenburg-stargarder-tor",
+  "place": "neubrandenburg",
+  "lng": 13.26132,
+  "lat": 53.55397,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/265815064",
+    "way/39810649",
+    "way/265815063",
+    "way/265815065",
+    "way/265815067",
+    "way/495251308",
+    "way/495251309"
+  ],
+  "wikidata": "Q1563304"
+}

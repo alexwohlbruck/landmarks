@@ -1,0 +1,83 @@
+{
+  "id": "neubrandenburg-stadtmauer-suedwest",
+  "file": "models/neubrandenburg-stadtmauer-suedwest.glb",
+  "detail": "models/neubrandenburg-stadtmauer-suedwest.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-stadtmauer-suedwest.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The south-western stretch of Neubrandenburg's medieval fieldstone town wall, with three half-timbered Wiekhäuser and a half-round brick Wieke between the Stargarder Tor and the Treptower Tor.",
+  "tags": [
+    "historic",
+    "medieval",
+    "city-wall",
+    "half-timbered"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "19 Neubrandenburg 034",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_034.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 035",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_035.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NB-Stadtmauer-und-Wiekhaus-02-06-2008-022",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Stadtmauer-und-Wiekhaus-02-06-2008-022.JPG",
+      "author": "Botaurus-stellaris",
+      "license": "Public domain"
+    },
+    {
+      "title": "Neubrandenburg, Wiekhaus 2022-09-09",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Wiekhaus_2022-09-09.jpg",
+      "author": "Botaurus-stellaris",
+      "license": "Public domain"
+    },
+    {
+      "title": "Neubrandenburg - Friedländer Tor - 20200808184628",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_-_Friedl%C3%A4nder_Tor_-_20200808184628.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "19 Neubrandenburg 027",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_027.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

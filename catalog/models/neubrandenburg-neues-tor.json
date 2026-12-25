@@ -1,0 +1,82 @@
+{
+  "id": "neubrandenburg-neues-tor",
+  "file": "models/neubrandenburg-neues-tor.glb",
+  "detail": "models/neubrandenburg-neues-tor.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-neues-tor.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "A medieval brick Gothic town gate in Neubrandenburg, with two stepped gables and a row of eight figures of women with raised arms on the town side.",
+  "tags": [
+    "historic",
+    "medieval",
+    "city-gate",
+    "brick-gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "NB-Neues-Tor-26-VIII-2007-46.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Neues-Tor-26-VIII-2007-46.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Neues Tor Neubrandenburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Tor_Neubrandenburg.jpg",
+      "author": "Jörg Fuhrmann",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg, Neues Tor (Detail).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Neues_Tor_(Detail).jpg",
+      "author": "Dguendel",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Neubrandenburg, Stadtmauer und Neues Tor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Stadtmauer_und_Neues_Tor.jpg",
+      "author": "Dguendel",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_011.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_012.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Neubrandenburg Neues Tor 1912.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Neues_Tor_1912.jpg",
+      "author": "Sigurd Curman",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

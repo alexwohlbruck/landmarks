@@ -1,0 +1,105 @@
+{
+  "id": "neubrandenburg-haus-der-kultur-und-bildung",
+  "file": "models/neubrandenburg-haus-der-kultur-und-bildung.glb",
+  "detail": "models/neubrandenburg-haus-der-kultur-und-bildung.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-haus-der-kultur-und-bildung.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Neubrandenburg's cultural centre of 1965 on the market square, a 55 m high-rise with a white concrete lattice on its west face joined to a low glazed foyer and hall, rebuilt in the 2010s with a large flat canopy on five slender columns.",
+  "tags": [
+    "modernist",
+    "high-rise",
+    "cultural-centre"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Haus der Kultur und Bildung Neubrandenburg©Dorfmüller Klier.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Haus_der_Kultur_und_Bildung_Neubrandenburg%C2%A9Dorfm%C3%BCller_Klier.jpg",
+      "author": "Dorfmüller Klier",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg Kulturfinger.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Kulturfinger.JPG",
+      "author": "Anaconda74",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neubrandenburg-kulturfinger.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg-kulturfinger.jpg",
+      "author": "Mboesch",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg-marktplatz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg-marktplatz.jpg",
+      "author": "Mboesch",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg Marktplatz panorama 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Marktplatz_panorama_2016.jpg",
+      "author": "Sören from Neustadt-Glewe, Deutschland",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Neubrandenburg HKB-Turm Sanierung 2012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_HKB-Turm_Sanierung_2012.jpg",
+      "author": "LasseG",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "20030708250DR Neubrandenburg Hochhaus der Kultur und Bildung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20030708250DR_Neubrandenburg_Hochhaus_der_Kultur_und_Bildung.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-N0912-0301, Neubrandenburg, Haus der Kultur und Bildung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-N0912-0301%2C_Neubrandenburg%2C_Haus_der_Kultur_und_Bildung.jpg",
+      "author": "Bundesarchiv / Horst Sturm",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-N0417-0029, Neubrandenburg, Hotel \"Vier Tore\", Haus der Kultur und Bildung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-N0417-0029%2C_Neubrandenburg%2C_Hotel_%22Vier_Tore%22%2C_Haus_der_Kultur_und_Bildung.jpg",
+      "author": "Bundesarchiv / Benno Bartocha",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1982-0623-019, Neubrandenburg, Innenstadt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1982-0623-019%2C_Neubrandenburg%2C_Innenstadt.jpg",
+      "author": "Bundesarchiv / Benno Bartocha",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-G1230-0004-001, Neubrandenburg, Haus der Kultur und Bildung, Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-G1230-0004-001%2C_Neubrandenburg%2C_Haus_der_Kultur_und_Bildung%2C_Nacht.jpg",
+      "author": "Bundesarchiv / Thomas Lehmann",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

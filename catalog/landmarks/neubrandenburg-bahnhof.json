@@ -1,0 +1,16 @@
+{
+  "id": "neubrandenburg-bahnhof",
+  "name": "Bahnhof Neubrandenburg",
+  "model": "neubrandenburg-bahnhof",
+  "place": "neubrandenburg",
+  "wikidata": "Q11790757",
+  "lng": 13.261543,
+  "lat": 53.561524,
+  "bearing": 10.95,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/28925249",
+    "way/155067855"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "neubrandenburg-bahnhof",
+  "file": "models/neubrandenburg-bahnhof.glb",
+  "detail": "models/neubrandenburg-bahnhof.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-bahnhof.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Neubrandenburg's station building, a plastered two-storey block under a steep dark tiled roof with a hipped cross wing, ringed by single-storey blocks with brick-red pilasters, cornices and window surrounds.",
+  "tags": [
+    "historic",
+    "railway-station"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "NB-Hauptbahnhof 2024-03-02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Hauptbahnhof_2024-03-02.jpg",
+      "author": "Botaurus-stellaris",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Bahnhof Neubrandenburg station building 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Neubrandenburg_station_building_2013.jpg",
+      "author": "Torsten Maue",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "BfNeubrandenburgÜberblick.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BfNeubrandenburg%C3%9Cberblick.jpg",
+      "author": "Global Fish",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "NB-Hauptbahnhof-01-06-2008-87a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Hauptbahnhof-01-06-2008-87a.jpg",
+      "author": "Botaurus stellaris",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap ways 28925249, 155067855",
+      "url": "https://www.openstreetmap.org/way/28925249",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

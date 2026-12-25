@@ -1,0 +1,13 @@
+{
+  "id": "neubrandenburg-behmshoehe",
+  "name": "Aussichtsturm Behmshöhe",
+  "model": "neubrandenburg-behmshoehe",
+  "place": "neubrandenburg",
+  "lng": 13.2433963,
+  "lat": 53.5280216,
+  "bearing": 260,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "wikidata": "Q780349"
+}
