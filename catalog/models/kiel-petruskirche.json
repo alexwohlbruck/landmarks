@@ -1,0 +1,117 @@
+{
+  "id": "kiel-petruskirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "art-nouveau",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-petruskirche.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 135854582 and building parts",
+      "url": "https://www.openstreetmap.org/way/135854582",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Petruskirche-Wik-2024-msu-2530",
+      "url": "https://commons.wikimedia.org/wiki/File:Petruskirche-Wik-2024-msu-2530.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Iglesia de San Pedro, Kiel, Alemania, 2019-09-10, DD 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro%2C_Kiel%2C_Alemania%2C_2019-09-10%2C_DD_02.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Petruskirche Kiel Wik Rueckansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Petruskirche_Kiel_Wik_Rueckansicht.JPG",
+      "author": "KarleHorn",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Petruskirche Kiel 03 (16738521832)",
+      "url": "https://commons.wikimedia.org/wiki/File:Petruskirche_Kiel_03_%2816738521832%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Petruskirche Kiel 05 (16739645345)",
+      "url": "https://commons.wikimedia.org/wiki/File:Petruskirche_Kiel_05_%2816739645345%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Petruskirche Kiel 06 (16739672825)",
+      "url": "https://commons.wikimedia.org/wiki/File:Petruskirche_Kiel_06_%2816739672825%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Petruskirche Kiel 09 (16117453714)",
+      "url": "https://commons.wikimedia.org/wiki/File:Petruskirche_Kiel_09_%2816117453714%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Petruskirche Kiel 11 (16739852155)",
+      "url": "https://commons.wikimedia.org/wiki/File:Petruskirche_Kiel_11_%2816739852155%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Petruskirche Kiel 15 (16739510725)",
+      "url": "https://commons.wikimedia.org/wiki/File:Petruskirche_Kiel_15_%2816739510725%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Church, Kiel (LRM 20200405 143328)",
+      "url": "https://commons.wikimedia.org/wiki/File:Church%2C_Kiel_%28LRM_20200405_143328%29.jpg",
+      "author": "Matti Blume",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Petrus kirche grundriss",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrus_kirche_grundriss.jpg",
+      "author": "Rainer Matthias Engel",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Matthias Suessen -5399",
+      "url": "https://commons.wikimedia.org/wiki/File:Matthias_Suessen_-5399.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-petruskirche.glb",
+  "source": "generators/kiel-petruskirche.ts"
+}
