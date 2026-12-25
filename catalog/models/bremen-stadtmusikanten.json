@@ -1,0 +1,93 @@
+{
+  "id": "bremen-stadtmusikanten",
+  "file": "models/bremen-stadtmusikanten.glb",
+  "source": "generators/bremen-stadtmusikanten.ts",
+  "detail": "models/bremen-stadtmusikanten.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "statue",
+    "bronze",
+    "fairy-tale"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bronze sculpture by Gerhard Marcks from 1953, showing the donkey, dog, cat and rooster of the Grimms' tale standing on one another beside Bremen's town hall.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bremen-1600-Bremer Stadtmusikanten dreifach-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1600-Bremer_Stadtmusikanten_dreifach-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Statue Bremer Stadtmusikanten 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Statue_Bremer_Stadtmusikanten_01.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Statue Bremer Stadtmusikanten 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Statue_Bremer_Stadtmusikanten_02.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Statue Bremer Stadtmusikanten 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Statue_Bremer_Stadtmusikanten_03.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Stadtmusikanten. Bremen. IMG 6900WI.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Stadtmusikanten._Bremen._IMG_6900WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Czterej Muzykanci 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Czterej_Muzykanci_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Czterej Muzykanci 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Czterej_Muzykanci_2.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Bremer Stadtmusikanten -- 2021 -- 6358.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Bremer_Stadtmusikanten_--_2021_--_6358.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Bremer Stadtmusikanten -- 2021 -- 6369.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Bremer_Stadtmusikanten_--_2021_--_6369.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "bremen-schuetting",
+  "file": "models/bremen-schuetting.glb",
+  "source": "generators/bremen-schuetting.ts",
+  "detail": "models/bremen-schuetting.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "guildhall",
+    "renaissance",
+    "chamber-of-commerce"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Renaissance merchants' guildhall of 1537-1538 on Bremen's market square, now the Chamber of Commerce, with a gilded sandstone front, two different gables and a double flight of steps.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "\"Schütting\" am Markt 13, Sitz der Handelskammer Bremen (2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Schütting%22_am_Markt_13,_Sitz_der_Handelskammer_Bremen_(2023).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Schutting 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Schutting_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Schutting 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Schutting_2.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Schutting 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Schutting_3.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "House on Marktplatz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:House_on_Marktplatz.jpg",
+      "author": "AlexdeMad",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1760-Schuetting-Giebel-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1760-Schuetting-Giebel-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1720-Schuetting-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1720-Schuetting-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1730-Schuetting-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1730-Schuetting-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1740-Schuetting-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1740-Schuetting-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen aerial view 10.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_aerial_view_10.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Bremen Markt Westseite 903.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Markt_Westseite_903.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Der Schütting.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Der_Schütting.jpg",
+      "author": "Wilhelmine Wulff",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen - panoramio (19).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_-_panoramio_(19).jpg",
+      "author": "AwOiSoAk KaOsIoWa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Schuetting.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Schuetting.jpg",
+      "author": "Thomlange",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen 1734 Schütting.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_1734_Schütting.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Bremen Markt Südseite914.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Markt_Südseite914.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1750-Schuetting-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1750-Schuetting-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

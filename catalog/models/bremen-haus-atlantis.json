@@ -1,0 +1,117 @@
+{
+  "id": "bremen-haus-atlantis",
+  "file": "models/bremen-haus-atlantis.glb",
+  "source": "generators/bremen-haus-atlantis.ts",
+  "detail": "models/bremen-haus-atlantis.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "expressionism",
+    "brick",
+    "boettcherstrasse"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bernhard Hoetger's house of 1931 in Böttcherstraße, Bremen, with a glass-vaulted hall and a glazed stair tower; Ewald Mataré's brick sun and lanterns of the 1960s cover its street wall.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Boettcherstrasse01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstrasse01.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Boettcherstrasse06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstrasse06.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Boettcherstrasse06a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstrasse06a.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Boettcherstrasse07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstrasse07.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "HB Böttcherstraße Atlantis 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HB_Böttcherstraße_Atlantis_1.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HB Böttcherstraße Atlantis 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HB_Böttcherstraße_Atlantis_2.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Northern wall of Atlantis House (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Northern_wall_of_Atlantis_House_(1).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Haus Atlantis, Fassade Böttcherstraße LfD1498.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Haus_Atlantis,_Fassade_Böttcherstraße_LfD1498.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Böttcherstraße, das Restaurant \"L´Oliva\".JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Böttcherstraße,_das_Restaurant_%22L´Oliva%22.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Corner of Atlantis House at intersection of Martinistraße and Böttcherstraße in Bremen (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Corner_of_Atlantis_House_at_intersection_of_Martinistraße_and_Böttcherstraße_in_Bremen_(1).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Martini & Neanderhaus LfD0875.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Martini_&_Neanderhaus_LfD0875.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of Böttcherstraße in Bremen (01).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Böttcherstraße_in_Bremen_(01).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

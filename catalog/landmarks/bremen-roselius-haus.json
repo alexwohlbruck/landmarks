@@ -1,0 +1,15 @@
+{
+  "id": "bremen-roselius-haus",
+  "name": "Ludwig-Roselius-Haus",
+  "model": "bremen-roselius-haus",
+  "place": "bremen",
+  "lng": 8.8058495,
+  "lat": 53.0750234,
+  "bearing": 74.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/164333542"
+  ],
+  "wikidata": "Q1954717"
+}

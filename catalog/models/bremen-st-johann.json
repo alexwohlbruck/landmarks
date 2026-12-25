@@ -1,0 +1,147 @@
+{
+  "id": "bremen-st-johann",
+  "file": "models/bremen-st-johann.glb",
+  "source": "generators/bremen-st-johann.ts",
+  "detail": "models/bremen-st-johann.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Gothic brick hall church of the Franciscans in the Schnoor quarter of Bremen, without a tower, with three tiers of paired blind niches on its west gable and a copper ridge turret.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "1080526 HB St. Johann Westgiebel nah.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080526_HB_St._Johann_Westgiebel_nah.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1080518 St. Johann Westgiebel v SW.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080518_St._Johann_Westgiebel_v_SW.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1080522 St. Johann, Schiff S v W.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080522_St._Johann,_Schiff_S_v_W.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1080527 St. Johann, Schiff O v N.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080527_St._Johann,_Schiff_O_v_N.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1080532 St. Johann, Chor v NO.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080532_St._Johann,_Chor_v_NO.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1080533 St. Johann,gesamt v ONO.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080533_St._Johann,gesamt_v_ONO.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1080546 St. Johann, Chor v SO.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080546_St._Johann,_Chor_v_SO.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1080557 St. Johann, Schiff S v SW.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080557_St._Johann,_Schiff_S_v_SW.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1080559 HB Johannes Chor v SW.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:1080559_HB_Johannes_Chor_v_SW.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen St. Johann 2020-04-08(097.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_St._Johann_2020-04-08(097.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen St. Johann 2020-04-08(099).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_St._Johann_2020-04-08(099).jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St-Johann HB Giebeldreieck.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St-Johann_HB_Giebeldreieck.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St-Johann HB2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St-Johann_HB2.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Probsteikirche St. Johann Bremen stitched 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Probsteikirche_St._Johann_Bremen_stitched_2009.jpg",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen St Johann NW Klostertorstr 2802 201409.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_St_Johann_NW_Klostertorstr_2802_201409.jpg",
+      "author": "Karlunun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St Johann Schnoor 20151230.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Johann_Schnoor_20151230.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Johann (Bremen) 2025-10-msu--7853.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Johann_(Bremen)_2025-10-msu--7853.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

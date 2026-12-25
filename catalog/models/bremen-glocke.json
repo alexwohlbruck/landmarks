@@ -1,0 +1,106 @@
+{
+  "id": "bremen-glocke",
+  "file": "models/bremen-glocke.glb",
+  "source": "generators/bremen-glocke.ts",
+  "detail": "models/bremen-glocke.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "brick-expressionism",
+    "art-deco",
+    "stepped-gable"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bremen's concert house beside the cathedral, built in dark brick by Walter Görig in 1926-1928, with a stepped street gable lined with sandstone figures and green copper roofs.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DieGlocke-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DieGlocke-01.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "DieGlocke-01a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DieGlocke-01a.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Die Glocke am Abend.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Glocke_am_Abend.JPG",
+      "author": "Artstory2014",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Die Glocke, Bremen-blaue-Stunde-2024-msu-8243-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Glocke,_Bremen-blaue-Stunde-2024-msu-8243-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Achteckturm der Glocke.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Achteckturm_der_Glocke.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grasmarkt Dom Bürgerschaft Glocke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grasmarkt_Dom_B%C3%BCrgerschaft_Glocke.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremer Glocke bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Glocke_bei_Nacht.jpg",
+      "author": "CinemanHB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Infotafel - Glocke.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Infotafel_-_Glocke.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Übertragungswagen (DLF, DKultur) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Cbertragungswagen_(DLF,_DKultur)_01.jpg",
+      "author": "Jocian",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremer Dom östl Hauptschiff+Vierung v SW.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_%C3%B6stl_Hauptschiff%2BVierung_v_SW.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

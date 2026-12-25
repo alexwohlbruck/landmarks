@@ -1,0 +1,15 @@
+{
+  "id": "bremen-universum",
+  "name": "Universum Bremen",
+  "model": "bremen-universum",
+  "place": "bremen",
+  "wikidata": "Q882811",
+  "lng": 8.844939,
+  "lat": 53.1067,
+  "bearing": 335,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/4672739"
+  ]
+}

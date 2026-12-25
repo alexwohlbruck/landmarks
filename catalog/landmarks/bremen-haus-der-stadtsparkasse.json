@@ -1,0 +1,15 @@
+{
+  "id": "bremen-haus-der-stadtsparkasse",
+  "name": "Haus der Stadtsparkasse",
+  "model": "bremen-haus-der-stadtsparkasse",
+  "place": "bremen",
+  "wikidata": "Q1590814",
+  "lng": 8.80646,
+  "lat": 53.07595,
+  "bearing": 323.1,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/163740905"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bremen-weser-tower",
+  "name": "Weser Tower",
+  "model": "bremen-weser-tower",
+  "place": "bremen",
+  "lng": 8.78857,
+  "lat": 53.082422,
+  "bearing": 4.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/67446691"
+  ],
+  "wikidata": "Q1717080"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bremen-muehle-am-wall",
+  "name": "Mühle am Wall",
+  "model": "bremen-muehle-am-wall",
+  "place": "bremen",
+  "wikidata": "Q1609640",
+  "lng": 8.80691,
+  "lat": 53.08017,
+  "bearing": 62,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/219407036",
+    "way/163487104",
+    "way/245331180",
+    "way/111505745"
+  ]
+}

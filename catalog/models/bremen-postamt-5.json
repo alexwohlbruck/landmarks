@@ -1,0 +1,88 @@
+{
+  "id": "bremen-postamt-5",
+  "file": "models/bremen-postamt-5.glb",
+  "source": "generators/bremen-postamt-5.ts",
+  "detail": "models/bremen-postamt-5.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "post-office",
+    "brick",
+    "reform-architecture",
+    "1920s"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bremen's former main post office of 1923 to 1926 by Rudolf Jacobs, a long dark brick block with a hipped roof, oval lights under the eaves and a carved coat of arms, extended towards the tracks in striped brick in the late 1980s.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Ehemaliges Hauptpostamt 5 in Bremen, Bahnhofsplatz 20.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Hauptpostamt_5_in_Bremen,_Bahnhofsplatz_20.jpg",
+      "author": "XenonX3",
+      "license": "CC0"
+    },
+    {
+      "title": "Post bremen 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Post_bremen_2.jpg",
+      "author": "Tarawneh",
+      "license": "Public domain"
+    },
+    {
+      "title": "Post-Bremen-1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Post-Bremen-1.JPG",
+      "author": "Florean Fortescue",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Post-Bremen-2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Post-Bremen-2.JPG",
+      "author": "Florean Fortescue",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Post-Bremen-3.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Post-Bremen-3.JPG",
+      "author": "Florean Fortescue",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Postamt 5 - Wappen mit Schildträgern (2013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Postamt_5_-_Wappen_mit_Schildtr%C3%A4gern_(2013).jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ehem. Paketzentrum beim Hauptbahnhof Bremen (2022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ehem._Paketzentrum_beim_Hauptbahnhof_Bremen_(2022).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

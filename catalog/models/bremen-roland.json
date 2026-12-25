@@ -1,0 +1,105 @@
+{
+  "id": "bremen-roland",
+  "file": "models/bremen-roland.glb",
+  "source": "generators/bremen-roland.ts",
+  "detail": "models/bremen-roland.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "statue",
+    "medieval",
+    "world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Limestone statue of the knight Roland from 1404 on Bremen's market square, 5.47 m tall under a Gothic canopy, with a sword and a shield bearing the double-headed eagle.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Altstadt bremen 2019-04-19 (8).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt_bremen_2019-04-19_(8).jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1290-Roland-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1290-Roland-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1310-Roland-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1310-Roland-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1330-Roland-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1330-Roland-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1370-Roland-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1370-Roland-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1380-Roland-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1380-Roland-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Roland -- 2021 -- 6381.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Roland_--_2021_--_6381.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen - panoramio (29).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_-_panoramio_(29).jpg",
+      "author": "AwOiSoAk KaOsIoWa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremer Roland 2026-02-01 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Roland_2026-02-01_02.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Roland in Bremen 04.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Roland_in_Bremen_04.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen 9233.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_9233.jpg",
+      "author": "T meltzer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

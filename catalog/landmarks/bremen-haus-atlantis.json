@@ -1,0 +1,16 @@
+{
+  "id": "bremen-haus-atlantis",
+  "name": "Haus Atlantis",
+  "model": "bremen-haus-atlantis",
+  "place": "bremen",
+  "lng": 8.8054009,
+  "lat": 53.0747485,
+  "bearing": 142.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/164333535",
+    "way/164333534"
+  ],
+  "wikidata": "Q1589900"
+}

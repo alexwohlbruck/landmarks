@@ -1,0 +1,15 @@
+{
+  "id": "bremen-roland",
+  "name": "Roland",
+  "model": "bremen-roland",
+  "place": "bremen",
+  "wikidata": "Q19665",
+  "lng": 8.807326,
+  "lat": 53.075906,
+  "bearing": 291,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/111389011"
+  ]
+}

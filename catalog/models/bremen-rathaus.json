@@ -1,0 +1,220 @@
+{
+  "id": "bremen-rathaus",
+  "file": "models/bremen-rathaus.glb",
+  "source": "generators/bremen-rathaus.ts",
+  "detail": "models/bremen-rathaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "gothic",
+    "renaissance",
+    "world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bremen's town hall: a brick Gothic hall of 1405-1410 with a Weser Renaissance front of 1608-1612 over an arcade of eleven arches, and the New Town Hall by Gabriel von Seidl (1909-1913) behind it.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rathaus Bremen-msu-2021-8714-3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Bremen-msu-2021-8714-3.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Bremen-2026-09-msu-7810.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Bremen-2026-09-msu-7810.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Rathaus 2021.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Rathaus_2021.jpg",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Rathaus 2026-02-01 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Rathaus_2026-02-01_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Rathausfassade Güldenkammer.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausfassade_G%C3%BCldenkammer.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen rathaus arkaden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_rathaus_arkaden.jpg",
+      "author": "Wickler",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rathaus Bremen - Nacht (2026-07-03).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Bremen_-_Nacht_(2026-07-03).jpg",
+      "author": "Sneeuwvlakte",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Rathaus 2026-02-01 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Rathaus_2026-02-01_02.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Bremen, die Westseite des Rathauses.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_die_Westseite_des_Rathauses.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremen Rathaus Portal Seite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Rathaus_Portal_Seite.jpg",
+      "author": "VIEX - Ernest Niedermann",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Bremer Rathaus 2026-02-01 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Rathaus_2026-02-01_08.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Bremer Rathaus von der Seite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Rathaus_von_der_Seite.jpg",
+      "author": "Yannik Gärtner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-1590-Rathaus-West-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1590-Rathaus-West-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Rathaus mit neuem Dach.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Rathaus_mit_neuem_Dach.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen-Mitte, the northwest side of the town hall.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-Mitte,_the_northwest_side_of_the_town_hall.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Bremer Rathaus Nordwestfassaden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Rathaus_Nordwestfassaden.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Neues Rathaus v S 20170305rb.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Neues_Rathaus_v_S_20170305rb.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Neues Rathaus SW.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Neues_Rathaus_SW.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen-1460-Rathaus alt und neu-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-1460-Rathaus_alt_und_neu-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grasmarkt Altes + Neues Rathaus71.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grasmarkt_Altes_%2B_Neues_Rathaus71.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Rathaus 2026-02-01 15.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Rathaus_2026-02-01_15.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Neues Rathaus - Domshof Fassade (01).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_-_Domshof_Fassade_(01).jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Neues Rathaus von O751.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Neues_Rathaus_von_O751.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domstufen, Neues & Altes Rathaus.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Domstufen,_Neues_%26_Altes_Rathaus.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Neues Rathaus Nordostseite von N755.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Neues_Rathaus_Nordostseite_von_N755.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Rathaus - Nordseite jh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_-_Nordseite_jh.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Rathaus - Senatserker Nordseite jh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_-_Senatserker_Nordseite_jh.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Rathaus - Landesbank LfD0066,T003.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_-_Landesbank_LfD0066,T003.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Rathaus Markt Bürgerschaft Uns.Lb.Frauen 2025b.png",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Rathaus_Markt_B%C3%BCrgerschaft_Uns.Lb.Frauen_2025b.png",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}
