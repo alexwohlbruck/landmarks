@@ -1,0 +1,16 @@
+{
+  "id": "kiel-prinz-heinrich-bruecke",
+  "name": "Prinz-Heinrich-Brücke",
+  "model": "kiel-prinz-heinrich-bruecke",
+  "place": "kiel",
+  "lng": 10.121594,
+  "lat": 54.368808,
+  "bearing": 13.87,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q101948494",
+  "replaces": [
+    "way/246393006",
+    "relation/14959990"
+  ]
+}
