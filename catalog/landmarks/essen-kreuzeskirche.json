@@ -1,0 +1,24 @@
+{
+  "id": "essen-kreuzeskirche",
+  "name": "Kreuzeskirche",
+  "model": "essen-kreuzeskirche",
+  "place": "essen",
+  "lng": 7.011137,
+  "lat": 51.459503,
+  "bearing": 43.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1788260",
+  "replaces": [
+    "way/51254929",
+    "way/314995508",
+    "way/314995509",
+    "way/314995510",
+    "way/520026758",
+    "way/520026759",
+    "way/520026760",
+    "way/520026761",
+    "way/520026762",
+    "way/520026763"
+  ]
+}
