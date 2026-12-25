@@ -1,0 +1,20 @@
+{
+  "id": "essen-marktkirche",
+  "name": "Marktkirche",
+  "model": "essen-marktkirche",
+  "place": "essen",
+  "lng": 7.012414,
+  "lat": 51.457301,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1901066",
+  "replaces": [
+    "relation/22787345",
+    "way/337205264",
+    "way/337205265",
+    "way/337205266",
+    "way/337205267",
+    "way/337205277"
+  ]
+}
