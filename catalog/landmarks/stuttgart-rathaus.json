@@ -1,0 +1,19 @@
+{
+  "id": "stuttgart-rathaus",
+  "name": "Rathaus Stuttgart",
+  "model": "stuttgart-rathaus",
+  "place": "stuttgart",
+  "lng": 9.177882,
+  "lat": 48.7748019,
+  "bearing": 47,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1360830",
+  "replaces": [
+    "relation/365948",
+    "way/1227522678",
+    "way/1230790520",
+    "way/244207155",
+    "way/327025109"
+  ]
+}

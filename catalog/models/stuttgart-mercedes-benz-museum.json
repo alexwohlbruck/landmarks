@@ -1,0 +1,81 @@
+{
+  "id": "stuttgart-mercedes-benz-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "contemporary",
+    "aluminium"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Mercedes-Benz Museum of 2006 by UNStudio, 47.5 m high, whose double-helix plan shows outside as sloping aluminium belts and window bands wound round a rounded triangle.",
+  "detail": "models/stuttgart-mercedes-benz-museum.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "2008-05-11-Mercedes-Benz-Museum-Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-05-11-Mercedes-Benz-Museum-Stuttgart.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2008-05-11-Mercedes-Benz-Museum-Stuttgart-1",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-05-11-Mercedes-Benz-Museum-Stuttgart-1.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Exterior of the Mercedes-Benz Museum IMG 3435",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Mercedes-Benz_Museum_IMG_3435.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mbm60502",
+      "url": "https://commons.wikimedia.org/wiki/File:Mbm60502.JPG",
+      "author": "Harald Trelewsky",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mercedes-Benz Museum - panoramio (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Museum_-_panoramio_(3).jpg",
+      "author": "Vlad Shtelts (Stelz)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mercedes-Benz-Museum Exterior MBMuse 9June2013 (14983576965)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz-Museum_Exterior_MBMuse_9June2013_(14983576965).jpg",
+      "author": "Valder137",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mercedes-Benz-Museum Stuttgart1",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz-Museum_Stuttgart1.jpg",
+      "author": "Silesia711",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/stuttgart-mercedes-benz-museum.glb",
+  "source": "generators/stuttgart-mercedes-benz-museum.ts"
+}

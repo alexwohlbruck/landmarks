@@ -1,0 +1,17 @@
+{
+  "id": "stuttgart-kunstmuseum",
+  "name": "Kunstmuseum Stuttgart",
+  "model": "stuttgart-kunstmuseum",
+  "place": "stuttgart",
+  "lng": 9.1775675,
+  "lat": 48.778314,
+  "bearing": 31.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q317398",
+  "replaces": [
+    "way/248949535",
+    "way/9414302",
+    "way/248949536"
+  ]
+}

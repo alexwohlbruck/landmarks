@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-porsche-museum",
+  "name": "Porsche Museum",
+  "model": "stuttgart-porsche-museum",
+  "place": "stuttgart",
+  "lng": 9.152559,
+  "lat": 48.8342226,
+  "bearing": 354,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q328623",
+  "replaces": [
+    "way/30698972"
+  ]
+}

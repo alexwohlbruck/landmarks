@@ -1,0 +1,17 @@
+{
+  "id": "stuttgart-opernhaus",
+  "name": "Opernhaus Stuttgart",
+  "model": "stuttgart-opernhaus",
+  "place": "stuttgart",
+  "lng": 9.184567,
+  "lat": 48.77957,
+  "bearing": 114.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/442911745",
+    "way/425339669",
+    "way/442911741"
+  ],
+  "wikidata": "Q17128255"
+}

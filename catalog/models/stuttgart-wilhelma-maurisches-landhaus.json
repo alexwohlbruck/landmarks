@@ -1,0 +1,131 @@
+{
+  "id": "stuttgart-wilhelma-maurisches-landhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "villa",
+    "moorish-revival",
+    "greenhouse",
+    "zoo",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "King Wilhelm I of Württemberg's Moorish country house in the Wilhelma gardens, built by Karl Ludwig von Zanth in 1842-46: striped sandstone fronts with horseshoe arches, now a tropical house under a glass roof, between two long cast-iron greenhouses that end in domed glass pavilions.",
+  "detail": "models/stuttgart-wilhelma-maurisches-landhaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wilhelma Maurisches Landhaus qtl1",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilhelma_Maurisches_Landhaus_qtl1.jpg",
+      "author": "Quartl",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wilhelma - Maurisches Landhaus und Gewächshäuser 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilhelma_-_Maurisches_Landhaus_und_Gew%C3%A4chsh%C3%A4user_01.jpg",
+      "author": "H. Zell",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wilhelma - Maurisches Landhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilhelma_-_Maurisches_Landhaus.JPG",
+      "author": "Brücke-Osteuropa",
+      "license": "Public domain"
+    },
+    {
+      "title": "Landhaus Pavillon in der Wilhelma",
+      "url": "https://commons.wikimedia.org/wiki/File:Landhaus_Pavillon_in_der_Wilhelma.jpg",
+      "author": "Englandfan~commonswiki",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Maurisches Landhaus - Wilhelma Zoo - Stuttgart, Germany - DSC01926",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurisches_Landhaus_-_Wilhelma_Zoo_-_Stuttgart,_Germany_-_DSC01926.jpg",
+      "author": "Daderot",
+      "license": "Public domain"
+    },
+    {
+      "title": "Maurisches Landhaus - Wilhelma Zoo - Stuttgart, Germany - DSC01930",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurisches_Landhaus_-_Wilhelma_Zoo_-_Stuttgart,_Germany_-_DSC01930.jpg",
+      "author": "Daderot",
+      "license": "Public domain"
+    },
+    {
+      "title": "Maurisches Landhaus - Wilhelma Zoo - Stuttgart, Germany - DSC01935",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurisches_Landhaus_-_Wilhelma_Zoo_-_Stuttgart,_Germany_-_DSC01935.jpg",
+      "author": "Daderot",
+      "license": "Public domain"
+    },
+    {
+      "title": "Maurisches Landhaus - Wilhelma Zoo - Stuttgart, Germany - DSC01943",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurisches_Landhaus_-_Wilhelma_Zoo_-_Stuttgart,_Germany_-_DSC01943.jpg",
+      "author": "Daderot",
+      "license": "Public domain"
+    },
+    {
+      "title": "Maurisches Landhaus - Wilhelma Zoo - Stuttgart, Germany - DSC01958",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurisches_Landhaus_-_Wilhelma_Zoo_-_Stuttgart,_Germany_-_DSC01958.jpg",
+      "author": "Daderot",
+      "license": "Public domain"
+    },
+    {
+      "title": "Maurisches Landhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurisches_Landhaus.jpg",
+      "author": "Josefma",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bad Cannstatt Wilhelma 14",
+      "url": "https://commons.wikimedia.org/wiki/File:Bad_Cannstatt_Wilhelma_14.JPG",
+      "author": "Brücke-Osteuropa",
+      "license": "CC0"
+    },
+    {
+      "title": "Bad Cannstatt Wilhelma 72",
+      "url": "https://commons.wikimedia.org/wiki/File:Bad_Cannstatt_Wilhelma_72.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wilhelma – Suptropenterrassen und Maurisches Landhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilhelma_%E2%80%93_Suptropenterrassen_und_Maurisches_Landhaus.jpg",
+      "author": "Janjonas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bad Cannstatt Wilhelma 41",
+      "url": "https://commons.wikimedia.org/wiki/File:Bad_Cannstatt_Wilhelma_41.JPG",
+      "author": "Brücke-Osteuropa",
+      "license": "CC0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "OpenStreetMap way 25309635",
+      "url": "https://www.openstreetmap.org/way/25309635",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/stuttgart-wilhelma-maurisches-landhaus.glb",
+  "source": "generators/stuttgart-wilhelma-maurisches-landhaus.ts"
+}

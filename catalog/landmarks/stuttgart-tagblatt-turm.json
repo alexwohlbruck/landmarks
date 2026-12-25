@@ -1,0 +1,17 @@
+{
+  "id": "stuttgart-tagblatt-turm",
+  "name": "Tagblatt-Turm",
+  "model": "stuttgart-tagblatt-turm",
+  "place": "stuttgart",
+  "lng": 9.176263,
+  "lat": 48.7728925,
+  "bearing": 26.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q896764",
+  "replaces": [
+    "way/108689300",
+    "way/325066059",
+    "way/325066052"
+  ]
+}

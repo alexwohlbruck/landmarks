@@ -1,0 +1,23 @@
+{
+  "id": "stuttgart-liederhalle",
+  "name": "Liederhalle",
+  "model": "stuttgart-liederhalle",
+  "place": "stuttgart",
+  "lng": 9.1693223,
+  "lat": 48.7791694,
+  "bearing": 334,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1735459",
+  "replaces": [
+    "way/9720623",
+    "way/353900927",
+    "way/353900928",
+    "way/353900930",
+    "way/353900933",
+    "way/353900934",
+    "way/1392633972",
+    "way/1392633973",
+    "way/998133376"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-killesbergturm",
+  "name": "Killesbergturm",
+  "model": "stuttgart-killesbergturm",
+  "place": "stuttgart",
+  "lng": 9.17124,
+  "lat": 48.80526,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1741370",
+  "replaces": [
+    "way/306362151"
+  ]
+}

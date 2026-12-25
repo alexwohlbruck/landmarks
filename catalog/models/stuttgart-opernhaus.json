@@ -1,0 +1,124 @@
+{
+  "id": "stuttgart-opernhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "opera-house",
+    "theatre",
+    "neoclassical",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The large house of the Württemberg State Theatre, built by Max Littmann in 1909-12: a sandstone opera house whose curved front of paired Ionic columns, topped by statues, faces the Eckensee, with a gabled stage tower behind.",
+  "detail": "models/stuttgart-opernhaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Baden-Württemberg Stuttgart 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Baden-W%C3%BCrttemberg_Stuttgart_01.jpg",
+      "author": "Calips",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Oper Stuttgart Außen",
+      "url": "https://commons.wikimedia.org/wiki/File:Oper_Stuttgart_Au%C3%9Fen.jpg",
+      "author": "Max Littmann",
+      "license": "Public domain"
+    },
+    {
+      "title": "Opera house in Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Opera_house_in_Stuttgart.jpg",
+      "author": "Дидаскалос",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Opernhaus Stuttgart Januar 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Opernhaus_Stuttgart_Januar_2017.jpg",
+      "author": "Felix König",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Opernhaus in Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Opernhaus_in_Stuttgart.jpg",
+      "author": "Robert von Oliva (naruciakk)",
+      "license": "CC0"
+    },
+    {
+      "title": "S-Staatstheater-1",
+      "url": "https://commons.wikimedia.org/wiki/File:S-Staatstheater-1.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Staatstheater Stuttgart - Großes Haus - Stuttgart, Germany - DSC02605",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatstheater_Stuttgart_-_Gro%C3%9Fes_Haus_-_Stuttgart,_Germany_-_DSC02605.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Staatstheater Stuttgart - Opernhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatstheater_Stuttgart_-_Opernhaus.JPG",
+      "author": "Stef99",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Staatstheater Stuttgart - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatstheater_Stuttgart_-_panoramio.jpg",
+      "author": "Baden de",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Staatstheater Stuttgart Großes Haus Seitenansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatstheater_Stuttgart_Gro%C3%9Fes_Haus_Seitenansicht.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Landappbw 293875 1817 Konrad-Adenauer-Straße Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_293875_1817_Konrad-Adenauer-Stra%C3%9Fe_Stuttgart.jpg",
+      "author": "Martin Hahn",
+      "license": "CC0"
+    },
+    {
+      "title": "Staatstheater Stuttgart 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatstheater_Stuttgart_2021.jpg",
+      "author": "Choinowski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Staatsthetaer Stuttgart vom Fernsehturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatsthetaer_Stuttgart_vom_Fernsehturm.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Theater Stuttgart Grundriss",
+      "url": "https://commons.wikimedia.org/wiki/File:Theater_Stuttgart_Grundriss.jpg",
+      "author": "Max Littmann",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    }
+  ],
+  "file": "models/stuttgart-opernhaus.glb",
+  "source": "generators/stuttgart-opernhaus.ts"
+}

@@ -1,0 +1,100 @@
+{
+  "id": "stuttgart-killesbergturm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "tower",
+    "observation",
+    "cable-net",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A 40 m cable-net observation tower by Jörg Schlaich, opened in 2001 in the Höhenpark Killesberg: a slender mast, four round platforms and two interlaced spiral stairs hung in a net of crossing steel ropes.",
+  "detail": "models/stuttgart-killesbergturm.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DGM1, DOM1, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Killesbergturm Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesbergturm_Stuttgart.jpg",
+      "author": "CatalpaSpirit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Killesbergturm-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesbergturm-01.jpg",
+      "author": "Muck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Killesbergturm-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesbergturm-03.jpg",
+      "author": "Muck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Killesbergturm-04-Nahaufnahme",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesbergturm-04-Nahaufnahme.jpg",
+      "author": "Muck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Killesberg Tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesberg_Tower.jpg",
+      "author": "pjt56",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Killesberg Tower Night 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesberg_Tower_Night_2.jpg",
+      "author": "pjt56",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Killesberg Tower-pjt5",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesberg_Tower-pjt5.jpg",
+      "author": "Pjt56",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Killesberg Tower Base",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesberg_Tower_Base.jpg",
+      "author": "Riturpd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Killesbergturm Blick nach unten",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesbergturm_Blick_nach_unten.jpg",
+      "author": "Sven Dittmar",
+      "license": "Public domain"
+    },
+    {
+      "title": "Killesbergturm februar nachmittag",
+      "url": "https://commons.wikimedia.org/wiki/File:Killesbergturm_februar_nachmittag.JPG",
+      "author": "Ars662001",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/stuttgart-killesbergturm.glb",
+  "source": "generators/stuttgart-killesbergturm.ts"
+}

@@ -1,0 +1,129 @@
+{
+  "id": "stuttgart-stadion",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "football",
+    "membrane"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The home of VfB Stuttgart, built in 1933 and rebuilt since as a football ground, under a ring of white membrane hung from two steel compression rings on forty leaning columns.",
+  "detail": "models/stuttgart-stadion.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Stuttgart stadium",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_stadium.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Mercedes-Benz Arena, Stuttgart - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Arena,_Stuttgart_-_panoramio.jpg",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "MBArena",
+      "url": "https://commons.wikimedia.org/wiki/File:MBArena.JPG",
+      "author": "Maxx1972",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Jul 2012 02 (Mercedes-Benz Arena)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Jul_2012_02_(Mercedes-Benz_Arena).JPG",
+      "author": "Michael Barera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Jul 2012 03 (Mercedes-Benz Arena)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Jul_2012_03_(Mercedes-Benz_Arena).JPG",
+      "author": "Michael Barera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Jul 2012 04 (Mercedes-Benz Arena)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Jul_2012_04_(Mercedes-Benz_Arena).JPG",
+      "author": "Michael Barera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Jul 2012 05 (Mercedes-Benz Arena)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Jul_2012_05_(Mercedes-Benz_Arena).JPG",
+      "author": "Michael Barera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gottlieb-Daimler-Stadion mit WM-Zeichen",
+      "url": "https://commons.wikimedia.org/wiki/File:Gottlieb-Daimler-Stadion_mit_WM-Zeichen.JPG",
+      "author": "Florian K (uploader)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20181103 MB-Arena",
+      "url": "https://commons.wikimedia.org/wiki/File:20181103_MB-Arena.jpg",
+      "author": "Zinnmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "The MHP Arena and the renovated main stand of the stadium during a group match of the 2024 European Championship",
+      "url": "https://commons.wikimedia.org/wiki/File:The_MHP_Arena_and_the_renovated_main_stand_of_the_stadium_during_a_group_match_of_the_2024_European_Championship.jpg",
+      "author": "Vincenzo.togni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Mercedes-Benz Arena - Blick aus der Untertürkheimer Kurve zur Cannstatter Kurve",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Arena_-_Blick_aus_der_Untert%C3%BCrkheimer_Kurve_zur_Cannstatter_Kurve.jpg",
+      "author": "RudolfSimon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mercedes-Benz Arena - Blick aus der Cannstatter Kurve zur Gegengerade",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Arena_-_Blick_aus_der_Cannstatter_Kurve_zur_Gegengerade.jpg",
+      "author": "RudolfSimon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart - Slovenija in Danska Euro 2024 match1",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Slovenija_in_Danska_Euro_2024_match1.jpg",
+      "author": "Mpel24",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart - Slovenija in Danska Euro 2024 match3",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Slovenija_in_Danska_Euro_2024_match3.jpg",
+      "author": "Mpel24",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart - Slovenija in Danska Euro 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Slovenija_in_Danska_Euro_2024.jpg",
+      "author": "Mpel24",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/stuttgart-stadion.glb",
+  "source": "generators/stuttgart-stadion.ts"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "stuttgart-stadtbibliothek",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "modern",
+    "concrete"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The city library of 2011 by Eun Young Yi, a pale concrete cube 44 m square with nine by nine glass-block openings on every side, lit blue at night.",
+  "detail": "models/stuttgart-stadtbibliothek.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "A new library - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:A_new_library_-_panoramio.jpg",
+      "author": "Tim Tregenza",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "StadtBibliothekStuttgart-pjt3-18",
+      "url": "https://commons.wikimedia.org/wiki/File:StadtBibliothekStuttgart-pjt3-18.jpg",
+      "author": "Pjt56",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart Detail",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart_Detail.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart Detail2",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart_Detail2.JPG",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart Eingang 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart_Eingang_1.jpg",
+      "author": "Giftzwerg 88",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart Eingang 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart_Eingang_2.jpg",
+      "author": "Giftzwerg 88",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart außensicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart_au%C3%9Fensicht.JPG",
+      "author": "Cmsfreiberufler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart November 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart_November_2014.jpg",
+      "author": "paiviyk from Kerava, Finland",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Landappbw 494716 1819 Stadtbibliothek Stuttgart-Mitte",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_494716_1819_Stadtbibliothek_Stuttgart-Mitte.jpg",
+      "author": "wkrauth",
+      "license": "CC0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart Dachterrasse 2012-10",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart_Dachterrasse_2012-10.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadtbibliothek Stuttgart at night",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Stuttgart_at_night.jpg",
+      "author": "Pjt56",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "BibliothekMailaenderPlatzNachtaufnahme 2012-01",
+      "url": "https://commons.wikimedia.org/wiki/File:BibliothekMailaenderPlatzNachtaufnahme_2012-01.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/stuttgart-stadtbibliothek.glb",
+  "source": "generators/stuttgart-stadtbibliothek.ts"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "stuttgart-altes-schloss",
+  "name": "Altes Schloss",
+  "model": "stuttgart-altes-schloss",
+  "place": "stuttgart",
+  "lng": 9.17947,
+  "lat": 48.77701,
+  "bearing": 33,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q384841",
+  "replaces": [
+    "relation/22988",
+    "way/1021523511",
+    "way/1021524540",
+    "way/1021525102",
+    "way/1021525343",
+    "way/1021525570",
+    "way/1021526632",
+    "way/1021526852"
+  ]
+}

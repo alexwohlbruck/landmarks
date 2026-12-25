@@ -1,0 +1,16 @@
+{
+  "id": "stuttgart-schloss-hohenheim",
+  "name": "Schloss Hohenheim",
+  "model": "stuttgart-schloss-hohenheim",
+  "place": "stuttgart",
+  "lng": 9.2139305,
+  "lat": 48.7123429,
+  "bearing": 350.65,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/7201678",
+    "relation/1189016"
+  ],
+  "wikidata": "Q1514135"
+}
