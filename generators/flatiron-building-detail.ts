@@ -174,7 +174,7 @@ rim(crown, inset(RING, 0), back, TOP); shell(crown, back, back, TOP - 0.7, TOP, 
   }
 }
 
-const crownLight = ([, , z]: V3, n: V3) => n[2] > 0.7 || z < 66 ? 0 : 0.35
+const crownLight = ([, , z]: V3, n: V3) => n[2] > 0.7 || z < 82 ? 0 : 0.35
 await writeCloser('flatiron-building', 'Flatiron Building', [
   { part: stone, material: { name: 'terracotta-shaft', color: 0xd3c5ab } },
   { part: base, material: { name: 'rusticated-base', color: 0xb8a98f } },

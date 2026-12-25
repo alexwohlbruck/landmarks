@@ -30,6 +30,40 @@ export function shaded(p: Part, v: V3[], n: V3[]) {
   }
 }
 
+/** Per part, how many panes each storey has so far. */
+const numbered = new WeakMap<Part, number[]>()
+/** Numbers for a run of panes that no other glass of this part has, `z` being its foot. */
+export function numbers(p: Part, across: number, floors: number, z: number): XY {
+  const taken = numbered.get(p) ?? []
+  numbered.set(p, taken)
+  const low = Math.min(255 - floors, Math.max(0, Math.round(z / 4)))
+  let from = 0
+  for (let k = low; k < low + floors; k++) from = Math.max(from, taken[k] ?? 0)
+  if (from + across > 255) from = 0
+  for (let k = low; k < low + floors; k++) taken[k] = from + across
+  return [from, low]
+}
+/**
+ * Number the panes of the glass that `draw` adds to `p`, for `_PANES`:
+ * `place` says how many panes along the sheet and how many storeys up a
+ * point lies. A `round` sheet starts again at its seam.
+ */
+export function panes(p: Part, across: number, floors: number, z: number, draw: () => void, place: (at: V3) => XY, { round = false, from = numbers(p, across, floors, z) } = {}) {
+  const first = p.pos.length / 3
+  draw()
+  for (let i = first; i < p.pos.length / 3; i += 3) {
+    const at = [0, 1, 2].map((k) => place([p.pos[(i + k) * 3], -p.pos[(i + k) * 3 + 2], p.pos[(i + k) * 3 + 1]]))
+    const most = Math.max(...at.map(([s]) => s))
+    at.forEach(([s, up], k) => {
+      p.uv[(i + k) * 2] = from[0] + (round && most - s > across / 2 ? s + across : s)
+      p.uv[(i + k) * 2 + 1] = from[1] + up
+    })
+  }
+}
+/** Panes round a circle, for `panes`: `n` in a full turn between two heights. */
+export const around = ([cx, cy]: XY, n: number, z0: number, z1: number, floors = 1) => ([x, y, z]: V3): XY =>
+  [((Math.atan2(y - cy, x - cx) / TAU + 1 + 1e-9) % 1) * n, (z - z0) / (z1 - z0) * floors]
+
 /**
  * An upright wall plane from `a` to `b`, counter-clockwise round the
  * building, so its outside is on the right hand. `at(s, z, d)` is the point
@@ -47,11 +81,18 @@ export class Face {
   at(s: number, z: number, d = 0): V3 {
     return [this.a[0] + this.d[0] * s + this.n[0] * d, this.a[1] + this.d[1] * s + this.n[1] * d, z]
   }
+  /** How far along the wall a point is. */
+  from([x, y]: V3) { return (x - this.a[0]) * this.d[0] + (y - this.a[1]) * this.d[1] }
   get along(): V3 { return [this.d[0], this.d[1], 0] }
 
   /** A flat rectangle standing `d` out of the wall. */
   panel(p: Part, r: Rect, d = 0) {
     flat(p, this.at(r.s0, r.z0, d), this.at(r.s1, r.z0, d), this.at(r.s1, r.z1, d), this.at(r.s0, r.z1, d), this.n)
+  }
+  /** Glass standing `d` out of the wall, `n` panes along and `floors` up. */
+  glass(p: Part, r: Rect, d = 0, n = 1, floors = 1, holes: Rect[] = []) {
+    const place = (v: V3): XY => [(this.from(v) - r.s0) / (r.s1 - r.s0) * n, (v[2] - r.z0) / (r.z1 - r.z0) * floors]
+    panes(p, n, floors, r.z0, () => holes.length ? this.wall(p, r, holes) : this.panel(p, r, d), place)
   }
   /** A bar or block on the wall between depths `d0` and `d1`: front, ends, top and underside. */
   block(p: Part, r: Rect, d0: number, d1: number, sides = { ends: true, top: true, under: true }) {
@@ -74,14 +115,14 @@ export class Face {
       this.panel(p, { s0: ss[i], s1: ss[i + 1], z0: zs[k], z1: zs[k + 1] })
     }
   }
-  /** The four sides of an opening going `depth` into the wall, and the pane that closes it. */
-  opening(jamb: Part, pane: Part | null, r: Rect, depth: number) {
+  /** The four sides of an opening going `depth` into the wall, and the glass that closes it, `n` panes along and `floors` up. */
+  opening(jamb: Part, pane: Part | null, r: Rect, depth: number, n = 1, floors = 1) {
     const t = this.along, v = (s: number, z: number, d: number) => this.at(s, z, d)
     flat(jamb, v(r.s0, r.z0, -depth), v(r.s0, r.z1, -depth), v(r.s0, r.z1, 0), v(r.s0, r.z0, 0), t)
     flat(jamb, v(r.s1, r.z0, -depth), v(r.s1, r.z1, -depth), v(r.s1, r.z1, 0), v(r.s1, r.z0, 0), [-t[0], -t[1], 0])
     flat(jamb, v(r.s0, r.z0, -depth), v(r.s1, r.z0, -depth), v(r.s1, r.z0, 0), v(r.s0, r.z0, 0), [0, 0, 1])
     flat(jamb, v(r.s0, r.z1, -depth), v(r.s1, r.z1, -depth), v(r.s1, r.z1, 0), v(r.s0, r.z1, 0), [0, 0, -1])
-    if (pane) this.panel(pane, r, -depth)
+    if (pane) this.glass(pane, r, -depth, n, floors)
   }
   /** Upright bars dividing `r` into `n` lights, standing between depths `d0` and `d1`. */
   uprights(p: Part, r: Rect, n: number, width: number, d0: number, d1: number) {
@@ -286,6 +327,11 @@ export async function writeCloser(id: string, name: string, parts: { part: Part;
   const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
   if (triangles > 40_000) throw new Error(`${id}: ${triangles} triangles, over the detail budget`)
   for (const { part, material } of parts) if (!part.pos.every(Number.isFinite)) throw new Error(`${id}: a broken corner in ${material.name}`)
+  for (const { part, material } of parts) {
+    if (!/^window/.test(material.name)) continue
+    for (let i = 0; i < part.uv.length; i += 6) if (part.uv.slice(i, i + 6).every((v) => v === 0)) throw new Error(`${id}: glass in ${material.name} without a pane number`)
+    material.panes = true
+  }
   const glb = writeGlb(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground', ...extras })
   if (glb.length > 1_500_000) throw new Error(`${id}: ${glb.length} bytes, over the detail budget`)
   await Bun.write(new URL(`../models/${id}.detail.glb`, import.meta.url).pathname, glb)
@@ -315,7 +361,7 @@ export type Bays = {
 export function bays(f: Face, wall: Part, pane: Part, o: Bays) {
   const { z0, z1, floors, bays: n, pier, band, depth = 0.35, lights = 1, bar = 0.25, barDepth = (o.depth ?? 0.35) * 0.4, bandDepth = 0, under = true } = o
   const L = f.length, up = (z1 - z0) / floors, run: Rect = { s0: 0, s1: L, z0, z1 }
-  f.panel(pane, run, -depth)
+  f.glass(pane, run, -depth, n * lights, floors)
   const across = { ends: false, top: true, under: true }, upright = { ends: true, top: false, under: false }
   for (let k = 0; k <= floors; k++) {
     const z = z0 + k * up, lo = Math.max(z0, z - band / 2), hi = Math.min(z1, z + band / 2)
@@ -376,7 +422,7 @@ export function arch(f: Face, wall: Part, pane: Part | null, r: Rect, crown: num
   flat(wall, f.at(r.s0, r.z0), f.at(r.s0, spring), f.at(r.s0, spring, -depth), f.at(r.s0, r.z0, -depth), t)
   flat(wall, f.at(r.s1, r.z0), f.at(r.s1, spring), f.at(r.s1, spring, -depth), f.at(r.s1, r.z0, -depth), [-t[0], -t[1], 0])
   flat(wall, f.at(r.s0, r.z0), f.at(r.s1, r.z0), f.at(r.s1, r.z0, -depth), f.at(r.s0, r.z0, -depth), [0, 0, 1])
-  if (pane) f.panel(pane, { ...r, z1: spring + w }, -depth)
+  if (pane) f.glass(pane, { ...r, z1: spring + w }, -depth)
 }
 /**
  * A wall that follows a bent line, with columns of windows at `holes`
@@ -385,6 +431,7 @@ export function arch(f: Face, wall: Part, pane: Part | null, r: Rect, crown: num
 export function bent(line: XY[], wall: Part, pane: Part, holes: [number, number][], o: { z0: number; z1: number; floors: number; band: number; depth?: number }) {
   const depth = o.depth ?? 0.3
   let from = 0
+  const first = holes.map(() => numbers(pane, 1, o.floors, o.z0))
   for (let i = 0; i + 1 < line.length; i++) {
     const f = new Face(line[i], line[i + 1]), to = from + f.length
     const cuts = [0, f.length, ...holes.flat().map((h) => h - from).filter((h) => h > 0.02 && h < f.length - 0.02)].sort((a, b) => a - b)
@@ -392,7 +439,10 @@ export function bent(line: XY[], wall: Part, pane: Part, holes: [number, number]
       const [s0, s1] = [cuts[k], cuts[k + 1]], mid = from + (s0 + s1) / 2, whole: Rect = { s0, s1, z0: o.z0, z1: o.z1 }
       const hole = holes.find(([a, b]) => mid > a && mid < b)
       if (!hole) { f.wall(wall, whole); continue }
-      f.panel(pane, whole, -depth)
+      // A pane goes on round the bend, so its parts share a number.
+      const begins = hole[0] - from, wide = hole[1] - hole[0]
+      panes(pane, 1, o.floors, o.z0, () => f.panel(pane, whole, -depth),
+        (v) => [(f.from(v) - begins) / wide, (v[2] - o.z0) / (o.z1 - o.z0) * o.floors], { from: first[holes.indexOf(hole)] })
       for (let j = 0; j <= o.floors; j++) {
         const z = o.z0 + (o.z1 - o.z0) * j / o.floors
         f.block(wall, { s0, s1, z0: Math.max(o.z0, z - o.band / 2), z1: Math.min(o.z1, z + o.band / 2) }, -depth, 0, { ends: false, top: true, under: false })

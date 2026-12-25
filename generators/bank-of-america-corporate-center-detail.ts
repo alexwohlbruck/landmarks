@@ -82,8 +82,8 @@ tiers.forEach((t, i) => {
     const small = Array.from({ length: 14 }, (_, i): Rect => { const s = L / 2 + (i - 6.5) * 3.3; return { s0: s - 0.65, s1: s + 0.65, z0: 9.6, z1: 10.9 } })
     f.wall(rose, { s0: 0, s1: L, z0: 0, z1: FOOT }, [colonnade, ...tall, ...small])
     for (const r of small) f.opening(rose, window, r, 0.4)
-    for (const r of tall) { f.opening(rose, window, r, 0.7); f.uprights(silver, r, 2, 0.18, -0.7, -0.5); f.levels(silver, r, 3, 0.18, -0.7, -0.5) }
-    f.opening(rose, window, colonnade, 3.2)
+    for (const r of tall) { f.opening(rose, window, r, 0.7, 2, 3); f.uprights(silver, r, 2, 0.18, -0.7, -0.5); f.levels(silver, r, 3, 0.18, -0.7, -0.5) }
+    f.opening(rose, window, colonnade, 3.2, 10, 3)
     const lobby = { ...colonnade, z1: 8.1 }
     f.uprights(silver, lobby, 10, 0.16, -3.2, -3)
     f.levels(silver, lobby, 3, 0.18, -3.2, -3)
@@ -130,14 +130,13 @@ stage(10.3, 246, 251, 2, 48, 3.2, 2.5)
 stage(7.6, 251, 255.6, 2, 36, 3, 2.3)
 stage(5.0, 255.6, 260.4, 2, 26, 3.2, 2.4)
 
-// At night the setbacks are lit from below and the crown is white.
-const uplit = ([, , z]: V3, n: V3) => n[2] > 0.7 ? 0 : [[161, 0.35], [177, 0.8], [208, 0.8]].reduce((f, [at, k]) => z >= at - 0.1 ? Math.max(f, k * Math.max(0, 1 - (z - at) / 26)) : f, 0)
+// At night only the crown is lit, white; the walls below are dark with lit windows.
 await writeCloser('bank-of-america-corporate-center', 'Bank of America Corporate Center', [
-  { part: granite, material: { ...finish('boa-granite', 0xe2d3c6), floodlight: uplit } },
+  { part: granite, material: finish('boa-granite', 0xe2d3c6) },
   { part: rose, material: finish('boa-rose-granite', 0xb99a90) },
   { part: window, material: PALETTE.window },
-  { part: silver, material: { ...finish('boa-silver', 0xf6f8f9, 0.4), floodlight: ([, , z]: V3) => z > 223 ? 1 : z > 160 ? 0.6 : 0 } },
-  { part: steel, material: { ...PALETTE.glass, color: 0x9fb2c0, floodlight: () => 0.7 } },
+  { part: silver, material: { ...finish('boa-silver', 0xf6f8f9, 0.4), floodlight: ([, , z]: V3) => z > 223 ? 0.9 : 0 } },
+  { part: steel, material: { ...PALETTE.glass, color: 0x9fb2c0, floodlight: () => 0.5 } },
   { part: roof, material: PALETTE.roof },
   { part: column, material: finish('dark-green-granite', 0x46524d) },
   { part: entrance, material: { ...PALETTE.window, name: 'entrance' } },

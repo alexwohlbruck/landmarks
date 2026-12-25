@@ -19,7 +19,7 @@
  */
 import { Part, type V3 } from './mesh'
 import {
-  arcXY, faces, Face, fill, inset, lathe, letters, measure, parapet, rect, rim, rod, roll, shell, solid, TAU, turn, turned, unit,
+  arcXY, around, panes, faces, Face, fill, inset, lathe, letters, measure, parapet, rect, rim, rod, roll, shell, solid, TAU, turn, turned, unit,
   writeCloser, type Rect, type Turn, type XY,
 } from './closer-kit'
 
@@ -115,7 +115,7 @@ band.splice(2, 1) // the arc round the Monitor starts at that corner
   line.slice(1).forEach((b, i) => {
     const f = new Face(line[i], b), whole: Rect = { s0: 0, s1: f.length, z0: 0, z1: 3.9 }, n = Math.max(1, Math.round(f.length / 1.9))
     const doors: Rect[] = i ? [] : [{ s0: 14, s1: 21.6, z0: 0, z1: 2.7 }]
-    f.wall(glass, whole, doors)
+    f.glass(glass, whole, 0, n, 1, doors)
     for (const d of doors) { f.panel(entrance, d); f.block(concrete, { ...d, z0: 2.62, z1: 2.8 }, 0, 0.14) }
     const sills: [number, number][] = i ? [[0, f.length]] : [[0, 14], [21.6, f.length]]
     for (const [s0, s1] of sills) f.block(concrete, { s0, s1, z0: 0, z1: 0.55 }, 0, 0.12)
@@ -161,7 +161,7 @@ drum(concrete, 8.6, 0, 3.9)
 {
   // Ribbon of windows: upright frames, and between them a half-round bar with a stem.
   const r = 9.55, z0 = 8.5, z1 = 11.0, N = 26
-  drum(glass, r, z0, z1, 52)
+  panes(glass, N, 1, z0, () => drum(glass, r, z0, z1, 52), around(MONITOR, N, z0, z1), { round: true })
   for (let i = 0; i < N; i++) {
     const a = i / N * TAU, w = TAU / N, up: V3 = [Math.cos(a + w / 2), Math.sin(a + w / 2), 0]
     if (Math.cos(a) > 0.75) continue // towards the annex
@@ -180,7 +180,7 @@ drum(concrete, 8.6, 0, 3.9)
   parapet(concrete, roof, top, 14.3, 0.35, 0.8, 0.1)
   // Clerestory, pale soffit, and the dark many-sided edge of the roof.
   const N = 24
-  drum(glass, 9.0, 13.5, 15.3, N * 2)
+  panes(glass, N, 1, 13.5, () => drum(glass, 9.0, 13.5, 15.3, N * 2), around(MONITOR, N, 13.5, 15.3), { round: true })
   for (let i = 0; i < N; i++) {
     const a = i / N * TAU
     rod(concrete, round(9, a, 13.5, MONITOR), round(9, a, 15.3, MONITOR), [Math.cos(a), Math.sin(a), 0], 0.14, 0.12)
@@ -226,19 +226,19 @@ function shellFlat(p: Part, lo: XY[], hi: XY[], z0: number, z1: number) {
   const openings: [Face, Rect[], (f: Face, r: Rect, i: number) => void][] = [
     // Fifth Avenue: four slots above the Monitor, short posts standing in them.
     [west, [24.4, 27.7, 31.0, 34.3].map((z) => slot(16.6, 24.2, z, 0.95)), (f, r) => {
-      f.opening(limestone, glass, r, 0.7)
+      f.opening(limestone, glass, r, 0.7, 3)
       f.uprights(concrete, r, 9, 0.2, -0.7, -0.45)
       for (const s of [r.s0 + 1.5, r.s1 - 1.5]) f.block(limestone, { ...r, s0: s - 0.4, s1: s + 0.4 }, -0.7, -0.15)
     }],
     // 89th Street: one tall window by the corner behind a square grid; the garage and its lamps below.
     [north, [{ s0: 9.7, s1: 12.7, z0: 20.4, z1: 36.6 }, { s0: 6.6, s1: 12.4, z0: 0, z1: 3.9 }], (f, r, i) => {
-      f.opening(limestone, i ? charcoal : glass, r, i ? 1.6 : 0.6)
+      f.opening(limestone, i ? charcoal : glass, r, i ? 1.6 : 0.6, 1, i ? 1 : 4)
       if (i) for (const s of [7.7, 9.5, 11.3]) turned(lamp, [f.at(s, 0, -1.3)[0], f.at(s, 0, -1.3)[1]], [turn(0, 3.0, 0, -1), turn(0.22, 3.2, 1, 0), turn(0, 3.4, 0, 1)], 8)
       else { f.uprights(metal, r, 4, 0.16, -0.6, -0.4); f.levels(metal, r, 18, 0.16, -0.6, -0.4) }
     }],
     // Towards the rotunda's roof and the neighbours.
-    [south, [30.4, 35.2].map((z) => slot(1.8, 12.6, z, 1.7)), (f, r) => { f.opening(limestone, glass, r, 0.6); f.uprights(concrete, r, 8, 0.16, -0.6, -0.4) }],
-    [east, [12.5, 17.5, 22.5, 27.5, 32.5].map((z) => slot(4, 25, z, 1.7)), (f, r) => { f.opening(limestone, glass, r, 0.6); f.uprights(concrete, r, 14, 0.16, -0.6, -0.4) }],
+    [south, [30.4, 35.2].map((z) => slot(1.8, 12.6, z, 1.7)), (f, r) => { f.opening(limestone, glass, r, 0.6, 4); f.uprights(concrete, r, 8, 0.16, -0.6, -0.4) }],
+    [east, [12.5, 17.5, 22.5, 27.5, 32.5].map((z) => slot(4, 25, z, 1.7)), (f, r) => { f.opening(limestone, glass, r, 0.6, 7); f.uprights(concrete, r, 14, 0.16, -0.6, -0.4) }],
   ]
   const STEP = 2.45, NARROW = 0.38
   for (const [f, holes, dress] of openings) {
@@ -256,9 +256,8 @@ function shellFlat(p: Part, lo: XY[], hi: XY[], z0: number, z1: number) {
   solid(concrete, sky, rect(9.6, 7, 14.4, 18), TOP - 1.1, TOP - 0.5, 0.25)
 }
 
-const white = (_p: V3, n: V3) => n[2] > 0.7 ? 0.2 : 0.9
 await writeCloser('guggenheim-museum', 'Solomon R. Guggenheim Museum', [
-  { part: concrete, material: { name: 'off-white concrete', color: 0xe3e0d6, roughness: 0.8, floodlight: white } },
+  { part: concrete, material: { name: 'off-white concrete', color: 0xe3e0d6, roughness: 0.8 } },
   { part: limestone, material: { name: 'buff limestone', color: 0xcec6b2 } },
   { part: courses, material: { name: 'limestone narrow panels', color: 0xc4bba6 } },
   { part: charcoal, material: { name: 'charcoal reveals', color: 0x3d3e3a } },
