@@ -1,0 +1,15 @@
+{
+  "id": "rostock-kuhtor",
+  "name": "Kuhtor",
+  "model": "rostock-kuhtor",
+  "place": "rostock",
+  "lng": 12.143661,
+  "lat": 54.08672,
+  "bearing": 349.7,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q1791290",
+  "replaces": [
+    "way/34463150"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rostock-heiligen-geist-kirche",
+  "detail": "models/rostock-heiligen-geist-kirche.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "neo-gothic",
+    "brick",
+    "spire",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Heiligen-Geist-Kirche in Rostock's Kröpeliner-Tor-Vorstadt: a neo-Gothic brick church of 1905-08 by Johannes Vollmer on a cross plan, with a west tower carrying a tall copper spire between four corner spirelets over a porch of three pointed arches.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Heiligen-Geist-Kirche Rostock Panorama Westseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Heiligen-Geist-Kirche_Rostock_Panorama_Westseite.png",
+      "author": "Rimshot",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Heiligen-Geist-Kirche Rostock Panorama Suedseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Heiligen-Geist-Kirche_Rostock_Panorama_Suedseite.png",
+      "author": "Rimshot",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Heiligen-Geist-Kirche Rostock Panorama Ostseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Heiligen-Geist-Kirche_Rostock_Panorama_Ostseite.png",
+      "author": "Rimshot",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Heiligengeistkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Heiligengeistkirche.JPG",
+      "author": "Frau Grassert",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Heiligengeistkirche2",
+      "url": "https://commons.wikimedia.org/wiki/File:Heiligengeistkirche2.JPG",
+      "author": "Frau Grassert",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "HeiligenGeistKirche",
+      "url": "https://commons.wikimedia.org/wiki/File:HeiligenGeistKirche.jpg",
+      "author": "Ch. Pagenkopf",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Margaretenplatz - Heiligengeistkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Margaretenplatz_-_Heiligengeistkirche.jpg",
+      "author": "Grand-Duc",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Heiligen-Geist-Kirche (Rostock) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Heiligen-Geist-Kirche_(Rostock)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-heiligen-geist-kirche.glb",
+  "source": "generators/rostock-heiligen-geist-kirche.ts"
+}

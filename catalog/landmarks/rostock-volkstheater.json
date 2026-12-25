@@ -1,0 +1,31 @@
+{
+  "id": "rostock-volkstheater",
+  "name": "Volkstheater Rostock (Großes Haus)",
+  "model": "rostock-volkstheater",
+  "place": "rostock",
+  "lng": 12.118404,
+  "lat": 54.091086,
+  "bearing": 22,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1805969",
+  "replaces": [
+    "way/33811176",
+    "way/33811608",
+    "way/33811506",
+    "way/633532373",
+    "way/633532376",
+    "way/633532378",
+    "way/633532380",
+    "way/633532382",
+    "way/633532383",
+    "way/633532384",
+    "way/633532385",
+    "way/633532386",
+    "way/633532387",
+    "way/633532388",
+    "way/633532389",
+    "way/633532394",
+    "way/633532395"
+  ]
+}

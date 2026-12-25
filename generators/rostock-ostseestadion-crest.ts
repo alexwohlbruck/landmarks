@@ -1,81 +1,165 @@
 /**
- * The FC Hansa Rostock crest on the Ostseestadion's main front: a white disc
- * in a blue ring, the red cog with "F.C. HANSA" along its hull, the red mast
- * with its crow's nest and yard, and the blue sail with the white griffin.
+ * The two signs of the Ostseestadion, drawn as flat shapes: the FC Hansa
+ * Rostock crest on the main (west) front and the "Ostseestadion / F.C. HANSA
+ * ROSTOCK" lettering on the blue banner of the north front.
  *
- * Traced on a 1000-unit grid (u right, v down) from André Krüger, "Anzeigetafel
- * im Ostseestadion.jpg", CC BY-SA 4.0 (the crest on the scoreboard, squared up
- * for its angle), and checked against the facade sign itself in Christopher
- * Voitus, "Ostseestadion-VIP-Eingang.jpg", CC BY-SA 3.0. The griffin is
- * simplified. The crest is the club's mark; CC0 on the model grants no right
- * to it.
+ * Crest: traced from André Krüger, "Anzeigetafel im Ostseestadion.jpg", CC
+ * BY-SA 4.0 (the scoreboard), in that crop's own pixels; squared up and
+ * turned to the facade sign itself in Christopher Voitus,
+ * "Ostseestadion-VIP-Eingang.jpg", CC BY-SA 3.0, which also gives the ring's
+ * width; checked against the crest in "Schriftzug Ostseestadion
+ * 2025-07-11.jpg", CC BY-SA 4.0, and (look-only) the banner in André Krüger,
+ * "Südtribüne des Ostseestadions 2019-03-30.JPG". The griffin is simplified.
+ * On the real sign the sail has faded to a pale grey-blue (2007 and 2025
+ * photos); here it has the crest's blue.
+ *
+ * Lettering: the letters' outlines, read off "Schriftzug Ostseestadion
+ * 2025-07-11.jpg" (Wikimedia Commons, CC BY-SA 4.0), in a 1900-unit wide grid.
+ *
+ * Both are the club's marks; CC0 on the model grants no right to them.
  */
 import { Part, type V3 } from './mesh'
 import { Pen, strokes, type Pt } from './lettering'
 
-const CU = 509, CV = 483, R = 462 // the ring's centre and outer radius
+export type SignParts = { white: Part; blue: Part; red: Part }
 
-export type CrestParts = { white: Part; blue: Part; red: Part }
+// ---------------------------------------------------------------- flat shapes
+
+const cross2 = (a: Pt, b: Pt, c: Pt) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+const area = (p: Pt[]) => p.reduce((s, a, i) => s + a[0] * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * a[1], 0) / 2
+const same = (a: Pt, b: Pt) => a[0] === b[0] && a[1] === b[1]
+const crosses = (a: Pt, b: Pt, c: Pt, d: Pt) =>
+  !same(a, c) && !same(a, d) && !same(b, c) && !same(b, d) &&
+  cross2(a, b, c) * cross2(a, b, d) <= 0 && cross2(c, d, a) * cross2(c, d, b) <= 0
+
+/** Drop the points of a closed outline that lie within `tol` of its course. */
+function simplify(p: Pt[], tol: number): Pt[] {
+  const run = (q: Pt[]): Pt[] => {
+    const a = q[0], b = q[q.length - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+    let far = 0, at = 0
+    q.forEach((c, i) => { const d = Math.abs(cross2(a, b, c)) / l; if (d > far) { far = d; at = i } })
+    return far <= tol ? [a, b] : [...run(q.slice(0, at + 1)).slice(0, -1), ...run(q.slice(at))]
+  }
+  let k = 0
+  p.forEach((c, i) => { if (Math.hypot(c[0] - p[0][0], c[1] - p[0][1]) > Math.hypot(p[k][0] - p[0][0], p[k][1] - p[0][1])) k = i })
+  return [...run(p.slice(0, k + 1)).slice(0, -1), ...run([...p.slice(k), p[0]]).slice(0, -1)]
+}
+
+/** Triangles of an outline with holes, by ear clipping; each hole is first joined to the outline by a slit. */
+function triangulate(outline: Pt[], holes: Pt[][]): [Pt, Pt, Pt][] {
+  let ring = area(outline) > 0 ? [...outline] : [...outline].reverse()
+  const rest = holes.map((h) => (area(h) < 0 ? h : [...h].reverse()))
+  while (rest.length) {
+    const edges = [ring, ...rest].flatMap((r) => r.map((a, i) => [a, r[(i + 1) % r.length]] as [Pt, Pt]))
+    const pairs = rest.flatMap((h, k) => h.flatMap((q, j) => ring.map((p, i) => ({ i, j, k, d: Math.hypot(p[0] - q[0], p[1] - q[1]) }))))
+    pairs.sort((a, b) => a.d - b.d)
+    const cut = pairs.find(({ i, j, k }) => !edges.some(([a, b]) => crosses(ring[i], rest[k][j], a, b)))
+    if (!cut) throw new Error('no slit to a hole')
+    const [h] = rest.splice(cut.k, 1)
+    ring = [...ring.slice(0, cut.i + 1), ...h.slice(cut.j), ...h.slice(0, cut.j + 1), ...ring.slice(cut.i)]
+  }
+  const out: [Pt, Pt, Pt][] = []
+  while (ring.length > 3) {
+    const n = ring.length
+    let ear = -1, best = -Infinity
+    for (let i = 0; i < n; i++) {
+      const a = ring[(i + n - 1) % n], b = ring[i], c = ring[(i + 1) % n]
+      const t = cross2(a, b, c)
+      if (t <= 1e-9) continue
+      if (ring.some((p) => !same(p, a) && !same(p, b) && !same(p, c) && cross2(a, b, p) >= 0 && cross2(b, c, p) >= 0 && cross2(c, a, p) >= 0)) continue
+      // the roundest ear first, so no long slivers are left
+      const q = t / (Math.hypot(c[0] - a[0], c[1] - a[1]) ** 2 + Math.hypot(b[0] - a[0], b[1] - a[1]) ** 2 + Math.hypot(c[0] - b[0], c[1] - b[1]) ** 2)
+      if (q > best) { best = q; ear = i }
+    }
+    if (ear < 0) {
+      // only points on a straight line are left to drop
+      ear = ring.findIndex((b, i) => Math.abs(cross2(ring[(i + n - 1) % n], b, ring[(i + 1) % n])) <= 1e-9)
+      if (ear < 0) throw new Error('outline crosses itself')
+    } else out.push([ring[(ear + n - 1) % n], ring[ear], ring[(ear + 1) % n]])
+    ring.splice(ear, 1)
+  }
+  if (Math.abs(area(ring)) > 1e-9) out.push(ring as [Pt, Pt, Pt])
+  return out
+}
+
+/** A flat shape facing `n`. */
+function fill(p: Part, outline: Pt[], place: (q: Pt) => V3, n: V3, holes: Pt[][] = []) {
+  for (const t of triangulate(outline, holes)) p.tri(place(t[0]), place(t[1]), place(t[2]), undefined, undefined, undefined, [n, n, n])
+}
+
+// ---------------------------------------------------------------- the crest
+
+const pts = (s: string) => s.trim().split(/\s+/).map((q) => q.split(',').map(Number) as Pt)
+
+const HULL = pts(`152,705 260,728 388,758 393,800 406,838 428,868 466,890 505,880 530,850 543,800 547,722 700,690 840,660 830,772 705,797
+  700,850 684,915 655,980 612,1035 565,1073 520,1097 480,1106 438,1100 393,1074 348,1033 305,970 270,892 252,825 246,782 155,726`)
+const RUDDER = pts('716,810 755,803 765,1022 628,1070 668,1025 700,950 714,880')
+const MAST = pts('448,630 464,628 472,872 450,874')
+const NEST = pts('403,314 470,314 462,370 446,384 445,400 432,402 430,384 412,372')
+const SPIKE = pts('428,258 440,258 441,314 429,314')
+const YARD = pts('246,440 677,335 681,346 250,454')
+const SAIL = pts(`284,466 370,446 470,420 560,398 655,373 634,430 622,490 622,540 635,600 656,662 610,642 560,630 500,627 450,634 400,652 360,680 333,708
+  305,665 283,600 273,540 275,500`)
+const BODY = pts(`328,478 345,469 372,461 388,460 384,495 386,520 396,538 408,543 430,530 452,519 476,500 500,477 515,462 532,456 548,461 557,472 560,458 552,442
+  552,426 562,418 574,428 575,448 571,470 573,500 581,526 600,552 596,568 603,590 610,612 598,618 585,607 573,619 565,607 545,607 548,598 567,592 566,574 555,554
+  540,540 533,522 535,506 524,496 508,494 497,500 486,514 479,532 470,548 456,566 440,580 422,592 404,600 392,601 377,613 367,627 390,628 381,639 362,642 350,652
+  346,669 336,672 333,660 339,647 320,646 316,634 333,630 320,618 315,604 325,599 340,617 354,620 372,590 372,580 360,592 346,600 343,575 347,545 352,520 354,500 346,490`)
+const PAW = pts(`312,490 323,489 319,510 325,528 339,546 331,554 315,546 313,565 310,583 301,583 299,562 303,545 289,536 289,524 303,527 299,512 289,504 292,496 305,501`)
+const HIND = pts('499,510 515,501 527,508 526,532 530,552 537,572 538,588 530,592 540,600 528,607 505,602 495,611 478,604 464,598 470,587 492,590 502,580 498,565 487,556 488,535')
+const WING = pts('404,536 399,500 402,470 414,455 450,444 480,431 534,411 520,428 492,443 509,446 491,462 474,481 454,498 434,515 416,531')
+const TUFT = pts('583,440 580,420 588,404 622,396 610,414 598,428 594,445 596,466 586,474 579,464 588,456')
+
+/** The crop's ring: its centre and half axes. The scoreboard is seen at a slant, so the circle is an ellipse. */
+const CU = 505, CV = 698, AU = 408, AV = 560
+/** The sign's own turn and the size of its drawing within the ring, from the facade photo. */
+const TURN = (3.2 * Math.PI) / 180, SIZE = 0.93
 
 /**
- * Draw the crest on a west-facing wall at `x`, centred at height `z`, with
- * outer radius `r` metres. `lettered` adds the club's name (the detail model).
+ * The crest as a round sign box on a west-facing wall at `x`, centred at
+ * height `z`, with outer radius `r` metres. `fine` is the detail model's.
  */
-export function crest({ white, blue, red }: CrestParts, x: number, z: number, r: number, lettered: boolean) {
-  const k = r / R
-  // a reader west of the wall has south on their right
-  const at = ([u, v]: Pt, layer: number): V3 => [x - 0.07 * layer, -(u - CU) * k, z + (CV - v) * k]
+export function crest({ white, blue, red }: SignParts, x: number, z: number, r: number, fine: boolean) {
+  const DEPTH = 0.5, n = fine ? 40 : 20
   const N: V3 = [-1, 0, 0]
-  /** A polygon that its first point can see all of. */
-  const poly = (p: Part, pts: Pt[], layer: number) => {
-    for (let i = 1; i + 1 < pts.length; i++)
-      p.tri(at(pts[0], layer), at(pts[i], layer), at(pts[i + 1], layer), undefined, undefined, undefined, [N, N, N])
+  // (a, b): units of the radius, a to the reader's right (south), b down
+  const put = (a: number, b: number, layer: number): V3 => [x - DEPTH - 0.07 * layer, -a * r, z - b * r]
+  const at = (layer: number) => ([u, v]: Pt): V3 => {
+    const a = ((u - CU) / AU) * SIZE, b = ((v - CV) / AV) * SIZE
+    return put(a * Math.cos(TURN) - b * Math.sin(TURN), a * Math.sin(TURN) + b * Math.cos(TURN), layer)
   }
-  /** A band between two edges with the same number of points. */
-  const band = (p: Part, a: Pt[], b: Pt[], layer: number) => {
-    for (let i = 0; i + 1 < a.length; i++) {
-      poly(p, [a[i], a[i + 1], b[i + 1]], layer)
-      poly(p, [a[i], b[i + 1], b[i]], layer)
-    }
+  const rim = (k: number, radius: number, layer: number) => {
+    const t = (k * 2 * Math.PI) / n
+    return put(Math.cos(t) * radius, Math.sin(t) * radius, layer)
   }
-  const disc = (p: Part, radius: number, layer: number) => {
-    const n = lettered ? 40 : 24
-    poly(p, Array.from({ length: n }, (_, i) => [CU + radius * Math.cos((i / n) * 2 * Math.PI), CV + radius * Math.sin((i / n) * 2 * Math.PI)] as Pt), layer)
+  const INNER = 0.895
+  for (let k = 0; k < n; k++) {
+    // the box's blue edge and face ring, and the white face
+    const [a, b] = [rim(k, 1, 0), rim(k + 1, 1, 0)]
+    const out = (p: V3): V3 => { const l = Math.hypot(p[1], p[2] - z); return [0, p[1] / l, (p[2] - z) / l] }
+    const [a0, b0]: V3[] = [[x, a[1], a[2]], [x, b[1], b[2]]]
+    blue.tri(a0, b0, b, undefined, undefined, undefined, [out(a), out(b), out(b)])
+    blue.tri(a0, b, a, undefined, undefined, undefined, [out(a), out(b), out(a)])
+    const [c, d] = [rim(k, INNER, 0), rim(k + 1, INNER, 0)]
+    blue.tri(a, b, d, undefined, undefined, undefined, [N, N, N])
+    blue.tri(a, d, c, undefined, undefined, undefined, [N, N, N])
+    if (k > 0 && k + 1 < n) white.tri(rim(0, INNER, 0), c, d, undefined, undefined, undefined, [N, N, N])
   }
-  disc(blue, R, 1)
-  disc(white, R - 44, 2)
+  const shape = (p: Part, s: Pt[], layer: number, tol: number) => fill(p, fine ? s : simplify(s, tol), at(layer), N)
+  shape(red, HULL, 1, 7)
+  shape(red, RUDDER, 1, 10)
+  shape(red, MAST, 1, 0)
+  shape(red, NEST, 1, 8)
+  shape(red, SPIKE, 1, 0)
+  shape(red, YARD, 1, 0)
+  shape(blue, SAIL, 1, 6)
+  for (const s of fine ? [BODY, PAW, HIND, WING, TUFT] : [BODY, WING]) shape(white, s, 2, 9)
+  if (fine) {
+    shape(blue, pts('363,474 369,469 375,475 369,482'), 3, 0) // the eye
+    for (const s of ['414,518 421,470 479,448 480,454 429,476 422,512', '434,506 442,482 486,460 484,467 449,487 442,501']) shape(blue, pts(s), 3, 0) // the pinions
+  }
 
-  // the cog's hull, from the port wing round to the high stern
-  band(red,
-    [[112, 481], [215, 502], [378, 531], [385, 575], [402, 615], [432, 642], [468, 651], [510, 642], [540, 615], [553, 573], [558, 505], [745, 468], [890, 443]],
-    [[125, 517], [215, 552], [224, 642], [258, 720], [325, 784], [400, 818], [485, 830], [570, 821], [648, 794], [712, 730], [742, 645], [750, 567], [878, 542]], 3)
-  poly(red, [[803, 772], [655, 800], [715, 745], [748, 680], [764, 588], [803, 576]], 3)
-
-  // mast, crow's nest and yard
-  poly(red, [[444, 420], [466, 420], [472, 630], [455, 630]], 3)
-  poly(red, [[422, 105], [436, 105], [446, 225], [432, 225]], 3)
-  poly(red, [[398, 148], [470, 148], [462, 203], [412, 207]], 4)
-  poly(red, [[220, 262], [700, 166], [704, 182], [224, 280]], 3)
-
-  // the sail, its trailing edge hollow
-  band(blue,
-    [[258, 285], [330, 272], [420, 255], [520, 236], [610, 218]],
-    [[316, 486], [380, 432], [450, 404], [560, 407], [632, 422]], 3)
-  poly(blue, [[610, 218], [682, 204], [646, 262], [640, 330], [632, 422]], 3)
-  poly(blue, [[632, 422], [640, 330], [656, 398], [684, 447]], 3)
-  poly(blue, [[316, 486], [262, 432], [246, 360], [258, 285]], 3)
-
-  // the griffin, facing the mast's port side: wing, body, head, legs and tail
-  poly(white, [[430, 318], [398, 296], [468, 268], [566, 252], [528, 286], [478, 306]], 4)
-  poly(white, [[430, 318], [510, 308], [562, 330], [545, 366], [505, 345], [440, 355], [398, 386], [372, 355], [368, 330]], 4)
-  poly(white, [[372, 345], [302, 340], [318, 316], [348, 286], [392, 298], [380, 322]], 4)
-  poly(white, [[532, 345], [578, 362], [592, 396], [548, 390], [556, 372]], 4)
-  poly(white, [[392, 352], [352, 400], [322, 386], [364, 346]], 4)
-  poly(white, [[552, 326], [590, 300], [602, 268], [612, 312], [572, 350]], 4)
-
-  if (!lettered) return
-  // "F.C. HANSA" round the foot of the hull, the letters' heads to the middle
-  const AU = 480, AV = 540, BASE = 246, CAP = 76, W = 0.66
+  // "F.C. HANSA" round the hull's foot, the letters' heads to the middle
+  const A0 = -0.07, B0 = 0.17, BASE = 0.465, CAP = 0.165, W = 0.7
   const glyph: Record<string, (p: Pen) => Pen> = {
     F: (p) => p.moveTo([0, 0]).lineTo([0, 1]).lineTo([W, 1]).moveTo([0, 0.54]).lineTo([W * 0.8, 0.54]),
     C: (p) => p.moveTo([W, 0.82]).cubicTo([W * 0.7, 1.08], [0, 1.08], [0, 0.5]).cubicTo([0, -0.08], [W * 0.7, -0.08], [W, 0.18]),
@@ -83,19 +167,61 @@ export function crest({ white, blue, red }: CrestParts, x: number, z: number, r:
     A: (p) => p.moveTo([0, 0]).lineTo([W / 2, 1]).lineTo([W, 0]).moveTo([W * 0.18, 0.34]).lineTo([W * 0.82, 0.34]),
     N: (p) => p.moveTo([0, 0]).lineTo([0, 1]).lineTo([W, 0]).lineTo([W, 1]),
     S: (p) => p.moveTo([W, 0.85]).cubicTo([W * 0.55, 1.12], [-W * 0.1, 0.95], [W * 0.08, 0.68]).cubicTo([W * 0.25, 0.46], [W * 1.05, 0.52], [W, 0.24]).cubicTo([W * 0.95, -0.1], [W * 0.3, -0.08], [0, 0.14]),
-    '.': (p) => p.moveTo([W / 2 - 0.08, 0.08]).lineTo([W / 2 + 0.08, 0.08]),
+    '.': (p) => p.moveTo([W / 2 - 0.1, 0.08]).lineTo([W / 2 + 0.1, 0.08]),
   }
+  if (!fine) return // too small to read in the low model
   // each letter's angle from straight down, in degrees, as on the crest
-  for (const [ch, deg] of [['F', -73], ['.', -59], ['C', -45], ['.', -30], ['H', -15], ['A', 5], ['N', 25], ['S', 45], ['A', 65]] as [string, number][]) {
+  for (const [ch, deg] of [['F', -78], ['.', -64], ['C', -48], ['.', -31], ['H', -14], ['A', 13], ['N', 39], ['S', 63], ['A', 87]] as [string, number][]) {
     const pen = glyph[ch](new Pen())
     strokes(white, pen.paths, {
-      width: 0.21,
+      width: 0.2,
       depth: 1,
       place: (u, v, w) => {
         const radius = BASE - v * CAP
         const a = (deg * Math.PI) / 180 + ((u - W / 2) * CAP) / (BASE - CAP / 2)
-        return at([AU + radius * Math.sin(a), AV + radius * Math.cos(a)], 3 + w)
+        const [p, q] = [SIZE * (A0 + radius * Math.sin(a)), SIZE * (B0 + radius * Math.cos(a))]
+        return put(p * Math.cos(TURN) - q * Math.sin(TURN), p * Math.sin(TURN) + q * Math.cos(TURN), 1 + w)
       },
     })
+  }
+}
+
+// ---------------------------------------------------------------- the lettering
+
+const SCRIPT: string[][] = [
+  ['308,36 334,36 359,39 380,45 395,54 404,64 408,79 408,98 404,121 394,145 380,172 359,204 338,232 297,279 260,313 210,352 209,355 224,352 246,344 265,336 295,320 337,290 418,220 430,213 443,209 462,208 469,211 472,216 470,220 466,223 448,224 441,226 436,231 434,237 434,245 445,276 445,293 447,293 454,290 469,282 480,273 499,249 524,221 523,220 512,222 521,212 530,206 543,201 571,174 584,165 605,156 624,152 635,154 637,157 635,161 591,197 591,198 598,199 599,201 586,218 566,217 521,260 509,275 505,283 505,290 512,294 521,294 530,291 555,276 583,251 604,229 618,218 633,210 655,208 662,208 669,212 672,217 670,221 663,225 641,225 634,229 631,237 632,243 635,252 639,260 643,261 646,270 649,281 649,289 660,289 674,271 697,250 713,240 739,228 765,219 787,217 802,218 808,221 812,225 814,233 810,245 802,255 790,263 758,276 733,282 707,286 704,293 707,300 714,303 725,305 740,304 768,299 789,290 797,286 810,269 830,252 848,240 873,227 891,221 910,218 925,217 936,219 944,226 945,238 941,248 928,260 914,268 894,276 840,288 838,293 839,297 846,303 858,305 878,304 908,297 932,285 957,264 981,236 997,222 1012,212 1033,207 1046,209 1050,212 1051,216 1050,220 1047,224 1024,226 1019,229 1017,235 1018,245 1030,272 1033,280 1034,292 1036,293 1053,284 1067,272 1087,240 1102,221 1101,220 1093,223 1091,222 1093,218 1099,211 1106,205 1119,200 1145,172 1155,165 1172,156 1196,151 1206,153 1208,156 1208,159 1168,195 1168,197 1174,198 1176,199 1167,216 1163,218 1148,216 1145,217 1118,244 1100,266 1094,275 1091,285 1093,291 1100,294 1112,293 1128,284 1137,278 1163,253 1183,239 1200,231 1235,217 1267,213 1287,216 1297,223 1302,228 1304,233 1303,239 1300,243 1284,254 1272,260 1272,258 1276,239 1275,233 1273,229 1269,226 1262,226 1244,230 1223,241 1206,253 1185,274 1180,283 1178,288 1180,292 1184,293 1191,292 1197,290 1224,271 1251,245 1261,242 1268,244 1270,246 1255,268 1252,278 1252,286 1254,290 1258,293 1274,291 1295,279 1315,258 1337,240 1373,220 1393,212 1415,209 1428,214 1456,182 1475,163 1494,152 1516,148 1524,148 1529,150 1531,153 1529,158 1462,217 1429,250 1417,266 1412,277 1411,286 1416,291 1425,292 1433,290 1453,279 1473,261 1490,239 1507,221 1517,213 1525,210 1536,212 1540,214 1516,243 1499,268 1494,278 1493,284 1495,288 1499,291 1510,289 1530,279 1537,273 1548,258 1559,247 1582,231 1612,217 1641,211 1654,211 1662,213 1671,218 1677,226 1679,236 1679,249 1675,264 1668,278 1669,280 1676,278 1684,273 1720,235 1737,220 1749,213 1759,212 1765,214 1750,236 1775,217 1786,211 1795,209 1804,210 1812,215 1817,223 1819,232 1815,250 1808,266 1795,285 1793,291 1794,294 1797,295 1803,293 1822,284 1847,266 1851,267 1852,273 1839,290 1819,308 1796,320 1775,326 1764,325 1755,321 1750,313 1749,302 1751,293 1757,281 1786,242 1786,233 1784,230 1781,229 1774,231 1762,237 1747,249 1732,264 1725,273 1715,292 1703,322 1696,326 1672,326 1668,324 1665,314 1665,306 1669,297 1667,295 1653,297 1636,309 1619,319 1595,326 1570,327 1550,323 1538,314 1530,300 1510,314 1493,323 1481,327 1466,327 1458,323 1453,316 1452,310 1455,297 1454,296 1432,313 1412,324 1402,328 1392,328 1380,324 1374,317 1372,308 1375,292 1341,318 1331,323 1314,327 1303,327 1294,323 1288,316 1283,306 1268,316 1247,326 1234,329 1223,327 1216,324 1211,316 1210,308 1213,294 1188,313 1167,324 1154,328 1142,328 1134,325 1128,318 1123,305 1106,317 1090,326 1076,329 1065,329 1057,326 1052,319 1051,312 1052,300 1039,307 1025,313 1018,319 1006,324 988,328 974,329 957,328 943,323 935,315 933,308 936,301 942,297 951,295 970,295 979,290 983,282 980,267 980,251 946,287 933,298 908,315 883,326 858,330 836,332 814,330 807,327 798,320 790,305 772,316 751,325 725,330 701,331 686,330 674,327 662,319 657,309 648,309 636,312 617,322 594,327 578,328 567,326 549,319 544,314 542,308 544,302 549,297 559,294 581,294 587,291 592,287 595,280 594,264 596,248 571,275 545,299 524,313 498,327 482,330 471,329 466,326 462,322 461,316 463,300 412,324 395,328 380,329 365,327 350,321 342,315 341,307 345,299 351,296 360,294 379,295 385,293 390,289 395,282 394,264 397,249 325,316 284,344 247,365 220,377 190,386 169,388 148,388 124,397 101,403 75,407 55,407 39,401 29,389 25,373 27,353 31,338 40,316 59,281 62,251 72,217 81,196 98,166 121,136 141,115 167,93 191,77 221,60 248,49 274,41', '332,59 305,63 280,71 257,81 227,98 197,118 168,143 140,171 120,195 116,203 116,205 145,178 169,159 194,144 210,139 230,138 248,144 260,153 264,162 261,168 245,174 230,181 208,196 185,214 148,250 125,274 105,298 104,301 107,308 116,325 123,334 134,344 145,351 151,349 171,336 231,289 290,231 320,195 344,163 362,135 371,117 377,97 378,82 374,71 366,63 352,60', '1644,227 1633,230 1620,237 1606,247 1595,259 1586,270 1582,280 1581,289 1585,295 1594,297 1608,292 1630,277 1630,263 1633,251 1641,242 1656,234 1655,230 1653,227', '1409,224 1391,231 1367,250 1352,266 1341,281 1339,286 1340,290 1346,292 1356,289 1370,279 1382,268 1417,227 1416,224', '913,233 895,240 883,247 863,261 853,271 888,263 911,252 920,246 923,238 921,233', '781,233 751,246 734,258 720,271 758,261 783,250 790,244 792,238 789,233', '75,348 72,359 74,369 83,373 97,371 97,369 89,362'],
+  ['1580,151 1586,152 1591,156 1591,163 1587,172 1578,181 1571,185 1562,187 1556,185 1554,182 1553,178 1557,168 1569,156'],
+]
+const CAPTION: string[][] = [
+  ['414,357 418,358 416,367 371,367 369,369 368,376 370,378 409,378 410,379 408,387 368,388 367,389 364,403 353,403 358,358'],
+  ['436,392 441,393 444,397 443,401 438,404 433,403 431,400 432,395'],
+  ['503,356 515,356 525,358 534,363 538,368 528,372 522,368 515,366 503,366 497,367 491,370 486,376 485,382 487,388 496,393 508,394 518,392 528,386 537,391 532,396 517,403 501,404 484,400 475,392 472,381 476,369 487,360'],
+  ['560,392 565,392 568,395 568,400 565,403 559,403 556,400 556,395'],
+  ['667,357 671,358 670,372 673,374 705,374 707,369 708,357 719,357 717,403 705,402 705,385 672,383 669,385 668,402 657,402 659,358 660,357'],
+  ['778,357 793,359 818,402 807,403 800,394 778,394 766,394 758,403 747,403 775,359', '783,367 774,381 773,384 794,384 793,381 786,368'],
+  ['858,357 862,358 895,388 897,377 897,358 899,357 909,358 908,403 895,402 862,372 860,374 860,402 848,403 848,359 850,357'],
+  ['974,356 984,356 998,360 999,362 996,369 978,365 965,366 955,368 953,371 953,373 958,375 984,376 996,378 1000,381 1002,385 1002,391 1000,395 991,401 978,405 960,404 944,400 943,398 947,391 958,394 970,395 982,394 989,391 990,388 987,385 953,383 946,380 942,375 942,368 947,362 960,358'],
+  ['1056,357 1071,357 1100,402 1088,403 1080,394 1048,393 1046,394 1040,402 1029,402', '1063,367 1054,383 1074,383'],
+  ['1193,356 1240,356 1248,359 1253,366 1254,375 1251,381 1245,386 1253,401 1242,401 1232,386 1218,386 1207,387 1206,402 1195,402 1192,382 1192,358', '1215,365 1206,366 1205,374 1207,376 1236,376 1240,375 1242,372 1241,368 1237,365'],
+  ['1309,354 1322,354 1333,356 1341,359 1347,364 1352,371 1354,378 1352,387 1348,394 1341,399 1334,401 1316,403 1303,400 1291,392 1286,381 1287,369 1290,364 1296,359', '1315,363 1307,365 1300,370 1298,378 1301,386 1308,391 1317,393 1328,393 1336,389 1340,381 1337,371 1328,365'],
+  ['1403,353 1414,353 1439,358 1438,365 1436,366 1421,363 1408,363 1396,366 1393,369 1396,372 1427,374 1439,377 1443,381 1445,387 1444,392 1441,396 1431,401 1416,403 1399,402 1386,397 1389,389 1413,393 1426,392 1433,388 1432,385 1429,383 1397,381 1389,379 1384,375 1381,369 1384,362 1395,355'],
+  ['1472,354 1528,355 1529,362 1528,364 1509,364 1507,365 1510,400 1500,401 1498,400 1494,365 1472,364 1470,357'],
+  ['1586,353 1599,353 1609,356 1617,360 1624,366 1628,373 1629,383 1626,390 1621,396 1609,401 1591,402 1576,397 1566,389 1560,377 1561,370 1563,365 1573,356', '1591,362 1581,364 1575,370 1573,377 1577,385 1582,390 1591,392 1602,392 1611,389 1616,380 1612,370 1603,364'],
+  ['1681,353 1695,353 1705,355 1714,360 1720,365 1712,370 1705,366 1696,363 1686,363 1678,365 1673,369 1670,375 1671,379 1675,387 1685,392 1698,393 1708,390 1715,385 1724,389 1723,393 1719,397 1710,401 1694,403 1679,400 1666,392 1660,386 1658,381 1657,373 1658,368 1666,359'],
+  ['1752,355 1763,355 1766,373 1768,376 1796,355 1811,355 1791,373 1822,400 1809,400 1782,380 1769,389 1770,400 1759,400'],
+]
+
+/** The lettering's grid: its middle, its two ends and the banner's lower and upper edge. */
+export const LOGO = { mid: 939, left: 25, right: 1852, foot: 430, head: 12 }
+
+/**
+ * The north banner's lettering, flat and white, facing `n`. `place` maps the
+ * grid (u to the reader's right, v down). The low model has the name only.
+ */
+export function logo(white: Part, place: (u: number, v: number) => V3, n: V3, fine: boolean) {
+  const at = ([u, v]: Pt) => place(u, v)
+  for (const [outline, ...holes] of fine ? [...SCRIPT, ...CAPTION] : SCRIPT) {
+    const cut = (s: string) => (fine ? pts(s) : simplify(pts(s), 3.2))
+    fill(white, cut(outline), at, n, holes.map(cut))
   }
 }

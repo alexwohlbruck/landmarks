@@ -1,0 +1,15 @@
+{
+  "id": "rostock-traditionsschiff",
+  "name": "Traditionsschiff Typ Frieden",
+  "model": "rostock-traditionsschiff",
+  "place": "rostock",
+  "lng": 12.0865663,
+  "lat": 54.141848,
+  "bearing": 339.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2447858",
+  "replaces": [
+    "way/54570613"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "rostock-westmole-leuchtfeuer",
+  "name": "Molenfeuer Westmole",
+  "model": "rostock-westmole-leuchtfeuer",
+  "place": "rostock",
+  "lng": 12.087256,
+  "lat": 54.186812,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/205192343"
+  ]
+}

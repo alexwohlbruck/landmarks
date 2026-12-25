@@ -1,0 +1,30 @@
+{
+  "id": "rostock-campusbibliothek",
+  "name": "Campusbibliothek Südstadt",
+  "model": "rostock-campusbibliothek",
+  "place": "rostock",
+  "lng": 12.1037108,
+  "lat": 54.0755126,
+  "bearing": 47.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/33740176",
+    "way/199407084",
+    "way/199407085",
+    "way/199407087",
+    "way/199407088",
+    "way/199407090",
+    "way/206291764",
+    "way/206291765",
+    "way/206291766",
+    "way/206291767",
+    "way/206291768",
+    "way/206291769",
+    "way/206291770",
+    "way/206291771",
+    "way/206291772",
+    "way/206291773",
+    "way/206291774"
+  ]
+}

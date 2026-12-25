@@ -1,0 +1,125 @@
+{
+  "id": "rostock-marienkirche",
+  "file": "models/rostock-marienkirche.glb",
+  "detail": "models/rostock-marienkirche.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/rostock-marienkirche.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick-gothic",
+    "gothic",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Rostock's main parish church: a brick Gothic cross basilica with a transept almost as long as the church, a crossing turret, and the broad Westbau with rows of pale blind niches under red tile roofs and a copper lantern and spire, 86 m high.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. Marien Rostock 2026a",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Marien_Rostock_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Marienkirche Westbau",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_Westbau.jpg",
+      "author": "Josef Streichholz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marienkirche Rostock Chor",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_Rostock_Chor.jpg",
+      "author": "Josef Streichholz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marienkirche Rostock Markt",
+      "url": "https://commons.wikimedia.org/wiki/File:Marienkirche_Rostock_Markt.jpg",
+      "author": "Jojoo64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock asv2018-05 img38 NeuerMarkt",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_asv2018-05_img38_NeuerMarkt.jpg",
+      "author": "A.Savin",
+      "license": "FAL"
+    },
+    {
+      "title": "WLM - 2020 - Rostock - Marienkirche und Böschung",
+      "url": "https://commons.wikimedia.org/wiki/File:WLM_-_2020_-_Rostock_-_Marienkirche_und_B%C3%B6schung.jpg",
+      "author": "Moahim",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock nördl Altstadt mit der Marienkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_n%C3%B6rdl_Altstadt_mit_der_Marienkirche.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock, Marienkirche -- 2024 -- 5441",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Marienkirche_--_2024_--_5441.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Marienkirche -- 2024 -- 5443",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Marienkirche_--_2024_--_5443.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20140327 Rostock Marienkirche DSC09871 PtrQs",
+      "url": "https://commons.wikimedia.org/wiki/File:20140327_Rostock_Marienkirche_DSC09871_PtrQs.jpg",
+      "author": "PtrQs",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Marienkirche 2011-03-08",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Marienkirche_2011-03-08.jpg",
+      "author": "Schiwago",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Marienkirche (Rostock) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Marienkirche_(Rostock)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

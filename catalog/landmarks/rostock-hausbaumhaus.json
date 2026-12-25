@@ -1,0 +1,15 @@
+{
+  "id": "rostock-hausbaumhaus",
+  "name": "Hausbaumhaus",
+  "model": "rostock-hausbaumhaus",
+  "place": "rostock",
+  "lng": 12.135993,
+  "lat": 54.090805,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q1591000",
+  "replaces": [
+    "way/34392373"
+  ]
+}

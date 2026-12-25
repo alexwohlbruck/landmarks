@@ -1,0 +1,167 @@
+{
+  "id": "rostock-rathaus",
+  "detail": "models/rostock-rathaus.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "brick-gothic",
+    "baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Rostock's town hall on the Neuer Markt: the Gothic brick show wall with its seven turrets rising behind the pink baroque front building of 1727-29 with its arcade and clock gable.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock, Rathaus -- 2024 -- 5457",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Rathaus_--_2024_--_5457.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Rathaus -- 2024 -- 5447",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Rathaus_--_2024_--_5447.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Rathaus, Eingang -- 2024 -- 5462",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Rathaus,_Eingang_--_2024_--_5462.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostocker Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostocker_Rathaus.jpg",
+      "author": "Jonas Rogowski",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rathaus (Rostock), 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_(Rostock),_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus (Rostock), 2019 (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_(Rostock),_2019_(02).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostocker Rathaus at night",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostocker_Rathaus_at_night.jpg",
+      "author": "Bundesstefan",
+      "license": "Public domain"
+    },
+    {
+      "title": "Rostock Rathaus 20190930",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Rathaus_20190930.JPG",
+      "author": "Hajotthu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mecklenburg-Vorpommern Rostock Rathaus 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Mecklenburg-Vorpommern_Rostock_Rathaus_01.jpg",
+      "author": "Calips",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rathaus Rostock, 2026-02-27",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Rostock,_2026-02-27.jpeg",
+      "author": "Nylki",
+      "license": "CC0"
+    },
+    {
+      "title": "Rathaus-Rostock-2026-09-msu-1-0807",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus-Rostock-2026-09-msu-1-0807.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Rostock 20190808 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Rostock_20190808_01.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock town hall during roadworks on the square",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_town_hall_during_roadworks_on_the_square.jpg",
+      "author": "Андрей Романенко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock (RW 0229 31732)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_(RW_0229_31732).jpg",
+      "author": "Hansa Luftbild",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1990-0621-018, Rostock, Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-0621-018,_Rostock,_Rathaus.jpg",
+      "author": "Jürgen Sindermann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rathaus Rostock",
+      "url": "https://www.flickr.com/photos/28224460@N00/7772910622",
+      "author": "tm-md",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rathaus Rostock",
+      "url": "https://www.flickr.com/photos/28224460@N00/6161518655",
+      "author": "tm-md",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rathaus Rostock",
+      "url": "https://www.flickr.com/photos/28224460@N00/6161517133",
+      "author": "tm-md",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Rathaus Rostock (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Rathaus_Rostock",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-rathaus.glb",
+  "source": "generators/rostock-rathaus.ts"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "rostock-wasserturm",
+  "detail": "models/rostock-wasserturm.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "brick-gothic-revival",
+    "historic",
+    "industrial-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Rostock's city water tower of 1903 on Blücherstraße: a tapering round brick shaft patterned with glazed spiral and zigzag stripes, carrying a wider heptagonal crown with seven copper-spired turrets, pointed blind arches and stepped merlons.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wasserturm Rostock 2024-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Rostock_2024-2.jpg",
+      "author": "Artessa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserturm Rostock 2024-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Rostock_2024-1.JPG",
+      "author": "Artessa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserturm Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Rostock.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Wasserturm 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Wasserturm_1.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Wasserturm 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Wasserturm_2.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserturm, Rostock, Blücherstraße 43",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm,_Rostock,_Bl%C3%BCcherstra%C3%9Fe_43.jpg",
+      "author": "JohnMiIIer88",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rostock Wasserturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Wasserturm.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Rostock water tower 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_water_tower_02.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserturm Rostock 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Rostock_2021.jpg",
+      "author": "Dottoressa2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM and DOP (Mecklenburg-Vorpommern)",
+      "url": "https://www.geodaten-mv.de/",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/rostock-wasserturm.glb",
+  "source": "generators/rostock-wasserturm.ts"
+}

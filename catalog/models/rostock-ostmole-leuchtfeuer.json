@@ -1,0 +1,100 @@
+{
+  "id": "rostock-ostmole-leuchtfeuer",
+  "detail": "models/rostock-ostmole-leuchtfeuer.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "pier-light",
+    "maritime"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The red and white steel pier-head light on the Warnemünde east pier (1998), marking the port side of the entrance to the Warnow.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock Ostsee (49833373957)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Ostsee_(49833373957).jpg",
+      "author": "Federal Waterways Engineering and Research Institute",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Warnemuende-42-Molenfeuer Ost-2023-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnemuende-42-Molenfeuer_Ost-2023-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Molenfeuer Ost",
+      "url": "https://commons.wikimedia.org/wiki/File:Molenfeuer_Ost.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leuchtturm Ostmole Warnemünde 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Ostmole_Warnem%C3%BCnde_2022.JPG",
+      "author": "WSee",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Molenfeuer Ost Warnemünde",
+      "url": "https://commons.wikimedia.org/wiki/File:Molenfeuer_Ost_Warnem%C3%BCnde.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "The red Lighthouse in Warnemünde (23324224044)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_red_Lighthouse_in_Warnem%C3%BCnde_(23324224044).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ship light trails, Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Ship_light_trails,_Rostock.jpg",
+      "author": "Radomianin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Molenfeuer Warnemünde (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Molenfeuer_Warnem%C3%BCnde",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-ostmole-leuchtfeuer.glb",
+  "source": "generators/rostock-ostmole-leuchtfeuer.ts"
+}

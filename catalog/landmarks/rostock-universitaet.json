@@ -1,0 +1,20 @@
+{
+  "id": "rostock-universitaet",
+  "name": "Universität Rostock, Hauptgebäude",
+  "model": "rostock-universitaet",
+  "place": "rostock",
+  "lng": 12.133233,
+  "lat": 54.088041,
+  "bearing": -6.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q23559651",
+  "replaces": [
+    "way/34479429",
+    "way/299823419",
+    "way/299823420",
+    "way/299823423",
+    "way/299823425",
+    "way/299823426"
+  ]
+}

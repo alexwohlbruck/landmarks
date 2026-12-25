@@ -1,0 +1,125 @@
+{
+  "id": "rostock-universitaet",
+  "file": "models/rostock-universitaet.glb",
+  "detail": "models/rostock-universitaet.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/rostock-universitaet.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "neo-renaissance",
+    "terracotta",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The main building of the University of Rostock on Universitätsplatz, built 1866-70 by Hermann Willebrand in the Neo-Renaissance manner of the Mecklenburg Renaissance: a long four-storey block banded in terracotta, pink render and cream sgraffito, with a central risalit crowned by a semicircular pediment, lunette gables and small domed lanterns.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock, Universität, Hauptgebäude -- 2024 -- 5320",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Universit%C3%A4t,_Hauptgeb%C3%A4ude_--_2024_--_5320.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Universität, Hauptgebäude -- 2024 -- 5310",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Universit%C3%A4t,_Hauptgeb%C3%A4ude_--_2024_--_5310.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Universität, Hauptgebäude -- 2024 -- 5315",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Universit%C3%A4t,_Hauptgeb%C3%A4ude_--_2024_--_5315.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Universität, Hauptgebäude -- 2024 -- 5477",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Universit%C3%A4t,_Hauptgeb%C3%A4ude_--_2024_--_5477.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Universität, Hauptgebäude -- 2024 -- 5478",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Universit%C3%A4t,_Hauptgeb%C3%A4ude_--_2024_--_5478.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock, Universität, Hauptgebäude -- 2024 -- 5479",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock,_Universit%C3%A4t,_Hauptgeb%C3%A4ude_--_2024_--_5479.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptgebaeude Universitaet Rostock 20190808 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptgebaeude_Universitaet_Rostock_20190808_01.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptgebaeude Universitaet Rostock 20190808 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptgebaeude_Universitaet_Rostock_20190808_02.jpg",
+      "author": "Oriol Sastre",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Universitätshauptgebäude Rückseite 2012-06-23",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Universit%C3%A4tshauptgeb%C3%A4ude_R%C3%BCckseite_2012-06-23.jpg",
+      "author": "Schiwago",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Uni Rostock- Hauptgebaeude",
+      "url": "https://commons.wikimedia.org/wiki/File:Uni_Rostock-_Hauptgebaeude.jpg",
+      "author": "unknown (no author given on Wikimedia Commons)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hauptgebäude der Universität Rostock",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptgeb%C3%A4ude_der_Universit%C3%A4t_Rostock.jpg",
+      "author": "Birne1993",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Hauptgebäude der Universität Rostock (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hauptgeb%C3%A4ude_der_Universit%C3%A4t_Rostock",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
