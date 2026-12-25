@@ -1,0 +1,29 @@
+{
+  "id": "schwerin-marstall",
+  "name": "Marstall",
+  "model": "schwerin-marstall",
+  "place": "schwerin",
+  "lng": 11.42192,
+  "lat": 53.62768,
+  "bearing": 7.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1650907",
+  "replaces": [
+    "way/25541371",
+    "way/218618631",
+    "way/218618638",
+    "way/218618639",
+    "way/218618640",
+    "way/218618641",
+    "way/218618642",
+    "way/218618643",
+    "way/218618644",
+    "way/218618645",
+    "way/218618646",
+    "way/218618647",
+    "way/218618648",
+    "way/218618649",
+    "way/218618650"
+  ]
+}

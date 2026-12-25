@@ -1,0 +1,17 @@
+{
+  "id": "schwerin-siegessaeule",
+  "name": "Siegessäule",
+  "model": "schwerin-siegessaeule",
+  "place": "schwerin",
+  "lng": 11.4161303,
+  "lat": 53.6256499,
+  "bearing": 317,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2283143",
+  "replaces": [
+    "way/128491886",
+    "way/209982520",
+    "way/209982521"
+  ]
+}

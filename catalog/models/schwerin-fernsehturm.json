@@ -1,0 +1,105 @@
+{
+  "id": "schwerin-fernsehturm",
+  "file": "models/schwerin-fernsehturm.glb",
+  "detail": "models/schwerin-fernsehturm.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-fernsehturm.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "tv-tower",
+    "communications-tower",
+    "gdr-modernism",
+    "observation-deck"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Schweriner Fernsehturm in Großer Dreesch, a 1964 concrete TV tower with a white round shaft, three antenna platforms and an aluminium-clad turret with two rows of windows, shown as it stands since its red-and-white antenna top was shortened in 2025.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schweriner Fernsehturm.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweriner_Fernsehturm.JPG",
+      "author": "Sebastian Alm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fernsehturm Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Schwerin.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Fernsehturm Schwerin A.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Schwerin_A.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Fernsehturm Schwerin-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Schwerin-2.jpg",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin, Dreesch, Fernsehturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_Dreesch,_Fernsehturm.jpg",
+      "author": "Hartmut Leu",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Gagarinstraße, Schwerin (2025-02-23).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gagarinstra%C3%9Fe,_Schwerin_(2025-02-23).jpg",
+      "author": "Tmv23",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Landtagsprojekt Mecklenburg-Vorpommern 2013 by-RaBoe-173.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtagsprojekt_Mecklenburg-Vorpommern_2013_by-RaBoe-173.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "LAiV M-V press release 12.09.2025: Schweriner Fernsehturm bleibt höchstes Gebäude",
+      "url": "https://www.laiv-mv.de/static/LAIV/Geoinformation/Dateien/Blickpunkte/2025-09-12_PM_FernsehturmBleibtHoechstesGebaeude.pdf",
+      "author": "Landesamt für innere Verwaltung M-V"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 92663902 and building parts",
+      "url": "https://www.openstreetmap.org/way/92663902",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

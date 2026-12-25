@@ -1,0 +1,112 @@
+{
+  "id": "schwerin-sport-und-kongresshalle",
+  "file": "models/schwerin-sport-und-kongresshalle.glb",
+  "detail": "models/schwerin-sport-und-kongresshalle.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-sport-und-kongresshalle.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "modernist",
+    "gdr",
+    "arena",
+    "listed"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Schwerin's Sport- und Kongresshalle of 1958-62 by Hans Fröhlich, a listed GDR modernist arena whose saddle-shaped roof rests on raked, glazed end walls and clerestory sides, with low brick foyers and wings around it.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sport- und Kongresshalle Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sport-_und_Kongresshalle_Schwerin.jpg",
+      "author": "Sport- und Kongresshalle Schwerin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sport-Kongresshalle Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sport-Kongresshalle_Schwerin.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-C0915-0004-001, Schwerin, Sport- und Kongresshalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-C0915-0004-001,_Schwerin,_Sport-_und_Kongresshalle.jpg",
+      "author": "Ulrich Kohls",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-C0915-0004-002, Schwerin, Sport und Kongresshalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-C0915-0004-002,_Schwerin,_Sport_und_Kongresshalle.jpg",
+      "author": "Ulrich Kohls",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-C0915-0004-003, Schwerin, Sport- und Kongresshalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-C0915-0004-003,_Schwerin,_Sport-_und_Kongresshalle.jpg",
+      "author": "Ulrich Kohls",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-B0903-0025-002, Schwerin, Sport- und Kongresshalle, Stadion, Neustadt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-B0903-0025-002,_Schwerin,_Sport-_und_Kongresshalle,_Stadion,_Neustadt.jpg",
+      "author": "Horst Sturm",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-B0903-0025-005, Schwerin, Kindergarten Lamprechtsgrund, Spielplatz, Sport- und Kongresshalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-B0903-0025-005,_Schwerin,_Kindergarten_Lamprechtsgrund,_Spielplatz,_Sport-_und_Kongresshalle.jpg",
+      "author": "Horst Sturm",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-B0903-0025-001, Schwerin, Sport- und Kongresshalle, Wohnblock.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-B0903-0025-001,_Schwerin,_Sport-_und_Kongresshalle,_Wohnblock.jpg",
+      "author": "Horst Sturm",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wohnhochhaus Schwerin 1963.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wohnhochhaus_Schwerin_1963.jpg",
+      "author": "Heinrich Handorf",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 27533636 and building parts",
+      "url": "https://www.openstreetmap.org/way/27533636",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

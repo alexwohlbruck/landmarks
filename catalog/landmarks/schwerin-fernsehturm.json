@@ -1,0 +1,19 @@
+{
+  "id": "schwerin-fernsehturm",
+  "name": "Schweriner Fernsehturm",
+  "model": "schwerin-fernsehturm",
+  "place": "schwerin",
+  "lng": 11.457827,
+  "lat": 53.592609,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q2257120",
+  "replaces": [
+    "way/92663902",
+    "way/217881904",
+    "way/217879711",
+    "way/217881905",
+    "way/217881903"
+  ]
+}

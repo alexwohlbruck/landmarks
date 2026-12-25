@@ -1,0 +1,106 @@
+{
+  "id": "schwerin-saeulengebaeude",
+  "file": "models/schwerin-saeulengebaeude.glb",
+  "detail": "models/schwerin-saeulengebaeude.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-saeulengebaeude.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "market-hall",
+    "neoclassical",
+    "colonnade",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Säulengebäude (Neues Gebäude) on the north side of Schwerin's Markt, a classicist market hall of 1783-85 by Johann Joachim Busch with a long Doric colonnade of fourteen columns, an attic over its projecting centre and hipped tile roofs.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Säulengebäude (Schwerin) 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4ulengeb%C3%A4ude_%28Schwerin%29_2026.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin, das Säulengebäude.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin%2C_das_S%C3%A4ulengeb%C3%A4ude.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Am Markt 1 in Schwerin (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Markt_1_in_Schwerin_%281%29.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Am Markt 1 in Schwerin (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Markt_1_in_Schwerin_%282%29.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023 Schwerin, Markt, Säulenhalle, Dom.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Schwerin%2C_Markt%2C_S%C3%A4ulenhalle%2C_Dom.jpg",
+      "author": "Bärwinkel,Klaus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023 Schwerin, Dom, Markt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Schwerin%2C_Dom%2C_Markt.jpg",
+      "author": "Bärwinkel,Klaus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin - Neues Gebäude 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Neues_Geb%C3%A4ude_1.jpg",
+      "author": "Wolfgang Sauber",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin - Neues Gebäude 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Neues_Geb%C3%A4ude_2.jpg",
+      "author": "Wolfgang Sauber",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 210196832 and building parts",
+      "url": "https://www.openstreetmap.org/way/210196832",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

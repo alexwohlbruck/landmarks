@@ -1,0 +1,22 @@
+{
+  "id": "schwerin-kollegiengebaeude",
+  "name": "Staatskanzlei (Kollegiengebäude I und II)",
+  "model": "schwerin-kollegiengebaeude",
+  "place": "schwerin",
+  "lng": 11.4150176,
+  "lat": 53.6265986,
+  "bearing": 48.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1615078",
+  "replaces": [
+    "way/25537962",
+    "way/210005690",
+    "way/210005697",
+    "way/210005698",
+    "way/210005699",
+    "way/210005700",
+    "way/592248767",
+    "relation/1393936"
+  ]
+}

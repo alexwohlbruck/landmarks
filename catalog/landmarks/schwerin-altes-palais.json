@@ -1,0 +1,21 @@
+{
+  "id": "schwerin-altes-palais",
+  "name": "Altes Palais",
+  "model": "schwerin-altes-palais",
+  "place": "schwerin",
+  "lng": 11.4161321,
+  "lat": 53.6264919,
+  "bearing": 326.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q439303",
+  "replaces": [
+    "way/96820491",
+    "way/210005689",
+    "way/210039637",
+    "way/210039636",
+    "way/210005692",
+    "way/210005694",
+    "way/210005696"
+  ]
+}

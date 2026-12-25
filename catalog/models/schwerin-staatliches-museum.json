@@ -1,0 +1,112 @@
+{
+  "id": "schwerin-staatliches-museum",
+  "file": "models/schwerin-staatliches-museum.glb",
+  "detail": "models/schwerin-staatliches-museum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-staatliches-museum.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-museum",
+    "neoclassical",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Staatliches Museum Schwerin on the Alter Garten, Hermann Willebrand's neoclassical museum of 1877-82 with an Ionic temple portico above a broad stair, polychrome wings with red frieze bands and glazed roofs, and a concrete extension of 2023-25 joined by a glass bridge.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Staatliches Museum Schwerin 2026a",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatliches_Museum_Schwerin_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Staatliches Museum Schwerin nach Neueröffnung 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatliches_Museum_Schwerin_nach_Neuer%C3%B6ffnung_2025.jpg",
+      "author": "KulturkompassMV",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2012.02.26.121814 Staatliches Museum Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.121814_Staatliches_Museum_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.26.121540 Staatliches Museum Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.121540_Staatliches_Museum_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.26.121515 Staatliches Museum Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.121515_Staatliches_Museum_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "20181102 Museum Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:20181102_Museum_Schwerin.jpg",
+      "author": "Matthias Bethke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20200902 Staatliches Museum Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:20200902_Staatliches_Museum_Schwerin.jpg",
+      "author": "Matthias Bethke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Castle garden 08 32 05 366000",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Castle_garden_08_32_05_366000.jpeg",
+      "author": "JakobHosp",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Castle garden 09 05 18 199000",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Castle_garden_09_05_18_199000.jpeg",
+      "author": "JakobHosp",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin, das Staatliche Museum",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_das_Staatliche_Museum.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin - Erweiterung Staatliches Museum",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Erweiterung_Staatliches_Museum.jpg",
+      "author": "Architraveller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP (digital surface and terrain models, orthophoto)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 25538032 (Staatliches Museum Schwerin) and its building parts",
+      "url": "https://www.openstreetmap.org/way/25538032",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

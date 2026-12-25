@@ -1,0 +1,124 @@
+{
+  "id": "schwerin-schlossbruecke",
+  "file": "models/schwerin-schlossbruecke.glb",
+  "detail": "models/schwerin-schlossbruecke.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-schlossbruecke.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "historic",
+    "stone-arch-bridge",
+    "statues",
+    "lamps"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Five-arched stone bridge of 1844-45 by Georg Adolph Demmler linking Schwerin's Alter Garten with the castle island, with candelabra on its piers, horse-tamer groups at the city end and seat niches crowned by hippocamps at the castle end.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Castle bridge in Schwerin (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Castle_bridge_in_Schwerin_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin - Schweriner Schloss and Schlossbrücke at golden hour",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Schweriner_Schloss_and_Schlossbr%C3%BCcke_at_golden_hour.jpg",
+      "author": "Benjamin Smith",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Schlossbruecke",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schlossbruecke.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023 Schlossbrücke Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Schlossbr%C3%BCcke_Schwerin.jpg",
+      "author": "Klaus Bärwinkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Schloss - Schlossbrücke 2 Laterne",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schloss_-_Schlossbr%C3%BCcke_2_Laterne.jpg",
+      "author": "Wolfgang Sauber",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Schloss - Schlossbrücke 3 Hippokamp",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schloss_-_Schlossbr%C3%BCcke_3_Hippokamp.jpg",
+      "author": "Wolfgang Sauber",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin, Sitznische auf der Schlossbrücke",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_Sitznische_auf_der_Schlossbr%C3%BCcke.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin castle (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_castle_(2).jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin 2017 - Schlossbrücke - by-RaBoe 026",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_2017_-_Schlossbr%C3%BCcke_-_by-RaBoe_026.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schwerin 2017 - Schlossbrücke - by-RaBoe 033",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_2017_-_Schlossbr%C3%BCcke_-_by-RaBoe_033.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Relief auf Brückenpfeiler 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Relief_auf_Br%C3%BCckenpfeiler_01.jpg",
+      "author": "Kritzolina",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin am 25.2.2018 78",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_am_25.2.2018_78.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin Schlossbrücke 2010-01-10 006",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schlossbr%C3%BCcke_2010-01-10_006.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schlossbruecke Schwerin 01 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Schlossbruecke_Schwerin_01_09.jpg",
+      "author": "Хрюша",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

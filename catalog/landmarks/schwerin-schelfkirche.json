@@ -1,0 +1,23 @@
+{
+  "id": "schwerin-schelfkirche",
+  "name": "Schelfkirche St. Nikolai",
+  "model": "schwerin-schelfkirche",
+  "place": "schwerin",
+  "lng": 11.417713,
+  "lat": 53.632416,
+  "bearing": 8.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q834274",
+  "replaces": [
+    "way/580636867",
+    "way/210219800",
+    "way/210219801",
+    "way/210219802",
+    "way/210219803",
+    "way/210219804",
+    "way/210219805",
+    "way/210219806",
+    "way/210219807"
+  ]
+}

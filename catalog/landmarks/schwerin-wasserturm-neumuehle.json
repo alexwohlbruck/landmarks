@@ -1,0 +1,18 @@
+{
+  "id": "schwerin-wasserturm-neumuehle",
+  "name": "Wasserturm Neumühle",
+  "model": "schwerin-wasserturm-neumuehle",
+  "place": "schwerin",
+  "lng": 11.3733522,
+  "lat": 53.6316835,
+  "bearing": 316,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q2551857",
+  "replaces": [
+    "way/91610780",
+    "way/219021710",
+    "way/219021711",
+    "way/219021712"
+  ]
+}

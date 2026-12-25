@@ -1,0 +1,25 @@
+{
+  "id": "schwerin-sport-und-kongresshalle",
+  "name": "Sport- und Kongresshalle",
+  "model": "schwerin-sport-und-kongresshalle",
+  "place": "schwerin",
+  "lng": 11.3928738,
+  "lat": 53.6274274,
+  "bearing": 2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2312253",
+  "replaces": [
+    "way/27533636",
+    "way/218539093",
+    "way/218539094",
+    "way/218539096",
+    "way/218539097",
+    "way/218539098",
+    "way/218539104",
+    "way/218539107",
+    "way/218539112",
+    "way/218539113",
+    "way/218539114"
+  ]
+}
