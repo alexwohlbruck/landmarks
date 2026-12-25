@@ -496,7 +496,7 @@ for (let j = -6; j <= 6; j++) {
 // floor inside it are floodlit; the deck's own corners sit on the cube's
 // edge, so the stone's test is strictly inside, to keep the wash in.
 const inCube = (p: V3) => Math.abs(p[1]) < S + 0.3 && p[0] > -S - 1.8 && p[0] < S + 0.3
-const parts = [
+const parts: { part: Part; material: MaterialSpec }[] = [
   { part: glass, material: { ...PALETTE.glass, color: 0x7fc4de, opacity: 0.3, doubleSided: true } },
   { part: steel, material: { ...finish('steel', 0xc9d0d5, 0.35), floodlight: (p: V3) => (inCube(p) ? 0.9 : 0) } },
   { part: logo, material: { ...finish('neon-apple', 0xf3e9c6), doubleSided: false } },
