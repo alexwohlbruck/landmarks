@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Survey the roadways, paths and tracks of bridges from lidar into catalog/roadways/.
 
-    python3 tools/bridge_roadway.py [<landmark-id> ...] [--redo] [--dataset NAME] [--out DIR] [--jobs N]
+    python3 tools/bridge_roadway.py [<landmark-id> ...] [--redo] [--ramps] [--dataset NAME] [--out DIR] [--jobs N]
 
 For each landmark whose model is a bridge (all of them without ids), finds the
 `bridge=*` highway and railway ways of OSM on it, joins them end to end, and
@@ -46,6 +46,8 @@ WHOLE = 0.6       # share of a way that must be read
 STEEPEST = 0.12   # climb between two places that no deck has: the readings pass to another surface there
 GAP = 60          # metres a deck is carried over unread, as under a gantry or cross-brace
 UNDER = 9         # metres aside of an upper deck's line within which it hides a lower one
+RAMPS = 300       # metres of ramp and approach followed on from a bridge's own ways
+BESIDE = 4        # the same for a path, which is narrower
 SAME = 0.6        # metres within which a surface is that upper deck's
 
 # Metres from an upper roadway down to the one it hides, as the bridge's
@@ -124,8 +126,32 @@ def inside(p, ring):
     return hit
 
 
-def bridge_ways(landmarks):
-    """OSM's bridge ways on each landmark, by its id."""
+def length(way):
+    line = [(p['lon'], p['lat']) for p in way['geometry']]
+    frame = Frame(*line[0])
+    return frame.walk([frame.xy(p) for p in line], 1e9)[1][-1]
+
+
+def ramps(mine, ways):
+    """The roads and paths on bridges that lead on from a landmark's ways, end to end, to RAMPS metres from them."""
+    ends = lambda w: (w['nodes'][0], w['nodes'][-1])
+    reached = {n: 0.0 for w in mine for n in w['nodes']}
+    own, found, todo = {w['id'] for w in mine}, {}, [w for w in ways if kind_of(w['tags']) != 'rail']
+    while True:
+        # The nearest way not yet followed, so that each is reached the shortest way round.
+        near = [(min(reached[n] for n in ends(w) if n in reached), w['id'], w) for w in todo
+                if w['id'] not in own and w['id'] not in found and any(n in reached for n in ends(w))]
+        near = [t for t in near if t[0] < RAMPS]
+        if not near:
+            return list(found.values())
+        at, _, way = min(near)
+        found[way['id']] = way
+        for n in ends(way):
+            reached[n] = min(reached.get(n, math.inf), at + length(way))
+
+
+def bridge_ways(landmarks, follow=None):
+    """OSM's bridge ways on each landmark, by its id; with `follow`, the ramps and approaches joined to them too, but for those it gives as another landmark's."""
     refs = sorted({r for l in landmarks for r in l.get('replaces', [])})
     found = {}
     for k in ('way', 'relation'):
@@ -142,6 +168,8 @@ def bridge_ways(landmarks):
         own_of[l['id']] = own
         pts = [p for r in outlines or towers for p in r]
         pad = 0.0002 if outlines else 0.0006
+        if follow is not None:
+            pad += RAMPS / 80e3
         boxes[l['id']] = (min(p[1] for p in pts) - pad, min(p[0] for p in pts) - pad, max(p[1] for p in pts) + pad, max(p[0] for p in pts) + pad)
     ways = {}
     ids = [l['id'] for l in landmarks]
@@ -157,7 +185,7 @@ def bridge_ways(landmarks):
         mine = []
         for way in ways.values():
             line = [(p['lon'], p['lat']) for p in way['geometry']]
-            if not any(w <= x <= e and s <= y <= n for x, y in line) and not outlines:
+            if not any(w <= x <= e and s <= y <= n for x, y in line) and (follow is not None or not outlines):
                 continue
             frame = Frame(*line[0])
             pts = frame.walk([frame.xy(p) for p in line], 5)[0]
@@ -169,11 +197,20 @@ def bridge_ways(landmarks):
                 near = min(math.dist(p, frame.xy(q)) for p in pts for r in towers for q in r)
                 if near > (30 if own_of[name] else 60):
                     continue
-            if ('highway' not in way['tags'] and way['tags'].get('railway') in ('abandoned', 'razed', 'dismantled', 'proposed', 'platform')) or way['tags'].get('highway') in ('proposed', 'steps', 'elevator', 'corridor'):
+            if unread(way['tags']):
                 continue
             mine.append(way)
+        if follow is not None:
+            others = {i for l, own in follow.items() if l != name for i in own}
+            here = [v for v in ways.values() if v['id'] not in others and not unread(v['tags']) and any(w <= p['lon'] <= e and s <= p['lat'] <= n for p in v['geometry'])]
+            mine += ramps(mine, here)
         out[name] = mine
     return out
+
+
+def unread(tags):
+    """Whether a bridge way has no deck to read: a closed line, a platform, or steps."""
+    return ('highway' not in tags and tags.get('railway') in ('abandoned', 'razed', 'dismantled', 'proposed', 'platform')) or tags.get('highway') in ('proposed', 'steps', 'elevator', 'corridor')
 
 
 def kind_of(tags):
@@ -451,11 +488,11 @@ def over(place, layer, frame, laid):
     """Heights of the decks of higher layers already read that pass over or beside a place: (height, way)."""
     x, y = frame.xy(place)
     out = []
-    for way, above, (west, south, east, north), points, heights in laid:
+    for way, above, aside, (west, south, east, north), points, heights in laid:
         if above <= layer or not (west <= place[0] <= east and south <= place[1] <= north):
             continue
         d, h = min((math.dist((x, y), frame.xy(p)), h) for p, h in zip(points, heights))
-        if d < UNDER:
+        if d < aside:
             out.append((h, way))
     return out
 
@@ -502,7 +539,7 @@ def decks(lines, spans, places, returns, level):
         if not why:
             have = [(p, h) for p, h in zip(mine, heights) if h is not None]
             xs, ys = [p[0] for p, _ in have], [p[1] for p, _ in have]
-            laid.append((lines[k]['ways'][0], lines[k]['layer'], (min(xs) - 2e-4, min(ys) - 2e-4, max(xs) + 2e-4, max(ys) + 2e-4), [p for p, _ in have], [h for _, h in have]))
+            laid.append((lines[k]['ways'][0], lines[k]['layer'], BESIDE if lines[k]['kind'] == 'path' else UNDER, (min(xs) - 2e-4, min(ys) - 2e-4, max(xs) + 2e-4, max(ys) + 2e-4), [p for p, _ in have], [h for _, h in have]))
     return found
 
 
@@ -576,6 +613,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     p.add_argument('ids', nargs='*')
     p.add_argument('--redo', action='store_true', help='also those that have a file')
+    p.add_argument('--ramps', action='store_true', help=f"also the ramps and approaches joined to the bridge, to {RAMPS} m past it")
     p.add_argument('--dataset', default='', help='EPT name; default: the newest that shows the bridge')
     p.add_argument('--jobs', type=int, default=3, help='bridges read at once')
     p.add_argument('--keep', help="folder to keep Overpass' answers in, to read again without asking for them")
@@ -591,7 +629,8 @@ def main():
         global KEEP
         KEEP = a.keep
         os.makedirs(KEEP, exist_ok=True)
-    ways = bridge_ways(marks)
+    surveyed = {r['landmark']: [i for w in r['roadways'] + r['unsurveyed'] for i in w['ways']] for r in read('roadways')}
+    ways = bridge_ways(marks, surveyed if a.ramps else None)
     with ProcessPoolExecutor(a.jobs) as pool:
         work = {pool.submit(survey, l, ways.get(l['id'], []), a.dataset): l for l in marks}
         for done in as_completed(work):

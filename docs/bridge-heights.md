@@ -249,6 +249,11 @@ Survey a bridge, then set `zero` and check the model against it:
 bun tools/roadways.ts nyc-brooklyn-bridge --write
 ```
 
+With `--ramps` the survey follows the roads and paths on bridges that lead on
+from the landmark, to 300 m past it, except those another landmark's file has.
+Use it where ramps branch off a bridge's approaches: a map that draws them from
+a guess meets the surveyed deck at the wrong height.
+
 The first reads OSM's bridge ways and the newest 3DEP point cloud. `spread`
 should be under 0.1 m. Look at what it lists as `unsurveyed`: a deck under
 another deck can't be seen from the air, and a bridge outside the US has no

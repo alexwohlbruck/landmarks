@@ -86,7 +86,7 @@ const KNOWN: Record<string, [number, string]> = {
   'msp-robert-street-bridge': [3, 'the deck is up to 2 m too high at one end'],
   'niagara-whirlpool-rapids-bridge': [13, 'floor beams of the railway deck hang 2.9 m over the road'],
   'nyc-brooklyn-bridge': [4, 'a ramp meets the anchorage, and one steel frame hangs 3.5 m over a lane'],
-  'nyc-brooklyn-bridge-brooklyn-approach': [16, 'streets under the approach meet solid masonry where its arches are'],
+  'nyc-brooklyn-bridge-brooklyn-approach': [28, 'streets under the approach meet solid masonry where its arches are'],
   'nyc-george-washington-bridge': [1, 'one member hangs 1.3 m over the lower road'],
   'nyc-verrazzano-narrows-bridge': [35, 'truss and piers stand in the lower road near one end'],
   'nyc-williamsburg-bridge': [14, 'tower and frames stand in the outer roads'],
