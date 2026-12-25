@@ -19,14 +19,20 @@
       "github": "TheOnlyHudson"
     },
     {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
-      "model": "Claude Opus 5.5",
+      "model": "Claude Opus 5.6",
       "url": "https://claude.ai/"
     }
   ],
-  "description": "Mehmed II's fortress of 1452 climbing the European shore at the narrows: the round Sarıca Paşa and Zağanos Paşa towers up the hill and Halil Paşa's twelve-sided tower at the water, each with its upper drum, crenellated curtain walls following the slope and the small watchtowers.",
+  "description": "Mehmed II's fortress of 1452 climbing the European shore at the narrows: the round Sarıca Paşa and Zağanos Paşa towers up the hill and Halil Paşa's twelve-sided tower at the water, each with its upper drum, crenellated curtain walls following the slope, the half-round watchtowers and the barbican on the shore road.",
   "references": [
     {
       "title": "Rumeli Hisarı - Otağtepeden Görünüşü.jpg",
@@ -47,12 +53,14 @@
       "license": "CC-BY-SA-4.0"
     },
     {
-      "title": "Rumeli Hisarı plan in 2006 3599b.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:Rumeli_Hisarı_plan_in_2006_3599b.jpg",
+      "title": "Rumeli Hisarı Barbican in 2006 3781.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rumeli_Hisarı_Barbican_in_2006_3781.jpg",
       "author": "Dosseman",
       "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/istanbul-rumeli-hisari.glb",
+  "detail": "models/istanbul-rumeli-hisari.detail.glb",
+  "detailZoom": 16,
   "source": "generators/istanbul-rumeli-hisari.ts"
 }

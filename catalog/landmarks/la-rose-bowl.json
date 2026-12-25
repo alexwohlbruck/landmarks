@@ -9,6 +9,7 @@
   "minzoom": 14,
   "wikidata": "Q582280",
   "replaces": [
+    "relation/1640891",
     "way/5208863"
   ],
   "place": "los-angeles-area"
