@@ -338,7 +338,7 @@ tiers.forEach((t, k) => {
       for (const e of [-1, 1]) rows.slice(1).forEach((r, i) => {
         const last = i === rows.length - 2
         rod(rims, p(i ? rows[i] : r0 - 0.35, e, 0.02, 1.06), last ? on(tip + 0.3, a, 0.02) : p(r, e, 0.02, 1.06), n, 0.24, 0.42)
-        rod(tubes, p(rows[i], e, 0.12, 0.84), last ? p(r0 + (tip - r0) * 0.9, e, 0.12, 0.6) : p(r, e, 0.12, 0.84), n, 0.16, 0.1)
+        rod(tubes, p(rows[i], e, 0.12, 0.76), last ? p(r0 + (tip - r0) * 0.86, e, 0.12, 0.45) : p(r, e, 0.12, 0.76), n, 0.38, 0.1)
       })
     }
     const reach = k === 0 ? 100 : 86
