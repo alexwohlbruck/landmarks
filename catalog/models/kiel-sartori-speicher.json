@@ -1,0 +1,105 @@
+{
+  "id": "kiel-sartori-speicher",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "warehouse",
+    "harbour",
+    "brick",
+    "offices"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-sartori-speicher.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Sartorihaus (way 25903918)",
+      "url": "https://www.openstreetmap.org/way/25903918",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Sartori & Berger-Speicher (Q54887857)",
+      "url": "https://www.wikidata.org/wiki/Q54887857",
+      "author": "Wikidata contributors",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Sartori & Berger-Speicher-Kiel-msu-2023-0I9A-9293-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sartori_%26_Berger-Speicher-Kiel-msu-2023-0I9A-9293-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sartori-Berger-Kontorhaus-msu-2021-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sartori-Berger-Kontorhaus-msu-2021-2.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kontorhaus von Sartori & Berger in Kiel msu2017-8882.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kontorhaus_von_Sartori_%26_Berger_in_Kiel_msu2017-8882.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sartori & Berger-Speicher (05) (37387063746).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sartori_%26_Berger-Speicher_(05)_(37387063746).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Sartori & Berger-Speicher (01) (30640467361).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sartori_%26_Berger-Speicher_(01)_(30640467361).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Sartori & Berger-Speicher (07) (38175260865).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sartori_%26_Berger-Speicher_(07)_(38175260865).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Sartori- & Berger-Speicher Kiel - 5. Mai 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sartori-_%26_Berger-Speicher_Kiel_-_5._Mai_2013.jpg",
+      "author": "V-Toll",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Sartori & Berger-Speicher (02) (30428297330).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sartori_%26_Berger-Speicher_(02)_(30428297330).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Center panorama IMG 4282 kiel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Center_panorama_IMG_4282_kiel.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-sartori-speicher.glb",
+  "source": "generators/kiel-sartori-speicher.ts"
+}
