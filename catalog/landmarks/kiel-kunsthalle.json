@@ -1,0 +1,15 @@
+{
+  "id": "kiel-kunsthalle",
+  "name": "Kunsthalle zu Kiel",
+  "model": "kiel-kunsthalle",
+  "place": "kiel",
+  "lng": 10.14601,
+  "lat": 54.32856,
+  "bearing": 297.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q327540",
+  "replaces": [
+    "way/26930828"
+  ]
+}

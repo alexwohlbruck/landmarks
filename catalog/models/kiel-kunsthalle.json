@@ -1,0 +1,92 @@
+{
+  "id": "kiel-kunsthalle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art",
+    "neo-baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-kunsthalle.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Kunsthalle (way 26930828)",
+      "url": "https://www.openstreetmap.org/way/26930828",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Kunsthalle zu Kiel",
+      "url": "https://de.wikipedia.org/wiki/Kunsthalle_zu_Kiel",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kunsthalle Kiel Umbau 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Kiel_Umbau_2026.jpg",
+      "author": "Lanthan2003",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kunsthalle Kiel msu2017-8814.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Kiel_msu2017-8814.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kunsthalle Kiel-msu-2023-0I9A-9177-9177.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Kiel-msu-2023-0I9A-9177-9177.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kunsthalle Kiel 2012.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Kiel_2012.JPG",
+      "author": "KarleHorn",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kunsthalle zu Kiel abends HDR.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_zu_Kiel_abends_HDR.jpg",
+      "author": "VollwertBIT",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "Kiel,die Kunsthalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,die_Kunsthalle.jpg",
+      "author": "Dguendel",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Kieler Kunsthalle (2008-07) - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kieler_Kunsthalle_(2008-07)_-_panoramio.jpg",
+      "author": "Tapico",
+      "license": "CC-BY-SA-3.0"
+    }
+  ],
+  "file": "models/kiel-kunsthalle.glb",
+  "source": "generators/kiel-kunsthalle.ts"
+}
