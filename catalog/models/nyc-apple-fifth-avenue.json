@@ -76,6 +76,35 @@
       "url": "https://commons.wikimedia.org/wiki/File:Grand_Army_Plaza_Dec_2020_11.jpg",
       "author": "Epicgenius",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Apple Store 5th Avenue 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Apple_Store_5th_Avenue_2024.jpg",
+      "author": "Seasider53",
+      "license": "CC BY 4.0"
     }
-  ]
+  ],
+  "opening": {
+    "outline": [
+      [
+        [
+          -10.6,
+          -22.2
+        ],
+        [
+          15.8,
+          -22.2
+        ],
+        [
+          15.8,
+          22.2
+        ],
+        [
+          -10.6,
+          22.2
+        ]
+      ]
+    ],
+    "below": "models/nyc-apple-fifth-avenue.below.glb"
+  }
 }

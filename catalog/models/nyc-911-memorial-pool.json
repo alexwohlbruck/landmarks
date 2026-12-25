@@ -1,0 +1,97 @@
+{
+  "id": "nyc-911-memorial-pool",
+  "file": "models/nyc-911-memorial-pool.glb",
+  "source": "generators/nyc-911-memorial-pool.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "fountain",
+  "tags": [
+    "memorial",
+    "pool",
+    "waterfall",
+    "granite"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "opening": {
+    "outline": [
+      [
+        [
+          -27.625,
+          -27.625
+        ],
+        [
+          27.625,
+          -27.625
+        ],
+        [
+          27.625,
+          27.625
+        ],
+        [
+          -27.625,
+          27.625
+        ]
+      ]
+    ],
+    "below": "models/nyc-911-memorial-pool.below.glb"
+  },
+  "references": [
+    {
+      "title": "2015 06 14 nyc-wtc 042z - Flickr id 18720699798.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2015_06_14_nyc-wtc_042z_-_Flickr_id_18720699798.jpg",
+      "author": "Doc Searls",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Corner of North reflecting pool of the National September 11 Memorial, New York City.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Corner_of_North_reflecting_pool_of_the_National_September_11_Memorial,_New_York_City.jpg",
+      "author": "Christian David",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Void (25927517210).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Void_(25927517210).jpg",
+      "author": "Billie Grace Ward",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "National September 11 Memorial North Pool looking from south.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:National_September_11_Memorial_North_Pool_looking_from_south.jpeg",
+      "author": "Dough4872",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NYC 911 memorial in September 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NYC_911_memorial_in_September_2018.jpg",
+      "author": "Sbhusan123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "4.28.11National9-11MemorialSouthPoolByLuigiNovi3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:4.28.11National9-11MemorialSouthPoolByLuigiNovi3.jpg",
+      "author": "Nightscream",
+      "license": "Public domain"
+    },
+    {
+      "title": "9-11 Memorial South Fountain 6 (6176818704).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:9-11_Memorial_South_Fountain_6_(6176818704).jpg",
+      "author": "Tony Hisgett",
+      "license": "CC BY 2.0"
+    }
+  ]
+}
