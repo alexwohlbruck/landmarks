@@ -1,0 +1,86 @@
+{
+  "id": "kiel-holstein-stadion",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "stadium",
+    "sports",
+    "football"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-holstein-stadion.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 53639424",
+      "url": "https://www.openstreetmap.org/way/53639424",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Holstein-Stadion Luftbild 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstein-Stadion_Luftbild_2019.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Holstein-Stadion am 20.2.2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstein-Stadion_am_20.2.2021.jpg",
+      "author": "Christian Alexander Otto",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Holstein-Stadion Osttribüne Blick",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstein-Stadion_Osttrib%C3%BCne_Blick.jpg",
+      "author": "Allmightyjonny and Patrick Nawe",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Holstein-Stadion 2019 Baustelle Ostribüne",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstein-Stadion_2019_Baustelle_Ostrib%C3%BCne.jpg",
+      "author": "Allmightyjonny",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Holstein-Stadion Panorama Spielfeld 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstein-Stadion_Panorama_Spielfeld_2017.jpg",
+      "author": "Allmightyjonny",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Holstein-Stadion Panorama Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Holstein-Stadion_Panorama_Eingang.jpg",
+      "author": "Allmightyjonny",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Flutlicht (25978534641)",
+      "url": "https://commons.wikimedia.org/wiki/File:Flutlicht_(25978534641).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    }
+  ],
+  "file": "models/kiel-holstein-stadion.glb",
+  "source": "generators/kiel-holstein-stadion.ts"
+}
