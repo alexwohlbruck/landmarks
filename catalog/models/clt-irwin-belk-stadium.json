@@ -1,0 +1,31 @@
+{
+  "id": "clt-irwin-belk-stadium",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "football",
+    "track-and-field",
+    "university"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q14707983",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "file": "models/clt-irwin-belk-stadium.glb",
+  "detail": "models/clt-irwin-belk-stadium.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/clt-irwin-belk-stadium.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "clt-irwin-belk-stadium",
+  "name": "Irwin Belk Stadium",
+  "model": "clt-irwin-belk-stadium",
+  "place": "charlotte-area",
+  "wikidata": "Q14707983",
+  "lng": -80.8525141,
+  "lat": 35.2421687,
+  "bearing": 331.3,
+  "minzoom": 14,
+  "replaces": [
+    "way/1273967314",
+    "way/1273967351"
+  ]
+}
