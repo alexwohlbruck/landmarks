@@ -1,0 +1,104 @@
+{
+  "id": "kiel-ostseehalle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "arena",
+    "sports",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-ostseehalle.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Merkur Ostseehalle (way 18921747 and its building parts)",
+      "url": "https://www.openstreetmap.org/way/18921747",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Ostseehalle",
+      "url": "https://de.wikipedia.org/wiki/Ostseehalle",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseehalle in Kiel, 2026 - 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseehalle_in_Kiel,_2026_-_01.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseehalle in Kiel, 2026 - 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseehalle_in_Kiel,_2026_-_02.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseehalle 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseehalle_2026.jpg",
+      "author": "Lanthan2003",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sparkassen Arena Kiel Suedansicht.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Sparkassen_Arena_Kiel_Suedansicht.JPG",
+      "author": "KarleHorn",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Sparkassen Arena (Kiel, GER) 2016.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Sparkassen_Arena_(Kiel,_GER)_2016.JPG",
+      "author": "KarleHorn",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Wunderino Arena.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wunderino_Arena.jpg",
+      "author": "Wunderino Arena",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseehalle (01) (42640374835).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseehalle_(01)_(42640374835).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Ostseehalle-Kiel(South).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseehalle-Kiel(South).jpg",
+      "author": "Sechmet",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "Ostseehalle-Kiel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseehalle-Kiel.jpg",
+      "author": "Sechmet",
+      "license": "CC-BY-SA-2.5"
+    }
+  ],
+  "file": "models/kiel-ostseehalle.glb",
+  "source": "generators/kiel-ostseehalle.ts"
+}
