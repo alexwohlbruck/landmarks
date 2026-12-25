@@ -237,6 +237,12 @@ of six materials:
 - **The same budget** as any detail model: 40,000 triangles and 1.5 MB. Spend
   it well: draw a storeyed front as one sheet of glass with piers and bands
   in front of it, and leave out faces nobody can see.
+- **Every pane numbered.** The `window*` parts of a close-up model carry
+  `_PANES` (see "Night"), so that a map can light single windows in it. The
+  kit's `bays`, `bent`, `arch`, `opening` and `glass` number theirs.
+- **Dark walls at night.** With real windows to light, leave `_FLOODLIGHT` to
+  what is lit in photos and small beside the building: a crown, a sign's
+  wall, a spire.
 - **Drawn late enough.** Keep `detailZoom` at 17, or 16 for a tower over
   about 150 m, so that fine parts never shrink below a pixel or two.
 
@@ -309,6 +315,16 @@ vertex's position and normal, so it can be shaped like the real lighting
 the parts that are really lit. It costs no material, and readers that don't
 know it ignore it. (Parchment also glows painted `window*` textures
 by their alpha, for older models; new models have no textures.)
+
+A close-up model says which pane every bit of its glass belongs to, in a
+`_PANES` vertex attribute on its `window*` parts: two floats, how many panes
+along the wall and how many storeys up. Whole numbers are the edges between
+panes, so one sheet of glass behind twenty bays runs from 0 to 20, and a map
+that lights windows takes the whole part of the two as the pane's number.
+Numbers follow each other along a storey, no two panes of a model share a
+number unless it has more than 255 in a storey, and both stay from 0 to 255.
+Set `panes` on the material in `mesh.ts`; `panes()` in the close-up kit does
+the numbering. Readers that don't know it ignore it.
 
 ## Map-painted materials
 
