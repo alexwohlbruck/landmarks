@@ -1,0 +1,147 @@
+{
+  "id": "kiel-hauptbahnhof",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "station",
+    "historic",
+    "brick",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Kiel Hauptbahnhof (way 151308863 and its building parts)",
+      "url": "https://www.openstreetmap.org/way/151308863",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Kiel Hauptbahnhof",
+      "url": "https://de.wikipedia.org/wiki/Kiel_Hauptbahnhof",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bahnhofsbrücke und Hauptbahnhof Kiel (2024).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhofsbrücke_und_Hauptbahnhof_Kiel_(2024).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Hauptbahnhof (5894229882).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Hauptbahnhof_(5894229882).jpg",
+      "author": "Cornelius Kibelka",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Kiel Railway Station east front.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Railway_Station_east_front.JPG",
+      "author": "Helge Høifødt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "2019-06-19 - Kieler Hauptbahnhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-06-19_-_Kieler_Hauptbahnhof.jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Hauptbahnhof Kiel Panorama Sonnenuntergang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Kiel_Panorama_Sonnenuntergang.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Bahnhofsvorplatz Nordeingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Bahnhofsvorplatz_Nordeingang.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bahnhofsvorplatz Kiel im Jahr 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhofsvorplatz_Kiel_im_Jahr_2022.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Bahnhofshalle Kiel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhofshalle_Kiel.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Hauptbahnhof-Kiel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof-Kiel.jpg",
+      "author": "Hempel-Fotodesign",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel station 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_station_2024.jpg",
+      "author": "Smiley.toerist",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kieler Hauptbahnhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kieler_Hauptbahnhof.jpg",
+      "author": "R.Bajela",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel, train station, 20220820.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,_train_station,_20220820.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Buss 92S utanför Kiel Hauptbahnhof, 20220820.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buss_92S_utanför_Kiel_Hauptbahnhof,_20220820.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sophienblatt (01) (53140538553).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sophienblatt_(01)_(53140538553).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Kiel central station, at night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_central_station,_at_night.jpg",
+      "author": "Carsten Tolkmit",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "20151022 205931 Hauptbahnhof Kiel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20151022_205931_Hauptbahnhof_Kiel.jpg",
+      "author": "Kim Holger Kelting",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-hauptbahnhof.glb",
+  "source": "generators/kiel-hauptbahnhof.ts"
+}
