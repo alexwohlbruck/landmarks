@@ -1,0 +1,142 @@
+{
+  "id": "kiel-u-boot-ehrenmal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "memorial",
+    "war-memorial",
+    "cenotaph",
+    "sculpture",
+    "eagle"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-u-boot-ehrenmal.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "U-Boot-Ehrenmal Möltenort 1",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot-Ehrenmal_Möltenort_1.jpg",
+      "author": "Darkone",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "U-Boot-Ehrenmal Möltenort 2",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot-Ehrenmal_Möltenort_2.jpg",
+      "author": "Darkone",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "U-Boot-Ehrenmal Möltenort 3",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot-Ehrenmal_Möltenort_3.jpg",
+      "author": "Darkone",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "U-Boot-Ehrenmal Möltenort 5",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot-Ehrenmal_Möltenort_5.jpg",
+      "author": "Darkone",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "00 4276 U-Boot-Ehrenmal - Möltenort (Kieler Bucht)",
+      "url": "https://commons.wikimedia.org/wiki/File:00_4276_U-Boot-Ehrenmal_-_Möltenort_(Kieler_Bucht).jpg",
+      "author": "W. Bulach",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U-Boot-Ehrenmal Moeltenort",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot-Ehrenmal_Moeltenort.JPG",
+      "author": "Andree Stephan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "U-Boot Ehrenmal Moeltenort msu2017-9544",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot_Ehrenmal_Moeltenort_msu2017-9544.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2017-03-18 U-Boot-Ehrenmal Kiel-Möltenort",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-03-18_U-Boot-Ehrenmal_Kiel-Möltenort.jpg",
+      "author": "Eduard47",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Heikendorf U-Boot Ehrenmal 2015a",
+      "url": "https://commons.wikimedia.org/wiki/File:Heikendorf_U-Boot_Ehrenmal_2015a.jpg",
+      "author": "Holger.Ellgaard",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Heikendorf U-Boot Ehrenmal 2015c",
+      "url": "https://commons.wikimedia.org/wiki/File:Heikendorf_U-Boot_Ehrenmal_2015c.jpg",
+      "author": "Holger.Ellgaard",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Heikendorf U-Boot Ehrenmal Adler 2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Heikendorf_U-Boot_Ehrenmal_Adler_2015.jpg",
+      "author": "Holger.Ellgaard",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U-Boot-Ehrenmal in Möltenort",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot-Ehrenmal_in_Möltenort.jpg",
+      "author": "VDUWebmaster",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U-Boot-Ehrenmal Möltenort - Gedenktafeln",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot-Ehrenmal_Möltenort_-_Gedenktafeln.jpg",
+      "author": "MonaLisa1998",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Ehrenmal Möltenort - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Ehrenmal_Möltenort_-_panoramio.jpg",
+      "author": "Klaas Ole Kürtz",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "U-Boot-Ehrenmal Möltenort (Kiel 69.009)",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Boot-Ehrenmal_Möltenort_(Kiel_69.009).jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Bundesarchiv B 145 Bild-F010622-0014, Kiel-Möltenort, U-Boot-Ehrenmal Möltenort",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F010622-0014,_Kiel-Möltenort,_U-Boot-Ehrenmal_Möltenort.jpg",
+      "author": "Gerhard Ilgner, Bundesarchiv",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "U-Boot-Ehrenmal Möltenort",
+      "url": "https://de.wikipedia.org/wiki/U-Boot-Ehrenmal_Möltenort",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-u-boot-ehrenmal.glb",
+  "source": "generators/kiel-u-boot-ehrenmal.ts"
+}
