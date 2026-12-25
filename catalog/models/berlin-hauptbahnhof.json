@@ -26,40 +26,106 @@
   ],
   "references": [
     {
+      "title": "Berlin Hauptbahnhof Luftperspektive",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_Luftperspektive.jpg",
+      "author": "Johannes Reimer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
       "title": "Berlin Hauptbahnhof Ostseite HDR",
       "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_Ostseite_HDR.jpg",
       "author": "Ansgar Koreng",
-      "license": "CC BY 3.0"
+      "license": "CC BY 3.0 de"
     },
     {
-      "title": "Hauptbahnhof Berlin",
-      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Berlin.jpg",
-      "author": "Thomas Wolf, www.foto-tw.de",
-      "license": "CC BY-SA 3.0"
+      "title": "Berlin Hauptbahnhof, Ostseite, 170430, ako",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof,_Ostseite,_170430,_ako.jpg",
+      "author": "Ansgar Koreng",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "150524 Berlin Hauptbahnhof Ostfassade Detailansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:150524_Berlin_Hauptbahnhof_Ostfassade_Detailansicht.jpg",
+      "author": "Ansgar Koreng",
+      "license": "CC BY 3.0 de"
     },
     {
       "title": "Berlin Hauptbahnhof, Südfassade, 160505, ako",
       "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof,_S%C3%BCdfassade,_160505,_ako.jpg",
       "author": "Ansgar Koreng",
-      "license": "CC BY 3.0"
+      "license": "CC BY 3.0 de"
     },
     {
-      "title": "Berlin Hauptbahnhof November 2013 02",
-      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_November_2013_02.jpg",
-      "author": "Arild Vågen",
-      "license": "CC BY-SA 3.0"
+      "title": "141214 Berlin Hauptbahnhof bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:141214_Berlin_Hauptbahnhof_bei_Nacht.jpg",
+      "author": "Ansgar Koreng",
+      "license": "CC BY 3.0 de"
     },
     {
-      "title": "View of Berlin Hauptbahnhof from Moltkebrücke, Berlin, 2017",
-      "url": "https://commons.wikimedia.org/wiki/File:View_of_Berlin_Hauptbahnhof_from_Moltkebr%C3%BCcke,_Berlin,_2017.jpg",
-      "author": "DimiTalen",
+      "title": "Berlin Hauptbahnhof Nordfassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_Nordfassade.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof Berlin exterior 0899",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Berlin_exterior_0899.jpg",
+      "author": "Dosseman",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof Berlin exterior 0136",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Berlin_exterior_0136.jpg",
+      "author": "Dosseman",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Berlin Hauptbahnhof Südfassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_S%C3%BCdfassade.jpg",
+      "author": "Geoprofi Lars",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Berlin Hauptbahnhof seen from Reichstag building",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_seen_from_Reichstag_building.jpg",
+      "author": "Yair Haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Berlin Hbf 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Hbf_1.jpg",
+      "author": "C.Suthorn",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof Berlin von Westen",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Berlin_von_Westen.jpg",
+      "author": "Denis Barthel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 Juli am Berliner Hauptbahnhof 01",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_Juli_am_Berliner_Hauptbahnhof_01.jpg",
+      "author": "NutzerAusBerlin",
       "license": "CC0"
     },
     {
-      "title": "Estación Central, Berlín, Alemania, 2016-04-21, DD 43-45 HDR",
-      "url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Central,_Berl%C3%ADn,_Alemania,_2016-04-21,_DD_43-45_HDR.JPG",
-      "author": "Diego Delso",
-      "license": "CC BY-SA 4.0"
+      "title": "2026 Juli am Berliner Hauptbahnhof 08",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_Juli_am_Berliner_Hauptbahnhof_08.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Digital surface model DOM1 and terrain model DGM1, 2025",
+      "url": "https://www.berlin.de/sen/stadt/stadtdaten/geoinformation/",
+      "author": "Geoportal Berlin",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Digital true orthophotos 2024 (TrueDOP20RGBI)",
+      "url": "https://gdi.berlin.de/services/wms/truedop_2024?REQUEST=GetCapabilities&SERVICE=WMS",
+      "author": "Geoportal Berlin",
+      "license": "dl-de/zero-2-0"
     }
   ],
   "detail": "models/berlin-hauptbahnhof.detail.glb",
