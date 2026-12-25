@@ -24,15 +24,15 @@
  *   night: Essener Dom am Abend.jpg (Wiki05, CC0)
  *
  * MEASURED (OSM, DOM, LoD2): plan, eaves, ridges, the tent roofs' hip points, octagon and fleche heights.
- * READ FROM PHOTOS, to about 0.3 m: window heights, buttress offsets, every storey of the westwork, the atrium's five
- *   arches a side, portal and blind niches, the fleche's three open stages.
+ * READ FROM PHOTOS, to about 0.3 m: window heights, buttress offsets, every storey of the westwork, the atrium's four
+ *   wide arches a side (the south side after the north), doorways and blind niches, the fleche's three open stages.
  * ESTIMATED: the choir windows' sills and heads (small in the aerial, seen from inside), the number of cloister bays, the
  *   colours. The nave's north windows repeat the south ones; the photos show them only in part.
  * PLAIN because no photo shows them: the transept's north and east walls, the choir's north and south walls, the outer
- *   walls of the atrium's north wing and of the cloister's east and west walks (these two stand against neighbours).
+ *   walls of the atrium's north wing (but for its doorway, seen from inside) and of the cloister's east and west walks (these two stand against neighbours).
  * SET BACK: the transept's south and north walls and the cloister's outer walls stand 0.6 m inside OSM's line where
- *   neighbours that stay on the map share it. The low model shows the atrium's portal and
- *   arcades as shaded recesses; in the detail model one walks through.
+ *   neighbours that stay on the map share it. The low model shows the atrium's two
+ *   doorways and arcades as shaded recesses; in the detail model one walks through.
  * LEFT OUT: a buttress OSM draws at the transept's south front (photos show none), the bell cage in the atrium, the red
  *   of its column shafts and the gilding of the crosses (six materials), banners, planting.
  */
@@ -815,7 +815,7 @@ export function build(D: boolean): Mats {
       const a: XY = [-40.6 - h, -9.5], b: XY = [-27.5, -9.0], f = edgeFace(a, b), u = (x: number) => x - f.x, zp = G + 2.05
       const cuts: Cut[] = [-5.75, -4.35, -2.95, 2.75, 4.2, 5.6].map((v: number): Cut => ({ p: roundArch(u(-34.05) + v, 0.5, zp + 0.05, G + 4.5, D ? 6 : 2), d: -0.22 }))
       const c = u(-34.05), z = G + 2.5, r = 1.2
-      // bronze tympanum over the way in, which leads through the walk to the court (photo c22)
+      // bronze tympanum over the way in, which leads through the walk to the court
       const floor = 3.66, door = rect(c - r + 0.09, c + r - 0.09, floor, z - 0.06)
       cuts.push({ p: roundArch(c, r, floor, z + r, D ? 10 : 4), d: -0.3, m: dark, side: stone, in: [D ? { p: door, d: -0.8, open: true, side: stone } : { p: door, d: -1.2, m: shade }] })
       relief(stone, f, rect(-f.half, f.half, 0, 8.85), 0, cuts)
@@ -836,11 +836,14 @@ export function build(D: boolean): Mats {
     }
     // north wing
     {
-      const a: XY = [-41.2 - h, 11.5], b: XY = [-27.5, 12.0], f = edgeFace(b, a)
-      relief(stone, f, rect(-f.half, f.half, 0, 8.85), 0, [])
+      const a: XY = [-41.35, 11.5], b: XY = [-27.5, 12.0], f = edgeFace(b, a) // its eaves stop at St. Johann's corner
+      // the way out to the north, under a round arch (photos c22 and c43 look west: its place is measured there)
+      const c = -(-34.72 - f.x), g = 3.36, way = roundArch(c, 0.86, g, 6.1, D ? 8 : 3)
+      relief(stone, f, rect(-f.half, f.half, 0, 8.85), 0, [D ? { p: roundArch(c, 1.04, g, 6.36, 8), d: -0.22, in: [{ p: way, d: -0.6, open: true }] } : { p: way, d: -0.5, m: shade }])
+      if (D) for (const s of [-1, 1]) ext(dark, f, [[-1.5, g + 0.06], [-0.6, g + 0.06], [-0.6, 5.9], [-1.5, 5.4]], c + s * 0.95 - 0.04, c + s * 0.95 + 0.04) // its bronze leaves, open
       const p: XY = [-41.1 - h, 5.45], q: XY = [-28.3, 5.85]
-      walk(f, 0.6, court(p, q, 3.36), [], 3.36)
-      const ridge = (v: XY): V3 => [v[0], v[1] - 3.1, 11.6]
+      walk(f, 0.6, court(p, q, g), [way], g, [-41.22, -41.36])
+      const ridge = (v: XY): V3 => [v === a ? -41.475 : v[0], v[1] - 3.1, 11.6]
       roofOver(slate, [p, q, b, a], [ridge(a), ridge(b), ridge(b), ridge(a)], 9.0, { ov: 0.3, open: [1, 3] })
       gable([p, a], ridge(a), 9.24, -1)
       if (D) lead(p, q, b, a, (v: XY) => ridge(v === p ? a : v === q ? b : v))
@@ -854,21 +857,20 @@ export function build(D: boolean): Mats {
     }
     /** The wing's west end, inside St. Johann. */
     function gable([p, q]: XY[], t: V3, z: number, s: number) { const i = D ? 0.22 : 0; facing(stone, [[p[0] + i, p[1], 0], [q[0] + i, q[1], 0], [q[0] + i, q[1], z], [t[0] + i, t[1], t[2]], [p[0] + i, p[1], z]], [s * 999, 0, 5]) }
-    /** The wall to the court: five round arches on columns under an arched frieze (photos c22, c43), with the walk behind. */
+    /** The wall to the court: a narrow blind arch by St. Johann, then four wide round arches on columns under an arched frieze (photos c22, c43), with the walk behind. */
     function court(a: XY, b: XY, g: number): { f: Face & { half: number }; open: XY[] } {
-      const f = edgeFace(a, b), n = 5, sg = f.ny > 0 ? 1 : -1 // u runs west on the south wing's wall, east on the north one's
-      const ends = [f.half - h - 0.55, -f.half + 1.0].map((u: number) => u * sg), u0 = Math.min(...ends), w = Math.abs(ends[1] - ends[0]) / n, r = w / 2 - 0.17, zi = 6.47
+      const f = edgeFace(a, b), n = 4, U = (x: number) => (x - f.x) / -f.ny, w = 2.5, u0 = Math.min(U(-39.54), U(-29.54)), r = w / 2 - 0.17, zi = 6.6 // columns measured in photo c22
       const k = D ? 10 : 3, open: XY[] = [[u0 + 0.17, g], [u0 + w * n - 0.17, g]]
       for (let i = n - 1; i >= 0; i--) for (let j = 0; j <= k; j++) open.push([u0 + w * (i + 0.5) + r * Math.cos((Math.PI * j) / k), zi + r * Math.sin((Math.PI * j) / k)])
       if (!D) relief(stone, f, rect(-f.half, f.half, 0, 8.85), 0, [{ p: open, d: -1.4, m: shade }])
       else { // the wall lies back under a row of little round arches on corbels
         const m = 17, e = f.half - 0.3, v = (2 * e) / m, q = v / 2 - 0.08, field: XY[] = [[-e + 0.08, 0], [e - 0.08, 0]]
         for (let i = m - 1; i >= 0; i--) for (let j = 0; j <= 8; j++) field.push([-e + v * (i + 0.5) + q * Math.cos((Math.PI * j) / 8), 7.98 + q * Math.sin((Math.PI * j) / 8)])
-        relief(stone, f, rect(-f.half, f.half, 0, 8.85), 0, [{ p: field, d: -0.13, in: [{ p: open, d: -0.6, open: true }] }])
+        relief(stone, f, rect(-f.half, f.half, 0, 8.85), 0, [{ p: field, d: -0.13, in: [{ p: open, d: -0.6, open: true }, { p: roundArch(U(-40.27), 0.33, g, 7.2, 5), d: -0.3 }] }])
         for (let i = 1; i < m; i++) box(stone, f, -e + v * i - 0.11, -e + v * i + 0.11, 7.83, 7.99, -0.15, 0.05)
       }
-      for (let i = 1; i < n; i++) {
-        const p = at(f, u0 + w * i, 0, D ? -0.36 : -0.38), deg = (Math.atan2(f.ny, f.nx) * 180) / Math.PI
+      for (let i = D ? 0 : 1; i < (D ? n + 1 : n); i++) {
+        const p = at(f, u0 + w * i + (i ? (i < n ? 0 : -0.5) : 0.5), 0, D ? -0.36 : -0.38), deg = (Math.atan2(f.ny, f.nx) * 180) / Math.PI
         if (!D) { post(trim, p[0], p[1], 0.3, 0.3, g, zi + 0.01, deg, ''); continue }
         post(trim, p[0], p[1], 0.4, 0.4, zi - 0.16, zi, deg); post(trim, p[0], p[1], 0.24, 0.24, zi - 0.62, zi - 0.16, deg, '', 1.6)
         for (const [q, z0, z1] of [[0.27, g + 0.4, zi - 0.6], [0.36, g + 0.18, g + 0.42]] as V3[]) { trim.loft([ring(p[0], p[1], q, 10, 0, z0), ring(p[0], p[1], q, 10, 0, z1)]); trim.cap(ring(p[0], p[1], q, 10, 0, z1), true) }
@@ -877,9 +879,9 @@ export function build(D: boolean): Mats {
       return { f, open }
     }
     /** The covered walk between the outer wall (inner side at depth `t`) and the arcade: walls, ceiling and paving in shaded stone. */
-    function walk(o: Face & { half: number }, t: number, c: { f: Face & { half: number }; open: XY[] }, doors: XY[][], g: number) {
+    function walk(o: Face & { half: number }, t: number, c: { f: Face & { half: number }; open: XY[] }, doors: XY[][], g: number, [xo, xc]: XY = [-40.86, -40.86]) {
       if (!D) return
-      const top = 7.7, back = (f: Face, d: number): Face => { const p = at(f, 0, 0, -d); return { x: p[0], y: p[1], nx: -f.nx, ny: -f.ny } }
+      const top = 7.76, back = (f: Face, d: number): Face => { const p = at(f, 0, 0, -d); return { x: p[0], y: p[1], nx: -f.nx, ny: -f.ny } }
       const flip = (p: XY[]): XY[] => { const m = p.map(([u, z]: XY): XY => [-u, z]); return [m[1], m[0], ...m.slice(2).reverse()] }
       plane(shade, back(o, t), rect(-o.half, o.half, 0, top), 0, doors.map(flip)); plane(shade, back(c.f, 0.6), rect(-c.f.half, c.f.half, 0, top), 0, [flip(c.open)])
       const line = (f: Face, d: number, x: number, z: number): V3 => { const p = at(f, 0, z, -d), k = (x - p[0]) / -f.ny; return at(f, k, z, -d) } // the wall's inner side at a given x
@@ -888,8 +890,7 @@ export function build(D: boolean): Mats {
         const u = at(f, f.half, 0)[0] < at(f, -f.half, 0)[0] ? f.half : -f.half
         facing(stone, [at(f, u, 0, 0), at(f, u, 0, -d - 0.02), at(f, u, 8.85, -d - 0.02), at(f, u, 8.85, 0)], [-999, 0, 5])
       }
-      const x = -40.86 // the west end: a hair inside St. Johann's east wall
-      facing(shade, [line(o, t, x, 0), line(c.f, 0.6, x, 0), line(c.f, 0.6, x, top), line(o, t, x, top)], [0, 0, 5])
+      facing(shade, [line(o, t, xo, 0), line(c.f, 0.6, xc, 0), line(c.f, 0.6, xc, top), line(o, t, xo, top)], [0, 0, 5]) // the west end: a hair inside St. Johann's east wall
     }
   }
 
