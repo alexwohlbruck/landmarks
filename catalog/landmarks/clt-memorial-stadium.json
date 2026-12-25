@@ -1,0 +1,32 @@
+{
+  "id": "clt-memorial-stadium",
+  "name": "American Legion Memorial Stadium",
+  "model": "clt-memorial-stadium",
+  "place": "charlotte-area",
+  "wikidata": "Q4744348",
+  "lng": -80.828209,
+  "lat": 35.218231,
+  "bearing": 308,
+  "minzoom": 14,
+  "replaces": [
+    "relation/12487656",
+    "way/1328260974",
+    "way/1231602133",
+    "way/1231602134",
+    "way/1231602135",
+    "way/1231602136",
+    "way/1231602137",
+    "way/1231602138",
+    "way/1231602141",
+    "way/1231602147",
+    "way/1231602148",
+    "way/1231602152",
+    "way/1231602153",
+    "way/1231602154",
+    "way/1231602155",
+    "way/1231602156",
+    "way/1231602160",
+    "way/1231602191",
+    "way/1231602192"
+  ]
+}
