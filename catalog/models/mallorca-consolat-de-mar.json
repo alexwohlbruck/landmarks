@@ -1,0 +1,128 @@
+{
+  "id": "mallorca-consolat-de-mar",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "renaissance",
+    "palace",
+    "government"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-consolat-de-mar.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Consulado del Mar, Palma de Mallorca, España, 2022-10-06, DD 28-30 HDR",
+      "url": "https://commons.wikimedia.org/wiki/File:Consulado_del_Mar%2C_Palma_de_Mallorca%2C_Espa%C3%B1a%2C_2022-10-06%2C_DD_28-30_HDR.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "066 Consolat de Mar, actual Govern de les Illes Balears, pg. de Sagrera (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:066_Consolat_de_Mar%2C_actual_Govern_de_les_Illes_Balears%2C_pg._de_Sagrera_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "067 Consolat de Mar, actual Govern de les Illes Balears (Palma), torre del rellotge",
+      "url": "https://commons.wikimedia.org/wiki/File:067_Consolat_de_Mar%2C_actual_Govern_de_les_Illes_Balears_%28Palma%29%2C_torre_del_rellotge.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "051 Capella de la Llotja, vora el Consolat de Mar (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:051_Capella_de_la_Llotja%2C_vora_el_Consolat_de_Mar_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma. Llonja. Capella (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma._Llonja._Capella_%281%29.jpg",
+      "author": "Joan Gené",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma, Consolat de Mar, 2013-08 CN-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Consolat_de_Mar%2C_2013-08_CN-01.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma, Consolat de Mar, 2013-08 CN-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Consolat_de_Mar%2C_2013-08_CN-03.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "ConsolatdeMar",
+      "url": "https://commons.wikimedia.org/wiki/File:ConsolatdeMar.jpg",
+      "author": "Paucabot",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "ConsolatdeMar2",
+      "url": "https://commons.wikimedia.org/wiki/File:ConsolatdeMar2.jpg",
+      "author": "Paucabot",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Consolat de Mar (Palma) - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Consolat_de_Mar_%28Palma%29_-_1.jpg",
+      "author": "Maria Rosa Ferre",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Consulado del Mar IMG 4393",
+      "url": "https://commons.wikimedia.org/wiki/File:Consulado_del_Mar_IMG_4393.JPG",
+      "author": "Anatoliy Smaga",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Consulado del Mar IMG 4394",
+      "url": "https://commons.wikimedia.org/wiki/File:Consulado_del_Mar_IMG_4394.JPG",
+      "author": "Anatoliy Smaga",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Das Consolat de Mar am Passeig de Sagrera - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Das_Consolat_de_Mar_am_Passeig_de_Sagrera_-_panoramio.jpg",
+      "author": "Martin Furtschegger",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Cadastre 9501501DD6890B, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/mallorca-consolat-de-mar.glb",
+  "source": "generators/mallorca-consolat-de-mar.ts"
+}
