@@ -1,0 +1,69 @@
+{
+  "id": "sylt-st-christophorus",
+  "file": "models/sylt-st-christophorus.glb",
+  "source": "generators/sylt-st-christophorus.ts",
+  "detail": "models/sylt-st-christophorus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "modern",
+    "brick",
+    "bell-tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Westerland St. Christophorus",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_St._Christophorus.jpg",
+      "author": "Sören Brandes",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Westerland St. Christophorus 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_St._Christophorus_2.jpg",
+      "author": "Tolanor, derivative work: Rabanu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Westerland Sylt St. Christopherus@20151230",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Sylt_St._Christopherus%4020151230.JPG",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "WesterlandStChristophorusFriedhofNamenloseSeeleute",
+      "url": "https://commons.wikimedia.org/wiki/File:WesterlandStChristophorusFriedhofNamenloseSeeleute.JPG",
+      "author": "Brühl",
+      "license": "Public domain"
+    },
+    {
+      "title": "Luftaufnahmen Sylt Bahnhof Westerland 2012-05 by RaBoe 151",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftaufnahmen_-Sylt_Bahnhof_Westerland-_2012-05-by-RaBoe-151.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ]
+}
