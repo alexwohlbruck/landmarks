@@ -7,7 +7,7 @@
  *
  * Writes two GLBs in one frame:
  * - models/nyc-911-memorial-pool.glb, for closed ground and from far away:
- *   the bronze parapet, the lip, and the central square drawn flat. It
+ *   the paving, the bronze parapet, the lip, and the central square drawn flat. It
  *   leaves the pool's surface to the map, which has it as water;
  * - models/nyc-911-memorial-pool.below.glb, for a map that opens its ground
  *   (`opening`, docs/reference.md): the whole pool, sunk as it is.
@@ -46,6 +46,10 @@
  *   to 1.05 m, on a base set back 0.5 m;
  * - the water table 0.5 m above the plaza, so the basin's water is 8.64 m
  *   below the plaza and the void's 14.74 m;
+ * - the paving, 5.5 m wide outside the parapet: the plaza is paved alike
+ *   far beyond it. It is here because open elevation data (Mapterhorn) has
+ *   the pit dug out, sloping from 5 m outside the parapet; the opening goes
+ *   under the paving, so the slope is covered;
  * - the lip's section, and the strands' widths, lengths and places, which
  *   are invented: falling water has none to copy.
  * Left out: the names (too fine for the map at any zoom), the joints of the
@@ -87,14 +91,16 @@ const VOID = 12.6 / 2 // the central drop
 const BORDER = 1.5 // the granite round it
 const BASE = POOL + 1.0 // the parapet's recessed base
 const PANEL = POOL + 1.5 // the panels' outer edge
-const OPEN = POOL + 0.5 // the opening, under the parapet's base
+const APRON = POOL + 7 // the paving round it, past where elevation data still has the pit
+const OPEN = APRON - 0.4 // the opening, under the paving's edge
+const Z_APRON = 0.1
 const Z_OUT = 0.8, Z_IN = 1.05, THICK = 0.14 // the panels
 const Z_TABLE = 0.5 // the still water inside the parapet
 const Z_POOL = Z_TABLE - 9.14
 const Z_VOID = Z_POOL - 6.1
 const PANELS = 19 // a side
 
-const PARTS = ['granite', 'bronze', 'lip', 'water', 'falls', 'foam'] as const
+const PARTS = ['granite', 'bronze', 'stone', 'water', 'falls', 'foam'] as const
 type Parts = Record<(typeof PARTS)[number], Part>
 const fresh = () => Object.fromEntries(PARTS.map((k) => [k, new Part()])) as Parts
 
@@ -148,7 +154,7 @@ function lip(p: Parts, foot: number) {
   for (const at of SIDES)
     for (let k = 0; k < section.length - 1; k++) {
       const [[o0, z0], [o1, z1]] = [section[k], section[k + 1]]
-      p.lip.quad(at(-o0, o0, z0), at(o0, o0, z0), at(o1, o1, z1), at(-o1, o1, z1))
+      p.stone.quad(at(-o0, o0, z0), at(o0, o0, z0), at(o1, o1, z1), at(-o1, o1, z1))
     }
   for (const at of SIDES) {
     // Two arms a corner: this side's right-hand one takes the corner, the next side's stops at it.
@@ -156,6 +162,12 @@ function lip(p: Parts, foot: number) {
     block(p.granite, at, WEIR - 2.5, o1, o0, o1, z0, z1)
     block(p.granite, at, -o0, -(WEIR - 2.5), o0, o1, z0, z1)
   }
+}
+
+/** The plaza's paving next to the parapet. Its edge goes down to `foot`, for ground that isn't level. */
+function apron(p: Parts, foot: number) {
+  flat(p.stone, BASE - 0.05, APRON, Z_APRON)
+  p.stone.loft([square(APRON, foot), square(APRON, Z_APRON)])
 }
 
 /** Repeatable numbers from 0 to 1 for the strands. */
@@ -187,6 +199,7 @@ function falls(p: Parts, half: number, top: number, bottom: number, strands: num
 const base = fresh()
 parapet(base, 1)
 lip(base, 0)
+apron(base, 0)
 flat(base.granite, WEIR + 0.44, POOL, 0.3) // the table under its water
 // The central square: its border, and the drop drawn as a flat dark floor.
 base.granite.loft([square(VOID + BORDER, 0), square(VOID + BORDER, 0.35)])
@@ -198,6 +211,7 @@ base.bronze.cap(square(VOID, 0.12), true)
 const below = fresh()
 parapet(below, PANELS)
 lip(below, Z_TABLE - 0.2)
+apron(below, -1)
 flat(below.water, WEIR + 0.3, POOL + 0.02, Z_TABLE)
 inward(below.granite, WEIR + 0.02, Z_POOL - 0.2, Z_TABLE - 0.1)
 falls(below, WEIR, Z_TABLE - 0.02, Z_POOL, 52)
@@ -226,7 +240,7 @@ const lit = (most: number, least: number) => (p: V3) => (p[2] < Z_POOL - 0.15 ||
 const LOOK: Record<(typeof PARTS)[number], MaterialSpec> = {
   granite: { ...finish('granite', 0x5c636a, 0.7), floodlight: lit(0.55, 0.15) },
   bronze: finish('bronze', 0x59565a, 0.45),
-  lip: finish('lip', 0xb8a68c, 0.6),
+  stone: finish('stone', 0xcfc7b8, 0.7),
   water: finish('water', 0x4f6d73, 0.1),
   falls: { ...finish('falls', 0xdfe9ee, 0.5), opacity: 0.17, doubleSided: true, floodlight: lit(1, 0.7) },
   foam: { ...finish('foam', 0xeaf1f3, 0.8), floodlight: () => 1 },
