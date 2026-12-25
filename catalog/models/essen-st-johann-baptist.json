@@ -1,0 +1,147 @@
+{
+  "id": "essen-st-johann-baptist",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "hall-church"
+  ],
+  "description": "Gothic hall church in front of Essen Minster, joined to its atrium, with a slender slate spire on a square west tower.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-st-johann-baptist.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 53211715",
+      "url": "https://www.openstreetmap.org/way/53211715",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 404407222",
+      "url": "https://www.openstreetmap.org/way/404407222",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 243722988",
+      "url": "https://www.openstreetmap.org/way/243722988",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "St-Johann-Baptist-Kirche-Essen-2021",
+      "url": "https://commons.wikimedia.org/wiki/File:St-Johann-Baptist-Kirche-Essen-2021.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essener-Muenster-mit-St-Johann-Baptist-Kirche-Essen-2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Essener-Muenster-mit-St-Johann-Baptist-Kirche-Essen-2021.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen 2011 48",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_48.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen 2011 49",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_49.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen St Johann Baptist 2011-10",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_St_Johann_Baptist_2011-10.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Essen - St. Johann Baptist",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW%2C_Essen_-_St._Johann_Baptist.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Johann Baptist 04 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Johann_Baptist_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Johann Baptist 01 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Johann_Baptist_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Johann Baptist 03 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Johann_Baptist_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20190322 029 essen",
+      "url": "https://commons.wikimedia.org/wiki/File:20190322_029_essen.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen 2011 67",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_67.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen 2011 22 stitched-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_22_stitched-2.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "20190322 043 essen",
+      "url": "https://commons.wikimedia.org/wiki/File:20190322_043_essen.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen 2011 63",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_63.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essener Dom am Abend",
+      "url": "https://commons.wikimedia.org/wiki/File:Essener_Dom_am_Abend.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    }
+  ],
+  "file": "models/essen-st-johann-baptist.glb",
+  "source": "generators/essen-st-johann-baptist.ts"
+}
