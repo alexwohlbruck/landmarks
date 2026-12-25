@@ -2,7 +2,6 @@
   "id": "bank-of-america-corporate-center",
   "file": "models/bank-of-america-corporate-center.glb",
   "detail": "models/bank-of-america-corporate-center.detail.glb",
-  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/bank-of-america-corporate-center.ts",
