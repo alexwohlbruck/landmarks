@@ -1,0 +1,25 @@
+{
+  "id": "dresden-stadion",
+  "name": "Rudolf-Harbig-Stadion",
+  "model": "dresden-stadion",
+  "place": "dresden",
+  "wikidata": "Q170154",
+  "lng": 13.748041,
+  "lat": 51.040848,
+  "bearing": 32.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/2437069",
+    "relation/22218480",
+    "relation/22218481",
+    "relation/20337594",
+    "way/1583171994",
+    "way/1583171995",
+    "way/1583171996",
+    "way/1583171997",
+    "way/1583171998",
+    "way/1583171999",
+    "way/1583172000"
+  ]
+}

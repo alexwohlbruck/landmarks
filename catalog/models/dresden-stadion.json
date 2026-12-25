@@ -1,0 +1,159 @@
+{
+  "id": "dresden-stadion",
+  "file": "models/dresden-stadion.glb",
+  "detail": "models/dresden-stadion.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-stadion.ts",
+  "type": "stadium",
+  "collection": "landmarks",
+  "description": "The Rudolf-Harbig-Stadion in Dresden, home of Dynamo Dresden, rebuilt in 2007-09 as a yellow single-tier bowl under a white ring roof on leaning steel struts, with a glass front along Lennéstraße.",
+  "tags": [
+    "stadium",
+    "football",
+    "arena"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rudolf-Harbig-Stadion Dresden 2024 Luftbild Toni Klemm 2500px.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolf-Harbig-Stadion_Dresden_2024_Luftbild_Toni_Klemm_2500px.jpg",
+      "author": "Toniklemm",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Germany dresden stadium.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Germany_dresden_stadium.jpg",
+      "author": "Arne Müseler",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Germany dresden stadium citycenter.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Germany_dresden_stadium_citycenter.jpg",
+      "author": "Arne Müseler",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden, Blick vom Rathausturm auf das Stadion.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Blick_vom_Rathausturm_auf_das_Stadion.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Dresden, Lennéstraße 12, Rudolf-Harbig-Stadion, 17.6.2.40-060751.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Lenn%C3%A9stra%C3%9Fe_12,_Rudolf-Harbig-Stadion,_17.6.2.40-060751.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rudolf Harbig Stadion Tribüne VIP Stand November 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolf_Harbig_Stadion_Trib%C3%BCne_VIP_Stand_November_2009.jpg",
+      "author": "Kay Körner, Dresden",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "Rudolf Harbig Stadion Tribüne West Stand November 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolf_Harbig_Stadion_Trib%C3%BCne_West_Stand_November_2009.jpg",
+      "author": "Kay Körner, Dresden",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "Rudolf Harbig Stadium in Dresden 2010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolf_Harbig_Stadium_in_Dresden_2010.jpg",
+      "author": "WOGERCAN10",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "Rudolf-Harbig-Stadion 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolf-Harbig-Stadion_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Rudolf-Harbig-Stadion 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolf-Harbig-Stadion_05.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Rudolf-Harbig-Stadion 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolf-Harbig-Stadion_07.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Stadion Dresden 01 (fcm).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_Dresden_01_(fcm).jpg",
+      "author": "Frank C. Müller, Frankfurt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Stadion Dresden 02 (fcm).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_Dresden_02_(fcm).jpg",
+      "author": "Frank C. Müller, Frankfurt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Stadion Dresden 03 (fcm).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_Dresden_03_(fcm).jpg",
+      "author": "Frank C. Müller, Frankfurt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Stadion Dresden (656).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_Dresden_(656).jpg",
+      "author": "Kalispera Dell",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "2019-07-17 SG Dynamo Dresden vs. Paris Saint-Germain by Sandro Halank–002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93002.jpg",
+      "author": "Sandro Halank",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2019-07-17 SG Dynamo Dresden vs. Paris Saint-Germain by Sandro Halank–005.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93005.jpg",
+      "author": "Sandro Halank",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2021-05-12 SG Dynamo Dresden gegen Bischofswerdaer FV 08 (Wernesgrüner Sachsenpokal 2020-21) by Sandro Halank–042.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-05-12_SG_Dynamo_Dresden_gegen_Bischofswerdaer_FV_08_(Wernesgr%C3%BCner_Sachsenpokal_2020-21)_by_Sandro_Halank%E2%80%93042.jpg",
+      "author": "Sandro Halank",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2021-05-12 SG Dynamo Dresden gegen Bischofswerdaer FV 08 (Wernesgrüner Sachsenpokal 2020-21) by Sandro Halank–044.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-05-12_SG_Dynamo_Dresden_gegen_Bischofswerdaer_FV_08_(Wernesgr%C3%BCner_Sachsenpokal_2020-21)_by_Sandro_Halank%E2%80%93044.jpg",
+      "author": "Sandro Halank",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpenStreetMap relations 2437069, 22218480 and 22218481",
+      "url": "https://www.openstreetmap.org/relation/2437069",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

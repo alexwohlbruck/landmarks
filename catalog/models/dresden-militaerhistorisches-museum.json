@@ -1,0 +1,153 @@
+{
+  "id": "dresden-militaerhistorisches-museum",
+  "file": "models/dresden-militaerhistorisches-museum.glb",
+  "detail": "models/dresden-militaerhistorisches-museum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-militaerhistorisches-museum.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Military history museum of the German armed forces in the former main arsenal of Dresden's Albertstadt, a three-winged neo-Renaissance block of 1873 to 1877, cut through at an angle by Daniel Libeskind's 30-metre wedge of steel lamellae and concrete, which opened in 2011.",
+  "tags": [
+    "museum",
+    "neo-renaissance",
+    "deconstructivism"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap relation 8283747",
+      "url": "https://www.openstreetmap.org/relation/8283747",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Militaerhistorisches-Museum-der-Bundeswehr-Dresden-10-2014a",
+      "url": "https://commons.wikimedia.org/wiki/File:Militaerhistorisches-Museum-der-Bundeswehr-Dresden-10-2014a.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Militaerhistorisches-Museum-der-Bundeswehr-Dresden-10-2014b",
+      "url": "https://commons.wikimedia.org/wiki/File:Militaerhistorisches-Museum-der-Bundeswehr-Dresden-10-2014b.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Militaerhistorisches-Museum-der-Bundeswehr-Dresden-10-2014c",
+      "url": "https://commons.wikimedia.org/wiki/File:Militaerhistorisches-Museum-der-Bundeswehr-Dresden-10-2014c.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Militaerhistorisches-Museum-der-Bundeswehr-Dresden-10-2014d",
+      "url": "https://commons.wikimedia.org/wiki/File:Militaerhistorisches-Museum-der-Bundeswehr-Dresden-10-2014d.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Libeskind-Keil hinten MHM",
+      "url": "https://commons.wikimedia.org/wiki/File:Libeskind-Keil_hinten_MHM.jpg",
+      "author": "Diether",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Libeskind-Keil hinten MHM 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Libeskind-Keil_hinten_MHM_02.jpg",
+      "author": "Diether",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Derkeilvonoben",
+      "url": "https://commons.wikimedia.org/wiki/File:Derkeilvonoben.jpg",
+      "author": "MMH",
+      "license": "Public domain"
+    },
+    {
+      "title": "Dresden 2013-08-05a",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_2013-08-05a.jpg",
+      "author": "Rabe!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden 2013-08-05b",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_2013-08-05b.jpg",
+      "author": "Rabe!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden 2013-08-05c",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_2013-08-05c.jpg",
+      "author": "Rabe!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DD-MilitärhistorischesMuseum-pano",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Milit%C3%A4rhistorischesMuseum-pano.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "L04 655 Militärhistorisches Museum Dresden",
+      "url": "https://commons.wikimedia.org/wiki/File:L04_655_Milit%C3%A4rhistorisches_Museum_Dresden.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Militärhistorisches Museum Dresden 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Milit%C3%A4rhistorisches_Museum_Dresden_06.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Militärhistorisches Museum Dresden 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Milit%C3%A4rhistorisches_Museum_Dresden_09.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20040922100DR Dresden-Albertstadt Militärhistorisches Museum",
+      "url": "https://commons.wikimedia.org/wiki/File:20040922100DR_Dresden-Albertstadt_Milit%C3%A4rhistorisches_Museum.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20120427028DR Dresden-Albertstadt Militärmuseum",
+      "url": "https://commons.wikimedia.org/wiki/File:20120427028DR_Dresden-Albertstadt_Milit%C3%A4rmuseum.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Militärhistorisches Museum in Dresden 6",
+      "url": "https://commons.wikimedia.org/wiki/File:Milit%C3%A4rhistorisches_Museum_in_Dresden_6.jpg",
+      "author": "Bundeswehr-Fotos Wir.Dienen.Deutschland.",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Militärhistorisches Museum der Bundeswehr",
+      "url": "https://de.wikipedia.org/wiki/Milit%C3%A4rhistorisches_Museum_der_Bundeswehr",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

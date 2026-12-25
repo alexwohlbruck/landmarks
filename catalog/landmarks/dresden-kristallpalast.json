@@ -1,0 +1,24 @@
+{
+  "id": "dresden-kristallpalast",
+  "name": "Ufa-Kristallpalast",
+  "model": "dresden-kristallpalast",
+  "place": "dresden",
+  "wikidata": "Q475708",
+  "lng": 13.7374464,
+  "lat": 51.0441501,
+  "bearing": 308.27,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/379553581",
+    "way/379553580",
+    "way/379553582",
+    "way/23069528",
+    "way/23069529",
+    "way/23069530",
+    "way/23069531",
+    "way/23031778",
+    "way/23031779",
+    "way/23031781"
+  ]
+}

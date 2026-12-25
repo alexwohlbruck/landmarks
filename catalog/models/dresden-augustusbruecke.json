@@ -1,0 +1,142 @@
+{
+  "id": "dresden-augustusbruecke",
+  "file": "models/dresden-augustusbruecke.glb",
+  "detail": "models/dresden-augustusbruecke.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-augustusbruecke.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "description": "Sandstone-faced arch bridge over the Elbe between Dresden's Schlossplatz and Neustädter Markt, built from 1907 to 1910 to designs by Wilhelm Kreis and Hermann Klette, with nine arches, rounded pier heads with stone benches, a bracketed cornice and two-armed lamps on the parapets.",
+  "tags": [
+    "bridge",
+    "arch-bridge",
+    "sandstone",
+    "river"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap way 192544387",
+      "url": "https://www.openstreetmap.org/way/192544387",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Puente de Augusto, Dresden, Alemania, 2026-05-01, DD 43",
+      "url": "https://commons.wikimedia.org/wiki/File:Puente_de_Augusto,_Dresden,_Alemania,_2026-05-01,_DD_43.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Puente de Augusto, Dresden, Alemania, 2026-05-01, DD 38",
+      "url": "https://commons.wikimedia.org/wiki/File:Puente_de_Augusto,_Dresden,_Alemania,_2026-05-01,_DD_38.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Augustusbrücke Dresden 2023-08-06",
+      "url": "https://commons.wikimedia.org/wiki/File:Augustusbr%C3%BCcke_Dresden_2023-08-06.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "GER Dresden, Augustusbrücke 001",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Augustusbr%C3%BCcke_001.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "GER Dresden, Augustusbrücke 005",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Augustusbr%C3%BCcke_005.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "GER Dresden, Augustusbrücke 011",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Augustusbr%C3%BCcke_011.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "L03 238 Dresden, Augustusbrücke",
+      "url": "https://commons.wikimedia.org/wiki/File:L03_238_Dresden,_Augustusbr%C3%BCcke.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Luftbild Dresden-Altstadt 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Dresden-Altstadt_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Luftbild Dresden-Altstadt 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Dresden-Altstadt_03.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20240705.Elberadweg, Dresden.-012",
+      "url": "https://commons.wikimedia.org/wiki/File:20240705.Elberadweg,_Dresden.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20240705.Elberadweg, Dresden.-014",
+      "url": "https://commons.wikimedia.org/wiki/File:20240705.Elberadweg,_Dresden.-014.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20241105.Augustusbrücke.-013",
+      "url": "https://commons.wikimedia.org/wiki/File:20241105.Augustusbr%C3%BCcke.-013.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20241115.Augustusbrücke.-012",
+      "url": "https://commons.wikimedia.org/wiki/File:20241115.Augustusbr%C3%BCcke.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20220602.Night in Dresden.-015",
+      "url": "https://commons.wikimedia.org/wiki/File:20220602.Night_in_Dresden.-015.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Augustusbrücke bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Augustusbr%C3%BCcke_bei_Nacht.jpg",
+      "author": "Mwintirew",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Augustusbrücke (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Augustusbr%C3%BCcke_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

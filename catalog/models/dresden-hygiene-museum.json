@@ -1,0 +1,165 @@
+{
+  "id": "dresden-hygiene-museum",
+  "file": "models/dresden-hygiene-museum.glb",
+  "detail": "models/dresden-hygiene-museum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-hygiene-museum.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The Deutsches Hygiene-Museum in Dresden, built to 1930 by Wilhelm Kreis: a white block with a pillared stone portal between two pylons, low forward wings and long exhibition wings with glazed clerestories round a court.",
+  "tags": [
+    "museum",
+    "modernist",
+    "1930s"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hygienemuseum Dresden Front 2024 Luftbild Toni Klemm 2500px.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hygienemuseum_Dresden_Front_2024_Luftbild_Toni_Klemm_2500px.jpg",
+      "author": "Toniklemm",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250731 Views from Neues Rathaus (Dresden) 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250731_Views_from_Neues_Rathaus_(Dresden)_08.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Dresden, Lingnerplatz 1, Deutsches Hygiene-Museum, 17.6.2.40-060707.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Lingnerplatz_1,_Deutsches_Hygiene-Museum,_17.6.2.40-060707.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden, Lingnerplatz 1, Deutsches Hygiene-Museum, 17.6.2.40-060711.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Lingnerplatz_1,_Deutsches_Hygiene-Museum,_17.6.2.40-060711.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Blick von Mosczinskystraße 10 Dresden 2020-11 14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_von_Mosczinskystra%C3%9Fe_10_Dresden_2020-11_14.jpg",
+      "author": "Hgzh",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Deutsches Hygiene-Museum 2015-08.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Deutsches_Hygiene-Museum_2015-08.JPG",
+      "author": "Zinneke",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Deutsches Hygienemuseum, mit Plastik Ballwerfer von Richard Daniel Fabricius-9720.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsches_Hygienemuseum,_mit_Plastik_Ballwerfer_von_Richard_Daniel_Fabricius-9720.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Deutsches Hygienemuseum-9723.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsches_Hygienemuseum-9723.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Hygienemuseum Dresden, Westseite 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hygienemuseum_Dresden,_Westseite_05.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Hygienemuseum Dresden, Westseite 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hygienemuseum_Dresden,_Westseite_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden, das Deutsche Hygiene-Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_das_Deutsche_Hygiene-Museum.jpg",
+      "author": "Dguendel",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "2024 08 15 1759 47 arne mueseler 00007 (54007469507).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_08_15_1759_47_arne_mueseler_00007_(54007469507).jpg",
+      "author": "Arne Müseler",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Dresden Überblick 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_%C3%9Cberblick_5.jpg",
+      "author": "Kay Körner",
+      "license": "CC-BY-2.5"
+    },
+    {
+      "title": "DD-Hygienemuseum-pano.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Hygienemuseum-pano.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20070325225DR Dresden Altstadt Deutsches Hygiene-Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20070325225DR_Dresden_Altstadt_Deutsches_Hygiene-Museum.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20070325215DR Dresden Altstadt Deutsches Hygiene-Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20070325215DR_Dresden_Altstadt_Deutsches_Hygiene-Museum.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "19900410240NR Dresden Altstadt Hygiene-Museum Innenhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19900410240NR_Dresden_Altstadt_Hygiene-Museum_Innenhof.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "19900410270NR Dresden Altstadt Hygiene-Museum Westfassade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19900410270NR_Dresden_Altstadt_Hygiene-Museum_Westfassade.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20070114105DR Dresden Altstadt Deutsches Hygiene-Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20070114105DR_Dresden_Altstadt_Deutsches_Hygiene-Museum.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Abendstimmung auf der WikiCon 2015.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Abendstimmung_auf_der_WikiCon_2015.JPG",
+      "author": "Kritzolina",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpenStreetMap relation 5651",
+      "url": "https://www.openstreetmap.org/relation/5651",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

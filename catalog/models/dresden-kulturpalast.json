@@ -1,0 +1,135 @@
+{
+  "id": "dresden-kulturpalast",
+  "file": "models/dresden-kulturpalast.glb",
+  "detail": "models/dresden-kulturpalast.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-kulturpalast.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The Kulturpalast on the Altmarkt in Dresden, a flat glazed concert hall and library building of 1969 by Wolfgang Hänsch with a folded copper roof crown and the mosaic mural Der Weg der Roten Fahne on its west wall.",
+  "tags": [
+    "concert-hall",
+    "modernist",
+    "glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DD-Kulturpalast-nachUmbau.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Kulturpalast-nachUmbau.jpg",
+      "author": "SchiDD",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DD-Kulturpalast-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Kulturpalast-1.jpg",
+      "author": "SchiDD",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kulturpalast Dresden 2018 (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturpalast_Dresden_2018_(4).jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden, Schloßstraße 2, Kulturpalast, 17.6.2.40-060448.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schlo%C3%9Fstra%C3%9Fe_2,_Kulturpalast,_17.6.2.40-060448.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden, Schloßstraße 2, Kulturpalast, 17.6.2.40-060681.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schlo%C3%9Fstra%C3%9Fe_2,_Kulturpalast,_17.6.2.40-060681.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden, Schloßstraße 2, Kulturpalast, 17.6.2.40-060641.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schlo%C3%9Fstra%C3%9Fe_2,_Kulturpalast,_17.6.2.40-060641.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Luftbild Kulturpalast Dresden 2014-03-29 - 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Kulturpalast_Dresden_2014-03-29_-_1.JPG",
+      "author": "Carsten Pietzsch",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Kulturpalast Dresden-Mosaik, version a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturpalast_Dresden-Mosaik,_version_a.jpg",
+      "author": "Fyona A. Hallé",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19691003190NR Dresden-Altstadt Kulturpalast Weg der roten Fahne.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19691003190NR_Dresden-Altstadt_Kulturpalast_Weg_der_roten_Fahne.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Exterior of the Kulturpalast, Dresden (663).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Kulturpalast,_Dresden_(663).jpg",
+      "author": "Foto Fitti",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Exterior of the Kulturpalast, Dresden (76).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Kulturpalast,_Dresden_(76).jpg",
+      "author": "Foto Fitti",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Eingangstüren zum Kulturpalast Dresden - Bild 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingangst%C3%BCren_zum_Kulturpalast_Dresden_-_Bild_001.jpg",
+      "author": "Lupus in Saxonia",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden.Rosmaringasse-Galeriestraße.Okt.2018.-011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden.Rosmaringasse-Galeriestra%C3%9Fe.Okt.2018.-011.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Kulturpalast as seen from Frauenkirche 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Kulturpalast_as_seen_from_Frauenkirche_01.JPG",
+      "author": "Ad Meskens",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2010 Nachtaufnahme - Striezelmarkt 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2010_Nachtaufnahme_-_Striezelmarkt_2.jpg",
+      "author": "euroluftbild.de/Grahn",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "OpenStreetMap way 20490395",
+      "url": "https://www.openstreetmap.org/way/20490395",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

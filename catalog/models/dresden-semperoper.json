@@ -1,0 +1,135 @@
+{
+  "id": "dresden-semperoper",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "opera",
+    "neo-renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q127097",
+  "description": "Dresden's opera house on Theaterplatz, built 1871-1878 to Gottfried Semper's design and reopened in 1985 after wartime destruction.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2017-06-02 Semperoper, Dresden 1",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-06-02_Semperoper,_Dresden_1.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20121008600DR Dresden Blick v Hausmannsturm z Semperoper 02",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008600DR_Dresden_Blick_v_Hausmannsturm_z_Semperoper_02.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2017-06-02 Semperoper, Dresden 3",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-06-02_Semperoper,_Dresden_3.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2017-06-02 Semperoper, Dresden 2",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-06-02_Semperoper,_Dresden_2.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "01067 Dresden, Semperoper 2023-06-10",
+      "url": "https://commons.wikimedia.org/wiki/File:01067_Dresden,_Semperoper_2023-06-10.jpg",
+      "author": "Hangman'sDeath",
+      "license": "CC0"
+    },
+    {
+      "title": "Luftaufnahme Semperoper mit Theaterplatz",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftaufnahme_Semperoper_mit_Theaterplatz.jpg",
+      "author": "RealPixelStreet",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Luftbild Dresden Semperoper Theaterplatz Reiterdenkmal König Johannes Elbe Foto 2008 Wolfgang Pehlemann Wiesbaden IMG 0383",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Dresden_Semperoper_Theaterplatz_Reiterdenkmal_K%C3%B6nig_Johannes_Elbe_Foto_2008_Wolfgang_Pehlemann_Wiesbaden_IMG_0383.jpg",
+      "author": "Wolfgang Pehlemann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "20121008600DR Dresden Blick v Hausmannsturm z Semperoper 04",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008600DR_Dresden_Blick_v_Hausmannsturm_z_Semperoper_04.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20070121115DR Dresden Semperoper Exedra",
+      "url": "https://commons.wikimedia.org/wiki/File:20070121115DR_Dresden_Semperoper_Exedra.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20070217130DR Dresden Blick über die Elbe zur Semperoper",
+      "url": "https://commons.wikimedia.org/wiki/File:20070217130DR_Dresden_Blick_%C3%BCber_die_Elbe_zur_Semperoper.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "13-10-25-landtag-sachsen-blick-vom-dach-RalfR-28",
+      "url": "https://commons.wikimedia.org/wiki/File:13-10-25-landtag-sachsen-blick-vom-dach-RalfR-28.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dresden - Zwingerteich Park - Semperoper 1871-1878 by Gottfried & Manfred Semper - Rebuilt after full destruction (13-14 Februari 1945) 1977-1985 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Zwingerteich_Park_-_Semperoper_1871-1878_by_Gottfried_%26_Manfred_Semper_-_Rebuilt_after_full_destruction_(13-14_Februari_1945)_1977-1985_03.jpg",
+      "author": "Txllxt TxllxT",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DD-Semperoper-Anbau-pano",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Semperoper-Anbau-pano.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Germany-04152 - Semperoper Detail (29713142934)",
+      "url": "https://commons.wikimedia.org/wiki/File:Germany-04152_-_Semperoper_Detail_(29713142934).jpg",
+      "author": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "20220602.Night in Dresden.-016",
+      "url": "https://commons.wikimedia.org/wiki/File:20220602.Night_in_Dresden.-016.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap way 242305584 and its building parts",
+      "url": "https://www.openstreetmap.org/way/242305584",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/dresden-semperoper.glb",
+  "detail": "models/dresden-semperoper.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dresden-semperoper.ts"
+}

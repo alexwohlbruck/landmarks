@@ -1,0 +1,15 @@
+{
+  "id": "dresden-augustusbruecke",
+  "name": "Augustusbrücke",
+  "model": "dresden-augustusbruecke",
+  "place": "dresden",
+  "wikidata": "Q450445",
+  "lng": 13.73968,
+  "lat": 51.05545,
+  "bearing": 23.72,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/192544387"
+  ]
+}

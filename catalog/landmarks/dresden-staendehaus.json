@@ -1,0 +1,16 @@
+{
+  "id": "dresden-staendehaus",
+  "name": "Sächsisches Ständehaus",
+  "model": "dresden-staendehaus",
+  "place": "dresden",
+  "wikidata": "Q1674291",
+  "lng": 13.73932,
+  "lat": 51.0531,
+  "bearing": 23.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/5760",
+    "way/265962555"
+  ]
+}

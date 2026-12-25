@@ -1,0 +1,135 @@
+{
+  "id": "dresden-schloss-albrechtsberg",
+  "file": "models/dresden-schloss-albrechtsberg.glb",
+  "detail": "models/dresden-schloss-albrechtsberg.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-schloss-albrechtsberg.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Late classicist villa palace above the Elbe in Dresden, built from 1850 to 1854 by Adolf Lohse for Prince Albrecht of Prussia, with two square belvedere towers, a columned portico to the north and a polygonal bay to the river.",
+  "tags": [
+    "palace",
+    "classicist",
+    "villa"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schloss Albrechtsberg Dresden 2024 Luftbild Toni Klemm 2500px.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_Dresden_2024_Luftbild_Toni_Klemm_2500px.jpg",
+      "author": "Toniklemm",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg Dresden 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_Dresden_1.jpg",
+      "author": "Ricardalovesmonuments",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg Dresden 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_Dresden_2.jpg",
+      "author": "Ricardalovesmonuments",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg Dresden 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_Dresden_3.jpg",
+      "author": "Ricardalovesmonuments",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-Albrechtsberg-gp.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Albrechtsberg-gp.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Dresden-Albrechtsberg-Winter.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Albrechtsberg-Winter.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg Dresden 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_Dresden_001.jpg",
+      "author": "MatthiasKabel",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg Dresden 002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_Dresden_002.jpg",
+      "author": "MatthiasKabel",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg - DSC09168.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_-_DSC09168.JPG",
+      "author": "Daderot",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg - DSC09170.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_-_DSC09170.JPG",
+      "author": "Daderot",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg - DSC09173.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_-_DSC09173.JPG",
+      "author": "Daderot",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg - DSC09175.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_-_DSC09175.JPG",
+      "author": "Daderot",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Schloss Albrechtsberg - DSC09178.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Albrechtsberg_-_DSC09178.JPG",
+      "author": "Daderot",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Schloss-Albrechtsberg-Fassade-Süden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss-Albrechtsberg-Fassade-S%C3%BCden.jpg",
+      "author": "Sastognuti",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "31426-Dresden-1994-Schloß Albrechtsberg Nacht Vollbild-Brück & Sohn Kunstverlag.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:31426-Dresden-1994-Schlo%C3%9F_Albrechtsberg_Nacht_Vollbild-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg",
+      "author": "Frank Höhler",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ways 23246768 and 388559645",
+      "url": "https://www.openstreetmap.org/way/23246768",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "dresden-yenidze",
+  "file": "models/dresden-yenidze.glb",
+  "detail": "models/dresden-yenidze.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-yenidze.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The former Yenidze cigarette factory in Dresden, built in 1908 and 1909 by Martin Hammitzsch in the form of a mosque, with walls striped in pale and reddish stone, a ribbed coloured glass dome lettered with the brand name, slender turrets and a chimney disguised as a minaret.",
+  "tags": [
+    "factory",
+    "moorish-revival",
+    "dome"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dresden-Jenidze-gp.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Jenidze-gp.jpg",
+      "author": "User:Kolossos",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "20230705.Yenidze.-011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20230705.Yenidze.-011.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20230705.Yenidze.-013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20230705.Yenidze.-013.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250811.Yenidze.-015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250811.Yenidze.-015.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250811.Yenidze.-012.1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250811.Yenidze.-012.1.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250811.Yenidze.-013.1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250811.Yenidze.-013.1.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250811.Yenidze.-013.4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250811.Yenidze.-013.4.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden - Yenidze (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Yenidze_(2).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Dresden - Yenidze (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Yenidze_(3).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Dresden-Yenidze-Dach.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Yenidze-Dach.jpg",
+      "author": "User:Kolossos",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dresden-1522-Yenidse-Dachterrasse-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-1522-Yenidse-Dachterrasse-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-1520-Yenidse-Portale-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-1520-Yenidse-Portale-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-1508-Yenidse-Kuppel-Minarett-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-1508-Yenidse-Kuppel-Minarett-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2013-08-1701 Yenidze Nachtaufnahme Telezoom 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-08-1701_Yenidze_Nachtaufnahme_Telezoom_2013.jpg",
+      "author": "VSchagow",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2019082101 Yenidze Nachtaufnahme 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2019082101_Yenidze_Nachtaufnahme_2019.jpg",
+      "author": "VSchagow",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "0 Weißeritzstraße 3 Dresden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Wei%C3%9Feritzstra%C3%9Fe_3_Dresden.jpg",
+      "author": "Freddo213",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Drážďany, Yenidze 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dr%C3%A1%C5%BE%C4%8Fany,_Yenidze_02.jpg",
+      "author": "Aktron",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Yenidze-neu.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Yenidze-neu.jpg",
+      "author": "Kinsme",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20130605700DR Dresden-Friedrichstadt Yenidze Weißeritzstr 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20130605700DR_Dresden-Friedrichstadt_Yenidze_Wei%C3%9Feritzstr_4.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 33719917",
+      "url": "https://www.openstreetmap.org/way/33719917",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

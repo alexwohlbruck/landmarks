@@ -1,0 +1,20 @@
+{
+  "id": "dresden-albertinum",
+  "name": "Albertinum",
+  "model": "dresden-albertinum",
+  "place": "dresden",
+  "lng": 13.744352,
+  "lat": 51.052032,
+  "bearing": 47,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q699780",
+  "replaces": [
+    "way/23059208",
+    "way/23059209",
+    "way/1583043180",
+    "way/1583043181",
+    "way/1583043182",
+    "way/1583043183"
+  ]
+}

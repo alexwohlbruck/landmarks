@@ -1,0 +1,81 @@
+{
+  "id": "dresden-frauenkirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q157229",
+  "description": "Baroque Lutheran church by George Bähr on Dresden's Neumarkt, built 1726-1743 with a bell-shaped stone dome, destroyed in 1945 and rebuilt from 1994 to 2005.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dresden-1236-Frauenkirche vom Kreuzkirchturm-2008-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-1236-Frauenkirche_vom_Kreuzkirchturm-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden-1224-Frauenkirche-Detail-2008-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-1224-Frauenkirche-Detail-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20220913.Frauenkirche Dresden.-013.3",
+      "url": "https://commons.wikimedia.org/wiki/File:20220913.Frauenkirche_Dresden.-013.3.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20121008255DR Dresden-Innere Altstadt Salzgasse Frauenkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008255DR_Dresden-Innere_Altstadt_Salzgasse_Frauenkirche.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden - An der Frauenkirche - View SW on Panoramic Photocompilation of Frauenkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_An_der_Frauenkirche_-_View_SW_on_Panoramic_Photocompilation_of_Frauenkirche.jpg",
+      "author": "Txllxt TxllxT",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20140111-Dresden-Frauenkirche at night (Jan 2014)",
+      "url": "https://commons.wikimedia.org/wiki/File:20140111-Dresden-Frauenkirche_at_night_(Jan_2014).jpg",
+      "author": "Sebaso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Frauenkirche und Neumarkt Dresden bei Nacht 2024 Luftbild Toni Klemm 2500px",
+      "url": "https://commons.wikimedia.org/wiki/File:Frauenkirche_und_Neumarkt_Dresden_bei_Nacht_2024_Luftbild_Toni_Klemm_2500px.jpg",
+      "author": "Toniklemm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/dresden-frauenkirche.glb",
+  "detail": "models/dresden-frauenkirche.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dresden-frauenkirche.ts"
+}

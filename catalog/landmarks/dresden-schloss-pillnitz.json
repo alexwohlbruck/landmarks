@@ -1,0 +1,33 @@
+{
+  "id": "dresden-schloss-pillnitz",
+  "name": "Schloss Pillnitz",
+  "model": "dresden-schloss-pillnitz",
+  "place": "dresden",
+  "lng": 13.870704,
+  "lat": 51.00859,
+  "bearing": 42.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q462239",
+  "replaces": [
+    "way/67147333",
+    "way/572796523",
+    "way/572796524",
+    "way/572796525",
+    "way/835821420",
+    "way/835821421",
+    "way/835821422",
+    "way/835821423",
+    "way/835821424",
+    "way/835821425",
+    "way/835821426",
+    "way/835821427",
+    "way/835821428",
+    "way/835821429",
+    "way/1591435615",
+    "way/1591449622",
+    "way/1591454956",
+    "way/1591454957",
+    "way/1591456005"
+  ]
+}

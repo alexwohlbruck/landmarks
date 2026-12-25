@@ -1,0 +1,190 @@
+{
+  "id": "dresden-residenzschloss",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "museum",
+    "renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q167314",
+  "description": "The Saxon rulers' palace in Dresden, with the Hausmannsturm, sgraffito court, Georgenbau gateway and the Langer Gang carrying the Fürstenzug, rebuilt after wartime destruction.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DD-Schloss-gp",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Schloss-gp.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Luftbild Dresden-Altstadt 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Dresden-Altstadt_02.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hausmannsturm (13638787264)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hausmannsturm_(13638787264).jpg",
+      "author": "Björn S...",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "L05 421e Residenzschloss Dresden, Hausmannsturm",
+      "url": "https://commons.wikimedia.org/wiki/File:L05_421e_Residenzschloss_Dresden,_Hausmannsturm.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Residenzschloss Dresden 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Residenzschloss_Dresden_1.jpg",
+      "author": "Ricardalovesmonuments",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden Castle (1269)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Castle_(1269).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dresden, Schlossstraße und Schloss",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schlossstra%C3%9Fe_und_Schloss.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Großer Schlosshof (Dresden) 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer_Schlosshof_(Dresden)_1.jpg",
+      "author": "Ricardalovesmonuments",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Großer Schloßhof Schloß Dresden 11 25",
+      "url": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer_Schlo%C3%9Fhof_Schlo%C3%9F_Dresden_11_25.jpg",
+      "author": "Rainerhaufe",
+      "license": "CC0"
+    },
+    {
+      "title": "Schlosshof-W-Fassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Schlosshof-W-Fassade.jpg",
+      "author": "SchiDD",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schlosshof-S-Fassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Schlosshof-S-Fassade.jpg",
+      "author": "SchiDD",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schlosshof-O-Fassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Schlosshof-O-Fassade.jpg",
+      "author": "SchiDD",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DD-Schloss-Altan-4",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Schloss-Altan-4.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20121008530DR Dresden Blick vom Hausmannsturm nach SO",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008530DR_Dresden_Blick_vom_Hausmannsturm_nach_SO.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20121008560DR Dresden Blick vom Hausmannsturm nach SW",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008560DR_Dresden_Blick_vom_Hausmannsturm_nach_SW.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "01067 Dresden, Georgentor 01 2023-06-10",
+      "url": "https://commons.wikimedia.org/wiki/File:01067_Dresden,_Georgentor_01_2023-06-10.jpg",
+      "author": "Hangman'sDeath",
+      "license": "CC0"
+    },
+    {
+      "title": "20170213265MDR Dresden Schloßstraße Georgentor",
+      "url": "https://commons.wikimedia.org/wiki/File:20170213265MDR_Dresden_Schlo%C3%9Fstra%C3%9Fe_Georgentor.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20120925150DR Dresden Schloßplatz Georgentor nachts",
+      "url": "https://commons.wikimedia.org/wiki/File:20120925150DR_Dresden_Schlo%C3%9Fplatz_Georgentor_nachts.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden-2328-Fuerstenzug-Residenz-2015-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-2328-Fuerstenzug-Residenz-2015-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L05 418 Dresden, Stallhof",
+      "url": "https://commons.wikimedia.org/wiki/File:L05_418_Dresden,_Stallhof.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden-Seufzerbruecke1",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Seufzerbruecke1.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "GER Dresden, Chiaveriegasse 001",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Dresden,_Chiaveriegasse_001.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Gebäudebrücke zwischen Dresdner Schloss und Hofkirche 2020-08-01 (03)",
+      "url": "https://commons.wikimedia.org/wiki/File:Geb%C3%A4udebr%C3%BCcke_zwischen_Dresdner_Schloss_und_Hofkirche_2020-08-01_(03).jpg",
+      "author": "Nakonana",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresdener Schloss bei nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresdener_Schloss_bei_nacht.jpg",
+      "author": "Tieul",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap relation 5764, its parts, ways 76196047, 23057817, 307294168 and 249574634",
+      "url": "https://www.openstreetmap.org/relation/5764",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/dresden-residenzschloss.glb",
+  "detail": "models/dresden-residenzschloss.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dresden-residenzschloss.ts"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "dresden-semperoper",
+  "name": "Semperoper",
+  "model": "dresden-semperoper",
+  "place": "dresden",
+  "lng": 13.735168,
+  "lat": 51.054528,
+  "bearing": 327.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q127097",
+  "replaces": [
+    "way/242305584",
+    "way/23040711",
+    "way/23040712",
+    "way/23040713",
+    "way/243206342",
+    "way/378495108",
+    "way/378495109",
+    "way/378508516",
+    "way/1583070297",
+    "way/1583070298"
+  ]
+}

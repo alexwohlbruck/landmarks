@@ -1,0 +1,117 @@
+{
+  "id": "dresden-neue-synagoge",
+  "file": "models/dresden-neue-synagoge.glb",
+  "detail": "models/dresden-neue-synagoge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-neue-synagoge.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The New Synagogue in Dresden, built from 1998 to 2001 by Wandel Hoefer Lorch and Hirsch, a nearly windowless block of cast stone whose 34 courses each turn slightly against the one below.",
+  "tags": [
+    "synagogue",
+    "contemporary",
+    "concrete"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dresden New Synagogue 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_New_Synagogue_02.JPG",
+      "author": "Ad Meskens",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Synagoge Dresden-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoge_Dresden-1.jpg",
+      "author": "Rufus46",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "DD-Bewegte Elbe-pano3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Bewegte_Elbe-pano3.jpg",
+      "author": "Kolossos",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20050919.Blick von der Frauenkirche.-041.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20050919.Blick_von_der_Frauenkirche.-041.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Synagoge - 3, Dresden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoge_-_3,_Dresden.jpg",
+      "author": "Maros M r a z (Maros)",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20070401075DR Dresden Neue Synagoge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20070401075DR_Dresden_Neue_Synagoge.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20070902040DR Dresden Neue Synagoge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20070902040DR_Dresden_Neue_Synagoge.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Eingangstor Synagoge Innenhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingangstor_Synagoge_Innenhof.jpg",
+      "author": "Ykaphrykoi",
+      "license": "CC-BY-SA-2.1-JP"
+    },
+    {
+      "title": "Dresden Synagogue Golden Star.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Synagogue_Golden_Star.JPG",
+      "author": "Brams",
+      "license": "Public domain"
+    },
+    {
+      "title": "Dresden synagoge 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_synagoge_05.jpg",
+      "author": "Hans Peter Schaefer, http://www.reserv-a",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dresden Neue Synagoge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Neue_Synagoge.jpg",
+      "author": "EpsilonEridani",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Die neue Synagoge in Dresden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_neue_Synagoge_in_Dresden.jpg",
+      "author": "Lupus in Saxonia",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 131765139",
+      "url": "https://www.openstreetmap.org/way/131765139",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

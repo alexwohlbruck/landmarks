@@ -1,0 +1,19 @@
+{
+  "id": "dresden-neues-rathaus",
+  "name": "Neues Rathaus",
+  "model": "dresden-neues-rathaus",
+  "place": "dresden",
+  "wikidata": "Q1980363",
+  "lng": 13.7405,
+  "lat": 51.04805,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/5789",
+    "way/23071419",
+    "way/23071425",
+    "way/23071426",
+    "way/477954942"
+  ]
+}
