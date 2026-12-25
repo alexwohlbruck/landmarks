@@ -1,0 +1,46 @@
+{
+  "id": "clt-memorial-stadium",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "football",
+    "soccer",
+    "art-deco",
+    "community-college"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q4744348",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "AmericanLegionMemorialStadiumMay2021.jpg",
+      "author": "Bobby Brandon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:AmericanLegionMemorialStadiumMay2021.jpg"
+    },
+    {
+      "title": "American Legion Memorial Stadium April 2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Legion_Memorial_Stadium_April_2022.jpg"
+    }
+  ],
+  "file": "models/clt-memorial-stadium.glb",
+  "detail": "models/clt-memorial-stadium.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/clt-memorial-stadium.ts"
+}
