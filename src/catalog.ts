@@ -135,7 +135,7 @@ function openingProblems({ outline, below }: Opening): string[] {
   if (below !== undefined && !(below.endsWith('.glb') && safePath(below))) problems.push('opening.below must be a .glb inside the repo')
   if (!Array.isArray(outline) || !outline.length || outline.some(r => !Array.isArray(r) || r.length < 3)) return [...problems, 'opening.outline needs rings of at least 3 points']
   const points = outline.flat()
-  if (points.some(p => p.length !== 2 || !p.every(v => Number.isFinite(v) && Math.abs(v) <= MAX_OPENING.reach))) problems.push(`opening.outline points must be [x, z] metres within ±${MAX_OPENING.reach}`)
+  if (points.some(p => p.length !== 2 || !p.every(v => Number.isFinite(v) && Math.abs(v) <= MAX_OPENING.reach))) return [...problems, `opening.outline points must be [x, z] metres within ±${MAX_OPENING.reach}`]
   if (outline.length > MAX_OPENING.rings || points.length > MAX_OPENING.points) problems.push(`opening.outline may have ${MAX_OPENING.rings} rings and ${MAX_OPENING.points} points`)
   const area = (r: [number, number][]) => r.reduce((sum, [x, z], i) => sum + x * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * z, 0) / 2
   if (outline.some(r => !(Math.abs(area(r)) >= 0.01))) problems.push('opening.outline has a ring without an area')
