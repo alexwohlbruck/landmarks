@@ -1,0 +1,86 @@
+{
+  "id": "kiel-uni-hochhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tower",
+    "office",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-uni-hochhaus.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 25622106",
+      "url": "https://www.openstreetmap.org/way/25622106",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Verwaltungshochhaus der Christian-Albrechts-Universität Kiel-msu-2023-0I9A-8241-",
+      "url": "https://commons.wikimedia.org/wiki/File:Verwaltungshochhaus_der_Christian-Albrechts-Universit%C3%A4t_Kiel-msu-2023-0I9A-8241-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Verwaltungshochhaus der Christian-Albrechts-Universitaet Kiel-msu-0991",
+      "url": "https://commons.wikimedia.org/wiki/File:Verwaltungshochhaus_der_Christian-Albrechts-Universitaet_Kiel-msu-0991.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "CAU-Verwaltungshochhaus-Kiel-msu-2023-0I9A-5143",
+      "url": "https://commons.wikimedia.org/wiki/File:CAU-Verwaltungshochhaus-Kiel-msu-2023-0I9A-5143.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "CAU-Verwaltungshochhaus-Kiel-msu-2023-0I9A-5144",
+      "url": "https://commons.wikimedia.org/wiki/File:CAU-Verwaltungshochhaus-Kiel-msu-2023-0I9A-5144.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Christian-Albrechts-Platz 4 Kiel",
+      "url": "https://commons.wikimedia.org/wiki/File:Christian-Albrechts-Platz_4_Kiel.jpg",
+      "author": "Siegbert Brey",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Hintereingang (33600338278)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hintereingang_%2833600338278%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Beleuchtetes Unihochhaus Kiel",
+      "url": "https://commons.wikimedia.org/wiki/File:Beleuchtetes_Unihochhaus_Kiel.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-uni-hochhaus.glb",
+  "source": "generators/kiel-uni-hochhaus.ts"
+}
