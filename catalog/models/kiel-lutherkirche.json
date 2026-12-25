@@ -1,0 +1,117 @@
+{
+  "id": "kiel-lutherkirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "tower",
+    "brick",
+    "postwar"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-lutherkirche.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 90393644 and building parts",
+      "url": "https://www.openstreetmap.org/way/90393644",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Schillerstrasse 26-27 Kiel Lutherkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Schillerstrasse_26-27_Kiel_Lutherkirche.jpg",
+      "author": "Siegbert Brey",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Lutherkirche Kiel (01) (19302067305)",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_Kiel_%2801%29_%2819302067305%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Über den Dächern (07) (36467286645)",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Cber_den_D%C3%A4chern_%2807%29_%2836467286645%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Kiel, Lutherkirche, Kirchturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel%2C_Lutherkirche%2C_Kirchturm.JPG",
+      "author": "Bastian Holst",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Lutherkirche Kiel2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_Kiel2008.jpg",
+      "author": "VollwertBIT",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Lutherkirche Montage Kiel2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_Montage_Kiel2008.jpg",
+      "author": "VollwertBIT",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Schreventeich 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Schreventeich_2021.jpg",
+      "author": "Michael Brandtner",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Lutherkirche in der Schillerstraße 26-27 (Kiel 31.279)",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_in_der_Schillerstra%C3%9Fe_26-27_%28Kiel_31.279%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Lutherkirche in der Schillerstraße 26-27 (Kiel 29.976)",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_in_der_Schillerstra%C3%9Fe_26-27_%28Kiel_29.976%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Lutherkirche in der Schillerstraße 26-27 (Kiel 54.630)",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_in_der_Schillerstra%C3%9Fe_26-27_%28Kiel_54.630%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Lutherkirche in der Schillerstraße 26-27 (Kiel 29.977)",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_in_der_Schillerstra%C3%9Fe_26-27_%28Kiel_29.977%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Lutherkirche in der Schillerstraße 26-27 (Kiel 29.978)",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_in_der_Schillerstra%C3%9Fe_26-27_%28Kiel_29.978%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ],
+  "file": "models/kiel-lutherkirche.glb",
+  "source": "generators/kiel-lutherkirche.ts"
+}
