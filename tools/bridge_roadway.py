@@ -47,6 +47,7 @@ STEEPEST = 0.12   # climb between two places that no deck has: the readings pass
 GAP = 60          # metres a deck is carried over unread, as under a gantry or cross-brace
 UNDER = 9         # metres aside of an upper deck's line within which it hides a lower one
 RAMPS = 300       # metres of ramp and approach followed on from a bridge's own ways
+LINK = 100        # longest stretch not tagged as a bridge that is followed from one bridge to the next, as ramps are often mapped
 BESIDE = 4        # the same for a path, which is narrower
 SAME = 0.6        # metres within which a surface is that upper deck's
 
@@ -171,19 +172,24 @@ def bridge_ways(landmarks, follow=None):
         if follow is not None:
             pad += RAMPS / 80e3
         boxes[l['id']] = (min(p[1] for p in pts) - pad, min(p[0] for p in pts) - pad, max(p[1] for p in pts) + pad, max(p[0] for p in pts) + pad)
-    ways = {}
+    ways, plain = {}, {}
     ids = [l['id'] for l in landmarks]
     for i in range(0, len(ids), 4):
-        q = ''.join(f'way[{k}][bridge][bridge!=no]({",".join(f"{v:.6f}" for v in boxes[n])});' for n in ids[i:i + 4] for k in ('highway', 'railway'))
+        kinds = ['[highway][bridge][bridge!=no]', '[railway][bridge][bridge!=no]'] + (['[highway][!bridge][!tunnel][!area]'] if follow is not None else [])
+        q = ''.join(f'way{k}({",".join(f"{v:.6f}" for v in boxes[n])});' for n in ids[i:i + 4] for k in kinds)
         for e in overpass(f'[out:json][timeout:120];({q});out geom;'):
-            ways[e['id']] = e
+            (ways if 'bridge' in e['tags'] else plain)[e['id']] = e
         print(f'  ways of {min(i + 4, len(ids))} of {len(ids)} bridges', file=sys.stderr, flush=True)
+    bridged = {n for w in ways.values() for n in (w['nodes'][0], w['nodes'][-1])}
+    ways.update((i, w) for i, w in plain.items() if w['nodes'][0] in bridged and w['nodes'][-1] in bridged and length(w) <= LINK)
     out = {}
     for name in ids:
         outlines, towers = areas[name]
         s, w, n, e = boxes[name]
         mine = []
         for way in ways.values():
+            if way['id'] in plain:
+                continue
             line = [(p['lon'], p['lat']) for p in way['geometry']]
             if not any(w <= x <= e and s <= y <= n for x, y in line) and (follow is not None or not outlines):
                 continue
