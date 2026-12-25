@@ -1,0 +1,182 @@
+{
+  "id": "copenhagen-gefion-fountain",
+  "file": "models/copenhagen-gefion-fountain.glb",
+  "detail": "models/copenhagen-gefion-fountain.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-gefion-fountain.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "fountain",
+  "tags": [
+    "fountain",
+    "sculpture",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Gefionspringvandet uden vand 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefionspringvandet_uden_vand_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gefionspringvandet uden vand 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefionspringvandet_uden_vand_03.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gefionspringvandet uden vand 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefionspringvandet_uden_vand_04.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gefionspringvandet uden vand 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefionspringvandet_uden_vand_02.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gefionspringvandet 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefionspringvandet_02.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gefionspringvandet 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefionspringvandet_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gefionspringvandet 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefionspringvandet_04.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gefion Fountain - front view",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefion_Fountain_-_front_view.jpg",
+      "author": "Klearchos Kapoutsis from Santorini, Greece",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Gefion Fountain - side view",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefion_Fountain_-_side_view.jpg",
+      "author": "Klearchos Kapoutsis from Santorini, Greece",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Gefion Fountain - DSC07187",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefion_Fountain_-_DSC07187.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Gefion Fountain - DSC07191",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefion_Fountain_-_DSC07191.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Gefion Fountain photografed by Peter Elfelt",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefion_Fountain_photografed_by_Peter_Elfelt.jpg",
+      "author": "Peter Elfelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kopenhagen - Gefion-Brunnen - Gefionspringvandet - panoramio (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_-_Gefion-Brunnen_-_Gefionspringvandet_-_panoramio_(2).jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Copenhagen 0906",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_0906.JPG",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen 0907",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_0907.JPG",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen 0919",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_0919.JPG",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 156",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_156.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 295",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_295.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 301",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_301.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 302",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_302.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gefion Fountain and St Albans Church Copenhagen MichaD",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefion_Fountain_and_St_Albans_Church_Copenhagen_MichaD.jpg",
+      "author": "Michael Apel",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "The Gefion Fountain & St. Alban's Church, Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Gefion_Fountain_%26_St._Alban%27s_Church,_Copenhagen.JPG",
+      "author": "Jin Zan",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St Albans Church Copenhagen 2019 Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Albans_Church_Copenhagen_2019_Copenhagen.jpg",
+      "author": "Marco Almbauer",
+      "license": "CC0"
+    },
+    {
+      "title": "Gefionspringvandet - detail",
+      "url": "https://commons.wikimedia.org/wiki/File:Gefionspringvandet_-_detail.jpg",
+      "author": "Esther Westerveld from Haarlemmermeer, Nederland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - Gefionspringvandet (30698066280)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Gefionspringvandet_(30698066280).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

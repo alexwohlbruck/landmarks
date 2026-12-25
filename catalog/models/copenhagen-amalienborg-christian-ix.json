@@ -1,0 +1,130 @@
+{
+  "id": "copenhagen-amalienborg-christian-ix",
+  "file": "models/copenhagen-amalienborg-christian-ix.glb",
+  "detail": "models/copenhagen-amalienborg-christian-ix.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-amalienborg-christian-ix.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "royal",
+    "historic",
+    "rococo",
+    "18th-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "København Amalienborg 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_Amalienborg_3.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amalienborg slott 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_slott_10.jpg",
+      "author": "Trond Arild Ydersbond",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 632.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_632.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Amalienborg 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_1.jpg",
+      "author": "Christian Bickel",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 639.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_639.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Amalienborg Palace 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_2.jpg",
+      "author": "European Commission / Joshua Andrew Gross",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amalienborg Palace (cropped).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_(cropped).jpg",
+      "author": "European Commission / Joshua Andrew Gross",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amalienborg Palace 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_6.jpg",
+      "author": "European Commission / Joshua Andrew Gross",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amalienborg Palace - aerial view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_-_aerial_view.jpg",
+      "author": "Rob Deutscher from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amalienborg, Copenhagen (1) (14259535928).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg,_Copenhagen_(1)_(14259535928).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amalienborg colonade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_colonade.jpg",
+      "author": "Poom!",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Amalienborg slott 5.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_slott_5.JPG",
+      "author": "Trond Arild Ydersbond",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Livgarden i galla på Amalienborg 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Livgarden_i_galla_p%C3%A5_Amalienborg_10.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MJK 52244 Colonnade (Amalienborg).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MJK_52244_Colonnade_(Amalienborg).jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Slottskompleks københavn 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slottskompleks_k%C3%B8benhavn_2.jpg",
+      "author": "Øyvind Holmstad",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amalienborg (history and names of the four palaces)",
+      "url": "https://en.wikipedia.org/wiki/Amalienborg",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

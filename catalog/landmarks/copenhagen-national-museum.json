@@ -1,0 +1,16 @@
+{
+  "id": "copenhagen-national-museum",
+  "name": "Nationalmuseet",
+  "model": "copenhagen-national-museum",
+  "place": "copenhagen",
+  "lng": 12.5748,
+  "lat": 55.6747,
+  "bearing": 326.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q648166",
+  "replaces": [
+    "relation/1989714",
+    "way/1205872740"
+  ]
+}

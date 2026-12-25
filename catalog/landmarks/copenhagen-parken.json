@@ -1,0 +1,16 @@
+{
+  "id": "copenhagen-parken",
+  "name": "Parken",
+  "model": "copenhagen-parken",
+  "place": "copenhagen",
+  "lng": 12.572352175,
+  "lat": 55.702671675,
+  "bearing": 313,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q33003",
+  "replaces": [
+    "relation/27541",
+    "way/26263036"
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "copenhagen-vm-bjerget",
+  "file": "models/copenhagen-vm-bjerget.glb",
+  "detail": "models/copenhagen-vm-bjerget.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-vm-bjerget.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "housing",
+    "apartments",
+    "parking",
+    "terraced",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "VM Houses - Mountain Dwellings",
+      "url": "https://commons.wikimedia.org/wiki/File:VM_Houses_-_Mountain_Dwellings.jpg",
+      "author": "準建築人手札網站 Forgemind ArchiMedia from Taichung, Taiwan, Taiwan",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "VM Bjerget",
+      "url": "https://commons.wikimedia.org/wiki/File:VM_Bjerget.JPG",
+      "author": "Orf3us",
+      "license": "Public domain"
+    },
+    {
+      "title": "VM Bjerget 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:VM_Bjerget_2023.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Mountain Housing",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Mountain_Housing.jpg",
+      "author": "Kamalpassi2102",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "København - Bjerget (30911238221)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Bjerget_(30911238221).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mountain Dwellings 20100810 0148F (8369570421)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_Dwellings_20100810_0148F_(8369570421).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Orestad 104114876",
+      "url": "https://commons.wikimedia.org/wiki/File:Orestad_104114876.jpg",
+      "author": "Michał Derela",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bjarke ingels group, BIG JDS PLOT, mountain dwellings, copenhagen 2005-2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Bjarke_ingels_group,_BIG_JDS_PLOT,_mountain_dwellings,_copenhagen_2005-2008.jpg",
+      "author": "SEIER+SEIER",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "110915 BIG Mountain Dwellings 02 (7146279855)",
+      "url": "https://commons.wikimedia.org/wiki/File:110915_BIG_Mountain_Dwellings_02_(7146279855).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mountain Dwellings - Ørestad, Copenhagen, Denmark - August 16, 2021 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_Dwellings_-_%C3%98restad,_Copenhagen,_Denmark_-_August_16,_2021_01.jpg",
+      "author": "Giorgio Galeotti",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Mountain Dwellings 20100810 0152F (8370639180)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_Dwellings_20100810_0152F_(8370639180).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - Bjerget (30911241311)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Bjerget_(30911241311).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mountain Dwellings - the slope",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_Dwellings_-_the_slope.jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Mountain Dwellings - mountain decoration",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_Dwellings_-_mountain_decoration.jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "VM Bjerget Ansicht von Südost",
+      "url": "https://commons.wikimedia.org/wiki/File:VM_Bjerget_Ansicht_von_S%C3%BCdost.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "København - Bjerget (30911231281)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Bjerget_(30911231281).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - Bjerget (30911262421)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Bjerget_(30911262421).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mountain Dwellings - facade",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_Dwellings_-_facade.jpg",
+      "author": "Rob Deutscher from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "VM-Bjerget (16717394538)",
+      "url": "https://commons.wikimedia.org/wiki/File:VM-Bjerget_(16717394538).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "VM-Bjerget (16718906499)",
+      "url": "https://commons.wikimedia.org/wiki/File:VM-Bjerget_(16718906499).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "VM-Bjerget (16882556926)",
+      "url": "https://commons.wikimedia.org/wiki/File:VM-Bjerget_(16882556926).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "VM-Bjerget (16905055455)",
+      "url": "https://commons.wikimedia.org/wiki/File:VM-Bjerget_(16905055455).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "VM-Bjerget (16907512941)",
+      "url": "https://commons.wikimedia.org/wiki/File:VM-Bjerget_(16907512941).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "VM-Bjerget (16908360935)",
+      "url": "https://commons.wikimedia.org/wiki/File:VM-Bjerget_(16908360935).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

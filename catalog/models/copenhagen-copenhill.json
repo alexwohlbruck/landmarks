@@ -1,0 +1,124 @@
+{
+  "id": "copenhagen-copenhill",
+  "file": "models/copenhagen-copenhill.glb",
+  "detail": "models/copenhagen-copenhill.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-copenhill.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "power-plant",
+    "waste-to-energy",
+    "ski-slope",
+    "climbing-wall",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Amager Bakke (aerial view)",
+      "url": "https://commons.wikimedia.org/wiki/File:Amager_Bakke_(aerial_view).jpg",
+      "author": "Bob Collowân",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amager Bakke Copenhagen 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Amager_Bakke_Copenhagen_1.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "COPENHILL",
+      "url": "https://commons.wikimedia.org/wiki/File:COPENHILL.jpg",
+      "author": "Cabstarcz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2019-11-27 Amager Bakke Copenhagen Hill (49141385262)",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-11-27_Amager_Bakke_Copenhagen_Hill_(49141385262).png",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2019-11-27 Amager Bakke Copenhagen Hill (49141384872)",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-11-27_Amager_Bakke_Copenhagen_Hill_(49141384872).png",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amager Bakke",
+      "url": "https://commons.wikimedia.org/wiki/File:Amager_Bakke.jpg",
+      "author": "Orf3us",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2019-11-27 Amager Bakke Copenhagen Hill (49141383237)",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-11-27_Amager_Bakke_Copenhagen_Hill_(49141383237).png",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amager Bakke 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Amager_Bakke_2.jpg",
+      "author": "Kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RK 2508 2160631 Kopenhagen Amager Bakke",
+      "url": "https://commons.wikimedia.org/wiki/File:RK_2508_2160631_Kopenhagen_Amager_Bakke.jpg",
+      "author": "Reinhard Kraasch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhill top 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhill_top_3.jpg",
+      "author": "Creative1222",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Industriell-urbaner Skilift (51494010355)",
+      "url": "https://commons.wikimedia.org/wiki/File:Industriell-urbaner_Skilift_(51494010355).jpg",
+      "author": "flöschen",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "COPENHILL 7",
+      "url": "https://commons.wikimedia.org/wiki/File:COPENHILL_7.jpg",
+      "author": "Cabstarcz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhill 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhill_2.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RK 2508 2160632 Kopenhagen Amager Bakke",
+      "url": "https://commons.wikimedia.org/wiki/File:RK_2508_2160632_Kopenhagen_Amager_Bakke.jpg",
+      "author": "Reinhard Kraasch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amager Bakke night",
+      "url": "https://commons.wikimedia.org/wiki/File:Amager_Bakke_night.jpg",
+      "author": "Panek",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

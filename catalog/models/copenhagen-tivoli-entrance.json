@@ -1,0 +1,136 @@
+{
+  "id": "copenhagen-tivoli-entrance",
+  "file": "models/copenhagen-tivoli-entrance.glb",
+  "detail": "models/copenhagen-tivoli-entrance.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-tivoli-entrance.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "gate",
+    "amusement-park",
+    "tivoli",
+    "terracotta",
+    "historicism"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Tivoli Gardens 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Gardens_4.jpg",
+      "author": "European Commission",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Tivoli entrance (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_entrance_(1).jpg",
+      "author": "Jun Kwang Han from Singapore, Singapore",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tivoli Gardens - entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Gardens_-_entrance.jpg",
+      "author": "Heather Cowper from Bristol, UK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tivoli Gardens Entrance Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Gardens_Entrance_Copenhagen.jpg",
+      "author": "Vintage Fan 5678",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 197",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_197.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 198",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_198.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 199",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_199.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Tivolis Hovedindgang 2007",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivolis_Hovedindgang_2007.jpg",
+      "author": "Ian R",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tivoli Entrance Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Entrance_Copenhagen.jpg",
+      "author": "Derek Williams",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tivoli København ved Hovedinngangen",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_K%C3%B8benhavn_ved_Hovedinngangen.jpg",
+      "author": "Sissew",
+      "license": "Public domain"
+    },
+    {
+      "title": "Denmark - Copenhaguen, Tivoli Gardens - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Denmark_-_Copenhaguen,_Tivoli_Gardens_-_panoramio.jpg",
+      "author": "randreu",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "I11 444 Tivoli, Haupteingang",
+      "url": "https://commons.wikimedia.org/wiki/File:I11_444_Tivoli,_Haupteingang.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tivoli (37898455591)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_(37898455591).jpg",
+      "author": "Jorge Láscar from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Tivoli Gardens at night (15315360559)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Tivoli_Gardens_at_night_(15315360559).jpg",
+      "author": "Håkan Dahlström from Malmö, Sweden",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tivoli København 20121130 0564F (8233474507)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_K%C3%B8benhavn_20121130_0564F_(8233474507).jpg",
+      "author": "Johan Wessman / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tivoli (24047788118)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_(24047788118).jpg",
+      "author": "Jorge Láscar from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tivoli Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Copenhagen.jpg",
+      "author": "Jonaseckerbom",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "copenhagen-grundtvigs-kirke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "expressionist",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/copenhagen-grundtvigs-kirke.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "09-07-29-i1-Grundtvigs kirken (København)",
+      "url": "https://commons.wikimedia.org/wiki/File:09-07-29-i1-Grundtvigs_kirken_(K%C3%B8benhavn).jpg",
+      "author": "Bococo",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grundtvigs Kirke 2017-04-22",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_2017-04-22.jpg",
+      "author": "Guillaume Baviere",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grundtvigs Kirke (West Face - 03)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_(West_Face_-_03).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundtvigs Kirke (West Face Detail - 01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_(West_Face_Detail_-_01).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundtvigs Kirke (Southwest View - 01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_(Southwest_View_-_01).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundtvigs Kirke (South Face - 01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_(South_Face_-_01).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundtvigs Kirke (South Face - East End - 01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_(South_Face_-_East_End_-_01).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundtvigs Kirke Copenhagen 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_Copenhagen_2.jpg",
+      "author": "Jan Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "09-07-29-i91-Grundtvigs kirken (København)",
+      "url": "https://commons.wikimedia.org/wiki/File:09-07-29-i91-Grundtvigs_kirken_(K%C3%B8benhavn).jpg",
+      "author": "Bococo",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "09-07-29-i6-Grundtvigs kirken (København)",
+      "url": "https://commons.wikimedia.org/wiki/File:09-07-29-i6-Grundtvigs_kirken_(K%C3%B8benhavn).jpg",
+      "author": "Bococo",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grundtvigskirken-nord-2005",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigskirken-nord-2005.jpg",
+      "author": "unknown (Danish Wikipedia uploader)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grundtvigs Kirke - rear side detail",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_-_rear_side_detail.jpg",
+      "author": "Esther Westerveld",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Grundtvig Church Front",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvig_Church_Front.jpg",
+      "author": "BBQ14",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundtvigs Kirke (West Face at a Distance - 01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundtvigs_Kirke_(West_Face_at_a_Distance_-_01).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altarraum-in-der-Grundtvigskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Altarraum-in-der-Grundtvigskirche.jpg",
+      "author": "Nortix08",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/copenhagen-grundtvigs-kirke.glb",
+  "source": "generators/copenhagen-grundtvigs-kirke.ts"
+}

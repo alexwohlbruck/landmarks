@@ -1,0 +1,136 @@
+{
+  "id": "copenhagen-glyptotek",
+  "file": "models/copenhagen-glyptotek.glb",
+  "detail": "models/copenhagen-glyptotek.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-glyptotek.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art",
+    "sculpture",
+    "dome",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kopenhagen (DK), Ny-Carlsberg-Glyptotek -- 2017 -- 1466.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Ny-Carlsberg-Glyptotek_--_2017_--_1466.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Front facade - Ny Carlsberg Glyptotek - Copenhagen - DSC09556.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_facade_-_Ny_Carlsberg_Glyptotek_-_Copenhagen_-_DSC09556.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Kbh Ny Carlsberg Glyptotek 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kbh_Ny_Carlsberg_Glyptotek_1.jpg",
+      "author": "Christian Bickel",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Kbh Ny Carlsberg Glyptotek 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kbh_Ny_Carlsberg_Glyptotek_2.jpg",
+      "author": "Christian Bickel",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Kopenhagen - Glyptoteket - Kultur- und Kunstmuseum - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_-_Glyptoteket_-_Kultur-_und_Kunstmuseum_-_panoramio.jpg",
+      "author": "giggel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Copenhagen Ny Carlsberg Glyptotek IMG 5432.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Ny_Carlsberg_Glyptotek_IMG_5432.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hack Kampmann - Ny Carlsberg Glyptotek.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hack_Kampmann_-_Ny_Carlsberg_Glyptotek.jpg",
+      "author": "Schaer Chris from Brittnau, Schweiz",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "København - Ny Carlsberg Glyptotek (30882624352).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Ny_Carlsberg_Glyptotek_(30882624352).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - Ny Carlsberg Glyptotek (30999204455).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Ny_Carlsberg_Glyptotek_(30999204455).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Danemark, Copenhague, une partie du toit du Ny Carlsberg Glyptotek (32347482174).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Danemark,_Copenhague,_une_partie_du_toit_du_Ny_Carlsberg_Glyptotek_(32347482174).jpg",
+      "author": "Marie Thérèse Hébert & Jean Robert Thibault fr",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ny Carlsberg Glyptotek dome roof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ny_Carlsberg_Glyptotek_dome_roof.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ny Carlsberg Glyptotek, terrazza, veduta sul tetto con 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ny_Carlsberg_Glyptotek,_terrazza,_veduta_sul_tetto_con_02.jpg",
+      "author": "Francesco Bini",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ny Carlsberg Glyptotek, terrazza, veduta sul tetto con cupola 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ny_Carlsberg_Glyptotek,_terrazza,_veduta_sul_tetto_con_cupola_01.jpg",
+      "author": "Francesco Bini",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ny Carlsberg Glyptotek dome.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ny_Carlsberg_Glyptotek_dome.jpg",
+      "author": "Joseolgon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ny Carlsberg Glyptotek 17.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ny_Carlsberg_Glyptotek_17.jpg",
+      "author": "FrDr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tivoli taarn 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_taarn_06.jpg",
+      "author": "Niels Rydahl Jensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "København V, København, Denmark - panoramio (63).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_V,_K%C3%B8benhavn,_Denmark_-_panoramio_(63).jpg",
+      "author": "bynyalcin",
+      "license": "CC BY 3.0"
+    }
+  ]
+}

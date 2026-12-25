@@ -1,0 +1,15 @@
+{
+  "id": "copenhagen-vm-bjerget",
+  "name": "VM Bjerget (The Mountain)",
+  "model": "copenhagen-vm-bjerget",
+  "place": "copenhagen",
+  "lng": 12.582931,
+  "lat": 55.635087,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q12062128",
+  "replaces": [
+    "way/29704602"
+  ]
+}

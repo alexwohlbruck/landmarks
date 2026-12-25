@@ -1,0 +1,15 @@
+{
+  "id": "copenhagen-kastellet-commandant",
+  "name": "Commandant's House",
+  "model": "copenhagen-kastellet-commandant",
+  "place": "copenhagen",
+  "lng": 12.59552,
+  "lat": 55.69138,
+  "bearing": 359.56,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q60683900",
+  "replaces": [
+    "relation/5688884"
+  ]
+}

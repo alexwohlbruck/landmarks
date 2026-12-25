@@ -1,0 +1,13 @@
+{
+  "id": "copenhagen-gyldne-taarn",
+  "name": "Det Gyldne Tårn",
+  "model": "copenhagen-gyldne-taarn",
+  "place": "copenhagen",
+  "lng": 12.5707277,
+  "lat": 55.6733074,
+  "bearing": 8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q47001008",
+  "replaces": []
+}

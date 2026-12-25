@@ -1,0 +1,13 @@
+{
+  "id": "copenhagen-gefion-fountain",
+  "name": "Gefion Fountain",
+  "model": "copenhagen-gefion-fountain",
+  "place": "copenhagen",
+  "lng": 12.5975721,
+  "lat": 55.6892601,
+  "bearing": 23.7,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q952817",
+  "replaces": []
+}

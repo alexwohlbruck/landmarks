@@ -1,0 +1,111 @@
+{
+  "id": "copenhagen-vor-frelsers-kirke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "baroque",
+    "historic",
+    "spire"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/copenhagen-vor-frelsers-kirke.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "View south east from Rundetårn, Copenhagen 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_south_east_from_Rundetårn,_Copenhagen_4.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Church of Our Saviour.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Church_of_Our_Saviour.jpg",
+      "author": "Ireneusz Jerzy Borysiewicz",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vor Frelsers Kirke Copenhagen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelsers_Kirke_Copenhagen.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Vor Frelsers Kirke Copenhagen roof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelsers_Kirke_Copenhagen_roof.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Vor Frelsers Kirke Copenhagen rear.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelsers_Kirke_Copenhagen_rear.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Vor Frelsers Kirke Copenhagen portal west.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelsers_Kirke_Copenhagen_portal_west.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Vor Frelsers Kirke Copenhagen portal north.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelsers_Kirke_Copenhagen_portal_north.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Vor Frelsers Kirke, Christianshavn (South View - 01).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelsers_Kirke,_Christianshavn_(South_View_-_01).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vor Frelsers Kirke, Christianshavn (Southwest Face - 01).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelsers_Kirke,_Christianshavn_(Southwest_Face_-_01).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vor Frelsers Kirke, Christianshavn (Southeast Face Detail - 02).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelsers_Kirke,_Christianshavn_(Southeast_Face_Detail_-_02).jpg",
+      "author": "Doyle of London",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "I11 425 Erlöserkirchturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:I11_425_Erlöserkirchturm.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kopenhagen Vor Frelsers Kirke Dach 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Vor_Frelsers_Kirke_Dach_1.JPG",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vor Frelser Kirke (tårnskulptur).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelser_Kirke_(tårnskulptur).JPG",
+      "author": "Orf3us",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/copenhagen-vor-frelsers-kirke.glb",
+  "source": "generators/copenhagen-vor-frelsers-kirke.ts"
+}

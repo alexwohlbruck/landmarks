@@ -1,0 +1,136 @@
+{
+  "id": "copenhagen-8-tallet",
+  "file": "models/copenhagen-8-tallet.glb",
+  "detail": "models/copenhagen-8-tallet.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-8-tallet.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "housing",
+    "apartments",
+    "green-roof",
+    "mixed-use",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "8Tallet Orestad 20100810 0096F (8367968130)",
+      "url": "https://commons.wikimedia.org/wiki/File:8Tallet_Orestad_20100810_0096F_(8367968130).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "8-tallet (16288173813)",
+      "url": "https://commons.wikimedia.org/wiki/File:8-tallet_(16288173813).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "8 House (Ørestad)",
+      "url": "https://commons.wikimedia.org/wiki/File:8_House_(%C3%98restad).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ottetallet (Amager)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ottetallet_(Amager).JPG",
+      "author": "Orf3us",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ørestad - 8 House",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%98restad_-_8_House.jpg",
+      "author": "Rob Deutscher from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "110914 BIG 8 house 10 (7146248267)",
+      "url": "https://commons.wikimedia.org/wiki/File:110914_BIG_8_house_10_(7146248267).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bjarke ingels group, BIG, bighouse, copenhagen 2006-2010 (4309862079)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bjarke_ingels_group,_BIG,_bighouse,_copenhagen_2006-2010_(4309862079).jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "8-tallet (16720752420)",
+      "url": "https://commons.wikimedia.org/wiki/File:8-tallet_(16720752420).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "8 House",
+      "url": "https://commons.wikimedia.org/wiki/File:8_House.jpg",
+      "author": "Mykyta Nikiforov",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "110914 BIG 8 house 03 (7146250515)",
+      "url": "https://commons.wikimedia.org/wiki/File:110914_BIG_8_house_03_(7146250515).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "8-tallet (16285837964)",
+      "url": "https://commons.wikimedia.org/wiki/File:8-tallet_(16285837964).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "8-tallet in Ørestaden - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:8-tallet_in_%C3%98restaden_-_panoramio.jpg",
+      "author": "Thomas_Scholz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ørestaden 8-tallet2",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%98restaden_8-tallet2.JPG",
+      "author": "Orf3us",
+      "license": "CC0"
+    },
+    {
+      "title": "110914 BIG 8 house 05 (7146249507)",
+      "url": "https://commons.wikimedia.org/wiki/File:110914_BIG_8_house_05_(7146249507).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "8-tallet (16285793604)",
+      "url": "https://commons.wikimedia.org/wiki/File:8-tallet_(16285793604).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "View. bjarke ingels group, BIG, bighouse or 8-tallet, copenhagen 2006-2010 (4584463086)",
+      "url": "https://commons.wikimedia.org/wiki/File:View._bjarke_ingels_group,_BIG,_bighouse_or_8-tallet,_copenhagen_2006-2010_(4584463086).jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BIG - 8 House",
+      "url": "https://commons.wikimedia.org/wiki/File:BIG_-_8_House.jpg",
+      "author": "準建築人手札網站 Forgemind ArchiMedia from Taichung, Taiwan, Taiwan",
+      "license": "CC BY 2.0"
+    }
+  ]
+}
