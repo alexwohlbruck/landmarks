@@ -1,0 +1,130 @@
+{
+  "id": "mallorca-sant-carles",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "castle",
+    "fort",
+    "museum",
+    "military"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-sant-carles.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Castell de Sant Carles - Exterior",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sant_Carles_-_Exterior.jpg",
+      "author": "Macesito",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Castell de Sant Carles - Interior",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sant_Carles_-_Interior.jpg",
+      "author": "Macesito",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fortalesa de Sant Carles",
+      "url": "https://commons.wikimedia.org/wiki/File:Fortalesa_de_Sant_Carles.jpg",
+      "author": "Vicenç Salvador Torres Guerola",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "RI-51-0005350",
+      "url": "https://commons.wikimedia.org/wiki/File:RI-51-0005350.JPG",
+      "author": "Beaudroit",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Castell de Sant Carles - RI-51-0005350 (7)",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sant_Carles_-_RI-51-0005350_(7).JPG",
+      "author": "Beaudroit",
+      "license": "CC-BY-SA-3.0-ES"
+    },
+    {
+      "title": "+2021 In Palma de Mallorca. 02",
+      "url": "https://commons.wikimedia.org/wiki/File:%2B2021_In_Palma_de_Mallorca._02.jpg",
+      "author": "Holger Uwe Schmitt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fuerte de San Carlos (Palma de Mallorca) -- 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Carlos_(Palma_de_Mallorca)_--_02.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fuerte de San Carlos (Palma de Mallorca) -- 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Carlos_(Palma_de_Mallorca)_--_08.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fuerte de San Carlos (Palma de Mallorca) -- 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Carlos_(Palma_de_Mallorca)_--_09.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fuerte de San Carlos (Palma de Mallorca) -- 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Carlos_(Palma_de_Mallorca)_--_10.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fuerte de San Carlos (Palma de Mallorca) -- 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Carlos_(Palma_de_Mallorca)_--_12.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fuerte de San Carlos (Palma de Mallorca) -- 13",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Carlos_(Palma_de_Mallorca)_--_13.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fuerte de San Carlos (Palma de Mallorca) -- 14",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Carlos_(Palma_de_Mallorca)_--_14.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fuerte de San Carlos (Palma de Mallorca) -- 15",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuerte_de_San_Carlos_(Palma_de_Mallorca)_--_15.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/mallorca-sant-carles.glb",
+  "source": "generators/mallorca-sant-carles.ts"
+}
