@@ -169,6 +169,20 @@ test('publishes a detail file as the detail LOD, baked like the low one', () => 
   expect(assets.find((a) => a.model === 'chrysler-building')!.detailZoom).toBeUndefined()
 })
 
+test('publishes an opening turned with its model, and what is below as a file of its own', () => {
+  const file = 'models/chrysler-building.glb'
+  const catalog: Catalog = {
+    models: [{ id: 'pit', file, author: 'me', opening: { outline: [[[0, -10], [4, 0], [0, 10]]], below: file } }],
+    landmarks: [{ id: 'the-pit', name: 'Pit', model: 'pit', lng: 0, lat: 50, bearing: 90, scale: 0.5 }],
+  }
+  const { assets: [asset], files } = buildRelease(ROOT, catalog)
+  // North turns to the east, and east to the south.
+  expect(asset.opening!.outline).toEqual([[[5, 0], [0, 2], [-5, 0]]])
+  expect(files.has(asset.opening!.below!.url.slice(1))).toBe(true)
+  const { opening: _, ...plain } = catalog.models[0]
+  expect(buildRelease(ROOT, { ...catalog, models: [plain] }).assets[0].opening).toBeUndefined()
+})
+
 test('refuses to build a catalog with problems, listing them all', () => {
   const catalog = shipped()
   catalog.landmarks[0] = { ...catalog.landmarks[0], model: 'missing', replaces: ['123'] }
