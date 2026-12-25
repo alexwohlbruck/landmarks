@@ -1,0 +1,124 @@
+{
+  "id": "essen-deutschlandhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "modern",
+    "office",
+    "tower",
+    "listed"
+  ],
+  "description": "Office building of 1928 to 1929 by Jacob Koerfer in Essen, its first high-rise: a ten-storey sandstone tower between two wings with rounded ends, listed since 1988.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-deutschlandhaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 27386317",
+      "url": "https://www.openstreetmap.org/way/27386317",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Deutschlandhaus (Essen)",
+      "url": "https://de.wikipedia.org/wiki/Deutschlandhaus_(Essen)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Deutschlandhaus-Essen-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutschlandhaus-Essen-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Deutschlandhaus-Essen-2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutschlandhaus-Essen-2021.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Deutschlandhaus (49393953033)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Deutschlandhaus_(49393953033).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Deutschlandhaus (49394630487)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Deutschlandhaus_(49394630487).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen-Stadtkern, Deutschlandhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Stadtkern,_Deutschlandhaus.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Essen, Deutschlandhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Deutschlandhaus.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Deutschlandhaus, Essen 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutschlandhaus,_Essen_03.JPG",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Deutschlandhaus, Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutschlandhaus,_Essen.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Essen innenstadt 21.07.2013 09-25-14",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_innenstadt_21.07.2013_09-25-14.jpg",
+      "author": "Dirk Ingo Franke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Essen innenstadt 21.07.2013 09-25-22",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_innenstadt_21.07.2013_09-25-22.jpg",
+      "author": "Dirk Ingo Franke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Deutschlandhaus Essen Jacob Koerfer 1928",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutschlandhaus_Essen_Jacob_Koerfer_1928.jpg",
+      "author": "Jesse Krauß",
+      "license": "Public domain"
+    },
+    {
+      "title": "20181006 124 essen",
+      "url": "https://commons.wikimedia.org/wiki/File:20181006_124_essen.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/essen-deutschlandhaus.glb",
+  "source": "generators/essen-deutschlandhaus.ts"
+}

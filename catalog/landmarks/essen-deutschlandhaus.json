@@ -1,0 +1,18 @@
+{
+  "id": "essen-deutschlandhaus",
+  "name": "Deutschlandhaus",
+  "model": "essen-deutschlandhaus",
+  "place": "essen",
+  "lng": 7.009918,
+  "lat": 51.453929,
+  "bearing": 328.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/27386317",
+    "relation/4761346",
+    "way/314251222",
+    "way/336737809"
+  ],
+  "wikidata": "Q1206342"
+}
