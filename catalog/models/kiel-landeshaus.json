@@ -1,0 +1,153 @@
+{
+  "id": "kiel-landeshaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "parliament",
+    "historic",
+    "brick",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-landeshaus.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Landeshaus (relation 1330750 and its building parts)",
+      "url": "https://www.openstreetmap.org/relation/1330750",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Landeshaus (Kiel)",
+      "url": "https://de.wikipedia.org/wiki/Landeshaus_(Kiel)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Landeshaus-Kiel-msu-2023-0I9A-9344-9344.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landeshaus-Kiel-msu-2023-0I9A-9344-9344.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Matthias Suessen -5349.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Matthias_Suessen_-5349.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Matthias Suessen -5351.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Matthias_Suessen_-5351.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "LandeshausSchleswigHolstein msu2017-8798.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:LandeshausSchleswigHolstein_msu2017-8798.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel IMG 3641 landtag.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_IMG_3641_landtag.JPG",
+      "author": "Bjoertvedt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Landtag Kiel Schleswig-Holstein.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_Kiel_Schleswig-Holstein.jpg",
+      "author": "R.Bajela",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Landtag Kiel Schleswig-Holstein1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_Kiel_Schleswig-Holstein1.jpg",
+      "author": "R.Bajela",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Landtag Schleswig-Holstein.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_Schleswig-Holstein.jpg",
+      "author": "R.Bajela",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Landtag Schleswig-Holstein6705.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_Schleswig-Holstein6705.JPG",
+      "author": "Olaf Kosinsky",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Schleswig-Holsteinischer Landtag 2021.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schleswig-Holsteinischer_Landtag_2021.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Schleswig-Holsteinischer Landtag bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schleswig-Holsteinischer_Landtag_bei_Nacht.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Landeshaus Kiel (01) (35332148850).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landeshaus_Kiel_(01)_(35332148850).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Landeshaus Kiel (24874106304).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landeshaus_Kiel_(24874106304).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Landeshaus Kiel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landeshaus_Kiel.jpg",
+      "author": "N-Lange.de",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Landeshaus-SH kl.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Landeshaus-SH_kl.JPG",
+      "author": "Schmull",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kiel Landeshaus 2012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Landeshaus_2012.jpg",
+      "author": "Peter Oldekop",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Landeshaus im Düsternbrooker Weg 70-76 (Kiel 67.232).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landeshaus_im_Düsternbrooker_Weg_70-76_(Kiel_67.232).jpg",
+      "author": "Friedrich Magnussen, Stadtarchiv Kiel",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ],
+  "file": "models/kiel-landeshaus.glb",
+  "source": "generators/kiel-landeshaus.ts"
+}
