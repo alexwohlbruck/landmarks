@@ -1,0 +1,116 @@
+{
+  "id": "leipzig-wintergartenhochhaus",
+  "file": "models/leipzig-wintergartenhochhaus.glb",
+  "source": "generators/leipzig-wintergartenhochhaus.ts",
+  "detail": "models/leipzig-wintergartenhochhaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "skyscraper",
+    "residential",
+    "modernism",
+    "gdr",
+    "rotating-sign"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "20200911 Wintergartenhochhaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200911_Wintergartenhochhaus.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig - Georgiring - Wintergartenhochhaus 05 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Georgiring_-_Wintergartenhochhaus_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Georgiring - Wintergartenhochhaus 06 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Georgiring_-_Wintergartenhochhaus_06_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Schützenstraße - Wintergartenhochhaus 04 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Sch%C3%BCtzenstra%C3%9Fe_-_Wintergartenhochhaus_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Schützenstraße - Wintergartenhochhaus 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Sch%C3%BCtzenstra%C3%9Fe_-_Wintergartenhochhaus_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wintergartenstraße 2 Leipzig 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Wintergartenstra%C3%9Fe_2_Leipzig_1.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wintergartenhochhaus (Leipzig) (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wintergartenhochhaus_(Leipzig)_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LE Wintergartenhochhaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:LE_Wintergartenhochhaus.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Georgiring - Wintergartenhochhaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Georgiring_-_Wintergartenhochhaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Schützenstraße + Wintergartenhochhaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Sch%C3%BCtzenstra%C3%9Fe_%2B_Wintergartenhochhaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Schützenstraße - Wintergartenhochhaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Sch%C3%BCtzenstra%C3%9Fe_-_Wintergartenhochhaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig.Wintergartenstraße 12.03.2014 17-26-49.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig.Wintergartenstra%C3%9Fe_12.03.2014_17-26-49.JPG",
+      "author": "Hans-Joachim Fröde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Wintergartenhochhaus (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Wintergartenhochhaus"
+    }
+  ]
+}
