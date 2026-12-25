@@ -1,0 +1,21 @@
+{
+  "id": "kiel-leuchtturm-holtenau",
+  "name": "Leuchtturm Holtenau",
+  "model": "kiel-leuchtturm-holtenau",
+  "place": "kiel",
+  "lng": 10.153948,
+  "lat": 54.369249,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1680064",
+  "replaces": [
+    "way/136056440",
+    "way/738855516",
+    "way/738855517",
+    "way/738855518",
+    "way/738855519",
+    "way/738855520",
+    "way/738967352"
+  ]
+}
