@@ -1,0 +1,107 @@
+{
+  "id": "hamburg-kaispeicher-b",
+  "file": "models/hamburg-kaispeicher-b.glb",
+  "detail": "models/hamburg-kaispeicher-b.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-kaispeicher-b.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "warehouse",
+    "historic",
+    "brick",
+    "neo-gothic",
+    "port"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Maritimes Museum Hamburg (2024)-L1005406",
+      "url": "https://commons.wikimedia.org/wiki/File:Maritimes_Museum_Hamburg_(2024)-L1005406.jpg",
+      "author": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Maritimes Museum Hamburg 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Maritimes_Museum_Hamburg_2024.jpg",
+      "author": "Avaholic",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Muzeum Morskie 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Muzeum_Morskie_4.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Muzeum Morskie 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Muzeum_Morskie_5.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Muzeum Morskie 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Muzeum_Morskie_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, Barkassenfahrt NIK 3386",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Barkassenfahrt_NIK_3386.jpg",
+      "author": "Nightflyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Building Hamburg 6",
+      "url": "https://commons.wikimedia.org/wiki/File:Building_Hamburg_6.jpg",
+      "author": "Aschroet",
+      "license": "CC0"
+    },
+    {
+      "title": "2025 Magdeburger Hafen Elbtor",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_Magdeburger_Hafen_Elbtor.jpg",
+      "author": "Enter",
+      "license": "CC0"
+    },
+    {
+      "title": "Internationales Maritimes Museum Hamburg - Joy of Museums",
+      "url": "https://commons.wikimedia.org/wiki/File:Internationales_Maritimes_Museum_Hamburg_-_Joy_of_Museums.jpg",
+      "author": "Joyofmuseums",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Maritimes Museum Hamburg mit Schiffsschraube",
+      "url": "https://commons.wikimedia.org/wiki/File:Maritimes_Museum_Hamburg_mit_Schiffsschraube.jpg",
+      "author": "New York-air",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1049 Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:1049_Hamburg.jpg",
+      "author": "Spyrosdrakopoulos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

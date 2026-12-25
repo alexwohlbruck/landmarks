@@ -1,0 +1,117 @@
+{
+  "id": "hamburg-fischauktionshalle",
+  "file": "models/hamburg-fischauktionshalle.glb",
+  "detail": "models/hamburg-fischauktionshalle.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-fischauktionshalle.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "market-hall",
+    "historic",
+    "brick",
+    "event-venue"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Fischauktionshalle - Hamburg 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_-_Hamburg_02.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fischauktionshalle - Hamburg 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_-_Hamburg_03.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fischauktionshalle (Hamburg-Altona), 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_(Hamburg-Altona),_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, St.-Pauli-Fischmarkt, Fischauktionshalle -- 2016 -- 3087",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_St.-Pauli-Fischmarkt,_Fischauktionshalle_--_2016_--_3087.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, St.-Pauli-Fischmarkt, Fischauktionshalle -- 2016 -- 3097",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_St.-Pauli-Fischmarkt,_Fischauktionshalle_--_2016_--_3097.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fischauktionshalle (Hamburg-Altona) - 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_(Hamburg-Altona)_-_2021.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fischauktionshalle (Hamburg-Altona) 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_(Hamburg-Altona)_2025.jpg",
+      "author": "Tdn70",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20230318 Fischauktionshalle Hamburg-Altona",
+      "url": "https://commons.wikimedia.org/wiki/File:20230318_Fischauktionshalle_Hamburg-Altona.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Fischauktionshalle Hamburg E1",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_Hamburg_E1.jpg",
+      "author": "aeroid",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fischauktionshalle (Hamburg-Altona-Altstadt).phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_(Hamburg-Altona-Altstadt).phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Fischauktionshalle 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_03.jpg",
+      "author": "Frank Schwichtenberg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fischauktionshalle 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_02.jpg",
+      "author": "Huhu Uet",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Fischauktionshalle im Morgengrauen",
+      "url": "https://commons.wikimedia.org/wiki/File:Fischauktionshalle_im_Morgengrauen.jpg",
+      "author": "GZagatta",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

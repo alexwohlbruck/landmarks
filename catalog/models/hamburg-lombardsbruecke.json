@@ -1,0 +1,106 @@
+{
+  "id": "hamburg-lombardsbruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "arch-bridge",
+    "stone-bridge",
+    "historic",
+    "railway-bridge"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/hamburg-lombardsbruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q1868756",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "S-Bahn auf der Lombardsbrücke, Hamburg-9090.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:S-Bahn_auf_der_Lombardsbr%C3%BCcke,_Hamburg-9090.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg - Lombardsbrücke 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Lombardsbr%C3%BCcke_01.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg 20260815 St. Petri Aussicht 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Petri_Aussicht_08.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg - Lombardsbrücke - Kandelaber 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Lombardsbr%C3%BCcke_-_Kandelaber_01.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Lombardsbrücke Nordseite (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lombardsbr%C3%BCcke_Nordseite_(1).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lombardsbrücke Nordseite (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lombardsbr%C3%BCcke_Nordseite_(3).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lombardsbrücke nach der Sanierung (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lombardsbr%C3%BCcke_nach_der_Sanierung_(2).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lombardsbrücke (Hamburg).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lombardsbr%C3%BCcke_(Hamburg).jpg",
+      "author": "Bernhard Diener",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Lombardsbrücke DS454.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Lombardsbr%C3%BCcke_DS454.jpg",
+      "author": "AltSylt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Lombardsbrücke DS481.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Lombardsbr%C3%BCcke_DS481.jpg",
+      "author": "AltSylt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hh-lombardsbruecke.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-lombardsbruecke.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digitale Orthophotos (DOP) 2024 Hamburg",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "file": "models/hamburg-lombardsbruecke.glb",
+  "source": "generators/hamburg-lombardsbruecke.ts"
+}

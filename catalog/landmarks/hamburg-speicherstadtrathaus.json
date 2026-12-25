@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-speicherstadtrathaus",
+  "name": "Speicherstadtrathaus",
+  "model": "hamburg-speicherstadtrathaus",
+  "place": "hamburg",
+  "lng": 9.9976882,
+  "lat": 53.5450351,
+  "bearing": 350.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q26217273",
+  "replaces": [
+    "way/60578548"
+  ]
+}

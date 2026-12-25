@@ -1,0 +1,27 @@
+{
+  "id": "hamburg-energiebunker",
+  "name": "Energiebunker Wilhelmsburg",
+  "model": "hamburg-energiebunker",
+  "place": "hamburg",
+  "lng": 9.98988,
+  "lat": 53.5099633,
+  "bearing": 3.85,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/263812524",
+    "way/263812519",
+    "way/263812520",
+    "way/263812521",
+    "way/263812522",
+    "way/263812523",
+    "way/263812525",
+    "way/263812526",
+    "way/263812515",
+    "way/263812516",
+    "way/263812517",
+    "way/263812518",
+    "way/1072953905",
+    "way/1072953906"
+  ]
+}

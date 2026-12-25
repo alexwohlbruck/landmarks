@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-koehlbrandbruecke",
+  "name": "Köhlbrandbrücke",
+  "model": "hamburg-koehlbrandbruecke",
+  "place": "hamburg",
+  "lng": 9.9385777,
+  "lat": 53.5218298,
+  "bearing": 101.54,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q520613",
+  "replaces": [
+    "way/536703976"
+  ]
+}

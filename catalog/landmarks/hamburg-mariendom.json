@@ -1,0 +1,29 @@
+{
+  "id": "hamburg-mariendom",
+  "name": "Domkirche St. Marien (Mariendom)",
+  "model": "hamburg-mariendom",
+  "place": "hamburg",
+  "lng": 10.013601,
+  "lat": 53.557608,
+  "bearing": 46,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q573491",
+  "replaces": [
+    "way/362942071",
+    "way/362792050",
+    "way/362807108",
+    "way/362807109",
+    "way/362808394",
+    "way/362808395",
+    "way/362808396",
+    "way/362831072",
+    "way/362831077",
+    "way/362832535",
+    "way/362832536",
+    "way/362832537",
+    "way/362832538",
+    "way/362942073",
+    "way/844728225"
+  ]
+}

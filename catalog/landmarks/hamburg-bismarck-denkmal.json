@@ -1,0 +1,13 @@
+{
+  "id": "hamburg-bismarck-denkmal",
+  "name": "Bismarck-Denkmal",
+  "model": "hamburg-bismarck-denkmal",
+  "place": "hamburg",
+  "lng": 9.97205,
+  "lat": 53.5487,
+  "bearing": 4.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q540460",
+  "replaces": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hamburg-st-jacobi",
+  "name": "Hauptkirche St. Jacobi",
+  "model": "hamburg-st-jacobi",
+  "place": "hamburg",
+  "lng": 10.000737,
+  "lat": 53.55037,
+  "bearing": 355,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q564532",
+  "replaces": [
+    "way/142944360",
+    "way/363121696",
+    "way/363121701",
+    "way/363198770",
+    "way/363198779",
+    "way/363198780",
+    "way/363206150",
+    "way/59449613"
+  ]
+}

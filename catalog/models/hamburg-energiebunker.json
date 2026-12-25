@@ -1,0 +1,119 @@
+{
+  "id": "hamburg-energiebunker",
+  "file": "models/hamburg-energiebunker.glb",
+  "detail": "models/hamburg-energiebunker.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-energiebunker.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "bunker",
+    "flak-tower",
+    "concrete",
+    "solar",
+    "energy",
+    "iba-hamburg"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Energiebunker Wilhelmsburg Südseite.nnw",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker_Wilhelmsburg_S%C3%BCdseite.nnw.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Energiebunker Wilhelmsburg Neuhöfer Straße",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker_Wilhelmsburg_Neuh%C3%B6fer_Stra%C3%9Fe.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Energiebunker in Hamburg-Wilhelmsburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker_in_Hamburg-Wilhelmsburg.jpg",
+      "author": "Minderbinder",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Flakbunker Wilhelmsburg-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Flakbunker_Wilhelmsburg-1.jpg",
+      "author": "Uwe Rohwedder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flakbunker Wilhelmsburg-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Flakbunker_Wilhelmsburg-2.jpg",
+      "author": "Uwe Rohwedder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Energiebunker Wilhelmsburg Nordseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker_Wilhelmsburg_Nordseite.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Energiebunker Wilhelmsburg Photovoltaikanlage (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker_Wilhelmsburg_Photovoltaikanlage_(1).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Energiebunker Wilhelmsburg Photovoltaikanlage (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker_Wilhelmsburg_Photovoltaikanlage_(2).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Energiebunker Wilhelmsburg Aussichtsplattform (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker_Wilhelmsburg_Aussichtsplattform_(1).jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Energiebunker-Wilhelmsburg-397-0061",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker-Wilhelmsburg-397-0061-hinnerk-ruemenapf.jpg",
+      "author": "Hinnerk Rümenapf",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Energiebunker-Wilhelmsburg-397-0065",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker-Wilhelmsburg-397-0065-hinnerk-ruemenapf.jpg",
+      "author": "Hinnerk Rümenapf",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ehemaliger Flakbunker Wilhelmsburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ehemaliger_Flakbunker_Wilhelmsburg.jpg",
+      "license": "CC0"
+    },
+    {
+      "title": "Energiebunker (Hamburg-Wilhelmsburg).phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Energiebunker_(Hamburg-Wilhelmsburg).phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

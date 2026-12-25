@@ -1,0 +1,27 @@
+{
+  "id": "hamburg-uni-hauptgebaeude",
+  "name": "Universität Hamburg, Hauptgebäude",
+  "model": "hamburg-uni-hauptgebaeude",
+  "place": "hamburg",
+  "lng": 9.9883885,
+  "lat": 53.5630248,
+  "bearing": 40.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/136712408",
+    "way/238703875",
+    "way/238703876",
+    "way/238703878",
+    "way/362901419",
+    "way/50680279",
+    "way/50680282",
+    "way/50680284",
+    "way/809158886",
+    "way/809158887",
+    "way/809158888",
+    "way/809158889",
+    "way/809158890",
+    "way/809158891"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "hamburg-kunsthalle",
+  "name": "Hamburger Kunsthalle",
+  "model": "hamburg-kunsthalle",
+  "place": "hamburg",
+  "lng": 10.003461,
+  "lat": 53.554986,
+  "bearing": 43.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q169542",
+  "replaces": [
+    "relation/4259123",
+    "way/316353727",
+    "way/316353725",
+    "way/808529078",
+    "way/808529077",
+    "way/808529075",
+    "way/808529076",
+    "way/808529072",
+    "way/808529070",
+    "way/808529069",
+    "way/808529068",
+    "way/808529067",
+    "way/808529071",
+    "way/316353726"
+  ]
+}

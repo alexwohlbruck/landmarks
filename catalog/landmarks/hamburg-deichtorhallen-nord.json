@@ -1,0 +1,21 @@
+{
+  "id": "hamburg-deichtorhallen-nord",
+  "name": "Deichtorhallen (Halle für aktuelle Kunst)",
+  "model": "hamburg-deichtorhallen-nord",
+  "place": "hamburg",
+  "lng": 10.0067606,
+  "lat": 53.5472563,
+  "bearing": 4.95,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1183156",
+  "replaces": [
+    "way/23191265",
+    "way/800391427",
+    "way/800391428",
+    "way/800391429",
+    "way/800391430",
+    "way/800391431",
+    "way/800391432"
+  ]
+}

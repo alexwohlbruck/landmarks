@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-freihafenelbbruecke",
+  "name": "Freihafenelbbrücke",
+  "model": "hamburg-freihafenelbbruecke",
+  "place": "hamburg",
+  "lng": 10.022191,
+  "lat": 53.533072,
+  "bearing": 28.64,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1572999",
+  "replaces": [
+    "relation/23070840"
+  ]
+}

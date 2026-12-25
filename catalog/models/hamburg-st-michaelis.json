@@ -1,0 +1,123 @@
+{
+  "id": "hamburg-st-michaelis",
+  "file": "models/hamburg-st-michaelis.glb",
+  "detail": "models/hamburg-st-michaelis.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-st-michaelis.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "clock-tower",
+    "baroque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburg 20260815 St. Michaelis 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Michaelis_02.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg 20260815 St. Michaelis 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_20260815_St._Michaelis_01.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg, Blick von der Elbphilharmonie zum Turm der Sankt-Michaelis-Kirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Blick_von_der_Elbphilharmonie_zum_Turm_der_Sankt-Michaelis-Kirche.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hauptkirche St. Michaelis - Hamburg 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptkirche_St._Michaelis_-_Hamburg_02.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hauptkirche St. Michaelis - Hamburg 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptkirche_St._Michaelis_-_Hamburg_03.jpg",
+      "author": "Llez",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg kosciol sw Michala 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_kosciol_sw_Michala_01.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg, St. Michaelis -- 2025 -- 2853",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_St._Michaelis_--_2025_--_2853.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg - St. Michaelis - south",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_St._Michaelis_-_south.jpg",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg - St. Michaelis - north",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_St._Michaelis_-_north.jpg",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Der-Hamburger-Michel-2013-Juli",
+      "url": "https://commons.wikimedia.org/wiki/File:Der-Hamburger-Michel-2013-Juli.jpg",
+      "author": "Bremerbusch",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg-Neustadt, Hamburg, Germany - panoramio (24)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg-Neustadt,_Hamburg,_Germany_-_panoramio_(24).jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburger Michel",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburger_Michel.jpg",
+      "author": "André Beyer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg - Hauptkirche St. Michaelis (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Hauptkirche_St._Michaelis_(2).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "St. Michaelis plan, Hamburg. Historisch-topographische und baugeschichtliche Mittheilungen (1868), p. 116",
+      "url": "https://commons.wikimedia.org/wiki/File:116_of_%27Hamburg-_historisch-topographische_und_baugeschichtliche_Mittheilungen._Den_Mitgliedern_der_XV._Versammlung_deutscher_Architecten_und_Ingenieure_dargebracht_von_dem_Architectonischen_Vereine%27_(11084990046).jpg",
+      "author": "British Library scan",
+      "license": "Public domain"
+    },
+    {
+      "title": "LGV Hamburg orthophoto (DOP 2024) and LoD2-DE building heights",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

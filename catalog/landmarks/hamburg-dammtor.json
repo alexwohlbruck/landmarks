@@ -1,0 +1,24 @@
+{
+  "id": "hamburg-dammtor",
+  "name": "Bahnhof Dammtor",
+  "model": "hamburg-dammtor",
+  "place": "hamburg",
+  "lng": 9.989594,
+  "lat": 53.56085,
+  "bearing": 53.1,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q634142",
+  "replaces": [
+    "way/6376590",
+    "way/808775733",
+    "way/808775732",
+    "way/808775728",
+    "way/408841092",
+    "way/399844118",
+    "way/399844119",
+    "way/399844120",
+    "way/408827554",
+    "way/408827555"
+  ]
+}

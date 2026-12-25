@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-rickmer-rickmers",
+  "name": "Rickmer Rickmers",
+  "model": "hamburg-rickmer-rickmers",
+  "place": "hamburg",
+  "lng": 9.9729628,
+  "lat": 53.5445814,
+  "bearing": 294.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q479965",
+  "replaces": [
+    "way/137224834"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "hamburg-polizeiwache-klingberg",
+  "file": "models/hamburg-polizeiwache-klingberg.glb",
+  "detail": "models/hamburg-polizeiwache-klingberg.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-polizeiwache-klingberg.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "police-station",
+    "office",
+    "brick",
+    "baroque-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Depenau 1, Klingberg 1 (Hamburg-Altstadt).1.29140.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Depenau_1,_Klingberg_1_(Hamburg-Altstadt).1.29140.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Depenau 1, Klingberg 1 (Hamburg-Altstadt).2.29140.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Depenau_1,_Klingberg_1_(Hamburg-Altstadt).2.29140.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Klingberg 1 (Hamburg-Altstadt).ajb.",
+      "url": "https://commons.wikimedia.org/wiki/File:Klingberg_1_(Hamburg-Altstadt).ajb..jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Klingberg 1 (Hamburg-Altstadt).Giebel.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Klingberg_1_(Hamburg-Altstadt).Giebel.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Klingberg 1.Ansicht.nnw",
+      "url": "https://commons.wikimedia.org/wiki/File:Klingberg_1.Ansicht.nnw.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Klingberg 1 2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Klingberg_1_2015.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Klingberg 1 Nebeneingang 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Klingberg_1_Nebeneingang_2016.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grundriss Landherrenschaften Erdgeschoss",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundriss_Landherrenschaften_Erdgeschoss.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Altstadt, Hamburg, Germany - panoramio (147)",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt,_Hamburg,_Germany_-_panoramio_(147).jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hh-klingberg-portal",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-klingberg-portal.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Depenau.29132.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Depenau.29132.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Chilehaus (Hamburg-Altstadt).Anschluss Klingberg 1.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Chilehaus_(Hamburg-Altstadt).Anschluss_Klingberg_1.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg, die Häuser Klingberg 1 und Meßberg 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_die_H%C3%A4user_Klingberg_1_und_Me%C3%9Fberg_2.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Ehemaliges Dienstgebäude der Hamburger Landherrenschaften",
+      "url": "https://de.wikipedia.org/wiki/Ehemaliges_Dienstgeb%C3%A4ude_der_Hamburger_Landherrenschaften",
+      "author": "Wikipedia authors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2-DE Hamburg (measuredHeight)",
+      "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "DOP Zeitreihe unbelaubt 2020, 2022, 2026, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_unbelaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}
