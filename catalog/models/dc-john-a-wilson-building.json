@@ -1,0 +1,47 @@
+{
+  "id": "dc-john-a-wilson-building",
+  "file": "models/dc-john-a-wilson-building.glb",
+  "source": "generators/dc-john-a-wilson-building.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "historic",
+    "beaux-arts"
+  ],
+  "reviewStatus": "draft",
+  "description": "Washington DC’s city hall, designed by Cope and Stewardson and completed in 1908. Draft based on mapped outline, 2022 lidar and the National Register architectural description; multi-side photographic review remains pending.",
+  "credits": [
+    {
+      "name": "Salty Pancakes",
+      "kind": "person",
+      "github": "saltypancakes-1",
+      "role": "creator"
+    },
+    {
+      "name": "OpenAI Codex",
+      "kind": "ai",
+      "model": "GPT-6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OSM building outline",
+      "url": "https://www.openstreetmap.org/way/66418778",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "District Building National Register nomination, 1971",
+      "url": "https://npgallery.nps.gov/GetAsset/3448b271-0238-4706-adbf-41e262aeda96",
+      "author": "National Park Service"
+    },
+    {
+      "title": "DC OCTO 2022 lidar, NOAA Digital Coast 9837",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9837/dc2022_wash_dc_metadata.html",
+      "author": "District of Columbia Office of the Chief Technology Officer"
+    }
+  ]
+}

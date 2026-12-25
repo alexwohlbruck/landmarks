@@ -1,0 +1,52 @@
+{
+  "id": "dc-william-jefferson-clinton-building",
+  "file": "models/dc-william-jefferson-clinton-building.glb",
+  "source": "generators/dc-william-jefferson-clinton-building.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "historic",
+    "federal-triangle"
+  ],
+  "reviewStatus": "draft",
+  "description": "William Jefferson Clinton Federal Building complex, including the former Post Office, Labor, Interstate Commerce Commission and Departmental Auditorium wings. Draft based on OSM, lidar and architectural descriptions; photographic comparison pending.",
+  "credits": [
+    {
+      "name": "Salty Pancakes",
+      "kind": "person",
+      "github": "saltypancakes-1",
+      "role": "creator"
+    },
+    {
+      "name": "OpenAI Codex",
+      "kind": "ai",
+      "model": "GPT-6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Mapped complex and six courtyards",
+      "url": "https://www.openstreetmap.org/relation/1029361",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "2022 DC lidar, NOAA Digital Coast 9837",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9837/dc2022_wash_dc_metadata.html",
+      "author": "DC Office of the Chief Technology Officer"
+    },
+    {
+      "title": "Historic building architectural description",
+      "url": "https://www.gsa.gov/real-estate/explore-historic-buildings/find-a-historic-federal-building/william-j-clinton-federal-building-washington-dc",
+      "author": "General Services Administration"
+    },
+    {
+      "title": "Pennsylvania Avenue National Historic Site nomination",
+      "url": "https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/PA%20AVE%20NHS%202007.pdf",
+      "author": "National Park Service"
+    }
+  ]
+}

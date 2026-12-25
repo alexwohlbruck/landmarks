@@ -1,0 +1,57 @@
+{
+  "id": "dc-ronald-reagan-building",
+  "file": "models/dc-ronald-reagan-building.glb",
+  "source": "generators/dc-ronald-reagan-building.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "convention-center",
+    "postmodern"
+  ],
+  "reviewStatus": "draft",
+  "description": "Ronald Reagan Building and International Trade Center. Original draft using the mapped footprint, DC lidar roof heights and published architectural descriptions. Glazed atrium and facade details are approximate; photographic comparison remains outstanding.",
+  "credits": [
+    {
+      "name": "Salty Pancakes",
+      "kind": "person",
+      "github": "saltypancakes-1",
+      "role": "creator"
+    },
+    {
+      "name": "OpenAI Codex",
+      "kind": "ai",
+      "model": "GPT-6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OSM building outline",
+      "url": "https://www.openstreetmap.org/way/66418949",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "2022 DC lidar, NOAA Digital Coast 9837",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9837/dc2022_wash_dc_metadata.html",
+      "author": "DC Office of the Chief Technology Officer"
+    },
+    {
+      "title": "Building architectural description",
+      "url": "https://www.loc.gov/item/dc1049/",
+      "author": "Historic American Buildings Survey, National Park Service"
+    },
+    {
+      "title": "Ronald Reagan Building Complex prospectus",
+      "url": "https://www.gsa.gov/system/files/FY%202024%20Washington%20DC%20Ronald%20Reagan%20Building%20Complex.pdf",
+      "author": "General Services Administration"
+    },
+    {
+      "title": "Building Stones of Our Nation’s Capital",
+      "url": "https://pubs.usgs.gov/gip/stones/stops6-27.html",
+      "author": "US Geological Survey"
+    }
+  ]
+}
