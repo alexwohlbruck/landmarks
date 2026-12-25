@@ -127,6 +127,15 @@ const isIdentityNode = (node: any) =>
   (!node.rotation || (node.rotation[0] === 0 && node.rotation[1] === 0 && node.rotation[2] === 0 && node.rotation[3] === 1)) &&
   (!node.scale || node.scale.every((v: number) => v === 1))
 
+/** Turn and scale an outline of [x, z] points as bakePlacement does a model, to the millimetre. */
+export function bakeOutline(outline: [number, number][][], placement: Placement): [number, number][][] {
+  const b = ((placement.bearing ?? 0) * Math.PI) / 180
+  const s = placement.scale ?? 1
+  const [c, sn] = [Math.cos(b), Math.sin(b)]
+  const mm = (v: number) => Math.round(v * s * 1000) / 1000 + 0
+  return outline.map(ring => ring.map(([x, z]): [number, number] => [mm(x * c - z * sn), mm(x * sn + z * c)]))
+}
+
 /**
  * Bake a placement into a model, so it can be published with heading 0 and
  * scale 1, as Open Landmarks requires.

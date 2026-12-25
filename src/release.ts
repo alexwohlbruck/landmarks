@@ -39,7 +39,7 @@ import { gzipSync } from 'node:zlib'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { DEFAULT_MIN_ZOOM, creditsFor, licenseFor, validateCatalog, type Catalog, type CatalogLandmark, type CatalogModel, type Credit, type Place, type ModelType, type Reference } from './catalog'
-import { bakePlacement, glbBounds, invertedFaces, triangleCount } from './glb'
+import { bakeOutline, bakePlacement, glbBounds, invertedFaces, triangleCount } from './glb'
 import { inspectGlb, type ModelInfo } from './model-info'
 import { readCatalog } from './catalog-files'
 import { osmRef, placementBounds, type OsmRef } from './placement'
@@ -80,6 +80,12 @@ export type Asset = {
   lods: { low: Lod; detail?: Lod }
   /** Smallest zoom the detail LOD is drawn at, where there is one. */
   detailZoom?: number
+  /**
+   * Not in Open Landmarks' schema: where a map that can open its ground does
+   * so, as rings of [x, z] metres in the published GLB's frame, and the GLB
+   * it then draws instead of the LODs, if there is one.
+   */
+  opening?: { outline: [number, number][][]; below?: Lod }
   triangles: number
   entranceLights: number[][]
   osm: OsmRef | null
@@ -156,7 +162,7 @@ export type ReadFile = (file: string) => Uint8Array
 export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile): string[] {
   const problems = validateCatalog(catalog)
   for (const m of catalog.models ?? []) {
-    for (const file of [m.file, ...(m.detail ? [m.detail] : [])]) {
+    for (const file of [m.file, ...(m.detail ? [m.detail] : []), ...(m.opening?.below ? [m.opening.below] : [])]) {
       const path = join(root, file ?? '')
       if (!file || (!readFile && !existsSync(path))) {
         problems.push(`model "${m.id}": ${file} does not exist`)
@@ -215,15 +221,19 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
     const elevation = l.elevation ?? 0
     let baked: Uint8Array
     let bakedDetail: Uint8Array | undefined
+    let bakedBelow: Uint8Array | undefined
     try {
       baked = bakePlacement(read(model.file), placement)
       if (model.detail) bakedDetail = bakePlacement(read(model.detail), placement)
+      if (model.opening?.below) bakedBelow = bakePlacement(read(model.opening.below), placement)
     } catch (err) {
       problems.push(`landmark "${l.id}": cannot bake its placement: ${(err as Error).message}`)
       continue
     }
     const lod = lodFor(l, baked, 'low', byHash, files)
     const detail = bakedDetail && lodFor(l, bakedDetail, 'detail', byHash, files)
+    const below = bakedBelow && lodFor(l, bakedBelow, 'below', byHash, files)
+    const opening = model.opening && { outline: bakeOutline(model.opening.outline, placement), ...(below ? { below } : {}) }
     const bounds = glbBounds(baked)
     // The detail model may reach further (a cable past the low model's ends).
     const outer = bakedDetail ? glbBounds(bakedDetail) : bounds
@@ -263,6 +273,7 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
       minZoom: l.minzoom ?? DEFAULT_MIN_ZOOM,
       lods: detail ? { low: lod, detail } : { low: lod },
       ...(detail ? { detailZoom: model.detailZoom ?? DEFAULT_DETAIL_ZOOM } : {}),
+      ...(opening ? { opening } : {}),
       triangles: lod.triangles,
       entranceLights: [],
       osm: first ?? null,
@@ -349,7 +360,7 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
 function lodFor(
   l: CatalogLandmark,
   baked: Uint8Array,
-  level: 'low' | 'detail',
+  level: 'low' | 'detail' | 'below',
   byHash: Map<string, Lod>,
   files: Map<string, Uint8Array>,
 ): Lod {

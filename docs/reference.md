@@ -36,7 +36,7 @@ geometry, its placement, and the place used for discovery are separate records.
 
 A **model** is a GLB plus its `license`, `credits` and `source` (its
 generator), and optionally a `detail` GLB with a `detailZoom` (see Levels
-of detail). A **landmark** places a model:
+of detail) and an `opening` (see Openings in the ground). A **landmark** places a model:
 
 - `id` and `name`;
 - `lng`/`lat` of the anchor;
@@ -264,6 +264,26 @@ addition to the low one, and has Open Landmarks' detail budget: 40,000
 triangles, 1.5 MB, six materials. The low model drops the thin parts and
 keeps everything that reads from far off. The release publishes it as the
 asset's `lods.detail`, baked like the low one.
+
+### Openings in the ground
+
+A landmark may go below the ground: a memorial pool, a sunken court, a stair
+to an underground hall. `opening` on its model says where:
+
+    "opening": { "outline": [[[-5, -5], [5, -5], [5, 5], [-5, 5]]], "below": "models/<id>.below.glb" }
+
+- `outline`: rings of `[x, z]` metres in the model's own frame (+X east, +Z
+  south), at the ground's level, not closed. A ring inside another is a hole
+  in it, so concave shapes and islands work.
+- `below` (optional): a GLB in the same frame with the whole landmark and all
+  that is below, down to a floor. A map draws it instead of the model while
+  the ground is open.
+
+Most maps cannot open their ground: they hide whatever is below it and ignore
+`opening`. So the model itself must look right on closed ground, and only
+`below` may count on the opening. It must have a wall or floor wherever one
+can look in. The release publishes the outline and `below` as the asset's
+`opening`, turned and scaled like the LODs.
 
 ### Translucent glass
 
