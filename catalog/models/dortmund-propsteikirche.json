@@ -1,0 +1,272 @@
+{
+  "id": "dortmund-propsteikirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Gothic former Dominican church, consecrated in 1458 and rebuilt after the Second World War, with a steep slate roof, a lower choir and a slender steel bell turret of 1954.",
+  "detail": "models/dortmund-propsteikirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund 2010-02-12 – Die Türme der Kath. Propsteikirche St. Johannes Baptist und der Evangelischen Stadtkirche St. Petri - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_2010-02-12_%E2%80%93_Die_T%C3%BCrme_der_Kath._Propsteikirche_St._Johannes_Baptist_und_der_Evangelischen_Stadtkirche_St._Petri_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dortmund 2010-02-12 – Kath. Propsteikirche St. Johannes Baptist - Ostansicht - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_2010-02-12_%E2%80%93_Kath._Propsteikirche_St._Johannes_Baptist_-_Ostansicht_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dortmund Propstekirche von Reinoldi 8048 201709.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Propstekirche_von_Reinoldi_8048_201709.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund St.Johann Baptist 1310977.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_St.Johann_Baptist_1310977.jpg",
+      "author": "Ermell",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "IMG 1191-Propsteikirche-vom-Hansaplatz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_1191-Propsteikirche-vom-Hansaplatz.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "IMG 2992-Propsteikirche-06.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_2992-Propsteikirche-06.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Katholische Propsteikirche zu Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Katholische_Propsteikirche_zu_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "NRW, Dortmund, Altstadt - Propsteikirche St-Johann Baptist 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Altstadt_-_Propsteikirche_St-Johann_Baptist_01.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund, Altstadt - Propsteikirche St-Johann Baptist 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Altstadt_-_Propsteikirche_St-Johann_Baptist_03.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Probsteikirche Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Probsteikirche_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Propsteichor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteichor.jpg",
+      "author": "Abbatissa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Propsteikirche Dortmund 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche_Dortmund_01.jpg",
+      "author": "H.Helmlechner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Propsteikirche Dortmund 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche_Dortmund_02.jpg",
+      "author": "H.Helmlechner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Propsteikirche Dortmund 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche_Dortmund_2018.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Propsteikirche Dortmund Turm 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche_Dortmund_Turm_2018.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Propsteikirche und Propsteihof Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche_und_Propsteihof_Dortmund.jpg",
+      "author": "Tbachner (assumed by Commons)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Propsteikirche, Dortmund 2006.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche,_Dortmund_2006.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche--Dortmund-0003 Kopie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche--Dortmund-0003_Kopie.jpg",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche--Dortmund-0005.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche--Dortmund-0005.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche--Dortmund-0018.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche--Dortmund-0018.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche-Dortmund-0007.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche-Dortmund-0007.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche-Dortmund-Innenraum-Blick-zum-Chor-2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche-Dortmund-Innenraum-Blick-zum-Chor-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Propsteikirche-Dortmund-Innenraum-Blick-zur-Orgel-2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche-Dortmund-Innenraum-Blick-zur-Orgel-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Propsteikirche-Dortmund-Westfassade-Dachreiter-2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche-Dortmund-Westfassade-Dachreiter-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Johannes Baptist (Propsteikirche Dortmund) Dortmund-1809.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Johannes_Baptist_(Propsteikirche_Dortmund)_Dortmund-1809.jpg",
+      "author": "Creosoph",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Überblick südliche Innenstadt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Cberblick_s%C3%BCdliche_Innenstadt.jpg",
+      "author": "DortmunderWestfront",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Propsteikirche Innenansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Propsteikirche_Innenansicht.jpg",
+      "author": "Mabit1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "IMG 2486-Propsteikirche-Grundriss-1894.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_2486-Propsteikirche-Grundriss-1894.jpg",
+      "author": "Albert Ludorff",
+      "license": "Public domain"
+    },
+    {
+      "title": "PropsteiInnen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:PropsteiInnen.jpg",
+      "author": "Abbatissa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Propsteikirche--Dortmund-0010.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche--Dortmund-0010.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche--Dortmund-0019.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche--Dortmund-0019.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche-Dortmund-0008.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche-Dortmund-0008.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche-Westseite-1894-IMG 2501.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche-Westseite-1894-IMG_2501.jpg",
+      "author": "Albert Ludorff",
+      "license": "Public domain"
+    },
+    {
+      "title": "Dortmund 2010-02-12 – Kath. Propsteikirche St. Johannes Baptist - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_2010-02-12_%E2%80%93_Kath._Propsteikirche_St._Johannes_Baptist_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Propsteikirche Dortmund Kreuzgang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche_Dortmund_Kreuzgang.jpg",
+      "author": "H.Helmlechner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Propsteikirche--Dortmund-0008 Kopie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche--Dortmund-0008_Kopie.jpg",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche--Dortmund-0012.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche--Dortmund-0012.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche--Dortmund-0013 Kopie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche--Dortmund-0013_Kopie.jpg",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Propsteikirche St. Johannes Baptist",
+      "url": "https://de.wikipedia.org/wiki/Propsteikirche_St._Johannes_Baptist",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-propsteikirche.glb",
+  "source": "generators/dortmund-propsteikirche.ts"
+}

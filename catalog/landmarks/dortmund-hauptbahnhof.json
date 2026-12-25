@@ -1,0 +1,28 @@
+{
+  "id": "dortmund-hauptbahnhof",
+  "name": "Dortmund Hauptbahnhof",
+  "model": "dortmund-hauptbahnhof",
+  "place": "dortmund",
+  "lng": 7.45944,
+  "lat": 51.51731,
+  "bearing": 348.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23028131",
+    "way/699216717",
+    "way/699216718",
+    "way/699216719",
+    "way/699216720",
+    "way/699216721",
+    "way/699216722",
+    "way/699216723",
+    "way/699216724",
+    "way/699216725",
+    "way/699216726",
+    "way/230009621",
+    "way/320802117",
+    "relation/11725355"
+  ],
+  "wikidata": "Q704394"
+}

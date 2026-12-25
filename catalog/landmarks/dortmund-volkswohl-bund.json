@@ -1,0 +1,22 @@
+{
+  "id": "dortmund-volkswohl-bund",
+  "name": "Volkswohl-Bund-Hochhaus",
+  "model": "dortmund-volkswohl-bund",
+  "place": "dortmund",
+  "lng": 7.46302,
+  "lat": 51.50955,
+  "bearing": 2.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/54190358",
+    "way/263322697",
+    "way/263322699",
+    "way/700579002",
+    "way/700579004",
+    "way/700579007",
+    "way/700807259",
+    "way/700807260"
+  ],
+  "wikidata": "Q2532354"
+}

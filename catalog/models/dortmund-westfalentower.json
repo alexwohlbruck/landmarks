@@ -1,0 +1,111 @@
+{
+  "id": "dortmund-westfalentower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Office tower of 22 storeys completed in 2010 beside the B 1, clad in pale stone with a dark glazed slot in each front, joined by a glass hall to the lower Forum and Atrium buildings.",
+  "detail": "models/dortmund-westfalentower.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund Westfalentower im Bau.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Westfalentower_im_Bau.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Westfalentower Westfalendamm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Westfalentower_Westfalendamm.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Haltestelle Voßkuhle (3).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Haltestelle_Voßkuhle_(3).JPG",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Haltestelle Voßkuhle (4).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Haltestelle_Voßkuhle_(4).JPG",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sat.1 Landesstudio NRW Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sat.1_Landesstudio_NRW_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westfalen Tower Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalen_Tower_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westfalendamm B1, Blick in Richtung Dortmunder Innenstadt.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalendamm_B1,_Blick_in_Richtung_Dortmunder_Innenstadt.JPG",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westfalentower 2013.png",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalentower_2013.png",
+      "author": "DerComputerChecker",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Westfalentower Dortmund Westfalendamm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalentower_Dortmund_Westfalendamm.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westfalentower Voßkuhle.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalentower_Voßkuhle.JPG",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westfalentower072017 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalentower072017_1.jpg",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westfalentower072017 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalentower072017_2.jpg",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-westfalentower.glb",
+  "source": "generators/dortmund-westfalentower.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-kaiser-wilhelm-denkmal",
+  "name": "Kaiser-Wilhelm-Denkmal",
+  "model": "dortmund-kaiser-wilhelm-denkmal",
+  "place": "dortmund",
+  "lng": 7.48262,
+  "lat": 51.41989,
+  "bearing": 347.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/25012741",
+    "way/136126074"
+  ]
+}

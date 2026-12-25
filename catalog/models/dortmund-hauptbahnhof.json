@@ -1,0 +1,165 @@
+{
+  "id": "dortmund-hauptbahnhof",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "modernist",
+    "postwar"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Reception building of Dortmund main station, opened in 1952: a tall hall with five glazed bays of etched glass between two long lower wings.",
+  "detail": "models/dortmund-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund Main Station building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Main_Station_building.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dortmund hauptbahnhof empfangsgebaeude 20220514.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_hauptbahnhof_empfangsgebaeude_20220514.jpg",
+      "author": "Diskusfisch",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2021-11-04-Dortmund-Hauptbahnhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-11-04-Dortmund-Hauptbahnhof.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund Hauptbahnhof - 52634391736.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Hauptbahnhof_-_52634391736.jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmunder U, Hbf.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_U,_Hbf.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dortmund - Hauptbahnhof, Empfangsgebäude (1952) (41003480231).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Hauptbahnhof,_Empfangsgeb%C3%A4ude_(1952)_(41003480231).jpg",
+      "author": "onnola from Berlin | Koblenz (Germany)",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bahnhof Dortmund Hbf 170326.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Dortmund_Hbf_170326.jpg",
+      "author": "Clic",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bahnhof Dortmund Hauptbahnhof 190323.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Dortmund_Hauptbahnhof_190323.jpg",
+      "author": "Clic",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund Hbf - 33177164474.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Hbf_-_33177164474.jpg",
+      "author": "SounderBruce",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Dortmund Hauptbahnhof - sunny day - Jan 2 2015 - various 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Hauptbahnhof_-_sunny_day_-_Jan_2_2015_-_various_1.jpg",
+      "author": "Nesnad",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dortmund Hauptbahnhof - sunny day - Jan 2 2015 - various 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Hauptbahnhof_-_sunny_day_-_Jan_2_2015_-_various_2.jpg",
+      "author": "Nesnad",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dortmund Hauptbahnhof - sunny day - Jan 2 2015 - various 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Hauptbahnhof_-_sunny_day_-_Jan_2_2015_-_various_8.jpg",
+      "author": "Nesnad",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dortmund Hauptbahnhof - sunny day - Jan 2 2015 - various 9.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Hauptbahnhof_-_sunny_day_-_Jan_2_2015_-_various_9.jpg",
+      "author": "Nesnad",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Clp 20140802 2171 Bf Dortmund Hbf EG.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Clp_20140802_2171_Bf_Dortmund_Hbf_EG.jpg",
+      "author": "Christian Liebscher (Platte)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Hauptbahnhof-Abends-2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Hauptbahnhof-Abends-2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Hauptbahnhof-Abends-2013-02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Hauptbahnhof-Abends-2013-02.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hauptbahnhof Dortmund 662-ah.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Dortmund_662-ah.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Station - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Station_-_panoramio.jpg",
+      "author": "zeisel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hauptbahnhof-IMG 2352.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof-IMG_2352.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund central station seen from RWE tower 018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_central_station_seen_from_RWE_tower_018.jpg",
+      "author": "Matrixplay",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/23028131",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    }
+  ],
+  "file": "models/dortmund-hauptbahnhof.glb",
+  "source": "generators/dortmund-hauptbahnhof.ts"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "dortmund-hoesch-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "industrial-heritage",
+    "gatehouse"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Former gatehouse of the Westfalenhütte steelworks in Dortmund, built about 1913, home of the Hoesch-Museum since 2005: a low hall with round-arched windows, a gabled three-storey block and the arch of the works gate.",
+  "detail": "models/dortmund-hoesch-museum.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hoesch-Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoesch-Museum.jpg",
+      "author": "Kassander der Minoer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hoesch-Museum Baugrundsetzung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoesch-Museum_Baugrundsetzung.jpg",
+      "author": "Johannes Reimer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hoesch-Museum Eingangsschild.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoesch-Museum_Eingangsschild.jpg",
+      "author": "Johannes Reimer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/53753988",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    }
+  ],
+  "file": "models/dortmund-hoesch-museum.glb",
+  "source": "generators/dortmund-hoesch-museum.ts"
+}

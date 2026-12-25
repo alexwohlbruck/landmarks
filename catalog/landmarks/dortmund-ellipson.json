@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-ellipson",
+  "name": "Ellipson",
+  "model": "dortmund-ellipson",
+  "place": "dortmund",
+  "lng": 7.467495,
+  "lat": 51.508095,
+  "bearing": 37.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1332367",
+  "replaces": [
+    "way/26688152"
+  ]
+}

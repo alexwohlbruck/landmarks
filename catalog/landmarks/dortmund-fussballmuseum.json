@@ -1,0 +1,18 @@
+{
+  "id": "dortmund-fussballmuseum",
+  "name": "Deutsches Fußballmuseum",
+  "model": "dortmund-fussballmuseum",
+  "place": "dortmund",
+  "lng": 7.45792,
+  "lat": 51.51623,
+  "bearing": 347.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/320198903",
+    "way/699483237",
+    "way/699483244",
+    "way/699483245"
+  ],
+  "wikidata": "Q1153071"
+}

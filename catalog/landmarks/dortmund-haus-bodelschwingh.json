@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-haus-bodelschwingh",
+  "name": "Haus Bodelschwingh",
+  "model": "dortmund-haus-bodelschwingh",
+  "place": "dortmund",
+  "lng": 7.362318,
+  "lat": 51.550806,
+  "bearing": 332.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2551439",
+  "replaces": [
+    "way/27474314"
+  ]
+}

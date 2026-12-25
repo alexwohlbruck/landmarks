@@ -1,0 +1,20 @@
+{
+  "id": "dortmund-marienkirche",
+  "name": "St. Marien",
+  "model": "dortmund-marienkirche",
+  "place": "dortmund",
+  "lng": 7.467578,
+  "lat": 51.514194,
+  "bearing": 353,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q205625",
+  "replaces": [
+    "way/53870398",
+    "way/698210142",
+    "way/698210143",
+    "way/698210144",
+    "way/698210145",
+    "way/698210146"
+  ]
+}

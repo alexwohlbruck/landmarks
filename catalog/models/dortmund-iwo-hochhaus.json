@@ -1,0 +1,93 @@
+{
+  "id": "dortmund-iwo-hochhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Slab-shaped office tower of 1964 to 1966 by the station square, wrapped in mirrored glass between bronze mullions, with a stone core and open balcony slots on its narrow ends.",
+  "detail": "models/dortmund-iwo-hochhaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund IWO Hochhaus IMGP8248.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_IWO_Hochhaus_IMGP8248.jpg",
+      "author": "Smial",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Iwo hochhaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Iwo_hochhaus.jpg",
+      "author": "Thorsten Bachner",
+      "license": "Public domain"
+    },
+    {
+      "title": "IWO-Hochhaus by night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IWO-Hochhaus_by_night.jpg",
+      "author": "Sven2512",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Dortmund - Max-Von-Der-Grün-Platz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Max-Von-Der-Gr%C3%BCn-Platz.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "NRW, Dortmund, Altstadt - St. Reinoldi 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Altstadt_-_St._Reinoldi_10.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Platz der Deutschen Einheit.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Platz_der_Deutschen_Einheit.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Max-von-der-Grün-Platz in Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Max-von-der-Gr%C3%BCn-Platz_in_Dortmund.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "RWE-IMG 2333.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:RWE-IMG_2333.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "RWE-IMG 2334.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:RWE-IMG_2334.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-iwo-hochhaus.glb",
+  "source": "generators/dortmund-iwo-hochhaus.ts"
+}

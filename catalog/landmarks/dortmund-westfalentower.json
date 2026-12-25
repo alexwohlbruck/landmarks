@@ -1,0 +1,22 @@
+{
+  "id": "dortmund-westfalentower",
+  "name": "Westfalentower",
+  "model": "dortmund-westfalentower",
+  "place": "dortmund",
+  "lng": 7.4965042,
+  "lat": 51.50285,
+  "bearing": 347,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/1435982834",
+    "way/52566139",
+    "way/53102392",
+    "way/53748409",
+    "way/53748410",
+    "way/504370276",
+    "way/504370277",
+    "way/504370278"
+  ],
+  "wikidata": "Q2565144"
+}

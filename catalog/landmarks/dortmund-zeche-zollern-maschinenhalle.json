@@ -1,0 +1,14 @@
+{
+  "id": "dortmund-zeche-zollern-maschinenhalle",
+  "name": "Maschinenhalle Zeche Zollern",
+  "model": "dortmund-zeche-zollern-maschinenhalle",
+  "place": "dortmund",
+  "lng": 7.3354196,
+  "lat": 51.5179159,
+  "bearing": 31.24,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/53555622"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "dortmund-westfalenhalle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "arena",
+    "sport",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Oval event arena opened in 1952, with a glazed drum of twenty bays under a shallow domed roof and a rotating sign on top.",
+  "detail": "models/dortmund-westfalenhalle.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Messe dortmund westfalenhallen 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Messe_dortmund_westfalenhallen_2.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Westfalenhalle dortmund 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle_dortmund_3.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Westfalenhalle dortmund 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle_dortmund_5.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Westfalenhalle dortmund 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle_dortmund_6.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Westfalenhalle 1 Dortmund.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle_1_Dortmund.JPG",
+      "author": "Tbachner",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westfalenhalle 1, Haupteingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle_1,_Haupteingang.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Westfalenhalle 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle_1.jpg",
+      "author": "Tbachner at German Wikipedia",
+      "license": "Public domain"
+    },
+    {
+      "title": "Westfalenhalle Dortmund - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle_Dortmund_-_panoramio.jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westfalenhalle Dortmund, 2003 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle_Dortmund,_2003_-_panoramio.jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westfalenhalle-Dortmu 2210.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle-Dortmu_2210.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westfalenhalle-Dortmu 2213.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenhalle-Dortmu_2213.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westfaliahalldortmundnrwgermany.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfaliahalldortmundnrwgermany.jpg",
+      "author": "Doemgesmedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zuganker Dachkonstruktion Westfalenhalle.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Zuganker_Dachkonstruktion_Westfalenhalle.JPG",
+      "author": "Helfmann at German Wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way/23920094",
+      "url": "https://www.openstreetmap.org/way/23920094",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/dortmund-westfalenhalle.glb",
+  "source": "generators/dortmund-westfalenhalle.ts"
+}

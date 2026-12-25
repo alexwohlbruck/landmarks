@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-dasa",
+  "name": "DASA Arbeitswelt Ausstellung",
+  "model": "dortmund-dasa",
+  "place": "dortmund",
+  "lng": 7.42163985,
+  "lat": 51.49834325,
+  "bearing": 348.06,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1151730",
+  "replaces": [
+    "relation/1574888"
+  ]
+}

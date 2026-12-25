@@ -1,0 +1,167 @@
+{
+  "id": "dortmund-hohensyburg",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "castle",
+    "ruin",
+    "medieval",
+    "memorial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Ruined medieval hilltop castle above the Ruhr, with the broken sandstone walls of its great hall, a square roofless tower and stretches of ring wall; the hall holds a war memorial of 1930.",
+  "detail": "models/dortmund-hohensyburg.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Burgruine Hohensyburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Burgruine_Hohensyburg.jpg",
+      "author": "User:Riessdo",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hohensyburg (10).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_(10).jpg",
+      "author": "Immanuel Giel",
+      "license": "CC0"
+    },
+    {
+      "title": "Hohensyburg (11).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_(11).jpg",
+      "author": "Immanuel Giel",
+      "license": "CC0"
+    },
+    {
+      "title": "Hohensyburg (7).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_(7).jpg",
+      "author": "Immanuel Giel",
+      "license": "CC0"
+    },
+    {
+      "title": "Hohensyburg Hörde Syburg Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_H%C3%B6rde_Syburg_Dortmund.jpg",
+      "author": "Alexandra Fakiri",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hohensyburg Ruine 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_Ruine_1.jpg",
+      "author": "Icy2008",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hohensyburg soldier monument and Vincke tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_soldier_monument_and_Vincke_tower.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hohensyburg soldier monument.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_soldier_monument.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hohensyburg Syburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohensyburg_Syburg.jpg",
+      "author": "Arnold Paul",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "IMG 8346-Syburg-Ruine.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_8346-Syburg-Ruine.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ruine Hohensyburg (Dortmund) (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruine_Hohensyburg_(Dortmund)_(4).jpg",
+      "author": "DiAuras",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ruine Hohensyburg (Dortmund) (5).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruine_Hohensyburg_(Dortmund)_(5).jpg",
+      "author": "DiAuras",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ruine Hohensyburg (Dortmund) (6).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruine_Hohensyburg_(Dortmund)_(6).jpg",
+      "author": "DiAuras",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ruine Hohensyburg (Dortmund) (7).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ruine_Hohensyburg_(Dortmund)_(7).jpg",
+      "author": "DiAuras",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6086.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6086.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6107.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6107.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6115.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6115.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6116.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6116.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6122.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6122.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6133.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6133.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "Syberg 2012-03-11-6192.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Syberg_2012-03-11-6192.jpg",
+      "author": "Slick",
+      "license": "CC0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-hohensyburg.glb",
+  "source": "generators/dortmund-hohensyburg.ts"
+}

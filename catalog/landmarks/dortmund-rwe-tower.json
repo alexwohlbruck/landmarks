@@ -1,0 +1,18 @@
+{
+  "id": "dortmund-rwe-tower",
+  "name": "RWE Tower",
+  "model": "dortmund-rwe-tower",
+  "place": "dortmund",
+  "lng": 7.462227,
+  "lat": 51.516159,
+  "bearing": 43.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23641341",
+    "way/55604202",
+    "way/699126189",
+    "way/699126190"
+  ],
+  "wikidata": "Q2124731"
+}

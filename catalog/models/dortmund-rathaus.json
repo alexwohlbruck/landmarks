@@ -1,0 +1,130 @@
+{
+  "id": "dortmund-rathaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "postmodern",
+    "granite",
+    "glass-roof"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Town hall opened in 1989, a square red granite block on open arcades, with an octagonal glass roof over its hall, eight white drums and white lattice gates before its doors.",
+  "detail": "models/dortmund-rathaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund Rathaus IMGP6046.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Rathaus_IMGP6046.jpg",
+      "author": "Smial",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Kirchentag-Dortmund-2019-DSC00892 (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirchentag-Dortmund-2019-DSC00892_(3).jpg",
+      "author": "11tes-gebot.de",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Dortmund.2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Dortmund.2.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Dortmund.1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Dortmund.1.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Rathaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Dortmund.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "IMG 9662-Dortmund-Stadtgarten.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_9662-Dortmund-Stadtgarten.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rathaus-Dortmund-IMG 1219.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus-Dortmund-IMG_1219.jpg",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Neues Rathaus Kuppel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Neues_Rathaus_Kuppel.jpg",
+      "author": "M Bigge, stitched by Marku1988",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "IMG 9605-Dortmund-Rathaus.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_9605-Dortmund-Rathaus.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "IMG 9606-Dortmund-Rathaus.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_9606-Dortmund-Rathaus.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rathaus Dortmund 2012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Dortmund_2012.jpg",
+      "author": "GFHund",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "U-Bahnhof Stadtgarten.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Bahnhof_Stadtgarten.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund Rathaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Rathaus.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Friedensplatz rathaus dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedensplatz_rathaus_dortmund.jpg",
+      "author": "Tbachner",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-rathaus.glb",
+  "source": "generators/dortmund-rathaus.ts"
+}
