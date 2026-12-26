@@ -19,8 +19,96 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/nascar-hall-of-fame.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "NASCAR Hall of Fame (51360569094) (west end and wall sign, 2021)",
+      "url": "https://commons.wikimedia.org/wiki/File:NASCAR_Hall_of_Fame_(51360569094).jpg",
+      "author": "Denton Harryman",
+      "license": "CC0"
+    },
+    {
+      "title": "NASCAR Hall of Fame (51418867039) (plaza screen and wing, 2021)",
+      "url": "https://commons.wikimedia.org/wiki/File:NASCAR_Hall_of_Fame_(51418867039).jpg",
+      "author": "Jeffrey Hayes",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "NASCAR Hall of Fame (7553589908) (plaza front, 2012)",
+      "url": "https://commons.wikimedia.org/wiki/File:NASCAR_Hall_of_Fame_(7553589908).jpg",
+      "author": "Daniel Lobo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "NASCAR Hall of Fame (7553592986) (plaza front at night, 2012)",
+      "url": "https://commons.wikimedia.org/wiki/File:NASCAR_Hall_of_Fame_(7553592986).jpg",
+      "author": "Daniel Lobo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "NASCAR Hall of Fame, Charlotte, North Carolina (5811078928) (south corner, 2011)",
+      "url": "https://commons.wikimedia.org/wiki/File:NASCAR_Hall_of_Fame,_Charlotte,_North_Carolina_(5811078928).jpg",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NASCAR Hall of Fame and Corporate Headquarters of Chiquita Brands International Inc in Charlotte North Carolina - East (south-east side, 2013)",
+      "url": "https://commons.wikimedia.org/wiki/File:NASCAR_Hall_of_Fame_and_Corporate_Headquarters_of_Chiquita_Brands_International_Inc_in_Charlotte_North_Carolina_-_East.jpg",
+      "author": "MalcolmWP",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NASCAR HoF from CCC (stone block, 2012)",
+      "url": "https://commons.wikimedia.org/wiki/File:NASCAR_HoF_from_CCC.JPG",
+      "author": "Groupuscule",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "550 South from Brooklyn Village Blvd December 2023 (from the south, December 2023)",
+      "url": "https://commons.wikimedia.org/wiki/File:550_South_from_Brooklyn_Village_Blvd_December_2023.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "550 South from MLK Jr and South Brevard December 2023 (from the north, December 2023)",
+      "url": "https://commons.wikimedia.org/wiki/File:550_South_from_MLK_Jr_and_South_Brevard_December_2023.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NASCAR Hall of Fame exterior at dusk",
+      "url": "https://www.flickr.com/photos/sikk/53366032339/",
+      "author": "uploaded by sikarklub",
+      "license": "Public Domain Mark 1.0"
+    },
+    {
+      "title": "NASCAR Hall of Fame, under the wing at dusk",
+      "url": "https://www.flickr.com/photos/sikk/53365917233/",
+      "author": "uploaded by sikarklub",
+      "license": "Public Domain Mark 1.0"
+    },
+    {
+      "title": "NC OneMap latest orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS 3DEP lidar, NC Phase 4, Mecklenburg 2016",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    }
+  ]
 }
