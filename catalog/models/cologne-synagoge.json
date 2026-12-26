@@ -1,0 +1,99 @@
+{
+  "id": "cologne-synagoge",
+  "file": "models/cologne-synagoge.glb",
+  "detail": "models/cologne-synagoge.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-synagoge.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "synagogue"
+  ],
+  "description": "The synagogue on Rathenauplatz, built 1895 to 1899 and rebuilt after its destruction in 1938 and the war, with its rose window, the Star of David and the great pyramid roof.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Synagoge Roonstraße, Köln-7837",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoge_Roonstra%C3%9Fe%2C_K%C3%B6ln-7837.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Synagoge Roonstraße, Köln-7836",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoge_Roonstra%C3%9Fe%2C_K%C3%B6ln-7836.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Synagoge Roonstraße, Köln-7839",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoge_Roonstra%C3%9Fe%2C_K%C3%B6ln-7839.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2022 Koeln Synagoge Roonstrasse",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_Koeln_Synagoge_Roonstrasse.jpg",
+      "author": "KlausMiniwolf",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Synagoge Roonstraße (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_Synagoge_Roonstra%C3%9Fe_%282%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-SGK-Roonstraße-a-0029",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-SGK-Roonstra%C3%9Fe-a-0029.JPG",
+      "author": "Willy Horsch",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Synagoge Koeln3",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoge_Koeln3.jpg",
+      "author": "Factumquintus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Synagoge Koeln5",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoge_Koeln5.jpg",
+      "author": "Factumquintus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Synagoge-Roonstraße-Köln-Rundfenster-der-Frontfassade-003",
+      "url": "https://commons.wikimedia.org/wiki/File:Synagoge-Roonstra%C3%9Fe-K%C3%B6ln-Rundfenster-der-Frontfassade-003.JPG",
+      "author": "Willy Horsch (HOWI)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/218771692",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

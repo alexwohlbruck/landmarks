@@ -1,0 +1,26 @@
+{
+  "id": "cologne-rheinenergiestadion",
+  "name": "RheinEnergieStadion",
+  "model": "cologne-rheinenergiestadion",
+  "place": "cologne",
+  "lng": 6.875116,
+  "lat": 50.933493,
+  "bearing": 6.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q151893",
+  "replaces": [
+    "relation/271681",
+    "way/145246719",
+    "relation/2598971",
+    "way/192995057",
+    "way/192995058",
+    "way/192995059",
+    "way/192995060",
+    "way/192995062",
+    "way/192995064",
+    "way/192995068",
+    "way/192995073",
+    "way/795344822"
+  ]
+}

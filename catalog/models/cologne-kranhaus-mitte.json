@@ -1,0 +1,75 @@
+{
+  "id": "cologne-kranhaus-mitte",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "high-rise",
+    "modern",
+    "riverside"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-kranhaus-mitte.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Rheinauhafen - Kranhaus Mitte - Rheinseite (1732-34).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rheinauhafen_-_Kranhaus_Mitte_-_Rheinseite_(1732-34).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kranhäuser im Rheinauhafen (33198439913).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kranhäuser_im_Rheinauhafen_(33198439913).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ballonfahrt über Köln - Rheinauhafen, Kranhäuser-RS-4052.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_über_Köln_-_Rheinauhafen,_Kranhäuser-RS-4052.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln Rheinauhafen Kranhaus von unten mit Beleuchtung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Rheinauhafen_Kranhaus_von_unten_mit_Beleuchtung.jpg",
+      "author": "Thomas Beez",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln Rheinauhafen Kranhaus Architekturdetails.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Rheinauhafen_Kranhaus_Architekturdetails.jpg",
+      "author": "Thomas Beez",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "13-10-18 Kranhäuser nacht 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:13-10-18_Kranhäuser_nacht_01.JPG",
+      "author": "Achim Raschka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-kranhaus-mitte.glb",
+  "source": "generators/cologne-kranhaus-mitte.ts"
+}

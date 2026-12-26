@@ -1,0 +1,15 @@
+{
+  "id": "cologne-museum-ludwig",
+  "name": "Museum Ludwig and Kölner Philharmonie",
+  "model": "cologne-museum-ludwig",
+  "place": "cologne",
+  "lng": 6.9605,
+  "lat": 50.9408,
+  "bearing": 359.106,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/10154135"
+  ],
+  "wikidata": "Q703640"
+}

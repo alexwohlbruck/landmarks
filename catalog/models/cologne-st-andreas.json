@@ -1,0 +1,96 @@
+{
+  "id": "cologne-st-andreas",
+  "file": "models/cologne-st-andreas.glb",
+  "source": "generators/cologne-st-andreas.ts",
+  "description": "Romanesque church beside the cathedral quarter, with an octagonal crossing tower under a folded roof, a tall late Gothic choir with great windows, and a west building with a rose window.",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque",
+    "gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-st-andreas.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q564898",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. Andreas Köln von oben.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Andreas_Köln_von_oben.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Andreas Köln (4314-16).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Andreas_Köln_(4314-16).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Andreas, Köln. Ansicht von Westen (Andreaskloster)-0774.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Andreas,_Köln._Ansicht_von_Westen_(Andreaskloster)-0774.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Andreas, Köln. Ansicht von Südwesten (Andreaskloster)-0773.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Andreas,_Köln._Ansicht_von_Südwesten_(Andreaskloster)-0773.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln St. Andreas 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_St._Andreas_01.jpg",
+      "author": "Achim Raschka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koeln - Kirche St. Andreas 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_-_Kirche_St._Andreas_3.jpg",
+      "author": "Johan Bakker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln St. Andreas Vierungsturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_St._Andreas_Vierungsturm.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DKdm Stadt Köln Band6 Abt4 - 0059.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band6_Abt4_-_0059.jpg",
+      "author": "Franz Krause",
+      "license": "Public domain"
+    },
+    {
+      "title": "Köln St Andreas Grundriss 1916.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_St_Andreas_Grundriss_1916.jpg",
+      "author": "unknown",
+      "license": "Public domain"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

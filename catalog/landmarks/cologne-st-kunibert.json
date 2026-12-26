@@ -1,0 +1,25 @@
+{
+  "id": "cologne-st-kunibert",
+  "name": "St. Kunibert",
+  "model": "cologne-st-kunibert",
+  "place": "cologne",
+  "lng": 6.9626432,
+  "lat": 50.946725,
+  "bearing": 19.56,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/316013323",
+    "way/691055255",
+    "way/691055258",
+    "way/691055259",
+    "way/691055260",
+    "way/691055261",
+    "way/691055262",
+    "way/691055263",
+    "way/691055264",
+    "way/691055265",
+    "way/691055266"
+  ],
+  "wikidata": "Q457665"
+}

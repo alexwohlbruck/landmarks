@@ -1,0 +1,22 @@
+{
+  "id": "cologne-st-caecilien",
+  "name": "St. Cäcilien",
+  "model": "cologne-st-caecilien",
+  "place": "cologne",
+  "lng": 6.951667,
+  "lat": 50.9346936,
+  "bearing": 358.85,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1389",
+  "replaces": [
+    "way/24463323",
+    "way/690208738",
+    "way/690208739",
+    "way/690208740",
+    "way/690208741",
+    "way/690208742",
+    "way/690208743",
+    "way/690208744"
+  ]
+}

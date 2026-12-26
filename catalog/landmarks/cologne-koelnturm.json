@@ -1,0 +1,22 @@
+{
+  "id": "cologne-koelnturm",
+  "name": "KölnTurm",
+  "model": "cologne-koelnturm",
+  "place": "cologne",
+  "lng": 6.94303,
+  "lat": 50.94806,
+  "bearing": 5.9,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q555142",
+  "replaces": [
+    "way/23113718",
+    "way/287234801",
+    "way/287234802",
+    "way/287234805",
+    "way/287234806",
+    "way/287234807",
+    "way/287234808",
+    "way/287234809"
+  ]
+}

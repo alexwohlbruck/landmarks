@@ -1,0 +1,125 @@
+{
+  "id": "cologne-st-caecilien",
+  "file": "models/cologne-st-caecilien.glb",
+  "source": "generators/cologne-st-caecilien.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-st-caecilien.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q1389",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Altstadt-Süd - St. Cecilia's Church - 20190920153255.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt-Süd_-_St._Cecilia's_Church_-_20190920153255.jpg",
+      "author": "Zerozille",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln St Cäcilien Grundriss 1916.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_St_Cäcilien_Grundriss_1916.jpg",
+      "author": "Provinzialverband der Rheinprovinz",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band6 Abt4 - 0217.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band6_Abt4_-_0217.jpg",
+      "author": "Paul Clemen, Hugo Rathgens, Wilhelm Ewald",
+      "license": "Public domain"
+    },
+    {
+      "title": "Köln, St. Cäcilien (Außenansicht).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Cäcilien_(Außenansicht).jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Cäcilien (Köln) (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Cäcilien_(Köln)_(1).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Cäcilien (Köln) (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Cäcilien_(Köln)_(2).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Cäcilien (Köln) (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Cäcilien_(Köln)_(3).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Cäcilien (Köln) (7a).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Cäcilien_(Köln)_(7a).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Cäcilien (Köln) (7b).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Cäcilien_(Köln)_(7b).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Cäcilien (Köln) Juni 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Cäcilien_(Köln)_Juni_2019.jpg",
+      "author": "Qwertzu111111",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Cäcilien, Köln - Westseite-1151.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Cäcilien,_Köln_-_Westseite-1151.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Cologne - St. Cacilien 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Cologne_-_St._Cacilien_01.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Cologne - St. Cacilien 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Cologne_-_St._Cacilien_02.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Cäcilien Köln - Totentanz - Harald Naegeli (7900-02).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Cäcilien_Köln_-_Totentanz_-_Harald_Naegeli_(7900-02).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

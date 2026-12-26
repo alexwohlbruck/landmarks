@@ -1,0 +1,118 @@
+{
+  "id": "cologne-flora",
+  "file": "models/cologne-flora.glb",
+  "detail": "models/cologne-flora.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-flora.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "event-venue",
+    "botanical-garden",
+    "barrel-roof",
+    "19th-century"
+  ],
+  "description": "The festival hall of the Flora garden, opened in 1864 as a winter-garden palace, with the crossed barrel roofs and great fan windows it regained in 2014, its terrace, sunken entrance and glass-clad annexe.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cologne Germany Flora-Köln-00-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Flora-K%C3%B6ln-00-1.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany Flora-Köln-00-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Flora-K%C3%B6ln-00-2.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany Flora-Köln-00-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Flora-K%C3%B6ln-00-3.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Festhaus der Flora",
+      "url": "https://commons.wikimedia.org/wiki/File:Festhaus_der_Flora.jpg",
+      "author": "Alex Goldschmid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flora Hauptgebäude",
+      "url": "https://commons.wikimedia.org/wiki/File:Flora_Hauptgeb%C3%A4ude.jpg",
+      "author": "Hermann.Kl2019",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flora Festhaus and grounds - Cologne, Germany - DSC00454",
+      "url": "https://commons.wikimedia.org/wiki/File:Flora_Festhaus_and_grounds_-_Cologne%2C_Germany_-_DSC00454.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Flora Festhaus and grounds - Cologne, Germany - DSC00459",
+      "url": "https://commons.wikimedia.org/wiki/File:Flora_Festhaus_and_grounds_-_Cologne%2C_Germany_-_DSC00459.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Köln - Flora15",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_-_Flora15.jpg",
+      "author": "Wowo2008",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Flora, Festhaus und Springbrunnen, 15",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_Flora%2C_Festhaus_und_Springbrunnen%2C_15.jpeg",
+      "author": "Renardo la vulpo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flora zu Köln 1 NRW",
+      "url": "https://commons.wikimedia.org/wiki/File:Flora_zu_K%C3%B6ln_1_NRW.jpg",
+      "author": "Uwe Meis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flora Festhaus mit WC außen",
+      "url": "https://commons.wikimedia.org/wiki/File:Flora_Festhaus_mit_WC_au%C3%9Fen.jpg",
+      "author": "Ocrho",
+      "license": "CC0"
+    },
+    {
+      "title": "Flora Köln 2025 009",
+      "url": "https://commons.wikimedia.org/wiki/File:Flora_K%C3%B6ln_2025_009.jpg",
+      "author": "Nicola",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flora Köln 2025 012",
+      "url": "https://commons.wikimedia.org/wiki/File:Flora_K%C3%B6ln_2025_012.jpg",
+      "author": "Nicola",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

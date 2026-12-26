@@ -1,0 +1,142 @@
+{
+  "id": "cologne-st-georg",
+  "file": "models/cologne-st-georg.glb",
+  "source": "generators/cologne-st-georg.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-st-georg.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q316362",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. Georg Köln, Nordseite-0576.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Georg_Köln,_Nordseite-0576.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Georg Köln, Nordseite-0579.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Georg_Köln,_Nordseite-0579.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Side view - St. Georg - Cologne - Germany 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Side_view_-_St._Georg_-_Cologne_-_Germany_2017.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Main portal - St. Georg - Cologne - Germany 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Main_portal_-_St._Georg_-_Cologne_-_Germany_2017.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Georgskirche Koeln - Testing Sigma 8-16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Georgskirche_Koeln_-_Testing_Sigma_8-16.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Sankt Georg Köln 215.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sankt_Georg_Köln_215.jpg",
+      "author": "Arabsalam",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The St. Georg Church and Hermann-Josef-Brunnen on the Waidmarkt in Cologne (2022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_St._Georg_Church_and_Hermann-Josef-Brunnen_on_the_Waidmarkt_in_Cologne_(2022).jpg",
+      "author": "OnwardToThePast",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Köln st georg vorhalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_st_georg_vorhalle.jpg",
+      "author": "Hans Peter Schaefer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln, St. Georg, Hof (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Georg,_Hof_(1).jpg",
+      "author": "Palickap",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Georg, Hof (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Georg,_Hof_(2).jpg",
+      "author": "Palickap",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Friedhof an St. Georg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedhof_an_St._Georg.jpg",
+      "author": "Duhon",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Köln st georg friedhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_st_georg_friedhof.jpg",
+      "author": "Factumquintus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Abriss Waidmarkt mit St. Georg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Abriss_Waidmarkt_mit_St._Georg.jpg",
+      "author": "Duhon",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "St. Georg, Köln, Turmkugel mit Kreuz-6624.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Georg,_Köln,_Turmkugel_mit_Kreuz-6624.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Georg - Cologne (DEA2) - 2026-09-28 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Église_Saint_Georg_-_Cologne_(DEA2)_-_2026-09-28_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundriss St. Georg Köln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundriss_St._Georg_Köln.jpg",
+      "author": "Triptychon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DKdm Stadt Köln Band6 Abt4 - 0410.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band6_Abt4_-_0410.jpg",
+      "author": "Paul Clemen, Hugo Rathgens, Wilhelm Ewald",
+      "license": "Public domain"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

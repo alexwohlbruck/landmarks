@@ -1,0 +1,22 @@
+{
+  "id": "cologne-lanxess-arena",
+  "name": "Lanxess Arena",
+  "model": "cologne-lanxess-arena",
+  "place": "cologne",
+  "lng": 6.98288,
+  "lat": 50.938415,
+  "bearing": 9.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q310525",
+  "replaces": [
+    "way/7827669",
+    "way/293699204",
+    "way/293699213",
+    "way/293699218",
+    "way/293699232",
+    "way/293699233",
+    "way/293777493",
+    "way/293777494"
+  ]
+}

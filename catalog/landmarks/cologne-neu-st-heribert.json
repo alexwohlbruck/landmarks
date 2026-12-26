@@ -1,0 +1,18 @@
+{
+  "id": "cologne-neu-st-heribert",
+  "name": "Neu St. Heribert",
+  "model": "cologne-neu-st-heribert",
+  "place": "cologne",
+  "lng": 6.97296,
+  "lat": 50.93631,
+  "bearing": 90,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/20353552",
+    "way/262385931",
+    "way/262385932",
+    "way/283113103"
+  ],
+  "wikidata": "Q1600256"
+}

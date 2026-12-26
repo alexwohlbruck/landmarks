@@ -1,0 +1,17 @@
+{
+  "id": "cologne-zentralmoschee",
+  "name": "DITIB-Zentralmoschee",
+  "model": "cologne-zentralmoschee",
+  "place": "cologne",
+  "lng": 6.9283,
+  "lat": 50.9458,
+  "bearing": 358.391,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q836059",
+  "replaces": [
+    "way/151467218",
+    "way/341634317",
+    "way/365824268"
+  ]
+}

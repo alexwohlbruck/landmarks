@@ -1,0 +1,16 @@
+{
+  "id": "cologne-st-maria-lyskirchen",
+  "name": "St. Maria Lyskirchen",
+  "model": "cologne-st-maria-lyskirchen",
+  "place": "cologne",
+  "lng": 6.962592,
+  "lat": 50.933003,
+  "bearing": 5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/36785191",
+    "way/207325400"
+  ],
+  "wikidata": "Q323845"
+}

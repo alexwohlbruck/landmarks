@@ -1,0 +1,154 @@
+{
+  "id": "cologne-severinstorburg",
+  "file": "models/cologne-severinstorburg.glb",
+  "detail": "models/cologne-severinstorburg.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-severinstorburg.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "fortification",
+    "medieval",
+    "city-gate",
+    "city-wall"
+  ],
+  "description": "The southern gate of Köln's medieval city wall on the Chlodwigplatz: a six-sided tuff tower with battlements between two round brick corner turrets, with a hall, a town-side stair and a length of the old wall attached.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Severinstorburg Köln-0410",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinstorburg_K%C3%B6ln-0410.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Friedensdemonstration statt Rosenmontagszug, Solidarität Ukraine, Köln-0319",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedensdemonstration_statt_Rosenmontagszug,_Solidarit%C3%A4t_Ukraine,_K%C3%B6ln-0319.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Friedensdemonstration statt Rosenmontagszug, Solidarität Ukraine, Köln-0155",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedensdemonstration_statt_Rosenmontagszug,_Solidarit%C3%A4t_Ukraine,_K%C3%B6ln-0155.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinstorburg Köln-3132",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinstorburg_K%C3%B6ln-3132.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinstorburg, Köln (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinstorburg,_K%C3%B6ln_(1).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinstorburg, Köln (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinstorburg,_K%C3%B6ln_(2).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinstorburg, Köln (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinstorburg,_K%C3%B6ln_(3).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln severinstorburg01",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_severinstorburg01.jpg",
+      "author": "Hans Peter Schaefer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln severinstorburg02",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_severinstorburg02.jpg",
+      "author": "Hans Peter Schaefer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Severinstorburg-Köln-110",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinstorburg-K%C3%B6ln-110.JPG",
+      "author": "HOWI (Horsch, Willy)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Severinstorburg Köln Chlodwigplatz",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinstorburg_K%C3%B6ln_Chlodwigplatz.JPG",
+      "author": "HOWI (Horsch, Willy)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Ballonfahrt Köln 20130810 273",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_K%C3%B6ln_20130810_273.JPG",
+      "author": "Atamari",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ballonfahrt Köln 20130810 275",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_K%C3%B6ln_20130810_275.JPG",
+      "author": "Atamari",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Cologne - Severinstorburg 02",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Cologne_-_Severinstorburg_02.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Chlodwigplatz Severinstorburg Köln-Altstadt Süd",
+      "url": "https://commons.wikimedia.org/wiki/File:Chlodwigplatz_Severinstorburg_K%C3%B6ln-Altstadt_S%C3%BCd.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 4",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882,_Blatt_4.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 5",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882,_Blatt_5.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 6",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882,_Blatt_6.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 7",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882,_Blatt_7.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}
