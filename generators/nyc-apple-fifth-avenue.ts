@@ -5,6 +5,11 @@
  * Manhattan. Procedural, CC0-1.0.
  *   bun generators/nyc-apple-fifth-avenue.ts
  *
+ * Writes two GLBs in one frame: the landmark on closed ground, and
+ * `.below.glb`, which a map draws instead where it opens its ground
+ * (`opening`, docs/reference.md): the same cube over the real drop, with the
+ * stair, the lift and the store below. See "The store below" further down.
+ *
  * The first model here with translucent glass (STYLE.md, "Translucent
  * glass"): the cube is pale blue `glass` at opacity 0.3, double-sided, so the map
  * draws what stands inside it. An empty glass box reads as nothing, so the
@@ -97,6 +102,30 @@
  *   those beams, but which way the three roof panels' joints run is not
  *   clear, so both directions are sealed alike;
  * - the planters' tops, drawn as plain stone (they hold honey locusts).
+ * The store below (the `.below.glb` only). Published:
+ * - the stair drops 7 m on 43 cantilevered treads of stainless steel round
+ *   the mirror-steel lift, carrying a floating cylinder of glass (Wikipedia;
+ *   Apple's release of 2019-09-19,
+ *   https://www.apple.com/newsroom/2019/09/apple-fifth-avenue-the-cube-is-back/).
+ *   The all-glass stair of 2006 is gone;
+ * - the lenses and skylights bring daylight into the store, whose ceiling is
+ *   backlit to match it (the same release).
+ * Seen in photos (s, o): a pale stone floor, rows of long oak tables on
+ * square legs, pale walls, a dark video wall at one end, and the view down
+ * through a lens's glass top.
+ * Estimated:
+ * - the stair's turn, one full turn anticlockwise going down from the door
+ *   on the west (the turn already drawn above ground), which gives a going
+ *   of 0.33 m on the walking line; its outer glass rail and
+ *   the one round the well, 1 m tall;
+ * - the ceiling, 1.4 m under the deck, so the room is 5.6 m tall: the
+ *   release says only that it was raised;
+ * - the room's plan, 26 x 44 m inside the plaza's own edges, and where the
+ *   tables stand: 5.2 x 1.5 m, 0.92 m tall (s, by the people), clear of the
+ *   stair. No plan was found, and nearly all of it is out of sight;
+ * - the lenses' glass tops, clear here to see through, `window` above ground.
+ * Left out below: goods, seats, trees, people, the doors behind the
+ *   secondary stairs, which stay shut as above ground.
  * Left out: the honey locusts and benches in the groves at the ends, the
  *   doors, the balustrades round the stair, the GM Building itself (not
  *   replaced).
@@ -142,6 +171,9 @@
  * - g "Grand Army Plaza Dec 2020 11.jpg", Epicgenius, CC BY-SA 4.0: from
  *   the north up Fifth Avenue, far.
  *   https://commons.wikimedia.org/wiki/File:Grand_Army_Plaza_Dec_2020_11.jpg
+ * - s "Apple Store 5th Avenue 2024.jpg", Seasider53, CC BY 4.0, 2024: the
+ *   store, from the stair.
+ *   https://commons.wikimedia.org/wiki/File:Apple_Store_5th_Avenue_2024.jpg
  * The NAIP orthophoto was tried and is useless here: the GM Building leans
  * over the plaza.
  *
@@ -151,7 +183,7 @@
  * logo's height against its rod (see the roof beams); the skylight layout; the
  * stair's turn; the plaza's height varies 0.3-0.65 m along the sidewalk.
  */
-import { Part, writeGlb, type V3 } from './mesh'
+import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { finish, PALETTE, windowVariant } from './palette'
 import { ccw, earcut, type XY } from './dc-nmaahc'
 
@@ -166,6 +198,14 @@ const R_CYL = 1.3 // lift cylinder
 const R_STEP = 3.2 // treads' outer edge
 const D_ROOF = 1.0 // the glass roof beams' depth (estimated: tv, the logo's rod meets one about a metre above the leaf)
 const N = 24 // segments round the stairwell (corners of the cube's floor fall on them)
+
+/** What `closed` drew: triangles from..to of a part, which the model of the open ground leaves out. */
+const shut: { part: Part; from: number; to: number }[] = []
+function closed(draw: () => void) {
+  const all = [glass, steel, logo, stone, lights, hanger], from = all.map((p) => p.triangles)
+  draw()
+  all.forEach((part, i) => shut.push({ part, from: from[i], to: part.triangles }))
+}
 
 // ------------------------------------------------------------ helpers
 /** An axis-aligned box; `bottom` adds the underside. */
@@ -196,8 +236,10 @@ const slots = [
   { x0: 6.1, x1: 13.65, y0: -27.85, y1: -25.95, wall: -25.95, side: -1 }, // south
 ]
 box(stone, X_W, Y_S, 0, -S, Y_N, H_P) // west of the cube
-box(stone, -S, Y_S, 0, S, -S, H_P) // south of the cube
-box(stone, -S, S, 0, S, Y_N, H_P) // north of the cube
+closed(() => {
+  box(stone, -S, Y_S, 0, S, -S, H_P) // south of the cube
+  box(stone, -S, S, 0, S, Y_N, H_P) // north of the cube
+})
 box(stone, S, slots[1].y1, 0, X_E, slots[0].y0, H_P) // east of the cube, between the stairwells
 for (const s of slots) {
   const [ya, yb] = s.side > 0 ? [s.y1, Y_N] : [Y_S, s.y0]
@@ -234,10 +276,10 @@ for (let k = 0; k < 2; k++) box(stone, X_W - (k + 1) * 0.43, Y_S, 0, X_W - k * 0
     const i0: V3 = [R_OPEN * Math.cos(a0), R_OPEN * Math.sin(a0), H_P], i1: V3 = [R_OPEN * Math.cos(a1), R_OPEN * Math.sin(a1), H_P]
     stone.quad(i0, sq(a0), sq(a1), i1)
     // the stairwell's wall, facing in, down to the store
-    stone.quad([i1[0], i1[1], 0], [i0[0], i0[1], 0], i0, i1)
+    closed(() => stone.quad([i1[0], i1[1], 0], [i0[0], i0[1], 0], i0, i1))
   }
   // the store's lit floor at the bottom of the well, lit like the skylights
-  disc(lights, 0, 0, R_OPEN, 0.02, N)
+  closed(() => disc(lights, 0, 0, R_OPEN, 0.02, N))
 }
 // The lift: a mirror-steel cylinder from the store to 2.9 m above the floor.
 {
@@ -248,11 +290,11 @@ for (let k = 0; k < 2; k++) box(stone, X_W - (k + 1) * 0.43, Y_S, 0, X_W - k * 0
 // The stair: one turn of cantilevered treads round the lift, falling from
 // the floor to the store (compressed; see the header). It starts at the
 // west, by the door, and turns anticlockwise seen from above.
-{
-  const TREADS = 24, PITCH = (Math.PI * 2) / TREADS, ARC = PITCH * 0.72, T = 0.07
+function stair(TREADS: number, ARC: number, first: number, rise: number) {
+  const PITCH = (Math.PI * 2) / TREADS, T = 0.07
   for (let k = 0; k < TREADS; k++) {
-    const a0 = Math.PI + k * PITCH + PITCH * 0.14, a1 = a0 + ARC
-    const z1 = H_P - 0.03 - (k / TREADS) * (H_P - 0.12), z0 = z1 - T
+    const a0 = Math.PI + k * PITCH + PITCH * 0.14, a1 = a0 + PITCH * ARC
+    const z1 = first - k * rise, z0 = z1 - T
     const pt = (r: number, a: number, z: number): V3 => [r * Math.cos(a), r * Math.sin(a), z]
     const top = [pt(R_CYL, a0, z1), pt(R_STEP, a0, z1), pt(R_STEP, a1, z1), pt(R_CYL, a1, z1)]
     const bot = [pt(R_CYL, a0, z0), pt(R_STEP, a0, z0), pt(R_STEP, a1, z0), pt(R_CYL, a1, z0)]
@@ -263,6 +305,7 @@ for (let k = 0; k < 2; k++) box(stone, X_W - (k + 1) * 0.43, Y_S, 0, X_W - k * 0
     steel.quad(bot[2], bot[3], top[3], top[2]) // trailing edge
   }
 }
+closed(() => stair(24, 0.72, H_P - 0.03, (H_P - 0.12) / 24))
 
 // ------------------------------------------------------------ the glass cube
 // Outward-wound walls and roof, double-sided in the material.
@@ -433,7 +476,7 @@ const LENSES: [number, number][] = [
 for (const [x, y] of LENSES) {
   const n = 12, base = ring(x, y, 0.82, H_P, n), rim = ring(x, y, 1.03, H_P + 0.4, n), lip = ring(x, y, 0.92, H_P + 0.45, n)
   steel.loft([base, rim, lip])
-  disc(lights, x, y, 0.92, H_P + 0.45, n)
+  closed(() => disc(lights, x, y, 0.92, H_P + 0.45, n))
 }
 // Flush skylights, ~1.5 m discs on an estimated 3.8 m grid clear of the
 // cube, the lenses and the groves at the ends.
@@ -453,7 +496,7 @@ for (let j = -6; j <= 6; j++) {
 // floor inside it are floodlit; the deck's own corners sit on the cube's
 // edge, so the stone's test is strictly inside, to keep the wash in.
 const inCube = (p: V3) => Math.abs(p[1]) < S + 0.3 && p[0] > -S - 1.8 && p[0] < S + 0.3
-const parts = [
+const parts: { part: Part; material: MaterialSpec }[] = [
   { part: glass, material: { ...PALETTE.glass, color: 0x7fc4de, opacity: 0.3, doubleSided: true } },
   { part: steel, material: { ...finish('steel', 0xc9d0d5, 0.35), floodlight: (p: V3) => (inCube(p) ? 0.9 : 0) } },
   { part: logo, material: { ...finish('neon-apple', 0xf3e9c6), doubleSided: false } },
@@ -461,16 +504,138 @@ const parts = [
   { part: stone, material: { ...finish('plaza-granite', 0xc3c6c1), floodlight: (p: V3) => (Math.abs(p[0]) < S - 0.01 && Math.abs(p[1]) < S - 0.01 ? 0.7 : 0) } },
   { part: lights, material: windowVariant(2, 0xa7b1b8) },
 ]
-const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
-if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
-let top = 0
-for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) top = Math.max(top, part.pos[i])
-const glb = writeGlb('Apple Fifth Avenue', parts, {
-  license: 'CC0-1.0', bearing: 29, elevation: 0, height: top,
-  frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-  replaces: ['way/156958129'],
-})
-if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/nyc-apple-fifth-avenue.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles (${skylights} skylights), ${glb.length} bytes, ${top.toFixed(1)} m`)
+const OUT = new URL('../models/', import.meta.url).pathname
+async function write(name: string, parts: { part: Part; material: MaterialSpec }[], most: number) {
+  const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
+  if (triangles > most) throw new Error(`Triangle budget exceeded: ${triangles}`)
+  let top = 0
+  for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) top = Math.max(top, part.pos[i])
+  const glb = writeGlb('Apple Fifth Avenue', parts, {
+    license: 'CC0-1.0', bearing: 29, elevation: 0, height: top,
+    frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
+    replaces: ['way/156958129'],
+  })
+  if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
+  await Bun.write(`${OUT}${name}.glb`, glb)
+  console.log(`${name}: ${triangles} triangles (${skylights} skylights), ${glb.length} bytes, ${top.toFixed(1)} m`)
+}
+await write('nyc-apple-fifth-avenue', parts, 5000)
+
+// ------------------------------------------------------------ the store below
+// The same landmark without what only stands in for the drop, over the room.
+const DROP = 7, TREADS = 43 // Wikipedia
+const Z_F = H_P - DROP // the store's floor
+const Z_CEIL = H_P - 1.4
+const ROOM = { x0: -10.4, x1: 15.6, y0: -22, y1: 22 }
+{
+  const open = new Map(parts.map(({ part }) => [part, new Part()]))
+  for (const [part, copy] of open) {
+    const gone = shut.filter((s) => s.part === part)
+    for (let t = 0; t < part.triangles; t++) {
+      if (gone.some((s) => t >= s.from && t < s.to)) continue
+      copy.pos.push(...part.pos.slice(t * 9, t * 9 + 9))
+      copy.nrm.push(...part.nrm.slice(t * 9, t * 9 + 9))
+      copy.uv.push(...part.uv.slice(t * 6, t * 6 + 6))
+    }
+  }
+  const [cube, metal, floor, lamps] = [glass, steel, stone, lights].map((p) => open.get(p)!)
+  const oak = new Part()
+
+  /** A level rectangle, facing up or down, with a round hole of `n` sides at (cx, cy). */
+  const holed = (p: Part, x0: number, y0: number, x1: number, y1: number, cx: number, cy: number, r: number, n: number, z: number, up: boolean) => {
+    const put = (a: V3, b: V3, c: V3) => (up ? p.tri(a, b, c) : p.tri(a, c, b))
+    const edge = (a: number) => {
+      const c = Math.cos(a), s = Math.sin(a)
+      const tx = c > 1e-9 ? (x1 - cx) / c : c < -1e-9 ? (x0 - cx) / c : Infinity, ty = s > 1e-9 ? (y1 - cy) / s : s < -1e-9 ? (y0 - cy) / s : Infinity
+      return { p: [cx + c * Math.min(tx, ty), cy + s * Math.min(tx, ty), z] as V3, onX: tx < ty }
+    }
+    const hole = ring(cx, cy, r, z, n)
+    for (let i = 0; i < n; i++) {
+      const a = edge((i / n) * Math.PI * 2), b = edge(((i + 1) / n) * Math.PI * 2), h0 = hole[i], h1 = hole[(i + 1) % n]
+      put(h0, a.p, b.p)
+      put(h0, b.p, h1)
+      if (a.onX !== b.onX) put(a.p, [a.onX ? a.p[0] : b.p[0], a.onX ? b.p[1] : a.p[1], z], b.p) // the corner between them
+    }
+  }
+  const plain = (p: Part, x0: number, y0: number, x1: number, y1: number, z: number) => p.cap([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], false)
+
+  // The deck north and south of the cube, with a hole under each lens.
+  const columns = [-S, -1.65, 1.4, S]
+  for (const rows of [[-20.15, -17.05, -13.95, -10.9], [10.1, 13.2, 16.3, 19.4]]) {
+    const [y0, y1] = [rows[0], rows[3]], south = y1 < 0
+    const [a0, a1, b0, b1] = south ? [Y_S, y0, y1, -S] : [S, y0, y1, Y_N]
+    box(floor, -S, a0, 0, S, a1, H_P)
+    box(floor, -S, b0, 0, S, b1, H_P)
+    for (let i = 0; i < 3; i++)
+      for (let j = 0; j < 3; j++) {
+        const cell = [columns[i], rows[j], columns[i + 1], rows[j + 1]] as const
+        const lens = LENSES.find(([x, y]) => x > cell[0] && x < cell[2] && y > cell[1] && y < cell[3])
+        if (!lens) throw new Error('a cell of the deck without its lens')
+        const [x, y] = lens, n = 12
+        holed(floor, ...cell, x, y, 0.82, n, H_P, true)
+        disc(cube, x, y, 0.92, H_P + 0.45, n) // the glass top
+        lamps.loft([ring(x, y, 0.82, Z_CEIL, n).reverse(), ring(x, y, 0.82, H_P, n).reverse()]) // the shaft's inside, bright as the store's ceiling
+      }
+  }
+  // The lit ceiling faces down, so the shafts need no holes in it: from above it isn't there.
+  plain(lamps, ROOM.x0, ROOM.y0, -S, ROOM.y1, Z_CEIL)
+  plain(lamps, S, ROOM.y0, ROOM.x1, ROOM.y1, Z_CEIL)
+  plain(lamps, -S, ROOM.y0, S, -S, Z_CEIL)
+  plain(lamps, -S, S, S, ROOM.y1, Z_CEIL)
+  holed(lamps, -S, -S, S, S, 0, 0, R_OPEN, N, Z_CEIL, false)
+
+  // the room
+  const corners = (z: number): V3[] => [[ROOM.x0, ROOM.y0, z], [ROOM.x1, ROOM.y0, z], [ROOM.x1, ROOM.y1, z], [ROOM.x0, ROOM.y1, z]]
+  floor.cap(corners(Z_F), true)
+  floor.loft([corners(Z_F).reverse(), corners(Z_CEIL).reverse()])
+  floor.loft([ring(0, 0, R_OPEN, Z_CEIL, N, Math.PI / 4).reverse(), ring(0, 0, R_OPEN, H_P, N, Math.PI / 4).reverse()]) // the well
+
+  // the lift and the stair, all the way down
+  metal.loft([ring(0, 0, R_CYL, Z_F, 16), ring(0, 0, R_CYL, 0, 16)])
+  const from = steel.triangles, rise = DROP / (TREADS + 1)
+  stair(TREADS, 0.86, H_P - rise, rise)
+  metal.pos.push(...steel.pos.slice(from * 9)); metal.nrm.push(...steel.nrm.slice(from * 9)); metal.uv.push(...steel.uv.slice(from * 6))
+  // its glass, a cylinder of it hanging on the treads' ends, and the rail round the well
+  const helix = (i: number, up: number): V3 => {
+    const a = Math.PI + (i / TREADS) * Math.PI * 2
+    return [(R_STEP + 0.03) * Math.cos(a), (R_STEP + 0.03) * Math.sin(a), H_P - (i + 0.5) * rise + up]
+  }
+  for (let i = 0; i < TREADS; i += 2) {
+    const j = Math.min(i + 2, TREADS)
+    cube.quad(helix(i, -0.12), helix(j, -0.12), helix(j, 1), helix(i, 1))
+  }
+  const rail = (z: number) => ring(0, 0, R_OPEN + 0.06, z, N, Math.PI / 4), low = rail(H_P), high = rail(H_P + 1)
+  // open to the door, on the west: the sides whose middle is within 30 degrees of it
+  for (let i = 0; i < N; i++) {
+    const j = (i + 1) % N, a = Math.atan2(low[i][1] + low[j][1], low[i][0] + low[j][0])
+    if (Math.PI - Math.abs(a) > Math.PI / 6) cube.quad(low[i], low[j], high[j], high[i])
+  }
+
+  // the tables under the well and the lenses; legs only where the well shows them
+  for (const x of [-7.3, 0, 7.6])
+    for (let k = -6; k <= 6; k++) {
+      const y = k * 3.1, L = 5.2 / 2, W = 0.75
+      if (x === 0 ? Math.abs(k) < 2 : Math.abs(k) > 2) continue
+      box(oak, x - L, y - W, Z_F + 0.8, x + L, y + W, Z_F + 0.92)
+      if (Math.hypot(x, y) < 9)
+        for (const lx of [x - L + 0.1, x + L - 0.24]) for (const ly of [y - W + 0.1, y + W - 0.24]) box(oak, lx, ly, Z_F, lx + 0.14, ly + 0.14, Z_F + 0.8)
+    }
+
+  // One steel for all here: the oak needs the hanger's place among the six.
+  const rod = open.get(hanger)!
+  metal.pos.push(...rod.pos); metal.nrm.push(...rod.nrm); metal.uv.push(...rod.uv)
+  const look = (part: Part) => parts.find((p) => p.part === part)!.material
+  /** The store is lit day and night, so all below the deck is. */
+  const store = (above: (p: V3, n: V3) => number, inside: number) => (p: V3, n: V3) => (p[2] < -0.05 || (p[2] < H_P - 0.05 && Math.hypot(p[0], p[1]) < R_OPEN + 0.01) ? inside : above(p, n))
+  await write('nyc-apple-fifth-avenue.below', [
+    { part: cube, material: look(glass) },
+    { part: metal, material: { ...look(steel), floodlight: store(look(steel).floodlight!, 0.9) } },
+    { part: open.get(logo)!, material: look(logo) },
+    { part: floor, material: { ...look(stone), floodlight: store(look(stone).floodlight!, 0.8) } },
+    { part: lamps, material: look(lights) },
+    { part: oak, material: { ...finish('oak', 0xd0a878), floodlight: () => 0.8 } },
+  ], 5500)
+  // the ground goes under the whole deck but its edges, which stand on it
+  const [x0, x1, y0, y1] = [-10.6, 15.8, -22.2, 22.2] // the room and its walls
+  console.log(`opening: ${JSON.stringify([[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]])}`)
+}
