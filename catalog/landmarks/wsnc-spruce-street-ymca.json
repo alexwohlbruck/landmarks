@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-spruce-street-ymca",
+  "name": "Spruce Street YMCA",
+  "model": "wsnc-spruce-street-ymca",
+  "place": "winston-salem-area",
+  "lng": -80.2484477,
+  "lat": 36.0974674,
+  "bearing": 352.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/601147671"
+  ],
+  "wikidata": "Q21016218"
+}
