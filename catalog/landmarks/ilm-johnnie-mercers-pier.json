@@ -1,0 +1,16 @@
+{
+  "id": "ilm-johnnie-mercers-pier",
+  "name": "Johnnie Mercers Fishing Pier",
+  "model": "ilm-johnnie-mercers-pier",
+  "place": "wilmington-area",
+  "lng": -77.787578,
+  "lat": 34.213821,
+  "bearing": 31.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/590193765",
+    "way/935863026",
+    "way/1319248094"
+  ]
+}
