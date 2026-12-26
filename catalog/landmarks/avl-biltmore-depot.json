@@ -1,0 +1,15 @@
+{
+  "id": "avl-biltmore-depot",
+  "name": "Biltmore Depot",
+  "model": "avl-biltmore-depot",
+  "place": "asheville-area",
+  "lng": -82.5424516,
+  "lat": 35.5676659,
+  "bearing": 7.9,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q18155397",
+  "replaces": [
+    "way/596985071"
+  ]
+}
