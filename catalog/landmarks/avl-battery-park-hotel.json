@@ -1,0 +1,15 @@
+{
+  "id": "avl-battery-park-hotel",
+  "name": "Battery Park Hotel",
+  "model": "avl-battery-park-hotel",
+  "wikidata": "Q4869873",
+  "lng": -82.556915,
+  "lat": 35.596464,
+  "bearing": -14.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": [
+    "way/378540370"
+  ]
+}

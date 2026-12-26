@@ -1,0 +1,94 @@
+{
+  "id": "avl-grove-arcade",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "shopping-arcade",
+    "tudor-revival",
+    "terracotta",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Grove Arcade, Asheville, NC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Arcade,_Asheville,_NC.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ramp, Grove Arcade, Asheville, NC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ramp,_Grove_Arcade,_Asheville,_NC.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grove Arcade, Asheville, NC (46690365332).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Arcade,_Asheville,_NC_(46690365332).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Grove Arcade, Asheville, NC (46743377721).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Arcade,_Asheville,_NC_(46743377721).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Grove Arcade, Asheville, NC (46690369342).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Arcade,_Asheville,_NC_(46690369342).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Grove Arcade, Asheville, NC (46690366242).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Arcade,_Asheville,_NC_(46690366242).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Grove Arcade, Asheville, NC (45827774655).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Arcade,_Asheville,_NC_(45827774655).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Grove Arcade, Asheville, NC (46690371452).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Arcade,_Asheville,_NC_(46690371452).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Grove Arcade, Asheville, NC (46690368752).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grove_Arcade,_Asheville,_NC_(46690368752).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville, NC January 2020 - Grove Arcade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville,_NC_January_2020_-_Grove_Arcade.jpg",
+      "author": "chucka_nc",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/avl-grove-arcade.glb",
+  "detail": "models/avl-grove-arcade.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-grove-arcade.ts"
+}
