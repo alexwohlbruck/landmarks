@@ -21,6 +21,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "references": [
@@ -41,8 +47,28 @@
       "author": "City Dweller 2",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_Plaza_September_2022.jpg"
+    },
+    {
+      "title": "550 South Tryon on South Tryon St Late December 2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:550_South_Tryon_on_South_Tryon_St_Late_December_2025.jpg"
+    },
+    {
+      "title": "Charlotte (Wells Fargo and Duke Energy signs, 27 December 2025)",
+      "author": "xiquinho",
+      "license": "CC BY 4.0",
+      "url": "https://www.flickr.com/photos/xiquinho/55177715380/"
+    },
+    {
+      "title": "Duke Energy logo.svg",
+      "author": "Duke Energy",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_logo.svg"
     }
   ],
   "file": "models/clt-duke-energy-plaza.glb",
-  "source": "generators/clt-duke-energy-plaza.ts"
+  "source": "generators/clt-duke-energy-plaza.ts",
+  "detail": "models/clt-duke-energy-plaza.detail.glb",
+  "detailZoom": 16
 }
