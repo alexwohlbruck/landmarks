@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-salem-tavern",
+  "name": "Salem Tavern",
+  "model": "wsnc-salem-tavern",
+  "place": "winston-salem-area",
+  "lng": -80.241934,
+  "lat": 36.085474,
+  "bearing": -7.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/427042109"
+  ],
+  "wikidata": "Q7404190"
+}
