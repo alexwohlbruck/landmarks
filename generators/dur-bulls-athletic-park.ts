@@ -50,21 +50,45 @@
  *     CC0
  *     https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park,_Durham,_NC_(49161652207).jpg
  *   flip: Baseball Bugs, "Durham Bull flip side.JPG", public domain (the
- *     sign's outline is traced from it)
+ *     older sign of the same design, square on from behind)
  *     https://commons.wikimedia.org/wiki/File:Durham_Bull_flip_side.JPG
+ *   dba30, dba43: DiscoA340, "Durham Bulls Athletic Park (April 2023) 30 /
+ *     43.jpg", CC BY-SA 4.0 (the present sign: floodlit at night; its back)
+ *     https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_(April_2023)_43.jpg
+ *   sep22: DiscoA340, "Durham Bulls Athletic Park (September 2022).jpg",
+ *     CC BY-SA 4.0 (the drum letters close up)
+ *     https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_(September_2022).jpg
+ *   v3: Sisipherr, "Durham Bulls Athletic Park Bull v3.jpg", CC BY-SA 4.0
+ *     https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_Bull_v3.jpg
+ *   sq14: JamesReyes, "Durham Bulls Athletic Park Durham.JPG", CC BY-SA 3.0
+ *     (the drum square on: where each word starts and ends)
+ *     https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_Durham.JPG
  *   bull08: Baseball Bugs, "DurhamBull080526.JPG", public domain (its depth
  *     and posts) https://commons.wikimedia.org/wiki/File:DurhamBull080526.JPG
+ * - The signs (an exception to STYLE.md's "Famous signs", as the user asked for
+ *   buildings' own names and logos to be lettered). DURHAM BULLS [D] ATHLETIC
+ *   PARK on the drum: capitals 0.6 m high, traced from lm36, placed by sq14.
+ *   The bull: traced from dba4, squared up on its board (+- 0.15 m). HIT BULL
+ *   WIN STEAK and HIT GRASS WIN SALAD are on the field side only; dba43 shows
+ *   the back of the plank and the grass blank. The present sign is Michael
+ *   Brown's hand-painted copy of the 2008 one, after a storm in October 2020:
+ *   https://www.wral.com/durham-bulls-start-work-on-new-snorting-bull/19425221/
+ *   Six materials bend its colours: the plank is cream with dark words (tan
+ *   wood with white words in reality), the bull shares the brick, the grass the
+ *   roof's green, and the yellow foul poles stay cream. The low model's words
+ *   are plain strokes, larger than life.
  * - Estimated: the roof's rear eave (10.6; hidden in every photo), the press
  *   box line, the street wall south of the entrance (no photo square on), the
  *   deck and kitchen building on the south side, the right-field bar's height.
  * - Left out: the field (the map's), the office buildings beyond the outfield
- *   (separate buildings), the plaza food stalls, advertising, the lettering
- *   on the drum and on the sign (0.3-0.8 m letters, too small for either
- *   model), the backstop net.
+ *   (separate buildings), the plaza food stalls, advertising, the
+ *   Corner Store sign, the backstop net.
  */
 import { Part, type V3 } from './mesh'
 import { finish, PALETTE } from './palette'
 import { box, prism, quad, triangulate, type XY } from './dc-nationals-park'
+import { bullsLogo, ribbon, word, type Face } from './dur-durham-athletic-park'
+import type { Pt } from './lettering'
 import { endWall, mast, mix, panel, panels, railing, rake, subdivide, wall, writeLod, type Pair } from './clt-stadium-kit'
 
 const F = 4.1
@@ -106,8 +130,45 @@ const MA: XY = [-13.7, 103], MB: XY = [46.5, 78.5], ME = unit(MA, MB), MN: XY = 
 const mon = (s: number, t = 0): XY => [MA[0] + ME[0] * s + MN[0] * t, MA[1] + ME[1] * s + MN[1] * t]
 const ML = Math.hypot(MB[0] - MA[0], MB[1] - MA[1])
 
+/** The entrance letters: wide capitals with small wedge serifs. The bull sign's: heavy slab serifs. The low model's: plain strokes. */
+const SERIF: Face = { stem: 0.2, thin: 0.15, serif: 0.09, over: 0.07 }, SLAB: Face = { stem: 0.27, thin: 0.18, serif: 0.17, over: 0.1 }, PLAIN: Face = { stem: 0.24, thin: 0.2, serif: 0, over: 0 }
+
+const SIGN: { sky: XY[]; cloud: XY[][]; body: XY[]; tail: XY[]; ears: XY[][]; inner: XY[][]; horns: XY[][]; muzzle: XY[]; lip: XY[]; eyes: XY[][]; lines: [Pt[], number][]; plank: XY[]; posts: XY[][] } = {
+  sky: [[92, 108], [82, 111], [74, 115], [68, 123], [67, 134], [71, 143], [62, 149], [57, 160], [58, 172], [50, 180], [47, 194], [50, 208], [58, 218], [67, 223], [58, 232], [55, 245], [59, 266], [428, 266], [440, 252], [445, 236], [440, 220], [427, 208], [413, 204], [395, 205], [370, 205], [130, 200], [104, 150]],
+  cloud: [
+    [[97, 168], [86, 167], [76, 173], [71, 184], [60, 187], [54, 196], [52, 206], [60, 218], [72, 224], [86, 221], [95, 232], [92, 240], [84, 248], [80, 262], [122, 262], [124, 214], [106, 200], [102, 180]], [[96, 146], [91, 154], [92, 165], [100, 168], [100, 150]],
+    [[188, 232], [240, 232], [252, 240], [258, 246], [266, 242], [273, 248], [274, 255], [280, 262], [185, 262], [178, 250], [172, 243], [172, 234]], [[296, 226], [316, 222], [328, 240], [324, 251], [312, 243], [308, 234]],
+    [[354, 241], [366, 249], [380, 242], [388, 226], [402, 232], [402, 262], [362, 262], [368, 254], [354, 249]], [[404, 220], [414, 230], [424, 230], [426, 240], [433, 246], [432, 256], [425, 262], [410, 262], [410, 240]],
+  ],
+  body: [[117, 262], [119, 250], [116, 238], [118, 224], [115, 214], [106, 207], [100, 194], [98, 175], [96, 160], [94, 148], [90, 135], [87, 120], [84, 110], [80, 103], [70, 101], [62, 98], [58, 91], [59, 84], [56, 75], [56, 64], [60, 56], [61, 47], [57, 38], [55, 30], [60, 21], [66, 15], [76, 12], [88, 13], [100, 10], [112, 11], [122, 16], [128, 25], [131, 36], [136, 45], [150, 50], [165, 52], [178, 57], [190, 65], [202, 75], [212, 88], [220, 99], [232, 105], [250, 109], [270, 110], [290, 108], [310, 103], [330, 98], [350, 96], [370, 97], [384, 100], [394, 106], [401, 115], [405, 128], [405, 142], [403, 158], [400, 180], [400, 204], [404, 216], [409, 226], [415, 236], [418, 246], [414, 262], [398, 262], [397, 240], [390, 226], [383, 228], [381, 238], [374, 244], [366, 242], [360, 236], [355, 239], [353, 250], [345, 262], [318, 262], [324, 252], [326, 240], [320, 232], [313, 224], [290, 229], [265, 234], [240, 236], [215, 237], [190, 235], [174, 236], [172, 248], [178, 262], [152, 262], [147, 254], [143, 262]],
+  tail: [[366, 98], [380, 94], [392, 95], [402, 101], [410, 112], [413, 126], [409, 140], [416, 146], [424, 155], [431, 165], [438, 170], [428, 174], [416, 169], [408, 158], [403, 142], [396, 118], [384, 104]],
+  ears: [[[25, 38], [36, 41], [48, 40], [60, 38], [64, 50], [52, 55], [40, 54], [31, 48]], [[125, 40], [135, 37], [148, 43], [160, 46], [173, 44], [168, 53], [158, 58], [142, 59], [130, 55], [124, 46]]],
+  inner: [[[31, 42], [44, 45], [56, 43], [58, 50], [50, 53], [39, 51]], [[128, 45], [140, 45], [152, 49], [165, 49], [156, 56], [142, 57], [132, 53]]],
+  horns: [[[28, 1], [32, 10], [40, 17], [50, 21], [58, 22], [55, 30], [57, 38], [46, 35], [36, 26], [30, 14]], [[127, 24], [140, 24], [155, 20], [168, 14], [181, 9], [176, 20], [164, 31], [150, 38], [138, 40], [131, 36]]],
+  muzzle: [[57, 72], [58, 62], [64, 55], [76, 53], [90, 54], [98, 60], [100, 70], [96, 79], [87, 84], [76, 81], [68, 82], [60, 80]],
+  lip: [[61, 88], [68, 85], [78, 87], [84, 93], [76, 97], [64, 95]],
+  eyes: [[[61, 34], [70, 32], [77, 37], [73, 41], [65, 40]], [[105, 38], [113, 34], [121, 32], [121, 40], [114, 43], [107, 42]]],
+  lines: [
+    [[[58, 26], [68, 31], [78, 35]], 3], [[[126, 24], [112, 30], [96, 36]], 3.4], [[[60, 84], [68, 82], [76, 83], [86, 87], [95, 79]], 2],
+    [[[126, 60], [126, 72], [118, 80], [112, 84], [110, 94], [102, 101], [88, 102], [78, 100]], 2], [[[202, 172], [193, 161], [186, 163], [179, 178], [170, 194], [158, 220], [146, 238], [142, 254]], 2.2],
+    [[[146, 238], [160, 238], [176, 236]], 2], [[[328, 172], [338, 176], [342, 188]], 2], [[[98, 148], [107, 164], [118, 184], [116, 212]], 1.8],
+  ],
+  plank: [[177, 189], [391, 189], [388, 193], [400, 194], [394, 198], [399, 203], [409, 205], [402, 209], [412, 215], [180, 215], [176, 206], [180, 202], [176, 198]],
+  posts: [[[194, 214], [209, 214], [210, 264], [194, 264]], [[209, 214], [225, 214], [257, 264], [238, 264]], [[390, 214], [404, 214], [405, 264], [391, 264]]],
+}
+/** Drop the points of a closed outline that stand less than `tol` off the line between their neighbours kept. */
+function simplify(P: XY[], tol: number): XY[] {
+  const dp = (Q: XY[]): XY[] => {
+    if (Q.length < 3) return Q
+    const a = Q[0], b = Q[Q.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, d = Q.map((q) => Math.abs((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0])) / L), k = d.indexOf(Math.max(...d))
+    return d[k] < tol ? [a, b] : [...dp(Q.slice(0, k + 1)).slice(0, -1), ...dp(Q.slice(k))]
+  }
+  const half = Math.floor(P.length / 2)
+  return [...dp(P.slice(0, half + 1)).slice(0, -1), ...dp([...P.slice(half), P[0]]).slice(0, -1)]
+}
+
 async function build(D: boolean) {
-  const brick = new Part(), green = new Part(), tan = new Part(), navy = new Part(), bull = new Part(), win = new Part()
+  const brick = new Part(), green = new Part(), tan = new Part(), navy = new Part(), sky = new Part(), bull = brick, win = new Part()
 
   /** A square-section member. */
   const beam = (p: Part, a: V3, b: V3, w: number) => {
@@ -276,7 +337,14 @@ async function build(D: boolean) {
   arc(brick, -lim, lim, 0, h(10.5), DR); arc(tan, -lim, lim, h(10.5), h(10.8), DR + 0.12, true)
   { const top: XY[] = Array.from({ length: nd + 1 }, (_, i) => drum(-lim + (2 * lim * i) / nd)); prism([...top, [-96, 0], [-96, 18]], h(9.6), h(10.55), brick, tan) }
   for (const [a, b] of [[-32, -19.5], [-15.5, 15.5], [19.5, 32]]) arc(green, a, b, h(10.8), h(11.2), DR + 0.75, true, true)
-  arc(tan, -lim, lim, h(4.6), h(4.8), DR + 0.1)
+  // the name between its two brick ledges: separate cut-metal letters, pale faces on dark sides, and the team's D
+  if (D) for (const [a, b] of [[4.95, 5.15], [6.32, 6.5]]) arc(brick, -lim, lim, h(a), h(b), DR + 0.14, true, true)
+  { const on = (u: number, v: number, w: number): V3 => at(drum(u, DR + w), v), m = 180 / Math.PI / DR, cap = D ? 0.6 : 0.72, z0 = h(D ? 5.42 : 5.36)
+    for (const [t, a, b] of [['DURHAM', -32.6, -17.4], ['BULLS', -15.8, -3.2], ['ATHLETIC', 3.5, 22.2], ['PARK', 24.1, 32.9]] as [string, number, number][]) {
+      if (!D) { word(tan, t, PLAIN, a, b, z0, cap, on, 0.09, 0, 3); continue }
+      word(navy, t, SERIF, a, b, z0, cap, on, 0, 0.13, 5, 0.09); word(tan, t, SERIF, a, b, z0, cap, on, 0.13, 0.05, 5)
+    }
+    bullsLogo({ blue: navy, white: tan, dark: brick, orange: brick }, (u, v, w) => on(u * m - 1.15, h(5.36) + v, 0.06 + w), D ? 0.45 : 0.5, false, 0.02, true) }
   const chord = (p: Part, deg: number, w: number, z0: number, z1: number, o = 0.07) => { const half = ((w / 2 / DR) * 180) / Math.PI, a = drum(deg - half, DR), b = drum(deg + half, DR); panel(p, a, b, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), z0, z1, o + (D ? 0.02 : 0.08)) }
   const side = (g: number) => Math.abs(g) === 25
   for (const g of [-25, -11, 0, 11, 25]) {
@@ -355,30 +423,42 @@ async function build(D: boolean) {
     panel(brick, MA, MB, 4.6, 8.2, h(5.8), h(8.1), 0.12)
     railing(green, [mon(0.3, 0.6), mon(ML - 0.3, 0.6)], () => MZ, 4, 1); railing(green, [mon(ML - 0.3, 7.1), mon(19.3, 7.1), mon(19.3, 2.4)], () => MZ - 0.5, 4, 1.1)
   }
-  for (const [p, z0, z1] of [[mon(2.4, 0.2), F, h(15.4)], [[36.2, -26.2], F, h(13)]] as [XY, number, number][]) beam(tan, at(p, z0), at(p, z1), D ? 0.35 : 0.5)
-
-  // ---- the snorting bull, traced from the back-side photo: u right (west), v down, 442 units = 9.4 m
-  const SC = 9.4 / 442, SB = MZ + 1.1, sc = mon(8.9, 1.4)
-  const sign = (p: Part, poly: XY[], t: number, edge: Part = p) => {
-    const P = (q: XY, w: number): V3 => { const s = -(q[0] - 238) * SC; return [sc[0] + ME[0] * s + MN[0] * w, sc[1] + ME[1] * s + MN[1] * w, SB + (317 - q[1]) * SC] }
-    for (const [i, j, k] of triangulate(poly)) for (const w of [-t, t]) quad(p, [P(poly[i], w), P(poly[j], w), P(poly[k], w), P(poly[k], w)], [MN[0] * w, MN[1] * w, 0])
-    const area = poly.reduce((s, a, i) => { const b = poly[(i + 1) % poly.length]; return s + a[0] * b[1] - b[0] * a[1] }, 0)
-    poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length], g = area > 0 ? 1 : -1, nu = (b[1] - a[1]) * g, nv = -(b[0] - a[0]) * g; quad(edge, [P(a, -t), P(b, -t), P(b, t), P(a, t)], [-ME[0] * nu, -ME[1] * nu, -nv]) })
+  for (const [p, u, z1] of [[mon(2.4, 0.2), ME, h(15.4)], [[36.2, -26.2], [0.41, 0.91], h(13)]] as [XY, XY, number][]) { // the foul poles, with the screen frame on the fair side
+    beam(tan, at(p, F), at(p, z1), D ? 0.2 : 0.5)
+    if (D) { const q: XY = [p[0] + u[0] * 0.75, p[1] + u[1] * 0.75], lo = z1 - 4.4; beam(tan, at(q, lo), at(q, z1), 0.14); for (const z of [lo, z1 - 2.4, z1 - 0.07]) beam(tan, at(p, z), at(q, z), 0.14) }
   }
-  const BODY: XY[] = [[67, 264], [70, 235], [62, 205], [59, 130], [64, 104], [80, 87], [100, 84], [130, 92], [165, 101], [200, 104], [235, 100], [262, 86], [285, 66], [318, 48], [338, 30], [343, 16], [360, 10], [382, 10], [396, 18], [404, 34], [408, 75], [402, 92], [394, 104], [385, 108], [380, 150], [370, 185], [352, 222], [351, 240], [356, 264], [322, 264], [317, 235], [306, 226], [312, 264], [284, 264], [291, 240], [284, 217], [240, 218], [150, 216], [140, 228], [149, 264], [118, 264], [110, 238], [96, 222], [86, 240], [84, 264]]
-  const GR: XY[] = D ? [[17, 317], [17, 266], ...Array.from({ length: 34 }, (_, i): XY => [30 + i * 12.5, i % 2 ? 266 : 260]), [459, 266], [459, 317]] : [[17, 317], [17, 262], [459, 262], [459, 317]]
-  sign(green, GR, 0.6)
-  sign(bull, D ? BODY : BODY.filter((_, i) => ![2, 7, 9, 14, 16, 20, 22, 27, 33, 41].includes(i)), 0.45, navy)
-  sign(bull, [[84, 84], [62, 84], [48, 94], [46, 112], [50, 132], [36, 146], [16, 162], [34, 164], [50, 148], [58, 130], [56, 112], [60, 100], [80, 97]], 0.42, navy)
-  sign(tan, [[284, 8], [296, 19], [318, 23], [345, 22], [345, 37], [318, 39], [297, 31]], 0.55); sign(tan, [[400, 21], [419, 17], [434, 1], [432, 20], [419, 35], [403, 39]], 0.55)
-  sign(bull, [[300, 40], [330, 38], [345, 46], [334, 60], [316, 59]], 0.5, navy); sign(bull, [[405, 42], [438, 39], [429, 57], [407, 66]], 0.5, navy)
-  sign(tan, [[372, 114], [392, 114], [400, 130], [397, 146], [410, 158], [416, 180], [408, 204], [412, 230], [406, 268], [350, 268], [345, 222]], 0.3)
-  sign(tan, [[70, 200], [40, 202], [22, 218], [20, 240], [30, 268], [300, 268], [300, 212], [70, 212]], 0.3)
-  sign(tan, [[76, 184], [272, 188], [270, 212], [50, 213], [64, 200]], 0.6); sign(tan, [[66, 213], [84, 213], [84, 264], [66, 264]], 0.56); sign(tan, [[246, 212], [264, 212], [264, 264], [246, 264]], 0.56)
+
+  // ---- the snorting bull, traced from photo dba4 squared up on the board: u from the board's left end as the field sees it, v down, 442 units = 9.4 m
+  const SC = 9.4 / 442, SB = MZ + 1.1, sc = mon(8.9, 1.4)
+  const onBoard = (u: number, v: number, w: number): V3 => { const s = (u - 222) * SC; return [sc[0] + ME[0] * s + MN[0] * w, sc[1] + ME[1] * s + MN[1] * w, SB + (317 - v) * SC] }
+  /** A cut-out board, both faces painted alike, `t` half thick. */
+  const board = (p: Part, raw: XY[], t: number, edge: Part | null, tol = 3.5) => {
+    const poly = D ? raw : simplify(raw, tol)
+    for (const [i, j, k] of triangulate(poly)) for (const w of [-t, t]) { const [a, b, c] = [i, j, k].map((q) => onBoard(poly[q][0], poly[q][1], w)); quad(p, [a, b, c, c], [MN[0] * w, MN[1] * w, 0]) }
+    if (!edge) return
+    const area = poly.reduce((s, a, i) => { const b = poly[(i + 1) % poly.length]; return s + a[0] * b[1] - b[0] * a[1] }, 0)
+    poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length], g = area > 0 ? 1 : -1, nu = (b[1] - a[1]) * g, nv = -(b[0] - a[0]) * g; quad(edge, [onBoard(...a, -t), onBoard(...b, -t), onBoard(...b, t), onBoard(...a, t)], [ME[0] * nu, ME[1] * nu, -nv]) })
+  }
+  /** Painted lines on both faces. */
+  const line = (k: Pt[], width: number, t: number) => { for (const g of [-1, 1]) ribbon(navy, [k], width, 0, (u, v, w) => onBoard(u, v, g * (t + w))) }
+  board(sky, SIGN.sky, 0.3, navy); for (const P of SIGN.cloud) board(tan, P, 0.34, null, 5)
+  board(bull, SIGN.tail, 0.4, navy); board(bull, SIGN.body, 0.45, navy, 2)
+  for (const P of SIGN.ears) board(bull, P, 0.5, navy); for (const P of SIGN.horns) board(tan, P, 0.55, navy, 2)
+  board(tan, SIGN.muzzle, 0.5, null, 2)
   if (D) {
-    sign(tan, [[228, 212], [242, 212], [218, 264], [204, 264]], 0.54)
-    for (const [x, y, a, b] of [[370, 38, 6, 3.4], [399, 38, 5, 3.4], [376, 64, 4.5, 5], [398, 65, 4, 5]]) sign(navy, [[x - a, y], [x, y - b], [x + a, y], [x, y + b]], 0.5)
-    sign(navy, [[362, 84], [385, 90], [404, 82], [385, 95]], 0.48)
+    for (const P of SIGN.inner) board(navy, P, 0.53, null); board(tan, SIGN.lip, 0.5, null)
+    for (const P of SIGN.eyes) board(tan, P, 0.5, null)
+  }
+  const dot = (x: number, y: number, a: number, b: number, t: number) => board(navy, Array.from({ length: 10 }, (_, i): XY => [x + a * Math.cos(i * 0.628), y + b * Math.sin(i * 0.628)]), t, null, 0.6)
+  dot(61, 65, 3, 5.5, 0.54); dot(87, 65, 5.5, 5.5, 0.54); dot(69, 37, D ? 2.6 : 5, D ? 3 : 4, 0.54); dot(114, 38, D ? 3 : 6, D ? 3.2 : 4, 0.54)
+  if (D) for (const [k, w] of SIGN.lines) line(k, w, 0.55)
+  for (const P of SIGN.posts) { board(tan, P, 0.56, null); for (const [i, j] of [[0, 3], [1, 2]]) line([P[i], P[j]], D ? 1.4 : 2, 0.58) } // the painted outline that parts the wood from the clouds
+  board(tan, SIGN.plank, 0.6, navy)
+  board(green, D ? [[1, 317], ...Array.from({ length: 45 }, (_, i): XY => [1 + i * 10.05, i % 2 ? 258 : 264]), [443, 317]] : [[1, 317], [1, 262], [443, 262], [443, 317]], 0.64, green)
+  { // the words, on the field side only: the photos show the back of the plank and of the grass blank
+    const face = (u: number, v: number, w: number) => onBoard(u, -v, -w), f = D ? SLAB : PLAIN, g = D ? 0 : 0.04
+    word(navy, 'HIT BULL WIN STEAK', f, 194, 388, D ? -209 : -211, D ? 13 : 17, face, 0.62, D ? 0.04 : 0, D ? 4 : 2, g)
+    word(tan, 'HIT GRASS WIN SALAD', f, D ? 130 : 90, D ? 329 : 360, D ? -288 : -300, D ? 13 : 22, face, 0.66, D ? 0.04 : 0, D ? 4 : 2, g)
   }
   for (const u of [-3.1, 0, 3]) { const p: XY = [sc[0] + ME[0] * u, sc[1] + ME[1] * u]; beam(navy, at(p, MZ - 0.1), at(p, SB), 0.55) }
 
@@ -386,13 +466,16 @@ async function build(D: boolean) {
   const c: XY = [-20, 40]
   for (const [p, z0, z1, w] of [[[-100, 54.2], 0, h(56), 5], [[-62.8, -33.9], 0, h(56), 5], [[-71.4, 103.4], 0, h(39), 5], [[-21, -46.6], 0, h(39), 5], [mon(ML - 1, 3), MZ - 0.6, h(35), 5]] as [XY, number, number, number][]) mast(tan, win, p, c, z0, z1, D, w)
 
-  const lit = (p: V3, n: V3) => (Math.hypot(p[0] - DC[0], p[1] - DC[1]) > DR - 0.8 && Math.hypot(p[0] - DC[0], p[1] - DC[1]) < DR + 0.4 && p[0] < -100 && Math.abs(n[2]) < 0.3 ? 0.85 - 0.04 * p[2] : 0)
+  // At night floods light the drum round its name, and the whole of the bull sign.
+  const onSign = (p: V3) => p[2] > MZ + 1 && Math.abs((p[0] - sc[0]) * ME[0] + (p[1] - sc[1]) * ME[1]) < 6 && Math.abs((p[0] - sc[0]) * MN[0] + (p[1] - sc[1]) * MN[1]) < 0.8
+  const lit = (p: V3, n: V3) => { const r = Math.hypot(p[0] - DC[0], p[1] - DC[1]); return onSign(p) ? 0.8 : r > DR - 0.8 && r < DR + 0.4 && p[0] < -100 && Math.abs(n[2]) < 0.3 ? 0.85 - 0.04 * p[2] : 0 }
+  const litName = (p: V3, n: V3) => (onSign(p) || (p[2] > h(5.2) && p[2] < h(6.25)) ? lit(p, n) : 0) // the pale letters, not the stairs below them
   await writeLod('dur-bulls-athletic-park', 'Durham Bulls Athletic Park', [
     { part: brick, material: { ...finish('dbap-brick', 0xc27c60), floodlight: lit } },
-    { part: green, material: finish('dbap-green', 0x7c9a8b) },
-    { part: tan, material: finish('dbap-concrete', 0xe6d8bd) },
+    { part: green, material: { ...finish('dbap-green', 0x7c9a8b), floodlight: litName } },
+    { part: tan, material: { ...finish('dbap-concrete', 0xece2cd), floodlight: litName } },
     { part: navy, material: finish('dbap-navy', 0x46506f) },
-    { part: bull, material: { ...finish('dbap-bull', 0x8a5444), floodlight: () => 0.8 } },
+    { part: sky, material: { ...finish('dbap-sky', 0x86c1e8), floodlight: litName } },
     { part: win, material: PALETTE.window },
   ], { bearing: 0, osm: 'way/27473106', height: 60 }, D)
 }
