@@ -19,8 +19,60 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Ally Charlotte Center.jpg",
+      "author": "Jt12081988",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ally_Charlotte_Center.jpg"
+    },
+    {
+      "title": "Ally Charlotte Center S Tryon St.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ally_Charlotte_Center_S_Tryon_St.jpg"
+    },
+    {
+      "title": "Ally Center Charlotte May 2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ally_Center_Charlotte_May_2022.jpg"
+    },
+    {
+      "title": "Ally building 2019.jpg",
+      "author": "Cmett003",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ally_building_2019.jpg"
+    },
+    {
+      "title": "Ally Charlotte Center Restaurants Along South Tryon Late March 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ally_Charlotte_Center_Restaurants_Along_South_Tryon_Late_March_2024.jpg"
+    },
+    {
+      "title": "Ally Charlotte Center Dos Caminos Late March 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ally_Charlotte_Center_Dos_Caminos_Late_March_2024.jpg"
+    },
+    {
+      "title": "Legacy Union November 2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Legacy_Union_November_2022.jpg"
+    }
+  ],
+  "detail": "models/clt-ally-center.detail.glb",
+  "detailZoom": 16
 }

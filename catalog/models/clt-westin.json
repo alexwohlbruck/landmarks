@@ -21,6 +21,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "references": [
@@ -41,8 +47,16 @@
       "author": "James Willamor",
       "license": "CC BY-SA 3.0",
       "url": "https://commons.wikimedia.org/wiki/File:Westin_Charlotte.jpg"
+    },
+    {
+      "title": "Duke Energy Center and The Westin Charlotte, 2010.jpg",
+      "author": "Justin Cozart",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_Center_and_The_Westin_Charlotte,_2010.jpg"
     }
   ],
   "file": "models/clt-westin.glb",
-  "source": "generators/clt-westin.ts"
+  "source": "generators/clt-westin.ts",
+  "detail": "models/clt-westin.detail.glb",
+  "detailZoom": 16
 }
