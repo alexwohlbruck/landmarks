@@ -278,7 +278,7 @@ function build(detail: boolean) {
       for (let k = 0; k < 4; k++) panel(win, e.a, e.b, s0 + 0.4 + k * 6.75, s0 + 6.35 + k * 6.75, 3.9, 13.6, 0.05)
       panel(stone, e.a, e.b, s0 - 0.4, s0 + 2 * mid + 0.4, 13.7, 14.5, 0.12)
       for (const s of [3, L - 9.4]) panel(win, e.a, e.b, s, s + 6.4, 5, 13.6, 0.05)
-      lettering(e.a, e.b, DOOR, 0.83, 15.3, false)
+      if (detail) lettering(e.a, e.b, DOOR, 0.83, 15.3, false) // too small to read from afar
     }
   }
 

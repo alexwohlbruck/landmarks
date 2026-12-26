@@ -136,7 +136,7 @@ export function svgRings(d: string, n: number, tol = 1e-4): XY[][] {
  * maps the rings' own x and y, and w metres out of the face, into the model;
  * `side` takes the returns when they are another colour than the faces.
  */
-export function extrudeRings(part: Part, rings: XY[][], depth: number, place: (x: number, y: number, w: number) => V3, side = part) {
+export function extrudeRings(part: Part, rings: XY[][], depth: number, place: (x: number, y: number, w: number) => V3, side: Part | null = part) {
   const inside = (p: XY, r: XY[]) => r.reduce((o, a, i) => {
     const b = r[(i + 1) % r.length]
     return (a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0] ? !o : o
@@ -154,7 +154,7 @@ export function extrudeRings(part: Part, rings: XY[][], depth: number, place: (x
       const t = [flat[a], flat[b], flat[c]], q = area(t) < 0 ? t : [t[0], t[2], t[1]]
       part.tri(place(...q[0], depth), place(...q[1], depth), place(...q[2], depth))
     }
-    for (const e of [outer, ...holes]) e.forEach((p, k) => {
+    if (side) for (const e of [outer, ...holes]) e.forEach((p, k) => {
       const q = e[(k + 1) % e.length]
       side.quad(place(p[0], p[1], 0), place(q[0], q[1], 0), place(q[0], q[1], depth), place(p[0], p[1], depth))
     })
@@ -290,8 +290,8 @@ function build(detail: boolean) {
   // white faces on dark returns, both 16.1 m wide.
   const SIGN_DEPTH = 0.7, SIGN_W = 16.1, SIGN_TOP = 178, k = SIGN_W / MARK_W
   const rings = svgRings(MARK, 4, detail ? .5 : 4)
-  extrudeRings(lit, rings, SIGN_DEPTH, (u, v, out) => [xm - h - 2.1 - u * k, Y1 + out, SIGN_TOP - v * k], slot)
-  extrudeRings(lit, rings, SIGN_DEPTH, (u, v, out) => [X0 + CLIP + 2.2 + u * k, Y0 - out, SIGN_TOP - v * k], slot)
+  extrudeRings(lit, rings, SIGN_DEPTH, (u, v, out) => [xm - h - 2.1 - u * k, Y1 + out, SIGN_TOP - v * k], detail ? slot : null)
+  extrudeRings(lit, rings, SIGN_DEPTH, (u, v, out) => [X0 + CLIP + 2.2 + u * k, Y0 - out, SIGN_TOP - v * k], detail ? slot : null)
 
   return [
     { part: glass, material: { ...PALETTE.window, color: 0x6f9bcc } },

@@ -325,11 +325,11 @@ function nameSign(ax: ReturnType<typeof axes>, detail: boolean) {
   const place = (w0: number) => (u: number, v: number, w: number) => ax.P(SIGN_U + u, SIGN_Z + v, w0 + w)
   const S = spectrum(detail), C = center(detail)
   const bold = detail ? 0 : 0.05
-  strokes(white, S, { width: 0.3 + bold, depth: 0.23, place: place(FACE - 0.23) })
+  strokes(white, S, { width: 0.3 + bold, depth: 0.23, place: place(FACE - 0.23), flat: !detail })
   // The crossbars of the t and the e, each its own weight.
-  strokes(white, [[[4.62, 1.085], [4.91, 1.085]]], { width: 0.33, depth: 0.22, place: place(FACE - 0.23) })
-  strokes(white, [[[2.55, 0.68], [3.14, 0.68]]], { width: 0.21, depth: 0.22, place: place(FACE - 0.23) })
-  strokes(white, C, { width: 0.2 + bold, depth: 0.23, place: place(FACE - 0.23) })
+  strokes(white, [[[4.62, 1.085], [4.91, 1.085]]], { width: 0.33, depth: 0.22, place: place(FACE - 0.23), flat: !detail })
+  strokes(white, [[[2.55, 0.68], [3.14, 0.68]]], { width: 0.21, depth: 0.22, place: place(FACE - 0.23), flat: !detail })
+  strokes(white, C, { width: 0.2 + bold, depth: 0.23, place: place(FACE - 0.23), flat: !detail })
   if (detail) {
     // The cyan light behind the letters, which stands round them as a thin edge.
     strokes(blue, S, { width: 0.42, depth: 0.05, place: place(0.03) })
@@ -338,7 +338,7 @@ function nameSign(ax: ReturnType<typeof axes>, detail: boolean) {
   const q = place(0), tri: Pt[] = [[8.39, 0.02], [8.99, 0.53], [8.39, 1.04]]
   const F = tri.map(([u, v]) => q(u, v, FACE)), K = tri.map(([u, v]) => q(u, v, 0.03))
   blue.tri(F[0], F[1], F[2])
-  for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; blue.quad(K[i], K[j], F[j], F[i]) }
+  if (detail) for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; blue.quad(K[i], K[j], F[j], F[i]) }
 }
 /** Night: the letters' faces, dimmer than the cyan light round them. */
 const signLight = (detail: boolean) => (p: V3, n: V3) => {

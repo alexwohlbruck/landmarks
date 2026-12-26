@@ -444,7 +444,7 @@ function build(detail: boolean) {
     const c = [[-S.half, S.z0], [S.half, S.z0], [S.half, S.z1], [-S.half, S.z1]].map(([u, z]) => P(F, u, z))
     raised(stone, c, F.n, BOX)
     stone.quad(c[3], c[2], c[1], c[0])
-    extrudeRings(sign, svgRings(S.d, 4, detail ? .05 : .9), DEPTH, (u, v, w) => P(F, (u - S.um) * k, S.zm - (v - S.vm) * k, BOX + w))
+    extrudeRings(sign, svgRings(S.d, 4, detail ? .05 : .9), DEPTH, (u, v, w) => P(F, (u - S.um) * k, S.zm - (v - S.vm) * k, BOX + w), detail ? sign : null)
   }
   // White lines of light up the glazed corners and round their caps.
   const glow = (a: V, b: V, out: V, w: number) => {

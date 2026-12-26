@@ -383,7 +383,7 @@ function build(detail: boolean) {
       extrudeRings(sign, wordmark(detail), SIGN.depth, (u, v, n) => {
         const p = at(k * u, -k * (w + n))
         return [p[0], p[1], (BEAM.z0 + BEAM.z1) / 2 - v]
-      })
+      }, detail ? sign : null)
     }
   }
 
