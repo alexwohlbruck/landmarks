@@ -1,0 +1,14 @@
+{
+  "id": "ilm-railroad-museum",
+  "name": "Wilmington Railroad Museum",
+  "model": "ilm-railroad-museum",
+  "place": "wilmington-area",
+  "lng": -77.9510457,
+  "lat": 34.2416379,
+  "bearing": 354.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/319505863"
+  ]
+}

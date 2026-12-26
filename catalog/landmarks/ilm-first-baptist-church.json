@@ -1,0 +1,15 @@
+{
+  "id": "ilm-first-baptist-church",
+  "name": "First Baptist Church",
+  "model": "ilm-first-baptist-church",
+  "place": "wilmington-area",
+  "wikidata": "Q25242972",
+  "lng": -77.9438807,
+  "lat": 34.2361326,
+  "bearing": 353.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/392398812"
+  ]
+}

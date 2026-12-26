@@ -1,0 +1,14 @@
+{
+  "id": "ilm-fifth-avenue-methodist-church",
+  "name": "Fifth Avenue United Methodist Church",
+  "model": "ilm-fifth-avenue-methodist-church",
+  "place": "wilmington-area",
+  "lng": -77.9422746,
+  "lat": 34.2301681,
+  "bearing": 356,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/980606418"
+  ]
+}

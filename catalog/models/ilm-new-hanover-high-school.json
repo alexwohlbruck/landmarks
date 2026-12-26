@@ -1,0 +1,50 @@
+{
+  "id": "ilm-new-hanover-high-school",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "school",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Newhanoverhighschool2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Newhanoverhighschool2.jpg",
+      "author": "BJ",
+      "license": "Public domain"
+    },
+    {
+      "title": "New Hanover High School, in Cat Tales (1929 yearbook)",
+      "url": "https://archive.org/details/cattales19291929newh/page/n13/mode/1up",
+      "author": "Senior Class of New Hanover High School",
+      "license": "Public domain (published in the US in 1929)"
+    },
+    {
+      "title": "New Hanover High School, Wilmington, N. C. (Tichnor Brothers postcard)",
+      "url": "https://www.digitalcommonwealth.org/search/commonwealth:8c97nk15b",
+      "author": "Tichnor Brothers, Boston Public Library",
+      "license": "No known copyright restrictions"
+    }
+  ],
+  "file": "models/ilm-new-hanover-high-school.glb",
+  "detail": "models/ilm-new-hanover-high-school.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-new-hanover-high-school.ts"
+}

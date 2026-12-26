@@ -1,0 +1,139 @@
+{
+  "id": "ilm-battleship-north-carolina",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "other",
+  "tags": [
+    "ship",
+    "battleship",
+    "museum-ship",
+    "museum",
+    "historic",
+    "military",
+    "waterfront"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "USS North Carolina (BB-55), a battleship of 1941, a museum ship at Wilmington since 1961: a flared hull in wartime dazzle paint, three triple 16-inch turrets, the tower foremast, two funnels, and a Kingfisher floatplane under the stern crane.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "U.S.S. North Carolina (aerial)",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S.S._North_Carolina.jpg",
+      "author": "Doc Searls",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "USS North Carolina - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_North_Carolina_-_panoramio.jpg",
+      "author": "Idawriter",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "U.S.S. North Carolina - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S.S._North_Carolina_-_panoramio_(1).jpg",
+      "author": "Idawriter",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "North Carolina Battleship Memorial",
+      "url": "https://commons.wikimedia.org/wiki/File:North_Carolina_Battleship_Memorial.jpg",
+      "author": "Avelino Maestas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "USS North Carolina-27527",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_North_Carolina-27527.jpg",
+      "author": "Ken Thomas",
+      "license": "Public domain"
+    },
+    {
+      "title": "USS North Carolina Battleship, Wilmington, NC, February 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_North_Carolina_Battleship,_Wilmington,_NC,_February_2023.jpg",
+      "author": "David Wilson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "U.S.S. North Carolina Sideview",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S.S._North_Carolina_Sideview.jpg",
+      "author": "Jake Wasdin",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Wilmington - USS North Carolina - 20190626134557",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilmington_-_USS_North_Carolina_-_20190626134557.jpg",
+      "author": "Asylum7830",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Turrets on Battleship North Carolina",
+      "url": "https://commons.wikimedia.org/wiki/File:Turrets_on_Battleship_North_Carolina.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mast of Battleship North Carolina",
+      "url": "https://commons.wikimedia.org/wiki/File:Mast_of_Battleship_North_Carolina.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Smokestack of Battleship North Carolina",
+      "url": "https://commons.wikimedia.org/wiki/File:Smokestack_of_Battleship_North_Carolina.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USS North Carolina port bow, 9 Oct 1988",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_North_Carolina_port_bow,_9_Oct_1988.jpg",
+      "author": "U.S. Navy",
+      "license": "Public domain"
+    },
+    {
+      "title": "USS North Carolina port quarter, 9 Oct 1988",
+      "url": "https://commons.wikimedia.org/wiki/File:USS_North_Carolina_port_quarter,_9_Oct_1988.jpg",
+      "author": "U.S. Navy",
+      "license": "Public domain"
+    },
+    {
+      "title": "USS North Carolina (starboard quarter, 2019)",
+      "url": "https://www.flickr.com/photos/markdoliner/47684041732/",
+      "author": "Mark Doliner",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "USS North Carolina (port side, 2019)",
+      "url": "https://www.flickr.com/photos/markdoliner/47737105571/",
+      "author": "Mark Doliner",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Battleship North Carolina (2005)",
+      "url": "https://www.flickr.com/photos/rvaphotodude/1956092057/",
+      "author": "Jim",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Battleship North Carolina (2013)",
+      "url": "https://www.flickr.com/photos/friedebach/50812198332/",
+      "author": "Eric Friedebach",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/ilm-battleship-north-carolina.glb",
+  "detail": "models/ilm-battleship-north-carolina.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-battleship-north-carolina.ts"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ilm-st-pauls-lutheran-church",
+  "name": "St. Paul's Evangelical Lutheran Church",
+  "model": "ilm-st-pauls-lutheran-church",
+  "place": "wilmington-area",
+  "lng": -77.9417091,
+  "lat": 34.2362898,
+  "bearing": 353.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/746280302"
+  ]
+}
