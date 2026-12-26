@@ -1,6 +1,8 @@
 {
   "id": "clt-design-center-tower",
   "file": "models/clt-design-center-tower.glb",
+  "detail": "models/clt-design-center-tower.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/clt-design-center-tower.ts",
@@ -19,8 +21,70 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Lowe's Global Technology Center January 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Lowe%27s_Global_Technology_Center_January_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lowes Global Technology Center November 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Lowes_Global_Technology_Center_November_2021.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lowes Building Charlotte North Carolina",
+      "url": "https://commons.wikimedia.org/wiki/File:Lowes_Building_Charlotte_North_Carolina.jpg",
+      "author": "SunDawn",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lowe's Global Technology Center main entrance on Worthington Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Lowe%27s_Global_Technology_Center_main_entrance_on_Worthington_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lowe's Global Technology Center at the corner of Worthington and Hawkins Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Lowe%27s_Global_Technology_Center_at_the_corner_of_Worthington_and_Hawkins_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lowe's Global Technology Center first Floor retail along Camden Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Lowe%27s_Global_Technology_Center_first_Floor_retail_along_Camden_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Design Center at the Corner of Worthington and Camden Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Design_Center_at_the_Corner_of_Worthington_and_Camden_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "South End Rail Trail Lights on Tremont March 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:South_End_Rail_Trail_Lights_on_Tremont_March_2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthophoto 2020-2023",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2020_2023/ImageServer",
+      "author": "State of North Carolina, NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ]
 }
