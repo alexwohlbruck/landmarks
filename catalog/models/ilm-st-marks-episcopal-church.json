@@ -1,0 +1,58 @@
+{
+  "id": "ilm-st-marks-episcopal-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "episcopal",
+    "gothic-revival",
+    "historic",
+    "african-american-history"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. Mark's Episcopal Church - Wilmington, North Carolina 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Mark%27s_Episcopal_Church_-_Wilmington,_North_Carolina_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Mark's Episcopal Church - Wilmington, North Carolina 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Mark%27s_Episcopal_Church_-_Wilmington,_North_Carolina_02.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Mark's Episcopal Church - Wilmington, North Carolina 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Mark%27s_Episcopal_Church_-_Wilmington,_North_Carolina_03.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Mark's Episcopal Church - Wilmington, North Carolina 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Mark%27s_Episcopal_Church_-_Wilmington,_North_Carolina_04.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/ilm-st-marks-episcopal-church.glb",
+  "detail": "models/ilm-st-marks-episcopal-church.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-st-marks-episcopal-church.ts"
+}
