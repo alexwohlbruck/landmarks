@@ -352,6 +352,8 @@ export type Bays = {
   bandDepth?: number
   /** False leaves out the bands' undersides, high up where nobody sees them. */
   under?: boolean
+  /** Another finish for the bands, or for the piers between the outermost two. */
+  bandPart?: Part; pierPart?: Part
 }
 /**
  * A storeyed wall with every window set back in it, cheaply: one sheet of
@@ -365,11 +367,11 @@ export function bays(f: Face, wall: Part, pane: Part, o: Bays) {
   const across = { ends: false, top: true, under: true }, upright = { ends: true, top: false, under: false }
   for (let k = 0; k <= floors; k++) {
     const z = z0 + k * up, lo = Math.max(z0, z - band / 2), hi = Math.min(z1, z + band / 2)
-    if (hi > lo) f.block(wall, { ...run, z0: lo, z1: hi }, -depth, -bandDepth, { ...across, top: k < floors, under: under && k > 0 })
+    if (hi > lo) f.block(o.bandPart ?? wall, { ...run, z0: lo, z1: hi }, -depth, -bandDepth, { ...across, top: k < floors, under: under && k > 0 })
   }
   for (let i = 0; i <= n; i++) {
     const s = i / n * L
-    f.block(wall, { ...run, s0: Math.max(0, s - pier / 2), s1: Math.min(L, s + pier / 2) }, -depth, 0, upright)
+    f.block(i > 0 && i < n ? o.pierPart ?? wall : wall, { ...run, s0: Math.max(0, s - pier / 2), s1: Math.min(L, s + pier / 2) }, -depth, i > 0 && i < n && o.pierPart ? -0.06 : 0, upright)
     if (i < n) for (let j = 1; j < lights; j++) {
       const m = s + pier / 2 + (L / n - pier) * j / lights
       f.block(wall, { ...run, s0: m - bar / 2, s1: m + bar / 2 }, -depth, -barDepth, upright)
