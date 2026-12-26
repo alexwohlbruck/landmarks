@@ -1,0 +1,70 @@
+{
+  "id": "avl-vanderbilt-apartments",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "apartments",
+    "hotel",
+    "brick",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "George Vanderbilt Hotel, Haywood Street and Vanderbilt Place, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/53418577436",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville Civic Center and George Vanderbilt Hotel, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/53418738058",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville Civic Center and George Vanderbilt Hotel, Asheville, NC July 2023 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Civic_Center_and_George_Vanderbilt_Hotel,_Asheville,_NC_July_2023_-_3.jpg",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville Civic Center, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/31801731127",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville Skyline from Beaucatcher Mountain, August 2023 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Skyline_from_Beaucatcher_Mountain,_August_2023_-_1.jpg",
+      "author": "Bill McMannis",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Asheville Skyline from Beaucatcher Mountain, August 2023 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Skyline_from_Beaucatcher_Mountain,_August_2023_-_3.jpg",
+      "author": "Bill McMannis",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/avl-vanderbilt-apartments.glb",
+  "detail": "models/avl-vanderbilt-apartments.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-vanderbilt-apartments.ts"
+}

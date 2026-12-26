@@ -1,0 +1,14 @@
+{
+  "id": "avl-vanderbilt-apartments",
+  "name": "Vanderbilt Apartments",
+  "model": "avl-vanderbilt-apartments",
+  "lng": -82.555192,
+  "lat": 35.596959,
+  "bearing": -26.86,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": [
+    "way/237757126"
+  ]
+}
