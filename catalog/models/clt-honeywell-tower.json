@@ -21,6 +21,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "references": [
@@ -41,8 +47,52 @@
       "author": "City Dweller 2",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Legacy_Union_April_2023.jpg"
+    },
+    {
+      "title": "Honeywell Global Headquarters in Charlotte.jpg",
+      "author": "Quintin Soloviev",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Honeywell_Global_Headquarters_in_Charlotte.jpg"
+    },
+    {
+      "title": "Honeywell Tower along South Mint St Mid-December 2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Honeywell_Tower_along_South_Mint_St_Mid-December_2025.jpg"
+    },
+    {
+      "title": "Honeywell Tower Mid October 2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Honeywell_Tower_Mid_October_2022.jpg"
+    },
+    {
+      "title": "Legacy Union November 2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Legacy_Union_November_2022.jpg"
+    },
+    {
+      "title": "Honeywell-charlotte-hq-1.jpg",
+      "author": "Scott Ritchie",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Honeywell-charlotte-hq-1.jpg"
+    },
+    {
+      "title": "Charlotte Skyline during the morning.jpg",
+      "author": "Bruce Emmerling",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlotte_Skyline_during_the_morning.jpg"
+    },
+    {
+      "title": "FAA Digital Obstacle File, obstacles 37-116416 and 37-155978 (currency 2026-12-24)",
+      "author": "Federal Aviation Administration",
+      "license": "Public domain",
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dof/"
     }
   ],
   "file": "models/clt-honeywell-tower.glb",
-  "source": "generators/clt-honeywell-tower.ts"
+  "source": "generators/clt-honeywell-tower.ts",
+  "detail": "models/clt-honeywell-tower.detail.glb",
+  "detailZoom": 16
 }
