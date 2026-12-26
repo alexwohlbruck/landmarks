@@ -1,0 +1,83 @@
+{
+  "id": "wsnc-bowman-gray-stadium",
+  "file": "models/wsnc-bowman-gray-stadium.glb",
+  "detail": "models/wsnc-bowman-gray-stadium.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wsnc-bowman-gray-stadium.ts",
+  "type": "stadium",
+  "tags": [
+    "motorsport",
+    "nascar",
+    "football",
+    "short-track",
+    "historic"
+  ],
+  "description": "A 1938 WPA horseshoe set into a hillside round a flat quarter-mile track, NASCAR's longest-running weekly race track and the home of Winston-Salem State football.",
+  "references": [
+    {
+      "title": "BowmanGray1",
+      "url": "https://commons.wikimedia.org/wiki/File:BowmanGray1.jpg",
+      "author": "Greenstrat",
+      "license": "Public domain"
+    },
+    {
+      "title": "BowmanGray2",
+      "url": "https://commons.wikimedia.org/wiki/File:BowmanGray2.jpg",
+      "author": "Greenstrat",
+      "license": "Public domain"
+    },
+    {
+      "title": "Bowman Gray Stadium",
+      "url": "https://commons.wikimedia.org/wiki/File:Bowman_Gray_Stadium.jpg",
+      "author": "Mike Kalasnik",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bowman Gray Turn 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Bowman_Gray_Turn_4.jpg",
+      "author": "Mike Kalasnik",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bowman Gray Stadium Pre-Race Pit Area (14353768672)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bowman_Gray_Stadium_Pre-Race_Pit_Area_(14353768672).jpg",
+      "author": "Trailers of the East Coast",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bowman Gray Stadium Pre-Race Pit Area (14355349555)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bowman_Gray_Stadium_Pre-Race_Pit_Area_(14355349555).jpg",
+      "author": "Trailers of the East Coast",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "LarsonBowmanGray2025 (catch fence)",
+      "url": "https://commons.wikimedia.org/wiki/File:LarsonBowmanGray2025.png",
+      "author": "Bandit5568",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
