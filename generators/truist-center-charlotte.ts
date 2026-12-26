@@ -7,42 +7,43 @@
  * ground. Placed at bearing 48°, so the tower's faces, square to Uptown's
  * street grid, are square to this frame.
  *
- * A square tower of pale granite on the south half of the block. Each corner
- * is notched: the stone face stops short of the corner, steps back, and a
- * blue glazed bay turns the corner inside the notch. The step grows going
- * up, so the faces widen slightly towards the top. Silver wings flare from
- * the notches' heads and feet. Above the notch heads the middle of each face
- * carries on as a stone block ending in a tall pointed gable; around and
- * behind the four gables a steep hip roof of pale ribbed glass climbs to a
- * flat square with a small lantern. Podiums with a crenellated top fill the
- * rest of the block north and south.
+ * A square tower of brown granite on the south half of the block. The middle of
+ * each face rises to a flat parapet with small capped piers, over tall windows
+ * with pointed tracery; a lower shoulder stands at each end. Between the faces
+ * a glazed bay turns each corner, leaning out as it rises, under a silver cap
+ * drawn out to a point. Behind the parapets a folded metal and glass roof peaks
+ * at the middle of each side and falls in a fan of fins to every corner cap.
+ * Podiums with a crenellated top fill the rest of the block north and south.
  *
  * What makes it recognisable, each drawn as plain geometry:
- * - the four tall stone gables and the ribbed glass hip roof behind them;
- * - the blue glazed corner notches, flared at both ends;
- * - bold granite piers running the full height of each face and on into the
- *   gable, with blue glass between them: on each 32 m face two narrow outer
- *   bays and three wide inner ones, each wide bay split by a minor pier
- *   (Ken Lund's photo from Tryon St, counted on the upper floors);
- * - the podiums' crenellated parapet of pier caps (John Ashley's photo).
+ * - the ribbed roof folding down to the corners between four flat-topped blocks;
+ * - the four flared, pointed caps on the leaning glass corners;
+ * - granite piers running the full height of each face, with 2, 3, 4, 3 and 2
+ *   lights between them (grouped in the low model);
+ * - the signs hung in front of the parapets.
  *
- * Sources and trust:
- * - Footprint and peak: OSM's outline (way/131139746, height 200 m;
- *   published 659 ft, 201 m, 47 floors). OSM's building:parts carry no
- *   heights.
- * - Measured (lidar, Mecklenburg 2016, USGS 3DEP NC Phase 4, 1 m): the
- *   tower's plan (48 m square at the top, centred 17-18 m south of the
- *   anchor), the notch heads (168-174 m), the face tops (184-188 m) and the
- *   peak (200-201 m); the podiums, 54-59 m. The north podium was 48 m and
- *   the south-east one 42 m on main; both are raised to the lidar here.
- * - Estimated: the gable's pitch (kept from the approved model; lidar shows
- *   the face tops flat at 184-188 m because the gable is a thin screen), the
- *   bay widths (photo counts scaled to the 32 m face), the three-floor panel
- *   grouping (an abstraction of the real one-floor spandrels), the notch
- *   wings' size, the entrance bay's size (OSM entrance node on the west face).
- * - Earlier versions of this model were shaped against Google's 3D renders.
- *   That geometry is unchanged in silhouette; every dimension above is now
- *   checked against lidar and licensed photos instead.
+ * Evidence:
+ * - Footprint: OSM's outline (way/131139746, height 200 m; published 659 ft,
+ *   201 m, 47 floors). OSM's building:parts carry no heights.
+ * - Lidar (Mecklenburg 2016, USGS 3DEP NC Phase 4, 0.5 m), turned into the
+ *   tower's frame and folded over its four alike sides: centre 18.75 m south
+ *   of the anchor; faces 24.2 to 25.8 m out; parapets 186 to 188 m; shoulders
+ *   173 to 174 m; corner bays 168 to 170 m; the roof's top edge 198 m at mid
+ *   side and 195 m at the corners; the ridges inside it 201 m where they cross;
+ *   podiums 54 to 59 m.
+ * - A joint fit of three cameras to that crown ("CLT Truistsignstory 302.jpg"
+ *   from the east, "Truist Center Sign.jpg" from the north-west, "Truist Center
+ *   Innovation Center November 2022.jpg" from the north-east; 1.1 to 1.6 px
+ *   rms): blocks 22.2 +- 0.3 m wide, faces 31.9 +- 0.3 m, caps' points 25.4 +-
+ *   0.2 m out, storeys 4.2 m, the glass corners leaning 3 cm per metre.
+ * - Before December 2026 the model had four pointed gables and near-white
+ *   stone, and its granite, not its glass, leaned out. No photo shows any of it.
+ * - Estimated: the caps' thickness, the fins' depth, the roof's sunken courts
+ *   (their depth is from lidar, their walls are plain), the entrance bay's size
+ *   (OSM entrance node on the west face). The podiums' own glazed corners, with
+ *   smaller caps of the same kind, are not drawn.
+ * - The stone is the brown of the overcast photos, pulled to the palette's
+ *   lightness; in full sun it looks beige.
  *
  * Photos (Wikimedia Commons): "Hearst Tower, Charlotte, North Carolina" (Ken
  * Lund, CC BY-SA 2.0); "Charlotte hearst tower" (patriarca12, CC BY 2.5);
@@ -54,7 +55,7 @@
  * SIGNS (December 2026 rework; lettered as the exception STYLE.md allows for
  * famous signs, at the owner's request). Four stand on the parapet since late
  * 2020: TRUIST towards Tryon and College Streets, the monogram on the other
- * two sides. White letters on tan panels as wide as the crown block, lit white.
+ * two sides. White letters on tan boxes, here in the granite's colour, lit white.
  * - Letterforms: "Truist Financial logo.svg" (public domain, Wikimedia Commons).
  * - Photos (Wikimedia Commons, City Dweller 2, CC BY-SA 4.0): "CLT
  *   Truistsignstory 302.jpg" and "Truist Center Sign.jpg" by day; "Truist Center
@@ -62,17 +63,18 @@
  *   Center December 2022.jpg" and "Truist Center Lights Mid April 2022.jpg" at
  *   night; "Truist Center Innovation Center November 2022.jpg" for the glass
  *   room. Flickr 54988952960 (David Becher, CC BY-SA 4.0) and 55177709135
- *   (xiquinho, CC BY 4.0), both December 2025. No open photo reads the College
- *   Street sign; its panel shows from behind in "CLT Truistsignstory 302.jpg".
- * - Size: from their share of the 25 m crown block: TRUIST 24.6 m, monogram 9 m.
- * - The real face ends in a flat parapet under the signs. The approved gables
- *   stay and rise behind them.
+ *   (xiquinho, CC BY 4.0), both December 2025; Flickr 54988664166 (David
+ *   Becher, CC BY-SA 4.0) for the corner caps. "CLT Truistsignstory 302.jpg"
+ *   reads the College Street sign, with the back of the Tryon Street one.
+ * - Size, from the camera fit: TRUIST 22.7 +- 0.3 m wide with letters 4.2 m
+ *   high, their feet at 183.0 +- 0.3 m; the monogram 7.4 +- 0.1 m square,
+ *   centred at 186.5 +- 0.3 m. Both hang 1.6 m in front of the granite.
  * - Lines of light run up the glazed corners and round their heads. They change
  *   colour (purple in 2022, red in December 2025) and are drawn in the signs'
  *   white. The glass room on the north podium, with a flat roof edge where the
  *   crenellations were, is sized by eye from the two photos that show it.
  * Windows hidden between the tower and its podiums are gone, to pay for the
- * signs; frames and flat roofs share the granite and the crown's pale finish.
+ * signs; flat roofs share the crown's finish.
  * The detail model has its windows floor by floor.
  */
 import { Part, writeGlb, type V3 } from './mesh'
@@ -132,14 +134,12 @@ const MONOGRAM = [
 ].join('')
 
 function build(detail: boolean) {
-  // Parts. Stone is the granite; trim the brighter frames, tracery, ribs and
-  // the silver wings; windows the blue glass of the faces, notch the deeper
-  // blue of the corner bays; roof the crown's pale glass; deck the flat roofs.
-  const stone = new Part(), panels = new Part(), windows = new Part(), notch = new Part()
+  // Parts. Stone is the granite; metal the silver caps,
+  // fins, posts and frames; windows the blue glass of the faces, notch the deeper
+  // blue of the corner bays; roof the folded roof and the flat ones.
+  const stone = new Part(), metal = new Part(), windows = new Part(), notch = new Part()
   const roof = new Part(), sign = new Part()
-  // The flat roofs share the crown's pale finish and the frames the granite's,
-  // to leave two materials for the signs.
-  const deck = roof, trim = stone
+  const LEAN = .031 // how far the glazed corners lean out, metres per metre of height
 
   // ---------- helpers ----------
 
@@ -201,11 +201,6 @@ function build(detail: boolean) {
   function panel(part: Part, F: Face, s0: number, s1: number, z0: number, z1: number) {
     part.quad(P(F, s0, z0, PROUD), P(F, s1, z0, PROUD), P(F, s1, z1, PROUD), P(F, s0, z1, PROUD))
   }
-  /** A granite pier standing `t` proud of the face, from z0 to z1. */
-  function pier(F: Face, s0: number, s1: number, z0: number, z1: number, t = PIER_T, part = stone) {
-    raised(part, [P(F, s0, z0), P(F, s1, z0), P(F, s1, z1), P(F, s0, z1)], F.n, t, 0)
-  }
-
   // Storeys are grouped three to a panel (STYLE.md, Windows): blue glass
   // between the piers, granite spandrels between groups. Groups count from
   // the ground, so they line up on every face.
@@ -213,265 +208,245 @@ function build(detail: boolean) {
   const groups = (z0: number, z1: number): [number, number][] => {
     const out: [number, number][] = []
     for (let g = Math.floor(z0 / GROUP); g * GROUP < z1; g++) {
-      const lo = Math.max(g * GROUP + SPANDREL / 2, z0 + .8), hi = Math.min((g + 1) * GROUP - SPANDREL / 2, z1 - .8)
-      if (hi - lo >= (detail ? 1.8 : 3)) out.push([lo, hi])
+      const lo = Math.max(g * GROUP + SPANDREL / 2, z0 + .3), hi = Math.min((g + 1) * GROUP - SPANDREL / 2, z1 - .3)
+      if (hi - lo >= 1.8) out.push([lo, hi])
     }
     return out
   }
 
-  /**
-   * The bay layout of a 32 m tower face, s from the centre line. Major piers
-   * at ±3.9 and ±11.7 stand proud; between them the glass bays, each wide one
-   * split in two by a minor pier left flush (the wall shows through).
-   */
-  const PIER_W = 1.8, PIER_T = .6, MINOR = .9
-  const MAJORS = [-11.7, -3.9, 3.9, 11.7]
-  const BAYS: [number, number][] = [
-    [-15.4, -12.6], // outer
-    [-10.6, -8.45], [-7.15, -5.0],
-    [-2.8, -.65], [.65, 2.8],
-    [5.0, 7.15], [8.45, 10.6],
-    [12.6, 15.4],
-  ]
-  function towerFace(F: Face, z0: number, z1: number, keep = (s0: number, s1: number) => true) {
-    for (const [lo, hi] of groups(z0, z1)) for (const [s0, s1] of BAYS) if (keep(s0, s1)) panel(windows, F, s0, s1, lo, hi)
-  }
-
   // ---------- the tower ----------
-  const TY = -17           // tower centre, south of the anchor
-  const A = 16.5           // half-width of each face's stone
-  const G = 7              // a notch's glazing, seen square on
-  const D0 = 0.9, D1 = 3.9 // the notch's step back at its foot and head: the flare
-  const Z_NOTCH0 = 58      // notches start above the base, just clear of the podiums (photo)
-  const Z_HOOD = 165       // notch heads; the crown starts
-  const PEAK = 200
+  // All four sides are alike. On a side, u runs along the wall to the
+  // reader's right and w is the distance out from the tower's centre.
+  const TY = -18.75 // tower centre, south of the anchor (lidar)
   const T = (p: XY): XY => [p[0], p[1] + TY]
   const C = T([0, 0])
-  const CH = .5 // chamfer on the convex stone edges
+  const at3 = (s: number, u: number, w: number, z: number): V => [...T(rot([u, -w], s)), z] as V
+  const dir = (s: number, u: number, w: number, z = 0): V => unit([...rot([u, -w], s), z] as V)
+  /** A wall between two points of a side's plan, facing the reader when it runs to their right. */
+  const run = (part: Part, s: number, a: XY, b: XY, z0: number, z1: number) =>
+    part.quad(at3(s, a[0], a[1], z0), at3(s, b[0], b[1], z0), at3(s, b[0], b[1], z1), at3(s, a[0], a[1], z1))
 
-  /**
-   * The south-east corner's run of the plan at step `d`: the stone face's
-   * chamfered end, the step back, the two panes of the glazed notch, the step
-   * out and the next face's chamfered end.
-   */
-  const corner = (d: number): XY[] => {
-    const h = A + G + d
-    return [[A - CH, -h], [A, -h + CH], [A, -h + d], [h - d, -h + d], [h - d, -A], [h - CH, -A], [h, -A + CH]]
-  }
-  const shaftWall = (part: Part, a0: XY, b0: XY, a1: XY, b1: XY) =>
-    part.quad(at(a0, Z_NOTCH0), at(b0, Z_NOTCH0), at(b1, Z_HOOD), at(a1, Z_HOOD))
-  /** A pane of the notch glazing, with a pale floor line every group. */
-  function notchPane(a0: XY, b0: XY, a1: XY, b1: XY) {
-    notch.quad(at(a0, Z_NOTCH0), at(b0, Z_NOTCH0), at(b1, Z_HOOD), at(a1, Z_HOOD))
-    const len = Math.hypot(b0[0] - a0[0], b0[1] - a0[1])
-    const F = face(L(a0, b0, .5), L(a1, b1, .5), Z_NOTCH0, Z_HOOD, [(b0[0] - a0[0]) / len, (b0[1] - a0[1]) / len])
-    for (let g = Math.ceil(Z_NOTCH0 / GROUP); g * GROUP < Z_HOOD - 2; g++) panel(trim, F, -len / 2, len / 2, g * GROUP - (detail ? .3 : .4), g * GROUP + (detail ? .3 : .4))
+  // The granite: a centre bay, two bays beside it and a lower shoulder bay at
+  // each end, stepping back 0.5 m each time (the real wall bows by as much),
+  // with a pier over every step.
+  const SHOULDER = 16, BLOCK = 11.2
+  const W_MID = 25.2, W_SIDE = 24.7, W_END = 24.2, PROUD_PIER = .55
+  const Z_FOOT = 58       // the glazed corners stand on the podiums
+  const Z_CORNER = 168.5  // and end here, under the pointed caps
+  const Z_SHOULDER = 173, Z_BLOCK = 186, Z_MID = 187.3, Z_DECK = 184.3
+  const PIERS: [number, number, number, number, number][] = [ // u0, u1, back, front, top
+    [2.8, 4.9, W_SIDE, W_MID + PROUD_PIER, 187.4],
+    [9.15, BLOCK, W_END, W_SIDE + PROUD_PIER, 186.4],
+    [14.1, SHOULDER, W_END, W_END + PROUD_PIER, 173.6],
+  ]
+  /** The bays, right of the centre line: extent, wall plane, real and grouped lights, and the tall top light. */
+  const SIDE_BAYS = [
+    { u0: -2.8, u1: 2.8, w: W_MID, n: detail ? 4 : 2, top: [171.3, 183.4] },
+    { u0: 4.9, u1: 9.15, w: W_SIDE, n: detail ? 3 : 2, top: [171.3, 183.4] },
+    { u0: BLOCK, u1: 14.1, w: W_END, n: detail ? 2 : 1, top: [158.8, 170.4] },
+  ]
+
+  /** A granite pier with bevelled edges, and its pale cap. */
+  function pier(s: number, u0: number, u1: number, back: number, front: number, z0: number, z1: number) {
+    const B = .45, plan: XY[] = [[u0, back], [u0, front - B], [u0 + B, front], [u1 - B, front], [u1, front - B], [u1, back]]
+    for (let i = 0; i < 5; i++) run(stone, s, plan[i], plan[i + 1], z0, z1)
+    // where it stands above the parapet, its back shows
+    run(stone, s, [u1, back], [u0, back], z1 > Z_BLOCK ? Z_BLOCK : Z_SHOULDER, z1)
+    // the cap: a block a little wider than the pier, reaching back over the parapet
+    const O = .15, H = 1, a = u0 - O, b = u1 + O, f = front + O, k = back - 1.2
+    const c: XY[] = [[a, k], [a, f], [b, f], [b, k]]
+    c.forEach((p, i) => run(metal, s, p, c[(i + 1) % 4], z1, z1 + H))
+    metal.quad(at3(s, a, f, z1 + H), at3(s, b, f, z1 + H), at3(s, b, k, z1 + H), at3(s, a, k, z1 + H))
+    if (detail) metal.quad(at3(s, a, k, z1), at3(s, b, k, z1), at3(s, b, f, z1), at3(s, a, f, z1))
   }
 
-  // base: the full square with chamfered corners, up to the notch feet. The
-  // face bays carry on down; the corner zones, under the notches, are blue
-  // glass like the notches themselves (as in the photos from Tryon St).
-  const H0 = A + G + D0
-  {
-    const ring: XY[] = []
-    for (let s = 0; s < 4; s++) {
-      const r = (p: XY) => T(rot(p, s))
-      const a = r([-H0 + CH, -H0]), b = r([H0 - CH, -H0]), c = r([H0, -H0 + CH])
-      wall(stone, a, b, 0, Z_NOTCH0)
-      wall(stone, b, c, 0, Z_NOTCH0)
-      ring.push(a, b)
-      const F = face(r([0, -H0]), r([0, -H0]), 0, Z_NOTCH0, rot([1, 0], s))
-      // The main entrance is on the west face (OSM's entrance node): a tall
-      // glazed bay in a granite frame under a pale canopy.
-      const west = s === 3, DOOR = 5.2, DOOR_H = 13.4
-      // The podiums stand 2.6 m off the north and south faces and hide them up to their roofs.
-      const seen = groups(0, Z_NOTCH0).filter(([, hi]) => s % 2 === 1 || hi > 54)
-      for (const [lo, hi] of seen) for (const [s0, s1] of BAYS)
-        if (!(west && lo < DOOR_H && s1 > -DOOR - 1.5 && s0 < DOOR + 1.5)) panel(windows, F, s0, s1, lo, hi)
-      for (const sg of [-1, 1]) {
-        for (const [lo, hi] of seen) {
-          if (west && lo < DOOR_H) continue
-          for (const k of [0, 1]) panel(notch, F, sg * (17.4 + k * 3.4), sg * (19.9 + k * 3.4), lo, hi)
-        }
-        for (const m of MAJORS) pier(F, m - PIER_W / 2, m + PIER_W / 2, 0, Z_NOTCH0)
-        pier(F, sg * 16.3 - .9, sg * 16.3 + .9, 0, Z_NOTCH0)
-      }
-      if (west) {
-        panel(windows, F, -DOOR, DOOR, 0, DOOR_H)
-        raised(trim, [P(F, -DOOR - 1.4, DOOR_H), P(F, DOOR + 1.4, DOOR_H), P(F, DOOR + 1.4, DOOR_H + 1.6), P(F, -DOOR - 1.4, DOOR_H + 1.6)], F.n, 2.2)
-      }
-    }
-    cap(deck, ring, Z_NOTCH0, C)
-  }
-  // shaft: stone faces with their piers and bays, the notches' stepped
-  // returns, their glazed corners
-  const h0 = A + G + D0, h1 = A + G + D1
-  const shaftFaces: Face[] = []
+  const DOOR = 4.8, DOOR_H = 13.4
   for (let s = 0; s < 4; s++) {
-    const r = (p: XY) => T(rot(p, s))
-    const lo = corner(D0).map(r), hi = corner(D1).map(r)
-    stone.quad(at(r([-A + CH, -h0]), Z_NOTCH0), at(r([A - CH, -h0]), Z_NOTCH0), at(r([A - CH, -h1]), Z_HOOD), at(r([-A + CH, -h1]), Z_HOOD))
-    const F = face(r([0, -h0]), r([0, -h1]), Z_NOTCH0, Z_HOOD, rot([1, 0], s))
-    shaftFaces.push(F)
-    towerFace(F, Z_NOTCH0, Z_HOOD)
-    // the outer majors and the face's end piers stop at the hood; the inner
-    // ones carry on up the crown block (below)
-    for (const m of [-11.7, 11.7]) pier(F, m - PIER_W / 2, m + PIER_W / 2, Z_NOTCH0, Z_HOOD)
-    for (const m of [-3.9, 3.9]) pier(F, m - PIER_W / 2, m + PIER_W / 2, Z_NOTCH0, Z_HOOD)
-    for (const sg of [-1, 1]) pier(F, sg * 15.9 - .5, sg * 15.9 + .5, Z_NOTCH0, Z_HOOD, .35)
-    shaftWall(stone, lo[0], lo[1], hi[0], hi[1])
-    shaftWall(stone, lo[1], lo[2], hi[1], hi[2])
-    notchPane(lo[2], lo[3], hi[2], hi[3])
-    notchPane(lo[3], lo[4], hi[3], hi[4])
-    shaftWall(stone, lo[4], lo[5], hi[4], hi[5])
-    shaftWall(stone, lo[5], lo[6], hi[5], hi[6])
-    // the notch head, closed over at the hood
-    cap(deck, [hi[2], hi[3], hi[4], r([A, -A])], Z_HOOD, r([A, -A]))
+    const west = s === 3
+    const plane = (w: number) => { const c = T(rot([0, -w], s)); return face(c, c, 0, 200, rot([1, 0], s)) }
+    // the stepped wall; each step is under a pier
+    for (const g of [-1, 1]) {
+      const seg = (u0: number, u1: number, w: number, z0: number, z1: number) =>
+        g > 0 ? run(stone, s, [u0, w], [u1, w], z0, z1) : run(stone, s, [-u1, w], [-u0, w], z0, z1)
+      seg(0, 3.85, W_MID, 0, Z_MID)
+      seg(3.85, 10.1, W_SIDE, 0, Z_BLOCK)
+      seg(10.1, SHOULDER, W_END, 0, Z_SHOULDER)
+      for (const [u0, u1, back, front, top] of PIERS) g > 0 ? pier(s, u0, u1, back, front, 0, top) : pier(s, -u1, -u0, back, front, 0, top)
+      // the walls that turn the shoulder's and the block's ends, back into the roof
+      const end = (u: number, w0: number, w1: number, z0: number, z1: number) =>
+        g > 0 ? run(stone, s, [u, w0], [u, w1], z0, z1) : run(stone, s, [-u, w1], [-u, w0], z0, z1)
+      end(SHOULDER, W_END, 18, Z_FOOT - 1, Z_SHOULDER)
+      end(BLOCK, W_SIDE, 15, Z_SHOULDER - 2, Z_BLOCK - 1)
+      // two storeys of windows look out over the shoulder
+      for (const [lo, hi] of [[176.4, 179.2], [180.3, 183.3]]) for (let k = 0; k < (detail ? 3 : 2); k++) {
+        const d = detail ? .95 : 1.5, w0 = 23.9 - k * (detail ? 1.45 : 2.1), u = g * (BLOCK + PROUD)
+        const a: XY = [u, w0], b: XY = [u, w0 - d]
+        run(windows, s, g > 0 ? a : b, g > 0 ? b : a, lo, hi)
+      }
+      // parapets: their backs, and the flat roofs behind
+      const flat = (part: Part, u0: number, u1: number, w0: number, w1: number, z: number) => {
+        const [a, b] = g > 0 ? [u0, u1] : [-u1, -u0]
+        part.quad(at3(s, a, w1, z), at3(s, b, w1, z), at3(s, b, w0, z), at3(s, a, w0, z))
+      }
+      const back = (u0: number, u1: number, w: number, z0: number, z1: number) =>
+        g > 0 ? run(stone, s, [u1, w], [u0, w], z0, z1) : run(stone, s, [-u0, w], [-u1, w], z0, z1)
+      flat(roof, 0, BLOCK - .7, 15, W_SIDE - .8, Z_DECK)
+      flat(stone, 0, 3.85, W_SIDE - .8, W_MID, Z_MID); back(0, 3.85, W_SIDE - .8, Z_DECK, Z_MID)
+      flat(stone, 3.85, BLOCK, W_SIDE - .8, W_SIDE, Z_BLOCK); back(3.85, BLOCK - .7, W_SIDE - .8, Z_DECK, Z_BLOCK)
+      if (g > 0) run(stone, s, [3.85, W_MID], [3.85, W_SIDE - .8], Z_BLOCK, Z_MID)
+      else run(stone, s, [-3.85, W_SIDE - .8], [-3.85, W_MID], Z_BLOCK, Z_MID)
+      // the block's side parapet, a metre lower than its front
+      flat(stone, BLOCK - .7, BLOCK, 15, W_SIDE - .8, Z_BLOCK - 1)
+      if (g > 0) { run(stone, s, [BLOCK - .7, 15], [BLOCK - .7, W_SIDE - .8], Z_DECK, Z_BLOCK - 1); run(stone, s, [BLOCK, W_SIDE], [BLOCK, W_SIDE - .8], Z_BLOCK - 1, Z_BLOCK) }
+      else { run(stone, s, [-BLOCK + .7, W_SIDE - .8], [-BLOCK + .7, 15], Z_DECK, Z_BLOCK - 1); run(stone, s, [-BLOCK, W_SIDE - .8], [-BLOCK, W_SIDE], Z_BLOCK - 1, Z_BLOCK) }
+      run(stone, s, g > 0 ? [BLOCK, W_SIDE - .8] : [-BLOCK + .7, W_SIDE - .8], g > 0 ? [BLOCK - .7, W_SIDE - .8] : [-BLOCK, W_SIDE - .8], Z_BLOCK - 1, Z_BLOCK)
+      flat(roof, BLOCK, SHOULDER, 18, W_END, Z_SHOULDER)
+      // small pins along the parapets
+      if (detail) for (const [u, w, z] of [[1, W_MID, Z_MID], [6.3, W_SIDE, Z_BLOCK], [7.75, W_SIDE, Z_BLOCK], [12.65, W_END, Z_SHOULDER]]) {
+        const p: XY[] = [[g * u - .25, w - .5], [g * u - .25, w + .1], [g * u + .25, w + .1], [g * u + .25, w - .5]]
+        p.forEach((q, i) => run(metal, s, q, p[(i + 1) % 4], z - 1.2, z + .7))
+        metal.quad(at3(s, ...p[1], z + .7), at3(s, ...p[2], z + .7), at3(s, ...p[3], z + .7), at3(s, ...p[0], z + .7))
+      }
+    }
+    // windows, and the tall top lights with their pointed tracery
+    for (const g of [-1, 1]) for (const [i, bay] of SIDE_BAYS.entries()) {
+      if (i === 0 && g < 0) continue
+      const F = plane(bay.w), [u0, u1] = g > 0 ? [bay.u0, bay.u1] : [-bay.u1, -bay.u0]
+      const gap = detail ? .35 : .55, light = (u1 - u0 - .2 - gap * (bay.n - 1)) / bay.n
+      const row = (lo: number, hi: number) => {
+        for (let k = 0; k < bay.n; k++) panel(windows, F, u0 + .1 + k * (light + gap), u0 + .1 + k * (light + gap) + light, lo, hi)
+      }
+      // The podiums stand close to the north-east and south-west faces and hide them up to their roofs.
+      for (const [lo, hi] of groups(0, bay.top[0] - .7)) {
+        if (s % 2 === 0 && hi < 54) continue
+        if (west && i < 2 && lo < DOOR_H) { if (i === 1 && hi - DOOR_H - 2.2 > 2) row(DOOR_H + 2.2, hi); if (i === 0 && hi - DOOR_H - 2.2 > 2) row(DOOR_H + 2.2, hi); continue }
+        row(lo, hi)
+      }
+      const [z0, z1] = bay.top, m = (u0 + u1) / 2
+      row(z0, z1)
+      const spread = i === 0 ? .7 : 0, spring = z1 - (i === 0 ? 6.4 : 5)
+      for (const h of [-1, 1]) {
+        const a = h < 0 ? u0 : u1, b = m + h * spread
+        if (detail) rib(stone, P(F, a, spring), P(F, b, z1), F.n, .4, .4)
+        else { // a flat strip from afar
+          const q = [P(F, a, spring - .8, .12), P(F, a, spring + .8, .12), P(F, b + h * .25, z1, .12), P(F, b - h * .25, z1, .12)]
+          triFacing(stone, q[0], q[1], q[2], F.n); triFacing(stone, q[0], q[2], q[3], F.n)
+        }
+      }
+    }
+    if (west) {
+      // The main entrance (OSM's entrance node): a tall glazed bay in a granite frame under a canopy.
+      const F = plane(W_MID)
+      panel(windows, F, -DOOR, DOOR, 0, DOOR_H)
+      raised(metal, [P(F, -DOOR - 1.4, DOOR_H), P(F, DOOR + 1.4, DOOR_H), P(F, DOOR + 1.4, DOOR_H + 1.6), P(F, -DOOR - 1.4, DOOR_H + 1.6)], F.n, 2.2)
+    }
+
+    // The corner to the right of this side. Up to the podium roofs it is a
+    // plain corner with glazed bays; above, a glass bay that leans out going
+    // up, from 3.5 m behind the granite to flush with it.
+    const H0 = W_END, corner0: XY[] = [[SHOULDER, H0], [H0 - .5, H0]]
+    run(stone, s, corner0[0], corner0[1], 0, Z_FOOT)
+    run(stone, s, [H0 - .5, H0], [H0, H0 - .5], 0, Z_FOOT)
+    run(stone, s, [H0, H0 - .5], [H0, SHOULDER], 0, Z_FOOT)
+    cap(roof, [T(rot([SHOULDER, -H0], s)), T(rot([H0 - .5, -H0], s)), T(rot([H0, -H0 + .5], s)), T(rot([H0, -SHOULDER], s))], Z_FOOT, T(rot([SHOULDER, -SHOULDER], s)))
+    const F0 = plane(H0)
+    for (const [lo, hi] of groups(0, Z_FOOT)) for (const k of [0, 1]) for (const g of [0, 1]) {
+      // this side's right end and the next side's left end, less what a podium hides
+      if ((s + g) % 2 === 0 && hi < 54) continue
+      const a = 17 + k * 3.4, b = a + 2.6
+      if (!g) panel(notch, F0, a, b, lo, hi)
+      else { const c = T(rot([H0, 0], s)); panel(notch, face(c, c, 0, 200, rot([0, 1], s)), -b, -a, lo, hi) }
+    }
+    const lean = (z: number) => 24 - LEAN * (166.6 - z), g0 = lean(Z_FOOT), g1 = lean(Z_CORNER), IN = SHOULDER - .1
+    for (const flip of [false, true]) {
+      const q = (u: number, w: number, z: number) => flip ? at3(s, w, u, z) : at3(s, u, w, z)
+      const out = flip ? dir(s, 1, 0) : dir(s, 0, 1)
+      const quad = (part: Part, a: V, b: V, c: V, d: V) => { triFacing(part, a, b, c, out); triFacing(part, a, c, d, out) }
+      quad(notch, q(IN, g0, Z_FOOT), q(g0, g0, Z_FOOT), q(g1, g1, Z_CORNER), q(IN, g1, Z_CORNER))
+      // floor lines, and the silver post up the corner
+      for (let g = Math.ceil(Z_FOOT / GROUP); g * GROUP < Z_CORNER - 4; g++) {
+        const z = g * GROUP, h = detail ? .4 : .5, a = lean(z - h) + PROUD, b = lean(z + h) + PROUD
+        quad(stone, q(IN, a, z - h), q(a, a, z - h), q(b, b, z + h), q(IN, b, z + h))
+      }
+      const PW = 1, a = g0 + .12, b = g1 + .12
+      quad(metal, q(a - PW, a, Z_FOOT), q(a, a, Z_FOOT), q(b, b, Z_CORNER - 2), q(b - PW, b, Z_CORNER - 2))
+      // The cap: a silver band whose top edge turns up into a point thrown out from the corner.
+      const A = q(IN, g1, 166.4), B = q(24.05, 24.05, 165.4), tip = q(25.4, 25.4, 170.9), K = q(22, 24.5, Z_CORNER), D = q(IN, 24.5, Z_CORNER)
+      triFacing(metal, A, B, K, out); triFacing(metal, B, tip, K, out); triFacing(metal, A, K, D, out)
+    }
+    const top = (u: number, w: number) => at3(s, u, w, Z_CORNER)
+    for (const [a, b] of [[[SHOULDER - .1, 24.5], [22, 24.5]], [[22, 24.5], [24.5, 22]], [[24.5, 22], [24.5, SHOULDER - .1]]] as [XY, XY][])
+      triFacing(roof, top(15.9, 15.9), top(...a), top(...b), [0, 0, 1])
+    triFacing(metal, top(22, 24.5), at3(s, 25.4, 25.4, 170.9), top(24.5, 22), dir(s, -1, -1, 1))
   }
 
-  // ---------- the crown ----------
-  // The middle of each face rises past the hood as a stone block eight metres
-  // deep that ends in a tall pointed gable: a bright stone frame round blue
-  // glass, the inner piers rising into it and a pointed arch in its middle
-  // bay. Around and behind the gables a hip roof of pale glass, pleated with
-  // pale ribs, climbs from the notch heads to a 28 m square and a small
-  // lantern. Silver wings flare from the notch heads and feet.
-  const BLOCK_A = 12.6, BLOCK_DEPTH = 8
-  const Z_EAVE = 183, Z_APEX = 196   // the gable's springing and apex
-  const SCREEN = 1
-  const Z_ROOF = 196, ROOF_TOP = 14, LANTERN = 6
-  const FRAME = 1.9
-
-  /** A silver wing: a square foot flaring out and up to a point, leaning to (dx, dy). */
-  function wing(r3: (x: number, y: number, z: number) => V, c1: XY, z: number, rise: number, reach: number) {
-    const sq: XY[] = [[c1[0] - .9, c1[1] - .9], [c1[0] + .9, c1[1] - .9], [c1[0] + .9, c1[1] + .9], [c1[0] - .9, c1[1] + .9]]
-    const apex = r3(c1[0] + reach, c1[1] - reach, z + rise)
-    const ring = sq.map((p) => r3(p[0], p[1], z - .3))
-    const mid = r3(c1[0], c1[1], z)
-    ring.forEach((a, i) => {
-      const b = ring[(i + 1) % 4], e = add(add(a, b, .5), mid, -1)
-      triFacing(trim, a, b, apex, unit([e[0], e[1], .4]))
-    })
-  }
-
-  {
-    const h = h1
-    const slope = (Z_APEX - Z_EAVE) / BLOCK_A
-    const zf = Z_EAVE + slope * CH // the gable's foot, over the chamfers
-    const half = BLOCK_A - CH, rise = Z_APEX - zf
-    const cosA = half / Math.hypot(half, rise)
-    /** The gable's inner edge (under the frame) at s. */
-    const zIn = (s: number) => zf + rise * (1 - Math.abs(s) / half) - FRAME / cosA
-    for (let s = 0; s < 4; s++) {
-      const r = (p: XY) => T(rot(p, s))
-      const r3 = (x: number, y: number, z: number): V => [...r([x, y]), z] as V
-      const out: V = [...rot([0, -1], s), 0] as V
-      const yb = -h + BLOCK_DEPTH
-      // the block: chamfered front corners, walls to the eave, a gabled top
-      const fl = r([-BLOCK_A + CH, -h]), fr = r([BLOCK_A - CH, -h])
-      const cl = r([-BLOCK_A, -h + CH]), cr = r([BLOCK_A, -h + CH])
-      const bl = r([-BLOCK_A, yb]), br = r([BLOCK_A, yb])
-      stone.quad(at(fl, Z_HOOD), at(fr, Z_HOOD), at(fr, zf), at(fl, zf))
-      stone.quad(at(fr, Z_HOOD), at(cr, Z_HOOD), at(cr, Z_EAVE), at(fr, zf))
-      stone.quad(at(cl, Z_HOOD), at(fl, Z_HOOD), at(fl, zf), at(cl, Z_EAVE))
-      wall(stone, cr, br, Z_HOOD, Z_EAVE)
-      wall(stone, bl, cl, Z_HOOD, Z_EAVE)
-      wall(stone, br, bl, Z_HOOD, Z_EAVE)
-      stone.quad(at(fl, Z_EAVE), at(fr, Z_EAVE), at(br, Z_EAVE), at(bl, Z_EAVE))
-      stone.tri(at(fr, Z_EAVE), at(cr, Z_EAVE), at(br, Z_EAVE))
-      stone.tri(at(fl, Z_EAVE), at(bl, Z_EAVE), at(cl, Z_EAVE))
-      // the block's face: the same bays as the shaft, up to the gable's foot
-      const F = face(r([0, -h]), r([0, -h]), Z_HOOD, PEAK, rot([1, 0], s))
-      towerFace(F, Z_HOOD, zf, (s0, s1) => Math.abs(s0) < half && Math.abs(s1) < half)
-      // The gable is a screen a metre thick standing on the block's front,
-      // free of the roof behind it: a solid triangular prism.
-      const ridgeF = r3(0, -h, Z_APEX), ridgeB = r3(0, -h + SCREEN, Z_APEX)
-      for (const sg of [-1, 1]) {
-        const fF = r3(sg * half, -h, zf), fB = r3(sg * half, -h + SCREEN, zf)
-        const hint = add([0, 0, 1], [...rot([sg, 0], s), 0] as V, slope)
-        triFacing(stone, fF, ridgeF, ridgeB, hint)
-        triFacing(stone, fF, ridgeB, fB, hint)
+  // ---------- the roof ----------
+  // Metal and glass, folded: each side's top edge peaks at its middle and
+  // sinks to the corners, and from there the roof falls to the corner bays,
+  // steeply behind the granite block and less so along the corner. Fins run
+  // down each half from the corner fold and the top edge, all parallel.
+  // Inside the top edge are four sunken courts between two crossing ridges.
+  const M: V = [0, 13.8, 198.2], K: V = [12.8, 12.8, 195], J: V = [0, 16.8, 184], H: V = [21.6, 21.6, Z_CORNER], LOW: V = [11.3, 21.8, Z_CORNER]
+  const plane3 = (a: V, b: V, c: V) => { const n = normal(a, b, c); return (u: number, z: number) => (dot3(n, a) - n[0] * u - n[2] * z) / n[1] }
+  const upper = plane3(M, K, J), lower = plane3(K, H, J)
+  /** How far out the roof stands at (u, z), u > 0; the fold between the two planes runs from K to J. */
+  const surface = (u: number, z: number) => z > 184 + 11 * u / 12.8 ? upper(u, z) : lower(u, z)
+  const COURT = 10.7, ARM = 1.3, FLOOR_Z = 191.7, APEX = 201
+  for (let s = 0; s < 4; s++) for (const g of [-1, 1]) {
+    const q = ([u, w, z]: V): V => at3(s, g * u, w, z)
+    const out = dir(s, g * .15, .9, .35)
+    triFacing(roof, q(M), q(K), q(J), out)
+    triFacing(roof, q(K), q(H), q(J), out)
+    triFacing(roof, q(J), q(H), q(LOW), out)
+    // the fins: from the corner fold, then from the top edge, down to the granite
+    const starts: V[] = []
+    for (const z of detail ? [194.6, 190.5, 186.3, 182.2, 178.3, 174.3] : [194.6, 190.5, 186.3, 182.2, 178.3]) { const k = 12.8 + (195 - z) * 8.8 / 26.5; starts.push([k - .25, 0, z]) }
+    for (const u of [9.5, 6.2, 2.9]) starts.push([u, 0, 198.2 - u * .25 - .4])
+    for (const [u, , z] of starts) {
+      // each falls 1 m for .3 m along and .44 m out, as far as the deck, the shoulder or the corner bay
+      let z1 = z
+      while (z1 > Z_CORNER + .3) {
+        const v = u - .3 * (z - z1), w = surface(Math.max(v, 0), z1)
+        if (v < BLOCK ? z1 < Z_DECK || w > W_SIDE - 1 : v < SHOULDER && z1 < Z_SHOULDER) break
+        z1 -= .1
       }
-      triFacing(stone, r3(half, -h + SCREEN, zf), r3(-half, -h + SCREEN, zf), ridgeB, [-out[0], -out[1], 0])
-      for (const sg of [-1, 1]) triFacing(stone, r3(sg * half, -h, zf), r3(sg * BLOCK_A, -h + CH, Z_EAVE), r3(sg * half, -h + SCREEN, zf), [0, 0, 1])
-      // the gable's face: blue glass inside a bold, bright frame
-      triFacing(windows, add(r3(-half, -h, zf), out, PROUD), add(r3(half, -h, zf), out, PROUD), add(ridgeF, out, PROUD), out)
-      const sinA = rise / Math.hypot(half, rise)
-      const innerApex = r3(0, -h, Z_APEX - FRAME / cosA)
-      for (const sg of [-1, 1]) {
-        const footO = r3(sg * half, -h, zf), footI = r3(sg * (half - FRAME / sinA), -h, zf)
-        raised(trim, [footO, ridgeF, innerApex, footI], out, .7)
+      const v = u - .3 * (z - z1), a = q([u, surface(u, z), z]), b = q([v, surface(v, z1), z1])
+      // a fin of triangular section, its upper end sunk in the fold
+      const n = dir(s, g * .15, .9, .35), side = unit(cross3(n, add(b, a, -1))), W = detail ? .3 : .45, D = detail ? .8 : .95
+      const f = (p: V, x: number, d: number) => add(add(p, side, x), n, d), down = unit(add(b, a, -1))
+      for (const h of [-1, 1]) {
+        const m = unit(add(n, side, 2 * h))
+        triFacing(metal, f(a, h * W, -.3), f(b, h * W, -.3), f(b, 0, D), m); triFacing(metal, f(a, h * W, -.3), f(b, 0, D), f(a, 0, D), m)
+        if (detail || h > 0) { const e = h > 0 ? b : a; triFacing(metal, f(e, -W, -.3), f(e, W, -.3), f(e, 0, D), add([0, 0, 0], down, h)) }
       }
-      // a sill across the gable's foot
-      const SILL = 1.3, inset = SILL / Math.tan(Math.atan2(rise, half))
-      raised(trim, [r3(-half, -h, zf), r3(half, -h, zf), r3(half - inset, -h, zf + SILL), r3(-half + inset, -h, zf + SILL)], out, .5)
-      // the inner majors carry on up the block and into the gable, ending
-      // under the frame; the outer ones end at the block's corners in caps
-      for (const m of [-3.9, 3.9]) {
-        const s0 = m - PIER_W / 2, s1 = m + PIER_W / 2
-        raised(stone, [P(F, s0, Z_HOOD), P(F, s1, Z_HOOD), P(F, s1, zIn(s1)), P(F, s0, zIn(s0))], F.n, PIER_T)
-      }
-      for (const m of [-11.7, 11.7]) pier(F, m - PIER_W / 2, Math.sign(m) * half, Z_HOOD, zf + 1.5)
-      // a pointed arch in the middle bay, between the inner majors
-      const legZ = zf + SILL + 3.5, archTop = Z_APEX - FRAME / cosA - 2.2
-      for (const sg of [-1, 1]) {
-        rib(trim, P(F, sg * 3.0, zf + SILL), P(F, sg * 3.0, legZ), F.n, .7, .45)
-        rib(trim, P(F, sg * 3.0, legZ), P(F, 0, archTop), F.n, .7, .45)
-      }
-      rib(trim, P(F, 0, zf + SILL), P(F, 0, archTop), F.n, .5, .3)
-      // the shaft's stone shoulders either side of the block, at the hood
-      deck.quad(at(r([BLOCK_A, -h]), Z_HOOD), at(r([A - CH, -h]), Z_HOOD), at(r([A, -h + CH]), Z_HOOD), at(r([BLOCK_A, -h + CH]), Z_HOOD))
-      deck.quad(at(r([BLOCK_A, -h + CH]), Z_HOOD), at(r([A, -h + CH]), Z_HOOD), at(r([A, yb]), Z_HOOD), at(r([BLOCK_A, yb]), Z_HOOD))
-      deck.quad(at(r([-A + CH, -h]), Z_HOOD), at(r([-BLOCK_A, -h]), Z_HOOD), at(r([-BLOCK_A, yb]), Z_HOOD), at(r([-A, yb]), Z_HOOD))
-      deck.tri(at(r([-A + CH, -h]), Z_HOOD), at(r([-A, yb]), Z_HOOD), at(r([-A, -h + CH]), Z_HOOD))
-      // Wings: each notch's two outer stone corners flare out and up into a
-      // pointed silver wing, at its head and again at its foot, all leaning
-      // towards the south-east corner, (+x, −y) in this frame.
-      for (const c1 of [[A - .9, -h + .9], [h - .9, -A + .9]] as XY[]) wing(r3, c1, Z_HOOD, 7, 2.4)
-      for (const c1 of [[A - .9, -h0 + .9], [h0 - .9, -A + .9]] as XY[]) wing(r3, c1, Z_NOTCH0, 5, 1.6)
     }
-    // the hip roof: pale glass, pleated with bright ribs from the eaves up
-    const R = h - D1
-    const base = [0, 1, 2, 3].map((s) => T(rot([R, -R], s)))
-    const top = [0, 1, 2, 3].map((s) => T(rot([ROOF_TOP, -ROOF_TOP], s)))
-    const lerp3 = (a: V, b: V, t: number): V => add(a, add(b, a, -1), t)
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 3) % 4 // corners run SE, NE, NW, SW; face i spans corner j → i
-      const b0 = at(base[j], Z_HOOD), b1 = at(base[i], Z_HOOD), t1 = at(top[i], Z_ROOF), t0 = at(top[j], Z_ROOF)
-      roof.quad(b0, b1, t1, t0)
-      const n = normal(b0, b1, t1)
-      const lift = (p: V): V => add(p, n, .05)
-      const mb = lerp3(b0, b1, .5)
-      for (const [cb, ct] of [[b0, t0], [b1, t1]] as [V, V][]) {
-        // the hip itself, half a rib on each facet
-        const inward = unit(add(mb, cb, -1))
-        raised(trim, [lift(cb), lift(ct), lift(add(ct, inward, .7)), lift(add(cb, inward, .7))], n, .35)
-      }
-      // pleats: ribs straight up the facet from the eave to the top square
-      for (let k = 1; k < 9; k++) rib(trim, lift(lerp3(b0, b1, k / 9)), lift(lerp3(t0, t1, k / 9)), n, 1.0, .35, 3)
-    }
-    cap(deck, top, Z_ROOF, C)
-    const lr = [0, 1, 2, 3].map((s) => T(rot([LANTERN, -LANTERN], s)))
-    lr.forEach((a, i) => wall(trim, a, lr[(i + 1) % 4], Z_ROOF, PEAK - 2))
-    lr.forEach((a, i) => roof.tri(at(a, PEAK - 2), at(lr[(i + 1) % 4], PEAK - 2), at(C, PEAK)))
+    // the rim, its inner wall, and this half of the ridge to the centre
+    const up: V = [0, 0, 1], I: V = [COURT, COURT, 195], R: V = [ARM, COURT, 198.2 + (APEX - 198.2) * .22], RM: V = [0, COURT, R[2]], X: V = [ARM, ARM, APEX - .3], O: V = [0, 0, APEX]
+    triFacing(roof, q(M), q(K), q(I), up); triFacing(roof, q(M), q(I), q(R), up); triFacing(roof, q(M), q(R), q(RM), up)
+    triFacing(roof, q(RM), q(R), q(X), up); triFacing(roof, q(RM), q(X), q(O), up)
+    const drop = (p: V): V => [p[0], p[1], FLOOR_Z]
+    const inner = dir(s, 0, -1), arm = dir(s, g, 0)
+    triFacing(roof, q(I), q(R), q(drop(I)), inner); triFacing(roof, q(R), q(drop(R)), q(drop(I)), inner)
+    triFacing(roof, q(R), q(X), q(drop(X)), arm); triFacing(roof, q(R), q(drop(X)), q(drop(R)), arm)
+    triFacing(roof, q(drop(X)), q(drop(R)), q(drop(I)), up)
   }
 
   // ---------- the signs ----------
-  // Each stands on the parapet at the foot of a gable: white letters on a
-  // tan box as wide as the crown block, TRUIST towards Tryon
-  // (north-west) and College (south-east) Streets, the monogram on the other
-  // two sides.
+  // Each hangs in front of the parapet: white letters on a tan box, TRUIST
+  // towards Tryon (north-west) and College (south-east) Streets, the monogram
+  // on the other two sides.
   for (let s = 0; s < 4; s++) {
-    const F = face(T(rot([0, -h1], s)), T(rot([0, -h1], s)), 0, PEAK, rot([1, 0], s))
+    const c0 = T(rot([0, -25.35], s)), F = face(c0, c0, 0, 200, rot([1, 0], s))
     const text = s % 2 === 1
-    const S = text ? { half: 12.7, z0: 184.7, z1: 190, w: 24.6, uw: 177.4, um: 88.7, vm: 28.95, d: WORD } : { half: 4.5, z0: 183.3, z1: 192.3, w: 9, uw: 58.2, um: 220.92, vm: 28.97, d: MONOGRAM }
-    const BOX = 1.1, DEPTH = .45, k = S.w / S.uw, zm = (S.z0 + S.z1) / 2
+    const S = text ? { half: 11.4, z0: 182.7, z1: 186.8, zm: 185.1, w: 22.7, uw: 177.4, um: 88.7, vm: 28.95, d: WORD }
+      : { half: 3.7, z0: 182.8, z1: 190.2, zm: 186.5, w: 7.4, uw: 58.2, um: 220.92, vm: 28.97, d: MONOGRAM }
+    const BOX = 1, DEPTH = .45, k = S.w / S.uw
     const c = [[-S.half, S.z0], [S.half, S.z0], [S.half, S.z1], [-S.half, S.z1]].map(([u, z]) => P(F, u, z))
-    raised(panels, c, F.n, BOX)
-    panels.quad(c[3], c[2], c[1], c[0])
-    extrudeRings(sign, svgRings(S.d, 4, detail ? .05 : .9), DEPTH, (u, v, w) => P(F, (u - S.um) * k, zm - (v - S.vm) * k, BOX + w))
+    raised(stone, c, F.n, BOX)
+    stone.quad(c[3], c[2], c[1], c[0])
+    extrudeRings(sign, svgRings(S.d, 4, detail ? .05 : .9), DEPTH, (u, v, w) => P(F, (u - S.um) * k, S.zm - (v - S.vm) * k, BOX + w))
   }
-  // White lines of light up the glazed corners and round the notch heads.
+  // White lines of light up the glazed corners and round their caps.
   const glow = (a: V, b: V, out: V, w: number) => {
     const side = unit(cross3(add(b, a, -1), out)), lo = -.15
     const ring = (p: V) => [add(add(p, side, -w / 2), out, lo), add(add(p, side, -w / 2), out, w), add(add(p, side, w / 2), out, w), add(add(p, side, w / 2), out, lo)]
@@ -479,12 +454,12 @@ function build(detail: boolean) {
     n.forEach((m, i) => { triFacing(sign, A[i], A[i + 1], B[i + 1], m); triFacing(sign, A[i], B[i + 1], B[i], m) })
   }
   for (let s = 0; s < 4; s++) {
-    const r = (p: XY) => T(rot(p, s)), lo = corner(D0).map(r), hi = corner(D1).map(r)
-    const dir = (x: number, y: number, z = 0): V => unit([...rot([x, y], s), z] as V)
-    const w = detail ? .4 : .6
-    glow(at(lo[3], Z_NOTCH0), at(hi[3], Z_HOOD), dir(1, -1), w)
-    glow(at(hi[2], Z_HOOD), at(hi[3], Z_HOOD), dir(0, -1), w)
-    glow(at(hi[3], Z_HOOD), at(hi[4], Z_HOOD), dir(1, 0), w)
+    const w = detail ? .3 : .45, g0 = 24.1 - LEAN * (166.6 - Z_FOOT)
+    glow(at3(s, g0, g0, Z_FOOT), at3(s, 24.1, 24.1, 165.6), dir(s, 1, 1), w)
+    if (detail) glow(at3(s, SHOULDER, 24.5, Z_CORNER), at3(s, 22, 24.5, Z_CORNER), dir(s, 0, 1), w)
+    glow(at3(s, 22, 24.5, Z_CORNER), at3(s, 25.3, 25.35, 170.8), dir(s, 0, 1), w)
+    if (detail) glow(at3(s, 24.5, 22, Z_CORNER), at3(s, 24.5, SHOULDER, Z_CORNER), dir(s, 1, 0), w)
+    glow(at3(s, 25.35, 25.3, 170.8), at3(s, 24.5, 22, Z_CORNER), dir(s, 1, 0), w)
   }
 
   // ---------- podiums ----------
@@ -513,10 +488,10 @@ function build(detail: boolean) {
         }
       if (i === room) {
         // One sheet of glass under a flat roof, on a plain band; its trusses close up.
-        const half = len / 2 - 1.5, bar = (a: XY, b: XY, w: number) => rib(trim, P(F, a[0], a[1], PROUD), P(F, b[0], b[1], PROUD), F.n, w, .15)
+        const half = len / 2 - 1.5, bar = (a: XY, b: XY, w: number) => rib(metal, P(F, a[0], a[1], PROUD), P(F, b[0], b[1], PROUD), F.n, w, .15)
         panel(windows, F, -half, half, ROOM, z1 - 1.2)
-        raised(trim, [P(F, -half, ROOM - 5), P(F, half, ROOM - 5), P(F, half, ROOM), P(F, -half, ROOM)], F.n, .8)
-        raised(trim, [P(F, -len / 2, z1 - 1.2), P(F, len / 2, z1 - 1.2), P(F, len / 2, z1 + .4), P(F, -len / 2, z1 + .4)], F.n, .8)
+        raised(metal, [P(F, -half, ROOM - 5), P(F, half, ROOM - 5), P(F, half, ROOM), P(F, -half, ROOM)], F.n, .8)
+        raised(metal, [P(F, -len / 2, z1 - 1.2), P(F, len / 2, z1 - 1.2), P(F, len / 2, z1 + .4), P(F, -len / 2, z1 + .4)], F.n, .8)
         for (const u of [-.5, 0, .5]) bar([u * half, ROOM], [u * half, z1 - 1.2], .4)
         if (detail) for (const sg of [-1, 1]) bar([0, z1 - 2], [sg * half, z1 - 7], .7)
         return
@@ -525,26 +500,27 @@ function build(detail: boolean) {
       for (let k = 0; k <= bays; k += 2) {
         const m = -len / 2 + k * bay, s0 = Math.max(-len / 2, m - 1.1), s1 = Math.min(len / 2, m + 1.1)
         raised(stone, [P(F, s0, z1 - 6), P(F, s1, z1 - 6), P(F, s1, z1 + 4.5), P(F, s0, z1 + 4.5)], F.n, .8)
-        // its top, so the cap reads as a block from above
-        trim.quad(P(F, s0, z1 + 4.5), P(F, s1, z1 + 4.5), P(F, s1, z1 + 4.5, .8), P(F, s0, z1 + 4.5, .8))
+        // its top and back, so the cap reads as a block from above
+        stone.quad(P(F, s1, z1), P(F, s0, z1), P(F, s0, z1 + 4.5), P(F, s1, z1 + 4.5))
+        metal.quad(P(F, s0, z1 + 4.5), P(F, s1, z1 + 4.5), P(F, s1, z1 + 4.5, .8), P(F, s0, z1 + 4.5, .8))
       }
     })
-    cap(deck, ring, z1, c)
+    cap(roof, ring, z1, c)
   }
-  podium([[-27.8, 10], [28, 10], [28.1, 48.9], [21.5, 56.7], [-22, 56.2], [-21.9, 50.3], [-27.6, 50.3]], 57, [0, 33], [0], 3)
+  podium([[-27.8, 7.2], [28, 7.2], [28.1, 48.9], [21.5, 56.7], [-22, 56.2], [-21.9, 50.3], [-27.6, 50.3]], 57, [0, 33], [0], 3)
   podium([[-27.9, -57], [8, -57], [8, -44], [-27.9, -44]], 55, [-10, -50], [1, 2])
   podium([[8, -57], [25.8, -57], [25.8, -44], [8, -44]], 54, [17, -50], [2, 3])
 
   // ---------- materials ----------
-  // Pale granite, blue glass in two blues (the faces' and the deeper corner
-  // notches'), bright trim for the gable frames, roof ribs and wings, the
-  // crown's pale glass, and grey flat roofs.
+  // Brown granite, which also makes the signs' boxes; blue glass in two blues
+  // (the faces' and the deeper corner bays'); silver for the caps, fins and
+  // posts; grey for the folded roof and the flat ones.
   return [
-    { part: stone, material: finish('truist-granite', 0xeeeae2) },
+    { part: stone, material: finish('truist-granite', 0xb9a28f) },
     { part: windows, material: { ...PALETTE.window, color: 0x86a2bf } },
     { part: notch, material: windowVariant(2, 0x6587ae) },
-    { part: panels, material: finish('truist-sign-panel', 0xb39a84) },
-    { part: roof, material: { ...PALETTE.glass, color: 0xc8d8e4 } },
+    { part: metal, material: finish('truist-silver', 0xdde4e2) },
+    { part: roof, material: { ...PALETTE.glass, color: 0xa7b3b9 } },
     { part: sign, material: finish('neon-truist-white', 0xf4f2f9) },
   ]
 }
@@ -554,7 +530,7 @@ async function save(detail: boolean, maxTriangles: number, maxBytes: number) {
   const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
   if (triangles > maxTriangles) throw new Error(`Triangle budget exceeded: ${triangles}`)
   const glb = writeGlb('Truist Center', parts, {
-    license: 'CC0-1.0', bearing: 48, elevation: 0, height: 200,
+    license: 'CC0-1.0', bearing: 48, elevation: 0, height: 201,
     frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
   })
   if (glb.length > maxBytes) throw new Error(`File budget exceeded: ${glb.length}`)

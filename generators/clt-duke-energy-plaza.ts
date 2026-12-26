@@ -12,12 +12,12 @@
  * Identity, in order:
  *  - a sheer 40-storey tower of blue reflective glass, a near-square shaft
  *    with clipped corners, on the Tryon half of the block;
- *  - each face split by a dark recessed slot into a wide and a narrow
- *    panel, the slots turning round the tower like a pinwheel, so the shaft
- *    reads as four glass prisms locked together;
- *  - the prisms stop at different heights, their glass running past the roof
- *    as screens, which gives the jagged top seen from every side;
- *  - silver-white fins on the corners and the slot edges;
+ *  - each face two equal sheets of glass either side of a dark recessed slot,
+ *    and the clipped corners dark and recessed too, so the shaft reads as eight
+ *    sheets hung round a dark core;
+ *  - the sheets run past the flat roof as free-standing screens, all cut by one
+ *    plane that rises towards Tryon Street, with gaps at the slots and corners;
+ *  - silver-white posts on the sheets' edges;
  *  - a lower podium behind (south-east), 10 to 37 m.
  *
  * Evidence:
@@ -44,14 +44,17 @@
  *    https://commons.wikimedia.org/wiki/File:Duke_Energy_Plaza_September_2022.jpg).
  *    No commercial imagery. No look-only sources.
  *
- * Estimated: the pinwheel's split (60/40 on each face) and the slots (about
- * 2.4 m wide in the photos, drawn 4 m wide and 0.6 m deep in near-black blue
- * so they still read as dark bands at 200 px; checked against the January
- * and September 2022 photos over three passes); the prisms' tops (192, 189,
- * 186 and 184 m: published top, OSM's 184 m skillion low end, and the order
- * the photos show, the logo panel lower than its neighbour); the glass
- * screens 4 m above each roof; a pale line every three storeys standing in
- * for the fine mullion grid; the 3 m corner clips (OSM).
+ * Measured (December 2026): one joint fit of three cameras, the January 2023,
+ * November 2022 and September 2022 photos, to the tower's edges on OSM's plan
+ * (1.2 to 1.5 px rms). Sheets 21.3 +- 1 m wide on every face, slots 3.0 +- 0.5
+ * m, corners clipped 2.3 to 2.8 m; the glass's top falls 0.27 +- 0.02 m per
+ * metre away from Tryon Street, 14 m in all, which is OSM's skillion roof; the
+ * dark core stops at 177 +- 1.5 m; storeys 4.2 m. Heights are tied to the
+ * published 191.7 m. Before this the model had four prisms of unlike widths
+ * with level tops (192, 189, 186 and 184 m) and pale corners.
+ * Estimated: how far the core stands back (0.8 m), the plain flat roof (no open
+ * photo shows it), a pale line every three storeys and four bays to a sheet
+ * standing in for the fine mullion grid (fourteen panes).
  * Doubts: the podium (37, 25 and 10 m parts) is not well photographed; it is
  * drawn plainly in pale grey with two-storey window bands. OSM's part way/1332536427 (28 m) lies on
  * the Gantt Center and is not drawn.
@@ -69,8 +72,9 @@
  *    2025.jpg" (City Dweller 2, CC BY-SA 4.0, Wikimedia Commons), the north-
  *    east sign; Flickr 55177715380 (xiquinho, CC BY 4.0, 27 December 2025).
  *    The south-west sign was last seen in the September 2022 photo.
- *  - Size: about 19.5 m wide, from its share (0.8) of a panel. This model's
- *    north-east panel is narrower than the real one, so that sign is 14.6 m.
+ *  - Size, from the same fit: 16.3 +- 0.5 m wide on the north-east and 15.9 +-
+ *    0.5 m on the south-west, drawn 16.1 m on both, 0.76 of a sheet; top at 178
+ *    +- 1.5 m.
  *  - The crown screen was magenta in December 2025 and changes colour; it is
  *    left dark. The slots are now dark at night, as in that photo.
  * The detail model adds the storey lines, mullions and podium panes.
@@ -78,7 +82,7 @@
 import { ShapeUtils, Vector2 } from 'three'
 import { Part, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { area, cap, inset, onWall, panel, walls, type XY } from './chi-aon-center'
+import { area, cap, onWall, panel, walls, type XY } from './chi-aon-center'
 
 /**
  * Outlines of a sign, extruded: the exact letterforms of a published mark
@@ -197,80 +201,62 @@ function build(detail: boolean) {
 
   // --- Tower plan (OSM way/1332536426, squared): x -54.4..-2.4, y -24.3..24.6.
   const X0 = -54.4, X1 = -2.4, Y0 = -24.3, Y1 = 24.6
-  const W = X1 - X0, H = Y1 - Y0
-  const G = 2.0 // half the slot's width (bolder than the real 2.4 m slot so it reads at phone size)
-  const DEPTH = 0.6 // the slot's glass sits this far behind the faces
-  const CLIP = 3.0
+  const CLIP = 2.6, SLOT = 3, DEPTH = 0.8, EDGE = detail ? 0.35 : 0.45
   const LOBBY = 12, STOREY = 4.2
+  const PALE = 170.3 // the paler glass round the plant starts here
+  const CORE = 176.5 // the flat roof; above it the glass stands free, as screens
+  /** One plane cuts off all the glass: 191.8 m at Tryon Street, 0.27 m lower for every metre away from it. */
+  const top = (x: number) => 191.8 - 0.27 * (x - X0)
+  const at = (p: XY, z: number): V3 => [p[0], p[1], z]
 
-  /** Pinwheel: four prisms round a core, a slot between each pair on the face. */
-  const xa = X0 + 0.4 * W, xb = X0 + 0.6 * W, ya = Y0 + 0.4 * H, yb = Y0 + 0.6 * H
-  type Prism = { r: XY[]; top: number }
-  // Each ring is counter-clockwise; the corner at index `c` is the tower's corner and is clipped.
-  const prisms: Prism[] = [
-    { r: chamferAt([[X0, Y0], [xb - G, Y0], [xb - G, ya - G], [X0, ya - G]], 0), top: 186 }, // south-west
-    { r: chamferAt([[xb + G, Y0], [X1, Y0], [X1, yb - G], [xb + G, yb - G]], 1), top: 192 }, // south-east
-    { r: chamferAt([[xa + G, yb + G], [X1, yb + G], [X1, Y1], [xa + G, Y1]], 2), top: 184 }, // north-east
-    { r: chamferAt([[X0, ya + G], [xa - G, ya + G], [xa - G, Y1], [X0, Y1]], 3), top: 189 }, // north-west
+  // The dark core shows in the slot in the middle of each face and at the four clipped corners.
+  {
+    const x0 = X0 + DEPTH, x1 = X1 - DEPTH, y0 = Y0 + DEPTH, y1 = Y1 - DEPTH, c = 1.7
+    const ring: XY[] = [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]]
+    walls(slot, ring, 0, CORE)
+    cap(roof, ring, CORE)
+  }
+
+  // Eight sheets of glass, two to a face, counter-clockwise from the south-west face's Tryon end.
+  const xm = (X0 + X1) / 2, ym = (Y0 + Y1) / 2, h = SLOT / 2
+  const sheets: [XY, XY][] = [
+    [[X0 + CLIP, Y0], [xm - h, Y0]], [[xm + h, Y0], [X1 - CLIP, Y0]],
+    [[X1, Y0 + CLIP], [X1, ym - h]], [[X1, ym + h], [X1, Y1 - CLIP]],
+    [[X1 - CLIP, Y1], [xm + h, Y1]], [[xm - h, Y1], [X0 + CLIP, Y1]],
+    [[X0, Y1 - CLIP], [X0, ym + h]], [[X0, ym - h], [X0, Y0 + CLIP]],
   ]
-  function chamferAt(r: XY[], c: number): XY[] {
-    const out: XY[] = []
-    r.forEach((p, i) => {
-      if (i !== c) { out.push(p); return }
-      const a = r[(i + r.length - 1) % r.length], b = r[(i + 1) % r.length]
-      const ua = [(a[0] - p[0]), (a[1] - p[1])], la = Math.hypot(ua[0], ua[1])
-      const ub = [(b[0] - p[0]), (b[1] - p[1])], lb = Math.hypot(ub[0], ub[1])
-      out.push([p[0] + ua[0] / la * CLIP, p[1] + ua[1] / la * CLIP], [p[0] + ub[0] / lb * CLIP, p[1] + ub[1] / lb * CLIP])
-    })
-    return out
-  }
-
-  const CROWN = 13 // the paler glass at the top
-  const SCREEN = 4 // glass carried past the roof as a screen
-  for (const { r, top } of prisms) {
-    // The top storeys are a paler screen round the plant, unlit at night, which the signs hang on.
-    walls(glass, r, 0, top - CROWN)
-    walls(crown, r, top - CROWN, top)
-    // screen: a thin inner face and a lip, roof sunk SCREEN below the top
-    const inner = inset(r, 0.5)
-    for (let i = 0; i < r.length; i++) {
-      const j = (i + 1) % r.length
-      fin.quad([r[i][0], r[i][1], top], [r[j][0], r[j][1], top], [inner[j][0], inner[j][1], top], [inner[i][0], inner[i][1], top])
-      crown.quad([inner[j][0], inner[j][1], top], [inner[i][0], inner[i][1], top], [inner[i][0], inner[i][1], top - SCREEN], [inner[j][0], inner[j][1], top - SCREEN])
+  for (const [a, b] of sheets) {
+    const { L } = onWall(a, b), ta = top(a[0]), tb = top(b[0]), t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]
+    const back = (p: XY): XY => [p[0] - t[1] * DEPTH, p[1] + t[0] * DEPTH]
+    const along = (u: number, off = 0): XY => [a[0] + t[0] * u + t[1] * off, a[1] + t[1] * u - t[0] * off]
+    const topAt = (u: number) => ta + (tb - ta) * u / L
+    const A = back(a), B = back(b)
+    walls2(glass, a, b, 0, PALE)
+    crown.quad(at(a, PALE), at(b, PALE), at(b, tb), at(a, ta))
+    // its edges are pale posts, and so is the rim; above the roof its back shows
+    fin.quad(at(b, 0), at(B, 0), at(B, tb), at(b, tb))
+    fin.quad(at(A, 0), at(a, 0), at(a, ta), at(A, ta))
+    fin.quad(at(a, ta), at(b, tb), at(B, tb), at(A, ta))
+    crown.quad(at(B, CORE), at(A, CORE), at(A, ta), at(B, tb))
+    /** A pale line up the glass from z0 to the sloping rim. */
+    const post = (u0: number, u1: number, z0: number, off: number) =>
+      fin.quad(at(along(u0, off), z0), at(along(u1, off), z0), at(along(u1, off), topAt(u1)), at(along(u0, off), topAt(u0)))
+    post(0, EDGE, 0, 0.05)
+    post(L - EDGE, L, 0, 0.05)
+    // Every storey line and every other mullion close up; every third storey and four bays from afar.
+    const n = detail ? 7 : 4, half = detail ? 0.07 : 0.1
+    for (let k = 1; k < n; k++) post(L * k / n - half, L * k / n + half, LOBBY + 0.3, 0.05)
+    const step = detail ? STOREY : 3 * STOREY, line = detail ? 0.1 : 0.18
+    for (let z = PALE; z > LOBBY + 2; z -= step) panel(fin, a, b, EDGE, L - EDGE, z - line, z + line, 0.04)
+    if (detail) for (let z = PALE + STOREY; z < Math.max(ta, tb) - 2; z += STOREY) {
+      // level lines over the pale glass, as far as the rim allows
+      const end = ta === tb ? L : (z + 1 - ta) / (tb - ta) * L
+      const [u0, u1] = ta === tb || (end <= 0 || end >= L) ? [EDGE, L - EDGE] : ta > tb ? [EDGE, end] : [end, L - EDGE]
+      if (Math.min(topAt(u0), topAt(u1)) > z + 0.5) panel(fin, a, b, u0, u1, z - line, z + line, 0.04)
     }
-    cap(roof, inner, top - SCREEN)
-    // fins on every vertical edge of the prism's outer faces, and a pale line every three storeys
-    for (let i = 0; i < r.length; i++) {
-      const a = r[i], b = r[(i + 1) % r.length], { L } = onWall(a, b)
-      if (L < 2) { panel(fin, a, b, 0, L, 0, top, 0.05); continue } // the clipped corner is all fin
-      panel(fin, a, b, 0, 0.45, 0, top, 0.05)
-      panel(fin, a, b, L - 0.45, L, 0, top, 0.05)
-      // A pale line every storey and a mullion every other pane close up; every third storey from afar.
-      const step = detail ? STOREY : 3 * STOREY, half = detail ? 0.1 : 0.18
-      for (let z = LOBBY + step; z < top - 1; z += step) if (detail || z < top - CROWN - 2) panel(fin, a, b, 0.45, L - 0.45, z - half, z + half, 0.04)
-      if (detail) for (let k = 1, m = Math.round(L / 3); k < m; k++) panel(fin, a, b, L * k / m - 0.07, L * k / m + 0.07, LOBBY + 0.3, top, 0.05)
-      panel(fin, a, b, 0.45, L - 0.45, LOBBY - 0.3, LOBBY + 0.3, 0.04)
-    }
+    panel(fin, a, b, EDGE, L - EDGE, LOBBY - 0.3, LOBBY + 0.3, 0.04)
   }
-  // Core, filling behind the slots up to the lowest prism.
-  {
-    const C: XY[] = [[xa - G - 0.1, ya - G - 0.1], [xb + G + 0.1, ya - G - 0.1], [xb + G + 0.1, yb + G + 0.1], [xa - G - 0.1, yb + G + 0.1]]
-    walls(slot, C, 0, 180)
-    cap(roof, C, 180)
-  }
-  // The slots: dark glass DEPTH behind each face, between two prisms.
-  {
-    const S: [XY[], number][] = [
-      [[[xb - G, Y0 + DEPTH], [xb + G, Y0 + DEPTH], [xb + G, ya], [xb - G, ya]], Math.min(186, 192)],
-      [[[X1 - DEPTH, yb - G], [X1 - DEPTH, yb + G], [xb, yb + G], [xb, yb - G]], Math.min(192, 184)],
-      [[[xa - G, yb], [xa + G, yb], [xa + G, Y1 - DEPTH], [xa - G, Y1 - DEPTH]], Math.min(184, 189)],
-      [[[X0 + DEPTH, ya - G], [xa, ya - G], [xa, ya + G], [X0 + DEPTH, ya + G]], Math.min(189, 186)],
-    ]
-    for (const [r, top] of S) {
-      walls(slot, r, 0, top - SCREEN)
-      cap(roof, r, top - SCREEN)
-    }
-  }
+  function walls2(part: Part, a: XY, b: XY, z0: number, z1: number) { part.quad(at(a, z0), at(b, z0), at(b, z1), at(a, z1)) }
 
   // --- Podium (OSM parts), pale grey with two-storey window bands.
   const podium: [XY[], number][] = [
@@ -301,17 +287,11 @@ function build(detail: boolean) {
   }
 
   // --- The signs, on the Tryon panel of the north-east and south-west faces:
-  // white faces on dark returns. The north-east panel is narrower here than the
-  // real one, so its sign is smaller, to keep a margin.
-  const SIGN_DEPTH = 0.7, SIGN_DROP = 4.6
+  // white faces on dark returns, both 16.1 m wide.
+  const SIGN_DEPTH = 0.7, SIGN_W = 16.1, SIGN_TOP = 178, k = SIGN_W / MARK_W
   const rings = svgRings(MARK, 4, detail ? .5 : 4)
-  for (const { y, dir, x0, x1, top, w } of [
-    { y: Y1, dir: 1, x0: X0 + CLIP, x1: xa - G, top: prisms[3].top, w: 14.6 },
-    { y: Y0, dir: -1, x0: X0 + CLIP, x1: xb - G, top: prisms[0].top, w: 19.5 },
-  ]) {
-    const k = w / MARK_W, cx = (x0 + x1) / 2
-    extrudeRings(lit, rings, SIGN_DEPTH, (u, v, out) => [cx - dir * (u - MARK_W / 2) * k, y + dir * out, top - SIGN_DROP - v * k], slot)
-  }
+  extrudeRings(lit, rings, SIGN_DEPTH, (u, v, out) => [xm - h - 2.1 - u * k, Y1 + out, SIGN_TOP - v * k], slot)
+  extrudeRings(lit, rings, SIGN_DEPTH, (u, v, out) => [X0 + CLIP + 2.2 + u * k, Y0 - out, SIGN_TOP - v * k], slot)
 
   return [
     { part: glass, material: { ...PALETTE.window, color: 0x6f9bcc } },
