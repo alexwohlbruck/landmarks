@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-graylyn",
+  "name": "Graylyn",
+  "model": "wsnc-graylyn",
+  "place": "winston-salem-area",
+  "lng": -80.283257,
+  "lat": 36.118467,
+  "bearing": 2.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/31307785"
+  ],
+  "wikidata": "Q18559363"
+}
