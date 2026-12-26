@@ -1,0 +1,51 @@
+{
+  "id": "birkerod-gymnasium-kostskole-extension",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "school",
+    "dormitory",
+    "solar"
+  ],
+  "description": "The two-storey residence beside the football pitch at Birkerød Gymnasium, with 22 student rooms, yellow brick ends and rooftop solar panels.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Johan Ohly",
+      "kind": "person",
+      "role": "creator",
+      "github": "johanohly"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "gpt-6.3-astra",
+      "url": "https://openai.com/codex/"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap way 664376448",
+      "url": "https://www.openstreetmap.org/way/664376448",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Skråfoto 2025, looking north",
+      "url": "https://api.dataforsyningen.dk/rest/skraafoto_api/v2/collections/skraafotos2025/items/2025_84_40_2_0041_00004303_100mm",
+      "author": "Klimadatastyrelsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Birkerød Gymnasium og Kostskole, project description and exterior photographs",
+      "url": "https://jytas.dk/project/birkeroed-gymnasium-og-kostskole",
+      "author": "JYTAS A/S"
+    }
+  ],
+  "detail": "models/birkerod-gymnasium-kostskole-extension.detail.glb",
+  "detailZoom": 16,
+  "file": "models/birkerod-gymnasium-kostskole-extension.glb",
+  "source": "generators/birkerod-gymnasium-kostskole-extension.ts"
+}

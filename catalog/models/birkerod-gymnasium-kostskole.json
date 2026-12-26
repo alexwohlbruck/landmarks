@@ -1,0 +1,72 @@
+{
+  "id": "birkerod-gymnasium-kostskole",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "school",
+    "boarding-school",
+    "residence",
+    "brick"
+  ],
+  "description": "Three two-storey wings step downhill from a courtyard at Birkerød Gymnasium. Two dark glazed halls face the meadow, and low L-shaped wings wrap around gardens on the other side.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Johan Ohly",
+      "kind": "person",
+      "role": "creator",
+      "github": "johanohly"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "role": "photogrammetry and procedural modeling",
+      "model": "gpt-6.3-astra",
+      "url": "https://openai.com/codex/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Skråfoto 2025, nadir (straight down)",
+      "url": "https://api.dataforsyningen.dk/rest/skraafoto_api/v2/collections/skraafotos2025/items/2025_84_40_1_0041_00004311_100mm",
+      "author": "Klimadatastyrelsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Skråfoto 2023, looking south",
+      "url": "https://api.dataforsyningen.dk/rest/skraafoto_api/v2/collections/skraafotos2023/items/2023_84_40_3_0130_00081613",
+      "author": "Klimadatastyrelsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Skråfoto 2025, looking north",
+      "url": "https://api.dataforsyningen.dk/rest/skraafoto_api/v2/collections/skraafotos2025/items/2025_84_40_2_0041_00004303_100mm",
+      "author": "Klimadatastyrelsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation 9231304 (Birkerød Gymnasium)",
+      "url": "https://www.openstreetmap.org/relation/9231304",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 448949991 (attached end building)",
+      "url": "https://www.openstreetmap.org/way/448949991",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "detail": "models/birkerod-gymnasium-kostskole.detail.glb",
+  "detailZoom": 16,
+  "file": "models/birkerod-gymnasium-kostskole.glb",
+  "source": "generators/birkerod-gymnasium-kostskole.ts"
+}
