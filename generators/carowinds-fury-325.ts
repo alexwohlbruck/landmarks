@@ -409,9 +409,9 @@ const BRACES: [V3, V3, number][] = [
 const HUNG: [number, V3][] = [[1300, M(369.8, 402.4, 211.4)], [1308, M(372.4, 393.4, 210.6)], [90, M(232.2, 345.7, 202)]]
 
 const TEAL = finish('fury-teal', 0x4fa3c4), LIME = finish('fury-lime', 0xc3d455), DARK = finish('fury-charcoal', 0x4a4f57), WHITE = finish('fury-white', 0xeceeea), GREEN = finish('neon-fury-green', 0xaed04f)
-type Parts = Record<'teal' | 'lime' | 'white' | 'dark' | 'roof' | 'green' | 'path' | 'concrete' | 'stone' | 'block' | 'grass' | 'bed', Part>
-const MATS: [keyof Parts, Swatch][] = [['teal', TEAL], ['lime', LIME], ['white', WHITE], ['dark', DARK], ['roof', PALETTE.roof], ['green', GREEN], ['path', finish('path', 0xd9d2c4)], ['concrete', finish('fury-tan', 0xb9a88f)], ['stone', PALETTE.stone], ['block', finish('fury-block', 0xaaa197)], ['grass', finish('grass', 0x9fb27c)], ['bed', finish('grass-bed', 0xb08a6c)]]
-const parts = (): Parts => ({ teal: new Part(), lime: new Part(), white: new Part(), dark: new Part(), roof: new Part(), green: new Part(), path: new Part(), concrete: new Part(), stone: new Part(), block: new Part(), grass: new Part(), bed: new Part() })
+type Parts = Record<'teal' | 'lime' | 'white' | 'dark' | 'roof' | 'green' | 'path' | 'concrete' | 'stone' | 'block' | 'grass' | 'bed' | 'hive', Part>
+const MATS: [keyof Parts, Swatch][] = [['teal', TEAL], ['lime', LIME], ['white', WHITE], ['dark', DARK], ['roof', PALETTE.roof], ['green', GREEN], ['path', finish('path', 0xd9d2c4)], ['concrete', finish('fury-tan', 0xb9a88f)], ['stone', PALETTE.stone], ['block', finish('fury-block', 0xaaa197)], ['grass', finish('grass', 0x9fb27c)], ['bed', finish('grass-bed', 0xb08a6c)], ['hive', finish('neon-fury-hive', 0x2fe36b)]]
+const parts = (): Parts => ({ teal: new Part(), lime: new Part(), white: new Part(), dark: new Part(), roof: new Part(), green: new Part(), path: new Part(), concrete: new Part(), stone: new Part(), block: new Part(), grass: new Part(), bed: new Part(), hive: new Part() })
 const Z: V3 = [0, 0, 1]
 
 /** The spine is 1.35 m deep, and 2.15 m up the lift. */
@@ -609,10 +609,10 @@ function walkway(P: Parts, fine: boolean, n0: number, n1: number, foot = false) 
     }
   }
 }
-/** The six glowing hexagon frames the train runs through under the walkway. */
-function hive(P: Parts) {
-  const H: P2[] = [[-1.55, 186.62], [1.55, 186.62], [2.8, 189.35], [1.55, 192.1], [-1.55, 192.1], [-2.8, 189.35]]
-  for (let k = 0; k < 6; k++) { const s = -4.75 + k * 1.9; H.forEach(([n, z], i) => { const [m, y] = H[(i + 1) % 6]; tube(P.green, [dive(s, n, z), dive(s, m, y)], [0.075, 0.075], 4) }) }
+/** The six hexagon frames the train runs through under the walkway: green LED strips, neon so that they glow at night. The low model has the two at the mouths. */
+function hive(P: Parts, fine: boolean) {
+  const H: P2[] = [[-1.55, 186.65], [1.55, 186.65], [2.75, 189.35], [1.55, 192.1], [-1.55, 192.1], [-2.75, 189.35]], w = fine ? 0.1 : 0.16
+  for (const k of fine ? [0, 1, 2, 3, 4, 5] : [0, 5]) { const s = -5.75 + k * 2.3; H.forEach(([n, z], i) => { const [m, y] = H[(i + 1) % 6]; tube(P.hive, [dive(s, n, z), dive(s, m, y)], [w, w], 4) }) }
 }
 /** The pit under a map that opens its ground: a floor and two terraces between concrete walls, and the ground round it out to OPENING. */
 const OPENING: P2[] = [[-22.5, -12], [22.5, -12], [22.5, 16], [-22.5, 16]]
@@ -698,7 +698,7 @@ if (import.meta.main) {
     }
     station(P, F, fine); sign(P, fine); markers(P, fine)
     walkway(P, fine, -12, below ? 16 : 13, below)
-    if (fine) hive(P)
+    hive(P, fine)
     if (below) pit(P)
     for (const [k] of MATS) for (let i = 1; i < P[k].pos.length; i += 3) P[k].pos[i] = Math.max(0, P[k].pos[i])
     return P
