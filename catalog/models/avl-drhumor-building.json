@@ -1,0 +1,63 @@
+{
+  "id": "avl-drhumor-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "romanesque-revival",
+    "office",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Frederick B. Miles",
+      "kind": "person",
+      "role": "sculptor, original stone frieze",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000423"
+    }
+  ],
+  "references": [
+    {
+      "title": "Drhumor Building Asheville 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Drhumor_Building_Asheville_1.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Drhumor Building Asheville 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Drhumor_Building_Asheville_2.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Drhumor Building curved corner detail, Asheville NC May 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Drhumor_Building_curved_corner_detail,_Asheville_NC_May_2019.jpg",
+      "author": "John Brighenti",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "ART (Asheville, NC) Route N5 - Gillig Low Floor 29' - Patton Ave at College St.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:ART_(Asheville,_NC)_Route_N5_-_Gillig_Low_Floor_29%27_-_Patton_Ave_at_College_St.jpg",
+      "author": "Han Zheng",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/avl-drhumor-building.glb",
+  "detail": "models/avl-drhumor-building.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-drhumor-building.ts"
+}
