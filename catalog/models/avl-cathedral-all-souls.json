@@ -1,0 +1,109 @@
+{
+  "id": "avl-cathedral-all-souls",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "cathedral",
+    "romanesque-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Biltmore Village Multiple Resource Area, National Register nomination (BN0156)",
+      "url": "https://files.nc.gov/ncdcr/nr/BN0156.pdf"
+    },
+    {
+      "title": "The Cathedral of All Souls, Biltmore Village, Asheville, NC - 53417479035.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_All_Souls,_Biltmore_Village,_Asheville,_NC_-_53417479035.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Cathedral of All Souls, Biltmore Village, Asheville, NC - 53417043766.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_All_Souls,_Biltmore_Village,_Asheville,_NC_-_53417043766.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Cathedral of All Souls, Biltmore Village, Asheville, NC - 53417048611.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_All_Souls,_Biltmore_Village,_Asheville,_NC_-_53417048611.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Cathedral of All Souls, Biltmore Village, Asheville, NC - 53417212583.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_All_Souls,_Biltmore_Village,_Asheville,_NC_-_53417212583.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Cathedral of All Souls, Biltmore Village, Asheville, NC - 53417362639.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_All_Souls,_Biltmore_Village,_Asheville,_NC_-_53417362639.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Cathedral of All Souls, Biltmore Village, Asheville, NC - 53416118142.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_All_Souls,_Biltmore_Village,_Asheville,_NC_-_53416118142.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Cathedral of All Souls, Biltmore Village, Asheville, NC - 53417206963.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_All_Souls,_Biltmore_Village,_Asheville,_NC_-_53417206963.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Cathedral of All Souls, Biltmore Village, Asheville, NC - 53416126207.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_All_Souls,_Biltmore_Village,_Asheville,_NC_-_53416126207.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "All Souls Episcopal Church.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:All_Souls_Episcopal_Church.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "All Souls Episcopal Church, Asheville, North Carolina - View to Entrance Porch 2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:All_Souls_Episcopal_Church,_Asheville,_North_Carolina_-_View_to_Entrance_Porch_2020.jpg",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "All Souls Episcopal Cathedral, Biltmore Village, Asheville, NC Sept 2011 - exterior.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:All_Souls_Episcopal_Cathedral,_Biltmore_Village,_Asheville,_NC_Sept_2011_-_exterior.jpg",
+      "author": "David Wilson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "All Souls Episcopal Church and Parish House.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:All_Souls_Episcopal_Church_and_Parish_House.jpg",
+      "author": "Elisa.rolle",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-cathedral-all-souls.glb",
+  "source": "generators/avl-cathedral-all-souls.ts",
+  "detail": "models/avl-cathedral-all-souls.detail.glb",
+  "detailZoom": 16
+}
