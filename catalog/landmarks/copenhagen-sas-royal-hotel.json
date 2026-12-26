@@ -1,0 +1,16 @@
+{
+  "id": "copenhagen-sas-royal-hotel",
+  "name": "SAS Royal Hotel",
+  "model": "copenhagen-sas-royal-hotel",
+  "place": "copenhagen",
+  "lng": 12.563416,
+  "lat": 55.675046,
+  "bearing": 328.76,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/229215455",
+    "way/25520647"
+  ],
+  "wikidata": "Q1698446"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "copenhagen-frederiks-kirke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "dome",
+    "baroque-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/copenhagen-frederiks-kirke.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Marble church facade Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Marble_church_facade_Copenhagen.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "Marmorkirken - DSC07147",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_-_DSC07147.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Marmorkirken October 2018 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_October_2018_02.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marmorkirken 20180722-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_20180722-3.jpg",
+      "author": "Suicasmo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Frederikskirche Seitenansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Frederikskirche_Seitenansicht.jpg",
+      "author": "MrBenjo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "City Circle Line being built - Marmorkirken",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Circle_Line_being_built_-_Marmorkirken.jpg",
+      "author": "Dragør Luftfoto ( http://www.dragoerluftfoto.dk/ )",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Frederik's Church dome seen from Rundetårn, Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Frederik%27s_Church_dome_seen_from_Rundet%C3%A5rn,_Copenhagen.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marble Church back",
+      "url": "https://commons.wikimedia.org/wiki/File:Marble_Church_back.jpg",
+      "author": "unknown (uploader, public domain)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marmorkirken Copenhagen dome",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_Copenhagen_dome.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marmorkirken Copenhagen dome from above",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_Copenhagen_dome_from_above.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marmorkirken - Kuppel Laterne",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_-_Kuppel_Laterne.jpg",
+      "author": "Wolfgang Sauber",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marmorkirken Copenhagen lantern close up",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_Copenhagen_lantern_close_up.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marmorkirken Copenhagen side entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_Copenhagen_side_entrance.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/copenhagen-frederiks-kirke.glb",
+  "source": "generators/copenhagen-frederiks-kirke.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wismar-zeughaus",
+  "name": "Zeughaus",
+  "model": "wismar-zeughaus",
+  "place": "wismar",
+  "wikidata": "Q439771",
+  "lng": 11.4578942,
+  "lat": 53.893315,
+  "bearing": 319.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/94239856"
+  ]
+}
