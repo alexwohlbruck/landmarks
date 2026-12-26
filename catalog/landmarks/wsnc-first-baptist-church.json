@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-first-baptist-church",
+  "name": "First Baptist Church on Fifth",
+  "model": "wsnc-first-baptist-church",
+  "place": "winston-salem-area",
+  "lng": -80.2496091,
+  "lat": 36.0998268,
+  "bearing": 351.05,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/601145563"
+  ]
+}
