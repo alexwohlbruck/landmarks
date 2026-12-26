@@ -281,8 +281,8 @@ function fineTrack({ deck, red, white }: Parts) {
     const rail = (u: number, h: number, t: number) => [
       edge((i) => [w(i), u], (i) => [w(i), u - h], [sg, 0]), edge((i) => [w(i) - sg * t, u], (i) => [w(i), u - h], [-sg, -0.4]), edge((i) => [w(i) - sg * t, u], (i) => [w(i), u], [0, 1]),
     ]
-    sweep(red, keep, rail(1.15, 0.15, 0.12), (i) => open(i) || north(F[ring(i)]))
-    sweep(white, keep, rail(1.15, 0.15, 0.12), (i) => open(i) || !north(F[ring(i)]))
+    sweep(red, keep, rail(1.15, 0.2, 0.17), (i) => open(i) || north(F[ring(i)]))
+    sweep(white, keep, rail(1.15, 0.2, 0.17), (i) => open(i) || !north(F[ring(i)]))
     sweep(white, keep, rail(0.62, 0.1, 0.08), open)
   }
   for (let i = 0; i < N; i += 4) {
@@ -454,6 +454,8 @@ function buildings(P: Parts, detail: boolean) {
 
 // ------------------------------------------------------- the structure -----
 /**
+ * The frame's members are drawn about half as thick again as the real ones, a
+ * little stylised so that they read and do not shimmer (the user's wish).
  * The steel frame: a bent every bay (two posts that run on up past the deck
  * to carry the handrail, a beam under the track), ties at common levels along
  * and across, and the riveted diagonal bracing. A lower track takes the posts
@@ -482,7 +484,7 @@ function structure(p: Part, detail: boolean) {
     bents.push({ i, z: f.p[2], d: a, post: [null, null] })
     s += (dot(a, b) < 0.95 ? 3.7 : 3) * (detail ? 1 : 2.1) / STEP
   }
-  const order = [...bents].sort((a, b) => b.z - a.z), W = detail ? 0.18 : 0.34
+  const order = [...bents].sort((a, b) => b.z - a.z), W = detail ? 0.3 : 0.46
   for (const b of order) {
     if (b.z < 1.3) continue
     const f = F[b.i], l = flat(f.left), tun = inTunnel(b.i)
@@ -511,7 +513,7 @@ function structure(p: Part, detail: boolean) {
     const [A, B] = b.post, e = (k: number, sg: number): V3 => { const q = b.post[k], low = q && Math.hypot(q.x - f.p[0], q.y - f.p[1]) > 2.2 ? 0.6 : 0; return q ? [q.x, q.y, f.p[2] + f.left[2] * sg * 1.4 - (tun ? 0.75 : 0.5) - low] : on(f, sg * half(b.i, sg), -0.5) }
     if ((A || B) && (detail || tun)) {
       const own = (sg: number) => on(f, sg * (half(b.i, sg) - 0.03), tun ? -0.75 : -0.5), end = (k: number, sg: number) => (free([own(sg), e(k, sg)], 0.1, b.i, 3) ? e(k, sg) : own(sg))
-      bar(p, end(0, 1), end(1, -1), [0, 0, 1], detail ? 0.22 : 0.35, detail ? 0.16 : 0.3)
+      bar(p, end(0, 1), end(1, -1), [0, 0, 1], detail ? 0.34 : 0.46, detail ? 0.28 : 0.4)
     }
   }
   const done = new Set<string>(), id = (q: Post) => posts.indexOf(q)
@@ -520,18 +522,18 @@ function structure(p: Part, detail: boolean) {
   bents.forEach((b, k) => {
     const c = bents[k + 1], [A, B] = b.post
     // Ties across the bent.
-    if (A && B && A !== B) for (let z = LV; z < Math.min(A.top, B.top) - 1; z += LV) if (detail && once(A, B, `x${z}`) && clear(P(A, z), P(B, z), b.i, 0.05)) rod(p, P(A, z), P(B, z), 0.085)
+    if (A && B && A !== B) for (let z = LV; z < Math.min(A.top, B.top) - 1; z += LV) if (detail && once(A, B, `x${z}`) && clear(P(A, z), P(B, z), b.i, 0.13)) rod(p, P(A, z), P(B, z), 0.13)
     if (!c) return
     for (const s of [0, 1]) {
       const a = b.post[s], e = c.post[s]
       if (!a || !e || a === e || Math.hypot(a.x - e.x, a.y - e.y) > (detail ? 5.5 : 11)) continue
       const top = Math.min(a.top, e.top)
-      for (let z = LV; z < top - 0.9; z += LV) if (once(a, e, `y${z}`) && clear(P(a, z), P(e, z), b.i, 0.05)) (detail ? rod(p, P(a, z), P(e, z), 0.09) : bar(p, P(a, z), P(e, z), [0, 0, 1], 0.42, 0.28))
+      for (let z = LV; z < top - 0.9; z += LV) if (once(a, e, `y${z}`) && clear(P(a, z), P(e, z), b.i, 0.14)) (detail ? rod(p, P(a, z), P(e, z), 0.14) : bar(p, P(a, z), P(e, z), [0, 0, 1], 0.42, 0.28))
       // One diagonal to a panel, turned about from bay to bay and storey to storey.
       if (!detail && top < 7) continue
       for (let z = 0, m = 0; z < top - 1.4; z += LV, m++) {
         const hi = [Math.min(z + LV, a.top), Math.min(z + LV, e.top)], q = (k + m) % 2 ? [P(a, z), P(e, hi[1])] : [P(a, hi[0]), P(e, z)]
-        if (once(a, e, `d${m}`) && clear(q[0] as V3, q[1] as V3, b.i, 0.05)) rod(p, q[0] as V3, q[1] as V3, detail ? 0.075 : 0.14)
+        if (once(a, e, `d${m}`) && clear(q[0] as V3, q[1] as V3, b.i, 0.13)) rod(p, q[0] as V3, q[1] as V3, detail ? 0.12 : 0.19)
       }
     }
   })
@@ -542,7 +544,7 @@ function structure(p: Part, detail: boolean) {
 
   // The flat braced trusses across the two big turns, 13.3 m up.
   const truss = (a0: P2, a1: P2, b0: P2, b1: P2, n: number, struts: [P2, P2][]) => {
-    const z = 13.3, r = detail ? 0.1 : 0.2, q = (v: P2): V3 => [...v, z]
+    const z = 13.3, r = detail ? 0.15 : 0.26, q = (v: P2): V3 => [...v, z]
     rod(p, q(a0), q(a1), r); rod(p, q(b0), q(b1), r)
     for (let k = 0; k <= n; k++) {
       rod(p, q(mixP(a0, a1, k / n)), q(mixP(b0, b1, k / n)), r * 0.8)
