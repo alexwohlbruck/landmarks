@@ -1,0 +1,14 @@
+{
+  "id": "avl-biltmore-winery",
+  "name": "Biltmore Winery",
+  "model": "avl-biltmore-winery",
+  "place": "asheville-area",
+  "lng": -82.581455,
+  "lat": 35.555309,
+  "bearing": 37.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/599422915"
+  ]
+}
