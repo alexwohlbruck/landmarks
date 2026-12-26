@@ -1,0 +1,12 @@
+{
+  "id": "avl-pack-square-pavilion",
+  "name": "Bascom Lamar Lunsford Stage",
+  "model": "avl-pack-square-pavilion",
+  "lng": -82.549088,
+  "lat": 35.595621,
+  "bearing": 76.14,
+  "elevation": 0,
+  "minzoom": 16,
+  "place": "asheville-area",
+  "replaces": []
+}

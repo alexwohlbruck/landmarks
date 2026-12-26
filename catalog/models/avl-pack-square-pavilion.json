@@ -1,0 +1,69 @@
+{
+  "id": "avl-pack-square-pavilion",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "other",
+  "tags": [
+    "stage",
+    "pavilion",
+    "park",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Asheville NC 2022 Symphony in the Park - 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_NC_2022_Symphony_in_the_Park_-_2.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville NC 2022 Symphony in the Park - 7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_NC_2022_Symphony_in_the_Park_-_7.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Pack Square Park 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pack_Square_Park_5.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Buncombe County Courthouse and Asheville City Hall, Court Plaza, Asheville, NC - 53419470168.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse_and_Asheville_City_Hall,_Court_Plaza,_Asheville,_NC_-_53419470168.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Buncombe County Building and Asheville City Hall, night view, 21 April 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Building_and_Asheville_City_Hall,_night_view,_21_April_2025.jpg",
+      "author": "Bill McMannis",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Pack Square Park Asheville 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pack_Square_Park_Asheville_3.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-pack-square-pavilion.glb",
+  "detail": "models/avl-pack-square-pavilion.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-pack-square-pavilion.ts"
+}
