@@ -1,6 +1,8 @@
 {
   "id": "clt-optimist-hall",
   "file": "models/clt-optimist-hall.glb",
+  "detail": "models/clt-optimist-hall.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/clt-optimist-hall.ts",
@@ -19,6 +21,79 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    }
+  ],
+  "references": [
+    {
+      "title": "Optimist Hall Sign Main Entrance Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Optimist_Hall_Sign_Main_Entrance_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Optimist Hall main entrance on North Brevard St Mid-October 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Optimist_Hall_main_entrance_on_North_Brevard_St_Mid-October_2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Optimist Hall Sign along Parkwood Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Optimist_Hall_Sign_along_Parkwood_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Optimist Hall Porch on Parkwood Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Optimist_Hall_Porch_on_Parkwood_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fonta Flora Brewery Optimist Hall Mid-April 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Fonta_Flora_Brewery_Optimist_Hall_Mid-April_2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Optimist Hall Main Level Courtyard Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Optimist_Hall_Main_Level_Courtyard_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "16th St Duke Innovation Center at Optimist Hall Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:16th_St_Duke_Innovation_Center_at_Optimist_Hall_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Duke Energy Optimist Hall Innovation Center November 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_Optimist_Hall_Innovation_Center_November_2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20211030_optimist_hall",
+      "url": "https://www.flickr.com/photos/125583916@N08/51642486360/",
+      "author": "denton.harryman",
+      "license": "CC0"
+    },
+    {
+      "title": "Duke Energy logo",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_logo.svg",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery, latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
     }
   ],
   "tags": [],
