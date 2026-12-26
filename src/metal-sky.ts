@@ -13,7 +13,7 @@ type RGB = [number, number, number]
 
 const SKIES = {
   day: {
-    zenith: [0.23, 0.39, 0.64], horizon: [0.8, 0.87, 0.93], ground: [0.56, 0.53, 0.48], under: [0.2, 0.19, 0.175],
+    zenith: [0.34, 0.46, 0.62], horizon: [0.84, 0.88, 0.92], ground: [0.67, 0.65, 0.61], under: [0.24, 0.235, 0.22],
     glow: [0.45, 0.41, 0.34], lights: [0, 0, 0],
   },
   // A dark sky and ground with the city's lights along the horizon, as night photos of polished steel show it.
