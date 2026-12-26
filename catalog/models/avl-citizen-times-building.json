@@ -1,0 +1,56 @@
+{
+  "id": "avl-citizen-times-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "newspaper",
+    "art-moderne",
+    "radio-station"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Anthony Lord’s 1938-39 limestone and glass-block newspaper building, now home to Citizen Vinyl.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Citizen-Times Building, O'Henry Avenue, Asheville, NC (2019)",
+      "url": "https://www.flickr.com/photos/warrenlemay/46018645444/",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Citizen-Times Building, O'Henry Avenue, Asheville, NC (2023)",
+      "url": "https://www.flickr.com/photos/warrenlemay/53419037215/",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville Citizen building",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Citizen_building.jpg",
+      "author": "RadioFan",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "North Carolina Architects & Builders: Asheville Citizen-Times Building",
+      "url": "https://ncarchitects.lib.ncsu.edu/buildings/B003703"
+    }
+  ],
+  "file": "models/avl-citizen-times-building.glb",
+  "source": "generators/avl-citizen-times-building.ts",
+  "detail": "models/avl-citizen-times-building.detail.glb",
+  "detailZoom": 16
+}
