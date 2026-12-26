@@ -1,0 +1,99 @@
+{
+  "id": "ilm-new-hanover-courthouse",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "clock-tower",
+    "romanesque-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "New Hanover County Courthouse 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County_Courthouse_2023.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Hanover County Courthouse (March 2023) 24.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County_Courthouse_(March_2023)_24.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Hanover County Courthouse (March 2023) 22.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County_Courthouse_(March_2023)_22.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Hanover County Courthouse (March 2023) 21.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County_Courthouse_(March_2023)_21.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Hanover County Courthouse (March 2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County_Courthouse_(March_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Hanover County Courthouse (March 2023) 14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County_Courthouse_(March_2023)_14.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Hanover County Courthouse (March 2023) 13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County_Courthouse_(March_2023)_13.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Hanover County, NC, courthouse IMG 4363.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County,_NC,_courthouse_IMG_4363.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "New Hanover County Courthouse.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Hanover_County_Courthouse.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wilmington theater and banking area.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilmington_theater_and_banking_area.JPG",
+      "author": "M. Tirrell Rhines",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Court House and City Hall, Wilmington, N.C.",
+      "url": "https://www.flickr.com/photos/unclibraries_commons/22679913458/",
+      "author": "UNC Libraries Commons",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/ilm-new-hanover-courthouse.glb",
+  "detail": "models/ilm-new-hanover-courthouse.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-new-hanover-courthouse.ts"
+}
