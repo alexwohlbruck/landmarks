@@ -1,0 +1,63 @@
+{
+  "id": "avl-hotel-indigo",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "high-rise",
+    "modern",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hotel Indigo Asheville 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Indigo_Asheville_1.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Indigo Asheville.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Indigo_Asheville.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Indigo, Asheville, NC (46690369872).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Indigo,_Asheville,_NC_(46690369872).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Hotel Indigo, Asheville, NC (46690371732).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Indigo,_Asheville,_NC_(46690371732).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Short Street, Montford, Asheville, NC (46017432654).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Short_Street,_Montford,_Asheville,_NC_(46017432654).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    }
+  ],
+  "file": "models/avl-hotel-indigo.glb",
+  "detail": "models/avl-hotel-indigo.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-hotel-indigo.ts"
+}
