@@ -23,6 +23,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Michael Brown",
+      "kind": "person",
+      "role": "artist, Snorting Bull sign",
+      "url": "https://www.wral.com/durham-bulls-start-work-on-new-snorting-bull/19425221/"
     }
   ],
   "references": [
@@ -121,6 +127,42 @@
       "url": "https://commons.wikimedia.org/wiki/File:DurhamBull080526.JPG",
       "author": "Baseball Bugs",
       "license": "Public domain"
+    },
+    {
+      "title": "Durham Bulls Athletic Park (April 2023) 30.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_(April_2023)_30.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Durham Bulls Athletic Park (April 2023) 43.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_(April_2023)_43.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Durham Bulls Athletic Park (September 2022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_(September_2022).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Durham Bulls Athletic Park Bull v3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_Bull_v3.jpg",
+      "author": "Sisipherr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Durham Bulls Athletic Park Durham.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park_Durham.JPG",
+      "author": "JamesReyes",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Durham Bulls start work on new Snorting Bull (2020)",
+      "url": "https://www.wral.com/durham-bulls-start-work-on-new-snorting-bull/19425221/",
+      "author": "WRAL",
+      "license": "Reference only"
     }
   ],
   "file": "models/dur-bulls-athletic-park.glb",
