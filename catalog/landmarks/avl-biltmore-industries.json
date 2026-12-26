@@ -1,0 +1,14 @@
+{
+  "id": "avl-biltmore-industries",
+  "model": "avl-biltmore-industries",
+  "name": "Charlotte Yale Building, Biltmore Industries",
+  "lng": -82.544589,
+  "lat": 35.621749,
+  "bearing": 4.67,
+  "elevation": 0,
+  "minzoom": 16,
+  "place": "asheville-area",
+  "replaces": [
+    "way/1134139479"
+  ]
+}

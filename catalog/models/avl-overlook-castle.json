@@ -1,0 +1,56 @@
+{
+  "id": "avl-overlook-castle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "castle",
+    "historic",
+    "stone",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Seely's Castle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Seely%27s_Castle.jpg",
+      "author": "Peteh00182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Overlook Castle in 1920.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Overlook_Castle_in_1920.jpg",
+      "author": "Unknown author",
+      "license": "Public domain"
+    },
+    {
+      "title": "Overlook Castle from I-240.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Overlook_Castle_from_I-240.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "National Register of Historic Places nomination: Overlook (80002804)",
+      "url": "https://files.nc.gov/ncdcr/nr/BN0037.pdf"
+    }
+  ],
+  "file": "models/avl-overlook-castle.glb",
+  "detail": "models/avl-overlook-castle.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-overlook-castle.ts"
+}

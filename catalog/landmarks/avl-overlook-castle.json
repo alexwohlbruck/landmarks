@@ -1,0 +1,15 @@
+{
+  "id": "avl-overlook-castle",
+  "model": "avl-overlook-castle",
+  "name": "Overlook (Seely's Castle)",
+  "lng": -82.534333,
+  "lat": 35.611078,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "asheville-area",
+  "wikidata": "Q7113808",
+  "replaces": [
+    "way/1245144392"
+  ]
+}
