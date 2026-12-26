@@ -1,6 +1,7 @@
 {
   "id": "chrysler-building",
   "file": "models/chrysler-building.glb",
+  "detail": "models/chrysler-building.detail.glb",
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/chrysler-building.ts",

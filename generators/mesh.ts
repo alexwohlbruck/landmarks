@@ -224,6 +224,11 @@ export type MaterialSpec = {
    * Written as the `_FLOODLIGHT` attribute; see Night in `STYLE.md`.
    */
   floodlight?: (p: V3, n: V3) => number
+  /**
+   * The part's UVs number its window panes instead of placing a picture, and
+   * are written as the `_PANES` attribute; see Night in `STYLE.md`.
+   */
+  panes?: boolean
 }
 
 /** A quaternion, [x, y, z, w], in the map frame like everything else here. */
@@ -358,13 +363,14 @@ export function writeGlb(
       const known = share ? materials.findIndex((m) => m.name === material.name) : -1
       const index = known >= 0 ? known : addMaterial(material)
       const textured = !!(material.mask || material.texture)
-      const { pos, nrm, uv, index: corners } = weld(part, textured)
+      const { pos, nrm, uv, index: corners } = weld(part, textured || !!material.panes)
       const flood = material.floodlight && floodlightOf(pos, nrm, material.floodlight)
       primitives.push({
         attributes: {
           POSITION: accessor(pos, 'VEC3', 34962, true),
           NORMAL: accessor(nrm, 'VEC3', 34962),
           ...(textured ? { TEXCOORD_0: accessor(uv, 'VEC2', 34962) } : {}),
+          ...(material.panes && !textured ? { _PANES: accessor(uv, 'VEC2', 34962) } : {}),
           ...(flood ? { _FLOODLIGHT: accessor(flood, 'SCALAR', 34962) } : {}),
         },
         indices: accessor(corners, 'SCALAR', 34963),
