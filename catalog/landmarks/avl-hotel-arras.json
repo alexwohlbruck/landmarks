@@ -1,0 +1,14 @@
+{
+  "id": "avl-hotel-arras",
+  "name": "Kimpton Hotel Arras",
+  "model": "avl-hotel-arras",
+  "place": "asheville-area",
+  "lng": -82.5521594,
+  "lat": 35.5952182,
+  "bearing": 347.77,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/379472906"
+  ]
+}
