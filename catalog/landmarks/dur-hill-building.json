@@ -1,0 +1,15 @@
+{
+  "id": "dur-hill-building",
+  "name": "Hill Building",
+  "model": "dur-hill-building",
+  "place": "durham-area",
+  "lng": -78.901869,
+  "lat": 35.996079,
+  "bearing": 15.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/30841396"
+  ],
+  "wikidata": "Q5762051"
+}

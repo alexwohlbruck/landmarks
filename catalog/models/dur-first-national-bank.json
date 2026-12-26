@@ -1,0 +1,97 @@
+{
+  "id": "dur-first-national-bank",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "neoclassical",
+    "historic",
+    "bank",
+    "office"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/dur-first-national-bank.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "First National Bank Building, Durham, NC (49160908778).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_National_Bank_Building,_Durham,_NC_(49160908778).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First National Bank Building, Durham, NC (49161389681).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_National_Bank_Building,_Durham,_NC_(49161389681).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First National Bank Building, Durham, NC (49161435466).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_National_Bank_Building,_Durham,_NC_(49161435466).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First National Bank Building, Durham, NC (49161438706).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_National_Bank_Building,_Durham,_NC_(49161438706).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First National Bank Building, Durham, NC (49161624462).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_National_Bank_Building,_Durham,_NC_(49161624462).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First National Bank Building, Durham, NC (49161625712).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_National_Bank_Building,_Durham,_NC_(49161625712).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First National Bank Building, Durham, NC (49161673792).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_National_Bank_Building,_Durham,_NC_(49161673792).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First National Bank Building, Durham, NC (49161674897).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_National_Bank_Building,_Durham,_NC_(49161674897).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Downtown Durham Historic District, additional documentation (2012)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1692ad.pdf",
+      "author": "Cynthia de Miranda"
+    },
+    {
+      "title": "Downtown Durham Historic District (1977)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1692.pdf",
+      "author": "H. McKelden Smith and John B. Flowers"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2012-2015, 2016-2019, latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-first-national-bank.glb",
+  "source": "generators/dur-first-national-bank.ts"
+}
