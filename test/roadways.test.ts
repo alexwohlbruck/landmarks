@@ -81,7 +81,6 @@ const KNOWN: Record<string, [number, string]> = {
   'cle-center-street-bridge': [1, 'steel 3.7 m over the road'],
   'det-ambassador-bridge': [7, 'the deck is up to 1 m too high'],
   'jax-dames-point-bridge': [20, 'the deck is up to 1 m too high'],
-  'jax-fuller-warren-bridge': [24, 'decks and a roof up to 3 m over the ramps'],
   'jax-main-street-bridge': [6, 'steel up to 2 m over the road'],
   'msp-robert-street-bridge': [3, 'the deck is up to 2 m too high at one end'],
   'niagara-whirlpool-rapids-bridge': [13, 'floor beams of the railway deck hang 2.9 m over the road'],
