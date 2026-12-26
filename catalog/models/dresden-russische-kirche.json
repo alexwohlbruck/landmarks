@@ -1,0 +1,166 @@
+{
+  "id": "dresden-russische-kirche",
+  "file": "models/dresden-russische-kirche.glb",
+  "detail": "models/dresden-russische-kirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-russische-kirche.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The Russian Orthodox church of St Simeon of the Wonderful Mountain in Dresden, built from 1872 to 1874 to plans by Harald Julius von Bosse. It has five blue onion domes on a cube with ogee gables and a bell tower with a tent roof and a gilded onion.",
+  "tags": [
+    "church",
+    "orthodox",
+    "onion-dome",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "! Russisch-Orthodoxe Kirche (Dresden) Glockenturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:!_Russisch-Orthodoxe_Kirche_(Dresden)_Glockenturm.jpg",
+      "author": "Frze",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "! Russisch-Orthodoxe Kirche (Dresden) Zwiebeltürme.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:!_Russisch-Orthodoxe_Kirche_(Dresden)_Zwiebelt%C3%BCrme.JPG",
+      "author": "Frze",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "20031108600DR Dresden-Süd Russische-Orthodoxe Kirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20031108600DR_Dresden-S%C3%BCd_Russische-Orthodoxe_Kirche.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20070830015DRDresden-Südvorstadt Russisch-Othodoxe Kirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20070830015DRDresden-S%C3%BCdvorstadt_Russisch-Othodoxe_Kirche.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250401.Russisch-Orthodoxe Kirche (Dresden).-011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250401.Russisch-Orthodoxe_Kirche_(Dresden).-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250401.Russisch-Orthodoxe Kirche (Dresden).-012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250401.Russisch-Orthodoxe_Kirche_(Dresden).-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250401.Russisch-Orthodoxe Kirche (Dresden).-013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250401.Russisch-Orthodoxe_Kirche_(Dresden).-013.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250401.Russisch-Orthodoxe Kirche (Dresden).-014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250401.Russisch-Orthodoxe_Kirche_(Dresden).-014.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250401.Russisch-Orthodoxe Kirche (Dresden).-015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250401.Russisch-Orthodoxe_Kirche_(Dresden).-015.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250404.Russisch-Orthodoxe Kirche (Dresden).-011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250404.Russisch-Orthodoxe_Kirche_(Dresden).-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250404.Russisch-Orthodoxe Kirche (Dresden).-012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250404.Russisch-Orthodoxe_Kirche_(Dresden).-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250404.Russisch-Orthodoxe Kirche (Dresden).-013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250404.Russisch-Orthodoxe_Kirche_(Dresden).-013.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Die Bauten von Dresden (1878) Illustrationsseite 052a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Bauten_von_Dresden_(1878)_Illustrationsseite_052a.jpg",
+      "author": "Ludwig Neumann, Hermann August Richter, Otto Siebdrat, Richard Steche, Robert Wi",
+      "license": "Public domain"
+    },
+    {
+      "title": "Die Bauten von Dresden (1878) Illustrationsseite 053a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Bauten_von_Dresden_(1878)_Illustrationsseite_053a.jpg",
+      "author": "Ludwig Neumann, Hermann August Richter, Otto Siebdrat, Richard Steche, Robert Wi",
+      "license": "Public domain"
+    },
+    {
+      "title": "Die Bauten von Dresden (1878) Illustrationsseite 054a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Bauten_von_Dresden_(1878)_Illustrationsseite_054a.jpg",
+      "author": "Ludwig Neumann, Hermann August Richter, Otto Siebdrat, Richard Steche, Robert Wi",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kuppeln der Russisch-Orthodoxe Kirche (Dresden) 2H1A7894WI.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuppeln_der_Russisch-Orthodoxe_Kirche_(Dresden)_2H1A7894WI.jpg",
+      "author": "Kora27",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "L03 205 Hl. Siemon von wunderaren Berge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L03_205_Hl._Siemon_von_wunderaren_Berge.jpg",
+      "author": "Falk2",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "L03 206 Hl. Siemon von wunderaren Berge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L03_206_Hl._Siemon_von_wunderaren_Berge.jpg",
+      "author": "Falk2",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "L03 207 Hl. Siemon von wunderaren Berge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L03_207_Hl._Siemon_von_wunderaren_Berge.jpg",
+      "author": "Falk2",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "L03 208 Hl. Siemon von wunderaren Berge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L03_208_Hl._Siemon_von_wunderaren_Berge.jpg",
+      "author": "Falk2",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Way 42706546",
+      "url": "https://www.openstreetmap.org/way/42706546",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

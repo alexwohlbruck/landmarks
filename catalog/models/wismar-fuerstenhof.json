@@ -1,0 +1,192 @@
+{
+  "id": "wismar-fuerstenhof",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "courthouse",
+    "renaissance",
+    "terracotta",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/wismar-fuerstenhof.detail.glb",
+  "detailZoom": 16,
+  "description": "The dukes of Mecklenburg's Renaissance residence in Wismar, now the local court: the Neues Haus of 1553-1554 with its limestone and terracotta friezes, pedimented terracotta windows and two sculpted portals, and the older brick Altes Haus, round an open courtyard.",
+  "references": [
+    {
+      "title": "Fürstenhof Wismar 2021 009",
+      "url": "https://commons.wikimedia.org/wiki/File:Fürstenhof_Wismar_2021_009.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fürstenhof Wismar 2021 007",
+      "url": "https://commons.wikimedia.org/wiki/File:Fürstenhof_Wismar_2021_007.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fürstenhof Wismar 2021 010",
+      "url": "https://commons.wikimedia.org/wiki/File:Fürstenhof_Wismar_2021_010.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fürstenhof Wismar 2021 011",
+      "url": "https://commons.wikimedia.org/wiki/File:Fürstenhof_Wismar_2021_011.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Fuerstenhof3",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Fuerstenhof3.jpg",
+      "author": "Niteshift (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Fuerstenhof4",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Fuerstenhof4.jpg",
+      "author": "Niteshift (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Fuerstenhof 2008-06-10 017",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Fuerstenhof_2008-06-10_017.jpg",
+      "author": "Niteshift (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Fuerstenhof 2008-06-10a",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Fuerstenhof_2008-06-10a.jpg",
+      "author": "Niteshift (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar 2010-by-RaBoe-050",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_2010-by-RaBoe-050.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar - duke manor - 20200816171933",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_duke_manor_-_20200816171933.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar - duke manor - 20200816172443",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_duke_manor_-_20200816172443.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Fuerstenhof 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Fuerstenhof_08.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2012.02.25.111314 Amtsgericht Fürstenhof Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.111314_Amtsgericht_Fürstenhof_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.25.111419 Amtsgericht Fürstenhof Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.111419_Amtsgericht_Fürstenhof_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.25.112938 Amtsgericht Marienkirche Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.112938_Amtsgericht_Marienkirche_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.25.113109 Amtsgericht Bliedenstrasse Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.113109_Amtsgericht_Bliedenstrasse_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.25.114218 Georgenkirche Vor dem Fürstenhof Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.114218_Georgenkirche_Vor_dem_Fürstenhof_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "Wismar Panorama Bliedenstrasse Fürstenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Panorama_Bliedenstrasse_Fürstenhof.jpg",
+      "author": "Schiwago",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Wismar-Fürstenhof1",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-Fürstenhof1.jpg",
+      "author": "Sten Porse",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Georgenkirche Wismar 2021 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Georgenkirche_Wismar_2021_001.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Marienkirche Panorama Georgenkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Marienkirche_Panorama_Georgenkirche.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-St-Georgen-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-St-Georgen-01.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9306",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9306.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Bare-earth model, 1 m (DGM)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-fuerstenhof.glb",
+  "source": "generators/wismar-fuerstenhof.ts"
+}

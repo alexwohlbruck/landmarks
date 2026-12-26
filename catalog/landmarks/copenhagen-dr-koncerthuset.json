@@ -1,0 +1,15 @@
+{
+  "id": "copenhagen-dr-koncerthuset",
+  "name": "DR Koncerthuset",
+  "model": "copenhagen-dr-koncerthuset",
+  "place": "copenhagen",
+  "lng": 12.5889817,
+  "lat": 55.6579296,
+  "bearing": 11.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1783715",
+  "replaces": [
+    "way/27220160"
+  ]
+}
