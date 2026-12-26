@@ -51,12 +51,16 @@
  * lawn — at 0.3-0.5 m its pipes vanish at map scale, and as bolder bands
  * across 180 m of lawn it would misdraw the park; the seating; the lawn; the
  * bracing behind the ribbons; the loudspeaker rig.
+ *
+ * Bare metal (STYLE.md): steel ribbons, clean and shiny in
+ * "Jay Pritzker Pavilion, Chicago, Illinois, Estados Unidos, 2012-10-20, DD 08.jpg",
+ * Diego Delso, CC BY-SA 3.0, Wikimedia Commons.
  */
 import { Part, addGltfTriangles, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
-const STEEL = finish('stainless', 0xd9dee2, 0.4)
-const STEEL_IN = finish('stainless-2', 0xb9c0c6, 0.4)
+const STEEL = finish('stainless', 0xd9dee2, 0.4, 1)
+const STEEL_IN = finish('stainless-2', 0xb9c0c6, 0.4, 1)
 // The canopy's concave face over the stage, always in shade from the seats.
 const SHADE = finish('stainless-3', 0x9ea4a9, 0.4)
 
