@@ -1,0 +1,38 @@
+{
+  "id": "ilm-cape-fear-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "armory",
+    "history"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cape Fear Museum in Wilmington, NC IMG 4427.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Fear_Museum_in_Wilmington,_NC_IMG_4427.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/ilm-cape-fear-museum.glb",
+  "detail": "models/ilm-cape-fear-museum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-cape-fear-museum.ts"
+}
