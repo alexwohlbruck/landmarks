@@ -1,0 +1,87 @@
+{
+  "id": "avl-flat-iron-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "neoclassical",
+    "hotel",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Flatiron building in Asheville North Carolina as seen from the roof of the Woolworth Building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flatiron_building_in_Asheville_North_Carolina_as_seen_from_the_roof_of_the_Woolworth_Building.jpg",
+      "author": "Mangodrake",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flat Iron Hotel in Asheville.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flat_Iron_Hotel_in_Asheville.jpg",
+      "author": "Mangodrake",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Asheville Flat Iron Building in Winter.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Flat_Iron_Building_in_Winter.jpg",
+      "author": "Mangodrake",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Flat Iron Building, Asheville, NC (46690391052).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flat_Iron_Building,_Asheville,_NC_(46690391052).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Flat Iron Building, Asheville, NC (31801751967).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flat_Iron_Building,_Asheville,_NC_(31801751967).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Flat Iron Building, Asheville, NC (31801752487).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flat_Iron_Building,_Asheville,_NC_(31801752487).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Flat Iron Building, Asheville, NC (31801754027).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flat_Iron_Building,_Asheville,_NC_(31801754027).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Flatiron Building Asheville.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flatiron_Building_Asheville.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville NC Sept 2020 Streetscape towards Flatiron Bldg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_NC_Sept_2020_Streetscape_towards_Flatiron_Bldg.jpg",
+      "author": "Han Zheng",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/avl-flat-iron-building.glb",
+  "detail": "models/avl-flat-iron-building.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-flat-iron-building.ts"
+}
