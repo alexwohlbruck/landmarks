@@ -1,0 +1,15 @@
+{
+  "id": "avl-harrahs-cherokee-center",
+  "name": "Harrah's Cherokee Center",
+  "model": "avl-harrahs-cherokee-center",
+  "place": "asheville-area",
+  "lng": -82.5554509,
+  "lat": 35.5975824,
+  "bearing": 332.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7863110",
+  "replaces": [
+    "way/237757140"
+  ]
+}
