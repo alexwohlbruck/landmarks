@@ -1,0 +1,12 @@
+{
+  "id": "ilm-grace-methodist-church",
+  "name": "Grace United Methodist Church",
+  "model": "ilm-grace-methodist-church",
+  "place": "wilmington-area",
+  "lng": -77.9448935,
+  "lat": 34.2393581,
+  "bearing": 354.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}
