@@ -33,7 +33,8 @@
     {
       "title": "NC Orthoimagery Program, latest statewide orthophoto",
       "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
-      "author": "NC Center for Geographic Information and Analysis, NC 911 Board"
+      "author": "NC Center for Geographic Information and Analysis, NC 911 Board",
+      "license": "NC OneMap terms: free and unrestricted use"
     }
   ],
   "file": "models/ilm-convention-center.glb",
