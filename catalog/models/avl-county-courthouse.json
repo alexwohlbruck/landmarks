@@ -1,0 +1,82 @@
+{
+  "id": "avl-county-courthouse",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "neoclassical",
+    "courthouse",
+    "civic",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Buncombe County Courthouse.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse.JPG",
+      "author": "Teemu08",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Buncombe County Courthouse, Asheville, NC (46019892304).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse,_Asheville,_NC_(46019892304).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Buncombe County Courthouse, Asheville, NC (46019893264).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse,_Asheville,_NC_(46019893264).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Buncombe County Courthouse, Asheville, NC (46019892334).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse,_Asheville,_NC_(46019892334).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Buncombe County Courthouse (March 2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse_(March_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Buncombe County Courthouse (February 2023) 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse_(February_2023)_3.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville City Hall-Buncombe County Courthouse (February 2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_City_Hall-Buncombe_County_Courthouse_(February_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Buncombe County Courthouse 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse_2.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-county-courthouse.glb",
+  "detail": "models/avl-county-courthouse.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-county-courthouse.ts"
+}
