@@ -9,6 +9,8 @@
     "coney-island"
   ],
   "reviewStatus": "unreviewed",
+  "detail": "models/nyc-thunderbolt.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -22,6 +24,12 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
     }
   ],
   "references": [
@@ -90,6 +98,77 @@
       "url": "https://commons.wikimedia.org/wiki/File:Coney_Is_Thunderbolt_03.jpg",
       "author": "Tdorante10",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island, old and new",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island,_old_and_new.jpg",
+      "author": "Zeb Martin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn Jul 2019 17",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_17.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn Jul 2019 18",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_18.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn Jul 2019 21",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_21.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn Jul 2019 26",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_26.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn Jul 2019 52",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_52.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Thunderbolt Coney Island August 2021 002",
+      "url": "https://commons.wikimedia.org/wiki/File:Thunderbolt_Coney_Island_August_2021_002.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Thunderbolt Coney Island August 2021 003",
+      "url": "https://commons.wikimedia.org/wiki/File:Thunderbolt_Coney_Island_August_2021_003.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn July 2024 027",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_July_2024_027.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Coney Is Thunderbolt 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Is_Thunderbolt_01.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Is Thunderbolt 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Is_Thunderbolt_04.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New York State orthoimagery, 2018 and 2024",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms",
+      "author": "New York State ITS Geospatial Services"
     }
   ],
   "file": "models/nyc-thunderbolt.glb",
