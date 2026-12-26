@@ -1,0 +1,111 @@
+{
+  "id": "dur-trinity-methodist-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "methodist",
+    "historic",
+    "gothic-revival",
+    "steeple"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/dur-trinity-methodist-church.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Tower and south side (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Durham,_NC_(49160872413).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Durham,_NC_(49160873853).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Steeple from Church Street (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Durham,_NC_(49161354346).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Steeple from down Church Street (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Church_Street,_Durham,_NC_(49161594067).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Front and entry bays (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Durham,_NC_(49161590382).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the north-east lawn (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Durham,_NC_(49161586952).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "South transept and nave (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Durham,_NC_(49160870143).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Chancel end and education building (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Durham,_NC_(49160866903).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Breezeway and education building (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Durham,_NC_(49161592162).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Downtown Durham Historic District Additional Documentation (National Register, 2012)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1692ad.pdf",
+      "author": "Cynthia de Miranda",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "Wikipedia: Trinity United Methodist Church (Durham, North Carolina)",
+      "url": "https://en.wikipedia.org/wiki/Trinity_United_Methodist_Church_(Durham,_North_Carolina)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-trinity-methodist-church.glb",
+  "source": "generators/dur-trinity-methodist-church.ts"
+}

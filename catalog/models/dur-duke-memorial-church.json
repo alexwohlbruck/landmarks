@@ -1,0 +1,116 @@
+{
+  "id": "dur-duke-memorial-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "methodist",
+    "historic",
+    "twin-towers"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/dur-duke-memorial-church.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "From the south-east (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49139797468).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Street front from the south-east (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:DUKE_MEMORIAL_UNITED_METHODIST_CHURCH,_DURHAM_COUNTY.jpg",
+      "author": "Jerrye & Roy Klotz, MD",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Street front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49140494092).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "East tower and portal (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49139802993).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West tower close up",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49140299806).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West transept and nave (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49139806238).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "East side of the rear wing (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49140485432).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Education building from the lawn (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49140495437).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "The lawn, arcades and link (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49140308226).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West building from the south-east (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49140501817).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West building from the car park (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Memorial_United_Methodist_Church,_Durham,_NC_(49140505197).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Wikipedia: Duke Memorial United Methodist Church",
+      "url": "https://en.wikipedia.org/wiki/Duke_Memorial_United_Methodist_Church",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-duke-memorial-church.glb",
+  "source": "generators/dur-duke-memorial-church.ts"
+}

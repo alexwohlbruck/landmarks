@@ -1,0 +1,15 @@
+{
+  "id": "dur-duke-memorial-church",
+  "name": "Duke Memorial United Methodist Church",
+  "model": "dur-duke-memorial-church",
+  "place": "durham-area",
+  "lng": -78.9095142,
+  "lat": 35.9974668,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/30840998"
+  ],
+  "wikidata": "Q5312831"
+}
