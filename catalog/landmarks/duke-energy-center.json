@@ -2,6 +2,8 @@
   "id": "duke-energy-center",
   "name": "Duke Energy Center",
   "model": "duke-energy-center",
+  "detail": "models/duke-energy-center.detail.glb",
+  "detailZoom": 16,
   "lng": -80.84873993,
   "lat": 35.22415675,
   "bearing": 50.3,
