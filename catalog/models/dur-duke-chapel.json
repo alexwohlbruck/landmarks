@@ -1,0 +1,142 @@
+{
+  "id": "dur-duke-chapel",
+  "file": "models/dur-duke-chapel.glb",
+  "detail": "models/dur-duke-chapel.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dur-duke-chapel.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "chapel",
+    "collegiate-gothic",
+    "tower",
+    "university",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The chapel at the centre of Duke University's West Campus, designed by Julian Abele of Horace Trumbauer's office and built between 1930 and 1935 in Duke stone and Indiana limestone, with a 210-foot tower.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2008-07-24 Duke Chapel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-07-24_Duke_Chapel.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Duke Chapel spire.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel_spire.jpg",
+      "author": "Ildar Sagdejev (User:Specious)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Chapel afar.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Chapel_afar.jpg",
+      "author": "Bluedog423",
+      "license": "Public domain"
+    },
+    {
+      "title": "Duke Chapel, West Campus of Duke University in Durham, NC, USA (36368361504).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel,_West_Campus_of_Duke_University_in_Durham,_NC,_USA_(36368361504).jpg",
+      "author": "Matt Walter from Durham, NC USA, USA",
+      "license": "CC0"
+    },
+    {
+      "title": "Duke Chapel, West Campus, Duke University, Durham, NC (48961064677).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48961064677).jpg",
+      "author": "Warren LeMay from Cullowhee, NC, United States",
+      "license": "CC0"
+    },
+    {
+      "title": "Duke Chapel, West Campus, Duke University, Durham, NC (48961063292).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48961063292).jpg",
+      "author": "Warren LeMay from Cullowhee, NC, United States",
+      "license": "CC0"
+    },
+    {
+      "title": "Duke Chapel, West Campus, Duke University, Durham, NC (48960882011).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48960882011).jpg",
+      "author": "Warren LeMay from Cullowhee, NC, United States",
+      "license": "CC0"
+    },
+    {
+      "title": "Duke University 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_University_08.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Duke Chapel (6986830102).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel_(6986830102).jpg",
+      "author": "Emory  Maiden",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Duke University Chapel in Durham, North Carolina on 7 February 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_University_Chapel_in_Durham,_North_Carolina_on_7_February_2026.jpg",
+      "author": "Progress P",
+      "license": "CC0"
+    },
+    {
+      "title": "Duke Chapel, West Campus, Duke University, Durham, NC (48961090317).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48961090317).jpg",
+      "author": "Warren LeMay from Cullowhee, NC, United States",
+      "license": "CC0"
+    },
+    {
+      "title": "Entrance, Duke Chapel, West Campus, Duke University, Durham, NC (48961060587).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance,_Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48961060587).jpg",
+      "author": "Warren LeMay from Cullowhee, NC, United States",
+      "license": "CC0"
+    },
+    {
+      "title": "Duke Chapel (351116366).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel_(351116366).jpg",
+      "author": "Brian Carlson from Overland Park, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Duke Chapel at night (351121617).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel_at_night_(351121617).jpg",
+      "author": "Brian Carlson from Overland Park, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Duke Chapel at night (351121270).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel_at_night_(351121270).jpg",
+      "author": "Brian Carlson from Overland Park, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NC OneMap orthophotos, 2010 to latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "State of North Carolina, NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "About the Chapel, Duke University Chapel",
+      "url": "https://chapel.duke.edu/about-chapel/",
+      "author": "Duke University"
+    },
+    {
+      "title": "Duke Chapel, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Duke_Chapel",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
