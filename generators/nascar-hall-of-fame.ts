@@ -416,6 +416,11 @@ function build(fine: boolean) {
   const east = refine([...eastS, ...TWIST.map(([up, low, keel]) => ({ up, low, keel }))], step)
   sweep(east)
   endCap(east[0], [0, -1, 0])
+  { // the wall behind the raked end, up to the tower's corner
+    const { up, keel } = east[0], top: V3 = [45.6, -5, ROOF]
+    face(stone, [top, keel, up], [0, -1, 0]); face(stone, [[43.5, 0.2, 11.1], [47.5, 0.2, 11.1], [47.5, 0.2, ROOF], [43.5, 0.2, ROOF]], [0, -1, 0])
+    face(stone, [top, up, [...inward([EAST[0], EAST[1]], 2.6)[0], ROOF]], U)
+  }
   const twistAt = eastS.length * step
   lip(east.slice(0, twistAt + 2 * step + 1), () => ROOF)
   // The wing's inner edge, facing the glass, where it stands clear of it.
@@ -512,7 +517,7 @@ function build(fine: boolean) {
     const n = right(foot[i], foot[i + 1])
     face(dark, [a, b, c], [n[0], n[1], -0.2]); face(dark, [a, c, d], [n[0], n[1], -0.2])
   }
-  const crown = inward(hall.slice(hall.findIndex(p => p[0] < 11)), p => table([[4, 0.02], [11, 1]], p[0]))
+  const crown = inward(hall.slice(hall.findIndex(p => p[0] < 11) - 1), p => table([[4, 0.02], [11, 1]], p[0]))
   walls(steel, crown, GLASS, RIM)
   {
     const back = inward(crown, 0.8)
