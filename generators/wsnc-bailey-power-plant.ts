@@ -47,6 +47,9 @@
  * (one storey over Fifth Street); the silos under their caps; ribbon windows
  * on the west side (the nomination has them, not their number); the second set
  * of letters on the stack's far side, as on the south stack.
+ * CORRECTED with wsnc-bailey-south: the letters and bands follow that stack's
+ * camera fit to the 2025 photo, in which both stacks carry them at one level
+ * (Co about 37 m up); the letters face 130 degrees in plan.
  * DOUBTS: no open photo shows the west and north sides, so they are plain.
  * The stack is lettered because the letters are what it is known by. No open
  * night photo was found, so only the windows light.
@@ -59,7 +62,7 @@ type Mat = 'brick' | 'concrete' | 'window' | 'white' | 'roof' | 'steel'
 
 const BASE = 0.6
 /** The stack: its centre, radii by height, the compass side (in plan) its letters face. */
-const STACK = { x: 14.2, y: -32.6, top: 62.5, letters: 149 }
+const STACK = { x: 14.2, y: -32.6, top: 62.5, letters: 130 }
 const TAPER: [number, number][] = [[BASE, 3.85], [8, 3.7], [25, 3.35], [62.5, 2.82]]
 
 function build(detail: boolean) {
@@ -177,7 +180,7 @@ function build(detail: boolean) {
   // The rim closes over the flue with a pale cover, as the orthophotos show.
   tube('steel', [[STACK.top, radius(RIM) + 0.14], [STACK.top, 2.2]], false)
   tube('roof', [[STACK.top, 2.2], [STACK.top + 0.35, 0.02]], false)
-  if (detail) for (const h of [58.5, 53.7, 49, 35.1]) {
+  if (detail) for (const h of [58.9, 54.7, 50.5, 38.5]) {
     const r = radius(h)
     tube('steel', [[h - 0.1, r - 0.05], [h - 0.1, r + 0.1]], false); tube('steel', [[h - 0.1, r + 0.1], [h + 0.1, r + 0.1]]); tube('steel', [[h + 0.1, r + 0.1], [h + 0.1, r - 0.05]], false)
   }
@@ -193,7 +196,8 @@ function build(detail: boolean) {
     o: [[[-0.2, 0.5], [0.2, 0.5], [0.44, 0.26], [0.44, -0.26], [0.2, -0.5], [-0.2, -0.5], [-0.44, -0.26], [-0.44, 0.26], [-0.2, 0.5]]],
     '.': [[[-0.31, 0], [0.31, 0]]],
   }
-  const word: [string, number, number][] = [['R', 60.1, 0], ['.', 57.8, 0], ['J', 55.4, 0], ['.', 53.1, 0], ['R', 50.6, 0], ['.', 48.2, 0], ['T', 45, 0], ['O', 41.6, 0], ['B', 38.2, 0], ['.', 36, 0], ['C', 32.6, -0.55], ['o', 32.2, 1.3]]
+  const word: [string, number, number][] = [['R', 60.1, 0], ['.', 58.2, 0], ['J', 56.2, 0], ['.', 54.2, 0], ['R', 52, 0], ['.', 50, 0], ['T', 47, 0], ['O', 44.4, 0], ['B', 41.6, 0], ['.', 39.6, 0], ['C', 36.9, -0.55], ['o', 36.5, 1.25]]
+  const K = 0.93 // as on the south stack (wsnc-bailey-south): in the photo the two match, Co level on both
   /** Splits long runs so that they follow the curve. */
   const wrap = (p: Pt[]) => p.flatMap((q, i): Pt[] => { if (!i) return [q]; const a = p[i - 1], n = Math.ceil(Math.abs(q[0] - a[0]) / (detail ? 0.5 : 0.85)) || 1; return Array.from({ length: n }, (_, k) => [a[0] + (q[0] - a[0]) * (k + 1) / n, a[1] + (q[1] - a[1]) * (k + 1) / n]) })
   for (const side of [0, 180]) for (const [ch, h, du] of word) {
@@ -202,7 +206,7 @@ function build(detail: boolean) {
     const a0 = (STACK.letters + side) * Math.PI / 180
     strokes(P.white, pen.paths, {
       width: ch === '.' ? 0.5 : ch === 'o' ? 0.36 : 0.46, depth: detail ? 0.07 : 0.1,
-      place: (u, v, w) => { const r = radius(h + v), t = a0 - (u + du) / r; return [STACK.x + (r + w) * Math.sin(t), STACK.y + (r + w) * Math.cos(t), Z(h + v)] },
+      place: (u, v, w) => { const z = h + v * K, r = radius(z), t = a0 - (u * K + du) / r; return [STACK.x + (r + w) * Math.sin(t), STACK.y + (r + w) * Math.cos(t), Z(z)] },
     })
   }
 
