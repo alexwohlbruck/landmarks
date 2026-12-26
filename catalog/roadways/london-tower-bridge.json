@@ -1,0 +1,68 @@
+{
+  "landmark": "london-tower-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [24951423],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [153173958, 97440715],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [153173959],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 2,
+      "ways": [153173986],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 2,
+      "ways": [153173987],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [245970470],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [443639060],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [444829914],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [444829916],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [494926897],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

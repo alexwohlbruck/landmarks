@@ -1,0 +1,20 @@
+{
+  "landmark": "nyc-pine-bank-arch",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 20.76,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [44225587],
+      "spread": 0.14,
+      "line": [
+        [-73.9790379, 40.7691439, 24.7],
+        [-73.9789042, 40.7692522, 24.7],
+        [-73.9788374, 40.7693063, 24.63]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

@@ -51,6 +51,10 @@
  * and the hedges in their planters. The inscription and the zodiac reliefs
  * are left out. Gold: the bright yellow of the regilding (2019), a little
  * muted; floodlit at night like the real statue.
+ *
+ * Bare metal (STYLE.md): gilding, clean and shiny in
+ * "Rockefeller Center Prometheus Statue Face Mask COVID19 New York City (50156727947).jpg",
+ * Anthony Quintano, CC BY 2.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { finishModel } from './nyc-570-lexington'
@@ -149,7 +153,7 @@ smooth(gold, q => {
 
 const lit = (k: number) => (p: V3, n: V3) => (n[2] > 0.85 ? k * 0.6 : k)
 finishModel('Prometheus', 'nyc-prometheus', [
-  { part: gold, material: { name: 'gilding', color: 0xe0ad45, roughness: 0.4, floodlight: lit(0.9) } },
+  { part: gold, material: { name: 'gilding', color: 0xf6be56, roughness: 0.25, metal: 1, floodlight: lit(0.9) } },
   { part: red, material: { name: 'red-granite', color: 0x9c6a5c, roughness: 0.6, floodlight: (p: V3) => (p[2] < 4.8 ? 0.5 : 0.15) } },
   { part: grey, material: { name: 'granite', color: 0xb9b6ae, roughness: 0.8 } },
   { part: water, material: { name: 'basin-water', color: 0x6c7d78, roughness: 0.2 } },

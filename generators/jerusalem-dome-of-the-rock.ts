@@ -103,6 +103,10 @@
  * arcades catch some light; the Western Wall is floodlit from the plaza.
  * The facade's arched windows read dark at night, so they are a dark tile
  * colour rather than `window`.
+ *
+ * Bare metal (STYLE.md): gilded dome, clean and shiny in
+ * "Jerusalem-2013-Temple Mount-Dome of the Rock & Chain 02.jpg",
+ * Godot13, CC BY-SA 4.0, Wikimedia Commons.
  */
 import clipping from 'polygon-clipping'
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
@@ -344,7 +348,7 @@ function upper(): Mat[] {
     { part: stone, material: { ...PALETTE.stone, floodlight: low } },
     { part: tile, material: { ...finish('dome-rock-tile', 0x6f90c4), floodlight: dome } },
     { part: dark, material: finish('dome-rock-arch', 0x3f5e98) },
-    { part: gold, material: { ...finish('dome-rock-gold', 0xe2b23f, 0.45), floodlight: () => 1 } },
+    { part: gold, material: { ...finish('dome-rock-gold', 0xf6be56, 0.3, 1), floodlight: () => 1 } },
     { part: lead, material: { ...PALETTE.roof, floodlight: dome } },
     { part: door, material: PALETTE.entrance },
   ].filter((p) => p.part.triangles > 0)

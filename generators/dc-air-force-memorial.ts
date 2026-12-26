@@ -41,6 +41,10 @@
  * its star are ground.
  *
  * Night: the three spires are floodlit from their feet to the tips.
+ *
+ * Bare metal (STYLE.md): steel spires, clean and shiny in
+ * "United States Air Force Memorial - February 2022 - 5.jpg",
+ * APK, CC BY-SA 4.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { finish } from './palette'
@@ -105,7 +109,7 @@ const { save } = await import('./dc-wwii-memorial')
 await save('dc-air-force-memorial', 'United States Air Force Memorial', [
   // Polished stainless steel: a light, cool grey that takes the sky.
   // At night the spires are lit from their feet, bright to the tips.
-  { part: steel, material: { ...finish('stainless-steel', 0xc8ccd0, 0.35), floodlight: (p: V3) => Math.max(0.55, 1 - p[2] / 160) } },
+  { part: steel, material: { ...finish('stainless-steel', 0xdadee1, 0.35, 1), floodlight: (p: V3) => Math.max(0.55, 1 - p[2] / 160) } },
   // The dais's dark granite paving edge, pulled light.
   { part: dais, material: finish('af-granite', 0x9a9c9c) },
 ], { bearing: 0 })

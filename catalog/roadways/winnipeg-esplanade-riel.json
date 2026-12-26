@@ -1,0 +1,14 @@
+{
+  "landmark": "winnipeg-esplanade-riel",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [33066632],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}
