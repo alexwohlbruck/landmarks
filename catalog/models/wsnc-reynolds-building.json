@@ -1,0 +1,169 @@
+{
+  "id": "wsnc-reynolds-building",
+  "file": "models/wsnc-reynolds-building.glb",
+  "detail": "models/wsnc-reynolds-building.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wsnc-reynolds-building.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "tags": [
+    "art-deco",
+    "skyscraper",
+    "historic",
+    "hotel"
+  ],
+  "description": "Shreve & Lamb's 1929 Art Deco headquarters for the R. J. Reynolds Tobacco Company, a stepped limestone tower often compared with their later Empire State Building.",
+  "references": [
+    {
+      "title": "Reynolds Building, Winston-Salem, 2025-02-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building,_Winston-Salem,_2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reynolds Building, Winston-Salem, 2025-02-28-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building,_Winston-Salem,_2025-02-28-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reynolds Building, Winston-Salem, 2025-02-28-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building,_Winston-Salem,_2025-02-28-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reynolds Building, Winston-Salem, 2025-03-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building,_Winston-Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reynolds Building, Winston-Salem, 2025-03-01-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building,_Winston-Salem,_2025-03-01-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reynolds Building, Winston-Salem, 2025-03-01-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building,_Winston-Salem,_2025-03-01-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reynolds Building, Winston-Salem, 2025-03-01-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building,_Winston-Salem,_2025-03-01-3.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Top of the Reynolds Building, Winston-Salem, 2025-02-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_of_the_Reynolds_Building,_Winston-Salem,_2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Top of the Reynolds Building, Winston-Salem, 2025-02-28-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_of_the_Reynolds_Building,_Winston-Salem,_2025-02-28-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Top of the Reynolds Building, Winston-Salem, 2025-03-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_of_the_Reynolds_Building,_Winston-Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Top of the Reynolds Building, Winston-Salem, 2025-03-01-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_of_the_Reynolds_Building,_Winston-Salem,_2025-03-01-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Top of the Reynolds Building, Winston-Salem, 2025-03-01-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_of_the_Reynolds_Building,_Winston-Salem,_2025-03-01-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Entrance to the Reynolds Building, Winston-Salem, 2025-02-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Reynolds_Building,_Winston-Salem,_2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Fourth Street entrance to the Reynolds Building, Winston-Salem, 2025-03-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Fourth_Street_entrance_to_the_Reynolds_Building,_Winston-Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Downtown in the evening, Winston-Salem, 2025-03-01-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_in_the_evening,_Winston-Salem,_2025-03-01-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Winston-Salem - Reynolds Building 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Reynolds_Building_01.jpg",
+      "author": "P. Hughes",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Winston-Salem - Reynolds Building 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Reynolds_Building_05.jpg",
+      "author": "P. Hughes",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Winston Tower & the Reynolds Building",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston_Tower_%26_the_Reynolds_Building.jpg",
+      "author": "Candeadly",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Reynolds Building - Winston-Salem, NC",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building_-_Winston-Salem,_NC.jpg",
+      "author": "Upstateherd",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Reynolds Building side",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolds_Building_side.jpg",
+      "author": "Chuck Allen",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "National Register of Historic Places registration form: Reynolds Building",
+      "url": "https://files.nc.gov/ncdcr/nr/FY2141.pdf",
+      "author": "Jen Hembree"
+    },
+    {
+      "title": "A Tale of Two Empires (night lighting)",
+      "url": "https://www.ourstate.com/a-tale-of-two-empires/",
+      "author": "Our State"
+    },
+    {
+      "title": "General manager talks about new hotel in iconic Winston-Salem building (night lighting)",
+      "url": "https://myfox8.com/spotlight/newsmakers/general-manager-talks-about-new-hotel-in-iconic-winston-salem-building/",
+      "author": "Fox 8 WGHP"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
