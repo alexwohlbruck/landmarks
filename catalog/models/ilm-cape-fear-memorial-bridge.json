@@ -1,0 +1,105 @@
+{
+  "id": "ilm-cape-fear-memorial-bridge",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "vertical-lift-bridge",
+    "truss-bridge",
+    "movable-bridge"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/ilm-cape-fear-memorial-bridge.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "BRIDGE 2024-05-07 Cape Fear Memorial Bridge Press Conf-401-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BRIDGE_2024-05-07_Cape_Fear_Memorial_Bridge_Press_Conf-401-1.jpg",
+      "author": "NCDOTcommunications",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BRIDGE 2024-05-07 Cape Fear Memorial Bridge Press Conf-410-4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BRIDGE_2024-05-07_Cape_Fear_Memorial_Bridge_Press_Conf-410-4.jpg",
+      "author": "NCDOTcommunications",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BRIDGE 2024-05-07 Cape Fear Memorial Bridge Press Conf-421-7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BRIDGE_2024-05-07_Cape_Fear_Memorial_Bridge_Press_Conf-421-7.jpg",
+      "author": "NCDOTcommunications",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BRIDGE 2024-05-07 Cape Fear Memorial Bridge Press Conf-431-12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BRIDGE_2024-05-07_Cape_Fear_Memorial_Bridge_Press_Conf-431-12.jpg",
+      "author": "NCDOTcommunications",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BRIDGE 2024-05-07 Cape Fear Memorial Bridge Press Conf-476-25.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BRIDGE_2024-05-07_Cape_Fear_Memorial_Bridge_Press_Conf-476-25.jpg",
+      "author": "NCDOTcommunications",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BRIDGE 2024-05-07 Cape Fear Memorial Bridge Press Conf-499-36.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BRIDGE_2024-05-07_Cape_Fear_Memorial_Bridge_Press_Conf-499-36.jpg",
+      "author": "NCDOTcommunications",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cape Fear Memorial Bridge (May 2023) 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Fear_Memorial_Bridge_(May_2023)_02.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cape Fear Memorial Bridge (June 2023) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Fear_Memorial_Bridge_(June_2023)_01.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cape Fear Memorial Bridge (July 2023) 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Fear_Memorial_Bridge_(July_2023)_03.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cape Fear Memorial Bridge (July 2023) 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Fear_Memorial_Bridge_(July_2023)_06.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cape Fear Memorial Bridge (December 2023) 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Fear_Memorial_Bridge_(December_2023)_04.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bridge - panoramio (41).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridge_-_panoramio_(41).jpg",
+      "author": "Idawriter",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/ilm-cape-fear-memorial-bridge.glb",
+  "source": "generators/ilm-cape-fear-memorial-bridge.ts"
+}
