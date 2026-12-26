@@ -1,0 +1,89 @@
+{
+  "id": "wsnc-single-sisters-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "historic",
+    "moravian",
+    "college",
+    "museum"
+  ],
+  "description": "The 1785 brick house of Salem's unmarried Moravian women, extended in 1819 and now part of Salem College.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Salem College, Old Salem, Winston-Salem, NC (49030560248)",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_College,_Old_Salem,_Winston-Salem,_NC_(49030560248).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Salem College, Old Salem, Winston-Salem, NC (49031064641)",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_College,_Old_Salem,_Winston-Salem,_NC_(49031064641).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Salem College, Old Salem, Winston-Salem, NC (49031063896)",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_College,_Old_Salem,_Winston-Salem,_NC_(49031063896).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Salem College, Old Salem, Winston-Salem, NC (49031282437)",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_College,_Old_Salem,_Winston-Salem,_NC_(49031282437).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Salem College, Old Salem, Winston-Salem, NC (49031281287)",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_College,_Old_Salem,_Winston-Salem,_NC_(49031281287).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Single Sisters’ House, Old Salem, 2025-03-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Single_Sisters’_House,_Old_Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Historic American Buildings Survey, Thomas T. Waterman, Photographer 1940 EAST ELEVATION. - Salem College, Sisters House, 619-621 South Church Street, Winston-Salem, Forsyth HABS NC,34-WINSA,8B-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Thomas_T._Waterman,_Photographer_1940_EAST_ELEVATION._-_Salem_College,_Sisters_House,_619-621_South_Church_Street,_Winston-Salem,_Forsyth_HABS_NC,34-WINSA,8B-3.tif",
+      "author": "Thomas T. Waterman, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-single-sisters-house.glb",
+  "source": "generators/wsnc-single-sisters-house.ts",
+  "detail": "models/wsnc-single-sisters-house.detail.glb",
+  "detailZoom": 16
+}
