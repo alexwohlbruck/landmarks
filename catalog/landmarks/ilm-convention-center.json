@@ -1,0 +1,14 @@
+{
+  "id": "ilm-convention-center",
+  "name": "Wilmington Convention Center",
+  "model": "ilm-convention-center",
+  "place": "wilmington-area",
+  "lng": -77.95124,
+  "lat": 34.242667,
+  "bearing": 354.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/683439741"
+  ]
+}
