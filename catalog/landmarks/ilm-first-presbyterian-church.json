@@ -1,0 +1,14 @@
+{
+  "id": "ilm-first-presbyterian-church",
+  "name": "First Presbyterian Church",
+  "model": "ilm-first-presbyterian-church",
+  "place": "wilmington-area",
+  "lng": -77.94519,
+  "lat": 34.23342,
+  "bearing": 355,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/974385246"
+  ]
+}

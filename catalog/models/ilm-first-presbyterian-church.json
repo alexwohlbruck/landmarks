@@ -1,0 +1,87 @@
+{
+  "id": "ilm-first-presbyterian-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic-revival",
+    "spire",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "First Presbyterian Church - Wilmington, North Carolina 01",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_-_Wilmington,_North_Carolina_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Presbyterian Church - Wilmington, North Carolina 02",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_-_Wilmington,_North_Carolina_02.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Presbyterian Church - Wilmington, North Carolina 03",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_-_Wilmington,_North_Carolina_03.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Presbyterian Church - Wilmington, North Carolina 04",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_-_Wilmington,_North_Carolina_04.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Presbyterian Church - Wilmington, North Carolina 05",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_-_Wilmington,_North_Carolina_05.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Presbyterian Church - Wilmington, North Carolina 06",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_-_Wilmington,_North_Carolina_06.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Presbyterian Church Wilmington",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_Wilmington.jpg",
+      "author": "Edward Orde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Presbyterian Church Wilmington NC",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_Wilmington_NC.jpg",
+      "author": "Firstonthird",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wilmington NC 1st Presby PHS1064",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilmington_NC_1st_Presby_PHS1064.jpg",
+      "author": "Unknown author",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/ilm-first-presbyterian-church.glb",
+  "detail": "models/ilm-first-presbyterian-church.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-first-presbyterian-church.ts"
+}
