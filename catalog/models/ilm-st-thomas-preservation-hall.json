@@ -1,0 +1,70 @@
+{
+  "id": "ilm-st-thomas-preservation-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "catholic",
+    "gothic-revival",
+    "historic",
+    "african-american-history"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Saint Thomas Preservation Hall - Wilmington, North Carolina 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Thomas_Preservation_Hall_-_Wilmington,_North_Carolina_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Thomas Preservation Hall - Wilmington, North Carolina 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Thomas_Preservation_Hall_-_Wilmington,_North_Carolina_02.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Thomas Preservation Hall - Wilmington, North Carolina 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Thomas_Preservation_Hall_-_Wilmington,_North_Carolina_03.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Thomas Preservation Hall - Wilmington, North Carolina 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Thomas_Preservation_Hall_-_Wilmington,_North_Carolina_04.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Thomas Preservation Hall.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Thomas_Preservation_Hall.jpg",
+      "author": "Banjonosepicker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St Thomas the Apostle Church Plaque.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Thomas_the_Apostle_Church_Plaque.jpg",
+      "author": "Banjonosepicker",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/ilm-st-thomas-preservation-hall.glb",
+  "detail": "models/ilm-st-thomas-preservation-hall.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-st-thomas-preservation-hall.ts"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ilm-kenan-memorial-fountain",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "fountain",
+  "tags": [
+    "memorial",
+    "historic",
+    "beaux-arts"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Carrère & Hastings",
+      "kind": "organization",
+      "url": "https://en.wikipedia.org/wiki/Carr%C3%A8re_and_Hastings",
+      "role": "architects, Kenan Memorial Fountain (1921)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bellamy Mansion in Wilmington, NC IMG 4280.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bellamy_Mansion_in_Wilmington,_NC_IMG_4280.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kenan Memorial Fountain, Wilmington (Commemorative Landscapes of North Carolina)",
+      "url": "https://docsouth.unc.edu/commland/monument/401/"
+    }
+  ],
+  "file": "models/ilm-kenan-memorial-fountain.glb",
+  "detail": "models/ilm-kenan-memorial-fountain.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-kenan-memorial-fountain.ts"
+}
