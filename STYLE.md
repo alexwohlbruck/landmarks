@@ -202,7 +202,8 @@ ground, tinted by its own colour.
   defining feature (a stadium's black towers, a dark spire against pale
   roofs) stays dark enough to read, but no darker than charcoal `#4a4f57`.
 - **At most six materials**, each covering a broad region. One colour for
-  the whole body is also wrong: walls, windows, trim and roof at least.
+  the whole body is also wrong: walls, windows, trim and roof at least. A
+  close-up model may use up to twelve (see "Close-up models").
 - Roof gardens are muted green as a finish; real copper, slate or tile roofs
   use `copper`, `patina` or `roof`.
 
@@ -243,6 +244,36 @@ gives each builder one or two landmarks at a time so it doesn't.
 - **At least three rounds.** Each round puts renders beside photos from the
   same sides and names what still differs. A model is done when what is left
   is only what this bar leaves out or no photo shows.
+
+### Close-up models
+
+A few of the most famous landmarks, the ones people zoom in on, get a richer
+detail model. The low model stays as it is and is what everybody sees from
+further away, so a close-up model may go past "Not too fine" and the limit
+of six materials:
+
+- **Every real window, set back in the wall.** Lights, mullions and floors at
+  their real count, with a reveal of 0.2 to 0.8 m. The shadowed reveal is
+  what makes a wall look built rather than drawn.
+- **What gives the building its name**, at its real count: a crown's rods, a
+  cornice's brackets, a skylight's ribs, bowed bays, famous lettering.
+- **Real roofs.** Parapets with a back to them, stair heads, plant and
+  skylights, since a map looks down.
+- **Up to twelve materials**, each one something the photos show. Neighbouring
+  finishes stay close in tone, so that the model is calm from a distance.
+- **Still no textures and no bolts**, nothing thinner than about 0.1 m, and
+  nothing no photo shows. Say in the generator what was estimated.
+- **The same budget** as any detail model: 40,000 triangles and 1.5 MB. Spend
+  it well: draw a storeyed front as one sheet of glass with piers and bands
+  in front of it, and leave out faces nobody can see.
+- **Every pane numbered.** The `window*` parts of a close-up model carry
+  `_PANES` (see "Night"), so that a map can light single windows in it. The
+  kit's `bays`, `bent`, `arch`, `opening` and `glass` number theirs.
+- **Dark walls at night.** With real windows to light, leave `_FLOODLIGHT` to
+  what is lit in photos and small beside the building: a crown, a sign's
+  wall, a spire.
+- **Drawn late enough.** Keep `detailZoom` at 17, or 16 for a tower over
+  about 150 m, so that fine parts never shrink below a pixel or two.
 
 ## Budget
 
@@ -313,6 +344,16 @@ vertex's position and normal, so it can be shaped like the real lighting
 the parts that are really lit. It costs no material, and readers that don't
 know it ignore it. (Parchment also glows painted `window*` textures
 by their alpha, for older models; new models have no textures.)
+
+A close-up model says which pane every bit of its glass belongs to, in a
+`_PANES` vertex attribute on its `window*` parts: two floats, how many panes
+along the wall and how many storeys up. Whole numbers are the edges between
+panes, so one sheet of glass behind twenty bays runs from 0 to 20, and a map
+that lights windows takes the whole part of the two as the pane's number.
+Numbers follow each other along a storey, no two panes of a model share a
+number unless it has more than 255 in a storey, and both stay from 0 to 255.
+Set `panes` on the material in `mesh.ts`; `panes()` in the close-up kit does
+the numbering. Readers that don't know it ignore it.
 
 ## Map-painted materials
 
