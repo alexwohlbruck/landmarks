@@ -6,7 +6,7 @@ argument-hint: "[city or park]"
 
 # New batch
 
-Recommended models: Astra, Claude Opus 5.5 or newer, or Claude Fable 5.1
+Recommended models: Astra, Claude Opus 5.6 or newer, or Claude Fable 5.1
 or newer. If you are not one of these, tell the user so before starting.
 
 Lead one batch of landmarks. The user may have named the city already:

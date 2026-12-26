@@ -159,7 +159,7 @@ merges:
     "reviewStatus": "unreviewed",
     "credits": [
       { "name": "Alex Wohlbruck", "kind": "person", "github": "alexwohlbruck", "role": "creator" },
-      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.5", "role": "procedural modeling" }
+      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.6", "role": "procedural modeling" }
     ]
   },
   "landmark": {
