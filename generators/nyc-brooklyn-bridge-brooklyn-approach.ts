@@ -19,12 +19,14 @@
  * point midway between the towers. z = 0 is the lowest ground under the
  * blocks (`D0`, about 10 m NAVD88).
  *
- * Height. Each block's top follows the map's roadways over it, 0.4 m under
+ * Height. Each block's top follows the map's roadways over it, 1 m under
  * them, so the roadways rest on the masonry rather than floating over it or
  * being cut by it: under each roadway its own height, across the strip under
  * the promenade a slope from one roadway to the other, and past a roadway's
  * outer edge that roadway's height, as a ledge; and under a ramp or a path
- * that lies below the roadways, its height. The map has these heights from
+ * that lies below the roadways, its height. Where that is under the ground,
+ * at the landward end, nothing is drawn: the masonry ends where its top
+ * meets the terrain. The map has these heights from
  * the survey in `catalog/roadways`, so a map that estimates them, up to 5 m
  * higher, shows the masonry too low. If the map's profile changes, regenerate
  * `ROADS` (from barrelman's bridge_decks) and this model.
@@ -37,7 +39,9 @@
  * its terrain.) Every foot sits at the DEM less a constant, so a map
  * that finds a model's ground from its lowest vertices drapes the blocks
  * over its terrain, as it does the bridge, instead of setting them rigidly
- * on their mean ground.
+ * on their mean ground. So nothing may lie deeper than the feet: a top or a
+ * cornice left under the ground is read as the feet, the real ones no longer
+ * line up, and the map sets the blocks on flat ground, 0.4 m too high.
  *
  * Sources:
  * - OSM: the blocks way/1255692942 (height=12), way/1255692947 (9) and
@@ -236,8 +240,8 @@ const GROUND: GroundGrid = { y0: -100, x0: -20, step: 2.5, z: [
   [12.9, 16.6, 17.9, 18.0, 18.0, 17.9, 16.2, 13.2, 12.0, 11.7, 11.2, 10.4, 10.2, 10.0, 10.0, 10.4, 10.7],
 ]}
 
-const CLEAR = 0.4    // the top's depth under the roadway over it
-const BURY = 0.3     // where a roadway runs on the ground, the top stays this far under both
+const CLEAR = 1      // the top's depth under the roadway over it
+const BURY = 0.3     // where the top runs into the ground, it ends this far under it
 const CORNICE = [1.4, 0.3] as const // the cornice band, below the top
 const PROUD = 0.4
 const BAY = 11
@@ -286,7 +290,21 @@ function roadway(x: number, y: number): number {
 const lowest = (x: number, y: number) => Math.min(...[-1, 0, 1].flatMap((i) => [-1, 0, 1].map((j) => roadway(x + i, y + (j * TILE) / 2))))
 
 const foot = (x: number, y: number) => g(x, y) - D0
-const top = (x: number, y: number) => { const z = lowest(x, y); return Math.max(z - CLEAR, Math.min(g(x, y), z) - BURY) - D0 }
+const top = (x: number, y: number) => lowest(x, y) - CLEAR - D0
+
+/** The part of a face whose corners stand `up` over a limit where that is not below 0, or null. */
+function above(pts: V3[], up: number[]): V3[] | null {
+  const out: V3[] = []
+  pts.forEach((a, i) => {
+    const j = (i + 1) % pts.length, b = pts[j]
+    if (up[i] >= 0) out.push(a)
+    if ((up[i] >= 0) !== (up[j] >= 0)) {
+      const t = up[i] / (up[i] - up[j])
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t])
+    }
+  })
+  return out.length < 3 ? null : out
+}
 
 const granite = new Part(), deck = new Part(), curtain = new Part(), trim = new Part(), glazing = new Part()
 
@@ -358,7 +376,9 @@ function roof(pts: [number, number][]) {
         const turn = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
         if (Math.abs(turn) < .02) continue
         const [p, q] = turn > 0 ? [b, c] : [c, b]
-        deck.tri([a[0], a[1], top(...a)], [p[0], p[1], top(...p)], [q[0], q[1], top(...q)])
+        const flat = [a, p, q]
+        const face = above(flat.map(([x, y]): V3 => [x, y, top(x, y)]), flat.map(([x, y]) => top(x, y) - foot(x, y) + BURY))
+        for (let v = 2; face && v < face.length; v++) deck.tri(face[0], face[v - 1], face[v])
       }
     }
   }
@@ -384,14 +404,21 @@ function stops(a: [number, number], b: [number, number]): number[] {
   return [...new Set(ts.filter((t) => t >= 0 && t <= 1).map((t) => Math.round(t * 1e6) / 1e6))].sort((p, q) => p - q)
 }
 
-/** A wall from a to b, from `lo` to `hi`, facing n. */
+/** A wall from a to b, from `lo` to `hi`, facing n; none where `hi` is under `lo`. */
 function wall(p: Part, a: [number, number], b: [number, number], n: V3, lo: (x: number, y: number) => number, hi: (x: number, y: number) => number) {
   const ts = stops(a, b)
   for (let i = 0; i < ts.length - 1; i++) {
     const [xa, ya] = [a[0] + (b[0] - a[0]) * ts[i], a[1] + (b[1] - a[1]) * ts[i]]
     const [xb, yb] = [a[0] + (b[0] - a[0]) * ts[i + 1], a[1] + (b[1] - a[1]) * ts[i + 1]]
     if (Math.hypot(xb - xa, yb - ya) < 1e-3) continue
-    quad(p, [xa, ya, lo(xa, ya)], [xb, yb, lo(xb, yb)], [xb, yb, hi(xb, yb)], [xa, ya, hi(xa, ya)], n)
+    const la = lo(xa, ya), lb = lo(xb, yb), ha = hi(xa, ya) - la, hb = hi(xb, yb) - lb
+    if (ha <= 0 && hb <= 0) continue
+    // Where the head runs into the ground, the wall ends there.
+    const cut = ha > 0 && hb > 0 ? null : ha / (ha - hb)
+    const at = (t: number, up: number): V3 => [xa + (xb - xa) * t, ya + (yb - ya) * t, la + (lb - la) * t + up]
+    const s = cut !== null && ha <= 0 ? cut : 0, e = cut !== null && hb <= 0 ? cut : 1
+    if ((e - s) * Math.hypot(xb - xa, yb - ya) < 1e-2) continue
+    quad(p, at(s, 0), at(e, 0), at(e, Math.max(e === 1 ? hb : 0, 0)), at(s, Math.max(s === 0 ? ha : 0, 0)), n)
   }
 }
 
@@ -441,7 +468,7 @@ function block(outline: [number, number][]) {
     // The cornice: a band PROUD of the wall, its ends stopped short of the corners.
     const o = (p: [number, number], s: number): [number, number] => [p[0] + n[0] * PROUD + t[0] * s, p[1] + n[1] * PROUD + t[1] * s]
     const a1 = o(a, .3), b1 = o(b, -.3)
-    const c0 = (x: number, y: number) => top(x - n[0] * PROUD, y - n[1] * PROUD) - CORNICE[0]
+    const c0 = (x: number, y: number) => Math.max(top(x - n[0] * PROUD, y - n[1] * PROUD) - CORNICE[0], foot(x, y))
     const c1 = (x: number, y: number) => top(x - n[0] * PROUD, y - n[1] * PROUD) - CORNICE[1]
     wall(trim, a1, b1, n, c0, c1)
     const up: V3 = [n[0] * .2, n[1] * .2, 1], down: V3 = [0, 0, -1]
@@ -451,12 +478,14 @@ function block(outline: [number, number][]) {
       const s0 = j / k, s1 = (j + 1) / k
       const P0: [number, number] = [a1[0] + (b1[0] - a1[0]) * s0, a1[1] + (b1[1] - a1[1]) * s0]
       const P1: [number, number] = [a1[0] + (b1[0] - a1[0]) * s1, a1[1] + (b1[1] - a1[1]) * s1]
+      if ([P0, P1].some((p) => c1(...p) <= foot(...p))) continue
       const B0 = back(P0), B1 = back(P1)
       quad(trim, [...P0, c1(...P0)], [...P1, c1(...P1)], [...B1, c1(...P1) + .15], [...B0, c1(...P0) + .15], up)
       quad(trim, [...P0, c0(...P0)], [...B0, c0(...P0)], [...B1, c0(...P1)], [...P1, c0(...P1)], down)
     }
     for (const s of [0, 1]) {
       const P = s ? b1 : a1, B = back(P), e: V3 = s ? [t[0], t[1], 0] : [-t[0], -t[1], 0]
+      if (c1(...P) <= c0(...P)) continue
       quad(trim, [...P, c0(...P)], [...B, c0(...P)], [...B, c1(...P)], [...P, c1(...P)], e)
     }
     // Blind arches along the long walls.
