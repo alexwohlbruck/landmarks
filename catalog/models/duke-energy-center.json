@@ -19,8 +19,78 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "550 South Tryon on South Tryon St Late December 2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:550_South_Tryon_on_South_Tryon_St_Late_December_2025.jpg"
+    },
+    {
+      "title": "Charlotte (Wells Fargo and Duke Energy signs, 27 December 2025)",
+      "author": "xiquinho",
+      "license": "CC BY 4.0",
+      "url": "https://www.flickr.com/photos/xiquinho/55177715380/"
+    },
+    {
+      "title": "Charlotte (skyline from the east, 27 December 2025)",
+      "author": "xiquinho",
+      "license": "CC BY 4.0",
+      "url": "https://www.flickr.com/photos/xiquinho/55177709135/"
+    },
+    {
+      "title": "Wells Fargo Logo (2020).svg",
+      "author": "Wells Fargo",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Logo_(2020).svg"
+    },
+    {
+      "title": "Duke Energy Center Charlotte.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_Center_Charlotte.jpg"
+    },
+    {
+      "title": "Duke Energy Center 2020.jpg",
+      "author": "Jt12081988",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_Center_2020.jpg"
+    },
+    {
+      "title": "Duke Energy Center and The Westin Charlotte, 2010.jpg",
+      "author": "Justin Cozart",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_Center_and_The_Westin_Charlotte,_2010.jpg"
+    },
+    {
+      "title": "Duke Energy Center crown (Flickr 4356679366)",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0",
+      "url": "https://www.flickr.com/photos/bz3rk/4356679366/"
+    },
+    {
+      "title": "Duke Energy Center crown (Flickr 3759375083)",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0",
+      "url": "https://www.flickr.com/photos/bz3rk/3759375083/"
+    },
+    {
+      "title": "Duke Energy Center crown (Flickr 4274251424)",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0",
+      "url": "https://www.flickr.com/photos/bz3rk/4274251424/"
+    }
+  ],
+  "detail": "models/duke-energy-center.detail.glb",
+  "detailZoom": 16
 }
