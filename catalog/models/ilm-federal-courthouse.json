@@ -1,0 +1,87 @@
+{
+  "id": "ilm-federal-courthouse",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "historic",
+    "neoclassical",
+    "custom-house"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Alton Lennon Federal Building and U.S. Courthouse, Wilmington, North Carolina (LCCN 2013634211)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Alton_Lennon_Federal_Building_and_U.S._Courthouse,_Wilmington,_North_Carolina_LCCN2013634211.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Alton Lennon Federal Building and U.S. Courthouse, Wilmington, North Carolina (LCCN 2013634212)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Alton_Lennon_Federal_Building_and_U.S._Courthouse,_Wilmington,_North_Carolina_LCCN2013634212.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Alton Lennon Federal Building and U.S. Courthouse, Wilmington, North Carolina (LCCN 2013634213)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Alton_Lennon_Federal_Building_and_U.S._Courthouse,_Wilmington,_North_Carolina_LCCN2013634213.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "View across water toward the Alton Lennon Federal Building and U.S. Courthouse, Wilmington, North Carolina (LCCN 2013634224)",
+      "url": "https://commons.wikimedia.org/wiki/File:View_across_water_toward_the_Alton_Lennon_Federal_Building_and_U.S._Courthouse,_Wilmington,_North_Carolina_LCCN2013634224.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Architectural detail at the Alton Lennon Federal Building and U.S. Courthouse, Wilmington, North Carolina (LCCN 2013634214)",
+      "url": "https://commons.wikimedia.org/wiki/File:Architectural_detail_at_the_Alton_Lennon_Federal_Building_and_U.S._Courthouse,_Wilmington,_North_Carolina_LCCN2013634214.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Federal Building and Courthouse (Wilmington, NC).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building_and_Courthouse_(Wilmington,_NC).JPG",
+      "author": "Sanfranman59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Federal Building and Courthouse (Wilmington, NC) 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building_and_Courthouse_(Wilmington,_NC)_2.JPG",
+      "author": "Sanfranman59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Federal Building and Courthouse (Wilmington, NC) 3.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building_and_Courthouse_(Wilmington,_NC)_3.JPG",
+      "author": "Sanfranman59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "U.S. Courthouse, Wilmington, NC IMG 4357.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S._Courthouse,_Wilmington,_NC_IMG_4357.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/ilm-federal-courthouse.glb",
+  "detail": "models/ilm-federal-courthouse.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-federal-courthouse.ts"
+}
