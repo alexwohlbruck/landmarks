@@ -1,0 +1,61 @@
+{
+  "id": "ilm-cotton-exchange",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "shopping",
+    "historic",
+    "mill",
+    "warehouse"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cotton Exchange Exterior.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cotton_Exchange_Exterior.jpg",
+      "author": "Edward Orde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Cotton Exchange, Wilmington",
+      "url": "https://www.flickr.com/photos/curns/4845180314/",
+      "author": "Jon Curnow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cotton Exchange",
+      "url": "https://www.flickr.com/photos/oldrebel/5292097176/",
+      "author": "oldrebel (Flickr)",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cape Fear Community College in Wilmington, NC IMG 4361.JPG (321 North Front Street reflected in the glass)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Fear_Community_College_in_Wilmington,_NC_IMG_4361.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wilmington Historic District, additional documentation and boundary increase (National Register nomination NH2548)",
+      "url": "https://files.nc.gov/ncdcr/nr/NH2548.pdf"
+    }
+  ],
+  "file": "models/ilm-cotton-exchange.glb",
+  "detail": "models/ilm-cotton-exchange.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-cotton-exchange.ts"
+}
