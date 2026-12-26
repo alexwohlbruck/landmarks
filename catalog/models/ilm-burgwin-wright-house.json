@@ -1,0 +1,63 @@
+{
+  "id": "ilm-burgwin-wright-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic-house",
+    "museum",
+    "colonial",
+    "georgian"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Burgwin-Wright House, Wilmington, North Carolina.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Burgwin-Wright_House,_Wilmington,_North_Carolina.jpg",
+      "author": "Burgwinwrighthouse",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "House 8x10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:House_8x10.jpg",
+      "author": "Burgwinwrighthouse",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Burgwin-Wright House, Cornwallis Headquarters (csas 02924)",
+      "url": "https://www.loc.gov/pictures/item/2017888656/",
+      "author": "Frances Benjamin Johnston",
+      "license": "Public domain"
+    },
+    {
+      "title": "Burgwin-Wright House, Cornwallis Headquarters (csas 02925)",
+      "url": "https://www.loc.gov/pictures/item/2017888657/",
+      "author": "Frances Benjamin Johnston",
+      "license": "Public domain"
+    },
+    {
+      "title": "PhC_236_017",
+      "url": "https://www.flickr.com/photos/north-carolina-state-archives/54617587933/",
+      "author": "State Archives of North Carolina",
+      "license": "No known copyright restrictions"
+    }
+  ],
+  "file": "models/ilm-burgwin-wright-house.glb",
+  "detail": "models/ilm-burgwin-wright-house.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-burgwin-wright-house.ts"
+}
