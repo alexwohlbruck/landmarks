@@ -19,8 +19,78 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Spectrum Center 2018.jpg",
+      "author": "Matthew D. Britt",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Spectrum_Center_2018.jpg"
+    },
+    {
+      "title": "Spectrum Center, Charlotte, NC.jpg",
+      "author": "Matthew D. Britt",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Spectrum_Center,_Charlotte,_NC.jpg"
+    },
+    {
+      "title": "CityLynx Streetcar 402 at Spectrum Center.jpg",
+      "author": "Mark Clifton",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:CityLynx_Streetcar_402_at_Spectrum_Center.jpg"
+    },
+    {
+      "title": "Time Warner Cable Arena, Home of the Charlotte Bobcats, Charlotte, North Carolina (5810515865).jpg",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Time_Warner_Cable_Arena,_Home_of_the_Charlotte_Bobcats,_Charlotte,_North_Carolina_(5810515865).jpg"
+    },
+    {
+      "title": "CityLynx Gold Line Birney car 93 arriving at CTC-Arena layover area, viewed from Lynx light rail station (2016).jpg",
+      "author": "Kristain Baty",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:CityLynx_Gold_Line_Birney_car_93_arriving_at_CTC-Arena_layover_area,_viewed_from_Lynx_light_rail_station_(2016).jpg"
+    },
+    {
+      "title": "CharlotteBobcatsArenaexterior08.jpg",
+      "author": "Justin Ruckman",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:CharlotteBobcatsArenaexterior08.jpg"
+    },
+    {
+      "title": "TWCArena2012.JPG",
+      "author": "HangingCurve",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:TWCArena2012.JPG"
+    },
+    {
+      "title": "TWCArena2015.JPG",
+      "author": "Tnbailey09",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:TWCArena2015.JPG"
+    },
+    {
+      "title": "CharlotteBobcatsArenasun.jpg",
+      "author": "John Ashley",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:CharlotteBobcatsArenasun.jpg"
+    },
+    {
+      "title": "Second Ward, Charlotte, NC, USA - panoramio (2).jpg",
+      "author": "James Willamor",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Second_Ward,_Charlotte,_NC,_USA_-_panoramio_(2).jpg"
+    }
+  ],
+  "detail": "models/spectrum-center.detail.glb",
+  "detailZoom": 16
 }

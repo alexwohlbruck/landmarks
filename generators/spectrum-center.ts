@@ -1,6 +1,7 @@
 /**
  * Spectrum Center, Charlotte (Charlotte Hornets arena) — procedural,
- * CC0-1.0, no textures.  bun generators/spectrum-center.ts
+ * CC0-1.0, no textures.  bun generators/spectrum-center.ts writes
+ * models/spectrum-center.glb (low) and .detail.glb (detail) from one builder.
  *
  * Map frame: x across the arena, y along it, z up, metres. Placed at bearing
  * 45°, the Uptown grid: +y points north-east to 5th Street, -y south-west to
@@ -15,9 +16,11 @@
  * - the high core roof: a white vault 68 m wide spanning the drum from
  *   Trade Street to 5th Street, 37 m at its ends and 44 m at mid-span, with
  *   dark louvre walls along its sides; the rest of the drum roof is white too;
- * - flat grey metal panel faces either side of the core's ends, each edged
- *   by a tall glass slot, and the tall dark tower beside the Trade Street
- *   one on the Caldwell side;
+ * - grey metal panel faces either side of the core's ends, each a sawtooth of
+ *   three flat panels stepping about 2.5 m, with a tall glass slot in every
+ *   step, and the tall dark tower beside the Caldwell-side one;
+ * - the name signs, "Spectrum" and its blue arrow over "CENTER", high on the
+ *   panel faces at both ends of the Trade Street front;
  * - on Trade Street, the brick face under the core with its tall green glass
  *   curtain, and the glass entrance box at the Brevard corner under a white
  *   roof slab;
@@ -34,29 +37,58 @@
  *   Street blocks 15 and 19 m; podiums 8–10 m; the tower 39 m.
  * - Measured, USGS NAIP: the drum is a circle; every roof is white.
  * - Published: opened 2005, Ellerbe Becket with Odell; about 19,000 seats.
+ * - Measured, the same lidar by angle about the drum: each panel's start and
+ *   end radius (72.0–73.2 m falling to 69.4–70.9 m) and its 32 m top.
+ * - Measured on "Spectrum Center 2018", its camera solved against the lidar
+ *   panel edges and the tower (about 3 px, 0.3 m): the Trade Street brick to
+ *   31.5 m, its louvred bays, curtain, recessed glazing and stone courses,
+ *   the slots' spandrels, the right-hand sign's place and size (8.9 m wide,
+ *   Spectrum's baseline 28.8 m up).
  * - Photos (Wikimedia Commons): Matthew D. Britt, "Spectrum Center 2018"
  *   (CC BY 2.0, from Fahrenheit across Trade Street, the key view) and
  *   "Spectrum Center, Charlotte, NC" (CC BY 2.0, the Trade Street entrance
- *   at night); Mark Clifton, "CityLynx Streetcar 402 at Spectrum Center"
- *   (CC BY-SA 2.0, Trade Street panel face); Justin Ruckman,
- *   "CharlotteBobcatsArenaexterior08" (CC BY 2.0, the glass entrance box);
- *   HangingCurve, "TWCArena2012" (CC BY-SA 3.0); Tnbailey09, "TWCArena2015"
- *   (CC BY-SA 4.0, a panel face and its glass slot by day); John Ashley /
- *   Second Ward panoramio (CC BY 2.0 / CC BY-SA 3.0, from Caldwell).
- *   Mapillary street images (CC BY-SA 4.0) from 5th Street.
+ *   at night, 2016); Mark Clifton, "CityLynx Streetcar 402 at Spectrum
+ *   Center" (CC BY-SA 2.0, 2021: the sign's letters were traced from it);
+ *   Ken Lund, "Time Warner Cable Arena, Home of the Charlotte Bobcats"
+ *   (CC BY-SA 2.0, 2011, the Brevard-side panels and the screen); Kristain
+ *   Baty, "CityLynx Gold Line Birney car 93 arriving" (CC BY-SA 2.0, 2016,
+ *   the street arcade); Justin Ruckman, "CharlotteBobcatsArenaexterior08"
+ *   (CC BY 2.0, the glass entrance box and shop front); HangingCurve,
+ *   "TWCArena2012" (CC BY-SA 3.0); Tnbailey09, "TWCArena2015" (CC BY-SA 4.0,
+ *   a panel face and its slots by day); John Ashley, "CharlotteBobcats-
+ *   Arenasun" (CC BY 2.0) and James Willamor, "Second Ward" (CC BY-SA 3.0),
+ *   from Caldwell. Mapillary street images (CC BY-SA 4.0) from 5th Street.
  *
- * Estimated: the facade bands' heights (scaled from the Trade Street photo),
- * the panel faces' extent round the drum (photo), the 5th Street face (taken
- * as the mirror of Trade Street's panels; its curtain is not shown), the
- * glass box's roof slab. The lower wings' facades are brick with window bands
- * as photographed on Caldwell; Brevard's is seen only at night.
+ * Signs. STYLE.md letters famous signs only; the arena's own name signs are
+ * lettered here as an exception the user asked for. Both have white letters
+ * lit from behind and a blue arrow.
+ * - Current: the name and logo are unchanged after the 2024–25 renovation
+ *   (look-only: the arena's reopening photo, October 2025). The newest open
+ *   photo of the outside signs is from 2021.
+ * - The 324 sq ft video screen on the middle Brevard-side panel was still
+ *   there in May 2026 (WSOC-TV, K 104.7). It is a blank cabinet: what it
+ *   shows changes. In June 2026 the council allowed a 2,200 sq ft one in its
+ *   place (rezoning 2026-022); no report or photo shows it up yet.
+ * - Left out for want of an open photo: the 50 × 13.5 ft LED sign built over
+ *   the Trade Street entrance in 2025 (arena release, 17 October 2025). It
+ *   seems to stand where the entrance's own letters were in 2018, so those
+ *   are left out too. No source mentions or shows a roof sign.
+ *
+ * Estimated: the left-hand sign's place on its panel (2016 night photo; size
+ * and height as the right-hand one), the screen's place (2011 photo), the
+ * slots' lean, the 5th Street brick (as Brevard and Caldwell; no photo shows
+ * it), the glass box's roof slab. The lower wings' facades are brick with
+ * window bands as photographed on Caldwell; Brevard's is seen only at night.
+ * The blue light lines photographed inside the glass box from 2008 to 2018
+ * are left out: no photo shows them since the renovation.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish, windowVariant } from './palette'
+import { PALETTE, finish } from './palette'
+import { Pen, strokes, type Pt } from './lettering'
 
 type XY = [number, number]
-const brick = new Part(), panel = new Part(), white = new Part(), louvre = new Part()
-const win = new Part(), glass = new Part()
+let brick = new Part(), panel = new Part(), white = new Part(), louvre = new Part()
+let win = new Part(), blue = new Part()
 
 const unit = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l] }
 const lerp2 = (a: XY, b: XY, t: number): XY => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
@@ -133,13 +165,35 @@ const EAVE = 34.5, FASCIA = 36, ROOF = 36.4
 const at = (deg: number, r = R): XY => [CX + r * Math.cos((deg * Math.PI) / 180), CY + r * Math.sin((deg * Math.PI) / 180)]
 
 // The core spans x −46…22: on the circle, 240°–300° on Trade Street and
-// 60°–120° on 5th Street. Grey panel faces flank it, each one flat chord.
-const PANELS: [number, number][] = [[210, 240], [300, 330], [30, 60], [120, 150]]
-const inPanel = (d: number) => PANELS.some(([a, b]) => d > a + 1e-6 && d < b - 1e-6)
-const ANG = Array.from({ length: 48 }, (_, k) => k * 7.5).filter(d => !inPanel(d))
-const panelAt = (a: number, b: number) => PANELS.some(([p, q]) => Math.abs(p - a) < 1e-6 && Math.abs(q - (b === 0 ? 360 : b)) < 1e-6)
-// The tall green glass curtain on Trade Street, under the core's end.
-const CURTAIN: [number, number] = [270, 285]
+// 60°–120° on 5th Street. Grey panel faces flank it.
+const PANELS: [number, number][] = [[202.5, 240], [300, 330], [30, 60], [120, 150]]
+const ANG = Array.from({ length: 48 }, (_, k) => k * 7.5)
+const isPanelAt = (d: number) => PANELS.some(([a, b]) => d > a && d < b)
+
+// Each panel face is a sawtooth of flat metal panels (lidar): its left edge,
+// seen from the street, stands about 2.5 m proud, its right edge meets the
+// drum, and a tall glass slot fills the step to the next one.
+// Start angle and radius, end angle and radius.
+type Panel = { a0: number; r0: number; a1: number; r1: number; shop?: boolean }
+const SAW: Panel[] = [
+  // Brevard side of Trade Street: the first two stand over the glazed shop front.
+  { a0: 206.9, r0: 72.4, a1: 216.5, r1: 69.7, shop: true },
+  { a0: 217, r0: 72.5, a1: 228.4, r1: 69.8, shop: true },
+  { a0: 229.3, r0: 72.4, a1: 239.3, r1: 69.5 },
+  // Caldwell side of Trade Street, up to the dark tower.
+  { a0: 296.3, r0: 72.3, a1: 306.3, r1: 69.6 },
+  { a0: 306.9, r0: 72.5, a1: 317.3, r1: 69.7 },
+  { a0: 317.9, r0: 72.2, a1: 328, r1: 69.6 },
+  // 5th Street, both ends.
+  { a0: 28.2, r0: 72.3, a1: 36.6, r1: 69.4 },
+  { a0: 37.8, r0: 72.4, a1: 47.3, r1: 69.4 },
+  { a0: 49.8, r0: 72.4, a1: 60, r1: 69.6 },
+  { a0: 117, r0: 72.6, a1: 125.4, r1: 70.1 },
+  { a0: 127.2, r0: 72.8, a1: 134.6, r1: 70.9 },
+  { a0: 136, r0: 73.2, a1: 150, r1: 70.5 },
+]
+const SIGN_LEFT = SAW[0], SCREEN = SAW[1], SIGN_RIGHT = SAW[3]
+const PANEL_TOP = 32
 
 // ---------------------------------------------------------------------------
 // The lower parts, from OSM, with their lidar heights.
@@ -210,211 +264,395 @@ function lipEdge(A: XY, B: XY, z: number, out = 0.6) {
   quadN(white, P(A, out, z - 0.35), P(B, out, z - 0.35), P(B, 0, z), P(A, 0, z), [nT, nT, nT, nT])
 }
 
-// ---------------------------------------------------------------------------
-// Drum walls.
+/** Closes the lip round an outside corner between two edges' normals. */
+function lipCorner(p: XY, a: V3, b: V3, z: number, out = 0.6) {
+  const P = (n: V3, h: number): V3 => [p[0] + n[0] * out, p[1] + n[1] * out, h]
+  white.quad(P(a, z - 0.9), P(b, z - 0.9), P(b, z - 0.35), P(a, z - 0.35))
+  white.tri(P(a, z - 0.35), P(b, z - 0.35), [p[0], p[1], z])
+  white.tri(P(b, z - 0.9), P(a, z - 0.9), [p[0], p[1], z - 1])
+}
 
-const LOUVRE_LO = 29.5
-for (let i = 0; i < ANG.length; i++) {
-  const a = ANG[i], b = ANG[(i + 1) % ANG.length], bb = b === 0 ? 360 : b
-  const A = at(a), B = at(bb), mid = (a + bb) / 2
-  const outPt = at(mid, R + 2.5)
-  const z0 = heightAt(outPt)
-  const isPanel = panelAt(a, b)
-  const nA: XY = [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)], nB: XY = [Math.cos((bb * Math.PI) / 180), Math.sin((bb * Math.PI) / 180)]
-  // The louvre band runs right round under the roof edge.
-  wall(A, B, LOUVRE_LO, EAVE, louvre, [], 11, isPanel ? undefined : nA, isPanel ? undefined : nB)
-  if (isPanel) {
-    // A flat grey panel face, a little proud, with a tall glass slot at each
-    // edge broken into three storey groups.
-    wall(A, B, z0, LOUVRE_LO, panel, [])
-    const L = Math.hypot(B[0] - A[0], B[1] - A[1]), s = 3 / L
-    const g0 = Math.max(z0, street(A)) + 1
-    const groups: [number, number][] = [[g0, 15.5], [17, 22], [23.5, 28.5]].filter(([lo, hi]) => hi - lo > 2) as [number, number][]
-    for (const [t0, t1] of [[0.02, 0.02 + s], [0.98 - s, 0.98]])
-      for (const [lo, hi] of groups) wall(lerp2(A, B, t0), lerp2(A, B, t1), lo, hi, glass, [], 99)
-    continue
+// ---------------------------------------------------------------------------
+// The name sign, "Spectrum" with its blue arrow over "CENTER". Traced in
+// metres on the wall from Mark Clifton's 2021 photo, rectified on the panel
+// joints: u from the S's left edge, v from Spectrum's baseline.
+
+const SIGN_U = 1.24, SIGN_Z = 28.83, SIGN_W = 9
+/** Points on an ellipse from angle a0 to a1, degrees. */
+const oval = (cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, n: number): Pt[] =>
+  Array.from({ length: n + 1 }, (_, i) => { const t = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)] as Pt })
+
+function spectrum(detail: boolean): Pt[][] {
+  const p = new Pen(), n = detail ? 6 : 3, m = detail ? 20 : 12
+  p.moveTo([0.94, 1.12]).cubicTo([0.93, 1.37], [0.77, 1.5], [0.54, 1.5], n).cubicTo([0.3, 1.5], [0.15, 1.38], [0.15, 1.18], n)
+    .cubicTo([0.15, 0.93], [0.4, 0.88], [0.6, 0.82], n).cubicTo([0.85, 0.75], [0.99, 0.7], [0.99, 0.5], n)
+    .cubicTo([0.99, 0.27], [0.82, 0.15], [0.56, 0.15], n).cubicTo([0.3, 0.15], [0.14, 0.3], [0.13, 0.53], n)
+  p.moveTo([1.32, -0.4]).lineTo([1.32, 0.7]); p.paths.push(oval(1.715, 0.65, 0.375, 0.495, 0, 360, m))
+  p.paths.push([...oval(2.81, 0.65, 0.36, 0.495, -7, 325, m), [3.155, 0.44]])
+  p.paths.push([[4.21, 0.87], ...oval(3.875, 0.65, 0.345, 0.495, 40, 320, m), [4.22, 0.43]])
+  p.moveTo([4.585, 0.03]).lineTo([4.585, 1.6])
+  p.moveTo([5.055, 0.03]).lineTo([5.055, 0.65]).quadTo([5.06, 1.09], [5.4, 1.09], n).lineTo([5.55, 1.09])
+  p.moveTo([5.755, 1.25]).lineTo([5.755, 0.5]).cubicTo([5.755, 0.27], [5.89, 0.15], [6.09, 0.15], n).cubicTo([6.29, 0.15], [6.43, 0.27], [6.43, 0.5], n).lineTo([6.43, 1.25])
+  p.moveTo([6.79, 0.03]).lineTo([6.79, 0.8]).cubicTo([6.79, 1.02], [6.94, 1.14], [7.13, 1.14], n).cubicTo([7.33, 1.14], [7.465, 1.02], [7.465, 0.8], n).lineTo([7.465, 0.03])
+  p.moveTo([7.465, 0.8]).cubicTo([7.465, 1.02], [7.62, 1.14], [7.81, 1.14], n).cubicTo([8.01, 1.14], [8.15, 1.02], [8.15, 0.8], n).lineTo([8.15, 0.03])
+  return p.paths
+}
+function center(detail: boolean): Pt[][] {
+  const p = new Pen(), T = -0.57, B = -1.58, M = -1.055
+  p.paths.push([[3.2, -0.87], ...oval(2.83, -1.08, 0.44, 0.53, 33, 327, detail ? 18 : 10), [3.21, -1.2]])
+  for (const [x, w] of [[3.54, 4.25], [6.525, 7.22]]) {
+    p.moveTo([x, -1.68]).lineTo([x, -0.47])
+    p.moveTo([x, T]).lineTo([w, T]); p.moveTo([x, M]).lineTo([w - 0.05, M]); p.moveTo([x, B]).lineTo([w, B])
   }
-  if (mid > CURTAIN[0] && mid < CURTAIN[1]) {
-    // The green glass curtain, a broad glazed bay in the brick.
-    wall(A, B, z0, LOUVRE_LO, brick, [{ lo: 11.5, hi: 28.5, mat: glass }], 99, nA, nB)
-    continue
+  p.moveTo([4.49, -1.68]).lineTo([4.49, -0.47]); p.moveTo([5.2, -1.68]).lineTo([5.2, -0.47]); p.moveTo([4.5, -0.52]).lineTo([5.19, -1.63])
+  p.moveTo([5.4, T]).lineTo([6.3, T]); p.moveTo([5.86, T]).lineTo([5.86, -1.68])
+  p.moveTo([7.475, -1.68]).lineTo([7.475, -0.47])
+  p.moveTo([7.475, T]).lineTo([7.9, T]).arc([7.9, -0.83], -Math.PI, detail ? 8 : 5).lineTo([7.475, -1.09])
+  p.moveTo([7.9, -1.09]).quadTo([8.12, -1.12], [8.15, -1.4], detail ? 4 : 2).lineTo([8.2, -1.68])
+  return p.paths
+}
+
+/** A wall's own axes: u to the reader's right from its left end, w out of it. */
+function axes(A: XY, B: XY) {
+  const L = Math.hypot(B[0] - A[0], B[1] - A[1]), e: XY = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], n: XY = [e[1], -e[0]]
+  return { L, n, P: (u: number, z: number, w = 0): V3 => [A[0] + e[0] * u + n[0] * w, A[1] + e[1] * u + n[1] * w, z] }
+}
+const panelAxes = (p: Panel) => axes(at(p.a0, p.r0), at(p.a1, p.r1))
+const SIGNS = [SIGN_LEFT, SIGN_RIGHT].map(panelAxes)
+const FACE = 0.38 // how far the letters' faces stand off the wall
+
+function nameSign(ax: ReturnType<typeof axes>, detail: boolean) {
+  const place = (w0: number) => (u: number, v: number, w: number) => ax.P(SIGN_U + u, SIGN_Z + v, w0 + w)
+  const S = spectrum(detail), C = center(detail)
+  const bold = detail ? 0 : 0.05
+  strokes(white, S, { width: 0.3 + bold, depth: 0.23, place: place(FACE - 0.23) })
+  // The crossbars of the t and the e, each its own weight.
+  strokes(white, [[[4.62, 1.085], [4.91, 1.085]]], { width: 0.33, depth: 0.22, place: place(FACE - 0.23) })
+  strokes(white, [[[2.55, 0.68], [3.14, 0.68]]], { width: 0.21, depth: 0.22, place: place(FACE - 0.23) })
+  strokes(white, C, { width: 0.2 + bold, depth: 0.23, place: place(FACE - 0.23) })
+  if (detail) {
+    // The light behind the letters, which stands round them as a thin edge.
+    strokes(white, S, { width: 0.36, depth: 0.05, place: place(0.03) })
+    strokes(white, C, { width: 0.26, depth: 0.05, place: place(0.03) })
   }
-  const g = street(outPt)
-  const bands: Band[] = [
-    { lo: g + 1.5, hi: g + 7, mat: win },   // storefronts
-    { lo: 11.5, hi: 17.5, mat: win },       // the recessed concourse glazing
-    { lo: 23.5, hi: 27, mat: win },         // upper concourse windows
+  const q = place(0), tri: Pt[] = [[8.39, 0.02], [8.99, 0.53], [8.39, 1.04]]
+  const F = tri.map(([u, v]) => q(u, v, FACE)), K = tri.map(([u, v]) => q(u, v, 0.03))
+  blue.tri(F[0], F[1], F[2])
+  for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; blue.quad(K[i], K[j], F[j], F[i]) }
+}
+/** Night: the letters are lit from behind, so their edges are bright and their faces dimmer. */
+const signLight = (detail: boolean) => (p: V3, n: V3) => {
+  for (const { P, n: out, L } of SIGNS) {
+    const o = P(0, 0), d: XY = [p[0] - o[0], p[1] - o[1]], w = d[0] * out[0] + d[1] * out[1], u = d[1] * out[0] - d[0] * out[1]
+    if (w < 0.02 || w > FACE + 0.02 || u < SIGN_U - 0.1 || u > Math.min(L, SIGN_U + SIGN_W) || p[2] < SIGN_Z - 1.8 || p[2] > SIGN_Z + 1.8) continue
+    return !detail || w < 0.1 || n[0] * out[0] + n[1] * out[1] < 0.5 ? 1 : 0.6
+  }
+  return 0
+}
+
+/** One metal panel, the glass slot at its left edge, and what it stands on. */
+function sawPanel(s: Panel, detail: boolean) {
+  const A = at(s.a0, s.r0), B = at(s.a1, s.r1), ax = axes(A, B), { L, P } = ax
+  const base = Math.min(...[0, 0.5, 1].map(t => { const m = lerp2(A, B, t); return heightAt([m[0] + ax.n[0], m[1] + ax.n[1]]) }))
+  const z0 = s.shop ? 8.8 : base, top = PANEL_TOP, head = top - 1.4, foot = 1.7, lean = (z: number) => 0.35 + ((foot - 0.35) * (head - z)) / (head - z0)
+  if (top - z0 < 4) return
+  panel.quad(P(foot, z0), P(L, z0), P(L, head), P(0.35, head))
+  panel.quad(P(0.35, head), P(L, head), P(L, top), P(0.35, top))
+  // The slot: a leaf across the step and a wedge that widens downwards.
+  const inner = at(s.a0, 68.8), leaf = axes(inner, A)
+  win.quad(leaf.P(0, z0), leaf.P(leaf.L, z0), leaf.P(leaf.L, head), leaf.P(0, head))
+  win.quad(P(0, z0), P(foot, z0), P(0.35, head), P(0, head))
+  white.quad(leaf.P(0, head), leaf.P(leaf.L, head), leaf.P(leaf.L, top), leaf.P(0, top))
+  white.quad(P(0, head), P(0.35, head), P(0.35, top), P(0, top))
+  for (const [a, b] of [[13.3, 14.7], [17.7, 18.9], [21.9, 23.3], [26.2, 27.6]]) {
+    if (a < z0) continue
+    panel.quad(leaf.P(0, a, 0.05), leaf.P(leaf.L, a, 0.05), leaf.P(leaf.L, b, 0.05), leaf.P(0, b, 0.05))
+    panel.quad(P(0, a, 0.05), P(lean(a), a, 0.05), P(lean(b), b, 0.05), P(0, b, 0.05))
+  }
+  if (detail) {
+    const bar = (a: V3, b: V3, c: V3, d: V3) => white.quad(a, b, c, d)
+    bar(P(0, z0, 0.07), P(0.14, z0, 0.07), P(0.14, head, 0.07), P(0, head, 0.07))
+    const h = leaf.L / 2
+    bar(leaf.P(h - 0.06, z0, 0.07), leaf.P(h + 0.06, z0, 0.07), leaf.P(h + 0.06, head, 0.07), leaf.P(h - 0.06, head, 0.07))
+  }
+  // Its far edge back to the drum, its underside and its top.
+  const back = at(s.a1, 68.8)
+  panel.quad([B[0], B[1], z0], [back[0], back[1], z0], [back[0], back[1], top], [B[0], B[1], top])
+  white.quad([A[0], A[1], top], [B[0], B[1], top], [back[0], back[1], top], [inner[0], inner[1], top])
+  if (!s.shop) return
+  panel.quad([inner[0], inner[1], z0], [back[0], back[1], z0], [B[0], B[1], z0], [A[0], A[1], z0])
+  // The glazed shop front under the panels, set back half a metre.
+  const f = axes(at(s.a0 - 0.6, s.r0 - 0.5), at(s.a1 + 0.5, s.r1 - 0.5)), bar = (u0: number, u1: number, a: number, b: number) => white.quad(f.P(u0, a, 0.05), f.P(u1, a, 0.05), f.P(u1, b, 0.05), f.P(u0, b, 0.05))
+  win.quad(f.P(0, 0), f.P(f.L, 0), f.P(f.L, z0), f.P(0, z0))
+  const side = axes(at(s.a0 - 0.6, 68.8), at(s.a0 - 0.6, s.r0 - 0.5))
+  win.quad(side.P(0, 0), side.P(side.L, 0), side.P(side.L, z0), side.P(0, z0))
+  const k = detail ? 7 : 3, w = detail ? 0.08 : 0.14
+  for (let i = 0; i <= k; i++) { const u = w + ((f.L - 2 * w) * i) / k; bar(u - w, u + w, 0, z0) }
+  for (const z of detail ? [4.2, 7.1] : [4.2]) bar(0, f.L, z - w, z + w)
+}
+
+/** The video screen on the middle panel: its cabinet, blank. */
+function screen(ax: ReturnType<typeof axes>) {
+  const [u0, u1, z0, z1, D] = [3, 10.3, 21.4, 25.5, 0.9], P = ax.P
+  const box = (p: Part, a: number, b: number, d: number) => {
+    p.quad(P(u0, a, d), P(u1, a, d), P(u1, b, d), P(u0, b, d))
+    p.quad(P(u0, a), P(u0, a, d), P(u0, b, d), P(u0, b)); p.quad(P(u1, a, d), P(u1, a), P(u1, b), P(u1, b, d))
+    p.quad(P(u0, b, d), P(u1, b, d), P(u1, b), P(u0, b)); p.quad(P(u0, a), P(u1, a), P(u1, a, d), P(u0, a, d))
+  }
+  box(louvre, z0, z1, D)
+  box(panel, z0 - 1.1, z0, D - 0.12)
+}
+
+/** A strip on the drum's wall between two angles, following its facets. */
+function onDrum(p: Part, a0: number, a1: number, z0: number, z1: number, out = 0.05) {
+  const facet = (d: number): XY => {
+    const k = Math.floor(d / 7.5 + 1e-9) * 7.5, A = at(k), B = at(k + 7.5), t = Math.tan(((d - k - 3.75) * Math.PI) / 180) / Math.tan((3.75 * Math.PI) / 180)
+    return lerp2(A, B, (t + 1) / 2)
+  }
+  const cuts = [a0, ...ANG.filter(d => d > a0 + 1e-6 && d < a1 - 1e-6), a1]
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const A = facet(cuts[i]), e = facet(cuts[i + 1] - 1e-6), f = axes(A, e)
+    p.quad(f.P(0, z0, out), f.P(f.L, z0, out), f.P(f.L, z1, out), f.P(0, z1, out))
+  }
+}
+
+function build(detail: boolean) {
+  brick = new Part(); panel = new Part(); white = new Part(); louvre = new Part(); win = new Part(); blue = new Part()
+
+  // ---------------------------------------------------------------------------
+  // Drum walls.
+
+  const LOUVRE_LO = 31.5
+  for (let i = 0; i < ANG.length; i++) {
+    const a = ANG[i], bb = a + 7.5, A = at(a), B = at(bb), mid = a + 3.75
+    const outPt = at(mid, R + 2.5)
+    const z0 = heightAt(outPt)
+    const nA: XY = [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)], nB: XY = [Math.cos((bb * Math.PI) / 180), Math.sin((bb * Math.PI) / 180)]
+    // The louvre band runs right round under the roof edge.
+    wall(A, B, LOUVRE_LO, EAVE, louvre, [], 11, nA, nB)
+    if (isPanelAt(mid)) { wall(A, B, z0, LOUVRE_LO, panel, [], 11, nA, nB); continue }
+    if (mid > 240 && mid < 300) { wall(A, B, z0, LOUVRE_LO, brick, [], 11, nA, nB); continue }
+    const g = street(outPt)
+    const bands: Band[] = [
+      { lo: g + 1.5, hi: g + 7, mat: win },   // storefronts
+      { lo: 11.5, hi: 17.5, mat: win },       // the recessed concourse glazing
+      { lo: 23.5, hi: 27, mat: win },         // upper concourse windows
+    ]
+    // Window bands run on as ribbons across the curve, with a broad pier
+    // every third segment (about 27 m), as photographed.
+    const k = Math.round(a / 7.5), kb = k + 1
+    wall(A, B, z0, LOUVRE_LO, brick, bands, detail ? 3 : 99, nA, nB, [k % 3 === 0 || isPanelAt(a - 3.75), kb % 3 === 0])
+  }
+  for (const s of SAW) sawPanel(s, detail)
+  for (const ax of SIGNS) nameSign(ax, detail)
+  screen(panelAxes(SCREEN))
+
+  // The brick front on Trade Street, measured on the 2018 photo: a louvred bay
+  // at each end, the green glass curtain right of the middle, the recessed
+  // concourse glazing under the brick, and pale stone courses.
+  onDrum(louvre, 241.5, 254.6, 24.6, 28.2)
+  onDrum(louvre, 283.7, 295.2, 24.4, 28.6)
+  onDrum(win, 273.9, 282.5, 17.8, 29.1)
+  onDrum(win, 257.6, 281.9, 12.6, 17.6)
+  for (const [a0, a1, z] of [[241, 273.4, 19.6], [283, 296, 19.6], [241, 273.4, 22.6], [283, 296, 22.6], [255.2, 273.4, 28], [241, 296, 30.9]]) onDrum(white, a0, a1, z - 0.18, z + 0.18, 0.06)
+  // The street arcade runs on across the drum between the two podiums, and
+  // roofs close the slivers between the drum and the parts round it.
+  for (let k = 0, n = detail ? 4 : 2, a = 257.4, w = 15.2 / n; k < n; k++) onDrum(win, a + w * k + 0.5, a + w * (k + 1) - 0.5, 2.5, 7.5)
+  onDrum(white, 256.6, 273.2, 8.6, 9.5, 0.06)
+  for (const [a0, a1, r, z] of [[240, 300, 72, 9.4], [60, 97.5, 71, 14.8], [97.5, 120, 76, 14.8]]) for (let d = a0; d < a1; d += 7.5) {
+    const o = (q: XY): XY => [q[0], Math.max(q[1], -76.5)], A = at(d, 68.5), B = o(at(d, r)), C = o(at(d + 7.5, r)), D = at(d + 7.5, 68.5)
+    if (B[1] - A[1] > -0.3 && z < 10 && C[1] - D[1] > -0.3) continue
+    panel.quad([A[0], A[1], z], [B[0], B[1], z], [C[0], C[1], z], [D[0], D[1], z])
+  }
+  if (detail) {
+    for (const d of [275.6, 277.3, 279.1, 280.8]) onDrum(white, d - 0.05, d + 0.05, 17.8, 29.1, 0.08)
+    for (const z of [20.6, 23.4, 26.3]) onDrum(white, 273.9, 282.5, z - 0.07, z + 0.07, 0.08)
+    for (let d = 259.6; d < 281.5; d += 2) onDrum(white, d - 0.05, d + 0.05, 12.6, 17.6, 0.08)
+    onDrum(white, 257.6, 281.9, 15.1, 15.25, 0.08)
+  }
+
+  // White roof edge: a fascia standing 1 m out from the drum, bevelled.
+  {
+    const ring = ANG.map(d => ({ p: at(d), n: [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)] as XY }))
+    const m = ring.length
+    for (let i = 0; i < m; i++) {
+      const A = ring[i], B = ring[(i + 1) % m]
+      const o = 1.0
+      const P = (r: typeof A, d: number, z: number): V3 => [r.p[0] + r.n[0] * d, r.p[1] + r.n[1] * d, z]
+      const nA: V3 = [A.n[0], A.n[1], 0], nB: V3 = [B.n[0], B.n[1], 0]
+      const dn = (r: typeof A) => unit([r.n[0], r.n[1], -1]), up = (r: typeof A) => unit([r.n[0], r.n[1], 1.2])
+      quadN(white, P(A, 0, EAVE), P(B, 0, EAVE), P(B, o, EAVE + 0.3), P(A, o, EAVE + 0.3), [dn(A), dn(B), nB, nA])
+      quadN(white, P(A, o, EAVE + 0.3), P(B, o, EAVE + 0.3), P(B, o, FASCIA - 0.3), P(A, o, FASCIA - 0.3), [nA, nB, nB, nA])
+      quadN(white, P(A, o, FASCIA - 0.3), P(B, o, FASCIA - 0.3), P(B, 0, ROOF), P(A, 0, ROOF), [up(A), up(B), up(B), up(A)])
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Roofs. The drum's two outer segments are white at 36.4 m; the core vault
+  // rises from 37 m at its ends to 44 m at mid-span, level across its width.
+
+  const XL = -46, XR = 22
+  const halfY = (x: number) => Math.sqrt(Math.max(0, R * R - (x - CX) * (x - CX)))
+  {
+    // West segment: the arc from 120° to 240° closed by the core's edge.
+    const west: XY[] = ANG.filter(d => d >= 120 && d <= 240).map(d => at(d))
+    capPoly(white, [[XL, CY + halfY(XL)], ...west, [XL, CY - halfY(XL)]], ROOF)
+    const east: XY[] = [...ANG.filter(d => d >= 300), ...ANG.filter(d => d <= 60)].map(d => at(d))
+    capPoly(white, [[XR, CY - halfY(XR)], ...east, [XR, CY + halfY(XR)]], ROOF)
+  }
+  const VAULT_END = 37, VAULT_TOP = 44
+  const vz = (y: number) => { const t = (y - CY) / R; return VAULT_END + (VAULT_TOP - VAULT_END) * (1 - t * t) }
+  const vn = (y: number): V3 => unit([0, (2 * (VAULT_TOP - VAULT_END) * (y - CY)) / (R * R), 1])
+  {
+    const COLS = 6, ROWS = 14
+    const xs = Array.from({ length: COLS + 1 }, (_, k) => XL + ((XR - XL) * k) / COLS)
+    const yAt = (c: number, r: number) => { const h = halfY(xs[c]); return CY - h + (2 * h * r) / ROWS }
+    for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+      const P = (cc: number, rr: number): V3 => { const y = yAt(cc, rr); return [xs[cc], y, vz(y)] }
+      const a = P(c, r), b = P(c + 1, r), cc = P(c + 1, r + 1), d = P(c, r + 1)
+      quadN(white, a, b, cc, d, [vn(a[1]), vn(b[1]), vn(cc[1]), vn(d[1])])
+    }
+    // The vault's long sides: dark louvres from the drum roof up to a white
+    // fascia that follows the arch.
+    for (const [x, dir] of [[XL, -1], [XR, 1]] as [number, number][]) {
+      const h = halfY(x)
+      for (let r = 0; r < ROWS; r++) {
+        let y0 = CY - h + (2 * h * r) / ROWS, y1 = CY - h + (2 * h * (r + 1)) / ROWS
+        if (dir < 0) [y0, y1] = [y1, y0]
+        const z0 = vz(y0), z1 = vz(y1), F = 1.0, o = 0.5 * dir
+        quadN(louvre, [x, y0, ROOF], [x, y1, ROOF], [x, y1, z1 - F], [x, y0, z0 - F])
+        const nO: V3 = [dir, 0, 0], nT = unit([dir, 0, 1.2]), nD = unit([dir, 0, -1])
+        quadN(white, [x, y0, z0 - F], [x, y1, z1 - F], [x + o, y1, z1 - F + 0.25], [x + o, y0, z0 - F + 0.25], [nD, nD, nO, nO])
+        quadN(white, [x + o, y0, z0 - F + 0.25], [x + o, y1, z1 - F + 0.25], [x + o, y1, z1 - 0.3], [x + o, y0, z0 - 0.3], [nO, nO, nO, nO])
+        quadN(white, [x + o, y0, z0 - 0.3], [x + o, y1, z1 - 0.3], [x, y1, z1], [x, y0, z0], [nT, nT, nT, nT])
+      }
+    }
+    // The vault's ends, on the drum, from the roof edge up to the vault eave.
+    for (const [lo, hi] of [[240, 300], [60, 120]]) {
+      const ds = ANG.filter(d => d >= lo && d <= hi)
+      for (let i = 0; i < ds.length - 1; i++) {
+        const A = at(ds[i]), B = at(ds[i + 1])
+        const zA = vz(A[1]), zB = vz(B[1])
+        const n0: V3 = [Math.cos((ds[i] * Math.PI) / 180), Math.sin((ds[i] * Math.PI) / 180), 0]
+        const n1: V3 = [Math.cos((ds[i + 1] * Math.PI) / 180), Math.sin((ds[i + 1] * Math.PI) / 180), 0]
+        quadN(louvre, [A[0], A[1], ROOF], [B[0], B[1], ROOF], [B[0], B[1], zB], [A[0], A[1], zA], [n0, n1, n1, n0])
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Lower parts: brick walls with storefront and upper window bands, a pale
+  // parapet lip, white roofs. The Brevard wing's south end is the glass
+  // entrance box under an overhanging white roof slab.
+
+  const outsideDrum = (p: XY) => Math.hypot(p[0] - CX, p[1] - CY) > R + 0.8
+  for (const blk of BLOCKS) {
+    const pts = ccw(blk.pts), m = pts.length, lips = new Map<number, V3>()
+    for (let i = 0; i < m; i++) {
+      const A = pts[i], B = pts[(i + 1) % m]
+      const M = lerp2(A, B, 0.5)
+      if (!outsideDrum(A) && !outsideDrum(B)) continue
+      const sn = unit([B[1] - A[1], A[0] - B[0], 0])
+      const outside: XY = [M[0] + sn[0] * 1.2, M[1] + sn[1] * 1.2]
+      const z0 = heightAt(outside)
+      if (z0 >= blk.h - 0.5) continue
+      const g = street(M)
+      if (blk.glassEnd && M[1] < -20) {
+        // Glass entrance: full-height light glazing between thin frames.
+        const lo = Math.max(z0, g) + 0.3
+        wall(A, B, z0, blk.h, white, [{ lo, hi: 12.4, mat: win }, { lo: 13.4, hi: blk.h - 1.6, mat: win }].filter(b => b.hi - b.lo > 1), 11)
+        if (detail) {
+          const f = axes(A, B), n = Math.round(f.L / 1.6), up = (u0: number, u1: number, a: number, b: number) => white.quad(f.P(u0, a, 0.07), f.P(u1, a, 0.07), f.P(u1, b, 0.07), f.P(u0, b, 0.07))
+          for (let k = 1; k < n; k++) up((f.L * k) / n - 0.05, (f.L * k) / n + 0.05, lo, blk.h - 1.6)
+          for (const z of [16.2, 19.4]) up(0, f.L, z - 0.05, z + 0.05)
+        }
+        continue
+      }
+      const bands: Band[] = [{ lo: g + 1.5, hi: g + 6.5, mat: win }]
+      if (blk.h - g > 16) bands.push({ lo: blk.h - 8, hi: blk.h - 3, mat: win })
+      wall(A, B, z0, blk.h - 1, brick, bands, detail ? 5.5 : 11)
+      lipEdge(A, B, blk.h)
+      lips.set(i, sn)
+    }
+    for (const [i, a] of lips) {
+      const b = lips.get((i + 1) % m)
+      if (b && a[0] * b[1] - a[1] * b[0] > 0.3) lipCorner(pts[(i + 1) % m], a, b, blk.h)
+    }
+    // The wings' flat roofs are the panel grey, so the white arena roof
+    // stands out from them as it does from the street.
+    capPoly(panel, blk.pts, blk.h)
+  }
+  // The entrance box's roof slab: a white plate 1.6 m thick reaching 4 m out
+  // over the glass on its Trade Street and Brevard sides.
+  {
+    const SL = 1.6, H = BLOCKS[0].h, O = 4
+    // The south end of the wing: its outer arc, its Trade Street face, and
+    // back along the drum. Outer points move 4 m out from the drum's centre,
+    // the Trade Street corner 4 m south-east along that face's normal.
+    const outer: XY[] = [[-100.2, -20], [-98.8, -30.1], [-97.2, -37.5], [-94.0, -46.9]]
+    const radial = (p: XY): XY => { const d = Math.hypot(p[0] - CX, p[1] - CY); return [p[0] + ((p[0] - CX) / d) * O, p[1] + ((p[1] - CY) / d) * O] }
+    const sf = unit([-36.8 + 46.9, -(-74.5 + 94.0), 0]) // Trade Street face normal
+    const s0: XY = [-74.5, -36.8]
+    const slab: XY[] = [...outer.map(radial), [s0[0] + sf[0] * O, s0[1] + sf[1] * O], [-77.6, -29.5], [-79.5, -22]]
+    const base: XY[] = [...outer, s0, [-77.6, -29.5], [-79.5, -22]]
+    capPoly(white, slab, H + 0.3)
+    const r = ccw(slab), q = area(slab) < 0 ? [...base].reverse() : base, n = r.length
+    for (let i = 0; i < n; i++) {
+      const A = r[i], B = r[(i + 1) % n]
+      if (!outsideDrum(lerp2(A, B, 0.5)) || Math.hypot(A[0] - q[i][0], A[1] - q[i][1]) + Math.hypot(B[0] - q[(i + 1) % n][0], B[1] - q[(i + 1) % n][1]) < 0.1) continue
+      const sn = unit([B[1] - A[1], A[0] - B[0], 0])
+      quadN(white, [A[0], A[1], H + 0.3 - SL], [B[0], B[1], H + 0.3 - SL], [B[0], B[1], H + 0.3], [A[0], A[1], H + 0.3], [sn, sn, sn, sn])
+      // Soffit, facing down, between the glass line and the slab edge.
+      const a2 = q[i], b2 = q[(i + 1) % n]
+      quadN(white, [a2[0], a2[1], H + 0.3 - SL], [A[0], A[1], H + 0.3 - SL], [B[0], B[1], H + 0.3 - SL], [b2[0], b2[1], H + 0.3 - SL])
+    }
+  }
+
+  // The tall tower: plain dark louvres on every face, as photographed.
+  {
+    const pts = ccw(TOWER), m = pts.length
+    for (let i = 0; i < m; i++) {
+      const A = pts[i], B = pts[(i + 1) % m]
+      const M = lerp2(A, B, 0.5)
+      const sn = unit([B[1] - A[1], A[0] - B[0], 0])
+      const z0 = heightAt([M[0] + sn[0] * 1.2, M[1] + sn[1] * 1.2])
+      wall(A, B, z0, TOWER_H - 0.8, louvre, [])
+      lipEdge(A, B, TOWER_H, 0.4)
+    }
+    capPoly(white, TOWER, TOWER_H)
+  }
+
+  // ---------------------------------------------------------------------------
+  // Materials (six). The red brick is the arena's identity, its hue kept and
+  // pulled up to the palette's lightness; the panel faces are mid-grey metal,
+  // as are the wings' flat roofs (white in NAIP, greyed so the arena's white
+  // roof and roof edges read as its own mass); the louvre band is the dark
+  // metal photographed under the roof edge, at the style's charcoal floor. All
+  // the glazing is one grey-green, lit at night, which leaves the sixth
+  // material for the blue of the sign's arrow. The letters share the roof's
+  // white and are floodlit at night, in warm white where the real light is cool.
+  return [
+    { part: brick, material: finish('spectrum-brick', 0xbd7d69) },
+    { part: panel, material: finish('spectrum-panel', 0x8f959d) },
+    { part: white, material: { ...finish('spectrum-roof', 0xeceeee), floodlight: signLight(detail) } },
+    { part: louvre, material: finish('spectrum-louvre', 0x5a6068) },
+    { part: win, material: { ...PALETTE.window, color: 0x7b9aa1 } },
+    { part: blue, material: finish('neon-spectrum-blue', 0x1763b5) },
   ]
-  // Window bands run on as ribbons across the curve, with a broad pier
-  // every third segment (about 27 m), as photographed.
-  const k = Math.round(a / 7.5), kb = Math.round(bb / 7.5)
-  wall(A, B, z0, LOUVRE_LO, brick, bands, 99, nA, nB, [k % 3 === 0 || panelAt(ANG[(i - 1 + ANG.length) % ANG.length], a), kb % 3 === 0])
 }
 
-// White roof edge: a fascia standing 1 m out from the drum, bevelled.
-{
-  const ring = ANG.map(d => ({ p: at(d), n: [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)] as XY }))
-  const m = ring.length
-  for (let i = 0; i < m; i++) {
-    const A = ring[i], B = ring[(i + 1) % m]
-    const o = 1.0
-    const P = (r: typeof A, d: number, z: number): V3 => [r.p[0] + r.n[0] * d, r.p[1] + r.n[1] * d, z]
-    const nA: V3 = [A.n[0], A.n[1], 0], nB: V3 = [B.n[0], B.n[1], 0]
-    const dn = (r: typeof A) => unit([r.n[0], r.n[1], -1]), up = (r: typeof A) => unit([r.n[0], r.n[1], 1.2])
-    quadN(white, P(A, 0, EAVE), P(B, 0, EAVE), P(B, o, EAVE + 0.3), P(A, o, EAVE + 0.3), [dn(A), dn(B), nB, nA])
-    quadN(white, P(A, o, EAVE + 0.3), P(B, o, EAVE + 0.3), P(B, o, FASCIA - 0.3), P(A, o, FASCIA - 0.3), [nA, nB, nB, nA])
-    quadN(white, P(A, o, FASCIA - 0.3), P(B, o, FASCIA - 0.3), P(B, 0, ROOF), P(A, 0, ROOF), [up(A), up(B), up(B), up(A)])
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Roofs. The drum's two outer segments are white at 36.4 m; the core vault
-// rises from 37 m at its ends to 44 m at mid-span, level across its width.
-
-const XL = -46, XR = 22
-const halfY = (x: number) => Math.sqrt(Math.max(0, R * R - (x - CX) * (x - CX)))
-{
-  // West segment: the arc from 120° to 240° closed by the core's edge.
-  const west: XY[] = ANG.filter(d => d >= 120 && d <= 240).map(d => at(d))
-  capPoly(white, west, ROOF)
-  const east: XY[] = [...ANG.filter(d => d >= 300), ...ANG.filter(d => d <= 60)].map(d => at(d))
-  capPoly(white, east, ROOF)
-}
-const VAULT_END = 37, VAULT_TOP = 44
-const vz = (y: number) => { const t = (y - CY) / R; return VAULT_END + (VAULT_TOP - VAULT_END) * (1 - t * t) }
-const vn = (y: number): V3 => unit([0, (2 * (VAULT_TOP - VAULT_END) * (y - CY)) / (R * R), 1])
-{
-  const COLS = 6, ROWS = 14
-  const xs = Array.from({ length: COLS + 1 }, (_, k) => XL + ((XR - XL) * k) / COLS)
-  const yAt = (c: number, r: number) => { const h = halfY(xs[c]); return CY - h + (2 * h * r) / ROWS }
-  for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
-    const P = (cc: number, rr: number): V3 => { const y = yAt(cc, rr); return [xs[cc], y, vz(y)] }
-    const a = P(c, r), b = P(c + 1, r), cc = P(c + 1, r + 1), d = P(c, r + 1)
-    quadN(white, a, b, cc, d, [vn(a[1]), vn(b[1]), vn(cc[1]), vn(d[1])])
-  }
-  // The vault's long sides: dark louvres from the drum roof up to a white
-  // fascia that follows the arch.
-  for (const [x, dir] of [[XL, -1], [XR, 1]] as [number, number][]) {
-    const h = halfY(x)
-    for (let r = 0; r < ROWS; r++) {
-      let y0 = CY - h + (2 * h * r) / ROWS, y1 = CY - h + (2 * h * (r + 1)) / ROWS
-      if (dir < 0) [y0, y1] = [y1, y0]
-      const z0 = vz(y0), z1 = vz(y1), F = 1.0, o = 0.5 * dir
-      quadN(louvre, [x, y0, ROOF], [x, y1, ROOF], [x, y1, z1 - F], [x, y0, z0 - F])
-      const nO: V3 = [dir, 0, 0], nT = unit([dir, 0, 1.2]), nD = unit([dir, 0, -1])
-      quadN(white, [x, y0, z0 - F], [x, y1, z1 - F], [x + o, y1, z1 - F + 0.25], [x + o, y0, z0 - F + 0.25], [nD, nD, nO, nO])
-      quadN(white, [x + o, y0, z0 - F + 0.25], [x + o, y1, z1 - F + 0.25], [x + o, y1, z1 - 0.3], [x + o, y0, z0 - 0.3], [nO, nO, nO, nO])
-      quadN(white, [x + o, y0, z0 - 0.3], [x + o, y1, z1 - 0.3], [x, y1, z1], [x, y0, z0], [nT, nT, nT, nT])
-    }
-  }
-  // The vault's ends, on the drum, from the roof edge up to the vault eave.
-  for (const [lo, hi] of [[240, 300], [60, 120]]) {
-    const ds = ANG.filter(d => d >= lo && d <= hi)
-    for (let i = 0; i < ds.length - 1; i++) {
-      const A = at(ds[i]), B = at(ds[i + 1])
-      const zA = vz(A[1]), zB = vz(B[1])
-      const n0: V3 = [Math.cos((ds[i] * Math.PI) / 180), Math.sin((ds[i] * Math.PI) / 180), 0]
-      const n1: V3 = [Math.cos((ds[i + 1] * Math.PI) / 180), Math.sin((ds[i + 1] * Math.PI) / 180), 0]
-      quadN(louvre, [A[0], A[1], ROOF], [B[0], B[1], ROOF], [B[0], B[1], zB], [A[0], A[1], zA], [n0, n1, n1, n0])
-    }
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Lower parts: brick walls with storefront and upper window bands, a pale
-// parapet lip, white roofs. The Brevard wing's south end is the glass
-// entrance box under an overhanging white roof slab.
-
-const outsideDrum = (p: XY) => Math.hypot(p[0] - CX, p[1] - CY) > R + 0.8
-for (const blk of BLOCKS) {
-  const pts = ccw(blk.pts), m = pts.length
-  for (let i = 0; i < m; i++) {
-    const A = pts[i], B = pts[(i + 1) % m]
-    const M = lerp2(A, B, 0.5)
-    if (!outsideDrum(A) && !outsideDrum(B)) continue
-    const sn = unit([B[1] - A[1], A[0] - B[0], 0])
-    const outside: XY = [M[0] + sn[0] * 1.2, M[1] + sn[1] * 1.2]
-    const z0 = heightAt(outside)
-    if (z0 >= blk.h - 0.5) continue
-    const g = street(M)
-    if (blk.glassEnd && M[1] < -20) {
-      // Glass entrance: full-height light glazing between thin frames.
-      wall(A, B, z0, blk.h, brick, [{ lo: Math.max(z0, g) + 0.3, hi: blk.h - 1.6, mat: glass }], 99)
-      continue
-    }
-    const bands: Band[] = [{ lo: g + 1.5, hi: g + 6.5, mat: win }]
-    if (blk.h - g > 16) bands.push({ lo: blk.h - 8, hi: blk.h - 3, mat: win })
-    wall(A, B, z0, blk.h - 1, brick, bands)
-    lipEdge(A, B, blk.h)
-  }
-  // The wings' flat roofs are the panel grey, so the white arena roof
-  // stands out from them as it does from the street.
-  capPoly(panel, blk.pts, blk.h)
-}
-// The entrance box's roof slab: a white plate 1.6 m thick reaching 4 m out
-// over the glass on its Trade Street and Brevard sides.
-{
-  const SL = 1.6, H = BLOCKS[0].h, O = 4
-  // The south end of the wing: its outer arc, its Trade Street face, and
-  // back along the drum. Outer points move 4 m out from the drum's centre,
-  // the Trade Street corner 4 m south-east along that face's normal.
-  const outer: XY[] = [[-100.2, -20], [-98.8, -30.1], [-97.2, -37.5], [-94.0, -46.9]]
-  const radial = (p: XY): XY => { const d = Math.hypot(p[0] - CX, p[1] - CY); return [p[0] + ((p[0] - CX) / d) * O, p[1] + ((p[1] - CY) / d) * O] }
-  const sf = unit([-36.8 + 46.9, -(-74.5 + 94.0), 0]) // Trade Street face normal
-  const s0: XY = [-74.5, -36.8]
-  const slab: XY[] = [...outer.map(radial), [s0[0] + sf[0] * O, s0[1] + sf[1] * O], [-77.6, -29.5], [-79.5, -22]]
-  const base: XY[] = [...outer, s0, [-77.6, -29.5], [-79.5, -22]]
-  capPoly(white, slab, H + 0.3)
-  const r = ccw(slab), q = area(slab) < 0 ? [...base].reverse() : base, n = r.length
-  for (let i = 0; i < n; i++) {
-    const A = r[i], B = r[(i + 1) % n]
-    if (!outsideDrum(lerp2(A, B, 0.5)) || Math.hypot(A[0] - q[i][0], A[1] - q[i][1]) + Math.hypot(B[0] - q[(i + 1) % n][0], B[1] - q[(i + 1) % n][1]) < 0.1) continue
-    const sn = unit([B[1] - A[1], A[0] - B[0], 0])
-    quadN(white, [A[0], A[1], H + 0.3 - SL], [B[0], B[1], H + 0.3 - SL], [B[0], B[1], H + 0.3], [A[0], A[1], H + 0.3], [sn, sn, sn, sn])
-    // Soffit, facing down, between the glass line and the slab edge.
-    const a2 = q[i], b2 = q[(i + 1) % n]
-    quadN(white, [a2[0], a2[1], H + 0.3 - SL], [A[0], A[1], H + 0.3 - SL], [B[0], B[1], H + 0.3 - SL], [b2[0], b2[1], H + 0.3 - SL])
-  }
-}
-
-// The tall tower: grey panel, a glass slot on its street faces.
-{
-  const pts = ccw(TOWER), m = pts.length
-  for (let i = 0; i < m; i++) {
-    const A = pts[i], B = pts[(i + 1) % m]
-    const M = lerp2(A, B, 0.5)
-    const sn = unit([B[1] - A[1], A[0] - B[0], 0])
-    const z0 = heightAt([M[0] + sn[0] * 1.2, M[1] + sn[1] * 1.2])
-    wall(A, B, z0, TOWER_H - 0.8, louvre, [])
-    lipEdge(A, B, TOWER_H, 0.4)
-  }
-  capPoly(white, TOWER, TOWER_H)
-}
-
-// ---------------------------------------------------------------------------
-// Materials (six). The red brick is the arena's identity, its hue kept and
-// pulled up to the palette's lightness; the panel faces are mid-grey metal,
-// as are the wings' flat roofs (white in NAIP, greyed so the arena's white
-// roof and roof edges read as its own mass); the louvre
-// band is the dark metal photographed under the roof edge, at the style's
-// charcoal floor. Slate windows; the light green-blue glass of the entrance
-// box, the curtain and the slots is a lighter window variant, lit at night.
-const parts = [
-  { part: brick, material: finish('spectrum-brick', 0xbd7d69) },
-  { part: panel, material: finish('spectrum-panel', 0xa6abb1) },
-  { part: white, material: finish('spectrum-roof', 0xeceeee) },
-  { part: louvre, material: finish('spectrum-louvre', 0x5a6068) },
-  { part: win, material: PALETTE.window },
-  { part: glass, material: windowVariant(2, 0xa3c1c4) },
-]
-const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
-for (const { part, material } of parts) console.log(material.name.padEnd(18), part.triangles)
-if (triangles > 6500) throw new Error(`Triangle budget exceeded: ${triangles}`)
-const glb = writeGlb('Spectrum Center', parts, {
-  license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
-  bearing: 45, osm: 'way/773909122', footprint: [208, 165], height: 44,
+// Both levels are built and checked before either file is written.
+const levels = ([['spectrum-center.glb', false, 6500, 256000], ['spectrum-center.detail.glb', true, 40000, 1500000]] as const).map(([file, detail, maxTri, maxBytes]) => {
+  const parts = build(detail), triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
+  if (triangles > maxTri) throw new Error(`Triangle budget exceeded: ${triangles}`)
+  const glb = writeGlb('Spectrum Center', parts, {
+    license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
+    bearing: 45, osm: 'way/773909122', footprint: [208, 165], height: 44,
+  })
+  if (glb.length > maxBytes) throw new Error(`File budget exceeded: ${glb.length}`)
+  return { file, glb, note: `${triangles} triangles, ${glb.length} bytes; ${parts.map(p => `${p.material.name} ${p.part.triangles}`).join(', ')}` }
 })
-if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/spectrum-center.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes (${(glb.length / 1024).toFixed(1)} KiB)`)
+for (const { file, glb, note } of levels) {
+  await Bun.write(new URL(`../models/${file}`, import.meta.url).pathname, glb)
+  console.log(`${file}: ${note}`)
+}
