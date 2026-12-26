@@ -1,0 +1,15 @@
+{
+  "id": "heidepark-mountain-rafting-canyon",
+  "name": "Mountain Rafting: Canyon",
+  "model": "heidepark-mountain-rafting-canyon",
+  "place": "heide-park",
+  "lng": 9.8784402,
+  "lat": 53.0225114,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/28393491",
+    "way/1211292058"
+  ]
+}

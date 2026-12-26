@@ -1,0 +1,14 @@
+{
+  "id": "heidepark-hollaendisches-dorf",
+  "name": "Holländisches Dorf",
+  "model": "heidepark-hollaendisches-dorf",
+  "place": "heide-park",
+  "lng": 9.875815,
+  "lat": 53.0255011,
+  "bearing": 11,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/999057476"
+  ]
+}

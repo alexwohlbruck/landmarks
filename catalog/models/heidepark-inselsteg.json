@@ -1,0 +1,61 @@
+{
+  "id": "heidepark-inselsteg",
+  "file": "models/heidepark-inselsteg.glb",
+  "detail": "models/heidepark-inselsteg.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/heidepark-inselsteg.ts",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "theme-park",
+    "footbridge"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (51)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(51).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (52)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(52).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "DOP20 orthophoto, 2026-05-02",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "DOP20 orthophoto, 2024-09-06",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2024)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

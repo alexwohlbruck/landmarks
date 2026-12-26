@@ -1,0 +1,104 @@
+{
+  "id": "heidepark-desert-race",
+  "file": "models/heidepark-desert-race.glb",
+  "detail": "models/heidepark-desert-race.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/heidepark-desert-race.ts",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "theme-park",
+    "roller-coaster",
+    "steel-coaster"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Desert Race Luftbild",
+      "url": "https://commons.wikimedia.org/wiki/File:Desert_Race_Luftbild.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Desert Race Airtimecurve",
+      "url": "https://commons.wikimedia.org/wiki/File:Desert_Race_Airtimecurve.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Desert Race in break",
+      "url": "https://commons.wikimedia.org/wiki/File:Desert_Race_in_break.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Desert Race Launch",
+      "url": "https://commons.wikimedia.org/wiki/File:Desert_Race_Launch.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Desert Race at Heide Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Desert_Race_at_Heide_Park.jpg",
+      "author": "Martin Lewison",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Desert Race Heide-Park Soltau",
+      "url": "https://commons.wikimedia.org/wiki/File:Desert_Race_Heide-Park_Soltau.jpg",
+      "author": "TBloemink",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (15)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(15).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (16)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(16).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (18)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(18).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heidepark desert race",
+      "url": "https://commons.wikimedia.org/wiki/File:Heidepark_desert_race.webm",
+      "author": "pedder63",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "DOP20 orthophoto, 2026-05-02",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

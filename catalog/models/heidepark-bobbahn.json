@@ -1,0 +1,72 @@
+{
+  "id": "heidepark-bobbahn",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/heidepark-bobbahn.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOP20 aerial, 2026-05-02",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "Bobbahn HP 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bobbahn_HP_1.JPG",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bobbahn HP 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bobbahn_HP_2.JPG",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schweizer Bobbahn Heidepark.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schweizer_Bobbahn_Heidepark.jpg",
+      "author": "Coaster J",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Heidepark, Soltau - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heidepark,_Soltau_-_panoramio.jpg",
+      "author": "frankenwagen",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort (de.wikipedia.org)",
+      "url": "https://de.wikipedia.org/wiki/Heide_Park_Resort",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/heidepark-bobbahn.glb",
+  "source": "generators/heidepark-bobbahn.ts"
+}

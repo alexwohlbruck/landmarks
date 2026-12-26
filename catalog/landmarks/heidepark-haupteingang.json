@@ -1,0 +1,18 @@
+{
+  "id": "heidepark-haupteingang",
+  "name": "Haupteingang",
+  "model": "heidepark-haupteingang",
+  "place": "heide-park",
+  "lng": 9.8729651,
+  "lat": 53.0223857,
+  "bearing": 61.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/129229980",
+    "way/546211434",
+    "way/546211435",
+    "way/1566292113",
+    "way/1566292136"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "heidepark-abenteuerhotel",
+  "name": "Abenteuerhotel",
+  "model": "heidepark-abenteuerhotel",
+  "place": "heide-park",
+  "lng": 9.8747978,
+  "lat": 53.0253381,
+  "bearing": 11.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/28859128"
+  ]
+}

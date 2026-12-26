@@ -1,0 +1,28 @@
+{
+  "id": "heidepark-flug-der-daemonen",
+  "name": "Flug der Dämonen",
+  "model": "heidepark-flug-der-daemonen",
+  "place": "heide-park",
+  "wikidata": "Q15047841",
+  "lng": 9.8799952,
+  "lat": 53.0261537,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/529747695",
+    "way/529747696",
+    "way/529747697",
+    "way/529747698",
+    "way/529747699",
+    "way/529747700",
+    "way/529747701",
+    "way/529747702",
+    "way/529747703",
+    "way/529747704",
+    "way/583342802",
+    "way/1422513559",
+    "way/1422513562",
+    "way/1422513558"
+  ]
+}
