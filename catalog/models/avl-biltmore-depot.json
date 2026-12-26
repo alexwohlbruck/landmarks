@@ -1,0 +1,61 @@
+{
+  "id": "avl-biltmore-depot",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "station",
+    "railway",
+    "half-timbered",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Biltmore Village Multiple Resource Area, National Register nomination (BN0156)",
+      "url": "https://files.nc.gov/ncdcr/nr/BN0156.pdf"
+    },
+    {
+      "title": "Biltmore Village Depot, Biltmore Village, NC (39692896823).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biltmore_Village_Depot,_Biltmore_Village,_NC_(39692896823).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Biltmore Village Depot, Biltmore Village, NC (39692898523).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biltmore_Village_Depot,_Biltmore_Village,_NC_(39692898523).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Biltmore Village Depot, Biltmore Village, NC (39692900103).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biltmore_Village_Depot,_Biltmore_Village,_NC_(39692900103).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Biltmore Village Depot, Biltmore Village, NC (46605345532).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biltmore_Village_Depot,_Biltmore_Village,_NC_(46605345532).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/avl-biltmore-depot.glb",
+  "source": "generators/avl-biltmore-depot.ts",
+  "detail": "models/avl-biltmore-depot.detail.glb",
+  "detailZoom": 16
+}
