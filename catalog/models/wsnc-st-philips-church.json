@@ -1,0 +1,86 @@
+{
+  "id": "wsnc-st-philips-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "moravian",
+    "african-american-history",
+    "greek-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. Philips Moravian Church, Old Salem, 2025-03-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philips_Moravian_Church,_Old_Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "St. Philips Moravian Church, Old Salem, 2025-03-01-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philips_Moravian_Church,_Old_Salem,_2025-03-01-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "St. Philips Moravian Church, Old Salem, 2025-03-01-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philips_Moravian_Church,_Old_Salem,_2025-03-01-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "St. Philips Moravian Church, Old Salem, 2025-03-01-3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philips_Moravian_Church,_Old_Salem,_2025-03-01-3.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Entrance to St. Philips Moravian Church, Old Salem, 2025-03-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_St._Philips_Moravian_Church,_Old_Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem Historic District, National Historic Landmark nomination",
+      "url": "https://files.nc.gov/historic-preservation/nr/FY0009.pdf",
+      "author": "National Park Service"
+    },
+    {
+      "title": "St. Philip's Moravian Church, National Register of Historic Places nomination",
+      "url": "https://files.nc.gov/ncdcr/nr/FY2125.pdf",
+      "author": "National Park Service"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-st-philips-church.glb",
+  "source": "generators/wsnc-st-philips-church.ts",
+  "detail": "models/wsnc-st-philips-church.detail.glb",
+  "detailZoom": 16
+}

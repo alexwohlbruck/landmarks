@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-market-fire-house",
+  "name": "Market-Fire Engine House",
+  "model": "wsnc-market-fire-house",
+  "place": "winston-salem-area",
+  "lng": -80.241843,
+  "lat": 36.087126,
+  "bearing": -8,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/168186748"
+  ]
+}
