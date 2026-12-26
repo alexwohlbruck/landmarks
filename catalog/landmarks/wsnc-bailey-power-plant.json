@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-bailey-power-plant",
+  "name": "Bailey Power Plant",
+  "model": "wsnc-bailey-power-plant",
+  "place": "winston-salem-area",
+  "lng": -80.2415033,
+  "lat": 36.0998928,
+  "bearing": 352.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/601147646"
+  ]
+}
