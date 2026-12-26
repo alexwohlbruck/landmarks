@@ -257,7 +257,7 @@ function build(detail: boolean) {
     { part: glass, material: { ...PALETTE.window, color: 0x7f9fc2 } },
     { part: recess, material: windowVariant(2, 0x5a6f84) },
     { part: stone, material: finish('westin-stone', 0xddd2c1) },
-    { part: white, material: PALETTE.trim },
+    { part: white, material: finish('westin-frame', 0xdfe1e1) },
     { part: roof, material: PALETTE.roof },
     { part: sign, material: finish('westin-charcoal', 0x4a4f57) },
   ]
