@@ -1,0 +1,14 @@
+{
+  "id": "avl-biltmore-stable",
+  "name": "Biltmore Stable",
+  "model": "avl-biltmore-stable",
+  "place": "asheville-area",
+  "lng": -82.5525099,
+  "lat": 35.5414447,
+  "bearing": 15,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/225453265"
+  ]
+}
