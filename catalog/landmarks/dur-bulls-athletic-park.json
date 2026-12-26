@@ -1,0 +1,15 @@
+{
+  "id": "dur-bulls-athletic-park",
+  "name": "Durham Bulls Athletic Park",
+  "model": "dur-bulls-athletic-park",
+  "place": "durham-area",
+  "lng": -78.90386,
+  "lat": 35.99143,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q3041567",
+  "replaces": [
+    "way/27473106"
+  ]
+}
