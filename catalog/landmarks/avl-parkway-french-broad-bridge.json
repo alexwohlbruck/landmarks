@@ -1,0 +1,12 @@
+{
+  "id": "avl-parkway-french-broad-bridge",
+  "name": "Blue Ridge Parkway French Broad River Bridge",
+  "model": "avl-parkway-french-broad-bridge",
+  "place": "asheville-area",
+  "lng": -82.59181,
+  "lat": 35.50013,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}
