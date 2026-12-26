@@ -1,0 +1,97 @@
+{
+  "id": "wsnc-pepper-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "art-deco",
+    "hotel"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Pepper Building, Winston-Salem, 2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepper_Building,_Winston-Salem,_2025-02-28.jpg"
+    },
+    {
+      "title": "Pepper Building, Winston-Salem, 2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepper_Building,_Winston-Salem,_2025-03-01.jpg"
+    },
+    {
+      "title": "Pepper Building, Winston-Salem, 2025-02-28-PM.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepper_Building,_Winston-Salem,_2025-02-28-PM.jpg"
+    },
+    {
+      "title": "Downtown in the evening, Winston-Salem, 2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_in_the_evening,_Winston-Salem,_2025-03-01.jpg"
+    },
+    {
+      "title": "Pepper Building, Winston-Salem, 2025-03-01-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepper_Building,_Winston-Salem,_2025-03-01-2.jpg"
+    },
+    {
+      "title": "Pepper Building, Winston-Salem, 2025-03-01-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepper_Building,_Winston-Salem,_2025-03-01-1.jpg"
+    },
+    {
+      "title": "Pepper Building, Winston-Salem, 2025-03-01-4.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepper_Building,_Winston-Salem,_2025-03-01-4.jpg"
+    },
+    {
+      "title": "Pepper Building, Winston-Salem, 2025-03-01-3.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepper_Building,_Winston-Salem,_2025-03-01-3.jpg"
+    },
+    {
+      "title": "Pepper Building in Winston-Salem.jpg",
+      "author": "Nyttend",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepper_Building_in_Winston-Salem.jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "National Register of Historic Places nomination: Pepper Building",
+      "author": "Tiffany N. White and Linwood R. King III",
+      "url": "https://files.nc.gov/ncdcr/nr/FY2489.pdf"
+    }
+  ],
+  "file": "models/wsnc-pepper-building.glb",
+  "detail": "models/wsnc-pepper-building.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-pepper-building.ts"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "wsnc-reynolda-house",
+  "name": "Reynolda House",
+  "model": "wsnc-reynolda-house",
+  "place": "winston-salem-area",
+  "lng": -80.282325,
+  "lat": 36.125928,
+  "bearing": -10.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/31274569",
+    "way/31274570"
+  ],
+  "wikidata": "Q5291798"
+}

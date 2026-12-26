@@ -1,0 +1,23 @@
+{
+  "id": "wsnc-100-north-main",
+  "name": "100 North Main Street",
+  "model": "wsnc-100-north-main",
+  "place": "winston-salem-area",
+  "lng": -80.2439691,
+  "lat": 36.095232,
+  "bearing": 351.6,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q4546164",
+  "replaces": [
+    "way/287079410",
+    "way/1194670757",
+    "way/1194670758",
+    "way/1194670759",
+    "way/1194670760",
+    "way/1194670761",
+    "way/1194670762",
+    "way/1194674846",
+    "way/1194674237"
+  ]
+}

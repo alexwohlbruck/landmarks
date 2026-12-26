@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-union-station",
+  "model": "wsnc-union-station",
+  "place": "winston-salem-area",
+  "elevation": 0,
+  "name": "Winston-Salem Union Station",
+  "lng": -80.2281674,
+  "lat": 36.0936095,
+  "bearing": 6.4,
+  "minzoom": 15,
+  "wikidata": "Q18619358",
+  "replaces": [
+    "way/298239378"
+  ]
+}

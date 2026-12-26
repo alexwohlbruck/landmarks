@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-st-philips-church",
+  "name": "St. Philips Moravian Church",
+  "model": "wsnc-st-philips-church",
+  "place": "winston-salem-area",
+  "lng": -80.240215,
+  "lat": 36.084148,
+  "bearing": -8.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/168186699"
+  ],
+  "wikidata": "Q7591523"
+}

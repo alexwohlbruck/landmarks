@@ -1,0 +1,16 @@
+{
+  "id": "wsnc-winston-tower",
+  "name": "Winston Tower",
+  "model": "wsnc-winston-tower",
+  "place": "winston-salem-area",
+  "lng": -80.2435417,
+  "lat": 36.0982142,
+  "bearing": 352.25,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q8026138",
+  "replaces": [
+    "way/601147638",
+    "way/1110367965"
+  ]
+}

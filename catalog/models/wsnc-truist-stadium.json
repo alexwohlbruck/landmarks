@@ -1,0 +1,78 @@
+{
+  "id": "wsnc-truist-stadium",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "baseball",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Downtown ballpark of the Winston-Salem Dash, opened in 2010 as BB&T Ballpark, with a curved brick front and four steel light towers rising through its roof.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Truist Stadium (Winston-Salem), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Truist_Stadium_(Winston-Salem)"
+    },
+    {
+      "title": "North Carolina - 6310869108",
+      "url": "https://commons.wikimedia.org/wiki/File:North_Carolina_-_6310869108.jpg",
+      "author": "Dougtone",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Biz40NC 2018-06 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Biz40NC_2018-06_01.jpg",
+      "author": "NCDOTcommunications",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Biz40NC 2015-10 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Biz40NC_2015-10_01.jpg",
+      "author": "NCDOTcommunications",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Truist Stadium seen from US 421",
+      "url": "https://commons.wikimedia.org/wiki/File:Truist_Stadium_seen_from_US_421.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "BB&T Ballpark in Winston-Salem, NC",
+      "url": "https://commons.wikimedia.org/wiki/File:BB%26T_Ballpark_in_Winston-Salem,_NC_.jpg",
+      "author": "Byronemerson",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NC OneMap latest orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-truist-stadium.glb",
+  "source": "generators/wsnc-truist-stadium.ts",
+  "detail": "models/wsnc-truist-stadium.detail.glb",
+  "detailZoom": 16
+}

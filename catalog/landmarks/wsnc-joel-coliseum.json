@@ -1,0 +1,27 @@
+{
+  "id": "wsnc-joel-coliseum",
+  "name": "Lawrence Joel Veterans Memorial Coliseum",
+  "model": "wsnc-joel-coliseum",
+  "place": "winston-salem-area",
+  "wikidata": "Q3219903",
+  "lng": -80.2576,
+  "lat": 36.12783,
+  "bearing": 0.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/31358516",
+    "way/1499979725",
+    "way/1499979726",
+    "way/1499979727",
+    "way/1499979728",
+    "way/1499979729",
+    "way/1499979730",
+    "way/1499979731",
+    "way/1499979732",
+    "way/1499979733",
+    "way/1499979734",
+    "way/1499979735",
+    "way/1499979736"
+  ]
+}

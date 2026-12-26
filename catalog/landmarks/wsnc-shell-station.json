@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-shell-station",
+  "name": "Shell Service Station",
+  "model": "wsnc-shell-station",
+  "place": "winston-salem-area",
+  "lng": -80.2141211,
+  "lat": 36.0677108,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1352436146"
+  ],
+  "wikidata": "Q7493692"
+}

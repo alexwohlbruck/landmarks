@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-reynolds-library",
+  "name": "Z. Smith Reynolds Library",
+  "model": "wsnc-reynolds-library",
+  "place": "winston-salem-area",
+  "lng": -80.2778378,
+  "lat": 36.1318555,
+  "bearing": 322,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/31273727"
+  ]
+}
