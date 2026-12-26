@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-first-presbyterian-church",
+  "name": "First Presbyterian Church",
+  "model": "wsnc-first-presbyterian-church",
+  "place": "winston-salem-area",
+  "lng": -80.2473973,
+  "lat": 36.0973834,
+  "bearing": 352.45,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/277374875"
+  ]
+}
