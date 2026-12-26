@@ -249,8 +249,9 @@ function build(D: boolean) {
   canopy(E, 0, 4.2)
 
   // ---------------------------------------------------------------- lamps, and the tide station at the head
+  // The post runs on through the lantern to its cap: the map hides the lit part by day.
   const post = (x: number, y: number, z = DECK) => {
-    if (D) { box(conc, x - 0.3, y - 0.3, x + 0.3, y + 0.3, z, z + 0.3); lathe(roof, x, y, [[0.1, z + 0.3], [0.08, z + 3.15]], 6); lathe(roof, x, y, [[0.3, z + 3.75], [0.22, z + 3.9], [0, z + 4.25]], 8); lathe(roof, x, y, [[0.08, z + 3.0], [0.17, z + 3.15]], 8) }
+    if (D) { box(conc, x - 0.3, y - 0.3, x + 0.3, y + 0.3, z, z + 0.3); lathe(roof, x, y, [[0.1, z + 0.3], [0.08, z + 3.8]], 6); lathe(roof, x, y, [[0.3, z + 3.75], [0.22, z + 3.9], [0, z + 4.25]], 8); lathe(roof, x, y, [[0.08, z + 3.0], [0.17, z + 3.15]], 8) }
     else lathe(roof, x, y, [[0.14, z], [0.14, z + 3.1]], 4)
     lathe(lamp, x, y, D ? [[0.17, z + 3.15], [0.3, z + 3.75]] : [[0.18, z + 3.1], [0.36, z + 3.7], [0, z + 4.2]], D ? 8 : 5)
   }
