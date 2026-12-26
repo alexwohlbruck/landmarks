@@ -1,0 +1,87 @@
+{
+  "id": "wsnc-shell-station",
+  "file": "models/wsnc-shell-station.glb",
+  "detail": "models/wsnc-shell-station.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-shell-station.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "gas-station",
+    "novelty-architecture"
+  ],
+  "description": "A 1930 filling station built as a giant scallop shell, the last of at least eight in the Winston-Salem area, with its wash shelter and restored pumps.",
+  "references": [
+    {
+      "title": "Shell Service Station (Winston-Salem, North Carolina)",
+      "url": "https://en.wikipedia.org/wiki/Shell_Service_Station_(Winston-Salem,_North_Carolina)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Shell service station, 1111 East Sprague Street, Winston-Salem, 2025-02-28-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Shell_service_station,_1111_East_Sprague_Street,_Winston-Salem,_2025-02-28-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Shell service station, 1111 East Sprague Street, Winston-Salem, 2025-02-28-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Shell_service_station,_1111_East_Sprague_Street,_Winston-Salem,_2025-02-28-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Shell service station, 1111 East Sprague Street, Winston-Salem, 2025-02-28-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Shell_service_station,_1111_East_Sprague_Street,_Winston-Salem,_2025-02-28-3.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Shell service station, 1111 East Sprague Street, Winston-Salem, 2025-02-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Shell_service_station,_1111_East_Sprague_Street,_Winston-Salem,_2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Shell-Shaped Shell Service Station, Waughtown, Winston-Salem, NC (49036350896)",
+      "url": "https://commons.wikimedia.org/wiki/File:Shell-Shaped_Shell_Service_Station,_Waughtown,_Winston-Salem,_NC_(49036350896).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Shell-Shaped Shell Service Station, Waughtown, Winston-Salem, NC (49035853358)",
+      "url": "https://commons.wikimedia.org/wiki/File:Shell-Shaped_Shell_Service_Station,_Waughtown,_Winston-Salem,_NC_(49035853358).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Shell Service Station - Winston-Salem",
+      "url": "https://commons.wikimedia.org/wiki/File:Shell_Service_Station_-_Winston-Salem.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ]
+}
