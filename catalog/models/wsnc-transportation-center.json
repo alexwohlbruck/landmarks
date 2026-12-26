@@ -1,0 +1,98 @@
+{
+  "id": "wsnc-transportation-center",
+  "file": "models/wsnc-transportation-center.glb",
+  "detail": "models/wsnc-transportation-center.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-transportation-center.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "bus-station",
+    "transit"
+  ],
+  "description": "Winston-Salem's downtown bus station: a shallow arched canopy over the bus bays, and a glass-fronted terminal with a footbridge over Liberty Street.",
+  "references": [
+    {
+      "title": "NC OneMap statewide orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Central Bus Terminal, Winston-Salem Transit Authority, Winston-Salem, NC (49030523578)",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Bus_Terminal,_Winston-Salem_Transit_Authority,_Winston-Salem,_NC_(49030523578).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central Bus Terminal, Winston-Salem Transit Authority, Winston-Salem, NC (49030523758)",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Bus_Terminal,_Winston-Salem_Transit_Authority,_Winston-Salem,_NC_(49030523758).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central Bus Terminal, Winston-Salem Transit Authority, Winston-Salem, NC (49031017591)",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Bus_Terminal,_Winston-Salem_Transit_Authority,_Winston-Salem,_NC_(49031017591).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central Bus Terminal, Winston-Salem Transit Authority, Winston-Salem, NC (49031018786)",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Bus_Terminal,_Winston-Salem_Transit_Authority,_Winston-Salem,_NC_(49031018786).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Clark Campbell Transportation Center (January 2023) 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Clark_Campbell_Transportation_Center_(January_2023)_10.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Clark Campbell Transportation Center (January 2023) 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Clark_Campbell_Transportation_Center_(January_2023)_3.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Clark Campbell Transportation Center (January 2023) 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Clark_Campbell_Transportation_Center_(January_2023)_4.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Clark Campbell Transportation Center (January 2023) 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Clark_Campbell_Transportation_Center_(January_2023)_5.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Clark Campbell Transportation Center (January 2023) 6",
+      "url": "https://commons.wikimedia.org/wiki/File:Clark_Campbell_Transportation_Center_(January_2023)_6.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Clark Campbell Transportation Center (January 2023) 9",
+      "url": "https://commons.wikimedia.org/wiki/File:Clark_Campbell_Transportation_Center_(January_2023)_9.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ]
+}

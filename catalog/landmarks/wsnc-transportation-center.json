@@ -1,0 +1,16 @@
+{
+  "id": "wsnc-transportation-center",
+  "name": "Clark Campbell Transportation Center",
+  "model": "wsnc-transportation-center",
+  "place": "winston-salem-area",
+  "lng": -80.2455429,
+  "lat": 36.0994846,
+  "bearing": 352.08,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/308109643",
+    "way/308109642"
+  ],
+  "wikidata": "Q138505854"
+}
