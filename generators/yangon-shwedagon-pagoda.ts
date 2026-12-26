@@ -32,7 +32,7 @@
  *      Konsek, CC BY-SA 4.0 — shrines and small stupas;
  *    4 "Shwedagon Pagoda, Golden stupa 2, Yangon, Myanmar.jpg", Vyacheslav
  *      Argenberg, CC BY 4.0 — bands and lotus close.
- *  - Gold sampled from 1 and 4 (#d4a94a–#d9b357), pulled to #dcb963.
+ *  - Gold sampled from 1 and 4 (#d4a94a–#d9b357), brightened to #f4c264, as metal shows it darker.
  * Measured (OSM): plinth, terrace and dais plans, ring positions, bell base.
  * Estimated from photo 1: bell 32–54.6 m, bands to 65 m, lotus to 72.4 m,
  *   banana bud to 85.4 m, hti 85.4–92.6 m, vane and orb to 99 m; the small
@@ -51,6 +51,10 @@
  *   four larger ring stupas of the low model get their base block (they
  *   floated 3.1 m over the plinth); the low shrine run's gilded cornice is
  *   closed below; the hti and its spike are capped (slits under the orb).
+ *
+ * Bare metal (STYLE.md): gilding, clean and shiny in
+ * "Shwedagon Pagoda, Golden stupa, Yangon, Myanmar.jpg",
+ * Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { finish } from './palette'
@@ -322,8 +326,8 @@ function build(detail: boolean): Mat[] {
 
   const flood = (_p: V3, n: V3) => 0.9 - Math.max(0, n[2]) * 0.3
   return [
-    { part: gold, material: { ...finish('shwedagon-gold', 0xdcb963), floodlight: flood } },
-    { part: goldDeep, material: { ...finish('shwedagon-gold-deep', 0xc9a24f), floodlight: flood } },
+    { part: gold, material: { ...finish('shwedagon-gold', 0xf4c264, 0.35, 1), floodlight: flood } },
+    { part: goldDeep, material: { ...finish('shwedagon-gold-deep', 0xe4ac52, 0.35, 1), floodlight: flood } },
     { part: hti, material: { ...finish('shwedagon-hti', 0xe8cf86), floodlight: flood } },
     { part: white, material: { ...finish('shwedagon-white', 0xeee6d8), floodlight: flood } },
     { part: green, material: finish('shwedagon-niche', 0x6f9686) },
