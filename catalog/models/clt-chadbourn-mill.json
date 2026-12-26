@@ -1,6 +1,8 @@
 {
   "id": "clt-chadbourn-mill",
   "file": "models/clt-chadbourn-mill.glb",
+  "detail": "models/clt-chadbourn-mill.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/clt-chadbourn-mill.ts",
@@ -19,6 +21,38 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    }
+  ],
+  "references": [
+    {
+      "title": "Chadbourn Mill Smokestack Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Chadbourn_Mill_Smokestack_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chadbourne Mill parking lot on Jordan Pl Mid-June 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Chadbourne_Mill_parking_lot_on_Jordan_Pl_Mid-June_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chadbourn Mill Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Chadbourn_Mill_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery, latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
     }
   ],
   "tags": [],
