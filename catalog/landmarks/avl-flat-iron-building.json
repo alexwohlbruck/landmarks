@@ -1,0 +1,15 @@
+{
+  "id": "avl-flat-iron-building",
+  "name": "Flat Iron Building",
+  "model": "avl-flat-iron-building",
+  "wikidata": "Q60748464",
+  "lng": -82.555169,
+  "lat": 35.595015,
+  "bearing": -15.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": [
+    "way/261447889"
+  ]
+}

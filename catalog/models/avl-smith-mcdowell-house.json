@@ -1,0 +1,76 @@
+{
+  "id": "avl-smith-mcdowell-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "museum",
+    "historic",
+    "brick",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Smith-McDowell House, Asheville, NC (45827731995).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith-McDowell_House,_Asheville,_NC_(45827731995).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Smith-McDowell House, Asheville, NC (46690346772).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith-McDowell_House,_Asheville,_NC_(46690346772).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Smith-McDowell House, Asheville, NC (46690345282).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith-McDowell_House,_Asheville,_NC_(46690345282).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Smith-McDowell House, Asheville, NC (45827729765).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith-McDowell_House,_Asheville,_NC_(45827729765).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Smith-McDowell House, Asheville, NC (46690346952).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith-McDowell_House,_Asheville,_NC_(46690346952).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Smith-McDowell House, Asheville, NC (46690347882).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith-McDowell_House,_Asheville,_NC_(46690347882).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kitchen Wing, Smith-McDowell House, Asheville, NC (45827734355).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kitchen_Wing,_Smith-McDowell_House,_Asheville,_NC_(45827734355).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/avl-smith-mcdowell-house.glb",
+  "detail": "models/avl-smith-mcdowell-house.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-smith-mcdowell-house.ts"
+}

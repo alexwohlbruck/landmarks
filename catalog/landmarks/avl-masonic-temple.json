@@ -1,0 +1,16 @@
+{
+  "id": "avl-masonic-temple",
+  "name": "Asheville Masonic Temple",
+  "model": "avl-masonic-temple",
+  "wikidata": "Q19864822",
+  "lng": -82.5523428,
+  "lat": 35.5981442,
+  "bearing": -15,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "asheville-area",
+  "replaces": [
+    "way/490235622",
+    "way/490235623"
+  ]
+}

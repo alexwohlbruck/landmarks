@@ -1,0 +1,15 @@
+{
+  "id": "avl-hotel-indigo",
+  "name": "Hotel Indigo Asheville Downtown",
+  "model": "avl-hotel-indigo",
+  "wikidata": "Q111394548",
+  "lng": -82.558383,
+  "lat": 35.596698,
+  "bearing": -27.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": [
+    "way/339939138"
+  ]
+}

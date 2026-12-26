@@ -1,0 +1,12 @@
+{
+  "id": "avl-westall-building",
+  "name": "Westall Building",
+  "model": "avl-westall-building",
+  "lng": -82.5506316,
+  "lat": 35.5949534,
+  "bearing": -13.86,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": []
+}

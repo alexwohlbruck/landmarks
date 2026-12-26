@@ -1,0 +1,45 @@
+{
+  "id": "avl-parkway-french-broad-bridge",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "girder-bridge",
+    "concrete",
+    "blue-ridge-parkway",
+    "national-park-service"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "180. French Broad River Bridge, looking north-northeast (HAER NC-42-180)",
+      "url": "https://www.loc.gov/pictures/collection/hh/item/nc0478.photos.345880p/",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "181. French Broad River Bridge, looking northeast (HAER NC-42-181)",
+      "url": "https://www.loc.gov/pictures/collection/hh/item/nc0478.photos.345881p/",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/avl-parkway-french-broad-bridge.glb",
+  "source": "generators/avl-parkway-french-broad-bridge.ts",
+  "detail": "models/avl-parkway-french-broad-bridge.detail.glb",
+  "detailZoom": 16
+}

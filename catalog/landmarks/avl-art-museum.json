@@ -1,0 +1,15 @@
+{
+  "id": "avl-art-museum",
+  "name": "Asheville Art Museum",
+  "model": "avl-art-museum",
+  "lng": -82.5509859,
+  "lat": 35.5945477,
+  "bearing": -13.86,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "asheville-area",
+  "replaces": [
+    "way/379472904"
+  ],
+  "wikidata": "Q4804909"
+}

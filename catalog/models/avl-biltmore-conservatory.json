@@ -1,0 +1,93 @@
+{
+  "id": "avl-biltmore-conservatory",
+  "file": "models/avl-biltmore-conservatory.glb",
+  "detail": "models/avl-biltmore-conservatory.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/avl-biltmore-conservatory.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "tags": [
+    "conservatory",
+    "greenhouse",
+    "garden",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Walled Garden Conservatory, Biltmore Estate, Asheville, NC (39762570353)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walled_Garden_Conservatory,_Biltmore_Estate,_Asheville,_NC_(39762570353).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Walled Garden Conservatory, Biltmore Estate, Asheville, NC (45811942475)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walled_Garden_Conservatory,_Biltmore_Estate,_Asheville,_NC_(45811942475).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Walled Garden Conservatory, Biltmore Estate, Asheville, NC (46674730942)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walled_Garden_Conservatory,_Biltmore_Estate,_Asheville,_NC_(46674730942).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Walled Garden Conservatory, Biltmore Estate, Asheville, NC (46674732462)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walled_Garden_Conservatory,_Biltmore_Estate,_Asheville,_NC_(46674732462).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Walled Garden Conservatory, Biltmore Estate, Asheville, NC (46727434251)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walled_Garden_Conservatory,_Biltmore_Estate,_Asheville,_NC_(46727434251).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Walled Garden Conservatory, Biltmore Estate, Asheville, NC (46727438371)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walled_Garden_Conservatory,_Biltmore_Estate,_Asheville,_NC_(46727438371).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Walled Garden Conservatory, Biltmore Estate, Asheville, NC (46727439871)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walled_Garden_Conservatory,_Biltmore_Estate,_Asheville,_NC_(46727439871).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Walled Garden Conservatory, Biltmore Estate, Asheville, NC (46727441341)",
+      "url": "https://commons.wikimedia.org/wiki/File:Walled_Garden_Conservatory,_Biltmore_Estate,_Asheville,_NC_(46727441341).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville - Biltmore Estate under construction",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_-_Biltmore_Estate_under_construction.jpg",
+      "author": "Unknown author",
+      "license": "Public domain"
+    },
+    {
+      "title": "View from Glenn Road. LCCN2016650634",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Glenn_Road._LCCN2016650634.jpg",
+      "author": "T. H. Lindsey (Library of Congress)",
+      "license": "Public domain"
+    }
+  ]
+}

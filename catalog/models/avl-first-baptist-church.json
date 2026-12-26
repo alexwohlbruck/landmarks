@@ -1,0 +1,100 @@
+{
+  "id": "avl-first-baptist-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "art-deco",
+    "dome",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "First Baptist Church Asheville.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church_Asheville.jpg",
+      "author": "Bill Fitzpatrick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "First Baptist Church, Asheville, NC (46745741351).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Asheville,_NC_(46745741351).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First Baptist Church, Asheville, NC (32870371878).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Asheville,_NC_(32870371878).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First Baptist Church, Asheville, NC (31804124817).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Asheville,_NC_(31804124817).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First Baptist Church, Asheville, NC (46020995694).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Asheville,_NC_(46020995694).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First Baptist Church, Asheville, NC (46020993504).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Asheville,_NC_(46020993504).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "First Baptist Church, Asheville, NC (46745741621).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Asheville,_NC_(46745741621).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville's First Baptist Church from atop City Bldg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville%27s_First_Baptist_Church_from_atop_City_Bldg.jpg",
+      "author": "Selena N. B. H.",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Asheville NC August 2019 - First Baptist Church Dome.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_NC_August_2019_-_First_Baptist_Church_Dome.jpg",
+      "author": "Dale Cruse",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "First Baptist Church in Asheville, North Carolina.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church_in_Asheville,_North_Carolina.jpg",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "First Baptist Church, Asheville NC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Asheville_NC.jpg",
+      "author": "Elizabeth H. Jones",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-first-baptist-church.glb",
+  "detail": "models/avl-first-baptist-church.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-first-baptist-church.ts"
+}

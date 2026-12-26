@@ -1,0 +1,15 @@
+{
+  "id": "avl-county-courthouse",
+  "name": "Buncombe County Courthouse",
+  "model": "avl-county-courthouse",
+  "wikidata": "Q17986157",
+  "lng": -82.548621,
+  "lat": 35.596015,
+  "bearing": -15.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": [
+    "way/380236112"
+  ]
+}

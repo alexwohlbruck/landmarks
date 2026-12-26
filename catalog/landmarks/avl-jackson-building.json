@@ -1,0 +1,14 @@
+{
+  "id": "avl-jackson-building",
+  "name": "Jackson Building",
+  "model": "avl-jackson-building",
+  "lng": -82.5505517,
+  "lat": 35.5949695,
+  "bearing": -13.86,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": [
+    "way/379487347"
+  ]
+}

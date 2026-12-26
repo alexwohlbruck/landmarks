@@ -1,0 +1,14 @@
+{
+  "id": "avl-citizen-times-building",
+  "name": "Asheville Citizen-Times Building",
+  "model": "avl-citizen-times-building",
+  "place": "asheville-area",
+  "lng": -82.55736,
+  "lat": 35.5953529,
+  "bearing": 346.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/379470262"
+  ]
+}

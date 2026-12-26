@@ -1,0 +1,14 @@
+{
+  "id": "avl-new-belgium-brewery",
+  "name": "New Belgium Brewing",
+  "model": "avl-new-belgium-brewery",
+  "place": "asheville-area",
+  "lng": -82.5719878,
+  "lat": 35.5878199,
+  "bearing": 327.32,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/377687897"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "avl-bowen-bridge",
+  "name": "Captain Jeff Bowen Bridge",
+  "model": "avl-bowen-bridge",
+  "place": "asheville-area",
+  "lng": -82.5720157,
+  "lat": 35.5907409,
+  "bearing": 75.63,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "avl-biltmore-building",
+  "name": "Biltmore Building",
+  "model": "avl-biltmore-building",
+  "place": "asheville-area",
+  "lng": -82.5513218,
+  "lat": 35.5954797,
+  "bearing": 346.66,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/379487345"
+  ]
+}

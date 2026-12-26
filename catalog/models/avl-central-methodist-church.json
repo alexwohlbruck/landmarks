@@ -1,0 +1,147 @@
+{
+  "id": "avl-central-methodist-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "methodist",
+    "gothic-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804139207).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804139207).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804139457).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804139457).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804139577).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804139577).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804139677).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804139677).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804139687).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804139687).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804139767).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804139767).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804140017).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804140017).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804140187).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804140187).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (31804140297).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(31804140297).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (32870382708).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(32870382708).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (32870382868).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(32870382868).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (32870382968).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(32870382968).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (32870383168).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(32870383168).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (32870383238).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(32870383238).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (45830206615).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(45830206615).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (46021009364).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(46021009364).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church, Asheville, NC (46692844692).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church,_Asheville,_NC_(46692844692).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Central United Methodist Church Asheville 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church_Asheville_1.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Central United Methodist Church Asheville 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_United_Methodist_Church_Asheville_2.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-central-methodist-church.glb",
+  "source": "generators/avl-central-methodist-church.ts",
+  "detail": "models/avl-central-methodist-church.detail.glb",
+  "detailZoom": 16
+}

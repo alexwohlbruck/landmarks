@@ -1,0 +1,15 @@
+{
+  "id": "avl-city-hall",
+  "name": "Asheville City Hall",
+  "model": "avl-city-hall",
+  "wikidata": "Q4804910",
+  "lng": -82.54843,
+  "lat": 35.595473,
+  "bearing": -14.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": [
+    "way/380236113"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "avl-us-courthouse",
+  "name": "Federal Building and U.S. Courthouse",
+  "model": "avl-us-courthouse",
+  "place": "asheville-area",
+  "lng": -82.55762,
+  "lat": 35.59463,
+  "bearing": -122.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/378540372"
+  ]
+}

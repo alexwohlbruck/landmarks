@@ -1,0 +1,97 @@
+{
+  "id": "avl-s-and-w-cafeteria",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "art-deco",
+    "historic",
+    "commercial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The 1929 Art Deco cafeteria by Douglas Ellington, with a polychrome glazed terracotta front.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "National Register of Historic Places 77000993",
+      "url": "https://npgallery.nps.gov/AssetDetail/NRIS/77000993"
+    },
+    {
+      "title": "S & W Cafeteria - turn of the century beauty - Asheville, North Carolina (2013-11-07 20.46.58 by denise carbonell)",
+      "url": "https://commons.wikimedia.org/wiki/File:S_%26_W_Cafeteria_-_turn_of_the_century_beauty_-_Asheville,_North_Carolina_(2013-11-07_20.46.58_by_denise_carbonell).jpg",
+      "author": "denise carbonell",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "S&W Cafeteria Building, Patton Avenue, Asheville, NC - 53417325064",
+      "url": "https://commons.wikimedia.org/wiki/File:S%26W_Cafeteria_Building,_Patton_Avenue,_Asheville,_NC_-_53417325064.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "S&W Cafeteria Building, Patton Avenue, Asheville, NC - 53417294464",
+      "url": "https://commons.wikimedia.org/wiki/File:S%26W_Cafeteria_Building,_Patton_Avenue,_Asheville,_NC_-_53417294464.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "S&W Cafeteria Building, Patton Avenue, Asheville, NC - 53416969911",
+      "url": "https://commons.wikimedia.org/wiki/File:S%26W_Cafeteria_Building,_Patton_Avenue,_Asheville,_NC_-_53416969911.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "S&W Cafeteria Building, Patton Avenue, Asheville, NC - 53417405500",
+      "url": "https://commons.wikimedia.org/wiki/File:S%26W_Cafeteria_Building,_Patton_Avenue,_Asheville,_NC_-_53417405500.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "S&W Cafeteria Building, Patton Avenue, Asheville, NC - 53416991126",
+      "url": "https://commons.wikimedia.org/wiki/File:S%26W_Cafeteria_Building,_Patton_Avenue,_Asheville,_NC_-_53416991126.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "S&W Cafeteria Building, Asheville, NC (31801748547)",
+      "url": "https://commons.wikimedia.org/wiki/File:S%26W_Cafeteria_Building,_Asheville,_NC_(31801748547).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "56 Patton Avenue Asheville Roof Detail",
+      "url": "https://commons.wikimedia.org/wiki/File:56_Patton_Avenue_Asheville_Roof_Detail.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S&W Cafeteria",
+      "url": "https://commons.wikimedia.org/wiki/File:S%26W_Cafeteria.jpg",
+      "author": "Nicole Justiniano",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "S&W Cafeteria in Asheville, NC 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:S%26W_Cafeteria_in_Asheville,_NC_2016.jpg",
+      "author": "David Hilowitz",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/avl-s-and-w-cafeteria.glb",
+  "source": "generators/avl-s-and-w-cafeteria.ts",
+  "detail": "models/avl-s-and-w-cafeteria.detail.glb",
+  "detailZoom": 16
+}

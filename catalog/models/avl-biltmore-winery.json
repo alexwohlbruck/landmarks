@@ -1,0 +1,63 @@
+{
+  "id": "avl-biltmore-winery",
+  "file": "models/avl-biltmore-winery.glb",
+  "detail": "models/avl-biltmore-winery.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/avl-biltmore-winery.ts",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "winery",
+    "historic",
+    "clock-tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Biltmore Estate's 1902 dairy, remodelled as its winery in 1985: a clock tower, a long barn and wings with raised clerestories, in pebbledash under brown shakes.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Clock tower at the winery",
+      "url": "https://www.flickr.com/photos/rkeefer/32877381/",
+      "author": "Bob Keefer",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dairy Clocktower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dairy_Clocktower.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Antler Hill Village, Biltmore Estate, Asheville, NC",
+      "url": "https://www.flickr.com/photos/warrenlemay/51318193003/",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Biltmore Winery",
+      "url": "https://www.flickr.com/photos/9382228@N08/4836038911/",
+      "author": "HumongoNationphotogallery",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville-2011-08-13-069.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville-2011-08-13-069.jpg",
+      "author": "pquan",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}
