@@ -1,0 +1,14 @@
+{
+  "id": "ilm-st-marks-episcopal-church",
+  "name": "St. Mark's Episcopal Church",
+  "model": "ilm-st-marks-episcopal-church",
+  "place": "wilmington-area",
+  "lng": -77.94208,
+  "lat": 34.23921,
+  "bearing": 354.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1489949595"
+  ]
+}
