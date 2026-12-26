@@ -1,0 +1,14 @@
+{
+  "id": "ilm-hotel-ballast",
+  "name": "Hotel Ballast",
+  "model": "ilm-hotel-ballast",
+  "place": "wilmington-area",
+  "lng": -77.95084,
+  "lat": 34.23889,
+  "bearing": 355,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/687397527"
+  ]
+}
