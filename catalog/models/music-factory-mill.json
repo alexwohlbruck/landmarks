@@ -1,6 +1,8 @@
 {
   "id": "music-factory-mill",
   "file": "models/music-factory-mill.glb",
+  "detail": "models/music-factory-mill.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/music-factory-mill.ts",
@@ -19,6 +21,62 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    }
+  ],
+  "references": [
+    {
+      "title": "CMCU Amphitheatre stage",
+      "url": "https://commons.wikimedia.org/wiki/File:CMCU_Amphitheatre_stage.jpg",
+      "author": "HangingCurve",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "BNL Charlotte 2018",
+      "url": "https://commons.wikimedia.org/wiki/File:BNL_Charlotte_2018.jpg",
+      "author": "HangingCurve",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC Music Factory (courtyard stage)",
+      "url": "https://www.flickr.com/photos/52816253@N00/2823557455",
+      "author": "Justin Ruckman",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "NC Music Factory (courtyard)",
+      "url": "https://www.flickr.com/photos/52816253@N00/2823554597",
+      "author": "Justin Ruckman",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "CLTblog.com tour of NC Music Factory",
+      "url": "https://www.flickr.com/photos/81464596@N00/3619691103",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Southern Asbestos Company Mills",
+      "url": "https://commons.wikimedia.org/wiki/File:Southern_Asbestos_Company_Mills.jpg",
+      "author": "James Willamor",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Greenville, Charlotte, NC, USA - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Greenville,_Charlotte,_NC,_USA_-_panoramio.jpg",
+      "author": "James Willamor",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery, latest",
+      "url": "https://www.nconemap.gov/pages/imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
     }
   ],
   "tags": [],
