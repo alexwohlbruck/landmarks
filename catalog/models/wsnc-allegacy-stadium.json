@@ -1,0 +1,82 @@
+{
+  "id": "wsnc-allegacy-stadium",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "football",
+    "university"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q1028275",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "BBT Field Deacon Tower Wake Forest University football stadium.jpg",
+      "author": "BobHWS",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:BBT_Field_Deacon_Tower_Wake_Forest_University_football_stadium.jpg"
+    },
+    {
+      "title": "GrovesStadium1.jpg",
+      "author": "Greenstrat",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:GrovesStadium1.jpg"
+    },
+    {
+      "title": "GrovesStadium2.jpg",
+      "author": "Greenstrat",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:GrovesStadium2.jpg"
+    },
+    {
+      "title": "GrovesStadium3.jpg",
+      "author": "Greenstrat",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:GrovesStadium3.jpg"
+    },
+    {
+      "title": "BB&TFieldWakeForestUniversity.jpg",
+      "author": "Ipitytheblue",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:BB%26TFieldWakeForestUniversity.jpg"
+    },
+    {
+      "title": "WakeForest-GrovesStadium-WFUvsVT-2004-pregame.jpg",
+      "author": "User:B",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:WakeForest-GrovesStadium-WFUvsVT-2004-pregame.jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "Wikipedia: Allegacy Federal Credit Union Stadium",
+      "url": "https://en.wikipedia.org/wiki/Allegacy_Federal_Credit_Union_Stadium"
+    },
+    {
+      "title": "Daktronics: Wake Forest Athletics video display, 2026",
+      "url": "https://www.daktronics.com/news/wake-forest-athletics-set-to-improve-experience-at-allegacy-stadium-with-daktronics-video-display"
+    }
+  ],
+  "file": "models/wsnc-allegacy-stadium.glb",
+  "detail": "models/wsnc-allegacy-stadium.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-allegacy-stadium.ts"
+}
