@@ -1,0 +1,81 @@
+{
+  "id": "avl-masonic-temple",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "masonic-temple",
+    "neoclassical",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Asheville Masonic Temple Scottish Rite Cathedral, Asheville, NC (39780442993).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Masonic_Temple_Scottish_Rite_Cathedral,_Asheville,_NC_(39780442993).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville Masonic Temple Scottish Rite Cathedral, Asheville, NC (39780442823).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Masonic_Temple_Scottish_Rite_Cathedral,_Asheville,_NC_(39780442823).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville Masonic Temple Scottish Rite Cathedral, Asheville, NC (45830201275).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Masonic_Temple_Scottish_Rite_Cathedral,_Asheville,_NC_(45830201275).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville Masonic Temple Scottish Rite Cathedral, Asheville, NC (39780444723).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Masonic_Temple_Scottish_Rite_Cathedral,_Asheville,_NC_(39780444723).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville Masonic Temple Scottish Rite Cathedral, Asheville, NC (31804132437).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Masonic_Temple_Scottish_Rite_Cathedral,_Asheville,_NC_(31804132437).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Asheville Masonic Temple Scottish Rite Cathedral, Asheville, NC (45830198655).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Masonic_Temple_Scottish_Rite_Cathedral,_Asheville,_NC_(45830198655).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Front Facade, Asheville Masonic Temple Scottish Rite Cathedral, Asheville, NC (31804133397).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_Facade,_Asheville_Masonic_Temple_Scottish_Rite_Cathedral,_Asheville,_NC_(31804133397).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Old Masonic Temple building, Broadway Street, Asheville, NC 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Masonic_Temple_building,_Broadway_Street,_Asheville,_NC_2019.jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    }
+  ],
+  "file": "models/avl-masonic-temple.glb",
+  "detail": "models/avl-masonic-temple.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-masonic-temple.ts"
+}
