@@ -1,0 +1,87 @@
+{
+  "id": "ilm-thalian-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-hall",
+    "theatre",
+    "classical-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "City Hall-Thalian Hall (Wilmington, NC).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall-Thalian_Hall_(Wilmington,_NC).JPG",
+      "author": "Sanfranman59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "City Hall-Thalian Hall (Wilmington, NC) 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall-Thalian_Hall_(Wilmington,_NC)_2.JPG",
+      "author": "Sanfranman59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Exterior of Thalian Hall (March 2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Thalian_Hall_(March_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Exterior of Thalian Hall (March 2023) 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Thalian_Hall_(March_2023)_2.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Exterior of Thalian Hall (March 2023) 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Thalian_Hall_(March_2023)_6.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wilmington theater and banking area.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilmington_theater_and_banking_area.JPG",
+      "author": "M. Tirrell Rhines",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Thalian Hall.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thalian_Hall.jpg",
+      "author": "APK",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wilmington City Hall-Thalian Hall, HABS NC,65-WILM,4",
+      "url": "https://commons.wikimedia.org/wiki/Category:Thalian_Hall",
+      "author": "William J. Boney, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "PhC_236_014",
+      "url": "https://www.flickr.com/photos/north-carolina-state-archives/54617568109/",
+      "author": "State Archives of North Carolina",
+      "license": "No known copyright restrictions"
+    }
+  ],
+  "file": "models/ilm-thalian-hall.glb",
+  "detail": "models/ilm-thalian-hall.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-thalian-hall.ts"
+}
