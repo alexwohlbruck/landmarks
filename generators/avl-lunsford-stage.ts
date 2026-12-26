@@ -1,7 +1,7 @@
 /**
  * Bascom Lamar Lunsford Stage, the stage pavilion of Pack Square Park,
  * Asheville, North Carolina — original procedural geometry, CC0-1.0.
- * bun generators/avl-pack-square-pavilion.ts writes the low and detail GLBs.
+ * bun generators/avl-lunsford-stage.ts writes the low and detail GLBs.
  *
  * Map frame: x and y in plan, z up, metres. The placement's bearing is 76.14:
  * +y points at the court house side (the back), -y at the audience, +x south.
@@ -190,7 +190,7 @@ function build(detail: boolean) {
 if (import.meta.main) {
   for (const detail of [false, true]) {
     const p = build(detail)
-    await save('avl-pack-square-pavilion', 'Bascom Lamar Lunsford Stage', ANCHOR, BEARING, [
+    await save('avl-lunsford-stage', 'Bascom Lamar Lunsford Stage', ANCHOR, BEARING, [
       { part: p.skin, material: { ...finish('stage-canopy', 0xf5f2ea), floodlight: () => 0.4 } },
       { part: p.stone, material: { ...finish('stage-granite', 0xc6c2b9), floodlight: (_p, n) => (n[1] > 0.5 ? 0.05 : 0.25) } },
       { part: p.step, material: PALETTE.stone },

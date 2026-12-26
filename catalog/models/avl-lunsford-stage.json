@@ -1,5 +1,5 @@
 {
-  "id": "avl-pack-square-pavilion",
+  "id": "avl-lunsford-stage",
   "license": "CC0-1.0",
   "collection": "landmarks",
   "type": "other",
@@ -62,8 +62,8 @@
       "license": "CC BY-SA 4.0"
     }
   ],
-  "file": "models/avl-pack-square-pavilion.glb",
-  "detail": "models/avl-pack-square-pavilion.detail.glb",
+  "file": "models/avl-lunsford-stage.glb",
+  "detail": "models/avl-lunsford-stage.detail.glb",
   "detailZoom": 16,
-  "source": "generators/avl-pack-square-pavilion.ts"
+  "source": "generators/avl-lunsford-stage.ts"
 }
