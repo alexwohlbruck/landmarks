@@ -1,0 +1,16 @@
+{
+  "id": "wsnc-wait-chapel",
+  "name": "Wait Chapel",
+  "model": "wsnc-wait-chapel",
+  "place": "winston-salem-area",
+  "lng": -80.2789933,
+  "lat": 36.135237,
+  "bearing": 321.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7960384",
+  "replaces": [
+    "way/31267355",
+    "way/31271378"
+  ]
+}
