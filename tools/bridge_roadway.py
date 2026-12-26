@@ -75,6 +75,9 @@ LAYERS = {
 MISREAD = {
     1173588200: 'both places read the truss over the deck',
     1076039724: 'reads the truss over the deck, 20 m above it',
+    348027805: 'reads the river, under the upper deck',
+    688282979: 'built after the lidar was flown, which shows the river',
+    846447659: 'reads the ground under it',
 }
 
 # Bridges newer than the lidar over them, which shows the river: by the start of the landmark's id.
