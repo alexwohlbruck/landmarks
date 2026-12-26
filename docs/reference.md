@@ -64,7 +64,7 @@ Models accept the following fields in addition to geometry paths:
   `github`, `gitlab`, `codeberg` or `bitbucket`.
   The legacy `author` is accepted when `credits` is absent. Published `authors` remains an array of names for
   Open Landmarks clients. Every AI credit must include a separate `model` field
-  naming the actual model used, such as `Claude Opus 5.5`; `name` identifies
+  naming the actual model used, such as `Claude Opus 5.6`; `name` identifies
   the assistant (for example `Claude`). Never infer the model from a default.
   GitHub identities link to the profile and use its avatar. GitLab, Codeberg
   and Bitbucket usernames link to the profile (picked in that order, after
@@ -105,7 +105,7 @@ A complete minimal catalog example (the file paths must exist before building):
       "reviewStatus": "unreviewed",
       "credits": [
         { "name": "Alex Wohlbruck", "kind": "person", "role": "creator", "github": "alexwohlbruck" },
-        { "name": "Claude", "kind": "ai", "role": "procedural modeling", "model": "Claude Opus 5.5" }
+        { "name": "Claude", "kind": "ai", "role": "procedural modeling", "model": "Claude Opus 5.6" }
       ]
     }
   ],

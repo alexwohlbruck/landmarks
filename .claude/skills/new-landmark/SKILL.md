@@ -6,7 +6,7 @@ argument-hint: "[landmark name, city]"
 
 # New landmark
 
-Recommended models: Astra, Claude Opus 5.5 or newer, or Claude Fable 5.1
+Recommended models: Astra, Claude Opus 5.6 or newer, or Claude Fable 5.1
 or newer. If you are not one of these, tell the user so before starting.
 
 Build one landmark model end to end. The user may have named it already:
