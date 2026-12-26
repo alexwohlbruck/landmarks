@@ -331,16 +331,16 @@ function nameSign(ax: ReturnType<typeof axes>, detail: boolean) {
   strokes(white, [[[2.55, 0.68], [3.14, 0.68]]], { width: 0.21, depth: 0.22, place: place(FACE - 0.23) })
   strokes(white, C, { width: 0.2 + bold, depth: 0.23, place: place(FACE - 0.23) })
   if (detail) {
-    // The light behind the letters, which stands round them as a thin edge.
-    strokes(white, S, { width: 0.36, depth: 0.05, place: place(0.03) })
-    strokes(white, C, { width: 0.26, depth: 0.05, place: place(0.03) })
+    // The cyan light behind the letters, which stands round them as a thin edge.
+    strokes(blue, S, { width: 0.42, depth: 0.05, place: place(0.03) })
+    strokes(blue, C, { width: 0.31, depth: 0.05, place: place(0.03) })
   }
   const q = place(0), tri: Pt[] = [[8.39, 0.02], [8.99, 0.53], [8.39, 1.04]]
   const F = tri.map(([u, v]) => q(u, v, FACE)), K = tri.map(([u, v]) => q(u, v, 0.03))
   blue.tri(F[0], F[1], F[2])
   for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; blue.quad(K[i], K[j], F[j], F[i]) }
 }
-/** Night: the letters are lit from behind, so their edges are bright and their faces dimmer. */
+/** Night: the letters' faces, dimmer than the cyan light round them. */
 const signLight = (detail: boolean) => (p: V3, n: V3) => {
   for (const { P, n: out, L } of SIGNS) {
     const o = P(0, 0), d: XY = [p[0] - o[0], p[1] - o[1]], w = d[0] * out[0] + d[1] * out[1], u = d[1] * out[0] - d[0] * out[1]
@@ -629,15 +629,16 @@ function build(detail: boolean) {
   // roof and roof edges read as its own mass); the louvre band is the dark
   // metal photographed under the roof edge, at the style's charcoal floor. All
   // the glazing is one grey-green, lit at night, which leaves the sixth
-  // material for the blue of the sign's arrow. The letters share the roof's
-  // white and are floodlit at night, in warm white where the real light is cool.
+  // material for the blue of the sign's arrow, drawn towards the cyan of the
+  // light behind the letters, which shares it. The letters share the roof's
+  // white and are floodlit at night.
   return [
     { part: brick, material: finish('spectrum-brick', 0xbd7d69) },
     { part: panel, material: finish('spectrum-panel', 0x8f959d) },
     { part: white, material: { ...finish('spectrum-roof', 0xeceeee), floodlight: signLight(detail) } },
     { part: louvre, material: finish('spectrum-louvre', 0x5a6068) },
     { part: win, material: { ...PALETTE.window, color: 0x7b9aa1 } },
-    { part: blue, material: finish('neon-spectrum-blue', 0x1763b5) },
+    { part: blue, material: finish('neon-spectrum-blue', 0x3a9bd4) },
   ]
 }
 
