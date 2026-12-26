@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-reynolda-hall",
+  "name": "Reynolda Hall",
+  "model": "wsnc-reynolda-hall",
+  "place": "winston-salem-area",
+  "lng": -80.2774475,
+  "lat": 36.1336189,
+  "bearing": 322,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/31269041"
+  ]
+}
