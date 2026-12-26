@@ -1,0 +1,76 @@
+{
+  "id": "dur-durham-athletic-park",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "baseball",
+    "ballpark",
+    "historic",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Durham Bulls' home until 1994, rebuilt in 1939-40 by George Watts Carr with a conical ticket tower, and the ballpark of the film Bull Durham.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "NC OneMap statewide orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "2008-07-26 Durham Athletic Park.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-07-26_Durham_Athletic_Park.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Durham Athletic Park, Old North Durham, Durham, NC (49140383857).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Athletic_Park,_Old_North_Durham,_Durham,_NC_(49140383857).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Durham Athletic Park, Old North Durham, Durham, NC (49140384482).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Athletic_Park,_Old_North_Durham,_Durham,_NC_(49140384482).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Durham Bulls Panoramic - panoramio (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Bulls_Panoramic_-_panoramio_(1).jpg",
+      "author": "Baseball Panoramic",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Durham Bulls Panoramic - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Bulls_Panoramic_-_panoramio.jpg",
+      "author": "Baseball Panoramic",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DAP entrance 100604.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DAP_entrance_100604.jpg",
+      "author": "Baseball Bugs",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/dur-durham-athletic-park.glb",
+  "source": "generators/dur-durham-athletic-park.ts",
+  "detail": "models/dur-durham-athletic-park.detail.glb",
+  "detailZoom": 16
+}
