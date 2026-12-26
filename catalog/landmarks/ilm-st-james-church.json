@@ -1,0 +1,15 @@
+{
+  "id": "ilm-st-james-church",
+  "name": "St. James Episcopal Church",
+  "model": "ilm-st-james-church",
+  "place": "wilmington-area",
+  "wikidata": "Q7588491",
+  "lng": -77.9456084,
+  "lat": 34.2353274,
+  "bearing": 355.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/405031724"
+  ]
+}
