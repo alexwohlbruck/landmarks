@@ -64,6 +64,10 @@
  * Doubts: the back (north-west) faces are seen only from afar; the back
  *   S-wall's shape is read from the drone photo and lidar only.
  * Night: brick windows and the glazed fronts glow; the steel is unlit.
+ *
+ * Bare metal (STYLE.md): steel ribbons, clean and shiny in
+ * "Peter B Lewis (PBL) Building Case Western Reserve.jpg",
+ * Usaf 1832, CC BY 4.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -317,7 +321,7 @@ function build() {
 
   return finishGlb('cle-peter-b-lewis-building', 'Peter B. Lewis Building', [
     { part: brick, material: finish('pbl-brick', 0xb8735c) },
-    { part: steel, material: finish('pbl-steel', 0xcfd4d9, 0.4) },
+    { part: steel, material: finish('pbl-steel', 0xdadee1, 0.3, 1) },
     { part: soffit, material: finish('pbl-soffit', 0xeee5d6) },
     { part: win, material: PALETTE.window },
     { part: roof, material: finish('pbl-roof', 0xa39a91) },

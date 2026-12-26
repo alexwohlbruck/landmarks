@@ -84,7 +84,7 @@
  * under the bridge; the tower: a stone pier to the deck (19 m), a truss
  * widening to its top at 55 m, its slab leaning out on the river side.
  *
- * Colours: titanium a warm silver 0xc9c3b6 with a little sheen (roughness 0.32) (every photo; it reads
+ * Colours: titanium a warm silver 0xd2cabb, brushed metal (roughness 0.4) (every photo; it reads
  * gold in low sun, silver in shade), limestone a pale cream 0xe7dcc4, the
  * gravel roofs grey 0x9da6ad (`roof`), the glass a pale grey-blue window,
  * the blue block 0x5f7fba pulled lighter than the real ultramarine, the
@@ -98,6 +98,10 @@
  * simplified to one rim and a roof each. The tower's height is estimated
  * from the bridge deck in the Ligero photo. The OSM parts have levels but
  * no heights.
+ *
+ * Bare metal (STYLE.md): titanium skin, clean and shiny in
+ * "Bilbao - Museo Guggenheim 01.jpg",
+ * Basotxerri, CC BY-SA 4.0, Wikimedia Commons.
  */
 import { Part, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -105,7 +109,7 @@ import { earcut } from './dc-national-cathedral'
 import { bar, obox, prism, qf, stoneLight, tf, writeModel, type XY } from './prague-st-vitus-cathedral'
 import { cprism, insetRing } from './seville-cathedral'
 
-const TI = { ...finish('guggenheim-titanium', 0xc9c3b6, 0.32), floodlight: (_p: V3, n: V3) => (n[2] > 0.7 ? 0.2 : 0.8) }
+const TI = { ...finish('guggenheim-titanium', 0xd2cabb, 0.4, 1), floodlight: (_p: V3, n: V3) => (n[2] > 0.7 ? 0.2 : 0.8) }
 const LIME = { ...finish('guggenheim-limestone', 0xe7dcc4), floodlight: stoneLight }
 const ROOF = finish('guggenheim-gravel', 0xa9a49b)
 const GLASS = { name: 'window', color: 0x9fb6c6, roughness: 0.3 }

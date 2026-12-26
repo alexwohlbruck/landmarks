@@ -71,8 +71,8 @@
  * radially, ±2.4 m apart at the top and ±7.6 m at the foot, leaning 5 m
  * outward; window bands on the top sphere 8–30° above its equator and on
  * the lower spheres 0–18°; the bottom sphere 4.5 m above its ground on a
- * 3 m neck. Colours: the mirror steel averages a mid silver (0xc4cad0, its
- * sky-lit top and ground-lit bottom); tubes and supports pale grey-white
+ * 3 m neck. Colours: the mirror steel is bare metal (0xdfe3e6), so its
+ * sky-lit top and ground-lit bottom are reflected; tubes and supports pale grey-white
  * (0xdfe1df); windows dark slate; pavilion glass the palette window.
  *
  * Doubts: the real cladding is many small triangles in star patterns round
@@ -94,6 +94,10 @@
  * closed down to the tube (an open 0.28 m ring). The reception pavilion has
  * a plain base down to y = 0, in the slope's ground (it stood 1.7 m up on
  * nothing in the model).
+ *
+ * Bare metal (STYLE.md): mirror steel, clean and shiny in
+ * "The Atomium, Brussels - 54578545913.jpg",
+ * Pierre Blaché, CC0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -356,7 +360,7 @@ function build(D: boolean) {
   return { parts: [steel, white, win, lamp, glass] }
 }
 
-const STEEL = finish("steel", 0xb5bdc5, 0.3)
+const STEEL = finish("steel", 0xdfe3e6, 0.12, 1)
 const TUBE = { ...finish('tube', 0xdfe1df, 0.6), floodlight: (_p: V3, n: V3) => (n[2] > 0.6 ? 0.2 : 0.45) }
 const LAMP = { name: 'lamp', color: 0xd9dde0, roughness: 0.5 }
 
