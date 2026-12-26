@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-vogler-house",
+  "name": "John Vogler House",
+  "model": "wsnc-vogler-house",
+  "place": "winston-salem-area",
+  "lng": -80.242075,
+  "lat": 36.0865186,
+  "bearing": -7.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/427039160"
+  ]
+}
