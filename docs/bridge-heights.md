@@ -251,6 +251,9 @@ bun tools/roadways.ts nyc-brooklyn-bridge --write
 
 With `--ramps` the survey follows the roads and paths on bridges that lead on
 from the landmark, to 300 m past it, except those another landmark's file has.
+The bridge's own carriageways, which go on in ways of the same class and number,
+it follows for as long as they are bridges, to 2.5 km: a survey that stops half
+way leaves the rest of the deck at the height of its last place.
 Use it where ramps branch off a bridge's approaches: a map that draws them from
 a guess meets the surveyed deck at the wrong height.
 
