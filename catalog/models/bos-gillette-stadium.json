@@ -24,6 +24,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -92,8 +104,22 @@
       "url": "https://commons.wikimedia.org/wiki/File:Gillette_Stadium_Outdoor.jpg",
       "author": "Mark Goebel",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Gillette Stadium04",
+      "url": "https://commons.wikimedia.org/wiki/File:Gillette_Stadium04.jpg",
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Iraq and Norway match 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Iraq_and_Norway_match_2026.jpg",
+      "author": "حسن مازن",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/bos-gillette-stadium.glb",
-  "source": "generators/bos-gillette-stadium.ts"
+  "source": "generators/bos-gillette-stadium.ts",
+  "detail": "models/bos-gillette-stadium.detail.glb",
+  "detailZoom": 16
 }

@@ -22,6 +22,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -102,8 +114,22 @@
       "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
       "author": "U.S. Geological Survey / USDA",
       "license": "Public domain"
+    },
+    {
+      "title": "SunTrust Park batter's eye, May 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SunTrust_Park_batter's_eye,_May_2017.jpg",
+      "author": "Thomson200",
+      "license": "CC0"
+    },
+    {
+      "title": "SunTrust Park view from right field, May 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SunTrust_Park_view_from_right_field,_May_2017.jpg",
+      "author": "Thomson200",
+      "license": "CC0"
     }
   ],
   "file": "models/atl-truist-park.glb",
-  "source": "generators/atl-truist-park.ts"
+  "source": "generators/atl-truist-park.ts",
+  "detail": "models/atl-truist-park.detail.glb",
+  "detailZoom": 16
 }

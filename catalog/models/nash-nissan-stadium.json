@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -71,8 +83,28 @@
       "url": "https://commons.wikimedia.org/wiki/File:Night_Settles_on_LP_Field.jpg",
       "author": "Casey Fleser",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "TitansVsJaguars2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TitansVsJaguars2025.jpg",
+      "author": "Walker Kinsler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar TN_DavidsonCo_1_2022",
+      "url": "https://apps.nationalmap.gov/downloader/",
+      "author": "U.S. Geological Survey",
+      "license": "public domain"
+    },
+    {
+      "title": "NAIP orthophoto, Tennessee",
+      "url": "https://apps.nationalmap.gov/downloader/",
+      "author": "U.S. Department of Agriculture / U.S. Geological Survey",
+      "license": "public domain"
     }
   ],
   "file": "models/nash-nissan-stadium.glb",
-  "source": "generators/nash-nissan-stadium.ts"
+  "source": "generators/nash-nissan-stadium.ts",
+  "detail": "models/nash-nissan-stadium.detail.glb",
+  "detailZoom": 16
 }

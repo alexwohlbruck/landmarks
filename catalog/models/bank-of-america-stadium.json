@@ -19,8 +19,36 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/bank-of-america-stadium.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Bank of America Stadium",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_America_Stadium.jpg",
+      "author": "Capt. Wayne Capps, USAFR",
+      "license": "Public domain"
+    },
+    {
+      "title": "Bank of America Stadium (16144560926)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_America_Stadium_(16144560926).jpg",
+      "author": "redlegsfan21",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
 }

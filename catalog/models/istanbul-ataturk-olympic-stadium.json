@@ -23,6 +23,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -61,8 +73,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:Istanbul_Atat%C3%BCrk_Olympic_Stadium_5.jpg",
       "author": "Валерий Дед",
       "license": "CC BY 3.0"
+    },
+    {
+      "title": "Ataturk Olympic Stadyumu İstanbul 30.07.2026 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ataturk_Olympic_Stadyumu_%C4%B0stanbul_30.07.2026_02.jpg",
+      "author": "Wiki leylek",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Ataturk Olympic Stadyumu İstanbul 30.07.2026 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ataturk_Olympic_Stadyumu_%C4%B0stanbul_30.07.2026_04.jpg",
+      "author": "Wiki leylek",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "AtatürkOlympicStadium (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Atat%C3%BCrkOlympicStadium_%281%29.jpg",
+      "author": "CeeGee",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Trabzonspor vs Altay, 15.05.2022, Istanbul.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trabzonspor_vs_Altay%2C_15.05.2022%2C_Istanbul.jpg",
+      "author": "Myrat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Emir Yaşar 20240803.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Emir_Ya%C5%9Far_20240803.jpg",
+      "author": "Beşiktaş JK",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/istanbul-ataturk-olympic-stadium.glb",
-  "source": "generators/istanbul-ataturk-olympic-stadium.ts"
+  "source": "generators/istanbul-ataturk-olympic-stadium.ts",
+  "detail": "models/istanbul-ataturk-olympic-stadium.detail.glb",
+  "detailZoom": 16
 }

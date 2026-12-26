@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -79,8 +91,112 @@
       "url": "https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park-125_(36913506654).jpg",
       "author": "Jon Gudorf Photography",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Cbp2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cbp2023.jpg",
+      "author": "GirtyJ",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citizens Bank Park panorama.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park_panorama.jpg",
+      "author": "PLBechly",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Northwest Gate- Citizens Bank Park.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Northwest_Gate-_Citizens_Bank_Park.jpeg",
+      "author": "User:ifly6",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Citizens Bank Park rooftop bleachers.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park_rooftop_bleachers.JPG",
+      "author": "Delaywaves",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Citizensbankparkside.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citizensbankparkside.jpg",
+      "author": "No machine-readable author provided. Splat215~commonswiki assumed (based on copyright claims).",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "CitizensBankSkyline.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:CitizensBankSkyline.JPG",
+      "author": "Airtuna08 on en.wikipedia",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "South Philadelphia East, Philadelphia, PA, USA - panoramio (20).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Philadelphia_East,_Philadelphia,_PA,_USA_-_panoramio_(20).jpg",
+      "author": "Андрей Бобровский",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "South Philadelphia East, Philadelphia, PA, USA - panoramio (51).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Philadelphia_East,_Philadelphia,_PA,_USA_-_panoramio_(51).jpg",
+      "author": "Андрей Бобровский",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "South Philadelphia East, Philadelphia, PA, USA - panoramio (7).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Philadelphia_East,_Philadelphia,_PA,_USA_-_panoramio_(7).jpg",
+      "author": "Андрей Бобровский",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Citizens Bank Park (2371467573).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park_(2371467573).jpg",
+      "author": "Peter Bond from Providence, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Philadelphia Phillies versus Arizona Diamondbacks at Citizens Bank Park 5-3-2025.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Philadelphia_Phillies_versus_Arizona_Diamondbacks_at_Citizens_Bank_Park_5-3-2025.jpeg",
+      "author": "Dough4872",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250928PHICBP2026ASG.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250928PHICBP2026ASG.jpg",
+      "author": "Moriah Levin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pennsylvania National Guard Soldiers assigned to the 28th Expeditionary Combat Aviation Brigade, 28th Infantry Division, fly over Citizens Bank Park.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pennsylvania_National_Guard_Soldiers_assigned_to_the_28th_Expeditionary_Combat_Aviation_Brigade,_28th_Infantry_Division,_fly_over_Citizens_Bank_Park.jpg",
+      "author": "The National Guard",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "20200811CBP.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200811CBP.jpg",
+      "author": "PHILA19147",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20200916NYM@PHI Centerfield.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200916NYM@PHI_Centerfield.jpg",
+      "author": "Moriah Levin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Center Field at Citizens Bank Park (2372061626).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Center_Field_at_Citizens_Bank_Park_(2372061626).jpg",
+      "author": "Peter Bond from Providence, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Left Field at Citizens Bank Park (2371218993).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Left_Field_at_Citizens_Bank_Park_(2371218993).jpg",
+      "author": "Peter Bond from Providence, USA",
+      "license": "CC BY-SA 2.0"
     }
   ],
   "file": "models/phl-citizens-bank-park.glb",
-  "source": "generators/phl-citizens-bank-park.ts"
+  "source": "generators/phl-citizens-bank-park.ts",
+  "detail": "models/phl-citizens-bank-park.detail.glb",
+  "detailZoom": 16
 }

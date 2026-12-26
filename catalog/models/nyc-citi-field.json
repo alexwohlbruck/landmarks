@@ -19,8 +19,138 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/nyc-citi-field.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Aerial Shot of Citi Field Opening Day April 13th 2009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_Shot_of_Citi_Field_Opening_Day_April_13th_2009.jpg",
+      "author": "Malrite",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Etihad Park and Citi Field aerial view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Etihad_Park_and_Citi_Field_aerial_view.jpg",
+      "author": "Aude",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024 NLDS final game (Game 4) - New York Mets vs. Philadelphia Phillies, 2024-10-09, Citi Field, Queens, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_NLDS_final_game_(Game_4)_-_New_York_Mets_vs._Philadelphia_Phillies,_2024-10-09,_Citi_Field,_Queens,_New_York.jpg",
+      "author": "Deans Charbal",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field baseball stadium - July 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_baseball_stadium_-_July_2024.jpg",
+      "author": "LostplanetKD73",
+      "license": "CC0"
+    },
+    {
+      "title": "Citi Field 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_2026.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Citi Field (Major League Baseball's New York Mets).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_(Major_League_Baseball's_New_York_Mets).jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field from the south 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_from_the_south_2025.jpg",
+      "author": "Jeffme",
+      "license": "CC0"
+    },
+    {
+      "title": "Brandon Nimmo as portrayed on the Citi Field jumbotron the 2025 Pride Night at the Mets.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandon_Nimmo_as_portrayed_on_the_Citi_Field_jumbotron_the_2025_Pride_Night_at_the_Mets.jpg",
+      "author": "Superraptor123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field Mets home run counter, July 29, 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_Mets_home_run_counter,_July_29,_2023.jpg",
+      "author": "D. Benjamin Miller",
+      "license": "CC0"
+    },
+    {
+      "title": "Citi Field August 2021.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_August_2021.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field August 2021 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_August_2021_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field August 2021 002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_August_2021_002.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field August 2021 003.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_August_2021_003.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field on July 7, 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_on_July_7,_2018.jpg",
+      "author": "D. Benjamin Miller",
+      "license": "CC0"
+    },
+    {
+      "title": "Citi Field NY Mets 202.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_NY_Mets_202.jpg",
+      "author": "Zakarie Faibis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field NY Mets 203.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_NY_Mets_203.jpg",
+      "author": "Zakarie Faibis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New York City FC at Citi Field.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_City_FC_at_Citi_Field.jpg",
+      "author": "SixFourThree",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Citi Field Home Run Apple 2012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_Home_Run_Apple_2012.jpg",
+      "author": "Richiekim",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "View of Citi Field From the Top of the Arthur Ashe Stadium (9610310613) (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Citi_Field_From_the_Top_of_the_Arthur_Ashe_Stadium_(9610310613)_(2).jpg",
+      "author": "slgckgc",
+      "license": "CC BY 2.0"
+    }
+  ]
 }
