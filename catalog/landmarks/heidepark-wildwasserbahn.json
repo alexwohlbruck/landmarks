@@ -1,0 +1,18 @@
+{
+  "id": "heidepark-wildwasserbahn",
+  "name": "Wildwasserbahn",
+  "model": "heidepark-wildwasserbahn",
+  "place": "heide-park",
+  "lng": 9.8758386,
+  "lat": 53.0226104,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/129229969",
+    "way/129229961",
+    "way/28393423",
+    "way/28862509",
+    "way/1422513546"
+  ]
+}

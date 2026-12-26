@@ -1,0 +1,14 @@
+{
+  "id": "heidepark-daemonen-gruft",
+  "name": "Dämonen Gruft",
+  "model": "heidepark-daemonen-gruft",
+  "place": "heide-park",
+  "lng": 9.8796498,
+  "lat": 53.0261681,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/129220886"
+  ]
+}

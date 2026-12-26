@@ -24,6 +24,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -68,8 +80,76 @@
       "url": "https://commons.wikimedia.org/wiki/File:Estadio_Ol%C3%ADmpico_Universitario,_Ciudad_Universitaria,_UNAM.jpg",
       "author": "Lepog",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Estadio Olímpico Universitario - 2026 - 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Olímpico_Universitario_-_2026_-_01.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Olímpico Universitario - 2026 - 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Olímpico_Universitario_-_2026_-_03.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Olímpico Universitario - 2026 - 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Olímpico_Universitario_-_2026_-_07.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Olímpico Universitario - 2026 - 09.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Olímpico_Universitario_-_2026_-_09.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Olímpico Universitario - 2026 - 12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Olímpico_Universitario_-_2026_-_12.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Olímpico Universitario - 2026 - 16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Olímpico_Universitario_-_2026_-_16.jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Mexico city Estadio Olímpico Universitario 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Mexico_city_Estadio_Olímpico_Universitario_2.JPG",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Interior vacío del Estadio Olímpico Universitario de la UNAM 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Interior_vacío_del_Estadio_Olímpico_Universitario_de_la_UNAM_03.jpg",
+      "author": "Luisalvaz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Interior vacío del Estadio Olímpico Universitario de la UNAM 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Interior_vacío_del_Estadio_Olímpico_Universitario_de_la_UNAM_06.jpg",
+      "author": "Luisalvaz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Entrada al túnel 29 Estadio Olímpico Universitario..jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrada_al_túnel_29_Estadio_Olímpico_Universitario..jpg",
+      "author": "ProtoplasmaKid",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Modelo Digital de Elevación de alta resolución, superficie y terreno, 1.5 m, E14A39e1",
+      "url": "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463843245",
+      "author": "Fuente: INEGI (heights read and simplified by us)",
+      "license": "INEGI Términos de Libre Uso (free use with credit)"
     }
   ],
   "file": "models/mexico-city-estadio-olimpico-universitario.glb",
-  "source": "generators/mexico-city-estadio-olimpico-universitario.ts"
+  "source": "generators/mexico-city-estadio-olimpico-universitario.ts",
+  "detail": "models/mexico-city-estadio-olimpico-universitario.detail.glb",
+  "detailZoom": 16
 }

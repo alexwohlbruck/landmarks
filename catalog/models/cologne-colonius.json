@@ -1,0 +1,99 @@
+{
+  "id": "cologne-colonius",
+  "file": "models/cologne-colonius.glb",
+  "detail": "models/cologne-colonius.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-colonius.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "tv-tower",
+    "telecommunications",
+    "1980s"
+  ],
+  "description": "The 266 m telecommunications tower of 1981 on Innere Kanalstraße, with its three-storey pod, two antenna ring platforms and red-and-white tip.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Köln Fernsehturm Colonius",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Fernsehturm_Colonius.jpg",
+      "author": "Norbert Ittermann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026-05-16 Colonius",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-05-16-Colonius-068600.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2020-04-25 Colonius 0666",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-04-25-Colonius-0666.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2020-04-25 Colonius 0674",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-04-25-Colonius-0674.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2020-04-25 Colonius 0675",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-04-25-Colonius-0675.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-01-18 Colonius",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-01-18-Colonius-1894.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Cologne - Colonius 02",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Cologne_-_Colonius_02.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "MediaBroadcast Technik Turm-Köln 19",
+      "url": "https://commons.wikimedia.org/wiki/File:MediaBroadcast_Technik_Turm-K%C3%B6ln_19_web.jpg",
+      "author": "Thomas Eberwein",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kinetische Plastik, Innere Kanalstraße 98, Köln",
+      "url": "https://commons.wikimedia.org/wiki/File:Kinetische_Plastik,_Arnulf_Hoffmann,_Innere_Kanalstra%C3%9Fe_98,_K%C3%B6ln-9997.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Colonius bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Colonius_bei_Nacht.jpg",
+      "author": "Hexenmeister 70",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Surface model, bare earth and orthophoto (DOM, DGM, DOP)",
+      "url": "https://www.wcs.nrw.de/geobasis/wcs_nw_dom",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

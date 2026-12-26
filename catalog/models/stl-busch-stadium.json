@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -65,9 +77,47 @@
       "author": "pvsbond",
       "license": "CC BY-SA 2.0",
       "url": "https://www.flickr.com/photos/56141425@N00/689287251"
+    },
+    {
+      "title": "Busch Stadium & Surrounding Buildings - Saint Louis, Missouri - March 31, 2014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Busch_Stadium_%26_Surrounding_Buildings_-_Saint_Louis,_Missouri_-_March_31,_2014.jpg",
+      "author": "Lee Ann Ratledge",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Busch Stadium - Saint Louis, Missouri - March 31, 2014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Busch_Stadium_-_Saint_Louis,_Missouri_-_March_31,_2014.jpg",
+      "author": "Lee Ann Ratledge",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Busch Stadium Panorama (6040385355).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Busch_Stadium_Panorama_(6040385355).jpg",
+      "author": "Bryce Edwards from San Jose, CA, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Busch Stadium facade, St. Louis Cardinals baseball.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Busch_Stadium_facade,_St._Louis_Cardinals_baseball.jpg",
+      "author": "Paul.hawke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Tarps Off Section at Busch Stadium in St. Louis, MO 26 Aug 2026 during Baltimore Orioles vs. St. Louis Cardinals baseball game.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tarps_Off_Section_at_Busch_Stadium_in_St._Louis,_MO_26_Aug_2026_during_Baltimore_Orioles_vs._St._Louis_Cardinals_baseball_game.jpg",
+      "author": "Monowi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View from Gateway Arch 2025d.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Gateway_Arch_2025d.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "wikidata": "Q253546",
   "file": "models/stl-busch-stadium.glb",
-  "source": "generators/stl-busch-stadium.ts"
+  "source": "generators/stl-busch-stadium.ts",
+  "detail": "models/stl-busch-stadium.detail.glb",
+  "detailZoom": 16
 }

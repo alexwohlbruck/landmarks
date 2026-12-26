@@ -1,0 +1,87 @@
+{
+  "id": "cologne-kranhaus-nord",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "apartments",
+    "high-rise",
+    "modern",
+    "riverside"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-kranhaus-nord.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Kranhaus Pandion Vista im Rheinauhafen 2011-1561.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kranhaus_Pandion_Vista_im_Rheinauhafen_2011-1561.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kranhaus Nord, Rückseite an der Marina-3606.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kranhaus_Nord,_Rückseite_an_der_Marina-3606.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023-04-13 Kölner Kranhäuser Westseite von der Severinsbrücke über den Rheinauhafen zum Hafenamt blickend.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-04-13_Kölner_Kranhäuser_Westseite_von_der_Severinsbrücke_über_den_Rheinauhafen_zum_Hafenamt_blickend.jpg",
+      "author": "Ogven",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kranhäuser im Rheinauhafen (33198439913).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kranhäuser_im_Rheinauhafen_(33198439913).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ballonfahrt über Köln - Rheinauhafen, Kranhäuser-RS-4052.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_über_Köln_-_Rheinauhafen,_Kranhäuser-RS-4052.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln Rheinauhafen Kranhaus von unten mit Beleuchtung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Rheinauhafen_Kranhaus_von_unten_mit_Beleuchtung.jpg",
+      "author": "Thomas Beez",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln Rheinauhafen Kranhaus Architekturdetails.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Rheinauhafen_Kranhaus_Architekturdetails.jpg",
+      "author": "Thomas Beez",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "13-10-18 Kranhäuser nacht 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:13-10-18_Kranhäuser_nacht_01.JPG",
+      "author": "Achim Raschka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-kranhaus-nord.glb",
+  "source": "generators/cologne-kranhaus-nord.ts"
+}

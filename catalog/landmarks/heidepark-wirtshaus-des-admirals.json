@@ -1,0 +1,14 @@
+{
+  "id": "heidepark-wirtshaus-des-admirals",
+  "name": "Wirtshaus des Admirals",
+  "model": "heidepark-wirtshaus-des-admirals",
+  "place": "heide-park",
+  "lng": 9.8774768,
+  "lat": 53.0245295,
+  "bearing": 356,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/129229949"
+  ]
+}

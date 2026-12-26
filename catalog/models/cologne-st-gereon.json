@@ -1,0 +1,124 @@
+{
+  "id": "cologne-st-gereon",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-st-gereon.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q682188",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Köln, St.Gereon von SW.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St.Gereon_von_SW.jpg",
+      "author": "Armin Kleiner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St.Gereon von NW 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St.Gereon_von_NW_1.jpg",
+      "author": "Armin Kleiner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St.Gereon von W.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St.Gereon_von_W.jpg",
+      "author": "Armin Kleiner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Altstadt Nord, St. Gereon von NO.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Altstadt_Nord,_St._Gereon_von_NO.jpg",
+      "author": "Armin Kleiner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Gereon Köln - Ostseite (2520).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Gereon_Köln_-_Ostseite_(2520).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St Gereon Köln, Südseite-6109.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Gereon_Köln,_Südseite-6109.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Gereon, Köln, Südseite-6108.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Gereon,_Köln,_Südseite-6108.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Gereon, Köln-7258.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Gereon,_Köln-7258.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "San Gereone, esterno lato nord.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Gereone,_esterno_lato_nord.jpg",
+      "author": "Opera mia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2026 St. Gereon (Köln) (05).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Gereon_(Köln)_(05).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 St. Gereon (Köln) (08).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Gereon_(Köln)_(08).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0057.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0057.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0065.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0065.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0033.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0033.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-st-gereon.glb",
+  "source": "generators/cologne-st-gereon.ts"
+}

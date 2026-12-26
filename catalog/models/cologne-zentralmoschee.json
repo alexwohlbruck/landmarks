@@ -1,0 +1,76 @@
+{
+  "id": "cologne-zentralmoschee",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "mosque",
+    "religious",
+    "dome",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q836059",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-zentralmoschee.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "DITIB-Zentralmoschee Köln - April 2015-7489.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DITIB-Zentralmoschee_K%C3%B6ln_-_April_2015-7489.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DITIB-Zentralmoschee Köln - Oktober 2018-8527.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DITIB-Zentralmoschee_K%C3%B6ln_-_Oktober_2018-8527.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DITIB-Zentralmoschee Köln - Oktober 2018-8530.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DITIB-Zentralmoschee_K%C3%B6ln_-_Oktober_2018-8530.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne Germany DITIB-Central-Mosque-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_DITIB-Central-Mosque-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DITIB-Zentralmoschee Köln -.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DITIB-Zentralmoschee_K%C3%B6ln_-.jpg",
+      "author": "Asif Masimov",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DITIB-Zentralmoschee Köln-msu-2024-0612-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DITIB-Zentralmoschee_K%C3%B6ln-msu-2024-0612-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-zentralmoschee.glb",
+  "source": "generators/cologne-zentralmoschee.ts"
+}

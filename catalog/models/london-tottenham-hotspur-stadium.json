@@ -22,6 +22,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "wikidata": "Q55074091",
@@ -67,8 +79,88 @@
       "url": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_South_Stand.jpg",
       "author": "Bluejam",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tottenham Hotspur Stadium overall view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_overall_view.jpg",
+      "author": "Acabashi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tottenham Hotspur Stadium June 2019, view from East.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_June_2019%2C_view_from_East.jpg",
+      "author": "Hzh",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tottenham Hotspur Stadium - northwest corner February 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_-_northwest_corner_February_2019.jpg",
+      "author": "Hzh",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "East entrance of Tottenham Hotspur Stadium on Worcester Avenue.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:East_entrance_of_Tottenham_Hotspur_Stadium_on_Worcester_Avenue.jpg",
+      "author": "Hzh",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "South stand of Tottenham Hotspur Stadium, December 2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_stand_of_Tottenham_Hotspur_Stadium%2C_December_2020.jpg",
+      "author": "Hzh",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of North Stand in Tottenham Hotspur Stadium.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_North_Stand_in_Tottenham_Hotspur_Stadium.jpg",
+      "author": "Daniel",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tottenham v Vitesse (51656945679).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tottenham_v_Vitesse_%2851656945679%29.jpg",
+      "author": "Daniel",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tottenham v Vitesse (51656951419).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tottenham_v_Vitesse_%2851656951419%29.jpg",
+      "author": "Daniel",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "East side of Tottenham Hotspur Stadium with cockerel emblem.png",
+      "url": "https://commons.wikimedia.org/wiki/File:East_side_of_Tottenham_Hotspur_Stadium_with_cockerel_emblem.png",
+      "author": "Jonathan Deamer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Tottenham Hotspur Stadium - to dare is to do.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_-_to_dare_is_to_do.jpg",
+      "author": "Chris Monahan",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tottenham Hotspur Stadium, Tottenham - geograph.org.uk - 7396731.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium%2C_Tottenham_-_geograph.org.uk_-_7396731.jpg",
+      "author": "Bryn Holmes",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Environment Agency LIDAR Composite DSM/DTM 1 m",
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "author": "Environment Agency",
+      "license": "OGL-UK-3.0"
+    },
+    {
+      "title": "OpenStreetMap way/538300255, relation/7708006, way/538304818",
+      "url": "https://www.openstreetmap.org/way/538300255",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/london-tottenham-hotspur-stadium.glb",
-  "source": "generators/london-tottenham-hotspur-stadium.ts"
+  "source": "generators/london-tottenham-hotspur-stadium.ts",
+  "detail": "models/london-tottenham-hotspur-stadium.detail.glb",
+  "detailZoom": 16
 }

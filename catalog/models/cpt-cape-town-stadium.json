@@ -24,6 +24,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -86,8 +98,46 @@
       "url": "https://commons.wikimedia.org/wiki/File:Cape_Town_Stadium,_Cape_Town,_South_Africa_(Unsplash).jpg",
       "author": "Deklerk Basson",
       "license": "CC0"
+    },
+    {
+      "title": "Cape Town Stadium Inside",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Town_Stadium_Inside.jpg",
+      "author": "Nkansahrexford",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cape Town Stadium Inside 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Town_Stadium_Inside_03.jpg",
+      "author": "Nkansahrexford",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cape Town Stadium Inside 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Town_Stadium_Inside_06.jpg",
+      "author": "Nkansahrexford",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cape Town Stadium at night",
+      "url": "https://www.flickr.com/photos/warrenski/4508238161",
+      "author": "Warren Rohner",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Mapterhorn terrain, z12 (Copernicus DEM GLO-30)",
+      "url": "https://mapterhorn.com/attribution/",
+      "author": "DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+      "license": "Copernicus full, free and open licence"
+    },
+    {
+      "title": "OpenStreetMap relation/8706182, way/626140250, way/626138763, way/44948355",
+      "url": "https://www.openstreetmap.org/relation/8706182",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/cpt-cape-town-stadium.glb",
-  "source": "generators/cpt-cape-town-stadium.ts"
+  "source": "generators/cpt-cape-town-stadium.ts",
+  "detail": "models/cpt-cape-town-stadium.detail.glb",
+  "detailZoom": 16
 }

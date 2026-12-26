@@ -1,0 +1,119 @@
+{
+  "id": "cologne-st-severin",
+  "file": "models/cologne-st-severin.glb",
+  "detail": "models/cologne-st-severin.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-st-severin.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "gothic",
+    "romanesque"
+  ],
+  "description": "Romanesque and Gothic church in the south of Cologne's old town, with a tall Gothic west tower, a nave with flying buttresses, and a polygonal apse between two slim choir towers.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2013-08-10 07-08-05 Ballonfahrt über Köln EH 0573",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-08-10_07-08-05_Ballonfahrt_%C3%BCber_K%C3%B6ln_EH_0573.jpg",
+      "author": "Eckhard Henkel",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "2013-08-10 07-08-52 Ballonfahrt über Köln EH 0577",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-08-10_07-08-52_Ballonfahrt_%C3%BCber_K%C3%B6ln_EH_0577.jpg",
+      "author": "Eckhard Henkel",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Ballonfahrt über Köln - Severinstraße, St Severin-RS-4035",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_%C3%BCber_K%C3%B6ln_-_Severinstra%C3%9Fe%2C_St_Severin-RS-4035.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln St. Severin (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_St._Severin_%2801%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln St. Severin (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_St._Severin_%2802%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severeinskirche aus Severinstorburg 2009",
+      "url": "https://commons.wikimedia.org/wiki/File:Severeinskirche_aus_Severinstorburg_2009.jpg",
+      "author": "Elke Wetzig (Elya)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln Basilika St. Severin Turm 1",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Basilika_St._Severin_Turm_1.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St-Severin-Portal-St-Severin-Köln",
+      "url": "https://commons.wikimedia.org/wiki/File:St-Severin-Portal-St-Severin-K%C3%B6ln.jpg",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "St-Severin-Köln-Chorseite",
+      "url": "https://commons.wikimedia.org/wiki/File:St-Severin-K%C3%B6ln-Chorseite.jpg",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kreuzgang Sankt Severin Köln",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreuzgang_Sankt_Severin_K%C3%B6ln.JPG",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Köln, St. Severin (Außenansicht) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_St._Severin_%28Au%C3%9Fenansicht%29_%282%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundriss St. Severin Köln",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundriss_St._Severin_K%C3%B6ln.jpg",
+      "author": "Triptychon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koeln in Bildern, Tafel 41. Die Severinskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_in_Bildern%2C_Tafel_41._Die_Severinskirche.jpg",
+      "author": "Unknown photographer",
+      "license": "Public domain"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

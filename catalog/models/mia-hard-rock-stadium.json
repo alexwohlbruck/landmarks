@@ -22,6 +22,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -62,11 +74,122 @@
       "license": "CC BY-SA 4.0"
     },
     {
-      "title": "Hard Rock Stadium",
+      "title": "Hard Rock Stadium (article; used only for the masts' height, 350 ft)",
       "url": "https://www.structuremag.org/article/hard-rock-stadium/",
-      "author": "STRUCTURE magazine"
+      "author": "STRUCTURE magazine",
+      "license": "Copyright of the publisher; facts only, no image or text used"
+    },
+    {
+      "title": "200127-H-PX819-0092.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg",
+      "author": "CBP Photography",
+      "license": "Public domain"
+    },
+    {
+      "title": "200127-H-AT513-070.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:200127-H-AT513-070.jpg",
+      "author": "CBP Photography",
+      "license": "Public domain"
+    },
+    {
+      "title": "200127-H-AT513-071.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:200127-H-AT513-071.jpg",
+      "author": "CBP Photography",
+      "license": "Public domain"
+    },
+    {
+      "title": "200127-H-AT513-072.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:200127-H-AT513-072.jpg",
+      "author": "CBP Photography",
+      "license": "Public domain"
+    },
+    {
+      "title": "200127-H-AT513-073.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:200127-H-AT513-073.jpg",
+      "author": "CBP Photography",
+      "license": "Public domain"
+    },
+    {
+      "title": "2026-0119 CFP NCG pregame view - exterior.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
+      "author": "Bobak Ha'Eri",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2026-0119 CFP NCG pregame view - press box view.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_press_box_view.jpeg",
+      "author": "Bobak Ha'Eri",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2026-0119 CFP NCG pregame view - west end zone.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_west_end_zone.jpeg",
+      "author": "Bobak Ha'Eri",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2026-0119 CFP NCG pregame view - east end zone.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_east_end_zone.jpeg",
+      "author": "Bobak Ha'Eri",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2026-0119 CFP NCG pregame view - Miami sideline.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_Miami_sideline.jpeg",
+      "author": "Bobak Ha'Eri",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2026-0119 CFP NCG pregame view - Indiana sideline.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_Indiana_sideline.jpeg",
+      "author": "Bobak Ha'Eri",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hard Rock Stadium-depuis l'autoroute en février 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Stadium-depuis_l'autoroute_en_février_2022.jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Hard Rock Stadium-depuis l'autoroute en février 2022 (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Stadium-depuis_l'autoroute_en_février_2022_(2).jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Miami Grand Prix startfinish.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Grand_Prix_startfinish.jpg",
+      "author": "Bassfish22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hard Rock Stadium 2017 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Stadium_2017_2.jpg",
+      "author": "TheSoccerBoy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hard Rock Stadium Club World Cup.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Stadium_Club_World_Cup.jpg",
+      "author": "Ven-Lib",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NAIP Plus orthophoto",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USGS / USDA",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap relation 2278785",
+      "url": "https://www.openstreetmap.org/relation/2278785",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/mia-hard-rock-stadium.glb",
-  "source": "generators/mia-hard-rock-stadium.ts"
+  "source": "generators/mia-hard-rock-stadium.ts",
+  "detail": "models/mia-hard-rock-stadium.detail.glb",
+  "detailZoom": 16
 }

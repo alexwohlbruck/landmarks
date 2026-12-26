@@ -1,0 +1,17 @@
+{
+  "id": "cologne-herz-jesu",
+  "name": "Herz Jesu",
+  "model": "cologne-herz-jesu",
+  "place": "cologne",
+  "lng": 6.9400755,
+  "lat": 50.9304297,
+  "bearing": 47.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/27610708",
+    "way/1489103006",
+    "way/1489103007"
+  ],
+  "wikidata": "Q21169003"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cologne-koelntriangle",
+  "name": "KölnTriangle",
+  "model": "cologne-koelntriangle",
+  "place": "cologne",
+  "lng": 6.971804,
+  "lat": 50.940375,
+  "bearing": 2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1795892",
+  "replaces": [
+    "way/21113435",
+    "way/364562208",
+    "way/364646968",
+    "way/293135825"
+  ]
+}

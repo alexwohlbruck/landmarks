@@ -25,6 +25,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -105,8 +117,58 @@
       "url": "https://commons.wikimedia.org/wiki/File:Olympic_Stadium_Amsterdam.jpg",
       "author": "24oranges.nl",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "OS-Amsterdam.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:OS-Amsterdam.JPG",
+      "author": "Arch",
+      "license": "Public domain"
+    },
+    {
+      "title": "Olympisch Stadion from the west.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympisch_Stadion_from_the_west.jpg",
+      "author": "Vincent Steenberg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Olympisch Stadion Amsterdam entrance MN.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympisch_Stadion_Amsterdam_entrance_MN.jpg",
+      "author": "Vincent Steenberg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Olympisch Stadion (40374472123).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympisch_Stadion_(40374472123).jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Achterkant Olympisch stadion Amsterdam.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Achterkant_Olympisch_stadion_Amsterdam.jpg",
+      "author": "Milliped",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "European Athletic Championships 2016 in Amsterdam - 10 July (27673002044).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:European_Athletic_Championships_2016_in_Amsterdam_-_10_July_(27673002044).jpg",
+      "author": "European Athletics Championships 2016 series (Flickr user 139991533@N04)",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "AHN DSM 0.5 m",
+      "url": "https://www.pdok.nl/introductie/-/article/actueel-hoogtebestand-nederland-ahn",
+      "author": "Actueel Hoogtebestand Nederland, via PDOK",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Luchtfoto 2023 and 2025, 8 cm",
+      "url": "https://www.pdok.nl/introductie/-/article/pdok-luchtfoto-rgb-open-",
+      "author": "Beeldmateriaal Nederland, via PDOK",
+      "license": "CC BY 4.0"
     }
   ],
   "file": "models/amsterdam-olympic-stadium.glb",
-  "source": "generators/amsterdam-olympic-stadium.ts"
+  "source": "generators/amsterdam-olympic-stadium.ts",
+  "detail": "models/amsterdam-olympic-stadium.detail.glb",
+  "detailZoom": 16
 }

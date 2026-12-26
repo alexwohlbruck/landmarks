@@ -1,0 +1,89 @@
+{
+  "id": "cologne-lanxess-arena",
+  "file": "models/cologne-lanxess-arena.glb",
+  "detail": "models/cologne-lanxess-arena.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-lanxess-arena.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "arena",
+    "concert-hall",
+    "sports",
+    "arch",
+    "1990s"
+  ],
+  "description": "The round hall of 1998 in Deutz by Peter and Gottfried Böhm: a shallow dome hung by cables from a white steel arch 76 m high, over a ring of glass.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Lanxess-Arena, Ansicht von Südosten-8733",
+      "url": "https://commons.wikimedia.org/wiki/File:Lanxess-Arena,_Ansicht_von_S%C3%BCdosten-8733.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lanxess-Arena, Köln-4103",
+      "url": "https://commons.wikimedia.org/wiki/File:Lanxess-Arena,_K%C3%B6ln-4103.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lanxess-Arena, Köln-7892",
+      "url": "https://commons.wikimedia.org/wiki/File:Lanxess-Arena,_K%C3%B6ln-7892.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lanxess-Arena, Köln-7905",
+      "url": "https://commons.wikimedia.org/wiki/File:Lanxess-Arena,_K%C3%B6ln-7905.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2025-11-23-Lanxess-Arena-069867",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-11-23-Lanxess-Arena-069867.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2025-11-23-Lanxess-Arena-069872",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-11-23-Lanxess-Arena-069872.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arenadach Koelnarena",
+      "url": "https://commons.wikimedia.org/wiki/File:Arenadach_Koelnarena.jpg",
+      "author": "G. Friedrich",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Lanxess Arena Flight over Cologne",
+      "url": "https://commons.wikimedia.org/wiki/File:Lanxess_Arena_Flight_over_Cologne.jpg",
+      "author": "Neuwieser",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Surface model, bare earth and orthophoto (DOM, DGM, DOP)",
+      "url": "https://www.wcs.nrw.de/geobasis/wcs_nw_dom",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "cologne-weltstadthaus",
+  "file": "models/cologne-weltstadthaus.glb",
+  "detail": "models/cologne-weltstadthaus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-weltstadthaus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "department-store",
+    "high-tech",
+    "glass"
+  ],
+  "description": "Renzo Piano's department store of 2005 for Peek & Cloppenburg: a whale-like glass shell on timber ribs that swells along the Nord-Süd-Fahrt and closes against a stone-clad block.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cologne Germany Weltstadthaus-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Weltstadthaus-02.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Weltstadthaus Köln über der Nord-Süd-Fahrt (3382-84)",
+      "url": "https://commons.wikimedia.org/wiki/File:Weltstadthaus_K%C3%B6ln_%C3%BCber_der_Nord-S%C3%BCd-Fahrt_(3382-84).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2022-04-03-Nord-Süd-Fahrt-8283",
+      "url": "https://commons.wikimedia.org/wiki/File:2022-04-03-Nord-S%C3%BCd-Fahrt-8283.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Weltstadthaus Köln - Ansicht von der Schildergasse (4013-15)",
+      "url": "https://commons.wikimedia.org/wiki/File:Weltstadthaus_K%C3%B6ln_-_Ansicht_von_der_Schildergasse_(4013-15).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geschäftshaus Cäcilienstraße 24, Köln-Altstadt-Süd-8672",
+      "url": "https://commons.wikimedia.org/wiki/File:Gesch%C3%A4ftshaus_C%C3%A4cilienstra%C3%9Fe_24,_K%C3%B6ln-Altstadt-S%C3%BCd-8672.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Antoniterkirche (Köln) (07) Weltstadthaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Antoniterkirche_(K%C3%B6ln)_(07)_Weltstadthaus.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "GraphyArchy - Wikipedia 00678",
+      "url": "https://commons.wikimedia.org/wiki/File:GraphyArchy_-_Wikipedia_00678.jpg",
+      "author": "GraphyArchy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Surface model, bare earth and orthophoto, Geobasis NRW",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

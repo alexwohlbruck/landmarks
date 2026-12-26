@@ -1,0 +1,48 @@
+{
+  "id": "heidepark-indy-blitz",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/heidepark-indy-blitz.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOP20 aerial, 2026-05-02",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "Heidepark-Indy-Blitz.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Heidepark-Indy-Blitz.JPG",
+      "author": "Xelacoaster",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/heidepark-indy-blitz.glb",
+  "source": "generators/heidepark-indy-blitz.ts"
+}

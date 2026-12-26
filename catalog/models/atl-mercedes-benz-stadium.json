@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -133,8 +145,40 @@
       "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
       "author": "U.S. Geological Survey / USDA",
       "license": "Public domain"
+    },
+    {
+      "title": "Mercedes-Benz Stadium exterior 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium_exterior_2026.jpg",
+      "author": "BullDawg2021",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Mercedes-Benz Stadium exterior December 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium_exterior_December_2026.jpg",
+      "author": "BullDawg2021",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Mercedes-Benz Stadium (24574216017).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium_(24574216017).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/536744534",
+      "url": "https://www.openstreetmap.org/way/536744534",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/atl-mercedes-benz-stadium.glb",
-  "source": "generators/atl-mercedes-benz-stadium.ts"
+  "source": "generators/atl-mercedes-benz-stadium.ts",
+  "detail": "models/atl-mercedes-benz-stadium.detail.glb",
+  "detailZoom": 16
 }

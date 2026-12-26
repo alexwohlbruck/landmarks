@@ -1,0 +1,101 @@
+{
+  "id": "cologne-st-agnes",
+  "file": "models/cologne-st-agnes.glb",
+  "detail": "models/cologne-st-agnes.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-st-agnes.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "gothic-revival",
+    "tower"
+  ],
+  "description": "The neo-Gothic parish church on Neusser Platz, the second largest church in Cologne: pale sandstone with dark red dressings, a tower that ends in an open octagon with a balustrade instead of a spire, tall transept gables and a polygonal choir.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "StAgnesKölnNordwest",
+      "url": "https://commons.wikimedia.org/wiki/File:StAgnesK%C3%B6lnNordwest.jpg",
+      "author": "Kassandro",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Agnes, Köln-4315",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Agnes%2C_K%C3%B6ln-4315.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Agneskirche Köln131",
+      "url": "https://commons.wikimedia.org/wiki/File:Agneskirche_K%C3%B6ln131.jpg",
+      "author": "Arabsalam",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St Agnes Köln Kirchturm",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Agnes_K%C3%B6ln_Kirchturm.jpg",
+      "author": "Raymond - Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln Pfarrkirche Sankt Agnes",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Pfarrkirche_Sankt_Agnes.JPG",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "St. Agnes (Köln) (12)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Agnes_%28K%C3%B6ln%29_%2812%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Agnes (Köln) (13)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Agnes_%28K%C3%B6ln%29_%2813%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Agnes (Köln) (14)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Agnes_%28K%C3%B6ln%29_%2814%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Agnes (Köln) (15)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Agnes_%28K%C3%B6ln%29_%2815%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Agnes (Köln) (16)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Agnes_%28K%C3%B6ln%29_%2816%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "cologne-rheinenergiestadion",
+  "file": "models/cologne-rheinenergiestadion.glb",
+  "detail": "models/cologne-rheinenergiestadion.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-rheinenergiestadion.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "football",
+    "stadium",
+    "sports",
+    "cable-roof",
+    "2000s"
+  ],
+  "description": "The football ground of 1. FC Köln in Müngersdorf, rebuilt 2002-2004: four steep stands under one square roof, hung by cables from four 72 m towers that are lit from inside at night.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Drohnenaufnahme RheinEnergieStadion im Sportpark Müngersdorf-0524",
+      "url": "https://commons.wikimedia.org/wiki/File:Drohnenaufnahme_RheinEnergieStadion_im_Sportpark_M%C3%BCngersdorf-0524.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Drohnenaufnahme RheinEnergieStadion im Sportpark Müngersdorf-0533",
+      "url": "https://commons.wikimedia.org/wiki/File:Drohnenaufnahme_RheinEnergieStadion_im_Sportpark_M%C3%BCngersdorf-0533.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Drohnenaufnahme RheinEnergieStadion im Sportpark Müngersdorf-0541",
+      "url": "https://commons.wikimedia.org/wiki/File:Drohnenaufnahme_RheinEnergieStadion_im_Sportpark_M%C3%BCngersdorf-0541.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Drohnenaufnahme RheinEnergieStadion im Sportpark Müngersdorf-0582",
+      "url": "https://commons.wikimedia.org/wiki/File:Drohnenaufnahme_RheinEnergieStadion_im_Sportpark_M%C3%BCngersdorf-0582.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Drohnenaufnahme RheinEnergieStadion im Sportpark Müngersdorf-0597",
+      "url": "https://commons.wikimedia.org/wiki/File:Drohnenaufnahme_RheinEnergieStadion_im_Sportpark_M%C3%BCngersdorf-0597.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RheinEnergieStadion (Müngersdorfer Stadion) Südseite",
+      "url": "https://commons.wikimedia.org/wiki/File:RheinEnergieStadion_(M%C3%BCngersdorfer_Stadion)_S%C3%BCdseite.jpg",
+      "author": "Stodtmeister",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "RheinEnergieStadion (Müngersdorfer Stadion) nordwestlicher Eckpfeiler HDR",
+      "url": "https://commons.wikimedia.org/wiki/File:RheinEnergieStadion_(M%C3%BCngersdorfer_Stadion)_nordwestlicher_Eckpfeiler_HDR.jpg",
+      "author": "Stodtmeister",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Stade Müngersdorfer - Cologne (DEA2) - 2026-09-29 - 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Stade_M%C3%BCngersdorfer_-_Cologne_(DEA2)_-_2026-09-29_-_10.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stade Müngersdorfer - Cologne (DEA2) - 2026-09-29 - 20",
+      "url": "https://commons.wikimedia.org/wiki/File:Stade_M%C3%BCngersdorfer_-_Cologne_(DEA2)_-_2026-09-29_-_20.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stade Müngersdorfer - Cologne (DEA2) - 2026-09-29 - 34",
+      "url": "https://commons.wikimedia.org/wiki/File:Stade_M%C3%BCngersdorfer_-_Cologne_(DEA2)_-_2026-09-29_-_34.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2022-02-27-Rheinenergiestadion Ukraine-7794",
+      "url": "https://commons.wikimedia.org/wiki/File:2022-02-27-Rheinenergiestadion_Ukraine-7794.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Surface model, bare earth and orthophoto (DOM, DGM, DOP)",
+      "url": "https://www.wcs.nrw.de/geobasis/wcs_nw_dom",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Rheinenergiestadion N11",
+      "url": "https://commons.wikimedia.org/wiki/File:Rheinenergiestadion_N11.jpg",
+      "author": "Ubiorum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Abendsonne im Kölner Rheinenergiestadion (Köln)",
+      "url": "https://commons.wikimedia.org/wiki/File:Abendsonne_im_K%C3%B6lner_Rheinenergiestadion_(K%C3%B6ln).jpg",
+      "author": "Roland Arhelger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RheinEnergieStadion Innenansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:RheinEnergieStadion_Innenansicht.jpg",
+      "author": "Sascha Brück",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

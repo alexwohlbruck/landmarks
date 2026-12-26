@@ -1,0 +1,185 @@
+{
+  "id": "cologne-rathaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "town-hall",
+    "tower",
+    "gothic",
+    "renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-rathaus.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q323556",
+  "references": [
+    {
+      "title": "Nordöstlicher Verwaltungsbau, Kölner Rathaus und Rathausturm-2965.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nordöstlicher_Verwaltungsbau,_Kölner_Rathaus_und_Rathausturm-2965.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kölner Rathaus - Renaissance–Laube (2621-23).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kölner_Rathaus_-_Renaissance–Laube_(2621-23).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alter Markt, Historisches Rathaus, Köln-7854.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alter_Markt,_Historisches_Rathaus,_Köln-7854.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alter Markt, Historisches Rathaus, Köln-7857.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alter_Markt,_Historisches_Rathaus,_Köln-7857.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Archäologische Zone Köln - Überblick-8323.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Archäologische_Zone_Köln_-_Überblick-8323.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Archäologische Zone Köln - Überblick-8324.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Archäologische_Zone_Köln_-_Überblick-8324.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Archäologische Zone Köln - Grabungen nördlich Rathauslaube-7169.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Archäologische_Zone_Köln_-_Grabungen_nördlich_Rathauslaube-7169.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Groß St. Martin - Stapelhaus - Rathausturm - Abendämmerung (9733 4 5).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Groß_St._Martin_-_Stapelhaus_-_Rathausturm_-_Abendämmerung_(9733_4_5).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln bei Nacht, der Klassiker!.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_bei_Nacht,_der_Klassiker!.jpg",
+      "author": "Detlef Huhn",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Historisches Rathaus -- 2014 -- 1908.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Historisches_Rathaus_--_2014_--_1908.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Historisches Rathaus -- 2014 -- 1912.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Historisches_Rathaus_--_2014_--_1912.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathausturm (Köln).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausturm_(Köln).jpg",
+      "author": "Yair-haklai",
+      "license": "CC0"
+    },
+    {
+      "title": "Rathausturm (Köln)-3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausturm_(Köln)-3.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of Rathaus Köln from from Cologne Cathedral.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Rathaus_Köln_from_from_Cologne_Cathedral.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hôtel Ville - Cologne (DEA2) - 2026-09-29 - 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hôtel_Ville_-_Cologne_(DEA2)_-_2026-09-29_-_6.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hôtel Ville - Cologne (DEA2) - 2026-09-29 - 7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hôtel_Ville_-_Cologne_(DEA2)_-_2026-09-29_-_7.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hôtel Ville - Cologne (DEA2) - 2026-09-29 - 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hôtel_Ville_-_Cologne_(DEA2)_-_2026-09-29_-_8.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hôtel Ville - Cologne (DEA2) - 2026-09-29 - 9.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hôtel_Ville_-_Cologne_(DEA2)_-_2026-09-29_-_9.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Cologne - Historisches Rathaus 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Cologne_-_Historisches_Rathaus_01.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Cologne - Historisches Rathaus 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Cologne_-_Historisches_Rathaus_02.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln - Historisches Rathaus (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_-_Historisches_Rathaus_(1).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Köln 30.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_30.jpg",
+      "author": "FrDr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Rathaus-von-der-Bürgergasse-049.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln-Rathaus-von-der-Bürgergasse-049.JPG",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2013-08-10 07-13-31 Ballonfahrt über Köln EH 0597.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-08-10_07-13-31_Ballonfahrt_über_Köln_EH_0597.jpg",
+      "author": "Eckhard Henkel",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-rathaus.glb",
+  "source": "generators/cologne-rathaus.ts"
+}

@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -83,8 +95,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:Heinz_Field,_2021-07-03.jpg",
       "author": "Cbaile19",
       "license": "CC0-1.0"
+    },
+    {
+      "title": "Heinz Field - Pittsburgh Steelers Football Stadium (48171586771).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinz_Field_-_Pittsburgh_Steelers_Football_Stadium_(48171586771).jpg",
+      "author": "Tony Webster",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Heinz Field pt. 2 (50200471746).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinz_Field_pt._2_(50200471746).jpg",
+      "author": "thederek412",
+      "license": "Public domain"
+    },
+    {
+      "title": "Heinz Field (9986888424).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinz_Field_(9986888424).jpg",
+      "author": "Christopher \"Rice\"",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Heinz Field Panorama.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinz_Field_Panorama.JPG",
+      "author": "Tyrol5",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Acrisure Stadium, North Shore, 2026-10-22-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Acrisure_Stadium,_North_Shore,_2026-10-22-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
     }
   ],
   "file": "models/pit-acrisure-stadium.glb",
-  "source": "generators/pit-acrisure-stadium.ts"
+  "source": "generators/pit-acrisure-stadium.ts",
+  "detail": "models/pit-acrisure-stadium.detail.glb",
+  "detailZoom": 16
 }

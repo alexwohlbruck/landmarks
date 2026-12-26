@@ -19,8 +19,102 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/sea-t-mobile-park.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "T-Mobile Park 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_2026.jpg",
+      "author": "Seth Tisue",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "T-Mobile Park northeast side from Lumen Field garage",
+      "url": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_northeast_side_from_Lumen_Field_garage.jpg",
+      "author": "SounderBruce",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "T-Mobile Park 0016",
+      "url": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_0016.jpg",
+      "author": "SecretName101",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "T-Mobile Park 0018",
+      "url": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_0018.jpg",
+      "author": "SecretName101",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "T-Mobile Park in Seattle (34517979145)",
+      "url": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_in_Seattle_(34517979145).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Safeco Field 2 (Seattle, Washington)",
+      "url": "https://commons.wikimedia.org/wiki/File:Safeco_Field_2_(Seattle,_Washington).JPG",
+      "author": "Visitor7",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Safeco-entrance-2006-07-27",
+      "url": "https://commons.wikimedia.org/wiki/File:Safeco-entrance-2006-07-27.jpg",
+      "author": "Paul R. Kucher IV",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Outside Safeco Field, Seattle, WA, 6 May, 2009",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_Safeco_Field,_Seattle,_WA,_6_May,_2009.JPG",
+      "author": "TheConduqtor",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Safeco Field (4527317141)",
+      "url": "https://commons.wikimedia.org/wiki/File:Safeco_Field_(4527317141).jpg",
+      "author": "Atomic Taco",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Seattle SafecoField 2005",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_SafecoField_2005.jpg",
+      "author": "Iamthestig",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Safeco Field - Flickr - brewbooks",
+      "url": "https://commons.wikimedia.org/wiki/File:Safeco_Field_-_Flickr_-_brewbooks.jpg",
+      "author": "brewbooks",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "SafecoFieldTop",
+      "url": "https://commons.wikimedia.org/wiki/File:SafecoFieldTop.jpg",
+      "author": "Cacophony",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "USGS 3DEP lidar WA_KingCo_1_2021",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ]
 }
