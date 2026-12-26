@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-nissen-building",
+  "name": "Nissen Building",
+  "model": "wsnc-nissen-building",
+  "place": "winston-salem-area",
+  "lng": -80.2473353,
+  "lat": 36.0979148,
+  "bearing": 352.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/334612949"
+  ]
+}
