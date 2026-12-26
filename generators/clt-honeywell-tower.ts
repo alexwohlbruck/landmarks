@@ -32,8 +32,9 @@
  *    the screen's 35.4 m); 16.8 m long, 2.62 m caps, foot at 90 m on the
  *    glass tier (cameras fitted to the south-west and north-east photos give
  *    16.6-16.8 m and 89.6-90.1 to 92.5-92.7 m).
- *  - Red by day, white after dark ("Legacy Union November 2022.jpg"): each
- *    letter has a thin `lamp` face, which the map draws only at night.
+ *  - Lit red after dark, as they usually are (local knowledge, December 2026);
+ *    "Legacy Union November 2022.jpg" caught them white. The low model draws
+ *    the letters' faces only, with coarser curves.
  *
  * Evidence:
  *  - OSM: outline way/1046848108 (93 m, 23 levels); parts way/1351679677
@@ -68,7 +69,7 @@
  *
  * Colours: roofs and terraces share the pale stone (white membrane in the drone
  * photos). The top tier is `glass`, dark at night as photographed, so that the
- * white letters on it read.
+ * lit letters on it read.
  *
  * Estimated: the foot below 13 m (trees and cars hide it); the Mint Street
  * glass bay's 0.6 m projection; the depth of the letters (0.35 m) and their
@@ -101,7 +102,7 @@ const strip = (a: XY[], b: XY[]): Piece[] => a.slice(1).map((p, i) => [a[i], b[i
 const box = (x0: number, x1: number, y0: number, y1: number): Piece => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
 
 function wordmark(detail: boolean): Piece[] {
-  const n = detail ? 24 : 14
+  const n = detail ? 24 : 10
   const oval = (cx: number, cy: number, rx: number, ry: number, deg: number, k = 1): XY => {
     const t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t) // k < 1 squares the oval off
     return [cx + rx * Math.sign(c) * Math.abs(c) ** k, cy + ry * Math.sign(s) * Math.abs(s) ** k]
@@ -110,7 +111,8 @@ function wordmark(detail: boolean): Piece[] {
   const e = (dx: number): Piece[] => {
     const inner: XY[] = [[3.0, 0.43], [3.0, 0.55], [2.97, 0.63], [2.905, 0.66], [2.84, 0.62], [2.81, 0.52], [2.81, 0.43], [2.81, 0.3], [2.81, 0.17], [2.86, 0.09], [2.95, 0.07], [3.06, 0.1], [3.14, 0.16], [3.17, 0.22]]
     const at = [10, 32, 60, 90, 120, 148, 170, 188, 212, 238, 262, 285, 310, 338]
-    const ring = strip(inner, at.map((d) => oval(2.905, 0.36, 0.39, 0.39, d)))
+    const keep = (_: unknown, i: number) => detail || i % 2 === 0 || i === at.length - 1
+    const ring = strip(inner.filter(keep), at.filter(keep).map((d) => oval(2.905, 0.36, 0.39, 0.39, d)))
     return [...ring, box(2.81, 3.29, 0.3, 0.43)].map((q) => q.map(([x, y]) => [x + dx, y] as XY))
   }
   const ball = Array.from({ length: detail ? 14 : 8 }, (_, i): XY => { const p = oval(3.33, -0.1, 0.12, 0.12, (i * 360) / (detail ? 14 : 8)); return [p[0], Math.max(p[1], -0.22)] })
@@ -160,7 +162,7 @@ export async function saveDetail(file: string, name: string, anchor: [number, nu
 // ---------------------------------------------------------------------------
 
 function build(detail: boolean) {
-  const brick = new Part(), glass = new Part(), stone = new Part(), tier = new Part(), sign = new Part(), lamp = new Part()
+  const brick = new Part(), glass = new Part(), stone = new Part(), tier = new Part(), sign = new Part()
 
   // --- Main block: brick to the cornice, a pale stone foot, stepped-out cornices.
   walls(stone, R, 0, 5.2)
@@ -254,8 +256,7 @@ function build(detail: boolean) {
   const letters = (a: XY, b: XY, cap_: number, z: number, off: number) => {
     const { L, P } = onWall(a, b), s0 = (L - WORD_LENGTH * cap_) / 2
     const place = (u: number, v: number, w: number) => P(s0 + u * cap_, z + v * cap_, w)
-    extrude(sign, word, off, off + 0.35, place)
-    extrude(lamp, word, 0, off + 0.37, place, false)
+    extrude(sign, word, off, off + 0.35, place, detail)
     if (off < 0.3) return
     for (const v of [0.1, 0.62]) { // the rails they stand on, and their arms
       const z0 = z + v * cap_, s1 = s0 + WORD_LENGTH * cap_, o0 = off - 0.18, r = 0.09
@@ -280,8 +281,7 @@ function build(detail: boolean) {
     { part: glass, material: { ...PALETTE.window, color: 0x6d8fa3 } },
     { part: stone, material: PALETTE.stone },
     { part: tier, material: { ...PALETTE.glass, color: 0x86a9bb } },
-    { part: sign, material: finish('honeywell-red', 0xc0303a, 0.6) },
-    { part: lamp, material: finish('lamp-honeywell-sign', 0xc0303a, 0.6) },
+    { part: sign, material: finish('neon-honeywell-red', 0xc0303a, 0.6) },
   ]
 }
 
