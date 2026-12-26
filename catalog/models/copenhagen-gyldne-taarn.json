@@ -1,0 +1,160 @@
+{
+  "id": "copenhagen-gyldne-taarn",
+  "file": "models/copenhagen-gyldne-taarn.glb",
+  "detail": "models/copenhagen-gyldne-taarn.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-gyldne-taarn.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "ride",
+  "tags": [
+    "drop-tower",
+    "amusement-ride",
+    "tivoli",
+    "lattice",
+    "gilded"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Tivoli - Det Gyldne Tårn 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_-_Det_Gyldne_T%C3%A5rn_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Danemark, Copenhague, un manège du parc d'attractions Tivoli, vu du toit du Ny Carlsberg Glyptotek (32385009944)",
+      "url": "https://commons.wikimedia.org/wiki/File:Danemark,_Copenhague,_un_man%C3%A8ge_du_parc_d%27attractions_Tivoli,_vu_du_toit_du_Ny_Carlsberg_Glyptotek_(32385009944).jpg",
+      "author": "Marie Thérèse Hébert & Jean Robert Thibault from Québec, Canada",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen 2017-04-23 (34808715382)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2017-04-23_(34808715382).jpg",
+      "author": "Guillaume Baviere from Uppsala, Sweden",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Forlystelse i Tivoli",
+      "url": "https://commons.wikimedia.org/wiki/File:Forlystelse_i_Tivoli.jpg",
+      "author": "Orf3us",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Vertigo & Det Gyldne Tårn 2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Vertigo_%26_Det_Gyldne_T%C3%A5rn_2015.jpg",
+      "author": "bynyalcin",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Tivoli Amusement Park, Copenhagen, Denmark (pingnews) (6610854505)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Amusement_Park,_Copenhagen,_Denmark_(pingnews)_(6610854505).jpg",
+      "author": "pingnews.com",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen 2015-04-04 (17110654661)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2015-04-04_(17110654661).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tivoli - Det Gyldne Tårn",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_-_Det_Gyldne_T%C3%A5rn.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen 2014-04-09 (13793208745)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2014-04-09_(13793208745).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen 2015-04-04 (16923752200)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2015-04-04_(16923752200).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Cph Rollercoaster 1024",
+      "url": "https://commons.wikimedia.org/wiki/File:Cph_Rollercoaster_1024.jpg",
+      "author": "Mare44",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Det Gyldne Tårn i Tivoli",
+      "url": "https://commons.wikimedia.org/wiki/File:Det_Gyldne_T%C3%A5rn_i_Tivoli.jpg",
+      "author": "Orf3us",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "København 231",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_231.jpg",
+      "author": "FrDr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vertigo & Det Gyldne Tårn",
+      "url": "https://commons.wikimedia.org/wiki/File:Vertigo_%26_Det_Gyldne_T%C3%A5rn.jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen 2014-04-09 (13827989483)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2014-04-09_(13827989483).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen 2015-04-04 (16488881964)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2015-04-04_(16488881964).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen 2015-04-04 (16898616947)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2015-04-04_(16898616947).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tivoli Amusement Park, Copenhagen, Denmark (pingnews) (6610847651)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Amusement_Park,_Copenhagen,_Denmark_(pingnews)_(6610847651).jpg",
+      "author": "pingnews.com",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tivoli Amusement Park, Copenhagen, Denmark (pingnews) (6610850017)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Amusement_Park,_Copenhagen,_Denmark_(pingnews)_(6610850017).jpg",
+      "author": "pingnews.com",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tivoli Amusement Park, Copenhagen, Denmark (pingnews) (6610853335)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Amusement_Park,_Copenhagen,_Denmark_(pingnews)_(6610853335).jpg",
+      "author": "pingnews.com",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tivoli Amusement Park, Copenhagen, Denmark (pingnews) (6610855185)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Amusement_Park,_Copenhagen,_Denmark_(pingnews)_(6610855185).jpg",
+      "author": "pingnews.com",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}
