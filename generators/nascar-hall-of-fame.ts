@@ -707,13 +707,13 @@ function build(fine: boolean) {
     })
   }
 
-  // Steel is bare and brushed. At night the east end is uplit from the ground.
+  // Steel is bare and polished ("Bare metal" in STYLE.md). At night the east end is uplit from the ground.
   const uplit = (p: V3, n: V3) => {
     const near = Math.min(1, Math.max(0, (p[0] + 4) / 14)) * Math.min(1, Math.max(0, (p[1] - 60) / 25))
     return n[2] > 0.6 || p[2] > 20.95 ? 0 : 0.55 * near * Math.min(1, Math.max(0, (22 - p[2]) / 12))
   }
   const parts = [
-    { part: steel, material: { ...finish('nascar-steel', 0xc3c8cd, 0.42, 1), floodlight: uplit } },
+    { part: steel, material: { ...finish('nascar-steel', 0xe3e7eb, 0.2, 1), floodlight: uplit } },
     // The hall's dark glass, and the black letters.
     { part: dark, material: { name: 'window', color: 0x35424a, roughness: 0.35 } },
     { part: stone, material: PALETTE.stone },
