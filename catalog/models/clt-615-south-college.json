@@ -20,8 +20,16 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
+  "file": "models/clt-615-south-college.glb",
+  "source": "generators/clt-615-south-college.ts",
   "references": [
     {
       "title": "615 S College building.jpg",
@@ -36,6 +44,6 @@
       "url": "https://commons.wikimedia.org/wiki/File:615_Regions_viewed_from_South_Tryon_St_bridge_Mid-September_2025.jpg"
     }
   ],
-  "file": "models/clt-615-south-college.glb",
-  "source": "generators/clt-615-south-college.ts"
+  "detail": "models/clt-615-south-college.detail.glb",
+  "detailZoom": 16
 }

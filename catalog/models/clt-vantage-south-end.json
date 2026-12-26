@@ -19,8 +19,66 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Vantage South End viewed from the Crown of the Queen City Mid-May 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_viewed_from_the_Crown_of_the_Queen_City_Mid-May_2024.jpg"
+    },
+    {
+      "title": "Vantage South End from The Roman Catholic Diocese Pastoral Center Mid-May 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_from_The_Roman_Catholic_Diocese_Pastoral_Center_Mid-May_2024.jpg"
+    },
+    {
+      "title": "Vantage South End along Winnifred Early May 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_along_Winnifred_Early_May_2024.jpg"
+    },
+    {
+      "title": "Vantage South End along South Church St Mid-May 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_along_South_Church_St_Mid-May_2024.jpg"
+    },
+    {
+      "title": "Vantage South End Courtyard on West Carson Early May 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_Courtyard_on_West_Carson_Early_May_2024.jpg"
+    },
+    {
+      "title": "Vantage South End sculptures Mid-May 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_sculptures_Mid-May_2024.jpg"
+    },
+    {
+      "title": "Vantage South End along West Carson Blvd Mid-May 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_along_West_Carson_Blvd_Mid-May_2024.jpg"
+    },
+    {
+      "title": "Vantage South End from South Tryon St near West Morehead St Mid-May 2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_from_South_Tryon_St_near_West_Morehead_St_Mid-May_2024.jpg"
+    }
+  ],
+  "detail": "models/clt-vantage-south-end.detail.glb",
+  "detailZoom": 16
 }
