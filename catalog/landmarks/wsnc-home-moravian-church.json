@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-home-moravian-church",
+  "name": "Home Moravian Church",
+  "model": "wsnc-home-moravian-church",
+  "place": "winston-salem-area",
+  "lng": -80.24104,
+  "lat": 36.08813,
+  "bearing": -8.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/628847100"
+  ]
+}
