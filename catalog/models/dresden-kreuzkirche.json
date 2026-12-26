@@ -1,0 +1,99 @@
+{
+  "id": "dresden-kreuzkirche",
+  "file": "models/dresden-kreuzkirche.glb",
+  "detail": "models/dresden-kreuzkirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-kreuzkirche.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Lutheran church on Dresden's Altmarkt, built from 1764 to 1800 in a style between baroque and classicism and rebuilt outside in its old form after 1945, with a round-ended sandstone body, giant pilasters, side porticoes and a blackened west tower 92 metres high with four clocks, an open belfry and a copper spire.",
+  "tags": [
+    "church",
+    "baroque",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap way 1087238064",
+      "url": "https://www.openstreetmap.org/way/1087238064",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Dresden-1246-Kreuzkirche-2008-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-1246-Kreuzkirche-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden-2336-Kreuzkirche-2015-gje",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-2336-Kreuzkirche-2015-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2013 Kreuzkirche (Dresden) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:2013_Kreuzkirche_(Dresden)_(1).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2013 Kreuzkirche (Dresden) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:2013_Kreuzkirche_(Dresden)_(2).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2013 Kreuzkirche (Dresden) (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:2013_Kreuzkirche_(Dresden)_(3).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden Kreuzkirche 002",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Kreuzkirche_002.JPG",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250731 Views from Neues Rathaus (Dresden) 14",
+      "url": "https://commons.wikimedia.org/wiki/File:20250731_Views_from_Neues_Rathaus_(Dresden)_14.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20070106150DR Dresden Kreuzkirche von Süden",
+      "url": "https://commons.wikimedia.org/wiki/File:20070106150DR_Dresden_Kreuzkirche_von_S%C3%BCden.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DD-Altmarkt-Striezelmarkt3-pano",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Altmarkt-Striezelmarkt3-pano.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

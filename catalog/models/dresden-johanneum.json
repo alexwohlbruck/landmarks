@@ -1,0 +1,153 @@
+{
+  "id": "dresden-johanneum",
+  "file": "models/dresden-johanneum.glb",
+  "detail": "models/dresden-johanneum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-johanneum.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The former electoral stables on the Neumarkt in Dresden, built from 1586 to 1590 and later the picture gallery, with a double outside stair of about 1730 and Neo-Renaissance fronts of the 1870s. It houses the Dresden Transport Museum.",
+  "tags": [
+    "museum",
+    "renaissance",
+    "neo-renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "20120929330DR Dresden Neumarkt Johanneum Verkehrsmuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20120929330DR_Dresden_Neumarkt_Johanneum_Verkehrsmuseum.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20121007150DR Dresden Neumarkt Johanneum Frauenkirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20121007150DR_Dresden_Neumarkt_Johanneum_Frauenkirche.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20160328225DR Dresden vom Johanneum zum Jüdenhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20160328225DR_Dresden_vom_Johanneum_zum_J%C3%BCdenhof.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20070505130DR Dresden Stallhof des Schlosses.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20070505130DR_Dresden_Stallhof_des_Schlosses.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20121008130DR Dresden Blick von der Frauenkirche nach Westen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008130DR_Dresden_Blick_von_der_Frauenkirche_nach_Westen.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20121008505DR Dresden Blick vom Hausmannsturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20121008505DR_Dresden_Blick_vom_Hausmannsturm.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20121018625MDR Dresden Neumarkt Frauenkirche nachts.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20121018625MDR_Dresden_Neumarkt_Frauenkirche_nachts.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Germany Johanneum-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Germany_Johanneum-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dresden, Augustusstraße 1, Verkehrsmuseum, 17.6.2.40-060646.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Augustusstra%C3%9Fe_1,_Verkehrsmuseum,_17.6.2.40-060646.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden, das Johanneum, Bild 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_das_Johanneum,_Bild_2.jpg",
+      "author": "Dguendel",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Dresden Verkehrsmuseum 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Verkehrsmuseum_01.JPG",
+      "author": "Ad Meskens",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden - Augustusstraße - View WSW - Neorenaissance.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Augustusstra%C3%9Fe_-_View_WSW_-_Neorenaissance.jpg",
+      "author": "Txllxt TxllxT",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Augustusstraße, Dresden (318).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Augustusstra%C3%9Fe,_Dresden_(318).jpg",
+      "author": "Foto Fitti",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dresden Stallhof 078.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Stallhof_078.JPG",
+      "author": "JoJan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Dresden Stallhof 079.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Stallhof_079.JPG",
+      "author": "JoJan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Dresden Johanneum Portal 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Johanneum_Portal_1.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Johanneum, Verkehrsmuseum in Dresden IMG 7198WI.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johanneum,_Verkehrsmuseum_in_Dresden_IMG_7198WI.jpg",
+      "author": "Kora27",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden.Neumarkt.Stallhof.Johanneum.Okt.18.-011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden.Neumarkt.Stallhof.Johanneum.Okt.18.-011.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 20673807",
+      "url": "https://www.openstreetmap.org/way/20673807",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}
