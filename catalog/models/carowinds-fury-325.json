@@ -6,6 +6,8 @@
   "source": "generators/carowinds-fury-325.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-fury-325.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,120 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "Fury 325's lift hill beside the station's spiral stair tower, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325%27s_lift_hill_beside_the_station%27s_spiral_stair_tower,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Fury 325's lift hill and white truss supports from below the station, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325%27s_lift_hill_and_white_truss_supports_from_below_the_station,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Fury 325's white supports and teal track curving away from the 320-foot drop, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325%27s_white_supports_and_teal_track_curving_away_from_the_320-foot_drop,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Fury 325's long teal airtime hills and white supports stretching over the lawn, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325%27s_long_teal_airtime_hills_and_white_supports_stretching_over_the_lawn,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Fury 325's teal track sweeping over a white support, the lift hill in the distance, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325%27s_teal_track_sweeping_over_a_white_support,_the_lift_hill_in_the_distance,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Fury 325's drop curving down over the trees, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325%27s_drop_curving_down_over_the_trees,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Fury 325 train heading toward the turnaround with the drop behind, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Fury_325_train_heading_toward_the_turnaround_with_the_drop_behind,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The winged Fury 325 entrance sign above a planter on the Carowinds midway, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_winged_Fury_325_entrance_sign_above_a_planter_on_the_Carowinds_midway,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The winged Fury 325 sign in front of the white lift structure and hexagon entrance markers, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_winged_Fury_325_sign_in_front_of_the_white_lift_structure_and_hexagon_entrance_markers,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Fury 325 (Carowinds) 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325_(Carowinds)_2.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fury 325 (Carowinds) 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325_(Carowinds)_4.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fury 325 (Carowinds) 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325_(Carowinds)_6.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fury 325 (Carowinds) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325_(Carowinds)_1.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Carowinds-Fury325Entry.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds-Fury325Entry.JPG",
+      "author": "Ronwen1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Painted fence next to Fury 325.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Painted_fence_next_to_Fury_325.jpg",
+      "author": "Therguy10",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
 }
