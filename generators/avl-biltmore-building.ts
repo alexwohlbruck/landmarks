@@ -185,7 +185,11 @@ function build(det: boolean) {
     // the ends
     face(m.awning, [p[0], q[0], [x0, S, q[0][2]], [x0, S, p[0][2]]], [-1, 0, 0]); face(m.awning, [p[2], q[2], [E, NB, q[2][2]], [E, NB, p[2][2]]], [0, 1, 0])
   }
-  const o = ring(Math.PI / 2)
+  const o = ring(Math.PI / 2), r0 = ring(0)
+  // the crown back to the walls, and the ends of the hanging edge
+  face(m.awning, [[x0, S, crown], r0[0], r0[1], [E, S, crown]], [0, 0, 1]); face(m.awning, [[E, S, crown], r0[1], r0[2], [E, NB, crown]], [0, 0, 1])
+  face(m.awning, [o[0], [x0, S, eave], [x0, S, eave - 0.4], [o[0][0], o[0][1], eave - 0.4]], [-1, 0, 0])
+  face(m.awning, [o[2], [E, NB, eave], [E, NB, eave - 0.4], [o[2][0], o[2][1], eave - 0.4]], [0, 1, 0])
   for (const [a, b, n, c, d] of [[o[0], o[1], [0, -1, 0], [x0, S, 0], [E, S, 0]], [o[1], o[2], [1, 0, 0], [E, S, 0], [E, NB, 0]]] as V3[][]) {
     const low = (p: V3): V3 => [p[0], p[1], eave - 0.4]
     face(m.awning, [a, b, low(b), low(a)], n)

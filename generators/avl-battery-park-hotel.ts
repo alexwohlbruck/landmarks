@@ -301,7 +301,7 @@ function build(detail: boolean) {
       const j = (i + 1) % 4
       if (!open[i]) continue
       const Q = (r: XY[], k: number, h: number): V3 => [r[k][0], r[k][1], h]
-      trim.quad(Q(wall, j, z), Q(wall, i, z), Q(eave, i, z + 0.12), Q(eave, j, z + 0.12)) // soffit
+      trim.quad(Q(eave, j, z + 0.12), Q(eave, i, z + 0.12), Q(wall, i, z), Q(wall, j, z)) // soffit, facing down
       trim.quad(Q(eave, i, z + 0.12), Q(eave, j, z + 0.12), Q(eave, j, z + 0.42), Q(eave, i, z + 0.42))
       tile.quad(Q(eave, i, z + 0.42), Q(eave, j, z + 0.42), Q(ridge, j, z + rise), Q(ridge, i, z + rise))
       tile.quad(Q(ridge, i, z + rise), Q(ridge, j, z + rise), Q(low, j, z + rise - 0.9), Q(low, i, z + rise - 0.9))

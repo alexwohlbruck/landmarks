@@ -182,7 +182,7 @@ function build(detail: boolean) {
   const COL0 = 45.3, COL1 = 58.7, DEEP = 1.3, OPEN = 9.65
   walls(brick, tower, 0, LIT); walls(brick, tower, LIT + 0.002, COL0) // apart, so the lower wall's top stays unlit
   band(stone, tower, 44.7, 45.3, 0.25)
-  walls(stone, tower, COL1, 62.4)
+  walls(stone, tower, COL1, 62.4); cap(stone, tower, 62.4) // closes the ledge round the set-back attic
   cornice(tower, 62.3, 1.0, 0.95)
   walls(stone, inset(tower, 0.15), 62.3, 65.7)
   parapetRoof(stone, roof, inset(tower, 0.15), 65.7, 0.5, 0.4)

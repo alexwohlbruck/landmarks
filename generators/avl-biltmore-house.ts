@@ -479,7 +479,7 @@ function build(D: boolean) {
   gable('y', -27.4, -13.4, -5.6, 25.4, 38.6, 50.8)
   // The north range: the banquet hall, with its tall stone gable.
   body(rect(-20, 5.6, 17.6, 33.2), 38)
-  gable('x', -20, 5.6, 17.6, 33.2, 38, 50.7, [1])
+  gable('x', -20, 5.6, 17.6, 33.2, 38, 50.7, [-1, 1])
   for (const s of [-1, 1]) {
     // coping of the gable
     const a: V3 = [5.6, 25.4 + s * 8.3, 38.2], b: V3 = [5.6, 25.4, 51.6]

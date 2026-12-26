@@ -183,6 +183,12 @@ function build(det: boolean) {
     panel(m.red, g, G - 13, G - 3.5, 14.4, 17.3, 0.5, 0)
     panel(m.window, g, G - 11.5, G - 8, 15.5, 16.8, 0.55)
     for (let i = 2; i < n; i++) panel(m.red, w, i * b + (det ? 0.06 : 0), (i + 1) * b - (det ? 0.06 : 0) + (i === n - 1 ? 1.6 : 0), 18.5, 19.4, 1.9, 0.3)
+    { // the back of the canopy where it runs on past the wall
+      const ex = (w.b[0] - w.a[0]) / span(w), ey = (w.b[1] - w.a[1]) / span(w)
+      const at = (u: number, z: number): V3 => [w.a[0] + ex * u + ey * 0.3, w.a[1] + ey * u - ex * 0.3, z]
+      const u0 = n * b - 0.3, u1 = n * b - (det ? 0.06 : 0) + 1.6
+      face(m.red, [at(u0, 18.5), at(u1, 18.5), at(u1, 19.4), at(u0, 19.4)], [-ey, ex, 0])
+    }
     panel(m.bronze, w, 4 * b + 0.4, 5 * b - 0.4, 19.45, 21.75, 1.0, 0) // the venue's white sign, in its frame
     panel(m.conc, w, 4 * b + 0.55, 5 * b - 0.55, 19.6, 21.6, 1.05)
     panel(m.bronze, w, 5 * b + 0.45, 6 * b - 0.45, 19.6, 21.4, 1.0, 0) // and its screen
