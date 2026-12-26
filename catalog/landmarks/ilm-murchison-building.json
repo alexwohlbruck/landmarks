@@ -1,0 +1,15 @@
+{
+  "id": "ilm-murchison-building",
+  "name": "Murchison Building",
+  "model": "ilm-murchison-building",
+  "place": "wilmington-area",
+  "wikidata": "Q6937544",
+  "lng": -77.94941,
+  "lat": 34.23779,
+  "bearing": 354.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/683966744"
+  ]
+}
