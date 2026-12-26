@@ -1,0 +1,100 @@
+{
+  "id": "wsnc-reynolda-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "house",
+    "museum",
+    "art-museum"
+  ],
+  "description": "The 1917 country house of R. J. and Katharine Reynolds by Charles Barton Keen, long and low under a green tiled roof, now a museum of American art with a joined gallery wing.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Winston-Salem - Reynolda House 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Reynolda_House_01.jpg",
+      "author": "P. Hughes",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Winston-Salem - Reynolda House 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Reynolda_House_02.jpg",
+      "author": "P. Hughes",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Reynolda house front 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolda_house_front_2021.jpg",
+      "author": "Zsrarticle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Reynolda House Front Lawn",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolda_House_Front_Lawn.JPG",
+      "author": "Mcintern2012",
+      "license": "CC0"
+    },
+    {
+      "title": "Reynolda north facade 1919 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolda_north_facade_1919_1.jpg",
+      "author": "Thomas Warren Sears",
+      "license": "Public domain"
+    },
+    {
+      "title": "Reynolda north facade 1919 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolda_north_facade_1919_3.jpg",
+      "author": "Thomas Warren Sears",
+      "license": "Public domain"
+    },
+    {
+      "title": "Front and End Elevations, Country Residence near Winston-Salem for R.J. Reynolds, Esq. (1915)",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_and_End_Elevations,_Country_Residence_near_Winston-Salem_for_R.J._Reynolds,_Esq._-_DPLA_-_0f9db5bd32b85747b0525e2c97ca0f06.jpg",
+      "author": "Charles Barton Keen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Rear Elevation, Country Residence near Winston-Salem for R.J. Reynolds, Esq. (1915)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rear_Elevation,_Country_Residence_near_Winston-Salem_for_R.J._Reynolds,_Esq._-_DPLA_-_deeb18e68fe0465416b0d025b4d479dc.jpg",
+      "author": "Charles Barton Keen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Reynolda House",
+      "url": "https://www.flickr.com/photos/hayesandjenn/5306467163/",
+      "author": "jdeeringdavis",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-reynolda-house.glb",
+  "source": "generators/wsnc-reynolda-house.ts",
+  "detail": "models/wsnc-reynolda-house.detail.glb",
+  "detailZoom": 16
+}
