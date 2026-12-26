@@ -1,0 +1,15 @@
+{
+  "id": "ilm-cameron-art-museum",
+  "name": "Cameron Art Museum",
+  "model": "ilm-cameron-art-museum",
+  "place": "wilmington-area",
+  "lng": -77.91573,
+  "lat": 34.184156,
+  "bearing": 24.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5026170",
+  "replaces": [
+    "way/978831370"
+  ]
+}
