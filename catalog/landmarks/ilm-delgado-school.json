@@ -1,0 +1,14 @@
+{
+  "id": "ilm-delgado-school",
+  "name": "Delgado School (Sgt. Eugene Ashley Center)",
+  "model": "ilm-delgado-school",
+  "place": "wilmington-area",
+  "lng": -77.9225336,
+  "lat": 34.2275752,
+  "bearing": 29,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/973609394"
+  ]
+}

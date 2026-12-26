@@ -1,0 +1,14 @@
+{
+  "id": "ilm-james-walker-nursing-quarters",
+  "name": "James A. Walker Apartments (James Walker Nursing School Quarters)",
+  "model": "ilm-james-walker-nursing-quarters",
+  "place": "wilmington-area",
+  "lng": -77.9361269,
+  "lat": 34.2411491,
+  "bearing": 4.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1412571303"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ilm-james-walker-nursing-quarters",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "apartments",
+    "hospital",
+    "historic",
+    "national-register"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "Nurses' home of the James Walker Memorial Hospital, 1921, the last of its buildings; now apartments for older residents.",
+  "references": [
+    {
+      "title": "James Walker Nursing School Quarters (Wilmington, NC).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:James_Walker_Nursing_School_Quarters_(Wilmington,_NC).JPG",
+      "author": "Sanfranman59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "James Walker Nursing School Quarters (Wilmington, NC) 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:James_Walker_Nursing_School_Quarters_(Wilmington,_NC)_2.JPG",
+      "author": "Sanfranman59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "James Walker Nursing School Quarters (Wilmington, NC) 3.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:James_Walker_Nursing_School_Quarters_(Wilmington,_NC)_3.JPG",
+      "author": "Sanfranman59",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/ilm-james-walker-nursing-quarters.glb",
+  "detail": "models/ilm-james-walker-nursing-quarters.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-james-walker-nursing-quarters.ts"
+}

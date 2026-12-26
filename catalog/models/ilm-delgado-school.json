@@ -1,0 +1,64 @@
+{
+  "id": "ilm-delgado-school",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "school",
+    "historic",
+    "neoclassical",
+    "national-register"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "description": "School of the Delgado cotton mill village, 1914, enlarged in 1924, 1938 and 1953; now housing for veterans.",
+  "references": [
+    {
+      "title": "Delgrado School wide shot.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Delgrado_School_wide_shot.jpg",
+      "author": "Coreymchandler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Delgrado School Medium shot.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Delgrado_School_Medium_shot.jpg",
+      "author": "Coreymchandler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Delgrado School Close up.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Delgrado_School_Close_up.jpg",
+      "author": "Coreymchandler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Delgrado School.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Delgrado_School.jpg",
+      "author": "Coreymchandler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Delgrado School Sign.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Delgrado_School_Sign.jpg",
+      "author": "Coreymchandler",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/ilm-delgado-school.glb",
+  "detail": "models/ilm-delgado-school.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-delgado-school.ts"
+}
