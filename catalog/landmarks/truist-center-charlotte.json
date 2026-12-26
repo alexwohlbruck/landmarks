@@ -2,6 +2,8 @@
   "id": "truist-center-charlotte",
   "name": "Truist Center",
   "model": "truist-center-charlotte",
+  "detail": "models/truist-center-charlotte.detail.glb",
+  "detailZoom": 16,
   "lng": -80.840574,
   "lat": 35.2277067,
   "bearing": 48,

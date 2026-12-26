@@ -19,8 +19,108 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "CLT Truistsignstory 302.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:CLT_Truistsignstory_302.jpg"
+    },
+    {
+      "title": "Truist Center Sign.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Truist_Center_Sign.jpg"
+    },
+    {
+      "title": "Truist Center viewed from North Tryon St and East 5th St Late December 2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Truist_Center_viewed_from_North_Tryon_St_and_East_5th_St_Late_December_2025.jpg"
+    },
+    {
+      "title": "Truist Center December 2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Truist_Center_December_2022.jpg"
+    },
+    {
+      "title": "Truist Center Lights Mid April 2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Truist_Center_Lights_Mid_April_2022.jpg"
+    },
+    {
+      "title": "Truist Center Innovation Center November 2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Truist_Center_Innovation_Center_November_2022.jpg"
+    },
+    {
+      "title": "DSCF0036 (Truist Center, 2 December 2025)",
+      "author": "David Becher",
+      "license": "CC BY-SA 4.0",
+      "url": "https://www.flickr.com/photos/dbrulz/54988952960/"
+    },
+    {
+      "title": "Charlotte (skyline from the east, 27 December 2025)",
+      "author": "xiquinho",
+      "license": "CC BY 4.0",
+      "url": "https://www.flickr.com/photos/xiquinho/55177709135/"
+    },
+    {
+      "title": "Truist Financial logo.svg",
+      "author": "Truist",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Truist_Financial_logo.svg"
+    },
+    {
+      "title": "Hearst Tower, Charlotte, North Carolina.jpg",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Tower,_Charlotte,_North_Carolina.jpg"
+    },
+    {
+      "title": "Charlotte hearst tower.jpg",
+      "author": "patriarca12",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlotte_hearst_tower.jpg"
+    },
+    {
+      "title": "Hearst Tower in Charlotte.jpg",
+      "author": "Chuck Allen",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Tower_in_Charlotte.jpg"
+    },
+    {
+      "title": "Hearst Tower 2.jpg",
+      "author": "Backupcoolmen",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Tower_2.jpg"
+    },
+    {
+      "title": "Hearst Tower, Charlotte, B&W.jpg",
+      "author": "John Ashley",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Tower,_Charlotte,_B%26W.jpg"
+    },
+    {
+      "title": "One South at the Plaza, Omni Hotel, Bank of America Corporate Center, Truist Center, Ritz-Carlton.jpg",
+      "author": "Kiran891",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:One_South_at_the_Plaza,_Omni_Hotel,_Bank_of_America_Corporate_Center,_Truist_Center,_Ritz-Carlton.jpg"
+    }
+  ],
+  "detail": "models/truist-center-charlotte.detail.glb",
+  "detailZoom": 16
 }
