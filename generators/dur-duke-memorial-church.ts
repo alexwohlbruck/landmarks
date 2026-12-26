@@ -463,7 +463,8 @@ function build(D: boolean) {
   // ------------------------------------------------------------ nave, transepts and the rear wing
   const long = (x: number, s: number, y0: number, y1: number, z1: number) => (s > 0 ? new Wall([x, y0], [x, y1]) : new Wall([x, y1], [x, y0])) as Wall
   const NV = 11.4 // half width of the nave walls
-  gabled(tile, 'y', X, -30.3, -9.2, 23.3, [NV + 0.65, 11.95], [NV + 0.65, 11.95])
+  // starts just behind the towers' street faces (-29.95), under the back of the gable's coping
+  gabled(tile, 'y', X, -29.94, -9.2, 23.3, [NV + 0.65, 11.95], [NV + 0.65, 11.95])
   for (const s of [-1, 1]) {
     const y0 = -24.6, y1 = -15.6, w = long(X + s * NV, s, y0, y1, 12), L = 9
     sheet(brick, w, 0, L, 7, 12.1)
