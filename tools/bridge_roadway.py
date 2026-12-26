@@ -47,6 +47,7 @@ STEEPEST = 0.12   # climb between two places that no deck has: the readings pass
 GAP = 60          # metres a deck is carried over unread, as under a gantry or cross-brace
 UNDER = 9         # metres aside of an upper deck's line within which it hides a lower one
 RAMPS = 300       # metres of ramp and approach followed on from a bridge's own ways
+MAIN = 2500       # the same along the bridge's own carriageways, which are followed until they are on the ground
 LINK = 100        # longest stretch not tagged as a bridge that is followed from one bridge to the next, as ramps are often mapped
 BESIDE = 4        # the same for a path, which is narrower
 SAME = 0.6        # metres within which a surface is that upper deck's
@@ -137,10 +138,34 @@ def length(way):
 
 
 def ramps(mine, ways):
-    """The roads and paths on bridges that lead on from a landmark's ways, end to end, to RAMPS metres from them."""
+    """
+    The roads and paths on bridges that lead on from a landmark's ways, end to
+    end: its own carriageways to MAIN metres from them, everything else to RAMPS.
+    A carriageway goes on in a way of its class and number, as long as only one does.
+    """
     ends = lambda w: (w['nodes'][0], w['nodes'][-1])
+    road = lambda w: (w['tags'].get('highway'), w['tags'].get('ref'), w['tags'].get('oneway')) if w['tags'].get('ref') else None
+    # Metres from the landmark to a node: by any way, and by a road's own carriageway alone.
     reached = {n: 0.0 for w in mine for n in w['nodes']}
+    along = {(n, road(w)): 0.0 for w in mine if road(w) for n in ends(w)}
     own, found, todo = {w['id'] for w in mine}, {}, [w for w in ways if kind_of(w['tags']) != 'rail']
+    # The carriageways first, so that ramps leave them where they are, not at the end of a way round.
+    while True:
+        near = {}
+        for w in todo:
+            if road(w) is None or w['id'] in own or w['id'] in found:
+                continue
+            for n in ends(w):
+                if (n, road(w)) in along:
+                    near.setdefault((along[n, road(w)], n, road(w)), []).append(w)
+        near = [(k, v[0]) for k, v in near.items() if len(v) == 1 and k[0] < MAIN]
+        if not near:
+            break
+        (at, _, mark), way = min(near, key=lambda t: (t[0][0], t[1]['id']))
+        found[way['id']] = way
+        for n in ends(way):
+            along[n, mark] = min(along.get((n, mark), math.inf), at + length(way))
+            reached[n] = min(reached.get(n, math.inf), at + length(way))
     while True:
         # The nearest way not yet followed, so that each is reached the shortest way round.
         near = [(min(reached[n] for n in ends(w) if n in reached), w['id'], w) for w in todo
@@ -173,7 +198,7 @@ def bridge_ways(landmarks, follow=None):
         pts = [p for r in outlines or towers for p in r]
         pad = 0.0002 if outlines else 0.0006
         if follow is not None:
-            pad += RAMPS / 80e3
+            pad += MAIN / 80e3
         boxes[l['id']] = (min(p[1] for p in pts) - pad, min(p[0] for p in pts) - pad, max(p[1] for p in pts) + pad, max(p[0] for p in pts) + pad)
     ways, plain = {}, {}
     ids = [l['id'] for l in landmarks]
@@ -622,7 +647,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     p.add_argument('ids', nargs='*')
     p.add_argument('--redo', action='store_true', help='also those that have a file')
-    p.add_argument('--ramps', action='store_true', help=f"also the ramps and approaches joined to the bridge, to {RAMPS} m past it")
+    p.add_argument('--ramps', action='store_true', help=f"also the ramps and approaches joined to the bridge, to {RAMPS} m past it, and its own carriageways to {MAIN} m")
     p.add_argument('--dataset', default='', help='EPT name; default: the newest that shows the bridge')
     p.add_argument('--jobs', type=int, default=3, help='bridges read at once')
     p.add_argument('--keep', help="folder to keep Overpass' answers in, to read again without asking for them")
