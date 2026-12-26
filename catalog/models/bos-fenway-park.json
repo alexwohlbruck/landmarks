@@ -23,6 +23,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -73,8 +85,100 @@
       "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park01.jpg",
       "author": "Bernard Gagnon",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fenway Park, Boston MA.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park,_Boston_MA.jpg",
+      "author": "RoastedGarlic2018",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of Fenway Park from the press box in July 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Fenway_Park_from_the_press_box_in_July_2022.jpg",
+      "author": "Gatorfan252525",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of Fenway Park from the top of the Green Monster.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Fenway_Park_from_the_top_of_the_Green_Monster.jpg",
+      "author": "Gatorfan252525",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fenwayparkretnumbers.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenwayparkretnumbers.jpg",
+      "author": "Cpharding618",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fenway Park exterior, April 12, 2018 (39613672440).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park_exterior,_April_12,_2018_(39613672440).jpg",
+      "author": "Daniel Hartwig",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fenway Parks \"Lone Red Seat\" (2630316084).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Parks_\"Lone_Red_Seat\"_(2630316084).jpg",
+      "author": "David",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fenway Grandstands.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Grandstands.jpg",
+      "author": "Aidan Siegel",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fenway Park - Boston 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park_-_Boston_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fenway Park - Boston 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park_-_Boston_03.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fenway Park - Boston 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park_-_Boston_04.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fenway Park - Boston 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park_-_Boston_06.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fenway Park - Boston 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fenway_Park_-_Boston_07.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar MA_CentralEastern_1_2021",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap relation/11188464",
+      "url": "https://www.openstreetmap.org/relation/11188464",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/bos-fenway-park.glb",
-  "source": "generators/bos-fenway-park.ts"
+  "source": "generators/bos-fenway-park.ts",
+  "detail": "models/bos-fenway-park.detail.glb",
+  "detailZoom": 16
 }

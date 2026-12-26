@@ -22,6 +22,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -60,8 +72,52 @@
       "url": "https://commons.wikimedia.org/wiki/File:Estadio_Antonio_Vespucio_Liberti,_Buenos_Aires,_Argentina_(46511339261).jpg",
       "author": "Matt Kieffer",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Estadio Mâs Monumental (Noviembre de 2025) - (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_M%C3%A2s_Monumental_(Noviembre_de_2025)_-_(2).jpg",
+      "author": "Just a Man",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Estadio de River Plate visto desde Avenida Leopoldo Lugones, Ciudad Autónoma de Buenos Aires, Argentina (18147)",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_River_Plate_visto_desde_Avenida_Leopoldo_Lugones,_Ciudad_Aut%C3%B3noma_de_Buenos_Aires,_Argentina_(18147).jpg",
+      "author": "Horacio Cambeiro",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Estadio de River Plate visto desde Avenida Leopoldo Lugones, Ciudad Autónoma de Buenos Aires, Argentina (25403)",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_River_Plate_visto_desde_Avenida_Leopoldo_Lugones,_Ciudad_Aut%C3%B3noma_de_Buenos_Aires,_Argentina_(25403).jpg",
+      "author": "Horacio Cambeiro",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Estadio de River Plate visto desde Avenida Leopoldo Lugones, Ciudad Autónoma de Buenos Aires, Argentina (29420)",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_River_Plate_visto_desde_Avenida_Leopoldo_Lugones,_Ciudad_Aut%C3%B3noma_de_Buenos_Aires,_Argentina_(29420).jpg",
+      "author": "Horacio Cambeiro",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "RiverPlateStadium",
+      "url": "https://commons.wikimedia.org/wiki/File:RiverPlateStadium.jpg",
+      "author": "Fulviusbsas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pantalla led monumental 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Pantalla_led_monumental_2024.jpg",
+      "author": "Dgadano",
+      "license": "CC0"
+    },
+    {
+      "title": "OpenStreetMap: relation/1646999, 17609324, 17471695-17471715, 17608102; way/1272613124-1272613126, 23242896",
+      "url": "https://www.openstreetmap.org/relation/1646999",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
     }
   ],
   "file": "models/buenos-aires-monumental.glb",
-  "source": "generators/buenos-aires-monumental.ts"
+  "source": "generators/buenos-aires-monumental.ts",
+  "detail": "models/buenos-aires-monumental.detail.glb",
+  "detailZoom": 16
 }

@@ -20,7 +20,11 @@
  * centroid of OSM way/47086748 (the stadium outline), -97.092837 32.747842.
  *
  * Ground: the field is below grade, so y = 0 is the field and the street
- * outside is at z = 15 (S below). Catalog `elevation` is -15: published
+ * outside is at z = 15 (S below). Catalog `elevation` is -9.5, not -15: the
+ * map measures from the lowest drawn ground under the model, which is not
+ * the street but the slope at the north-west corner (168.8 m), and the
+ * drawn ground has no pit. With -9.5 the drawn street meets the walls at
+ * about z = 15 at the ends and on the south-east side. The depth: published
  * "the field sits 50 feet below street level" (Walter P Moore, the
  * structural engineer, walterpmoore.com project page; the geotechnical
  * write-up at geoprac.net gives about 54 ft; Wikipedia gives an average
@@ -89,20 +93,53 @@
  * the video board inside, the stands (under the roof), the plazas, flags and
  * the Cowboys star. The arches' truss webbing is drawn only on the legs.
  *
- * Doubts: no licensed photo from the north-west side (it is drawn as the
- * mirror of the south-east, as the lidar shows it is); the end walls' lean is
+ * Doubts: only one licensed photo shows part of the north-west side
+ * (LCCN2013650777, from the north-east end); the low draws it as the mirror
+ * of the south-east, as the lidar shows it is; the end walls' lean is
  * estimated; the 15 m field depth is the published round figure.
- * Terrain: `bun tools/terrain.ts check dal-att-stadium` prints ok at
- * elevation -15. An earlier build failed it (637 m² buried, 6.9 m deep, at
- * the arch feet) because the legs' chords and diagonals ran on below the
- * street to their circle's ground crossing, 6 m under the street inside the
- * feet; every leg member now stops where its underside meets the street.
- * The field depth and arch circle were not the cause. Street level measured
+ * Terrain: at elevation -9.5 `bun tools/terrain.ts check` prints ok for the
+ * low and the detail model. At -15 the building stood 5.5 m too low. Every
+ * leg member stops where its underside meets the street. Street level measured
  * on the same lidar's ground grid: 172.5-173.5 m at the four feet, 173.9-
  * 174.0 m on the end and south-east plazas (S = 173.87 m here), 170-172 m
  * on the north-west side, which falls away; the map drapes the street-level
  * parts over those differences. The field itself can't be measured (the
  * roof was closed for the flight), so its depth stays the published 50 ft.
+ *
+ * Detail model (models/dal-att-stadium.detail.glb, from zoom 16): the same
+ * frame, anchor, street level, wall outline, roof surface and panels, one
+ * step finer. No bowl: the roof is drawn closed, as in the dated photos of
+ * 2018, June 2020, September 2022 and December 2025 (open in October 2022),
+ * and the glass stays opaque in the low model's colours.
+ * Measured on the 2018 lidar: the eave (about 7 m out over the glazed band,
+ * where the low has 2 m) and the roof's corner tips out to x = 152 (low:
+ * 143.5); the stone-coloured slabs on the long sides (x -65..-33 on the
+ * south-east, 44..77 on the north-west) and the open slots beside them; the
+ * entrance canopies (7.8 m and 11.2 m high; the north-west one is cut off
+ * at y = 122 to keep the model's bounds); the place, length and 1.3 m
+ * relief of the roof lettering; the globes at x = +-101.
+ * Drawn from photos: end wall posts, beam and mullions, fins on the leaning
+ * wall, ribs and louvres of the glazed band, the dark rail on the roof, the
+ * panel tracks with snow fins, the legs' trusses, pins and concrete feet.
+ * Lettering, each seen legibly:
+ * - "AT&T STADIUM" over the north-east doors: "Arlington June 2020 4 (AT&T
+ *   Stadium).jpg", 27 June 2020;
+ * - the same over the south-west doors: Highsmith LCCN2015630685,
+ *   1 September 2014;
+ * - "AT&T STADIUM" on the roof's long sides: "AT&T Stadium Aerial.jpeg",
+ *   5 March 2018 (one side); both sides also read in the NAIP orthophoto
+ *   (its date was not looked up) and as relief in the 2018 lidar;
+ * - the striped globes on the roof: the June 2020 photos.
+ * No star was found on the building itself in the photos viewed (only on
+ * flags), so none is drawn; no seat lettering either.
+ * Estimated: spacing of fins, mullions, ribs, piers and door leaves; the
+ * slots' floors, canopy columns, mast heights, seams. The plain plinth on
+ * the north-west, where the drawn ground falls away, is drawn, not seen.
+ * Left out: the plaza's screen frames and glass dome, flags, paving, the
+ * Texas history frieze (position not known), temporary banners.
+ * Detail photos besides those above: "Outside North End Zone
+ * (10143490583).jpg", Arthur LeBon, CC BY-SA 2.0, 2013; "ATT Stadium
+ * Parking.jpg", Murphpics, CC BY-SA 4.0, 2022.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish, windowVariant } from './palette'
@@ -446,6 +483,490 @@ for (const sy of [1, -1]) {
   }
 }
 
+
+// ---------------------------------------------------------------- the detail model
+// The same frame, street level, wall outline, roof surface and panels as
+// above, one step finer. See "Detail model" in the header for the evidence.
+
+/** Block letters with slab serifs, cap height 1, as convex pieces that do not overlap (traced from the end-wall sign). */
+const box4 = (a: number, b: number, c: number, d: number): XY[] => [[a, b], [c, b], [c, d], [a, d]]
+const GLYPH: Record<string, { w: number; p: XY[][] }> = {
+  A: { w: 0.84, p: [
+    box4(0, 0, 0.36, 0.15), box4(0.48, 0, 0.84, 0.15),
+    [[0.1, 0.15], [0.29, 0.15], [0.42, 0.78], [0.263, 0.78]], [[0.55, 0.15], [0.74, 0.15], [0.577, 0.78], [0.42, 0.78]],
+    [[0.263, 0.78], [0.577, 0.78], [0.52, 1], [0.32, 1]], [[0.323, 0.31], [0.517, 0.31], [0.486, 0.46], [0.354, 0.46]],
+  ] },
+  T: { w: 0.8, p: [box4(0, 0.82, 0.8, 1), box4(0, 0.64, 0.14, 0.82), box4(0.66, 0.64, 0.8, 0.82), box4(0.3, 0.15, 0.5, 0.82), box4(0.16, 0, 0.64, 0.15)] },
+  '&': { w: 0.82, p: [
+    [[0.12, 0.84], [0.56, 0.84], [0.56, 0.9], [0.46, 1], [0.22, 1], [0.12, 0.9]],
+    box4(0.12, 0.6, 0.29, 0.84), box4(0.4, 0.66, 0.56, 0.84),
+    [[0, 0.48], [0.44, 0.48], [0.4, 0.6], [0.12, 0.6], [0, 0.54]],
+    box4(0, 0.15, 0.19, 0.48), [[0, 0.15], [0, 0.11], [0.11, 0], [0.48, 0], [0.58, 0.15]],
+    [[0.42, 0.15], [0.6, 0.15], [0.68, 0.36], [0.5, 0.36]], box4(0.48, 0.36, 0.82, 0.5), [[0.52, 0], [0.82, 0], [0.82, 0.13], [0.6, 0.13]],
+  ] },
+  S: { w: 0.66, p: [
+    [[0, 0.82], [0.66, 0.82], [0.66, 0.88], [0.54, 1], [0.12, 1], [0, 0.88]], box4(0.48, 0.66, 0.66, 0.82), box4(0, 0.58, 0.19, 0.82),
+    [[0, 0.58], [0.12, 0.42], [0.66, 0.42], [0.54, 0.58]], box4(0.47, 0.18, 0.66, 0.42),
+    [[0, 0.18], [0, 0.12], [0.12, 0], [0.54, 0], [0.66, 0.12], [0.66, 0.18]], box4(0, 0.18, 0.18, 0.34),
+  ] },
+  D: { w: 0.76, p: [
+    [[0, 0.82], [0.76, 0.82], [0.76, 0.86], [0.61, 1], [0, 1]], [[0, 0], [0.61, 0], [0.76, 0.14], [0.76, 0.18], [0, 0.18]],
+    box4(0.1, 0.18, 0.3, 0.82), box4(0.56, 0.18, 0.76, 0.82),
+  ] },
+  I: { w: 0.44, p: [box4(0, 0.84, 0.44, 1), box4(0.12, 0.16, 0.32, 0.84), box4(0, 0, 0.44, 0.16)] },
+  U: { w: 0.84, p: [
+    box4(0, 0.85, 0.36, 1), box4(0.48, 0.85, 0.84, 1), box4(0.08, 0.18, 0.28, 0.85), box4(0.56, 0.18, 0.76, 0.85),
+    [[0.08, 0.18], [0.08, 0.13], [0.21, 0], [0.63, 0], [0.76, 0.13], [0.76, 0.18]],
+  ] },
+  M: { w: 1.02, p: [
+    box4(0, 0, 0.36, 0.15), box4(0.66, 0, 1.02, 0.15), box4(0, 0.85, 0.27, 1), box4(0.75, 0.85, 1.02, 1),
+    box4(0.08, 0.15, 0.27, 0.85), box4(0.75, 0.15, 0.94, 0.85),
+    [[0.27, 0.68], [0.51, 0.25], [0.51, 0.57], [0.27, 1]], [[0.51, 0.25], [0.75, 0.68], [0.75, 1], [0.51, 0.57]],
+  ] },
+}
+/** The word as placed pieces: total width `width` for cap height `cap`, from u = 0, v = 0. */
+function wordPieces(text: string, cap: number, width: number): XY[][] {
+  const letters = [...text], gap = 0.07, space = 0.42
+  const total = letters.reduce((s, c, i) => s + (c === ' ' ? space : GLYPH[c].w + (i ? gap : 0)), 0)
+  const k = width / total
+  let u = 0
+  const out: XY[][] = []
+  letters.forEach((c, i) => {
+    if (c === ' ') { u += space; return }
+    if (i) u += gap
+    for (const q of GLYPH[c].p) out.push(q.map(([a, b]) => [(u + a) * k, b * cap] as XY))
+    u += GLYPH[c].w
+  })
+  return out
+}
+
+export function buildDetail() {
+  const roof = new Part(), panel = new Part(), steel = new Part(), glass = new Part(), endGlass = new Part(), dark = new Part()
+  const lerpP = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+  const centre = (s: V3[]): V3 => [0, 1, 2].map((k) => s.reduce((t, q) => t + q[k], 0) / s.length) as V3
+  /** A prism between two congruent polygons: `front` faces away from `back`. */
+  const prism = (f: Part, side: Part, back: V3[], front: V3[], closeBack = false) => {
+    const c = centre([...back, ...front]), out = sub(centre(front), centre(back))
+    face(f, front, out)
+    if (closeBack) face(side, back, sub([0, 0, 0], out))
+    for (let i = 0; i < back.length; i++) {
+      const j = (i + 1) % back.length, q = [back[i], back[j], front[j], front[i]]
+      face(side, q, sub(centre(q), c))
+    }
+  }
+  /** A square bar between two points, its section spanned by `u` and `v` half-widths. */
+  const bar = (p: Part, a: V3, b: V3, u: V3, v: V3, caps = true) => {
+    const sec = (c: V3): V3[] => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => [0, 1, 2].map((k) => c[k] + u[k] * s + v[k] * t) as V3)
+    tube(p, [sec(a), sec(b)], caps)
+  }
+  const box = (p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) =>
+    tube(p, [[[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]])
+  /** A raised strip along a plan path on a surface, from 0.3 m under it to `h` over it. */
+  const strip = (p: Part, path: XY[], wdt: number, h: number, surf: (x: number, y: number) => number) => {
+    const secs = path.map((q, i) => {
+      const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)]
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]), o: V3 = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l, 0], w = wdt / 2
+      const L: XY = [q[0] + o[0] * w, q[1] + o[1] * w], R: XY = [q[0] - o[0] * w, q[1] - o[1] * w], zl = surf(...L), zr = surf(...R)
+      return { o, c: [[L[0], L[1], zl - 0.3], [R[0], R[1], zr - 0.3], [R[0], R[1], zr + h], [L[0], L[1], zl + h]] as V3[] }
+    })
+    // smooth normals, so neighbouring pieces share vertices; no underside, it is inside the roof
+    const up: V3 = [0, 0, 1], neg = (v: V3): V3 => [-v[0], -v[1], 0]
+    for (let k = 0; k < secs.length - 1; k++) {
+      const a = secs[k], b = secs[k + 1], O = neg(a.o), Q = neg(b.o)
+      face(p, [a.c[3], b.c[3], b.c[2], a.c[2]], up, [up, up, up, up])
+      face(p, [a.c[0], b.c[0], b.c[3], a.c[3]], a.o, [a.o, b.o, b.o, a.o])
+      face(p, [a.c[1], b.c[1], b.c[2], a.c[2]], O, [O, Q, Q, O])
+    }
+    const f = secs[0], g = secs[secs.length - 1]
+    face(p, f.c, sub(f.c[0], secs[1].c[0]))
+    face(p, g.c, sub(g.c[0], secs[secs.length - 2].c[0]))
+  }
+
+  // ---- The outline of the leaning wall's top, as in the low model with fewer samples.
+  const knots = WALL_TOP.map(([x, y]) => [x, y] as XY)
+  const smooth = spline(knots.slice(0, 10), 2).concat(knots.slice(10))
+  const quarter = smooth.map((p) => {
+    const j = WALL_TOP.findIndex(([x, y]) => Math.abs(x - p[0]) < 1e-6 && Math.abs(y - p[1]) < 1e-6)
+    return { p, w: j >= 0 ? WALL_TOP[j][2] : 1 }
+  })
+  const arc = [...quarter.slice().reverse(), ...quarter.slice(1).map(({ p, w }) => ({ p: [-p[0], p[1]] as XY, w }))]
+  const nA = arc.length
+  const topY = (x: number) => {
+    const ax = Math.abs(x)
+    for (let i = 0; i < quarter.length - 1; i++) {
+      const a = quarter[i].p, b = quarter[i + 1].p
+      if (ax >= a[0] && ax <= b[0] && b[0] > a[0]) return a[1] + ((b[1] - a[1]) * (ax - a[0])) / (b[0] - a[0])
+    }
+    return 47
+  }
+  const ZG = S + 4.4, ZT = S + WALL_H, ZP = ZT + LIP
+  const XW = 140 // the end walls' plane
+  for (const sy of [1, -1]) {
+    const top: XY[] = arc.map(({ p }) => [p[0], sy * p[1]])
+    const nr = (i: number): XY => {
+      const a = top[Math.max(0, i - 1)], b = top[Math.min(nA - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1])
+      let o: XY = [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]
+      if (o[0] * top[i][0] + o[1] * top[i][1] < 0) o = [-o[0], -o[1]]
+      return o
+    }
+    const N = top.map((_, i) => nr(i))
+    /** A point on the leaning wall at height z, `o` metres out of its face. */
+    const at = (i: number, z: number, o = 0): V3 => {
+      const d = o - LEAN * arc[i].w * (1 - (z - S) / WALL_H)
+      return [top[i][0] + N[i][0] * d, top[i][1] + N[i][1] * d, z]
+    }
+    /** The set-back ground floor's wall line; `o` metres out of it. */
+    const gnd = (i: number, z: number, o = 0): V3 => {
+      const d = o - LEAN * arc[i].w - 1.1
+      return [top[i][0] + N[i][0] * d, top[i][1] + N[i][1] * d, z]
+    }
+    /** How far the plinth stands out as a ledge: only on the north-west side, where the drawn ground falls away. */
+    const led = (i: number) => (sy > 0 && top[i][0] > -25 ? 0.7 : 0)
+    const fins = [0.215, 0.29, 0.365, 0.44, 0.515, 0.59, 0.665, 0.74, 0.815, 0.89, 0.955].map((f) => S + f * WALL_H)
+    for (let i = 0; i < nA - 1; i++) {
+      const j = i + 1, out: V3 = [N[i][0] + N[j][0], N[i][1] + N[j][1], 0]
+      // smooth along the curve (flat at the corner blocks' tips), so neighbours share vertices
+      const soft = Math.abs(top[i][0]) < 151 && Math.abs(top[j][0]) < 151
+      const ni: V3 = soft ? [N[i][0], N[i][1], 0] : unit(out), nj: V3 = soft ? [N[j][0], N[j][1], 0] : unit(out)
+      const UP: V3 = [0, 0, 1], DN: V3 = [0, 0, -1]
+      /** A quad with corners at samples i, j, j, i. */
+      const curved = (p: Part, q: V3[]) => face(p, q, out, [ni, nj, nj, ni])
+      const flat = (p: Part, q: V3[], d: V3) => face(p, q, d, [d, d, d, d])
+      // where the lean changes the wall is twisted, so it is cut into rows at the fins and stays behind them
+      const rows = arc[i].w === arc[j].w ? [ZG, ZT] : [ZG, ...fins, ZT]
+      for (let k = 0; k < rows.length - 1; k++) curved(glass, [at(i, rows[k]), at(j, rows[k]), at(j, rows[k + 1]), at(i, rows[k + 1])])
+      // the projecting fins at the panel joints
+      for (const z of fins) {
+        const a = [at(i, z, 0.4), at(j, z, 0.4), at(j, z + 0.32, 0.4), at(i, z + 0.32, 0.4)]
+        curved(steel, a)
+        flat(steel, [at(i, z + 0.32), at(j, z + 0.32), a[2], a[3]], UP)
+        flat(steel, [at(i, z), at(j, z), a[1], a[0]], DN)
+        for (const e of [0, nA - 1]) if (e === i || e === j) flat(steel, [at(e, z), at(e, z, 0.4), at(e, z + 0.32, 0.4), at(e, z + 0.32)], [0, -sy, 0])
+      }
+      // the parapet, a solid lip
+      const lip = (k: number): V3[] => [at(k, ZT, -0.6), at(k, ZT, 0), [at(k, ZT, 0)[0], at(k, ZT, 0)[1], ZP], [at(k, ZT, -0.6)[0], at(k, ZT, -0.6)[1], ZP]]
+      const l0 = lip(i), l1 = lip(j)
+      curved(steel, [l0[1], l1[1], l1[2], l0[2]])
+      flat(steel, [l0[3], l1[3], l1[2], l0[2]], UP)
+      face(steel, [l0[0], l1[0], l1[3], l0[3]], [-out[0], -out[1], 0])
+      // the ground floor: soffit, glazing, head band and the plinth below the street
+      flat(dark, [at(i, ZG), at(j, ZG), gnd(j, ZG), gnd(i, ZG)], DN)
+      curved(glass, [gnd(i, S - 0.15), gnd(j, S - 0.15), gnd(j, ZG), gnd(i, ZG)])
+      if (led(i) + led(j) > 0) flat(roof, [gnd(i, S - 0.15), gnd(j, S - 0.15), gnd(j, S - 0.15, led(j)), gnd(i, S - 0.15, led(i))], UP)
+      curved(roof, [gnd(i, 0, led(i)), gnd(j, 0, led(j)), gnd(j, S - 0.15, led(j)), gnd(i, S - 0.15, led(i))])
+      const hb = [gnd(i, S + 3.1, 0.15), gnd(j, S + 3.1, 0.15), gnd(j, S + 3.45, 0.15), gnd(i, S + 3.45, 0.15)]
+      curved(steel, hb)
+      flat(steel, [gnd(i, S + 3.45), gnd(j, S + 3.45), hb[2], hb[3]], UP)
+      flat(steel, [gnd(i, S + 3.1), gnd(j, S + 3.1), hb[1], hb[0]], DN)
+    }
+    // mullions up the glass and piers on the ground floor, at the samples at least 4.5 m apart
+    let lastPier: XY = [999, 999]
+    for (let i = 0; i < nA; i++) {
+      const t: V3 = [-N[i][1], N[i][0], 0]
+      const sec = (f: (k: number, z: number, o?: number) => V3, z: number, w: number, d: number) => {
+        const a = f(i, z, -0.1), b = f(i, z, d)
+        return [[a[0] - t[0] * w, a[1] - t[1] * w, z], [a[0] + t[0] * w, a[1] + t[1] * w, z], [b[0] + t[0] * w, b[1] + t[1] * w, z], [b[0] - t[0] * w, b[1] - t[1] * w, z]] as V3[]
+      }
+      if (i > 0 && i < nA - 1 && Math.hypot(top[i][0] - lastPier[0], top[i][1] - lastPier[1]) > 4.5) {
+        lastPier = top[i]
+        tube(steel, [sec(at, ZG, 0.16, 0.22), sec(at, ZT - 0.08, 0.16, 0.22)], false)
+        face(steel, sec(at, ZT - 0.08, 0.16, 0.22), [0, 0, 1])
+        tube(steel, [sec(gnd, S - 0.6, 0.4, 0.35), sec(gnd, ZG, 0.4, 0.35)], false)
+        face(steel, sec(gnd, S - 0.6, 0.4, 0.35), [0, 0, -1])
+        // joints on the plinth, seen where the ground falls away
+        const f0 = gnd(i, 0, 0.6), f1 = gnd(i, 0, 0.85)
+        const s2 = (z: number): V3[] => [[f0[0] - t[0] * 0.3, f0[1] - t[1] * 0.3, z], [f0[0] + t[0] * 0.3, f0[1] + t[1] * 0.3, z], [f1[0] + t[0] * 0.3, f1[1] + t[1] * 0.3, z], [f1[0] - t[0] * 0.3, f1[1] - t[1] * 0.3, z]]
+        if (led(i) > 0) tube(roof, [s2(0), s2(S - 0.4)])
+      }
+    }
+    // the flat ring behind the parapet
+    capPolygon(roof, [...top, [-XW, sy * 47], [XW, sy * 47]], ZT)
+    // the corner blocks' inner faces towards the arch legs
+    for (const sx of [1, -1]) {
+      const y = sy * 47, k = sx > 0 ? 0 : nA - 1, g = gnd(k, S)[0], tip = top[k][0], X0 = sx * XW
+      const f = (p: Part, a: number, b: number, z0: number, z1: number) => face(p, [[a, y, z0], [b, y, z0], [b, y, z1], [a, y, z1]], [0, -sy, 0])
+      f(glass, X0, tip, ZG, ZT)
+      f(glass, X0, g, S - 0.15, ZG)
+      f(roof, X0, g + sx * led(k), 0, S - 0.15)
+      const wy = (a: number, b: number) => [Math.min(y - sy * a, y - sy * b), Math.max(y - sy * a, y - sy * b)] as XY
+      const wx = (a: number, b: number) => [Math.min(sx * a, sx * b), Math.max(sx * a, sx * b)] as XY
+      // the parapet's return
+      box(steel, ...wx(XW, 157.92), ...wy(-0.6, 0.08), ZT - 0.2, ZP)
+      if (sy > 0) box(steel, ...wx(144, 151.5), ...wy(-0.1, 0.7), S + 4.4, S + 26.5) // the stone slab on the north-west blocks
+      for (let z = S + 4.5; z < ZT - 1; z += 4.35) for (const [a, b] of sy > 0 ? [[140.4, 144], [151.5, 157.9]] : [[140.4, 157.9]]) box(steel, ...wx(a, b), ...wy(-0.05, 0.2), z, z + 0.5)
+      for (const x of sy > 0 ? [142.2, 154.6] : [144, 148.6, 153.2]) box(steel, ...wx(x - 0.18, x + 0.18), ...wy(-0.05, 0.3), S - 0.5, ZT - 0.1)
+    }
+
+    // ---- The leaning stone slab on each long side, the open slot beside it and the entrance canopy.
+    // Each is placed on its own side by the lidar; the two sides differ.
+    const onSide = (x: number, z: number, o: number): V3 => [x, sy * Math.min(o > 1.5 ? 122 : 121.6, topY(x) + o - LEAN * (1 - (z - S) / WALL_H)), z]
+    const leanBox = (p: Part, xs: number[], z0: number, z1: number, o0: number, o1: number) =>
+      tube(p, xs.map((x) => [onSide(x, z0, o0), onSide(x, z1, o0), onSide(x, z1, o1), onSide(x, z0, o1)]))
+    const [s0, s1] = sy > 0 ? [44, 77] : [-65, -33]
+    leanBox(steel, [s0, (s0 + s1) / 2, s1], S + 3.4, S + 35.4, 0.7, 2.1)
+    leanBox(dark, [(s0 + s1) / 2 - 0.12, (s0 + s1) / 2 + 0.12], S + 3.6, S + 33, 1.6, 2.22)
+    const [n0, n1] = sy > 0 ? [77.3, 85] : [-32.7, -24]
+    leanBox(dark, [n0, (n0 + n1) / 2, n1], ZG + 0.3, ZT - 0.3, -0.6, 0.55)
+    for (const z of [6.5, 12.5, 18.5, 24.5]) leanBox(steel, [n0 + 0.3, (n0 + n1) / 2, n1 - 0.3], S + z, S + z + 1.1, 0.2, 1.3)
+    const [c0, c1, cz] = sy > 0 ? [-62, 91, 11.15] : [-27, 52, 7.8]
+    const nc = sy > 0 ? 12 : 6
+    tube(roof, Array.from({ length: nc + 1 }, (_, k) => {
+      const x = c0 + ((c1 - c0) * k) / nc, yi = topY(x) - LEAN - 0.4, yo = Math.min(122, topY(x) + (sy > 0 ? 6 : 2.5))
+      return [[x, sy * yi, S + cz - 1.3], [x, sy * yo, S + cz - 0.45], [x, sy * yo, S + cz], [x, sy * yi, S + cz]] as V3[]
+    }))
+    for (let k = 0; k < nc; k++) {
+      const x = c0 + ((c1 - c0) * (k + 0.5)) / nc, yo = Math.min(122, topY(x) + (sy > 0 ? 6 : 2.5)) - 1.6
+      box(steel, x - 0.4, x + 0.4, Math.min(sy * yo, sy * (yo + 0.8)), Math.max(sy * yo, sy * (yo + 0.8)), 1, S + cz - 0.7)
+    }
+    // doors under the canopies: leaves between posts, under the head band
+    for (let i = 0; i < nA - 1; i++) {
+      const xm = (top[i][0] + top[i + 1][0]) / 2
+      if (xm < c0 || xm > c1) continue
+      for (const f of [0.2, 0.4, 0.6, 0.8]) {
+        const a = lerpP(gnd(i, S - 0.5), gnd(i + 1, S - 0.5), f), o: V3 = [N[i][0], N[i][1], 0]
+        bar(steel, [a[0] + o[0] * 0.05, a[1] + o[1] * 0.05, S - 0.5], [a[0] + o[0] * 0.05, a[1] + o[1] * 0.05, S + 3.1], [-o[1] * 0.11, o[0] * 0.11, 0], [o[0] * 0.12, o[1] * 0.12, 0], false)
+      }
+    }
+  }
+
+  // ---- The roof's edge, its soffit, the glazed drum and the end walls: one closed ring.
+  // Corner tips traced from the lidar; between them the eave runs outside the low model's ellipse by up to 4 m.
+  type Edge = { p: XY; d: XY; nose: number; drop: number; end: boolean }
+  const side: XY[] = [[152, 53.5], [151.5, 56], ...spline([[148, 59], [140, 64.8], [130, 73.3], [118, 82], [100, 92.9], [80, 101], [60, 107.7], [40, 112.9], [20, 116.3], [0, 117.6]], 2)]
+  const DK = 0.94
+  const q1: Edge[] = [
+    ...[0, 9.7, 19.4, 29.1, 38.8].map((y) => ({ p: [XE, y] as XY, d: [XW, (y * 47) / 48.5] as XY, nose: 3, drop: 0, end: true })),
+    { p: [XE, 48.5], d: [XW, 47], nose: 3, drop: 0, end: true },
+    ...side.map((p, i) => ({ p, d: [p[0] * DK, p[1] * DK] as XY, nose: 1.3, drop: Math.min(1.2, 0.6 + i * 0.1), end: false })),
+  ]
+  const q2 = q1.slice(0, -1).reverse().map((e) => ({ ...e, p: [-e.p[0], e.p[1]] as XY, d: [-e.d[0], e.d[1]] as XY }))
+  const half = [...q1, ...q2.slice(0, -1)]
+  const ring: Edge[] = [...half, ...half.map((e) => ({ ...e, p: [-e.p[0], -e.p[1]] as XY, d: [-e.d[0], -e.d[1]] as XY }))]
+  // `half` runs from (XE, 0) round to just before (-XE, 0)
+  const m = ring.length
+  const zE = (e: Edge) => roofZ(...e.p)
+  const zD = (e: Edge) => (e.end ? zE(e) - e.nose : Math.max(ZT, zE(e) - e.nose - e.drop))
+  for (let i = 0; i < m; i++) {
+    const a = ring[i], b = ring[(i + 1) % m]
+    const dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], out: V3 = [dy, -dx, 0]
+    const at3 = (q: XY, z: number): V3 => [q[0], q[1], z]
+    face(roof, [at3(a.p, zE(a) - a.nose), at3(b.p, zE(b) - b.nose), at3(b.p, zE(b)), at3(a.p, zE(a))], out) // the nose
+    face(roof, [at3(a.p, zE(a) - a.nose), at3(b.p, zE(b) - b.nose), at3(b.d, zD(b)), at3(a.d, zD(a))], [0, 0, -1]) // the soffit
+    const dout: V3 = [b.d[1] - a.d[1], -(b.d[0] - a.d[0]), 0], l = Math.hypot(...dout), o: XY = [dout[0] / l, dout[1] / l]
+    if (a.end && b.end) {
+      face(endGlass, [at3(a.d, S), at3(b.d, S), at3(b.d, zD(b)), at3(a.d, zD(a))], dout)
+      face(roof, [at3(a.d, 0), at3(b.d, 0), at3(b.d, S), at3(a.d, S)], dout)
+      continue
+    }
+    if (zD(a) <= ZT + 1e-6 && zD(b) <= ZT + 1e-6) continue
+    face(glass, [at3(a.d, ZT), at3(b.d, ZT), at3(b.d, zD(b)), at3(a.d, zD(a))], dout)
+    if (Math.min(zD(a), zD(b)) < ZT + 1) continue
+    // the drum's white base with its louvres, and the ribs of its glazing
+    const off = (q: XY, z: number, h: number): V3 => [q[0] + o[0] * h, q[1] + o[1] * h, z]
+    const zb = (e: Edge) => Math.min(ZT + 3.4, zD(e))
+    face(roof, [off(a.d, ZT, 0.15), off(b.d, ZT, 0.15), off(b.d, zb(b), 0.15), off(a.d, zb(a), 0.15)], dout)
+    face(roof, [off(a.d, zb(a), 0), off(b.d, zb(b), 0), off(b.d, zb(b), 0.15), off(a.d, zb(a), 0.15)], [0, 0, 1])
+    if (zb(a) >= ZT + 3 && zb(b) >= ZT + 3 && i % 2) {
+      const A = off(a.d, 0, 0.23), B = off(b.d, 0, 0.23), p = lerpP(A, B, 0.15), q = lerpP(A, B, 0.85)
+      face(dark, [[p[0], p[1], ZT + 1.7], [q[0], q[1], ZT + 1.7], [q[0], q[1], ZT + 2.8], [p[0], p[1], ZT + 2.8]], dout)
+    }
+    for (const f of [0, 0.25, 0.5, 0.75]) {
+      const c: XY = [a.d[0] + (b.d[0] - a.d[0]) * f, a.d[1] + (b.d[1] - a.d[1]) * f], zt = zD(a) + (zD(b) - zD(a)) * f
+      if (zt < ZT + 4) continue
+      const w = f ? 0.14 : 0.45, dpt = f ? 0.29 : 0.36
+      bar(roof, off(c, ZT - 0.1, dpt / 2), off(c, zt + 0.05, dpt / 2), [-o[1] * w, o[0] * w, 0], [o[0] * dpt / 2, o[1] * dpt / 2, 0], false)
+    }
+  }
+  // the roof's skin: rings scaled from the edge; the outer 4 m is the smooth metal margin
+  const us = [1, 0.965, 0.9, 0.82, 0.72, 0.6, 0.46, 0.3, 0.14]
+  const RP = (u: number, i: number): V3 => { const [x, y] = ring[i % m].p; return [x * u, y * u, roofZ(x * u, y * u)] }
+  const RN = (p: V3) => roofN(p[0], p[1])
+  for (let r = 0; r < us.length - 1; r++)
+    for (let i = 0; i < m; i++) {
+      const a = RP(us[r], i), b = RP(us[r], i + 1), c = RP(us[r + 1], i + 1), d = RP(us[r + 1], i), p = r ? roof : panel
+      face(p, [a, b, c], [0, 0, 1], [RN(a), RN(b), RN(c)])
+      face(p, [a, c, d], [0, 0, 1], [RN(a), RN(c), RN(d)])
+    }
+  const crown: V3 = [0, 0, roofZ(0, 0)]
+  for (let i = 0; i < m; i++) { const a = RP(us[us.length - 1], i), b = RP(us[us.length - 1], i + 1); face(roof, [a, b, crown], [0, 0, 1], [RN(a), RN(b), [0, 0, 1]]) }
+
+  // ---- On the roof.
+  const across = (x: number, y0: number, y1: number, n: number): XY[] => Array.from({ length: n + 1 }, (_, k) => [x, y0 + ((y1 - y0) * k) / n] as XY)
+  // the dark rail inside the edge: parallel to it, straight across mid-length, out to the corner tips
+  {
+    const s: XY[] = side.filter(([x]) => x > 62 && x < 147).map(([x, y]) => [x * 0.935, y * 0.94] as XY)
+    const quarterLine: XY[] = [[134, 0], [134, 15], [134, 30], [134, 44], [139.5, 51], ...s, [57, 101.6], [38, 102], [19, 102], [0, 102]]
+    for (const sx of [1, -1]) for (const sy of [1, -1]) strip(dark, quarterLine.map(([x, y]) => [sx * x, sy * y] as XY), 0.45, 0.4, roofZ)
+  }
+  // seams across the fixed roof, a hair prouder and brighter than the skin
+  for (const sx of [1, -1]) for (const x of [78, 91, 104, 117]) strip(panel, across(sx * x, -38, 38, 6), 0.4, 0.14, roofZ)
+  for (const sy of [1, -1]) for (const x of [-117, -104, -91, -78, -65, 65, 78, 91, 104, 117]) {
+    const lim = Math.abs(x) > 66 ? 92 - (Math.abs(x) - 65) * 0.42 : 98
+    strip(panel, across(x, sy * 47, sy * lim, 5), 0.4, 0.14, roofZ)
+  }
+  // the tracks the panels run on, with the snow fins on their inner side
+  for (const sx of [1, -1]) for (const sy of [1, -1]) {
+    const line = (y: number): XY[] => [64.5, 74, 84, 94, 104, 114, 123].map((x) => [sx * x, sy * y] as XY)
+    strip(dark, line(AY), 2.3, 0.35, roofZ)
+    for (const y of [AY - 1.5, AY + 1.5]) strip(steel, line(y), 0.6, 1.1, roofZ)
+    for (let k = 0; k < 14; k++) strip(steel, across(sx * (76 + k * 3.1), sy * 34.9, sy * 38.6, 1), 0.35, 0.6, roofZ)
+    const z = roofZ(124.5, AY)
+    box(panel, Math.min(sx * 123.4, sx * 125.6), Math.max(sx * 123.4, sx * 125.6), sy * AY - 1.6, sy * AY + 1.6, z - 1, z + 2)
+  }
+  // lightning masts: one near each corner, a pair beside the crown
+  for (const [x, y, h] of [[127, 48.5, 12], [127, -48.5, 12], [-127, 48.5, 12], [-127, -48.5, 12], [-3.5, 49.5, 10], [5, 49.5, 10]]) {
+    const z = roofZ(x, y)
+    box(steel, x - 0.6, x + 0.6, y - 0.6, y + 0.6, z - 0.4, z + 0.9)
+    box(steel, x - 0.16, x + 0.16, y - 0.16, y + 0.16, z + 0.8, z + h)
+  }
+  // "AT&T STADIUM" on both long slopes, 117 m long and 14 m tall, each reading from its own side
+  for (const sy of [1, -1])
+    for (const q of wordPieces('AT&T STADIUM', 14, 116.8)) {
+      const pt = (h: number) => q.map(([u, v]): V3 => { const x = -sy * (u - 58.3), y = sy * (83 - v); return [x, y, roofZ(x, y) + h] })
+      prism(steel, dark, pt(-0.3), pt(1.3))
+    }
+  // the globes: a disc of six curved bars on each end slope
+  for (const sx of [1, -1]) {
+    const R = 13.8, cx = 101, tilt = (12 * Math.PI) / 180, bend = 0.2
+    for (const [e0, e1] of [[-0.98, -0.72], [-0.6, -0.36], [-0.25, 0.02], [0.12, 0.38], [0.48, 0.7], [0.79, 0.99]]) {
+      const cols: [XY, XY][] = []
+      const at2 = (t: number): XY => {
+        const c = Math.sqrt(Math.max(0, 1 - t * t))
+        return [Math.max(-c, e0 - bend * t * t), Math.min(c, e1 - bend * t * t)]
+      }
+      // the range of t where the bar has width
+      let t1 = 0
+      while (t1 < 0.995 && at2(t1 + 0.005)[1] - at2(t1 + 0.005)[0] > 0.04) t1 += 0.005
+      for (let k = 0; k <= 12; k++) {
+        const t = -t1 + (2 * t1 * k) / 12, [a, b] = at2(t)
+        const w = (s: number): XY => { const c = Math.cos(tilt), d = Math.sin(tilt); return [sx * (cx + R * (s * c - t * d)), sx * R * (t * c + s * d)] }
+        cols.push([w(a), w(b)])
+      }
+      const up = ([x, y]: XY, h: number): V3 => [x, y, roofZ(x, y) + h]
+      for (let k = 0; k < cols.length - 1; k++) {
+        const [a, b] = cols[k], [d, c] = cols[k + 1], mid = centre([up(a, 0), up(b, 0), up(c, 0), up(d, 0)])
+        face(panel, [up(a, 0.8), up(b, 0.8), up(c, 0.8), up(d, 0.8)], [0, 0, 1])
+        for (const [p, q] of [[a, d], [b, c]] as [XY, XY][]) { const f = [up(p, -0.3), up(q, -0.3), up(q, 0.8), up(p, 0.8)], n = sub(centre(f), mid); face(steel, f, [n[0], n[1], 0]) }
+      }
+      for (const k of [0, cols.length - 1]) { const [a, b] = cols[k], o = cols[k ? k - 1 : 1], f = [up(a, -0.3), up(b, -0.3), up(b, 0.8), up(a, 0.8)]; face(dark, f, sub(centre(f), up(o[0], 0))) }
+    }
+  }
+
+  // ---- The two retractable panels, closed, meeting at mid-length.
+  {
+    const X = 65, Y = 45, pz = (x: number, y: number) => S + 83.3 - 0.0015 * x * x - 0.0022 * y * y
+    const pn = (x: number, y: number): V3 => unit([0.003 * x, 0.0044 * y, 1])
+    const CH = 2.2 // the bevel round the panels' upper edge
+    const nx = 12, ny = 8, X1 = X - CH, Y1 = Y - CH
+    const P = (i: number, j: number): V3 => { const x = -X1 + (2 * X1 * i) / nx, y = -Y1 + (2 * Y1 * j) / ny; return [x, y, pz(x, y)] }
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      const c = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], ns = c.map((p) => pn(p[0], p[1]))
+      face(panel, [c[0], c[1], c[2]], [0, 0, 1], [ns[0], ns[1], ns[2]])
+      face(panel, [c[0], c[2], c[3]], [0, 0, 1], [ns[0], ns[2], ns[3]])
+    }
+    // bevel, wall and the dark gap over the fixed roof, round the rim
+    const rim: { a: V3; o: V3; n: V3 }[] = []
+    const add = (i: number, j: number, n: V3) => { const a = P(i, j), s = X / X1, t = Y / Y1; rim.push({ a, o: [a[0] * s, a[1] * t, pz(a[0] * s, a[1] * t) - 1.4], n }) }
+    for (let i = 0; i < nx; i++) add(i, 0, [0, -1, 0])
+    for (let j = 0; j < ny; j++) add(nx, j, [1, 0, 0])
+    for (let i = nx; i > 0; i--) add(i, ny, [0, 1, 0])
+    for (let j = ny; j > 0; j--) add(0, j, [-1, 0, 0])
+    for (let k = 0; k < rim.length; k++) {
+      const p = rim[k], q = rim[(k + 1) % rim.length], n = p.n
+      face(panel, [p.a, q.a, q.o, p.o], [n[0], n[1], 1])
+      const w = (r: V3, h: number, ins = 0): V3 => [r[0] - Math.sign(r[0]) * ins, r[1] - Math.sign(r[1]) * ins, roofZ(r[0], r[1]) + h]
+      face(roof, [w(p.o, 1.2), w(q.o, 1.2), q.o, p.o], n)
+      face(roof, [w(p.o, 1.2), w(q.o, 1.2), w(q.o, 1.2, 0.8), w(p.o, 1.2, 0.8)], [0, 0, -1])
+      face(dark, [w(p.o, -1, 0.8), w(q.o, -1, 0.8), w(q.o, 1.2, 0.8), w(p.o, 1.2, 0.8)], n)
+    }
+    // the fabric's ribs, and the gutter where the two panels meet
+    for (const sx of [1, -1]) for (let k = 1; k <= 9; k++) strip(roof, across(sx * (k * 6.2 + 1), -Y1 + 0.4, Y1 - 0.4, 6), 0.7, 0.3, pz)
+    strip(dark, across(0, -Y1, Y1, 8), 2.2, 0.16, pz)
+    for (const x of [-1.6, 1.6]) strip(roof, across(x, -Y1, Y1, 8), 0.9, 0.8, pz)
+    // the bogie openings where the tracks run in
+    for (const sx of [1, -1]) for (const sy of [1, -1]) { const z = roofZ(X, AY); box(dark, Math.min(sx * (X - 1), sx * (X + 0.25)), Math.max(sx * (X - 1), sx * (X + 0.25)), sy * AY - 1.9, sy * AY + 1.9, z + 0.4, z + 3.2) }
+  }
+
+  // ---- The end walls' framing: five door leaves between posts, the beam over them, the glazed lens and the sign.
+  for (const sx of [1, -1]) {
+    const ZH = S + 35.6, ZL = S + 37.4
+    const zt = (y: number) => roofZ(XE, (y * 48.5) / 47) - 3 // the visor's underside at the wall
+    const fx = (d: number) => sx * (XW + d)
+    const b3 = (p: Part, y0: number, y1: number, z0: number, z1: number, d: number, back = -0.1) => box(p, Math.min(fx(back), fx(d)), Math.max(fx(back), fx(d)), y0, y1, z0, z1)
+    // a glazing bar on the wall: its front and two long sides (its back and ends are against the glass and the frames)
+    const rib = (y0: number, y1: number, z0: number, z1: number, d: number) => {
+      const X = fx(d), Q = fx(0), f: V3 = [sx, 0, 0], up = y1 - y0 < z1 - z0
+      face(steel, [[X, y0, z0], [X, y1, z0], [X, y1, z1], [X, y0, z1]], f)
+      for (const s of [0, 1]) {
+        if (up) { const y = s ? y1 : y0; face(steel, [[Q, y, z0], [X, y, z0], [X, y, z1], [Q, y, z1]], [0, s ? 1 : -1, 0]) }
+        else { const z = s ? z1 : z0; face(steel, [[Q, y0, z], [X, y0, z], [X, y1, z], [Q, y1, z]], [0, 0, s ? 1 : -1]) }
+      }
+    }
+    for (const y of [-29, -17.4, -5.8, 5.8, 17.4, 29]) b3(steel, y - 0.65, y + 0.65, S - 1, ZH, 1.2)
+    for (const y of [-37.2, 37.2]) b3(steel, y - 1, y + 1, S - 1, ZH, 1.2)
+    for (const y of [-46.4, 46.4]) b3(steel, y - 0.55, y + 0.55, S - 1, zt(46.9), 0.5)
+    // the beam, ending where the visor comes down to it
+    b3(roof, -43, 43, ZH, ZL, 1.8)
+    // mullions and transoms of the doors and of the side bays
+    const bays: [number, number][] = [[-45.85, -38.2], [-36.2, -29.65], [-28.35, -18.05], [-16.75, -6.45], [-5.15, 5.15], [6.45, 16.75], [18.05, 28.35], [29.65, 36.2], [38.2, 45.85]]
+    for (const [y0, y1] of bays) {
+      const n = y1 - y0 > 9 ? 5 : 3
+      for (let k = 1; k < n; k++) { const y = y0 + ((y1 - y0) * k) / n; rib(y - 0.09, y + 0.09, S - 0.5, ZH + 0.1, 0.22) }
+      for (let k = 0; k < 9; k++) { const z = S + 3.1 + k * 3.9; if (z < ZH) rib(y0 - 0.1, y1 + 0.1, z, z + (k ? 0.2 : 0.45), k ? 0.15 : 0.5) }
+    }
+    // the lens over the beam
+    for (let y = -40; y <= 40; y += 4) if (zt(y) - ZL > 0.5) rib(y - 0.09, y + 0.09, ZL - 0.1, zt(y) + 0.05, 0.22)
+    rib(-31, 31, ZL + 1.75, ZL + 1.93, 0.15)
+    // "AT&T STADIUM" standing on the beam
+    const wd = 33
+    for (const q of wordPieces('AT&T STADIUM', 3.9, wd)) {
+      const pt = (d: number) => q.map(([u, v]): V3 => [fx(d), sx * (u - wd / 2), ZL + 0.02 + v])
+      prism(panel, steel, pt(0.9), pt(1.6), true)
+    }
+  }
+
+  // ---- The arch legs: four chords, laced on all four faces, broken at the foot onto a pin.
+  const LOWER = 0.8 // the lidar's legs lie this much under the low model's circle
+  const TOPX = [143, 146.5, 151, 157, 163, 168.5, 173, 176.5], BOTX = [139, 143.5, 148.5, 153.5, 158.5, 163.5, 168.5, 174]
+  for (const sy of [1, -1]) for (const sx of [1, -1]) {
+    const hw = 2.7, c = 0.55
+    const zTop = (x: number) => archTop(x) - LOWER, zBot = (x: number) => RC + Math.sqrt((RR - AD) ** 2 - x * x) - LOWER
+    const T = (k: number, s: number): V3 => [sx * TOPX[k], sy * AY + s * hw, zTop(TOPX[k])]
+    const B = (k: number, s: number): V3 => [sx * BOTX[k], sy * AY + s * hw, zBot(BOTX[k]) + 0.6]
+    const pin = (s: number): V3 => [sx * 186.5, sy * AY + s * 1.7, S + 7]
+    const chord = (pts: V3[], w: number) => {
+      const secs = pts.map((p, i) => {
+        const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], d = unit(sub(b, a)), n = unit([-d[2], 0, d[0]])
+        return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [p[0] + n[0] * w * v, p[1] + u * w, p[2] + n[2] * w * v] as V3)
+      })
+      tube(steel, secs)
+    }
+    const last = TOPX.length - 1
+    for (const s of [1, -1]) {
+      chord([...TOPX.map((_, k) => T(k, s)), pin(s)], c)
+      chord([...BOTX.map((_, k) => B(k, s)), [pin(s)[0], pin(s)[1], S + 5.2]], c)
+      const web = (a: V3, b: V3, w: number) => { const d = unit(sub(b, a)); bar(steel, a, b, [-d[2] * w, 0, d[0] * w], [0, w, 0], false) }
+      for (let k = 0; k <= last; k++) {
+        if (k) web(T(k, s), B(k, s), 0.3)
+        if (k < last) { web(T(k, s), B(k + 1, s), 0.38); web(B(k, s), T(k + 1, s), 0.26) }
+      }
+      web(T(last, s), [sx * 181, sy * AY + s * 2.2, S + 5.4], 0.3)
+      web(B(last, s), [sx * 181.5, sy * AY + s * 2.2, S + 13], 0.38)
+    }
+    // the rungs and zigzag between the two trusses, above and below
+    for (const F of [T, B]) for (let k = 0; k <= last; k++) {
+      bar(steel, F(k, -1), F(k, 1), [0.3, 0, 0], [0, 0, 0.3], false)
+      if (k < last) { const a = F(k, k % 2 ? 1 : -1), b = F(k + 1, k % 2 ? -1 : 1), d = unit([b[0] - a[0], b[1] - a[1], 0]); bar(steel, a, b, [-d[1] * 0.22, d[0] * 0.22, 0], [0, 0, 0.22], false) }
+    }
+    // the pin and its plates, and the concrete foot: a wedge rising to a peak behind them
+    box(steel, Math.min(sx * 185.3, sx * 189), Math.max(sx * 185.3, sx * 189), sy * AY - 2.6, sy * AY + 2.6, S + 3.6, S + 8.2)
+    const prof: XY[] = [[180.5, S - 5], [180.5, S + 0.8], [187.5, S + 4.6], [194.6, S + 7.6], [201, S + 0.8], [201, S - 5]]
+    const y0 = sy * AY - 4.3, y1 = sy * AY + 4.3
+    prism(roof, roof, prof.map(([x, z]) => [sx * x, y0, z] as V3), prof.map(([x, z]) => [sx * x, y1, z] as V3), true)
+  }
+  return { roof, panel, steel, glass, endGlass, dark }
+}
+
 // ---------------------------------------------------------------- materials and output
 // From the daylight photos: the roof and fascias a cool white; the panels a
 // touch brighter; the arches, door frames and the wall's lip silver-grey
@@ -470,6 +991,7 @@ const out = parts
 const triangles = out.reduce((s, { part }) => s + part.triangles, 0)
 for (const { part, material } of out) console.log(material.name.padEnd(18), part.triangles)
 if (triangles > 6500) throw new Error(`Triangle budget exceeded: ${triangles}`)
+if (import.meta.main) {
 const glb = writeGlb('AT&T Stadium', out, {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the field below the way/47086748 centroid; bearing 339',
   bearing: 339, elevation: -15, osm: 'way/47086748',
@@ -478,3 +1000,27 @@ if (glb.length > 250000) throw new Error(`File budget exceeded: ${glb.length}`)
 const file = new URL('../models/dal-att-stadium.glb', import.meta.url).pathname
 await Bun.write(file, glb)
 console.log(`${file}: ${triangles} triangles, ${glb.length} bytes`)
+
+{
+  const d = buildDetail()
+  const dParts = [
+    { part: d.roof, material: parts[0].material },
+    { part: d.panel, material: parts[1].material },
+    { part: d.steel, material: { ...finish('att-arch-steel', 0xaab4bd), floodlight: (p: V3) => (Math.abs(p[0]) > 141 && Math.abs(Math.abs(p[1]) - AY) < 6 ? 0.8 : 0) } },
+    { part: d.glass, material: parts[3].material },
+    { part: d.endGlass, material: parts[4].material },
+    { part: d.dark, material: finish('att-dark', 0x59636c) },
+  ]
+  const n = dParts.reduce((s, { part }) => s + part.triangles, 0)
+  for (const { part, material } of dParts) console.log('detail', material.name.padEnd(18), part.triangles)
+  if (n > 40000) throw new Error(`Detail triangle budget exceeded: ${n}`)
+  const g = writeGlb('AT&T Stadium', dParts, {
+    license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the field below the way/47086748 centroid; bearing 339',
+    bearing: 339, elevation: -9.5, osm: 'way/47086748',
+  })
+  if (g.length > 1.46e6) throw new Error(`Detail file budget exceeded: ${g.length}`)
+  const f = new URL('../models/dal-att-stadium.detail.glb', import.meta.url).pathname
+  await Bun.write(f, g)
+  console.log(`${f}: ${n} triangles, ${g.length} bytes`)
+}
+}

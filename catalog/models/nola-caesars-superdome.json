@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -71,8 +83,58 @@
       "url": "https://commons.wikimedia.org/wiki/File:Caesars_Superdome_illuminated_at_night,_April_2025.jpg",
       "author": "Paul Lowry",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Air and Marine Operations of the U.S. Customs and Border Protection for New Orleans, Louisiana security operations in advance of Super Bowl LIX - February 4, 2025 - 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_and_Marine_Operations_of_the_U.S._Customs_and_Border_Protection_for_New_Orleans,_Louisiana_security_operations_in_advance_of_Super_Bowl_LIX_-_February_4,_2025_-_2.jpg",
+      "author": "U.S. Customs and Border Protection",
+      "license": "Public domain"
+    },
+    {
+      "title": "Air and Marine Operations of the U.S. Customs and Border Protection for New Orleans, Louisiana security operations in advance of Super Bowl LIX - February 4, 2025 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_and_Marine_Operations_of_the_U.S._Customs_and_Border_Protection_for_New_Orleans,_Louisiana_security_operations_in_advance_of_Super_Bowl_LIX_-_February_4,_2025_-_3.jpg",
+      "author": "U.S. Customs and Border Protection",
+      "license": "Public domain"
+    },
+    {
+      "title": "FEMA - 37671 - Aerial of repaired Super Dome in New Orleans, Louisiana.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:FEMA_-_37671_-_Aerial_of_repaired_Super_Dome_in_New_Orleans,_Louisiana.jpg",
+      "author": "Jacinta Quesada",
+      "license": "Public domain"
+    },
+    {
+      "title": "DHS Agencies Support Super Bowl LIX Security February 2025 - 109.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DHS_Agencies_Support_Super_Bowl_LIX_Security_February_2025_-_109.jpg",
+      "author": "DHSgov",
+      "license": "Public domain"
+    },
+    {
+      "title": "Caesars Superdome logo.svg",
+      "url": "https://commons.wikimedia.org/wiki/File:Caesars_Superdome_logo.svg",
+      "author": "Caesars Entertainment",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar LA_2021GNO_1_C22",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/126815370, relation/4598860, way/25890330, relation/4597536",
+      "url": "https://www.openstreetmap.org/way/126815370",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/nola-caesars-superdome.glb",
-  "source": "generators/nola-caesars-superdome.ts"
+  "source": "generators/nola-caesars-superdome.ts",
+  "detail": "models/nola-caesars-superdome.detail.glb",
+  "detailZoom": 16
 }

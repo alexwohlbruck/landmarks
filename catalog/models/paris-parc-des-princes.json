@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -73,8 +85,82 @@
       "url": "https://www.flickr.com/photos/10671903@N00/3255424514",
       "author": "psgmag.net",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Snookball au Parc des Princes.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Snookball_au_Parc_des_Princes.jpg",
+      "author": "Abderrrsnkl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Paris - PSG - IMG 5346 (52315513814).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paris_-_PSG_-_IMG_5346_(52315513814).jpg",
+      "author": "John Martinez Pavliga from San Pablo, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Paris - PSG - IMG 5375 (52315527565).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paris_-_PSG_-_IMG_5375_(52315527565).jpg",
+      "author": "John Martinez Pavliga from San Pablo, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Paris - PSG - IMG 5381 (52315078451).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paris_-_PSG_-_IMG_5381_(52315078451).jpg",
+      "author": "John Martinez Pavliga from San Pablo, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Parc des Princes depuis le parcage visiteurs 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Parc_des_Princes_depuis_le_parcage_visiteurs_02.jpg",
+      "author": "Zakarie Faibis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parc des Princes depuis le parcage visiteurs 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Parc_des_Princes_depuis_le_parcage_visiteurs_10.jpg",
+      "author": "Zakarie Faibis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Finale de la ligue des champions 2025-2026 au parc des princes.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Finale_de_la_ligue_des_champions_2025-2026_au_parc_des_princes.jpg",
+      "author": "Terre Intègre",
+      "license": "CC0"
+    },
+    {
+      "title": "PSG Barca Parc des princes 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:PSG_Barca_Parc_des_princes_01.jpg",
+      "author": "Zakarie Faibis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "PSG Barca Parc des princes 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:PSG_Barca_Parc_des_princes_10.jpg",
+      "author": "Zakarie Faibis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vue 16e Arrondissement - Paris XVI (FR75) - 2026-05-30 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vue_16e_Arrondissement_-_Paris_XVI_(FR75)_-_2026-05-30_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Entretien de la pelouse du Parc des Princes.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Entretien_de_la_pelouse_du_Parc_des_Princes.jpg",
+      "author": "Like tears in rain",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation/152838, way/87946639, way/35470731, way/53559935",
+      "url": "https://www.openstreetmap.org/relation/152838",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/paris-parc-des-princes.glb",
-  "source": "generators/paris-parc-des-princes.ts"
+  "source": "generators/paris-parc-des-princes.ts",
+  "detail": "models/paris-parc-des-princes.detail.glb",
+  "detailZoom": 16
 }
