@@ -109,7 +109,7 @@ function build(detail: boolean) {
   const UPPER: XY[] = [[22.9, 25.3], [26.6, 28.3], [29.8, 31.3]]
   for (const s of [-1, 1]) {
     const r = s < 0 ? rect(W0, -WY, W1, -IN) : rect(W0, IN, W1, WY)
-    walls(brick, r, 0, CORN)
+    walls(brick, r, 0, CORN); cap(stone, r, CORN) // closes the ledge round the parapet
     parapetRoof(stone, roof, inset(r, 0.25), 35.1, 0.5, 1.7)
     walls(stone, inset(r, 0.25), CORN, 35.1)
     band(stone, r, 0, 9.4, 0.12)
