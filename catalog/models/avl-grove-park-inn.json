@@ -1,0 +1,111 @@
+{
+  "id": "avl-grove-park-inn",
+  "file": "models/avl-grove-park-inn.glb",
+  "detail": "models/avl-grove-park-inn.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/avl-grove-park-inn.ts",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "historic",
+    "arts-and-crafts"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The 1913 resort hotel on Sunset Mountain: walls of uncut granite boulders under an undulating red tile roof with rows of eyelid dormers, with the Sammons and Vanderbilt wings of the 1980s.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Grove Park Inn, Grove Park-Sunset, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/51853832965",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grove Park Inn, Grove Park-Sunset, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/51853255978",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grove Park Inn, Grove Park-Sunset, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/51852208197",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grove Park Inn, Grove Park-Sunset, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/51853188421",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grove Park Inn, Grove Park-Sunset, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/51853843025",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Old Service Wing, Grove Park Inn, Grove Park-Sunset, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/51853822790",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grove Park Inn",
+      "url": "https://www.flickr.com/photos/43943756@N07/7844751826",
+      "author": "Teemu008",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "20110927 50 Grove Park Inn, Asheville, NC",
+      "url": "https://www.flickr.com/photos/32693718@N07/6246840393",
+      "author": "davidwilson1949",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "View of Asheville and the Blue Ridge Mountains",
+      "url": "https://www.flickr.com/photos/73416633@N00/15782422461",
+      "author": "Sandra Cohen-Rose and Colin Rose",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Sammons Wing, Grove Park Inn, Grove Park-Sunset, Asheville, NC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sammons_Wing,_Grove_Park_Inn,_Grove_Park-Sunset,_Asheville,_NC.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Vanderbilt Wing, Grove Park Inn, Grove Park-Sunset, Asheville, NC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vanderbilt_Wing,_Grove_Park_Inn,_Grove_Park-Sunset,_Asheville,_NC.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Vanderbilt Wing, Grove Park Inn, Grove Park-Sunset, Asheville, NC - 51853831820.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vanderbilt_Wing,_Grove_Park_Inn,_Grove_Park-Sunset,_Asheville,_NC_-_51853831820.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Vanderbilt Wing, Grove Park Inn, Grove Park-Sunset, Asheville, NC - 51853841045.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vanderbilt_Wing,_Grove_Park_Inn,_Grove_Park-Sunset,_Asheville,_NC_-_51853841045.jpg",
+      "author": "w_lemay",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}
