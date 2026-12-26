@@ -1,0 +1,14 @@
+{
+  "id": "dur-kress-building",
+  "name": "Kress Building",
+  "model": "dur-kress-building",
+  "place": "durham-area",
+  "lng": -78.901019,
+  "lat": 35.994877,
+  "bearing": 34.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/32348057"
+  ]
+}
