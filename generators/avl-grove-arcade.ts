@@ -188,7 +188,7 @@ function build(detail: boolean) {
     d.panel(green, -r, r, g, spring - 0.95, 0.02)
     for (const [a, b] of [[-r + 0.2, -r * 0.42], [-r * 0.36, -0.06], [0.06, r * 0.36], [r * 0.42, r - 0.2]] as XY[]) {
       d.panel(win, a, b, g + 0.35, g + 2.35, 0.05)
-      d.panel(win, a, b, g + 2.6, spring - 1.1, 0.05)
+      if (spring - 1.1 > g + 2.85) d.panel(win, a, b, g + 2.6, spring - 1.1, 0.05) // no room over the uphill (east) doors
     }
     if (detail) for (const t of [-r * 0.36, r * 0.36]) d.panel(green, t - 0.08, t + 0.08, spring, spring + r * 0.88, 0.09)
   }
