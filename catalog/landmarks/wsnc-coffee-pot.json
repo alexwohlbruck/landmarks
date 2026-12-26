@@ -1,0 +1,13 @@
+{
+  "id": "wsnc-coffee-pot",
+  "name": "The Mickey Coffee Pot",
+  "model": "wsnc-coffee-pot",
+  "place": "winston-salem-area",
+  "lng": -80.2428545,
+  "lat": 36.0908395,
+  "bearing": 18,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "wikidata": "Q7726609"
+}
