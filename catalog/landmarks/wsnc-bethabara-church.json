@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-bethabara-church",
+  "name": "Bethabara Moravian Church",
+  "model": "wsnc-bethabara-church",
+  "place": "winston-salem-area",
+  "lng": -80.296992,
+  "lat": 36.154922,
+  "bearing": 43.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1181501992"
+  ]
+}
