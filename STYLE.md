@@ -156,6 +156,35 @@ draws what is inside through it, faintly tinted.
 - Use it sparingly: one or two translucent materials per model, never a
   whole tower.
 
+## Bare metal
+
+A few landmarks are bare, shining metal, and drawn matte they look like grey
+plastic: Cloud Gate is a mirror. Give such a surface `metal: 1`
+(`finish('stainless', 0xe6e9ec, 0.06, 1)`) and it reflects a simple sky and
+ground, tinted by its own colour.
+
+- **Only where the real surface is bare, clean metal**, and a photo shows it
+  shine: polished or brushed steel, gold leaf, new copper, titanium,
+  aluminium. Painted metal, green or brown copper, weathered bronze and lead
+  stay matte, and so does metal too small to read. A material's name proves
+  nothing: many "copper" roofs are green.
+- **Use it sparingly.** It is for the part people know the landmark by: the
+  sculpture, the dome, the crown. A mirror draws the eye, so an ordinary
+  aluminium-clad tower stays matte and the map stays calm.
+- **Roughness says how polished it is**: about 0.05 to 0.1 for a mirror, 0.2
+  to 0.3 for gold leaf and polished panels, 0.35 to 0.5 for brushed or
+  satin steel and titanium. Over about 0.6 it hardly shines: leave it matte.
+- **`metal` is 1 or left out.** Values between are for a surface that is
+  part metal, such as fine metal mesh over a wall, and are rare.
+- **The colour is the metal's own**, seen in white light: pale neutral grey
+  for steel, warm yellow for gold. Don't paint the reflected sky into it, or
+  add a darker second material for the shaded side.
+- **Check the shape.** A mirror shows every facet, crease and flat spot.
+  Curved metal needs smooth normals taken from the true curve.
+- **Look at it by day and at night.** At night bare metal is dark, with the
+  city's lights along its horizon. Metal that is floodlit in reality takes
+  `floodlight` as stone does.
+
 ## Colour
 
 - **Start from the shared palette** in `generators/palette.ts`, the

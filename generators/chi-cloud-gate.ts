@@ -17,8 +17,10 @@
  * superellipse between a bottom height and a top height, so the side view is
  * the published 20 x 10 m silhouette and the arch is simply the sections near
  * the middle starting higher. The omphalos is a dent pushed up into the
- * bottom of the middle sections. Normals come from the smooth surface, so it
- * shades as one piece of polished steel.
+ * bottom of the middle sections. The skin is one material, polished steel
+ * (metal 1), inside and out. A mirror shows every flat spot and crease, so
+ * the profiles curve everywhere and meet the ground tangentially, and the
+ * normals are taken from the exact surface rather than from the grid.
  *
  * Evidence:
  *  - Published (Wikipedia, "Cloud Gate"): 33 x 66 x 42 ft (10 x 20 x 13 m),
@@ -34,24 +36,25 @@
  *    (CC BY 2.0, 5945905545, end view); miamism (CC BY 2.0, 5610750242);
  *    Artotem (CC BY 2.0, 3823449453). The arch spans about half the length
  *    at the ground, measured off the side views.
- *  - Colour: the steel mirrors the sky and the pale plaza, so it reads as
- *    a bright pale silver; the arch underside mirrors the shaded plaza and
- *    reads darker.
+ *  - Finish: mirror-polished stainless steel all over, the omphalos
+ *    included: miamism, Kaufmann and Artotem show the sky in the upper half,
+ *    the plaza in the lower and no seam. ReneS (CC BY 2.0, flickr
+ *    3999164762) shows the rounded feet and the domed top. The colour is
+ *    the steel's own, a neutral pale silver; what it reflects does the rest.
  *
  * Estimated: the plan's squareness and the fullness of the top
  * (superellipse exponents), the height of the widest point (4.6 m), the
- * arch's half-span at the ground (5.0 m, about half the length) and its
+ * arch's half-span at the ground (5.6 m) and its
  * profile, the ends kept round and full down to their ground contact,
  * the contact patches. The section bottom is set to 3.5 m so that, with the
  * rounding of the lips, the opening seen from the side crowns at the
  * published 3.7 m; the omphalos vault is kept to the inner 60% of the width,
  * so it stays a recess rather than raising the arch. Invented: nothing.
  */
-import { Part, writeGlb, type V3 } from './mesh'
+import { cross, len, Part, sub, writeGlb, type V3 } from './mesh'
 import { finish } from './palette'
 
-const STEEL = finish('stainless', 0xdfe5ea, 0.3)
-const UNDER = finish('stainless-under', 0xa9b1b8, 0.3)
+const STEEL = finish('stainless', 0xe6e9ec, 0.06, 1)
 
 const L = 10 // half length (y)
 const W = 6.5 // half width (x)
@@ -59,11 +62,11 @@ const TOP = 10
 const ZM = 4.6 // height of the widest point
 const END = 4.8 // middle of the rounded ends
 const CONTACT = 5.6 // the ground contact runs from the arch's foot to here
-const ARCH = 3.5, ARCH_HALF = 5.0
+const ARCH = 3.5, ARCH_HALF = 5.6
 const OMPHALOS = 8.2
 
-const NU = 36 // around each section
-const NV = 40 // along the bean
+const NU = 48 // around each section
+const NV = 52 // along the bean
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
 const se = (t: number, p: number) => Math.pow(clamp(1 - Math.pow(Math.abs(t), p)), 1 / p)
@@ -73,12 +76,12 @@ function section(y: number) {
   const t = y / L
   const w = W * se(t, 2.7)
   // The ends are round in the side view, their middle at END above the plaza.
-  const top = END + (TOP - END) * se(t, 2.5)
-  // The bottom: the arch in the middle, ground contact either side of it,
-  // then rounding up into the ends.
+  const top = END + (TOP - END) * se(t, 2.15)
+  // The bottom: the arch in the middle, coming down tangent to the
+  // ground, contact either side of it, then rounding up into the ends.
   const ay = Math.abs(y)
   const round = ay > CONTACT ? END * (1 - Math.sqrt(clamp(1 - ((ay - CONTACT) / (L - CONTACT)) ** 2))) : 0
-  const arch = ay < ARCH_HALF ? ARCH * Math.pow(1 - (ay / ARCH_HALF) ** 2, 0.9) : 0
+  const arch = ay < ARCH_HALF ? ARCH * Math.pow(1 - (ay / ARCH_HALF) ** 2.6, 1.6) : 0
   const bottom = Math.max(round, arch)
   // The omphalos: a dent rising into the middle of the arch.
   const dent = ay < ARCH_HALF ? (OMPHALOS - ARCH) * Math.cos((ay / ARCH_HALF) * Math.PI / 2) ** 2 : 0
@@ -109,43 +112,31 @@ function point(u: number, y: number): V3 {
 const ys = Array.from({ length: NV + 1 }, (_, k) => -L * Math.cos((k / NV) * Math.PI))
 const grid: V3[][] = ys.map((y) => Array.from({ length: NU }, (_, u) => point(u, y)))
 
-const norm = (v: V3): V3 => {
-  const l = Math.hypot(v[0], v[1], v[2]) || 1
-  return [v[0] / l, v[1] / l, v[2] / l]
+// Exact normals: tangents along y and around the section, from the surface
+// itself a hair either side of each vertex.
+const normal = (u: number, y: number): V3 => {
+  if (Math.abs(y) >= L) return [0, Math.sign(y), 0]
+  const e = Math.min(0.01, (L - Math.abs(y)) / 2)
+  const n = cross(sub(point(u, y + e), point(u, y - e)), sub(point(u + 0.02, y), point(u - 0.02, y)))
+  const l = len(n)
+  return [n[0] / l, n[1] / l, n[2] / l]
 }
-const subv = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
-const crossv = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+const normals = ys.map((y) => Array.from({ length: NU }, (_, u) => normal(u, y)))
 
-// Smooth normals from the grid: along (y) x around the section, outward.
-const normals: V3[][] = grid.map((row, k) => row.map((_, u) => {
-  if (k === 0) return [0, -1, 0]
-  if (k === NV) return [0, 1, 0]
-  const du = subv(row[(u + 1) % NU], row[(u - 1 + NU) % NU])
-  const dv = subv(grid[k + 1][u], grid[k - 1][u])
-  return norm(crossv(dv, du))
-}))
-
-const steel = new Part(), under = new Part()
+const steel = new Part()
 for (let k = 0; k < NV; k++) {
   for (let u = 0; u < NU; u++) {
     const j = (u + 1) % NU
-    const quad: [number, number][] = [[k, u], [k + 1, u], [k + 1, j], [k, j]]
-    // The arch's underside mirrors the shaded plaza: whole quads under the
-    // middle sections, on the lower part of the section.
-    const ym = (ys[k] + ys[k + 1]) / 2, am = ((u + 0.5) / NU) * Math.PI * 2
-    const target = Math.abs(ym) < ARCH_HALF - 0.4 && Math.sin(am) < -0.75 ? under : steel
-    const tris = [[quad[0], quad[1], quad[2]], [quad[0], quad[2], quad[3]]]
-    for (const tri of tris) {
-      const p = tri.map(([a, b]) => grid[a][b]) as V3[]
-      const n = tri.map(([a, b]) => normals[a][b]) as V3[]
+    for (const tri of [[[k, u], [k + 1, u], [k + 1, j]], [[k, u], [k + 1, j], [k, j]]]) {
+      const [a, b, c] = tri.map(([r, i]) => grid[r][i]), n = tri.map(([r, i]) => normals[r][i])
       // Degenerate corners at the poles.
-      if (Math.hypot(...crossv(subv(p[1], p[0]), subv(p[2], p[0]))) < 1e-9) continue
-      target.tri(p[0], p[1], p[2], undefined, undefined, undefined, n)
+      if (len(cross(sub(b, a), sub(c, a))) < 1e-9) continue
+      steel.tri(a, b, c, undefined, undefined, undefined, n)
     }
   }
 }
 
-const parts = [{ part: steel, material: STEEL }, { part: under, material: UNDER }]
+const parts = [{ part: steel, material: STEEL }]
 const tris = parts.reduce((s, p) => s + p.part.triangles, 0)
 if (tris > 5000) throw new Error(`over budget: ${tris} triangles`)
 const glb = writeGlb('Cloud Gate', parts, {

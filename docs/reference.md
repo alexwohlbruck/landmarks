@@ -16,6 +16,7 @@ every tool in `tools/`, see [`workflow.md`](workflow.md).
 | `docs/` | This reference, the batch workflow, evidence rules and the agent briefs |
 | `tools/` | Renderers for looking at models without a browser, evidence fetchers (lidar, OSM, photos), and the merge script |
 | `src/` | The release build: validation, placement baking, the published format |
+| `src/metal-sky.ts`, `web/metal.ts` | The sky and ground that bare metal reflects, in every renderer |
 | `test/` | Tests for the build and the catalog |
 | `web/app.ts`, `index.html`, `style.css` | Collection browser and model inspector |
 | `web/landmark-map.ts` | The map setup the website and the standalone viewer share |
@@ -274,6 +275,25 @@ its front, and it casts no shadow. A reader without blending draws it opaque.
 Untextured only; a texture's alpha is a window or cut-out mask. See
 "Translucent glass" in `STYLE.md`.
 
+### Bare metal
+
+A material may be bare metal: the standard glTF `metallicFactor`, from 0 to 1
+(`metal` on a material in `mesh.ts`, 0 when left out), with
+`roughnessFactor` for how polished it is. No extension is used. A metal
+surface has no colour of its own beyond the tint it gives what it reflects,
+so a reader has to give it something to reflect; one that ignores the value
+draws it matte in its base colour.
+
+`src/metal-sky.ts` is what this repository's renderers reflect: a sky over
+pale ground by day, and by night a dark sky with the city's lights along the
+horizon. The previews and contact sheets, the 3D viewer and the website's map
+all use it. Floodlit metal (`_FLOODLIGHT`) keeps its flat night colour in the
+3D viewer and on the website's map.
+
+Validation refuses a metallic or roughness factor outside 0 to 1, and
+`bun tools/glb-stats.ts` prints both for each metal material. See "Bare
+metal" in `STYLE.md` for when to use it.
+
 ### Bridges
 
 A bridge is one placement for the whole structure, not one per tower: the
@@ -528,7 +548,8 @@ recoloring preserves the camera and custom model/building layers.
 Night lighting applies to both the small preview and map models. It uses the same night palette as the offline
 renderer: dim blue ambient surfaces, authored `_FLOODLIGHT` masks, warm window
 and entrance materials, lamp materials, `neon*` signs in their own colour, and existing emissive factors. Lighting
-is baked into transient vertex colors using `KHR_materials_unlit`; geometry,
+is baked into transient vertex colors using `KHR_materials_unlit`, except on
+bare metal, which reflects a night sky instead; geometry,
 textures, UVs, and animation remain intact. Switching back to day restores the
 original model. Downloads, checksums, and metadata always describe the original
 GLB, not the transient preview. Upstream models use their available material

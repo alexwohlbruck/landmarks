@@ -1,8 +1,9 @@
 import { MercatorCoordinate, type CustomLayerInterface, type CustomRenderMethodInput, type Map as LibreMap, type MapMouseEvent } from 'maplibre-gl'
-import { AnimationMixer, AmbientLight, Box3, Camera, DirectionalLight, Group, InstancedMesh, LoaderUtils, Matrix4, Mesh, Raycaster, Scene, Vector3, WebGLRenderer,
-  type AnimationClip, type Material, type Object3D } from 'three'
+import { AnimationMixer, AmbientLight, Box3, Camera, DirectionalLight, Group, InstancedMesh, LoaderUtils, Matrix4, Mesh, PMREMGenerator, Raycaster, Scene, Vector3, Vector4, WebGLRenderer,
+  type AnimationClip, type Material, type MeshStandardMaterial, type Object3D, type Texture } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Asset } from '../src/release'
+import { metalsIn, skyTexture } from './metal'
 import { nightGlb } from './night-model'
 import { BuildingTiles } from './building-tiles'
 import { planCoverage, type Coverage } from '../tools/parchment/landmark-coverage'
@@ -121,7 +122,13 @@ export class LandmarkModels implements CustomLayerInterface {
   private map!: LibreMap
   private renderer!: WebGLRenderer
   private scene = new Scene()
+  private ambient = new AmbientLight(0xffffff, 1.5)
+  private sun = new DirectionalLight(0xfff4df, 2.5)
+  /** The sky that bare metal reflects, blurred for each roughness, and the metal still waiting for it. */
+  private skies = new Map<boolean, Texture>()
+  private metals: { material: MeshStandardMaterial; night: boolean }[] = []
   private camera = new Camera()
+  private projectionInverse = new Matrix4()
   private loader = new GLTFLoader()
   private models = new Map<string, Model>()
   private pending = new Map<string, Pending>()
@@ -147,10 +154,8 @@ export class LandmarkModels implements CustomLayerInterface {
     this.map = map
     this.renderer = new WebGLRenderer({ canvas: map.getCanvas(), context: gl })
     this.renderer.autoClear = false
-    this.scene.add(new AmbientLight(0xffffff, 1.5))
-    const sun = new DirectionalLight(0xfff4df, 2.5)
-    sun.position.set(-500, 1000, 500)
-    this.scene.add(sun)
+    this.sun.position.set(-500, 1000, 500)
+    this.scene.add(this.ambient, this.sun)
     this.buildings = new BuildingTiles(map, replacementIds)
     this.fills = new GroundFills(map, TERRAIN_SOURCE)
     const before = map.getStyle().layers.find(l => l.type === 'symbol')?.id
@@ -281,6 +286,7 @@ export class LandmarkModels implements CustomLayerInterface {
       // The map supplies a composed projection/view matrix, so Three's own
       // frustum extraction is unsuitable; visibility is determined geographically.
       root.traverse(object => { object.frustumCulled = false })
+      this.metals.push(...metalsIn(root).map(material => ({ material, night: url.endsWith('#night') })))
       const { coverage, ...ground } = groundOf(gltf.scene, gltf.animations)
       const model: Model = { asset, url, root, size: new Box3().setFromObject(root).getSize(new Vector3()), ...ground, base: 0 }
       if (gltf.animations.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -374,6 +380,12 @@ export class LandmarkModels implements CustomLayerInterface {
 
   render(_gl: WebGL2RenderingContext, options: CustomRenderMethodInput) {
     this.camera.projectionMatrix.fromArray(options.defaultProjectionData.mainMatrix).multiply(this.frame)
+    // Stand the camera where the map's eye is (the point its matrix sends to
+    // w = 0), so that metal reflects what lies behind the viewer.
+    const eye = new Vector4(0, 0, 1, 0).applyMatrix4(this.projectionInverse.copy(this.camera.projectionMatrix).invert())
+    this.camera.position.set(eye.x, eye.y, eye.z).divideScalar(eye.w)
+    this.camera.updateMatrixWorld(true)
+    this.camera.projectionMatrix.multiply(this.camera.matrixWorld)
     this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert()
     const now = performance.now()
     const delta = this.lastFrame ? Math.min((now - this.lastFrame) / 1000, 0.1) : 0
@@ -382,18 +394,39 @@ export class LandmarkModels implements CustomLayerInterface {
     for (const model of this.models.values()) {
       if (model.root.visible && model.mixer) { model.mixer.update(delta); animate = true }
     }
+    this.reflectSky()
+    // A night model is lit in its own vertices; only its bare metal takes light, from the night sky alone.
+    const day = [...this.models.values()].some(m => m.root.visible && !m.url.endsWith('#night'))
+    this.ambient.intensity = day ? 1.5 : 0
+    this.sun.intensity = day ? 2.5 : 0
     this.renderer.resetState()
     this.renderer.render(this.scene, this.camera)
     this.renderer.resetState()
     if (animate) this.map.triggerRepaint()
   }
 
+  /** Give newly loaded metal its sky. Only while the layer draws, as making one uses the map's own WebGL context. */
+  private reflectSky() {
+    for (const { material, night } of this.metals.splice(0)) {
+      let sky = this.skies.get(night)
+      if (!sky) {
+        this.renderer.resetState()
+        const source = skyTexture(night), generator = new PMREMGenerator(this.renderer)
+        this.skies.set(night, sky = generator.fromEquirectangular(source).texture)
+        generator.dispose()
+        source.dispose()
+      }
+      material.envMap = sky
+      material.needsUpdate = true
+    }
+  }
+
   private pick = (event: MapMouseEvent) => {
     const canvas = this.map.getCanvas()
     const x = event.point.x / canvas.clientWidth * 2 - 1
     const y = 1 - event.point.y / canvas.clientHeight * 2
-    const near = new Vector3(x, y, -1).applyMatrix4(this.camera.projectionMatrixInverse)
-    const far = new Vector3(x, y, 1).applyMatrix4(this.camera.projectionMatrixInverse)
+    const near = new Vector3(x, y, -1).unproject(this.camera)
+    const far = new Vector3(x, y, 1).unproject(this.camera)
     const ray = new Raycaster(near, far.sub(near).normalize())
     const visible = [...this.models.values()].filter(m => m.root.visible).map(m => m.root)
     const hit = ray.intersectObjects(visible, true)[0]
@@ -428,6 +461,7 @@ export class LandmarkModels implements CustomLayerInterface {
     this.models.forEach(model => this.dispose(model))
     this.buildings.dispose()
     this.fills.remove()
+    this.skies.forEach(sky => sky.dispose())
     this.renderer.dispose()
   }
 }
