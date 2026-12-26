@@ -1,0 +1,59 @@
+{
+  "id": "wsnc-goler-memorial-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "gothic-revival",
+    "brick",
+    "african-american-history"
+  ],
+  "description": "Gothic Revival brick church of 1918-19 on North Patterson Avenue, with unequal corner towers either side of a great pointed window.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Groler Memorial African Methodist Episcopal Zion Church.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Groler_Memorial_African_Methodist_Episcopal_Zion_Church.jpg",
+      "author": "Susan Sharpless Smith",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Goler Memorial African Methodist Episcopal Zion Church, National Register nomination, 1997",
+      "url": "https://files.nc.gov/ncdcr/nr/FY0829.pdf",
+      "author": "Langdon E. Oppermann",
+      "license": "Facts cited"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-goler-memorial-church.glb",
+  "source": "generators/wsnc-goler-memorial-church.ts",
+  "detail": "models/wsnc-goler-memorial-church.detail.glb",
+  "detailZoom": 16
+}
