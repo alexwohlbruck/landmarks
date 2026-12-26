@@ -79,12 +79,11 @@
  * Colours, for six materials: the skirt, roofs and lattice bars share the
  * precast (the skirt is a beige grey by day, and softly lit at night).
  *
- * Doubts: the top tier's PLAN is kept as first approved, 42.8 x 50.6 m with
- * 15.2 m sign faces on the short sides; the orthophotos and the fit show about
- * 46.4 x 52 m and 20.2 m. So the signs on those two faces are drawn at 0.76 of
- * their size, and the skirt's corners are cut back to 26.6 m, because that
- * tier's notches leave them no roof to stand on. The Tryon side's wider lower shaft (OSM, to 124 m) is
- * kept too. Estimated: the doorways' bays, the skirt's courses. Left out:
+ * The top tier's plan (46.2 x 52 m, 20.2 m sign faces on the short sides, one
+ * step at each corner) is solved with the crown from the same five photos and
+ * agrees with the orthophotos; it replaces an earlier 42.8 x 50.6 m estimate.
+ * Doubts: the Tryon side's wider lower shaft (OSM, to 124 m) is
+ * kept as first approved. Estimated: the doorways' bays, the skirt's courses. Left out:
  * mullions, lamps, the skybridge to the garage.
  */
 import { Part, type V3 } from './mesh'
@@ -123,7 +122,8 @@ const ring = (E: Edge[]) => E.map((e) => e.a)
 const LOW_W: Corner = { X: 23.2, Y: 26.85, a: 10.2, x2: 17.3, y2: 24.0, y3: 17.5 }
 // OSM's 124 m part widens the Tryon side and shallows its notches.
 const LOW_E: Corner = { X: 25.8, Y: 26.85, a: 15.4, x2: 24.2, y2: 25.05, y3: 17.5 }
-const UP: Corner = { X: 21.4, Y: 25.3, a: 7.6, x2: 13.8, y2: 20.6, y3: 13.4 }
+// The top tier: solved with the crown from five photos (+- 0.5 m); X is held 0.1 m inside the shaft's.
+const UP: Corner = { X: 23.1, Y: 26.0, a: 10.1, x2: 17.2, y2: 23.3, y3: 17.45 }
 
 const LOW = plan(LOW_E, LOW_W)
 const HIGH = plan(UP, UP)
@@ -200,10 +200,13 @@ function build(detail: boolean) {
     const rows = groups(z0, z1, STOREY, GAP), notch = rows.map(([a, b]) => [a - GAP * 0.28, b + GAP * 0.28] as [number, number])
     for (const e of E) {
       if (e.kind === 'face') {
-        const n = count(e), end = n === 3 && len(e) > 20 ? 5.2 : 2.2, pier = n === 3 && len(e) < 20 ? 1.9 : 2.6
+        const n = count(e), end = n === 3 && len(e) > 25 ? 9.6 : 2.2, pier = n === 3 ? 1.95 : 2.6
         bays(e, n, pier, rows, end)
         bays(e, n, pier, [[q0, q1]], end, end < 5) // a plain loggia on the long sides
-        if (end > 5) for (const s of [0.4, len(e) - 4.2]) for (const [a, b] of [...notch, [q0, q1]] as [number, number][]) panel(win, e.a, e.b, s, s + 3.8, a, b, 0.05)
+        if (end > 5) for (const s of [0.4, len(e) - 7.6]) for (const [a, b] of [...notch, [q0, q1]] as [number, number][]) {
+          panel(win, e.a, e.b, s, s + 7.2, a, b, 0.05)
+          if (detail) for (const m of [2.4, 4.8]) panel(stone, e.a, e.b, s + m - 0.06, s + m + 0.06, a, b, 0.08)
+        }
       } else if (e.kind === 'glass') bays(e, 1, 0, [...notch, [q0, q1]], 0.2)
     }
   }
@@ -301,18 +304,16 @@ function build(detail: boolean) {
   // --- The pyramid on its louvred skirt.
   {
     const H = 13.2, [cx, cy] = C, sq = (h: number): XY[] => [[cx - h, cy - h], [cx + h, cy - h], [cx + h, cy + h], [cx - h, cy + h]]
-    // Four louvred slopes from 34 m square at the roof up to the glass. The
-    // corners are cut to `K`, where the tier's notches leave them no roof.
-    const courses = detail ? 7 : 3, z0 = ROOF - 1.8, K = 13.3, FOOT = 17
-    const skirt = (h: number): XY[] => [[h, -K], [h, K], [K, K], [K, h], [-K, h], [-K, K], [-h, K], [-h, -K], [-K, -K], [-K, -h], [K, -h], [K, -K]].map(([x, y]) => [cx + x, cy + y] as XY)
+    // Four louvred slopes from 34 m square at the roof up to the glass.
+    const courses = detail ? 7 : 3, z0 = ROOF - 1.8, FOOT = 17, HEAD = H + 0.12
     for (let k = 0; k < courses; k++) { // each course steps in from the one below
-      const h = (q: number) => FOOT + ((K + 0.02 - FOOT) * q) / courses, a = z0 + (k * (GLASS - z0)) / courses, b = z0 + ((k + 1) * (GLASS - z0)) / courses
-      walls(stone, skirt(h(k)), a, b, skirt(h(k + 0.6)))
+      const h = (q: number) => FOOT + ((HEAD - FOOT) * q) / courses, a = z0 + (k * (GLASS - z0)) / courses, b = z0 + ((k + 1) * (GLASS - z0)) / courses
+      walls(stone, sq(h(k)), a, b, sq(h(k + 0.6)))
       if (k === courses - 1) continue
-      const r = skirt(h(k + 0.6)), t = skirt(h(k + 1))
-      for (const i of [0, 3, 6, 9]) stone.quad([...r[i], b], [...r[i + 1], b], [...t[i + 1], b], [...t[i], b])
+      const r = sq(h(k + 0.6)), t = sq(h(k + 1))
+      for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; stone.quad([...r[i], b], [...r[j], b], [...t[j], b], [...t[i], b]) }
     }
-    cap(stone, skirt(FOOT + ((K + 0.02 - FOOT) * (courses - 0.4)) / courses), GLASS)
+    cap(stone, sq(FOOT + ((HEAD - FOOT) * (courses - 0.4)) / courses), GLASS)
     const OPEN = 2 / 3 // the glass stops here; the lattice runs on
     const at = (i: number, s: number, d: number, lift: number): V3 => {
       // s along face i's foot from its middle, d in from it, in plan metres
