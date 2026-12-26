@@ -1,0 +1,29 @@
+{
+  "landmark": "nyc-springbanks-arch",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 14.24,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [104343849],
+      "spread": 0.0,
+      "line": [
+        [-73.9581674, 40.7936156, 18.88],
+        [-73.9580858, 40.7935962, 18.84]
+      ]
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [648894329],
+      "spread": 0.0,
+      "line": [
+        [-73.9581369, 40.7936889, 18.43],
+        [-73.9580554, 40.7936694, 18.48]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

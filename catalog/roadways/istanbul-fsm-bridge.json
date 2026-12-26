@@ -1,0 +1,20 @@
+{
+  "landmark": "istanbul-fsm-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 3,
+      "ways": [23235398],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [124696545],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

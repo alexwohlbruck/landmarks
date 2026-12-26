@@ -1,0 +1,20 @@
+{
+  "landmark": "prague-charles-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [4053134],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 3,
+      "ways": [132415117, 1234073376],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

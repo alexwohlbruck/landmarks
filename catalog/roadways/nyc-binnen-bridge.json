@@ -1,0 +1,19 @@
+{
+  "landmark": "nyc-binnen-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 22.39,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [59664787],
+      "spread": 0.02,
+      "line": [
+        [-73.9663175, 40.6617413, 23.84],
+        [-73.9661499, 40.6617401, 23.84]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

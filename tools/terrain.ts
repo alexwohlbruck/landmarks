@@ -259,6 +259,14 @@ export async function placeOnTerrain(prims: ReturnType<typeof readGlb>, place: P
   return { lift, shift, ground, lowest, own, contacts, contactGround, fill, raw, rise, n, bounds: { minX, maxX, minY, maxY, minZ, maxZ } }
 }
 
+/** The terrain height at which the map stands a model's y = 0. */
+export async function standingHeight(prims: ReturnType<typeof readGlb>, place: Place): Promise<number> {
+  return atCoveredZoom(async () => {
+    const { lowest, shift } = await placeOnTerrain(prims, place)
+    return lowest + shift
+  })
+}
+
 /** The ground drawn around a model in a terrain scene: how far past its plan, as a share of its size, and at least this many metres. */
 const SURROUND = 0.35, SURROUND_MIN = 12
 const TERRAIN_COLOUR = [0.37, 0.42, 0.31]

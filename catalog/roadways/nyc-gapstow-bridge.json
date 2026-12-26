@@ -1,0 +1,20 @@
+{
+  "landmark": "nyc-gapstow-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 9.08,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [113049812],
+      "spread": 0.25,
+      "line": [
+        [-73.9739491, 40.7668817, 13.26],
+        [-73.9737909, 40.766943, 13.27],
+        [-73.9737118, 40.7669736, 13.15]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

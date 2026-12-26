@@ -1,0 +1,44 @@
+{
+  "landmark": "berlin-oberbaum-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [4686103],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [4686104],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "rail",
+      "layer": 3,
+      "ways": [155667532],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "rail",
+      "layer": 3,
+      "ways": [155667537],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [288514447, 945642287, 945642285, 945642288],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [1171049219],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

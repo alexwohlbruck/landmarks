@@ -1,0 +1,20 @@
+{
+  "landmark": "phx-soleri-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, AZ_MaricopaPinal_1_2020",
+  "zero": 388.7,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [288249761],
+      "spread": 0.01,
+      "line": [
+        [-111.9266425, 33.5011071, 390.2],
+        [-111.9266473, 33.501279, 390.23],
+        [-111.9266522, 33.5014509, 390.21]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

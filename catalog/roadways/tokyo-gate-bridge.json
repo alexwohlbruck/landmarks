@@ -1,0 +1,26 @@
+{
+  "landmark": "tokyo-gate-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [150870020],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [150870021],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 2,
+      "ways": [650017188],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

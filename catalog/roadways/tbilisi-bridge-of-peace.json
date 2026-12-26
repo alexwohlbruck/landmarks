@@ -1,0 +1,14 @@
+{
+  "landmark": "tbilisi-bridge-of-peace",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [125589004, 784030759],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "landmark": "nyc-glade-arch",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 19.24,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [426324897],
+      "spread": 0.02,
+      "line": [
+        [-73.9658094, 40.7765089, 21.86],
+        [-73.9655801, 40.7765183, 21.88],
+        [-73.9654655, 40.776523, 21.87]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}
