@@ -185,6 +185,20 @@ ground, tinted by its own colour.
   city's lights along its horizon. Metal that is floodlit in reality takes
   `floodlight` as stone does.
 
+## Reflections in glass
+
+By day, every material named `window*` or `glass*` reflects a sky with soft
+clouds over a dark skyline. The renderers draw it (`src/glass-reflection.ts`);
+nothing goes in the model, so there is nothing to add to a generator.
+
+- **Give the glass its own colour**, as the photos show it: about two fifths
+  of what is seen face on is reflection, and the rest is that colour, a
+  little deeper. Don't paint sky or streaks into it.
+- **Name only glass `window` or `glass`.** A blank panel or a dark recess
+  with that name would mirror the sky too.
+- **Large panes show it best.** Mullions and spandrels in front of one sheet
+  of glass keep the reflection running across the whole front.
+
 ## Colour
 
 - **Start from the shared palette** in `generators/palette.ts`, the

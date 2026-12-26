@@ -16,6 +16,7 @@ every tool in `tools/`, see [`workflow.md`](workflow.md).
 | `docs/` | This reference, the batch workflow, evidence rules and the agent briefs |
 | `tools/` | Renderers for looking at models without a browser, evidence fetchers (lidar, OSM, photos), and the merge script |
 | `src/` | The release build: validation, placement baking, the published format |
+| `src/glass-reflection.ts`, `web/glass.ts` | What windows and glazing reflect by day, in every renderer |
 | `src/metal-sky.ts`, `web/metal.ts` | The sky and ground that bare metal reflects, in every renderer |
 | `test/` | Tests for the build and the catalog |
 | `web/app.ts`, `index.html`, `style.css` | Collection browser and model inspector |
@@ -293,6 +294,16 @@ all use it. Floodlit metal (`_FLOODLIGHT`) keeps its flat night colour in the
 Validation refuses a metallic or roughness factor outside 0 to 1, and
 `bun tools/glb-stats.ts` prints both for each metal material. See "Bare
 metal" in `STYLE.md` for when to use it.
+
+### Glass
+
+Glazing needs no field either: by day the renderers here make every
+`window*` and `glass*` material reflect the surroundings in
+`src/glass-reflection.ts`. They stand at a finite distance, so a flat front
+reflects something different from pane to pane. The same function is there as
+GLSL (`GLASS_GLSL`) for a map to use. It works in the model's own metres and
+needs only the position, the normal and the eye, no texture. A reader that
+leaves it out draws the glass in its plain colour.
 
 ### Bridges
 
