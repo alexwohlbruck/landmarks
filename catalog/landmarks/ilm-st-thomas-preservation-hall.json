@@ -1,0 +1,14 @@
+{
+  "id": "ilm-st-thomas-preservation-hall",
+  "name": "St. Thomas Preservation Hall",
+  "model": "ilm-st-thomas-preservation-hall",
+  "place": "wilmington-area",
+  "lng": -77.946611,
+  "lat": 34.2341062,
+  "bearing": 354.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/974386855"
+  ]
+}
