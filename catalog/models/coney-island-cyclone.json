@@ -1,6 +1,8 @@
 {
   "id": "coney-island-cyclone",
   "file": "models/coney-island-cyclone.glb",
+  "detail": "models/coney-island-cyclone.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/coney-island-cyclone.ts",
@@ -19,8 +21,120 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Cyclone Roller Coaster",
+      "url": "https://commons.wikimedia.org/wiki/File:Cyclone_Roller_Coaster.jpg",
+      "author": "Uri Baruchin",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Coney Island (3547651076)",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_(3547651076).jpg",
+      "author": "dave_7",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cyclone Roller Coaster (Coney Island, New York) 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Cyclone_Roller_Coaster_(Coney_Island,_New_York)_001.jpg",
+      "author": "Leonard J. DeFrancisci",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Coney Island Cyclone Roller Coaster",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Cyclone_Roller_Coaster.jpg",
+      "author": "Derick.k.chan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn Jul 2019 89",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_89.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn Jul 2019 100",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_100.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Cyclone Rollercoaster 001",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cyclone_Rollercoaster_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Cyclone Rollercoaster 006",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Cyclone_Rollercoaster_006.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "West Eighth Street NY Aquarium View 028",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Eighth_Street_NY_Aquarium_View_028.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Cyclone - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cyclone_-_panoramio_(1).jpg",
+      "author": "TomasEE",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Coney Island Amusement Area",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Amusement_Area.jpg",
+      "author": "Bogframe",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Cyclone New York September 2016 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Cyclone_New_York_September_2016_001.jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Cyclone New York September 2016 002",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Cyclone_New_York_September_2016_002.jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island Cyclone New York September 2016 003",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Cyclone_New_York_September_2016_003.jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2014)",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "author": "USGS",
+      "license": "Public domain"
+    },
+    {
+      "title": "NYS orthoimagery, 2012 to 2024",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms",
+      "author": "New York State ITS Geospatial Services"
+    },
+    {
+      "title": "Coney Island Cyclone (RCDB 222)",
+      "url": "https://rcdb.com/222.htm"
+    },
+    {
+      "title": "Coney Island Cyclone",
+      "url": "https://en.wikipedia.org/wiki/Coney_Island_Cyclone",
+      "author": "Wikipedia"
+    }
+  ]
 }
