@@ -1,0 +1,101 @@
+{
+  "id": "wsnc-salem-town-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "fire-station",
+    "historic",
+    "tower",
+    "brick"
+  ],
+  "description": "Salem's last town hall, built in 1912 before the town joined Winston, with the Rough & Ready Fire Company's engine doors beside its corner tower. Designed by Willard C. Northup.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Old Salem Town Hall, Old Salem, Winston-Salem, NC (49031258462).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49031258462).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem Town Hall, Old Salem, Winston-Salem, NC (49031040476).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49031040476).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem Town Hall, Old Salem, Winston-Salem, NC (49031040866).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49031040866).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem Town Hall, Old Salem, Winston-Salem, NC (49030535628).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49030535628).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem Town Hall, Old Salem, Winston-Salem, NC (49031041586).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49031041586).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem Town Hall, Old Salem, Winston-Salem, NC (49030536463).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49030536463).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem Town Hall, Old Salem, Winston-Salem, NC (49031257387).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49031257387).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem Town Hall, Old Salem, Winston-Salem, NC (49031038676).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49031038676).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Historical Marker, Old Salem Town Hall, Old Salem, Winston-Salem, NC (49031039531).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Historical_Marker,_Old_Salem_Town_Hall,_Old_Salem,_Winston-Salem,_NC_(49031039531).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-salem-town-hall.glb",
+  "source": "generators/wsnc-salem-town-hall.ts",
+  "detail": "models/wsnc-salem-town-hall.detail.glb",
+  "detailZoom": 16
+}
