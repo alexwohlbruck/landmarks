@@ -1,0 +1,14 @@
+{
+  "id": "avl-central-methodist-church",
+  "name": "Central United Methodist Church",
+  "model": "avl-central-methodist-church",
+  "place": "asheville-area",
+  "lng": -82.5536578,
+  "lat": 35.5935515,
+  "bearing": 348.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/490236788"
+  ]
+}
