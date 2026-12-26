@@ -10,9 +10,13 @@
  * The origin is the tower's axis, the centre of the OSM outline way/556435241
  * (a 30 m circle), 13.409421 52.520820; y = 0 is the floor of the sunken
  * court the shaft's foot stands in, the lowest ground under the footprint.
- * Mapterhorn terrain (tools/terrain.ts grid) shows that court about 2.5 m
- * below the park and the street around it, so the pavilion is built from
- * G = 2.5 m and its walls run down to y = 0, into the ground.
+ * Mapterhorn terrain (tools/terrain.ts grid, 8 m steps, checked again in
+ * 2026) reads 0 to 1.2 m round the shaft's foot against 2.2 to 2.6 m on the
+ * plaza and the streets round the pavilion: a court about 2.3 m deep, as the
+ * photos from above show it. So the pavilion is built from G = 2.5 m and its
+ * walls run down to y = 0, into the ground. The south-west entrance court
+ * between the two falling fans rises in steps to the terrace (3 to 5 m in
+ * the terrain); the walls facing it are plain glass with no slab band.
  *
  * Published (German Wikipedia, "Berliner Fernsehturm", and the facts it cites):
  * - 368 m to the antenna tip (since the 1997 new antenna top, from 327 m).
@@ -54,23 +58,42 @@
  * - "Fernsehturm Berlin 01.jpg" (H. Zell, from below): the pyramids'
  *   pattern above and below the window band, the rings under the sphere.
  * Pavilion heights from OSM (wings 8 and 10 m; the tips: 8 m roof edge
- * rising to 12 m, and fans falling to the ground), over G.
+ * rising to 12 m, and fans falling to the ground), over G. The south sail
+ * was checked against "Berlin fernsehturm pavillon.jpg" with renders from
+ * the photo's spot (on the line from the sail's west corner through its
+ * tip, about 26 m out, eye 1.6 m over the plaza, its left edge then upright
+ * as in the photo): there the model's tip already stands a little higher
+ * against the eave than the photo's (2.5 against 2.2 eave heights), so the
+ * 12 m stays; the photo's steep look is perspective.
+ * The pavilion's facade, from that photo and "Fernsehturm-Berlin-2015.jpg":
+ * a ground floor glazed behind white columns on the roof line, a white
+ * terrace band at the first floor (3.4-4.6 m), upper glazing set back under
+ * the roof, a white fascia that runs straight and level along the eave
+ * (the street photos show no teeth above it, so the folds' ridges reach the
+ * eave and their valleys dip 1.2 m behind the fascia); the folded roofs grey (the 2013 view from the
+ * Park Inn and the aerials), the fans, sails, walkways and the entrance
+ * block's flat roofs white.
  *
- * Estimated: the pyramids are drawn larger than real (32 round by 10 rows
- * above the windows, 7 below) so they read at map scale; the window
- * mullions every 11.25 degrees; the Turmkorb drawn as a dark drum with
- * floor rings and 16 posts (the real one is an open frame round the
- * equipment); the fold pitch (4.5 m) and depth (1 m) of the pavilion roofs,
- * from the architectural model photo and the 2002 photo of a fan; the fans'
- * five folds; the inner block way/231808734 is drawn flat at 8 m; the glass
- * walls run full height (the real ground floor is partly recessed behind
- * columns); the walkways way/217537050/051 at 6 m.
- * Left out: the portholes up the shaft, the window-cleaning gantry, the
- * antenna's dishes and ladders, the pavilion's stairs, terraces and railings.
+ * Estimated: the pyramids are drawn larger than real (40 round by 13 rows
+ * above the windows and 8 below in the detail model, 20 by 8 and 5 in the
+ * low one) so they read at map scale; the window mullions every 4.5 degrees
+ * (18 in the low model); the Turmkorb drawn as a grey drum with floor rings
+ * and 16 posts (the real one is an open frame round the equipment); the
+ * roof folds' pitch (4.5 m, 6 m in the low model) and depth (1.2 m),
+ * from the architectural model photo and the aerials; the fans' and sails'
+ * six folds, 1.6 and 1.2 m deep, and their 0.45 m thickness; the recess of
+ * the ground floor (1.8 m) and of the upper glazing (1.1 m); the column
+ * spacing (about 7 m); the inner block way/231808734 drawn flat at 8 m; the
+ * walkways way/217537050/051 at 6 m; the shaft's small round windows (three
+ * lines, one every 17 m, 1.1 m across, in the detail model, grey, since
+ * they are not lit at night).
+ * Left out: the window-cleaning gantry, the antenna's dishes and ladders, the
+ * red dots on the terrace band, the stairs' treads, the court's paving.
  *
  * Night: the shaft and the underside of the sphere are floodlit white
  * (`_FLOODLIGHT`), the window band is `window` and glows; the antenna's red
- * obstruction lights are left out.
+ * obstruction lights are left out (no seventh material); the pavilion's
+ * glazing is `window` and glows, its white concrete stays unlit.
  *
  * Photos (evidence, Wikimedia Commons):
  * - "Berliner Fernsehturm June 2023 01.jpg", ArildV, CC BY-SA 4.0 (from the west, whole tower)
@@ -93,8 +116,18 @@
  *   https://commons.wikimedia.org/wiki/File:Am_Fernsehturm_-_panoramio.jpg
  * - "Berliner Fernsehturm at night 1.JPG", Pudelek (Marcin Szala), CC BY-SA 3.0 (night)
  *   https://commons.wikimedia.org/wiki/File:Berliner_Fernsehturm_at_night_1.JPG
- * - "Fernsehturm-Berlin-2015.jpg", Tuxyso, CC BY-SA 3.0
+ * - "Fernsehturm-Berlin-2015.jpg", Tuxyso, CC BY-SA 3.0 (the south-west entrance and its fans)
  *   https://commons.wikimedia.org/wiki/File:Fernsehturm-Berlin-2015.jpg
+ * - "Berlin fernsehturm pavillon.jpg", Dieter Brügmann, CC BY-SA 3.0 (the south sail, the facade)
+ *   https://commons.wikimedia.org/wiki/File:Berlin_fernsehturm_pavillon.jpg
+ * - "Fernsehturm und Pavillon Berlin.jpg", Conbrio, CC BY-SA 3.0 (a sail, the shaft's windows)
+ *   https://commons.wikimedia.org/wiki/File:Fernsehturm_und_Pavillon_Berlin.jpg
+ * - "FernsehturmBerlinLuftbild.jpg", Benjamin Janecke (Rectifier99), CC BY-SA 3.0 (aerial, the roofs' colours)
+ *   https://commons.wikimedia.org/wiki/File:FernsehturmBerlinLuftbild.jpg
+ * - "Luftbild Fernsehturm Berlin 2019.jpg", PolizeiBerlin, CC BY-SA 4.0 (aerial)
+ *   https://commons.wikimedia.org/wiki/File:Luftbild_Fernsehturm_Berlin_2019.jpg
+ * - "Luftbild Berlin-Mitte 01.jpg", Olaf Tausch, CC BY 3.0 (the whole tower from far, its colours)
+ *   https://commons.wikimedia.org/wiki/File:Luftbild_Berlin-Mitte_01.jpg
  * Look-only: none.
  */
 import { Part, cross, sub, type V3 } from './mesh'
@@ -228,8 +261,8 @@ async function build(low: boolean) {
   const steel = new Part()    // the sphere's stainless pyramids, galleries' undersides
   const win = new Part()      // the sphere's window band, the pavilion's glazing
   const red = new Part()      // the antenna's red bands
-  const white = new Part()    // antenna's white bands, galleries, the pavilion's white concrete roofs
-  const dark = new Part()     // the Turmkorb's frame and equipment, flat pavilion roofs
+  const white = new Part()    // antenna's white bands, galleries, the pavilion's white concrete (fascias, fans, sails, flat roofs)
+  const dark = new Part()     // the Turmkorb's equipment drum, the pavilion's grey roofs
 
   // ── Shaft: the foot's hyperbolic frustum, then a straight taper 16 → 9 m ──
   const K = low ? 20 : 40
@@ -243,6 +276,22 @@ async function build(low: boolean) {
     lathe([[r, z - 0.35], [r + 1.6, z - 0.35], [r + 1.6, z + 0.35], [r, z + 0.35]], (b) => (b === 1 ? white : concrete), K, 10)
   }
   lathe([[shaftR(188), 188], [shaftR(198), 198]], () => concrete, K, 30)
+  if (!low) {
+    // The shaft's small round windows (stairs and lift shafts), in three
+    // lines up the shaft, as the photos from the foot show them
+    // ("Fernsehturm-Berlin-2015.jpg", the 2002 view up the shaft). Their
+    // spacing is estimated; each is a flush octagon on its shaft facet.
+    for (let line = 0; line < 3; line++) {
+      const s = 3 + line * Math.round(K / 3), a = ((s + 0.5) / K) * TAU
+      const d: V3 = [Math.cos(a), Math.sin(a), 0], e: V3 = [-Math.sin(a), Math.cos(a), 0]
+      for (let z = 30 + line * 6; z < 180; z += 17) {
+        const r = shaftR(z) * Math.cos(Math.PI / K) + 0.04, rad = 0.55
+        const c: V3 = [d[0] * r, d[1] * r, z]
+        const pt = (k: number): V3 => add(c, add(mul(e, rad * Math.cos((k / 8) * TAU)), [0, 0, rad * Math.sin((k / 8) * TAU)]))
+        for (let k = 0; k < 8; k++) flatTri(dark, c, pt(k), pt(k + 1), d)
+      }
+    }
+  }
 
   // ── The sphere: centre 211 m, radius 16 ──
   const ZC = 211, R = 16, NA = low ? 20 : 40
@@ -287,8 +336,8 @@ async function build(low: boolean) {
       flat(steel, [sp(la, o0, R - 0.25), sp(la, o0 + g, R - 0.25), sp(lb, o0 + g, R - 0.25), sp(lb, o0, R - 0.25)], N(o0))
       flat(steel, [sp(la, o1 - g, R - 0.25), sp(la, o1, R - 0.25), sp(lb, o1, R - 0.25), sp(lb, o1 - g, R - 0.25)], N(o1))
       face(win, [sp(la, o0 + g, R - 0.4), sp(la, o1 - g, R - 0.4), sp(lb, o1 - g, R - 0.4), sp(lb, o0 + g, R - 0.4)], [N(o0 + g), N(o1 - g), N(o1 - g), N(o0 + g)])
-      // The posts' sides, so the panes read as set in.
-      flat(steel, [sp(la, o0 + g, R - 0.4), sp(lb, o0 + g, R - 0.4), sp(lb, o0 + g, R - 0.25), sp(la, o0 + g, R - 0.25)], [-Math.sin(o0 + g), Math.cos(o0 + g), 0])
+      // The posts' sides, so the panes read as set in (detail only).
+      if (!low) flat(steel, [sp(la, o0 + g, R - 0.4), sp(lb, o0 + g, R - 0.4), sp(lb, o0 + g, R - 0.25), sp(la, o0 + g, R - 0.25)], [-Math.sin(o0 + g), Math.cos(o0 + g), 0])
     }
   }
   // Collars where the sphere meets the shaft below and the Turmkorb above.
@@ -305,10 +354,11 @@ async function build(low: boolean) {
   for (let i = 0; i < NP; i++) {
     const a = ((i + 0.5) / NP) * TAU, d: V3 = [Math.cos(a), Math.sin(a), 0], e: V3 = [-Math.sin(a), Math.cos(a), 0]
     const P = (u: number, v: number, z: number): V3 => [d[0] * u + e[0] * v, d[1] * u + e[1] * v, z]
-    const z0 = TK0 + 1.4, z1 = TK1, w = 0.22
-    flat(steel, [P(7.3, -w, z0), P(7.3, w, z0), P(7.3, w, z1), P(7.3, -w, z1)], d)
-    flat(steel, [P(6.4, w, z0), P(6.4, w, z1), P(7.3, w, z1), P(7.3, w, z0)], e)
-    flat(steel, [P(6.4, -w, z0), P(7.3, -w, z0), P(7.3, -w, z1), P(6.4, -w, z1)], mul(e, -1))
+    // In the low model the rings' facets come within 1 cm of 7.3 m, so the posts sit just inside them.
+    const z0 = TK0 + 1.4, z1 = TK1, w = 0.22, PO = low ? 7.15 : 7.3
+    flat(steel, [P(PO, -w, z0), P(PO, w, z0), P(PO, w, z1), P(PO, -w, z1)], d)
+    flat(steel, [P(6.4, w, z0), P(6.4, w, z1), P(PO, w, z1), P(PO, w, z0)], e)
+    flat(steel, [P(6.4, -w, z0), P(PO, -w, z0), P(PO, -w, z1), P(6.4, -w, z1)], mul(e, -1))
   }
   // The 16 m plate, with a bevelled rim.
   lathe([[6.4, TK1], [7.7, TK1], [8.0, TK1 + 0.4], [8.0, 249.4], [7.7, 250], [2.9, 250]], (b) => (b === 0 ? steel : concrete), K, 30)
@@ -321,7 +371,7 @@ async function build(low: boolean) {
   // Radius: the base drum 2.7 m, the carrier 2.0 → 1.6 m to the 1997 top at
   // 327 m, which is 1.0 → 0.8 m.
   const antR = (z: number) => (z < 256.8 ? 2.7 - (z - 250) * 0.06 : z < 326.6 ? 2.0 - ((z - 256.8) * 0.4) / 69.8 : 1.0 - ((z - 326.6) * 0.2) / 41.4)
-  const AK = low ? 10 : 20
+  const AK = low ? 8 : 20
   for (let i = BANDS.length - 1; i > 0; i--) {
     const z0 = hOf(BANDS[i][0]), z1 = hOf(BANDS[i - 1][0]), col = BANDS[i - 1][1]
     const zs = [z0, ...[256.8, 326.6].filter((z) => z > z0 && z < z1), z1]
@@ -338,63 +388,56 @@ async function build(low: boolean) {
     lathe([[antR(z), z - 0.3], [r, z - 0.3], [r, z + 0.5], [antR(z), z + 0.5]], (b) => (b === 0 ? steel : white), AK, 10)
   }
 
-  if (process.env.DEBUG) console.log("trim before pavilion", white.triangles)
   // ── The pavilion ("Umbauung"), from OSM about the anchor, on ground G ──
+  // Each wing: a recessed, glazed ground floor behind the line of the roof
+  // (white columns on that line in the detail model), a white slab band at
+  // the first floor (the terrace parapet with its red dots, here plain), the
+  // upper glazing set back under the roof, and a straight white fascia with
+  // the grey folded roof dipping behind it ("Berlin fernsehturm pavillon.jpg";
+  // the 2013 view from the Park Inn shows the folded roofs grey and the fans
+  // white).
   const G = 2.5
-  /** Fold height along a wing: a triangle wave of `pitch` across `dir`. */
-  type Wing = { ring: XY[]; h: number; dir?: XY; pitch?: number; depth?: number; roof?: Part }
-  function wing({ ring, h, dir, pitch = low ? 6 : 4.5, depth = 1.6, roof = white }: Wing) {
-    ring = ccw(ring)
-    const zTop = G + h
-    const sOf = (p: XY) => (dir ? p[0] * dir[0] + p[1] * dir[1] : 0)
-    const zOf = (p: XY) => {
-      if (!dir) return zTop
-      const t = sOf(p) / pitch, f = t - Math.floor(t)
-      return zTop + depth * (1 - Math.abs(2 * f - 1))
-    }
-    // Break points along the fold direction: every half pitch.
-    const cuts = (s0: number, s1: number) => {
-      if (!dir) return []
-      const out: number[] = [], st = pitch / 2
-      for (let k = Math.ceil(Math.min(s0, s1) / st); k * st < Math.max(s0, s1); k++) out.push(k * st)
-      return out
-    }
-    // Walls: glass from the ground to 1.3 m under the eave, a white fascia
-    // above following the folds.
-    for (let i = 0; i < ring.length; i++) {
-      const a = ring[i], b = ring[(i + 1) % ring.length]
-      const sa = sOf(a), sb = sOf(b)
-      const ts = [0, ...cuts(sa, sb).map((s) => (s - sa) / (sb - sa)).filter((t) => t > 1e-4 && t < 1 - 1e-4).sort((x, y) => x - y), 1]
-      const P = (t: number): XY => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
-      const zf = zTop - 1.3
-      win.quad([a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], zf], [a[0], a[1], zf])
-      for (let k = 0; k < ts.length - 1; k++) {
-        const p = P(ts[k]), q = P(ts[k + 1])
-        white.quad([p[0], p[1], zf], [q[0], q[1], zf], [q[0], q[1], zOf(q)], [p[0], p[1], zOf(p)])
-      }
-    }
-    // Roof: triangulate the plan, then cut each triangle along the folds.
-    const tmp = new Part()
-    capPoly(tmp, ring, 0, true)
-    for (let i = 0; i < tmp.pos.length; i += 9) {
-      // Parts are stored in glTF order (x, z, -y); back to plan.
-      let tri: XY[] = [0, 3, 6].map((o) => [tmp.pos[i + o], -tmp.pos[i + o + 2]] as XY)
-      const ss = tri.map(sOf)
-      const cs = cuts(Math.min(...ss), Math.max(...ss))
-      const bounds = [-Infinity, ...cs, Infinity]
-      for (let k = 0; k < bounds.length - 1; k++) {
-        let poly = tri
-        poly = clip(poly, (p) => sOf(p) - bounds[k])
-        poly = clip(poly, (p) => bounds[k + 1] - sOf(p))
-        if (poly.length < 3) continue
-        for (let j = 1; j < poly.length - 1; j++) {
-          const A: V3 = [poly[0][0], poly[0][1], zOf(poly[0])], B: V3 = [poly[j][0], poly[j][1], zOf(poly[j])], C: V3 = [poly[j + 1][0], poly[j + 1][1], zOf(poly[j + 1])]
-          flatTri(roof, A, B, C, [0, 0, 1])
-        }
-      }
-    }
+  type Wing = { ring: XY[]; h: number; dir?: XY; facade?: boolean }
+  const axis = (a: XY, b: XY): XY => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1])
+    return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
   }
-  /** Keep the part of a convex polygon where f >= 0. */
+  const wings: Wing[] = [
+    // West wing (way/217537047's west arm), folds across its length.
+    { ring: [[-66.0, -16.3], [-70.6, 15.9], [-73.2, 35.0], [-60.2, 45.2], [-44.3, 39.0], [-42.8, 22.9], [-41.8, 15.3], [-43.0, -23.4], [-44.8, -24.8]], h: 8, dir: axis([-66.0, -16.3], [-73.2, 35.0]), facade: true },
+    // South wing (its south arm).
+    { ring: [[-32.4, -57.5], [-35.1, -37.0], [-33.0, -35.4], [-27.4, -30.9], [3.9, -43.7], [7.7, -45.2], [10.4, -46.3], [27.5, -53.1], [29.6, -68.9], [14.8, -80.8], [6.6, -77.3], [-1.6, -73.8], [-2.3, -69.4], [-14.1, -64.8]], h: 8, dir: axis([-32.4, -57.5], [27.5, -53.1]), facade: true },
+    // The block between them (way/231808734), the glazed south-west entrance hall, flat.
+    { ring: [[3.9, -43.7], [-27.4, -30.9], [-33.0, -35.4], [-41.8, -32.3], [-43.0, -23.4], [-41.8, 15.3], [-35.3, 12.3], [-29.1, 9.3], [-25.3, -19.5], [2.2, -30.1], [3.1, -36.4]], h: 8 },
+    // North-east wing: the 10 m hall (way/217537046) and its two 8 m arms.
+    { ring: [[18.4, 44.1], [21.2, 27.6], [22.1, 21.9], [22.5, 18.7], [25.9, 17.3], [31.8, 14.7], [47.1, 7.7], [43.7, 30.9], [43.9, 34.0], [40.8, 34.7]], h: 10, dir: axis([18.4, 44.1], [40.8, 34.7]), facade: true },
+    { ring: [[-1.2, 38.3], [13.4, 49.7], [21.5, 46.4], [37.5, 38.7], [40.8, 34.7], [27.5, 24.6], [21.2, 27.6], [4.6, 35.4]], h: 8, dir: axis([-1.2, 38.3], [37.5, 38.7]), facade: true },
+    { ring: [[30.5, 20.8], [31.8, 14.7], [35.9, -4.9], [37.0, -10.3], [51.7, 0.9], [50.1, 10.0], [47.0, 27.7], [43.7, 30.9]], h: 8, dir: axis([37.0, -10.3], [47.0, 27.7]), facade: true },
+    // Walkways round the court (way/217537050, way/217537051), flat.
+    { ring: [[35.9, -4.9], [37.0, -10.3], [3.1, -36.4], [2.2, -30.1]], h: 6 },
+    { ring: [[-35.3, 12.3], [-1.2, 38.3], [4.6, 35.4], [-7.2, 26.2], [-29.1, 9.3]], h: 6 },
+  ].map((w) => ({ ...w, ring: ccw(w.ring as XY[]) }))
+  // The glass bridge from the north-east hall to the tower's foot, 7-10 m (way/217537052).
+  const bridge = ccw([[8.8, 12.2], [5.4, 9.0], [9.0, 5.6], [13.0, 7.8], [25.9, 17.3], [22.5, 18.7], [22.1, 21.9], [14.1, 15.8]])
+  const insideRing = (q: XY, ring: XY[]) => {
+    let c = false
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j]
+      if ((yi > q[1]) !== (yj > q[1]) && q[0] < ((xj - xi) * (q[1] - yi)) / (yj - yi) + xi) c = !c
+    }
+    return c
+  }
+  /** The ring moved inward by d (mitred corners). */
+  const insetRing = (ring: XY[], d: number): XY[] =>
+    ring.map((p, i) => {
+      const a = ring[(i - 1 + ring.length) % ring.length], b = ring[(i + 1) % ring.length]
+      const n1 = axis(a, p), n2 = axis(p, b)
+      // Inward normals of a counter-clockwise ring: the left-hand side.
+      const l1: XY = [-n1[1], n1[0]], l2: XY = [-n2[1], n2[0]]
+      const k = d / (1 + l1[0] * l2[0] + l1[1] * l2[1])
+      return [p[0] + (l1[0] + l2[0]) * k, p[1] + (l1[1] + l2[1]) * k]
+    })
+  /** Keep the part of a polygon where f >= 0 (Sutherland-Hodgman). */
   function clip(poly: XY[], f: (p: XY) => number): XY[] {
     const out: XY[] = []
     for (let i = 0; i < poly.length; i++) {
@@ -407,62 +450,194 @@ async function build(low: boolean) {
     }
     return out
   }
-  const axis = (a: XY, b: XY): XY => {
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1])
-    return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
-  }
-  // West wing (way/217537047's west arm), folds across its length.
-  wing({ ring: [[-66.0, -16.3], [-70.6, 15.9], [-73.2, 35.0], [-60.2, 45.2], [-44.3, 39.0], [-42.8, 22.9], [-41.8, 15.3], [-43.0, -23.4], [-44.8, -24.8]], h: 8, dir: axis([-66.0, -16.3], [-73.2, 35.0]) })
-  // South wing (its south arm).
-  wing({ ring: [[-32.4, -57.5], [-35.1, -37.0], [-33.0, -35.4], [-27.4, -30.9], [3.9, -43.7], [7.7, -45.2], [10.4, -46.3], [27.5, -53.1], [29.6, -68.9], [14.8, -80.8], [6.6, -77.3], [-1.6, -73.8], [-2.3, -69.4], [-14.1, -64.8]], h: 8, dir: axis([-32.4, -57.5], [27.5, -53.1]) })
-  // The block between them (way/231808734), flat.
-  wing({ ring: [[3.9, -43.7], [-27.4, -30.9], [-33.0, -35.4], [-41.8, -32.3], [-43.0, -23.4], [-41.8, 15.3], [-35.3, 12.3], [-29.1, 9.3], [-25.3, -19.5], [2.2, -30.1], [3.1, -36.4]], h: 8, roof: concrete })
-  // North-east wing: the 10 m hall (way/217537046) and its two 8 m arms.
-  wing({ ring: [[18.4, 44.1], [21.2, 27.6], [22.1, 21.9], [22.5, 18.7], [25.9, 17.3], [31.8, 14.7], [47.1, 7.7], [43.7, 30.9], [43.9, 34.0], [40.8, 34.7]], h: 10, dir: axis([18.4, 44.1], [40.8, 34.7]) })
-  wing({ ring: [[-1.2, 38.3], [13.4, 49.7], [21.5, 46.4], [37.5, 38.7], [40.8, 34.7], [27.5, 24.6], [21.2, 27.6], [4.6, 35.4]], h: 8, dir: axis([-1.2, 38.3], [37.5, 38.7]) })
-  wing({ ring: [[30.5, 20.8], [31.8, 14.7], [35.9, -4.9], [37.0, -10.3], [51.7, 0.9], [50.1, 10.0], [47.0, 27.7], [43.7, 30.9]], h: 8, dir: axis([37.0, -10.3], [47.0, 27.7]) })
-  // Walkways round the court (way/217537050, way/217537051), flat.
-  wing({ ring: [[35.9, -4.9], [37.0, -10.3], [3.1, -36.4], [2.2, -30.1]], h: 6, roof: concrete })
-  wing({ ring: [[-35.3, 12.3], [-1.2, 38.3], [4.6, 35.4], [-7.2, 26.2], [-29.1, 9.3]], h: 6, roof: concrete })
-  // The glass bridge from the north-east hall to the tower's foot, 7-10 m (way/217537052).
-  {
-    const ring = ccw([[8.8, 12.2], [5.4, 9.0], [9.0, 5.6], [13.0, 7.8], [25.9, 17.3], [22.5, 18.7], [22.1, 21.9], [14.1, 15.8]])
+  const V = (p: XY, z: number): V3 => [p[0], p[1], z]
+  /** A vertical quad from p to q between heights z0 and z1, facing n. */
+  const wall = (part: Part, p: XY, q: XY, z0: number, z1: number, n: XY) => flat(part, [V(p, z0), V(q, z0), V(q, z1), V(p, z1)], [n[0], n[1], 0])
+  const pitch = low ? 6 : 4.5, depth = 1.2
+  const courtCorners: XY[] = [[-44.8, -24.8], [-43.0, -23.4], [-66.0, -16.3], [-35.1, -37.0], [-33.0, -35.4], [-32.4, -57.5]]
+  const court = (p: XY) => courtCorners.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.05)
+  const Z1 = G + 3.4, Z2 = G + 4.6 // the first-floor slab band
+  for (const w of wings) {
+    const { ring, dir } = w, zTop = G + w.h, zf = zTop - 1.5
+    const sOf = (p: XY) => (dir ? p[0] * dir[0] + p[1] * dir[1] : 0)
+    const zOf = (p: XY) => {
+      if (!dir) return zTop
+      const t = sOf(p) / pitch, f = t - Math.floor(t)
+      // Ridges at the eave's height, valleys below it, behind the fascia.
+      return zTop - depth * Math.abs(2 * f - 1)
+    }
+    const cuts = (s0: number, s1: number) => {
+      if (!dir) return []
+      const out: number[] = [], st = pitch / 2
+      for (let k = Math.ceil(Math.min(s0, s1) / st); k * st < Math.max(s0, s1); k++) out.push(k * st)
+      return out
+    }
+    const inA = insetRing(ring, 1.8), inB = insetRing(ring, 1.1)
     for (let i = 0; i < ring.length; i++) {
-      const a = ring[i], b = ring[(i + 1) % ring.length]
-      win.quad([a[0], a[1], G + 7], [b[0], b[1], G + 7], [b[0], b[1], G + 9.4], [a[0], a[1], G + 9.4])
-      white.quad([a[0], a[1], G + 9.4], [b[0], b[1], G + 9.4], [b[0], b[1], G + 10], [a[0], a[1], G + 10])
+      const j = (i + 1) % ring.length, a = ring[i], b = ring[j]
+      const t = axis(a, b), n: XY = [t[1], -t[0]] // outward
+      const probe: XY = [(a[0] + b[0]) / 2 + n[0] * 0.6, (a[1] + b[1]) / 2 + n[1] * 0.6]
+      const next = wings.find((o) => o !== w && insideRing(probe, o.ring))
+      const zLow = next ? G + next.h : insideRing(probe, bridge) ? G + 10 : -1
+      // The fascia: a straight white band to the eave, as the street photos
+      // show it; the folds dip behind it (and a plain inner face, so the
+      // roof's valleys do not look through it from above).
+      const P = (u: number): XY => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]
+      const fz = zLow >= 0 ? Math.max(zf, zLow) : zf
+      if (zTop > fz + 0.01) {
+        wall(white, a, b, fz, zTop, n)
+        if (dir) wall(white, b, a, Math.max(fz, zTop - depth - 0.05), zTop, [-n[0], -n[1]])
+      }
+      if (zLow >= 0) {
+        // Against another wing: close the recesses behind the shared wall.
+        if (w.facade) {
+          wall(win, inA[i], inA[j], 0, Z2, n)
+          wall(win, inB[i], inB[j], Z1, zf, n)
+        }
+        continue
+      }
+      // The south-west entrance court between the two falling fans rises in
+      // steps to a terrace at about the first floor (Mapterhorn reads it 3 to
+      // 5 m over the plaza; "Fernsehturm-Berlin-2015.jpg"), so the walls
+      // facing it are plain glass down into it, with no slab band to bury.
+      if (!w.facade || (court(a) && court(b))) {
+        wall(win, a, b, 0, zf, n)
+        continue
+      }
+      wall(win, inA[i], inA[j], 0, Z1, n)
+      flat(white, [V(a, Z1), V(b, Z1), V(inA[j], Z1), V(inA[i], Z1)], [0, 0, -1])
+      wall(white, a, b, Z1, Z2, n)
+      flat(white, [V(a, Z2), V(b, Z2), V(inB[j], Z2), V(inB[i], Z2)], [0, 0, 1])
+      wall(win, inB[i], inB[j], Z2, zf, n)
+      flat(white, [V(a, zf), V(b, zf), V(inB[j], zf), V(inB[i], zf)], [0, 0, -1])
+      if (!low) {
+        // The terrace's railing on the slab band: a white rail on posts.
+        {
+          const L = Math.hypot(b[0] - a[0], b[1] - a[1]), RH = Z2 + 1.0
+          const ri = (p: XY, k: number): XY => [p[0] - n[0] * k, p[1] - n[1] * k]
+          flat(white, [V(ri(a, 0.05), RH), V(ri(b, 0.05), RH), V(ri(b, 0.05), RH - 0.12), V(ri(a, 0.05), RH - 0.12)], [n[0], n[1], 0])
+          flat(white, [V(ri(a, 0.05), RH), V(ri(a, 0.17), RH), V(ri(b, 0.17), RH), V(ri(b, 0.05), RH)], [0, 0, 1])
+          const m = Math.max(1, Math.round(L / 3.5))
+          for (let c = 1; c < m; c++) {
+            const p = P(c / m), q0: XY = [p[0] - t[0] * 0.05, p[1] - t[1] * 0.05], q1: XY = [p[0] + t[0] * 0.05, p[1] + t[1] * 0.05]
+            wall(white, ri(q0, 0.05), ri(q1, 0.05), Z2, RH - 0.12, n)
+            wall(white, ri(q1, 0.05), ri(q1, 0.15), Z2, RH - 0.12, t)
+            wall(white, ri(q0, 0.15), ri(q0, 0.05), Z2, RH - 0.12, [-t[0], -t[1]])
+          }
+        }
+        // Columns on the roof line, about every 7 m, carrying the slab.
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.round(L / 7))
+        for (let c = 0; c <= m; c++) {
+          if ((c === 0 || c === m) && L < 4) continue
+          const u = Math.min(Math.max(c / m, 0.35 / L), 1 - 0.35 / L), p = P(u), o = 0.32
+          const q = (du: number, dn: number): XY => [p[0] + t[0] * du - n[0] * (0.35 + dn), p[1] + t[1] * du - n[1] * (0.35 + dn)]
+          const box: XY[] = [q(-o, -o), q(o, -o), q(o, o), q(-o, o)]
+          const nn: XY[] = [n, t, [-n[0], -n[1]], [-t[0], -t[1]]]
+          for (let e = 0; e < 4; e++) wall(white, box[e], box[(e + 1) % 4], 0, Z1, nn[e])
+        }
+      }
+    }
+    // The roof, in strips between the folds so each strip is one plane.
+    const ss = ring.map(sOf)
+    const bounds = [-Infinity, ...cuts(Math.min(...ss), Math.max(...ss)), Infinity]
+    for (let k = 0; k < bounds.length - 1; k++) {
+      const poly = clip(clip(ring, (p) => sOf(p) - bounds[k]), (p) => bounds[k + 1] - sOf(p))
+      if (poly.length < 3) continue
+      const tmp = new Part()
+      capPoly(tmp, poly, 0, true)
+      for (let i = 0; i < tmp.pos.length; i += 9) {
+        // Parts are stored in glTF order (x, z, -y); back to plan.
+        const tri = [0, 3, 6].map((o) => [tmp.pos[i + o], -tmp.pos[i + o + 2]] as XY)
+        flatTri(dir ? dark : white, V(tri[0], zOf(tri[0])), V(tri[1], zOf(tri[1])), V(tri[2], zOf(tri[2])), [0, 0, 1])
+      }
+    }
+  }
+  {
+    const ring = bridge
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i], b = ring[(i + 1) % ring.length], t = axis(a, b), n: XY = [t[1], -t[0]]
+      wall(win, a, b, G + 7, G + 9.4, n)
+      wall(white, a, b, G + 9.4, G + 10, n)
     }
     capPoly(white, ring, G + 10, true)
     capPoly(white, ring, G + 7, false)
   }
-  if (process.env.DEBUG) console.log("trim before fans", white.triangles)
-  // The roof tips: folded fans off the wings' ends. Fans falling to the
-  // ground (OSM skillions from 0 or 2 m up to the eave) and four rising
-  // sails (8 → 12 m) with a lower fan under each (0 → 4 m).
+
+  /**
+   * A folded concrete slab fanning from an apex to a base edge a-b: the base
+   * cut into n (even) pieces, every other point lifted by `dep`, the slab
+   * `thick` deep, with its edges closed, so it reads as a solid fan of folds
+   * from the street and from above.
+   */
+  function foldSlab(apex: V3, a: V3, b: V3, n: number, dep: number, thick: number) {
+    const pts: V3[] = []
+    for (let i = 0; i <= n; i++) {
+      const u = i / n
+      const q: V3 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]
+      pts.push(i % 2 ? add(q, [0, 0, dep]) : q)
+    }
+    const dn = (p: V3): V3 => [p[0], p[1], p[2] - thick]
+    const mid = mul(add(a, b), 0.5)
+    for (let i = 0; i < n; i++) {
+      flatTri(white, apex, pts[i], pts[i + 1], [0, 0, 1])
+      flatTri(white, dn(apex), dn(pts[i]), dn(pts[i + 1]), [0, 0, -1])
+      // The base edge, facing away from the apex.
+      const o = sub(mul(add(pts[i], pts[i + 1]), 0.5), apex)
+      flat(white, [pts[i], pts[i + 1], dn(pts[i + 1]), dn(pts[i])], unit([o[0], o[1], 0]))
+    }
+    for (const p of [pts[0], pts[n]]) {
+      const e = sub(p, apex), s = unit([e[1], -e[0], 0])
+      const away = dot(s, sub(p, mid)) >= 0 ? s : mul(s, -1)
+      flat(white, [apex, p, dn(p), dn(apex)], away)
+    }
+  }
+  // The roof tips. Fans falling to the ground off the wings' ends (OSM
+  // skillions from 0 or 2 m up to the eave; the two in the south-west meet
+  // the plaza, which stands about 0.8 m higher there, on a low plinth), and
+  // four rising sails (8 → 12 m; the view of the south sail in "Berlin
+  // fernsehturm pavillon.jpg", matched by a render from the same spot, puts
+  // its tip at 12 m too). Under each sail the stair (OSM, 0 → 4 m) is drawn
+  // as a plain white flight from the plaza up to the terrace, open beneath,
+  // as the photo shows it, not as a solid block.
   const T = (p: XY, z: number): V3 => [p[0], p[1], G + z]
-  fan(white, T([66.9, 22.4], 2), T([43.7, 30.9], 10), T([47.1, 7.7], 10), 5, 1.0)
-  fan(white, T([37.3, 58.2], 2), T([18.4, 44.1], 10), T([40.8, 34.7], 10), 5, 1.0)
-  fan(white, T([-64.4, -39.7], 0), T([-44.8, -24.8], 8), T([-67.7, -15.6], 8), 5, 1.0)
-  fan(white, T([-54.3, -52.0], 0), T([-35.1, -37.0], 8), T([-32.0, -60.6], 8), 5, 1.0)
+  const F = low ? 6 : 6, D = 1.6, TH = 0.45
+  foldSlab(T([66.9, 22.4], 2), T([43.7, 30.9], 10), T([47.1, 7.7], 10), F, D, TH)
+  foldSlab(T([37.3, 58.2], 2), T([18.4, 44.1], 10), T([40.8, 34.7], 10), F, D, TH)
+  for (const [apex, a, b] of [[[-64.4, -39.7], [-44.8, -24.8], [-67.7, -15.6]], [[-54.3, -52.0], [-35.1, -37.0], [-32.0, -60.6]]] as [XY, XY, XY][]) {
+    foldSlab(T(apex, 1.2), T(a, 8), T(b, 8), F, D, TH)
+    // The plinth the fan's point rests on.
+    const e = axis(apex, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]), s: XY = [e[1], -e[0]], r = 0.9
+    // Kept inside the fan's OSM outline: it starts at the point and runs 1.8 m in.
+    const c: XY = [apex[0] + e[0] * (r + 0.2), apex[1] + e[1] * (r + 0.2)]
+    const box: XY[] = [[c[0] - e[0] * r - s[0] * 0.25, c[1] - e[1] * r - s[1] * 0.25], [c[0] + e[0] * r - s[0] * 0.8, c[1] + e[1] * r - s[1] * 0.8], [c[0] + e[0] * r + s[0] * 0.8, c[1] + e[1] * r + s[1] * 0.8], [c[0] - e[0] * r + s[0] * 0.25, c[1] - e[1] * r + s[1] * 0.25]]
+    const ring = ccw(box)
+    for (let i = 0; i < 4; i++) {
+      const p = ring[i], q = ring[(i + 1) % 4], t = axis(p, q)
+      wall(white, p, q, 0, G + 1.0, [t[1], -t[0]])
+    }
+    capPoly(white, ring, G + 1.0, true)
+  }
   for (const [apex, a, b] of [[[-46.4, 56.3], [-60.2, 45.2], [-44.3, 39.0]], [[41.6, -58.8], [27.5, -53.1], [29.6, -68.9]], [[-88.6, 23.3], [-70.6, 15.9], [-73.2, 35.0]], [[0.7, -91.1], [14.8, -80.8], [-1.6, -73.8]]] as [XY, XY, XY][]) {
-    fan(white, T(apex, 12), T(a, 8), T(b, 8), 5, 1.0)
-    fan(white, T(apex, 0), T(a, 4), T(b, 4), 5, 0.8)
+    foldSlab(T(apex, 12), T(a, 8), T(b, 8), F, 1.2, TH)
+    foldSlab(T(apex, 0.15), T(a, 4.4), T(b, 4.4), 2, 0, 0.5)
   }
 
   // ── Output ──
   // Colours from the daylight photos, pulled to the palette's lightness:
-  // the shaft's warm beige-sand concrete (as in the west photo's light),
-  // the sphere's bright stainless steel (light silver, lower roughness so
-  // the facets glint), the antenna's signal red-orange.
+  // the shaft's pale grey-sand concrete (warm in the west photo's evening
+  // light, pale grey in the others), the sphere's bright stainless steel
+  // (light silver, lower roughness so the facets glint), the antenna's
+  // signal red-orange, and one mid grey for the Turmkorb's equipment drum
+  // and the pavilion's folded roofs (grey roofing in the 2013 view from above).
   const shaftLit = (p: V3, n: V3) => (p[2] > 252 ? 0 : n[2] > 0.8 ? 0.3 : p[2] < 20 ? 0.6 : 0.9)
   const sphereLit = (p: V3, n: V3) => (p[2] > 229 ? 0 : p[2] < ZC - 7 ? 1 : n[2] > 0.6 ? 0.2 : 0.45)
   const parts = [
-    { part: concrete, material: { ...finish('tv-concrete', 0xd6c9ad), floodlight: shaftLit } },
+    { part: concrete, material: { ...finish('tv-concrete', 0xdbd6cb), floodlight: shaftLit } },
     { part: steel, material: { ...finish('tv-sphere-steel', 0xd3d7db, 0.3), floodlight: sphereLit } },
     { part: win, material: PALETTE.window },
     { part: red, material: finish('tv-antenna-red', 0xd2603f) },
-    { part: white, material: PALETTE.trim },
-    { part: dark, material: finish('tv-turmkorb', 0x7b8188) },
+    { part: white, material: finish('tv-white', 0xf3f1ec) },
+    { part: dark, material: finish('tv-roof', 0x939ba2) },
   ]
   const extras = { bearing: 0, elevation: 0, height: 368 }
   if (process.env.DEBUG) console.log(parts.map((p) => `${p.material.name}: ${p.part.triangles}`).join(', '))
