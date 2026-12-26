@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-biotech-place",
+  "name": "Wake Forest Biotech Place",
+  "model": "wsnc-biotech-place",
+  "place": "winston-salem-area",
+  "lng": -80.2408045,
+  "lat": 36.1013198,
+  "bearing": 358.75,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/489450074",
+    "way/1110660181"
+  ]
+}
