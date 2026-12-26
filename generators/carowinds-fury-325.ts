@@ -1,7 +1,7 @@
 /**
  * Fury 325, Carowinds: procedural, CC0-1.0.
  * bun generators/carowinds-fury-325.ts   (REPORT=1 for the element table and the energy check)
- * Writes models/carowinds-fury-325.glb and models/carowinds-fury-325.detail.glb.
+ * Writes models/carowinds-fury-325.glb, .detail.glb and .below.glb.
  *
  * Bolliger & Mabillard giga coaster, opened 28 March 2015, on both sides of
  * the state line. The track is not built from a list of elements but from its
@@ -49,8 +49,20 @@
  * degrees), most of the 162 support legs with their feet, the ties and braces of the lift, the
  * roof planes, the place and size of both signs. Drawn length 1,987 m against
  * 2,012 published, steepest 81 degrees, crest 98 m over the ground under it.
- * Estimated: the 35 m of track under the entrance bridge, where the lidar sees
- * the walkway; the depth of the box spine (1.35 m, 2.15 m on the lift, from the
+ * The dive under the park's entrance walkway: the pit's terraces, walls and
+ * floor, the walkway and the rails on both sides of it are measured in the
+ * same lidar (about 0.1 m). Only the 11 m under the walkway itself are
+ * interpolated: the rails run through their lowest point there, about 5 m under
+ * the walkway. The on-ride video "Fury 325 Carowinds POV.webm" (Coaster Thrills,
+ * 2022, CC BY 3.0, 40 to 43 s) shows the rest: the block walls, planted beds,
+ * pillars, clear screens over the track, the stair, and the green hexagon frames
+ * under the walkway, six of them, their size taken between the pillars. The
+ * beds are `grass-bed`: the map's own shrubs (OSM natural=shrub) stand on them.
+ * The fence round the pit and its rubble edge are left out.
+ * A map that opens its ground (`opening`, docs/reference.md) draws
+ * models/carowinds-fury-325.below.glb: the detail model with the whole pit. On
+ * closed ground the map's own, softer trench shows under the walkway.
+ * Estimated: the depth of the box spine (1.35 m, 2.15 m on the lift, from the
  * photos); columns straight under low track, which the lidar cannot see and the
  * photos show; the places of the lime pedestals; the station's rooms under the platform and its stairs; where
  * exactly the LED strips sit (drawn on the lime edge of the lift's spine).
@@ -59,8 +71,7 @@
  * STYLE.md keeps lettering for famous signs: this rework letters each ride's
  * own name sign. The hexagon markers keep their F and arrows; "FAST LANE" and
  * "ENTRANCE" under them are 0.1 m high and left out, as are the trains,
- * fences, planting, the safety nets and the walkway bridge over the hive dive,
- * which is the map's.
+ * fences, planting and the safety nets.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish, type Swatch } from './palette'
@@ -192,6 +203,7 @@ export function cutout(p: Part, P: Pt[], place: (u: number, v: number, w: number
 }
 
 // ------------------------------------------------------------- Fury 325 ----
+/** The anchor in the lidar's frame. The catalog places it 0.75 m west and 1.5 m north of this: the lidar (NAD83) lies that far from the state aerials and OSM, measured over the parking lots. */
 const ANCHOR = toPark([-80.940255, 35.1052067])
 /** How far the legs run on under their ground: the map's terrain is smoother than the lidar's, up to 1 m lower at a foot. */
 const SUNK = 0.4
@@ -240,9 +252,9 @@ const ROWS = [
   454.93,72.03,236.6,-84, 455.15,75.76,237.81,-72, 455.37,79.67,238.48,-54, 455.53,83.7,238.44,-36, 455.78,87.66,237.66,-25, 456.19,91.41,236.2,-22,
   456.7,94.89,234.18,-22, 457.27,98.11,231.78,-17, 457.86,101.07,229.11,-6, 458.43,103.8,226.2,9, 458.98,106.33,223.12,19, 459.5,108.75,219.94,21,
   460,111.08,216.73,18, 460.53,113.38,213.49,12, 461.06,115.67,210.26,7, 461.54,118.01,207.05,3, 461.94,120.47,203.94,1, 462.31,123.15,201.01,0,
-  462.7,126.09,198.35,0, 463.13,129.25,195.95,0, 463.59,132.6,193.8,1, 464.07,136.14,192.17,2, 464.57,139.82,191.35,3, 465.08,143.55,191.11,4,
-  465.59,147.29,190.95,4, 466.1,151.01,190.74,3, 466.61,154.74,190.64,3, 467.13,158.47,190.73,3, 467.64,162.2,190.97,2, 468.15,165.93,191.24,1,
-  468.67,169.66,191.49,1, 469.19,173.37,192.03,0, 469.7,177.01,193.24,0, 470.21,180.57,194.98,0, 470.7,184.05,196.91,0, 471.16,187.48,198.92,-1,
+  462.7,126.09,198.35,0, 463.13,129.25,195.95,0, 463.59,132.6,193.8,1, 464.07,136.14,192.12,2, 464.57,139.82,190.72,3, 465.08,143.55,189.6,4,
+  465.59,147.29,188.78,4, 466.1,151.01,188.25,3, 466.61,154.74,188.03,3, 467.13,158.47,188.11,3, 467.64,162.2,188.5,2, 468.15,165.93,189.18,1,
+  468.67,169.66,190.2,1, 469.19,173.37,191.55,0, 469.7,177.01,193.24,0, 470.21,180.57,194.98,0, 470.7,184.05,196.91,0, 471.16,187.48,198.92,-1,
   471.6,190.88,200.98,-1, 472.09,194.26,203.06,-2, 472.64,197.62,205.16,-3, 473.23,200.94,207.31,0, 473.84,204.24,209.5,11, 474.43,207.58,211.61,31,
   474.9,211.01,213.59,56, 475.2,214.48,215.51,78, 475.31,217.95,217.42,96, 475.16,221.5,219.09,106, 474.68,225.18,220.3,109,
   473.81,228.94,221.03,110, 472.53,232.63,221.37,109, 470.83,236.14,221.33,107, 468.77,239.41,220.83,103, 466.42,242.4,219.91,93,
@@ -301,13 +313,13 @@ const SUPPORTS: { s: number; r: number; head?: V3; feet: V3[] }[] = [
   { s: 1875, r: 0.42, head: M(110.9, 300.1, 213.9), feet: [M(114.1, 291.4, 191), M(110.9, 300.6, 191)] },
   { s: 1920, r: 0.62, head: M(143.2, 312.6, 242.4), feet: [M(146.8, 304.1, 190.4), M(137.7, 327.7, 190)] },
   { s: 1963, r: 0.66, head: M(175.9, 324.9, 265.6), feet: [M(161, 351.8, 189.6), M(175.6, 324.6, 190)] },
-  { s: 26, r: 0.66, head: M(219, 340.9, 268.2), feet: [M(211.9, 312.8, 190.1), M(195.3, 357.1, 190.1)] },
+  { s: 26, r: 0.66, head: M(219, 340.9, 268.2), feet: [M(211.9, 312.8, 189.6), M(195.3, 357.1, 190.1)] },
   { s: 65, r: 0.5, head: M(226.8, 343.7, 230.4), feet: [M(208.3, 326.5, 190.2), M(201.6, 344.6, 190.3), M(233.6, 346.4, 190.8)] },
   { s: 101, r: 0.42, head: M(247.2, 351.6, 201.6), feet: [M(240.5, 348.8, 190.9), M(239.4, 352.2, 190.8)] },
   { s: 112, r: 0.42, head: M(256.9, 355, 196), feet: [M(254.7, 354.3, 190.9)] },
   { s: 163, r: 0.42, head: M(303.9, 372.6, 195.6), feet: [M(304.4, 369.4, 191.4)] },
   { s: 172, r: 0.42, head: M(312.2, 376.2, 199), feet: [M(314.3, 372.3, 191.4), M(312, 376.6, 191.4)] },
-  { s: 184, r: 0.42, head: M(320.8, 382, 205.1), feet: [M(325.7, 376, 191.6), M(320.6, 382.4, 191.6)] },
+  { s: 184, r: 0.42, head: M(320.8, 382, 205.1), feet: [M(325.7, 376, 191.6), M(320.6, 382.4, 191.2)] },
   { s: 198, r: 0.42, head: M(329.1, 390.8, 214), feet: [M(329.1, 390.8, 191.2), M(339.6, 382.6, 191.7)] },
   { s: 223, r: 0.46, head: M(337.6, 406.8, 231.4), feet: [M(360, 397.1, 191.4), M(337.3, 406.8, 190.9)] },
   { s: 246, r: 0.56, head: M(351, 419.7, 244.4), feet: [M(346.7, 429.4, 190.7), M(360, 398.3, 191.4)] },
@@ -338,7 +350,7 @@ const SUPPORTS: { s: number; r: number; head?: V3; feet: V3[] }[] = [
   { s: 787, r: 0.42, head: M(455, 93.4, 234), feet: [M(449, 94.4, 193.1), M(467.9, 91.3, 192.5)] },
   { s: 815, r: 0.42, head: M(460.2, 111.6, 213), feet: [M(454.4, 108.3, 192.6), M(458.7, 107.1, 192.6)] },
   { s: 831, r: 0.42, head: M(461.7, 121.7, 200.3), feet: [M(464.9, 114.6, 192.5), M(461.4, 114.8, 192.4)] },
-  { s: 844, r: 0.42, feet: [M(463.4, 131.9, 191.5)] },
+  { s: 844, r: 0.42, feet: [M(463.4, 131.9, 190.8)] },
   { s: 861, r: 0.42, feet: [M(465.5, 145.2, 186.9)] },
   { s: 876, r: 0.42, feet: [M(467.3, 163.1, 186.7)] },
   { s: 898, r: 0.42, feet: [M(469.8, 184.1, 191.6)] },
@@ -397,9 +409,9 @@ const BRACES: [V3, V3, number][] = [
 const HUNG: [number, V3][] = [[1300, M(369.8, 402.4, 211.4)], [1308, M(372.4, 393.4, 210.6)], [90, M(232.2, 345.7, 202)]]
 
 const TEAL = finish('fury-teal', 0x4fa3c4), LIME = finish('fury-lime', 0xc3d455), DARK = finish('fury-charcoal', 0x4a4f57), WHITE = finish('fury-white', 0xeceeea), GREEN = finish('neon-fury-green', 0xaed04f)
-type Parts = Record<'teal' | 'lime' | 'white' | 'dark' | 'roof' | 'green', Part>
-const MATS: [keyof Parts, Swatch][] = [['teal', TEAL], ['lime', LIME], ['white', WHITE], ['dark', DARK], ['roof', PALETTE.roof], ['green', GREEN]]
-const parts = (): Parts => ({ teal: new Part(), lime: new Part(), white: new Part(), dark: new Part(), roof: new Part(), green: new Part() })
+type Parts = Record<'teal' | 'lime' | 'white' | 'dark' | 'roof' | 'green' | 'path' | 'concrete' | 'stone' | 'block' | 'grass' | 'bed', Part>
+const MATS: [keyof Parts, Swatch][] = [['teal', TEAL], ['lime', LIME], ['white', WHITE], ['dark', DARK], ['roof', PALETTE.roof], ['green', GREEN], ['path', finish('path', 0xd9d2c4)], ['concrete', finish('fury-tan', 0xb9a88f)], ['stone', PALETTE.stone], ['block', finish('fury-block', 0xaaa197)], ['grass', finish('grass', 0x9fb27c)], ['bed', finish('grass-bed', 0xb08a6c)]]
+const parts = (): Parts => ({ teal: new Part(), lime: new Part(), white: new Part(), dark: new Part(), roof: new Part(), green: new Part(), path: new Part(), concrete: new Part(), stone: new Part(), block: new Part(), grass: new Part(), bed: new Part() })
 const Z: V3 = [0, 0, 1]
 
 /** The spine is 1.35 m deep, and 2.15 m up the lift. */
@@ -557,6 +569,99 @@ function sign(P: Parts, fine: boolean) {
   poly(P.dark, [lo(0, 0.9), hi(1, 0.35), hi(1, -0.35), lo(0, -0.9)], mul(r, -1)); poly(P.dark, [lo(3, 0.9), hi(2, 0.35), hi(2, -0.35), lo(3, -0.9)], r)
 }
 
+// The dive: metres along the track from its lowest point, and to its left; heights NAVD88.
+const dive = (s: number, n: number, z: number): V3 => M(466.6 + 0.13621 * s - 0.99068 * n, 154.7 + 0.99068 * s + 0.13621 * n, z)
+const DECK = 5.6, deckAt = (n: number) => 193.05 + 0.026 * n
+/** The walkway's pillars, metres left of the track; pairs stand on both its edges. */
+const PILLARS = [-11, -3.5, 3.5, 10.5]
+/** The park's entrance walkway, which bridges the pit, from `n0` to `n1` across the track; with `foot` its pillars go down into the pit. */
+function walkway(P: Parts, fine: boolean, n0: number, n1: number, foot = false) {
+  const top = (s: number, n: number, up = 0) => dive(s, n, deckAt(n) + up), under = 192, along = (e: number): V3 => sub(dive(e, 0, 0), dive(0, 0, 0)), left = sub(dive(0, 1, 0), dive(0, 0, 0))
+  /** A block square to the walkway; `open` leaves out the ends nobody sees. */
+  const block = (p: Part, s0: number, s1: number, a: number, b: number, z0: number, z1: number, base = true) => {
+    const c = dive((s0 + s1) / 2, (a + b) / 2, (z0 + z1) / 2)
+    slab(p, c, mul(along(1), Math.abs(s1 - s0) / 2), mul(left, Math.abs(b - a) / 2), [0, 0, (z1 - z0) / 2], base ? '' : 'd')
+  }
+  poly(P.path, [top(-DECK, n0), top(DECK, n0), top(DECK, n1), top(-DECK, n1)], Z)
+  poly(P.concrete, [dive(-DECK, -11, under + 0.4), dive(DECK, -11, under + 0.4), dive(DECK, 11, under + 0.4), dive(-DECK, 11, under + 0.4)], [0, 0, -1])
+  for (const e of [1, -1]) {
+    const out = along(e), a = e * (DECK + 0.45), b = e * (DECK - 0.05)
+    // The tan edge beam and its kerb.
+    poly(P.concrete, [dive(a, n0, under), dive(a, n1, under), top(a, n1, 0.4), top(a, n0, 0.4)], out)
+    poly(P.concrete, [top(a, n0, 0.4), top(a, n1, 0.4), top(b, n1, 0.4), top(b, n0, 0.4)], Z)
+    poly(P.concrete, [top(b, n0), top(b, n1), top(b, n1, 0.4), top(b, n0, 0.4)], mul(out, -1))
+    poly(P.concrete, [dive(a, n0, under), dive(a, n1, under), dive(b, n1, under), dive(b, n0, under)], [0, 0, -1])
+    for (const n of PILLARS) {
+      const mid = Math.abs(n) < 5, s0 = e * (DECK - 0.35), s1 = e * (DECK + 0.95)
+      block(P.concrete, s0, s1, n - 0.6, n + 0.6, foot ? (mid ? 188.6 : 190.6) : 191, 195.85, false)
+      block(P.stone, e * (DECK - 0.45), e * (DECK + 1.05), n - 0.7, n + 0.7, 195.85, 196.1)
+      if (foot && mid) block(P.stone, e * (DECK - 0.45), e * (DECK + 1.05), n - 0.7, n + 0.7, 186.6, 188.6, false)
+    }
+    // Clear screens as high as the pillars' heads over the track, dark railings beside them.
+    const c = e * (DECK + 0.2), rail = fine ? 0.045 : 0.09
+    for (const [a0, a1, h, posts] of [[-2.9, 2.9, 195.4, 3], [n0, -11.6, 194.7, 1], [-10.4, -4.1, 194.7, 4], [4.1, 9.9, 194.7, 4], [11.1, n1, 194.7, 2]] as [number, number, number, number][]) {
+      if (!fine && h < 195) continue
+      for (const z of h > 195 ? [193.6, h] : [193.75, h]) tube(P.dark, [dive(c, a0, z), dive(c, a1, z)], [rail, rail], 4)
+      if (!fine) { poly(P.roof, [dive(c, a0, 193.6), dive(c, a1, 193.6), dive(c, a1, h), dive(c, a0, h)], out, true); continue }
+      for (let k = 0; k <= posts; k++) { const n = a0 + ((a1 - a0) * k) / posts; tube(P.dark, [dive(c, n, 193.4), dive(c, n, h)], [0.05, 0.05], 4) }
+      if (h > 195) poly(P.roof, [dive(c, a0, 193.6), dive(c, a1, 193.6), dive(c, a1, h), dive(c, a0, h)], out, true)
+      else for (let n = a0 + 0.35; n < a1; n += 0.35) poly(P.dark, [dive(c, n - 0.03, 193.7), dive(c, n + 0.03, 193.7), dive(c, n + 0.03, h), dive(c, n - 0.03, h)], out, true)
+    }
+  }
+}
+/** The six glowing hexagon frames the train runs through under the walkway. */
+function hive(P: Parts) {
+  const H: P2[] = [[-1.55, 186.62], [1.55, 186.62], [2.8, 189.35], [1.55, 192.1], [-1.55, 192.1], [-2.8, 189.35]]
+  for (let k = 0; k < 6; k++) { const s = -4.75 + k * 1.9; H.forEach(([n, z], i) => { const [m, y] = H[(i + 1) % 6]; tube(P.green, [dive(s, n, z), dive(s, m, y)], [0.075, 0.075], 4) }) }
+}
+/** The pit under a map that opens its ground: a floor and two terraces between concrete walls, and the ground round it out to OPENING. */
+const OPENING: P2[] = [[-22.5, -12], [22.5, -12], [22.5, 16], [-22.5, 16]]
+function pit(P: Parts) {
+  type Fn = (s: number) => number
+  const at = (rows: P2[]): Fn => (s) => { let i = 1; while (i < rows.length - 1 && s > rows[i][0]) i++; const [a, u] = rows[i - 1], [b, w] = rows[i]; return u + (w - u) * Math.max(0, Math.min(1, (s - a) / (b - a))) }
+  const even = (rows: P2[]): Fn => { const g = at(rows); return (s) => g(Math.abs(s)) }
+  const E0 = -19.3, E1 = 21, B = 188.8, A = 190.9
+  const floor = even([[0, 186.4], [6, 186.8], [8, 187], [10, 187.45], [14, 188.05], [18, 188.5], [21, 188.6]])
+  const cl = even([[0, 5], [10.5, 5], [12, 7], [21, 7]]), cr: Fn = () => -5
+  const wl = even([[0, 7], [6.3, 7], [8, 8.8], [12.5, 9], [14.5, 11], [18, 11], [19.3, 8], [21, 8]]), wr: Fn = () => -7
+  const span = (a: number, b: number) => [a, ...[-18, -14.5, -14, -12.5, -12, -10.5, -10, -8, -6.3, -6, 0, 6, 6.3, 8, 10, 10.5, 12, 12.5, 14, 14.5, 18, 19.3].filter((s) => s > a + 0.01 && s < b - 0.01), b]
+  const level = (p: Part, S: number[], a: Fn, b: Fn, za: Fn, zb: Fn) => S.slice(1).forEach((t, i) => poly(p, [dive(S[i], a(S[i]), za(S[i])), dive(t, a(t), za(t)), dive(t, b(t), zb(t)), dive(S[i], b(S[i]), zb(S[i]))], Z))
+  const wall = (S: number[], n: Fn, z0: Fn, z1: Fn, side: number) => S.slice(1).forEach((t, i) => poly(P.block, [dive(S[i], n(S[i]), z0(S[i])), dive(t, n(t), z0(t)), dive(t, n(t), z1(t)), dive(S[i], n(S[i]), z1(S[i]))], sub(dive(0, side, 0), dive(0, 0, 0))))
+  const k = (v: number): Fn => () => v, all = span(E0, E1), along = (e: number): V3 => sub(dive(e, 0, 0), dive(0, 0, 0))
+  level(P.stone, all, cr, cl, floor, floor)
+  level(P.bed, all, wr, cr, k(B), k(B)); level(P.bed, all, cl, wl, k(B), k(B))
+  wall(all, cr, floor, k(B), 1); wall(all, cl, floor, k(B), -1)
+  // The walls round the terraces: up to the walkway under it, to the planted shelf beside it, to the ground beyond.
+  wall(span(-DECK, DECK), wr, k(B), k(192.35), 1); wall(span(-DECK, DECK), wl, k(B), k(192.35), -1)
+  for (const [a, b, z, right] of [[DECK, 11, A, true], [-11, -DECK, A, true], [11, E1, 192.7, true], [E0, -11, 192.7, true], [DECK, 17.5, A, false], [-17, -DECK, A, false], [17.5, E1, 191.9, false], [E0, -17, 192.3, false]] as [number, number, number, boolean][]) wall(span(a, b), right ? wr : wl, k(B), k(z), right ? 1 : -1)
+  for (const e of [1, -1]) {
+    const [a, b] = e > 0 ? [DECK, 11] : [-11, -DECK], far = e * 11, le = e > 0 ? 17.5 : -17, lz = e > 0 ? 191.9 : 192.3, S = e > 0 ? span(DECK, le) : span(le, -DECK)
+    level(P.bed, [a, b], k(-11.2), wr, k(A), k(A)); wall([a, b], k(-11.2), k(A), k(192.7), 1)
+    poly(P.block, [dive(far, -11.2, A), dive(far, -7, A), dive(far, -7, 192.7), dive(far, -11.2, 192.7)], along(-e))
+    level(P.bed, S, wl, k(13.5), k(A), k(A + 0.1)); level(P.bed, S, k(13.5), k(16), k(A + 0.1), k(192.2))
+    poly(P.block, [dive(le, wl(le), A), dive(le, 13.5, A + 0.1), dive(le, 16, 192.2), dive(le, wl(le), lz)], along(-e))
+    // The walkway's own banks stand on the shelves.
+    for (const [n0, n1] of [[-11.2, -7], [7, 16]]) poly(P.block, [dive(e * DECK, n0, A), dive(e * DECK, n1, A), dive(e * DECK, n1, 192.4), dive(e * DECK, n0, 192.4)], along(e))
+    // The ground round the pit, beside it and past its ends.
+    level(P.grass, [a, b], k(-12), k(-11.2), k(192.7), k(192.7))
+    const edge = e > 0 ? E1 : E0, o = e * 22.5, side = e > 0 ? [11, E1] : [E0, -11]
+    level(P.grass, side, k(-12), wr, k(192.6), k(192.7))
+    level(P.grass, e > 0 ? span(17.5, E1) : span(E0, -17), wl, k(16), k(lz), k(192.3))
+    const N = [-12, -7, -2, 2, 7, 11, 16], inn = e > 0 ? [192.6, 191.4, 190.1, 190.1, 191.4, 191.9, 192.3] : [192.6, 192.2, 191.2, 191.2, 191.8, 192.3, 192.3], out = e > 0 ? [192.5, 191.2, 190.1, 190.1, 191.4, 191.9, 192.4] : [192.5, 191.9, 191.3, 191.5, 192, 192.4, 192.5]
+    for (let i = 1; i < N.length; i++) {
+      poly(N[i] <= 11 && N[i - 1] >= -7 ? P.bed : P.grass, [dive(edge, N[i - 1], inn[i - 1]), dive(edge, N[i], inn[i]), dive(o, N[i], out[i]), dive(o, N[i - 1], out[i - 1])], Z)
+      if (N[i] <= 11 && N[i - 1] >= -7) { const f0 = B - 0.5; poly(P.block, [dive(edge, N[i - 1], f0), dive(edge, N[i], f0), dive(edge, N[i], inn[i]), dive(edge, N[i - 1], inn[i - 1])], along(-e)) }
+    }
+  }
+  // The metal stair up the north-west corner, with its railings.
+  const N = 12, a = [6.6, 188.6], b = [11.4, 191.9]
+  for (let i = 0; i < N; i++) {
+    const n = a[0] + ((b[0] - a[0]) * (i + 0.5)) / N, z = a[1] + ((b[1] - a[1]) * (i + 1)) / N, w = (b[0] - a[0]) / N / 2
+    slab(P.dark, dive(20, n, z - 0.06), mul(along(1), 0.65), mul(sub(dive(0, 1, 0), dive(0, 0, 0)), w), [0, 0, 0.06])
+  }
+  for (const q of [19.35, 20.65]) for (const up of [0.5, 1]) tube(P.dark, [dive(q, a[0], a[1] + up), dive(q, b[0], b[1] + up)], [0.045, 0.045], 4)
+}
+
 /** The honeycomb of entrance markers across the queue's mouth. */
 function markers(P: Parts, fine: boolean) {
   const r = unit([0.303, -0.953, 0]), o: V3 = [r[1], -r[0], 0], c = M(57.12, 255.18, DATUM), S = 0.72
@@ -575,7 +680,7 @@ function markers(P: Parts, fine: boolean) {
 if (import.meta.main) {
   const F = measured(ROWS, O)
   report(F, 0, BRAKES[0], [0.009, 0.0003])
-  const build = (fine: boolean) => {
+  const build = (fine: boolean, below = false) => {
     const P = parts(), span = ([a, b]: P2) => F.slice(a, b)
     if (fine) boxTrack(P.teal, P.lime, F, { gauge: 1.5, r: 0.12, sides: 4, top: 0.27, depth: 1.35, width: 0.95, tie: 2.5, depthAt: (f) => depthAt(F.indexOf(f)) })
     else broadTrack(P.teal, P.lime, F, { W: 3.7, keel: 2.2, depth: 2.2, deg: 13 })
@@ -592,13 +697,17 @@ if (import.meta.main) {
       poly(P.green, [on(a, sg * hw, -d(a) - 0.02), on(b, sg * hw, -d(b) - 0.02), on(b, sg * (hw + (fine ? 0 : 0.31)), -d(b) + h), on(a, sg * (hw + (fine ? 0 : 0.31)), -d(a) + h)], mul(a.left, sg))
     }
     station(P, F, fine); sign(P, fine); markers(P, fine)
+    walkway(P, fine, -12, below ? 16 : 13, below)
+    if (fine) hive(P)
+    if (below) pit(P)
     for (const [k] of MATS) for (let i = 1; i < P[k].pos.length; i += 3) P[k].pos[i] = Math.max(0, P[k].pos[i])
     return P
   }
-  for (const fine of [false, true]) {
-    const P = build(fine), out = new URL(`../models/carowinds-fury-325${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Fury 325', MATS.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 99, trackLength: 2012 })
+  for (const level of ['', '.detail', '.below']) {
+    const P = build(level !== '', level === '.below'), used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-fury-325${level}.glb`, import.meta.url).pathname
+    const glb = writeGlb('Fury 325', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 99, trackLength: 2012 })
     await Bun.write(out, glb)
-    console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${MATS.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
+    console.log(`${level.slice(1) || 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
   }
+  console.log('opening', JSON.stringify([OPENING.map(([s, n]) => { const q = dive(s, n, DATUM); return [q[0], -q[1]].map((v) => Math.round(v * 100) / 100) })]))
 }

@@ -135,6 +135,35 @@
       "url": "https://commons.wikimedia.org/wiki/File:Painted_fence_next_to_Fury_325.jpg",
       "author": "Therguy10",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fury 325 Carowinds POV.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Fury_325_Carowinds_POV.webm",
+      "author": "Coaster Thrills",
+      "license": "CC BY 3.0"
     }
-  ]
+  ],
+  "opening": {
+    "outline": [
+      [
+        [
+          225.43,
+          114.87
+        ],
+        [
+          231.56,
+          70.29
+        ],
+        [
+          203.82,
+          66.48
+        ],
+        [
+          197.69,
+          111.06
+        ]
+      ]
+    ],
+    "below": "models/carowinds-fury-325.below.glb"
+  }
 }
