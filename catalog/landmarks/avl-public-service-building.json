@@ -1,0 +1,14 @@
+{
+  "id": "avl-public-service-building",
+  "name": "Public Service Building",
+  "model": "avl-public-service-building",
+  "place": "asheville-area",
+  "lng": -82.5556719,
+  "lat": 35.5944932,
+  "bearing": 346.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/379470280"
+  ]
+}
