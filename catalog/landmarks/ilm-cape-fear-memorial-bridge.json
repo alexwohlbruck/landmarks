@@ -1,0 +1,15 @@
+{
+  "id": "ilm-cape-fear-memorial-bridge",
+  "name": "Cape Fear Memorial Bridge",
+  "model": "ilm-cape-fear-memorial-bridge",
+  "place": "wilmington-area",
+  "lng": -77.9517221,
+  "lat": 34.2274304,
+  "bearing": 113.83,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q5034790",
+  "replaces": [
+    "way/705999580"
+  ]
+}
