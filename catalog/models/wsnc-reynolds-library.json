@@ -1,0 +1,62 @@
+{
+  "id": "wsnc-reynolds-library",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "library",
+    "colonial-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "ZSR ACB.jpg",
+      "author": "Jijithecat",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:ZSR_ACB.jpg"
+    },
+    {
+      "title": "ZSR Library at Twilight.jpg",
+      "author": "Z. Smith Reynolds Library",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:ZSR_Library_at_Twilight.jpg"
+    },
+    {
+      "title": "ZSR Wake Forest Library in 2025.jpg",
+      "author": "Matcasti",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:ZSR_Wake_Forest_Library_in_2025.jpg"
+    },
+    {
+      "title": "Z. Smith Reynolds Library - Wake Forest University.jpg",
+      "author": "Matcasti",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Z._Smith_Reynolds_Library_-_Wake_Forest_University.jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    }
+  ],
+  "file": "models/wsnc-reynolds-library.glb",
+  "detail": "models/wsnc-reynolds-library.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-reynolds-library.ts"
+}

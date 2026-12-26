@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-worrell-center",
+  "name": "Worrell Professional Center",
+  "model": "wsnc-worrell-center",
+  "place": "winston-salem-area",
+  "lng": -80.2748425,
+  "lat": 36.1371539,
+  "bearing": 327,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/31274393"
+  ]
+}
