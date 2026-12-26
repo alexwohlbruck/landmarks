@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-ohanlon-building",
+  "name": "O'Hanlon Building",
+  "model": "wsnc-ohanlon-building",
+  "place": "winston-salem-area",
+  "lng": -80.2452611,
+  "lat": 36.0985978,
+  "bearing": 352.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/343485379"
+  ],
+  "wikidata": "Q18706052"
+}
