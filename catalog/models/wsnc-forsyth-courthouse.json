@@ -1,0 +1,74 @@
+{
+  "id": "wsnc-forsyth-courthouse",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "FORYSTH COUNTY COURTHOUSE.jpg",
+      "author": "Jerrye & Roy Klotz, MD",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:FORYSTH_COUNTY_COURTHOUSE.jpg"
+    },
+    {
+      "title": "Old Forsyth County Courthouse, Winston-Salem, NC (49035759263).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Forsyth_County_Courthouse,_Winston-Salem,_NC_(49035759263).jpg"
+    },
+    {
+      "title": "Old Forsyth County Courthouse, Winston-Salem, NC (49036494037).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Forsyth_County_Courthouse,_Winston-Salem,_NC_(49036494037).jpg"
+    },
+    {
+      "title": "Winston Tower (Former Wachovia Building) Behind the Forsyth County Courthouse.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston_Tower_(Former_Wachovia_Building)_Behind_the_Forsyth_County_Courthouse.jpg"
+    },
+    {
+      "title": "Former Forsyth County Courthouse, North Carolina.jpg",
+      "author": "Indy beetle",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Former_Forsyth_County_Courthouse,_North_Carolina.jpg"
+    },
+    {
+      "title": "Old Forsyth County Courthouse, Winston-Salem, NC (49036256171).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Forsyth_County_Courthouse,_Winston-Salem,_NC_(49036256171).jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    }
+  ],
+  "file": "models/wsnc-forsyth-courthouse.glb",
+  "detail": "models/wsnc-forsyth-courthouse.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-forsyth-courthouse.ts"
+}
