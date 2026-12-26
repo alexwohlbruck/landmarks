@@ -67,6 +67,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:DAP_entrance_100604.jpg",
       "author": "Baseball Bugs",
       "license": "Public domain"
+    },
+    {
+      "title": "Durham Athletic Park 2008.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Athletic_Park_2008.jpg",
+      "author": "Maria Miracoli",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Line for tickets at Durham Athletic Park 1992.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Line_for_tickets_at_Durham_Athletic_Park_1992.jpg",
+      "author": "Kenneth C. Zirkel",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/dur-durham-athletic-park.glb",
