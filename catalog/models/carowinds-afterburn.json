@@ -160,5 +160,28 @@
       "author": "mliu92",
       "license": "CC BY-SA 2.0"
     }
-  ]
+  ],
+  "opening": {
+    "outline": [
+      [
+        [
+          28.07,
+          78.31
+        ],
+        [
+          64.05,
+          52.47
+        ],
+        [
+          57.81,
+          43.78
+        ],
+        [
+          21.83,
+          69.62
+        ]
+      ]
+    ],
+    "below": "models/carowinds-afterburn.below.glb"
+  }
 }
