@@ -1,0 +1,16 @@
+{
+  "id": "wsnc-bowman-gray-stadium",
+  "model": "wsnc-bowman-gray-stadium",
+  "place": "winston-salem-area",
+  "elevation": 0,
+  "name": "Bowman Gray Stadium",
+  "lng": -80.22197,
+  "lat": 36.08252,
+  "bearing": 0,
+  "minzoom": 14,
+  "wikidata": "Q2072723",
+  "replaces": [
+    "way/914501103",
+    "way/936656673"
+  ]
+}
