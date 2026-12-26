@@ -9,6 +9,7 @@ import { osmRef, placementBounds } from '../src/placement'
 import type { Asset } from '../src/release'
 import { hydrateIcons } from './icons'
 import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } from './landmark-map'
+import { reflectSky } from './metal'
 import { lightPreview, nightGlb } from './night-model'
 import { terrainPatch, withTerrain } from './terrain-patch'
 import { commitFile, commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink, REPO } from './viewer-source'
@@ -524,7 +525,7 @@ viewButtons.forEach(button => button.addEventListener('click', () => {
   $('model-status').textContent = ''
   draw()
 }))
-viewer.addEventListener('load', () => { $('model-status').textContent = '' })
+viewer.addEventListener('load', () => { reflectSky(viewer, dark); $('model-status').textContent = '' })
 viewer.addEventListener('error', () => { $('model-status').textContent = 'The model could not be drawn.' })
 
 $('open').addEventListener('click', () => fileInput.click())

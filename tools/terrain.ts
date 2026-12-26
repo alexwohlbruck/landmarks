@@ -320,7 +320,7 @@ async function groundAt(scene: Scene, glb: Uint8Array, place: Place): Promise<nu
     const a = j * row + i, b = a + 1, c = a + row, d = c + 1
     ix.set([a, c, b, b, c, d], t); t += 6
   }
-  const mat = { name: 'terrain', doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...TERRAIN_COLOUR, 1], roughnessFactor: 1 } }
+  const mat = { name: 'terrain', doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...TERRAIN_COLOUR, 1], metallicFactor: 0, roughnessFactor: 1 } }
   scene.primitives.unshift({ p, n: nrm, uv: null, ix, mat, flood: null })
   return top
 }

@@ -40,6 +40,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { DEFAULT_MIN_ZOOM, creditsFor, licenseFor, validateCatalog, type Catalog, type CatalogLandmark, type CatalogModel, type Credit, type Place, type ModelType, type Reference } from './catalog'
 import { bakePlacement, glbBounds, invertedFaces, triangleCount } from './glb'
+import { metalProblems } from './metal-sky'
 import { inspectGlb, type ModelInfo } from './model-info'
 import { readCatalog } from './catalog-files'
 import { osmRef, placementBounds, type OsmRef } from './placement'
@@ -167,6 +168,7 @@ export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile
         const { height, radius } = glbBounds(bytes)
         // Standing on its origin, not centred on it.
         if (!(height > 0) || !(radius > 0)) problems.push(`model "${m.id}": ${file} has no extent above its origin`)
+        for (const p of metalProblems(bytes)) problems.push(`model "${m.id}": ${file}: ${p}`)
         // Faces wound inward are see-through on the map. A few slivers in
         // a scanned mesh are tolerated; a surface wound the wrong way is not.
         for (const f of invertedFaces(bytes)) {

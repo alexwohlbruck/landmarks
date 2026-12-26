@@ -3,6 +3,7 @@ import type { GeoJSONSource } from 'maplibre-gl'
 import '@google/model-viewer'
 import type { ModelViewerElement } from '@google/model-viewer'
 import type { Asset } from '../src/release'
+import { reflectSky } from './metal'
 import { lightPreview, nightGlb } from './night-model'
 import { terrainPatch, withTerrain } from './terrain-patch'
 import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } from './landmark-map'
@@ -426,7 +427,7 @@ versionSelect.addEventListener('change', () => {
   showVersionNote(past)
   setUrl()
 })
-viewer.addEventListener('load', () => { $('model-status').textContent = '' })
+viewer.addEventListener('load', () => { reflectSky(viewer, dark); $('model-status').textContent = '' })
 viewer.addEventListener('error', () => {
   const message = document.createElement('span')
   message.textContent = 'Model could not load. '
