@@ -1,0 +1,15 @@
+{
+  "id": "avl-kenilworth-inn",
+  "name": "Kenilworth Inn",
+  "model": "avl-kenilworth-inn",
+  "place": "asheville-area",
+  "lng": -82.5408225,
+  "lat": 35.5726286,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6389292",
+  "replaces": [
+    "way/993622734"
+  ]
+}

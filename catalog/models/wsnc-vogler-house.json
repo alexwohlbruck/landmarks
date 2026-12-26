@@ -1,0 +1,76 @@
+{
+  "id": "wsnc-vogler-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "historic",
+    "moravian",
+    "brick"
+  ],
+  "description": "Silversmith John Vogler's brick house of 1819 on Salem Square, with a clock face in the gable of its door hood.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Main Street, Old Salem, Winston-Salem, NC (49036346311).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Main_Street,_Old_Salem,_Winston-Salem,_NC_(49036346311).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Main Street, Old Salem, Winston-Salem, NC (49035851508).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Main_Street,_Old_Salem,_Winston-Salem,_NC_(49035851508).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Main Street, Old Salem, Winston-Salem, NC (49035850078).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Main_Street,_Old_Salem,_Winston-Salem,_NC_(49035850078).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Main Street, Old Salem, Winston-Salem, NC (49035849883).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Main_Street,_Old_Salem,_Winston-Salem,_NC_(49035849883).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "John Vogler House",
+      "url": "https://www.flickr.com/photos/teemu08/7802003932",
+      "author": "Teemu008",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-vogler-house.glb",
+  "source": "generators/wsnc-vogler-house.ts",
+  "detail": "models/wsnc-vogler-house.detail.glb",
+  "detailZoom": 16
+}

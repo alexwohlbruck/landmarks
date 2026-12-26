@@ -1,0 +1,68 @@
+{
+  "id": "ilm-cameron-art-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-museum",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cameron Art Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cameron_Art_Museum.jpg",
+      "author": "Starjelly3201",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cameron Art Museum Front.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cameron_Art_Museum_Front.jpg",
+      "author": "Edward Orde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cameron Art Museum Rear.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cameron_Art_Museum_Rear.jpg",
+      "author": "Edward Orde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cameron Art Museum in November 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cameron_Art_Museum_in_November_2022.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "South 17th Street, Wilmington (October 2023) 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_17th_Street,_Wilmington_(October_2023)_05.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Independence Boulevard, Wilmington (October 2023) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Independence_Boulevard,_Wilmington_(October_2023)_01.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/ilm-cameron-art-museum.glb",
+  "detail": "models/ilm-cameron-art-museum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-cameron-art-museum.ts"
+}

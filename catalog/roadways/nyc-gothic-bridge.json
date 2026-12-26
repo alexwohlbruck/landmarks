@@ -1,0 +1,21 @@
+{
+  "landmark": "nyc-gothic-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 33.98,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [179679731],
+      "spread": 0.18,
+      "line": [
+        [-73.9621964, 40.7890284, 39.2],
+        [-73.9620516, 40.7888985, 38.69],
+        [-73.9619792, 40.7888335, 38.32],
+        [-73.9619738, 40.7888287, 38.29]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

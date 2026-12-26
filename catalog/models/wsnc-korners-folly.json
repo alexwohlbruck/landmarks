@@ -1,0 +1,113 @@
+{
+  "id": "wsnc-korners-folly",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "historic",
+    "museum",
+    "victorian",
+    "brick"
+  ],
+  "description": "Decorator Jule Gilmer Körner's eccentric brick house of 1880 in Kernersville, with crossed steep gables, clustered chimney flues and a castle gateway.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Korner's Folly - Kernersville.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Korner's_Folly_-_Kernersville.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Korner's Folly Kernersville NC Jan 2015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Korner's_Folly_Kernersville_NC_Jan_2015.jpg",
+      "author": "Pubdog",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Körner's Folly, Kernersville, North Carolina LCCN2011633040.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:Körner's_Folly,_Kernersville,_North_Carolina_LCCN2011633040.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Körner's Folly, a mansion derided as excessive when the owner built it in this small town. Kernersville, North Carolina LCCN2011633856.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:Körner's_Folly,_a_mansion_derided_as_excessive_when_the_owner_built_it_in_this_small_town._Kernersville,_North_Carolina_LCCN2011633856.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Körner's Folly, a home built by Jule Gilmer Körner, labelled by many of his neighbors as the strangest home in America, Kernersville, North Carolina LCCN2011635590.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:Körner's_Folly,_a_home_built_by_Jule_Gilmer_Körner,_labelled_by_many_of_his_neighbors_as_the_strangest_home_in_America,_Kernersville,_North_Carolina_LCCN2011635590.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "EXTERIOR, SOUTH FRONT, GENERAL VIEW - Korner's Folly, 271 South Main Street, Kernersville, Forsyth County, NC HABS NC,34-KERN,1-1.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:EXTERIOR,_SOUTH_FRONT,_GENERAL_VIEW_-_Korner's_Folly,_271_South_Main_Street,_Kernersville,_Forsyth_County,_NC_HABS_NC,34-KERN,1-1.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "EXTERIOR, SOUTH FRONT, FROM AN ANGLE - Korner's Folly, 271 South Main Street, Kernersville, Forsyth County, NC HABS NC,34-KERN,1-2.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:EXTERIOR,_SOUTH_FRONT,_FROM_AN_ANGLE_-_Korner's_Folly,_271_South_Main_Street,_Kernersville,_Forsyth_County,_NC_HABS_NC,34-KERN,1-2.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "EXTERIOR, EAST SIDE - Korner's Folly, 271 South Main Street, Kernersville, Forsyth County, NC HABS NC,34-KERN,1-3.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:EXTERIOR,_EAST_SIDE_-_Korner's_Folly,_271_South_Main_Street,_Kernersville,_Forsyth_County,_NC_HABS_NC,34-KERN,1-3.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "EXTERIOR, WEST SIDE - Korner's Folly, 271 South Main Street, Kernersville, Forsyth County, NC HABS NC,34-KERN,1-4.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:EXTERIOR,_WEST_SIDE_-_Korner's_Folly,_271_South_Main_Street,_Kernersville,_Forsyth_County,_NC_HABS_NC,34-KERN,1-4.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "EXTERIOR, REAR VIEW, TAKEN FROM THE NORTH - Korner's Folly, 271 South Main Street, Kernersville, Forsyth County, NC HABS NC,34-KERN,1-5.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:EXTERIOR,_REAR_VIEW,_TAKEN_FROM_THE_NORTH_-_Korner's_Folly,_271_South_Main_Street,_Kernersville,_Forsyth_County,_NC_HABS_NC,34-KERN,1-5.tif",
+      "author": "Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Korner's Folly, HABS NC-208, ten measured drawings, 1961",
+      "url": "https://commons.wikimedia.org/wiki/Category:K%C3%B6rner%27s_Folly",
+      "author": "Joseph Bickett Bass, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-korners-folly.glb",
+  "source": "generators/wsnc-korners-folly.ts",
+  "detail": "models/wsnc-korners-folly.detail.glb",
+  "detailZoom": 16
+}

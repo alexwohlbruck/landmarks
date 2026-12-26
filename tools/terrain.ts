@@ -259,6 +259,14 @@ export async function placeOnTerrain(prims: ReturnType<typeof readGlb>, place: P
   return { lift, shift, ground, lowest, own, contacts, contactGround, fill, raw, rise, n, bounds: { minX, maxX, minY, maxY, minZ, maxZ } }
 }
 
+/** The terrain height at which the map stands a model's y = 0. */
+export async function standingHeight(prims: ReturnType<typeof readGlb>, place: Place): Promise<number> {
+  return atCoveredZoom(async () => {
+    const { lowest, shift } = await placeOnTerrain(prims, place)
+    return lowest + shift
+  })
+}
+
 /** The ground drawn around a model in a terrain scene: how far past its plan, as a share of its size, and at least this many metres. */
 const SURROUND = 0.35, SURROUND_MIN = 12
 const TERRAIN_COLOUR = [0.37, 0.42, 0.31]
@@ -320,7 +328,7 @@ async function groundAt(scene: Scene, glb: Uint8Array, place: Place): Promise<nu
     const a = j * row + i, b = a + 1, c = a + row, d = c + 1
     ix.set([a, c, b, b, c, d], t); t += 6
   }
-  const mat = { name: 'terrain', doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...TERRAIN_COLOUR, 1], roughnessFactor: 1 } }
+  const mat = { name: 'terrain', doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...TERRAIN_COLOUR, 1], metallicFactor: 0, roughnessFactor: 1 } }
   scene.primitives.unshift({ p, n: nrm, uv: null, ix, mat, flood: null })
   return top
 }

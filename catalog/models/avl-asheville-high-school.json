@@ -1,0 +1,158 @@
+{
+  "id": "avl-asheville-high-school",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "school",
+    "art-deco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Asheville High School, Asheville, NC (45917759784).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45917759784).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45917757424).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45917757424).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45917750434).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45917750434).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727615485).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727615485).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (31701043377).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(31701043377).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727611455).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727611455).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (46590032502).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(46590032502).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727630805).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727630805).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727593735).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727593735).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727592535).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727592535).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727597065).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727597065).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727597945).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727597945).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727599915).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727599915).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727601635).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727601635).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (31701039087).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(31701039087).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727596225).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727596225).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45917723454).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45917723454).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School, Asheville, NC (45727593195).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School,_Asheville,_NC_(45727593195).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville High School.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School.jpg",
+      "author": "Elizabeth H. Jones",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville HS.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_HS.jpg",
+      "author": "Jen G. Bowen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Asheville High School 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_High_School_02.JPG",
+      "author": "Elisa.rolle",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-asheville-high-school.glb",
+  "source": "generators/avl-asheville-high-school.ts",
+  "detail": "models/avl-asheville-high-school.detail.glb",
+  "detailZoom": 16
+}

@@ -19,8 +19,138 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/la-dodger-stadium.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Dodger Stadium and Chavez Ravine near view, Chicago Cubs at Los Angeles Dodgers, (April 12, 2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_and_Chavez_Ravine_near_view,_Chicago_Cubs_at_Los_Angeles_Dodgers,_(April_12,_2025).jpg",
+      "author": "Spatms",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dodger Stadium grandstand with focus on Dodgers Logo, Chicago Cubs at Los Angeles Dodgers, (April 12, 2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_grandstand_with_focus_on_Dodgers_Logo,_Chicago_Cubs_at_Los_Angeles_Dodgers,_(April_12,_2025).jpg",
+      "author": "Spatms",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dodger Stadium grandstand with lights, Chicago Cubs at Los Angeles Dodgers, (April 12, 2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_grandstand_with_lights,_Chicago_Cubs_at_Los_Angeles_Dodgers,_(April_12,_2025).jpg",
+      "author": "Spatms",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dodger Stadium upper deck on first base side, Chicago Cubs at Los Angeles Dodgers, (April 12, 2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_upper_deck_on_first_base_side,_Chicago_Cubs_at_Los_Angeles_Dodgers,_(April_12,_2025).jpg",
+      "author": "Spatms",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dodger Stadium upper deck on third base side, Chicago Cubs at Los Angeles Dodgers, (April 12, 2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_upper_deck_on_third_base_side,_Chicago_Cubs_at_Los_Angeles_Dodgers,_(April_12,_2025).jpg",
+      "author": "Spatms",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dodgers Stadium grandstand, Chicago Cubs at Los Angeles Dodgers (April 12, 2025) - Copy",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodgers_Stadium_grandstand,_Chicago_Cubs_at_Los_Angeles_Dodgers_(April_12,_2025)_-_Copy.jpg",
+      "author": "Spatms",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dodger Stadium - September 11, 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_-_September_11,_2024.jpg",
+      "author": "Sammythecat7",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Dodgerstadium2025nlds",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodgerstadium2025nlds.jpg",
+      "author": "Spanneraol",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DodgerstadiumNLWC",
+      "url": "https://commons.wikimedia.org/wiki/File:DodgerstadiumNLWC.jpg",
+      "author": "Spanneraol",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Aerial view of Dodger Stadium, April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Dodger_Stadium,_April_2024.JPG",
+      "author": "Pi.1415926535",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dodger Stadium, also sometimes called Chavez Ravine, is a stadium in Los Angeles, California LCCN2013632695",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium,_also_sometimes_called_Chavez_Ravine,_is_a_stadium_in_Los_Angeles,_California_LCCN2013632695.jpg",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Dodger Stadium and DTLA",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_and_DTLA.jpg",
+      "author": "Cody Williams",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dodger Stadium (36133702030)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_(36133702030).jpg",
+      "author": "redlegsfan21",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Entrance, Dodger Stadium, Los Angeles, California (14331403567)",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance,_Dodger_Stadium,_Los_Angeles,_California_(14331403567).jpg",
+      "author": "Ken Lund",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Entrance, Dodger Stadium, Los Angeles, California (14516759572)",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance,_Dodger_Stadium,_Los_Angeles,_California_(14516759572).jpg",
+      "author": "Ken Lund",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar CA_LosAngeles_1_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "LARIAC 2020 building footprint 2014092851630000 (Los Angeles County), plan only",
+      "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/LARIAC_Buildings_2020/MapServer",
+      "author": "LARIAC, County of Los Angeles, Pictometry, EagleView",
+      "license": "Not stated by the county; measured from only, nothing copied"
+    },
+    {
+      "title": "OpenStreetMap way/1353249584",
+      "url": "https://www.openstreetmap.org/way/1353249584",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ]
 }

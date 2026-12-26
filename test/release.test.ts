@@ -166,7 +166,7 @@ test('publishes a detail file as the detail LOD, baked like the low one', () => 
   expect(sha(files.get(detail!.url.slice(1))!)).toBe(detail!.sha256)
   expect(detail!.sha256).not.toBe(sha(new Uint8Array(readFileSync(join(ROOT, 'models/chrysler-building.glb')))))
   expect(vegas.detailZoom).toBe(16)
-  expect(assets.find((a) => a.model === 'chrysler-building')!.detailZoom).toBeUndefined()
+  expect(assets.find((a) => a.model === 'statue-of-liberty')!.detailZoom).toBeUndefined()
 })
 
 test('publishes an opening turned with its model, and what is below as a file of its own', () => {

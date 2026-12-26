@@ -19,8 +19,126 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/sf-oracle-park.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Aerial photograph of AT&T Park, home of the San Francisco Giants.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_AT%26T_Park%2C_home_of_the_San_Francisco_Giants.jpg",
+      "author": "Grant.gibson",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "AT&T Park - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:AT%26T_Park_-_panoramio.jpg",
+      "author": "Javier Branas",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "AT&T Park SW side 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:AT%26T_Park_SW_side_1.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "AT&T Park western side 5.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:AT%26T_Park_western_side_5.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "AT&T Park northern side 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:AT%26T_Park_northern_side_1.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Oracle Park - August 2025 - Sarah Stierch - 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oracle_Park_-_August_2025_-_Sarah_Stierch_-_01.jpg",
+      "author": "Missvain",
+      "license": "CC0"
+    },
+    {
+      "title": "Oracle Park - August 2025 - Sarah Stierch.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oracle_Park_-_August_2025_-_Sarah_Stierch.jpg",
+      "author": "Missvain",
+      "license": "CC0"
+    },
+    {
+      "title": "Willie Mays Gate at AT&T Park (TK).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Willie_Mays_Gate_at_AT%26T_Park_%28TK%29.JPG",
+      "author": "Tobias Kleinlercher / Wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Oracle Park 1 2024-04-23.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oracle_Park_1_2024-04-23.jpg",
+      "author": "Fastily",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Oracle Park 2025-07-12 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oracle_Park_2025-07-12_1.jpg",
+      "author": "Yelderberry",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OraclePark2020Renovation.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:OraclePark2020Renovation.jpg",
+      "author": "CollegeHoopsFan2019",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coca Cola and Glove at Oracle Park.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Coca_Cola_and_Glove_at_Oracle_Park.jpg",
+      "author": "PcK.10",
+      "license": "CC0"
+    },
+    {
+      "title": "Oracle Park 2021.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oracle_Park_2021.jpg",
+      "author": "Chris6d",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Oracle Park 4 2023-11-14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oracle_Park_4_2023-11-14.jpg",
+      "author": "Fastily",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panorama of AT&T Park at night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_of_AT%26T_Park_at_night.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar CA_SanFrancisco_1_B23 (2023)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NAIP aerial imagery",
+      "url": "https://naip-usdaonline.hub.arcgis.com/",
+      "author": "USDA",
+      "license": "Public domain"
+    }
+  ]
 }

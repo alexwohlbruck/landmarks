@@ -3,10 +3,12 @@
  *
  * A small z-buffer rasteriser with Parchment's landmark lighting: faces turned
  * from the sun keep 72% of their colour, so contrast is as flat as on the map.
+ * Bare metal (glTF `metallicFactor`) reflects a simple sky and ground instead.
  * Shared by `preview.ts` (every view of one model) and `sheet.ts` (a grid of
  * many models for a pull request).
  */
 import { inflateSync } from 'node:zlib'
+import { metalColor, metalOf } from '../src/metal-sky'
 
 export type Bitmap = { w: number; h: number; data: Uint8Array }
 type Mip = { w: number; h: number; data: Float32Array }
@@ -172,7 +174,7 @@ export function render(scene: Scene, w: number, h: number, az: number, el: numbe
   for (const [prim, pass] of passes) {
     // The map draws lamps only at night.
     if (!night && (prim.mat.name ?? '').startsWith('lamp')) continue
-    const alpha = opacity(prim)
+    const alpha = opacity(prim), metal = metalOf(prim.mat)
     const { p, n, uv, ix, mat, flood } = prim, glow = night ? glows(mat.name ?? '') : null, neon = night && (mat.name ?? '').startsWith('neon'), pbr = mat.pbrMetallicRoughness, tex = pbr.baseColorTexture ? textures[gltf.textures[pbr.baseColorTexture.index].source] : null
     const pos: number[][] = [], normal: number[][] = []
     for (let i = 0; i < p.length / 3; i++) {
@@ -226,13 +228,16 @@ export function render(scene: Scene, w: number, h: number, az: number, el: numbe
         // Glass reflects the sky whichever way it faces, so it is barely shaded, as on the map.
         const light = alpha < 1 ? 0.92 + 0.08 * (dot(smooth, sun) * 0.5 + 0.5) : 0.72 + 0.28 * (dot(smooth, sun) * 0.5 + 0.5)
         const spec = pbr.roughnessFactor < 0.5 ? Math.pow(Math.max(0, dot(smooth, half)), 35) * 0.055 : 0
+        // Map axes to glTF's, where the reflected sky is: (x, y, z) → (x, z, -y).
+        const mirror = metal ? metalColor(color, pbr.roughnessFactor ?? 1, [smooth[0], smooth[2], -smooth[1]], [camera[0], camera[2], -camera[1]], night) : null
+        const shine = (v: number, j: number) => mirror ? v + (mirror[j] - v) * metal : v
         if (!night) {
-          for (let j = 0; j < 3; j++) buffer[at * 3 + j] += (Math.min(1, color[j] * Math.pow(light, 2.2) + spec) - buffer[at * 3 + j]) * opacity
+          for (let j = 0; j < 3; j++) buffer[at * 3 + j] += (shine(Math.min(1, color[j] * Math.pow(light, 2.2) + spec), j) - buffer[at * 3 + j]) * opacity
           continue
         }
         const f = flood ? (wa * flood[ids[0]] + wb * flood[ids[1]] + wc * flood[ids[2]]) * NIGHT.floodStrength : 0
         for (let j = 0; j < 3; j++) {
-          const dim = color[j] * Math.pow(light, 2.2) * NIGHT.dim + NIGHT.tint[j]
+          const dim = shine(color[j] * Math.pow(light, 2.2) * NIGHT.dim + NIGHT.tint[j], j)
           const lit = color[j] * NIGHT.flood[j] * Math.pow(light, 2.2)
           buffer[at * 3 + j] += ((glow ? glow[j] : neon ? neonGlow(color)[j] : Math.min(1, dim + (lit - dim) * f)) - buffer[at * 3 + j]) * opacity
         }

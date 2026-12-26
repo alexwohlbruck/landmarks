@@ -19,8 +19,132 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/chi-wrigley-field.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Wrigley Field NE.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_NE.jpg",
+      "author": "Sea Cow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wrigley Field S.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_S.jpg",
+      "author": "Sea Cow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wrigley Field in line with home plate.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_in_line_with_home_plate.jpg",
+      "author": "Sea Cow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wrigley Field in line with sign.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_in_line_with_sign.jpg",
+      "author": "Sea Cow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wrigley Field after a game.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_after_a_game.jpg",
+      "author": "Keiteay",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wrigley Field scoreboard flags.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_scoreboard_flags.jpg",
+      "author": "Keiteay",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wrigley Field grandstand exterior, November 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_grandstand_exterior,_November_2025.jpg",
+      "author": "Spatms",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wrigley Field marquee sign at Clark Street and Addison Street.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_marquee_sign_at_Clark_Street_and_Addison_Street.jpeg",
+      "author": "Dough4872",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philadelphia Phillies at Chicago Cubs (July 4, 2024) IMG 8694.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Philadelphia_Phillies_at_Chicago_Cubs_(July_4,_2024)_IMG_8694.jpg",
+      "author": "SecretName101",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Philadelphia Phillies at Chicago Cubs (July 4, 2024) IMG 8717.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Philadelphia_Phillies_at_Chicago_Cubs_(July_4,_2024)_IMG_8717.jpg",
+      "author": "SecretName101",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Backside of Wrigley Field centerfield scoreboard ahead of Cincinnati Reds at Chicago Cubs game on September 28, 2024 (54288655959).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Backside_of_Wrigley_Field_centerfield_scoreboard_ahead_of_Cincinnati_Reds_at_Chicago_Cubs_game_on_September_28,_2024_(54288655959).jpg",
+      "author": "Nairn McWilliams",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Frozen Confines IMG 4908.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Frozen_Confines_IMG_4908.jpg",
+      "author": "SecretName101",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wrigley Field football 2a (54147218396) (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_football_2a_(54147218396)_(1).jpg",
+      "author": "rabesphoto from Avon Lake, Ohio, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Wrigley Field - Addison and Sheffield (51484052613).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_-_Addison_and_Sheffield_(51484052613).jpg",
+      "author": "Joe Passe",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Cubs 036 (30718036035).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cubs_036_(30718036035).jpg",
+      "author": "GabboT",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar IL_4County_Cook_2017",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap relation/17238872, way/1265638385, way/1265638386, way/1265761900 and 1 more, named in the generator",
+      "url": "https://www.openstreetmap.org/relation/17238872",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ]
 }

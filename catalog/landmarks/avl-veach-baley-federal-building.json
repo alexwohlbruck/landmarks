@@ -1,0 +1,14 @@
+{
+  "id": "avl-veach-baley-federal-building",
+  "name": "Veach-Baley Federal Building",
+  "model": "avl-veach-baley-federal-building",
+  "place": "asheville-area",
+  "lng": -82.5579688,
+  "lat": 35.5940632,
+  "bearing": 345.49,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/378466720"
+  ]
+}

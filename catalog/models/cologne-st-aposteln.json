@@ -1,0 +1,154 @@
+{
+  "id": "cologne-st-aposteln",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-st-aposteln.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q526047",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. Aposteln Köln - Ostseite (4539).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Aposteln_Köln_-_Ostseite_(4539).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Apostelnkirche, Justizzentrum, Uni-Center, Köln-4319.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Apostelnkirche,_Justizzentrum,_Uni-Center,_Köln-4319.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Aposteln Köln - Westseite mit Kirchturm-1069.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Aposteln_Köln_-_Westseite_mit_Kirchturm-1069.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Aposteln Köln - Westseite mit Kirchturm-1067.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Aposteln_Köln_-_Westseite_mit_Kirchturm-1067.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln St. Aposteln v N.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_St._Aposteln_v_N.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St Aposteln (Ostseite), Apostelnstraße, Köln, 2024-03-16, yj.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Aposteln_(Ostseite),_Apostelnstraße,_Köln,_2024-03-16,_yj.jpg",
+      "author": "Fyrtaarn",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Hahnenstraße vor St. Aposteln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Hahnenstraße_vor_St._Aposteln.jpg",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2025 St. Aposteln (Köln) (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_St._Aposteln_(Köln)_(1).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2025 St. Aposteln (Köln) (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_St._Aposteln_(Köln)_(3).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2025 St. Aposteln (Köln) (6a).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_St._Aposteln_(Köln)_(6a).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Aposteln 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Aposteln_2018.jpg",
+      "author": "Michael Wittwer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kirche St. Aposteln 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_St._Aposteln_3.jpg",
+      "author": "Johan Bakker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Die Basilika St. Aposteln in Köln - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Basilika_St._Aposteln_in_Köln_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "St Aposteln Ostturm Koeln2007.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Aposteln_Ostturm_Koeln2007.jpg",
+      "author": "VollwertBIT",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Köln Basilika St. Aposteln Turm 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Basilika_St._Aposteln_Turm_2.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Aposteln Köln - Seitenansicht - 1899.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Aposteln_Köln_-_Seitenansicht_-_1899.jpg",
+      "author": "author not given, 1899",
+      "license": "Public domain"
+    },
+    {
+      "title": "St. Aposteln Köln - Grundriss - 1899.png",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Aposteln_Köln_-_Grundriss_-_1899.png",
+      "author": "author not given, 1899",
+      "license": "Public domain"
+    },
+    {
+      "title": "St. Aposteln Köln - Aussenansicht Nordseite - 1899.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Aposteln_Köln_-_Aussenansicht_Nordseite_-_1899.jpg",
+      "author": "author not given, 1899",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band6 Abt4 - 0175.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band6_Abt4_-_0175.jpg",
+      "author": "Paul Clemen, Hugo Rathgens, Wilhelm Ewald",
+      "license": "Public domain"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-st-aposteln.glb",
+  "source": "generators/cologne-st-aposteln.ts"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "avl-biltmore-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "modernist",
+    "concrete"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Built 1978-1981 as the Akzona Building, designed by I. M. Pei & Partners.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Akzona-Biltmore Building, Asheville, NC (32869271638)",
+      "url": "https://commons.wikimedia.org/wiki/File:Akzona-Biltmore_Building,_Asheville,_NC_(32869271638).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Akzona-Biltmore Building, Asheville, NC (45829073045)",
+      "url": "https://commons.wikimedia.org/wiki/File:Akzona-Biltmore_Building,_Asheville,_NC_(45829073045).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Akzona-Biltmore Building, Asheville, NC (45829086685)",
+      "url": "https://commons.wikimedia.org/wiki/File:Akzona-Biltmore_Building,_Asheville,_NC_(45829086685).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Akzona-Biltmore Building, Asheville, NC (46691736472)",
+      "url": "https://commons.wikimedia.org/wiki/File:Akzona-Biltmore_Building,_Asheville,_NC_(46691736472).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Akzona-Biltmore Building, Asheville, NC (46691741212)",
+      "url": "https://commons.wikimedia.org/wiki/File:Akzona-Biltmore_Building,_Asheville,_NC_(46691741212).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Akzona-Biltmore Building, Asheville, NC (46691742152)",
+      "url": "https://commons.wikimedia.org/wiki/File:Akzona-Biltmore_Building,_Asheville,_NC_(46691742152).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Biltmore Corporate Office in Asheville, NC IMG 5208",
+      "url": "https://commons.wikimedia.org/wiki/File:Biltmore_Corporate_Office_in_Asheville,_NC_IMG_5208.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Asheville North Carolina Skyline July 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_North_Carolina_Skyline_July_2023.jpg",
+      "author": "Asheville Photography",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville downtown from atop City Building",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_downtown_from_atop_City_Building.jpg",
+      "author": "Selena N. B. H.",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/avl-biltmore-building.glb",
+  "source": "generators/avl-biltmore-building.ts",
+  "detail": "models/avl-biltmore-building.detail.glb",
+  "detailZoom": 16
+}

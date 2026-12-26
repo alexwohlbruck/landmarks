@@ -1,0 +1,18 @@
+{
+  "id": "cologne-muelheimer-bruecke",
+  "name": "Mülheimer Brücke",
+  "model": "cologne-muelheimer-bruecke",
+  "place": "cologne",
+  "lng": 6.9955639,
+  "lat": 50.9642544,
+  "bearing": 26.15,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q316377",
+  "replaces": [
+    "way/583391135",
+    "way/1416128950",
+    "way/1416128951",
+    "way/1416128952"
+  ]
+}

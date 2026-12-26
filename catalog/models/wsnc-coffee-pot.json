@@ -1,0 +1,105 @@
+{
+  "id": "wsnc-coffee-pot",
+  "file": "models/wsnc-coffee-pot.glb",
+  "detail": "models/wsnc-coffee-pot.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-coffee-pot.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "historic",
+    "trade-sign",
+    "roadside-attraction"
+  ],
+  "description": "A giant tin coffee pot made in 1858 by the tinsmith brothers Julius and Samuel Mickey as the sign of their Salem shop, now on a post at the north end of Old Salem.",
+  "references": [
+    {
+      "title": "The Coffee Pot (Winston-Salem, North Carolina)",
+      "url": "https://en.wikipedia.org/wiki/The_Coffee_Pot_(Winston-Salem,_North_Carolina)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Mickey Coffee Pot, Winston-Salem, 2025-03-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Mickey_Coffee_Pot,_Winston-Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Mickey Coffee Pot, Winston-Salem, 2025-03-01-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Mickey_Coffee_Pot,_Winston-Salem,_2025-03-01-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Mickey Coffee Pot, Winston-Salem, 2025-03-01-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Mickey_Coffee_Pot,_Winston-Salem,_2025-03-01-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Plaque, Mickey Coffee Pot, Winston-Salem, 2025-03-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaque,_Mickey_Coffee_Pot,_Winston-Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Old Salem October 2022 3 (The Coffee Pot)",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Salem_October_2022_3_(The_Coffee_Pot).jpg",
+      "author": "Michael Barera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Coffee pot in Winston-Salem (2325952270)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Coffee_pot_in_Winston-Salem_(2325952270).jpg",
+      "author": "Philip Matarese",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Winston-Salem Coffee Pot",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_Coffee_Pot.jpg",
+      "author": "Raymundmitchell",
+      "license": "CC0"
+    },
+    {
+      "title": "Old-salem-coffee-pot north-carolina us - 51622696829",
+      "url": "https://commons.wikimedia.org/wiki/File:Old-salem-coffee-pot_north-carolina_us_-_51622696829.jpg",
+      "author": "_Explanders",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Julius Mickey",
+      "kind": "person",
+      "role": "original artist",
+      "url": "https://en.wikipedia.org/wiki/The_Coffee_Pot_(Winston-Salem,_North_Carolina)"
+    },
+    {
+      "name": "Samuel Mickey",
+      "kind": "person",
+      "role": "original artist",
+      "url": "https://en.wikipedia.org/wiki/The_Coffee_Pot_(Winston-Salem,_North_Carolina)"
+    }
+  ]
+}

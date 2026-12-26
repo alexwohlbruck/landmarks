@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-forsyth-courthouse",
+  "name": "Forsyth County Courthouse (1926)",
+  "model": "wsnc-forsyth-courthouse",
+  "place": "winston-salem-area",
+  "lng": -80.2444311,
+  "lat": 36.098113,
+  "bearing": 352.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/343485380"
+  ],
+  "wikidata": "Q18706136"
+}

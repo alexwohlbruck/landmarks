@@ -1,0 +1,63 @@
+{
+  "id": "ilm-railroad-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "railroad",
+    "warehouse",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wilmington Railroad Museum - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilmington_Railroad_Museum_-_1.jpg",
+      "author": "APK",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "WRRM pic.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WRRM_pic.jpg",
+      "author": "Wilmington Railroad Museum",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wilmington Railroad Museum - 13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilmington_Railroad_Museum_-_13.jpg",
+      "author": "APK",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Atlantic Coast Line No. 250 at the Wilmington Railroad Museum in Wilmington, NC, February 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Atlantic_Coast_Line_No._250_at_the_Wilmington_Railroad_Museum_in_Wilmington,_NC,_February_2023.jpg",
+      "author": "David Wilson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Railroad Museum in Wilmington, NC IMG 4452.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Railroad_Museum_in_Wilmington,_NC_IMG_4452.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/ilm-railroad-museum.glb",
+  "detail": "models/ilm-railroad-museum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-railroad-museum.ts"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ilm-skyline-center",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "city-hall",
+    "glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Pharmaceutical Product Development Headquarters.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pharmaceutical_Product_Development_Headquarters.jpg",
+      "author": "EoRdE6",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ppdtowerwilm.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Ppdtowerwilm.JPG",
+      "author": "Itsmytimenow07",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Riverfront, Wilmington, NC 28401, USA - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Riverfront,_Wilmington,_NC_28401,_USA_-_panoramio.jpg",
+      "author": "Idawriter",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Riverfront, Wilmington, NC 28401, USA - panoramio (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Riverfront,_Wilmington,_NC_28401,_USA_-_panoramio_(2).jpg",
+      "author": "Idawriter",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Northern downtown Wilmington NC.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Northern_downtown_Wilmington_NC.JPG",
+      "author": "M Tirrell Rhines",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Northern wilmington nc riverfront.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Northern_wilmington_nc_riverfront.JPG",
+      "author": "Itsmytimenow07",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/ilm-skyline-center.glb",
+  "detail": "models/ilm-skyline-center.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-skyline-center.ts"
+}

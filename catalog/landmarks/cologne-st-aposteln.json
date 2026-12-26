@@ -1,0 +1,30 @@
+{
+  "id": "cologne-st-aposteln",
+  "name": "St. Aposteln",
+  "model": "cologne-st-aposteln",
+  "place": "cologne",
+  "lng": 6.9449986,
+  "lat": 50.9365984,
+  "bearing": 0.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q526047",
+  "replaces": [
+    "way/282443595",
+    "way/689924874",
+    "way/689924875",
+    "way/689924878",
+    "way/689924881",
+    "way/689924882",
+    "way/689924883",
+    "way/689924884",
+    "way/689924885",
+    "way/689924886",
+    "way/689924887",
+    "way/689924890",
+    "way/689924894",
+    "way/689924898",
+    "way/689924901",
+    "way/689924904"
+  ]
+}

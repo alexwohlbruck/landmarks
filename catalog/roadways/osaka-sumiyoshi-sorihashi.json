@@ -1,0 +1,14 @@
+{
+  "landmark": "osaka-sumiyoshi-sorihashi",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [185396181],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

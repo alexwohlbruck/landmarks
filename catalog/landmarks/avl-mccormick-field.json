@@ -1,0 +1,16 @@
+{
+  "id": "avl-mccormick-field",
+  "name": "HomeTrust Park (McCormick Field)",
+  "model": "avl-mccormick-field",
+  "place": "asheville-area",
+  "lng": -82.54911,
+  "lat": 35.58744,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6800567",
+  "replaces": [
+    "way/916265044",
+    "way/1336835858"
+  ]
+}

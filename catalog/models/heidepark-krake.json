@@ -1,0 +1,84 @@
+{
+  "id": "heidepark-krake",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/heidepark-krake.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOP20 aerial, 2026-05-02",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "Heide-Park Soltau Krake.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide-Park_Soltau_Krake.jpg",
+      "author": "Freak-Line-Community",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "KRAKE gesamtansicht.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:KRAKE_gesamtansicht.JPG",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "KRAKE Mauldurchfahrt.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:KRAKE_Mauldurchfahrt.JPG",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "KRAKE 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:KRAKE_1.jpg",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (35).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_%2835%29.jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (62).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_%2862%29.jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Krake Layout.svg",
+      "url": "https://commons.wikimedia.org/wiki/File:Krake_Layout.svg",
+      "author": "Fritz Spitzkohl",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/heidepark-krake.glb",
+  "source": "generators/heidepark-krake.ts"
+}

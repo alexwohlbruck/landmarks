@@ -1,0 +1,27 @@
+{
+  "id": "cologne-st-ursula",
+  "name": "St. Ursula",
+  "model": "cologne-st-ursula",
+  "place": "cologne",
+  "lng": 6.9542589,
+  "lat": 50.9457067,
+  "bearing": 357.75,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q266866",
+  "replaces": [
+    "way/27780576",
+    "way/691029281",
+    "way/691029245",
+    "way/691029243",
+    "way/691029247",
+    "way/691029278",
+    "way/691029271",
+    "way/691029266",
+    "way/691029251",
+    "way/691029262",
+    "way/691029259",
+    "way/691029274",
+    "way/691029255"
+  ]
+}

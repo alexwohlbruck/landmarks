@@ -1,0 +1,20 @@
+{
+  "landmark": "nyc-lullwater-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 18.7,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [59664786],
+      "spread": 0.12,
+      "line": [
+        [-73.9659223, 40.6607089, 22.28],
+        [-73.9658625, 40.6605869, 22.16],
+        [-73.9658326, 40.6605259, 22.06]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}
