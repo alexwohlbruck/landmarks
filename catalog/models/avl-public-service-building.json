@@ -1,0 +1,111 @@
+{
+  "id": "avl-public-service-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "historic",
+    "terracotta"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "An eight-storey brick office tower of 1929 by Beacham & LeGrand, with polychrome terracotta on its base and crown.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Public Service Building Asheville 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building_Asheville_1.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Public Service Building Asheville 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building_Asheville_2.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville, NC January 2020 - Patton Ave",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville,_NC_January_2020_-_Patton_Ave.jpg",
+      "author": "chucka_nc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Public Service Building - Ca. 1925",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building_-_Ca._1925.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Public Service Building, Asheville, NC (31801754287)",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building,_Asheville,_NC_(31801754287).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Public Service Building, Asheville, NC (31801753847)",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building,_Asheville,_NC_(31801753847).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Public Service Building, Asheville, NC (31801753497)",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building,_Asheville,_NC_(31801753497).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Public Service Building, Asheville, NC Feb 2019 - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building,_Asheville,_NC_Feb_2019_-_1.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Public Service Building Asheville 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building_Asheville_3.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Downtown Asheville Historic District 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Asheville_Historic_District_02.JPG",
+      "author": "Elisa.rolle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Public Service Building, Asheville, NC (45827775795)",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building,_Asheville,_NC_(45827775795).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Public Service Building, Asheville, NC (45827775145)",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building,_Asheville,_NC_(45827775145).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Public Service Building, Asheville, NC Feb 2019 - 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Public_Service_Building,_Asheville,_NC_Feb_2019_-_2.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/avl-public-service-building.glb",
+  "source": "generators/avl-public-service-building.ts",
+  "detail": "models/avl-public-service-building.detail.glb",
+  "detailZoom": 16
+}
