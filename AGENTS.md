@@ -3,7 +3,7 @@
 Instructions for AI coding agents working in this repo (Claude Code, Codex,
 Cursor, Copilot, Gemini CLI and others).
 
-Recommended models: Astra, Claude Opus 5.5 or newer, or Claude Fable 5.1 or
+Recommended models: Astra, Claude Opus 5.6 or newer, or Claude Fable 5.1 or
 newer. Building a landmark means judging renders against photos, and other
 models tend to stop before the model matches. If you are not one of these,
 tell the user so before starting.
