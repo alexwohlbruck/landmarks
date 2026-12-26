@@ -1,0 +1,91 @@
+{
+  "id": "avl-bowen-bridge",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "girder-bridge",
+    "interstate"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Twin girder bridges, the first built in 1950, that carry I-26 and I-240 high over the French Broad River. Also called the Smoky Park Bridge; renamed in 2012 for an Asheville fire captain.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Interstate 240 (North Carolina), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Interstate_240_(North_Carolina)"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025b",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025b.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025c",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025c.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025d",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025d.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025e",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025e.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025f",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025f.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025g",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025g.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025h",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025h.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025i",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025i.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jeff Bowen Bridge 2025j",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bowen_Bridge_2025j.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-bowen-bridge.glb",
+  "source": "generators/avl-bowen-bridge.ts",
+  "detail": "models/avl-bowen-bridge.detail.glb",
+  "detailZoom": 16
+}

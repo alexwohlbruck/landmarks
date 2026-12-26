@@ -1,0 +1,62 @@
+{
+  "id": "avl-new-belgium-brewery",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "brewery",
+    "industrial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "New Belgium's East Coast brewery on the French Broad River, opened in 2016, with rows of steel tanks on its roof. It was flooded in September 2024 and was brewing again by January 2025.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "New Belgium Brewing, Asheville, NC 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Belgium_Brewing,_Asheville,_NC_2017.jpg",
+      "author": "Timothyjosephwood",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Belgium Brewery Gateway, 2019 RiverLink River Fest, Asheville",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Belgium_Brewery_Gateway,_2019_RiverLink_River_Fest,_Asheville.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "2019 Tour de Fat 10",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_Tour_de_Fat_10_(48801552828).jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Ties That Bind Asheville, Site Overview",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ties_That_Bind_Asheville_%E2%80%93_Site_Overview%E2%80%932025-09-11.png",
+      "author": "Ecclantonart",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Ties That Bind Asheville, Wide View",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ties_That_Bind_Asheville%E2%80%93Wide-View-2025-10-29.png",
+      "author": "Ecclantonart",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-new-belgium-brewery.glb",
+  "source": "generators/avl-new-belgium-brewery.ts",
+  "detail": "models/avl-new-belgium-brewery.detail.glb",
+  "detailZoom": 16
+}
