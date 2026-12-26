@@ -1,0 +1,14 @@
+{
+  "id": "dur-lucky-strike-smokestack",
+  "name": "Lucky Strike Smokestack",
+  "model": "dur-lucky-strike-smokestack",
+  "place": "durham-area",
+  "lng": -78.9044223,
+  "lat": 35.9939377,
+  "bearing": 27.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/404419309"
+  ]
+}
