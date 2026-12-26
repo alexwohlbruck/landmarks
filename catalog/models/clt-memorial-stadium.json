@@ -37,6 +37,24 @@
       "author": "City Dweller 2",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:American_Legion_Memorial_Stadium_April_2022.jpg"
+    },
+    {
+      "title": "Street-level photo 195114163080889: Gate 3 from Charlottetowne Avenue",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0",
+      "url": "https://www.mapillary.com/app/?pKey=195114163080889"
+    },
+    {
+      "title": "Street-level photo 181909644334874: Armory Drive side",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0",
+      "url": "https://www.mapillary.com/app/?pKey=181909644334874"
+    },
+    {
+      "title": "Street-level photo 465148802163339: Sam Ryburn Walk side",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0",
+      "url": "https://www.mapillary.com/app/?pKey=465148802163339"
     }
   ],
   "file": "models/clt-memorial-stadium.glb",
