@@ -1,0 +1,14 @@
+{
+  "id": "avl-manor-inn",
+  "name": "Manor Inn",
+  "model": "avl-manor-inn",
+  "place": "asheville-area",
+  "lng": -82.5451764,
+  "lat": 35.6089601,
+  "bearing": 5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/978050213"
+  ]
+}
