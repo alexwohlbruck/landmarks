@@ -1,0 +1,17 @@
+{
+  "id": "sf-hotel-kabuki",
+  "name": "Hotel Kabuki",
+  "model": "sf-hotel-kabuki",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4284686,
+  "lat": 37.7854354,
+  "bearing": 351.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1160773277",
+    "way/1411410563",
+    "way/681442041",
+    "way/148484478"
+  ]
+}

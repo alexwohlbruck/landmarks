@@ -1,0 +1,15 @@
+{
+  "id": "sf-japan-center-west",
+  "name": "Japan Center West",
+  "model": "sf-japan-center-west",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4304698,
+  "lat": 37.7851075,
+  "bearing": 350.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/28825642",
+    "way/996750988"
+  ]
+}

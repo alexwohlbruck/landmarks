@@ -1,0 +1,59 @@
+{
+  "id": "sf-webster-street-bridge",
+  "file": "models/sf-webster-street-bridge.glb",
+  "source": "generators/sf-webster-street-bridge.ts",
+  "detail": "models/sf-webster-street-bridge.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "skybridge",
+    "pedestrian-bridge",
+    "modernist",
+    "japantown",
+    "minoru-yamasaki"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The enclosed shopping bridge over Webster Street between Japan Center West and the Kinokuniya Building, part of Minoru Yamasaki's 1968 Japan Center.",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Webster Street footbridge at Geary Boulevard, December 2020",
+      "url": "https://commons.wikimedia.org/wiki/File:Webster_Street_footbridge_at_Geary_Boulevard,_December_2020.jpg",
+      "author": "Pi.1415926535",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Skyway in the Japan Center, Japantown, San Francisco",
+      "url": "https://www.flickr.com/photos/75683070@N00/206312001",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Japantown San Francisco",
+      "url": "https://www.flickr.com/photos/51942038@N04/15762184395",
+      "author": "Wilson Hui",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "20252 Bridge Webster",
+      "url": "https://www.flickr.com/photos/23807199@N00/41121385794",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sf-japan-center-east",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "shopping-mall",
+    "modernist",
+    "minoru-yamasaki",
+    "japantown"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "OnlyHudson",
+      "kind": "person",
+      "github": "TheOnlyHudson",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Japantown SF Peace Plaza during 2010 NCCBF 2010-04-18 3.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Japantown_SF_Peace_Plaza_during_2010_NCCBF_2010-04-18_3.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Miyako Mall, Japan Center Hotel Kabuki side entrance.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Miyako_Mall,_Japan_Center_Hotel_Kabuki_side_entrance.JPG",
+      "author": "BrokenSphere",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Peace Plaza, Japantown, San Francisco, California (206312121)",
+      "url": "https://www.flickr.com/photos/75683070@N00/206312121",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "San Francisco 026 (491882046).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_026_(491882046).jpg",
+      "author": "eng1ne",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Geary Boulevard east of Webster Street, December 2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Geary_Boulevard_east_of_Webster_Street,_December_2020.jpg",
+      "author": "Pi.1415926535",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Western Addition neighborhood, San Francisco, California LCCN2013630353",
+      "url": "https://commons.wikimedia.org/wiki/File:Western_Addition_neighborhood,_San_Francisco,_California_LCCN2013630353.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "View from Hotel Kabuki, Japantown, San Francisco (7689406078)",
+      "url": "https://www.flickr.com/photos/23666014@N08/7689406078",
+      "author": "mescon",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "JapanTown2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:JapanTown2016.jpg",
+      "author": "KidAd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, CA_SanFrancisco_1_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP Plus orthoimagery",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "author": "U.S. Department of Agriculture / U.S. Geological Survey",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/sf-japan-center-east.glb",
+  "detail": "models/sf-japan-center-east.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/sf-japan-center-east.ts"
+}
