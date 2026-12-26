@@ -44,7 +44,7 @@
  * Measured from the terrain: the back row and concourse, level at 8.4 m, the
  * height of the old bowl's walkway, which runs level down both sides; the
  * 2021 photo shows the new back row level too. Measured
- * from the terrain too: the ground at the two gates, 6.3 and 7.8 to 8.2 m, which
+ * from the terrain too: the ground as the map draws it at the two gates, 6.0 and 7.4 to 7.8 m, which
  * the concourse and the paving under the canopies come down to. Estimated: where
  * it starts to fall; building heights 3.8 m,
  * from doors in the 2021 photo; press box 4.4 m; masts 30 m over the
@@ -73,8 +73,8 @@ const GX = [-68, -57, -48, -40, -34, -22, -9, 8.5, 22, 27, 34, 40, 48, 58, 68]
 const GY = [RAMP, -70, -76, -82, -88, SILL, GATE]
 /** Where each grid line starts to fall (clear of the back row), and its height at the sill and at the gate. */
 const FALL: [number, number, number][] = [
-  [-64, 8.8, 8.9], [-64, 8.8, 8.9], [-64, 8.55, 8.6], [-76, 8.15, 8.2], [-76, 8, 8], [-82, 7.7, 7.7], [-82, 7.5, 7.5], [-82, 7.4, 7.4],
-  [-82, 7, 7], [-82, 6.9, 6.9], [-76, 6.75, 6.65], [-76, 6.8, 6.7], [-64, 6.8, 6.75], [-64, 6.95, 6.9], [-64, 6.95, 6.9],
+  [-64, 8.8, 8.55], [-64, 8.75, 8.5], [-64, 8.4, 8.24], [-76, 8.05, 7.86], [-76, 7.85, 7.58], [-82, 7.65, 7.65], [-82, 7.5, 7.5], [-82, 7.4, 7.4],
+  [-82, 7, 7], [-82, 6.85, 6.85], [-76, 6.6, 6.36], [-76, 6.65, 6.47], [-64, 6.8, 6.68], [-64, 6.9, 6.75], [-64, 6.9, 6.75],
 ]
 const node = (i: number, j: number) => {
   const [from, sill, gate] = FALL[i], y = GY[j]
