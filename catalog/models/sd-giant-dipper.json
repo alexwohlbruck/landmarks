@@ -180,6 +180,18 @@
       "title": "Giant Dipper (Belmont Park), naming Prior and Church as designers",
       "url": "https://en.wikipedia.org/wiki/Giant_Dipper_(Belmont_Park)",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Belmont Park (train in the station)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52792295158/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Belmont Park (train on the track)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52791289452/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/sd-giant-dipper.glb",

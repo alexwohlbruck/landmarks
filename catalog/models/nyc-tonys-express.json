@@ -89,6 +89,12 @@
       "title": "Tony's Express (length, height, speed and maker)",
       "url": "https://rcdb.com/17674.htm",
       "author": "Roller Coaster DataBase"
+    },
+    {
+      "title": "Legoland Dubai - 41589159212 (the maker's open cars)",
+      "url": "https://commons.wikimedia.org/wiki/File:Legoland_Dubai_-_41589159212.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/nyc-tonys-express.glb",

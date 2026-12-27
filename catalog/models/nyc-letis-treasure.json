@@ -126,6 +126,12 @@
       "title": "Leti's Treasure (maker, height and length)",
       "url": "https://coasterpedia.net/wiki/Leti's_Treasure",
       "author": "Coasterpedia contributors"
+    },
+    {
+      "title": "PirateFalls (the maker's flume boats)",
+      "url": "https://commons.wikimedia.org/wiki/File:PirateFalls.JPG",
+      "author": "Mark Boyce",
+      "license": "CC BY-SA 3.0"
     }
   ],
   "file": "models/nyc-letis-treasure.glb",

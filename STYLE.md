@@ -443,6 +443,11 @@ animation will draw.
   real wheel's 8 to 10 minutes.
 - **Same budget.** The triangle count is what is drawn, counting a mesh
   shared by several nodes once per node.
+- **Coaster trains** come from `generators/coaster-train.ts`: one node per car,
+  run round the ride's own measured track at the speed its energy gives.
+  Only the close-up model gets one. Keyframes stand only where the track bends,
+  so that a car is never more than about 0.05 m off its rails. It starts
+  standing in the station, empty, in the colours the real train has today.
 
 The server sizes a moving node as a sphere about its pivot that holds it
 in any pose, so its `height` can come out a little over the real one.
