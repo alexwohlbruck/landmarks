@@ -1,0 +1,105 @@
+{
+  "id": "dur-east-duke",
+  "file": "models/dur-east-duke.glb",
+  "detail": "models/dur-east-duke.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dur-east-duke.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "classical-revival",
+    "university",
+    "historic",
+    "duke-university"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "One of the pair of Trinity College buildings that C.C. Hook drew for the front of today's Duke East Campus, 1912: pale brick under green tile, with a Doric portico to the south and a porch facing its twin, West Duke.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Charles Christian Hook",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Charles_Christian_Hook"
+    }
+  ],
+  "references": [
+    {
+      "title": "East Duke Building, East Campus, Duke University, Durham, NC (48961036676).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:East_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48961036676).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "East Duke Building, East Campus, Duke University, Durham, NC (48960484973).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:East_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48960484973).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "East Duke Building, East Campus, Duke University, Durham, NC (48960485743).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:East_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48960485743).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "East Duke Building, East Campus, Duke University, Durham, NC (48961031666).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:East_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48961031666).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West Duke Building, East Campus, Duke University, Durham, NC (48960486208).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48960486208).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West Duke Building, East Campus, Duke University, Durham, NC (48960488258).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48960488258).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West Duke Building, East Campus, Duke University, Durham, NC (48961157097).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48961157097).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West Duke Building, East Campus, Duke University, Durham, NC (48961158932).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48961158932).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West Duke Building, East Campus, Duke University, Durham, NC (48960970481).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Duke_Building,_East_Campus,_Duke_University,_Durham,_NC_(48960970481).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Duke University Directory of Buildings and Landscapes (2017 draft)",
+      "url": "https://facilities.duke.edu/sites/default/files/Building-Landscape-Directory-Feb-draft-2017-compressed.pdf",
+      "author": "Duke University Facilities Management"
+    }
+  ]
+}
