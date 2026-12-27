@@ -1,0 +1,73 @@
+{
+  "id": "dur-nasher-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-museum",
+    "university",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/dur-nasher-museum.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Rafael Viñoly",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Rafael_Vi%C3%B1oly"
+    }
+  ],
+  "references": [
+    {
+      "title": "NasherMuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NasherMuseum.jpg",
+      "author": "Bluedog423",
+      "license": "Public domain"
+    },
+    {
+      "title": "2008-07-24 Nasher Museum of Art.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-07-24_Nasher_Museum_of_Art.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Modern Art with Leica M11",
+      "url": "https://www.flickr.com/photos/sergesegal/52113835379/",
+      "author": "Sergiy Galyonkin",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2010 to latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Duke University, Nasher Museum of Art",
+      "url": "https://vinoly.com/works/duke-university-nasker-museum-of-art/",
+      "author": "Rafael Viñoly Architects"
+    },
+    {
+      "title": "Nasher Museum of Art at Duke University",
+      "url": "https://www.beckgroup.com/projects/nasher-museum-of-art-at-duke-university/",
+      "author": "The Beck Group"
+    }
+  ],
+  "file": "models/dur-nasher-museum.glb",
+  "source": "generators/dur-nasher-museum.ts"
+}
