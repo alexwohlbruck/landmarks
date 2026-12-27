@@ -1,0 +1,15 @@
+{
+  "id": "wdw-epcot-imagination",
+  "name": "Imagination! Pavilion",
+  "model": "wdw-epcot-imagination",
+  "lng": -81.55154,
+  "lat": 28.37265,
+  "bearing": 9.85,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2285806",
+  "replaces": [
+    "way/322542375"
+  ],
+  "place": "walt-disney-world"
+}
