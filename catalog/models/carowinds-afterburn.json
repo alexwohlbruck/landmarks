@@ -6,6 +6,8 @@
   "source": "generators/carowinds-afterburn.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-afterburn.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,179 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Werner Stengel",
+      "kind": "person",
+      "role": "designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Werner_Stengel"
+    },
+    {
+      "name": "Bolliger & Mabillard",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (1999)",
+      "url": "https://en.wikipedia.org/wiki/Bolliger_%26_Mabillard"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "The Afterburn entrance sign in front of the blue steel station and lift structure at Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Afterburn_entrance_sign_in_front_of_the_blue_steel_station_and_lift_structure_at_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Afterburn's gray inverted track and blue supports stretching across a grassy lawn at Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn%27s_gray_inverted_track_and_blue_supports_stretching_across_a_grassy_lawn_at_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "An Afterburn train with riders' legs dangling as it rolls through an inversion above the lawn, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:An_Afterburn_train_with_riders%27_legs_dangling_as_it_rolls_through_an_inversion_above_the_lawn,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Afterburn overview.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn_overview.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 025 (3145067126).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_025_(3145067126).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 030 (3145079970).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_030_(3145079970).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 031 (3145081820).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_031_(3145081820).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 048 (3144290113).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_048_(3144290113).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 050 (3145121650).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_050_(3145121650).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 051 (3144295775).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_051_(3144295775).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Top Gun (Layout).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_Gun_(Layout).JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Afterburn (Carowinds) 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn_(Carowinds)_02.JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Afterburn (Carowinds) 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn_(Carowinds)_03.JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Afterburn (Carowinds) 04.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn_(Carowinds)_04.JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Afterburn (Carowinds) 05.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn_(Carowinds)_05.JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Afterburn (Carowinds) 06.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn_(Carowinds)_06.JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Afterburn (Carowinds) 07.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn_(Carowinds)_07.JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Afterburn train at Carowinds.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Afterburn_train_at_Carowinds.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Top Gun 0558 (7470283536).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_Gun_0558_(7470283536).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "opening": {
+    "outline": [
+      [
+        [
+          28.07,
+          78.31
+        ],
+        [
+          64.05,
+          52.47
+        ],
+        [
+          57.81,
+          43.78
+        ],
+        [
+          21.83,
+          69.62
+        ]
+      ]
+    ],
+    "below": "models/carowinds-afterburn.below.glb"
+  }
 }
