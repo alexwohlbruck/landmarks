@@ -1,0 +1,77 @@
+{
+  "id": "carowinds-gyro-force",
+  "file": "models/carowinds-gyro-force.glb",
+  "detail": "models/carowinds-gyro-force.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "author": "Alex Wohlbruck",
+  "source": "generators/carowinds-gyro-force.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Chance Rides",
+      "kind": "organization",
+      "role": "manufacturer of the ride",
+      "url": "https://en.wikipedia.org/wiki/Chance_Rides"
+    }
+  ],
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS_LPC_SC_Northern_D24 (lidar, 9 December 2024)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NAIP orthoimagery, York County SC and Mecklenburg County NC (28 April and 23 June 2025)",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "author": "USDA Farm Production and Conservation Business Center",
+      "license": "Public domain"
+    },
+    {
+      "title": "Gyro Force, Coasterpedia (manufacturer, model, history)",
+      "url": "https://coasterpedia.net/wiki/Gyro_Force",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gyro Force, Carowinds (the park's page)",
+      "url": "https://www.sixflags.com/carowinds/attractions/gyro-force"
+    },
+    {
+      "title": "Carowinds: Gyro Force",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006845094/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Gyro Force (Carowinds) 2026 01.jpg",
+      "url": "https://coasterpedia.net/wiki/File:Gyro_Force_(Carowinds)_2026_01.jpg",
+      "author": "Time93",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
