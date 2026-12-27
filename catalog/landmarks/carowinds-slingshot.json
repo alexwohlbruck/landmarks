@@ -1,0 +1,15 @@
+{
+  "id": "carowinds-slingshot",
+  "name": "Slingshot",
+  "model": "carowinds-slingshot",
+  "lng": -80.9421644,
+  "lat": 35.1038534,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/668700357",
+    "way/893953138"
+  ],
+  "place": "carowinds"
+}
