@@ -1,0 +1,111 @@
+{
+  "id": "dur-asbury-methodist-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "methodist",
+    "historic",
+    "renaissance-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Harry Barton",
+      "kind": "person",
+      "role": "architect of the church (1926)",
+      "url": "https://en.wikipedia.org/wiki/Harry_Barton_(architect)"
+    }
+  ],
+  "detail": "models/dur-asbury-methodist-church.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Asbury_United_Methodist_Church,_Trinity_Heights,_Durham,_NC_(49129313638).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Rose window and arches from below",
+      "url": "https://commons.wikimedia.org/wiki/File:Asbury_United_Methodist_Church,_Trinity_Heights,_Durham,_NC_(49129804571).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "East side of the nave (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Asbury_United_Methodist_Church,_Trinity_Heights,_Durham,_NC_(49129315068).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "East side with the cross wing and the school wing (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Asbury_United_Methodist_Church,_Trinity_Heights,_Durham,_NC_(49129315658).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "East side across the car park (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Asbury_United_Methodist_Church,_Trinity_Heights,_Durham,_NC_(49129309803).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the south-east (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Asbury_United_Methodist_Church,_Trinity_Heights,_Durham,_NC_(49129311993).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the south-west (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-10-07_Asbury_United_Methodist_Church.jpg",
+      "author": "Ildar Sagdejev",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Lawn sign",
+      "url": "https://commons.wikimedia.org/wiki/File:Asbury_United_Methodists_Church,_Durham.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Trinity Historic District nomination (National Register, 1986)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0927.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "Open Durham: Asbury United Methodist",
+      "url": "https://www.opendurham.org/buildings/asbury-united-methodist",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-asbury-methodist-church.glb",
+  "source": "generators/dur-asbury-methodist-church.ts"
+}
