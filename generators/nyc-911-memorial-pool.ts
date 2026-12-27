@@ -7,8 +7,8 @@
  *
  * Writes two GLBs in one frame:
  * - models/nyc-911-memorial-pool.glb, for closed ground and from far away:
- *   the paving, the bronze parapet, the lip, and the central square drawn flat. It
- *   leaves the pool's surface to the map, which has it as water;
+ *   the paving, the bronze parapet and the lip. It leaves the pool's surface to
+ *   the map, which has it as water;
  * - models/nyc-911-memorial-pool.below.glb, for a map that opens its ground
  *   (`opening`, docs/reference.md): the whole pool, sunk as it is.
  *
@@ -98,7 +98,6 @@ const Z_OUT = 0.8, Z_IN = 1.05, THICK = 0.14 // the panels
 const Z_TABLE = 0.5 // the still water inside the parapet
 const Z_POOL = Z_TABLE - 9.14
 const Z_VOID = Z_POOL - 6.1
-const Z_MARK = 0.06 // the central square on closed ground, clear of the map's water
 const PANELS = 19 // a side
 
 const PARTS = ['granite', 'bronze', 'stone', 'water', 'falls', 'foam'] as const
@@ -202,11 +201,8 @@ parapet(base, 1)
 lip(base, 0)
 apron(base, 0)
 flat(base.granite, WEIR + 0.44, POOL, 0.3) // the table under its water
-// The central square, flat on the water: standing up, it would be a lump where
-// the map's water covers the rest. Its border, and the drop as a dark floor.
-base.granite.loft([square(VOID + BORDER, 0), square(VOID + BORDER, Z_MARK)])
-flat(base.granite, VOID, VOID + BORDER, Z_MARK)
-base.bronze.cap(square(VOID, Z_MARK), true)
+// No central square: the map's water lies on its own ground, so at any height
+// a part of the square would stick out of it or sink.
 
 // ------------------------------------------------------------ opened
 const below = fresh()
