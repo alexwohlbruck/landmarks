@@ -60,17 +60,26 @@
  * roll, banking, the columns under trees, the brick base under the station's
  * platforms (only the parapet is photographed).
  *
- * Left out: the trains; the plant in and beside the lake; the photo shop
+ * Left out: the plant in and beside the lake; the photo shop
  * (way/279477284) and the two sheds under the first drop, separate buildings.
  * Night: no night photo; the station's strings of bulbs hang inside. Unlit.
  *
  * Clearance (estimated): Legs and columns stand clear of every train's way, so some are moved;
  * the low turns' columns are placed every 9 m or so. The loops' exits lie
  * 2.3 m beside their entries, or the two would run through each other.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one of the two trains of 2026, six cars of
+ * two rows of two, runs the measured track in a loop of about 110 s (108 s published), empty, at
+ * the speed the energy check gives, 72 km/h at most (70 published); lift, station and brakes are
+ * paced by estimate. Frame 0 has it standing in the station. Its form and colours are from "Big
+ * Loop (April 2026).jpg" and "Big Loop April 2026.jpg": red wedge and blue band over a black
+ * underframe, white hip shells with red and blue panels, red backs, long red nose. The
+ * lettering on the nose is too small to draw and is a white patch.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
-import { ORIGIN, add, along, catwalk, clear, clearOf, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { FOOTING, ORIGIN, add, along, catwalk, clear, clearOf, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
+import { train, type CarParts, type Place } from './coaster-train'
 import { PALETTE, finish, type Swatch } from './palette'
 
 // Park frame: x east, y north of 53.0244 N, 9.8785 E.
@@ -375,6 +384,64 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
 
 const MATS: [keyof Parts, Swatch][] = [['white', WHITE], ['green', GREEN], ['glass', GLASS], ['brick', BRICK], ['red', RED], ['stone', PALETTE.stone]]
 
+const CORAL = finish('train-red', 0xc43c38, 0.6), AZURE = finish('train-blue', 0x4388c2, 0.6), BLACK = finish('train-black', 0x2d2e33)
+/** Metres from one car to the next. */
+const PITCH = 2.4
+/**
+ * The train of 2026: six cars of two rows of two. A black underframe with a pair of
+ * wheels at the front of each side; over it a red wedge and a blue band; a white hip
+ * shell with a red and blue panel beside every seat, red seat backs and vest bars;
+ * a long red nose with a white line. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (nose: boolean): CarParts => {
+    const red = new Part(), blue = new Part(), white = new Part(), black = new Part(), w = 0.66
+    slab(black, [-0.05, 0, 0.41], [1.08, 0, 0], [0, 0.56, 0], [0, 0, 0.08])
+    slab(black, [-0.1, 0, 0.6], [1.0, 0, 0], [0, w - 0.03, 0], [0, 0, 0.08], 'd')
+    for (const s of [1, -1]) {
+      const y = s * w, side = (p: Part, q: P2[]) => poly(p, q.map(([x, z]) => [x, y, z]), [0, s, 0])
+      side(red, [[-1.12, 0.52], [1.12, 0.3], [1.12, 0.52], [-1.12, 0.62]]); side(blue, [[-1.12, 0.62], [1.12, 0.52], [1.12, 0.66], [-1.12, 0.78]])
+      poly(blue, [[-1.12, y, 0.78], [1.12, y, 0.66], [1.12, y - s * 0.1, 0.66], [-1.12, y - s * 0.1, 0.78]], [0, 0, 1])
+      // Hip shells.
+      for (const x of [0.1, -0.95]) {
+        const q: P2[] = [[x - 0.12, 0.7], [x + 0.3, 0.7], [x + 0.46, 0.92], [x + 0.3, 1.1], [x - 0.12, 1.16]], c: P2[] = [[x - 0.02, 0.8], [x + 0.26, 0.78], [x + 0.36, 0.92], [x + 0.25, 1.02], [x - 0.02, 1.06]]
+        side(white, q); poly(red, q.map(([u, z]) => [u, y - s * 0.09, z]), [0, -s, 0]); poly(red, [[q[2][0], y, q[2][1]], [q[3][0], y, q[3][1]], [q[3][0], y - s * 0.09, q[3][1]], [q[2][0], y - s * 0.09, q[2][1]]], [1, 0, 1]); poly(red, [[q[3][0], y, q[3][1]], [q[4][0], y, q[4][1]], [q[4][0], y - s * 0.09, q[4][1]], [q[3][0], y - s * 0.09, q[3][1]]], [0, 0, 1])
+        poly(red, c.map(([u, z]) => [u, y + s * 0.012, z]), [0, s, 0]); poly(blue, c.map(([u, z]) => [x + 0.15 + (u - x - 0.15) * 0.68, y + s * 0.02, 0.92 + (z - 0.92) * 0.62]), [0, s, 0])
+      }
+      // Wheels on the rail, on their black carrier.
+      slab(black, [0.92, s * 0.72, 0.1], [0.3, 0, 0], [0, 0.045, 0], [0, 0, 0.2], 'dD')
+      for (const x of [0.77, 1.07]) tube(black, [[x, s * 0.54, 0.14], [x, s * 0.67, 0.14]], [0.14, 0.14], 6, true)
+    }
+    for (const x of [0.02, -1.03]) for (const y of [0.31, -0.31]) {
+      slab(red, [x - 0.03, y, 1.11], [0.06, 0, 0], [0, 0.26, 0], [-0.09, 0, 0.35], 'd')
+      slab(black, [x + 0.05, y, 1.13], [0.025, 0, 0], [0, 0.17, 0], [-0.075, 0, 0.28], 'dDA')
+      tube(red, [[x + 0.02, y, 1.4], [x + 0.32, y, 1.22], [x + 0.4, y, 0.98]], [0.05, 0.06, 0.05], 3)
+    }
+    for (const x of [0.02, -1.03]) slab(black, [x + 0.24, 0, 0.82], [0.24, 0, 0], [0, 0.54, 0], [0, 0, 0.09], 'dbB')
+    if (nose) {
+      // From the first row's knees down to a blunt lip.
+      const A = (s: number): V3[] => [[1.1, s * w, 0.3], [1.1, s * w, 0.98], [1.5, s * 0.6, 0.94], [1.86, s * 0.5, 0.62], [1.84, s * 0.5, 0.42]], L = A(1), Q = A(-1)
+      for (const [a, s] of [[L, 1], [Q, -1]] as [V3[], number][]) { poly(red, [a[0], a[1], a[2], a[3], a[4]], [0.2, s, 0]); poly(blue, [add(a[0], [0, s * 0.012, 0.22]), add(a[0], [0, s * 0.012, 0.36]), add(a[4], [0.01, s * 0.014, 0.09]), add(a[4], [0.01, s * 0.014, 0])], [0.2, s, 0]) }
+      for (const [i, n] of [[1, [0, 0, 1]], [2, [1, 0, 1]], [3, [1, 0, 0]]] as [number, V3][]) poly(red, [L[i], Q[i], Q[i + 1], L[i + 1]], n)
+      poly(red, [L[0], Q[0], Q[4], L[4]], [0, 0, -1]); poly(red, [L[0], L[1], Q[1], Q[0]], [-1, 0, 0])
+      const k = (u: number, y: number): V3 => [1.5 + 0.36 * u + 0.012, y, 0.94 - 0.32 * u + 0.012], n: V3 = [0.66, 0, 0.75]
+      for (const s of [1, -1]) poly(white, [k(0, s * 0.44), k(0, s * 0.4), k(0.92, s * 0.27), k(0.92, s * 0.31)], n)
+      poly(white, [k(0.84, 0.31), k(0.84, -0.31), k(0.92, -0.31), k(0.92, 0.31)], n); poly(white, [k(0.3, 0.17), k(0.3, -0.17), k(0.55, -0.15), k(0.55, 0.15)], n)
+    }
+    return [{ part: red, material: CORAL }, { part: blue, material: AZURE }, { part: white, material: WHITE }, { part: black, material: BLACK }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 6 }, (_, i) => (i ? rest : first))
+}
+/** The train on its way round. The kit's `s` runs along the plan, so the loops' own length is measured here. */
+function run(frames: TrackFrame[]) {
+  let s = 0
+  const F: Place[] = frames.map((f, i) => ({ p: f.p, t: f.t, up: f.up, s: (s += i ? Math.hypot(...sub(f.p, frames[i - 1].p)) : 0) }))
+  const near = (x: number, y: number, from: number, to: number) => { const q = M([x, y]); return F.filter((f) => f.s >= from && f.s <= to).reduce((a, b) => (Math.hypot(b.p[0] - q[0], b.p[1] - q[1]) < Math.hypot(a.p[0] - q[0], a.p[1] - q[1]) ? b : a)).s }
+  const crest = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a)).s
+  return train(F, trainCars(), { start: near(78.4, 109.5, 0, 40), lift: near(65, 131.4, 60, 130), crest, brake: near(113.5, 100.5, 610, Infinity), creep: 2.5, chain: 2.2, losses: [0.01, 0.0005], dwell: 10 }, { pitch: PITCH, base: 1.6, off: 0.05, twist: 1.5, raise: FOOTING })
+}
+
 if (import.meta.main) {
   const c0 = S(250.5, 51.6, EAST), c1 = S(187.5, 63.9, EAST)
   const rel = (s: number, h: number) => { const [x, y] = line.at(s); return h - gnd(x, y) }
@@ -416,7 +483,8 @@ if (import.meta.main) {
       theme(k, F, fine, true)
       cutAtDatum(Object.values(fine))
       const meta = { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 30, trackLength: 706 }
-      const glb = writeGlb('Big Loop', MATS.map(([n, m]) => ({ part: fine[n], material: m })), meta)
+      const ride = run(F), glb = writeGlb('Big Loop', MATS.map(([n, m]) => ({ part: fine[n], material: m })), meta, ride)
+      console.log(ride.report)
       Bun.write(new URL('../models/heidepark-big-loop.detail.glb', import.meta.url).pathname, glb)
       console.log(`detail: ${Object.values(fine).reduce((s, p) => s + p.triangles, 0)} triangles, ${glb.length} bytes`)
       const low = make()

@@ -55,7 +55,7 @@
  * out of its south end; both are in the 2026 aerial, the first also in
  * "Desert Race in break.JPG". The south door is inferred from that track.
  *
- * Left out: trains, rocks and planting, fences, the queue's sail roof
+ * Left out: rocks and planting, fences, the queue's sail roof
  * (way/279248580), the photo shop and the snack bar (separate buildings),
  * and the old off-road cars, not to be made out in the 2026 aerial.
  * The helicopter's "Race control" lettering is too small for the map.
@@ -65,9 +65,21 @@
  * The hall's east side is taken to match its west side.
  *
  * Clearance (estimated): The helicopter deck's columns stand clear of the launch track.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the red one of the ride's
+ * two trains, five cars of two rows of two, rolls out of the station, is
+ * launched to 100 km/h in the published 2.3 s and runs round the track, empty,
+ * at the speed the energy check gives; the brakes' paces are estimates. Frame 0
+ * stands in the station. Form and colours are from "Desert Race in break.JPG"
+ * (2010) and "Desert Race Airtimecurve.JPG" (2012); the other train is blue
+ * ("Desert Race Launch.JPG"). The cars' length is scaled off the photos, and
+ * the number boards are blank. Where the track crosses close over itself east
+ * of the launch, the close-up model's truss is up to 0.6 m shallower, clear of
+ * the seats, and one buttress of the train hall stands 0.15 m nearer its wall.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
-import { ORIGIN, add, along, allFrames, catwalk, clear, clearOf, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { train, type CarParts } from './coaster-train'
+import { FOOTING, ORIGIN, add, along, allFrames, catwalk, clear, clearOf, cutAtDatum, dot, measured, mul, nearest, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 
@@ -154,7 +166,15 @@ function truss(p: Part, F: TrackFrame[], bay: number) {
   const keep = [F[0]]
   for (const f of F) { const l = keep[keep.length - 1]; if (Math.hypot(...sub(f.p, l.p)) > 6 || dot(f.t, l.t) < Math.cos(0.11) || dot(f.up, l.up) < Math.cos(0.16)) keep.push(f) }
   keep.push(F[0])
-  const at = (f: TrackFrame, l: number, u: number) => add(f.p, add(mul(f.left, l), mul(f.up, u)))
+  // The chord hangs 1 m under the rails, less where the seats of a train on another stretch pass 1.84 m over theirs.
+  const low = new Map<TrackFrame, number>(), chord = (f: TrackFrame) => low.get(f) ?? 1
+  for (const f of F) {
+    const c = add(f.p, mul(f.up, -1)), g = F.reduce((m, q) => { const v = sub(c, q.p), h = dot(v, q.up); return h > 0.5 && h < 2.6 && Math.abs(dot(v, q.t)) < 0.6 && Math.abs(dot(v, q.left)) < 0.88 ? Math.min(m, h) : m }, 9)
+    if (g < 2.03) low.set(f, 1 - (2.03 - g))
+  }
+  // The dip eases in and out over 5 m.
+  if (low.size) { const D = [...low]; for (const f of F) { const d = Math.min(1, ...D.map(([q, h]) => h + 0.05 * Math.hypot(...sub(q.p, f.p)))); if (d < 1) low.set(f, d) } console.log(`truss chord raised at a crossing by up to ${(1 - Math.min(...D.map(([, h]) => h))).toFixed(2)} m`) }
+  const at = (f: TrackFrame, l: number, u: number) => add(f.p, add(mul(f.left, l), mul(f.up, u === -1 ? -chord(f) : u)))
   for (const [l, u, r, n] of [[0.62, -0.1, 0.12, 5], [-0.62, -0.1, 0.12, 5], [0, -1, 0.13, 5]]) for (let i = 0; i + 1 < keep.length; i++) {
     const a = keep[i], b = keep[i + 1], N = (f: TrackFrame, j: number) => { const g = ((j + 0.5) / n) * 2 * Math.PI; return add(mul(f.left, Math.cos(g)), mul(f.up, Math.sin(g))) }
     const P = (f: TrackFrame, j: number) => add(at(f, l, u), mul(N(f, j), r))
@@ -389,7 +409,8 @@ function buildings(P: Parts, k: CoasterKit, fine: boolean) {
   const u = unit([h[1][0] - h[0][0], h[1][1] - h[0][1], 0]), v: V3 = [-u[1], u[0], 0] // u south along the hall, v east
   for (const t of [-6, 0, 6]) slab(P.roof, [c[0] + u[0] * t, c[1] + u[1] * t, H + 0.15], mul(u, 0.6), mul(v, 0.6), [0, 0, 0.25], 'd')
   for (const s of [1, -1]) for (let i = 0; i < 4; i++) {
-    const t = -9 + i * 6, q = add([c[0], c[1], 0], add(mul(u, t), mul(v, s * 3.4))), g = [1.5, 0.9, 1.3, 0.7][i]
+    // The north-west one stands 0.15 m nearer the wall in the close-up model, clear of the cars.
+    const t = -9 + i * 6, q = add([c[0], c[1], 0], add(mul(u, t), mul(v, fine && s < 0 && !i ? -3.25 : s * 3.4))), g = [1.5, 0.9, 1.3, 0.7][i]
     tube(P.sand, [q, add(q, [0, 0, H + g - 0.5]), add(q, [0, 0, H + g])], [0.62, 0.48, 0.2], fine ? 10 : 6, true)
   }
   // Roller doors at both ends, on the transfer track.
@@ -450,6 +471,39 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
   buildings(P, k, fine)
 }
 
+const RACE = finish('race-red', 0xc2262c), SEAT = finish('race-seat', 0x26282c)
+/** Metres from one car to the next. */
+const PITCH = 2.5
+/**
+ * The red train: five cars of two rows of two, a tub with a white number board
+ * on each side, tall seats with red backs; the first has the long, low nose.
+ * x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (nose: boolean): CarParts => {
+    const red = new Part(), dark = new Part(), white = new Part()
+    slab(red, [0, 0, 0.55], [1.17, 0, 0], [0, 0.7, 0], [0, 0, 0.22], 'D')
+    slab(dark, [0, 0, 0.68], [1.14, 0, 0], [0, 0.67, 0], [0, 0, 0.02], 'abdAB')
+    for (const x of nose ? [1.5, -0.95] : [-0.95]) for (const s of [1, -1]) slab(dark, [x, s * 0.7, 0.06], [0.34, 0, 0], [0, 0.09, 0], [0, 0, 0.25], s > 0 ? 'b' : 'B')
+    for (const s of [1, -1]) poly(white, [[0.95, s * 0.71, 0.42], [0.95, s * 0.71, 0.68], [0.1, s * 0.71, 0.68], [0.1, s * 0.71, 0.42]], [0, s, 0])
+    for (const x of [0.5, -0.62]) for (const y of [0.34, -0.34]) {
+      slab(dark, [x + 0.12, y, 0.84], [0.26, 0, 0.03], [0, 0.25, 0], [0, 0, 0.1], 'da')
+      slab(dark, [x - 0.22, y, 1.3], [0.06, 0, 0], [0, 0.2, 0], [-0.08, 0, 0.42], 'da')
+      slab(red, [x - 0.36, y, 1.36], [0.09, 0, 0], [0, 0.27, 0], [-0.08, 0, 0.48], 'd')
+      // The bar over the shoulders.
+      for (const k of [1, -1]) poly(red, [[x - 0.3, y + k * 0.2, 1.72], [x + 0.16, y + k * 0.2, 1.4], [x + 0.2, y + k * 0.2, 1.02], [x + 0.1, y + k * 0.2, 1.02], [x + 0.06, y + k * 0.2, 1.34]], [0, k, 0], true)
+    }
+    if (nose) {
+      const q = (x: number, y: number, z: number): V3 => [x, y, z]
+      poly(red, [q(1.17, 0.7, 0.98), q(1.17, -0.7, 0.98), q(2.6, -0.42, 0.5), q(2.6, 0.42, 0.5)], [0.35, 0, 1]); poly(red, [q(2.6, 0.42, 0.5), q(2.6, -0.42, 0.5), q(2.5, -0.42, 0.36), q(2.5, 0.42, 0.36)], [1, 0, 0]); poly(dark, [q(2.5, 0.42, 0.36), q(2.5, -0.42, 0.36), q(1.17, -0.7, 0.42), q(1.17, 0.7, 0.42)], [0, 0, -1]); poly(red, [q(1.17, 0.7, 0.98), q(1.17, -0.7, 0.98), q(1.17, -0.7, 0.6), q(1.17, 0.7, 0.6)], [-1, 0, 0])
+      for (const s of [1, -1]) poly(red, [q(1.17, s * 0.7, 0.98), q(2.6, s * 0.42, 0.5), q(2.5, s * 0.42, 0.36), q(1.17, s * 0.7, 0.42)], [0.2, s, 0])
+    }
+    return [{ part: red, material: RACE }, { part: dark, material: SEAT }, { part: white, material: METAL }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 5 }, (_, i) => (i ? rest : first))
+}
+
 const MATS: [keyof Parts, Swatch][] = [['track', TRUSS], ['yellow', YELLOW], ['red', RED], ['sand', SAND], ['stucco', STUCCO], ['roof', METAL]]
 
 if (import.meta.main) {
@@ -482,7 +536,14 @@ if (import.meta.main) {
       truss(fine.track, F, 1.25)
       theme(k, F, fine, true)
       cutAtDatum(Object.values(fine))
-      const glb = writeGlb('Desert Race', MATS.map(([n, m]) => ({ part: fine[n], material: m })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 19, trackLength: 650 })
+      const L = measured(F), at = (x: number, y: number, z: number) => nearest(L, [x, y, z]).s, go = at(-22, 4.8, 2.4)
+      // 0 to 100 km/h in the published 2.3 s takes 32 m; the kit spreads the launch over its whole straight.
+      const run = train(L, trainCars(), {
+        start: 38, lift: go, crest: go, brake: at(-72.6, -37, 2.6), creep: 3, chain: 3, losses: [0.012, 0.0009], dwell: 10,
+        drives: [{ from: go, to: go + 34, speed: 27.8 }, { from: at(-9.9, 7.9, 8), to: at(-28, -5.2, 8.8), speed: 6.5 }],
+      }, { pitch: PITCH, base: 1.8, off: 0.05, twist: 1.5, raise: FOOTING })
+      console.log(run.report)
+      const glb = writeGlb('Desert Race', MATS.map(([n, m]) => ({ part: fine[n], material: m })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 19, trackLength: 650 }, run)
       Bun.write(new URL('../models/heidepark-desert-race.detail.glb', import.meta.url).pathname, glb)
       console.log(`detail: ${Object.values(fine).reduce((s, p) => s + p.triangles, 0)} triangles, ${glb.length} bytes`)
       for (const p of Object.values(k.parts)) clear(p)

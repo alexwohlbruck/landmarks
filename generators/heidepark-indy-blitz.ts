@@ -29,14 +29,23 @@
  *
  * Measured: plan, rail heights, roofs. Estimated: column places (every 4 m or
  * so; the photo shows about that), station interior, the hut's far sides.
- * Left out: the train with its chief's head, palisade fence, wagon, rocks.
+ * Left out: palisade fence, wagon, rocks.
  *
  * Clearance (estimated): Columns stand wide of the track below them.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the train, a flat wagon with the big
+ * head of a chief in a feather bonnet and six boarded cars of two seats, runs the measured
+ * track in a loop of about 50 s, empty, at the speed its height gives; station, lift and
+ * brakes are paced by estimate. Frame 0 has it standing in the station. Its form and colours
+ * are from "Heidepark-Indy-Blitz.JPG", the seats from RCDB 4146 (one train, six cars, one row
+ * of two); the photo shows the wagon and the first two or three cars, the rest are taken to
+ * be the same. Published: 23 km/h (the park) or 30 km/h (Wikipedia); it reaches 28.
  */
 import { add, catwalk, clearOf, dot, mul, poly, slab, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import type { TrackFrame } from './coaster-kit'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
+import { train, type CarParts } from './coaster-train'
 
 /** A closed smooth line through `pts`, sampled every `step` m, banked by its bends: at most `bank` degrees. */
 export function spline(pts: V3[], step: number, bank: number, perCurve: number): TrackFrame[] {
@@ -173,14 +182,75 @@ function build(fine: boolean) {
     slab(P.log, H(2.6, 3.85, 1.75), mul(a, 1.7), mul(b, 0.05), [0, 0, 0.6]); slab(P.deck, H(2.6, 4.05, 1.1), mul(a, 1.9), mul(b, 0.25), [0, 0, 0.06])
     if (fine) for (let z = 0.4; z < 2.7; z += 0.45) { slab(P.log, H(-0.02, 1.92, z), mul(b, 1.92), mul(a, 0.03), [0, 0, 0.025]); if (z < 1 || z > 2.35) slab(P.log, H(2.5, 3.87, z), mul(a, 2.5), mul(b, 0.03), [0, 0, 0.025]) }
   }
-  return P
+  return { P, F }
 }
+
+const SKIN = finish('chief-red', 0xa8483c), BLUE = finish('chief-blue', 0x4a6c9c), BLACK = finish('train-black', 0x303136)
+/** Metres from one car to the next. */
+const PITCH = 1.35
+/**
+ * The train: a flat wagon that carries the big head of a chief in a feather bonnet, then
+ * six cars like boarded tubs, each one row of two with tall black seat backs. x forward,
+ * y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const bogie = (p: Part) => { for (const x of [0.36, -0.36]) for (const s of [1, -1]) tube(p, [[x, s * 0.42, 0.11], [x, s * 0.52, 0.11]], [0.11, 0.11], 7, true); slab(p, [0, 0, 0.17], [0.5, 0, 0], [0, 0.4, 0], [0, 0, 0.05]) }
+  const chief = (): CarParts => {
+    const ochre = new Part(), black = new Part(), skin = new Part(), white = new Part(), blue = new Part()
+    bogie(black); slab(ochre, [0.02, 0, 0.26], [0.62, 0, 0], [0, 0.5, 0], [0, 0, 0.04])
+    // The head: rings from the neck to the crown, narrow at the chin, the face standing forward.
+    const N = 10, rings: [number, number, number, number][] = [[0.3, 0.02, 0.16, 0.2], [0.42, 0.1, 0.24, 0.2], [0.56, 0.1, 0.29, 0.26], [0.74, 0.06, 0.3, 0.29], [0.92, 0.03, 0.28, 0.28], [1.08, -0.02, 0.2, 0.2]]
+    const at = ([z, x, a, b]: [number, number, number, number], i: number): V3 => [x + a * Math.cos((i / N) * 2 * Math.PI), b * Math.sin((i / N) * 2 * Math.PI), z]
+    for (let r = 0; r + 1 < rings.length; r++) for (let i = 0; i < N; i++) { const a = ((i + 0.5) / N) * 2 * Math.PI; poly(r > 3 ? white : skin, [at(rings[r], i), at(rings[r], i + 1), at(rings[r + 1], i + 1), at(rings[r + 1], i)], [Math.cos(a), Math.sin(a), 0]) }
+    // Nose, brow, eyes, mouth.
+    const tip: V3 = [0.5, 0, 0.62], top: V3 = [0.35, 0, 0.86]
+    for (const s of [1, -1]) {
+      poly(skin, [tip, top, [0.34, s * 0.09, 0.62]], [0.5, s, 0.1]); slab(skin, [0.34, s * 0.12, 0.84], [0.035, 0, 0], [0, 0.09, 0], [0, 0, 0.018])
+      poly(white, [[0.37, s * 0.07, 0.76], [0.335, s * 0.18, 0.76], [0.335, s * 0.18, 0.81], [0.37, s * 0.07, 0.81]], [1, s * 0.3, 0]); poly(black, [[0.366, s * 0.105, 0.762], [0.355, s * 0.145, 0.762], [0.355, s * 0.145, 0.808], [0.366, s * 0.105, 0.808]].map(([x, y, z]) => [x + 0.008, y, z]), [1, s * 0.3, 0])
+      // A gold disc over each ear, a braid in red cloth below it.
+      tube(ochre, [[0.06, s * 0.29, 0.86], [0.06, s * 0.35, 0.86]], [0.07, 0.07], 8, true)
+      tube(skin, [[0.1, s * 0.3, 0.76], [0.2, s * 0.33, 0.5], [0.28, s * 0.3, 0.3]], [0.04, 0.065, 0.08], 5, true)
+    }
+    poly(skin, [tip, [0.34, 0.09, 0.62], [0.34, -0.09, 0.62]], [0, 0, -1]); poly(black, [[0.375, 0.09, 0.51], [0.375, -0.09, 0.51], [0.378, -0.09, 0.535], [0.378, 0.09, 0.535]], [1, 0, 0])
+    // Headband: blue with a red point at the front.
+    for (let i = 0; i < N; i++) { const f = (k: number, z: number): V3 => { const u = (z - 0.9) / 0.16, q = at([z, 0.03 - 0.05 * u, 0.3 - 0.07 * u, 0.3 - 0.07 * u], k); return q }, a = ((i + 0.5) / N) * 2 * Math.PI; poly(i === 0 || i === N - 1 ? skin : blue, [f(i, 0.92), f(i + 1, 0.92), f(i + 1, 1.02), f(i, 1.02)], [Math.cos(a), Math.sin(a), 0.4]) }
+    // The bonnet: a fan of feathers from ear to ear, leaning back, dark at the tips.
+    const F = 17
+    for (let i = 0; i < F; i++) {
+      const a = (-0.3 + (i / (F - 1)) * (Math.PI + 0.6)), d = (Math.PI + 0.6) / (F - 1) / 2, P = (r: number, g: number): V3 => [-0.04 - r * 0.42, r * Math.cos(g), 0.74 + r * Math.sin(g)], R = 0.54
+      const v = [P(0.2, a - d), P(R * 0.86, a - d * 0.95), P(R * 0.86, a + d * 0.95), P(0.2, a + d)], t = [P(R * 0.86, a - d * 0.95), P(R, a), P(R * 0.86, a + d * 0.95)]
+      poly(white, v, [1, 0, 0.4]); poly(white, v.map((q) => sub(q, [0.03, 0, 0])), [-1, 0, -0.4]); poly(i % 2 ? blue : black, t, [1, 0, 0.4]); poly(black, t.map((q) => sub(q, [0.03, 0, 0])), [-1, 0, -0.4])
+    }
+    return [{ part: ochre, material: OCHRE }, { part: black, material: BLACK }, { part: skin, material: SKIN }, { part: white, material: ROOF }, { part: blue, material: BLUE }]
+  }
+  const tub = (): CarParts => {
+    const board = new Part(), black = new Part(), log = new Part()
+    bogie(black)
+    // Boards leaning out to the rim, with dark joints between them.
+    const lo: P2[] = [[0.5, 0.36], [0.5, -0.36], [-0.5, -0.4], [-0.5, 0.4]], hi: P2[] = [[0.58, 0.44], [0.58, -0.44], [-0.56, -0.48], [-0.56, 0.48]], zl = 0.22, zh = (x: number) => (x > 0 ? 0.68 : 0.8)
+    lo.forEach((a, i) => {
+      const j = (i + 1) % 4, b = lo[j], A = hi[i], B = hi[j], o = unit([b[1] - a[1], a[0] - b[0], 0]), n = o[0] * (a[0] + b[0]) + o[1] * (a[1] + b[1]) > 0 ? o : mul(o, -1)
+      poly(board, [[a[0], a[1], zl], [b[0], b[1], zl], [B[0], B[1], zh(B[0])], [A[0], A[1], zh(A[0])]], n); poly(log, [[a[0], a[1], 0.4], [b[0], b[1], 0.4], [B[0], B[1], zh(B[0])], [A[0], A[1], zh(A[0])]].map((q) => sub(q as V3, mul(n, 0.05))), mul(n, -1))
+      tube(log, [[A[0], A[1], zh(A[0])], [B[0], B[1], zh(B[0])]], [0.03, 0.03], 4)
+      for (const k of [0.25, 0.5, 0.75]) { const p = (q: P2, r: P2, z0: number, z1: number, e: number): V3 => add([q[0] + (r[0] - q[0]) * (k + e), q[1] + (r[1] - q[1]) * (k + e), z0 + (z1 - z0) * (k + e)], mul(n, 0.008)); poly(log, [p(a, b, zl, zl, -0.012), p(a, b, zl, zl, 0.012), p(A, B, zh(A[0]), zh(B[0]), 0.012), p(A, B, zh(A[0]), zh(B[0]), -0.012)], n) }
+    })
+    poly(log, [[0.52, 0.38, 0.4], [0.52, -0.38, 0.4], [-0.52, -0.42, 0.4], [-0.52, 0.42, 0.4]], [0, 0, 1])
+    for (const y of [0.21, -0.21]) { slab(black, [-0.2, y, 0.5], [0.22, 0, 0], [0, 0.18, 0], [0, 0, 0.09], 'd'); slab(black, [-0.44, y, 0.86], [0.035, 0, 0], [0, 0.16, 0], [-0.05, 0, 0.3], 'd') }
+    tube(black, [[0.12, 0.38, 0.74], [0.12, -0.38, 0.74]], [0.035, 0.035], 4)
+    return [{ part: board, material: BOARD }, { part: black, material: BLACK }, { part: log, material: LOG }]
+  }
+  const first = chief(), rest = tub()
+  return Array.from({ length: 7 }, (_, i) => (i ? rest : first))
+}
+/** The train on its way round: it stands in the middle of the station, and the brakes are the last few metres before it. */
+const run = (F: TrackFrame[]) => train(F, trainCars(), { start: 10, lift: 13.5, crest: F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a)).s, brake: 131, creep: 1.5, chain: 1.5, losses: [0.015, 0.002], dwell: 8 }, { pitch: PITCH, base: 0.8, off: 0.05, twist: 1.5 })
 
 if (import.meta.main) {
   for (const fine of [false, true]) {
-    const P = build(fine), M: [Part, Swatch][] = [[P.ochre, OCHRE], [P.roof, ROOF], [P.log, LOG], [P.board, BOARD], [P.deck, DECK]]
+    const { P, F } = build(fine), ride = fine ? run(F) : undefined, M: [Part, Swatch][] = [[P.ochre, OCHRE], [P.roof, ROOF], [P.log, LOG], [P.board, BOARD], [P.deck, DECK]]
     const out = new URL(`../models/heidepark-indy-blitz${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    await Bun.write(out, writeGlb('Indy-Blitz', M.map(([part, material]) => ({ part, material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 4.5, trackLength: 128 }))
+    await Bun.write(out, writeGlb('Indy-Blitz', M.map(([part, material]) => ({ part, material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 4.5, trackLength: 128 }, ride))
+    if (ride) console.log(ride.report)
   }
   console.log('anchor', toLonLat(ANCHOR).map((v) => v.toFixed(7)).join(', '))
 }

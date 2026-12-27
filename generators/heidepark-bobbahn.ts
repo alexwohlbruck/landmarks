@@ -47,16 +47,34 @@
  * places, window places, where the trough leaves the court's tunnel (the slope
  * hides it in the aerials; drawn 4 m south so the map's ground clears it), track where trees cover the second lift. Invented:
  * the castle's north side, which no open photo shows, and the turrets' exact
- * form there. Left out: flags, trains, flower boxes on small windows, planting,
+ * form there. Left out: flags, flower boxes on small windows, planting,
  * the court's paving and walls, the platform under the second lift, and
  * whatever the Transsilvanien retheme added, which no open photo shows.
  *
  * Clearance (estimated): The doorway where the return run enters the castle.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): a train of seven bobs, two riders one behind
+ * the other in each, runs the measured trough in a loop of about 155 s (166 to 170 s published),
+ * empty. Between the lifts and the block brakes it runs free, at the speed the height gives, 47
+ * km/h at most (53 published), and leans up the outer wall of each bend as that speed asks.
+ * The stretches that are not drawn, two tunnels and the station, are joined by estimated curves
+ * under the ground and in the castle. Frame 0 has it standing in the station, so out of sight.
+ * The bobs' form is from "Bobbahn HP 2.JPG" and "Bobbahn HP 1.JPG" (2012), the pace of the lifts
+ * from "Heidepark-bobbahn.webm", pedder63, CC BY 3.0, 2011. The gold train in those photos was
+ * repainted for the Transsilvanien area; no open photo shows today's six, so the colour, the
+ * bordeaux of train 1, is as heide-park-world.de lists it, and its shade is a guess.
+ * For the bobs the close-up model differs from the low one: the castle has a doorway in
+ * its north wall where the first lift leaves it (no open photo shows that wall), the sheds
+ * and tunnels are open, all joined by dark passages, and the eaves of the timber roof
+ * beside the second lift stand 0.3 m higher. Two posts of that roof stood in the trough
+ * and are moved 0.6 and 1.25 m east in both models.
  */
 import type { TrackFrame } from './coaster-kit'
 import { ORIGIN, add, bore, catwalk, dot, mul, openWalls, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
+import { train, type CarParts, type Place } from './coaster-train'
 import { gable } from './heidepark-wildwasserbahn'
+import { cutout } from './carowinds-fury-325'
 import { PALETTE, finish, type Swatch } from './palette'
 
 /** DGM1, m NHN, medians: rows south to north from y 165, columns west to east from x 90. */
@@ -191,9 +209,9 @@ function trough(p: Part, F: Frame[], fine: boolean) {
   // Rim pipes, and the big pipe low on each flank.
   for (const e of [0, 1]) tube(p, K.map((f) => { const a = arc(f, 1)[e]; return rim(f, a, R + 0.04) }), K.map(() => 0.1), 4, 'both')
   for (const e of [-1, 1]) tube(p, K.map((f) => rim(f, (e * 33 * Math.PI) / 180, R + T + 0.1)), K.map(() => 0.14), 5, 'both')
-  // Ribs every 1.8 m round the outside.
+  // Ribs every 1.9 m round the outside.
   const L = F[F.length - 1].s
-  for (let s = F[0].s + 0.8, i = 0; s < L; s += 1.8) {
+  for (let s = F[0].s + 0.8, i = 0; s < L; s += 1.9) {
     while (F[i].s < s) i++
     if (F[i].s > L - 0.1) break // it would stand out past the end
     const f = F[i], a = arc(f, 5), h = mul(f.t, 0.07)
@@ -224,7 +242,7 @@ function rails(P: Parts, F: Frame[], fine: boolean, sides = [1, -1]) {
       prev = f
     }
     // The chain and its trough, or the brake fins, down the middle.
-    for (let i = 0; i + 1 < K.length; i++) { const q = (f: Frame, l: number, u: number) => at(f, l, u), a = K[i], b = K[i + 1]; poly(P.dark, [q(a, 0.16, 0.1), q(a, -0.16, 0.1), q(b, -0.16, 0.1), q(b, 0.16, 0.1)], [0, 0, 1]); poly(P.dark, [q(a, 0.16, -0.05), q(a, -0.16, -0.05), q(b, -0.16, -0.05), q(b, 0.16, -0.05)], [0, 0, -1]); for (const e of [1, -1]) poly(P.dark, [q(a, e * 0.16, 0.1), q(b, e * 0.16, 0.1), q(b, e * 0.16, -0.05), q(a, e * 0.16, -0.05)], mul(a.left, e)) }
+    for (let i = 0; i + 1 < K.length; i++) { const q = (f: Frame, l: number, u: number) => at(f, l, u), a = K[i], b = K[i + 1]; poly(P.dark, [q(a, 0.16, 0.1), q(a, -0.16, 0.1), q(b, -0.16, 0.1), q(b, 0.16, 0.1)], [0, 0, 1]); for (const e of [1, -1]) poly(P.dark, [q(a, e * 0.16, 0.1), q(b, e * 0.16, 0.1), q(b, e * 0.16, -0.05), q(a, e * 0.16, -0.05)], mul(a.left, e)) }
   }
   catwalk(P.white, K, { off: 0.95, w: 0.65, dz: -0.05, sides, rail: fine ? P.white : undefined })
 }
@@ -418,18 +436,22 @@ function footbridge(P: Parts, fine: boolean) {
   gable(P.dark, q(-R - 0.2, 0, 78.35), q(R + 0.2, 0, 78.35), [{ h: 1.95, dz: 1.05 }, { h: 1.95, dz: 1.05 }], 0.14, P.dark)
 }
 
-/** The timber roofs over the low track by the hillside, and the mouths of its two tunnels. */
+/** The timber roofs over the low track by the hillside, and the mouths of its two tunnels. Returns the walls the train goes through, in pairs. */
 function sheds(P: Parts, all: Frame[], fine: boolean) {
-  const H = (z: number) => z - DATUM, up: V3 = [0, 0, 1]
+  const H = (z: number) => z - DATUM, up: V3 = [0, 0, 1], shed: Gate[] = [], court: Gate[] = [], plaza: Gate[] = []
   /** A hipped roof on posts or walls over a rectangle (centre, half length, half width, bearing of the length). */
   const hip = (x: number, y: number, a: number, b: number, deg: number, e: number, t: number, base: number, wall: boolean) => {
     const c = At(x, y), u: V3 = [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180), 0], v: V3 = [u[1], -u[0], 0], q = (i: number, j: number, z: number) => add([c[0], c[1], H(z)], add(mul(u, i), mul(v, j)))
     const r = Math.max(0, a - b), E = [q(-a, -b, e), q(a, -b, e), q(a, b, e), q(-a, b, e)], X = q(-r, 0, t), Y = q(r, 0, t)
     poly(P.dark, [E[0], E[1], Y, X], add(mul(v, -1), up)); poly(P.dark, [E[2], E[3], X, Y], add(v, up)); poly(P.dark, [E[1], E[2], Y], add(u, up)); poly(P.dark, [E[3], E[0], X], add(mul(u, -1), up)); poly(P.dark, E, [0, 0, -1])
-    if (wall) openWalls(P.dark, P.dark, [q(-a + 0.4, -b + 0.4, 0), q(a - 0.4, -b + 0.4, 0), q(a - 0.4, b - 0.4, 0), q(-a + 0.4, b - 0.4, 0)].map((k): P2 => [k[0], k[1]]), H(base), H(e), all)
-    else for (const i of [-1, 1]) for (const j of [-1, 1]) box(P.dark, q(i * (a - 0.4), j * (b - 0.4), 0), [0.16, 0, 0], [0, 0.16, 0], H(base), H(e), 'dD')
+    const ring = [q(-a + 0.4, -b + 0.4, 0), q(a - 0.4, -b + 0.4, 0), q(a - 0.4, b - 0.4, 0), q(-a + 0.4, b - 0.4, 0)].map((k): P2 => [k[0], k[1]])
+    if (wall && fine) { walls(P.dark, ring, H(base), H(e)); shed.push({ o: q(-a + 0.4, 0, base), n: u }, { o: q(a - 0.4, 0, base), n: u }) }
+    else if (wall) openWalls(P.dark, P.dark, ring, H(base), H(e), all)
+    else for (const i of [-1, 1]) for (const j of [-1, 1]) box(P.dark, q(i * (a - 0.4) + (i > 0 ? 0 : j < 0 ? 1.25 : 0.6), j * (b - 0.4), 0), [0.16, 0, 0], [0, 0.16, 0], H(base), H(e), 'dD')
   }
-  hip(141.6, 230.8, 3.6, 2.9, 97, 83.4, 84.9, 72.6, false)
+  // Its two west posts stand clear of the trough.
+  // The second lift climbs past the west end of this roof: its eaves stand 0.3 m higher in the close-up model.
+  hip(141.6, 230.8, 3.6, 2.9, 97, fine ? 83.7 : 83.4, 84.9, 72.6, false)
   hip(141.8, 224.6, 3.6, 2.5, 2, 78.4, 79.3, 72.2, true)
   /** A low vaulted timber tunnel along a line: board walls under a shallow roof. */
   const cover = (line: P2[], w: number, e: number, t: number, base: number) => {
@@ -441,19 +463,156 @@ function sheds(P: Parts, all: Frame[], fine: boolean) {
       poly(P.dark, [k(i, ...a), k(i, ...b), k(i + 1, ...b), k(i + 1, ...a)], a[1] === b[1] && a[1] === e ? [0, 0, -1] : o)
     }
     for (const [i, s] of [[0, -1], [p.length - 1, 1]]) for (const c of [[0, 1, 6, 7], [2, 3, 4, 5]]) poly(P.dark, c.map((j) => k(i, ...S[j])), [n[i][1] * s, -n[i][0] * s, 0])
+    return [0, p.length - 1].map((i): Gate => ({ o: k(i, 0, base), n: [n[i][1], -n[i][0], 0] }))
   }
   const thinOut = (l: P2[]) => (fine ? l : l.filter((_, i) => i % 2 === 0 || i === l.length - 1))
-  cover(thinOut([[142.7, 233.6], [142.6, 236.5], [142.7, 239.5], [143.2, 242.5], [144.4, 245.4], [146.6, 248], [149.6, 249.8], [152.8, 250.4]]), 2.9, 77.4, 78.7, 72.4)
-  cover(thinOut([[172, 234.4], [173.4, 231.8], [174, 229], [173.4, 226.2], [171.8, 224.2], [169, 223]]), 2.6, 76.4, 77.6, 72.4)
+  plaza.push(...cover(thinOut([[142.7, 233.6], [142.6, 236.5], [142.7, 239.5], [143.2, 242.5], [144.4, 245.4], [146.6, 248], [149.6, 249.8], [152.8, 250.4]]), 2.9, 77.4, 78.7, 72.4))
+  plaza.push(...cover(thinOut([[172, 234.4], [173.4, 231.8], [174, 229], [173.4, 226.2], [171.8, 224.2], [169, 223]]), 2.6, 76.4, 77.6, 72.4))
   footbridge(P, fine)
   // Tunnel mouths: concrete frames in the slope.
   for (const [x, y, dx, dy, z] of [[118.8, 236.8, 0, 1, 78.3], [137.9, 247.7, -0.2, 0.98, 76.3]]) {
     const c = At(x, y), u: V3 = [dx, dy, 0], v: V3 = [dy, -dx, 0]
-    for (const s of [1, -1]) box(P.rubble, add(add(c, mul(v, s * 2.1)), mul(u, 0.6)), mul(v, 0.35), mul(u, 0.8), H(z - 1.6), H(z + 2.6), 'd')
-    slab(P.rubble, add(add(c, mul(u, 0.6)), [0, 0, H(z + 2.9)]), mul(v, 2.45), mul(u, 0.8), [0, 0, 0.35])
+    // In the close-up model they reach back into the slope, over the passage.
+    const [mid, deep] = fine ? [1.4, 1.6] : [0.6, 0.8]
+    for (const s of [1, -1]) box(P.rubble, add(add(c, mul(v, s * 2.1)), mul(u, mid)), mul(v, 0.35), mul(u, deep), H(z - 1.6), H(z + 2.6), 'd')
+    slab(P.rubble, add(add(c, mul(u, mid)), [0, 0, H(z + 2.9)]), mul(v, 2.45), mul(u, deep), [0, 0, 0.35])
     poly(P.dark, [[-1.8, -1.2], [1.8, -1.2], [1.8, 2.6], [-1.8, 2.6]].map(([a, b]) => add(add(c, mul(v, a)), add(mul(u, 0.7), [0, 0, H(z + b)]))), mul(u, -1), true)
+    court.push({ o: add(add(c, mul(u, 0.7)), [0, 0, H(z)]), n: unit(court.length ? mul(u, -1) : u) })
   }
+  return { shed, court, plaza }
 }
+
+/** Where the wheels meet the trough and, on the lifts and brakes, the running pipes: above the trough's lowest line. */
+const WHEEL = 0.62, ON_PIPE = 0.21 - (R - Math.sqrt(R * R - WHEEL * WHEEL))
+/** The drawn trough is faceted and lies up to 5 cm inside its own round, so the bobs run this much proud of it. */
+const PROUD = 0.04
+/** Head lost per metre in the trough: a + b x head. */
+const LOSS: [number, number] = [0.014, 0.004]
+/**
+ * The whole lap as the train runs it, `p` its place and `up` its lean. In the trough
+ * nothing but its own weight holds a car up, so it climbs the outer wall as far as its
+ * speed and the bend push it; on the pipes of the lifts and brakes it stands level.
+ * The stretches the model leaves out are joined here by smooth curves, all out of sight:
+ * two under the court and the plaza, and the station in the castle.
+ */
+function lap(A: Frame[], B: Frame[], C: Frame[], on: { lift: number; b0: number; b1: number; c0: number; c1: number }): { F: Place[]; mark: Record<'lift' | 'crest' | 'b0' | 'b1' | 'c0' | 'c1' | 'foot' | 'top' | 'platform', number>; low: V3[]; court: P2; plaza: P2; hall: P2 } {
+  type Bit = { p: V3; flat: boolean }
+  const bits: Bit[] = [], take = (F: Frame[], rail: (i: number) => boolean) => F.forEach((f, i) => bits.push({ p: f.p, flat: rail(i) }))
+  /** A curve from where the last bit ends through `via` to the start of `next`, leaving and arriving along the track. */
+  const join = (from: Frame, via: V3[], next: Frame, flat: boolean) => {
+    const P = [from.p, ...via, next.p], n = P.length
+    const T = P.map((q, i): V3 => (i === 0 ? mul(from.t, Math.hypot(...sub(P[1], q))) : i === n - 1 ? mul(next.t, Math.hypot(...sub(q, P[i - 1]))) : mul(sub(P[i + 1], P[i - 1]), 0.5)))
+    for (let i = 0; i + 1 < n; i++) {
+      const L = Math.hypot(...sub(P[i + 1], P[i])), m = Math.ceil(L / 0.5)
+      for (let j = i ? 0 : 1; j < m; j++) { const u = j / m, h = [2 * u ** 3 - 3 * u * u + 1, u ** 3 - 2 * u * u + u, 3 * u * u - 2 * u ** 3, u ** 3 - u * u]; bits.push({ p: add(add(mul(P[i], h[0]), mul(T[i], h[1])), add(mul(P[i + 1], h[2]), mul(T[i + 1], h[3]))), flat }) }
+    }
+  }
+  take(A, (i) => i <= on.lift || (i >= on.b0 && i <= on.b1)); join(A[A.length - 1], [M(118.6, 244.5, 77.8), M(120.4, 252.5, 77.3), M(126.4, 258.2, 76.8), M(133.4, 257.6, 76.2), M(137, 252.4, 75.6)], B[0], false)
+  const nB = bits.length
+  take(B, (i) => i >= on.c0 && i <= on.c1); join(B[B.length - 1], [M(142.7, 238.5, 74.5), M(144.6, 245.4, 74.5), M(150.4, 249.8, 74.5), M(158, 250.4, 74.4), M(165.5, 246, 74.3), M(171, 237.5, 74.2), M(173.6, 230, 74.1), M(172.2, 224.8, 74)], C[0], false)
+  const nC = bits.length
+  take(C, () => true); const nS = bits.length
+  join(C[C.length - 1], [M(103.4, 247, 86.2), M(102.9, 254, 86.2), M(103.1, 262, 86.2), M(103.6, 269, 86.2)], A[0], true)
+  const N = bits.length, w = (i: number) => (i + N) % N, S: number[] = [0]
+  for (let i = 1; i < N; i++) S.push(S[i - 1] + Math.hypot(...sub(bits[i].p, bits[i - 1].p)))
+  const T = bits.map((_, i) => unit(sub(bits[w(i + 1)].p, bits[w(i - 1)].p)))
+  // How hard each bend is, + to the left, over 3 m either way.
+  const bend = bits.map((_, i) => { let L = 0; for (let j = -6; j < 6; j++) L += Math.hypot(...sub(bits[w(i + j + 1)].p, bits[w(i + j)].p)); const h = Math.atan2(T[w(i + 6)][1], T[w(i + 6)][0]) - Math.atan2(T[w(i - 6)][1], T[w(i - 6)][0]); return Math.atan2(Math.sin(h), Math.cos(h)) / L })
+  // The lean the speed gives, on the way from the top of each lift or brake.
+  let head = bits[on.lift].p[2] + 0.3
+  const lean = bits.map((b, i) => {
+    if (i < on.lift || i >= nC) return 0
+    if (b.flat) { head = b.p[2] + (i < nB ? BLOCK[0] : BLOCK[1]) ** 2 / 19.62; return 0 }
+    const e = Math.max(0.1, head - b.p[2]); head -= (LOSS[0] + LOSS[1] * e) * (S[i] - S[i - 1])
+    return Math.max(-1.3, Math.min(1.3, Math.atan(2 * e * bend[i])))
+  })
+  /** Averaged over `r` half metres either way: a car takes a moment to climb the wall, and to settle on the pipes. */
+  const soft = (a: number[], r: number) => a.map((_, i) => { let q = 0; for (let j = -r; j <= r; j++) q += a[w(i + j)]; return q / (2 * r + 1) })
+  const th = soft(soft(lean, 3), 3), lift_ = soft(bits.map((b) => (b.flat ? ON_PIPE : PROUD)), 3)
+  let s = 0
+  const F: Place[] = bits.map((b, i) => {
+    const t = T[i], l = unit(cross([0, 0, 1], t)), k = Math.abs(th[i]) < 0.002 ? 0 : th[i], v: V3 = add(mul(l, Math.sin(k)), [0, 0, Math.cos(k)])
+    return { p: add(add(b.p, [0, 0, R]), mul(v, lift_[i] - R)), t, up: unit(sub(v, mul(t, dot(v, t)))), s: 0 }
+  })
+  F.forEach((f, i) => { if (i) s += Math.hypot(...sub(f.p, F[i - 1].p)); f.s = s })
+  const at_ = (i: number) => F[i].s
+  return { F, low: bits.map((b) => b.p), court: [A.length - 1, nB], plaza: [nB + B.length - 1, nC], hall: [nS - 1, N - 1], mark: { lift: at_(0), crest: at_(A.slice(0, on.lift).reduce((m, f, i) => (f.p[2] > A[m].p[2] ? i : m), 0)), b0: at_(on.b0), b1: at_(on.b1), c0: at_(nB + on.c0), c1: at_(nB + on.c1), foot: at_(nC), top: at_(nS - 24), platform: at_(Math.round((nS + N) / 2)) } }
+}
+/** Speeds the two sets of block brakes let the train go at, m/s. */
+const BLOCK = [4, 5.5]
+
+/** The lap, the same for the train and for the passages it needs. */
+function course() {
+  const A = frames(UPPER), B = frames(LOWER), C = frames(RETURN), near = (F: Frame[], q: V3) => { const m = M(...q); return F.reduce((k, f, i) => (Math.hypot(...sub(f.p, m)) < Math.hypot(...sub(F[k].p, m)) ? i : k), 0) }
+  return lap(A, B, C, { lift: near(A, [166, 276.9, 96.1]), b0: near(A, [122.4, 224.9, 90.9]), b1: near(A, [116.6, 210.8, 89.8]), c0: near(B, [132.4, 206, 79.4]), c1: near(B, [129.9, 191.4, 78.7]) })
+}
+/** The train on its way round. */
+function run() {
+  const { F, mark: m } = course()
+  return train(F, trainCars(), {
+    start: m.platform, lift: m.lift, crest: m.crest, brake: m.top, creep: 2.5, chain: 2.5, losses: LOSS, dwell: 8,
+    drives: [{ from: m.b0 + 3, to: m.b1, speed: BLOCK[0] }, { from: m.c0 + 3, to: m.c1, speed: BLOCK[1] }, { from: m.foot, to: m.foot + 5, speed: 2.1 }, { from: m.foot + 5, to: m.top, speed: 2.1 }],
+  }, { pitch: PITCH, base: 1.3, off: 0.07, twist: 2 })
+}
+const BORDEAUX = finish('bob-bordeaux', 0x8a2f3c, 0.6), BLACK = finish('bob-black', 0x2e2e33)
+/** Metres from one bob to the next. */
+const PITCH = 2.1
+/**
+ * The train: seven bobs, two riders one behind the other in each. A deep shell with a
+ * boxed nose and a round back that rises behind the second rider, a black tub with a grip
+ * bar, and four free wheels out at the corners. x forward, y left, z up from the lowest
+ * line of the trough. The track leaves 490 triangles of the 40,000 allowed, so a bob has 70:
+ * the wheels are five-sided.
+ */
+function trainCars(): CarParts[] {
+  const red = new Part(), black = new Part(), grey = new Part(), w = 0.42
+  const flank: [number, number][] = [[-0.9, 0.22], [0.92, 0.22], [0.88, 0.66], [0.36, 0.8], [0.24, 0.64], [-0.3, 0.68], [-0.52, 0.92], [-0.72, 1.16], [-0.97, 1.08]]
+  const tub: [number, number][] = [[0.3, 0.42], [0.24, 0.64], [-0.3, 0.68], [-0.52, 0.92], [-0.72, 1.16], [-0.6, 0.42]]
+  const across = (p: Part, a: [number, number], b: [number, number], n: V3) => poly(p, [[a[0], w, a[1]], [a[0], -w, a[1]], [b[0], -w, b[1]], [b[0], w, b[1]]], n)
+  for (const s of [1, -1]) {
+    cutout(red, flank, (u, v, k) => [u, s * k, v], w)
+    cutout(black, tub, (u, v, k) => [u, s * (w - 0.004) - s * k, v], 0)
+  }
+  across(red, flank[1], flank[2], [1, 0, 0]); across(red, flank[2], flank[3], [0.3, 0, 1]); across(red, flank[3], tub[0], [-1, 0, 0])
+  across(red, flank[8], flank[0], [-1, 0, 0]); across(red, flank[7], flank[8], [-0.3, 0, 1]); across(black, tub[4], tub[5], [1, 0, 0.2]); across(black, tub[5], tub[0], [0, 0, 1])
+  poly(grey, [[-0.06, 0.24, 0.84], [-0.06, -0.24, 0.84], [-0.12, -0.24, 0.86], [-0.12, 0.24, 0.86]], [0.3, 0, 1])
+  // Each wheel leans so that it stands square on the round of the trough.
+  for (const x of [0.68, -0.72]) for (const s of [1, -1]) {
+    // Five-sided, flat side up: a face either way and the tread on top.
+    const at = (k: number, e: number): V3 => { const a = Math.PI * (0.3 + 0.4 * k), z = 0.13 * Math.sin(a); return [x + 0.13 * Math.cos(a), s * (0.57 + e - 0.42 * z), 0.25 + z + 0.42 * e] }, K = [0, 1, 2, 3, 4], R = K.map((k) => at(k, 0.055)), L = K.map((k) => at(k, -0.055))
+    poly(black, R, [0, s, 0]); poly(black, L, [0, -s, 0]); poly(black, [R[0], R[1], L[1], L[0]], [0, 0, 1])
+  }
+  const car: CarParts = [{ part: red, material: BORDEAUX }, { part: black, material: BLACK }, { part: grey, material: WHITE }]
+  return Array.from({ length: 7 }, () => car)
+}
+
+/** A wall the train goes through, by a point on it and its normal along the way of travel. */
+interface Gate { o: V3; n: V3 }
+/**
+ * Opens `walls` where the low line `Q` passes the gates `a` and `b`, and joins the two
+ * openings by a dark passage, so that nothing stands in the train's way and nothing
+ * shows through. `half`, `lo` and `hi` are its reach from the line. The search runs
+ * from place `i` to place `j` of the line. Walls at the gates `through`, on the way, are opened too, and
+ * inside, the passage is a little wider, for bobs that lean.
+ */
+function passage(dark: Part, walls: Part[], Q: V3[], i: number, j: number, a: Gate, b: Gate, half: number, lo: number, hi: number, through: Gate[] = []) {
+  const N = Q.length, q = (k: number) => Q[((k % N) + N) % N], dir = (k: number) => { const d = sub(q(k + 1), q(k - 1)); return unit([d[0], d[1], 0]) }
+  const side = (g: Gate, k: number) => dot(sub(q(k), g.o), g.n), cross_ = (g: Gate, from: number, to: number) => { for (let k = from; k < to; k++) if (side(g, k) <= 0 && side(g, k + 1) > 0 && Math.hypot(q(k)[0] - g.o[0], q(k)[1] - g.o[1]) < 12) return k; throw new Error('the track does not pass the gate') }
+  const ka = cross_(a, i, j), kb = cross_(b, ka, j)
+  const ring = (k: number, g?: Gate): V3[] => { const t = dir(k), l: V3 = [-t[1], t[0], 0], w = g ? 0 : 0.45, d = g ? 0 : 0.25; return [[-half - w, lo - d], [half + w, lo - d], [half + w, hi], [-half - w, hi]].map(([x, z]) => { const c = add(q(k), add(mul(l, x), [0, 0, z])); return g ? add(c, mul(t, dot(sub(g.o, c), g.n) / dot(t, g.n))) : c }) }
+  const none = new Part()
+  for (const [g, k] of [[a, ka], [b, kb], ...through.map((g) => [g, cross_(g, ka - 2, kb + 2)] as const)] as const) {
+    // Inner walls make way for the wider passage.
+    const w = g === a || g === b ? half : half + 0.5, t = dir(k), m = Math.ceil((0.4 + w * Math.sqrt(Math.max(0, 1 / dot(t, g.n) ** 2 - 1))) / 0.5)
+    bore(walls, none, none, [k - m, k + m + 1].map((c) => ({ p: add(q(k), mul(t, (c - k) * 0.5)), left: [-t[1], t[0], 0] as V3 })), [[-w, lo - w + half], [w, lo - w + half], [w, hi], [-w, hi]], 0)
+  }
+  // Rings well clear of both gates, closer together where the way bends.
+  const R = [ring(ka, a)]
+  for (let k = ka + 1, last = ka; k < kb; k++) if (side(a, k) > half * 0.8 || k > ka + 12) { if (Math.hypot(...sub(q(k), q(kb))) < half * 0.8 + 0.6) break; if (last !== ka && dot(dir(k), dir(last)) > Math.cos(0.3) && k - last < 24) continue; R.push(ring(k)); last = k }
+  R.push(ring(kb, b))
+  for (let k = 0; k + 1 < R.length; k++) { const A = R[k], B = R[k + 1], m = mul([...A, ...B].reduce(add), 1 / 8); for (let e = 0; e < 4; e++) { const f = (e + 1) % 4, inn = sub(m, mul(add(add(A[e], A[f]), add(B[e], B[f])), 0.25)); poly(dark, [A[e], A[f], B[f], B[e]], inn) } }
+}
+const take = (to: Part, from: Part) => { to.pos.push(...from.pos); to.nrm.push(...from.nrm); to.uv.push(...from.uv) }
 
 const make = (): Parts => ({ white: new Part(), green: new Part(), tile: new Part(), dark: new Part(), rubble: new Part(), window: new Part() })
 function build(fine: boolean) {
@@ -487,10 +646,23 @@ function build(fine: boolean) {
       q = add(e, mul(l, n % 2 ? -1 : 1))
     }
   }
-  castle(P, fine); sheds(P, all, fine)
+  // The close-up model's castle and sheds are built apart, to be opened for the train.
+  const C1 = fine ? { ...P, white: new Part() } : P, S1 = fine ? { ...P, dark: new Part() } : P
+  castle(C1, fine)
+  const gates = sheds(S1, all, fine)
   // The run back goes into the castle by a doorway at the corner of its south bay.
   const last = C[C.length - 1].s, way = C.filter((f) => f.s >= last - 3.3)
-  bore([P.white], P.white, P.dark, [way[0], way[Math.floor(way.length / 2)], way[way.length - 1]], [[-1.5, -1.1], [1.5, -1.1], [1.5, 2.2], [-1.5, 2.2]], 0.12, true)
+  bore([C1.white], C1.white, P.dark, [way[0], way[Math.floor(way.length / 2)], way[way.length - 1]], [[-1.5, -1.1], [1.5, -1.1], [1.5, 2.2], [-1.5, 2.2]], 0.12, !fine)
+  if (fine) {
+    const { low, court, plaza, hall } = course(), end = way[way.length - 1], U: V3 = unit([0.103, 0.995, 0])
+    // Through the castle to its north wall: the station itself is not modelled.
+    passage(P.dark, [C1.white], low, hall[0] - 8, hall[1] + 12, { o: end.p, n: unit([end.t[0], end.t[1], 0]) }, { o: add(At(97, 244.9), mul(U, 32.3)), n: U }, 1.5, -1.1, 2.2, [{ o: At(97, 244.9), n: U }])
+    // Under the court, through the shed, and under the plaza from one timber tunnel to the other.
+    passage(P.dark, [S1.dark], low, court[0] - 8, court[1] + 12, gates.court[0], gates.court[1], 1.7, -0.4, 2)
+    passage(P.dark, [S1.dark], low, court[1], plaza[0], gates.shed[0], gates.shed[1], 2, -0.5, 2.2)
+    passage(P.dark, [S1.dark], low, plaza[0] - 8, plaza[1] + 12, gates.plaza[0], gates.plaza[3], 1.8, -0.4, 2, [gates.plaza[1], gates.plaza[2]])
+    take(P.white, C1.white); take(P.dark, S1.dark)
+  }
   // Nothing runs under the datum.
   for (const p of Object.values(P)) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i])
   if (!fine) console.log(`drawn ${A[A.length - 1].s.toFixed(0)} + ${B[B.length - 1].s.toFixed(0)} + ${C[C.length - 1].s.toFixed(0)} m; crest ${(Math.max(...A.map((f) => f.p[2])) + DATUM).toFixed(1)} m NHN; no column at ${lost.join(' | ') || '-'}`)
@@ -500,9 +672,10 @@ const META = { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; orig
 
 if (import.meta.main) {
   for (const fine of [false, true]) {
-    const P = build(fine), glb = writeGlb('Bobbahn', MATS.map(([n, m]) => ({ part: P[n], material: m })), META), n = Object.values(P).reduce((s, p) => s + p.triangles, 0)
+    const P = build(fine), ride = fine ? run() : undefined, glb = writeGlb('Bobbahn', MATS.map(([n, m]) => ({ part: P[n], material: m })), META, ride), n = Object.values(P).reduce((s, p) => s + p.triangles, 0)
     if (n > (fine ? 40000 : 6500)) console.error(`too many triangles: ${n}`)
     await Bun.write(new URL(`../models/heidepark-bobbahn${fine ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
+    if (ride) console.log(ride.report)
     console.log(`${fine ? 'detail' : 'low'}: ${n} triangles, ${glb.length} bytes (${MATS.map(([k]) => `${k} ${P[k].triangles}`).join(', ')})`)
   }
   console.log('anchor', toLonLat(ANCHOR).map((v) => v.toFixed(7)).join(', '), 'park frame', ORIGIN.join(', '))

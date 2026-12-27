@@ -40,14 +40,24 @@
  * Estimated: the height of the low runs under 0.6 m, which the lidar cannot
  * tell from grass, and the last hump (s 91), set from the 2026 photo; the bank, from speed and curve, checked against the photos;
  * the A-frames under the lift and the first turn; the station's posts.
- * Left out: trains, fences, planting, bracing cables. No openly licensed photo
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the train of six cars, one
+ * bench for two each, runs the measured track, empty, at the speed the energy
+ * check gives; lift, station and brakes are paced by estimate. Frame 0 stands in
+ * the station. Its colours and the bogies between the cars are from "2026 02",
+ * its form from that and "Lucy's Crabbie Cabbie 1"; six cars are published
+ * (Coasterpedia), and IMG_5386 by Jarrett Campbell, 2008, CC BY 2.0, shows five
+ * of them one behind another. The cars' length is estimated.
+ *
+ * Left out: fences, planting, bracing cables. No openly licensed photo
  * shows a name sign of today, so there is none.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import type { TrackFrame } from './coaster-kit'
 import { add, clearOf, dot, mul, poly, slab, tube, unit, type P2 } from './heidepark-krake'
-import { broadTrack, measured, report, toPark } from './carowinds-fury-325'
+import { train, type CarParts } from './coaster-train'
+import { broadTrack, cutout, measured, report, toPark } from './carowinds-fury-325'
 import { on, walkway } from './carowinds-vortex'
 
 /** The catalog's anchor in the lidar's frame; the 2024 flight lies 0.55 m south of OSM. */
@@ -175,6 +185,36 @@ function station(P: Parts, fine: boolean) {
   }
 }
 
+/** A closed body: a side view (forward, up) drawn out to `hw` either side. */
+export const body = (p: Part, side: P2[], hw: number) => cutout(p, side, (u, v, w) => [u, w, v], hw, -hw)
+/** Three little wheels on a dark plate at either rail, and the axle between them. */
+function bogie(p: Part, x: number) {
+  slab(p, [x, 0, 0.08], [0.06, 0, 0], [0, HALF + 0.1, 0], [0, 0, 0.05], 'bB')
+  for (const s of [1, -1]) {
+    cutout(p, [[x - 0.16, 0.13], [x - 0.05, -0.16], [x + 0.05, -0.16], [x + 0.16, 0.13]], (u, v, w) => [u, s * w, v], HALF + 0.12)
+    for (const d of [0.12, -0.12]) tube(p, [[x + d, s * (HALF - 0.04), 0.09], [x + d, s * (HALF + 0.11), 0.09]], [0.09, 0.09], 6, true)
+  }
+}
+/** Miler's family car: one bench for two in a tub between the rails, its bogie behind it. x forward, y left, z up from the rails. */
+export const PITCH = 1.42
+export function tub(upper: Part, stripe: Part, lower: Part, black: Part, lead: boolean) {
+  body(lower, [[-0.6, 0.3], [-0.12, 0.28], [0, 0.12], [0.5, 0.12], [0.62, 0.3], [0.64, 0.5], [-0.62, 0.5]], 0.42)
+  slab(stripe, [0.01, 0, 0.53], [0.65, 0, 0], [0, 0.44, 0], [0, 0, 0.035])
+  // The seat's block with its wings, and the cowl over the knees.
+  body(upper, [[-0.62, 0.56], [-0.18, 0.56], [-0.24, 0.94], [-0.32, 1], [-0.58, 0.96], [-0.64, 0.86]], 0.42)
+  body(upper, [[0.2, 0.56], [0.64, 0.56], [0.6, 0.76], [0.46, 0.9], [0.26, 0.94], [0.18, 0.88]], 0.42)
+  slab(black, [0, 0, 0.6], [0.19, 0, 0], [0, 0.36, 0], [0, 0, 0.04], 'dbBA'); slab(black, [-0.19, 0, 0.78], [0.03, 0, 0], [0, 0.34, 0], [-0.03, 0, 0.17], 'dbBa')
+  tube(black, [[0.17, 0.36, 0.9], [0.17, -0.36, 0.9]], [0.035, 0.035], 4, 'both')
+  slab(black, [-0.45, 0, 0.2], [0.42, 0, 0], [0, 0.1, 0], [0, 0, 0.07], 'aAD')
+  bogie(black, -PITCH / 2); if (lead) bogie(black, PITCH / 2)
+}
+const GOLD = finish('wilderness-car', 0xe0b04c), CRIMSON = finish('wilderness-stripe', 0xc23a44), ORANGE = finish('wilderness-orange', 0xdd7f38), BLACK = finish('wilderness-black', 0x2b2c2e)
+function car(lead: boolean): CarParts {
+  const [upper, stripe, lower, black] = Array.from({ length: 4 }, () => new Part())
+  tub(upper, stripe, lower, black, lead)
+  return [{ part: upper, material: GOLD }, { part: stripe, material: CRIMSON }, { part: lower, material: ORANGE }, { part: black, material: BLACK }]
+}
+
 if (import.meta.main) {
   const F = measured(ROWS, O, 6), C = F.filter((_, i) => i % 2 === 0), top = F.reduce((b, f, i) => (f.p[2] > F[b].p[2] ? i : b), 0)
   report(F, top, frameAt(F, 104), [0.015, 0.001])
@@ -184,7 +224,9 @@ if (import.meta.main) {
     supports(P, C, fine); lift(P, C, fine); station(P, fine)
     for (const [k] of MATS) { const q = P[k].pos; for (let i = 1; i < q.length; i += 3) q[i] = Math.max(0, q[i]) }
     const used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-wilderness-run${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Wilderness Run', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 4.9, trackLength: 127 })
+    const rest = car(false), run = fine ? train(F, [car(true), ...Array(5).fill(rest)], { start: 115.2, lift: 119.5, crest: F[top].s, brake: 104, creep: 1.5, chain: 1.6, losses: [0.015, 0.001], dwell: 8 }, { pitch: PITCH, base: 1, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Wilderness Run', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 4.9, trackLength: 127 }, run)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
   }
