@@ -431,6 +431,9 @@ portal([-20.6, -25.3], [-7.4, -25.3])
 
 // At night the triangles of the crown are drawn by the lights along their
 // edges, and a little light climbs the brick arch from the eagles' terrace.
+// Bare metal and its night light as in the far model, so the crown looks the same when the map swaps the two.
+const crownLight = (light: number) => ([, , z]: V3) => z > 200 && z < 296 ? light : 0
+
 await writeCloser('chrysler-building', 'Chrysler Building', [
   { part: brick, material: { ...finish('chrysler-brick', 0xe9e6df), floodlight: ([, , z]: V3) => z > TERRACE + 0.7 ? 0.3 * Math.max(0, 1 - (z - TERRACE) / 26) : 0 } },
   { part: dark, material: finish('chrysler-black-brick', 0x55524f) },
@@ -438,8 +441,8 @@ await writeCloser('chrysler-building', 'Chrysler Building', [
   { part: granite, material: finish('dark-granite', 0x4c4e52) },
   { part: window, material: PALETTE.window },
   { part: roof, material: PALETTE.roof },
-  { part: steel, material: finish('chrysler-steel', 0xb9c1c7, 0.42) },
-  { part: rims, material: finish('chrysler-steel-rim', 0xdfe4e7, 0.35) },
+  { part: steel, material: { ...finish('chrysler-steel', 0xdadee1, 0.3, 1), floodlight: crownLight(0.3) } },
+  { part: rims, material: { ...finish('chrysler-steel-rim', 0xf3f5f6, 0.35, 1), floodlight: crownLight(0.75) } },
   { part: crownGlass, material: windowVariant(2, 0x4b565e) },
   { part: tubes, material: finish('neon-crown-white', 0xe9ebe6) },
   { part: entrance, material: { ...PALETTE.window, name: 'entrance' } },
