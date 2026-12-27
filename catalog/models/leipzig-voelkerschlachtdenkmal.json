@@ -1,0 +1,99 @@
+{
+  "id": "leipzig-voelkerschlachtdenkmal",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "historic",
+    "memorial",
+    "viewpoint"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/leipzig-voelkerschlachtdenkmal.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q699448",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Völkerschlachtdenkmal mit Wasserbecken Luftaufnahme Mai 2023 von schräg hinten.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:V%C3%B6lkerschlachtdenkmal_mit_Wasserbecken_Luftaufnahme_Mai_2023_von_schr%C3%A4g_hinten.jpg",
+      "author": "RealPixelStreet",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ritterfiguren am Völkerschlachtdenkmal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ritterfiguren_am_V%C3%B6lkerschlachtdenkmal.jpg",
+      "author": "RealPixelStreet",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Völkerschlachtdenkmal Leipzig beim Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:V%C3%B6lkerschlachtdenkmal_Leipzig_beim_Nacht.jpg",
+      "author": "Stein53",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Völkerschlachtdenkmal Tag.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:V%C3%B6lkerschlachtdenkmal_Tag.jpg",
+      "author": "Tobi 87",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Völkerschlachtdenkmal Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:V%C3%B6lkerschlachtdenkmal_Nacht.jpg",
+      "author": "Tobi 87",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Völkerschlachtdenkmal in Leipzig 2H1A7916WI.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:V%C3%B6lkerschlachtdenkmal_in_Leipzig_2H1A7916WI.jpg",
+      "author": "Kora27",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Völkerschlachtdenkmal Leipzig von der Friedhofseite aufgenommen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:V%C3%B6lkerschlachtdenkmal_Leipzig_von_der_Friedhofseite_aufgenommen.jpg",
+      "author": "Karl-Heinz Schmidt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Leipzig - Völkerschlachtdenkmal (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_V%C3%B6lkerschlachtdenkmal_%284%29.jpg",
+      "author": "Fred Romero",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Erzengel (27606921792).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Erzengel_%2827606921792%29.jpg",
+      "author": "wolfgang.mller54",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Fassadendetail 1 Völkerschlachtsdenkmal.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Fassadendetail_1_V%C3%B6lkerschlachtsdenkmal.JPG",
+      "author": "Furfur",
+      "license": "CC-BY-SA-3.0"
+    }
+  ],
+  "file": "models/leipzig-voelkerschlachtdenkmal.glb",
+  "source": "generators/leipzig-voelkerschlachtdenkmal.ts"
+}
