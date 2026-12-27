@@ -1,6 +1,6 @@
 /**
- * Duke Energy Plaza (525 S Tryon St, 2023, Childress Klein; Goettsch
- * Partners), Charlotte — original procedural geometry, CC0-1.0.
+ * Duke Energy Plaza (525 S Tryon St, 2023, tvsdesign
+ * and Childress Klein), Charlotte — original procedural geometry, CC0-1.0.
  * bun generators/clt-duke-energy-plaza.ts
  *
  * Map frame: x east, y north, z up, metres; origin at the anchor (the

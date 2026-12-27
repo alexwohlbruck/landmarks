@@ -1,6 +1,6 @@
 /**
  * Ally Charlotte Center (601 S Tryon St, 2021, Crescent Communities;
- * Gensler), Charlotte — original procedural geometry, CC0-1.0.
+ * Little), Charlotte — original procedural geometry, CC0-1.0.
  * bun generators/clt-ally-center.ts writes models/clt-ally-center.glb (low) and
  * .detail.glb (detail) from one builder.
  *

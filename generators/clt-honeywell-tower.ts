@@ -1,6 +1,6 @@
 /**
  * Honeywell Tower (Honeywell global headquarters, 700 S Mint St, Legacy
- * Union, 2021, Goettsch Partners / Childress Klein), Charlotte — original
+ * Union, 2021, LS3P / Childress Klein), Charlotte — original
  * procedural geometry, CC0-1.0.
  * bun generators/clt-honeywell-tower.ts
  *

@@ -1,6 +1,6 @@
 /**
  * Bank of America Tower (Legacy Union, 620 S Tryon St, 2019, Goldman Sachs /
- * Lincoln Harris; Gensler with LS3P), Charlotte — original procedural
+ * Lincoln Harris; LS3P), Charlotte — original procedural
  * geometry, CC0-1.0.
  * bun generators/clt-bank-of-america-tower.ts
  *
