@@ -24,6 +24,23 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Frank Prior",
+      "kind": "person",
+      "role": "designer of the roller coaster (1925)"
+    },
+    {
+      "name": "Frederick Church",
+      "kind": "person",
+      "role": "designer and engineer of the roller coaster (1925)",
+      "url": "https://en.wikipedia.org/wiki/Frederick_Church_(engineer)"
     }
   ],
   "references": [
@@ -68,8 +85,105 @@
       "url": "https://commons.wikimedia.org/wiki/File:Mission_Beach_Roller_Coaster_002.JPG",
       "author": "Bignoisybird",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Belmont Park at Night",
+      "url": "https://commons.wikimedia.org/wiki/File:Belmont_Park_at_Night.jpg",
+      "author": "Visitor7",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Giant Dipper Roller Coaster-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Giant_Dipper_Roller_Coaster-3.jpg",
+      "author": "Visitor7",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Giant Dipper Roller Coaster-4",
+      "url": "https://commons.wikimedia.org/wiki/File:Giant_Dipper_Roller_Coaster-4.jpg",
+      "author": "Visitor7",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Giant Dipper Roller Coaster-5",
+      "url": "https://commons.wikimedia.org/wiki/File:Giant_Dipper_Roller_Coaster-5.jpg",
+      "author": "Visitor7",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Giant Dipper Roller Coaster-9",
+      "url": "https://commons.wikimedia.org/wiki/File:Giant_Dipper_Roller_Coaster-9.jpg",
+      "author": "Visitor7",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mission Beach, San Diego, CA 92109, USA - panoramio (21)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mission_Beach,_San_Diego,_CA_92109,_USA_-_panoramio_(21).jpg",
+      "author": "Roman Eugeniusz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mission Beach, San Diego, CA 92109, USA - panoramio (24)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mission_Beach,_San_Diego,_CA_92109,_USA_-_panoramio_(24).jpg",
+      "author": "Roman Eugeniusz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mission-Beach-Roller-Coaster",
+      "url": "https://commons.wikimedia.org/wiki/File:Mission-Beach-Roller-Coaster.jpg",
+      "author": "Rsamples",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Giant Dipper (San Diego) 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Giant_Dipper_(San_Diego)_2019.webm",
+      "author": "Sebastian Wallroth",
+      "license": "Public domain"
+    },
+    {
+      "title": "Belmont Park (east sign)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52792240550/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Belmont Park (corner sign)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52791292792/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Belmont Park (station and ride board)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52792296708/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Belmont Park (night, north turn)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52883004025/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Belmont Park (night, violet light)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52883057243/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Belmont Park - Mission Beach",
+      "url": "https://www.flickr.com/photos/chrisinphilly5448/44668430804/",
+      "author": "chrisinphilly5448",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Giant Dipper (Belmont Park), naming Prior and Church as designers",
+      "url": "https://en.wikipedia.org/wiki/Giant_Dipper_(Belmont_Park)",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sd-giant-dipper.glb",
-  "source": "generators/sd-giant-dipper.ts"
+  "source": "generators/sd-giant-dipper.ts",
+  "detail": "models/sd-giant-dipper.detail.glb",
+  "detailZoom": 16
 }
