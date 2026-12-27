@@ -431,15 +431,19 @@ export function openWalls(p: Part, dark: Part, ring: P2[], z0: number, z1: numbe
 /**
  * Hand-placed supports: from the track nearest `to` (park x, y and height
  * over the datum) down to each foot. Feet stop at the datum, never below.
+ * `train` is how far the seats reach to either side of the track and over it,
+ * where the legs must clear more than the usual way. Returns the lines drawn,
+ * one for each foot in turn.
  */
-export function legs(p: Part, k: CoasterKit, F: TrackFrame[], list: Leg[], depth: number, sides: number, plinth?: Part, low = 0) {
-  const free = clearOf(F, { hw: 0.85, hi: 1.9, w: k.track.W, depth: k.track.DEPTH }), lost: string[] = []
+export function legs(p: Part, k: CoasterKit, F: TrackFrame[], list: Leg[], depth: number, sides: number, plinth?: Part, low = 0, train = { hw: 0.85, hi: 1.9 }) {
+  const free = clearOf(F, { ...train, w: k.track.W, depth: k.track.DEPTH }), lost: string[] = [], drawn: (V3[] | undefined)[] = []
   // Feet stop at grade; `cutAtDatum` then sinks every base FOOTING under it.
   for (const l of list) {
     const [x, y] = k.toModel([l.to[0], l.to[1]]), f = nearest(F, [x, y, l.to[2]]), i = F.indexOf(f)
     for (const [n, q] of l.feet.entries()) {
       const at = k.toModel(q), grade = l.gz ? l.gz[n] : k.ground(at[0], at[1]), g = Math.max(low, grade - FOOTING)
       const pts = reach(free, F, i, [at[0], at[1], g], depth - 0.25, l.r)
+      drawn.push(pts)
       if (!pts) { lost.push(q.join(',')); continue }
       const [fx, fy] = pts[0], top = pts[1]
       support(p, pts, l.r, sides)
@@ -454,6 +458,7 @@ export function legs(p: Part, k: CoasterKit, F: TrackFrame[], list: Leg[], depth
     }
   }
   if (lost.length) console.log('no clear way for the legs at', lost.join(' | '))
+  return drawn
 }
 
 /** Walkways beside the track: a plate `w` wide outside each rail, `off` m out, and in the detail model its handrail. */
