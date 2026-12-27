@@ -1,0 +1,14 @@
+{
+  "id": "gso-courthouse-annex",
+  "name": "Guilford County Courthouse",
+  "model": "gso-courthouse-annex",
+  "place": "greensboro-area",
+  "lng": -79.793447,
+  "lat": 36.071785,
+  "bearing": 3.72,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/326037855"
+  ]
+}
