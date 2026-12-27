@@ -1,0 +1,142 @@
+{
+  "id": "wdw-swan",
+  "file": "models/wdw-swan.glb",
+  "detail": "models/wdw-swan.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wdw-swan.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Michael Graves",
+      "kind": "person",
+      "role": "architect of the building, designer of its statues and murals",
+      "url": "https://en.wikipedia.org/wiki/Michael_Graves"
+    },
+    {
+      "name": "Gary Graham",
+      "kind": "person",
+      "role": "sculptor of the models for the swan statues",
+      "url": "https://mouseplanet.com/talking-with-architect-michael-graves-about-the-swan-and-dolphin/7720/"
+    }
+  ],
+  "tags": [
+    "hotel",
+    "postmodern",
+    "theme-park",
+    "mural",
+    "statue"
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Talking With Architect Michael Graves About the Swan and Dolphin",
+      "url": "https://mouseplanet.com/talking-with-architect-michael-graves-about-the-swan-and-dolphin/7720/"
+    },
+    {
+      "title": "Art and Architecture, Walt Disney World Swan and Dolphin",
+      "url": "https://swandolphin.com/more/art/"
+    },
+    {
+      "title": "Walt Disney World Swan, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_World_Swan"
+    },
+    {
+      "title": "Swan",
+      "url": "https://www.flickr.com/photos/edenpictures/52210727030/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Moon Over Swan Hotel",
+      "url": "https://www.flickr.com/photos/edenpictures/52209255502/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "View from the Dolphin",
+      "url": "https://www.flickr.com/photos/harshlight/14248547744/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "At Disney's Boardwalk 04.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Disney%27s_Boardwalk_04.JPG",
+      "author": "Miosotis Jade",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Swan-hotel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Swan-hotel.jpg",
+      "author": "Traveler100",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wdw-swan-hotel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wdw-swan-hotel.jpg",
+      "author": "Napnet",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Swan",
+      "url": "https://www.flickr.com/photos/joeshlabotnik/1882813395/",
+      "author": "Joe Shlabotnik",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "View from my room, looking towards the Swan",
+      "url": "https://www.flickr.com/photos/btl/518417627/",
+      "author": "Shaan Hurley",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Swan hotel, Disney World Florida",
+      "url": "https://www.flickr.com/photos/markhillary/2210040445/",
+      "author": "Mark Hillary",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Swan Hotel",
+      "url": "https://www.flickr.com/photos/70316967@N00/2216939109/",
+      "author": "bonjourpeewee",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Swan and Dolphin Hotel, Orlando, Florida LCCN2010630271.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:Swan_and_Dolphin_Hotel,_Orlando,_Florida_LCCN2010630271.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "WDW Swan & Dolphin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WDW_Swan_&_Dolphin.jpg",
+      "author": "Dunderklumpen",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

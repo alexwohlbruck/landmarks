@@ -11,6 +11,7 @@
     "historic"
   ],
   "reviewStatus": "unreviewed",
+  "description": "One Times Square as rebuilt in 2022-25: the 1904 Times Tower's frame reclad in glass and black metal, with its stacked screens, the Times Square Skywalk cantilevered over them, the glass lift shaft, the year's numerals and the 2025 Constellation Ball on its mast.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -24,6 +25,42 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Cyrus L. W. Eidlitz",
+      "kind": "person",
+      "role": "architect of the 1904 Times Tower, whose frame it keeps",
+      "url": "https://en.wikipedia.org/wiki/Cyrus_L._W._Eidlitz"
+    },
+    {
+      "name": "S9 Architecture",
+      "kind": "organization",
+      "role": "architect of the 2022-25 rebuilding",
+      "url": "https://s9architecture.com/"
+    },
+    {
+      "name": "SLCE Architects",
+      "kind": "organization",
+      "role": "architect of record of the 2022-25 rebuilding",
+      "url": "https://en.wikipedia.org/wiki/SLCE_Architects"
+    },
+    {
+      "name": "Jamestown",
+      "kind": "organization",
+      "role": "design of the Constellation Ball (2025)",
+      "url": "https://en.wikipedia.org/wiki/Jamestown_L.P."
+    },
+    {
+      "name": "Waterford Crystal",
+      "kind": "organization",
+      "role": "crystals of the Constellation Ball (2025)",
+      "url": "https://en.wikipedia.org/wiki/Waterford_Crystal"
     }
   ],
   "references": [
@@ -92,8 +129,79 @@
       "url": "https://commons.wikimedia.org/wiki/File:Constellation_Ball_at_Times_Square,_2026.jpg",
       "author": "User697755",
       "license": "CC0"
+    },
+    {
+      "title": "One Times Square (55283845269).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Times_Square_(55283845269).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026-12-01 Times-Square-World-AIDS-Day Jakwaka-43.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-12-01_Times-Square-World-AIDS-Day_Jakwaka-43.jpg",
+      "author": "Jakwaka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NASA Artemis II Crew Visits Times Square Skywalk (NHQ202604300019).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NASA_Artemis_II_Crew_Visits_Times_Square_Skywalk_(NHQ202604300019).jpg",
+      "author": "NASA Headquarters",
+      "license": "Public domain"
+    },
+    {
+      "title": "2026-01-03 Venezuelan protests in NYC 064.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-01-03_Venezuelan_protests_in_NYC_064.jpg",
+      "author": "SWinxy",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026-01-03 Venezuelan protests in NYC 125.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-01-03_Venezuelan_protests_in_NYC_125.jpg",
+      "author": "SWinxy",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026-01-03 Venezuelan protests in NYC 129.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-01-03_Venezuelan_protests_in_NYC_129.jpg",
+      "author": "SWinxy",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Seventh Times Square Ball.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Seventh_Times_Square_Ball.jpg",
+      "author": "Jtalvy",
+      "license": "CC0"
+    },
+    {
+      "title": "07152025 Times Square Golf Ball.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:07152025_Times_Square_Golf_Ball.jpg",
+      "author": "Jtalvy",
+      "license": "CC0"
+    },
+    {
+      "title": "Best Project, Renovation/Restoration: One Times Square Redevelopment (ENR)",
+      "url": "https://www.enr.com/articles/64518-best-project-renovation-restoration-one-times-square-redevelopment",
+      "author": "Engineering News-Record"
+    },
+    {
+      "title": "Ball Facts (One Times Square)",
+      "url": "https://onetimessquare.com/new-years-eve-ball/facts",
+      "author": "One Times Square"
+    },
+    {
+      "title": "One Times Square Unveils New Times Square New Year's Eve Ball",
+      "url": "https://onetimessquare.com/press-release/one-times-square-unveils-new-times-square-new-years-eve-ball",
+      "author": "One Times Square"
+    },
+    {
+      "title": "One Times Square (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/One_Times_Square",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-one-times-square.glb",
+  "detail": "models/nyc-one-times-square.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-one-times-square.ts"
 }

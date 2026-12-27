@@ -1,0 +1,15 @@
+{
+  "id": "wdw-dolphin",
+  "name": "Walt Disney World Dolphin",
+  "model": "wdw-dolphin",
+  "lng": -81.5604689,
+  "lat": 28.3672425,
+  "bearing": 316.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q3409012",
+  "replaces": [
+    "way/295150465"
+  ],
+  "place": "walt-disney-world"
+}

@@ -19,10 +19,202 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the roller coaster and its scenery",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Mack Rides",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Mack_Rides"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/wdw-slinky-dog-dash.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018, flown 2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Slinky Dog Dash, Roller Coaster DataBase (Mack Rides)",
+      "url": "https://rcdb.com/13377.htm"
+    },
+    {
+      "title": "Slinky Dog Dash, Wikipedia (Walt Disney Imagineering, Mack Rides)",
+      "url": "https://en.wikipedia.org/wiki/Slinky_Dog_Dash",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Slinky Dog Dash, Coasterpedia",
+      "url": "https://coasterpedia.net/wiki/Slinky_Dog_Dash",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Slinky Dog Dash (43084239172).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(43084239172).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (29262616398).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(29262616398).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (29262621908).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(29262621908).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (28264943197).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(28264943197).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (42415734074).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(42415734074).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (42415750424).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(42415750424).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (43084268832).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(43084268832).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (43134483081).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(43134483081).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (28264907177).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(28264907177).jpg",
+      "author": "elisfkc",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash.jpg",
+      "author": "Freddo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Slinky Dog Dash 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_1.jpg",
+      "author": "~Ealasaid~",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash May 2023 (2).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_May_2023_(2).JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "Slinky Dog Dash (Orlando) May 2023.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_(Orlando)_May_2023.JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "Slinky Dog Dash logo.svg",
+      "url": "https://commons.wikimedia.org/wiki/File:Slinky_Dog_Dash_logo.svg",
+      "author": "Public-domain logo of The Walt Disney Company",
+      "license": "Public domain"
+    },
+    {
+      "title": "Toy Story Land (the towers of blocks, 2025)",
+      "url": "https://www.flickr.com/photos/kenlund/54410978959/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (the supports, 2025)",
+      "url": "https://www.flickr.com/photos/kenlund/54409926077/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (the sign by night, 2025)",
+      "url": "https://www.flickr.com/photos/kenlund/54408792446/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash (the track by night, 2025)",
+      "url": "https://www.flickr.com/photos/kenlund/54407923257/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Disney's Hollywood Studios (the train in the station, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164351104/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Hollywood Studios (the west loop by night, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164318368/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Hollywood Studios (the sunshade, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164045681/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Hollywood Studios (the towers by night, 2023)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52671286510/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Slinky Dog Dash - Roller Coaster - Hollywood Studios - Theme Park - Disney World (the train on the turn, 2018)",
+      "url": "https://www.flickr.com/photos/166704778@N03/46303605301/",
+      "author": "Jaimie Michaels",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rex",
+      "url": "https://www.flickr.com/photos/edenpictures/52216861212/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

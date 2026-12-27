@@ -19,10 +19,195 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Joe Rohde",
+      "kind": "person",
+      "role": "creative lead of the attraction and its mountain, Walt Disney Imagineering",
+      "url": "https://en.wikipedia.org/wiki/Joe_Rohde"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the mountain and the attraction",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Peter Clerx",
+      "kind": "person",
+      "role": "designer of the roller coaster"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/wdw-expedition-everest.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018, flown 2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Expedition Everest, Roller Coaster DataBase (Vekoma, Peter Clerx)",
+      "url": "https://rcdb.com/2389.htm"
+    },
+    {
+      "title": "Expedition Everest, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Expedition_Everest",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Joe Rohde, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Joe_Rohde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Disney's Animal Kingdom (from across the river, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164703578/",
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Animal Kingdom (from the south-west, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164735834/",
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Animal Kingdom (the drop, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164736549/",
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Animal Kingdom (the red house, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54163550047/",
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Animal Kingdom (the train in the station, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164882320/",
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Animal Kingdom (the train on the first hill, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164702533/",
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Animal Kingdom (the name, 2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164703303/",
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest (from the west, 2017)",
+      "url": "https://www.flickr.com/photos/harshlight/42563553694/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest (from the south-west, 2017)",
+      "url": "https://www.flickr.com/photos/harshlight/42563557824/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Are You Stuck In Debt With No Where To Turn? Call Now!",
+      "url": "https://www.flickr.com/photos/bunmun/2225999601/",
+      "author": "bunmun",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest Track",
+      "url": "https://www.flickr.com/photos/edrussell/143511160/",
+      "author": "meshmar2",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest",
+      "url": "https://www.flickr.com/photos/joeshlabotnik/2512185935/",
+      "author": "Joe Shlabotnik",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest at Dusk (2016)",
+      "url": "https://www.flickr.com/photos/aloha75/36675098325/",
+      "author": "Sam Howzit",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ee-train.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ee-train.jpg",
+      "author": "WillMcC",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Everest-train.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Everest-train.jpg",
+      "author": "WillMcC",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Expedition Everest (16614470264).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Expedition_Everest_(16614470264).jpg",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest (16616708303).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Expedition_Everest_(16616708303).jpg",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest (16616714283).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Expedition_Everest_(16616714283).jpg",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest (17029485077).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Expedition_Everest_(17029485077).jpg",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest (17050731359).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Expedition_Everest_(17050731359).jpg",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Expedition Everest (17235190512).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Expedition_Everest_(17235190512).jpg",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

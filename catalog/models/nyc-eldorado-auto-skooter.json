@@ -23,6 +23,24 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Stephen Powers",
+      "kind": "person",
+      "role": "painter of the yellow \"Bump Your Ass Off\" and \"Eldorado\" boards (Dreamland Artist Club)",
+      "url": "https://en.wikipedia.org/wiki/Stephen_Powers_(artist)"
+    },
+    {
+      "name": "Peter Paid",
+      "kind": "person",
+      "role": "painter of the black \"Bump Your Ass Off\" donkey signs (about 1997)",
+      "url": "https://www.peterpaid.com/"
     }
   ],
   "references": [
@@ -37,8 +55,46 @@
       "url": "https://commons.wikimedia.org/wiki/File:Bump_Your_Ass_Off.JPG",
       "author": "Dane Unknoen",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "pumps and a bump",
+      "url": "https://www.flickr.com/photos/brainware3000/34795758/",
+      "author": "Jeffrey (brainware3000)",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "At Coney Island",
+      "url": "https://www.flickr.com/photos/rxb/4847523015/",
+      "author": "Richard (rxb)",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Eldorado Arcade",
+      "url": "https://www.flickr.com/photos/benzado/533506912/",
+      "author": "Benjamin Ragheb",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "eldorado",
+      "url": "https://www.flickr.com/photos/gee01/113939462/",
+      "author": "Graeme Maclean",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Eldorado Auto Skooter: Coney Island's Disco Palace of Bumper Cars",
+      "url": "https://amusingthezillion.com/2010/03/14/eldorado-auto-skooter-coney-islands-disco-palace-of-bumper-cars/",
+      "author": "Tricia Vita",
+      "license": "facts only"
+    },
+    {
+      "title": "Artist Spotlight: Peter Paid",
+      "url": "https://www.artcurrently.com/artist-spotlight-peter-paid",
+      "author": "Art Currently",
+      "license": "facts only"
     }
   ],
   "file": "models/nyc-eldorado-auto-skooter.glb",
-  "source": "generators/nyc-eldorado-auto-skooter.ts"
+  "source": "generators/nyc-eldorado-auto-skooter.ts",
+  "detail": "models/nyc-eldorado-auto-skooter.detail.glb",
+  "detailZoom": 16
 }

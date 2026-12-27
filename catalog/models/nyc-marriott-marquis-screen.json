@@ -10,6 +10,7 @@
     "times-square"
   ],
   "reviewStatus": "unreviewed",
+  "description": "The LED wall round the podium of the New York Marriott Marquis on Broadway between 45th and 46th Streets, with the hotel's logos on its cap and the red blade over its drive on 46th Street. Signage only; the hotel stays the map's extrusion.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -23,6 +24,24 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "John C. Portman Jr.",
+      "kind": "person",
+      "role": "architect of the hotel (1985)",
+      "url": "https://en.wikipedia.org/wiki/John_C._Portman_Jr."
+    },
+    {
+      "name": "Mitsubishi Electric",
+      "kind": "organization",
+      "role": "maker of the LED screen (2014)",
+      "url": "https://en.wikipedia.org/wiki/Mitsubishi_Electric"
     }
   ],
   "references": [
@@ -35,7 +54,8 @@
     {
       "title": "New York Marriott Marquis (54077363060).jpg",
       "url": "https://commons.wikimedia.org/wiki/File:New_York_Marriott_Marquis_(54077363060).jpg",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "author": "ajay_suresh"
     },
     {
       "title": "W 46th St Duffy Square 11 - Marriott Marquis.jpg",
@@ -54,8 +74,21 @@
       "url": "https://commons.wikimedia.org/wiki/File:Times_Square_-_New_York,_NY,_USA_-_August_2015_13.jpg",
       "author": "Giorgio Galeotti",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Times Square, NYC at night - August 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Square,_NYC_at_night_-_August_2025.jpg",
+      "author": "Nielsoncaetanosalmeron",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "New York Marriott Marquis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/New_York_Marriott_Marquis",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-marriott-marquis-screen.glb",
+  "detail": "models/nyc-marriott-marquis-screen.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-marriott-marquis-screen.ts"
 }

@@ -21,6 +21,24 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Skidmore, Owings & Merrill",
+      "kind": "organization",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/SOM_(architectural_firm)"
+    },
+    {
+      "name": "Raúl de Armas",
+      "kind": "person",
+      "role": "design architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Raul_de_Armas"
     }
   ],
   "references": [
@@ -59,8 +77,64 @@
       "url": "https://commons.wikimedia.org/wiki/File:Long_Island_City_New_York_October_2016.jpg",
       "author": "King of Hearts",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "One Court Square December 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Court_Square_December_2025.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "One Court Square 049.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Court_Square_049.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Long Island City Queens January 2026 018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Long_Island_City_Queens_January_2026_018.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Long Island City Queens November 2025 008.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Long_Island_City_Queens_November_2025_008.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hunterspoint LIRR Platform View from I495.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hunterspoint_LIRR_Platform_View_from_I495.jpg",
+      "author": "Basically2nd",
+      "license": "CC0"
+    },
+    {
+      "title": "Long Island City Queens November 2025 094.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Long_Island_City_Queens_November_2025_094.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "One Court Square December 2025 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Court_Square_December_2025_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Skyline Tower from 44th Dr nite 2021 jeh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Skyline_Tower_from_44th_Dr_nite_2021_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "One Court Square (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/One_Court_Square",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-one-court-square.glb",
-  "source": "generators/nyc-one-court-square.ts"
+  "source": "generators/nyc-one-court-square.ts",
+  "detail": "models/nyc-one-court-square.detail.glb",
+  "detailZoom": 16
 }

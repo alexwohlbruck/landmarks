@@ -22,6 +22,23 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "General Outdoor Advertising Company",
+      "kind": "organization",
+      "role": "maker of the original Pepsi-Cola sign (1940)"
+    },
+    {
+      "name": "Artkraft Strauss",
+      "kind": "organization",
+      "url": "https://en.wikipedia.org/wiki/Artkraft_Strauss",
+      "role": "maker of the present Pepsi-Cola sign (1993)"
     }
   ],
   "references": [
@@ -54,8 +71,45 @@
       "url": "https://commons.wikimedia.org/wiki/File:Pepsi-Cola_sign_SWW.jpg",
       "author": "Solowomanwalks",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Pepsi-Cola Sign, Landmarks Preservation Commission designation report LP-1653 (2016)",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1653.pdf"
+    },
+    {
+      "title": "Pepsi Cola (49400407896).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepsi_Cola_(49400407896).jpg",
+      "author": "Mig Gilbert",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Pepsi-Cola - 33046582161.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepsi-Cola_-_33046582161.jpg",
+      "author": "Drew Tarvin",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "4610 Center Boulevard behind Pepsi sign jeh.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:4610_Center_Boulevard_behind_Pepsi_sign_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "New York Pepsi sign at night from Empire state building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Pepsi_sign_at_night_from_Empire_state_building.jpg",
+      "author": "Muhammad",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Molasses (234636399).jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Molasses_(234636399).jpeg",
+      "author": "Michael Mommert",
+      "license": "CC BY-SA 3.0"
     }
   ],
   "file": "models/nyc-pepsi-cola-sign.glb",
-  "source": "generators/nyc-pepsi-cola-sign.ts"
+  "source": "generators/nyc-pepsi-cola-sign.ts",
+  "detail": "models/nyc-pepsi-cola-sign.detail.glb",
+  "detailZoom": 16,
+  "description": "The red Pepsi-Cola script of 1940, remade in 1993, with its neon edges and tilted bottle, on its open steel frame by the East River."
 }

@@ -1,0 +1,18 @@
+{
+  "id": "wdw-swan",
+  "name": "Walt Disney World Swan",
+  "model": "wdw-swan",
+  "lng": -81.558939,
+  "lat": 28.3658196,
+  "bearing": 136.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q3565653",
+  "replaces": [
+    "way/307639007",
+    "way/307639008",
+    "way/295797212",
+    "way/1051656684"
+  ],
+  "place": "walt-disney-world"
+}

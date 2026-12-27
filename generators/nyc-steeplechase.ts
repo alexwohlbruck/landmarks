@@ -44,13 +44,22 @@
  * - "Steeplechase Amusement Park" *, Kidfly182, CC BY-SA 4.0
  * - "Steeplechase Scream Zone Luna Park Coney Island", Eliedion, CC BY-SA 3.0
  *
- * Left out: trains, fences, the launch wheels, the queue's striped awnings.
+ * The close-up model moves (STYLE.md, "Animation"): one train of six cars, two
+ * horses abreast in each, runs the measured track in a loop, without riders. It
+ * is launched to the published 40 mph; after that the energy check gives its
+ * speed, and station and brakes are paced by estimate. Frame 0 stands in the
+ * station. The train is from "Luna Park - Steeplechase - train closeup" and
+ * "- side view" and "Steeplechase Scream Zone Luna Park Coney Island"; which car
+ * has the grey horses is partly guessed.
+ *
+ * Left out: fences, the launch wheels, the queue's striped awnings.
  */
-import { add, mul, type P2 } from './heidepark-krake'
+import { train, type CarParts } from './coaster-train'
+import { add, mul, slab, tube, type P2 } from './heidepark-krake'
 import type { Pt } from './lettering'
 import { Part, type V3 } from './mesh'
 import { alongKeys, band, bead, board, box, Frame, gable, handrail, hut, ladder, oval, rod, shape, spot, write } from './nyc-luna-plan'
-import { hang, raise, save, type Hang } from './nyc-soarin-eagle'
+import { hang, loft, raise, save, type Hang } from './nyc-soarin-eagle'
 import { report, type Ride } from './nyc-tonys-express'
 import { FLOODLIGHT, finish } from './palette'
 
@@ -162,13 +171,44 @@ const COLOURS = {
   cream: CREAM, roof: finish('steeplechase-roof', 0xa3474a), maroon: finish('steeplechase-maroon', 0x4f2a30), face: finish('neon-steeplechase-face', 0xf1e9d8), orange: finish('neon-steeplechase-orange', 0xd0612f),
   green: finish('neon-steeplechase-turf', 0x9fb95a), dark: finish('steeplechase-dark', 0x3a3d40), lamp: FLOODLIGHT, bulb: finish('lamp-steeplechase', 0xffe2a8),
 }
+const BLACK = finish('steeplechase-black', 0x33292a), BROWN = finish('steeplechase-bay', 0x7a4132), GREY = finish('steeplechase-grey', 0xd9d6cf), SADDLE = COLOURS.roof
+/** A car: a black platform on its wheels, and two leaping horses with their tack. x forward, y left, z up from the rails. */
+function car(left: 'bay' | 'black' | 'grey', right: 'bay' | 'black' | 'grey', last = false): CarParts {
+  const coat = { bay: new Part(), black: new Part(), grey: new Part() }, frame = new Part(), tack = new Part()
+  for (const x of [0.5, -0.5]) for (const s of [1, -1]) slab(frame, [x, s * 0.53, 0.09], [0.27, 0, 0], [0, 0.08, 0], [0, 0, 0.17], 'D')
+  slab(frame, [0, 0, 0.27], [0.62, 0, 0], [0, 0.36, 0], [0, 0, 0.09], 'dD')
+  slab(frame, [0, 0, 0.4], [0.82, 0, 0], [0, 0.6, 0], [0, 0, 0.045])
+  for (const [y, c] of [[0.3, left], [-0.3, right]] as const) {
+    const p = coat[c], ring = (x: number, z: number, w: number, h: number): V3[] => Array.from({ length: 6 }, (_, k): V3 => [x, y + w * Math.cos((k * Math.PI) / 3), z + h * Math.sin((k * Math.PI) / 3)])
+    // Barrel, neck, head and both raised forelegs.
+    loft(p, [ring(-0.62, 0.86, 0.1, 0.12), ring(-0.34, 0.86, 0.2, 0.25), ring(0.12, 0.92, 0.19, 0.22), ring(0.4, 1.02, 0.13, 0.2)])
+    slab(p, [0.43, y, 1.26], [0.12, 0, -0.05], [0, 0.07, 0], [0.09, 0, 0.17], 'd')
+    slab(p, [0.62, y, 1.36], [0.15, 0, -0.13], [0, 0.065, 0], [0.05, 0, 0.065])
+    for (const e of [0.09, -0.09]) slab(p, [0.5, y + e, 0.76], [0.045, 0, 0.02], [0, 0.04, 0], [0.07, 0, 0.17], 'D')
+    slab(frame, [-0.18, y, 0.56], [0.26, 0, 0], [0, 0.11, 0], [0, 0, 0.12], 'dD')
+    // The mane, the roll in front of the rider, the saddle and its skirts, the back rest.
+    slab(coat.black, [0.24, y, 1.38], [0.15, 0, 0.05], [0, 0.05, 0], [0.02, 0, 0.055])
+    slab(coat.black, [0.12, y, 1.2], [0.07, 0, 0], [0, 0.17, 0], [0, 0, 0.08], 'd')
+    slab(tack, [-0.2, y, 1.02], [0.2, 0, -0.01], [0, 0.215, 0], [0, 0, 0.14], 'd')
+    slab(coat.black, [-0.5, y, 1.18], [0.05, 0, 0], [0, 0.13, 0], [-0.05, 0, 0.14], 'd')
+  }
+  // The railing behind the last horses.
+  if (last) {
+    for (const z of [0.5, 1.25]) tube(frame, [[-0.45, 0.58, z], [-0.8, 0.5, z], [-0.8, -0.5, z], [-0.45, -0.58, z]], [0.03, 0.03, 0.03, 0.03], 3)
+    for (const y of [-0.5, -0.25, 0, 0.25, 0.5]) tube(frame, [[-0.8, y, 0.42], [-0.8, y, 1.27]], [0.025, 0.025], 3)
+    slab(coat.bay, [-0.83, 0, 1.14], [0.015, 0, 0], [0, 0.24, 0], [0, 0, 0.09])
+  }
+  return [{ part: frame, material: COLOURS.dark }, { part: coat.black, material: BLACK }, { part: coat.bay, material: BROWN }, { part: coat.grey, material: GREY }, { part: tack, material: SADDLE }].filter((q) => q.part.triangles)
+}
 async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
   if (fine) ladder(P.cream, F, { gauge: 0.95, r: 0.075, tie: 1, deg: 11 }); else band(P.cream, F, 17)
   frame(P, F, fine); buildings(P, fine); signs(P, fine)
   const parts = (Object.keys(COLOURS) as (keyof Parts)[]).filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: COLOURS[k] }))
   raise(parts.map((q) => q.part), LOW)
-  await save('Steeplechase', file, parts, tris, bytes, { height: 13.3 + LOW, trackLength: 366 })
+  const dark = car('black', 'bay'), bay = car('bay', 'black'), grey = car('grey', 'grey')
+  const run = fine ? train(F, [dark, bay, grey, dark, grey, car('bay', 'black', true)], { start: 3, lift: 20, crest: 20, brake: BRAKE, creep: 2.5, chain: 2.5, losses: [LOST, 0], dwell: 10, drives: [{ from: 20, to: LAUNCH, speed: 17.9 }] }, { pitch: 1.7, base: 1, off: 0.05, twist: 1.5, raise: LOW }) : undefined
+  await save('Steeplechase', file, parts, tris, bytes, { height: 13.3 + LOW, trackLength: 366 }, run)
 }
 const F = hang(KEYS, { slow: [[BRAKE, LAUNCH]], ease: 0.75, most: 40, lost: LOST, turn })
 if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))

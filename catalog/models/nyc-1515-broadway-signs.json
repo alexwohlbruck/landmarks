@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Der Scutt",
+      "kind": "person",
+      "role": "architect of the building (1972), at Kahn & Jacobs",
+      "url": "https://en.wikipedia.org/wiki/Der_Scutt"
     }
   ],
   "references": [
@@ -64,7 +76,8 @@
     {
       "title": "One Astor Plaza (55283615616).jpg",
       "url": "https://commons.wikimedia.org/wiki/File:One_Astor_Plaza_(55283615616).jpg",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "author": "Ajay Suresh"
     },
     {
       "title": "Times Sq Feb 2022 02.jpg",
@@ -77,8 +90,22 @@
       "url": "https://commons.wikimedia.org/wiki/File:Times_Square_-_New_York,_NY,_USA_-_August_2015_13.jpg",
       "author": "Giorgio Galeotti",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "NASA Artemis II Crew Visits Times Square Skywalk (NHQ202604300013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NASA_Artemis_II_Crew_Visits_Times_Square_Skywalk_(NHQ202604300013).jpg",
+      "author": "NASA Headquarters",
+      "license": "Public domain"
+    },
+    {
+      "title": "One Astor Plaza (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/One_Astor_Plaza",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-1515-broadway-signs.glb",
-  "source": "generators/nyc-1515-broadway-signs.ts"
+  "source": "generators/nyc-1515-broadway-signs.ts",
+  "detail": "models/nyc-1515-broadway-signs.detail.glb",
+  "detailZoom": 16
 }

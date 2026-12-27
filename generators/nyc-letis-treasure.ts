@@ -56,12 +56,23 @@
  * "Leti's Treasure" (Zamperla, 39 ft, 1,131 ft or 345 m; drawn 370 m). Plan checked
  * against OpenStreetMap (ODbL), way/1483353309 to way/1483353311.
  *
- * Left out: the boats, fences, lamp posts, pumps and the queue rails.
+ * The close-up model moves (STYLE.md, "Animation"): three boats go round, a third
+ * of the loop apart, empty: afloat in the troughs, up both lifts, down both drops
+ * at the speed their height gives, and over the pools on the rails. The pace on
+ * the water and the lifts is an estimate. Frame 0 has one of them in the station.
+ * The boat is from "Coney Island Brooklyn July 2025 018": brown planks, a square
+ * stern and a pennant; its open form is after the maker's boats in
+ * "PirateFalls.JPG" (Commons), its length and three benches (six riders are
+ * published) estimated. Its yellow rim is drawn pale: the model already has its
+ * twelve colours, and its gold is that of the bulbs, which glows at night.
+ *
+ * Left out: fences, lamp posts, pumps and the queue rails.
  */
+import { train, type CarParts, type Place } from './coaster-train'
 import { add, catwalk, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { hang, off, raise, save, sections, type Hang } from './nyc-soarin-eagle'
 import { Pen, strokes } from './lettering'
-import { Part, cross, sub, type V3 } from './mesh'
+import { Part, cross, sub, type GlbOptions, type Quat, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
 /** From the frame of nyc-tonys-express.ts to this model's anchor. */
@@ -420,6 +431,61 @@ const COLOURS = {
   cyan: AQUA, water: finish('letis-water', 0x2f8f95, 0.4), falls: finish('letis-falls', 0x9dc3dc, 0.6), blue: NAVY, roof: finish('letis-teal-roof', 0x63b9ac), shed: SHED, white: PALETTE.trim,
   maroon: finish('letis-maroon', 0x7d4247), gold: finish('neon-letis-bulbs', 0xd8b25c), red: finish('neon-letis-wheels', 0xd8473a), letters: finish('neon-letis-letters', 0xc6ccd0), footing: finish('concrete', 0xc9c5bb),
 }
+// ---------------------------------------------------------------- boats ----
+/** One boat, 3 m long. x forward, y left, z up from the bottom of the hull. */
+function boat(): CarParts {
+  const wood = new Part(), rim = new Part(), navy = new Part()
+  // Stations from the stern: x, half width at the top and at the bottom, height of the rim.
+  const S = [[-1.5, 0.52, 0.46, 0.86], [-1.05, 0.55, 0.48, 0.66], [0.35, 0.55, 0.48, 0.6], [1, 0.42, 0.34, 0.68], [1.5, 0.16, 0.1, 0.92]], T = 0.07, FLOOR = 0.2
+  for (const s of [1, -1]) for (let i = 0; i + 1 < S.length; i++) {
+    const [a, b] = [S[i], S[i + 1]], q = (k: number[], w: number, z: number): V3 => [k[0], s * w, z], n: V3 = [a[1] - b[1], s, -0.1]
+    poly(wood, [q(a, a[2], 0), q(b, b[2], 0), q(b, b[1], b[3]), q(a, a[1], a[3])], n)
+    poly(wood, [q(a, a[1] - T, a[3]), q(b, b[1] - T, b[3]), q(b, b[1] - T, FLOOR), q(a, a[1] - T, FLOOR)], mul(n, -1))
+    // The rim stands a little proud of the planks.
+    const r = (k: number[], w: number, z: number) => q(k, k[1] + w, k[3] + z)
+    poly(rim, [r(a, 0.03, 0.05), r(b, 0.03, 0.05), r(b, -T, 0.05), r(a, -T, 0.05)], [0, 0, 1]); poly(rim, [r(a, 0.03, 0.05), r(b, 0.03, 0.05), r(b, 0.03, -0.06), r(a, 0.03, -0.06)], n)
+  }
+  for (let i = 0; i + 1 < S.length; i++) { const [a, b] = [S[i], S[i + 1]]; poly(wood, [[a[0], a[2], 0], [a[0], -a[2], 0], [b[0], -b[2], 0], [b[0], b[2], 0]], [0, 0, -1]); poly(wood, [[a[0], a[1], FLOOR], [a[0], -a[1], FLOOR], [b[0], -b[1], FLOOR], [b[0], b[1], FLOOR]], [0, 0, 1]) }
+  // The square stern with its two dark posts, the stem, and the pennant at the bow.
+  slab(wood, [-1.5, 0, 0.45], [0.04, 0, 0], [0, 0.5, 0], [0, 0, 0.45]); slab(rim, [-1.5, 0, 0.9], [0.07, 0, 0], [0, 0.55, 0], [0, 0, 0.05])
+  for (const y of [-0.2, 0.2]) slab(navy, [-1.56, y, 0.42], [0.03, 0, 0], [0, 0.05, 0], [0, 0, 0.42], 'A')
+  slab(wood, [1.5, 0, 0.5], [0.06, 0, 0], [0, 0.15, 0], [0, 0, 0.5])
+  tube(navy, [[1.42, 0, 0.6], [1.42, 0, 1.55]], [0.025, 0.025], 3); poly(rim, [[1.42, 0, 1.54], [1.42, 0, 1.24], [1.08, 0, 1.36]], [0, 1, 0], true)
+  for (const x of [-0.95, -0.2, 0.5]) { slab(navy, [x, 0, 0.36], [0.17, 0, 0], [0, 0.45, 0], [0, 0, 0.05], 'bB'); slab(navy, [x - 0.2, 0, 0.58], [0.04, 0, 0], [0, 0.45, 0], [-0.04, 0, 0.2], 'dbB') }
+  return [{ part: wood, material: COLOURS.maroon }, { part: rim, material: COLOURS.white }, { part: navy, material: COLOURS.blue }]
+}
+/** `count` boats on one boat's clip, evenly spread over the loop. The blends stay the same: every boat keeps its own keys and only gains places on the lines between them. */
+function fleet(run: GlbOptions & { report: string }, count: number): GlbOptions & { report: string } {
+  const { times, channels, name } = run.animation!, L = times[times.length - 1], P = channels[0].values as V3[], Q = channels[1].values as Quat[]
+  const at = (t: number): [V3, Quat] => {
+    t = ((t % L) + L) % L
+    const i = Math.max(0, times.findIndex((x) => x > t) - 1), k = (t - times[i]) / (times[i + 1] - times[i]), q = Q[i].map((v, j) => v * (1 - k) + Q[i + 1][j] * k), l = Math.hypot(...q)
+    return [add(mul(P[i], 1 - k), mul(P[i + 1], k)), q.map((v) => v / l) as Quat]
+  }
+  const all = Array.from({ length: count }, (_, c) => times.map((t) => (((t - (c * L) / count) % L) + L) % L)).flat().sort((a, b) => a - b), keys = [0]
+  for (const t of all) if (t - keys[keys.length - 1] > 0.01 && t < L - 0.01) keys.push(t)
+  keys.push(L)
+  const boats = Array.from({ length: count }, (_, c) => { const v = keys.map((t) => at(t + (c * L) / count)); for (let i = 1; i < v.length; i++) if (v[i][1].reduce((s, x, j) => s + x * v[i - 1][1][j], 0) < 0) v[i][1] = v[i][1].map((x) => -x) as Quat; return v })
+  return {
+    nodes: boats.map((v, c) => ({ name: `boat ${c + 1}`, parts: run.nodes![0].parts, translation: v[0][0], rotation: v[0][1] })),
+    animation: { name, times: keys, channels: boats.flatMap((v, c) => [{ node: c, path: 'translation' as const, values: v.map((q) => q[0]) }, { node: c, path: 'rotation' as const, values: v.map((q) => q[1]) }]) },
+    report: `${run.report}; ${count} boats on ${keys.length} keyframes`,
+  }
+}
+/** The boats' way: the hull just in the water of the troughs, and over the ties between the rails in the pools. */
+function afloat(F: Hang[]): Place[] {
+  const pools = [[-14.6, -15.8, -18.9, -35.4], [19.2, 5, 23, -27.3]].map(([a, b, c, d]) => [F[near(F, a, b)].s, F[near(F, c, d)].s])
+  const up = (s: number) => Math.max(...pools.map(([a, b]) => Math.max(0, Math.min(1, (s - a + 2) / 3, (b + 2 - s) / 3))))
+  return F.map((f) => ({ p: add(off(f, 0, 0.12 + 0.32 * up(f.s)), [...SHIFT, 0]), t: f.t, up: f.up, s: f.s }))
+}
+/** The boats' pace: slow on the water, up both lifts, and gravity on both drops. */
+function boats(F: Hang[]) {
+  const s = (x: number, y: number, z = G) => F[near(F, x, y, z)].s, WATER = 1.8, CHAIN = 1.5
+  const splash = s(-13.95, -14), second = s(-6.2, -5), top = s(0.1, 28.8, 12.2), drop = s(16, 28.8, 12), pool = s(19.2, 5)
+  const ride = { start: 10, lift: s(-8, 27.4), crest: s(-11.95, 4.2, 7.4), brake: pool + 22, creep: WATER, chain: CHAIN, losses: [0.05, 0.02] as [number, number], dwell: 10,
+    drives: [{ from: splash, to: splash + 16, speed: WATER }, { from: splash + 16, to: second, speed: WATER }, { from: second, to: second + 2, speed: CHAIN }, { from: second + 2, to: top, speed: CHAIN }, { from: top, to: drop, speed: WATER }, { from: pool, to: pool + 22, speed: WATER }] }
+  return fleet(train(afloat(F), [boat()], ride, { pitch: 3, base: 2, off: 0.04, twist: 1.5, raise: LOW, name: 'boat' }), 3)
+}
 async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
   // The low model has room for six colours: its sheds and its maroon take the flume's navy, as the coaster's low model does with its teal.
@@ -428,7 +494,7 @@ async function build(file: string, fine: boolean, tris: number, bytes: number, F
   const parts = (Object.keys(COLOURS) as (keyof Parts)[]).filter((k) => P[k].triangles && (fine || (k !== 'shed' && k !== 'maroon'))).map((k) => ({ part: P[k], material: COLOURS[k] }))
   for (const { part: { pos } } of parts) for (let i = 0; i < pos.length; i += 3) { pos[i] += SHIFT[0]; pos[i + 2] -= SHIFT[1] }
   raise(parts.map((q) => q.part), LOW)
-  await save("Leti's Treasure", file, parts, tris, bytes, { height: 20.4 + LOW, trackLength: Math.round(F.length * F[1].s) })
+  await save("Leti's Treasure", file, parts, tris, bytes, { height: 20.4 + LOW, trackLength: Math.round(F.length * F[1].s) }, fine ? boats(F) : undefined)
 }
 if (import.meta.main) {
   const F = hang(KEYS, { slow: [[-1, 1e9]], ease: 0, most: 0, lost: 0 })

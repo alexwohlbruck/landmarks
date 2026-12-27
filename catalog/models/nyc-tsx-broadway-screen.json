@@ -10,7 +10,7 @@
     "times-square"
   ],
   "reviewStatus": "unreviewed",
-  "description": "The nine-storey LED wall wrapping the corner of Seventh Avenue and 47th Street on TSX Broadway (The Square), with its cantilevered stage. Signage only; the tower is the map's own building.",
+  "description": "The signs of The Square (formerly TSX Broadway): the LED wall wrapping the corner of Seventh Avenue and 47th Street with its stage, and on 47th Street the Palace Theatre's blade and marquee and the Tempo hotel's name. Signage only; the tower is the map's own building.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -24,6 +24,24 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Perkins Eastman",
+      "kind": "organization",
+      "role": "architect of the exterior of The Square (2024)",
+      "url": "https://en.wikipedia.org/wiki/Perkins_Eastman"
+    },
+    {
+      "name": "SNA Displays",
+      "kind": "organization",
+      "role": "maker of the LED screens (2023)",
+      "url": "https://snadisplays.com/projects/the-square/"
     }
   ],
   "references": [
@@ -68,8 +86,37 @@
       "url": "https://commons.wikimedia.org/wiki/File:Times_Square,_NYC_at_night_-_August_2025.jpg",
       "author": "Nielsoncaetanosalmeron",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Palace Theatre (New York City) (54076031977).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Palace_Theatre_(New_York_City)_(54076031977).jpg",
+      "author": "ajay_suresh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "20 Times Square - The Times Square EDITION (55283756778).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20_Times_Square_-_The_Times_Square_EDITION_(55283756778).jpg",
+      "author": "Flickr user 83136374@N05",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "1540 Broadway (55284019625).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:1540_Broadway_(55284019625).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Square (SNA Displays)",
+      "url": "https://snadisplays.com/projects/the-square/"
+    },
+    {
+      "title": "TSX Broadway (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/TSX_Broadway",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-tsx-broadway-screen.glb",
+  "detail": "models/nyc-tsx-broadway-screen.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-tsx-broadway-screen.ts"
 }

@@ -49,9 +49,17 @@
  *     2023, CC BY 2.0
  *   Wikimedia Commons "Carowinds 037 (3144267965).jpg" and "Carowinds 038
  *     (3144269883).jpg", Jeremy Thompson, 2008, CC BY 2.0: track and stair close to
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the ride's one train, ten cars of two
+ * seats side by side, hangs under the measured track and runs it empty. Lift, station and
+ * brakes are paced by estimate. The wheels' losses are set so that it reaches the published
+ * 26 mph, more than the energy check above takes. Frame 0 stands in the station. Its form is
+ * from "Carowinds 037" and "038"; red seat shells and black restraints as in Flickr
+ * 53006678521 (2023); the black hangers are read from the same dark photo.
  */
+import { train, type CarParts } from './coaster-train'
 import { cutout, measured, report, toPark } from './carowinds-fury-325'
-import { add, clearOf, dot, mul, poly, tube, unit, walls, type P2 } from './heidepark-krake'
+import { add, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish } from './palette'
@@ -314,6 +322,24 @@ const MATS = {
   white: finish('kiddy-white', 0xe8e4da), yellow: finish('kiddy-yellow', 0xe0b64a), dark: finish('kiddy-navy', 0x2f4468),
 }
 type Key = keyof typeof MATS
+const SEAT = finish('kiddy-red', 0xc2402c), BLACK = finish('kiddy-black', 0x2a2b2e)
+/** Metres from one car to the next. */
+const PITCH = 1.5
+/** One car, hanging: wheels round both rails, a plate under them, two seats side by side. x forward, y left, z up to the rails. */
+function car(): CarParts {
+  const red = new Part(), black = new Part()
+  for (const s of [1, -1]) {
+    slab(black, [0, s * 0.62, -0.02], [0.24, 0, 0], [0, 0.07, 0], [0, 0, 0.2])
+    // The hanger, the restraint over the shoulders and the seat.
+    slab(black, [-0.16, s * 0.34, -0.55], [0.06, 0, 0], [0, 0.08, 0], [0, 0, 0.3], 'dD')
+    slab(red, [-0.2, s * 0.34, -1.2], [0.08, 0, 0], [0, 0.24, 0], [0.05, 0, 0.42])
+    slab(red, [0.1, s * 0.34, -1.62], [0.27, 0, 0.03], [0, 0.24, 0], [0, 0, 0.09])
+    for (const e of [0.16, -0.16]) tube(black, [[-0.1, s * 0.34 + e, -0.78], [0.12, s * 0.34 + e, -0.72], [0.24, s * 0.34 + e, -1.0], [0.18, s * 0.34 + e * 0.6, -1.4]], [0.05, 0.05, 0.05, 0.05], 3)
+  }
+  slab(black, [0, 0, -0.24], [0.42, 0, 0], [0, 0.6, 0], [0, 0, 0.05])
+  slab(black, [0.75, 0, -0.24], [0.34, 0, 0], [0, 0.07, 0], [0, 0, 0.04], 'aA')
+  return [{ part: red, material: SEAT }, { part: black, material: BLACK }]
+}
 if (import.meta.main) {
   report(F, 43, BRAKES - 30, [0.012, 0.0004])
   const top = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a))
@@ -323,7 +349,9 @@ if (import.meta.main) {
     track(P, fine); supports(P, fine); stair(P, fine); station(P, fine); sign(P, fine)
     for (const k of keys) for (let i = 1; i < P[k].pos.length; i += 3) P[k].pos[i] = Math.max(0, P[k].pos[i])
     const parts = keys.filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: MATS[k] }))
-    const glb = writeGlb('Kiddy Hawk', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 14.8, trackLength: 329 })
+    const one = car(), run = fine ? train(F, Array.from({ length: 10 }, () => one), { start: 316, lift: F[LIFT[0]].s, crest: 46, brake: 300, creep: 2, chain: 2, losses: [0.03, 0], dwell: 10 }, { pitch: PITCH, base: 0.8, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Kiddy Hawk', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 14.8, trackLength: 329 }, run)
     console.log(`${fine ? 'detail' : 'low'}: ${parts.reduce((s, { part }) => s + part.triangles, 0)} triangles, ${glb.length} bytes; ${parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')}`)
     await Bun.write(new URL(`../models/carowinds-kiddy-hawk${fine ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
   }

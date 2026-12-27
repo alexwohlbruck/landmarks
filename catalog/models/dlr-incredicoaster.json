@@ -19,10 +19,143 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Werner Stengel",
+      "kind": "person",
+      "role": "designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Werner_Stengel"
+    },
+    {
+      "name": "Intamin",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Intamin"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/dlr-incredicoaster.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, CA_CaliforniaGaps_B23 (tile 11SMT414740), flown 2023",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Incredicoaster, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Incredicoaster",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Incredicoaster, Roller Coaster DataBase",
+      "url": "https://rcdb.com/731.htm"
+    },
+    {
+      "title": "View of Incredicoaster and Pixar Pal-A-Round (Disney California Adventure Park) July 2023 (2).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Incredicoaster_and_Pixar_Pal-A-Round_(Disney_California_Adventure_Park)_July_2023_(2).JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "Pixar Pier (31653565838).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pixar_Pier_(31653565838).jpg",
+      "author": "Mignon Pelletier from Ventura, CA, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Incredicoaster 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Incredicoaster_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Incredicoaster Front Entrance.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Incredicoaster_Front_Entrance.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure (51240588787).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Disney_California_Adventure_(51240588787).jpg",
+      "author": "Jeremy Thompson from Los Angeles, California",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "IncrediCoaster.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IncrediCoaster.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "IncrediCoaster station.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IncrediCoaster_station.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Incredicoaster 2 2023-06-03.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Incredicoaster_2_2023-06-03.jpeg",
+      "author": "FASTILY",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ride Loading Area.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ride_Loading_Area.jpg",
+      "author": "Fuquaboy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Disney California Adventure (2019-01-26)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/46839083982/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure (2019-01-26)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/31949681967/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure (2019-01-26)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/46890981631/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure (2019-01-26)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/46891002401/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure (2019-01-26)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/33015721238/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure (2020-02-26)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/49594592482/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

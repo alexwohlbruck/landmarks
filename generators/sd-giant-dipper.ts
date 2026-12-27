@@ -40,7 +40,13 @@
  * since the map's ground has no trench. Heights of the platform; the two signs' sizes.
  * SIMPLIFIED: timber is drawn about half as thick again as it is, so that it reads as beams
  * (the user's wish); about every second ledger, one diagonal to every second panel.
- * Left out: trains, flags, fences, planting, the workshops inside the two loops.
+ * Left out: flags, fences, planting, the workshops inside the two loops.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one train, six cars of two rows of two by
+ * Morgan, runs the measured track in a loop of about 2 min, empty, at the speed the energy
+ * check gives; tunnel, lift, station and brakes are paced by estimate. Frame 0 has it standing in the
+ * station. Red shells with gold panels and black pads are from photos 34 (2024), T1 and T2; until
+ * about 2018 the cars were white and teal. BELMONT PARK on the first car's black front is left out.
  *
  * COLOURS: from the 2023 and 2024 photos. The track is dark red with black rails, ties and
  * caps, the handrails white; until about 2018 they were coral and teal.
@@ -63,10 +69,13 @@
  *   V  "Giant Dipper (San Diego) 2019.webm", Sebastian Wallroth, 2019, public domain
  *   F1, F2, F3 "Belmont Park", flickr.com/photos/rollercoasterphilosophy/52792240550, 52791292792, 52792296708, Jeremy Thompson, 2023, CC BY 2.0
  *   F4, F5 the same, 52883004025, 52883057243 (night), Jeremy Thompson, 2023, CC BY 2.0
+ *   T1, T2 "Belmont Park", flickr.com/photos/rollercoasterphilosophy/52792295158, 52791289452, Jeremy Thompson, 2023, CC BY 2.0
  *   F6 "Belmont Park - Mission Beach", flickr.com/photos/chrisinphilly5448/44668430804, chrisinphilly5448, 2018, CC BY-SA 2.0
  */
 import type { TrackFrame } from './coaster-kit'
-import { add, clearOf, dot, mul, poly, unit, type P2 } from './heidepark-krake'
+import { shell } from './carowinds-vortex'
+import { train, type CarParts } from './coaster-train'
+import { add, clearOf, dot, mul, poly, slab, unit, type P2 } from './heidepark-krake'
 import { Pen, strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -244,8 +253,10 @@ function track(P: Parts, fine: boolean) {
   // The open round, from the tunnel's mouth to where it goes in.
   const keep = sections(fine ? 7 : 12, fine ? 5 : 9, TUNNEL[1] - 1 - N * STEP, TUNNEL[0] + 1)
   if (fine) {
+    // Thinner boards where the brakes cross the tunnel: the train below just passes under them.
+    const deep = (i: number) => (within(i * STEP, [638, 652]) ? 0.34 : 0.48)
     // Black laminated rails on black ties, with red boards outside them, red sides and a red underside.
-    sweep(keep, (i) => [[edge(i, 1), -0.08], [0.7, -0.08], [0.7, 0], [0.38, 0], [0.38, -0.2], [-0.38, -0.2], [-0.38, 0], [-0.7, 0], [-0.7, -0.08], [edge(i, -1), -0.08], [edge(i, -1), -0.48], [-0.36, -0.48], [0.36, -0.48], [edge(i, 1), -0.48]],
+    sweep(keep, (i) => [[edge(i, 1), -0.08], [0.7, -0.08], [0.7, 0], [0.38, 0], [0.38, -0.2], [-0.38, -0.2], [-0.38, 0], [-0.7, 0], [-0.7, -0.08], [edge(i, -1), -0.08], [edge(i, -1), -deep(i)], [-0.36, -deep(i)], [0.36, -deep(i)], [edge(i, 1), -deep(i)]],
       [r, k, k, k, r, k, k, k, r, r, r, k, r, r])
     for (let i = 0; i < N; i += 3) if (!indoors(i * STEP) && !(within(i * STEP, [COVER[0] + 3, STATION[1] - 2]))) {
       const c = (l: number, d: number) => add(on(i, l, -0.17), mul(F[i].t, d))
@@ -452,37 +463,69 @@ function buildings(P: Parts, fine: boolean, bead: (c: V3, r: number) => void) {
   if (fine) for (const [x, y, z, ww, hh] of [[-9.72, 5, 4.6, 0.9, 1], [-12.42, -0.5, 3.6, 1, 2]] as number[][]) poly(z < 4 ? P.wood : P.black, [M(x, y - ww / 2, z - hh / 2), M(x, y + ww / 2, z - hh / 2), M(x, y + ww / 2, z + hh / 2), M(x, y - ww / 2, z + hh / 2)], [-1, 0, 0])
 
   // The dark tunnel: a low white box round the first loop, open at both ends.
-  const tk = sections(fine ? 9 : 16, 9, ...TUNNEL), tz = Z(5)
-  for (let k = 0; k + 1 < tk.length; k++) {
-    const [i, j] = [tk[k], tk[k + 1]]
-    for (const s of [1.5, -1.5]) poly(w, [beside(i, s, 0), beside(j, s, 0), beside(j, s, tz), beside(i, s, tz)], mul(level[i], s))
-    poly(w, [beside(i, 1.65, tz), beside(j, 1.65, tz), beside(j, -1.65, tz), beside(i, -1.65, tz)], [0, 0, 1])
-  }
-  for (const [i, s] of [[tk[0], -1], [tk[tk.length - 1], 1]] as const) {
-    const n = mul(unit([F[i].t[0], F[i].t[1], 0]), s), f = (o: number, z: number, d = 0) => add(beside(i, o, z), mul(n, d))
-    poly(P.black, [f(1.5, 0, -0.02), f(-1.5, 0, -0.02), f(-1.5, tz, -0.02), f(1.5, tz, -0.02)], n)
-    for (const [a, b, z0, z1] of [[1.5, 1.2, 0, tz], [-1.2, -1.5, 0, tz], [1.2, -1.2, tz - 0.3, tz]]) poly(w, [f(a, z0, 0.03), f(b, z0, 0.03), f(b, z1, 0.03), f(a, z1, 0.03)], n)
+  const tz = Z(5), BRAKES = F.filter((_, i) => within(i * STEP, [636, 656])), IN = F.filter((_, i) => indoors(i * STEP))
+  const nearby = (T: typeof F, x: number, y: number) => T.reduce((m, f) => (Math.hypot(f.p[0] - x, f.p[1] - y) < Math.hypot(m.p[0] - x, m.p[1] - y) ? f : m))
+  if (fine) {
+    // The close-up model's train runs through: dark boards line it and nothing closes its ends. Under the brakes'
+    // track the roof dips, between the rails above and the seats below.
+    const across = [1.65, 1.5, 0.75, 0, -0.75, -1.5, -1.65], top = (i: number, o: number) => {
+      const q = beside(i, o, 0), f = nearby(BRAKES, q[0], q[1]), d = Math.hypot(f.p[0] - q[0], f.p[1] - q[1])
+      return d < 2.3 ? Math.min(tz, Math.max(F[i].p[2] + 1.24, f.p[2] - 0.4)) : tz
+    }
+    const tk = [...new Set([...sections(9, 9, TUNNEL[0], 758), ...sections(9, 1, 758, 772), ...sections(9, 9, 772, TUNNEL[1])])]
+    for (let k = 0; k + 1 < tk.length; k++) {
+      const [i, j] = [tk[k], tk[k + 1]], flatRoof = across.every((o) => top(i, o) === tz && top(j, o) === tz), O = flatRoof ? [1.65, -1.65] : across
+      for (const s of [1.5, -1.5]) for (const [part, o, g] of [[w, s, 1], [P.black, s * 0.985, -1]] as const) poly(part, [beside(i, o, 0), beside(j, o, 0), beside(j, o, top(j, s)), beside(i, o, top(i, s))], mul(level[i], s * g))
+      for (let m = 0; m + 1 < O.length; m++) for (const [part, d, g] of [[w, 0, 1], [P.black, -0.02, -1]] as const) poly(part, [beside(i, O[m], top(i, O[m]) + d), beside(j, O[m], top(j, O[m]) + d), beside(j, O[m + 1], top(j, O[m + 1]) + d), beside(i, O[m + 1], top(i, O[m + 1]) + d)], [0, 0, g])
+      poly(P.black, [beside(i, 1.5, 0.45), beside(j, 1.5, 0.45), beside(j, -1.5, 0.45), beside(i, -1.5, 0.45)], [0, 0, 1])
+    }
+    for (const [i, s] of [[tk[0], -1], [tk[tk.length - 1], 1]] as const) {
+      const n = mul(unit([F[i].t[0], F[i].t[1], 0]), s), f = (o: number, z: number) => add(beside(i, o, z), mul(n, 0.03))
+      for (const [a, b, z0, z1] of [[1.5, 1.2, 0, tz], [-1.2, -1.5, 0, tz], [1.2, -1.2, tz - 0.3, tz]]) poly(w, [f(a, z0), f(b, z0), f(b, z1), f(a, z1)], n)
+    }
+  } else {
+  const tk = sections(16, 9, ...TUNNEL)
+    for (let k = 0; k + 1 < tk.length; k++) {
+      const [i, j] = [tk[k], tk[k + 1]]
+      for (const s of [1.5, -1.5]) poly(w, [beside(i, s, 0), beside(j, s, 0), beside(j, s, tz), beside(i, s, tz)], mul(level[i], s))
+      poly(w, [beside(i, 1.65, tz), beside(j, 1.65, tz), beside(j, -1.65, tz), beside(i, -1.65, tz)], [0, 0, 1])
+    }
+    for (const [i, s] of [[tk[0], -1], [tk[tk.length - 1], 1]] as const) {
+      const n = mul(unit([F[i].t[0], F[i].t[1], 0]), s), f = (o: number, z: number, d = 0) => add(beside(i, o, z), mul(n, d))
+      poly(P.black, [f(1.5, 0, -0.02), f(-1.5, 0, -0.02), f(-1.5, tz, -0.02), f(1.5, tz, -0.02)], n)
+      for (const [a, b, z0, z1] of [[1.5, 1.2, 0, tz], [-1.2, -1.5, 0, tz], [1.2, -1.2, tz - 0.3, tz]]) poly(w, [f(a, z0, 0.03), f(b, z0, 0.03), f(b, z1, 0.03), f(a, z1, 0.03)], n)
+    }
   }
 
   // The covered brakes: a striped gable on posts, sloping down to the station.
   const ck = sections(fine ? 8 : 15, fine ? 1.6 : 4, COVER[0], COVER[1]), ez = (i: number) => coverTop(i) - 0.5
+  // The next track climbs past its left side 2.3 m off: the close-up model's eave is short there, clear of that train.
+  const eave = (i: number, s: number) => (fine && s > 0 ? 1.5 + 0.5 * Math.max(0, Math.min(1, (i * STEP - 628) / 4)) : 2) * Math.sign(s)
+  /** Whether a skirt board at frame i would come down through the tunnel. */
+  const over = (i: number, s: number) => { const q = beside(i, s * 1.26, 0), f = nearby(IN, q[0], q[1]); return Math.hypot(f.p[0] - q[0], f.p[1] - q[1]) < 1.7 }
   for (let k = 0; k + 1 < ck.length; k++) {
     const [i, j] = [ck[k], ck[k + 1]], p = k % 2 ? w : r
     for (const s of [2, -2]) {
-      poly(p, [beside(i, 0, coverTop(i)), beside(j, 0, coverTop(j)), beside(j, s, ez(j)), beside(i, s, ez(i))], add(mul(level[i], s), [0, 0, 6]))
-      poly(w, [beside(i, s, ez(i) - 0.18), beside(j, s, ez(j) - 0.18), beside(j, s, ez(j)), beside(i, s, ez(i))], mul(level[i], s))
+      poly(p, [beside(i, 0, coverTop(i)), beside(j, 0, coverTop(j)), beside(j, eave(j, s), ez(j)), beside(i, eave(i, s), ez(i))], add(mul(level[i], s), [0, 0, 6]))
+      poly(w, [beside(i, eave(i, s), ez(i) - 0.18), beside(j, eave(j, s), ez(j) - 0.18), beside(j, eave(j, s), ez(j)), beside(i, eave(i, s), ez(i))], mul(level[i], s))
       if (k % (fine ? 2 : 3) === 0) {
-        const o = s * 0.85, foot = beside(i, o, 0), head = beside(i, o, ez(i))
+        const o = eave(i, s) * 0.85, foot = beside(i, o, 0), head = beside(i, o, ez(i))
         if (clearOf(F, { hw: 0.95, hi: 2, w: 2.3, depth: 0.45 })([foot, head], 0.12, i, 4)) (fine ? beam(w, foot, head, level[i], 0.26) : rod(w, foot, head, 0.42))
       }
     }
-    poly(w, [beside(i, 2, ez(i) - 0.18), beside(j, 2, ez(j) - 0.18), beside(j, -2, ez(j) - 0.18), beside(i, -2, ez(i) - 0.18)], [0, 0, -1])
-    if (fine) for (const s of [1, -1]) beam(r, beside(i, s * 1.7, F[i].p[2] + 1), beside(j, s * 1.7, F[j].p[2] + 1), [0, 0, 1], 0.12)
+    poly(w, [beside(i, eave(i, 1), ez(i) - 0.18), beside(j, eave(j, 1), ez(j) - 0.18), beside(j, -2, ez(j) - 0.18), beside(i, -2, ez(i) - 0.18)], [0, 0, -1])
+    if (fine) for (const s of [1, -1]) beam(r, beside(i, eave(i, s) * 0.85, F[i].p[2] + 1), beside(j, eave(j, s) * 0.85, F[j].p[2] + 1), [0, 0, 1], 0.12)
     // What carries it: a boarded skirt under the track.
-    for (const s of [1, -1]) poly(w, [beside(i, s * 1.26, 0), beside(j, s * 1.26, 0), beside(j, s * 1.26, F[j].p[2] - 0.45), beside(i, s * 1.26, F[i].p[2] - 0.45)], mul(level[i], s))
+    for (const s of [1, -1]) {
+      const cut = fine && Array.from({ length: j - i + 1 }, (_, m) => i + m).some((m) => over(m, s)), at = cut ? Array.from({ length: j - i + 1 }, (_, m) => i + m) : [i, j]
+      for (let m = 0; m + 1 < at.length; m++) {
+        const [a, b] = [at[m], at[m + 1]], z = cut && (over(a, s) || over(b, s)) ? tz : 0
+        if (Math.min(F[a].p[2], F[b].p[2]) - 0.45 > z) poly(w, [beside(a, s * 1.26, z), beside(b, s * 1.26, z), beside(b, s * 1.26, F[b].p[2] - 0.45), beside(a, s * 1.26, F[a].p[2] - 0.45)], mul(level[a], s))
+      }
+    }
   }
   const i0 = ck[0], f0 = mul(F[i0].t, -1)
-  poly(w, [beside(i0, 2, ez(i0) - 0.18), beside(i0, 2, ez(i0)), beside(i0, 0, coverTop(i0)), beside(i0, -2, ez(i0)), beside(i0, -2, ez(i0) - 0.18)], f0)
+  poly(w, [beside(i0, eave(i0, 1), ez(i0) - 0.18), beside(i0, eave(i0, 1), ez(i0)), beside(i0, 0, coverTop(i0)), beside(i0, -2, ez(i0)), beside(i0, -2, ez(i0) - 0.18)], f0)
 }
 
 // ------------------------------------------------------------- signs -------
@@ -621,6 +664,46 @@ const MATS = {
   black: finish('dipper-black', 0x4a464a), red: finish('dipper-red', 0xa23a40), navy: finish('dipper-navy', 0x28445f), neon: finish('neon-belmont-red', 0xc02c3a), lamp: finish('lamp-dipper', 0xf3e6c4),
   teal: finish('dipper-teal', 0x5aa5a0), wood: finish('dipper-boards', 0xb98f66), grey: finish('dipper-trellis', 0xa39e98),
 }
+/** Metres from one car to the next. */
+const PITCH = 2.45
+/**
+ * The train: six Morgan cars of two rows of two, red shells with a gold panel beside each row,
+ * black pads on the seats, a red cowl leaning forward at the front, and on the first car a rounded
+ * front with a black plate. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const CAR = finish('dipper-car-red', 0xc02a30), GOLD = finish('dipper-car-gold', 0xc9a04c)
+  const make = (nose: boolean): CarParts => {
+    const red = new Part(), gold = new Part(), dark = new Part(), w = 0.62
+    slab(dark, [0, 0, 0.2], [1.05, 0, 0], [0, 0.5, 0], [0, 0, 0.06])
+    slab(red, [-0.1, 0, 0.32], [1.04, 0, 0], [0, w - 0.01, 0], [0, 0, 0.07])
+    for (const s of [1, -1]) for (const x of [0.72, -0.72]) slab(dark, [x, s * 0.55, 0.13], [0.16, 0, 0], [0, 0.06, 0], [0, 0, 0.13], 'dD')
+    for (const x of [0.2, -0.72]) {
+      // One row: the seat's shell, its side panels, its padded back and cushion.
+      shell(red, [[x - 0.4, 0.28], [x + 0.25, 0.28], [x + 0.22, 0.58], [x - 0.43, 0.58]], w, [0])
+      for (const s of [1, -1]) {
+        poly(red, [[x - 0.43, s * w, 0.58], [x + 0.22, s * w, 0.58], [x + 0.19, s * w, 0.92], [x - 0.47, s * w, 0.97]], [0, s, 0], true)
+        poly(gold, [[x - 0.35, s * (w + 0.012), 0.37], [x + 0.16, s * (w + 0.012), 0.37], [x + 0.12, s * (w + 0.012), 0.82], [x - 0.38, s * (w + 0.012), 0.86]], [0, s, 0])
+      }
+      slab(red, [x - 0.45, 0, 0.84], [0.03, 0, 0], [0, w - 0.01, 0], [-0.035, 0, 0.28], 'd')
+      slab(dark, [x - 0.4, 0, 0.92], [0.045, 0, 0], [0, w - 0.05, 0], [-0.06, 0, 0.26], 'd')
+      slab(dark, [x - 0.12, 0, 0.6], [0.22, 0, 0.02], [0, w - 0.05, 0], [0, 0, 0.05], 'dbB')
+    }
+    // The cowl in front of the first row, with a padded rim.
+    const cowl: P2[] = nose ? [[0.66, 0.24], [1.3, 0.24], [1.27, 0.5], [1.12, 0.78], [0.84, 0.99], [0.66, 0.99]] : [[0.62, 0.26], [1, 0.26], [1.18, 0.95], [0.86, 1], [0.66, 0.98]]
+    shell(red, cowl, w)
+    slab(dark, [nose ? 0.72 : 0.94, 0, 1.0], [0.1, 0, 0], [0, w - 0.02, 0], [0, 0, 0.04], 'd')
+    if (nose) {
+      // The plate and its gold edge, lifted off the shell along normals shared at the folds.
+      const n = [1, 2, 3].map((i) => unit([cowl[i + 1][1] - cowl[i][1], 0, cowl[i][0] - cowl[i + 1][0]])), at = (i: number, y: number, h: number): V3 => add([cowl[i][0], y, cowl[i][1]], mul(unit(add(n[Math.max(0, i - 2)], n[Math.min(2, i - 1)])), h))
+      for (let i = 1; i < 4; i++) for (const [p, y, h] of [[gold, 0.54, 0.012], [dark, 0.49, 0.026]] as [Part, number, number][]) poly(p, [at(i, y, h), at(i, -y, h), at(i + 1, -y, h), at(i + 1, y, h)], n[i - 1])
+      for (const s of [1, -1]) poly(gold, [[0.74, s * (w + 0.012), 0.36], [1.18, s * (w + 0.012), 0.36], [1.14, s * (w + 0.012), 0.52], [1.02, s * (w + 0.012), 0.72], [0.74, s * (w + 0.012), 0.88]], [0, s, 0])
+    }
+    return [{ part: red, material: CAR }, { part: gold, material: GOLD }, { part: dark, material: MATS.black }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 6 }, (_, i) => (i ? rest : first))
+}
 async function build(file: string, fine: boolean, tris: number, bytes: number) {
   const keys = Object.keys(MATS) as Key[], P = Object.fromEntries(keys.map((k) => [k, new Part()])) as Parts
   track(P, fine); timber(P, fine)
@@ -629,7 +712,10 @@ async function build(file: string, fine: boolean, tris: number, bytes: number) {
   if (keys.some((k) => P[k].pos.some((v) => !Number.isFinite(v)))) throw new Error(`${file}: a vertex is not a number`)
   for (const k of keys) for (let i = 1; i < P[k].pos.length; i += 3) P[k].pos[i] = Math.max(0, P[k].pos[i])
   const parts = keys.filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: MATS[k] })), triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
-  const glb = writeGlb('Giant Dipper', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 21.7, trackLength: Math.round(N * STEP) })
+  const crest = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a)).s
+  const run = fine ? train(F, trainCars(), { start: (STATION[0] + STATION[1]) / 2, lift: LIFT[0], crest, brake: COVER[0], creep: 4, chain: 2.6, losses: [0.016, 0], dwell: 10 }, { pitch: PITCH, base: 1.44, off: 0.05, twist: 1.5 }) : undefined
+  if (run) console.log(run.report)
+  const glb = writeGlb('Giant Dipper', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 21.7, trackLength: Math.round(N * STEP) }, run)
   console.log(`${file}: ${triangles} triangles, ${glb.length} bytes; ${parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')}`)
   if (triangles > tris || glb.length > bytes) throw new Error(`${file}: over budget`)
   await Bun.write(new URL(`../models/${file}`, import.meta.url).pathname, glb)
