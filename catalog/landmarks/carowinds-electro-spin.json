@@ -1,0 +1,16 @@
+{
+  "id": "carowinds-electro-spin",
+  "name": "Electro-Spin",
+  "model": "carowinds-electro-spin",
+  "lng": -80.9434996,
+  "lat": 35.1022796,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/859068485",
+    "way/890899143",
+    "way/893539968"
+  ],
+  "place": "carowinds"
+}
