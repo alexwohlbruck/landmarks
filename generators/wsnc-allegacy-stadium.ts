@@ -62,7 +62,7 @@
  * Night: windows, the screens and the floodlight heads glow (s5).
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box, prism, quad, type XY } from './dc-nationals-park'
 import { mix, panel, writeLod, type Mat } from './clt-stadium-kit'
 
@@ -90,7 +90,7 @@ const TOWER_A = 16.7 // the tower stands behind the home stand between these ang
 const CLUB = 162.8 // radius of the club terrace's front wall
 
 function build(detail: boolean) {
-  const brick = new Part(), stone = new Part(), white = new Part(), bench = new Part(), dark = new Part(), win = new Part()
+  const brick = new Part(), stone = new Part(), white = new Part(), bench = new Part(), dark = new Part(), win = new Part(), lamp = new Part()
   const block = (p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, top: Part | null = p, bottom = false) => {
     prism([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z0, z1, p, top)
     if (bottom) quad(p, [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [0, 0, -1])
@@ -425,8 +425,8 @@ function build(detail: boolean) {
     const at = (t: number, d: number, z: number): V3 => [c[0] + u[0] * t + n[0] * d, c[1] + u[1] * t + n[1] * d, z]
     for (const [z, d] of [[42.6, 0.4], [43.7, -0.3]]) {
       box(bench, at(0, d, z), [u, n, Z], [L / 2, 0.3, 0.16], true)
-      if (detail) for (let k = 0; k < 20; k++) { const t = -L / 2 + (L * (k + 0.5)) / 20; box(bench, at(t, d + 0.35, z + 0.25), [u, n, Z], [0.36, 0.22, 0.36], true); box(win, at(t, d + 0.6, z + 0.25), [u, n, Z], [0.29, 0.04, 0.29]) }
-      else { box(bench, at(0, d + 0.3, z + 0.3), [u, n, Z], [L / 2, 0.2, 0.4], true); box(win, at(0, d + 0.53, z + 0.3), [u, n, Z], [L / 2 - 0.2, 0.04, 0.3]) }
+      if (detail) for (let k = 0; k < 20; k++) { const t = -L / 2 + (L * (k + 0.5)) / 20; box(bench, at(t, d + 0.35, z + 0.25), [u, n, Z], [0.36, 0.22, 0.36], true); box(lamp, at(t, d + 0.6, z + 0.25), [u, n, Z], [0.29, 0.04, 0.29]) }
+      else { box(bench, at(0, d + 0.3, z + 0.3), [u, n, Z], [L / 2, 0.2, 0.4], true); box(lamp, at(0, d + 0.53, z + 0.3), [u, n, Z], [L / 2 - 0.2, 0.04, 0.3]) }
     }
     for (const t of [-L / 2 + 1, 0, L / 2 - 1]) box(bench, at(t, -0.2, 41.2), [u, n, Z], [0.18, 0.3, 2.4])
   }
@@ -486,13 +486,14 @@ function build(detail: boolean) {
     for (let r = 0; r < rows; r++) {
       const z = z1 - 0.7 - (r * (h - 1)) / (rows - 1)
       box(bench, at(0, 0.5, z - 0.35), [u, f, Z], [w / 2, 0.45, 0.12], true)
-      if (detail) { const k = Math.round(w / 1.05); for (let i = 0; i < k; i++) { const t = -w / 2 + (w * (i + 0.5)) / k; box(bench, at(t, 0.85, z + 0.1), [u, f, Z], [0.36, 0.22, 0.4], true); box(win, at(t, 1.1, z + 0.1), [u, f, Z], [0.29, 0.04, 0.32]) } }
-      else { box(bench, at(0, 0.8, z + 0.1), [u, f, Z], [w / 2, 0.2, 0.5], true); box(win, at(0, 1.03, z + 0.1), [u, f, Z], [w / 2 - 0.2, 0.04, 0.38]) }
+      if (detail) { const k = Math.round(w / 1.05); for (let i = 0; i < k; i++) { const t = -w / 2 + (w * (i + 0.5)) / k; box(bench, at(t, 0.85, z + 0.1), [u, f, Z], [0.36, 0.22, 0.4], true); box(lamp, at(t, 1.1, z + 0.1), [u, f, Z], [0.29, 0.04, 0.32]) } }
+      else { box(bench, at(0, 0.8, z + 0.1), [u, f, Z], [w / 2, 0.2, 0.5], true); box(lamp, at(0, 1.03, z + 0.1), [u, f, Z], [w / 2 - 0.2, 0.04, 0.38]) }
     }
   }
   for (const [x, y] of [[90, 18.4], [95.4, -10.8], [95, -52.4], [89.2, -80.6]]) mast(x, y, 49, [-2, 2], 8, 7)
   for (const [x, y, z] of [[61, 43, 35.1], [-40.3, 43, 35.9], [59.6, -106.2, 38.1], [-39.9, -107, 38]]) mast(x, y, z, [0], 6.3, 4.6)
 
+  if (!detail) stone.take(white) // the low model's six materials: the two pale tones share one
   const mats: Mat[] = [
     { part: brick, material: finish('deacon-brick', 0xc4785a) },
     { part: stone, material: PALETTE.stone },
@@ -500,6 +501,7 @@ function build(detail: boolean) {
     { part: bench, material: finish('aluminium', 0xb9bab8) },
     { part: dark, material: finish('seat-charcoal', 0x5c6169) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
   ]
   return mats
 }

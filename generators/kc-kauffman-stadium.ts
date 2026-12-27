@@ -76,16 +76,16 @@
  * buildings that are OSM's own (Hall of Fame, taproom, concourse canopy,
  * gates). The right-centre walls stop short of the taproom (OSM
  * way/938224121). The seats spell nothing in any photo from 2013 to 2024.
- * Night: the board, the glazing and the lamps glow (`window`).
+ * Night: the board, and the glazing glow (`window`), and the lamps (`neon-floodlight`).
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { finishGlb, writeModel, lathe, triangulate, ccw, type XY } from './sea-tacoma-union-station'
 import { quad, prism, cylinder } from './dc-nationals-park'
 import { Pen, strokes } from './lettering'
 import { aisle, beam, block, mix, mix3, mouth, solid } from './phl-lincoln-financial-field'
 
-type Parts = { conc: Part; white: Part; seats: Part; dark: Part; gold: Part; win: Part }
+type Parts = { conc: Part; white: Part; seats: Part; dark: Part; gold: Part; win: Part; lamp: Part }
 const X0 = 1.2, HY = -32.7 // the axis of symmetry; home plate's y
 const PLAZA = 9.4
 
@@ -168,7 +168,7 @@ function slice(p: Part, a: Side, poly: DZ[], h: number, sides: 'both' | 1 | -1 =
 
 // ---------------------------------------------------------------------------
 function build(D: boolean): Parts {
-  const p: Parts = { conc: new Part(), white: new Part(), seats: new Part(), dark: new Part(), gold: new Part(), win: new Part() }
+  const p: Parts = { conc: new Part(), white: new Part(), seats: new Part(), dark: new Part(), gold: new Part(), win: new Part(), lamp: new Part() }
   const { conc, white, seats, dark, gold, win } = p
   const half = D ? HALF : HALF.filter((_, k) => k % 2 === 0 || k === NB)
   const ring: Side[] = [...half.slice(1).reverse().map((a) => on(a, -1)), ...half.map((a) => on(a, 1))]
@@ -294,7 +294,7 @@ function roofs(p: Parts, D: boolean, ring: Side[]) {
 }
 /** A light truss along a line: chords, posts and rows of lamps facing `to`; a plain bar in the low model. */
 function lightTruss(p: Parts, line: XY[], z0: number, z1: number, D: boolean, to: XY) {
-  const { white, win, dark } = p
+  const { white, lamp, dark } = p
   void dark
   for (let i = 0; i < line.length - 1; i++) {
     const a = line[i], b = line[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u: XY = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
@@ -309,7 +309,7 @@ function lightTruss(p: Parts, line: XY[], z0: number, z1: number, D: boolean, to
         for (const o of [0.5]) beam(white, at3((l * k) / m, o, z0 + 0.1), at3((l * k) / m, o, z1 - 0.1), 0.2, 0.2)
         beam(white, at3((l * k) / m, -0.5, z1 - 0.15), at3((l * k) / m, 0.5, z1 - 0.15), 0.2, 0.2)
       }
-      if (k < m) for (const z of [z0 + 0.75, z1 - 0.8]) for (const f of [0.27, 0.73]) { const c = at3((l * (k + f)) / m, 0.62, 0); block(win, [c[0], c[1]], u, 0.62, 0.25, z - 0.42, z + 0.42, true) }
+      if (k < m) for (const z of [z0 + 0.75, z1 - 0.8]) for (const f of [0.27, 0.73]) { const c = at3((l * (k + f)) / m, 0.62, 0); block(lamp, [c[0], c[1]], u, 0.62, 0.25, z - 0.42, z + 0.42, true) }
     }
   }
 }
@@ -657,6 +657,7 @@ const materials = (p: Parts) => [
   { part: p.dark, material: finish('ks-charcoal', 0x585d65) },
   { part: p.gold, material: finish('ks-crown-gold', 0xbb9d58) },
   { part: p.win, material: PALETTE.window },
+  { part: p.lamp, material: FLOODLIGHT },
 ]
 
 if (import.meta.main) {

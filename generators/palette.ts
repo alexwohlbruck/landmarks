@@ -35,6 +35,13 @@ export const PALETTE = {
 } satisfies Record<string, Swatch>
 
 /**
+ * The lenses of floodlights and other light fittings big enough to see by day:
+ * pale glass by day, lit at night. Never draw a lamp with `window` or `glass`,
+ * which mirror the sky.
+ */
+export const FLOODLIGHT: Swatch = { name: 'neon-floodlight', color: 0xe6e8e4, roughness: 0.6 }
+
+/**
  * A landmark-specific finish, e.g. `finish('boa-granite', 0xd9cbc1)`. `metal`
  * is for bare, clean metal only: `finish('gold-leaf', 0xe8bf5a, 0.25, 1)`.
  */

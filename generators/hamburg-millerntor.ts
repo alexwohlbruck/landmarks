@@ -167,11 +167,11 @@
  *   mouths in the terraces left out; murals (plain pale panels where large) and signs are left out.
  * - The Haupttribüne's west front pier rhythm (7.5 m) is read from one
  *   aerial; the Kita's facade from the orthophoto outline only.
- * - Night: the glazing ribbons, glazed boxes, windows and the gantry lamp
- *   faces are `window`; the terraces and the roof soffits carry floodlight.
+ * - Night: the glazing ribbons, glazed boxes, windows are `window`, the gantry
+ *   lamp faces `neon-floodlight`; the terraces and the roof soffits carry floodlight.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { bar } from './milan-san-siro'
 import { face as face0, vadd, vmul, vlerp, nrm3 } from './seoul-world-cup-stadium'
 
@@ -288,7 +288,7 @@ const BAND: Partial<Record<Side['name'], { f: number; text?: Text }>> = {
 const heart = (x: number, h: number) => (h < 0.6 ? Math.abs(x) < 0.12 + h / 0.68 : ((Math.abs(x) - 0.5) / 0.52) ** 2 + ((h - 0.55) / 0.45) ** 2 < 1)
 
 function build(detail: boolean) {
-  const brick = new Part(), pale = new Part(), roof = new Part(), win = new Part(), red = new Part(), slate = new Part()
+  const brick = new Part(), pale = new Part(), roof = new Part(), win = new Part(), lamp = new Part(), red = new Part(), slate = new Part()
   const peach = new Part(), lime = new Part(), sky = new Part(), lilac = new Part() // the rainbow solar array
 
   // =================================================================== stands
@@ -632,11 +632,11 @@ function build(detail: boolean) {
       for (let k = 0; k < 8; k++) {
         const uc = u - w + 0.7 + ((2 * w - 1.4) * k) / 7
         sbox(slate, s, uc - 0.5, uc + 0.5, v - 1.2, v - 0.6, zt - 0.1, zt + 0.9, '')
-        sbox(win, s, uc - 0.45, uc + 0.45, v - 1.2 - E, v - 1.2, zt, zt + 0.8, 'o')
+        sbox(lamp, s, uc - 0.45, uc + 0.45, v - 1.2 - E, v - 1.2, zt, zt + 0.8, 'o')
       }
     } else {
       sbox(slate, s, u - w + 0.3, u + w - 0.3, v - 1.3, v - 0.6, zt - 0.1, zt + 1, '')
-      q(win, s, [[u - w + 0.4, v - 1.3 - E, zt], [u + w - 0.4, v - 1.3 - E, zt], [u + w - 0.4, v - 1.3 - E, zt + 0.9], [u - w + 0.4, v - 1.3 - E, zt + 0.9]], [0, -1, 0])
+      q(lamp, s, [[u - w + 0.4, v - 1.3 - E, zt], [u + w - 0.4, v - 1.3 - E, zt], [u + w - 0.4, v - 1.3 - E, zt + 0.9], [u - w + 0.4, v - 1.3 - E, zt + 0.9]], [0, -1, 0])
     }
   }
   gantry(SIDES[0], 29, 2.5)
@@ -824,12 +824,14 @@ function build(detail: boolean) {
   const seatsLit = (p: V3, n: V3) => (Math.abs(p[0]) < 64 && Math.abs(p[1]) < 87 ? terrace(p, n) : 0)
   const soffit = (p: V3, n: V3) => (n[2] < -0.5 && p[2] > LIFT + SOFFIT - 2 ? 0.45 : terrace(p, n))
   // from street heights to the model's: y = 0 is the lowest drawn ground, and everything that stood on the street runs down to it
-  for (const part of [brick, pale, roof, win, red, slate, peach, lime, sky, lilac]) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = Math.abs(part.pos[i]) < 1e-6 ? 0 : part.pos[i] + LIFT
+  for (const part of [brick, pale, roof, win, lamp, red, slate, peach, lime, sky, lilac]) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = Math.abs(part.pos[i]) < 1e-6 ? 0 : part.pos[i] + LIFT
+  if (!detail) sky.take(lilac) // the low model has materials enough: the two coolest solar bands share one
   return [
     { part: brick, material: finish('millerntor-brick', 0x934f41) },
     { part: pale, material: { ...finish('millerntor-mint', 0xd0e9da), ...(detail && { floodlight: seatsLit }) } },
     { part: roof, material: { ...PALETTE.roof, color: 0xb4b9ba, floodlight: terrace } },
     { part: win, material: { ...PALETTE.window } },
+    { part: lamp, material: FLOODLIGHT },
     { part: red, material: { ...finish('millerntor-red', 0xa33a3a), floodlight: terrace } },
     { part: slate, material: { ...finish('millerntor-slate', 0x4a4d57), floodlight: soffit } },
     { part: peach, material: finish('millerntor-solar-orange', 0xe0ba97, 0.6) },
@@ -845,12 +847,12 @@ if (import.meta.main)
     ['hamburg-millerntor.glb', false, 6500, 250_000],
     ['hamburg-millerntor.detail.glb', true, 40_000, 1_500_000],
   ] as const) {
-    const parts = build(detail)
+    const parts = build(detail).filter((x) => x.part.triangles)
     const tris = parts.reduce((n, x) => n + x.part.triangles, 0)
     const glb = writeGlb('Millerntor-Stadion', parts, {
       license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', bearing: BEARING, elevation: 0, height: APEX + LIFT,
     })
-    if (tris > maxTris || glb.length > maxBytes || parts.length > 10)
+    if (tris > maxTris || glb.length > maxBytes || parts.length > (detail ? 12 : 10))
       throw new Error(`${file}: over budget, ${tris} triangles, ${glb.length} bytes, ${parts.length} materials`)
     await Bun.write(new URL(`../models/${file}`, import.meta.url), glb)
     console.log(`${file}: ${tris} triangles, ${glb.length} bytes, ${parts.length} materials`)

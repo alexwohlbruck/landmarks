@@ -54,7 +54,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { Part, writeGlb, cross, sub, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 
 type P2 = [number, number]
 
@@ -167,7 +167,7 @@ const strip = (p: Part, a: (k: number) => V3, b: (k: number) => V3, k: number, s
 const out = (k: number): V3 => { const a = RING[w(k - 1)], b = RING[w(k + 1)]; return unit([b[1] - a[1], a[0] - b[0], 0]) }
 
 function build(detail: boolean) {
-  const white = new Part(), conc = new Part(), red = new Part(), grass = new Part(), glass = new Part(), dark = new Part()
+  const white = new Part(), conc = new Part(), red = new Part(), grass = new Part(), glass = new Part(), lamp = new Part(), dark = new Part()
 
   // ---- roof fabric ---------------------------------------------------------------
   const ss = detail ? [0, 1, 2, 3, 4, 5, 6].map((i) => i / 6) : [0, 0.25, 0.5, 0.75, 1], THICK = 0.22
@@ -248,7 +248,7 @@ function build(detail: boolean) {
         cable(dark, A, B, 0.08); cable(dark, B, C, 0.08)
       }
       // lamps on the gantry
-      for (const i of [0.27, 0.73]) { const c = lerp3(g(k, -2.9, -0.95), g(k + 1, -2.9, -0.95), i), o = out(k), t2: V3 = [-o[1], o[0], 0]; beam(glass, add(c, t2, -0.7), add(c, t2, 0.7), 0.35, 0.6, true) }
+      for (const i of [0.27, 0.73]) { const c = lerp3(g(k, -2.9, -0.95), g(k + 1, -2.9, -0.95), i), o = out(k), t2: V3 = [-o[1], o[0], 0]; beam(lamp, add(c, t2, -0.7), add(c, t2, 0.7), 0.35, 0.6, true) }
     }
   }
   // the second tube inside the upper ring on both long sides
@@ -270,7 +270,7 @@ function build(detail: boolean) {
     const m = detail ? 10 : 0
     for (let i = 0; i < m; i++) {
       const c = add(lerp3(A, B, (i + 0.5) / m), [n[0] * 0.55, n[1] * 0.55, 5.3])
-      beam(glass, add(c, u, -0.5), add(c, u, 0.5), 0.5, 0.9, true)
+      beam(lamp, add(c, u, -0.5), add(c, u, 0.5), 0.5, 0.9, true)
     }
   }
 
@@ -565,7 +565,7 @@ function build(detail: boolean) {
     const n = detail ? 12 : 5, p = (i: number, z: number): V3 => [x + 4.6 * Math.cos((2 * Math.PI * i) / n), y - 3 + 4.6 * Math.sin((2 * Math.PI * i) / n), z + LIFT]
     for (let i = 0; i < n; i++) dark.quad(p(i, -LIFT), p(i + 1, -LIFT), p(i + 1, 5.42), p(i, 5.42))
   }
-  return { white, conc, red, grass, glass, dark }
+  return { white, conc, red, grass, glass, lamp, dark }
 }
 
 if (import.meta.main) {
@@ -575,7 +575,7 @@ if (import.meta.main) {
     const lit = (p: V3) => (p[2] > 18 && Math.hypot(p[0] / 141, p[1] / 105.5) < 1 ? 0.5 : 0)
     const glb = writeGlb('stuttgart-stadion', [
       { part: m.white, material: { ...finish('white-membrane', 0xf0f1ef, 0.8), floodlight: lit } }, { part: m.conc, material: finish('concrete', 0xb6b3aa, 0.9) }, { part: m.red, material: finish('red-seats', 0xa62f39, 0.8) },
-      { part: m.grass, material: finish('grass', 0x74984f, 0.95) }, { part: m.glass, material: PALETTE.window }, { part: m.dark, material: finish('dark-steel', 0x5d6368, 0.7) },
+      { part: m.grass, material: finish('grass', 0x74984f, 0.95) }, { part: m.glass, material: PALETTE.window }, { part: m.lamp, material: FLOODLIGHT }, { part: m.dark, material: finish('dark-steel', 0x5d6368, 0.7) },
     ])
     writeFileSync(new URL(`../models/stuttgart-stadion${detail ? '.detail' : ''}.glb`, import.meta.url), glb)
   }

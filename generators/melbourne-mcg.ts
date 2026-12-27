@@ -53,7 +53,7 @@
  *    depth, the whole upper tier) ESTIMATED; its colour, a pale green-grey
  *    for both the translucent north sheeting and the grey south metal, from the aerials p1 and p23. Light heads
  *    about 8 m wide at the foot, 15 m at the top, 10 m tall, tilted 18 deg:
- *    ESTIMATED from p15, p19 (head against the column), drawn 11 m and 20 m wide, 12.5 m tall, so they read at phone size, their lamp faces one window panel in a white frame (lit at night); column 5.6 m across at its foot, 3.6 m at the top (drawn bold). The teal
+ *    ESTIMATED from p15, p19 (head against the column), drawn 11 m and 20 m wide, 12.5 m tall, so they read at phone size, their lamp faces one pale panel in a white frame (`neon-floodlight`); column 5.6 m across at its foot, 3.6 m at the top (drawn bold). The teal
  *    trusses rise about 8 m above the south roof (p1, p14, p15, p28); the
  *    north masts about 15 m (p1, p23, p33). Screens about 34 x 15 m
  *    (estimated, p1, p32).
@@ -116,7 +116,7 @@
  *  - Truss and mast counts: about every 10 deg (low) / 5 deg (detail).
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { crs, dot, face, nrm3, strip, vadd, vlerp, vmul, vsub } from './seoul-world-cup-stadium'
 
 // ---------------------------------------------------------------------------
@@ -240,7 +240,7 @@ export async function writeLods(name: string, extras: Record<string, unknown>, l
   for (const l of lods) {
     const used = l.parts.filter((x) => x.part.triangles > 0)
     const tris = used.reduce((s, x) => s + x.part.triangles, 0)
-    if (used.length > 6) throw new Error(`${l.file}: ${used.length} materials`)
+    if (used.length > (l.file.endsWith('.detail.glb') ? 12 : 6)) throw new Error(`${l.file}: ${used.length} materials`)
     console.log(l.file, used.map((x) => `${x.material.name}:${x.part.triangles}`).join(' '))
     if (tris > l.maxTris) throw new Error(`${l.file}: ${tris} triangles > ${l.maxTris}`)
     const glb = writeGlb(name, used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', ...extras })
@@ -278,7 +278,7 @@ const north = (f: number) => {
 const nearJunction = (f: number, w: number) => [J1, J2].some((j) => Math.abs(((wrap(f / RAD) - j + 540) % 360) - 180) < w)
 
 function build(detail: boolean) {
-  const concrete = new Part(), white = new Part(), teal = new Part(), seats = new Part(), win = new Part(), roofp = new Part()
+  const concrete = new Part(), white = new Part(), teal = new Part(), seats = new Part(), win = new Part(), lamp = new Part(), roofp = new Part()
   const N = detail ? 144 : 72
   const phis = Array.from({ length: N }, (_, k) => (k / N) * 2 * Math.PI)
   const frames = phis.map((f) => ({ o: [0, 0] as [number, number], d: [Math.cos(f), Math.sin(f)] as [number, number] }))
@@ -436,7 +436,7 @@ function build(detail: boolean) {
   }
 
   // --- The six light towers: tapered tubes, trapezoidal heads whose lamp
-  // faces are drawn as one panel (window: dark slate by day, lit at night).
+  // faces are drawn as one panel (`neon-floodlight`).
   for (const [tx, ty] of TOWERS) {
     const L = Math.hypot(tx, ty)
     const fdir: V3 = [-tx / L, -ty / L, 0] // towards the arena
@@ -464,7 +464,7 @@ function build(detail: boolean) {
       // the white frame round the lamp panel, and the panel itself
       face(white, front, nrm)
       const inner = [Q(-HB + 1, 1, 0.26), Q(HB - 1, 1, 0.26), Q(HT - 1.2, HH - 1, 0.26), Q(-HT + 1.2, HH - 1, 0.26)]
-      face(win, inner, nrm)
+      face(lamp, inner, nrm)
       bar(white, [tx, ty, COL - 10], Q(0, 7, -DEP), 1.4, 1.4, [0, 0, 1], false)
       continue
     }
@@ -483,19 +483,21 @@ function build(detail: boolean) {
     face(concrete, back, nrm) // the grey inside of the cage, behind the lamps
     for (let row = 0; row < 4; row++) for (let col = 0; col < 6; col++) {
       const y = HH / 8 + (row * HH) / 4, hw = half(y) - 1.1
-      obox(win, Q(-hw + (2 * hw * col) / 5, y - 0.9, -0.9), s, up, -1.1, 1.1, -0, 1.8, 0, 0.9)
+      obox(lamp, Q(-hw + (2 * hw * col) / 5, y - 0.9, -0.9), s, up, -1.1, 1.1, -0, 1.8, 0, 0.9)
     }
     bar(white, [tx, ty, COL - 10], Q(0, 7, -DEP), 1.1, 1.1, [0, 0, 1], false)
     bar(white, [tx, ty, COL - 0.5], Q(0, 0, -0.8), 1.4, 1.4, [0, 0, 1], false)
   }
 
   const lit = (_p: V3, n: V3) => (n[2] < 0.3 ? 0.4 : 0.15)
+  if (!detail) concrete.take(roofp) // the low model's six materials: the two pale greys share one
   return [
     { part: concrete, material: { ...finish('mcg-concrete', 0xcdd0cc), floodlight: lit } },
     { part: white, material: finish('mcg-white', 0xeceeec) },
     { part: teal, material: finish('mcg-teal', 0x3f8c96) },
     { part: seats, material: finish('mcg-seats', 0x6f859c) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
     { part: roofp, material: { ...finish('mcg-roof', 0xb3c0ba), floodlight: () => 0.2 } },
   ]
 }

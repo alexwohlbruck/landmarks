@@ -53,6 +53,7 @@ const M = {
   slate: finish('slate-blue', 0x545d69),
   yellow: finish('plaster-ochre', 0xdcb45c),
   window: PALETTE.window,
+  lantern: finish('neon-lantern', 0xf3ead2),
 }
 type K = keyof typeof M
 const G = 0.6
@@ -407,7 +408,7 @@ function build(detail: boolean) {
     }
   }
   if (detail) for (const x of [-3.75, 0, 3.75]) { // lanterns on the piers
-    box(S.timber, front, x - 0.02, x + 0.02, 0.02, 0.34, 2.42, 2.46, 'abftu'); box(S.window, front, x - 0.1, x + 0.1, 0.24, 0.44, 2.0, 2.3, 'abfk')
+    box(S.timber, front, x - 0.02, x + 0.02, 0.02, 0.34, 2.42, 2.46, 'abftu'); box(S.lantern, front, x - 0.1, x + 0.1, 0.24, 0.44, 2.0, 2.3, 'abfk')
     const f = front, tip = P(f, x, 0.34, 2.46), c = [P(f, x - 0.13, 0.21, 2.3), P(f, x + 0.13, 0.21, 2.3), P(f, x + 0.13, 0.47, 2.3), P(f, x - 0.13, 0.47, 2.3)]
     c.forEach((p, i) => { const q = c[(i + 1) % 4]; poly(S.timber, [p, q, tip], [(p[0] + q[0]) / 2 - tip[0], (p[1] + q[1]) / 2 - tip[1], 0.2]) })
   }

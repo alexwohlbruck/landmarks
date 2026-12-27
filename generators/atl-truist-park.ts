@@ -100,12 +100,12 @@
  * the Comcast building and the car parks (separate buildings).
  */
 import { Part, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, earclip, mix, mul, quad, unit } from './stadium-kit'
 import { UP, bar, chain, facade, loft, mass, ringWalls, sectionPen, strokes, v3, type Op, type Pn, type XY } from './nyc-citi-field'
 
 const F = 1 // the playing field, above y = 0; every height below is over the field
-type Mat = 'seats' | 'brick' | 'trim' | 'steel' | 'win' | 'roof'
+type Mat = 'seats' | 'brick' | 'trim' | 'steel' | 'win' | 'lamp' | 'roof'
 type P = Record<Mat, Part>
 
 // ---------------------------------------------------------------------------
@@ -295,7 +295,7 @@ function bowl(p: P, detail: boolean) {
 
 /** The canopy: a thin tray falling to a gutter 8 m from its back edge; its two ends are cut square to the roof (lidar). */
 function canopy(p: P, detail: boolean, R: Ring) {
-  const { trim, steel, win, roof } = p
+  const { trim, steel, win, lamp, roof } = p
   const st = R.st.slice(1).map((q, i, g): Sta => {
     const n: Sta = { ...q, J: q.CF, K: q.K }
     if (i === 0) { n.J = [88, 8]; n.K = [112.3, -0.3] }
@@ -315,7 +315,7 @@ function canopy(p: P, detail: boolean, R: Ring) {
   // lamp racks: two rows of lamps on a frame along the front edge
   for (const [a, b] of RACKS) {
     const s0 = Math.max(0.05, C2.s(a)), s1 = C2.s(b)
-    if (!detail) { round(C2, sect(false, go => { go(1.4, 45.9, steel); go(-0.1, 45.9, win); go(-0.1, 48.7, steel); go(1.4, 48.7, steel) }), { s0, s1, cap: steel }); continue }
+    if (!detail) { round(C2, sect(false, go => { go(1.4, 45.9, steel); go(-0.1, 45.9, lamp); go(-0.1, 48.7, steel); go(1.4, 48.7, steel) }), { s0, s1, cap: steel }); continue }
     for (const [z, t] of [[46.45, 0.25]]) round(C2, sect(true, go => { go(t + 0.5, z - 0.14, steel); go(t, z - 0.14, steel); go(t, z + 0.14, steel); go(t + 0.5, z + 0.14, steel) }), { s0, s1, cap: steel })
     const e = C2.even(0, s0, s1, 4.1)
     e.forEach((s, i) => {
@@ -323,7 +323,7 @@ function canopy(p: P, detail: boolean, R: Ring) {
       if (i % 3 === 0) { const q = Math.min(s1 - 0.01, Math.max(s0 + 0.01, s)); bar(steel, C2.at(q, 0.75, 45.8), C2.at(q, 1.2, 48.6), 0.13, 0.13, '-0'); bar(steel, C2.at(q, 3.6, 45.7), C2.at(q, 1.2, 48.3), 0.1, 0.1, '-0+0') }
       if (i === e.length - 1) return
       const m = (s + e[i + 1]) / 2
-      for (const [z, t] of [[47.05, 0.2], [48.1, 0.6]]) box(steel, C2.at(m, t, z), ax, [1.75, 0.3, 0.42], '', { key: '+1', part: win })
+      for (const [z, t] of [[47.05, 0.2], [48.1, 0.6]]) box(steel, C2.at(m, t, z), ax, [1.75, 0.3, 0.42], '', { key: '+1', part: lamp })
     })
   }
 }
@@ -619,7 +619,7 @@ function bush(p: Part, x: number, y: number, z: number, r: number) {
 
 const TOWERS: XY[] = [[-83, 70.2], [-65, 84.2], [44, 79], [62, 64]]
 function boards(p: P, detail: boolean, R: Ring) {
-  const { brick, trim, steel, win } = p, X: V3 = [1, 0, 0], Y: V3 = [0, -1, 0]
+  const { brick, trim, steel, win, lamp } = p, X: V3 = [1, 0, 0], Y: V3 = [0, -1, 0]
   // the main board over the batter's eye
   box(steel, [-6.5, 88.4, Zf(31.7)], [X, Y, UP], [19.3, 1.7, 12.5])
   box(win, [-6.5, 86.7, Zf(34.4)], [X, Y, UP], [18.6, 0.16, 9.2], '-1')
@@ -636,7 +636,7 @@ function boards(p: P, detail: boolean, R: Ring) {
   // light towers: four legs, crossed braces, lamps down the upper third
   for (const [x, y] of TOWERS) {
     const f = unit([C[0] - x, C[1] + 20 - y, 0]), u: V3 = [-f[1], f[0], 0], ax: [V3, V3, V3] = [u, f, UP], T = (a: number, b: number, z: number): V3 => add([x, y, Zf(z)], add(mul(u, a), mul(f, b)))
-    if (!detail) { box(steel, T(0, 0, 30.45), ax, [1, 1, 31.45], '-2'); box(win, T(0, 1.25, 53), ax, [1.7, 0.5, 8.6]); continue }
+    if (!detail) { box(steel, T(0, 0, 30.45), ax, [1, 1, 31.45], '-2'); box(lamp, T(0, 1.25, 53), ax, [1.7, 0.5, 8.6]); continue }
     const h = 1.25, z0 = 7, z1 = 61.4, N = 8
     for (const a of [-h, h]) for (const b of [-h, h]) bar(steel, T(a, b, -1), T(a, b, z1), 0.17, 0.17, '-0')
     for (let i = 0; i < N; i++) {
@@ -646,7 +646,7 @@ function boards(p: P, detail: boolean, R: Ring) {
     for (let r = 0; r < 7; r++) {
       const z = 45 + r * 2.5
       box(steel, T(0, 1.5, z - 0.75), ax, [2.1, 0.35, 0.1])
-      for (const a of [-1.08, 1.08]) box(steel, T(a, 1.75, z), ax, [0.95, 0.32, 0.9], '', { key: '+1', part: win })
+      for (const a of [-1.08, 1.08]) box(steel, T(a, 1.75, z), ax, [0.95, 0.32, 0.9], '', { key: '+1', part: lamp })
     }
   }
   // the second board, hung between the left-field towers
@@ -675,17 +675,19 @@ function boards(p: P, detail: boolean, R: Ring) {
 const EXTRAS = { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', bearing: 158, osm: 'relation/9051237', height: 63 }
 
 export function build(detail: boolean) {
-  const p: P = { seats: new Part(), brick: new Part(), trim: new Part(), steel: new Part(), win: new Part(), roof: new Part() }
+  const p: P = { seats: new Part(), brick: new Part(), trim: new Part(), steel: new Part(), win: new Part(), lamp: new Part(), roof: new Part() }
   const R = bowl(p, detail)
   facades(p, detail, R)
   outfield(p, detail)
   boards(p, detail, R)
+  if (!detail) p.steel.take(p.seats) // the low model's six materials: the dark green seats and the dark steel share one
   return [
     { part: p.seats, material: finish('braves-seat-green', 0x43594f) },
     { part: p.brick, material: finish('truist-brick', 0x9f685b) },
     { part: p.trim, material: PALETTE.trim },
-    { part: p.steel, material: finish('truist-steel', 0x4f565f) },
+    { part: p.steel, material: detail ? finish('truist-steel', 0x4f565f) : finish('truist-steel-and-seats', 0x4a5858) },
     { part: p.win, material: PALETTE.window },
+    { part: p.lamp, material: FLOODLIGHT },
     { part: p.roof, material: PALETTE.roof },
   ]
 }

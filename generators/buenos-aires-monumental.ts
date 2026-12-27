@@ -140,7 +140,7 @@
  * content, the small gate signs of the south wall, the stairs' handrails.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import { face, strip, beam, tube } from './seoul-world-cup-stadium'
 
@@ -372,7 +372,7 @@ function build(L: Lod) {
     { part: seats, material: finish('monumental-seats', 0x6a707a) },
     { part: red, material: finish('monumental-red', 0xc9545a) },
     { part: glazing, material: { name: 'window', color: 0x64798a, roughness: 0.35 } },
-    { part: lamps, material: { name: 'lamp', color: 0xe8e6e0, roughness: 0.5 } },
+    { part: lamps, material: FLOODLIGHT },
   ]
   return parts
 }
@@ -1010,7 +1010,7 @@ function buildDetail() {
     { part: seats, material: finish('monumental-seats', 0x6a707a) },
     { part: red, material: finish('monumental-red', 0xc9545a) },
     { part: glazing, material: { name: 'window', color: 0x64798a, roughness: 0.35 } },
-    { part: lamps, material: { name: 'lamp', color: 0xe8e6e0, roughness: 0.5 } },
+    { part: lamps, material: FLOODLIGHT },
   ] as Array<{ part: Part; material: MaterialSpec }>
 }
 const rad2 = (deg: number) => (deg * Math.PI) / 180

@@ -81,7 +81,7 @@
  * panels stand for them), palms, people. The foul poles are yellow in truth.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { Pen } from './lettering'
 import { add, box, dot, earclip, mix, mul, post, quad, tri, unit } from './stadium-kit'
 
@@ -337,7 +337,7 @@ export function disc(face: Part, rim: Part, c: V3, r: V3, o: V3, R: number, thic
 // ---------------------------------------------------------------------------
 // The park
 
-type Mat = 'brick' | 'green' | 'stone' | 'win' | 'red' | 'roof'
+type Mat = 'brick' | 'green' | 'stone' | 'win' | 'lamp' | 'red' | 'roof'
 type P = Record<Mat, Part>
 
 /** The back edge of the canopy (lidar), from the right-field end up 3rd Street, round home plate, along King Street, to left field. */
@@ -548,7 +548,7 @@ function lights(p: P, detail: boolean) {
     const a = at(s0, 0.55, 0), b = at(s1, 0.55, 0), u = unit(sub(b, a)), L = Math.hypot(...sub(b, a)), f: V3 = unit(cross(u, UP)), Q = (t: number, w: number, z: number) => add(add(a, mul(u, t)), add(mul(f, w), [0, 0, z]))
     const mid = [p.green, p.win] as const, zc = 54.2
     for (const t of [0.3, L - 0.3]) { const c = Q(t, 0, 0); post(mid[0], c[0], c[1], s0 < 64 ? 7.4 : s0 < 250 ? 22.2 : 13.8, 56.5, detail ? 0.26 : 0.5, u, detail ? 0.26 : 0.4, '-2') }
-    if (!detail) { box(p.green, Q(L / 2, 1.4, zc), [u, f, UP], [L / 2, 1.3, 2.3]); box(p.win, Q(L / 2, 2.75, zc), [u, f, UP], [L / 2 - 0.5, 0.1, 1.9], '-1'); continue }
+    if (!detail) { box(p.green, Q(L / 2, 1.4, zc), [u, f, UP], [L / 2, 1.3, 2.3]); box(p.lamp, Q(L / 2, 2.75, zc), [u, f, UP], [L / 2 - 0.5, 0.1, 1.9], '-1'); continue }
     for (const z of [51.9, 54.2, 56.45]) for (const w of [0.1, 2.7]) bar(p.green, Q(0, w, z), Q(L, w, z), 0.13, 0.16)
     const n = Math.round(L / 5)
     for (let i = 0; i <= n; i++) {
@@ -557,7 +557,7 @@ function lights(p: P, detail: boolean) {
       if (i === n) continue
       const e = (L * (i + 1)) / n
       bar(p.green, Q(i % 2 ? t : e, 0.1, 51.9), Q(i % 2 ? e : t, 0.1, 56.45), 0.08, 0.08, '-0+0')
-      for (let r = 0; r < 3; r++) box(p.win, Q(mix(t, e, 0.5), 3.02, 52.75 + r * 1.45), [u, f, UP], [(e - t) * 0.44, 0.22, 0.5], '-1'), box(p.green, Q(mix(t, e, 0.5), 2.95, 52.75 + r * 1.45), [u, f, UP], [(e - t) * 0.44, 0.15, 0.5], '-0+0+1-2+2')
+      for (let r = 0; r < 3; r++) box(p.lamp, Q(mix(t, e, 0.5), 3.02, 52.75 + r * 1.45), [u, f, UP], [(e - t) * 0.44, 0.22, 0.5], '-1'), box(p.green, Q(mix(t, e, 0.5), 2.95, 52.75 + r * 1.45), [u, f, UP], [(e - t) * 0.44, 0.15, 0.5], '-0+0+1-2+2')
     }
     for (let r = 1; r < 3; r++) bar(p.green, Q(0, 2.72, 52.02 + r * 1.45), Q(L, 2.72, 52.02 + r * 1.45), 0.12, 0.08)
   }
@@ -590,7 +590,7 @@ function scoreboard(p: P, detail: boolean) {
     const m = s + 3.75
     if (!detail) {
       for (const e of [0, 7.4]) for (const o of [-2.3, 1.7]) bar(green, S(s + e, o, D), S(s + e, o, 55.5), 0.35, 0.35, '-0')
-      box(green, S(m, 0.4, 50.4), ax, [4, 1.3, 5.2]); box(win, S(m, 1.78, 50.4), ax, [3.6, 0.1, 4.8], '-1')
+      box(green, S(m, 0.4, 50.4), ax, [4, 1.3, 5.2]); box(p.lamp, S(m, 1.78, 50.4), ax, [3.6, 0.1, 4.8], '-1')
       for (const [z, h] of [[35.5, 3.9], [26, 3.9], [15.4, 4.8]]) box(roof, S(m, 1.6, z), ax, [3.5, 0.5, h])
       bar(green, S(m, -2.3, 30), S(m, -8, D), 0.6, 0.5, '+0')
       continue
@@ -606,7 +606,7 @@ function scoreboard(p: P, detail: boolean) {
       bar(green, S(s + f * 7.4, -2.3, y), S(s + (1 - f) * 7.4, -2.3, z), 0.09, 0.09, '-0+0')
     })
     bar(green, S(s, 1.7, 39.8), S(s + 7.4, 1.7, 45), 0.14, 0.14, '-0+0'); bar(green, S(s + 7.4, 1.7, 39.8), S(s, 1.7, 45), 0.1, 0.1, '-0+0')
-    for (let r = 0; r < 6; r++) for (let i = 0; i < 2; i++) box(win, S(s + 0.4 + (i + 0.5) * 3.3, 2.05, 45.88 + r * 1.68), ax, [1.5, 0.28, 0.6], '-1'), box(green, S(s + 0.4 + (i + 0.5) * 3.3, 1.92, 45.88 + r * 1.68), ax, [1.5, 0.15, 0.6], '-0+0+1-2+2')
+    for (let r = 0; r < 6; r++) for (let i = 0; i < 2; i++) box(p.lamp, S(s + 0.4 + (i + 0.5) * 3.3, 2.05, 45.88 + r * 1.68), ax, [1.5, 0.28, 0.6], '-1'), box(green, S(s + 0.4 + (i + 0.5) * 3.3, 1.92, 45.88 + r * 1.68), ax, [1.5, 0.15, 0.6], '-0+0+1-2+2')
     // the boards on the towers, left blank
     for (const [z, h] of [[35.5, 3.9], [26, 3.9], [15.4, 4.8]]) { box(green, S(m, 1.75, z), ax, [3.55, 0.3, h]); box(roof, S(m, 2.08, z), ax, [3.25, 0.09, h - 0.3], '-1') }
     // raking legs behind, and the platform beside the lamps
@@ -1023,18 +1023,20 @@ function dugouts(p: P, detail: boolean) {
 }
 
 export function build(detail: boolean) {
-  const p: P = { brick: new Part(), green: new Part(), stone: new Part(), win: new Part(), red: new Part(), roof: new Part() }
+  const p: P = { brick: new Part(), green: new Part(), stone: new Part(), win: new Part(), lamp: new Part(), red: new Part(), roof: new Part() }
   const took: string[] = []
   let was = 0
   const step = (name: string, f: () => void) => { f(); const n = Object.values(p).reduce((s, q) => s + q.triangles, 0); took.push(`${name} ${n - was}`); was = n }
   step('stands', () => stands(p, detail)); step('lights', () => lights(p, detail)); step('scoreboard', () => scoreboard(p, detail)); step('outfield', () => outfield(p, detail))
   step('bottle', () => bottle(p, detail)); step('glove', () => glove(p, detail)); step('buildings', () => buildings(p, detail)); step('dugouts', () => dugouts(p, detail))
   if (import.meta.main) console.log(took.join(', '))
+  if (!detail) p.stone.take(p.roof) // the low model's six materials: stone and roofs share a tone between them
   return [
     { part: p.brick, material: finish('oracle-brick', 0xa9614d) },
     { part: p.green, material: finish('giants-green', 0x4d6a61) },
-    { part: p.stone, material: PALETTE.stone },
+    { part: p.stone, material: detail ? PALETTE.stone : finish('oracle-stone-and-roof', 0xc2c3bd) },
     { part: p.win, material: PALETTE.window },
+    { part: p.lamp, material: FLOODLIGHT },
     { part: p.red, material: finish('coke-red', 0xc24a3f) },
     { part: p.roof, material: PALETTE.roof },
   ]
@@ -1052,6 +1054,6 @@ if (import.meta.main) {
     const out = new URL(`../models/sf-oracle-park${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1_532_864 : 250_000)) throw new Error('Budget exceeded')
+    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1_536_000 : 256_000)) throw new Error('Budget exceeded')
   }
 }

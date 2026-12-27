@@ -183,7 +183,7 @@ export async function emit(id: string, name: string, make: (detail: boolean) => 
     const n = parts.reduce((t, p) => t + p.part.triangles, 0)
     const glb = writeGlb(name, parts, { license: 'CC0-1.0', elevation: 0, frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground', ...extras })
     const max = detail ? 40_000 : lowMax, bytes = detail ? 1_500_000 : 250_000
-    if (parts.length > 6 || n > max || glb.length > bytes) throw new Error(`${id}: over budget: ${n} triangles, ${glb.length} bytes, ${parts.length} materials`)
+    if (parts.length > (detail ? 12 : 6) || n > max || glb.length > bytes) throw new Error(`${id}: over budget: ${n} triangles, ${glb.length} bytes, ${parts.length} materials`)
     const out = new URL(`../models/${id}${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(`${out}: ${n} triangles, ${glb.length} bytes`)

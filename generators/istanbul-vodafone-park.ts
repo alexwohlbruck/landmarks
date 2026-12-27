@@ -119,7 +119,7 @@
  * height.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { strokes, type Pt } from './lettering'
 
 type XY = [number, number]
@@ -483,7 +483,7 @@ function crest(black: Part, white: Part, red: Part, place: Place, fine: boolean,
 }
 
 export function buildDetail() {
-  const stone = new Part(), win = new Part(), black = new Part(), white = new Part(), amber = new Part(), red = new Part()
+  const stone = new Part(), win = new Part(), lamp = new Part(), black = new Part(), white = new Part(), amber = new Part(), red = new Part()
   const UP: V3 = [0, 0, 1], DOWN: V3 = [0, 0, -1]
   const neg = (v: V3): V3 => [-v[0], -v[1], -v[2]]
   const N = 72, out = resample(ccw(OUTER), N), inn72 = resample(ccw(INNER), N)
@@ -782,7 +782,7 @@ export function buildDetail() {
         const c = add(add([c0[0], c0[1], CZ + 0.85], u, f * l), n, -0.35)
         solid(black, c, u, n, UP, 1.7, 0.22, 0.42)
         const g = add(c, n, -0.29), q = (a: number, b: number) => add(add(g, u, a * 1.6), UP, b * 0.24)
-        face(win, [q(-1, -1), q(1, -1), q(1, 1), q(-1, 1)], neg(n))
+        face(lamp, [q(-1, -1), q(1, -1), q(1, 1), q(-1, 1)], neg(n))
       }
     }
   }
@@ -845,6 +845,7 @@ export function buildDetail() {
   return toField([
     { part: stone, material: { ...finish('travertine', 0xebdfcd), floodlight: lit } },
     { part: win, material: { ...PALETTE.window, color: 0x4d5c69 } },
+    { part: lamp, material: FLOODLIGHT },
     { part: white, material: finish('white-seats', 0xf1efea) },
     { part: black, material: finish('charcoal', 0x4a4f57) },
     { part: amber, material: finish('aisle-amber', 0xd9a04a) },

@@ -61,7 +61,7 @@
  */
 import { Pen, strokes } from './lettering'
 import { Part, cross, sub, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 
 type XY = [number, number]
 const DEG = Math.PI / 180
@@ -276,7 +276,7 @@ const PLAIN = 0.66 // the rim's last stretch beside the peristyle is a plain wal
 const PYLON: XY[] = [[132.9, 55.4], [127.1, 50.6], [132.3, 44.2], [138.3, 48.9]]
 
 export function build(detail: boolean) {
-  const pale = new Part(), white = new Part(), red = new Part(), gold = new Part(), glass = new Part(), dark = new Part()
+  const pale = new Part(), white = new Part(), red = new Part(), gold = new Part(), glass = new Part(), lamp = new Part(), dark = new Part()
   const loops = ring(0, LOOP, detail ? 13 : 22, detail ? (q) => q.w > 0 : (q) => q.w > 0 && (q.major || q.w > 1), CR).slice(0, -1)
   const arcs = ring(0, END, detail ? 13 : 22, detail ? (q) => q.w > 0 && q.w < 1 : (q) => q.major, CR)
 
@@ -525,12 +525,12 @@ export function build(detail: boolean) {
     for (let k = 0; k + 1 < e.length; k++) { const a = on(CA, e[k], true), b = on(CA, e[k + 1], true); wall(pale, a, b, -0.4, 0, 13.9) }
   }
 
-  peristyle(detail, { pale, white, red, gold, glass, dark })
+  peristyle(detail, { pale, white, red, gold, glass, lamp, dark })
   // the south edge of the lower tier, along its own corners
   const edge = arcs.map((n) => on(CA, n, false)).filter((p) => p[1] < 0)
   const front = (x: number) => { for (let i = 0; i + 1 < edge.length; i++) { const [a, b] = [edge[i], edge[i + 1]]; if ((a[0] - x) * (b[0] - x) <= 0 && a[1] < -40 && a[0] !== b[0]) return mix(a[1], b[1], (x - a[0]) / (b[0] - a[0])) } return -73 }
-  tower(detail, front, { pale, white, red, gold, glass, dark })
-  boards(detail, { pale, white, red, gold, glass, dark })
+  tower(detail, front, { pale, white, red, gold, glass, lamp, dark })
+  boards(detail, { pale, white, red, gold, glass, lamp, dark })
 
   // Flagpoles round the rim, and the light masts behind it (lidar).
   if (detail) for (let k = 0; k + 1 < upper.length; k++) {
@@ -549,17 +549,17 @@ export function build(detail: boolean) {
     shaft(pale, [x, y], 0.75, 0, 0.45, z - 0.3, detail ? 10 : 6)
     prism(dark, [q(-w / 2, 0.45), q(w / 2, 0.45), q(w / 2, 0.95), q(-w / 2, 0.95)], z - h, z, dark, true)
     const rows = detail ? (h > 3 ? 5 : 2) : 0
-    for (let i = 0; i < rows; i++) for (let j = 0; j < 6; j++) { const a = -w / 2 + ((j + 0.5) * w) / 6, zz = z - ((i + 0.5) * h) / rows; face(glass, [at(q(a - 0.38, 1.04), zz - 0.36), at(q(a + 0.38, 1.04), zz - 0.36), at(q(a + 0.38, 1.04), zz + 0.36), at(q(a - 0.38, 1.04), zz + 0.36)], [n[0], n[1], 0]) }
+    for (let i = 0; i < rows; i++) for (let j = 0; j < 6; j++) { const a = -w / 2 + ((j + 0.5) * w) / 6, zz = z - ((i + 0.5) * h) / rows; face(lamp, [at(q(a - 0.38, 1.04), zz - 0.36), at(q(a + 0.38, 1.04), zz - 0.36), at(q(a + 0.38, 1.04), zz + 0.36), at(q(a - 0.38, 1.04), zz + 0.36)], [n[0], n[1], 0]) }
   }
 
-  const all = { pale, white, red, gold, glass, dark }
+  const all = { pale, white, red, gold, glass, lamp, dark }
   for (const p of Object.values(all)) { // corners that should be one are written once
     p.pos = p.pos.map((v) => Math.round(v * 1000) / 1000 + 0)
     p.nrm = p.nrm.map((v) => Math.round(v * 1000) / 1000 + 0)
   }
   return all
 }
-type Parts = Record<'pale' | 'white' | 'red' | 'gold' | 'glass' | 'dark', Part>
+type Parts = Record<'pale' | 'white' | 'red' | 'gold' | 'glass' | 'lamp' | 'dark', Part>
 
 /** "SC" interlocked and "FIGHT ON!" on the tunnel's north wall, read on the drone photo. */
 function tunnelLetters(p: Part) {
@@ -739,7 +739,7 @@ function peristyle(detail: boolean, { pale, white, red, gold, glass, dark }: Par
 
 // ---------------------------------------------------------------------------
 // The suite and press tower.
-function tower(detail: boolean, front: (x: number) => number, { pale, white, red, glass, dark }: Parts) {
+function tower(detail: boolean, front: (x: number) => number, { pale, white, red, glass, lamp, dark }: Parts) {
   const back = (x: number): XY => { let best: XY = [x, -114], d = 1e9; for (let u = END - 22; u <= END; u += 0.05) { const p = CR(u); if (Math.abs(p[0] - x) < d && p[1] < 0) { d = Math.abs(p[0] - x); best = p } } return [x, best[1] - 0.35] }
   const B = BACK_X.map(back), N = UPPER.length
   const pick = detail ? UPPER.map((_, i) => i) : [0, 3, 5, 8, 10, 12, 14, 16]
@@ -861,7 +861,7 @@ function tower(detail: boolean, front: (x: number) => number, { pale, white, red
       shaft(pale, P(0, 6.2), 0.22, 40.1, 0.22, 44, 6, false)
       if (UPPER[i][0] < -34 || UPPER[i][0] > 19) for (const x of [0.05, 0.38, 0.71]) { // flood lamps along the canopy's edge
         prism(dark, [P(x, 1.5), P(x + 0.24, 1.5), P(x + 0.24, 1.95), P(x, 1.95)], 44.25, 45.9)
-        face(glass, [at(P(x + 0.02, 1.42), 44.45), at(P(x + 0.22, 1.42), 44.45), at(P(x + 0.22, 1.42), 45.7), at(P(x + 0.02, 1.42), 45.7)], [0, 1, 0])
+        face(lamp, [at(P(x + 0.02, 1.42), 44.45), at(P(x + 0.22, 1.42), 44.45), at(P(x + 0.22, 1.42), 45.7), at(P(x + 0.02, 1.42), 45.7)], [0, 1, 0])
       }
     }
     for (const [h, z] of [[houses[0], 46.3], [houses[1], 44], [houses[2], 46.3]] as [number[], number][]) {
@@ -929,6 +929,7 @@ export function materials(p: Parts): { part: Part; material: MaterialSpec }[] {
     { part: p.red, material: finish('coliseum-cardinal', 0xa8434a) },
     { part: p.gold, material: finish('coliseum-gold', 0xe0b85a) },
     { part: p.glass, material: PALETTE.window },
+    { part: p.lamp, material: FLOODLIGHT },
     { part: p.dark, material: finish('coliseum-bronze', 0x4a544f) },
   ]
 }

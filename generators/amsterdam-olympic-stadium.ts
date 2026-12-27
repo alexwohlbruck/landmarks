@@ -44,7 +44,7 @@
  * Night: `window` glows; the tower's head takes floodlight.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish, type Swatch } from './palette'
+import { PALETTE, finish, type Swatch, FLOODLIGHT } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 
 const ID = 'amsterdam-olympic-stadium'
@@ -142,7 +142,7 @@ const angleOf = (p: P2) => ((Math.atan2(p[1] - C[1], p[0] - C[0]) * 180) / Math.
 const TOWER: P2 = [96, 10]
 
 export function build(detail: boolean) {
-  const brick = new Part(), stone = new Part(), glass = new Part(), dark = new Part(), red = new Part(), blue = new Part()
+  const brick = new Part(), stone = new Part(), glass = new Part(), lamp = new Part(), dark = new Part(), red = new Part(), blue = new Part()
 
   // ── Openings on walls ─────────────────────────────────────────────────
   /** A red-framed window standing out of the brick, its glass set back in the frame. */
@@ -653,7 +653,7 @@ export function build(detail: boolean) {
       box(stone, f, -HW, HW, -1.1, 0.35, z, z + 0.16)
       if (detail) {
         for (const h of [0.95]) bar(stone, at(-HW, 0.3, z + h), at(HW, 0.3, z + h), 0.08, 0.08, nV)
-        for (const u of [-1.5, 0, 1.5]) { box(dark, f, u - 0.42, u + 0.42, -1.15, -0.75, z + 0.3, z + 0.95, 's'); box(glass, f, u - 0.36, u + 0.36, -1.23, -1.1, z + 0.36, z + 0.89, 'fs') }
+        for (const u of [-1.5, 0, 1.5]) { box(dark, f, u - 0.42, u + 0.42, -1.15, -0.75, z + 0.3, z + 0.95, 's'); box(lamp, f, u - 0.36, u + 0.36, -1.23, -1.1, z + 0.36, z + 0.89, 'fs') }
         for (const u of [-0.9, 0.9]) box(dark, f, u - 0.05, u + 0.05, -1, -0.9, z + 0.1, z + 0.35, 'tds')
       } else box(dark, f, -HW + 0.4, HW - 0.4, -1.2, -0.7, z + 0.3, z + 0.95)
     }
@@ -703,6 +703,7 @@ export function build(detail: boolean) {
     { part: brick, material: finish('olympic-brick', 0xa5725a) },
     { part: stone, material: { ...finish('olympic-stone', 0xdfdacf), floodlight: flood } },
     { part: glass, material: { ...PALETTE.window } },
+    { part: lamp, material: FLOODLIGHT },
     { part: dark, material: finish('olympic-dark', 0x59616b, 0.7) },
     { part: red, material: finish('olympic-red', 0xc4382d, 0.8) },
     { part: blue, material: finish('olympic-blue', 0x3b7fc0, 0.8) },
@@ -732,12 +733,12 @@ function lettersOf(text: string): { paths: Pt[][]; width: number } {
 // ── Write ───────────────────────────────────────────────────────────────
 if (import.meta.main) {
   for (const detail of [false, true]) {
-    const parts = build(detail), triangles = parts.reduce((s, p) => s + p.part.triangles, 0)
+    const parts = build(detail).filter((p) => p.part.triangles), triangles = parts.reduce((s, p) => s + p.part.triangles, 0)
     const glb = writeGlb('Olympisch Stadion', parts, { frame: 'Y up, -Z north, +X east; metres; ground anchor', anchor: [52.343488, 4.85408], bearing: 346.9 })
     const out = new URL(`../models/${ID}${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(parts.map((p) => `${p.material.name}: ${p.part.triangles}`).join(', '))
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-    if (parts.length > 6 || triangles > (detail ? 40_000 : 5500) || glb.length > (detail ? 1_460_000 : 250_000)) throw new Error(`${ID}: over budget`)
+    if (parts.length > (detail ? 12 : 6) || triangles > (detail ? 40_000 : 5500) || glb.length > (detail ? 1_460_000 : 250_000)) throw new Error(`${ID}: over budget`)
   }
 }

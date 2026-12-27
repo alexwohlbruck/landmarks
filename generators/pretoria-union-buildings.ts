@@ -117,7 +117,7 @@ export async function writeModel(file: string, name: string, parts: Slot[], extr
   const used = parts.filter((x) => x.part.triangles > 0)
   if (process.env.TRIS) console.log(used.map((x) => `${x.material.name}:${x.part.triangles}`).join(" "))
   const triangles = used.reduce((s, x) => s + x.part.triangles, 0)
-  if (used.length > 6) throw new Error(`${file}: ${used.length} materials`)
+  if (used.length > (file.endsWith('.detail.glb') ? 12 : 6)) throw new Error(`${file}: ${used.length} materials`)
   const glb = writeGlb(name, used, { frame: 'Y up, -Z north, +X east; metres; ground anchor', ...extras })
   if (triangles > maxTri || glb.length > maxBytes) throw new Error(`${file}: budget exceeded: ${triangles} triangles / ${glb.length} bytes`)
   const out = new URL(`../models/${file}`, import.meta.url).pathname

@@ -62,7 +62,7 @@
 import clipping, { type MultiPolygon } from 'polygon-clipping'
 import { ShapeUtils, Vector2 } from 'three'
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { block, endWall, mast, panel, prism, quad, railing, rake, wall, writeLod, type Pair, type XY } from './clt-stadium-kit'
 
 // The concourse: level round the bowl, easing down to the ground at the
@@ -186,7 +186,7 @@ function kerb(part: Part, poly: XY[], w: number, h: number) {
 }
 
 async function build(D: boolean) {
-  const white = new Part(), conc = new Part(), navy = new Part(), stone = new Part(), dark = new Part(), win = new Part()
+  const white = new Part(), conc = new Part(), navy = new Part(), stone = new Part(), dark = new Part(), win = new Part(), lamp = new Part()
   const walk = new Part(), lawn = new Part(), casing = new Part()
   const N = PAIRS.length
   // ---- the U: navy sides, bare aluminium round the south end, chairbacks at midfield
@@ -265,8 +265,9 @@ async function build(D: boolean) {
   for (const x of [-5, 7]) block(dark, x - 0.5, 75.5, x + 0.5, 76.4, 0, 4.4)
 
   // ---- masts
-  for (const [x, y] of [[62.3, 38.5], [61.6, -46], [55, -76], [-61.5, 40.5], [-61.5, -46], [-52, -79]] as XY[]) mast(conc, win, [x, y], [0, y * 0.4], 5, deck([x, y]) + 30, D)
+  for (const [x, y] of [[62.3, 38.5], [61.6, -46], [55, -76], [-61.5, 40.5], [-61.5, -46], [-52, -79]] as XY[]) mast(conc, lamp, [x, y], [0, y * 0.4], 5, deck([x, y]) + 30, D)
 
+  if (!D) navy.take(dark) // the low model's six materials: the board's dark frame shares the navy
   await writeLod('clt-memorial-stadium', 'American Legion Memorial Stadium', [
     { part: white, material: finish('memorial-white', 0xf5f2ec) },
     { part: conc, material: finish('memorial-concrete', 0xc9c9c4) },
@@ -274,6 +275,7 @@ async function build(D: boolean) {
     { part: stone, material: finish('memorial-fieldstone', 0xb9a58b) },
     { part: dark, material: finish('memorial-black', 0x4a4f57) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
     { part: walk, material: finish('path', 0xe8e4dc) },
     { part: lawn, material: finish('grass', 0x95a273) },
     { part: casing, material: finish('path-casing', 0xb9b6ae) },

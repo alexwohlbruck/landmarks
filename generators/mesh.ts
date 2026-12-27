@@ -74,6 +74,14 @@ export class Part {
     })
   }
 
+  /** Move all of another part's triangles into this one, for two finishes that share one material in a low model. */
+  take(other: Part) {
+    for (const k of ['pos', 'nrm', 'uv'] as const) {
+      for (const v of other[k]) this[k].push(v)
+      other[k] = []
+    }
+  }
+
   /** Counter-clockwise as seen from the side the face points to. */
   quad(a: V3, b: V3, c: V3, d: V3, uv = [[0, 0], [1, 0], [1, 1], [0, 1]]) {
     this.tri(a, b, c, uv[0], uv[1], uv[2])

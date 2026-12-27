@@ -67,7 +67,7 @@
  */
 
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box as cuboid, mix, quad as face } from './stadium-kit'
 import { UP, bar, chain, facade, insetRing, mass, strokes, v3, type Op } from './nyc-citi-field'
 import { Ring, arc, lerp2, round, sect, word, type Go } from './atl-truist-park'
@@ -253,7 +253,7 @@ export function loftSections(C: XY, angles: number[], sections: SectionPt[][], c
 // Nationals Park. Plan: stations round the bowl, angles clockwise from centre
 // field about C; radii in metres from raw lidar points.
 
-type Mat = 'seats' | 'stone' | 'trim' | 'roof' | 'win' | 'red'
+type Mat = 'seats' | 'stone' | 'trim' | 'roof' | 'win' | 'lamp' | 'red'
 type P = Record<Mat, Part>
 type Rows = (t0: number, z0: number, t1: number, z1: number, n: number, seat: Part) => void
 
@@ -358,10 +358,10 @@ function canopy(p: P, detail: boolean, R: Ring<Sta>, [s0, s1]: [number, number],
   for (const a of racks) {
     const s = Math.min(s1, R.s(a)), w = R.inw(s), d = unit(sub(R.at(Math.min(s1, s + 0.05), 10, 0), R.at(Math.max(s0, s - 0.05), 10, 0))), n: V3 = dot([d[1], -d[0], 0], w) > 0 ? [d[1], -d[0], 0] : [-d[1], d[0], 0]
     const c = R.at(s, 9.7, 0), T = (x: number, y: number, zz: number): V3 => [c[0] + d[0] * x + n[0] * y, c[1] + d[1] * x + n[1] * y, z + zz], ax: [V3, V3, V3] = [d, n, UP]
-    if (!detail) { cuboid(trim, T(0, 0.4, 1.5), ax, [4.4, 0.4, 1.5], '', { key: '+1', part: win }); continue }
+    if (!detail) { cuboid(trim, T(0, 0.4, 1.5), ax, [4.4, 0.4, 1.5], '', { key: '+1', part: p.lamp }); continue }
     for (const x of [-4.4, 4.4]) { bar(trim, T(x, -2.6, -0.4), T(x, 0.6, 2.9), 0.14, 0.18); bar(trim, T(x, -0.1, -0.7), T(x, 0.6, 2.9), 0.12, 0.14) }
     for (const [y, zz] of [[0.65, 2.85], [-0.05, 0]]) bar(trim, T(-4.5, y, zz), T(4.5, y, zz), 0.13, 0.15)
-    for (const [y, zz] of [[0.2, 0.65], [0.45, 1.45], [0.7, 2.25]]) for (const x of [-2.95, 0, 2.95]) cuboid(trim, T(x, y, zz), ax, [1.3, 0.28, 0.3], '', { key: '+1', part: win })
+    for (const [y, zz] of [[0.2, 0.65], [0.45, 1.45], [0.7, 2.25]]) for (const x of [-2.95, 0, 2.95]) cuboid(trim, T(x, y, zz), ax, [1.3, 0.28, 0.3], '', { key: '+1', part: p.lamp })
   }
 }
 /** +1 when u points towards higher stations. */
@@ -577,12 +577,12 @@ function outfield(p: P, detail: boolean) {
 }
 /** A bank of lamps on a frame: rows of boxes between two rails; `at` is centred, d towards the field. */
 function lampBoard(p: P, detail: boolean, at: At, half: number, z0: number, z1: number) {
-  const { trim, win } = p, ax: [V3, V3, V3] = [unit(sub(at(1, 0, 0), at(0, 0, 0))), unit(sub(at(0, 0, 1), at(0, 0, 0))), UP]
-  if (!detail) { cuboid(trim, at(0, (z0 + z1) / 2, 0.75), ax, [half, 0.35, (z1 - z0) / 2], '', { key: '+1', part: win }); return }
+  const { trim, lamp } = p, ax: [V3, V3, V3] = [unit(sub(at(1, 0, 0), at(0, 0, 0))), unit(sub(at(0, 0, 1), at(0, 0, 0))), UP]
+  if (!detail) { cuboid(trim, at(0, (z0 + z1) / 2, 0.75), ax, [half, 0.35, (z1 - z0) / 2], '', { key: '+1', part: lamp }); return }
   for (const z of [z0, z1]) cuboid(trim, at(0, z, 0.35), ax, [half, 0.2, 0.2])
   for (const u of [-half + 0.2, half - 0.2]) cuboid(trim, at(u, (z0 + z1) / 2, 0.35), ax, [0.2, 0.2, (z1 - z0) / 2], '-2+2')
   const rows = Math.round((z1 - z0) / 1.45), cols = Math.round(half / 1.6)
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cuboid(trim, at(((c + 0.5) / cols - 0.5) * (2 * half - 1.2), z0 + ((r + 0.5) / rows) * (z1 - z0), 0.8), ax, [(half - 0.6) / cols - 0.18, 0.3, 0.42], '', { key: '+1', part: win })
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cuboid(trim, at(((c + 0.5) / cols - 0.5) * (2 * half - 1.2), z0 + ((r + 0.5) / rows) * (z1 - z0), 0.8), ax, [(half - 0.6) / cols - 0.18, 0.3, 0.42], '', { key: '+1', part: lamp })
 }
 
 /** The narrow block letters on the scoreboard, one unit wide and high. */
@@ -634,17 +634,19 @@ function star(p: Part, at: At, r: number, depth: number) {
 const EXTRAS = { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', bearing: 30, osm: 'relation/1066168', height: 48 }
 
 function build(detail: boolean) {
-  const p: P = { seats: new Part(), stone: new Part(), trim: new Part(), roof: new Part(), win: new Part(), red: new Part() }
+  const p: P = { seats: new Part(), stone: new Part(), trim: new Part(), roof: new Part(), win: new Part(), lamp: new Part(), red: new Part() }
   const { E, W } = bowl(p, detail)
   buildings(p, detail, E, W)
   outfield(p, detail)
   board(p, detail)
+  if (!detail) p.stone.take(p.trim) // the low model's six materials: the two pale tones share one
   return [
     { part: p.seats, material: finish('nationals-navy', 0x4c5b7d) },
     { part: p.stone, material: PALETTE.stone },
     { part: p.trim, material: PALETTE.trim },
     { part: p.roof, material: PALETTE.roof },
     { part: p.win, material: PALETTE.window },
+    { part: p.lamp, material: FLOODLIGHT },
     { part: p.red, material: finish('nationals-red', 0xb4544f) },
   ]
 }

@@ -64,7 +64,7 @@
  *  building in the photos of 2022 and later.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 
 const ID = 'istanbul-ataturk-olympic-stadium', ANCHOR: [number, number] = [41.074474, 28.765662], BEARING = 0
 /** The pitch runs 14.4 degrees east of north. Everything below is built in (u, v): u across it, v along it, then turned. */
@@ -222,7 +222,7 @@ const wOutU = curve([[0, -146.2], [26, -143.6], [50, -137.3], [62, -132.5], [73,
 const wOutZ = curve([[0, 54.7], [60, 54.9], [95, 55.1], [113, 54], [128, 52.2], [139.5, 51]])
 
 export function build(D: boolean) {
-  const conc = new Part(), seat = new Part(), white = new Part(), roof = new Part(), win = new Part(), dark = new Part()
+  const conc = new Part(), seat = new Part(), white = new Part(), roof = new Part(), win = new Part(), lamp = new Part(), dark = new Part()
 
   // --- The lower tier, a closed ring let into the ground, and the terrace round it.
   const nf = D ? 96 : 48, n1 = D ? 15 : 4
@@ -481,11 +481,11 @@ export function build(D: boolean) {
     // Floodlights: rows along both roof edges.
     for (let i = 0; i < 40; i++) {
       const s = -0.8 + (1.6 * (i + 0.5)) / 40, e = ER(s), g = ER(s + 0.01), t = unit(sub(g.p, e.p)), tt = Math.hypot(t[0], t[1])
-      box(win, [e.p[0] + 0.9, e.p[1]], [t[0] / tt, t[1] / tt], 0.8, 0.35, e.p[2] - 0.2, e.p[2] + 0.75)
+      box(lamp, [e.p[0] + 0.9, e.p[1]], [t[0] / tt, t[1] / tt], 0.8, 0.35, e.p[2] - 0.2, e.p[2] + 0.75)
     }
     for (const [a, b] of [[-88, -62], [-24, 24], [62, 88]]) for (let v = a; v < b; v += 3.2) {
       const U = (x: number) => wInU(x) + 0.15 * (wOutU(x) - wInU(x)), du = (U(v + 1) - U(v - 1)) / 2, l = Math.hypot(du, 1), z = wBelly(U(v), v)
-      box(win, [U(v), v], [du / l, 1 / l], 1.25, 0.45, z - 0.9, z + 0.6)
+      box(lamp, [U(v), v], [du / l, 1 / l], 1.25, 0.45, z - 0.9, z + 0.6)
     }
     // Joints of the undersides, one to a bay, as low ribs.
     for (const v of ePier) for (const g of [-1, 1]) {
@@ -515,6 +515,7 @@ export function build(D: boolean) {
     { part: white, material: finish('white-steel', 0xf0f0ec) },
     { part: roof, material: finish('roof-grey', 0xb4bbc1) },
     { part: win, material: { name: 'window', color: 0x46535f, roughness: 0.4 } },
+    { part: lamp, material: FLOODLIGHT },
     { part: dark, material: finish('screens', 0x3a4358) },
   ] as { part: Part; material: MaterialSpec }[]
 }

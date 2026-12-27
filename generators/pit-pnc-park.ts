@@ -79,14 +79,14 @@
  * railings, netting, flags, adverts, people.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { finish, windowVariant } from './palette'
+import { finish, windowVariant, FLOODLIGHT } from './palette'
 import { Pen, strokes } from './lettering'
 import { add, box, dot, earclip, mix, mul, post, quad, tri, unit, word as caps } from './la-dodger-stadium'
 
 type XY = [number, number]
 const UP: V3 = [0, 0, 1]
 const v3 = (p: XY, z: number): V3 => [p[0], p[1], z]
-type Mat = 'seats' | 'steel' | 'lime' | 'grey' | 'green' | 'glass'
+type Mat = 'seats' | 'steel' | 'lime' | 'grey' | 'green' | 'glass' | 'lamp'
 type P = Record<Mat, Part>
 
 /** A straight bar between two points, closed; `side` is its width, `r` half sizes. */
@@ -566,12 +566,12 @@ function lightTower(p: P, c: XY, top: number, detail: boolean, half = 3.75) {
     bar(p.steel, Q(a, w, z), Q(b, x, z), detail ? 0.12 : 0.25, detail ? 0.12 : 0.25, '-0+0')
     if (detail && z + step < top - 8) bar(p.steel, k % 2 ? Q(a, w, z) : Q(b, x, z), k % 2 ? Q(b, x, z + step) : Q(a, w, z + step), 0.11, 0.11, '-0+0')
   })
-  if (!detail) { box(p.steel, Q(0, 1.2, top - 5.4), [t, g, UP], [half, 1.2, 5.4]); box(p.glass, Q(0, 2.42, top - 5.4), [t, g, UP], [half - 0.5, 0.08, 4.9]); return }
+  if (!detail) { box(p.steel, Q(0, 1.2, top - 5.4), [t, g, UP], [half, 1.2, 5.4]); box(p.lamp, Q(0, 2.42, top - 5.4), [t, g, UP], [half - 0.5, 0.08, 4.9]); return }
   for (const a of [-half, 0, half]) { const q = Q(a, 2, 0); post(p.steel, q[0], q[1], top - 11, top, 0.16, t, 0.16, '') }
   for (let r = 0; r < 5; r++) {
     const z = top - 10.2 + r * 2.15
     box(p.steel, Q(0, 2, z), [t, g, UP], [half, 0.22, 0.12])
-    for (let i = 0; i < 3; i++) box(p.glass, Q(((i + 0.5) / 3 - 0.5) * 2 * half * 0.97, 2.5, z + 0.7), [t, g, UP], [half / 3 - 0.14, 0.34, 0.62])
+    for (let i = 0; i < 3; i++) box(p.lamp, Q(((i + 0.5) / 3 - 0.5) * 2 * half * 0.97, 2.5, z + 0.7), [t, g, UP], [half / 3 - 0.14, 0.34, 0.62])
   }
 }
 
@@ -722,7 +722,7 @@ function dugouts(p: P, detail: boolean) {
 }
 
 export function build(detail: boolean) {
-  const parts: P = { seats: new Part(), steel: new Part(), lime: new Part(), grey: new Part(), green: new Part(), glass: new Part() }
+  const parts: P = { seats: new Part(), steel: new Part(), lime: new Part(), grey: new Part(), green: new Part(), glass: new Part(), lamp: new Part() }
   grandstand(parts, detail)
   if (detail) champions(parts)
   base(parts, detail)
@@ -732,6 +732,7 @@ export function build(detail: boolean) {
   for (const c of [[-76, -36], [-60.8, -72], [-25.4, -115], [-20.6, 76], [18.8, 85.2]] as XY[]) lightTower(parts, c, 62.5, detail)
   outfield(parts, detail)
   dugouts(parts, detail)
+  if (!detail) parts.steel.take(parts.seats) // the low model's six materials: the two navies share one
   return [
     { part: parts.seats, material: finish('pnc-navy', 0x4b566e) },
     { part: parts.steel, material: finish('pnc-steel', 0x3f5273) },
@@ -739,6 +740,7 @@ export function build(detail: boolean) {
     { part: parts.grey, material: finish('pnc-roof', 0xb9bfc3) },
     { part: parts.green, material: finish('pnc-green', 0x5c8468) },
     { part: parts.glass, material: windowVariant(3, 0x5b6b7d) },
+    { part: parts.lamp, material: FLOODLIGHT },
   ]
 }
 

@@ -90,7 +90,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import { box, prism, quad, rayHit, triangulate, type XY } from './dc-nationals-park'
 
@@ -267,7 +267,7 @@ function fence(p: Part, pts: XY[], z0: number, z1: number, t = 0.5) {
   for (let i = 0; i < pts.length - 1; i++) { const n = outN(pts[i], pts[i + 1]); slab([pts[i], pts[i + 1], add2(pts[i + 1], n, t), add2(pts[i], n, t)], z0, z1, p) }
 }
 
-type Parts = { brick: Part; stone: Part; roof: Part; green: Part; window: Part; purple: Part }
+type Parts = { brick: Part; stone: Part; roof: Part; green: Part; window: Part; lamp: Part; purple: Part }
 
 // ---------------------------------------------------------------------------
 // Plan, measured (lidar 2020): U is the front edge of the upper deck, the line
@@ -325,7 +325,7 @@ function stations(detail: boolean) {
 
 type S = ReturnType<typeof stations>
 function build(detail: boolean) {
-  const P: Parts = { brick: new Part(), stone: new Part(), roof: new Part(), green: new Part(), window: new Part(), purple: new Part() }
+  const P: Parts = { brick: new Part(), stone: new Part(), roof: new Part(), green: new Part(), window: new Part(), lamp: new Part(), purple: new Part() }
   const { brick, stone, roof, green, window, purple } = P
   const s = stations(detail), { all, i3, i4, pA, pB } = s
   const deck = detail ? stone : green // the low model paints a whole tier in its seats
@@ -391,6 +391,7 @@ function build(detail: boolean) {
   outfield(P, all, i4, detail)
   board(P, detail)
   lights(P, detail)
+  if (!detail) P.stone.take(P.roof) // the low model's six materials: the two pale tones share one
   return P
 }
 
@@ -1007,7 +1008,7 @@ function word(txt: string, gap: number) {
  * advertising panels either side.
  */
 function board(P: Parts, detail: boolean) {
-  const { stone, green, window, purple } = P
+  const { stone, green, window, lamp, purple } = P
   const o: XY = [-68, 100], e: XY = [0.655, 0.7556], f: XY = [0.7556, -0.655] // along the board to the reader's right, toward the field
   const X = (s: number, r: number, z: number): V3 => at3(add2(add2(o, e, s), f, r), z), ax: [V3, V3, V3] = [[e[0], e[1], 0], [f[0], f[1], 0], [0, 0, 1]]
   const B = (p: Part, s0: number, s1: number, r0: number, r1: number, z0: number, z1: number) => block(p, X((s0 + s1) / 2, (r0 + r1) / 2, (z0 + z1) / 2), ax, [(s1 - s0) / 2, (r1 - r0) / 2, (z1 - z0) / 2])
@@ -1038,7 +1039,7 @@ function board(P: Parts, detail: boolean) {
   }
   B(green, -8.6, 7.2, -3.5, -0.9, 45, 45.3)
   for (const s of detail ? [-5.8, -0.4, 5] : [-5.4, 4.6]) bar(green, X(s, -2, 45.2), X(s, -2, 55.6), 0.32, 0.32, ax[0])
-  if (detail) for (let i = 0; i < 5; i++) { const z = 47.9 + i * 1.62; B(green, -5.9, 5.1, -1.95, -1.2, z - 0.12, z + 0.08); B(window, -5.7, 4.9, -1.5, -0.95, z + 0.2, z + 1.05) } else { B(green, -5.9, 5.1, -2.2, -1.3, 47.6, 55.4); B(window, -5.6, 4.8, -1.35, -1.1, 47.9, 55.1) }
+  if (detail) for (let i = 0; i < 5; i++) { const z = 47.9 + i * 1.62; B(green, -5.9, 5.1, -1.95, -1.2, z - 0.12, z + 0.08); B(lamp, -5.7, 4.9, -1.5, -0.95, z + 0.2, z + 1.05) } else { B(green, -5.9, 5.1, -2.2, -1.3, 47.6, 55.4); B(lamp, -5.6, 4.8, -1.35, -1.1, 47.9, 55.1) }
   if (detail) { bar(green, X(-5.8, -2, 45.3), X(-0.4, -2, 47.8), 0.18); bar(green, X(-0.4, -2, 45.3), X(5, -2, 47.8), 0.18) }
   { // ROCKIES, the first and last letters larger, on a rising arch
     const w = [2.7, 1.9, 1.9, 1.95, 0.9, 1.75, 2.3], gap = 0.33; let s = -7.9
@@ -1060,7 +1061,7 @@ function board(P: Parts, detail: boolean) {
 
 /** The three light racks on the canopy's back edge, 53.6 m (lidar). */
 function lights(P: Parts, detail: boolean) {
-  const { green, window } = P
+  const { green, lamp } = P
   const R: [XY, XY, number][] = [[[-95.8, -38.8], [-56.2, -85.1], 6], [[41.7, -82.5], [82.3, -35.7], 6], [[35.5, 112.9], [65.1, 87.3], 4]]
   for (const [a, b, n] of R) {
     const L = len2(sub2(b, a)), t: XY = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], w = away(a, b), N: XY = [-w[0], -w[1]], ax: [V3, V3, V3] = [[t[0], t[1], 0], [N[0], N[1], 0], [0, 0, 1]]
@@ -1075,9 +1076,9 @@ function lights(P: Parts, detail: boolean) {
       const k = Math.round(L / 5.4)
       for (let i = 0; i < k; i++) { const u = lerp(0.2, L - 0.2, i / k), v = lerp(0.2, L - 0.2, (i + 1) / k); bar(green, X(u, 0, i % 2 ? 53.4 : 50.6), X(v, 0, i % 2 ? 50.6 : 53.4), 0.16, 0.16, [0, 0, 1], false) }
       for (let i = 0; i <= n; i++) for (const z of [50.6, 53.4]) bar(green, X(lerp(0.3, L - 0.3, i / n), 0.2, z), X(lerp(0.3, L - 0.3, i / n), 1.45, z), 0.14, 0.14, [0, 0, 1], false)
-      for (const z of [51.4, 52.6]) { rod(window, X(L / 2, 1.75, z), ax, [L / 2 - 0.5, 0.16, 0.36]); rod(green, X(L / 2, 1.5, z), ax, [L / 2 - 0.4, 0.12, 0.45]) }
+      for (const z of [51.4, 52.6]) { rod(lamp, X(L / 2, 1.75, z), ax, [L / 2 - 0.5, 0.16, 0.36]); rod(green, X(L / 2, 1.5, z), ax, [L / 2 - 0.4, 0.12, 0.45]) }
       rod(green, X(L / 2, 0.75, 54.2), ax, [L / 6, 0.7, 0.12]); for (const s of [-1, 1]) for (const o of [0.1, 1.4]) rod(green, X(L / 2 + (s * L) / 6.4, o, 53.8), ax, [0.12, 0.12, 0.45])
-    } else { rod(green, X(L / 2, 0.7, 52), ax, [L / 2 - 0.4, 0.25, 1.3]); rod(window, X(L / 2, 1.05, 52), ax, [L / 2 - 0.7, 0.14, 1]) }
+    } else { rod(green, X(L / 2, 0.7, 52), ax, [L / 2 - 0.4, 0.25, 1.3]); rod(lamp, X(L / 2, 1.05, 52), ax, [L / 2 - 0.7, 0.14, 1]) }
   }
 }
 
@@ -1091,6 +1092,7 @@ const materials = (P: Parts) => [
   { part: P.roof, material: PALETTE.roof },
   { part: P.green, material: finish('coors-green', 0x5c756c) },
   { part: P.window, material: PALETTE.window },
+  { part: P.lamp, material: FLOODLIGHT },
   { part: P.purple, material: finish('coors-purple', 0x7d6aa8) },
 ]
 if (import.meta.main) {

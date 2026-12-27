@@ -179,7 +179,7 @@
  * Colours: the low model's; seats #a4aaad (p3), dark #4d5359.
  */
 import { Part, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { save } from './chi-aon-center'
 import { face } from './phl-independence-hall'
 import { writeModel, type Slot } from './pretoria-union-buildings'
@@ -442,7 +442,7 @@ const denseAt = (k: number, d: number): [number, number] => { const i = Math.flo
 
 function buildDetail() {
   const Z_DECK = Z_POD + 0.03 // just off the whole metre, on which the closed-shell check walks
-  const mem = new Part(), frit = new Part(), win = new Part(), pitch = new Part(), seats = new Part(), dark = new Part()
+  const mem = new Part(), frit = new Part(), win = new Part(), lamp = new Part(), pitch = new Part(), seats = new Part(), dark = new Part()
 
   // --- 72 bays: the roof's columns, trusses and the facade's pleats.
   const M = 72, AN = Array.from({ length: M }, (_, k) => { const t = (k / M) * 2 * Math.PI; return Math.atan2(B * Math.sin(t), A * Math.cos(t)) })
@@ -549,7 +549,7 @@ function buildDetail() {
     // three lamps per bay (four or five in p3)
     for (let q = 0; q < 3; q++) {
       const t = (q + 0.5) / 3, a = P(k, (g) => rG(g) - 1, 39.2), b = P(k + 1, (g) => rG(g) - 1, 39.2), g = mix3(a, b, t), w = nrm3(plus(b, a, -1)), hi: V3 = [0, 0, 0.6]
-      facet(win, plus(g, w, -0.42), plus(g, w, 0.42), plus(plus(g, w, 0.42), hi), plus(plus(g, w, -0.42), hi), inw(k))
+      facet(lamp, plus(g, w, -0.42), plus(g, w, 0.42), plus(plus(g, w, 0.42), hi), plus(plus(g, w, -0.42), hi), inw(k))
     }
     // the raking concrete column before the outer membrane
     const col = (r: number, z: number): V3[] => [[-0.55, -0.7], [0.55, -0.7], [0.55, 0.7], [-0.55, 0.7]].map(([a, b]) => plus(plus(v3(r, z), u, a), o, b))
@@ -741,6 +741,7 @@ function buildDetail() {
     { part: mem, material: { ...finish('ct-membrane', 0xe2e3e0), floodlight: fMem } },
     { part: frit, material: { name: 'glass', color: 0xcddcdf, roughness: 0.3, floodlight: () => 0.22 } },
     { part: win, material: { name: 'window-clear', color: 0x7f919d, roughness: 0.24 } },
+    { part: lamp, material: FLOODLIGHT },
     { part: pitch, material: finish('ct-pitch', 0x7fa35c, 0.95) },
     { part: seats, material: { ...finish('ct-seats', 0xa4aaad), floodlight: fSeat } },
     { part: dark, material: finish('ct-dark', 0x4d5359) },

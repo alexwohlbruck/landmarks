@@ -77,7 +77,7 @@
  * over the press box are floodlit.
  */
 import { Part, type V3, type MaterialSpec, cross, sub, writeGlb } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import { capPoly, ccw, offset, save, type XY } from './atl-tech-tower'
 
@@ -274,11 +274,11 @@ function bays(detail: boolean): Bay[] {
 }
 
 function build(detail: boolean) {
-  const red = new Part(), green = new Part(), mint = new Part(), white = new Part(), slate = new Part(), win = new Part()
+  const red = new Part(), green = new Part(), mint = new Part(), white = new Part(), slate = new Part(), win = new Part(), lamp = new Part()
   PANES.add(win)
   const BAYS = bays(detail)
   let was = 0
-  const mark = (name: string) => { const n = [red, green, mint, white, slate, win].reduce((a, p) => a + p.triangles, 0); if (process.env.DRAFT && detail) console.log(name, n - was); was = n }
+  const mark = (name: string) => { const n = [red, green, mint, white, slate, win, lamp].reduce((a, p) => a + p.triangles, 0); if (process.env.DRAFT && detail) console.log(name, n - was); was = n }
   type Line = (u: number) => XY
   const inn = (b: Bay): V3 => { const m = (b.a + b.b) / 2, s = sta(m); const v = unit([s.F[0] - s.B[0], s.F[1] - s.B[1]]); return [v[0], v[1], 0] }
   const neg = (v: V3): V3 => [-v[0], -v[1], -v[2]]
@@ -969,7 +969,7 @@ function build(detail: boolean) {
   for (const [c, l, hw, z0, z1] of TW) {
     const u = unit(l); let v: XY = [-u[1], u[0]]; if ((HOME[0] - c[0]) * v[0] + (HOME[1] - c[1]) * v[1] < 0) v = [-v[0], -v[1]]
     const p = (a: number, b: number): XY => [c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b], zb = z1 - 5.6, foot = z0 < 20
-    if (!detail) { obox(white, c, u, 0.9, 0.9, z0 - 0.2, zb); obox(white, p(0, 1.6), u, hw, 0.6, zb, z1); face(win, ([[-1, 0.6], [1, 0.6], [1, 5], [-1, 5]] as XY[]).map(([e, g]) => at3(p(e * (hw - 0.6), 2.3), zb + g)), [v[0], v[1], 0]); if (foot) obox(white, c, u, 1.6, 1.6, z0 - 0.2, z0 + 4); continue }
+    if (!detail) { obox(white, c, u, 0.9, 0.9, z0 - 0.2, zb); obox(white, p(0, 1.6), u, hw, 0.6, zb, z1); face(lamp, ([[-1, 0.6], [1, 0.6], [1, 5], [-1, 5]] as XY[]).map(([e, g]) => at3(p(e * (hw - 0.6), 2.3), zb + g)), [v[0], v[1], 0]); if (foot) obox(white, c, u, 1.6, 1.6, z0 - 0.2, z0 + 4); continue }
     const w = 1.15, legs: [number, number][] = [[-w, -w], [w, -w], [w, w], [-w, w]], zs = foot ? z0 + 5 : z0
     for (const [a, b] of legs) {
       if (foot) bar(white, at3(p(a * 2.1, b * 2.1), z0 - 0.1), at3(p(a, b), zs), 0.3, 0.3, true)
@@ -990,7 +990,7 @@ function build(detail: boolean) {
       for (let j = 0; j < nl; j++) { // a lamp: a square face towards the field, its housing tapering to the rail
         const a0 = -hw + 0.7 + (2 * hw - 1.4) * j / (nl - 1), q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([e, g]) => at3(p(a0 + e * 0.46, y + 0.3), z + 0.32 + g * 0.42)), e0 = at3(p(a0, y - 0.35), z + 0.2)
         face(white, q, [v[0], v[1], 0])
-        face(win, [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([e, g]) => at3(p(a0 + e * 0.34, y + 0.37), z + 0.32 + g * 0.3)), [v[0], v[1], 0]) // the lens, lit at night
+        face(lamp, [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([e, g]) => at3(p(a0 + e * 0.34, y + 0.37), z + 0.32 + g * 0.3)), [v[0], v[1], 0]) // the lens, lit at night
         const n0: V3[] = q.map((c1) => { const m = [c1[0] - e0[0] - v[0] * 0.5, c1[1] - e0[1] - v[1] * 0.5, c1[2] - e0[2]], h = Math.hypot(...m); return [m[0] / h, m[1] / h, m[2] / h] })
         for (let i1 = 0; i1 < 4; i1++) { const j1 = (i1 + 1) % 4, o = [0, 0]; white.tri(q[i1], q[j1], e0, o, o, o, [n0[i1], n0[j1], [-v[0], -v[1], 0]]) }
       }
@@ -1000,9 +1000,10 @@ function build(detail: boolean) {
   }
 
   mark('towers')
-  for (const p of [red, green, mint, white, slate, win]) { p.pos = p.pos.map((v) => Math.round(v * 1e5) / 1e5 + 0); p.nrm = p.nrm.map((v) => Math.round(v * 2000) / 2000 + 0) }
+  for (const p of [red, green, mint, white, slate, win, lamp]) { p.pos = p.pos.map((v) => Math.round(v * 1e5) / 1e5 + 0); p.nrm = p.nrm.map((v) => Math.round(v * 2000) / 2000 + 0) }
   // lit at night: the lamp banks, and the white sign over the press box
   const lit = (p: V3) => (p[2] > 33.6 && !(Math.abs(p[0] + 60) < 12 && Math.abs(p[1] + 52) < 12) ? 1 : p[2] > 27.4 && p[2] < 30.3 && Math.hypot(p[0] + 60.5, p[1] + 50) < 9 ? 0.7 : 0)
+  if (!detail) green.take(slate) // the low model's six materials: the two dark tones share one
   const parts: { part: Part; material: MaterialSpec }[] = [
     { part: red, material: finish('fenway-red', 0xa9463f) },
     { part: green, material: finish('fenway-green', 0x3f7560) },
@@ -1010,6 +1011,7 @@ function build(detail: boolean) {
     { part: white, material: { ...finish('fenway-white', 0xd2d1ca), floodlight: lit } },
     { part: slate, material: finish('fenway-slate-blue', 0x4a5568) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
   ]
   return parts
 }

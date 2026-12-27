@@ -59,7 +59,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { Part, writeGlb, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { face, makeKit, orient, poly, rect, triangulate, type XY } from './bremen-baumwollboerse'
 
 // Distance from the anchor to the roof edge and to the facade's foot, every
@@ -387,7 +387,7 @@ function build(detail: boolean) {
     { part: seat, material: finish('seats-green', 0x5a9465) },
     { part: grey, material: finish('metal', 0x9b9fa3) },
     { part: win, material: finish('window', 0x5f7886) },
-    { part: lamp, material: finish('lamp', 0xd9dde0) },
+    { part: lamp, material: FLOODLIGHT },
   ])
 }
 

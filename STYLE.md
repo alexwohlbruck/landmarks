@@ -346,6 +346,12 @@ only decides what glows.
   rather than a bright colour. Any name starting with `lamp` is a lamp. Draw them as small solid beads, a little larger than
   the real fitting, at their real spacing or sparser in a low model, so
   they read as points rather than shimmer.
+- **Lamps never use `window` or `glass`**, in either model: both mirror the
+  sky by day. Lenses big enough to see by day (a stadium's floodlight racks,
+  a mast's lamp panel, a wall lantern) are `neon-floodlight`, the `FLOODLIGHT`
+  swatch in `generators/palette.ts`, on their own part in front of the
+  housing. Small beads that only matter after dark are `lamp`. The glazing of
+  a lighthouse's lantern room is real glass, and stays glass.
 
 Everything else is unlit, unless it is floodlit. A landmark whose stone is
 floodlit at night, such as a bridge's towers, carries a `_FLOODLIGHT`
