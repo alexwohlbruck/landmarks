@@ -1,0 +1,14 @@
+{
+  "id": "carowinds-hover-and-dodge",
+  "name": "Hover & Dodge",
+  "model": "carowinds-hover-and-dodge",
+  "lng": -80.9421955,
+  "lat": 35.100974,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/241410463"
+  ],
+  "place": "carowinds"
+}
