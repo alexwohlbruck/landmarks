@@ -287,10 +287,8 @@ export async function placeOnTerrain(prims: ReturnType<typeof readGlb>, place: P
 
 /** The terrain height at which the map stands a model's y = 0. */
 export async function standingHeight(prims: ReturnType<typeof readGlb>, place: Place): Promise<number> {
-  return atCoveredZoom(async () => {
-    const { lowest, shift } = await placeOnTerrain(prims, place)
-    return lowest + shift
-  })
+  const { lowest, shift } = await placeOnTerrain(prims, place)
+  return lowest + shift
 }
 
 /** The ground drawn around a model in a terrain scene: how far past its plan, as a share of its size, and at least this many metres. */
