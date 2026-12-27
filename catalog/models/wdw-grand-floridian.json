@@ -1,0 +1,116 @@
+{
+  "id": "wdw-grand-floridian",
+  "file": "models/wdw-grand-floridian.glb",
+  "detail": "models/wdw-grand-floridian.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wdw-grand-floridian.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Wimberly Allison Tong & Goo",
+      "kind": "organization",
+      "role": "architects of the building, with Disney",
+      "url": "https://www.watg.com/"
+    }
+  ],
+  "tags": [
+    "hotel",
+    "victorian-revival",
+    "theme-park",
+    "monorail"
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/",
+      "author": "U.S. Geological Survey, USDA",
+      "license": "Public domain"
+    },
+    {
+      "title": "Disney's Grand Floridian Resort & Spa, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Disney%27s_Grand_Floridian_Resort_%26_Spa"
+    },
+    {
+      "title": "Disneygrandfloridian.jpg (front, dusk)",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneygrandfloridian.jpg",
+      "author": "Scdis32",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "US Magic Kingdom 1211 (8) (16629161043).jpg (from the lagoon, SE)",
+      "url": "https://commons.wikimedia.org/wiki/File:US_Magic_Kingdom_1211_(8)_(16629161043).jpg",
+      "author": "Diego Tirira",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grand Floridian Resort & Spa (from the lagoon, 10 March 2022)",
+      "url": "https://www.flickr.com/photos/104082864@N04/52369095053/",
+      "author": "Andres Alvarado",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Walt Disney Grand Floridian Resort (east wing, 21 May 2008)",
+      "url": "https://www.flickr.com/photos/kathika/2530887259/",
+      "author": "Michael Gray",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Walt Disney Grand Floridian Resort (atrium from the east, 21 May 2008)",
+      "url": "https://www.flickr.com/photos/kathika/2531702446/",
+      "author": "Michael Gray",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Walt Disney World - Disney's Grand Floridian Resort & Spa - Main Building - Victorian Architecture (south-east corner, 14 July 2012)",
+      "url": "https://www.flickr.com/photos/jared422/7630468890/",
+      "author": "Jared",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Grand Floridian Resort - Disney World (from the east lawn, 30 November 2016)",
+      "url": "https://www.flickr.com/photos/166704778@N03/46253468862/",
+      "author": "Jaimie Michaels",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Grand Floridian Resort and Spa - The side of the main building, looking toward Gasparilla's Grill & Games.jpg (north-east wing, 2007)",
+      "url": "https://commons.wikimedia.org/wiki/File:Disney%27s_Grand_Floridian_Resort_and_Spa_-_The_side_of_the_main_building,_looking_toward_Gasparilla%27s_Grill_%26_Games.jpg",
+      "author": "LlamasTasteFunny",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Grand (from across the lagoon, 24 August 2016)",
+      "url": "https://www.flickr.com/photos/chad_sparkes/29333601715/",
+      "author": "Chad Sparkes",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The main building and monorail station. The entrance canopy, being rebuilt until early 2027, is drawn plain."
+}
