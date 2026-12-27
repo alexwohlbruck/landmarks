@@ -1,0 +1,15 @@
+{
+  "id": "gso-woolworth",
+  "name": "International Civil Rights Center & Museum",
+  "model": "gso-woolworth",
+  "place": "greensboro-area",
+  "lng": -79.790716,
+  "lat": 36.071757,
+  "bearing": 3.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/208101224"
+  ],
+  "wikidata": "Q6049276"
+}
