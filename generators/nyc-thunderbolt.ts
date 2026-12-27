@@ -281,6 +281,8 @@ const PROPS: Prop[] = [
 /** Single columns, plan positions; each runs up to the spine over it. */
 const POSTS: P2[] = [[-20.4, 112.6], [-19, 108.2], [-9.7, 94.6], [-7.1, 88.4], [3.9, 9.2], [-15.2, 75.7], [-12.9, 69.2], [0.5, 37.2], [0.9, 26.2], [-0.5, -32], [-1, -27.6]]
 
+/** The dive's frame has its tie so much higher in the close-up model, over the car's shoulder bars. */
+const TIE_UP = 0.5
 function structure(P: Parts, fine: boolean) {
   const p = P.white, sides = fine ? 7 : 4, tops: V3[] = [], bad: string[] = []
   const pad = (x: number, y: number, r: number) => { if (fine) box(P.white, x - r, x + r, y - r, y + r, 0, 0.55) }
@@ -294,7 +296,7 @@ function structure(P: Parts, fine: boolean) {
       rod(p, [x, y, 0], k ? to : add(to, mul(unit(sub(to, [x, y, 0])), s.r)), s.r, sides, !k); pad(x, y, s.r * 1.9); test([x, y, 0], to, s.r, i, `leg ${x},${y}`)
     })
     if (Math.hypot(...sub(end, head)) > 0.15) { rod(p, head, end, s.r * 0.85, sides, true); test(head, end, s.r * 0.85, i, `arm ${s.at}`) }
-    if (s.tie) { const q = s.feet.map(([x, y]): V3 => add([x, y, 0], mul(sub(head, [x, y, 0]), s.tie! / head[2]))); rod(p, q[0], q[1], 0.15, sides) }
+    if (s.tie) { const q = s.feet.map(([x, y]): V3 => add([x, y, 0], mul(sub(head, [x, y, 0]), (s.tie! + (fine ? TIE_UP : 0)) / head[2]))); rod(p, q[0], q[1], 0.15, sides) }
     tops.push(end)
   }
   // The level tie between the two uprights of the zero-g roll's pairs.
@@ -351,9 +353,10 @@ function tower(P: Parts, fine: boolean, sides: number) {
   for (const [x, y] of c) { rod(p, [x, y, 0], [x, y, 32.9], fine ? 0.23 : 0.3, sides, true); if (fine) box(P.white, x - 0.5, x + 0.5, y - 0.5, y + 0.5, 0, 0.5) }
   c.forEach((a, k) => {
     const b = c[(k + 1) % 4]
-    RUNGS.forEach((z, i) => {
+    // The lift leans over the south side at the top: there the close-up model's rung lies lower, clear of the car's wheels.
+    RUNGS.map((z, i) => (fine && !k && i === RUNGS.length - 1 ? z - 1.2 : z)).forEach((z, i, all) => {
       rod(p, [...a, z] as V3, [...b, z] as V3, fine ? 0.15 : 0.22, fine ? 5 : 4)
-      const z0 = i ? RUNGS[i - 1] : 0.2, [u, v] = k % 2 ? [a, b] : [b, a]
+      const z0 = i ? all[i - 1] : 0.2, [u, v] = k % 2 ? [a, b] : [b, a]
       rod(p, [...u, z0] as V3, [...v, z] as V3, fine ? 0.13 : 0.2, fine ? 5 : 4)
     })
   })
