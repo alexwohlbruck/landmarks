@@ -1,0 +1,88 @@
+{
+  "id": "dur-watts-warehouse",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tobacco",
+    "warehouse",
+    "historic",
+    "romanesque-revival",
+    "shopping"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "William Jackson Hicks",
+      "kind": "person",
+      "role": "architect of the warehouse (first plan, 1904)",
+      "url": "https://en.wikipedia.org/wiki/William_J._Hicks"
+    },
+    {
+      "name": "Albert F. Huntt",
+      "kind": "person",
+      "role": "architect of the warehouse (refined plans, 1904)",
+      "url": "https://en.wikipedia.org/wiki/Albert_F._Huntt"
+    }
+  ],
+  "detail": "models/dur-watts-warehouse.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "HAER NC-5: Watts Tobacco Warehouse, two measured drawings (1977)",
+      "url": "https://www.loc.gov/pictures/item/nc0024/",
+      "author": "Michelle Lewis and Patti Stammer, Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "Watts and Yuille Warehouses nomination (National Register, 1984)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0087.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "North-east corner and the courtyard sign (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Brightleaf_Square,_Brightleaf,_Durham,_NC_(49140238351).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "South Gregson Street front, parapets and chimneys (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Brightleaf_Square,_Brightleaf,_Durham,_NC_(49140237961).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Courtyard front",
+      "url": "https://commons.wikimedia.org/wiki/File:Brightleaf_Square_courtyard.jpg",
+      "author": "Mx. Granger",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Courtyard entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:STRT011_Brightleaf_Square_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-watts-warehouse.glb",
+  "source": "generators/dur-watts-warehouse.ts"
+}
