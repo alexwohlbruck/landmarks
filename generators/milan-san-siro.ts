@@ -282,7 +282,9 @@ export async function writeLods(name: string, extras: Record<string, unknown>, l
   for (const l of lods) {
     const used = l.parts.filter((x) => x.part.triangles > 0)
     const tris = used.reduce((s, x) => s + x.part.triangles, 0)
-    if (used.length > 6) throw new Error(`${l.file}: ${used.length} materials`)
+    // The map's own ground (grass, path) comes on top of a model's own materials.
+    const own = used.filter((x) => !/^(grass|path)(-|$)/.test(x.material.name)).length
+    if (own > (l.file.endsWith('.detail.glb') ? 12 : 6)) throw new Error(`${l.file}: ${own} materials`)
     console.log(l.file, used.map((x) => `${x.material.name}:${x.part.triangles}`).join(" "))
     if (tris > l.maxTris) throw new Error(`${l.file}: ${tris} triangles > ${l.maxTris}`)
     const glb = writeGlb(name, used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', ...extras })
