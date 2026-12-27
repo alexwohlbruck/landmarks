@@ -67,6 +67,30 @@ export interface Shuttle {
   hold: number
 }
 
+/**
+ * A ride in several legs, some of them backwards, that change over at switches
+ * (Expedition Everest). Each leg has its own open line of track, and always
+ * faces the way the train faces: a leg run backwards has places that fall.
+ * Where one leg ends the next begins, on a stretch both lines share, at least
+ * a train long. The last leg must end where the first began.
+ */
+export interface Journey {
+  legs: {
+    F: Place[]
+    /** Where the train's middle sets out; without it, at the same place along the line as the last leg ended. */
+    from?: number
+    /** The leg's stretches in order: to `to` at `speed`, taken up or braked for at `by` m/s2 (1 if not given), or rolling freely where no speed is given. */
+    runs: { to: number; speed?: number; by?: number }[]
+    /** The train rolls until it stands of itself, before the last `to`, and at least as far as here. */
+    swing?: number
+    /** Seconds it stands at the leg's end. */
+    hold: number
+  }[]
+  losses: [number, number]
+  /** Seconds in the station before it sets out. */
+  dwell: number
+}
+
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k]
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -193,17 +217,63 @@ function shuttletable(F: Place[], r: Shuttle, length: number, dt: number) {
   return { s: out, total, slowest, fastest }
 }
 
+/** The same for a ride in legs; `line` says which leg's track each sample is on. */
+function legtable(r: Journey, length: number, dt: number) {
+  const ds = 0.1, S: number[] = [], V: number[] = [], t: number[] = [], K: number[] = []
+  let slowest = Infinity, fastest = 0, here = r.legs[0].from ?? 0
+  const put = (k: number, s: number, v: number, wait = 0) => { const n = S.length - 1; t.push(n < 0 ? 0 : t[n] + (wait || (K[n] === k ? (2 * Math.abs(s - S[n])) / (v + V[n] || 1) : 0))); S.push(s); V.push(v); K.push(k) }
+  r.legs.forEach((leg, k) => {
+    const { T, at } = trackAt(leg.F, true), height = (s: number) => [-0.4, -0.2, 0, 0.2, 0.4].reduce((h, q) => h + at(s + q * length).p[2], 0) / 5
+    let s = leg.from ?? here, v = 0
+    put(k, s, 0)
+    if (!k) put(k, s, 0, r.dwell)
+    const end = leg.runs[leg.runs.length - 1].to, d = Math.sign(end - s)
+    if (Math.min(s, end) < length / 2 - 0.01 || Math.max(s, end) > T - length / 2 + 0.01) throw new Error(`leg ${k + 1}: the train's middle must stay between ${(length / 2).toFixed(1)} and ${(T - length / 2).toFixed(1)}`)
+    let stood = false
+    for (const run of leg.runs) {
+      while (!stood && d * (run.to - s) > 1e-6) {
+        const step = Math.min(ds, d * (run.to - s)), q = s + d * step, left = d * (end - q), stop = leg.swing === undefined ? Math.sqrt(2 * (run.by ?? 1) * left) : Infinity
+        let next: number
+        if (run.speed === undefined) {
+          const e = (v * v) / 19.62, h = e + height(s) - height(q) - (r.losses[0] + r.losses[1] * e) * step
+          if (h <= 0) {
+            if (leg.swing === undefined || d * (s - leg.swing) < 0) throw new Error(`leg ${k + 1}: the train stalls at ${s.toFixed(0)} m, ${height(s).toFixed(1)} m up`)
+            stood = true; break
+          }
+          next = Math.sqrt(19.62 * h); fastest = Math.max(fastest, next)
+          if (height(q) >= height(q - ds) && height(q) >= height(q + ds)) slowest = Math.min(slowest, next)
+        } else { const by = 2 * (run.by ?? 1) * step; next = v < run.speed ? Math.min(run.speed, Math.sqrt(v * v + by)) : Math.max(run.speed, Math.sqrt(Math.max(0, v * v - by))) }
+        v = Math.min(next, stop); s = q; put(k, s, v)
+      }
+      if (stood) break
+    }
+    if (leg.swing !== undefined && !stood) throw new Error(`leg ${k + 1}: the train is still running at the end of its track`)
+    V[V.length - 1] = 0; here = s
+    if (leg.hold) put(k, s, 0, leg.hold)
+  })
+  const total = t[t.length - 1], m = Math.round(total / dt), out: number[] = [], line: number[] = []
+  for (let j = 0, i = 0; j <= m; j++) {
+    const x = (j * total) / m
+    while (i < t.length - 2 && t[i + 1] <= x) i++
+    const u = x - t[i], a = (V[i + 1] - V[i]) / (t[i + 1] - t[i] || 1)
+    out.push(S[i] + Math.sign(S[i + 1] - S[i]) * (V[i] * u + (a * u * u) / 2)); line.push(K[i])
+  }
+  return { s: out, line, total, slowest, fastest }
+}
+
 /**
- * The train's nodes and clip for `writeGlb`. `cars` run from the front, each
+ * The train's nodes and clip for `writeGlb`; for a `Journey`, F is its first leg's track. `cars` run from the front, each
  * `pitch` m behind the last; cars given the same array share one mesh. `off` is
  * how far a car may stray from its place between keyframes, `twist` by how many
  * degrees it may lean from it, `raise` lifts the whole track as the model is raised,
  * `ahead` is how far each car's origin stands ahead of its even place, for a longer lead car.
  */
-export function train(F: Place[], cars: CarParts[], r: Ride | Shuttle, o: { pitch: number; base: number; off: number; twist: number; raise?: number; name?: string; ahead?: number[] }): GlbOptions & { report: string } {
-  const shuttle = 'back' in r, { pose } = trackAt(F, shuttle), length = o.pitch * cars.length, { s, total, slowest, fastest } = shuttle ? shuttletable(F, r, length, 1 / 30) : timetable(F, r, length, 1 / 30), n = s.length
+export function train(F: Place[], cars: CarParts[], r: Ride | Shuttle | Journey, o: { pitch: number; base: number; off: number; twist: number; raise?: number; name?: string; ahead?: number[] }): GlbOptions & { report: string } {
+  const shuttle = 'back' in r, length = o.pitch * cars.length, run = 'legs' in r ? legtable(r, length, 1 / 30) : shuttle ? shuttletable(F, r, length, 1 / 30) : timetable(F, r, length, 1 / 30), { s, total, slowest, fastest } = run, n = s.length
+  // A ride in legs changes its line of track where it stands.
+  const lines = 'legs' in r ? r.legs.map((q) => trackAt(q.F, true)) : [trackAt(F, shuttle)], own = 'line' in run ? (run.line as number[]) : undefined, on = (i: number) => lines[own ? own[i] : 0]
   const P = cars.map((_, c) => {
-    const back = (c - (cars.length - 1) / 2) * o.pitch - (o.ahead?.[c] ?? 0), list = s.map((x) => { const q = pose(x - back, o.base); return { p: [q.p[0], q.p[1], q.p[2] + (o.raise ?? 0)] as V3, q: q.q } })
+    const back = (c - (cars.length - 1) / 2) * o.pitch - (o.ahead?.[c] ?? 0), list = s.map((x, i) => { const q = on(i).pose(x - back, o.base); return { p: [q.p[0], q.p[1], q.p[2] + (o.raise ?? 0)] as V3, q: q.q } })
     for (let i = 1; i < n; i++) if (qdot(list[i].q, list[i - 1].q) < 0) list[i].q = list[i].q.map((v) => -v) as Quat
     return list
   })
