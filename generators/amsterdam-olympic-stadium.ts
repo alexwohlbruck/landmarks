@@ -44,7 +44,7 @@
  * Night: `window` glows; the tower's head takes floodlight.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish, type Swatch, FLOODLIGHT } from './palette'
+import { PALETTE, finish, type Swatch, FLOODLIGHT, materialLimit } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 
 const ID = 'amsterdam-olympic-stadium'
@@ -739,6 +739,6 @@ if (import.meta.main) {
     await Bun.write(out, glb)
     console.log(parts.map((p) => `${p.material.name}: ${p.part.triangles}`).join(', '))
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-    if (parts.length > (detail ? 12 : 6) || triangles > (detail ? 40_000 : 5500) || glb.length > (detail ? 1_460_000 : 250_000)) throw new Error(`${ID}: over budget`)
+    if (parts.length > materialLimit(parts.map((p) => p.material.name), detail) || triangles > (detail ? 40_000 : 5500) || glb.length > (detail ? 1_460_000 : 250_000)) throw new Error(`${ID}: over budget`)
   }
 }

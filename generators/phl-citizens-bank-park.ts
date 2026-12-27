@@ -258,7 +258,7 @@ const TOWERS: Tower[] = [
   { c: [70.6, 71.2], f: [-R2, -R2], z0: 34.8, dz: 0, lead: 3 }, { c: [-70.87, 82.5], f: [0.676, -0.737], z0: 20.8, dz: 14.3, lead: 2.6 },
 ]
 function lights(p: P, detail: boolean) {
-  const { steel, neon } = p, lamp = detail ? p.lamp : neon // the low model's lenses share the bell sign's white neon
+  const { steel, lamp } = p
   for (const t of TOWERS) {
     const F: V3 = [t.f[0], t.f[1], 0], U: V3 = [-t.f[1], t.f[0], 0], X = (u: number, k: number, z: number): V3 => add([t.c[0], t.c[1], 0], add(mul(U, u), add(mul(F, k), [0, 0, z]))), ax: [V3, V3, V3] = [U, F, UP], h0 = 48.6 + t.dz, h1 = 54.2 + t.dz
     if (!detail) {

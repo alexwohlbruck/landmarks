@@ -1030,11 +1030,10 @@ export function build(detail: boolean) {
   step('stands', () => stands(p, detail)); step('lights', () => lights(p, detail)); step('scoreboard', () => scoreboard(p, detail)); step('outfield', () => outfield(p, detail))
   step('bottle', () => bottle(p, detail)); step('glove', () => glove(p, detail)); step('buildings', () => buildings(p, detail)); step('dugouts', () => dugouts(p, detail))
   if (import.meta.main) console.log(took.join(', '))
-  if (!detail) p.stone.take(p.roof) // the low model's six materials: stone and roofs share a tone between them
   return [
     { part: p.brick, material: finish('oracle-brick', 0xa9614d) },
     { part: p.green, material: finish('giants-green', 0x4d6a61) },
-    { part: p.stone, material: detail ? PALETTE.stone : finish('oracle-stone-and-roof', 0xc2c3bd) },
+    { part: p.stone, material: PALETTE.stone },
     { part: p.win, material: PALETTE.window },
     { part: p.lamp, material: FLOODLIGHT },
     { part: p.red, material: finish('coke-red', 0xc24a3f) },

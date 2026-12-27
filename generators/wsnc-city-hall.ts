@@ -175,7 +175,7 @@ function build(D: boolean) {
     }
     for (const s of [-1.8, 1.8]) { // lanterns: iron cage and cap on a bracket, the lit pane inside
       const [x, y] = onFace(Cf, s, 0, 0.42), q = D ? 8 : 6
-      lathe(dark, x, y, [[0.05, L(6.75)], [0.17, L(7.0)]], q); lathe(D ? lamp : white, x, y, [[0.15, L(7.0)], [0.22, L(7.75)]], q)
+      lathe(dark, x, y, [[0.05, L(6.75)], [0.17, L(7.0)]], q); lathe(lamp, x, y, [[0.15, L(7.0)], [0.22, L(7.75)]], q)
       lathe(dark, x, y, [[0.3, L(7.73)], [0.24, L(7.9)], [0.04, L(8.15)]], q); capRing(dark, arc(x, y, 0.3, 0, 360, q).slice(0, -1), L(7.73), false)
       block(dark, Cf, s - 0.05, s + 0.05, L(6.85), L(6.97), 0, 0.5); block(dark, Cf, s - 0.05, s + 0.05, L(7.85), L(7.95), 0, 0.45)
       if (D) for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2, r = 0.21; box(dark, x + Math.cos(a) * r - 0.02, y + Math.sin(a) * r - 0.02, x + Math.cos(a) * r + 0.02, y + Math.sin(a) * r + 0.02, L(7.0), L(7.75), null) }

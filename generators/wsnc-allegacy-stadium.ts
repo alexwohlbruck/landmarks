@@ -493,7 +493,6 @@ function build(detail: boolean) {
   for (const [x, y] of [[90, 18.4], [95.4, -10.8], [95, -52.4], [89.2, -80.6]]) mast(x, y, 49, [-2, 2], 8, 7)
   for (const [x, y, z] of [[61, 43, 35.1], [-40.3, 43, 35.9], [59.6, -106.2, 38.1], [-39.9, -107, 38]]) mast(x, y, z, [0], 6.3, 4.6)
 
-  if (!detail) stone.take(white) // the low model's six materials: the two pale tones share one
   const mats: Mat[] = [
     { part: brick, material: finish('deacon-brick', 0xc4785a) },
     { part: stone, material: PALETTE.stone },

@@ -639,7 +639,6 @@ function build(detail: boolean) {
   buildings(p, detail, E, W)
   outfield(p, detail)
   board(p, detail)
-  if (!detail) p.stone.take(p.trim) // the low model's six materials: the two pale tones share one
   return [
     { part: p.seats, material: finish('nationals-navy', 0x4c5b7d) },
     { part: p.stone, material: PALETTE.stone },

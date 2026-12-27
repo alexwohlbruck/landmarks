@@ -1003,7 +1003,6 @@ function build(detail: boolean) {
   for (const p of [red, green, mint, white, slate, win, lamp]) { p.pos = p.pos.map((v) => Math.round(v * 1e5) / 1e5 + 0); p.nrm = p.nrm.map((v) => Math.round(v * 2000) / 2000 + 0) }
   // lit at night: the lamp banks, and the white sign over the press box
   const lit = (p: V3) => (p[2] > 33.6 && !(Math.abs(p[0] + 60) < 12 && Math.abs(p[1] + 52) < 12) ? 1 : p[2] > 27.4 && p[2] < 30.3 && Math.hypot(p[0] + 60.5, p[1] + 50) < 9 ? 0.7 : 0)
-  if (!detail) green.take(slate) // the low model's six materials: the two dark tones share one
   const parts: { part: Part; material: MaterialSpec }[] = [
     { part: red, material: finish('fenway-red', 0xa9463f) },
     { part: green, material: finish('fenway-green', 0x3f7560) },

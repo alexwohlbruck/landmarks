@@ -320,13 +320,13 @@ prism(conc, [[30, 86], [70, 80], [76, 92], [32, 98]], 0, 13, roof)
 
 // ---------------------------------------------------------------------------
 const lit = (p: V3, n: V3) => (n[2] > 0.7 ? 0.1 : p[2] > 8 ? 0.45 : 0.2)
-grey.take(roof) // six materials: the two greys share one
 const parts = [
   { part: conc, material: { ...finish('snapdragon-concrete', 0xdcd8d0), floodlight: lit } },
   { part: grey, material: finish('snapdragon-grey-seats', 0x8e9399) },
   { part: red, material: finish('snapdragon-burgundy-seats', 0x9b5a5c) },
   { part: steel, material: finish('snapdragon-black-steel', 0x4a4f57) },
   { part: win, material: PALETTE.window },
+  { part: roof, material: PALETTE.roof },
   { part: lamp, material: FLOODLIGHT },
 ]
 const REPLACES = ['relation/14552060']

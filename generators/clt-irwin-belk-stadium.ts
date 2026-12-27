@@ -109,7 +109,6 @@ async function build(D: boolean) {
   for (const [x, y] of [[61.3, -55.6], [60.9, 7.9]] as XY[]) mast(roof, lamp, [x, y], [0, y], 0, 28.4, D)
   mast(roof, lamp, [-67.3, -32.6], [0, -32.6], 0, 30.5, D, 6.6)
 
-  if (!D) stone.take(conc) // the low model's six materials: the two pale tones share one
   await writeLod('clt-irwin-belk-stadium', 'Irwin Belk Stadium', [
     { part: conc, material: finish('belk-concrete', 0xe9e4da) },
     { part: stone, material: PALETTE.stone },

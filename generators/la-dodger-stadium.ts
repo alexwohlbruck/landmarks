@@ -721,7 +721,6 @@ function build(detail: boolean) {
   if (detail) pressLevel(parts)
   pavilion(parts, 1, detail); pavilion(parts, -1, detail)
   outfield(parts, detail)
-  if (!detail) parts.top.take(parts.res) // the low model's six materials: the seagreen seats share the sky blue
   // Colours from the 2017 and 2025 photos and NAIP, at the palette's lightness.
   // The dark blue is a window variant: ribbon boards, screens, signs and the
   // open concourses are what is lit here at night.

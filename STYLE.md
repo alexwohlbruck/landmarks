@@ -217,7 +217,9 @@ nothing goes in the model, so there is nothing to add to a generator.
   roofs) stays dark enough to read, but no darker than charcoal `#4a4f57`.
 - **At most six materials**, each covering a broad region. One colour for
   the whole body is also wrong: walls, windows, trim and roof at least. A
-  close-up model may use up to twelve (see "Close-up models").
+  light (`neon-floodlight` or `neon-lantern`) may be a seventh, so never merge
+  two colours to make room for the lamps. A close-up model may use up to
+  twelve (see "Close-up models").
 - Roof gardens are muted green as a finish; real copper, slate or tile roofs
   use `copper`, `patina` or `roof`.
 

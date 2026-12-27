@@ -568,7 +568,6 @@ export function build(detail: boolean) {
     text(red, CAPS, 'STADIUM', 0.9, 6.4, (u, v, w) => crown(u - 3.1, 39.6 + v, w), 0.17, 0.12, false, true)
   }
   tick('names')
-  if (!D) conc.take(white) // the low model's six materials: the two pale tones share one
   return { conc, seat, red, win, lamp, white, dark }
 }
 

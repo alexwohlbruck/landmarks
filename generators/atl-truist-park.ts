@@ -680,12 +680,11 @@ export function build(detail: boolean) {
   facades(p, detail, R)
   outfield(p, detail)
   boards(p, detail, R)
-  if (!detail) p.steel.take(p.seats) // the low model's six materials: the dark green seats and the dark steel share one
   return [
     { part: p.seats, material: finish('braves-seat-green', 0x43594f) },
     { part: p.brick, material: finish('truist-brick', 0x9f685b) },
     { part: p.trim, material: PALETTE.trim },
-    { part: p.steel, material: detail ? finish('truist-steel', 0x4f565f) : finish('truist-steel-and-seats', 0x4a5858) },
+    { part: p.steel, material: finish('truist-steel', 0x4f565f) },
     { part: p.win, material: PALETTE.window },
     { part: p.lamp, material: FLOODLIGHT },
     { part: p.roof, material: PALETTE.roof },

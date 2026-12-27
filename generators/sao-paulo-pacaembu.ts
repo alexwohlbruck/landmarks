@@ -340,7 +340,6 @@ export function build(L: Lod) {
   face(dark, [[-106.56, -88, 23.5], [-106.56, -76.5, 23.5], [-106.56, -76.5, 27.5], [-106.56, -88, 27.5]], [-1, 0, 0])
 
   const lit = (_p: V3, n: V3) => (n[2] > 0.6 ? 0.1 : 0.7)
-  if (!D) render.take(concrete) // the low model's six materials: the two pale tones share one
   const parts: Array<{ part: Part; material: MaterialSpec }> = [
     { part: concrete, material: finish('pacaembu-concrete', 0xc9c6be) },
     { part: render, material: { ...finish('pacaembu-render', 0xece2cf), floodlight: lit } },

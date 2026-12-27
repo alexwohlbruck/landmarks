@@ -732,7 +732,6 @@ export function build(detail: boolean) {
   for (const c of [[-76, -36], [-60.8, -72], [-25.4, -115], [-20.6, 76], [18.8, 85.2]] as XY[]) lightTower(parts, c, 62.5, detail)
   outfield(parts, detail)
   dugouts(parts, detail)
-  if (!detail) parts.steel.take(parts.seats) // the low model's six materials: the two navies share one
   return [
     { part: parts.seats, material: finish('pnc-navy', 0x4b566e) },
     { part: parts.steel, material: finish('pnc-steel', 0x3f5273) },

@@ -887,7 +887,6 @@ function build(detail: boolean) {
   // lit at night: the lamp banks, the marquee's letters, a little on the scoreboard
   const mq = pt(cut(140), cut(140).tO + 1.4)
   const lit = (p: V3) => (Math.hypot(p[0] - mq[0], p[1] - mq[1]) < 6.6 && p[2] > 7.6 && p[2] < 16 ? 1 : p[2] > 38 && p[0] < 82 && p[1] < 78 && !(p[0] > 60 && p[1] > 60) ? 0.8 : Math.hypot(p[0] - 75, p[1] - 73) < 14 && p[2] > 18.5 && p[2] < 31 ? 0.45 : 0)
-  if (!detail) green.take(dark) // the low model's six materials: the two dark tones share one
   return [
     { part: green, material: finish('wrigley-green', 0x47695a) },
     { part: dark, material: finish('wrigley-roof', 0x5b5f64) },

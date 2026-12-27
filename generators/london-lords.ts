@@ -443,7 +443,6 @@ function build(detail: boolean) {
     for (let i = 0; i < p.pos.length; i += 3) if (p.pos[i + 1] > 1e-6) p.pos[i + 1] += slope(p.pos[i])
 
   const lit = (_p: V3, n: V3) => (n[2] < 0.5 ? 0.5 : 0.15)
-  if (!detail) stone.take(roof) // the low model's six materials: the two greys share one
   return [
     { part: brick, material: { ...finish('lords-brick', 0xb86c57), floodlight: lit } },
     { part: white, material: finish('lords-white', 0xf1f0eb) },

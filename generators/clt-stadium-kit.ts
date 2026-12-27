@@ -5,6 +5,7 @@
  * roofs and flush wall panels. Map frame: x east, y north, z up, metres.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { materialLimit } from './palette'
 import { box, prism, quad, triangulate, type XY } from './dc-nationals-park'
 
 export { prism, quad, triangulate, type XY }
@@ -156,10 +157,10 @@ export async function writeLod(id: string, name: string, mats: Mat[], extras: Re
   if (shift) for (const { part } of mats) for (let i = 1; i < part.pos.length; i += 3) if (part.pos[i] > 0.01) part.pos[i] += shift
   const used = mats.filter((m) => m.part.triangles > 0), tris = used.reduce((s, m) => s + m.part.triangles, 0)
   const glb = writeGlb(name, used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', ...extras })
-  const [maxT, maxB, maxM] = detail ? [40000, 1.5e6, 12] : [6500, 250e3, 6]
+  const [maxT, maxB] = detail ? [40000, 1.5e6] : [6500, 250e3]
   // The map's own ground (grass, path, path-casing) comes on top of a model's own materials.
   const own = used.filter((m) => !/^(grass|path)(-|$)/.test(m.material.name))
-  if (tris > maxT || glb.length > maxB || own.length > maxM) throw new Error(`${id}: over budget: ${tris} triangles, ${glb.length} bytes, ${used.length} materials`)
+  if (tris > maxT || glb.length > maxB || own.length > materialLimit(own.map((m) => m.material.name), detail)) throw new Error(`${id}: over budget: ${tris} triangles, ${glb.length} bytes, ${used.length} materials`)
   await Bun.write(new URL(`../models/${id}${detail ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
   console.log(id, detail ? 'detail' : 'low', tris, 'triangles', glb.length, 'bytes')
 }

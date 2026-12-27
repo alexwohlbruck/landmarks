@@ -397,7 +397,6 @@ function build(detail: boolean) {
   shell(P, low, high, detail)
   outfield(P, bowlA[0], high[high.length - 1], detail)
   lights(P, detail)
-  if (!detail) P.steel.take(P.green) // the low model's six materials: the two dark tones share one
   return P
 }
 

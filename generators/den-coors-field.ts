@@ -391,7 +391,6 @@ function build(detail: boolean) {
   outfield(P, all, i4, detail)
   board(P, detail)
   lights(P, detail)
-  if (!detail) P.stone.take(P.roof) // the low model's six materials: the two pale tones share one
   return P
 }
 
@@ -1106,6 +1105,6 @@ if (import.meta.main) {
     const out = new URL(`../models/den-coors-field${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     writeFileSync(out, glb)
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1500000 : 250000)) if (!process.env.OVER) throw new Error('Budget exceeded')
+    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1500000 : 256000)) if (!process.env.OVER) throw new Error('Budget exceeded')
   }
 }

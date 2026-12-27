@@ -267,7 +267,6 @@ async function build(D: boolean) {
   // ---- masts
   for (const [x, y] of [[62.3, 38.5], [61.6, -46], [55, -76], [-61.5, 40.5], [-61.5, -46], [-52, -79]] as XY[]) mast(conc, lamp, [x, y], [0, y * 0.4], 5, deck([x, y]) + 30, D)
 
-  if (!D) navy.take(dark) // the low model's six materials: the board's dark frame shares the navy
   await writeLod('clt-memorial-stadium', 'American Legion Memorial Stadium', [
     { part: white, material: finish('memorial-white', 0xf5f2ec) },
     { part: conc, material: finish('memorial-concrete', 0xc9c9c4) },

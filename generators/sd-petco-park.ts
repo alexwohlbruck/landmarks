@@ -651,7 +651,6 @@ export function build(detail: boolean) {
   step('buildings', () => buildings(p, detail)); step('western', () => western(p, detail)); step('left', () => leftField(p, detail)); step('right', () => rightField(p, detail)); step('centre', () => centreField(p, detail))
   console.log(log.join(', '))
   const lit = (amount: number) => (_: V3, n: V3) => (n[2] > 0.7 ? 0.15 : amount)
-  if (!detail) p.sand.take(p.roof) // the low model's six materials: the roofs share the sandstone
   return [
     { part: p.sand, material: { ...finish('petco-sandstone', 0xd6bb94), floodlight: lit(0.35) } },
     { part: p.white, material: { ...finish('petco-white-steel', 0xf0efea), floodlight: lit(0.55) } },

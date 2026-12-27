@@ -42,6 +42,13 @@ export const PALETTE = {
 export const FLOODLIGHT: Swatch = { name: 'neon-floodlight', color: 0xe6e8e4, roughness: 0.6 }
 
 /**
+ * How many materials a model may have: six in the low model, twelve in a
+ * detail one. A light (`neon-floodlight`, `neon-lantern`) may be a seventh in
+ * the low model, so that no colour is given up for the lamps.
+ */
+export const materialLimit = (names: string[], detail = false) => (detail ? 12 : names.some((n) => /^neon-(floodlight|lantern)/.test(n)) ? 7 : 6)
+
+/**
  * A landmark-specific finish, e.g. `finish('boa-granite', 0xd9cbc1)`. `metal`
  * is for bare, clean metal only: `finish('gold-leaf', 0xe8bf5a, 0.25, 1)`.
  */

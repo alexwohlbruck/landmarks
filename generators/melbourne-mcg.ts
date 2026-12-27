@@ -116,7 +116,7 @@
  *  - Truss and mast counts: about every 10 deg (low) / 5 deg (detail).
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish, FLOODLIGHT } from './palette'
+import { PALETTE, finish, FLOODLIGHT, materialLimit } from './palette'
 import { crs, dot, face, nrm3, strip, vadd, vlerp, vmul, vsub } from './seoul-world-cup-stadium'
 
 // ---------------------------------------------------------------------------
@@ -241,8 +241,8 @@ export async function writeLods(name: string, extras: Record<string, unknown>, l
     const used = l.parts.filter((x) => x.part.triangles > 0)
     const tris = used.reduce((s, x) => s + x.part.triangles, 0)
     // The map's own ground (grass, path) comes on top of a model's own materials.
-    const own = used.filter((x) => !/^(grass|path)(-|$)/.test(x.material.name)).length
-    if (own > (l.file.endsWith('.detail.glb') ? 12 : 6)) throw new Error(`${l.file}: ${own} materials`)
+    const own = used.map((x) => x.material.name).filter((n) => !/^(grass|path)(-|$)/.test(n))
+    if (own.length > materialLimit(own, l.file.endsWith('.detail.glb'))) throw new Error(`${l.file}: ${own.length} materials`)
     console.log(l.file, used.map((x) => `${x.material.name}:${x.part.triangles}`).join(' '))
     if (tris > l.maxTris) throw new Error(`${l.file}: ${tris} triangles > ${l.maxTris}`)
     const glb = writeGlb(name, used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', ...extras })
@@ -495,7 +495,6 @@ function build(detail: boolean) {
   }
 
   const lit = (_p: V3, n: V3) => (n[2] < 0.3 ? 0.4 : 0.15)
-  if (!detail) concrete.take(roofp) // the low model's six materials: the two pale greys share one
   return [
     { part: concrete, material: { ...finish('mcg-concrete', 0xcdd0cc), floodlight: lit } },
     { part: white, material: finish('mcg-white', 0xeceeec) },

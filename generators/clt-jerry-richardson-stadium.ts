@@ -165,7 +165,6 @@ async function build(D: boolean) {
   for (const [x, y] of [[-96.5, -26.5], [-96, 36], [101, -28], [101, 34.5]] as XY[]) mast(silver, lamp, [x, y], [0, y * 0.4], 6, 49.8, D, 8)
   for (const [x, y] of [[-61, 91], [-60, -80.5], [62.5, -80.5], [64, 90]] as XY[]) mast(silver, lamp, [x, y], [0, 0], 6, 33.7, D, 6.4)
 
-  if (!D) silver.take(steel) // the low model's six materials: the two metals share one
   await writeLod('clt-jerry-richardson-stadium', 'Jerry Richardson Stadium', [
     { part: brick, material: finish('jrs-brick', 0xb5695a) },
     { part: pale, material: finish('jrs-concrete', 0xe3dccf) },
