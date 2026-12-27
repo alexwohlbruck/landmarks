@@ -73,10 +73,15 @@
  * "KRAKE Ausfahrt Immelmann.JPG", "Krake, Heide Park 1.jpg", "4" and "5"
  * (YanCoasterman, 2011-2012) and "Heide-Park Soltau - panoramio.jpg" (Sami The
  * Jaguar); each row stands 0.3 m over the one before it, published. The cars'
- * spacing and the seats' width are scaled off the photos. The train is wider
- * than the way the supports and the wreck were set clear of and brushes some.
+ * spacing and the seats' width are scaled off the photos. For the train the
+ * close-up model differs from the low one: supports keep 2.1 m from the middle
+ * of the track, the wreck is open from its throat to a bow 0.6 m wider each way,
+ * the mouth sits 0.85 m higher up the stern, the brakes' right walk stops
+ * either side of the lift, and the station's soffit is 0.44 m higher, with a
+ * dark passage from door to door.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
+import { driveThrough } from './coaster-doorway'
 import { train, type CarParts } from './coaster-train'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
@@ -357,11 +362,12 @@ export function support(p: Part, pts: V3[], r: number, sides: number) {
  * A bored tunnel: everything of `cut` inside the section (offset to the left,
  * height over the rails; counter-clockwise, convex) swept along `F` is taken
  * away, lined dark, and wrapped in a `wall` thick shell of `skin`. A `blind`
- * one is closed at its far end.
+ * one is closed at its far end. The section stands upright, or with `tilt`
+ * square to the rails, for a track that falls.
  */
-export function bore(cut: Part[], skin: Part, dark: Part, F: { p: V3; left: V3 }[], section: P2[], wall: number, blind = false) {
-  const L = F.map((f) => unit([f.left[0], f.left[1], 0])), T = L.map((l): V3 => [l[1], -l[0], 0])
-  const at = (i: number, [l, u]: P2): V3 => add(F[i].p, add(mul(L[i], l), [0, 0, u]))
+export function bore(cut: Part[], skin: Part, dark: Part, F: { p: V3; left: V3; t?: V3; up?: V3 }[], section: P2[], wall: number, blind = false, tilt = false) {
+  const L = F.map((f) => (tilt ? f.left : unit([f.left[0], f.left[1], 0]))), T = L.map((l, i): V3 => (tilt ? F[i].t! : [l[1], -l[0], 0]))
+  const at = (i: number, [l, u]: P2): V3 => add(F[i].p, add(mul(L[i], l), tilt ? mul(F[i].up!, u) : [0, 0, u]))
   const mid = mul(section.reduce((a, q): V3 => [a[0] + q[0], a[1] + q[1], 0], [0, 0, 0] as V3), 1 / section.length)
   const wide = section.map(([l, u]): P2 => { const d = Math.hypot(l - mid[0], u - mid[1]); return [l + ((l - mid[0]) / d) * wall, u + ((u - mid[1]) / d) * wall] })
   const n = section.length
@@ -593,24 +599,32 @@ const LEGS: Leg[] = [
   { to: [74.6, 68.8, 6], feet: [[77.4, 72.1]], gz: [73.0], r: 0.4 },
 ]
 
+/** The way the seats need, the bolted flanges of the columns kept clear too: six abreast, the last row the highest. */
+const SEATS = { hw: 2.08, hi: 2.68 }
+
 const STATION: P2[] = [[-55.4, 66.6], [-49.8, 71.3], [-44.4, 66.3], [-39.3, 71.2], [-35.9, 67.6], [-37.4, 63.2], [-36.4, 58.6], [-41.2, 57.4], [-46.6, 56.8]]
 /** Everything but the track, the station's walls and its track and station roof. `fine` is the detail model. */
 function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' | 'timber' | 'flesh' | 'bone' | 'stone' | 'roof', Part>) {
   const D = k.track.DEPTH, g = k.ground
   const M = (x: number, y: number, z: number): V3 => { const [a, b] = k.toModel([x, y]); return [a, b, z] }
   const R2 = (r: P2[]) => r.map((q) => k.toModel(q))
-  legs(P.steel, k, F, LEGS.map((l) => ({ ...l, gz: l.gz!.map((z) => z - LAKE) })), D, fine ? 10 : 6, fine ? P.stone : undefined)
+  legs(P.steel, k, F, LEGS.map((l) => ({ ...l, gz: l.gz!.map((z) => z - LAKE) })), D, fine ? 10 : 6, fine ? P.stone : undefined, 0, fine ? SEATS : undefined)
 
   // Walkways up the lift, round the top and along the holding brake; along the final brakes.
   const part = (a: number, b: number) => F.filter((f) => f.s >= a && f.s <= b)
   const sAt = (s: number) => k.at(s).s
   catwalk(P.steel, part(sAt(S(-24, 52.2, 0, 60)), sAt(sBrake)), { off: 1.25, w: 1.2, dz: -0.35, rail: fine ? P.steel : undefined })
-  catwalk(P.steel, part(sAt(S(-25.0, 45, sValley)), sAt(S(-37.4, 85, sValley))), { off: 1.25, w: 1.1, dz: -0.35, rail: fine ? P.steel : undefined })
+  const b0 = sAt(S(-25.0, 45, sValley)), b1 = sAt(S(-37.4, 85, sValley))
+  if (fine) {
+    // The seats on the lift pass under the brakes' right side, so that walk stops either side of them.
+    const gap = nearest(F.filter((f) => f.s > b0 && f.s < b1), M(-26.6, 51.2, 14.6)).s, o = { off: 1.25, w: 1.1, dz: -0.35, rail: P.steel }
+    catwalk(P.steel, part(b0, b1), { ...o, sides: [1] }); for (const q of [part(b0, gap - 3.4), part(gap + 3.4, b1)]) catwalk(P.steel, q, { ...o, sides: [-1] })
+  } else catwalk(P.steel, part(b0, b1), { off: 1.25, w: 1.1, dz: -0.35 })
   // The machinery platform hung under the holding brake's end, and the green boxes on the crest.
   {
     const f = k.at(sBrake - 3.2)
     slab(P.steel, add(f.p, mul(f.up, -2.1)), mul(f.t, 4.2), mul(f.left, 2.5), mul(f.up, 0.45))
-    for (const sg of [1, -1]) { const q = k.at(S(6, 28, 0, 100)); slab(P.roof, add(q.p, add(mul(q.left, sg * 2.2), mul(q.up, 0.45))), mul(q.t, 1.1), mul(q.left, 0.4), mul(q.up, 0.7)) }
+    for (const sg of [1, -1]) { const q = k.at(S(6, 28, 0, 100)); slab(P.roof, add(q.p, add(mul(q.left, sg * (fine ? 2.45 : 2.2)), mul(q.up, 0.45))), mul(q.t, 1.1), mul(q.left, 0.4), mul(q.up, 0.7)) }
   }
   // The portal that carries the foot of the drop, in front of the mouth.
   {
@@ -623,6 +637,9 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
   // ---- the wreck, going down by the bow, and the kraken's mouth in its stern.
   // (u along the hull towards the bow, v to port, z over the lake)
   const H = (u: number, v: number, z: number) => M(43 + U[0] * u - U[1] * v, 33 + U[1] * u + U[0] * v, z)
+  // The close-up model's hull is built apart, to be opened where the train runs through it.
+  const main = P, hull = { steel: new Part(), timber: new Part(), flesh: new Part(), roof: new Part() }
+  if (fine) P = { ...P, ...hull }
   const dirU: V3 = [U[0], U[1], 0], dirV: V3 = [-U[1], U[0], 0]
   // Sections: top (u, z, half width) and bottom.
   const SEC: [number, number, number, number, number, number][] = [
@@ -630,7 +647,8 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     [8.2, 12, 6.8, 2.6, 0, 4.6],
     [8.6, 7.6, 6.9, 3.2, 0, 4.8],
     [15.6, 6.3, 5.4, 11.5, 0, 3.6],
-    [21.6, 8.4, 1.75, 18.6, 0, 1.6],
+    // The bow is wide enough for the cars in the close-up model.
+    fine ? [21.6, 8.4, 2.35, 18.6, 0, 2.25] : [21.6, 8.4, 1.75, 18.6, 0, 1.6],
   ]
   const ring = (q: typeof SEC[0]) => [H(q[0], q[2], q[1]), H(q[0], -q[2], q[1]), H(q[3], -q[5], q[4]), H(q[3], q[5], q[4])]
   for (let i = 0; i + 1 < SEC.length; i++) {
@@ -663,7 +681,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
   }
   wale(2.3, 15.3, 5.2, 8, 12.1, 6.6, 1, 7)
   wale(9, 7.6, 6.7, 15.5, 6.3, 5.3, 0.9, 8)
-  wale(15.8, 6.3, 5.2, 21.3, 8.3, 1.75, 0.9, 6)
+  wale(15.8, 6.3, 5.2, 21.3, 8.3, fine ? 2.35 : 1.75, 0.9, 6)
 
   // Windows of the stern gallery, and gun ports, on both sides of the hull.
   const side = (u: number, z: number, sg: number) => {
@@ -721,7 +739,7 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
 
   // The mouth: a pink lip round a dark throat, teeth standing up out of it.
   {
-    const e1 = dirV, e2 = unit(sub(st[0], st[3]) as V3), e2f = unit(sub(e2, mul(dirV, dot(e2, dirV)))), c = add(H(-1.1, 0, 11.35), mul(e2f, 0.9))
+    const e1 = dirV, e2 = unit(sub(st[0], st[3]) as V3), e2f = unit(sub(e2, mul(dirV, dot(e2, dirV)))), c = add(H(-1.1, 0, 11.35), mul(e2f, fine ? 1.75 : 0.9))
     const N = fine ? 28 : 16
     // Lip profile: throat edge, crest, outer skirt hanging over the timber.
     const prof: [number, number][] = fine ? [[0.62, 0.2], [0.68, 1.0], [0.78, 1.35], [0.92, 1.1], [1.04, 0.1]] : [[0.63, 0.2], [0.76, 1.3], [1.04, 0.1]]
@@ -736,16 +754,36 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     }
     poly(P.steel, Array.from({ length: N }, (_, i) => pt(i, [0.66, 0.25])), aft)
     poly(P.flesh, Array.from({ length: N }, (_, i) => pt(i, prof[prof.length - 1])), mul(aft, -1))
-    const T = fine ? 30 : 16, way = clearOf(F, { hw: 0.85, hi: 1.7, w: k.track.W, depth: D })
+    const T = fine ? 30 : 16, way = clearOf(F, { ...(fine ? SEATS : { hw: 0.85, hi: 1.7 }), w: k.track.W, depth: D })
     for (let i = 0; i < T; i++) {
       const a = ((i + 0.5) / T) * 2 * Math.PI, big = fine ? (i % 3 === 1 ? 0.62 : 1) : 1, r = fine && i % 3 === 1 ? 0.7 : 0.8
       const b = add(c, add(add(mul(e1, Math.cos(a) * 4.9 * r), mul(e2f, Math.sin(a) * 5.7 * r)), mul(aft, 0.9)))
       const inw = unit(sub(c, b)), L = (fine ? 3.3 : 3.6) * big, w = (fine ? 0.36 : 0.52) * (big < 1 ? 0.8 : 1)
       // The tusks stand up out of the lip and curl in over the throat.
       const lean = unit(add(aft, [0, 0, 0.75])) as V3
-      const m1 = add(b, add(mul(lean, L * 0.5), mul(inw, -L * 0.02))), m2 = add(b, add(mul(lean, L * 0.95), mul(inw, L * 0.16)))
-      if (way([b, m1, m2], w, -1)) tube(P.bone, [b, m1, m2], [w, w * 0.72, 0.02], fine ? 6 : 4)
+      // Where the seats pass, the close-up model's stand straighter, or shorter.
+      for (const [q, curl] of fine ? [[1, 0.16], [1, 0], [1, -0.16], [0.8, 0], [0.8, -0.16], [0.6, 0], [0.6, -0.2], [0.4, -0.2]] : [[1, 0.16]]) {
+        const m1 = add(b, add(mul(lean, L * q * 0.5), mul(inw, L * q * (curl < 0 ? curl / 2 : -0.02)))), m2 = add(b, add(mul(lean, L * q * 0.95), mul(inw, L * q * curl)))
+        if (!way([b, m1, m2], w, -1)) continue
+        tube(P.bone, [b, m1, m2], [w, w * 0.72, 0.02], fine ? 6 : 4)
+        break
+      }
     }
+  }
+
+  if (fine) {
+    // The throat, the stern and the bow stand open round the train, with a dark passage between them.
+    const c = H(0, 0, 0), u = (f: TrackFrame) => dot(sub(f.p, c), dirU), low = F.filter((f) => f.p[2] < 18 && f.p[2] > 0 && Math.abs(dot(sub(f.p, c), dirV)) < 1 && u(f) < 22.2 && u(f) > -4 && f.t[2] < 0.05)
+    const way = low.filter((_, i) => i % 5 === 0 || i === low.length - 1)
+    const none = new Part(), sec: P2[] = [[-2.1, -1.45], [2.1, -1.45], [2.1, 2.7], [-2.1, 2.7]]
+    bore(Object.values(hull), none, none, way, sec, 0, false, true)
+    // Along the water nothing of the hull is left under the track.
+    bore([hull.timber, hull.steel], none, none, way.filter((f) => u(f) > 13), sec.map(([l, h]): P2 => [l * 1.12, h < 0 ? -3 : h]), 0, false, true)
+    // Lined from just inside the lip to the bow.
+    const inner = way.filter((f) => dot(sub(f.p, st[0]), aft) < 0.9 && u(f) < 19.8)
+    bore([], none, hull.steel, inner, sec, 0, false, true)
+    for (const n of ['steel', 'timber', 'flesh', 'roof'] as const) { main[n].pos.push(...hull[n].pos); main[n].nrm.push(...hull[n].nrm); main[n].uv.push(...hull[n].uv) }
+    P = main
   }
 
   // Tentacles, out of the water and over the hull.
@@ -788,11 +826,15 @@ function theme(k: CoasterKit, F: TrackFrame[], fine: boolean, P: Record<'steel' 
     // Arrow slits.
     for (let i = 0; i < 4; i++) { const a = -2.6 + i * 0.75, d: V3 = [Math.cos(a), Math.sin(a), 0]; slab(P.steel, add([c[0], c[1], Z(82.6)], mul(d, 3.95)), mul(d, 0.12), [-d[1] * 0.35, d[0] * 0.35, 0], [0, 0, 0.9]) }
   }
-  { const R = R2(STATION), top = Math.min(...P.roof.pos.filter((_, i) => i % 3 === 1 && Math.abs(P.roof.pos[i - 1] - R[0][0]) < 0.01)); openWalls(P.stone, P.steel, R, Math.min(...R.map(([x, y]) => g(x, y))) - 1, Number.isFinite(top) ? top : Z(81.4), F) }
+  { const R = R2(STATION.map((q, i) => (fine && i === 5 ? [-38, 62.6] : q))), top = Math.min(...P.roof.pos.filter((_, i) => i % 3 === 1 && Math.abs(P.roof.pos[i - 1] - R[0][0]) < 0.01)); (fine ? driveThrough : openWalls)(P.stone, P.steel, R, Math.min(...R.map(([x, y]) => g(x, y))) - 1, Number.isFinite(top) ? top : Z(81.4), F, fine ? { half: 2.1, under: 1.5, over: 2.72 } : { half: 1.7, under: 1.5, over: 2.3 }) }
   // Ragged parapet over the station's outer walls, and the low wall by the lift.
   const ruin = (a: P2, b: P2, z: number, hs: number[]) => {
     const A = k.toModel(a), B = k.toModel(b), d: V3 = [B[0] - A[0], B[1] - A[1], 0], n = hs.length, o = mul(unit([d[1], -d[0], 0]), 0.35)
-    hs.forEach((h, i) => { const c = add([A[0], A[1], 0], mul(d, (i + 0.5) / n)); slab(P.stone, [c[0], c[1], z + h / 2], mul(d, 0.5 / n), o, [0, 0, h / 2]) })
+    hs.forEach((h, i) => { const c = add([A[0], A[1], 0], mul(d, (i + 0.5) / n))
+      // Over a doorway of the close-up model a block starts above the seats; its top stays.
+      const z0 = fine ? Math.max(z, ...F.filter((f) => Math.hypot(f.p[0] - c[0], f.p[1] - c[1]) < 2.4 + Math.hypot(...d) / n / 2 && f.p[2] < z).map((f) => f.p[2] + 2.72)) : z, e = z + h - z0
+      if (e > 0.1) slab(P.stone, [c[0], c[1], z0 + e / 2], mul(d, 0.5 / n), o, [0, 0, e / 2])
+    })
   }
   ruin([-46.6, 56.9], [-55.2, 66.5], Z(81.6), fine ? [1.6, 0.9, 1.9, 1.2, 0.7, 1.4, 1.0] : [1.6, 0.9, 1.6])
   ruin([-49.8, 71.4], [-55.4, 66.8], Z(81.6), fine ? [1.2, 2.0, 1.5, 1.8] : [1.6, 1.9])
@@ -915,7 +957,9 @@ if (import.meta.main) {
       // The kit stands a column under each vertical stretch of a `path`; the real ones are in LEGS.
       clear(supports)
       const copy = (p: Part) => { const q = new Part(); q.pos = [...p.pos]; q.nrm = [...p.nrm]; q.uv = [...p.uv]; return q }
-      const fine = { steel: new Part(), timber: new Part(), flesh: new Part(), bone: new Part(), stone: copy(stone), roof: copy(roof) }
+      // The soffit is 0.44 m higher over the last row's seats than in the low model.
+      const lift = (p: Part) => { for (let i = 1; i < p.pos.length; i += 3) if (Math.abs(p.pos[i] - SOFFIT) < 0.02) p.pos[i] += 0.44; return p }, SOFFIT = Math.min(...stone.pos.filter((_, i) => i % 3 === 1))
+      const fine = { steel: new Part(), timber: new Part(), flesh: new Part(), bone: new Part(), stone: lift(copy(stone)), roof: copy(roof) }
       fineTrack(fine.steel, fine.steel, F, { gauge: 1.7, r: 0.14, top: 0.42, depth: TRACK.DEPTH, width: 0.8, tie: 1.9 })
       theme(k, F, true, fine)
       cutAtDatum(Object.values(fine), 0.8)
