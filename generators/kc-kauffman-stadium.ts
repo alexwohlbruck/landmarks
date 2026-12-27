@@ -292,7 +292,7 @@ function roofs(p: Parts, D: boolean, ring: Side[]) {
       beam(white, [X0 + s * r[0], r[1], r[2]], [X0 + s * q[0], q[1], TZ0 + 0.1], 0.75, 0.9)
   }
 }
-/** A light truss along a line: chords, posts and rows of lamps facing `to`; a plain bar in the low model. */
+/** A light truss along a line: chords, posts and rows of lamps facing `to`; a plain bar with one long lens in the low model. */
 function lightTruss(p: Parts, line: XY[], z0: number, z1: number, D: boolean, to: XY) {
   const { white, lamp, dark } = p
   void dark
@@ -301,7 +301,7 @@ function lightTruss(p: Parts, line: XY[], z0: number, z1: number, D: boolean, to
     let n: XY = [-u[1], u[0]]
     if (n[0] * (to[0] - a[0]) + n[1] * (to[1] - a[1]) < 0) n = [-n[0], -n[1]]
     const at3 = (t: number, o: number, z: number): V3 => [a[0] + u[0] * t + n[0] * o, a[1] + u[1] * t + n[1] * o, z]
-    if (!D) { block(white, at3(l / 2, 0, 0).slice(0, 2) as XY, u, l / 2 + 0.3, 0.55, z0, z1, true); continue }
+    if (!D) { block(white, at3(l / 2, 0, 0).slice(0, 2) as XY, u, l / 2 + 0.3, 0.55, z0, z1, true); lamp.lens(at3(0.2, 0.55, (z0 + z1) / 2), at3(l - 0.2, 0.55, (z0 + z1) / 2), z1 - z0 - 0.8, [n[0], n[1], 0]); continue }
     for (const [o, z] of [[0.5, z0 + 0.15], [0.5, z1 - 0.15], [-0.5, z0 + 0.15], [-0.5, z1 - 0.15], [0.5, (z0 + z1) / 2]]) beam(white, at3(-0.12, o, z), at3(l + 0.12, o, z), 0.24, 0.24)
     const m = Math.max(1, Math.round(l / 3.7))
     for (let k = 0; k <= m; k++) {

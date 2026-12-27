@@ -19,7 +19,7 @@
  */
 import { Part, type V3 } from './mesh'
 import { strokes, type Pt } from './lettering'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { poly, triangulate, writeModel, type XY } from './dresden-semperoper'
 
 const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
@@ -73,7 +73,7 @@ const nsStops = [...new Set([-CX, ...VNS.flatMap((v: number) => [v - VW, v + VW]
 const BOWL = path(ewStops, nsStops)
 
 export function build(hi: boolean) {
-  const C = new Part(), S = new Part(), D = new Part(), Y = new Part(), G = new Part(), L = new Part()
+  const C = new Part(), S = new Part(), D = new Part(), Y = new Part(), G = new Part(), L = new Part(), lamp = new Part()
 
   /** A square bar; `n` = 3 gives a cheaper triangular one. */
   const bar = (p: Part, a: V3, b: V3, w: number, n = 4, ends: boolean | 'foot' = false) => {
@@ -171,7 +171,7 @@ export function build(hi: boolean) {
       bar(C, pt(s, 10, top(10)), pt(n, 10, top(10)), 0.16, 3)
     } else if (i % 2 === 0) bar(C, pt(s, 37.4, lo(37.4)), pt(s, 15.6, top(15.6)), 0.5, 3)
     // rows of floodlights where the girders reach the opening
-    if (hi && i % 3 === 1) { const a = mix(pt(s, 14, 28.7), pt(n, 14, 28.7), 0.2), b = mix(pt(s, 14, 28.7), pt(n, 14, 28.7), 0.8); bar(S, a, b, 0.5, 4, true); bar(C, add(a, [0, 0, 0.25]), add(a, [0, 0, 1.1]), 0.1, 3); bar(C, add(b, [0, 0, 0.25]), add(b, [0, 0, 1.1]), 0.1, 3) }
+    if (hi && i % 3 === 1) { const a = mix(pt(s, 14, 28.7), pt(n, 14, 28.7), 0.2), b = mix(pt(s, 14, 28.7), pt(n, 14, 28.7), 0.8); bar(S, a, b, 0.5, 4, true); lamp.lens(a, b, 0.4, add(pt(s, 13, 28.7), pt(s, 14, 28.7), -1), 0.31); bar(C, add(a, [0, 0, 0.25]), add(a, [0, 0, 1.1]), 0.1, 3); bar(C, add(b, [0, 0, 0.25]), add(b, [0, 0, 1.1]), 0.1, 3) }
   })
   // two video boards, hung in the south-east and north-west corners
   for (const k of [1, -1]) {
@@ -429,7 +429,7 @@ export function build(hi: boolean) {
     }
   }
   for (const p of [C, S, D, Y, G, L]) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i])
-  return { C, S, D, Y, G, L }
+  return { C, S, D, Y, G, L, lamp }
 }
 
 /** A line of capitals between u0 and u1, `h` high, on a face given by `at`. */
@@ -476,6 +476,7 @@ if (import.meta.main) {
       { part: m.Y, material: { ...finish('stadium-yellow', 0xe3b041), floodlight: concourse } },
       { part: m.G, material: finish('grass', 0x7fa45c) },
       { part: m.L, material: { name: 'glass', color: 0x466f70, roughness: 0.2, opacity: 0.5, doubleSided: true } },
+      { part: m.lamp, material: FLOODLIGHT },
     ])
   }
 }

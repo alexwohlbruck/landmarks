@@ -267,6 +267,7 @@ function build(detail: boolean) {
     const A = at(pa, z), B = at(pb, z), u = unit(sub(B, A)), n: V3 = [0, -my, 0]
     for (const q of [A, B]) beam(white, [q[0], q[1], q[2] - 0.9], [q[0], q[1], q[2] + 6], 0.4, 0.4, true, u)
     for (const h of detail ? [4.6, 5.9] : [5.2]) beam(white, [A[0], A[1], A[2] + h], [B[0], B[1], B[2] + h], 0.25, detail ? 0.3 : 1.5)
+    if (!detail) lamp.lens([A[0], A[1], A[2] + 5.2], [B[0], B[1], B[2] + 5.2], 1.1, n, 0.19)
     const m = detail ? 10 : 0
     for (let i = 0; i < m; i++) {
       const c = add(lerp3(A, B, (i + 0.5) / m), [n[0] * 0.55, n[1] * 0.55, 5.3])

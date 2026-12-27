@@ -99,7 +99,7 @@
  *   2019-2022 match the lidar.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, loftSections, mul, quad, rayHit, triangulate, unit, type SectionPt, type XY } from './dc-nationals-park'
 import { cross, sub } from './mesh'
 
@@ -113,7 +113,7 @@ const wallR = (a: number) => rayHit(FIELD, C, dirOf(a))
 const outlineR = (a: number) => rayHit(OUTLINE, C, dirOf(a))
 const at3 = (a: number, r: number, z: number): V3 => [C[0] + dirOf(a)[0] * r, C[1] + dirOf(a)[1] * r, z]
 
-const steel = new Part(), buff = new Part(), roof = new Part(), seats = new Part(), dark = new Part(), red = new Part()
+const steel = new Part(), buff = new Part(), roof = new Part(), seats = new Part(), dark = new Part(), red = new Part(), lamp = new Part()
 
 /**
  * A bevelled post: an upright octagonal prism (a rectangle hw x hd with its
@@ -289,7 +289,7 @@ for (const [x, y, z0] of TOWERS) {
   post(steel, [x, y], [f[0], f[1]], z0 - 0.3, 55, 1.0, 1.0, 0.35) // the mast, a 2 m white truss post
   box(steel, [x, y, 60.5], [t, f, up], [3.3, 1.5, 6.0], true) // the lamp head, 6.6 x 3 x 12 m, 54.5-66.5 m
   const g = (a: number, b: number): V3 => [x + f[0] * 1.53 + t[0] * a, y + f[1] * 1.53 + t[1] * a, 60.5 + b]
-  quad(roof, [g(-2.5, -5.2), g(2.5, -5.2), g(2.5, 5.2), g(-2.5, 5.2)], f) // its lamp grid, framed in white
+  quad(lamp, [g(-2.5, -5.2), g(2.5, -5.2), g(2.5, 5.2), g(-2.5, 5.2)], f) // its lamp grid, framed in white
   const h = (a: number, b: number): V3 => [x - f[0] * 1.53 + t[0] * a, y - f[1] * 1.53 + t[1] * a, 60.5 + b]
   quad(roof, [h(-2.5, -5.2), h(2.5, -5.2), h(2.5, 5.2), h(-2.5, 5.2)], mul(f, -1)) // the open truss behind it
 }
@@ -393,6 +393,7 @@ const parts = [
   { part: seats, material: finish('pf-seats', 0x5f7d6e) },
   { part: dark, material: PALETTE.window },
   { part: red, material: finish('neon-guardians-red', 0xc0504a) },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

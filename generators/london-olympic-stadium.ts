@@ -80,7 +80,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { Part, writeGlb, cross, sub, type V3, type MaterialSpec } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 
 const ID = 'london-olympic-stadium'
 
@@ -149,7 +149,7 @@ const M = {
 }
 
 function build(detail: boolean) {
-  const white = new Part(), membrane = new Part(), wrap = new Part(), claret = new Part(), blue = new Part(), dark = new Part()
+  const white = new Part(), membrane = new Part(), wrap = new Part(), claret = new Part(), blue = new Part(), dark = new Part(), lamp = new Part()
   const N = detail ? 112 : 56 // truss bays
   const SEG = detail ? 112 : 56 // facade / roof segments
 
@@ -222,6 +222,7 @@ function build(detail: boolean) {
     const a = add(c, scl(along, -7)), b = add(c, scl(along, 7)), tip = add(add(c, scl(o, 2)), [0, 0, -9])
     for (const [u, v] of [[a, b], [b, tip], [tip, a]] as [V3, V3][]) rod(white, u, v, detail ? 0.4 : 0.55, detail ? 4 : 3)
     rod(dark, add(a, [0, 0, -1.4]), add(b, [0, 0, -1.4]), 0.8, 4) // the lamp bar
+    lamp.lens(add(a, add(scl(along, 0.3), [0, 0, -1.4])), add(b, add(scl(along, -0.3), [0, 0, -1.4])), 0.95, add(scl(o, -1), [0, 0, -1]), 0.63) // its lenses, down toward the pitch
     if (detail) {
       const back = add(c, scl(o, 7))
       rod(white, a, back, 0.3, 4)
@@ -293,6 +294,7 @@ function build(detail: boolean) {
     { part: claret, material: M.claret },
     { part: blue, material: M.blue },
     { part: dark, material: M.dark },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

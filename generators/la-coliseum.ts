@@ -548,6 +548,7 @@ export function build(detail: boolean) {
     const l = Math.hypot(x, y), n: XY = [-x / l, -y / l], s: XY = [-n[1], n[0]], q = (a: number, b: number): XY => [x + s[0] * a + n[0] * b, y + s[1] * a + n[1] * b]
     shaft(pale, [x, y], 0.75, 0, 0.45, z - 0.3, detail ? 10 : 6)
     prism(dark, [q(-w / 2, 0.45), q(w / 2, 0.45), q(w / 2, 0.95), q(-w / 2, 0.95)], z - h, z, dark, true)
+    if (!detail) lamp.lens(at(q(0.35 - w / 2, 0.95), z - h / 2), at(q(w / 2 - 0.35, 0.95), z - h / 2), h - 0.7, [n[0], n[1], 0])
     const rows = detail ? (h > 3 ? 5 : 2) : 0
     for (let i = 0; i < rows; i++) for (let j = 0; j < 6; j++) { const a = -w / 2 + ((j + 0.5) * w) / 6, zz = z - ((i + 0.5) * h) / rows; face(lamp, [at(q(a - 0.38, 1.04), zz - 0.36), at(q(a + 0.38, 1.04), zz - 0.36), at(q(a + 0.38, 1.04), zz + 0.36), at(q(a - 0.38, 1.04), zz + 0.36)], [n[0], n[1], 0]) }
   }

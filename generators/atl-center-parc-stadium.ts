@@ -74,7 +74,7 @@
  * canopy, the north plaza's ticket buildings (separate OSM buildings).
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, loftSections, mul, quad, unit, type SectionPt, type XY } from './dc-nationals-park'
 
 const F = 2 // the field, above z = 0
@@ -82,7 +82,7 @@ const C: XY = [0, -10]
 const dirOf = (a: number): XY => [Math.sin((a * Math.PI) / 180), Math.cos((a * Math.PI) / 180)]
 const at = (a: number, r: number, z: number): V3 => { const d = dirOf(a); return [C[0] + d[0] * r, C[1] + d[1] * r, z] }
 
-const seats = new Part(), brick = new Part(), stone = new Part(), canopy = new Part(), steel = new Part(), glass = new Part()
+const seats = new Part(), brick = new Part(), stone = new Part(), canopy = new Part(), steel = new Part(), glass = new Part(), lamp = new Part()
 const S = (r: number, z: number, part: Part | null): SectionPt => ({ r, z: z + F, part })
 
 // [θ, rw, rj, cf, cb, ro], lidar, smoothed.
@@ -211,7 +211,7 @@ for (const [x, y] of [[-86.6, 52.9], [-84, 66]] as XY[]) {
   const toField = unit([-20 - x, 20 - y, 0]), t: V3 = [toField[1], -toField[0], 0]
   box(steel, [x, y, 34 + F], [t, toField, [0, 0, 1]], [0.9, 0.9, 10], false)
   box(steel, [x, y, 43 + F], [t, toField, [0, 0, 1]], [3.5, 1, 2.2], true)
-  box(stone, add([x, y, 43 + F], mul(toField, 1.05)), [t, toField, [0, 0, 1]], [3.2, 0.05, 1.9])
+  box(lamp, add([x, y, 43 + F], mul(toField, 1.05)), [t, toField, [0, 0, 1]], [3.2, 0.05, 1.9])
 }
 
 // ---------------------------------------------------------------------------
@@ -222,6 +222,7 @@ const parts = [
   { part: canopy, material: finish('center-parc-canopy', 0x8a9893) },
   { part: steel, material: finish('center-parc-steel', 0x4d555c) },
   { part: glass, material: PALETTE.window },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

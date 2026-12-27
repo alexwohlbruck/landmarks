@@ -132,7 +132,7 @@
  *   east front (May and June 2026) are permanent.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { quad } from './dc-nationals-park'
 import { save } from './chi-aon-center'
 
@@ -372,7 +372,7 @@ function rod(p: Part, a: V3, b: V3, r: number, cap = 0) { // cap: -1 closes the 
 }
 
 function buildDetail() {
-  const concrete = new Part(), red = new Part(), grey = new Part(), white = new Part(), dark = new Part(), win = new Part()
+  const concrete = new Part(), red = new Part(), grey = new Part(), white = new Part(), dark = new Part(), win = new Part(), lamp = new Part()
   const RO = se(114, 130.5, 3.0), RF = se(51.4, 68.6, 5.2), RI = se(65, 91, 2.6)
   const M = NC // bowl rays: one on every column
   const TJ = arcAngles(RO, M), TC = TJ
@@ -568,6 +568,7 @@ function buildDetail() {
     for (const e of [-1.5, 1.5]) rod(p, top(0.96), F(k, 3.4, e, 46.2), r) // the A-frame down to the column's head
     const g0 = Rf(k, 0.012, 0), g1 = Rf(k + 1, 0.012, 0), gl = Math.hypot(g1[0] - g0[0], g1[1] - g0[1]), gx = (g1[0] - g0[0]) / gl, gy = (g1[1] - g0[1]) / gl
     const L = (dd: number, x: number, zz: number): V3 => [g0[0] + gx * x - gy * dd, g0[1] + gy * x + gx * dd, zz] // along the opening's edge
+    for (const x of [gl * 0.35, gl * 0.65]) lamp.lens(L(0.1, x - 0.58, 47.95), L(0.1, x + 0.58, 47.95), 0.86, [-gy, gx, 0])
     for (const x of [gl * 0.35, gl * 0.65]) hexa(white, [L(-0.2, x - 0.7, 47.4), L(-0.2, x + 0.7, 47.4), L(0.1, x + 0.7, 47.4), L(0.1, x - 0.7, 47.4)], [L(-0.2, x - 0.7, 48.7), L(-0.2, x + 0.7, 48.7), L(0.1, x + 0.7, 48.5), L(0.1, x - 0.7, 48.5)]) // floodlights
   }
 
@@ -579,6 +580,7 @@ function buildDetail() {
     { part: white, material: PALETTE.trim },
     { part: dark, material: finish('azteca-dark', 0x474b52) },
     { part: win, material: { ...PALETTE.window, color: 0x55606b } },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

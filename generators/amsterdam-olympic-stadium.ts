@@ -655,7 +655,7 @@ export function build(detail: boolean) {
         for (const h of [0.95]) bar(stone, at(-HW, 0.3, z + h), at(HW, 0.3, z + h), 0.08, 0.08, nV)
         for (const u of [-1.5, 0, 1.5]) { box(dark, f, u - 0.42, u + 0.42, -1.15, -0.75, z + 0.3, z + 0.95, 's'); box(lamp, f, u - 0.36, u + 0.36, -1.23, -1.1, z + 0.36, z + 0.89, 'fs') }
         for (const u of [-0.9, 0.9]) box(dark, f, u - 0.05, u + 0.05, -1, -0.9, z + 0.1, z + 0.35, 'tds')
-      } else box(dark, f, -HW + 0.4, HW - 0.4, -1.2, -0.7, z + 0.3, z + 0.95)
+      } else { box(dark, f, -HW + 0.4, HW - 0.4, -1.2, -0.7, z + 0.3, z + 0.95); lamp.lens(at(0.6 - HW, -1.2, z + 0.62), at(HW - 0.6, -1.2, z + 0.62), 0.5, [-nV[0], -nV[1], 0]) }
     }
     if (detail) { // the ladder
       for (const u of [1.55, 1.95]) bar(stone, at(u, 0.32, 3), at(u, 0.32, 33.6), 0.08, 0.08, nV)

@@ -370,8 +370,10 @@ function legs(p: Part, b: [number, number, number][], n: number, w: number) {
   }
 }
 
+const lens = new Part() // the low model's lamp faces
 function lights() {
   for (const b of BANKS) {
+    for (let i = 0; i + 1 < b.length; i++) lens.lens([b[i][0], b[i][1], b[i][2] - 1.35], [b[i + 1][0], b[i + 1][1], b[i + 1][2] - 1.35], 1.9, [-b[i][0], -b[i][1], 0], 0.86)
     for (let i = 0; i + 1 < b.length; i++) turned(conc, [b[i][0], b[i][1]], [b[i + 1][0], b[i + 1][1]], -0.8, 0.8, b[i][2] - 2.7, b[i][2], b[i + 1][2] - 2.7, b[i + 1][2])
     legs(conc, b, 6, 0.8)
   }
@@ -393,6 +395,7 @@ function build() {
     { part: dark, material: finish('ah-charcoal', 0x4f535a) },
     { part: shade, material: finish('ah-shade', 0x7d7a76) },
     { part: win, material: PALETTE.window },
+    { part: lens, material: FLOODLIGHT },
   ], EXTRAS, 6500)
 }
 

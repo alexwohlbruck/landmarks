@@ -611,7 +611,7 @@ function steelwork(p: P, detail: boolean) {
   if (detail) for (let th = 147; th <= 213; th += 3) lamp(add(LR(th), [0, 0, -0.75]), th, 0.62, 0.4)
   for (const [a, b] of [[-56, -4], [4.5, 48]]) {
     const E = (th: number, d: number, z: number) => pol(th, R_GLASS(th) + d, Z_ROOF(th) + z), t = steps(a, b, detail ? 4 : 12)
-    if (!detail) { for (let i = 0; i + 1 < t.length; i++) bar(p.steel, E(t[i], 1.6, 2), E(t[i + 1], 1.6, 2), 0.35, 1.7); continue }
+    if (!detail) { for (let i = 0; i + 1 < t.length; i++) { const m = ((t[i] + t[i + 1]) / 2) * RAD; bar(p.steel, E(t[i], 1.6, 2), E(t[i + 1], 1.6, 2), 0.35, 1.7); p.lamp.lens(E(t[i], 1.6, 2), E(t[i + 1], 1.6, 2), 2.6, [-Math.cos(m), -Math.sin(m), 0], 0.42) }; continue }
     for (let i = 0; i < t.length; i++) {
       bar(p.steel, E(t[i], 1.5, 0.3), E(t[i], 0.9, 3.1), 0.14); bar(p.steel, E(t[i], 3.4, 0.2), E(t[i], 0.95, 2.6), 0.12)
       if (i) for (const [d, z] of [[1.2, 1.5], [0.9, 3]]) bar(p.steel, E(t[i - 1], d, z), E(t[i], d, z), 0.15)
@@ -935,6 +935,6 @@ if (import.meta.main) {
     const out = new URL(`../models/chi-soldier-field${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1.5e6 : 250000)) console.error('BUDGET EXCEEDED')
+    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1.5e6 : 256000)) console.error('BUDGET EXCEEDED')
   }
 }

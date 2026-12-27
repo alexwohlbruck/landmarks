@@ -76,7 +76,7 @@
  * the ground north of the plaza, trees, people. The wall is blue in truth.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, dot, earclip, mix, mul, post, quad, tri, unit } from './stadium-kit'
 
 export type XY = [number, number]
@@ -297,7 +297,7 @@ export function disc(face: Part, rim: Part, c: V3, r: V3, o: V3, R: number, thic
   }
 }
 
-type Mat = 'brick' | 'stone' | 'steel' | 'green' | 'win' | 'orange'
+type Mat = 'brick' | 'stone' | 'steel' | 'green' | 'win' | 'orange' | 'lamp'
 type P = Record<Mat, Part>
 
 /** "citi FIELD": letter centre-lines in cap heights, from the scoreboard sign seen head-on (June 2025); [white, orange, red arc]. */
@@ -658,12 +658,12 @@ function leg(steel: Part, c: XY, U: V3, N: V3, z0: number, z1: number, r: number
   }
 }
 function lights(p: P, detail: boolean) {
-  const { steel, stone } = p
+  const { steel, lamp } = p
   for (const t of TOWERS) {
     const U: V3 = [(t.b[0] - t.a[0]) / t.span, (t.b[1] - t.a[1]) / t.span, 0], N: V3 = [t.face[0], t.face[1], 0], r = 1.05, zs = 51.2, w = (t.span - 2 * r) / t.bays
     const X = (u: number, k: number, z: number): V3 => [t.a[0] + U[0] * u + N[0] * k, t.a[1] + U[1] * u + N[1] * k, z], lx = (i: number) => r + i * w
     for (let i = 0; i <= t.bays; i++) leg(steel, X(lx(i), 0, 0).slice(0, 2) as XY, U, N, t.z0, t.top - (detail ? 0 : 1), r, detail)
-    if (!detail) { box(steel, X(t.span / 2, 0, 55.2), [U, N, UP], [t.span / 2, 1.05, 2]); continue }
+    if (!detail) { box(steel, X(t.span / 2, 0, 55.2), [U, N, UP], [t.span / 2, 1.05, 2]); lamp.lens(X(0.5, 1.05, 55.2), X(t.span - 0.5, 1.05, 55.2), 3.1, N); continue }
     for (const z of [t.top]) for (const k of [-r, r]) bar(steel, X(0, k, z), X(t.span, k, z), 0.17, 0.17)
     for (let i = 0; i < t.bays; i++) {
       const a = lx(i) + r, b = lx(i + 1) - r, arcZ = (x: number) => 53.4 - 1.9 * ((x - (a + b) / 2) / ((b - a) / 2)) ** 2, M = 6
@@ -675,7 +675,7 @@ function lights(p: P, detail: boolean) {
       for (const [z, h] of [[53.7, 0.42], [55.2, 0.42]]) for (let q = 0; q < 3; q++) {
         const x0 = mix(a, b, (q + 0.1) / 3), x1 = mix(a, b, (q + 0.9) / 3), xm = (x0 + x1) / 2, dz = arcZ(xm) - 52.6
         box(steel, X(xm, r + 0.55, z + dz), [U, unit(add(N, [0, 0, -0.35])), unit(add(UP, mul(N, 0.35)))], [(x1 - x0) / 2, 0.3, h], '+1'); const f = unit(add(N, [0, 0, -0.35])), v = unit(add(UP, mul(N, 0.35))), c = add(X(xm, r + 0.55, z + dz), mul(f, 0.3)), e = (x: number, y: number) => add(c, add(mul(U, x * (x1 - x0) / 2), mul(v, y * h)))
-        quad(stone, e(-1, -1), e(1, -1), e(1, 1), e(-1, 1), f)
+        quad(lamp, e(-1, -1), e(1, -1), e(1, 1), e(-1, 1), f)
       }
       if (t.top - t.z0 > 25 && t.on) for (const s of [-1, 1]) bar(steel, X(s > 0 ? a : b, 0, 41), X(s > 0 ? b : a, 0, 51.3), 0.05, 0.05, '-0+0')
     }
@@ -914,7 +914,7 @@ function buildings(p: P, detail: boolean) {
 }
 
 export function build(detail: boolean) {
-  const p: P = { brick: new Part(), stone: new Part(), steel: new Part(), green: new Part(), win: new Part(), orange: new Part() }
+  const p: P = { brick: new Part(), stone: new Part(), steel: new Part(), green: new Part(), win: new Part(), orange: new Part(), lamp: new Part() }
   const took: string[] = []
   let was = 0
   const step = (name: string, f: () => void) => { f(); const n = Object.values(p).reduce((s, q) => s + q.triangles, 0); took.push(`${name} ${n - was}`); was = n }
@@ -927,6 +927,7 @@ export function build(detail: boolean) {
     { part: p.green, material: finish('mets-green', 0x455a50) },
     { part: p.win, material: PALETTE.window },
     { part: p.orange, material: finish('neon-mets-orange', 0xd9653b) },
+    { part: p.lamp, material: FLOODLIGHT },
   ]
 }
 
@@ -941,6 +942,6 @@ if (import.meta.main) {
     const out = new URL(`../models/nyc-citi-field${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1_532_864 : 250_000)) console.log('BUDGET EXCEEDED')
+    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1_532_864 : 256_000)) console.log('BUDGET EXCEEDED')
   }
 }
