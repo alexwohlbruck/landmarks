@@ -240,7 +240,9 @@ export async function writeLods(name: string, extras: Record<string, unknown>, l
   for (const l of lods) {
     const used = l.parts.filter((x) => x.part.triangles > 0)
     const tris = used.reduce((s, x) => s + x.part.triangles, 0)
-    if (used.length > (l.file.endsWith('.detail.glb') ? 12 : 6)) throw new Error(`${l.file}: ${used.length} materials`)
+    // The map's own ground (grass, path) comes on top of a model's own materials.
+    const own = used.filter((x) => !/^(grass|path)(-|$)/.test(x.material.name)).length
+    if (own > (l.file.endsWith('.detail.glb') ? 12 : 6)) throw new Error(`${l.file}: ${own} materials`)
     console.log(l.file, used.map((x) => `${x.material.name}:${x.part.triangles}`).join(' '))
     if (tris > l.maxTris) throw new Error(`${l.file}: ${tris} triangles > ${l.maxTris}`)
     const glb = writeGlb(name, used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', ...extras })
@@ -483,7 +485,10 @@ function build(detail: boolean) {
     face(concrete, back, nrm) // the grey inside of the cage, behind the lamps
     for (let row = 0; row < 4; row++) for (let col = 0; col < 6; col++) {
       const y = HH / 8 + (row * HH) / 4, hw = half(y) - 1.1
-      obox(lamp, Q(-hw + (2 * hw * col) / 5, y - 0.9, -0.9), s, up, -1.1, 1.1, -0, 1.8, 0, 0.9)
+      // a lamp box, its lens toward the arena
+      const cx = -hw + (2 * hw * col) / 5, at = (dn: number) => [[-1.1, -0.9], [1.1, -0.9], [1.1, 0.9], [-1.1, 0.9]].map(([a, b]) => Q(cx + a, y + b, dn)), f = at(-0.1), r = at(-0.9)
+      face(lamp, f, nrm)
+      for (let k = 0; k < 4; k++) { const j = (k + 1) % 4; face(lamp, [f[k], f[j], r[j], r[k]], vsub(vlerp(f[k], f[j], 0.5), Q(cx, y, -0.1))) }
     }
     bar(white, [tx, ty, COL - 10], Q(0, 7, -DEP), 1.1, 1.1, [0, 0, 1], false)
     bar(white, [tx, ty, COL - 0.5], Q(0, 0, -0.8), 1.4, 1.4, [0, 0, 1], false)

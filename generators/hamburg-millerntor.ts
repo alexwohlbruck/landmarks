@@ -825,9 +825,9 @@ function build(detail: boolean) {
   const soffit = (p: V3, n: V3) => (n[2] < -0.5 && p[2] > LIFT + SOFFIT - 2 ? 0.45 : terrace(p, n))
   // from street heights to the model's: y = 0 is the lowest drawn ground, and everything that stood on the street runs down to it
   for (const part of [brick, pale, roof, win, lamp, red, slate, peach, lime, sky, lilac]) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = Math.abs(part.pos[i]) < 1e-6 ? 0 : part.pos[i] + LIFT
-  if (!detail) sky.take(lilac) // the low model has materials enough: the two coolest solar bands share one
+  if (!detail) brick.take(red) // the low model has materials enough: the brick and the club's dark red share one
   return [
-    { part: brick, material: finish('millerntor-brick', 0x934f41) },
+    { part: brick, material: { ...finish('millerntor-brick', 0x934f41), ...(!detail && { floodlight: terrace }) } },
     { part: pale, material: { ...finish('millerntor-mint', 0xd0e9da), ...(detail && { floodlight: seatsLit }) } },
     { part: roof, material: { ...PALETTE.roof, color: 0xb4b9ba, floodlight: terrace } },
     { part: win, material: { ...PALETTE.window } },
