@@ -40,7 +40,13 @@
  * since the map's ground has no trench. Heights of the platform; the two signs' sizes.
  * SIMPLIFIED: timber is drawn about half as thick again as it is, so that it reads as beams
  * (the user's wish); about every second ledger, one diagonal to every second panel.
- * Left out: trains, flags, fences, planting, the workshops inside the two loops.
+ * Left out: flags, fences, planting, the workshops inside the two loops.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one train, six cars of two rows of two by
+ * Morgan, runs the measured track in a loop of about 2 min, empty, at the speed the energy
+ * check gives; tunnel, lift, station and brakes are paced by estimate. Frame 0 has it standing in the
+ * station. Red shells with gold panels and black pads are from photos 34 (2024), T1 and T2; until
+ * about 2018 the cars were white and teal. BELMONT PARK on the first car's black front is left out.
  *
  * COLOURS: from the 2023 and 2024 photos. The track is dark red with black rails, ties and
  * caps, the handrails white; until about 2018 they were coral and teal.
@@ -63,10 +69,13 @@
  *   V  "Giant Dipper (San Diego) 2019.webm", Sebastian Wallroth, 2019, public domain
  *   F1, F2, F3 "Belmont Park", flickr.com/photos/rollercoasterphilosophy/52792240550, 52791292792, 52792296708, Jeremy Thompson, 2023, CC BY 2.0
  *   F4, F5 the same, 52883004025, 52883057243 (night), Jeremy Thompson, 2023, CC BY 2.0
+ *   T1, T2 "Belmont Park", flickr.com/photos/rollercoasterphilosophy/52792295158, 52791289452, Jeremy Thompson, 2023, CC BY 2.0
  *   F6 "Belmont Park - Mission Beach", flickr.com/photos/chrisinphilly5448/44668430804, chrisinphilly5448, 2018, CC BY-SA 2.0
  */
 import type { TrackFrame } from './coaster-kit'
-import { add, clearOf, dot, mul, poly, unit, type P2 } from './heidepark-krake'
+import { shell } from './carowinds-vortex'
+import { train, type CarParts } from './coaster-train'
+import { add, clearOf, dot, mul, poly, slab, unit, type P2 } from './heidepark-krake'
 import { Pen, strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -621,6 +630,46 @@ const MATS = {
   black: finish('dipper-black', 0x4a464a), red: finish('dipper-red', 0xa23a40), navy: finish('dipper-navy', 0x28445f), neon: finish('neon-belmont-red', 0xc02c3a), lamp: finish('lamp-dipper', 0xf3e6c4),
   teal: finish('dipper-teal', 0x5aa5a0), wood: finish('dipper-boards', 0xb98f66), grey: finish('dipper-trellis', 0xa39e98),
 }
+/** Metres from one car to the next. */
+const PITCH = 2.45
+/**
+ * The train: six Morgan cars of two rows of two, red shells with a gold panel beside each row,
+ * black pads on the seats, a red cowl leaning forward at the front, and on the first car a rounded
+ * front with a black plate. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const CAR = finish('dipper-car-red', 0xc02a30), GOLD = finish('dipper-car-gold', 0xc9a04c)
+  const make = (nose: boolean): CarParts => {
+    const red = new Part(), gold = new Part(), dark = new Part(), w = 0.62
+    slab(dark, [0, 0, 0.2], [1.05, 0, 0], [0, 0.5, 0], [0, 0, 0.06])
+    slab(red, [-0.1, 0, 0.32], [1.04, 0, 0], [0, w - 0.01, 0], [0, 0, 0.07])
+    for (const s of [1, -1]) for (const x of [0.72, -0.72]) slab(dark, [x, s * 0.55, 0.13], [0.16, 0, 0], [0, 0.06, 0], [0, 0, 0.13], 'dD')
+    for (const x of [0.2, -0.72]) {
+      // One row: the seat's shell, its side panels, its padded back and cushion.
+      shell(red, [[x - 0.4, 0.28], [x + 0.25, 0.28], [x + 0.22, 0.58], [x - 0.43, 0.58]], w, [0])
+      for (const s of [1, -1]) {
+        poly(red, [[x - 0.43, s * w, 0.58], [x + 0.22, s * w, 0.58], [x + 0.19, s * w, 0.92], [x - 0.47, s * w, 0.97]], [0, s, 0], true)
+        poly(gold, [[x - 0.35, s * (w + 0.012), 0.37], [x + 0.16, s * (w + 0.012), 0.37], [x + 0.12, s * (w + 0.012), 0.82], [x - 0.38, s * (w + 0.012), 0.86]], [0, s, 0])
+      }
+      slab(red, [x - 0.45, 0, 0.84], [0.03, 0, 0], [0, w - 0.01, 0], [-0.035, 0, 0.28], 'd')
+      slab(dark, [x - 0.4, 0, 0.92], [0.045, 0, 0], [0, w - 0.05, 0], [-0.06, 0, 0.26], 'd')
+      slab(dark, [x - 0.12, 0, 0.6], [0.22, 0, 0.02], [0, w - 0.05, 0], [0, 0, 0.05], 'dbB')
+    }
+    // The cowl in front of the first row, with a padded rim.
+    const cowl: P2[] = nose ? [[0.66, 0.24], [1.3, 0.24], [1.27, 0.5], [1.12, 0.78], [0.84, 0.99], [0.66, 0.99]] : [[0.62, 0.26], [1, 0.26], [1.18, 0.95], [0.86, 1], [0.66, 0.98]]
+    shell(red, cowl, w)
+    slab(dark, [nose ? 0.72 : 0.94, 0, 1.0], [0.1, 0, 0], [0, w - 0.02, 0], [0, 0, 0.04], 'd')
+    if (nose) {
+      // The plate and its gold edge, lifted off the shell along normals shared at the folds.
+      const n = [1, 2, 3].map((i) => unit([cowl[i + 1][1] - cowl[i][1], 0, cowl[i][0] - cowl[i + 1][0]])), at = (i: number, y: number, h: number): V3 => add([cowl[i][0], y, cowl[i][1]], mul(unit(add(n[Math.max(0, i - 2)], n[Math.min(2, i - 1)])), h))
+      for (let i = 1; i < 4; i++) for (const [p, y, h] of [[gold, 0.54, 0.012], [dark, 0.49, 0.026]] as [Part, number, number][]) poly(p, [at(i, y, h), at(i, -y, h), at(i + 1, -y, h), at(i + 1, y, h)], n[i - 1])
+      for (const s of [1, -1]) poly(gold, [[0.74, s * (w + 0.012), 0.36], [1.18, s * (w + 0.012), 0.36], [1.14, s * (w + 0.012), 0.52], [1.02, s * (w + 0.012), 0.72], [0.74, s * (w + 0.012), 0.88]], [0, s, 0])
+    }
+    return [{ part: red, material: CAR }, { part: gold, material: GOLD }, { part: dark, material: MATS.black }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 6 }, (_, i) => (i ? rest : first))
+}
 async function build(file: string, fine: boolean, tris: number, bytes: number) {
   const keys = Object.keys(MATS) as Key[], P = Object.fromEntries(keys.map((k) => [k, new Part()])) as Parts
   track(P, fine); timber(P, fine)
@@ -629,7 +678,10 @@ async function build(file: string, fine: boolean, tris: number, bytes: number) {
   if (keys.some((k) => P[k].pos.some((v) => !Number.isFinite(v)))) throw new Error(`${file}: a vertex is not a number`)
   for (const k of keys) for (let i = 1; i < P[k].pos.length; i += 3) P[k].pos[i] = Math.max(0, P[k].pos[i])
   const parts = keys.filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: MATS[k] })), triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
-  const glb = writeGlb('Giant Dipper', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 21.7, trackLength: Math.round(N * STEP) })
+  const crest = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a)).s
+  const run = fine ? train(F, trainCars(), { start: (STATION[0] + STATION[1]) / 2, lift: LIFT[0], crest, brake: COVER[0], creep: 4, chain: 2.6, losses: [0.016, 0], dwell: 10 }, { pitch: PITCH, base: 1.44, off: 0.05, twist: 1.5 }) : undefined
+  if (run) console.log(run.report)
+  const glb = writeGlb('Giant Dipper', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 21.7, trackLength: Math.round(N * STEP) }, run)
   console.log(`${file}: ${triangles} triangles, ${glb.length} bytes; ${parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')}`)
   if (triangles > tris || glb.length > bytes) throw new Error(`${file}: over budget`)
   await Bun.write(new URL(`../models/${file}`, import.meta.url).pathname, glb)
