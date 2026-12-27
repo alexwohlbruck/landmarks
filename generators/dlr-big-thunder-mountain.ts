@@ -395,7 +395,7 @@ function rock(fine: boolean, [salmon, red, pale]: Part[], dark: Part) {
     if (P.reduce((s, v) => s + worn(o, ...v), 0) / 3 > 0.5 && n[2] < 0.7) return red
     const b = bedAt(BEDS, ...c).tone
     return b === 2 && fine ? pale : b === 1 ? red : salmon
-  }, fine ? 52 : 115)
+  }, fine ? 32 : 28)
 }
 
 // ----------------------------------------------------------- buildings ----
@@ -664,7 +664,7 @@ function siding(rail: Part, timber: Part, fine: boolean) {
 /** The mountain is floodlit in amber from below: strongest on the peaks' sides. */
 const floodlight = (p: V3, n: V3) => (p[2] < 6 ? 0 : Math.min(1, (p[2] - 6) / 9) * (0.35 + 0.45 * Math.max(0, 1 - Math.abs(n[2]))) * (Math.hypot(p[0] + 1, p[1] - 5) < 16 ? 1 : 0.5))
 const COLOUR = {
-  rock: { ...finish('btm-anaheim-rock', 0xcf9470), floodlight }, clay: { ...finish('btm-anaheim-foot', 0xb87558), floodlight }, pale: { ...finish('btm-anaheim-sandstone', 0xe6c19c), floodlight },
+  rock: { ...finish('btm-anaheim-rock', 0xcf9470), floodlight }, clay: { ...finish('btm-anaheim-foot', 0xbd7c5e), floodlight }, pale: { ...finish('btm-anaheim-sandstone', 0xdcb089), floodlight },
   dark: finish('btm-anaheim-shadow', 0x4a413e), rail: finish('btm-anaheim-rail', 0x6d4a40), timber: finish('btm-anaheim-timber', 0x7d6552), roof: finish('btm-anaheim-shingle', 0x8b7f74),
   red: finish('btm-anaheim-red', 0xb8393a), green: finish('btm-anaheim-green', 0x3f7560), orange: finish('btm-anaheim-ochre', 0xdca24a), window: { ...finish('window', 0x64798a), panes: true }, lamp: finish('neon-lantern', 0xf3d9a4),
 }
