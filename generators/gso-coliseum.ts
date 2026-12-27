@@ -31,10 +31,9 @@
  * NORTH AND SOUTH SIDES: the corner seen in photo 1, continued. The entrance
  *   blocks on the north are in the orthophotos (OSM leaves them out); their
  *   heights and faces are estimates.
- * SIGN: FIRST HORIZON COLISEUM. That it was put up on the west side in 2026 is
- *   a published fact (press release and News & Record, see the catalog). No
- *   open photo shows it, so the letters are a plain sans, and their size and
- *   colour are estimates; the bank's logo is left out.
+ * SIGN LEFT OUT: a FIRST HORIZON COLISEUM sign went up on the west side in
+ *   2026 (press release and News & Record, see the catalog), but no open photo
+ *   shows its lettering, size or colour.
  * UNDER THE DECK: the ground-floor front between the towers is in shade in
  *   photos 2 and 3; it is drawn as plain glazing, an estimate.
  * SPECIAL EVENTS CENTER: south wall seen in part in photo 2; the north and
@@ -68,8 +67,7 @@
 import { Kit, type Wall, type XY } from './dur-hill-building'
 import { bar } from './gso-fields-house'
 import { facing, rect } from './gso-preyer-courthouse'
-import { sans, turned } from './gso-woolworth'
-import { Pen, strokes } from './lettering'
+import { turned } from './gso-woolworth'
 import type { V3 } from './mesh'
 import { finish } from './palette'
 import { earcut } from './sf-de-young'
@@ -84,7 +82,7 @@ const HALL = 19.8, WEST = 11.6
 function build(detail: boolean) {
   const base = {
     concrete: finish('pale-concrete', 0xc9c4b8), brick: finish('coliseum-brick', 0xa56b58), white: finish('white-panel', 0xe4e7e8),
-    window: { name: 'window', color: 0x64889a, roughness: 0.3 }, roof: finish('white-roof', 0xe9e6dc), sign: finish('neon-white', 0xf4f7fb, 0.6),
+    window: { name: 'window', color: 0x64889a, roughness: 0.3 }, roof: finish('white-roof', 0xe9e6dc),
   }
   const k = new Kit(detail ? { ...base, shade: finish('concrete-shade', 0xa8a499), green: finish('sea-green', 0x5c8f86), dark: finish('charcoal', 0x4a4f57) } : base, 'concrete', detail)
   if (!detail) Object.assign(k.parts, { shade: k.parts.concrete, green: k.parts.white, dark: k.parts.window })
@@ -176,16 +174,6 @@ function build(detail: boolean) {
     for (const side of ['e', 'w'] as const) for (const y of [39.5, 104.6]) facing(k, side, side === 'e' ? x1 : -x0, y).rect('shade', -3.1, 3.1, 28.9, 34.2, 0.05)
     for (const x of [24.6, 33]) for (const y of [98, 91.4, 85, 59, 52.6, 46.1]) k.box(rect(x - 1, x + 1, y - 1, y + 1), ARM - 0.3, ARM + 1.1, 'concrete', 'dark')
   }
-  // The name on the west side.
-  const sign = facing(k, 'w', -XW + 1.3, MID)
-  {
-    // The shared sans, wider, with a Z of its own.
-    const [a, b] = [sans('FIRST HORI'), sans('ON COLISEUM')], gap = 0.27, z = 0.4, pen = new Pen()
-    pen.add(a.pen).add(new Pen().moveTo([0, 1]).lineTo([z, 1]).lineTo([0, 0]).lineTo([z, 0]), a.width + gap).add(b.pen, a.width + z + 2 * gap)
-    const L = a.width + z + 2 * gap + b.width, half = 21, kx = (2 * half) / L
-    strokes(P.sign, pen.paths, { width: 0.19, depth: 0, flat: true, place: (u, v) => sign.p(u * kx - half, 25.95 + v * 2.1, 0.14) })
-  }
-
   // ---- North entrance blocks (estimated)
   for (const [q, top] of [[rect(1, 18.5, YN - 0.5, 140.9), 9], [rect(33.2, 50.6, YN - 0.5, 140.9), 9], [rect(18.5, 33.2, YN - 0.5, 143.4), 12.4]] as [XY[], number][]) {
     walls(q, Z0, top - 0.15, 'brick'); k.roof(q, top, top - 0.4, 0.35, 'roof', 0.15, 'concrete')
