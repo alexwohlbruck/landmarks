@@ -70,6 +70,11 @@ Anywhere else, read the file and follow it step by step. Ignore the
 - **Credit the author.** Ask who to credit as a model's creator and their
   GitHub username (or GitLab, Codeberg or Bitbucket username, or profile
   URL) unless the user has said. Never guess one.
+- **Credit the artists and architects.** When a model depicts someone's art
+  or architecture (a mural, a sculpture, a designed building or bridge), add
+  them to its `credits` with a `role` that says what they made and a checked
+  `url` to their website or biography page, such as Wikipedia. Never guess a
+  name or a link. See `credits` in [`docs/reference.md`](docs/reference.md).
 - **Screenshots in Parchment.** To see a model in the real map app
   (`tools/app-shot.mjs`), use a Parchment dev or preview server, not
   production: production's API refuses other origins. Sign in without the

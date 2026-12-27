@@ -74,6 +74,13 @@ Models accept the following fields in addition to geometry paths:
   `@` prefix; use `alexwohlbruck` as the stored form. A GitHub identity takes
   precedence over the other hosts, a custom profile URL and the default avatar. Current local
   models credit Alex Wohlbruck (`github: "alexwohlbruck"`) and Claude (`model: "Claude Opus 5.5"`).
+  Credit the artists and architects of what the model depicts too, after its
+  makers: the painter of a mural, the sculptor of a statue, the architect of a
+  building. Their `role` says what they made (`architect of the building`,
+  `artist of the mural "Facets" (2019)`), so that nobody takes them for the
+  modeller. Their `url` is their own website, their Wikipedia article, or
+  another page about them, opened and checked to be the right person or firm.
+  Take the name from a source in `references`; leave out a name no source gives.
 - `type`: `landmark` (default), `building`, `bridge`, `coaster`, `ride`,
   `monument`, `sculpture`, `tower`, `fountain`, `stadium`, `infrastructure`,
   `landscape`, or `other`. Use one primary type; express finer categories as tags.
