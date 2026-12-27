@@ -83,7 +83,8 @@
  * and colours are from "Colossos Lift 2012.JPG" and "Colossos Liberty.JPG"
  * (YanCoasterman), the trains that came in 2012. No open photo shows a train
  * since the 2019 rebuild, so whether it was repainted is not known. The cars'
- * length is an estimate.
+ * length is an estimate. In the close-up model the station's soffit lies 0.23 m higher than
+ * in the low one, clear of the seats.
  */
 import { buildCoaster, type TrackFrame } from './coaster-kit'
 import { train, type CarParts } from './coaster-train'
@@ -606,10 +607,10 @@ function trainCars(): CarParts[] {
   detailTrack(deck, timber, frames)
   trestle(timber, frames, true)
   station({ roof: deck, wood, timber, deck, window }, true)
-  // The eaves' edge and soffit, which the kit draws for the low model.
+  // The eaves' edge and soffit, which the kit draws for the low model; the soffit, and the edge of the two ends the track runs through, lie at 4.93 m, over the seats' tops (4.84).
   const ring = STATION.map((q) => M(q)), c = M([325.1, -122.6])
-  ring.forEach((a, i) => { const b = ring[(i + 1) % 4], m = mix(a, b, 0.5); face(wood, [[a[0], a[1], 4.7], [b[0], b[1], 4.7], [b[0], b[1], 5], [a[0], a[1], 5]], [m[0] - c[0], m[1] - c[1], 0]) })
-  face(wood, ring.map((q) => [q[0], q[1], 4.7] as V3), [0, 0, -1])
+  ring.forEach((a, i) => { const b = ring[(i + 1) % 4], m = mix(a, b, 0.5); const low = i % 2 ? 4.93 : 4.7; face(wood, [[a[0], a[1], low], [b[0], b[1], low], [b[0], b[1], 5], [a[0], a[1], 5]], [m[0] - c[0], m[1] - c[1], 0]) })
+  face(wood, ring.map((q) => [q[0], q[1], 4.93] as V3), [0, 0, -1])
   gigant(wood, dark, eyes, true)
   level(timber, wood)
   const parts = [
