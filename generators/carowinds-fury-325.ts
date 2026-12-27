@@ -482,7 +482,24 @@ function station(P: Parts, F: TrackFrame[], fine: boolean) {
   for (const v of [-5.6, 7.6]) for (const u of fine ? [0.6, 6.8, 13, 19.1] : [0.6, 19.1]) { const c = S(u, v, 0); tube(P.white, [[c[0], c[1], FLOOR - DATUM - 0.1], [c[0], c[1], roofZ(v) - DATUM + 0.1]], [0.24, 0.24], 4) }
   // ---- the two platforms either side of the track, on grey rooms.
   const tv = 1.0
+  // The close-up model's platforms keep off the train: their edges follow the track, further out where it falls away under the floor.
+  const mids = F.filter((f) => { const q = sub(f.p, S(L / 2, tv, FLOOR)); return Math.abs(dot(q, n)) < 6 && Math.abs(dot(q, e)) < 17 && Math.abs(q[2]) < 3 && dot(f.t, e) > 0.7 }).map((f) => { const q = sub(f.p, S(0, 0, FLOOR)); return { u: dot(q, e), v: dot(q, n), low: q[2] < -0.12 } })
+  const track = (u: number) => mids.reduce((a, b) => (Math.abs(b.u - u) < Math.abs(a.u - u) ? b : a)), edgeAt = (u: number, s: number) => { const m = track(u); return s < 0 ? Math.min(tv - 1.05, m.v - (m.low ? 1.36 : 1.1)) : Math.max(tv + 1.05, m.v + (m.low ? 1.36 : 1.1)) }
   for (const [v0, v1, u1] of [[-7, tv - 1.05, 24], [tv + 1.05, 8, L]]) {
+    if (fine) {
+      const s = v0 < 0 ? -1 : 1, far = s < 0 ? v0 : v1, us = [-0.6, 3, 7, 11, 15, Math.min(19, u1), ...(u1 > 20 ? [20.5, 22, u1] : [u1])], q = (u: number, v: number, z: number) => S(u, v, z), up: V3 = [0, 0, 1]
+      us.forEach((b, i) => {
+        if (!i || b - us[i - 1] < 0.01) return
+        const a = us[i - 1], ea = edgeAt(a, s), eb = edgeAt(b, s), t0 = FLOOR - 0.3, face = (p: Part, z0: number, z1: number, v: (u: number) => number, o: V3) => poly(p, [q(a, v(a), z0), q(b, v(b), z0), q(b, v(b), z1), q(a, v(a), z1)], o), rim = (u: number) => (u === a ? ea : eb)
+        poly(P.white, [q(a, ea, FLOOR), q(b, eb, FLOOR), q(b, far, FLOOR), q(a, far, FLOOR)], up); poly(P.white, [q(a, ea, t0), q(b, eb, t0), q(b, far, t0), q(a, far, t0)], [0, 0, -1])
+        face(P.white, t0, FLOOR, rim, mul(n, -s)); face(P.white, t0, FLOOR, () => far, mul(n, s))
+        if (b <= L + 0.01) { face(P.roof, G, t0, rim, mul(n, -s)); face(P.roof, G, t0, () => far, mul(n, s)) }
+      })
+      const cap = (p: Part, u: number, z0: number, z1: number, o: V3) => poly(p, [q(u, edgeAt(u, s), z0), q(u, far, z0), q(u, far, z1), q(u, edgeAt(u, s), z1)], o)
+      cap(P.white, -0.6, FLOOR - 0.3, FLOOR, mul(e, -1)); cap(P.white, u1, FLOOR - 0.3, FLOOR, e); cap(P.roof, -0.6, G, FLOOR - 0.3, mul(e, -1)); cap(P.roof, Math.min(u1, L), G, FLOOR - 0.3, e)
+      if (u1 > L) for (const v of [v0 + 0.3, edgeAt(u1 - 0.35, s) - 0.3]) box(P.white, u1 - 0.5, u1 - 0.2, v - 0.15, v + 0.15, G, FLOOR - 0.3, 'dD')
+      continue
+    }
     box(P.roof, -0.6, Math.min(u1, L), v0, v1, G, FLOOR - 0.3, 'dD')
     box(P.white, -0.6, u1, v0, v1, FLOOR - 0.3, FLOOR)
     if (u1 > L) for (const v of [v0 + 0.3, v1 - 0.3]) box(P.white, u1 - 0.5, u1 - 0.2, v - 0.15, v + 0.15, G, FLOOR - 0.3, 'dD')
@@ -491,7 +508,7 @@ function station(P: Parts, F: TrackFrame[], fine: boolean) {
   for (const [a, b] of fine ? [[2, 4.6], [7, 8.2], [10.4, 13], [15.2, 17.6]] : [[2, 8], [11, 17]]) poly(P.dark, [S(a, -7.03, 191.9), S(b, -7.03, 191.9), S(b, -7.03, 194.6), S(a, -7.03, 194.6)], mul(n, -1))
   if (fine) {
     const rail = (pts: V3[], p = P.white) => { for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], k = Math.max(1, Math.round(Math.hypot(...sub(b, a)) / 2.4)); for (const h of [0.55, 1.1]) tube(p, [add(a, [0, 0, h]), add(b, [0, 0, h])], [0.05, 0.05], 3); for (let j = 0; j <= k; j++) { const c = add(a, mul(sub(b, a), j / k)); tube(p, [c, add(c, [0, 0, 1.1])], [0.05, 0.05], 3) } } }
-    rail([S(-0.6, -0.4, FLOOR), S(-0.6, -6.9, FLOOR), S(14.6, -6.9, FLOOR)]); rail([S(16.8, -6.9, FLOOR), S(23.9, -6.9, FLOOR), S(23.9, -3.6, FLOOR)]); rail([S(-0.6, 2.4, FLOOR), S(-0.6, 7.9, FLOOR), S(L, 7.9, FLOOR)])
+    rail([S(-0.6, Math.min(-0.4, track(-0.6).v - 1.45), FLOOR), S(-0.6, -6.9, FLOOR), S(14.6, -6.9, FLOOR)]); rail([S(16.8, -6.9, FLOOR), S(23.9, -6.9, FLOOR), S(23.9, -3.6, FLOOR)]); rail([S(-0.6, Math.max(2.4, track(-0.6).v + 1.45), FLOOR), S(-0.6, 7.9, FLOOR), S(L, 7.9, FLOOR)])
     // Two flights of stairs: down from the south edge along the platform, and from its east end.
     const stairs = (a: V3, b: V3, side: V3, w: number) => {
       const N = 11, d = sub(b, a)
