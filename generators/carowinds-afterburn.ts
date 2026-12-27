@@ -72,7 +72,15 @@
  * Gone since the older photos: the Navy F-14 beside the zero-g roll. A white
  * canopy cut like a stealth bomber stands there now; no photo from the ground
  * shows it. Left out: "... TOWN U.S.A." on the station's west wall, of which only
- * half is in a photo, and from 2008; trains, fences, planting, parasols.
+ * half is in a photo, and from 2008; fences, planting, parasols.
+ *
+ * The close-up models move (STYLE.md, "Animation"): one of the ride's trains,
+ * eight cars of four seats hung under the rails, runs the measured track,
+ * empty. Its speed is the energy check's; lift, station and brakes are paced by
+ * estimate. Frame 0 has it hanging in the station. Its form is from "Afterburn
+ * train at Carowinds.jpg" (the red train in the station), "Top Gun 0558" and, for
+ * the colours it has today, "An Afterburn train with riders' legs dangling as it
+ * rolls through an inversion above the lawn", 2024.
  *
  * Sign: lettered in its real letterforms, although STYLE.md keeps lettering for
  * famous signs: this rework letters each ride's own name sign. No open night
@@ -82,6 +90,7 @@ import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { add, catwalk, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { boxTrack, broadTrack, cutout, report, toPark } from './carowinds-fury-325'
 
@@ -281,6 +290,8 @@ const parts = (): Parts => ({ grey: new Part(), blue: new Part(), wall: new Part
 /** Feet over which the map's terrain dips lower still: x, y, and how much further their legs run on. */
 const DEEP: V3[] = [M(162.9, -246.1, 1), M(165.3, -251, 0.6), M(151.5, -318, 1.5), M(200.6, -338.3, 0.6), M(155.5, -255.3, 0.6), M(174.5, -246.9, 0.6), M(141.2, -283.3, 0.45), M(195, -393.2, 0.4), M(142.4, -285.4, 0.4)].map((q) => [q[0], q[1], q[2] + DATUM])
 const Z: V3 = [0, 0, 1], SUB = 3
+/** The frame at which the train's middle hangs in the station. */
+const STATION = 990
 /** The spine box: its two faces' heights over the rails. */
 const TOP = 0.3, DEPTH = 0.95
 
@@ -540,6 +551,33 @@ function pit(P: Parts) {
   for (const [w, n, out] of [[wl, nl, L], [wr, nr, E]] as [typeof wl, typeof wl, number][]) for (const [s, e] of [[A, -1], [B, 1]]) poly(P.concrete, [dive(s, w(s), 194.3), dive(s, out, 194.3), dive(s, out, deckAt(out)), dive(s, w(s), n(s))], mul(AHEAD, e))
 }
 
+/**
+ * The train: eight cars of four seats side by side under a navy beam, red shells
+ * and restraints, and grey covers with a red flash over the wheels. x forward, y
+ * to the riders' left, z their up: the car hangs below the rails, z = 0.
+ */
+function trainCars(): CarParts[] {
+  const navy = new Part(), red = new Part(), black = new Part(), grey = new Part()
+  slab(navy, [0, 0, -0.42], [0.42, 0, 0], [0, 1.1, 0], [0, 0, 0.1])
+  slab(navy, [0, 0, -0.42], [0.88, 0, 0], [0, 0.2, 0], [0, 0, 0.08])
+  slab(navy, [-0.3, 0, -0.78], [0.06, 0, 0], [0, 1.02, 0], [0, 0, 0.28], 'dD')
+  for (const s of [1, -1]) {
+    // The wheel cover, a pod pointed fore and aft outside the rail.
+    const y = (v: number) => s * (0.84 + v), P: [number, number][] = [[0.75, 0], [0.3, 0.3], [-0.4, 0.3], [-0.75, 0.02], [-0.4, -0.28], [0.3, -0.28]]
+    poly(grey, P.map(([x, z]) => [x, y(0.26), z] as V3), [0, s, 0])
+    P.forEach(([x, z], i) => { const [u, w] = P[(i + 1) % 6]; poly(grey, [[x, y(0.26), z], [u, y(0.26), w], [u, y(-0.04), w], [x, y(-0.04), z]], [(x + u) / 2, 0, (z + w) / 2]) })
+    poly(red, [[0.55, y(0.27), -0.06], [0.2, y(0.27), 0.14], [-0.45, y(0.27), 0.1], [-0.2, y(0.27), -0.2], [0.25, y(0.27), -0.2]], [0, s, 0])
+    for (const l of [0.29, 0.87]) {
+      slab(red, [-0.28, s * l, -1.5], [0.07, 0, 0.01], [0, 0.24, 0], [0.03, 0, 0.46], 'd')
+      slab(black, [0.02, s * l, -1.86], [0.26, 0, 0.03], [0, 0.23, 0], [0, 0, 0.09], 'ad')
+      slab(red, [0.02, s * l, -2.03], [0.26, 0, 0.05], [0, 0.23, 0], [0, 0, 0.08], 'D')
+      slab(red, [-0.02, s * l, -1.32], [0.07, 0, 0], [0, 0.18, 0], [-0.05, 0, 0.27], 'ad')
+    }
+  }
+  const car: CarParts = [{ part: navy, material: DARK }, { part: red, material: RED }, { part: black, material: finish('afterburn-black', 0x4a4f57) }, { part: grey, material: GREY }]
+  return Array.from({ length: 8 }, () => car)
+}
+
 if (import.meta.main) {
   const F = frames(), N = F.length, span = (a: number, b: number) => Array.from({ length: Math.round((b - a) * SUB) + 1 }, (_, i) => F[(Math.round(a * SUB) + i) % N])
   report(F, 20 * SUB, 288 * SUB, [0.008, 0.0004])
@@ -558,7 +596,10 @@ if (import.meta.main) {
   }
   for (const level of ['', '.detail', '.below']) {
     const P = build(level !== '', level === '.below'), used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-afterburn${level}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Afterburn', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 48, trackLength: 901 })
+    const top = F.reduce((m, f, i) => (i < 100 && f.p[2] > F[m].p[2] ? i : m), 0)
+    const run = level ? train(F, trainCars(), { start: F[STATION].s, lift: F[1003].s, crest: F[top].s, brake: F[288 * SUB].s, creep: 2.5, chain: 3, losses: [0.008, 0.0004], dwell: 10 }, { pitch: 1.8, base: 1.2, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Afterburn', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 48, trackLength: 901 }, run)
     await Bun.write(out, glb)
     console.log(`${level.slice(1) || 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
   }
