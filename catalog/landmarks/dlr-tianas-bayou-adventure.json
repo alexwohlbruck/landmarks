@@ -1,0 +1,19 @@
+{
+  "id": "dlr-tianas-bayou-adventure",
+  "name": "Tiana's Bayou Adventure",
+  "model": "dlr-tianas-bayou-adventure",
+  "lng": -117.9228395,
+  "lat": 33.8119179,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q115857838",
+  "replaces": [
+    "way/361504826",
+    "way/178238511",
+    "way/178238509",
+    "way/341803035",
+    "way/1329126150"
+  ],
+  "place": "disneyland"
+}
