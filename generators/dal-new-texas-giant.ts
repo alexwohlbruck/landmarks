@@ -42,7 +42,7 @@
  * its place in the overbanked turns, where the lidar sees only the beams above it (their
  * banks are the published ones); the height of the station's floor; the
  * floodlights' places; the logo's size. SIMPLIFIED: every second bent and ledger, one diagonal
- * to every second panel, the timber thicker than it is (half again close up, three times or so in the low model), so that it
+ * to every second panel, the timber thicker than it is (half again close up, about four times in the low model), so that it
  * reads as beams (the user's wish). A few posts move or stop where another lap is in the way.
  * Left out: trains, fences, planting, the queue's railings, cameras, the
  * steel uprights on the turns, the ride's gate on the midway (its place is
