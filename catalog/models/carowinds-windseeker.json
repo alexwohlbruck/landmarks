@@ -1,6 +1,8 @@
 {
   "id": "carowinds-windseeker",
   "file": "models/carowinds-windseeker.glb",
+  "detail": "models/carowinds-windseeker.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/carowinds-windseeker.ts",
@@ -19,10 +21,126 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "rework and detail model",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS_LPC_SC_Northern_D24 (lidar, 9 December 2024)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019 (lidar, 2016)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "WindSeeker, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/WindSeeker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "WindSeeker (Carowinds) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WindSeeker_(Carowinds)_01.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "WindSeeker (Carowinds) 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WindSeeker_(Carowinds)_02.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "WindSeeker (Carowinds) 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WindSeeker_(Carowinds)_03.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Carolina Cobra 0522 (7470296558).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Cobra_0522_(7470296558).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "RipCord (Carowinds) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:RipCord_(Carowinds)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "A Vortex train on the lift with the observation tower behind, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Vortex_train_on_the_lift_with_the_observation_tower_behind,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Windseeker 0680 (7470249090).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Windseeker_0680_(7470249090).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Shading 0696 (7470242948).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Shading_0696_(7470242948).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Light Show 0692 (7470246138).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Light_Show_0692_(7470246138).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "WindSeeker upper structure with annotations.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WindSeeker_upper_structure_with_annotations.jpg",
+      "author": "Jonathan Goble",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "WindSeeker loading.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WindSeeker_loading.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "WindSeeker stationary at Kings Island (from Eiffel Tower replica).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WindSeeker_stationary_at_Kings_Island_(from_Eiffel_Tower_replica).jpg",
+      "author": "Jonathan Goble",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "WindSeeker at Night Light Design 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WindSeeker_at_Night_Light_Design_1.jpg",
+      "author": "Chris Robart",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Kings Island WindSeeker at Night 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kings_Island_WindSeeker_at_Night_2.jpg",
+      "author": "Jonathan Goble",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
 }
