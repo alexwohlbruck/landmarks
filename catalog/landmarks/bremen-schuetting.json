@@ -1,0 +1,20 @@
+{
+  "id": "bremen-schuetting",
+  "name": "Schütting",
+  "model": "bremen-schuetting",
+  "place": "bremen",
+  "lng": 8.80649,
+  "lat": 53.0755827,
+  "bearing": 227.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/3335570",
+    "relation/2191683",
+    "relation/3335571",
+    "relation/3335572",
+    "relation/3335574",
+    "relation/3335575"
+  ],
+  "wikidata": "Q1245040"
+}

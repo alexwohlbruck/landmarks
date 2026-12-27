@@ -1,0 +1,31 @@
+{
+  "id": "bremen-flughafen-terminal",
+  "name": "Flughafen Bremen, Terminal 1",
+  "model": "bremen-flughafen-terminal",
+  "place": "bremen",
+  "lng": 8.7855,
+  "lat": 53.0525,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23189848",
+    "way/207405709",
+    "way/334335563",
+    "way/374018961",
+    "way/374018968",
+    "way/374018973",
+    "way/374019007",
+    "way/374019022",
+    "way/374019033",
+    "way/374019036",
+    "way/374019040",
+    "way/380771553",
+    "way/380771555",
+    "way/380771556",
+    "way/380771557",
+    "way/380771558",
+    "way/334347895",
+    "way/374019075"
+  ]
+}
