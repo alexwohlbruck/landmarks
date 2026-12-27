@@ -1,0 +1,14 @@
+{
+  "id": "gso-att-building",
+  "name": "AT&T Building",
+  "model": "gso-att-building",
+  "place": "greensboro-area",
+  "lng": -79.7945,
+  "lat": 36.072192,
+  "bearing": 3.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/341248625"
+  ]
+}
