@@ -1,0 +1,16 @@
+{
+  "id": "hamburg-museum-hamburgische-geschichte",
+  "name": "Museum für Hamburgische Geschichte",
+  "model": "hamburg-museum-hamburgische-geschichte",
+  "place": "hamburg",
+  "lng": 9.973261,
+  "lat": 53.551107,
+  "bearing": 346.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q665171",
+  "replaces": [
+    "way/34766557",
+    "way/161885298"
+  ]
+}
