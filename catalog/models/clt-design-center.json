@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "Richard C. Biberstein",
+      "kind": "person",
+      "role": "architect of the mill (1927-29)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000383"
     }
   ],
   "tags": [],
@@ -79,6 +85,11 @@
       "url": "https://www.flickr.com/photos/bz3rk/4993643476/",
       "author": "James Willamor",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Nebel Knitting Mill, survey and research report",
+      "url": "http://landmarkscommission.org/2016/12/19/nebel-knitting-mill/",
+      "author": "Charlotte-Mecklenburg Historic Landmarks Commission"
     }
   ]
 }

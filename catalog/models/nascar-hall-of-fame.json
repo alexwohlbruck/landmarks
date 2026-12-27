@@ -25,6 +25,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "Pei Cobb Freed & Partners",
+      "kind": "organization",
+      "role": "architect of the building (2010)",
+      "url": "https://en.wikipedia.org/wiki/PCF_Architects"
+    },
+    {
+      "name": "Sam Bass",
+      "kind": "person",
+      "role": "artist of the five stainless-steel relief murals",
+      "url": "https://en.wikipedia.org/wiki/Sam_Bass_(artist)"
     }
   ],
   "tags": [],
@@ -109,6 +121,15 @@
       "url": "https://www.usgs.gov/3d-elevation-program",
       "author": "U.S. Geological Survey",
       "license": "Public domain"
+    },
+    {
+      "title": "NASCAR Hall of Fame, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/NASCAR_Hall_of_Fame"
+    },
+    {
+      "title": "Sam Bass, NASCAR's first licensed artist (the murals)",
+      "url": "https://tobychristie.com/nascar/carey-sam-bass-nascars-first-licensed-artist-deserves-a-proper-induction-into-the-nascar-hall-of-fame/",
+      "author": "Michael Carey"
     }
   ]
 }

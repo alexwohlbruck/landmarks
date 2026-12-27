@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "Portman Architects",
+      "kind": "organization",
+      "role": "architect of the building (2017)",
+      "url": "https://portmanarchitects.com/"
     }
   ],
   "file": "models/clt-615-south-college.glb",
@@ -42,6 +48,10 @@
       "author": "City Dweller 2",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:615_Regions_viewed_from_South_Tryon_St_bridge_Mid-September_2025.jpg"
+    },
+    {
+      "title": "615 South College, Portman Architects",
+      "url": "https://portmanarchitects.com/project/615-south-college/"
     }
   ],
   "detail": "models/clt-615-south-college.detail.glb",
