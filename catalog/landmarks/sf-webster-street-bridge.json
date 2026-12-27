@@ -1,0 +1,15 @@
+{
+  "id": "sf-webster-street-bridge",
+  "name": "Webster Street Bridge",
+  "model": "sf-webster-street-bridge",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4313115,
+  "lat": 37.7850899,
+  "bearing": 350.7,
+  "elevation": 3.8,
+  "minzoom": 16,
+  "replaces": [
+    "way/148481441",
+    "way/996538299"
+  ]
+}
