@@ -207,7 +207,7 @@ if (fine) { box(beam, 0, 0, 0.07, 0.07, 16.28, 16.75); box(beam, 0, 0, 0.04, 0.0
 /** At night warm lights under every eave wash the board walls and the gables, and lamps on the ground the arcade's boards; the roofs stay dark. */
 const warm = (p: V3, n: V3) => (Math.abs(n[2]) > 0.5 ? 0 : p[2] < 2.8 ? 0.55 : 1)
 const all = [
-  { part: timber, material: { ...finish('stave-timber', 0x6c4d40), floodlight: warm } },
+  { part: timber, material: { ...finish('stave-timber', 0x5a4841), floodlight: warm } },
   { part: beam, material: { ...finish('stave-beam', 0x50423b), floodlight: (p: V3, n: V3) => 0.35 * warm(p, n) } },
   { part: shingle, material: { ...finish('stave-shingle', 0x82756a), floodlight: (p: V3, n: V3) => (Math.abs(n[1]) > 0.98 && p[2] > 7.6 && p[2] < 11.45 ? 0.85 : 0) } },
   { part: carved, material: { ...finish('stave-carving', 0x9c7850), floodlight: (p: V3, n: V3) => 0.5 * warm(p, n) } },
