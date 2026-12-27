@@ -7,7 +7,7 @@
   "lat": 40.7562137,
   "bearing": 208.55,
   "elevation": 0,
-  "minzoom": 17,
+  "minzoom": 16,
   "replaces": [
     "way/591988931"
   ]
