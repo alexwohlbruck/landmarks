@@ -1,0 +1,60 @@
+{
+  "id": "dlr-disneyland-hotel-discovery",
+  "file": "models/dlr-disneyland-hotel-discovery.glb",
+  "detail": "models/dlr-disneyland-hotel-discovery.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dlr-disneyland-hotel.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Marnell Architecture",
+      "kind": "organization",
+      "role": "architect of the building",
+      "url": "https://www.marnellcompanies.com/"
+    }
+  ],
+  "tags": [
+    "hotel",
+    "theme-park",
+    "high-rise"
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, CA_CaliforniaGaps_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Villas at Disneyland Hotel, GlasPro",
+      "url": "https://glas-pro.com/project/villas-at-disneyland-hotel/"
+    },
+    {
+      "title": "Discovery Tower at Disneyland Hotel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Discovery_Tower_at_Disneyland_Hotel.jpg",
+      "author": "TalkTuahLunchly",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
