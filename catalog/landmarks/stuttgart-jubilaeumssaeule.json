@@ -1,0 +1,13 @@
+{
+  "id": "stuttgart-jubilaeumssaeule",
+  "name": "Jubiläumssäule",
+  "model": "stuttgart-jubilaeumssaeule",
+  "place": "stuttgart",
+  "lng": 9.179847,
+  "lat": 48.778567,
+  "bearing": 114.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1710783",
+  "replaces": []
+}

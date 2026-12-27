@@ -1,0 +1,17 @@
+{
+  "id": "dresden-finanzministerium",
+  "name": "Finanzministerialgebäude",
+  "model": "dresden-finanzministerium",
+  "place": "dresden",
+  "wikidata": "Q120784042",
+  "lng": 13.744621,
+  "lat": 51.056843,
+  "bearing": 5.06,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/6170",
+    "way/23130699",
+    "way/349569736"
+  ]
+}

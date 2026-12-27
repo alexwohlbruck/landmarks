@@ -6,6 +6,8 @@
   "source": "generators/carowinds-carolina-cyclone.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-carolina-cyclone.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,84 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Ron Toomer",
+      "kind": "person",
+      "role": "designer of the roller coaster (Arrow, 1980)",
+      "url": "https://en.wikipedia.org/wiki/Ron_Toomer"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "The Carolina Cyclone sign beside the teal track with an orange train on the lift behind it, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Carolina_Cyclone_sign_beside_the_teal_track_with_an_orange_train_on_the_lift_behind_it,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Carolina Cyclone tornado sign in front of the teal track, loops and wooden station building, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Carolina_Cyclone_tornado_sign_in_front_of_the_teal_track,_loops_and_wooden_station_building,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Looking up at Carolina Cyclone's loop and white supports with a train on the far side, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Looking_up_at_Carolina_Cyclone%27s_loop_and_white_supports_with_a_train_on_the_far_side,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Carolina Cyclone's twin vertical loops and a train crossing the structure above the trees, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Cyclone%27s_twin_vertical_loops_and_a_train_crossing_the_structure_above_the_trees,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Carolina Cyclone 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Cyclone_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carolina Cyclone loops and corkscrew.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Cyclone_loops_and_corkscrew.jpg",
+      "author": "Martin Lewison from The Hague, Zuid-Holland, The Netherlands",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Carolina Cyclone (Double Loop).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Cyclone_(Double_Loop).JPG",
+      "author": "Coasterman1234 at en.wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Carolina Cyclone (Drop).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Cyclone_(Drop).JPG",
+      "author": "Coasterman1234 at en.wikipedia",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
 }

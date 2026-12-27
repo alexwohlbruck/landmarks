@@ -1,0 +1,136 @@
+{
+  "id": "wismar-gewoelbe",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "half-timbered",
+    "house",
+    "bridge",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A half-timbered house of the 17th century that stands as a bridge over the Runde Grube canal beside Wismar's old harbour.",
+  "detail": "models/wismar-gewoelbe.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "\"Gewölbe\" über Runde Grube (Mühlenbach) in Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Gew%C3%B6lbe%22_%C3%BCber_Runde_Grube_(M%C3%BChlenbach)_in_Wismar.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Runde Grube 4 Gewoelbe 11",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Runde_Grube_4_Gewoelbe_11.jpg",
+      "author": "Jan-Herm Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brückenhaus Wismar 2021 002",
+      "url": "https://commons.wikimedia.org/wiki/File:Br%C3%BCckenhaus_Wismar_2021_002.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar - Gewölbe - 20220728091844",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_Gew%C3%B6lbe_-_20220728091844.jpeg",
+      "author": "Jojoo64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Das \"Gewölbe\" über der Runden Grube",
+      "url": "https://commons.wikimedia.org/wiki/File:Das_%22Gew%C3%B6lbe%22_%C3%BCber_der_Runden_Grube.jpg",
+      "author": "Frank Kuropka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Gewoelbe 2010-01-26 092",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Gewoelbe_2010-01-26_092.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar - Gewölbe - 20200816173953",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_Gew%C3%B6lbe_-_20200816173953.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar - Gewölbe - 20200816173858",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_Gew%C3%B6lbe_-_20200816173858.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Gewoelbe 2008-06-12 005",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Gewoelbe_2008-06-12_005.jpg",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brückenhaus Wismar 2021 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Br%C3%BCckenhaus_Wismar_2021_001.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brückenhaus Wismar 2021 003",
+      "url": "https://commons.wikimedia.org/wiki/File:Br%C3%BCckenhaus_Wismar_2021_003.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Gewoelbe 2010-01-26 057",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Gewoelbe_2010-01-26_057.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Gewölbe (Wismar)-2026-06-msu--9141",
+      "url": "https://commons.wikimedia.org/wiki/File:Gew%C3%B6lbe_(Wismar)-2026-06-msu--9141.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ALKIS cadastral map",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-gewoelbe.glb",
+  "source": "generators/wismar-gewoelbe.ts"
+}

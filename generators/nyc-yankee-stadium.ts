@@ -581,6 +581,6 @@ function build() {
 if (import.meta.main) {
   await save('nyc-yankee-stadium', 'Yankee Stadium', build(), {
     bearing: 0, elevation: 0, anchor: [40.829601, -73.926453], height: 43,
-    replaces: ['way/24801630'],
+    replaces: ['relation/2435389', 'way/24801630'],
   })
 }

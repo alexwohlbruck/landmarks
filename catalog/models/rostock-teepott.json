@@ -1,0 +1,96 @@
+{
+  "id": "rostock-teepott",
+  "detail": "models/rostock-teepott.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "restaurant",
+    "modernist",
+    "hypar-shell",
+    "concrete-shell",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Teepott on Warnemünde's sea promenade, 1968: a round glazed restaurant under Ulrich Müther's roof of three hyperbolic-paraboloid concrete shells, with three upswept tips and three low points carried by inclined concrete bands.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "2009-12-28-Teepott-Warnemuende-12",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-12-28-Teepott-Warnemuende-12.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2009-12-28-Teepott-Warnemuende-13",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-12-28-Teepott-Warnemuende-13.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2009-12-28-Teepott-Warnemuende-14",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-12-28-Teepott-Warnemuende-14.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2009-12-28-Teepott-Warnemuende-16",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-12-28-Teepott-Warnemuende-16.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "00 3644 Warnemünde - Leuchtturm und Teepot",
+      "url": "https://commons.wikimedia.org/wiki/File:00_3644_Warnem%C3%BCnde_-_Leuchtturm_und_Teepot.jpg",
+      "author": "W. Bulach",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemuende Teepott Leuchtturm 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnemuende_Teepott_Leuchtturm_2016.jpg",
+      "author": "Dansch79",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Teepott Warnemünde (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Teepott_Warnem%C3%BCnde",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-teepott.glb",
+  "source": "generators/rostock-teepott.ts"
+}

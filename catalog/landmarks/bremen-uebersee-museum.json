@@ -1,0 +1,30 @@
+{
+  "id": "bremen-uebersee-museum",
+  "name": "Übersee-Museum",
+  "model": "bremen-uebersee-museum",
+  "place": "bremen",
+  "lng": 8.810674,
+  "lat": 53.083343,
+  "bearing": 308.15,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/247135794",
+    "way/163481355",
+    "way/247135811",
+    "way/247135795",
+    "way/247135823",
+    "way/247135820",
+    "way/247135822",
+    "way/247135838",
+    "way/247135835",
+    "way/247135834",
+    "way/247135836",
+    "way/247135818",
+    "way/247135821",
+    "way/247135827",
+    "way/247135831",
+    "way/247135837"
+  ],
+  "wikidata": "Q333527"
+}

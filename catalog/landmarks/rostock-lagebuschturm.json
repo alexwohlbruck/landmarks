@@ -1,0 +1,14 @@
+{
+  "id": "rostock-lagebuschturm",
+  "name": "Lagebuschturm",
+  "model": "rostock-lagebuschturm",
+  "place": "rostock",
+  "lng": 12.142383,
+  "lat": 54.086628,
+  "bearing": 356,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/34479639"
+  ]
+}

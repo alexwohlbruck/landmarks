@@ -1,0 +1,23 @@
+{
+  "id": "bremen-fernmeldeturm",
+  "name": "Fernmeldeturm Bremen",
+  "model": "bremen-fernmeldeturm",
+  "place": "bremen",
+  "lng": 8.791881,
+  "lat": 53.095761,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/110900143",
+    "way/110900141",
+    "way/110900142",
+    "way/110900144",
+    "way/110900147",
+    "way/110904993",
+    "way/110905359",
+    "way/247135863",
+    "way/247135864"
+  ],
+  "wikidata": "Q1407028"
+}

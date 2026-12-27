@@ -1,0 +1,83 @@
+{
+  "id": "rostock-kreuzfahrtterminal",
+  "detail": "models/rostock-kreuzfahrtterminal.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "transport",
+    "cruise-terminal",
+    "harbour",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Warnemünde Cruise Center on the Passagierkai, 2005: a long passenger hall under one white roof that sweeps up from a low, outward-flaring land wall to a high glazed side on the Seekanal, carried there by a row of raking struts, with white bow frames round dark entrances at both ends.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Warnemünde Cruise Center",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Cruise_Center.jpg",
+      "author": "Mark König",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Warnemünde Cruise Center, 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warnem%C3%BCnde_Cruise_Center,_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock-Warnemuende Rostock Port",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock-Warnemuende_Rostock_Port.jpg",
+      "author": "Stevy76",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Rostock Ostsee (49833071246)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Ostsee_(49833071246).jpg",
+      "author": "Federal Waterways Engineering and Research Institute",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Hafen Rostock (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hafen_Rostock",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-kreuzfahrtterminal.glb",
+  "source": "generators/rostock-kreuzfahrtterminal.ts"
+}

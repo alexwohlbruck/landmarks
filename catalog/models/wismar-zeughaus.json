@@ -1,0 +1,113 @@
+{
+  "id": "wismar-zeughaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "arsenal",
+    "library",
+    "baroque",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/wismar-zeughaus.detail.glb",
+  "detailZoom": 16,
+  "description": "The arsenal the Swedish crown built in 1700-1701 to plans attributed to Erik Dahlbergh, later Wismar's town library: a long plastered block under a hipped tile roof, with a rusticated portal below the arms of Charles XII on the court side and a gabled centre bay of 1869 on the street.",
+  "references": [
+    {
+      "title": "Zeughaus Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeughaus_Wismar.JPG",
+      "author": "DerJoshi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zeughaus Wismar (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeughaus_Wismar_(1).JPG",
+      "author": "Northside",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zeughaus Wismar (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeughaus_Wismar_(3).JPG",
+      "author": "Northside",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zeughaus Wismar (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeughaus_Wismar_(4).JPG",
+      "author": "Northside",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zeughaus Wismar (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeughaus_Wismar_(5).JPG",
+      "author": "Northside",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zeughaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeughaus.jpg",
+      "author": "Skarpskalle",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "WappenSchweden",
+      "url": "https://commons.wikimedia.org/wiki/File:WappenSchweden.jpg",
+      "author": "Meleagros",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wappen Zeughaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Wappen_Zeughaus.jpg",
+      "author": "Ollemarkeagle",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2023 Blick von St. Georgen (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Blick_von_St._Georgen_(2).jpg",
+      "author": "Klaus Bärwinkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aerial image of Wismar (view from the south)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Wismar_(view_from_the_south).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Bare-earth model, 1 m (DGM)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-zeughaus.glb",
+  "source": "generators/wismar-zeughaus.ts"
+}

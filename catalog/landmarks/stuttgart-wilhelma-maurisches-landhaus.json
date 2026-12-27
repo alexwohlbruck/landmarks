@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-wilhelma-maurisches-landhaus",
+  "name": "Maurisches Landhaus, Wilhelma",
+  "model": "stuttgart-wilhelma-maurisches-landhaus",
+  "place": "stuttgart",
+  "lng": 9.205072,
+  "lat": 48.806615,
+  "bearing": 22,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/25309635"
+  ],
+  "wikidata": "Q1911513"
+}

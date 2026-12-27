@@ -1,0 +1,33 @@
+{
+  "id": "copenhagen-vor-frue-kirke",
+  "name": "Vor Frue Kirke (Copenhagen Cathedral)",
+  "model": "copenhagen-vor-frue-kirke",
+  "place": "copenhagen",
+  "lng": 12.5727372,
+  "lat": 55.679387,
+  "bearing": 340.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1451811",
+  "replaces": [
+    "way/25451190",
+    "way/826542091",
+    "way/1011455560",
+    "way/1011455561",
+    "way/1011455562",
+    "way/1011455563",
+    "way/1011455564",
+    "way/1011455565",
+    "way/1011455566",
+    "way/1011455567",
+    "way/1011455568",
+    "way/1011455569",
+    "way/1011455570",
+    "way/1011455571",
+    "way/1011455572",
+    "way/1011455573",
+    "way/1011455574",
+    "way/1011455575",
+    "way/1011455576"
+  ]
+}

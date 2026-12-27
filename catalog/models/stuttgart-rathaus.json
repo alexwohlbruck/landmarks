@@ -1,0 +1,124 @@
+{
+  "id": "stuttgart-rathaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "tower",
+    "modern",
+    "postwar"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Stuttgart's town hall: the pale stone front of 1956 by Paul Schmohl and Paul Stohrer with its 60 m clock and carillon tower on the Marktplatz, and the sandstone wings of 1905 behind it.",
+  "detail": "models/stuttgart-rathaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Rathaus in Stuttgart, 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_in_Stuttgart,_2024.jpg",
+      "author": "Szczecinolog",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Stuttgart Gesamtansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Stuttgart_Gesamtansicht.jpg",
+      "author": "MargitSimon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landeshauptstadt Stuttgart Rathaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Landeshauptstadt_Stuttgart_Rathaus.jpg",
+      "author": "Bildtechnik Braendle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landappbw 939878 1819 Stuttgarter Rathaus Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_939878_1819_Stuttgarter_Rathaus_Stuttgart.jpg",
+      "author": "Till Spiegel",
+      "license": "CC0"
+    },
+    {
+      "title": "Landappbw 910565 1819 Rathaus Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_910565_1819_Rathaus_Stuttgart.jpg",
+      "author": "Martin Hahn",
+      "license": "CC0"
+    },
+    {
+      "title": "Landappbw 178949 1819 Rathausturm Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_178949_1819_Rathausturm_Stuttgart.jpg",
+      "author": "wkrauth",
+      "license": "CC0"
+    },
+    {
+      "title": "20220818 Stuttgarter Rathaus 01",
+      "url": "https://commons.wikimedia.org/wiki/File:20220818_Stuttgarter_Rathaus_01.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Rathaus Stuttgart Uhrturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Stuttgart_Uhrturm.jpg",
+      "author": "MargitSimon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Stuttgart.jpg",
+      "author": "Bildtechnik Braendle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rathaus Stuttgart1",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Stuttgart1.jpg",
+      "author": "Silesia711",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S-Rathaus-1",
+      "url": "https://commons.wikimedia.org/wiki/File:S-Rathaus-1.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S-Rathaus-2",
+      "url": "https://commons.wikimedia.org/wiki/File:S-Rathaus-2.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Seitlicher Blick auf das Stuttgarter Rathaus - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Seitlicher_Blick_auf_das_Stuttgarter_Rathaus_-_panoramio.jpg",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Stuttgart Rathaus P1020020",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Rathaus_P1020020.JPG",
+      "author": "JuergenG",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/stuttgart-rathaus.glb",
+  "source": "generators/stuttgart-rathaus.ts"
+}

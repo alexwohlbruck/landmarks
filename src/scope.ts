@@ -53,7 +53,7 @@ export function landmarksTouchedBy(paths: string[], catalog: Catalog): Set<strin
     else if (m?.[1] === 'places') places.add(m[2])
   }
   for (const m of catalog.models)
-    if ((m.file && changed.has(m.file)) || (m.detail && changed.has(m.detail)) || (m.source && changed.has(m.source))) models.add(m.id)
+    if ((m.file && changed.has(m.file)) || (m.detail && changed.has(m.detail)) || (m.opening?.below && changed.has(m.opening.below)) || (m.source && changed.has(m.source))) models.add(m.id)
   for (const l of catalog.landmarks) if (models.has(l.model) || (l.place && places.has(l.place))) landmarks.add(l.id)
   // A deleted landmark's file is in the diff but not in the catalog.
   const ids = new Set(catalog.landmarks.map(l => l.id))

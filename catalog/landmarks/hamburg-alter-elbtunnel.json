@@ -1,0 +1,19 @@
+{
+  "id": "hamburg-alter-elbtunnel",
+  "name": "St. Pauli-Elbtunnel",
+  "model": "hamburg-alter-elbtunnel",
+  "place": "hamburg",
+  "lng": 9.966604,
+  "lat": 53.54588,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q460264",
+  "replaces": [
+    "way/48361392",
+    "way/697524432",
+    "way/697624037",
+    "way/362565055",
+    "way/362565056"
+  ]
+}

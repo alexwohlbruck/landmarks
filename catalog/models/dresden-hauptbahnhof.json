@@ -1,0 +1,153 @@
+{
+  "id": "dresden-hauptbahnhof",
+  "file": "models/dresden-hauptbahnhof.glb",
+  "detail": "models/dresden-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-hauptbahnhof.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Dresden's main station, opened in 1898, with a sandstone reception building under a square glass dome, two clock towers and three train halls, the middle one at a lower level, all covered since 2006 by a white membrane roof designed by Foster and Partners.",
+  "tags": [
+    "railway-station",
+    "dome",
+    "membrane-roof"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dresden-1732-Hauptbahnhof-2008-gje.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-1732-Hauptbahnhof-2008-gje.jpg",
+      "author": "Gerd Eichmann",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden - Dresden Hauptbahnhof (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_-_Dresden_Hauptbahnhof_(3).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Dresden, Dresden Hauptbahnhof, 17.6.2.40-060076.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Dresden_Hauptbahnhof,_17.6.2.40-060076.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20240413.Dresden Hauptbahnhof.-013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20240413.Dresden_Hauptbahnhof.-013.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Dresden Luftbild Hauptbahnhof 2005.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Luftbild_Hauptbahnhof_2005.jpg",
+      "author": "Henry Mühlpfordt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dresden Mainstation EasternView.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Mainstation_EasternView.jpg",
+      "author": "Tjbobersen",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "20210302.Dresden Hauptbahnhof.-010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20210302.Dresden_Hauptbahnhof.-010.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-hauptbahnhof-sperrung westansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-hauptbahnhof-sperrung_westansicht.jpg",
+      "author": "Einspender",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bayrische Straße, Dresden (106).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayrische_Stra%C3%9Fe,_Dresden_(106).jpg",
+      "author": "Kalispera Dell",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "One of the side entrances to Dresden Hbf.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:One_of_the_side_entrances_to_Dresden_Hbf.jpg",
+      "author": "Robert von Oliva (naruciakk)",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Dresden Hbf mit Straßenbahn.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Hbf_mit_Stra%C3%9Fenbahn.jpg",
+      "author": "Bybbisch94; Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2017-06-02 Dresden Hauptbahnhof 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-06-02_Dresden_Hauptbahnhof_5.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Hauptbahnhof by night 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Hauptbahnhof_by_night_02.JPG",
+      "author": "Ad Meskens",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "L03 201 Bf Dresden Hbf, Mittelhalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L03_201_Bf_Dresden_Hbf,_Mittelhalle.jpg",
+      "author": "Falk2",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Hbf - Panorama am Abend.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Hbf_-_Panorama_am_Abend.jpg",
+      "author": "Guido Radig",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Dresden, Wiener Platz 4, Dresden Hauptbahnhof, Königspavillon, 17.6.2.40-060611.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Wiener_Platz_4,_Dresden_Hauptbahnhof,_K%C3%B6nigspavillon,_17.6.2.40-060611.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden Hbf 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Hbf_10.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "2015052102 Blick vom Fichteturm ueber Hauptbahnhof zum Rathaus und Frauenkirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2015052102_Blick_vom_Fichteturm_ueber_Hauptbahnhof_zum_Rathaus_und_Frauenkirche.jpg",
+      "author": "VSchagow",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 22764481",
+      "url": "https://www.openstreetmap.org/way/22764481",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

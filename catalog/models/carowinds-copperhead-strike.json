@@ -6,6 +6,8 @@
   "source": "generators/carowinds-copperhead-strike.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-copperhead-strike.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,84 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Mack Rides",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (2019)",
+      "url": "https://en.wikipedia.org/wiki/Mack_Rides"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_SC_Northern_D24 (2024)",
+      "url": "https://www.sciencebase.gov/catalog/item/69e8dd88b66b0183fe173f73",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "A view of Copperhead Strike from Carolina Skytower",
+      "url": "https://commons.wikimedia.org/wiki/File:A_view_of_Copperhead_Strike_from_Carolina_Skytower.jpg",
+      "author": "ZackyWacky",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Copperhead Strike sign with its carved copperhead snake above red flowers, Carowinds, October 2024 - ThrillZing",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Copperhead_Strike_sign_with_its_carved_copperhead_snake_above_red_flowers,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Copperhead Strike train climbing the vertical loop above the snake sign, Carowinds, October 2024 - ThrillZing",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Copperhead_Strike_train_climbing_the_vertical_loop_above_the_snake_sign,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Copperhead Strike train diving down the curved copper track between steel supports, Carowinds, October 2024 - ThrillZing",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Copperhead_Strike_train_diving_down_the_curved_copper_track_between_steel_supports,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Copperhead Strike's loops and supports silhouetted against the sun, Carowinds, October 2024 - ThrillZing",
+      "url": "https://commons.wikimedia.org/wiki/File:Copperhead_Strike%27s_loops_and_supports_silhouetted_against_the_sun,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Copperhead Strike 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Copperhead_Strike_1.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copperhead Strike 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Copperhead_Strike_2.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copperhead Strike 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Copperhead_Strike_5.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

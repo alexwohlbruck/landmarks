@@ -1,0 +1,134 @@
+{
+  "id": "copenhagen-vor-frue-kirke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "cathedral",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/copenhagen-vor-frue-kirke.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Vor Frue Kirke (37583)",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frue_Kirke_(37583).jpg",
+      "author": "Jonaseckerbom",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vor Frue Kirke Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frue_Kirke_Copenhagen.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Vor Frue Kirke, København 2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frue_Kirke,_K%C3%B8benhavn_2012.jpg",
+      "author": "Tanya Dedyukhina",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "København katedra 4",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_katedra_4.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "København katedra 3",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_katedra_3.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Københavns Domkirke buildings 20180722",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavns_Domkirke_buildings_20180722.jpg",
+      "author": "Suicasmo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Katedrala u Kopenhagenu",
+      "url": "https://commons.wikimedia.org/wiki/File:Katedrala_u_Kopenhagenu.jpg",
+      "author": "August Dominus",
+      "license": "CC0"
+    },
+    {
+      "title": "Vor Frue Kirke Copenhagen belfry",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frue_Kirke_Copenhagen_belfry.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "C.f.hansen, apse, copenhagen cathedral, 1811-1829 (2385686241)",
+      "url": "https://commons.wikimedia.org/wiki/File:C.f.hansen,_apse,_copenhagen_cathedral,_1811-1829_(2385686241).jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen Cathedral, apse",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Cathedral,_apse.jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Danemark, Copenhague, Vor Frue Plads, le côté nord de la cathédrale et des terrasses devant l'Université (33120480615)",
+      "url": "https://commons.wikimedia.org/wiki/File:Danemark,_Copenhague,_Vor_Frue_Plads,_le_c%C3%B4t%C3%A9_nord_de_la_cath%C3%A9drale_et_des_terrasses_devant_l%27Universit%C3%A9_(33120480615).jpg",
+      "author": "Marie Thérèse Hébert & Jean Robert Thibault fr",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Frue Plads og Københavns Domkirke set fra Store Kannikestræde - IMG 2062",
+      "url": "https://commons.wikimedia.org/wiki/File:Frue_Plads_og_K%C3%B8benhavns_Domkirke_set_fra_Store_Kannikestr%C3%A6de_-_IMG_2062.jpg",
+      "author": "Ole Ryhl Olsson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vor Frue Kirke 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_Frue_Kirke_08.jpg",
+      "author": "Christian Bickel",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Københavns Domkirke",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavns_Domkirke.jpg",
+      "author": "Yair Haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dyrkøb 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Dyrk%C3%B8b_2.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen, view from Rundetårn, 20220617 1006 6721",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen,_view_from_Rundet%C3%A5rn,_20220617_1006_6721.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Views from Christiansborg Palace 20",
+      "url": "https://commons.wikimedia.org/wiki/File:Views_from_Christiansborg_Palace_20.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/copenhagen-vor-frue-kirke.glb",
+  "source": "generators/copenhagen-vor-frue-kirke.ts"
+}

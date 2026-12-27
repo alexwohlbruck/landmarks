@@ -1,0 +1,18 @@
+{
+  "id": "stuttgart-stiftskirche",
+  "name": "Stiftskirche",
+  "model": "stuttgart-stiftskirche",
+  "place": "stuttgart",
+  "lng": 9.17792,
+  "lat": 48.77669,
+  "bearing": 316.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q321819",
+  "replaces": [
+    "way/9727140",
+    "way/230756803",
+    "way/230756807",
+    "way/230756810"
+  ]
+}

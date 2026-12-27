@@ -1,0 +1,13 @@
+{
+  "id": "bremen-stadtmusikanten",
+  "name": "Town Musicians of Bremen",
+  "model": "bremen-stadtmusikanten",
+  "place": "bremen",
+  "wikidata": "Q112015",
+  "lng": 8.807536,
+  "lat": 53.0762026,
+  "bearing": 42.4,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": []
+}
