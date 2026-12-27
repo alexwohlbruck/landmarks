@@ -47,12 +47,20 @@
  * - "Кони-Айленд Аттракционы.jpg", Multiplicitous, CC BY-SA 3.0
  * - "Soarin' Eagle 1.jpg" (2022), Eden, Janine and Jim, CC BY 2.0
  *
- * Left out: trains, fences, ladders, the back of the sign lights, the red shed
+ * The close-up model moves (STYLE.md, "Animation"): one car of four riders
+ * abreast, lying face down under the track, runs the measured track in a loop,
+ * empty. The energy check gives its speed; station, lift and the block and trim
+ * brakes are paced by estimate. Frame 0 stands in the station. Its form and
+ * colours are from "Soaring Eagle Scream Zone Luna Park Coney Island.JPG"; the
+ * clear visor over the heads is drawn as its ribs, its sizes are estimated.
+ *
+ * Left out: fences, ladders, the back of the sign lights, the red shed
  * to the north (another building).
  */
+import { train, type CarParts, type Place } from './coaster-train'
 import { add, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Pen, strokes, type Pt } from './lettering'
-import { Part, cross, sub, writeGlb, type V3 } from './mesh'
+import { Part, cross, sub, writeGlb, type GlbOptions, type V3 } from './mesh'
 import { PALETTE, finish, type Swatch } from './palette'
 
 // ------------------------------------------- track that hangs its train ----
@@ -184,7 +192,7 @@ const KEYS: number[][] = [
   [7.87, 15.81, 4.04], [7.87, 12.73, 4.01], [8.04, 9.75, 4.04],]
 const SEC: Section = { r: 0.17, gauge: 0.95, drop: 0.45, half: 1.15, deep: 1.75 }
 /** Where the train is hauled or held: station and spiral lift, and the last brakes. */
-const LIFT_END = 97
+const LIFT_END = 97, BRAKE = 340, LOST = 0.022
 /** The two heartline rolls: [s, degrees], to the riders' right and then to their left. */
 const ROLLS: number[][][] = [[[126, 0], [134, -90], [143.5, -180], [150.5, -270], [158.5, -360]], [[206, 0], [215, 90], [222.7, 180], [229, 270], [236.5, 360]]]
 function turn(s: number) {
@@ -377,6 +385,40 @@ function signs(P: Parts, fine: boolean) {
   if (fine) sign(P, [13.15, -5, 4.75], [-0.044, 0.999, 0], 1.9, false)
 }
 
+// ------------------------------------------------------------------ train ---
+/** The places of the rails, for the train: `drop` m under the spine's centre. */
+export const railsOf = (F: Hang[], drop: number): Place[] => F.map((f) => ({ p: off(f, 0, -drop), t: f.t, up: f.up, s: f.s }))
+/** A closed skin through rings of as many points each, flat shaded, its ends closed. */
+export function loft(p: Part, R: V3[][]) {
+  const mid = (q: V3[]) => mul(q.reduce((a, b) => add(a, b), [0, 0, 0] as V3), 1 / q.length), m = R.map(mid), n = R.length - 1
+  for (let i = 0; i < n; i++) R[i].forEach((a, j) => { const k = (j + 1) % R[i].length, q = [a, R[i][k], R[i + 1][k], R[i + 1][j]]; poly(p, q, sub(mid(q), mul(add(m[i], m[i + 1]), 0.5))) })
+  poly(p, R[0], sub(m[0], m[1])); poly(p, R[n], sub(m[n], m[n - 1]))
+}
+/** The one car: chassis on the rails, a white bed under four riders with their heads out in front, and a cage behind for each one's legs. x forward, y left, z up to the rails. */
+function car(): CarParts {
+  const navy = new Part(), white = new Part()
+  for (const x of [0.62, -0.62]) for (const s of [1, -1]) slab(navy, [x, s * 0.52, -0.02], [0.22, 0, 0], [0, 0.08, 0], [0, 0, 0.17])
+  slab(navy, [0, 0, -0.27], [0.8, 0, 0], [0, 0.56, 0], [0, 0, 0.08])
+  slab(navy, [-0.05, 0, -0.66], [0.34, 0, 0], [0, 0.17, 0], [0, 0, 0.31], 'dD')
+  // The bed: a shallow shell, deepest in the middle, its front edge rounded in plan.
+  const ring = (y: number, x0: number, x1: number, z: number): V3[] => [[x1, y, -0.98], [x1 + 0.06, y, -1.06], [x1 - 0.12, y, z], [x0 + 0.1, y, z], [x0, y, -1.02], [x0 + 0.06, y, -0.95]]
+  loft(white, [ring(-1.1, -0.4, 0.38, -1.14), ring(-0.62, -0.55, 0.56, -1.24), ring(0, -0.6, 0.62, -1.28), ring(0.62, -0.55, 0.56, -1.24), ring(1.1, -0.4, 0.38, -1.14)])
+  for (const s of [1, -1]) poly(navy, [[0.36, s * 0.12, -1.283], [0.3, s * 0.6, -1.246], [-0.3, s * 0.6, -1.246], [-0.4, s * 0.12, -1.283]], [0, 0, -1])
+  for (const y of [-0.81, -0.27, 0.27, 0.81]) {
+    const e = Math.abs(y) > 0.5 ? 0 : 0.1
+    // The pads under the chest and over the back, the visor's rib, and the leg cage.
+    slab(navy, [0.02, y, -0.9], [0.42, 0, 0], [0, 0.2, 0], [0, 0, 0.07], 'd')
+    slab(navy, [0, y, -0.56], [0.36, 0, 0], [0, 0.17, 0], [0, 0, 0.05])
+    tube(white, [[0.5 + e, y, -1.04], [0.86 + e, y, -0.98], [0.94 + e, y, -0.74], [0.72 + e, y, -0.44]], [0.03, 0.03, 0.03, 0.03], 3)
+    for (const z of [-1.1, -0.82]) tube(white, [[-0.4, y + 0.21, z], [-1.12, y + 0.21, z + 0.04], [-1.12, y - 0.21, z + 0.04], [-0.4, y - 0.21, z]], [0.03, 0.03, 0.03, 0.03], 3)
+    tube(white, [[-1.12, y, -1.06], [-1.12, y, -0.78]], [0.03, 0.03], 3)
+  }
+  tube(white, [[0.84, -1.05, -0.74], [0.96, -0.4, -0.74], [0.96, 0.4, -0.74], [0.84, 1.05, -0.74]], [0.03, 0.03, 0.03, 0.03], 3)
+  tube(white, [[0.72, -1.05, -0.44], [0.82, -0.4, -0.44], [0.82, 0.4, -0.44], [0.72, 1.05, -0.44]], [0.03, 0.03, 0.03, 0.03], 3)
+  for (const s of [1, -1]) tube(navy, [[0.74, s * 0.6, -0.44], [0.3, s * 0.5, -0.3]], [0.035, 0.035], 3)
+  return [{ part: navy, material: COLOURS.blue }, { part: white, material: COLOURS.white }]
+}
+
 // ------------------------------------------------------------------ build ---
 const COLOURS = {
   red: finish('soarin-red', 0xcb414b), blue: finish('soarin-blue', 0x476aa9), white: PALETTE.trim, roof: finish('soarin-roof', 0x5f96be),
@@ -389,12 +431,15 @@ async function build(file: string, fine: boolean, tris: number, bytes: number, F
   structure(P, F, clearance(F, SEC), fine); buildings(P, fine); signs(P, fine)
   const parts = (Object.keys(COLOURS) as (keyof Parts)[]).map((k) => ({ part: P[k], material: COLOURS[k] }))
   raise(parts.map((q) => q.part), LOW)
-  await save("Soarin' Eagle", file, parts, tris, bytes, { height: 22.5 + LOW, trackLength: 391 })
+  // The block brakes high on the west side, and the trim brakes over the deck at the north end.
+  const run = fine ? train(railsOf(F, SEC.drop), [car()], { start: 11, lift: 28, crest: 82, brake: BRAKE, creep: 2.5, chain: 2, losses: [LOST, 0], dwell: 10, drives: [{ from: 168, to: 180, speed: 3.5 }] }, { pitch: 2.2, base: 1.25, off: 0.05, twist: 1.5, raise: LOW }) : undefined
+  await save("Soarin' Eagle", file, parts, tris, bytes, { height: 22.5 + LOW, trackLength: 391 }, run)
 }
 /** Lift the model from the street to the map's lowest ground, running down to y = 0 whatever stood on the street. */
 export function raise(parts: Part[], by: number) { for (const p of parts) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.abs(p.pos[i]) < 1e-6 ? 0 : p.pos[i] + by }
-export async function save(name: string, file: string, parts: { part: Part; material: Swatch }[], tris: number, bytes: number, extra: { height: number; trackLength: number }) {
-  const n = parts.reduce((s, q) => s + q.part.triangles, 0), glb = writeGlb(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, ...extra })
+export async function save(name: string, file: string, parts: { part: Part; material: Swatch }[], tris: number, bytes: number, extra: { height: number; trackLength: number }, run?: GlbOptions & { report: string }) {
+  if (run) console.log(run.report)
+  const n = [parts, ...(run?.nodes ?? []).map((q) => q.parts)].flat().reduce((s, q) => s + q.part.triangles, 0), glb = writeGlb(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, ...extra }, run)
   const out = new URL(`../models/${file}`, import.meta.url).pathname
   console.log(parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')); console.log(`${out}: ${n} triangles, ${glb.length} bytes`)
   if (n > tris || glb.length > bytes) throw new Error(`${file}: over budget`)
@@ -412,9 +457,9 @@ export function check(F: Hang[], c: Section, lost: number, brake: number) {
   if (slow < 1.5) throw new Error('the train would stall')
 }
 if (import.meta.main) {
-  const F = hang(KEYS, { slow: [[340, LIFT_END]], ease: 0.75, most: 52, lost: 0.022, turn })
+  const F = hang(KEYS, { slow: [[BRAKE, LIFT_END]], ease: 0.75, most: 52, lost: LOST, turn })
   if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))
-  check(F, SEC, 0.022, 340)
+  check(F, SEC, LOST, BRAKE)
   await build('nyc-soarin-eagle.glb', false, 6500, 250_000, F)
   await build('nyc-soarin-eagle.detail.glb', true, 40_000, 1_500_000, F)
 }

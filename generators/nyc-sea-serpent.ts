@@ -40,9 +40,20 @@
  * 7917653006, 2012) and "Sabena & Eden" (7917607510), edenpictures, CC BY 2.0.
  * They are old; the 2024 aerial still shows the same track, in the same colour.
  *
- * Left out: the green serpent train (the old model had it), fences, planters.
+ * The close-up model moves (STYLE.md, "Animation"): the serpent, six cars for two,
+ * runs the measured track, empty, at the speed the energy check gives; lift,
+ * station and brakes are paced by estimate. Frame 0 stands in the station. Head
+ * and tubs are from 7917653006 and 3960757287, the curled tail, the bogies and
+ * the colours from "Sea Serpent (Deno's Wonder Wheel Amusement Park) 2024 01",
+ * Cometman46, CC BY-SA 4.0, Coasterpedia, which also gives the number of cars.
+ * The tubs are Miler's, as on ./carowinds-wilderness-run.ts; the scales are
+ * drawn fewer and larger. The cars' length is estimated.
+ *
+ * Left out: fences, planters.
  */
 import { add, clearOf, mul, poly, slab, tube, unit, type P2 } from './heidepark-krake'
+import { PITCH, body, tub } from './carowinds-wilderness-run'
+import { train, type CarParts } from './coaster-train'
 import { hang, off, raise, save, sections, type Hang } from './nyc-soarin-eagle'
 import { pipe, report, type Ride } from './nyc-tonys-express'
 import { Part, sub, type V3 } from './mesh'
@@ -112,6 +123,35 @@ function station(P: Parts, F: Hang[], fine: boolean) {
   if (fine) { for (const h of [0.55, 1]) rod(P.timber, v(A, FLOOR + h), v(B, FLOOR + h), 0.05, 4); for (let k = 0; k <= 6; k++) rod(P.timber, v(mix(A, B, k / 6), FLOOR), v(mix(A, B, k / 6), FLOOR + 1), 0.05, 4) }
 }
 
+const GREEN = finish('serpent-green', 0x3f9e4a), YELLOW = finish('serpent-belly', 0xe2cf45), CRIMSON = finish('serpent-crimson', 0xb8304f), BLACK = finish('serpent-black', 0x2b2c2e), WHITE = finish('serpent-eye', 0xf2f0ea)
+/** One tub of the serpent; the first carries the neck and head, the last the tail. */
+function car(end?: 'head' | 'tail'): CarParts {
+  const [green, crimson, yellow, black, white] = Array.from({ length: 5 }, () => new Part()), side = (p: Part, s: number, y: number, ...q: P2[]) => poly(p, q.map(([u, v]): V3 => [u, s * y, v]), [0, s, 0])
+  tub(green, crimson, yellow, black, end === 'head')
+  // Scales: a crimson crescent under each.
+  for (const s of [1, -1]) for (const [u, v] of [[-0.5, 0.82], [-0.34, 0.82], [-0.42, 0.68], [-0.27, 0.68], [0.3, 0.78], [0.45, 0.78], [0.37, 0.65], [0.53, 0.65]]) side(crimson, s, 0.432, [u - 0.06, v + 0.05], [u, v - 0.02], [u + 0.06, v + 0.05], [u, v - 0.055])
+  if (end === 'head') {
+    // The belly's neck with its rings, and the green mane behind it.
+    tube(yellow, [[0.62, 0, 0.34], [0.86, 0, 0.62], [0.88, 0, 0.95], [0.86, 0, 1.3]], [0.3, 0.27, 0.21, 0.19], 8)
+    for (const [x, z, r] of [[0.87, 0.66, 0.28], [0.885, 0.84, 0.245], [0.885, 1.02, 0.215]]) tube(crimson, [[x, 0, z - 0.02], [x, 0, z + 0.02]], [r, r], 8)
+    body(green, [[0.5, 0.56], [0.74, 0.5], [0.74, 1.3], [0.62, 1.36], [0.56, 1]], 0.2)
+    // The upper jaw and skull, the lower jaw, the open mouth between.
+    body(green, [[0.62, 1.24], [0.98, 1.3], [1.36, 1.32], [1.46, 1.4], [1.42, 1.54], [1.28, 1.56], [1.08, 1.52], [0.92, 1.68], [0.72, 1.64], [0.6, 1.46]], 0.19)
+    body(green, [[0.8, 1.2], [1.02, 1.06], [1.3, 1.02], [1.32, 1.08], [1.04, 1.16], [0.9, 1.29]], 0.16)
+    body(crimson, [[0.88, 1.29], [1.02, 1.15], [1.24, 1.09], [1.26, 1.13], [1.08, 1.22], [1, 1.31]], 0.12)
+    for (const s of [1, -1]) {
+      tube(white, [[0.9, s * 0.1, 1.68], [0.99, s * 0.13, 1.7]], [0.1, 0.09], 7, true); tube(black, [[0.98, s * 0.13, 1.7], [1.01, s * 0.135, 1.705]], [0.045, 0.045], 5, true)
+      tube(crimson, [[1.4, s * 0.1, 1.53], [1.4, s * 0.1, 1.58]], [0.05, 0.035], 5, true)
+      poly(green, [[0.76, s * 0.17, 1.62], [0.74, s * 0.17, 1.3], [0.5, s * 0.4, 1.36], [0.48, s * 0.36, 1.66]], [0.3, s, 0], true)
+    }
+  }
+  if (end === 'tail') {
+    const way: V3[] = [[-0.5, 0, 0.42], [-0.86, 0, 0.52], [-1.08, 0, 0.82], [-1.2, 0, 1.08], [-1.4, 0, 1.2]]
+    tube(yellow, way, [0.3, 0.27, 0.18, 0.11, 0.03], 7); tube(green, way.map((q, i): V3 => [q[0] + [0.04, 0.07, 0.08, 0.05, 0.02][i], 0, q[2] + [0.1, 0.09, 0.05, 0.04, 0.02][i]]), [0.3, 0.25, 0.165, 0.1, 0.03], 7)
+  }
+  return [[green, GREEN], [crimson, CRIMSON], [yellow, YELLOW], [black, BLACK], [white, WHITE]].filter(([p]) => (p as Part).triangles).map(([part, material]) => ({ part, material })) as CarParts
+}
+
 const COLOURS = { mauve: finish('serpent-mauve', 0xb97792), charcoal: finish('serpent-charcoal', 0x4f545b), timber: finish('serpent-timber', 0xa08262), roof: finish('serpent-roof', 0x9ba8a0) }
 async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
@@ -119,7 +159,9 @@ async function build(file: string, fine: boolean, tris: number, bytes: number, F
   const parts = (Object.keys(COLOURS) as (keyof Parts)[]).map((k) => ({ part: P[k], material: COLOURS[k] }))
   raise(parts.map((q) => q.part), LOW)
   for (const { part: p } of parts) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i])
-  await save('Sea Serpent', file, parts, tris, bytes, { height: RIDGE + LOW, trackLength: 92 })
+  const mid = car(), run = fine ? train(F, [car('head'), mid, mid, mid, mid, car('tail')], { start: 5, lift: 8.5, crest: S[7] + (S[8] - S[7]) * (CREST - 7), brake: S[BRAKE], creep: 1.4, chain: 1.6, losses: [LOST, 0], dwell: 8 }, { pitch: PITCH, base: 1, off: 0.05, twist: 1.5, raise: LOW }) : undefined
+  if (run) console.log(run.report)
+  await save('Sea Serpent', file, parts, tris, bytes, { height: RIDGE + LOW, trackLength: 92 }, run)
 }
 const F = hang(KEYS, { slow: [[S[BRAKE], S[7] + (S[8] - S[7]) * (CREST - 7)]], ease: 0.6, most: 25, lost: LOST })
 if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))

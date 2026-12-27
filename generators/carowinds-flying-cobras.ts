@@ -44,18 +44,30 @@
  *
  * Estimated: the short pedestals under the low track (the track hides them from
  * the lidar; the photos show some), which legs carry stripes, the gate's
- * banners (blank here), the station's rooms. Left out: trains, fences, queue
+ * banners (blank here), the station's rooms. Left out: fences, queue
  * rails, planting, fans, the park's string lights. No photo shows the ride lit
  * at night, so nothing on it glows.
  *
  * Sign: the entrance sign is lettered in its real letterforms, although
  * STYLE.md keeps lettering for famous signs: this rework letters each ride's
  * own name sign.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the ride's one train, seven
+ * cars of two rows of two, is towed backwards up the rear spike, let go, runs
+ * through the station, the cobra roll and the loop, is pulled up the front spike
+ * and does it all again backwards, empty. Its speed is the energy check's; the
+ * chains, the pauses at the top and the station's brakes are estimates. Frame 0
+ * stands in the station. Form and colours, one for each flyer's car, are from
+ * "A yellow Flying Cobras car named Chet with checkered trim in the station",
+ * "A Flying Cobras train starting out of the station below the loop" and "A
+ * Flying Cobras train in the vertical loop ..." (ThrillZing, October 2024);
+ * stars, checks and names are left out.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { add, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { cutout, report, toPark } from './carowinds-fury-325'
 import { framesOf, on, rail, walkway } from './carowinds-vortex'
@@ -250,11 +262,13 @@ function walks(P: Parts, F: TrackFrame[], fine: boolean) {
   // The deck is level across while the track above it banks: metre of track, height.
   const D = ([[112, 208], [114, 207.45], [116, 206.95], [118, 206.45], [120, 205.95], [122, 205.7], [124, 205.6], [126, 205.7], [128, 206.1], [130, 206.6], [132, 207.05], [134, 207.6]] as P2[]).filter((_, i) => fine || i % 3 === 0 || i === 11)
   const Q = D.map(([s, h]) => { const f = F[near(s)], r = unit([f.t[1], -f.t[0], 0]), q = (w: number): V3 => [f.p[0] + r[0] * w, f.p[1] + r[1] * w, h - DATUM], n = Math.abs(s - 123) / 11; return { r, a: q(0.62 + n * 0.1), b: q(2 + n * 0.3), f } }), T: V3 = [0, 0, fine ? -0.15 : -0.35]
+  /** Whether a line keeps out of the cars' way, 0.78 m to either side and 1.6 m up. */
+  const passes = (w: V3[], i: number) => w.every((a, k) => !k || Array.from({ length: 31 }, (_, m) => add(w[k - 1], mul(sub(a, w[k - 1]), m / 30))).every((c) => F.slice(near(D[i][0] - 8), near(D[i][0] + 8)).every((f) => { const v = sub(c, f.p), u = dot(v, f.up); return Math.abs(dot(v, f.t)) > 0.3 || Math.abs(dot(v, f.left)) > 0.92 || u < -0.3 || u > 1.72 })))
   for (let i = 0; i + 1 < Q.length; i++) {
     const { a, b, r } = Q[i], g = Q[i + 1]
     poly(P.white, [a, b, g.b, g.a], Z); poly(P.white, [a, b, g.b, g.a].map((c) => add(c, T)), DOWN); poly(P.white, [b, g.b, add(g.b, T), add(b, T)], r); poly(P.white, [a, g.a, add(g.a, T), add(a, T)], mul(r, -1))
-    // Brackets from the spine carry it.
-    if (fine && i % 2 === 0) tube(P.white, [on(Q[i].f, 0, -SPINE), add(b, [0, 0, -0.2])], [0.08, 0.08], 4)
+    // Brackets from the spine carry it, bent round the train where the track hangs over ("Where I Go 0525").
+    if (fine && i % 2 === 0) { const f = Q[i].f, g = dot(f.left, r) < 0 ? -1 : 1, c = on(f, 0, -SPINE), e = add(b, [0, 0, -0.2]), way = [[c, e], ...[1, 1.2, 1.4].flatMap((l) => [g, -g].flatMap((k) => [[c, on(f, k * l, -0.5), e], [c, on(f, k * l, -0.5), on(f, k * l, 1.8), e]]))].find((w) => passes(w, i)); if (way) tube(P.white, way, way.map(() => 0.08), 4); else console.log('no way for the bracket at', D[i][0]) }
   }
   for (const [q, s] of [[Q[0], -1], [Q[Q.length - 1], 1]] as [(typeof Q)[0], number][]) poly(P.white, [q.a, q.b, add(q.b, T), add(q.a, T)], mul(q.f.t, s))
   if (fine) { rail(P.white, Q.map((q) => add(q.b, mul(q.r, -0.05))), 3); rail(P.white, [Q[0].b, Q[0].a], 3); rail(P.white, [Q[Q.length - 1].b, Q[Q.length - 1].a], 3) }
@@ -279,7 +293,14 @@ function buildings(P: Parts, F: TrackFrame[], fine: boolean) {
   // The standing seams, and the platforms either side of the track.
   if (fine) for (let u = -U + 1.4; u < U; u += 1.4) { const k = Math.min(1, (U - Math.abs(u)) / H); for (const g of [1, -1]) { const c = S(u, g * A, EAVE + 0.02), d = S(u, g * A * (1 - k), EAVE + (RIDGE - EAVE) * k + 0.02); tube(P.white, [c, d], [0.05, 0.05], 3) } }
   const f = F[near(65)], off = dot(sub(f.p, S(0, 0, 197)), n), FLOOR = 197.35
-  for (const [a0, a1] of [[off + 0.95, A - 0.3], [-A + 0.3, off - 0.95]]) { box(P.cream, -U + 0.6, U - 0.6, a0, a1, FLOOR - 0.2, FLOOR); box(P.wood, -U + 0.8, U - 0.8, a0 + 0.1, a1 - 0.1, 194.6, FLOOR - 0.2, 'dD') }
+  // The track runs 2.7 degrees off the roof's line: the platforms' inner edges follow the track.
+  const edged = (a0: number, a1: number) => {
+    const g = a0 > -A + 0.5 ? 1 : -1, slope = dot(f.t, n) / dot(f.t, e), at = (u: number) => off + (u - dot(sub(f.p, S(0, 0, 197)), e)) * slope + g * 0.95, far = g > 0 ? a1 : a0, V = U - 0.6
+    const top = [S(-V, at(-V), FLOOR), S(V, at(V), FLOOR), S(V, far, FLOOR), S(-V, far, FLOOR)], mid = mul(add(top[0], top[2]), 0.5), T: V3 = [0, 0, -0.2]
+    poly(P.cream, top, Z); poly(P.cream, top.map((c) => add(c, T)), DOWN)
+    top.forEach((c, i) => { const d = top[(i + 1) % 4], o = sub(mul(add(c, d), 0.5), mid), w = sub(d, c), q: V3 = [w[1], -w[0], 0]; poly(P.cream, [c, d, add(d, T), add(c, T)], dot(q, o) > 0 ? q : mul(q, -1)) })
+  }
+  for (const [a0, a1] of [[off + 0.95, A - 0.3], [-A + 0.3, off - 0.95]]) { if (fine) edged(a0, a1); else box(P.cream, -U + 0.6, U - 0.6, a0, a1, FLOOR - 0.2, FLOOR); box(P.wood, -U + 0.8, U - 0.8, a0 + 0.1, a1 - 0.1, 194.6, FLOOR - 0.2, 'dD') }
   for (const u of fine ? [-9, -4.5, 0, 4.5, 9] : [-9, 9]) for (const a of [-A + 0.25, A - 0.25]) box(P.white, u - 0.1, u + 0.1, a - 0.1, a + 0.1, FLOOR, EAVE - 0.25, 'dD')
   if (fine) for (const a of [-A + 0.35, A - 0.35]) rail(P.wood, [S(-U + 0.7, a, FLOOR), S(U - 0.7, a, FLOOR)], 2.2)
   for (const [q0, q1, z0, z1] of [[[9.6, -19.8], [23.4, -29.6], 195.9, FLOOR], [[27.2, -43.6], [16, -36.9], 196.3, FLOOR]] as [P2, P2, number, number][]) {
@@ -343,6 +364,43 @@ function gate(P: Parts, fine: boolean) {
   strokes(P.blue, pen([[[262, 112], [520, 185]], [[270, 165], [515, 215]], [[300, 215], [530, 255]], [[335, 285], [555, 290]], [[1235, 112], [955, 200]], [[1225, 160], [950, 235]], [[1180, 230], [945, 265]], [[1145, 285], [880, 300]]]), { width: 0.014, depth: 0.01, place: put(0.065), flat: true })
 }
 
+const YELLOW = finish('cobras-yellow', 0xf0c51e), ORANGE = finish('cobras-orange', 0xd9562c), OLIVE = finish('cobras-olive', 0x6f7549), DARK = finish('cobras-dark', 0x26282b)
+/** Metres from one car to the next. */
+const PITCH = 2.65
+/**
+ * The train: Vekoma's MK-1212 cars, a low tub with an armrest wing beside every
+ * seat, black seats and vests, wheels between the cars; the first has a nose.
+ * x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (paint: Swatch, first: boolean, last: boolean): CarParts => {
+    const body = new Part(), dark = new Part()
+    slab(dark, [0, 0, 0.24], [1.24, 0, 0], [0, 0.42, 0], [0, 0, 0.1], 'D')
+    for (const x of last ? [PITCH / 2 - 0.05, -PITCH / 2 + 0.2] : [PITCH / 2 - 0.05]) for (const s of [1, -1]) slab(dark, [x, s * (HALF + 0.05), 0.04], [0.32, 0, 0], [0, 0.09, 0], [0, 0, 0.22], s > 0 ? 'b' : 'B')
+    slab(body, [-0.05, 0, 0.5], [1.12, 0, 0], [0, 0.72, 0], [0, 0, 0.16])
+    for (const x of [0.32, -0.86]) {
+      // The seats' shell across the car, its wings, the pads and the head rests.
+      slab(body, [x - 0.12, 0, 0.98], [0.11, 0, 0], [0, 0.56, 0], [-0.12, 0, 0.36], 'd')
+      for (const s of [1, -1]) slab(body, [x + 0.1, s * 0.7, 0.86], [0.3, 0, 0.03], [0, 0.07, 0], [-0.1, 0, 0.24], 'd')
+      slab(dark, [x + 0.22, 0, 0.7], [0.24, 0, 0], [0, 0.56, 0], [0, 0, 0.09], 'da')
+      for (const y of [0.3, -0.3]) {
+        slab(dark, [x - 0.12, y, 1.26], [0.1, 0, 0], [0, 0.19, 0], [-0.06, 0, 0.22], 'd')
+        // The vest: over the shoulders and down to the lap.
+        tube(dark, [[x - 0.26, y, 1.34], [x - 0.02, y, 1.5], [x + 0.26, y, 1.32], [x + 0.2, y, 0.9]], [0.05, 0.08, 0.08, 0.05], 3)
+      }
+    }
+    if (first) {
+      const q = (x: number, y: number, z: number): V3 => [x, y, z], w = 0.72, t = 0.44
+      poly(body, [q(1.06, w, 1.02), q(1.06, -w, 1.02), q(1.9, -t, 0.66), q(1.9, t, 0.66)], [0.4, 0, 1]); poly(body, [q(1.9, t, 0.66), q(1.9, -t, 0.66), q(1.8, -t, 0.38), q(1.8, t, 0.38)], [1, 0, 0]); poly(body, [q(1.8, t, 0.38), q(1.8, -t, 0.38), q(1.06, -w, 0.34), q(1.06, w, 0.34)], [0, 0, -1])
+      for (const s of [1, -1]) poly(body, [q(1.06, s * w, 1.02), q(1.9, s * t, 0.66), q(1.8, s * t, 0.38), q(1.06, s * w, 0.34)], [0.3, s, 0])
+      poly(dark, [q(1.05, w, 1.02), q(1.05, -w, 1.02), q(0.94, -w, 0.64), q(0.94, w, 0.64)], [-1, 0, 0.2])
+    }
+    return [{ part: body, material: paint }, { part: dark, material: DARK }]
+  }
+  const paints = [YELLOW, RED, ORANGE, RED, WHITE, SKY, OLIVE]
+  return paints.map((c, i) => make(c, i === 0, i === paints.length - 1))
+}
+
 if (import.meta.main) {
   // Two rows at either end only steer the curve: a shuttle's track is open.
   const all = framesOf(ROWS, O, 2 * SUB), F = all.slice(4 * SUB, all.length - 11), s0 = F[0].s
@@ -357,7 +415,9 @@ if (import.meta.main) {
     for (const [k] of MATS) { const q = P[k].pos; for (let i = 1; i < q.length; i += 3) q[i] = Math.max(0, q[i]) }
     if (!fine) { for (const k of ['green', 'wood'] as const) { const t = k === 'wood' ? P.cream : P.sky; t.pos.push(...P[k].pos); t.nrm.push(...P[k].nrm); t.uv.push(...P[k].uv); P[k] = new Part() } }
     const used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-flying-cobras${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('The Flying Cobras', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 35.5, trackLength: 285 })
+    const run = fine ? train(F, trainCars(), { start: 65, back: 14, front: 271, catch: 245, chain: 2.2, losses: [0.008, 0.0005], brakes: { from: 54, to: 80, slow: 5, stop: 4 }, dwell: 10, hold: 1.5 }, { pitch: PITCH, base: PITCH - 0.2, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('The Flying Cobras', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 35.5, trackLength: 285 }, run)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}; ${F.length} frames`)
   }

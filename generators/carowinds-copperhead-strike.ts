@@ -53,12 +53,24 @@
  * Sign: lettered in its real letterforms, although STYLE.md keeps lettering for
  * famous signs: this rework letters each ride's own name sign. No open photo
  * shows the ride at night, so nothing is lit.
- * Left out: trains, fences, planting, crates and old cars in the queue.
+ * Left out: fences, planting, crates and old cars in the queue.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's trains,
+ * four cars of two rows of two behind the bonnet of an old Ford, runs the
+ * measured track, empty. The two launches reach 43 and 50 mph and the track's
+ * heights give the rest (published 42 and 50: the speed is reckoned at the rails,
+ * which stand higher than the riders at the loop's top); the slow start, the station and the brakes
+ * are paced by estimate. Frame 0 has it standing in the station. Its form is
+ * from "Copperhead Strike 2.jpg" (its front), "4.jpg", "5.jpg" and "6.jpg", Jeremy
+ * Thompson, CC BY 2.0, June 2023, and "A Copperhead Strike train full of riders
+ * leaving the barn station toward the launch", ThrillZing, October 2024, CC BY 4.0.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import type { Pt } from './lettering'
 import type { TrackFrame } from './coaster-kit'
+import { driveThrough } from './coaster-doorway'
+import { train, type CarParts } from './coaster-train'
 import { add, catwalk, clearOf, dot, mul, openWalls, poly, reach, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { cutout, toPark } from './carowinds-fury-325'
 
@@ -273,7 +285,11 @@ function band(p: Part, F: TrackFrame[]) {
 }
 
 function supports(P: Parts, F: TrackFrame[], fine: boolean) {
-  const free = clearOf(F, { hw: 0.95, hi: 1.95, w: GAUGE + 0.1, depth: DEPTH + 0.1 }), met: string[] = [], moved: string[] = []
+  const open = clearOf(F, { hw: 0.95, hi: 1.95, w: GAUGE + 0.1, depth: DEPTH + 0.1 })
+  /** In the close-up model a leg also keeps off the wheels of the cars it carries, 0.96 m out and 0.2 m under the rails' tops. */
+  const wheels = (pts: V3[], r: number, own: number) => pts.every((b, k) => !k || Array.from({ length: 41 }, (_, m) => add(pts[k - 1], mul(sub(b, pts[k - 1]), m / 40))).every((c) => Array.from({ length: 25 }, (_, m) => F[(own + m - 12 + F.length) % F.length]).every((f) => { const v = sub(c, f.p), u = dot(v, f.up); return Math.abs(dot(v, f.t)) > 0.3 || Math.abs(dot(v, f.left)) > 0.96 + r * 1.3 || u < -0.2 - r * 1.3 || u > 2 })))
+  const free: typeof open = (pts, r, own, skip) => open(pts, r, own, skip) && (!fine || wheels(pts, r, own))
+  const met: string[] = [], moved: string[] = []
   for (const [s, feet] of SUPPORTS) {
     const i = at(s) % F.length, f = F[i], g0 = feet[0][2], h = f.p[2] + DATUM - g0, r = (h > 13 ? 0.31 : h > 6 ? 0.25 : 0.2) + (fine ? 0 : 0.1)
     const joint = on(f, 0, fine ? -DEPTH - 0.35 - r : -DEPTH)
@@ -287,6 +303,8 @@ function supports(P: Parts, F: TrackFrame[], fine: boolean) {
       if (free([foot, joint], r, own, 5)) { pts = [foot, joint]; used = true } else if (far) { pts = [foot, far, joint]; used = true } else {
         // The leg starts beside the track's outside and reaches over to it.
         for (const l of [2, -2, 2.8, -2.8, 3.6, -3.6].sort((a, b) => Math.hypot(...sub(on(f, a, -1), foot)) - Math.hypot(...sub(on(f, b, -1), foot)))) for (const d of [-1.5, -2.4, -0.9]) { const e = on(f, l, d); if (!pts && e[2] > foot[2] + 0.6 && free([foot, e, joint], r, own, 5)) pts = [foot, e, joint] }
+        // Rather a bend nearer the spine than a footing off its measured place.
+        if (!pts && fine) for (const l of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6]) for (const d of [-1.6, -1.9, -2.2, -2.6, -3.2, -4]) { const e = on(f, l, d); if (!pts && e[2] > foot[2] + 0.6 && free([foot, e, joint], r, own, 5)) pts = [foot, e, joint] }
         if (pts) used = true
         else { pts = reach(free, F, i, foot, DEPTH, r); if (pts && fine) moved.push(`${s} by ${Math.hypot(pts[0][0] - foot[0], pts[0][1] - foot[1]).toFixed(1)}${pts.length > 2 ? ' bent' : ''}`) }
       }
@@ -360,14 +378,14 @@ function buildings(P: Parts, F: TrackFrame[], fine: boolean) {
   { const X = axes([31.35, -168.4], [30.05, -145.9]), L = 22.5, w = 5.35, prof: P2[] = [[-5.9, 200.2], [-3.1, 203], [0, 205], [3.1, 203], [5.9, 200.2]]
     roof(P.pale, X, prof, -0.6, L)
     const e = 200.6
-    openWalls(P.wood, P.grey, X.ring([[-w, 0], [w, 0], [w, L - 0.7], [-w, L - 0.7]]), g - 2 - DATUM, e - DATUM, F, { half: 1.35, under: 1.6, over: 2.2 })
+    ;(fine ? driveThrough : openWalls)(P.wood, P.grey, X.ring([[-w, 0], [w, 0], [w, L - 0.7], [-w, L - 0.7]]), g - 2 - DATUM, e - DATUM, F, { half: 1.35, under: 1.6, over: 2.2 })
     poly(P.wood, [X.q(-w, L - 0.7, e), X.q(w, L - 0.7, e), X.q(3.1, L - 0.7, 202.8), X.q(0, L - 0.7, 204.8), X.q(-3.1, L - 0.7, 202.8)], X.v)
     // The photo shop's lean-to on the east side.
     const lean = [X.q(w, 5.8, 200.3), X.q(8.5, 5.8, 198.6), X.q(8.5, 16.2, 198.6), X.q(w, 16.2, 200.3)]
     poly(P.pale, lean, Z); poly(P.pale, lean.map((q): V3 => [q[0], q[1], q[2] - 0.15]), DOWN); walls(P.wood, X.ring([[w, 6.1], [8.2, 6.1], [8.2, 15.9], [w, 15.9]]), g - 2 - DATUM, 198.6 - DATUM)
     const C = axes([24, -171.15], [39.7, -170.1]), cp: P2[] = [[-2.15, 203.5], [0, 205.05], [2.15, 203.5]], K = 15.7
     roof(P.pale, C, cp, -0.4, K + 0.3)
-    openWalls(P.wood, P.grey, C.ring([[-1.75, 0], [1.75, 0], [1.75, K], [-1.75, K]]), g - 2 - DATUM, 203.65 - DATUM, F, { half: 1.35, under: 1.6, over: 2.4 })
+    ;(fine ? driveThrough : openWalls)(P.wood, P.grey, C.ring([[-1.75, 0], [1.75, 0], [1.75, K], [-1.75, K]]), g - 2 - DATUM, 203.65 - DATUM, F, { half: 1.35, under: 1.6, over: 2.4 })
     for (const [y, o] of [[0, mul(C.v, -1)], [K, C.v]] as [number, V3][]) poly(P.wood, [C.q(-1.75, y, 203.6), C.q(1.75, y, 203.6), C.q(0, y, 204.85)], o)
     // Pale braces on its east end, as on a barn door.
     const br = (a: P2, b: P2, k = 0.09) => { const q = (c: P2) => C.q(c[0], K + 0.05, c[1]); slab(P.wall, mul(add(q(a), q(b)), 0.5), mul(sub(q(b), q(a)), 0.5), mul(unit(cross(C.v, sub(q(b), q(a)))), k), mul(C.v, 0.05), 'aA') }
@@ -440,6 +458,45 @@ function sign(P: Parts, fine: boolean) {
   if (fine) { pipe([q(-1.7, base - 0.7, 0.5), q(-1.55, base + 1.65, 0.6), q(-1.2, base + 2.1, 0.35), q(-0.8, base + 2.25, 0.1)]); pipe([q(-1.2, base - 0.7, 0.7), q(-1.05, base + 1.7, 0.65), q(-0.75, base + 2.1, 0.3)]); pipe([q(-0.95, base + 2.2, 0.14), q(0.1, base + 1.98, 0.3), q(1.2, base + 2.2, 0.14)], 0.15); pipe([q(-0.9, 1.35, -0.1), q(-0.4, 1.85, -0.05), q(0.3, 2, -0.1)], 0.11) }
 }
 
+/**
+ * The train: four black cars, each with a cowl and windscreen before two rows of
+ * two tan seats with red lap bars; the first has the bonnet, wings, grille and
+ * headlamps of a 1930s Ford. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const black = finish('copperhead-black', 0x4a4f57), tan = finish('copperhead-tan', 0xc09a68), red = finish('copperhead-red', 0xc04a40), pale = MATS[3][1]
+  const make = (nose: boolean): CarParts => {
+    const B = new Part(), T = new Part(), R = new Part(), W = new Part()
+    slab(B, [0, 0, 0.4], [1.22, 0, 0], [0, 0.74, 0], [0, 0, 0.14])
+    slab(B, [1.06, 0, 0.86], [0.16, 0, 0], [0, 0.76, 0], [-0.07, 0, 0.34], 'd')
+    slab(W, [1.19, 0, 1.02], [0.02, 0, 0], [0, 0.62, 0], [-0.03, 0, 0.13], 'abBdD')
+    for (const s of [1, -1]) {
+      slab(W, [-1.0, s * 0.86, 0.02], [0.4, 0, 0], [0, 0.09, 0], [0, 0, 0.22], s > 0 ? 'b' : 'B')
+      for (const x of [0.48, -0.62]) {
+        slab(T, [x, s * 0.38, 0.82], [0.25, 0, 0.05], [0, 0.25, 0], [0, 0, 0.12], 'dA')
+        slab(T, [x - 0.33, s * 0.38, 1.3], [0.05, 0, 0.01], [0, 0.25, 0], [-0.11, 0, 0.42], 'ad')
+        slab(B, [x - 0.44, s * 0.38, 1.14], [0.06, 0, 0.01], [0, 0.23, 0], [-0.07, 0, 0.3], 'A')
+        slab(R, [x + 0.12, s * 0.38, 1.04], [0.17, 0, 0], [0, 0.2, 0], [0, 0, 0.05], 'd')
+      }
+    }
+    if (nose) {
+      // Bonnet, narrowing to the grille, between two wings with a lamp each.
+      const y = 0.4, q = (x: number, w: number, z: number, s: number): V3 => [x, s * w, z]
+      for (const s of [1, -1]) poly(B, [q(1.2, 0.6, 0.6, s), q(2, 0.24, 0.6, s), q(2, 0.2, 0.98, s), q(1.2, 0.5, 1.12, s)], [0.4, s, 0.1])
+      poly(B, [q(1.2, 0.5, 1.12, 1), q(2, 0.2, 0.98, 1), q(2, 0.2, 0.98, -1), q(1.2, 0.5, 1.12, -1)], [0.15, 0, 1])
+      poly(W, [[2.01, 0.3, 0.94], [2.01, -0.3, 0.94], [2.05, -0.1, 0.5], [2.05, 0.1, 0.5]], [1, 0, 0])
+      for (const s of [1, -1]) {
+        slab(B, [1.62, s * (y + 0.16), 0.6], [0.34, 0, 0], [0, 0.2, 0], [-0.06, 0, 0.2])
+        slab(W, [1.95, s * (y + 0.16), 0.68], [0.03, 0, 0], [0, 0.09, 0], [0, 0, 0.09], 'a')
+      }
+      slab(B, [1.6, 0, 0.45], [0.36, 0, 0], [0, 0.4, 0], [0, 0, 0.12], 'aD')
+    }
+    return [{ part: B, material: black }, { part: T, material: tan }, { part: R, material: red }, { part: W, material: pale }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 4 }, (_, i) => (i ? rest : first))
+}
+
 if (import.meta.main) {
   const F = frames(), N = F.length, span = (a: number, b: number) => { const n = (((at(b) - at(a)) % N) + N) % N; return Array.from({ length: n + 1 }, (_, i) => F[(at(a) + i) % N]) }
   { // Length, smoothness, and the speed the measured heights leave the riders after each launch.
@@ -450,8 +507,8 @@ if (import.meta.main) {
     const P = parts()
     if (fine) truss(P.copper, F, 3.3)
     else band(P.copper, F)
-    // The white covers over the launch and brake motors, between the rails.
-    for (const [a, b] of [[107, 131], [397, 449], [987, 992]]) { const S = span(a, b).filter((_, i, l) => i % 6 === 0 || i === l.length - 1); for (let i = 0; i + 1 < S.length; i++) { const f = S[i], h = S[i + 1], c = (x: TrackFrame, l: number, v: number) => on(x, l, v); poly(P.pale, [c(f, 0.2, 0.2), c(f, -0.2, 0.2), c(h, -0.2, 0.2), c(h, 0.2, 0.2)], f.up); for (const s of [0.2, -0.2]) poly(P.pale, [c(f, s, -0.12), c(h, s, -0.12), c(h, s, 0.2), c(f, s, 0.2)], mul(f.left, Math.sign(s))); if (!i) poly(P.pale, [c(f, 0.2, -0.12), c(f, -0.2, -0.12), c(f, -0.2, 0.2), c(f, 0.2, 0.2)], mul(f.t, -1)); if (i === S.length - 2) poly(P.pale, [c(h, 0.2, -0.12), c(h, -0.2, -0.12), c(h, -0.2, 0.2), c(h, 0.2, 0.2)], h.t) } }
+    // The white covers over the launch and brake motors, between the rails; where the track bends up at both ends of the second launch the close-up model stops them short of the cars.
+    for (const [a, b] of [[107, 131], fine ? [402, 445] : [397, 449], [987, 992]]) { let last: TrackFrame | undefined; const S = span(a, b).filter((f, i, l) => (i % 6 === 0 || i === l.length - 1 || (fine && last && dot(f.t, last.t) < 0.9985)) && !!(last = f)); for (let i = 0; i + 1 < S.length; i++) { const f = S[i], h = S[i + 1], c = (x: TrackFrame, l: number, v: number) => on(x, l, v); poly(P.pale, [c(f, 0.2, 0.2), c(f, -0.2, 0.2), c(h, -0.2, 0.2), c(h, 0.2, 0.2)], f.up); for (const s of [0.2, -0.2]) poly(P.pale, [c(f, s, -0.12), c(h, s, -0.12), c(h, s, 0.2), c(f, s, 0.2)], mul(f.left, Math.sign(s))); if (!i) poly(P.pale, [c(f, 0.2, -0.12), c(f, -0.2, -0.12), c(f, -0.2, 0.2), c(f, 0.2, 0.2)], mul(f.t, -1)); if (i === S.length - 2) poly(P.pale, [c(h, 0.2, -0.12), c(h, -0.2, -0.12), c(h, -0.2, 0.2), c(h, 0.2, 0.2)], h.t) } }
     // Walkways: beside the brakes to the east, beside the second launch to the west at both ends.
     for (const [a, b, s] of [[983, 1003, -1], [395, 411, 1], [433, 451, 1]]) catwalk(P.copper, span(a, b), { off: fine ? 1 : 0.95, w: 0.9, dz: -0.12, sides: [s], rail: fine ? P.copper : undefined })
     supports(P, F, fine); buildings(P, F, fine); sign(P, fine)
@@ -460,7 +517,9 @@ if (import.meta.main) {
   }
   for (const fine of [false, true]) {
     const P = build(fine), out = new URL(`../models/carowinds-copperhead-strike${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Copperhead Strike', MATS.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 25, trackLength: 992 })
+    const go = F[at(107)].s, run = fine ? train(F, trainCars(), { start: 16.5, lift: go, crest: go, brake: F[at(984)].s, creep: 3.5, chain: 3.5, losses: [0.008, 0.0004], dwell: 10, drives: [{ from: go, to: F[at(134)].s, speed: 43 * 0.44704 }, { from: F[at(397)].s, to: F[at(449)].s, speed: 50 * 0.44704 }] }, { pitch: 2.6, base: 1.8, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Copperhead Strike', MATS.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 25, trackLength: 992 }, run)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${MATS.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
   }

@@ -19,10 +19,352 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Tony Baxter",
+      "kind": "person",
+      "role": "designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Tony_Baxter"
+    },
+    {
+      "name": "Claude Coats",
+      "kind": "person",
+      "role": "co-designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Claude_Coats"
+    },
+    {
+      "name": "Bill Watkins",
+      "kind": "person",
+      "role": "ride design engineer of the roller coaster"
+    },
+    {
+      "name": "Arrow Development",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (1979)",
+      "url": "https://en.wikipedia.org/wiki/Arrow_Development"
+    },
+    {
+      "name": "Dynamic Structures",
+      "kind": "organization",
+      "role": "manufacturer of the present track (2014)",
+      "url": "https://en.wikipedia.org/wiki/Dynamic_Structures"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/dlr-big-thunder-mountain.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, CA_CaliforniaGaps_B23 (tile 11SMT414741), flown 2023",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad, Roller Coaster DataBase",
+      "url": "https://rcdb.com/202.htm"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Big_Thunder_Mountain_Railroad",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tony Baxter, Wikipedia (Claude Coats as co-designer)",
+      "url": "https://en.wikipedia.org/wiki/Tony_Baxter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Big Thunder Mountain at Disneyland IMG 3948.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Thunder_Mountain_at_Disneyland_IMG_3948.jpg",
+      "author": "deror_avi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Big Thunder Mountain at Disneyland IMG 3946.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Thunder_Mountain_at_Disneyland_IMG_3946.jpg",
+      "author": "deror_avi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Big Thunder Mountain Train at Disneyland.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Thunder_Mountain_Train_at_Disneyland.jpg",
+      "author": "Tyler",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "BigThunderMountainRRStation.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:BigThunderMountainRRStation.JPG",
+      "author": "JeroenZ85",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Disneyland1-19-45 (39869019283).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneyland1-19-45_(39869019283).jpg",
+      "author": "Rachelle Haun",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain (2010-04-10)",
+      "url": "https://www.flickr.com/photos/harshlight/4526895541/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain (2015-03-29)",
+      "url": "https://www.flickr.com/photos/harshlight/17296393561/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (2012-06-11)",
+      "url": "https://www.flickr.com/photos/harshlight/7506398642/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (2011-04-09)",
+      "url": "https://www.flickr.com/photos/harshlight/5623830924/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "On Big Thunder Mountain Railroad (2011-08-15)",
+      "url": "https://www.flickr.com/photos/harshlight/6061357784/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (2011-08-15)",
+      "url": "https://www.flickr.com/photos/harshlight/6061350788/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (2012-06-11)",
+      "url": "https://www.flickr.com/photos/harshlight/7506407850/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (2011-04-09)",
+      "url": "https://www.flickr.com/photos/harshlight/5623836140/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (2011-04-11)",
+      "url": "https://www.flickr.com/photos/harshlight/5623352675/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Moon over Big Thunder Mountain (2012-09-28)",
+      "url": "https://www.flickr.com/photos/harshlight/8085519936/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "opening": {
+    "outline": [
+      [
+        [
+          6.57,
+          15.69
+        ],
+        [
+          7.31,
+          12.76
+        ],
+        [
+          8.02,
+          9.89
+        ],
+        [
+          8.58,
+          7.06
+        ],
+        [
+          9.03,
+          3.73
+        ],
+        [
+          9.42,
+          0.8
+        ],
+        [
+          9.75,
+          -1.2
+        ],
+        [
+          13,
+          -0.66
+        ],
+        [
+          12.69,
+          1.23
+        ],
+        [
+          12.31,
+          4.07
+        ],
+        [
+          11.84,
+          7.56
+        ],
+        [
+          11.24,
+          10.63
+        ],
+        [
+          10.5,
+          13.59
+        ],
+        [
+          9.77,
+          16.48
+        ]
+      ],
+      [
+        [
+          41.03,
+          -7.95
+        ],
+        [
+          39.97,
+          -4.68
+        ],
+        [
+          39.15,
+          -1.87
+        ],
+        [
+          38.55,
+          0.92
+        ],
+        [
+          38.27,
+          4.16
+        ],
+        [
+          38.3,
+          5.56
+        ],
+        [
+          35,
+          5.72
+        ],
+        [
+          34.97,
+          4.12
+        ],
+        [
+          35.29,
+          0.4
+        ],
+        [
+          35.96,
+          -2.69
+        ],
+        [
+          36.81,
+          -5.62
+        ],
+        [
+          37.88,
+          -8.93
+        ]
+      ],
+      [
+        [
+          5.65,
+          -44.45
+        ],
+        [
+          5.06,
+          -44.22
+        ],
+        [
+          4.47,
+          -43.86
+        ],
+        [
+          3.95,
+          -43.39
+        ],
+        [
+          3.55,
+          -42.84
+        ],
+        [
+          3.03,
+          -41.75
+        ],
+        [
+          2.73,
+          -40.57
+        ],
+        [
+          2.42,
+          -37.78
+        ],
+        [
+          2.29,
+          -35.31
+        ],
+        [
+          -1.01,
+          -35.45
+        ],
+        [
+          -0.88,
+          -37.98
+        ],
+        [
+          -0.52,
+          -41.16
+        ],
+        [
+          -0.07,
+          -42.87
+        ],
+        [
+          0.7,
+          -44.51
+        ],
+        [
+          1.45,
+          -45.55
+        ],
+        [
+          2.38,
+          -46.41
+        ],
+        [
+          3.46,
+          -47.11
+        ],
+        [
+          4.68,
+          -47.6
+        ]
+      ]
+    ],
+    "below": "models/dlr-big-thunder-mountain.below.glb"
+  }
 }

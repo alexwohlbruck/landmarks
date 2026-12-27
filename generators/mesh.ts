@@ -261,6 +261,8 @@ export type NodeSpec = {
   parts: Array<{ part: Part; material: MaterialSpec }>
   /** The node's origin in its parent's frame (map frame, metres). */
   translation?: V3
+  /** The node's own turn in its parent's frame, as it stands before anything moves it. */
+  rotation?: Quat
   /** Index of the parent in `nodes`; the model's root node when absent. */
   parent?: number
 }
@@ -443,6 +445,7 @@ export function writeGlb(
     }
     if (mesh !== undefined) node.mesh = mesh
     if (spec.translation) node.translation = toGltf(spec.translation)
+    if (spec.rotation) node.rotation = [...toGltf([spec.rotation[0], spec.rotation[1], spec.rotation[2]]), spec.rotation[3]]
     nodes.push(node)
     const parent = nodes[spec.parent === undefined ? 0 : spec.parent + 1]
     if (!parent || parent === node) throw new Error(`node "${spec.name}": parent must come before it`)

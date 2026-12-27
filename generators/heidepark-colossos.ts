@@ -74,9 +74,21 @@
  * Clearance (estimated): Where the track passes under itself, the bents straddle the lower
  * run under a wider head. The hollow through the Gigant is shaped after the
  * track's course; only its mouth beside the head shows in a photo.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's two
+ * trains, five cars of three rows of two, runs round the track, empty, at the
+ * speed the energy check gives; the paces of the station, the chain and the
+ * brakes are estimates, and the magnetic trims on the first three drops, which
+ * the park switches as needed, are left out. Frame 0 stands in the station. Form
+ * and colours are from "Colossos Lift 2012.JPG" and "Colossos Liberty.JPG"
+ * (YanCoasterman), the trains that came in 2012. No open photo shows a train
+ * since the 2019 rebuild, so whether it was repainted is not known. The cars'
+ * length is an estimate. In the close-up model the station's soffit lies 0.23 m higher than
+ * in the low one, clear of the seats.
  */
 import { buildCoaster, type TrackFrame } from './coaster-kit'
-import { bore, clearOf } from './heidepark-krake'
+import { train, type CarParts } from './coaster-train'
+import { bore, clearOf, measured, nearest, poly, slab } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
@@ -559,29 +571,63 @@ await buildCoaster({
   },
 })
 
+// --------------------------------------------------------------- train -----
+const YELLOW = finish('colossos-yellow', 0xdfa01d), SEAT = finish('colossos-seat', 0x26272a)
+/** Metres from one car to the next. */
+const PITCH = 2.9
+/**
+ * The train: five cars of three rows of two, a yellow tub with a brown board
+ * along each side and black seats, each row 0.1 m over the one before it; the
+ * first has a flat, leaning front. Kept to 60 triangles a car: the trestle
+ * leaves about 300 of the model's 40,000. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (first: boolean): CarParts => {
+    const yellow = new Part(), seat = new Part(), wood = new Part()
+    slab(yellow, [0, 0, 0.56], [1.38, 0, 0], [0, 0.74, 0], [0, 0, 0.26], 'd')
+    slab(seat, [0, 0, 0.16], [1.2, 0, 0], [0, 0.7, 0], [0, 0, 0.15], 'aAdD') // the wheels, one dark line a side
+    for (const s of [1, -1]) poly(wood, [[1.3, s * 0.75, 0.38], [1.3, s * 0.75, 0.64], [-1.3, s * 0.75, 0.64], [-1.3, s * 0.75, 0.38]], [0, s, 0])
+    for (const i of [0, 1, 2]) {
+      const x = 0.9 - 0.92 * i, h = 0.1 * i
+      // The seats' backs, their cushions and the lap bars.
+      slab(seat, [x - 0.33, 0, 1.12 + h], [0.08, 0, 0], [0, 0.64, 0], [-0.07, 0, 0.3], 'd')
+      poly(seat, [[x - 0.28, 0.64, 0.9 + h], [x - 0.28, -0.64, 0.9 + h], [x + 0.24, -0.64, 0.92 + h], [x + 0.24, 0.64, 0.92 + h]], [0, 0, 1])
+      poly(yellow, [[x + 0.06, 0.6, 1.16 + h], [x + 0.06, -0.6, 1.16 + h], [x + 0.17, -0.6, 1.08 + h], [x + 0.17, 0.6, 1.08 + h]], [0.6, 0, 1])
+    }
+    if (first) poly(yellow, [[1.46, 0.78, 0.3], [1.46, -0.78, 0.3], [1.38, -0.78, 1.14], [1.38, 0.78, 1.14]], [1, 0, 0.1], true)
+    return [{ part: yellow, material: YELLOW }, { part: seat, material: SEAT }, { part: wood, material: WOOD }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 5 }, (_, i) => (i ? rest : first))
+}
+
 // ------------------------------------------------------------ detail GLB ---
 {
   const deck = new Part(), timber = new Part(), wood = new Part(), dark = new Part(), window = new Part(), eyes = new Part()
   detailTrack(deck, timber, frames)
   trestle(timber, frames, true)
   station({ roof: deck, wood, timber, deck, window }, true)
-  // The eaves' edge and soffit, which the kit draws for the low model.
+  // The eaves' edge and soffit, which the kit draws for the low model; the soffit, and the edge of the two ends the track runs through, lie at 4.93 m, over the seats' tops (4.84).
   const ring = STATION.map((q) => M(q)), c = M([325.1, -122.6])
-  ring.forEach((a, i) => { const b = ring[(i + 1) % 4], m = mix(a, b, 0.5); face(wood, [[a[0], a[1], 4.7], [b[0], b[1], 4.7], [b[0], b[1], 5], [a[0], a[1], 5]], [m[0] - c[0], m[1] - c[1], 0]) })
-  face(wood, ring.map((q) => [q[0], q[1], 4.7] as V3), [0, 0, -1])
+  ring.forEach((a, i) => { const b = ring[(i + 1) % 4], m = mix(a, b, 0.5); const low = i % 2 ? 4.93 : 4.7; face(wood, [[a[0], a[1], low], [b[0], b[1], low], [b[0], b[1], 5], [a[0], a[1], 5]], [m[0] - c[0], m[1] - c[1], 0]) })
+  face(wood, ring.map((q) => [q[0], q[1], 4.93] as V3), [0, 0, -1])
   gigant(wood, dark, eyes, true)
   level(timber, wood)
   const parts = [
     { part: deck, material: DECK }, { part: timber, material: TIMBER }, { part: wood, material: WOOD },
     { part: dark, material: DARK }, { part: window, material: PALETTE.window }, { part: eyes, material: EYES },
   ]
-  const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
+  // The rails' tops stand 0.22 m over the frames (`detailTrack`).
+  const L = measured(frames, 0.22), at = (x: number, y: number, z: number) => nearest(L, [x, y, z]).s
+  const run = train(L, trainCars(), { start: 0, lift: at(-2.7, 111.3, 3), crest: at(65.9, 163.1, 52.6), brake: at(-76, 60.2, 3), creep: 3, chain: 3.5, losses: [0.012, 0.0004], dwell: 10 }, { pitch: PITCH, base: 1.9, off: 0.05, twist: 1.5 })
+  console.log(run.report)
+  const triangles = parts.reduce((s, { part }) => s + part.triangles, 0) + run.nodes!.reduce((s, q) => s + q.parts.reduce((k, c) => k + c.part.triangles, 0), 0)
   console.log('detail:', parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', '))
   if (triangles > 40000) throw new Error(`detail triangle budget exceeded: ${triangles}`)
   const glb = writeGlb('Colossos - Kampf der Giganten', parts, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor',
     bearing: 0, elevation: 0, height: 52, trackLength: 1344,
-  })
+  }, run)
   if (glb.length > 1_500_000) throw new Error(`detail file budget exceeded: ${glb.length}`)
   const out = new URL('../models/heidepark-colossos.detail.glb', import.meta.url).pathname
   await Bun.write(out, glb)

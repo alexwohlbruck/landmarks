@@ -49,11 +49,20 @@
  * - "Phoenix (Deno's Wonder Wheel Amusement Park) 1.jpg" (2024), Eden, Janine
  *   and Jim, CC BY 2.0
  *
- * Left out: the train, fences, banners, the net between the stairs, the white
+ * The close-up model moves (STYLE.md, "Animation"): the ride's one train, ten
+ * cars of two (rcdb.com/18886), hangs under the measured track and runs it in a
+ * loop, empty. The energy check gives its speed; station, lift and brakes are
+ * paced by estimate. Frame 0 stands in the station. No open photo shows this
+ * train: its form is the maker's usual one, after "Orkanen at Fårup
+ * Sommerland.jpg" and "Dragonflier (Dollywood) 1.jpg" (Commons); its colours
+ * (red seats, black frames) are a guess.
+ *
+ * Left out: fences, banners, the net between the stairs, the white
  * booth inside the north-east turn (no photo shows it).
  */
+import { train, type CarParts } from './coaster-train'
 import { add, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
-import { broadRails, check, clearance, fineRails, hang, off, raise, save, type Hang, type Section } from './nyc-soarin-eagle'
+import { broadRails, check, clearance, fineRails, hang, off, railsOf, raise, save, type Hang, type Section } from './nyc-soarin-eagle'
 import { Part, sub, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
@@ -225,6 +234,24 @@ function station(P: Parts, F: Hang[], fine: boolean) {
   for (const y of fine ? [21.5, 25, 28.5, 32, 35] : [21.5, 28.5, 35]) { const f = F.filter(inside).reduce((m, f) => (Math.abs(f.p[1] - y) < Math.abs(m.p[1] - y) ? f : m)), k = (y - 20) / 16, a = mix(WEST[0], WEST[1], k), b = mix(EAST[0], EAST[1], k); rod(P.yellow, [a[0] + 0.6, y, 5.6], [b[0] - 0.6, y, 5.6], 0.2, fine ? 6 : 4); rod(P.red, f.p, [f.p[0], y, 5.6], 0.15, 4) }
 }
 
+/** One car, hanging: wheels round both rails, an arm down to two seats side by side. x forward, y left, z up to the rails. */
+function car(): CarParts {
+  const red = new Part(), black = new Part()
+  for (const s of [1, -1]) {
+    slab(black, [0, s * 0.56, 0], [0.24, 0, 0], [0, 0.07, 0], [0, 0, 0.19])
+    slab(red, [-0.24, s * 0.35, -0.98], [0.07, 0, 0], [0, 0.23, 0], [0.09, 0, 0.42])
+    slab(red, [0.03, s * 0.35, -1.45], [0.27, 0, 0.04], [0, 0.23, 0], [0, 0, 0.09])
+    // The restraint, from over the shoulders to the lap.
+    for (const e of [0.14, -0.14]) tube(black, [[-0.16, s * 0.35 + e, -0.6], [0.1, s * 0.35 + e, -0.66], [0.2, s * 0.35 + e, -1.24]], [0.045, 0.045, 0.045], 3)
+    slab(black, [0.2, s * 0.35, -1.2], [0.05, 0, 0], [0, 0.19, 0], [0, 0, 0.05])
+  }
+  slab(black, [0, 0, -0.26], [0.3, 0, 0], [0, 0.6, 0], [0, 0, 0.07])
+  slab(black, [-0.22, 0, -0.62], [0.08, 0, 0.02], [0, 0.09, 0], [-0.06, 0, 0.32], 'dD')
+  slab(black, [-0.3, 0, -0.92], [0.05, 0, 0], [0, 0.5, 0], [0, 0, 0.07])
+  slab(black, [-0.75, 0, -0.26], [0.45, 0, 0], [0, 0.06, 0], [0, 0, 0.04], 'aA')
+  return [{ part: red, material: COLOURS.red }, { part: black, material: finish('phoenix-black', 0x33363b) }]
+}
+
 const COLOURS = { red: finish('phoenix-red', 0xcf3b34), yellow: finish('phoenix-yellow', 0xefc83a), wood: finish('phoenix-timber', 0xa98058), roof: finish('phoenix-roof', 0xd9a877), pale: PALETTE.trim, dark: finish('phoenix-treads', 0x8b9097) }
 async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
@@ -233,7 +260,8 @@ async function build(file: string, fine: boolean, tris: number, bytes: number, F
   structure(P, F, fine); station(P, F, fine)
   const parts = (Object.keys(COLOURS) as (keyof Parts)[]).filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: COLOURS[k] }))
   raise(parts.map((q) => q.part), LOW)
-  await save('The Phoenix', file, parts, tris, bytes, { height: 20.7 + LOW, trackLength: 372 })
+  const one = car(), run = fine ? train(railsOf(F, SEC.drop), Array.from({ length: 10 }, () => one), { start: 9, lift: 36, crest: 70, brake: BRAKE, creep: 2.5, chain: 2, losses: [LOST, 0], dwell: 10 }, { pitch: 1.5, base: 0.8, off: 0.05, twist: 1.5, raise: LOW }) : undefined
+  await save('The Phoenix', file, parts, tris, bytes, { height: 20.7 + LOW, trackLength: 372 }, run)
 }
 const F = hang(KEYS, { slow: [[BRAKE, CREST]], ease: 0.8, most: 62, lost: LOST })
 if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))

@@ -54,8 +54,18 @@
  *
  * Sign: lettered in its real letterforms, although STYLE.md keeps lettering for
  * famous signs: this rework letters each ride's own name sign. Left out: its
- * turquoise trim, the dust behind the car, trains, fences, planting, the
- * lift's safety net and the queue's railings.
+ * turquoise trim, the dust behind the car, fences, planting, the lift's safety
+ * net and the queue's railings.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's trains,
+ * eight cars of four, runs the measured track, empty. Its speed is the energy
+ * check's; lift, station and brakes are paced by estimate, and so is how much
+ * the mid-course brakes take. Frame 0 has it standing in the station. Its form is
+ * from "A Thunder Striker train heading out of the station toward the lift",
+ * "A Thunder Striker train starting up the red lift hill" and "A Thunder
+ * Striker train climbing the red hill with more hills beyond", ThrillZing,
+ * October 2024, CC BY 4.0, and "Intimidator (Carowinds) 2.jpg", Jeremy
+ * Thompson, CC BY 2.0, 2023.
  *
  * Night: red lights run up the lift (Carowinds Connection, December 2016; Love
  * 2 Travel With Kids, March 2013; look-only, no licensed night photo), drawn as
@@ -66,6 +76,7 @@ import { Part, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { add, catwalk, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { boxTrack, broadTrack, cutout, measured, report, toPark } from './carowinds-fury-325'
 
@@ -347,7 +358,8 @@ function station(P: Parts, F: TrackFrame[], fine: boolean) {
   for (const [a, b] of [[-0.8, tv - 1.15], [tv + 1.15, 13]]) { box(P.grey, 0.2, L - 0.4, a, b, G - 0.7, FLOOR - 0.35, 'dD'); box(P.red, 0, L - 0.2, a - 0.15 * Number(a < 0), b, FLOOR - 0.35, FLOOR - 0.05); poly(P.grey, [S(0, a, FLOOR), S(L - 0.2, a, FLOOR), S(L - 0.2, b, FLOOR), S(0, b, FLOOR)], Z) }
   for (const [a, b] of fine ? [[3, 4.4], [9, 11.4], [16, 17.4]] : [[8, 12]]) poly(P.dark, [S(a, -0.84, G - 0.6), S(b, -0.84, G - 0.6), S(b, -0.84, G + 2.4), S(a, -0.84, G + 2.4)], se)
   if (fine) {
-    rail(P.red, [S(0.1, tv - 1.4, FLOOR), S(0.1, -0.8, FLOOR), S(20.4, -0.8, FLOOR)]); rail(P.red, [S(26.6, -0.8, FLOOR), S(26.7, tv - 1.4, FLOOR)]); rail(P.red, [S(0.1, tv + 1.4, FLOOR), S(0.1, 12.9, FLOOR), S(26.7, 12.9, FLOOR), S(26.7, tv + 1.4, FLOOR)])
+    // The rails end 1.6 m from the track: the outer seats reach 1.32.
+    rail(P.red, [S(0.1, tv - 1.6, FLOOR), S(0.1, -0.8, FLOOR), S(20.4, -0.8, FLOOR)]); rail(P.red, [S(26.6, -0.8, FLOOR), S(26.7, tv - 1.6, FLOOR)]); rail(P.red, [S(0.1, tv + 1.6, FLOOR), S(0.1, 12.9, FLOOR), S(26.7, 12.9, FLOOR), S(26.7, tv + 1.6, FLOOR)])
     // The stairs under the wing, two flights.
     const flight = (u0: number, u1: number, v: number, z0: number, z1: number) => { const N = 9; for (let i = 0; i < N; i++) { const k = (i + 0.5) / N; slab(P.grey, S(u0 + (u1 - u0) * k, v, z0 + (z1 - z0) * k), mul(e, 0.17), mul(n, 0.9), [0, 0, 0.06], 'aAbB') } for (const w of [-0.95, 0.95]) { const a = S(u0, v + w, z0), b = S(u1, v + w, z1); slab(P.red, mul(add(a, b), 0.5), mul(sub(b, a), 0.5), mul(n, 0.05), [0, 0, 0.2], 'aA'); rail(P.red, [a, b]) } }
     box(P.grey, 24.4, 26.2, -4.6, -0.8, FLOOR - 0.2, FLOOR); flight(24.4, 20.6, -1.9, FLOOR, 197.7); box(P.grey, 18.8, 20.6, -4.6, -0.9, 197.5, 197.7); flight(20.6, 24.4, -3.8, 197.7, G)
@@ -410,6 +422,36 @@ function sign(P: Parts, fine: boolean) {
   }
 }
 
+/**
+ * The train: eight black cars of four seats, the outer two set back, red along
+ * the deck's edges; a stock car's bonnet on the first. x forward, y left, z up
+ * from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (nose: boolean): CarParts => {
+    const dark = new Part(), red = new Part(), grey = new Part()
+    slab(dark, [0, 0, 0.42], [0.92, 0, 0], [0, 0.66, 0], [0, 0, 0.12])
+    for (const s of [1, -1]) {
+      slab(grey, [-0.45, s * 0.86, 0.02], [0.36, 0, 0], [0, 0.1, 0], [0, 0, 0.26], s > 0 ? 'b' : 'B')
+      slab(dark, [-0.25, s * 0.96, 0.5], [0.62, 0, 0], [0, 0.3, 0], [0, 0, 0.05], s > 0 ? 'b' : 'B')
+      slab(red, [-0.25, s * 1.28, 0.5], [0.62, 0, 0], [0, 0.03, 0], [0, 0, 0.07], s > 0 ? 'b' : 'B')
+      for (const [x, y] of [[0.42, 0.32], [-0.2, 0.96]]) {
+        slab(dark, [x, s * y, 0.8], [0.27, 0, 0.04], [0, 0.23, 0], [0, 0, 0.13], 'd')
+        slab(dark, [x - 0.36, s * y, 1.36], [0.09, 0, 0.02], [0, 0.25, 0], [-0.15, 0, 0.55], 'd')
+      }
+    }
+    if (nose) {
+      slab(dark, [1.32, 0, 0.62], [0.42, 0, 0], [0, 0.95, 0], [0, 0, 0.27])
+      slab(dark, [1.25, 0, 1.01], [0.42, 0, -0.09], [0, 0.84, 0], [-0.06, 0, 0.13], 'd')
+      slab(red, [1.24, 0, 1.15], [0.3, 0, -0.065], [0, 0.5, 0], [0, 0, 0.015], 'd')
+      slab(red, [1.75, 0, 0.47], [0.02, 0, 0], [0, 0.93, 0], [0, 0, 0.05], 'a')
+    }
+    return [{ part: dark, material: DARK }, { part: red, material: RED }, { part: grey, material: GREY }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 8 }, (_, i) => (i ? rest : first))
+}
+
 if (import.meta.main) {
   const F = measured(ROWS, O), N = F.length, span = (a: number, b: number) => Array.from({ length: b - a }, (_, i) => F[(a + i) % N])
   report(F, 0, 1385, [0.009, 0.0003])
@@ -439,7 +481,10 @@ if (import.meta.main) {
   }
   for (const fine of [false, true]) {
     const P = build(fine), out = new URL(`../models/carowinds-thunder-striker${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Thunder Striker', MATS.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 71, trackLength: 1620 })
+    // The lift's motor takes hold at its foot; the mid-course brakes on the hammerhead's way back only trim.
+    const run = fine ? train(F, trainCars(), { start: F[1482].s, lift: F[1500].s, crest: F[0].s, brake: F[1385].s, creep: 3, chain: 4.5, losses: [0.009, 0.0003], dwell: 10, drives: [{ from: F[1044].s, to: F[1080].s, speed: 18 }] }, { pitch: 1.95, base: 1.2, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Thunder Striker', MATS.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 71, trackLength: 1620 }, run)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${MATS.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
   }
