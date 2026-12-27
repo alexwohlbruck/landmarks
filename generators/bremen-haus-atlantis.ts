@@ -59,7 +59,7 @@
  *   View of Böttcherstraße in Bremen (01).jpg - Vasyatka1, CC BY-SA 4.0
  */
 import { Part, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish, windowVariant } from './palette'
+import { PALETTE, finish } from './palette'
 import { type Cut, type Face, type XY, band, bar, box, disc, ext, facing, lathe, plane, plate, post, rect, relief, rim, strip } from './bremen-liebfrauenkirche'
 import { BRICK, type Wall, arc, chain, deck, kerb, pt, wall, write } from './bremen-modersohn-haus'
 import { lights } from './bremen-roselius-haus'
@@ -268,6 +268,6 @@ export const spec = (m: Mats): [Part, MaterialSpec][] => [
   [m.dark, finish('dark-clinker', 0x5e514b)],
   [m.white, finish('white-sash', 0xe3e1da)],
   [m.win, PALETTE.window],
-  [m.lamp, windowVariant(2, 0xc4c6bf)],
+  [m.lamp, finish('neon-lantern', 0xe4e0d2)],
 ]
 if (import.meta.main) write('bremen-haus-atlantis', [-20, -28], 142.6, spec(build(false)), spec(build(true)))

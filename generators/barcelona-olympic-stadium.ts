@@ -36,7 +36,7 @@
  * esplanade; the esplanade wall with the stadium's name, also free.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { quad, triangulate } from './dc-nationals-park'
 import { hexa } from './mexico-city-estadio-azteca'
 
@@ -77,11 +77,11 @@ function hit(p: Pt, u: Pt, line: Pt[], closed: boolean, min = 0.01): number {
   return best
 }
 
-type G = { stone: Part; seat: Part; yellow: Part; dark: Part; white: Part; win: Part }
+type G = { stone: Part; seat: Part; yellow: Part; dark: Part; white: Part; win: Part; lamp: Part }
 
 export function build(detail: boolean): G {
   const [NW, SO, EA, NE] = [NW_, SO_, EA_, NE_].map((l) => plain(l, detail ? 0.2 : 0.9))
-  const g: G = { stone: new Part(), seat: new Part(), yellow: new Part(), dark: new Part(), white: new Part(), win: new Part() }
+  const g: G = { stone: new Part(), seat: new Part(), yellow: new Part(), dark: new Part(), white: new Part(), win: new Part(), lamp: new Part() }
   const DOWN: V3 = [0, 0, -1], UP: V3 = [0, 0, 1]
   const flat = (p: Part, poly: Pt[], z: number, up = true) => { for (const t of triangulate(poly)) { const [a, b, c] = t.map((i) => V(poly[i], z)); if (up) p.tri(a, b, c); else p.tri(a, c, b) } }
   /** A closed square bar. */
@@ -698,7 +698,7 @@ export function build(detail: boolean): G {
   }
   if (detail) {
     // small light posts at the four corners, flagpoles along the rim
-    for (const [x, y] of [[-78, 109.8], [80.95, 107], [-80.8, -107.3], [77.2, -109.8]]) { bar(g.white, [x, y, 22.6], [x, y, 26.3], 0.25); for (const z of [25.2, 26.1]) bar(g.white, [x - 0.8, y, z], [x + 0.8, y, z], 0.3) }
+    for (const [x, y] of [[-78, 109.8], [80.95, 107], [-80.8, -107.3], [77.2, -109.8]]) { bar(g.white, [x, y, 22.6], [x, y, 26.3], 0.25); for (const z of [25.2, 26.1]) bar(g.lamp, [x - 0.8, y, z], [x + 0.8, y, z], 0.3) }
     const pole = (p: Pt) => { const t = [0, 1, 2].map((i): Pt => [p[0] + 0.1 * Math.cos(i * 2.094), p[1] + 0.1 * Math.sin(i * 2.094)]); g.white.loft([t.map((q) => V(q, 22.6)), t.map((q) => V(q, 31.2))]); g.white.cap(t.map((q) => V(q, 31.2)), true) }
     for (const l of [NWs, SO, NE]) { const o = offset(l, -1); for (let i = 0; i + 1 < l.length; i++) if (Math.abs(l[i][1]) > 110 && Math.abs(l[i + 1][1]) > 110) for (const f of [0.3, 0.7]) { const p = mix(o[i], o[i + 1], f); if ((p[1] < 0 && ((p[0] > -16 && p[0] < 9) || (p[0] > 30 && p[0] < 49))) || (p[1] > 0 && Math.abs(Math.abs(p[0]) - 43) < 9)) continue; pole(p) } }
   }
@@ -714,6 +714,7 @@ function materials(g: G): { part: Part; material: MaterialSpec }[] {
     { part: g.dark, material: finish('lluis-companys-dark', 0x4a3432) },
     { part: g.white, material: PALETTE.trim },
     { part: g.win, material: PALETTE.window },
+    { part: g.lamp, material: FLOODLIGHT },
   ]
 }
 
@@ -724,7 +725,7 @@ if (import.meta.main) {
     const glb = writeGlb('Estadi Olímpic Lluís Companys', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', bearing: BEARING, osm: 'relation/155422', height: Math.round(top * 10) / 10 })
     const out = `models/barcelona-olympic-stadium${detail ? '.detail' : ''}.glb`
     console.log(out, tris, 'triangles', glb.length, 'bytes', 'z', low.toFixed(2), top.toFixed(1), parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', '))
-    if (tris > (detail ? 40000 : 6000) || glb.length > (detail ? 1460000 : 250000)) console.error('OVER BUDGET')
+    if (tris > (detail ? 40000 : 6000) || glb.length > (detail ? 1500000 : 250000)) console.error('OVER BUDGET')
     await Bun.write(new URL(`../${out}`, import.meta.url).pathname, glb)
   }
 }

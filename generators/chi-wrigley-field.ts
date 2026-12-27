@@ -73,7 +73,7 @@
  * scoreboard faintly.
  */
 import { Part, cross, sub, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import { capPoly, ccw } from './atl-tech-tower'
 import { GLYPH, PANES, bar, block, face, obox, plate, rect, shift, wallFrame, wordWidth, type Frame } from './bos-fenway-park'
@@ -403,10 +403,10 @@ function sweep(rays: Ray[], sec: (k: number) => XY[], mat: (k: number, e: number
 }
 
 function build(detail: boolean) {
-  const green = new Part(), dark = new Part(), pale = new Part(), brick = new Part(), red = new Part(), win = new Part()
+  const green = new Part(), dark = new Part(), pale = new Part(), brick = new Part(), red = new Part(), win = new Part(), lamp = new Part()
   PANES.add(win)
   const tally: Record<string, number> = {}; let last = 0
-  const mark = (n: string) => { const t = [green, dark, pale, brick, red, win].reduce((a, p) => a + p.triangles, 0); tally[n] = t - last; last = t }
+  const mark = (n: string) => { const t = [green, dark, pale, brick, red, win, lamp].reduce((a, p) => a + p.triangles, 0); tally[n] = t - last; last = t }
   const up = (p: XY, z: number): V3 => [p[0], p[1], z]
   const S = (s: number, t: (c: Cut) => number, z: number): V3 => { const c = cut(s); return up(pt(c, t(c)), z) }
 
@@ -651,14 +651,14 @@ function build(detail: boolean) {
     const A = W3(s0, 0), B = W3(s1, 0), L = Math.hypot(B[0] - A[0], B[1] - A[1]), f0 = wallFrame([B[0], B[1]], 38.1, [A[0] - B[0], A[1] - B[1]])
     const toF = sub(f0(0, 0, 1), f0(0, 0, 0)), mid = cut((s0 + s1) / 2), sg = toF[0] * mid.r.d[0] + toF[1] * mid.r.d[1] < 0 ? 1 : -1
     const f: Frame = (u, v, wd) => f0(u, v, wd * sg)
-    if (!detail) { block(pale, [f(-0.5, 0, -1), f(L + 0.5, 0, -1), f(L + 0.5, 0, 0.9), f(-0.5, 0, 0.9)].map((q) => [q[0], q[1]] as XY), 38.1, 40.9, pale, true); face(win, [f(0, 0.3, 0.98), f(L, 0.3, 0.98), f(L, 2.5, 0.98), f(0, 2.5, 0.98)], mul(toF, sg)); continue }
+    if (!detail) { block(pale, [f(-0.5, 0, -1), f(L + 0.5, 0, -1), f(L + 0.5, 0, 0.9), f(-0.5, 0, 0.9)].map((q) => [q[0], q[1]] as XY), 38.1, 40.9, pale, true); face(lamp, [f(0, 0.3, 0.98), f(L, 0.3, 0.98), f(L, 2.5, 0.98), f(0, 2.5, 0.98)], mul(toF, sg)); continue }
     for (const v of [0, 1.35, 2.7]) bar(pale, f(-0.5, v, 0.5), f(L + 0.5, v, 0.5), 0.17, 0.17, true)
     for (const s of post) for (const v of [0.2, 2.4]) bar(pale, W3(s, 38.1 + v), W3(s, 38.1 + v, -0.5), 0.16)
     const nl = Math.round(L / 1.35)
     for (let i = 0; i < nl; i++) for (const v of [0.72, 2.05]) {
       const u = 0.3 + ((L - 0.6) * i) / (nl - 1), hx = (g: number, r: number, d: number): V3 => f(u + r * Math.cos(g), v + r * Math.sin(g) - d * 0.2, 0.62 + d)
       const q = even(0, 2 * Math.PI, 5).slice(0, 5), e0 = f(u, v + 0.1, 0.5), z = [0, 0]
-      face(win, q.map((g) => hx(g, 0.42, 0.55)), add(mul(toF, sg), [0, 0, -0.2]))
+      face(lamp, q.map((g) => hx(g, 0.42, 0.55)), add(mul(toF, sg), [0, 0, -0.2]))
       const N = q.map((g) => unit(sub(hx(g, 1, 0), hx(g, 0, 0.3))))
       for (let j = 0; j < 5; j++) { const m = (j + 1) % 5; pale.tri(hx(q[j], 0.42, 0.55), hx(q[m], 0.42, 0.55), e0, z, z, z, [N[j], N[m], N[j]]) }
     }
@@ -882,7 +882,7 @@ function build(detail: boolean) {
   for (const [s0, s1] of [[63, 86], [184, 206]]) { const q = even(s0, s1, detail ? 4 : 2).map(cut); for (let i = 0; i < q.length - 1; i++) { const a = q[i], b = q[i + 1], z = 2.45; block(green, [pt(a, a.tF - 0.3), pt(b, b.tF - 0.3), pt(b, b.tF + 2.6), pt(a, a.tF + 2.6)], 0.4, z, green) } }
   mark('signs')
 
-  for (const p of [green, dark, pale, brick, red, win]) { p.pos = p.pos.map((v) => Math.round(v * 1e5) / 1e5 + 0); p.nrm = p.nrm.map((v) => Math.round(v * 2000) / 2000 + 0) }
+  for (const p of [green, dark, pale, brick, red, win, lamp]) { p.pos = p.pos.map((v) => Math.round(v * 1e5) / 1e5 + 0); p.nrm = p.nrm.map((v) => Math.round(v * 2000) / 2000 + 0) }
   if (process.env.DRAFT) console.log(tally)
   // lit at night: the lamp banks, the marquee's letters, a little on the scoreboard
   const mq = pt(cut(140), cut(140).tO + 1.4)
@@ -894,6 +894,7 @@ function build(detail: boolean) {
     { part: brick, material: PALETTE.terracotta },
     { part: red, material: finish('neon-marquee-red', 0xc8453c) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
   ] as { part: Part; material: MaterialSpec }[]
 }
 

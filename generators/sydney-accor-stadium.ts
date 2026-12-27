@@ -84,12 +84,12 @@
  * Published: en.wikipedia.org "Stadium Australia" (dates). No commercial imagery.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { strokes, type Pt } from './lettering'
 import { crs, dot, face, nrm3, strip, tube, vadd, vlerp, vmul, vsub, DOWN, OUT, UP } from './seoul-world-cup-stadium'
 
 type XY = [number, number]
-type Parts = { roof: Part; white: Part; grey: Part; dark: Part; turq: Part; peri: Part }
+type Parts = { roof: Part; white: Part; grey: Part; dark: Part; turq: Part; peri: Part; lamp: Part }
 const BEARING = 10, PLAZA = 5
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const IN = (q: V3): V3 => [-q[0], -q[1], 0]
@@ -271,13 +271,13 @@ function roof(P: Parts, detail: boolean) {
     for (let k = 3; k < NS - 3; k += 2) {
       const c = vlerp(ib[k], ib[k + 1], 0.5), x = c[0] + si * 0.9, y0 = c[1] - 2.4, y1 = c[1] + 2.4, z = c[2] - 1.5
       box(dark, [[x - 0.2, y0], [x + 0.2, y0], [x + 0.2, y1], [x - 0.2, y1]], z, z + 1.5)
-      for (let q = 0; q < 4; q++) { const a = mix(y0, y1, (q + 0.15) / 4), b = mix(y0, y1, (q + 0.85) / 4), X = x + si * 0.3; face(white, [[X, a, z + 0.2], [X, b, z + 0.2], [X, b, z + 1.3], [X, a, z + 1.3]], [si, 0, -0.2]) }
+      for (let q = 0; q < 4; q++) { const a = mix(y0, y1, (q + 0.15) / 4), b = mix(y0, y1, (q + 0.85) / 4), X = x + si * 0.3; face(P.lamp, [[X, a, z + 0.2], [X, b, z + 0.2], [X, b, z + 1.3], [X, a, z + 1.3]], [si, 0, -0.2]) }
     }
   }
   if (detail) for (const ax of ARCH_X) for (const s of [-1, 1]) {
     const si = ax < 0 ? 1 : -1, y = s * 80, z = archTop(y) + 0.3, x = ax + si * 0.6
     box(dark, [[x - 0.25, y - 4], [x + 0.25, y - 4], [x + 0.25, y + 4], [x - 0.25, y + 4]], z, z + 2.6)
-    for (let q = 0; q < 6; q++) { const X = x + si * 0.36, a = y - 3.7 + q * 1.27, b = a + 1; face(white, [[X, a, z + 0.3], [X, b, z + 0.3], [X, b, z + 2.3], [X, a, z + 2.3]], [si, 0, 0]) }
+    for (let q = 0; q < 6; q++) { const X = x + si * 0.36, a = y - 3.7 + q * 1.27, b = a + 1; face(P.lamp, [[X, a, z + 0.3], [X, b, z + 0.3], [X, b, z + 2.3], [X, a, z + 2.3]], [si, 0, 0]) }
     for (const e of [-2.5, 2.5]) rod(grey, [ax, y + e, archTop(y + e)], [x, y + e, z + 1.6], 0.24)
   }
   if (!detail) return
@@ -600,7 +600,7 @@ function signs(P: Parts, detail: boolean) {
 
 type Slot = { part: Part; material: MaterialSpec }
 function build(detail: boolean): Slot[] {
-  const P: Parts = { roof: new Part(), white: new Part(), grey: new Part(), dark: new Part(), turq: new Part(), peri: new Part() }
+  const P: Parts = { roof: new Part(), white: new Part(), grey: new Part(), dark: new Part(), turq: new Part(), peri: new Part(), lamp: new Part() }
   roof(P, detail); outside(P, detail); stands(P, detail); signs(P, detail)
   const flood = (_p: V3, n: V3) => (n[2] > 0.9 ? 0.25 : 0.85) // the trusses are lit warm white (p09, p12)
   const sheetLit = (_p: V3, n: V3) => (n[2] < -0.2 ? 0.7 : 0.3) // the roof glows from the floodlights below
@@ -611,6 +611,7 @@ function build(detail: boolean): Slot[] {
     { part: P.dark, material: finish('accor-dark', 0x474b50) },
     { part: P.turq, material: finish('accor-seats', 0x4fb3bf) },
     { part: P.peri, material: finish('accor-seats-blue', 0x93a5cc) },
+    { part: P.lamp, material: FLOODLIGHT },
   ] as Slot[]).filter((s) => s.part.triangles)
 }
 

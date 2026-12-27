@@ -59,7 +59,7 @@
  * newer than the lidar and in no photo.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box } from './dc-nationals-park'
 import { block, mix, panel, prism, quad, railing, rake, wall, writeLod, type Pair, type XY } from './clt-stadium-kit'
 
@@ -378,7 +378,7 @@ function build(detail: boolean) {
     { part: dark, material: finish('ballpark-charcoal', 0x515a60) },
     { part: roof, material: finish('ballpark-roof', 0xa69e99) },
     { part: glass, material: PALETTE.window },
-    { part: lamp, material: finish('lamp', 0xe8ecec) },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

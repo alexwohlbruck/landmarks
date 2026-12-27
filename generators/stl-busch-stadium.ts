@@ -90,7 +90,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import { box, prism, quad, rayHit, triangulate, type XY } from './dc-nationals-park'
 
@@ -294,11 +294,11 @@ function wall(P: Parts, p: XY, q: XY, n: XY, z0: number, z1: number, holes: Hole
   face(skin, u, L, z0, z1)
 }
 
-type Parts = { brick: Part; stone: Part; steel: Part; seats: Part; green: Part; window: Part }
+type Parts = { brick: Part; stone: Part; steel: Part; seats: Part; green: Part; window: Part; lamp: Part }
 const STEEL_Z = { high: 40.7, low: 35.2 }
 
 function build(detail: boolean) {
-  const P: Parts = { brick: new Part(), stone: new Part(), steel: new Part(), seats: new Part(), green: new Part(), window: new Part() }
+  const P: Parts = { brick: new Part(), stone: new Part(), steel: new Part(), seats: new Part(), green: new Part(), window: new Part(), lamp: new Part() }
   const { brick, stone, steel, seats, green, window } = P
   const { low, high, bowlA, bowlB, railA, top } = stations(detail)
   const deck = detail ? stone : seats // the low model paints a whole tier in its seats
@@ -913,7 +913,7 @@ const LEGS: [XY, XY, number][] = [
 ]
 const TOP = 59.8
 function lights(P: Parts, detail: boolean) {
-  const { steel, window } = P
+  const { steel, lamp } = P
   for (const [A, B, z0] of LEGS) {
     const L = len2(sub2(B, A)), t: XY = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], M = mix(A, B, 0.5)
     let n: XY = [-t[1], t[0]]
@@ -925,9 +925,9 @@ function lights(P: Parts, detail: boolean) {
       for (const o of [-1.05, 1.05]) rod(steel, X(c + o, 0, (z0 + TOP - 0.6) / 2), ax, [0.32, 0.45, (TOP - 0.6 - z0) / 2])
       if (detail) for (let z = z0 + 3; z < 48; z += 3.2) rod(steel, X(c, 0, z), ax, [0.9, 0.2, 0.18], false)
       if (detail) {
-        for (let i = 0; i < 6; i++) { const z = 50.3 + i * 1.62; rod(steel, X(c, 0.72, z), ax, [2.5, 0.28, 0.12]); rod(window, X(c, 1.12, z + 0.55), ax, [2.4, 0.14, 0.38]) }
+        for (let i = 0; i < 6; i++) { const z = 50.3 + i * 1.62; rod(steel, X(c, 0.72, z), ax, [2.5, 0.28, 0.12]); rod(lamp, X(c, 1.12, z + 0.55), ax, [2.4, 0.14, 0.38]) }
         for (const o of [-2.35, 0, 2.35]) rod(steel, X(c + o, 0.72, 54.6), ax, [0.12, 0.3, 5])
-      } else { rod(steel, X(c, 0.7, 54.6), ax, [2.5, 0.3, 4.9]); rod(window, X(c, 1.06, 54.6), ax, [2.2, 0.1, 4.5]) }
+      } else { rod(steel, X(c, 0.7, 54.6), ax, [2.5, 0.3, 4.9]); rod(lamp, X(c, 1.06, 54.6), ax, [2.2, 0.1, 4.5]) }
       if (detail) rod(steel, X(c, 0.3, 49.4), ax, [2.6, 1.1, 0.15])
     }
     rod(steel, X(0, 0, 57.6), ax, [L / 2 - 1, 0.35, 0.3], false); rod(steel, X(0, 0.2, 49.2), ax, [L / 2 - 1, 0.5, 0.25], false)
@@ -947,6 +947,7 @@ const materials = (P: Parts) => [
   { part: P.seats, material: finish('busch-red-seats', 0xbd5055) },
   { part: P.green, material: finish('busch-green', 0x4d7467) },
   { part: P.window, material: PALETTE.window },
+  { part: P.lamp, material: FLOODLIGHT },
 ]
 if (import.meta.main) {
   for (const detail of [false, true]) {

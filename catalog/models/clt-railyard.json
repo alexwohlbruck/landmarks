@@ -1,6 +1,8 @@
 {
   "id": "clt-railyard",
   "file": "models/clt-railyard.glb",
+  "detail": "models/clt-railyard.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/clt-railyard.ts",
@@ -19,6 +21,59 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "The RBA Group",
+      "kind": "organization",
+      "role": "architect of the office buildings (2019)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Railyard May 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Railyard_May_2021.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Railyard north section of building along South Tryon Late April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Railyard_north_section_of_building_along_South_Tryon_Late_April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Railyard south section of building along South Tryon Late April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Railyard_south_section_of_building_along_South_Tryon_Late_April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Railyard first floor on South Tryon Late April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Railyard_first_floor_on_South_Tryon_Late_April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The RailYard Building in Charlotte, North Carolina",
+      "url": "https://commons.wikimedia.org/wiki/File:The_RailYard_Building_in_Charlotte,_North_Carolina.jpg",
+      "author": "Poojaxsl",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery, latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NAIOP NC 2020 awards: The RailYard, Edifice (architect)",
+      "url": "https://edificeinc.com/naiop-nc-announces-2020-naiop-nc-award-winners-the-railyard-named-new-development-project-of-the-year/"
     }
   ],
   "tags": [],

@@ -131,7 +131,8 @@ stay in one model. Tell the lead which ids you made.
   your first impression; look for what differs. The lead will reject models
   that don't read as the real building.
 - Budget: `bun tools/glb-stats.ts <id>`. At most 5,000 triangles (6,500 if
-  the model is complex), 250 KB, and six materials. Lowest point at y = 0.
+  the model is complex), 250 KB, and six materials (a light, `neon-floodlight` or
+  `neon-lantern`, may be a seventh). Lowest point at y = 0.
 - Terrain: `bun tools/terrain.ts check <id>` (after the placement is in
   the catalog, or with `--lng --lat --bearing`). It must print `ok` twice.
   If it reports buried tops or a floating base, follow "The map's terrain"

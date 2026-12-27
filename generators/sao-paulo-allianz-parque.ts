@@ -129,7 +129,7 @@
  * and height (from one aerial); the screens' size.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { finish, PALETTE, FLOODLIGHT } from './palette'
 import { face, strip, rayHit, se, nrm3, prism } from './seoul-world-cup-stadium'
 import { beam, obox, rakeProfile } from './sao-paulo-morumbis'
 
@@ -175,7 +175,7 @@ const LOW: Lod = { n: 96, detail: false }
 const DETAIL: Lod = { n: 192, detail: true }
 
 export function build(L: Lod) {
-  const skin = new Part(), roof = new Part(), green = new Part(), seats = new Part(), dark = new Part(), white = new Part()
+  const skin = new Part(), roof = new Part(), green = new Part(), seats = new Part(), dark = new Part(), lamp = new Part(), white = new Part()
   const n = L.n, D = L.detail
   const phis = Array.from({ length: n }, (_, k) => (k / n) * 2 * Math.PI)
   const rOut = phis.map((p) => rayHit(BODY, p))
@@ -256,7 +256,7 @@ export function build(L: Lod) {
     for (let k = 1; k < n; k += 4) {
       const c = at(k, rIn[k] + 0.4, 0), u = nrm3([-Math.sin(phis[k]), Math.cos(phis[k]), 0]), v = nrm3([Math.cos(phis[k]), Math.sin(phis[k]), 0])
       obox(white, c, u, v, 1.1, 0.35, Z_IN - 6.1, Z_IN - 5.4, null, false)
-      face(dark, [vadd3(c, u, -1, v, -0.36, Z_IN - 6.0), vadd3(c, u, 1, v, -0.36, Z_IN - 6.0), vadd3(c, u, 1, v, -0.36, Z_IN - 5.5), vadd3(c, u, -1, v, -0.36, Z_IN - 5.5)], vneg(v))
+      face(lamp, [vadd3(c, u, -1, v, -0.36, Z_IN - 6.0), vadd3(c, u, 1, v, -0.36, Z_IN - 6.0), vadd3(c, u, 1, v, -0.36, Z_IN - 5.5), vadd3(c, u, -1, v, -0.36, Z_IN - 5.5)], vneg(v))
     }
   }
 
@@ -376,6 +376,7 @@ export function build(L: Lod) {
     { part: green, material: finish('allianz-green', 0x3f8c5e) },
     { part: seats, material: finish('allianz-seat-green', 0x3f7a52) },
     { part: dark, material: { ...PALETTE.window, color: 0x5d6b72 } },
+    { part: lamp, material: FLOODLIGHT },
     { part: white, material: finish('allianz-white-steel', 0xf3f3ef) },
   ]
   return parts

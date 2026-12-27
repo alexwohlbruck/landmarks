@@ -5,6 +5,7 @@
  * roofs and flush wall panels. Map frame: x east, y north, z up, metres.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { materialLimit } from './palette'
 import { box, prism, quad, triangulate, type XY } from './dc-nationals-park'
 
 export { prism, quad, triangulate, type XY }
@@ -122,7 +123,11 @@ export function railing(p: Part, line: XY[], z: (p: XY) => number, step = 4, h =
   }
 }
 
-/** A floodlight mast: a tapered pole and a rack of lamps facing `aim`. */
+/**
+ * A floodlight mast: a tapered pole and a rack of lamps facing `aim`. `lamps`
+ * is the lenses alone, a light: give it `FLOODLIGHT`, never a `window` or
+ * `glass` part, which would mirror the sky.
+ */
 export function mast(pole: Part, lamps: Part, at: XY, aim: XY, z0: number, z1: number, detail: boolean, w = 6.2) {
   const n = detail ? 8 : 5, R0 = 0.5, R1 = 0.3, h = 3, zp = z1 - h
   const ring = (r: number, z: number): V3[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * Math.PI; return [at[0] + r * Math.cos(a), at[1] + r * Math.sin(a), z] })
@@ -153,9 +158,9 @@ export async function writeLod(id: string, name: string, mats: Mat[], extras: Re
   const used = mats.filter((m) => m.part.triangles > 0), tris = used.reduce((s, m) => s + m.part.triangles, 0)
   const glb = writeGlb(name, used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', ...extras })
   const [maxT, maxB] = detail ? [40000, 1.5e6] : [6500, 250e3]
-  // The map's own ground (grass, path, path-casing) comes on top of a model's six materials.
+  // The map's own ground (grass, path, path-casing) comes on top of a model's own materials.
   const own = used.filter((m) => !/^(grass|path)(-|$)/.test(m.material.name))
-  if (tris > maxT || glb.length > maxB || own.length > 6) throw new Error(`${id}: over budget: ${tris} triangles, ${glb.length} bytes, ${used.length} materials`)
+  if (tris > maxT || glb.length > maxB || own.length > materialLimit(own.map((m) => m.material.name), detail)) throw new Error(`${id}: over budget: ${tris} triangles, ${glb.length} bytes, ${used.length} materials`)
   await Bun.write(new URL(`../models/${id}${detail ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
   console.log(id, detail ? 'detail' : 'low', tris, 'triangles', glb.length, 'bytes')
 }

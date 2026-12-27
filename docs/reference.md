@@ -270,7 +270,7 @@ columns, a sculpture group's figures) adds a finer GLB in the same frame, as
 A map draws the low model below `detailZoom` (17 when absent) and the detail
 model from there up. The detail model is the whole landmark, not an
 addition to the low one, and has Open Landmarks' detail budget: 40,000
-triangles, 1.5 MB, six materials. The low model drops the thin parts and
+triangles, 1.5 MB, six materials (a light may be a seventh). The low model drops the thin parts and
 keeps everything that reads from far off. The release publishes it as the
 asset's `lods.detail`, baked like the low one.
 

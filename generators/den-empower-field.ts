@@ -61,7 +61,7 @@
  * three sections above it.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { rayHit, triangulate, type XY } from './dc-nationals-park'
 import { Pen, strokes, type Pt } from './lettering'
 
@@ -161,7 +161,7 @@ const at3 = (S: Station, [s, z]: P2): V3 => { const q = on(S, s); return [q[0], 
 
 // ---------------------------------------------------------------------------
 // Solids.
-type Parts = Record<'metal' | 'window' | 'brick' | 'white' | 'navy' | 'orange', Part>
+type Parts = Record<'metal' | 'window' | 'brick' | 'white' | 'navy' | 'orange' | 'lamp', Part>
 const sub3 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 const add3 = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 const crs = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
@@ -337,7 +337,7 @@ function outside(m: M, k: Look): P2[] {
 }
 
 export function build(detail: boolean) {
-  const g: Parts = { metal: new Part(), window: new Part(), brick: new Part(), white: new Part(), navy: new Part(), orange: new Part() }
+  const g: Parts = { metal: new Part(), window: new Part(), brick: new Part(), white: new Part(), navy: new Part(), orange: new Part(), lamp: new Part() }
   const BAYS = detail ? 46 : 20 // aisle bays round the upper deck: 12.8 m; 12.3 to 12.5 in the NAIP aerial
   const nSeg = BAYS * 2 // two chords to a bay
   const step = (2 * U_END) / nSeg
@@ -510,8 +510,12 @@ export function build(detail: boolean) {
       const m = measure(arms[i].u + ((arms[i + 1].u - arms[i].u) * (k + 0.5)) / 3), c = trussAt(m, 0.1), e: V3 = [m.S.d[1], -m.S.d[0], 0]
       const n = uni([-m.S.d[0], -m.S.d[1], -0.45]), w = crs(e, n)
       block(g.white, add3(c, Z, 0.95), e, n, w, [1.8, 0.28, 0.55])
+      g.lamp.lens(add3(add3(c, Z, 0.95), e, -1.65), add3(add3(c, Z, 0.95), e, 1.65), 0.86, n, 0.34)
     }
-  } else tube(tr, (m) => { const a = trussAt(m, -0.2), b = trussAt(m, 4.2); return [add3(a, Z, -0.9), add3(a, Z, 0.9), add3(b, Z, 0.4), add3(b, Z, -0.9)] }, g.metal)
+  } else {
+    tube(tr, (m) => { const a = trussAt(m, -0.2), b = trussAt(m, 4.2); return [add3(a, Z, -0.9), add3(a, Z, 0.9), add3(b, Z, 0.4), add3(b, Z, -0.9)] }, g.metal)
+    for (let i = 0; i + 1 < tr.length; i++) g.lamp.lens(trussAt(tr[i], -0.2), trussAt(tr[i + 1], -0.2), 1.1, [-tr[i].S.d[0], -tr[i].S.d[1], 0]) // the lamp row on its inner face
+  }
   arms.forEach((m, i) => {
     const e: V3 = [m.S.d[1], -m.S.d[0], 0], foot = at3(m.S, [m.sR - 1.3, m.zR - 0.6]), head = add3(trussAt(m, -0.9), Z, 1.3)
     if (detail) {
@@ -768,7 +772,7 @@ export function build(detail: boolean) {
 }
 
 // ---------------------------------------------------------------------------
-/** Floodlit after dark: the lamp heads on the truss, Bucky and the white lettering. */
+/** Floodlit after dark: the lamps' housings on the truss (their lenses are `neon-floodlight`), Bucky and the white lettering. */
 const lit = (p: V3) => (p[2] > 30 ? 1 : 0)
 export const materials = (g: Parts) => [
   { part: g.metal, material: finish('empower-metal', 0xc3c7c9) },
@@ -777,6 +781,7 @@ export const materials = (g: Parts) => [
   { part: g.white, material: { ...PALETTE.trim, floodlight: lit } },
   { part: g.navy, material: finish('empower-navy', 0x525f82) },
   { part: g.orange, material: finish('empower-orange', 0xd9694a) },
+  { part: g.lamp, material: FLOODLIGHT },
 ]
 
 if (import.meta.main) {

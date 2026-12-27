@@ -104,6 +104,17 @@ export class Part {
     }
   }
 
+  /**
+   * A lamp's lens on its housing: a rectangle `h` high whose middle line runs
+   * from `a` to `b`, turned to `n` and standing `out` in front of that line.
+   */
+  lens(a: V3, b: V3, h: number, n: V3, out = 0.06) {
+    const t = normalize(sub(b, a)), d = n[0] * t[0] + n[1] * t[1] + n[2] * t[2]
+    const f = normalize([n[0] - d * t[0], n[1] - d * t[1], n[2] - d * t[2]]), v = cross(f, t)
+    const at = (p: V3, k: number): V3 => [0, 1, 2].map((i) => p[i] + f[i] * out + (v[i] * k * h) / 2) as V3
+    this.quad(at(a, -1), at(b, -1), at(b, 1), at(a, 1))
+  }
+
   /** A flat cap over a convex ring, facing up or down. */
   cap(ring: V3[], up: boolean) {
     const pts = up ? ring : [...ring].reverse()

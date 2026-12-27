@@ -61,7 +61,7 @@
  *  y = 0 it would flicker against the flattened ground.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 
 const ID = 'seoul-olympic-stadium', BEARING = 355.6, ANCHOR: [number, number] = [37.515831, 127.0727668]
 const CX = 2.85, CY = 3.29 // centre of the superellipse fitted to the OSM outline
@@ -206,7 +206,7 @@ const red2 = (d: number, t: number) => both((x) => { // rear block
 const goldSide = (d: number) => (d > -68 && d < 62) || d > 112 || d < -118
 
 export function build(D: boolean) {
-  const conc = new Part(), slate = new Part(), win = new Part(), red = new Part(), green = new Part(), gold = new Part()
+  const conc = new Part(), slate = new Part(), win = new Part(), lamp = new Part(), red = new Part(), green = new Part(), gold = new Part()
   const kP = Array.from({ length: NP }, (_, k) => ARC(k + 0.5)), kB = Array.from({ length: D ? NP : NP / 2 }, (_, k) => ARC(D ? k : 2 * k))
   const ring = (fs: number[], r: Fn, z: Fn): Ring => ({ f: fs, p: fs.map((f) => at(r(f), f, z(f))) })
   /** A ring on the piers' directions, o metres inside their tips. */
@@ -396,7 +396,7 @@ if (!D) { // in the low model a rib is a plain ridge
   // --- Floodlights in a row under the canopy's edge.
   if (D) for (let k = 0; k < NP; k++) for (const h of [-0.23, 0.23]) {
     const f = ARC(k + h), n: V3 = [Math.cos(f), Math.sin(f), 0], t: V3 = [-Math.sin(f), Math.cos(f), 0]
-    box(win, at(rEdge(f) + 1.6, f, zEdge(f) - 1.7), t, n, 1.0, 0.45, -0.95, 0)
+    box(lamp, at(rEdge(f) + 1.6, f, zEdge(f) - 1.7), t, n, 1.0, 0.45, -0.95, 0)
   }
 
   if (D) detail()
@@ -480,6 +480,7 @@ if (!D) { // in the low model a rib is a plain ridge
     { part: conc, material: finish('concrete', 0xe0dacd) },
     { part: slate, material: finish('canopy', 0x6a8298) },
     { part: win, material: { name: 'window', color: 0x4d5a68, roughness: 0.4 } },
+    { part: lamp, material: FLOODLIGHT },
     { part: red, material: finish('seats-red', 0xc9434a) },
     { part: green, material: finish('field-green', 0x5b8468) },
     { part: gold, material: finish('benches-gold', 0xb59a50) },

@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Ayers Saint Gross",
+      "kind": "organization",
+      "role": "architect of the building's exterior",
+      "url": "https://ayerssaintgross.com/work/project/the-howard-r-levine-center-for-education-and-research-1/"
     }
   ],
   "references": [
@@ -35,8 +47,45 @@
       "author": "City Dweller 2",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:The_Pearl_at_the_corner_of_South_McDowell_St_and_Pearl_Park_Wy_Early_September_2026.jpg"
+    },
+    {
+      "title": "The Pearl Late January 2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Pearl_Late_January_2025.jpg"
+    },
+    {
+      "title": "The Pearl Mid-March 2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Pearl_Mid-March_2025.jpg"
+    },
+    {
+      "title": "The Pearl Mid-April 2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Pearl_Mid-April_2025.jpg"
+    },
+    {
+      "title": "Atrium Health logo.svg",
+      "author": "Atrium Health",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Atrium_Health_logo.svg"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (Orthoimagery_Latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "The Pearl Innovation District (project page)",
+      "author": "Ayers Saint Gross",
+      "url": "https://ayerssaintgross.com/work/project/the-howard-r-levine-center-for-education-and-research-1/"
     }
   ],
   "file": "models/clt-pearl-medical-school.glb",
-  "source": "generators/clt-pearl-medical-school.ts"
+  "source": "generators/clt-pearl-medical-school.ts",
+  "detail": "models/clt-pearl-medical-school.detail.glb",
+  "detailZoom": 16
 }

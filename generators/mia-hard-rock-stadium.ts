@@ -98,10 +98,10 @@
  * separate Paddock building in the north.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 
 type XY = [number, number]
-type Kit = { white: Part; grey: Part; seats: Part; win: Part; navy: Part; gold: Part }
+type Kit = { white: Part; grey: Part; seats: Part; win: Part; navy: Part; gold: Part; lamp: Part }
 
 // ---------------------------------------------------------------- helpers
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -742,7 +742,7 @@ function steel(k: Kit, detail: boolean) {
       for (let j = 0; j < 3; j++) { const a = mix(d, e, j / 3), b = mix(d, e, (j + 1) / 3); bar(k.white, V(s, a, j % 2 ? z(a) : zb), V(s, b, j % 2 ? zb - 0.1 : z(b)), 0.35, 0.35, false) }
     }
     const racks = x ? [-37, 37] : [-48, -36, -24, -12, 0, 12, 24, 36, 48]
-    for (const s of racks) { const q = [at(s - 4, x ? 93 : 84), at(s + 4, x ? 93 : 84), at(s + 4, x ? 94 : 85), at(s - 4, x ? 94 : 85)]; hexa(k.white, q.map((v) => P3(v, 42.2)), q.map((v) => P3(v, 43.5))) }
+    for (const s of racks) { const q = [at(s - 4, x ? 93 : 84), at(s + 4, x ? 93 : 84), at(s + 4, x ? 94 : 85), at(s - 4, x ? 94 : 85)]; hexa(k.white, q.map((v) => P3(v, 42.2)), q.map((v) => P3(v, 43.5))); const r0 = x ? 93 : 84, i = at(s, r0 - 1), o = at(s, r0); k.lamp.lens(P3(at(s - 3.7, r0), 42.85), P3(at(s + 3.7, r0), 42.85), 0.9, [i[0] - o[0], i[1] - o[1], 0]) }
   }
   for (const [sx, sy] of QUAD) {
     const A: XY = [94, 54], B: XY = [72, 80], l = Math.hypot(22, 26), nx = 26 / l, ny = 22 / l
@@ -760,7 +760,7 @@ function steel(k: Kit, detail: boolean) {
 }
 
 function build(detail: boolean) {
-  const k: Kit = { white: new Part(), grey: new Part(), seats: new Part(), win: new Part(), navy: new Part(), gold: new Part() }
+  const k: Kit = { white: new Part(), grey: new Part(), seats: new Part(), win: new Part(), navy: new Part(), gold: new Part(), lamp: new Part() }
   canopy(k, detail); masts(k, detail); lens(k, detail); signs(k, detail); bowl(k, detail); outside(k, detail); steel(k, detail)
   const lit = (p: V3, n: V3) => (p[2] > 50 && Math.abs(n[2]) < 0.7 ? 0.8 : 0)
   return [
@@ -770,6 +770,7 @@ function build(detail: boolean) {
     { part: k.win, material: PALETTE.window },
     { part: k.navy, material: finish('hr-navy', 0x2b3c70) },
     { part: k.gold, material: { ...finish('hr-gold', 0xc9964a), floodlight: (p: V3) => (p[2] < 46 ? 0.8 : 0) } },
+    { part: k.lamp, material: FLOODLIGHT },
   ]
 }
 

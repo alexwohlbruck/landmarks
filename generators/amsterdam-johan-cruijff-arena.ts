@@ -165,7 +165,7 @@
  * the aisles share the dark of the glazing's surrounds.
  */
 import { Part, type V3, writeGlb } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { cap, rect, save, walls, type XY } from './chi-aon-center'
 import { cube, face } from './phl-independence-hall'
 
@@ -659,7 +659,7 @@ const HEAD: number[][] = [
 const CROSS = ['.X...X.', 'XXX.XXX', '.XXXXX.', '..XXX..', '.XXXXX.', 'XXX.XXX', '.X...X.']
 
 function buildDetail() {
-  const white = new Part(), grey = new Part(), win = new Part(), red = new Part(), dark = new Part(), yellow = new Part()
+  const white = new Part(), grey = new Part(), win = new Part(), red = new Part(), dark = new Part(), yellow = new Part(), lamp = new Part()
 
   // ------------------------------------------------------------ the 48 bays
   // Ten to each long side (12 m), fourteen round each end, as the columns, the
@@ -1057,7 +1057,7 @@ function buildDetail() {
   {
     const lampRack = (x: number, y: number, z: number, nx: number, ny: number) => {
       const tx = -ny, ty = nx
-      for (let i = 0; i < 4; i++) { const o = -1.6 + i * 1.07, c = (d: number, h: number, w: number): V3 => [x + tx * (o + w) + nx * d, y + ty * (o + w) + ny * d, z + h]; face(white, [c(0.5, 0.1, -0.42), c(0.5, 0.1, 0.42), c(0.3, 1.1, 0.42), c(0.3, 1.1, -0.42)], [nx, ny, 0.2]) }
+      for (let i = 0; i < 4; i++) { const o = -1.6 + i * 1.07, c = (d: number, h: number, w: number): V3 => [x + tx * (o + w) + nx * d, y + ty * (o + w) + ny * d, z + h]; face(lamp, [c(0.5, 0.1, -0.42), c(0.5, 0.1, 0.42), c(0.3, 1.1, 0.42), c(0.3, 1.1, -0.42)], [nx, ny, 0.2]) }
       const b = (d: number, h: number, w: number): V3 => [x + tx * w + nx * d, y + ty * w + ny * d, z + h]
       face(dark, [b(0.42, -0.05, -2.2), b(0.42, -0.05, 2.2), b(0.18, 1.25, 2.2), b(0.18, 1.25, -2.2)], [-nx, -ny, 0]); face(dark, [b(0.42, -0.05, -2.2), b(0.42, -0.05, 2.2), b(0.18, 1.25, 2.2), b(0.18, 1.25, -2.2)], [nx, ny, 0])
     }
@@ -1224,6 +1224,7 @@ function buildDetail() {
     { part: red, material: finish('arena-red', 0xb8433c) },
     { part: dark, material: finish('arena-dark', 0x4f5560) },
     { part: yellow, material: finish('arena-yellow', 0xd9b353) },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

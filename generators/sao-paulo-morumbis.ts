@@ -147,7 +147,7 @@
  * depth below each street; the trusses' exact ends.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { finish, PALETTE, FLOODLIGHT } from './palette'
 import { face, strip, beam as openBeam, nrm3, crs, vsub, vadd, vmul } from './seoul-world-cup-stadium'
 
 /**
@@ -547,7 +547,7 @@ export function build(L: Lod) {
     { part: steel, material: finish('morumbi-steel', 0xb9bcbe) },
     // the raked underside of the upper tier and its ribs, which read as a deep shadow band from the street
     { part: soffit, material: finish('morumbi-soffit', 0x7b7873) },
-    { part: lamp, material: finish('lamp', 0x9a9ea2) },
+    { part: lamp, material: FLOODLIGHT },
   ]
   return parts
 }
