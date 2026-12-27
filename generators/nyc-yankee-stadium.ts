@@ -91,8 +91,8 @@
  * River Avenue wall's openings (a guess). The seat steps are deeper than the
  * real rows.
  *
- * Limestone and white steel share one pale colour, and granite the roofs'
- * grey, to leave room for the signs' blue and gold and for the lamps. Night:
+ * Granite shares the roofs' grey, to leave room for the signs' blue; the lamps
+ * are the low model's seventh material, which a light may be. Night:
  * the lamps, the outfield sign and the screens glow. Only the gilded letters
  * are bare metal; the frieze and braces are painted steel.
  */
@@ -422,7 +422,7 @@ function glyph(face: Part, loops: Loops, at: Place, w1: number, side?: Part, w0 
 
 function build(detail: boolean) {
   const stone = new Part(), navy = new Part(), roof = new Part(), win = new Part(), blue = new Part(), lights = new Part(), gold = new Part()
-  const trim = stone // one pale colour for limestone and white steel: the signs need the materials
+  const trim = new Part() // the white steel: frieze, louvres, braces
 
   const C: XY = [5, 0] // the centre the radii were measured from
   const D2R = Math.PI / 180
@@ -914,7 +914,8 @@ function build(detail: boolean) {
   }
 
   return [
-    { part: stone, material: { ...finish('yankee-limestone', 0xf3e9da), doubleSided: true } },
+    { part: stone, material: { ...finish('yankee-limestone', 0xe9dcc6), doubleSided: true } },
+    { part: trim, material: { ...finish('yankee-white-steel', 0xf4f5f4), doubleSided: true } },
     { part: navy, material: finish('yankees-navy', 0x4a5874) },
     { part: roof, material: PALETTE.roof },
     { part: win, material: PALETTE.window },
