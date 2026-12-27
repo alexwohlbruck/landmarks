@@ -230,7 +230,7 @@ async function build(D: boolean) {
   for (const y of [-9.9, 13]) cube(brick, 1.35, y, 0.85, TOP - 0.1, TOP + 0.75)
   if (D) { cube(deck, 5, 14.4, 0.42, 13.6, 15.1); cube(deck, 5, -13.2, 0.42, 13.6, 15.1) }
 
-  const mats = [{ part: brick, material: NCCU.brick }, { part: stone, material: NCCU.stone }, { part: win, material: { ...windowVariant(2, 0x8796a1), name: PALETTE.window.name } }, { part: slate, material: NCCU.slate }, { part: deck, material: NCCU.deck }, { part: frame, material: NCCU.frame }, { part: copper, material: NCCU.copper }, { part: joint, material: NCCU.joint }, { part: panel, material: finish('bronze-panel', 0x83715f) }, { part: lamp, material: finish('lamp', 0x5c5249) }]
+  const mats = [{ part: brick, material: NCCU.brick }, { part: stone, material: NCCU.stone }, { part: win, material: { ...windowVariant(2, 0x8796a1), name: PALETTE.window.name } }, { part: slate, material: NCCU.slate }, { part: deck, material: NCCU.deck }, { part: frame, material: NCCU.frame }, { part: copper, material: NCCU.copper }, { part: joint, material: NCCU.joint }, { part: panel, material: finish('bronze-panel', 0x83715f) }, { part: lamp, material: finish('neon-lantern', 0xf3e6c4) }]
   await save('dur-hoey-building', 'James E. Shepard Administration Building', mats, D)
 }
 
