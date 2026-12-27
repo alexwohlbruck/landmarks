@@ -73,7 +73,9 @@
  * stands in the station. Form and colours are from "Desert Race in break.JPG"
  * (2010) and "Desert Race Airtimecurve.JPG" (2012); the other train is blue
  * ("Desert Race Launch.JPG"). The cars' length is scaled off the photos, and
- * the number boards are blank.
+ * the number boards are blank. Where the track crosses close over itself east
+ * of the launch, the close-up model's truss is up to 0.6 m shallower, clear of
+ * the seats, and one buttress of the train hall stands 0.15 m nearer its wall.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
 import { train, type CarParts } from './coaster-train'
@@ -164,7 +166,15 @@ function truss(p: Part, F: TrackFrame[], bay: number) {
   const keep = [F[0]]
   for (const f of F) { const l = keep[keep.length - 1]; if (Math.hypot(...sub(f.p, l.p)) > 6 || dot(f.t, l.t) < Math.cos(0.11) || dot(f.up, l.up) < Math.cos(0.16)) keep.push(f) }
   keep.push(F[0])
-  const at = (f: TrackFrame, l: number, u: number) => add(f.p, add(mul(f.left, l), mul(f.up, u)))
+  // The chord hangs 1 m under the rails, less where the seats of a train on another stretch pass 1.84 m over theirs.
+  const low = new Map<TrackFrame, number>(), chord = (f: TrackFrame) => low.get(f) ?? 1
+  for (const f of F) {
+    const c = add(f.p, mul(f.up, -1)), g = F.reduce((m, q) => { const v = sub(c, q.p), h = dot(v, q.up); return h > 0.5 && h < 2.6 && Math.abs(dot(v, q.t)) < 0.6 && Math.abs(dot(v, q.left)) < 0.88 ? Math.min(m, h) : m }, 9)
+    if (g < 2.03) low.set(f, 1 - (2.03 - g))
+  }
+  // The dip eases in and out over 5 m.
+  if (low.size) { const D = [...low]; for (const f of F) { const d = Math.min(1, ...D.map(([q, h]) => h + 0.05 * Math.hypot(...sub(q.p, f.p)))); if (d < 1) low.set(f, d) } console.log(`truss chord raised at a crossing by up to ${(1 - Math.min(...D.map(([, h]) => h))).toFixed(2)} m`) }
+  const at = (f: TrackFrame, l: number, u: number) => add(f.p, add(mul(f.left, l), mul(f.up, u === -1 ? -chord(f) : u)))
   for (const [l, u, r, n] of [[0.62, -0.1, 0.12, 5], [-0.62, -0.1, 0.12, 5], [0, -1, 0.13, 5]]) for (let i = 0; i + 1 < keep.length; i++) {
     const a = keep[i], b = keep[i + 1], N = (f: TrackFrame, j: number) => { const g = ((j + 0.5) / n) * 2 * Math.PI; return add(mul(f.left, Math.cos(g)), mul(f.up, Math.sin(g))) }
     const P = (f: TrackFrame, j: number) => add(at(f, l, u), mul(N(f, j), r))
@@ -399,7 +409,8 @@ function buildings(P: Parts, k: CoasterKit, fine: boolean) {
   const u = unit([h[1][0] - h[0][0], h[1][1] - h[0][1], 0]), v: V3 = [-u[1], u[0], 0] // u south along the hall, v east
   for (const t of [-6, 0, 6]) slab(P.roof, [c[0] + u[0] * t, c[1] + u[1] * t, H + 0.15], mul(u, 0.6), mul(v, 0.6), [0, 0, 0.25], 'd')
   for (const s of [1, -1]) for (let i = 0; i < 4; i++) {
-    const t = -9 + i * 6, q = add([c[0], c[1], 0], add(mul(u, t), mul(v, s * 3.4))), g = [1.5, 0.9, 1.3, 0.7][i]
+    // The north-west one stands 0.15 m nearer the wall in the close-up model, clear of the cars.
+    const t = -9 + i * 6, q = add([c[0], c[1], 0], add(mul(u, t), mul(v, fine && s < 0 && !i ? -3.25 : s * 3.4))), g = [1.5, 0.9, 1.3, 0.7][i]
     tube(P.sand, [q, add(q, [0, 0, H + g - 0.5]), add(q, [0, 0, H + g])], [0.62, 0.48, 0.2], fine ? 10 : 6, true)
   }
   // Roller doors at both ends, on the transfer track.
