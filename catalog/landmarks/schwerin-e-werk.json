@@ -1,0 +1,26 @@
+{
+  "id": "schwerin-e-werk",
+  "name": "E-Werk (Städtisches Elektrizitätswerk)",
+  "model": "schwerin-e-werk",
+  "place": "schwerin",
+  "lng": 11.4144658,
+  "lat": 53.636391,
+  "bearing": 40,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1660200",
+  "replaces": [
+    "way/97670979",
+    "way/222943112",
+    "way/222943113",
+    "way/222943114",
+    "way/222943119",
+    "way/222943120",
+    "way/222943121",
+    "way/222943125",
+    "way/222943128",
+    "way/222943131",
+    "way/222943135",
+    "way/222943136"
+  ]
+}
