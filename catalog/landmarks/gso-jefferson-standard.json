@@ -1,0 +1,16 @@
+{
+  "id": "gso-jefferson-standard",
+  "name": "Jefferson Standard Building",
+  "model": "gso-jefferson-standard",
+  "place": "greensboro-area",
+  "lng": -79.790589,
+  "lat": 36.072884,
+  "bearing": 3.7,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/467218959",
+    "way/807732943"
+  ],
+  "wikidata": "Q14707991"
+}

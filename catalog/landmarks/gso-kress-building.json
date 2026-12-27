@@ -1,0 +1,14 @@
+{
+  "id": "gso-kress-building",
+  "name": "Kress Building",
+  "model": "gso-kress-building",
+  "place": "greensboro-area",
+  "lng": -79.790784,
+  "lat": 36.071197,
+  "bearing": 3.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/208101229"
+  ]
+}

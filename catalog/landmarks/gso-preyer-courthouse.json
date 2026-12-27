@@ -1,0 +1,16 @@
+{
+  "id": "gso-preyer-courthouse",
+  "name": "L. Richardson Preyer Federal Building",
+  "model": "gso-preyer-courthouse",
+  "place": "greensboro-area",
+  "lng": -79.793505,
+  "lat": 36.073158,
+  "bearing": 2.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/325370727",
+    "way/325370733"
+  ],
+  "wikidata": "Q6456608"
+}

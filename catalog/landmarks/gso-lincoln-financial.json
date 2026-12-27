@@ -1,0 +1,18 @@
+{
+  "id": "gso-lincoln-financial",
+  "name": "Lincoln Financial Building",
+  "model": "gso-lincoln-financial",
+  "place": "greensboro-area",
+  "lng": -79.79111,
+  "lat": 36.072862,
+  "bearing": 3.7,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/208115796",
+    "way/341049142",
+    "way/341049143",
+    "way/341049145"
+  ],
+  "wikidata": "Q24036142"
+}
