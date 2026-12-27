@@ -25,6 +25,12 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "references": [
@@ -75,6 +81,25 @@
       "url": "https://commons.wikimedia.org/wiki/File:Colgate_Clock_Jersey_City_from_Battery_Park_City.jpg",
       "author": "Beyond My Ken",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Colgate Clock, Jersey City Past and Present, New Jersey City University (archived)",
+      "url": "https://web.archive.org/web/20141021151700/http://www.njcu.edu/programs/jchistory/pages/C_Pages/Colgate_Palmolive.htm"
+    },
+    {
+      "title": "Colgate Clock Jersey City 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Colgate_Clock_Jersey_City_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Jersey City skyline with the Colgate Clock, Jersey City, New Jersey.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jersey_City_skyline_with_the_Colgate_Clock,_Jersey_City,_New_Jersey.jpg",
+      "author": "Christian David",
+      "license": "CC BY-SA 4.0"
     }
-  ]
+  ],
+  "detail": "models/nyc-colgate-clock.detail.glb",
+  "detailZoom": 17,
+  "description": "The octagonal Colgate Clock of 1924 on the Jersey City waterfront, with its 50-foot slatted dial over the lit Colgate sign."
 }
