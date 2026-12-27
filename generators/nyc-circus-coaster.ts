@@ -36,11 +36,20 @@
  * Photos (Flickr), all evidence: "Circus Coaster at Luna Park Coney Island"
  * (4860625078) and "... 2010" (4860004489), milst1, CC BY-SA 2.0.
  *
- * Left out: the train of circus wagons, fences, panels.
+ * The close-up model moves (STYLE.md, "Animation"): the train of six circus
+ * wagons, two benches for two each, runs the measured track, empty, at the speed
+ * the energy check gives; lift, station and brakes are paced by estimate, the low
+ * first turn at a creep. Frame 0 stands in the station. The wagons are from both
+ * photos: wooden panels in pale metal frames, a badge on the middle one, on dark
+ * bogies. Their length is estimated from the riders.
+ *
+ * Left out: fences, panels.
  */
-import { add, mul, slab, unit } from './heidepark-krake'
+import { add, mul, poly, slab, tube, unit, type P2 } from './heidepark-krake'
 import { Part, sub, type V3 } from './mesh'
 import { alongKeys, band, box, Frame, handrail, hoop, ladder, rod } from './nyc-luna-plan'
+import { train, type CarParts } from './coaster-train'
+import { cutout } from './carowinds-fury-325'
 import { hang, off, raise, save, sections, type Hang } from './nyc-soarin-eagle'
 import { report, type Ride } from './nyc-tonys-express'
 import { finish } from './palette'
@@ -100,6 +109,34 @@ function station(P: Parts, fine: boolean) {
   for (const y of [y0 + 0.2, y1 - 0.2]) box(P.blue, x0 + 0.2, x1 - 0.2, y - 0.03, y + 0.03, 1, 2, 'aA')
 }
 
+const WOOD = finish('circus-wagon', 0xc47a35), BLACK = finish('circus-black', 0x2e2f32)
+const WAGON = 2.08
+/** One wagon: x forward, y left, z up from the rails. */
+function wagon(): CarParts {
+  const [metal, wood, black, badge] = Array.from({ length: 4 }, () => new Part())
+  // Each flank: the wing of the rear bench, the way in, the middle panel, the way in, the front.
+  const flank: P2[] = [[-0.94, 0.36], [0.9, 0.36], [0.98, 1.1], [0.7, 1.16], [0.58, 0.66], [0.26, 0.66], [0.2, 1.22], [-0.2, 1.22], [-0.24, 0.66], [-0.56, 0.66], [-0.62, 1.22], [-1, 1.22]]
+  const panels: P2[][] = [[[-0.93, 0.7], [-0.63, 0.7], [-0.67, 1.16], [-0.94, 1.16]], [[-0.18, 0.7], [0.2, 0.7], [0.15, 1.16], [-0.15, 1.16]], [[0.64, 0.7], [0.88, 0.7], [0.92, 1.05], [0.73, 1.1]], ...[-0.89, -0.4, 0.05, 0.5].map((u): P2[] => [[u, 0.41], [u + 0.36, 0.41], [u + 0.36, 0.62], [u, 0.62]])]
+  for (const s of [1, -1]) {
+    cutout(metal, flank, (u, v, w) => [u, s * w, v], 0.58, 0.52)
+    for (const q of panels) poly(wood, q.map(([u, v]): V3 => [u, s * 0.592, v]), [0, s, 0])
+    poly(badge, ([[-0.1, 0.84], [0, 0.76], [0.1, 0.84], [0.1, 1.02], [0, 1.1], [-0.1, 1.02]] as P2[]).map(([u, v]): V3 => [u, s * 0.604, v]), [0, s, 0])
+  }
+  // The front and the back, panelled too, and the benches.
+  slab(metal, [0.91, 0, 0.73], [0.03, 0, 0], [0, 0.52, 0], [0.04, 0, 0.37], 'bBd'); slab(metal, [-0.94, 0, 0.79], [0.03, 0, 0], [0, 0.52, 0], [-0.03, 0, 0.43], 'bBd')
+  for (const s of [1, -1]) { poly(wood, [[0.93, s * 0.05, 0.5], [0.93, s * 0.45, 0.5], [0.985, s * 0.45, 1.02], [0.985, s * 0.05, 1.02]], [1, 0, 0]); poly(wood, [[-0.965, s * 0.05, 0.5], [-0.965, s * 0.45, 0.5], [-1.015, s * 0.45, 1.14], [-1.015, s * 0.05, 1.14]], [-1, 0, 0]) }
+  for (const x of [0.2, -0.62]) {
+    slab(black, [x, 0, 0.56], [0.2, 0, 0], [0, 0.52, 0], [0, 0, 0.06], 'bBda'); slab(black, [x - 0.17, 0, 0.86], [0.06, 0, 0], [0, 0.5, 0], [-0.03, 0, 0.26], 'bBd')
+    tube(black, [[x + 0.42, 0.52, 0.95], [x + 0.42, -0.52, 0.95]], [0.03, 0.03], 3)
+  }
+  slab(black, [0, 0, 0.3], [0.92, 0, 0], [0, 0.5, 0], [0, 0, 0.07])
+  for (const x of [0.6, -0.6]) for (const s of [1, -1]) {
+    slab(black, [x, s * 0.55, 0.05], [0.2, 0, 0], [0, 0.03, 0], [0, 0, 0.18], 'D')
+    tube(black, [[x, s * 0.38, 0.13], [x, s * 0.62, 0.13]], [0.13, 0.13], 7, true)
+  }
+  return [{ part: metal, material: COLOURS.deck }, { part: wood, material: WOOD }, { part: black, material: BLACK }, { part: badge, material: COLOURS.cream }]
+}
+
 const COLOURS = { red: finish('circus-red', 0xd63f38), cream: finish('circus-cream', 0xe9e2d2), blue: finish('circus-blue', 0x35618c), deck: finish('circus-plate', 0xc4c7c6), bulb: finish('lamp-circus', 0xffe2a8) }
 async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
@@ -107,7 +144,9 @@ async function build(file: string, fine: boolean, tris: number, bytes: number, F
   frame(P, F, fine); lift(P, F, fine); station(P, fine)
   const parts = (Object.keys(COLOURS) as (keyof Parts)[]).filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: COLOURS[k] }))
   raise(parts.map((q) => q.part), LOW)
-  await save('Circus Coaster', file, parts, tris, bytes, { height: 10 + LOW, trackLength: 177 })
+  const run = fine ? train(F, Array(6).fill(wagon()), { start: 3, lift: LIFT, crest: CREST, brake: BRAKE, creep: 2.2, chain: 1.8, losses: [LOST, 0], dwell: 8 }, { pitch: WAGON, base: 1.2, off: 0.05, twist: 1.5, raise: LOW }) : undefined
+  if (run) console.log(run.report)
+  await save('Circus Coaster', file, parts, tris, bytes, { height: 10 + LOW, trackLength: 177 }, run)
 }
 const F = hang(KEYS, { slow: [[BRAKE, CREST]], ease: 0.7, most: 28, lost: LOST })
 if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))
