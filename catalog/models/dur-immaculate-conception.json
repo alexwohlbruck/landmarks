@@ -1,0 +1,81 @@
+{
+  "id": "dur-immaculate-conception",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "catholic",
+    "modernist",
+    "bell-tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "John D. Latimer",
+      "kind": "person",
+      "role": "architect of the 1957 church",
+      "url": "https://www.opendurham.org/people/latimer-john-d"
+    }
+  ],
+  "detail": "models/dur-immaculate-conception.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Street front and bell tower (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Immaculate_Conception_Church,_Durham_NC.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Street front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Immaculate_Conception_Church,_Durham_North_Carolina.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Limestone front from the garden",
+      "url": "https://commons.wikimedia.org/wiki/File:ImmaculateConceptionDurhamNC.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Open Durham: Immaculate Conception (second)",
+      "url": "https://www.opendurham.org/buildings/immaculate-conception-second",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Open Durham: John D. Latimer",
+      "url": "https://www.opendurham.org/people/latimer-john-d",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-immaculate-conception.glb",
+  "source": "generators/dur-immaculate-conception.ts"
+}
