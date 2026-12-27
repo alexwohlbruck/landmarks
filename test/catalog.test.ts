@@ -120,7 +120,7 @@ describe('glbBounds', () => {
 
   test('keeps the moving Skytower cabin within the tower’s reach', () => {
     const { height, radius } = glbBounds(model('carowinds-skytower'))
-    expect(height).toBeCloseTo(87, 0)
+    expect(height).toBeCloseTo(101.3, 0) // the flagpole's top, above the pit's floor
     expect(radius).toBeLessThan(10)
   })
 
