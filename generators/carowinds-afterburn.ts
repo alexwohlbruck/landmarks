@@ -334,6 +334,13 @@ function supports(P: Parts, F: TrackFrame[], fine: boolean) {
     if (q.beam) { bar(q.beam, 0.24 + bold); if (!free(q.beam, 0.24, own, 3)) met.push(`beam ${q.s}`) }
     if (q.brace) { bar(q.brace, 0.3 + bold); if (!free([add(q.brace[0], [0, 0, 0.5]), q.brace[1]], 0.3, own, 3)) met.push(`brace ${q.s}`) }
     if (!q.arm) continue
+    if (fine && !q.frame) {
+      // The arm's inner end stops short of the seats and the wheels, 1.12 m to either side of the track; the saddle reaches the rest.
+      const [a, b] = q.arm, hit = (c: V3) => Array.from({ length: 33 }, (_, m) => F[(own + m - 16 + F.length) % F.length]).some((f) => { const v = sub(c, f.p), u = dot(v, f.up); return Math.abs(dot(v, f.t)) < 0.45 && Math.abs(dot(v, f.left)) < 1.14 + r * 0.95 && u < 0.32 + r * 0.95 && u > -2.2 - r })
+      let k = 0; while (k < 0.9 && Array.from({ length: 31 }, (_, m) => add(a, mul(sub(b, a), k + ((1 - k) * m) / 30))).some(hit)) k += 0.02
+      if (k >= 0.9) console.log(`arm ${q.s} cannot be cleared by shortening`)
+      else if (k) { console.log(`arm ${q.s} shortened by ${(k * Math.hypot(...sub(b, a))).toFixed(2)} of ${Math.hypot(...sub(b, a)).toFixed(2)} m`); q.arm = [add(a, mul(sub(b, a), k)), b] }
+    }
     bar(q.arm, r)
     if (q.frame) {
       // A frame beside standing track: a short stub to each strand's spine within reach.
@@ -369,7 +376,7 @@ function rail(p: Part, pts: V3[], every = 2.6) {
   }
 }
 
-function station(P: Parts, fine: boolean) {
+function station(P: Parts, F: TrackFrame[], fine: boolean) {
   // Along the ride (u, southwards), across it (v, to the east, the track at 0), height.
   const e: V3 = [-0.17351, -0.98483, 0], n: V3 = [0.98483, -0.17351, 0], S = (u: number, v: number, z: number): V3 => add(M(196, -240, z), add(mul(e, u), mul(n, v))), no = mul(e, -1), we = mul(n, -1)
   const box = (p: Part, u0: number, u1: number, v0: number, v1: number, z0: number, z1: number, skip = '') => slab(p, S((u0 + u1) / 2, (v0 + v1) / 2, (z0 + z1) / 2), mul(e, (u1 - u0) / 2), mul(n, (v1 - v0) / 2), [0, 0, (z1 - z0) / 2], skip)
@@ -411,18 +418,23 @@ function station(P: Parts, fine: boolean) {
   const D0 = 19.4, DK = 207.25
   box(P.blue, D0, wa, -2.1, 5.9, DK - 0.35, DK, 'a')
   gable(21.4, 44.4, 1.5, 3.8, 6.2, 212, 212.95, 211.8)
+  // The track wanders a little here: the close-up model's posts stand clear of the riders, who reach 1.12 m out.
+  const way = (u: number) => F.reduce((m, f) => { const q = sub(f.p, S(u, 0, 209)); return Math.abs(q[2]) < 2.5 && Math.abs(dot(q, n)) < 2.5 && Math.abs(dot(q, e)) < Math.abs(m[1]) ? [dot(q, n), dot(q, e)] : m }, [0, 9])[0]
   for (const u of fine ? [21.8, 28, 35.5, 43.9, 52] : [21.8, 43.9]) {
+    const out = fine ? Math.min(-2.075, way(u) - 1.52) : -2.075, near1 = fine ? Math.max(1.75, way(u) + 1.52) : 1.75
     const roofed = u < 45, top = roofed ? 211.9 : 211.75
-    for (const v of [1.75, 5.85]) box(P.blue, u - 0.19, u + 0.19, v - 0.19, v + 0.19, 201.6, v < 2 || roofed ? top : DK - 0.3, 'dD')
-    box(P.blue, u - 0.19, u + 0.19, -2.25, -1.9, 201.6, top, 'dD')
-    box(P.blue, u - 0.16, u + 0.16, -2.25, roofed ? 1.6 : 1.9, top - 0.4, top)
+    for (const v of [near1, 5.85]) box(P.blue, u - 0.19, u + 0.19, v - 0.19, v + 0.19, 201.6, v < 5 || roofed ? top : DK - 0.3, 'dD')
+    box(P.blue, u - 0.19, u + 0.19, out - 0.175, out + 0.175, 201.6, top, 'dD')
+    box(P.blue, u - 0.16, u + 0.16, out - 0.175, roofed ? near1 - 0.15 : near1 + 0.15, top - 0.4, top)
   }
   // The storage track under the roof, its spine over the rails like the ride's.
   { const z = 209.95; box(P.grey, 20.6, 46, 3.45, 4.15, z + 0.3, z + 0.95); if (fine) for (const v of [3.05, 4.55]) box(P.grey, 21, 46, v - 0.09, v + 0.09, z - 0.18, z) }
   if (fine) {
     // The upper walk along the storage track, and handrails.
     box(P.blue, 20.2, 44, 4.95, 5.6, 209.05, 209.25); box(P.blue, 20.2, 21.5, 2, 5.6, 209.05, 209.25)
-    rail(P.blue, [S(44, 5.6, 209.25), S(20.2, 5.6, 209.25), S(20.2, 2, 209.25)]); rail(P.blue, [S(wa - 0.2, -2, DK), S(D0 + 0.1, -2, DK), S(D0 + 0.1, 5.8, DK), S(wa - 0.2, 5.8, DK)])
+    rail(P.blue, [S(44, 5.6, 209.25), S(20.2, 5.6, 209.25), S(20.2, 2, 209.25)]); 
+    // The deck's handrail is open at the north end, where the train comes in over it.
+    rail(P.blue, [S(D0 + 0.1, way(D0) + 1.4, DK), S(D0 + 0.1, 5.8, DK), S(wa - 0.2, 5.8, DK)]); for (let u = D0 + 0.1, v = 0; u < wa - 1; u += 4) { const b = Math.min(wa - 0.2, u + 4), l = (x: number) => Math.min(-2, way(x) - 1.3); v = l(u); rail(P.blue, [S(u, v, DK), S(b, l(b), DK)]) }
     // Braces under the deck.
     for (const v of [-2, 5.85]) for (const [a, b] of [[28, 21.8], [43.9, 35.5]]) tube(P.blue, [S(a, v, 201.8), S(b, v, DK - 0.4)], [0.12, 0.12], 4)
   }
@@ -589,7 +601,7 @@ if (import.meta.main) {
     // The stairs up both sides of the lift, under the trains' feet, and the walkways beside the brakes.
     const walk = (a: number, b: number) => catwalk(P.blue, span(a, b), { off: fine ? 1.05 : 0.95, w: fine ? 0.9 : 1.1, dz: -3.35, rail: fine ? P.blue : undefined })
     walk(334.4, 361.5); walk(290.7, 299)
-    station(P, fine); sign(P, fine)
+    station(P, F, fine); sign(P, fine)
     crossing(P, fine, below ? OPENING[0][1] : -5, below ? OPENING[2][1] : 4.2)
     if (below) pit(P)
     return P
