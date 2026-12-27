@@ -81,7 +81,7 @@ describe('bakePlacement', () => {
   })
 
   test('bakes the real animated models without losing their motion', () => {
-    for (const id of ['wonder-wheel', 'carowinds-skytower', 'carowinds-windseeker']) {
+    for (const id of ['wonder-wheel.detail', 'carowinds-skytower', 'carowinds-windseeker']) {
       const glb = new Uint8Array(readFileSync(join(MODELS, `${id}.glb`)))
       const placement = { bearing: 200, scale: 1 }
       const baked = bakePlacement(glb, placement)

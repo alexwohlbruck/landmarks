@@ -7,7 +7,8 @@
     "restaurant",
     "sign",
     "historic",
-    "coney-island"
+    "coney-island",
+    "neon"
   ],
   "reviewStatus": "unreviewed",
   "credits": [
@@ -23,6 +24,25 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Harry Wildman",
+      "kind": "person",
+      "role": "designer of the Nathan's script logo",
+      "url": "https://www.coneyislandhistory.org/blog/news/oral-history-sign-painters-legacy"
+    },
+    {
+      "name": "Salzman Sign Co.",
+      "kind": "organization",
+      "role": "maker of the neon sign band (c. 1960)",
+      "url": "http://nyneon.blogspot.com/2011/08/salzman-sign-co.html"
     }
   ],
   "references": [
@@ -79,8 +99,56 @@
       "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_02.jpg",
       "author": "Epicgenius",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nathan-s World Famous Hot Dogs Delicatessen at Night (52567744417)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nathan-s_World_Famous_Hot_Dogs_Delicatessen_at_Night_(52567744417).jpg",
+      "author": "Amaury Laporte",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Nathan's Famous Coney Island 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Nathan's_Famous_Coney_Island_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Nathan's Famous Coney Island 003",
+      "url": "https://commons.wikimedia.org/wiki/File:Nathan's_Famous_Coney_Island_003.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Nathan's Famous Coney Island 008",
+      "url": "https://commons.wikimedia.org/wiki/File:Nathan's_Famous_Coney_Island_008.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Q Coney Island - Stillwell Av - 54616174426",
+      "url": "https://commons.wikimedia.org/wiki/File:Q_Coney_Island_-_Stillwell_Av_-_54616174426.jpg",
+      "author": "Steve",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nathans Famous sign in Coney Island NY Aug 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Nathans_Famous_sign_in_Coney_Island_NY_Aug_2016.jpg",
+      "author": "The All-Nite Images from NY, NY, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Oral History: A Sign Painter's Legacy",
+      "url": "https://www.coneyislandhistory.org/blog/news/oral-history-sign-painters-legacy",
+      "author": "Coney Island History Project"
+    },
+    {
+      "title": "New York Neon: Salzman Sign Co.",
+      "url": "http://nyneon.blogspot.com/2011/08/salzman-sign-co.html",
+      "author": "T. Rinaldi"
     }
   ],
   "file": "models/nyc-nathans-famous.glb",
-  "source": "generators/nyc-nathans-famous.ts"
+  "source": "generators/nyc-nathans-famous.ts",
+  "detail": "models/nyc-nathans-famous.detail.glb",
+  "detailZoom": 16
 }

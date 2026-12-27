@@ -1,260 +1,289 @@
 /**
- * The U.S. Armed Forces Recruiting Station (Armed Forces Career Center),
- * Times Square, Manhattan: the stainless kiosk on the traffic island
- * between Broadway and Seventh Avenue at West 43rd Street (Architecture
- * Research Office, 1999). Procedural, CC0-1.0.
- *   bun generators/nyc-times-square-recruiting-station.ts
+ * The U.S. Armed Forces Recruiting Station, Times Square, Manhattan: the
+ * glass and stainless steel kiosk on the traffic island between Broadway and
+ * Seventh Avenue at West 43rd Street (Architecture Research Office, 1999).
+ * Procedural, CC0-1.0.
+ *   bun generators/nyc-times-square-recruiting-station.ts   (low and detail GLB)
  *
- * What makes it itself: a small stainless box whose two long sides are
- * each one big American flag of lit tubes (since about 2018 LED bars), red
- * and white stripes with the blue field and white stars at the viewer's
- * upper left on each side; the south end is a stainless louvre screen
- * carrying the four service seals; the north end is the glazed door with
- * a video screen above it. Lit at night, the flags are the brightest thing
- * on the island.
+ * What it is: a small steel box whose two long sides are each one American
+ * flag in lit bars behind glass. The south end is a screen of steel louvres
+ * with the station's name and the four service seals; at the north end a
+ * video screen hangs out over the glazed door.
  *
- * Correction to the brief: only the two long faces carry the flag. The
- * south end is the louvre screen with the seals and the "U.S. ARMED
- * FORCES RECRUITING STATION" letters; the north end is the entrance and a
- * screen (photos n2, n3, n4, n6 below).
+ * Lettering: STYLE.md letters only famous signs. The station's own name is the
+ * exception the user asked for in the sign sweep of December 2026: U.S. ARMED
+ * FORCES / RECRUITING STATION in brushed steel Helvetica, and ARMY, NAVY, AIR
+ * FORCE, MARINES between stars under the seals (detail model). Each letter
+ * stands where it does in s1, squared up. The seals are discs in their real
+ * colours with a bold emblem; the lettering round them, the plaque's text and
+ * the poster by the door are left out, and the video screen is a blank lit
+ * panel, since its picture changes.
  *
- * Map frame: x east, y north, z up, metres, built in the turned frame:
- * +y runs along the kiosk's long axis, bearing 22.7 (OSM way/258646144,
- * the outline's long sides). The origin is that outline's centroid
- * (-73.9862031, 40.756838); in this frame the outline is x +-1.785,
- * y +-5.86. y = 0 is the island's sidewalk; the map sets the model on its
- * terrain, so it is left at 0.
+ * Map frame: x east, y north, z up, metres, built turned to bearing 22.7 (the
+ * long sides of OSM way/258646144, which it replaces). Origin: that outline's
+ * centroid. y = 0 is the island's sidewalk.
  *
- * Measured / published:
- * - Footprint length 11.7 m (OSM; lidar 11.2 m).
- * - Height: OSM height=5.5; USGS lidar (NY CMPG 2017, 0.5 m grid) puts the
- *   parapet 5.4-5.7 m over the sidewalk and the main roof about 5.1 m; a
- *   rooftop louvred plant box rises to about 7.2 m over the south half
- *   (lidar y -6.5..-3, x -1..1.5), and shows in r1, r4, n4, n7.
- * - Width: OSM draws the box 3.57 m wide, but the south screen in r1, n4
- *   and n7 is nearly as wide as it is tall (0.93 in r1), and the lidar
- *   returns are 3.5-5.2 m across with the flag cabinets. Drawn 4.6 m wide,
- *   the flag cabinets included, so the model still covers the OSM outline.
- * Estimated from the photos (r2, frontal; r3, r4, r5 oblique):
- * - the flag from 1.0 to 5.15 m, 10.8 m long (r2: 2.33:1; it runs nearly
- *   end to end), in four panels between stainless mullions; 13 stripes,
- *   the blue field seven stripes deep and 41% of the length; 50 stars in 9 rows of 6 and 5. The field is
- *   at the south end of the east face (r2, r3, r4, r5, all from the east
- *   or south-east) and the north end of the west face (w2, w3, from 7th
- *   Avenue), so it reads at the upper left from either side;
- * - a stainless base 1.0 m tall under the flag, and a stainless cornice;
- * - the south screen rising 0.35 m over the parapet (n4), four seals 0.78 m
- *   across at 3.55 m (r1, n2), its louvres drawn as four plain panels with
- *   seams (they would shimmer as lines);
- * - the north end: a glazed door and window 0.1-2.6 m (n3, r6) and a video
- *   screen 2.75-5.15 m (n3, n6).
- * Invented/left out: the lettering on the south screen (not a famous sign;
- * it would not read), the seals' artwork (gold discs), the Medal of Honor
- * plaque, the camera poles. The flag's stripes are drawn as separate bars
- * with a thin gap, as the tubes read, not as one panel.
+ * Shape corrected (old values in brackets), from USGS 3DEP lidar
+ * (NY_NewYorkCity, flown 2014, 0.5 m grid) and New York City's own building
+ * footprint (data.cityofnewyork.us, BIN 1090889), which agree:
+ * - the kiosk stands 2.3 m further south than OSM draws it: y -8.3..3.6
+ *   (-5.9..5.9; lidar -8.2..3.6, city -8.9..4.2);
+ * - it is not a rectangle: it widens to the south, each flag along its own
+ *   street. The west side turns 6 degrees to Seventh Avenue, the east side
+ *   barely (lidar 6.6 and 1.7, city 7.6 and 2.3); 5.3 m wide at the south end
+ *   and 4.1 at the north (4.6 throughout). The south width is from the
+ *   screen's shape in s2 (0.93 to 0.95 of its height);
+ * - the parapet 5.55 m (5.45), the roof 0.5 m lower, and a louvred plant box to
+ *   7.15 m over the south half.
+ * From s3, the east side square on, squared up: the box is 1.86 times as long
+ * as it is high, 10.4 m, and the video screen juts out past it, which makes up
+ * the lidar's 11.8 m. The flag is 9.7 x 4.0 m (10.8 x 4.15), its field 0.40 of
+ * the length and seven stripes deep; thirteen bars with dark gaps of a quarter
+ * of their pitch, four panes; fifty stars in nine rows of six and five that
+ * stand in front of the bars, 0.63 m apart, the rows 0.21 m.
+ * The field is at the reader's upper left on both sides: at the south end on
+ * the east (s2, s3, s4), at the north end on the west (s5, w2, w3).
+ * From s1 squared up: letters 0.38, 0.30 and 0.165 m tall, seals 0.95 m
+ * across, 3.53 m up; four louvred panels, a seam 2.65 m up. The screen ends
+ * level with the parapet (it stood 0.35 m over it).
+ * Estimated: the west flag's place along its wall (as on the east, mirrored),
+ * the door wall's divisions (n3, a wide view from close by), the video
+ * screen's depth (1.5 m: the lidar's length less the box).
  *
- * Night: the stripes and field are `neon-flag-red`, `neon-flag-white` and
- * `neon-flag-blue` (night photo r3: the flag glows red, white and blue on
- * a dark stainless box), the north screen is `neon-flag-white`, and the
- * entrance glazing is `entrance`, lit from inside at night (n3, n6). The
- * south screen and its seals face the square and are floodlit in r3, so
- * their south-facing surfaces carry `_FLOODLIGHT`.
+ * Night (r2, r3, s5, n3, n6): the flags glow red, white and blue, the video
+ * screen is lit, the south screen, its letters and seals are floodlit, the
+ * rest is dark, the door's glass too (n3, n6).
+ * Materials: the frame is bare brushed stainless steel that mirrors the
+ * lights beside it in s2, s4 and n3, so it is metal; so are the letters, which
+ * turn pink and green with the billboards (s1, s4). The louvres are the same
+ * steel but read matte, as shade and slat. The glass before the flags
+ * mirrors the square by day (s2; the architects: "by turns transparent and
+ * reflective"), so it is one sheet of `glass` with the bars in front.
+ * The low model draws the letters in the flag's white, to read from afar.
  *
  * Photos (Wikimedia Commons; all EVIDENCE):
- * - r1 "Recruiting station on Times Square.jpg", Ypsilon from Finland, CC0:
- *   the south screen at dusk, the rooftop box.
+ * - s1 "Times Square (2111649780).jpg", Phil Whitehouse, CC BY 2.0: the south
+ *   screen; the letters' and seals' trace.
+ *   https://commons.wikimedia.org/wiki/File:Times_Square_(2111649780).jpg
+ * - s2 "A Day In New York 17th May2021 (51187021082).jpg", The All-Nite
+ *   Images, CC BY-SA 2.0: the south screen whole, the flag's glass by day.
+ *   https://commons.wikimedia.org/wiki/File:A_Day_In_New_York_17th_May2021_(51187021082).jpg
+ * - s3 "General Daniel Hokanson, chief, National Guard Bureau, participates in
+ *   activities commemorating [...].jpg", jim.greenhill, CC BY 2.0, September
+ *   2023: the east flag square on.
+ *   https://commons.wikimedia.org/wiki/File:General_Daniel_Hokanson,_chief,_National_Guard_Bureau,_participates_in_activities_commemorating_the_22nd_anniversary_of_the_Sept._11th_attacks_in_September_11,_2023_-_47.jpg
+ * - s4 "Anti-ICE Times Square protest 2025-02-09 17.jpg", SWinxy, CC BY 4.0:
+ *   the south-east corner today.
+ *   https://commons.wikimedia.org/wiki/File:Anti-ICE_Times_Square_protest_2025-02-09_17.jpg
+ * - s5 "Blizzard of 2015- Bus Snow Prep (15756541733).jpg", Metropolitan
+ *   Transportation Authority, CC BY 2.0: the west flag at night.
+ *   https://commons.wikimedia.org/wiki/File:Blizzard_of_2015-_Bus_Snow_Prep_(15756541733).jpg
+ * - s6 "2024-06-17 10 13 52 View north from near the intersection of Broadway
+ *   and 43rd Street [...].jpg", Famartin, CC BY-SA 4.0: the east side by day.
+ *   https://commons.wikimedia.org/wiki/File:2024-06-17_10_13_52_View_north_from_near_the_intersection_of_Broadway_and_43rd_Street_in_Times_Square,_Manhattan,_New_York_City,_New_York.jpg
+ * - r1 "Recruiting station on Times Square.jpg", Ypsilon from Finland, CC0.
  *   https://commons.wikimedia.org/wiki/File:Recruiting_station_on_Times_Square.jpg
- * - r2 "US Armed Forces Recruiting Station Times Square (41284420372).jpg",
- *   Nan Palmero, CC BY 2.0: a long side square on, at night; the flag.
+ * - r2, r3 "US Armed Forces Recruiting Station Times Square (41284420372).jpg"
+ *   and "(41326363841).jpg", Nan Palmero, CC BY 2.0: at night.
  *   https://commons.wikimedia.org/wiki/File:US_Armed_Forces_Recruiting_Station_Times_Square_(41284420372).jpg
- * - r3 "US Armed Forces Recruiting Station Times Square (41326363841).jpg",
- *   Nan Palmero, CC BY 2.0: south-east at night.
  *   https://commons.wikimedia.org/wiki/File:US_Armed_Forces_Recruiting_Station_Times_Square_(41326363841).jpg
- * - r4 "U.S. Armed Forces Recruiting Station - Times Square.jpg",
- *   PumpkinSky, CC BY-SA 3.0: south-east by day.
- *   https://commons.wikimedia.org/wiki/File:U.S._Armed_Forces_Recruiting_Station_-_Times_Square.jpg
- * - r5 "Times Square US Army Recruiting Station (New York) (43427509240).jpg",
- *   VillageHero, CC BY-SA 2.0: south-east by day.
- *   https://commons.wikimedia.org/wiki/File:Times_Square_US_Army_Recruiting_Station_(New_York)_(43427509240).jpg
- * - r6 "Times Square, "Military Island" recruiting center after "small
- *   explosion" in March 2008.jpg", Matt Sanchez, CC BY-SA 3.0: the door.
- *   https://commons.wikimedia.org/wiki/File:Times_Square,_%22Military_Island%22_recruiting_center_after_%22small_explosion%22_in_March_2008.jpg
- * - n1 "2024-06-17 10 13 20 View north-northeast from the intersection of
- *   7th Avenue and 43rd Street ...jpg", Famartin, CC BY-SA 4.0: from the
- *   south, far.
- * - n2 "New York Us armed forces recruitment station.jpg", Aviation
- *   poseidon, CC BY-SA 4.0: the south screen and seals, close.
- * - n3 "Usforces.jpg", Andrevruas, CC BY-SA 3.0: the north end at night.
+ * - n3 "Usforces.jpg", Andrevruas, CC BY-SA 3.0: the north end at night, 2013.
+ *   https://commons.wikimedia.org/wiki/File:Usforces.jpg
  * - n4 "New York City am 20.4.2014 8.jpg", Christian Alexander Tietgen,
- *   CC BY 4.0: the south screen and its top.
- * - n6 "New York City (52766724129).jpg", Chad Davis, CC BY 2.0: the north
- *   end at night.
- * - n7 "New York City Times Square 01.jpg", Norbert Nagel, CC BY-SA 3.0:
- *   from the south.
- * - w2 "Neon American Flag (6279257769).jpg", Erik Drost, CC BY 2.0: the
- *   west face square on (the neon tubes, 2011).
- * - w3 "Times Sq Apr 2017 30.jpg", Epicgenius, CC BY-SA 4.0: the west face
- *   across 7th Avenue.
+ *   CC BY 4.0: the south screen, the plaque.
+ *   https://commons.wikimedia.org/wiki/File:New_York_City_am_20.4.2014_8.jpg
+ * - n6 "New York City (52766724129).jpg", Chad Davis, CC BY 2.0: the north end
+ *   at night, the video screen's side.
+ *   https://commons.wikimedia.org/wiki/File:New_York_City_(52766724129).jpg
+ * - w2 "Neon American Flag (6279257769).jpg", Erik Drost, CC BY 2.0: the west
+ *   side square on, 2011.
+ * - w3 "Times Sq Apr 2017 30.jpg", Epicgenius, CC BY-SA 4.0: the west side.
+ * Published: the design, "a glass and stainless steel box set on a traffic
+ * median", https://www.aro.net/u-s-armed-forces-recruiting-station/
  *
- * Doubts: the width (OSM 3.57 m against ~4.6 m from photos and lidar); the
- * lidar outline sits about 2 m south of OSM's and turns ~4 degrees more,
- * the model follows OSM. No licensed photo shows the roof; the plant box's
- * plan is from lidar only. The flag's content is sometimes video over the
- * stripes (r2); drawn as the flag.
+ * Doubts: no open photo shows the north end after 2013. The two outlines the
+ * taper rests on differ by half a metre at each corner. Masts and cameras on
+ * the roof are left out.
  */
-import { Part, writeGlb, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { Part, writeGlb, type V3, type MaterialSpec } from './mesh'
+import { finish } from './palette'
+import { Pen, strokes } from './lettering'
+import { box, face, on, wall, type Wall } from './nyc-two-times-square-signs'
+import type { Pt } from './outline-letters'
 
-const red = new Part(), white = new Part(), blue = new Part(), steel = new Part(), door = new Part(), gold = new Part()
+// The box's corners, counter-clockwise from the south-west.
+const SW: Pt = [-2.6, -8.3], SE: Pt = [2.7, -8.3], NE: Pt = [2.6, 2.1], NW: Pt = [-1.5, 2.1]
+const TOP = 5.55, FZ = 5.19, P = 0.317, BAR = 0.228, FLAG = 9.7, FIELD = 0.4 * FLAG
+const SCREEN = 0.25 // the louvre screen's depth
 
-/** An axis-aligned box. */
-function box(p: Part, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, bottom = true) {
-  const r = (z: number): V3[] => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]
-  p.loft([r(z0), r(z1)])
-  p.cap(r(z1), true)
-  if (bottom) p.cap(r(z0), false)
+/** Helvetica capitals by their centre-lines, 1 tall and `w` wide over all; `h` is half the stroke. */
+let coarse = false // half the segments a curve, in the low model and the smallest letters
+const seg = (n: number) => (coarse ? Math.ceil(n / 2) : n)
+const CAPS: Record<string, (p: Pen, w: number, h: number) => void> = {
+  U: (p, w, h) => p.moveTo([h, 1]).lineTo([h, 0.36]).cubicTo([h, h * 0.6], [w - h, h * 0.6], [w - h, 0.36], seg(6)).lineTo([w - h, 1]),
+  S: (p, w, h) => p.moveTo([w - h - 0.02, 0.7]).cubicTo([w - h, 1], [h, 1], [h + 0.02, 0.72], seg(5)).cubicTo([h, 0.46], [w - h, 0.58], [w - h, 0.28], seg(5)).cubicTo([w - h, 0], [h, -0.02], [h, 0.32], seg(5)),
+  A: (p, w, h) => { p.moveTo([h, 0]).lineTo([w / 2, 1 - h * 0.3]).lineTo([w - h, 0]); p.moveTo([w * 0.24, 0.33]).lineTo([w * 0.76, 0.33]) },
+  R: (p, w, h) => { p.moveTo([h, 0]).lineTo([h, 1 - h]).lineTo([w * 0.6, 1 - h]).cubicTo([w - h * 0.6, 1 - h], [w - h * 0.6, 0.48], [w * 0.6, 0.48], seg(4)).lineTo([h, 0.48]); p.moveTo([w * 0.55, 0.47]).cubicTo([w - h * 1.3, 0.47], [w - h * 1.3, 0.3], [w - h, 0], seg(3)) },
+  M: (p, w, h) => p.moveTo([h, 0]).lineTo([h, 1 - h * 0.5]).lineTo([w / 2, h * 0.9]).lineTo([w - h, 1 - h * 0.5]).lineTo([w - h, 0]),
+  E: (p, w, h) => { p.moveTo([w, 1 - h]).lineTo([h, 1 - h]).lineTo([h, h]).lineTo([w, h]); p.moveTo([h, 0.52]).lineTo([w * 0.94, 0.52]) },
+  D: (p, w, h) => p.moveTo([h, h]).lineTo([h, 1 - h]).lineTo([w * 0.45, 1 - h]).cubicTo([w - h * 0.7, 1 - h], [w - h * 0.7, h], [w * 0.45, h], seg(6)).lineTo([h, h]),
+  F: (p, w, h) => { p.moveTo([w, 1 - h]).lineTo([h, 1 - h]).lineTo([h, 0]); p.moveTo([h, 0.5]).lineTo([w * 0.92, 0.5]) },
+  O: (p, w, h) => p.moveTo([w - h, 0.5]).cubicTo([w - h, 1.1 - h], [h, 1.1 - h], [h, 0.5], seg(6)).cubicTo([h, h - 0.1], [w - h, h - 0.1], [w - h, 0.5], seg(6)),
+  C: (p, w, h) => p.moveTo([w - h, 0.68]).cubicTo([w * 0.86, 1.03], [h, 1.08], [h, 0.5], seg(6)).cubicTo([h, -0.08], [w * 0.86, -0.03], [w - h, 0.34], seg(6)),
+  G: (p, w, h) => p.moveTo([w - h, 0.7]).cubicTo([w * 0.84, 1.03], [h, 1.08], [h, 0.5], seg(6)).cubicTo([h, -0.08], [w - h, -0.04], [w - h, 0.44], seg(6)).lineTo([w * 0.55, 0.44]),
+  I: (p, w) => p.moveTo([w / 2, 0]).lineTo([w / 2, 1]),
+  T: (p, w, h) => { p.moveTo([0, 1 - h]).lineTo([w, 1 - h]); p.moveTo([w / 2, 1 - h]).lineTo([w / 2, 0]) },
+  N: (p, w, h) => p.moveTo([h, 0]).lineTo([h, 1 - h * 0.4]).lineTo([w - h, h * 0.4]).lineTo([w - h, 1]),
+  V: (p, w, h) => p.moveTo([h, 1]).lineTo([w / 2, h * 0.3]).lineTo([w - h, 1]),
+  Y: (p, w, h) => { p.moveTo([h, 1]).lineTo([w / 2, 0.42]).lineTo([w - h, 1]); p.moveTo([w / 2, 0.45]).lineTo([w / 2, 0]) },
+  '.': (p, w) => p.moveTo([w / 2, 0]).lineTo([w / 2, 0.17]),
 }
-/** A box with its four vertical edges chamfered by c, so they catch a highlight. */
-function bevelBox(p: Part, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, c: number) {
-  const r = (z: number): V3[] => [
-    [x0 + c, y0, z], [x1 - c, y0, z], [x1, y0 + c, z], [x1, y1 - c, z],
-    [x1 - c, y1, z], [x0 + c, y1, z], [x0, y1 - c, z], [x0, y0 + c, z],
-  ]
-  p.loft([r(z0), r(z1)])
-  p.cap(r(z1), true)
-}
-/** A flat polygon facing +x or -x (sx = +1/-1) at x, from (y, z) points listed counter-clockwise seen from +x. */
-function flatX(p: Part, x: number, sx: number, pts: [number, number][]) {
-  const ring = pts.map(([y, z]) => [x, y, z] as V3)
-  const r = sx > 0 ? ring : [...ring].reverse()
-  for (let i = 1; i < r.length - 1; i++) p.tri(r[0], r[i], r[i + 1])
-}
-/** A flat polygon facing -y or +y (sy) at y, from (x, z) points counter-clockwise seen from -y. */
-function flatY(p: Part, y: number, sy: number, pts: [number, number][]) {
-  const ring = pts.map(([x, z]) => [x, y, z] as V3)
-  const r = sy < 0 ? ring : [...ring].reverse()
-  for (let i = 1; i < r.length - 1; i++) p.tri(r[0], r[i], r[i + 1])
-}
-
-// ------------------------------------------------------------ body
-const W = 2.3 // half-width, flag cabinets included
-const LY = 5.86 // half-length (OSM)
-const TOP = 5.45 // parapet
-bevelBox(steel, -W, -LY, 0, W, LY, TOP, 0.12)
-// cornice band, a little proud of the walls
-bevelBox(steel, -W - 0.06, -LY - 0.06, TOP - 0.32, W + 0.06, LY + 0.06, TOP, 0.14)
-// rooftop louvred plant box over the south half (lidar)
-bevelBox(steel, -0.85, -4.9, TOP - 0.1, 0.95, -1.4, 7.1, 0.12)
-
-// ------------------------------------------------------------ the flags
-const FY0 = -5.4, FY1 = 5.4 // flag ends (south, north)
-const FZ0 = 1.0, FZ1 = 5.15
-const PITCH = (FZ1 - FZ0) / 13
-const BAR = PITCH * 0.84 // a thin dark-ish gap between the tubes
-const CW = 0.41 * (FY1 - FY0) // the blue field's length
-const PROUD = 0.12
-for (const sx of [1, -1]) {
-  const bx = (p: Part, y0: number, z0: number, y1: number, z1: number, d = PROUD) => {
-    const xa = sx * W, xo = sx * (W + d)
-    box(p, Math.min(xa, xo), y0, z0, Math.max(xa, xo), y1, z1)
-  }
-  // the field sits at the viewer's upper left on both sides: the south end
-  // on the east face, the north end on the west face (w2, w3 from 7th Ave)
-  const [c0, c1] = sx > 0 ? [FY0, FY0 + CW] : [FY1 - CW, FY1]
-  const [s0, s1] = sx > 0 ? [FY0 + CW, FY1] : [FY0, FY1 - CW]
-  for (let i = 0; i < 13; i++) {
-    const zt = FZ1 - i * PITCH - (PITCH - BAR) / 2, zb = zt - BAR
-    const stripe = i % 2 === 0 ? red : white
-    if (i < 7) {
-      bx(blue, c0, zb, c1, zt)
-      bx(stripe, s0, zb, s1, zt)
-    } else bx(stripe, FY0, zb, FY1, zt)
-  }
-  // 50 stars on the field, in nine rows of six and five
-  const ch = 7 * PITCH, cw = CW
-  const R = 0.12, r = R * 0.42, xs = sx * (W + PROUD + 0.012)
-  for (let row = 0; row < 9; row++) {
-    const z = FZ1 - ((row + 1) * ch) / 10
-    const n = row % 2 === 0 ? 6 : 5
-    for (let j = 0; j < n; j++) {
-      const y = c0 + ((row % 2 === 0 ? 2 * j + 1 : 2 * j + 2) * cw) / 12
-      const pts: [number, number][] = []
-      for (let k = 0; k < 10; k++) {
-        const a = Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 === 0 ? R : r
-        pts.push([y + Math.cos(a) * rr, z + Math.sin(a) * rr])
-      }
-      // a fan from the centre, so the concave star triangulates cleanly
-      for (let k = 0; k < 10; k++) flatX(white, xs, sx, [[y, z], pts[k], pts[(k + 1) % 10]])
-    }
-  }
-  // stainless frame: rails top and bottom, mullions between four panels, end posts
-  const FD = PROUD + 0.06
-  bx(steel, FY0 - 0.12, FZ1, FY1 + 0.12, FZ1 + 0.1, FD)
-  bx(steel, FY0 - 0.12, FZ0 - 0.1, FY1 + 0.12, FZ0, FD)
-  for (let k = 0; k <= 4; k++) {
-    const y = FY0 + (k * (FY1 - FY0)) / 4
-    bx(steel, y - 0.06, FZ0 - 0.1, y + 0.06, FZ1 + 0.1, FD)
-  }
-}
-
-// ------------------------------------------------------------ south screen
-{
-  const y = -LY - 0.08
-  // the louvre screen as four panels, standing a little proud and above the parapet
-  box(steel, -W - 0.04, y, 0, W + 0.04, -LY, TOP + 0.35)
-  for (let k = 1; k < 4; k++) {
-    const x = -W + (k * 2 * W) / 4
-    box(steel, x - 0.04, y - 0.05, 0.15, x + 0.04, y, TOP + 0.3)
-  }
-  // the four seals: gold discs
-  const R = 0.39, zc = 3.55, ys = y - 0.1
-  for (let s = 0; s < 4; s++) {
-    const xc = (s - 1.5) * 0.98
-    const ring: V3[] = []
-    for (let k = 0; k < 16; k++) {
-      const a = (k / 16) * 2 * Math.PI
-      ring.push([xc + R * Math.cos(a), ys, zc + R * Math.sin(a)])
-    }
-    // face (toward -y) and a short rim back to the screen
-    for (let k = 1; k < 15; k++) gold.tri(ring[0], ring[k], ring[k + 1])
-    const back = ring.map(([x, , z]) => [x, y, z] as V3)
-    for (let k = 0; k < 16; k++) {
-      const l = (k + 1) % 16
-      gold.quad(back[k], back[l], ring[l], ring[k])
-    }
-  }
-}
-
-// ------------------------------------------------------------ north end
-{
-  const y = LY + 0.04
-  // the glazed door and window, set in a stainless frame
-  flatY(door, y, 1, [[-W + 0.25, 0.1], [W - 0.25, 0.1], [W - 0.25, 2.6], [-W + 0.25, 2.6]])
-  box(steel, -W, LY, 2.6, W, LY + 0.1, 2.75)
-  box(steel, -0.05, LY, 0.1, 0.05, LY + 0.1, 2.6)
-  // the video screen above
-  box(white, -W + 0.2, LY, 2.85, W - 0.2, LY + 0.14, 5.05)
-}
-
-const parts = [
-  { part: red, material: finish('neon-flag-red', 0xd9473f) },
-  { part: white, material: finish('neon-flag-white', 0xf1ede6) },
-  { part: blue, material: finish('neon-flag-blue', 0x4a68c4) },
-  // the south screen and its seals are floodlit at night (r3); the rest of the box is dark
-  { part: steel, material: { ...finish('stainless', 0xb4b8bb), floodlight: (p: V3, n: V3) => (n[1] < -0.5 && p[1] < -LY + 0.01 ? 0.6 : 0) } },
-  { part: door, material: PALETTE.entrance },
-  { part: gold, material: { ...finish('seal-gold', 0xc9a65c), floodlight: (_p: V3, n: V3) => (n[1] < -0.5 ? 0.7 : 0) } },
+/** Each line: letters, their left and right edges in s1 (300 to the metre, the screen's edge at 30), base and height in metres. */
+type Line = { text: string; x: number[]; z: number; cap: number }
+const NAME: Line[] = [
+  { text: 'U.S.ARMEDFORCES', z: 4.63, cap: 0.38, x: [83, 163, 180, 200, 210, 298, 302, 322, 357, 470, 487, 580, 598, 706, 730, 810, 830, 926, 965, 1035, 1048, 1160, 1172, 1262, 1270, 1370, 1382, 1455, 1463, 1550] },
+  { text: 'RECRUITINGSTATION', z: 4.17, cap: 0.3, x: [155, 227, 243, 305, 312, 393, 410, 482, 500, 573, 596, 612, 625, 690, 712, 728, 748, 823, 838, 922, 963, 1035, 1045, 1110, 1112, 1195, 1190, 1255, 1270, 1286, 1307, 1392, 1403, 1475] },
 ]
-const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
-if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
-let top = 0
-for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) top = Math.max(top, part.pos[i])
-const glb = writeGlb('Times Square Recruiting Station', parts, {
-  license: 'CC0-1.0', bearing: 22.7, elevation: 0, height: top,
-  frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-  replaces: ['way/258646144'],
-})
-if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/nyc-times-square-recruiting-station.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${top.toFixed(1)} m`)
+const ARMS: Line = { text: 'ARMYNAVYAIRFORCEMARINES', z: 2.76, cap: 0.165, x: [162, 205, 217, 250, 261, 303, 318, 360, 428, 465, 487, 528, 538, 580, 595, 635, 735, 780, 788, 797, 805, 840, 882, 910, 919, 962, 972, 1005, 1015, 1056, 1080, 1113, 1192, 1238, 1246, 1290, 1302, 1336, 1344, 1353, 1363, 1398, 1406, 1436, 1443, 1478] }
+
+/** A flat five-pointed star, point up, in four triangles. */
+function star(p: Part, w: Wall, s: number, z: number, d: number, R: number) {
+  const n: V3 = [w.u[1], -w.u[0], 0], q = (k: number, r: number) => { const a = Math.PI / 2 + (k * Math.PI) / 5; return on(w, s + r * Math.cos(a), z + r * Math.sin(a), d) }, r = R * 0.382
+  face(p, [q(2, R), q(8, R), q(5, r)], n)
+  for (const k of [0, 4, 6]) face(p, [q(k, R), q(k - 1, r), q(k + 1, r)], n)
+}
+const dist = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1])
+
+function build(det: boolean) {
+  const red = new Part(), white = new Part(), blue = new Part(), steel = new Part(), louvre = new Part(), shade = new Part(), glass = new Part(), gold = new Part(), navy = new Part(), pale = new Part(), crimson = new Part()
+  const flat = (p: Part, w: Wall, s0: number, s1: number, z0: number, z1: number, d: number) => face(p, [on(w, s0, z0, d), on(w, s1, z0, d), on(w, s1, z1, d), on(w, s0, z1, d)], [w.u[1], -w.u[0], 0])
+  const up: V3 = [0, 0, 1], v = (q: Pt, z: number): V3 => [q[0], q[1], z]
+
+  // ---------------------------------------------------------- the two flag walls
+  for (const east of [true, false]) {
+    const [a, b] = east ? [SE, NE] : [NW, SW], w = wall(a, b), L = dist(a, b)
+    const f0 = east ? 0.54 : L - 0.54 - FLAG, f1 = f0 + FLAG, bottom = FZ - 12 * P - BAR
+    box(steel, w, 0, L, 0, bottom - 0.08, 0, 0.06, 'bu')
+    box(steel, w, 0, L, FZ + 0.08, TOP, -0.3, 0.1, 'bu')
+    face(steel, [on(w, 0, FZ + 0.08, 0), on(w, L, FZ + 0.08, 0), on(w, L, FZ + 0.08, 0.1), on(w, 0, FZ + 0.08, 0.1)], [0, 0, -1])
+    box(steel, w, 0, f0 - 0.05, bottom - 0.08, FZ + 0.08, 0, 0.06, 'btu')
+    box(steel, w, f1 + 0.05, L, bottom - 0.08, FZ + 0.08, 0, 0.06, 'btu')
+    flat(glass, w, f0 - 0.05, f1 + 0.05, bottom - 0.08, FZ + 0.08, 0)
+    for (let k = 1; k < 4; k++) box(steel, w, f0 + (k * FLAG) / 4 - 0.04, f0 + (k * FLAG) / 4 + 0.04, bottom - 0.08, FZ + 0.08, 0, 0.08, 'btu')
+    for (let i = 0; i < 13; i++) {
+      const z1 = FZ - i * P, z0 = z1 - BAR, bar = i % 2 ? white : red
+      if (i < 7) { flat(blue, w, f0, f0 + FIELD, z0, z1, 0.03); flat(bar, w, f0 + FIELD, f1, z0, z1, 0.03) } else flat(bar, w, f0, f1, z0, z1, 0.03)
+    }
+    for (let r = 0; r < 9; r++) for (let j = 0; j < 6 - (r % 2); j++) star(white, w, f0 + 0.356 + (r % 2) * 0.3135 + j * 0.627, FZ - 0.196 - r * 0.208, 0.05, det ? 0.12 : 0.13)
+  }
+
+  // ---------------------------------------------------------- the roof behind its parapet, and the plant box
+  const inset = 0.3, RZ = TOP - 0.5
+  const i0: Pt[] = [[SW[0] + inset, SW[1]], [SE[0] - inset, SE[1]], [NE[0] - inset, NE[1]], [NW[0] + inset, NW[1]]]
+  face(louvre, i0.map((q) => v(q, RZ)), up)
+  face(steel, [v(i0[1], RZ), v(i0[2], RZ), v(i0[2], TOP), v(i0[1], TOP)], [-1, 0, 0])
+  face(steel, [v(i0[3], RZ), v(i0[0], RZ), v(i0[0], TOP), v(i0[3], TOP)], [1, 0, 0])
+  const plant = wall([-0.8, -6.2], [1.2, -6.2])
+  box(louvre, plant, 0, 2, RZ, 7.15, -3.3, 0, 'u')
+
+  // ---------------------------------------------------------- the south screen
+  const S = wall([SW[0], SW[1] - SCREEN], [SE[0], SE[1] - SCREEN]), LS = dist(SW, SE), ST = TOP + 0.05
+  box(steel, S, 0, LS, 0, ST, -SCREEN - 0.06, 0, 'bfu')
+  face(steel, [on(S, 0, TOP - 0.5, -SCREEN - 0.06), on(S, LS, TOP - 0.5, -SCREEN - 0.06), on(S, LS, ST, -SCREEN - 0.06), on(S, 0, ST, -SCREEN - 0.06)], [0, 1, 0])
+  if (det) {
+    flat(shade, S, 0, LS, 0, ST, 0)
+    const n = 26, p = (ST - 0.1) / n
+    for (let i = 0; i < n; i++) flat(louvre, S, 0.03, LS - 0.03, 0.08 + i * p, 0.08 + (i + 0.62) * p, 0.02)
+  } else flat(louvre, S, 0, LS, 0, ST, 0)
+  // seams between the four panels and across them, where s1 has them
+  const px = (x: number) => ((x - 30) / 1560) * LS
+  for (const x of [482, 824, 1160]) box(det ? steel : shade, S, px(x) - 0.025, px(x) + 0.025, 0, ST, 0, 0.05, 'btu')
+  if (det) box(steel, S, 0, LS, 2.63, 2.67, 0, 0.04, 'blr')
+  for (const line of det ? [...NAME, ARMS] : NAME) [...line.text].forEach((ch, i) => {
+    const [x0, x1] = [px(line.x[2 * i]), px(line.x[2 * i + 1])], pen = new Pen(), sw = det ? 0.175 : 0.2
+    coarse = !det || line === ARMS
+    CAPS[ch](pen, (x1 - x0) / line.cap, sw / 2)
+    strokes(det ? steel : white, pen.paths, { width: sw, depth: line === ARMS ? 0.04 : 0.07, flat: !det || line === ARMS, place: (a, b, d) => on(S, x0 + a * line.cap, line.z + b * line.cap, 0.06 + d) })
+  })
+  if (det) for (const x of [393, 683, 1152, 1501]) star(steel, S, px(x), ARMS.z + 0.08, 0.1, 0.05)
+
+  // ---------------------------------------------------------- the four seals
+  const SZ = 3.53, sides = det ? 24 : 12
+  const disc = (p: Part, x: number, r: number, d: number) => face(p, Array.from({ length: sides }, (_, k) => { const a = (k / sides) * 2 * Math.PI; return on(S, x + r * Math.cos(a), SZ + r * Math.sin(a), d) }), [0, -1, 0])
+  const poly = (p: Part, x: number, d: number, pts: Pt[]) => face(p, pts.map(([a, b]) => on(S, x + a * 0.475, SZ + b * 0.475, d)), [0, -1, 0])
+  const [sBlue, sWhite, sRed] = det ? [navy, pale, crimson] : [blue, white, red]
+  const wings = (p: Part, x: number, y: number, k: number, d: number) => { for (const m of [1, -1]) poly(p, x, d, [[0, y], [m * 0.2 * k, y + 0.1 * k], [m * 0.42 * k, y + 0.2 * k], [m * 0.3 * k, y - 0.06 * k], [0, y - 0.2 * k]]) }
+  for (const [i, [ring, field]] of ([[gold, sWhite], [sBlue, sWhite], [sWhite, sBlue], [sBlue, sRed]] as [Part, Part][]).entries()) {
+    const x = px([306, 655, 1001, 1338][i])
+    // rim: the edge of the disc, back to the louvres
+    for (let k = 0; k < sides; k++) {
+      const a = (k / sides) * 2 * Math.PI, b = ((k + 1) / sides) * 2 * Math.PI, q = (t: number, d: number) => on(S, x + 0.475 * Math.cos(t), SZ + 0.475 * Math.sin(t), d)
+      face(gold, [q(a, 0), q(b, 0), q(b, 0.1), q(a, 0.1)], [Math.cos(a + 0.1), 0, Math.sin(a + 0.1)])
+    }
+    disc(gold, x, 0.475, 0.1)
+    if (ring !== gold) disc(ring, x, 0.44, 0.11)
+    disc(field, x, 0.32, 0.12)
+    if (!det) continue
+    if (i === 0) { // the Army's: a cuirass between flags, a cannon and a mortar at its foot
+      poly(navy, x, 0.13, [[-0.5, 0.3], [-0.22, 0.12], [-0.3, -0.1], [-0.52, 0.02]]); poly(navy, x, 0.13, [[0.5, 0.3], [0.22, 0.12], [0.3, -0.1], [0.52, 0.02]])
+      poly(gold, x, 0.14, [[-0.18, 0.08], [0.18, 0.08], [0.13, -0.38], [-0.13, -0.38]]); poly(gold, x, 0.14, [[-0.5, -0.22], [-0.1, 0.02], [-0.1, -0.12], [-0.44, -0.32]]); poly(gold, x, 0.14, [[0.5, -0.22], [0.1, 0.02], [0.1, -0.12], [0.44, -0.32]])
+      poly(crimson, x, 0.14, [[-0.08, 0.3], [0.08, 0.3], [0.05, 0.46], [-0.05, 0.46]])
+    } else if (i === 1) { // the Navy's: an eagle on an anchor before a ship
+      poly(navy, x, 0.13, [[-0.08, 0.5], [0.08, 0.5], [0.12, 0.1], [-0.12, 0.1]]); wings(gold, x, -0.08, 1.25, 0.14); poly(gold, x, 0.14, [[-0.1, -0.05], [0.1, -0.05], [0.06, -0.45], [-0.06, -0.45]])
+    } else if (i === 2) { // the Air Force's: a shield under an eagle
+      poly(pale, x, 0.13, [[-0.24, 0.02], [0.24, 0.02], [0.22, -0.3], [0, -0.52], [-0.22, -0.3]]); wings(gold, x, 0.3, 0.85, 0.14); poly(gold, x, 0.14, [[-0.1, -0.12], [0, -0.02], [0.1, -0.12], [0, -0.34]])
+    } else { // the Marines': eagle, globe and anchor
+      poly(gold, x, 0.13, [[-0.44, -0.2], [0.28, 0.3], [0.36, 0.2], [-0.34, -0.34]])
+      poly(pale, x, 0.14, Array.from({ length: 12 }, (_, k): Pt => [0.02 + 0.24 * Math.cos((k * Math.PI) / 6), -0.12 + 0.24 * Math.sin((k * Math.PI) / 6)])); wings(gold, x, 0.3, 0.9, 0.14)
+    }
+  }
+  if (det) { box(gold, S, 0.42, 1.2, 0.9, 1.57, 0, 0.06, 'b'); flat(shade, S, 0.46, 1.16, 0.94, 1.53, 0.065) } // the Medal of Honor plaque
+
+  // ---------------------------------------------------------- the north end: the door, and the video screen over it
+  const N = wall(NE, NW), LN = dist(NE, NW), B0 = 2.45, DEEP = 1.5
+  flat(steel, N, 0, LN, 0, B0, 0)
+  if (det) {
+    flat(glass, N, 0.45, 2.55, 1.65, 2.3, 0.02)
+    flat(pale, N, 0.45, 2.55, 0.12, 1.65, 0.02) // the poster's board behind the pane
+    flat(glass, N, 2.85, 3.45, 0.3, 2.1, 0.02)
+    for (const [a, b, c, d] of [[0.37, 0.45, 0.12, 2.38], [2.55, 2.66, 0.05, 2.38], [3.62, 3.7, 0.05, 2.38], [0.45, 2.55, 2.3, 2.38], [0.45, 2.55, 0.05, 0.12], [0.45, 2.55, 1.62, 1.68], [2.66, 3.62, 2.28, 2.38]]) box(steel, N, a, b, c, d, 0, 0.07, 'b')
+    box(steel, N, 2.95, 3, 0.95, 1.2, 0.02, 0.1, 'b')
+  } else for (const [a, b] of [[0.45, 2.55], [2.75, 3.55]]) flat(glass, N, a, b, 0.1, 2.3, 0.02)
+  box(steel, N, -0.1, LN + 0.1, B0, TOP + 0.05, 0, DEEP, 'f')
+  flat(det ? shade : glass, N, -0.1, LN + 0.1, B0, TOP + 0.05, DEEP)
+  flat(white, N, 0.25, LN - 0.25, B0 + 0.45, TOP - 0.2, DEEP + 0.02)
+  if (det) for (const [a, b, c, d] of [[-0.1, 0, B0, TOP + 0.05], [LN, LN + 0.1, B0, TOP + 0.05], [0, LN, B0, B0 + 0.08], [0, LN, TOP - 0.03, TOP + 0.05]]) box(steel, N, a, b, c, d, DEEP, DEEP + 0.06, 'b')
+  return { red, white, blue, steel, louvre, shade, glass, gold, navy, pale, crimson }
+}
+
+/** Move all of `from` into `to`. */
+const merge = (to: Part, from: Part) => { for (const k of ['pos', 'nrm', 'uv'] as const) to[k] = to[k].concat(from[k]); from.pos = [] }
+const south = (k: number) => (p: V3, n: V3) => (n[1] < -0.5 && p[1] < SW[1] - SCREEN + 0.01 ? k : 0)
+for (const det of [false, true]) {
+  const m = build(det)
+  if (!det) { merge(m.louvre, m.steel); merge(m.glass, m.shade) }
+  const parts: Array<{ part: Part; material: MaterialSpec }> = [
+    { part: m.red, material: finish('neon-flag-red', 0xd9473f) },
+    { part: m.white, material: finish('neon-flag-white', 0xf1ede6) },
+    { part: m.blue, material: finish('neon-flag-blue', 0x3f5fc6) },
+    { part: m.steel, material: { ...finish('stainless', 0xbfc1c3, 0.38, 1), floodlight: south(0.9) } },
+    { part: m.louvre, material: { ...finish('louvres', det ? 0x7c8184 : 0x8d9295), floodlight: south(0.45) } },
+    { part: m.shade, material: { ...finish('louvre-shade', 0x42484d), floodlight: south(0.35) } },
+    { part: m.glass, material: finish('glass-flag', 0x46505a, 0.2) },
+    { part: m.gold, material: { ...finish('seal-gold', 0xc9a65c), floodlight: south(0.7) } },
+    { part: m.navy, material: { ...finish('seal-blue', 0x3d5a94), floodlight: south(0.7) } },
+    { part: m.pale, material: { ...finish('seal-pale', 0xdde6ea), floodlight: south(0.7) } },
+    { part: m.crimson, material: { ...finish('seal-red', 0xc8464a), floodlight: south(0.7) } },
+  ].filter((x) => x.part.triangles)
+  const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
+  let top = 0
+  for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) top = Math.max(top, part.pos[i])
+  const glb = writeGlb('Times Square Recruiting Station', parts, {
+    license: 'CC0-1.0', bearing: 22.7, elevation: 0, height: top,
+    frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground', replaces: ['way/258646144'],
+  })
+  const name = `nyc-times-square-recruiting-station${det ? '.detail' : ''}`
+  console.log(`${name}: ${triangles} triangles, ${glb.length} bytes, ${top.toFixed(1)} m; ${parts.map((x) => `${x.material.name} ${x.part.triangles}`).join(', ')}`)
+  if (triangles > (det ? 40000 : 5000) || glb.length > (det ? 1_500_000 : 250_000)) throw new Error('budget exceeded')
+  await Bun.write(new URL(`../models/${name}.glb`, import.meta.url).pathname, glb)
+}

@@ -23,6 +23,12 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "references": [
@@ -67,8 +73,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:NYC_-_1600_Broadway_On_the_Square_%E2%80%93_m%5Em%27s_-_West_48th_Street_%E2%80%93_West_49th_Street_-_panoramio.jpg",
       "author": "giggel",
       "license": "CC BY 3.0"
+    },
+    {
+      "title": "M&M World (51495254440).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M%26M_World_(51495254440).jpg",
+      "author": "ajay_suresh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "M&M Watches Times Square (51965672159).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M%26M_Watches_Times_Square_(51965672159).jpg",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "M&M Store (36399297051).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:M%26M_Store_(36399297051).jpg",
+      "author": "William Warby",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Broadway looking north from 48th Street Manhattan.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_looking_north_from_48th_Street_Manhattan.jpeg",
+      "author": "Dough4872",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-06-17 10 18 23 View north-northeast from near the intersection of 7th Avenue, Broadway and 45th Street in Times Square, Manhattan, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-17_10_18_23_View_north-northeast_from_near_the_intersection_of_7th_Avenue,_Broadway_and_45th_Street_in_Times_Square,_Manhattan,_New_York_City,_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-1600-broadway-signs.glb",
+  "detail": "models/nyc-1600-broadway-signs.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-1600-broadway-signs.ts"
 }

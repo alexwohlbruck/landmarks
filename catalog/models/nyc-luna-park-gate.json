@@ -22,6 +22,23 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Zamperla",
+      "kind": "organization",
+      "role": "builder of Luna Park, published the gate's design and installed it with Paul Signs (2010)",
+      "url": "https://en.wikipedia.org/wiki/Zamperla"
+    },
+    {
+      "name": "Paul Signs",
+      "kind": "organization",
+      "role": "installer of the gate's pinwheels and crescents, with Zamperla (2010)"
     }
   ],
   "references": [
@@ -42,8 +59,34 @@
       "url": "https://www.flickr.com/photos/30624156@N00/6920230386",
       "author": "Loozrboy",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "06 18 2022 Mermaid Parade pink Luna Park",
+      "url": "https://commons.wikimedia.org/wiki/File:06_18_2022_Mermaid_Parade_pink_Luna_Park.jpg",
+      "author": "wil540",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island May 2026 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_May_2026_05.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "LUNA PARK - CONEY ISLAND, BROOKLYN, NY August 6, 2010",
+      "url": "https://www.flickr.com/photos/ronc-photography/6513133855/",
+      "author": "ronc-photography",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Luna Park Coney Island's Pinwheel & Moon Gate Takes Shape!",
+      "url": "https://amusingthezillion.com/2010/05/23/luna-park-coney-islands-pinwheel-moon-gate-takes-shape/",
+      "author": "Tricia Vita",
+      "license": "facts only"
     }
   ],
   "file": "models/nyc-luna-park-gate.glb",
-  "source": "generators/nyc-luna-park-gate.ts"
+  "source": "generators/nyc-luna-park-gate.ts",
+  "detail": "models/nyc-luna-park-gate.detail.glb",
+  "detailZoom": 16
 }

@@ -1,364 +1,495 @@
 /**
- * One Times Square (the Times Tower, 1904; Cyrus L. W. Eidlitz; reclad
- * 1966, screens since the 1990s, renovated 2022-25), 1475 Broadway, between
- * Broadway and Seventh Avenue at 42nd-43rd Street. Procedural, CC0-1.0.
- *   bun generators/nyc-one-times-square.ts
+ * One Times Square (the Times Tower, 1904, Cyrus L. W. Eidlitz), 1475
+ * Broadway, as it stands since its rebuilding of 2022-25 (S9 Architecture,
+ * SLCE Architects): the 1904 steel frame stripped and reclad in glass and
+ * black metal. Procedural, CC0-1.0.
+ *   bun generators/nyc-one-times-square.ts   (writes the low and the detail GLB)
  *
- * What makes it itself, from the photos: the narrow wedge tower closing
- * Times Square to the south; the stack of LED screens down its north face,
- * set forward of the wall on cabinets and wider than the 6.7 m face; a
- * second stack on the taller southern tower's north face above the lower
- * block's roof; the top screen standing on the roof with the year numerals
- * on top; the New Year's Eve ball resting on its mast just above the
- * numerals, the mast running on another 20 m; and the "zipper" news ticker
- * wrapping the base above the shopfronts.
+ * What makes it itself today: the wedge at the foot of Times Square; two
+ * screens stacked down its 43rd Street front and one along Broadway; the
+ * Times Square Skywalk, a loop of deck cantilevered over the screens on a
+ * truss, with an open middle; the glass lift shaft up the Broadway side; the
+ * roof raised to hold the top screen, the year's numerals and the ball on
+ * its mast.
  *
- * Map frame: x east, y north, z up, metres, turned by the placement's
- * bearing 29.5 (the Manhattan grid; OSM's 42nd Street face is at 119.5).
- * Model +y runs up the wedge toward 43rd Street. Origin: the centroid of
- * OSM way/266170825 (-73.9865372, 40.7561966). y = 0 is the street at the
- * 43rd Street (north) end, the lowest ground in the lidar (1.3 m above the
- * box's ground_min; the 42nd Street end is 0.7 m higher).
+ * WHAT THE NEWEST OPEN PHOTOS SHOW
+ * - 1 December 2026 (j43): the front stack, the glazed storeys above it, the
+ *   roof screen, and "one times square" in white on the Skywalk's band.
+ * - 18 May 2026 (o1), 30 April 2026 (a12, a19): the Broadway side and the
+ *   front, the lift shaft, canopy, ticker, terrace storeys, roof screen,
+ *   mast. The whole modelled state rests on these.
+ * - 9 April 2026 (c1): the ball and the numerals "2026" close up.
+ * Resting on older ones:
+ * - 3 January 2026 (v64, v125, v129): the wordmark's letterforms, the truss,
+ *   the sign company's plate, Seventh Avenue up to about the fifth storey.
+ * - November and July 2025 (s1, g1): the roof deck, the ring railing round
+ *   the mast, the blank metal of the raised flank. The mast carried a golf
+ *   ball in July; the new ball went up on 24 November 2025.
+ * NO OPEN PHOTO since the works shows 42nd Street, or Seventh Avenue above
+ * the fifth storey but for a reflection in 3 Times Square (o1). Both are
+ * drawn with the bays of the sides that are seen: estimated.
+ * The owner's page (onetimessquare.com, December 2026) says the numerals are
+ * now "2027" in gold cabinets; no open photo shows them, so "2026" stays.
  *
- * OSM (ODbL), fetched with tools/osm.py buildings:
- * - way/266170825, building=commercial "One Times Square": the outline,
- *   S (1.38,-21.18) SW (-15.2,-11.8) W (-4.97,4.47) N (6.49,24.7)
- *   NE (12.29,21.42) E (6.53,-0.87), metres east/north of the anchor;
- * - way/109285744 building:part height 110.6 (the southern tower) and
- *   way/109285746 building:part height 80 (the northern block), split on W-E;
- * - way/266774911 building:part "Times Square Ball", 110.6-133.6 m.
- * All four are replaced. The NYPD substation (way/258646143, 258646148)
- * and the canopy way/1117680745 east of the building stand apart and stay.
+ * Lettering: STYLE.md letters only famous signs. The exception asked for in
+ * the sign sweep of December 2026: the building's name on the Skywalk's
+ * band, the numerals, and the plate of NEW TRADITION, who run the screens
+ * (up in January and May 2026). The band is itself a screen: it read "TIMES
+ * SQUARE SKYWALK" on violet in May, and the building's name in January and
+ * December. The other screens, the ticker and the canopy carry passing
+ * adverts and are single colours, as on the square's other sign models.
  *
- * Lidar (measured): USGS NY_NewYorkCity, 2017 flight, 0.5 m grid
- * (tools/lidar.py grid ... 35 --res 0.5, read with lidar_frame.py at
- * bearing 29.5). Heights above the 43rd Street kerb:
- * - northern block roof 69.7 (71.0 above ground_min) where OSM says 80;
- * - southern tower parapet 104.3 (105.6; OSM 110.6 and Wikipedia's 363 ft
- *   (111 m) include the sign frames on top); a sunk deck ~100 in the middle;
- * - a 3 m deep structure across the tower roof at y -5..-8, 117-122,
- *   to 123.8 at its middle: the top screen and the numerals above it;
- * - the mast at (0.5, -9.5) to 147.2, the ball (2017) to 128.6;
- * - frames on the tower's north face to ~88 above the lower roof.
- * The flight predates the 2022-25 renovation: heights may have moved a
- * little at the top; photos from 2024-26 (s2, c1) show the same order of
- * screen, numerals, ball and mast.
+ * Map frame: x east, y north, z up, metres, turned by bearing 29.5. Origin:
+ * the centroid of OSM way/266170825; y = 0 is the 43rd Street kerb, the
+ * lowest ground in the lidar.
+ * OSM (ODbL): the outline of way/266170825, the parts way/109285744 and
+ * 109285746 and the ball way/266774911, all replaced. So is way/1117680745,
+ * a roof mapped in 2022 over the Broadway pavement beside the block: o1 shows
+ * the ground there open, and the new canopy covers part of it. The police
+ * station stands apart and stays.
  *
- * Published: the ball 12 ft (3.7 m) across (Wikipedia "Times Square
- * Ball"); 25 storeys (Wikipedia "One Times Square"), so ~4.1 m a storey.
+ * MEASURED, by a joint fit of five cameras (o1, a19, a12, v64, j43; 3 to 9 px
+ * rms on images 3840 px wide) tied to OSM's plan. The heights share one scale,
+ * good to about 2 m at the roof. Old values, from the 2014 lidar of the old
+ * building, in brackets:
+ * - the tall screen 10.9-63.3 m, 11.9 m wide (15-68.8, 10.8); the upper one
+ *   65.7-77.2 m (74.6-88); the Broadway one 14.8-63.7 m, 12.3 m wide (none);
+ * - the ticker 12.5-13.8 m (12.6-14.2); the canopy 7.2-8.3 m, 5.8 m out;
+ * - storeys of 4.2 m from 16.5 m up; the northern block to 77 m (69.7);
+ * - the Skywalk's deck 85.2 m, its glass 2.7 m high, its end 4 m past the
+ *   wall; its opening from y = 5 (estimated) to 25;
+ * - the terrace storeys' parapet 98.6 m; the roof 117 m (104.3);
+ * - the roof screen 100.4-117 m, 19.9 m wide, across the front of the raised
+ *   roof (105-121 and 13 m wide, standing free);
+ * - the mast's top 160.5 m (147.2). The fit alone says 163.8 +- 2; the
+ *   published 139 ft mast on a 117 m roof says 159.4. The mast moved up with
+ *   the roof: with its old top the photos miss by 148 px;
+ * - the ball's centre 134.9 m (126.8), about 16 m over the roof in g1, s1 and
+ *   o1. It is lowered several times a day (Wikipedia), and a12 shows the mast
+ *   without it.
+ * Published: the ball 12.5 ft across, 5,280 round crystals; the mast 139 ft;
+ * the numerals 7 ft high (onetimessquare.com); a 55 ft cantilever and glass
+ * lifts outside (ENR).
+ * Estimated: the lift head's and terrace's depth, the ledges on the shaft,
+ * the truss's bays, cabinet depths, the louvres' extent.
  *
- * Estimated: the screen layout follows the renovated stack as n3 (2025)
- * shows it from Duffy Square, scaled on the lidar roof heights: one tall
- * screen on the lower block's north face (15-69 m), a square screen on
- * the tower's north face (75-88), the tower's glazed top floors (92-103),
- * the roof screen (105-121, 13 m wide, wider than the shaft as in n3 and
- * s2), the numerals (121-124) and the ball. Widths (10.8-13 m against the
- * 6.7 m face) from the screens' proportions in n3, p1 and s2. Side screens
- * on Seventh Avenue and Broadway (p1, n2 show lit screens down both flanks
- * of the lower block; their extent is a guess); the base ring of screens
- * below the zipper and the big screen above it on 42nd Street (q1); the
- * zipper at 12.6-14.2 m (p1, p5, q1); cabinet depth 0.5-1 m.
- * Screens are bold colour blocks in three colours, as the stack reads
- * from the square: blue, red and amber (the tall screen split blue over
- * amber, as n3 shows it); the content rotates, so no lettering, and the
- * numerals are a plain amber block. The ball is drawn 4.4 m across, a
- * fifth over its real 3.7 m, so it still shows at phone size.
- * Invented: the window grouping on the tower's flanks and the south face
- * above 31 m (dark glazed panels, two storeys a panel); no licensed photo
- * shows those faces squarely since the renovation.
+ * Bare metal: none. The mast is painted grey, the cladding is matt metal.
+ * The deck's parapet and the shaft are seen through, so they are clear glass
+ * in the detail model and plain `glass` in the low one.
+ * Night (j43): screens, band letters, numerals and ball glow; the shopfronts
+ * and terrace storeys are lit; the rest of the glass is dark. The low model
+ * has no material to spare for lit windows, so there they stay dark.
  *
- * Night: every screen face, the zipper, the shopfronts (lit signage) and
- * the numerals are `neon-*`; the ball is `neon-ball` (lit crystal; it glows
- * at the top of the stack in every night photo). The flanks' glazing is
- * `glass` and stays dark, as the tower's flanks are dark in p4, n2 and n3.
- * The cladding, cabinets and mast stay dark. The mast has no lamp beads:
- * no photo shows any.
- *
- * Photos (Wikimedia Commons; all EVIDENCE):
- * - p1 "One Times Square May 2014.jpg", TastyPoutine, CC BY-SA 3.0: from
- *   the north, the whole stack, ball on its mast above the numerals.
- *   https://commons.wikimedia.org/wiki/File:One_Times_Square_May_2014.jpg
- * - p4 "One Times Square, Manhattan, New York (7237736932).jpg", Ken Lund,
- *   CC BY-SA 2.0: from the north at night.
- *   https://commons.wikimedia.org/wiki/File:One_Times_Square,_Manhattan,_New_York_(7237736932).jpg
- * - p6 "Pano timesquare.jpg", Kerrbenj, CC BY-SA 3.0: from the north, the
- *   screens' cabinets and outriggers, the tower's flank.
- *   https://commons.wikimedia.org/wiki/File:Pano_timesquare.jpg
- * - p5 "Times Square New York City FLIKR 4 One Times Square Close.jpg",
- *   click-see, CC BY-SA 2.0: a screen cabinet and the zipper below it.
- *   https://commons.wikimedia.org/wiki/File:Times_Square_New_York_City_FLIKR_4_One_Times_Square_Close.jpg
- * - n2 "One Time Square (6454704097).jpg", Maarten Heerlien, CC BY 2.0:
- *   night, from the north-west, the Seventh Avenue flank lit.
- *   https://commons.wikimedia.org/wiki/File:One_Time_Square_(6454704097).jpg
- * - n3 "Times Square, NYC at night - August 2025.jpg", Nielsoncaetanosalmeron,
- *   CC BY 4.0: the renovated stack at night from Duffy Square.
- *   https://commons.wikimedia.org/wiki/File:Times_Square,_NYC_at_night_-_August_2025.jpg
- * - p7 "One Times Square New Year's Ball.jpg", Scu ba, CC0: the ball on
- *   its mast, from the roof; mast and ball proportions.
- *   https://commons.wikimedia.org/wiki/File:One_Times_Square_New_Year%27s_Ball.jpg
- * - p2 "Times Square Ball from above.jpg", Anthony Quintano, CC BY 2.0:
- *   from the mast top, the roof deck and the ball at the mast's foot.
- *   https://commons.wikimedia.org/wiki/File:Times_Square_Ball_from_above.jpg
- * - r1 "Refurbishing Times Tower 2024 jeh.jpg", Jim.henderson, CC BY-SA 4.0:
- *   the frame stripped in 2024; the wedge plan and the tower's flanks.
- *   https://commons.wikimedia.org/wiki/File:Refurbishing_Times_Tower_2024_jeh.jpg
- * - s2 "NASA Artemis II Crew Visits Times Square Skywalk (NHQ202604300012).jpg",
- *   NASA/public domain: the renovated top, dark glazed block, roof screen,
- *   numerals and mast.
+ * Photos (all EVIDENCE):
+ * - o1 "One Times Square (55283845269).jpg", Ajay Suresh, CC BY 4.0.
+ *   https://commons.wikimedia.org/wiki/File:One_Times_Square_(55283845269).jpg
+ * - j43 "2026-12-01 Times-Square-World-AIDS-Day Jakwaka-43.jpg", Jakwaka,
+ *   CC BY-SA 4.0.
+ *   https://commons.wikimedia.org/wiki/File:2026-12-01_Times-Square-World-AIDS-Day_Jakwaka-43.jpg
+ * - a12, a19 "NASA Artemis II Crew Visits Times Square Skywalk
+ *   (NHQ202604300012).jpg" and "(NHQ202604300019).jpg", NASA/Bill Ingalls,
+ *   public domain.
  *   https://commons.wikimedia.org/wiki/File:NASA_Artemis_II_Crew_Visits_Times_Square_Skywalk_(NHQ202604300012).jpg
- * - q1 "42nd Street, Midtown Manhattan, at Times Square (7237734226).jpg",
- *   Ken Lund, CC BY-SA 2.0: night, the 42nd Street corner, zipper and screens.
- *   https://commons.wikimedia.org/wiki/File:42nd_Street,_Midtown_Manhattan,_at_Times_Square_(7237734226).jpg
- * - c1 "Constellation Ball at Times Square, 2026.jpg", User697755, CC0: the
- *   2026 ball resting just above the numerals.
+ *   https://commons.wikimedia.org/wiki/File:NASA_Artemis_II_Crew_Visits_Times_Square_Skywalk_(NHQ202604300019).jpg
+ * - c1 "Constellation Ball at Times Square, 2026.jpg", User697755, CC0.
  *   https://commons.wikimedia.org/wiki/File:Constellation_Ball_at_Times_Square,_2026.jpg
- *
- * Doubts: the southern flanks and the 42nd Street face above 31 m are
- * drawn as glazed cladding; the 2025 renovation added glazed observation
- * floors and a skywalk near the top, drawn only as glazing; screen sizes
- * are photo estimates; the lidar is from before the renovation, and OSM's
- * 80 m for the lower block disagrees with the lidar's 69.7 m (used).
- * The top screen's back (south) is drawn dark: no photo shows it.
+ * - v64, v125, v129 "2026-01-03 Venezuelan protests in NYC 064.jpg" (125,
+ *   129), SWinxy, CC BY 4.0.
+ *   https://commons.wikimedia.org/wiki/File:2026-01-03_Venezuelan_protests_in_NYC_064.jpg (and _125, _129)
+ * - s1 "Seventh Times Square Ball.jpg", Jtalvy, CC0.
+ *   https://commons.wikimedia.org/wiki/File:Seventh_Times_Square_Ball.jpg
+ * - g1 "07152025 Times Square Golf Ball.jpg", Jtalvy, CC0.
+ *   https://commons.wikimedia.org/wiki/File:07152025_Times_Square_Golf_Ball.jpg
+ * - r1 "Refurbishing Times Tower 2024 jeh.jpg", Jim.henderson, CC BY-SA 4.0:
+ *   the frame stripped.
+ *   https://commons.wikimedia.org/wiki/File:Refurbishing_Times_Tower_2024_jeh.jpg
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, PALETTE } from './palette'
+import { Pen, strokes, type Pt } from './lettering'
+import { outlines, type Glyph } from './outline-letters'
+import { box, face, flat, on, strut, wall, type Wall } from './nyc-two-times-square-signs'
 
-type XY = [number, number]
-const clad = new Part(), win = new Part(), blue = new Part(), red = new Part(), amber = new Part(), ball = new Part()
-
-// --------------------------------------------------------------- the plan
+// ------------------------------------------------------------ the plan
 const BEARING = 29.5
-const rot = ([e, n]: XY): XY => {
+const rot = ([e, n]: Pt): Pt => {
   const b = (BEARING * Math.PI) / 180
   return [e * Math.cos(b) - n * Math.sin(b), e * Math.sin(b) + n * Math.cos(b)]
 }
 // OSM way/266170825, metres east/north of the anchor, turned into the frame.
 const S = rot([1.38, -21.18]), SW = rot([-15.2, -11.8]), W = rot([-4.97, 4.47])
 const N = rot([6.49, 24.7]), NE = rot([12.29, 21.42]), E = rot([6.53, -0.87])
+const NORTH = wall([0, NE[1]], [-1, NE[1]]) // read from the square: s = -x, d = y - 24.7
+const BWAY = wall(E, NE) // Broadway, s from the notch: north is +, the south bay -
+const BWAY_S = wall(S, E) // its south bay, s from 42nd Street
+const SEVENTH = wall(N, W), SEVENTH_S = wall(W, SW), SOUTH = wall(SW, S)
+const len2 = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1])
 
-const Z_LOW = 69.7 // northern block roof (lidar)
-const Z_TOP = 104.3 // southern tower parapet (lidar)
-const CHAMFER = 0.45
+// ------------------------------------------------------------ the heights
+const BLOCK = 77 // the northern block's parapet
+const TERRACE = 86.6, DECK = 85.2, HEAD = 98.6 // the terrace round the lifts, the Skywalk, the glazed storeys' parapet
+const ROOF = 117, MAST_TOP = 160.5, BALL = 134.9
+const FLOOR0 = 16.5, STOREY = 4.2 // the spandrels' tops above the ticker
+const TICK0 = 12.5, TICK1 = 13.8
+const MAST: Pt = [0.4, -9.3]
 
-const up: V3 = [0, 0, 1], down: V3 = [0, 0, -1]
-function quadN(p: Part, a: V3, b: V3, c: V3, d: V3, n: V3) {
-  p.tri(a, b, c, undefined, undefined, undefined, [n, n, n])
-  p.tri(a, c, d, undefined, undefined, undefined, [n, n, n])
+// ------------------------------------------------------------ the letters
+/** "one times square" in centre-lines, x-height 1 (v64); its i has no dot. */
+const K = 0.29, h = K / 2, ring = (p: Pen, cx: number) => p.circle([cx, 0.5], 0.5 - h, 0.5 - h, 14)
+const WORD: Record<string, [number, (p: Pen) => unknown]> = {
+  o: [1, (p) => ring(p, 0.5)],
+  n: [0.94, (p) => { p.moveTo([h, 0]).lineTo([h, 1]); arch(p, h, 0.94 - h) }],
+  e: [1, (p) => p.moveTo([1 - h, 0.5]).arc([0.5, 0.5], 5.45, 13)],
+  t: [0.6, (p) => { p.moveTo([0.27, 1.3]).lineTo([0.27, 0.34]).quadTo([0.27, h], [0.46, h], 4).lineTo([0.6, h]); p.moveTo([0, 1 - h * 0.8]).lineTo([0.58, 1 - h * 0.8]) }],
+  i: [K, (p) => p.moveTo([h, 0]).lineTo([h, 1])],
+  m: [1.56, (p) => { p.moveTo([h, 0]).lineTo([h, 1]); arch(p, h, 0.78); arch(p, 0.78, 1.56 - h) }],
+  s: [0.84, (p) => p.moveTo([0.74, 0.74]).cubicTo([0.62, 0.92], [0.17, 0.92], [0.17, 0.7], 5).cubicTo([0.17, 0.48], [0.68, 0.54], [0.68, 0.31], 5).cubicTo([0.68, 0.06], [0.2, 0.08], [0.08, 0.28], 5)],
+  q: [1, (p) => { ring(p, 0.5); p.moveTo([1 - h, 1]).lineTo([1 - h, -0.5]) }],
+  u: [0.94, (p) => { p.moveTo([0.94 - h, 1]).lineTo([0.94 - h, 0]); p.moveTo([h, 1]).lineTo([h, 0.46]).cubicTo([h, 0.04], [0.94 - h, 0.04], [0.94 - h, 0.46], 7) }],
+  a: [1, (p) => { ring(p, 0.5); p.moveTo([1 - h, 1]).lineTo([1 - h, 0]) }],
+  r: [0.6, (p) => { p.moveTo([h, 0]).lineTo([h, 1]); p.moveTo([h, 0.5]).quadTo([h, 0.84], [0.6, 0.84], 4) }],
 }
-const outward = (a: XY, b: XY): V3 => {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1])
-  return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l, 0]
+function arch(p: Pen, a: number, b: number) { p.moveTo([a, 0.54]).cubicTo([a, 0.96], [b, 0.96], [b, 0.54], 7).lineTo([b, 0]) }
+
+/** The numerals' chamfered digits, one high (c1); the 6's top is its long slanted stroke. */
+const DIGIT: Record<string, Glyph> = {
+  2: { ring: [[0, 0], [0.8, 0], [0.8, 0.25], [0.42, 0.25], [0.8, 0.62], [0.8, 0.84], [0.66, 1], [0.14, 1], [0, 0.84], [0, 0.66], [0.27, 0.66], [0.27, 0.75], [0.52, 0.75], [0.52, 0.68], [0, 0.2]] },
+  0: { ring: [[0.14, 0], [0.66, 0], [0.8, 0.16], [0.8, 0.84], [0.66, 1], [0.14, 1], [0, 0.84], [0, 0.16]], holes: [[[0.28, 0.25], [0.52, 0.25], [0.52, 0.75], [0.28, 0.75]]] },
+  6: { ring: [[0.15, 0], [0.67, 0], [0.82, 0.17], [0.82, 0.42], [0.67, 0.6], [0.53, 0.6], [0.74, 1], [0.4, 1], [0, 0.34], [0, 0.17]], holes: [[[0.29, 0.23], [0.52, 0.23], [0.52, 0.38], [0.36, 0.38], [0.29, 0.31]]] },
 }
-/** Cut the listed corners of a ring (counter-clockwise) by `c` metres. */
-function chamfer(ring: XY[], corners: number[], c = CHAMFER): XY[] {
-  const out: XY[] = []
-  ring.forEach((b, i) => {
-    if (!corners.includes(i)) { out.push(b); return }
-    const a = ring[(i + ring.length - 1) % ring.length], d = ring[(i + 1) % ring.length]
-    const la = Math.hypot(a[0] - b[0], a[1] - b[1]), ld = Math.hypot(d[0] - b[0], d[1] - b[1])
-    out.push([b[0] + ((a[0] - b[0]) * c) / la, b[1] + ((a[1] - b[1]) * c) / la])
-    out.push([b[0] + ((d[0] - b[0]) * c) / ld, b[1] + ((d[1] - b[1]) * c) / ld])
+/** The sign company's plate, slanted condensed capitals one high (v125). */
+const PLATE: Record<string, [number, Glyph]> = {
+  N: [0.62, { ring: [[0, 0], [0.2, 0], [0.2, 0.5], [0.36, 0], [0.58, 0], [0.58, 1], [0.38, 1], [0.38, 0.52], [0.22, 1], [0, 1]] }],
+  E: [0.46, { ring: [[0, 0], [0.42, 0], [0.42, 0.2], [0.21, 0.2], [0.21, 0.41], [0.38, 0.41], [0.38, 0.59], [0.21, 0.59], [0.21, 0.8], [0.42, 0.8], [0.42, 1], [0, 1]] }],
+  W: [0.86, { ring: [[0.1, 0], [0.34, 0], [0.42, 0.5], [0.5, 0], [0.74, 0], [0.84, 1], [0.64, 1], [0.6, 0.42], [0.52, 1], [0.32, 1], [0.24, 0.42], [0.2, 1], [0, 1]] }],
+  T: [0.5, { ring: [[0.14, 0], [0.35, 0], [0.35, 0.8], [0.49, 0.8], [0.49, 1], [0, 1], [0, 0.8], [0.14, 0.8]] }],
+  R: [0.58, { ring: [[0, 0], [0.21, 0], [0.21, 0.4], [0.3, 0.38], [0.33, 0], [0.55, 0], [0.52, 0.42], [0.45, 0.5], [0.54, 0.6], [0.54, 0.86], [0.42, 1], [0, 1]], holes: [[[0.21, 0.58], [0.33, 0.6], [0.33, 0.8], [0.21, 0.82]]] }],
+  A: [0.6, { ring: [[0, 0], [0.2, 0], [0.22, 0.17], [0.37, 0.17], [0.39, 0], [0.6, 0], [0.43, 1], [0.17, 1]], holes: [[[0.25, 0.36], [0.34, 0.36], [0.3, 0.72]]] }],
+  D: [0.58, { ring: [[0, 0], [0.4, 0], [0.54, 0.16], [0.54, 0.84], [0.4, 1], [0, 1]], holes: [[[0.21, 0.19], [0.32, 0.22], [0.32, 0.78], [0.21, 0.81]]] }],
+  I: [0.25, { ring: [[0, 0], [0.21, 0], [0.21, 1], [0, 1]] }],
+  O: [0.58, { ring: [[0.13, 0], [0.41, 0], [0.54, 0.16], [0.54, 0.84], [0.41, 1], [0.13, 1], [0, 0.84], [0, 0.16]], holes: [[[0.21, 0.2], [0.33, 0.2], [0.33, 0.8], [0.21, 0.8]]] }],
+}
+
+// ------------------------------------------------------------ helpers
+/** An upright prism on a ring (either way round); `skip` leaves out the walls starting at those points. */
+function prism(p: Part, pts: Pt[], z0: number, z1: number, o: { skip?: number[]; top?: Part | null; bottom?: boolean } = {}) {
+  const c: Pt = [pts.reduce((t, q) => t + q[0], 0) / pts.length, pts.reduce((t, q) => t + q[1], 0) / pts.length]
+  pts.forEach((a, i) => {
+    if (o.skip?.includes(i)) return
+    const b = pts[(i + 1) % pts.length], n: V3 = [b[1] - a[1], a[0] - b[0], 0]
+    if (n[0] * (a[0] - c[0]) + n[1] * (a[1] - c[1]) < 0) { n[0] = -n[0]; n[1] = -n[1] }
+    face(p, [[...a, z0], [...b, z0], [...b, z1], [...a, z1]], n)
   })
-  return out
+  if (o.top !== null) face(o.top ?? p, pts.map(([x, y]): V3 => [x, y, z1]), [0, 0, 1])
+  if (o.bottom) face(p, pts.map(([x, y]): V3 => [x, y, z0]), [0, 0, -1])
 }
-/** Walls (skipping edges that start at a `skip` corner) and caps of a convex ring. */
-function prism(p: Part, ring: XY[], z0: number, z1: number, opts: { skip?: XY[]; top?: boolean; bottom?: boolean } = {}) {
-  ring.forEach((a, i) => {
-    const b = ring[(i + 1) % ring.length]
-    if (opts.skip?.some((s) => Math.hypot(s[0] - a[0], s[1] - a[1]) < 1e-6)) return
-    quadN(p, [a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1], outward(a, b))
-  })
-  const fan = (z: number, n: V3) => {
-    for (let i = 1; i < ring.length - 1; i++) p.tri([ring[0][0], ring[0][1], z], [ring[i][0], ring[i][1], z], [ring[i + 1][0], ring[i + 1][1], z], undefined, undefined, undefined, [n, n, n])
+/** One flat pane on a wall. */
+const pane = (p: Part, w: Wall, s0: number, s1: number, z0: number, z1: number, d = 0.05) =>
+  face(p, [on(w, s0, z0, d), on(w, s1, z0, d), on(w, s1, z1, d), on(w, s0, z1, d)], [w.u[1], -w.u[0], 0])
+
+export function build(det: boolean) {
+  const clad = new Part(), glass = new Part(), win = new Part(), pale = new Part(), blue = new Part(), amber = new Part()
+  const ball = new Part(), white = new Part(), numerals = new Part(), green = new Part(), clear = det ? new Part() : glass, sill = new Part()
+
+  // ---- the steel frame's volumes, reclad: the block, the tower, the raised roof
+  prism(clad, [W, E, NE, N], 0, BLOCK, { skip: [0], top: pale })
+  const back = -2.2 // the raised part starts behind the roof screen
+  const eastAt = (y: number): Pt => { const t = (y - S[1]) / (E[1] - S[1]); return [S[0] + (E[0] - S[0]) * t, y] }
+  const westAt = (y: number): Pt => { const t = (y - SW[1]) / (W[1] - SW[1]); return [SW[0] + (W[0] - SW[0]) * t, y] }
+  prism(clad, [SW, S, E, W], 0, BLOCK, { skip: [2], top: null })
+  prism(clad, [SW, S, E, W], BLOCK, HEAD, { top: pale })
+  prism(clad, [SW, S, eastAt(back), westAt(back)], HEAD, ROOF, { top: null })
+  { // the roof behind its parapet
+    const r = 0.5, inner: Pt[] = [[SW[0] + r, SW[1] + r], [S[0] - r * 1.3, S[1] + r], [eastAt(back)[0] - r, back - r], [westAt(back)[0] + r, back - r]]
+    const rim: Pt[] = [SW, S, eastAt(back), westAt(back)]
+    rim.forEach((a, i) => {
+      const j = (i + 1) % 4, b = rim[j], n: V3 = [a[1] - b[1], b[0] - a[0], 0]
+      face(clad, [[...a, ROOF], [...b, ROOF], [...inner[j], ROOF], [...inner[i], ROOF]], [0, 0, 1])
+      face(clad, [[...inner[i], ROOF - 0.9], [...inner[j], ROOF - 0.9], [...inner[j], ROOF], [...inner[i], ROOF]], n)
+    })
+    face(pale, inner.map(([x, y]): V3 => [x, y, ROOF - 0.9]), [0, 0, 1])
   }
-  if (opts.top !== false) fan(z1, up)
-  if (opts.bottom) fan(z0, down)
-}
 
-// Southern tower: below the lower roof its north side is inside the block.
-const towerRing: XY[] = [SW, S, E, W]
-prism(clad, chamfer(towerRing, [0, 1]), 0, Z_LOW, { skip: [E] })
-prism(clad, chamfer(towerRing, [0, 1, 2, 3]), Z_LOW, Z_TOP)
-// Northern block, the narrow end on 43rd Street; its south side is inside.
-const blockRing: XY[] = [W, E, NE, N]
-prism(clad, chamfer(blockRing, [2, 3]), 0, Z_LOW, { skip: [W] })
-
-// ------------------------------------------------------- facade helpers
-/** A point on wall a->b: s along it, height z, d out from it. */
-function wallPoint(a: XY, b: XY) {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u: XY = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
-  const n = outward(a, b)
-  return { l, n, v: (s: number, z: number, d: number): V3 => [a[0] + u[0] * s + n[0] * d, a[1] + u[1] * s + n[1] * d, z] }
-}
-/** Flat window panels in bays across a wall, between heights. */
-function windows(a: XY, b: XY, bands: [number, number][], bay = 6.2, margin = 1.0, part = win) {
-  const { l, n, v } = wallPoint(a, b)
-  const usable = l - 2 * margin, count = Math.max(1, Math.round(usable / bay)), step = usable / count, w = step * 0.74
-  for (const [z0, z1] of bands)
-    for (let k = 0; k < count; k++) {
-      const s0 = margin + step * (k + 0.5) - w / 2
-      quadN(part, v(s0, z0, 0.05), v(s0 + w, z0, 0.05), v(s0 + w, z1, 0.05), v(s0, z1, 0.05), n)
+  // ---- the curtain wall: glass between metal posts and spandrels
+  /** Bays of glazing from storey k0 to k1; the low model joins storeys in threes. */
+  const glazing = (w: Wall, s0: number, s1: number, bays: number, k0: number, k1: number, cover?: (s: number, z: number) => boolean) => {
+    const b = (s1 - s0) / bays, group = det ? 1 : 3
+    for (let k = k0; k < k1; k += group) {
+      const z0 = FLOOR0 + STOREY * k, z1 = FLOOR0 + STOREY * Math.min(k1, k + group) - 1
+      for (let i = 0; i < bays; i++) {
+        const a = s0 + b * i + 0.45, c = s0 + b * (i + 1) - 0.45
+        if (cover?.((a + c) / 2, (z0 + z1) / 2)) continue
+        pane(glass, w, a, c, z0, z1)
+        if (det) for (let m = 1; m < 4; m++) pane(clad, w, a + (c - a) * m / 4 - 0.05, a + (c - a) * m / 4 + 0.05, z0, z1, 0.09)
+      }
+      // the bright sloping sill over every spandrel (v125, a19)
+      if (det) box(sill, w, s0, s1, z0 - 0.16, z0, 0, 0.16, 'btlr')
     }
-}
-/**
- * An LED screen on its cabinet in front of wall a->b: from s0 to s1 along
- * it (beyond the ends where it cantilevers past a corner), z0 to z1. The
- * cabinet stands 0.3 m off the wall and is `depth` deep; only its face is lit.
- */
-function screen(a: XY, b: XY, s0: number, s1: number, z0: number, z1: number, face: Part, depth = 0.8, off = 0.3, upper?: { z: number; part: Part }) {
-  const { n, v } = wallPoint(a, b)
-  const u: V3 = [(b[0] - a[0]), (b[1] - a[1]), 0], ul = Math.hypot(u[0], u[1])
-  const un: V3 = [u[0] / ul, u[1] / ul, 0], neg = (q: V3): V3 => [-q[0], -q[1], -q[2]]
-  const d0 = off, d1 = off + depth, r = 0.35 // the dark rim round the lit face
-  const c = (s: number, z: number, d: number) => v(s, z, d)
-  // lit face, inside a dark rim
-  // (two colour blocks on one cabinet where the picture is split)
-  const zs = upper ? upper.z : z1 - r
-  quadN(face, c(s0 + r, z0 + r, d1), c(s1 - r, z0 + r, d1), c(s1 - r, zs, d1), c(s0 + r, zs, d1), n)
-  if (upper) quadN(upper.part, c(s0 + r, zs, d1), c(s1 - r, zs, d1), c(s1 - r, z1 - r, d1), c(s0 + r, z1 - r, d1), n)
-  quadN(clad, c(s0, z0, d1), c(s1, z0, d1), c(s1, z0 + r, d1), c(s0, z0 + r, d1), n)
-  quadN(clad, c(s0, z1 - r, d1), c(s1, z1 - r, d1), c(s1, z1, d1), c(s0, z1, d1), n)
-  quadN(clad, c(s0, z0 + r, d1), c(s0 + r, z0 + r, d1), c(s0 + r, z1 - r, d1), c(s0, z1 - r, d1), n)
-  quadN(clad, c(s1 - r, z0 + r, d1), c(s1, z0 + r, d1), c(s1, z1 - r, d1), c(s1 - r, z1 - r, d1), n)
-  // cabinet: top, bottom, ends, back
-  quadN(clad, c(s0, z1, d0), c(s1, z1, d0), c(s1, z1, d1), c(s0, z1, d1), up)
-  quadN(clad, c(s0, z0, d0), c(s1, z0, d0), c(s1, z0, d1), c(s0, z0, d1), down)
-  quadN(clad, c(s0, z0, d0), c(s0, z0, d1), c(s0, z1, d1), c(s0, z1, d0), neg(un))
-  quadN(clad, c(s1, z0, d0), c(s1, z0, d1), c(s1, z1, d1), c(s1, z1, d0), un)
-  quadN(clad, c(s0, z0, d0), c(s1, z0, d0), c(s1, z1, d0), c(s0, z1, d0), neg(n))
-}
-
-// ------------------------------------------------------- the north stack
-// As renovated (n3, 2025; s2, 2026): one tall screen on the lower block's
-// 43rd Street face (NE -> N, facing +y), a square screen on the tower's
-// north face above the lower roof, the tower's glazed top floors, and the
-// wide roof screen. Screens ~10.4-12 m wide, centred on their faces.
-{
-  const { l } = wallPoint(NE, N), s0 = l / 2 - 5.4, s1 = l / 2 + 5.4
-  screen(NE, N, s0, s1, 4.8, 12.2, blue)
-  screen(NE, N, s0, s1, 15.0, 68.8, amber, 0.8, 0.3, { z: 40.5, part: blue })
-}
-// The tower's north face above the lower roof, E -> W.
-{
-  const { l } = wallPoint(E, W), s0 = l / 2 - 6.0, s1 = l / 2 + 6.0
-  screen(E, W, s0, s1, 74.6, 88.0, red)
-  windows(E, W, [[92.4, 102.6]], 3.4, 0.9)
-}
-// The flanks of the lower block: Seventh Avenue (N -> W) and Broadway (E -> NE).
-for (const [a, b, first, second] of [[N, W, red, blue], [E, NE, blue, red]] as [XY, XY, Part, Part][]) {
-  const { l } = wallPoint(a, b)
-  screen(a, b, 1.6, l - 1.6, 15.0, 30.4, first, 0.6)
-  screen(a, b, 1.6, l - 1.6, 31.0, 46.4, second, 0.6)
-  windows(a, b, [[48.4, 56.8], [58.6, 67.4]], 6.2, 1.2)
-}
-
-// The base: screens between the shopfronts and the zipper all round, and a
-// big screen above the zipper on 42nd Street (q1: the 42nd Street corner
-// with the zipper turning it, screens above and below).
-for (const [a, b, part] of [[SW, S, red], [S, E, blue], [W, SW, blue], [N, W, red], [E, NE, red]] as [XY, XY, Part][]) {
-  const { l } = wallPoint(a, b)
-  screen(a, b, 1.2, l - 1.2, 4.8, 12.2, part, 0.5, 0.2)
-}
-{
-  const { l } = wallPoint(SW, S)
-  screen(SW, S, 1.2, l - 1.2, 15.0, 30.4, amber, 0.8)
-}
-
-// ------------------------------------------------------- the top screen
-// Standing across the tower roof at y -5.5..-6.7, facing 43rd Street, with
-// the year's numerals on top (lidar: 117-122, numerals to 123.8).
-{
-  const a: XY = [6.6, -6.7], b: XY = [-6.4, -6.7] // wall line, facing +y
-  screen(a, b, 0, 13, Z_TOP + 0.6, 121.2, blue, 1.0, 0)
-  screen(a, b, 3.0, 10.0, 121.2, 123.8, amber, 0.6, 0.2)
-}
-
-// ------------------------------------------------------- the zipper
-// The news ticker wraps the whole base: an amber band on a dark shelf.
-{
-  const ring: XY[] = [S, E, NE, N, W, SW]
-  const off = (d: number): XY[] => ring.map((b, i) => {
-    const a = ring[(i + ring.length - 1) % ring.length], c = ring[(i + 1) % ring.length]
-    const n1 = outward(a, b), n2 = outward(b, c)
-    const m: XY = [n1[0] + n2[0], n1[1] + n2[1]], k = d / (1 + n1[0] * n2[0] + n1[1] * n2[1])
-    return [b[0] + m[0] * k, b[1] + m[1] * k]
-  })
-  const inner = off(0), outer = off(0.65), z0 = 12.6, z1 = 14.2
-  ring.forEach((_, i) => {
-    const j = (i + 1) % ring.length, o0 = outer[i], o1 = outer[j], i0 = inner[i], i1 = inner[j]
-    quadN(amber, [o0[0], o0[1], z0], [o1[0], o1[1], z0], [o1[0], o1[1], z1], [o0[0], o0[1], z1], outward(o0, o1))
-    quadN(clad, [i0[0], i0[1], z1], [o0[0], o0[1], z1], [o1[0], o1[1], z1], [i1[0], i1[1], z1], up)
-    quadN(clad, [i0[0], i0[1], z0], [o0[0], o0[1], z0], [o1[0], o1[1], z0], [i1[0], i1[1], z0], down)
-  })
-}
-
-// ------------------------------------------------------- windows
-// Shopfronts all round; the tower's three outer faces in two-storey panels.
-const shop: [number, number][] = [[0.4, 4.3]]
-for (const [a, b] of [[SW, S], [S, E], [E, NE], [NE, N], [N, W], [W, SW]] as [XY, XY][]) windows(a, b, shop, 5.0, 0.8, amber)
-const towerBands: [number, number][] = []
-for (let z = 15.4; z + 7.2 <= Z_TOP - 2.6; z += 8.3) towerBands.push([z, z + 6.6])
-windows(SW, S, towerBands.filter(([z0]) => z0 > 31), 6.3, 1.0)
-windows(S, E, towerBands, 6.8, 1.0)
-windows(W, SW, towerBands, 6.8, 1.0)
-
-// ------------------------------------------------------- mast and ball
-const MAST: XY = [0.5, -9.5], MAST_TOP = 147.2
-{
-  const seg = 12, rings: [number, number][] = [[Z_TOP, 0.75], [128.5, 0.62], [MAST_TOP - 0.4, 0.5]]
-  const pts = rings.map(([z, r]) => Array.from({ length: seg }, (_, i): V3 => {
-    const t = (2 * Math.PI * i) / seg
-    return [MAST[0] + r * Math.cos(t), MAST[1] + r * Math.sin(t), z]
-  }))
-  clad.loft(pts)
-  const tip: V3 = [MAST[0], MAST[1], MAST_TOP]
-  const last = pts[pts.length - 1]
-  for (let i = 0; i < seg; i++) clad.tri(last[i], last[(i + 1) % seg], tip)
-}
-// The ball: a faceted geodesic sphere (icosahedron, twice subdivided),
-// 3.7 m across, resting just above the numerals.
-{
-  const R = 2.2, C: V3 = [MAST[0], MAST[1], 126.75]
-  const t = (1 + Math.sqrt(5)) / 2
-  let verts: V3[] = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]]
-  let faces: number[][] = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
-    [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]]
-  const norm = (p: V3): V3 => { const l = Math.hypot(...p); return [p[0] / l, p[1] / l, p[2] / l] }
-  verts = verts.map(norm)
-  for (let k = 0; k < 2; k++) {
-    const cache = new Map<string, number>(), next: number[][] = []
-    const midpoint = (i: number, j: number) => {
-      const key = i < j ? `${i}-${j}` : `${j}-${i}`
-      if (!cache.has(key)) { verts.push(norm([(verts[i][0] + verts[j][0]) / 2, (verts[i][1] + verts[j][1]) / 2, (verts[i][2] + verts[j][2]) / 2])); cache.set(key, verts.length - 1) }
-      return cache.get(key)!
+    if (det) for (let i = 0; i <= bays; i++) {
+      const s = Math.min(s1 - 0.2, Math.max(s0 + 0.2, s0 + b * i))
+      box(clad, w, s - 0.2, s + 0.2, FLOOR0, FLOOR0 + STOREY * k1, 0, 0.24, 'btu')
     }
-    for (const [a, b, c] of faces) { const ab = midpoint(a, b), bc = midpoint(b, c), ca = midpoint(c, a); next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]) }
-    faces = next
   }
-  const P = (i: number): V3 => [C[0] + verts[i][0] * R, C[1] + verts[i][1] * R, C[2] + verts[i][2] * R]
-  for (const [a, b, c] of faces) {
-    const n = norm([verts[a][0] + verts[b][0] + verts[c][0], verts[a][1] + verts[b][1] + verts[c][1], verts[a][2] + verts[b][2] + verts[c][2]])
-    ball.tri(P(a), P(b), P(c), undefined, undefined, undefined, [n, n, n])
+  /** The base: tall shop glazing under louvres, the storey under the ticker, and the one over it. */
+  const base = (w: Wall, s0: number, s1: number, bays: number, over = true) => {
+    const b = (s1 - s0) / bays
+    for (let i = 0; i < bays; i++) {
+      const a = s0 + b * i + 0.45, c = s0 + b * (i + 1) - 0.45
+      pane(det ? win : glass, w, a, c, 0.5, 5.8)
+      pane(glass, w, a, c, 8.9, 12.2)
+      if (det) {
+        for (let m = 1; m < 4; m++) for (const [z0, z1] of [[0.5, 5.8], [8.9, 12.2]]) pane(clad, w, a + (c - a) * m / 4 - 0.05, a + (c - a) * m / 4 + 0.05, z0, z1, 0.09)
+        for (let m = 0; m < 5; m++) box(clad, w, a, c, 6.05 + m * 0.3, 6.17 + m * 0.3, 0, 0.14, 'blr')
+      }
+    }
+    if (det) for (const z of [7.6, 8.75]) box(sill, w, s0, s1, z, z + 0.15, 0, 0.16, 'btlr')
+    if (over) flat(amber, clad, w, s0, s1, TICK0, TICK1, 0, 0.45, 0.08)
   }
+  const L7 = len2(N, W), L7S = len2(W, SW), L42 = len2(SW, S), LB = len2(E, NE), LS = len2(E, S)
+  const SHAFT0 = -9.4, SHAFT1 = -1.7
+  const led = (s: number, z: number) => s > 10 && z < 63
+  glazing(BWAY, 0, LB, 4, 0, 14, led)
+  glazing(SEVENTH, 0, L7, 4, 0, 14)
+  glazing(SEVENTH_S, 0, L7S, 3, 0, 19)
+  glazing(SOUTH, 0, L42, 3, 0, 19)
+  base(BWAY, 0, LB, 4); base(SEVENTH, 0, L7, 4); base(SEVENTH_S, 0, L7S, 3); base(SOUTH, 0, L42, 3); base(BWAY_S, 0, LS + SHAFT0, 2)
+  glazing(BWAY_S, 0, LS - 15.5, 1, 5, 19)
+  // the south bay on Broadway and the raised part are blank metal, lined at the storeys (a19, g1)
+  if (det) {
+    for (let k = 0; k < 24; k++) {
+      const z = FLOOR0 + STOREY * k
+      if (z > ROOF - 1) break
+      const y1 = z < HEAD ? E[1] : back
+      if (z < HEAD) box(sill, BWAY_S, k < 5 || k > 18 ? 0 : LS - 15.5, LS + SHAFT0 - 0.1, z - 0.14, z, 0, 0.14, 'btlr')
+      else for (const [w, a, b] of [[BWAY_S, 0, (y1 - S[1]) / BWAY_S.u[1]], [SEVENTH_S, (W[1] - y1), L7S], [SOUTH, 0, L42]] as [Wall, number, number][]) box(sill, w, a, b, z - 0.14, z, 0, 0.14, 'btlr')
+    }
+    for (const s of [0.2, 5.4]) box(clad, BWAY_S, s - 0.2, s + 0.2, 14, ROOF, 0, 0.2, 'btu')
+    // the plant room's louvres on the raised flank (g1)
+    for (let i = 0; i < 7; i++) box(clad, BWAY_S, 10.5, 14, 101.2 + i * 0.42, 101.42 + i * 0.42, 0, 0.16, 'blr')
+  }
+
+  // ---- the stack on 43rd Street
+  box(clad, NORTH, -0.6, 7.4, det ? 14 : 9, BLOCK, 0, 1.9)
+  const X0 = -2.5, X1 = 9.4, D0 = 1.9, D1 = 3.15
+  flat(blue, clad, NORTH, X0, X1, 10.9, 63.3, D0, D1, 0.2)
+  flat(amber, clad, NORTH, X0, X1, 65.7, 77.2, D0, D1, 0.2)
+  if (!det) pane(glass, NORTH, 0.4, 6, 0.5, 5.6)
+  if (det) {
+    // service ledges and ladders down both edges of the cabinets
+    for (const [a, b] of [[X0 - 0.9, X0], [X1, X1 + 0.9]]) {
+      for (let z = 11; z < 77; z += 4.4) box(clad, NORTH, a, b, z, z + 0.25, 0.9, 2.5)
+      for (const s of [a + 0.05, b - 0.17]) box(clad, NORTH, s, s + 0.12, 10.9, 77.2, 0.95, 1.07, 'tu')
+    }
+    // catwalks and legs under the tall screen
+    for (const z of [6.4, 9.0]) box(clad, NORTH, X0, X1, z, z + 0.22, 0.6, 2.9)
+    for (const s of [X0 + 0.1, 0.6, 3.5, 6.4, X1 - 0.4]) box(clad, NORTH, s, s + 0.3, 6.4, 10.9, 1.9, 2.2, 'tu')
+    for (const [a, b] of [[-0.1, 1.6], [2.1, 4.6], [5.1, 6.3]]) { pane(win, NORTH, a, b, 0.5, 5.6); pane(glass, NORTH, a, b, 8.9, 12.2) }
+    { // the sign company's plate
+      const c0 = 1.55, c1 = 6.05, z0 = 9.45, z1 = 10.75, r = (z1 - z0) / 2, cap = 0.82, pill: Pt[] = []
+      for (let i = 0; i <= 6; i++) { const t = Math.PI * (0.5 + i / 6); pill.push([c0 + r + r * Math.cos(t), z0 + r + r * Math.sin(t)]) }
+      for (let i = 0; i <= 6; i++) { const t = Math.PI * (-0.5 + i / 6); pill.push([c1 - r + r * Math.cos(t), z0 + r + r * Math.sin(t)]) }
+      outlines(clad, [{ ring: pill }], { depth: 0.35, place: (u, v, w) => on(NORTH, u, v, 2.75 + w) })
+      const word = [...'NEWTRADITION'], total = word.reduce((t, c) => t + PLATE[c][0], 0), m = 3.75 / total
+      let u0 = 0
+      word.forEach((c, i) => {
+        const u1 = u0
+        outlines(i < 3 ? green : white, [PLATE[c][1]], { depth: 0.05, flat: true, place: (u, v, w) => on(NORTH, c0 + 0.3 + (u1 + u) * m + v * 0.13, z0 + 0.24 + v * cap, 3.12 + w) })
+        u0 += PLATE[c][0]
+      })
+    }
+  }
+
+  // ---- the screen on Broadway, on the block's north end
+  flat(amber, clad, BWAY, 10.1, 22.4, 14.8, 63.7, 0.1, 0.7, 0.2)
+
+  // ---- the glass lift shaft on Broadway, its canopy and platforms, and the lift head
+  const OUT = 3.9
+  {
+    const s = clear, w = BWAY
+    box(s, w, SHAFT0, SHAFT1, 8.3, TERRACE - 0.9, 0, OUT, 'btu')
+    box(clad, w, SHAFT1 - 0.4, SHAFT1 + 0.06, 8.3, TERRACE - 0.9, 0, 2, 'btul')
+    // corner posts, floor rings and the two cars' guide rails
+    for (const [a, d] of [[SHAFT0, OUT], [SHAFT1, OUT]] as Pt[]) box(clad, w, a - 0.14, a + 0.14, 8.3, TERRACE - 0.9, d - 0.14, d + 0.14, 'tu')
+    if (det) {
+      for (let k = 0; k < 17; k++) box(clad, w, SHAFT0 - 0.06, SHAFT1 + 0.06, FLOOR0 + k * STOREY, FLOOR0 + k * STOREY + 0.14, 0, OUT + 0.06, 'btu')
+      for (const a of [-7.8, -5.9, -5.3, -3.4]) box(pale, w, a - 0.08, a + 0.08, 8.3, TERRACE - 0.9, OUT + 0.01, OUT + 0.08, 'btu')
+    }
+    // the entrance canopy, its fascia a lit band
+    box(clad, w, SHAFT0 - 1.5, 6, 7.2, 8.3, 0, 5.8, 'bfr')
+    pane(blue, w, SHAFT0 - 1.5, 6, 7.2, 8.3, 5.8)
+    { const q = (d: number, z: number) => on(w, 6, z, d); face(blue, [q(0, 7.2), q(5.8, 7.2), q(5.8, 8.3), q(0, 8.3)], [w.u[0], w.u[1], 0]) }
+    box(clad, w, SHAFT0, SHAFT1, 0, 7.2, 0, 0.9, 'btu')
+    if (det) for (const a of [-8.7, -6.4, -4.1]) pane(win, w, a, a + 2.2, 0.3, 4.6, 0.95)
+    // the terrace round the lift head
+    const T0 = -12.5, T1 = 0.6, TD = 6.2
+    box(clad, w, T0, T1, TERRACE - 0.9, TERRACE, 0, TD, 'bt')
+    box(pale, w, T0, T1, TERRACE - 0.01, TERRACE, 0, TD, 'bfulr')
+    if (det) {
+      for (const [a, b, o0, o1, z] of [[SHAFT0 - 0.6, SHAFT1 + 0.5, OUT, 5.4, 77.8], [-14, -7.5, OUT, 5.3, 72.4]]) box(clad, w, a, b, z, z + 0.7, o0, o1)
+      box(clear, w, T0 + 0.05, T1 - 0.05, TERRACE, TERRACE + 1.5, TD - 0.12, TD - 0.06, 'u')
+      for (const a of [T0 + 0.05, T1 - 0.11]) box(clear, w, a, a + 0.06, TERRACE, TERRACE + 1.5, 4.7, TD - 0.06, 'uf')
+    }
+    box(clad, w, -11.5, -0.5, TERRACE, HEAD + 0.3, 0, 4.6, 'bu')
+    if (det) for (let i = 0; i < 5; i++) box(sill, w, -11.5, -0.5, 89 + i * 2.3, 89.1 + i * 2.3, 4.6, 4.65, 'btlr')
+  }
+
+  // ---- the two glazed storeys over the terrace, facing the square
+  {
+    const w = wall(E, W)
+    for (const [a, b] of [[0.5, 3], [3.7, 8.6], [9.6, 12]]) for (const [z0, z1] of [[87, 91.4], [92.6, 97]]) {
+      pane(det ? win : glass, w, a, b, z0, z1)
+      if (det) { const n = Math.round((b - a) / 1.3); for (let i = 1; i < n; i++) pane(clad, w, a + (b - a) * i / n - 0.05, a + (b - a) * i / n + 0.05, z0, z1, 0.09) }
+    }
+    if (det) for (const z of [91.7, 97.6]) box(sill, w, 0, len2(E, W), z, z + 0.15, 0, 0.18, 'btlr')
+  }
+
+  // ---- the Skywalk: a deck over the block, out past the screens on a truss
+  {
+    const fr = 28.75, xe = 0.82, xw = -9.38, back0: Pt = [7.6, 2.5], back1: Pt = [xw, 1.5]
+    // a loop: a platform at the north end, a walk down each side and a
+    // balcony at the tower, round an open middle (v64, o1: sky through it)
+    const ringTop: Pt[] = [[xe, fr], [xw, fr], back1, back0], well: Pt[] = [[-0.4, 25], [-7.4, 25], [-7.4, 5], [5, 5]]
+    const P = (q: Pt, z: number): V3 => [q[0], q[1], z]
+    for (let k = 0; k < 4; k++) {
+      const j = (k + 1) % 4, q = [ringTop[k], ringTop[j], well[j], well[k]], a = well[k], b = well[j]
+      face(pale, q.map((v) => P(v, DECK)), [0, 0, 1])
+      face(clad, q.map((v) => P(v, DECK - 1)), [0, 0, -1])
+      const m: V3 = [-3.5 - (a[0] + b[0]) / 2, 15 - (a[1] + b[1]) / 2, 0]
+      face(clad, [P(a, DECK - 1), P(b, DECK - 1), P(b, DECK), P(a, DECK)], m)
+    }
+    face(clad, [P(ringTop[0], DECK - 1), P(ringTop[1], DECK - 1), P(ringTop[1], DECK), P(ringTop[0], DECK)], [0, 1, 0])
+    face(pale, [P(ringTop[1], DECK - 1), P(ringTop[2], DECK - 1), P(ringTop[2], DECK), P(ringTop[1], DECK)], [-1, 0, 0])
+    face(pale, [P(ringTop[0], DECK - 1), P(ringTop[3], DECK - 1), P(ringTop[3], DECK), P(ringTop[0], DECK)], [1, 0.26, 0])
+    // its ends past the tower's corners
+    face(clad, [P(back1, DECK - 1), P(back0, DECK - 1), P(back0, DECK), P(back1, DECK)], [0.06, -1, 0])
+    if (det) for (let k = 0; k < 4; k++) {
+      const a = well[(k + 1) % 4], b = well[k], w = wall(a, b), l = len2(a, b)
+      box(clear, w, 0.04, l - 0.04, DECK, DECK + 1.1, 0.06, 0.12, 'u')
+      box(pale, w, 0, l, DECK + 1.1, DECK + 1.18, 0.04, 0.14)
+    }
+    // its glass parapet, 2.7 m, as thin panes seen from both sides
+    const g = 0.08, edge = (a: Pt, b: Pt) => {
+      const w = wall(a, b), l = len2(a, b)
+      box(clear, w, 0.05, l - 0.05, DECK, DECK + 2.7, -g - 0.06, -0.06, 'u')
+      if (det) for (let i = 0; i <= Math.round(l / 1.7); i++) { const s = 0.1 + (l - 0.2) * i / Math.round(l / 1.7); box(pale, w, s - 0.04, s + 0.04, DECK, DECK + 2.7, -0.16, -0.05, 'btu') }
+    }
+    edge(back0, [xe, fr]); edge([xe, fr], [xw, fr]); edge([xw, fr], back1); edge(back1, [W[0] - 0.05, back1[1] + 0.15])
+    // the sloping screen under its north end, turning back along both sides
+    const top = 82.98, low = 82.18, o: Pt[] = [[xe + 2.0, fr - 6.9], [xe - 0.1, fr - 0.36], [xw + 0.3, fr - 0.36], [xw + 0.3, fr - 6.9]]
+    const i: Pt[] = [[xe + 1.3, fr - 6.9], [xe - 0.8, fr - 1.03], [xw + 1, fr - 1.03], [xw + 1, fr - 6.9]]
+    for (let k = 0; k < 3; k++) {
+      const q: V3[] = [P(o[k], top), P(o[k + 1], top), P(i[k + 1], low), P(i[k], low)]
+      const c: V3 = k === 0 ? [1, 0.2, -0.6] : k === 1 ? [0, 1, -0.6] : [-1, 0, -0.6]
+      face(clad, q, c)
+      face(clad, q, [-c[0], -c[1], -c[2]])
+    }
+    // the truss: chords, posts and braces
+    const B = 80, xs = [xe - 1.5, xw + 1.5], bar = det ? 0.22 : 0.4
+    const ends: [Pt, Pt][] = [[[xs[0], fr - 1.6], [5.4, 3]], [[xs[1], fr - 1.6], [xs[1], 2]]]
+    for (const [a, b] of ends) {
+      strut(clad, P(a, B), P(b, B), bar)
+      const m = (t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+      for (let k = 0; k < 4; k++) {
+        strut(clad, P(m(k / 4), B), P(m(k / 4), DECK - 1), bar * 0.8)
+        if (det) strut(clad, P(m(k / 4), k % 2 ? DECK - 1 : B), P(m((k + 1) / 4), k % 2 ? B : DECK - 1), 0.16)
+      }
+    }
+    strut(clad, P(ends[0][0], B), P(ends[1][0], B), bar)
+    if (det) {
+      const y = fr - 1.6, mid = (xs[0] + xs[1]) / 2
+      strut(clad, [mid, y, B], [mid, y, DECK - 1], 0.18)
+      for (const x of xs) strut(clad, [x, y, B], [mid, y, DECK - 1], 0.16)
+      // the building's name on the band
+      const a = P(o[1], top), b = P(o[2], top), c = P(i[1], low), dn = Math.hypot(0.67, 0.8)
+      const xh = 0.46, gap = 0.1, space = 0.36, chars = [...'one times square']
+      const total = chars.reduce((t, ch) => t + (ch === ' ' ? space : WORD[ch][0] + gap), -gap)
+      let u0 = (Math.abs(b[0] - a[0]) / xh - total) / 2
+      const place = (u: number, v: number, w: number): V3 => {
+        const t = (0.3 + v * xh) / dn // up the slope from its lower edge
+        return [a[0] - u * xh, c[1] + (a[1] - c[1]) * t + w * 0.77, c[2] + (a[2] - c[2]) * t - w * 0.64]
+      }
+      for (const ch of chars) {
+        if (ch === ' ') { u0 += space; continue }
+        const p = new Pen(), u1 = u0
+        WORD[ch][1](p)
+        strokes(white, p.paths, { width: K, depth: 0.04, flat: true, place: (u, v, w) => place(u1 + u, v, w) })
+        if (ch === 'e') strokes(white, [[[0.12, 0.47], [0.98, 0.47]]], { width: 0.17, depth: 0.04, flat: true, place: (u, v, w) => place(u1 + u, v, w) })
+        u0 += WORD[ch][0] + gap
+      }
+    }
+  }
+
+  // ---- the roof screen, the year and the railings
+  {
+    const w = wall([0, back], [-1, back])
+    flat(blue, clad, w, -10.7, 9.2, 100.4, 117, 0.1, 1.2, 0.2)
+    const digits = [...'2026'], hgt = 2.13, m = 1.72 // each digit's place, x 4.0 to -2.9
+    box(clad, w, -4.3, 3.2, 117, 120, 0.35, 0.6, 'u')
+    digits.forEach((c, i) => outlines(det ? numerals : ball, [DIGIT[c]], { depth: det ? 0.55 : 0.1, flat: !det, side: clad, place: (u, v, d) => on(w, -4.0 + i * m + u * 2.0 * 0.92, 117.45 + v * hgt, 0.62 + d) }))
+    if (det) {
+      const rail = (a: Pt, b: Pt) => {
+        const q = wall(a, b), l = len2(a, b)
+        for (const z of [ROOF + 0.55, ROOF + 1.05]) box(pale, q, 0, l, z, z + 0.07, -0.3, -0.23, '')
+        for (let i = 0; i <= Math.round(l / 2.4); i++) { const s = 0.05 + (l - 0.1) * i / Math.round(l / 2.4); box(pale, q, s - 0.05, s + 0.05, ROOF, ROOF + 1.05, -0.31, -0.22, 'tu') }
+      }
+      rail(SW, S); rail(S, eastAt(back)); rail(westAt(back), SW)
+      // the ring railing round the mast's well (s1)
+      const R = 2.6, n = 14, p = (i: number, z: number): V3 => [MAST[0] + R * Math.cos(2 * Math.PI * i / n), MAST[1] + R * Math.sin(2 * Math.PI * i / n), z]
+      for (let i = 0; i < n; i++) { strut(pale, p(i, ROOF + 0.3), p(i + 1, ROOF + 0.3), 0.04); strut(pale, p(i, ROOF - 0.9), p(i, ROOF + 0.3), 0.04) }
+    }
+  }
+
+  // ---- the mast and the ball
+  {
+    const n = det ? 16 : 10, circle = (r: number, z: number) => Array.from({ length: n }, (_, i): V3 => [MAST[0] + r * Math.cos(2 * Math.PI * i / n), MAST[1] + r * Math.sin(2 * Math.PI * i / n), z])
+    const r = det ? 0.47 : 0.55
+    pale.loft([circle(r, ROOF - 0.9), circle(r, MAST_TOP - 0.7)])
+    // the drum at its head
+    const c = 0.87, a = circle(c, MAST_TOP - 0.7), b = circle(c, MAST_TOP)
+    pale.loft([a, b])
+    face(pale, b, [0, 0, 1]); face(clad, a, [0, 0, -1])
+    // the ball, 12.5 ft across: facets, some of them sparkling
+    const R = 1.905 * (det ? 1 : 1.12), phi = (1 + Math.sqrt(5)) / 2
+    const unit = (p: V3): V3 => { const l = Math.hypot(...p); return [p[0] / l, p[1] / l, p[2] / l] }
+    const v = ([[-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0], [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi], [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]] as V3[]).map(unit)
+    let tris = ([[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]]).map((t) => t.map((i) => v[i]))
+    for (let k = 0; k < (det ? 3 : 1); k++) tris = tris.flatMap(([p, q, s]) => {
+      const m = (x: V3, y: V3) => unit([x[0] + y[0], x[1] + y[1], x[2] + y[2]]), pq = m(p, q), qs = m(q, s), sp = m(s, p)
+      return [[p, pq, sp], [q, qs, pq], [s, sp, qs], [pq, qs, sp]]
+    })
+    tris.forEach((t, i) => {
+      const [p, q, s] = t.map((u): V3 => [MAST[0] + u[0] * R, MAST[1] + u[1] * R, BALL + u[2] * R])
+      const n = t[0].map((_, k) => t[0][k] + t[1][k] + t[2][k]) as V3
+      face(det && (i * 7919) % 11 < 2 ? white : ball, [p, q, s], n)
+    })
+  }
+  return { clad, glass, win, pale, blue, amber, ball, white, numerals, green, clear: det ? clear : new Part(), sill }
 }
 
-// ------------------------------------------------------- write
-const parts = [
-  { part: clad, material: finish('cladding', 0x50555c) },
-  { part: win, material: { name: 'glass', color: 0x6c7b88, roughness: 0.3 } },
-  { part: blue, material: finish('neon-screen-blue', 0x3d86d6) },
-  { part: red, material: finish('neon-screen-red', 0xd8363f) },
-  { part: amber, material: finish('neon-screen-amber', 0xf0a132) },
-  { part: ball, material: finish('neon-ball', 0xf3c9dd) },
-]
-const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
-if (triangles > 6500) throw new Error(`Triangle budget exceeded: ${triangles}`)
-const glb = writeGlb('One Times Square', parts, {
-  license: 'CC0-1.0', bearing: BEARING, elevation: 0, height: MAST_TOP,
-  frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-  replaces: ['way/266170825', 'way/109285744', 'way/109285746', 'way/266774911'],
-})
-if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/nyc-one-times-square.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
+// ------------------------------------------------------------ write
+if (import.meta.main) for (const det of [false, true]) {
+  const m = build(det)
+  const parts = [
+    { part: m.clad, material: finish('cladding', 0x4a4f57) },
+    { part: m.glass, material: finish('glass', 0x6b848c, 0.25) },
+    { part: m.win, material: { ...PALETTE.window, color: 0x6b848c } },
+    { part: m.pale, material: finish('metal-pale', 0xcfd3d5) },
+    { part: m.blue, material: finish('neon-screen-blue', 0x3f68c8) },
+    { part: m.amber, material: finish('neon-screen-amber', 0xe0a048) },
+    { part: m.ball, material: finish('neon-ball', 0xb9add8) },
+    { part: m.white, material: finish('neon-white', 0xf3efe9) },
+    { part: m.numerals, material: finish('neon-numerals', 0xf2c4b8) },
+    { part: m.green, material: finish('neon-sign-green', 0x62c93a) },
+    { part: m.clear, material: { ...finish('glass-clear', 0x9fc3cf, 0.2), opacity: 0.35, doubleSided: true } },
+    { part: m.sill, material: finish('cladding-sill', 0x82888f) },
+  ].filter((x) => x.part.triangles)
+  const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
+  const glb = writeGlb('One Times Square', parts, {
+    license: 'CC0-1.0', bearing: BEARING, elevation: 0, height: MAST_TOP,
+    frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
+    replaces: ['way/266170825', 'way/109285744', 'way/109285746', 'way/266774911', 'way/1117680745'],
+  })
+  console.log(`${det ? 'detail' : 'low'}: ${triangles} triangles, ${glb.length} bytes; ${parts.map((x) => `${x.material.name} ${x.part.triangles}`).join(', ')}`)
+  if (triangles > (det ? 40000 : 5000) || glb.length > (det ? 1_500_000 : 250_000)) throw new Error('budget exceeded')
+  await Bun.write(new URL(`../models/nyc-one-times-square${det ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
+}
