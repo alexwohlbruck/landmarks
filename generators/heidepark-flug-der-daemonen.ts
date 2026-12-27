@@ -79,8 +79,10 @@
  * "(28429692666)" and "(28365260352)" (Martin Lewison, 2016),
  * "FlugDerDämonenZug.jpg" and "WingCoasterHeideParkResort.jpg"; about 5 m wide,
  * published; the cars' spacing is scaled off the last of these. The painting of
- * the masks is left out. The train is far wider than the way the supports were
- * set clear of, so its wings brush some of them.
+ * the masks is left out. In the close-up model the supports keep clear of the
+ * wings, 2.5 m to either side: most lean or bend their heads on the same feet, two
+ * feet stand 1 to 1.4 m off their estimated places, and the walk at the
+ * crest ends 6.5 m sooner. The station's doors open on a dark passage.
  *
  * Clearance (estimated): Supports that met the track or a train's way are routed round it.
  */
@@ -89,6 +91,7 @@ import {
   ORIGIN, add, allFrames, along, catwalk, clear, cutAtDatum, dot, fineTrack, legs, mul, poly, report, reroll, ribbon, slab, terrain, toLonLat, tube, unit, walls,
   type Leg, type P2, measured, nearest,
 } from './heidepark-krake'
+import { driveThrough } from './coaster-doorway'
 import { train, type CarParts } from './coaster-train'
 import { strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
@@ -157,6 +160,9 @@ const SLATE = finish('slate-blue', 0x78838c)
 const TIMBER = finish('dark-timber', 0x554b46)
 const BRICK = finish('ruin-brick', 0x966455)
 const TRACK = { W: 1.9, RAIL: 0.35, DEPTH: 1.25, SPINE: 0.9 }
+
+/** The way the train's wings need, the bolted flanges of the columns kept clear too. */
+const WINGS = { hw: 2.62, hi: 1.6 }
 
 /** Supports: the track point they carry, their feet, and the ground there (`gz`, DGM1), in m NHN. */
 const LEGS: Leg[] = [
@@ -266,14 +272,14 @@ function rolled(k: CoasterKit, D: number) {
 type Parts = Record<'white' | 'green' | 'brick' | 'plaster' | 'slate' | 'timber', Part>
 function theme(k: CoasterKit, F: TrackFrame[], D: number, fine: boolean, P: Parts) {
   const M = (x: number, y: number, z: number): V3 => { const [a, b] = k.toModel([x, y]); return [a, b, z - D] }
-  legs(P.green, k, F, LEGS.map((l) => ({ ...l, gz: l.gz!.map((z) => z - D), to: [l.to[0], l.to[1], l.to[2] - D] as V3 })), TRACK.DEPTH, fine ? 10 : 6, fine ? P.plaster : undefined, -1.1)
+  legs(P.green, k, F, LEGS.map((l) => ({ ...l, gz: l.gz!.map((z) => z - D), to: [l.to[0], l.to[1], l.to[2] - D] as V3 })), TRACK.DEPTH, fine ? 10 : 6, fine ? P.plaster : undefined, -1.1, fine ? WINGS : undefined)
   const near = (x: number, y: number, z: number) => { const q = M(x, y, z); return F.reduce((m, f, i) => (Math.hypot(...sub(f.p, q)) < Math.hypot(...sub(F[m].p, q)) ? i : m), 0) }
   // The lift's wide stairs run on past the crest to the head of the drop; the brakes have a walk each side.
-  catwalk(P.slate, F.slice(near(58.4, 186.5, 77.8), near(63.2, 239, 110.8) + 1).map((f) => { const up = unit(sub([0, 0, 1], mul(f.t, f.t[2]))); return { ...f, up, left: cross(up, f.t) } }), { off: 1.0, w: 2.7, dz: -0.55, rail: fine ? P.white : undefined })
+  catwalk(P.slate, F.slice(near(58.4, 186.5, 77.8), near(...(fine ? [62.4, 232.7, 111.5] : [63.2, 239, 110.8]) as V3) + 1).map((f) => { const up = unit(sub([0, 0, 1], mul(f.t, f.t[2]))); return { ...f, up, left: cross(up, f.t) } }), { off: 1.0, w: 2.7, dz: -0.55, rail: fine ? P.white : undefined })
   catwalk(P.slate, F.slice(near(140.7, 152, 82.9), near(84.6, 162, 77.3) + 1), { off: 1.0, w: 1.75, dz: -0.35, rail: fine ? P.white : undefined })
   if (fine) {
     // Cross beams that carry the lift's stairs, and the control boxes beside the crest.
-    for (let i = near(58.8, 190, 80); i < near(62.8, 236, 111); i += 7) { const f = F[i], u = unit(sub([0, 0, 1], mul(f.t, f.t[2]))), l = cross(u, f.t); slab(P.white, add(f.p, mul(u, -1.05)), mul(l, 3.6), mul(f.t, 0.12), mul(u, 0.14)) }
+    for (let i = near(58.8, 190, 80); i < near(62.4, 232.7, 111.5); i += 7) { const f = F[i], u = unit(sub([0, 0, 1], mul(f.t, f.t[2]))), l = cross(u, f.t); slab(P.white, add(f.p, mul(u, -1.05)), mul(l, 3.6), mul(f.t, 0.12), mul(u, 0.14)) }
     for (const sg of [1, -1]) { const f = F[near(62, 229, 111.6)]; slab(P.slate, add(f.p, add(mul(f.left, sg * 3.5), [0, 0, 0.7])), mul(f.t, 0.5), mul(f.left, 0.25), [0, 0, 0.5]) }
   }
 
@@ -293,10 +299,12 @@ function theme(k: CoasterKit, F: TrackFrame[], D: number, fine: boolean, P: Part
     g(0, door.a, floor); g(door.b, B, floor); g(door.a, door.b, door.top)
     // The dark of the hall behind the doors, and the beam over them.
     const inn = mul(out, -1.6)
-    poly(P.timber, [Q(u, door.a, door.sill), Q(u, door.b, door.sill), Q(u, door.b, door.top), Q(u, door.a, door.top)].map((q) => add(q, inn)), out)
+    if (!fine) poly(P.timber, [Q(u, door.a, door.sill), Q(u, door.b, door.sill), Q(u, door.b, door.top), Q(u, door.a, door.top)].map((q) => add(q, inn)), out)
     for (const [v, s] of [[door.a, 1], [door.b, -1]]) poly(P.timber, [Q(u, v, door.sill), add(Q(u, v, door.sill), inn), add(Q(u, v, door.top), inn), Q(u, v, door.top)], mul(nv, s))
     slab(P.slate, add(Q(u, (door.a + door.b) / 2, door.top + 0.05), mul(out, 0.15)), mul(nv, (door.b - door.a) / 2 + 0.3), mul(out, 0.3), [0, 0, 0.28])
   }
+  // The close-up model's train runs through: a dark passage from door to door, as wide as its wings need.
+  if (fine) driveThrough(P.timber, P.timber, ([[1.6, door.a], [L - 1.6, door.a], [L - 1.6, door.b], [1.6, door.b]] as P2[]).map(([u, v]): P2 => { const q = Q(u, v, 0); return [q[0], q[1]] }), door.sill - D, door.top - D, F, { half: 2.7, under: 1.5, over: 1.8 })
   // Long walls and the roof, its verge standing 0.5 m out.
   poly(P.plaster, [Q(0, 0, floor), Q(L, 0, floor), Q(L, 0, 79.7), Q(0, 0, 79.7)], mul(nv, -1))
   poly(P.plaster, [Q(0, B, floor), Q(L, B, floor), Q(L, B, 80.9), Q(0, B, 80.9)], nv)

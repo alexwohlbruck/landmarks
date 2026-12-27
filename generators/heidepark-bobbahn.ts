@@ -63,6 +63,11 @@
  * from "Heidepark-bobbahn.webm", pedder63, CC BY 3.0, 2011. The gold train in those photos was
  * repainted for the Transsilvanien area; no open photo shows today's six, so the colour, the
  * bordeaux of train 1, is as heide-park-world.de lists it, and its shade is a guess.
+ * For the bobs the close-up model differs from the low one: the castle has a doorway in
+ * its north wall where the first lift leaves it (no open photo shows that wall), the sheds
+ * and tunnels are open, all joined by dark passages, and the eaves of the timber roof
+ * beside the second lift stand 0.3 m higher. Two posts of that roof stood in the trough
+ * and are moved 0.6 and 1.25 m east in both models.
  */
 import type { TrackFrame } from './coaster-kit'
 import { ORIGIN, add, bore, catwalk, dot, mul, openWalls, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
@@ -204,9 +209,9 @@ function trough(p: Part, F: Frame[], fine: boolean) {
   // Rim pipes, and the big pipe low on each flank.
   for (const e of [0, 1]) tube(p, K.map((f) => { const a = arc(f, 1)[e]; return rim(f, a, R + 0.04) }), K.map(() => 0.1), 4, 'both')
   for (const e of [-1, 1]) tube(p, K.map((f) => rim(f, (e * 33 * Math.PI) / 180, R + T + 0.1)), K.map(() => 0.14), 5, 'both')
-  // Ribs every 1.8 m round the outside.
+  // Ribs every 1.9 m round the outside.
   const L = F[F.length - 1].s
-  for (let s = F[0].s + 0.8, i = 0; s < L; s += 1.8) {
+  for (let s = F[0].s + 0.8, i = 0; s < L; s += 1.9) {
     while (F[i].s < s) i++
     if (F[i].s > L - 0.1) break // it would stand out past the end
     const f = F[i], a = arc(f, 5), h = mul(f.t, 0.07)
@@ -237,7 +242,7 @@ function rails(P: Parts, F: Frame[], fine: boolean, sides = [1, -1]) {
       prev = f
     }
     // The chain and its trough, or the brake fins, down the middle.
-    for (let i = 0; i + 1 < K.length; i++) { const q = (f: Frame, l: number, u: number) => at(f, l, u), a = K[i], b = K[i + 1]; poly(P.dark, [q(a, 0.16, 0.1), q(a, -0.16, 0.1), q(b, -0.16, 0.1), q(b, 0.16, 0.1)], [0, 0, 1]); poly(P.dark, [q(a, 0.16, -0.05), q(a, -0.16, -0.05), q(b, -0.16, -0.05), q(b, 0.16, -0.05)], [0, 0, -1]); for (const e of [1, -1]) poly(P.dark, [q(a, e * 0.16, 0.1), q(b, e * 0.16, 0.1), q(b, e * 0.16, -0.05), q(a, e * 0.16, -0.05)], mul(a.left, e)) }
+    for (let i = 0; i + 1 < K.length; i++) { const q = (f: Frame, l: number, u: number) => at(f, l, u), a = K[i], b = K[i + 1]; poly(P.dark, [q(a, 0.16, 0.1), q(a, -0.16, 0.1), q(b, -0.16, 0.1), q(b, 0.16, 0.1)], [0, 0, 1]); for (const e of [1, -1]) poly(P.dark, [q(a, e * 0.16, 0.1), q(b, e * 0.16, 0.1), q(b, e * 0.16, -0.05), q(a, e * 0.16, -0.05)], mul(a.left, e)) }
   }
   catwalk(P.white, K, { off: 0.95, w: 0.65, dz: -0.05, sides, rail: fine ? P.white : undefined })
 }
@@ -431,18 +436,22 @@ function footbridge(P: Parts, fine: boolean) {
   gable(P.dark, q(-R - 0.2, 0, 78.35), q(R + 0.2, 0, 78.35), [{ h: 1.95, dz: 1.05 }, { h: 1.95, dz: 1.05 }], 0.14, P.dark)
 }
 
-/** The timber roofs over the low track by the hillside, and the mouths of its two tunnels. */
+/** The timber roofs over the low track by the hillside, and the mouths of its two tunnels. Returns the walls the train goes through, in pairs. */
 function sheds(P: Parts, all: Frame[], fine: boolean) {
-  const H = (z: number) => z - DATUM, up: V3 = [0, 0, 1]
+  const H = (z: number) => z - DATUM, up: V3 = [0, 0, 1], shed: Gate[] = [], court: Gate[] = [], plaza: Gate[] = []
   /** A hipped roof on posts or walls over a rectangle (centre, half length, half width, bearing of the length). */
   const hip = (x: number, y: number, a: number, b: number, deg: number, e: number, t: number, base: number, wall: boolean) => {
     const c = At(x, y), u: V3 = [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180), 0], v: V3 = [u[1], -u[0], 0], q = (i: number, j: number, z: number) => add([c[0], c[1], H(z)], add(mul(u, i), mul(v, j)))
     const r = Math.max(0, a - b), E = [q(-a, -b, e), q(a, -b, e), q(a, b, e), q(-a, b, e)], X = q(-r, 0, t), Y = q(r, 0, t)
     poly(P.dark, [E[0], E[1], Y, X], add(mul(v, -1), up)); poly(P.dark, [E[2], E[3], X, Y], add(v, up)); poly(P.dark, [E[1], E[2], Y], add(u, up)); poly(P.dark, [E[3], E[0], X], add(mul(u, -1), up)); poly(P.dark, E, [0, 0, -1])
-    if (wall) openWalls(P.dark, P.dark, [q(-a + 0.4, -b + 0.4, 0), q(a - 0.4, -b + 0.4, 0), q(a - 0.4, b - 0.4, 0), q(-a + 0.4, b - 0.4, 0)].map((k): P2 => [k[0], k[1]]), H(base), H(e), all)
-    else for (const i of [-1, 1]) for (const j of [-1, 1]) box(P.dark, q(i * (a - 0.4), j * (b - 0.4), 0), [0.16, 0, 0], [0, 0.16, 0], H(base), H(e), 'dD')
+    const ring = [q(-a + 0.4, -b + 0.4, 0), q(a - 0.4, -b + 0.4, 0), q(a - 0.4, b - 0.4, 0), q(-a + 0.4, b - 0.4, 0)].map((k): P2 => [k[0], k[1]])
+    if (wall && fine) { walls(P.dark, ring, H(base), H(e)); shed.push({ o: q(-a + 0.4, 0, base), n: u }, { o: q(a - 0.4, 0, base), n: u }) }
+    else if (wall) openWalls(P.dark, P.dark, ring, H(base), H(e), all)
+    else for (const i of [-1, 1]) for (const j of [-1, 1]) box(P.dark, q(i * (a - 0.4) + (i > 0 ? 0 : j < 0 ? 1.25 : 0.6), j * (b - 0.4), 0), [0.16, 0, 0], [0, 0.16, 0], H(base), H(e), 'dD')
   }
-  hip(141.6, 230.8, 3.6, 2.9, 97, 83.4, 84.9, 72.6, false)
+  // Its two west posts stand clear of the trough.
+  // The second lift climbs past the west end of this roof: its eaves stand 0.3 m higher in the close-up model.
+  hip(141.6, 230.8, 3.6, 2.9, 97, fine ? 83.7 : 83.4, 84.9, 72.6, false)
   hip(141.8, 224.6, 3.6, 2.5, 2, 78.4, 79.3, 72.2, true)
   /** A low vaulted timber tunnel along a line: board walls under a shallow roof. */
   const cover = (line: P2[], w: number, e: number, t: number, base: number) => {
@@ -454,18 +463,23 @@ function sheds(P: Parts, all: Frame[], fine: boolean) {
       poly(P.dark, [k(i, ...a), k(i, ...b), k(i + 1, ...b), k(i + 1, ...a)], a[1] === b[1] && a[1] === e ? [0, 0, -1] : o)
     }
     for (const [i, s] of [[0, -1], [p.length - 1, 1]]) for (const c of [[0, 1, 6, 7], [2, 3, 4, 5]]) poly(P.dark, c.map((j) => k(i, ...S[j])), [n[i][1] * s, -n[i][0] * s, 0])
+    return [0, p.length - 1].map((i): Gate => ({ o: k(i, 0, base), n: [n[i][1], -n[i][0], 0] }))
   }
   const thinOut = (l: P2[]) => (fine ? l : l.filter((_, i) => i % 2 === 0 || i === l.length - 1))
-  cover(thinOut([[142.7, 233.6], [142.6, 236.5], [142.7, 239.5], [143.2, 242.5], [144.4, 245.4], [146.6, 248], [149.6, 249.8], [152.8, 250.4]]), 2.9, 77.4, 78.7, 72.4)
-  cover(thinOut([[172, 234.4], [173.4, 231.8], [174, 229], [173.4, 226.2], [171.8, 224.2], [169, 223]]), 2.6, 76.4, 77.6, 72.4)
+  plaza.push(...cover(thinOut([[142.7, 233.6], [142.6, 236.5], [142.7, 239.5], [143.2, 242.5], [144.4, 245.4], [146.6, 248], [149.6, 249.8], [152.8, 250.4]]), 2.9, 77.4, 78.7, 72.4))
+  plaza.push(...cover(thinOut([[172, 234.4], [173.4, 231.8], [174, 229], [173.4, 226.2], [171.8, 224.2], [169, 223]]), 2.6, 76.4, 77.6, 72.4))
   footbridge(P, fine)
   // Tunnel mouths: concrete frames in the slope.
   for (const [x, y, dx, dy, z] of [[118.8, 236.8, 0, 1, 78.3], [137.9, 247.7, -0.2, 0.98, 76.3]]) {
     const c = At(x, y), u: V3 = [dx, dy, 0], v: V3 = [dy, -dx, 0]
-    for (const s of [1, -1]) box(P.rubble, add(add(c, mul(v, s * 2.1)), mul(u, 0.6)), mul(v, 0.35), mul(u, 0.8), H(z - 1.6), H(z + 2.6), 'd')
-    slab(P.rubble, add(add(c, mul(u, 0.6)), [0, 0, H(z + 2.9)]), mul(v, 2.45), mul(u, 0.8), [0, 0, 0.35])
+    // In the close-up model they reach back into the slope, over the passage.
+    const [mid, deep] = fine ? [1.4, 1.6] : [0.6, 0.8]
+    for (const s of [1, -1]) box(P.rubble, add(add(c, mul(v, s * 2.1)), mul(u, mid)), mul(v, 0.35), mul(u, deep), H(z - 1.6), H(z + 2.6), 'd')
+    slab(P.rubble, add(add(c, mul(u, mid)), [0, 0, H(z + 2.9)]), mul(v, 2.45), mul(u, deep), [0, 0, 0.35])
     poly(P.dark, [[-1.8, -1.2], [1.8, -1.2], [1.8, 2.6], [-1.8, 2.6]].map(([a, b]) => add(add(c, mul(v, a)), add(mul(u, 0.7), [0, 0, H(z + b)]))), mul(u, -1), true)
+    court.push({ o: add(add(c, mul(u, 0.7)), [0, 0, H(z)]), n: unit(court.length ? mul(u, -1) : u) })
   }
+  return { shed, court, plaza }
 }
 
 /** Where the wheels meet the trough and, on the lifts and brakes, the running pipes: above the trough's lowest line. */
@@ -481,7 +495,7 @@ const LOSS: [number, number] = [0.014, 0.004]
  * The stretches the model leaves out are joined here by smooth curves, all out of sight:
  * two under the court and the plaza, and the station in the castle.
  */
-function lap(A: Frame[], B: Frame[], C: Frame[], on: { lift: number; b0: number; b1: number; c0: number; c1: number }): { F: Place[]; mark: Record<'lift' | 'crest' | 'b0' | 'b1' | 'c0' | 'c1' | 'foot' | 'top' | 'platform', number> } {
+function lap(A: Frame[], B: Frame[], C: Frame[], on: { lift: number; b0: number; b1: number; c0: number; c1: number }): { F: Place[]; mark: Record<'lift' | 'crest' | 'b0' | 'b1' | 'c0' | 'c1' | 'foot' | 'top' | 'platform', number>; low: V3[]; court: P2; plaza: P2; hall: P2 } {
   type Bit = { p: V3; flat: boolean }
   const bits: Bit[] = [], take = (F: Frame[], rail: (i: number) => boolean) => F.forEach((f, i) => bits.push({ p: f.p, flat: rail(i) }))
   /** A curve from where the last bit ends through `via` to the start of `next`, leaving and arriving along the track. */
@@ -522,15 +536,19 @@ function lap(A: Frame[], B: Frame[], C: Frame[], on: { lift: number; b0: number;
   })
   F.forEach((f, i) => { if (i) s += Math.hypot(...sub(f.p, F[i - 1].p)); f.s = s })
   const at_ = (i: number) => F[i].s
-  return { F, mark: { lift: at_(0), crest: at_(A.slice(0, on.lift).reduce((m, f, i) => (f.p[2] > A[m].p[2] ? i : m), 0)), b0: at_(on.b0), b1: at_(on.b1), c0: at_(nB + on.c0), c1: at_(nB + on.c1), foot: at_(nC), top: at_(nS - 24), platform: at_(Math.round((nS + N) / 2)) } }
+  return { F, low: bits.map((b) => b.p), court: [A.length - 1, nB], plaza: [nB + B.length - 1, nC], hall: [nS - 1, N - 1], mark: { lift: at_(0), crest: at_(A.slice(0, on.lift).reduce((m, f, i) => (f.p[2] > A[m].p[2] ? i : m), 0)), b0: at_(on.b0), b1: at_(on.b1), c0: at_(nB + on.c0), c1: at_(nB + on.c1), foot: at_(nC), top: at_(nS - 24), platform: at_(Math.round((nS + N) / 2)) } }
 }
 /** Speeds the two sets of block brakes let the train go at, m/s. */
 const BLOCK = [4, 5.5]
 
+/** The lap, the same for the train and for the passages it needs. */
+function course() {
+  const A = frames(UPPER), B = frames(LOWER), C = frames(RETURN), near = (F: Frame[], q: V3) => { const m = M(...q); return F.reduce((k, f, i) => (Math.hypot(...sub(f.p, m)) < Math.hypot(...sub(F[k].p, m)) ? i : k), 0) }
+  return lap(A, B, C, { lift: near(A, [166, 276.9, 96.1]), b0: near(A, [122.4, 224.9, 90.9]), b1: near(A, [116.6, 210.8, 89.8]), c0: near(B, [132.4, 206, 79.4]), c1: near(B, [129.9, 191.4, 78.7]) })
+}
 /** The train on its way round. */
 function run() {
-  const A = frames(UPPER), B = frames(LOWER), C = frames(RETURN), near = (F: Frame[], q: V3) => { const m = M(...q); return F.reduce((k, f, i) => (Math.hypot(...sub(f.p, m)) < Math.hypot(...sub(F[k].p, m)) ? i : k), 0) }
-  const { F, mark: m } = lap(A, B, C, { lift: near(A, [166, 276.9, 96.1]), b0: near(A, [122.4, 224.9, 90.9]), b1: near(A, [116.6, 210.8, 89.8]), c0: near(B, [132.4, 206, 79.4]), c1: near(B, [129.9, 191.4, 78.7]) })
+  const { F, mark: m } = course()
   return train(F, trainCars(), {
     start: m.platform, lift: m.lift, crest: m.crest, brake: m.top, creep: 2.5, chain: 2.5, losses: LOSS, dwell: 8,
     drives: [{ from: m.b0 + 3, to: m.b1, speed: BLOCK[0] }, { from: m.c0 + 3, to: m.c1, speed: BLOCK[1] }, { from: m.foot, to: m.foot + 5, speed: 2.1 }, { from: m.foot + 5, to: m.top, speed: 2.1 }],
@@ -568,6 +586,34 @@ function trainCars(): CarParts[] {
   return Array.from({ length: 7 }, () => car)
 }
 
+/** A wall the train goes through, by a point on it and its normal along the way of travel. */
+interface Gate { o: V3; n: V3 }
+/**
+ * Opens `walls` where the low line `Q` passes the gates `a` and `b`, and joins the two
+ * openings by a dark passage, so that nothing stands in the train's way and nothing
+ * shows through. `half`, `lo` and `hi` are its reach from the line. The search runs
+ * from place `i` to place `j` of the line. Walls at the gates `through`, on the way, are opened too, and
+ * inside, the passage is a little wider, for bobs that lean.
+ */
+function passage(dark: Part, walls: Part[], Q: V3[], i: number, j: number, a: Gate, b: Gate, half: number, lo: number, hi: number, through: Gate[] = []) {
+  const N = Q.length, q = (k: number) => Q[((k % N) + N) % N], dir = (k: number) => { const d = sub(q(k + 1), q(k - 1)); return unit([d[0], d[1], 0]) }
+  const side = (g: Gate, k: number) => dot(sub(q(k), g.o), g.n), cross_ = (g: Gate, from: number, to: number) => { for (let k = from; k < to; k++) if (side(g, k) <= 0 && side(g, k + 1) > 0 && Math.hypot(q(k)[0] - g.o[0], q(k)[1] - g.o[1]) < 12) return k; throw new Error('the track does not pass the gate') }
+  const ka = cross_(a, i, j), kb = cross_(b, ka, j)
+  const ring = (k: number, g?: Gate): V3[] => { const t = dir(k), l: V3 = [-t[1], t[0], 0], w = g ? 0 : 0.45, d = g ? 0 : 0.25; return [[-half - w, lo - d], [half + w, lo - d], [half + w, hi], [-half - w, hi]].map(([x, z]) => { const c = add(q(k), add(mul(l, x), [0, 0, z])); return g ? add(c, mul(t, dot(sub(g.o, c), g.n) / dot(t, g.n))) : c }) }
+  const none = new Part()
+  for (const [g, k] of [[a, ka], [b, kb], ...through.map((g) => [g, cross_(g, ka - 2, kb + 2)] as const)] as const) {
+    // Inner walls make way for the wider passage.
+    const w = g === a || g === b ? half : half + 0.5, t = dir(k), m = Math.ceil((0.4 + w * Math.sqrt(Math.max(0, 1 / dot(t, g.n) ** 2 - 1))) / 0.5)
+    bore(walls, none, none, [k - m, k + m + 1].map((c) => ({ p: add(q(k), mul(t, (c - k) * 0.5)), left: [-t[1], t[0], 0] as V3 })), [[-w, lo - w + half], [w, lo - w + half], [w, hi], [-w, hi]], 0)
+  }
+  // Rings well clear of both gates, closer together where the way bends.
+  const R = [ring(ka, a)]
+  for (let k = ka + 1, last = ka; k < kb; k++) if (side(a, k) > half * 0.8 || k > ka + 12) { if (Math.hypot(...sub(q(k), q(kb))) < half * 0.8 + 0.6) break; if (last !== ka && dot(dir(k), dir(last)) > Math.cos(0.3) && k - last < 24) continue; R.push(ring(k)); last = k }
+  R.push(ring(kb, b))
+  for (let k = 0; k + 1 < R.length; k++) { const A = R[k], B = R[k + 1], m = mul([...A, ...B].reduce(add), 1 / 8); for (let e = 0; e < 4; e++) { const f = (e + 1) % 4, inn = sub(m, mul(add(add(A[e], A[f]), add(B[e], B[f])), 0.25)); poly(dark, [A[e], A[f], B[f], B[e]], inn) } }
+}
+const take = (to: Part, from: Part) => { to.pos.push(...from.pos); to.nrm.push(...from.nrm); to.uv.push(...from.uv) }
+
 const make = (): Parts => ({ white: new Part(), green: new Part(), tile: new Part(), dark: new Part(), rubble: new Part(), window: new Part() })
 function build(fine: boolean) {
   const P = make(), A = frames(UPPER), B = frames(LOWER), C = frames(RETURN), all = [...A, ...B, ...C]
@@ -600,10 +646,23 @@ function build(fine: boolean) {
       q = add(e, mul(l, n % 2 ? -1 : 1))
     }
   }
-  castle(P, fine); sheds(P, all, fine)
+  // The close-up model's castle and sheds are built apart, to be opened for the train.
+  const C1 = fine ? { ...P, white: new Part() } : P, S1 = fine ? { ...P, dark: new Part() } : P
+  castle(C1, fine)
+  const gates = sheds(S1, all, fine)
   // The run back goes into the castle by a doorway at the corner of its south bay.
   const last = C[C.length - 1].s, way = C.filter((f) => f.s >= last - 3.3)
-  bore([P.white], P.white, P.dark, [way[0], way[Math.floor(way.length / 2)], way[way.length - 1]], [[-1.5, -1.1], [1.5, -1.1], [1.5, 2.2], [-1.5, 2.2]], 0.12, true)
+  bore([C1.white], C1.white, P.dark, [way[0], way[Math.floor(way.length / 2)], way[way.length - 1]], [[-1.5, -1.1], [1.5, -1.1], [1.5, 2.2], [-1.5, 2.2]], 0.12, !fine)
+  if (fine) {
+    const { low, court, plaza, hall } = course(), end = way[way.length - 1], U: V3 = unit([0.103, 0.995, 0])
+    // Through the castle to its north wall: the station itself is not modelled.
+    passage(P.dark, [C1.white], low, hall[0] - 8, hall[1] + 12, { o: end.p, n: unit([end.t[0], end.t[1], 0]) }, { o: add(At(97, 244.9), mul(U, 32.3)), n: U }, 1.5, -1.1, 2.2, [{ o: At(97, 244.9), n: U }])
+    // Under the court, through the shed, and under the plaza from one timber tunnel to the other.
+    passage(P.dark, [S1.dark], low, court[0] - 8, court[1] + 12, gates.court[0], gates.court[1], 1.7, -0.4, 2)
+    passage(P.dark, [S1.dark], low, court[1], plaza[0], gates.shed[0], gates.shed[1], 2, -0.5, 2.2)
+    passage(P.dark, [S1.dark], low, plaza[0] - 8, plaza[1] + 12, gates.plaza[0], gates.plaza[3], 1.8, -0.4, 2, [gates.plaza[1], gates.plaza[2]])
+    take(P.white, C1.white); take(P.dark, S1.dark)
+  }
   // Nothing runs under the datum.
   for (const p of Object.values(P)) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i])
   if (!fine) console.log(`drawn ${A[A.length - 1].s.toFixed(0)} + ${B[B.length - 1].s.toFixed(0)} + ${C[C.length - 1].s.toFixed(0)} m; crest ${(Math.max(...A.map((f) => f.p[2])) + DATUM).toFixed(1)} m NHN; no column at ${lost.join(' | ') || '-'}`)
