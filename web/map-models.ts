@@ -3,6 +3,7 @@ import { AnimationMixer, AmbientLight, Box3, Camera, DirectionalLight, Group, In
   type AnimationClip, type Material, type MeshStandardMaterial, type Object3D, type Texture } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Asset } from '../src/release'
+import { glaze } from './glass'
 import { metalsIn, skyTexture } from './metal'
 import { nightGlb } from './night-model'
 import { BuildingTiles } from './building-tiles'
@@ -286,6 +287,7 @@ export class LandmarkModels implements CustomLayerInterface {
       // The map supplies a composed projection/view matrix, so Three's own
       // frustum extraction is unsuitable; visibility is determined geographically.
       root.traverse(object => { object.frustumCulled = false })
+      if (!url.endsWith('#night')) glaze(root)
       this.metals.push(...metalsIn(root).map(material => ({ material, night: url.endsWith('#night') })))
       const { coverage, ...ground } = groundOf(gltf.scene, gltf.animations)
       const model: Model = { asset, url, root, size: new Box3().setFromObject(root).getSize(new Vector3()), ...ground, base: 0 }
