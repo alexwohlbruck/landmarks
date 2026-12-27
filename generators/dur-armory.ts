@@ -359,7 +359,7 @@ function build(D: boolean) {
     { part: roof, material: PALETTE.roof },
     { part: dark, material: finish('bronze-sign', 0x6b6259) },
     { part: shade, material: finish('buff-brick-shade', 0xcab48c) },
-    { part: lamp, material: finish('lamp', 0xe9e4d6) },
+    { part: lamp, material: finish('neon-lantern', 0xe9e4d6) },
   ].filter((q, i, all) => q.part.triangles && all.findIndex((r) => r.part === q.part) === i)
   // Origin to the outline's centroid; positions are stored as (x, z, -y).
   for (const { part: p } of parts) for (let i = 0; i < p.pos.length; i += 3) { p.pos[i] -= ANCHOR[0]; p.pos[i + 2] += ANCHOR[1] }

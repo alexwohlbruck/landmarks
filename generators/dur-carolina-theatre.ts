@@ -144,7 +144,7 @@ function build(detail: boolean) {
     black: finish('canopy-black', 0x4a4f57, 0.5),
     red: finish('neon-red', 0xe8492f, 0.5),
     maroon: finish('theatre-maroon', 0x9c4a50),
-    lamp: finish('lamp', 0xf3ead6),
+    lamp: finish('neon-lantern', 0xf3ead6),
     mint: finish('neon-mint', 0x8fc0b2, 0.5),
     ...(detail ? { shade: finish('terracotta-shade', 0xcfc5b6), blue: finish('neon-blue', 0x7da4ee, 0.5), board: finish('neon-board', 0xfbf4e2, 0.5) } : {}),
   }, 'brick', detail)

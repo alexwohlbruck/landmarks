@@ -472,7 +472,7 @@ if (import.meta.main) {
         { part: q.white, material: finish('grey-trim', 0xdcdad3) },
         { part: q.green, material: PALETTE.copper },
         { part: q.wood, material: finish('dark-timber', 0x5d4c42) },
-        { part: q.lamp, material: finish('lamp-porch', 0xe8d9b4) },
+        { part: q.lamp, material: finish('neon-lantern', 0xe8d9b4) },
       ] : []),
     ], { osm: 'way/297615449', bearing: 2.75, height: 14.32 }, D)
   }

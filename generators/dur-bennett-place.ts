@@ -169,13 +169,13 @@ if (import.meta.main) {
   for (const D of [false, true]) {
     const q = build(D)
     emit('dur-bennett-place', 'Bennett Place Farmhouse', [
-      { part: q.board, material: finish('weathered-boards', 0xa58a6f, 0.95) },
+      { part: q.board, material: finish('weathered-boards', 0xb58763, 0.95) },
       { part: q.shake, material: finish('grey-shakes', 0x8f897f, 0.95) },
       { part: q.stone, material: finish('fieldstone', 0xb2976f, 0.95) },
       { part: q.glass, material: PALETTE.window },
       { part: q.dark, material: finish('dark-planks', 0x574839, 0.95) },
-      { part: q.frame, material: finish('pine-frames', 0xb9a181, 0.95) },
-      ...(D ? [{ part: q.aged, material: finish('aged-boards', 0x9b8168, 0.95) }] : []),
+      { part: q.frame, material: finish('pine-frames', 0xc79a70, 0.95) },
+      ...(D ? [{ part: q.aged, material: finish('aged-boards', 0xa67a58, 0.95) }] : []),
     ], { osm: 'way/433767629', bearing: 32.4, height: 7.4 }, D)
   }
 }

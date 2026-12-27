@@ -174,7 +174,7 @@ async function build(D: boolean) {
 
   await writeLod('dur-lilly-library', 'Lilly Library', [
     { part: brick, material: EAST.brick }, { part: marble, material: EAST.marble }, { part: roof, material: finish('membrane-roof', 0xa7a59f) },
-    { part: win, material: PALETTE.window }, { part: glass, material: PALETTE.glass }, { part: lamp, material: finish('lamp', 0xf0d9a8) },
+    { part: win, material: PALETTE.window }, { part: glass, material: PALETTE.glass }, { part: lamp, material: finish('neon-lantern', 0xf0d9a8) },
   ], {}, D)
   console.log(Object.entries({ brick, marble, roof, win, glass, lamp }).map(([n, p]) => `${n}:${p.triangles}`).join(' '))
 }
