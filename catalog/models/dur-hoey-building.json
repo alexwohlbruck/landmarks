@@ -1,0 +1,85 @@
+{
+  "id": "dur-hoey-building",
+  "file": "models/dur-hoey-building.glb",
+  "detail": "models/dur-hoey-building.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dur-hoey-building.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "georgian-revival",
+    "university",
+    "historic",
+    "nccu"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The oldest building on North Carolina Central University's campus, finished in 1929 to Atwood and Nash's design: red brick over a limestone ground storey, with a gabled entrance under a tall arched window. Called the Clyde R. Hoey Administration Building until 2019, when it was renamed for the university's founder.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Atwood and Nash",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000236"
+    },
+    {
+      "name": "Arthur Cleveland Nash",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000500"
+    }
+  ],
+  "references": [
+    {
+      "title": "NCCU James E. Shepard statue.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:NCCU_James_E._Shepard_statue.JPG",
+      "author": "RDUpedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "North Carolina Central University campus entranc.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:North_Carolina_Central_University_campus_entranc.JPG",
+      "author": "RDUpedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NCCU Bowl.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:NCCU_Bowl.JPG",
+      "author": "RDUpedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (2010 to latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "North Carolina Central University, National Register of Historic Places nomination (DH0372)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0372.pdf",
+      "author": "Claudia Roberts Brown"
+    },
+    {
+      "title": "Atwood and Nash",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000236",
+      "author": "North Carolina Architects & Builders, NC State University Libraries"
+    },
+    {
+      "title": "NCCU Removes Name Of Segregationist From Building",
+      "url": "https://www.wunc.org/race-demographics/2019-04-25/nccu-removes-name-of-segregationist-from-building",
+      "author": "WUNC"
+    }
+  ]
+}
