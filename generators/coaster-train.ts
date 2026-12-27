@@ -8,9 +8,11 @@
  * already make (head lost per metre is a + b x head). Keyframes are placed
  * only where a straight blend between them would leave the track by more than
  * a given distance, so a long lift costs two and a loop costs a dozen.
+ * Only the close-up model gets a train.
  *
  * Author a car with x forward, y to the riders' left and z up, its origin on
- * the rails' tops half way along the car.
+ * the rails' tops half way along the car. Under an inverted or suspended
+ * track, whose frames' up is still the riders' up, the car hangs below z = 0.
  */
 import type { AnimationSpec, GlbOptions, MaterialSpec, NodeSpec, Quat } from './mesh'
 import { Part, cross, sub, type V3 } from './mesh'
@@ -34,6 +36,12 @@ export interface Ride {
   losses: [number, number]
   /** Seconds in the station. */
   dwell: number
+  /**
+   * Launches and mid-course brakes, in ride order: from `from` to `to` the
+   * train is driven or slowed evenly to `speed`. A ride with a launch and no
+   * lift puts `lift` and `crest` where its first launch begins.
+   */
+  drives?: { from: number; to: number; speed: number }[]
 }
 
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
@@ -75,13 +83,19 @@ function timetable(F: Place[], r: Ride, length: number, dt: number) {
   const crest = rel(r.crest), brake = rel(r.brake), lift = rel(r.lift)
   // The whole train rises and falls, not its middle alone.
   const height = (s: number) => [-0.4, -0.2, 0, 0.2, 0.4].reduce((h, k) => h + at(r.start + s + k * length).p[2], 0) / 5
-  const v = new Float64Array(n + 1)
+  const drives = (r.drives ?? []).map((d) => ({ from: rel(d.from), to: rel(d.to), speed: d.speed, v0: 0 })), v = new Float64Array(n + 1)
   let head = height(crest) + r.chain ** 2 / 19.62, slowest = Infinity, fastest = 0
   for (let i = 0; i <= n; i++) {
     const s = i * step
     if (s < lift) v[i] = r.creep
     else if (s < crest) v[i] = r.chain
     else if (s < brake) {
+      const d = drives.find((q) => s >= q.from && s <= q.to)
+      if (d) {
+        d.v0 ||= Math.max(0.5, v[i - 1])
+        const k = Math.min(1, (s - d.from + step) / (d.to - d.from)); v[i] = Math.sqrt(d.v0 ** 2 + (d.speed ** 2 - d.v0 ** 2) * k)
+        head = height(s) + v[i] ** 2 / 19.62; fastest = Math.max(fastest, v[i]); continue
+      }
       const e = head - height(s)
       if (e <= 0.05) throw new Error(`the train stalls ${s.toFixed(0)} m from the station`)
       v[i] = Math.sqrt(19.62 * e); head -= (r.losses[0] + r.losses[1] * e) * step

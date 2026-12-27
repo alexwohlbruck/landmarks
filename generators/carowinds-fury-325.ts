@@ -73,7 +73,7 @@
  * "ENTRANCE" under them are 0.1 m high and left out, as are fences, planting
  * and the safety nets.
  *
- * Moves (STYLE.md, "Animation"): one of the ride's trains, eight cars of four,
+ * The close-up models move (STYLE.md, "Animation"): one of the ride's trains, eight cars of four,
  * runs the measured track in a loop of about 2 min, empty. Its speed is the
  * energy check's; lift, station and brakes are paced by estimate. Frame 0 has
  * it standing in the station.
@@ -687,34 +687,24 @@ function markers(P: Parts, fine: boolean) {
  * The train: eight cars of four seats in a row, teal shells on a black chassis
  * with lime side panels, a low black nose in front (A Fury 325 train heading
  * toward the turnaround, ThrillZing). x forward, y left, z up from the rails.
- * The low model joins the cars in pairs.
  */
-function trainCars(fine: boolean): CarParts[] {
+function trainCars(): CarParts[] {
   const make = (nose: boolean): CarParts => {
-    const teal = new Part(), lime = new Part(), dark = new Part(), H = PITCH / 2
-    for (const x0 of fine ? [0] : [H, -H]) {
-      const x = x0 + 0.1
-      if (fine) {
-        slab(dark, [x0, 0, 0.42], [0.93, 0, 0], [0, 0.62, 0], [0, 0, 0.14])
-        for (const s of [1, -1]) {
-          slab(dark, [x - 0.1, s * 0.84, 0.02], [0.34, 0, 0], [0, 0.11, 0], [0, 0, 0.26], s > 0 ? 'b' : 'B')
-          slab(lime, [x - 0.15, s * 1.12, 0.72], [0.42, 0, 0.06], [0, 0.1, 0], [-0.08, 0, 0.17])
-        }
-        for (const y of [0.93, 0.31, -0.31, -0.93]) {
-          slab(teal, [x, y, 0.94], [0.3, 0, 0.04], [0, 0.26, 0], [0, 0, 0.09])
-          slab(teal, [x - 0.42, y, 1.42], [0.08, 0, 0.02], [0, 0.26, 0], [-0.16, 0, 0.5])
-        }
-      } else {
-        slab(teal, [x - 0.36, 0, 1.36], [0.12, 0, 0], [0, 1.2, 0], [-0.17, 0, 0.55], 'd')
-        slab(lime, [x - 0.1, 0, 0.72], [0.45, 0, 0], [0, 1.24, 0], [0, 0, 0.16], 'd')
-      }
+    const teal = new Part(), lime = new Part(), dark = new Part()
+    slab(dark, [0, 0, 0.42], [0.93, 0, 0], [0, 0.62, 0], [0, 0, 0.14])
+    for (const s of [1, -1]) {
+      slab(dark, [0, s * 0.84, 0.02], [0.34, 0, 0], [0, 0.11, 0], [0, 0, 0.26], s > 0 ? 'b' : 'B')
+      slab(lime, [-0.05, s * 1.12, 0.72], [0.42, 0, 0.06], [0, 0.1, 0], [-0.08, 0, 0.17])
     }
-    if (!fine) slab(dark, [0, 0, 0.35], [2 * H - 0.05, 0, 0], [0, 0.9, 0], [0, 0, 0.2], 'dD')
-    if (nose) { slab(dark, [fine ? 1.2 : H + 1.15, 0, 0.55], [0.35, 0, 0], [0, 0.75, 0], [0, 0, 0.3], 'd'); if (fine) slab(dark, [1.3, 0, 0.98], [0.2, 0, -0.1], [0, 0.55, 0], [-0.1, 0, 0.14], 'd') }
+    for (const y of [0.93, 0.31, -0.31, -0.93]) {
+      slab(teal, [0.1, y, 0.94], [0.3, 0, 0.04], [0, 0.26, 0], [0, 0, 0.09])
+      slab(teal, [-0.32, y, 1.42], [0.08, 0, 0.02], [0, 0.26, 0], [-0.16, 0, 0.5])
+    }
+    if (nose) { slab(dark, [1.2, 0, 0.55], [0.35, 0, 0], [0, 0.75, 0], [0, 0, 0.3]); slab(dark, [1.3, 0, 0.98], [0.2, 0, -0.1], [0, 0.55, 0], [-0.1, 0, 0.14], 'd') }
     return [{ part: teal, material: TEAL }, { part: lime, material: LIME }, { part: dark, material: DARK }]
   }
   const first = make(true), rest = make(false)
-  return Array.from({ length: fine ? 8 : 4 }, (_, i) => (i ? rest : first))
+  return Array.from({ length: 8 }, (_, i) => (i ? rest : first))
 }
 /** Metres from one car to the next. */
 const PITCH = 1.95
@@ -747,10 +737,10 @@ if (import.meta.main) {
   }
   const platform = nearest(F, add(M(39.3, 272.3, 197), mul(unit([18.3, 7.4, 0]), 9.8)))
   for (const level of ['', '.detail', '.below']) {
-    const fine = level !== '', run = train(F, trainCars(fine), { start: platform.s, lift: F[LIFT[0]].s, crest: F[F.length - 1].s, brake: F[BRAKES[0]].s, creep: 3, chain: 6, losses: [0.009, 0.0003], dwell: 10 }, { pitch: fine ? PITCH : 2 * PITCH, base: fine ? 1.2 : 2.6, off: fine ? 0.06 : 0.6, twist: fine ? 1.5 : 6 })
+    const fine = level !== '', run = fine ? train(F, trainCars(), { start: platform.s, lift: F[LIFT[0]].s, crest: F[F.length - 1].s, brake: F[BRAKES[0]].s, creep: 3, chain: 6, losses: [0.009, 0.0003], dwell: 10 }, { pitch: PITCH, base: 1.2, off: 0.06, twist: 1.5 }) : undefined
     const P = build(level !== '', level === '.below'), used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-fury-325${level}.glb`, import.meta.url).pathname
     const glb = writeGlb('Fury 325', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 99, trackLength: 2012 }, run)
-    console.log(run.report)
+    if (run) console.log(run.report)
     await Bun.write(out, glb)
     console.log(`${level.slice(1) || 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
   }

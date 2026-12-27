@@ -445,9 +445,9 @@ animation will draw.
   shared by several nodes once per node.
 - **Coaster trains** come from `generators/coaster-train.ts`: one node per car,
   run round the ride's own measured track at the speed its energy gives.
-  Keyframes stand only where the track bends (0.05 m off the rails at most in
-  the close-up model, about 0.5 m in the low one, where cars are joined in
-  pairs). It starts standing in the station.
+  Only the close-up model gets one. Keyframes stand only where the track bends,
+  so that a car is never more than about 0.05 m off its rails. It starts
+  standing in the station, empty, in the colours the real train has today.
 
 The server sizes a moving node as a sphere about its pivot that holds it
 in any pose, so its `height` can come out a little over the real one.
