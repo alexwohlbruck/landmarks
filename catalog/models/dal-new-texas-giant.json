@@ -24,6 +24,36 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Rocky Mountain Construction",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (2011)",
+      "url": "https://rockymtnconstruction.com/"
+    },
+    {
+      "name": "Alan Schilke",
+      "kind": "person",
+      "role": "designer of the roller coaster (2011)",
+      "url": "https://en.wikipedia.org/wiki/Alan_Schilke"
+    },
+    {
+      "name": "Dinn Corporation",
+      "kind": "organization",
+      "role": "manufacturer of the original wooden roller coaster (1990)",
+      "url": "https://en.wikipedia.org/wiki/Dinn_Corporation"
+    },
+    {
+      "name": "Curtis D. Summers",
+      "kind": "person",
+      "role": "designer of the original wooden roller coaster (1990)",
+      "url": "https://en.wikipedia.org/wiki/Curtis_D._Summers"
     }
   ],
   "references": [
@@ -74,8 +104,97 @@
       "url": "https://commons.wikimedia.org/wiki/File:New_Texas_Giant_2023_1.jpg",
       "author": "Jeremy Thompson",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "New Texas Giant 06",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Texas_Giant_06.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "New Texas Giant 08",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Texas_Giant_08.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "New Texas Giant 2025 1",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Texas_Giant_2025_1.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "New Texas Giant logo",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Texas_Giant_logo.jpg",
+      "author": "Freddo",
+      "license": "CC0"
+    },
+    {
+      "title": "Six Flags Over Texas (the station from the east)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/51765669042/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Six Flags Over Texas (the first drop at night)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/51766481411/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Six Flags Over Texas (the lift at night)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/51766475806/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Six Flags Over Texas (the red train in the station)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52900772617/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Six Flags Over Texas (the red train from the front)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52901505024/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Six Flags Over Texas (the black train from the front)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/51767406350/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Six Flags Over Texas (the blue train on an overbanked turn)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/51765701057/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Airtime!",
+      "url": "https://www.flickr.com/photos/coastermatt/7771226888/",
+      "author": "Matthew Nelson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, TX_Pecos_Dallas_B3_2018 (flown March 2019)",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/TX_Pecos_Dallas_B3_2018/ept.json",
+      "author": "USGS",
+      "license": "Public domain"
+    },
+    {
+      "title": "New Texas Giant (RCDB 11662)",
+      "url": "https://rcdb.com/11662.htm"
+    },
+    {
+      "title": "New Texas Giant",
+      "url": "https://en.wikipedia.org/wiki/New_Texas_Giant",
+      "author": "Wikipedia"
     }
   ],
   "file": "models/dal-new-texas-giant.glb",
-  "source": "generators/dal-new-texas-giant.ts"
+  "source": "generators/dal-new-texas-giant.ts",
+  "detail": "models/dal-new-texas-giant.detail.glb",
+  "detailZoom": 16
 }

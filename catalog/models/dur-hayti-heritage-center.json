@@ -1,0 +1,76 @@
+{
+  "id": "dur-hayti-heritage-center",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "arts-center",
+    "historic",
+    "gothic-revival",
+    "black-history"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Samuel Linton Leary",
+      "kind": "person",
+      "role": "architect of the church (1891)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000290"
+    }
+  ],
+  "detail": "models/dur-hayti-heritage-center.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Church from the north-east (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-07-23_St_Joseph%27s_AME_Church.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St. Joseph's African Methodist Episcopal Church (National Register nomination, 1976)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0009.pdf",
+      "author": "Mary Alice Hinson and John B. Flowers III",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "SAH Archipedia: Hayti Heritage Center",
+      "url": "https://sah-archipedia.org/buildings/NC-01-063-0011",
+      "author": "Society of Architectural Historians",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Hayti Heritage Center: the vévé on the steeple",
+      "url": "https://www.hayti.org/mission-and-vision",
+      "author": "Hayti Heritage Center",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-hayti-heritage-center.glb",
+  "source": "generators/dur-hayti-heritage-center.ts"
+}

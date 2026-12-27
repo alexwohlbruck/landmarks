@@ -1,0 +1,89 @@
+{
+  "id": "gso-renaissance-plaza",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "high-rise",
+    "postmodern",
+    "office"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/gso-renaissance-plaza.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "HKS, Inc.",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/HKS,_Inc."
+    }
+  ],
+  "references": [
+    {
+      "title": "Renaissance Plaza, Greensboro, NC (48988226902).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Renaissance_Plaza,_Greensboro,_NC_(48988226902).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Renaissance Plaza, Greensboro, NC (48988227032).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Renaissance_Plaza,_Greensboro,_NC_(48988227032).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "United Guaranty Building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:United_Guaranty_Building.jpg",
+      "author": "Ptncsu12",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NewBridgeBankPark.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NewBridgeBankPark.jpg",
+      "author": "Badbadb",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Yadkin Bank Park.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Yadkin_Bank_Park.jpg",
+      "author": "Indy beetle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Greensboro banner Skyline.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Greensboro_banner_Skyline.jpg",
+      "author": "Mx. Granger",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "List of tallest buildings in North Carolina, Wikipedia (height, citing Emporis)",
+      "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_North_Carolina"
+    },
+    {
+      "title": "North Carolina Architecture, May/June 1989, p. 10 (architects, storeys, materials)",
+      "url": "https://www.usmodernist.org/AIANC/AIANC-1989-05-06.pdf",
+      "author": "AIA North Carolina"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2010, 2012-2015, 2016-2019, latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/gso-renaissance-plaza.glb",
+  "source": "generators/gso-renaissance-plaza.ts"
+}

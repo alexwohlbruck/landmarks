@@ -1,0 +1,15 @@
+{
+  "id": "dur-university-tower",
+  "name": "University Tower",
+  "model": "dur-university-tower",
+  "place": "durham-area",
+  "lng": -78.959281,
+  "lat": 35.9716492,
+  "bearing": 15.77,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/142488161"
+  ],
+  "wikidata": "Q131465737"
+}

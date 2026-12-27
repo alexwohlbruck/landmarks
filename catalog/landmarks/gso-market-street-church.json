@@ -1,0 +1,15 @@
+{
+  "id": "gso-market-street-church",
+  "name": "West Market Street United Methodist Church",
+  "model": "gso-market-street-church",
+  "place": "greensboro-area",
+  "lng": -79.792891,
+  "lat": 36.0729136,
+  "bearing": 2.85,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/325370759"
+  ],
+  "wikidata": "Q14708272"
+}

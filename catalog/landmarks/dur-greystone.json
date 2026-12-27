@@ -1,0 +1,15 @@
+{
+  "id": "dur-greystone",
+  "name": "Greystone Inn",
+  "model": "dur-greystone",
+  "place": "durham-area",
+  "lng": -78.9113468,
+  "lat": 35.9920361,
+  "bearing": 2.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/297410185"
+  ],
+  "wikidata": "Q19462081"
+}

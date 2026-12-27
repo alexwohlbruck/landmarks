@@ -1,0 +1,15 @@
+{
+  "id": "dur-first-baptist-church",
+  "name": "First Baptist Church",
+  "model": "dur-first-baptist-church",
+  "place": "durham-area",
+  "lng": -78.8965995,
+  "lat": 35.9966715,
+  "bearing": 24.63,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/34415878"
+  ],
+  "wikidata": "Q131452655"
+}

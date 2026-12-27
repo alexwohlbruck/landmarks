@@ -1,0 +1,15 @@
+{
+  "id": "dur-first-presbyterian-church",
+  "name": "First Presbyterian Church",
+  "model": "dur-first-presbyterian-church",
+  "place": "durham-area",
+  "lng": -78.8977715,
+  "lat": 35.9938758,
+  "bearing": 35.23,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/34415865"
+  ],
+  "wikidata": "Q131452635"
+}

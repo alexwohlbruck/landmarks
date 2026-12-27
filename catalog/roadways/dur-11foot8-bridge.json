@@ -1,0 +1,11 @@
+{
+  "landmark": "dur-11foot8-bridge",
+  "datum": "NAVD88",
+  "source": "Rail top 5.15 m over the road (117.6-117.8 m, USGS 3DEP bare earth), from photos scaled on the published 12 ft 8 in clearance; +/- 0.3 m, set within that to the model's rails. No lidar covers the bridge",
+  "zero": 117.79,
+  "roadways": [
+    { "kind": "rail", "layer": 1, "ways": [65155397], "spread": null,
+      "line": [[-78.9102633, 35.9991491, 122.94], [-78.9101316, 35.9990755, 122.94], [-78.9099999, 35.9990019, 122.94]] }
+  ],
+  "unsurveyed": []
+}

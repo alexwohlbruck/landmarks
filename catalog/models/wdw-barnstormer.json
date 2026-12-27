@@ -19,10 +19,135 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the attraction and its scenery",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Peter Clerx",
+      "kind": "person",
+      "role": "designer of the roller coaster"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/wdw-barnstormer.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018, flown 2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Barnstormer, Roller Coaster DataBase (Vekoma, Peter Clerx)",
+      "url": "https://rcdb.com/274.htm"
+    },
+    {
+      "title": "The Barnstormer, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Barnstormer"
+    },
+    {
+      "title": "The Barnstormer 2012 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Barnstormer_2012.jpg",
+      "author": "Martin Lewison from The Hague, Zuid-Holland, The Netherlands",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Goofy Rollercoaster - panoramio (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Goofy_Rollercoaster_-_panoramio.jpg",
+      "author": "Ivan Curra",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Barnstormer (Magic Kingdom) 1 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Barnstormer_(Magic_Kingdom)_1.jpg",
+      "author": "Wacky Windjammer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "WDW Magic Kingdom Storybook Circus (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:WDW_Magic_Kingdom_Storybook_Circus.jpg",
+      "author": "zannaland",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Barnstormer logo (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Barnstormer_logo.svg",
+      "author": "The Walt Disney Company",
+      "license": "Public domain"
+    },
+    {
+      "title": "Magic Kingdom (Flickr 8210458178)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8210458178/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (Flickr 8210457488)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8210457488/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (Flickr 8210458586)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8210458586/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (Flickr 8210458316)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8210458316/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (Flickr 8210457728)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8210457728/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Magic Kingdom (Flickr 54163328142)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54163328142/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Barnstormer (Flickr 8107573734)",
+      "url": "https://www.flickr.com/photos/happyskrappy/8107573734/",
+      "author": "happyskrappy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (Flickr 22341526180)",
+      "url": "https://www.flickr.com/photos/themeparktourist/22341526180/",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

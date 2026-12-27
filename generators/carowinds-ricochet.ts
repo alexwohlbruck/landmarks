@@ -40,18 +40,28 @@
  * Estimated: the trestles under the low runs, the two columns under the lift
  * (seen in the 2007 and 2008 photos), how many arms a star has, the station's
  * gables. Simplified by leaving out: electrical cabinets, air tanks, chains.
- * Also left out: cars, fences, planting, the queue's ramp.
+ * Also left out: fences, planting, the queue's ramp.
  *
  * Sign: the marquee is lettered in its real letterforms, although STYLE.md
  * keeps lettering for famous signs: this rework letters each ride's own name
  * sign. Its letters are set with bulbs, so they glow at night.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one car of two rows of two
+ * runs the measured track, empty, at the speed the energy check gives; lift,
+ * station and brakes are paced by estimate, and it does not wait at the block
+ * brakes. Frame 0 stands in the station. The cars come in several colours: this
+ * is the pale blue one of October 2024 ("A Ricochet car on the hairpin above the
+ * marquee letters" and "A Ricochet car rounding the green track above the
+ * marquee"); its side is from "Ricochet (Carowinds) 1", its front from
+ * "Carowinds 013".
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { add, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
-import { broadTrack, measured, report, toPark } from './carowinds-fury-325'
+import { broadTrack, cutout, measured, report, toPark } from './carowinds-fury-325'
 import { on, rail, walkway } from './carowinds-vortex'
 
 /** The catalog's anchor in the lidar's frame, which lies 0.75 m east and 1.5 m south of the state aerials and OSM (see ./carowinds-fury-325.ts). */
@@ -275,6 +285,37 @@ function station(P: Parts, F: TrackFrame[], fine: boolean) {
   for (const t of fine ? [-2.8, -1, 1, 2.8] : [-2.8, 2.8]) { tube(P.roof, [S(2.4 + t, w0 + 0.08, 197.1), S(2.4 + t, w0 + 0.08, base + 0.9)], [0.05, 0.05], 3); if (fine) tube(P.roof, [S(2.4 + t, w0 + 1.1, 197.5), S(2.4 + t, w0 + 0.08, base + 0.8)], [0.04, 0.04], 3) }
 }
 
+const SHELL = finish('ricochet-car', 0xb4cfe8), NAVY = finish('ricochet-navy', 0x2f4f96), BLACK = finish('ricochet-black', 0x2a2c30)
+/**
+ * The car: a pale shell with fluted flanks on a navy band and a black tray, two
+ * rows of two, a hoop beside every seat and a bar across each row. x forward,
+ * y left, z up from the rails; the wheels stand 1 m apart.
+ */
+function car(): CarParts {
+  const shell = new Part(), navy = new Part(), black = new Part()
+  // The flanks: the nose, then the wing of either seat back, with the way in before each.
+  const flank: Pt[] = [[-1.12, 0.62], [1.22, 0.62], [1.27, 0.86], [1.08, 1.04], [0.86, 1.02], [0.74, 0.76], [0.42, 0.76], [0.3, 1.02], [0.06, 1.34], [-0.1, 1.36], [-0.24, 0.76], [-0.6, 0.76], [-0.72, 1.02], [-0.94, 1.34], [-1.1, 1.34], [-1.16, 0.9]]
+  for (const s of [1, -1]) cutout(shell, flank, (u, v, w) => [u, s * w, v], 0.7, 0.58)
+  // The nose, its hood and the two seat backs across the car.
+  const across = (p: Part, q: [number, number][], n: V3[], w: number) => { for (let i = 0; i + 1 < q.length; i++) { const [a, b] = [q[i], q[i + 1]]; poly(p, [[a[0], w, a[1]], [a[0], -w, a[1]], [b[0], -w, b[1]], [b[0], w, b[1]]], n[i]) } }
+  across(shell, [[1.22, 0.62], [1.27, 0.86], [1.08, 1.04], [0.8, 1.06], [0.76, 0.66]], [[1, 0, 0], [1, 0, 1], [0, 0, 1], [-1, 0, 0]], 0.6)
+  for (const x of [0, -1]) across(shell, [[x - 0.17, 0.62], [x - 0.12, 1.36], [x + 0.04, 1.36], [x + 0.26, 0.8]], [[-1, 0, 0], [0, 0, 1], [1, 0, 0.4]], 0.6)
+  slab(navy, [0.05, 0, 0.56], [1.22, 0, 0], [0, 0.73, 0], [0, 0, 0.07])
+  slab(black, [0.05, 0, 0.38], [1.12, 0, 0], [0, 0.64, 0], [0, 0, 0.12], 'D')
+  for (const x of [0.45, -0.55]) {
+    slab(black, [x, 0, 0.72], [0.28, 0, 0], [0, 0.58, 0], [0, 0, 0.08], 'd')
+    for (const y of [0.3, -0.3]) slab(black, [x - 0.24, y, 1.1], [0.06, 0, 0.02], [0, 0.23, 0], [-0.1, 0, 0.26], 'dA')
+    for (const s of [1, -1]) tube(black, [[x - 0.12, s * 0.64, 0.98], [x - 0.1, s * 0.64, 1.5], [x - 0.34, s * 0.64, 1.52], [x - 0.42, s * 0.64, 1.28]], [0.032, 0.032, 0.032, 0.032], 3)
+    tube(black, [[x + 0.16, 0.56, 1.1], [x + 0.16, -0.56, 1.1]], [0.045, 0.045], 4)
+  }
+  for (const x of [0.5, -0.5]) for (const s of [1, -1]) {
+    // Two running wheels on a carrier that reaches down past the rail.
+    slab(black, [x, s * (HALF + 0.1), 0], [0.12, 0, 0], [0, 0.05, 0], [0, 0, 0.28])
+    for (const d of [0.13, -0.13]) tube(black, [[x + d, s * (HALF - 0.05), 0.1], [x + d, s * (HALF + 0.05), 0.1]], [0.1, 0.1], 7, 'both')
+  }
+  return [{ part: shell, material: SHELL }, { part: navy, material: NAVY }, { part: black, material: BLACK }]
+}
+
 if (import.meta.main) {
   const F = measured(ROWS.flatMap((v, i) => (i % 3 === 2 ? [v, 0] : [v])), O, 2)
   report(F, F.reduce((b, f, i) => (f.p[2] > F[b].p[2] ? i : b), 0), F.length - 14, [0.01, 0.012])
@@ -286,7 +327,9 @@ if (import.meta.main) {
     for (const [k] of MATS) { const q = P[k].pos; for (let i = 1; i < q.length; i += 3) q[i] = Math.max(0, q[i]) }
     if (!fine) { P.cream.pos.push(...P.wood.pos); P.cream.nrm.push(...P.wood.nrm); P.cream.uv.push(...P.wood.uv); P.wood = new Part() }
     const used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-ricochet${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Ricochet', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 14, trackLength: 370 })
+    const run = fine ? train(F, [car()], { start: 3, lift: F[24].s, crest: F.reduce((b, f) => (f.p[2] > b.p[2] ? f : b)).s, brake: F[F.length - 14].s, creep: 2, chain: 2, losses: [0.01, 0.012], dwell: 8 }, { pitch: 2.4, base: 1, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Ricochet', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 14, trackLength: 370 }, run)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}; ${F.length} frames`)
   }

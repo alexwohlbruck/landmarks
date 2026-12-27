@@ -1,0 +1,166 @@
+{
+  "id": "dur-perkins-library",
+  "file": "models/dur-perkins-library.glb",
+  "detail": "models/dur-perkins-library.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dur-perkins-library.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "collegiate-gothic",
+    "university",
+    "tower",
+    "duke-university"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The main library of Duke University: the towered Gothic library of 1930 on the main quad, now the Rubenstein Library, the prow-fronted Perkins Library of 1969, and the Bostock Library of 2005 across a bridge, with the glass von der Heyden Pavilion between them.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Julian Abele",
+      "kind": "person",
+      "role": "architect of the 1930 library (now Rubenstein) and Languages Building",
+      "url": "https://en.wikipedia.org/wiki/Julian_Abele"
+    },
+    {
+      "name": "Office of Horace Trumbauer",
+      "kind": "organization",
+      "role": "architects of the 1930 library (now Rubenstein) and Languages Building",
+      "url": "https://en.wikipedia.org/wiki/Horace_Trumbauer"
+    },
+    {
+      "name": "Perry, Shaw, Hepburn & Stewart",
+      "kind": "organization",
+      "role": "architects of the Perkins Library addition (1969)",
+      "url": "https://en.wikipedia.org/wiki/Perry,_Shaw_%26_Hepburn"
+    },
+    {
+      "name": "Shepley Bulfinch",
+      "kind": "organization",
+      "role": "architects of the Bostock Library and von der Heyden Pavilion (2005) and the Rubenstein renovation (2015)",
+      "url": "https://www.shepleybulfinch.com/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48960665911).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960665911).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48960374333).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960374333).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48961100512).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48961100512).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48960922851).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960922851).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48960747186).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960747186).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48960208838).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960208838).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48960200808).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960200808).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48960239403).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960239403).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Perkins Library, West Campus, Duke University, Durham, NC (48960235708).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960235708).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "The Link, Perkins Library, West Campus, Duke University, Durham, NC (48960794506).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Link,_Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960794506).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "The Link, Perkins Library, West Campus, Duke University, Durham, NC (48960798651).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Link,_Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960798651).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "The Link, Perkins Library, West Campus, Duke University, Durham, NC (48960226753).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Link,_Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960226753).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "The Link, Perkins Library, West Campus, Duke University, Durham, NC (48960772591).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Link,_Perkins_Library,_West_Campus,_Duke_University,_Durham,_NC_(48960772591).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Bostock5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bostock5.jpg",
+      "author": "Bluedog423",
+      "license": "Public domain"
+    },
+    {
+      "title": "VonderHeydenPavillion.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:VonderHeydenPavillion.jpg",
+      "author": "self (Wikimedia Commons uploader)",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Duke University Directory of Buildings and Landscapes (2017 draft)",
+      "url": "https://facilities.duke.edu/sites/default/files/Building-Landscape-Directory-Feb-draft-2017-compressed.pdf",
+      "author": "Duke University Facilities Management"
+    },
+    {
+      "title": "Julian Abele",
+      "url": "https://en.wikipedia.org/wiki/Julian_Abele",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
