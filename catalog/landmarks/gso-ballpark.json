@@ -1,0 +1,17 @@
+{
+  "id": "gso-ballpark",
+  "name": "First National Bank Field",
+  "model": "gso-ballpark",
+  "place": "greensboro-area",
+  "lng": -79.79515,
+  "lat": 36.0765,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q14708083",
+  "replaces": [
+    "way/133178249",
+    "way/1337286509",
+    "way/1337286510"
+  ]
+}

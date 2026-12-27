@@ -1,0 +1,14 @@
+{
+  "id": "gso-dudley-building",
+  "name": "Dudley Memorial Building",
+  "model": "gso-dudley-building",
+  "place": "greensboro-area",
+  "lng": -79.777262,
+  "lat": 36.074775,
+  "bearing": 89,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/277756564"
+  ]
+}

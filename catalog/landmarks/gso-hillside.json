@@ -1,0 +1,14 @@
+{
+  "id": "gso-hillside",
+  "name": "Hillside (Julian Price House)",
+  "model": "gso-hillside",
+  "place": "greensboro-area",
+  "lng": -79.7924955,
+  "lat": 36.0844775,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/876636812"
+  ]
+}
