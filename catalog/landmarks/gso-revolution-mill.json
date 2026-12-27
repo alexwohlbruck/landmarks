@@ -1,0 +1,15 @@
+{
+  "id": "gso-revolution-mill",
+  "name": "Revolution Mill",
+  "model": "gso-revolution-mill",
+  "place": "greensboro-area",
+  "lng": -79.77798,
+  "lat": 36.09924,
+  "bearing": 347.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/15050452"
+  ],
+  "wikidata": "Q19987783"
+}
