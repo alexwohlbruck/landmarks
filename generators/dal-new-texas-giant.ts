@@ -42,7 +42,7 @@
  * its place in the overbanked turns, where the lidar sees only the beams above it (their
  * banks are the published ones); the height of the station's floor; the
  * floodlights' places; the logo's size. SIMPLIFIED: every second bent and ledger, one diagonal
- * to every second panel, the timber half as thick again as it is, so that it
+ * to every second panel, the timber thicker than it is (half again close up, three times or so in the low model), so that it
  * reads as beams (the user's wish). A few posts move or stop where another lap is in the way.
  * Left out: trains, fences, planting, the queue's railings, cameras, the
  * steel uprights on the turns, the ride's gate on the midway (its place is
@@ -278,7 +278,7 @@ const roomed = (q: V3) => ROOMS.some((i) => { if (Math.abs(q[0] - F[i].p[0]) > 2
 interface Column { x: number; y: number; lo: number; hi: number }
 interface Bent { i: number; s: number; d: V3; cols: { o: number; c: Column }[] }
 function timber(P: Parts, fine: boolean) {
-  const p = P.wood, LV = fine ? 3.66 : 9.15, W = fine ? { post: 0.3, ledger: 0.27, brace: 0.24 } : { post: 0.45, ledger: 0.42, brace: 0.38 }
+  const p = P.wood, LV = fine ? 3.66 : 9.15, W = fine ? { post: 0.3, ledger: 0.27, brace: 0.24 } : { post: 0.85, ledger: 0.72, brace: 0.62 }
   const free = clearOf(F, { hw: 0.75, hi: 1.9, w: fine ? 1.7 : 2.2, depth: 0.5 })
   const clear = (a: V3, b: V3, own: number, r = 0.1) => {
     if (!free([a, b], r, own, 4)) return false
@@ -585,7 +585,7 @@ function extras(P: Parts, fine: boolean) {
 /** The trestle is lit from the ground after dark, brightest at the lift and the first drop (2021 night photos). */
 const lit = ([x, y, z]: V3) => { const d = Math.hypot(x + 6, (y + 8) * 0.55); return Math.max(0.1, 0.62 - Math.max(0, d - 14) * 0.02) * (1 - 0.35 * Math.min(1, z / 48)) }
 const MATS = {
-  red: { ...finish('ntg-red', 0xb23542), floodlight: (p: V3) => lit(p) * 0.6 }, wood: { ...finish('ntg-timber', 0xb5a68e), floodlight: lit }, steel: finish('ntg-steel', 0x99a1a4), roof: finish('ntg-roof', 0xa9c3d6), dark: finish('ntg-charcoal', 0x54555b),
+  red: { ...finish('ntg-red', 0xb23542), floodlight: (p: V3) => lit(p) * 0.6 }, wood: { ...finish('ntg-timber', 0x9f8f78), floodlight: lit }, steel: finish('ntg-steel', 0x99a1a4), roof: finish('ntg-roof', 0xa9c3d6), dark: finish('ntg-charcoal', 0x54555b),
   yellow: finish('ntg-yellow', 0xdfae4e), blue: finish('ntg-blue', 0x4580b8), navy: finish('ntg-navy', 0x2f4488), silver: finish('ntg-silver', 0xd3d7da), flood: FLOODLIGHT,
 }
 /** The low model keeps six colours: trims join the nearest of them. */
