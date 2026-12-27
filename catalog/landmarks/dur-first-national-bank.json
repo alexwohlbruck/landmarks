@@ -1,0 +1,15 @@
+{
+  "id": "dur-first-national-bank",
+  "name": "First National Bank Building",
+  "model": "dur-first-national-bank",
+  "place": "durham-area",
+  "lng": -78.901726,
+  "lat": 35.995355,
+  "bearing": 34.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/32347983"
+  ],
+  "wikidata": "Q141305641"
+}

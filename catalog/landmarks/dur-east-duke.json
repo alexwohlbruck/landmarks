@@ -1,0 +1,14 @@
+{
+  "id": "dur-east-duke",
+  "name": "East Duke Building",
+  "model": "dur-east-duke",
+  "place": "durham-area",
+  "lng": -78.9141106,
+  "lat": 36.0049559,
+  "bearing": 0.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/27466238"
+  ]
+}

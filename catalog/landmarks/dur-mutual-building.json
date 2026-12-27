@@ -1,0 +1,15 @@
+{
+  "id": "dur-mutual-building",
+  "name": "Mutual Tower",
+  "model": "dur-mutual-building",
+  "place": "durham-area",
+  "lng": -78.9083293,
+  "lat": 35.9963906,
+  "bearing": 0.85,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/30840645"
+  ],
+  "wikidata": "Q55106572"
+}

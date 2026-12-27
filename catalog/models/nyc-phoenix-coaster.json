@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "references": [
@@ -102,7 +114,7 @@
       "title": "Phoenix Rollercoaster",
       "url": "https://commons.wikimedia.org/wiki/File:Phoenix_Rollercoaster.jpg",
       "author": "Kidfly182",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY 4.0"
     },
     {
       "title": "PHOENIX Roller Coaster 2021",
@@ -115,8 +127,37 @@
       "url": "https://commons.wikimedia.org/wiki/File:Phoenix_(Deno%27s_Wonder_Wheel_Amusement_Park)_1.jpg",
       "author": "Eden, Janine and Jim",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "New York State orthoimagery, New York City (2018 to 2024)",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms",
+      "author": "New York State ITS Geospatial Services"
+    },
+    {
+      "title": "Deno's Wonder Wheel Amusement Park (makers)",
+      "url": "https://en.wikipedia.org/wiki/Deno%27s_Wonder_Wheel_Amusement_Park",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Orkanen at Fårup Sommerland (a sister ride's train)",
+      "url": "https://commons.wikimedia.org/wiki/File:Orkanen_at_F%C3%A5rup_Sommerland.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Dragonflier (Dollywood) 1 (a sister ride's train)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dragonflier_(Dollywood)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Phoenix, Roller Coaster DataBase (cars and seats)",
+      "url": "https://rcdb.com/18886.htm"
     }
   ],
   "file": "models/nyc-phoenix-coaster.glb",
+  "detail": "models/nyc-phoenix-coaster.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-phoenix-coaster.ts"
 }

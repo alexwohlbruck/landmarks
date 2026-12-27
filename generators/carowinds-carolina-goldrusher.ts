@@ -56,11 +56,20 @@
  * ESTIMATED: the headframe's height (6.5 m) and exact spot, from one photo; the
  * engine's spot from low returns under the cedars; which side of the tin roof is
  * boarded where no photo shows it; walls no photo shows (west and south of the station).
- * LEFT OUT: trains, fences, queue rails on the ground, the ride photo shed, plants.
+ * LEFT OUT: fences, queue rails on the ground, the ride photo shed, plants.
  * NIGHT: no photo after dark. The sign has two shade lamps on it, so it is lit.
+ *
+ * The close-up models move (STYLE.md, "Animation"): the red one of the ride's trains, a
+ * locomotive car of two rows and four cars of three, 28 seats, runs the measured track
+ * empty, up both lifts and through the tunnel. Its speed is the energy check's; lifts,
+ * the brake after the second one, station and brakes are paced by estimate. Frame 0 has
+ * it standing in the station, its nose at the north door as in F 53006686441. Its form
+ * is from C "Carolina Goldrusher 1.jpg" and F 53007070145 (both 2023); rows and cars as
+ * Wikipedia counts them.
  */
 import { measured, report, toPark } from './carowinds-fury-325'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { add, clearOf, dot, mul, poly, ribbon, slab, tube, unit, type P2 } from './heidepark-krake'
 import { strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
@@ -329,7 +338,8 @@ function trench(P: Parts, fine: boolean) {
   for (const l of [-1.45, 2.5]) fence(P.plank, fr, l, (s) => Math.max(DATUM, lerp(FLOOR, s) - 0.6), (s) => lerp(RIM, s) + 0.12, 0.2)
   const w = fine ? 0.27 : 0.42
   for (let s = 265; s < 354; s += fine ? 1.5 : 4.5) {
-    const f = F[near(s)], z = lerp(TIMBERS, s) - DATUM - w / 2, end = (l: number): V3 => { const c = by(f, l, 0); return [c[0], c[1], z] }, rim = lerp(RIM, s) - DATUM
+    // Where the track climbs out, the close-up model's timbers keep 1.9 m over the rails for the engine's chimney.
+    const f = F[near(s)], z = Math.max(lerp(TIMBERS, s) - DATUM - w / 2, fine && s > 344 ? f.p[2] + 1.9 + w / 2 : 0), end = (l: number): V3 => { const c = by(f, l, 0); return [c[0], c[1], z] }, rim = lerp(RIM, s) - DATUM
     beam(P.timber, end(3.1), end(-2.05), Z, w, w, true)
     // Where the timbers stand clear of the ground they are on posts.
     if (fine && z - rim > 0.35) for (const l of [2.75, -1.7]) { const c = end(l); beam(P.timber, [c[0], c[1], rim - 0.4], c, across(f), w) }
@@ -392,20 +402,22 @@ function tunnel(P: Parts, fine: boolean, below: boolean) {
   const f0 = F[near(626.3)], c = (l: number, z: number): V3 => { const q = by(f0, l, 0); return [q[0], q[1], z - DATUM] }, b = fine ? 0.34 : 0.45
   for (const l of [1.8, -1.8]) beam(P.timber, c(l, 193.4), c(l, 197.5), across(f0), b)
   beam(P.timber, c(2.2, 197.45), c(-2.2, 197.45), Z, b, b, true)
-  const back = F[near(below ? 640.5 : 628.8)], q = (l: number, z: number): V3 => { const v = by(back, l, 0); return [v[0], v[1], z - DATUM] }
-  const [z0, z1] = below ? [191.4, 195.2] : [194.4, pz(628.8) - 0.2]
+  // The dark end stands where the train is already under the ground, and only over the ground; the below model's tunnel runs on.
+  if (below) return
+  const sb = fine ? 634 : 628.8, back = F[near(sb)], q = (l: number, z: number): V3 => { const v = by(back, l, 0); return [v[0], v[1], z - DATUM] }
+  const [z0, z1] = [fine ? 194.8 : 194.4, pz(sb) - 0.2]
   poly(P.plank, [q(1.8, z0), q(-1.8, z0), q(-1.8, z1), q(1.8, z1)], mul(heading(back), -1))
 }
 /** The cutting in front of the portal: metres along the track and to the left, corner by corner. */
 const PIT: P2[] = [[622.6, 1.9], [622.6, -1.9], [626, -1.9], [629.5, -1.9], [629.5, 1.9], [626, 1.9]]
 function pit(P: Parts) {
-  const bed: Fn = (s) => (s < 626.5 ? 193.7 : F[near(s)].p[2] + DATUM - 0.8), fr = thin(622.6, 641, 2.5, 0.2)
-  strip(P.timber, fr, k(1.9), k(-1.9), bed, 0.1, true)
+  const bed: Fn = (s) => (s < 626.5 ? 193.7 : F[near(s)].p[2] + DATUM - 0.8), fr = thin(622.6, 657, 2.5, 0.2)
+  strip(P.timber, thin(622.6, 662, 2.5, 0.2), k(1.9), k(-1.9), bed, 0.1, true)
   for (const l of [1.95, -1.95]) fence(P.plank, fr, l, (s) => bed(s) - 0.1, (s) => (s < 626.5 ? lerp(GROUND, s) + 0.05 : Math.max(lerp(GROUND, s), 195)), 0.1)
   // The end the track comes in over, and the dark lid of the tunnel.
   const a = F[near(622.6)], q = (l: number, z: number): V3 => { const v = by(a, l, 0); return [v[0], v[1], z - DATUM] }
   poly(P.plank, [q(1.9, 193.6), q(-1.9, 193.6), q(-1.9, 194.85), q(1.9, 194.85)], heading(a))
-  strip(P.plank, thin(629, 641, 3, 0.2), k(1.9), k(-1.9), (s) => Math.min(195.2, F[near(s)].p[2] + DATUM + 2.6), 0.1, true)
+  strip(P.plank, thin(632.5, 657, 3, 0.2), k(1.9), k(-1.9), (s) => Math.min(195.2, F[near(s)].p[2] + DATUM + 2.6), 0.1, true)
 }
 
 // ------------------------------------------------------------- station -----
@@ -592,6 +604,43 @@ const MATS = {
   sage: finish('goldrusher-sage', 0x9ba690), timber: finish('goldrusher-timber', 0x9c8a73), plank: finish('goldrusher-plank', 0x6e5c4e), tin: finish('goldrusher-tin', 0xc6cacb), rust: finish('goldrusher-rust', 0xb56a4d),
   cream: { ...finish('goldrusher-cream', 0xf3ecd2), ...lit }, indigo: { ...finish('goldrusher-indigo', 0x5f69a6), ...lit }, mustard: { ...finish('goldrusher-mustard', 0xc9bd47), ...lit }, glass: finish('glass', 0x4a4348), lamp: finish('lamp', 0x5b5148),
 }
+const RED = finish('goldrusher-red', 0xc4302b), IRON = finish('goldrusher-iron', 0x2c2b2d)
+/** Metres from one car to the next. */
+const PITCH = 3.15
+/**
+ * The train: a locomotive with two rows behind its cab, then cars of three rows:
+ * red boards edged in black between the rows, dark wood along their tops,
+ * yellow lap bars. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (engine: boolean): CarParts => {
+    const red = new Part(), iron = new Part(), wood = new Part(), brass = new Part(), end = engine ? 2 : 1.45
+    slab(iron, [(end - 1.48) / 2, 0, 0.38], [(end + 1.48) / 2, 0, 0], [0, 0.52, 0], [0, 0, 0.12])
+    for (const x of [1, -1]) for (const s of [1, -1]) slab(iron, [x, s * (GAUGE / 2 + 0.02), 0.13], [0.17, 0, 0], [0, 0.05, 0], [0, 0, 0.14], 'dD')
+    // The tub, its benches, and a board behind and before every row.
+    slab(red, [engine ? -0.47 : -0.05, 0, 0.67], [engine ? 0.98 : 1.4, 0, 0], [0, 0.56, 0], [0, 0, 0.17], 'd')
+    slab(iron, [engine ? -0.47 : -0.05, 0, 0.85], [engine ? 0.9 : 1.32, 0, 0], [0, 0.46, 0], [0, 0, 0.03], 'd')
+    for (const [x, w] of (engine ? [[-1.26, 0.18], [-0.42, 0.18], [0.42, 0.18]] : [[-1.26, 0.18], [-0.42, 0.18], [0.42, 0.18], [1.18, 0.26]]) as P2[]) {
+      slab(red, [x - 0.02, 0, 1.1], [w, 0, 0], [0, 0.57, 0], [-0.05, 0, 0.27], 'dD')
+      slab(x === 0.42 && engine ? iron : wood, [x - 0.08, 0, 1.42], [w + 0.02, 0, 0], [0, 0.59, 0], [0, 0, 0.05])
+      if (x > -1) tube(brass, [[x - w - 0.12, 0.42, 1.06], [x - w - 0.12, -0.42, 1.06]], [0.045, 0.045], 3)
+    }
+    if (engine) {
+      slab(iron, [1.3, 0, 0.6], [0.7, 0, 0], [0, 0.4, 0], [0, 0, 0.1], 'd')
+      tube(red, [[0.6, 0, 1.06], [1.72, 0, 1.06]], [0.41, 0.41], 10)
+      for (const x of [0.95, 1.68]) tube(iron, [[x, 0, 1.06], [x + 0.09, 0, 1.06]], [0.445, 0.445], 10, 'both')
+      tube(red, [[1.7, 0, 1.06], [1.82, 0, 1.06]], [0.32, 0.27], 8, true)
+      tube(brass, [[1.8, 0, 1.06], [1.86, 0, 1.06]], [0.11, 0.11], 6, true)
+      tube(red, [[1.4, 0, 1.4], [1.4, 0, 1.56], [1.4, 0, 1.64], [1.4, 0, 1.72]], [0.15, 0.11, 0.38, 0.17], 8, true)
+      tube(brass, [[1.62, 0, 1.52], [1.86, 0, 1.52]], [0.12, 0.14], 7, true)
+      slab(iron, [2.05, 0, 0.32], [0.1, 0, 0], [0, 0.5, 0], [-0.05, 0, 0.17])
+    }
+    return [{ part: red, material: RED }, { part: iron, material: IRON }, { part: wood, material: MATS.plank }, { part: brass, material: MATS.mustard }]
+  }
+  const car = make(false)
+  return [make(true), car, car, car, car]
+}
+
 if (import.meta.main) {
   report(F, near(427), near(118), [0.012, 0.0004]); report(F, near(148), near(389), [0.012, 0.0004])
   const top = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a))
@@ -603,7 +652,12 @@ if (import.meta.main) {
     if (below) pit(P)
     const parts = PARTS.filter((q) => P[q].triangles).map((q) => ({ part: P[q], material: MATS[q] }))
     for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = Math.max(0, part.pos[i])
-    const glb = writeGlb('Carolina Goldrusher', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 12.8, trackLength: 732 })
+    const run = fine ? train(F, trainCars(), {
+      start: 719.6, lift: LIFTS[0][0], crest: 150, brake: 684, creep: 3.6, chain: 2.5, losses: [0.016, 0.0004], dwell: 10,
+      drives: [{ from: 389, to: 393, speed: 2.5 }, { from: 393, to: 428, speed: 2.5 }, { from: 440, to: 460, speed: 3 }],
+    }, { pitch: PITCH, base: 2, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Carolina Goldrusher', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 12.8, trackLength: 732 }, run)
     console.log(`${level || 'low'}: ${parts.reduce((s, q) => s + q.part.triangles, 0)} triangles, ${glb.length} bytes; ${parts.map((q) => `${q.material.name} ${q.part.triangles}`).join(', ')}`)
     await Bun.write(new URL(`../models/carowinds-carolina-goldrusher${level}.glb`, import.meta.url).pathname, glb)
   }

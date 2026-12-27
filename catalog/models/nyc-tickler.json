@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Zamperla",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Zamperla"
     }
   ],
   "references": [
@@ -49,8 +61,26 @@
       "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_97.jpg",
       "author": "Epicgenius",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "New York State orthoimagery, New York City (2016 to 2024)",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms",
+      "author": "New York State ITS Geospatial Services"
+    },
+    {
+      "title": "The Tickler (Luna Park; opened 2010), length, height and maker",
+      "url": "https://coasterpedia.net/wiki/The_Tickler_(Luna_Park;_opened_2010)",
+      "author": "Coasterpedia contributors"
     }
   ],
   "file": "models/nyc-tickler.glb",
-  "source": "generators/nyc-tickler.ts"
+  "source": "generators/nyc-tickler.ts",
+  "detail": "models/nyc-tickler.detail.glb",
+  "detailZoom": 16
 }

@@ -49,7 +49,16 @@
  * station's rooms under the platforms, its doors and stairs' width; the brake
  * trestle's braces; the sign's exact place, size and height: trees hide it from
  * above, so it stands where the photo's position, its direction and the queue
- * path put it. Left out: trains, fences, planting, speakers, the queue's paths.
+ * path put it. Left out: fences, planting, speakers, the queue's paths.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's two trains, six cars of
+ * four standing places abreast, runs the measured track in a loop of about 90 s, empty, at
+ * the speed the energy check gives; lift, station and brakes are paced by estimate.
+ * Frame 0 has it standing in the station. The ride is still a stand-up: black
+ * posts with red shoulder harnesses, from "A Vortex train on the low red track with
+ * Nighthawk's yellow track behind" and "Vortex riders standing up on the lift hill"
+ * (ThrillZing, 2024); the nose from "Carowinds 018 (3145049824)". The spacing of the rows, 1.55 m,
+ * is judged from the riders' height; the small VORTEX on the nose is left out.
  *
  * Materials: track, supports and walkways are painted steel, so nothing is drawn as
  * bare metal; the control room's glazing is `window`.
@@ -63,7 +72,8 @@ import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import type { Pt } from './lettering'
 import type { TrackFrame } from './coaster-kit'
-import { add, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
+import { add, clearOf, dot, mul, nearest, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
+import { train, type CarParts } from './coaster-train'
 import { boxTrack, broadTrack, clip, cutout, report, toPark } from './carowinds-fury-325'
 
 /**
@@ -386,10 +396,60 @@ function sign(P: Parts, fine: boolean) {
   for (const [u, s] of [[-2.2, -1], [2.35, 1]]) tube(P.black, [at(u + s * 0.75, -0.4, 0), at(u - s * 0.1, 3, 0)], [0.13, 0.13], fine ? 7 : 4)
 }
 
+/** A pressed shell for a train's car: a convex side profile of (x, z) points, `hw` to either side; `skip` leaves out edges by number. */
+export function shell(p: Part, side: P2[], hw: number, skip: number[] = []) {
+  const m = side.reduce((a, q): P2 => [a[0] + q[0] / side.length, a[1] + q[1] / side.length], [0, 0] as P2)
+  for (const s of [1, -1]) poly(p, side.map(([x, z]) => [x, s * hw, z]), [0, s, 0])
+  side.forEach(([x, z], i) => {
+    if (skip.includes(i)) return
+    const [u, w] = side[(i + 1) % side.length], n: V3 = [w - z, 0, x - u], out = n[0] * ((x + u) / 2 - m[0]) + n[2] * ((z + w) / 2 - m[1]) > 0 ? n : mul(n, -1)
+    poly(p, [[x, hw, z], [u, hw, w], [u, -hw, w], [x, -hw, z]], out)
+  })
+}
+
+/** Metres from one car to the next. */
+const PITCH = 1.55
+/**
+ * The train: six cars, each one row of four standing places; black floor and posts, red
+ * harnesses over the shoulders, a low black nose with a yellow blaze edged in red. x forward,
+ * y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (nose: boolean): CarParts => {
+    const black = new Part(), red = new Part(), yellow = new Part()
+    slab(black, [0, 0, 0.38], [0.72, 0, 0], [0, 1.03, 0], [0, 0, 0.07])
+    for (const s of [1, -1]) {
+      slab(black, [-0.3, s * 0.68, 0.1], [0.24, 0, 0], [0, 0.09, 0], [0, 0, 0.2], 'D')
+      slab(black, [-0.42, s * 1.01, 0.62], [0.24, 0, 0], [0, 0.04, 0], [0, 0, 0.2], 'd')
+    }
+    for (const y of [0.75, 0.25, -0.25, -0.75]) {
+      // The post with its saddle, the head rest, and the harness from behind the shoulders down to the chest.
+      slab(black, [-0.36, y, 1.15], [0.07, 0, 0], [0, 0.1, 0], [-0.06, 0, 0.72], 'dD')
+      slab(black, [-0.16, y, 1.12], [0.16, 0, 0.02], [0, 0.08, 0], [0, 0, 0.05], 'a')
+      slab(black, [-0.4, y, 2.02], [0.1, 0, 0], [0, 0.13, 0], [-0.02, 0, 0.17], 'd')
+      for (const s of [1, -1]) slab(red, [-0.25, y + s * 0.13, 1.76], [0.2, 0, -0.06], [0, 0.045, 0], [0.09, 0, 0.24])
+    }
+    if (nose) {
+      const top: P2[] = [[0.72, 0.86], [1.25, 0.8], [1.72, 0.55], [1.78, 0.4]], w = 1.05
+      shell(black, [[0.72, 0.16], [1.55, 0.18], ...[...top].reverse()], w)
+      // The blaze widens towards the riders, yellow on a red border.
+      const strip = (p: Part, half: number[], h: number) => { for (let i = 0; i + 1 < top.length; i++) { const [a, b] = [top[i], top[i + 1]], n = unit([a[1] - b[1], 0, b[0] - a[0]]), q = (c: P2, y: number): V3 => add([c[0], y, c[1]], mul(n, h)); poly(p, [q(a, half[i]), q(a, -half[i]), q(b, -half[i + 1]), q(b, half[i + 1])], n) } }
+      strip(red, [0.85, 0.6, 0.4, 0.36], 0.015); strip(yellow, [0.6, 0.42, 0.27, 0.24], 0.03)
+      slab(black, [0.74, 0, 0.98], [0.03, 0, 0], [0, 1.02, 0], [0, 0, 0.16], 'd')
+      for (const s of [1, -1]) slab(black, [1.15, s * 0.68, 0.1], [0.24, 0, 0], [0, 0.09, 0], [0, 0, 0.2], 'D')
+    }
+    return [{ part: black, material: BLACK }, { part: red, material: RED }, ...(nose ? [{ part: yellow, material: YELLOW }] : [])]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 6 }, (_, i) => (i ? rest : first))
+}
+
 if (import.meta.main) {
   const F = framesOf(ROWS, O, 2 * SUB), N = F.length
   report(F, F.reduce((b, f, i) => (f.p[2] > F[b].p[2] ? i : b), 0), 590 * SUB, [0.008, 0.0005])
+  const crest = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a)).s, platform = nearest(F, M(122.8, 83.4, 199.6)).s
   for (const fine of [false, true]) {
+    const run = fine ? train(F, trainCars(), { start: platform, lift: F[9 * SUB].s, crest, brake: F[590 * SUB].s, creep: 2.5, chain: 2.6, losses: [0.008, 0.0005], dwell: 10 }, { pitch: PITCH, base: 1.1, off: 0.05, twist: 1.5 }) : undefined
     const P = parts()
     if (fine) boxTrack(P.red, P.red, F, { gauge: 1.2, r: 0.095, sides: 4, top: TOP, depth: DEPTH, width: 0.58, tie: 2 })
     else broadTrack(P.red, P.red, F, { W: 1.9, keel: 1.1, depth: 1.05, deg: 15 })
@@ -397,7 +457,8 @@ if (import.meta.main) {
     // The slanted ends of the lowest legs stop at y = 0.
     for (const [k] of MATS) { const q = P[k].pos; for (let i = 1; i < q.length; i += 3) q[i] = Math.max(0, q[i]) }
     const used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-vortex${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Vortex', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 27.4, trackLength: 622 })
+    const glb = writeGlb('Vortex', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 27.4, trackLength: 622 }, run)
+    if (run) console.log(run.report)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}; ${N} frames`)
   }

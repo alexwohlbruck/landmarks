@@ -1,0 +1,15 @@
+{
+  "id": "dur-trust-building",
+  "name": "Trust Building",
+  "model": "dur-trust-building",
+  "place": "durham-area",
+  "lng": -78.902118,
+  "lat": 35.996169,
+  "bearing": 15.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1590002554"
+  ],
+  "wikidata": "Q142564631"
+}

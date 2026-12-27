@@ -1,0 +1,14 @@
+{
+  "id": "dur-lucky-strike-building",
+  "name": "Lucky Strike Building",
+  "model": "dur-lucky-strike-building",
+  "place": "durham-area",
+  "lng": -78.9037237,
+  "lat": 35.9939272,
+  "bearing": 33.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/32347921"
+  ]
+}

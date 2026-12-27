@@ -1,0 +1,15 @@
+{
+  "id": "dur-duke-chapel",
+  "name": "Duke University Chapel",
+  "model": "dur-duke-chapel",
+  "place": "durham-area",
+  "lng": -78.9402321,
+  "lat": 36.0018787,
+  "bearing": 300,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/626679838"
+  ],
+  "wikidata": "Q5312747"
+}

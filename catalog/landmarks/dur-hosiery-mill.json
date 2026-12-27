@@ -1,0 +1,15 @@
+{
+  "id": "dur-hosiery-mill",
+  "name": "Durham Hosiery Mill No. 1",
+  "model": "dur-hosiery-mill",
+  "place": "durham-area",
+  "lng": -78.8921847,
+  "lat": 35.9889292,
+  "bearing": -14.39,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/119454479",
+    "way/119454517"
+  ]
+}
