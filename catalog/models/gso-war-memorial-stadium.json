@@ -1,0 +1,83 @@
+{
+  "id": "gso-war-memorial-stadium",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "baseball",
+    "historic",
+    "memorial",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Stadium of 1926 in memory of Guilford County's dead of the First World War, entered through a triple arch between two stepped pylons; now the ballpark of North Carolina A&T.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Harry Barton",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Harry_Barton_(architect)"
+    },
+    {
+      "name": "Leonard White Jr.",
+      "kind": "person",
+      "role": "architect of the stadium"
+    }
+  ],
+  "references": [
+    {
+      "title": "World War Memorial Stadium, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/World_War_Memorial_Stadium"
+    },
+    {
+      "title": "World War Memorial Stadium, National Register of Historic Places nomination GF0375 (Davyd Foard Hood, 2000)",
+      "url": "https://files.nc.gov/ncdcr/nr/GF0375.pdf"
+    },
+    {
+      "title": "World War Memorial Stadium",
+      "url": "https://commons.wikimedia.org/wiki/File:World_War_Memorial_Stadium.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "WWMS19890625",
+      "url": "https://commons.wikimedia.org/wiki/File:WWMS19890625.JPG",
+      "author": "Baseball Bugs",
+      "license": "Public domain"
+    },
+    {
+      "title": "WWMS arches",
+      "url": "https://commons.wikimedia.org/wiki/File:WWMS_arches.JPG",
+      "author": "Baseball Bugs",
+      "license": "Public domain"
+    },
+    {
+      "title": "World War Memorial Stadium, Greensboro, N.C.",
+      "url": "https://www.flickr.com/photos/122654055@N06/22476811113/",
+      "author": "UNC Libraries Commons",
+      "license": "Public Domain Mark"
+    },
+    {
+      "title": "NC OneMap orthoimagery (tiles of 2026-03-01 and 2018-02-03)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/gso-war-memorial-stadium.glb",
+  "source": "generators/gso-war-memorial-stadium.ts",
+  "detail": "models/gso-war-memorial-stadium.detail.glb",
+  "detailZoom": 16
+}

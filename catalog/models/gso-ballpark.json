@@ -1,0 +1,107 @@
+{
+  "id": "gso-ballpark",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "baseball",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Downtown ballpark of the Greensboro Grasshoppers, opened in 2005, with a brick arcade along Bellemeade Street, a great arched gable over the entrance and a green roof bent round home plate.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Moser Mayer Phoenix Associates",
+      "kind": "organization",
+      "role": "architect of the ballpark"
+    },
+    {
+      "name": "Tetra Tech",
+      "kind": "organization",
+      "role": "architect of the ballpark",
+      "url": "https://en.wikipedia.org/wiki/Tetra_Tech"
+    }
+  ],
+  "references": [
+    {
+      "title": "First National Bank Field, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/First_National_Bank_Field"
+    },
+    {
+      "title": "NewBridge Bank Park, Greensboro, North Carolina 100_0888",
+      "url": "https://www.flickr.com/photos/24415055@N00/5013470703/",
+      "author": "Charles Smith",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NewBridge Bank Park, Greensboro, North Carolina 100_0889",
+      "url": "https://www.flickr.com/photos/24415055@N00/5014076212/",
+      "author": "Charles Smith",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NewBridge Bank Park, Greensboro, North Carolina 100_0899",
+      "url": "https://www.flickr.com/photos/24415055@N00/5013467797/",
+      "author": "Charles Smith",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NewBridge Bank Park, Greensboro, North Carolina 100_0915",
+      "url": "https://www.flickr.com/photos/24415055@N00/5013466979/",
+      "author": "Charles Smith",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NewBridge Bank Park, Greensboro, North Carolina 100_0916",
+      "url": "https://www.flickr.com/photos/24415055@N00/5013467109/",
+      "author": "Charles Smith",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Yadkin Bank Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Yadkin_Bank_Park.jpg",
+      "author": "Indy beetle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Horizon Park",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Horizon_Park.JPG",
+      "author": "Wahkeenah",
+      "license": "Public domain"
+    },
+    {
+      "title": "Downtown Ballpark - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Ballpark_-_panoramio.jpg",
+      "author": "Greensboro, NC (@gre…), panoramio",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NewBridge Bank Park - GREENSBORO - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:NewBridge_Bank_Park_-_GREENSBORO_-_panoramio.jpg",
+      "author": "Greensboro, NC (@gre…), panoramio",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery (tiles of 2026-03-01 and 2018-02-03)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/gso-ballpark.glb",
+  "source": "generators/gso-ballpark.ts",
+  "detail": "models/gso-ballpark.detail.glb",
+  "detailZoom": 16
+}
