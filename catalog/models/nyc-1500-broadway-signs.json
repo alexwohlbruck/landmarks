@@ -10,7 +10,7 @@
     "times-square"
   ],
   "reviewStatus": "unreviewed",
-  "description": "The screens and tickers on the base of 1500 Broadway: ABC's Times Square Studios (Good Morning America) banded LED corner at 44th Street with its tickers, the Broadway screens and the floodlit rooftop billboard, as they were in 2021 (Good Morning America has since moved out). Signage only; the building stays the map's extrusion.",
+  "description": "The signs of 1500 Broadway as they were in May 2026: the dark, banded corner of the former Times Square Studios (Good Morning America) at 44th Street, the Carlo's Bakery neon and screen, the building's number, the floodlit rooftop billboard and the two rooftop screens. Signage only; the building stays the map's extrusion.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -24,6 +24,24 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "design of the Times Square Studios corner (1999), concept led by Eddie Sotto",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "North Shore Neon Sign Co.",
+      "kind": "organization",
+      "role": "maker of the Carlo's Bakery neon sign",
+      "url": "https://www.northshoreneon.com/"
     }
   ],
   "references": [
@@ -80,8 +98,22 @@
       "url": "https://commons.wikimedia.org/wiki/File:1500_Broadway_(55282696232).jpg",
       "author": "Ajay Suresh",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026-01-03 Venezuelan protests in NYC 009.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-01-03_Venezuelan_protests_in_NYC_009.jpg",
+      "author": "SWinxy",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Times Square Studios (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Times_Square_Studios",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-1500-broadway-signs.glb",
+  "detail": "models/nyc-1500-broadway-signs.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-1500-broadway-signs.ts"
 }
