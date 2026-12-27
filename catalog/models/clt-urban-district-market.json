@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "Cluck Design",
+      "kind": "organization",
+      "role": "architect of the renovation (2022)",
+      "url": "https://www.cluckdesign.com/"
     }
   ],
   "references": [
@@ -53,6 +59,10 @@
       "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
       "author": "NC OneMap",
       "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Lintmen's (architect)",
+      "url": "https://www.lintmens.com/"
     }
   ],
   "tags": [],

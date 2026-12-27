@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "Ellerbe Becket",
+      "kind": "organization",
+      "role": "architect of the building (2005)",
+      "url": "https://en.wikipedia.org/wiki/Ellerbe_Becket"
     }
   ],
   "tags": [],
@@ -89,6 +95,10 @@
       "author": "James Willamor",
       "license": "CC BY-SA 3.0",
       "url": "https://commons.wikimedia.org/wiki/File:Second_Ward,_Charlotte,_NC,_USA_-_panoramio_(2).jpg"
+    },
+    {
+      "title": "Spectrum Center, Stalite (architect)",
+      "url": "https://stalite.com/case-study/spectrum-center/"
     }
   ],
   "detail": "models/spectrum-center.detail.glb",

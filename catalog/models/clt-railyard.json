@@ -27,6 +27,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "The RBA Group",
+      "kind": "organization",
+      "role": "architect of the office buildings (2019)"
     }
   ],
   "references": [
@@ -65,6 +70,10 @@
       "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
       "author": "NC OneMap",
       "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NAIOP NC 2020 awards: The RailYard, Edifice (architect)",
+      "url": "https://edificeinc.com/naiop-nc-announces-2020-naiop-nc-award-winners-the-railyard-named-new-development-project-of-the-year/"
     }
   ],
   "tags": [],

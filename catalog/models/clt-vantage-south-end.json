@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "LS3P",
+      "kind": "organization",
+      "role": "architect of the towers (2021)",
+      "url": "https://www.ls3p.com/"
     }
   ],
   "tags": [],
@@ -77,6 +83,10 @@
       "author": "City Dweller 2",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Vantage_South_End_from_South_Tryon_St_near_West_Morehead_St_Mid-May_2024.jpg"
+    },
+    {
+      "title": "Vantage South End, BOGZA (architect)",
+      "url": "https://www.bogza.com/work/vantage-south-end/"
     }
   ],
   "detail": "models/clt-vantage-south-end.detail.glb",

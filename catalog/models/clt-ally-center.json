@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "Little Diversified Architectural Consulting",
+      "kind": "organization",
+      "role": "architect of the building (2021)",
+      "url": "https://www.littleonline.com/"
     }
   ],
   "tags": [],
@@ -71,6 +77,10 @@
       "author": "City Dweller 2",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Legacy_Union_November_2022.jpg"
+    },
+    {
+      "title": "Case study: Ally Charlotte Center backlit screen wall, Extech (architect)",
+      "url": "https://extechinc.com/case-studies/case-study-ally-charlotte-center-backlit-screen-wall/"
     }
   ],
   "detail": "models/clt-ally-center.detail.glb",

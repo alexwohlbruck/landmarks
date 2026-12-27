@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "tvsdesign",
+      "kind": "organization",
+      "role": "architect of the building (2023)",
+      "url": "https://www.tvsdesign.com/"
     }
   ],
   "references": [
@@ -65,6 +71,10 @@
       "author": "Duke Energy",
       "license": "Public domain",
       "url": "https://commons.wikimedia.org/wiki/File:Duke_Energy_logo.svg"
+    },
+    {
+      "title": "Duke Energy Plaza, Batson-Cook (architect)",
+      "url": "https://batson-cook.com/duke-energy-plaza/"
     }
   ],
   "file": "models/clt-duke-energy-plaza.glb",

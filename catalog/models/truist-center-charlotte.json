@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "Smallwood, Reynolds, Stewart, Stewart & Associates",
+      "kind": "organization",
+      "role": "architect of the building (2002)",
+      "url": "https://smallwood-us.com/"
     }
   ],
   "tags": [],
@@ -125,6 +131,10 @@
       "author": "Kiran891",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:One_South_at_the_Plaza,_Omni_Hotel,_Bank_of_America_Corporate_Center,_Truist_Center,_Ritz-Carlton.jpg"
+    },
+    {
+      "title": "Truist Center, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Truist_Center"
     }
   ],
   "detail": "models/truist-center-charlotte.detail.glb",

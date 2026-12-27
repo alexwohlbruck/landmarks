@@ -27,6 +27,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "sign and facade rework"
+    },
+    {
+      "name": "D. A. Tompkins Company",
+      "kind": "organization",
+      "role": "designer of the mill (1892)",
+      "url": "https://en.wikipedia.org/wiki/Daniel_A._Tompkins"
+    },
+    {
+      "name": "Perkins&Will",
+      "kind": "organization",
+      "role": "architect of the conversion and courtyard pavilions (2019)",
+      "url": "https://perkinswill.com/project/optimist-hall/"
     }
   ],
   "references": [
@@ -94,6 +106,15 @@
       "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
       "author": "NC OneMap",
       "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Highland Park Mill No. 1, survey and research report",
+      "url": "http://landmarkscommission.org/wp-content/uploads/2017/10/Highland-Park-Mill-No-1-SR1.pdf",
+      "author": "Charlotte-Mecklenburg Historic Landmarks Commission"
+    },
+    {
+      "title": "Optimist Hall, Perkins&Will",
+      "url": "https://perkinswill.com/project/optimist-hall/"
     }
   ],
   "tags": [],
