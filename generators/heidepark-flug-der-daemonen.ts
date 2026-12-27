@@ -57,7 +57,7 @@
  * (y 246 to 252), the lift foot and the station turn, where it really does run
  * 0.3 to 1 m over the ground.
  *
- * Left out: the trains, fences, retaining walls, the net under the Immelmann,
+ * Left out: fences, retaining walls, the net under the Immelmann,
  * and buildings that stand apart: the round half-timbered house with the
  * pointed tower in "(28380547421)", way/129220886, is the walk-through
  * "Dämonen Gruft" and has its own model, heidepark-daemonen-gruft; the slate
@@ -71,13 +71,25 @@
  * guessed places; the queue hut is known from OSM and its height only, the
  * queue roof from the 2026 aerial only (height guessed, 3 m).
  *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's two
+ * trains, six cars of one row, two seats out on each side of the rails, runs
+ * round the track, empty, at the speed the energy check gives; the paces of the
+ * station, the chain and the brakes are estimates. Frame 0 stands in the
+ * station. Form and colours are from "Flug der Dämonen (28438034506).jpg",
+ * "(28429692666)" and "(28365260352)" (Martin Lewison, 2016),
+ * "FlugDerDämonenZug.jpg" and "WingCoasterHeideParkResort.jpg"; about 5 m wide,
+ * published; the cars' spacing is scaled off the last of these. The painting of
+ * the masks is left out. The train is far wider than the way the supports were
+ * set clear of, so its wings brush some of them.
+ *
  * Clearance (estimated): Supports that met the track or a train's way are routed round it.
  */
 import { buildCoaster, type CoasterKit, type TrackFrame } from './coaster-kit'
 import {
   ORIGIN, add, allFrames, along, catwalk, clear, cutAtDatum, dot, fineTrack, legs, mul, poly, report, reroll, ribbon, slab, terrain, toLonLat, tube, unit, walls,
-  type Leg, type P2,
+  type Leg, type P2, measured, nearest,
 } from './heidepark-krake'
+import { train, type CarParts } from './coaster-train'
 import { strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
@@ -418,6 +430,44 @@ function theme(k: CoasterKit, F: TrackFrame[], D: number, fine: boolean, P: Part
   }
 }
 
+const SHELL = finish('daemonen-shell', 0x35383d), SEAT = finish('daemonen-seat', 0x1f2124), BONE = finish('daemonen-bone', 0xc8b48c)
+/** Metres from one car to the next. */
+const PITCH = 2.25
+/**
+ * The train: six cars of one row, two seats out on a wing at each side with
+ * the riders' feet beside the rails; over the rails only the low demon's mask,
+ * dark grey with bone fangs. White shoulder bars. x forward, y left, z up.
+ */
+function trainCars(): CarParts[] {
+  const make = (first: boolean): CarParts => {
+    const shell = new Part(), seat = new Part(), bone = new Part(), white = new Part()
+    slab(seat, [-0.1, 0, 0.26], [0.85, 0, 0], [0, 0.5, 0], [0, 0, 0.12], 'D')
+    for (const x of first ? [0.55, -0.6] : [-0.6]) for (const s of [1, -1]) slab(seat, [x, s * 0.82, 0.02], [0.33, 0, 0], [0, 0.09, 0], [0, 0, 0.24], s > 0 ? 'b' : 'B')
+    // The mask: a brow either side of a ridge that runs down to the snout, and swept-back horns.
+    const tip: V3 = [first ? 1.5 : 1.2, 0, 0.42], top: V3 = [0.1, 0, 1.0], back: V3 = [-0.95, 0, 0.92]
+    for (const s of [1, -1]) {
+      const cheek: V3 = [0.75, s * 0.62, 0.36], brow: V3 = [0.15, s * 0.66, 0.78], rear: V3 = [-0.95, s * 0.6, 0.5]
+      poly(shell, [tip, top, brow], [0.5, s * 0.4, 1]); poly(shell, [tip, brow, cheek], [0.6, s, 0.2]); poly(shell, [top, back, rear], [0, s, 1]); poly(shell, [top, rear, brow], [0, s, 1]); poly(shell, [cheek, brow, rear], [0, s, 0.1])
+      poly(shell, [[0.2, s * 0.5, 0.86], [-0.25, s * 0.95, 0.72], [-0.75, s * 0.85, 1.12]], [0.3, s * 0.4, 1], true)
+      poly(bone, [[0.72, s * 0.34, 0.5], [0.72, s * 0.5, 0.42], [1.08, s * 0.4, 0.16]], [0.7, s * 0.5, 0.3], true)
+      // The gold-edged brow of the mask.
+      poly(bone, [[1.02, s * 0.03, 0.6], [0.3, s * 0.42, 0.93], [0.2, s * 0.3, 1.01], [0.62, s * 0.03, 0.81]], [0.5, s * 0.4, 1])
+      // The wing and its two seats.
+      slab(shell, [-0.15, s * 1.62, 0.24], [0.26, 0, 0], [0, 0.88, 0], [0, 0, 0.09])
+      for (const y of [1.5, 2.17]) {
+        slab(seat, [0.1, s * y, 0.4], [0.27, 0, 0.03], [0, 0.25, 0], [0, 0, 0.1], 'da')
+        slab(seat, [-0.3, s * y, 0.93], [0.11, 0, 0], [0, 0.27, 0], [-0.12, 0, 0.52], 'd')
+        for (const k of [1, -1]) poly(white, [[-0.3, s * y + k * 0.24, 1.42], [-0.3, s * y + k * 0.12, 1.5], [0.12, s * y + k * 0.12, 0.98], [0.12, s * y + k * 0.24, 0.94]], [1, 0, 0.8], true)
+        slab(white, [0.12, s * y, 0.86], [0.05, 0, 0], [0, 0.2, 0], [0.03, 0, 0.1], 'da')
+      }
+    }
+    poly(shell, [[-0.95, 0.6, 0.5], [-0.95, 0, 0.92], [-0.95, -0.6, 0.5]], [-1, 0, 0])
+    return [{ part: shell, material: SHELL }, { part: seat, material: SEAT }, { part: bone, material: BONE }, { part: white, material: WHITE }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 6 }, (_, i) => (i ? rest : first))
+}
+
 const ANCHOR: P2 = [100, 195]
 const MATS: [keyof Parts, Swatch][] = [['white', WHITE], ['green', GREEN], ['brick', BRICK], ['plaster', PLASTER], ['slate', SLATE], ['timber', TIMBER]]
 
@@ -453,7 +503,10 @@ if (import.meta.main) {
       fineTrack(fine.white, fine.white, F, { gauge: 1.5, r: 0.13, top: 0.4, depth: TRACK.DEPTH, width: 0.85, tie: 1.9 })
       theme(k, F, D, true, fine)
       cutAtDatum(Object.values(fine), 1.1)
-      const glb = writeGlb('Flug der Dämonen', MATS.map(([n, material]) => ({ part: fine[n], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 40, trackLength: 772 })
+      const L = measured(F), at = (x: number, y: number, z: number) => nearest(L, [x, y, z]).s
+      const run = train(L, trainCars(), { start: 0, lift: at(-41.8, -9, 5.2), crest: at(-38.2, 32, 39.1), brake: at(40.7, -43, 10.5), creep: 3, chain: 3, losses: [0.012, 0.0004], dwell: 10 }, { pitch: PITCH, base: 1.2, off: 0.05, twist: 1.5, raise: 1.1 })
+      console.log(run.report)
+      const glb = writeGlb('Flug der Dämonen', MATS.map(([n, material]) => ({ part: fine[n], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 40, trackLength: 772 }, run)
       Bun.write(new URL('../models/heidepark-flug-der-daemonen.detail.glb', import.meta.url).pathname, glb)
       console.log(`detail: ${Object.values(fine).reduce((s, p) => s + p.triangles, 0)} triangles, ${glb.length} bytes; datum ${D.toFixed(1)} m NHN`)
       const low: Parts = { white: deck, green: supports, brick: new Part(), plaster: stone, slate: roof, timber: new Part() }
