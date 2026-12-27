@@ -16,9 +16,9 @@
  *   square columns projects over the doors in the middle. The south-east end
  *   of the upper floor is a solid wall of turquoise glazed tile, with a low
  *   cream box beside it;
- * - the auditorium: a tall, windowless block of buff precast panels whose
- *   front wall bows out in plan over the lobby, whose roof rises towards the
- *   front over the balcony, and whose south-east side swells out in plan;
+ * - the auditorium: a tall, windowless block of buff precast panels, a fan in
+ *   plan: widest at its bowed front wall over the lobby and narrowing back to
+ *   the stage, its roof rising towards the front over the balcony;
  * - the stage house: the tallest block, plain panels, with a smoke-vent hatch
  *   on its roof, low back-of-house wings round it and a lobby-height wing
  *   down the north-west side.
@@ -42,8 +42,28 @@
  * - north-west wing 10.8 m from y -2 forward (was 7.5 m), 4.9 m behind;
  *   back of house 4.9 m (was 10); south-east loading annex 7.7 m (was 9).
  *
- * References: lidar as above; USGS NAIP orthoimagery (public domain) for the
- * plan and roof; James Willamor's 2007 aerial on Commons ("Ovens Auditorium,
+ * Second rework (2026-12-26, with the sign sweep). Two of the measurements
+ * above were wrong, and the lidar and the state orthophoto agree on both:
+ * - the hall's south-east bulge (x 25 at mid-depth) was a row of trees. The
+ *   hall is a symmetrical fan: x -17.6..21.2 from the front back to y 8,
+ *   then narrowing to x -9.5..11.7 where it meets the stage house. Its roof
+ *   falls 20.3 m at the front to 14.4 m at the back, with a 0.5 m step at
+ *   y 1;
+ * - the stage house stands at y -33..-16 (was -32.5..-12.4, over the narrow
+ *   end of the hall), x -15.1..17.1 (was -14.5..18.5);
+ * - round them: the 4.9 m "skirt" east of the hall was not there; the
+ *   north-west wing starts at y 8 (was -2) with a stair block to y 2 and a
+ *   slanted front; the box by the lobby starts at y 25 (was 21) and has a
+ *   cut corner; the low back of house wraps the stage's west side.
+ *
+ * Signs. The hall's bowed front carries OVENS / AUDITORIUM in small dark
+ * letters, seen only in the venue's own photo, which may not be drawn from;
+ * Commons, Flickr, Mapillary and Panoramax have no open photo of the front.
+ * It is left out until one exists.
+ *
+ * References: lidar as above; NC OneMap state orthoimagery (latest; NC OneMap
+ * terms: free and unrestricted use) for the plan and roofs; USGS NAIP
+ * orthoimagery (public domain); James Willamor's 2007 aerial on Commons ("Ovens Auditorium,
  * Charlotte, NC - panoramio (cropped)", CC BY-SA 3.0) for the buff panels
  * and the stage house; and, as visual reference only, the venue's own photos
  * of the front and south-east corner and its 1955 opening photograph
@@ -151,55 +171,73 @@ function panelY(p: Part, y: number, x0: number, x1: number, z0: number, z1: numb
 // ---------------------------------------------------------------------------
 // The auditorium: a fan in plan, bowed front, roof rising towards the front.
 
-/** The roof plane: 15.4 m at y = -13, 20.3 m at y = 26 (lidar). */
-const hallRoof = (y: number) => 15.4 + ((y + 13) * (20.3 - 15.4)) / 39
-const HALL_X0 = -17, HALL_X1 = 21
-/** The bowed front: a circular arc, apex y = 28.7 at x = 2, ends y = 25.5. */
-const ARC = { cx: 2, cy: -29.3, r: 58 }
+/** The bowed front: a circular arc, apex y = 28.9 at x = 1.8, ends y = 25.4. */
+const ARC = { cx: 1.8, cy: -28.303, r: 57.1 }
 const arcY = (x: number) => ARC.cy + Math.sqrt(ARC.r ** 2 - (x - ARC.cx) ** 2)
-const hall: XY[] = [[HALL_X0, -12.6], [13.5, -12.6], [17.6, -9.6], [21.4, -6], [23.9, -2], [24.8, 2.5], [24.3, 7], [22.8, 11.5], [21.5, 16], [HALL_X1, 21], [HALL_X1, arcY(HALL_X1)]]
-const hallSmooth: boolean[] = [false, true, true, true, true, true, true, true, true, true, false]
-for (let i = 1; i < 12; i++) { const x = HALL_X1 - ((HALL_X1 - HALL_X0) * i) / 12; hall.push([x, arcY(x)]); hallSmooth.push(true) }
-hall.push([HALL_X0, arcY(HALL_X0)]); hallSmooth.push(false)
-
-/** A solid whose top follows z = top(y), with a bevelled top edge of size b. */
-function slopedPrism(p: Part, r: XY[], z0: number, top: (y: number) => number, b: number, cap0: Part, smooth?: boolean[]) {
-  if (area(r) <= 0) throw new Error('rings must be counter-clockwise')
-  const n = r.length, vn = smooth ? vertexNormals(r, smooth) : r.map(() => null), r2 = offset(r, -b)
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n, a = r[i], c = r[j], E = edgeN(a, c)
-    const na = vn[i] ?? E, nb = vn[j] ?? E
-    quadN(p, [a[0], a[1], z0], [c[0], c[1], z0], [c[0], c[1], top(c[1]) - b], [a[0], a[1], top(a[1]) - b], [na, nb, nb, na])
-    const Ma = unit([na[0], na[1], 1]), Mb = unit([nb[0], nb[1], 1])
-    quadN(p, [a[0], a[1], top(a[1]) - b], [c[0], c[1], top(c[1]) - b], [r2[j][0], r2[j][1], top(r2[j][1])], [r2[i][0], r2[i][1], top(r2[i][1])], [Ma, Mb, Mb, Ma])
-  }
-  const k = (5.0 / 39), N = unit([0, -k, 1])
-  for (const [a, b2, c] of triangulate(r2)) {
-    const A: V3 = [r2[a][0], r2[a][1], top(r2[a][1])], B: V3 = [r2[b2][0], r2[b2][1], top(r2[b2][1])], C: V3 = [r2[c][0], r2[c][1], top(r2[c][1])]
-    cap0.tri(A, B, C, undefined, undefined, undefined, [N, N, N])
+/** The plan narrows toward the stage: [y, west wall, east wall] (lidar edges). */
+const FAN: [number, number, number][] = [[-16.2, -9.5, 11.7], [-7, -13.5, 16.7], [3, -17, 20.7], [8, -17.6, 21.2], [25.4, -17.6, 21.2]]
+function fan(y: number): [number, number] {
+  const i = Math.max(1, FAN.findIndex((f) => f[0] >= y)), [y0, w0, e0] = FAN[i - 1], [y1, w1, e1] = FAN[i], t = (y - y0) / (y1 - y0)
+  return [w0 + (w1 - w0) * t, e0 + (e1 - e0) * t]
+}
+/**
+ * Side walls, edge chamfer and roof between stations [y, roof height], from
+ * the stage forward. The roof is ruled straight across at each station.
+ */
+function shell(st: [number, number][], b: number) {
+  for (let i = 0; i < st.length - 1; i++) {
+    const [ya, za] = st[i], [yb, zb] = st[i + 1], [wa, ea] = fan(ya), [wb, eb] = fan(yb)
+    for (const [xa, xb, s] of [[wa, wb, -1], [ea, eb, 1]] as [number, number, 1 | -1][]) {
+      const lo: V3[] = [[xa, ya, 0], [xb, yb, 0]], hi: V3[] = [[xa, ya, za - b], [xb, yb, zb - b]], top: V3[] = [[xa - s * b, ya, za], [xb - s * b, yb, zb]]
+      const n = unit([yb - ya, -(xb - xa), 0]).map((v) => v * s) as V3, m = unit([n[0], n[1], 1])
+      if (s > 0) { quadN(panel, lo[0], lo[1], hi[1], hi[0], [n, n, n, n]); quadN(panel, hi[0], hi[1], top[1], top[0], [m, m, m, m]) }
+      else { quadN(panel, lo[1], lo[0], hi[0], hi[1], [n, n, n, n]); quadN(panel, hi[1], hi[0], top[0], top[1], [m, m, m, m]) }
+    }
+    const N = unit([0, -(zb - za) / (yb - ya), 1])
+    quadN(roof, [wa + b, ya, za], [ea - b, ya, za], [eb - b, yb, zb], [wb + b, yb, zb], [N, N, N, N])
   }
 }
-// The top edge is a broad chamfer, which catches the light in the aerials.
-slopedPrism(panel, hall, 0, hallRoof, 0.9, roof, hallSmooth)
-// The low skirt filling the OSM outline's front-east corner beside the hall.
-prism(panel, [[20.5, 10], [24.2, 12.6], [24.8, 21], [25, 27], [20.5, 27]], 0, 4.9, 0.3)
+const BEV = 0.6, Z_FRONT = 20.3, Y_STEP = 1.2, Z_STEP0 = 18.4, Z_STEP1 = 18.9
+shell([[-16.2, 14.4], [-8, 16.6], [Y_STEP, Z_STEP0]], BEV)
+shell([[Y_STEP, Z_STEP1], [9, 19.6], [17, 20.2], [25.4, Z_FRONT]], BEV)
+// The small step where the higher front roof ends, out to the wall faces.
+{
+  const [w, e] = fan(Y_STEP), y = Y_STEP, n: V3 = [0, -1, 0], q = [n, n, n, n], lo = Z_STEP0, up = Z_STEP1
+  quadN(panel, [w + BEV, y, lo], [e - BEV, y, lo], [e - BEV, y, up], [w + BEV, y, up], q)
+  quadN(panel, [w, y, lo - BEV], [w + BEV, y, lo], [w + BEV, y, up], [w, y, up - BEV], q)
+  quadN(panel, [e - BEV, y, lo], [e, y, lo - BEV], [e, y, up - BEV], [e - BEV, y, up], q)
+}
+// The bowed front wall, its chamfer and the roof behind it.
+{
+  const n = 12, [w, e] = fan(25.4), front: XY[] = Array.from({ length: n + 1 }, (_, i) => { const x = e - ((e - w) * i) / n; return [x, arcY(x)] })
+  const N = (p: XY, up = 0) => unit([p[0] - ARC.cx, p[1] - ARC.cy, up * ARC.r])
+  const inner = front.map(([x, y], i): XY => [i === 0 ? x - BEV : i === n ? x + BEV : x, y - BEV])
+  for (let i = 0; i < n; i++) {
+    const p = front[i], q = front[i + 1], a = inner[i], c = inner[i + 1]
+    quadN(panel, [p[0], p[1], 0], [q[0], q[1], 0], [q[0], q[1], Z_FRONT - BEV], [p[0], p[1], Z_FRONT - BEV], [N(p), N(q), N(q), N(p)])
+    quadN(panel, [p[0], p[1], Z_FRONT - BEV], [q[0], q[1], Z_FRONT - BEV], [c[0], c[1], Z_FRONT], [a[0], a[1], Z_FRONT], [N(p, 1), N(q, 1), N(q, 1), N(p, 1)])
+  }
+  cap(roof, [[w + BEV, 25.4 - BEV], [e - BEV, 25.4 - BEV], ...inner], Z_FRONT)
+}
 
 // ---------------------------------------------------------------------------
 // The stage house and the low wings behind and beside it.
 
 const Z_FLY = 22.6
-const STAGE = rect(-14.5, -32.5, 18.5, -12.4)
+const STAGE = rect(-15.1, -33, 17.1, -16)
 prism(panel, STAGE, 0, Z_FLY - 0.9, 0.0, null)
 // A cream coping band round the top, as the aerial shows.
 prism(trim, offset(STAGE, 0.12), Z_FLY - 0.9, Z_FLY, 0.45)
 // The long smoke-vent hatch on its roof.
-prism(roof, rect(-7.5, -26, 11.5, -21), Z_FLY, Z_FLY + 2.2, 0.35)
-// Back of house, the south-east loading annex, and the north-west wing.
-prism(panel, rect(-17, -42.5, 16.8, -30.8), 0, 4.9, 0.35)
-prism(panel, [[16.6, -38.3], [27.5, -38.3], [27.5, -17.2], [16.6, -17.2]], 0, 7.7, 0.35)
-prism(panel, [[16.6, -17.2], [27.5, -17.2], [27.5, -13.4], [16.6, -12.8]], 0, 4.9, 0.3)
-prism(panel, [[-25.9, -41.7], [-16.8, -41.7], [-16.8, -14], [-20, -14], [-20, -2], [-25.9, -2]], 0, 4.9, 0.35)
-prism(panel, [[-27, -2], [-16.5, -2], [-16.5, 33], [-27, 33]], 0, 10.8, 0.4)
+prism(roof, rect(-8.6, -26.4, 10.8, -22), Z_FLY, Z_FLY + 2.3, 0.35)
+// Back of house wrapping the stage's west and south sides, the south-east
+// loading annex with its lower plant yard, and the north-west wing with the
+// small stair block at its end.
+prism(panel, [[-25.8, -41.8], [17, -42], [17, -32], [-14, -32], [-14, -17], [-25.8, -17]], 0, 4.9, 0.35)
+prism(panel, rect(17, -33, 27, -17.4), 0, 7.7, 0.35)
+prism(panel, rect(17, -40.6, 27, -33), 0, 5.4, 0.3)
+prism(panel, [[-27.4, 8], [-17.2, 8], [-17.2, 25.8], [-14, 26.5], [-14, 33.8], [-27.4, 29.2]], 0, 10.8, 0.4)
+prism(panel, rect(-27, 2, -23.2, 8), 0, 10.8, 0.4)
 
 // ---------------------------------------------------------------------------
 // The lobby.
@@ -243,7 +281,7 @@ panelX(tile, LX1 + 0.05, LY0 + 0.4, LY1 - 0.9, Z_SLAB1, Z_FAS0, 1)
   for (const x of [-7.4, -0.8, 5.8, 11.4]) prism(trim, rect(x - 0.35, CY - 1.05, x + 0.35, CY - 0.35), 0, Z0, 0.0, null)
 }
 // The low cream box beside the south-east end (lidar 6 m).
-prism(trim, rect(18.5, 21, 27.2, 35.2), 0, 6.0, 0.3)
+prism(trim, [[18.5, 25], [26.2, 25], [26.2, 33.4], [20.8, 35.6], [18.5, 35.6]], 0, 6.2, 0.3)
 
 // ---------------------------------------------------------------------------
 
@@ -265,7 +303,7 @@ console.log(parts.map(({ part, material }) => `${material.name}: ${part.triangle
 if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
 const glb = writeGlb('Ovens Auditorium', parts, {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
-  bearing: 42, osm: 'way/836535412', height: Z_FLY + 2.2,
+  bearing: 42, osm: 'way/836535412', height: Z_FLY + 2.3,
 })
 if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
 const out = new URL('../models/ovens-auditorium.glb', import.meta.url).pathname
