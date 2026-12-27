@@ -1,0 +1,15 @@
+{
+  "id": "gso-fields-house",
+  "name": "William Fields House",
+  "model": "gso-fields-house",
+  "lng": -79.7889968,
+  "lat": 36.0651821,
+  "bearing": 2.7,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/687870263"
+  ],
+  "wikidata": "Q19461737",
+  "place": "greensboro-area"
+}
