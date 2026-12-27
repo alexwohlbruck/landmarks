@@ -1,0 +1,14 @@
+{
+  "id": "gso-craven-hotel",
+  "name": "Former Craven Hotel",
+  "model": "gso-craven-hotel",
+  "place": "greensboro-area",
+  "lng": -79.7910835,
+  "lat": 36.0654787,
+  "bearing": 3.4,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/324689643"
+  ]
+}
