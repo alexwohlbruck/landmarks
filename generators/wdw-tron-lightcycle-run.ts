@@ -521,7 +521,7 @@ function cars(): CarParts[] {
 // ---------------------------------------------------------------- colours ----
 const COLOUR = {
   canopy: finish('tron-canopy', 0xeff1f2, 0.6), fascia: finish('tron-fascia', 0xdcdcd7), panel: finish('tron-panel', 0xdfe2e4), grey: finish('tron-panel-grey', 0xa3a9ad), navy: finish('tron-panel-navy', 0x47597b), steel: finish('tron-steel', 0x858d94),
-  concrete: finish('tron-concrete', 0xc6c8c6), blue: finish('tron-sign-blue', 0x3a4da6), black: finish('tron-black', 0x33373d, 0.45), glow: finish('neon-tron-canopy', 0x7f9fd6), light: finish('neon-tron-tube', 0xe6f3f8), cyan: finish('neon-tron-cycle', 0x4fd0e0),
+  concrete: finish('tron-concrete', 0xc6c8c6), blue: finish('tron-sign-blue', 0x3a4da6), black: finish('tron-black', 0x33373d, 0.45), glow: finish('neon-tron-canopy', 0xb7c8ea), light: finish('neon-tron-tube', 0xe6f3f8), cyan: finish('neon-tron-cycle', 0x4fd0e0),
 }
 type Paints = Record<keyof typeof COLOUR | 'seam' | 'green', Part>
 function build(fine: boolean) {
