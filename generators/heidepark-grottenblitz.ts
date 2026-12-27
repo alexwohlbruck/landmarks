@@ -56,11 +56,12 @@
  * row under its cab roof and nine open cars of two rows of two (38 seats, as published), makes
  * the ride's two laps in a loop of about 95 s, empty. Motors drive it all the way, so its pace
  * is set, not reckoned: 21 to 34 km/h (45 km/h published, which the bends drawn here would not
- * bear). In the hall it is out of sight. Frame 0 has it standing in the station. The engine's
+ * bear). In the hall it is out of sight, in a dark passage from the open arch
+ * of the tunnel house to the way out through the cliff; low, the arch is a dark panel. Frame 0 has it standing in the station. The engine's
  * front, its colours and the cars' battened sides are from "Grottenblitz.JPG", 2013; its
  * length, wheels and boiler behind the front and the cars' seats are estimated.
  */
-import { add, bore, clearOf, mul, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { add, bore, clearOf, dot, mul, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { lowTrack, pipeTrack, spline, trackLength } from './heidepark-indy-blitz'
 import { Part, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
@@ -195,12 +196,12 @@ function build(fine: boolean) {
     // `house` counts its width to the left of the ridge's direction, so it is laid out from the south end.
     house([155.21, -176.96], [-0.415, 0.91], L, B, z, { over: 0.8, wall: P.white, gable: P.timber })
   }
-  return { P, M, house, pane, plane, g, tri, F }
+  return { P, M, house, pane, plane, g, tri, F, seen }
 }
 
 /** The houses, kept apart from the hall so each can be read on its own. */
 function houses(k: ReturnType<typeof build>, fine: boolean) {
-  const { P, M, house, pane, plane, g, tri } = k
+  const { P, M, house, pane, plane, g, tri, F, seen } = k
   // Chalet front (north-north-west gable): bands of balcony and shuttered windows.
   {
     const a = unit([0.415, -0.91, 0]), b: V3 = [-a[1], a[0], 0], c = M(140.39, -170.97, 0), F = (v: number, z: number, d = 0): V3 => add([c[0], c[1], z - D], add(mul(b, v), mul(a, -d))), o = mul(a, -1)
@@ -237,13 +238,26 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
   }
   // House over the tunnel mouth, north-east: ridge across, the track goes in under its north side.
   {
-    house([160.1, -168.3], [-0.33, -0.944], 6.4, 13, { eave: 78, ridge: 80.4, base: 70.2 }, { over: 0.6, wall: P.timber, gable: P.timber })
+    const boards = fine ? new Part() : P.timber, stone = fine ? new Part() : P.rock
+    house([160.1, -168.3], [-0.33, -0.944], 6.4, 13, { eave: 78, ridge: 80.4, base: 70.2 }, { over: 0.6, wall: boards, gable: P.timber })
     const c = M(168, -170.9, 0), t = unit([0.944, -0.33, 0]), o: V3 = [0.33, 0.944, 0], n = fine ? 10 : 5, q: V3[] = [], z0 = g(168, -169)
     q.push(add([c[0], c[1], z0], mul(t, -1.6)), add([c[0], c[1], z0], mul(t, 1.6)))
     for (let i = 0; i <= n; i++) q.push(add([c[0], c[1], 74.0 - D + 1.6 * Math.sin((i / n) * Math.PI)], mul(t, 1.6 * Math.cos((i / n) * Math.PI))))
     // Dark timber in a stone surround: not `window-dark`, which would light the tunnel at night.
-    poly(P.rock, [[-2.5, z0], [2.5, z0], [2.5, 76.2 - D], [-2.5, 76.2 - D]].map(([u, z]) => add([c[0], c[1], z], add(mul(t, u), mul(o, 0.08)))), o)
-    poly(P.timber, q.map((x) => add(x, mul(o, 0.14))), o)
+    poly(stone, [[-2.5, z0], [2.5, z0], [2.5, 76.2 - D], [-2.5, 76.2 - D]].map(([u, z]) => add([c[0], c[1], z], add(mul(t, u), mul(o, 0.08)))), o)
+    if (!fine) poly(P.timber, q.map((x) => add(x, mul(o, 0.14))), o)
+    else {
+      // The train runs in through an open arch; a dark passage takes it round the hidden lap to the way out on to the viaduct.
+      // Seen by the train, the arch's `t` is on its left or its right.
+      const LEFT = dot(F[F.length - 1].left, t) > 0 ? 1 : -1, none = new Part(), rail = 72.2 - D, arch = q.map((x): P2 => [dot(sub(x, c), t), x[2] - rail])
+      bore([boards, stone], none, none, [0.4, -0.6].map((d) => ({ p: add([c[0], c[1], rail], mul(o, d)), left: t })), arch, 0)
+      // The lap from where it is well behind the wall, in thin slices round the bends.
+      const lap = [...F.slice(F.length - 40).filter((f) => dot(sub(f.p, c), o) < -2.2), ...F.slice(0, F.indexOf(seen[1]) + 2)].filter((_, i, a) => i % 6 === 0 || i === a.length - 1)
+      bore([P.rock, boards], none, none, lap, [[-1.9, -0.55], [1.9, -0.55], [1.9, 0.9], [1.3, 2.1], [0, 2.5], [-1.3, 2.1], [-1.9, 0.9]], 0)
+      const rings = [q.map((x) => add(x, mul(o, 0.08))), ...lap.map((f) => { const l = unit([f.left[0], f.left[1], 0]); return arch.map(([u], i) => { const a = i < 2 ? 0 : ((i - 2) / n) * Math.PI; return add(f.p, add(mul(l, LEFT * (u / 1.6) * 1.9), [0, 0, i < 2 ? -0.55 : 0.9 + 1.6 * Math.sin(a)])) }) })]
+      for (let i = 0; i + 1 < rings.length; i++) { const A = rings[i], B = rings[i + 1], m = mul([...A, ...B].reduce(add), 0.5 / A.length); A.forEach((a, k) => { const e = (k + 1) % A.length, inn = sub(m, mul(add(add(a, A[e]), add(B[k], B[e])), 0.25)); poly(P.timber, [a, A[e], B[e]], inn); poly(P.timber, [a, B[e], B[k]], inn) }) }
+      for (const [to, from] of [[P.timber, boards], [P.rock, stone]]) { to.pos.push(...from.pos); to.nrm.push(...from.nrm); to.uv.push(...from.uv) }
+    }
     for (const u of [-9, -5.6]) pane(P.white, add([c[0], c[1], 75.6 - D], add(mul(t, u + 1), mul(o, 0.08))), t, o, 2.2, 2.4)
   }
   // Long roof on the south-east.
