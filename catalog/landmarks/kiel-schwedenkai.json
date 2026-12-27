@@ -1,0 +1,20 @@
+{
+  "id": "kiel-schwedenkai",
+  "name": "Schwedenkai",
+  "model": "kiel-schwedenkai",
+  "place": "kiel",
+  "lng": 10.13897,
+  "lat": 54.31986,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1502467",
+  "replaces": [
+    "way/77950455",
+    "way/77950453",
+    "way/77950460",
+    "way/732264014",
+    "way/732264015",
+    "way/732264016"
+  ]
+}
