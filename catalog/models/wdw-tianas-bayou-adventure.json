@@ -1,0 +1,127 @@
+{
+  "id": "wdw-tianas-bayou-adventure",
+  "file": "models/wdw-tianas-bayou-adventure.glb",
+  "detail": "models/wdw-tianas-bayou-adventure.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wdw-tianas-bayou-adventure.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "description": "A log flume in a mountain grown over with vines, with a 16 m drop into a pond beside a mill, and the Tiana's Foods water tower. Rebuilt from Splash Mountain and opened in June 2024.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the ride and its landscape",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Tony Baxter",
+      "kind": "person",
+      "role": "designer of Splash Mountain, whose mountain the ride keeps",
+      "url": "https://en.wikipedia.org/wiki/Tony_Baxter"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "log-flume",
+    "rockwork"
+  ],
+  "references": [
+    {
+      "title": "USGS 3D Elevation Program lidar, FL_Peninsular_FDEM_Orange_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS National Agriculture Imagery Program orthoimagery",
+      "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap, Tiana's Bayou Adventure",
+      "url": "https://www.openstreetmap.org/way/297695136",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tiana%27s_Bayou_Adventure"
+    },
+    {
+      "title": "How Disney Brought Tiana's Water Tower to Life at Magic Kingdom (WDWMagic, 2024)",
+      "url": "https://www.wdwmagic.com/attractions/tianas-bayou-adventure/news/28may2024-how-disney-brought-tianas-water-tower-to-life-at-magic-kingdom.htm"
+    },
+    {
+      "title": "Tony Baxter (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tony_Baxter"
+    },
+    {
+      "title": "Tiana's Bayou Adventure, Frontierland, Magic Kingdom Park",
+      "url": "https://www.flickr.com/photos/kenlund/54410779611/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure, Frontierland, Magic Kingdom Park",
+      "url": "https://www.flickr.com/photos/kenlund/54410778851/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure, Frontierland, Magic Kingdom Park",
+      "url": "https://www.flickr.com/photos/kenlund/54410960629/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure (Magic Kingdom) 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiana%27s_Bayou_Adventure_(Magic_Kingdom)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure The Magic Kingdom 54164522834",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiana%27s_Bayou_Adventure_The_Magic_Kingdom_54164522834.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Magic Kingdom",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164491348/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Magic Kingdom",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54163334692/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Splash Mountain",
+      "url": "https://www.flickr.com/photos/simon17964/24627454679/",
+      "author": "simon17964",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Splash Mountain Magic Kingdom Walt Disney World",
+      "url": "https://www.flickr.com/photos/kathika/2452693714/",
+      "author": "Michael Gray",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
