@@ -1,265 +1,301 @@
 /**
- * Madame Tussauds New York's entrance and signs (opened 2000 in the Hilton
- * Times Square podium), 234 West 42nd Street, Times Square, Manhattan.
- * Signage only. Procedural, CC0-1.0.
+ * Madame Tussauds New York's signs (opened 2000), 234 West 42nd Street,
+ * Times Square, Manhattan. Signage only. Procedural, CC0-1.0.
  *   bun generators/nyc-madame-tussauds-sign.ts
  *
- * What makes it itself (photos below):
- * 1. the glass drum over the entrance: a cone widening upward, a segment of
- *    a circle in plan, clad in mirror glass between bright metal bands,
- *    its underside red (since the 2010s; white with yellow ribs in 2003)
- *    and studded with lights along radial ribs (p1, p2, p3, p4);
- * 2. two red piers either side of the doors carrying the drum's inner
- *    ring (p1, p3);
- * 3. the giant silver hand reaching out of a grey disc on the wall west of
- *    the doors, gripping a drum-shaped red, silver and gold "Madame
- *    Tussauds" medallion (p1, p2, p3, p4);
- * 4. the vertical "TUSSAUD'S" blade above the drum: gold serif letters on
- *    a dark violet box, standing out from the podium's blue glass column
- *    (p3, n1).
+ * What makes it itself (photos below), from the top:
+ * 1. a giant gilded hand on the roof that pinches a yellow mast;
+ * 2. on the mast the blade, MADAME over TUSSAUD'S, one purple box for each
+ *    yellow neon serif capital, 32 m from end to end, edged in red neon and
+ *    held off a round glass lift shaft by yellow hoops;
+ * 3. beside it a black board with the script logo in gold, under an arrow of
+ *    posters, and the logo again on a maroon board to the west;
+ * 4. over the doors a drum of mirror glass, wider at the bottom, with a red
+ *    underside, ribs and lamps;
+ * 5. a silver hand out of a grey disc, over a steel drum on a gold rod with
+ *    the logo on both red ends.
  *
- * Lettering: STYLE.md's "Famous signs" exception, for the blade only. It
- * carries the attraction's name, so "TUSSAUD'S" is geometry, traced from
- * n1 (stacked serif capitals with the apostrophe) and checked against p3,
- * with `lettering.ts`: bracketless slab serifs drawn as short cross
- * strokes, strokes 0.17 of the cap height, cap 1.15 m, pitch 1.45 m. The
- * script "Madame Tussauds" logos (on the medallion, inside the drum, on the
- * banners) are small and change, so they are left out.
+ * Lettering: the exception of STYLE.md's "Famous signs", and of the user's
+ * sign rework (2026-12-26). See generators/tussauds-letters.ts. The posters,
+ * the street screens and the attraction's advert under the logo change, and
+ * are blank.
  *
- * Night: the medallion's red face, the piers and the red soffit are
- * `neon-tussauds-red` (lit red under the drum's spots, p1 at dusk; the
- * medallion is backlit); the blade's letters and the medallion's band are
- * `neon-tussauds-gold`; the soffit spots are `lamp-tussauds-spot` beads.
- * The drum's mirror glass is `glass` and stays dark: in n1 it reads as dim
- * glass beside the bright blade (the small red "New York New York" neon
- * inside, p1, is too small to draw). The hand, the metal bands, the disc
- * and the blade box are unlit.
+ * Night (n04, n20): the blade's letters glow yellow, its edges red. The
+ * underside stays lit red with its lamps, as in the approved model. No open
+ * night photo shows the script boards or the hands lit, so they are dark.
  *
- * Frame: authored x, y, z with z up (mesh.ts converts to glTF). The model
- * is built facing -y with the reader's right along +x; bearing 208.55
- * turns the face to 28.55 (NNE, across 42nd Street) and +x to 298.55
- * (WNW). The origin is on the podium's 42nd Street wall at the middle of
- * the doors. Host: OSM way/266143358 (building=yes + building:part=yes,
- * start_date 2000, no height; the Hilton Times Square podium, which also
- * holds AMC Empire 25 and the hotel tower parts above); its 42nd Street
- * edge is straight here, the plane y = 0 (offsets -0.02 to +0.01 m) from
- * x = -12.7 (the Candler Building, way/266143308, to the east) to x =
- * +12.7, the frontage of the museum (OSM way/586476446, tourism=museum,
- * 234 W 42nd St); the podium is at y > 0. Every back plane here sits at
- * y = -0.3, 0.3 m in front of the wall. 42nd Street is flat; y = 0 is the
- * sidewalk. OSM maps no roof for the drum, so the model replaces nothing.
+ * Frame: authored x, y, z with z up, facing -y with the reader's right along
+ * +x; bearing 208.55 turns the face to 28.55 (NNE) and +x to WNW. The origin
+ * is on the building's 42nd Street wall (OSM way/266143358), the plane y = 0,
+ * which runs on to the west; the Candler Building is east of x = -12.7. The
+ * lift shaft, the cap over it and the gilded hand stand over the building
+ * (y > 0), as the real ones do; all else is in front of the wall.
  *
- * Measured from p1 (straight on, 2021), with the museum's OSM frontage
- * (25.4 m) as the scale and the drum's nearer face allowed about 1.2x for
- * perspective; checked against people in p2 and p3:
- * - drum 17 m across at the wall (centred 1.0 m east of the doors),
- *   projecting 6.5 m at the top (16.2 m) and 14.6 m / 5.5 m at its rim
- *   (9.0 m); the red soffit rising from the inner ring over the doors (7.2
- *   m across, 2.6 m out, at 6.6 m) to the rim;
- * - piers 1.3 m wide, 3.3 m either side of the doors' middle;
- * - disc 3.4 m across, its centre 7.9 m west of the doors and 6.5 m up;
- *   medallion 2.4 m across and 1.3 m long, centred 5.3 m west, 4.3 m up
- *   and 2.0 m out, its face turned 40 degrees east of straight out.
- * Estimated: the blade (1.8 m deep, 0.5 m thick, 17 to 30.5 m, 2.4 m west
- * of the doors' middle) from p3 and n1, both oblique; the hand's pose.
+ * Measured by a joint fit of five cameras (a21, t18, l07, p109, p110; most
+ * points within 5 px) scaled to the 2014 USGS lidar, about +-0.3 m; the old
+ * model's figures in brackets:
+ * - drum centred 2.6 m west of the anchor (1.0 m east), 9.1 m in radius at
+ *   the bottom, 8.0 m at the top (it flared upward), 8.0 to 12.6 m (9.0 to
+ *   16.2);
+ * - blade 15.2 to 47.7 m (17 to 30.5, TUSSAUD'S only), 2.5 m deep and 0.6 m
+ *   thick, its west face 3.25 m west;
+ * - lidar: the cap 7.6 m across, top 48.0; the hand's back 54.8, its wrist
+ *   52.8, three groups of fingers reaching 4 m over the street at 50 to 52;
+ * - silver hand and steel drum: joints triangulated from three photos within
+ *   0.2 m; disc centred 10.2 m west, 6.2 m up (7.9 and 6.5).
+ * Estimated: the undersides of the hands, the shaft's inside, the lift, the core under the cap.
  *
- * Photos (Wikimedia Commons; all EVIDENCE):
- * - p1 "Madame Tussauds New York (51494328416).jpg", Ajay Suresh, CC BY
- *   2.0: straight on, 2021.
+ * Metal: the gilded hand only, whose worn leaf shines in p109. The silver
+ * hand is painted; the drum is mirror glass, so `glass`.
+ *
+ * Photos (Wikimedia Commons; EVIDENCE):
+ * - p109, p110 "At New York City 2023 109.jpg" (110), Mike Peel, CC BY-SA 4.0,
+ *   March 2023: the newest open photos.
+ *   https://commons.wikimedia.org/wiki/File:At_New_York_City_2023_109.jpg
+ *   https://commons.wikimedia.org/wiki/File:At_New_York_City_2023_110.jpg
+ * - a21 "Madame Tussauds New York (51494328416).jpg", Ajay Suresh, CC BY 2.0.
  *   https://commons.wikimedia.org/wiki/File:Madame_Tussauds_New_York_(51494328416).jpg
- * - p2 "0480New York City Madame Tussauds.JPG", Laslovarga, CC BY-SA 3.0:
- *   from the north-east, the drum's depth, hand and medallion.
- *   https://commons.wikimedia.org/wiki/File:0480New_York_City_Madame_Tussauds.JPG
- * - p3 "42nd St 7th 8th Avs Mid td (2018-05-18) 07 - Madame Tussauds.jpg",
- *   Tdorante10, CC BY-SA 4.0: from across the street, the blade, its ring
- *   brackets and the signs above the drum.
+ * - o01, o02 "Times Sq Oct 2021 01.jpg" (02), Epicgenius, CC BY-SA 4.0: the
+ *   hand and the blade's east face.
+ *   https://commons.wikimedia.org/wiki/File:Times_Sq_Oct_2021_02.jpg
+ * - t18 "42nd St 7th 8th Avs Mid td (2018-05-18) 07 - Madame Tussauds.jpg",
+ *   Tdorante10, CC BY-SA 4.0: the script logo.
  *   https://commons.wikimedia.org/wiki/File:42nd_St_7th_8th_Avs_Mid_td_(2018-05-18)_07_-_Madame_Tussauds.jpg
- * - p4 "Madame Tussauds NYC.jpg", Pccromeo, CC BY-SA 2.5: the drum and the
- *   hand from the north-east (2000s).
- *   https://commons.wikimedia.org/wiki/File:Madame_Tussauds_NYC.jpg
- * - n1 "42nd Street in New York.jpg", Robert Parma, CC BY-SA 3.0: 42nd
- *   Street at night from the east, the lit "TUSSAUD'S" blade.
+ * - l07 "0480New York City Madame Tussauds.JPG", Laslovarga, CC BY-SA 3.0.
+ *   https://commons.wikimedia.org/wiki/File:0480New_York_City_Madame_Tussauds.JPG
+ * - n04 "42nd Street in New York.jpg", Robert Parma, CC BY-SA 3.0 (2004).
  *   https://commons.wikimedia.org/wiki/File:42nd_Street_in_New_York.jpg
+ * - n20 "42nd Street on a Saturday Night during COVID-19.jpg" (2020).
+ *   https://commons.wikimedia.org/wiki/File:42nd_Street_on_a_Saturday_Night_during_COVID-19.jpg
  *
- * Doubts: the blade is drawn as p3 (2018) shows it; p1 (2021) is cropped
- * above the drum, and no later licensed photo shows whether it is still
- * there. The host has no OSM height, so how high the map draws the podium
- * behind the blade is unknown. The drum's heights rest on perspective
- * corrections (+-1 m). The hand is a simplified pose (palm, four fingers,
- * thumb as tapered tubes), not a sculpture.
+ * Doubts: nothing open is newer than March 2023. The wall round the doors
+ * was white in a21 and red in p110; the later one is drawn.
  */
-import { Part, writeGlb, type V3 } from './mesh'
+import { cross, Part, sub, type V3, writeGlb } from './mesh'
 import { finish, PALETTE } from './palette'
-import { Pen, strokes } from './lettering'
+import { strokes } from './lettering'
+import { outlines } from './outline-letters'
+import { bead, box, face, strut, wall } from './nyc-two-times-square-signs'
+import { script, SERIF } from './tussauds-letters'
 
-const glass = new Part(), red = new Part(), silver = new Part(), dark = new Part(), gold = new Part(), spots = new Part()
+const ID = 'nyc-madame-tussauds-sign'
+const FRONT = wall([0, 0], [1, 0]) // s = x, d = out toward the street, -y
+const unit = (v: V3): V3 => { const l = Math.hypot(...v); return [v[0] / l, v[1] / l, v[2] / l] }
+const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 
-// ------------------------------------------------------------ helpers
-const sub3 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
-const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
-const mul3 = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k]
-const crs = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-const nrm = (a: V3): V3 => mul3(a, 1 / Math.hypot(a[0], a[1], a[2]))
-function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) {
-  const r = (z: number): V3[] => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]
-  p.loft([r(z0), r(z1)])
-  p.cap(r(z1), true)
-  p.cap(r(z0), false)
+/** A joint of a limb: its centre, and its half width and half height across it. */
+type Joint = [x: number, y: number, z: number, w: number, h: number]
+/** A smooth fleshy limb along joints, with rounded ends, or the first one `cut` flat; `up` is the back of the hand. */
+function limb(p: Part, j: Joint[], n: number, sub2: number, up: V3 = [0, 0, 1], cut = false) {
+  const at = (t: number): Joint => { // Catmull-Rom through the joints
+    const i = Math.min(j.length - 2, Math.floor(t)), f = t - i, g = (k: number) => j[Math.max(0, Math.min(j.length - 1, k))]
+    return [0, 1, 2, 3, 4].map((k) => { const [a, b, c, d] = [g(i - 1)[k], g(i)[k], g(i + 1)[k], g(i + 2)[k]]; return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f * f * f) }) as Joint
+  }
+  const m = (j.length - 1) * sub2, path = Array.from({ length: m + 1 }, (_, i) => at((i * (j.length - 1)) / m))
+  const rings: { c: V3; q: V3[] }[] = []
+  const ring = (c: Joint, d: V3, k: number, push: number) => {
+    const s = unit(cross(d, up)), t = unit(cross(s, d)), o = add([c[0], c[1], c[2]], d, push)
+    rings.push({ c: o, q: Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * i) / n; return add(add(o, s, Math.cos(a) * c[3] * k), t, Math.sin(a) * c[4] * k) }) })
+  }
+  const dir = (i: number): V3 => unit(sub(path[Math.min(m, i + 1)].slice(0, 3) as V3, path[Math.max(0, i - 1)].slice(0, 3) as V3))
+  const d0 = dir(0), d1 = dir(m), r0 = Math.min(path[0][3], path[0][4]), r1 = Math.min(path[m][3], path[m][4])
+  if (!cut) ring(path[0], d0, 0.55, -0.75 * r0)
+  path.forEach((c, i) => ring(c, dir(i), 1, 0))
+  ring(path[m], d1, 0.62, 0.8 * r1)
+  const nrm = (r: number, i: number): V3 => {
+    const q = rings[r].q, a = rings[Math.max(0, r - 1)].q[i], b = rings[Math.min(rings.length - 1, r + 1)].q[i]
+    const v = unit(cross(sub(q[(i + 1) % n], q[(i + n - 1) % n]), sub(b, a))), out = sub(q[i], rings[r].c)
+    return v[0] * out[0] + v[1] * out[1] + v[2] * out[2] < 0 ? [-v[0], -v[1], -v[2]] : v
+  }
+  const N = rings.map((_, r) => rings[r].q.map((_, i) => nrm(r, i))), z = [[0, 0], [0, 0], [0, 0]]
+  for (let r = 0; r < rings.length - 1; r++) for (let i = 0; i < n; i++) {
+    const k = (i + 1) % n, a = rings[r].q, b = rings[r + 1].q
+    p.tri(a[i], a[k], b[k], z[0], z[1], z[2], [N[r][i], N[r][k], N[r + 1][k]])
+    p.tri(a[i], b[k], b[i], z[0], z[1], z[2], [N[r][i], N[r + 1][k], N[r + 1][i]])
+  }
+  for (const [r, d] of [[0, [-d0[0], -d0[1], -d0[2]]], [rings.length - 1, d1]] as [number, V3][]) face(p, rings[r].q, d)
 }
-function bead(p: Part, c: V3, r = 0.13) {
-  const [x, y, z] = c
-  const X: V3 = [x + r, y, z], x_: V3 = [x - r, y, z], Y: V3 = [x, y + r, z], y_: V3 = [x, y - r, z], Z: V3 = [x, y, z + r], z_: V3 = [x, y, z - r]
-  p.tri(X, Y, Z); p.tri(Y, x_, Z); p.tri(x_, y_, Z); p.tri(y_, X, Z)
-  p.tri(Y, X, z_); p.tri(x_, Y, z_); p.tri(y_, x_, z_); p.tri(X, y_, z_)
+/** Points of a round plan centred (cx, cy), from its east end at the wall round the street side to the west. */
+function bow(cx: number, cy: number, r: number, y1: number, n: number): [number, number][] {
+  const a = Math.asin(Math.max(-1, Math.min(1, (y1 - cy) / r))), a0 = Math.PI - a, a1 = 2 * Math.PI + a
+  return Array.from({ length: n + 1 }, (_, i) => { const t = a0 + ((a1 - a0) * i) / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t)] })
 }
-/** A closed tube from A to B, n-sided, radius r0 at A and r1 at B, capped. */
-function tube(p: Part, A: V3, B: V3, r0: number, r1: number, n = 8) {
-  const ax = nrm(sub3(B, A))
-  const ref: V3 = Math.abs(ax[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]
-  const s = nrm(crs(ax, ref)), t = crs(ax, s)
-  const ring = (C: V3, r: number) => Array.from({ length: n }, (_, i) => {
-    const a = (2 * Math.PI * i) / n
-    return add3(C, add3(mul3(s, r * Math.cos(a)), mul3(t, r * Math.sin(a))))
+/** A strip between two lines of points, smooth across, facing away from (cx, cy); `down` for an underside. */
+function sheet(p: Part, a: V3[], b: V3[], c: [number, number], inward = false) {
+  for (let i = 0; i < a.length - 1; i++) {
+    const m: V3 = [a[i][0] + a[i + 1][0] - 2 * c[0], a[i][1] + a[i + 1][1] - 2 * c[1], 0]
+    face(p, [a[i], a[i + 1], b[i + 1], b[i]], inward ? [0, 0, -1] : m)
+  }
+}
+
+export function build(det: boolean) {
+  const mirror = new Part(), column = new Part(), red = new Part(), letters = new Part(), purple = new Part(), yellow = new Part()
+  const gilt = new Part(), silver = new Part(), dark = new Part(), screens = new Part(), lamp = new Part(), maroon = new Part()
+  const Y1 = -0.1, n = det ? 28 : 14
+
+  // ---- the drum of mirror glass
+  const C: [number, number] = [2.6, 4.1]
+  const low = (z: number, r = 9.1) => bow(2.6, 4.1, r, Y1, n).map(([x, y]): V3 => [x, y, z])
+  const topZ = (x: number, y: number) => 12.5 - 0.1 * (x - 3) - 0.05 * y, top = bow(2.8, 3.7, 8.0, Y1, n).map(([x, y]): V3 => [x, y, topZ(x, y)])
+  const mixed = (k: number, o = 0) => low(8).map((p, i): V3 => { const q = top[i], f: V3 = [p[0] - C[0], p[1] - C[1], 0], l = Math.hypot(...f); return [p[0] + (q[0] - p[0]) * k + (f[0] / l) * o, Math.min(Y1, p[1] + (q[1] - p[1]) * k + (f[1] / l) * o), p[2] + (q[2] - p[2]) * k] })
+  sheet(mirror, low(8), top, C)
+  face(silver, top, [0, 0, 1])
+  if (det) { // the steel skirt and lip, and the joints of the glass
+    for (const [k0, k1, o] of [[0, 0.03, 0.05], [0.2, 0.215, 0.02], [0.6, 0.615, 0.02], [0.985, 1, 0.05]]) sheet(silver, mixed(k0, o), mixed(k1, o), C)
+    const a = mixed(0.03, 0.02), b = mixed(0.985, 0.02)
+    for (let i = 2; i < n; i += 2) strut(silver, a[i], b[i], 0.03)
+  }
+  // its red underside, rising to the round canopy over the doors
+  const inner = bow(3.45, 1.2, 3.5, Y1, n).map(([x, y]): V3 => [x, y, 6.25])
+  sheet(red, inner, low(8), C, true)
+  sheet(silver, inner.map(([x, y]): V3 => [x, y, 6.05]), inner, [3.45, 1.2])
+  face(silver, inner.map(([x, y]): V3 => [x, y, 6.05]), [0, 0, -1])
+  for (const k of det ? [5, 9, 14, 19, 23] : [3, 7, 11]) { // ribs with their lamps
+    const a = add(inner[k], [0, 0, 0.05]), b = add(low(8)[k], [0, 0, -0.12])
+    if (det) strut(red, a, b, 0.12)
+    for (let i = 0; i < (det ? 7 : 3); i++) { const t = (i + 0.7) / (det ? 7.4 : 3.4); bead(lamp, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - 0.17], det ? 0.07 : 0.13) }
+  }
+
+  // ---- the front under it: red wall, piers with their screens, dark doors
+  const wallRed = det ? maroon : red
+  face(wallRed, [[-5.1, Y1 - 0.02, 5.1], [12.1, Y1 - 0.02, 3.76], [12.1, Y1 - 0.02, 8.05], [-5.1, Y1 - 0.02, 8.05]], [0, -1, 0])
+  face(dark, [[-5.1, Y1, 0], [12.1, Y1, 0], [12.1, Y1, 3.76], [-5.1, Y1, 5.1]], [0, -1, 0])
+  for (const [x0, x1] of [[0.1, 2.5], [5.2, 7.6]]) {
+    box(red, FRONT, x0, x1, 0, 6.2, -Y1, 1.45, 'btu')
+    if (det) face(screens, [[x0 + 0.1, -1.48, 0.4], [x1 - 0.1, -1.48, 0.4], [x1 - 0.1, -1.48, 5.1], [x0 + 0.1, -1.48, 5.1]], [0, -1, 0])
+  }
+
+  // ---- the lift shaft and the cap the gilded hand rests on
+  const shaft = (r: number, z: number, k: number) => bow(3.4, 0.4, r, Y1, k).map(([x, y]): V3 => [x, y, z])
+  const m = det ? 14 : 8
+  sheet(column, shaft(2.6, 12.2, m), shaft(2.6, 36, m), [3.4, 0.4])
+  face(column, shaft(2.6, 36, m), [0, 0, 1])
+  sheet(column, shaft(1.9, 36, m), shaft(1.9, 44, m), [3.4, 0.4])
+  if (det) {
+    for (const z of [16.6, 20.2, 23.8, 27.4, 31, 34.6]) sheet(silver, shaft(2.63, z, m), shaft(2.63, z + 0.45, m), [3.4, 0.4])
+    for (const i of [5, 9]) box(dark, wall([shaft(2.6, 0, m)[i][0], shaft(2.6, 0, m)[i][1]], [shaft(2.6, 0, m)[i][0] + 1, shaft(2.6, 0, m)[i][1]]), -0.12, 0.12, 12.4, 43.9, -0.2, 0.1, 'btu')
+    // the lift, high in its shaft (p109)
+    const cab = bow(4.4, -1.7, 1.0, -0.9, 8), P = (z: number) => cab.map(([x, y]): V3 => [x, y, z])
+    sheet(mirror, P(37.6), P(39.8), [4.4, -1.7]); sheet(silver, P(39.8), P(40.1), [4.4, -1.7]); sheet(silver, P(37.2), P(37.6), [4.4, -1.7]); face(silver, P(40.1), [0, 0, 1]); face(silver, P(37.2), [0, 0, -1])
+  }
+  // closed behind, and a concrete core up to the cap, in case the map draws the building low
+  for (const [q, z0, z1] of [[2.6, 12.2, 36], [1.9, 36, 44]]) { const e = shaft(q, 0, m); face(column, [[e[0][0], Y1, z0], [e[m][0], Y1, z0], [e[m][0], Y1, z1], [e[0][0], Y1, z1]], [0, 1, 0]) }
+  box(silver, FRONT, 0.9, 5.4, 36, 43.9, -5.5, -0.9, 'fut'); face(silver, [[0.9, 0.9, 36], [5.4, 0.9, 36], [5.4, 0.9, 43.9], [0.9, 0.9, 43.9]], [0, -1, 0]); face(silver, [[0.9, 0.9, 36], [5.4, 0.9, 36], [5.4, 5.5, 36], [0.9, 5.5, 36]], [0, 0, -1])
+  face(mirror, [top[0], top[n], low(8)[n], low(8)[0]], [0, 1, 0])
+  const cap = Array.from({ length: det ? 24 : 12 }, (_, i, a): [number, number] => { const t = (2 * Math.PI * i) / (det ? 24 : 12); return [3.1 + 3.8 * Math.cos(t), 3.1 + 3.8 * Math.sin(t)] })
+  silver.loft([cap.map(([x, y]): V3 => [x, y, 43.8]), cap.map(([x, y]): V3 => [x, y, 48])])
+  silver.cap(cap.map(([x, y]): V3 => [x, y, 48]), true); (det ? dark : silver).cap(cap.map(([x, y]): V3 => [x, y, 43.8]), false)
+
+  // ---- the gilded hand: wrist at the back, fingers over the street
+  const k = det ? 12 : 7, g = det ? 4 : 2
+  limb(gilt, [[4.1, 7.2, 51.1, 1.6, 1.75], [3.6, 5.2, 51.6, 1.8, 1.8], [2.8, 3.2, 52.3, 2.5, 1.85], [2.1, 1.2, 53.1, 2.5, 1.55]], k + 2, g, [0, 0, 1], true) // wrist and palm
+  limb(gilt, [[4.4, 4.2, 51.2, 1.1, 1.3], [4.6, 1.6, 50.9, 1.0, 1.1], [4.2, -0.6, 50.8, 0.85, 0.92], [3.75, -2.7, 50.8, 0.75, 0.75]], k, g) // thumb, west of the mast
+  limb(gilt, [[2.5, 1.6, 53.2, 1.05, 1.2], [2.4, -0.4, 52.8, 0.92, 0.95], [2.25, -2.0, 51.7, 0.82, 0.82], [2.15, -3.2, 50.4, 0.66, 0.64]], k, g) // index, east of it
+  limb(gilt, [[1.0, 1.8, 52.7, 1.1, 1.1], [-0.2, -0.2, 51.3, 0.92, 0.88], [-1.1, -1.9, 50.8, 0.8, 0.76], [-1.7, -3.1, 50.6, 0.62, 0.58]], k, g)
+  limb(gilt, [[0.2, 2.4, 51.8, 1.0, 1.0], [-1.3, 0.7, 50.2, 0.85, 0.82], [-2.3, -0.7, 49.6, 0.74, 0.7], [-3.0, -1.8, 49.3, 0.56, 0.52]], k, g)
+  if (det) limb(gilt, [[0.2, 3.4, 51.2, 0.95, 0.95], [-1.5, 2.2, 49.7, 0.75, 0.72], [-2.7, 1.1, 48.9, 0.62, 0.6], [-3.4, 0.2, 48.6, 0.48, 0.46]], k, g)
+
+  // ---- the mast, its hoops, and the blade
+  strut(yellow, [2.95, -2.65, 14.9], [2.95, -2.65, 52.4], 0.17)
+  for (const z of [37.4, 33.7, 19.8, 15.5]) {
+    const a = bow(3.3, 0.05, 2.95, Y1, det ? 14 : 8), b = bow(3.3, 0.05, 2.75, Y1, det ? 14 : 8), P = (q: [number, number][], h: number) => q.map(([x, y]): V3 => [x, y, z + h])
+    sheet(yellow, P(a, -0.18), P(a, 0.18), [3.3, 0.05])
+    for (let i = 0; i < a.length - 1; i++) for (const h of [-0.18, 0.18]) face(yellow, [P(a, h)[i], P(a, h)[i + 1], P(b, h)[i + 1], P(b, h)[i]], [0, 0, h])
+    if (det) for (let i = 0; i < a.length - 1; i++) face(yellow, [P(b, -0.18)[i], P(b, -0.18)[i + 1], P(b, 0.18)[i + 1], P(b, 0.18)[i]], [3.3 - b[i][0], 0.05 - b[i][1], 0])
+  }
+  const BX = 2.95, BT = 0.3, YI = -2.88, YO = -5.35, CAP = 1.6
+  for (const [word, z0, z1] of [['MADAME', 34.98, 47.7], ["TUSSAUD'S", 15.16, 32.47]] as [string, number, number][]) {
+    const cells = word === 'MADAME' ? [...word] : ['T', 'U', 'S', 'S', 'A', 'U', 'D', "'S"], pitch = (z1 - z0) / cells.length
+    if (!det) box(purple, wall([BX, 0], [BX + 1, 0]), -BT, BT, z0, z1, -YI, -YO)
+    else box(dark, wall([BX, 0], [BX + 1, 0]), -BT + 0.08, BT - 0.08, z0 + 0.05, z1 - 0.05, -YI + 0.05, -YO - 0.05)
+    for (const [i, cell] of cells.entries()) {
+      const zt = z1 - i * pitch, zb = zt - pitch
+      if (det) box(purple, wall([BX, 0], [BX + 1, 0]), -BT, BT, zb + 0.07, zt - 0.07, -YI, -YO)
+      for (const s of [-1, 1]) for (const c of cell) {
+        const [w, glyph] = SERIF[c], off = cell.length > 1 ? (c === "'" ? -0.42 : 0.08) : 0 // the apostrophe hangs before the last S
+        outlines(letters, glyph, { depth: det ? 0.09 : 0.04, flat: !det, place: (u, v, d) => [BX + s * (BT + d), (YI + YO) / 2 + s * (u - w / 2 + off) * CAP, (zt + zb) / 2 + (v - 0.5) * CAP] })
+      }
+    }
+    if (det) { // red tubes down the street edge and under the foot
+      for (const e of [-1, 1]) {
+        strut(red, [BX + e * BT, YO - 0.02, z0], [BX + e * BT, YO - 0.02, z1], 0.045)
+        strut(red, [BX + e * BT, YI, z0 + 0.02], [BX + e * BT, YO, z0 + 0.02], 0.045)
+      }
+    }
+  }
+
+  // ---- the silver hand, its disc, and the steel drum it holds
+  const round = (r: number, y: number, c = det ? 24 : 14): V3[] => Array.from({ length: c }, (_, i) => { const a = (2 * Math.PI * i) / c; return [10.2 + 1.55 * r * Math.cos(a), y, 6.2 + 1.42 * r * Math.sin(a)] })
+  { const a = round(1, Y1 - 0.02), b = round(1, -0.4); for (let i = 0; i < a.length; i++) { const j = (i + 1) % a.length; face(dark, [a[i], a[j], b[j], b[i]], [a[i][0] + a[j][0] - 20.4, 0, a[i][2] + a[j][2] - 12.4]) } face(dark, b, [0, -1, 0]) }
+  const back: V3 = [0, -1, 0.25], f = det ? 10 : 6, h = det ? 3 : 1
+  limb(silver, [[10.6, -0.35, 5.95, 0.68, 0.6], [10.25, -1.2, 6.15, 0.8, 0.58], [9.85, -1.7, 6.25, 0.92, 0.42]], f + 2, det ? 3 : 2, back)
+  limb(silver, [[9.85, -1.6, 6.8, 0.34, 0.36], [9.25, -1.95, 6.8, 0.31, 0.32], [8.4, -1.95, 6.42, 0.27, 0.28], [7.65, -1.86, 6.1, 0.2, 0.2]], f, h, back)
+  limb(silver, [[10.0, -1.7, 6.4, 0.34, 0.36], [9.45, -2.05, 6.35, 0.31, 0.32], [8.55, -2.15, 5.75, 0.27, 0.28], [7.85, -2.0, 5.22, 0.2, 0.2]], f, h, back)
+  limb(silver, [[10.15, -1.7, 6.0, 0.33, 0.36], [9.75, -2.15, 5.9, 0.3, 0.32], [8.95, -2.45, 5.35, 0.27, 0.28], [8.25, -2.4, 4.92, 0.2, 0.2]], f, h, back)
+  limb(silver, [[10.25, -1.5, 5.7, 0.3, 0.33], [10.05, -1.95, 5.45, 0.27, 0.28], [9.55, -2.4, 4.92, 0.23, 0.24], [9.15, -2.45, 4.48, 0.17, 0.17]], f, h, back)
+  const A: V3 = [7.45, -2.1, 3.88], B: V3 = [9.09, -2.4, 3.88], ax = unit(sub(B, A)), side: V3 = [-ax[1], ax[0], 0], R = 0.95, c = det ? 24 : 12
+  const hoop = (t: number, r = R) => Array.from({ length: c }, (_, i): V3 => { const a = (2 * Math.PI * i) / c; return add(add(add(A, sub(B, A), t), side, r * Math.cos(a)), [0, 0, 1], r * Math.sin(a)) })
+  const tube = (p: Part, t0: number, t1: number, r = R) => { const a = hoop(t0, r), b = hoop(t1, r), o = add(A, sub(B, A), t0); for (let i = 0; i < c; i++) { const j = (i + 1) % c, q = add(add(a[i], a[j]), o, -2); face(p, [a[i], a[j], b[j], b[i]], q) } }
+  tube(silver, 0, 0.3); tube(yellow, 0.3, 0.55, R + 0.01); tube(silver, 0.55, 1)
+  face(det ? maroon : red, hoop(1), ax); face(det ? maroon : red, hoop(0), [-ax[0], -ax[1], 0])
+  strut(yellow, [7.87, -2.2, 4.7], [7.87, -2.2, 7.9], 0.07)
+
+  // ---- the script logo: on its black board, on the maroon board, on the drum's ends
+  if (det) {
+    box(dark, FRONT, -5.4, 0.1, 15.3, 22.6, -Y1, 0.45)
+    const big = script(5, true), few = script(3, false), [cx, cz] = big.centre
+    const on = (x: number, z: number, w: number): V3 => [x, -0.46 - w, z]
+    strokes(yellow, big.paths, { width: 0.105, depth: 0.14, place: on }); strokes(yellow, big.small, { width: 0.055, depth: 0.1, flat: true, place: on })
+    outlines(yellow, [{ ring: big.star }], { depth: 0.14, place: on })
+    // the arrow of posters over it, edged in red tubes
+    const arrow: [number, number][] = [[-5.2, 25.6], [-3.0, 22.65], [-1.25, 25.7], [-1.25, 38.7], [-5.2, 38.7]]
+    face(screens, arrow.map(([x, z]): V3 => [x, -0.85, z]), [0, -1, 0])
+    face(dark, arrow.map(([x, z]): V3 => [x, Y1, z]), [0, 1, 0])
+    for (const [i, q] of arrow.entries()) {
+      const r = arrow[(i + 1) % 5], nn: V3 = [r[1] - q[1], 0, q[0] - r[0]]
+      face(dark, [[q[0], Y1, q[1]], [r[0], Y1, r[1]], [r[0], -0.85, r[1]], [q[0], -0.85, q[1]]], nn)
+      strut(red, [q[0], -0.87, q[1]], [r[0], -0.87, r[1]], 0.05)
+    }
+    box(maroon, FRONT, 10.0, 15.8, 31.4, 38.0, 1.85, 2.1)
+    for (const x of [10.8, 15]) for (const z of [32.4, 37]) strut(dark, [x, Y1, z], [x, -1.85, z], 0.07)
+    strokes(yellow, few.paths, { width: 0.1, depth: 0, flat: true, place: (x, z) => [12.9 + (x - cx) * 1.1, -2.13, 34.9 + (z - cz) * 1.1] })
+    outlines(yellow, [{ ring: few.star }], { depth: 0, flat: true, place: (x, z) => [12.9 + (x - cx) * 1.1, -2.13, 34.9 + (z - cz) * 1.1] })
+    for (const s of [0, 1]) { // reading from outside each end
+      const o = add(s ? B : A, ax, s ? 0.02 : -0.02), rt: V3 = s ? side : [-side[0], -side[1], 0]
+      strokes(yellow, few.paths, { width: 0.13, depth: 0, flat: true, place: (x, z) => add(add(o, rt, (x - cx + 0.12) * 0.36), [0, 0, 1], 0.12 + (z - cz) * 0.36) })
+    }
+  }
+  return { mirror, column, red, letters, purple, yellow, gilt, silver, dark, screens, lamp, maroon }
+}
+
+if (import.meta.main) for (const det of [false, true]) {
+  const m = build(det)
+  if (!det) { // six materials: the shaft and the doors are glass too, the mast the hand's gilt
+    for (const [to, from] of [[m.mirror, m.column], [m.mirror, m.dark], [m.gilt, m.yellow]]) { to.pos.push(...from.pos); to.nrm.push(...from.nrm); to.uv.push(...from.uv); from.pos = [] }
+    m.lamp.pos = [] // the red underside glows by itself
+  }
+  const parts = [
+    { part: m.mirror, material: { ...PALETTE.glass, color: det ? 0xb7c3cd : 0x9fb0be } },
+    { part: m.red, material: finish('neon-tussauds-red', 0xc9303a) },
+    { part: m.letters, material: finish('neon-tussauds-gold', 0xf0b92c) },
+    { part: m.purple, material: finish('tussauds-purple', 0x5d558f) },
+    { part: m.gilt, material: finish('tussauds-gilt', 0xb58f4e, 0.42, 1) },
+    { part: m.silver, material: finish('tussauds-silver', 0xbabec4, 0.45) },
+    { part: m.column, material: finish('glass-shaft', 0x35536f) },
+    { part: m.dark, material: finish('tussauds-dark', 0x3f434c) },
+    { part: m.yellow, material: finish('tussauds-mast', 0xe2b440) },
+    { part: m.maroon, material: finish('tussauds-maroon', 0x9c2a36) },
+    { part: m.screens, material: finish('neon-tussauds-screen', 0xa9cde6) },
+    { part: m.lamp, material: finish('lamp-tussauds-spot', 0x6a6d72) },
+  ].filter((x) => x.part.pos.length)
+  const triangles = parts.reduce((s, x) => s + x.part.triangles, 0)
+  let top = 0
+  for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) top = Math.max(top, part.pos[i])
+  const glb = writeGlb('Madame Tussauds New York Sign', parts, {
+    license: 'CC0-1.0', bearing: 208.55, elevation: 0, height: top,
+    frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground', replaces: [],
   })
-  const a = ring(A, r0), b = ring(B, r1)
-  // wind outward: the ring runs counter-clockwise about ax when s x t = ax
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n
-    p.quad(a[i], a[j], b[j], b[i])
-  }
-  for (let i = 1; i < n - 1; i++) { p.tri(b[0], b[i], b[i + 1]); p.tri(a[0], a[i + 1], a[i]) }
+  console.log(`${ID}${det ? '.detail' : ''}: ${triangles} triangles, ${glb.length} bytes, top ${top.toFixed(2)}, ${parts.length} materials; ${parts.map((x) => `${x.material.name} ${x.part.triangles}`).join(', ')}`)
+  if (triangles > (det ? 40000 : 5000) || glb.length > (det ? 1_500_000 : 250_000)) throw new Error('budget exceeded')
+  await Bun.write(new URL(`../models/${ID}${det ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
 }
-
-// ------------------------------------------------------------ the drum
-const YW = -0.3 // back plane, 0.3 m off the wall
-const SEG = 16
-const DRUM_X = -1.0 // the drum is centred 1.0 m east of the doors (p1)
-/** A circular segment in plan, centre (0, yc) inside the wall, half-chord c at y = YW, sagitta s: points from east (x<0) round to west. */
-function arc(c: number, s: number, z: number, x0 = DRUM_X): V3[] {
-  const R = (c * c + s * s) / (2 * s), yc = YW - s + R
-  const phi = Math.asin(c / R)
-  return Array.from({ length: SEG + 1 }, (_, i) => {
-    const a = -phi + (2 * phi * i) / SEG
-    return [x0 + R * Math.sin(a), yc - R * Math.cos(a), z] as V3
-  })
-}
-const Z_IN = 6.6, Z_RIM = 9.0, Z_BAND = 9.9, Z_TOP = 16.2, Z_LIP = 15.8
-const inner = arc(3.6, 2.6, Z_IN, 0) // centred on the doors
-const rim = arc(7.3, 5.5, Z_RIM)
-const tb = (Z_BAND - Z_RIM) / (Z_TOP - Z_RIM) // where the band's top meets the flaring glass
-const band = arc(7.3 + 1.2 * tb + 0.1, 5.5 + 1.0 * tb + 0.1, Z_BAND) // the bright fascia band, 0.1 m proud of the glass
-const lip = arc(8.5 - 0.05, 6.5 - 0.05, Z_LIP)
-const topR = arc(8.5, 6.5, Z_TOP)
-// ring order: east end (x < 0) round the street side to the west end, then
-// back along the wall plane: counter-clockwise from above, as loft wants
-const ccw = (r: V3[]) => r
-// glass between the band and the lip, flaring out
-const lerpRing = (a: V3[], b: V3[], t: number) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t, p[2] + (b[i][2] - p[2]) * t] as V3)
-const glassBottom = lerpRing(rim, topR, (Z_BAND - Z_RIM) / (Z_TOP - Z_RIM))
-glass.loft([ccw(glassBottom), ccw(lip)])
-// the bright fascia band at the rim and the lip band at the top
-silver.loft([ccw(rim), ccw(band)])
-silver.loft([ccw(band), ccw(glassBottom)])
-silver.loft([ccw(lip), ccw(topR)])
-dark.cap(ccw(topR), true) // the drum's roof
-// the red soffit, sloping from the inner ring out and up to the rim
-red.loft([ccw(inner), ccw(rim)])
-silver.cap(ccw(inner), false) // the pale ceiling over the doors
-// spots along five radial ribs of the soffit (p1)
-for (const k of [2, 5, 8, 11, 14]) for (let j = 0; j <= 3; j++) {
-  const t = 0.12 + j * 0.26, a = inner[k], b = rim[k]
-  bead(spots, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - 0.15])
-}
-
-// ------------------------------------------------------------ piers
-for (const s of [-1, 1]) box(red, s * 3.3 - 0.65, s * 3.3 + 0.65, -1.7, YW, 0, Z_IN + 0.5) // up into the soffit
-
-// ------------------------------------------------------------ disc, hand, medallion
-const DX = 7.9, DZ = 6.5, DR = 1.7
-tube(dark, [DX, YW, DZ], [DX, YW - 0.35, DZ], DR, DR, 20)
-// the medallion: a drum 2.1 m across and 1.3 m long, its face turned 40 degrees east of straight out
-const MC: V3 = [5.3, -2.0, 4.3], MR = 1.2, ML = 1.3
-const ang = (40 * Math.PI) / 180
-const MA: V3 = [-Math.sin(ang), -Math.cos(ang), 0] // axis, toward the face (east of out; east is -x)
-const mEnd = (k: number): V3 => add3(MC, mul3(MA, k * ML / 2))
-tube(silver, mEnd(-1), mEnd(-0.25), MR, MR, 16) // silver body
-tube(gold, mEnd(-0.25), mEnd(0.1), MR + 0.02, MR + 0.02, 16) // the gold band
-tube(silver, mEnd(0.1), mEnd(0.92), MR, MR, 16)
-tube(red, mEnd(0.92), mEnd(1), MR - 0.05, MR - 0.05, 16) // the red face
-// the hand: out of the disc, its back to the street, the fingers fanned
-// out east and a little down over the medallion, which hangs on a rod from
-// the drum's soffit (p1, p2, p4)
-const wrist: V3 = [DX - 0.2, YW - 0.75, DZ], knuckle: V3 = [6.3, -2.3, 6.5]
-tube(silver, wrist, knuckle, 0.9, 0.85, 10)
-const across = nrm([0.25, 0, 1]) // the fan of the fingers, nearly upright
-for (let i = 0; i < 4; i++) {
-  const f = (i - 1.5) * 0.5
-  const k = add3(knuckle, mul3(across, f))
-  const mid = add3(k, [-0.9, -0.35, 0.3 + f * 0.25])
-  const tip = add3(mid, [-0.75, -0.1, -0.3])
-  tube(silver, add3(k, [0.3, 0.1, 0]), mid, 0.3, 0.27, 8)
-  tube(silver, mid, tip, 0.27, 0.2, 8)
-}
-const th: V3[] = [[6.9, -1.9, 5.7], [6.1, -2.6, 5.0], [5.6, -2.8, 5.15]] // the thumb
-tube(silver, th[0], th[1], 0.34, 0.28, 8)
-tube(silver, th[1], th[2], 0.28, 0.22, 8)
-// the rod the medallion hangs from, up to the soffit (p1, p4: gold)
-tube(gold, add3(MC, [0, 0, MR - 0.1]), [MC[0], MC[1], 9.0], 0.09, 0.09, 6)
-
-// ------------------------------------------------------------ the blade
-const BX = 2.4, BT = 0.25, BY0 = YW, BY1 = -2.1, BZ0 = 17.0, BZ1 = 30.5
-box(dark, BX - BT, BX + BT, BY1, BY0, BZ0, BZ1)
-// the ring brackets round the blue column beside it (p3): two bright hoops,
-// one just over the drum, one beside the blade's foot
-for (const z of [Z_TOP + 0.5, BZ0 + 3.0]) {
-  const n = 12, r = 1.6, cx = BX - 1.0, cy = YW - 0.1
-  for (let i = 0; i < n; i++) {
-    const a0 = Math.PI + (Math.PI * i) / n, a1 = Math.PI + (Math.PI * (i + 1)) / n
-    const P = (a: number): V3 => [cx - r * Math.cos(a), cy + r * Math.sin(a), z]
-    tube(silver, P(a0), P(a1), 0.1, 0.1, 4)
-  }
-}
-// letters: serif capitals stacked down both faces
-const G: Record<string, { w: number; draw: (p: Pen) => void }> = {
-  T: { w: 0.7, draw: (p) => { p.moveTo([0, 0.84]).lineTo([0, 1]).lineTo([0.7, 1]).lineTo([0.7, 0.84]); p.moveTo([0.35, 1]).lineTo([0.35, 0]); p.moveTo([0.18, 0]).lineTo([0.52, 0]) } },
-  U: { w: 0.7, draw: (p) => { p.moveTo([0.06, 1]).lineTo([0.06, 0.32]).cubicTo([0.06, -0.07], [0.64, -0.07], [0.64, 0.32], 6).lineTo([0.64, 1]); p.moveTo([-0.08, 1]).lineTo([0.2, 1]); p.moveTo([0.5, 1]).lineTo([0.78, 1]) } },
-  S: { w: 0.62, draw: (p) => { p.moveTo([0.6, 0.78]).lineTo([0.6, 0.86]).cubicTo([0.5, 1.03], [0.04, 1.03], [0.05, 0.75], 6).cubicTo([0.06, 0.5], [0.6, 0.54], [0.6, 0.25], 6).cubicTo([0.6, -0.03], [0.07, -0.03], [0.02, 0.15], 6).lineTo([0.02, 0.24]) } },
-  A: { w: 0.76, draw: (p) => { p.moveTo([0.04, 0]).lineTo([0.38, 1]).lineTo([0.72, 0]); p.moveTo([0.17, 0.36]).lineTo([0.59, 0.36]); p.moveTo([-0.08, 0]).lineTo([0.18, 0]); p.moveTo([0.58, 0]).lineTo([0.86, 0]) } },
-  D: { w: 0.7, draw: (p) => { p.moveTo([0.08, 0]).lineTo([0.08, 1]).lineTo([0.3, 1]).cubicTo([0.76, 1], [0.76, 0], [0.3, 0], 8).lineTo([0.08, 0]); p.moveTo([-0.06, 1]).lineTo([0.1, 1]); p.moveTo([-0.06, 0]).lineTo([0.1, 0]) } },
-  "'": { w: 0.2, draw: (p) => { p.moveTo([0.12, 1]).lineTo([0.07, 0.72]) } },
-}
-const CAP = 1.15, PITCH = 1.45, WORD = "TUSSAUD'S", LTOP = BZ1 - 0.5
-for (const side of [-1, 1]) {
-  let z = LTOP - CAP
-  for (const c of WORD) {
-    const g = G[c], pen = new Pen()
-    g.draw(pen)
-    const yc = (BY0 + BY1) / 2
-    const place = (u: number, v: number, w: number): V3 => [BX + side * (BT + w), yc + side * (u - g.w / 2) * CAP, z + v * CAP]
-    strokes(gold, pen.paths, { width: 0.17, depth: 0.1, place })
-    z -= c === "'" ? PITCH * 0.55 : PITCH
-  }
-}
-
-// ------------------------------------------------------------ write
-const parts = [
-  { part: glass, material: { ...PALETTE.glass, color: 0xb7c3cd } },
-  { part: red, material: finish('neon-tussauds-red', 0xd2463c) },
-  { part: silver, material: finish('tussauds-silver', 0xd0d3d7, 0.4) },
-  { part: dark, material: finish('tussauds-dark', 0x55535f) },
-  { part: gold, material: finish('neon-tussauds-gold', 0xe2b34e) },
-  { part: spots, material: finish('lamp-tussauds-spot', 0x6a6d72) },
-]
-const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
-if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
-let top = 0, bottom = Infinity
-for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) { top = Math.max(top, part.pos[i]); bottom = Math.min(bottom, part.pos[i]) }
-const glb = writeGlb('Madame Tussauds New York Sign', parts, {
-  license: 'CC0-1.0', bearing: 208.55, elevation: 0, height: top,
-  frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-  replaces: [],
-})
-if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/nyc-madame-tussauds-sign.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${bottom.toFixed(2)}..${top.toFixed(1)} m`)
