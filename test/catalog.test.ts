@@ -125,10 +125,11 @@ describe('glbBounds', () => {
   })
 
   test('keeps the turning Wonder Wheel at its full height', () => {
-    const { height, radius } = glbBounds(model('wonder-wheel'))
-    expect(height).toBeGreaterThanOrEqual(46)
-    expect(height).toBeLessThan(50)
-    expect(radius).toBeGreaterThanOrEqual(22.4)
-    expect(radius).toBeLessThan(26)
+    const { height, radius } = glbBounds(model('wonder-wheel.detail'))
+    expect(height).toBeGreaterThanOrEqual(41.8)
+    expect(height).toBeLessThan(46)
+    // Its street sign stands 37 m west of the axle.
+    expect(radius).toBeGreaterThanOrEqual(37)
+    expect(radius).toBeLessThan(42)
   })
 })
