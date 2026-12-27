@@ -163,7 +163,7 @@ export function build(det: boolean) {
     for (const k of [-1, 1]) lyre.moveTo([k * 0.3, 24.33]).cubicTo([k * 0.16, 24.36], [k * 0.12, 24.2], [k * 0.22, 24.05], det ? 5 : 3).cubicTo([k * 0.36, 23.85], [k * 0.22, 23.66], [0, 23.66], det ? 5 : 4)
     if (det) { lyre.moveTo([-0.17, 24.2]).lineTo([0.17, 24.2]); for (const x of [-0.07, 0, 0.07]) lyre.moveTo([x, 24.2]).lineTo([x, 23.75]) }
     const n = det ? lyre.paths.length - 3 : lyre.paths.length
-    strokes(det ? cream : bulb, lyre.paths.slice(0, n), { width: 0.1, depth: 0.05, flat: true, place: on(s, HT + 0.12) })
+    strokes(det ? cream : panel, lyre.paths.slice(0, n), { width: 0.1, depth: 0.05, flat: true, place: on(s, HT + 0.12) })
     if (det) strokes(cream, lyre.paths.slice(n), { width: 0.025, depth: 0.04, flat: true, place: on(s, HT + 0.12) })
   }
   // bulbs down the street edge, all lit

@@ -21,7 +21,7 @@
  * are blank.
  *
  * Night (n04, n20): the blade's letters glow yellow, its edges red. The
- * underside stays lit red with its lamps, as in the approved model. No open
+ * red underside, piers and wall are floodlit by the lamps on its ribs. No open
  * night photo shows the script boards or the hands lit, so they are dark.
  *
  * Frame: authored x, y, z with z up, facing -y with the reader's right along
@@ -43,9 +43,10 @@
  *   52.8, three groups of fingers reaching 4 m over the street at 50 to 52;
  * - silver hand and steel drum: joints triangulated from three photos within
  *   0.2 m; disc centred 10.2 m west, 6.2 m up (7.9 and 6.5).
- * Estimated: the undersides of the hands, the shaft's inside, the lift, the core under the cap.
+ * Estimated: the undersides of the hands, the shaft's inside, the lift, the core under the cap and the block over it.
  *
- * Metal: the gilded hand only, whose worn leaf shines in p109. The silver
+ * Metal: the gilded hand only, whose worn leaf shines in p109; matte in the
+ * low model, where the painted mast shares its colour. The silver
  * hand is painted; the drum is mirror glass, so `glass`.
  *
  * Photos (Wikimedia Commons; EVIDENCE):
@@ -129,8 +130,8 @@ function sheet(p: Part, a: V3[], b: V3[], c: [number, number], inward = false) {
 }
 
 export function build(det: boolean) {
-  const mirror = new Part(), column = new Part(), red = new Part(), letters = new Part(), purple = new Part(), yellow = new Part()
-  const gilt = new Part(), silver = new Part(), dark = new Part(), screens = new Part(), lamp = new Part(), maroon = new Part()
+  const mirror = new Part(), column = new Part(), red = new Part(), letters = new Part(), purple = new Part(), yellow = new Part(), tube = new Part()
+  const gilt = new Part(), silver = new Part(), dark = new Part(), screens = new Part(), maroon = new Part()
   const Y1 = -0.1, n = det ? 28 : 14
 
   // ---- the drum of mirror glass
@@ -153,12 +154,11 @@ export function build(det: boolean) {
   for (const k of det ? [5, 9, 14, 19, 23] : [3, 7, 11]) { // ribs with their lamps
     const a = add(inner[k], [0, 0, 0.05]), b = add(low(8)[k], [0, 0, -0.12])
     if (det) strut(red, a, b, 0.12)
-    for (let i = 0; i < (det ? 7 : 3); i++) { const t = (i + 0.7) / (det ? 7.4 : 3.4); bead(lamp, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - 0.17], det ? 0.07 : 0.13) }
+    for (let i = 0; i < (det ? 7 : 3); i++) { const t = (i + 0.7) / (det ? 7.4 : 3.4); bead(letters, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - 0.17], det ? 0.07 : 0.13) }
   }
 
   // ---- the front under it: red wall, piers with their screens, dark doors
-  const wallRed = det ? maroon : red
-  face(wallRed, [[-5.1, Y1 - 0.02, 5.1], [12.1, Y1 - 0.02, 3.76], [12.1, Y1 - 0.02, 8.05], [-5.1, Y1 - 0.02, 8.05]], [0, -1, 0])
+  face(red, [[-5.1, Y1 - 0.02, 5.1], [12.1, Y1 - 0.02, 3.76], [12.1, Y1 - 0.02, 8.05], [-5.1, Y1 - 0.02, 8.05]], [0, -1, 0])
   face(dark, [[-5.1, Y1, 0], [12.1, Y1, 0], [12.1, Y1, 3.76], [-5.1, Y1, 5.1]], [0, -1, 0])
   for (const [x0, x1] of [[0.1, 2.5], [5.2, 7.6]]) {
     box(red, FRONT, x0, x1, 0, 6.2, -Y1, 1.45, 'btu')
@@ -182,7 +182,7 @@ export function build(det: boolean) {
   for (const [q, z0, z1] of [[2.6, 12.2, 36], [1.9, 36, 44]]) { const e = shaft(q, 0, m); face(column, [[e[0][0], Y1, z0], [e[m][0], Y1, z0], [e[m][0], Y1, z1], [e[0][0], Y1, z1]], [0, 1, 0]) }
   box(silver, FRONT, 0.9, 5.4, 36, 43.9, -5.5, -0.9, 'fut'); face(silver, [[0.9, 0.9, 36], [5.4, 0.9, 36], [5.4, 0.9, 43.9], [0.9, 0.9, 43.9]], [0, -1, 0]); face(silver, [[0.9, 0.9, 36], [5.4, 0.9, 36], [5.4, 5.5, 36], [0.9, 5.5, 36]], [0, 0, -1])
   face(mirror, [top[0], top[n], low(8)[n], low(8)[0]], [0, 1, 0])
-  const cap = Array.from({ length: det ? 24 : 12 }, (_, i, a): [number, number] => { const t = (2 * Math.PI * i) / (det ? 24 : 12); return [3.1 + 3.8 * Math.cos(t), 3.1 + 3.8 * Math.sin(t)] })
+  const cap = Array.from({ length: det ? 24 : 12 }, (_, i): [number, number] => { const t = (2 * Math.PI * i) / (det ? 24 : 12); return [3.1 + 3.8 * Math.cos(t), 3.1 + 3.8 * Math.sin(t)] })
   silver.loft([cap.map(([x, y]): V3 => [x, y, 43.8]), cap.map(([x, y]): V3 => [x, y, 48])])
   silver.cap(cap.map(([x, y]): V3 => [x, y, 48]), true); (det ? dark : silver).cap(cap.map(([x, y]): V3 => [x, y, 43.8]), false)
 
@@ -194,6 +194,8 @@ export function build(det: boolean) {
   limb(gilt, [[1.0, 1.8, 52.7, 1.1, 1.1], [-0.2, -0.2, 51.3, 0.92, 0.88], [-1.1, -1.9, 50.8, 0.8, 0.76], [-1.7, -3.1, 50.6, 0.62, 0.58]], k, g)
   limb(gilt, [[0.2, 2.4, 51.8, 1.0, 1.0], [-1.3, 0.7, 50.2, 0.85, 0.82], [-2.3, -0.7, 49.6, 0.74, 0.7], [-3.0, -1.8, 49.3, 0.56, 0.52]], k, g)
   if (det) limb(gilt, [[0.2, 3.4, 51.2, 0.95, 0.95], [-1.5, 2.2, 49.7, 0.75, 0.72], [-2.7, 1.1, 48.9, 0.62, 0.6], [-3.4, 0.2, 48.6, 0.48, 0.46]], k, g)
+
+  box(silver, FRONT, 2.2, 5.2, 48, 50.6, -6.6, -3.0, 'u') // the block it is bolted to, hidden in the photos
 
   // ---- the mast, its hoops, and the blade
   strut(yellow, [2.95, -2.65, 14.9], [2.95, -2.65, 52.4], 0.17)
@@ -218,15 +220,16 @@ export function build(det: boolean) {
     }
     if (det) { // red tubes down the street edge and under the foot
       for (const e of [-1, 1]) {
-        strut(red, [BX + e * BT, YO - 0.02, z0], [BX + e * BT, YO - 0.02, z1], 0.045)
-        strut(red, [BX + e * BT, YI, z0 + 0.02], [BX + e * BT, YO, z0 + 0.02], 0.045)
+        strut(tube, [BX + e * BT, YO - 0.02, z0], [BX + e * BT, YO - 0.02, z1], 0.045)
+        strut(tube, [BX + e * BT, YI, z0 + 0.02], [BX + e * BT, YO, z0 + 0.02], 0.045)
       }
     }
   }
 
+  const disc = det ? dark : silver
   // ---- the silver hand, its disc, and the steel drum it holds
   const round = (r: number, y: number, c = det ? 24 : 14): V3[] => Array.from({ length: c }, (_, i) => { const a = (2 * Math.PI * i) / c; return [10.2 + 1.55 * r * Math.cos(a), y, 6.2 + 1.42 * r * Math.sin(a)] })
-  { const a = round(1, Y1 - 0.02), b = round(1, -0.4); for (let i = 0; i < a.length; i++) { const j = (i + 1) % a.length; face(dark, [a[i], a[j], b[j], b[i]], [a[i][0] + a[j][0] - 20.4, 0, a[i][2] + a[j][2] - 12.4]) } face(dark, b, [0, -1, 0]) }
+  { const a = round(1, Y1 - 0.02), b = round(1, -0.4); for (let i = 0; i < a.length; i++) { const j = (i + 1) % a.length; face(disc, [a[i], a[j], b[j], b[i]], [a[i][0] + a[j][0] - 20.4, 0, a[i][2] + a[j][2] - 12.4]) } face(disc, b, [0, -1, 0]) }
   const back: V3 = [0, -1, 0.25], f = det ? 10 : 6, h = det ? 3 : 1
   limb(silver, [[10.6, -0.35, 5.95, 0.68, 0.6], [10.25, -1.2, 6.15, 0.8, 0.58], [9.85, -1.7, 6.25, 0.92, 0.42]], f + 2, det ? 3 : 2, back)
   limb(silver, [[9.85, -1.6, 6.8, 0.34, 0.36], [9.25, -1.95, 6.8, 0.31, 0.32], [8.4, -1.95, 6.42, 0.27, 0.28], [7.65, -1.86, 6.1, 0.2, 0.2]], f, h, back)
@@ -235,9 +238,9 @@ export function build(det: boolean) {
   limb(silver, [[10.25, -1.5, 5.7, 0.3, 0.33], [10.05, -1.95, 5.45, 0.27, 0.28], [9.55, -2.4, 4.92, 0.23, 0.24], [9.15, -2.45, 4.48, 0.17, 0.17]], f, h, back)
   const A: V3 = [7.45, -2.1, 3.88], B: V3 = [9.09, -2.4, 3.88], ax = unit(sub(B, A)), side: V3 = [-ax[1], ax[0], 0], R = 0.95, c = det ? 24 : 12
   const hoop = (t: number, r = R) => Array.from({ length: c }, (_, i): V3 => { const a = (2 * Math.PI * i) / c; return add(add(add(A, sub(B, A), t), side, r * Math.cos(a)), [0, 0, 1], r * Math.sin(a)) })
-  const tube = (p: Part, t0: number, t1: number, r = R) => { const a = hoop(t0, r), b = hoop(t1, r), o = add(A, sub(B, A), t0); for (let i = 0; i < c; i++) { const j = (i + 1) % c, q = add(add(a[i], a[j]), o, -2); face(p, [a[i], a[j], b[j], b[i]], q) } }
-  tube(silver, 0, 0.3); tube(yellow, 0.3, 0.55, R + 0.01); tube(silver, 0.55, 1)
-  face(det ? maroon : red, hoop(1), ax); face(det ? maroon : red, hoop(0), [-ax[0], -ax[1], 0])
+  const barrel = (p: Part, t0: number, t1: number, r = R) => { const a = hoop(t0, r), b = hoop(t1, r), o = add(A, sub(B, A), t0); for (let i = 0; i < c; i++) { const j = (i + 1) % c, q = add(add(a[i], a[j]), o, -2); face(p, [a[i], a[j], b[j], b[i]], q) } }
+  barrel(silver, 0, 0.3); barrel(yellow, 0.3, 0.55, R + 0.01); barrel(silver, 0.55, 1)
+  face(red, hoop(1), ax); face(red, hoop(0), [-ax[0], -ax[1], 0])
   strut(yellow, [7.87, -2.2, 4.7], [7.87, -2.2, 7.9], 0.07)
 
   // ---- the script logo: on its black board, on the maroon board, on the drum's ends
@@ -254,7 +257,7 @@ export function build(det: boolean) {
     for (const [i, q] of arrow.entries()) {
       const r = arrow[(i + 1) % 5], nn: V3 = [r[1] - q[1], 0, q[0] - r[0]]
       face(dark, [[q[0], Y1, q[1]], [r[0], Y1, r[1]], [r[0], -0.85, r[1]], [q[0], -0.85, q[1]]], nn)
-      strut(red, [q[0], -0.87, q[1]], [r[0], -0.87, r[1]], 0.05)
+      strut(tube, [q[0], -0.87, q[1]], [r[0], -0.87, r[1]], 0.05)
     }
     box(maroon, FRONT, 10.0, 15.8, 31.4, 38.0, 1.85, 2.1)
     for (const x of [10.8, 15]) for (const z of [32.4, 37]) strut(dark, [x, Y1, z], [x, -1.85, z], 0.07)
@@ -265,28 +268,28 @@ export function build(det: boolean) {
       strokes(yellow, few.paths, { width: 0.13, depth: 0, flat: true, place: (x, z) => add(add(o, rt, (x - cx + 0.12) * 0.36), [0, 0, 1], 0.12 + (z - cz) * 0.36) })
     }
   }
-  return { mirror, column, red, letters, purple, yellow, gilt, silver, dark, screens, lamp, maroon }
+  return { mirror, column, red, letters, purple, yellow, gilt, silver, dark, screens, tube, maroon }
 }
 
 if (import.meta.main) for (const det of [false, true]) {
   const m = build(det)
   if (!det) { // six materials: the shaft and the doors are glass too, the mast the hand's gilt
     for (const [to, from] of [[m.mirror, m.column], [m.mirror, m.dark], [m.gilt, m.yellow]]) { to.pos.push(...from.pos); to.nrm.push(...from.nrm); to.uv.push(...from.uv); from.pos = [] }
-    m.lamp.pos = [] // the red underside glows by itself
   }
   const parts = [
     { part: m.mirror, material: { ...PALETTE.glass, color: det ? 0xb7c3cd : 0x9fb0be } },
-    { part: m.red, material: finish('neon-tussauds-red', 0xc9303a) },
+    // lit by the lamps under the drum: brightest on the underside and the piers
+    { part: m.red, material: { ...finish('tussauds-red', 0xc9303a), floodlight: (p: V3, n: V3) => (n[2] < -0.3 ? 0.9 : p[1] < -0.5 ? 0.7 : 0.45) } },
+    { part: m.tube, material: finish('neon-tussauds-red', 0xe0403c) },
     { part: m.letters, material: finish('neon-tussauds-gold', 0xf0b92c) },
     { part: m.purple, material: finish('tussauds-purple', 0x5d558f) },
-    { part: m.gilt, material: finish('tussauds-gilt', 0xb58f4e, 0.42, 1) },
+    { part: m.gilt, material: det ? finish('tussauds-gilt', 0xb58f4e, 0.42, 1) : finish('tussauds-gilt', 0xc79c45) },
     { part: m.silver, material: finish('tussauds-silver', 0xbabec4, 0.45) },
     { part: m.column, material: finish('glass-shaft', 0x35536f) },
     { part: m.dark, material: finish('tussauds-dark', 0x3f434c) },
     { part: m.yellow, material: finish('tussauds-mast', 0xe2b440) },
     { part: m.maroon, material: finish('tussauds-maroon', 0x9c2a36) },
     { part: m.screens, material: finish('neon-tussauds-screen', 0xa9cde6) },
-    { part: m.lamp, material: finish('lamp-tussauds-spot', 0x6a6d72) },
   ].filter((x) => x.part.pos.length)
   const triangles = parts.reduce((s, x) => s + x.part.triangles, 0)
   let top = 0

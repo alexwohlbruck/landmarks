@@ -40,7 +40,7 @@
  *   7.0 m);
  * - pylon on the marquee's middle line, 1.2 m thick, its cylinder's centre
  *   2.26 m off the wall, to 17.1 m (old: 1.6 m to the east, 1.4 m thick);
- * - clock 17.4 to 19.35 m and 0.6 m thick (w58; old: 1.6 m), the dial 1.85 m square; the A's top at 17.15 m.
+ * - clock 17.4 to 19.35 m and 0.6 m thick (w58; old: 1.6 m), its case 1.85 m square; the A's top at 17.15 m.
  * Estimated: the entrance under the marquee, the spacing of the bulbs
  * (sparser than the real ones), the depth of the letters' channels.
  *
@@ -168,7 +168,9 @@ export function build(det: boolean) {
   for (const s of [-1, 1]) { // the raised strip the letters stand on
     const x = s * LETTER, y0 = -2.12, y1 = -1.05, zt = 17.3
     face(pylon, [[x, y0, 7.6], [x, y1, 7.6], [x, y1, zt], [x, y0, zt]], [s, 0, 0])
-    for (const y of [y0, y1]) face(pylon, [[s * T, y, 7.6], [x, y, 7.6], [x, y, zt], [s * T, y, zt]], [0, y === y0 ? -1 : 1, 0])
+    face(pylon, [[0, y0, zt], [x, y0, zt], [x, y1, zt], [0, y1, zt]], [0, 0, 1])
+    face(pylon, [[s * 0.3, y0, 16.7], [s * 0.3, y1, 16.7], [s * 0.3, y1, zt], [s * 0.3, y0, zt]], [-s, 0, 0]) // and its back, over the shoulder
+    for (const y of [y0, y1]) face(pylon, [[s * 0.3, y, 7.6], [x, y, 7.6], [x, y, zt], [s * 0.3, y, zt]], [0, y === y0 ? -1 : 1, 0])
     if (det) for (const [z0, z1, d] of [[15.24, 15.46, 0.03], [16.28, 16.35, 0.02]]) { // the second band and a joint run on to the wall
       const X = s * (T + d)
       face(dark, [[X, y1, z0], [X, YB, z0], [X, YB, z1], [X, y1, z1]], [s, 0, 0])
@@ -209,9 +211,10 @@ export function build(det: boolean) {
     {
       const q = (X: number, y: number, k: number): V3 => [X, y, k], ya = y0, yb = -0.18
       face(pylon, [q(x, ya, z - 0.06), q(x, yb, z - 0.06), q(x, yb, 17.18), q(x, ya, 17.18)], [s, 0, 0])
+      face(pylon, [q(s * 0.4, ya, z - 0.06), q(s * 0.4, yb, z - 0.06), q(s * 0.4, yb, 17.18), q(s * 0.4, ya, 17.18)], [-s, 0, 0])
       face(pylon, [q(s * T, ya, z - 0.06), q(x, ya, z - 0.06), q(x, yb, z - 0.06), q(s * T, yb, z - 0.06)], [0, 0, -1])
-      face(pylon, [q(s * T, ya, 17.18), q(x, ya, 17.18), q(x, yb, 17.18), q(s * T, yb, 17.18)], [0, 0, 1])
-      for (const [y, k] of [[ya, -1], [yb, 1]]) face(pylon, [q(s * T, y, z - 0.06), q(x, y, z - 0.06), q(x, y, 17.18), q(s * T, y, 17.18)], [0, k, 0])
+      face(pylon, [q(s * 0.4, ya, 17.18), q(x, ya, 17.18), q(x, yb, 17.18), q(s * 0.4, yb, 17.18)], [0, 0, 1])
+      for (const [y, k] of [[ya, -1], [yb, 1]]) face(pylon, [q(s * 0.4, y, z - 0.06), q(x, y, z - 0.06), q(x, y, 17.18), q(s * 0.4, y, 17.18)], [0, k, 0])
     }
     for (const [c, u0] of word) {
       const pen = new Pen()
@@ -228,7 +231,7 @@ export function build(det: boolean) {
     const k = det ? 5 : 3, f = Array.from({ length: k + 1 }, (_, i): Pt => { const a = Math.PI + (Math.PI * i) / k; return [0.29 * Math.cos(a), -D1 + 0.5 * Math.sin(a)] })
     for (let i = 0; i < k; i++) {
       const m: V3 = [(f[i][0] + f[i + 1][0]) / 2, (f[i][1] + f[i + 1][1]) / 2 + D1, 0]
-      face(det ? edge : pylon, [[...f[i], C0], [...f[i + 1], C0], [...f[i + 1], 19.1], [...f[i], 19.1]], m)
+      face(pylon, [[...f[i], C0], [...f[i + 1], C0], [...f[i + 1], 19.1], [...f[i], 19.1]], m)
       face(det ? chrome : pylon, [[...f[i], 17.0], [...f[i + 1], 17.0], [...f[i + 1], C0], [...f[i], C0]], m)
       if (det && i) strut(dark, [...f[i], C0] as V3, [...f[i], 19.1] as V3, 0.025) // the shadow between two flutes
     }
@@ -261,6 +264,7 @@ if (import.meta.main) for (const det of [false, true]) {
   const lit = (_p: V3, n: V3) => (n[2] > 0.7 ? 0.35 : 0.85)
   if (!det) { // six materials: the dial glows with the bands, the doors with the frame
     m.white.pos.push(...m.dial.pos); m.white.nrm.push(...m.dial.nrm); m.white.uv.push(...m.dial.uv)
+    m.dark.pos.push(...m.door.pos); m.dark.nrm.push(...m.door.nrm); m.dark.uv.push(...m.door.uv)
     m.dial = new Part(); m.door = new Part()
   }
   const parts = [
