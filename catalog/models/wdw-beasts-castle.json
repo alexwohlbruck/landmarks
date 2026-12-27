@@ -1,0 +1,157 @@
+{
+  "id": "wdw-beasts-castle",
+  "file": "models/wdw-beasts-castle.glb",
+  "detail": "models/wdw-beasts-castle.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wdw-beasts-castle.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The Beast's miniature castle, in forced perspective on made rock over the Be Our Guest Restaurant in Fantasyland.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the castle and its landscape",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Chris Beatty",
+      "kind": "person",
+      "role": "creative director of the Fantasyland expansion the castle belongs to"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "castle"
+  ],
+  "references": [
+    {
+      "title": "USGS 3D Elevation Program lidar, FL_Peninsular_FDEM_Orange_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS National Agriculture Imagery Program orthoimagery",
+      "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap, Be Our Guest Restaurant",
+      "url": "https://www.openstreetmap.org/way/296374537",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap, the rock",
+      "url": "https://www.openstreetmap.org/way/296374542",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Fantasyland's massive expansion set to open at Disney World (Today, 2012)",
+      "url": "https://www.today.com/money/fantasylands-massive-expansion-set-open-disney-world-1c7297927"
+    },
+    {
+      "title": "Final Section of Beast's Castle at Be Our Guest in Magic Kingdom Being Painted (WDW News Today, 2021)",
+      "url": "https://wdwnt.com/2021/09/photos-final-section-of-beasts-castle-at-be-our-guest-in-magic-kingdom-being-painted/"
+    },
+    {
+      "title": "Be Our Guest",
+      "url": "https://www.flickr.com/photos/harshlight/14240142046/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Be Our Guest",
+      "url": "https://www.flickr.com/photos/harshlight/14249415155/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Beast's Castle",
+      "url": "https://www.flickr.com/photos/harshlight/14269164653/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Be Our Guest",
+      "url": "https://www.flickr.com/photos/harshlight/14062408137/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Beast's Castle",
+      "url": "https://www.flickr.com/photos/happyskrappy/8129786956/",
+      "author": "happyskrappy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Beast's Castle",
+      "url": "https://www.flickr.com/photos/harshlight/14062323858/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Beast's Castle",
+      "url": "https://www.flickr.com/photos/harshlight/14062377520/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Be Our Guest",
+      "url": "https://www.flickr.com/photos/harshlight/14062420627/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Beast's Castle",
+      "url": "https://www.flickr.com/photos/aloha75/8689590134/",
+      "author": "Steven Miller",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Be Our Guest",
+      "url": "https://www.flickr.com/photos/harshlight/14245695191/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Be Our Guest",
+      "url": "https://www.flickr.com/photos/harshlight/14248593854/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BEAST'S CASTLE",
+      "url": "https://www.flickr.com/photos/lhbrizzante/16141920564/",
+      "author": "Luis Brizzante",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Clouds Over Beast's Castle",
+      "url": "https://www.flickr.com/photos/edenpictures/52215681166/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Fireworks over Beast's Castle - New Fantasyland - Magic Kingdom",
+      "url": "https://www.flickr.com/photos/jeffchristiansen/8186429949/",
+      "author": "Jeff Christiansen",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
