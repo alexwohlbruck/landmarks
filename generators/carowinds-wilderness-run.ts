@@ -141,7 +141,7 @@ function lift(P: Parts, F: TrackFrame[], fine: boolean) {
   // Three treads from the platform.
   for (let k = 0; k < 3; k++) { const c = on(a, -off - w / 2, 0), t = unit([a.t[0], a.t[1], 0]), z = a.p[2] - 0.32 * (k + 1); if (z > 196.15 - DATUM) slab(P.grate, add([c[0], c[1], z], mul(t, -0.3 * (k + 0.5))), mul(t, 0.16), mul(a.left, w / 2), [0, 0, 0.05]) }
   const e = (f: TrackFrame, h: number): V3 => add(on(f, -off - w + 0.04, dz), [0, 0, h])
-  if (!fine) { for (let i = 0; i + 5 < L.length; i += 5) { const g = L[i], h = L[Math.min(L.length - 1, i + 5)]; poly(P.green, [e(g, 0.85), e(h, 0.85), e(h, 1.1), e(g, 1.1)], mul(g.left, -1), true) } return }
+  if (!fine) { for (let i = 0; i + 1 < L.length; i += 5) { const g = L[i], h = L[Math.min(L.length - 1, i + 5)]; poly(P.green, [e(g, 0.85), e(h, 0.85), e(h, 1.1), e(g, 1.1)], mul(g.left, -1), true) } return }
   const pick = L.filter((_, i) => i % 3 === 0 || i === L.length - 1)
   for (const h of [0.14, 1.1]) for (let i = 0; i + 1 < pick.length; i++) tube(P.green, [e(pick[i], h), e(pick[i + 1], h)], [0.05, 0.05], 3)
   for (let i = 0; i + 1 < L.length; i++) for (const k of [0, 0.5]) { const q = add(mul(e(L[i], 0), 1 - k), mul(e(L[i + 1], 0), k)); tube(P.green, [add(q, [0, 0, -0.1]), add(q, [0, 0, 1.1])], [i % 3 || k ? 0.03 : 0.055, i % 3 || k ? 0.03 : 0.055], 3) }
