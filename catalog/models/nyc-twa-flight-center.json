@@ -1,6 +1,8 @@
 {
   "id": "nyc-twa-flight-center",
   "file": "models/nyc-twa-flight-center.glb",
+  "detail": "models/nyc-twa-flight-center.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/nyc-twa-flight-center.ts",
@@ -19,8 +21,147 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Eero Saarinen",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Eero_Saarinen"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "TWA Flight Center Dec 2025 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_Dec_2025_01.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center Dec 2025 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_Dec_2025_05.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center Dec 2025 09.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_Dec_2025_09.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center Dec 2025 13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_Dec_2025_13.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center Dec 2025 17.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_Dec_2025_17.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center Dec 2025 61.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_Dec_2025_61.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center Dec 2025 64.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_Dec_2025_64.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center 2015 NY1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_2015_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center 2015 NY3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_2015_NY3.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Birdseye View.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Birdseye_View.jpg",
+      "author": "Rich Lemonie",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight center from Terminal 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_center_from_Terminal_5.jpg",
+      "author": "Kathleen Gulley",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center Back.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_Back.JPG",
+      "author": "Rich Gallo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center (now the TWA Hotel) (48418745022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_(now_the_TWA_Hotel)_(48418745022).jpg",
+      "author": "Glenn Beltz",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Constellation Starliner Airplane at TWA Hotel JFK Airport, New York City 20190521-jag9889.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Constellation_Starliner_Airplane_at_TWA_Hotel_JFK_Airport,_New_York_City_20190521-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TWA Flight Center, John F. Kennedy International Airport, Jamaica, Queens, New York City, NY (48589270717).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Flight_Center,_John_F._Kennedy_International_Airport,_Jamaica,_Queens,_New_York_City,_NY_(48589270717).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Tube Exterior, TWA Flight Center, John F. Kennedy International Airport, Jamaica, Queens, New York City, NY (48589148506).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tube_Exterior,_TWA_Flight_Center,_John_F._Kennedy_International_Airport,_Jamaica,_Queens,_New_York_City,_NY_(48589148506).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "View from Pool Deck, TWA Hotel, John F. Kennedy International Airport, Jamaica, Queens, New York City, NY.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Pool_Deck,_TWA_Hotel,_John_F._Kennedy_International_Airport,_Jamaica,_Queens,_New_York_City,_NY.jpg",
+      "author": "w_lemay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "TWA Hotel 205611.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TWA_Hotel_205611.jpg",
+      "author": "Jason \"Textfiles\" Scott",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar NY_NewYorkCity (2014)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NYS Digital Orthoimagery 2022 and 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "New York State Office of Information Technology Services",
+      "license": "Public"
+    },
+    {
+      "title": "TWA Flight Center (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/TWA_Flight_Center",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
 }
