@@ -1,0 +1,95 @@
+{
+  "id": "carowinds-hover-and-dodge",
+  "file": "models/carowinds-hover-and-dodge.glb",
+  "detail": "models/carowinds-hover-and-dodge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "author": "Alex Wohlbruck",
+  "source": "generators/carowinds-hover-and-dodge.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Preston & Barbieri",
+      "kind": "organization",
+      "role": "manufacturer of the ride",
+      "url": "https://www.prestonbarbieri.com/"
+    }
+  ],
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS_LPC_SC_Northern_D24 (lidar, 9 December 2024)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019 (lidar)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NAIP orthoimagery, York County SC and Mecklenburg County NC (28 April and 23 June 2025)",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "author": "USDA Farm Production and Conservation Business Center",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hover & Dodge, Coasterpedia (manufacturer, opening year)",
+      "url": "https://coasterpedia.net/wiki/Hover_%26_Dodge",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hover & Dodge, Carowinds (the park's page)",
+      "url": "https://www.sixflags.com/carowinds/attractions/hover-and-dodge"
+    },
+    {
+      "title": "Carowinds: Hover and Dodge (tower and sign)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006844409/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: Hover and Dodge (from the entrance)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007059680/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: Hover and Dodge (inside, the wall)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006677236/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: Hover and Dodge (inside, the cars)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006675851/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    }
+  ]
+}
