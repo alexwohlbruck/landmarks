@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Architecture Research Office",
+      "kind": "organization",
+      "role": "architect of the building",
+      "url": "https://www.aro.net/u-s-armed-forces-recruiting-station/"
     }
   ],
   "references": [
@@ -85,8 +97,66 @@
       "url": "https://commons.wikimedia.org/wiki/File:New_York_City_Times_Square_01.jpg",
       "author": "Norbert Nagel",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Times Square (2111649780).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Square_(2111649780).jpg",
+      "author": "Phil Whitehouse",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "A Day In New York 17th May2021 (51187021082).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Day_In_New_York_17th_May2021_(51187021082).jpg",
+      "author": "The All-Nite Images",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "General Daniel Hokanson, chief, National Guard Bureau, participates in activities commemorating the 22nd anniversary of the Sept. 11th attacks in September 11, 2023 - 47.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:General_Daniel_Hokanson,_chief,_National_Guard_Bureau,_participates_in_activities_commemorating_the_22nd_anniversary_of_the_Sept._11th_attacks_in_September_11,_2023_-_47.jpg",
+      "author": "jim.greenhill",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Anti-ICE Times Square protest 2025-02-09 17.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Anti-ICE_Times_Square_protest_2025-02-09_17.jpg",
+      "author": "SWinxy",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Blizzard of 2015- Bus Snow Prep (15756541733).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blizzard_of_2015-_Bus_Snow_Prep_(15756541733).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2024-06-17 10 13 52 View north from near the intersection of Broadway and 43rd Street in Times Square, Manhattan, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-17_10_13_52_View_north_from_near_the_intersection_of_Broadway_and_43rd_Street_in_Times_Square,_Manhattan,_New_York_City,_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neon American Flag (6279257769).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neon_American_Flag_(6279257769).jpg",
+      "author": "Erik Drost",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Times Sq Apr 2017 30.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Apr_2017_30.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Building Footprints (City of New York), BIN 1090889",
+      "url": "https://data.cityofnewyork.us/resource/5zhs-2jue.json?bin=1090889"
+    },
+    {
+      "title": "U.S. Armed Forces Recruiting Station (Architecture Research Office)",
+      "url": "https://www.aro.net/u-s-armed-forces-recruiting-station/"
     }
   ],
   "file": "models/nyc-times-square-recruiting-station.glb",
-  "source": "generators/nyc-times-square-recruiting-station.ts"
+  "source": "generators/nyc-times-square-recruiting-station.ts",
+  "detail": "models/nyc-times-square-recruiting-station.detail.glb",
+  "detailZoom": 17
 }

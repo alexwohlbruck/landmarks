@@ -22,6 +22,24 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Kiss + Cathcart",
+      "kind": "organization",
+      "role": "architects of the train shed's solar roof (2004)",
+      "url": "https://kisscathcart.com/stillwell/overview.html"
+    },
+    {
+      "name": "di Domenico + Partners",
+      "kind": "organization",
+      "role": "architects of the station house (2004)",
+      "url": "https://ddp-ny.com/projects/stillwell-avenue-station/"
     }
   ],
   "references": [
@@ -78,8 +96,52 @@
       "url": "https://commons.wikimedia.org/wiki/File:Stillwell_04_06_03_045.jpg",
       "author": "Ecombetz",
       "license": "Public domain"
+    },
+    {
+      "title": "Q Coney Island - Stillwell Av",
+      "url": "https://commons.wikimedia.org/wiki/File:Q_Coney_Island_-_Stillwell_Av.jpg",
+      "author": "Steve",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Coney Island full width vc",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_full_width_vc.jpg",
+      "author": "The All-Nite Images",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Coney Island night vc",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_night_vc.jpg",
+      "author": "The All-Nite Images",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Coney Island Stillwell Avenue Terminal Building 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Stillwell_Avenue_Terminal_Building_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Coney Island/Stillwell Avenue Station",
+      "url": "https://www.flickr.com/photos/edenpictures/53716809288/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Coney Island-Stillwell Avenue Station",
+      "url": "https://www.flickr.com/photos/9962140@N02/54291881046/",
+      "author": "Roadgeek Adam",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Coney Island–Stillwell Avenue station",
+      "url": "https://en.wikipedia.org/wiki/Coney_Island%E2%80%93Stillwell_Avenue_station",
+      "author": "Wikipedia",
+      "license": "facts only"
     }
   ],
   "file": "models/nyc-stillwell-terminal.glb",
-  "source": "generators/nyc-stillwell-terminal.ts"
+  "source": "generators/nyc-stillwell-terminal.ts",
+  "detail": "models/nyc-stillwell-terminal.detail.glb",
+  "detailZoom": 16
 }

@@ -1,14 +1,14 @@
 /**
  * The Refinery at Domino, 300 Kent Avenue, Williamsburg — procedural,
  * CC0-1.0, no textures.
- * bun generators/nyc-domino-refinery.ts
+ * bun generators/nyc-domino-refinery.ts   (writes the low and the detail GLB)
  *
- * State modelled: as converted to offices (PAU, completed 2023–24): the
- * 1880s brick shell kept as a free-standing screen, a new glass building
- * inside it rising above the brick under a glass barrel vault, the restored
- * chimney stack on its tower, and the restored DOMINO SUGAR sign on the roof
- * facing the river. The 2017 lidar shows the shell before the vault; heights
- * above the brick come from OSM and the 2023 photos.
+ * State modelled: as reopened on 27 September 2023 and photographed in June
+ * 2026: the 1880s brick walls kept as a free-standing screen with empty
+ * window openings; a new glass office building standing 3 to 5 m behind them
+ * and rising over them under a glass barrel vault; the old chimney on its
+ * tower; the painted "HAVEMEYERS & ELDER." sign on the tower; and the 2022
+ * LED copy of the 1969 "Domino SUGAR" sign over the river wall.
  *
  * Map frame: x across the building, y along it, z up, metres. The long walls
  * run 19.6° east of north, so the model is placed at bearing 19.6 and built
@@ -16,242 +16,563 @@
  * area centroid of the OSM outline way/633535211 (-73.9673064, 40.7144184).
  *
  * Covers and replaces: the outline way/633535211 and every part inside it:
- * the brick shell way/1243440971, way/1243440972, way/1243440973 and its
- * base way/1243440974; the glass building way/1243440975; the chimney
- * way/1243440976 and way/1243440977; the tower way/1243440978 and its roof
- * pieces way/1243853673 to way/1243853676.
+ * way/1243440971 to way/1243440978 and way/1243853673 to way/1243853676.
  *
  * Evidence
- * - OSM (measured, mapped as converted): the outline 44.3 × 76.3 m with the
- *   tower (5.1 × 9.3 m) standing out from the middle of the river front;
- *   the shell's west half 44 m, its east half 33 m; the glass building
- *   36 × 67 m, from 6 m to 47 m with an 18 m round roof (apex 65 m); the
- *   tower 54 m; the chimney an oval 4.2 × 7.4 m, 54–75 m.
- * - USGS lidar NY_NewYorkCity (2017, before the vault). Ground about 6 m.
- *   Measured above it: the shell 43.3–44.5 m (west half) and 32.6–33.5 m
- *   (east half), matching OSM; the tower 53–54 m; the chimney's top 78.8 m
- *   (drawn 78.5; OSM's 75 is low).
- * - Photos (Wikimedia Commons): "Domino Refinery in 2023.jpg", "Domino
- *   Refinery in 2023 (2).jpg" and "Domino Refinery and One Domino Square
- *   under construction (2023).jpg" (Kevin Payravi, CC BY-SA 4.0), the
- *   chimney, sign, vault and brick from the south-west and west; "Domino
- *   Sugar Refinery, New York City, 20231001 1133 1047.jpg" (Jakub Hałun,
- *   CC BY-SA 4.0), the whole river front with the finished vault; "Domino
- *   Sugar Refinery June 2022.jpg" (Kidfly182, CC BY-SA 4.0), the shell
- *   during the works.
- * - From the photos: the vault's near-semicircular section across the
- *   building, a true half-cylinder with flat semicircular glass ends; the glass reading pale sky-blue; the sign's
- *   yellow letters, DOMINO above SUGAR, standing on a light steel frame on
- *   the river half of the roof, south of the chimney; the brick's orange-red
- *   and its rows of small arched windows.
+ * - Plan: OSM (way/633535211 and its parts), checked against New York's
+ *   building footprints (BIN 3335796, data.cityofnewyork.us).
+ * - Heights: USGS lidar NY_NewYorkCity (flown 2014, before the vault), taken
+ *   over y = 0, the river-side ground, 2.8 m above sea level on the map's
+ *   terrain. River parapet 47.7, inland parapet 36.4, chimney 82.2. The first
+ *   version of this model took its heights from ground 3 to 4 m too high
+ *   (44, 33 and 78.5); all are corrected here, the shape is not changed.
+ * - The vault is newer than any open lidar. A camera fitted to the river
+ *   photo (h1) through the lidar corners puts its south end on OSM's plan
+ *   line (x -18.3 to 17.3 against -18.3 to 17.7) and gives a true semicircle
+ *   of 18 m radius springing at 50.8, apex 68.8. Published: 235 ft (71.6 m)
+ *   above sea level (Untapped New York, 2022), the same to 0.1 m. The first
+ *   version had 65.
+ * - Window bays, storeys, piers and courses: read from photos rectified with
+ *   fitted cameras: the river and south walls from h1, the north and river
+ *   walls from k3, Kent Avenue from j77 and j76 (its rows settled by the
+ *   lidar parapet).
+ * - The roof sign: every outline traced from k1 (3840 px) and mapped to the
+ *   sign's own plane through 15 matched corners in h1, each within 0.2 m. The
+ *   plane, x = -21.4, is triangulated from h1 and k3. Result 19.8 × 13.3 m;
+ *   published 65 ft 8 in × 43 ft 6.5 in (20.0 × 13.3 m, Untapped New York).
+ * - The tower sign: traced from k1 (8160 px), set upright in its own panel; the panel's
+ *   place triangulated from h1 and k3 to about 0.2 m.
+ * - Night: kn. The sign's tubes are white, not yellow; the vault is nearly
+ *   dark; some windows are lit; the brick is lit from below, on the river and
+ *   south sides at least.
  *
- * Estimated: the sign's size and position (the D 7 m tall, SUGAR's
- *   capitals 3.9 m, both words about 23.5 m long, centred 18 m south of the
- *   chimney and clear of it, from the photos against the 44 m wall); the
- *   window rows
- *   (two storeys a panel, about 4 m bays).
+ * Photos (Wikimedia Commons)
+ *   h1  "Domino Sugar Refinery, New York City, 20231001 1133 1047.jpg",
+ *       Jakub Hałun, CC BY-SA 4.0: river front and south end
+ *   k1  "Domino Refinery in 2023.jpg", k2 "Domino Refinery in 2023 (2).jpg",
+ *   k3  "Domino Refinery and One Domino Square under construction (2023).jpg",
+ *   kn  "Domino Refinery at night in 2023.jpg", all Kevin Payravi, CC BY-SA 4.0
+ *   j70, j73, j74, j76, j77  "Williamsburg Brooklyn June 2026 70.jpg" and so
+ *       on, Kidfly182, CC BY 4.0: south end, balcony, base, Kent Avenue
+ *   a104 "Williamsburg Brooklyn April 2025 104.jpg", Kidfly182, CC BY 4.0:
+ *       north end and roof
+ *   j22 "Domino Sugar Refinery June 2022.jpg", Kidfly182, CC BY-SA 4.0: the
+ *       shell without trees in front
  *
- * Exception noted: the sign carries its lettering, as a famous sign may
- * (STYLE.md, "Famous signs"), traced with generators/lettering.ts from
- * Kevin Payravi's 2023 close-ups ("Domino Refinery in 2023.jpg" and
- * "…(2).jpg"): the script "Domino" with its swash D and star-dotted i, and
- * the lightly serifed capitals of "SUGAR". The real letters are outlined
- * neon on a yellow face; they are drawn as solid yellow strokes.
+ * Exception noted: the signs carry their lettering. The roof sign is a famous
+ * sign (STYLE.md, "Famous signs"); the tower sign and "THE REFINERY" on the
+ * canopy are drawn close up because the user asked for buildings' own signs.
  *
- * Doubts: the inland (east) side is seen only past the vault; the shell's
- * window rhythm there is assumed the same as the river front.
+ * Estimated: the lowest row of openings on the river side (behind trees; as
+ * on the south wall); the north wall's lower rows (as the south wall's, whose
+ * upper rows and bays it repeats); the brick wall's thickness, 0.9 m.
+ * Left out: brick panels and dentils finer than a course, the iron stars, the
+ * plants in the gap, the outriggers' small parts, tenants' signs.
  */
-import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
-import { cbox, rect } from './dc-white-house'
-import { pslab, saveModel, type XY } from './nyc-dime-savings-bank'
-import { Pen, strokes, type Pt } from './lettering'
+import { Part, type MaterialSpec, type V3, writeGlb } from './mesh'
+import { PALETTE, finish, materialLimit } from './palette'
+import { Face, flat, rect, shaded, type XY } from './closer-kit'
+import { Pen, strokes } from './lettering'
+import { outlines, type Glyph, type Pt } from './outline-letters'
 
-const brick = new Part(), glass = new Part(), win = new Part(), roof = new Part(), sign = new Part(), steel = new Part()
+// ---- Plan and heights (see the header).
+const X0 = -21.8, X1 = 22.5, Y = 38.3, XM = 0.4
+const WEST = 47.7, EAST = 36.4, THICK = 0.9
+const GX0 = -18.3, GX1 = 17.7, GY = 33.5, SPRING = 50.8, R = (GX1 - GX0) / 2, CX = (GX0 + GX1) / 2
+const FLOOR = 4.4 // the ground inside the shell, at Kent Avenue's level
 
-const X0 = -21.8, X1 = 22.45, Y0 = -38.2, Y1 = 38.2, XM = 0.35
-const WEST = 44, EAST = 33, GL0 = 30, GL1 = 47, APEX = 65
-const GX0 = -18.2, GX1 = 17.7, GY = 33.5
+/** One opening in a wall: centre along the wall, width, sill, head, and whether the head is round. */
+type Hole = { c: number; w: number; z0: number; z1: number; round: boolean }
+type Row = [number, number, boolean]
+/** The storeys of the tall river half, top down: sill, head, round-headed. */
+const TALL: Row[] = [[44.3, 45.95, true], [41.75, 43, false], [38.5, 40, true], [34.9, 36.65, true], [31.5, 33.5, true], [26.95, 29.6, true], [23.4, 25.65, false], [16.95, 20.75, true], [12.6, 15, true], [8.45, 11, true], [4.7, 6.9, true]]
+/** The storeys of the inland half's ends. */
+const LOWER: Row[] = [[32.5, 34.1, true], [29.85, 31.3, true], [26.95, 28.5, true], [23.75, 25.2, true], [20.8, 22.35, true], [18.05, 19.5, true], [15.2, 16.8, true], [12.5, 14.1, true], [9, 10.7, true], [5.2, 7.4, true]]
+/** Kent Avenue: the same storeys, the third one flat-headed in the middle bays. */
+const KENT: Row[] = [[33.15, 34.75, true], [30, 31.5, true], [26.95, 28.7, true], [23.4, 25, true], [20.8, 22.35, true], [18.05, 19.6, true], [15.2, 16.8, true], [12.5, 14.1, true], [9, 10.7, true], [4.7, 7, true]]
 
-// ---- The brick shell: west half taller than the east.
-cbox(brick, rect(X0, XM, Y0, Y1), 0, WEST, { b: 0.3, top: roof })
-cbox(brick, rect(XM, X1, Y0, Y1), 0, EAST, { b: 0.3, top: roof })
+const both = (a: number[]) => [...a.map((v) => -v), ...a]
+const RIVER_BAYS = both([5.2, 8.5, 11.8, 15.2, 17.4, 20.8, 24, 27.3, 32.5, 34.3])
+const END_BAYS = [-19.4, -17.6, -12.9, -8, -2.9], INLAND_BAYS = [1.9, 6.2, 10.8, 15.3, 19.6]
+const KENT_ENDS = both([18.4, 20.4, 25.2, 28.5, 33.5, 35.5]), KENT_MID = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => k * 3.35)
 
-// Window panels: one per bay, two storeys tall, rows up each wall.
-function rows(top: number) {
-  const out: [number, number][] = []
-  for (let z = 2.5; z + 6 <= top - 1.5; z += 8) out.push([z, z + 6])
-  return out
+const grid = (cols: number[], rows: Row[], w: number, at: (v: number) => number): Hole[] =>
+  cols.flatMap((c) => rows.map(([z0, z1, round]) => ({ c: at(c), w, z0, z1, round })))
+
+/** The four outer walls, each with its outline, openings, piers and courses, along `s` from its left end. */
+function walls() {
+  const river = new Face([X0, Y], [X0, -Y]), south = new Face([X0, -Y], [X1, -Y])
+  const kent = new Face([X1, -Y], [X1, Y]), north = new Face([X1, Y], [X0, Y])
+  const w = X1 - X0
+  const sx = (x: number) => x - X0, nx = (x: number) => X1 - x
+  // the south wall's modern openings: a balcony, two slots and a gate (h1, j73)
+  const cut: Hole[] = ([[0.9, 2.45, 24, 27.7], [9, 15.9, 21.5, 28], [9.7, 11.9, 15.3, 20], [14.4, 16.05, 15.3, 18.7], [12.6, 16, 8.9, 12.6]] as const)
+    .map(([a, b, z0, z1]) => ({ c: sx((a + b) / 2), w: b - a, z0, z1, round: false }))
+  const clash = (h: Hole) => cut.some((k) => Math.abs(h.c - k.c) < (h.w + k.w) / 2 + 0.2 && h.z0 < k.z1 + 0.2 && h.z1 > k.z0 - 0.2)
+  const step = (at: (x: number) => number): Pt[] => {
+    const p: Pt[] = [[at(X0), 0], [at(X1), 0], [at(X1), EAST], [at(XM), EAST], [at(XM), WEST], [at(X0), WEST]]
+    return at(X0) < at(X1) ? p : p.reverse()
+  }
+  /** A pier or course over a stretch of the end walls. */
+  const span = (at: (x: number) => number, a: number, b: number): [number, number] => [Math.min(at(a), at(b)), Math.max(at(a), at(b))]
+  const endPiers = (at: (x: number) => number): [number, number, number, number][] => [
+    [...span(at, X0 - 0.32, -20.7), 0, WEST + 0.4], [...span(at, -15.7, -14.5), 0, WEST + 0.4], [...span(at, -0.6, XM), 31, WEST],
+    [...span(at, 3.6, 4.4), 0, EAST], [...span(at, 17, 17.9), 0, EAST], [...span(at, 21.4, X1 + 0.32), 0, EAST + 0.9],
+  ]
+  const endCourses = (at: (x: number) => number): [number, number, number, number, boolean][] => [
+    [...span(at, X0, XM), 46.9, 47.35, false], [...span(at, X0, XM), 41.2, 41.6, false], [...span(at, -14.5, XM), 43.1, 43.4, true],
+    [...span(at, X0, -14.5), 31, 31.35, false], [...span(at, -14.5, XM), 26.4, 26.8, true], [...span(at, X0, -14.5), 16.4, 16.8, false],
+    [...span(at, X0, XM), 7.9, 8.3, true], [...span(at, XM, X1), 35.3, 35.65, false], [...span(at, XM, X1), 31.9, 32.35, false], [...span(at, XM, X1), 8.55, 8.9, true],
+  ]
+  const s = (y: number) => Y - y
+  return [
+    {
+      f: river, outline: [[0, 0], [2 * Y, 0], [2 * Y, WEST], [0, WEST]] as Pt[],
+      holes: grid(RIVER_BAYS, TALL, 1.1, s),
+      piers: both([12.5, 18.3, 28.9, 36.9]).map((y) => { const d = Math.abs(y) > 36 ? 1.4 : Math.abs(y) > 28 ? 1.3 : 1.1, a = y > 0 ? y : y - d; return [s(a + d), s(a), 0, WEST + 0.4] as [number, number, number, number] }),
+      courses: [[0, 2 * Y, 46.9, 47.35, false], [0, 2 * Y, 41.2, 41.6, false], ...both([12.5]).flatMap((v) => [[v > 0 ? s(28.9) : s(-4.6), v > 0 ? s(4.6) : s(-28.9), 43.1, 43.4, true]]), [0, 2 * Y, 31, 31.35, false], ...[1, -1].map((k) => [k > 0 ? s(28.9) : s(-4.6), k > 0 ? s(4.6) : s(-28.9), 26.4, 26.8, true]), [0, 2 * Y, 16.4, 16.8, false], [0, 2 * Y, 7.9, 8.3, true]] as [number, number, number, number, boolean][],
+      caps: [31.4, 16.4],
+    },
+    { f: south, outline: step(sx), holes: [...grid(END_BAYS, TALL, 1.1, sx), ...grid(INLAND_BAYS, LOWER, 1.05, sx).filter((h) => !clash(h)), ...cut], piers: endPiers(sx), courses: endCourses(sx).flatMap(([a, b, z0, z1, st]) => split(a, b, z0, z1, cut).map(([p, q]) => [p, q, z0, z1, st] as [number, number, number, number, boolean])), caps: [31.4] },
+    {
+      f: kent, outline: [[0, 0], [2 * Y, 0], [2 * Y, EAST], [0, EAST]] as Pt[],
+      holes: [...grid(KENT_ENDS, KENT, 1.05, (y) => y + Y), ...grid(KENT_MID, KENT.map(([a, b, r], i) => [a, b, i === 2 ? false : r] as Row), 1.05, (y) => y + Y).map((h) => (h.z1 < 8 ? { ...h, w: 1.4 } : h))],
+      piers: both([14.7, 22, 30, 36.9]).map((y) => { const d = Math.abs(y) > 36 ? 1.4 : 1.3, a = y > 0 ? y : y - d; return [a + Y, a + d + Y, 0, EAST + 0.5] as [number, number, number, number] }),
+      courses: [[0, 2 * Y, 35.3, 35.75, false], [Y - 14.7, Y + 14.7, 32.55, 33, false], [Y - 14.7, Y + 14.7, 29.55, 29.9, true], [0, Y - 14.7, 22.9, 23.3, false], [Y + 14.7, 2 * Y, 22.9, 23.3, false], [0, 2 * Y, 8.5, 8.9, true]] as [number, number, number, number, boolean][],
+      caps: [23],
+    },
+    { f: north, outline: step(nx), holes: [...grid(END_BAYS, TALL, 1.1, nx), ...grid(INLAND_BAYS, LOWER, 1.05, nx)], piers: endPiers(nx), courses: endCourses(nx), caps: [31.4] },
+  ]
 }
-function wall(at: number, axis: 'x' | 'y', sgn: number, a0: number, a1: number, top: number, skip?: [number, number]) {
-  const n = Math.round((a1 - a0) / 4.2), step = (a1 - a0) / n
-  for (let k = 0; k < n; k++) {
-    const c = a0 + step * (k + 0.5)
-    if (skip && c > skip[0] && c < skip[1]) continue
-    for (const [z0, z1] of rows(top)) {
-      const P = (a: number, z: number): V3 => (axis === 'x' ? [at + sgn * 0.05, a, z] : [a, at + sgn * 0.05, z])
-      const [p, q] = sgn * (axis === 'x' ? 1 : -1) > 0 ? [c - 0.65, c + 0.65] : [c + 0.65, c - 0.65]
-      win.quad(P(p, z0), P(q, z0), P(q, z1), P(p, z1))
+/** A course from a to b, broken where an opening interrupts it. */
+function split(a: number, b: number, z0: number, z1: number, holes: Hole[]): [number, number][] {
+  let runs: [number, number][] = [[a, b]]
+  for (const h of holes) if (h.z0 < z1 && h.z1 > z0) runs = runs.flatMap(([p, q]) => ([[p, Math.min(q, h.c - h.w / 2)], [Math.max(p, h.c + h.w / 2), q]] as [number, number][]).filter(([x, y]) => y - x > 0.1))
+  return runs
+}
+/** An opening's outline, counter-clockwise from the bottom left, its round head in `n` steps. */
+function shape({ c, w, z0, z1, round }: Hole, n: number): Pt[] {
+  const r = w / 2
+  if (!round) return [[c - r, z0], [c + r, z0], [c + r, z1], [c - r, z1]]
+  return [[c - r, z0], [c + r, z0], ...Array.from({ length: n + 1 }, (_, i): Pt => { const t = Math.PI * i / n; return [c + r * Math.cos(t), z1 - r + r * Math.sin(t)] })]
+}
+
+type Letter = Glyph & { low: Pt[]; lowHoles?: Pt[][] }
+/** The eleven letters, close up and from afar: metres south of the anchor, metres up. */
+const LETTERS: Letter[] = [
+  { // D
+    ring: [[13.06, 60.58], [13.79, 60.88], [14.3, 60.94], [14.95, 60.8], [15.44, 60.53], [15.89, 59.87], [16.05, 59.41], [16.13, 58.73], [16.03, 57.55], [15.8, 56.68], [15.33, 55.54], [14.82, 54.84], [14.29, 54.41], [14.09, 54.33], [11.83, 53.75], [11.77, 53.86], [12.05, 54.46], [13.33, 59.32], [14.08, 59.79], [14.21, 59.82], [14.24, 59.73], [12.94, 54.46], [13.33, 54.54], [13.66, 54.69], [14.27, 55.23], [14.48, 55.59], [14.79, 56.38], [15.15, 57.84], [15.22, 58.8], [15.05, 59.89], [14.88, 60.19], [14.64, 60.4], [14.09, 60.55], [13.56, 60.44], [13.13, 60.21], [12.67, 59.82], [12.39, 59.42], [12.19, 58.88], [12.15, 58.5], [12.29, 58.31], [12.78, 58.34], [12.77, 58.08], [12.61, 57.8], [12.38, 57.65], [12.16, 57.63], [11.88, 57.7], [11.68, 57.86], [11.57, 58.11], [11.55, 58.38], [11.81, 59.25], [12.32, 60]],
+    low: [[13.06, 60.58], [14.3, 60.94], [15.44, 60.53], [16.05, 59.41], [16.03, 57.55], [15.33, 55.54], [14.82, 54.84], [14.09, 54.33], [11.83, 53.75], [13.33, 59.32], [14.24, 59.73], [12.94, 54.46], [13.66, 54.69], [14.27, 55.23], [15.15, 57.84], [15.05, 59.89], [14.64, 60.4], [14.09, 60.55], [13.13, 60.21], [12.39, 59.42], [12.15, 58.5], [12.29, 58.31], [12.78, 58.34], [12.61, 57.8], [12.16, 57.63], [11.68, 57.86], [11.55, 58.38], [11.81, 59.25], [12.32, 60]],
+  },
+  { // o
+    ring: [[17.62, 59.24], [18.04, 59.37], [18.33, 59.35], [18.71, 59.1], [18.88, 58.87], [18.96, 58.24], [18.91, 57.33], [18.61, 56.38], [18.13, 55.58], [17.84, 55.32], [17.59, 55.2], [16.91, 55.15], [16.5, 55.38], [16.31, 55.67], [16.26, 56.12], [16.33, 56.91], [16.51, 57.66], [16.72, 58.19], [17.15, 58.82]],
+    holes: [[[17.93, 58.97], [17.7, 58.8], [17.51, 58.35], [16.87, 55.86], [16.91, 55.66], [17.01, 55.58], [17.46, 55.65], [17.63, 55.8], [17.76, 56.06], [18.46, 58.78], [18.41, 58.95], [18.26, 59.05]]],
+    low: [[17.62, 59.24], [18.33, 59.35], [18.88, 58.87], [18.91, 57.33], [18.13, 55.58], [17.59, 55.2], [16.91, 55.15], [16.31, 55.67], [16.33, 56.91], [16.72, 58.19]],
+    lowHoles: [[[17.93, 58.97], [17.51, 58.35], [16.87, 55.86], [17.01, 55.58], [17.46, 55.65], [17.76, 56.06], [18.46, 58.78], [18.26, 59.05]]],
+  },
+  { // m
+    ring: [[20.28, 59.79], [20.72, 59.97], [20.84, 59.79], [21.32, 60.13], [21.71, 60.24], [21.94, 60.21], [22.13, 60.03], [22.66, 60.44], [23.01, 60.59], [23.32, 60.58], [23.47, 60.45], [23.58, 60.16], [23.57, 59.86], [22.82, 56.84], [22.86, 56.58], [22.69, 56.43], [22.02, 56.24], [21.96, 56.29], [22.74, 59.51], [22.69, 59.74], [22.49, 59.78], [22.19, 59.57], [22.09, 59.38], [21.4, 56.52], [21.39, 56.16], [21.25, 56.07], [20.54, 55.93], [21.32, 59.17], [21.29, 59.35], [21.08, 59.43], [20.73, 59.2], [20.53, 58.87], [19.83, 56.09], [19.87, 55.77], [19.69, 55.67], [18.98, 55.5], [18.94, 55.6], [19.86, 59.14], [19.79, 59.49], [19.92, 59.63]],
+    low: [[20.28, 59.79], [20.72, 59.97], [20.84, 59.79], [21.71, 60.24], [22.13, 60.03], [23.01, 60.59], [23.47, 60.45], [23.57, 59.86], [22.86, 56.58], [21.96, 56.29], [22.74, 59.51], [22.49, 59.78], [22.09, 59.38], [21.39, 56.16], [20.54, 55.93], [21.32, 59.17], [21.08, 59.43], [20.53, 58.87], [19.87, 55.77], [18.98, 55.5], [19.86, 59.14], [19.79, 59.49]],
+  },
+  { // i
+    ring: [[25.1, 61.04], [25.26, 61.11], [25.32, 61.07], [25.24, 60.48], [24.4, 57.31], [24.39, 56.9], [24.25, 56.78], [23.53, 56.62], [23.49, 56.72], [24.4, 60.24], [24.35, 60.64], [24.44, 60.75]],
+    low: [[25.1, 61.04], [25.32, 61.07], [25.24, 60.48], [24.39, 56.9], [23.53, 56.62], [24.4, 60.24], [24.35, 60.64]],
+  },
+  { // n
+    ring: [[26.74, 61.45], [26.91, 61.5], [26.98, 61.32], [27.5, 61.67], [27.97, 61.79], [28.2, 61.64], [28.31, 61.39], [28.29, 60.99], [27.56, 57.98], [27.62, 57.72], [27.53, 57.61], [27.18, 57.5], [26.78, 57.46], [26.71, 57.51], [27.45, 60.59], [27.44, 60.85], [27.25, 60.94], [26.89, 60.73], [26.69, 60.42], [26.05, 57.78], [26.05, 57.32], [25.59, 57.13], [25.16, 57.06], [25.14, 57.2], [26.01, 60.61], [25.96, 61.03], [26.05, 61.14]],
+    low: [[26.74, 61.45], [26.98, 61.32], [27.97, 61.79], [28.31, 61.39], [27.62, 57.72], [26.71, 57.51], [27.45, 60.59], [27.25, 60.94], [26.69, 60.42], [26.05, 57.32], [25.16, 57.06], [26.01, 60.61], [25.96, 61.03]],
+  },
+  { // o
+    ring: [[29.91, 62.27], [30.16, 62.38], [30.5, 62.41], [30.76, 62.35], [30.94, 62.22], [31.11, 61.99], [31.23, 61.65], [31.25, 60.78], [31.17, 60.19], [30.93, 59.38], [30.51, 58.71], [30.04, 58.32], [29.69, 58.2], [29.34, 58.19], [28.93, 58.32], [28.69, 58.59], [28.57, 58.99], [28.61, 59.8], [28.8, 60.68], [29.06, 61.3], [29.44, 61.85]],
+    holes: [[[30.25, 62.03], [29.98, 61.82], [29.86, 61.6], [29.21, 59], [29.2, 58.78], [29.32, 58.65], [29.8, 58.73], [29.99, 58.93], [30.07, 59.13], [30.74, 61.82], [30.6, 62.06]]],
+    low: [[29.91, 62.27], [30.5, 62.41], [30.94, 62.22], [31.23, 61.65], [31.25, 60.78], [30.93, 59.38], [30.51, 58.71], [30.04, 58.32], [29.34, 58.19], [28.69, 58.59], [28.61, 59.8], [29.06, 61.3]],
+    lowHoles: [[[30.25, 62.03], [29.86, 61.6], [29.21, 59], [29.32, 58.65], [29.8, 58.73], [30.07, 59.13], [30.74, 61.82], [30.6, 62.06]]],
+  },
+  { // S
+    ring: [[12.4, 52.54], [13.03, 52.73], [13.85, 52.77], [14.67, 52.63], [14.91, 52.43], [14.99, 52.13], [14.87, 52], [14.22, 51.99], [14, 52.17], [13.44, 52.2], [12.93, 52.1], [12.74, 51.91], [12.75, 51.7], [12.85, 51.61], [14.18, 51.56], [14.5, 51.41], [14.68, 50.96], [14.67, 50.49], [14.42, 49.99], [14.09, 49.75], [13.49, 49.59], [12.22, 49.6], [11.79, 49.75], [11.55, 49.99], [11.41, 50.38], [11.42, 50.52], [11.51, 50.59], [12.15, 50.6], [12.31, 50.31], [12.72, 50.24], [13.54, 50.32], [13.81, 50.52], [13.81, 50.7], [13.67, 50.85], [12.58, 50.92], [12.34, 51.03], [12.06, 51.31], [11.92, 51.67], [11.95, 51.96], [12.08, 52.25]],
+    low: [[12.4, 52.54], [13.85, 52.77], [14.91, 52.43], [14.87, 52], [13.44, 52.2], [12.74, 51.91], [12.85, 51.61], [14.5, 51.41], [14.67, 50.49], [14.09, 49.75], [12.22, 49.6], [11.55, 49.99], [11.51, 50.59], [12.15, 50.6], [12.31, 50.31], [12.72, 50.24], [13.54, 50.32], [13.81, 50.52], [13.67, 50.85], [12.58, 50.92], [12.06, 51.31], [11.95, 51.96]],
+  },
+  { // U
+    ring: [[15.81, 52.76], [16.39, 52.8], [16.46, 52.73], [15.86, 50.61], [16.16, 50.37], [16.75, 50.32], [17.5, 50.38], [17.77, 50.56], [17.92, 50.81], [18.51, 52.72], [18.69, 52.8], [19.18, 52.77], [18.55, 50.41], [18.23, 49.92], [17.93, 49.72], [17.44, 49.59], [15.64, 49.63], [15.23, 49.82], [15.08, 50.08], [15.06, 50.38]],
+    low: [[15.81, 52.76], [16.46, 52.73], [15.86, 50.61], [16.16, 50.37], [16.75, 50.32], [17.77, 50.56], [18.51, 52.72], [19.18, 52.77], [18.55, 50.41], [18.23, 49.92], [17.44, 49.59], [15.64, 49.63], [15.23, 49.82], [15.06, 50.38]],
+  },
+  { // G
+    ring: [[20.41, 52.59], [21.27, 52.85], [22.35, 52.78], [22.87, 52.66], [23.09, 52.54], [23.25, 52.16], [23.07, 51.99], [22.39, 51.99], [22.18, 52.23], [21.91, 52.29], [21.31, 52.29], [20.93, 52.2], [20.63, 52], [20.2, 51.06], [20.17, 50.72], [20.29, 50.44], [20.66, 50.32], [20.98, 50.3], [21.58, 50.42], [21.81, 50.61], [21.91, 50.8], [21.85, 50.87], [21.03, 50.89], [21.1, 51.27], [21.21, 51.43], [22.32, 51.47], [22.97, 51.42], [22.98, 51.12], [22.83, 50.7], [22.33, 49.96], [21.78, 49.72], [20.61, 49.65], [19.93, 49.77], [19.52, 50.05], [19.38, 50.31], [19.33, 50.61], [19.38, 51.1], [19.51, 51.58], [19.83, 52.17]],
+    low: [[20.41, 52.59], [21.27, 52.85], [23.09, 52.54], [23.25, 52.16], [23.07, 51.99], [22.39, 51.99], [21.91, 52.29], [20.93, 52.2], [20.63, 52], [20.2, 51.06], [20.29, 50.44], [20.98, 50.3], [21.58, 50.42], [21.91, 50.8], [21.03, 50.89], [21.21, 51.43], [22.97, 51.42], [22.83, 50.7], [22.33, 49.96], [21.78, 49.72], [20.61, 49.65], [19.52, 50.05], [19.33, 50.61], [19.51, 51.58], [19.83, 52.17]],
+  },
+  { // A
+    ring: [[24.91, 52.67], [26.1, 52.71], [26.19, 52.66], [26.81, 49.99], [26.77, 49.85], [26.61, 49.79], [26.14, 49.8], [25.93, 50.57], [24.35, 50.58], [24.13, 50.49], [23.57, 49.81], [22.79, 49.79], [22.82, 49.99]],
+    holes: [[[25.48, 52.21], [24.74, 51.29], [24.73, 51.17], [25.49, 51.15], [25.76, 51.22], [25.58, 52.18]]],
+    low: [[24.91, 52.67], [26.19, 52.66], [26.77, 49.85], [26.14, 49.8], [25.93, 50.57], [24.35, 50.58], [23.57, 49.81], [22.79, 49.79]],
+    lowHoles: [[[25.48, 52.21], [24.73, 51.17], [25.76, 51.22]]],
+  },
+  { // R
+    ring: [[28.17, 52.67], [30.37, 52.71], [30.69, 52.65], [30.98, 52.49], [31.15, 52.26], [31.21, 51.98], [31.11, 51.61], [30.77, 51.16], [30.98, 50.74], [30.75, 49.85], [30.2, 49.79], [30.09, 49.89], [30.08, 50.11], [30.23, 50.67], [30.13, 50.82], [28.48, 50.84], [28.28, 50.74], [28.04, 49.87], [27.87, 49.79], [27.34, 49.79], [27.34, 49.98], [28.05, 52.47]],
+    holes: [[[28.76, 52.18], [28.57, 51.75], [28.54, 51.45], [29.99, 51.45], [30.25, 51.58], [30.39, 51.83], [30.38, 52.04], [30.23, 52.19]]],
+    low: [[28.17, 52.67], [30.37, 52.71], [30.98, 52.49], [31.21, 51.98], [30.77, 51.16], [30.98, 50.74], [30.75, 49.85], [30.09, 49.89], [30.13, 50.82], [28.48, 50.84], [28.28, 50.74], [28.04, 49.87], [27.34, 49.79]],
+    lowHoles: [[[28.76, 52.18], [28.54, 51.45], [29.99, 51.45], [30.39, 51.83], [30.23, 52.19]]],
+  },
+]
+/** The white light tubes set into the letters' faces, as closed lines. */
+const TUBES: Pt[][] = [
+  [[13.08, 60.46], [13.77, 60.74], [14.27, 60.79], [14.87, 60.66], [15.35, 60.39], [15.71, 59.92], [15.94, 59.33], [16.02, 58.65], [15.92, 57.54], [15.54, 56.27], [15.24, 55.59], [14.79, 54.94], [14.12, 54.46], [11.95, 53.91], [13.41, 59.24], [14.03, 59.62], [14.1, 59.64], [14.1, 59.57], [12.83, 54.57], [12.88, 54.34], [13.59, 54.52], [13.95, 54.76], [14.35, 55.17], [14.89, 56.39], [15.26, 57.85], [15.33, 58.88], [15.16, 59.97], [15, 60.27], [14.72, 60.53], [14.23, 60.69], [13.86, 60.66], [13.35, 60.47], [12.6, 59.88], [12.23, 59.31], [12.04, 58.44], [12.19, 58.18], [12.67, 58.19], [12.67, 58.08], [12.5, 57.83], [12.27, 57.77], [12.02, 57.8], [11.77, 57.98], [11.66, 58.41], [11.95, 59.31], [12.41, 59.95]],
+  [[17.64, 59.12], [18.15, 59.21], [17.64, 58.88], [17.43, 58.44], [16.76, 55.84], [16.83, 55.53], [16.97, 55.45], [17.26, 55.45], [17.55, 55.58], [17.77, 55.84], [18.58, 58.97], [18.77, 58.76], [18.83, 58.51], [18.8, 57.33], [18.53, 56.44], [18.11, 55.7], [17.69, 55.36], [17.06, 55.27], [16.72, 55.39], [16.42, 55.75], [16.37, 56.2], [16.44, 56.92], [16.8, 58.12], [17.19, 58.71]],
+  [[20.3, 59.67], [20.62, 59.8], [20.72, 59.66], [20.83, 59.65], [21.34, 60.01], [21.67, 60.09], [21.84, 60.07], [22, 59.89], [22.11, 59.89], [22.68, 60.32], [22.97, 60.44], [23.23, 60.44], [23.37, 60.31], [23.45, 59.85], [22.71, 56.82], [22.73, 56.6], [22.08, 56.43], [22.86, 59.52], [22.81, 59.84], [22.53, 59.93], [22.16, 59.68], [21.99, 59.42], [21.29, 56.5], [21.29, 56.25], [20.66, 56.08], [21.44, 59.19], [21.38, 59.49], [21.13, 59.58], [20.65, 59.27], [20.42, 58.86], [19.74, 56.16], [19.72, 55.83], [19.09, 55.65], [19.97, 59.15], [19.93, 59.47]],
+  [[25.11, 60.92], [25.18, 60.9], [25.12, 60.46], [24.29, 57.3], [24.28, 56.97], [23.65, 56.77], [24.52, 60.25], [24.49, 60.59]],
+  [[26.38, 61.15], [26.77, 61.32], [26.87, 61.18], [26.95, 61.18], [27.51, 61.54], [27.82, 61.63], [27.95, 61.61], [28.16, 61.38], [28.18, 60.99], [27.44, 57.98], [27.46, 57.76], [27.25, 57.65], [26.84, 57.66], [27.57, 60.63], [27.55, 60.99], [27.3, 61.1], [26.81, 60.8], [26.58, 60.42], [25.93, 57.76], [25.93, 57.4], [25.29, 57.22], [26.12, 60.61], [26.11, 61]],
+  [[29.92, 62.14], [30.35, 62.22], [29.91, 61.9], [29.74, 61.58], [29.09, 58.99], [29.11, 58.61], [29.21, 58.51], [29.55, 58.5], [29.86, 58.64], [30.09, 58.89], [30.9, 61.92], [31.01, 61.82], [31.12, 61.36], [31.05, 60.21], [30.81, 59.35], [30.38, 58.72], [30, 58.43], [29.39, 58.34], [29.04, 58.46], [28.79, 58.73], [28.7, 59.07], [28.73, 59.82], [28.92, 60.7], [29.13, 61.22], [29.52, 61.78]],
+  [[12.42, 52.43], [13, 52.6], [13.69, 52.64], [14.52, 52.53], [14.81, 52.35], [14.88, 52.19], [14.83, 52.12], [14.29, 52.12], [14.16, 52.25], [13.93, 52.32], [13.15, 52.29], [12.82, 52.15], [12.62, 51.85], [12.65, 51.64], [12.77, 51.5], [14.15, 51.43], [14.4, 51.31], [14.57, 50.9], [14.58, 50.57], [14.33, 50.03], [13.89, 49.77], [12.99, 49.68], [12.1, 49.75], [11.65, 50.07], [11.52, 50.37], [11.55, 50.47], [12.07, 50.47], [12.24, 50.2], [12.73, 50.12], [13.52, 50.2], [13.75, 50.3], [13.91, 50.53], [13.91, 50.76], [13.75, 50.96], [12.66, 51.04], [12.2, 51.32], [12.03, 51.66], [12.03, 51.9], [12.15, 52.19]],
+  [[15.86, 52.64], [16.34, 52.62], [15.78, 50.81], [15.77, 50.52], [16.08, 50.26], [16.72, 50.19], [17.46, 50.26], [17.84, 50.5], [18.02, 50.82], [18.57, 52.61], [19.06, 52.65], [18.45, 50.43], [18.16, 50], [17.68, 49.74], [17.13, 49.71], [15.67, 49.75], [15.31, 49.93], [15.18, 50.13], [15.16, 50.39]],
+  [[20.43, 52.48], [21.23, 52.72], [22.31, 52.65], [22.99, 52.42], [23.1, 52.2], [23.05, 52.12], [22.47, 52.12], [22.27, 52.35], [21.95, 52.42], [21.35, 52.42], [20.93, 52.32], [20.55, 52.04], [20.09, 51.07], [20.06, 50.65], [20.21, 50.32], [20.94, 50.17], [21.6, 50.32], [21.84, 50.5], [22.02, 50.81], [21.93, 50.99], [21.15, 51], [21.24, 51.31], [22.86, 51.3], [22.87, 51.11], [22.75, 50.76], [22.27, 50.04], [21.73, 49.84], [20.64, 49.77], [20.01, 49.88], [19.61, 50.16], [19.44, 50.68], [19.62, 51.59], [19.91, 52.12]],
+  [[24.94, 52.56], [26.08, 52.55], [26.66, 49.94], [26.23, 49.94], [26, 50.69], [24.39, 50.7], [24.06, 50.56], [23.54, 49.92], [22.91, 49.91]],
+  [[25.48, 52.33], [24.66, 51.34], [24.6, 51.14], [24.66, 51.04], [25.63, 51.04], [25.86, 51.2], [25.9, 51.4], [25.7, 52.26], [25.62, 52.36]],
+  [[28.21, 52.55], [30.32, 52.57], [30.59, 52.53], [30.88, 52.37], [31.04, 52.13], [31.08, 51.91], [30.99, 51.58], [30.65, 51.13], [30.85, 50.67], [30.67, 49.95], [30.32, 49.92], [30.2, 50.01], [30.35, 50.72], [30.29, 50.9], [29.73, 50.98], [28.36, 50.93], [28.17, 50.73], [27.96, 49.94], [27.45, 49.93]],
+  [[28.77, 52.3], [28.6, 52.16], [28.45, 51.74], [28.39, 51.46], [28.47, 51.33], [29.95, 51.32], [30.33, 51.51], [30.5, 51.82], [30.52, 52.08], [30.34, 52.31]],
+  [[13.73, 59.19], [13.8, 59.16], [12.62, 54.33], [12.3, 54.23], [13.51, 58.98]],
+  [[15.47, 59.7], [15.66, 59.42], [15.78, 58.92], [15.78, 57.9], [15.68, 57.28], [15.06, 55.63], [14.69, 55.13], [14.36, 54.88], [14.85, 55.75], [15.38, 57.47], [15.53, 58.42]],
+  [[17.18, 58.38], [16.6, 56.07], [16.61, 56.73], [16.73, 57.42], [16.93, 57.98]],
+  [[20.26, 59.39], [20.45, 59.47], [20.5, 59.4], [20.24, 58.94], [19.53, 56.1], [19.42, 55.98]],
+  [[21.55, 59.79], [21.69, 59.79], [21.84, 59.58], [21.09, 56.53], [20.97, 56.39], [21.67, 59.31]],
+  [[22.99, 60.14], [23.17, 60.07], [23.21, 59.72], [22.51, 56.85], [22.4, 56.74], [23.09, 59.65]],
+  [[18.6, 58.08], [18.59, 57.28], [18.5, 56.93], [18.04, 55.93]],
+  [[24.81, 60.51], [24.88, 60.52], [24.88, 60.42], [24.07, 57.22], [23.98, 57.11]],
+  [[26.43, 60.91], [26.59, 60.97], [26.62, 60.89], [26.31, 60.23], [25.62, 57.54]],
+  [[27.75, 61.31], [27.89, 61.22], [27.92, 60.87], [27.24, 58.02], [27.15, 57.94], [27.82, 60.74], [27.84, 61.01]],
+  [[29.4, 61.27], [28.97, 59.52], [29.12, 60.63]],
+  [[30.84, 60.74], [30.78, 60.03], [30.58, 59.38], [30.46, 59.23]],
+  [[12.41, 52.2], [12.64, 52.26], [12.44, 51.85], [12.45, 51.45], [12.22, 51.81], [12.25, 52]],
+  [[15.98, 52.41], [16.06, 52.42], [16.07, 52.35], [15.55, 50.52], [15.67, 50.23], [16.13, 49.97], [15.57, 50.04], [15.36, 50.35]],
+  [[13.92, 51.17], [14.23, 51.12], [14.39, 50.72], [14.36, 50.43], [14.07, 50.08], [13.52, 49.94], [13.88, 50.17], [14.07, 50.44], [14.11, 50.82]],
+  [[18.71, 52.41], [18.81, 52.4], [18.77, 52.25], [18.16, 50.28], [17.94, 50.06], [17.67, 49.96], [17.11, 49.96], [17.62, 50.11], [18.04, 50.46]],
+  [[20.38, 52.23], [20.46, 52.23], [20.05, 51.51], [19.88, 50.98], [19.88, 50.27], [19.66, 50.66], [19.71, 51.27], [19.96, 51.89]],
+  [[24.96, 52.3], [25.14, 52.32], [25.15, 52.26], [24.47, 51.37], [24.37, 50.96], [23.99, 50.74], [23.52, 50.16], [23.32, 50.15]],
+  [[22.25, 51.05], [22.64, 51.03], [22.38, 50.45], [22.08, 50.16], [21.59, 50.05], [22.09, 50.54]],
+  [[28.34, 52.3], [28.46, 52.29], [28.15, 51.4], [28.24, 51.11], [28.01, 50.83], [27.81, 50.21], [27.74, 50.16]],
+]
+/** The painted-metal letters of "HAVEMEYERS & ELDER." on the tower. */
+const TOWER_LETTERS: Glyph[] = [
+  { ring: [[-2.08, 50.33], [-2, 50.33], [-1.99, 49.96], [-1.86, 50.02], [-1.85, 50.4], [-1.81, 50.46], [-1.72, 50.47], [-1.75, 49.57], [-1.77, 49.49], [-1.87, 49.45], [-1.87, 49.86], [-2, 49.81], [-2.03, 49.4], [-2.14, 49.32], [-2.12, 50.26]] },
+  { ring: [[-1.52, 50.59], [-1.46, 50.62], [-1.41, 50.59], [-1.22, 49.73], [-1.33, 49.68], [-1.4, 49.92], [-1.45, 49.91], [-1.49, 49.63], [-1.59, 49.58]] },
+  { ring: [[-1.24, 50.68], [-1.15, 50.69], [-1.04, 50.21], [-1, 50.72], [-0.96, 50.77], [-0.89, 50.76], [-0.94, 49.84], [-0.99, 49.77], [-1.06, 49.76], [-1.08, 49.8], [-1.27, 50.6]] },
+  { ring: [[-0.74, 50.78], [-0.5, 50.85], [-0.47, 50.79], [-0.5, 50.63], [-0.58, 50.62], [-0.61, 50.68], [-0.64, 50.64], [-0.64, 50.44], [-0.6, 50.43], [-0.59, 50.35], [-0.64, 50.26], [-0.66, 50.01], [-0.63, 49.99], [-0.57, 50.08], [-0.5, 50.09], [-0.5, 49.9], [-0.76, 49.82], [-0.78, 49.91]] },
+  { ring: [[-0.33, 50.87], [-0.18, 50.87], [-0.1, 50.31], [0.02, 50.89], [0.18, 50.9], [0.14, 49.94], [0.04, 49.96], [0.06, 50.47], [-0.05, 49.95], [-0.08, 49.92], [-0.17, 49.94], [-0.24, 50.46], [-0.26, 49.96], [-0.3, 49.9], [-0.37, 49.91], [-0.36, 50.81]] },
+  { ring: [[0.34, 50.89], [0.56, 50.89], [0.6, 50.86], [0.58, 50.68], [0.5, 50.68], [0.47, 50.74], [0.43, 50.71], [0.43, 50.52], [0.48, 50.5], [0.48, 50.44], [0.43, 50.35], [0.42, 50.1], [0.45, 50.09], [0.49, 50.15], [0.56, 50.13], [0.57, 49.97], [0.53, 49.93], [0.3, 49.97]] },
+  { ring: [[0.73, 50.84], [0.82, 50.82], [0.88, 50.54], [0.97, 50.81], [1.07, 50.77], [0.94, 50.3], [0.94, 49.94], [0.9, 49.87], [0.82, 49.91], [0.82, 50.33], [0.71, 50.77]] },
+  { ring: [[1.18, 50.75], [1.42, 50.66], [1.41, 50.47], [1.32, 50.5], [1.3, 50.57], [1.26, 50.54], [1.27, 50.35], [1.31, 50.33], [1.32, 50.25], [1.3, 50.2], [1.26, 50.18], [1.25, 49.94], [1.28, 49.91], [1.33, 49.98], [1.4, 49.94], [1.4, 49.8], [1.37, 49.75], [1.14, 49.84]] },
+  { ring: [[1.55, 50.61], [1.6, 50.62], [1.83, 50.52], [1.89, 50.45], [1.85, 49.57], [1.76, 49.61], [1.77, 49.99], [1.72, 50.04], [1.65, 50.07], [1.63, 50.05], [1.62, 49.69], [1.59, 49.67], [1.52, 49.71]], holes: [[[1.65, 50.44], [1.64, 50.22], [1.77, 50.15], [1.78, 50.37]]] },
+  { ring: [[2.06, 50.41], [2.09, 50.42], [2.33, 50.26], [2.38, 50.17], [2.35, 50.04], [2.28, 50.09], [2.25, 50.16], [2.16, 50.23], [2.13, 50.21], [2.13, 50], [2.32, 49.89], [2.36, 49.8], [2.35, 49.41], [2.31, 49.34], [2.04, 49.49], [2, 49.57], [2, 49.67], [2.03, 49.71], [2.11, 49.66], [2.12, 49.6], [2.22, 49.52], [2.25, 49.55], [2.24, 49.79], [2.06, 49.9], [2.02, 49.97], [2.03, 50.33]] },
+  { ring: [[-1.02, 49.12], [-0.79, 49.13], [-0.76, 49.1], [-0.78, 48.92], [-0.87, 48.92], [-0.9, 48.98], [-0.93, 48.94], [-0.93, 48.75], [-0.89, 48.73], [-0.88, 48.68], [-0.89, 48.6], [-0.94, 48.58], [-0.95, 48.33], [-0.91, 48.32], [-0.86, 48.4], [-0.79, 48.39], [-0.79, 48.23], [-0.82, 48.18], [-1.06, 48.2]] },
+  { ring: [[-0.25, 49.11], [0.04, 49.12], [0.12, 49.02], [0.1, 48.37], [0.07, 48.27], [0.01, 48.21], [-0.27, 48.21]], holes: [[[-0.13, 48.99], [-0.16, 48.36], [-0.04, 48.34], [-0.01, 48.43], [0, 48.95], [-0.02, 48.98]]] },
+  { ring: [[-0.11, 49.77], [0.2, 49.8], [0.29, 49.76], [0.3, 49.58], [0.39, 49.58], [0.4, 49.52], [0.38, 49.47], [0.3, 49.45], [0.25, 49.26], [-0.06, 49.23], [-0.14, 49.26], [-0.15, 49.67]], holes: [[[-0.04, 49.68], [-0.05, 49.57], [0.14, 49.58], [0.15, 49.52], [0.11, 49.46], [-0.05, 49.45], [-0.06, 49.36], [0.19, 49.34], [0.21, 49.67]]] },
+  { ring: [[0.25, 49.14], [0.5, 49.13], [0.48, 48.95], [0.4, 48.95], [0.36, 49.01], [0.33, 48.93], [0.34, 48.78], [0.38, 48.77], [0.39, 48.7], [0.33, 48.58], [0.32, 48.36], [0.35, 48.35], [0.4, 48.42], [0.47, 48.41], [0.45, 48.21], [0.22, 48.2], [0.2, 48.23]] },
+  { ring: [[0.63, 49.12], [0.86, 49.14], [0.97, 49.05], [0.98, 48.8], [0.93, 48.69], [0.97, 48.62], [0.97, 48.3], [0.92, 48.19], [0.85, 48.22], [0.86, 48.58], [0.81, 48.61], [0.72, 48.6], [0.7, 48.22], [0.6, 48.22]], holes: [[[0.74, 48.99], [0.73, 48.76], [0.83, 48.75], [0.87, 48.79], [0.87, 48.96], [0.84, 48.99]]] },
+  { ring: [[-0.63, 49.12], [-0.6, 49.13], [-0.53, 49.1], [-0.55, 48.34], [-0.4, 48.34], [-0.43, 48.19], [-0.67, 48.21]] },
+  { ring: [[-0.3, 48.21], [-0.17, 48.21], [-0.17, 48.34], [-0.3, 48.34]] },
+]
+const STAR: Pt = [24.95, 62.2]
+const POSTS = [15.4, 21.4, 27.4]
+/** Domino's baseline climbs to the right. */
+const climb = (u: number) => 53.8 + 0.212 * (u - 11.5)
+
+/** A straight-sided oval: the chimney's plan, `k` its size. */
+function oval(k: number, n: number): { p: XY; n: XY }[] {
+  const r = 2.2 * k, h = 1.65 * k
+  return [1, -1].flatMap((e) => Array.from({ length: n + 1 }, (_, i) => {
+    const t = (e > 0 ? 0 : Math.PI) + Math.PI * i / n
+    return { p: [-23.9 + r * Math.cos(t), e * h + r * Math.sin(t)] as XY, n: [Math.cos(t), Math.sin(t)] as XY }
+  }))
+}
+
+function build(det: boolean) {
+  const m = {
+    brick: new Part(), dark: new Part(), stone: new Part(), window: new Part(), glass: new Part(), bars: new Part(), steel: new Part(),
+    yellow: new Part(), light: new Part(), panel: new Part(), white: new Part(), shade: new Part(),
+  }
+  const up: V3 = [0, 0, 1]
+  const level = (p: Part, x0: number, y0: number, x1: number, y1: number, z: number, up_ = true) => flat(p, [x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], up_ ? up : [0, 0, -1])
+  const box = (p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, o: { top?: Part | false; bottom?: boolean; east?: boolean } = {}) => {
+    const c = rect(x0, y0, x1, y1)
+    c.forEach((a, i) => { if (i === 1 && o.east === false) return; new Face(a, c[(i + 1) % 4]).panel(p, { s0: 0, s1: i % 2 ? y1 - y0 : x1 - x0, z0, z1 }) })
+    if (o.top !== false) level(o.top ?? p, x0, y0, x1, y1, z1)
+    if (o.bottom) level(p, x0, y0, x1, y1, z0, false)
+  }
+
+  // ---- The brick shell.
+  for (const { f, outline, holes, piers, courses, caps } of walls()) {
+    const place = (d: number) => (u: number, v: number, w: number) => f.at(u, v, d + w)
+    const river = f.n[0] < -0.5
+    // openings behind the tower are not there
+    const open = river ? holes.filter((h) => Math.abs(h.c - Y) > 4.7) : holes
+    if (!det) {
+      outlines(m.brick, [{ ring: outline }], { depth: 0, place: place(0), flat: true })
+      // one flush panel per opening, a little wider than life; none under the trees and at the pavement
+      for (const h of open) if (h.z1 > 8) outlines(m.window, [{ ring: shape({ ...h, w: h.w > 1.2 ? h.w : 1.25 }, 3) }], { depth: 0, place: place(0.05), flat: true })
+      continue
+    }
+    const shapes = open.map((h) => shape(h, 4))
+    outlines(m.brick, [{ ring: outline, holes: shapes }], { depth: 0, place: place(0), flat: true })
+    open.forEach((h, i) => {
+      const q = shapes[i], n = q.length
+      // the opening's sides, in the wall's own shadow
+      for (let k = 0; k < n; k++) {
+        const [a, b] = [q[k], q[(k + 1) % n]], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+        const t = f.along, nu = (a[1] - b[1]) / l, nv = (b[0] - a[0]) / l
+        flat(m.shade, f.at(a[0], a[1], -THICK), f.at(b[0], b[1], -THICK), f.at(b[0], b[1]), f.at(a[0], a[1]), [t[0] * nu, t[1] * nu, nv])
+      }
+      if (h.w > 1.45) return
+      // a bluestone sill, and over a round head a ring of darker brick standing out
+      f.block(m.stone, { s0: h.c - h.w / 2 - 0.12, s1: h.c + h.w / 2 + 0.12, z0: h.z0 - 0.22, z1: h.z0 }, 0, 0.1, { ends: false, top: true, under: false })
+      if (!h.round) return
+      const r = h.w / 2, zc = h.z1 - r, ring = (k: number, rr: number) => { const a = Math.PI * k / 4; return f.at(h.c + rr * Math.cos(a), zc + rr * Math.sin(a), 0.08) }
+      for (let k = 0; k < 4; k++) flat(m.dark, ring(k, r + 0.03), ring(k, r + 0.36), ring(k + 1, r + 0.36), ring(k + 1, r + 0.03), f.n)
+    })
+    for (const [a, b, z0, z1] of piers) {
+      f.block(m.brick, { s0: a, s1: b, z0, z1 }, 0, 0.32, { ends: true, top: true, under: z0 > 0 })
+      for (const z of caps) if (z > z0 && z < z1 - 6) f.block(m.stone, { s0: a - 0.06, s1: b + 0.06, z0: z, z1: z + 0.75 }, 0, 0.42)
+    }
+    for (const [a, b, z0, z1, pale] of courses) {
+      if (river) for (const [p, q] of ([[a, Math.min(b, Y - 4.65)], [Math.max(a, Y + 4.65), b]] as XY[]).filter(([p, q]) => q > p)) f.block(pale ? m.stone : m.dark, { s0: p, s1: q, z0, z1 }, 0, 0.14, { ends: false, top: true, under: true })
+      else f.block(pale ? m.stone : m.dark, { s0: a, s1: b, z0, z1 }, 0, 0.14, { ends: false, top: true, under: true })
     }
   }
-}
-wall(X0, 'x', -1, Y0 + 1, Y1 - 1, WEST, [-6, 6]) // river front, minus the tower
-wall(X1, 'x', 1, Y0 + 1, Y1 - 1, EAST)
-wall(Y0, 'y', -1, X0 + 1, XM - 0.5, WEST)
-wall(Y0, 'y', -1, XM + 0.5, X1 - 1, EAST)
-wall(Y1, 'y', 1, X0 + 1, XM - 0.5, WEST)
-wall(Y1, 'y', 1, XM + 0.5, X1 - 1, EAST)
+  // Kent Avenue's bluestone caps turn its two corners
+  if (det) for (const s of [-1, 1]) box(m.stone, 21.34, X1 + 0.42, s > 0 ? Y : -Y - 0.42, s > 0 ? Y + 0.42 : -Y, 23, 23.75, { bottom: true })
+  // the walls' tops, and their inner faces round the open gap
+  const T = THICK, coping = det ? m.dark : m.brick
+  level(coping, X0, -Y, X0 + T, Y, WEST); level(coping, X1 - T, -Y, X1, Y, EAST)
+  for (const y of [-Y, Y - T]) { level(coping, X0 + T, y, XM, y + T, WEST); level(coping, XM, y, X1 - T, y + T, EAST) }
+  const inner = det ? FLOOR : 0, IN = det ? m.shade : m.brick
+  for (const s of [-1, 1]) {
+    const w = s < 0 ? [-Y, -Y + T] : [Y - T, Y]
+    flat(m.brick, [XM, w[0], EAST], [XM, w[1], EAST], [XM, w[1], WEST], [XM, w[0], WEST], [1, 0, 0])
+  }
+  const z0 = det ? inner : WEST - 1.2, z1 = det ? inner : EAST - 1.2
+  flat(IN, [X0 + T, -Y + T, z0], [X0 + T, Y - T, z0], [X0 + T, Y - T, WEST], [X0 + T, -Y + T, WEST], [1, 0, 0])
+  flat(IN, [X1 - T, -Y + T, z1], [X1 - T, Y - T, z1], [X1 - T, Y - T, EAST], [X1 - T, -Y + T, EAST], [-1, 0, 0])
+  for (const s of [-1, 1]) {
+    const y = s * (Y - T), n: V3 = [0, -s, 0]
+    flat(IN, [X0 + T, y, z0], [XM, y, z0], [XM, y, WEST], [X0 + T, y, WEST], n)
+    flat(IN, [XM, y, z1], [X1 - T, y, z1], [X1 - T, y, EAST], [XM, y, EAST], n)
+  }
+  // the gap's floor; from afar a shallow one just under the parapets
+  if (det) level(m.shade, X0 + T, -Y + T, X1 - T, Y - T, FLOOR)
+  else { level(m.brick, X0 + T, -Y + T, XM, Y - T, z0); level(m.brick, XM, -Y + T, X1 - T, Y - T, z1); flat(m.brick, [XM, -Y + T, z1], [XM, Y - T, z1], [XM, Y - T, z0], [XM, -Y + T, z0], [1, 0, 0]) }
 
-// ---- The glass building, rising out of the shell under a barrel vault.
-{
-  cbox(glass, rect(GX0, GX1, -GY, GY), GL0, GL1, { top: true })
-  // the vault: a true half-cylinder (semicircular section across x) running
-  // the glass building's full length, closed by flat semicircular glass ends
-  const cx = (GX0 + GX1) / 2, half = (GX1 - GX0) / 2, rise = APEX - GL1, N = 12
-  const yEnd = GY
-  const pt = (th: number, y: number): V3 => [cx + half * Math.cos(th), y, GL1 + rise * Math.sin(th)]
-  const nrm = (th: number): V3 => { const v: V3 = [Math.cos(th) / half, 0, Math.sin(th) / rise], l = Math.hypot(...v); return [v[0] / l, 0, v[2] / l] }
+  // ---- The glass building: offices behind the brick, and the vault.
+  const g = rect(GX0, -GY, GX1, GY), side = g.map((a, i) => new Face(a, g[(i + 1) % 4]))
+  const [gs, ge, gn, gw] = side, W2 = GX1 - GX0, L2 = 2 * GY
+  // office glass below the parapets, lit at night, kept low enough not to show over them; the vault's glass above stays dark
+  const lit = (f: Face, s0: number, s1: number, top: number) => {
+    if (det) f.glass(m.window, { s0, s1, z0: FLOOR, z1: top }, 0, Math.round((s1 - s0) / 1.64), Math.round((top - FLOOR) / 3.9))
+    f.panel(m.glass, { s0, s1, z0: det ? top : top - 1.7, z1: SPRING })
+  }
+  const mid = XM - GX0
+  lit(gw, 0, L2, 46); lit(ge, 0, L2, 32.4)
+  lit(gs, 0, mid, 43.6); lit(gs, mid, W2, 32.4); lit(gn, W2 - mid, W2, 43.6); lit(gn, 0, W2 - mid, 32.4)
+  const N = det ? 24 : 12
+  const arc = (k: number, r: number): [number, number] => [CX + r * Math.cos(Math.PI * k / N), SPRING + r * Math.sin(Math.PI * k / N)]
+  const out = (k: number): V3 => [Math.cos(Math.PI * k / N), 0, Math.sin(Math.PI * k / N)]
   for (let k = 0; k < N; k++) {
-    const t0 = (k / N) * Math.PI, t1 = ((k + 1) / N) * Math.PI
-    const a: V3 = pt(t0, -GY), b: V3 = pt(t1, -GY), c: V3 = pt(t1, GY), d: V3 = pt(t0, GY)
-    const na = nrm(t0), nb = nrm(t1)
-    // wound counter-clockwise from outside: the map culls back faces
-    glass.tri(a, c, b, undefined, undefined, undefined, [na, nb, nb])
-    glass.tri(a, d, c, undefined, undefined, undefined, [na, na, nb])
-    // flat ends: a fan from the springing line's midpoint
-    const m0: V3 = [cx, -GY, GL1], m1: V3 = [cx, GY, GL1]
-    glass.tri(m0, pt(t0, -GY), pt(t1, -GY))
-    glass.tri(m1, pt(t1, GY), pt(t0, GY))
+    const [ax, az] = arc(k, R), [bx, bz] = arc(k + 1, R)
+    shaded(m.glass, [[ax, -GY, az], [ax, GY, az], [bx, GY, bz], [bx, -GY, bz]], [out(k), out(k), out(k + 1), out(k + 1)])
   }
-  // steel ribs over the vault, every 6 m, standing a little proud
-  for (let y = -yEnd + 0.2; y <= yEnd - 0.19; y += (2 * yEnd - 0.4) / 10) {
+  for (const f of [gs, gn]) {
+    const half: Pt[] = Array.from({ length: N + 1 }, (_, k) => [R + R * Math.cos(Math.PI * k / N), SPRING + R * Math.sin(Math.PI * k / N)])
+    outlines(m.glass, [{ ring: half }], { depth: 0, place: (u, v, w) => f.at(u, v, w), flat: true })
+  }
+  // the pale steel ribs: 11 bays, from the parapets over the top
+  const rib = (p: Part, y: number, w: number, o: number, thick: boolean) => {
+    const [a, b] = [Math.max(-GY - 0.12, y - w / 2), Math.min(GY + 0.12, y + w / 2)]
+    for (const [x, s, foot] of [[GX0, -1, det ? 40 : WEST - 1.2], [GX1, 1, det ? 28 : EAST - 1.2]] as const) {
+      const xo = x + s * o
+      flat(p, [xo, a, foot], [xo, b, foot], [xo, b, SPRING], [xo, a, SPRING], [s, 0, 0])
+      if (thick) for (const [yy, n] of [[a, -1], [b, 1]]) flat(p, [x, yy, foot], [xo, yy, foot], [xo, yy, SPRING], [x, yy, SPRING], [0, n, 0])
+    }
     for (let k = 0; k < N; k++) {
-      const t0 = (k / N) * Math.PI, t1 = ((k + 1) / N) * Math.PI
-      const o = 0.12
-      const P = (t: number, yy: number): V3 => [cx + (half + o) * Math.cos(t), yy, GL1 + (rise + o) * Math.sin(t)]
-      steel.quad(P(t0, y - 0.18), P(t0, y + 0.18), P(t1, y + 0.18), P(t1, y - 0.18))
+      const [ax, az] = arc(k, R + o), [bx, bz] = arc(k + 1, R + o)
+      shaded(p, [[ax, a, az], [ax, b, az], [bx, b, bz], [bx, a, bz]], [out(k), out(k), out(k + 1), out(k + 1)])
+      if (!thick) continue
+      const [cx, cz] = arc(k, R), [dx, dz] = arc(k + 1, R)
+      for (const [yy, n] of [[a, -1], [b, 1]]) flat(p, [cx, yy, cz], [ax, yy, az], [bx, yy, bz], [dx, yy, dz], [0, n, 0])
     }
   }
-  // the glass's floor lines, pale mullions every two storeys
-  for (let z = GL0 + 4; z < GL1; z += 8) {
-    for (const [x, sgn] of [[GX0, -1], [GX1, 1]] as [number, number][]) {
-      const P = (y: number, zz: number): V3 => [x + sgn * 0.04, y, zz]
-      if (sgn < 0) steel.quad(P(GY, z), P(-GY, z), P(-GY, z + 0.35), P(GY, z + 0.35))
-      else steel.quad(P(-GY, z), P(GY, z), P(GY, z + 0.35), P(-GY, z + 0.35))
+  for (let i = 0; i <= 11; i++) rib(m.steel, -GY + L2 * i / 11, det ? 0.32 : 0.5, det ? 0.28 : 0.14, det)
+  // floor lines: the dark beam under the vault's top hall at 59.3, storeys below, two purlins above
+  const lines = det ? [66.9, 64.6, 62.2, 59.3, 55.2, 51.1, 47.2, 43.3, 39.4, 35.5] : [59.3, 51.1, 43.3]
+  const B = det ? m.bars : m.steel
+  for (const z of lines) {
+    const h = z === 59.3 ? 0.4 : det ? 0.14 : 0.3, w = z > SPRING ? Math.sqrt(R * R - (z - SPRING) ** 2) : R
+    for (const f of [gs, gn]) {
+      const a = z < 46 ? (f === gs ? mid : 0) : R - w, b = z < 46 ? (f === gs ? W2 : W2 - mid) : R + w
+      f.panel(B, { s0: a, s1: b, z0: z - h / 2, z1: z + h / 2 }, 0.06)
+    }
+    if (!det) continue
+    if (z <= SPRING) { ge.panel(B, { s0: 0, s1: L2, z0: z - 0.07, z1: z + 0.07 }, 0.06); if (z > 46) gw.panel(B, { s0: 0, s1: L2, z0: z - 0.07, z1: z + 0.07 }, 0.06); continue }
+    const t = Math.asin((z - SPRING) / R), d = h / 2 / R
+    for (const e of [t, Math.PI - t]) {
+      const p = (q: number, y: number): V3 => [CX + (R + 0.1) * Math.cos(q), y, SPRING + (R + 0.1) * Math.sin(q)]
+      flat(B, p(e - d, -GY), p(e + d, -GY), p(e + d, GY), p(e - d, GY), [Math.cos(e), 0, Math.sin(e)])
     }
   }
-}
-
-// ---- The tower on the river front and its chimney stack.
-cbox(brick, rect(-26.9, X0 + 0.1, -4.65, 4.6), 0, 54, { b: 0.3, top: roof })
-cbox(brick, rect(-27.3, X0 + 0.1, -5.05, 5.0), 52.6, 54, { b: 0.2, top: roof, bottom: true })
-{
-  // an oval stack, tapering, drawn as a squashed round shaft
-  const cx = -23.9, cy = 0, rx = 2.1, ry = 3.7, seg = 12
-  const ring = (z: number, k: number): XY[] => Array.from({ length: seg }, (_, i) => {
-    const t = (i / seg) * Math.PI * 2
-    return [cx + rx * k * Math.cos(t), cy + ry * k * Math.sin(t)] as XY
-  })
-  pslab(brick, ring(54, 1), 54, 56, 0, false)
-  // lofted taper from 56 to 77.6, then a capping band
-  const r0 = ring(56, 1), r1 = ring(77.6, 0.78)
-  for (let i = 0; i < seg; i++) {
-    const j = (i + 1) % seg
-    brick.quad([r0[i][0], r0[i][1], 56], [r0[j][0], r0[j][1], 56], [r1[j][0], r1[j][1], 77.6], [r1[i][0], r1[i][1], 77.6])
+  if (det) {
+    // glazing bars: 22 panes across each end, four to a bay along the sides
+    for (let i = 1; i < 22; i++) {
+      const s = W2 * i / 22, top = SPRING + Math.sqrt(R * R - (s - R) ** 2) - 0.02
+      for (const f of [gs, gn]) f.panel(m.bars, { s0: s - 0.05, s1: s + 0.05, z0: (f === gs ? s < mid : s > W2 - mid) ? 46.4 : 33, z1: top }, 0.07)
+    }
+    for (let i = 1; i < 44; i++) if (i % 4) {
+      const y = -GY + L2 * i / 44, a = y - 0.05, b = y + 0.05
+      flat(m.bars, [GX0 - 0.07, a, 46.4], [GX0 - 0.07, b, 46.4], [GX0 - 0.07, b, SPRING], [GX0 - 0.07, a, SPRING], [-1, 0, 0])
+      flat(m.bars, [GX1 + 0.07, a, 33], [GX1 + 0.07, b, 33], [GX1 + 0.07, b, SPRING], [GX1 + 0.07, a, SPRING], [1, 0, 0])
+      for (let k = 0; k < N; k++) { const [ax, az] = arc(k, R + 0.07), [bx, bz] = arc(k + 1, R + 0.07); shaded(m.bars, [[ax, a, az], [ax, b, az], [bx, b, bz], [bx, a, bz]], [out(k), out(k), out(k + 1), out(k + 1)]) }
+    }
   }
-  pslab(brick, ring(77.6, 0.86), 77.6, 78.5, 0.15, roof)
-}
 
-// ---- The DOMINO SUGAR sign on its steel frame, facing the river.
-// Letters traced from Kevin Payravi's 2023 close-ups: "Domino" in its
-// forward-leaning script, a big swash D (its top stroke curling in from the left)
-// and lowercase o-m-i-n-o standing on one baseline, the i dotted with a
-// star; "SUGAR" beneath in wide, lightly serifed capitals spread to the same
-// length. Letter units: the D is 1 tall.
-{
-  const D = new Pen()
-  // D: the swash top curling in from the left, the round bowl, the slanted stem
-  D.moveTo([0.03, 0.72]).cubicTo([-0.03, 0.88], [0.14, 0.98], [0.33, 0.95])
-    .cubicTo([0.86, 0.92], [0.96, 0.14], [0.36, 0.03]).lineTo([0.08, 0.03])
-  D.moveTo([0.21, 0.03]).lineTo([0.31, 0.93])
-  // o
-  D.circle([1.0, 0.27], 0.19, 0.26, 14)
-  // m: a stem and two arches
-  D.moveTo([1.3, 0.0]).lineTo([1.33, 0.52])
-  D.moveTo([1.33, 0.36]).cubicTo([1.38, 0.57], [1.63, 0.57], [1.63, 0.36]).lineTo([1.61, 0.0])
-  D.moveTo([1.63, 0.36]).cubicTo([1.68, 0.57], [1.93, 0.57], [1.93, 0.36]).lineTo([1.92, 0.0])
-  // i, with its star
-  D.moveTo([2.15, 0.0]).lineTo([2.18, 0.52])
-  for (const a of [0, Math.PI / 3, (2 * Math.PI) / 3]) {
-    const c: Pt = [2.21, 0.74], r = 0.11
-    D.moveTo([c[0] - r * Math.cos(a), c[1] - r * Math.sin(a)]).lineTo([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)])
+  // ---- The tower and its chimney.
+  const TOP = 56.1
+  box(m.brick, -26.9, X0, -4.65, 4.6, 0, 32.4, { top: det ? m.stone : m.steel, east: false })
+  if (det) {
+    // corner buttresses with a sunk face between them, and the heavy head
+    box(m.brick, -25.95, X0 + 0.5, -3.94, 3.94, 32.4, 51.4, { top: false })
+    for (const s of [-1, 1]) {
+      const [a, b] = s < 0 ? [-3.94, -2.7] : [2.7, 3.94]
+      box(m.brick, -26.35, -25.95, a, b, 32.4, 51.4, { top: false, east: false })
+      box(m.stone, -26.55, -25.95, a - (s < 0 ? 0.15 : 0), b + (s > 0 ? 0.15 : 0), 50.6, 51.7, { bottom: true, east: false })
+      box(m.stone, -26.95, -25.95, a - (s < 0 ? 0.3 : 0), b + (s > 0 ? 0.3 : 0), 31.6, 33.2, { east: false })
+    }
+    box(m.brick, -26.35, X0 + 0.5, -3.94, 3.94, 51.4, TOP - 1, { top: false, bottom: true })
+    box(m.brick, -26.6, X0 + 0.7, -4.2, 4.2, TOP - 1, TOP, { bottom: true, top: false })
+    const front = new Face([-25.95, 3.94], [-25.95, -3.94]), head = new Face([-26.35, 3.94], [-26.35, -3.94])
+    for (const [a, b, stone] of [[47.75, 48.05, true], [46.3, 47, false], [43.4, 43.8, false], [40.9, 41.3, false], [38.4, 38.9, false], [35.6, 36, false]] as const) front.block(stone ? m.stone : m.dark, { s0: 1.24, s1: 6.64, z0: a, z1: b }, 0, 0.14, { ends: false, top: true, under: true })
+    // the frieze of little gables under the head, as two courses
+    for (const z of [52.6, 54]) head.block(m.dark, { s0: 1.2, s1: 6.68, z0: z, z1: z + 0.5 }, 0, 0.12)
+    // the maroon panel in its low arch, and the white letters on it
+    const arch: Pt[] = [[-2.42, 48.1], [2.42, 48.1], ...Array.from({ length: 9 }, (_, i): Pt => { const u = 2.42 - 4.84 * i / 8; return [u, 51.1 - 0.85 * (u / 2.42) ** 2] })]
+    const at = (d: number) => (u: number, v: number, w: number): V3 => [-25.95 - d - w, -u, v]
+    outlines(m.panel, [{ ring: arch }], { depth: 0, place: at(0.05), flat: true })
+    outlines(m.white, TOWER_LETTERS, { depth: 0.1, place: at(0.05) })
+    for (let i = 2; i < arch.length - 1; i++) { const [a, b] = [arch[i], arch[i + 1]]; flat(m.dark, at(0.1)(a[0], a[1], 0), at(0.1)(b[0], b[1], 0), at(0.1)(b[0], b[1] + 0.35, 0), at(0.1)(a[0], a[1] + 0.35, 0), [-1, 0, 0]) }
+  } else {
+    box(m.brick, -26.35, X0 + 0.5, -3.94, 3.94, 32.4, TOP - 1, { top: false })
+    box(m.brick, -26.6, X0 + 0.7, -4.2, 4.2, TOP - 1, TOP, { bottom: true, top: false })
   }
-  // n
-  D.moveTo([2.42, 0.0]).lineTo([2.45, 0.52])
-  D.moveTo([2.45, 0.36]).cubicTo([2.5, 0.57], [2.76, 0.57], [2.76, 0.36]).lineTo([2.74, 0.0])
-  // o
-  D.circle([3.13, 0.27], 0.19, 0.26, 14)
-
-  const S = new Pen()
-  // S
-  S.moveTo([0.42, 0.47]).cubicTo([0.35, 0.57], [0.04, 0.58], [0.04, 0.42])
-    .cubicTo([0.04, 0.27], [0.43, 0.31], [0.43, 0.14]).cubicTo([0.43, -0.03], [0.1, -0.03], [0.02, 0.08])
-  // U, with serifs
-  const U = 0.7
-  S.moveTo([U, 0.55]).lineTo([U, 0.18]).cubicTo([U, -0.03], [U + 0.42, -0.03], [U + 0.42, 0.18]).lineTo([U + 0.42, 0.55])
-  S.moveTo([U - 0.07, 0.55]).lineTo([U + 0.07, 0.55]).moveTo([U + 0.35, 0.55]).lineTo([U + 0.49, 0.55])
-  // G
-  const G = 1.4
-  S.moveTo([G + 0.44, 0.45]).cubicTo([G + 0.36, 0.59], [G, 0.6], [G, 0.28]).cubicTo([G, -0.04], [G + 0.4, -0.04], [G + 0.46, 0.12])
-    .lineTo([G + 0.46, 0.26]).lineTo([G + 0.27, 0.26])
-  // A, with foot serifs
-  const A = 2.1
-  S.moveTo([A, 0.0]).lineTo([A + 0.24, 0.55]).lineTo([A + 0.48, 0.0])
-  S.moveTo([A + 0.11, 0.18]).lineTo([A + 0.37, 0.18])
-  S.moveTo([A - 0.07, 0.0]).lineTo([A + 0.07, 0.0]).moveTo([A + 0.41, 0.0]).lineTo([A + 0.55, 0.0])
-  // R
-  const R = 2.86
-  S.moveTo([R, 0.0]).lineTo([R, 0.55]).lineTo([R + 0.22, 0.55]).cubicTo([R + 0.47, 0.55], [R + 0.47, 0.28], [R + 0.22, 0.28]).lineTo([R, 0.28])
-  S.moveTo([R + 0.17, 0.28]).lineTo([R + 0.45, 0.0])
-  S.moveTo([R - 0.08, 0.0]).lineTo([R + 0.08, 0.0])
-
-  const XS = X0 + 2.0 // the letters' back, just inside the river wall
-  const K = 7.0 // metres per letter unit: the D 7 m tall, the words about 23.5 m long
-  const WORD = 3.35, yc = -18, yStart = yc + (WORD * K) / 2
-  const zs = WEST + 2.6, zd = zs + 0.6 * K + 0.6
-  // read from the river, looking east: u runs north to south (-y), w toward the river (-x)
-  // `slant` leans the script forward, as the real Domino does (about 9°)
-  // `climb` raises "Domino"'s baseline toward its end: the word rises to the
-  // right, about 0.33 per unit along (Jakub Hałun's frontal river photo),
-  // while SUGAR stays level beneath it, leaning slightly forward.
-  const CLIMB = 0.33
-  const place = (z0: number, slant = 0, climb = 0) => (u: number, v: number, w: number): V3 => [XS - w, yStart - (u + slant * v) * K, z0 + (v + climb * u) * K]
-  strokes(sign, D.paths, { width: 0.16, depth: 0.08, place: place(zd, 0.16, CLIMB), back: true })
-  strokes(sign, S.paths, { width: 0.13, depth: 0.08, place: place(zs, 0.12), back: true })
-  // the light steel frame behind: posts rising with the word, a level rail
-  // behind SUGAR and a sloping one behind Domino
-  const y0 = yStart - WORD * K, y1 = yStart
-  for (const f of [0.15, 0.5, 0.85]) { // three posts, as on the real frame
-    const y = y0 + (y1 - y0) * f, u = (yStart - y) / K
-    cbox(steel, rect(XS + 0.4, XS + 0.8, y - 0.2, y + 0.2), WEST, zd + (0.55 + CLIMB * u) * K, { top: true })
-  }
-  cbox(steel, rect(XS + 0.4, XS + 0.8, y0, y1), zs + 0.3 * K, zs + 0.3 * K + 0.3, { bottom: true })
   {
-    const zr = (y: number) => zd + (0.3 + CLIMB * (yStart - y) / K) * K
-    const xa = XS + 0.4, xb = XS + 0.8
-    const r = (x: number, y: number, dz: number): V3 => [x, y, zr(y) + dz]
-    steel.quad(r(xa, y1, 0), r(xa, y0, 0), r(xa, y0, 0.3), r(xa, y1, 0.3))
-    steel.quad(r(xb, y0, 0), r(xb, y1, 0), r(xb, y1, 0.3), r(xb, y0, 0.3))
-    steel.quad(r(xa, y1, 0.3), r(xa, y0, 0.3), r(xb, y0, 0.3), r(xb, y1, 0.3))
-    steel.quad(r(xa, y0, 0), r(xa, y1, 0), r(xb, y1, 0), r(xb, y0, 0))
+    // shoulders from the square head to the oval stack, then the stack: it narrows by a tenth, and flares at its lip
+    const n = det ? 10 : 6
+    const rings: [number, number][] = [[57.6, 1], [79.4, 0.9], [80.5, 0.965], [82.2, 0.965]]
+    for (let k = 0; k < rings.length - 1; k++) {
+      const [z0, a] = rings[k], [z1, b] = rings[k + 1], lo = oval(a, n), hi = oval(b, n)
+      for (let i = 0; i < lo.length; i++) {
+        const j = (i + 1) % lo.length, N3 = (v: XY): V3 => [v[0], v[1], 0]
+        shaded(m.brick, [[...lo[i].p, z0], [...lo[j].p, z0], [...hi[j].p, z1], [...hi[i].p, z1]], [N3(lo[i].n), N3(lo[j].n), N3(lo[j].n), N3(lo[i].n)])
+      }
+    }
+    const cap = oval(0.965, n)
+    ;(det ? m.dark : m.steel).cap(cap.map((q) => [...q.p, 82.2] as V3), true)
+    const foot = oval(1, n), square = foot.map(({ n: [a, b] }): XY => { const k = 1 / Math.max(Math.abs(a), Math.abs(b)); return [a * k > 0 ? Math.min(X0 + 0.7, -23.9 + a * k * 2.8) : -23.9 + a * k * 2.7, b * k * 4.2] })
+    foot.forEach((q, i) => {
+      const j = (i + 1) % foot.length, a = square[i], b = square[j]
+      m.brick.tri([...a, TOP], [...b, TOP], [...foot[j].p, 57.6]); m.brick.tri([...a, TOP], [...foot[j].p, 57.6], [...q.p, 57.6])
+      // the corner left over between two sides of the square head
+      if (Math.abs(a[0] - b[0]) > 0.01 && Math.abs(a[1] - b[1]) > 0.01) { const c: XY = Math.abs(a[0] + 23.9) > 2.6 ? [a[0], b[1]] : [b[0], a[1]]; m.brick.tri([...a, TOP], [...c, TOP], [...b, TOP]) }
+    })
+    // iron bands
+    if (det) for (const z of [58.4, 61, 63.7, 66.3, 69, 71.7, 74.4, 77.1]) {
+      const r = oval(1 - 0.1 * (z - 57.6) / 21.8, n)
+      r.forEach((q, i) => { const e = r[(i + 1) % r.length], o = 0.05, p = (s: typeof q, zz: number): V3 => [s.p[0] + s.n[0] * o, s.p[1] + s.n[1] * o, zz]; shaded(m.dark, [p(q, z), p(e, z), p(e, z + 0.22), p(q, z + 0.22)], [[...q.n, 0], [...e.n, 0], [...e.n, 0], [...q.n, 0]]) })
+    }
   }
+
+  // ---- The roof sign over the river wall.
+  {
+    const back = -21.1, at = (d: number) => (u: number, v: number, w: number): V3 => [back - d - w, -u, v]
+    const letters: Glyph[] = det ? LETTERS : LETTERS.map((l) => ({ ring: l.low, holes: l.lowHoles }))
+    outlines(m.yellow, letters, { depth: det ? 0.3 : 0, place: at(det ? 0 : 0.3), side: m.steel, flat: !det })
+    outlines(m.steel, letters, { depth: 0, place: (u, v, w) => [back + w, -u, v], flat: true })
+    if (det) {
+      // the light tubes: thin cream lines by day, and at night a wider white glow, drawn only then
+      const tubes = TUBES.map((t) => [...t, t[0]])
+      strokes(m.white, tubes, { width: 0.07, depth: 0.03, place: at(0.3), flat: true })
+      strokes(m.light, tubes, { width: 0.17, depth: 0.06, place: at(0.3), flat: true })
+    }
+    // from afar the whole letter lights
+    else outlines(m.light, letters, { depth: 0, place: at(0.36), flat: true })
+    // the star over the i: pale steel, and lit white with the letters
+    const star = new Pen(), sr = det ? 0.75 : 0.85
+    for (let k = 0; k < 4; k++) { const a = Math.PI * (k / 4 + 0.09), c = Math.cos(a) * sr, s = Math.sin(a) * sr; star.moveTo([STAR[0] - c, STAR[1] - s]).lineTo([STAR[0] + c, STAR[1] + s]) }
+    strokes(m.light, star.paths, { width: det ? 0.13 : 0.24, depth: 0.05, place: at(0.3), flat: true })
+    strokes(m.steel, star.paths, { width: det ? 0.17 : 0.24, depth: det ? 0.15 : 0, place: at(det ? 0.15 : 0.29), back: true, flat: !det })
+    // three posts and the rails behind the words
+    const fr = back + 0.35
+    for (const u of POSTS) box(m.steel, fr, fr + 0.4, -u - 0.2, -u + 0.2, det ? 44 : WEST - 1.2, climb(u) + 2.6)
+    const bar = (u0: number, u1: number, z0: number, z1: number, h: number) => {
+      const q = (x: number, u: number, z: number): V3 => [x, -u, z]
+      for (const [x, n] of [[fr - 0.14, -1], [fr, 1]]) flat(m.steel, q(x, u0, z0), q(x, u1, z1), q(x, u1, z1 + h), q(x, u0, z0 + h), [n, 0, 0])
+      for (const [e, n] of [[0, -1], [h, 1]]) flat(m.steel, q(fr - 0.14, u0, z0 + e), q(fr, u0, z0 + e), q(fr, u1, z1 + e), q(fr - 0.14, u1, z1 + e), [0, 0, n])
+    }
+    if (det) {
+      for (const d of [0.25, 1.75, 3.25]) bar(12.6, 31, climb(12.6) + d, climb(31) + d, 0.16)
+      for (const z of [50.1, 51.9]) bar(12, 30.8, z, z, 0.16)
+      for (const u of [24.35, 25.45]) box(m.steel, back - 0.05, back + 0.1, -u - 0.07, -u + 0.07, climb(u) + 3.3, 62.3)
+      // stays back to the vault
+      for (const u of POSTS) for (const [z, w] of [[climb(u), 53.5]]) {
+        const p = (y: number, e: number, t: number): V3 => [t ? CX - Math.sqrt(R * R - (w - SPRING) ** 2) : fr + 0.4, -u + y, (t ? w : z) + e]
+        for (const [y, n] of [[-0.1, -1], [0.1, 1]]) flat(m.bars, p(y, 0, 0), p(y, 0, 1), p(y, 0.25, 1), p(y, 0.25, 0), [0, n, 0])
+        flat(m.bars, p(-0.1, 0.25, 0), p(0.1, 0.25, 0), p(0.1, 0.25, 1), p(-0.1, 0.25, 1), up); flat(m.bars, p(-0.1, 0, 0), p(0.1, 0, 0), p(0.1, 0, 1), p(-0.1, 0, 1), [0, 0, -1])
+      }
+    }
+  }
+
+  // ---- The south balcony, and the canopy over the Kent Avenue doors.
+  if (det) {
+    box(m.bars, 9, 16.8, -Y - 2.2, -Y - 0.02, 21.35, 21.75, { bottom: true })
+    const rail = [new Face([9, -Y], [9, -Y - 2.2]), new Face([9, -Y - 2.2], [16.8, -Y - 2.2]), new Face([16.8, -Y - 2.2], [16.8, -Y])]
+    for (const f of rail) { f.panel(m.glass, { s0: 0, s1: f.length, z0: 21.75, z1: 22.95 }); new Face([f.at(f.length, 0)[0], f.at(f.length, 0)[1]], [f.a[0], f.a[1]]).panel(m.glass, { s0: 0, s1: f.length, z0: 21.75, z1: 22.95 }) }
+    for (const x of [10, 13]) box(m.bars, x, x + 0.25, -Y - 1.9, -Y - 0.02, 20.6, 21.35, { bottom: true, top: false })
+    const E = X1 + 2.7, c = 8.9
+    box(m.bars, X1 + 0.02, E, -c, c, 7.75, 8.1, { bottom: true })
+    for (let i = 0; i <= 12; i++) { const y = -c + 0.15 + (2 * c - 0.3) * i / 12; box(m.bars, X1 + 0.02, X1 + 1.6, y - 0.07, y + 0.07, 7.4, 7.75, { bottom: true, top: false }) }
+    // "THE REFINERY" along the canopy's edge: a heavy, tightly set sans
+    const A: Record<string, Pt[][]> = {
+      T: [[[0, 1], [0.6, 1]], [[0.3, 1], [0.3, 0]]], H: [[[0, 0], [0, 1]], [[0.55, 0], [0.55, 1]], [[0, 0.5], [0.55, 0.5]]], E: [[[0.48, 1], [0, 1], [0, 0], [0.48, 0]], [[0, 0.5], [0.42, 0.5]]],
+      R: [[[0, 0], [0, 1], [0.38, 1], [0.52, 0.88], [0.52, 0.6], [0.38, 0.46], [0, 0.46]], [[0.3, 0.46], [0.54, 0]]], F: [[[0.48, 1], [0, 1], [0, 0]], [[0, 0.5], [0.42, 0.5]]],
+      I: [[[0, 0], [0, 1]]], N: [[[0, 0], [0, 1], [0.55, 0], [0.55, 1]]], Y: [[[0, 1], [0.3, 0.45], [0.6, 1]], [[0.3, 0.45], [0.3, 0]]],
+    }
+    const word: Pt[][] = []
+    let u = 0
+    for (const ch of 'THE REFINERY') { if (ch === ' ') { u += 0.3; continue } for (const q of A[ch]) word.push(q.map(([a, b]) => [u + a, b])); u += Math.max(...A[ch].flat().map((q) => q[0])) + 0.27 }
+    const k = 2.9 / (u - 0.27)
+    strokes(m.white, word, { width: 0.2, depth: 0.08, back: true, place: (a, v, w) => [E - 0.12 + w, -1.85 + a * k, 8.16 + v * 0.42] })
+  }
+  return m
 }
 
-await saveModel('nyc-domino-refinery', 'The Refinery at Domino', [
-  { part: brick, material: finish('domino-brick', 0xbd8166) },
-  { part: glass, material: { ...PALETTE.glass, color: 0x93adbd } },
-  { part: win, material: PALETTE.window },
-  { part: roof, material: PALETTE.roof },
-  { part: sign, material: finish('neon-domino-yellow', 0xe9b93c) },
-  { part: steel, material: finish('domino-steel', 0xd9dcdc) },
-], { source: 'generators/nyc-domino-refinery.ts', bearing: 19.6, osm: 'way/633535211', height: 78.5 }, 6500)
+/** Uplights at the foot of the river and south walls (night photo kn): strongest low down, gone by the top. */
+const uplit = (p: V3, n: V3) => (n[0] < -0.4 || n[1] < -0.4) && p[0] < 23 ? Math.max(0, 0.5 - 0.42 * p[2] / 60) : 0
+
+if (import.meta.main) for (const det of [false, true]) {
+  const m = build(det)
+  const all: { part: Part; material: MaterialSpec }[] = [
+    { part: m.brick, material: { ...finish('domino-brick', 0xb5705a), floodlight: uplit } },
+    { part: m.dark, material: finish('domino-brick-dark', 0x95533f) },
+    { part: m.stone, material: finish('domino-bluestone', 0x92968e) },
+    { part: m.window, material: { ...PALETTE.window, color: 0x46606c, panes: det } },
+    { part: m.glass, material: { ...PALETTE.glass, color: 0x6499b4 } },
+    { part: m.bars, material: finish('domino-bars', 0x4a5a64) },
+    { part: m.steel, material: finish('domino-steel', 0xd3d3cd) },
+    { part: m.yellow, material: finish('domino-yellow', 0xeeb52f) },
+    { part: m.light, material: finish('lamp-domino', det ? 0xf3ead8 : 0xeeb52f) },
+    { part: m.panel, material: finish('domino-maroon', 0x6e3a37) },
+    { part: m.white, material: finish('domino-white', 0xf3ead8) },
+    { part: m.shade, material: finish('domino-brick-shade', 0x6d4b40) },
+  ]
+  const parts = all.filter((x) => x.part.triangles)
+  const triangles = parts.reduce((s, x) => s + x.part.triangles, 0)
+  const glb = writeGlb('The Refinery at Domino', parts, {
+    license: 'CC0-1.0', source: 'generators/nyc-domino-refinery.ts', bearing: 19.6, osm: 'way/633535211', height: 82.2,
+    frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
+  })
+  console.log(`nyc-domino-refinery${det ? '.detail' : ''}: ${triangles} triangles, ${glb.length} bytes; ${parts.map((x) => `${x.material.name} ${x.part.triangles}`).join(', ')}`)
+  if (triangles > (det ? 40000 : 5000) || glb.length > (det ? 1_500_000 : 250_000) || parts.length > materialLimit(parts.map((x) => x.material.name), det)) throw new Error('budget exceeded')
+  await Bun.write(new URL(`../models/nyc-domino-refinery${det ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
+}

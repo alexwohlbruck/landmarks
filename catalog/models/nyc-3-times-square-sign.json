@@ -10,6 +10,7 @@
     "times-square"
   ],
   "reviewStatus": "unreviewed",
+  "description": "The signs of 3 Times Square, the former Reuters building, as in May 2026: the blade and the folded screen at 43rd Street, the building's name up its steel pier, and the screens and Chase's letters on the drum at 42nd Street. Signage only; the building stays the map's extrusion.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -23,6 +24,24 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "FXCollaborative (then Fox & Fowle)",
+      "kind": "organization",
+      "role": "architect of the building (2001)",
+      "url": "https://en.wikipedia.org/wiki/FXCollaborative"
+    },
+    {
+      "name": "Edwin Schlossberg",
+      "kind": "person",
+      "role": "designer (ESI Design) of the building's original signs (2001), since renewed",
+      "url": "https://en.wikipedia.org/wiki/Edwin_Schlossberg"
     }
   ],
   "references": [
@@ -39,24 +58,38 @@
       "license": "CC BY 4.0"
     },
     {
-      "title": "Times Sq Sep 2021 65.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_65.jpg",
+      "title": "3 Times Square (55283615431).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:3_Times_Square_(55283615431).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Times Sq Sep 2021 85.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_85.jpg",
       "author": "Epicgenius",
       "license": "CC BY-SA 4.0"
     },
     {
-      "title": "Times Sq Sep 2021 91.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_91.jpg",
+      "title": "Times Sq Sep 2021 160.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_160.jpg",
       "author": "Epicgenius",
       "license": "CC BY-SA 4.0"
     },
     {
-      "title": "Reuters, 3 Times Square.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:Reuters,_3_Times_Square.jpg",
-      "author": "Eden, Janine and Jim",
-      "license": "CC BY 2.0"
+      "title": "Times Sq Sep 2021 166.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_166.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "3 Times Square (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/3_Times_Square",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-3-times-square-sign.glb",
+  "detail": "models/nyc-3-times-square-sign.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-3-times-square-sign.ts"
 }

@@ -24,6 +24,24 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Choi Ropiha",
+      "kind": "organization",
+      "role": "architect of the winning competition design for the booth and steps (1999)",
+      "url": "https://www.chrofi.com/projects/tkts"
+    },
+    {
+      "name": "Perkins Eastman",
+      "kind": "organization",
+      "role": "architect of the booth and steps (2008)",
+      "url": "https://www.perkinseastman.com/projects/tkts-booth-and-the-redevelopment-of-father-duffy-square/"
     }
   ],
   "references": [
@@ -68,8 +86,61 @@
       "url": "https://commons.wikimedia.org/wiki/File:TKTS_Times_Square.JPG",
       "author": "Hisland7",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Times Square New York (11600389534).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Square_New_York_(11600389534).jpg",
+      "author": "Mack Male",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Times Square New York (11600844266).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Square_New_York_(11600844266).jpg",
+      "author": "Mack Male",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tickets, tickets, tickets (5948993972).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tickets,_tickets,_tickets_(5948993972).jpg",
+      "author": "Missi",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Half Price TIckets (29529570295).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Half_Price_TIckets_(29529570295).jpg",
+      "author": "Paul Sableman",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Times Sq Apr 2017 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Apr_2017_02.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wet Night in Times Square (pano).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wet_Night_in_Times_Square_(pano).jpg",
+      "author": "Eric Kilby",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "2009 New York City Times Square 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2009_New_York_City_Times_Square_01.jpg",
+      "author": "Nicholas Hartmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TKTS Booth and the Redevelopment of Father Duffy Square (Perkins Eastman)",
+      "url": "https://www.perkinseastman.com/projects/tkts-booth-and-the-redevelopment-of-father-duffy-square/"
+    },
+    {
+      "title": "TKTS (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/TKTS",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-tkts-red-steps.glb",
-  "source": "generators/nyc-tkts-red-steps.ts"
+  "source": "generators/nyc-tkts-red-steps.ts",
+  "detail": "models/nyc-tkts-red-steps.detail.glb",
+  "detailZoom": 17
 }

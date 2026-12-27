@@ -27,6 +27,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Rapp and Rapp",
+      "kind": "organization",
+      "role": "architects of the building (1926-27)",
+      "url": "https://en.wikipedia.org/wiki/Rapp_and_Rapp"
     }
   ],
   "references": [
@@ -95,6 +107,38 @@
       "url": "https://commons.wikimedia.org/wiki/File:Times_Square_Night,_Hard_Rock_Caf%C3%A9.jpg",
       "author": "Francesca.hyanna19",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1501 Broadway (55284019580).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:1501_Broadway_(55284019580).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "NASA Artemis II Crew Visits Times Square Skywalk (NHQ202604300013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NASA_Artemis_II_Crew_Visits_Times_Square_Skywalk_(NHQ202604300013).jpg",
+      "author": "NASA Headquarters",
+      "license": "Public domain"
+    },
+    {
+      "title": "One Astor Plaza (55283615616).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Astor_Plaza_(55283615616).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Paramount Skydance One Astor Plaza.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paramount_Skydance_One_Astor_Plaza.jpg",
+      "author": "Nielsoncaetanosalmeron",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "1501 Broadway (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/1501_Broadway",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
-  ]
+  ],
+  "detail": "models/nyc-paramount-building.detail.glb",
+  "detailZoom": 16
 }

@@ -19,8 +19,102 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Emery Roth & Sons",
+      "kind": "organization",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Emery_Roth"
+    },
+    {
+      "name": "Walter Gropius",
+      "kind": "person",
+      "role": "design architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Walter_Gropius"
+    },
+    {
+      "name": "Pietro Belluschi",
+      "kind": "person",
+      "role": "design architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Pietro_Belluschi"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Met Life Building 2025 006.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Met_Life_Building_2025_006.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Met Life Building July 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Met_Life_Building_July_2024.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "MGR7592 (54024812526).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MGR7592_(54024812526).jpg",
+      "author": "Bundesministerium für europäische und internationale Angelegenheiten",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "MetLife building rooftop view from The SUMMIT at One Vanderbilt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MetLife_building_rooftop_view_from_The_SUMMIT_at_One_Vanderbilt.jpg",
+      "author": "Rolf obermaier",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "United Nations Headquarters viewed from LIC Riverwalk.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:United_Nations_Headquarters_viewed_from_LIC_Riverwalk.jpg",
+      "author": "Nanagrams",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Helmsley Building in red, white, and blue.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Helmsley_Building_in_red,_white,_and_blue.jpg",
+      "author": "Jdforrester",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "07a.MetLife.NYC.28June2019 (48192522351).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:07a.MetLife.NYC.28June2019_(48192522351).jpg",
+      "author": "Elvert Barnes",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Chrysler Building Metlife Building Sunrise From One Vanderbilt's Summit (52299082053).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Chrysler_Building_Metlife_Building_Sunrise_From_One_Vanderbilt's_Summit_(52299082053).jpg",
+      "author": "Anthony Quintano",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "MetLife Building September 2024 002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MetLife_Building_September_2024_002.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Met Life Building 2025 003.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Met_Life_Building_2025_003.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "MetLife Building (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/MetLife_Building",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "detail": "models/nyc-metlife-building.detail.glb",
+  "detailZoom": 16
 }
