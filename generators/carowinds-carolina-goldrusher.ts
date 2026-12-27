@@ -338,7 +338,8 @@ function trench(P: Parts, fine: boolean) {
   for (const l of [-1.45, 2.5]) fence(P.plank, fr, l, (s) => Math.max(DATUM, lerp(FLOOR, s) - 0.6), (s) => lerp(RIM, s) + 0.12, 0.2)
   const w = fine ? 0.27 : 0.42
   for (let s = 265; s < 354; s += fine ? 1.5 : 4.5) {
-    const f = F[near(s)], z = lerp(TIMBERS, s) - DATUM - w / 2, end = (l: number): V3 => { const c = by(f, l, 0); return [c[0], c[1], z] }, rim = lerp(RIM, s) - DATUM
+    // Where the track climbs out, the close-up model's timbers keep 1.9 m over the rails for the engine's chimney.
+    const f = F[near(s)], z = Math.max(lerp(TIMBERS, s) - DATUM - w / 2, fine && s > 344 ? f.p[2] + 1.9 + w / 2 : 0), end = (l: number): V3 => { const c = by(f, l, 0); return [c[0], c[1], z] }, rim = lerp(RIM, s) - DATUM
     beam(P.timber, end(3.1), end(-2.05), Z, w, w, true)
     // Where the timbers stand clear of the ground they are on posts.
     if (fine && z - rim > 0.35) for (const l of [2.75, -1.7]) { const c = end(l); beam(P.timber, [c[0], c[1], rim - 0.4], c, across(f), w) }
@@ -401,20 +402,22 @@ function tunnel(P: Parts, fine: boolean, below: boolean) {
   const f0 = F[near(626.3)], c = (l: number, z: number): V3 => { const q = by(f0, l, 0); return [q[0], q[1], z - DATUM] }, b = fine ? 0.34 : 0.45
   for (const l of [1.8, -1.8]) beam(P.timber, c(l, 193.4), c(l, 197.5), across(f0), b)
   beam(P.timber, c(2.2, 197.45), c(-2.2, 197.45), Z, b, b, true)
-  const back = F[near(below ? 640.5 : 628.8)], q = (l: number, z: number): V3 => { const v = by(back, l, 0); return [v[0], v[1], z - DATUM] }
-  const [z0, z1] = below ? [191.4, 195.2] : [194.4, pz(628.8) - 0.2]
+  // The dark end stands where the train is already under the ground, and only over the ground; the below model's tunnel runs on.
+  if (below) return
+  const sb = fine ? 634 : 628.8, back = F[near(sb)], q = (l: number, z: number): V3 => { const v = by(back, l, 0); return [v[0], v[1], z - DATUM] }
+  const [z0, z1] = [fine ? 194.8 : 194.4, pz(sb) - 0.2]
   poly(P.plank, [q(1.8, z0), q(-1.8, z0), q(-1.8, z1), q(1.8, z1)], mul(heading(back), -1))
 }
 /** The cutting in front of the portal: metres along the track and to the left, corner by corner. */
 const PIT: P2[] = [[622.6, 1.9], [622.6, -1.9], [626, -1.9], [629.5, -1.9], [629.5, 1.9], [626, 1.9]]
 function pit(P: Parts) {
-  const bed: Fn = (s) => (s < 626.5 ? 193.7 : F[near(s)].p[2] + DATUM - 0.8), fr = thin(622.6, 641, 2.5, 0.2)
-  strip(P.timber, fr, k(1.9), k(-1.9), bed, 0.1, true)
+  const bed: Fn = (s) => (s < 626.5 ? 193.7 : F[near(s)].p[2] + DATUM - 0.8), fr = thin(622.6, 657, 2.5, 0.2)
+  strip(P.timber, thin(622.6, 662, 2.5, 0.2), k(1.9), k(-1.9), bed, 0.1, true)
   for (const l of [1.95, -1.95]) fence(P.plank, fr, l, (s) => bed(s) - 0.1, (s) => (s < 626.5 ? lerp(GROUND, s) + 0.05 : Math.max(lerp(GROUND, s), 195)), 0.1)
   // The end the track comes in over, and the dark lid of the tunnel.
   const a = F[near(622.6)], q = (l: number, z: number): V3 => { const v = by(a, l, 0); return [v[0], v[1], z - DATUM] }
   poly(P.plank, [q(1.9, 193.6), q(-1.9, 193.6), q(-1.9, 194.85), q(1.9, 194.85)], heading(a))
-  strip(P.plank, thin(629, 641, 3, 0.2), k(1.9), k(-1.9), (s) => Math.min(195.2, F[near(s)].p[2] + DATUM + 2.6), 0.1, true)
+  strip(P.plank, thin(632.5, 657, 3, 0.2), k(1.9), k(-1.9), (s) => Math.min(195.2, F[near(s)].p[2] + DATUM + 2.6), 0.1, true)
 }
 
 // ------------------------------------------------------------- station -----
