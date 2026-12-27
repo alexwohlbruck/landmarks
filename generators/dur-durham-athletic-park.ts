@@ -65,7 +65,7 @@
  *   fence, the freestanding name board on the street corner.
  */
 import { Part, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { FLOODLIGHT, finish, PALETTE } from './palette'
 import { box, prism, quad, triangulate, type XY } from './dc-nationals-park'
 import { endWall, mast, mix, panel, panels, railing, rake, subdivide, wall, writeLod, type Pair } from './clt-stadium-kit'
 import { Pen, strokes, type Pt } from './lettering'
@@ -180,7 +180,7 @@ export function bullsLogo(ink: LogoInk, place: Place, size: number, full: boolea
 }
 
 async function build(D: boolean) {
-  const maroon = new Part(), blue = new Part(), pale = new Part(), roof = pale, ochre = new Part(), shingle = new Part(), win = new Part()
+  const maroon = new Part(), blue = new Part(), pale = new Part(), roof = pale, ochre = new Part(), shingle = new Part(), win = new Part(), lamps = new Part()
   const beam = (p: Part, a: V3, b: V3, w: number) => {
     const d: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d), u: V3 = [d[0] / L, d[1] / L, d[2] / L], g = Math.hypot(u[0], u[1])
     const s: V3 = g > 0.01 ? [-u[1] / g, u[0] / g, 0] : [1, 0, 0], v: V3 = [u[1] * s[2] - u[2] * s[1], u[2] * s[0] - u[0] * s[2], u[0] * s[1] - u[1] * s[0]]
@@ -315,7 +315,7 @@ async function build(D: boolean) {
   panel(win, [-35.9, -28.6], [-44.2, -27.9], 1.6, 6.6, Z(0.9), Z(2.1), 0.05)
 
   // ---- the floodlight mast behind the first-base wing, the only one by the stand in the aerial
-  mast(shingle, win, [-9.3, -22.3], [5, 40], 0, h(24.5), D, 3.6)
+  mast(shingle, lamps, [-9.3, -22.3], [5, 40], 0, h(24.5), D, 3.6)
 
   const litLogo = (p: V3) => (Math.hypot(p[0] - TC[0], p[1] - TC[1]) < TR + 0.3 && p[2] > Z(3.1) && p[2] < Z(5.1) ? 0.35 : 0)
   await writeLod('dur-durham-athletic-park', 'Durham Athletic Park', [
@@ -325,6 +325,7 @@ async function build(D: boolean) {
     { part: ochre, material: { ...finish('dap-ochre', 0xd39a55), floodlight: litLogo } },
     { part: shingle, material: { ...finish('dap-shingle', 0x74523f), floodlight: litLogo } },
     { part: win, material: PALETTE.window },
+    { part: lamps, material: FLOODLIGHT },
   ], { bearing: 0, osm: 'way/77217039', height: 25 }, D)
 }
 if (import.meta.main) { await build(false); await build(true) }

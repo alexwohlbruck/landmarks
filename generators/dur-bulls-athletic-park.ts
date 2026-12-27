@@ -85,7 +85,7 @@
  *   Corner Store sign, the backstop net.
  */
 import { Part, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { FLOODLIGHT, finish, PALETTE } from './palette'
 import { box, prism, quad, triangulate, type XY } from './dc-nationals-park'
 import { bullsLogo, ribbon, word, type Face } from './dur-durham-athletic-park'
 import type { Pt } from './lettering'
@@ -168,7 +168,7 @@ function simplify(P: XY[], tol: number): XY[] {
 }
 
 async function build(D: boolean) {
-  const brick = new Part(), green = new Part(), tan = new Part(), navy = new Part(), sky = new Part(), bull = brick, win = new Part()
+  const brick = new Part(), green = new Part(), tan = new Part(), navy = new Part(), sky = new Part(), bull = brick, win = new Part(), lamps = new Part()
 
   /** A square-section member. */
   const beam = (p: Part, a: V3, b: V3, w: number) => {
@@ -464,7 +464,7 @@ async function build(D: boolean) {
 
   // ---- floodlight masts
   const c: XY = [-20, 40]
-  for (const [p, z0, z1, w] of [[[-100, 54.2], 0, h(56), 5], [[-62.8, -33.9], 0, h(56), 5], [[-71.4, 103.4], 0, h(39), 5], [[-21, -46.6], 0, h(39), 5], [mon(ML - 1, 3), MZ - 0.6, h(35), 5]] as [XY, number, number, number][]) mast(tan, win, p, c, z0, z1, D, w)
+  for (const [p, z0, z1, w] of [[[-100, 54.2], 0, h(56), 5], [[-62.8, -33.9], 0, h(56), 5], [[-71.4, 103.4], 0, h(39), 5], [[-21, -46.6], 0, h(39), 5], [mon(ML - 1, 3), MZ - 0.6, h(35), 5]] as [XY, number, number, number][]) mast(tan, lamps, p, c, z0, z1, D, w)
 
   // At night floods light the drum round its name, and the whole of the bull sign.
   const onSign = (p: V3) => p[2] > MZ + 1 && Math.abs((p[0] - sc[0]) * ME[0] + (p[1] - sc[1]) * ME[1]) < 6 && Math.abs((p[0] - sc[0]) * MN[0] + (p[1] - sc[1]) * MN[1]) < 0.8
@@ -477,6 +477,7 @@ async function build(D: boolean) {
     { part: navy, material: finish('dbap-navy', 0x46506f) },
     { part: sky, material: { ...finish('dbap-sky', 0x86c1e8), floodlight: litName } },
     { part: win, material: PALETTE.window },
+    { part: lamps, material: FLOODLIGHT },
   ], { bearing: 0, osm: 'way/27473106', height: 60 }, D)
 }
 if (import.meta.main) { await build(false); await build(true) }
