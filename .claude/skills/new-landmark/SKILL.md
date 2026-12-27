@@ -36,6 +36,10 @@ front. Work the rest out yourself:
   roles. Every AI credit requires a separate `model` field naming the actual
   LLM. Never guess a username. Preserve existing credit when updating a
   model.
+- **Artists and architects.** If the model depicts someone's art or
+  architecture, credit them too, with a `role` that says what they made and a
+  checked link to their website or biography page (see `credits` in
+  `docs/reference.md`).
 - **Place.** Reuse an explicit `catalog/places/` ID or add a durable record for
   the city, town, site, or remote region; include its parents when needed.
 
