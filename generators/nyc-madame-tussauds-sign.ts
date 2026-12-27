@@ -66,7 +66,8 @@
  *   https://commons.wikimedia.org/wiki/File:0480New_York_City_Madame_Tussauds.JPG
  * - n04 "42nd Street in New York.jpg", Robert Parma, CC BY-SA 3.0 (2004).
  *   https://commons.wikimedia.org/wiki/File:42nd_Street_in_New_York.jpg
- * - n20 "42nd Street on a Saturday Night during COVID-19.jpg" (2020).
+ * - n20 "42nd Street on a Saturday Night during COVID-19.jpg", Vladislav
+ *   Grubman, CC BY-SA 4.0 (March 2020).
  *   https://commons.wikimedia.org/wiki/File:42nd_Street_on_a_Saturday_Night_during_COVID-19.jpg
  *
  * Doubts: nothing open is newer than March 2023. The wall round the doors
