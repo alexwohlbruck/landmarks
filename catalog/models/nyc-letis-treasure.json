@@ -10,7 +10,7 @@
     "coney-island"
   ],
   "reviewStatus": "unreviewed",
-  "description": "Leti's Treasure, the 12 m log flume in Luna Park (built as the Super Flume, opened 2023), with its station and boardwalk gate.",
+  "description": "Leti's Treasure, the 12 m log flume in Luna Park, built together with Tony's Express: two lifts, two drops, a white crest tower, and the two rides' lettered boardwalk gate.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -24,6 +24,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Zamperla",
+      "kind": "organization",
+      "role": "manufacturer of the log flume",
+      "url": "https://en.wikipedia.org/wiki/Zamperla"
     }
   ],
   "references": [
@@ -62,8 +74,62 @@
       "url": "https://www.flickr.com/photos/32916425@N04/53159273620",
       "author": "Roller Coaster Philosophy",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Coney Island Brooklyn March 2025 016",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_March_2025_016.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn June 2025 024",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_June_2025_024.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn June 2025 025",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_June_2025_025.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn July 2025 017",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_July_2025_017.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn July 2025 018",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_July_2025_018.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Coney Island Brooklyn July 2025 023",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_July_2025_023.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "New York State orthoimagery, New York City (2022 and 2024)",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms",
+      "author": "New York State ITS Geospatial Services"
+    },
+    {
+      "title": "Luna Park (Coney Island, 2010) (height, name)",
+      "url": "https://en.wikipedia.org/wiki/Luna_Park_(Coney_Island,_2010)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leti's Treasure (maker, height and length)",
+      "url": "https://coasterpedia.net/wiki/Leti's_Treasure",
+      "author": "Coasterpedia contributors"
     }
   ],
   "file": "models/nyc-letis-treasure.glb",
-  "source": "generators/nyc-letis-treasure.ts"
+  "source": "generators/nyc-letis-treasure.ts",
+  "detail": "models/nyc-letis-treasure.detail.glb",
+  "detailZoom": 16
 }
