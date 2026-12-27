@@ -49,11 +49,20 @@
  *   035" *, "032" *, "031", "033", "041", Kidfly182, Wikimedia Commons, CC BY 4.0
  * - "Luna Park" (flickr 53159273620, 2023) *, Roller Coaster Philosophy, CC BY 2.0
  *
- * Left out: the train, the fences and lamp posts, the flume, the open deck north
+ * The close-up model moves (STYLE.md, "Animation"): one train of six cars runs the
+ * measured track in a loop, empty. The energy check gives its speed; station,
+ * lift and brakes are paced by estimate. Frame 0 stands in the station. Photo
+ * 53159273620 shows the train there behind the fence: low red cars edged in gold,
+ * about 11 m of them. The seats (two rows of two a car), the number of cars and
+ * the plain rounded nose are guesses; the open tubs follow the maker's "Legoland
+ * Dubai - 41589159212.jpg".
+ *
+ * Left out: the fences and lamp posts, the flume, the open deck north
  * of the roof. `pipe`, `report` and `Ride` are shared with nyc-sea-serpent.ts.
  */
+import { train, type CarParts } from './coaster-train'
 import { add, catwalk, clearOf, dot, mul, poly, reach, ribbon, slab, tube, unit, type P2 } from './heidepark-krake'
-import { hang, off, raise, save, sections, type Hang } from './nyc-soarin-eagle'
+import { hang, loft, off, raise, save, sections, type Hang } from './nyc-soarin-eagle'
 import { Part, cross, sub, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
@@ -298,13 +307,37 @@ function station(P: Parts, F: Hang[], fine: boolean) {
 }
 
 const COLOURS = { green: finish('tony-green', 0x327a75), teal: finish('tony-teal', 0x2c6470), blue: finish('tony-blue', 0x3d68b0), roof: finish('tony-teal-roof', 0x63b9ac), white: PALETTE.trim, gold: finish('neon-tony-bulbs', 0xd8b25c), maroon: finish('tony-maroon', 0x7d4247), footing: finish('concrete', 0xc9c5bb) }
+const RED = finish('tony-red', 0xc23a34), GILT = finish('tony-gilt', 0xd9a441), BLACK = finish('tony-black', 0x33363b)
+/** A car: an open red tub edged in gold, two benches; `lead` adds the rounded nose. x forward, y left, z up from the rails. */
+function car(lead = false): CarParts {
+  const red = new Part(), gilt = new Part(), black = new Part()
+  for (const x of [0.55, -0.55]) for (const s of [1, -1]) slab(black, [x, s * 0.49, 0.08], [0.24, 0, 0], [0, 0.08, 0], [0, 0, 0.16], 'D')
+  slab(black, [0, 0, 0.27], [0.86, 0, 0], [0, 0.4, 0], [0, 0, 0.07], 'D')
+  slab(red, [0, 0, 0.4], [0.86, 0, 0], [0, 0.6, 0], [0, 0, 0.07])
+  for (const s of [1, -1]) {
+    slab(red, [0, s * 0.57, 0.68], [0.86, 0, 0], [0, 0.04, 0], [0, 0, 0.22], 'dD')
+    slab(gilt, [0, s * 0.575, 0.93], [0.88, 0, 0], [0, 0.055, 0], [0, 0, 0.035]); slab(gilt, [0, s * 0.605, 0.42], [0.86, 0, 0], [0, 0.02, 0], [0, 0, 0.035], s > 0 ? 'b' : 'B')
+    for (const x of [0.82, -0.82]) slab(gilt, [x, s * 0.61, 0.68], [0.045, 0, 0], [0, 0.02, 0], [0, 0, 0.23], s > 0 ? 'bdD' : 'BdD')
+  }
+  slab(red, [0.83, 0, 0.7], [0.03, 0, 0], [0, 0.55, 0], [0, 0, 0.26], 'd')
+  for (const x of [0.42, -0.42]) {
+    slab(black, [x - 0.05, 0, 0.56], [0.22, 0, 0], [0, 0.52, 0], [0, 0, 0.09], 'd'); slab(red, [x - 0.32, 0, 0.9], [0.06, 0, 0], [0, 0.52, 0], [-0.03, 0, 0.36], 'd')
+    tube(black, [[x + 0.22, 0.45, 0.6], [x + 0.14, 0.4, 0.98], [x + 0.14, -0.4, 0.98], [x + 0.22, -0.45, 0.6]], [0.03, 0.03, 0.03, 0.03], 3)
+  }
+  if (lead) {
+    const ring = (x: number, w: number, z0: number, z1: number): V3[] => [[x, w, z0], [x, w, (z0 + z1) / 2 + 0.08], [x, w * 0.6, z1], [x, -w * 0.6, z1], [x, -w, (z0 + z1) / 2 + 0.08], [x, -w, z0]]
+    loft(red, [ring(0.86, 0.61, 0.33, 1), ring(1.12, 0.52, 0.34, 0.92), ring(1.32, 0.3, 0.4, 0.74)]); slab(gilt, [0.88, 0, 0.98], [0.04, 0, 0], [0, 0.42, 0], [0, 0, 0.05])
+  } else slab(black, [1.0, 0, 0.27], [0.15, 0, 0], [0, 0.07, 0], [0, 0, 0.05], 'aA')
+  return [{ part: red, material: RED }, { part: gilt, material: GILT }, { part: black, material: BLACK }]
+}
 async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
   track(P, F, fine); supports(P, F, fine); tower(P, fine); lift(P, F, fine); house(P); station(P, F, fine)
   const parts = (Object.keys(COLOURS) as (keyof Parts)[]).filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: COLOURS[k] }))
   raise(parts.map((q) => q.part), LOW)
   for (const { part: p } of parts) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i])
-  await save("Tony's Express", file, parts, tris, bytes, { height: 25 + LOW, trackLength: 400 })
+  const one = car(), run = fine ? train(F, [car(true), one, one, one, one, one], { start: 19, lift: sOf(11.7), crest: 72, brake: sOf(BRAKE), creep: 2.5, chain: 2, losses: [LOST, 0], dwell: 10 }, { pitch: 1.9, base: 1.1, off: 0.05, twist: 1.5, raise: LOW }) : undefined
+  await save("Tony's Express", file, parts, tris, bytes, { height: 25 + LOW, trackLength: 400 }, run)
 }
 if (import.meta.main) {
   const F = hang(KEYS, { slow: [[sOf(BRAKE), sOf(CREST)]], ease: 0.8, most: 50, lost: LOST })

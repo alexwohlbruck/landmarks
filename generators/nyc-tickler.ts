@@ -42,13 +42,21 @@
  * - "Tickler (Coney Island, New York) 001" *, Leonard J. DeFrancisci, CC BY-SA 3.0
  * - "Coney Island Brooklyn Jul 2019 97" *, Epicgenius, CC BY-SA 4.0
  *
- * Left out: the cars, fences, ladders, flags, and the ropes course of 2024 beside it.
+ * The close-up model moves (STYLE.md, "Animation"): one car for four, back to
+ * back, runs the measured track in a loop, empty; the real one also spins, which
+ * is left out. The energy check gives its speed; station, lift and the block
+ * brakes on the portal are paced by estimate. Frame 0 stands in the station. The
+ * car is from "The Tickler Luna Park Coney Island" and "... 2" (the red one; there
+ * are yellow ones too), its sizes and seats estimated.
+ *
+ * Left out: fences, ladders, flags, and the ropes course of 2024 beside it.
  */
-import { add, mul, poly, slab, type P2 } from './heidepark-krake'
+import { train, type CarParts } from './coaster-train'
+import { add, mul, poly, slab, tube, type P2 } from './heidepark-krake'
 import type { Pt } from './lettering'
 import { Part, type V3 } from './mesh'
 import { alongKeys, band, board, box, Frame, handrail, hoop, hut, ladder, oval, rod, shape, spot, write } from './nyc-luna-plan'
-import { hang, off, raise, save, sections, type Hang } from './nyc-soarin-eagle'
+import { hang, loft, off, raise, save, sections, type Hang } from './nyc-soarin-eagle'
 import { report, type Ride } from './nyc-tonys-express'
 import { FLOODLIGHT, finish } from './palette'
 
@@ -203,6 +211,31 @@ const COLOURS = {
   skin: finish('neon-tickler-skin', 0xf0cdb4), hair: finish('tickler-black', 0x2c2628), purple: finish('neon-tickler-purple', 0x8a62ae), white: finish('neon-tickler-white', 0xf5f2ea), glass: finish('tickler-sheet', 0xc6cbc6),
   lamp: FLOODLIGHT, bulb: finish('lamp-tickler', 0xffe2a8),
 }
+/** The car: a round tub on a low truck, padded round its rim, with the ride's face on it. x forward, y left, z up from the rails. */
+function car(): CarParts {
+  const red = new Part(), black = new Part(), face = new Part(), n = 12
+  const at = (a: number, z: number, x: number, y: number): V3 => { const c = Math.cos(a), s = Math.sin(a), e = 0.75; return [x * Math.sign(c) * Math.abs(c) ** e, y * Math.sign(s) * Math.abs(s) ** e, z] }
+  const ring = (z: number, x: number, y: number) => Array.from({ length: n }, (_, k) => at(((k + 0.5) / n) * 2 * Math.PI, z, x, y))
+  for (const x of [0.55, -0.55]) for (const s of [1, -1]) slab(black, [x, s * 0.47, 0.06], [0.15, 0, 0], [0, 0.07, 0], [0, 0, 0.11])
+  slab(black, [0, 0, 0.2], [0.66, 0, 0], [0, 0.4, 0], [0, 0, 0.06])
+  loft(red, [ring(0.27, 0.6, 0.52), ring(0.48, 0.8, 0.67), ring(0.62, 0.86, 0.72)])
+  // The open upper wall, in and out, and the floor of the tub is the loft's lid.
+  const lo = ring(0.62, 0.86, 0.72), hi = ring(0.98, 0.9, 0.75), li = ring(0.62, 0.8, 0.66), top = ring(0.98, 0.84, 0.69)
+  for (let k = 0; k < n; k++) { const j = (k + 1) % n, o: V3 = [hi[k][0] + hi[j][0], hi[k][1] + hi[j][1], 0]; poly(red, [lo[k], lo[j], hi[j], hi[k]], o); poly(red, [li[k], li[j], top[j], top[k]], mul(o, -1)); poly(red, [hi[k], hi[j], top[j], top[k]], [0, 0, 1]) }
+  for (const z of [1.04, 1.17]) { const R = ring(z, 0.87, 0.71); tube(black, [...R, R[0]], Array(n + 1).fill(0.055), 4) }
+  // Two benches back to back.
+  slab(black, [0, 0, 0.92], [0.09, 0, 0], [0, 0.56, 0], [0, 0, 0.3], 'd')
+  for (const s of [1, -1]) {
+    slab(black, [s * 0.3, 0, 0.7], [0.22, 0, 0], [0, 0.5, 0], [0, 0, 0.08], 'd')
+    // Two faces on each side.
+    for (const x of [0.42, -0.42]) {
+      const q = (u: number, v: number, w: number): V3 => [x + u, s * (0.735 + w + v * 0.05 - Math.abs(x + u) * 0.03), 0.7 + v]
+      poly(face, Array.from({ length: 8 }, (_, k) => q(0.12 * Math.cos((k * Math.PI) / 4), 0.17 * Math.sin((k * Math.PI) / 4), 0.02)), [0, s, 0])
+      poly(black, [q(-0.125, 0.06, 0.03), q(0.125, 0.06, 0.03), q(0.09, 0.18, 0.03), q(-0.09, 0.18, 0.03)], [0, s, 0]); poly(black, [q(-0.07, -0.06, 0.03), q(0.07, -0.06, 0.03), q(0, -0.11, 0.03)], [0, s, 0])
+    }
+  }
+  return [{ part: red, material: COLOURS.red }, { part: black, material: COLOURS.hair }, { part: face, material: COLOURS.cream }]
+}
 async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
   if (!fine) P.glass = P.cream
@@ -211,7 +244,8 @@ async function build(file: string, fine: boolean, tris: number, bytes: number, F
   frame(P, F, fine); lift(P, F, fine); signs(P, fine); buildings(P, fine)
   const parts = (Object.keys(COLOURS) as (keyof Parts)[]).filter((k) => P[k].triangles && (fine || k !== 'glass')).map((k) => ({ part: P[k], material: COLOURS[k] }))
   raise(parts.map((q) => q.part), LOW)
-  await save('The Tickler', file, parts, tris, bytes, { height: 15.1 + LOW, trackLength: 395 })
+  const run = fine ? train(F, [car()], { start: 7.5, lift: FOOT, crest: 71, brake: BRAKE, creep: 2, chain: 2, losses: [LOST, 0], dwell: 8, drives: [{ from: 172, to: 181, speed: 2.5 }] }, { pitch: 1.8, base: 1.1, off: 0.05, twist: 1.5, raise: LOW }) : undefined
+  await save('The Tickler', file, parts, tris, bytes, { height: 15.1 + LOW, trackLength: 395 }, run)
 }
 const F = hang(KEYS, { slow: [[BRAKE, CREST]], ease: 0.12, most: 12, lost: LOST })
 if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))
