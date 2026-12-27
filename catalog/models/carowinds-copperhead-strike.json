@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "rework and detail model"
+    },
+    {
+      "name": "Mack Rides",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (2019)",
+      "url": "https://en.wikipedia.org/wiki/Mack_Rides"
     }
   ],
   "tags": [

@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "rework and detail model"
+    },
+    {
+      "name": "Bolliger & Mabillard",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (2015)",
+      "url": "https://en.wikipedia.org/wiki/Bolliger_%26_Mabillard"
     }
   ],
   "tags": [

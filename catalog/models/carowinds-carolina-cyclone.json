@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "rework and detail model"
+    },
+    {
+      "name": "Ron Toomer",
+      "kind": "person",
+      "role": "designer of the roller coaster (Arrow, 1980)",
+      "url": "https://en.wikipedia.org/wiki/Ron_Toomer"
     }
   ],
   "tags": [
