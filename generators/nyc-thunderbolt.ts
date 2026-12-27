@@ -75,7 +75,13 @@
  *   standing, the same name and colours
  * - "Coney Is Thunderbolt 01", "03" *, "04", Tdorante10, CC BY-SA 4.0
  *
- * Left out: trains, fences along the street, the containers in the yard, the
+ * Moves (STYLE.md, "Animation"): one car of nine seats runs the measured track
+ * in a loop of about 75 s, empty, at the speed the energy check gives; lift,
+ * station and brakes are paced by estimate. Frame 0 stands in the station.
+ * Its form is from "Thunderbolt Coney Island.jpg" and
+ * "TheUpsideDownCycloneRollerCoaster HopeLourieKillcoyne.jpg", CC BY-SA 4.0.
+ *
+ * Left out: fences along the street, the containers in the yard, the
  * header board's small print, the bulbs one by one, the lifeguard chair.
  * Doubts: the shed under the zero-g roll is seen from the street only; the
  * station's south end and the queue behind the gate are partly hidden.
@@ -85,6 +91,7 @@ import { add, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from '
 import { Pen, strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import { train, type CarParts } from './coaster-train'
 
 /** Rail gauge, m. */
 const GAUGE = 1.15
@@ -538,6 +545,24 @@ const COLOURS = {
 }
 /** What the floodlights reach: the tower from its own shaft, the gate from its truss, the rest barely. */
 const lit = ([x, y, z]: V3) => (y < -126 ? 0.4 : x > 14.5 && y < -94 && y > -103.5 ? 0.35 : 0.08 * Math.max(0, 1 - z / 20))
+/**
+ * The train: one car, three rows of three, black with red seats edged in white
+ * (Thunderbolt Coney Island.jpg, Rhododendrites). x forward, y left, z up from the rails.
+ */
+function car(fine: boolean): CarParts {
+  const dark = new Part(), red = new Part(), white = new Part(), S = GAUGE / 2
+  slab(dark, [0, 0, 0.42], [1.65, 0, 0], [0, 0.62, 0], [0, 0, 0.17], fine ? '' : 'd')
+  slab(dark, [1.72, 0, 0.62], [0.12, 0, 0], [0, 0.8, 0], [0, 0, 0.32], fine ? '' : 'd')
+  for (const s of [1, -1]) for (const x of fine ? [1.15, -1.15] : [0]) slab(dark, [x, s * (S + 0.06), 0.02], [fine ? 0.3 : 1.4, 0, 0], [0, 0.1, 0], [0, 0, 0.24], s > 0 ? 'b' : 'B')
+  for (const x of [0.95, -0.1, -1.15]) for (const y of fine ? [0.62, 0, -0.62] : [0]) {
+    const w = fine ? 0.27 : 0.88, lean: V3 = [-0.14, 0, 0.42], front: V3 = [0.09, 0, 0.03]
+    slab(red, [x + 0.12, y, 0.72], [0.3, 0, 0], [0, w, 0], [0, 0, 0.1], 'd')
+    slab(red, [x - 0.3, y, 1.08], front, [0, w, 0], lean, 'd')
+    slab(white, [x - 0.47, y, 1.6], front, [0, w * 0.75, 0], [-0.04, 0, 0.11], 'd')
+    if (fine) for (const s of [1, -1]) slab(dark, [x - 0.02, y + s * 0.16, 1.2], [0.26, 0, -0.1], [0, 0.04, 0], [0.02, 0, 0.05])
+  }
+  return [{ part: dark, material: COLOURS.dark }, { part: red, material: COLOURS.red }, { part: white, material: COLOURS.white }]
+}
 async function build(file: string, fine: boolean, tris: number, bytes: number) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
   if (fine) fineTrack(P)
@@ -547,9 +572,12 @@ async function build(file: string, fine: boolean, tris: number, bytes: number) {
   // The street stands LOW over the lowest map ground under the ride: raise the
   // model by that and run whatever stood on the street down to y = 0.
   for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = part.pos[i] === 0 ? 0 : Math.max(0, part.pos[i] + LOW)
-  const n = parts.reduce((s, { part }) => s + part.triangles, 0)
+  const crest = F.reduce((m, f, i) => (f.p[2] > F[m].p[2] ? i : m), 0)
+  const run = train(F, [car(fine)], { start: 7.5, lift: LIFT[0], crest: F[crest].s, brake: F[near(4.3, -64, 2)].s, creep: 2, chain: 3, losses: [0.012, 0.0004], dwell: 8 }, { pitch: 3.4, base: 2.3, off: fine ? 0.05 : 0.2, twist: fine ? 1.5 : 4, raise: LOW })
+  console.log(run.report)
+  const n = parts.reduce((s, { part }) => s + part.triangles, 0) + run.nodes!.reduce((s, q) => s + q.parts.reduce((k, c) => k + c.part.triangles, 0), 0)
   console.log(parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', '))
-  const glb = writeGlb('Thunderbolt', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 35, trackLength: 681 })
+  const glb = writeGlb('Thunderbolt', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 35, trackLength: 681 }, run)
   const out = new URL(`../models/${file}`, import.meta.url).pathname
   console.log(`${out}: ${n} triangles, ${glb.length} bytes`)
   if (n > tris || glb.length > bytes) throw new Error(`${file}: over budget`)
