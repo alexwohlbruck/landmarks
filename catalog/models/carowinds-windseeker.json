@@ -28,6 +28,12 @@
       "role": "rework and detail model",
       "model": "Claude Opus 5.6",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Mondial",
+      "kind": "organization",
+      "role": "manufacturer of the ride",
+      "url": "https://en.wikipedia.org/wiki/Mondial_(amusement_ride_manufacturer)"
     }
   ],
   "tags": [
@@ -141,6 +147,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Kings_Island_WindSeeker_at_Night_2.jpg",
       "author": "Jonathan Goble",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "WindSeeker (manufacturer)",
+      "url": "https://en.wikipedia.org/wiki/WindSeeker",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

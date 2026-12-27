@@ -28,6 +28,12 @@
       "role": "rework and detail model",
       "model": "Claude Opus 5.6",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Intamin",
+      "kind": "organization",
+      "role": "manufacturer of the ride",
+      "url": "https://en.wikipedia.org/wiki/Intamin"
     }
   ],
   "tags": [
@@ -94,6 +100,12 @@
       "url": "https://www.flickr.com/photos/milst1/7504156650/",
       "author": "Martin Lewison",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Carowinds (manufacturer of the Skytower)",
+      "url": "https://en.wikipedia.org/wiki/Carowinds",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }
