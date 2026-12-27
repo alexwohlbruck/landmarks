@@ -23,6 +23,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Ralph Adams Cram",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/Ralph_Adams_Cram"
     }
   ],
   "detail": "models/dur-trinity-methodist-church.detail.glb",

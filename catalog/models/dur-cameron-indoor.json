@@ -24,6 +24,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Julian Abele",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Julian_Abele"
+    },
+    {
+      "name": "Office of Horace Trumbauer",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Horace_Trumbauer"
+    },
+    {
+      "name": "The Beck Group",
+      "kind": "organization",
+      "role": "architects of the Rubenstein Pavilion (2016)",
+      "url": "https://www.beckgroup.com/"
     }
   ],
   "references": [
@@ -74,6 +92,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Duke_sports_venues,_Chanticleer_1952_page_214.jpg",
       "author": "Duke University",
       "license": "Public domain"
+    },
+    {
+      "title": "Open Durham: Duke (Cameron) Indoor Stadium",
+      "url": "https://www.opendurham.org/buildings/duke-cameron-indoor-stadium",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Duke University Cameron Indoor Stadium Addition",
+      "url": "https://www.beckgroup.com/projects/duke-university-cameron-indoor-stadium-addition/",
+      "author": "The Beck Group",
+      "license": "Cited for facts"
     }
   ],
   "file": "models/dur-cameron-indoor.glb",
