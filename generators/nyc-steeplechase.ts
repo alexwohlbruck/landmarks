@@ -1,147 +1,177 @@
 /**
- * Steeplechase (Zamperla Motocoaster, 2011), Luna Park, Coney Island:
- * procedural, CC0-1.0.
- * bun generators/nyc-steeplechase.ts   (REPORT=1 for the element table, PLAN=1 for the plan)
+ * Steeplechase, Luna Park (Scream Zone), Coney Island, New York: procedural,
+ * CC0-1.0.
+ * bun generators/nyc-steeplechase.ts
+ * Writes models/nyc-steeplechase.glb and models/nyc-steeplechase.detail.glb.
  *
- * Map frame: x east, y north, z up, metres; bearing 0. The park frame's
- * origin is the centroid of the OSM ride area (way/952516012), and so is the
- * model's origin. Coney Island is level beach fill here: a flat ground.
- * Built with ./coaster-kit.ts, the plan with ./nyc-luna-plan.ts.
+ * Zamperla Motocoaster of 2011, ridden on horses. In ride order: station under
+ * the red roof, a right turn, the launch north up the west side, the climbing
+ * north turn, the long top run south-west, the south turn, up the east side,
+ * the second oval, the west side and its own oval, the low figure of eight, the
+ * last turn at the north end and the brakes down the east side.
  *
- * Sources. Ride data: Coasterpedia "Steeplechase (Luna Park)", coaster.cloud,
- * Captain Coaster (Zamperla Motocoaster, flywheel launch 0-40 mph / 64 km/h in
- * 2 s, 65 ft / 19.8 m to the top of the structure, 1,194 ft / 363 m of track,
- * no inversions; two trains of six motorbike cars, horses on the bikes).
- * OSM maps the ride only as an area (way/952516012, 20 m x 49 m) with the
- * station canopy (way/355345474, amenity=shelter) inside its south end: no
- * track ways. The plan is traced over the USGS lidar (NY_NewYorkCity, 2017,
- * public domain, 0.5 m grid of first returns), which shows the ride as stacked
- * ovals: a low run up the east side (3-4 m returns), the north turn peaking at
- * 17 m over the north-east corner and falling west along the north end
- * (13 m to 8 m), the west side at 7-8 m, the south end at 12-12.5 m, the
- * east side at 10-12 m, and a long diagonal at 13 m from the north-east to
- * the south-west across the middle. The station canopy's roof is at 6 m.
+ * Frame: x east, y north, z up, metres; bearing 0; origin at the anchor
+ * (40.5737376 N, 73.9799239 W), as before. z = 0 here is the ride's own ground;
+ * the written model stands LOW higher, its feet run down to y = 0.
  *
- * The ride as modelled (rail heights above the ground): station heading
- * east under the canopy, a left turn into the launch, launched north up the
- * east side, the climbing north turn to the 17 m crest (the published 19.8 m
- * is the top of its columns), down the west side, the south turn climbing
- * back to 12 m, north up the inner east side, a left turn of 162° at the
- * north end onto the 13 m diagonal, down to the brakes and a left turn into
- * the station. Track 201 m drawn against the published 363 m: the lidar
- * shows more stacked runs than this one lap (a second lap on the inner
- * ovals), which can't be followed level by level in a 2017 point cloud of
- * thin white steel.
+ * Measured. The lidar of 2014 (USGS 3DEP, NY_NewYorkCity, public domain) holds
+ * the whole track at about seven returns a square metre, in every class. One
+ * closed curve was fitted to it. The aerials of 2016 to 2024 (New York State ITS
+ * orthoimagery, public) show the same plan, and two photos (*), through fitted
+ * cameras, the same heights. Track drawn 366 m (published 1,194 ft, 364 m).
+ * Rails at 13.3 m at the top, 12 on the south turn. The published 65 ft
+ * (19.8 m) is not borne out: nothing in the lidar is over 16.5 m.
  *
- * Photos (Wikimedia Commons, all EVIDENCE):
- *   "Luna Park - Steeplechase - side view", "... - underneath", "... - train
- *     closeup", Larry Syverson, CC BY-SA 2.0
- *   "Steeplechase Scream Zone Luna Park Coney Island", Eliedion, CC BY-SA 3.0
- *   "Steeplechase Amusement Park", Kidfly182, CC BY-SA 4.0
- * They show the whole ride in one cream colour (ladder track, tubular
- * columns with flanged joints and portal frames), the STEEPLECHASE board
- * with its racing-horses panel over the north-east turn, and the station's
- * red-brown hipped roof.
+ * Against the old model: it launched up the east side and drew one lap of
+ * 201 m; the ride launches up the west side and has three more ovals inside. The
+ * crest is 13.3 m, not 16.5.
  *
- * Style: one broad cream ribbon (track and columns are the same cream in the
- * photos, the ribbon a shade darker so the plan reads against the columns),
- * drawn wider than the real track; chunky cream columns; the station canopy
- * with its red-brown roof on posts; the STEEPLECHASE board as a plain board
- * (lit at night, so `neon`), not lettered: it is not the landmark.
+ * Also measured: the station's and the two sheds' roofs, the frame round the
+ * south turn, the heights of the cross beams, the walkways, four of the signs.
+ * Estimated: which column stands under which beam, the posts under the rest of
+ * the track, the lean in the bends (30 to 40 degrees in the lidar).
  *
- * Doubts: the plan rests on the 2017 lidar alone; the order of the runs
- * after the launch is read from heights, and the second lap is left out.
- * Heights other than the crest are read from lidar first returns, rounded
- * down about 0.5 m for the rail tops.
+ * Signs: four STEEPLECHASE boards, over the south turn, on the station's east
+ * gable and on both sides, lettered beyond STYLE.md's "Famous signs"; the racing
+ * horses on their crowns are bold shapes. Night: the boards and their spotlights
+ * glow. No night photo with an open licence was found.
+ *
+ * Published: Coasterpedia, "Steeplechase (Luna Park)". Plan checked against
+ * OpenStreetMap (ODbL), way/952516012 and way/355345474.
+ * Photos, Wikimedia Commons, all evidence
+ * - "Luna Park - Steeplechase - side view" *, "- underneath", "- train closeup",
+ *   Larry Syverson, CC BY-SA 2.0
+ * - "Steeplechase Amusement Park" *, Kidfly182, CC BY-SA 4.0
+ * - "Steeplechase Scream Zone Luna Park Coney Island", Eliedion, CC BY-SA 3.0
+ *
+ * Left out: trains, fences, the launch wheels, the queue's striped awnings.
  */
-import { buildCoaster, type CoasterKit } from './coaster-kit'
+import { add, mul, type P2 } from './heidepark-krake'
+import type { Pt } from './lettering'
 import { Part, type V3 } from './mesh'
-import { finish } from './palette'
-import { turtle, reportPlan, type Seg } from './nyc-luna-plan'
+import { alongKeys, band, bead, board, box, Frame, gable, handrail, hut, ladder, oval, rod, shape, spot, write } from './nyc-luna-plan'
+import { hang, raise, save, type Hang } from './nyc-soarin-eagle'
+import { report, type Ride } from './nyc-tonys-express'
+import { FLOODLIGHT, finish } from './palette'
 
-// Lon/lat of the OSM ride area's centroid (way/952516012).
-const ORIGIN: [number, number] = [-73.9799239, 40.5737376]
-
-const SEGS: Seg[] = [
-  ['S', 7.86],       // 0 station, heading east under the canopy
-  ['L', 4, 90],      // 1 into the launch
-  ['S', 29.5],       // 2 launch, north up the east side
-  ['L', 8.5, 180],   // 3 north turn, climbing to the crest
-  ['S', 22],         // 4 west side
-  ['L', 8, 180],     // 5 south turn
-  ['S', 20],         // 6 inner east side
-  ['L', 5, 162],     // 7 north turn onto the diagonal
-  ['S', 25.11],      // 8 the diagonal, then the brakes
-  ['L', 7, 108],     // 9 into the station
+/** The ride's ground over the lowest map ground under it (tools/terrain.ts check). */
+const LOW = 0.3
+/** The rails' top about every 3.5 m in ride order: x, y and height over the ground, from the lidar. */
+const KEYS: number[][] = [
+  [3, -13.19, 1.69], [-0.74, -13.24, 1.7], [-4.44, -12.78, 1.7], [-6.81, -11.04, 1.72], [-7.97, -8.34, 1.77], [-8.08, -4.6, 1.94], [-8.05, -0.86, 2.06], [-8.05, 2.89, 2.15],
+  [-8.05, 6.63, 2.24], [-8.05, 10.38, 2.33], [-8.05, 14.12, 2.42], [-8.04, 17.87, 2.52], [-7.95, 21.65, 2.62], [-7.87, 25.29, 3.5], [-7.28, 28.71, 5], [-5.51, 31.49, 6.36],
+  [-2.91, 33.33, 8.04], [0.05, 34.13, 9.9], [3.35, 33.26, 11.4], [5.97, 30.52, 12.38], [6.97, 26.91, 13.06], [6.04, 23.29, 13.25], [4.58, 19.75, 13.08], [3.26, 16.29, 12.89],
+  [2.06, 12.77, 12.76], [0.81, 9.22, 12.63], [-0.41, 5.68, 12.5], [-1.68, 2.14, 12.31], [-2.9, -1.33, 12.19], [-2.76, -4.73, 12], [-1.24, -7, 11.81], [1.92, -8.56, 11.74],
+  [5.59, -7.87, 11.39], [7.89, -6.05, 11.26], [8.87, -3.38, 11.26], [8.48, 0.31, 11.09], [7.11, 3.86, 10.37], [6.35, 7.47, 9.91], [6.95, 11.11, 10.2], [8.23, 14.79, 10.5],
+  [8.21, 18.43, 10.2], [6.22, 21.24, 9.72], [3.09, 22.61, 9.6], [0.3, 22.23, 9.72], [-2.6, 20.08, 9.97], [-3.52, 17.52, 9.74], [-2.98, 13.87, 9.52], [-1.43, 10.42, 9.38],
+  [0.12, 7.06, 9.18], [1.75, 3.74, 9.06], [3.47, 0.38, 8.89], [4.14, -3.27, 8.9], [3.05, -6.03, 8.94], [0.72, -7.81, 8.58], [-2.24, -8.17, 8.1], [-5.96, -6.96, 7.88],
+  [-7.84, -4.95, 7.69], [-8.13, -1.25, 7.83], [-7.2, 2.5, 7.61], [-6.13, 6.07, 6.87], [-5.55, 9.74, 6.58], [-6, 13.43, 6.95], [-6.82, 17.1, 7.15], [-6.53, 20.66, 6.81],
+  [-4.66, 23.75, 6.74], [-2.3, 25.16, 6.95], [1.3, 24.91, 6.92], [3.52, 23.44, 6.45], [4.82, 20.25, 5.99], [4.47, 16.72, 6.04], [2.52, 13.66, 5.95], [-0.23, 11.1, 5.88],
+  [-3.06, 8.67, 5.66], [-4.92, 5.56, 4.98], [-5.31, 1.96, 4.38], [-3.72, -1.41, 4.34], [-1.3, -3.02, 4.37], [1.63, -2.94, 4.19], [4.9, -0.98, 4.54], [6.42, 1.6, 4.94],
+  [6.48, 4.52, 4.71], [4.97, 7.9, 3.75], [2.99, 10.94, 2.46], [0.96, 13.98, 2.01], [-1.19, 17.18, 2.85], [-3.24, 20.33, 4.02], [-3.95, 23.02, 3.93], [-3.02, 26.63, 3.47],
+  [-1.25, 28.83, 3.68], [1.46, 29.62, 3.26], [5.11, 29.03, 2.94], [7.13, 27.06, 2.83], [8.45, 23.57, 2.8], [8.67, 19.79, 2.68], [8.71, 16.05, 2.55], [8.7, 12.3, 2.46],
+  [8.7, 8.56, 2.37], [8.7, 4.81, 2.26], [8.7, 1.07, 2.14], [8.73, -2.67, 1.99], [8.61, -6.41, 1.86], [7.83, -10.08, 1.81], [5.83, -12.25, 1.71],
 ]
-// The station's and the diagonal's lengths close the circuit (solved).
-const PLAN = turtle([-2.4, -11.5], 90, SEGS)
-await reportPlan('Steeplechase', PLAN, SEGS)
+const WAY: Ride = { half: 0.6, high: 1.7, wide: 0.55, deep: 0.3 }, LOST = 0.018
+const S = alongKeys(KEYS), BRAKE = S[92], LAUNCH = S[13]
+/** The lean through the climbing turn, which the launch and not the crest gives its speed. */
+const turn = (s: number) => (s > 44 && s < 78 ? -30 * Math.sin((Math.PI * (s - 44)) / 34) ** 2 : 0)
 
-// The station canopy (way/355345474).
-const STATION: [number, number][] = [[5.5, -8.9], [-5.3, -8.9], [-5.3, -14.0], [5.7, -14.0], [5.5, -11.7]]
+interface Parts { cream: Part; roof: Part; maroon: Part; face: Part; orange: Part; green: Part; dark: Part; lamp: Part; bulb: Part }
 
-const CREAM = 0xe2d6b8
-
-/** A box centred at c with half sizes h, axis-aligned. */
-function box(p: Part, c: V3, h: V3) {
-  const P = (i: number, j: number, k: number): V3 => [c[0] + h[0] * i, c[1] + h[1] * j, c[2] + h[2] * k]
-  const f = (a: V3, b: V3, cc: V3, d: V3) => { p.tri(a, b, cc); p.tri(a, cc, d) }
-  f(P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1))
-  f(P(-1, -1, -1), P(-1, 1, -1), P(1, 1, -1), P(1, -1, -1))
-  f(P(1, -1, -1), P(1, 1, -1), P(1, 1, 1), P(1, -1, 1))
-  f(P(-1, -1, -1), P(-1, -1, 1), P(-1, 1, 1), P(-1, 1, -1))
-  f(P(-1, 1, -1), P(-1, 1, 1), P(1, 1, 1), P(1, 1, -1))
-  f(P(-1, -1, -1), P(1, -1, -1), P(1, -1, 1), P(-1, -1, 1))
+/** The frame round the south turn: its posts and the beams between them, tops from the lidar. */
+const CORNERS: P2[] = [[-4.1, -9.6], [5.2, -9.6], [10.5, -3.5], [5.2, -3.6], [0.5, -3.6], [-4.1, -3.6]]
+/** Cross beams, read off the lidar: y, from x, to x, height of the top. */
+const ROWS: [number, number, number, number][] = [
+  [0.7, -10.5, 10.4, 7.2], [-3.6, -10.5, 5.2, 7.3], [-9.6, -4.1, 5.2, 7.35], [4.6, -2.6, 7.4, 8.6], [9.1, 1.2, 7.4, 7.3], [13.2, 2.6, 7.8, 9.5], [13.2, -5.8, 2.6, 5.35],
+  [17.4, 3.4, 9.2, 9.5], [17.4, -7.2, -0.6, 6.15], [21.2, -7.2, -4.2, 6.2], [21.2, 0.4, 5.2, 5.5], [25, -5, 1, 6.25], [25, 0, 6.6, 5.5],
+]
+function frame(P: Parts, F: Hang[], fine: boolean) {
+  const R = new Frame(P.cream, F, fine, WAY, fine ? 7 : 3, P.cream), r = fine ? 0.2 : 0.24
+  // Every beam ends on a column where that column really stands.
+  const cols: { want: P2; at: P2 }[] = []
+  const col = (x: number, y: number, top: number, k: number): P2 | undefined => {
+    const old = cols.find((c) => Math.hypot(c.want[0] - x, c.want[1] - y) < 0.85)
+    if (old) return old.at
+    const at = R.stand(x, y, top, r * k)
+    if (at) cols.push({ want: [x, y], at })
+    return at
+  }
+  const tie = (a: P2 | undefined, za: number, b: P2 | undefined, zb: number, k: number, stubs = true) => { if (a && b) R.beam([...a, za], [...b, zb], r * k, stubs) }
+  const at = CORNERS.map(([x, y]) => col(x, y, 11, 1.1)), top = (k: number) => (k === 2 || k === 3 ? 10.45 : 10.75)
+  for (const [i, j] of [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4], [0, 4], [0, 5], [4, 5]]) tie(at[i], top(i), at[j], top(j), 0.85)
+  // The west side's lower half of it, which carries that side's sign.
+  const w0 = col(-10.5, -3.6, 7.5, 1), w1 = col(-10.5, 0.7, 7.5, 1)
+  tie(w0, 7.3, w1, 7.3, 0.85, false); tie(w0, 7.3, at[0], 7.3, 0.85)
+  col(10.4, 0.7, 7.5, 1)
+  for (const [y, x0, x1, z] of ROWS) tie(col(x0, y, z, 0.9), z - 0.2, col(x1, y, z, 0.9), z - 0.2, 0.8)
+  // The launch and brake straights and the way through the station stand on short bents.
+  const low = (f: Hang) => f.p[2] < 2.75 && (Math.abs(f.p[0]) > 7 || f.p[1] < -9)
+  F.forEach((f, i) => {
+    if (!low(f)) return
+    R.held.push(f.s)
+    if (i % (fine ? 6 : 12) === 0) for (const s of [1, -1]) { const q = add(f.p, mul(f.left, s * 0.47)); rod(P.cream, [q[0], q[1], 0], [q[0], q[1], q[2] - 0.12], fine ? 0.08 : 0.12, fine ? 4 : 3) }
+  })
+  R.posts(fine ? 3.6 : 4.6, r * 0.85, 1.9, fine)
+  R.done()
 }
 
-function extras(kit: CoasterKit) {
-  // The STEEPLECHASE board over the north-east turn, facing east to the
-  // walkway: a red-brown board with a cream face, on two cream posts.
-  const sign = new Part()
-  const white = kit.parts.supports
-  const [sx, sy] = kit.toModel([11.2, 19])
-  box(white, [sx, sy - 2.6, 8.5], [0.25, 0.25, 8.5])
-  box(white, [sx, sy + 2.6, 8.5], [0.25, 0.25, 8.5])
-  box(sign, [sx, sy, 16.4], [0.25, 3.3, 1.2])
-  box(white, [sx + 0.28, sy, 16.4], [0.05, 2.9, 0.85])
-  return [{ part: sign, material: finish('neon-steeplechase', 0xb0533f) }]
+/** A STEEPLECHASE board, its foot's middle at `c`, read along `d`: 2.9 m wide, 1.4 m to the top of its crown. */
+function sign(P: Parts, c: V3, d: P2, fine: boolean) {
+  const q = board(c, d), ring = (e: number): Pt[] => [[-1.45 + e, e], [1.45 - e, e], [1.45 - e, 0.86 - e], [1.12 - e, 0.86 - e], ...oval([0, 0.86 - e], 1.02 - e * 0.5, 0.56, 8, 0.12, Math.PI - 0.12), [-1.12 + e, 0.86 - e], [-1.45 + e, 0.86 - e]]
+  shape(P.maroon, q, ring(0), [0, 0.5], 0.06, 0.12); shape(P.face, q, ring(0.09), [0, 0.5], 0.08)
+  write(P.orange, 'STEEPLECHASE', -1.29, 1.29, 0.14, 0.62, (u, v, w) => q(u, v, 0.09 + w), !fine, 0.2)
+  // The race on the crown: a strip of turf and three horses.
+  shape(P.green, q, oval([0, 0.9], 0.8, 0.34, 8, 0, Math.PI), [0, 0.95], 0.1)
+  if (!fine) return
+  for (const u of [-0.42, 0, 0.42]) {
+    shape(P.maroon, q, [[u - 0.15, 1], [u + 0.1, 1], [u + 0.18, 1.1], [u + 0.1, 1.09], [u - 0.15, 1.08]], [u, 1.04], 0.12)
+    for (const s of [-0.13, 0.08]) shape(P.maroon, q, [[u + s, 1.01], [u + s + 0.04, 1.01], [u + s * 1.7, 0.93]], [u + s, 0.99], 0.12)
+    shape(P.orange, q, oval([u - 0.02, 1.12], 0.045, 0.06, 5), [u - 0.02, 1.12], 0.12)
+  }
+  for (let k = 0; k <= 10; k++) for (const v of [0.045, ...(k === 0 || k === 10 ? [0.32, 0.6] : [])]) bead(P.bulb, q(-1.4 + 0.28 * k, v, 0.08), 0.04)
+  for (const u of [-0.8, 0.8]) spot(P.dark, P.lamp, q, u, 1.75)
+}
+function signs(P: Parts, fine: boolean) {
+  const e = 1 / Math.hypot(5.3, 6.1)
+  sign(P, [8.25, -6.82, 10.72], [5.3 * e, 6.1 * e], fine)
+  sign(P, [7.12, -13.8, 4.85], [0, 1], fine)
+  sign(P, [-10.75, -1.45, 7.5], [0, -1], fine)
+  sign(P, [10.75, -1.4, 7.5], [0, 1], fine)
+}
+function buildings(P: Parts, fine: boolean) {
+  // The station: roof corners and ridge from the lidar, on cream posts.
+  gable(P.roof, P.cream, -5.6, 6.95, -15.5, -9.9, 4.95, 5.85)
+  const n = fine ? 5 : 3, t = fine ? 0.11 : 0.15
+  for (const y of [-15.1, -10.3]) for (let k = 0; k < n; k++) { const x = -5.1 + (11.5 * k) / (n - 1); box(P.cream, x - t, x + t, y - t, y + t, 0, 4.85, 'dD'); if (fine) for (const s of k === 0 ? [1] : k === n - 1 ? [-1] : [1, -1]) rod(P.cream, [x, y, 3.9], [x + s * 0.8, y, 4.7], 0.06, 3) }
+  for (const [y0, y1] of [[-15.4, -13.95], [-12.35, -10]]) box(P.cream, -3.2, 3.6, y0, y1, 0, 1.75, 'd')
+  if (fine) { handrail(P.cream, [[-3.2, -15.3, 1.75], [3.6, -15.3, 1.75]]); handrail(P.cream, [[-3.2, -10.1, 1.75], [3.6, -10.1, 1.75]]) }
+  // The two sheds at the north end, under the same red roofs.
+  gable(P.roof, P.cream, -10.9, -2.7, 31.1, 35.1, 2.75, 3.85); hut(P.cream, -10.6, -3, 31.4, 34.8, 2.65)
+  gable(P.roof, P.cream, 5.6, 10.2, 31.3, 36.1, 2.55, 3.25); hut(P.cream, 5.9, 9.9, 31.6, 35.8, 2.45)
+  // Walkways beside the launch and the brakes.
+  for (const [x0, x1, y0, y1, z, o] of [[-6.95, -6.05, -7, 9.4, 1.85, -6.1], [9.65, 10.75, -3, 18, 1.95, 10.7]]) {
+    box(P.cream, x0, x1, y0, y1, z - 0.15, z)
+    for (let k = 0; k <= 5; k++) rod(P.cream, [(x0 + x1) / 2, y0 + 0.3 + ((y1 - y0 - 0.6) * k) / 5, 0], [(x0 + x1) / 2, y0 + 0.3 + ((y1 - y0 - 0.6) * k) / 5, z - 0.1], 0.09, 3)
+    if (fine) handrail(P.cream, [[o, y0, z], [o, y1, z]])
+  }
 }
 
-await buildCoaster({
-  name: 'Steeplechase',
-  out: '../models/nyc-steeplechase.glb',
-  origin: ORIGIN,
-  chain: PLAN.pts,
-  anchor: [0, 0],
-  ground: { x0: -100, y0: -100, step: 100, rows: [[0, 0, 0], [0, 0, 0], [0, 0, 0]], base: 2 },
-  // Heights of the rails above the ground; s along the plan (180 m round),
-  // from the west end of the station.
-  profile: [
-    { name: 'station', s: 0, z: 1.5 },
-    { name: 'launch', s: 15, z: 1.8 },
-    { name: 'end of the launch', s: 38, z: 2.5, r: 14 },
-    { name: 'crest, north turn', s: 57, z: 16.5, r: 9 },
-    { name: 'west side', s: 82, z: 8, r: 12 },
-    { name: 'valley, west side', s: 93, z: 7 },
-    { name: 'south turn', s: 113, z: 12.2, r: 10 },
-    { name: 'inner east side', s: 133, z: 10.5 },
-    { name: 'onto the diagonal', s: 150, z: 12.8, r: 9 },
-    { name: 'diagonal', s: 160, z: 12, r: 9 },
-    { name: 'brakes', s: 182, z: 1.5 },
-  ],
-  lift: [186, 15],
-  liftHead: 0.4,
-  launches: [{ from: 15, to: 36, z: 1.8, head: 16.8, name: 'flywheel launch' }],
-  banks: [{ from: 12, to: 38, deg: 0, name: 'launch' }, { from: 180, to: 14, deg: 0, name: 'brakes and station' }],
-  brakes: [{ from: 182, to: 186, z: 1.5, head: 0.4 }],
-  losses: [0.02, 0.001],
-  track: { W: 2.0, RAIL: 0.45, DEPTH: 0.9, SPINE: 0.7 }, // drawn wider than the real track so it reads at map scale
-  station: { ring: STATION, posts: [[5.1, -9.3], [-4.9, -9.3], [-4.9, -13.6], [5.3, -13.6], [0, -9.3], [0, -13.6]], roofZ: 5.6 },
-  colours: { deck: ['steeplechase-cream', CREAM], spine: 'deck', supports: 'trim', stationRoof: ['steeplechase-roof', 0xb0645a] },
-  supportR: [0.4, 0.46, 0.52],
-  supportEvery: 7,
-  sampleDeg: 12,
-  meta: { height: 19.8, trackLength: 363 },
-  extras,
-})
+const CREAM = finish('steeplechase-cream', 0xe6dfca)
+const COLOURS = {
+  cream: CREAM, roof: finish('steeplechase-roof', 0xa3474a), maroon: finish('steeplechase-maroon', 0x4f2a30), face: finish('neon-steeplechase-face', 0xf1e9d8), orange: finish('neon-steeplechase-orange', 0xd0612f),
+  green: finish('neon-steeplechase-turf', 0x9fb95a), dark: finish('steeplechase-dark', 0x3a3d40), lamp: FLOODLIGHT, bulb: finish('lamp-steeplechase', 0xffe2a8),
+}
+async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
+  const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
+  if (fine) ladder(P.cream, F, { gauge: 0.95, r: 0.075, tie: 1, deg: 11 }); else band(P.cream, F, 17)
+  frame(P, F, fine); buildings(P, fine); signs(P, fine)
+  const parts = (Object.keys(COLOURS) as (keyof Parts)[]).filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: COLOURS[k] }))
+  raise(parts.map((q) => q.part), LOW)
+  await save('Steeplechase', file, parts, tris, bytes, { height: 13.3 + LOW, trackLength: 366 })
+}
+const F = hang(KEYS, { slow: [[BRAKE, LAUNCH]], ease: 0.75, most: 40, lost: LOST, turn })
+if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))
+report(F, WAY, LOST, BRAKE, 25)
+await build('nyc-steeplechase.glb', false, 5000, 250_000, F)
+await build('nyc-steeplechase.detail.glb', true, 20_000, 1_000_000, F)
