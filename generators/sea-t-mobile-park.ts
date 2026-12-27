@@ -82,7 +82,7 @@
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { Pen, strokes } from './lettering'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 
 type XY = [number, number]
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -102,19 +102,20 @@ function poly(p: Part, P: V3[], n: V3) {
   for (let i = 1; i < Q.length - 1; i++) if (Math.hypot(...cross(sub(Q[i], Q[0]), sub(Q[i + 1], Q[0]))) > 1e-4) p.tri(Q[0], Q[i], Q[i + 1])
 }
 /** An upright prism over a convex outline. */
-function prism(p: Part, r: XY[], z0: number, z1: number, bottom = false) {
+/** `front` takes the first side, r[0] to r[1]. */
+function prism(p: Part, r: XY[], z0: number, z1: number, bottom = false, front = p) {
   const m: XY = [r.reduce((s, q) => s + q[0], 0) / r.length, r.reduce((s, q) => s + q[1], 0) / r.length]
   for (let i = 0; i < r.length; i++) {
     const a = r[i], b = r[(i + 1) % r.length]
     let n: V3 = [b[1] - a[1], a[0] - b[0], 0]
     if (n[0] * (a[0] - m[0]) + n[1] * (a[1] - m[1]) < 0) n = neg(n)
-    poly(p, [at(a, z0), at(b, z0), at(b, z1), at(a, z1)], n)
+    poly(i ? p : front, [at(a, z0), at(b, z0), at(b, z1), at(a, z1)], n)
   }
   poly(p, r.map((q) => at(q, z1)), UP)
   if (bottom) poly(p, r.map((q) => at(q, z0)), DOWN)
 }
-const box = (p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, bottom = false) =>
-  prism(p, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z0, z1, bottom)
+const box = (p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, bottom = false, front = p) =>
+  prism(p, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z0, z1, bottom, front)
 /** A square bar from A to B, half width h, both ends capped if asked, or only B's. */
 function bar(p: Part, A: V3, B: V3, h: number, caps: boolean | 'top' = false) {
   const ax = unit(sub(B, A)), up: V3 = Math.abs(ax[2]) > 0.95 ? [1, 0, 0] : UP
@@ -203,10 +204,10 @@ const NAME = (() => {
   return { pen, width: u - 0.3 }
 })()
 
-type Parts = { brick: Part; steel: Part; roof: Part; seats: Part; win: Part; pink: Part }
+type Parts = { brick: Part; steel: Part; roof: Part; seats: Part; win: Part; pink: Part; lamp: Part }
 
 export function build(detail: boolean): Parts {
-  const g: Parts = { brick: new Part(), steel: new Part(), roof: new Part(), seats: new Part(), win: new Part(), pink: new Part() }
+  const g: Parts = { brick: new Part(), steel: new Part(), roof: new Part(), seats: new Part(), win: new Part(), pink: new Part(), lamp: new Part() }
   const { brick, steel, roof, seats, win, pink } = g
 
   /** A raked tier between two edges: steps with aisles in the detail, one slope in the low. */
@@ -302,7 +303,9 @@ export function build(detail: boolean): Parts {
     // The rows of lights along the rim.
     if (j + 1 < NS && s.lit) {
       const q = S[j + 1], c = (e: Sec, d: number): XY => step(e.rim, e.out, d)
-      prism(detail ? roof : steel, [c(s, 0.2), c(q, 0.2), c(q, 0.9), c(s, 0.9)], detail ? 40 : 39.2, 41.4, true)
+      prism(detail ? roof : steel, [c(s, 0.2), c(q, 0.2), c(q, 0.9), c(s, 0.9)], detail ? 40 : 39.2, 41.4, detail, detail ? roof : g.lamp) // the plain model's field side is one lens, its foot sunk in the roof
+      const a = c(s, 0.2), b = c(q, 0.2), o = c(s, 0.9)
+      if (detail) g.lamp.lens(at(a, 40.7), at(b, 40.7), 1, [a[0] - o[0], a[1] - o[1], 0])
       if (detail) for (const t of [0.1, 0.6]) bar(steel, at(mix2(c(s, 0.5), c(q, 0.5), t), 39.1), at(mix2(c(s, 0.5), c(q, 0.5), t), 40.2), 0.18)
     }
   }
@@ -523,10 +526,10 @@ export function build(detail: boolean): Parts {
     }
     // The two beams of lights.
     for (const [y, z] of [[77, 39.9], [84.6, 36.4]] as XY[]) {
-      if (!detail) { box(steel, 7.4, 45.8, y - 0.8, y + 0.8, z - 1, z + 1.4, true); continue }
+      if (!detail) { box(steel, 7.4, 45.8, y - 0.8, y + 0.8, z - 1, z + 1.4, true, g.lamp); continue }
       for (const dy of [-0.7, 0.7]) for (const dz of [-0.9, 0.6]) bar(steel, [7.4, y + dy, z + dz], [45.8, y + dy, z + dz], 0.14, true)
       for (let k = 0; k < 8; k++) { const a = 7.6 + k * 4.77; bar(steel, [a, y - 0.7, z + (k % 2 ? 0.6 : -0.9)], [a + 4.77, y - 0.7, z + (k % 2 ? -0.9 : 0.6)], 0.1) }
-      for (let k = 0; k < 7; k++) box(roof, 8.1 + k * 5.4, 12.3 + k * 5.4, y - 0.9, y - 0.2, z + 0.7, z + 1.5, true)
+      for (let k = 0; k < 7; k++) box(roof, 8.1 + k * 5.4, 12.3 + k * 5.4, y - 0.9, y - 0.2, z + 0.7, z + 1.5, true), g.lamp.lens([8.3 + k * 5.4, y - 0.9, z + 1.1], [12.1 + k * 5.4, y - 0.9, z + 1.1], 0.6, [0, -1, 0])
     }
     if (detail) {
       for (const z of [16.4, 22.4]) bar(steel, [7.7, 82.8, z], [45.5, 82.8, z], 0.2, true)
@@ -708,6 +711,7 @@ if (import.meta.main) {
       { part: g.win, material: PALETTE.window },
       // The name is lit after dark.
       { part: g.pink, material: { ...finish('tmp-pink', 0xd4568c), floodlight: () => 0.8 } },
+      { part: g.lamp, material: FLOODLIGHT },
     ].filter(({ part }) => part.triangles)
     const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
     if (triangles > (detail ? 40000 : 6500)) throw new Error(`Triangle budget exceeded: ${triangles}`)

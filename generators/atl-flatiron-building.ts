@@ -66,7 +66,7 @@
  * out; the columns are drawn on the Peachtree front only, as in the photos.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, materialLimit } from './palette'
 
 // ─────────────────────────────────── kit ───────────────────────────────────
 
@@ -284,7 +284,7 @@ export function column(p: Part, c: XY, r: number, z0: number, z1: number, n = 10
 export async function save(id: string, name: string, parts: Array<{ part: Part; material: MaterialSpec }>, extras: Record<string, unknown>, maxTriangles = 5000) {
   const used = parts.filter((p) => p.part.triangles > 0)
   const triangles = used.reduce((s, p) => s + p.part.triangles, 0)
-  if (used.length > 6) throw new Error(`${id}: ${used.length} materials`)
+  if (used.length > materialLimit(used.map((u) => u.material.name))) throw new Error(`${id}: ${used.length} materials`)
   if (triangles > maxTriangles) throw new Error(`${id}: ${triangles} triangles`)
   const glb = writeGlb(name, used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east; metres; origin at the ground anchor', ...extras })
   if (glb.length > 250000) throw new Error(`${id}: ${glb.length} bytes`)

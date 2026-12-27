@@ -33,7 +33,7 @@
  * Left out: the lettering, the small iron stars inside the grilles, the dark
  * weather stains on the copper's south side, the vents, the bollards.
  *
- * Night: the amber lamps and the gilt ornament share a `window` material and
+ * Night: the amber lamps and the gilt ornament share a `neon` material and
  * glow; the pavilion's stone carries a soft floodlight. The only dusk photo
  * shows the Christmas lighting, so its strength is a guess.
  *
@@ -493,7 +493,7 @@ for (const detail of [false, true]) {
     { part: m.stone, material: { ...finish('wasserkunst-stone', 0xcdc0af), floodlight: lit } },
     { part: m.patina, material: finish('wasserkunst-patina', 0x9bb19f) },
     { part: m.dark, material: finish('wasserkunst-timber', 0x4b4844) },
-    { part: m.gold, material: { name: 'window', color: 0xd8a83f, roughness: 0.45 } },
+    { part: m.gold, material: finish('neon-wasserkunst-gold', 0xd8a83f, 0.45) },
     { part: m.red, material: finish('wasserkunst-red', 0xa1453e) },
     { part: m.grass, material: finish('grass', 0x9aa578) },
     { part: m.white, material: finish('wasserkunst-arms-white', 0xf2eee6) },

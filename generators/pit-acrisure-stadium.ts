@@ -116,12 +116,12 @@
  * all are drawn in one gold.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { quad, prism, type XY } from './dc-nationals-park'
 import { strokes } from './lettering'
 import { aisle, beam, block, endCap, len2, mix, mix3, mouth, save, shell, solid, stepN, stepPts, text } from './phl-lincoln-financial-field'
 
-type Parts = { seats: Part; conc: Part; buff: Part; steel: Part; roof: Part; win: Part }
+type Parts = { seats: Part; conc: Part; buff: Part; steel: Part; roof: Part; win: Part; lamp: Part }
 const v3 = (q: XY, z: number): V3 => [q[0], q[1], z]
 
 // ---------------------------------------------------------------------------
@@ -142,7 +142,7 @@ const north = (u: number, f: number, z: number): V3 => {
 }
 
 function build(D = false): Parts {
-  const p: Parts = { seats: new Part(), conc: new Part(), buff: new Part(), steel: new Part(), roof: new Part(), win: new Part() }
+  const p: Parts = { seats: new Part(), conc: new Part(), buff: new Part(), steel: new Part(), roof: new Part(), win: new Part(), lamp: new Part() }
   const { seats, conc, buff, steel, roof, win } = p
   const N = D ? { lower: 11, club: 5, front: 2, upper: 13, northFront: 2, north: 10 } : { lower: 1, club: 1, front: 1, upper: 1, northFront: 1, north: 1 }
   const T = Array.from({ length: BAYS + 1 }, (_, k) => -1 + (2 * k) / BAYS)
@@ -496,7 +496,7 @@ function details(p: Parts, T: number[], ring: [XY, XY, number][], tier: { a: XY;
     const l = side(s, t, ROOF_IN - 0.5, 0)
     block(steel, [l[0], l[1]], along(s, t, ROOF_IN), 5.4, 0.45, 48.2, 49.3, true)
     const li = side(s, t, ROOF_IN - 1.02, 0)
-    block(win, [li[0], li[1]], along(s, t, ROOF_IN), 5, 0.08, 48.4, 49.1, true)
+    block(p.lamp, [li[0], li[1]], along(s, t, ROOF_IN), 5, 0.08, 48.4, 49.1, true)
     // roof seams
     for (const t1 of [T[k], t]) if (k || t1 === t) { const a = side(s, t1, ROOF_IN + 0.4, 49.7), b = side(s, t1, 22, 50.6), c = side(s, t1, ROOF_OUT - 0.4, 50); beam(roof, a, b, 0.3, 0.3); beam(roof, b, c, 0.3, 0.3) }
     // white kitchens on the terrace
@@ -521,6 +521,7 @@ const materials = (p: Parts) => [
   { part: p.steel, material: finish('acrisure-steel', 0x4a4f57) },
   { part: p.roof, material: finish('acrisure-roof', 0xeceeed) },
   { part: p.win, material: PALETTE.window },
+  { part: p.lamp, material: FLOODLIGHT },
 ]
 
 if (import.meta.main) {

@@ -86,9 +86,9 @@
  *   in and out at the gates and has more glass on the plaza side.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 
-const seats = new Part(), glazing = new Part(), metal = new Part(), stone = new Part(), canopy = new Part(), board = new Part()
+const seats = new Part(), glazing = new Part(), metal = new Part(), stone = new Part(), canopy = new Part(), board = new Part(), lamp = new Part()
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 /** A planar quad or triangle, wound to face `hint`; zero-area ones skipped. */
 function face(p: Part, P: V3[], hint: V3) {
@@ -287,6 +287,7 @@ for (let a = 48; a < 300; a += 2 * STEP) {
   for (const s of [2, L * 0.36, L * 0.64, L - 2]) box(metal, s - 0.6, s + 0.6, -3.6, -2.4, 50, 63.8)
   box(metal, 0, L, -4, -2, 58.6, 60.6)
   box(metal, 0, L, -4, -2, 62.2, 63.8)
+  for (const [z, h] of [[59.6, 1.5], [63, 1.1]]) lamp.lens(P(0.4, -2, z), P(L - 0.4, -2, z), h, [toField[0], toField[1], 0])
 }
 
 // ---------------------------------------------------------------- output ---
@@ -297,6 +298,7 @@ const parts = [
   { part: metal, material: finish('tf-steel', 0xa3a9ad) },
   { part: glazing, material: PALETTE.window },
   { part: board, material: finish('neon-scoreboard', 0x4a5058, 0.4) },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (triangles > 6500) throw new Error(`Triangle budget exceeded: ${triangles}`)

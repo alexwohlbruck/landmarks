@@ -143,7 +143,7 @@
  * Night: the band's signs and the dome's skirt are washed white (dhs).
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 
 // ---------------------------------------------------------------------------
 // Numbers. z above the street (lidar street level = ground_min + 0.6 m).
@@ -518,7 +518,7 @@ const HEAD: [number, number][][] = [
 ].map((p) => p.map(([x, y]) => [(x - 507) * 0.064, (515 - y) * 0.064] as [number, number]))
 
 function buildDetail() {
-  const clad = new Part(), glow = new Part(), white = new Part(), stone = new Part(), dark = new Part(), glass = new Part()
+  const clad = new Part(), glow = new Part(), white = new Part(), stone = new Part(), dark = new Part(), glass = new Part(), lamp = new Part()
   const N = 96
   const at2 = (p: [number, number], z: number): V3 => [p[0], p[1], z]
 
@@ -685,6 +685,7 @@ function buildDetail() {
     const b = a + Math.PI / 12, d = polar(b, 16.9, 0)
     box(dark, [d[0], d[1]], dirOf(b), 0.12, 0.12, 82.4, 85.0)
     box(dark, [d[0], d[1]], [Math.cos(b), -Math.sin(b), 0], 0.55, 0.15, 84.7, 85.05)
+    lamp.lens([d[0] - Math.cos(b) * 0.55, d[1] + Math.sin(b) * 0.55, 84.7], [d[0] + Math.cos(b) * 0.55, d[1] - Math.sin(b) * 0.55, 84.7], 0.3, DOWN, 0)
   }
 
   // --- The podium.
@@ -741,6 +742,7 @@ function buildDetail() {
     tri(clad, P(-0.12, 0, PARAPET - 0.25), P(0, 0.1, PARAPET - 0.25), P(0.12, 0, PARAPET - 0.25), UP)
     const c = P(0, -0.3, 0)
     box(dark, [c[0], c[1]], e, 0.35, 0.16, PARAPET - 0.05, PARAPET + 0.5)
+    lamp.lens(P(-0.3, -0.3, PARAPET + 0.27), P(0.3, -0.3, PARAPET + 0.27), 0.38, scale(o, -1), 0.2) // toward the drum it lights
     if (k % 2 === 0 && s > from + 3 && s < to - 3) {
       const wb = 1.15, wt = 0.75, f0 = -0.45, f1 = -2.5, ft = -0.7, fu = -2.2
       quad(stone, [P(-wb, f0, DECK), P(wb, f0, DECK), P(wt, ft, ENTRY), P(-wt, ft, ENTRY)], o)
@@ -791,6 +793,7 @@ function buildDetail() {
     { part: stone, material: finish('superdome-band', 0xa9a193) },
     { part: dark, material: finish('superdome-charcoal', 0x4a4f5c) },
     { part: glass, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

@@ -84,7 +84,7 @@ import { PALETTE, finish } from './palette'
 import { type XY, Wall, arc, arched, face, grow, ngon, prism, rectRing, ship, turned, up, wallsOf } from './copenhagen-rosenborg'
 
 function build(detail: boolean) {
-  const sand = new Part(), pale = new Part(), zinc = new Part(), dark = new Part(), win = new Part(), copper = new Part()
+  const sand = new Part(), pale = new Part(), zinc = new Part(), dark = new Part(), win = new Part(), lamp = new Part(), copper = new Part()
   const D = detail, Q = D ? 8 : 5
 
   // ---------------------------------------------------------------- shared pieces
@@ -377,7 +377,7 @@ function build(detail: boolean) {
     }
     // Steps and the lamps between the doors.
     for (let i = 0; i < (D ? 3 : 1); i++) f.box(sand, m - 8.2 - i * 0.35, m + 8.2 + i * 0.35, 0, 0.5 - i * 0.16, 0.1, 1.3 + i * 0.4)
-    if (D) for (const c of [-2.3, 2.3]) { const p = f.at(m + c, 0, 0.75); f.box(dark, m + c - 0.05, m + c + 0.05, 2.7, 2.85, 0.1, 0.75); for (const k of [-0.42, 0, 0.42]) { turned(win, p[0] + k, p[1], [[k ? 3.0 : 3.5, 0.1], [k ? 3.35 : 3.95, 0.17], [k ? 3.45 : 4.05, 0.02]], 6); turned(dark, p[0] + k, p[1], [[2.75, 0.04], [k ? 3.0 : 3.5, 0.06]], 4) } f.box(dark, m + c - 0.45, m + c + 0.45, 2.7, 2.8, 0.7, 0.8) }
+    if (D) for (const c of [-2.3, 2.3]) { const p = f.at(m + c, 0, 0.75); f.box(dark, m + c - 0.05, m + c + 0.05, 2.7, 2.85, 0.1, 0.75); for (const k of [-0.42, 0, 0.42]) { turned(lamp, p[0] + k, p[1], [[k ? 3.0 : 3.5, 0.1], [k ? 3.35 : 3.95, 0.17], [k ? 3.45 : 4.05, 0.02]], 6); turned(dark, p[0] + k, p[1], [[2.75, 0.04], [k ? 3.0 : 3.5, 0.06]], 4) } f.box(dark, m + c - 0.45, m + c + 0.45, 2.7, 2.8, 0.7, 0.8) }
 
     // Attic with its dated panels and inscription tablet.
     const at0 = -0.35, zt = 19.4, HA = 13.45, deep = Y1 - 0.7 - YP // back to the wing roof, whose metal upstand goes on in the same plane
@@ -781,7 +781,7 @@ function build(detail: boolean) {
 
   // Everything above the ground line stands FOOT higher; the walls run down.
   const FOOT = 1.35
-  for (const p of [sand, pale, zinc, dark, win, copper]) for (let i = 1; i < p.pos.length; i += 3) if (p.pos[i] > 1e-6) p.pos[i] += FOOT
+  for (const p of [sand, pale, zinc, dark, win, lamp, copper]) for (let i = 1; i < p.pos.length; i += 3) if (p.pos[i] > 1e-6) p.pos[i] += FOOT
 
   // Night: the front is washed from the square, brightest at the doors and inside the loggia.
   const lit = (q: V3, n: V3) => {
@@ -797,6 +797,7 @@ function build(detail: boolean) {
     { part: zinc, material: { ...PALETTE.roof, color: 0x9ba5aa } },
     { part: dark, material: finish('teater-bronze', 0x55585e) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: finish('neon-lantern', 0xf3ead2) },
     { part: copper, material: finish('teater-copper', 0x4a7a70) },
   ], { bearing: 342.2, osm: 'way/25466133', height: 38.65 }, D ? 40000 : 6500, D ? 1_500_000 : 250_000)
 }

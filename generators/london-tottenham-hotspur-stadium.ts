@@ -131,7 +131,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { Part, writeGlb, cross, sub, type V3, type MaterialSpec } from './mesh'
-import { finish, PALETTE } from './palette'
+import { finish, PALETTE, FLOODLIGHT } from './palette'
 import { Pen, strokes } from './lettering'
 
 const ID = 'london-tottenham-hotspur-stadium'
@@ -609,7 +609,7 @@ const STN: number[] = []
 for (let i = -16; i <= NS + S0 + 8; i++) { const k = (i + NS) % NS; if (k % 2 === (k > S0 && k < S1 ? 1 : 0) || (k > 14 && k < 23) || (k > 49 && k <= S0) || (k >= S1 && k < 95) || (k > 121 && k < 130)) STN.push(i) }
 
 function buildDetail() {
-  const silver = new Part(), navy = new Part(), glass = new Part(), roof = new Part(), band = new Part(), gold = new Part()
+  const silver = new Part(), navy = new Part(), glass = new Part(), roof = new Part(), band = new Part(), gold = new Part(), lamp = new Part()
   const PLANE = 1.5 // the wall behind the cladding outside the south front
   const P0 = (b: number) => at(b, rFacade(b), 0)
   const ramp = (x: number, a: number, b: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
@@ -1037,6 +1037,7 @@ function buildDetail() {
     const T = tanAt(i), n = inAt(i), c = add(f, scl(n, 0.35))
     const q = (x: number, z: number, d: number) => add(add(add(c, scl(T, x)), scl(n, d)), [0, 0, z])
     hexa(silver, [q(-1.35, -1.2, -0.4), q(1.35, -1.2, -0.4), q(1.35, 1.2, -0.4), q(-1.35, 1.2, -0.4)], [q(-1.35, -1.2, 0.2), q(1.35, -1.2, 0.2), q(1.35, 1.2, 0.2), q(-1.35, 1.2, 0.2)])
+    for (const x of [-0.9, 0, 0.9]) lamp.lens(q(x - 0.38, 0, 0.2), q(x + 0.38, 0, 0.2), 2, n)
     for (const dz of [0.9]) tube(silver, [ft(i, dz), ft(i + 3, dz)], 0.13, 3)
   }
 
@@ -1100,15 +1101,16 @@ function buildDetail() {
   sign('ESTABLISHED 1882', 68, false, 1.9)
 
   for (const q of [silver, navy, glass, roof, band, gold]) smooth(q)
-  // lit at night: the outside cladding, the lamps' faces, the four screens
+  // lit at night: the outside cladding and the four screens; the lamps' faces are `neon-floodlight`
   const inside = (q: V3) => Math.hypot(q[0] - C[0], q[1] - C[1]) < rRing((Math.atan2(q[0] - C[0], q[1] - C[1]) * 180) / Math.PI) + 3
   return [
-    { part: silver, material: { ...M.silver, floodlight: (q: V3, n: V3) => (inside(q) ? (q[2] > LZ - 1.2 && q[2] < LZ + 1.2 && Math.abs(n[2]) < 0.4 ? 1 : 0) : q[2] > 8 && q[2] < 42 ? 0.3 : 0) } as MaterialSpec },
+    { part: silver, material: { ...M.silver, floodlight: (q: V3) => (inside(q) ? 0 : q[2] > 8 && q[2] < 42 ? 0.3 : 0) } as MaterialSpec },
     { part: navy, material: { ...M.grey, floodlight: (q: V3, n: V3) => (q[2] > 31 && q[2] < 41 && Math.abs(n[2]) < 0.1 && inside([q[0] * 0.9, q[1] * 0.9, q[2]]) ? 0.7 : 0) } as MaterialSpec },
     { part: glass, material: M.glass },
     { part: roof, material: M.roof },
     { part: band, material: M.band },
     { part: gold, material: M.gold },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

@@ -119,10 +119,10 @@
  * Left out: the field, the lower bowl, handrails, the panels' level joints,
  * the balconies at the press box's end (O6), gate canopies (OSM building=roof,
  * the map's), temporary adverts, flags, the rim's small lamps.
- * Night: glazing, screens and lamps glow (`window`).
+ * Night: glazing and screens glow (`window`), and the lamps (`neon-floodlight`).
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { finishGlb, writeModel, lathe } from './sea-tacoma-union-station'
 import { quadO, triO, box } from './nash-tennessee-state-capitol'
 
@@ -370,8 +370,10 @@ function legs(p: Part, b: [number, number, number][], n: number, w: number) {
   }
 }
 
+const lens = new Part() // the low model's lamp faces
 function lights() {
   for (const b of BANKS) {
+    for (let i = 0; i + 1 < b.length; i++) lens.lens([b[i][0], b[i][1], b[i][2] - 1.35], [b[i + 1][0], b[i + 1][1], b[i + 1][2] - 1.35], 1.9, [-b[i][0], -b[i][1], 0], 0.86)
     for (let i = 0; i + 1 < b.length; i++) turned(conc, [b[i][0], b[i][1]], [b[i + 1][0], b[i + 1][1]], -0.8, 0.8, b[i][2] - 2.7, b[i][2], b[i + 1][2] - 2.7, b[i + 1][2])
     legs(conc, b, 6, 0.8)
   }
@@ -393,6 +395,7 @@ function build() {
     { part: dark, material: finish('ah-charcoal', 0x4f535a) },
     { part: shade, material: finish('ah-shade', 0x7d7a76) },
     { part: win, material: PALETTE.window },
+    { part: lens, material: FLOODLIGHT },
   ], EXTRAS, 6500)
 }
 
@@ -449,7 +452,7 @@ function fill(p: Part, polys: [number, number][][], at: Map2, n: V3) {
 }
 
 function buildDetail() {
-  const conc = new Part(), red = new Part(), gold = new Part(), dark = new Part(), shade = new Part(), win = new Part()
+  const conc = new Part(), red = new Part(), gold = new Part(), dark = new Part(), shade = new Part(), win = new Part(), lamp = new Part()
   const mix = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
   const UP: V3 = [0, 0, 1], DOWN: V3 = [0, 0, -1]
   const quad = (p: Part, A: Ring, B: Ring, ra: number, za: number, rb: number, zb: number, ra2: number, za2: number, rb2: number, zb2: number, hint: V3) =>
@@ -789,7 +792,7 @@ function buildDetail() {
         // lamps: three rows of two to a bay
         for (const z of [-0.5, -1.15, -1.8]) for (const f of [0.08, 0.58]) {
           const u = along2(a, c, f), v = along2(a, c, f + 0.34), h = p[2] + (q[2] - p[2]) * f, l = Math.hypot(c[0] - a[0], c[1] - a[1]), n: XY = [((c[1] - a[1]) / l) * side * 0.14, (-(c[0] - a[0]) / l) * side * 0.14]
-          for (const g of [1, -1]) quadO(g > 0 ? win : conc, P(u[0] + n[0] * g, u[1] + n[1] * g, h + z - 0.42), P(v[0] + n[0] * g, v[1] + n[1] * g, h + z - 0.42), P(v[0] + n[0] * g, v[1] + n[1] * g, h + z), P(u[0] + n[0] * g, u[1] + n[1] * g, h + z), [n[0] * g, n[1] * g, 0])
+          for (const g of [1, -1]) quadO(g > 0 ? lamp : conc, P(u[0] + n[0] * g, u[1] + n[1] * g, h + z - 0.42), P(v[0] + n[0] * g, v[1] + n[1] * g, h + z - 0.42), P(v[0] + n[0] * g, v[1] + n[1] * g, h + z), P(u[0] + n[0] * g, u[1] + n[1] * g, h + z), [n[0] * g, n[1] * g, 0])
         }
       }
       legs(conc, b, 6, 0.9)
@@ -808,6 +811,7 @@ function buildDetail() {
     { part: dark, material: finish('ah-charcoal', 0x4f535a) },
     { part: shade, material: finish('ah-shade', 0x7d7a76) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 /** Names on the upper deck's front (m25, 22 May 2025), read left to right along the NE side; angle of each name's middle. */

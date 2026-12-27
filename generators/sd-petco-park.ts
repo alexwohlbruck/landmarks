@@ -110,12 +110,12 @@
  * dugouts' size; Park Boulevard's fronts, which few photos show.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { Pen } from './lettering'
 import { add, box, dot, mix, mul, post, quad, tri, unit } from './stadium-kit'
 import { UP, bank, bar, chain, course, facade, loft, mass, sectionPen, sign, text, v3, type Hole, type Op, type Pn, type Sec, type XY } from './sf-oracle-park'
 
-type Mat = 'sand' | 'white' | 'seats' | 'brick' | 'win' | 'roof'
+type Mat = 'sand' | 'white' | 'seats' | 'brick' | 'win' | 'lamp' | 'roof'
 type P = Record<Mat, Part>
 const AX: [V3, V3, V3] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], D2 = Math.SQRT1_2
 const flat = (d: XY): V3 => unit([d[0], d[1], 0])
@@ -291,12 +291,12 @@ function stands(p: P, detail: boolean) {
 
 /** A rack of lights: columns up through the canopy, a box truss on top, rows of lamps to the field. */
 function rack(p: P, detail: boolean, a: XY, b: XY, toward: XY, cols: number, z0: number, zb: number, zt: number, rows = 3, brace = true, thick = 0.34) {
-  const { white, win, seats } = p, L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = flat([b[0] - a[0], b[1] - a[1]]), f = flat(toward), Q = (t: number, w: number, z: number): V3 => [a[0] + u[0] * t + f[0] * w, a[1] + u[1] * t + f[1] * w, z], ax: [V3, V3, V3] = [u, f, UP]
+  const { white, lamp, seats } = p, L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = flat([b[0] - a[0], b[1] - a[1]]), f = flat(toward), Q = (t: number, w: number, z: number): V3 => [a[0] + u[0] * t + f[0] * w, a[1] + u[1] * t + f[1] * w, z], ax: [V3, V3, V3] = [u, f, UP]
   const at0 = Array.from({ length: cols }, (_, i) => thick + ((L - 2 * thick) * i) / (cols - 1))
   if (!detail) {
     for (const t of at0) { const q = Q(t, 0, 0); post(white, q[0], q[1], z0, zb + 0.1, 0.55, u, 0.28, '-2+2') }
     if (brace) for (let i = 1; i < cols; i++) { const m = (at0[i - 1] + at0[i]) / 2; for (const t of [at0[i - 1], at0[i]]) bar(white, Q(t, 0, Math.max(z0, zb - 10)), Q(m, 0, zb), 0.35, 0.35, '-0') }
-    box(white, Q(L / 2, 1, (zb + zt) / 2), ax, [L / 2 + 0.25, 1.3, (zt - zb) / 2]); box(win, Q(L / 2, 2.4, (zb + zt) / 2), ax, [L / 2 - 0.6, 0.12, (zt - zb) / 2 - 0.5], '-1')
+    box(white, Q(L / 2, 1, (zb + zt) / 2), ax, [L / 2 + 0.25, 1.3, (zt - zb) / 2]); box(lamp, Q(L / 2, 2.4, (zb + zt) / 2), ax, [L / 2 - 0.6, 0.12, (zt - zb) / 2 - 0.5], '-1')
     return
   }
   for (const t of at0) bar(white, Q(t, 0, z0), Q(t, 0, zt), thick, thick, '-0')
@@ -306,7 +306,7 @@ function rack(p: P, detail: boolean, a: XY, b: XY, toward: XY, cols: number, z0:
   for (let r = 0; r < rows; r++) {
     const z = zb + 0.35 + dz * (r + 0.5) - 0.1
     if (r) bar(white, Q(0, 2.45, z - dz / 2), Q(L, 2.45, z - dz / 2), 0.09, 0.09)
-    for (let i = 0; i < n; i++) { const c = (L * (i + 0.5)) / n; box(win, Q(c, 2.75, z), ax, [(L / n) * 0.42, 0.2, dz * 0.36], '-1'); box(seats, Q(c, 2.61, z), ax, [(L / n) * 0.42, 0.06, dz * 0.36], '-0+0+1-2+2') }
+    for (let i = 0; i < n; i++) { const c = (L * (i + 0.5)) / n; box(lamp, Q(c, 2.75, z), ax, [(L / n) * 0.42, 0.2, dz * 0.36], '-1'); box(seats, Q(c, 2.61, z), ax, [(L / n) * 0.42, 0.06, dz * 0.36], '-0+0+1-2+2') }
   }
   if (brace) for (let i = 1; i < cols; i++) { const m = (at0[i - 1] + at0[i]) / 2; for (const t of [at0[i - 1], at0[i]]) bar(white, Q(t, 0, Math.max(z0, zb - 9)), Q(m, 0, zb), 0.2, 0.2, '-0+0') }
 }
@@ -328,7 +328,7 @@ function tower(p: P, detail: boolean, c: XY, dir: XY) {
     for (const [t, k, z] of [[-3.5, -8.2, 30], [3.5, -7, 39], [0, -5.4, 34]] as [number, number, number][]) box(seats, Q(t, k - 0.05, z), ax, [0.9, 0.1, 0.8], '+1')
     for (let i = 0; i < 3; i++) box(white, Q(0, 6.8, 26 + i * 3.8), ax, [2.45, 1.6, 0.5])
     for (const t of [-2, 2]) bar(white, Q(t, 6.6, 33.9), Q(t, 6.6, 50.4), 0.4, 0.4, '-0+0')
-    box(white, Q(0, 6.6, 56.4), ax, [2.45, 0.8, 6.2]); box(win, Q(0, 7.5, 56.4), ax, [2.2, 0.12, 5.8], '-1')
+    box(white, Q(0, 6.6, 56.4), ax, [2.45, 0.8, 6.2]); box(p.lamp, Q(0, 7.5, 56.4), ax, [2.2, 0.12, 5.8], '-1')
     return
   }
   // small square windows and slots on the street side
@@ -346,7 +346,7 @@ function tower(p: P, detail: boolean, c: XY, dir: XY) {
     bar(white, Q(-2.1, 7.6, z), Q(2.1, 7.6, z), 0.11, 0.11, '-0+0'); for (const t of [-2.1, 2.1]) bar(white, Q(t, 6.1, z), Q(t, 7.6, z), 0.09, 0.09, '-0+0')
     if (i) { bar(white, Q(i % 2 ? -2.1 : 2.1, 6.1, z - 3), Q(i % 2 ? 2.1 : -2.1, 6.1, z), 0.1, 0.1, '-0+0'); if (i < 3) bar(white, Q(i % 2 ? 2.1 : -2.1, 7.6, z - 3), Q(i % 2 ? -2.1 : 2.1, 7.6, z), 0.1, 0.1, '-0+0') }
   }
-  for (let r = 0; r < 7; r++) for (const t of [-1.25, 1.25]) { const z = 50.9 + r * 1.75; box(win, Q(t, 8.05, z), ax, [1.1, 0.22, 0.6], '-1'); box(seats, Q(t, 7.9, z), ax, [1.1, 0.07, 0.6], '-0+0+1-2+2') }
+  for (let r = 0; r < 7; r++) for (const t of [-1.25, 1.25]) { const z = 50.9 + r * 1.75; box(p.lamp, Q(t, 8.05, z), ax, [1.1, 0.22, 0.6], '-1'); box(seats, Q(t, 7.9, z), ax, [1.1, 0.07, 0.6], '-0+0+1-2+2') }
 }
 
 /** Openings spread along a wall: `n` bays, each `w` wide, at the given heights. */
@@ -643,7 +643,7 @@ function centreField(p: P, detail: boolean) {
 }
 
 export function build(detail: boolean) {
-  const p: P = { sand: new Part(), white: new Part(), seats: new Part(), brick: new Part(), win: new Part(), roof: new Part() }
+  const p: P = { sand: new Part(), white: new Part(), seats: new Part(), brick: new Part(), win: new Part(), lamp: new Part(), roof: new Part() }
   const count = () => Object.values(p).reduce((s, q) => s + q.triangles, 0), log: string[] = []
   const step = (name: string, f: () => void) => { const n = count(); f(); log.push(`${name} ${count() - n}`) }
   step('racks', () => racks(p, detail)); step('stands', () => stands(p, detail))
@@ -657,6 +657,7 @@ export function build(detail: boolean) {
     { part: p.seats, material: finish('petco-navy-seats', 0x46536a) },
     { part: p.brick, material: { ...finish('western-metal-brick', 0xa9624d), floodlight: lit(0.3) } },
     { part: p.win, material: PALETTE.window },
+    { part: p.lamp, material: FLOODLIGHT },
     { part: p.roof, material: PALETTE.roof },
   ]
 }
@@ -672,6 +673,6 @@ if (import.meta.main) {
     const out = new URL(`../models/sd-petco-park${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1_532_864 : 250_000)) throw new Error('Budget exceeded')
+    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1_536_000 : 256_000)) throw new Error('Budget exceeded')
   }
 }

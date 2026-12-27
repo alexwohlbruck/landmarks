@@ -217,7 +217,9 @@ nothing goes in the model, so there is nothing to add to a generator.
   roofs) stays dark enough to read, but no darker than charcoal `#4a4f57`.
 - **At most six materials**, each covering a broad region. One colour for
   the whole body is also wrong: walls, windows, trim and roof at least. A
-  close-up model may use up to twelve (see "Close-up models").
+  light (`neon-floodlight` or `neon-lantern`) may be a seventh, so never merge
+  two colours to make room for the lamps. A close-up model may use up to
+  twelve (see "Close-up models").
 - Roof gardens are muted green as a finish; real copper, slate or tile roofs
   use `copper`, `patina` or `roof`.
 
@@ -346,6 +348,12 @@ only decides what glows.
   rather than a bright colour. Any name starting with `lamp` is a lamp. Draw them as small solid beads, a little larger than
   the real fitting, at their real spacing or sparser in a low model, so
   they read as points rather than shimmer.
+- **Lamps never use `window` or `glass`**, in either model: both mirror the
+  sky by day. Lenses big enough to see by day (a stadium's floodlight racks,
+  a mast's lamp panel, a wall lantern) are `neon-floodlight`, the `FLOODLIGHT`
+  swatch in `generators/palette.ts`, on their own part in front of the
+  housing. Small beads that only matter after dark are `lamp`. The glazing of
+  a lighthouse's lantern room is real glass, and stays glass.
 
 Everything else is unlit, unless it is floodlit. A landmark whose stone is
 floodlit at night, such as a bridge's towers, carries a `_FLOODLIGHT`

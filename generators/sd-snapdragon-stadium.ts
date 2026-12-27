@@ -103,11 +103,11 @@
  * north-west low second level are simplified.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { beam, box, ccw, earcut, prism, report, writeGlb, type XY } from './sf-de-young'
 import { panel } from './sf-opera-house'
 
-const conc = new Part(), grey = new Part(), red = new Part(), steel = new Part(), win = new Part(), roof = new Part()
+const conc = new Part(), grey = new Part(), red = new Part(), steel = new Part(), win = new Part(), lamp = new Part(), roof = new Part()
 
 const CONC = 9.4 // main concourse / plaza above the field (published)
 
@@ -273,7 +273,7 @@ function masts(side: number, y0: number, y1: number, n: number, xb: number, zb: 
     beam(steel, base, top, 0.8, 0.8)
     // the lamp head: a white frame with a lamp grid facing the field
     box(conc, [side * (xb - 1.8), y, top[2] + 1.6], 0.6, 3.6, 1.8)
-    panel(win, [side * (xb - 2.42), y - 3.2], [side * (xb - 2.42), y + 3.2], [-side, 0], top[2] + 0.2, top[2] + 3.0, 0.02)
+    panel(lamp, [side * (xb - 2.42), y - 3.2], [side * (xb - 2.42), y + 3.2], [-side, 0], top[2] + 0.2, top[2] + 3.0, 0.02)
   }
 }
 masts(-1, -62, 62, 9, 89.5, 36.6, 7, [-46.5, -15.5, 15.5, 46.5])
@@ -285,7 +285,7 @@ function pole(x: number, y: number, h: number, toward: XY) {
   const u: XY = [-Math.sin(b), Math.cos(b)], n: XY = [Math.cos(b), Math.sin(b)]
   const c: XY = [x + n[0] * 0.8, y + n[1] * 0.8]
   box(conc, [c[0], c[1], h + 1.6], 0.5, 3.2, 1.9, b)
-  panel(win, [c[0] - u[0] * 2.8 + n[0] * 0.5, c[1] - u[1] * 2.8 + n[1] * 0.5], [c[0] + u[0] * 2.8 + n[0] * 0.5, c[1] + u[1] * 2.8 + n[1] * 0.5], n, h + 0.2, h + 3.2, 0.02)
+  panel(lamp, [c[0] - u[0] * 2.8 + n[0] * 0.5, c[1] - u[1] * 2.8 + n[1] * 0.5], [c[0] + u[0] * 2.8 + n[0] * 0.5, c[1] + u[1] * 2.8 + n[1] * 0.5], n, h + 0.2, h + 3.2, 0.02)
 }
 pole(-48, -97, 42, [0.5, 1])
 pole(58, -98, 42, [-0.5, 1])
@@ -327,6 +327,7 @@ const parts = [
   { part: steel, material: finish('snapdragon-black-steel', 0x4a4f57) },
   { part: win, material: PALETTE.window },
   { part: roof, material: PALETTE.roof },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const REPLACES = ['relation/14552060']
 const glb = writeGlb('Snapdragon Stadium', parts, {

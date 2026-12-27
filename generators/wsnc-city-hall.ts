@@ -65,7 +65,7 @@ const JOG = 0.45, HALF = 19.1 // the pilastered middle of the west front
 const STRING = L(10.1), CORN = L(19.2), PAR = L(20.8), TOP = L(21.6), ROOF = L(20.0)
 
 function build(D: boolean) {
-  const brick = new Part(), stone = new Part(), white = new Part(), win = new Part(), dark = new Part(), gold = new Part()
+  const brick = new Part(), stone = new Part(), white = new Part(), win = new Part(), lamp = new Part(), dark = new Part(), gold = new Part()
   const REV = 0.22
 
   /** A wall in two parts, stone below the string course and brick above, with its windows set in it. */
@@ -175,7 +175,7 @@ function build(D: boolean) {
     }
     for (const s of [-1.8, 1.8]) { // lanterns: iron cage and cap on a bracket, the lit pane inside
       const [x, y] = onFace(Cf, s, 0, 0.42), q = D ? 8 : 6
-      lathe(dark, x, y, [[0.05, L(6.75)], [0.17, L(7.0)]], q); lathe(win, x, y, [[0.15, L(7.0)], [0.22, L(7.75)]], q)
+      lathe(dark, x, y, [[0.05, L(6.75)], [0.17, L(7.0)]], q); lathe(lamp, x, y, [[0.15, L(7.0)], [0.22, L(7.75)]], q)
       lathe(dark, x, y, [[0.3, L(7.73)], [0.24, L(7.9)], [0.04, L(8.15)]], q); capRing(dark, arc(x, y, 0.3, 0, 360, q).slice(0, -1), L(7.73), false)
       block(dark, Cf, s - 0.05, s + 0.05, L(6.85), L(6.97), 0, 0.5); block(dark, Cf, s - 0.05, s + 0.05, L(7.85), L(7.95), 0, 0.45)
       if (D) for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2, r = 0.21; box(dark, x + Math.cos(a) * r - 0.02, y + Math.sin(a) * r - 0.02, x + Math.cos(a) * r + 0.02, y + Math.sin(a) * r + 0.02, L(7.0), L(7.75), null) }
@@ -303,6 +303,7 @@ function build(D: boolean) {
     { part: stone, material: finish('cityhall-limestone', 0xe9dfcb) },
     { part: white, material: finish('cityhall-white', 0xf1f0ea) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: finish('neon-lantern', 0xf3ead2) },
     { part: dark, material: finish('cityhall-iron', 0x5b5d61) },
     { part: gold, material: finish('cityhall-door-yellow', 0xd9bb62) },
   ]

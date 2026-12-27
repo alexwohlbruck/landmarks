@@ -125,7 +125,7 @@
  */
 import { closed } from './close-backs'
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { bar, writeLods } from './milan-san-siro'
 import { LOGO, crest, logo } from './rostock-ostseestadion-crest'
 import { face, vadd, vsub, vmul, vlerp, nrm3, crs } from './seoul-world-cup-stadium'
@@ -198,9 +198,7 @@ function build(detail: boolean) {
   /** A square post, closed at its foot A; smooth-shaded in the low model, which halves its vertices. */
   const post = (p: Part, A: V3, B: V3, w: number, up: V3) => (detail ? bar(p, A, B, w, w, up, true) : rod(p, A, B, w * Math.SQRT1_2, 4, up, undefined, 1))
 
-  const white = new Part(), solar = new Part(), win = new Part(), blue = new Part(), red = new Part(), grass = new Part()
-  // the lamp faces share the window glass: dark by day, glowing at night
-  const lamp = win
+  const white = new Part(), solar = new Part(), win = new Part(), lamp = new Part(), blue = new Part(), red = new Part(), grass = new Part()
 
   // ------------------------------------------------------------ the roof
   {
@@ -742,6 +740,7 @@ function build(detail: boolean) {
     { part: white, material: finish('ost-white', 0xe3e4e0) },
     { part: solar, material: { ...finish('ost-solar', 0x576173), floodlight: under } },
     { part: win, material: { ...PALETTE.window, color: 0x5f7a88 } },
+    { part: lamp, material: FLOODLIGHT },
     { part: blue, material: { ...finish('ost-blue', 0x3d76bc), floodlight: glow } },
     { part: red, material: finish('ost-red', 0xd0453c) },
     { part: grass, material: finish('grass', 0x86a861) },
