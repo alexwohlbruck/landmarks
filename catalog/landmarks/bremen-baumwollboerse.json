@@ -1,0 +1,18 @@
+{
+  "id": "bremen-baumwollboerse",
+  "name": "Baumwollbörse",
+  "model": "bremen-baumwollboerse",
+  "place": "bremen",
+  "lng": 8.80708,
+  "lat": 53.07459,
+  "bearing": 42.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/164231491",
+    "way/111503789",
+    "way/247310773",
+    "way/247310763"
+  ],
+  "wikidata": "Q907529"
+}

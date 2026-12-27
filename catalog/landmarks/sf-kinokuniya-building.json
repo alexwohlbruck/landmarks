@@ -1,0 +1,14 @@
+{
+  "id": "sf-kinokuniya-building",
+  "name": "Kinokuniya Building",
+  "model": "sf-kinokuniya-building",
+  "place": "san-francisco-bay-area",
+  "lng": -122.4318734,
+  "lat": 37.7849673,
+  "bearing": 351,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/148481438"
+  ]
+}

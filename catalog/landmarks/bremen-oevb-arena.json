@@ -1,0 +1,28 @@
+{
+  "id": "bremen-oevb-arena",
+  "name": "ÖVB-Arena",
+  "model": "bremen-oevb-arena",
+  "place": "bremen",
+  "lng": 8.81686,
+  "lat": 53.08682,
+  "bearing": 52.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/1298065002",
+    "way/311484738",
+    "way/311484741",
+    "way/311484744",
+    "way/311484748",
+    "way/311484749",
+    "way/311484750",
+    "way/311484753",
+    "way/311484754",
+    "way/311484756",
+    "way/311554220",
+    "way/311554222",
+    "way/311554224",
+    "way/311554253"
+  ],
+  "wikidata": "Q315696"
+}

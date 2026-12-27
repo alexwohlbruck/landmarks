@@ -1,0 +1,16 @@
+{
+  "id": "rostock-steintor",
+  "name": "Steintor",
+  "model": "rostock-steintor",
+  "place": "rostock",
+  "lng": 12.140853,
+  "lat": 54.086609,
+  "bearing": -1.1,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2341716",
+  "replaces": [
+    "way/34479540",
+    "way/232910509"
+  ]
+}

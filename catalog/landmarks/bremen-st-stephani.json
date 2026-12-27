@@ -1,0 +1,20 @@
+{
+  "id": "bremen-st-stephani",
+  "name": "St. Stephani",
+  "model": "bremen-st-stephani",
+  "place": "bremen",
+  "wikidata": "Q1750008",
+  "lng": 8.7942014,
+  "lat": 53.0808346,
+  "bearing": 357,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/163457337",
+    "way/188688210",
+    "way/188688211",
+    "way/224647498",
+    "way/224647499",
+    "way/224647500"
+  ]
+}

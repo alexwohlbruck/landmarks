@@ -1,0 +1,30 @@
+{
+  "id": "stuttgart-schleyer-halle-porsche-arena",
+  "name": "Hanns-Martin-Schleyer-Halle und Porsche-Arena",
+  "model": "stuttgart-schleyer-halle-porsche-arena",
+  "place": "stuttgart",
+  "lng": 9.2271996,
+  "lat": 48.7938099,
+  "bearing": 39.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q648057",
+  "replaces": [
+    "way/1069653678",
+    "way/24169069",
+    "way/1069797443",
+    "way/1069797444",
+    "way/1076312036",
+    "way/25954883",
+    "way/24174993",
+    "way/935879081",
+    "way/1069653677",
+    "way/1070004386",
+    "way/1070004387",
+    "way/1070004388",
+    "way/1070004389",
+    "way/1070004390",
+    "way/1070004391",
+    "way/1070004392"
+  ]
+}

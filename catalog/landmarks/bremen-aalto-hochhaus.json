@@ -1,0 +1,15 @@
+{
+  "id": "bremen-aalto-hochhaus",
+  "name": "Aalto-Hochhaus",
+  "model": "bremen-aalto-hochhaus",
+  "place": "bremen",
+  "lng": 8.89329,
+  "lat": 53.081873,
+  "bearing": 332.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/162130229"
+  ],
+  "wikidata": "Q300972"
+}

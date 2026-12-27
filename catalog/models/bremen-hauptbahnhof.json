@@ -1,0 +1,142 @@
+{
+  "id": "bremen-hauptbahnhof",
+  "file": "models/bremen-hauptbahnhof.glb",
+  "source": "generators/bremen-hauptbahnhof.ts",
+  "detail": "models/bremen-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "train-shed",
+    "brick",
+    "19th-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bremen's main railway station of 1889 by Hubert Stier, with an arched brick entrance hall between two pylons, end pavilions with stair turrets, and a wide arched train shed over the platforms behind.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremen October 2012-12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_October_2012-12.jpg",
+      "author": "Alvesgaspar",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Hbf pano.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hbf_pano.jpg",
+      "author": "Daniel Schwen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hauptbahnhof Empfangsgebäude (2025).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hauptbahnhof_Empfangsgeb%C3%A4ude_(2025).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hbf front.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hbf_front.jpg",
+      "author": "Freddy2001",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hauptbahnhof (2013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hauptbahnhof_(2013).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Train sheds at Bremen Hbf.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Train_sheds_at_Bremen_Hbf.jpg",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen HBF Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_HBF_Nacht.jpg",
+      "author": "Hwyrd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hauptbahnhof mit Umsteigebahnhof bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hauptbahnhof_mit_Umsteigebahnhof_bei_Nacht.jpg",
+      "author": "Thomas Kniess",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hbf - Teilansicht des Empfangsgebäudes (2016).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hbf_-_Teilansicht_des_Empfangsgeb%C3%A4udes_(2016).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hauptbahnhof - Allegorie Eisenbahnverkehr (2013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hauptbahnhof_-_Allegorie_Eisenbahnverkehr_(2013).jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Hauptbahnhof - Eckpfeiler links (2013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hauptbahnhof_-_Eckpfeiler_links_(2013).jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Hauptbahnhof - Eckpfeiler rechts (2013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hauptbahnhof_-_Eckpfeiler_rechts_(2013).jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Hbf Fassadendetail Bremer Wappen (2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hbf_Fassadendetail_Bremer_Wappen_(2023).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hbf Fassadendetail Reichsadler, Uhr, Merkur (2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hbf_Fassadendetail_Reichsadler,_Uhr,_Merkur_(2023).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hbf Fassadendetail Schifffahrt (2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hbf_Fassadendetail_Schifffahrt_(2023).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Hbf Fassadendetail Eisenbahn (2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Hbf_Fassadendetail_Eisenbahn_(2023).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

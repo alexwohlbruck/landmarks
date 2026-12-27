@@ -2,6 +2,7 @@
 import type { ModelViewerElement } from '@google/model-viewer'
 import { DataTexture, EquirectangularReflectionMapping, LinearFilter, Mesh, MeshStandardMaterial, SRGBColorSpace, type Object3D, type Texture } from 'three'
 import { skyPixels } from '../src/metal-sky'
+import { glaze } from './glass'
 
 const WIDTH = 512
 
@@ -17,7 +18,8 @@ export function metalsIn(root: Object3D): MeshStandardMaterial[] {
 
 const skies = new Map<boolean, Texture>()
 /**
- * Give the metal of the model a 3D preview has just loaded its sky. Only the
+ * Give the metal of the model a 3D preview has just loaded its sky, and by day
+ * its glazing the reflection in web/glass.ts. Only the
  * metal: an `environment-image` would light the matte parts blue as well.
  * model-viewer has no public way to its three.js scene, so if a later version
  * moves it, metal falls back to reflecting the viewer's neutral light.
@@ -26,6 +28,7 @@ export function reflectSky(viewer: ModelViewerElement, night: boolean) {
   const key = Object.getOwnPropertySymbols(viewer).find(symbol => symbol.description === 'scene')
   const scene = key && (viewer as unknown as Record<symbol, Object3D & { queueRender?: () => void }>)[key]
   if (!scene) return
+  if (!night) glaze(scene)
   for (const material of metalsIn(scene)) {
     if (!skies.has(night)) skies.set(night, skyTexture(night))
     material.envMap = skies.get(night)!

@@ -1,0 +1,15 @@
+{
+  "id": "neubrandenburg-st-georg",
+  "name": "St. Georg",
+  "model": "neubrandenburg-st-georg",
+  "place": "neubrandenburg",
+  "lng": 13.2471919,
+  "lat": 53.5576077,
+  "bearing": 0.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/139352893"
+  ],
+  "wikidata": "Q1752900"
+}

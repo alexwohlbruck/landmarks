@@ -1,0 +1,130 @@
+{
+  "id": "schwerin-rathaus",
+  "file": "models/schwerin-rathaus.glb",
+  "detail": "models/schwerin-rathaus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-rathaus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "tudor-gothic-revival",
+    "government",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Schwerin's Altstädtisches Rathaus on the Markt, four older gabled houses joined in 1835 by Georg Adolph Demmler's crenellated Tudor-Gothic front with two corner pavilions, a gilded horseman on the central merlon and a passage through to the Schlachtermarkt.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Town hall of Schwerin (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_hall_of_Schwerin_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Town hall of Schwerin (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_hall_of_Schwerin_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin, das Rathaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_das_Rathaus.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Town hall (Schwerin).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_hall_(Schwerin).jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Rathaus von Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_von_Schwerin.jpg",
+      "author": "Dr.Xos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2012.02.26.145527 Rathaus Markt Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.145527_Rathaus_Markt_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "Schwerin Rathaus Ostseite 2008-06-20 002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Rathaus_Ostseite_2008-06-20_002.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schwerin Rathaus 2008-06-20 003.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Rathaus_2008-06-20_003.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schwerin Rathaus Reiterfigur 2008-06-20 004.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Rathaus_Reiterfigur_2008-06-20_004.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schwerin Markt Blick vom Dom 2014-05-10 22.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Markt_Blick_vom_Dom_2014-05-10_22.JPG",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Blick über schwerin2016 14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_%C3%BCber_schwerin2016_14.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin town hall snow (4362455398).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_town_hall_snow_(4362455398).jpg",
+      "author": "Harald Hoyer",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 97839353 and building parts",
+      "url": "https://www.openstreetmap.org/way/97839353",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

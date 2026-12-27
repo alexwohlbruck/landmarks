@@ -1,0 +1,15 @@
+{
+  "id": "bremen-haus-des-glockenspiels",
+  "name": "Haus des Glockenspiels",
+  "model": "bremen-haus-des-glockenspiels",
+  "place": "bremen",
+  "lng": 8.8057972,
+  "lat": 53.0748338,
+  "bearing": 150,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/170465385"
+  ],
+  "wikidata": "Q1590888"
+}

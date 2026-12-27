@@ -1,0 +1,178 @@
+{
+  "id": "bremen-modersohn-haus",
+  "file": "models/bremen-modersohn-haus.glb",
+  "source": "generators/bremen-modersohn-haus.ts",
+  "detail": "models/bremen-modersohn-haus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "expressionism",
+    "brick",
+    "boettcherstrasse"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bernhard Hoetger's expressionist brick museum of 1926-1927 for the painter Paula Modersohn-Becker, with an egg-domed tower, a curving terrace and the gilded Bringer of Light over the way into Böttcherstraße.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hinter dem Schütting 10 - jh15.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hinter_dem_Schütting_10_-_jh15.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Northern facade of Paula Modersohn-Becker Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Northern_facade_of_Paula_Modersohn-Becker_Museum.jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Paula Modersohn-Becker Museum - Terasse jh15.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paula_Modersohn-Becker_Museum_-_Terasse_jh15.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Böttcherstraße bremen 2019-04-19 -3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Böttcherstraße_bremen_2019-04-19_-3.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Böttcherstraße 8 DSC00011 A.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Böttcherstraße_8_DSC00011_A.jpg",
+      "author": "Luccio1973 Rolf-Bernd Hechler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Paula Modersohn-Becker Museum Fassade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paula_Modersohn-Becker_Museum_Fassade.jpg",
+      "author": "Alraunenstern",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Paula Modersohn-Becker Museum Innenhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Paula_Modersohn-Becker_Museum_Innenhof.jpg",
+      "author": "Jardín de flores",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Muzej Paula Modersohn-Becker u Bremenu, Njemačka, prvi muzej na svijetu posvećen jednoj umjetnici 2024 06 44 46 692000.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Muzej_Paula_Modersohn-Becker_u_Bremenu,_Njemačka,_prvi_muzej_na_svijetu_posvećen_jednoj_umjetnici_2024_06_44_46_692000.jpeg",
+      "author": "Hana Gaon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of Böttcherstraße in Bremen (05).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Böttcherstraße_in_Bremen_(05).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of Böttcherstraße in Bremen (06).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Böttcherstraße_in_Bremen_(06).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Modersohn-Becker Museum - Eingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Modersohn-Becker_Museum_-_Eingang.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Böttcherstraße bremen 2019-04-19 -1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Böttcherstraße_bremen_2019-04-19_-1.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Böttcherstraße 8 DSC00008.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Böttcherstraße_8_DSC00008.JPG",
+      "author": "Luccio1973 Rolf-Bernd Hechler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Böttcherstraße 8 DSC00012 A.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Böttcherstraße_8_DSC00012_A.jpg",
+      "author": "Luccio1973 Rolf-Bernd Hechler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Böttcherstraße 10 DSC00005 A.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Böttcherstraße_10_DSC00005_A.jpg",
+      "author": "Luccio1973 Rolf-Bernd Hechler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Böttcherstraße, das Paula Modersohn-Becker Museum.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Böttcherstraße,_das_Paula_Modersohn-Becker_Museum.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Der Lichtbringer by Bernhard Hoetger in Bremen, Böttcherstraße 0456.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Der_Lichtbringer_by_Bernhard_Hoetger_in_Bremen,_Böttcherstraße_0456.jpg",
+      "author": "Meisam",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Paula Modersohn-Becker Museum-Bötcherstraße-Bremen-2024-msu-8334-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paula_Modersohn-Becker_Museum-Bötcherstraße-Bremen-2024-msu-8334-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HB Böttcherstraße 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HB_Böttcherstraße_1.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Boettcherstr image 0019.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstr_image_0019.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Boettcherstr image 0039.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstr_image_0039.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Böttcherstraße in Bremen 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Böttcherstraße_in_Bremen_1.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}
