@@ -47,15 +47,24 @@
  * station's outside walls, the fronts of the two eastern roofs, which no
  * photo shows. Any dragon theming added outside since 2016 is not
  * photographed under an open licence and is not modelled.
- * Left out: the train, ivy, trees, paths, the footbridge and terraces west of
+ * Left out: ivy, trees, paths, the footbridge and terraces west of
  * the hall, the monorail that passes over.
  *
  * Clearance (estimated): The opening in the cliff where the track leaves the hall.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the train, a little steam engine with a
+ * row under its cab roof and nine open cars of two rows of two (38 seats, as published), makes
+ * the ride's two laps in a loop of about 95 s, empty. Motors drive it all the way, so its pace
+ * is set, not reckoned: 21 to 34 km/h (45 km/h published, which the bends drawn here would not
+ * bear). In the hall it is out of sight. Frame 0 has it standing in the station. The engine's
+ * front, its colours and the cars' battened sides are from "Grottenblitz.JPG", 2013; its
+ * length, wheels and boiler behind the front and the cars' seats are estimated.
  */
 import { add, bore, clearOf, mul, poly, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { lowTrack, pipeTrack, spline, trackLength } from './heidepark-indy-blitz'
 import { Part, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
+import { train, type CarParts, type Place } from './coaster-train'
 
 const D = 70.0, ANCHOR: P2 = [172, -182]
 /** DGM1, m NHN, rows south to north. */
@@ -186,7 +195,7 @@ function build(fine: boolean) {
     // `house` counts its width to the left of the ridge's direction, so it is laid out from the south end.
     house([155.21, -176.96], [-0.415, 0.91], L, B, z, { over: 0.8, wall: P.white, gable: P.timber })
   }
-  return { P, M, house, pane, plane, g, tri }
+  return { P, M, house, pane, plane, g, tri, F }
 }
 
 /** The houses, kept apart from the hall so each can be read on its own. */
@@ -278,12 +287,73 @@ function houses(k: ReturnType<typeof build>, fine: boolean) {
   }
 }
 
+const GREEN = finish('loco-green', 0x2f7d6a, 0.6), BLACK = finish('loco-black', 0x303136)
+/** Metres from one car to the next. */
+const PITCH = 2
+/**
+ * The train: a little steam engine with one row under its cab roof, then nine open cars
+ * of two rows of two, boarded in brown with pale battens. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const wheels = (p: Part, X: number[]) => { for (const x of X) for (const s of [1, -1]) tube(p, [[x, s * 0.45, 0.14], [x, s * 0.55, 0.14]], [0.14, 0.14], 7, true) }
+  const seat = (brown: Part, black: Part, x: number) => { slab(black, [x + 0.24, 0, 0.62], [0.24, 0, 0], [0, 0.5, 0], [0, 0, 0.08], 'd'); slab(brown, [x - 0.03, 0, 0.88], [0.05, 0, 0], [0, 0.5, 0], [-0.07, 0, 0.36], 'd') }
+  const engine = (): CarParts => {
+    const brown = new Part(), black = new Part(), green = new Part(), white = new Part()
+    slab(black, [0.08, 0, 0.36], [1.06, 0, 0], [0, 0.56, 0], [0, 0, 0.09])
+    wheels(black, [0.75, 0.3, -0.6])
+    // Boiler, smokebox door, chimney with the lamp before it, dome.
+    tube(black, [[0, 0, 0.76], [1.08, 0, 0.76]], [0.32, 0.32], 12); tube(green, [[1.05, 0, 0.76], [1.11, 0, 0.76]], [0.3, 0.27], 12, true)
+    for (const z of [0.86, 0.67]) poly(white, [[1.118, 0.14, z - 0.03], [1.118, -0.14, z - 0.03], [1.118, -0.14, z + 0.03], [1.118, 0.14, z + 0.03]], [1, 0, 0])
+    tube(black, [[0.8, 0, 1.04], [0.8, 0, 1.3], [0.8, 0, 1.42]], [0.09, 0.09, 0.15], 8, true); tube(green, [[0.35, 0, 1.04], [0.35, 0, 1.2]], [0.13, 0.08], 8, true)
+    tube(black, [[0.86, 0, 1.18], [1.02, 0, 1.18]], [0.11, 0.11], 8, 'both'); tube(white, [[1.0, 0, 1.18], [1.03, 0, 1.18]], [0.085, 0.085], 8, true)
+    // Buffer beam: two lamps over two white buffers.
+    slab(brown, [1.12, 0, 0.36], [0.05, 0, 0], [0, 0.58, 0], [0, 0, 0.1])
+    for (const s of [1, -1]) { tube(black, [[0.98, s * 0.46, 0.6], [1.14, s * 0.46, 0.6]], [0.1, 0.1], 7, 'both'); tube(white, [[1.16, s * 0.36, 0.34], [1.27, s * 0.36, 0.34]], [0.1, 0.1], 8, true) }
+    // Cab: boarded to the waist, posts, a bowed roof edged in green.
+    for (const s of [1, -1]) {
+      slab(brown, [-0.48, s * 0.55, 0.72], [0.48, 0, 0], [0, 0.03, 0], [0, 0, 0.28])
+      slab(brown, [0.02, s * 0.44, 0.78], [0.03, 0, 0], [0, 0.14, 0], [0, 0, 0.32])
+      for (const x of [0.01, -0.94]) slab(brown, [x, s * 0.55, 1.28], [0.035, 0, 0], [0, 0.035, 0], [0, 0, 0.3], 'dD')
+      const e: V3[] = [[0.14, s * 0.66, 1.56], [-1.02, s * 0.66, 1.56], [-1.02, 0, 1.7], [0.14, 0, 1.7]]
+      poly(black, e, [0, s * 0.2, 1]); poly(brown, e.map((q) => sub(q, [0, 0, 0.05])), [0, 0, -1])
+      for (const [x, k] of [[0.14, 1], [-1.02, -1]]) poly(green, [[x, s * 0.66, 1.49], [x, s * 0.66, 1.56], [x, 0, 1.7], [x, 0, 1.63]], [k, 0, 0])
+      poly(green, [e[0], e[1], sub(e[1], [0, 0, 0.07]), sub(e[0], [0, 0, 0.07])], [0, s, 0])
+    }
+    seat(brown, black, -0.8)
+    return [{ part: brown, material: TIMBER }, { part: black, material: BLACK }, { part: green, material: GREEN }, { part: white, material: WHITE }]
+  }
+  const coach = (): CarParts => {
+    const brown = new Part(), black = new Part(), white = new Part()
+    slab(black, [0, 0, 0.34], [0.9, 0, 0], [0, 0.5, 0], [0, 0, 0.08]); wheels(black, [0.55, -0.55])
+    for (const s of [1, -1]) {
+      slab(brown, [0, s * 0.55, 0.64], [0.9, 0, 0], [0, 0.03, 0], [0, 0, 0.24])
+      slab(white, [0, s * 0.56, 0.91], [0.92, 0, 0], [0, 0.045, 0], [0, 0, 0.035], 'D')
+      for (const x of [-0.86, -0.43, 0, 0.43, 0.86]) poly(white, [[x - 0.035, s * 0.585, 0.42], [x + 0.035, s * 0.585, 0.42], [x + 0.035, s * 0.585, 0.88], [x - 0.035, s * 0.585, 0.88]], [0, s, 0])
+    }
+    slab(brown, [0.88, 0, 0.64], [0.03, 0, 0], [0, 0.53, 0], [0, 0, 0.24], 'bB')
+    seat(brown, black, 0.12); seat(brown, black, -0.78)
+    return [{ part: brown, material: TIMBER }, { part: black, material: BLACK }, { part: white, material: WHITE }]
+  }
+  const first = engine(), rest = coach()
+  return Array.from({ length: 10 }, (_, i) => (i ? rest : first))
+}
+/** The train on its way: motors drive it, so its speed is set stretch by stretch, and it makes two laps, laid end to end here. */
+function run(F: ReturnType<typeof build>['F']) {
+  const lap = trackLength(F), two: Place[] = [0, 1].flatMap((n) => F.map((f) => ({ p: f.p, t: f.t, up: f.up, s: f.s + n * lap })))
+  const [x, y] = [189 - ANCHOR[0], -157.4 - ANCHOR[1]], start = F.reduce((a, b) => (Math.hypot(b.p[0] - x, b.p[1] - y) < Math.hypot(a.p[0] - x, a.p[1] - y) ? b : a)).s
+  // Metres along the lap where the motors reach each speed, m/s: slower up to the crossing, fast through the hall.
+  const paces: [number, number][] = [[165, 6], [205, 6], [232, 7.5], [275, 8], [lap, 9.5], [lap + 80, 9], [lap + 112, 8]]
+  const drives = [0, 1].flatMap((n) => [...(n ? [[start, 8] as [number, number]] : []), ...paces].map(([s, speed]) => ({ s: s + n * lap, speed }))).map((q, i, a) => ({ from: i ? a[i - 1].s : start + 0.5, to: q.s, speed: q.speed }))
+  return train(two, trainCars(), { start, lift: start + 0.5, crest: start + 0.5, brake: start - 15, creep: 1.5, chain: 0.5, losses: [0, 0], dwell: 10, drives }, { pitch: PITCH, base: 1.2, off: 0.06, twist: 1.5 })
+}
+
 for (const fine of [false, true]) {
-  const k = build(fine); houses(k, fine)
+  const k = build(fine), ride = fine ? run(k.F) : undefined; houses(k, fine)
   const P = k.P, parts: [Part, Swatch][] = [[P.roof, ROOF], [P.grey, GREY], [P.rock, ROCK], [P.timber, TIMBER], [P.white, WHITE], [P.window, WINDOW]]
   const out = new URL(`../models/heidepark-grottenblitz${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
   // The deepest walls stop on the datum.
   for (const [p] of parts) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i])
-  await Bun.write(out, writeGlb('Grottenblitz', parts.map(([part, material]) => ({ part, material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 19.5, trackLength: 370 }))
+  await Bun.write(out, writeGlb('Grottenblitz', parts.map(([part, material]) => ({ part, material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 19.5, trackLength: 370 }, ride))
+  if (ride) console.log(ride.report)
 }
 console.log('anchor', toLonLat(ANCHOR).map((v) => v.toFixed(7)).join(', '))
