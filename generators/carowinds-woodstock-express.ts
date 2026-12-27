@@ -269,19 +269,25 @@ function station(P: Parts, fine: boolean) {
     }
   }
 }
-/** The shed the spare train stands in: a gabled roof on boarded walls, the spur's end open. */
+/**
+ * The shed the spare train stands in: a gabled roof on boarded walls. The lidar's roof is 4.3 m wide and its north
+ * end reaches over the edge of the first turnaround, so the walls and the dark way in stand back from the track.
+ */
 function shed(P: Parts, fine: boolean) {
-  const c = M(358.4, -189.1), u: V3 = [-0.135, -0.991, 0], v: V3 = [0.991, -0.135, 0], g = (a: number, b: number, z: number): V3 => { const q = add(c, add(mul(u, a), mul(v, b))); return [q[0], q[1], z - DATUM] }
-  const [L, W, R] = [5.8, 2.5, 5.5]
+  const c = M(358.7, -189.14), u: V3 = [-0.135, -0.991, 0], v: V3 = [0.991, -0.135, 0], g = (a: number, b: number, z: number): V3 => { const q = add(c, add(mul(u, a), mul(v, b))); return [q[0], q[1], z - DATUM] }
+  const [L, W, R, B, Y] = [5.8, 2.2, 5.5, 3.8, 1.9]
   for (const s of [1, -1]) {
-    poly(P.track, [g(-R, s * 2.2, DATUM), g(R, s * 2.2, DATUM), g(R, s * 2.2, 200.1), g(-R, s * 2.2, 200.1)], mul(v, s))
+    poly(P.track, [g(-B, s * Y, DATUM), g(R, s * Y, DATUM), g(R, s * Y, 200.1), g(-B, s * Y, 200.1)], mul(v, s))
     for (const [h, n, m] of [[0, 1, P.dark], [0.15, -1, P.roof]] as [number, number, Part][]) if (n > 0 || fine) poly(m, [g(-L, 0, 200.75 - h), g(L, 0, 200.75 - h), g(L, s * W, 200.05 - h), g(-L, s * W, 200.05 - h)], add(mul(v, s * 0.27 * n), [0, 0, n]))
-    poly(s > 0 ? P.track : P.dark, [g(s * R, -2.2, DATUM), g(s * R, 2.2, DATUM), g(s * R, 2.2, 200.1), g(s * R, 0, 200.7), g(s * R, -2.2, 200.1)], mul(u, s))
+    const e = s > 0 ? R : -B
+    poly(s > 0 ? P.track : P.dark, [g(e, -Y, DATUM), g(e, Y, DATUM), g(e, Y, 200.1), g(e, 0, 200.7), g(e, -Y, 200.1)], mul(u, s))
   }
+  // The post under the roof's corner away from the track.
+  beam(P.track, g(-R, Y, DATUM), g(-R, Y, 200.05), u, fine ? 0.2 : 0.35)
 }
 /** The spur to the train shed. */
 function spur(P: Parts, fine: boolean) {
-  const way = [M(360.6, -180.9, 197.7), M(359, -184.2, 197.75)]
+  const way = [M(360.6, -180.9, 197.3), M(359.2, -185.4, 197.3)]
   for (let k = 0; k + 1 < way.length; k++) {
     const [a, b] = [way[k], way[k + 1]], l = unit(cross(UP, unit(sub(b, a))))
     slab(P.deck, add(mul(add(a, b), 0.5), [0, 0, -0.15]), mul(sub(b, a), 0.5), mul(l, 1.25), [0, 0, 0.15], 'aA')

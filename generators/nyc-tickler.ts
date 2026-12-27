@@ -146,9 +146,10 @@ function lift(P: Parts, F: Hang[], fine: boolean) {
   }
   poly(P.cream, [[IN, 0.02], [OUT, 0.02], [OUT, -0.4], [IN, -0.4]].map(([l, u]) => off(K[0], -l, u)), mul(K[0].t, -1)); poly(P.cream, [[IN, 0.02], [OUT, 0.02], [OUT, -0.4], [IN, -0.4]].map(([l, u]) => off(end, -l, u)), end.t)
   if (fine) handrail(P.blue, K.map((f) => off(f, 0.05 - OUT, 0.02)))
+  // The hoops' inner posts stand on the stair, clear of the car, 0.78 m wide to either side.
   const n = fine ? 7 : 4
   for (let k = 0; k < n; k++) {
-    const s = FOOT + 3 + ((CREST - FOOT - 4.5) * k) / (n - 1), f = L.reduce((m, q) => (Math.abs(q.s - s) < Math.abs(m.s - s) ? q : m)), z = f.p[2], a: V3 = [f.p[0] + IN, f.p[1], z], b: V3 = [f.p[0] + OUT + 0.03, f.p[1], z], r = fine ? 0.05 : 0.09
+    const s = FOOT + 3 + ((CREST - FOOT - 4.5) * k) / (n - 1), f = L.reduce((m, q) => (Math.abs(q.s - s) < Math.abs(m.s - s) ? q : m)), z = f.p[2], a: V3 = [f.p[0] + (fine ? 0.92 : IN), f.p[1], z], b: V3 = [f.p[0] + OUT + 0.03, f.p[1], z], r = fine ? 0.05 : 0.09
     for (const q of [a, b]) rod(P.cream, q, add(q, [0, 0, 2]), r, 3)
     hoop(P.cream, fine ? P.bulb : undefined, add(a, [0, 0, 2]), add(b, [0, 0, 2]), 0.35, r, fine ? 6 : 3)
   }

@@ -262,11 +262,13 @@ function walks(P: Parts, F: TrackFrame[], fine: boolean) {
   // The deck is level across while the track above it banks: metre of track, height.
   const D = ([[112, 208], [114, 207.45], [116, 206.95], [118, 206.45], [120, 205.95], [122, 205.7], [124, 205.6], [126, 205.7], [128, 206.1], [130, 206.6], [132, 207.05], [134, 207.6]] as P2[]).filter((_, i) => fine || i % 3 === 0 || i === 11)
   const Q = D.map(([s, h]) => { const f = F[near(s)], r = unit([f.t[1], -f.t[0], 0]), q = (w: number): V3 => [f.p[0] + r[0] * w, f.p[1] + r[1] * w, h - DATUM], n = Math.abs(s - 123) / 11; return { r, a: q(0.62 + n * 0.1), b: q(2 + n * 0.3), f } }), T: V3 = [0, 0, fine ? -0.15 : -0.35]
+  /** Whether a line keeps out of the cars' way, 0.78 m to either side and 1.6 m up. */
+  const passes = (w: V3[], i: number) => w.every((a, k) => !k || Array.from({ length: 31 }, (_, m) => add(w[k - 1], mul(sub(a, w[k - 1]), m / 30))).every((c) => F.slice(near(D[i][0] - 8), near(D[i][0] + 8)).every((f) => { const v = sub(c, f.p), u = dot(v, f.up); return Math.abs(dot(v, f.t)) > 0.3 || Math.abs(dot(v, f.left)) > 0.92 || u < -0.3 || u > 1.72 })))
   for (let i = 0; i + 1 < Q.length; i++) {
     const { a, b, r } = Q[i], g = Q[i + 1]
     poly(P.white, [a, b, g.b, g.a], Z); poly(P.white, [a, b, g.b, g.a].map((c) => add(c, T)), DOWN); poly(P.white, [b, g.b, add(g.b, T), add(b, T)], r); poly(P.white, [a, g.a, add(g.a, T), add(a, T)], mul(r, -1))
-    // Brackets from the spine carry it.
-    if (fine && i % 2 === 0) tube(P.white, [on(Q[i].f, 0, -SPINE), add(b, [0, 0, -0.2])], [0.08, 0.08], 4)
+    // Brackets from the spine carry it, bent round the train where the track hangs over ("Where I Go 0525").
+    if (fine && i % 2 === 0) { const f = Q[i].f, g = dot(f.left, r) < 0 ? -1 : 1, c = on(f, 0, -SPINE), e = add(b, [0, 0, -0.2]), way = [[c, e], ...[1, 1.2, 1.4].flatMap((l) => [g, -g].flatMap((k) => [[c, on(f, k * l, -0.5), e], [c, on(f, k * l, -0.5), on(f, k * l, 1.8), e]]))].find((w) => passes(w, i)); if (way) tube(P.white, way, way.map(() => 0.08), 4); else console.log('no way for the bracket at', D[i][0]) }
   }
   for (const [q, s] of [[Q[0], -1], [Q[Q.length - 1], 1]] as [(typeof Q)[0], number][]) poly(P.white, [q.a, q.b, add(q.b, T), add(q.a, T)], mul(q.f.t, s))
   if (fine) { rail(P.white, Q.map((q) => add(q.b, mul(q.r, -0.05))), 3); rail(P.white, [Q[0].b, Q[0].a], 3); rail(P.white, [Q[Q.length - 1].b, Q[Q.length - 1].a], 3) }
@@ -291,7 +293,14 @@ function buildings(P: Parts, F: TrackFrame[], fine: boolean) {
   // The standing seams, and the platforms either side of the track.
   if (fine) for (let u = -U + 1.4; u < U; u += 1.4) { const k = Math.min(1, (U - Math.abs(u)) / H); for (const g of [1, -1]) { const c = S(u, g * A, EAVE + 0.02), d = S(u, g * A * (1 - k), EAVE + (RIDGE - EAVE) * k + 0.02); tube(P.white, [c, d], [0.05, 0.05], 3) } }
   const f = F[near(65)], off = dot(sub(f.p, S(0, 0, 197)), n), FLOOR = 197.35
-  for (const [a0, a1] of [[off + 0.95, A - 0.3], [-A + 0.3, off - 0.95]]) { box(P.cream, -U + 0.6, U - 0.6, a0, a1, FLOOR - 0.2, FLOOR); box(P.wood, -U + 0.8, U - 0.8, a0 + 0.1, a1 - 0.1, 194.6, FLOOR - 0.2, 'dD') }
+  // The track runs 2.7 degrees off the roof's line: the platforms' inner edges follow the track.
+  const edged = (a0: number, a1: number) => {
+    const g = a0 > -A + 0.5 ? 1 : -1, slope = dot(f.t, n) / dot(f.t, e), at = (u: number) => off + (u - dot(sub(f.p, S(0, 0, 197)), e)) * slope + g * 0.95, far = g > 0 ? a1 : a0, V = U - 0.6
+    const top = [S(-V, at(-V), FLOOR), S(V, at(V), FLOOR), S(V, far, FLOOR), S(-V, far, FLOOR)], mid = mul(add(top[0], top[2]), 0.5), T: V3 = [0, 0, -0.2]
+    poly(P.cream, top, Z); poly(P.cream, top.map((c) => add(c, T)), DOWN)
+    top.forEach((c, i) => { const d = top[(i + 1) % 4], o = sub(mul(add(c, d), 0.5), mid), w = sub(d, c), q: V3 = [w[1], -w[0], 0]; poly(P.cream, [c, d, add(d, T), add(c, T)], dot(q, o) > 0 ? q : mul(q, -1)) })
+  }
+  for (const [a0, a1] of [[off + 0.95, A - 0.3], [-A + 0.3, off - 0.95]]) { if (fine) edged(a0, a1); else box(P.cream, -U + 0.6, U - 0.6, a0, a1, FLOOR - 0.2, FLOOR); box(P.wood, -U + 0.8, U - 0.8, a0 + 0.1, a1 - 0.1, 194.6, FLOOR - 0.2, 'dD') }
   for (const u of fine ? [-9, -4.5, 0, 4.5, 9] : [-9, 9]) for (const a of [-A + 0.25, A - 0.25]) box(P.white, u - 0.1, u + 0.1, a - 0.1, a + 0.1, FLOOR, EAVE - 0.25, 'dD')
   if (fine) for (const a of [-A + 0.35, A - 0.35]) rail(P.wood, [S(-U + 0.7, a, FLOOR), S(U - 0.7, a, FLOOR)], 2.2)
   for (const [q0, q1, z0, z1] of [[[9.6, -19.8], [23.4, -29.6], 195.9, FLOOR], [[27.2, -43.6], [16, -36.9], 196.3, FLOOR]] as [P2, P2, number, number][]) {

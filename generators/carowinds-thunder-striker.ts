@@ -358,7 +358,8 @@ function station(P: Parts, F: TrackFrame[], fine: boolean) {
   for (const [a, b] of [[-0.8, tv - 1.15], [tv + 1.15, 13]]) { box(P.grey, 0.2, L - 0.4, a, b, G - 0.7, FLOOR - 0.35, 'dD'); box(P.red, 0, L - 0.2, a - 0.15 * Number(a < 0), b, FLOOR - 0.35, FLOOR - 0.05); poly(P.grey, [S(0, a, FLOOR), S(L - 0.2, a, FLOOR), S(L - 0.2, b, FLOOR), S(0, b, FLOOR)], Z) }
   for (const [a, b] of fine ? [[3, 4.4], [9, 11.4], [16, 17.4]] : [[8, 12]]) poly(P.dark, [S(a, -0.84, G - 0.6), S(b, -0.84, G - 0.6), S(b, -0.84, G + 2.4), S(a, -0.84, G + 2.4)], se)
   if (fine) {
-    rail(P.red, [S(0.1, tv - 1.4, FLOOR), S(0.1, -0.8, FLOOR), S(20.4, -0.8, FLOOR)]); rail(P.red, [S(26.6, -0.8, FLOOR), S(26.7, tv - 1.4, FLOOR)]); rail(P.red, [S(0.1, tv + 1.4, FLOOR), S(0.1, 12.9, FLOOR), S(26.7, 12.9, FLOOR), S(26.7, tv + 1.4, FLOOR)])
+    // The rails end 1.6 m from the track: the outer seats reach 1.32.
+    rail(P.red, [S(0.1, tv - 1.6, FLOOR), S(0.1, -0.8, FLOOR), S(20.4, -0.8, FLOOR)]); rail(P.red, [S(26.6, -0.8, FLOOR), S(26.7, tv - 1.6, FLOOR)]); rail(P.red, [S(0.1, tv + 1.6, FLOOR), S(0.1, 12.9, FLOOR), S(26.7, 12.9, FLOOR), S(26.7, tv + 1.6, FLOOR)])
     // The stairs under the wing, two flights.
     const flight = (u0: number, u1: number, v: number, z0: number, z1: number) => { const N = 9; for (let i = 0; i < N; i++) { const k = (i + 0.5) / N; slab(P.grey, S(u0 + (u1 - u0) * k, v, z0 + (z1 - z0) * k), mul(e, 0.17), mul(n, 0.9), [0, 0, 0.06], 'aAbB') } for (const w of [-0.95, 0.95]) { const a = S(u0, v + w, z0), b = S(u1, v + w, z1); slab(P.red, mul(add(a, b), 0.5), mul(sub(b, a), 0.5), mul(n, 0.05), [0, 0, 0.2], 'aA'); rail(P.red, [a, b]) } }
     box(P.grey, 24.4, 26.2, -4.6, -0.8, FLOOR - 0.2, FLOOR); flight(24.4, 20.6, -1.9, FLOOR, 197.7); box(P.grey, 18.8, 20.6, -4.6, -0.9, 197.5, 197.7); flight(20.6, 24.4, -3.8, 197.7, G)

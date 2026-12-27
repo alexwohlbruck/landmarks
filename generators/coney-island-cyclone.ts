@@ -522,7 +522,11 @@ function structure(p: Part, detail: boolean) {
     const [A, B] = b.post, e = (k: number, sg: number): V3 => { const q = b.post[k], low = q && Math.hypot(q.x - f.p[0], q.y - f.p[1]) > 2.2 ? 0.6 : 0; return q ? [q.x, q.y, f.p[2] + f.left[2] * sg * 1.4 - (tun ? 0.75 : 0.5) - low] : on(f, sg * half(b.i, sg), -0.5) }
     if ((A || B) && (detail || tun)) {
       const own = (sg: number) => on(f, sg * (half(b.i, sg) - 0.03), tun ? -0.75 : -0.5), end = (k: number, sg: number) => (free([own(sg), e(k, sg)], 0.1, b.i, 3) ? e(k, sg) : own(sg))
-      bar(p, end(0, 1), end(1, -1), [0, 0, 1], detail ? 0.34 : 0.46, detail ? 0.28 : 0.4)
+      const line = detail && !tun ? [end(0, 1), own(1), own(-1), end(1, -1)] : [], A1 = end(0, 1), B1 = end(1, -1)
+      // Between posts that stand well out a straight beam would rise through the banked deck: there it is bent to lie under it.
+      const over = line.length && Array.from({ length: 21 }, (_, m) => add(A1, mul(sub(B1, A1), m / 20))).some((c) => { const v = sub(c, f.p); return Math.abs(dot(v, f.left)) < 0.95 && dot(v, f.up) > -0.4 })
+      if (over) line.forEach((c, m) => { if (m && Math.hypot(...sub(c, line[m - 1])) > 0.05) bar(p, line[m - 1], c, [0, 0, 1], 0.34, 0.28) })
+      else bar(p, A1, B1, [0, 0, 1], detail ? 0.34 : 0.46, detail ? 0.28 : 0.4)
     }
   }
   const done = new Set<string>(), id = (q: Post) => posts.indexOf(q)

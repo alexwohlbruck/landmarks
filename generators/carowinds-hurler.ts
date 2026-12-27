@@ -69,6 +69,7 @@
 import { ORIGIN, cutout, measured, report, toPark } from './carowinds-fury-325'
 import { shell } from './carowinds-vortex'
 import type { TrackFrame } from './coaster-kit'
+import { driveThrough } from './coaster-doorway'
 import { train, type CarParts } from './coaster-train'
 import { add, clearOf, dot, mul, openWalls, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { strokes, type Pt } from './lettering'
@@ -357,11 +358,13 @@ const st = (u: number, v: number, z: number): V3 => { const q = add(CORNER, add(
 function station(P: Parts, fine: boolean) {
   const [L, D] = WALLS, ring = ([[0, 0], [L, 0], [L, D], [0, D]] as P2[]).map(([u, v]) => st(u, v, 0).slice(0, 2) as P2)
   // The box, open where the track comes in from the brakes and leaves at the other end.
-  openWalls(P.wall, fine ? P.dark : P.track, ring, 0, TOP, F, { half: 1.9, under: 1, over: 2.7 })
-  // Darkness a little way in behind each opening.
-  for (const [u, s] of [[L, 1], [0, -1]]) {
+  const door = { half: 1.9, under: 1, over: 2.7 }
+  if (fine) driveThrough(P.wall, P.dark, ring, 0, TOP, F, door)
+  else openWalls(P.wall, P.track, ring, 0, TOP, F, door)
+  // Darkness a little way in behind each opening; the close-up model's train runs through, so there a dark passage follows the track.
+  if (!fine) for (const [u, s] of [[L, 1], [0, -1]]) {
     const f = F.reduce((a, b) => (Math.abs(local(b.p)[0] - u) + (local(b.p)[1] > 0 && local(b.p)[1] < D ? 0 : 99) < Math.abs(local(a.p)[0] - u) + (local(a.p)[1] > 0 && local(a.p)[1] < D ? 0 : 99) ? b : a)), v = local(f.p)[1], z = f.p[2], w = u - s * 0.4
-    poly(fine ? P.dark : P.track, [st(w, v - 3.6, z - 1.6), st(w, v + 3.6, z - 1.6), st(w, v + 3.6, z + 3.4), st(w, v - 3.6, z + 3.4)], mul(EA, s))
+    poly(P.track, [st(w, v - 3.6, z - 1.6), st(w, v + 3.6, z - 1.6), st(w, v + 3.6, z + 3.4), st(w, v - 3.6, z + 3.4)], mul(EA, s))
   }
   poly(P.roof, [st(0, 0, TOP), st(L, 0, TOP), st(L, D, TOP), st(0, D, TOP)], [0, 0, 1])
   if (fine) {

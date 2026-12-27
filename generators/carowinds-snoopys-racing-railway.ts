@@ -62,6 +62,7 @@ import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import type { TrackFrame } from './coaster-kit'
 import { add, clearOf, dot, mul, openWalls, poly, slab, tube, unit, type P2 } from './heidepark-krake'
+import { driveThrough } from './coaster-doorway'
 import { train, type CarParts } from './coaster-train'
 import { broadTrack, cutout, measured, report, toPark } from './carowinds-fury-325'
 import { on, rail } from './carowinds-vortex'
@@ -182,9 +183,11 @@ function sheet(skin: Part, under: Part, q: V3[], th = 0.16) {
 }
 
 /** A gabled shed of white siding with a red roof; the track runs through its walls. */
-function shed(P: Parts, F: TrackFrame[], { ring, eave, ridge }: (typeof SHEDS)[0]) {
+function shed(P: Parts, F: TrackFrame[], fine: boolean, { ring, eave, ridge }: (typeof SHEDS)[0]) {
   const R = ring.map(([x, y]): P2 => { const q = M(x, y, 0); return [q[0], q[1]] }), e = eave - DATUM, t = ridge - DATUM, long = Math.hypot(R[1][0] - R[0][0], R[1][1] - R[0][1]) > Math.hypot(R[2][0] - R[1][0], R[2][1] - R[1][1]), Q = long ? R : [R[1], R[2], R[3], R[0]]
-  openWalls(P.white, P.brown, R, FEET, e, F, { half: 1.25, under: 1, over: 2.1 })
+  // The track leaves the first shed banked and climbing: its door leaves room for the engine's chimney.
+  if (fine) driveThrough(P.white, P.brown, R, FEET, e, F, { half: 1.5, under: 1, over: 2.4, lintel: 0 })
+  else openWalls(P.white, P.brown, R, FEET, e, F, { half: 1.25, under: 1, over: 2.1 })
   // Q runs along one eave and back along the other; the gables stand on its short sides.
   const c = (q: P2, z: number): V3 => [q[0], q[1], z], a = unit(sub(c(Q[1], 0), c(Q[0], 0))), w = unit(sub(c(Q[3], 0), c(Q[0], 0))), half = Math.hypot(...sub(c(Q[3], 0), c(Q[0], 0))) / 2, ends: [P2, P2, V3][] = [[Q[0], Q[3], mul(a, -1)], [Q[1], Q[2], a]]
   for (const [p, q, n] of ends) poly(P.white, [c(p, e), c(q, e), [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, t - 0.12]], n, true)
@@ -302,7 +305,7 @@ if (import.meta.main) {
   for (const fine of [false, true]) {
     const P = parts()
     if (fine) rails(P.grey, F); else broadTrack(P.grey, P.grey, F, { W: 1, keel: 0.5, depth: 0.4, deg: 14 })
-    supports(P, F, fine); for (const s of SHEDS) shed(P, F, s); station(P, fine)
+    supports(P, F, fine); for (const s of SHEDS) shed(P, F, fine, s); station(P, fine)
     for (const [k] of MATS) { const q = P[k].pos; for (let i = 1; i < q.length; i += 3) q[i] = Math.max(0, q[i]) }
     if (!fine) for (const [from, to] of [['timber', 'brown'], ['concrete', 'white'], ['roof', 'grey']] as [keyof Parts, keyof Parts][]) { P[to].pos.push(...P[from].pos); P[to].nrm.push(...P[from].nrm); P[to].uv.push(...P[from].uv); P[from] = new Part() }
     const used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-snoopys-racing-railway${fine ? '.detail' : ''}.glb`, import.meta.url).pathname

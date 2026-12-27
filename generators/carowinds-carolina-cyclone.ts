@@ -303,7 +303,8 @@ function towers(P: Parts, F: TrackFrame[], fine: boolean) {
     if (joined && last) {
       const t0 = Math.min(last.top, top), R = [...(one || last.one ? [] : [Math.max(last.g, g) + 0.3]), ...levels.filter((z) => z < last!.top - 1.2)]
       for (const i of [0, 1]) {
-        levels.filter((z) => z < last!.top - 1.2).forEach((z) => bar(last!.q(z)[i], q(z)[i], tie))
+        // The lidar shows no lowest tie between 228 and 237: the brakes' track passes there.
+        levels.filter((z, k) => z < last!.top - 1.2 && !(one && !k)).forEach((z) => bar(last!.q(z)[i], q(z)[i], tie))
         bar(last.q(last.top)[i], q(top)[i], tie)
         for (let k = 0; k < R.length; k++) { const z = R[k], y = R[k + 1] ?? t0; if (y - z < 1.5) continue; bar(last.q(z)[i], q(y)[i], brace); if (fine) bar(last.q(y)[i], q(z)[i], brace) }
       }
