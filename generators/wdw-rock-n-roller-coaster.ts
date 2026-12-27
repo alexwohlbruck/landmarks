@@ -1,541 +1,407 @@
 /**
- * Rock 'n' Roller Coaster Starring The Muppets, Disney's Hollywood Studios —
- * procedural, CC0-1.0, no textures.
- * bun generators/wdw-rock-n-roller-coaster.ts
+ * Rock 'n' Roller Coaster Starring The Muppets, Disney's Hollywood Studios, Florida: procedural, CC0-1.0.
+ * bun generators/wdw-rock-n-roller-coaster.ts [low|detail]
+ * Writes models/wdw-rock-n-roller-coaster.glb and .detail.glb.
  *
- * Map frame: x east, y north, z up, metres, bearing 0. The anchor is the
- * area centroid of the OSM outline (way/357021885, 7,147 m², no height tags),
- * so the outline is drawn in its own local frame and shifted by `C` at the end.
+ * G-Force Records at the end of Sunset Boulevard: a giant electric guitar standing on a fan of piano keys, its strings sweeping up over the
+ * roof and the plaza to an upside-down limousine under the entrance arch, and behind it the plain show building. The coaster (Vekoma, 29 July
+ * 1999) runs entirely indoors: there is no track and no train to see, and none is drawn.
+ * Frame: x east, y north, z up, metres about the catalog's anchor, 111,319.49 m to a degree of latitude; bearing 0. Heights in the code are
+ * NAVD88; DATUM is y = 0.
  *
- * What it is: the G-Force Records building at the end of Sunset Boulevard,
- * with the giant Stratocaster leaning against its east front, and behind it
- * the plain show building that holds the indoor coaster. The coaster is
- * entirely indoors, so there is no track to draw. The guitar's strings run
- * on past the fretboard, sweep up over the plaza and come down onto the
- * upside-down limousine under the entrance arch; that sweep, the arch and the
- * limo are modelled too, because the strings are half of what people see.
+ * TODAY. The ride closed on 2 March 2026 and reopened on 26 May 2026 with the Muppets for Aerosmith (Wikipedia). An open photo of 3 October
+ * 2026 shows the front as it now stands, and the model follows it: the dark grey building with pale lines, the guitar in the colours of the
+ * Electric Mayhem's bus, the new logo and poster.
+ * NOT SHOWN BY ANY OPEN PHOTO since: the arch and the limousine. Their shapes are measured and from photos of 2010 to 2023. That the arch is now dark
+ * grey like the building, that it reads "G-Force Records Presents Rock 'n' Roller Coaster Starring The Muppets", and that the car has red
+ * flames edged in orange are written facts (WDWMagic, 24 April and 12 May 2026; Inside the Magic, March 2026). The
+ * car's own new colour is not stated: it is left a neutral dark grey. The new lettering on the arch is in the old one's narrow capitals.
  *
- * Today (Muppets re-theme, reopened 26 May 2026):
- * - the building is painted dark grey, where it was salmon-tan stucco
- *   (Wikipedia; Commons photo of the entrance taken 3 Oct 2026);
- * - the guitar is still a red Stratocaster with a white pickguard and dark
- *   fretboard, now with psychedelic Electric Mayhem bands of blue, purple,
- *   pink, green and yellow running round its edges (same photo; WDWNT
- *   2026-04: "the guitar will still be red", "the neck won't be painted").
- *   The model keeps the red body and draws the edge bands as a blue outer
- *   band and a pink inner band: six materials leave no room for the rest.
- * - the limo is repainted in brighter colours; drawn in the band blue.
+ * MEASURED in USGS 3DEP lidar (public domain), FL_Peninsular_FDEM_Orange_2018, flown 7 February 2019, 18 returns per m2:
+ * - every roof and parapet: the show building 30.1 and 25.5 m over the ground (the old model had 28 and 24), the front 10.8 m;
+ * - the guitar: it stands upright within a degree or two and faces 132 degrees, south-east (the old one leaned back 10 degrees and faced east);
+ * - the strings' whole path to 0.2 m, 17 m up at the most; the arch, 8.6 m high and 8.3 m wide between its stepped wings.
+ * The old model put arch and limousine 36 m too far west, on the place of a food stand (OSM way/357021883), with the strings bent to reach them.
+ * PUBLISHED: guitar 40 ft; coaster 80 ft high, 3,267.7 ft long, 57 mph (Wikipedia).
+ * OSM: the building's outline, the planter. AERIAL: USGS NAIP (public domain): the show building's pale blue walls and white roofs.
  *
- * Evidence:
- * - OSM (map call, /tmp/disney-work/dhs/map.osm): the outline, exact. The
- *   rounded bump at its east end is the guitar's planter (it matches the
- *   retaining wall way/357022892 and the guitar in the NAIP aerial).
- *   way/357021883 (4 × 4 m) sits where the arch and the limo are; the model
- *   covers it. way/357022423 is the standby-queue canopy north-east of the
- *   guitar, which the model does not draw.
- * - Published: the guitar is 40 ft (12.2 m) tall (WDWNT, WDWMagic); the
- *   coaster reaches 80 ft (24 m) (Wikipedia, RCDB); the show building is
- *   68,000 sq ft.
- * - USGS NAIP orthophoto (public domain), winter, sun ~40–45° high in the
- *   south: the roof plan and steps; shadows give the show box ~31 m of
- *   shadow (→ ~28 m) and the connector ~7 m (→ ~7–8 m), and the strings'
- *   S-curve in plan from the neck, south along the front, east to the arch.
- * - A 2008 aerial from the east (Flickr 7426555140, CC BY-SA 2.0): the show
- *   box in two heights, the south half ~18% taller than the north half.
- * - Photos (Wikimedia Commons / Openverse, credits in the report): the guitar
- *   traced face-on from wwarby's photo (Flickr 1477821882, CC BY 2.0) and
- *   scaled so the fretboard end stands 40 ft above the keys; facade steps and
- *   heights from that photo, paulo guereta's two 2017 photos and the 2026
- *   Muppets entrance photo; arch and limo from ThrillZing (2006) and the May
- *   2023 CC0 photos.
+ * ESTIMATED: where the strings' two black posts stand; the limousine's size (from photos beside the measured arch); how deep the guitar is; the
+ * wall behind the guitar; the show building's far sides, plain.
  *
- * Estimated: every height (no OSM tags). Show box 28 m (south) / 24 m
- * (north) from the NAIP shadow, the aerial and the 80 ft coaster inside it;
- * G-Force front block 11 m, measured against the 40 ft guitar in front of it;
- * the steps north of it 9 and 7 m, the connector 8 m. The arch size (11 × 9.8 m) and the limo from photos with
- * people for scale. The strings' height (~17 m at the top of the sweep) from
- * the side photo. Invented: the arch colour after the re-theme (no photo
- * found; drawn pale as before), the back of the show box (no photo; plain),
- * and the exact pose of the keys under the guitar.
+ * PHOTOS: Wikimedia Commons (C), Flickr (F)
+ *   C "Rock 'n' Roller Coaster Starring The Muppets entrance.jpeg", Mondo Lens (YouTube), 3 October 2026, CC BY 4.0: the front as it is now; the guitar is traced from it
+ *   C "Rock 'n' Roller Coaster Starring The Muppets logo.svg", public domain: the letterforms
+ *   F 52636299904, 52636522863, 52635527082, Jeremy Thompson, 13 January 2023, and F 8210522590, 2012, CC BY 2.0: arch, wings and lanterns, strings, night
+ *   F 42346710065, HarshLight, 2017, and F 5310185297, 2010, CC BY 2.0: the arch's lettering and the limousine; the guitar and its keys
+ *   F 23069300436, Theme Park Tourist, 2015, CC BY 2.0: the arch and the limousine from behind
+ *   F 27198725466, Jared, 2015, CC BY 2.0: the guitar by night: lit frets, floodlit body; F 52216154965, Eden, Janine and Jim, 2022, CC BY 2.0
+ *
+ * SIGNS (beyond STYLE.md "Famous signs", as the coaster rework asks): the logo on the guitar in its own shapes; the arch's words in strokes.
+ * The poster is a few flat shapes, without figures.
+ * COLOURS: twelve in the close-up model. The planter's tan wall shares the building's grey, the poster borrows the guitar's colours.
+ * The low model folds green and purple into blue, orange into red, cream and pale blue walls into pale grey.
+ * NIGHT, as photographed before the change: the frets, the lamps over the poster and along the strings, the arch's lanterns and the car's
+ * headlamps glow; the guitar is floodlit.
+ * BARE METAL: none. The strings and the hardware look like painted steel in the photos, dull and grey.
+ * LEFT OUT: palms and planting, umbrellas and queue ropes, the food stand, the queue's truss gateway (its state since the change is unknown), the fences.
  */
-import { Part, addGltfTriangles, cross, len, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { clip, cutout } from './carowinds-fury-325'
+import { add, dot, mul, poly, slab, tube, unit, type P2 } from './heidepark-krake'
+import { Pen, strokes, type Pt } from './lettering'
+import { Part, cross, sub, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { FLOODLIGHT, finish } from './palette'
 
-type XY = [number, number]
+/** NAVD88 height of the model's y = 0; the plaza lies at 31.0. */
+const DATUM = 30.56
+const Z = (navd: number) => Math.max(0, navd - DATUM)
+const M = (x: number, y: number, z: number): V3 => [x, y, Z(z)]
+const UP: V3 = [0, 0, 1]
 
-const wall = new Part(), roof = new Part(), trim = new Part()
-const red = new Part(), blue = new Part(), pink = new Part()
-
-const C: XY = [-45.126, 10.735] // outline centroid in the outline's local frame
-const W = (x: number, y: number, z: number): V3 => [x - C[0], y - C[1], z]
-
-const unit = (v: V3): V3 => { const l = len(v) || 1; return [v[0] / l, v[1] / l, v[2] / l] }
-const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
-const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-
-/** A triangle whose winding is made to agree with the normals it is given. */
-function tri(p: Part, a: V3, b: V3, c: V3, n: V3[]) {
-  const face = cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [c[0] - a[0], c[1] - a[1], c[2] - a[2]])
-  if (len(face) < 1e-9) return
-  const avg = add(add(n[0], n[1]), n[2])
-  if (dot(face, avg) >= 0) p.tri(a, b, c, undefined, undefined, undefined, n)
-  else p.tri(a, c, b, undefined, undefined, undefined, [n[0], n[2], n[1]])
+// ------------------------------------------------------------- colours ----
+type Key = 'wall' | 'pale' | 'cream' | 'dark' | 'box' | 'blue' | 'lilac' | 'red' | 'green' | 'orange' | 'purple' | 'lamp'
+type Kit = Record<Key, Part> & { fine: boolean }
+/** The floodlit guitar; everything else is dark at night. */
+const lit = (p: V3) => (Math.abs((p[0] - 84.6) * 0.742 - (p[1] + 13) * 0.67) < 1.4 && p[1] < -5 && p[1] > -21 && p[2] > 1.2 ? 0.75 : 0)
+const paint = (name: string, colour: number, roughness = 0.85): MaterialSpec => ({ ...finish(`rnrc-${name}`, colour, roughness), floodlight: lit })
+const COLOUR: Record<Key, MaterialSpec> = {
+  wall: finish('rnrc-grey', 0x62676f),
+  pale: finish('rnrc-steel', 0xc6cacd),
+  cream: paint('cream', 0xeae5d6),
+  dark: paint('black', 0x3b3d43),
+  box: finish('rnrc-show-building', 0xa9c3d3),
+  blue: paint('blue', 0x2f8bd0, 0.55),
+  lilac: paint('lilac', 0xcba3da, 0.55),
+  red: paint('red', 0xb82c32, 0.55),
+  green: paint('green', 0x62c59b, 0.55),
+  orange: paint('orange', 0xe79c30, 0.55),
+  purple: paint('purple', 0x7462b0, 0.55),
+  lamp: FLOODLIGHT,
 }
-function quad(p: Part, a: V3, b: V3, c: V3, d: V3, n: V3 | V3[]) {
-  const N = Array.isArray(n[0]) ? (n as V3[]) : [n as V3, n as V3, n as V3, n as V3]
-  tri(p, a, b, c, [N[0], N[1], N[2]])
-  tri(p, a, c, d, [N[0], N[2], N[3]])
-}
-/** Both faces of a thin surface, for strings seen from above and below. */
-function sheet(p: Part, a: V3, b: V3, c: V3, d: V3) {
-  const n = unit(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [d[0] - a[0], d[1] - a[1], d[2] - a[2]]))
-  quad(p, a, b, c, d, n)
-  quad(p, a, b, c, d, [-n[0], -n[1], -n[2]])
-}
-/** Flat-built geometry re-added with smooth shading below a crease angle. */
-function smooth(target: Part, build: (m: Part) => void, crease = 50) {
-  const m = new Part()
-  build(m)
-  addGltfTriangles(target, new Float32Array(m.pos), Uint32Array.from({ length: m.pos.length / 3 }, (_, i) => i), { creaseDegrees: crease })
+const LOW: Partial<Record<Key, Key>> = { cream: 'pale', box: 'pale', green: 'blue', purple: 'blue', orange: 'red' }
+function kit(fine: boolean): Kit {
+  const k = { fine } as Kit
+  for (const c of Object.keys(COLOUR) as Key[]) if (fine || !LOW[c]) k[c] = new Part()
+  if (!fine) for (const [a, b] of Object.entries(LOW) as [Key, Key][]) k[a] = k[b]
+  return k
 }
 
-// ---------------------------------------------------------------------------
-// 2D polygons: orientation, inset and ear-clipping.
-
-const area2 = (q: XY[]) => q.reduce((s, p, i) => { const r = q[(i + 1) % q.length]; return s + p[0] * r[1] - r[0] * p[1] }, 0)
-const ccw = (q: XY[]) => (area2(q) < 0 ? [...q].reverse() : q)
-
-/** Moves each vertex along its corner bisector so the edges shift by `d` (+ out). */
-function offset(q: XY[], d: number): XY[] {
-  const n = q.length
+// ----------------------------------------------------------- buildings ----
+const area = (q: Pt[]) => q.reduce((s, p, i) => s + p[0] * q[(i + 1) % q.length][1] - q[(i + 1) % q.length][0] * p[1], 0)
+/** Moves every edge of a polygon outwards by `d`. */
+function offset(q: Pt[], d: number): Pt[] {
+  const n = q.length, s = area(q) > 0 ? 1 : -1
   return q.map((p, i) => {
-    const a = q[(i - 1 + n) % n], b = q[(i + 1) % n]
-    const e1 = unit([p[0] - a[0], p[1] - a[1], 0]), e2 = unit([b[0] - p[0], b[1] - p[1], 0])
-    const n1: XY = [e1[1], -e1[0]], n2: XY = [e2[1], -e2[0]]
-    const m = unit([n1[0] + n2[0], n1[1] + n2[1], 0])
-    const k = Math.min(2.5, 1 / Math.max(0.4, m[0] * n1[0] + m[1] * n1[1]))
-    return [p[0] + m[0] * d * k, p[1] + m[1] * d * k] as XY
+    const a = q[(i - 1 + n) % n], b = q[(i + 1) % n], e = unit([p[0] - a[0], p[1] - a[1], 0]), f = unit([b[0] - p[0], b[1] - p[1], 0]), m = unit([e[1] + f[1], -(e[0] + f[0]), 0]), k = (s * d) / Math.max(0.45, m[0] * e[1] - m[1] * e[0])
+    return [p[0] + m[0] * k, p[1] + m[1] * k]
   })
 }
-
-function earclip(q: XY[]): [number, number, number][] {
-  const idx = q.map((_, i) => i), out: [number, number, number][] = []
-  const crossz = (a: XY, b: XY, c: XY) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-  const inside = (p: XY, a: XY, b: XY, c: XY) => crossz(a, b, p) > 1e-9 && crossz(b, c, p) > 1e-9 && crossz(c, a, p) > 1e-9
-  let guard = 0
-  while (idx.length > 3 && guard++ < 10000) {
-    let cut = false
-    for (let i = 0; i < idx.length; i++) {
-      const ia = idx[(i - 1 + idx.length) % idx.length], ib = idx[i], ic = idx[(i + 1) % idx.length]
-      const a = q[ia], b = q[ib], c = q[ic]
-      if (crossz(a, b, c) <= 1e-9) continue
-      if (idx.some((j) => j !== ia && j !== ib && j !== ic && inside(q[j], a, b, c))) continue
-      out.push([ia, ib, ic]); idx.splice(i, 1); cut = true; break
-    }
-    if (!cut) idx.splice(0, 1) // degenerate sliver: drop a vertex rather than loop
-  }
-  if (idx.length === 3) out.push([idx[0], idx[1], idx[2]])
-  return out
+/** A block with a parapet `rim` over its roof. Sides whose number is in `skip` stand against a higher neighbour and are left out. */
+function block(side: Part, top: Part, ring: Pt[], roof: number, rim = 0, skip: number[] = [], z0 = 0) {
+  const q = area(ring) > 0 ? ring : [...ring].reverse(), n = q.length, i0 = offset(q, -0.35), z1 = roof + rim
+  q.forEach((a, i) => {
+    if (skip.includes(i)) return
+    const j = (i + 1) % n, b = q[j], out: V3 = [b[1] - a[1], -(b[0] - a[0]), 0]
+    poly(side, [M(a[0], a[1], z0), M(b[0], b[1], z0), M(b[0], b[1], z1), M(a[0], a[1], z1)], out)
+    if (!rim) return
+    poly(top, [M(a[0], a[1], z1), M(b[0], b[1], z1), M(...i0[j], z1), M(...i0[i], z1)], UP); poly(side, [M(...i0[i], roof), M(...i0[j], roof), M(...i0[j], z1), M(...i0[i], z1)], mul(out, -1))
+  })
+  for (const t of clip(rim ? i0 : q)) poly(top, t.map((p) => M(p[0], p[1], roof)), UP)
+}
+/** The front, corner by corner from the south, as OSM draws it, on the line the lidar gives. */
+const FRONT: Pt[] = [[66, -40.9], [70.4, -40.9], [72.3, -39.5], [72.3, -37.9], [71.2, -36.3], [74.1, -36.3], [74.2, -29.3], [77.5, -29.3], [77.6, -11.4], [82.1, -11.4], [85.2, -8.1], [85.3, 2.9], [76.8, 3]]
+const LINES = [33.45, 36.85, 39.85]
+function buildings(K: Kit) {
+  // The show building in two heights, the long low link, and the plant rooms beside it.
+  block(K.box, K.pale, [[-79, -14.5], [-25.1, -14.5], [-25.1, 17], [-79, 17]], 61.1, 1); block(K.box, K.pale, [[-76.4, 16.9], [-25.1, 16.9], [-25.1, 44.7], [-76.4, 44.7]], 56.5, 0.4, [0])
+  block(K.box, K.pale, [[-25.2, -21.4], [31.6, -21.4], [31.6, -1.3], [-25.2, -1.3]], 36.5, 0.2, [1]); block(K.box, K.pale, [[-17.2, -1.3], [-9.6, -1.3], [-9.6, 4.3], [-17.2, 4.3]], 33.4, 0, [0])
+  block(K.box, K.pale, [[18.9, -40.7], [31.6, -40.7], [31.6, -25.5], [18.9, -25.5]], 35.9, 0, [1]); block(K.box, K.pale, [[14.9, -37.4], [18.9, -37.4], [18.9, -29.3], [14.9, -29.3]], 34.7, 0, [1])
+  // G-Force Records: the hall behind, the higher bay behind the guitar, the steps down to the north.
+  block(K.wall, K.pale, [[31.6, -40.9], [66, -40.9], [66, -36.3], [73.8, -36.3], [73.8, -29.3], [77.2, -29.3], [77.2, -11.4], [44, -11.4], [44, -1.3], [31.6, -1.3]], 38.5, 0, [1, 2, 3, 4, 5, 6])
+  block(K.wall, K.pale, [[44, -11.4], [82.1, -11.4], [85.2, -8.1], [85.3, 2.9], [73, 3], [73, -0.2], [44, -0.2]], 41.4, 0.45)
+  block(K.wall, K.pale, [[44, -0.2], [73, -0.2], [73, 3], [76.8, 3], [76.8, 12], [44, 12]], 38.6, 0.4, [0, 1, 2]); block(K.wall, K.pale, [[53.3, 12], [76.8, 12], [76.8, 20.6], [53.3, 20.6]], 35.2, 0.2, [0])
+  // The front's tall parapet, a free wall over the hall's roof, and its pale lines.
+  const n = FRONT.length, back = offset([...FRONT, [66, 3]], -0.5)
+  FRONT.forEach((a, i) => {
+    if (i === n - 1) return
+    const b = FRONT[i + 1], out = unit([b[1] - a[1], -(b[0] - a[0]), 0])
+    if (i < 8) { poly(K.wall, [M(...a, 0), M(...b, 0), M(...b, 41.85), M(...a, 41.85)], out); poly(K.wall, [M(...back[i], 38.4), M(...back[i + 1], 38.4), M(...back[i + 1], 41.85), M(...back[i], 41.85)], mul(out, -1)); poly(K.pale, [M(...a, 41.85), M(...b, 41.85), M(...back[i + 1], 41.85), M(...back[i], 41.85)], UP) }
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1.8 && !K.fine) return
+    const e = (q: Pt, z: number, d = 0.05): V3 => add(M(...q, z), mul(out, d))
+    for (const z of LINES) poly(K.pale, [e(a, z - 0.1), e(b, z - 0.1), e(b, z + 0.1), e(a, z + 0.1)], out)
+  })
+  poly(K.wall, [M(66, -40.9, 38.4), M(66, -40.4, 38.4), M(66, -40.4, 41.85), M(66, -40.9, 41.85)], [-1, 0, 0])
+  // The canopy round the corner over the way in.
+  const C: Pt[] = [[82.6, -11.2], [85.6, -10.6], [87.6, -8.8], [88.6, -6.4], [88.7, 2.9], [85.3, 2.9], [85.2, -8.1], [82.1, -11.4]]
+  C.forEach((a, i) => { if (i > 3) return; const b = C[i + 1]; poly(K.pale, [M(...a, 35.45), M(...b, 35.45), M(...b, 36), M(...a, 36)], [b[1] - a[1], -(b[0] - a[0]), 0]) })
+  poly(K.pale, [M(88.7, 2.9, 35.45), M(85.3, 2.9, 35.45), M(85.3, 2.9, 36), M(88.7, 2.9, 36)], [0, 1, 0])
+  for (const t of clip(C)) { poly(K.pale, t.map((p) => M(...p, 36)), UP); poly(K.wall, t.map((p) => M(...p, 35.45)), mul(UP, -1)) }
+  poster(K)
+}
+/** The show's poster: a blaze of light, a car and spray, without the band. */
+function poster(K: Kit) {
+  const P = (u: number, v: number, w: number): V3 => M(77.62 + w, -24.6 + u, 33.9 + v), q = (p: Part, r: Pt[], w: number) => cutout(p, r, P, w)
+  cutout(K.dark, [[0, 0], [4.1, 0], [4.1, 5.5], [0, 5.5]], P, 0.12, 0)
+  q(K.lilac, [[0.12, 2.4], [1.9, 1.9], [2.05, 5.38], [0.12, 5.38]], 0.14); q(K.blue, [[1.9, 1.9], [3.98, 2.3], [3.98, 5.38], [2.05, 5.38]], 0.14)
+  q(K.cream, [[1.5, 5.38], [2.7, 5.38], [2.45, 3.7], [1.7, 3.5]], 0.15)
+  // The car comes slanting out of the light with flames on its bonnet.
+  q(K.red, [[0.85, 1.35], [1.5, 1.15], [3.2, 1.75], [3.45, 2.3], [2.7, 2.75], [1.5, 2.6], [0.9, 2]], 0.16); q(K.blue, [[0.2, 0.75], [1.3, 0.55], [3.8, 1.1], [3.9, 1.6], [2.2, 1.15], [0.6, 1.3]], 0.17)
+  if (K.fine) { q(K.orange, [[1, 1.95], [2.1, 1.75], [3.1, 2.1], [2.3, 2.1], [2.75, 2.45], [1.9, 2.2], [1.7, 2.45]], 0.17); q(K.purple, [[1.35, 2.6], [1.9, 2.7], [1.85, 3.5], [1.45, 3.4]], 0.16); q(K.orange, [[1.95, 2.7], [2.45, 2.75], [2.5, 3.7], [2, 3.8]], 0.16); q(K.green, [[2.5, 2.75], [2.95, 2.65], [3, 3.3], [2.6, 3.4]], 0.16); q(K.cream, [[0.4, 0.6], [1, 0.5], [1.4, 0.8], [0.8, 0.95]], 0.18) }
+  // Five lamps on arms over it.
+  for (let i = 0; i < 5; i++) { const u = 0.45 + i * 0.8; if (K.fine) tube(K.pale, [P(u, 5.75, 0), P(u, 6.35, 0.9)], [0.04, 0.04], 3); slab(K.pale, P(u, 6.4, 0.98), [0.16, 0, 0], [0, 0.19, 0], [0, 0, 0.09], K.fine ? '' : 'dab'); K.lamp.lens(P(u - 0.17, 6.28, 0.93), P(u + 0.17, 6.28, 0.93), 0.24, [-0.3, 0, -1], 0.03) }
 }
 
-// ---------------------------------------------------------------------------
-// Building blocks: an OSM-derived footprint extruded with walls, a rounded
-// bevel at the parapet and a flat roof.
-
-const UP: V3 = [0, 0, 1]
-function block(footprint: XY[], h: number, o: { bev?: number; walls?: Part; z0?: number } = {}) {
-  const q = ccw(footprint), bev = o.bev ?? 0.5, p = o.walls ?? wall, z0 = o.z0 ?? 0
-  const inner = offset(q, -bev)
-  for (let i = 0; i < q.length; i++) {
-    const j = (i + 1) % q.length, a = q[i], b = q[j]
-    const n = unit([b[1] - a[1], -(b[0] - a[0]), 0])
-    quad(p, W(a[0], a[1], z0), W(b[0], b[1], z0), W(b[0], b[1], h - bev), W(a[0], a[1], h - bev), n)
-    const m = unit(add(n, UP))
-    quad(p, W(a[0], a[1], h - bev), W(b[0], b[1], h - bev), W(inner[j][0], inner[j][1], h), W(inner[i][0], inner[i][1], h), [n, n, m, m])
-  }
-  for (const [i, j, k] of earclip(inner)) tri(roof, W(inner[i][0], inner[i][1], h), W(inner[j][0], inner[j][1], h), W(inner[k][0], inner[k][1], h), [UP, UP, UP])
-}
-/** A horizontal reveal band standing just proud of a block's walls, light grey as painted. */
-function band(footprint: XY[], z0: number, z1: number, edges?: number[]) {
-  const q = ccw(footprint), outer = offset(q, 0.1)
-  for (let i = 0; i < q.length; i++) {
-    if (edges && !edges.includes(i)) continue
-    const j = (i + 1) % q.length, a = outer[i], b = outer[j], c = q[i], d = q[j]
-    const n = unit([b[1] - a[1], -(b[0] - a[0]), 0])
-    quad(roof, W(a[0], a[1], z0), W(b[0], b[1], z0), W(b[0], b[1], z1), W(a[0], a[1], z1), n)
-    quad(roof, W(c[0], c[1], z1), W(d[0], d[1], z1), W(b[0], b[1], z1), W(a[0], a[1], z1), UP)
-    quad(roof, W(a[0], a[1], z0), W(b[0], b[1], z0), W(d[0], d[1], z0), W(c[0], c[1], z0), [0, 0, -1])
-  }
-}
-
-// The show building: the coaster box, its south half taller (the 2008
-// aerial from the east shows the step plainly).
-const BOX_S = 28, BOX_N = 24
-block([[-123.9, -1.5], [-68.4, -1.5], [-68.4, 27.5], [-123.9, 27.5]], BOX_S)
-block([[-123.9, 27.5], [-68.4, 27.5], [-68.5, 56.6], [-121.7, 56.5], [-121.6, 28.0], [-123.9, 28.0]], BOX_N)
-
-// The low connector between the show box and G-Force Records.
-block([[-70.7, -10.6], [-19.3, -10.6], [-19.3, 9.7], [-54.7, 9.5], [-54.7, 15.0], [-62.3, 14.9],
-  [-62.3, 10.0], [-68.3, 9.9], [-68.4, -1.5], [-70.7, -1.5]], 8)
-
-// G-Force Records: the front block the guitar leans against, every jog of
-// the OSM outline kept (the 4 m pier carrying the poster is one).
-const FRONT_H = 11
-const front: XY[] = [[-30.2, -26.4], [-26.2, -26.4], [-26.2, -29.7], [25.3, -29.8], [27.2, -28.4], [27.3, -26.8],
-  [25.9, -25.2], [29.0, -25.3], [29.1, -18.3], [31.5, -18.4], [31.5, -13.6], [33.7, -13.6], [33.8, -9.6],
-  [31.5, -9.6], [31.6, -5.4], [33.9, -5.4], [33.9, 6.6], [31.5, 6.6], [31.5, 8.8], [-13.2, 8.8], [-13.2, 9.7],
-  [-19.3, 9.7], [-19.3, -14.6], [-25.8, -14.6], [-25.8, -18.4], [-30.2, -18.4]]
-block(front, FRONT_H)
-// Its two pale reveal lines, on the faces guests see from the plaza.
-for (const z of [4.2, 7.9]) band(front, z, z + 0.4, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
-
-// Stepping down to the north (NAIP shadows): the strip behind the queue
-// entrance, then the last block.
-const strip: XY[] = [[-1.2, 8.8], [31.5, 8.8], [31.4, 13.7], [31.6, 22.6], [8.0, 22.6], [-1.3, 22.7]]
-block(strip, 9)
-band(strip, 7.9, 8.3, [1, 2])
-block([[8.0, 22.6], [31.6, 22.6], [31.8, 31.0], [8.3, 31.4], [8.0, 27.1]], 7)
-
-// The queue entrance north of the guitar: a back wall under a deep flat
-// silver canopy reaching out to the OSM line.
-block([[31.5, 6.6], [35.6, 6.6], [35.6, 13.65], [31.4, 13.7], [31.5, 8.8]], 5.8, { bev: 0.3 })
-block([[35.6, 6.6], [43.0, 6.6], [43.1, 12.0], [40.0, 12.1], [40.1, 13.5], [35.6, 13.65]], 5.8, { bev: 0.3, z0: 4.9, walls: roof })
-
-// The show poster on the 4 m pier south of the guitar.
-quad(blue, W(33.86, -13.3, 3.4), W(33.86, -9.9, 3.4), W(33.86, -9.9, 9.2), W(33.86, -13.3, 9.2), [1, 0, 0])
-
-// ---------------------------------------------------------------------------
-// The planter and the piano keys the guitar stands on.
-
-const PLANTER: XY[] = [[34.0, -4.0], [36.1, -4.0], [38.7, -4.8], [40.4, -4.9], [41.7, -4.6], [43.2, -3.3],
-  [44.4, -2.2], [44.7, -0.1], [44.9, 1.9], [44.3, 3.0], [43.4, 4.2], [42.9, 5.0], [43.0, 6.6], [34.0, 6.6]]
-block(PLANTER, 0.9, { bev: 0.15, walls: roof })
-
-const KEY_C: XY = [39.6, 0.8]
-{
-  // White keys fanned round the guitar's foot, black keys in twos and threes.
-  const a0 = -88, a1 = 88, n = 12, step = (a1 - a0) / n
-  const key = (p: Part, aa: number, ab: number, r0: number, r1: number, z0: number, z1: number) => {
-    const at = (a: number, r: number, z: number) => {
-      const t = (a * Math.PI) / 180
-      return W(KEY_C[0] + r * Math.cos(t), KEY_C[1] + r * Math.sin(t), z)
-    }
-    const ring = [at(aa, r0, 0), at(ab, r0, 0), at(ab, r1, 0), at(aa, r1, 0)]
-    const top = ring.map((v) => [v[0], v[1], z1] as V3), bot = ring.map((v) => [v[0], v[1], z0] as V3)
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4
-      const n = unit(cross([top[j][0] - top[i][0], top[j][1] - top[i][1], 0], UP))
-      quad(p, bot[i], bot[j], top[j], top[i], [-n[0], -n[1], 0])
-    }
-    quad(p, top[0], top[1], top[2], top[3], UP)
-  }
-  for (let i = 0; i < n; i++) key(trim, a0 + i * step + 0.6, a0 + (i + 1) * step - 0.6, 1.6, 5.0, 0.9, 1.25)
-  const black = [1, 2, 4, 5, 6, 8, 9, 11]
-  for (const i of black) key(wall, a0 + i * step - step * 0.3, a0 + i * step + step * 0.3, 2.6, 5.0, 1.0, 1.5)
-}
-
-// ---------------------------------------------------------------------------
-// The guitar. Traced face-on from wwarby's photo in its own plane: a runs
-// north along the front, b up the face, d out of it (east, tilted up). The
-// face leans back 10° towards the building. 36 px/m puts the fretboard's end
-// 40 ft above the keys, the published height.
-
-const TILT = (10 * Math.PI) / 180
-const GA: V3 = [0, 1, 0], GB: V3 = [-Math.sin(TILT), 0, Math.cos(TILT)], GN: V3 = [Math.cos(TILT), 0, Math.sin(TILT)]
-const G0: V3 = [40.0, 0.3, 1.25] // foot of the guitar on the keys, in the outline's frame
-const T = 2.0 // body thickness
-const G = (a: number, b: number, d: number): V3 => {
-  const p = add(add(add(G0, GA, a), GB, b), GN, d)
-  return W(p[0], p[1], p[2])
-}
-const gdir = (a: number, b: number, d: number): V3 => unit(add(add(add([0, 0, 0], GA, a), GB, b), GN, d))
-// Crop pixels of the traced photo (2× of the 1024 px original at 280,170) → plane metres.
-const px = (cx: number, cy: number): XY => [(280 + cx / 2 - 640) / 36, (605 - (170 + cy / 2)) / 36]
-
-const BODY: XY[] = ccw(([
-  [150, 450], [175, 440], [215, 447], [270, 458], [330, 470], [390, 482], [440, 492], [500, 470], [555, 425],
-  [565, 390], [560, 340], [552, 290], [552, 245], [565, 215], [590, 200], [615, 200], [638, 212], [650, 240],
-  [660, 280], [675, 320], [700, 360], [735, 390], [790, 412], [860, 438], [940, 462], [1020, 488], [1080, 520],
-  [1125, 560], [1152, 610], [1162, 670], [1155, 730], [1135, 780], [1100, 815], [1050, 838], [980, 852],
-  [900, 862], [820, 868], [740, 868], [670, 860], [610, 845], [550, 815], [480, 770], [410, 722], [340, 672],
-  [270, 620], [210, 568], [165, 515], [145, 478],
-] as XY[]).map(([x, y]) => px(x, y)))
-
-const PICKGUARD: XY[] = ccw(([
-  [405, 495], [470, 470], [540, 440], [575, 415], [590, 330], [600, 265], [612, 238], [630, 250], [650, 300],
-  [680, 350], [720, 385], [780, 420], [860, 455], [950, 490], [1030, 530], [1055, 560], [1050, 585], [1010, 600],
-  [940, 615], [880, 640], [840, 700], [800, 760], [760, 815], [730, 835], [690, 830], [640, 790], [580, 720],
-  [510, 640], [450, 570], [415, 525],
-] as XY[]).map(([x, y]) => px(x, y)))
-
-// Body: back face, a rounded rim, front face. The rim and the front edge
-// carry the Electric Mayhem blue; the back stays red.
-smooth(red, (m) => {
-  const R = 0.45
-  const prof: { o: number; d: number; n: XY }[] = [
-    { o: -R, d: -T / 2, n: [0, -1] }, { o: -R * 0.29, d: -T / 2 + R * 0.29, n: [0.71, -0.71] }, { o: 0, d: -T / 2 + R, n: [1, 0] },
-  ]
-  const rings = prof.map((s) => offset(BODY, s.o))
-  for (let k = 0; k < prof.length - 1; k++)
-    for (let i = 0; i < BODY.length; i++) {
-      const j = (i + 1) % BODY.length
-      const p = (r: XY[], s: typeof prof[0], ii: number) => G(r[ii][0], r[ii][1], s.d)
-      const nn = (s: typeof prof[0], ii: number) => {
-        const q = BODY, a = q[(ii - 1 + q.length) % q.length], b = q[(ii + 1) % q.length]
-        const t = unit([b[0] - a[0], b[1] - a[1], 0]), out: XY = [t[1], -t[0]]
-        return gdir(out[0] * s.n[0], out[1] * s.n[0], s.n[1])
-      }
-      quad(m, p(rings[k], prof[k], i), p(rings[k], prof[k], j), p(rings[k + 1], prof[k + 1], j), p(rings[k + 1], prof[k + 1], i),
-        [nn(prof[k], i), nn(prof[k], j), nn(prof[k + 1], j), nn(prof[k + 1], i)])
-    }
-  const back = rings[0], nb = gdir(0, 0, -1)
-  for (const [i, j, k] of earclip(back)) tri(m, G(back[i][0], back[i][1], -T / 2), G(back[j][0], back[j][1], -T / 2), G(back[k][0], back[k][1], -T / 2), [nb, nb, nb])
-}, 60)
-smooth(blue, (m) => {
-  const R = 0.45
-  const prof: { o: number; d: number; n: XY }[] = [
-    { o: 0, d: -T / 2 + R, n: [1, 0] }, { o: 0, d: T / 2 - R, n: [1, 0] },
-    { o: -R * 0.29, d: T / 2 - R * 0.29, n: [0.71, 0.71] }, { o: -R, d: T / 2, n: [0, 1] },
-  ]
-  const rings = prof.map((s) => offset(BODY, s.o))
-  for (let k = 0; k < prof.length - 1; k++)
-    for (let i = 0; i < BODY.length; i++) {
-      const j = (i + 1) % BODY.length
-      const p = (r: XY[], s: typeof prof[0], ii: number) => G(r[ii][0], r[ii][1], s.d)
-      const nn = (s: typeof prof[0], ii: number) => {
-        const q = BODY, a = q[(ii - 1 + q.length) % q.length], b = q[(ii + 1) % q.length]
-        const t = unit([b[0] - a[0], b[1] - a[1], 0]), out: XY = [t[1], -t[0]]
-        return gdir(out[0] * s.n[0], out[1] * s.n[0], s.n[1])
-      }
-      quad(m, p(rings[k], prof[k], i), p(rings[k], prof[k], j), p(rings[k + 1], prof[k + 1], j), p(rings[k + 1], prof[k + 1], i),
-        [nn(prof[k], i), nn(prof[k], j), nn(prof[k + 1], j), nn(prof[k + 1], i)])
-    }
-}, 60)
-{
-  // Front face: the red core, then the blue and pink bands laid just proud of
-  // it round the edge, as the re-theme paints them.
-  const face = offset(BODY, -0.45), nf = gdir(0, 0, 1)
-  for (const [i, j, k] of earclip(face)) tri(red, G(face[i][0], face[i][1], T / 2), G(face[j][0], face[j][1], T / 2), G(face[k][0], face[k][1], T / 2), [nf, nf, nf])
-  const ringBand = (p: (i: number) => Part, o0: number, o1: number, d: number) => {
-    const r0 = offset(BODY, o0), r1 = offset(BODY, o1)
-    for (let i = 0; i < BODY.length; i++) {
-      const j = (i + 1) % BODY.length
-      quad(p(i), G(r0[i][0], r0[i][1], d), G(r0[j][0], r0[j][1], d), G(r1[j][0], r1[j][1], d), G(r1[i][0], r1[i][1], d), nf)
-    }
-  }
-  // Blue outside pink round the treble horn and the lower bout; the bass
-  // horn on the left runs the other way, pink at its edge.
-  const left = (i: number) => BODY[i][0] < -2.5
-  ringBand((i) => (left(i) ? pink : blue), -0.45, -0.72, T / 2 + 0.03)
-  ringBand((i) => (left(i) ? blue : pink), -0.72, -1.0, T / 2 + 0.05)
-}
-
-// Pickguard: a white plate standing proud of the face.
-const PG_D = T / 2 + 0.14
-{
-  const q = PICKGUARD, nf = gdir(0, 0, 1)
-  for (let i = 0; i < q.length; i++) {
-    const j = (i + 1) % q.length
-    const t = unit([q[j][0] - q[i][0], q[j][1] - q[i][1], 0]), n = gdir(t[1], -t[0], 0)
-    quad(trim, G(q[i][0], q[i][1], T / 2), G(q[j][0], q[j][1], T / 2), G(q[j][0], q[j][1], PG_D), G(q[i][0], q[i][1], PG_D), n)
-  }
-  for (const [i, j, k] of earclip(q)) tri(trim, G(q[i][0], q[i][1], PG_D), G(q[j][0], q[j][1], PG_D), G(q[k][0], q[k][1], PG_D), [nf, nf, nf])
-}
-
-/** A box in the guitar plane: centre (a, b), long axis `u`, half-sizes, depth d0–d1. */
-function gbox(p: Part, c: XY, u: XY, hl: number, hw: number, d0: number, d1: number) {
-  const v: XY = [-u[1], u[0]]
-  const corner = (s: number, t: number, d: number) => G(c[0] + u[0] * s * hl + v[0] * t * hw, c[1] + u[1] * s * hl + v[1] * t * hw, d)
-  const ring = (d: number) => [corner(-1, -1, d), corner(1, -1, d), corner(1, 1, d), corner(-1, 1, d)]
-  const lo = ring(d0), hi = ring(d1)
-  const sides = [gdir(-u[1] * 0 + -v[0], -v[1], 0), gdir(u[0], u[1], 0), gdir(v[0], v[1], 0), gdir(-u[0], -u[1], 0)]
-  // side i runs from corner i to i+1: (-1,-1)→(1,-1) faces −v, (1,-1)→(1,1) faces +u, …
-  sides[0] = gdir(-v[0], -v[1], 0)
-  for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(p, lo[i], lo[j], hi[j], hi[i], sides[i]) }
-  quad(p, hi[0], hi[1], hi[2], hi[3], gdir(0, 0, 1))
-}
-
-// Strings and neck run from the bridge to the nut (the fretboard's end).
-const BRIDGE = px(845, 748), NUT = px(70, 60)
-const AX: XY = (() => { const d: XY = [NUT[0] - BRIDGE[0], NUT[1] - BRIDGE[1]]; const l = Math.hypot(d[0], d[1]); return [d[0] / l, d[1] / l] })()
-const PERP: XY = [-AX[1], AX[0]]
-const NECK_LEN = 7.9, NECK_W = 0.68, FB_D = T / 2 + 0.5, STR_D = FB_D + 0.18
-{
-  const mid: XY = [NUT[0] - AX[0] * NECK_LEN / 2, NUT[1] - AX[1] * NECK_LEN / 2]
-  gbox(wall, mid, AX, NECK_LEN / 2, NECK_W, 0.2, FB_D)
-  // Frets at true guitar spacing from the nut; the scale fills the fretboard
-  // by the 21st fret, the first 15 drawn.
-  const L = NECK_LEN / (1 - Math.pow(2, -21 / 12))
-  for (let n = 1; n <= 15; n++) {
-    const s = L * (1 - Math.pow(2, -n / 12))
-    gbox(roof, [NUT[0] - AX[0] * s, NUT[1] - AX[1] * s], AX, 0.09, NECK_W, FB_D - 0.02, FB_D + 0.06)
-  }
-}
-// Bridge, the three knobs, the jack plate and the whammy bar.
-gbox(roof, BRIDGE, PERP, 1.25, 0.42, T / 2, STR_D + 0.05)
-for (const [x, y] of [[855, 605], [925, 575], [995, 565]] as XY[]) {
-  const c = px(x, y)
-  smooth(trim, (m) => {
-    const n = 12, r = 0.36, d0 = PG_D, d1 = PG_D + 0.45
-    for (let i = 0; i < n; i++) {
-      const t0 = (i / n) * 2 * Math.PI, t1 = ((i + 1) / n) * 2 * Math.PI
-      const P = (t: number, d: number) => G(c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), d)
-      quad(m, P(t0, d0), P(t1, d0), P(t1, d1), P(t0, d1), [gdir(Math.cos(t0), Math.sin(t0), 0), gdir(Math.cos(t1), Math.sin(t1), 0), gdir(Math.cos(t1), Math.sin(t1), 0), gdir(Math.cos(t0), Math.sin(t0), 0)])
-      const nf = gdir(0, 0, 1)
-      tri(m, G(c[0], c[1], d1), P(t0, d1), P(t1, d1), [nf, nf, nf])
-    }
-  }, 50)
-}
-{
-  const c = px(1045, 660), n = 14, nf = gdir(0, 0, 1)
-  const P = (t: number, d: number) => G(c[0] + 1.05 * Math.cos(t), c[1] + 0.45 * Math.sin(t), d)
-  for (let i = 0; i < n; i++) {
-    const t0 = (i / n) * 2 * Math.PI, t1 = ((i + 1) / n) * 2 * Math.PI
-    quad(roof, P(t0, T / 2), P(t1, T / 2), P(t1, T / 2 + 0.1), P(t0, T / 2 + 0.1), gdir(Math.cos(t0), Math.sin(t0), 0))
-    tri(roof, G(c[0], c[1], T / 2 + 0.1), P(t0, T / 2 + 0.1), P(t1, T / 2 + 0.1), [nf, nf, nf])
-  }
-}
-{
-  const a = px(900, 690), b = px(835, 405), d: XY = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1])
-  gbox(roof, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], [d[0] / l, d[1] / l], l / 2, 0.09, STR_D, STR_D + 0.18)
-}
-
-// ---------------------------------------------------------------------------
-// The strings: six flat strips from the bridge up the neck, then on past the
-// nut in one sweep that curves back over the front, turns east and comes down
-// onto the limo under the arch (path from the NAIP aerial, heights from the
-// photos). Crossbars every few metres hold them, as on the real one.
-
-const NUT_W = G(NUT[0], NUT[1], STR_D), BR_W = G(BRIDGE[0], BRIDGE[1], STR_D)
-const TAN = gdir(AX[0], AX[1], 0)
-const sweepCtrl: V3[] = [
-  NUT_W,
-  add(NUT_W, TAN, 2.6),
-  W(36.6, -12.4, 16.4),
-  W(33.6, -15.6, 17.0),
-  W(31.8, -19.4, 16.4),
-  W(32.2, -22.8, 14.7),
-  W(34.4, -24.7, 12.2),
-  W(37.4, -25.0, 9.4),
-  W(40.0, -24.4, 7.2),
-  W(42.6, -24.0, 6.35),
-  W(46.0, -24.0, 6.25),
+// -------------------------------------------------------------- guitar ----
+/** The guitar's own plane, upright and facing south-east: `a` runs north-east along it, heights are NAVD88, `w` is out of its face. */
+const ALONG: V3 = [0.67, 0.742, 0], OUT: V3 = [0.742, -0.67, 0]
+const G = (a: number, z: number, w: number): V3 => M(84.63 + ALONG[0] * a + OUT[0] * w, -12.97 + ALONG[1] * a + OUT[1] * w, z)
+/** Points traced on an enlargement of the 2026 photo, in its pixels, scaled by the guitar's measured tips. */
+const trace = (...v: number[]): Pt[] => { const o: Pt[] = []; for (let i = 0; i < v.length; i += 2) o.push([-8.804 + v[i] * 0.00975, 41.962 - v[i + 1] * 0.00925]); return o }
+const BODY = [143, 510, 148, 485, 165, 474, 190, 476, 225, 497, 260, 520, 300, 530, 340, 515, 370, 490, 388, 455, 392, 430, 460, 400, 590, 378, 640, 360, 680, 315, 690, 265, 680, 215, 650, 185, 632, 155, 634, 125, 655, 105, 685, 100, 730, 112, 775, 145, 815, 195, 845, 245, 880, 310, 930, 360, 990, 388, 1080, 405, 1180, 430, 1280, 465, 1360, 500, 1440, 550, 1510, 615, 1565, 680, 1595, 755, 1603, 830, 1590, 915, 1555, 985, 1500, 1050, 1440, 1090, 565, 1090, 565, 1040, 550, 980, 520, 910, 480, 845, 430, 795, 360, 745, 290, 700, 225, 660, 185, 625, 160, 590, 148, 550]
+const GUARD = [415, 520, 430, 495, 470, 487, 515, 527, 620, 405, 680, 370, 725, 310, 742, 250, 725, 200, 690, 158, 685, 145, 705, 150, 745, 180, 790, 250, 830, 320, 880, 370, 940, 420, 1000, 450, 1100, 465, 1200, 490, 1300, 525, 1365, 555, 1380, 580, 1365, 605, 1290, 618, 1200, 640, 1130, 670, 1085, 700, 1060, 735, 1020, 722, 872, 890, 893, 935, 870, 965, 830, 978, 780, 970, 720, 930, 680, 870, 640, 780, 600, 700, 545, 630, 480, 585, 435, 560]
+/** What is painted on it, the ground colour being blue; the last number is how many layers up. */
+const PAINT: [Key, boolean, number, number[]][] = [
+  ['lilac', true, 1, [672, 118, 700, 106, 773, 150, 843, 250, 878, 315, 928, 365, 985, 394, 955, 425, 900, 385, 830, 320, 790, 250, 745, 180, 705, 150, 685, 145, 668, 138]],
+  ['red', true, 1, [985, 394, 1078, 411, 1030, 452, 955, 425]],
+  ['lilac', true, 1, [1078, 411, 1180, 436, 1280, 471, 1350, 504, 1405, 550, 1450, 595, 1440, 650, 1400, 665, 1290, 690, 1240, 650, 1290, 618, 1365, 605, 1380, 580, 1365, 555, 1300, 525, 1200, 490, 1100, 465, 1030, 452]],
+  ['green', false, 1, [1350, 504, 1440, 557, 1505, 620, 1552, 700, 1545, 800, 1500, 900, 1440, 990, 1370, 1055, 1250, 1062, 1180, 1000, 1170, 940, 1260, 990, 1370, 980, 1450, 910, 1490, 840, 1505, 760, 1490, 660, 1450, 595, 1400, 546]],
+  ['lilac', false, 2, [1450, 595, 1490, 660, 1505, 760, 1490, 840, 1450, 910, 1370, 980, 1300, 988, 1220, 955, 1300, 960, 1400, 920, 1445, 830, 1460, 740, 1445, 650]],
+  ['purple', false, 3, [1440, 640, 1456, 660, 1460, 740, 1445, 830, 1400, 920, 1320, 962, 1290, 940, 1375, 890, 1420, 800, 1432, 720]],
+  ['red', true, 1, [1085, 700, 1130, 670, 1200, 650, 1250, 655, 1290, 690, 1240, 720, 1240, 790, 1190, 835, 1110, 850, 1060, 735]],
+  ['red', false, 4, [1205, 930, 1270, 905, 1330, 915, 1350, 945, 1300, 975, 1230, 965]],
+  ['red', true, 1, [370, 496, 415, 520, 435, 560, 480, 585, 545, 630, 600, 700, 640, 780, 680, 870, 720, 930, 780, 970, 830, 978, 870, 965, 893, 935, 965, 985, 940, 1003, 830, 1007, 750, 988, 690, 940, 650, 860, 610, 750, 560, 690, 480, 640, 420, 590, 385, 540]],
+  ['red', true, 1, [150, 510, 154, 488, 168, 480, 190, 482, 228, 505, 195, 508, 180, 540, 182, 590, 183, 616, 163, 586, 154, 550]],
+  ['green', false, 1, [240, 516, 262, 526, 222, 648, 204, 636]], ['orange', false, 1, [262, 526, 285, 533, 262, 678, 222, 652]], ['red', false, 1, [285, 533, 307, 533, 318, 640, 352, 734, 292, 696, 262, 678]],
+  ['lilac', true, 1, [307, 533, 325, 565, 335, 640, 420, 705, 500, 760, 545, 850, 484, 838, 430, 788, 355, 736, 318, 640]],
+  ['orange', false, 2, [474, 838, 530, 840, 562, 870, 555, 905, 522, 903, 492, 860]],
+  ['green', false, 1, [526, 910, 550, 915, 580, 960, 612, 1040, 575, 1086, 570, 1040, 556, 980]], ['green', false, 1, [580, 690, 640, 800, 668, 900, 665, 1080, 640, 1080, 640, 900, 612, 800]],
+  ['lilac', false, 2, [590, 935, 622, 945, 634, 1085, 618, 1085]],
 ]
-function catmull(ctrl: V3[], per: number): V3[] {
-  const pts: V3[] = []
-  const P = (i: number) => ctrl[Math.max(0, Math.min(ctrl.length - 1, i))]
-  for (let i = 0; i < ctrl.length - 1; i++) {
-    const p0 = i === 0 ? add(ctrl[0], TAN, -2.6) : P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2)
-    for (let k = 0; k < per; k++) {
-      const t = k / per, t2 = t * t, t3 = t2 * t
-      pts.push([0, 1, 2].map((c) => 0.5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)) as V3)
-    }
-  }
-  pts.push(ctrl[ctrl.length - 1])
-  return pts
-}
-{
-  const path = [BR_W, ...catmull(sweepCtrl, 3)]
-  // Frames by parallel transport, starting square across the neck.
-  let S = gdir(PERP[0], PERP[1], 0)
-  const frames: V3[] = []
-  for (let k = 0; k < path.length; k++) {
-    const t = unit(k === 0 ? [path[1][0] - path[0][0], path[1][1] - path[0][1], path[1][2] - path[0][2]]
-      : k === path.length - 1 ? [path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1], path[k][2] - path[k - 1][2]]
-        : [path[k + 1][0] - path[k - 1][0], path[k + 1][1] - path[k - 1][1], path[k + 1][2] - path[k - 1][2]])
-    S = unit(add(S, t, -dot(S, t)))
-    frames.push(S)
-  }
-  const span = 0.52, w = 0.055
-  for (let s = 0; s < 6; s++) {
-    const o = -span + (2 * span * s) / 5
-    for (let k = 0; k < path.length - 1; k++) {
-      const a = path[k], b = path[k + 1], fa = frames[k], fb = frames[k + 1]
-      sheet(roof, add(a, fa, o - w), add(b, fb, o - w), add(b, fb, o + w), add(a, fa, o + w))
-    }
-  }
-  // Crossbars beyond the nut, about every 2.4 m.
-  let run = 0
-  for (let k = 2; k < path.length - 1; k++) {
-    run += len([path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1], path[k][2] - path[k - 1][2]])
-    if (run < 2.4) continue
-    run = 0
-    const c = path[k], f = frames[k]
-    const t = unit([path[k + 1][0] - path[k - 1][0], path[k + 1][1] - path[k - 1][1], path[k + 1][2] - path[k - 1][2]])
-    const nb = unit(cross(t, f))
-    const corner = (u: number, v: number, z: number) => add(add(add(c, f, u), t, v), nb, z)
-    const hw = span + 0.12, ht = 0.1, hz = 0.12
-    const lo = [corner(-hw, -ht, -hz - 0.04), corner(hw, -ht, -hz - 0.04), corner(hw, ht, -hz - 0.04), corner(-hw, ht, -hz - 0.04)]
-    const hi = [corner(-hw, -ht, -0.04), corner(hw, -ht, -0.04), corner(hw, ht, -0.04), corner(-hw, ht, -0.04)]
-    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; sheet(wall, lo[i], lo[j], hi[j], hi[i]) }
-    sheet(wall, lo[0], lo[1], lo[2], lo[3])
-  }
-}
-
-// ---------------------------------------------------------------------------
-// The entrance arch, G-Force Records' gateway, with the upside-down limo
-// hanging from the strings under it. Spans north–south across the way in.
-
-{
-  const x0 = 42.7, x1 = 44.3, yS = -29.6, yN = -18.4, pw = 2.3, H = 9.8
-  block([[x0 - 0.15, yS], [x1 + 0.15, yS], [x1 + 0.15, yS + pw], [x0 - 0.15, yS + pw]], H, { walls: trim, bev: 0.3 })
-  block([[x0 - 0.15, yN - pw], [x1 + 0.15, yN - pw], [x1 + 0.15, yN], [x0 - 0.15, yN]], H, { walls: trim, bev: 0.3 })
-  // The segmental span: soffit and top both rise gently to the middle.
-  const n = 10, ya = yS + pw, yb = yN - pw
-  const soffit = (t: number) => 6.7 + 0.8 * Math.sin(Math.PI * t), top = (t: number) => 9.0 + 0.5 * Math.sin(Math.PI * t)
-  for (let i = 0; i < n; i++) {
-    const t0 = i / n, t1 = (i + 1) / n, y0 = ya + (yb - ya) * t0, y1 = ya + (yb - ya) * t1
-    for (const [x, nx] of [[x1, 1], [x0, -1]] as [number, number][])
-      quad(trim, W(x, y0, soffit(t0)), W(x, y1, soffit(t1)), W(x, y1, top(t1)), W(x, y0, top(t0)), [nx, 0, 0])
-    quad(trim, W(x0, y0, top(t0)), W(x1, y0, top(t0)), W(x1, y1, top(t1)), W(x0, y1, top(t1)), UP)
-    quad(trim, W(x0, y0, soffit(t0)), W(x1, y0, soffit(t0)), W(x1, y1, soffit(t1)), W(x0, y1, soffit(t1)), [0, 0, -1])
-  }
-  // The limo, wheels up: body, then its cabin hanging below.
-  smooth(blue, (m) => {
-    const box = (xa: number, xb: number, ya: number, yb: number, za: number, zb: number) => {
-      const c = [W(xa, ya, za), W(xb, ya, za), W(xb, yb, za), W(xa, yb, za)], d = c.map((v) => [v[0], v[1], v[2] + zb - za] as V3)
-      const ns: V3[] = [[0, -1, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0]]
-      for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(m, c[i], c[j], d[j], d[i], ns[i]) }
-      quad(m, d[0], d[1], d[2], d[3], UP); quad(m, c[0], c[1], c[2], c[3], [0, 0, -1])
-    }
-    box(39.6, 46.4, -25.1, -22.9, 4.8, 5.9)
-    box(41.2, 44.6, -24.85, -23.15, 4.1, 4.8)
-  }, 30)
-  // Its wheels in the air, which is what says "upside down".
-  for (const [x, y] of [[40.6, -25.15], [40.6, -22.85], [45.3, -25.15], [45.3, -22.85]] as XY[]) {
-    const n = 8, r = 0.42, zc = 5.9
-    for (let i = 0; i < n; i++) {
-      const t0 = (i / n) * 2 * Math.PI, t1 = ((i + 1) / n) * 2 * Math.PI
-      const P = (t: number, dy: number) => W(x + r * Math.cos(t), y + dy, zc + r * Math.sin(t))
-      quad(wall, P(t0, -0.2), P(t1, -0.2), P(t1, 0.2), P(t0, 0.2), [Math.cos((t0 + t1) / 2), 0, Math.sin((t0 + t1) / 2)])
-      for (const dy of [-0.2, 0.2]) tri(wall, W(x, y + dy, zc), P(t0, dy), P(t1, dy), [[0, Math.sign(dy), 0], [0, Math.sign(dy), 0], [0, Math.sign(dy), 0]])
-    }
-  }
-}
-
-// ---------------------------------------------------------------------------
-
-// Materials: the building's new dark grey, pulled lighter as STYLE asks for a
-// large dark surface but kept clearly grey, since it is the re-theme's look;
-// it also draws the fretboard and the black keys. Roofs, strings and the
-// guitar's chrome share `roof`; the pickguard, white keys, reveal lines and
-// the arch share `trim`. The guitar keeps its saturated red and its two band
-// colours: it is the sign, and its colours are what it is.
-const parts = [
-  { part: wall, material: finish('rnrc-grey', 0x737881) },
-  { part: roof, material: PALETTE.roof },
-  { part: trim, material: PALETTE.trim },
-  { part: red, material: finish('guitar-red', 0xc8343c, 0.5) },
-  { part: blue, material: finish('guitar-blue', 0x3f9bd8, 0.5) },
-  { part: pink, material: finish('guitar-pink', 0xd06cc6, 0.5) },
+const star = (x: number, y: number, r: number) => Array.from({ length: 10 }, (_, i) => { const g = (i / 5) * Math.PI + 0.2, k = i % 2 ? r * 0.45 : r; return [x + k * Math.sin(g), y - k * Math.cos(g)] }).flat()
+const NECK: Pt[] = trace(515, 527, 55, 62, 165, 38, 620, 405)
+const between = (a: Pt, b: Pt, k: number): Pt => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]
+/** The logo's white shapes, traced; 100 units wide, y up. */
+const LOGO = [
+  [6.67, -3.59, 5.31, -4.17, 3.38, -5.78, 3.38, -5.47, 4.01, -4.06, 1.25, -4.06, 0.57, -4.95, 2.5, -4.74, 2.76, -4.74, 2.92, -4.95, 0.68, -8.8, 0.47, -9.53, 1.09, -9.53, 2.55, -7.45, 2.97, -7.13, 5.21, -10, 6.09, -10.88, 6.98, -11.3, 21.98, -10.57, 24.74, -10.26, 24.74, -10.05, 22.66, -10.05, 7.45, -10.52, 5.68, -9.01, 4.22, -7.24, 4.17, -7.13, 3.9, -6.82, 3.23, -6.72, 3.85, -5.83, 5.05, -4.74, 5.99, -4.17, 6.67, -4.01, 7.24, -4.12, 7.5, -4.48, 7.45, -4.95, 6.98, -5.57, 5.16, -6.46, 4.01, -6.73, 4.27, -7.04, 4.63, -6.93, 7.24, -6.25, 7.92, -5.94, 8.65, -5.37, 8.8, -5.1, 8.8, -4.63, 8.38, -4.06, 7.6, -3.65],
+  [13.49, -5.88, 12.6, -6.04, 11.67, -6.46, 10.05, -7.87, 9.95, -7.87, 9.9, -6.88, 9.69, -6.46, 9.43, -6.3, 8.87, -6.33, 8.97, -6.64, 9.22, -6.67, 9.43, -6.93, 9.43, -7.5, 9.12, -8.23, 8.49, -8.8, 7.71, -8.85, 7.6, -8.38, 7.92, -7.66, 8.28, -7.13, 8.84, -6.69, 8.74, -6.38, 8.07, -6.82, 7.13, -7.81, 6.77, -8.59, 6.77, -9.12, 7.13, -9.48, 8.18, -9.58, 8.7, -9.43, 9.69, -8.7, 10.31, -9.43, 10.73, -9.48, 11.62, -9.22, 12.34, -8.8, 12.71, -8.44, 12.71, -8.23, 12.45, -8.18, 11.72, -8.7, 10.83, -9.01, 10.47, -8.8, 10.62, -8.12, 11.41, -7.24, 12.19, -6.77, 13.91, -6.62, 14.12, -6.04],
+  [16.61, -3.59, 16.09, -3.65, 15.88, -3.85, 12.97, -9.43, 13.75, -9.32, 14.43, -8.18, 14.58, -8.23, 15, -8.96, 15.47, -9.32, 15.94, -9.43, 16.15, -9.27, 16.25, -8.85, 15.42, -8.23, 15.21, -7.6, 17.71, -6.04, 17.66, -5.88, 17.03, -5.99, 15.62, -7.03, 15.21, -7.08, 15.52, -6.25, 17.14, -3.7],
+  [23.23, -6.09, 22.45, -6.41, 21.41, -7.19, 21.25, -7.19, 21.25, -7.03, 21.67, -6.3, 21.15, -6.3, 20.36, -7.4, 19.38, -9.27, 20.36, -9.22, 21.77, -7.4, 22.92, -6.46, 23.07, -6.46, 23.12, -6.67, 22.03, -8.12, 21.77, -8.75, 21.82, -9.12, 22.34, -9.32, 23.07, -9.32, 24.27, -8.75, 24.48, -8.54, 24.48, -8.38, 24.27, -8.38, 23.12, -8.85, 22.66, -8.8, 22.66, -8.44, 23.75, -6.56, 23.7, -6.15],
+  [20.47, -4.74, 19.84, -4.95, 19.48, -5.99, 19.69, -5.94, 20.47, -5.1, 20.68, -4.79],
+  [37.45, -0.21, 35.73, -0.52, 34.48, -1.09, 32.55, -2.6, 30.63, -4.55, 31.05, -5.22, 33.8, -2.6, 34.95, -1.77, 36.46, -1.15, 37.24, -1.25, 37.81, -1.98, 37.81, -2.55, 37.55, -3.23, 36.67, -4.22, 35.21, -5.1, 33.91, -5.57, 31.72, -5.94, 30.62, -5.88, 30.93, -5.3, 30.51, -4.62, 30.47, -4.58, 30.52, -4.38, 31.93, -1.82, 31.93, -1.35, 23.59, -1.88, 22.6, -2.24, 22.14, -2.76, 22.19, -3.44, 22.92, -3.96, 24.17, -4.06, 24.95, -3.8, 25.42, -3.38, 25.57, -3.02, 25.57, -2.29, 29.38, -2.08, 30, -2.19, 29.84, -2.76, 26.35, -9.27, 25.68, -10.83, 27.19, -10.94, 29.69, -7.08, 30.16, -6.62, 33.91, -12.03, 34.9, -12.92, 35.99, -13.38, 60.16, -12.29, 59.63, -11.72, 39.32, -12.08, 37.24, -12.08, 35.78, -11.72, 35.05, -11.15, 34.17, -10, 32.45, -7.5, 32.13, -6.77, 35.62, -5.99, 37.45, -5.37, 38.96, -4.58, 40.05, -3.59, 40.47, -2.66, 40.47, -1.82, 40.31, -1.51, 39.69, -0.89, 38.96, -0.47],
+  [25.47, -4.63, 24.84, -5.94, 24.9, -6.2, 25.26, -6.04, 26.46, -4.74],
+  [47.05, -1.72, 47, -2.4, 46.93, -2.87, 45.68, -4.58, 43.59, -6.62, 42.29, -7.66, 41.82, -7.81, 42.24, -6.93, 44.06, -4.63, 45.57, -3.18, 46.72, -2.4, 46.86, -2.39, 46.91, -1.71, 45.68, -2.24, 43.59, -3.91, 41.35, -6.41, 40.16, -8.33, 40.05, -8.28, 39.95, -6.88, 39.79, -6.46, 39.48, -6.15, 39.17, -6.04, 38.44, -6.1, 38.75, -6.46, 39.12, -6.62, 39.27, -6.88, 39.22, -7.66, 38.8, -8.59, 37.92, -9.48, 37.4, -9.69, 36.93, -9.58, 36.67, -9.17, 36.88, -8.28, 37.81, -7.08, 38.64, -6.56, 38.33, -6.19, 37.45, -6.67, 36.3, -7.76, 35.73, -8.54, 35.42, -9.22, 35.42, -9.79, 35.57, -10.1, 36.46, -10.57, 37.6, -10.52, 38.49, -10.21, 39.17, -9.74, 39.53, -9.27, 39.79, -9.22, 39.95, -10, 40.62, -10.52, 42.81, -10.47, 44.27, -9.95, 45, -10.42, 45.68, -10.57, 47.13, -10.52, 48.28, -10.21, 48.85, -10.21, 49.63, -10.52, 51.3, -10.52, 53.96, -9.95, 54.12, -10, 54.12, -10.31, 55.37, -10.31, 56.35, -8.44, 57.24, -7.24, 58.33, -6.46, 59.43, -6.25, 60, -5.68, 59.95, -5.42, 58.44, -5.68, 57.55, -6.25, 57.29, -6.25, 57.29, -5.68, 56.77, -5.68, 56.25, -6.35, 54.9, -8.91, 53.02, -9.63, 51.93, -9.84, 50.52, -9.84, 50, -9.48, 49.95, -8.96, 50.37, -8.44, 50.83, -8.18, 53.28, -7.71, 53.33, -7.4, 53.23, -7.34, 51.72, -7.34, 51.51, -7.24, 51.46, -6.88, 51.72, -6.56, 52.45, -6.25, 53.07, -6.15, 54.58, -6.25, 54.79, -6.15, 54.95, -5.88, 54.84, -5.62, 53.65, -5.57, 52.13, -5.83, 50.88, -6.41, 50.42, -6.98, 50.42, -7.29, 50.83, -7.81, 49.17, -8.59, 48.33, -9.58, 46.82, -9.95, 45.99, -9.9, 45.68, -9.69, 45.78, -9.32, 46.15, -8.96, 48.28, -7.4, 51.09, -4.69, 51.62, -3.75, 51.67, -3.33, 51.35, -2.92, 50.95, -2.78, 50.8, -3.4, 50.68, -3.91, 49.95, -4.9, 47.92, -6.82, 46.62, -7.81, 46.3, -7.87, 46.67, -7.13, 48.28, -5.16, 49.58, -3.91, 50.52, -3.33, 50.66, -3.37, 50.82, -2.74, 49.63, -2.97, 48.28, -3.85, 47.08, -5.05, 45.68, -6.82, 44.27, -9.38, 42.6, -9.74, 41.72, -9.74, 41.25, -9.43, 41.2, -9.06, 41.62, -8.59, 44.79, -6.2, 47.4, -3.49, 47.76, -2.71, 47.81, -2.19, 47.6, -1.82],
+  [54.43, -16.61, 54.01, -16.72, 53.65, -17.03, 53.54, -17.81, 53.85, -18.23, 54.58, -18.49, 54.69, -18.75, 54.12, -18.8, 53.54, -18.59, 53.54, -19.38, 54.58, -19.58, 55.31, -19.32, 55.57, -18.96, 55.62, -18.54, 55.21, -17.92, 54.43, -17.6, 54.53, -17.34, 55.42, -17.55, 55.42, -16.77],
+  [55.88, -16.67, 55.83, -17.5, 56.51, -17.5, 56.51, -19.48, 57.45, -19.53, 57.45, -17.5, 58.18, -17.5, 58.18, -16.67],
+  [59.69, -16.61, 59.01, -16.82, 58.59, -17.24, 58.49, -19.53, 59.38, -19.53, 59.3, -18.96, 59.3, -18.23, 59.43, -17.71, 59.74, -17.45, 60.21, -17.6, 60.31, -18.23, 59.45, -18.23, 59.45, -18.96, 60.31, -18.96, 60.31, -19.53, 61.2, -19.53, 61.09, -17.24, 60.47, -16.72],
+  [67.66, -2.19, 65.83, -2.66, 64.01, -3.59, 62.29, -4.9, 60.73, -6.72, 60, -8.28, 59.95, -9.95, 60.47, -11.09, 61.35, -11.88, 62.08, -12.19, 64.43, -12.19, 77.19, -11.62, 83.28, -11.15, 83.28, -11.04, 80.1, -11.04, 68.75, -11.3, 62.76, -11.3, 62.29, -11.15, 61.98, -10.88, 61.72, -10.37, 61.77, -8.54, 62.29, -7.29, 63.44, -5.62, 65.16, -4.12, 66.77, -3.23, 67.34, -3.07, 68.39, -3.07, 68.65, -3.18, 69.17, -3.85, 69.95, -3.33, 69.74, -2.87, 69.27, -2.45, 68.49, -2.19],
+  [61.82, -16.67, 61.77, -19.53, 62.71, -19.53, 62.64, -18.65, 62.64, -18.02, 62.71, -17.4, 63.33, -17.45, 63.44, -17.86, 63.28, -18.02, 62.78, -18.02, 62.78, -18.65, 63.12, -18.65, 63.33, -18.85, 63.49, -19.53, 64.38, -19.53, 64.32, -18.85, 64.01, -18.44, 64.38, -17.97, 64.27, -17.14, 63.96, -16.82, 63.49, -16.67],
+  [79.17, -4.27, 78.8, -4.53, 77.97, -6.09, 74.22, -6.25, 73.28, -6.72, 73.12, -7.13, 73.28, -7.66, 74.53, -8.8, 74.48, -9.22, 74.01, -9.58, 71.51, -9.63, 71.51, -8.75, 72.81, -6.2, 70.89, -6.25, 70.21, -6.46, 69.27, -7.08, 68.02, -8.38, 67.97, -6.77, 67.6, -6.2, 66.94, -5.97, 67.1, -6.54, 67.24, -6.72, 67.24, -7.66, 67.03, -8.28, 66.09, -9.32, 65.68, -9.48, 65.05, -9.43, 64.79, -9.06, 65.05, -8.12, 65.78, -7.19, 66.56, -6.56, 66.96, -6.58, 66.81, -6.01, 65.68, -6.56, 64.43, -7.71, 63.7, -8.85, 63.65, -9.79, 64.22, -10.31, 65.42, -10.42, 66.56, -10.05, 67.81, -9.12, 67.92, -9.9, 68.44, -10.26, 68.8, -10.26, 69.38, -10, 70.09, -9.4, 69.94, -9.04, 69.43, -9.27, 68.96, -9.22, 68.96, -8.44, 69.38, -7.71, 70.26, -6.93, 71.04, -6.62, 71.88, -6.67, 71.09, -7.97, 70.06, -8.98, 70.22, -9.35, 70.42, -9.43, 70.42, -9.69, 70.68, -10.05, 71.09, -10.21, 74.43, -10.16, 75.16, -9.84, 75.47, -9.53, 75.62, -8.96, 75.26, -8.33, 74.06, -7.55, 74.01, -7.03, 74.64, -6.72, 77.45, -6.62, 77.4, -6.93, 76.15, -9.06, 76.09, -9.9, 76.35, -10.21, 77.4, -10.21, 78.65, -9.69, 79.53, -10.21, 80.57, -10.1, 81.51, -9.69, 81.77, -9.79, 81.67, -10.21, 82.45, -10.16, 82.81, -9.84, 84.01, -7.76, 84.74, -7.08, 86.04, -6.72, 86.46, -6.15, 85.52, -6.2, 84.48, -6.72, 84.27, -6.72, 84.32, -6.3, 83.75, -6.35, 82.34, -8.75, 81.98, -9.01, 80.83, -9.38, 79.95, -9.38, 79.84, -9.27, 79.95, -8.54, 80.52, -8.18, 81.56, -7.97, 81.77, -7.71, 80.62, -7.6, 80.36, -7.4, 80.36, -7.19, 81.09, -6.82, 82.5, -6.77, 82.71, -6.67, 82.81, -6.3, 81.77, -6.2, 80.68, -6.46, 79.84, -7.13, 79.74, -7.4, 79.84, -7.92, 79.27, -8.59, 78.18, -9.43, 77.29, -9.58, 76.98, -9.43, 76.98, -8.91, 78.18, -6.88, 78.75, -6.51, 79.69, -6.51, 80.1, -6.09, 80.1, -5.99, 78.85, -5.94, 79.01, -5.52, 79.84, -4.43, 79.84, -4.27],
+  [64.95, -16.67, 64.9, -19.53, 65.78, -19.53, 65.76, -18.65, 65.76, -18.02, 65.83, -17.4, 66.46, -17.45, 66.56, -17.86, 66.35, -18.02, 65.9, -18.02, 65.9, -18.65, 66.2, -18.65, 66.46, -18.85, 66.56, -19.53, 67.5, -19.53, 67.45, -18.91, 67.14, -18.44, 67.5, -17.92, 67.5, -17.4, 67.34, -17.08, 66.61, -16.67],
+  [68.07, -16.67, 68.02, -19.53, 68.91, -19.53, 68.96, -16.72],
+  [69.58, -16.67, 69.53, -19.53, 70.47, -19.48, 70.47, -18.39, 71.88, -19.48, 72.14, -19.53, 72.14, -16.67, 71.2, -16.67, 71.2, -17.86],
+  [74.01, -16.61, 73.54, -16.72, 72.86, -17.19, 72.6, -17.76, 72.6, -18.44, 72.81, -18.96, 73.12, -19.27, 73.65, -19.53, 74.17, -19.58, 75.31, -19.22, 75.31, -17.86, 74.11, -17.86, 74.11, -18.49, 74.53, -18.49, 74.53, -18.7, 74.27, -18.8, 73.8, -18.7, 73.59, -18.49, 73.54, -17.92, 73.85, -17.5, 74.32, -17.4, 75.1, -17.6, 75.05, -16.77],
+  [77.76, -16.67, 77.55, -16.93, 78.02, -17.19, 78.12, -17.5, 78.07, -20.68, 77.92, -20.99, 77.55, -21.04, 77.45, -20.94, 77.5, -20.47, 76.88, -20.62, 76.77, -21.41, 77.03, -21.77, 77.55, -21.93, 78.02, -21.88, 78.49, -21.41, 78.65, -20, 78.65, -17.76, 79.95, -20.57, 80.26, -20.42, 81.35, -17.76, 81.35, -19.48, 80.94, -19.9, 80.94, -20.1, 82.66, -19.58, 82.66, -19.32, 82.29, -19.11, 82.29, -17.45, 82.6, -17.14, 82.6, -16.72, 81.25, -16.67, 80.1, -19.11, 79.32, -16.77, 79.22, -16.67],
+  [77.97, -15.57, 77.92, -15.88, 84.58, -15.88, 84.58, -15.57],
+  [82.92, -16.67, 82.81, -17.08, 83.07, -17.24, 83.12, -19.06, 83.28, -19.38, 83.91, -19.38, 85.1, -19.01, 85.99, -19.06, 86.04, -18.85, 85.78, -18.65, 85.78, -17.19, 85.99, -16.98, 85.94, -16.67, 84.64, -16.72, 84.64, -17.14, 84.84, -17.24, 84.84, -18.65, 84.48, -18.91, 84.11, -18.91, 84.01, -18.75, 84.01, -17.34, 84.38, -17.08, 84.32, -16.72],
+  [88.49, -13.49, 87.45, -13.96, 85.68, -15.52, 85.31, -15.47, 85.57, -15.37, 85.62, -15, 85.36, -14.84, 85.16, -14.9, 85, -15.05, 85.05, -15.62, 85.31, -15.78, 85.78, -15.78, 86.88, -14.95, 86.93, -15.57, 86.72, -15.88, 87.71, -15.88, 87.71, -15.68, 87.45, -15.42, 87.4, -14.38, 88.44, -13.8, 89.53, -13.85, 89.27, -13.59],
+  [86.3, -16.67, 86.15, -16.72, 86.15, -17.03, 86.41, -17.19, 86.41, -18.65, 86.25, -18.75, 86.25, -19.01, 87.71, -18.96, 87.71, -18.7, 87.45, -18.65, 87.22, -18.28, 87.22, -17.81, 87.34, -17.03, 88.02, -17.14, 88.12, -17.55, 87.71, -17.81, 87.36, -17.81, 87.36, -18.28, 88.18, -18.12, 88.65, -17.76, 88.59, -16.93, 87.97, -16.67],
+  [88.23, -14.17, 87.81, -14.32, 88.02, -14.84, 87.92, -15.88, 88.59, -15.88, 88.49, -15.21, 88.8, -15.05, 88.91, -15.52, 88.75, -15.83, 88.91, -15.94, 89.58, -15.88, 89.58, -15.73, 89.17, -15.73, 89.32, -15.47, 89.27, -14.74, 89.06, -14.63, 88.44, -14.9, 88.44, -14.17],
+  [88.8, -16.67, 88.75, -17.03, 89.06, -17.24, 89.06, -18.49, 88.85, -18.96, 90.31, -19.06, 90.36, -18.91, 90, -18.59, 89.93, -18.19, 89.88, -17.82, 89.95, -17.03, 90.05, -16.98, 90.68, -17.19, 90.62, -17.6, 90.02, -17.8, 90.07, -18.17, 90.78, -18.07, 91.15, -17.81, 91.25, -17.55, 91.15, -16.88, 90.68, -16.67],
+  [90.05, -14.58, 89.64, -14.84, 89.58, -15.52, 89.9, -15.83, 90.42, -15.83, 90.73, -15.57, 90.73, -15.37, 90.36, -15.57, 90.1, -15.57, 90.05, -15.42, 90.73, -15.21, 90.78, -15.05, 90.47, -14.63],
+  [91.46, -16.67, 91.3, -16.72, 91.3, -16.98, 91.51, -17.19, 91.46, -18.85, 91.15, -19.11, 93.59, -19.64, 93.49, -18.91, 93.33, -18.91, 93.23, -19.17, 92.4, -19.06, 92.4, -18.12, 92.6, -18.18, 92.76, -18.44, 92.97, -18.18, 92.86, -17.55, 92.6, -17.81, 92.4, -17.81, 92.4, -17.03, 93.02, -16.98, 93.12, -17.5, 93.28, -17.5, 93.44, -16.72],
+  [91.25, -15.57, 91.2, -15.88, 98.23, -15.88, 98.23, -15.57],
+  [93.85, -16.67, 93.59, -17.14, 93.59, -17.55, 94.22, -17.03, 94.48, -17.14, 94.48, -19.22, 94.43, -19.48, 94.01, -19.58, 93.96, -19.74, 95.89, -20.47, 95.89, -20.21, 95.42, -19.69, 95.31, -17.08, 95.78, -17.03, 96.25, -17.55, 96.41, -17.55, 96.2, -16.77, 96.09, -16.67],
+  [97.66, -16.56, 96.82, -16.98, 96.61, -17.6, 96.67, -18.18, 97.14, -18.96, 98.39, -19.84, 98.44, -20.62, 98.02, -20.99, 97.6, -20.89, 97.24, -20.52, 96.77, -19.53, 96.56, -19.58, 96.25, -20.05, 96.15, -20.62, 96.41, -20.89, 96.72, -20.73, 97.24, -21.41, 97.71, -21.72, 98.65, -21.77, 99.06, -21.61, 99.43, -21.25, 99.58, -20.83, 99.53, -20, 99.01, -19.11, 97.6, -18.12, 97.34, -17.29, 97.6, -16.98, 98.18, -17.08, 98.33, -17.6, 98.07, -18.07, 98.44, -18.33, 98.7, -18.33, 99.06, -17.97, 99.11, -17.24, 98.54, -16.61],
 ]
-const triangles = parts.reduce((sum, { part }) => sum + part.triangles, 0)
-if (triangles > 6500) throw new Error(`Triangle budget exceeded: ${triangles}`)
-const glb = writeGlb("Rock 'n' Roller Coaster Starring The Muppets", parts, {
-  license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor',
-  bearing: 0, elevation: 0, height: BOX_S,
-})
-if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/wdw-rock-n-roller-coaster.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
+/** The same, coarser and without counters. */
+const LOGO_LOW = [
+  [6.67, -3.59, 3.38, -5.78, 4.01, -4.06, 1.25, -4.06, 0.57, -4.95, 2.92, -4.95, 0.47, -9.53, 1.09, -9.53, 2.97, -7.13, 6.98, -11.3, 24.74, -10.26, 7.45, -10.52, 4.22, -7.24, 8.65, -5.37, 8.38, -4.06],
+  [13.49, -5.88, 10.05, -7.87, 9.69, -6.46, 8.8, -6.35, 7.13, -7.81, 6.77, -9.12, 8.18, -9.58, 9.69, -8.7, 10.31, -9.43, 11.62, -9.22, 12.71, -8.23, 10.83, -9.01, 10.62, -8.12, 12.19, -6.77, 13.91, -6.62, 14.12, -6.04],
+  [16.61, -3.59, 15.88, -3.85, 12.97, -9.43, 13.75, -9.32, 14.43, -8.18, 16.15, -9.27, 15.21, -7.6, 17.71, -6.04, 15.21, -7.08, 17.14, -3.7],
+  [23.23, -6.09, 21.41, -7.19, 21.67, -6.3, 21.15, -6.3, 19.38, -9.27, 20.36, -9.22, 22.92, -6.46, 21.82, -9.12, 24.27, -8.75, 22.66, -8.8, 23.75, -6.56],
+  [37.45, -0.21, 34.48, -1.09, 30.57, -4.58, 31.93, -1.35, 22.6, -2.24, 22.19, -3.44, 24.17, -4.06, 25.42, -3.38, 25.57, -2.29, 30, -2.19, 25.68, -10.83, 27.19, -10.94, 30.16, -6.62, 33.91, -12.03, 35.99, -13.38, 60.16, -12.29, 59.63, -11.72, 35.78, -11.72, 32.13, -6.77, 37.45, -5.37, 40.05, -3.59, 40.31, -1.51],
+  [46.98, -1.72, 43.59, -3.91, 40.16, -8.33, 39.48, -6.15, 37.45, -6.67, 35.73, -8.54, 35.57, -10.1, 37.6, -10.52, 39.79, -9.22, 40.62, -10.52, 44.27, -9.95, 45.68, -10.57, 55.37, -10.31, 57.24, -7.24, 59.95, -5.42, 57.55, -6.25, 56.77, -5.68, 54.9, -8.91, 53.02, -9.63, 50.52, -9.84, 49.95, -8.96, 50.83, -8.18, 53.28, -7.71, 51.46, -6.88, 54.79, -6.15, 54.84, -5.62, 53.65, -5.57, 50.88, -6.41, 50.42, -6.98, 50.83, -7.81, 48.33, -9.58, 45.68, -9.69, 51.09, -4.69, 51.67, -3.33, 50.88, -2.76, 48.28, -3.85, 44.27, -9.38, 41.25, -9.43, 47.4, -3.49, 47.81, -2.19],
+  [54.43, -16.61, 53.54, -17.81, 54.69, -18.75, 53.54, -18.59, 53.54, -19.38, 54.58, -19.58, 55.62, -18.54, 54.43, -17.6, 55.42, -17.55, 55.42, -16.77],
+  [59.69, -16.61, 58.59, -17.24, 58.49, -19.53, 59.38, -19.53, 59.38, -18.96, 61.2, -19.53, 61.09, -17.24],
+  [67.66, -2.19, 64.01, -3.59, 60.73, -6.72, 59.95, -9.95, 61.35, -11.88, 83.28, -11.15, 62.29, -11.15, 61.77, -8.54, 63.44, -5.62, 66.77, -3.23, 68.39, -3.07, 69.17, -3.85, 69.95, -3.33, 69.27, -2.45],
+  [61.82, -16.67, 61.77, -19.53, 62.71, -19.53, 62.71, -18.65, 64.38, -19.53, 64.27, -17.14],
+  [79.17, -4.27, 77.97, -6.09, 73.28, -6.72, 73.28, -7.66, 74.53, -8.8, 74.01, -9.58, 71.51, -9.63, 72.81, -6.2, 70.21, -6.46, 68.02, -8.38, 67.97, -6.77, 66.88, -5.99, 64.43, -7.71, 63.65, -9.79, 65.42, -10.42, 67.81, -9.12, 68.44, -10.26, 70.16, -9.38, 71.09, -10.21, 74.43, -10.16, 75.62, -8.96, 74.01, -7.03, 77.45, -6.62, 76.15, -9.06, 76.35, -10.21, 78.65, -9.69, 82.45, -10.16, 84.01, -7.76, 86.46, -6.15, 84.48, -6.72, 83.75, -6.35, 82.34, -8.75, 80.83, -9.38, 79.95, -9.38, 79.95, -8.54, 81.77, -7.71, 80.36, -7.19, 82.81, -6.3, 80.68, -6.46, 79.27, -8.59, 77.29, -9.58, 76.98, -8.91, 78.18, -6.88, 80.1, -6.09, 78.85, -5.94, 79.84, -4.43],
+  [64.95, -16.67, 64.9, -19.53, 65.78, -19.53, 65.83, -18.65, 66.56, -19.53, 67.5, -19.53, 67.34, -17.08],
+  [69.58, -16.67, 69.53, -19.53, 70.47, -19.48, 70.47, -18.39, 72.14, -19.53, 72.14, -16.67, 71.2, -16.67, 71.2, -17.86],
+  [74.01, -16.61, 72.86, -17.19, 72.6, -18.44, 74.17, -19.58, 75.31, -19.22, 75.31, -17.86, 74.11, -17.86, 74.53, -18.7, 73.8, -18.7, 73.85, -17.5, 75.1, -17.6, 75.05, -16.77],
+  [77.76, -16.67, 78.07, -20.68, 76.88, -20.62, 77.03, -21.77, 78.49, -21.41, 78.65, -17.76, 79.95, -20.57, 81.35, -17.76, 80.94, -20.1, 82.66, -19.58, 82.6, -16.72, 81.25, -16.67, 80.1, -19.11, 79.32, -16.77],
+  [82.92, -16.67, 83.28, -19.38, 85.99, -19.06, 85.94, -16.67, 84.64, -16.72, 84.48, -18.91, 84.01, -18.75, 84.32, -16.72],
+  [93.85, -16.67, 93.59, -17.55, 94.48, -17.14, 93.96, -19.74, 95.89, -20.47, 95.31, -17.08, 96.41, -17.55, 96.2, -16.77],
+  [97.66, -16.56, 96.82, -16.98, 96.67, -18.18, 98.44, -20.62, 97.6, -20.89, 96.77, -19.53, 96.15, -20.62, 98.65, -21.77, 99.43, -21.25, 99.53, -20, 97.34, -17.29, 98.18, -17.08, 98.07, -18.07, 98.7, -18.33, 99.11, -17.24],
+]
+/** The black shape behind them. */
+const LOGO_BACK = [
+  [36.98, 0, 35.26, -0.42, 33.02, -1.77, 31.61, -1.04, 23.7, -1.61, 22.19, -2.19, 21.88, -2.71, 22.14, -3.8, 24.58, -5.68, 24.64, -6.41, 25.73, -7.45, 26.93, -7.5, 25.99, -9.32, 25.21, -8.65, 25.31, -7.45, 23.96, -6.04, 23.07, -5.78, 22.4, -6.09, 20.94, -4.58, 19.84, -4.48, 19.11, -5.83, 20.16, -7.13, 19.01, -9.22, 19.32, -9.95, 17.6, -9.69, 16.93, -8.85, 18.75, -7.92, 19.38, -7.13, 18.28, -5.88, 18.7, -4.79, 17.19, -3.38, 15.88, -3.38, 14.43, -5.78, 12.45, -5.78, 10.68, -6.82, 9.95, -5.26, 7.66, -3.38, 6.51, -3.33, 4.74, -4.12, 1.15, -3.75, 0.16, -5.1, 1.67, -6.67, 0.05, -9.63, 1.51, -11.04, 2.45, -11.09, 4.06, -9.01, 6.77, -11.98, 8.28, -12.87, 25.21, -11.98, 28.49, -12.5, 31.25, -8.75, 34.12, -12.66, 37.19, -14.95, 61.41, -13.85, 61.88, -13.54, 59.9, -11.46, 57.19, -11.41, 58.18, -9.48, 59.69, -8.07, 59.95, -10.88, 62.08, -13.12, 63.12, -13.65, 83.59, -12.92, 84.79, -12.6, 84.27, -11.41, 85.52, -9.32, 86.3, -8.59, 87.6, -8.23, 88.12, -7.45, 86.61, -5.83, 83.39, -6.3, 81.51, -5.88, 79.95, -3.96, 78.8, -4.12, 77.81, -5.78, 73.59, -6.15, 71.15, -5.94, 68.8, -6.98, 67.76, -5.88, 66.72, -5.57, 69.17, -4.58, 70.47, -5.52, 71.46, -4.43, 69.95, -2.66, 68.59, -1.93, 66.41, -2.13, 64.38, -3.02, 60.88, -5.83, 59.74, -5.16, 58.12, -5.52, 56.72, -5.31, 55.83, -6.2, 55.05, -5.31, 53.12, -5.26, 53.02, -4.17, 51.51, -2.71, 50.52, -2.45, 49.01, -2.81, 47.45, -1.46, 46.3, -1.61, 44.43, -2.76, 40.62, -6.82, 40.26, -6.25, 41.41, -5.37, 42.03, -4.17, 41.82, -2.71, 39.22, -0.26],
+  [54.48, -16.2, 53.65, -16.46, 53.12, -17.24, 53.12, -19.43, 54.01, -19.95, 54.95, -19.95, 55.78, -19.43, 55.78, -17.92, 56.15, -17.92, 56.15, -19.69, 56.51, -19.95, 57.87, -19.69, 57.87, -17.92, 58.07, -19.69, 58.49, -19.95, 59.58, -19.9, 59.79, -19.38, 60.31, -19.95, 70.47, -19.95, 70.83, -19.22, 71.98, -19.95, 72.5, -19.74, 72.55, -19.27, 73.44, -19.9, 74.58, -19.95, 75.73, -19.38, 75.52, -16.67, 74.79, -16.25, 73.49, -16.3, 72.6, -16.93, 72.24, -16.25, 71.09, -16.25, 70.73, -17.03, 69.74, -16.25, 67.92, -16.25, 67.6, -16.77, 66.61, -16.25, 64.79, -16.25, 64.48, -16.77, 63.49, -16.25, 61.67, -16.25, 61.3, -16.93, 59.95, -16.2, 58.59, -16.67, 58.23, -16.25],
+  [88.44, -13.07, 86.04, -14.74, 84.95, -14.53, 84.58, -15.16, 77.71, -15.21, 77.66, -16.3, 77.14, -16.88, 77.71, -17.5, 77.71, -20.1, 76.88, -20.1, 76.41, -20.57, 76.61, -21.98, 77.5, -22.34, 78.49, -22.08, 78.96, -21.3, 79.06, -19.79, 80.1, -20.99, 80.68, -20.42, 83.02, -19.69, 87.81, -19.38, 88.07, -18.54, 88.59, -18.33, 88.7, -19.38, 90.47, -19.48, 90.78, -19.17, 91.15, -19.64, 95.89, -20.89, 97.6, -22.14, 99.43, -21.88, 100, -20.21, 99.01, -18.65, 99.53, -17.19, 98.54, -16.2, 98.44, -15.21, 91.2, -15.16, 90.52, -14.22, 89.48, -14.38, 89.95, -13.91, 89.69, -13.33],
+]
+const pts = (a: number[]): Pt[] => a.reduce<Pt[]>((o, v, i) => (i % 2 ? (o[o.length - 1].push(v), o) : [...o, [v] as unknown as Pt]), [])
+function guitar(K: Kit) {
+  const fine = K.fine, few = (q: Pt[]) => (fine || q.length < 14 ? q : q.filter((_, i) => i % 2 === 0)), DEEP = 1.7, R = 0.3
+  // The body: a flat face, a rounded edge, a flat back. The edge takes the paint beside it.
+  const O = few(trace(...BODY)), n = O.length, IN = offset(O, -R), rimOf = (p: Pt): Part => { const x = (p[0] + 8.804) / 0.00975, y = (41.962 - p[1]) / 0.00925; return x < 200 ? K.red : y < 520 && x > 690 && x < 985 ? K.lilac : y < 520 && x >= 985 && x < 1078 ? K.red : y < 520 && x >= 1078 && x < 1350 ? K.lilac : y < 700 && x >= 1350 ? K.green : x < 292 ? K.orange : x < 480 && y > 690 ? K.lilac : x < 560 && y > 890 ? K.green : K.blue }
+  const lathe: [Pt[], number, P2][] = fine ? [[IN, 0, [0, 1]], [offset(O, -R * 0.29), -R * 0.29, [0.7, 0.7]], [O, -R, [1, 0]], [O, -DEEP + R, [1, 0]], [offset(O, -R * 0.29), -DEEP + R * 0.29, [0.7, -0.7]], [IN, -DEEP, [0, -1]]] : [[IN, 0, [0.3, 1]], [O, -R, [1, 0.2]], [O, -DEEP, [1, 0]]]
+  const nrm = O.map((p, i) => { const a = O[(i - 1 + n) % n], b = O[(i + 1) % n], t = unit([b[0] - a[0], b[1] - a[1], 0]), s = area(O) > 0 ? 1 : -1; return [t[1] * s, -t[0] * s] as P2 })
+  const dir = (i: number, m: P2): V3 => unit(add(add(mul(ALONG, nrm[i][0] * m[0]), [0, 0, nrm[i][1] * m[0]]), mul(OUT, m[1])))
+  for (let l = 0; l + 1 < lathe.length; l++) for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, [A, wa, ma] = lathe[l], [B, wb, mb] = lathe[l + 1], p = rimOf(between(O[i], O[j], 0.5)), a = G(...A[i], wa), b = G(...A[j], wa), c = G(...B[j], wb), d = G(...B[i], wb)
+    p.tri(a, b, c, undefined, undefined, undefined, [dir(i, ma), dir(j, ma), dir(j, mb)]); p.tri(a, c, d, undefined, undefined, undefined, [dir(i, ma), dir(j, mb), dir(i, mb)])
+  }
+  for (const t of clip(IN)) poly(K.blue, t.map((p) => G(...p, 0)), OUT)
+  for (const t of clip(fine ? IN : O)) poly(K.blue, t.map((p) => G(...p, -DEEP)), mul(OUT, -1))
+  // The paint, kept off the rounded edge.
+  for (const [c, bold, w, q] of PAINT) if (fine || bold) cutout(K[c], few(trace(...q)), G, 0.012 * w + 0.004)
+  if (fine) for (const [x, y, r] of [[595, 895, 50], [1420, 608, 28], [1178, 810, 27], [1118, 955, 33], [181, 553, 17]]) cutout(K.orange, trace(...star(x, y, r)), G, 0.075)
+  // Pickguard, pickups, knobs, socket, bridge and tremolo arm.
+  const at = (x: number, y: number) => trace(x, y)[0], guard = few(trace(...GUARD))
+  cutout(K.cream, guard, G, 0.12, 0)
+  const bar = (p: Part, a: Pt, b: Pt, half: number, w0: number, w1: number) => { const u = unit([b[0] - a[0], b[1] - a[1], 0]), v: Pt = [-u[1] * half, u[0] * half]; cutout(p, [[a[0] + v[0], a[1] + v[1]], [a[0] - v[0], a[1] - v[1]], [b[0] - v[0], b[1] - v[1]], [b[0] + v[0], b[1] + v[1]]], G, w1, w0) }
+  if (fine) for (const [a, b] of [[[565, 580], [675, 450]], [[690, 700], [805, 565]], [[805, 815], [955, 705]]] as [Pt, Pt][]) bar(K.cream, at(...a), at(...b), 0.21, 0.1, 0.24)
+  for (const [x, y] of [[1028, 640], [1145, 588], [1273, 572]]) { const c = at(x, y), m = fine ? 12 : 5; tube(K.cream, [G(...c, 0.1), G(...c, 0.2), G(...c, 0.21), G(...c, 0.55)], fine ? [0.42, 0.42, 0.28, 0.25] : [0.4, 0.38, 0.32, 0.28], m, true) }
+  { const c = at(1365, 727), m = fine ? 14 : 7, e = (r: number, s: number): Pt[] => Array.from({ length: m }, (_, i) => { const g = (i / m) * 2 * Math.PI, x = 1.42 * r * Math.cos(g), y = 0.5 * s * Math.sin(g); return [c[0] + x * 0.98 - y * 0.17, c[1] + x * 0.17 + y * 0.98] }); cutout(K.pale, e(1, 1), G, 0.12, 0); if (fine) { cutout(K.dark, e(0.55, 0.62), G, 0.13); tube(K.pale, [G(c[0] - 0.25, c[1], 0.12), G(c[0] - 0.25, c[1], 0.24)], [0.2, 0.14], 9, true) } }
+  bar(K.pale, at(930, 940), at(1078, 768), 0.84, 0, 0.2); bar(K.pale, at(960, 958), at(1112, 780), 0.5, 0.1, 0.3)
+  if (fine) { for (let i = 0; i < 6; i++) { const c = between(at(925, 885), at(1040, 755), i / 5), d: Pt = [c[0] + 0.42, c[1] - 0.36]; bar(K.pale, c, d, 0.09, 0.2, 0.42) } }
+  { const p = [G(...at(1105, 775), 0.3), G(...at(1040, 590), 0.75), G(...at(955, 415), 0.8)]; tube(K.pale, p, [0.07, 0.07, 0.07], fine ? 6 : 3); tube(K.cream, [p[2], G(...at(905, 325), 0.8)], [0.1, 0.17], fine ? 8 : 4, true) }
+  // The neck: a black board on a rounded back, frets that light up at night.
+  const [l0, l1, r1, r0] = NECK
+  cutout(K.dark, NECK, G, 0.34, -0.45)
+  if (fine) for (let i = 1; i < 15; i++) { const k = 1 - 1.02 ** (0) * (1 - i / 15) ** 0.92, a = between(l0, l1, k), b = between(r0, r1, k); bar(K.lamp, between(a, b, 0.06), between(a, b, 0.94), 0.028, 0.33, 0.37) }
+  else for (let i = 1; i < 6; i++) { const a = between(l0, l1, i / 6), b = between(r0, r1, i / 6); bar(K.pale, a, b, 0.05, 0.35, 0.36) }
+  // The logo: black behind, white on it.
+  const S = 0.0468, ang = (-23 * Math.PI) / 180, o = at(198, 556), place = (u: number, v: number, w: number) => G(o[0] + (u * Math.cos(ang) - v * Math.sin(ang)) * S, o[1] + (u * Math.sin(ang) + v * Math.cos(ang)) * S, w)
+  for (const q of LOGO_BACK) cutout(K.dark, pts(q), place, 0.14, fine ? 0.02 : undefined)
+  for (const q of fine ? LOGO : LOGO_LOW) cutout(K.cream, pts(q), place, 0.17)
+  strings(K, at)
+}
+
+// ------------------------------------------------------------- strings ----
+/** The strings beyond the neck, from the lidar. */
+const SWEEP: V3[] = [[77.32, -20.85, 43.94], [77.1, -22.2, 45.4], [76.96, -23.67, 46.36], [76.87, -25.42, 46.98], [77.1, -27.23, 47.41], [77.59, -29.02, 47.68], [78.42, -30.71, 47.74], [79.53, -32.25, 47.6], [80.88, -33.59, 47.24], [82.41, -34.7, 46.68], [84.03, -35.55, 45.88], [85.68, -36.14, 44.89], [87.35, -36.55, 43.78], [89.04, -36.82, 42.66], [90.81, -36.94, 41.59], [92.65, -36.88, 40.59], [94.52, -36.53, 39.72], [96.39, -35.85, 38.99], [98.16, -34.88, 38.41], [99.78, -33.72, 37.98], [101.34, -32.56, 37.68], [102.98, -31.59, 37.47], [104.74, -30.98, 37.29], [106.57, -30.81, 37.13], [108.42, -31.01, 36.99], [110.19, -31.62, 36.84], [111.86, -32.59, 36.66], [113.55, -33.62, 36.49], [115.38, -34.45, 36.37], [117.36, -35.04, 36.28], [119.6, -35.4, 36.4]]
+/** How the band of strings lies across at each of those places: which way its left edge points, seen going away from the guitar. */
+const ACROSS: V3[] = [[0.35, -0.55, -0.75], [0.45, -0.45, -0.77], [0.55, -0.3, -0.78], [0.54, -0.15, -0.83], [0.53, 0.04, -0.85], [0.57, 0.15, -0.81], [0.5, 0.33, -0.8], [0.42, 0.49, -0.76], [0.31, 0.63, -0.71], [0.19, 0.74, -0.64], [0.05, 0.82, -0.57], [-0.02, 0.86, -0.51], [-0.05, 0.93, -0.36], [-0.03, 0.98, -0.18], [0, 1, 0], [0.04, 0.96, 0.28], [0.03, 0.86, 0.5], [0, 0.7, 0.7], [-0.02, 0.5, 0.86], [-0.03, 0.34, 0.94], [0, 0.15, 0.99], [0.03, 0.25, 0.97], [0.08, 0.38, 0.92], [0.05, 0.5, 0.86], [0, 0.66, 0.75], [-0.1, 0.78, 0.6], [-0.2, 0.8, 0.55], [-0.25, 0.85, 0.45], [-0.28, 0.9, 0.34], [-0.23, 0.93, 0.28], [-0.12, 0.97, 0.2]]
+const HALF = 0.55
+function strings(K: Kit, at: (x: number, y: number) => Pt) {
+  const fine = K.fine, [l0, l1, r1, r0] = NECK, S: V3[] = SWEEP.map((p) => M(...p))
+  // Over the body and the neck they lie in the guitar's plane; at the nut the lower string is the reader's left.
+  const ends = (k: number): [V3, V3] => { const a = between(l0, l1, k), b = between(r0, r1, k); return [G(...between(a, b, 0.1), 0.5), G(...between(a, b, 0.9), 0.5)] }
+  const L: V3[] = [G(...at(905, 900), 0.46), ends(0)[0], ends(1)[0]], H: V3[] = [G(...at(1022, 765), 0.46), ends(0)[1], ends(1)[1]]
+  // From there the band turns over as it was measured. The left edge keeps to the left.
+  const up0 = unit(sub(H[2], L[2])); let last = up0
+  S.forEach((p, i) => { let a = unit(ACROSS[i]); if (dot(a, last) < 0) a = mul(a, -1); last = a; if (!fine && i % 2 && i < S.length - 1) return; L.push(add(p, mul(a, -HALF))); H.push(add(p, mul(a, HALF))) })
+  // One pass of smoothing where the measured path takes over from the neck.
+  for (const Q of [L, H]) { const O = [...Q]; for (let i = 3; i < Q.length - 1; i++) Q[i] = add(mul(O[i], 0.5), mul(add(O[i - 1], O[i + 1]), 0.25)) }
+  const n = L.length, mid = (i: number, k: number) => add(mul(L[i], 1 - k), mul(H[i], k))
+  const lines = fine ? 6 : 4
+  for (let s = 0; s < lines; s++) {
+    const k = s / (lines - 1), P = L.map((_, i) => mid(i, k))
+    if (fine) tube(K.pale, P, P.map(() => 0.035), 3)
+    else for (let i = 0; i + 1 < n; i++) { const e = mul(unit(sub(H[i], L[i])), 0.07), f = mul(unit(sub(H[i + 1], L[i + 1])), 0.07), t = sub(P[i + 1], P[i]); poly(K.pale, [sub(P[i], e), add(P[i], e), add(P[i + 1], f), sub(P[i + 1], f)], cross(t, e), true) }
+  }
+  // One black tube carries them from behind, with a bar and a bracket every couple of metres.
+  const under = (i: number): V3 => { const t = unit(sub(L[Math.min(n - 1, i + 1)], L[i - 1])), a = unit(sub(H[i], L[i])), o = cross(t, a); return mul(o, dot(o, i < 6 ? mul(OUT, -1) : [0, 0, -1]) < 0 ? -1 : 1) }
+  const spine = Array.from({ length: n - 3 }, (_, j) => add(mid(j + 3, 0.5), mul(under(j + 3), 0.4)))
+  // Beyond the crest the bracing always hangs on the side it left the neck.
+  tube(K.dark, [G(...between(between(l0, l1, 0.96), between(r0, r1, 0.96), 0.5), -0.3), ...spine], [0.11, ...spine.map(() => 0.11)], fine ? 6 : 3)
+  for (let i = 3; i < n - 1; i += fine ? 1 : 3) {
+    const a = unit(sub(H[i], L[i])), t = unit(sub(L[i + 1], L[i - 1])), c = mid(i, 0.5)
+    slab(K.dark, add(c, mul(under(i), 0.07)), mul(a, HALF + 0.12), mul(t, 0.05), mul(under(i), 0.04), fine ? '' : 'ab'); if (fine) slab(K.dark, add(c, mul(under(i), 0.22)), mul(a, 0.06), mul(t, 0.05), mul(under(i), 0.16), 'dD')
+    // Spotlights hang from every other bar over the plaza.
+    if (fine && i > 14 && i < 30 && i % 2) { const q = add(c, add(mul(under(i), 0.5), mul(a, 0.3))); tube(K.dark, [q, add(q, [-0.12, 0.2, -0.35])], [0.09, 0.14], 7); tube(K.lamp, [add(q, [-0.115, 0.19, -0.33]), add(q, [-0.12, 0.2, -0.36])], [0.09, 0.115], 7, true) }
+  }
+  for (const i of [9, 16]) { const p = S[i]; tube(K.dark, [[p[0], p[1], 0], [p[0], p[1], p[2] - 0.35]], [0.2, 0.2], fine ? 10 : 4) }
+}
+
+// ---------------------------------------------------------------- keys ----
+function keys(K: Kit) {
+  const RING: Pt[] = [[77.6, -14.2], [80.7, -16.5], [83.3, -17.4], [85.1, -17.5], [87.4, -16.8], [89.1, -15.5], [90.6, -13.5], [91.3, -11.7], [91.4, -9.9], [91.2, -8.1], [90.3, -6.1], [88.5, -4.6], [85.2, -4.6], [85.2, -8.1], [82.1, -11.4], [77.6, -11.4]]
+  block(K.wall, K.wall, RING, 31.75, 0.15, [11, 12, 13, 14, 15])
+  // White keys fan out from the guitar's foot, black ones between them in twos and threes, and one of gold for Dr. Teeth.
+  const c: V3 = add([84.63, -12.97, 0], mul(ALONG, 0.6)), n = K.fine ? 15 : 8, r0 = 1.1, r1 = 4.1, key = (p: Part, g0: number, g1: number, a: number, b: number, h: number) => {
+    const q = (g: number, r: number, z: number): V3 => { const s = Math.sin(g), o = Math.cos(g); return M(c[0] + (OUT[0] * o + ALONG[0] * s) * r, c[1] + (OUT[1] * o + ALONG[1] * s) * r, z - 0.14 * (r - r0)) }, z = 32.35 + h
+    poly(p, [q(g0, a, z), q(g1, a, z), q(g1, b, z), q(g0, b, z)], UP)
+    if (h || K.fine) { poly(p, [q(g0, b, z), q(g1, b, z), q(g1, b, z - 0.3), q(g0, b, z - 0.3)], sub(q((g0 + g1) / 2, b, 0), q((g0 + g1) / 2, a, 0))); for (const [g, s] of [[g0, -1], [g1, 1]]) poly(p, [q(g, a, z), q(g, b, z), q(g, b, z - 0.3), q(g, a, z - 0.3)], mul(add(mul(ALONG, Math.cos(g)), mul(OUT, -Math.sin(g))), s)) }
+  }
+  const W = (76 * Math.PI) / 180, step = (2 * W) / n
+  for (let i = 0; i < n; i++) { key(K.fine && i === 10 ? K.orange : K.cream, -W + i * step + 0.008, -W + (i + 1) * step - 0.008, r0, r1, 0); if (i && [1, 2, 4, 5, 6].includes(i % 7)) key(K.dark, -W + i * step - step * 0.28, -W + i * step + step * 0.28, r0, r1 - 1, 0.2) }
+}
+
+// ---------------------------------------------------------------- arch ----
+const ABC: Record<string, { w: number; d: (p: Pen) => void }> = {
+  A: { w: 0.62, d: (p) => p.moveTo([0, 0]).lineTo([0, 0.75]).quadTo([0.22, 1.25], [0.44, 0.75], 4).lineTo([0.44, 0]).moveTo([0, 0.36]).lineTo([0.44, 0.36]) },
+  C: { w: 0.6, d: (p) => p.moveTo([0.42, 0.8]).quadTo([0.2, 1.15], [0, 0.72], 3).lineTo([0, 0.28]).quadTo([0.2, -0.15], [0.42, 0.2], 3) },
+  D: { w: 0.62, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]).quadTo([0.46, 0.95], [0.44, 0.5], 3).quadTo([0.46, 0.05], [0, 0], 3) },
+  E: { w: 0.54, d: (p) => p.moveTo([0.36, 0]).lineTo([0, 0]).lineTo([0, 1]).lineTo([0.36, 1]).moveTo([0, 0.36]).lineTo([0.3, 0.36]) },
+  F: { w: 0.54, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.36, 1]).moveTo([0, 0.36]).lineTo([0.3, 0.36]) },
+  G: { w: 0.62, d: (p) => p.moveTo([0.42, 0.8]).quadTo([0.2, 1.15], [0, 0.72], 3).lineTo([0, 0.28]).quadTo([0.24, -0.2], [0.44, 0.36], 3).lineTo([0.24, 0.36]) },
+  H: { w: 0.62, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]).moveTo([0.44, 0]).lineTo([0.44, 1]).moveTo([0, 0.36]).lineTo([0.44, 0.36]) },
+  I: { w: 0.2, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]) },
+  K: { w: 0.6, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]).moveTo([0.4, 1]).lineTo([0, 0.36]).moveTo([0.12, 0.5]).lineTo([0.42, 0]) },
+  L: { w: 0.5, d: (p) => p.moveTo([0, 1]).lineTo([0, 0]).lineTo([0.34, 0]) },
+  M: { w: 0.8, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.3, 0.4]).lineTo([0.6, 1]).lineTo([0.6, 0]) },
+  N: { w: 0.62, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.44, 0]).lineTo([0.44, 1]) },
+  O: { w: 0.62, d: (p) => p.circle([0.22, 0.5], 0.22, 0.5, 8) },
+  P: { w: 0.58, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]).quadTo([0.44, 1], [0.42, 0.68], 3).quadTo([0.42, 0.36], [0, 0.36], 3) },
+  R: { w: 0.6, d: (p) => p.moveTo([0, 0]).lineTo([0, 1]).quadTo([0.44, 1], [0.42, 0.68], 3).quadTo([0.42, 0.36], [0, 0.36], 3).moveTo([0.2, 0.36]).lineTo([0.44, 0]) },
+  S: { w: 0.58, d: (p) => p.moveTo([0.4, 0.82]).quadTo([0.18, 1.12], [0.02, 0.8], 3).quadTo([0, 0.55], [0.22, 0.48], 2).quadTo([0.44, 0.38], [0.4, 0.2], 2).quadTo([0.18, -0.12], [0, 0.18], 3) },
+  T: { w: 0.56, d: (p) => p.moveTo([0, 1]).lineTo([0.44, 1]).moveTo([0.22, 1]).lineTo([0.22, 0]) },
+  U: { w: 0.62, d: (p) => p.moveTo([0, 1]).lineTo([0, 0.28]).quadTo([0.22, -0.28], [0.44, 0.28], 4).lineTo([0.44, 1]) },
+  '-': { w: 0.36, d: (p) => p.moveTo([0, 0.36]).lineTo([0.2, 0.36]) }, "'": { w: 0.2, d: (p) => p.moveTo([0.04, 1]).lineTo([0, 0.78]) }, ' ': { w: 0.44, d: () => {} },
+}
+/** The arch across the way in from Sunset Boulevard: `u` runs from its south end (the reader's left, coming in), `v` is height over the ground. */
+const GATE = { x0: 124.1, x1: 125.8, y: -34.65, g: 30.95 }
+function arch(K: Kit) {
+  const fine = K.fine, { x0, x1, y, g } = GATE, m = fine ? 14 : 6, HW = 4.15, IN = 3.2, P = (u: number, v: number, w: number): V3 => M(x1 + w, y + u, v < 0.02 ? 0 : g + v)
+  const box = (u0: number, u1: number, v1: number, a: number, b: number) => { slab(K.wall, M((a + b) / 2, y + (u0 + u1) / 2, 0), [(b - a) / 2, 0, 0], [0, (u1 - u0) / 2, 0], [0, 0, 0.001], 'abdABD'); const q = (x: number, u: number, z: number): V3 => [x, y + u, z ? Z(g + v1) : 0]; for (const [xa, ua, xb, ub] of [[b, u0, b, u1], [b, u1, a, u1], [a, u1, a, u0], [a, u0, b, u0]]) poly(K.wall, [q(xa, ua, 0), q(xb, ub, 0), q(xb, ub, 1), q(xa, ua, 1)], [ub - ua, -(xb - xa), 0]); poly(K.wall, [q(a, u0, 1), q(b, u0, 1), q(b, u1, 1), q(a, u1, 1)], UP) }
+  for (const s of [-1, 1]) { const o = (a: number, b: number): [number, number] => (s > 0 ? [a, b] : [-b, -a]); box(...o(IN, HW), 8.2, x0, x1); box(...o(HW, HW + 0.65), 6.15, x0 + 0.2, x1 - 0.2); box(...o(HW + 0.65, HW + 1.35), 4.35, x0 + 0.05, x1 - 0.05); if (fine) box(...o(HW - 0.1, HW + 2.1), 2.15, x0 - 0.15, x1 + 0.2) }
+  // A segmental span, and a second one set back under it.
+  const span = (r0: (k: number) => number, r1: (k: number) => number, a: number, b: number, up: boolean) => { for (let i = 0; i < m; i++) { const k0 = (2 * i) / m - 1, k1 = (2 * (i + 1)) / m - 1, q = (x: number, k: number, f: (k: number) => number): V3 => [x, y + k * IN, Z(g + f(k))]; for (const [x, s] of [[a, -1], [b, 1]]) poly(K.wall, [q(x, k0, r0), q(x, k1, r0), q(x, k1, r1), q(x, k0, r1)], [s, 0, 0]); poly(K.wall, [q(a, k0, r0), q(b, k0, r0), q(b, k1, r0), q(a, k1, r0)], [0, 0, -1]); if (up) poly(K.wall, [q(a, k0, r1), q(b, k0, r1), q(b, k1, r1), q(a, k1, r1)], UP) } }
+  const curve = (c: number, e: number) => (k: number) => e + (c - e) * (1 - k * k)
+  span(curve(7.35, 6.55), curve(8.68, 7.95), x0, x1, true); span(curve(6.85, 5.95), curve(7.4, 6.6), x0 + 0.3, x1 - 0.3, false)
+  // Its words stand off the face in pale metal, following the curve.
+  const line = (text: string, h: number, half: number, base: number, set: number, rise = 0.6) => { const wide = [...text].reduce((s, c) => s + ABC[c].w, 0) - 0.16, k = (2 * half) / wide, pen = new Pen(); let x = 0; for (const c of text) { const q = new Pen(); ABC[c].d(q); pen.add(q, x); x += ABC[c].w } strokes(K.pale, pen.paths, { width: 0.17, depth: 0.05, flat: true, place: (u, v, w) => { const U = u * k - half; return P(U, base - rise * (U / IN) ** 2 + v * h, set + w) } }) }
+  line("ROCK 'N' ROLLER COASTER", 0.46, 3, 7.66, 0.03, 0.78)
+  if (fine) { line('G-FORCE RECORDS', 0.17, 0.98, 8.38, 0.03); line('PRESENTS', 0.1, 0.36, 8.2, 0.03); line('STARRING', 0.1, 0.38, 7.46, 0.03, 0); line('THE MUPPETS', 0.3, 0.95, 6.93, -0.27) }
+  // Tall lanterns on the wings, lit.
+  for (const s of [-1, 1]) { const c = s * (HW + 0.42), q = (z: number, w: number) => P(c, z, w - 0.2); if (fine) { slab(K.dark, q(4.75, 0.1), [0.12, 0, 0], [0, 0.17, 0], [0, 0, 0.95]); for (const [a, b] of [[4.2, 5.3], [3.88, 4.12], [5.38, 5.62]]) slab(K.lamp, q((a + b) / 2, 0.2), [0.13, 0, 0], [0, 0.12, 0], [0, 0, (b - a) / 2]) } else slab(K.lamp, q(4.75, 0.1), [0.13, 0, 0], [0, 0.2, 0], [0, 0, 0.75], 'a') }
+  limousine(K)
+}
+/** The car hangs wheels up from a guitar's headstock at the strings' end; its nose looks out through the arch. */
+function limousine(K: Kit) {
+  const fine = K.fine, Y = -35.45, P = (x: number, y: number, z: number): V3 => M(120.2 + x, Y + y, z)
+  // The headstock with six tuning pegs on its south side.
+  cutout(K.dark, [[-0.7, -0.6], [0.3, -0.95], [5.4, -1.2], [6.2, -0.9], [6.45, -0.1], [6.1, 0.75], [5.2, 0.95], [4.3, 0.6], [0.3, 0.6], [-0.7, 0.55]], (u, v, w) => P(u, v, 36.45 + w), 0.85, 0)
+  for (let i = 0; i < 6; i++) { const x = 0.55 + i * 0.86; tube(K.pale, [P(x, -1, 36.95), P(x, -1.4, 36.95)], [0.07, 0.07], fine ? 5 : 3); tube(K.pale, [P(x, -1.4, 36.95), P(x, -1.62, 36.95)], [0.27, 0.27], fine ? 9 : 4, 'both') }
+  // Upside down: the floor pan on top, the roof below. Sections from tail to nose: x, half width, top and bottom.
+  const S: P2[][] = [[[0, 0.78], [36.1, 35.5]], [[0.35, 0.93], [36.2, 35.3]], [[2, 0.97], [36.2, 35.28]], [[4.4, 0.97], [36.2, 35.3]], [[6.2, 0.93], [36.15, 35.4]], [[6.55, 0.82], [36.05, 35.5]]]
+  for (let i = 0; i + 1 < S.length; i++) { const [[xa, ha], [ta, ba]] = S[i], [[xb, hb], [tb, bb]] = S[i + 1]; for (const s of [-1, 1]) poly(K.wall, [P(xa, s * ha, ba), P(xb, s * hb, bb), P(xb, s * hb, tb), P(xa, s * ha, ta)], [0, s, 0]); poly(K.wall, [P(xa, -ha, ba), P(xb, -hb, bb), P(xb, hb, bb), P(xa, ha, ba)], [0, 0, -1]); poly(K.dark, [P(xa, -ha, ta), P(xb, -hb, tb), P(xb, hb, tb), P(xa, ha, ta)], UP) }
+  for (const [i, s] of [[0, -1], [S.length - 1, 1]]) { const [[x, h], [t, b]] = S[i]; poly(K.wall, [P(x, -h, b), P(x, h, b), P(x, h, t), P(x, -h, t)], [s, 0, 0]) }
+  // The cabin under it, its windows dark.
+  { const a: Pt[] = [[0.9, 35.3], [4.6, 35.3], [3.9, 34.6], [1.5, 34.6]]; for (const s of [-1, 1]) { poly(K.dark, a.map(([x, z]) => P(x, s * (z > 35 ? 0.88 : 0.68), z)), [0, s, -0.3]) } poly(K.wall, [P(1.5, -0.68, 34.6), P(3.9, -0.68, 34.6), P(3.9, 0.68, 34.6), P(1.5, 0.68, 34.6)], [0, 0, -1]); poly(K.dark, [P(4.6, -0.88, 35.3), P(4.6, 0.88, 35.3), P(3.9, 0.68, 34.6), P(3.9, -0.68, 34.6)], [1, 0, -1]); poly(K.dark, [P(0.9, -0.88, 35.3), P(0.9, 0.88, 35.3), P(1.5, 0.68, 34.6), P(1.5, -0.68, 34.6)], [-1, 0, -1]) }
+  // Flames lick back from the nose.
+  for (const s of [-1, 1]) for (const [c, w, k] of (fine ? [[K.orange, 0.03, 1], [K.red, 0.05, 0.84]] : [[K.red, 0.03, 1]]) as [Part, number, number][]) { const q = (x: number, z: number): V3 => P(6.15 - (6.15 - x) * k, s * (0.97 + w), 35.8 + (z - 35.8) * k); const F: Pt[] = [[6.15, 35.45], [6.15, 36.1], [5, 36.05], [3.6, 36.12], [4.4, 35.9], [2.6, 35.85], [4.2, 35.7], [3.1, 35.5], [4.9, 35.5]]; for (const t of clip(F)) poly(c, t.map((p) => q(...p)), [0, s, 0]) }
+  // Wheels in the air, bumper and headlamps.
+  for (const x of [1.1, 5.3]) for (const s of [-1, 1]) { tube(K.dark, [P(x, s * 0.72, 36.1), P(x, s * 1.02, 36.1)], [0.4, 0.4], fine ? 12 : 6, 'both'); if (fine) tube(K.pale, [P(x, s * 1.02, 36.1), P(x, s * 1.05, 36.1)], [0.24, 0.2], 10, true) }
+  slab(K.pale, P(6.62, 0, 35.98), [0.1, 0, 0], [0, 0.86, 0], [0, 0, 0.1]); if (fine) slab(K.pale, P(6.58, 0, 35.7), [0.04, 0, 0], [0, 0.42, 0], [0, 0, 0.12], 'a')
+  for (const s of [-1, 1]) slab(K.lamp, P(6.58, s * 0.64, 35.7), [0.06, 0, 0], [0, 0.16, 0], [0, 0, 0.1], 'a')
+}
+
+// --------------------------------------------------------------- build ----
+export function build(fine: boolean) {
+  const K = kit(fine)
+  buildings(K); keys(K); guitar(K); arch(K)
+  return (Object.keys(COLOUR) as Key[]).filter((c) => (fine || !LOW[c]) && K[c].triangles).map((c) => ({ part: K[c], material: COLOUR[c] }))
+}
+if (import.meta.main) {
+  const only = process.argv[2]
+  for (const fine of [false, true]) {
+    if (only && (only === 'detail') !== fine) continue
+    const parts = build(fine), glb = writeGlb("Rock 'n' Roller Coaster Starring The Muppets", parts, { height: 31.6, source: 'generators/wdw-rock-n-roller-coaster.ts' })
+    const file = `../models/wdw-rock-n-roller-coaster${fine ? '.detail' : ''}.glb`
+    await Bun.write(new URL(file, import.meta.url), glb)
+    console.log(file, parts.reduce((s, q) => s + q.part.triangles, 0), 'triangles', (glb.length / 1024).toFixed(0), 'KB', parts.map((q) => `${q.material.name} ${q.part.triangles}`).join(', '))
+  }
+}
