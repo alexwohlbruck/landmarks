@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "E&F Miler Industries",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/E%26F_Miler_Industries"
     }
   ],
   "references": [
@@ -43,8 +55,26 @@
       "url": "https://www.flickr.com/photos/10485077@N06/7917607510",
       "author": "edenpictures",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2014)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "New York State orthoimagery, New York City (2016 and 2024)",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms",
+      "author": "New York State ITS Geospatial Services"
+    },
+    {
+      "title": "Sea Serpent (maker)",
+      "url": "https://rcdb.com/672.htm",
+      "author": "Roller Coaster DataBase"
     }
   ],
   "file": "models/nyc-sea-serpent.glb",
-  "source": "generators/nyc-sea-serpent.ts"
+  "source": "generators/nyc-sea-serpent.ts",
+  "detail": "models/nyc-sea-serpent.detail.glb",
+  "detailZoom": 16
 }

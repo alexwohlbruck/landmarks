@@ -1,151 +1,128 @@
 /**
- * Sea Serpent (E&F Miler), Deno's Wonder Wheel Amusement Park, Coney Island:
+ * Sea Serpent, Deno's Wonder Wheel Amusement Park, Coney Island, New York:
  * procedural, CC0-1.0.
- * bun generators/nyc-sea-serpent.ts   (REPORT=1 for the element table, CLEARANCE=1 for near misses)
+ * bun generators/nyc-sea-serpent.ts
+ * Writes models/nyc-sea-serpent.glb and models/nyc-sea-serpent.detail.glb.
  *
- * Map frame: x east, y north, z up, metres; bearing 0, so the frame is true
- * north. The park frame is metres east and north of lon -73.9778, lat 40.575
- * (the Thunderbolt's and the Cyclone's); the model's origin is the middle of
- * the ride's footprint (see anchor), on the ground. Coney Island is level
- * beach fill here, so the ground is flat. Built with ./coaster-kit.ts.
+ * E&F Miler family coaster. In ride order: station under a canopy, the chain
+ * lift straight out of it to a crest over the south turn, down, up over the
+ * bridge, down round the ring and up again on its west side, under the bridge,
+ * a rise at the north-east, the north side with a small hump, brakes.
  *
- * Sources. Ride data: RCDB 672 (E&F Miler Industries family coaster, custom
- * layout, a chain lift, one train of six cars, two across). RCDB gives no
- * height or length. OSM: the ride (node/8816101533) and its two
- * `roller_coaster=track` ways, way/952516017 and the short way/1065967700,
- * tagged layer 1, which closes the circuit over the outer loop: 87 m round.
- * Plan checked against New York State orthoimagery (NYS ITS GIS Program
- * Office, wms/2022 and wms/2024, public): the inner ring, the outer loop and
- * the long straight along the station canopy sit on the trace.
+ * Frame: x east, y north, z up, metres; bearing 0; origin at the anchor
+ * (40.5737701 N, 73.97903 W). z = 0 here is the ground the ride stands on; the
+ * written model stands LOW higher, its feet run down to y = 0.
  *
- * Direction. The ways are tagged oneway in node order, but in that order the
- * train would reach its highest point, the layer-1 bridge over the outer
- * loop, at the end of the ride with no lift before it. Reversed, the ride
- * reads as E&F Miler's family coasters do: out of the station along the
- * straight (south-east), round the south end, up the chain lift on the east
- * side, over the bridge at the crest, down round the inner ring and under the
- * bridge, round the outer loop and back along the north side into the
- * station. So the circuit is drawn reversed, and the trace is otherwise as
- * mapped.
+ * Measured. The lidar of 2014 (USGS 3DEP, NY_NewYorkCity, public domain) holds
+ * the whole track, about nine returns a square metre in every class; it gives
+ * the plan and every height, to about 0.2 m, and the roof. The plan agrees with
+ * the aerials of 2016 and 2024 (New York State ITS orthoimagery, public). Rails
+ * at 4.1 m on the lift's crest, 3.0 on the bridge, 2.1 on the ring, 1.5 at the
+ * north-east. Track drawn 92 m. No height or length is published (rcdb.com/672).
  *
- * The ride as modelled (s along the polyline, heights of the rails):
- *   station on the straight, s 0-11, 0.7 m (a deck at a child's step)
- *   chain lift up the east side, s 21-31, to 4.2 m at the crest on the bridge
- *   the inner ring, falling, s 34-57
- *   under the bridge, 1 m, s 60
- *   the outer loop and the north side, 1.5-1.8 m, back to the station
- * Every height is estimated: from the photos (the lift reaches a little over
- * twice a grown-up's height; the low runs a knee's height off the ground)
- * and E&F Miler's family coasters of this size, 4 to 5 m high.
+ * Against the old model: the lift is at the station's end, not on the east
+ * side, so there is a fourth high place, over the south turn; the ring dips to
+ * 0.4 m and climbs again; the track is two box beams with flat ties, on braced
+ * frames, not a ribbon on posts; the canopy is a low grey-green gable.
  *
- * Photos (Flickr, EVIDENCE): "Sea Serpent" (3960757287 and 7917653006) and
- * "Sabena & Eden" (7917607510), edenpictures, CC BY 2.0: the mauve tubular
- * track with its ladder ties, the charcoal A-frame supports, the green
- * serpent train with its head, the timber station deck.
- * Look-only: "Coney Island 2003 - Wonder Wheel & Sea Serpent", Spatch,
- * CC BY-NC 2.0 (not used for any shape or colour).
+ * The ground. Lidar shows the ride on Deno's upper level, about 2.7 m over West
+ * 12th Street and reached by a ramp. Neither OpenStreetMap nor the map's terrain
+ * has that deck, and the map draws its other rides and the boardwalk at ground
+ * level, so the ride stands on the map's ground too.
  *
- * Style: the track as a narrow mauve ribbon over its spine, on charcoal
- * columns, a knee's height off the ground on the low runs; the station a
- * timber canopy on posts over the deck. The green serpent train stands in the
- * station, its head at the front: it is what people know the ride by.
+ * Estimated: where each frame stands (the photos show about this spacing), the
+ * lean in the bends, the platform's height and railing.
  *
- * Night: no lit sign or lights on the ride in the photos; it stays unlit.
+ * Night: no lights show in the photos; it stays unlit. No sign was found.
  *
- * Doubts: the direction (above) and every height; the photos are from 2009
- * and 2012, and the track's colour in the 2022-2024 orthophotos is a faded
- * mauve-grey that agrees with them, but it may have been repainted.
+ * Plan checked against OpenStreetMap (ODbL), way/952516017 and way/1065967700.
+ * Photos (Flickr), all evidence: "Sea Serpent" (3960757287, 2009, and
+ * 7917653006, 2012) and "Sabena & Eden" (7917607510), edenpictures, CC BY 2.0.
+ * They are old; the 2024 aerial still shows the same track, in the same colour.
+ *
+ * Left out: the green serpent train (the old model had it), fences, planters.
  */
-import { buildCoaster, type CoasterKit } from './coaster-kit'
-import { Part, type V3 } from './mesh'
+import { add, clearOf, mul, poly, slab, tube, unit, type P2 } from './heidepark-krake'
+import { hang, off, raise, save, sections, type Hang } from './nyc-soarin-eagle'
+import { pipe, report, type Ride } from './nyc-tonys-express'
+import { Part, sub, type V3 } from './mesh'
 import { finish } from './palette'
 
-const ORIGIN: [number, number] = [-73.9778, 40.575]
-
-// The OSM circuit (way/952516017 and way/1065967700) reversed, node by node in
-// the direction of travel, from the north-west end of the station straight.
-const CHAIN: [number, number][] = [
-  [-111.4, -131.3], [-108.5, -136.7], [-106.1, -141.2], [-105.0, -143.3], [-103.8, -144.8], [-101.8, -145.9], [-99.8, -145.8], [-98.4, -145.0],
-  [-97.8, -143.3], [-97.7, -140.8], [-98.1, -137.8], [-99.0, -132.9], [-99.5, -130.3], [-100.9, -129.0], [-103.5, -128.6], [-105.9, -129.2],
-  [-107.3, -130.8], [-107.7, -133.2], [-107.0, -135.9], [-105.3, -137.0], [-103.4, -137.5], [-100.9, -137.1], [-99.4, -136.1], [-96.8, -133.9],
-  [-96.1, -131.8], [-96.3, -129.7], [-97.6, -127.6], [-99.8, -126.7], [-102.1, -126.6], [-105.0, -126.1], [-108.1, -125.9], [-110.4, -126.9],
-  [-111.6, -129.1],
+/** The ride's ground over the lowest map ground under it (tools/terrain.ts check). */
+const LOW = 0.5
+/** The rails' top about every 2.2 m in ride order: x, y and height over the ride's own ground, from the lidar. */
+const KEYS: number[][] = [
+  [-7.6, 4.9, 0.6], [-6.4, 2.8, 0.6], [-5.2, 0.6, 0.6], [-4, -1.6, 0.6], [-2.85, -3.75, 0.72], [-1.75, -5.75, 1.5], [-0.65, -7.65, 2.7], [0.7, -9.35, 3.7], [2.45, -10.6, 4.1],
+  [4.4, -10.95, 3.3], [6.1, -9.9, 1.75], [6.85, -7.95, 0.6], [6.95, -5.8, 0.5], [6.8, -3.6, 1.2], [6.45, -1.4, 2.2], [6.05, 0.9, 2.9], [5.8, 3, 3], [5.2, 4.9, 2.35], [3.9, 6.2, 1.4],
+  [2.1, 6.8, 0.6], [0.2, 6.6, 0.4], [-1.6, 5.5, 0.5], [-2.75, 3.6, 0.95], [-2.95, 1.5, 1.6], [-2.3, -0.45, 2.05], [-0.9, -1.9, 2.1], [1, -2.5, 1.75], [2.95, -2.25, 1], [4.75, -1.4, 0.45],
+  [6.45, 0, 0.35], [7.8, 1.8, 0.4], [8.5, 4, 0.75], [8.25, 6.2, 1.3], [7.05, 7.8, 1.5], [5.3, 8.6, 0.9], [3.2, 8.75, 0.45], [0.9, 8.8, 0.4], [-1.2, 8.95, 0.6], [-3, 9.1, 0.75], [-5, 8.85, 0.5],
+  [-6.55, 8.1, 0.4], [-7.55, 6.6, 0.45],
 ]
+const WAY: Ride = { half: 0.5, high: 1.2, wide: 0.5, deep: 0.25 }, LOST = 0.015
+const S = KEYS.reduce((o, k, i) => { const n = KEYS[(i + 1) % KEYS.length]; o.push(o[i] + Math.hypot(n[0] - k[0], n[1] - k[1], n[2] - k[2])); return o }, [0])
+/** The keys where the brakes begin, where the chain lets go, and where the station ends. */
+const BRAKE = 39, CREST = 7.8, GAUGE = 0.8
 
-// The station straight runs south-east, (U); the deck and canopy are on its
-// north-east side (V), the riders' left, as in the photos.
-const S0: [number, number] = [-111.4, -131.3], S1: [number, number] = [-106.1, -141.2]
-const SL = Math.hypot(S1[0] - S0[0], S1[1] - S0[1])
-const U: [number, number] = [(S1[0] - S0[0]) / SL, (S1[1] - S0[1]) / SL], V: [number, number] = [-U[1], U[0]]
-const st = (a: number, b: number): [number, number] => [S0[0] + U[0] * a + V[0] * b, S0[1] + U[1] * a + V[1] * b]
-const STATION: [number, number][] = [st(0.3, -0.9), st(9.3, -0.9), st(9.3, 2.4), st(0.3, 2.4)]
+interface Parts { mauve: Part; charcoal: Part; timber: Part; roof: Part }
+const rod = (p: Part, a: V3, b: V3, r: number, n: number, cap: boolean | 'both' = false) => tube(p, [a, b], [r, r], n, cap)
 
-const LIFT: [number, number] = [21.4, 31]
-
-/** The green serpent train, standing in the station with its head to the south-east. */
-function extras(kit: CoasterKit) {
-  const green = new Part()
-  const quad = (a: V3, b: V3, c: V3, d: V3) => { green.tri(a, b, c); green.tri(a, c, d) }
-  // A box along the station straight: centre (a along U, b along V), half sizes, from z0 to z1.
-  const block = (a: number, b: number, ha: number, hb: number, z0: number, z1: number) => {
-    const [cx, cy] = kit.toModel(st(a, b))
-    const P = (i: number, j: number, z: number): V3 => [cx + U[0] * ha * i + V[0] * hb * j, cy + U[1] * ha * i + V[1] * hb * j, z]
-    quad(P(-1, -1, z1), P(1, -1, z1), P(1, 1, z1), P(-1, 1, z1))
-    quad(P(-1, -1, z0), P(-1, 1, z0), P(1, 1, z0), P(1, -1, z0))
-    quad(P(1, -1, z0), P(1, 1, z0), P(1, 1, z1), P(1, -1, z1))
-    quad(P(-1, -1, z0), P(-1, -1, z1), P(-1, 1, z1), P(-1, 1, z0))
-    quad(P(-1, 1, z0), P(-1, 1, z1), P(1, 1, z1), P(1, 1, z0))
-    quad(P(-1, -1, z0), P(1, -1, z0), P(1, -1, z1), P(-1, -1, z1))
+function track(P: Parts, F: Hang[], fine: boolean) {
+  const K = sections(F, fine ? 11 : 13, 3)
+  if (!fine) { pipe(P.mauve, K, 0, -0.11, 0.7, 0.16, 4); return }
+  // Two box beams with flat ties between them.
+  for (const s of [1, -1]) pipe(P.mauve, K, (s * GAUGE) / 2, -0.09, 0.085, 0.127, 4)
+  for (let i = 1; i < F.length; i += 2) { const f = F[i], c = off(f, 0, -0.08), l = mul(f.left, GAUGE / 2 - 0.05), t = mul(f.t, 0.06), q = [add(add(c, l), t), add(sub(c, l), t), sub(sub(c, l), t), sub(add(c, l), t)]; poly(P.mauve, q, f.up, true) }
+}
+/** Charcoal frames about every 2.4 m: two splayed legs under a cross-beam, braced where they are tall. */
+function supports(P: Parts, F: Hang[], fine: boolean) {
+  const free = clearOf(F, { hw: WAY.half + 0.08, hi: WAY.high, w: 1, depth: 0.25 }), T = F.length * F[1].s, held: number[] = [], n = fine ? 4 : 3, gap = fine ? 2.4 : 3.6
+  const stand = (i: number) => {
+    const f = F[i], l = unit([f.left[0], f.left[1], 0]), z = f.p[2] - 0.3, r = fine ? 0.06 : 0.09
+    if (z < 0.12) return true
+    for (const spread of [0.45 + 0.13 * z, 0.45, 0.75, 1.05]) {
+      const h = [1, -1].map((s) => off(f, s * 0.42, -0.27)), g = [1, -1].map((s): V3 => { const q = add(f.p, mul(l, s * spread)); return [q[0], q[1], 0] })
+      if (!g.every((q, k) => free([q, h[k]], r, i, 1.2))) continue
+      g.forEach((q, k) => rod(P.charcoal, [q[0], q[1], -LOW], h[k], r, n))
+      rod(P.charcoal, off(f, 0.5, -0.27), off(f, -0.5, -0.27), r, n, fine ? 'both' : false)
+      if (fine && z > 0.9) { const m = (k: number, u: number) => add(mul(g[k], 1 - u), mul(h[k], u)); rod(P.charcoal, m(0, 0.12), m(1, 0.8), 0.04, 3); if (z > 1.7) rod(P.charcoal, m(1, 0.12), m(0, 0.8), 0.04, 3) }
+      return true
+    }
+    return false
   }
-  const RAIL = 0.75, CAR = 1.32
-  // Six cars, two across, a sculpted green body each; the lead car at the front.
-  for (let k = 0; k < 6; k++) {
-    const a = 9.0 - k * (CAR + 0.08)
-    block(a - CAR / 2, 0, CAR / 2 - 0.04, 0.58, RAIL + 0.15, RAIL + 0.95)
+  let d = gap
+  F.forEach((f, i) => { if ((d += F[1].s) < gap) return; for (const k of [0, 1, -1, 2, -2]) if (stand((i + k + F.length) % F.length)) { held.push(f.s); d = 0; return } })
+  console.log(`${held.length} places held, widest gap ${Math.max(...held.map((s, i) => (i ? s - held[i - 1] : s + T - held[held.length - 1]))).toFixed(1)} m`)
+}
+/** Roof corners, from the lidar: north-west, north-east, south-east, south-west. */
+const NW: P2 = [-7.9, 2.6], NE: P2 = [-5.3, 4.2], SE: P2 = [-0.4, -4.9], SW: P2 = [-2.9, -6.4], EAVE = 3.95, RIDGE = 4.3, FLOOR = 0.75
+function station(P: Parts, F: Hang[], fine: boolean) {
+  const v = (q: P2, z: number): V3 => [q[0], q[1], z], mix = (a: P2, b: P2, k: number): P2 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], N = mix(NW, NE, 0.5), Z = mix(SW, SE, 0.5), e = unit([SW[0] - NW[0], SW[1] - NW[1], 0]), w = unit([NW[0] - NE[0], NW[1] - NE[1], 0])
+  for (const [a, b, s] of [[NW, SW, 1], [NE, SE, -1]] as [P2, P2, number][]) {
+    const r = [v(a, EAVE), v(b, EAVE), v(Z, RIDGE), v(N, RIDGE)], d = r.map((q) => add(q, [0, 0, -0.16]))
+    poly(P.roof, r, add(mul(w, s), [0, 0, 4])); poly(P.timber, d, add(mul(w, -s), [0, 0, -4])); poly(P.timber, [r[0], r[1], d[1], d[0]], mul(w, s)); poly(P.timber, [r[0], r[3], d[3], d[0]], mul(e, -1)); poly(P.timber, [r[1], r[2], d[2], d[1]], e)
+    // Timber posts under both eaves, and beams between each two.
+    const m = fine ? 4 : 3, t = fine ? 0.08 : 0.1
+    for (let k = 0; k < m; k++) { const q = mix(mix(a, N, 0.1), mix(b, Z, 0.1), 0.05 + (0.9 * k) / (m - 1)); slab(P.timber, v(q, 1.9), [t, 0, 0], [0, t, 0], [0, 0, 1.9], 'dD'); if (fine && s > 0) { const o = mix(mix(NE, N, 0.1), mix(SE, Z, 0.1), 0.05 + (0.9 * k) / (m - 1)); rod(P.timber, v(q, 3.7), v(o, 3.7), 0.07, 4) } }
   }
-  // The serpent's neck and head over the front of the lead car.
-  block(9.75, 0, 0.18, 0.28, RAIL + 0.6, RAIL + 1.75)
-  block(10.0, 0, 0.42, 0.3, RAIL + 1.5, RAIL + 2.05)
-  return [{ part: green, material: finish('serpent-green', 0x62ad4c) }]
+  // The boarded platform on the riders' right, out to the queue's railing, with steps down at its south end.
+  const A = mix(NW, SW, 0.02), B = mix(NW, SW, 1.12), I = [F.filter((f) => f.p[2] < 0.8 && f.p[0] < -3).reduce((m, f) => (Math.abs(f.p[1] - A[1]) < Math.abs(m.p[1] - A[1]) ? f : m)), F.filter((f) => f.p[0] < -1 && f.p[1] < 0 && f.p[1] > -7).reduce((m, f) => (Math.abs(f.p[1] + 4.6) < Math.abs(m.p[1] + 4.6) ? f : m))]
+  const near = (f: Hang): P2 => [f.p[0] - f.left[0] * 0.62, f.p[1] - f.left[1] * 0.62], R = [near(I[0]), near(I[1]), B, A], out = [mul(w, -1), e, w, mul(e, -1)]
+  poly(P.timber, R.map((q) => v(q, FLOOR)), [0, 0, 1])
+  R.forEach((q, i) => { const o = R[(i + 1) % 4]; poly(P.timber, [v(q, 0), v(o, 0), v(o, FLOOR), v(q, FLOOR)], out[i]) })
+  if (fine) { for (const h of [0.55, 1]) rod(P.timber, v(A, FLOOR + h), v(B, FLOOR + h), 0.05, 4); for (let k = 0; k <= 6; k++) rod(P.timber, v(mix(A, B, k / 6), FLOOR), v(mix(A, B, k / 6), FLOOR + 1), 0.05, 4) }
 }
 
-await buildCoaster({
-  name: 'Sea Serpent',
-  out: '../models/nyc-sea-serpent.glb',
-  origin: ORIGIN,
-  chain: CHAIN,
-  anchor: [-104, -136],
-  // Coney Island is level beach fill under the ride: a flat ground.
-  ground: { x0: -300, y0: -300, step: 200, rows: [[0, 0, 0], [0, 0, 0], [0, 0, 0]], base: 2 },
-  // Heights of the rails above the ground; s along the polyline (87 m round).
-  profile: [
-    { name: 'station', s: 0, z: 0.7 },
-    { name: 'station, south-east end', s: 11, z: 0.7 },
-    { name: 'foot of the lift', s: 21, z: 0.8, r: 5 },
-    { name: 'crest, on the bridge', s: 31.5, z: 4.2, r: 5 },
-    { name: 'inner ring, north', s: 41, z: 3.2 },
-    { name: 'inner ring, west', s: 48, z: 2.4 },
-    { name: 'inner ring, south', s: 54.7, z: 1.7 },
-    { name: 'under the bridge', s: 60.5, z: 0.8, r: 6 },
-    { name: 'outer loop, north-east', s: 68.5, z: 1.8, r: 6 },
-    { name: 'north side', s: 77, z: 1.5 },
-    { name: 'brakes', s: 83, z: 0.8 },
-  ],
-  lift: LIFT,
-  brakes: [{ from: 83, to: 21, z: 0.7, head: 0.3 }],
-  losses: [0.015, 0.001],
-  track: { W: 0.9, RAIL: 0.22, DEPTH: 0.42, SPINE: 0.3 },
-  station: { ring: STATION, posts: [st(0.6, 2.2), st(9.0, 2.2), st(4.8, 2.2)], roofZ: 3.2 },
-  // Colours from the photos, pulled to the palette's lightness: mauve rails,
-  // charcoal supports, timber station.
-  colours: {
-    deck: ['serpent-mauve', 0xb47c9e], spine: ['serpent-mauve-2', 0x9c6b8a], supports: ['serpent-charcoal', 0x4f545b],
-    station: ['serpent-timber', 0xa98058], stationRoof: ['serpent-roof', 0xb88d63],
-  },
-  supportR: [0.13, 0.15, 0.17],
-  supportEvery: 4,
-  supportMinZ: 0.8,
-  sampleDeg: 12,
-  meta: { height: 4.6, trackLength: 87 },
-  extras,
-})
+const COLOURS = { mauve: finish('serpent-mauve', 0xb97792), charcoal: finish('serpent-charcoal', 0x4f545b), timber: finish('serpent-timber', 0xa08262), roof: finish('serpent-roof', 0x9ba8a0) }
+async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
+  const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
+  track(P, F, fine); supports(P, F, fine); station(P, F, fine)
+  const parts = (Object.keys(COLOURS) as (keyof Parts)[]).map((k) => ({ part: P[k], material: COLOURS[k] }))
+  raise(parts.map((q) => q.part), LOW)
+  for (const { part: p } of parts) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i])
+  await save('Sea Serpent', file, parts, tris, bytes, { height: RIDGE + LOW, trackLength: 92 })
+}
+const F = hang(KEYS, { slow: [[S[BRAKE], S[7] + (S[8] - S[7]) * (CREST - 7)]], ease: 0.6, most: 25, lost: LOST })
+if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))
+report(F, WAY, LOST, S[BRAKE], 32)
+await build('nyc-sea-serpent.glb', false, 2000, 100_000, F)
+await build('nyc-sea-serpent.detail.glb', true, 9000, 400_000, F)
