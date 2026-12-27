@@ -71,6 +71,12 @@
       "title": "Sea Serpent (maker)",
       "url": "https://rcdb.com/672.htm",
       "author": "Roller Coaster DataBase"
+    },
+    {
+      "title": "Sea Serpent (Deno's Wonder Wheel Amusement Park) 2024 01.jpg",
+      "url": "https://coasterpedia.net/wiki/File:Sea_Serpent_(Deno%27s_Wonder_Wheel_Amusement_Park)_2024_01.jpg",
+      "author": "Cometman46",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-sea-serpent.glb",

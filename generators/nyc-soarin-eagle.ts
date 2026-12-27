@@ -52,7 +52,7 @@
  */
 import { add, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Pen, strokes, type Pt } from './lettering'
-import { Part, cross, sub, writeGlb, type V3 } from './mesh'
+import { Part, cross, sub, writeGlb, type GlbOptions, type V3 } from './mesh'
 import { PALETTE, finish, type Swatch } from './palette'
 
 // ------------------------------------------- track that hangs its train ----
@@ -393,8 +393,8 @@ async function build(file: string, fine: boolean, tris: number, bytes: number, F
 }
 /** Lift the model from the street to the map's lowest ground, running down to y = 0 whatever stood on the street. */
 export function raise(parts: Part[], by: number) { for (const p of parts) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.abs(p.pos[i]) < 1e-6 ? 0 : p.pos[i] + by }
-export async function save(name: string, file: string, parts: { part: Part; material: Swatch }[], tris: number, bytes: number, extra: { height: number; trackLength: number }) {
-  const n = parts.reduce((s, q) => s + q.part.triangles, 0), glb = writeGlb(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, ...extra })
+export async function save(name: string, file: string, parts: { part: Part; material: Swatch }[], tris: number, bytes: number, extra: { height: number; trackLength: number }, run?: GlbOptions) {
+  const n = parts.reduce((s, q) => s + q.part.triangles, 0), glb = writeGlb(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, ...extra }, run)
   const out = new URL(`../models/${file}`, import.meta.url).pathname
   console.log(parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')); console.log(`${out}: ${n} triangles, ${glb.length} bytes`)
   if (n > tris || glb.length > bytes) throw new Error(`${file}: over budget`)
