@@ -1,0 +1,14 @@
+{
+  "id": "gso-temple-emanuel",
+  "name": "Temple Emanuel",
+  "model": "gso-temple-emanuel",
+  "place": "greensboro-area",
+  "lng": -79.79135,
+  "lat": 36.08124,
+  "bearing": 3.25,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1536609515"
+  ]
+}
