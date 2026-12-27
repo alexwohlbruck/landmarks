@@ -29,6 +29,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Julian Abele",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Julian_Abele"
+    },
+    {
+      "name": "Office of Horace Trumbauer",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Horace_Trumbauer"
     }
   ],
   "references": [

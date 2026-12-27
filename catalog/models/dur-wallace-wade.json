@@ -23,6 +23,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Office of Horace Trumbauer",
+      "kind": "organization",
+      "role": "architects of the stadium (1929)",
+      "url": "https://en.wikipedia.org/wiki/Horace_Trumbauer"
+    },
+    {
+      "name": "The Beck Group",
+      "kind": "organization",
+      "role": "architects of the Blue Devil Tower (2016)",
+      "url": "https://www.beckgroup.com/"
     }
   ],
   "references": [
@@ -67,6 +79,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Wallace_Wade_Stadium_01.jpg",
       "author": "Jrcla2",
       "license": "Public domain"
+    },
+    {
+      "title": "Wallace Wade Stadium, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wallace_Wade_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Duke University Directory of Buildings and Landscapes (2017 draft)",
+      "url": "https://facilities.duke.edu/sites/default/files/Building-Landscape-Directory-Feb-draft-2017-compressed.pdf",
+      "author": "Duke University Facilities Management",
+      "license": "Cited for facts"
     }
   ],
   "file": "models/dur-wallace-wade.glb",

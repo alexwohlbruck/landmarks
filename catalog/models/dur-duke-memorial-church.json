@@ -22,6 +22,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "George W. Kramer",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/George_W._Kramer"
     }
   ],
   "detail": "models/dur-duke-memorial-church.detail.glb",
@@ -109,6 +115,12 @@
       "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
       "author": "NC OneMap",
       "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Duke Memorial United Methodist Church nomination (National Register)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1253.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Cited for facts"
     }
   ],
   "file": "models/dur-duke-memorial-church.glb",

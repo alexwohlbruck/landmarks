@@ -23,6 +23,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "George Watts Carr",
+      "kind": "person",
+      "role": "architect of the ballpark (1939-40)",
+      "url": "https://en.wikipedia.org/wiki/George_Watts_Carr"
     }
   ],
   "references": [
@@ -79,6 +85,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Line_for_tickets_at_Durham_Athletic_Park_1992.jpg",
       "author": "Kenneth C. Zirkel",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC Architects & Builders: George Watts Carr, Sr.",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000415",
+      "author": "NC State University Libraries",
+      "license": "Cited for facts"
     }
   ],
   "file": "models/dur-durham-athletic-park.glb",

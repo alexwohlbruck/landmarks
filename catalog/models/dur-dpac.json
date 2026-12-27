@@ -23,6 +23,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Szostak Design",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://szostakdesign.com/"
     }
   ],
   "references": [
@@ -97,6 +103,12 @@
       "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
       "author": "NC OneMap",
       "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Durham Performing Arts Center, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Durham_Performing_Arts_Center",
+      "author": "Wikipedia contributors",
+      "license": "Cited for facts"
     }
   ],
   "file": "models/dur-dpac.glb",
