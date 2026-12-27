@@ -1,6 +1,8 @@
 {
   "id": "clt-trolley-barn",
   "file": "models/clt-trolley-barn.glb",
+  "detail": "models/clt-trolley-barn.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/clt-trolley-barn.ts",
@@ -19,6 +21,44 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    }
+  ],
+  "references": [
+    {
+      "title": "Trolley Barn close up Late May 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Trolley_Barn_close_up_Late_May_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Trolley Barn side of building Late May 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Trolley_Barn_side_of_building_Late_May_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Legion Brewing Trolley Barn Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Legion_Brewing_Trolley_Barn_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20220115_trolley_barn",
+      "url": "https://www.flickr.com/photos/125583916@N08/51821396579/",
+      "author": "denton.harryman",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery, latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
     }
   ],
   "tags": [],

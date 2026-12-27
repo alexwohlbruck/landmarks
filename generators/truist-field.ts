@@ -56,7 +56,7 @@
  * bleachers' height, the lamp banks' size (6 × 4.8 m, photos).
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { finish, PALETTE, FLOODLIGHT } from './palette'
 
 type XY = [number, number]
 // OSM geometry in the model frame (metres; +y from home plate toward centre field).
@@ -159,7 +159,7 @@ const BASES = {home: [-11.1, -32.1], first: [8.3, -12.9], second: [-11.1, 6.7], 
 // grey; glazing, the open concourse and the video screen are `window`.
 const brick = new Part(), tan = new Part(), glass = new Part(), roof = new Part()
 const seats = new Part(), white = new Part()
-const metal = roof, concourse = roof, lamps = white, board = glass
+const metal = roof, concourse = roof, lamps = new Part(), board = glass
 // ---------------------------------------------------------------------------
 // 2D helpers
 
@@ -571,6 +571,7 @@ const parts = [
   { part: roof, material: PALETTE.roof },
   { part: white, material: finish('truist-field-roof', 0xeeefed) },
   { part: seats, material: finish('knights-green', 0x56735f) },
+  { part: lamps, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((sum, { part }) => sum + part.triangles, 0)
 for (const { part, material } of parts) console.log(material.name.padEnd(22), part.triangles)

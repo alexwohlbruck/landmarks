@@ -3,6 +3,8 @@
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "file": "models/clt-convention-center.glb",
+  "detail": "models/clt-convention-center.detail.glb",
+  "detailZoom": 16,
   "source": "generators/clt-convention-center.ts",
   "type": "building",
   "collection": "landmarks",
@@ -19,8 +21,116 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Thompson, Ventulett, Stainback & Associates (tvsdesign)",
+      "kind": "organization",
+      "role": "architect of the building (1995) and its expansion (2021)",
+      "url": "https://en.wikipedia.org/wiki/Tvsdesign"
+    },
+    {
+      "name": "Susan Narduli",
+      "kind": "person",
+      "role": "artist of the light work \"Skyline\" in the bridge portal (2021)",
+      "url": "https://www.nardulistudio.com/skyline"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Charlotte Convention Center in 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlotte_Convention_Center_in_2017.jpg",
+      "author": "Kenneth C. Zirkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Entrance to Charlotte, NC, Convention Center IMG 5243.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Charlotte,_NC,_Convention_Center_IMG_5243.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Charlotte NC Convention Center 2007.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlotte_NC_Convention_Center_2007.jpg",
+      "author": "Kenneth C. Zirkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Charlotte Convention Center",
+      "url": "https://www.flickr.com/photos/pasa/49721488483/",
+      "author": "Paul Sableman",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "20210316_Charlotte_2",
+      "url": "https://www.flickr.com/photos/125583916@N08/51040816753/",
+      "author": "Denton Harryman",
+      "license": "CC0"
+    },
+    {
+      "title": "Charlotte Skyline From the Caldwell Street South Blvd bridge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlotte_Skyline_From_the_Caldwell_Street_South_Blvd_bridge.jpg",
+      "author": "John Ashley",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "3rd Street (LYNX station).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:3rd_Street_(LYNX_station).jpg",
+      "author": "Patriarca12",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "College Street and Brooklyn Village Avenue, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=180334787811096",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "College Street wall and screen, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=501434965148436",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brevard Street and its walkway, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=1063116400872692",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "College Street frames and banners, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=527573339047805",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brevard Street, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=1121186182150504",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brevard Street corner, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=485654926906582",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery, latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "City of Charlotte and CRVA open doors to $126.9 million Charlotte Convention Center expansion",
+      "url": "https://www.crva.com/press/city-of-charlotte-and-charlotte-regional-visitors-authority-open-doors-to-126-9-million-charlotte-convention-center-expansion-project"
+    }
+  ]
 }

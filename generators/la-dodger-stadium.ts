@@ -87,7 +87,7 @@
  * and other advertising, netting, railings, flags, people.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish, windowVariant } from './palette'
+import { PALETTE, finish, windowVariant, FLOODLIGHT } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 
 export const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -203,7 +203,7 @@ const GF = 0.9, GB = 3.7, LL = 7, LB = 9, BAND = 14.1
 /** Where the top deck and the high canopy end (lidar: between 55 and 64 m). */
 const ST = 59.2
 
-type Mat = 'field' | 'loge' | 'res' | 'top' | 'sky' | 'conc' | 'navy'
+type Mat = 'field' | 'loge' | 'res' | 'top' | 'sky' | 'conc' | 'navy' | 'lamp'
 type P = Record<Mat, Part>
 type Pn = { d: number, z: number, m: Mat, tier?: Mat }
 
@@ -352,12 +352,12 @@ function standard(p: P, c: DZ, dir: DZ, len: number, top: number, zb: number, po
     const t = ((i + 0.5) / posts - 0.5) * len, q = P0(t, -0.35, 0)
     post(p.conc, q[0], q[1], zb, detail ? top - 0.3 : top - 2, detail ? 0.28 : 0.4, u)
   }
-  if (!detail) { box(p.conc, P0(0, 0, top - 2.25), [u, f, UP], [len / 2, 0.5, 2.25], '', { key: '+1', part: p.navy }); return }
+  if (!detail) { box(p.conc, P0(0, 0, top - 2.25), [u, f, UP], [len / 2, 0.5, 2.25], '', { key: '+1', part: p.lamp }); return }
   for (const z of [zl, zl + 1.55, zl + 3.1, top - 0.15]) box(p.conc, P0(0, 0, z), [u, f, UP], [len / 2, 0.42, 0.14])
   const n = Math.round(len / 2.6)
   for (let r = 0; r < 3; r++) for (let i = 0; i < n; i++) {
     const t = ((i + 0.5) / n - 0.5) * (len - 0.4)
-    box(p.conc, P0(t, 0.45, zl + 0.8 + r * 1.53), [u, f, UP], [0.62, 0.4, 0.5], '', { key: '+1', part: p.navy })
+    box(p.conc, P0(t, 0.45, zl + 0.8 + r * 1.53), [u, f, UP], [0.62, 0.4, 0.5], '', { key: '+1', part: p.lamp })
   }
 }
 
@@ -708,7 +708,7 @@ function outfield(p: P, detail: boolean) {
 const RACKS: [DZ, DZ, number, number, number][] = [[[117, 26.4], [0.14, 0.99], 26.9, 4, 27], [[85, -40.9], [0.5, 0.866], 24.5, 4, 27], [[56.2, -85.8], [0.705, 0.71], 20.4, 3, 37.8]]
 
 function build(detail: boolean) {
-  const parts: P = { field: new Part(), loge: new Part(), res: new Part(), top: new Part(), sky: new Part(), conc: new Part(), navy: new Part() }
+  const parts: P = { field: new Part(), loge: new Part(), res: new Part(), top: new Part(), sky: new Part(), conc: new Part(), navy: new Part(), lamp: new Part() }
   parts.sky = parts.top // one sky blue for the top deck's seats, the front rows and the painted walls
   grandstand(parts, detail)
   canopy(parts, 5.4, ST, 42.4, () => 38.1, detail); canopy(parts, -ST, -3.1, 42.4, () => 38.1, detail)
@@ -731,6 +731,7 @@ function build(detail: boolean) {
     { part: parts.top, material: finish('dodger-sky-blue', 0x93b9d2) },
     { part: parts.conc, material: PALETTE.stone },
     { part: parts.navy, material: windowVariant(2, 0x3d5878) },
+    { part: parts.lamp, material: FLOODLIGHT },
   ]
 }
 

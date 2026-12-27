@@ -60,10 +60,10 @@
  *   Walker Kinsler, CC BY-SA 4.0, 2025-11-30, inside, looking north
  *     https://commons.wikimedia.org/wiki/File:TitansVsJaguars2025.jpg
  *
- * NIGHT: the masts' lamps, suites and glass fronts are `window`.
+ * NIGHT: the masts' lamps are `neon-floodlight`; suites and glass fronts are `window`.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { Pen, type Pt } from './lettering'
 
 type XY = [number, number]
@@ -145,7 +145,7 @@ export function build(detail: boolean) {
   // the low model leaves out section lines that stand in a straight row
   const D = detail, BOWL = D ? BOWL_LINES : BOWL_LINES.filter((_, i) => i < 1 || i > 3), CLUB = D ? CLUB_LINES : CLUB_LINES.filter((_, i) => i < 1 || i > 3), DECK = D ? DECK_LINES : DECK_LINES.filter((_, i) => i !== 1)
   const bo = D ? 0 : 3, ko = D ? 0 : 1
-  const conc = new Part(), seat = new Part(), red = new Part(), win = new Part(), white = new Part(), dark = new Part()
+  const conc = new Part(), seat = new Part(), red = new Part(), win = new Part(), lamp = new Part(), white = new Part(), dark = new Part()
   let last = 0
   const tick = (n: string) => { const t = [conc, seat, red, win, white, dark].reduce((a, p) => a + p.triangles, 0); if (process.env.PROF) console.log(D ? 'det' : 'low', n, t - last); last = t }
   // Everything is emitted through m(): local [u, v, z] -> model; mx and my mirror a quarter about (cx, cy).
@@ -435,8 +435,8 @@ export function build(detail: boolean) {
         const Q = (s: number, k: number): V3 => P(s, [-2.6, 2.6, 3, -3.2][k], [55.6, 55.6, 60.9, 60.9][k]), xs = [-9.8, -4.9, 0, 4.9, 9.8]
         for (let k = 0; k < 4; k++) bar(red, Q(-9.8, k), Q(9.8, k), 0.42)
         xs.forEach((s, i) => { for (let k = 0; k < 4; k++) { rod(red, Q(s, k), Q(s, (k + 1) % 4), 0.3); if (i) rod(red, Q(xs[i - 1], (i + k) % 2 ? k : (k + 1) % 4), Q(s, (i + k) % 2 ? (k + 1) % 4 : k), 0.24) } })
-        for (const z of [56.9, 58.9]) { bar(red, P(-9.6, -2.9, z - 0.8), P(9.6, -2.9, z - 0.8), 0.24); for (let i = 0; i < 7; i++) block(win, [c[0] + e[0] * (-8.4 + i * 2.8) - n[0] * 3.3, c[1] + e[1] * (-8.4 + i * 2.8) - n[1] * 3.3], e, 0.85, 0.35, z - 0.7, z + 0.7) }
-      } else { block(red, c, e, 9.8, 2.7, 55.6, 61); block(win, [c[0] - n[0] * 2.9, c[1] - n[1] * 2.9], e, 9, 0.4, 56.2, 59.9) }
+        for (const z of [56.9, 58.9]) { bar(red, P(-9.6, -2.9, z - 0.8), P(9.6, -2.9, z - 0.8), 0.24); for (let i = 0; i < 7; i++) block(lamp, [c[0] + e[0] * (-8.4 + i * 2.8) - n[0] * 3.3, c[1] + e[1] * (-8.4 + i * 2.8) - n[1] * 3.3], e, 0.85, 0.35, z - 0.7, z + 0.7) }
+      } else { block(red, c, e, 9.8, 2.7, 55.6, 61); block(lamp, [c[0] - n[0] * 2.9, c[1] - n[1] * 2.9], e, 9, 0.4, 56.2, 59.9) }
     }
     mast([107.2, 32.3], [1, 0], 4.3, 31.4, 8.2, 6.4, 6.4)
     mast([86.9, 97.3], [0.755, 0.656], 5.6, 34.8, 9.6, 6.6, 8)
@@ -568,7 +568,7 @@ export function build(detail: boolean) {
     text(red, CAPS, 'STADIUM', 0.9, 6.4, (u, v, w) => crown(u - 3.1, 39.6 + v, w), 0.17, 0.12, false, true)
   }
   tick('names')
-  return { conc, seat, red, win, white, dark }
+  return { conc, seat, red, win, lamp, white, dark }
 }
 
 type Parts = ReturnType<typeof build>
@@ -578,6 +578,7 @@ const materials = (p: Parts) => [
   { part: p.conc, material: finish('nissan-precast', 0xc9c6bf) },
   { part: p.dark, material: finish('nissan-shade', 0x5b6068) },
   { part: p.win, material: PALETTE.window },
+  { part: p.lamp, material: FLOODLIGHT },
   { part: p.white, material: finish('nissan-white', 0xf2f1ec) },
 ]
 if (import.meta.main) {

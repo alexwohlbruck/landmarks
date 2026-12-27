@@ -80,11 +80,11 @@
  *   Michael Rivera, CC BY-SA 3.0, 2012, gates, ramps, escalator tower
  *     https://commons.wikimedia.org/wiki/File:Everbank_Field,_Gate_1.JPG
  *
- * NIGHT: the masts' lamp heads are `floodlight-glass`, floodlit; suites, club
+ * NIGHT: the masts' lamp heads are `neon-floodlight`; suites, club
  * glass and the shelter are `window`.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { Pen, type Pt } from './lettering'
 
 type XY = [number, number]
@@ -746,7 +746,7 @@ const materials = (p: Parts) => [
   { part: p.win, material: PALETTE.window },
   { part: p.white, material: finish('everbank-white', 0xf4f3ee) },
   { part: p.dark, material: finish('video-board', 0x4a4f57) },
-  { part: p.lamp, material: { ...finish('floodlight-glass', 0xc3cbd0), floodlight: () => 1 } },
+  { part: p.lamp, material: FLOODLIGHT },
 ]
 if (import.meta.main) {
   for (const [detail, file, maxTris, maxBytes] of [[false, 'jax-everbank-stadium.glb', 6500, 250_000], [true, 'jax-everbank-stadium.detail.glb', 40000, 1_500_000]] as const) {

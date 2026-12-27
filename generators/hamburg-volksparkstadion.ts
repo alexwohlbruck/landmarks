@@ -170,7 +170,7 @@
  *   `window` (lit); the seats and the roof's underside carry floodlight.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { bar, band, rrect, type XY } from './milan-san-siro'
 import { face, rayHit, nrm3, vadd, vmul, vlerp } from './seoul-world-cup-stadium'
 
@@ -383,7 +383,7 @@ function lowShapes(tier: 'L' | 'U'): Region[] {
 }
 
 function build(detail: boolean) {
-  const seat = new Part(), black = new Part(), red = new Part(), white = new Part(), beige = new Part(), steel = new Part(), win = new Part(), blue = new Part(), grass = new Part()
+  const seat = new Part(), black = new Part(), red = new Part(), white = new Part(), beige = new Part(), steel = new Part(), win = new Part(), lamp = new Part(), blue = new Part(), grass = new Part()
   const grey = detail ? new Part() : steel // the stands' concrete; it shares the steel's grey in the low model
   const hintOut = (q: V3): V3 => [q[0], q[1], 0]
   const hintIn = (q: V3): V3 => [-q[0], -q[1], 0]
@@ -709,7 +709,7 @@ function build(detail: boolean) {
       rod([a[0], a[1], zt - 0.3], [a[0], a[1], zt + 1.2], 0.12)
       // the light bars on its inner face
       const A = vlerp([...a, 0] as V3, [...b, 0] as V3, 0.12), C = vlerp([...a, 0] as V3, [...b, 0] as V3, 0.88), o = 0.6 + E
-      face(win, [[A[0] + n[0] * o, A[1] + n[1] * o, zt - 1.05], [C[0] + n[0] * o, C[1] + n[1] * o, zt - 1.05], [C[0] + n[0] * o, C[1] + n[1] * o, zt - 0.6], [A[0] + n[0] * o, A[1] + n[1] * o, zt - 0.6]], n)
+      face(lamp, [[A[0] + n[0] * o, A[1] + n[1] * o, zt - 1.05], [C[0] + n[0] * o, C[1] + n[1] * o, zt - 1.05], [C[0] + n[0] * o, C[1] + n[1] * o, zt - 0.6], [A[0] + n[0] * o, A[1] + n[1] * o, zt - 0.6]], n)
     }
     // the two video screens hanging from it over the ends
     for (const t of [-1, 1]) {
@@ -824,12 +824,13 @@ function build(detail: boolean) {
   const bowl = (p: V3, n: V3) => (n[2] > 0.5 && p[2] < LIFT + WEDGE - 0.5 ? 0.55 : 0) // the concrete in the bowl, not the steel outside
   const soffit = (p: V3, n: V3) => (n[2] < -0.5 ? 0.5 : 0)
   // from street heights to the model's: y = 0 is the lowest drawn ground
-  for (const part of new Set([seat, black, red, white, beige, steel, grey, win, blue, grass])) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] += LIFT
+  for (const part of new Set([seat, black, red, white, beige, steel, grey, win, lamp, blue, grass])) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] += LIFT
   return [
     { part: white, material: finish('hsv-membrane', 0xedeeec) },
     ...(detail ? [{ part: beige, material: { ...finish('hsv-membrane-under', 0xe3dac6), floodlight: soffit } }] : []),
     { part: steel, material: finish('hsv-steel', 0xa3a9af) },
     { part: win, material: { ...PALETTE.window } },
+    { part: lamp, material: FLOODLIGHT },
     { part: blue, material: { ...finish('hsv-blue', 0x4a78b8), floodlight: seats } },
     { part: black, material: { ...finish('hsv-black', 0x3c4046), ...(detail && { floodlight: seats }) } },
     { part: grass, material: { ...finish('hsv-pitch', 0x7fa35c), floodlight: () => 0.6 } },
@@ -841,7 +842,7 @@ function build(detail: boolean) {
   ]
 }
 
-/** `writeLods` allows six materials; the detail model has ten. */
+/** Six materials in the low model; the detail model has eleven. */
 async function write(file: string, parts: ReturnType<typeof build>, maxTris: number, maxBytes: number, maxMat: number) {
   const used = parts.filter((x) => x.part.triangles > 0), tris = used.reduce((s, x) => s + x.part.triangles, 0)
   const glb = writeGlb('Volksparkstadion', used, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; ground anchor', bearing: BEARING, elevation: 0, height: MAST + LIFT })
@@ -852,5 +853,5 @@ async function write(file: string, parts: ReturnType<typeof build>, maxTris: num
 
 if (import.meta.main) {
   await write('hamburg-volksparkstadion.glb', build(false), 6500, 250_000, 6)
-  await write('hamburg-volksparkstadion.detail.glb', build(true), 40_000, 1_500_000, 10)
+  await write('hamburg-volksparkstadion.detail.glb', build(true), 40_000, 1_500_000, 11)
 }

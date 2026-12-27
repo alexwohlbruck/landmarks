@@ -3,6 +3,8 @@
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "file": "models/clt-urban-district-market.glb",
+  "detail": "models/clt-urban-district-market.detail.glb",
+  "detailZoom": 16,
   "source": "generators/clt-urban-district-market.ts",
   "type": "building",
   "collection": "landmarks",
@@ -19,6 +21,48 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Cluck Design",
+      "kind": "organization",
+      "role": "architect of the renovation (2022)",
+      "url": "https://www.cluckdesign.com/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Urban District Market Porch Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Urban_District_Market_Porch_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Urban District Market Sign Late March 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Urban_District_Market_Sign_Late_March_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Little Sugar Creek Greenway Urban District Section at 26th St Early March 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Little_Sugar_Creek_Greenway_Urban_District_Section_at_26th_St_Early_March_2025.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery, latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Lintmen's (architect)",
+      "url": "https://www.lintmens.com/"
     }
   ],
   "tags": [],

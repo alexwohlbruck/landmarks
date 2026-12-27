@@ -15,7 +15,11 @@
  * two slender dark front columns with diagonal struts; a concrete-block stage
  * deck; a tall glazed wing on the south-east side of the stage, the mill wall
  * draped black on the north-west; and the venue's blue sign band across the
- * front under the roof edge.
+ * stage opening from column to column.
+ *
+ * The band is blank on purpose. In 2018 it read CHARLOTTE METRO CREDIT UNION
+ * AMPHITHEATRE; the venue has been Skyla's since 2022-23 and no open photo shows
+ * the new lettering, nor the repainted entrance wall on the lawn's far side.
  *
  * Evidence:
  *  - Lidar (USGS 3DEP NC Phase 4 Mecklenburg 2016, 0.5 m DSM) gives the roof
@@ -37,7 +41,9 @@
  *    Greenville,_Charlotte,_NC,_USA_-_panoramio.jpg (James Willamor, CC BY-SA
  *    3.0, 2009: charcoal underside and fascia, column and strut);
  *    CMCU_Amphitheatre_stage.jpg and KT_Tunstall_Charlotte.jpg (HangingCurve,
- *    CC BY-SA 4.0, 2018: the blue sign band, block deck ~1.6 m above the
+ *    CC BY-SA 4.0, 2018: the blue sign band on the column line, the
+ *    columns at s = 6.6 (camera fitted within 4 px; were 7.4, and the band
+ *    3.6 m in front of them), their pale speaker drums, block deck ~1.6 m above the
  *    front row, glazed south-east wing, black-draped north-west side).
  *  - OSM: way/1202433678 (building=roof, no height) is the roof, traced
  *    loosely (notched); the lidar and NAIP pentagon is used instead, and
@@ -237,30 +243,26 @@ for (const t of [TR - 3.6, TR - 0.4]) block(dark, -2.35, -1.95, t - 0.2, t + 0.2
 // Front columns at the deck's front corners, each with a strut up and back
 // to the roof (2007 aerial, 2009 photo). The roof's back cantilevers off the
 // stage house; no photo shows what holds it, so nothing is invented there.
+const COL = 6.6
 for (const t of [TL + 0.6, TR - 0.6]) {
-  const s = 7.4
+  const s = COL
   block(dark, s - 0.3, s + 0.3, t - 0.3, t + 0.3, -0.5, (q) => under(q) + 0.05)
+  // The pale drum round each column.
+  block(deck, s - 0.55, s + 0.55, t - 0.55, t + 0.55, 8.6, 9.5, 0.32)
+  const o = 0.55, i = 0.23, under8: ST[] = [[-i, -o], [i, -o], [o, -i], [o, i], [i, o], [-i, o], [-o, i], [-o, -i]]
+  for (let k = 1; k < 7; k++) tri(deck, ...([0, k, k + 1].map((j) => V([s + under8[j][0], t + under8[j][1]], 8.6)) as [V3, V3, V3]), [0, 0, -1])
   const a = V([s - 0.2, t], DECK + 3.5), b = V([s - 5.5, t], under([s - 5.5, t]) + 0.1)
   member(dark, a, b, 0.2)
 }
 
-// The sign band: the venue's blue banner across the stage opening, hung
-// just under the front fascia between the columns.
+// The sign band: a dark beam from column to column, its front faced with the
+// venue's blue banner, 1 m tall, 11.3 to 12.3 m up under the soffit (camera
+// fitted to the 2018 photo). Blank: see the header.
 {
-  const s0 = 11.0, s1 = 11.35, t0 = TL + 1.2, t1 = TR - 1.2
-  const z1 = (q: ST) => under(q) - 0.4, z0 = (q: ST) => under(q) - 1.7
-  // Front and back faces and the ends of a thin board.
-  const C = (s: number, t: number, z: (q: ST) => number) => V([s, t], z([s, t]))
-  quad(sign, C(s1, t0, z0), C(s1, t1, z0), C(s1, t1, z1), C(s1, t0, z1), [U[0], U[1], 0])
-  quad(sign, C(s0, t1, z0), C(s0, t0, z0), C(s0, t0, z1), C(s0, t1, z1), [-U[0], -U[1], 0])
-  quad(dark, C(s0, t0, z1), C(s1, t0, z1), C(s1, t1, z1), C(s0, t1, z1), [0, 0, 1])
-  quad(dark, C(s0, t0, z0), C(s0, t1, z0), C(s1, t1, z0), C(s1, t0, z0), [0, 0, -1])
-  for (const [t, k] of [[t0, -1], [t1, 1]] as [number, number][]) {
-    const o = P([0, k])
-    quad(dark, C(s0, t, z0), C(s1, t, z0), C(s1, t, z1), C(s0, t, z1), [o[0], o[1], 0])
-  }
-  // Hangers from the soffit.
-  for (const t of [t0 + 1, (t0 + t1) / 2, t1 - 1]) block(dark, s0, s1, t - 0.12, t + 0.12, under([s0, t]) - 0.45, (q) => under(q) + 0.05)
+  const s1 = COL + 0.35, t0 = TL + 0.3, t1 = TR - 0.3, z0 = 11.3, z1 = 12.3
+  block(dark, COL - 0.25, s1, t0, t1, z0 - 0.3, z1 + 0.15)
+  quad(dark, V([COL - 0.25, t0], z0 - 0.3), V([s1, t0], z0 - 0.3), V([s1, t1], z0 - 0.3), V([COL - 0.25, t1], z0 - 0.3), [0, 0, -1])
+  quad(sign, V([s1 + 0.04, t0], z0), V([s1 + 0.04, t1], z0), V([s1 + 0.04, t1], z1), V([s1 + 0.04, t0], z1), [U[0], U[1], 0])
 }
 
 const parts = [
