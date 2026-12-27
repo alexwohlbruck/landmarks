@@ -1,206 +1,242 @@
 /**
- * The Phoenix (Vekoma, 2021), Deno's Wonder Wheel Amusement Park, Coney
- * Island: procedural, CC0-1.0.
- * bun generators/nyc-phoenix-coaster.ts   (REPORT=1 for the element table, CLEARANCE=1 for near misses)
+ * The Phoenix, Deno's Wonder Wheel Amusement Park, Coney Island, New York:
+ * procedural, CC0-1.0.
+ * bun generators/nyc-phoenix-coaster.ts
+ * Writes models/nyc-phoenix-coaster.glb and models/nyc-phoenix-coaster.detail.glb.
  *
- * Map frame: x east, y north, z up, metres; bearing 0, so the frame is true
- * north. The park frame is metres east and north of lon -73.9778, lat 40.575
- * (the Thunderbolt's and the Cyclone's); the model's origin is the middle of
- * the ride's footprint (see anchor), on the ground. Coney Island is level
- * beach fill here, so the ground is flat. Built with ./coaster-kit.ts.
+ * Vekoma's Suspended Family Coaster of 2021: the train hangs under the track.
+ * In ride order: station, booster-wheel lift along West 12th Street, a left
+ * turn round the square tower, a rising right turn, down under the lift, the
+ * low turn at the south, the east side with its dip, the north-east turn, a
+ * last right-hand loop inside the upper one, brakes.
  *
- * Sources. Ride data: RCDB 18886 (Vekoma Suspended Family Coaster, 375 m
- * model; 1220.5 ft / 372 m of track, 68 ft / 20.7 m high, 34 mph, a
- * booster-wheel lift, one train of ten cars hanging under the rails);
- * Wikipedia "Deno's Wonder Wheel Amusement Park" (a Vekoma Suspended Family
- * Coaster, opened 26 June 2021 on the old West 12th Street lot). OSM maps the
- * ride only as an area (way/1025732072), with no track ways and no station.
+ * Frame: x east, y north, z up, metres; bearing 0; origin at the anchor
+ * (40.5743308 N, 73.9793493 W). z = 0 here is the street; the written model
+ * stands LOW higher, its bases run down to y = 0.
  *
- * Plan: traced from New York State orthoimagery (NYS ITS GIS Program Office,
- * wms/2022 and wms/2024, public), where the red track stands out against the
- * asphalt: a red-pixel mask of each year, a hand-drawn chain snapped to the
- * mask's centreline, checked against the other year. The two years agree to
- * about half a metre, so the lean of the tall parts is small. 351 m of plan;
- * the drawn track with its climbs is 358 m against the published 372;
- * top speed 57 km/h against the published 34 mph (55 km/h).
- * The 2019 NAIP predates the ride.
+ * How the track was measured. The only lidar (2014) is older than the ride. So
+ * one closed curve of 102 points was fitted at once to the spine and its
+ * shadow in two aerials (New York State ITS orthoimagery, 2022 and 2024,
+ * public), with each year's sun and lean as unknowns, and to the spine in
+ * seven photos (* below) with focal lengths from their EXIF data. It lies
+ * within 0.1 to 0.3 m of the aerials and 2 to 5 pixels of 1920 in the photos.
+ * Nothing published went into it. It gives 373 m of track (published 1,220.5
+ * ft, 372 m) and a crest of 19.8 m at the spine, 20.6 m at the portal over it
+ * (68 ft, 20.7 m); 61 km/h at most (published 53 to 55).
  *
- * The ride as read from the plan and the photos (s along the plan polyline):
- *   station under the timber roof at the north-west, train heading north, s 0-14
- *   180° left turn at the Bowery end onto the lift, s 17-27
- *   booster-wheel lift south along West 12th Street, s 34-80, rails 19 m up
- *   at the crest near the Wonder Wheel (photos 009-011: the lift and its
- *   catwalk climb towards the wheel)
- *   the high 360° right turn at the south end, falling to 13 m, crossing
- *   under the crest where it closes, s 88-119
- *   the drop east to 5.4 m at s 141
- *   north along the east side and round the north-east turnaround, 12 m
- *   a clockwise helix, about one and a half turns, around (-131, -63),
- *     from 12.6 m down to 7 m, s 205-262
- *   a left-hand 360° turn under the south end of the lift, crossing itself,
- *     s 276-325
- *   the brake run north along the west of the helix into the station, s 330-351
- * Heights are estimated from the photos (RCDB gives only the 20.7 m total):
- * the crest from the published height less the spine, the south turn's top
- * from photo "The Phoenix Roller Coaster.jpg" (it reaches about two thirds of
- * the lift), the rest from the photos and the clearances the crossings need
- * for a hanging train (about 4 m between the rails of two crossing tracks).
+ * Against the old model: the crest stands 8 m further north, just past the
+ * highest portal; the way down runs to 11 m, not 17; the last loop is
+ * at 5 to 6 m, not climbing to 9; the lowest track (2.5 m) is at the south;
+ * the station roof is ridged.
  *
- * Photos (Wikimedia Commons, all EVIDENCE):
- *   "The Phoenix Roller Coaster.jpg" and "... 001"-"011", Kidfly182, CC BY-SA 4.0
- *   "Phoenix Rollercoaster.jpg", Kidfly182, CC BY-SA 4.0
- *   "PHOENIX Roller Coaster 2021.jpg" (from the Wonder Wheel), Wil540 art, CC BY-SA 4.0
- *   "Phoenix (Deno's Wonder Wheel Amusement Park) 1.jpg", Eden, Janine and Jim, CC BY 2.0
- * Look-only: none.
+ * Measured from the aerials and seen in the photos: the lift's portals, the
+ * supports in the helix, on the east side and round the south turns, the
+ * square tower, the roof's outline. Their feet are moved by up to 1.6 m where
+ * a train would touch them. Estimated: the lean of the track in the bends, the
+ * raked legs' feet, the station's platform (behind a fence) and its track
+ * (hidden by the roof: drawn straight and level), the roof's height (photo 009).
  *
- * Style: the track as one red ribbon with its red box spine above (rails and
- * spine are the same red in the photos), on chunky yellow columns with an arm
- * over the track, portals where it is high. The lift carries its catwalk on
- * the West 12th Street side, drawn as a yellow walkway with a solid rail. The
- * station is its timber roof on posts.
+ * No sign: the ride's name is only on vinyl banners tied to the fence, which
+ * come and go. No night photo was found and no lighting shows by day: unlit.
  *
- * Night: the ride has no lit sign or track lighting in the photos; it stays
- * unlit.
+ * Photos (Wikimedia Commons), all evidence
+ * - "The Phoenix Roller Coaster 003" *, "006" *, "007" *, "009" *, "010" *,
+ *   "011" * and the plain title, "001", "002", "004", "005", "008", Kidfly182,
+ *   CC BY-SA 4.0
+ * - "PHOENIX Roller Coaster 2021.jpg" * (from the Wonder Wheel), Wil540 art,
+ *   CC BY-SA 4.0
+ * - "Phoenix Rollercoaster.jpg" (2024), Kidfly182, CC BY 4.0
+ * - "Phoenix (Deno's Wonder Wheel Amusement Park) 1.jpg" (2024), Eden, Janine
+ *   and Jim, CC BY 2.0
  *
- * Doubts: the direction of travel is read from the lift (it must climb
- * south); the order of the helix and the left turn, and every height but the
- * crest, are estimates; the station track under the roof is hidden in the
- * orthophotos and drawn along the roof's west edge.
+ * Left out: the train, fences, banners, the net between the stairs, the white
+ * booth inside the north-east turn (no photo shows it).
  */
-import { buildCoaster, type CoasterKit } from './coaster-kit'
-import { Part, cross, sub, type V3 } from './mesh'
+import { add, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
+import { broadRails, check, clearance, fineRails, hang, off, raise, save, type Hang, type Section } from './nyc-soarin-eagle'
+import { Part, sub, type V3 } from './mesh'
+import { PALETTE, finish } from './palette'
 
-const ORIGIN: [number, number] = [-73.9778, 40.575]
+/** The street over the lowest map ground under the ride (tools/terrain.ts check). */
+const LOW = 0.4
+/** The spine's centre about every 3 m in ride order: x, y and height over the street, from the fit described above. */
+const KEYS: number[][] = [
+  [-5.8, 18.5, 4.89], [-5.46, 21.49, 4.92], [-5.13, 24.47, 4.91], [-4.81, 27.45, 4.9], [-4.43, 30.42, 4.9], [-4.02, 33.44, 4.89], [-4.3, 36.42, 4.89],
+  [-6.17, 38.55, 4.92], [-9.12, 39.1, 4.96], [-11.82, 37.89, 4.8], [-13.33, 35.45, 4.33], [-13.6, 32.52, 3.91], [-13.5, 29.55, 4.13], [-13.41, 26.74, 5.1],
+  [-13.34, 24.08, 6.53], [-13.35, 21.51, 8.12], [-13.42, 18.97, 9.72], [-13.52, 16.43, 11.31], [-13.52, 13.87, 12.88], [-13.35, 11.3, 14.42], [-13.22, 8.72, 15.97],
+  [-13.34, 6.14, 17.52], [-13.49, 3.46, 18.89], [-13.34, 0.6, 19.7], [-13.08, -2.32, 19.56], [-13.17, -5.11, 18.52], [-13.34, -7.69, 16.93], [-13.08, -10.1, 15.16],
+  [-12.3, -12.47, 13.49], [-11.06, -14.84, 12.15], [-9.19, -17.01, 11.29], [-6.68, -18.61, 10.94], [-3.77, -19.16, 11.09], [-0.88, -18.56, 11.67], [1.39, -16.83, 12.36],
+  [2.55, -14.19, 12.72], [2.31, -11.3, 12.82], [0.92, -8.69, 12.89], [-0.82, -6.32, 12.55], [-2.46, -4.08, 11.55], [-4.13, -2.01, 10.13], [-5.82, 0, 8.62],
+  [-7.38, 2.14, 7.16], [-8.71, 4.52, 5.96], [-9.74, 7.26, 5.33], [-10.21, 10.21, 5.45], [-9.61, 12.95, 6.25], [-7.99, 15.19, 7.44], [-5.75, 16.76, 8.77],
+  [-3.15, 17.41, 9.98], [-0.33, 17.06, 10.8], [2.5, 16.02, 11.03], [5.01, 14.43, 10.67], [6.94, 12.37, 9.84], [8.16, 9.83, 8.9], [8.41, 6.96, 8.11],
+  [7.58, 4.15, 7.34], [5.95, 1.83, 6.55], [3.7, 0.15, 5.89], [1.09, -1.19, 5.54], [-1.68, -2.35, 5.35], [-4.51, -3.3, 5.26], [-7.38, -4.08, 5.5],
+  [-10.11, -5.08, 6.27], [-12.45, -6.53, 7.47], [-13.85, -8.77, 8.75], [-14.14, -11.61, 9.64], [-13.64, -14.56, 9.78], [-12.66, -17.32, 9.13], [-11.51, -19.77, 7.81],
+  [-10.35, -21.93, 6.07], [-9.1, -23.98, 4.27], [-7.63, -26.2, 2.91], [-6.14, -28.73, 2.43], [-5.27, -31.5, 2.91], [-5.26, -34.29, 4.07], [-6, -36.84, 5.6],
+  [-7.7, -38.47, 7.29], [-10.19, -38.46, 8.86], [-12.5, -36.93, 9.96], [-13.94, -34.39, 10.24], [-13.98, -31.49, 9.79], [-12.68, -28.86, 9.07], [-10.59, -26.76, 8.59],
+  [-8.02, -25.27, 8.62], [-5.24, -24.24, 9.09], [-2.44, -23.26, 9.6], [0.38, -22.27, 9.76], [3.17, -21.25, 9.48], [5.67, -19.68, 9.1], [7.65, -17.48, 9.13],
+  [8.81, -14.81, 9.5], [9.34, -11.88, 9.6], [9.79, -9.01, 9.09], [10.06, -6.17, 8.21], [10.1, -3.3, 7.2], [10.2, -0.51, 6.08], [10.36, 2.26, 5.03],
+  [10.54, 5.17, 4.43], [10.93, 8.13, 4.44], [11.53, 11.05, 4.91], [12.15, 13.93, 5.6], [12.66, 16.81, 6.26], [13.04, 19.73, 6.5], [13.32, 22.66, 6.11],
+  [13.27, 25.59, 5.4], [12.34, 28.38, 4.93], [10.18, 30.39, 4.86], [7.27, 30.79, 4.93], [4.61, 29.45, 4.82], [2.98, 26.97, 4.58], [2.55, 24.03, 4.5],
+  [2.9, 21.05, 4.77], [3.69, 18.21, 5.28], [4.68, 15.41, 5.72], [5.37, 12.5, 5.86], [5.3, 9.52, 5.8], [4.22, 6.71, 5.8], [2.04, 4.66, 5.84],
+  [-0.8, 4.27, 5.69], [-3.35, 5.71, 5.34], [-5.09, 8.18, 4.99], [-5.98, 11.03, 4.77], [-6.16, 14.01, 4.76], [-5.95, 17.01, 4.85],]
+const SEC: Section = { r: 0.24, gauge: 1, drop: 0.62, half: 0.8, deep: 2.2 }
+/** From the brakes through the station and up the lift to its crest, the train is held or pushed. */
+const BRAKE = 357, CREST = 84, LOST = 0.02
 
-// The circuit in the park frame, in the direction of travel, from the south
-// end of the station (heading north).
-const CHAIN: [number, number][] = [
-  [-139.6, -54.0], [-139.2, -49.0], [-138.9, -44.0], [-138.8, -40.0], [-139.2, -37.2], [-140.6, -35.4], [-142.3, -35.7], [-143.2, -36.4],
-  [-144.1, -37.7], [-144.6, -41.0], [-144.6, -46.0], [-144.6, -52.0], [-144.4, -58.0], [-144.5, -64.0], [-144.4, -70.0], [-144.2, -76.0],
-  [-144.2, -82.0], [-144.3, -87.0], [-143.7, -91.4], [-141.9, -94.8], [-140.6, -97.3], [-138.6, -98.8], [-138.6, -100.5], [-137.1, -103.2],
-  [-136.4, -106.6], [-137.1, -110.0], [-139.9, -112.0], [-142.3, -111.8], [-143.8, -110.7], [-144.7, -108.7], [-145.1, -106.0], [-144.2, -103.6],
-  [-142.6, -101.6], [-140.3, -99.9], [-138.0, -98.8], [-135.1, -97.8], [-131.7, -96.7], [-128.0, -96.2], [-125.3, -94.6], [-123.4, -92.2],
-  [-122.6, -89.2], [-121.8, -85.9], [-121.1, -82.0], [-120.9, -78.0], [-120.9, -73.9], [-120.5, -69.9], [-120.1, -65.9], [-119.3, -62.0],
-  [-118.5, -58.0], [-118.1, -54.0], [-117.7, -50.2], [-118.5, -46.4], [-120.9, -43.7], [-124.4, -43.3], [-126.7, -44.7], [-128.0, -46.7],
-  [-128.5, -49.2], [-128.3, -52.1], [-127.8, -54.9], [-127.4, -57.8], [-126.0, -60.0], [-125.1, -62.6], [-125.9, -65.1], [-126.7, -67.4],
-  [-128.4, -69.0], [-130.8, -69.6], [-133.8, -68.6], [-136.2, -65.9], [-137.1, -62.6], [-137.1, -59.6], [-136.4, -56.6], [-133.4, -56.4],
-  [-130.5, -57.1], [-127.5, -56.9], [-125.6, -58.9], [-124.2, -61.0], [-123.2, -63.6], [-122.9, -66.2], [-123.5, -68.8], [-125.2, -72.0],
-  [-128.4, -74.3], [-131.5, -75.8], [-134.4, -76.6], [-137.4, -77.5], [-140.0, -78.4], [-142.4, -79.8], [-144.0, -82.0], [-144.6, -85.0],
-  [-143.9, -88.2], [-141.8, -91.0], [-138.6, -91.7], [-135.8, -92.6], [-132.9, -92.4], [-130.1, -90.9], [-128.6, -88.2], [-128.8, -84.9],
-  [-130.5, -82.1], [-132.5, -79.3], [-134.3, -76.8], [-136.6, -74.0], [-138.8, -71.0], [-140.8, -67.8], [-141.6, -64.4], [-141.4, -61.0],
-  [-140.6, -57.6],
+interface Parts { red: Part; yellow: Part; wood: Part; roof: Part; pale: Part; dark: Part }
+const rod = (p: Part, a: V3, b: V3, r: number, n: number, cap: boolean | 'both' = false) => tube(p, [a, b], [r, r], n, cap)
+const box = (p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, skip = '') => slab(p, [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], [(x1 - x0) / 2, 0, 0], [0, (y1 - y0) / 2, 0], [0, 0, (z1 - z0) / 2], skip)
+
+/** The lift's portals: y, west column, east column. */
+const PORTALS: [number, number, number][] = [[33.1, -16.4, -10.7], [28.8, -16.4, -10.7], [19.7, -16.5, -10.7], [10.8, -16.4, -8.6], [1.6, -16.5, -10.5], [-7.4, -16.8, -10.5]]
+/** A support: where on the track it holds (x, y, about how high), its upright, and whether a raked second leg stands behind it. */
+const PROPS: { t: V3; a: P2; leg?: boolean }[] = [
+  { t: [-8.4, 39.1, 5], a: [-8.7, 36.9] },
+  // Inside the helix.
+  { t: [-2.9, 17.4, 9.4], a: [-3.1, 12.9], leg: true }, { t: [-7.2, 15.6, 7.4], a: [-4.4, 14.4] }, { t: [2, 16.2, 10.6], a: [-0.3, 11.9], leg: true }, { t: [5.7, 13.3, 10], a: [0.4, 10.3], leg: true },
+  { t: [0, 4.6, 5.8], a: [0, 7.9] }, { t: [-4.8, 7.6, 5], a: [-1.6, 8.7] }, { t: [-9.6, 6, 5.6], a: [-7, 6.2], leg: true }, { t: [-9.4, -4.8, 6], a: [-8.8, -6.6], leg: true },
+  // The east side and its turn.
+  { t: [12.7, 16.4, 6.2], a: [8.4, 17.9], leg: true }, { t: [13.2, 25.3, 5.4], a: [9.9, 25.2], leg: true }, { t: [8.4, 30.8, 5], a: [7.8, 27.4], leg: true }, { t: [3, 27.3, 4.6], a: [6, 26.2], leg: true },
+  // The south-east bend, the way under the lift and the south turn.
+  { t: [7.6, -17.4, 9], a: [5, -17.2], leg: true }, { t: [3.4, -21.1, 9.5], a: [2.5, -19.5], leg: true }, { t: [-3.5, -23.7, 9.4], a: [-2.7, -28.2], leg: true },
+  { t: [-12.1, -18.6, 8.4], a: [-9.9, -19.7], leg: true }, { t: [-10.1, -22.6, 5.4], a: [-7.3, -20.4], leg: true }, { t: [-9.7, -26, 8.4], a: [-7.3, -30], leg: true },
 ]
+/** Portals astride one track: two columns and the place held between them. */
+const ASTRIDE: { t: V3; a: P2; b: P2 }[] = [
+  { t: [10.2, -1.3, 6.4], a: [7.4, -1.3], b: [12.9, -1.3] }, { t: [10, -7, 8.3], a: [7, -7.1], b: [12.7, -6.8] }, { t: [3.2, 19.7, 5], a: [0.8, 18.2], b: [6, 20.6] },
+  { t: [-6.9, 1.2, 7.8], a: [-9, -0.7], b: [-5, 2.2] }, { t: [3.9, 0.2, 5.8], a: [2.9, 2.1], b: [4.9, -1.7] }, { t: [8.4, 7.2, 8], a: [2, 9.6], b: [14, 4.5] }, { t: [-3, -2.8, 5.3], a: [-3.7, 1.2], b: [-2.4, -4.9] },
+]
+/** Frames whose beam slopes between a high and a low place on the south turn. */
+const SLOPED: { t: V3; a: P2 }[][] = [[{ t: [-13.3, -29.6, 9.3], a: [-11.8, -30.3] }, { t: [-5.2, -32.4, 3.6], a: [-6.8, -31.9] }], [{ t: [-14, -34, 10], a: [-12.4, -34.4] }, { t: [-8.4, -38.4, 8], a: [-8.2, -36.6] }]]
 
-// The station's timber roof, from the orthophotos.
-const STATION: [number, number][] = [[-140.6, -38.3], [-130.6, -38.7], [-130.6, -54.0], [-140.6, -54.0]]
-
-const LIFT: [number, number] = [32, 80]
-
-/** A tube of `sides` faces from a to b. */
-function tube(p: Part, a: V3, b: V3, r: number, sides = 8) {
-  const ax = sub(b, a), L = Math.hypot(...ax), n: V3 = [ax[0] / L, ax[1] / L, ax[2] / L]
-  const ref: V3 = Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]
-  let u = cross(n, ref); const ul = Math.hypot(...u); u = [u[0] / ul, u[1] / ul, u[2] / ul]
-  const v = cross(n, u)
-  const ring = (c: V3, k: number): [V3, V3] => {
-    const t = (k / sides) * 2 * Math.PI, d: V3 = [u[0] * Math.cos(t) + v[0] * Math.sin(t), u[1] * Math.cos(t) + v[1] * Math.sin(t), u[2] * Math.cos(t) + v[2] * Math.sin(t)]
-    return [[c[0] + d[0] * r, c[1] + d[1] * r, c[2] + d[2] * r], d]
+function structure(P: Parts, F: Hang[], fine: boolean) {
+  const p = P.yellow, n = fine ? 8 : 4, R = 0.28, free = clearance(F, SEC), bad: string[] = [], held: number[] = []
+  const pad = (x: number, y: number) => { if (fine) box(P.pale, x - 0.6, x + 0.6, y - 0.6, y + 0.6, 0, 0.35, 'd') }
+  const near = (t: V3) => F.reduce((m, f) => (Math.hypot(...sub(f.p, t)) < Math.hypot(...sub(m.p, t)) ? f : m))
+  /** The nearest plan point to (x, y) where an upright of height z misses the trains. */
+  const spot = (x: number, y: number, z: number, own?: Hang): P2 | undefined => { for (const d of [0, 0.25, 0.5, 0.75, 1, 1.3, 1.6]) for (let k = 0; k < (d ? 12 : 1); k++) { const u = x + d * Math.cos(k * 0.5236), v = y + d * Math.sin(k * 0.5236); if (free([u, v, 0], [u, v, z], R, own)) return [u, v] } return undefined }
+  const post = (q: P2, z: number) => { rod(p, [...q, 0], [...q, z + R], R, n, true); pad(...q) }
+  /** The red shoe between the spine and the arm: straight up, or along the lean where the track is well over. */
+  const shoe = (f: Hang): V3 => { const up = f.up[2] > 0.75 ? [0, 0, 1] as V3 : f.up, q = add(f.p, mul(up, 0.75)); rod(P.red, f.p, q, 0.2, fine ? 6 : 4); held.push(f.s); return q }
+  /** An upright and its arm to the track; the arm may dip or climb to the shoe. */
+  const prop = (t: V3, a: P2, leg?: boolean): V3 | undefined => {
+    const f = near(t), q = add(f.p, mul(f.up[2] > 0.75 ? [0, 0, 1] as V3 : f.up, 0.75)), s = spot(a[0], a[1], q[2], f)
+    if (!s || !free(q, [...s, q[2]], R * 0.9, f)) { bad.push(`${t}`); return undefined }
+    shoe(f); post(s, q[2]); rod(p, [...s, q[2]], add(q, mul(unit(sub(q, [...s, q[2]])), 0.2)), R * 0.92, n, 'both')
+    if (leg) {
+      // The beam runs on past the upright and bends down into a raked leg.
+      const d = unit([s[0] - q[0], s[1] - q[1], 0])
+      for (const turn of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]) {
+        const e: V3 = [d[0] * Math.cos(turn) - d[1] * Math.sin(turn), d[0] * Math.sin(turn) + d[1] * Math.cos(turn), 0], h = add([...s, q[2]], mul(e, 1.1)), g = add([h[0], h[1], 0], mul(e, q[2] * 0.2))
+        if (free(h, g, R, f) && free([...s, q[2]], h, R, f)) { rod(p, [...s, q[2]], h, R * 0.92, n); rod(p, g, add(h, [0, 0, R * 0.6]), R, n, true); pad(g[0], g[1]); break }
+      }
+    }
+    return [...s, q[2]]
   }
-  for (let k = 0; k < sides; k++) {
-    const [a0, n0] = ring(a, k), [a1, n1] = ring(a, k + 1), [b0] = ring(b, k), [b1] = ring(b, k + 1)
-    p.tri(a0, a1, b1, undefined, undefined, undefined, [n0, n1, n1])
-    p.tri(a0, b1, b0, undefined, undefined, undefined, [n0, n1, n0])
+  for (const s of PROPS) prop(s.t, s.a, s.leg)
+  for (const s of ASTRIDE) {
+    const f = near(s.t), z = f.p[2] + 0.75, a = spot(...s.a, z, f), b = spot(...s.b, z, f)
+    if (!a || !b || !free([...a, z], [...b, z], R * 0.9, f)) { bad.push(`astride ${s.t}`); continue }
+    post(a, z); post(b, z); rod(p, [...a, z], [...b, z], R * 0.92, n, 'both')
+    held.push(f.s); rod(P.red, f.p, [f.p[0], f.p[1], z], 0.2, fine ? 6 : 4)
   }
-}
-
-/**
- * The lift's own structure, as photos 009-011 show it: a yellow portal every
- * 7 m (a column either side and a beam over the spine, the train hanging
- * between), and the catwalk on the West 12th Street side (riders' right),
- * at the train's level, with a solid outer rail. The kit's own supports are
- * left out over the lift (`bents` with no bents).
- */
-function extras(kit: CoasterKit) {
-  const yellow = kit.parts.supports
-  const quad = (p: Part, a: V3, b: V3, c: V3, d: V3) => { p.tri(a, b, c); p.tri(a, c, d) }
-  const box = (p: Part, A: V3[], B: V3[]) => {
-    for (let k = 0; k < 4; k++) quad(p, A[k], A[(k + 1) % 4], B[(k + 1) % 4], B[k])
-    quad(p, A[3], A[2], A[1], A[0]); quad(p, B[0], B[1], B[2], B[3])
-  }
-  const right = (f: { t: V3 }) => { const h = Math.hypot(f.t[0], f.t[1]); return [f.t[1] / h, -f.t[0] / h] as const }
-  const { DEPTH } = kit.track
-  // Portals.
-  for (let s = LIFT[0] + 3; s <= LIFT[1] + 4; s += 7) {
-    const f = kit.at(s), [rx, ry] = right(f)
-    const top = f.p[2] + DEPTH + 0.5
-    const at = (o: number, z: number): V3 => [f.p[0] + rx * o, f.p[1] + ry * o, z]
-    const g = kit.ground(f.p[0], f.p[1])
-    tube(yellow, at(3.1, g - 0.5), at(3.1, top + 0.3), 0.45)
-    tube(yellow, at(-1.7, g - 0.5), at(-1.7, top + 0.3), 0.45)
-    tube(yellow, at(-2.1, top), at(3.5, top), 0.38)
-  }
-  // Catwalk.
-  const STEP = 3
-  for (let s = LIFT[0] + 2; s < LIFT[1] - 1; s += STEP) {
-    const ends = [kit.at(s), kit.at(Math.min(s + STEP, LIFT[1] - 1))].map((f) => {
-      const [rx, ry] = right(f)
-      return { c: [f.p[0] + rx * 1.9, f.p[1] + ry * 1.9, f.p[2] - 1.7] as V3, rx, ry }
+  for (const [u, v] of SLOPED) { const a = prop(u.t, u.a), b = prop(v.t, v.a); if (a && b && free(a, b, 0.2)) rod(p, a, b, R * 0.92, n) }
+  // The square tower inside the first turn: four stout columns, level beams at
+  // two heights, crossed braces, and arms out to the track all round it.
+  {
+    const c: P2[] = [[-7.4, -9.3], [-1.6, -9], [-1.4, -16.9], [-7.2, -16.7]], H = 11.7, at = c.map((q) => { const s = spot(...q, H); if (!s) throw new Error(`no clear place for the tower's column at ${q}`); return s })
+    at.forEach((q) => post(q, H))
+    at.forEach((a, k) => {
+      const b = at[(k + 1) % 4]
+      for (const z of [6.2, H - 0.2]) if (free([...a, z], [...b, z], 0.2)) rod(p, [...a, z], [...b, z], 0.2, 4)
+      for (const [u, v, z0, z1] of [[a, b, 0.6, 6], [b, a, 6.4, H - 0.4]] as [P2, P2, number, number][]) if (free([...u, z0], [...v, z1], 0.13)) rod(p, [...u, z0], [...v, z1], 0.13, fine ? 5 : 4)
     })
-    const slab = (o0: number, o1: number, z0: number, z1: number) => ends.map(({ c, rx, ry }) => [
-      [c[0] + rx * o0, c[1] + ry * o0, c[2] + z0], [c[0] + rx * o1, c[1] + ry * o1, c[2] + z0],
-      [c[0] + rx * o1, c[1] + ry * o1, c[2] + z1], [c[0] + rx * o0, c[1] + ry * o0, c[2] + z1],
-    ] as V3[])
-    const deck = slab(-0.5, 0.5, -0.3, 0), rail = slab(0.38, 0.52, 0, 1.1)
-    box(yellow, deck[0], deck[1])
-    box(yellow, rail[0], rail[1])
+    for (const [k, t] of [[1, [1.2, -9.1, 13]], [1, [-2.6, -4, 11.4]], [2, [2.4, -14.8, 13]], [2, [-1, -18.6, 11.4]], [3, [-9.6, -16.5, 11.4]], [3, [-6.4, -18.6, 10.9]]] as [number, V3][]) {
+      const f = near(t), q = add(f.p, mul(f.up[2] > 0.75 ? [0, 0, 1] as V3 : f.up, 0.75)), h: V3 = [...at[k], H]
+      if (free(h, q, 0.24, f)) { shoe(f); rod(p, h, add(q, mul(unit(sub(q, h)), 0.2)), 0.25, n, true) } else bad.push(`tower ${t}`)
+    }
   }
-  return []
+  lift(P, F, fine, held)
+  // Track nobody holds yet.
+  let bare = 0
+  F.forEach((f) => {
+    if (held.some((s) => Math.min(Math.abs(s - f.s), F.length * 0.5 - Math.abs(s - f.s)) < 5.5) || f.up[2] < 0.6 || inside(f)) { bare = 0; return }
+    if ((bare += 0.5) < 1) return
+    const l = unit([f.left[0], f.left[1], 0]), z = f.p[2] + 0.75
+    for (const d of [1.9, -1.9, 2.5, -2.5, 3.2, -3.2, 4, -4]) { const g = add(f.p, mul(l, d)), G: P2 = [g[0], g[1]]; if (!free([...G, 0], [...G, z], R, f) || !free([...G, z], [f.p[0], f.p[1], z], R, f)) continue; post(G, z); rod(p, [...G, z], [f.p[0], f.p[1], z], R * 0.92, n, 'both'); rod(P.red, f.p, [f.p[0], f.p[1], z], 0.2, fine ? 6 : 4); held.push(f.s); bare = 0; return }
+  })
+  if (bad.length) console.log('in the way:', bad.join(' | '))
+  const S = [...held].sort((a, b) => a - b); console.log(`${held.length} places held, widest gap ${Math.max(...S.map((s, i) => (i ? s - S[i - 1] : 0))).toFixed(1)} m`)
 }
 
-await buildCoaster({
-  name: 'The Phoenix',
-  out: '../models/nyc-phoenix-coaster.glb',
-  origin: ORIGIN,
-  chain: CHAIN,
-  anchor: [-131, -74],
-  // Coney Island is level beach fill under the ride: a flat ground.
-  ground: { x0: -300, y0: -250, step: 200, rows: [[0, 0, 0], [0, 0, 0], [0, 0, 0]], base: 2 },
-  // Heights of the rails above the ground; s along the plan polyline (351 m round).
-  profile: [
-    { name: 'station', s: 0, z: 3.6 },
-    { name: 'station, north end', s: 14, z: 3.6 },
-    { name: 'foot of the lift', s: 32, z: 3.8, r: 12 },
-    { name: 'lift crest, by the Wonder Wheel', s: 80, z: 19, r: 14 },
-    { name: 'over the south turn', s: 88, z: 17.6 },
-    { name: 'south turn, out (under the crest)', s: 120, z: 12.6 },
-    { name: 'foot of the drop east', s: 141, z: 5.4, r: 12 },
-    { name: 'east side', s: 165, z: 9 },
-    { name: 'north-east turnaround', s: 192, z: 12 },
-    { name: 'into the helix', s: 207, z: 12.6 },
-    { name: 'helix, second turn under the first', s: 249, z: 7.0 },
-    { name: 'out of the helix', s: 262, z: 7.2 },
-    { name: 'into the left turn (over its exit)', s: 276, z: 8.6 },
-    { name: 'under the lift', s: 290, z: 6.6 },
-    { name: 'left turn, south side', s: 306, z: 5 },
-    { name: 'left turn, out (under its entry)', s: 325, z: 3.8 },
-    { name: 'brakes', s: 333, z: 3.7 },
-  ],
-  lift: LIFT,
-  brakes: [{ from: 333, to: 32, z: 3.7, head: 0.5 }],
-  losses: [0.02, 0.001],
-  inverted: { clear: 3, reach: 2 },
-  track: { W: 1.3, RAIL: 0.3, DEPTH: 0.9, SPINE: 0.65 }, // a little bolder than the real track, to read at map scale
-  station: { ring: STATION, posts: [[-140.3, -38.6], [-130.9, -38.9], [-130.9, -53.7], [-140.3, -53.7], [-135.7, -38.8], [-135.7, -53.7]], roofZ: 6.2 },
-  // Colours from the photos, pulled to the palette's lightness: red rails and
-  // spine, yellow supports, the timber station roof.
-  colours: {
-    deck: ['phoenix-red', 0xd4473c], spine: 'deck', supports: ['phoenix-yellow', 0xeac844],
-    station: ['phoenix-timber', 0xa98058], stationRoof: ['phoenix-roof', 0xb88d63],
-  },
-  supportR: [0.42, 0.5, 0.58],
-  supportEvery: 7,
-  bents: [{ from: LIFT[0], to: LIFT[1] + 6, at: [] }],
-  sampleDeg: 12,
-  meta: { height: 20.7, trackLength: 372 },
-  extras,
-})
+/** The booster lift: its box girder, portals, and a stair with a railing on each side, up over the crest and down to a landing. */
+function lift(P: Parts, F: Hang[], fine: boolean, held: number[]) {
+  const p = P.yellow, n = fine ? 8 : 4, L = F.filter((f) => f.p[0] < -12.6 && f.p[1] < 31.5 && f.p[1] > -7.6 && f.s < 100), at = (y: number) => L.reduce((m, f) => (Math.abs(f.p[1] - y) < Math.abs(m.p[1] - y) ? f : m))
+  const flat = L.filter((f) => f.p[1] > 0.5 && f.p[1] < 28), g = [flat[0], ...flat.filter((_, i) => i % 12 === 6), flat[flat.length - 1]]
+  for (let i = 0; i + 1 < g.length; i++) { const a = g[i], b = g[i + 1]; for (const [l0, u0, l1, u1, o] of [[-0.26, 0.32, 0.26, 0.32, a.up], [0.26, 0.32, 0.26, -0.24, a.left], [-0.26, 0.32, -0.26, -0.24, mul(a.left, -1)], [-0.26, -0.24, 0.26, -0.24, mul(a.up, -1)]] as [number, number, number, number, V3][]) poly(P.red, [off(a, l0, u0), off(b, l0, u0), off(b, l1, u1), off(a, l1, u1)], o) }
+  for (const [y, w, e] of PORTALS) {
+    const f = y > 31.5 ? F.filter((q) => q.p[0] < -12.6 && q.s < 60).reduce((m, q) => (Math.abs(q.p[1] - y) < Math.abs(m.p[1] - y) ? q : m)) : at(y), z = f.p[2] + 0.85
+    for (const x of [w, e]) { rod(p, [x, y, 0], [x, y, z + 0.25], 0.28, n, true); if (fine) box(P.pale, x - 0.6, x + 0.6, y - 0.6, y + 0.6, 0, 0.35, 'd') }
+    rod(p, [w, y, z], [e, y, z], 0.25, n, 'both'); rod(P.red, f.p, [f.p[0], f.p[1], z], 0.2, fine ? 6 : 4); held.push(f.s)
+    if (y < 25) rod(p, [w, y, z - 3.9], [e, y, z - 3.9], 0.2, n)
+  }
+  // The stairs hang 2.6 m under the spine, at the train's feet.
+  const run = L.filter((f) => f.p[2] > 3.3), keep = run.filter((_, i) => i % (fine ? 5 : 14) === 0)
+  if (keep[keep.length - 1] !== run[run.length - 1]) keep.push(run[run.length - 1])
+  for (const s of [1, -1]) {
+    const q = (f: Hang, o: number, z: number): V3 => [-13.4 + s * o, f.p[1], Math.max(0.05, f.p[2] - 2.6 - Math.max(0, (-4.8 - f.p[1]) / 2.6)) + z]
+    for (let i = 0; i + 1 < keep.length; i++) {
+      const a = keep[i], b = keep[i + 1]
+      poly(P.dark, [q(a, 1.35, 0), q(b, 1.35, 0), q(b, 2.15, 0), q(a, 2.15, 0)], [0, 0, 1]); poly(P.dark, [q(a, 1.35, -0.12), q(b, 1.35, -0.12), q(b, 2.15, -0.12), q(a, 2.15, -0.12)], [0, 0, -1])
+      for (const o of [1.35, 2.15]) for (const m of [1, -1]) poly(p, [q(a, o, -0.2), q(b, o, -0.2), q(b, o, 0.08), q(a, o, 0.08)], [m, 0, 0])
+      if (!fine) continue
+      for (const h of [0.6, 1.1]) rod(p, q(a, 2.15, h), q(b, 2.15, h), 0.05, 3)
+      rod(p, q(a, 2.15, 0), q(a, 2.15, 1.1), 0.05, 3)
+    }
+  }
+  const e = run[run.length - 1], z = e.p[2] - 2.6 - (-4.8 - e.p[1]) / 2.6
+  box(P.yellow, -15.55, -11.25, e.p[1] - 1.1, e.p[1], z - 0.25, z)
+  // Its railing leaves the middle open, where the train's feet pass over.
+  if (fine) for (const h of [0.6, 1.1]) for (const [a, b] of [[-15.55, -14.5], [-12.3, -11.25]]) rod(p, [a, e.p[1] - 1.1, z + h], [b, e.p[1] - 1.1, z + h], 0.05, 3)
+  if (fine) for (const x of [-15.55, -14.5, -12.3, -11.25]) rod(p, [x, e.p[1] - 1.1, z], [x, e.p[1] - 1.1, z + 1.1], 0.05, 3)
+}
+
+// The timber station: roof corners south to north on each side, from the aerials.
+const WEST: P2[] = [[-9.9, 20.2], [-7.9, 36.3]], EAST: P2[] = [[-1.4, 20.6], [0.3, 35.3]], RIDGE: P2[] = [[-5.7, 19.6], [-4.2, 35.8]], EAVE = 6, TOP = 7.4, FLOOR = 1.6
+const inside = (f: Hang) => f.p[1] > 19 && f.p[1] < 36.5 && f.p[0] > -9 && f.p[0] < 0
+function station(P: Parts, F: Hang[], fine: boolean) {
+  const v3 = (q: P2, z: number): V3 => [q[0], q[1], z], mix = (a: P2, b: P2, k: number): P2 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]
+  for (const [E, o] of [[WEST, -1], [EAST, 1]] as [P2[], number][]) {
+    const q = [v3(E[0], EAVE), v3(E[1], EAVE), v3(RIDGE[1], TOP), v3(RIDGE[0], TOP)], down = (v: V3): V3 => [v[0], v[1], v[2] - 0.2]
+    poly(P.roof, q, [o, 0, 3]); poly(P.wood, q.map(down), [-o, 0, -3]); poly(P.wood, [q[0], q[1], down(q[1]), down(q[0])], [o, 0, 0]); poly(P.wood, [q[1], q[2], down(q[2]), down(q[1])], [0, 1, 0]); poly(P.wood, [q[0], q[3], down(q[3]), down(q[0])], [0, -1, 0])
+    const m = fine ? 5 : 3
+    for (let k = 0; k < m; k++) {
+      const u = 0.04 + (0.92 * k) / (m - 1), a = mix(mix(E[0], E[1], u), mix(RIDGE[0], RIDGE[1], u), 0.12), c = mix(RIDGE[0], RIDGE[1], u), w = fine ? 0.14 : 0.2
+      box(P.wood, a[0] - w, a[0] + w, a[1] - w, a[1] + w, 0, EAVE - 0.05, 'Dd')
+      if (fine) { rod(P.wood, v3(a, 5.75), v3(c, 5.75), 0.1, 4); rod(P.wood, v3(a, 4.6), v3(mix(a, c, 0.35), 5.75), 0.08, 4); if (k === 0 || k === m - 1) { rod(P.wood, v3(mix(a, c, 0.5), 5.75), v3(mix(a, c, 0.5), 6.55), 0.08, 4); rod(P.wood, v3(c, 5.75), v3(mix(a, c, 0.5), 6.55), 0.08, 4) } }
+    }
+    // The boarded platform on this side of the train, with its railing.
+    const g = (y: number): P2 => { const f = F.filter(inside).reduce((m, f) => (Math.abs(f.p[1] - y) < Math.abs(m.p[1] - y) ? f : m)); return [f.p[0] + o * 0.95, y] }
+    const R: P2[] = [mix(E[0], RIDGE[0], 0.08), g(20.4), g(35.2), mix(E[1], RIDGE[1], 0.08)]
+    walls(P.wood, R, 0, FLOOR); poly(P.wood, R.map((q) => v3(q, FLOOR)), [0, 0, 1])
+    if (fine) { for (const h of [0.4, 0.75, 1.1]) rod(P.wood, v3(R[0], FLOOR + h), v3(R[3], FLOOR + h), 0.06, 4); for (let k = 0; k <= 8; k++) { const q = mix(R[0], R[3], k / 8); rod(P.wood, v3(q, FLOOR), v3(q, FLOOR + 1.1), 0.07, 4) } }
+  }
+  // The track hangs from cross beams under the roof.
+  for (const y of fine ? [21.5, 25, 28.5, 32, 35] : [21.5, 28.5, 35]) { const f = F.filter(inside).reduce((m, f) => (Math.abs(f.p[1] - y) < Math.abs(m.p[1] - y) ? f : m)), k = (y - 20) / 16, a = mix(WEST[0], WEST[1], k), b = mix(EAST[0], EAST[1], k); rod(P.yellow, [a[0] + 0.6, y, 5.6], [b[0] - 0.6, y, 5.6], 0.2, fine ? 6 : 4); rod(P.red, f.p, [f.p[0], y, 5.6], 0.15, 4) }
+}
+
+const COLOURS = { red: finish('phoenix-red', 0xcf3b34), yellow: finish('phoenix-yellow', 0xefc83a), wood: finish('phoenix-timber', 0xa98058), roof: finish('phoenix-roof', 0xd9a877), pale: PALETTE.trim, dark: finish('phoenix-treads', 0x8b9097) }
+async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
+  const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
+  if (fine) fineRails(P.red, F, SEC, 1.4, 8)
+  else broadRails(P.red, F, SEC, 14)
+  structure(P, F, fine); station(P, F, fine)
+  const parts = (Object.keys(COLOURS) as (keyof Parts)[]).filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: COLOURS[k] }))
+  raise(parts.map((q) => q.part), LOW)
+  await save('The Phoenix', file, parts, tris, bytes, { height: 20.7 + LOW, trackLength: 372 })
+}
+const F = hang(KEYS, { slow: [[BRAKE, CREST]], ease: 0.8, most: 62, lost: LOST })
+if (process.env.DUMP) await Bun.write(process.env.DUMP, JSON.stringify(F))
+check(F, SEC, LOST, BRAKE)
+await build('nyc-phoenix-coaster.glb', false, 5000, 250_000, F)
+await build('nyc-phoenix-coaster.detail.glb', true, 40_000, 1_500_000, F)
