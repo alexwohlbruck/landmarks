@@ -197,12 +197,13 @@ function shuttletable(F: Place[], r: Shuttle, length: number, dt: number) {
  * The train's nodes and clip for `writeGlb`. `cars` run from the front, each
  * `pitch` m behind the last; cars given the same array share one mesh. `off` is
  * how far a car may stray from its place between keyframes, `twist` by how many
- * degrees it may lean from it, `raise` lifts the whole track as the model is raised.
+ * degrees it may lean from it, `raise` lifts the whole track as the model is raised,
+ * `ahead` is how far each car's origin stands ahead of its even place, for a longer lead car.
  */
-export function train(F: Place[], cars: CarParts[], r: Ride | Shuttle, o: { pitch: number; base: number; off: number; twist: number; raise?: number; name?: string }): GlbOptions & { report: string } {
+export function train(F: Place[], cars: CarParts[], r: Ride | Shuttle, o: { pitch: number; base: number; off: number; twist: number; raise?: number; name?: string; ahead?: number[] }): GlbOptions & { report: string } {
   const shuttle = 'back' in r, { pose } = trackAt(F, shuttle), length = o.pitch * cars.length, { s, total, slowest, fastest } = shuttle ? shuttletable(F, r, length, 1 / 30) : timetable(F, r, length, 1 / 30), n = s.length
   const P = cars.map((_, c) => {
-    const back = (c - (cars.length - 1) / 2) * o.pitch, list = s.map((x) => { const q = pose(x - back, o.base); return { p: [q.p[0], q.p[1], q.p[2] + (o.raise ?? 0)] as V3, q: q.q } })
+    const back = (c - (cars.length - 1) / 2) * o.pitch - (o.ahead?.[c] ?? 0), list = s.map((x) => { const q = pose(x - back, o.base); return { p: [q.p[0], q.p[1], q.p[2] + (o.raise ?? 0)] as V3, q: q.q } })
     for (let i = 1; i < n; i++) if (qdot(list[i].q, list[i - 1].q) < 0) list[i].q = list[i].q.map((v) => -v) as Quat
     return list
   })

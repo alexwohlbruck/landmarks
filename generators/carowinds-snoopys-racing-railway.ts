@@ -44,14 +44,26 @@
  * rail 0.7 m up; that puts the platform 3.1 m up, which suits the 6 m flights
  * of stairs OSM maps); columns, at the twin's places, moved clear of the stairs;
  * the walls and roof of the first shed, from photos.
- * Left out: trains, tyres and motors, fences, nets, planting, set pieces, and
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the train of seven cars, one
+ * bench for two each, runs the measured track, empty. The tyres are drawn as two
+ * even pushes, out of the station and in the long shed; between them and to the
+ * brakes the speed is the energy check's. Frame 0 stands in the station. The
+ * train is the twin's, since no open photo shows this one: the engine, the
+ * plank wagons with arched backs and the engineer on a barrel at the end are from
+ * "Snoopy's Racing Railway Train" and "Station" (Bigtime Boy, 2024, CC BY-SA 4.0)
+ * and Jeremy Thompson's five; seven cars are counted there. Their length is
+ * estimated from the riders.
+ *
+ * Left out: tyres and motors, fences, nets, planting, set pieces, and
  * the name sign, since no open photo shows the one at Carowinds.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import type { TrackFrame } from './coaster-kit'
 import { add, clearOf, dot, mul, openWalls, poly, slab, tube, unit, type P2 } from './heidepark-krake'
-import { broadTrack, measured, report, toPark } from './carowinds-fury-325'
+import { train, type CarParts } from './coaster-train'
+import { broadTrack, cutout, measured, report, toPark } from './carowinds-fury-325'
 import { on, rail } from './carowinds-vortex'
 
 /** The catalog's anchor in the lidar's frame; the 2024 flight lies 0.55 m south of OSM. */
@@ -236,6 +248,53 @@ function station(P: Parts, fine: boolean) {
   stairs(P, M(350.4, -123.1, base), M(346.4, -119.75, up), 1.5, fine); box(P.concrete, 343.5, 347, -120.5, -119, DECK - 0.35, DECK)
 }
 
+const IRON = finish('railway-iron', 0x4b423b), PLANK = finish('railway-plank', 0xa9683f), BLUE = finish('railway-blue', 0x4d86c4)
+/** From one wagon to the next, and how far the engine's middle stands ahead of its bench. */
+const PITCH = 1.1, AHEAD = 0.5
+/** A wagon, or the engine with its bench at x = -AHEAD, or the last wagon with the engineer. x forward, y left, z up from the rails. */
+function wagon(kind?: 'engine' | 'last'): CarParts {
+  const iron = new Part(), plank = new Part(), blue = new Part(), white = new Part(), red = new Part(), lamp = new Part(), o = kind === 'engine' ? -AHEAD : 0
+  const prism = (p: Part, q: P2[], x0: number, x1: number) => cutout(p, q, (u, v, w) => [o + w, u, v], x1, x0)
+  const strip = (x0: number, x1: number, z: number) => { for (const s of [1, -1]) poly(iron, [[o + x0, s * 0.508, z - 0.012], [o + x1, s * 0.508, z - 0.012], [o + x1, s * 0.508, z + 0.012], [o + x0, s * 0.508, z + 0.012]], [0, s, 0]) }
+  // The arched back in its iron edge, the wings beside the bench and the dash with its sides.
+  prism(iron, [[-0.52, 0.94], [0.52, 0.94], [0.52, 1.02], [0.36, 1.06], [0.2, 1.17], [-0.2, 1.17], [-0.36, 1.06], [-0.52, 1.02]], -0.5, -0.42)
+  slab(plank, [o - 0.46, 0, 0.65], [0.03, 0, 0], [0, 0.5, 0], [0, 0, 0.3], 'dDbB')
+  for (const z of [0.55, 0.75]) poly(iron, [[o - 0.498, 0.5, z - 0.012], [o - 0.498, -0.5, z - 0.012], [o - 0.498, -0.5, z + 0.012], [o - 0.498, 0.5, z + 0.012]], [-1, 0, 0])
+  for (const s of [1, -1]) {
+    slab(plank, [o - 0.3, s * 0.47, 0.65], [0.19, 0, 0], [0, 0.03, 0], [0, 0, 0.3], 'd'); slab(iron, [o - 0.09, s * 0.47, 0.67], [0.025, 0, 0], [0, 0.045, 0], [0, 0, 0.32], 'd')
+    if (kind !== 'engine') slab(plank, [0.34, s * 0.47, 0.6], [0.14, 0, 0], [0, 0.03, 0], [0, 0, 0.25], 'dA')
+  }
+  strip(-0.48, -0.12, 0.55); strip(-0.48, -0.12, 0.75)
+  if (kind !== 'engine') { slab(plank, [0.46, 0, 0.6], [0.03, 0, 0], [0, 0.5, 0], [0, 0, 0.25], 'd'); slab(iron, [0.46, 0, 0.86], [0.04, 0, 0], [0, 0.52, 0], [0, 0, 0.02], 'd'); strip(0.2, 0.48, 0.61) }
+  slab(iron, [o - 0.22, 0, 0.45], [0.18, 0, 0], [0, 0.44, 0], [0, 0, 0.09], 'dbBa')
+  slab(iron, [o, 0, 0.28], [0.53, 0, 0], [0, 0.42, 0], [0, 0, 0.07]); slab(iron, [o + 0.05, 0, 0.27], [0.15, 0, 0], [0, 0.54, 0], [0, 0, 0.06])
+  // The spoked wheels are for show, just clear of the rails; the real ones run under them.
+  const wheel = (x: number, r: number) => { for (const s of [1, -1]) { tube(iron, [[x, s * 0.5, r + 0.02], [x, s * 0.56, r + 0.02]], [r, r], r > 0.2 ? 10 : 7, true); for (let k = 0; k < 3; k++) { const a = (k * Math.PI) / 3, c = Math.cos(a) * r * 0.8, d = Math.sin(a) * r * 0.8, e = 0.018; poly(plank, [[x - c - (d / r) * e, s * 0.572, r + 0.02 - d + (c / r) * e], [x + c - (d / r) * e, s * 0.572, r + 0.02 + d + (c / r) * e], [x + c + (d / r) * e, s * 0.572, r + 0.02 + d - (c / r) * e], [x - c + (d / r) * e, s * 0.572, r + 0.02 - d - (c / r) * e]], [0, s, 0]) } } }
+  wheel(o - 0.36, 0.18); if (kind !== 'engine') wheel(0.36, 0.18)
+  slab(iron, [o - 0.36, 0, 0.1], [0.12, 0, 0], [0, 0.44, 0], [0, 0, 0.09], 'D')
+  if (kind === 'engine') {
+    // The box before the bench, the boiler, the chimney, the lamp, the skirt and the buffers.
+    slab(plank, [0.17, 0, 0.72], [0.27, 0, 0], [0, 0.48, 0], [0, 0, 0.4], 'd'); slab(iron, [0.17, 0, 1.13], [0.29, 0, 0], [0, 0.5, 0], [0, 0, 0.025], 'd'); for (const s of [1, -1]) slab(iron, [-0.09, s * 0.48, 0.72], [0.025, 0, 0], [0, 0.03, 0], [0, 0, 0.42], 'd')
+    slab(iron, [0.55, 0, 0.27], [0.65, 0, 0], [0, 0.42, 0], [0, 0, 0.1])
+    tube(iron, [[0.42, 0, 0.7], [1.12, 0, 0.7], [1.2, 0, 0.7]], [0.4, 0.4, 0.34], 12, true); tube(iron, [[1.2, 0, 0.7], [1.25, 0, 0.7]], [0.06, 0.05], 6, true)
+    tube(iron, [[0.86, 0, 1], [0.86, 0, 1.47], [0.86, 0, 1.54], [0.86, 0, 1.73], [0.86, 0, 1.82]], [0.115, 0.115, 0.13, 0.19, 0.16], 9, true)
+    slab(plank, [1.1, 0, 1.2], [0.1, 0, 0], [0, 0.1, 0], [0, 0, 0.13]); slab(iron, [1.1, 0, 1.36], [0.05, 0, 0], [0, 0.05, 0], [0, 0, 0.03], 'd'); tube(lamp, [[1.2, 0, 1.18], [1.23, 0, 1.18]], [0.075, 0.06], 7, true)
+    for (let k = -3; k <= 3; k++) { const a = (k / 7) * 2.2, b = ((k + 0.8) / 7) * 2.2, q = (g: number, r: number, z: number): V3 => [1 + Math.cos(g - 0.12) * r * 0.72, Math.sin(g - 0.12) * r, z]; poly(iron, [q(a, 0.4, 0.32), q(b, 0.4, 0.32), q(b, 0.52, 0.1), q(a, 0.52, 0.1)], [1, Math.sin(a), 0.4], true) }
+    for (const s of [1, -1]) tube(iron, [[1.15, s * 0.36, 0.27], [1.34, s * 0.36, 0.27]], [0.07, 0.07], 6, true)
+    wheel(0.42, 0.34); slab(iron, [0.42, 0, 0.1], [0.12, 0, 0], [0, 0.44, 0], [0, 0, 0.09], 'D')
+  }
+  if (kind === 'last') {
+    // The engineer, a white dog in blue overalls and cap, on his barrel.
+    tube(plank, [[-0.72, 0, 0.3], [-0.72, 0, 0.5], [-0.72, 0, 0.7]], [0.15, 0.19, 0.15], 8, true); slab(iron, [-0.6, 0, 0.28], [0.2, 0, 0], [0, 0.14, 0], [0, 0, 0.03])
+    tube(blue, [[-0.72, 0, 0.7], [-0.7, 0, 0.88], [-0.68, 0, 1.08]], [0.1, 0.12, 0.07], 7)
+    for (const s of [1, -1]) { tube(white, [[-0.7, s * 0.08, 1.02], [-0.62, s * 0.2, 1.08], [-0.48, s * 0.18, 1.12]], [0.035, 0.035, 0.035], 4, true); slab(iron, [-0.74, s * 0.15, 1.24], [0.045, 0, 0], [0, 0.02, 0], [0, 0, 0.09]) }
+    tube(white, [[-0.82, 0, 1.26], [-0.76, 0, 1.26], [-0.6, 0, 1.24], [-0.48, 0, 1.2], [-0.42, 0, 1.2]], [0.06, 0.14, 0.13, 0.09, 0.03], 8, true); tube(iron, [[-0.43, 0, 1.22], [-0.39, 0, 1.22]], [0.035, 0.025], 5, true)
+    tube(red, [[-0.68, 0, 1.07], [-0.68, 0, 1.12]], [0.09, 0.09], 6)
+    tube(blue, [[-0.7, 0, 1.33], [-0.7, 0, 1.5]], [0.13, 0.15], 8, true)
+  }
+  return ([[iron, IRON], [plank, PLANK], [blue, BLUE], [white, WHITE], [red, RED], [lamp, LAMP]] as [Part, Swatch][]).filter(([p]) => p.triangles).map(([part, material]) => ({ part, material }))
+}
+
 if (import.meta.main) {
   const F = measured(ROWS, O, 3), top = F.reduce((b, f, i) => (f.p[2] > F[b].p[2] ? i : b), 0)
   // From the first hill to the second push, then from the second hill to the brakes: tyres drive the train in between.
@@ -247,7 +306,9 @@ if (import.meta.main) {
     for (const [k] of MATS) { const q = P[k].pos; for (let i = 1; i < q.length; i += 3) q[i] = Math.max(0, q[i]) }
     if (!fine) for (const [from, to] of [['timber', 'brown'], ['concrete', 'white'], ['roof', 'grey']] as [keyof Parts, keyof Parts][]) { P[to].pos.push(...P[from].pos); P[to].nrm.push(...P[from].nrm); P[to].uv.push(...P[from].uv); P[from] = new Part() }
     const used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-snoopys-racing-railway${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb("Snoopy's Racing Railway", used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 12, trackLength: 245 })
+    const mid = wagon(), run = fine ? train(F, [wagon('engine'), mid, mid, mid, mid, mid, wagon('last')], { start: 247, lift: 248, crest: 248, brake: 230, creep: 1.5, chain: 1.5, losses: [0.012, 0.001], dwell: 8, drives: [{ from: 248, to: 15, speed: 11.6 }, { from: 133, to: 149, speed: 12.8 }] }, { pitch: PITCH, base: 0.8, off: 0.05, twist: 1.5, ahead: [AHEAD] }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb("Snoopy's Racing Railway", used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 12, trackLength: 245 }, run)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
   }
