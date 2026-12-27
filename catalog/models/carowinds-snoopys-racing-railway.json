@@ -1,6 +1,8 @@
 {
   "id": "carowinds-snoopys-racing-railway",
   "file": "models/carowinds-snoopys-racing-railway.glb",
+  "detail": "models/carowinds-snoopys-racing-railway.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/carowinds-snoopys-racing-railway.ts",
@@ -19,10 +21,90 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "CanElevation Series lidar point clouds, TRCA GTA 2023 (the twin ride)",
+      "url": "https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947",
+      "author": "Natural Resources Canada",
+      "license": "Open Government Licence - Canada"
+    },
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_SC_Northern_D24",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Snoopy's Racing Railway Offside.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Snoopy%27s_Racing_Railway_Offside.jpg",
+      "author": "Bigtime Boy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Snoopy's Racing Railway Plaza.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Snoopy%27s_Racing_Railway_Plaza.jpg",
+      "author": "Bigtime Boy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Snoopy's Racing Railway Station.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Snoopy%27s_Racing_Railway_Station.jpg",
+      "author": "Bigtime Boy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Snoopy's Racing Railway Launch.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Snoopy%27s_Racing_Railway_Launch.jpg",
+      "author": "Bigtime Boy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Snoopy’s Racing Railway 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Snoopy%E2%80%99s_Racing_Railway_01.jpg",
+      "author": "Bigtime Boy",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Canada's Wonderland (Snoopy's Racing Railway)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54748191357/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Canada's Wonderland (Snoopy's Racing Railway)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54748191322/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Canada's Wonderland (Snoopy's Racing Railway)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54749383180/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Canada's Wonderland (Snoopy's Racing Railway)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54749043771/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Canada's Wonderland (Snoopy's Racing Railway)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54749253243/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 4.0"
+    }
+  ]
 }
