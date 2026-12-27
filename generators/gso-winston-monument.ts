@@ -102,10 +102,15 @@ function winston(b: Part, det: boolean) {
     // Trunk, neck, head.
     limb(q, [[0.04, -0.04, 3.44, 0.17, 0.16], [0.05, -0.06, 3.62, 0.175, 0.155], [0.05, -0.07, 3.72, 0.165, 0.14], [0.05, -0.07, 3.93, 0.2, 0.155], [0.05, -0.06, 4.08, 0.215, 0.13], [0.06, -0.07, 4.17, 0.13, 0.09], [0.09, -0.09, 4.24, 0.07, 0.075]], n)
     ellipsoid(q, [0.1, -0.11, 4.33], [0.085, 0.105, 0.12], L + 1, det ? 6 : 4)
-    // The hat: a deep crown spreading into a brim turned down at the back.
-    const N = det ? 14 : 8, hat = (z: number, a: number, c: number, tip = 0): V3[] =>
-      Array.from({ length: N }, (_, i) => { const t = (i * TAU) / N; return [0.1 + a * Math.cos(t), -0.1 + c * Math.sin(t), z - tip * (1 + 0.7 * (Math.sin(t) - Math.cos(t)))] as V3 })
-    solid(q, [hat(4.4, 0.09, 0.1, 0.02), hat(4.4, 0.155, 0.155, 0.035), hat(4.425, 0.156, 0.156, 0.03), hat(4.49, 0.132, 0.135, 0.015), hat(4.545, 0.118, 0.122, 0.004), hat(4.565, 0.085, 0.09)])
+    // He looks to his left, along the pointing arm: a nose and brow give the turn.
+    const F1: V3 = [Math.sin(0.8), -Math.cos(0.8), 0], at = (f: number, l: number, z: number): V3 => [0.1 + f * F1[0] - l * F1[1], -0.11 + f * F1[1] + l * F1[0], z]
+    if (det) ellipsoid(q, at(0.1, 0, 4.325), [0.02, 0.02, 0.032], 6, 4)
+    // The cocked hat: a low crown inside a brim turned up on three sides, the lowest corner at the back.
+    const N = det ? 18 : 9, ring = (r: number, z: number, corner = 0, dip = 0): V3[] => Array.from({ length: N }, (_, i) => {
+      const t = (i * TAU) / N, k = Math.max(0, Math.cos(1.5 * ((t % (TAU / 3)) - TAU / 6))) ** 3, R = r + corner * k
+      return at(R * Math.cos(t), R * Math.sin(t), z - dip * k * (Math.cos(t) < -0.6 ? 1 : 0.1))
+    })
+    solid(q, [ring(0.095, 4.385), ring(0.116, 4.395, 0.025), ring(0.13, 4.495, 0.055, 0.075), ring(0.115, 4.495, 0.045, 0.075), ring(0.1, 4.46), ring(0.09, 4.52), ring(0.05, 4.55)])
     // The coat: skirts hanging behind and to the sides, open in front.
     const K = det ? 10 : 6, arc = (z: number, a: number, c: number, open: number): V3[] => {
       const P = (r: number, i: number): V3 => { const t = -Math.PI / 2 + open + ((TAU - 2 * open) * i) / K; return [0.04 + (a + r) * Math.cos(t), -0.02 + (c + r) * Math.sin(t), z] }
