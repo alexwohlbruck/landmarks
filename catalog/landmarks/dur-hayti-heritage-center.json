@@ -1,0 +1,15 @@
+{
+  "id": "dur-hayti-heritage-center",
+  "name": "Hayti Heritage Center",
+  "model": "dur-hayti-heritage-center",
+  "place": "durham-area",
+  "lng": -78.8979628,
+  "lat": 35.9856806,
+  "bearing": 19.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/727582963"
+  ],
+  "wikidata": "Q7589055"
+}

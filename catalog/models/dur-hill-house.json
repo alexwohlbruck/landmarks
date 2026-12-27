@@ -1,0 +1,110 @@
+{
+  "id": "dur-hill-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "historic",
+    "spanish-colonial-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Kendall and Taylor",
+      "kind": "organization",
+      "role": "architects of the building (1911-12)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000504"
+    }
+  ],
+  "detail": "models/dur-hill-house.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "East front (camera fit)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49160972338/",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "South side (camera fit)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49160975558/",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "South side with the kitchen wing (camera fit)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49160976283/",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the south-east",
+      "url": "https://www.flickr.com/photos/warrenlemay/49160973448/",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the south-east, nearer the side",
+      "url": "https://www.flickr.com/photos/warrenlemay/49160974533/",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Front porch close up",
+      "url": "https://www.flickr.com/photos/ironypoisoning/17769696850/",
+      "author": "ironypoisoning",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "The architects' plan and elevations of 1911, on show in the house",
+      "url": "https://www.flickr.com/photos/ironypoisoning/17957654725/",
+      "author": "ironypoisoning",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "NC OneMap orthophotos, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophotos, Orthoimagery_2020_2023",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2020_2023/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophotos, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "John Sprunt Hill House nomination (National Register)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0004.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "Kendall and Taylor",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000504",
+      "author": "North Carolina Architects & Builders",
+      "license": "Cited for facts"
+    }
+  ],
+  "file": "models/dur-hill-house.glb",
+  "source": "generators/dur-hill-house.ts"
+}

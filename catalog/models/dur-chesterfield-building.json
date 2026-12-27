@@ -1,0 +1,118 @@
+{
+  "id": "dur-chesterfield-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tobacco",
+    "factory",
+    "historic",
+    "modernist",
+    "sign"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "EwingCole",
+      "kind": "organization",
+      "role": "architect of the 2017 renovation",
+      "url": "https://www.ewingcole.com/project/wexford-science-technology-the-chesterfield/"
+    }
+  ],
+  "detail": "models/dur-chesterfield-building.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Corner of West Main and Duke Streets (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Liggett_%26_Myers_Chesterfield_Cigarette_Factory,_Brightleaf,_Durham,_NC_(49139735843).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "The same corner, upright (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Liggett_%26_Myers_Chesterfield_Cigarette_Factory,_Brightleaf,_Durham,_NC_(49140441037).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "North-east corner and the painted trademark (camera fit, traced)",
+      "url": "https://commons.wikimedia.org/wiki/File:Liggett_%26_Myers_Chesterfield_Cigarette_Factory,_Brightleaf,_Durham,_NC_(49139757333).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the south-east (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Liggett_%26_Myers_Chesterfield_Cigarette_Factory,_Brightleaf,_Durham,_NC_(49140487207).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Duke Street front and roof sign (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:STRT092_Chesterfield_Building_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Main entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:Liggett_%26_Myers_Chesterfield_Cigarette_Factory,_Brightleaf,_Durham,_NC_(49140248386).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "South-east corner",
+      "url": "https://commons.wikimedia.org/wiki/File:Liggett_%26_Myers_Chesterfield_Cigarette_Factory,_Brightleaf,_Durham,_NC_(49140486637).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "The roof sign, straight on (camera fit, lettering traced)",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL057_Chesterfield_Building_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Bright Leaf Historic District nomination (National Register, 1999)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0071.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Open Durham: Liggett and Myers New Cigarette Factory",
+      "url": "https://www.opendurham.org/buildings/liggett-and-myers-new-cigarette-factory",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "EwingCole: The Chesterfield",
+      "url": "https://www.ewingcole.com/project/wexford-science-technology-the-chesterfield/",
+      "author": "EwingCole",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-chesterfield-building.glb",
+  "source": "generators/dur-chesterfield-building.ts"
+}

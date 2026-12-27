@@ -1,0 +1,14 @@
+{
+  "id": "dur-chesterfield-building",
+  "name": "Chesterfield Building",
+  "model": "dur-chesterfield-building",
+  "place": "durham-area",
+  "lng": -78.9080309,
+  "lat": 35.9986685,
+  "bearing": 34.38,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/148477541"
+  ]
+}

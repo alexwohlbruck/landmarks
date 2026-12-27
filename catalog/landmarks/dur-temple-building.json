@@ -1,0 +1,14 @@
+{
+  "id": "dur-temple-building",
+  "name": "Temple Building",
+  "model": "dur-temple-building",
+  "place": "durham-area",
+  "lng": -78.902453,
+  "lat": 35.9963052,
+  "bearing": 13,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/30841359"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "dur-bennett-place",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "historic",
+    "civil-war",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/dur-bennett-place.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Rear, square on (camera fit)",
+      "url": "https://www.flickr.com/photos/jamiedfw/2540608214/",
+      "author": "Jim Bowen",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "South end and front (camera fit)",
+      "url": "https://www.flickr.com/photos/24215253@N05/5629500841/",
+      "author": "Darren Wilkinson",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Front door, steps and chimney",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-08-16_Bennett_Place_farmhouse.jpg",
+      "author": "Ildar Sagdejev",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Chimney end and front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-08-16_Bennett_Place_historic_site.jpg",
+      "author": "Ildar Sagdejev",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rear and the chimney end",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Farm_Home_of_Bennett_Place.jpg",
+      "author": "Yeibisawes",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rear and the south end",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Farm_of_Bennett_Place.jpg",
+      "author": "Yeibisawes",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "NC OneMap orthophotos, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophotos, Orthoimagery_2020_2023",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2020_2023/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophotos, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Bennett Place State Historic Site nomination (National Register, 1971)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0002.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Public record, cited for facts"
+    }
+  ],
+  "file": "models/dur-bennett-place.glb",
+  "source": "generators/dur-bennett-place.ts"
+}

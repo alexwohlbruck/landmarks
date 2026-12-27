@@ -1,0 +1,14 @@
+{
+  "id": "dur-watts-warehouse",
+  "name": "Brightleaf Square: Watts Warehouse",
+  "model": "dur-watts-warehouse",
+  "place": "durham-area",
+  "lng": -78.9102793,
+  "lat": 35.999716,
+  "bearing": 37.56,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/30284503"
+  ]
+}

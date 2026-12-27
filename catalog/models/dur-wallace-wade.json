@@ -1,0 +1,100 @@
+{
+  "id": "dur-wallace-wade",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "football",
+    "university",
+    "horseshoe",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Duke's football stadium of 1929 by Horace Trumbauer, a horseshoe dug into a valley on West Campus, with the glass-fronted Blue Devil Tower of 2016 along its west side.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Office of Horace Trumbauer",
+      "kind": "organization",
+      "role": "architects of the stadium (1929)",
+      "url": "https://en.wikipedia.org/wiki/Horace_Trumbauer"
+    },
+    {
+      "name": "The Beck Group",
+      "kind": "organization",
+      "role": "architects of the Blue Devil Tower (2016)",
+      "url": "https://www.beckgroup.com/"
+    }
+  ],
+  "references": [
+    {
+      "title": "NC OneMap statewide orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Wallace Wade Stadium 2018 panoramic.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wallace_Wade_Stadium_2018_panoramic.jpg",
+      "author": "User:B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Duke football vs NC State 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_football_vs_NC_State_2025.jpg",
+      "author": "Jlm87",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2018 Virginia Tech @ Duke opening kickoff.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2018_Virginia_Tech_@_Duke_opening_kickoff.jpg",
+      "author": "User:B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wallace Wade Stadium Blue Devil Tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wallace_Wade_Stadium_Blue_Devil_Tower.jpg",
+      "author": "User:B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wallace Wade Stadium Blue Devil Tower under construction.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wallace_Wade_Stadium_Blue_Devil_Tower_under_construction.jpg",
+      "author": "B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wallace Wade Stadium 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wallace_Wade_Stadium_01.jpg",
+      "author": "Jrcla2",
+      "license": "Public domain"
+    },
+    {
+      "title": "Wallace Wade Stadium, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wallace_Wade_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Duke University Directory of Buildings and Landscapes (2017 draft)",
+      "url": "https://facilities.duke.edu/sites/default/files/Building-Landscape-Directory-Feb-draft-2017-compressed.pdf",
+      "author": "Duke University Facilities Management",
+      "license": "Cited for facts"
+    }
+  ],
+  "file": "models/dur-wallace-wade.glb",
+  "source": "generators/dur-wallace-wade.ts",
+  "detail": "models/dur-wallace-wade.detail.glb",
+  "detailZoom": 16
+}

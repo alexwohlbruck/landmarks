@@ -1,0 +1,105 @@
+{
+  "id": "dur-st-philips-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "episcopal",
+    "historic",
+    "gothic-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Ralph Adams Cram",
+      "kind": "person",
+      "role": "architect of the church (1907)",
+      "url": "https://en.wikipedia.org/wiki/Ralph_Adams_Cram"
+    },
+    {
+      "name": "George Watts Carr",
+      "kind": "person",
+      "role": "architect of the Parish House (1940s)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000415"
+    }
+  ],
+  "detail": "models/dur-st-philips-church.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Tower from the south-west (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philip%E2%80%99s_Episcopal_Church,_Durham,_NC_1.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Tower front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philip%E2%80%99s_Episcopal_Church,_Durham,_NC_2.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Tower from the south-east (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philip%E2%80%99s_Episcopal_Church,_Durham,_NC_3.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Door and lantern",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Philip%E2%80%99s_Episcopal_Church,_Durham,_NC_4.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Nave, Parish House and lawn sign (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:LSt._Philip%E2%80%99s_Episcopal_Church,_Durham,_NC_5.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Downtown Durham Historic District Additional Documentation (National Register, 2012)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1692ad.pdf",
+      "author": "Cynthia de Miranda",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "Open Durham: St. Philip's Episcopal",
+      "url": "https://www.opendurham.org/buildings/st-philips-episcopal",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC Architects & Builders: George Watts Carr, Sr.",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000415",
+      "author": "NC State University Libraries",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-st-philips-church.glb",
+  "source": "generators/dur-st-philips-church.ts"
+}

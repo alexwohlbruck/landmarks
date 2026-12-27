@@ -1,0 +1,14 @@
+{
+  "id": "dur-west-duke",
+  "name": "West Duke Building",
+  "model": "dur-west-duke",
+  "place": "durham-area",
+  "lng": -78.915383,
+  "lat": 36.004975,
+  "bearing": 1.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/625121112"
+  ]
+}
