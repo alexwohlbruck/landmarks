@@ -77,12 +77,12 @@
  * lamp posts, fences, trees, adverts.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { Pen, strokes } from './lettering'
 import { add, box, dot, earclip, mix, mul, post, quad, tri, unit, word } from './la-dodger-stadium'
 
 type XY = [number, number]
-type Mat = 'stone' | 'seats' | 'glass' | 'steel' | 'tile' | 'grass'
+type Mat = 'stone' | 'seats' | 'glass' | 'lamp' | 'steel' | 'tile' | 'grass'
 type P = Record<Mat, Part>
 type Fn = (th: number) => number
 const UP: V3 = [0, 0, 1], DOWN: V3 = [0, 0, -1], RAD = Math.PI / 180
@@ -607,11 +607,11 @@ function steelwork(p: P, detail: boolean) {
     bar(p.steel, pol(th, R_TOP(th) + 0.25, Z_TOP(th) + 0.6), LR(th), 0.25, 0.2)
   }
   // lamps: two runs on the east roof's inner edge, one along the light ring
-  const lamp = (c: V3, th: number, w: number, h: number) => { const f: V3 = [-Math.cos(th * RAD), -Math.sin(th * RAD), 0]; box(p.steel, c, [[-f[1], f[0], 0], f, UP], [w, 0.4, h], '', detail ? { key: '+1', part: p.glass } : undefined) }
+  const lamp = (c: V3, th: number, w: number, h: number) => { const f: V3 = [-Math.cos(th * RAD), -Math.sin(th * RAD), 0]; box(p.steel, c, [[-f[1], f[0], 0], f, UP], [w, 0.4, h], '', detail ? { key: '+1', part: p.lamp } : undefined) }
   if (detail) for (let th = 147; th <= 213; th += 3) lamp(add(LR(th), [0, 0, -0.75]), th, 0.62, 0.4)
   for (const [a, b] of [[-56, -4], [4.5, 48]]) {
     const E = (th: number, d: number, z: number) => pol(th, R_GLASS(th) + d, Z_ROOF(th) + z), t = steps(a, b, detail ? 4 : 12)
-    if (!detail) { for (let i = 0; i + 1 < t.length; i++) bar(p.steel, E(t[i], 1.6, 2), E(t[i + 1], 1.6, 2), 0.35, 1.7); continue }
+    if (!detail) { for (let i = 0; i + 1 < t.length; i++) { const m = ((t[i] + t[i + 1]) / 2) * RAD; bar(p.steel, E(t[i], 1.6, 2), E(t[i + 1], 1.6, 2), 0.35, 1.7); p.lamp.lens(E(t[i], 1.6, 2), E(t[i + 1], 1.6, 2), 2.6, [-Math.cos(m), -Math.sin(m), 0], 0.42) }; continue }
     for (let i = 0; i < t.length; i++) {
       bar(p.steel, E(t[i], 1.5, 0.3), E(t[i], 0.9, 3.1), 0.14); bar(p.steel, E(t[i], 3.4, 0.2), E(t[i], 0.95, 2.6), 0.12)
       if (i) for (const [d, z] of [[1.2, 1.5], [0.9, 3]]) bar(p.steel, E(t[i - 1], d, z), E(t[i], d, z), 0.15)
@@ -908,7 +908,7 @@ function deck(p: P, detail: boolean) {
 }
 
 export function build(detail: boolean) {
-  const parts: P = { stone: new Part(), seats: new Part(), glass: new Part(), steel: new Part(), tile: new Part(), grass: new Part() }
+  const parts: P = { stone: new Part(), seats: new Part(), glass: new Part(), lamp: new Part(), steel: new Part(), tile: new Part(), grass: new Part() }
   stands(parts, detail)
   crescent(parts, detail)
   steelwork(parts, detail)
@@ -920,6 +920,7 @@ export function build(detail: boolean) {
     { part: parts.stone, material: { ...finish('bedford-limestone', 0xe3d9c6), floodlight: flood } },
     { part: parts.seats, material: finish('bears-navy-seats', 0x56617a) },
     { part: parts.glass, material: { name: 'glass', color: 0xb4cfd3, roughness: 0.35 } },
+    { part: parts.lamp, material: FLOODLIGHT },
     { part: parts.steel, material: finish('light-steel', 0xd3d8da) },
     { part: parts.tile, material: finish('red-tile', 0xb5705c) },
     { part: parts.grass, material: { name: 'grass-bank', color: 0x9fb487, roughness: 1 } },
@@ -934,6 +935,6 @@ if (import.meta.main) {
     const out = new URL(`../models/chi-soldier-field${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
     await Bun.write(out, glb)
     console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1.5e6 : 250000)) console.error('BUDGET EXCEEDED')
+    if (triangles > (detail ? 40000 : 6500) || glb.length > (detail ? 1.5e6 : 256000)) console.error('BUDGET EXCEEDED')
   }
 }

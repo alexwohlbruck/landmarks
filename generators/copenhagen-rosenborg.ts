@@ -73,7 +73,7 @@
  */
 import { Part, type MaterialSpec, type V3 } from './mesh'
 import { writeClosed } from './copenhagen-backs'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, materialLimit } from './palette'
 
 // ---------------------------------------------------------------- helpers
 // Shared with copenhagen-city-hall.ts, which imports them.
@@ -211,8 +211,8 @@ export function gable(front: Part, edge: Part, w: Wall, uc: number, prof: XY[], 
 /** Write a model with its budget checked. */
 export function ship(name: string, file: string, parts: { part: Part; material: MaterialSpec }[], extras: Record<string, unknown>, maxTris: number, maxBytes: number) {
   const glb = writeClosed(name, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', ...extras }, file.endsWith('.detail'))
-  const n = parts.reduce((s, { part }) => s + part.triangles, 0)
-  if (n > maxTris || glb.length > maxBytes * 1.024 || parts.length > 6) throw new Error(`${file}: over budget: ${n} triangles, ${glb.length} bytes, ${parts.length} materials`)
+  const n = parts.reduce((s, { part }) => s + part.triangles, 0), used = parts.filter((p) => p.part.triangles).map((p) => p.material.name)
+  if (n > maxTris || glb.length > maxBytes * 1.024 || used.length > materialLimit(used, file.endsWith('.detail'))) throw new Error(`${file}: over budget: ${n} triangles, ${glb.length} bytes, ${parts.length} materials`)
   Bun.write(new URL(`../models/${file}.glb`, import.meta.url).pathname, glb)
   console.log(`${file}: ${n} triangles, ${glb.length} bytes`)
 }

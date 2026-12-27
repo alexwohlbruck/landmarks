@@ -94,10 +94,10 @@
  *   (the map draws it).
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box, cylinder, prism, quad, type XY } from './dc-nationals-park'
 
-const seats = new Part(), stone = new Part(), brick = new Part(), orange = new Part(), glass = new Part(), roof = new Part()
+const seats = new Part(), stone = new Part(), brick = new Part(), orange = new Part(), glass = new Part(), roof = new Part(), lamp = new Part()
 
 const FL = 0 // the field: the map drapes the base on the terrain (see the header)
 
@@ -298,6 +298,7 @@ for (let k = 0; k < uniq.length - 1; k++) {
     quad(roof, [P(a, 0.5, z1), P(b, 0.5, z1), P(b, -5.5, z1), P(a, -5.5, z1)], [0, 0, 1])
     quad(roof, [P(a, 0.5, z0), P(b, 0.5, z0), P(b, -5.5, z0), P(a, -5.5, z0)], [0, 0, -1])
     quad(roof, [P(a, 0.5, z0), P(b, 0.5, z0), P(b, 0.5, z1), P(a, 0.5, z1)], [1, 0, 0])
+    lamp.lens(P(a, 0.5, (z0 + z1) / 2), P(b, 0.5, (z0 + z1) / 2), 2, [1, 0, 0]) // the lamps, toward the field
     quad(roof, [P(a, -5.5, z0), P(b, -5.5, z0), P(b, -5.5, z1), P(a, -5.5, z1)], [-1, 0, 0])
   }
   for (const y of [ys[0], ys[ys.length - 1]]) quad(roof, [[xr(y) + 0.5, y, FL + 64.5], [xr(y) - 5.5, y, FL + 64.5], [xr(y) - 5.5, y, FL + 67.7], [xr(y) + 0.5, y, FL + 67.7]], [0, Math.sign(y), 0])
@@ -344,6 +345,7 @@ const parts = [
   { part: orange, material: { ...finish('dkr-burnt-orange', 0xc6703e), floodlight: (p: V3, n: V3) => (Math.hypot(p[0], p[1] + 2) < 75 ? 0.7 : 0) } },
   { part: glass, material: PALETTE.window },
   { part: roof, material: PALETTE.roof },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

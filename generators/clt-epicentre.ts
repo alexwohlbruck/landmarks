@@ -20,9 +20,9 @@
  * grid, as OSM draws it.
  *
  * Identity, in order: the pale white hotel tower (98 m published) stepping
- * down in wings to its podium beside the light rail; the round sign drum on
- * the roof at the Trade/College corner over the curved, rounded-ended Trade
- * St building; the tan Aloft slab on College and 4th; the low tan podium
+ * down in wings to its podium beside the light rail; the curved lit screen
+ * on the roof at the Trade/College corner over the curved, rounded-ended Trade
+ * St building; the cream and taupe Aloft slab on College and 4th; the low tan podium
  * blocks round an open courtyard crossed by skybridges, with the skybridge
  * over College St to Overstreet Mall.
  *
@@ -36,7 +36,7 @@
  *    under the footprint. Ground rises ~8 m to College St (lidar gnd, linear
  *    fit, used to start facade detail above grade). Measured above base:
  *    Trade St building 21.2 with upper masses 26.0 / 30.1 / 32.3 / 32.6 and
- *    the drum to 33.2; College St building 23.5-24.9; Aloft podium 35.5 and
+ *    the rooftop sign to 33.7; College St building 23.5-24.9; Aloft podium 35.5 and
  *    slab 66.6-67.2; south retail 30.3-32.4. (OSM's heights for these are
  *    ~6 m lower: measured from the College St side.)
  *  - tower: absent from the 2016 lidar (only its podium, ~41 m, and a crane).
@@ -44,14 +44,12 @@
  *    Brevard side, where OSM 30 matches lidar 30.3): podium 34-44, wings 59,
  *    south slab 83, main slab 88, crown 90-93. Published: 22 storeys, 320 ft
  *    (98 m), completed 2018 (Wikipedia, "AC Hotel/Residence Inn Charlotte
- *    City Center"); the model's 93 m roof plus the masts left out make up
- *    the difference.
+ *    City Center"); the masts make up the difference.
  *  - published: EpiCentre opened March 2008, $220M, three acres, Aloft 175
  *    rooms, skybridge to Overstreet Mall (Wikipedia, "Queen City Quarter").
  *  - colour: podium tan precast with dark glass storefronts (Mapillary
- *    1757257301274312, 2022); Aloft pale golden tan banding (same photo);
- *    tower white (Jt12081988's photo, Mapillary 815391562973227); the drum a
- *    dark LED screen ring (Mapillary 808276140107855, 2015) drawn charcoal.
+ *    1757257301274312, 2022); Aloft see below;
+ *    tower white (Jt12081988's photo, Mapillary 815391562973227).
  *
  * Photos (evidence):
  *  - "AC Hotel Charlotte.jpg", Jt12081988, CC BY-SA 4.0,
@@ -68,35 +66,75 @@
  * Look-only: none. No commercial imagery.
  *
  * Estimated: window bays and storey groups (photos, no dimensions), the
- * drum's radius (7.3 m, from OSM's half-ring way/1500646960, closed into a
- * full cylinder as the 2015 photo shows) and its base (25.5 m), the
  * courtyard bridges' deck (OSM min_height 6 / height 12 over the 8.8 m
  * courtyard level), the College St skybridge (13.5-18.5 m).
  *
- * Doubts: no licensed photo shows the Aloft clearly or the 4th St and
- * Brevard faces of the podium; the Aloft's colour rests on one street photo.
- * The tower's top (masts, the frame round its crown) is simplified to the
+ * Doubts: no licensed photo shows the 4th St and Brevard faces of the podium
+ * clearly. The tower's top (the frame round its crown) is simplified to the
  * OSM steps. The tower has its own Wikidata item (Q4630857) and may be
  * wanted as a separate landmark later; it is part of this model because it
  * stands on the EpiCentre podium. Wikidata for the complex: Q114608472.
  *
  * Left out: the courtyard's escalators and canopies, signs and screens'
- * content, the masts, mullions.
+ * content, mullions.
+ *
+ * Reworked December 2026 for its signs, an exception to STYLE.md's "only
+ * famous signs" at the user's request. The complex has been Queen City Quarter
+ * since September 2022 (sold again in November 2026, no newer name found), and
+ * the catalog's name says both. No name sign of its own, old or new, is on any
+ * photo found, so none is drawn. What it is known by is its lit screens; what
+ * they show changes, so they are plain lit panels:
+ *  - the curved screen on the roof at Trade and College. The old model drew a
+ *    dark drum all the way round; the 2016 and 2018 photos show a curved sheet
+ *    with an open back. Drawn as today's LED screen: 6.0 m high, 12.5 m along
+ *    the arc, radius 7.3 m (published by its maker); top 33.7 m (lidar);
+ *  - the two blade screens beside it, 7.4 x 3.8 m (published), at OSM's and the
+ *    aerial's places. OSM's outline has them as fins, which the old model ran
+ *    down to the ground; they hang from about 14.3 m (2016 photo and lidar);
+ *  - the three-sided sign at College and 4th, 7.0 m high, on OSM's plan
+ *    (way/1499786338, now in `replaces`): two lit faces toward 4th Street and
+ *    a plain panel toward College (2022 photo; two of three published as lit).
+ * Left out: the tenants' signs, and the "aloft" letters over the hotel's
+ * College Street end. The hotel is open and still an Aloft, but the only open
+ * photo of them (James Willamor, 2009) carries a "W Hotels" line since
+ * dropped, and no recent photo shows what is there now.
+ *
+ * Corrected with it: the Aloft is a cream slab with a dark taupe end on
+ * College Street that turns the corner, under a thin projecting eave
+ * (Willamor, 2008-2014; lidar 67.4 m), not golden tan; the tower's two masts
+ * (2018 photo), to the published 98 m.
+ *
+ * Further sources:
+ *  - "EpiCenter Charlotte.jpg", Sk5893, 2016, CC BY-SA 4.0,
+ *    https://commons.wikimedia.org/wiki/File:EpiCenter_Charlotte.jpg
+ *  - "Aloft Hotel and Epicenter", James Willamor, 2008, CC BY-SA 2.0,
+ *    https://www.flickr.com/photos/bz3rk/3036532852/
+ *  - "Charlotte - Aloft Hotel", James Willamor, 2009, CC BY-SA 2.0,
+ *    https://www.flickr.com/photos/bz3rk/4130682667/
+ *  - "EipCenter and Aloft Hotel, Charlotte, NC", James Willamor, 2014,
+ *    CC BY-SA 2.0, https://www.flickr.com/photos/bz3rk/13107441285/
+ *  - NC OneMap orthoimagery, latest (NC OneMap terms: free and unrestricted
+ *    use), https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer
+ *  - screen sizes: https://snadisplays.com/projects/queen-city-quarter/ (its
+ *    photos have no open licence: looked at only)
+ *  - architects: https://claycorp.com/project/epicentre (DMR Architecture) and
+ *    http://www.lpbatlanta.com/architecture/ac-hotel-residence-inn/
  */
 import { Part, type V3 } from './mesh'
+import { box, flat } from './venue-kit'
 import { PALETTE, finish } from './palette'
-import { block, cap, lathe, panel, save, walls, type XY } from './chi-aon-center'
+import { block, cap, panel, save, walls, type XY } from './chi-aon-center'
 
 const EPI = finish('epi-precast', 0xdccbb0)
 const AC = finish('ac-white', 0xe9e9e4)
-const ALOFT = finish('aloft-tan', 0xdcc596)
-const SCREEN = finish('epi-screen', 0x4a4f57)
+const TAUPE = finish('aloft-taupe', 0x857a72)
+const SCREEN = finish('neon-epi-screen', 0x3f7fc4)
 const ROOF = finish('epi-roof', 0xb9bec2)
 
-type Kind = 'epi' | 'aloft' | 'ac' | 'bridge'
+type Kind = 'epi' | 'aloft' | 'taupe' | 'ac' | 'bridge'
 /** OSM outline or part, model frame (bearing 48), z0..z1 above the base. */
 const PARTS: [string, number, number, Kind, XY[]][] = [
-  ['way/676164657', 0, 21.2, 'epi', [[-4.0,20.9],[-1.8,20.8],[0.3,21.1],[2.3,21.6],[3.8,22.1],[5.6,23.0],[7.1,23.8],[8.6,25.1],[10.2,26.7],[11.4,28.3],[12.7,30.6],[13.4,32.6],[13.8,33.9],[14.2,35.9],[14.2,37.5],[14.1,39.7],[13.5,42.6],[10.3,41.6],[9.9,42.9],[9.3,44.1],[8.3,45.7],[7.1,47.0],[5.7,48.2],[4.1,49.3],[1.5,50.6],[-9.6,53.8],[-15.4,53.8],[-46.7,53.5],[-46.8,57.6],[-47.8,57.6],[-47.7,53.5],[-47.7,51.8],[-49.7,51.7],[-51.5,51.3],[-53.1,50.8],[-54.7,50.0],[-56.6,50.0],[-58.0,49.8],[-59.0,49.3],[-60.1,48.6],[-60.8,47.3],[-61.1,46.0],[-61.1,38.5],[-65.5,38.5],[-65.5,37.2],[-61.1,37.3],[-61.2,23.1],[-37.6,23.6],[-35.7,23.6],[-34.4,23.6],[-30.5,23.7],[-11.4,18.7],[-9.6,18.3],[-8.4,18.0],[-7.2,17.7],[-5.9,21.3]]],
+  ['way/676164657', 0, 21.2, 'epi', [[-4.0,20.9],[-1.8,20.8],[0.3,21.1],[2.3,21.6],[3.8,22.1],[5.6,23.0],[7.1,23.8],[8.6,25.1],[10.2,26.7],[11.4,28.3],[12.7,30.6],[13.4,32.6],[13.8,33.9],[14.2,35.9],[14.2,37.5],[14.1,39.7],[13.5,42.6],[10.3,41.6],[9.9,42.9],[9.3,44.1],[8.3,45.7],[7.1,47.0],[5.7,48.2],[4.1,49.3],[1.5,50.6],[-9.6,53.8],[-15.4,53.8],[-46.7,53.5],[-47.7,53.5],[-47.7,51.8],[-49.7,51.7],[-51.5,51.3],[-53.1,50.8],[-54.7,50.0],[-56.6,50.0],[-58.0,49.8],[-59.0,49.3],[-60.1,48.6],[-60.8,47.3],[-61.1,46.0],[-61.1,38.5],[-61.1,37.3],[-61.2,23.1],[-37.6,23.6],[-35.7,23.6],[-34.4,23.6],[-30.5,23.7],[-11.4,18.7],[-9.6,18.3],[-8.4,18.0],[-7.2,17.7],[-5.9,21.3]]],
   ['way/985619872', 20, 26.0, 'epi', [[-47.7,27.6],[-35.5,27.6],[-6.8,27.8],[-1.6,28.1],[-0.1,28.4],[1.3,28.8],[3.5,30.1],[5.3,32.0],[6.7,34.4],[7.3,37.1],[7.3,38.0],[7.2,39.2],[6.8,41.0],[6.1,42.6],[5.1,43.9],[4.2,44.9],[2.5,46.1],[1.2,46.8],[0.2,47.2],[0.8,48.8],[1.5,50.6],[-9.6,53.8],[-15.4,53.8],[-46.7,53.5],[-47.7,53.5],[-47.7,51.8],[-47.7,48.9],[-47.7,45.8],[-49.2,45.7],[-50.8,45.2],[-52.0,44.5],[-53.1,43.6],[-54.2,42.3],[-54.8,40.9],[-55.2,39.4],[-55.2,38.1],[-55.1,37.0],[-54.7,35.7],[-54.2,34.7],[-53.4,33.6],[-52.0,32.4],[-50.6,31.7],[-49.1,31.3],[-47.6,31.2]]],
   ['way/1500646970', 25, 32.6, 'epi', [[-38.8,38.1],[-38.7,28.7],[-20.4,29.1],[-20.5,38.5]]],
   ['way/1500646969', 25, 30.1, 'epi', [[-16.0,39.7],[-15.9,30.3],[-2.1,30.6],[-2.2,39.9]]],
@@ -109,7 +147,7 @@ const PARTS: [string, number, number, Kind, XY[]][] = [
   ['way/1500646954', 14.3, 20.3, 'bridge', [[-34.4,17.1],[-34.4,23.6],[-37.6,23.6],[-37.7,16.9]]],
   ['way/1500646957', 14.3, 20.3, 'bridge', [[-11.3,12.7],[-10.1,12.2],[-8.4,18.0],[-9.6,18.3],[-11.4,18.7],[-12.9,13.3]]],
   ['way/676164662', 0, 35.5, 'epi', [[-21.2,-18.4],[-23.1,-17.9],[-27.2,-18.7],[-28.7,-19.8],[-46.9,-23.2],[-49.2,-23.2],[-51.0,-23.2],[-53.8,-23.2],[-55.5,-23.2],[-56.4,-23.2],[-64.4,-23.2],[-64.4,-24.4],[-64.4,-48.3],[-63.9,-48.3],[-61.6,-48.3],[-11.5,-48.1],[-11.5,-35.0],[-11.4,-20.9],[-11.4,-16.6]]],
-  ['way/1499786340', 35, 67.2, 'aloft', [[-64.4,-48.3],[-63.9,-48.3],[-61.6,-48.3],[-61.6,-27.1],[-55.8,-27.1],[-55.8,-28.5],[-52.9,-28.5],[-52.9,-24.3],[-55.6,-24.3],[-64.4,-24.4]]],
+  ['way/1499786340', 35, 67.2, 'taupe', [[-64.4,-48.3],[-63.9,-48.3],[-61.6,-48.3],[-61.6,-27.1],[-55.8,-27.1],[-55.8,-28.5],[-52.9,-28.5],[-52.9,-24.3],[-55.6,-24.3],[-64.4,-24.4]]],
   ['way/1499786342', 35, 67.2, 'aloft', [[-54.8,-36.3],[-54.9,-41.4],[-44.0,-41.4],[-43.9,-32.9],[-49.3,-32.9],[-52.8,-32.9],[-52.8,-36.3]]],
   ['way/1499786343', 35, 66.6, 'aloft', [[-52.9,-24.3],[-52.9,-28.5],[-55.8,-28.5],[-55.8,-27.1],[-61.6,-27.1],[-61.6,-48.3],[-11.5,-48.1],[-11.5,-35.0],[-14.0,-35.0],[-14.0,-32.8],[-43.9,-32.9],[-44.0,-41.4],[-54.9,-41.4],[-54.8,-36.3],[-52.8,-36.3],[-52.8,-32.9],[-49.3,-32.9],[-49.2,-23.2],[-51.0,-23.2],[-53.8,-23.2],[-55.5,-23.2],[-55.6,-24.3]]],
   ['way/1499786347', 0, 30.3, 'epi', [[19.2,15.0],[18.9,10.4],[18.1,5.5],[17.0,0.8],[15.2,0.8],[15.2,3.4],[8.2,3.4],[8.2,0.8],[8.0,-7.7],[12.1,-7.7],[8.9,-14.6],[-0.9,-14.8],[-2.7,-15.1],[-4.9,-15.4],[-11.4,-16.6],[-11.4,-20.9],[-11.5,-35.0],[-11.5,-48.1],[-6.2,-48.0],[6.4,-47.9],[11.3,-47.9],[53.7,-47.5],[64.0,-47.3],[64.0,-42.4],[63.2,-13.4],[58.1,-13.5],[39.2,-13.7],[38.8,-15.2],[37.6,-14.9],[33.6,-13.8],[33.2,-15.1],[28.6,-13.9],[24.1,-14.1],[23.9,-11.2],[18.7,-9.8],[20.1,-4.6],[19.4,-4.4],[19.2,19.9]]],
@@ -136,8 +174,8 @@ const PARTS: [string, number, number, Kind, XY[]][] = [
 const ground = (x: number) => Math.max(0, Math.min(8.8, 4.2 - 0.063 * x))
 
 function build() {
-  const epi = new Part(), ac = new Part(), aloft = new Part(), win = new Part(), roof = new Part(), screen = new Part()
-  const wallOf = (k: Kind) => (k === 'ac' ? ac : k === 'aloft' ? aloft : epi)
+  const epi = new Part(), ac = new Part(), taupe = new Part(), win = new Part(), roof = new Part(), screen = new Part()
+  const wallOf = (k: Kind) => (k === 'ac' || k === 'aloft' ? ac : k === 'taupe' ? taupe : epi)
 
   for (const [, z0, z1, kind, P] of PARTS) {
     const w = wallOf(kind)
@@ -171,15 +209,71 @@ function build() {
     }
   }
 
-  // The drum sign at the Trade/College corner: a dark screen cylinder on the roof.
-  lathe(screen, -47.6, 38.5, [[7.3, 25.5], [7.3, 33.2]] as XY[], 16)
-  lathe(roof, -47.6, 38.5, [[7.3, 33.2], [0, 33.2]] as XY[], 16)
-  lathe(epi, -47.6, 38.5, [[5.0, 25.0], [5.0, 25.6], [7.3, 25.6]] as XY[], 16)
+  // The Aloft's taupe end turns the corner onto 4th Street, over a taupe
+  // storey round the podium, and carries a thin eave over College Street.
+  panel(taupe, [-61.6, -48.3], [-11.5, -48.1], 0, 6.4, 35.5, 66.2, 0.02)
+  panel(taupe, [-64.4, -48.3], [-11.5, -48.1], 0, 52.9, 31.6, 35.5, 0.06)
+  panel(taupe, [-64.4, -23.2], [-64.4, -48.3], 0, 25.1, 31.6, 35.5, 0.06)
+  box(ac, -66.2, -62.6, -49.6, -22.6, 67.2, 67.6, 'SENWTB')
+
+  // The tower's masts, on the ends of its crown wall.
+  for (const [x, y] of [[52.6, 35.0], [31.5, 40.6]]) {
+    const r = 0.3
+    for (let i = 0; i < 4; i++) {
+      const t = (k: number) => [x + r * Math.cos(k * Math.PI / 2), y + r * Math.sin(k * Math.PI / 2), 92.9] as V3
+      ac.tri(t(i), t(i + 1), [x, y, 98])
+    }
+  }
+
+  // The curved screen over the Trade and College corner: a sheet on struts,
+  // lit in front, its plain back to the roof.
+  {
+    const cx = -47.6, cy = 38.5, R = 7.3, D = 0.7, z0 = 27.7, z1 = 33.7, half = 12.5 / R / 2, n = 10
+    const at = (i: number, r: number, z: number): V3 => {
+      const t = Math.PI * 0.75 - half + 2 * half * i / n
+      return [cx + r * Math.cos(t), cy + r * Math.sin(t), z]
+    }
+    const dir = (i: number, k: number): V3 => { const p = at(i, 1, 0); return [(p[0] - cx) * k, (p[1] - cy) * k, 0] }
+    for (let i = 0; i < n; i++) {
+      flat(screen, at(i, R, z0), at(i + 1, R, z0), at(i + 1, R, z1), at(i, R, z1), dir(i + 0.5, 1))
+      flat(taupe, at(i, R - D, z0), at(i + 1, R - D, z0), at(i + 1, R - D, z1), at(i, R - D, z1), dir(i + 0.5, -1))
+      flat(taupe, at(i, R - D, z1), at(i + 1, R - D, z1), at(i + 1, R, z1), at(i, R, z1), [0, 0, 1])
+      flat(taupe, at(i, R - D, z0), at(i + 1, R - D, z0), at(i + 1, R, z0), at(i, R, z0), [0, 0, -1])
+    }
+    for (const [i, k] of [[0, 1], [n, -1]]) {
+      const p = at(i, R, 0), q = at(i + k, R, 0)
+      flat(taupe, at(i, R - D, z0), at(i, R, z0), at(i, R, z1), at(i, R - D, z1), [p[0] - q[0], p[1] - q[1], 0])
+    }
+    for (let i = 0; i <= n; i += 2.5) {
+      const [x, y] = at(i, R - D / 2, 0)
+      box(taupe, x - 0.15, x + 0.15, y - 0.15, y + 0.15, 25.9, z0, 'SENW')
+    }
+  }
+
+  // The blade screens beside it, lit on both faces, square to their walls.
+  const blade = (x0: number, x1: number, y0: number, y1: number) => {
+    const z0 = 14.3, z1 = 21.7, g = 0.2, alongX = x1 - x0 > y1 - y0
+    box(taupe, x0, x1, y0, y1, z0, z1, 'SENWTB')
+    for (const k of [0, 1]) {
+      if (alongX) { const y = k ? y1 + 0.05 : y0 - 0.05; flat(screen, [x0 + g, y, z0 + g], [x1 - g, y, z0 + g], [x1 - g, y, z1 - g], [x0 + g, y, z1 - g], [0, k ? 1 : -1, 0]) }
+      else { const x = k ? x1 + 0.05 : x0 - 0.05; flat(screen, [x, y0 + g, z0 + g], [x, y1 - g, z0 + g], [x, y1 - g, z1 - g], [x, y0 + g, z1 - g], [k ? 1 : -1, 0, 0]) }
+    }
+  }
+  blade(-47.6, -46.9, 53.7, 57.6)
+  blade(-65.2, -61.2, 37.6, 38.3)
+
+  // The three-sided sign at College and 4th.
+  {
+    const T: XY[] = [[-63.9, -48.2], [-65.4, -50.1], [-61.9, -52.0], [-61.7, -48.2]], z0 = 14.5, z1 = 21.5 // OSM way/1499786338
+    walls(taupe, T, z0, z1)
+    cap(taupe, T, z1); cap(taupe, T, z0, false)
+    for (const i of [1, 2]) panel(screen, T[i], T[i + 1], 0.2, 3.7, z0 + 0.2, z1 - 0.2, 0.06)
+  }
 
   return [
     { part: epi, material: EPI },
     { part: ac, material: AC },
-    { part: aloft, material: ALOFT },
+    { part: taupe, material: TAUPE },
     { part: win, material: PALETTE.window },
     { part: roof, material: ROOF },
     { part: screen, material: SCREEN },

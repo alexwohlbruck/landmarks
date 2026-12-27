@@ -34,14 +34,14 @@
  * Left out: the track and field, the bull statue (no photo), the tents.
  */
 import { Part } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { block, endWall, mast, panel, quad, railing, rake, subdivide, wall, writeLod, type Pair, type XY } from './clt-stadium-kit'
 
 const Y0 = -75.5, Y1 = 29.3, YC = (Y0 + Y1) / 2
 const sym = (d: number) => [YC - d, YC + d] as const // distances from the axis
 
 async function build(D: boolean) {
-  const conc = new Part(), stone = new Part(), bench = new Part(), roof = new Part(), win = new Part(), steel = new Part()
+  const conc = new Part(), stone = new Part(), bench = new Part(), roof = new Part(), win = new Part(), lamp = new Part(), steel = new Part()
   const tier = (xf: number, xb: number): Pair[] => subdivide([{ f: [xf, Y0], b: [xb, Y0] }, { f: [xf, Y1], b: [xb, Y1] }], 11.6)
   const lower = tier(-43.1, -50.6), upper = tier(-53, -61.2), inner = (P: Pair[]) => (i: number) => i > 0 && i < P.length - 1
   // lower tier
@@ -105,9 +105,9 @@ async function build(D: boolean) {
     railing(steel, [[-43.2, Y0], [-43.2, Y1]], () => 3.4, 3.5)
     railing(steel, [[-50.7, Y0], [-50.7, Y1]], () => 8.8, 3.5)
   }
-  for (const [x, y] of [[-44.8, 34], [-44.8, -78]] as XY[]) mast(roof, win, [x, y], [10, YC], 0, 28.4, D)
-  for (const [x, y] of [[61.3, -55.6], [60.9, 7.9]] as XY[]) mast(roof, win, [x, y], [0, y], 0, 28.4, D)
-  mast(roof, win, [-67.3, -32.6], [0, -32.6], 0, 30.5, D, 6.6)
+  for (const [x, y] of [[-44.8, 34], [-44.8, -78]] as XY[]) mast(roof, lamp, [x, y], [10, YC], 0, 28.4, D)
+  for (const [x, y] of [[61.3, -55.6], [60.9, 7.9]] as XY[]) mast(roof, lamp, [x, y], [0, y], 0, 28.4, D)
+  mast(roof, lamp, [-67.3, -32.6], [0, -32.6], 0, 30.5, D, 6.6)
 
   await writeLod('clt-irwin-belk-stadium', 'Irwin Belk Stadium', [
     { part: conc, material: finish('belk-concrete', 0xe9e4da) },
@@ -115,6 +115,7 @@ async function build(D: boolean) {
     { part: bench, material: finish('belk-bench', 0xcfd2d2) },
     { part: roof, material: PALETTE.roof },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
     { part: steel, material: finish('belk-steel', 0x59616a) },
   ], { bearing: 331.3, osm: 'way/1273967314', height: 33.7 }, D, 3.2)
 }

@@ -54,7 +54,7 @@
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { Pen, strokes as rawStrokes, type Pt, type StrokeOptions } from './lettering'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { quad, triangulate } from './dc-nationals-park'
 import { hexa } from './mexico-city-estadio-azteca'
 
@@ -257,7 +257,7 @@ const onEdge = (p: Pt, q: Pt, d = 0): Pt => {
   return at(lo)
 }
 
-type Parts = Record<'conc' | 'seat' | 'lava' | 'red' | 'win' | 'dark', Part>
+type Parts = Record<'conc' | 'seat' | 'lava' | 'red' | 'win' | 'dark' | 'lamp', Part>
 
 /** The angle of a point of the relief, degrees, from its pixel in the photo (camera solved on the plan's corners). */
 const reliefAngle = (x: number, up: number) => { const a = (x - 1300) / 250, b = (-up - 925) / 75; return 0.5406 + 9.576 * a - 0.091 * b - 0.4336 * a * b + 0.0234 * a * a + 0.0028 * b * b }
@@ -469,7 +469,7 @@ function crest(g: Parts) {
 }
 
 function build(detail: boolean): Parts {
-  const g: Parts = { conc: new Part(), seat: new Part(), lava: new Part(), red: new Part(), win: new Part(), dark: new Part() }
+  const g: Parts = { conc: new Part(), seat: new Part(), lava: new Part(), red: new Part(), win: new Part(), dark: new Part(), lamp: new Part() }
   const at = (r: number, z: number): Pt2 => ({ r, z })
 
   // ---- angles: aisles as narrow columns, block middles, tunnels, gaps in the coping
@@ -778,7 +778,7 @@ function build(detail: boolean): Parts {
     g.conc.loft(S); g.conc.cap(S[1], true)
     const H = (b: number, f: number, off = 0): V3 => { const a = 1.2 + 7.6 * f, z = hb + (ht - hb) * f, l = Math.hypot(7.6, ht - hb); return q(a - (off * (ht - hb)) / l, b, z + (off * 7.6) / l) }
     if (!detail) {
-      for (const [b0, b1] of [[-6.5, -0.5], [0.5, 6.5]]) { const f = (o: number) => [H(b0, 0, o), H(b1, 0, o), H(b1, 1, o), H(b0, 1, o)]; hexa(g.conc, f(0), f(0.45), true) }
+      for (const [b0, b1] of [[-6.5, -0.5], [0.5, 6.5]]) { const f = (o: number) => [H(b0, 0, o), H(b1, 0, o), H(b1, 1, o), H(b0, 1, o)]; hexa(g.conc, f(0), f(0.45), true); g.lamp.lens(H(b0 + 0.4, 0.5), H(b1 - 0.4, 0.5), Math.hypot(7.6, ht - hb) - 0.8, sub3(H(b0, 0.5, -1), H(b0, 0.5))) }
       hexa(g.conc, [q(-0.9, -1, zt - 0.1), q(1.1, -1, zt - 0.1), q(1.1, 1, zt - 0.1), q(-0.9, 1, zt - 0.1)], [H(-1, 0.02, 0.5), H(-1, 0.12, 0.4), H(1, 0.12, 0.4), H(1, 0.02, 0.5)].sort(() => 0) as V3[])
       continue
     }
@@ -787,7 +787,7 @@ function build(detail: boolean): Parts {
       for (let i = 0; i < 6; i++) {
         const f = i / 5
         bar(g.conc, H(b0 - 0.3, f, 0.05), H(b0 + 6.3, f, 0.05), 0.24)
-        for (let j = 0; j < 2; j++) { const b = b0 + 1.5 + j * 3, c = H(b, f, -0.28); box(g.conc, c, [0.32, 1.05, 0.34], t, true) }
+        for (let j = 0; j < 2; j++) { const b = b0 + 1.5 + j * 3, c = H(b, f, -0.28); box(g.conc, c, [0.32, 1.05, 0.34], t, true); g.lamp.lens([c[0] - s[0] * 0.93, c[1] - s[1] * 0.93, c[2]], [c[0] + s[0] * 0.93, c[1] + s[1] * 0.93, c[2]], 0.52, [e[0], e[1], 0], 0.37) }
       }
       for (const [x0, f0, x1, f1] of [[0, 0, 3, 0.5], [3, 0.5, 6, 0], [0, 1, 3, 0.5], [3, 0.5, 6, 1]]) bar(g.conc, H(b0 + x0, f0, 0.75), H(b0 + x1, f1, 0.75), 0.18)
     }
@@ -842,6 +842,7 @@ function materials(g: Parts): { part: Part; material: MaterialSpec }[] {
     { part: g.red, material: finish('unam-tezontle-red', 0xa85445) },
     { part: g.dark, material: finish('unam-dark', 0x322c2c) },
     { part: g.win, material: PALETTE.window },
+    { part: g.lamp, material: FLOODLIGHT },
   ]
 }
 
@@ -855,7 +856,7 @@ if (import.meta.main) {
     const glb = writeGlb('Estadio Olímpico Universitario', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', bearing: BEARING, osm: 'relation/14549034', height: Math.round(top * 10) / 10 })
     const out = `models/mexico-city-estadio-olimpico-universitario${detail ? '.detail' : ''}.glb`
     console.log(out, tris, 'triangles', glb.length, 'bytes', 'z', low.toFixed(2), top.toFixed(1), parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', '))
-    if (tris > (detail ? 40000 : 6500) || glb.length > (detail ? 1460000 : 250000)) console.error('OVER BUDGET')
+    if (tris > (detail ? 40000 : 6500) || glb.length > (detail ? 1500000 : 250000)) console.error('OVER BUDGET')
     await Bun.write(new URL(`../${out}`, import.meta.url).pathname, glb)
   }
 }

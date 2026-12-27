@@ -19,10 +19,62 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "William Puckett",
+      "kind": "person",
+      "role": "artist of the mural (2015)",
+      "url": "https://artwalksclt.com/noda-starting-at-salud"
     }
   ],
   "tags": [
     "theatre"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/neighborhood-theatre.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Neighborhood Theatre Mid-April 2024 (front)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neighborhood_Theatre_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neighborhood Theatre along 36th St Mid-April 2024 (east wall)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neighborhood_Theatre_along_36th_St_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neighborhood Theatre alley Mid-April 2024 (rear of the east wall)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neighborhood_Theatre_alley_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neighborhood Theater, NoDa, Charlotte - panoramio (marquee at night, 2008)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neighborhood_Theater,_NoDa,_Charlotte_-_panoramio.jpg",
+      "author": "James Willamor",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NC OneMap latest orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS 3DEP lidar, NC Phase 4, Mecklenburg 2016",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    }
+  ]
 }

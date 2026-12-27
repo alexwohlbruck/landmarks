@@ -86,7 +86,7 @@
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { Pen, strokes } from './lettering'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 
 type XY = [number, number]
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -218,10 +218,10 @@ function word(text: string, gap = 0.36): { pen: Pen; width: number } {
 }
 const LUMEN = word('LUMXN'), FIELD = word('FIELD')
 
-type Parts = { pink: Part; white: Part; roof: Part; seats: Part; yellow: Part; green: Part }
+type Parts = { pink: Part; white: Part; roof: Part; seats: Part; yellow: Part; green: Part; lamp: Part }
 
 export function build(detail: boolean): Parts {
-  const g: Parts = { pink: new Part(), white: new Part(), roof: new Part(), seats: new Part(), yellow: new Part(), green: new Part() }
+  const g: Parts = { pink: new Part(), white: new Part(), roof: new Part(), seats: new Part(), yellow: new Part(), green: new Part(), lamp: new Part() }
   const { pink, white, roof, seats, yellow, green } = g
   const NS: [number, number, number] = detail ? [8, 7, 5] : [6, 4, 4]
 
@@ -643,6 +643,7 @@ export function build(detail: boolean): Parts {
         if (i < 8) for (const o of [5.5, 16.5]) {
           const yl = y + o, zl = zRoof(66, yl) - 6
           box(white, Math.min(s * 65.6, s * 66.6), Math.max(s * 65.6, s * 66.6), yl - 3.4, yl + 3.4, zl, zl + 1.4, true)
+          g.lamp.lens([s * 65.6, yl - 3.1, zl + 0.7], [s * 65.6, yl + 3.1, zl + 0.7], 1, [-s, 0, 0])
           for (const d of [-2.6, 2.6]) bar(white, [s * 66.1, yl + d, zl + 1.3], [s * 66.1, yl + d, zRoof(66, yl + d) - 0.9], 0.12)
         }
       }
@@ -783,6 +784,7 @@ if (import.meta.main) {
       { part: g.seats, material: finish('lumen-seats', 0x525d6b) },
       { part: g.yellow, material: { ...finish('lumen-yellow', 0xe6b84a), floodlight: lit } },
       { part: g.green, material: { ...finish('lumen-green', 0x7fb75a), floodlight: lit } },
+      { part: g.lamp, material: FLOODLIGHT },
     ]
     const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
     if (triangles > (detail ? 40000 : 6500)) throw new Error(`Triangle budget exceeded: ${triangles}`)

@@ -72,11 +72,11 @@
  *   white masts).
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box, cylinder, loftSections, type SectionPt, type XY } from './dc-nationals-park'
 
 const HOME: XY = [3.6, -34.6]
-const seats = new Part(), white = new Part(), stone = new Part(), glass = new Part(), roof = new Part(), board = new Part()
+const seats = new Part(), white = new Part(), stone = new Part(), glass = new Part(), roof = new Part(), board = new Part(), lamp = new Part()
 const S = (r: number, z: number, part: Part | null): SectionPt => ({ r, z, part })
 
 // The grandstand, right-field corner round to left field (lidar):
@@ -160,6 +160,7 @@ for (const p of TOWERS) {
   const f: V3 = [tx / l, ty / l, 0], s: V3 = [f[1], -f[0], 0]
   box(white, [p[0], p[1], 31], [s, f, [0, 0, 1]], [0.8, 0.8, 31])
   box(white, [p[0] + f[0] * 0.6, p[1] + f[1] * 0.6, 65.8], [s, f, [0, 0, 1]], [3.2, 0.9, 4.8], true)
+  lamp.lens([p[0] - s[0] * 2.8, p[1] - s[1] * 2.8, 65.8], [p[0] + s[0] * 2.8, p[1] + s[1] * 2.8, 65.8], 8.8, f, 1.56)
 }
 
 const parts = [
@@ -169,6 +170,7 @@ const parts = [
   { part: glass, material: PALETTE.window },
   { part: roof, material: PALETTE.roof },
   { part: board, material: finish('scoreboard', 0x4a4f57) },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

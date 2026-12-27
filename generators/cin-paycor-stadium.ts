@@ -62,7 +62,7 @@
  *   be seen in any photo), railings, stair flights, plaza lamps, the field.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish, windowVariant } from './palette'
+import { PALETTE, finish, windowVariant, FLOODLIGHT } from './palette'
 import { rayHit, triangulate, type XY } from './dc-nationals-park'
 import { Pen, strokes, type Pt } from './lettering'
 
@@ -139,7 +139,7 @@ const at3 = (S: Station, [s, z]: P2): V3 => { const q = on(S, s); return [q[0], 
 
 // ---------------------------------------------------------------------------
 // Solids.
-type Parts = Record<'seat' | 'white' | 'grey' | 'dark' | 'glass' | 'sign', Part>
+type Parts = Record<'seat' | 'white' | 'grey' | 'dark' | 'glass' | 'sign' | 'lamp', Part>
 const sub3 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 const add3 = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 const crs = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
@@ -338,7 +338,7 @@ const chain = (radius: (a: number) => number) => (a: number) => {
 const R = chain((a) => lin(WALL, a)), HALL = chain(() => 121)
 
 export function build(detail: boolean) {
-  const g: Parts = { seat: new Part(), white: new Part(), grey: new Part(), dark: new Part(), glass: new Part(), sign: new Part() }
+  const g: Parts = { seat: new Part(), white: new Part(), grey: new Part(), dark: new Part(), glass: new Part(), sign: new Part(), lamp: new Part() }
   KINK = detail ? 4 : 8
   const step = 2 // one bay between two aisles
   const flat = (z: number) => () => z
@@ -567,9 +567,10 @@ export function build(detail: boolean) {
           const y = LY[i + 1], b = w3(CF(y) + 1.2, y, zF(y) - 2.4), m = (Y + y) / 2
           beam(g.dark, a, b, 0.6, 0.4, Z, i === 0 ? [1] : i === LY.length - 2 ? [0] : [0, 1])
           block(g.white, w3(CF(m) + 0.75, m, zF(m) - 2.75), [0, 1, 0], uni([-s, 0, -0.55]), uni([-s * 0.55, 0, 1]), [3.1, 0.2, 0.45])
+          g.lamp.lens(w3(CF(m) + 0.75, m - 2.9, zF(m) - 2.75), w3(CF(m) + 0.75, m + 2.9, zF(m) - 2.75), 0.66, [-s, 0, -0.55], 0.26)
         }
       })
-      for (const Y of [-54, -41.6, -21.5, -4, 9.8, 22.7, 35]) { const q = W(s, CB(Y) - 0.8, Y), z = zB(Y); upright(g.white, q, [1, 0], 0.11, 0.11, z - 0.3, z + 6, [4]); block(g.white, [q[0], q[1], z + 6.05], [1, 0, 0], [0, 1, 0], Z, [0.4, 0.4, 0.12]) }
+      for (const Y of [-54, -41.6, -21.5, -4, 9.8, 22.7, 35]) { const q = W(s, CB(Y) - 0.8, Y), z = zB(Y); upright(g.white, q, [1, 0], 0.11, 0.11, z - 0.3, z + 6, [4]); block(g.white, [q[0], q[1], z + 6.05], [1, 0, 0], [0, 1, 0], Z, [0.4, 0.4, 0.12]); g.lamp.lens([q[0] - 0.32, q[1], z + 5.93], [q[0] + 0.32, q[1], z + 5.93], 0.64, [0, 0, -1]) }
       // "Paycor STADIUM" on the ring beam, reading along +Y from outside
       const onRing = (z0: number) => (u: number, v: number, w: number): V3 => { const X = RING(u) + 0.55 + w; return w3(X, u, z0 + v) }
       wordmark(1, g.dark, onRing(53.7), -19.3, -0.4, 2.7, 0.5, 0.35)
@@ -765,6 +766,7 @@ export const materials = (g: Parts) => [
   { part: g.dark, material: finish('paycor-dark', 0x4e5559) },
   { part: g.glass, material: windowVariant(2, 0x5f807c) },
   { part: g.sign, material: finish('neon-paycor-orange', 0xe8743b) },
+  { part: g.lamp, material: FLOODLIGHT },
 ]
 
 if (import.meta.main) {
