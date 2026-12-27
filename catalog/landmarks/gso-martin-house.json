@@ -1,0 +1,15 @@
+{
+  "id": "gso-martin-house",
+  "name": "Harden Thomas Martin House",
+  "model": "gso-martin-house",
+  "place": "greensboro-area",
+  "lng": -79.802187,
+  "lat": 36.074533,
+  "bearing": 92.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/677335513"
+  ],
+  "wikidata": "Q19986968"
+}

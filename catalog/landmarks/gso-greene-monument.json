@@ -1,0 +1,12 @@
+{
+  "id": "gso-greene-monument",
+  "name": "Nathanael Greene Monument",
+  "model": "gso-greene-monument",
+  "lng": -79.8444687,
+  "lat": 36.1322247,
+  "bearing": 81,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "place": "greensboro-area"
+}

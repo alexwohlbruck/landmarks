@@ -1,0 +1,14 @@
+{
+  "id": "gso-cascade-saloon",
+  "name": "Cascade Saloon (Christman Building)",
+  "model": "gso-cascade-saloon",
+  "place": "greensboro-area",
+  "lng": -79.7909613,
+  "lat": 36.0674645,
+  "bearing": 341.7,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/207908106"
+  ]
+}

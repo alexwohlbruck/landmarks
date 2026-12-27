@@ -1,0 +1,15 @@
+{
+  "id": "gso-buffalo-church",
+  "name": "Buffalo Presbyterian Church",
+  "model": "gso-buffalo-church",
+  "place": "greensboro-area",
+  "lng": -79.779847,
+  "lat": 36.1094,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/889418191",
+    "way/889418192"
+  ]
+}
