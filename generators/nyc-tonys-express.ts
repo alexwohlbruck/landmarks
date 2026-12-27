@@ -111,7 +111,7 @@ const place = (F: Hang[], c: number) => { const i = Math.floor(c), k = KEYS[i], 
 /** A frame turned level, its left flat. */
 const level = (f: Hang): Hang => { const l = unit([f.left[0], f.left[1], 0]); return { ...f, left: l, up: unit(cross(f.t, l)) } }
 
-interface Parts { green: Part; teal: Part; blue: Part; roof: Part; white: Part; gold: Part; maroon: Part }
+interface Parts { green: Part; teal: Part; blue: Part; roof: Part; white: Part; gold: Part; maroon: Part; footing: Part }
 const rod = (p: Part, a: V3, b: V3, r: number, n: number, cap: boolean | 'both' = false) => tube(p, [a, b], [r, r], n, cap)
 
 /** Two rails over one round spine, a plate down to it from each rail, and the bulbs along both sides. */
@@ -172,7 +172,7 @@ function supports(P: Parts, F: Hang[], fine: boolean) {
     for (let i = 0; i + 1 < pts.length; i++) for (let k = 0; k <= 12; k++) if (inHouse(add(pts[i], mul(sub(pts[i + 1], pts[i]), k / 12)))) return false
     return free0(pts, r, own, skip)
   }
-  const block = (q: V3) => { if (fine) slab(P.roof, [q[0], q[1], 0.4], [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.4], 'd') }
+  const block = (q: V3) => { if (fine) slab(P.footing, [q[0], q[1], 0.4], [0.5, 0, 0], [0, 0.5, 0], [0, 0, 0.4], 'd') }
   const leg = (i: number, foot: P2) => {
     const tall = F[i].p[2] > 6.5, r = tall ? 0.27 : 0.2, pts = reach(free, F, i, [foot[0], foot[1], 0], 0.92, r, MOVES)
     if (!pts) { lost.push(`${foot}`); return false }
@@ -297,7 +297,7 @@ function station(P: Parts, F: Hang[], fine: boolean) {
   }
 }
 
-const COLOURS = { green: finish('tony-green', 0x3f8a73), teal: finish('tony-teal', 0x2c6470), blue: finish('tony-blue', 0x3d68b0), roof: finish('tony-teal-roof', 0x63b9ac), white: PALETTE.trim, gold: finish('neon-tony-bulbs', 0xd8b25c), maroon: finish('tony-maroon', 0x7d4247) }
+const COLOURS = { green: finish('tony-green', 0x327a75), teal: finish('tony-teal', 0x2c6470), blue: finish('tony-blue', 0x3d68b0), roof: finish('tony-teal-roof', 0x63b9ac), white: PALETTE.trim, gold: finish('neon-tony-bulbs', 0xd8b25c), maroon: finish('tony-maroon', 0x7d4247), footing: finish('concrete', 0xc9c5bb) }
 async function build(file: string, fine: boolean, tris: number, bytes: number, F: Hang[]) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as unknown as Parts
   track(P, F, fine); supports(P, F, fine); tower(P, fine); lift(P, F, fine); house(P); station(P, F, fine)
