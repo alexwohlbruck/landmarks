@@ -1,0 +1,18 @@
+{
+  "id": "dlr-pixar-pier-entrance",
+  "name": "Pixar Pier Entrance",
+  "model": "dlr-pixar-pier-entrance",
+  "lng": -117.9208243,
+  "lat": 33.8054452,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/109688518",
+    "way/123050074",
+    "way/376306074",
+    "way/123050076",
+    "way/123050063"
+  ],
+  "place": "disneyland"
+}
