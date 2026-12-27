@@ -12,6 +12,7 @@
     "art-deco"
   ],
   "reviewStatus": "unreviewed",
+  "description": "The New Amsterdam Theatre's 1937 pylon, with AMSTERDAM in red tubes down both sides, NEW beside it and a two-faced clock on top, over its bulb-lit marquee. Signage only; the theatre stays the map's extrusion.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -25,6 +26,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Herts & Tallant",
+      "kind": "organization",
+      "role": "architect of the theatre (1903)",
+      "url": "https://en.wikipedia.org/wiki/Herts_%26_Tallant"
     }
   ],
   "references": [
@@ -51,8 +64,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:The_New_Amsterdam_(52766994176).jpg",
       "author": "Eden, Janine and Jim",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "W 42 St Dec 2021 45.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:W_42_St_Dec_2021_45.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "W 42 St Dec 2021 55.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:W_42_St_Dec_2021_55.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "W 42 St Dec 2021 58.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:W_42_St_Dec_2021_58.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Times Sq Oct 2021 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Oct_2021_01.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Amsterdam Theatre",
+      "url": "https://en.wikipedia.org/wiki/New_Amsterdam_Theatre",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-new-amsterdam-theatre-sign.glb",
+  "detail": "models/nyc-new-amsterdam-theatre-sign.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-new-amsterdam-theatre-sign.ts"
 }
