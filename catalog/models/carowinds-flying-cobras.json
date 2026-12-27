@@ -6,6 +6,8 @@
   "source": "generators/carowinds-flying-cobras.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-flying-cobras.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,90 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_SC_Northern_D24",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "The Flying Cobras entrance arch with the winged cobra logo and the boomerang track behind, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Flying_Cobras_entrance_arch_with_the_winged_cobra_logo_and_the_boomerang_track_behind,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Flying Cobras' track above the midway, strung with lights and fall garland, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Flying_Cobras%27_track_above_the_midway,_strung_with_lights_and_fall_garland,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Flying Cobras' white supports and blue track from the queue, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Flying_Cobras%27_white_supports_and_blue_track_from_the_queue,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Flying Cobras train in the vertical loop between striped white supports, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Flying_Cobras_train_in_the_vertical_loop_between_striped_white_supports,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Flying Cobras train of yellow and red cars waiting in the station, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Flying_Cobras_train_of_yellow_and_red_cars_waiting_in_the_station,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Flying Cobras 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flying_Cobras_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Flying Cobras 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flying_Cobras_3.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carolina Cobra 0522 (7470296558).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Cobra_0522_(7470296558).jpg",
+      "author": "mliu92 from San Mateo",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Where I Go 0525 (7470293822).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Where_I_Go_0525_(7470293822).jpg",
+      "author": "mliu92 from San Mateo",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
 }
