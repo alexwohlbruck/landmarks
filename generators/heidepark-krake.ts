@@ -54,7 +54,7 @@
  * underside of the splashdown and final brake track and a tentacle tip as
  * floating: they do hang just over the water and the bank.
  *
- * Left out: the splash, the trains, the rocks, paths and planting, the queue
+ * Left out: the splash, the rocks, paths and planting, the queue
  * fences. In 2011 the wreck was low debris with the teeth at the water; the
  * photos before 2012 are used for the track only.
  * Doubts: the north-west side of the hull is not photographed (mirrored from
@@ -63,8 +63,21 @@
  * lift, taken as event lighting and left out.
  *
  * Clearance (estimated): Supports that met the track or a train's way are routed round it.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's three
+ * trains, three cars of one row of six, floorless, runs round the track, empty.
+ * It creeps up to the drop, halts with its first row over the edge and lets go,
+ * as published (about 3 s; here it slows to a stop over that time); then its
+ * speed is the energy check's. The paces of the station, the chain and the
+ * brakes are estimates. Frame 0 stands in the station. Form and colours are from
+ * "KRAKE Ausfahrt Immelmann.JPG", "Krake, Heide Park 1.jpg", "4" and "5"
+ * (YanCoasterman, 2011-2012) and "Heide-Park Soltau - panoramio.jpg" (Sami The
+ * Jaguar); each row stands 0.3 m over the one before it, published. The cars'
+ * spacing and the seats' width are scaled off the photos. The train is wider
+ * than the way the supports and the wreck were set clear of and brushes some.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 
@@ -207,6 +220,12 @@ export const FOOTING = 0.4
 /** Raises the model by FOOTING, keeping whatever stood on the datum down at y = 0, so lake-level bases are sunk like the feet. `by` raises it further where a foot stands below the datum. */
 export const cutAtDatum = (parts: Part[], by = FOOTING) => { for (const p of parts) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = p.pos[i] < (by > 1 ? -9 : 0.02) ? 0 : Math.max(0, p.pos[i] + by) }
 export const clear = (p: Part) => { p.pos.length = p.nrm.length = p.uv.length = 0 }
+/** The frames with `s` measured along the rails themselves (the kit's runs along the plan), for coaster-train.ts; `rise` is how far the rails' tops stand over the frames. */
+export function measured(F: TrackFrame[], rise = 0): TrackFrame[] {
+  let s = 0
+  const P = F.map((f) => add(f.p, mul(f.up, rise)))
+  return F.map((f, i) => { if (i) s += Math.hypot(...sub(P[i], P[i - 1])); return { ...f, p: P[i], s } })
+}
 export const nearest = (F: TrackFrame[], q: V3) => F.reduce((a, b) => (Math.hypot(...sub(b.p, q)) < Math.hypot(...sub(a.p, q)) ? b : a))
 
 /**
@@ -831,6 +850,32 @@ export function report(F: TrackFrame[]) {
   console.log(`drawn track ${L.toFixed(0)} m; tightest ${bends.slice(0, 6).map(([b, f]) => `${b.toFixed(0)}°/m at z ${f.p[2].toFixed(1)} s ${f.s.toFixed(0)}`).join(', ')}`)
 }
 
+const BLACK = finish('krake-seat', 0x24262a), BROWN = finish('krake-harness', 0x4a322a)
+/** Metres from one car to the next. */
+const PITCH = 2
+/**
+ * The train: three cars of one row of six, floorless, black seats under brown
+ * shoulder bars, each row 0.3 m higher than the one before it; a brown board
+ * across the front. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  return [0, 1, 2].map((i) => {
+    const black = new Part(), brown = new Part(), h = 0.78 + 0.3 * i
+    slab(black, [-0.1, 0, 0.26], [0.85, 0, 0], [0, 0.55, 0], [0, 0, 0.12])
+    slab(black, [-0.2, 0, (0.38 + h) / 2], [0.3, 0, 0], [0, 0.45, 0], [0, 0, (h - 0.38) / 2], 'dD')
+    slab(black, [-0.2, 0, h], [0.22, 0, 0], [0, 1.9, 0], [0, 0, 0.07])
+    for (const x of i ? [-0.6] : [0.5, -0.6]) for (const s of [1, -1]) slab(black, [x, s * 0.9, 0.02], [0.33, 0, 0], [0, 0.09, 0], [0, 0, 0.24], s > 0 ? 'b' : 'B')
+    for (let k = 0; k < 6; k++) {
+      const y = (k - 2.5) * 0.645
+      slab(black, [0.08, y, h + 0.16], [0.26, 0, 0.03], [0, 0.23, 0], [0, 0, 0.1], 'da')
+      slab(black, [-0.3, y, h + 0.7], [0.1, 0, 0], [0, 0.25, 0], [-0.1, 0, 0.5], 'd')
+      slab(brown, [-0.02, y, h + 0.74], [0.09, 0, 0.02], [0, 0.18, 0], [-0.09, 0, 0.36], 'da')
+    }
+    if (!i) slab(brown, [0.62, 0, 0.56], [0.03, 0, 0.02], [0, 1.95, 0], [-0.08, 0, 0.13])
+    return [{ part: black, material: BLACK }, { part: brown, material: BROWN }]
+  })
+}
+
 const TRACK = { W: 2.1, RAIL: 0.35, DEPTH: 1.35, SPINE: 0.8 }
 const ANCHOR: P2 = [12, 55]
 const MATS: [string, Swatch][] = [['steel', STEEL], ['timber', TIMBER], ['flesh', FLESH], ['bone', BONE], ['stone', STONE], ['roof', ROOF]]
@@ -869,7 +914,14 @@ if (import.meta.main) {
       fineTrack(fine.steel, fine.steel, F, { gauge: 1.7, r: 0.14, top: 0.42, depth: TRACK.DEPTH, width: 0.8, tie: 1.9 })
       theme(k, F, true, fine)
       cutAtDatum(Object.values(fine), 0.8)
-      const glb = writeGlb('Krake', MATS.map(([n, m]) => ({ part: fine[n as keyof typeof fine], material: m })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 41, trackLength: 476 })
+      // The stand at the edge is the end of a crawl: the train slows to a halt with its first row over the drop and lets go.
+      const L = measured(F), at = (x: number, y: number, z: number) => nearest(L, [x, y, z]).s, edge = at(27.1, -27.2, 40.3)
+      const run = train(L, trainCars(), {
+        start: 8.5, lift: at(-43.2, 3.8, 8.2), crest: at(-7.2, -26.4, 41.3), brake: at(-66.8, 29.4, 8.2), creep: 2.5, chain: 3, losses: [0.012, 0.0006], dwell: 10,
+        drives: [{ from: at(7, -37.5, 40.6), to: edge - 1.2, speed: 0.5 }, { from: edge - 1.2, to: edge, speed: 0.05 }, { from: at(-36, -14, 16.3), to: at(-48.6, 27, 12.3), speed: 5.4 }],
+      }, { pitch: PITCH, base: 1.1, off: 0.05, twist: 1.5, raise: 0.8 })
+      console.log(run.report)
+      const glb = writeGlb('Krake', MATS.map(([n, m]) => ({ part: fine[n as keyof typeof fine], material: m })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 41, trackLength: 476 }, run)
       const out = new URL('../models/heidepark-krake.detail.glb', import.meta.url).pathname
       Bun.write(out, glb)
       console.log(`detail: ${Object.values(fine).reduce((s, p) => s + p.triangles, 0)} triangles, ${glb.length} bytes`)
