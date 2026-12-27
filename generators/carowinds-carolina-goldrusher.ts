@@ -184,7 +184,10 @@ const M = (x: number, y: number, z: number): V3 => [x - O[0], y - O[1], z - DATU
 const lerp = (rows: P2[], s: number) => { let i = 1; while (i < rows.length - 1 && s > rows[i][0]) i++; const [a, u] = rows[i - 1], [b, w] = rows[i]; return u + (w - u) * Math.max(0, Math.min(1, (s - a) / (b - a))) }
 
 /** A square timber from a to b, shaded round so that its corners are shared; `side` is one of its faces' directions, `ends` closes it. */
+/** Set while the low model is drawn: from afar three sides and no end faces read the same. */
+let afar = false
 function beam(p: Part, a: V3, b: V3, side: V3, w: number, h = w, ends = false) {
+  if (afar) return tube(p, [a, b], [Math.sqrt(w * h) * 0.64, Math.sqrt(w * h) * 0.64], 3)
   const t = unit(sub(b, a)), u = unit(sub(side, mul(t, dot(side, t)))), v = cross(t, u)
   const n = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([i, j]) => ({ o: add(mul(u, (i * w) / 2), mul(v, (j * h) / 2)), n: unit(add(mul(u, i), mul(v, j))) }))
   for (let e = 0; e < 4; e++) {
@@ -595,6 +598,7 @@ if (import.meta.main) {
   console.log(`crest ${(top.p[2] + DATUM).toFixed(2)} NAVD88 at s ${top.s.toFixed(0)}`)
   for (const level of ['', '.detail', '.below']) {
     const fine = level !== '', below = level === '.below', P = Object.fromEntries(PARTS.map((q) => [q, new Part()])) as Parts
+    afar = !fine
     track(P, fine, below); bents(P, fine); trench(P, fine); walkways(P, fine); transfer(P, fine); tunnel(P, fine, below); station(P, fine); ramps(P, fine); sign(P, fine); mine(P, fine)
     if (below) pit(P)
     const parts = PARTS.filter((q) => P[q].triangles).map((q) => ({ part: P[q], material: MATS[q] }))
