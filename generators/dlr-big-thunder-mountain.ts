@@ -395,7 +395,7 @@ function rock(fine: boolean, [salmon, red, pale]: Part[], dark: Part) {
     if (P.reduce((s, v) => s + worn(o, ...v), 0) / 3 > 0.5 && n[2] < 0.7) return red
     const b = bedAt(BEDS, ...c).tone
     return b === 2 && fine ? pale : b === 1 ? red : salmon
-  }, fine ? 32 : 28)
+  }, fine ? 32 : 46)
 }
 
 // ----------------------------------------------------------- buildings ----
