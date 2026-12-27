@@ -433,7 +433,7 @@ if (import.meta.main) {
       { part: p.glass, material: PALETTE.window },
       { part: p.door, material: finish('dark-oak', 0x6b574a) },
       { part: p.orange, material: finish('orange-brick', 0xcd8d66) },
-      ...(D ? [{ part: p.flat, material: PALETTE.roof }, { part: p.lamp, material: finish('lamp-globe', 0xf3e6c4) }] : []),
+      ...(D ? [{ part: p.flat, material: PALETTE.roof }, { part: p.lamp, material: finish('neon-lantern', 0xf3e6c4) }] : []),
     ], { osm: 'way/34415865', bearing: 35.23, height: 22.6 }, D)
   }
 }
