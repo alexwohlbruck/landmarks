@@ -1,0 +1,15 @@
+{
+  "id": "carowinds-ripcord",
+  "name": "RipCord",
+  "model": "carowinds-ripcord",
+  "lng": -80.9404235,
+  "lat": 35.1024439,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/241410483",
+    "way/894785862"
+  ],
+  "place": "carowinds"
+}
