@@ -16,10 +16,11 @@
  *
  * The state it shows: August 2025 (Allison Meier's photo). The La Tombola
  * restaurant's window signs of 2021 are gone, no name stands on the front,
- * and the city has since sought a new operator (NYCEDC, 2026), so there is
- * no sign to letter. The roof sign's steel frame still stands without its
- * blue Ford oval; the row of letters left on its lower edge faces away from
- * every open photo and cannot be read, so the frame is drawn bare.
+ * and the city has since sought a new operator (NYCEDC, 2026). The roof
+ * sign's steel frame still stands without its blue Ford oval, and the row of
+ * letters on its lower edge, facing east, still reads AMPHITHEATER (photos of
+ * July 2024). They are lettered as the exception for a building's own sign;
+ * their bulbs are dark in every photo, so they stay unlit.
  *
  * Terracotta: the reliefs are drawn as bold flat shapes, one over the other,
  * in their own glazes: buff, sea blue, deep blue, sea green, ochre, rust.
@@ -53,6 +54,9 @@
  *   - "Ford Amphitheater in Coney Island 003, 022, 026.jpg", Kidfly182: the
  *     West 21st Street wall and the corner pavilion's side, used for the
  *     first model and not seen again for this one
+ *   - "Ford Amphitheater in Coney Island 021, 024.jpg", Kidfly182, CC BY 4.0
+ *     (July 2024): the letters AMPHITHEATER, traced from 024 and scaled to
+ *     the frame above them (1.1 m high, 7.8 m long)
  * - Terrain (Mapterhorn): 0.5 m at the north-east corner to 2.5 m at the
  *   Boardwalk, so the Boardwalk front starts 2.0 m up (FG) and the walls run
  *   down to y = 0.
@@ -65,7 +69,7 @@
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { prism, capPoly, type XY } from './nyc-570-lexington'
-import { strokes } from './lettering'
+import { Pen, strokes } from './lettering'
 import { curve, type Pt } from './outline-letters'
 import { type At, arcPts, arched, band, bar, disc, raised, rect, rod, save, shape, turned, wall } from './coney-kit'
 
@@ -380,12 +384,33 @@ function build(det: boolean) {
     if (det) { rod(dark, foot, head, 0.07); turned(dark, head[0], head[1], [[0, head[2] - 0.36], [0.17, head[2] - 0.36], [0.13, head[2] - 0.02], [0, head[2] + 0.1]], 8) }
     turned(g.lamp, head[0], head[1], [[0, head[2] - 0.55], [0.15, head[2] - 0.42], [0, head[2] - 0.36]], 6)
   }
-  // The bare frame of the roof sign behind the east pavilion.
+  // The frame of the roof sign behind the east pavilion.
   {
     const p = (y: number, z: number, e = 0): V3 => { const o = F.xy(28.5); return [o[0] + e, o[1] + y, FG + z] }, w = det ? 0.16 : 0.28
     for (const y of [4.7, 8.5]) { rod(roof, p(y, 7.4, -0.3), p(y, 20, -0.3), det ? 0.32 : 0.4); rod(roof, p(y, 7.4, -5.6), p(y, 15.6, -0.3), det ? 0.26 : 0.34) }
     for (const z of det ? [17.3, 18.8, 20.3] : [17.3, 20.3]) rod(roof, p(2.9, z), p(10.3, z), w)
     for (const y of det ? [2.9, 4.7, 6.6, 8.5, 10.3] : [2.9, 10.3]) rod(roof, p(y, 17.3), p(y, 20.3), w)
+    // Its letters: deep blue boxes on two rails, read from the east. Each is
+    // [left, right] in 024's pixels, which run 214 to the metre.
+    for (const z of det ? [16.25, 17.0] : [16.25]) rod(roof, p(3.1, z), p(10.2, z), det ? 0.1 : 0.2)
+    const H = 1.1, pen = new Pen()
+    const letter = (ch: string, l: number, r: number) => {
+      const a = 2.9 + (l + 14 - 60) / 214.2, b = 2.9 + (r - 14 - 60) / 214.2, m = (a + b) / 2, t = H - 0.08, o = 0.08, h = H * 0.52
+      const bowl = () => pen.moveTo([a, t]).lineTo([b - 0.2, t]).quadTo([b, t], [b, (t + h) / 2], det ? 4 : 1).quadTo([b, h], [b - 0.2, h], det ? 4 : 1).lineTo([a, h])
+      if (ch === 'A') pen.moveTo([a, 0]).lineTo([m, H]).lineTo([b, 0]).moveTo([a + 0.12, 0.34]).lineTo([b - 0.12, 0.34])
+      if (ch === 'M') pen.moveTo([a, 0]).lineTo([a, H]).moveTo([a, H]).lineTo([m, 0.05]).lineTo([b, H]).moveTo([b, H]).lineTo([b, 0])
+      if (ch === 'T') pen.moveTo([a - 0.06, t]).lineTo([b + 0.06, t]).moveTo([m, t]).lineTo([m, 0])
+      if ('PHIER'.includes(ch)) pen.moveTo([ch === 'I' ? m : a, 0]).lineTo([ch === 'I' ? m : a, H])
+      if (ch === 'H') pen.moveTo([b, 0]).lineTo([b, H]).moveTo([a, h]).lineTo([b, h])
+      if (ch === 'E') for (const z of [o, h, t]) pen.moveTo([a, z]).lineTo([b + 0.06, z])
+      if (ch === 'P' || ch === 'R') bowl()
+      if (ch === 'R') pen.moveTo([m, h]).lineTo([b, 0])
+    }
+    const X24 = [43, 192, 212, 380, 413, 540, 555, 685, 715, 750, 765, 890, 903, 1030, 1062, 1180, 1187, 1332, 1303, 1428, 1445, 1568, 1582, 1715]
+    ;[...'AMPHITHEATER'].forEach((ch, i) => letter(ch, X24[2 * i], X24[2 * i + 1]))
+    const o = { width: det ? 0.16 : 0.19, place: (u: number, v: number, e: number) => p(u, 16.1 + v, e) }
+    if (det) strokes(g.navy, pen.paths, { ...o, depth: 0.3, back: true })
+    else for (const q of [1, -1]) strokes(g.navy, pen.paths, { ...o, depth: 0.25, flat: true, place: (u, v, e) => p(u, 16.1 + v, e * q) })
   }
 
   // ------------------------------------------------------- West 21st Street
@@ -415,7 +440,7 @@ function build(det: boolean) {
 }
 
 /** The lanterns light the Boardwalk front, strongest under the pergola. */
-const lit = (p: V3, n: V3) => (n[2] > 0.6 || n[1] > 0.3 || p[1] > -30 || p[2] < FG ? 0 : Math.min(0.85, 0.35 + (p[2] - FG) * 0.05))
+const lit = (p: V3, n: V3) => (n[2] > 0.6 || n[1] > 0.3 || p[1] > -30 || p[2] < FG || p[2] > FG + 16 ? 0 : Math.min(0.85, 0.35 + (p[2] - FG) * 0.05))
 
 if (import.meta.main) for (const det of [false, true]) {
   const g = build(det), glow = (name: string, color: number) => ({ ...finish(name, color), floodlight: lit })
