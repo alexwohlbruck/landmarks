@@ -45,13 +45,31 @@
  * Measured: all of the above that the sources name. Estimated: which A-frames
  * have a lattice below them where trees hide it, braces, footings, the low
  * trestle at the north wall, the covered ramp's lower end, tube sizes.
- * Left out: trains, the thin steel cables, stairs under the loop, and track
+ * Left out: the thin steel cables, stairs under the loop, and track
  * lights: no openly licensed photo shows the ride lit. The lamp posts on the
  * brake platform are photographed.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one train runs the measured
+ * track in a loop of about 184 s, empty, at the speed its energy gives. The station
+ * is inside the hotel and not drawn, and nor is the track to it. So that the train never crosses
+ * that gap in view, it goes down inside the covered ramp, runs under the
+ * casino's roof along HIDDEN, a path of this model's own, waits there while it
+ * "loads", and comes out through the north wall. Frame 0 is the ride at rest: the train
+ * stands hidden in the hotel and the track is empty. Without
+ * the hotel's model beside it the hidden stretch can be seen.
+ *
+ * The train is today's, by Premier Rides (2021): three open cars of three rows of two (Wikipedia),
+ * black, with chequered seat backs, a yellow taxi's bonnet on the first car and
+ * a yellow tail on each. From "Big Apple Coaster 2" (2022) and "NYNY", Funnin,
+ * August 2023, public domain mark, flickr.com/photos/funnin/51760239971. Both are small or
+ * blurred: the bonnet's form, the seats' and the cars' lengths are estimated. The yellow
+ * cabs of the older photos are the trains it replaced. Estimated too: chain, brakes and wait.
  */
 import { clearOf, catwalk, poly, slab, tube, add, mul, unit, dot, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
+import { shell } from './carowinds-vortex'
 import { finish, type Swatch } from './palette'
 
 const MY = 111319.49, ORIGIN: P2 = [-115.1745, 36.1021], MX = MY * Math.cos((ORIGIN[1] * Math.PI) / 180)
@@ -421,6 +439,59 @@ function ramp(p: Part, dark: Part) {
   poly(dark, [M(48.3, 41, 17.6), M(51.7, 41, 17.6), M(51.7, 43, 17.6), M(48.3, 43, 17.6)], [0, 0, 1]); poly(dark, [M(48.3, 41, 22.6), M(51.7, 41, 22.6), M(51.7, 43, 22.6), M(48.3, 43, 22.6)], [0, 0, -1])
 }
 
+// ------------------------------------------------------------ the train ----
+/** The rails' tops from the end of the drawn track, down inside the covered ramp and under the casino's roof (11.5 here) to the north wall: not drawn, only run on. */
+const HIDDEN: V3[] = [[44.4, 49.6, 18], [39.6, 55.2, 15.2], [34.6, 60.9, 11.4], [30.2, 66.4, 8.2], [27.4, 72.6, 6.8], [25.8, 80, 6.5], [24.2, 89, 6.5], [22.6, 98, 6.5], [21, 107, 7.3]]
+/** The whole round: the drawn track, then the hidden stretch. */
+const ROUND: TrackFrame[] = (() => {
+  const a = at(N - 2), b = at(N - 1), e = at(0), g = at(1), K = [a.slice(0, 3), b.slice(0, 3), ...HIDDEN, e.slice(0, 3), g.slice(0, 3)], out = [...F]
+  for (let i = 1; i + 2 < K.length; i++) for (let k = i > 1 ? 0 : 1; k < 8; k++) {
+    const u = k / 8, [o, p, q, r] = [K[i - 1], K[i], K[i + 1], K[i + 2]], c = [0, 1, 2].map((j) => 0.5 * (2 * p[j] + (q[j] - o[j]) * u + (2 * o[j] - 5 * p[j] + 4 * q[j] - r[j]) * u * u + (3 * p[j] - o[j] - 3 * q[j] + r[j]) * u ** 3))
+    const l = out[out.length - 1], P = M(c[0], c[1], c[2]), d = sub(P, l.p), t = unit(d), v: V3 = i === 1 ? [b[3] * (1 - u), b[4] * (1 - u), 100] : [0, 0, 1], up = unit(sub(v, mul(t, dot(v, t))))
+    out.push({ p: P, t, up, left: cross(up, t), s: l.s + Math.hypot(...d) })
+  }
+  return out
+})()
+const PITCH = 3.9, CAR_YELLOW = finish('bac-taxi', 0xf2b61f, 0.5), CAR_BLACK = finish('bac-black', 0x33363c, 0.6), CAR_WHITE = finish('bac-white', 0xeceae4)
+/** Three open cars of three rows of two; x forward, y left, z up from the rails. */
+function trainCars(): CarParts[] {
+  const make = (first: boolean): CarParts => {
+    const black = new Part(), white = new Part(), yellow = new Part()
+    slab(black, [0, 0, 0.38], [1.72, 0, 0], [0, 0.5, 0], [0, 0, 0.1])
+    for (const s of [1, -1]) {
+      slab(black, [-0.05, s * 0.68, 0.56], [1.55, 0, 0], [0, 0.05, 0], [0, 0, 0.07])
+      for (const x of [1.3, -1.3]) slab(black, [x, s * HALF, 0.17], [0.19, 0, 0], [0, 0.07, 0], [0, 0, 0.17], 'D')
+    }
+    for (const x of [1.02, 0, -1.02]) for (const s of [1, -1]) {
+      const y = s * 0.33, lean = (z: number) => x - 0.3 - (z - 0.55) * 0.22
+      slab(black, [lean(0.96) + 0.06, y, 0.96], [0.13, 0, 0], [0, 0.27, 0], [-0.1, 0, 0.45], 'd')
+      slab(black, [x + 0.05, y, 0.58], [0.27, 0, 0.04], [0, 0.27, 0], [0, 0, 0.12], 'dA')
+      // The chequers on the seat's back, three across and four up, and its white rim.
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2 === 0) {
+        const y0 = y - 0.26 + i * 0.173, z0 = 0.62 + j * 0.19, P = (a: number, z: number): V3 => [lean(z) - 0.082, a, z]
+        poly(white, [P(y0, z0), P(y0 + 0.173, z0), P(y0 + 0.173, z0 + 0.19), P(y0, z0 + 0.19)], [-1, 0, -0.2])
+      }
+    }
+    shell(yellow, [[-1.38, 0.52], [-1.38, 0.8], [-1.92, 0.62], [-1.92, 0.54]], 0.66)
+    if (first) {
+      shell(yellow, [[1.5, 0.5], [2.3, 0.46], [2.36, 0.7], [2.02, 0.9], [1.44, 1]], 0.68)
+      slab(black, [2.36, 0, 0.42], [0.06, 0, 0], [0, 0.7, 0], [0, 0, 0.07])
+      for (const s of [1, -1]) slab(white, [2.35, s * 0.48, 0.6], [0.02, 0, 0], [0, 0.12, 0], [0, 0, 0.055], 'a')
+    }
+    return [{ part: black, material: CAR_BLACK }, { part: white, material: CAR_WHITE }, { part: yellow, material: CAR_YELLOW }]
+  }
+  const first = make(true), rest = make(false)
+  return [first, rest, rest]
+}
+function run() {
+  const s = (x: number, y: number, z: number) => near(x, y, z).s, hall = M(...HIDDEN[6]), top = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a))
+  return train(ROUND, trainCars(), {
+    start: ROUND.reduce((a, b) => (Math.hypot(...sub(b.p, hall)) < Math.hypot(...sub(a.p, hall)) ? b : a)).s, lift: s(-40.3, 104.5, 8.9), crest: top.s, brake: s(50.6, 8, 22.2), creep: 3, chain: 2.6, losses: [0.012, 0.0004], dwell: 12,
+    // The magnetic brakes on the platform behind the loop.
+    drives: [{ from: s(52.9, -24.3, 39.1), to: s(47.5, -53.7, 38.3), speed: 9 }],
+  }, { pitch: PITCH, base: 2.6, off: 0.05, twist: 1.5 })
+}
+
 function build(detail: boolean) {
   fine = detail
   steel = new Part()
@@ -472,8 +543,10 @@ function build(detail: boolean) {
     { part: red, material: finish('bac-red', 0xc23a3c, 0.6) }, { part: steel, material: finish('bac-cream', 0xe6d6b2) }, { part: skin, material: finish('bac-ramp', 0xc9b88e) },
     { part: dark, material: finish('bac-dark', 0x4a4f57) }, { part: lamp, material: finish('lamp', 0xe6d6b2) },
   ]
-  const glb = writeGlb('Big Apple Coaster', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 62, trackLength: 1456 })
-  const file = `lv-big-apple-coaster${detail ? '.detail' : ''}.glb`, n = parts.reduce((s, q) => s + q.part.triangles, 0)
+  const ride = detail ? run() : undefined
+  if (ride) console.log(ride.report)
+  const glb = writeGlb('Big Apple Coaster', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 62, trackLength: 1456 }, ride)
+  const file = `lv-big-apple-coaster${detail ? '.detail' : ''}.glb`, n = [...parts, ...(ride?.nodes ?? []).flatMap((q) => q.parts)].reduce((s, q) => s + q.part.triangles, 0)
   console.log(`${file}: ${n} triangles, ${glb.length} bytes; ${parts.map((q) => `${q.material.name} ${q.part.triangles}`).join(', ')}`)
   if (n > (detail ? 40000 : 6500) || glb.length > (detail ? 1.5e6 : 250e3)) console.log('OVER BUDGET')
   return Bun.write(new URL(`../models/${file}`, import.meta.url).pathname, glb)

@@ -35,7 +35,15 @@
  * direction of the track, outlines of the station and the shed.
  *
  * STYLE: the timber is drawn about half as thick again as it is, so that it reads
- * as beams. No lights, train or sign: no open photo shows today's sign.
+ * as beams. No lights or sign: no open photo shows today's sign.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one train of four cars, each
+ * two benches for two, runs the measured track, empty, at the speed the energy
+ * check gives; lift, station and brakes are paced by estimate. Frame 0 stands in
+ * the station. The cars are those of 2008 ("Carowinds 032", "034" and "035"): a
+ * flat nose, a side panel and a back to each bench, a black floor with running
+ * boards. The benches are numbered 1 to 8 there. The ride had a green and a pink
+ * train; this is the green one, and no open photo shows today's colour.
  *
  * Photos (Wikimedia Commons), all from 2008, in the darker blue before the 2015
  * repaint; used for shape, the colours being checked in the aerial
@@ -44,8 +52,9 @@
  *   "Carowinds 032 (3144256481).jpg", "Carowinds 034 (3144262131).jpg", "Carowinds
  *     035 (3145091900).jpg", Jeremy Thompson, CC BY 2.0: the station
  */
-import { measured, report, toPark } from './carowinds-fury-325'
-import { add, clearOf, dot, mul, poly, slab, unit, walls, type P2 } from './heidepark-krake'
+import { train, type CarParts } from './coaster-train'
+import { cutout, measured, report, toPark } from './carowinds-fury-325'
+import { add, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish } from './palette'
 
@@ -260,24 +269,50 @@ function station(P: Parts, fine: boolean) {
     }
   }
 }
-/** The shed the spare train stands in: a gabled roof on boarded walls, the spur's end open. */
+/**
+ * The shed the spare train stands in: a gabled roof on boarded walls. The lidar's roof is 4.3 m wide and its north
+ * end reaches over the edge of the first turnaround, so the walls and the dark way in stand back from the track.
+ */
 function shed(P: Parts, fine: boolean) {
-  const c = M(358.4, -189.1), u: V3 = [-0.135, -0.991, 0], v: V3 = [0.991, -0.135, 0], g = (a: number, b: number, z: number): V3 => { const q = add(c, add(mul(u, a), mul(v, b))); return [q[0], q[1], z - DATUM] }
-  const [L, W, R] = [5.8, 2.5, 5.5]
+  const c = M(358.7, -189.14), u: V3 = [-0.135, -0.991, 0], v: V3 = [0.991, -0.135, 0], g = (a: number, b: number, z: number): V3 => { const q = add(c, add(mul(u, a), mul(v, b))); return [q[0], q[1], z - DATUM] }
+  const [L, W, R, B, Y] = [5.8, 2.2, 5.5, 3.8, 1.9]
   for (const s of [1, -1]) {
-    poly(P.track, [g(-R, s * 2.2, DATUM), g(R, s * 2.2, DATUM), g(R, s * 2.2, 200.1), g(-R, s * 2.2, 200.1)], mul(v, s))
+    poly(P.track, [g(-B, s * Y, DATUM), g(R, s * Y, DATUM), g(R, s * Y, 200.1), g(-B, s * Y, 200.1)], mul(v, s))
     for (const [h, n, m] of [[0, 1, P.dark], [0.15, -1, P.roof]] as [number, number, Part][]) if (n > 0 || fine) poly(m, [g(-L, 0, 200.75 - h), g(L, 0, 200.75 - h), g(L, s * W, 200.05 - h), g(-L, s * W, 200.05 - h)], add(mul(v, s * 0.27 * n), [0, 0, n]))
-    poly(s > 0 ? P.track : P.dark, [g(s * R, -2.2, DATUM), g(s * R, 2.2, DATUM), g(s * R, 2.2, 200.1), g(s * R, 0, 200.7), g(s * R, -2.2, 200.1)], mul(u, s))
+    const e = s > 0 ? R : -B
+    poly(s > 0 ? P.track : P.dark, [g(e, -Y, DATUM), g(e, Y, DATUM), g(e, Y, 200.1), g(e, 0, 200.7), g(e, -Y, 200.1)], mul(u, s))
   }
+  // The post under the roof's corner away from the track.
+  beam(P.track, g(-R, Y, DATUM), g(-R, Y, 200.05), u, fine ? 0.2 : 0.35)
 }
 /** The spur to the train shed. */
 function spur(P: Parts, fine: boolean) {
-  const way = [M(360.6, -180.9, 197.7), M(359, -184.2, 197.75)]
+  const way = [M(360.6, -180.9, 197.3), M(359.2, -185.4, 197.3)]
   for (let k = 0; k + 1 < way.length; k++) {
     const [a, b] = [way[k], way[k + 1]], l = unit(cross(UP, unit(sub(b, a))))
     slab(P.deck, add(mul(add(a, b), 0.5), [0, 0, -0.15]), mul(sub(b, a), 0.5), mul(l, 1.25), [0, 0, 0.15], 'aA')
     for (const s of [1, -1]) { beam(P.timber, [...(add(b, mul(l, s * 1.1)).slice(0, 2) as P2), 0], add(b, mul(l, s * 1.1)), UP.map((_, i) => l[i]) as V3, fine ? 0.28 : 0.45); if (fine) beam(P.track, add(add(a, mul(l, s * 0.5)), [0, 0, 0.05]), add(add(b, mul(l, s * 0.5)), [0, 0, 0.05]), UP, 0.18) }
   }
+}
+
+// --------------------------------------------------------------- train -----
+const SHELL = finish('woodstock-car', 0x5fa845), BLACK = finish('woodstock-black', 0x2b2c2e)
+/** Two benches behind a dash; the first car has the flat nose. x forward, y left, z up from the rails. */
+function car(first: boolean): CarParts {
+  const shell = new Part(), black = new Part()
+  slab(black, [0, 0, 0.32], [1.04, 0, 0], [0, 0.64, 0], [0, 0, 0.05])
+  for (const x of [0.32, -0.62]) {
+    // The side panels beside the bench, leaning back a little, the bench's back between them, the seat and the bar.
+    for (const s of [1, -1]) cutout(shell, [[x - 0.28, 0.37], [x + 0.2, 0.37], [x + 0.16, 0.98], [x + 0.06, 1.08], [x - 0.24, 1.08], [x - 0.36, 0.98]], (u, v, w) => [u, s * w, v], 0.56, 0.5)
+    slab(shell, [x - 0.3, 0, 0.71], [0.04, 0, 0], [0, 0.5, 0], [-0.04, 0, 0.34], 'bBd')
+    slab(black, [x - 0.02, 0, 0.53], [0.2, 0, 0], [0, 0.5, 0], [0, 0, 0.08], 'bBda')
+    slab(black, [x - 0.23, 0, 0.84], [0.05, 0, 0], [0, 0.48, 0], [-0.02, 0, 0.18], 'bBda')
+    tube(black, [[x + 0.15, 0.5, 0.86], [x + 0.15, -0.5, 0.86]], [0.03, 0.03], 3)
+  }
+  if (first) { slab(shell, [1, 0, 0.68], [0.04, 0, 0], [0, 0.56, 0], [0, 0, 0.32]); for (const s of [1, -1]) slab(shell, [0.8, s * 0.53, 0.68], [0.17, 0, 0], [0, 0.03, 0], [0, 0, 0.32], 'Ad') }
+  else slab(shell, [1, 0, 0.62], [0.03, 0, 0], [0, 0.54, 0], [0, 0, 0.25], 'd')
+  for (const x of [0.7, -0.7]) for (const s of [1, -1]) tube(black, [[x, s * 0.44, 0.15], [x, s * 0.56, 0.15]], [0.15, 0.15], 7, true)
+  return [{ part: shell, material: SHELL }, { part: black, material: BLACK }]
 }
 
 // --------------------------------------------------------------- build -----
@@ -296,7 +331,9 @@ if (import.meta.main) {
     track(P, fine); timber(P, fine); station(P, fine); spur(P, fine); shed(P, fine)
     for (const k of keys) for (let i = 1; i < P[k].pos.length; i += 3) P[k].pos[i] = Math.max(0, P[k].pos[i])
     const parts = keys.filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: MATS[k] }))
-    const glb = writeGlb('Woodstock Express', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 12.2, trackLength: 414 })
+    const rest = car(false), run = fine ? train(F, [car(true), rest, rest, rest], { start: 402, lift: F[LIFT[0]].s, crest: top.s, brake: F[STATION - 30].s, creep: 2.5, chain: 2.2, losses: [0.014, 0.0004], dwell: 10 }, { pitch: 2.25, base: 1.4, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Woodstock Express', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 12.2, trackLength: 414 }, run)
     console.log(`${fine ? 'detail' : 'low'}: ${parts.reduce((s, { part }) => s + part.triangles, 0)} triangles, ${glb.length} bytes; ${parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')}`)
     await Bun.write(new URL(`../models/carowinds-woodstock-express${fine ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
   }

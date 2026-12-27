@@ -50,8 +50,16 @@
  * Estimated: columns straight under low track, which the lidar cannot see and
  * the photos show; where bracing is too thin for the lidar, one cross to a panel;
  * the station's walls, floor and posts behind the front; the transfer track's
- * end; what the trench walls are made of. Left out: trains, fences, planting,
+ * end; what the trench walls are made of. Left out: fences, planting,
  * the mesh under the corkscrews, the path lamps.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the orange one of the ride's two trains, seven
+ * cars of two rows of two, runs the measured track in a loop of about 95 s, empty, at
+ * the speed the energy check gives; lift, station and brakes are paced by estimate.
+ * Frame 0 has it standing in the station. Its form and colours are from "An orange Carolina
+ * Cyclone train rolling through an inversion above the giant blue Carowinds chair",
+ * "... diving down the vertical loop" and "A yellow Carolina Cyclone train rounding a
+ * banked curve" (ThrillZing, 2024; the same cars) and the nose from "Carolina Cyclone 1" (2023).
  *
  * Materials: track and columns are painted steel and the station's tin roof is
  * dull, so nothing is drawn as bare metal; the station's one pane is `window`.
@@ -64,9 +72,10 @@ import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import { Pen, strokes, type Pt } from './lettering'
 import type { TrackFrame } from './coaster-kit'
-import { add, clearOf, dot, mul, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
+import { add, clearOf, dot, mul, nearest, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { broadTrack, cutout, report, toPark } from './carowinds-fury-325'
-import { framesOf, on, rail, walkway } from './carowinds-vortex'
+import { framesOf, on, rail, shell, walkway } from './carowinds-vortex'
+import { train, type CarParts } from './coaster-train'
 
 /** The catalog's anchor in the lidar's frame, which lies 0.75 m east and 1.5 m south of the state aerials and OSM (see ./carowinds-fury-325.ts). */
 const ANCHOR = add([...toPark([-80.943571, 35.1040581]), 0], [0.75, -1.5, 0])
@@ -294,7 +303,8 @@ function towers(P: Parts, F: TrackFrame[], fine: boolean) {
     if (joined && last) {
       const t0 = Math.min(last.top, top), R = [...(one || last.one ? [] : [Math.max(last.g, g) + 0.3]), ...levels.filter((z) => z < last!.top - 1.2)]
       for (const i of [0, 1]) {
-        levels.filter((z) => z < last!.top - 1.2).forEach((z) => bar(last!.q(z)[i], q(z)[i], tie))
+        // The lidar shows no lowest tie between 228 and 237: the brakes' track passes there.
+        levels.filter((z, k) => z < last!.top - 1.2 && !(one && !k)).forEach((z) => bar(last!.q(z)[i], q(z)[i], tie))
         bar(last.q(last.top)[i], q(top)[i], tie)
         for (let k = 0; k < R.length; k++) { const z = R[k], y = R[k + 1] ?? t0; if (y - z < 1.5) continue; bar(last.q(z)[i], q(y)[i], brace); if (fine) bar(last.q(y)[i], q(z)[i], brace) }
       }
@@ -409,10 +419,46 @@ function sign(P: Parts, fine: boolean) {
   }
 }
 
+const ORANGE = finish('cyclone-orange', 0xdd6430), DARK = finish('cyclone-dark', 0x35363b)
+/** Metres from one car to the next. */
+const PITCH = 2.4
+/**
+ * The train: seven Arrow cars of two rows of two, orange tubs with a yellow band on a black
+ * chassis, orange seat backs with round head rests, a pair of wheels showing at the front
+ * of each side, and a sloping yellow front with orange rays. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (nose: boolean): CarParts => {
+    const orange = new Part(), gold = new Part(), dark = new Part(), w = 0.66
+    // The tub: its open top dark, the scuttle in front of the first row orange.
+    const front: P2[] = nose ? [[1.42, 0.3], [1.02, 1.04]] : [[1.22, 0.36], [1, 0.98]]
+    shell(orange, [[-1.05, 0.34], ...front, [0.72, 0.98], [-1.08, 0.8]], w, [3])
+    poly(dark, [[0.72, w, 0.98], [0.72, -w, 0.98], [-1.08, -w, 0.8], [-1.08, w, 0.8]], [0, 0, 1])
+    for (const s of [1, -1]) {
+      poly(gold, [[-1.06, s * (w + 0.012), 0.52], [1.12, s * (w + 0.012), 0.56], [1.04, s * (w + 0.012), 0.76], [-1.07, s * (w + 0.012), 0.68]], [0, s, 0])
+      for (const x of [0.62, 0.95]) slab(dark, [x, s * 0.68, 0.15], [0.14, 0, 0], [0, 0.06, 0], [0, 0, 0.15], 'd')
+    }
+    slab(dark, [-0.05, 0, 0.24], [0.95, 0, 0], [0, 0.5, 0], [0, 0, 0.11], 'D')
+    for (const x of [-0.02, -0.95]) {
+      slab(orange, [x, 0, 1.02], [0.06, 0, 0], [0, w - 0.03, 0], [-0.05, 0, 0.2], 'd')
+      for (const y of [0.31, -0.31]) { slab(orange, [x - 0.06, y, 1.32], [0.08, 0, 0], [0, 0.15, 0], [-0.02, 0, 0.14], 'd'); slab(dark, [x + 0.24, y, 1.1], [0.13, 0, -0.05], [0, 0.2, 0], [0.03, 0, 0.1], 'd') }
+    }
+    if (nose) {
+      const at = (y: number, k: number): V3 => [1.42 - 0.4 * k + 0.013, y, 0.3 + 0.74 * k + 0.007], out: V3 = [0.74, 0, 0.4]
+      for (const [a, b, c, d] of [[-0.6, -0.42, -0.6, -0.28], [-0.3, -0.05, -0.16, -0.03], [0.05, 0.3, 0.03, 0.16], [0.42, 0.6, 0.28, 0.6]]) poly(gold, [at(a, 0.96), at(b, 0.96), at(d, 0.06), at(c, 0.06)], out)
+    }
+    return [{ part: orange, material: ORANGE }, { part: gold, material: GOLD }, { part: dark, material: DARK }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 7 }, (_, i) => (i ? rest : first))
+}
+
 if (import.meta.main) {
   const F = framesOf(ROWS, O, 2 * SUB)
   report(F, F.reduce((b, f, i) => (f.p[2] > F[b].p[2] ? i : b), 0), 30, [0.008, 0.0005])
+  const crest = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a)).s, platform = nearest(F, M(-55, 139, 194.7)).s
   for (const fine of [false, true]) {
+    const run = fine ? train(F, trainCars(), { start: platform, lift: F[103 * SUB].s, crest, brake: F[8].s, creep: 3, chain: 2.8, losses: [0.008, 0.0005], dwell: 10 }, { pitch: PITCH, base: 1.6, off: 0.05, twist: 1.5 }) : undefined
     const P = parts()
     if (fine) arrowTrack(P.teal, F, 2)
     else broadTrack(P.teal, P.teal, F, { W: 1.75, keel: 0.7, depth: 1.05, deg: 18 })
@@ -420,7 +466,8 @@ if (import.meta.main) {
     // The slanted ends of the lowest legs stop at y = 0.
     for (const [k] of MATS) { const q = P[k].pos; for (let i = 1; i < q.length; i += 3) q[i] = Math.max(0, q[i]) }
     const used = MATS.filter(([k]) => P[k].triangles), out = new URL(`../models/carowinds-carolina-cyclone${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Carolina Cyclone', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 29, trackLength: 640 })
+    const glb = writeGlb('Carolina Cyclone', used.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, height: 29, trackLength: 640 }, run)
+    if (run) console.log(run.report)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${used.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}; ${F.length} frames`)
   }

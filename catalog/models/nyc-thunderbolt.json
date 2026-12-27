@@ -181,6 +181,12 @@
       "url": "https://en.wikipedia.org/wiki/Thunderbolt_(2014_roller_coaster)",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TheUpsideDownCycloneRollerCoaster HopeLourieKillcoyne",
+      "url": "https://commons.wikimedia.org/wiki/File:TheUpsideDownCycloneRollerCoaster_HopeLourieKillcoyne.jpg",
+      "author": "Hope Lourie Killcoyne",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-thunderbolt.glb",
