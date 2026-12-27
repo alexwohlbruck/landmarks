@@ -36,9 +36,13 @@
  *   Durham_County,_NC_HABS_NC-328-n.tif; used here: 1 and 3 to 8.
  *   Aerials: NC OneMap 2016-19 and latest, "free and unrestricted use": plan,
  *   links, lift tower, buttresses, fire walls, roof colours, red brick.
- * LOOK-ONLY: photos of 2007-13 at https://www.opendurham.org/buildings/durham-hosiery-mill-no-1
- *   They tell one thing the HABS photos cannot: that the windows seen bricked
- *   up in those are glazed again, in white, in the same openings.
+ * TODAY: homes for the elderly since a renovation of about 1985 (text of
+ *   https://www.opendurham.org/buildings/durham-hosiery-mill-no-1, cited for
+ *   that fact), so every opening the HABS photos show is drawn glazed.
+ * COLOURS: no open photo shows the mill in colour. Brick and roofs are from the
+ *   aerials; the dark eaves, greyish frames and pale entrance follow the tones
+ *   of the HABS photos and are ESTIMATED: they may have been repainted since.
+ * LOOK-ONLY: that page's photos of 2007-13. No shape or colour rests on them.
  *
  * SIGN: "804 ANGIER AVE." over the arched entrance, from HABS photo 8.
  * NIGHT: no night photo; only windows are lit.
@@ -69,7 +73,8 @@ function build(fine: boolean) {
   const k = new Kit({
     brick: finish('red-brick', 0xba7561),
     window: PALETTE.window,
-    white: finish('white-paint', 0xf0eee8),
+    white: finish('pale-paint', 0xc9c4b8),
+    eave: finish('dark-eaves', 0x6d6660),
     roof: PALETTE.roof,
     shade: finish('shadowed-brick', 0x8a5243),
   }, 'brick', fine)
@@ -96,11 +101,11 @@ function build(fine: boolean) {
     p.brick.tri([r.x0, r.y0, eave - 0.05], [r.x1, r.y0, eave - 0.05], [c, r.y0, ridge - 0.05]); p.brick.tri([r.x1, r.y1, eave - 0.05], [r.x0, r.y1, eave - 0.05], [c, r.y1, ridge - 0.05])
     for (const dz of [0, -t]) {
       const a: V3[] = [[x0, y0, lo + dz], [c, y0, ridge + dz], [c, y1, ridge + dz], [x0, y1, lo + dz]], b: V3[] = [[c, y0, ridge + dz], [x1, y0, lo + dz], [x1, y1, lo + dz], [c, y1, ridge + dz]]
-      for (const q of [a, b]) if (dz) p.white.quad(q[3], q[2], q[1], q[0]); else p.white.quad(q[0], q[1], q[2], q[3])
+      for (const q of [a, b]) if (dz) p.eave.quad(q[3], q[2], q[1], q[0]); else p.white.quad(q[0], q[1], q[2], q[3])
     }
-    p.white.quad([x1, y0, lo - t], [x1, y1, lo - t], [x1, y1, lo], [x1, y0, lo]); p.white.quad([x0, y1, lo - t], [x0, y0, lo - t], [x0, y0, lo], [x0, y1, lo])
-    for (const [y, a, b] of [[y0, x0, x1], [y1, x1, x0]] as const) { p.white.quad([a, y, lo - t], [c, y, ridge - t], [c, y, ridge], [a, y, lo]); p.white.quad([c, y, ridge - t], [b, y, lo - t], [b, y, lo], [c, y, ridge]) }
-    if (fine) for (let y = r.y0 + 0.7; y < r.y1; y += 1.42) for (const [x, w] of [[r.x1, 1], [r.x0, -1]]) k.box(rect(Math.min(x, x + w * o * 0.8), Math.max(x, x + w * o * 0.8), y - 0.07, y + 0.07), eave - 0.62, eave - 0.4, 'white', 'white', true)
+    p.eave.quad([x1, y0, lo - t], [x1, y1, lo - t], [x1, y1, lo], [x1, y0, lo]); p.eave.quad([x0, y1, lo - t], [x0, y0, lo - t], [x0, y0, lo], [x0, y1, lo])
+    for (const [y, a, b] of [[y0, x0, x1], [y1, x1, x0]] as const) { p.eave.quad([a, y, lo - t], [c, y, ridge - t], [c, y, ridge], [a, y, lo]); p.eave.quad([c, y, ridge - t], [b, y, lo - t], [b, y, lo], [c, y, ridge]) }
+    if (fine) for (let y = r.y0 + 0.7; y < r.y1; y += 1.42) for (const [x, w] of [[r.x1, 1], [r.x0, -1]]) k.box(rect(Math.min(x, x + w * o * 0.8), Math.max(x, x + w * o * 0.8), y - 0.07, y + 0.07), eave - 0.62, eave - 0.4, 'eave', 'eave', true)
   }
   const ring = (r: XY[], top: number, mat = 'brick') => k.parts[mat].loft([at(r, GROUND), at(r, top)])
 
@@ -168,7 +173,7 @@ function build(fine: boolean) {
     }
     // Eaves, and the hip roof up to its short ridge.
     const o = k.inset(r, -0.95), top = peak - (eave + 0.25), l = 0.3
-    k.parts.white.loft([at(o, eave), at(o, eave + 0.25)]); k.parts.white.cap(at(o, eave), false)
+    k.parts.eave.loft([at(o, eave), at(o, eave + 0.25)]); k.parts.eave.cap(at(o, eave), false)
     const e = at(o, eave + 0.25), a: V3 = [x, y - l, peak], b: V3 = [x, y + l, peak]
     p.roof.tri(e[0], e[1], a); p.roof.quad(e[1], e[2], b, a); p.roof.tri(e[2], e[3], b); p.roof.quad(e[3], e[0], a, b)
     const walls = k.ring(r)
@@ -179,8 +184,8 @@ function build(fine: boolean) {
       const f = [w.p(c - g, gz, front), w.p(c + g, gz, front), w.p(c, gp, front)], back = [w.p(c - g, gz, 0.9), w.p(c + g, gz, 0.9), w.p(c, gp, run(gp))]
       p.brick.tri(f[0], f[1], f[2]); p.roof.quad(f[1], back[1], back[2], f[2]); p.roof.quad(back[0], f[0], f[2], back[2])
       const v = 0.2
-      for (const s of [-1, 1]) { const q = [w.p(c + s * g, gz, front + 0.03), w.p(c + s * (g - 0.35), gz, front + 0.03), w.p(c, gp - 0.28, front + 0.03), w.p(c, gp, front + 0.03)] as const; if (s < 0) p.white.quad(...q); else p.white.quad(q[1], q[0], q[3], q[2]) }
-      w.block('white', c - g, c + g, gz - v, gz, 0.9, front + 0.03, true)
+      for (const s of [-1, 1]) { const q = [w.p(c + s * g, gz, front + 0.03), w.p(c + s * (g - 0.35), gz, front + 0.03), w.p(c, gp - 0.28, front + 0.03), w.p(c, gp, front + 0.03)] as const; if (s < 0) p.eave.quad(...q); else p.eave.quad(q[1], q[0], q[3], q[2]) }
+      w.block('eave', c - g, c + g, gz - v, gz, 0.9, front + 0.03, true)
       light(w, c, 0.52, 27.85, 29.45, 0.18)
       for (const u of wide ? [1.75, 2.7, 3.65] : [1.75, 2.6]) for (const s of [-1, 1]) w.rect('shade', c + s * u - 0.17, c + s * u + 0.17, 28.2, 29.2, 0.02)
       // The great arch: rings of brick one inside the other, on imposts.
@@ -212,9 +217,9 @@ function build(fine: boolean) {
   ring(rect(A.x0, A.x1, A.y0, A.y1), 16)
   {
     // Its low gable runs the other way, from Angier Avenue back.
-    const c = (A.y0 + A.y1) / 2, o = 0.6, lo = 15.95, hi = 16.75, x0 = A.x0 - 0.3, x1 = A.x1 + o, p = k.parts.white, t = 0.28
+    const c = (A.y0 + A.y1) / 2, o = 0.6, lo = 15.95, hi = 16.75, x0 = A.x0 - 0.3, x1 = A.x1 + o, p = k.parts.eave, t = 0.28
     for (const [ya, za, yb, zb] of [[A.y0 - o, lo, c, hi], [c, hi, A.y1 + o, lo]]) {
-      p.quad([x0, ya, za], [x1, ya, za], [x1, yb, zb], [x0, yb, zb]); p.quad([x0, yb, zb - t], [x1, yb, zb - t], [x1, ya, za - t], [x0, ya, za - t])
+      k.parts.white.quad([x0, ya, za], [x1, ya, za], [x1, yb, zb], [x0, yb, zb]); p.quad([x0, yb, zb - t], [x1, yb, zb - t], [x1, ya, za - t], [x0, ya, za - t])
       p.quad([x1, ya, za - t], [x1, yb, zb - t], [x1, yb, zb], [x1, ya, za]); p.quad([x0, yb, zb - t], [x0, ya, za - t], [x0, ya, za], [x0, yb, zb])
     }
     p.quad([x0, A.y0 - o, lo - t], [x1, A.y0 - o, lo - t], [x1, A.y0 - o, lo], [x0, A.y0 - o, lo]); p.quad([x1, A.y1 + o, lo - t], [x0, A.y1 + o, lo - t], [x0, A.y1 + o, lo], [x1, A.y1 + o, lo])
@@ -259,9 +264,9 @@ function build(fine: boolean) {
     const o = k.inset(r, -0.6), z = (x: number) => ridge - (Math.abs(x - xr) * (ridge - eave)) / 14, s: XY[] = [[xr, o[0][1]], o[1], o[2], [xr, o[2][1]]], w: XY[] = [o[0], [xr, o[0][1]], [xr, o[2][1]], o[3], o[4]]
     k.parts.brick.loft([at(r, GROUND), r.map(([x, y]) => [x, y, Math.min(eave - 0.05, z(x) - 0.1)] as V3)])
     const up = (q: XY[], dz = 0) => q.map(([x, y]) => [x, y, z(x) + dz] as V3)
-    for (const q of [s, w]) { k.parts.white.cap(up(q), true); k.parts.white.cap(up(q, -0.28), false) }
+    for (const q of [s, w]) { k.parts.white.cap(up(q), true); k.parts.eave.cap(up(q, -0.28), false) }
     const rim: XY[] = [o[0], [xr, o[0][1]], o[1], o[2], [xr, o[2][1]], o[3], o[4]]
-    k.parts.white.loft([up(rim, -0.28), up(rim)])
+    k.parts.eave.loft([up(rim, -0.28), up(rim)])
     for (const [y, a, b] of [[r[0][1], -50.5, -24], [37, -24, -37.5]]) k.parts.brick.tri([a, y, Math.min(eave - 0.05, z(a) - 0.1)], [b, y, Math.min(eave - 0.05, z(b) - 0.1)], [xr, y, ridge - 0.1])
     const rows = [[7.9, 11.3], [12.9, 16.5], [17.9, 21.4]], set = (a: XY, b: XY, n: number) => { const v = k.wall(a, b); for (let i = 0; i < n; i++) for (const [lo, hi] of rows) light(v, ((i + 0.5) * v.L) / n, 0.72, lo, hi) }
     set(r[0], r[1], 9); set(r[1], [-24, 7], 6); set([-24, 17], r[2], 7); set(r[2], r[3], 4); set(r[3], r[4], 8); set(r[4], r[0], 8)
