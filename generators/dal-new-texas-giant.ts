@@ -44,7 +44,7 @@
  * floodlights' places; the logo's size. SIMPLIFIED: every second bent and ledger, one diagonal
  * to every second panel, the timber thicker than it is (half again close up, about four times in the low model), so that it
  * reads as beams (the user's wish). A few posts move or stop where another lap is in the way.
- * Left out: trains, fences, planting, the queue's railings, cameras, the
+ * Left out: fences, planting, the queue's railings, cameras, the
  * steel uprights on the turns, the ride's gate on the midway (its place is
  * not known) and the advertisement on the north-east shed.
  *
@@ -55,6 +55,14 @@
  * NIGHT: white floodlights on the ground light the timber, most of all the
  * lift and the first drop (N1, N2).
  *
+ * The close-up model moves (STYLE.md, "Animation"): one train runs the measured track in a
+ * loop of about 161 s, empty, at the speed its energy gives; chain, brakes and the wait in the
+ * station are paced by estimate. Frame 0 stands in the station. The train is Gerstlauer's, one of three
+ * (red, blue, black): six cars of two rows of two (RCDB, Wikipedia), dressed as a
+ * 1961 Cadillac, red, with the grille, twin headlamps, bumper and long horns on the bonnet and
+ * a finned boot behind. From C1 to C4; the boot is seen only from far off and in part. Left out:
+ * the clear screens beside the seats, the lettering on the bonnet (8 cm high), the lap bars.
+ *
  * Photos (Wikimedia Commons, then Flickr; the numbers are this work's own):
  *   06, 07, 09 "New Texas Giant 05.jpg", "06.jpg", "08.jpg"; 18 "New Texas Giant lift hill.jpg"; 22 "New Texas
  *      Giant station and lift hill.jpg"; 23 "New Texas Giant track.jpg", Martin Lewison, 2013, CC BY-SA 2.0
@@ -63,11 +71,15 @@
  *   24 "SFOT Giant 2 Edit.jpg", Cstrs101, 2017, CC BY-SA 4.0; 26 "The NEW Texas Giant.jpg", SFOTPR, 2011, CC BY-SA 3.0
  *   F1 "Six Flags Over Texas", flickr.com/photos/rollercoasterphilosophy/51765669042 (the station from the east);
  *   N1, N2 the same, 51766481411, 51766475806 (night), Jeremy Thompson, 2021, CC BY 2.0
+ *   C1, C2 the same, 52900772617, 52901505024 (the red train in the station), 2023; C3 51767406350 (the black one),
+ *      C4 51765701057 (the blue one on an overbanked turn, for the cars' spacing), 2021, CC BY 2.0
  *   F2 "Airtime!", flickr.com/photos/coastermatt/7771226888, Matthew Nelson, 2012, CC BY 2.0
  */
 import type { TrackFrame } from './coaster-kit'
 import { cutout, measured, report } from './carowinds-fury-325'
-import { add, clearOf, dot, mul, poly, unit, type P2 } from './heidepark-krake'
+import { shell } from './carowinds-vortex'
+import { train, type CarParts } from './coaster-train'
+import { add, clearOf, dot, mul, poly, slab, tube, unit, type P2 } from './heidepark-krake'
 import type { Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { FLOODLIGHT, finish } from './palette'
@@ -590,6 +602,46 @@ const MATS = {
 }
 /** The low model keeps six colours: trims join the nearest of them. */
 const FAR: Partial<Record<Key, Key>> = { blue: 'roof', navy: 'dark', silver: 'steel' }
+const PITCH = 2.4, CAR = finish('ntg-cadillac', 0xb3262b, 0.45), SEAT = finish('ntg-seat', 0xb8734a)
+/** The train: six cars of two rows of two, the first with a Cadillac's bonnet, the last with its boot; x forward, y left, z up from the rails. */
+function trainCars(): CarParts[] {
+  const make = (nose: boolean, tail: boolean): CarParts => {
+    const red = new Part(), seat = new Part(), dark = new Part(), silver = new Part(), steel = new Part(), amber = new Part()
+    const disc = (p: Part, x: number, y: number, z: number, r: number) => poly(p, [0, 1, 2, 3, 4, 5].map((k): V3 => [x, y + r * Math.cos((k * Math.PI) / 3), z + r * Math.sin((k * Math.PI) / 3)]), [1, 0, 0])
+    slab(dark, [0, 0, 0.32], [1.14, 0, 0], [0, 0.55, 0], [0, 0, 0.08])
+    for (const s of [1, -1]) {
+      slab(red, [0, s * 0.74, 0.46], [1.17, 0, 0], [0, 0.05, 0], [0, 0, 0.08])
+      for (const x of [0.78, -0.78]) slab(dark, [x, s * 0.6, 0.17], [0.18, 0, 0], [0, 0.07, 0], [0, 0, 0.17], 'D')
+    }
+    for (const x of [0.6, -0.6]) for (const s of [1, -1]) {
+      poly(red, [[x - 0.44, s * 0.78, 0.5], [x + 0.2, s * 0.78, 0.5], [x + 0.12, s * 0.78, 1.02], [x - 0.02, s * 0.78, 1.2], [x - 0.48, s * 0.78, 1.24]], [0, s, 0], true)
+      slab(seat, [x - 0.36, s * 0.35, 0.98], [0.06, 0, 0], [0, 0.29, 0], [-0.07, 0, 0.42], 'd')
+      slab(seat, [x - 0.06, s * 0.35, 0.58], [0.26, 0, 0.03], [0, 0.29, 0], [0, 0, 0.08], 'da')
+    }
+    if (nose) {
+      shell(red, [[1.16, 0.4], [2.14, 0.4], [2.2, 1.02], [1.7, 1.15], [1.16, 1.2]], 0.77)
+      poly(steel, [[2.215, 0.78, 0.76], [2.215, -0.78, 0.76], [2.215, -0.78, 0.97], [2.215, 0.78, 0.97]], [1, 0, 0])
+      shell(silver, [[2.06, 0.38], [2.26, 0.38], [2.36, 0.6], [2.32, 0.76], [2.06, 0.76]], 0.81)
+      for (const s of [1, -1]) {
+        for (const y of [0.49, 0.68]) disc(silver, 2.23, s * y, 0.865, 0.088)
+        disc(amber, 2.37, s * 0.6, 0.56, 0.075)
+        slab(silver, [1.72, s * 0.785, 0.72], [0.36, 0, 0], [0, 0.02, 0], [0, 0, 0.035], 'a')
+      }
+      tube(silver, [[1.86, -0.52, 1.34], [1.88, -0.34, 1.21], [1.9, 0, 1.17], [1.88, 0.34, 1.21], [1.86, 0.52, 1.34]], [0.01, 0.05, 0.065, 0.05, 0.01], 5)
+    }
+    if (tail) {
+      shell(red, [[-1.16, 0.4], [-1.16, 1.16], [-2.08, 1.02], [-2.2, 0.7], [-2.1, 0.4]], 0.8)
+      for (const s of [1, -1]) poly(red, [[-1.3, s * 0.79, 1.1], [-2.3, s * 0.79, 1.2], [-2.2, s * 0.79, 0.7]], [0, s, 0], true)
+      shell(silver, [[-2.05, 0.4], [-2.05, 0.66], [-2.3, 0.62], [-2.24, 0.4]], 0.81)
+    }
+    return [{ part: red, material: CAR }, { part: seat, material: SEAT }, { part: dark, material: MATS.dark }, { part: silver, material: MATS.silver }, { part: steel, material: MATS.steel }, { part: amber, material: MATS.yellow }]
+  }
+  const first = make(true, false), rest = make(false, false), last = make(false, true)
+  return [first, rest, rest, rest, rest, last]
+}
+/** The brakes half way are drawn slowing the train to a walk, as they do; the rest is its own energy. */
+const ride = () => train(F, trainCars(), { start: STATION[0] + 13, lift: LENGTH + LIFT[0], crest: CREST, brake: FINAL_BRAKES[0], creep: 3, chain: 2.6, losses: [0.012, 0.0002], dwell: 12, drives: [{ from: MID_BRAKES[0], to: MID_BRAKES[1], speed: 5 }] }, { pitch: PITCH, base: 1.56, off: 0.05, twist: 1.5 })
+
 async function build(file: string, fine: boolean, tris: number, bytes: number) {
   const keys = Object.keys(MATS) as Key[], P = Object.fromEntries(keys.map((k) => [k, new Part()])) as Parts
   if (!fine) for (const [a, b] of Object.entries(FAR) as [Key, Key][]) P[a] = P[b]
@@ -600,7 +652,9 @@ async function build(file: string, fine: boolean, tris: number, bytes: number) {
   if (used.some((k) => P[k].pos.some((v) => !Number.isFinite(v)))) throw new Error(`${file}: a vertex is not a number`)
   for (const k of used) for (let i = 1; i < P[k].pos.length; i += 3) P[k].pos[i] = Math.max(0, P[k].pos[i])
   const parts = used.map((k) => ({ part: P[k], material: MATS[k] }))
-  const glb = writeGlb('New Texas Giant', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 46, trackLength: Math.round(LENGTH) })
+  const run = fine ? ride() : undefined
+  if (run) { console.log(run.report); was += run.nodes!.flatMap((q) => q.parts).reduce((s, q) => s + q.part.triangles, 0) }
+  const glb = writeGlb('New Texas Giant', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 46, trackLength: Math.round(LENGTH) }, run)
   console.log(`${file}: ${was} triangles, ${glb.length} bytes; ${log.join(', ')}; ${parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')}`)
   if (was > tris || glb.length > bytes) throw new Error(`${file}: over budget`)
   await Bun.write(new URL(`../models/${file}`, import.meta.url).pathname, glb)
