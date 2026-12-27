@@ -1,0 +1,15 @@
+{
+  "id": "cologne-synagoge",
+  "name": "Synagogue Köln",
+  "model": "cologne-synagoge",
+  "place": "cologne",
+  "lng": 6.93664,
+  "lat": 50.932175,
+  "bearing": 41,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/218771692"
+  ],
+  "wikidata": "Q544285"
+}

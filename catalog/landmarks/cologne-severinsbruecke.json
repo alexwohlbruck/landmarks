@@ -1,0 +1,16 @@
+{
+  "id": "cologne-severinsbruecke",
+  "name": "Severinsbrücke",
+  "model": "cologne-severinsbruecke",
+  "place": "cologne",
+  "lng": 6.9676031,
+  "lat": 50.9307444,
+  "bearing": -11.25,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q2275296",
+  "replaces": [
+    "way/375981247",
+    "way/823881795"
+  ]
+}

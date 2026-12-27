@@ -1,0 +1,14 @@
+{
+  "id": "ilm-skyline-center",
+  "name": "Skyline Center",
+  "model": "ilm-skyline-center",
+  "place": "wilmington-area",
+  "lng": -77.94977,
+  "lat": 34.24636,
+  "bearing": 354.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/958652647"
+  ]
+}

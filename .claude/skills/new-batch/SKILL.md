@@ -6,7 +6,7 @@ argument-hint: "[city or park]"
 
 # New batch
 
-Recommended models: Astra, Claude Opus 5.5 or newer, or Claude Fable 5.1
+Recommended models: Astra, Claude Opus 5.6 or newer, or Claude Fable 5.1
 or newer. If you are not one of these, tell the user so before starting.
 
 Lead one batch of landmarks. The user may have named the city already:
@@ -48,8 +48,10 @@ before building), each model as it passes review, and the draft PR link at
 the end.
 
 The draft PR's body must start with the 3D viewer links from
-`bun run viewer-links`, run once the PR is open. Never commit contact sheets
-or renders. When you hand back, give the user the PR's viewer link,
+`bun run viewer-links`, then the contact sheets from
+`bun run sheet --terrain --branch-diff --upload --out preview/sheets`, both
+run once the PR is open. The sheets are uploaded to GitHub; never commit
+contact sheets or renders. When you hand back, give the user the PR's viewer link,
 `https://landmarks.barrelman.dev/viewer.html?pr=<number>`.
 
 Before handing off, run types, tests, validation, and the static build. Check

@@ -1,0 +1,62 @@
+{
+  "id": "wsnc-bailey-power-plant",
+  "file": "models/wsnc-bailey-power-plant.glb",
+  "detail": "models/wsnc-bailey-power-plant.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wsnc-bailey-power-plant.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "tags": [
+    "historic",
+    "industrial",
+    "power-station",
+    "chimney"
+  ],
+  "description": "The 1947 brick power station of the R. J. Reynolds Tobacco Company, now offices and restaurants in Innovation Quarter, with its smokestack lettered R.J.R. Tob. Co. in white brick.",
+  "references": [
+    {
+      "title": "Winston-Salem - Downtown",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Downtown.jpg",
+      "author": "P. Hughes",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "RJR Tobacco",
+      "url": "https://commons.wikimedia.org/wiki/File:RJR_Tobacco.JPG",
+      "author": "Alexisrael",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "R. J. R. Tob. Co.",
+      "url": "https://commons.wikimedia.org/wiki/File:R._J._R._Tob._Co._(30881830864).jpg",
+      "author": "Paul Sableman",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery, Forsyth County, 2026-02-28",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "National Register of Historic Places registration form: Winston-Salem Tobacco Historic District",
+      "url": "https://files.nc.gov/ncdcr/nr/FY3151.pdf"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

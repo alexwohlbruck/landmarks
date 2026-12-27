@@ -31,6 +31,10 @@
  * Victory's pose (flared robe, right arm raised forward, the palm frond
  * upright in her left hand, broad wings). The pedestal's carved inscription
  * and the small bronze details are left out.
+ *
+ * Bare metal (STYLE.md): gilding, clean and shiny in
+ * "Angel, horse & Sherman at Grand Army Plaza in Manhattan 01.jpg",
+ * Jay Dobkin, CC BY-SA 4.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { finishModel, prism } from './nyc-570-lexington'
@@ -111,7 +115,7 @@ function build() {
   finishModel('William Tecumseh Sherman Monument', 'nyc-sherman-monument', [
     { part: granite, material: { name: 'pink-granite', color: 0xdcc2b5, roughness: 0.85 } },
     { part: steps, material: { name: 'granite-steps', color: 0xd6cfc6, roughness: 0.85 } },
-    { part: gold, material: { name: 'gilding', color: 0xdcb35a, roughness: 0.45 } },
+    { part: gold, material: { name: 'gilding', color: 0xf4bd5a, roughness: 0.35, metal: 1 } },
   ], { bearing: 28, osm: 'way/988716842', height: 7.8 }, 5000)
 }
 

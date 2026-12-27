@@ -22,6 +22,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -48,8 +60,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:Three_stadiums.jpg",
       "author": "Ktr101",
       "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "John A Roebling Suspension Bridge Cincinnati September 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:John_A_Roebling_Suspension_Bridge_Cincinnati_September_2026.jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Paul Brown Stadium.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium.JPG",
+      "author": "Unknown author (no machine-readable author)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Paul Brown Stadium interior 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium_interior_2017.jpg",
+      "author": "JonRidinger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cincinnati-paul-brown-stadium.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cincinnati-paul-brown-stadium.jpg",
+      "author": "Unknown author",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cincinnati at night 2022a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cincinnati_at_night_2022a.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/cin-paycor-stadium.glb",
-  "source": "generators/cin-paycor-stadium.ts"
+  "source": "generators/cin-paycor-stadium.ts",
+  "detail": "models/cin-paycor-stadium.detail.glb",
+  "detailZoom": 16
 }

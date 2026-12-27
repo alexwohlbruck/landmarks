@@ -3,7 +3,7 @@
 Instructions for AI coding agents working in this repo (Claude Code, Codex,
 Cursor, Copilot, Gemini CLI and others).
 
-Recommended models: Astra, Claude Opus 5.5 or newer, or Claude Fable 5.1 or
+Recommended models: Astra, Claude Opus 5.6 or newer, or Claude Fable 5.1 or
 newer. Building a landmark means judging renders against photos, and other
 models tend to stop before the model matches. If you are not one of these,
 tell the user so before starting.
@@ -54,11 +54,15 @@ Anywhere else, read the file and follow it step by step. Ignore the
 - **Compare renders with photos.** Render with `bun run preview` and put
   each view beside a photo from the same direction. Don't call a model done
   until you have named what still differs.
-- **3D preview links, always.** Every pull request that adds or changes a
-  model starts its body with the output of `bun run viewer-links`, run once
-  the PR is open, as `docs/reference.md` describes. The links open the
-  models in the website's 3D viewer at the PR's newest push, so they never
-  need redoing. Never commit images (contact sheets, renders) to the repo.
+- **3D preview links and contact sheets, always.** Every pull request that
+  adds or changes a model starts its body with the output of
+  `bun run viewer-links`, then its contact sheets from
+  `bun run sheet --terrain --branch-diff --upload --out preview/sheets`,
+  both run once the PR is open, as `docs/reference.md` describes. The links
+  open the models in the website's 3D viewer at the PR's newest push. The
+  sheets go up as assets of the `review-images` GitHub release, never into
+  the repo: never commit images (contact sheets, renders). Redo the sheets
+  after any change to a model.
   When you hand model work back, give the user the PR's viewer link
   (`https://landmarks.barrelman.dev/viewer.html?pr=<number>`), or
   `bun run viewer <id>` before there is a PR. When reviewing someone else's
@@ -66,6 +70,11 @@ Anywhere else, read the file and follow it step by step. Ignore the
 - **Credit the author.** Ask who to credit as a model's creator and their
   GitHub username (or GitLab, Codeberg or Bitbucket username, or profile
   URL) unless the user has said. Never guess one.
+- **Credit the artists and architects.** When a model depicts someone's art
+  or architecture (a mural, a sculpture, a designed building or bridge), add
+  them to its `credits` with a `role` that says what they made and a checked
+  `url` to their website or biography page, such as Wikipedia. Never guess a
+  name or a link. See `credits` in [`docs/reference.md`](docs/reference.md).
 - **Screenshots in Parchment.** To see a model in the real map app
   (`tools/app-shot.mjs`), use a Parchment dev or preview server, not
   production: production's API refuses other origins. Sign in without the

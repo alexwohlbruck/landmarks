@@ -22,6 +22,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -84,8 +96,52 @@
       "url": "https://commons.wikimedia.org/wiki/File:Cowboys-Stadium-Night.jpg",
       "author": "Alienevil",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "AT&T Stadium Aerial.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:AT%26T_Stadium_Aerial.jpeg",
+      "author": "unknown (blank on Commons)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "AT&T Stadium, Arlington, Texas, United States.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:AT%26T_Stadium,_Arlington,_Texas,_United_States.jpg",
+      "author": "Michael Barera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Outside North End Zone (10143490583).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_North_End_Zone_(10143490583).jpg",
+      "author": "Arthur LeBon",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "ATT Stadium Parking.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:ATT_Stadium_Parking.jpg",
+      "author": "Murphpics",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS NAIP orthophoto",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA/USGS",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar TX_Pecos_Dallas_B3_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/126704934, way/47086748, way/126702663",
+      "url": "https://www.openstreetmap.org/way/126704934",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/dal-att-stadium.glb",
-  "source": "generators/dal-att-stadium.ts"
+  "source": "generators/dal-att-stadium.ts",
+  "detail": "models/dal-att-stadium.detail.glb",
+  "detailZoom": 16
 }

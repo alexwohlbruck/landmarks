@@ -1,0 +1,118 @@
+{
+  "id": "stuttgart-koenigsbau",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "colonnade",
+    "shopping",
+    "neoclassical",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A 19th-century commercial and ballroom building on Schlossplatz, built in 1856-60, whose long front is an open colonnade of 34 columns and piers, broken by two projecting pedimented porticoes.",
+  "detail": "models/stuttgart-koenigsbau.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "20190225 Stuttgart, Königsbaupassagen",
+      "url": "https://commons.wikimedia.org/wiki/File:20190225_Stuttgart,_K%C3%B6nigsbaupassagen.jpg",
+      "author": "Zinnmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Königsbau Stuttgart, 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsbau_Stuttgart,_2024.jpg",
+      "author": "Szczecinolog",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Königsbau Stuttgart, 2024 (18417)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsbau_Stuttgart,_2024_(18417).jpg",
+      "author": "Szczecinolog",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Der Königsbau - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Der_K%C3%B6nigsbau_-_panoramio.jpg",
+      "author": "Красимир Косев",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Koenigsbau STR",
+      "url": "https://commons.wikimedia.org/wiki/File:Koenigsbau_STR.jpg",
+      "author": "Cornuta",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Koenigsbau Stuttgart 20060901",
+      "url": "https://commons.wikimedia.org/wiki/File:Koenigsbau_Stuttgart_20060901.jpg",
+      "author": "Rosenzweig",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Königsbau - Schlossplatz - Stuttgart - Germany 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsbau_-_Schlossplatz_-_Stuttgart_-_Germany_2017.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Königsbau - Stuttgart - Germany 2017 (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsbau_-_Stuttgart_-_Germany_2017_(2).jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Königsbau - Stuttgart - Germany 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsbau_-_Stuttgart_-_Germany_2017.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Königsbau Stuttgart (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsbau_Stuttgart_(1).JPG",
+      "author": "Avi1111 (dr. Avishai Teicher)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Königsbau Stuttgart (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsbau_Stuttgart_(2).JPG",
+      "author": "Avi1111 (dr. Avishai Teicher)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saturn, Stilwerk und Kunstmuseum - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Saturn,_Stilwerk_und_Kunstmuseum_-_panoramio.jpg",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Giant Christmas tree - Christmas at Königsbau 2022-12-31",
+      "url": "https://commons.wikimedia.org/wiki/File:Giant_Christmas_tree_-_Christmas_at_K%C3%B6nigsbau_2022-12-31.jpg",
+      "author": "Almanta",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    }
+  ],
+  "file": "models/stuttgart-koenigsbau.glb",
+  "source": "generators/stuttgart-koenigsbau.ts"
+}

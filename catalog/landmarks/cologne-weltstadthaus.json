@@ -1,0 +1,22 @@
+{
+  "id": "cologne-weltstadthaus",
+  "name": "Weltstadthaus",
+  "model": "cologne-weltstadthaus",
+  "place": "cologne",
+  "lng": 6.95274665,
+  "lat": 50.93585945,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2558678",
+  "replaces": [
+    "way/23568054",
+    "way/282443599",
+    "way/282443601",
+    "way/1414141174",
+    "way/1414145349",
+    "way/1414149105",
+    "way/1414149106",
+    "way/1414149107"
+  ]
+}

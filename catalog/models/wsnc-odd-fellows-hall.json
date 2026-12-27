@@ -1,0 +1,74 @@
+{
+  "id": "wsnc-odd-fellows-hall",
+  "file": "models/wsnc-odd-fellows-hall.glb",
+  "detail": "models/wsnc-odd-fellows-hall.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-odd-fellows-hall.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "fraternal",
+    "historic"
+  ],
+  "description": "The Sovereign Grand Lodge of the Independent Order of Odd Fellows on Trade Street: a tan-brick lodge hall with a deep bracketed cornice, a white balcony bearing the order's three links and an arched porch.",
+  "references": [
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Odd Fellows Hall, Winston-Salem, 2025-02-28-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Odd_Fellows_Hall,_Winston-Salem,_2025-02-28-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Odd Fellows Hall, Winston-Salem, 2025-02-28-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Odd_Fellows_Hall,_Winston-Salem,_2025-02-28-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Odd Fellows Hall, Winston-Salem, 2025-02-28-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Odd_Fellows_Hall,_Winston-Salem,_2025-02-28-3.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Odd Fellows Hall, Winston-Salem, 2025-02-28-4",
+      "url": "https://commons.wikimedia.org/wiki/File:Odd_Fellows_Hall,_Winston-Salem,_2025-02-28-4.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Trade Street, 4th Street, Winston-Salem, NC (49031235977)",
+      "url": "https://commons.wikimedia.org/wiki/File:Trade_Street,_4th_Street,_Winston-Salem,_NC_(49031235977).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Winston-Salem Storefront (31371169970)",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_Storefront_(31371169970).jpg",
+      "author": "Paul Sableman",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ]
+}

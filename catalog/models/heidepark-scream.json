@@ -1,0 +1,105 @@
+{
+  "id": "heidepark-scream",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "ride",
+  "tags": [
+    "drop-tower",
+    "amusement-park",
+    "tower",
+    "intamin"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/heidepark-scream.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Aerial orthophotos DOP20",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Height models DOM1 and DGM1",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/16382342",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (6)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(6).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (7)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(7).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "HeideParkScream",
+      "url": "https://commons.wikimedia.org/wiki/File:HeideParkScream.jpg",
+      "author": "Stefan Scheer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "FFTScream",
+      "url": "https://commons.wikimedia.org/wiki/File:FFTScream.JPG",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Scream 2010",
+      "url": "https://commons.wikimedia.org/wiki/File:Scream_2010.JPG",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "ScreamHP",
+      "url": "https://commons.wikimedia.org/wiki/File:ScreamHP.JPG",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Scream at Heide Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Scream_at_Heide_Park.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Heidepark, Soltau - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Heidepark,_Soltau_-_panoramio.jpg",
+      "author": "frankenwagen",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Big Loop und Scream im Hintergrund, Heide-Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Loop_und_Scream_im_Hintergrund,_Heide-Park.jpg",
+      "author": "Sven Hunzinger (joydealer)",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/heidepark-scream.glb",
+  "source": "generators/heidepark-scream.ts"
+}

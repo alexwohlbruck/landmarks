@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-odd-fellows-hall",
+  "name": "Odd Fellows Hall",
+  "model": "wsnc-odd-fellows-hall",
+  "place": "winston-salem-area",
+  "lng": -80.2461974,
+  "lat": 36.0988329,
+  "bearing": 352.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/601144453"
+  ]
+}

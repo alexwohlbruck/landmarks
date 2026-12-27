@@ -159,7 +159,7 @@ merges:
     "reviewStatus": "unreviewed",
     "credits": [
       { "name": "Alex Wohlbruck", "kind": "person", "github": "alexwohlbruck", "role": "creator" },
-      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.5", "role": "procedural modeling" }
+      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.6", "role": "procedural modeling" }
     ]
   },
   "landmark": {
@@ -304,8 +304,12 @@ landmark per line, sorted by id; if it conflicts, take either side and rerun
    - credits: per model, each photo's URL, author and licence, from the
      generator headers.
 
-Never commit contact sheets, renders or other images; `review/` is
-ignored. A model PR without the viewer links is not ready for review.
+Under the links go the contact sheets, drawn and uploaded with
+`bun run sheet --terrain --branch-diff --upload --out preview/sheets`; paste
+the Markdown it prints. They go up as assets of the `review-images` GitHub
+release, so never commit contact sheets, renders or other images; `review/`
+is ignored. A model PR without the viewer links and sheets is not ready for
+review.
 Agents always give the user the PR's viewer link when they hand work back.
 
 Don't merge the PR yourself. The user reviews it on a phone, in the 3D
@@ -384,7 +388,8 @@ release host.
 | Tool | Does |
 |---|---|
 | `bun run preview <id> [dir] [photo.png ...] [--night]` | Every review view of one model, plus photo side-by-sides |
-| `bun run sheet --terrain <id ...>` / `--branch-diff` | Contact sheets, each model by day and at night, on the map's terrain |
+| `bun run sheet --terrain <id ...>` / `--branch-diff` [`--upload`] | Contact sheets, each model by day and at night, on the map's terrain; `--upload` puts them on GitHub for the PR |
+| `bun run upload-images [--pr <n>] <png ...>` | Put other review images on GitHub for the PR description |
 | `bun tools/view.ts <id> <out> <from> [el]` | One render from any compass side, to match a photo |
 | `bun tools/montage.ts <out> <img[=label]> ...` | Photos and renders side by side, PNG or JPEG |
 | `bun tools/glb-stats.ts <id ...>` | Triangles, size, materials, bounds, budget flags |
@@ -400,6 +405,8 @@ release host.
 | `python3 tools/lidar.py find\|grid` | USGS 3DEP lidar: datasets at a point; height grid |
 | `python3 tools/lidar_frame.py` | Read a lidar grid in a model's turned frame |
 | `python3 tools/bridge_ele.py measure\|osc` | Lidar roadway heights along a bridge's ways; an osmChange adding `ele` ([`bridge-heights.md`](bridge-heights.md)) |
+| `python3 tools/bridge_roadway.py <id>`, then `bun tools/roadways.ts <id> --write` | A bridge's roadway profile from lidar, and whether its model stands in the way of it ([`bridge-heights.md`](bridge-heights.md)) |
+| `python3 tools/interchange_survey.py <id> <w,s,e,n>` | The heights of every road of an interchange from lidar, as a file for Barrelman's "Build Interchanges" |
 | `bun tools/terrain.ts grid\|check` | The map's terrain (Mapterhorn) in a model's frame; tops it buries |
 | `python3 tools/usgs.py naip\|dem` | NAIP aerial; bare-earth ground table |
 | `python3 tools/lacounty.py buildings\|dsm` | LA County lidar footprints and surface model |

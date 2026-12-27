@@ -1,0 +1,17 @@
+{
+  "id": "bremen-theater-am-goetheplatz",
+  "name": "Theater am Goetheplatz",
+  "model": "bremen-theater-am-goetheplatz",
+  "place": "bremen",
+  "wikidata": "Q2416007",
+  "lng": 8.81548,
+  "lat": 53.07197,
+  "bearing": 357,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/164861751",
+    "way/219737992",
+    "way/224959438"
+  ]
+}

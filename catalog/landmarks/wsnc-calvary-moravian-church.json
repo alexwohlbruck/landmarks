@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-calvary-moravian-church",
+  "name": "Calvary Moravian Church",
+  "model": "wsnc-calvary-moravian-church",
+  "place": "winston-salem-area",
+  "lng": -80.2498151,
+  "lat": 36.0961679,
+  "bearing": -9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/674348728"
+  ]
+}

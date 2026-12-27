@@ -1,0 +1,26 @@
+{
+  "landmark": "van-lions-gate-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [4755915],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [70954668],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [70954672],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

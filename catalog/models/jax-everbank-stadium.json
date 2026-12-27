@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -41,8 +53,46 @@
       "author": "Michael Rivera",
       "license": "CC BY-SA 3.0",
       "url": "https://commons.wikimedia.org/wiki/File:Everbank_Field,_Gate_1.JPG"
+    },
+    {
+      "title": "JAX Jags stadium 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:JAX_Jags_stadium_1.jpg",
+      "author": "Keiteay",
+      "license": "CC0"
+    },
+    {
+      "title": "JAX Jags stadium 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:JAX_Jags_stadium_2.jpg",
+      "author": "Keiteay",
+      "license": "CC0"
+    },
+    {
+      "title": "Chiefs at Jaguars (53314548454).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Chiefs_at_Jaguars_(53314548454).jpg",
+      "author": "elisfkc2",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Chiefs at Jaguars (53314666155).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Chiefs_at_Jaguars_(53314666155).jpg",
+      "author": "elisfkc2",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar FL_Peninsular_FDEM_Duval_2018",
+      "url": "https://apps.nationalmap.gov/downloader/",
+      "author": "U.S. Geological Survey",
+      "license": "public domain"
+    },
+    {
+      "title": "NAIP orthophoto 2023, Florida",
+      "url": "https://apps.nationalmap.gov/downloader/",
+      "author": "U.S. Department of Agriculture / U.S. Geological Survey",
+      "license": "public domain"
     }
   ],
   "file": "models/jax-everbank-stadium.glb",
-  "source": "generators/jax-everbank-stadium.ts"
+  "source": "generators/jax-everbank-stadium.ts",
+  "detail": "models/jax-everbank-stadium.detail.glb",
+  "detailZoom": 16
 }

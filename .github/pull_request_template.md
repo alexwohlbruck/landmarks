@@ -15,8 +15,19 @@ Once this pull request is open, paste the output of:
     bun run viewer-links
 
 It links each model in the website's 3D viewer, on the map's terrain, at
-this pull request's newest push, so the links never need redoing. Don't
-commit images: no contact sheets or renders in the repo.
+this pull request's newest push, so the links never need redoing.
+-->
+
+## Contact sheets
+
+<!--
+Paste the Markdown printed by:
+
+    bun run sheet --terrain --branch-diff --upload --out preview/sheets
+
+It uploads the sheets to the repository's review-images release. Don't
+commit images: no contact sheets or renders in the repo. From a fork,
+drag the sheets in here instead.
 -->
 
 ## Photos and credits

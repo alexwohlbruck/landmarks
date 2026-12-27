@@ -1,0 +1,126 @@
+{
+  "id": "cologne-st-ursula",
+  "file": "models/cologne-st-ursula.glb",
+  "source": "generators/cologne-st-ursula.ts",
+  "description": "Romanesque and Gothic church whose square west tower carries a baroque slate cap with a golden crown; a Romanesque nave leads to a tall Gothic choir, with a wide Gothic aisle on the south.",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque",
+    "gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-st-ursula.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q266866",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. Ursula Köln (5020-22).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ursula_Köln_(5020-22).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Ursula Köln (5014-16).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ursula_Köln_(5014-16).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Ursula, Köln-4316.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ursula,_Köln-4316.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Ursula und Hansahochhaus Köln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ursula_und_Hansahochhaus_Köln.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln - Sankt Ursula 05 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_-_Sankt_Ursula_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln - Sankt Ursula 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_-_Sankt_Ursula_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln Basilika St. Ursula 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Basilika_St._Ursula_2.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln Basilika St. Ursula 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Basilika_St._Ursula_3.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Ursula (Köln) 153803.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ursula_(Köln)_153803.jpg",
+      "author": "Quahadi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne St Ursula 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_St_Ursula_02.JPG",
+      "author": "Warburg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Ursula Köln, Außenansicht der Fenster.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ursula_Köln,_Außenansicht_der_Fenster.JPG",
+      "author": "Kathleen Palnau",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Koeln in Bildern, Tafel 58. Die Ursulakirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_in_Bildern,_Tafel_58._Die_Ursulakirche.jpg",
+      "author": "unknown",
+      "license": "Public domain"
+    },
+    {
+      "title": "Grundriss St. Ursula Köln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundriss_St._Ursula_Köln.jpg",
+      "author": "Triptychon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne - Basilika St. Ursula.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_-_Basilika_St._Ursula.jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ jobs:
       - run: bun run build
       # Images bloat every clone for good; pull requests link the 3D viewer instead.
       - name: No review images
-        run: test ! -e review || { echo "::error::review/ is committed; images don't belong in the repo, link the 3D viewer instead (bun run viewer-links)"; exit 1; }
+        run: test ! -e review || { echo "::error::review/ is committed; images don't belong in the repo, upload them instead (bun run sheet --upload)"; exit 1; }
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

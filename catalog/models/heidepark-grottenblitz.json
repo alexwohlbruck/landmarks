@@ -1,0 +1,78 @@
+{
+  "id": "heidepark-grottenblitz",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/heidepark-grottenblitz.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOP20 aerial, 2026-05-02",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "Grottenblitz.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grottenblitz.JPG",
+      "author": "Christophe95",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (42).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_%2842%29.jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (43).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_%2843%29.jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (57).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_%2857%29.jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (58).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_%2858%29.jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (65).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_%2865%29.jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/heidepark-grottenblitz.glb",
+  "source": "generators/heidepark-grottenblitz.ts"
+}

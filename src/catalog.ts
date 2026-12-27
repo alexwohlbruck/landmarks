@@ -66,6 +66,27 @@ export type CatalogModel = {
   detail?: string
   /** Smallest zoom the detail model is drawn at; 17 when absent. */
   detailZoom?: number
+  /** For a model with something below the ground: a pool, a pit, a stair down. */
+  opening?: Opening
+}
+
+/**
+ * Where a map that can open its ground does so. A map that cannot ignores it
+ * and draws the model as ever, so the model alone must look right on closed
+ * ground.
+ */
+export type Opening = {
+  /**
+   * Rings of [x, z] metres in the model's own frame (+X east, +Z south),
+   * not closed, on the ground's level. A ring inside another is a hole in it.
+   */
+  outline: [number, number][][]
+  /**
+   * A GLB in the same frame, drawn instead of the model while the ground is
+   * open: the whole landmark with all that is below. Absent when the model
+   * itself reaches down.
+   */
+  below?: string
 }
 
 export type CatalogLandmark = {
@@ -104,6 +125,22 @@ const safePath = (file: string) => !file.includes('..') && !file.startsWith('/')
  * y = 0 is wrong, and should be fixed in the model.
  */
 export const MAX_ELEVATION_M = 200
+
+/** Most rings and points of an opening's outline, and metres from the origin. */
+export const MAX_OPENING = { rings: 64, points: 2048, reach: 2000 }
+
+/** What is wrong with an opening, for messages; nothing when it is fine. */
+function openingProblems({ outline, below }: Opening): string[] {
+  const problems: string[] = []
+  if (below !== undefined && !(below.endsWith('.glb') && safePath(below))) problems.push('opening.below must be a .glb inside the repo')
+  if (!Array.isArray(outline) || !outline.length || outline.some(r => !Array.isArray(r) || r.length < 3)) return [...problems, 'opening.outline needs rings of at least 3 points']
+  const points = outline.flat()
+  if (points.some(p => p.length !== 2 || !p.every(v => Number.isFinite(v) && Math.abs(v) <= MAX_OPENING.reach))) return [...problems, `opening.outline points must be [x, z] metres within ±${MAX_OPENING.reach}`]
+  if (outline.length > MAX_OPENING.rings || points.length > MAX_OPENING.points) problems.push(`opening.outline may have ${MAX_OPENING.rings} rings and ${MAX_OPENING.points} points`)
+  const area = (r: [number, number][]) => r.reduce((sum, [x, z], i) => sum + x * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * z, 0) / 2
+  if (outline.some(r => !(Math.abs(area(r)) >= 0.01))) problems.push('opening.outline has a ring without an area')
+  return problems
+}
 
 /** What a placement without `minzoom` gets: the zoom Barrelman has always used. */
 export const DEFAULT_MIN_ZOOM = 14
@@ -148,6 +185,7 @@ export function validateCatalog(catalog: Catalog): string[] {
     }
     if (m.detailZoom !== undefined && !(m.detail && m.detailZoom >= 0 && m.detailZoom <= 24))
       problems.push(`model "${m.id}": detailZoom must be 0-24, on a model with a detail file`)
+    if (m.opening) for (const problem of openingProblems(m.opening)) problems.push(`model "${m.id}": ${problem}`)
     if (m.license !== undefined && !m.license.trim()) problems.push(`model "${m.id}": license must not be empty`)
     if (!creditsFor(m).length) problems.push(`model "${m.id}": author or credits is required`)
     for (const credit of m.credits ?? []) {

@@ -3,7 +3,8 @@
  *
  *   bun tools/glb-stats.ts <id|model.glb> ...
  *
- * Prints, per model: triangles, size, materials (by name), the bounds in its
+ * Prints, per model: triangles, size, materials (by name, and for bare metal
+ * its metal and roughness values), the bounds in its
  * own frame (x east, y up, z south, metres) and its height, and flags
  * anything over budget: more than 5,000 triangles (6,500 is the ceiling for
  * the most complex models), more than 250 KB, more than six materials, or a
@@ -14,6 +15,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { glbBounds, parseGlb, triangleCount } from '../src/glb'
+import { metalOf } from '../src/metal-sky'
 
 const ROOT = join(import.meta.dir, '..')
 const ids = process.argv.slice(2)
@@ -33,7 +35,8 @@ for (const id of ids) {
     }
   const tris = triangleCount(bytes), kb = bytes.length / 1024
   const detail = /\.detail(\.glb)?$/.test(id)
-  const mats: string[] = (json.materials ?? []).map((m: any) => m.name)
+  const mats: string[] = (json.materials ?? []).map((m: any) =>
+    metalOf(m) ? `${m.name}[metal ${+metalOf(m).toFixed(2)} rough ${+(m.pbrMetallicRoughness.roughnessFactor ?? 1).toFixed(2)}]` : m.name)
   // Hard limits fail the run; 5,000-6,500 triangles is allowed for the most complex models only.
   const hard = [
     tris > (detail ? 40000 : 6500) ? `over ${detail ? '40,000' : '6,500'} tris` : '',

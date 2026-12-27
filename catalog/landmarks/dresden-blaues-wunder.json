@@ -1,0 +1,15 @@
+{
+  "id": "dresden-blaues-wunder",
+  "name": "Blaues Wunder",
+  "model": "dresden-blaues-wunder",
+  "place": "dresden",
+  "wikidata": "Q567518",
+  "lng": 13.81006,
+  "lat": 51.05337,
+  "bearing": 58.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/376265021"
+  ]
+}

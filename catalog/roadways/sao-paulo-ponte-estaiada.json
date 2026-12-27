@@ -1,0 +1,20 @@
+{
+  "landmark": "sao-paulo-ponte-estaiada",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [96097835],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [126052480],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

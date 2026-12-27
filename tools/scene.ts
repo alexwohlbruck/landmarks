@@ -106,7 +106,7 @@ for (let j = 0, t = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
   const a = j * rx + i, b = a + 1, c = a + rx, d = c + 1
   ix.set([a, c, b, b, c, d], t); t += 6
 }
-const mat = { name: 'terrain', doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [0.37, 0.42, 0.31, 1], roughnessFactor: 1 } }
+const mat = { name: 'terrain', doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [0.37, 0.42, 0.31, 1], metallicFactor: 0, roughnessFactor: 1 } }
 primitives.unshift({ p, n: nrm, uv: null, ix, mat, flood: null })
 
 const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]

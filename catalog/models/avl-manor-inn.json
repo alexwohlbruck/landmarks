@@ -1,0 +1,148 @@
+{
+  "id": "avl-manor-inn",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "historic",
+    "shingle-style",
+    "tudor-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A resort inn of 1899 by Bradford L. Gilbert in Albemarle Park, enlarged in 1903 and 1913-14, with green shingled gables over half-timbering; now apartments.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Manor and Cottages",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Manor_and_Cottages.jpg",
+      "author": "Bill Fitzpatrick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Asheville North Carolina",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_North_Carolina.jpg",
+      "author": "Dfcoe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Manor Inn, Asheville in Winter 2010 - 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville_in_Winter_2010_-_2.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Manor Inn, Asheville in Winter 2010 - 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville_in_Winter_2010_-_4.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Manor Inn, Asheville in Winter 2010 - 7",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville_in_Winter_2010_-_7.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (46743338791)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(46743338791).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (46743338171)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(46743338171).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (46743337601)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(46743337601).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (46743342151)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(46743342151).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (32868018578)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(32868018578).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (32868015668)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(32868015668).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (45827735325)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(45827735325).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (32868017438)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(32868017438).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville in Winter 2010 - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville_in_Winter_2010_-_1.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Manor Inn, Asheville in Winter 2010 - 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville_in_Winter_2010_-_3.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Manor Inn, Asheville in Winter 2010 - 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville_in_Winter_2010_-_5.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Manor Inn, Asheville in Winter 2010 - 6",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville_in_Winter_2010_-_6.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (39778022443)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(39778022443).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Manor Inn, Asheville, NC (46743336171)",
+      "url": "https://commons.wikimedia.org/wiki/File:Manor_Inn,_Asheville,_NC_(46743336171).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/avl-manor-inn.glb",
+  "source": "generators/avl-manor-inn.ts",
+  "detail": "models/avl-manor-inn.detail.glb",
+  "detailZoom": 16
+}

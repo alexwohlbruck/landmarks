@@ -1,0 +1,20 @@
+{
+  "landmark": "london-millennium-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [7225364, 3713268, 7225356, 7225360],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [7225371],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

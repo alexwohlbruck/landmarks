@@ -1,0 +1,19 @@
+{
+  "id": "heidepark-grottenblitz",
+  "name": "Grottenblitz",
+  "model": "heidepark-grottenblitz",
+  "place": "heide-park",
+  "lng": 9.8810717,
+  "lat": 53.0227632,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/283786859",
+    "way/1005911467",
+    "way/1005911468",
+    "way/279432561",
+    "way/129229968",
+    "way/129229950"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "bremen-universum",
+  "file": "models/bremen-universum.glb",
+  "source": "generators/bremen-universum.ts",
+  "detail": "models/bremen-universum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "science-museum",
+    "museum",
+    "modern",
+    "steel"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Science centre by the university in Bremen, opened in 2000 to a design by Thomas Klumpp, two shells of stainless-steel shingles like a whale or an opened mussel, parted by a glazed slit and standing in a pond.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Universum Bremen-2024-msu-8084-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum_Bremen-2024-msu-8084-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universum-Bremen-Nacht-Ostfriesland-2026-02-msu-3146-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum-Bremen-Nacht-Ostfriesland-2026-02-msu-3146-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universum-Bremen-Nacht-Ostfriesland-2026-02-msu-992-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum-Bremen-Nacht-Ostfriesland-2026-02-msu-992-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universum Bremen068.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum_Bremen068.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Universum Bremen074.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum_Bremen074.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Universum Bremen085.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum_Bremen085.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Universum Bremen087.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum_Bremen087.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Universum Bremen091.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum_Bremen091.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Universum® Science Center, Bremen, Germany.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum%C2%AE_Science_Center,_Bremen,_Germany.jpg",
+      "author": "Javier Carro",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Universum Bremen IMG 7350WI.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Universum_Bremen_IMG_7350WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UniversumBremen2025-04-13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:UniversumBremen2025-04-13.jpg",
+      "author": "Peterleth",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen erster flug 0514.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_erster_flug_0514.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen erster flug 0519a.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_erster_flug_0519a.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen erster flug 0522a.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_erster_flug_0522a.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

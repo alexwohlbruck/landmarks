@@ -23,6 +23,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -67,8 +79,40 @@
       "url": "https://www.flickr.com/photos/37171504@N00/14430381546",
       "author": "compujeramey",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kauffman Stadium exterior July 26 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kauffman_Stadium_exterior_July_26_2019.jpg",
+      "author": "Jordano53",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kauffman Stadium pano July 26 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kauffman_Stadium_pano_July_26_2019.jpg",
+      "author": "Jordano53",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Truman Sports Complex Aerial.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Truman_Sports_Complex_Aerial.jpg",
+      "author": "U.S. Air National Guard photo by Staff Sgt. Patrick Evenson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kauffman2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kauffman2017.jpg",
+      "author": "Chibears85",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kauffman Stadium, Upper Deck seats.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kauffman_Stadium,_Upper_Deck_seats.JPG",
+      "author": "Mr.Konerko",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/kc-kauffman-stadium.glb",
-  "source": "generators/kc-kauffman-stadium.ts"
+  "source": "generators/kc-kauffman-stadium.ts",
+  "detail": "models/kc-kauffman-stadium.detail.glb",
+  "detailZoom": 16
 }

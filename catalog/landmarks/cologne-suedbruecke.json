@@ -1,0 +1,26 @@
+{
+  "id": "cologne-suedbruecke",
+  "name": "Südbrücke",
+  "model": "cologne-suedbruecke",
+  "place": "cologne",
+  "lng": 6.9730447,
+  "lat": 50.9170782,
+  "bearing": -20,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q884146",
+  "replaces": [
+    "way/375988772",
+    "way/824218838",
+    "way/824218839",
+    "way/824218840",
+    "way/824218841",
+    "way/824218842",
+    "way/320537844",
+    "way/320537845",
+    "way/284267650",
+    "way/284267682",
+    "way/833165283",
+    "way/833165284"
+  ]
+}

@@ -192,6 +192,13 @@ export type MaterialSpec = {
   /** sRGB hex, as a designer would write it. */
   color: number
   roughness?: number
+  /**
+   * Bare, clean metal, 0–1: glTF's `metallicFactor`, 0 when left out. 1 for
+   * polished steel, gold leaf or new copper; `roughness` then says how
+   * polished (about 0.1) or brushed (0.35–0.5) it is. Painted or weathered
+   * metal stays 0. See "Bare metal" in STYLE.md.
+   */
+  metal?: number
   doubleSided?: boolean
   /**
    * Below 1, a translucent surface: written as glTF `alphaMode: 'BLEND'` with
@@ -217,6 +224,11 @@ export type MaterialSpec = {
    * Written as the `_FLOODLIGHT` attribute; see Night in `STYLE.md`.
    */
   floodlight?: (p: V3, n: V3) => number
+  /**
+   * The part's UVs number its window panes instead of placing a picture, and
+   * are written as the `_PANES` attribute; see Night in `STYLE.md`.
+   */
+  panes?: boolean
 }
 
 /** A quaternion, [x, y, z, w], in the map frame like everything else here. */
@@ -351,13 +363,14 @@ export function writeGlb(
       const known = share ? materials.findIndex((m) => m.name === material.name) : -1
       const index = known >= 0 ? known : addMaterial(material)
       const textured = !!(material.mask || material.texture)
-      const { pos, nrm, uv, index: corners } = weld(part, textured)
+      const { pos, nrm, uv, index: corners } = weld(part, textured || !!material.panes)
       const flood = material.floodlight && floodlightOf(pos, nrm, material.floodlight)
       primitives.push({
         attributes: {
           POSITION: accessor(pos, 'VEC3', 34962, true),
           NORMAL: accessor(nrm, 'VEC3', 34962),
           ...(textured ? { TEXCOORD_0: accessor(uv, 'VEC2', 34962) } : {}),
+          ...(material.panes && !textured ? { _PANES: accessor(uv, 'VEC2', 34962) } : {}),
           ...(flood ? { _FLOODLIGHT: accessor(flood, 'SCALAR', 34962) } : {}),
         },
         indices: accessor(corners, 'SCALAR', 34963),
@@ -368,11 +381,13 @@ export function writeGlb(
   }
 
   const addMaterial = (material: MaterialSpec) => {
+    const metal = material.metal ?? 0
+    if (!(metal >= 0 && metal <= 1)) throw new Error(`${material.name}: metal ${metal} must be from 0 to 1`)
     const m: any = {
       name: material.name,
       pbrMetallicRoughness: {
         baseColorFactor: [...linear(material.color), material.opacity ?? 1],
-        metallicFactor: 0,
+        metallicFactor: metal,
         roughnessFactor: material.roughness ?? 0.85,
       },
     }

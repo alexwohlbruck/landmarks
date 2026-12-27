@@ -1,0 +1,23 @@
+{
+  "id": "bremen-fallturm",
+  "name": "Fallturm Bremen",
+  "model": "bremen-fallturm",
+  "place": "bremen",
+  "wikidata": "Q1394759",
+  "lng": 8.857903,
+  "lat": 53.110365,
+  "bearing": 26.4,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "relation/3342534",
+    "way/4986345",
+    "way/180344326",
+    "way/180344331",
+    "way/248045238",
+    "way/248045246",
+    "way/248045247",
+    "way/248045272",
+    "way/248143942"
+  ]
+}

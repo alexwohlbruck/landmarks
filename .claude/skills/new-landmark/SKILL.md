@@ -6,7 +6,7 @@ argument-hint: "[landmark name, city]"
 
 # New landmark
 
-Recommended models: Astra, Claude Opus 5.5 or newer, or Claude Fable 5.1
+Recommended models: Astra, Claude Opus 5.6 or newer, or Claude Fable 5.1
 or newer. If you are not one of these, tell the user so before starting.
 
 Build one landmark model end to end. The user may have named it already:
@@ -36,6 +36,10 @@ front. Work the rest out yourself:
   roles. Every AI credit requires a separate `model` field naming the actual
   LLM. Never guess a username. Preserve existing credit when updating a
   model.
+- **Artists and architects.** If the model depicts someone's art or
+  architecture, credit them too, with a `role` that says what they made and a
+  checked link to their website or biography page (see `credits` in
+  `docs/reference.md`).
 - **Place.** Reuse an explicit `catalog/places/` ID or add a durable record for
   the city, town, site, or remote region; include its parents when needed.
 
@@ -140,8 +144,11 @@ whatever they choose: `bun run viewer <id>` before there is a pull request,
 and the PR's viewer link once there is one.
 
 A pull request's body always starts with the output of
-`bun run viewer-links`, run once the PR is open (`docs/reference.md`, "3D
-preview in the PR description"). Never commit renders or contact sheets.
+`bun run viewer-links`, then the contact sheets from
+`bun run sheet --terrain --branch-diff --upload --out preview/sheets`, both
+run once the PR is open (`docs/reference.md`, "3D preview in the PR
+description"). The sheets are uploaded to GitHub, never committed; never
+commit renders or contact sheets.
 
 ## Public catalog metadata
 

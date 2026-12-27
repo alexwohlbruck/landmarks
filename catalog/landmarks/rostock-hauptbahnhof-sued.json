@@ -1,0 +1,30 @@
+{
+  "id": "rostock-hauptbahnhof-sued",
+  "name": "Rostock Hauptbahnhof, Empfangsgebäude Süd",
+  "model": "rostock-hauptbahnhof-sued",
+  "place": "rostock",
+  "lng": 12.1301233,
+  "lat": 54.0778537,
+  "bearing": 49,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/33896805",
+    "way/208483310",
+    "way/208483311",
+    "way/208483312",
+    "way/208483313",
+    "way/208483314",
+    "way/208483315",
+    "way/208483316",
+    "way/208483317",
+    "way/208483320",
+    "way/208483321",
+    "way/208483322",
+    "way/208483323",
+    "way/208483324",
+    "way/208483325",
+    "way/1042693888",
+    "way/980540207"
+  ]
+}

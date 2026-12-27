@@ -52,7 +52,7 @@
  *  - the low wings 5.5 m (estimated, photos);
  *  - the bell tower 61.6 m with its cross (published, en.wikipedia; OSM
  *    60), its bell opening 41-52 m (estimated, Kakidai, Wiiii).
- * Colours: stainless steel #cdd1d5 (photos: bright, between #bfc4c8 in
+ * Colours: stainless steel #dadee1 (photos: bright, between #bfc4c8 in
  * shade and near-white in sun); the wings and the tower board-marked
  * concrete #bdb8ae; the glass in the palette's window slate.
  *
@@ -76,6 +76,10 @@
  * ribs at 2 m, left out); OSM's cross is longer (63 m) than the published
  * 55.5 m plan: OSM is followed; the wings' heights vary in reality and are
  * drawn at one height.
+ *
+ * Bare metal (STYLE.md): steel cladding, clean and shiny in
+ * "St. Mary's Cathedral Tokyo.jpg",
+ * Kakidai, CC BY-SA 4.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -204,7 +208,7 @@ function build(L: Lod) {
   }
 
   return [
-    { part: steel, material: finish('stainless-steel', 0xcdd1d5, 0.45) },
+    { part: steel, material: finish('stainless-steel', 0xdadee1, 0.4, 1) },
     { part: glass, material: PALETTE.window },
     { part: conc, material: finish('concrete', 0xbdb8ae) },
     { part: dark, material: finish('dark-opening', 0x5d636a) },

@@ -1,0 +1,15 @@
+{
+  "id": "cologne-bayenturm",
+  "name": "Bayenturm",
+  "model": "cologne-bayenturm",
+  "place": "cologne",
+  "lng": 6.9670238,
+  "lat": 50.9237446,
+  "bearing": 18.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/26230282"
+  ],
+  "wikidata": "Q812121"
+}

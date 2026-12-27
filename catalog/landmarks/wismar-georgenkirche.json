@@ -1,0 +1,32 @@
+{
+  "id": "wismar-georgenkirche",
+  "name": "St.-Georgen-Kirche",
+  "model": "wismar-georgenkirche",
+  "place": "wismar",
+  "lng": 11.46054,
+  "lat": 53.89068,
+  "bearing": 357.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1508738",
+  "replaces": [
+    "way/193120840",
+    "way/688118794",
+    "way/688118795",
+    "way/688118796",
+    "way/688118797",
+    "way/688118798",
+    "way/688118799",
+    "way/688118800",
+    "way/688118801",
+    "way/688211311",
+    "way/688211312",
+    "way/688211313",
+    "way/688211314",
+    "way/688211315",
+    "way/688211316",
+    "way/688211317",
+    "way/688211318",
+    "way/688827225"
+  ]
+}

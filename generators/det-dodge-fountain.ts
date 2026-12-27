@@ -63,6 +63,10 @@
  * #7a4a3c in the evening photo -> #b07c69. Night: the fountain's lights sit
  * under the ring and at the legs' feet; the steel carries a _FLOODLIGHT
  * wash, strongest on its underside.
+ *
+ * Bare metal (STYLE.md): steel ring and legs, clean and shiny in
+ * "Dodge Fountain in Hart Plaza - front.jpg",
+ * Al R, CC BY-SA 2.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { finishModel } from './nyc-570-lexington'
@@ -107,7 +111,7 @@ function build() {
 
   const flood = (_p: V3, n: V3) => (n[2] < -0.3 ? 0.9 : 0.35)
   finishModel('Horace E. Dodge and Son Memorial Fountain', 'det-dodge-fountain', [
-    { part: steel, material: { name: 'stainless-steel', color: 0xcdd0d1, roughness: 0.35, floodlight: flood } },
+    { part: steel, material: { name: 'stainless-steel', color: 0xdadee1, roughness: 0.35, metal: 1, floodlight: flood } },
     { part: granite, material: { name: 'red-granite', color: 0xb07c69, roughness: 0.7 } },
   ], { bearing: 330, osm: 'node/1215294644', height: ZR + B }, 5000)
 }

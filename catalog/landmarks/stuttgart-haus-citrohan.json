@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-haus-citrohan",
+  "name": "Haus Citrohan",
+  "model": "stuttgart-haus-citrohan",
+  "place": "stuttgart",
+  "lng": 9.1773984,
+  "lat": 48.7997851,
+  "bearing": 7.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q62843101",
+  "replaces": [
+    "way/67888211"
+  ]
+}

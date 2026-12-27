@@ -1,0 +1,106 @@
+{
+  "id": "wsnc-100-north-main",
+  "file": "models/wsnc-100-north-main.glb",
+  "detail": "models/wsnc-100-north-main.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wsnc-100-north-main.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "tags": [
+    "skyscraper",
+    "postmodern",
+    "office",
+    "dome"
+  ],
+  "description": "Cesar Pelli's 1995 headquarters for Wachovia, a stepped white granite tower under a ribbed granite dome shaped after the Moravian arch. The tallest building in Winston-Salem.",
+  "references": [
+    {
+      "title": "100 North Main Street",
+      "url": "https://commons.wikimedia.org/wiki/File:100_North_Main_Street.JPG",
+      "author": "James Willamor",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "100 North Main Street, Winston-Salem, 2025-02-28",
+      "url": "https://commons.wikimedia.org/wiki/File:100_North_Main_Street,_Winston-Salem,_2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "100 North Main Street (January 2023) 11",
+      "url": "https://commons.wikimedia.org/wiki/File:100_North_Main_Street_(January_2023)_11.jpg",
+      "author": "DiscoA340",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "100 North Main Street from afar",
+      "url": "https://commons.wikimedia.org/wiki/File:100_North_Main_Street_from_afar.jpg",
+      "author": "Candeadly",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "100 North Main Street, Winston-Salem",
+      "url": "https://commons.wikimedia.org/wiki/File:100_North_Main_Street,_Winston-Salem.jpg",
+      "author": "JJonahJackalope",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wachovia (Wells Fargo) Center, Winston-Salem, NC (49030988411)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wachovia_(Wells_Fargo)_Center,_Winston-Salem,_NC_(49030988411).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Wells Fargo Center Winston",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Center_Winston.JPG",
+      "author": "Alexisrael",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Wells Fargo Center in Downtown Winston-Salem, NC (30883950274)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Center_in_Downtown_Winston-Salem,_NC_(30883950274).jpg",
+      "author": "Paul Sableman",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Wells Fargo Center (30911266124)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Center_(30911266124).jpg",
+      "author": "Paul Sableman",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "100 North Main Street at Night 13",
+      "url": "https://commons.wikimedia.org/wiki/File:100_North_Main_Street_at_Night_13.jpg",
+      "author": "DiscoA340",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "NC OneMap latest orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "100 North Main Street",
+      "url": "https://en.wikipedia.org/wiki/100_North_Main_Street",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

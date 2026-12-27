@@ -1,0 +1,15 @@
+{
+  "id": "avl-thomas-wolfe-house",
+  "name": "Thomas Wolfe House",
+  "model": "avl-thomas-wolfe-house",
+  "lng": -82.550888,
+  "lat": 35.597675,
+  "bearing": -14.39,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "asheville-area",
+  "wikidata": "Q7795278",
+  "replaces": [
+    "way/422041790"
+  ]
+}

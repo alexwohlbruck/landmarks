@@ -1,0 +1,82 @@
+{
+  "id": "bremen-haus-des-glockenspiels",
+  "file": "models/bremen-haus-des-glockenspiels.glb",
+  "source": "generators/bremen-haus-des-glockenspiels.ts",
+  "detail": "models/bremen-haus-des-glockenspiels.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "carillon",
+    "brick",
+    "clock",
+    "boettcherstrasse"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Twin-gabled brick house in Böttcherstraße, Bremen, known for its carillon of 1934: thirty Meissen porcelain bells between the gables and a round turret whose carved panels turn while they play.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bremen-Böttcherstraße-wall.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen-Böttcherstraße-wall.jpg",
+      "author": "unknown author (uploaded by Anandt4u)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Böttcherstraße 4 DSC00021 A.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Böttcherstraße_4_DSC00021_A.jpg",
+      "author": "Luccio1973 Rolf-Bernd Hechler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Böttcherstraße, das Haus des Glockenspiels.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Böttcherstraße,_das_Haus_des_Glockenspiels.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Böttcherstraße Bremen Germany - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Böttcherstraße_Bremen_Germany_-_panoramio.jpg",
+      "author": "Hiroki Ogawa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Boettcherstr image 0052.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstr_image_0052.jpg",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Boettcherstrasse05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstrasse05.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "neubrandenburg-rathaus",
+  "file": "models/neubrandenburg-rathaus.glb",
+  "detail": "models/neubrandenburg-rathaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-rathaus.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Neubrandenburg's town hall, built in GDR times as the seat of the district council: a white tiled slab 116 m long with eight storeys of strip windows, navy and ochre panels, brick ends and a deep entrance canopy.",
+  "tags": [
+    "town-hall",
+    "modernist",
+    "gdr-architecture"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Neubrandenburg-rathaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg-rathaus.jpg",
+      "author": "Mboesch",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Nigen Bramborg - Raathuus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nigen_Bramborg_-_Raathuus.jpg",
+      "author": "flamenc",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Rathaus Neubrandenburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Neubrandenburg.jpg",
+      "author": "Thomas Kohler from Waren (Müritz), Deutschland",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Neubrandenburg ~070531-13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_~070531-13.jpg",
+      "author": "Grzegorz W. Tężycki",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rat des Bezirkes mit Fahnen,Neubrandenburg DDR Jan 1990 (3219774767).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rat_des_Bezirkes_mit_Fahnen,Neubrandenburg_DDR_Jan_1990_(3219774767).jpg",
+      "author": "Felix O",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Neubrandenburg Katharinenstraße 1 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Katharinenstra%C3%9Fe_1_03.JPG",
+      "author": "LasseG",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neubrandenburg Friedrich-Engels-Ring 54.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Friedrich-Engels-Ring_54.JPG",
+      "author": "LasseG",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 30067004",
+      "url": "https://www.openstreetmap.org/way/30067004",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

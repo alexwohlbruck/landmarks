@@ -1,0 +1,154 @@
+{
+  "id": "stuttgart-schloss-rosenstein",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "neoclassical",
+    "museum",
+    "natural-history"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "King Wilhelm I of Württemberg's country house above the Neckar, built by Giovanni Salucci in 1822-30 and now the natural history museum: a long low neoclassical block round two covered courts, with Ionic temple fronts on both long sides, four small Tuscan porticoes and carved pediments.",
+  "detail": "models/stuttgart-schloss-rosenstein.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "20220818 Schloss Rosenstein 01",
+      "url": "https://commons.wikimedia.org/wiki/File:20220818_Schloss_Rosenstein_01.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schloss Rosenstein südwestliche Hauptfassade mit Haupteingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein_s%C3%BCdwestliche_Hauptfassade_mit_Haupteingang.jpg",
+      "author": "CatalpaSpirit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Rosenstein südwestliche Hauptfassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein_s%C3%BCdwestliche_Hauptfassade.jpg",
+      "author": "CatalpaSpirit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Rosenstein mit Wasser- und Wiesennymphe",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein_mit_Wasser-_und_Wiesennymphe.jpg",
+      "author": "CatalpaSpirit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Rosenstein, Stuttgart-Bad Cannstatt, Südwestfassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein,_Stuttgart-Bad_Cannstatt,_S%C3%BCdwestfassade.jpg",
+      "author": "R.kaelcke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Rosenstein zur blauen Stunde - Westfassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein_zur_blauen_Stunde_-_Westfassade.jpg",
+      "author": "CatalpaSpirit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Rosenstein mit Nymphengruppen zur blauen Stunde",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein_mit_Nymphengruppen_zur_blauen_Stunde.jpg",
+      "author": "CatalpaSpirit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Rosenstein, 033",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein,_033.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schloss Rosenstein, 016",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein,_016.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Rosensteinmuseum Rosensteinpark",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosensteinmuseum_Rosensteinpark.jpg",
+      "author": "Immanuel Giel",
+      "license": "Public domain"
+    },
+    {
+      "title": "Schloss Rosenstein Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein_Stuttgart.jpg",
+      "author": "Giftzwerg 88",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schloß Rosenstein Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Schlo%C3%9F_Rosenstein_Stuttgart.JPG",
+      "author": "Anne Stauf",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schloss with birds - Schloss Rosenstein - Stuttgart, Germany - DSC01642",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_with_birds_-_Schloss_Rosenstein_-_Stuttgart,_Germany_-_DSC01642.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Schloss Rosenstein (Stuttgart)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein_(Stuttgart).jpg",
+      "author": "SPORTHEFT.DE Marco Cinquemani",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stuttgart, Schloß Rosenstein, Nordostfassade, Hauptportikus markiert",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart,_Schlo%C3%9F_Rosenstein,_Nordostfassade,_Hauptportikus_markiert.jpg",
+      "author": "Dinggedicht",
+      "license": "Public domain"
+    },
+    {
+      "title": "Stuttgart, Schloß Rosenstein, Südwestfassade, Haupteingang markiert",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart,_Schlo%C3%9F_Rosenstein,_S%C3%BCdwestfassade,_Haupteingang_markiert.jpg",
+      "author": "Dinggedicht",
+      "license": "Public domain"
+    },
+    {
+      "title": "Schloss Rosenstein, 148",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein,_148.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schloss Rosenstein, Grundrisse",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Rosenstein,_Grundrisse.jpg",
+      "author": "Giovanni Salucci",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "OpenStreetMap way 13865439",
+      "url": "https://www.openstreetmap.org/way/13865439",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/stuttgart-schloss-rosenstein.glb",
+  "source": "generators/stuttgart-schloss-rosenstein.ts"
+}

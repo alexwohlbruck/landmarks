@@ -1,0 +1,78 @@
+{
+  "id": "heidepark-flug-der-daemonen",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/heidepark-flug-der-daemonen.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOP20 aerial, 2026-05-02",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "Flug der Dämonen (28354973062).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_%2828354973062%29.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Flug der Dämonen (28380547421).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_%2828380547421%29.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Flug der Dämonen - Heide-Park - Camelback.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_-_Heide-Park_-_Camelback.jpg",
+      "author": "Fritz Spitzkohl",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "FlugDerDämonenImmelmann.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:FlugDerD%C3%A4monenImmelmann.jpg",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "FlugDerDämonenZug.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:FlugDerD%C3%A4monenZug.jpg",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Flug der Dämonen Layout.svg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_Layout.svg",
+      "author": "Fritz Spitzkohl",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/heidepark-flug-der-daemonen.glb",
+  "source": "generators/heidepark-flug-der-daemonen.ts"
+}

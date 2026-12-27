@@ -22,6 +22,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -54,8 +66,52 @@
       "url": "https://www.flickr.com/photos/44343967@N00/5429303355",
       "author": "Forgemind ArchiMedia",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "UniversityofPhoenixStadiumnasa.png",
+      "url": "https://commons.wikimedia.org/wiki/File:UniversityofPhoenixStadiumnasa.png",
+      "author": "NASA / USGS (uploaded by Betp)",
+      "license": "Public domain"
+    },
+    {
+      "title": "State Farm Stadium Super Bowl LVII by Gage Skidmore.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:State_Farm_Stadium_Super_Bowl_LVII_by_Gage_Skidmore.jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "State Farm Stadium in Glendale Arizona on January 13, 2025 (54265410742).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:State_Farm_Stadium_in_Glendale_Arizona_on_January_13,_2025_(54265410742).jpg",
+      "author": "James Larrison",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2024 Fiesta Bowl –1230.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Fiesta_Bowl_–1230.jpg",
+      "author": "SecretName101",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2024 Fiesta Bowl –1272.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Fiesta_Bowl_–1272.jpg",
+      "author": "SecretName101",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "University of Phoenix Stadium field 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Phoenix_Stadium_field_01.jpg",
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "University of Phoenix Stadium.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Phoenix_Stadium.jpg",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
     }
   ],
   "file": "models/phx-state-farm-stadium.glb",
-  "source": "generators/phx-state-farm-stadium.ts"
+  "source": "generators/phx-state-farm-stadium.ts",
+  "detail": "models/phx-state-farm-stadium.detail.glb",
+  "detailZoom": 16
 }

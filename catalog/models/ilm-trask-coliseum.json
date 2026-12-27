@@ -1,0 +1,69 @@
+{
+  "id": "ilm-trask-coliseum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "arena",
+    "basketball",
+    "university",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "University of North Carolina Wilmington Main Campus (15 August 2023) 124.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_North_Carolina_Wilmington_Main_Campus_(15_August_2023)_124.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "University of North Carolina Wilmington Main Campus (15 August 2023) 119.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_North_Carolina_Wilmington_Main_Campus_(15_August_2023)_119.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "University of North Carolina Wilmington Main Campus (15 August 2023) 123.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_North_Carolina_Wilmington_Main_Campus_(15_August_2023)_123.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "University of North Carolina Wilmington Main Campus (15 August 2023) 122.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_North_Carolina_Wilmington_Main_Campus_(15_August_2023)_122.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "University of North Carolina Wilmington Main Campus (15 August 2023) 121.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_North_Carolina_Wilmington_Main_Campus_(15_August_2023)_121.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Trask Coliseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trask_Coliseum.jpg",
+      "author": "Edward Orde",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/ilm-trask-coliseum.glb",
+  "detail": "models/ilm-trask-coliseum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-trask-coliseum.ts"
+}

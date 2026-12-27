@@ -1,0 +1,20 @@
+{
+  "id": "rostock-leuchtturm-warnemuende",
+  "name": "Leuchtturm Warnemünde",
+  "model": "rostock-leuchtturm-warnemuende",
+  "place": "rostock",
+  "lng": 12.085822,
+  "lat": 54.181417,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1697562",
+  "replaces": [
+    "way/34329207",
+    "way/204906868",
+    "way/204906870",
+    "way/204906871",
+    "way/204906872",
+    "way/204906873"
+  ]
+}

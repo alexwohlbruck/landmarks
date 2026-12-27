@@ -1,0 +1,166 @@
+{
+  "id": "cologne-st-maria-im-kapitol",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/cologne-st-maria-im-kapitol.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q598352",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Köln, St. Maria im Kapitol (Außenansicht) (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Maria_im_Kapitol_(Außenansicht)_(1).jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria im Kapitol (Außenansicht) (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Maria_im_Kapitol_(Außenansicht)_(2).jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria im Kapitol (Außenansicht) (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Maria_im_Kapitol_(Außenansicht)_(3).jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria im Kapitol (Außenansicht) (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Maria_im_Kapitol_(Außenansicht)_(4).jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria im Kapitol (Außenansicht) (5).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Maria_im_Kapitol_(Außenansicht)_(5).jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, St. Maria im Kapitol (Außenansicht) (6).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_St._Maria_im_Kapitol_(Außenansicht)_(6).jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kirche St. Maria im Kapitol u. Kreuzgang 11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_St._Maria_im_Kapitol_u._Kreuzgang_11.jpg",
+      "author": "Johan Bakker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kirche St. Maria im Kapitol u. Kreuzgang 13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_St._Maria_im_Kapitol_u._Kreuzgang_13.jpg",
+      "author": "Johan Bakker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Maria im Kapitol. Ansicht von Nordwesten-9799.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Maria_im_Kapitol._Ansicht_von_Nordwesten-9799.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Maria im Kapitol - Westseite (7995-7).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Maria_im_Kapitol_-_Westseite_(7995-7).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sankt Maria im Kapitol (Flight over Cologne).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sankt_Maria_im_Kapitol_(Flight_over_Cologne).jpg",
+      "author": "Neuwieser",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Koeln-sankt-maria-im-kapitol-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln-sankt-maria-im-kapitol-01.jpg",
+      "author": "Axel Kirch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Maria im Kapitol.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Maria_im_Kapitol.jpg",
+      "author": "Heinz Winterscheid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2016 St. Maria im Kapitol (Köln) (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2016_St._Maria_im_Kapitol_(Köln)_(2).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Maria im Kapitol, Köln, Juni 2019 (2) die Dreikonchenanlage von Nordosten.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Maria_im_Kapitol,_Köln,_Juni_2019_(2)_die_Dreikonchenanlage_von_Nordosten.jpg",
+      "author": "Qwertzu111111",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0237.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0237.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0241.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0241.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0245.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0245.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0257.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0257.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0265.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0265.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "DKdm Stadt Köln Band7 Abt1 - 0273.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DKdm_Stadt_Köln_Band7_Abt1_-_0273.jpg",
+      "author": "Paul Clemen, Hugo Rahtgens",
+      "license": "Public domain"
+    },
+    {
+      "title": "Digital surface and terrain models, LoD2 buildings and orthophotos of North Rhine-Westphalia",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-st-maria-im-kapitol.glb",
+  "source": "generators/cologne-st-maria-im-kapitol.ts"
+}

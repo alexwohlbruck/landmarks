@@ -1,0 +1,106 @@
+{
+  "id": "cologne-koelntriangle",
+  "file": "models/cologne-koelntriangle.glb",
+  "detail": "models/cologne-koelntriangle.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-koelntriangle.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office",
+    "observation-deck",
+    "2000s"
+  ],
+  "description": "The 103 m office tower of 2006 in Deutz: a triangle with arched sides, one of them behind a glass screen, and a public viewing platform on the roof.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Tour Kölntriangle - Cologne (DEA2) - 2026-09-29 - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Tour_K%C3%B6lntriangle_-_Cologne_(DEA2)_-_2026-09-29_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Triangle - Luftaufnahme-0106",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Triangle_-_Luftaufnahme-0106.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Triangle, Rhein, Deutzer Brücke - Luftaufnahme-0092",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Triangle,_Rhein,_Deutzer_Br%C3%BCcke_-_Luftaufnahme-0092.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Triangle, Rhein, Hohenzollernbrücke, Altstadt - Luftaufnahme-0071",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Triangle,_Rhein,_Hohenzollernbr%C3%BCcke,_Altstadt_-_Luftaufnahme-0071.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne Germany KölnTriangle-Tower-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_K%C3%B6lnTriangle-Tower-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany KölnTriangle-Tower-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_K%C3%B6lnTriangle-Tower-02.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "KölnTriangle",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lnTriangle.jpg",
+      "author": "Thomas Wolf",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "KölnTriangle Köln7",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lnTriangle_K%C3%B6ln7.jpg",
+      "author": "Arabsalam",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "KölnTriangle 2018-03-25 IMG 4681",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lnTriangle_2018-03-25_IMG_4681.jpg",
+      "author": "Ocrho",
+      "license": "CC0"
+    },
+    {
+      "title": "KölnTriangle Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lnTriangle_Nacht.jpg",
+      "author": "Agentakt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "KölnTriangle bei Nacht (9413-15)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lnTriangle_bei_Nacht_(9413-15).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Surface model, bare earth and orthophoto (DOM, DGM, DOP)",
+      "url": "https://www.wcs.nrw.de/geobasis/wcs_nw_dom",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

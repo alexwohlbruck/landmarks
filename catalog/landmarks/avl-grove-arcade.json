@@ -1,0 +1,17 @@
+{
+  "id": "avl-grove-arcade",
+  "name": "Grove Arcade",
+  "model": "avl-grove-arcade",
+  "wikidata": "Q17985580",
+  "lng": -82.556618,
+  "lat": 35.595575,
+  "bearing": -14.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "place": "asheville-area",
+  "replaces": [
+    "way/202110622",
+    "way/1305791470",
+    "way/1305791471"
+  ]
+}

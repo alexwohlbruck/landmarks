@@ -1,0 +1,87 @@
+{
+  "id": "ilm-johnnie-mercers-pier",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "infrastructure",
+  "tags": [
+    "pier",
+    "fishing",
+    "beach",
+    "waterfront"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "IMG_2316.CR2 (pier house from the north)",
+      "url": "https://www.flickr.com/photos/53625232@N00/29280131252/",
+      "author": "jalexartis Photography",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "IMG_2315.CR2 (pier and house from the beach)",
+      "url": "https://www.flickr.com/photos/53625232@N00/28766920593/",
+      "author": "jalexartis Photography",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "IMG_2289.CR2 (the pier out to the head)",
+      "url": "https://www.flickr.com/photos/53625232@N00/29309095871/",
+      "author": "jalexartis Photography",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "IMG_2344.CR2 (under the deck)",
+      "url": "https://www.flickr.com/photos/53625232@N00/29309167091/",
+      "author": "jalexartis Photography",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "IMG_2426.CR2 (the parapet)",
+      "url": "https://www.flickr.com/photos/53625232@N00/29354257426/",
+      "author": "jalexartis Photography",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DSC_3103",
+      "url": "https://www.flickr.com/photos/89214878@N00/6798524253/",
+      "author": "Mike P.",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Johnny Mercer Pier-27527.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johnny_Mercer_Pier-27527.jpg",
+      "author": "Ken Thomas",
+      "license": "Public domain"
+    },
+    {
+      "title": "JM Pier 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:JM_Pier_2.JPG",
+      "author": "NCSU16",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "P1090811",
+      "url": "https://www.flickr.com/photos/71861129@N00/27425703859/",
+      "author": "David B. Gleason",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/ilm-johnnie-mercers-pier.glb",
+  "detail": "models/ilm-johnnie-mercers-pier.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-johnnie-mercers-pier.ts"
+}
