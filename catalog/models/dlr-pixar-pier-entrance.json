@@ -1,0 +1,119 @@
+{
+  "id": "dlr-pixar-pier-entrance",
+  "file": "models/dlr-pixar-pier-entrance.glb",
+  "detail": "models/dlr-pixar-pier-entrance.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dlr-pixar-pier-entrance.ts",
+  "type": "landmark",
+  "collection": "landmarks",
+  "description": "The marquee of Pixar Pier, opened in 2018: lettered PIXAR PIER under a white desk lamp, between two red onion-domed towers at the end of the bridge.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the pier and its entrance",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "John Lasseter",
+      "kind": "person",
+      "role": "creator of Luxo Jr., the lamp on the sign",
+      "url": "https://en.wikipedia.org/wiki/John_Lasseter"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "entrance",
+    "sign",
+    "neon"
+  ],
+  "references": [
+    {
+      "title": "USGS 3D Elevation Program lidar, CA_CaliforniaGaps_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap, east tower",
+      "url": "https://www.openstreetmap.org/way/123050074",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap, west tower",
+      "url": "https://www.openstreetmap.org/way/123050076",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Pixar Pier (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Pixar_Pier"
+    },
+    {
+      "title": "Luxo Jr. (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Luxo_Jr."
+    },
+    {
+      "title": "Pixar Pier sign.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pixar_Pier_sign.jpg",
+      "author": "Contributor19",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Pixar Pier Entrance (Disney California Adventure Park) July 2023.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Pixar_Pier_Entrance_(Disney_California_Adventure_Park)_July_2023.JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Pixar Pier Entrance (July 2022).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Pixar_Pier_Entrance_(July_2022).JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Pixar Pier entrance next to Lamplight Lounge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pixar_Pier_entrance_next_to_Lamplight_Lounge.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/46166162164/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/31949703107/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney California Adventure",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/49594592037/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Pixarpiermarquee2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pixarpiermarquee2019.jpg",
+      "author": "Christopher Alexander",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
