@@ -21,6 +21,12 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
     }
   ],
   "references": [
@@ -59,8 +65,16 @@
       "url": "https://commons.wikimedia.org/wiki/File:St._George_Terminal_td_(2022-06-19)_001.jpg",
       "author": "Tdorante10",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New York State orthophotos, 2022 and 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "New York State ITS",
+      "license": "Public"
     }
   ],
   "file": "models/nyc-st-george-terminal.glb",
-  "source": "generators/nyc-st-george-terminal.ts"
+  "source": "generators/nyc-st-george-terminal.ts",
+  "detail": "models/nyc-st-george-terminal.detail.glb",
+  "detailZoom": 16
 }
