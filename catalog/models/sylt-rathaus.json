@@ -1,0 +1,112 @@
+{
+  "id": "sylt-rathaus",
+  "file": "models/sylt-rathaus.glb",
+  "source": "generators/sylt-rathaus.ts",
+  "detail": "models/sylt-rathaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "casino",
+    "historicism",
+    "brick",
+    "towers"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Westerland Andreas-Nielsen-Straße 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Andreas-Nielsen-Stra%C3%9Fe_1.jpg",
+      "author": "Arnoldius",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rathaus Westerland",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Westerland.JPG",
+      "author": "Drow69",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Westerland,Alterkursaal,Jan.2009 - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland,Alterkursaal,Jan.2009_-_panoramio.jpg",
+      "author": "de Pourquery Franz",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Ehemalige Feuerwehr Westerland 2018 NW",
+      "url": "https://commons.wikimedia.org/wiki/File:Ehemalige_Feuerwehr_Westerland_2018_NW.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Aerial photograph 8134 DxO",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_8134_DxO.jpg",
+      "author": "Walter Rademacher",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Westerland, Sylt (Rathaus)",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland,_Sylt_(Rathaus).jpg",
+      "author": "Wilhelm II. Hohenzollern",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Alter Kursaal und Rathaus von Westerland Insel Sylt - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Alter_Kursaal_und_Rathaus_von_Westerland_Insel_Sylt_-_panoramio.jpg",
+      "author": "www.fleno.de",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Westerland Kurhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Kurhaus.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Westerland Casino",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Casino.jpg",
+      "author": "Magnus Manske",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Westerland, Andreas-Nielsen-Straße 1, Casino 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland,_Andreas-Nielsen-Stra%C3%9Fe_1,_Casino_1.jpg",
+      "author": "4spring",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Westerland, Andreas-Nielsen-Straße 1, Casino 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland,_Andreas-Nielsen-Stra%C3%9Fe_1,_Casino_2.jpg",
+      "author": "4spring",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Westerland, Andreas-Nielsen-Straße 1, Casino 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland,_Andreas-Nielsen-Stra%C3%9Fe_1,_Casino_5.jpg",
+      "author": "4spring",
+      "license": "CC0-1.0"
+    }
+  ]
+}
