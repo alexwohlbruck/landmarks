@@ -6,6 +6,8 @@
   "source": "generators/carowinds-woodstock-express.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-woodstock-express.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,78 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "John C. Allen",
+      "kind": "person",
+      "role": "designer of the roller coaster (1975)",
+      "url": "https://en.wikipedia.org/wiki/John_C._Allen"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_SC_Northern_D24",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "Woodstock Express Carowinds.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Woodstock_Express_Carowinds.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 032 (3144256481).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_032_(3144256481).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 034 (3144262131).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_034_(3144262131).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 035 (3145091900).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_035_(3145091900).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "John C. Allen (list of coasters)",
+      "url": "https://en.wikipedia.org/wiki/John_C._Allen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Woodstock Express (Carowinds)",
+      "url": "https://en.wikipedia.org/wiki/Woodstock_Express_(Carowinds)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
 }
