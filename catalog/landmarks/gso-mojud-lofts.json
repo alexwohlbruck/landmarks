@@ -1,0 +1,15 @@
+{
+  "id": "gso-mojud-lofts",
+  "name": "MoJud Lofts",
+  "model": "gso-mojud-lofts",
+  "place": "greensboro-area",
+  "lng": -79.83525,
+  "lat": 36.06212,
+  "bearing": 353.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/885959654"
+  ],
+  "wikidata": "Q18154532"
+}
