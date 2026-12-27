@@ -19,8 +19,65 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "William Burnet Tuthill",
+      "kind": "person",
+      "role": "architect of the building (1891)",
+      "url": "https://en.wikipedia.org/wiki/William_Tuthill"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Carnegie Hall - Full (48155558466)",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_-_Full_(48155558466).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carnegie Hall - Entrance (48155558951)",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_-_Entrance_(48155558951).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carnegie Hall at Night",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_at_Night.jpg",
+      "author": "StrangeTraveler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Carnegie Hall October 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_October_2025.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Carnegie Hall 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Hall_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2014)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Carnegie Hall, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Carnegie_Hall",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "detail": "models/nyc-carnegie-hall.detail.glb",
+  "detailZoom": 16
 }
