@@ -44,6 +44,29 @@ export interface Ride {
   drives?: { from: number; to: number; speed: number }[]
 }
 
+/**
+ * A shuttle's ride on an open track: a chain tows the train backwards from the
+ * station to `back`, it runs forwards through everything and up the far end,
+ * where a second chain takes it on to `front`; then it runs home backwards, is
+ * slowed in the station, rolls a little way up the first lift and comes to rest.
+ * All places are those of the train's middle.
+ */
+export interface Shuttle {
+  start: number
+  back: number
+  front: number
+  /** Where the second chain waits; the train must reach it by itself. */
+  catch: number
+  /** The chains' speed, m/s. */
+  chain: number
+  losses: [number, number]
+  /** The station's brakes: the stretch, and how hard they slow the train on its way back and at the end, m/s2. */
+  brakes: { from: number; to: number; slow: number; stop: number }
+  /** Seconds in the station, and at the top of either lift. */
+  dwell: number
+  hold: number
+}
+
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k]
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -60,11 +83,11 @@ function turn(t: V3, up: V3): Quat {
 }
 const qdot = (a: Quat, b: Quat) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]
 
-/** The track as a closed line: where a car whose axles are `base` apart stands with its middle at `s`. */
-export function trackAt(F: Place[]) {
-  const T = F[F.length - 1].s + Math.hypot(...sub(F[0].p, F[F.length - 1].p))
+/** The track as a closed line, or an open one: where a car whose axles are `base` apart stands with its middle at `s`. */
+export function trackAt(F: Place[], open = false) {
+  const T = F[F.length - 1].s + (open ? 0 : Math.hypot(...sub(F[0].p, F[F.length - 1].p)))
   const at = (s: number) => {
-    s = ((s % T) + T) % T
+    s = open ? Math.max(0, Math.min(T, s)) : ((s % T) + T) % T
     let a = 0, b = F.length
     while (b - a > 1) { const m = (a + b) >> 1; if (F[m].s <= s) a = m; else b = m }
     const f = F[a], g = F[(a + 1) % F.length], k = (s - f.s) / ((a + 1 < F.length ? g.s : T) - f.s || 1), mix = (x: V3, y: V3) => add(mul(x, 1 - k), mul(y, k))
@@ -122,14 +145,62 @@ function timetable(F: Place[], r: Ride, length: number, dt: number) {
   return { s: out, total, slowest, fastest }
 }
 
+/** The same for a shuttle, there and back. */
+function shuttletable(F: Place[], r: Shuttle, length: number, dt: number) {
+  const { T, at } = trackAt(F, true), ds = 0.1
+  if (r.back < length / 2 || r.front > T - length / 2) throw new Error(`the train runs off the track: its middle must stay between ${(length / 2).toFixed(1)} and ${(T - length / 2).toFixed(1)}`)
+  const height = (s: number) => [-0.4, -0.2, 0, 0.2, 0.4].reduce((h, k) => h + at(s + k * length).p[2], 0) / 5
+  /** Place, speed and time, one row for each step. */
+  const S = [r.start], V = [0], t = [0]
+  let slowest = Infinity, fastest = 0
+  const put = (s: number, v: number) => { const n = S.length - 1; t.push(t[n] + (2 * Math.abs(s - S[n])) / (v + V[n] || 1)); S.push(s); V.push(v) }
+  const wait = (seconds: number) => { const n = S.length - 1; t.push(t[n] + seconds); S.push(S[n]); V.push(0) }
+  const tow = (to: number) => {
+    const from = S[S.length - 1], L = Math.abs(to - from), n = Math.max(2, Math.ceil(L / ds))
+    for (let i = 1; i <= n; i++) { const x = (i * L) / n; put(from + ((to - from) * i) / n, i === n ? 0 : Math.min(r.chain, Math.sqrt(2 * Math.min(x, L - x)))) }
+  }
+  /** Lets go of the standing train: it rolls the way `d` until it stands again, there or, with `home`, in the station. */
+  const roll = (d: 1 | -1, slow: boolean, home = false) => {
+    let s = S[S.length - 1], head = height(s), e = 0
+    for (;;) {
+      const q = s + d * ds, braked = slow && s > r.brakes.from && s < r.brakes.to
+      head -= (r.losses[0] + r.losses[1] * e + (braked ? r.brakes.slow / 9.81 : 0)) * ds
+      if (home && q >= r.start) return put(r.start, 0)
+      const h = height(q), next = head - h
+      if (next <= 0) { if (e <= 0) throw new Error(`the train does not roll from ${s.toFixed(0)} m`); return put(s + (d * ds * e) / (e - next), 0) }
+      const v = Math.sqrt(19.62 * next), kept = home ? Math.min(v, Math.sqrt(2 * r.brakes.stop * (r.start - q))) : v
+      if (!slow && !home || q > r.brakes.to) { fastest = Math.max(fastest, v); if (h >= height(q - ds) && h >= height(q + ds)) slowest = Math.min(slowest, v) }
+      put(q, kept); s = q; e = next
+      if (d > 0 ? s > r.front : s < r.back) throw new Error(`the train runs past its chain at ${s.toFixed(0)} m`)
+    }
+  }
+  wait(r.dwell); tow(r.back); wait(r.hold)
+  roll(1, false)
+  const far = S[S.length - 1]
+  if (far < r.catch) throw new Error(`the train turns back ${far.toFixed(0)} m along, short of its second chain`)
+  wait(r.hold / 2); tow(r.front); wait(r.hold)
+  roll(-1, true)
+  if (S[S.length - 1] > r.brakes.from) throw new Error(`the train stops ${S[S.length - 1].toFixed(0)} m along on its way home`)
+  roll(1, false, true)
+  if (S[S.length - 1] !== r.start) throw new Error('the train does not come back to its place in the station')
+  const total = t[t.length - 1], m = Math.round(total / dt), out: number[] = []
+  for (let k = 0, i = 0; k <= m; k++) {
+    const x = (k * total) / m
+    while (i < t.length - 2 && t[i + 1] < x) i++
+    const u = x - t[i], w = t[i + 1] - t[i], a = (V[i + 1] - V[i]) / (w || 1)
+    out.push(S[i] + Math.sign(S[i + 1] - S[i]) * (V[i] * u + (a * u * u) / 2))
+  }
+  return { s: out, total, slowest, fastest }
+}
+
 /**
  * The train's nodes and clip for `writeGlb`. `cars` run from the front, each
  * `pitch` m behind the last; cars given the same array share one mesh. `off` is
  * how far a car may stray from its place between keyframes, `twist` by how many
  * degrees it may lean from it, `raise` lifts the whole track as the model is raised.
  */
-export function train(F: Place[], cars: CarParts[], r: Ride, o: { pitch: number; base: number; off: number; twist: number; raise?: number; name?: string }): GlbOptions & { report: string } {
-  const { pose } = trackAt(F), length = o.pitch * cars.length, { s, total, slowest, fastest } = timetable(F, r, length, 1 / 30), n = s.length
+export function train(F: Place[], cars: CarParts[], r: Ride | Shuttle, o: { pitch: number; base: number; off: number; twist: number; raise?: number; name?: string }): GlbOptions & { report: string } {
+  const shuttle = 'back' in r, { pose } = trackAt(F, shuttle), length = o.pitch * cars.length, { s, total, slowest, fastest } = shuttle ? shuttletable(F, r, length, 1 / 30) : timetable(F, r, length, 1 / 30), n = s.length
   const P = cars.map((_, c) => {
     const back = (c - (cars.length - 1) / 2) * o.pitch, list = s.map((x) => { const q = pose(x - back, o.base); return { p: [q.p[0], q.p[1], q.p[2] + (o.raise ?? 0)] as V3, q: q.q } })
     for (let i = 1; i < n; i++) if (qdot(list[i].q, list[i - 1].q) < 0) list[i].q = list[i].q.map((v) => -v) as Quat

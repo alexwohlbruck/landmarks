@@ -56,11 +56,20 @@
  * ESTIMATED: the headframe's height (6.5 m) and exact spot, from one photo; the
  * engine's spot from low returns under the cedars; which side of the tin roof is
  * boarded where no photo shows it; walls no photo shows (west and south of the station).
- * LEFT OUT: trains, fences, queue rails on the ground, the ride photo shed, plants.
+ * LEFT OUT: fences, queue rails on the ground, the ride photo shed, plants.
  * NIGHT: no photo after dark. The sign has two shade lamps on it, so it is lit.
+ *
+ * The close-up models move (STYLE.md, "Animation"): the red one of the ride's trains, a
+ * locomotive car of two rows and four cars of three, 28 seats, runs the measured track
+ * empty, up both lifts and through the tunnel. Its speed is the energy check's; lifts,
+ * the brake after the second one, station and brakes are paced by estimate. Frame 0 has
+ * it standing in the station, its nose at the north door as in F 53006686441. Its form
+ * is from C "Carolina Goldrusher 1.jpg" and F 53007070145 (both 2023); rows and cars as
+ * Wikipedia counts them.
  */
 import { measured, report, toPark } from './carowinds-fury-325'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { add, clearOf, dot, mul, poly, ribbon, slab, tube, unit, type P2 } from './heidepark-krake'
 import { strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
@@ -592,6 +601,43 @@ const MATS = {
   sage: finish('goldrusher-sage', 0x9ba690), timber: finish('goldrusher-timber', 0x9c8a73), plank: finish('goldrusher-plank', 0x6e5c4e), tin: finish('goldrusher-tin', 0xc6cacb), rust: finish('goldrusher-rust', 0xb56a4d),
   cream: { ...finish('goldrusher-cream', 0xf3ecd2), ...lit }, indigo: { ...finish('goldrusher-indigo', 0x5f69a6), ...lit }, mustard: { ...finish('goldrusher-mustard', 0xc9bd47), ...lit }, glass: finish('glass', 0x4a4348), lamp: finish('lamp', 0x5b5148),
 }
+const RED = finish('goldrusher-red', 0xc4302b), IRON = finish('goldrusher-iron', 0x2c2b2d)
+/** Metres from one car to the next. */
+const PITCH = 3.15
+/**
+ * The train: a locomotive with two rows behind its cab, then cars of three rows:
+ * red boards edged in black between the rows, dark wood along their tops,
+ * yellow lap bars. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (engine: boolean): CarParts => {
+    const red = new Part(), iron = new Part(), wood = new Part(), brass = new Part(), end = engine ? 2 : 1.45
+    slab(iron, [(end - 1.48) / 2, 0, 0.38], [(end + 1.48) / 2, 0, 0], [0, 0.52, 0], [0, 0, 0.12])
+    for (const x of [1, -1]) for (const s of [1, -1]) slab(iron, [x, s * (GAUGE / 2 + 0.02), 0.13], [0.17, 0, 0], [0, 0.05, 0], [0, 0, 0.14], 'dD')
+    // The tub, its benches, and a board behind and before every row.
+    slab(red, [engine ? -0.47 : -0.05, 0, 0.67], [engine ? 0.98 : 1.4, 0, 0], [0, 0.56, 0], [0, 0, 0.17], 'd')
+    slab(iron, [engine ? -0.47 : -0.05, 0, 0.85], [engine ? 0.9 : 1.32, 0, 0], [0, 0.46, 0], [0, 0, 0.03], 'd')
+    for (const [x, w] of (engine ? [[-1.26, 0.18], [-0.42, 0.18], [0.42, 0.18]] : [[-1.26, 0.18], [-0.42, 0.18], [0.42, 0.18], [1.18, 0.26]]) as P2[]) {
+      slab(red, [x - 0.02, 0, 1.1], [w, 0, 0], [0, 0.57, 0], [-0.05, 0, 0.27], 'dD')
+      slab(x === 0.42 && engine ? iron : wood, [x - 0.08, 0, 1.42], [w + 0.02, 0, 0], [0, 0.59, 0], [0, 0, 0.05])
+      if (x > -1) tube(brass, [[x - w - 0.12, 0.42, 1.06], [x - w - 0.12, -0.42, 1.06]], [0.045, 0.045], 3)
+    }
+    if (engine) {
+      slab(iron, [1.3, 0, 0.6], [0.7, 0, 0], [0, 0.4, 0], [0, 0, 0.1], 'd')
+      tube(red, [[0.6, 0, 1.06], [1.72, 0, 1.06]], [0.41, 0.41], 10)
+      for (const x of [0.95, 1.68]) tube(iron, [[x, 0, 1.06], [x + 0.09, 0, 1.06]], [0.445, 0.445], 10, 'both')
+      tube(red, [[1.7, 0, 1.06], [1.82, 0, 1.06]], [0.32, 0.27], 8, true)
+      tube(brass, [[1.8, 0, 1.06], [1.86, 0, 1.06]], [0.11, 0.11], 6, true)
+      tube(red, [[1.4, 0, 1.4], [1.4, 0, 1.56], [1.4, 0, 1.64], [1.4, 0, 1.72]], [0.15, 0.11, 0.38, 0.17], 8, true)
+      tube(brass, [[1.62, 0, 1.52], [1.86, 0, 1.52]], [0.12, 0.14], 7, true)
+      slab(iron, [2.05, 0, 0.32], [0.1, 0, 0], [0, 0.5, 0], [-0.05, 0, 0.17])
+    }
+    return [{ part: red, material: RED }, { part: iron, material: IRON }, { part: wood, material: MATS.plank }, { part: brass, material: MATS.mustard }]
+  }
+  const car = make(false)
+  return [make(true), car, car, car, car]
+}
+
 if (import.meta.main) {
   report(F, near(427), near(118), [0.012, 0.0004]); report(F, near(148), near(389), [0.012, 0.0004])
   const top = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a))
@@ -603,7 +649,12 @@ if (import.meta.main) {
     if (below) pit(P)
     const parts = PARTS.filter((q) => P[q].triangles).map((q) => ({ part: P[q], material: MATS[q] }))
     for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = Math.max(0, part.pos[i])
-    const glb = writeGlb('Carolina Goldrusher', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 12.8, trackLength: 732 })
+    const run = fine ? train(F, trainCars(), {
+      start: 719.6, lift: LIFTS[0][0], crest: 150, brake: 684, creep: 3.6, chain: 2.5, losses: [0.016, 0.0004], dwell: 10,
+      drives: [{ from: 389, to: 393, speed: 2.5 }, { from: 393, to: 428, speed: 2.5 }, { from: 440, to: 460, speed: 3 }],
+    }, { pitch: PITCH, base: 2, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Carolina Goldrusher', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 12.8, trackLength: 732 }, run)
     console.log(`${level || 'low'}: ${parts.reduce((s, q) => s + q.part.triangles, 0)} triangles, ${glb.length} bytes; ${parts.map((q) => `${q.material.name} ${q.part.triangles}`).join(', ')}`)
     await Bun.write(new URL(`../models/carowinds-carolina-goldrusher${level}.glb`, import.meta.url).pathname, glb)
   }
