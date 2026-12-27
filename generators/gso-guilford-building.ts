@@ -11,14 +11,14 @@
  * north-east corner (250.15 m); the Elm Street pavement is 1.9 higher.
  *
  * HEIGHTS (no lidar covers Greensboro).
- *   published: 13 floors, 176 ft / 53.6 m (SkyscraperPage). OSM says 14 levels.
+ *   OSM says 14 levels. No published height from an open source was found.
  *   counted in five photos: three storeys in the base and ten above, so 13; the
  *     pierced attic behind the crown makes the fourteenth.
  *   camera fit, three photos solved together with the OSM outline (residuals
  *     mostly under 3 px of 2000): name band 13.6 to 14.8 +/- 0.4, foot of the
  *     crown 46.1 +/- 0.6, lip 48.2, parapet of the south-west block 52.2 +/-
- *     0.7, stair house 55.6 +/- 0.8, which is 53.7 above Elm Street and so
- *     agrees with the published figure. Flagpole tip 64.1 +/- 1.
+ *     0.7, stair house 55.6 +/- 0.8, which is 53.7 above Elm Street. Flagpole
+ *     tip 64.1 +/- 1.
  * PLAN: OSM for the outline; the fit and NC OneMap orthophotos of 2012-15 and
  *   2016-19 for the light well over the south side, the two roof houses and
  *   the plant. Windows and bays from the fit, +/- 0.2 m.
