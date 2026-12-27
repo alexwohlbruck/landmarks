@@ -1,0 +1,177 @@
+{
+  "id": "stuttgart-hauptbahnhof",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "train-station",
+    "tower",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The rusticated shell-limestone reception building of Stuttgart's main station, built 1914-28 to designs by Paul Bonatz and Friedrich Eugen Scholer, with its 56 m tower, great arched booking hall and long pier-lined front, shown without the two side wings demolished for Stuttgart 21.",
+  "detail": "models/stuttgart-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "120261124 104429 Stuttgart Hbf Stuttgart 21",
+      "url": "https://commons.wikimedia.org/wiki/File:120261124_104429_Stuttgart_Hbf_Stuttgart_21.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "120261124 104040 Stuttgart Hbf Stuttgart 21",
+      "url": "https://commons.wikimedia.org/wiki/File:120261124_104040_Stuttgart_Hbf_Stuttgart_21.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Panorama 2026-04 a",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Panorama_2026-04_a.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Bahnhofsturm 2026-04",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Bahnhofsturm_2026-04.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart 21 construction site with crane 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_21_construction_site_with_crane_2026.JPG",
+      "author": "Mike is Michi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2021-09-30-Stuttgart-Hauptbahnhof-2",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-09-30-Stuttgart-Hauptbahnhof-2.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2021-10-01-Stuttgart-Hauptbahnhof",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-10-01-Stuttgart-Hauptbahnhof.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2021-09-30-Stuttgart-Hauptbahnhof-1",
+      "url": "https://commons.wikimedia.org/wiki/File:2021-09-30-Stuttgart-Hauptbahnhof-1.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2008-05-13-Bonatzbau-Hauptbahnhof-Stuttgart-1",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-05-13-Bonatzbau-Hauptbahnhof-Stuttgart-1.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023-05-06 Stuttgart 23 03",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-05-06_Stuttgart_23_03.jpg",
+      "author": "Bärbel Miemietz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Tage der offenen Baustelle April 2023 76",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Tage_der_offenen_Baustelle_April_2023_76.jpg",
+      "author": "C.Suthorn",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Baustelle der neuen Bahnhofshalle (März 2023)",
+      "url": "https://commons.wikimedia.org/wiki/File:Baustelle_der_neuen_Bahnhofshalle_(M%C3%A4rz_2023).jpg",
+      "author": "JanDragon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Old entrance building of Stuttgart main station 2022-09-23 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_entrance_building_of_Stuttgart_main_station_2022-09-23_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Landappbw 1217733 1823 Bahnhofsturm Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_1217733_1823_Bahnhofsturm_Stuttgart.jpg",
+      "author": "Klemens Maier",
+      "license": "CC0"
+    },
+    {
+      "title": "S21 Tage der offenen Baustelle April 2023 20",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Tage_der_offenen_Baustelle_April_2023_20.jpg",
+      "author": "C.Suthorn",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof, 25th September 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof,_25th_September_2021.jpg",
+      "author": "Dino Echo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Baden-Württemberg Stuttgart 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Baden-W%C3%BCrttemberg_Stuttgart_03.jpg",
+      "author": "Calips",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bonatzbau Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Bonatzbau_Stuttgart.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Hauptbahnhof (Juli 2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Hauptbahnhof_(Juli_2025).jpg",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart. Eugensplatz Stuttgart main railway statio",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart._Eugensplatz_Stuttgart_main_railway_statio.jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart21 Panorama 2022-11a",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart21_Panorama_2022-11a.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart - Stuttgart21 - Baustelle - 2019-01-04 15-14-52",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Stuttgart21_-_Baustelle_-_2019-01-04_15-14-52.jpg",
+      "author": "Photographs by Radosław Drożdżewski (User:Zwiadowca21)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Hbf. Frontalansicht an der Schillerstrasse - LABW - Staatsarchiv Ludwigsburg )PL 723 DK 136-55)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Hbf._Frontalansicht_an_der_Schillerstrasse_-_LABW_-_Staatsarchiv_Ludwigsburg_)PL_723_DK_136-55).jpg",
+      "author": "Landesarchiv Baden-Württemberg, Staatsarchiv Ludwigsburg",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "file": "models/stuttgart-hauptbahnhof.glb",
+  "source": "generators/stuttgart-hauptbahnhof.ts"
+}

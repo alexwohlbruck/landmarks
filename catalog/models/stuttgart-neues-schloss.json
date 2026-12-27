@@ -1,0 +1,142 @@
+{
+  "id": "stuttgart-neues-schloss",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "baroque",
+    "government",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The late baroque palace of the dukes and kings of Württemberg, begun in 1746 by Leopoldo Retti and rebuilt after 1944, with three wings round the Ehrenhof, a domed centre, a balcony portico and statues along its attic balustrades.",
+  "detail": "models/stuttgart-neues-schloss.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Neues Schloss Stuttgart Ehrenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Stuttgart_Ehrenhof.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neue Schloss Stuttgart Ehrenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Neue_Schloss_Stuttgart_Ehrenhof.jpg",
+      "author": "Gutentagdavidmeinname",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Schloss exterior 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_exterior_1.jpg",
+      "author": "Runner1928",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Schloss Stuttgart Rückseite 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Stuttgart_R%C3%BCckseite_01.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Schloss Stuttgart Rückseite 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Stuttgart_R%C3%BCckseite_02.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Schloss Stuttgart Rückseite 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Stuttgart_R%C3%BCckseite_03.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Schloss Stuttgart Gartenflügel Eckensee",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Stuttgart_Gartenfl%C3%BCgel_Eckensee.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Schloss Stuttgart 2023-06-14",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Stuttgart_2023-06-14.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Schloss Stuttgart from the Oberer Schlossgarten 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Stuttgart_from_the_Oberer_Schlossgarten_2026.JPG",
+      "author": "Mike is Michi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "North facade of Neues Schloss - Stuttgart - Germany 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:North_facade_of_Neues_Schloss_-_Stuttgart_-_Germany_2017.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Schloss, Stuttgart - view from the north",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss,_Stuttgart_-_view_from_the_north.JPG",
+      "author": "Avi1111 dr. avishai teicher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Neues Schloss Ecke",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Neues_Schloss_Ecke.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Landappbw 516610 1818 Neues Schloss mit Riesenrad Stuttgart-Mitte",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_516610_1818_Neues_Schloss_mit_Riesenrad_Stuttgart-Mitte.jpg",
+      "author": "wkrauth",
+      "license": "CC0"
+    },
+    {
+      "title": "Landappbw 530568 1818 Neues Schloss mit Riesenrad Stuttgart-Mitte",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_530568_1818_Neues_Schloss_mit_Riesenrad_Stuttgart-Mitte.jpg",
+      "author": "Martin Hahn",
+      "license": "CC0"
+    },
+    {
+      "title": "Landappbw 516631 1817 Blick vom temporären Riesenrad über den Charlottenplatz Stuttgart-Mitte",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_516631_1817_Blick_vom_tempor%C3%A4ren_Riesenrad_%C3%BCber_den_Charlottenplatz_Stuttgart-Mitte.jpg",
+      "author": "wkrauth",
+      "license": "CC0"
+    },
+    {
+      "title": "Neues Schloss Schlossplatz Stuttgart 2015 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Schlossplatz_Stuttgart_2015_01.jpg",
+      "author": "Julian Herzog (Website)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Neues Schloss Stuttgart 2014 night",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Stuttgart_2014_night.jpg",
+      "author": "Julian Herzog (Website)",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "file": "models/stuttgart-neues-schloss.glb",
+  "source": "generators/stuttgart-neues-schloss.ts"
+}

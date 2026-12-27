@@ -1,0 +1,143 @@
+{
+  "id": "stuttgart-altes-schloss",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "castle",
+    "museum",
+    "renaissance",
+    "medieval",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A former moated castle of the dukes of Württemberg, with a massive medieval hall block, three round corner towers and a Renaissance courtyard ringed by three storeys of arcades, now the Landesmuseum Württemberg.",
+  "detail": "models/stuttgart-altes-schloss.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Aerial image of the Old Castle Stuttgart (view from the east)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Old_Castle_Stuttgart_(view_from_the_east).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "StuttgartSchloss2018-05-08-15-06-56 (cropped)",
+      "url": "https://commons.wikimedia.org/wiki/File:StuttgartSchloss2018-05-08-15-06-56_(cropped).jpg",
+      "author": "Rolf Kickuth",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "AltesSchlossStuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:AltesSchlossStuttgart.JPG",
+      "author": "BuzzWoof",
+      "license": "Public domain"
+    },
+    {
+      "title": "Altes Schloss, Stuttgart 011.1",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Schloss,_Stuttgart_011.1.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Schloss, Stuttgart 011.2",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Schloss,_Stuttgart_011.2.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Karlsplatz Kaiser-Wilhelm-Denkmal als Reiterstatue mit Altem Schloss im Hintergrund",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Karlsplatz_Kaiser-Wilhelm-Denkmal_als_Reiterstatue_mit_Altem_Schloss_im_Hintergrund.jpg",
+      "author": "Schlaier",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart AltesSchloss03",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_AltesSchloss03.JPG",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vier Planzeichnungen von Achitekt E. Schwaderer über das Alte Schloss zu Stuttgart - LABW - Hauptstaatsarchiv Stuttgart N 200 Nr. 89 -1",
+      "url": "https://commons.wikimedia.org/wiki/File:Vier_Planzeichnungen_von_Achitekt_E._Schwaderer_%C3%BCber_das_Alte_Schloss_zu_Stuttgart_-_LABW_-_Hauptstaatsarchiv_Stuttgart_N_200_Nr._89_-1.jpg",
+      "author": "E. Schwaderer, Hauptstaatsarchiv Stuttgart (LABW)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vier Planzeichnungen von Achitekt E. Schwaderer über das Alte Schloss zu Stuttgart - LABW - Hauptstaatsarchiv Stuttgart N 200 Nr. 89 -2",
+      "url": "https://commons.wikimedia.org/wiki/File:Vier_Planzeichnungen_von_Achitekt_E._Schwaderer_%C3%BCber_das_Alte_Schloss_zu_Stuttgart_-_LABW_-_Hauptstaatsarchiv_Stuttgart_N_200_Nr._89_-2.jpg",
+      "author": "E. Schwaderer, Hauptstaatsarchiv Stuttgart (LABW)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Arkadenhof Altes Schloss Stuttgart 2015 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Arkadenhof_Altes_Schloss_Stuttgart_2015_01.jpg",
+      "author": "Julian Herzog (Website)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Arkadenhof Altes Schloss Stuttgart 2015 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Arkadenhof_Altes_Schloss_Stuttgart_2015_02.jpg",
+      "author": "Julian Herzog (Website)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Altes Schloss, Stuttgart 013.24",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Schloss,_Stuttgart_013.24.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Schloss, Stuttgart 013.34",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Schloss,_Stuttgart_013.34.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arkadenhof Altes Schloss Stuttgart (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Arkadenhof_Altes_Schloss_Stuttgart_(2).jpg",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Schloss Stuttgart Außenansicht 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Schloss_Stuttgart_Au%C3%9Fenansicht_2011.jpg",
+      "author": "Kommunikation LMW",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Altes Schloss 401",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Altes_Schloss_401.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Schloss at Schillerplatz - Stuttgart - Germany 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Schloss_at_Schillerplatz_-_Stuttgart_-_Germany_2017.jpg",
+      "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/stuttgart-altes-schloss.glb",
+  "source": "generators/stuttgart-altes-schloss.ts"
+}
