@@ -22,6 +22,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Frederic Schwartz",
+      "kind": "person",
+      "role": "architect of the terminal (2005)",
+      "url": "https://en.wikipedia.org/wiki/Frederic_Schwartz"
     }
   ],
   "references": [
@@ -78,8 +90,44 @@
       "url": "https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg",
       "author": "Daniel Schwen",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ING New York City Marathon 2013 | 131103-1441-jikatu",
+      "url": "https://www.flickr.com/photos/jikatu/10689230615/",
+      "author": "Jimmy Baikovicius",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Staten Island Ferry terminal at night, New York City, October 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal_at_night,_New_York_City,_October_2024.jpg",
+      "author": "NevinThompson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "South Ferry 20261002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Ferry_20261002.jpg",
+      "author": "VynedJ",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Whitehall Terminal, South Ferry, Manhattan",
+      "url": "https://www.flickr.com/photos/davidcjones/7225173978/",
+      "author": "David Jones",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "New York State orthophotos, 2022 and 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "New York State ITS",
+      "license": "Public"
+    },
+    {
+      "title": "Staten Island Ferry Whitehall Terminal (architect)",
+      "url": "https://en.wikipedia.org/wiki/Staten_Island_Ferry_Whitehall_Terminal"
     }
   ],
   "file": "models/nyc-whitehall-terminal.glb",
-  "source": "generators/nyc-whitehall-terminal.ts"
+  "source": "generators/nyc-whitehall-terminal.ts",
+  "detail": "models/nyc-whitehall-terminal.detail.glb",
+  "detailZoom": 16
 }
