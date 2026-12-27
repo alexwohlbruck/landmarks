@@ -8,7 +8,9 @@
   "elevation": 0,
   "minzoom": 14,
   "replaces": [
-    "way/893187005"
+    "way/893187005",
+    "way/892430023",
+    "way/895691983"
   ],
   "place": "carowinds"
 }
