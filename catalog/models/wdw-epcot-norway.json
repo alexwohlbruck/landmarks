@@ -1,0 +1,150 @@
+{
+  "id": "wdw-epcot-norway",
+  "file": "models/wdw-epcot-norway.glb",
+  "detail": "models/wdw-epcot-norway.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wdw-epcot-norway.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "A reduced replica of Gol Stave Church at the Norway pavilion in World Showcase.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the replica and its pavilion",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Joe Rohde",
+      "kind": "person",
+      "role": "led the research into Norway's architecture for the pavilion",
+      "url": "https://en.wikipedia.org/wiki/Joe_Rohde"
+    },
+    {
+      "name": "Waldemar Hansteen",
+      "kind": "person",
+      "role": "architect of the restoration (completed 1885) of Gol Stave Church, the original",
+      "url": "https://en.wikipedia.org/wiki/Waldemar_Hansteen"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "stave-church",
+    "replica"
+  ],
+  "references": [
+    {
+      "title": "USGS 3D Elevation Program lidar, FL_Peninsular_FDEM_Orange_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap, Stave Church Gallery",
+      "url": "https://www.openstreetmap.org/way/199705813",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Gol Stave Church (Wikipedia), the 12th-century original",
+      "url": "https://en.wikipedia.org/wiki/Gol_Stave_Church"
+    },
+    {
+      "title": "Norway Pavilion at Epcot (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Norway_Pavilion_at_Epcot"
+    },
+    {
+      "title": "The Norway Pavilion Opens (E82, The Epcot Legacy)",
+      "url": "https://www.epcotlegacy.com/chronology/1988norway"
+    },
+    {
+      "title": "Real Norway & Epcot's Norway (Yesterland)",
+      "url": "https://www.yesterland.com/norway.html"
+    },
+    {
+      "title": "Epcot",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164350110/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stave Church",
+      "url": "https://www.flickr.com/photos/daryl_mitchell/3299666660/",
+      "author": "Daryl Mitchell",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Stave Church at Night",
+      "url": "https://www.flickr.com/photos/aloha75/26924593145/",
+      "author": "Steven Miller",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Norse Temple",
+      "url": "https://www.flickr.com/photos/edenpictures/49576261391/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Norway Pavilion",
+      "url": "https://www.flickr.com/photos/harshlight/14062295647/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "EPCOT",
+      "url": "https://www.flickr.com/photos/the-consortium/5317151725/",
+      "author": "Dave & Margie Hill / Kleerup",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Untitled (Norway pavilion)",
+      "url": "https://www.flickr.com/photos/themeparktourist/22348482662/",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Untitled (Norway pavilion)",
+      "url": "https://www.flickr.com/photos/themeparktourist/22372236461/",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stave Church Norway Pavilion Epcot Center",
+      "url": "https://www.flickr.com/photos/kathika/2541200593/",
+      "author": "Michael Gray",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Stave Church Norway Pavilion Epcot Center",
+      "url": "https://www.flickr.com/photos/kathika/2541200365/",
+      "author": "Michael Gray",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Stave Church",
+      "url": "https://www.flickr.com/photos/aloha75/11895019726/",
+      "author": "Steven Miller",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Norway Pavilion",
+      "url": "https://www.flickr.com/photos/anthony_goto/3232462887/",
+      "author": "anthony_goto",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
