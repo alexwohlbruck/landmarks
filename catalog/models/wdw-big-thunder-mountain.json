@@ -19,10 +19,400 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Tony Baxter",
+      "kind": "person",
+      "role": "designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Tony_Baxter"
+    },
+    {
+      "name": "Claude Coats",
+      "kind": "person",
+      "role": "co-designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Claude_Coats"
+    },
+    {
+      "name": "Bill Watkins",
+      "kind": "person",
+      "role": "ride design engineer of the roller coaster"
+    },
+    {
+      "name": "Arrow Development",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (1980)",
+      "url": "https://en.wikipedia.org/wiki/Arrow_Development"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the present track (2026)",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/wdw-big-thunder-mountain.detail.glb",
+  "detailZoom": 16,
+  "opening": {
+    "outline": [
+      [
+        [
+          -10.63,
+          13.09
+        ],
+        [
+          -11.49,
+          9.64
+        ],
+        [
+          -12.25,
+          6.24
+        ],
+        [
+          -12.96,
+          2.93
+        ],
+        [
+          -9.72,
+          2.28
+        ],
+        [
+          -9.01,
+          5.6
+        ],
+        [
+          -8.27,
+          8.92
+        ],
+        [
+          -7.44,
+          12.24
+        ]
+      ],
+      [
+        [
+          -43.1,
+          20.47
+        ],
+        [
+          -42.81,
+          23.93
+        ],
+        [
+          -42.54,
+          27.46
+        ],
+        [
+          -42.46,
+          28.98
+        ],
+        [
+          -45.76,
+          29.13
+        ],
+        [
+          -45.84,
+          27.65
+        ],
+        [
+          -46.1,
+          24.22
+        ],
+        [
+          -46.39,
+          20.7
+        ]
+      ],
+      [
+        [
+          -40.99,
+          -15.31
+        ],
+        [
+          -42.37,
+          -13.69
+        ],
+        [
+          -43.18,
+          -12.19
+        ],
+        [
+          -43.82,
+          -10.13
+        ],
+        [
+          -43.97,
+          -9.27
+        ],
+        [
+          -47.23,
+          -9.8
+        ],
+        [
+          -47.03,
+          -10.88
+        ],
+        [
+          -46.18,
+          -13.55
+        ],
+        [
+          -45.09,
+          -15.55
+        ],
+        [
+          -43.25,
+          -17.71
+        ]
+      ],
+      [
+        [
+          -39.83,
+          42.58
+        ],
+        [
+          -39.17,
+          42.73
+        ],
+        [
+          -38.57,
+          42.74
+        ],
+        [
+          -37.9,
+          42.6
+        ],
+        [
+          -36.92,
+          42.18
+        ],
+        [
+          -36.32,
+          41.74
+        ],
+        [
+          -34.23,
+          44.29
+        ],
+        [
+          -35.25,
+          45.02
+        ],
+        [
+          -37,
+          45.77
+        ],
+        [
+          -38.29,
+          46.02
+        ],
+        [
+          -39.62,
+          46
+        ],
+        [
+          -40.92,
+          45.7
+        ]
+      ],
+      [
+        [
+          17.33,
+          49.5
+        ],
+        [
+          15.62,
+          50.02
+        ],
+        [
+          13.32,
+          50.26
+        ],
+        [
+          10.58,
+          50
+        ],
+        [
+          7.12,
+          49.14
+        ],
+        [
+          4.24,
+          48.27
+        ],
+        [
+          5.18,
+          45.11
+        ],
+        [
+          8.01,
+          45.96
+        ],
+        [
+          11.24,
+          46.77
+        ],
+        [
+          13.39,
+          46.96
+        ],
+        [
+          15.01,
+          46.78
+        ],
+        [
+          16.13,
+          46.42
+        ]
+      ]
+    ],
+    "below": "models/wdw-big-thunder-mountain.below.glb"
+  },
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018, flown February 2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad, Roller Coaster DataBase",
+      "url": "https://rcdb.com/273.htm"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Big_Thunder_Mountain_Railroad",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tony Baxter, Wikipedia (Claude Coats as co-designer)",
+      "url": "https://en.wikipedia.org/wiki/Tony_Baxter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "First Look From Inside Big Thunder Mountain Railroad Ride Testing at Magic Kingdom, WDW News Today, April 2026 (text only)",
+      "url": "https://wdwnt.com/2026/04/first-look-from-inside-big-thunder-mountain-railroad-ride-testing-at-magic-kingdom/"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad Reopens at Magic Kingdom With New Rainbow Caverns, Fantasy Land News, 3 May 2026 (text only)",
+      "url": "https://www.fantasylandnews.com/2026/05/03/big-thunder-mountain-railroad-reopens-magic-kingdom-2026/"
+    },
+    {
+      "title": "Big Thunder Mountain Lightning Lane.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Thunder_Mountain_Lightning_Lane.jpg",
+      "author": "TheWanderingTraders",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Thunder_Mountain_Railroad_2.jpg",
+      "author": "AmaryllisGardener",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (29963904051).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Thunder_Mountain_Railroad_(29963904051).jpg",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (29420442173).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Thunder_Mountain_Railroad_(29420442173).jpg",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "MK BigThunder.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:MK_BigThunder.JPG",
+      "author": "Michael Lowin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Big Thunder Mountain (2015-05-22)",
+      "url": "https://www.flickr.com/photos/aloha75/18530581530/",
+      "author": "Steven Miller",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (2017-01-25)",
+      "url": "https://www.flickr.com/photos/harshlight/42404713525/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain (2015-02-16)",
+      "url": "https://www.flickr.com/photos/129451096@N08/16191564474/",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (2012-11-11)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8210438060/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (2012-11-11)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8209349217/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain Railroad (2016-02-13)",
+      "url": "https://www.flickr.com/photos/simon17964/24627454709/",
+      "author": "simon17964",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (2012-11-11)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8209350379/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (2012-11-11)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8209350185/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "PB048212 (2011-11-04)",
+      "url": "https://www.flickr.com/photos/26531284@N02/6331096489/",
+      "author": "rickpilot_2000",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Thunder Mountain Saloon (2013-09-01)",
+      "url": "https://www.flickr.com/photos/rhysasplundh/9648649375/",
+      "author": "Rhys A.",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom (2012-11-11)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8209380285/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Thunder Mountain (2020-02-17)",
+      "url": "https://www.flickr.com/photos/edenpictures/49560215313/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

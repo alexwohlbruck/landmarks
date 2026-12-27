@@ -19,10 +19,176 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Bob Gurr",
+      "kind": "person",
+      "role": "designer of the track plan and the bobsleds",
+      "url": "https://en.wikipedia.org/wiki/Bob_Gurr"
+    },
+    {
+      "name": "Vic Greene",
+      "kind": "person",
+      "role": "architect of the mountain"
+    },
+    {
+      "name": "Fred Joerger",
+      "kind": "person",
+      "role": "model maker of the mountain's design",
+      "url": "https://en.wikipedia.org/wiki/Fred_Joerger"
+    },
+    {
+      "name": "WED Enterprises",
+      "kind": "organization",
+      "role": "designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Arrow Development",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (1959)",
+      "url": "https://en.wikipedia.org/wiki/Arrow_Development"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/dlr-matterhorn.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, CA_CaliforniaGaps_B23 (tile 11SMT415741), flown 2023",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Matterhorn Bobsleds, Roller Coaster DataBase",
+      "url": "https://rcdb.com/200.htm"
+    },
+    {
+      "title": "Matterhorn Bobsleds, Wikipedia (Bob Gurr, Vic Greene, WED, Arrow)",
+      "url": "https://en.wikipedia.org/wiki/Matterhorn_Bobsleds",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fred Joerger, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fred_Joerger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bob Gurr, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bob_Gurr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Matterhorn (28382076595).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Matterhorn_(28382076595).jpg",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Matterhorndisney.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Matterhorndisney.jpg",
+      "author": "Kingofthedead",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Matterhorn (27393492451).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Matterhorn_(27393492451).jpg",
+      "author": "Sam Howzit",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland-32 (31538435177).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneyland-32_(31538435177).jpg",
+      "author": "Rachelle Haun",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Matterhorn Bobsleds 2012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Matterhorn_Bobsleds_2012.jpg",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Matterhorn, Tomorrowland, Disneyland, Anaheim, California (2015-05-04)",
+      "url": "https://www.flickr.com/photos/kenlund/17353959876/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Disneyland (2016-01-24)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/24559355221/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Matterhorn (2013-12-30)",
+      "url": "https://www.flickr.com/photos/harshlight/11884546086/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland (2011-01-19)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/5375710674/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland (2024-05-16)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53727939836/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland (2022-06-01)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52154492867/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Matterhorn Bobsleds train station (2026-04-09)",
+      "url": "https://www.flickr.com/photos/daveynin/55319967164/",
+      "author": "daveynin",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53727958926/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54392201098/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Matterhorn Bobsleds station",
+      "url": "https://www.flickr.com/photos/daveynin/55319749506/",
+      "author": "daveynin",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/51732411571/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    }
+  ]
 }
