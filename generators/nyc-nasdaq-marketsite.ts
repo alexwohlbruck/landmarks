@@ -1,119 +1,96 @@
 /**
  * Nasdaq MarketSite (1999-2000), the cylindrical LED screen on the north-west
  * corner of 4 Times Square, Broadway at West 43rd Street, Times Square,
- * Manhattan. Procedural, CC0-1.0.
- *   bun generators/nyc-nasdaq-marketsite.ts
+ * Manhattan, as in May 2026. Procedural, CC0-1.0.
+ *   bun generators/nyc-nasdaq-marketsite.ts   (writes the low and the detail GLB)
  *
- * Signage only. 4 Times Square stays the map's own OSM building: outline
- * way/86121620 (no height) and its parts, of which this corner is
+ * Signage only: replaces nothing. 4 Times Square stays the map's own OSM
+ * building: outline way/86121620 and its parts, of which this corner is
  *   way/259054247  the drum, a circle of radius 8.44 m, min_height 10, height 40;
  *   way/259054246  the studio drum under it, radius about 7.2 m, height 10;
  *   way/259054245, way/259054248  the 35 m podium either side, hugging the drum;
  *   way/259051450  the 80 m block behind it.
- * The model replaces nothing. Its origin is the centre of the OSM drum
- * circle (-73.9859953, 40.7563467, fitted to way/86121620's rounded corner,
- * residuals under 0.06 m), bearing 0, so the frame is plain north-up.
- * Everything stands outside those parts: the screen's back face is at
- * radius 8.74 m, 0.30 m outside the drum (0.2 m or more outside the
- * parts beside it; work/nyc-nasdaq-marketsite/clearance.txt). The 40-48 m
- * crown and the studio glazing stand inside the outline way/86121620 but
- * clear of every part (the crown 0.18 m off the 80 m block's face; the map
- * draws parts, not an outline that has them).
- * The screen runs round the corner from bearing 275 to 39 degrees, where
- * its back meets the podium faces 0.2 m out. Above the drum part's 40 m the
- * real screen goes on to 48 m, so the model closes the drum from 40 to 48 m
- * itself (a dark wall round the back and a roof), as a sign's support.
+ * The origin is the centre of the OSM drum (-73.9859953, 40.7563467, fitted
+ * to way/86121620's rounded corner within 0.06 m), bearing 0: x east, y
+ * north, z up, metres, y = 0 the street. The screen's back stands 0.3 m
+ * outside the drum and runs from bearing 275 to 39 degrees, where it meets
+ * the podium. Above the drum part's 40 m the real screen goes on to 48 m, so
+ * the model closes and roofs the drum there itself.
  *
- * Map frame: x east, y north, z up, metres; y = 0 is the street (lidar
- * ground under the corner varies by 0.2 m).
+ * Lettering: STYLE.md letters only famous signs. The exception the user asked
+ * for in the sign sweep of December 2026: Nasdaq's own mark and name, there in
+ * every photo from 2021 to May 2026. What the screen shows above them changes
+ * all day and is one plain Nasdaq blue (p3, Nasdaq's own content).
  *
- * Measured (USGS 3DEP NY_NewYorkCity lidar, 2017 flight, 0.5 m grid):
- * - the drum's roof 48.1 m above the street at the corner, with a rim 0.4 m
- *   higher at the screen; the drum circle radius 8.34 m (OSM: 8.44 m).
- *   The lidar circle sits about 5.5 m south-east of OSM's, the same shift as
- *   the rest of the block's OSM outlines; the model follows OSM, which is
- *   what the map draws.
- * Published (Wikipedia "Nasdaq MarketSite" and "4 Times Square"):
- * - the display 120 ft (37 m) high above the studio: here 11.0 to 48.0 m;
- * - a 5 ft gap between the screen and the facade (the cabinet here is
- *   0.6 m deep, the gap left to the map's drum);
- * - office windows 5 x 7 ft (1.5 x 2.1 m), which pierce the screen.
- * Estimated from the photos (scaled by the drum's diameter, 18.7 m across
- * at the band in p4):
- * - the black band 5.2 m tall at the foot of the screen;
- * - the window holes: six staggered rows a storey (4.2 m) apart in the
- *   upper two thirds of the screen, 27 degrees apart in a row and offset by
- *   half that from row to row (p4, n3);
- * - the studio's glazing 0.5 to 9.6 m in two tiers.
+ * Measured in 2026 with one joint camera fit of p3, p4 and z40 on the drum
+ * (69 window positions, the rims, the logo; 1 to 8 px in 1280 px wide
+ * copies; focal lengths from EXIF, the pavement as datum). Old values in
+ * brackets:
+ * - the windows: FIVE rows (six) 4.35 m apart, 27.2 degrees apart in a row,
+ *   each row stepping round by a third of that, so they run in slanting lines
+ *   (a chequerboard). Wikipedia: "thirty square windows ... five rows";
+ * - the foot of the screen 10.95 m, the top of the black band 15.4 m (11.0 and
+ *   16.2), the top 47.8 m (lidar 48.1);
+ * - the logo: baseline 12.65 m, cap height 1.6 m, 60 degrees wide with the mark.
+ * Published (Wikipedia "Nasdaq MarketSite", "4 Times Square"): the display
+ * 120 ft (37 m) high, 18 in thick; office windows 5 x 7 ft (1.5 x 2.1 m); a
+ * three-storey glass studio below.
+ * From p4: the studio's bands: ground glazing to 2.75 m, a grey band to 3.6,
+ * glass to 7.5 with a rail at 4.05-4.85, a projecting ledge, a grey spandrel
+ * to 8.3 and glass above, which the model stops at the map's drum (10 m).
+ * Estimated: the joints between the studio's panes (one in 8 degrees), the
+ * windows' reveal (0.35 m; they sit back behind the LEDs in p1 and p3).
  *
- * Lettering: STYLE.md's "Famous signs" exception. The Nasdaq logo, the
- * 2021 cyan ribbon "N" mark and the white "Nasdaq" wordmark, has stood in
- * the black band since the rebrand (p1, p3, p4, p6, n4), so it is drawn as
- * geometry, traced from p4 (straight on, public domain). Coordinates are
- * pixels of a 1300 px crop of p4's full file (x 1023-2750, y 3347-3874);
- * `place` unrolls the photo's cylinder (centre at thumb x 615, radius
- * 382 px) and takes out the photo's upward-looking sag of the baseline, so
- * the letters land on the drum at their real size: cap height 1.65 m,
- * stems 0.3 m (thickened a little from 0.27 m to hold at phone size), the
- * mark 3.6 m tall. The double-storey a's, the d and q, and the three-piece
- * mark (two leaning blades and the folded lozenge between them) follow the
- * trace. The logo is centred on the corner's bisector (bearing 338, up
- * Times Square), as it is in the photos taken from there.
+ * The logo is the outline of the real letters, traced by computer from p4
+ * after unrolling the drum with the fitted camera; straight edges are then
+ * squared. It keeps its angular place and is drawn at 0.95 of its size,
+ * since the map's drum is a little narrower than the fitted one.
  *
- * Night: the screen is `neon-nasdaq-blue`, the wordmark `neon-nasdaq-white`
- * and the mark `neon-nasdaq-teal`, so the drum glows Nasdaq blue with its
- * logo lit, as in n1, n3 and n4; the band, the window holes and the frame
- * are dark charcoal (#4a4f57, STYLE.md's darkest), as the band and holes
- * read black at night. The studio's glazing is `window` and glows, as the
- * studio's lit monitor wall does in n4. Screen content changes all day; a
- * single Nasdaq blue (p3, the Nasdaq's own content) stands for it rather
- * than any one advertisement.
+ * Night: the screen, mark and name glow (n1, n3, n4); the studio is `window`
+ * and glows, as its lit rooms do in n4; the office windows are `glass-office`,
+ * which reflects the sky by day (z40) and stays dark, as they are in p4 and n3.
+ * Bare metal: none. The cabinet is black LED panel, the studio's bands are
+ * matt grey in p4.
  *
  * Photos (EVIDENCE):
- * - p1 "Nasdaq MarketSite (51494550508).jpg", Ajay Suresh, CC BY 2.0: from
- *   the north-west, the whole tower, band, holes and studio.
+ * - p1 "Nasdaq MarketSite (51494550508).jpg", Ajay Suresh, CC BY 2.0.
  *   https://commons.wikimedia.org/wiki/File:Nasdaq_MarketSite_(51494550508).jpg
- * - p3 "Nasdaq Tower May 2026.jpg", Nielsoncaetanosalmeron, CC BY 4.0: the
- *   tower in blue Nasdaq content, the drum's top against the tower.
+ * - p3 "Nasdaq Tower May 2026.jpg", Nielsoncaetanosalmeron, CC BY 4.0.
  *   https://commons.wikimedia.org/wiki/File:Nasdaq_Tower_May_2026.jpg
  * - p4 "NASA Mars Perseverance on Nasdaq MarketSite (NHQ202102180119).jpg",
- *   NASA/Emma Howells, public domain: straight on, the logo trace.
+ *   NASA/Emma Howells, public domain: the logo's trace, the studio.
  *   https://commons.wikimedia.org/wiki/File:NASA_Mars_Perseverance_on_Nasdaq_MarketSite_(NHQ202102180119).jpg
+ * - z40 "NASA Artemis II Crew Rings Nasdaq Closing Bell (NHQ202604300040).jpg",
+ *   NASA/Bill Ingalls, public domain, 30 April 2026.
+ *   https://commons.wikimedia.org/wiki/File:NASA_Artemis_II_Crew_Rings_Nasdaq_Closing_Bell_(NHQ202604300040).jpg
  * - p6 "NASA Mars Perseverance on Nasdaq MarketSite (NHQ202102180118).jpg",
- *   NASA/Emma Howells, public domain: from the north, with the Broadway face.
+ *   NASA/Emma Howells, public domain.
  *   https://commons.wikimedia.org/wiki/File:NASA_Mars_Perseverance_on_Nasdaq_MarketSite_(NHQ202102180118).jpg
- * - p5 "Times sqare Nasdaq.jpg", Kerrbenj, CC BY-SA 1.0: the older NASDAQ
- *   band, the holes, the drum's top.
+ * - p5 "Times sqare Nasdaq.jpg", Kerrbenj, CC BY-SA 1.0.
  *   https://commons.wikimedia.org/wiki/File:Times_sqare_Nasdaq.jpg
  * - n1 "NASDAQ Times Square - panoramio.jpg", Roman SUZUKI, CC BY 3.0: dusk.
  *   https://commons.wikimedia.org/wiki/File:NASDAQ_Times_Square_-_panoramio.jpg
- * - n3 "Naava nasdaq times square.jpg", Aavikkovarpunen, CC BY-SA 4.0: dusk,
- *   the hole pattern clearest.
+ * - n3 "Naava nasdaq times square.jpg", Aavikkovarpunen, CC BY-SA 4.0: dusk.
  *   https://commons.wikimedia.org/wiki/File:Naava_nasdaq_times_square.jpg
- * - n4 "4 & 1 Times Square", edenpictures (Flickr), CC BY 2.0: night, the
- *   current logo lit over the glowing studio.
+ * - n4 "4 & 1 Times Square", edenpictures (Flickr), CC BY 2.0: night.
  *   https://www.flickr.com/photos/10485077@N06/49575783063
  *
- * Doubts: the screen's arc ends where OSM's podium faces leave room for it
- * (275-39 degrees, 124 degrees); the real screen wraps a little further
- * (the lidar rim spans about 160 degrees), but OSM puts the podium there.
- * The window-hole pattern is regularised. The studio glazing's tiers and
- * mullion spacing are estimated from p1 and p4. Nothing of the screen's
- * back (inside the block) is visible, so it is plain.
+ * Doubts: the fit gives the windows and logo relative to each other; where
+ * they stand by the compass rests on the logo facing the corner's bisector
+ * (bearing 338), as before. The real screen wraps about 35 degrees further
+ * than OSM's podium leaves room for, so its sixth window in each row is lost.
  */
-import { Part, writeGlb, type V3 } from './mesh'
+import { Part, type V3 } from './mesh'
 import { finish, PALETTE } from './palette'
-import { Pen, strokes, type Pt } from './lettering'
-
-const frame = new Part(), screen = new Part(), white = new Part(), teal = new Part(), glazing = new Part()
+import { outlines, type Glyph } from './outline-letters'
+import { save } from './nyc-two-times-square-signs'
 
 const R_HOST = 8.44 // OSM drum (way/259054247)
 const RB = R_HOST + 0.3 // screen back
 const RF = RB + 0.6 // screen face
-const Z0 = 11.0, ZB = 16.2, Z1 = 48.0 // screen foot, band top, screen top
+const Z0 = 10.95, ZB = 15.4, Z1 = 48.0 // screen foot, band top, screen top
 const A0 = 275, A1 = 399 // screen arc, bearings (clockwise through north)
 const MID = 338 // the corner's bisector, where the logo is centred
-const SEG = 24
 
 const rad = (d: number) => (d * Math.PI) / 180
 /** A point at bearing b (degrees), radius r, height z. */
@@ -149,154 +126,130 @@ function end(p: Part, b: number, r0: number, r1: number, z0: number, z1: number,
   qf(p, at(b, r0, z0), at(b, r1, z0), at(b, r1, z1), at(b, r0, z1), [dir * Math.cos(rad(b)), -dir * Math.sin(rad(b)), 0])
 }
 
-// ------------------------------------------------------------ the screen
-band(screen, RF, A0, A1, ZB, Z1 - 0.3, SEG) // the lit face
-band(frame, RF, A0, A1, Z0 + 0.15, ZB, SEG) // the black band
-band(frame, RB, A0, A1, Z0 - 0.15, Z1 + 0.35, SEG, -1) // the cabinet's back
-// coping and foot: a lip 0.1 m proud of the face
-const RL = RF + 0.1
-band(frame, RL, A0, A1, Z1 - 0.3, Z1 + 0.35, SEG)
-ring(frame, RF, RL, A0, A1, Z1 - 0.3, SEG, false)
-band(frame, RL, A0, A1, Z0 - 0.15, Z0 + 0.15, SEG)
-ring(frame, RF, RL, A0, A1, Z0 + 0.15, SEG, true)
-ring(frame, RB, RL, A0, A1, Z0 - 0.15, SEG, false) // soffit
-end(frame, A0, RB, RL, Z0 - 0.15, Z1 + 0.35, -1)
-end(frame, A1, RB, RL, Z0 - 0.15, Z1 + 0.35, 1)
+/** The office windows: bearing and height of each centre. */
+const WW = (1.5 / RF) * (180 / Math.PI), WH = 2.1
+const ROWS: [z: number, off: number][] = [[45.1, 12.6], [40.75, -5.4], [36.4, 3.5], [32.05, 12.6], [27.7, -5.4]]
+const HOLES = ROWS.map(([z, off]) => ({ z, at: [-3, -2, -1, 0, 1, 2].map((j) => MID + off + 27.2 * j).filter((b) => b - WW / 2 > A0 + 2 && b + WW / 2 < A1 - 2) }))
 
-// ------------------------------------------------------------ the drum above the map's 40 m
-// The drum part stops at 40 m; the real drum goes on to the screen's top.
-// Close it round the back where the 80 m block (way/259051450) doesn't: its
-// face crosses the circle at about 93 and 152 degrees, so the walls run 3
-// degrees into it at each end and leave no slit. Then roof it over.
-const ZT = Z1 + 0.35
-band(frame, RB, A1, 456, 40, ZT, 6)
-band(frame, RB, 149, A0, 40, ZT, 12)
-ring(frame, RB, RL, A0, A1, ZT, SEG, true) // the cabinet's top
-{
-  const c: V3 = [0, 0, ZT]
-  const n = 32
-  for (let i = 0; i < n; i++) {
-    const b0 = (360 * i) / n, b1 = (360 * (i + 1)) / n
-    frame.tri(c, at(b1, RB, ZT), at(b0, RB, ZT)) // faces up (clockwise bearings)
-  }
-}
-
-// ------------------------------------------------------------ the window holes
-// Staggered rows of 1.5 x 2.1 m office windows piercing the screen, set
-// just proud of the face so they read as dark squares.
-{
-  const RW = RF + 0.05, W = (1.5 / RF) * (180 / Math.PI), H = 2.1
-  const rows = [45.4, 41.2, 37.0, 32.8, 28.6, 24.4]
-  rows.forEach((zc, k) => {
-    for (let j = -6; j <= 6; j++) {
-      const b = MID + j * 27 + (k % 2 ? 13.5 : 0)
-      if (b - W / 2 < A0 + 4 || b + W / 2 > A1 - 4) continue
-      const q = [at(b - W / 2, RW, zc - H / 2), at(b + W / 2, RW, zc - H / 2), at(b + W / 2, RW, zc + H / 2), at(b - W / 2, RW, zc + H / 2)]
-      frame.quad(q[1], q[0], q[3], q[2]) // faces out
-    }
-  })
-}
-
-// ------------------------------------------------------------ the logo (traced from p4)
-// u, v: crop pixels, v down. Unroll the photo's cylinder and take out its sag.
-const theta = (u: number) => Math.asin((330.1 + 0.4287 * u - 615) / 382)
-const TC = (theta(33) + theta(1153)) / 2
-const PX = 0.010456 // metres per crop pixel at the drum's face
-const place = (u: number, v: number, w: number): V3 => {
-  const vc = v - 9e-5 * (u - 650) ** 2
-  const b = MID - ((theta(u) - TC) * 180) / Math.PI
-  return at(b, RF + 0.06 + w, Z0 + 2.06 + (263 - vc) * PX)
-}
-// The wordmark, "Nasdaq": centre-lines.
-const word = new Pen()
-// N
-word.moveTo([418, 267]).lineTo([418, 107])
-word.moveTo([421, 112]).lineTo([520, 260])
-word.moveTo([526, 262]).lineTo([526, 104])
-// a (double-storey): the top arc into the stem, then the bowl
-word.moveTo([570, 160]).cubicTo([590, 138], [652, 136], [655, 178], 6).lineTo([655, 264])
-word.moveTo([653, 200]).lineTo([605, 198]).cubicTo([572, 202], [570, 258], [606, 259], 6).cubicTo([630, 260], [648, 252], [653, 240], 4)
-// s
-word.moveTo([781, 158]).cubicTo([760, 140], [708, 140], [710, 172], 6).cubicTo([712, 200], [776, 200], [776, 230], 6)
-  .cubicTo([776, 262], [716, 266], [697, 247], 6)
-// d
-word.moveTo([900, 100]).lineTo([900, 268])
-word.moveTo([898, 172]).cubicTo([880, 150], [818, 150], [817, 207], 6).cubicTo([818, 262], [880, 262], [898, 240], 6)
-// a
-word.moveTo([945, 166]).cubicTo([962, 150], [1018, 150], [1023, 190], 6).lineTo([1023, 278])
-word.moveTo([1021, 212]).lineTo([975, 210]).cubicTo([945, 214], [944, 268], [978, 269], 6).cubicTo([1000, 270], [1016, 262], [1021, 250], 4)
-// q
-word.moveTo([1140, 174]).lineTo([1140, 340])
-word.moveTo([1138, 196]).cubicTo([1120, 172], [1068, 170], [1067, 226], 6).cubicTo([1068, 282], [1120, 284], [1138, 258], 6)
-strokes(white, word.paths, { width: 30, depth: 0.12, place })
-
-/** A convex polygon (photo pixels, any winding) raised off the drum `depth`. */
-function prism(p: Part, pts: Pt[], depth: number) {
-  const area = pts.reduce((s, q, i) => { const r = pts[(i + 1) % pts.length]; return s + q[0] * r[1] - r[0] * q[1] }, 0)
-  // v runs down and u maps to decreasing bearing, so on the drum (seen from
-  // outside) the photo's clockwise order stays clockwise; make it ccw from outside.
-  const P = area < 0 ? [...pts] : [...pts].reverse()
-  const top = P.map(([u, v]) => place(u, v, depth)), bot = P.map(([u, v]) => place(u, v, 0))
-  const n = P.length
-  const out = (q: V3, a: V3, b: V3, c: V3) => { // choose winding facing away from the polygon's centre / drum
-    const g = [(b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])]
-    return g[0] * q[0] + g[1] * q[1] + g[2] * q[2] >= 0
-  }
-  const cx = top.reduce((s, q) => [s[0] + q[0] / n, s[1] + q[1] / n, s[2] + q[2] / n], [0, 0, 0] as V3)
-  const rOut: V3 = [cx[0], cx[1], 0]
-  for (let i = 1; i < n - 1; i++) {
-    if (out(rOut, top[0], top[i], top[i + 1])) p.tri(top[0], top[i], top[i + 1])
-    else p.tri(top[0], top[i + 1], top[i])
-  }
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n
-    const a = bot[i], b = bot[j], c = top[j], d = top[i]
-    const m: V3 = [(a[0] + b[0]) / 2 - cx[0], (a[1] + b[1]) / 2 - cx[1], (a[2] + b[2]) / 2 - cx[2]]
-    if (out(m, a, b, c)) p.quad(a, b, c, d)
-    else p.quad(d, c, b, a)
-  }
-}
-// The mark: the left blade, the folded lozenge, the right blade.
-prism(teal, [[33, 392], [110, 380], [203, 122], [123, 133]], 0.12)
-prism(teal, [[200, 123], [223, 127], [240, 180], [207, 277], [183, 277], [168, 227]], 0.08)
-prism(teal, [[202, 285], [297, 267], [388, 22], [302, 28]], 0.12)
-
-// ------------------------------------------------------------ the studio glazing
-// Two tiers of glass round the studio drum (way/259054246, r 7.2 m, 10 m),
-// 0.3 m out from it, under the screen's overhang.
-{
-  const RS = 7.65, n = 10, g = 0.9 // panels, and the mullion gap in degrees
-  for (let i = 0; i < n; i++) {
-    const b0 = 266 + (i * 144) / n + g, b1 = 266 + ((i + 1) * 144) / n - g
-    for (const [z0, z1] of [[0.5, 4.6], [5.4, 9.6]]) {
-      band(glazing, RS, b0, b1, z0, z1, 2)
-      band(glazing, RS - 0.12, b0, b1, z0, z1, 2, -1)
-    }
-  }
-  // a dark transom and head between the tiers
-  band(frame, RS + 0.02, 266, 410, 0, 0.5, 12) // sill
-  band(frame, RS + 0.02, 266, 410, 4.6, 5.4, 12)
-  band(frame, RS + 0.02, 266, 410, 9.6, 10.0, 12)
-}
-
-const parts = [
-  { part: screen, material: finish('neon-nasdaq-blue', 0x3f6fd0) },
-  { part: white, material: finish('neon-nasdaq-white', 0xf3f5f7) },
-  { part: teal, material: finish('neon-nasdaq-teal', 0x2ec3e8) },
-  { part: frame, material: finish('sign-frame', 0x4a4f57) },
-  { part: glazing, material: PALETTE.window },
+/** The mark and the name, in metres on the unrolled drum: u from the middle, v from the baseline (p4). */
+const WORD: Glyph[] = [
+  { ring: [[-0.448, 0.005], [-0.448, 1.598], [-0.717, 1.598], [-0.717, 0.4], [-1.42, 1.598], [-1.785, 1.598], [-1.785, 0.005], [-1.516, 0.005], [-1.516, 1.22], [-0.805, 0.005]] },
+  { ring: [[0.845,0.036],[0.845,0.882],[0.823,1.023],[0.766,1.13],[0.682,1.2],[0.596,1.232],[0.364,1.264],[0.145,1.255],[-0.155,1.2],[-0.155,0.99],[0.209,1.036],[0.427,1.027],[0.525,0.988],[0.564,0.882],[0.564,0.787],[0.125,0.775],[-0.055,0.718],[-0.148,0.648],[-0.213,0.54],[-0.236,0.445],[-0.236,0.345],[-0.208,0.219],[-0.139,0.106],[0.013,0.022],[0.218,-0.009],[0.664,0.009]], holes: [[[0.58,0.59],[0.58,0.21],[0.418,0.191],[0.197,0.206],[0.129,0.229],[0.056,0.301],[0.036,0.391],[0.044,0.447],[0.079,0.512],[0.121,0.543],[0.264,0.582]]] },
+  { ring: [[1.074,0.056],[1.382,0.009],[1.723,0.031],[1.899,0.11],[1.999,0.21],[2.051,0.378],[2.038,0.51],[1.994,0.603],[1.897,0.688],[1.795,0.731],[1.41,0.829],[1.361,0.861],[1.338,0.919],[1.366,0.988],[1.482,1.036],[1.745,1.045],[1.965,1.014],[1.965,1.235],[1.621,1.275],[1.351,1.249],[1.21,1.19],[1.101,1.081],[1.069,1.004],[1.055,0.882],[1.091,0.745],[1.134,0.688],[1.192,0.638],[1.296,0.587],[1.688,0.479],[1.747,0.429],[1.764,0.373],[1.708,0.283],[1.555,0.236],[1.445,0.227],[1.074,0.277]] },
+  { ring: [[3.3,1.745],[3.022,1.745],[3.022,1.273],[2.736,1.282],[2.557,1.243],[2.397,1.157],[2.296,1.049],[2.239,0.952],[2.182,0.718],[2.182,0.555],[2.216,0.397],[2.325,0.206],[2.503,0.075],[2.736,0.009],[3.064,0.018],[3.3,0.05]], holes: [[[3.022,1.045],[3.022,0.245],[2.955,0.227],[2.827,0.227],[2.665,0.274],[2.579,0.334],[2.487,0.505],[2.473,0.691],[2.521,0.888],[2.588,0.975],[2.714,1.04],[2.782,1.055]]] },
+  { ring: [[4.614,0.06],[4.614,0.927],[4.586,1.068],[4.521,1.175],[4.425,1.243],[4.236,1.291],[3.864,1.291],[3.598,1.236],[3.598,1.022],[3.955,1.073],[4.213,1.058],[4.3,1.0],[4.335,0.9],[4.335,0.823],[4.018,0.827],[3.832,0.804],[3.73,0.77],[3.613,0.696],[3.555,0.618],[3.518,0.491],[3.522,0.331],[3.597,0.161],[3.742,0.069],[3.973,0.027],[4.4,0.036]], holes: [[[4.342,0.245],[4.155,0.227],[3.984,0.239],[3.882,0.273],[3.839,0.303],[3.797,0.379],[3.791,0.436],[3.812,0.516],[3.873,0.582],[3.962,0.61],[4.138,0.626],[4.342,0.62]]] },
+  { ring: [[5.69,-0.478],[5.98,-0.345],[5.98,1.27],[5.645,1.3],[5.242,1.268],[5.103,1.216],[5.006,1.148],[4.882,0.991],[4.818,0.782],[4.823,0.523],[4.875,0.357],[4.929,0.265],[4.995,0.186],[5.1,0.109],[5.216,0.061],[5.382,0.027],[5.69,0.035]], holes: [[[5.675,1.06],[5.675,0.27],[5.618,0.255],[5.436,0.255],[5.321,0.284],[5.216,0.352],[5.125,0.534],[5.113,0.714],[5.157,0.897],[5.216,0.975],[5.351,1.049],[5.418,1.064]]] },
 ]
-const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
-if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
-let top = 0, low = Infinity
-for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) { top = Math.max(top, part.pos[i]); low = Math.min(low, part.pos[i]) }
-if (Math.abs(low) > 1e-6) throw new Error(`Lowest point must be 0: ${low}`)
-const glb = writeGlb('Nasdaq MarketSite', parts, {
-  license: 'CC0-1.0', bearing: 0, elevation: 0, height: top,
-  frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-  replaces: [],
-})
-if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/nyc-nasdaq-marketsite.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${top.toFixed(1)} m, lowest ${low.toFixed(2)} m`)
+const MARK: Glyph[] = [
+  { ring: [[-6.02,-0.9],[-5.047,-0.9],[-4.149,1.549],[-4.039,1.66],[-4.982,1.66],[-5.088,1.606],[-5.178,1.414]] },
+  { ring: [[-4.1,0.009],[-4.003,0.021],[-3.927,0.091],[-3.595,1.004],[-3.782,1.536],[-3.836,1.6],[-3.939,1.634],[-4.008,1.617],[-4.082,1.545],[-4.413,0.634],[-4.227,0.1],[-4.157,0.025]] },
+  { ring: [[-3.973,-0.021],[-3.045,-0.021],[-2.974,0.001],[-2.925,0.043],[-2.02,2.525],[-2.977,2.525],[-3.851,0.123],[-3.903,0.03]] },
+]
+
+export function build(det: boolean) {
+  const frame = new Part(), lit = new Part(), white = new Part(), teal = new Part(), glazing = new Part(), office = new Part(), grey = new Part()
+
+  // ---- the screen. One set of bearings for every course, so that no crack opens
+  const cuts = [...new Set([
+    ...Array.from({ length: (det ? 24 : 20) + 1 }, (_, i) => A0 + ((A1 - A0) * i) / (det ? 24 : 20)),
+    ...(det ? HOLES.flatMap((r) => r.at.flatMap((b) => [b - WW / 2, b + WW / 2])) : []),
+  ].map((b) => Math.round(b * 1000) / 1000))].sort((a, b) => a - b).filter((b, i, l) => !i || b - l[i - 1] > 0.02)
+  const course = (z0: number, z1: number, holes: number[]) => {
+    for (let i = 0; i < cuts.length - 1; i++) {
+      const m = (cuts[i] + cuts[i + 1]) / 2
+      if (!holes.some((b) => Math.abs(m - b) < WW / 2)) band(lit, RF, cuts[i], cuts[i + 1], z0, z1, 1)
+    }
+  }
+  const TOP = Z1 - 0.3
+  if (det) {
+    let z = TOP
+    for (const r of HOLES) { course(r.z + WH / 2, z, []); course(r.z - WH / 2, r.z + WH / 2, r.at); z = r.z - WH / 2 }
+    course(ZB, z, [])
+    const RG = RF - 0.35
+    for (const r of HOLES) for (const b of r.at) {
+      const b0 = b - WW / 2, b1 = b + WW / 2, z0 = r.z - WH / 2, z1 = r.z + WH / 2
+      band(office, RG, b0, b1, z0, z1, 1)
+      end(frame, b0, RG, RF, z0, z1, 1)
+      end(frame, b1, RG, RF, z0, z1, -1)
+      ring(frame, RG, RF, b0, b1, z0, 1, true)
+      ring(frame, RG, RF, b0, b1, z1, 1, false)
+      // the sash: a dark border on the pane
+      const w = (0.1 / RG) * (180 / Math.PI)
+      band(frame, RG + 0.04, b0, b0 + w, z0, z1, 1); band(frame, RG + 0.04, b1 - w, b1, z0, z1, 1)
+      band(frame, RG + 0.04, b0 + w, b1 - w, z0, z0 + 0.1, 1); band(frame, RG + 0.04, b0 + w, b1 - w, z1 - 0.1, z1, 1)
+    }
+  } else {
+    course(ZB, TOP, [])
+    const k = 0.16 / WH, e = WW * 0.1
+    for (const r of HOLES) for (const b of r.at) {
+      band(frame, RF + 0.05, b - WW / 2 - e, b + WW / 2 + e, r.z - WH * (0.5 + k), r.z + WH * (0.5 + k), 1)
+      band(office, RF + 0.09, b - WW / 2 + e / 2, b + WW / 2 - e / 2, r.z - WH * (0.5 - k / 2), r.z + WH * (0.5 - k / 2), 1)
+    }
+  }
+  const n = cuts.length - 1
+  const along = (f: (b0: number, b1: number) => void) => { for (let i = 0; i < n; i++) f(cuts[i], cuts[i + 1]) }
+  const RL = RF + 0.1 // the lips at the head and foot
+  along((a, b) => {
+    band(frame, RF, a, b, Z0 + 0.15, ZB, 1) // the black band
+    band(frame, RL, a, b, TOP, Z1 + 0.35, 1)
+    ring(frame, RF, RL, a, b, TOP, 1, false)
+    band(frame, RL, a, b, Z0 - 0.15, Z0 + 0.15, 1)
+    ring(frame, RF, RL, a, b, Z0 + 0.15, 1, true)
+    ring(frame, RB, RL, a, b, Z0 - 0.15, 1, false) // soffit
+    ring(frame, RB, RL, a, b, Z1 + 0.35, 1, true) // the cabinet's top
+  })
+  band(frame, RB, A0, A1, Z0 - 0.15, 40, 8, -1) // its back, against the map's drum
+  end(frame, A0, RB, RL, Z0 - 0.15, Z1 + 0.35, -1)
+  end(frame, A1, RB, RL, Z0 - 0.15, Z1 + 0.35, 1)
+
+  // ---- the drum above the map's 40 m, closed round the back where the 80 m
+  // block doesn't (its face crosses the circle at about 93 and 152 degrees)
+  const ZT = Z1 + 0.35
+  band(frame, RB, A1, 456, 40, ZT, 6)
+  band(frame, RB, 149, A0, 40, ZT, 12)
+  {
+    const c: V3 = [0, 0, ZT], rim = [...cuts, ...Array.from({ length: 6 }, (_, i) => A1 + ((456 - A1) * (i + 1)) / 6), 482.5, ...Array.from({ length: 12 }, (_, i) => 509 + ((A0 + 360 - 509) * i) / 12)]
+    rim.forEach((b, i) => frame.tri(c, at(rim[(i + 1) % rim.length], RB, ZT), at(b, RB, ZT)))
+  }
+
+  // ---- the logo
+  const SC = 0.95, V0 = 12.65
+  const place = (u: number, v: number, w: number): V3 => at(MID - ((u * SC) / RF) * (180 / Math.PI), RF + 0.05 + w, V0 + v * SC)
+  outlines(white, WORD, { depth: 0.12, place, flat: !det })
+  outlines(teal, MARK, { depth: 0.12, place, flat: !det })
+
+  // ---- the studio
+  {
+    const RS = 7.65, B0 = 266, B1 = 410, k = det ? 18 : 12
+    for (const [z0, z1] of [[0.6, 2.75], [3.6, 7.5], [8.3, 9.9]]) band(glazing, RS, B0, B1, z0, z1, k)
+    if (det) for (const [z0, z1] of [[2.75, 3.6], [7.5, 8.3]]) band(grey, RS, B0, B1, z0, z1, k)
+    else for (const [z0, z1] of [[2.75, 3.6], [7.5, 8.3]]) band(frame, RS, B0, B1, z0, z1, k)
+    band(frame, RS + 0.05, B0, B1, 0, 0.6, k)
+    ring(frame, RS, RS + 0.05, B0, B1, 0.6, k, true)
+    band(frame, RS, B0, B1, 9.9, 10.0, k)
+    if (det) {
+      const rail = (r: number, z0: number, z1: number, p: Part) => { band(p, r, B0, B1, z0, z1, k); ring(p, RS, r, B0, B1, z1, k, true); ring(p, RS, r, B0, B1, z0, k, false) }
+      rail(RS + 0.3, 7.32, 7.5, grey) // the ledge
+      rail(RS + 0.12, 4.82, 4.92, grey); rail(RS + 0.12, 4.02, 4.12, grey) // the gallery's rail
+      const w = 0.3
+      for (let b = B0; b <= B1 + 0.01; b += 8) for (const [z0, z1] of [[0.6, 2.75], [3.6, 7.32], [8.3, 9.9]]) {
+        const b0 = Math.max(B0, b - w), b1 = Math.min(B1, b + w)
+        band(frame, RS + 0.05, b0, b1, z0, z1, 1)
+      }
+    }
+  }
+  return { frame, lit, white, teal, glazing, office, grey }
+}
+
+if (import.meta.main) for (const det of [false, true]) {
+  const m = build(det)
+  await save('nyc-nasdaq-marketsite', 'Nasdaq MarketSite', det, [
+    { part: m.lit, material: finish('neon-nasdaq-blue', 0x3f6fd0) },
+    { part: m.white, material: finish('neon-nasdaq-white', 0xf3f5f7) },
+    { part: m.teal, material: finish('neon-nasdaq-teal', 0x2ec3e8) },
+    { part: m.frame, material: finish('sign-frame', 0x4a4f57) },
+    { part: m.glazing, material: PALETTE.window },
+    { part: m.office, material: finish('glass-office', 0x9fb4c4, 0.24) },
+    { part: m.grey, material: finish('studio-band', 0x8b9096) },
+  ], 0)
+}
