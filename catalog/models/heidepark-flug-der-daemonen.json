@@ -21,6 +21,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "animated train"
     }
   ],
   "references": [
@@ -71,6 +77,30 @@
       "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_Layout.svg",
       "author": "Fritz Spitzkohl",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Flug der Dämonen (28438034506).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_(28438034506).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Flug der Dämonen (28429692666).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_(28429692666).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Flug der Dämonen (28365260352).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_(28365260352).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "WingCoasterHeideParkResort.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WingCoasterHeideParkResort.jpg",
+      "author": "YanCoasterman",
+      "license": "CC BY 3.0"
     }
   ],
   "file": "models/heidepark-flug-der-daemonen.glb",

@@ -1,0 +1,15 @@
+{
+  "id": "wismar-archidiakonat",
+  "name": "Archidiakonat",
+  "model": "wismar-archidiakonat",
+  "place": "wismar",
+  "lng": 11.464159,
+  "lat": 53.890962,
+  "bearing": 19.42,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q633701",
+  "replaces": [
+    "way/88516282"
+  ]
+}

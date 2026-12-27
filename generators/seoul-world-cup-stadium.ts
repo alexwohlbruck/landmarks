@@ -93,7 +93,7 @@
  */
 
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { strokes, type Pt } from './lettering'
 
 // ---------------------------------------------------------------------------
@@ -445,7 +445,7 @@ function roof(P: Parts, detail: boolean) {
     const p = vlerp(a, b, 0.22), r = vlerp(a, b, 0.78), u = nrm3(crs(n, vsub(b, a)))
     const sec = (c: V3, h: number, f: number): V3[] => [vadd(vadd(c, vmul(u, h)), vmul(n, f)), vadd(vadd(c, vmul(u, -h)), vmul(n, f))]
     hexa(steel, [...sec(p, 0.55, 0), ...sec(p, 0.55, 0.4).reverse()], [...sec(r, 0.55, 0), ...sec(r, 0.55, 0.4).reverse()])
-    for (let k = 0; k < 4; k++) { const e = vlerp(p, r, (k + 0.14) / 4), g = vlerp(p, r, (k + 0.86) / 4); face(white, [...sec(e, 0.38, 0.48), ...sec(g, 0.38, 0.48).reverse()], n) }
+    for (let k = 0; k < 4; k++) { const e = vlerp(p, r, (k + 0.14) / 4), g = vlerp(p, r, (k + 0.86) / 4); face(P.lamp, [...sec(e, 0.38, 0.48), ...sec(g, 0.38, 0.48).reverse()], n) }
     tri3(steel, vlerp(p, a, 1), p, 0.16, true); tri3(steel, b, r, 0.16, true)
     for (const [c, jj] of [[a, j], [b, j + 1]] as [V3, number][]) tri3(steel, c, ridge(jj, tIn(jj), 0.3), 0.16, true)
   }
@@ -525,7 +525,7 @@ function lid(p: Part, c: V3[], n: V3[], out: V3) {
 // ---------------------------------------------------------------------------
 // The bowl, the tray and the deck.
 
-type Parts = { white: Part; seats: Part; steel: Part; glass: Part; red: Part; blue: Part }
+type Parts = { white: Part; seats: Part; steel: Part; glass: Part; red: Part; blue: Part; lamp: Part }
 const FRONT = oct(44, 64, 56, 36), LOWBACK = oct(69, 85, 62.5, 45.8)
 const LOW = (u: number) => lerpOct(FRONT, LOWBACK, u)
 const D_IN = 12 // the inner wall of the open concourses, inside the columns
@@ -883,7 +883,7 @@ function signs(P: Parts) {
 }
 
 function build(detail: boolean): Slot[] {
-  const P: Parts = { white: new Part(), seats: new Part(), steel: new Part(), glass: new Part(), red: new Part(), blue: new Part() }
+  const P: Parts = { white: new Part(), seats: new Part(), steel: new Part(), glass: new Part(), red: new Part(), blue: new Part(), lamp: new Part() }
   roof(P, detail); bowl(P, detail); deck(P, detail); screens(P, detail)
   if (detail) signs(P)
   // The roof glows like a paper lantern, brightest from below; the tray and the concourse are lit from the deck (kpop, yan).
@@ -895,6 +895,7 @@ function build(detail: boolean): Slot[] {
     { part: P.glass, material: { name: 'glass', color: 0x9fc4da, roughness: 0.24, opacity: 0.4, doubleSided: true } },
     { part: P.red, material: finish('swc-red', 0xb8433f) },
     { part: P.blue, material: finish('swc-blue', 0x3f69a6) },
+    { part: P.lamp, material: FLOODLIGHT },
   ] as Slot[]).filter((s) => s.part.triangles)
 }
 

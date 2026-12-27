@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-haus-le-corbusier",
+  "name": "Haus Le Corbusier",
+  "model": "stuttgart-haus-le-corbusier",
+  "place": "stuttgart",
+  "lng": 9.1776813,
+  "lat": 48.7998857,
+  "bearing": 8.2,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q111487855",
+  "replaces": [
+    "way/28005515"
+  ]
+}

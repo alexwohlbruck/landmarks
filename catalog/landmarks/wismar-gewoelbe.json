@@ -1,0 +1,15 @@
+{
+  "id": "wismar-gewoelbe",
+  "name": "Gewölbe",
+  "model": "wismar-gewoelbe",
+  "place": "wismar",
+  "lng": 11.460515,
+  "lat": 53.895227,
+  "bearing": 36.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1521044",
+  "replaces": [
+    "way/95860325"
+  ]
+}

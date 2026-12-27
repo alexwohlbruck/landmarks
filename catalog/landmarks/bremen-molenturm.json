@@ -1,0 +1,19 @@
+{
+  "id": "bremen-molenturm",
+  "name": "Molenturm",
+  "model": "bremen-molenturm",
+  "place": "bremen",
+  "wikidata": "Q1679282",
+  "lng": 8.74775,
+  "lat": 53.10623,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "relation/3615529",
+    "relation/3615530",
+    "relation/3615531",
+    "relation/3615532",
+    "way/270344632"
+  ]
+}

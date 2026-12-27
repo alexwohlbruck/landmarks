@@ -1,0 +1,15 @@
+{
+  "id": "copenhagen-tivoli-entrance",
+  "name": "Tivoli Gardens Main Entrance",
+  "model": "copenhagen-tivoli-entrance",
+  "place": "copenhagen",
+  "lng": 12.565611,
+  "lat": 55.674668,
+  "bearing": 327.75,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/28463477"
+  ],
+  "wikidata": "Q64706688"
+}

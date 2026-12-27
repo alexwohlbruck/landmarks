@@ -96,7 +96,7 @@
  * Simplified: the taludes are left to the map's terrain. Doubts: every tier height, the field level.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { strokes, type Pt } from './lettering'
 import { face, tube } from './seoul-world-cup-stadium'
 
@@ -465,7 +465,7 @@ function build(detail: boolean) {
     { part: celeste, material: { ...finish('centenario-celeste', 0x84b4da), floodlight: () => (detail ? 0.45 : 0.35) } },
     { part: blue, material: { ...finish('centenario-blue', 0x5b8cca), floodlight: () => 0.45 } },
     { part: glazing, material: { name: 'window', color: detail ? 0x56687a : 0x64798a, roughness: 0.35 } },
-    { part: lamps, material: { name: 'lamp', color: 0xe8e6e0, roughness: 0.5 } },
+    { part: lamps, material: FLOODLIGHT },
   ]
   return parts.filter((p) => p.part.triangles)
 }

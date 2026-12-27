@@ -1,0 +1,111 @@
+{
+  "id": "copenhagen-smk",
+  "file": "models/copenhagen-smk.glb",
+  "detail": "models/copenhagen-smk.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-smk.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-museum",
+    "historic",
+    "neo-renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Statens Museum for Kunst, København",
+      "url": "https://commons.wikimedia.org/wiki/File:Statens_Museum_for_Kunst,_K%C3%B8benhavn.jpg",
+      "author": "Jiří Komárek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen, view from Rundetårn with Rosenborg Castle, 20220617 1004 6716",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen,_view_from_Rundet%C3%A5rn_with_Rosenborg_Castle,_20220617_1004_6716.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Danish National Gallery extension and park",
+      "url": "https://commons.wikimedia.org/wiki/File:Danish_National_Gallery_extension_and_park.jpg",
+      "author": "Cristina Bejarano from mostly NY and sometimes sti",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Statens Museum for Kunst",
+      "url": "https://www.flickr.com/photos/14869313@N00/57246540",
+      "author": "dbaron",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Statens Museum for Kunst-side 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Statens_Museum_for_Kunst-side_1.jpg",
+      "author": "e49",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kunstmuseet, København, 1896-1912",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstmuseet,_K%C3%B8benhavn,_1896-1912.jpg",
+      "author": "Peter Alstrup, Luxuspapirfabrik, Frederica",
+      "license": "Public domain"
+    },
+    {
+      "title": "Statens Museum for Kunst, exterior - Copenhagen - DSC08295",
+      "url": "https://commons.wikimedia.org/wiki/File:Statens_Museum_for_Kunst,_exterior_-_Copenhagen_-_DSC08295.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Copenhague-København (desembre 2013) - panoramio (21)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhague-K%C3%B8benhavn_(desembre_2013)_-_panoramio_(21).jpg",
+      "author": "EliziR",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "National Gallery of Denmark Walkway",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Gallery_of_Denmark_Walkway.jpg",
+      "author": "Helen Ilus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Statens Museum for Kunst",
+      "url": "https://commons.wikimedia.org/wiki/File:Statens_Museum_for_Kunst.jpg",
+      "author": "malouette from Frederiksberg / Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen 2015-02-15 (16598631485)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2015-02-15_(16598631485).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Statens Museum for Kunst",
+      "url": "https://www.flickr.com/photos/82976024@N00/4612258442",
+      "author": "pellesten",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Statens Museum for Kunst",
+      "url": "https://www.flickr.com/photos/56959502@N00/425224824",
+      "author": "malouette",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

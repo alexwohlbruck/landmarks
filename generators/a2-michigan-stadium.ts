@@ -169,7 +169,7 @@
  * end gates, the horizontal ribs of the fascia.
  *
  * Night: the maize is no longer `neon`, as the seats share it; the boards'
- * letters are floodlit instead. Screens and lamps are `window`.
+ * letters are floodlit instead. Screens are `window`, the lamps `neon-floodlight`.
  *
  * More photos (Wikimedia Commons; EVIDENCE):
  * - SecretName101, "View from box 20181006 125308.jpg", CC BY 4.0 (the west
@@ -187,7 +187,7 @@
  */
 import { Pen, strokes } from './lettering'
 import { Part, cross, sub, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 
 const seats = new Part(), stone = new Part(), brick = new Part(), navy = new Part(), win = new Part(), maize = new Part()
 
@@ -487,7 +487,7 @@ const parts = [
 // The detail model (models/a2-michigan-stadium.detail.glb, from zoom 16).
 // Same frame, outlines and heights as the low model above; see "Detail
 // model" in the header for its sources.
-type Kit = { seats: Part; stone: Part; brick: Part; navy: Part; win: Part; maize: Part }
+type Kit = { seats: Part; stone: Part; brick: Part; navy: Part; win: Part; lamp: Part; maize: Part }
 
 
 /** The slab-serif capitals of "MICHIGAN STADIUM" as centre-lines (cap height 1) with their widths. */
@@ -556,7 +556,7 @@ function maizeSpans(k: number): { front: P2; back: P2 }[] {
 }
 
 function buildDetail(): Kit {
-  const D: Kit = { seats: new Part(), stone: new Part(), brick: new Part(), navy: new Part(), win: new Part(), maize: new Part() }
+  const D: Kit = { seats: new Part(), stone: new Part(), brick: new Part(), navy: new Part(), win: new Part(), lamp: new Part(), maize: new Part() }
   const lerp2 = (a: P2, b: P2, f: number): P2 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]
   const dist = (a: P2, b: P2) => Math.hypot(b[0] - a[0], b[1] - a[1])
   const up3 = (p: P2, z: number): V3 => [p[0], p[1], z]
@@ -971,7 +971,7 @@ function buildDetail(): Kit {
       box(D.navy, p, u, 3.1, 0.22, z + 0.8, z + 1.6)
       for (const o of [-2, 0, 2]) {
         const f: P2 = [p[0] + n[0] * 0.22 + u[0] * o, p[1] + n[1] * 0.22 + u[1] * o]
-        panel(D.win, [f[0] - u[0] * 0.8, f[1] - u[1] * 0.8], [f[0] + u[0] * 0.8, f[1] + u[1] * 0.8], n, z + 0.95, z + 1.48)
+        panel(D.lamp, [f[0] - u[0] * 0.8, f[1] - u[1] * 0.8], [f[0] + u[0] * 0.8, f[1] + u[1] * 0.8], n, z + 0.95, z + 1.48)
       }
       for (const o of [-1.9, 1.9]) box(D.navy, [p[0] + u[0] * o, p[1] + u[1] * o], u, 0.09, 0.09, z - 0.05, z + 0.81, false)
     }
@@ -1214,6 +1214,7 @@ if (import.meta.main) {
     { part: d.brick, material: finish('big-house-brick', 0xb8735b) },
     { part: d.navy, material: finish('big-house-navy', 0x46536f) },
     { part: d.win, material: PALETTE.window },
+    { part: d.lamp, material: FLOODLIGHT },
     // the same maize paints the seats, which are dark at night, and the boards' letters, which are lit
     { part: d.maize, material: { ...finish('big-house-maize', 0xeac13a), floodlight: (p: V3) => (Math.abs(p[1]) > 115 ? 1 : 0) } },
   ]

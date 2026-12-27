@@ -60,7 +60,7 @@
  * steelwork under the corner decks, loudspeakers, flagpoles, the field.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish, windowVariant } from './palette'
+import { PALETTE, finish, windowVariant, FLOODLIGHT } from './palette'
 import { rayHit, triangulate, type XY } from './dc-nationals-park'
 import { Pen, strokes, type Pt } from './lettering'
 
@@ -157,7 +157,7 @@ const at3 = (S: Station, [s, z]: P2): V3 => { const q = on(S, s); return [q[0], 
 
 // ---------------------------------------------------------------------------
 // Solids.
-type Parts = Record<'panel' | 'trim' | 'orange' | 'brown' | 'glass' | 'sign', Part>
+type Parts = Record<'panel' | 'trim' | 'orange' | 'brown' | 'glass' | 'sign' | 'lamp', Part>
 const sub3 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 const add3 = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 const crs = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
@@ -351,7 +351,7 @@ function outer(m: U, k: Look): P2[] {
 }
 
 export function build(detail: boolean) {
-  const g: Parts = { panel: new Part(), trim: new Part(), orange: new Part(), brown: new Part(), glass: new Part(), sign: new Part() }
+  const g: Parts = { panel: new Part(), trim: new Part(), orange: new Part(), brown: new Part(), glass: new Part(), sign: new Part(), lamp: new Part() }
   const grid = detail ? GRID : GRID.filter((m) => m.k === -99 || Math.abs(m.k) % 2 === 1) // the low model has one chord to a section
   const at0 = (c: string) => grid.findIndex((m) => m.cut === c)
   const N = detail ? { a: 6, b: 3, c: 4, u: 10, e: 5 } : { a: 1, b: 1, c: 1, u: 1, e: 1 }
@@ -442,7 +442,9 @@ export function build(detail: boolean) {
     if (detail) each(ms, (A, B) => { for (const t of [0.27, 0.73]) { // the lamps: a row of heads under the rail
       const p: XY = [A.S.p[0] + (B.S.p[0] - A.S.p[0]) * t, A.S.p[1] + (B.S.p[1] - A.S.p[1]) * t], d0: XY = [A.S.d[0] + (B.S.d[0] - A.S.d[0]) * t, A.S.d[1] + (B.S.d[1] - A.S.d[1]) * t], l = Math.hypot(...d0), S: Station = { p, d: [d0[0] / l, d0[1] / l] }
       const n = uni([-S.d[0], -S.d[1], -0.5]), e: V3 = [S.d[1], -S.d[0], 0]
-      block(g.trim, at3(S, [meet(S, side.front) - 0.55, 50.95]), e, n, crs(e, n), [1.35, 0.25, 0.5])
+      const c = at3(S, [meet(S, side.front) - 0.55, 50.95])
+      block(g.trim, c, e, n, crs(e, n), [1.35, 0.25, 0.5])
+      g.lamp.lens(add3(c, e, -1.2), add3(c, e, 1.2), 0.76, n, 0.31)
     } })
 
     // the raking frames: white tapering girders from the base building's roof
@@ -697,7 +699,7 @@ function tube<T extends M>(ms: T[], sec: (m: T) => P2[], p: Part) {
   quad4(p, a[0], a[1], a[2], a[3]); quad4(p, z[3], z[2], z[1], z[0])
 }
 
-/** Floodlit after dark: the lamps, the canopy's edge and the tops of the frames. */
+/** Floodlit after dark: the lamps' housings, the canopy's edge and the tops of the frames. */
 const lit = (p: V3) => (p[2] > 50.3 ? 1 : 0)
 export const materials = (g: Parts) => [
   { part: g.panel, material: finish('hbf-panel', 0xcfd3d3) },
@@ -706,6 +708,7 @@ export const materials = (g: Parts) => [
   { part: g.brown, material: finish('browns-brown', 0x5d4a43) },
   { part: g.glass, material: windowVariant(2, 0x7fa9ad) },
   { part: g.sign, material: finish('neon-huntington-green', 0x7dbb4c) },
+  { part: g.lamp, material: FLOODLIGHT },
 ]
 
 if (import.meta.main) {

@@ -159,7 +159,7 @@ merges:
     "reviewStatus": "unreviewed",
     "credits": [
       { "name": "Alex Wohlbruck", "kind": "person", "github": "alexwohlbruck", "role": "creator" },
-      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.5", "role": "procedural modeling" }
+      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.6", "role": "procedural modeling" }
     ]
   },
   "landmark": {
@@ -216,7 +216,7 @@ For each model:
    symmetry, and anything poking past an edge. Name what differs.
 4. Check the 200 px and 80 px views. The identifying features must survive
    at 80 px.
-5. Check the budget: `bun tools/glb-stats.ts <id>` (at most 6 materials,
+5. Check the budget: `bun tools/glb-stats.ts <id>` (at most 6 materials, or 7 with a light,
    5,000 triangles or 6,500 for complex models, 250 KB, lowest point y = 0).
 6. Check the placement: anchor, bearing, `replaces` against
    `tools/osm.py buildings`, elevation, and explicit place/parent references.

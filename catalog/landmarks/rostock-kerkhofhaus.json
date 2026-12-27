@@ -1,0 +1,15 @@
+{
+  "id": "rostock-kerkhofhaus",
+  "name": "Kerkhofhaus",
+  "model": "rostock-kerkhofhaus",
+  "place": "rostock",
+  "lng": 12.141982,
+  "lat": 54.088297,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q1739257",
+  "replaces": [
+    "way/34479687"
+  ]
+}

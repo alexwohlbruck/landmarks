@@ -1,6 +1,8 @@
 {
   "id": "clt-design-center",
   "file": "models/clt-design-center.glb",
+  "detail": "models/clt-design-center.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/clt-design-center.ts",
@@ -19,8 +21,75 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Richard C. Biberstein",
+      "kind": "person",
+      "role": "architect of the mill (1927-29)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000383"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Design Center of the Carolinas Early April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Design_Center_of_the_Carolinas_Early_April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Design Center at the Corner of Worthington and Camden Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Design_Center_at_the_Corner_of_Worthington_and_Camden_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Superica at the Design Center on Worthington Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Superica_at_the_Design_Center_on_Worthington_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nebel Knitting Mill Annex Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Nebel_Knitting_Mill_Annex_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Design Center of the Carolinas sign along West Blvd Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Design_Center_of_the_Carolinas_sign_along_West_Blvd_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "South End Rail Trail Lights on Tremont March 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:South_End_Rail_Trail_Lights_on_Tremont_March_2022.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthophoto 2020-2023",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2020_2023/ImageServer",
+      "author": "State of North Carolina, NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Charlotte Aerial Photography - South End",
+      "url": "https://www.flickr.com/photos/bz3rk/4993643476/",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Nebel Knitting Mill, survey and research report",
+      "url": "http://landmarkscommission.org/2016/12/19/nebel-knitting-mill/",
+      "author": "Charlotte-Mecklenburg Historic Landmarks Commission"
+    }
+  ]
 }

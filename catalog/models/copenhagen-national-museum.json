@@ -1,0 +1,129 @@
+{
+  "id": "copenhagen-national-museum",
+  "file": "models/copenhagen-national-museum.glb",
+  "detail": "models/copenhagen-national-museum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-national-museum.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "palace",
+    "historic",
+    "rococo"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Prinsens Palae Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Prinsens_Palae_Copenhagen.jpg",
+      "author": "Ib Rasmussen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Københavnhøjhuse",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavnh%C3%B8jhuse.jpg",
+      "author": "Vincents productions",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Christiansborg Palace (aerial view)",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Palace_(aerial_view).jpg",
+      "author": "Bob Collowan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Udsigt mod Stormgade",
+      "url": "https://commons.wikimedia.org/wiki/File:Udsigt_mod_Stormgade.jpg",
+      "author": "Orf3us",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nationalmuseet 20180721",
+      "url": "https://commons.wikimedia.org/wiki/File:Nationalmuseet_20180721.jpg",
+      "author": "Suicasmo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nationalmuseet - old main entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:Nationalmuseet_-_old_main_entrance.jpg",
+      "author": "xiquinhosilva",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Prinsens Palæ - gate",
+      "url": "https://commons.wikimedia.org/wiki/File:Prinsens_Pal%C3%A6_-_gate.jpg",
+      "author": "Poom!",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "København K, København, Denmark - panoramio (80)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_K,_K%C3%B8benhavn,_Denmark_-_panoramio_(80).jpg",
+      "author": "bynyalcin",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "København K, København, Denmark - panoramio (81)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_K,_K%C3%B8benhavn,_Denmark_-_panoramio_(81).jpg",
+      "author": "bynyalcin",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Nationalmuseet kbh",
+      "url": "https://commons.wikimedia.org/wiki/File:Nationalmuseet_kbh.jpg",
+      "author": "Nico-dk",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Prinsens Palais",
+      "url": "https://commons.wikimedia.org/wiki/File:Prinsens_Palais.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "National Museum of Denmark, Copenhagen (2) (35596235203)",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Denmark,_Copenhagen_(2)_(35596235203).jpg",
+      "author": "Richard Mortel from Riyadh, Saudi Arabia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Nationalmuseet - main entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:Nationalmuseet_-_main_entrance.jpg",
+      "author": "xiquinhosilva",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ny Vestergade (København)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ny_Vestergade_(K%C3%B8benhavn).JPG",
+      "author": "Orf3us",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Stormgade 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Stormgade_2.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "กรุงโคเปนเฮเกน ประเทศเดนมาร์ก 19ธันวาคม2552 (The Official Site of The Prime Minister of Thailand Photo b - Flickr - Abhisit Vejjajiva (7)",
+      "url": "https://commons.wikimedia.org/wiki/File:%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%84%E0%B9%80%E0%B8%9B%E0%B8%99%E0%B9%80%E0%B8%AE%E0%B9%80%E0%B8%81%E0%B8%99_%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B9%80%E0%B8%94%E0%B8%99%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%81_19%E0%B8%98%E0%B8%B1%E0%B8%99%E0%B8%A7%E0%B8%B2%E0%B8%84%E0%B8%A12552_(The_Official_Site_of_The_Prime_Minister_of_Thailand_Photo_b_-_Flickr_-_Abhisit_Vejjajiva_(7).jpg",
+      "author": "Government of Thailand",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

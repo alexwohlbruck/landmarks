@@ -3,6 +3,7 @@ import { AnimationMixer, AmbientLight, Box3, Camera, DirectionalLight, Group, In
   type AnimationClip, type Material, type MeshStandardMaterial, type Object3D, type Texture } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Asset } from '../src/release'
+import { glaze } from './glass'
 import { metalsIn, skyTexture } from './metal'
 import { nightGlb } from './night-model'
 import { BuildingTiles } from './building-tiles'
@@ -140,7 +141,6 @@ export class LandmarkModels implements CustomLayerInterface {
   private focusId?: string
   private origin = MercatorCoordinate.fromLngLat([0, 0])
   private frame = new Matrix4()
-  private lastFrame = 0
   private removed = false
   private buildings!: BuildingTiles
   private fills!: GroundFills
@@ -286,6 +286,7 @@ export class LandmarkModels implements CustomLayerInterface {
       // The map supplies a composed projection/view matrix, so Three's own
       // frustum extraction is unsuitable; visibility is determined geographically.
       root.traverse(object => { object.frustumCulled = false })
+      if (!url.endsWith('#night')) glaze(root)
       this.metals.push(...metalsIn(root).map(material => ({ material, night: url.endsWith('#night') })))
       const { coverage, ...ground } = groundOf(gltf.scene, gltf.animations)
       const model: Model = { asset, url, root, size: new Box3().setFromObject(root).getSize(new Vector3()), ...ground, base: 0 }
@@ -387,12 +388,11 @@ export class LandmarkModels implements CustomLayerInterface {
     this.camera.updateMatrixWorld(true)
     this.camera.projectionMatrix.multiply(this.camera.matrixWorld)
     this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert()
-    const now = performance.now()
-    const delta = this.lastFrame ? Math.min((now - this.lastFrame) / 1000, 0.1) : 0
-    this.lastFrame = now
+    // Every clip runs by the one clock, so a coaster's train keeps its place when the model changes level.
+    const seconds = performance.now() / 1000
     let animate = false
     for (const model of this.models.values()) {
-      if (model.root.visible && model.mixer) { model.mixer.update(delta); animate = true }
+      if (model.root.visible && model.mixer) { model.mixer.setTime(seconds); animate = true }
     }
     this.reflectSky()
     // A night model is lit in its own vertices; only its bare metal takes light, from the night sky alone.

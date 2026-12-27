@@ -19,8 +19,95 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "TOGO",
+      "kind": "organization",
+      "role": "manufacturer and designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/TOGO"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/lv-big-apple-coaster.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Big Apple Coaster 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Apple_Coaster_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Big Apple Coaster 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Apple_Coaster_2.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Roller Coaster of New York New York and Excalibur",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Roller_Coaster_of_New_York_New_York_and_Excalibur.jpg",
+      "author": "Supercarwaar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NYNY-TheRollerCoaster",
+      "url": "https://commons.wikimedia.org/wiki/File:NYNY-TheRollerCoaster.jpg",
+      "author": "Stefan Scheer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Manhattan Express Roller Coaster",
+      "url": "https://commons.wikimedia.org/wiki/File:Manhattan_Express_Roller_Coaster.jpg",
+      "author": "Paul Arrington from Charleston, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Nevada - Las Vegas NEW YORK - NEW YORK =- The Big Apple Coaster - a thrilling ride on the roof of the casino and along the facade of the Manhattan scenery (49994800337)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nevada_-_Las_Vegas_NEW_YORK_-_NEW_YORK_%3D-_The_Big_Apple_Coaster_-_a_thrilling_ride_on_the_roof_of_the_casino_and_along_the_facade_of_the_Manhattan_scenery_(49994800337).jpg",
+      "author": "Reinhard Link from Germany",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NYNY (today's train)",
+      "url": "https://www.flickr.com/photos/funnin/51760239971/",
+      "author": "Funnin",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar NV_ClarkCo_2_B22 (2022)",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NV_ClarkCounty_B22/",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar NV_LasVegas_QL1_2016",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NV_Las_Vegas_Region_2016_A16/",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP Plus orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey, USDA",
+      "license": "Public domain"
+    },
+    {
+      "title": "Big Apple Coaster (figures, layout and maker)",
+      "url": "https://en.wikipedia.org/wiki/Big_Apple_Coaster",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Big Apple Coaster (figures)",
+      "url": "https://rcdb.com/139.htm",
+      "author": "Roller Coaster DataBase"
+    }
+  ]
 }

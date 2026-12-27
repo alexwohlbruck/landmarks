@@ -61,11 +61,11 @@
  * red here, the outfield wall steel rather than green (six materials).
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, earclip, mix, mul, post, quad, tri, unit } from './stadium-kit'
 import { UP, bar, course, facade, lid, mass, ringWalls, strokes, v3, type Op, type XY } from './nyc-citi-field'
 
-type Mat = 'brick' | 'mint' | 'steel' | 'navy' | 'win' | 'neon'
+type Mat = 'brick' | 'mint' | 'steel' | 'navy' | 'win' | 'lamp' | 'neon'
 type P = Record<Mat, Part>
 
 // ---------------------------------------------------------------------------
@@ -258,12 +258,12 @@ const TOWERS: Tower[] = [
   { c: [70.6, 71.2], f: [-R2, -R2], z0: 34.8, dz: 0, lead: 3 }, { c: [-70.87, 82.5], f: [0.676, -0.737], z0: 20.8, dz: 14.3, lead: 2.6 },
 ]
 function lights(p: P, detail: boolean) {
-  const { steel, win } = p
+  const { steel, lamp } = p
   for (const t of TOWERS) {
     const F: V3 = [t.f[0], t.f[1], 0], U: V3 = [-t.f[1], t.f[0], 0], X = (u: number, k: number, z: number): V3 => add([t.c[0], t.c[1], 0], add(mul(U, u), add(mul(F, k), [0, 0, z]))), ax: [V3, V3, V3] = [U, F, UP], h0 = 48.6 + t.dz, h1 = 54.2 + t.dz
     if (!detail) {
       for (const s of [-1, 1]) box(steel, X(s * 6.8, 0, (t.z0 + h1) / 2), ax, [1, 0.8, (h1 - t.z0) / 2], '-2')
-      box(steel, X(0, 0, (h0 + h1) / 2), ax, [5.8, 0.5, (h1 - h0) / 2], '-0+0'); box(steel, X(0, 1.4, 54 + t.dz), ax, [5.2, 0.5, 3]); box(win, X(0, 1.96, 54 + t.dz), ax, [4.9, 0.08, 2.7], '-1')
+      box(steel, X(0, 0, (h0 + h1) / 2), ax, [5.8, 0.5, (h1 - h0) / 2], '-0+0'); box(steel, X(0, 1.4, 54 + t.dz), ax, [5.2, 0.5, 3]); box(lamp, X(0, 1.96, 54 + t.dz), ax, [4.9, 0.08, 2.7], '-1')
       continue
     }
     const N = Math.max(3, Math.round((h1 - 2.4 - t.z0) / 3))
@@ -282,7 +282,7 @@ function lights(p: P, detail: boolean) {
     for (let r = 0; r < 4; r++) {
       const z = h0 + 3.4 + r * 1.45
       box(steel, X(0, y(z), z), ax, [5.3, 0.16, 0.12])
-      for (let i = 0; i < 7; i++) box(win, X(mix(-4.6, 4.6, i / 6), y(z) + 0.42, z + 0.1), ax, [0.5, 0.27, 0.45])
+      for (let i = 0; i < 7; i++) box(lamp, X(mix(-4.6, 4.6, i / 6), y(z) + 0.42, z + 0.1), ax, [0.5, 0.27, 0.45])
     }
     bar(steel, X(0, 0.9, h1), X(0, 0.9, 59.5 + t.dz), 0.07, 0.07, '-0')
   }
@@ -531,7 +531,7 @@ function alley(p: P, detail: boolean) {
 function poles(p: P, detail: boolean) { for (const [x, y] of [[-69.6, 32.6], [67.8, 24]] as XY[]) post(p.mint, x, y, 0, 27, detail ? 0.18 : 0.24) }
 
 export function build(detail: boolean) {
-  const p = Object.fromEntries((['brick', 'mint', 'steel', 'navy', 'win', 'neon'] as Mat[]).map(m => [m, new Part()])) as P, took: string[] = []
+  const p = Object.fromEntries((['brick', 'mint', 'steel', 'navy', 'win', 'lamp', 'neon'] as Mat[]).map(m => [m, new Part()])) as P, took: string[] = []
   let last = 0
   for (const f of [stands, frame, backs, lights, board, roofSigns, bell, wings, alley, poles]) { f(p, detail); const t = Object.values(p).reduce((s, q) => s + q.triangles, 0); took.push(`${f.name} ${t - last}`); last = t }
   if (import.meta.main) console.log(took.join(', '))
@@ -541,6 +541,7 @@ export function build(detail: boolean) {
     { part: p.steel, material: finish('cbp-steel', 0x6a4448) },
     { part: p.navy, material: finish('cbp-navy', 0x48577c) },
     { part: p.win, material: PALETTE.window },
+    { part: p.lamp, material: FLOODLIGHT },
     { part: p.neon, material: finish('neon-liberty-bell', 0xf2f3f0) },
   ]
 }

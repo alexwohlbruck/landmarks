@@ -122,7 +122,7 @@
  * them 1-2 m lower than the middle, so the model follows the lidar.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { quad, box, prism, cylinder, triangulate, type XY } from './dc-nationals-park'
 import { Pen, strokes } from './lettering'
 
@@ -204,7 +204,7 @@ const L = {
 }
 
 /** The seat, concrete, ... parts a build writes into. */
-type Parts = { seats: Part; conc: Part; steel: Part; top: Part; glass: Part; brick: Part }
+type Parts = { seats: Part; conc: Part; steel: Part; top: Part; glass: Part; lamp: Part; brick: Part }
 
 /** Loft a section through stations; every face points to the outside, found from edge `ref`, which must face `up`. */
 export function shell(st: V3[][], parts: (Part | null)[], up: V3, ref: number) {
@@ -339,7 +339,7 @@ const EAGLE: [Spans, Spans][] = [
 ]
 
 function build(D = false): Parts {
-  const p: Parts = { seats: new Part(), conc: new Part(), steel: new Part(), top: new Part(), glass: new Part(), brick: new Part() }
+  const p: Parts = { seats: new Part(), conc: new Part(), steel: new Part(), top: new Part(), glass: new Part(), lamp: new Part(), brick: new Part() }
   const { seats, conc, steel, top, glass, brick } = p
   const P = (s: number, l: Line, y: number, z: number): V3 => [X0 + s * off(l, y), y, z]
   const N = D ? { lower: 9, club: 5, upper: 14, end: 11 } : { lower: 1, club: 1, upper: 1, end: 1 }
@@ -583,7 +583,7 @@ function build(D = false): Parts {
         const y = (all[i] + all[i + 1]) / 2, c = P(s, [L.roofIn[0] + 1.2, L.roofIn[1]], y, 50.6)
         const u: XY = [-s * L.roofIn[1] * (Math.abs(y) > 34 ? Math.sign(y) : 0), 1]
         block(steel, [c[0], c[1]], u, 2.6, 0.35, 49.9, 52.2, true)
-        block(glass, [c[0] - s * 0.42, c[1]], u, 2.4, 0.12, 50.1, 51.3, true)
+        block(p.lamp, [c[0] - s * 0.42, c[1]], u, 2.4, 0.12, 50.1, 51.3, true)
       }
     }
   }
@@ -791,7 +791,7 @@ function details(p: Parts, g: { diag: (o: number, a: number) => XY; corner: (o: 
     const cC = g.corner(-14.1), uC = g.corner(0)
     for (const t of [0.05, 0.35, 0.65, 0.97]) aisle(conc, [mix(cE[0], cC[0], t), mix(cE[1], cC[1], t), 14.9], [mix(uE[0], uC[0], t), mix(uE[1], uC[1], t), 21.3], 5, [0.797, 0.603])
     // masts with lamps on both end rims (photos)
-    const lamp = (q: XY, z: number, d: XY) => { beam(steel, [...q, z], [...q, z + 8] as V3, 0.35, 0.35); block(steel, [q[0] + d[0] * 0.5, q[1] + d[1] * 0.5], [-d[1], d[0]], 0.8, 0.3, z + 5.2, z + 7.8, true); block(glass, [q[0] + d[0] * 0.88, q[1] + d[1] * 0.88], [-d[1], d[0]], 0.65, 0.1, z + 5.4, z + 7.6, true) }
+    const lamp = (q: XY, z: number, d: XY) => { beam(steel, [...q, z], [...q, z + 8] as V3, 0.35, 0.35); block(steel, [q[0] + d[0] * 0.5, q[1] + d[1] * 0.5], [-d[1], d[0]], 0.8, 0.3, z + 5.2, z + 7.8, true); block(p.lamp, [q[0] + d[0] * 0.88, q[1] + d[1] * 0.88], [-d[1], d[0]], 0.65, 0.1, z + 5.4, z + 7.6, true) }
     for (const k of [0.05, 0.22, 0.39, 0.72, 0.9]) lamp(A(18.8, k), 42.3, [0, 1])
     for (const k of [-0.8, -0.5, -0.2]) lamp(A(18.8, k), 42.3, [-0.603, 0.797])
     for (const x of [-16, -6, 15, 26, 36, 45]) lamp([x, 117.2], 40.7, [0, -1])
@@ -918,6 +918,7 @@ const materials = (p: Parts) => [
   { part: p.steel, material: finish('linc-steel', 0x4d545c) },
   { part: p.top, material: finish('linc-canopy', 0xe6e8e8) },
   { part: p.glass, material: PALETTE.window },
+  { part: p.lamp, material: FLOODLIGHT },
   { part: p.brick, material: finish('linc-brick', 0xb46b4e) },
 ]
 

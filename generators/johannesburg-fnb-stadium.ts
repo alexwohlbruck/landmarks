@@ -154,7 +154,7 @@
  * boxes), drawn like the east.
  */
 import { Part, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { finish, PALETTE, FLOODLIGHT } from './palette'
 import { writeModel, type Slot } from './pretoria-union-buildings'
 
 const ID = 'johannesburg-fnb-stadium'
@@ -345,7 +345,7 @@ function evenIndices(count: number, d: number) {
 }
 
 function buildDetail(): Slot[] {
-  const red = new Part(), brown = new Part(), sand = new Part(), win = new Part(), grey = new Part(), seats = new Part()
+  const red = new Part(), brown = new Part(), sand = new Part(), win = new Part(), lens = new Part(), grey = new Part(), seats = new Part()
   /** An even hash of a cell, 0-1, without the stripes a sine hash leaves. */
   const mix = (i: number, j: number, k: number) => { let h = Math.imul(i + 1, 374761393) ^ Math.imul(j + 7, 668265263) ^ Math.imul(k + 3, 1274126177); h = Math.imul(h ^ (h >>> 13), 1103515245); h ^= h >>> 15; h = Math.imul(h, 2246822519 | 0); return ((h ^ (h >>> 13)) >>> 0) / 4294967296 }
   /** Smooth noise, 0-1: the drifts of one colour across the shell. */
@@ -460,7 +460,7 @@ function buildDetail(): Slot[] {
   const lamp = (b: number) => {
     const k = b * SUB + 2, o = outw(k), u: V3 = [-o[1], o[0], 0], c = RP3(k, 0, 0)
     boxUV(grey, add(c, o, -0.45), u, o, 2.8, 0.75, ZC - 0.5, ZC + 1.3)
-    boxUV(win, add(c, o, -1.26), u, o, 2.55, 0.1, ZC - 0.3, ZC + 1.1)
+    boxUV(lens, add(c, o, -1.26), u, o, 2.55, 0.1, ZC - 0.3, ZC + 1.1)
   }
   for (let b = 0; b < BAYS; b++) {
     const p = RO(b * SUB + 2).p, a = (Math.atan2(Math.abs(p[1]), Math.abs(p[0])) * 180) / Math.PI
@@ -632,6 +632,7 @@ function buildDetail(): Slot[] {
     { part: brown, material: { ...finish('fnb-panel-brown', 0xa67a63), floodlight: flood } },
     { part: sand, material: { ...finish('fnb-sand', 0xdfd0b0), floodlight: flood } },
     { part: win, material: { ...PALETTE.window, color: 0x556673 } },
+    { part: lens, material: FLOODLIGHT },
     { part: grey, material: { ...finish('fnb-grey', 0x62676c) } },
     { part: seats, material: { ...finish('fnb-seats', 0xd26f38) } },
   ] as Slot[]

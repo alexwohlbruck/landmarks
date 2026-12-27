@@ -185,6 +185,20 @@ ground, tinted by its own colour.
   city's lights along its horizon. Metal that is floodlit in reality takes
   `floodlight` as stone does.
 
+## Reflections in glass
+
+By day, every material named `window*` or `glass*` reflects a sky with soft
+clouds over a dark skyline. The renderers draw it (`src/glass-reflection.ts`);
+nothing goes in the model, so there is nothing to add to a generator.
+
+- **Give the glass its own colour**, as the photos show it: about two fifths
+  of what is seen face on is reflection, and the rest is that colour, a
+  little deeper. Don't paint sky or streaks into it.
+- **Name only glass `window` or `glass`.** A blank panel or a dark recess
+  with that name would mirror the sky too.
+- **Large panes show it best.** Mullions and spandrels in front of one sheet
+  of glass keep the reflection running across the whole front.
+
 ## Colour
 
 - **Start from the shared palette** in `generators/palette.ts`, the
@@ -203,7 +217,9 @@ ground, tinted by its own colour.
   roofs) stays dark enough to read, but no darker than charcoal `#4a4f57`.
 - **At most six materials**, each covering a broad region. One colour for
   the whole body is also wrong: walls, windows, trim and roof at least. A
-  close-up model may use up to twelve (see "Close-up models").
+  light (`neon-floodlight` or `neon-lantern`) may be a seventh, so never merge
+  two colours to make room for the lamps. A close-up model may use up to
+  twelve (see "Close-up models").
 - Roof gardens are muted green as a finish; real copper, slate or tile roofs
   use `copper`, `patina` or `roof`.
 
@@ -332,6 +348,12 @@ only decides what glows.
   rather than a bright colour. Any name starting with `lamp` is a lamp. Draw them as small solid beads, a little larger than
   the real fitting, at their real spacing or sparser in a low model, so
   they read as points rather than shimmer.
+- **Lamps never use `window` or `glass`**, in either model: both mirror the
+  sky by day. Lenses big enough to see by day (a stadium's floodlight racks,
+  a mast's lamp panel, a wall lantern) are `neon-floodlight`, the `FLOODLIGHT`
+  swatch in `generators/palette.ts`, on their own part in front of the
+  housing. Small beads that only matter after dark are `lamp`. The glazing of
+  a lighthouse's lantern room is real glass, and stays glass.
 
 Everything else is unlit, unless it is floodlit. A landmark whose stone is
 floodlit at night, such as a bridge's towers, carries a `_FLOODLIGHT`
@@ -421,6 +443,11 @@ animation will draw.
   real wheel's 8 to 10 minutes.
 - **Same budget.** The triangle count is what is drawn, counting a mesh
   shared by several nodes once per node.
+- **Coaster trains** come from `generators/coaster-train.ts`: one node per car,
+  run round the ride's own measured track at the speed its energy gives.
+  Only the close-up model gets one. Keyframes stand only where the track bends,
+  so that a car is never more than about 0.05 m off its rails. It starts
+  standing in the station, empty, in the colours the real train has today.
 
 The server sizes a moving node as a sphere about its pivot that holds it
 in any pose, so its `height` can come out a little over the real one.

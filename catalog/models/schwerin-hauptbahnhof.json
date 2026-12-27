@@ -1,0 +1,142 @@
+{
+  "id": "schwerin-hauptbahnhof",
+  "file": "models/schwerin-hauptbahnhof.glb",
+  "detail": "models/schwerin-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-hauptbahnhof.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "train-station",
+    "historicism",
+    "brick",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Schwerin's main station building of 1889-90 on the Grunthalplatz, a long buff-brick historicist block with red bands, its barrel-roofed entrance hall fronted by a great arched lunette between four turrets, arcaded wings with pierced parapets and pinnacles, and two corner pavilions under slate mansards.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schwerin, der Hauptbahnhof, Bild 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_der_Hauptbahnhof,_Bild_2.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin, der Hauptbahnhof, Bild 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_der_Hauptbahnhof,_Bild_1.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin, Hauptbahnhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_Hauptbahnhof.jpg",
+      "author": "Jonas Rogowski",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "ESML Schwerin Hauptbahnhof 2012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:ESML_Schwerin_Hauptbahnhof_2012.jpg",
+      "author": "Elisabeth S. Meyer-Lassahn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "ESML Schwerin Hauptbahnhof Grunthal-Platz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:ESML_Schwerin_Hauptbahnhof_Grunthal-Platz.jpg",
+      "author": "Elisabeth S. Meyer-Lassahn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Hauptbahnhof mit Brunnen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Hauptbahnhof_mit_Brunnen.jpg",
+      "author": "Fridolin freudenfett",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "(20260418 172317654 HDR) Schwerin Saturday afternoon.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:(20260418_172317654_HDR)_Schwerin_Saturday_afternoon.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Schwerin.jpg",
+      "author": "Spock1801",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Hauptbahnhof.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Hauptbahnhof.JPG",
+      "author": "Busbahnhof",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Hauptbahnhof (Central Station).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Hauptbahnhof_(Central_Station).JPG",
+      "author": "Tmv23",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DE Schwerin HBF.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:DE_Schwerin_HBF.JPG",
+      "author": "Digr",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Clp 20060728 Bf Schwerin Hbf EG.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Clp_20060728_Bf_Schwerin_Hbf_EG.jpg",
+      "author": "Christian Liebscher (Platte)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bombardier Talent 2 in Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bombardier_Talent_2_in_Schwerin.jpg",
+      "author": "Metrophil44",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "17-05-20-Paulskirche Schwerin Ausblick RR70128.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:17-05-20-Paulskirche_Schwerin_Ausblick_RR70128.jpg",
+      "author": "Ralf Roletschek",
+      "license": "CC BY 3.0 de"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 49042737 and building parts",
+      "url": "https://www.openstreetmap.org/way/49042737",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

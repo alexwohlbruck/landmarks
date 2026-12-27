@@ -55,7 +55,7 @@
  * out of its south end; both are in the 2026 aerial, the first also in
  * "Desert Race in break.JPG". The south door is inferred from that track.
  *
- * Left out: trains, rocks and planting, fences, the queue's sail roof
+ * Left out: rocks and planting, fences, the queue's sail roof
  * (way/279248580), the photo shop and the snack bar (separate buildings),
  * and the old off-road cars, not to be made out in the 2026 aerial.
  * The helicopter's "Race control" lettering is too small for the map.
@@ -65,9 +65,19 @@
  * The hall's east side is taken to match its west side.
  *
  * Clearance (estimated): The helicopter deck's columns stand clear of the launch track.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): the red one of the ride's
+ * two trains, five cars of two rows of two, rolls out of the station, is
+ * launched to 100 km/h in the published 2.3 s and runs round the track, empty,
+ * at the speed the energy check gives; the brakes' paces are estimates. Frame 0
+ * stands in the station. Form and colours are from "Desert Race in break.JPG"
+ * (2010) and "Desert Race Airtimecurve.JPG" (2012); the other train is blue
+ * ("Desert Race Launch.JPG"). The cars' length is scaled off the photos, and
+ * the number boards are blank.
  */
 import { buildCoaster, type CoasterKit, type CoasterSpec, type TrackFrame } from './coaster-kit'
-import { ORIGIN, add, along, allFrames, catwalk, clear, clearOf, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
+import { train, type CarParts } from './coaster-train'
+import { FOOTING, ORIGIN, add, along, allFrames, catwalk, clear, clearOf, cutAtDatum, dot, measured, mul, nearest, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls, type P2 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 
@@ -450,6 +460,39 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
   buildings(P, k, fine)
 }
 
+const RACE = finish('race-red', 0xc2262c), SEAT = finish('race-seat', 0x26282c)
+/** Metres from one car to the next. */
+const PITCH = 2.5
+/**
+ * The red train: five cars of two rows of two, a tub with a white number board
+ * on each side, tall seats with red backs; the first has the long, low nose.
+ * x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (nose: boolean): CarParts => {
+    const red = new Part(), dark = new Part(), white = new Part()
+    slab(red, [0, 0, 0.55], [1.17, 0, 0], [0, 0.7, 0], [0, 0, 0.22], 'D')
+    slab(dark, [0, 0, 0.68], [1.14, 0, 0], [0, 0.67, 0], [0, 0, 0.02], 'abdAB')
+    for (const x of nose ? [1.5, -0.95] : [-0.95]) for (const s of [1, -1]) slab(dark, [x, s * 0.7, 0.06], [0.34, 0, 0], [0, 0.09, 0], [0, 0, 0.25], s > 0 ? 'b' : 'B')
+    for (const s of [1, -1]) poly(white, [[0.95, s * 0.71, 0.42], [0.95, s * 0.71, 0.68], [0.1, s * 0.71, 0.68], [0.1, s * 0.71, 0.42]], [0, s, 0])
+    for (const x of [0.5, -0.62]) for (const y of [0.34, -0.34]) {
+      slab(dark, [x + 0.12, y, 0.84], [0.26, 0, 0.03], [0, 0.25, 0], [0, 0, 0.1], 'da')
+      slab(dark, [x - 0.22, y, 1.3], [0.06, 0, 0], [0, 0.2, 0], [-0.08, 0, 0.42], 'da')
+      slab(red, [x - 0.36, y, 1.36], [0.09, 0, 0], [0, 0.27, 0], [-0.08, 0, 0.48], 'd')
+      // The bar over the shoulders.
+      for (const k of [1, -1]) poly(red, [[x - 0.3, y + k * 0.2, 1.72], [x + 0.16, y + k * 0.2, 1.4], [x + 0.2, y + k * 0.2, 1.02], [x + 0.1, y + k * 0.2, 1.02], [x + 0.06, y + k * 0.2, 1.34]], [0, k, 0], true)
+    }
+    if (nose) {
+      const q = (x: number, y: number, z: number): V3 => [x, y, z]
+      poly(red, [q(1.17, 0.7, 0.98), q(1.17, -0.7, 0.98), q(2.6, -0.42, 0.5), q(2.6, 0.42, 0.5)], [0.35, 0, 1]); poly(red, [q(2.6, 0.42, 0.5), q(2.6, -0.42, 0.5), q(2.5, -0.42, 0.36), q(2.5, 0.42, 0.36)], [1, 0, 0]); poly(dark, [q(2.5, 0.42, 0.36), q(2.5, -0.42, 0.36), q(1.17, -0.7, 0.42), q(1.17, 0.7, 0.42)], [0, 0, -1]); poly(red, [q(1.17, 0.7, 0.98), q(1.17, -0.7, 0.98), q(1.17, -0.7, 0.6), q(1.17, 0.7, 0.6)], [-1, 0, 0])
+      for (const s of [1, -1]) poly(red, [q(1.17, s * 0.7, 0.98), q(2.6, s * 0.42, 0.5), q(2.5, s * 0.42, 0.36), q(1.17, s * 0.7, 0.42)], [0.2, s, 0])
+    }
+    return [{ part: red, material: RACE }, { part: dark, material: SEAT }, { part: white, material: METAL }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 5 }, (_, i) => (i ? rest : first))
+}
+
 const MATS: [keyof Parts, Swatch][] = [['track', TRUSS], ['yellow', YELLOW], ['red', RED], ['sand', SAND], ['stucco', STUCCO], ['roof', METAL]]
 
 if (import.meta.main) {
@@ -482,7 +525,14 @@ if (import.meta.main) {
       truss(fine.track, F, 1.25)
       theme(k, F, fine, true)
       cutAtDatum(Object.values(fine))
-      const glb = writeGlb('Desert Race', MATS.map(([n, m]) => ({ part: fine[n], material: m })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 19, trackLength: 650 })
+      const L = measured(F), at = (x: number, y: number, z: number) => nearest(L, [x, y, z]).s, go = at(-22, 4.8, 2.4)
+      // 0 to 100 km/h in the published 2.3 s takes 32 m; the kit spreads the launch over its whole straight.
+      const run = train(L, trainCars(), {
+        start: 38, lift: go, crest: go, brake: at(-72.6, -37, 2.6), creep: 3, chain: 3, losses: [0.012, 0.0009], dwell: 10,
+        drives: [{ from: go, to: go + 34, speed: 27.8 }, { from: at(-9.9, 7.9, 8), to: at(-28, -5.2, 8.8), speed: 6.5 }],
+      }, { pitch: PITCH, base: 1.8, off: 0.05, twist: 1.5, raise: FOOTING })
+      console.log(run.report)
+      const glb = writeGlb('Desert Race', MATS.map(([n, m]) => ({ part: fine[n], material: m })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 19, trackLength: 650 }, run)
       Bun.write(new URL('../models/heidepark-desert-race.detail.glb', import.meta.url).pathname, glb)
       console.log(`detail: ${Object.values(fine).reduce((s, p) => s + p.triangles, 0)} triangles, ${glb.length} bytes`)
       for (const p of Object.values(k.parts)) clear(p)

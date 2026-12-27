@@ -1,0 +1,88 @@
+{
+  "id": "stuttgart-kunstmuseum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-museum",
+    "modern",
+    "glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A glass cube of 2005 by Hascher Jehle on Schlossplatz, 29 m square, with an inner cube of rough limestone and its gallery stairs visible through the glass.",
+  "detail": "models/stuttgart-kunstmuseum.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Kunstmuseum Stuttgart 2013 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstmuseum_Stuttgart_2013_01.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Kunstmuseum Stuttgart 2013 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstmuseum_Stuttgart_2013_02.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Kunstmuseum Stuttgart 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstmuseum_Stuttgart_2021.jpg",
+      "author": "Choinowski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2008-05-13-Kunstmuseum-Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-05-13-Kunstmuseum-Stuttgart.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "KunstmuseumStuttgart-pjt",
+      "url": "https://commons.wikimedia.org/wiki/File:KunstmuseumStuttgart-pjt.jpg",
+      "author": "pjt56",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Königsbau und Kunstmuseum - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsbau_und_Kunstmuseum_-_panoramio.jpg",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kunstmuseum Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstmuseum_Stuttgart.jpg",
+      "author": "Jaimrsilva",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart - Kunstmuseum",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Kunstmuseum.jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/stuttgart-kunstmuseum.glb",
+  "source": "generators/stuttgart-kunstmuseum.ts"
+}

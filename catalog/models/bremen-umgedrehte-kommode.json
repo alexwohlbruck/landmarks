@@ -1,0 +1,129 @@
+{
+  "id": "bremen-umgedrehte-kommode",
+  "file": "models/bremen-umgedrehte-kommode.glb",
+  "source": "generators/bremen-umgedrehte-kommode.ts",
+  "detail": "models/bremen-umgedrehte-kommode.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "water-tower",
+    "brick",
+    "gothic-revival",
+    "waterworks"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Water tower on the Stadtwerder in Bremen, built 1873 to 1876, a square brick block with four octagonal corner turrets that look like the legs of an upturned chest of drawers, with a gabled machine hall at its foot.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wasserturm auf dem Werder",
+      "url": "https://de.wikipedia.org/wiki/Wasserturm_auf_dem_Werder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserturm Stadtwerder - Blick von SO 2026-10-07 113629.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Stadtwerder_-_Blick_von_SO_2026-10-07_113629.jpg",
+      "author": "SMeyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wasserturm Stadtwerder - Luftbild entlang der Werderstraße 2026-10-07 113906.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Stadtwerder_-_Luftbild_entlang_der_Werderstra%C3%9Fe_2026-10-07_113906.jpg",
+      "author": "SMeyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wasserturm Stadtwerder - mit heutiger Bebauung des Geländes 2026-10-07 114040.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Stadtwerder_-_mit_heutiger_Bebauung_des_Gel%C3%A4ndes_2026-10-07_114040.jpg",
+      "author": "SMeyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wasserturm Stadtwerder - Südturm 2026-10-07 114710.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Stadtwerder_-_S%C3%BCdturm_2026-10-07_114710.jpg",
+      "author": "SMeyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wasserkunst HB 2013 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserkunst_HB_2013_1.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wasserkunst HB 2013 msu.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserkunst_HB_2013_msu.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen Wasserkunst.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Wasserkunst.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Wasserturm Werder.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Wasserturm_Werder.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "BremenUmgedrehteKommode.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BremenUmgedrehteKommode.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen zweiter flug 0569.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_zweiter_flug_0569.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen zweiter flug 0582.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_zweiter_flug_0582.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen zweiter flug 1271.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_zweiter_flug_1271.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen zweiter flug 1279.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_zweiter_flug_1279.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

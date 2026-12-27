@@ -57,7 +57,7 @@
  * buildings behind the stand are the map's.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box, cylinder } from './dc-nationals-park'
 import { Pen, strokes } from './lettering'
 import { block, endWall, mast, panel, prism, quad, railing, rake, wall, writeLod, type Pair, type XY } from './clt-stadium-kit'
@@ -466,12 +466,11 @@ function build(detail: boolean) {
   // ---- Light masts ----
   const lamps = new Part()
   for (const at of [[-62.8, -43], [73, 0.5], [50.5, 72], [-81, 39]] as XY[]) mast(slate, lamps, at, [-7, 12], 0, 34.3, detail, 5.4)
-  stone.pos.push(...lamps.pos); stone.nrm.push(...lamps.nrm); stone.uv.push(...lamps.uv)
 
   // The sign was built in the field house's frame.
   const sign = new Part(); put(neon, sign, [-32, 124], -14.6)
 
-  const lit = (p: V3, nn: V3) => p[2] > 25 ? 1 : p[1] < 85 && p[2] < 10 && nn[2] > 0.5 ? 0.35 : 0
+  const lit = (p: V3, nn: V3) => p[1] < 85 && p[2] < 10 && nn[2] > 0.5 ? 0.35 : 0
   return [
     { part: stone, material: { ...PALETTE.stone, floodlight: lit } },
     { part: conc, material: { ...finish('concrete', 0xb9b3a7), floodlight: lit } },
@@ -479,6 +478,7 @@ function build(detail: boolean) {
     { part: slate, material: finish('slate-blue', 0x5f6a75) },
     { part: win, material: PALETTE.window },
     { part: sign, material: finish('neon-red', 0xd63a3c) },
+    { part: lamps, material: FLOODLIGHT },
   ]
 }
 

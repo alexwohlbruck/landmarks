@@ -1,0 +1,15 @@
+{
+  "id": "rostock-teepott",
+  "name": "Teepott",
+  "model": "rostock-teepott",
+  "place": "rostock",
+  "lng": 12.085702,
+  "lat": 54.181673,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2400135",
+  "replaces": [
+    "way/34329242"
+  ]
+}

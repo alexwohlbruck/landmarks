@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Karlsberger",
+      "kind": "organization",
+      "role": "architect of Levine Children's Hospital, the curved glass front (2007)",
+      "url": "https://www.robinsmorton.com/project/carolinas-medical-center-levine-childrens-hospital/"
     }
   ],
   "references": [
@@ -35,6 +47,17 @@
       "author": "James Willamor",
       "license": "CC BY-SA 3.0",
       "url": "https://commons.wikimedia.org/wiki/File:Carolinas_Medical_Center,_Charlotte,_NC_-_panoramio.jpg"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (Orthoimagery_Latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "Carolinas Medical Center, Levine Children's Hospital (project page)",
+      "author": "Robins & Morton",
+      "url": "https://www.robinsmorton.com/project/carolinas-medical-center-levine-childrens-hospital/"
     }
   ],
   "file": "models/clt-carolinas-medical-center.glb",

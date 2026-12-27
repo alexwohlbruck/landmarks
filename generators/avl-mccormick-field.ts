@@ -59,7 +59,7 @@
  * unphotographed; what the renovation changed is not shown.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { block, endWall, mast, mix, panel, prism, quad, railing, rake, wall, writeLod, type Pair, type XY } from './clt-stadium-kit'
 
 const SHIFT = -3.2
@@ -331,7 +331,7 @@ function build(detail: boolean) {
     { part: blue, material: finish('canopy-blue', 0x7fb4d2) },
     { part: navy, material: finish('seat-navy', 0x566a8c) },
     { part: roof, material: PALETTE.roof },
-    { part: lamp, material: finish('lamp', 0xe8ecec) },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

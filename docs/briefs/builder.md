@@ -131,7 +131,8 @@ stay in one model. Tell the lead which ids you made.
   your first impression; look for what differs. The lead will reject models
   that don't read as the real building.
 - Budget: `bun tools/glb-stats.ts <id>`. At most 5,000 triangles (6,500 if
-  the model is complex), 250 KB, and six materials. Lowest point at y = 0.
+  the model is complex), 250 KB, and six materials (a light, `neon-floodlight` or
+  `neon-lantern`, may be a seventh). Lowest point at y = 0.
 - Terrain: `bun tools/terrain.ts check <id>` (after the placement is in
   the catalog, or with `--lng --lat --bearing`). It must print `ok` twice.
   If it reports buried tops or a floating base, follow "The map's terrain"
@@ -219,7 +220,7 @@ terrain or lidar ground. Note the value and its source in the header.
     "reviewStatus": "unreviewed",
     "credits": [
       { "name": "Alex Wohlbruck", "kind": "person", "github": "alexwohlbruck", "role": "creator" },
-      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.5", "role": "procedural modeling" }
+      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.6", "role": "procedural modeling" }
     ]
   },
   "landmark": {
@@ -238,6 +239,9 @@ terrain or lidar ground. Note the value and its source in the header.
 ```
 
 Replace the example credits with the actual contributors and LLM model used.
+Add the artists and architects of what the model depicts (a mural's painter, a
+statue's sculptor, the building's architect), each with a `role` that says what
+they made and a checked `url` to their website or biography page.
 Use the creator and username the lead gave you; never guess one. Every AI
 credit requires its own `model` field. A person's profile is optional: a
 `github`, `gitlab`, `codeberg` or `bitbucket` username (an `@` prefix is

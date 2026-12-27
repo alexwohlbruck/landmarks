@@ -1,0 +1,19 @@
+{
+  "id": "stuttgart-mercedes-benz-museum",
+  "name": "Mercedes-Benz Museum",
+  "model": "stuttgart-mercedes-benz-museum",
+  "place": "stuttgart",
+  "lng": 9.233926,
+  "lat": 48.788176,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q707377",
+  "replaces": [
+    "relation/14292942",
+    "way/1073598797",
+    "relation/14296385",
+    "relation/14296387",
+    "relation/14302947"
+  ]
+}

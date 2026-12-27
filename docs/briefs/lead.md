@@ -70,7 +70,7 @@ IDs and contributor identities to builders. Every AI credit must have a separate
 Credit the person the user named, with the username they gave (`github`,
 `gitlab`, `codeberg` or `bitbucket`, or a profile `url`); never guess one. For
 example, Alex Wohlbruck (`github: "alexwohlbruck"`) and Claude
-(`model: "Claude Opus 5.5"`).
+(`model: "Claude Opus 5.6"`).
 
 ## 2. Build with sub-agents
 
