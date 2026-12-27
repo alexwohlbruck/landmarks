@@ -1,0 +1,12 @@
+{
+  "id": "ilm-kenan-memorial-fountain",
+  "name": "Kenan Memorial Fountain",
+  "model": "ilm-kenan-memorial-fountain",
+  "place": "wilmington-area",
+  "lng": -77.943335,
+  "lat": 34.235765,
+  "bearing": 354.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}

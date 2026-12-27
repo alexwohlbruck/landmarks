@@ -1,0 +1,97 @@
+{
+  "id": "avl-kress-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "commercial",
+    "department-store"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The 1926-27 Kress five-and-dime store, cream terracotta and tan brick with rosette borders.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Historic Resources of Downtown Asheville, National Register inventory no. 194",
+      "url": "https://files.nc.gov/historic-preservation/nr/BN0003.pdf"
+    },
+    {
+      "title": "Kress Building, Asheville, NC (46690380472)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Building,_Asheville,_NC_(46690380472).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kress Building, Asheville, NC (46690380582)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Building,_Asheville,_NC_(46690380582).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kress Building, Asheville, NC (39778041503)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Building,_Asheville,_NC_(39778041503).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kress Building, Asheville, NC (39778042253)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Building,_Asheville,_NC_(39778042253).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kress Emporium, Kress Building - downtown as the sun sets - Asheville, North Carolina (2013-11-08 02.38.27 by denise carbonell)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Emporium,_Kress_Building_-_downtown_as_the_sun_sets_-_Asheville,_North_Carolina_(2013-11-08_02.38.27_by_denise_carbonell).jpg",
+      "author": "denise carbonell",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kress Emporium, Asheville (March 2023)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Emporium,_Asheville_(March_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kress Building - Asheville, NC",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Building_-_Asheville,_NC.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kress Building Asheville 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Building_Asheville_3.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kress Building Asheville 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Building_Asheville_4.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kress Building Asheville 6",
+      "url": "https://commons.wikimedia.org/wiki/File:Kress_Building_Asheville_6.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-kress-building.glb",
+  "source": "generators/avl-kress-building.ts",
+  "detail": "models/avl-kress-building.detail.glb",
+  "detailZoom": 16
+}

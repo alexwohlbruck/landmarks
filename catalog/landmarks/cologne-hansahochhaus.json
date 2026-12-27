@@ -1,0 +1,16 @@
+{
+  "id": "cologne-hansahochhaus",
+  "name": "Hansahochhaus",
+  "model": "cologne-hansahochhaus",
+  "place": "cologne",
+  "lng": 6.95125,
+  "lat": 50.94905,
+  "bearing": -29.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q281051",
+  "replaces": [
+    "way/90655214",
+    "way/26352126"
+  ]
+}

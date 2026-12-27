@@ -6,6 +6,8 @@
   "source": "generators/carowinds-thunder-striker.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-thunder-striker.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,108 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Bolliger & Mabillard",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (2010)",
+      "url": "https://en.wikipedia.org/wiki/Bolliger_%26_Mabillard"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019 and SC_YorkCo_2011",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "Thunder Striker's lift hill rising from the station with a train on the hills, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thunder_Striker%27s_lift_hill_rising_from_the_station_with_a_train_on_the_hills,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Thunder Striker's red hills and a train from the station area, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thunder_Striker%27s_red_hills_and_a_train_from_the_station_area,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Thunder Striker's 232-foot lift hill and first drop from the parking lot, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thunder_Striker%27s_232-foot_lift_hill_and_first_drop_from_the_parking_lot,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Thunder Striker's full red layout from the parking lot, Fury 325 at the right, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thunder_Striker%27s_full_red_layout_from_the_parking_lot,_Fury_325_at_the_right,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Thunder Striker train cresting a red airtime hill above the parking lot, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Thunder_Striker_train_cresting_a_red_airtime_hill_above_the_parking_lot,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Thunder Striker train over a turn above the gray supports in late-afternoon light, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Thunder_Striker_train_over_a_turn_above_the_gray_supports_in_late-afternoon_light,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Thunder Striker entrance.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thunder_Striker_entrance.jpg",
+      "author": "Therguy10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Intimidator (Carowinds) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Intimidator_(Carowinds)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Intimidator sign and lift hill.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Intimidator_sign_and_lift_hill.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Intimidator entrance plaza.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Intimidator_entrance_plaza.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Intimidator train passing over queue.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Intimidator_train_passing_over_queue.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Intimidator 0613 (7470270940).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Intimidator_0613_(7470270940).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
 }

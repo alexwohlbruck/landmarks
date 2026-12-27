@@ -36,7 +36,7 @@
  * miner statue. Doubt: no photo shows the outbuildings' street sides closely.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { block, building, endWall, hip, mast, panel, panels, prism, quad, railing, rake, subdivide, wall, writeLod, type Pair, type XY } from './clt-stadium-kit'
 
 const CON = 8 // concourse
@@ -59,7 +59,7 @@ const OUT: XY[][] = [
 ]
 
 async function build(D: boolean) {
-  const brick = new Part(), pale = new Part(), silver = new Part(), green = new Part(), steel = new Part(), win = new Part()
+  const brick = new Part(), pale = new Part(), silver = new Part(), green = new Part(), steel = new Part(), win = new Part(), lamp = new Part()
 
   // ---- the horseshoe
   const P = subdivide(PAIRS, D ? 11 : 15)
@@ -162,8 +162,8 @@ async function build(D: boolean) {
   if (D) { railing(steel, [[-20, 103], [-6, 103]], () => 8.2, 1, 1.9); railing(steel, [[10, 103], [19, 103]], () => 8.2, 1, 1.9) }
 
   // ---- floodlight masts (lidar)
-  for (const [x, y] of [[-96.5, -26.5], [-96, 36], [101, -28], [101, 34.5]] as XY[]) mast(silver, win, [x, y], [0, y * 0.4], 6, 49.8, D, 8)
-  for (const [x, y] of [[-61, 91], [-60, -80.5], [62.5, -80.5], [64, 90]] as XY[]) mast(silver, win, [x, y], [0, 0], 6, 33.7, D, 6.4)
+  for (const [x, y] of [[-96.5, -26.5], [-96, 36], [101, -28], [101, 34.5]] as XY[]) mast(silver, lamp, [x, y], [0, y * 0.4], 6, 49.8, D, 8)
+  for (const [x, y] of [[-61, 91], [-60, -80.5], [62.5, -80.5], [64, 90]] as XY[]) mast(silver, lamp, [x, y], [0, 0], 6, 33.7, D, 6.4)
 
   await writeLod('clt-jerry-richardson-stadium', 'Jerry Richardson Stadium', [
     { part: brick, material: finish('jrs-brick', 0xb5695a) },
@@ -172,6 +172,7 @@ async function build(D: boolean) {
     { part: green, material: finish('jrs-green', 0x4a7a68) },
     { part: steel, material: finish('jrs-metal-roof', 0x7d858b) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
   ], { bearing: 310, osm: 'way/1205686572', height: 50 }, D)
 }
 /** A narrow cap along the stand's back edge, level with the concourse. */

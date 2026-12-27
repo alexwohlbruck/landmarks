@@ -1,0 +1,15 @@
+{
+  "id": "avl-cathedral-all-souls",
+  "name": "Cathedral of All Souls",
+  "model": "avl-cathedral-all-souls",
+  "place": "asheville-area",
+  "lng": -82.5427181,
+  "lat": 35.5654623,
+  "bearing": 8.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5052305",
+  "replaces": [
+    "way/486273042"
+  ]
+}

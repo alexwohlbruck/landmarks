@@ -1,0 +1,106 @@
+{
+  "id": "cologne-museum-ludwig",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "concert-hall",
+    "postmodern",
+    "art"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-museum-ludwig.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Cologne Germany Roofs-of-Museum-Ludwig-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Roofs-of-Museum-Ludwig-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ostflügel außen Museum Ludwig",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostfl%C3%BCgel_au%C3%9Fen_Museum_Ludwig.jpg",
+      "author": "Holger Weigand",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "GER Köln, Museum Ludwig 001",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_K%C3%B6ln%2C_Museum_Ludwig_001.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Cologne - Museum Ludwig",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_-_Museum_Ludwig.jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Museum Ludwig in Köln",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_Ludwig_in_K%C3%B6ln.jpg",
+      "author": "Franz Gerd Frank",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum Ludwig 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_Ludwig_001.jpg",
+      "author": "Thomas Robbin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln - Heinrich-Böll-Platz - Ma'alot 01 - Philharmonie 01 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_-_Heinrich-B%C3%B6ll-Platz_-_Ma%27alot_01_-_Philharmonie_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kölner Dom Ostseite und Heinrich-Böll-Platz (4646-48)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_Ostseite_und_Heinrich-B%C3%B6ll-Platz_%284646-48%29.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philharmonie Köln - Aussenansichten-9909",
+      "url": "https://commons.wikimedia.org/wiki/File:Philharmonie_K%C3%B6ln_-_Aussenansichten-9909.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum Ludwig Köln - Südansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_Ludwig_K%C3%B6ln_-_S%C3%BCdansicht.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kölner Dom – Aufstieg zum Turm – Museum Ludwig - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_%E2%80%93_Aufstieg_zum_Turm_%E2%80%93_Museum_Ludwig_-_panoramio.jpg",
+      "author": "giggel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "wikidata": "Q703640",
+  "file": "models/cologne-museum-ludwig.glb",
+  "source": "generators/cologne-museum-ludwig.ts"
+}

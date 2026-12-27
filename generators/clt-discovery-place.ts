@@ -14,7 +14,7 @@
  *  - a broad, low, flat-roofed block filling most of the block, in brown
  *    brick over a glazed ground floor on Tryon;
  *  - the round OMNIMAX drum at the 6th St / Church St corner, a plain
- *    cylinder standing a storey and a half above the roof out of a wider
+ *    cylinder standing two storeys above the roof out of a wider
  *    round base;
  *  - the long curved north-east wall bending round the garden toward
  *    Tryon, and the glazed Tryon entrance corner with its dark frames;
@@ -28,8 +28,7 @@
  *    to 4-6 m (Church St north end) over the box minimum; y = 0 here is the
  *    6th St ground. Measured above it: the main roof 13-14 m (the central
  *    hall's roof about 1 m lower than the rest); the drum's flat top 21.1-
- *    21.9 m over x = -46..-22, y = -28..-4 (radius about 12.5 m, centred
- *    at -34, -16); the wider round base, the OSM circle (radius 18 m), at
+ *    21.9 m (radius 15.4 m, centred at -36.7, -15.6); the wider round base, the OSM circle (radius 18 m), at
  *    roof height. OSM's 22 m is the drum.
  *  - NAIP (USGS, public domain): the plan, the pale drum top, the gravel
  *    roof of the central hall with a run of skylights near the curved edge.
@@ -52,11 +51,30 @@
  * Church St and garden faces, and the drum's walls, are drawn from the
  * plan and lidar as brick with plain window bands; their real openings
  * are unknown. The drum's wall finish is a guess (brick, as the rest).
+ *
+ * Looked at in December 2026 for its signs, and none can be drawn. The museum
+ * is open at this address; whether it will be rebuilt here or moved was still
+ * undecided in 2026. The one open photo shows a slab-serif DISCOVERY PLACE on
+ * the Tryon band from before the 2010 renovation. Today's signs (the lit
+ * triangle, DISCOVERY PLACE SCIENCE over the doors, IMAX DOME THEATRE on the
+ * drum) are on the 6th Street side, seen only in photos with no open licence
+ * (discoveryplace.org, look-only). So is the round glass wall under the drum,
+ * which stays brick here.
+ *
+ * Corrected from the lidar (0.5 m steps in this frame) and the state aerial:
+ *  - the drum is 15.4 m in radius about (-36.7, -15.6), not 12.5 m about
+ *    (-34, -16); its rim stands at 21.6 m;
+ *  - the skylights are five glazed gables stepping along the curved garden
+ *    wall, 3 m above the hall roof beside them, not two flat boxes.
+ *  NC OneMap orthoimagery, latest (NC OneMap terms: free and unrestricted
+ *  use), https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer
+ *  Architect: Clark Tribble Harris & Li (Historic Charlotte's mid-century tour,
+ *  https://www.historiccharlotte.org/downloads/midcenturytour.pdf).
  */
 import { Part } from './mesh'
 import { PALETTE, finish } from './palette'
 import { panel, type XY } from './chi-aon-center'
-import { wallsF, capF, prism, edgeLen, ccw } from './clt-imaginon'
+import { wallsF, capF, edgeLen, ccw } from './clt-imaginon'
 
 const BEARING = 49.6
 const ANCHOR: [number, number] = [35.2295784, -80.8409863]
@@ -151,19 +169,25 @@ const TRYON = 63.0, LEAN = 1.5, GF = 6.5
 
 // The OMNIMAX drum.
 {
-  const cx = -34, cy = -16, r = 12.5, seg = 20
+  const cx = -36.7, cy = -15.6, r = 15.4, seg = 24
   const ring: XY[] = Array.from({ length: seg }, (_, i) => [cx + r * Math.cos(i / seg * 2 * Math.PI), cy + r * Math.sin(i / seg * 2 * Math.PI)] as XY)
   wallsF(brick, ring, () => ROOF, () => DRUM - 0.6)
   wallsF(frame, ring, () => DRUM - 0.6, () => DRUM)
   capF(roof, ring, () => DRUM)
 }
 
-// Skylights over the central hall (NAIP): a run of glass on the roof.
-{
-  const S: XY[] = [[6, -4], [30, -4], [30, 8], [6, 8]]
-  prism(sky, sky, S, ROOF - 0.2, ROOF + 0.8)
-  const T: XY[] = [[-8, -22], [10, -22], [10, -12], [-8, -12]]
-  prism(sky, sky, T, ROOF - 0.2, ROOF + 0.6)
+// The skylights over the rain forest: five glazed gables, each a step further
+// along the garden wall, their ridges square to Tryon (aerial, lidar).
+for (const [x, y0, y1] of [[21.0, 8.5, 18.5], [24.6, 8.5, 21.0], [28.2, 10.5, 22.8], [31.8, 12.0, 24.2], [35.4, 14.0, 25.4]]) {
+  const x1 = x + 3.6, m = x + 1.8, z0 = ROOF, z1 = ROOF + 0.5, z = ROOF + 2.6
+  sky.quad([x, y0, z1], [m, y0, z], [m, y1, z], [x, y1, z1])
+  sky.quad([x1, y0, z1], [x1, y1, z1], [m, y1, z], [m, y0, z])
+  for (const [y, d] of [[y0, -1], [y1, 1]]) {
+    const P: [number, number, number][] = [[x, y, z0], [x1, y, z0], [x1, y, z1], [m, y, z], [x, y, z1]]
+    for (const [i, j, k] of [[0, 1, 2], [0, 2, 4], [4, 2, 3]]) if (d < 0) sky.tri(P[i], P[j], P[k]); else sky.tri(P[i], P[k], P[j])
+  }
+  sky.quad([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1])
+  sky.quad([x, y1, z0], [x, y0, z0], [x, y0, z1], [x, y1, z1])
 }
 
 if (import.meta.main) {

@@ -1,0 +1,15 @@
+{
+  "id": "copenhagen-blaa-planet",
+  "name": "Den Blå Planet",
+  "model": "copenhagen-blaa-planet",
+  "place": "copenhagen",
+  "lng": 12.656089,
+  "lat": 55.638125,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q31828",
+  "replaces": [
+    "way/211672803"
+  ]
+}

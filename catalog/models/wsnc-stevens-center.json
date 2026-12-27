@@ -1,0 +1,85 @@
+{
+  "id": "wsnc-stevens-center",
+  "file": "models/wsnc-stevens-center.glb",
+  "detail": "models/wsnc-stevens-center.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-stevens-center.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "performing-arts",
+    "historic"
+  ],
+  "description": "The 1929 Carolina Theatre and hotel, now the UNC School of the Arts' downtown theatre: an eleven-storey brick tower with a cream crown and street canopy, the auditorium and stage house behind. Shown as it stood in January 2023, before the renovation that began later that year.",
+  "references": [
+    {
+      "title": "NC OneMap statewide orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Stevens Center, Winston-Salem, NC (49030505038)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49030505038/",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Stevens Center, Winston-Salem, NC (49031010106)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49031010106/",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Stevens Center, Winston-Salem, NC (49031228057)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49031228057/",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Stevens Center, Winston-Salem, NC (49031228322)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49031228322/",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Stevens Center, Winston-Salem, NC (49031224747)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49031224747/",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Theater Box Office at the Stevens Center",
+      "url": "https://www.flickr.com/photos/spurekar/46319315284/",
+      "author": "spurekar",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stevens Center in Winston-Salem",
+      "url": "https://commons.wikimedia.org/wiki/File:Stevens_Center_in_Winston-Salem.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stevens Center Phase 2 designs revealed (UNCSA, 1 May 2026)",
+      "url": "https://www.uncsa.edu/chancellor/communications/20260501-stevens-center-phase-2-designs.aspx"
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ]
+}

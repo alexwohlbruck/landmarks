@@ -1,0 +1,27 @@
+{
+  "id": "hamburg-sprinkenhof",
+  "name": "Sprinkenhof",
+  "model": "hamburg-sprinkenhof",
+  "place": "hamburg",
+  "lng": 10.003173,
+  "lat": 53.5488528,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2801439",
+  "replaces": [
+    "way/59496121",
+    "way/59496122",
+    "way/59496125",
+    "way/59496128",
+    "way/59496129",
+    "way/59496130",
+    "way/59496133",
+    "way/59496134",
+    "way/59496136",
+    "way/59496138",
+    "way/59496139",
+    "way/59496141",
+    "way/59496142"
+  ]
+}

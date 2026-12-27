@@ -104,6 +104,17 @@ export class Part {
     }
   }
 
+  /**
+   * A lamp's lens on its housing: a rectangle `h` high whose middle line runs
+   * from `a` to `b`, turned to `n` and standing `out` in front of that line.
+   */
+  lens(a: V3, b: V3, h: number, n: V3, out = 0.06) {
+    const t = normalize(sub(b, a)), d = n[0] * t[0] + n[1] * t[1] + n[2] * t[2]
+    const f = normalize([n[0] - d * t[0], n[1] - d * t[1], n[2] - d * t[2]]), v = cross(f, t)
+    const at = (p: V3, k: number): V3 => [0, 1, 2].map((i) => p[i] + f[i] * out + (v[i] * k * h) / 2) as V3
+    this.quad(at(a, -1), at(b, -1), at(b, 1), at(a, 1))
+  }
+
   /** A flat cap over a convex ring, facing up or down. */
   cap(ring: V3[], up: boolean) {
     const pts = up ? ring : [...ring].reverse()
@@ -224,6 +235,11 @@ export type MaterialSpec = {
    * Written as the `_FLOODLIGHT` attribute; see Night in `STYLE.md`.
    */
   floodlight?: (p: V3, n: V3) => number
+  /**
+   * The part's UVs number its window panes instead of placing a picture, and
+   * are written as the `_PANES` attribute; see Night in `STYLE.md`.
+   */
+  panes?: boolean
 }
 
 /** A quaternion, [x, y, z, w], in the map frame like everything else here. */
@@ -358,13 +374,14 @@ export function writeGlb(
       const known = share ? materials.findIndex((m) => m.name === material.name) : -1
       const index = known >= 0 ? known : addMaterial(material)
       const textured = !!(material.mask || material.texture)
-      const { pos, nrm, uv, index: corners } = weld(part, textured)
+      const { pos, nrm, uv, index: corners } = weld(part, textured || !!material.panes)
       const flood = material.floodlight && floodlightOf(pos, nrm, material.floodlight)
       primitives.push({
         attributes: {
           POSITION: accessor(pos, 'VEC3', 34962, true),
           NORMAL: accessor(nrm, 'VEC3', 34962),
           ...(textured ? { TEXCOORD_0: accessor(uv, 'VEC2', 34962) } : {}),
+          ...(material.panes && !textured ? { _PANES: accessor(uv, 'VEC2', 34962) } : {}),
           ...(flood ? { _FLOODLIGHT: accessor(flood, 'SCALAR', 34962) } : {}),
         },
         indices: accessor(corners, 'SCALAR', 34963),

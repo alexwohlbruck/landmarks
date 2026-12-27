@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-stadtbibliothek",
+  "name": "Stadtbibliothek Stuttgart",
+  "model": "stuttgart-stadtbibliothek",
+  "place": "stuttgart",
+  "lng": 9.183106,
+  "lat": 48.7901759,
+  "bearing": 2.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2326926",
+  "replaces": [
+    "way/107760990"
+  ]
+}

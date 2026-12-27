@@ -1,0 +1,130 @@
+{
+  "id": "avl-jackson-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "gothic-revival",
+    "skyscraper",
+    "office",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Jackson Building and Westall Building, Asheville, NC (45829086795).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building_and_Westall_Building,_Asheville,_NC_(45829086795).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building and Westall Building, Asheville, NC (45829086915).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building_and_Westall_Building,_Asheville,_NC_(45829086915).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building and Westall Building, Asheville, NC (45829087065).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building_and_Westall_Building,_Asheville,_NC_(45829087065).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building and Westall Building, Asheville, NC (45829087225).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building_and_Westall_Building,_Asheville,_NC_(45829087225).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building and Westall Building, Asheville, NC (45829087335).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building_and_Westall_Building,_Asheville,_NC_(45829087335).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building and Westall Building, Asheville, NC (45829087855).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building_and_Westall_Building,_Asheville,_NC_(45829087855).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building and Westall Building, Pack Square and Market Street, Asheville, NC Dec 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building_and_Westall_Building,_Pack_Square_and_Market_Street,_Asheville,_NC_Dec_2023.jpg",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Square and Jackson Bldg, Asheville NC 2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Square_and_Jackson_Bldg,_Asheville_NC_2020.jpg",
+      "author": "Han Zheng",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Jackson Building, Asheville, October 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building,_Asheville,_October_2016.jpg",
+      "author": "Thomson200",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building, Asheville, NC (46019894334).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building,_Asheville,_NC_(46019894334).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building, Asheville, NC (46691736562).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building,_Asheville,_NC_(46691736562).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building, Asheville, NC (45829086295).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building,_Asheville,_NC_(45829086295).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Jackson Building, Asheville (March 2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building,_Asheville_(March_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jackson Building, Asheville (March 2023) 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building,_Asheville_(March_2023)_6.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jackson Building - Asheville, NC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building_-_Asheville,_NC.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jackson Building, Asheville North Carolina - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Jackson_Building,_Asheville_North_Carolina_-_panoramio.jpg",
+      "author": "Will Thomas",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/avl-jackson-building.glb",
+  "detail": "models/avl-jackson-building.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-jackson-building.ts"
+}

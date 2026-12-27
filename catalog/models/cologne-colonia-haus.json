@@ -1,0 +1,87 @@
+{
+  "id": "cologne-colonia-haus",
+  "file": "models/cologne-colonia-haus.glb",
+  "detail": "models/cologne-colonia-haus.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-colonia-haus.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "residential",
+    "brutalist"
+  ],
+  "description": "Henrik Busch's residential tower of 1970-73 on the Rhine at Riehl: 39 storeys of concrete balconies round a white core, for some years the tallest residential building in Europe.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2022 Colonia-Haus, Köln (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_Colonia-Haus,_K%C3%B6ln_(2).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2022 Colonia-Haus, Köln (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_Colonia-Haus,_K%C3%B6ln_(4).jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Colonia-Haus mit Baukräne-41021",
+      "url": "https://commons.wikimedia.org/wiki/File:Colonia-Haus_mit_Baukr%C3%A4ne-41021.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Colonia-Haus mit Baukräne-41282",
+      "url": "https://commons.wikimedia.org/wiki/File:Colonia-Haus_mit_Baukr%C3%A4ne-41282.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Colonia-Haus bei Hochwasser",
+      "url": "https://commons.wikimedia.org/wiki/File:Colonia-Haus_bei_Hochwasser.JPG",
+      "author": "Rolf Heinrich, Köln",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Colonia-Haus mit Baukräne-48971",
+      "url": "https://commons.wikimedia.org/wiki/File:Colonia-Haus_mit_Baukr%C3%A4ne-48971.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "04.08.17 AdS 2 CGN Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:04.08.17_AdS_2_CGN_Eingang.jpg",
+      "author": "Juenemann Colo",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "LIGHT IT UP! - Kölner Rheinufer wird zur Gamescom 2018 illuminiert-7276",
+      "url": "https://commons.wikimedia.org/wiki/File:LIGHT_IT_UP!_-_K%C3%B6lner_Rheinufer_wird_zur_Gamescom_2018_illuminiert-7276.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Surface model, bare earth and orthophoto, Geobasis NRW",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

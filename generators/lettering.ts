@@ -112,6 +112,8 @@ export type StrokeOptions = {
   place: (u: number, v: number, w: number) => V3
   /** Also close the back (for letters standing free, with no panel behind). */
   back?: boolean
+  /** Draw only the faces, for a low model: the sides are too thin to see from afar. */
+  flat?: boolean
 }
 
 /** Extrude centre-line paths into solid strokes of even width. */
@@ -144,12 +146,13 @@ export function strokes(part: Part, paths: Pt[][], o: StrokeOptions) {
     for (let i = 0; i < segs; i++) {
       const j = (i + 1) % n
       quadFacing(part, P(R[i], o.depth), P(R[j], o.depth), P(L[j], o.depth), P(L[i], o.depth), front)
+      if (o.flat) continue
       if (o.back) quadFacing(part, P(R[i], 0), P(R[j], 0), P(L[j], 0), P(L[i], 0), [-front[0], -front[1], -front[2]])
       const nl: Pt = [(N[i][0] + N[j][0]) / 2, (N[i][1] + N[j][1]) / 2]
       quadFacing(part, P(L[i], 0), P(L[j], 0), P(L[j], o.depth), P(L[i], o.depth), out(nl))
       quadFacing(part, P(R[i], 0), P(R[j], 0), P(R[j], o.depth), P(R[i], o.depth), out([-nl[0], -nl[1]]))
     }
-    if (!closed) {
+    if (!closed && !o.flat) {
       const d0 = unit2(sub2(ring[0], ring[1])), d1 = unit2(sub2(ring[n - 1], ring[n - 2]))
       quadFacing(part, P(L[0], 0), P(R[0], 0), P(R[0], o.depth), P(L[0], o.depth), out(d0))
       quadFacing(part, P(L[n - 1], 0), P(R[n - 1], 0), P(R[n - 1], o.depth), P(L[n - 1], o.depth), out(d1))

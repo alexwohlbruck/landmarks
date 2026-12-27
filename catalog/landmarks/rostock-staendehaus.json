@@ -1,0 +1,27 @@
+{
+  "id": "rostock-staendehaus",
+  "name": "Ständehaus",
+  "model": "rostock-staendehaus",
+  "place": "rostock",
+  "lng": 12.140184,
+  "lat": 54.086759,
+  "bearing": -1.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q120648264",
+  "replaces": [
+    "way/34479532",
+    "way/205854509",
+    "way/205854510",
+    "way/205854524",
+    "way/205854525",
+    "way/205854530",
+    "way/205854536",
+    "way/205854540",
+    "way/205854543",
+    "way/205854544",
+    "way/205854549",
+    "way/205854550",
+    "way/205854551"
+  ]
+}

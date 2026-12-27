@@ -19,8 +19,78 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/la-sofi-stadium.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "2022 04 19 ind-den-lax 149z (52342564248).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_04_19_ind-den-lax_149z_(52342564248).jpg",
+      "author": "Doc Searls",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Aerial Photos of Los Angeles for SB56 (52272561694).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_Photos_of_Los_Angeles_for_SB56_(52272561694).jpg",
+      "author": "usicegov",
+      "license": "Public domain"
+    },
+    {
+      "title": "Aerial Photos of Los Angeles for SB56 (52272789545).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_Photos_of_Los_Angeles_for_SB56_(52272789545).jpg",
+      "author": "usicegov",
+      "license": "Public domain"
+    },
+    {
+      "title": "Aerial view of SoFi Stadium (July 2022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_SoFi_Stadium_(July_2022).jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "SoFi (52372640610).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SoFi_(52372640610).jpg",
+      "author": "Ron Reiring",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "SoFi Stadium (51162010487).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SoFi_Stadium_(51162010487).jpg",
+      "author": "Thank You (21 Millions+) views",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "SoFi Stadium East facade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SoFi_Stadium_East_facade.jpg",
+      "author": "Redspork02",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar point cloud, CA_LosAngeles_1_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/748790321, way/860635712, way/963712167",
+      "url": "https://www.openstreetmap.org/way/748790321",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ]
 }

@@ -22,6 +22,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -78,8 +90,34 @@
       "url": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field_during_2011_Temple-Penn_State_game.jpg",
       "author": "Justin Wolfe",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Aerial view featuring Lincoln Financial Field.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_featuring_Lincoln_Financial_Field.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "South Philadelphia East, Philadelphia, PA, USA - panoramio (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Philadelphia_East,_Philadelphia,_PA,_USA_-_panoramio_(3).jpg",
+      "author": "Андрей Бобровский",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "South Philadelphia East, Philadelphia, PA, USA - panoramio (13).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Philadelphia_East,_Philadelphia,_PA,_USA_-_panoramio_(13).jpg",
+      "author": "Андрей Бобровский",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2025-04-02 10 23 33 View south along Interstate 95 (Delaware Expressway) as it passes the Lincoln Financial Field just north of Exit 17 in Philadelphia, Pennsylvania.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-04-02_10_23_33_View_south_along_Interstate_95_(Delaware_Expressway)_as_it_passes_the_Lincoln_Financial_Field_just_north_of_Exit_17_in_Philadelphia,_Pennsylvania.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/phl-lincoln-financial-field.glb",
-  "source": "generators/phl-lincoln-financial-field.ts"
+  "source": "generators/phl-lincoln-financial-field.ts",
+  "detail": "models/phl-lincoln-financial-field.detail.glb",
+  "detailZoom": 16
 }

@@ -1,0 +1,115 @@
+{
+  "id": "avl-us-courthouse",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "courthouse",
+    "art-deco"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The 1930 federal courthouse and former post office on Otis Street, a limestone front with a deep three-bay loggia under carved panels.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Federal Building and U.S. Courthouse, Asheville, NC, GSA",
+      "url": "https://www.gsa.gov/real-estate/historic-preservation/explore-historic-buildings/find-a-building/federal-building-and-us-courthouse-asheville-nc"
+    },
+    {
+      "title": "Exterior. Federal Building and U.S. Courthouse, Asheville, North Carolina LCCN2014630030",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior._Federal_Building_and_U.S._Courthouse,_Asheville,_North_Carolina_LCCN2014630030.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Exterior. Federal Building and U.S. Courthouse, Asheville, North Carolina LCCN2014630031",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior._Federal_Building_and_U.S._Courthouse,_Asheville,_North_Carolina_LCCN2014630031.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Exterior. Federal Building and U.S. Courthouse, Asheville, North Carolina LCCN2014630032",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior._Federal_Building_and_U.S._Courthouse,_Asheville,_North_Carolina_LCCN2014630032.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Bas relief. Federal Building and U.S. Courthouse, Asheville, North Carolina LCCN2014630040",
+      "url": "https://commons.wikimedia.org/wiki/File:Bas_relief._Federal_Building_and_U.S._Courthouse,_Asheville,_North_Carolina_LCCN2014630040.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Architectural detail. Federal Building and U.S. Courthouse, Asheville, North Carolina LCCN2014630033",
+      "url": "https://commons.wikimedia.org/wiki/File:Architectural_detail._Federal_Building_and_U.S._Courthouse,_Asheville,_North_Carolina_LCCN2014630033.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Federal Building, Asheville, NC (39778035133)",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building,_Asheville,_NC_(39778035133).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Federal Building, Asheville, NC (39778035683)",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building,_Asheville,_NC_(39778035683).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Federal Building, Asheville, NC (46690367052)",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building,_Asheville,_NC_(46690367052).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Federal Building, Asheville, NC (46743356331)",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building,_Asheville,_NC_(46743356331).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Federal Building, Asheville, NC (46743356611)",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building,_Asheville,_NC_(46743356611).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Federal Building, Asheville, NC (46743377141)",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Building,_Asheville,_NC_(46743377141).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "US District Court Asheville",
+      "url": "https://commons.wikimedia.org/wiki/File:US_District_Court_Asheville.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "National Climatic Data Center - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Climatic_Data_Center_-_panoramio.jpg",
+      "author": "Will Thomas",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/avl-us-courthouse.glb",
+  "source": "generators/avl-us-courthouse.ts",
+  "detail": "models/avl-us-courthouse.detail.glb",
+  "detailZoom": 16
+}

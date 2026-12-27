@@ -1,0 +1,118 @@
+{
+  "id": "wismar-karstadt-stammhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "department-store",
+    "art-nouveau",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/wismar-karstadt-stammhaus.detail.glb",
+  "detailZoom": 16,
+  "description": "The department store built in 1907 to plans by Johannes Busch, beside the shop where Rudolph Karstadt founded his company in 1881: a steel frame behind sandstone piers and tall window bays, with a rounded corner over the entrance and a tiled mansard roof.",
+  "references": [
+    {
+      "title": "MKr14881 Karstadt-Stammhaus (Wismar)",
+      "url": "https://commons.wikimedia.org/wiki/File:MKr14881_Karstadt-Stammhaus_(Wismar).jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9269",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9269.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9230",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9230.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Karstadt 27",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Karstadt_27.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-LübscheStraße1-1-Bubo",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-LübscheStraße1-1-Bubo.jpg",
+      "author": "Bubo",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "WikiDACH Oktober2015 msu-1157",
+      "url": "https://commons.wikimedia.org/wiki/File:WikiDACH_Oktober2015_msu-1157.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar Karstadt",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Karstadt.jpg",
+      "author": "Schorle",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Karstadt-Stammhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Karstadt-Stammhaus.JPG",
+      "author": "Northside",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar 2010-Karstadt-Stammhaus- by-RaBoe-028",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_2010-Karstadt-Stammhaus-_by-RaBoe-028.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar Karstadt (01) 2006-09-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Karstadt_(01)_2006-09-28.JPG",
+      "author": "Norbert Kaiser",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Aerial image of Wismar (view from the south)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Wismar_(view_from_the_south).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Bare-earth model, 1 m (DGM)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-karstadt-stammhaus.glb",
+  "source": "generators/wismar-karstadt-stammhaus.ts"
+}

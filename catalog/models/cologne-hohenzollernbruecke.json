@@ -1,0 +1,126 @@
+{
+  "id": "cologne-hohenzollernbruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "historic",
+    "bridge",
+    "railway",
+    "footbridge",
+    "arch",
+    "truss"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-hohenzollernbruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q696762",
+  "references": [
+    {
+      "title": "Kurt-Rossa-Platz, Köln, mit Blick auf die Hohenzollernbrücke-2600.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kurt-Rossa-Platz,_Köln,_mit_Blick_auf_die_Hohenzollernbrücke-2600.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hohenzollernbrücke Köln, Südseite, Blick westwärts-2260.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohenzollernbrücke_Köln,_Südseite,_Blick_westwärts-2260.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Norbert-Burger-Platz, Köln-2582.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norbert-Burger-Platz,_Köln-2582.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hohenzollernbrücke Köln von oben - rechtes Rheinufer.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohenzollernbrücke_Köln_von_oben_-_rechtes_Rheinufer.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hohenzollernbrücke Köln, Rhein - Luftaufnahme-0122.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohenzollernbrücke_Köln,_Rhein_-_Luftaufnahme-0122.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Hohenzollernbrücke -- 2014 -- 1809.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Hohenzollernbrücke_--_2014_--_1809.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Hohenzollernbrücke -- 2014 -- 1890.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Hohenzollernbrücke_--_2014_--_1890.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "GER Köln, Konrad-Adenauer-Ufer, Aussicht 0001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:GER_Köln,_Konrad-Adenauer-Ufer,_Aussicht_0001.jpg",
+      "author": "-wuppertaler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Köln, Reiterstandbild -Wilhelm I.- -- 2014 -- 1868.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Reiterstandbild_-Wilhelm_I.-_--_2014_--_1868.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Reiterstandbild -Wilhelm II.- -- 2014 -- 1802.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Reiterstandbild_-Wilhelm_II.-_--_2014_--_1802.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hohenzollernbrücke. Kaiser Friedrich III. (nördliche linksrheinische Rampe).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohenzollernbrücke._Kaiser_Friedrich_III._(nördliche_linksrheinische_Rampe).jpg",
+      "author": "Old Pionear",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Friedrich Wilhelm IV. von Preußen - Statue an der Hohenzollernbrücke Köln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedrich_Wilhelm_IV._von_Preußen_-_Statue_an_der_Hohenzollernbrücke_Köln.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne Cathedral and Hohenzollern Bridge at blue hour.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Cathedral_and_Hohenzollern_Bridge_at_blue_hour.jpg",
+      "author": "Sandeepdattaraju",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hohenzollernbrücke mit Widerlagern und Reiterdenkmälern.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hohenzollernbrücke_mit_Widerlagern_und_Reiterdenkmälern.jpg",
+      "author": "EduardHert",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digitales Oberflächenmodell, Geländemodell und Orthophotos Nordrhein-Westfalen",
+      "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-hohenzollernbruecke.glb",
+  "source": "generators/cologne-hohenzollernbruecke.ts"
+}

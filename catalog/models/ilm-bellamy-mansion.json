@@ -1,0 +1,64 @@
+{
+  "id": "ilm-bellamy-mansion",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic-house",
+    "museum",
+    "antebellum",
+    "greek-revival",
+    "italianate"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bellamy Mansion, HABS NC,65-WILM,3-, measured drawings, sheets 1 to 11",
+      "url": "https://www.loc.gov/pictures/item/nc0053/",
+      "author": "J. Michael Kinlaw and Alva H. Ward III, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Front Exterior of the Bellamy Mansion.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_Exterior_of_the_Bellamy_Mansion.JPG",
+      "author": "Jcolucci1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bellamy Mansion in Wilmington, NC IMG 4280.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bellamy_Mansion_in_Wilmington,_NC_IMG_4280.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Bellamy Mansion Wilmington NC front 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bellamy_Mansion_Wilmington_NC_front_01.jpg",
+      "author": "Jameslwoodward",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "PhC_236_019",
+      "url": "https://www.flickr.com/photos/north-carolina-state-archives/54617675355/",
+      "author": "State Archives of North Carolina",
+      "license": "No known copyright restrictions"
+    }
+  ],
+  "file": "models/ilm-bellamy-mansion.glb",
+  "detail": "models/ilm-bellamy-mansion.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-bellamy-mansion.ts"
+}

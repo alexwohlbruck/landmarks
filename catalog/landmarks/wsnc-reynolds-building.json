@@ -1,0 +1,24 @@
+{
+  "id": "wsnc-reynolds-building",
+  "name": "Reynolds Building",
+  "model": "wsnc-reynolds-building",
+  "place": "winston-salem-area",
+  "lng": -80.24362,
+  "lat": 36.09886,
+  "bearing": 352.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7319632",
+  "replaces": [
+    "way/221848510",
+    "way/1195169400",
+    "way/1195169401",
+    "way/1195169402",
+    "way/1195169403",
+    "way/1195169404",
+    "way/1195169405",
+    "way/1195169406",
+    "way/1195169407",
+    "way/1195169408"
+  ]
+}

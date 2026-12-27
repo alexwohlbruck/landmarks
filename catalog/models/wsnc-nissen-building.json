@@ -1,0 +1,109 @@
+{
+  "id": "wsnc-nissen-building",
+  "file": "models/wsnc-nissen-building.glb",
+  "detail": "models/wsnc-nissen-building.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-nissen-building.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "historic",
+    "national-register"
+  ],
+  "description": "An eighteen-storey 1927 skyscraper by William L. Stoddart: two buff-brick towers round a deep court, with a balustraded limestone crown and floodlit top storeys.",
+  "references": [
+    {
+      "title": "NC OneMap statewide orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Nissen Building, National Register of Historic Places nomination (1983)",
+      "url": "https://files.nc.gov/ncdcr/nr/FY0784.pdf"
+    },
+    {
+      "title": "Nissen Building, Winston-Salem, 2025-02-28-4",
+      "url": "https://commons.wikimedia.org/wiki/File:Nissen_Building,_Winston-Salem,_2025-02-28-4.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building, Winston-Salem, 2025-02-28-AM",
+      "url": "https://commons.wikimedia.org/wiki/File:Nissen_Building,_Winston-Salem,_2025-02-28-AM.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building, Winston-Salem, 2025-02-28-AM-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Nissen_Building,_Winston-Salem,_2025-02-28-AM-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building, Winston-Salem, 2025-02-28-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Nissen_Building,_Winston-Salem,_2025-02-28-3.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building, Winston-Salem, 2025-03-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Nissen_Building,_Winston-Salem,_2025-03-02.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building, Winston-Salem, 2025-03-02-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Nissen_Building,_Winston-Salem,_2025-03-02-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building, Winston-Salem, 2025-03-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Nissen_Building,_Winston-Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Entrance to the Nissen Building, Winston-Salem, 2025-03-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Nissen_Building,_Winston-Salem,_2025-03-01.jpg",
+      "author": "Cbaile19",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building, 4th Street and Cherry Street, Winston-Salem, NC (49031225077)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49031225077/",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building, 4th Street and Cherry Street, Winston-Salem, NC (49031226092)",
+      "url": "https://www.flickr.com/photos/warrenlemay/49031226092/",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Nissen Building",
+      "url": "https://www.flickr.com/photos/pasa/30935792923/",
+      "author": "Paul Sableman",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ]
+}

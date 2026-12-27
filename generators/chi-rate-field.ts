@@ -49,10 +49,10 @@
  * - Ramp towers 20 to 24 m.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, dot, fill, mul, prism, quad, rayHit, sweepSection, unit, type Ray, type XY } from './chi-wrigley-field'
 
-const precast = new Part(), black = new Part(), seats = new Part(), roofg = new Part(), screen = new Part(), win = new Part()
+const precast = new Part(), black = new Part(), seats = new Part(), roofg = new Part(), screen = new Part(), win = new Part(), lamp = new Part()
 
 // OSM rings in this frame.
 const OUT: XY[] = [[-56.3,95.9],[-44.3,108.5],[-31.5,117.0],[-22.8,120.0],[-10.3,123.1],[-5.2,123.8],[1.6,123.2],[18.4,120.9],[30.7,116.4],[41.6,109.4],[53.3,98.3],[55.9,95.4],[58.8,92.2],[73.7,75.5],[84.9,61.4],[87.3,58.1],[89.7,54.8],[99.4,40.4],[108.9,24.4],[117.6,7.8],[121.1,-6.6],[121.0,-20.1],[117.1,-33.6],[113.3,-40.1],[110.6,-45.0],[113.1,-46.5],[112.4,-47.3],[110.0,-49.9],[106.7,-53.6],[86.8,-74.7],[84.8,-76.8],[74.0,-83.6],[71.8,-85.4],[61.1,-93.8],[58.6,-95.3],[52.0,-106.6],[44.3,-115.0],[30.5,-115.6],[15.1,-119.2],[9.5,-120],[5.5,-111.3],[-2.5,-111.3],[-13.6,-110.2],[-22.3,-108.6],[-34.2,-105.4],[-45.1,-101.2],[-55.9,-95.2],[-62.3,-90.8],[-66.8,-87.1],[-69.0,-85.4],[-69.7,-84.8],[-78.4,-77.0],[-81.0,-74.5],[-100.0,-55.8],[-107.2,-48.8],[-109.4,-45.2],[-114.2,-37.8],[-118.9,-24.0],[-119.7,-10.5],[-117.0,3.9],[-111.2,16.0],[-108.3,21.3],[-104.8,27.9],[-99.0,38.8],[-89.8,51.9],[-87.8,54.8],[-85.8,57.7],[-71.6,97.9],[-56.3,95.9]]
@@ -200,7 +200,7 @@ for (const [ring, h] of towers) {
 }
 
 // ---- Light frames ----------------------------------------------------------------
-/** A black lattice light bank on legs, its lamp face (pale) turned to `aim`. */
+/** A black lattice light bank on legs, its lamp face turned to `aim`. */
 function lights(base: XY, z0: number, zb: number, W: number, H: number, aim: XY) {
   const f = unit([aim[0] - base[0], aim[1] - base[1], 0])
   const s: V3 = [-f[1], f[0], 0]
@@ -210,7 +210,7 @@ function lights(base: XY, z0: number, zb: number, W: number, H: number, aim: XY)
   const c: V3 = [base[0], base[1], zb + H / 2]
   box(black, c, [s, fwd, up], [W / 2, 0.6, H / 2])
   const F = (a: number, b: number): V3 => add(add(add(c, mul(fwd, 0.65)), mul(s, a)), mul(up, b))
-  quad(precast, [F(-W / 2 + 0.6, -H / 2 + 0.6), F(W / 2 - 0.6, -H / 2 + 0.6), F(W / 2 - 0.6, H / 2 - 0.6), F(-W / 2 + 0.6, H / 2 - 0.6)], fwd)
+  quad(lamp, [F(-W / 2 + 0.6, -H / 2 + 0.6), F(W / 2 - 0.6, -H / 2 + 0.6), F(W / 2 - 0.6, H / 2 - 0.6), F(-W / 2 + 0.6, H / 2 - 0.6)], fwd)
   for (const e of [-1, 1]) box(black, [base[0] + s[0] * e * W * 0.3, base[1] + s[1] * e * W * 0.3, (z0 + zb + 0.5) / 2], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.4, 0.4, (zb + 0.5 - z0) / 2], true)
 }
 const HOME: XY = [0, 55]
@@ -271,6 +271,7 @@ const parts = [
   { part: roofg, material: PALETTE.roof },
   { part: screen, material: PALETTE.glass },
   { part: win, material: PALETTE.window },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 for (const { part, material } of parts) console.log(material.name.padEnd(14), part.triangles)

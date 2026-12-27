@@ -1,0 +1,52 @@
+{
+  "id": "avl-biltmore-industries",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "workshop",
+    "museum",
+    "arts-and-crafts",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Charlotte Yale Building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlotte_Yale_Building.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Entrance Homespun museum Biltmore Industries, Ashville NC.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_Homespun_museum_Biltmore_Industries,_Ashville_NC.JPG",
+      "author": "Jane023",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grovewood galleries Biltmore Industries, Asheville NC.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grovewood_galleries_Biltmore_Industries,_Asheville_NC.JPG",
+      "author": "Jane023",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/avl-biltmore-industries.glb",
+  "detail": "models/avl-biltmore-industries.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-biltmore-industries.ts"
+}

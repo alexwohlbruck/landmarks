@@ -1,0 +1,134 @@
+{
+  "id": "heidepark-big-loop",
+  "file": "models/heidepark-big-loop.glb",
+  "detail": "models/heidepark-big-loop.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/heidepark-big-loop.ts",
+  "collection": "landmarks",
+  "type": "coaster",
+  "tags": [
+    "theme-park",
+    "roller-coaster",
+    "steel-coaster"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Big Loop (April 2026)",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Loop_(April_2026).jpg",
+      "author": "Yasca95",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Big Loop April 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Loop_April_2026.jpg",
+      "author": "Yasca95",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "BigLoop",
+      "url": "https://commons.wikimedia.org/wiki/File:BigLoop.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "BigLoop Corkscrew",
+      "url": "https://commons.wikimedia.org/wiki/File:BigLoop_Corkscrew.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "BigLoopLooping",
+      "url": "https://commons.wikimedia.org/wiki/File:BigLoopLooping.JPG",
+      "author": "YanCoasterman",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Big Loop",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Loop.jpg",
+      "author": "YanCoasterman",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Big Loop 7",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Loop_7.jpg",
+      "author": "YanCoasterman",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "HePaBigLooploop",
+      "url": "https://commons.wikimedia.org/wiki/File:HePaBigLooploop.jpg",
+      "author": "Stefan Scheer",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Big Loop station",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Loop_station.JPG",
+      "author": "Christophe95",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Big Loop Ausschnitt, Heide-Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Loop_Ausschnitt%2C_Heide-Park.jpg",
+      "author": "Joydealer, Sven Hunzinger",
+      "license": "Public domain"
+    },
+    {
+      "title": "Big Loop und Scream im Hintergrund, Heide-Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Loop_und_Scream_im_Hintergrund%2C_Heide-Park.jpg",
+      "author": "Joydealer, Sven Hunzinger",
+      "license": "Public domain"
+    },
+    {
+      "title": "Blick auf Big Loop und Limit im Heide-Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_Big_Loop_und_Limit_im_Heide-Park.jpg",
+      "author": "Joydealer, Sven Hunzinger",
+      "license": "Public domain"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (38)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(38).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heidepark, Soltau - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Heidepark%2C_Soltau_-_panoramio.jpg",
+      "author": "frankenwagen",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Layout Big Loop",
+      "url": "https://commons.wikimedia.org/wiki/File:Layout_Big_Loop.svg",
+      "author": "Fritz Spitzkohl",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "DOP20 orthophoto, 2026-05-02",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

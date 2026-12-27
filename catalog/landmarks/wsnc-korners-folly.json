@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-korners-folly",
+  "name": "Körner's Folly",
+  "model": "wsnc-korners-folly",
+  "place": "winston-salem-area",
+  "lng": -80.0787949,
+  "lat": 36.1152265,
+  "bearing": -42.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/487838751"
+  ],
+  "wikidata": "Q18559391"
+}

@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -97,8 +109,52 @@
       "url": "https://pnoa.ign.es/",
       "author": "Instituto Geográfico Nacional / CNIG",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "PNOA máxima actualidad, ortofoto",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "Instituto Geográfico Nacional / CNIG",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Árbol de Navidad junto al Estadio Santiago Bernabéu.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%81rbol_de_Navidad_junto_al_Estadio_Santiago_Bernab%C3%A9u.jpg",
+      "author": "Badefa",
+      "license": "CC0"
+    },
+    {
+      "title": "Árbol de Navidad encendido junto al Estadio Santiago Bernabéu.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%81rbol_de_Navidad_encendido_junto_al_Estadio_Santiago_Bernab%C3%A9u.jpg",
+      "author": "Badefa",
+      "license": "CC0"
+    },
+    {
+      "title": "Bernabéu 2026.png",
+      "url": "https://commons.wikimedia.org/wiki/File:Bernab%C3%A9u_2026.png",
+      "author": "Arieleisenhammer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Estadio Santiago Bernabéu - Real Madrid-Real Sociedad.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_-_Real_Madrid-Real_Sociedad.jpg",
+      "author": "Badefa",
+      "license": "CC0"
+    },
+    {
+      "title": "2026 NFL Madrid Game 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_NFL_Madrid_Game_2.jpg",
+      "author": "Badefa",
+      "license": "CC0"
+    },
+    {
+      "title": "OpenStreetMap way/1446479375, way/1507411898, relation/21041481",
+      "url": "https://www.openstreetmap.org/way/1446479375",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/madrid-santiago-bernabeu.glb",
-  "source": "generators/madrid-santiago-bernabeu.ts"
+  "source": "generators/madrid-santiago-bernabeu.ts",
+  "detail": "models/madrid-santiago-bernabeu.detail.glb",
+  "detailZoom": 16
 }

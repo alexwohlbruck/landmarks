@@ -1,0 +1,24 @@
+{
+  "id": "bremen-st-martini",
+  "name": "St. Martini",
+  "model": "bremen-st-martini",
+  "place": "bremen",
+  "wikidata": "Q1262213",
+  "lng": 8.8042335,
+  "lat": 53.0749973,
+  "bearing": 50,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/163626811",
+    "way/27403440",
+    "way/224644840",
+    "way/224644841",
+    "way/224644842",
+    "way/224644843",
+    "way/224644845",
+    "way/224644855",
+    "way/224644856",
+    "way/224644857"
+  ]
+}

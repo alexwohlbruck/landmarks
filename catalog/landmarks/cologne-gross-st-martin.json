@@ -1,0 +1,30 @@
+{
+  "id": "cologne-gross-st-martin",
+  "name": "Groß St. Martin",
+  "model": "cologne-gross-st-martin",
+  "place": "cologne",
+  "lng": 6.96162,
+  "lat": 50.93858,
+  "bearing": 356.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q564520",
+  "replaces": [
+    "way/25270980",
+    "way/689378775",
+    "way/689378777",
+    "way/689378779",
+    "way/689378782",
+    "way/689378783",
+    "way/689378784",
+    "way/689378785",
+    "way/689378786",
+    "way/689378787",
+    "way/689378788",
+    "way/689378789",
+    "way/689467225",
+    "way/689467226",
+    "way/689467227",
+    "way/689467228"
+  ]
+}

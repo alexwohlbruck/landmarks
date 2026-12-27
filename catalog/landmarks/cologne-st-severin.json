@@ -1,0 +1,27 @@
+{
+  "id": "cologne-st-severin",
+  "name": "St. Severin",
+  "model": "cologne-st-severin",
+  "place": "cologne",
+  "lng": 6.9597585,
+  "lat": 50.9235322,
+  "bearing": 344.82,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/248656007",
+    "way/690334882",
+    "way/690334883",
+    "way/690334884",
+    "way/690334885",
+    "way/690334886",
+    "way/690334887",
+    "way/690334888",
+    "way/690334889",
+    "way/690334890",
+    "way/690334891",
+    "way/690334892",
+    "way/690334893"
+  ],
+  "wikidata": "Q457659"
+}

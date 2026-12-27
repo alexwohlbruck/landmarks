@@ -1,0 +1,101 @@
+{
+  "id": "neubrandenburg-stadtmauer-ost",
+  "file": "models/neubrandenburg-stadtmauer-ost.glb",
+  "detail": "models/neubrandenburg-stadtmauer-ost.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-stadtmauer-ost.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The eastern stretch of Neubrandenburg's medieval fieldstone town wall, with six half-timbered Wiekhäuser built into it between the Friedländer Tor and the Neues Tor.",
+  "tags": [
+    "historic",
+    "medieval",
+    "city-wall",
+    "half-timbered"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Neubrandenburg, Wiekhaus-5",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Wiekhaus-5.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wiekhäuser (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wiekh%C3%A4user_(1).jpg",
+      "author": "Thomas Kohler",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Wiekhäuser",
+      "url": "https://commons.wikimedia.org/wiki/File:Wiekh%C3%A4user.jpg",
+      "author": "Thomas Kohler",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1989-0804-004, Neubrandenburg, Stadtmauer, Wiekhäuser",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1989-0804-004,_Neubrandenburg,_Stadtmauer,_Wiekh%C3%A4user.jpg",
+      "author": "Ulrich Häßler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "19 Neubrandenburg 013",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_013.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NB-Wiekhaus-11-IV-2007-113",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Wiekhaus-11-IV-2007-113.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Neues-Tor-26-VIII-2007-46",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Neues-Tor-26-VIII-2007-46.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Neues Tor Neubrandenburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Tor_Neubrandenburg.jpg",
+      "author": "Jörg Fuhrmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NB-Friedlaender-Tor-11-IV-2007-037",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Friedlaender-Tor-11-IV-2007-037.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

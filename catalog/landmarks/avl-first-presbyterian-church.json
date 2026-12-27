@@ -1,0 +1,14 @@
+{
+  "id": "avl-first-presbyterian-church",
+  "name": "First Presbyterian Church",
+  "model": "avl-first-presbyterian-church",
+  "place": "asheville-area",
+  "lng": -82.5528022,
+  "lat": 35.5934609,
+  "bearing": 348.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/490448531"
+  ]
+}

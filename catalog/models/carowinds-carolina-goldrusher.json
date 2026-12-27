@@ -6,6 +6,8 @@
   "source": "generators/carowinds-carolina-goldrusher.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-carolina-goldrusher.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,151 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Ron Toomer",
+      "kind": "person",
+      "role": "designer of the roller coaster (Arrow, 1973)",
+      "url": "https://en.wikipedia.org/wiki/Ron_Toomer"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_SC_Northern_D24",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2016 to 2019)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer"
+    },
+    {
+      "title": "Carolina Goldrusher 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Goldrusher_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carolina Goldrusher entrance sign.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carolina_Goldrusher_entrance_sign.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Carowinds 041 (3145104660).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_041_(3145104660).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 010 (3144205065).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_010_(3144205065).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carolina Goldrusher at Carowinds (3731302211)",
+      "url": "https://www.flickr.com/photos/milst1/3731302211/",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Carolina Goldrusher at Carowinds (3731302653)",
+      "url": "https://www.flickr.com/photos/milst1/3731302653/",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Goldrusher at Carowinds (4187449908)",
+      "url": "https://www.flickr.com/photos/milst1/4187449908/",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Carowinds (53006854889)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006854889/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds (53006854769)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006854769/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds (53007069920)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007069920/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds (53006686441)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006686441/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds (53007070145)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007070145/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "opening": {
+    "outline": [
+      [
+        [
+          0.66,
+          49.51
+        ],
+        [
+          3.11,
+          46.6
+        ],
+        [
+          0.84,
+          44.66
+        ],
+        [
+          -1.87,
+          42.24
+        ],
+        [
+          -4.42,
+          45.06
+        ],
+        [
+          -1.66,
+          47.52
+        ]
+      ]
+    ],
+    "below": "models/carowinds-carolina-goldrusher.below.glb"
+  }
 }

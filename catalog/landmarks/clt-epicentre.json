@@ -1,6 +1,6 @@
 {
   "id": "clt-epicentre",
-  "name": "EpiCentre (Queen City Quarter)",
+  "name": "Queen City Quarter (EpiCentre)",
   "model": "clt-epicentre",
   "lng": -80.8420033,
   "lat": 35.2253475,
@@ -32,6 +32,7 @@
     "way/1500955903",
     "way/1500955904",
     "way/1500646950",
+    "way/1499786338",
     "way/1499786340",
     "way/1499786341",
     "way/1499786342",
