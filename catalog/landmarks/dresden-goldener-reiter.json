@@ -1,0 +1,15 @@
+{
+  "id": "dresden-goldener-reiter",
+  "name": "Goldener Reiter",
+  "model": "dresden-goldener-reiter",
+  "place": "dresden",
+  "wikidata": "Q558537",
+  "lng": 13.741308,
+  "lat": 51.0581119,
+  "bearing": 32.9,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/235261037"
+  ]
+}

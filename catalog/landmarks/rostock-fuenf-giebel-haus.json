@@ -1,0 +1,16 @@
+{
+  "id": "rostock-fuenf-giebel-haus",
+  "name": "Fünf-Giebel-Haus",
+  "model": "rostock-fuenf-giebel-haus",
+  "place": "rostock",
+  "lng": 12.133952,
+  "lat": 54.088567,
+  "bearing": 355.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q138510164",
+  "replaces": [
+    "way/34479561",
+    "way/34479525"
+  ]
+}

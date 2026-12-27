@@ -1,0 +1,184 @@
+{
+  "id": "copenhagen-christiansborg",
+  "file": "models/copenhagen-christiansborg.glb",
+  "detail": "models/copenhagen-christiansborg.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-christiansborg.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "parliament",
+    "government",
+    "historic",
+    "baroque-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Christiansborg Folketinget, Danish Parliament - Dji Mavic Pro 2 drone (50021309063).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Folketinget,_Danish_Parliament_-_Dji_Mavic_Pro_2_drone_(50021309063).jpg",
+      "author": "Kristoffer Trolle",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Christiansborg Palace (aerial view).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Palace_(aerial_view).jpg",
+      "author": "Bob Collowan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Christiansborg Slot Copenhagen 2014 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Slot_Copenhagen_2014_01.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Christiansborg Slot from west Copenhagen Denmark.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Slot_from_west_Copenhagen_Denmark.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "Christiansborg Palace 2017-08-16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Palace_2017-08-16.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Prins Jørgens Gård 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Prins_J%C3%B8rgens_G%C3%A5rd_02.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Prins Jørgens Gård 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Prins_J%C3%B8rgens_G%C3%A5rd_1.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Prins Jørgens Gård 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Prins_J%C3%B8rgens_G%C3%A5rd_03.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Prins Jørgens Gård set fra Højesteret.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Prins_J%C3%B8rgens_G%C3%A5rd_set_fra_H%C3%B8jesteret.JPG",
+      "author": "TorbenTT",
+      "license": "CC0"
+    },
+    {
+      "title": "Christiansborg Slot spire Copenhagen Denmark.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Slot_spire_Copenhagen_Denmark.jpg",
+      "author": "Jebulon",
+      "license": "CC0"
+    },
+    {
+      "title": "201121 Christiansborg tage 750A5474 (50641924447).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:201121_Christiansborg_tage_750A5474_(50641924447).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Christiansborg Ridebane fra Tårnet.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Ridebane_fra_T%C3%A5rnet.jpg",
+      "author": "Stig Nygaard from Copenhagen, Denmark",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rigsdagsgården 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rigsdagsg%C3%A5rden_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rigsdagsgården 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rigsdagsg%C3%A5rden_02.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rigsdagsgården 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rigsdagsg%C3%A5rden_03.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kopenhagen (DK), Christiansborg -- 2017 -- 1483.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Christiansborg_--_2017_--_1483.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ChrBorg-facade-nov-2012.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:ChrBorg-facade-nov-2012.JPG",
+      "author": "Heje",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Christiansborg Slot by night - Christiansborg Palace by night (april 2022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Slot_by_night_-_Christiansborg_Palace_by_night_(april_2022).jpg",
+      "author": "JakobSR",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Christiansborg Marmor bridge gate.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Marmor_bridge_gate.jpg",
+      "author": "Guillaume Baviere from Uppsala, Sweden",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Teatermuseet Christiansborg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatermuseet_Christiansborg.jpg",
+      "author": "Nico-dk",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Palais de Christiansborg vu du pont Prinsens Bro.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_de_Christiansborg_vu_du_pont_Prinsens_Bro.jpg",
+      "author": "Wikisquack",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Christiansborg set fra Nybrogade.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_set_fra_Nybrogade.jpeg",
+      "author": "Orf3us",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "City Circle Line being built - Gammel Strand.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Circle_Line_being_built_-_Gammel_Strand.jpg",
+      "author": "Dragør Luftfoto",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Christiansborg Slotskirke.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Slotskirke.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Christiansborg Palace (tower height)",
+      "url": "https://en.wikipedia.org/wiki/Christiansborg_Palace",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

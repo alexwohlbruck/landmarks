@@ -1,0 +1,112 @@
+{
+  "id": "stuttgart-schloss-solitude",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "rococo",
+    "castle",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The rococo pleasure palace of Duke Karl Eugen of Württemberg on a ridge west of Stuttgart, built in 1763-69: an oval domed hall between two low wings with bow-ended pavilions, on a high arcaded terrace with four sweeping stairs.",
+  "detail": "models/stuttgart-schloss-solitude.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schloss Solitude Südseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_S%C3%BCdseite.jpg",
+      "author": "Harke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schloss Solitude Mitteltrakt Südseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_Mitteltrakt_S%C3%BCdseite.jpg",
+      "author": "CatalpaSpirit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Solitude Stuttgart 44",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_Stuttgart_44.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schloss Solitude Stuttgart 39",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_Stuttgart_39.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schloss Solitude Stuttgart 48",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_Stuttgart_48.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schloss Solitude Stuttgart 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_Stuttgart_09.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schloss Solitude Nordseite 2012 (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_Nordseite_2012_(1).jpg",
+      "author": "Harke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schloss Solitude Nordseite 2012 (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_Nordseite_2012_(3).jpg",
+      "author": "Harke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "3 Schloss Solitude (Stuttgart) Innenhof von Osten",
+      "url": "https://commons.wikimedia.org/wiki/File:3_Schloss_Solitude_(Stuttgart)_Innenhof_von_Osten.jpg",
+      "author": "R.kaelcke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aerial image of Solitude Palace (view from the northeast)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Solitude_Palace_(view_from_the_northeast).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Solitude - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_-_panoramio_(1).jpg",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "20201122 Schloss Solitude in der Dämmerung",
+      "url": "https://commons.wikimedia.org/wiki/File:20201122_Schloss_Solitude_in_der_D%C3%A4mmerung.jpg",
+      "author": "Schrauber5",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    }
+  ],
+  "file": "models/stuttgart-schloss-solitude.glb",
+  "source": "generators/stuttgart-schloss-solitude.ts"
+}

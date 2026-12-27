@@ -1,0 +1,158 @@
+{
+  "id": "hamburg-hotel-atlantic",
+  "file": "models/hamburg-hotel-atlantic.glb",
+  "detail": "models/hamburg-hotel-atlantic.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-hotel-atlantic.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "historic",
+    "neo-baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hotel Atlantic Kempinski Hamburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Atlantic_Kempinski_Hamburg.jpg",
+      "author": "Petra Kohlstädt",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hamburg Hotel Atlantic 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Hotel_Atlantic_09.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Hotel Atlantic 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Hotel_Atlantic_10.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Hotel Atlantic 11",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Hotel_Atlantic_11.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Hotel Atlantic 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Hotel_Atlantic_12.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Atlantic.nnw",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Atlantic.nnw.jpg",
+      "author": "NordNordWest",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Hamburg Hotel Atlantic 10913zh",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Hotel_Atlantic_10913zh.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg Hotel Atlantic 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Hotel_Atlantic_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Hotel Atlantic 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Hotel_Atlantic_2.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Atlantic April 2016 - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Atlantic_April_2016_-_panoramio.jpg",
+      "author": "Sören Kusch",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hh-atlantic",
+      "url": "https://commons.wikimedia.org/wiki/File:Hh-atlantic.jpg",
+      "author": "Staro1",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Georg, Hamburg, Germany - panoramio (38)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Georg,_Hamburg,_Germany_-_panoramio_(38).jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Atlantic Hotel - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Atlantic_Hotel_-_panoramio.jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburg Holzdamm DS721nn",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Holzdamm_DS721nn.jpg",
+      "author": "AltSylt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Holzdamm DS723n",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Holzdamm_DS723n.jpg",
+      "author": "AltSylt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hotel Atlantic Hamburg Germany Detail IMG 9487",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Atlantic_Hamburg_Germany_Detail_IMG_9487.JPG",
+      "author": "Quarterquest",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg, view across the Außenalster to the hotel Atlantic",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_view_across_the_Au%C3%9Fenalster_to_the_hotel_Atlantic.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hotel Atlantik, Hamburg, bei Nacht - 1000095",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Atlantik,_Hamburg,_bei_Nacht_-_1000095.jpg",
+      "author": "Gunnar Ries",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "LoD2-DE Hamburg (measuredHeight)",
+      "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "OpenStreetMap relation 15096387",
+      "url": "https://www.openstreetmap.org/relation/15096387",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

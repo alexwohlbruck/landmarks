@@ -1,0 +1,189 @@
+{
+  "id": "dresden-albertinum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "neo-renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q699780",
+  "description": "Art museum on Brühl's Terrace in Dresden, a Renaissance Revival rebuilding of the old arsenal by Carl Adolf Canzler, 1884-1887, with a depot floor set over its courtyard in 2010.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Albertinum Dresden Eingangsseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Albertinum_Dresden_Eingangsseite.jpg",
+      "author": "Ricardalovesmonuments",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Albertinum 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Albertinum_2022.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dresden Germany Albertinum-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Germany_Albertinum-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden Germany Albertinum-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Germany_Albertinum-02.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DD-Albertinum-1",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Albertinum-1.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, das Albertinum, Südwestseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_das_Albertinum,_S%C3%BCdwestseite.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dresden, Salzgasse, Albertinum und Blick zur Kunstakademie",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Salzgasse,_Albertinum_und_Blick_zur_Kunstakademie.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Blick Frauenkirche Dresden 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_Frauenkirche_Dresden_06.jpg",
+      "author": "H.Helmlechner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick auf Dresden (50)",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_Dresden_(50).JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick auf Dresden (51)",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_Dresden_(51).JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick auf Dresden (52)",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_Dresden_(52).JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20121006010DR Dresden Albertinum + Kurländer Palais",
+      "url": "https://commons.wikimedia.org/wiki/File:20121006010DR_Dresden_Albertinum_+_Kurl%C3%A4nder_Palais.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20120827010DR Dresden Neumarktgebiet Salzgasse Albertinum",
+      "url": "https://commons.wikimedia.org/wiki/File:20120827010DR_Dresden_Neumarktgebiet_Salzgasse_Albertinum.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20060330080DR Dresden Albertinum + Delphinbrunnen",
+      "url": "https://commons.wikimedia.org/wiki/File:20060330080DR_Dresden_Albertinum_+_Delphinbrunnen.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20070401065DR Dresden Albertinum Brühlsche Terrasse",
+      "url": "https://commons.wikimedia.org/wiki/File:20070401065DR_Dresden_Albertinum_Br%C3%BChlsche_Terrasse.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden Albertinum Ostportal",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Albertinum_Ostportal.jpg",
+      "author": "Steffen Prößdorf",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Albertinum Dresden 2020-08-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Albertinum_Dresden_2020-08-01.jpg",
+      "author": "Nakonana",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Albertinum and Ludwig Richter Monument in Dresden 2020-08-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Albertinum_and_Ludwig_Richter_Monument_in_Dresden_2020-08-01.jpg",
+      "author": "Nakonana",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick Frauenkirche Richtung Coselpalais",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_Frauenkirche_Richtung_Coselpalais.jpg",
+      "author": "Andraszy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Альбертинум",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82%D0%B8%D0%BD%D1%83%D0%BC.jpg",
+      "author": "Vitold Muratov",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden, das Albertinum",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_das_Albertinum.jpg",
+      "author": "Dguendel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden Albertinum 007",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Albertinum_007.JPG",
+      "author": "JoJan",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dresden, Tzschirnerplatz 2, Albertinum, 17.6.2.40-060487",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Tzschirnerplatz_2,_Albertinum,_17.6.2.40-060487.jpg",
+      "author": "Albrecht Voß",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden (003) Albertinum (21791169884)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_(003)_Albertinum_(21791169884).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "OpenStreetMap way 23059208 and its building parts",
+      "url": "https://www.openstreetmap.org/way/23059208",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/dresden-albertinum.glb",
+  "detail": "models/dresden-albertinum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dresden-albertinum.ts"
+}

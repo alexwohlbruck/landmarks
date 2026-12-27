@@ -1,0 +1,119 @@
+{
+  "id": "stuttgart-haus-le-corbusier",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "modernist",
+    "unesco",
+    "historic",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A white double house of 1927 by Le Corbusier and Pierre Jeanneret in the Weissenhofsiedlung, raised on steel stilts, with strip windows and a covered roof garden; its southern half is the Weissenhofmuseum.",
+  "detail": "models/stuttgart-haus-le-corbusier.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Stuttgart Rathenaustrasse1-3 017 0792",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Rathenaustrasse1-3_017_0792.jpg",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Rathenaustrasse1-3 017 0837",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Rathenaustrasse1-3_017_0837.jpg",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Rathenaustrasse1-3 017 0852",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Rathenaustrasse1-3_017_0852.jpg",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Rathenaustrasse1-3 017 0901",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Rathenaustrasse1-3_017_0901.jpg",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Rathenaustrasse1-3 017 0949",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Rathenaustrasse1-3_017_0949.jpg",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20170820 Stuttgart - Rathenaustraße 1, 3 - quer",
+      "url": "https://commons.wikimedia.org/wiki/File:20170820_Stuttgart_-_Rathenaustra%C3%9Fe_1,_3_-_quer.jpg",
+      "author": "Zinnmann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Weissenhof Corbusier 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_Corbusier_05.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Weissenhof Corbusier 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_Corbusier_06.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Weissenhof Roof",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_Roof.jpg",
+      "author": "Runner1928",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Weissenhof Roof Planters",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_Roof_Planters.jpg",
+      "author": "Runner1928",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Weißenhofsiedlung 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fenhofsiedlung_10.jpg",
+      "author": "BohunkaNika",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart - Weißenhofsiedlung Weissenhofmuseum im Haus Le Corbusier (8)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Wei%C3%9Fenhofsiedlung_Weissenhofmuseum_im_Haus_Le_Corbusier_(8).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Weißenhofsiedlung Weissenhofmuseum im Haus Le Corbusier (9)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Wei%C3%9Fenhofsiedlung_Weissenhofmuseum_im_Haus_Le_Corbusier_(9).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/stuttgart-haus-le-corbusier.glb",
+  "source": "generators/stuttgart-haus-le-corbusier.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wismar-alter-wasserturm",
+  "name": "Alter Wasserturm",
+  "model": "wismar-alter-wasserturm",
+  "place": "wismar",
+  "lng": 11.47054,
+  "lat": 53.89447,
+  "bearing": 4,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q438221",
+  "replaces": [
+    "way/130632644"
+  ]
+}

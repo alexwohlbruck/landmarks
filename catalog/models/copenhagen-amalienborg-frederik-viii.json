@@ -1,0 +1,88 @@
+{
+  "id": "copenhagen-amalienborg-frederik-viii",
+  "file": "models/copenhagen-amalienborg-frederik-viii.glb",
+  "detail": "models/copenhagen-amalienborg-frederik-viii.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-amalienborg-frederik-viii.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "royal",
+    "historic",
+    "rococo",
+    "18th-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "MJK 52293 Frederik VIII's Palæ (Amalienborg).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MJK_52293_Frederik_VIII%27s_Pal%C3%A6_(Amalienborg).jpg",
+      "author": "Martin Kraft",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amalienborg Palace (8132069805).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_(8132069805).jpg",
+      "author": "xlibber",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen 0946.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_0946.JPG",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Amalienborg Palace 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_4.jpg",
+      "author": "European Commission / Joshua Andrew Gross",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amalienborg Palace (cropped).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_(cropped).jpg",
+      "author": "European Commission / Joshua Andrew Gross",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amalienborg Palace 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_6.jpg",
+      "author": "European Commission / Joshua Andrew Gross",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amalienborg Palace - aerial view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_-_aerial_view.jpg",
+      "author": "Rob Deutscher from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amalienborg, Copenhagen (1) (14259535928).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg,_Copenhagen_(1)_(14259535928).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amalienborg (history and names of the four palaces)",
+      "url": "https://en.wikipedia.org/wiki/Amalienborg",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

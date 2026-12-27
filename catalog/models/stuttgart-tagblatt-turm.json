@@ -1,0 +1,124 @@
+{
+  "id": "stuttgart-tagblatt-turm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tower",
+    "office",
+    "modernist",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "An 18-storey reinforced-concrete newspaper tower of 1924-28 by Ernst Otto Osswald, 61 m high, with corner window bands, stepped roofs and west balconies, and the two street wings built with it.",
+  "detail": "models/stuttgart-tagblatt-turm.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "20190225 Stuttgart, Tagblattturm",
+      "url": "https://commons.wikimedia.org/wiki/File:20190225_Stuttgart,_Tagblattturm.jpg",
+      "author": "Zinnmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20170509 Stuttgart - Eberhardstraße 61, 61 A, Torstraße 27",
+      "url": "https://commons.wikimedia.org/wiki/File:20170509_Stuttgart_-_Eberhardstra%C3%9Fe_61,_61_A,_Torstra%C3%9Fe_27.jpg",
+      "author": "Zinnmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tagblatt-Turm Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Tagblatt-Turm_Stuttgart.JPG",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart - Tagblatt-Turm (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Tagblatt-Turm_(1).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Tagblatt-Turm (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Tagblatt-Turm_(4).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Stuttgart - Tagblatt-Turm (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_Tagblatt-Turm_(5).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tagblattturm in Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Tagblattturm_in_Stuttgart.jpg",
+      "author": "Der hawo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tagblatt-Turm in Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Tagblatt-Turm_in_Stuttgart.jpg",
+      "author": "BohunkaNika",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tagblatt-Turm mit Mond",
+      "url": "https://commons.wikimedia.org/wiki/File:Tagblatt-Turm_mit_Mond.jpg",
+      "author": "BohunkaNika",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tagblatt-Turm bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Tagblatt-Turm_bei_Nacht.jpg",
+      "author": "BohunkaNika",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landappbw 96114 1821 Geschäftshaus Tagblatt-Turm Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_96114_1821_Gesch%C3%A4ftshaus_Tagblatt-Turm_Stuttgart.jpg",
+      "author": "Martin Hahn",
+      "license": "CC0"
+    },
+    {
+      "title": "Tagblatt",
+      "url": "https://commons.wikimedia.org/wiki/File:Tagblatt.jpg",
+      "author": "Roykoch",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart City from TV Tower",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_City_from_TV_Tower.JPG",
+      "author": "Zonk43",
+      "license": "Public domain"
+    },
+    {
+      "title": "Tagblatt-Turm Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Tagblatt-Turm_Stuttgart.tif",
+      "author": "Walt.cleanhard",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/stuttgart-tagblatt-turm.glb",
+  "source": "generators/stuttgart-tagblatt-turm.ts"
+}

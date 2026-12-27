@@ -1,0 +1,184 @@
+{
+  "id": "bremen-stadtwaage",
+  "file": "models/bremen-stadtwaage.glb",
+  "source": "generators/bremen-stadtwaage.ts",
+  "detail": "models/bremen-stadtwaage.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "renaissance",
+    "brick",
+    "sandstone",
+    "gable"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Former municipal weigh house in the old town of Bremen, built from 1587 in the Weser Renaissance style, a brick building with sandstone bands and a stepped street gable carrying scrolls and obelisks.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremen, die Stadtwaage.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_die_Stadtwaage.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremen, Stadtwaage.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Stadtwaage.JPG",
+      "author": "Monika Hoerath",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "BremenStadtwaage 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BremenStadtwaage_01.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "BremenStadtwaage 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BremenStadtwaage_02.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "BremenStadtwaage Bremer Staatswappen (1615).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BremenStadtwaage_Bremer_Staatswappen_(1615).jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "BremenStadtwaage.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BremenStadtwaage.jpg",
+      "author": "Xocolatl",
+      "license": "Public domain"
+    },
+    {
+      "title": "BremenStadtwaageDetails.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BremenStadtwaageDetails.jpg",
+      "author": "Xocolatl",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_01.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_02.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_03.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 07.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_07.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 08.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_08.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 12.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_12.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 18.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_18.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 19.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_19.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 20.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_20.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 22.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_22.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 24.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_24.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 25.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_25.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 28.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_28.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage Bremen 34.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_Bremen_34.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage in Bremen 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_in_Bremen_01.jpg",
+      "author": "Anastasiya Lvova",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kulturhaus Stadtwaage in Bremen 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Stadtwaage_in_Bremen_02.jpg",
+      "author": "Anastasiya Lvova",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

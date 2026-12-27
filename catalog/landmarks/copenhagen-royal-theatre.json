@@ -1,0 +1,17 @@
+{
+  "id": "copenhagen-royal-theatre",
+  "name": "Royal Danish Theatre",
+  "model": "copenhagen-royal-theatre",
+  "place": "copenhagen",
+  "lng": 12.5864156,
+  "lat": 55.6790337,
+  "bearing": 342.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q607681",
+  "replaces": [
+    "way/25466133",
+    "way/44438207",
+    "way/44438209"
+  ]
+}

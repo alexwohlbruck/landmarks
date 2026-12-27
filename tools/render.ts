@@ -8,6 +8,7 @@
  * many models for a pull request).
  */
 import { inflateSync } from 'node:zlib'
+import { glassColor, isGlazing } from '../src/glass-reflection'
 import { metalColor, metalOf } from '../src/metal-sky'
 
 export type Bitmap = { w: number; h: number; data: Uint8Array }
@@ -174,7 +175,7 @@ export function render(scene: Scene, w: number, h: number, az: number, el: numbe
   for (const [prim, pass] of passes) {
     // The map draws lamps only at night.
     if (!night && (prim.mat.name ?? '').startsWith('lamp')) continue
-    const alpha = opacity(prim), metal = metalOf(prim.mat)
+    const alpha = opacity(prim), metal = metalOf(prim.mat), glazed = !night && !metal && isGlazing(prim.mat.name)
     const { p, n, uv, ix, mat, flood } = prim, glow = night ? glows(mat.name ?? '') : null, neon = night && (mat.name ?? '').startsWith('neon'), pbr = mat.pbrMetallicRoughness, tex = pbr.baseColorTexture ? textures[gltf.textures[pbr.baseColorTexture.index].source] : null
     const pos: number[][] = [], normal: number[][] = []
     for (let i = 0; i < p.length / 3; i++) {
@@ -232,7 +233,9 @@ export function render(scene: Scene, w: number, h: number, az: number, el: numbe
         const mirror = metal ? metalColor(color, pbr.roughnessFactor ?? 1, [smooth[0], smooth[2], -smooth[1]], [camera[0], camera[2], -camera[1]], night) : null
         const shine = (v: number, j: number) => mirror ? v + (mirror[j] - v) * metal : v
         if (!night) {
-          for (let j = 0; j < 3; j++) buffer[at * 3 + j] += (shine(Math.min(1, color[j] * Math.pow(light, 2.2) + spec), j) - buffer[at * 3 + j]) * opacity
+          const shaded = color.map((c: number, j: number) => shine(Math.min(1, c * Math.pow(light, 2.2) + (glazed ? 0 : spec)), j))
+          const seen = glazed ? glassColor(shaded, [0, 1, 2].map((k) => wa * p[ids[0] * 3 + k] + wb * p[ids[1] * 3 + k] + wc * p[ids[2] * 3 + k]), [smooth[0], smooth[2], -smooth[1]], [camera[0], camera[2], -camera[1]]) : shaded
+          for (let j = 0; j < 3; j++) buffer[at * 3 + j] += (seen[j] - buffer[at * 3 + j]) * opacity
           continue
         }
         const f = flood ? (wa * flood[ids[0]] + wb * flood[ids[1]] + wc * flood[ids[2]]) * NIGHT.floodStrength : 0
