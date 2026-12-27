@@ -36,7 +36,14 @@
  * elsewhere, every second ledger and one diagonal to a panel for the real X.
  * ESTIMATED: the track inside the station (931 m on); the few metres under
  * other track; the legs of the canopies; which way the storage track's posts stand.
- * Left out: trains, fences, lockers, lighting poles, the diner.
+ * Left out: fences, lockers, lighting poles, the diner.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's trains, seven cars of two
+ * rows of two by the Philadelphia Toboggan Company, runs the measured track in a loop of
+ * about 2 min, empty, at the speed the energy check gives; lift, station and brakes are
+ * paced by estimate. Frame 0 has it standing in the station, inside the building. Blue panels, tall
+ * black seats and red cushions are from photos 08 and 10; the sides of the cars from
+ * photo 20, the same train at Kings Dominion.
  *
  * SIGN (beyond STYLE.md "Famous signs", as the coaster rework asks): HURLER
  * across a globe on a steel tower is traced from photo 17, its identical twin at
@@ -56,10 +63,13 @@
  *   16 "The Hurler 0494 (7470306548).jpg", mliu92, 2012, CC BY-SA 2.0
  *   17 "The Hurler entrance sign with its globe logo at Kings Dominion, July 2001 - ThrillZing.jpg", ThrillZing, CC BY 4.0
  *   18 "The Scaffold Steps 0497 (7470303836).jpg", mliu92, 2012, CC BY-SA 2.0
+ *   20 "The Hurler from Kings Dominion.jpg", Kaitlyn Fisk Photography Offical, 2014, CC BY 2.0
  *   19 "Twilight Juke Box 0659 (7470254046).jpg", mliu92, 2012, CC BY-SA 2.0
  */
 import { ORIGIN, cutout, measured, report, toPark } from './carowinds-fury-325'
+import { shell } from './carowinds-vortex'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { add, clearOf, dot, mul, openWalls, poly, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
@@ -471,17 +481,46 @@ const MATS = {
   blue: finish('hurler-blue', 0x3f97cf), teal: finish('hurler-teal', 0x62b7b1), red: finish('hurler-red', 0xbf3a3c), yellow: finish('hurler-yellow', 0xdcb23a), dark: finish('hurler-dark', 0x34343c), lamp: finish('lamp', 0xe9e4da),
 }
 type Key = keyof typeof MATS
+/** Metres from one car to the next. */
+const PITCH = 2.3
+/**
+ * The train: seven PTC cars of two rows of two on a black chassis; each row has blue
+ * side panels, a blue bulkhead before it, red cushions and two tall black seats, and the first car a
+ * flat blue front. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const make = (nose: boolean): CarParts => {
+    const blue = new Part(), dark = new Part(), red = new Part()
+    slab(dark, [0, 0, 0.31], [1.06, 0, 0], [0, 0.56, 0], [0, 0, 0.09])
+    for (const s of [1, -1]) for (const x of [0.72, -0.72]) slab(dark, [x, s * 0.53, 0.13], [0.17, 0, 0], [0, 0.07, 0], [0, 0, 0.13], 'dD')
+    for (const x of [0.46, -0.56]) {
+      for (const s of [1, -1]) {
+        poly(blue, [[x - 0.42, s * 0.62, 0.36], [x + 0.14, s * 0.62, 0.36], [x + 0.1, s * 0.62, 0.86], [x - 0.02, s * 0.62, 0.95], [x - 0.46, s * 0.62, 0.95]], [0, s, 0], true)
+        slab(dark, [x - 0.4, s * 0.29, 1.02], [0.07, 0, 0], [0, 0.25, 0], [-0.08, 0, 0.42], 'd')
+      }
+      slab(red, [x - 0.1, 0, 0.64], [0.24, 0, 0.02], [0, 0.55, 0], [0, 0, 0.06], 'dbB')
+      slab(blue, [x + 0.48, 0, 0.62], [0.035, 0, 0], [0, 0.6, 0], [-0.02, 0, 0.26], 'd')
+    }
+    if (nose) { shell(blue, [[0.98, 0.34], [1.24, 0.34], [1.16, 0.94], [0.94, 0.94]], 0.63); slab(dark, [1.12, 0, 0.3], [0.17, 0, 0], [0, 0.66, 0], [0, 0, 0.05]) }
+    return [{ part: blue, material: MATS.blue }, { part: dark, material: MATS.dark }, { part: red, material: MATS.red }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 7 }, (_, i) => (i ? rest : first))
+}
+
 if (import.meta.main) {
   report(F, 100, BRAKES, [0.012, 0.0004])
   const top = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a))
   console.log(`crest ${(top.p[2] + DATUM).toFixed(1)} NAVD88, ${(top.p[2] - G0).toFixed(1)} m over the ground; origin ${ORIGIN.join(', ')}`)
   for (const fine of [false, true]) {
+    const run = fine ? train(F, trainCars(), { start: F[944].s, lift: F[LIFT[0]].s, crest: top.s, brake: F[BRAKES].s, creep: 3, chain: 2.6, losses: [0.012, 0.0004], dwell: 10 }, { pitch: PITCH, base: 1.44, off: 0.05, twist: 1.5 }) : undefined
     const keys = Object.keys(MATS) as Key[], P = Object.fromEntries(keys.map((k) => [k, new Part()])) as Parts
     track(P, fine); timber(P, fine); station(P, fine); sign(P, fine); lamps(P, fine)
     for (const k of keys) for (let i = 1; i < P[k].pos.length; i += 3) P[k].pos[i] = Math.max(0, P[k].pos[i])
     const parts = keys.filter((k) => P[k].triangles).map((k) => ({ part: P[k], material: MATS[k] }))
     const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
-    const glb = writeGlb('Hurler', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 27.4, trackLength: 960 })
+    const glb = writeGlb('Hurler', parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 27.4, trackLength: 960 }, run)
+    if (run) console.log(run.report)
     console.log(`${fine ? 'detail' : 'low'}: ${triangles} triangles, ${glb.length} bytes; ${parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')}`)
     await Bun.write(new URL(`../models/carowinds-hurler${fine ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
   }
