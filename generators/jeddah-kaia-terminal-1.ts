@@ -93,6 +93,10 @@
  *   centre is read from Sentinel-2 only. OSM maps no jet bridges on the
  *   central pier's east face, though aircraft stand there; none are drawn
  *   there. Mapillary could not be searched (no access token here).
+ * Terrain: the map's terrain here is coarse z12 data with 2-10 m of bumps
+ *   over what is a flat apron, so two jet bridges (at the east pier's tip
+ *   and on the north-east arm near the satellite) sit up to 2.4 m into it.
+ *   They are left at their real height over the apron.
  */
 import { Part, type V3, type MaterialSpec } from './mesh'
 import { finish, windowVariant } from './palette'
@@ -322,11 +326,24 @@ function hallPolar(p: XY): { rho: number; th: number } {
   return { rho: Math.hypot(x, y), th: Math.atan2(y, x) }
 }
 
+/**
+ * Close a swept roof's centre with a small fan lit straight up. A ring of
+ * radius 0 would leave the centre vertex with no normal (the map drew it as
+ * a dark hole in the roof), so the surfaces start at a ring a metre or less
+ * across and this closes it.
+ */
+function capCentre(part: Part, centre: V3, ring: (th: number) => V3, nth: number) {
+  const up: V3 = [0, 0, 1]
+  for (let i = 0; i < nth; i++) part.tri(centre, ring((2 * Math.PI * i) / nth), ring((2 * Math.PI * (i + 1)) / nth), undefined, undefined, undefined, [up, up, up])
+}
+const EYE = 0.004 // the innermost ring, as a fraction of the radius
+
 function hallGeom(P: Parts, nth: number, rhos: number[]) {
-  const R = [...rhos, 1, -1] // -1: the overhang's edge, hallOh(th)
+  const R = [...rhos.map((r) => Math.max(EYE, r)), 1, -1] // -1: the overhang's edge, hallOh(th)
   const rr = (k: number, th: number) => (R[k] < 0 ? hallOh(th) : R[k])
   const F = (u: number, v: number): V3 => { const th = 2 * Math.PI * u, rho = rr(Math.round(v * (R.length - 1)), th); const p = hallXY(rho, th); return [p[0], p[1], hallZ(rho, th)] }
   surface(P.roof, F, nth, R.length - 1)
+  capCentre(P.roof, [HALL.c[0], HALL.c[1], hallZ(0, 0)], (th) => { const p = hallXY(R[0], th); return [p[0], p[1], hallZ(R[0], th)] }, nth)
   const FDH = HALL.fd
   for (let i = 0; i < nth; i++) {
     const t0 = (2 * Math.PI * i) / nth, t1 = (2 * Math.PI * (i + 1)) / nth
@@ -344,10 +361,12 @@ function hallGeom(P: Parts, nth: number, rhos: number[]) {
 // (Sentinel-2 shows the crests converging on a raised centre).
 
 const HUB = { c: [-160, 462] as XY, r: 62, z0: 15, z1: 29 }
-const hubZ = (p: XY) => { const q = len2(p, HUB.c) / HUB.r; return q > 1 ? null : HUB.z0 + (HUB.z1 - HUB.z0) * (1 - q * q) }
+const hubZ = (p: XY, clamp = false) => { let q = len2(p, HUB.c) / HUB.r; if (q > 1 + 1e-6 && !clamp) return null; q = Math.min(1, q); return HUB.z0 + (HUB.z1 - HUB.z0) * (1 - q * q) }
 function hubGeom(P: Parts, nth: number) {
-  const R = [0, 0.4, 0.7, 1]
-  surface(P.roof, (u, v) => { const th = 2 * Math.PI * u, q = R[Math.round(v * 3)], p: XY = [HUB.c[0] + HUB.r * q * Math.cos(th), HUB.c[1] + HUB.r * q * Math.sin(th)]; return [p[0], p[1], hubZ(p)!] }, nth, 3)
+  const R = [EYE, 0.4, 0.7, 1]
+  const at = (q: number, th: number): V3 => { const p: XY = [HUB.c[0] + HUB.r * q * Math.cos(th), HUB.c[1] + HUB.r * q * Math.sin(th)]; return [p[0], p[1], hubZ(p, true)!] }
+  surface(P.roof, (u, v) => at(R[Math.round(v * 3)], 2 * Math.PI * u), nth, 3)
+  capCentre(P.roof, [HUB.c[0], HUB.c[1], HUB.z1], (th) => at(R[0], th), nth)
 }
 
 // ---------------------------------------------------------------------------
