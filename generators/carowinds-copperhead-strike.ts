@@ -53,12 +53,23 @@
  * Sign: lettered in its real letterforms, although STYLE.md keeps lettering for
  * famous signs: this rework letters each ride's own name sign. No open photo
  * shows the ride at night, so nothing is lit.
- * Left out: trains, fences, planting, crates and old cars in the queue.
+ * Left out: fences, planting, crates and old cars in the queue.
+ *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's trains,
+ * four cars of two rows of two behind the bonnet of an old Ford, runs the
+ * measured track, empty. The two launches reach 43 and 50 mph and the track's
+ * heights give the rest (published 42 and 50: the speed is reckoned at the rails,
+ * which stand higher than the riders at the loop's top); the slow start, the station and the brakes
+ * are paced by estimate. Frame 0 has it standing in the station. Its form is
+ * from "Copperhead Strike 2.jpg" (its front), "4.jpg", "5.jpg" and "6.jpg", Jeremy
+ * Thompson, CC BY 2.0, June 2023, and "A Copperhead Strike train full of riders
+ * leaving the barn station toward the launch", ThrillZing, October 2024, CC BY 4.0.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { finish, type Swatch } from './palette'
 import type { Pt } from './lettering'
 import type { TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import { add, catwalk, clearOf, dot, mul, openWalls, poly, reach, slab, tube, unit, walls, type P2 } from './heidepark-krake'
 import { cutout, toPark } from './carowinds-fury-325'
 
@@ -440,6 +451,45 @@ function sign(P: Parts, fine: boolean) {
   if (fine) { pipe([q(-1.7, base - 0.7, 0.5), q(-1.55, base + 1.65, 0.6), q(-1.2, base + 2.1, 0.35), q(-0.8, base + 2.25, 0.1)]); pipe([q(-1.2, base - 0.7, 0.7), q(-1.05, base + 1.7, 0.65), q(-0.75, base + 2.1, 0.3)]); pipe([q(-0.95, base + 2.2, 0.14), q(0.1, base + 1.98, 0.3), q(1.2, base + 2.2, 0.14)], 0.15); pipe([q(-0.9, 1.35, -0.1), q(-0.4, 1.85, -0.05), q(0.3, 2, -0.1)], 0.11) }
 }
 
+/**
+ * The train: four black cars, each with a cowl and windscreen before two rows of
+ * two tan seats with red lap bars; the first has the bonnet, wings, grille and
+ * headlamps of a 1930s Ford. x forward, y left, z up from the rails.
+ */
+function trainCars(): CarParts[] {
+  const black = finish('copperhead-black', 0x4a4f57), tan = finish('copperhead-tan', 0xc09a68), red = finish('copperhead-red', 0xc04a40), pale = MATS[3][1]
+  const make = (nose: boolean): CarParts => {
+    const B = new Part(), T = new Part(), R = new Part(), W = new Part()
+    slab(B, [0, 0, 0.4], [1.22, 0, 0], [0, 0.74, 0], [0, 0, 0.14])
+    slab(B, [1.06, 0, 0.86], [0.16, 0, 0], [0, 0.76, 0], [-0.07, 0, 0.34], 'd')
+    slab(W, [1.19, 0, 1.02], [0.02, 0, 0], [0, 0.62, 0], [-0.03, 0, 0.13], 'abBdD')
+    for (const s of [1, -1]) {
+      slab(W, [-1.0, s * 0.86, 0.02], [0.4, 0, 0], [0, 0.09, 0], [0, 0, 0.22], s > 0 ? 'b' : 'B')
+      for (const x of [0.48, -0.62]) {
+        slab(T, [x, s * 0.38, 0.82], [0.25, 0, 0.05], [0, 0.25, 0], [0, 0, 0.12], 'dA')
+        slab(T, [x - 0.33, s * 0.38, 1.3], [0.05, 0, 0.01], [0, 0.25, 0], [-0.11, 0, 0.42], 'ad')
+        slab(B, [x - 0.44, s * 0.38, 1.14], [0.06, 0, 0.01], [0, 0.23, 0], [-0.07, 0, 0.3], 'A')
+        slab(R, [x + 0.12, s * 0.38, 1.04], [0.17, 0, 0], [0, 0.2, 0], [0, 0, 0.05], 'd')
+      }
+    }
+    if (nose) {
+      // Bonnet, narrowing to the grille, between two wings with a lamp each.
+      const y = 0.4, q = (x: number, w: number, z: number, s: number): V3 => [x, s * w, z]
+      for (const s of [1, -1]) poly(B, [q(1.2, 0.6, 0.6, s), q(2, 0.24, 0.6, s), q(2, 0.2, 0.98, s), q(1.2, 0.5, 1.12, s)], [0.4, s, 0.1])
+      poly(B, [q(1.2, 0.5, 1.12, 1), q(2, 0.2, 0.98, 1), q(2, 0.2, 0.98, -1), q(1.2, 0.5, 1.12, -1)], [0.15, 0, 1])
+      poly(W, [[2.01, 0.3, 0.94], [2.01, -0.3, 0.94], [2.05, -0.1, 0.5], [2.05, 0.1, 0.5]], [1, 0, 0])
+      for (const s of [1, -1]) {
+        slab(B, [1.62, s * (y + 0.16), 0.6], [0.34, 0, 0], [0, 0.2, 0], [-0.06, 0, 0.2])
+        slab(W, [1.95, s * (y + 0.16), 0.68], [0.03, 0, 0], [0, 0.09, 0], [0, 0, 0.09], 'a')
+      }
+      slab(B, [1.6, 0, 0.45], [0.36, 0, 0], [0, 0.4, 0], [0, 0, 0.12], 'aD')
+    }
+    return [{ part: B, material: black }, { part: T, material: tan }, { part: R, material: red }, { part: W, material: pale }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 4 }, (_, i) => (i ? rest : first))
+}
+
 if (import.meta.main) {
   const F = frames(), N = F.length, span = (a: number, b: number) => { const n = (((at(b) - at(a)) % N) + N) % N; return Array.from({ length: n + 1 }, (_, i) => F[(at(a) + i) % N]) }
   { // Length, smoothness, and the speed the measured heights leave the riders after each launch.
@@ -460,7 +510,9 @@ if (import.meta.main) {
   }
   for (const fine of [false, true]) {
     const P = build(fine), out = new URL(`../models/carowinds-copperhead-strike${fine ? '.detail' : ''}.glb`, import.meta.url).pathname
-    const glb = writeGlb('Copperhead Strike', MATS.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 25, trackLength: 992 })
+    const go = F[at(107)].s, run = fine ? train(F, trainCars(), { start: 16.5, lift: go, crest: go, brake: F[at(984)].s, creep: 3.5, chain: 3.5, losses: [0.008, 0.0004], dwell: 10, drives: [{ from: go, to: F[at(134)].s, speed: 43 * 0.44704 }, { from: F[at(397)].s, to: F[at(449)].s, speed: 50 * 0.44704 }] }, { pitch: 2.6, base: 1.8, off: 0.05, twist: 1.5 }) : undefined
+    if (run) console.log(run.report)
+    const glb = writeGlb('Copperhead Strike', MATS.map(([k, material]) => ({ part: P[k], material })), { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 25, trackLength: 992 }, run)
     await Bun.write(out, glb)
     console.log(`${fine ? 'detail' : 'low'}: ${MATS.reduce((s, [k]) => s + P[k].triangles, 0)} triangles, ${glb.length} bytes; ${MATS.map(([k, m]) => `${m.name} ${P[k].triangles}`).join(', ')}`)
   }
