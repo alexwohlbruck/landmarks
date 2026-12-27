@@ -53,12 +53,20 @@
  * lamps here and light warm white, in the detail model only. The frame is softly floodlit from heads
  * along West 10th Street (2015 night photo).
  *
+ * The close-up model moves (STYLE.md, "Animation"): one of the ride's three
+ * trains, three cars of four benches for two, runs the measured track, empty. Its
+ * speed is the energy check's; lift, station and brakes are paced by estimate.
+ * Frame 0 has it standing in the station. Its form and colours are from photo 71
+ * (the red train of today on the first drop), its side from photo 38.
+ *
  * Photos (Wikimedia Commons; the numbers are this work's own):
  *   28  "Cyclone Roller Coaster.jpg", Uri Baruchin, 2005, CC BY 2.0
  *   34  "Coney Island (3547651076).jpg", dave_7, 2009, CC BY 2.0
+ *   38  "Coney Island Cyclone in 1986 (1).jpg", Mark Landon, 1986, CC BY 4.0
  *   48  "Cyclone Roller Coaster (Coney Island, New York) 001.jpg", Leonard J. DeFrancisci, 2013, CC BY-SA 3.0
  *   52  "Coney Island Cyclone Roller Coaster.jpg", Derick.k.chan, 2018, CC BY-SA 4.0
  *   61, 69 "Coney Island Brooklyn Jul 2019 89.jpg", "... 100.jpg", Epicgenius, 2019, CC BY-SA 4.0
+ *   71  "NYC 6-25 (7445544776).jpg", KimonBerlin, 2012, CC BY-SA 2.0
  *   99, 104 "The Cyclone Rollercoaster 001.jpg", "... 006.jpg", Kidfly182, 2024, CC BY 4.0
  *   107 "West Eighth Street NY Aquarium View 028.jpg", Kidfly182, 2025, CC BY 4.0
  *   112 "Cyclone - panoramio (1).jpg", TomasEE, CC BY 3.0
@@ -70,6 +78,7 @@ import { add, clearOf, dot, mul, poly, unit, type P2 } from './heidepark-krake'
 import { Pen, strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import { train, type CarParts } from './coaster-train'
 
 const ANCHOR: P2 = [-73.9777072, 40.5745994] // lon, lat of the origin, unchanged from the first model
 
@@ -682,6 +691,43 @@ const COLOURS = {
   deck: finish('cyclone-deck', 0x72655a), red: finish('cyclone-red', 0xb94a42), white: PALETTE.trim, roof: PALETTE.roof,
   letters: finish('neon-cyclone-red', 0xc8372f), yellow: finish('cyclone-yellow', 0xd0b838), navy: finish('cyclone-navy', 0x34426f), lamp: finish('lamp-cyclone', 0xffe9cc),
 }
+/**
+ * The train: three red cars of four padded benches, each for two, a yellow line
+ * along the sill; the first with a rounded red front. x forward, y left, z up
+ * from the rails.
+ */
+function trainCars(): CarParts[] {
+  const seat = finish('cyclone-seat', 0x8f3a3d)
+  const make = (nose: boolean): CarParts => {
+    const red = new Part(), dark = new Part(), pad = new Part(), yellow = new Part(), W = 0.66
+    const box = (p: Part, x: number, y: number, z: number, a: number, b: number, h: number, skip = '', lean = 0) => {
+      const faces: [string, V3, V3[]][] = [], c = (i: number, j: number, k: number): V3 => [x + i * a + k * lean, y + j * b, z + k * h]
+      for (const k of [1, -1]) faces.push([k > 0 ? 'F' : 'R', [k, 0, 0], [c(k, 1, 1), c(k, -1, 1), c(k, -1, -1), c(k, 1, -1)]], [k > 0 ? 'L' : 'S', [0, k, 0], [c(1, k, 1), c(-1, k, 1), c(-1, k, -1), c(1, k, -1)]], [k > 0 ? 'T' : 'B', [0, 0, k], [c(1, 1, k), c(-1, 1, k), c(-1, -1, k), c(1, -1, k)]])
+      for (const [n, o, q] of faces) if (!skip.includes(n)) poly(p, q, o)
+    }
+    box(dark, 0, 0, 0.26, 1.68, W - 0.04, 0.09)
+    for (const s of [1, -1]) {
+      box(red, 0, s * W, 0.44, 1.68, 0.04, 0.2, 'B'); box(yellow, 0, s * (W + 0.045), 0.6, 1.66, 0.012, 0.03, s > 0 ? 'S' : 'L')
+      for (const x of [1.15, -1.15]) box(dark, x, s * (GAUGE / 2 + 0.02), 0.09, 0.2, 0.06, 0.12, 'TB')
+    }
+    for (const x of [0.98, 0.15, -0.68, -1.5]) {
+      box(pad, x + 0.24, 0, 0.56, 0.22, W - 0.05, 0.08, 'BLSR')
+      box(pad, x - 0.05, 0, 0.86, 0.07, W + 0.02, 0.36, 'B', -0.06)
+      // The bolsters that wrap round the riders.
+      for (const s of [1, -1]) box(pad, x + 0.13, s * (W - 0.03), 0.92, 0.14, 0.06, 0.2, 'BR')
+    }
+    // The front: a panel leaning back, bowed forward on the first car.
+    const f = nose ? 0.2 : 0.06, z0 = 0.2, z1 = 0.95, R = [-1, -0.5, 0, 0.5, 1].map((u) => ({ y: u * (W + 0.03), x: 1.68 + f * (1 - u * u) }))
+    R.slice(1).forEach((b, i) => {
+      const a = R[i], o: V3 = [1, (a.y + b.y) * 0.5, 0.1]
+      poly(red, [[a.x, a.y, z0], [b.x, b.y, z0], [b.x - 0.08, b.y, z1], [a.x - 0.08, a.y, z1]], o, true)
+    })
+    poly(red, [...R.map((q): V3 => [q.x - 0.08, q.y, z1]), [1.5, W + 0.03, z1 - 0.05], [1.5, -W - 0.03, z1 - 0.05]], [0, 0, 1])
+    return [{ part: red, material: COLOURS.red }, { part: dark, material: COLOURS.deck }, { part: pad, material: seat }, { part: yellow, material: COLOURS.yellow }]
+  }
+  const first = make(true), rest = make(false)
+  return Array.from({ length: 3 }, (_, i) => (i ? rest : first))
+}
 const LOW = 0.65 // from the map's terrain (tools/terrain.ts check)
 async function build(file: string, detail: boolean, tris: number, bytes: number) {
   const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as Parts
@@ -694,20 +740,25 @@ async function build(file: string, detail: boolean, tris: number, bytes: number)
   // Nothing under the street. The ground inside the ride lies up to LOW under
   // it, so everything is raised by that much and what stood on it runs down to y = 0.
   for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = part.pos[i] === 0 ? 0 : Math.max(0, part.pos[i] + LOW)
-  const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
+  const crest = F.reduce((m, f, i) => (f.p[2] > F[m].p[2] ? i : m), 0)
+  const run = detail ? train(F, trainCars(), { start: 0, lift: 34, crest: F[crest].s, brake: F[TUNNEL[0]].s, creep: 3, chain: 2.7, losses: [LOSS, 0], dwell: 10 }, { pitch: 3.6, base: 2.3, off: 0.05, twist: 1.5, raise: LOW }) : undefined
+  if (run) console.log(run.report)
+  const triangles = parts.reduce((s, { part }) => s + part.triangles, 0) + (run?.nodes ?? []).reduce((s, q) => s + q.parts.reduce((k, c) => k + c.part.triangles, 0), 0)
   console.log(parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', '))
   const glb = writeGlb('Coney Island Cyclone', parts, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, crest: +(Math.max(...F.map((f) => f.p[2])) + LOW).toFixed(1), trackLength: Math.round(N * STEP),
-  })
+  }, run)
   const out = new URL(`../models/${file}`, import.meta.url).pathname
   console.log(`${out}: ${triangles} triangles, ${glb.length} bytes; anchor ${ANCHOR.join(', ')}`)
   if (triangles > tris || glb.length > bytes) throw new Error(`${file}: over budget`)
   await Bun.write(out, glb)
 }
 
+/** Head lost per metre of track. */
+const LOSS = 0.016
 /** Energy and smoothness, as coaster-kit.ts checks them. */
 function check() {
-  const crest = F.reduce((m, f, i) => (f.p[2] > F[m].p[2] ? i : m), 0), LOSS = 0.016
+  const crest = F.reduce((m, f, i) => (f.p[2] > F[m].p[2] ? i : m), 0)
   let slow = Infinity, at = '', fast = 0, drops = 0, steep = 0, bend = 0, roll = 0
   let hi = F[crest].p[2], falling = true
   for (let k = 0; crest + k < TUNNEL[0]; k++) {
