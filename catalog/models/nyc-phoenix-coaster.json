@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "references": [
@@ -102,7 +114,7 @@
       "title": "Phoenix Rollercoaster",
       "url": "https://commons.wikimedia.org/wiki/File:Phoenix_Rollercoaster.jpg",
       "author": "Kidfly182",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY 4.0"
     },
     {
       "title": "PHOENIX Roller Coaster 2021",
@@ -115,8 +127,21 @@
       "url": "https://commons.wikimedia.org/wiki/File:Phoenix_(Deno%27s_Wonder_Wheel_Amusement_Park)_1.jpg",
       "author": "Eden, Janine and Jim",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "New York State orthoimagery, New York City (2018 to 2024)",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms",
+      "author": "New York State ITS Geospatial Services"
+    },
+    {
+      "title": "Deno's Wonder Wheel Amusement Park (makers)",
+      "url": "https://en.wikipedia.org/wiki/Deno%27s_Wonder_Wheel_Amusement_Park",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-phoenix-coaster.glb",
+  "detail": "models/nyc-phoenix-coaster.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-phoenix-coaster.ts"
 }

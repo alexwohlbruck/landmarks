@@ -1,595 +1,731 @@
 /**
- * Coney Island Cyclone — procedural, CC0-1.0.
- * bun generators/coney-island-cyclone.ts
+ * Coney Island Cyclone, Brooklyn, New York: procedural, CC0-1.0.
+ * bun generators/coney-island-cyclone.ts   (REPORT=1 for the energy table)
+ * Writes models/coney-island-cyclone.glb and models/coney-island-cyclone.detail.glb.
  *
- * Map frame: x east, y north, z up, metres; bearing 0, so the frame is true
- * north. The origin is the middle of the ride's footprint (see ANCHOR), on the
- * ground. Coney Island is flat beach fill, so z = 0 is simply the street.
+ * Map frame: x east, y north, z up, metres; bearing 0. The origin and the
+ * placement are the first model's. Heights here are over the street, 2.4 m
+ * NAVD88; the GLB stands LOW higher, on the lowest ground inside the ride.
  *
- * Sources. Ride data: RCDB 222 (2,850 ft of track, 75 ft to the track at the
- * top of the lift, 85 ft to the sign above it, 58.6° first drop), Wikipedia
- * (twelve drops, six fan turns, the ride in order), the 1988 Landmarks
- * Preservation Commission report (the CYCLONE letters "fixed to the side of
- * the ride's highest peak"). Plan: the two OSM `roller_coaster=track` ways
- * (way/376073239, way/656566282) laid over NYS 2025 orthoimagery. Heights and
- * hill shapes: photos from the Wonder Wheel and the Astrotower (Commons), and
- * along West 10th Street and Surf Avenue.
+ * What it is: a wooden track on a riveted steel frame painted white, designed
+ * by Vernon Keenan and opened on 26 June 1927 (New York City and National
+ * Register landmark); three out-and-back laps with six fan turns.
  *
- * The OSM trace is a schematic: two laps, 558 m in plan, every turn
- * anticlockwise. The real ride is three out-and-back laps, about 869 m, and
- * turns both ways. So the plan here is redrawn, lap by lap, from the ride
- * description and the photos; it keeps the OSM turnarounds where the
- * orthophoto confirms them and puts six tracks through the narrow waist of
- * the lot, where the photos and the orthophoto show five or six.
+ * MEASURED, lidar: USGS 3DEP NY_NewYorkCity (public domain, flown 2014),
+ * every class kept, 5.5 returns a square metre. The plan and height of the
+ * track come from cross sections every 5 m (track points to about 0.1 m), and so do
+ * the banking of the turns, the station and tunnel roofs, the crest gantry,
+ * the blade sign's place and size, and the 3.3 m step between ties.
+ * MEASURED, aerials: NYS ITS orthoimagery 2012 to 2024 (orthos.its.ny.gov,
+ * public) for the plan, the braced trusses and the roofs. The 2013-16 retracking by Great
+ * Coasters International, after the flight, changed neither plan nor hills:
+ * the 2014, 2016 and 2024 aerials and later photos agree.
  *
- * The ride, in order (heights are the track):
- *   station    on the west side under the gabled shed, heading north
- *   N1         an immediate right U-turn at the Surf Avenue end, low (2.2 m)
- *   lift       straight south along the east side, 31°, to the crest (23 m)
- *              in the middle of the lot; the beach is ahead
- *   1st drop   58°, south-south-west, to 1.6 m
- *   S1         climb into the first high-speed U-turn, LEFT, round the very
- *              south end (16 m) — the one anticlockwise turn
- *   2nd drop   north again, diving under the lift crest (3 m), then climbing
- *              across the west side over the station approach
- *   N2         the tall right U-turn at the Surf Avenue corner (15 m)
- *   3rd drop   south down the east side, parallel to the lift; a camelback
- *   S2         a smaller banked right U-turn (4.2 m), diving under the
- *              climb into S1
- *   4th drop   north up the west side; the second camelback
- *   N3         right fan turn at the north end (8.6 m), inside N2 and over N1
- *   hops       south down the east edge: four small airtime hops
- *   S3         the last right U-turn, low under S1 (4 m)
- *   return     north along the west: two last hops, then low through the
- *              tunnel under the 2nd and 4th drops, brake run, station
- * Twelve drops in all, counted by the generator, as Wikipedia gives.
- * Heights pass an energy check (printed): from the 23 m crest, losing 2.5 m
- * of head per 100 m of track, every hill is crossed with speed to spare.
+ * The ride in order, rail height over the street: station, a flat right turn
+ * (0.7), the lift south, crest 23.3, first drop to 0.6, left turn 20.3, under the lift, hill
+ * 17.4, big north turn 16.7, hill 13.5, lower south turn 12.7, hill 10.4,
+ * lower north turn 9.2, a hop under the lift 6, small south turn 6.3, and up
+ * into the covered brake run, 5.6 falling to the station at 1.1.
  *
- * The sign: red CYCLONE block letters on a white board hung on the side of
- * the crest just under the track, on both the west (West 10th Street) and
- * east faces, as in the photos and the 1988 LPC report. STYLE.md rules out lettering; this is an exception the user asked
- * for, because the sign is the ride's signature. The letters are extruded
- * blocks of a few rectangles each, not a texture. They are red neon after
- * dark, so they are `neon-cyclone-red` and glow at night (STYLE.md, "Night").
+ * PUBLISHED (RCDB 222; Wikipedia): 75 ft (22.9 m) to the track, 58.1 degree
+ * first drop, 2,640 ft (805 m), 60 mph. The model has 23.3 m and 56 degrees. Its track is
+ * 937 m long, and the published length cannot be right for this plan: the
+ * three laps alone run some 790 m north and south before any turn or hill. Nor can
+ * a 23 m drop give more than about 76 km/h.
  *
- * Style: the track is one broad smooth ribbon, banked in the turns — a brown
- * wooden deck between red edge bands, with red sides, as the red rails and
- * fencing read from the street. The white steel structure is drawn as a
- * white "wall" of chunky bents and ledgers under every stretch of track,
- * leaving a few big openings, the way window bands stand in for windows.
+ * ESTIMATED: the track under other track, which the lidar does not see: the
+ * low points, the lower north turn's two legs, the hop under the lift, and
+ * the run inside the tunnel and station (taken from their roofs). Where posts
+ * would stand in a train's way they are set aside, so in the crowded waist
+ * they are near, not at, their real places. One diagonal is drawn to each panel of the
+ * frame, for the real X. The offices east of the station, the workshop's
+ * windows and the ticket booth's exact spot are from one photo or aerial each.
+ *
+ * SIGNS (beyond STYLE.md "Famous signs", as the coaster rework asks): the red
+ * CYCLONE on both faces of the crest, the CYCLONE blade on Surf Avenue, one
+ * word down each face, the LUNA PARK board on the gantry (on it in the 2024 and
+ * 2025 photos) and the ticket booth's CYCLONE are traced from photos 119, 99, 104
+ * and 120 below. The souvenir booth's and the shop's own signs are left
+ * plain. The 90th and 95th birthday boards and the flags are temporary.
+ *
+ * NIGHT: the crest letters glow red with their bulbs (dusk photo, 2009). The
+ * blade's neon burnt red-orange then; its glass is white by day, so its tubes are
+ * lamps here and light warm white, in the detail model only. The frame is softly floodlit from heads
+ * along West 10th Street (2015 night photo).
+ *
+ * Photos (Wikimedia Commons; the numbers are this work's own):
+ *   28  "Cyclone Roller Coaster.jpg", Uri Baruchin, 2005, CC BY 2.0
+ *   34  "Coney Island (3547651076).jpg", dave_7, 2009, CC BY 2.0
+ *   48  "Cyclone Roller Coaster (Coney Island, New York) 001.jpg", Leonard J. DeFrancisci, 2013, CC BY-SA 3.0
+ *   52  "Coney Island Cyclone Roller Coaster.jpg", Derick.k.chan, 2018, CC BY-SA 4.0
+ *   61, 69 "Coney Island Brooklyn Jul 2019 89.jpg", "... 100.jpg", Epicgenius, 2019, CC BY-SA 4.0
+ *   99, 104 "The Cyclone Rollercoaster 001.jpg", "... 006.jpg", Kidfly182, 2024, CC BY 4.0
+ *   107 "West Eighth Street NY Aquarium View 028.jpg", Kidfly182, 2025, CC BY 4.0
+ *   112 "Cyclone - panoramio (1).jpg", TomasEE, CC BY 3.0
+ *   114 "Coney Island Amusement Area.jpg", Bogframe, CC BY-SA 4.0
+ *   119, 120, 121 "Coney Island Cyclone New York September 2016 001.jpg" to "003.jpg", King of Hearts, CC BY-SA 4.0
  */
+import type { TrackFrame } from './coaster-kit'
+import { add, clearOf, dot, mul, poly, unit, type P2 } from './heidepark-krake'
+import { Pen, strokes, type Pt } from './lettering'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 
-// ---------------------------------------------------------------- frame ----
-// OSM coordinates are projected about this reference point (equirectangular,
-// metres), then shifted so the origin is ANCHOR.
-const LAT0 = 40.575, LON0 = -73.9778
-const MX = 111320 * Math.cos((LAT0 * Math.PI) / 180), MY = 110574
-// Centre of the track's bounding box, in the projected frame.
-const ANCHOR: [number, number] = [7.85, -44.3]
+const ANCHOR: P2 = [-73.9777072, 40.5745994] // lon, lat of the origin, unchanged from the first model
 
-// ------------------------------------------------------------- vectors -----
-const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
-const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k]
-const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-const unit = (a: V3): V3 => mul(a, 1 / (Math.hypot(...a) || 1))
+// The circuit in ride order from the middle of the station: x east, y north,
+// height of the running surface over the street; a key every 4 m of track.
+const PATH: V3[] = [
+  [2.74, 53.03, 1.15], [1.95, 57.09, 1.12], [1.66, 60.97, 1.02], [2.89, 64.37, 0.88], [6.22, 66.32, 0.73], [10.21, 65.41, 0.71], [12.45, 62.26, 0.8],
+  [12.88, 58.3, 0.87], [12.75, 54.17, 1.46], [12.59, 50.31, 2.77], [12.47, 46.76, 4.03], [12.35, 43.14, 5.5], [12.12, 39.45, 7.27], [11.72, 35.92, 8.88],
+  [11.29, 32.23, 10.55], [10.92, 28.57, 12.19], [10.55, 25.02, 13.76], [10.13, 21.31, 15.49], [9.78, 17.69, 17.08], [9.48, 14.09, 18.69], [9.12, 10.38, 20.53],
+  [8.77, 6.88, 22.03], [8.47, 3.26, 23.03], [8.12, -0.75, 23.33], [7.43, -4.76, 22.67], [6.26, -8.3, 21.23], [5.02, -11.24, 19.08], [4.06, -13.67, 16.25],
+  [3.21, -15.78, 13.05], [2.29, -17.85, 9.8], [1.27, -20.2, 6.8], [0.07, -23.11, 4.19], [-1.49, -26.65, 2.11], [-3.24, -30.37, 0.86], [-4.77, -33.8, 0.49],
+  [-6.11, -37.17, 0.46], [-7.57, -40.88, 1.07], [-9.15, -44.74, 2.77], [-10.49, -47.96, 4.94], [-11.56, -50.43, 7.26], [-12.61, -52.71, 9.83], [-13.79, -55.35, 12.64],
+  [-14.77, -58.56, 15.36], [-14.87, -62.05, 17.39], [-13.59, -65.52, 18.86], [-11.08, -68.51, 19.95], [-7.62, -70.28, 20.34], [-3.65, -70.51, 20.21], [-0.01, -69.19, 19.63],
+  [2.71, -66.57, 18.54], [4.34, -63.19, 16.88], [4.92, -59.67, 14.91], [4.9, -56.3, 12.69], [4.65, -53.29, 10.25], [4.36, -50.57, 7.46], [4.07, -47.88, 4.64],
+  [3.75, -44.76, 2.34], [3.39, -40.97, 0.97], [3.08, -36.88, 0.52], [2.91, -32.8, 0.46], [2.95, -28.8, 0.5], [3.23, -24.96, 1.16], [3.61, -21.48, 3.05],
+  [3.92, -18.41, 5.78], [4.11, -15.66, 8.58], [4.33, -12.97, 11.1], [4.61, -9.85, 13.53], [4.92, -6.04, 15.79], [5.24, -1.93, 17.14], [5.61, 2.09, 17.44],
+  [5.98, 5.78, 17.17], [6.24, 9.28, 16.27], [6.27, 13, 14.32], [6.05, 16.49, 11.79], [5.64, 19.38, 9.24], [5.13, 22.1, 6.59], [4.49, 25.01, 3.94],
+  [3.64, 28.22, 1.81], [2.6, 31.9, 0.76], [1.47, 35.91, 0.52], [0.39, 39.78, 0.6], [-0.51, 43.29, 1.33], [-1.26, 46.61, 3.01], [-1.97, 49.93, 5.49],
+  [-2.65, 53.24, 8.26], [-3.21, 56.54, 10.84], [-3.42, 59.82, 12.98], [-2.92, 63.04, 14.65], [-1.23, 66.19, 15.89], [1.87, 68.98, 16.57], [5.73, 70.54, 16.73],
+  [9.48, 70.2, 16.7], [12.66, 67.97, 16.58], [14.9, 64.63, 16.48], [15.85, 61.11, 16.42], [15.88, 57.39, 16.31], [15.59, 53.38, 15.59], [15.21, 49.49, 13.89],
+  [14.76, 46.1, 11.55], [14.37, 43.16, 8.8], [14.12, 40.28, 5.88], [13.98, 37.13, 3.22], [13.83, 33.81, 1.42], [13.55, 30.38, 0.64], [13.09, 26.62, 0.42],
+  [12.53, 22.55, 0.35], [12.03, 18.42, 1.17], [11.75, 14.72, 3.16], [11.68, 11.74, 5.48], [11.6, 8.89, 7.9], [11.35, 5.54, 10.32], [10.94, 1.67, 12.22],
+  [10.53, -2.41, 13.3], [10.19, -6.45, 13.51], [9.87, -10.26, 13], [9.51, -13.69, 11.97], [9.12, -16.97, 10.25], [8.78, -20.28, 7.75], [8.53, -24.39, 4.16],
+  [8.45, -27.7, 1.81], [8.34, -31.28, 0.61], [8.08, -35.22, 0.4], [7.65, -39.31, 0.43], [7.14, -43.29, 0.66], [6.69, -46.93, 1.57], [6.32, -50.25, 3.57],
+  [5.94, -53.42, 6.2], [5.52, -56.63, 8.25], [5.09, -60.24, 9.77], [4.27, -64.12, 10.94], [2.34, -67.52, 11.75], [-0.97, -70, 12.42], [-4.89, -71.03, 12.75],
+  [-8.57, -70.29, 12.56], [-11.79, -67.95, 11.95], [-14.04, -64.75, 11.19], [-14.98, -60.99, 10.22], [-14.99, -57, 9.11], [-14.72, -53.29, 7.56], [-14.36, -49.97, 5.41],
+  [-13.71, -46.73, 3.12], [-12.67, -43.39, 1.49], [-11.19, -39.86, 0.74], [-9.3, -36.18, 0.45], [-7.32, -32.59, 0.47], [-5.56, -29.21, 1.3], [-4.1, -26.03, 3.23],
+  [-2.81, -23.1, 5.61], [-1.56, -20.25, 7.79], [-0.33, -17.1, 9.42], [0.85, -13.36, 10.29], [1.87, -9.22, 10.27], [2.58, -5.25, 9.49], [2.99, -1.78, 8.27],
+  [3.13, 1.44, 6.47], [3.11, 4.87, 4.05], [3.03, 8.63, 1.75], [2.95, 12.32, 0.59], [2.76, 15.9, 0.39], [2.32, 19.72, 0.55], [1.6, 23.77, 1.16],
+  [0.74, 27.82, 1.74], [-0.17, 31.8, 1.66], [-1.26, 35.78, 1.11], [-2.51, 39.74, 0.71], [-3.61, 43.58, 0.8], [-4.33, 47.18, 1.36], [-4.64, 50.77, 2.3],
+  [-4.63, 54.64, 3.46], [-4.29, 58.71, 4.64], [-3.52, 62.56, 5.92], [-2.06, 65.82, 7.12], [0.44, 68.49, 8.2], [3.97, 70.37, 9.02], [7.92, 70.69, 9.23],
+  [11.49, 69.12, 8.63], [14.04, 66.13, 7.41], [15.43, 62.52, 6.08], [15.86, 58.88, 4.95], [15.7, 55.31, 3.99], [15.25, 51.57, 2.94], [14.6, 47.61, 1.96],
+  [13.68, 43.58, 1.28], [12.5, 39.55, 0.86], [11.33, 35.53, 0.62], [10.52, 31.49, 0.51], [10.16, 27.57, 0.56], [10.01, 23.92, 0.81], [9.79, 20.37, 1.37],
+  [9.46, 16.6, 2.45], [9.19, 12.62, 4], [9.11, 8.57, 5.4], [9.06, 4.55, 6.04], [8.85, 0.71, 5.82], [8.39, -2.87, 4.68], [7.79, -6.47, 2.75],
+  [7.17, -10.18, 1.03], [6.65, -13.74, 0.44], [6.25, -17.39, 0.45], [5.98, -21.28, 0.73], [5.76, -25.3, 1.76], [5.48, -29.3, 3.42], [5.12, -33.31, 4.62],
+  [4.56, -37.36, 5.39], [3.36, -41.13, 5.97], [1.13, -43.97, 6.25], [-2.28, -45.38, 6.37], [-6.52, -45.15, 6.16], [-10.17, -43.21, 5.59], [-12.27, -40.06, 4.68],
+  [-12.78, -36.59, 3.51], [-12.02, -32.99, 2.07], [-10.47, -29.31, 0.91], [-8.56, -25.83, 0.66], [-6.6, -22.58, 1.18], [-4.78, -19.38, 2.38], [-3.05, -16, 3.94],
+  [-1.17, -12.43, 5.12], [1.01, -9, 5.58], [3.24, -5.74, 5.59], [5.04, -2.14, 5.38], [6, 1.92, 4.94], [6.26, 6.06, 4.36], [6.33, 10.03, 3.83],
+  [6.46, 13.7, 3.4], [6.68, 17.22, 3.01], [6.94, 20.93, 2.59], [7.07, 24.9, 2.1], [6.91, 28.95, 1.61], [6.46, 32.96, 1.3], [5.8, 36.94, 1.2],
+  [5.02, 40.92, 1.17], [4.26, 44.93, 1.15], [3.53, 48.96, 1.15],
+]
 
-/** A quad whose winding is chosen so it faces `out`, with per-corner normals. */
-function face(p: Part, P: V3[], N: V3[] | V3) {
-  const ns = (Array.isArray(N[0]) ? N : [N, N, N, N]) as V3[]
-  const f = cross(sub(P[1], P[0]), sub(P[2], P[0]))
-  const avg = ns.reduce(add, [0, 0, 0] as V3)
-  const [a, b, c, d] = dot(f, avg) >= 0 ? [0, 1, 2, 3] : [0, 3, 2, 1]
-  p.tri(P[a], P[b], P[c], undefined, undefined, undefined, [ns[a], ns[b], ns[c]])
-  p.tri(P[a], P[c], P[d], undefined, undefined, undefined, [ns[a], ns[c], ns[d]])
-}
+// ----------------------------------------------------------- the track -----
+const HALF = 1.35 // centre line to handrail
+const STEP = 0.5
 
-// ------------------------------------------------------------- circuit -----
-// [x, y, z] in the projected frame; z = null is interpolated along the track.
-type K = [number, number, number | null]
-const CIRCUIT: K[] = []
-const ELEMENTS: { name: string; knot: number }[] = []
-const at = (x: number, y: number, z: number | null = null) => { CIRCUIT.push([x, y, z]) }
-const mark = (name: string) => ELEMENTS.push({ name, knot: CIRCUIT.length })
-/** A U-turn: points every ~30° round a circle, from angle a0 to a1 (degrees,
- *  anticlockwise positive, so a1 < a0 is a right turn), both ends included. */
-function turn(cx: number, cy: number, r: number, a0: number, a1: number, z: number) {
-  const n = Math.max(2, Math.round(Math.abs(a1 - a0) / 30))
-  for (let i = 0; i <= n; i++) {
-    const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180
-    at(cx + r * Math.cos(a), cy + r * Math.sin(a), z)
+/** Second derivatives of the closed cubic spline through `v` at parameters `t` (period `T`): C2, so the track has no kinks. */
+function spline(t: number[], v: number[], T: number) {
+  const n = v.length, h = t.map((a, i) => (i + 1 < n ? t[i + 1] : T) - a)
+  const rows = v.map((_, i) => {
+    const p = (i - 1 + n) % n, q = (i + 1) % n, r = new Array<number>(n + 1).fill(0)
+    r[p] += h[p]; r[i] += 2 * (h[p] + h[i]); r[q] += h[i]
+    r[n] = 6 * ((v[q] - v[i]) / h[i] - (v[i] - v[p]) / h[p])
+    return r
+  })
+  for (let i = 0; i < n; i++) for (let k = i + 1; k < n; k++) {
+    const f = rows[k][i] / rows[i][i]
+    if (f) for (let j = i; j <= n; j++) rows[k][j] -= f * rows[i][j]
+  }
+  const m = new Array<number>(n).fill(0)
+  for (let i = n - 1; i >= 0; i--) { let s = rows[i][n]; for (let j = i + 1; j < n; j++) s -= rows[i][j] * m[j]; m[i] = s / rows[i][i] }
+  return (u: number) => {
+    let i = 0
+    while (i < n - 1 && t[i + 1] <= u) i++
+    const q = (i + 1) % n, a = (t[i] + h[i] - u) / h[i], b = 1 - a
+    return a * v[i] + b * v[q] + (((a ** 3 - a) * m[i] + (b ** 3 - b) * m[q]) * h[i] ** 2) / 6
   }
 }
 
-mark('station')
-at(13.3, -12, 2.4); at(13.3, 0, 2.4); at(13.3, 11, 2.4)
-mark('N1, right U-turn')
-turn(16.9, 17.5, 3.6, 180, 0, 2.2)
-at(20.0, 10, 2.0); at(19.1, 0, 1.8)
-mark('lift')
-at(18.5, -8, 1.6)
-at(15.9, -22, 10.1); at(14.7, -34, 17.4); at(14.0, -39.5, 20.8)
-mark('crest')
-at(13.6, -43.5, 22.5); at(12.9, -48, 23); at(12.2, -52, 22.6); at(11.6, -54.5, 21.6)
-mark('first drop')
-at(10.9, -57, 18.5); at(9.6, -60.5, 12.8); at(8.2, -64.5, 6); at(6.6, -69, 1.6)
-at(3.6, -75.5, 6.4); at(-0.8, -83.5, 10.4); at(-5.0, -89.5, 13.6); at(-7.4, -96, 15.4)
-mark('S1, left U-turn')
-turn(3.5, -104, 11, 180, 360, 16)
-mark('second drop, under the lift')
-at(15.0, -95, 14.6); at(15.3, -86, 12.8); at(15.1, -77, 10.8); at(15.6, -68, 8.2)
-at(14.8, -61.5, 4.2); at(12.8, -52, 3); at(13.8, -42, 5); at(13.2, -30, 7.6)
-at(10.5, -21, 8.4); at(7.0, -12, 9.6); at(4.6, -2, 11.8); at(4.0, 7, 14)
-mark('N2, right U-turn')
-turn(14.5, 16.5, 10.5, 180, 0, 15)
-mark('third drop, camelback')
-at(25.0, 8, 14.4); at(23.6, -2, 12.6); at(21.3, -12, 9.6); at(19.9, -22, 5.8)
-at(18.6, -31, 3.2); at(17.4, -41, 6.2); at(16.2, -50, 9.6); at(13.8, -57, 10)
-at(12.6, -63, 9.2); at(11.2, -69, 4.2); at(11.4, -76, 3.8)
-mark('S2, right U-turn')
-turn(5.2, -81, 6.3, 0, -180, 4.2)
-mark('fourth drop, camelback')
-at(-1.0, -75, 4.8); at(1.0, -67, 7.6); at(3.6, -60, 8.3); at(6.0, -52, 7.8)
-at(7.6, -44, 7.2); at(7.6, -36, 6.6); at(7.4, -28, 4.2); at(7.8, -18, 2.8)
-at(7.4, -6, 4.2); at(7.1, 4, 6.4); at(7.0, 11, 8)
-mark('N3, right fan turn')
-turn(14.5, 17, 7.5, 180, 0, 8.6)
-mark('airtime hops')
-at(22.2, 9, 8); at(22.4, -2, 6.2); at(23.0, -12, 2.8); at(23.6, -22, 4.2)
-at(22.4, -32, 2.6); at(21.0, -42, 5); at(19.3, -52, 2.6); at(18.4, -58, 4.4)
-at(16.6, -67, 2.2); at(15.8, -77, 3.6); at(15.6, -86, 2.8); at(15.2, -94, 3.5)
-at(13.6, -100, 4)
-mark('S3, right U-turn')
-turn(4, -104, 7.5, 0, -180, 4)
-mark('return, tunnel and brakes')
-at(-3.6, -96, 2.8); at(-4.6, -90, 1.8); at(-4.8, -83, 3.2); at(-3.6, -70, 1.6)
-at(1.4, -61, 3.6); at(5.2, -53, 1.8); at(9.2, -44, 1.8); at(10.4, -36, 1.8)
-at(11.8, -28, 2); at(12.9, -19, 2.3)
-
-// The station: a gabled shed over the station track, open-sided in reality
-// (arcades); here walls and a pitched roof. It replaces the OSM shed
-// (way/248496353), which is drawn wider than the roof in the orthophoto.
-const STATION = { x0: 9.6, x1: 17.0, y0: -13, y1: 15, eaves: 4.6, ridge: 6.4 }
-// The small shed under the south turns (way/248496460), with its OSM height.
-const SHED: [number, number][] = [[5.8, -111.4], [-2.1, -110.5], [-1.3, -103.7], [6.6, -104.6]]
-const SHED_H = 3.5
-
-// ------------------------------------------------------------ the spline ---
-const W = 3.0         // deck width
-const EDGE = 0.6      // red edge band on the deck
-const DEPTH = 0.9     // ribbon depth (the red side)
-const HEADER = 1.1    // the white stringer band under it, the top of the trestle wall
-
-const pts = CIRCUIT.map(([x, y]) => [x - ANCHOR[0], y - ANCHOR[1]] as [number, number])
-const n = pts.length
-
-// Dense centripetal Catmull–Rom through the plan points (closed).
-const dense: { x: number; y: number; knot: number }[] = []
-for (let i = 0; i < n; i++) {
-  const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n]
-  const d = (a: number[], b: number[]) => Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]) ** 0.5, 1e-3)
-  const t0 = 0, t1 = t0 + d(p0, p1), t2 = t1 + d(p1, p2), t3 = t2 + d(p2, p3)
-  const SUB = 40
-  for (let k = 0; k < SUB; k++) {
-    const t = t1 + ((t2 - t1) * k) / SUB
-    const L = (a: number[], b: number[], ta: number, tb: number) =>
-      [0, 1].map((c) => ((tb - t) * a[c] + (t - ta) * b[c]) / (tb - ta))
-    const A1 = L(p0, p1, t0, t1), A2 = L(p1, p2, t1, t2), A3 = L(p2, p3, t2, t3)
-    const B1 = L(A1, A2, t0, t2), B2 = L(A2, A3, t1, t3)
-    const C = L(B1, B2, t1, t2)
-    dense.push({ x: C[0], y: C[1], knot: k === 0 ? i : -1 })
+/** Frames every half metre of track, banked by the turn. */
+function trackFrames(): TrackFrame[] {
+  const t = [0]
+  PATH.forEach((p, i) => t.push(t[i] + Math.hypot(...sub(PATH[(i + 1) % PATH.length], p))))
+  const T = t.pop()!, curve = [0, 1, 2].map((c) => spline(t, PATH.map((p) => p[c]), T))
+  const dense: V3[] = Array.from({ length: 6000 }, (_, i) => curve.map((f) => f((i / 6000) * T)) as V3)
+  const S = [0]
+  dense.forEach((p, i) => S.push(S[i] + Math.hypot(...sub(dense[(i + 1) % 6000], p))))
+  const N = Math.round(S[6000] / STEP), pts: V3[] = []
+  for (let k = 0, i = 0; k < N; k++) {
+    const s = (k / N) * S[6000]
+    while (S[i + 1] < s) i++
+    pts.push(add(dense[i], mul(sub(dense[(i + 1) % 6000], dense[i]), (s - S[i]) / (S[i + 1] - S[i]))))
   }
+  const at = (i: number) => pts[(i + N) % N]
+  const turn = pts.map((_, i) => {
+    const a = sub(at(i), at(i - 2)), b = sub(at(i + 2), at(i))
+    return Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]) / (2 * STEP)
+  })
+  // Bank: 2.6 rad for a turn of 1 rad/m, which gives the 12 to 20 degrees the
+  // lidar shows on the fan turns; the slow turn out of the station lies flat.
+  const bank = pts.map((_, i) => {
+    let sum = 0, w = 0
+    for (let k = -10; k <= 10; k++) { const c = 11 - Math.abs(k); sum += turn[(i + k + N) % N] * c; w += c }
+    const s = i * STEP, slow = Math.max(0, Math.min(1, (s - 42) / 12), Math.min(1, (6 - s) / 6))
+    return Math.max(-0.36, Math.min(0.36, (sum / w) * 2.6)) * slow
+  })
+  return pts.map((p, i) => {
+    const t = unit(sub(at(i + 1), at(i - 1))), up0 = unit(sub([0, 0, 1], mul(t, t[2]))), left0 = cross(up0, t)
+    const c = Math.cos(bank[i]), s = Math.sin(bank[i])
+    return { p, t, left: sub(mul(left0, c), mul(up0, s)), up: add(mul(up0, c), mul(left0, s)), s: i * STEP }
+  })
 }
-// Arc length of the dense polyline, and the arc length at each circuit point.
-const dS = [0]
-for (let i = 1; i <= dense.length; i++) {
-  const a = dense[i - 1], b = dense[i % dense.length]
-  dS.push(dS[i - 1] + Math.hypot(b.x - a.x, b.y - a.y))
-}
-const TOTAL = dS[dense.length]
-const knotS = CIRCUIT.map((_, i) => dS[dense.findIndex((p) => p.knot === i)])
+const F = trackFrames(), N = F.length
+const ring = (i: number) => ((Math.round(i) % N) + N) % N
+const on = (f: TrackFrame, l: number, u: number): V3 => add(f.p, add(mul(f.left, l), mul(f.up, u)))
+const near = (x: number, y: number, z: number) => F.reduce((a, b) => (Math.hypot(...sub(b.p, [x, y, z])) < Math.hypot(...sub(a.p, [x, y, z])) ? b : a))
+const flat = (v: V3): V3 => unit([v[0], v[1], 0])
 
-// Heights: monotone cubic (Fritsch–Carlson) through the given z's, closed.
-const zk = CIRCUIT.map((c, i) => [knotS[i], c[2]] as const).filter(([, z]) => z !== null) as [number, number][]
-// The knots repeated one lap either side, so the curve wraps smoothly.
-const ext = [-1, 0, 1].flatMap((w) => zk.map(([ks, z]) => [ks + w * TOTAL, z] as [number, number]))
-function heightAt(s: number) {
-  s = ((s % TOTAL) + TOTAL) % TOTAL
-  const j = ext.findIndex(([ks], k) => ks <= s && ext[k + 1][0] > s)
-  const [sm, zm] = ext[j - 1], [s0, z0] = ext[j], [s1, z1] = ext[j + 1], [s2, z2] = ext[j + 2]
-  const d0 = (z1 - z0) / (s1 - s0), dm = (z0 - zm) / (s0 - sm), d2 = (z2 - z1) / (s2 - s1)
-  const slope = (a: number, b: number) => (a * b <= 0 ? 0 : (2 * a * b) / (a + b))
-  const m0 = slope(dm, d0), m1 = slope(d0, d2)
-  const h = s1 - s0, t = (s - s0) / h
-  const h00 = 2 * t ** 3 - 3 * t ** 2 + 1, h10 = t ** 3 - 2 * t ** 2 + t
-  const h01 = -2 * t ** 3 + 3 * t ** 2, h11 = t ** 3 - t ** 2
-  return h00 * z0 + h10 * h * m0 + h01 * z1 + h11 * h * m1
-}
-function planAt(s: number): [number, number] {
-  s = ((s % TOTAL) + TOTAL) % TOTAL
-  let lo = 0, hi = dense.length
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1
-    if (dS[mid] <= s) lo = mid
-    else hi = mid
-  }
-  const a = dense[lo], b = dense[(lo + 1) % dense.length], t = (s - dS[lo]) / (dS[lo + 1] - dS[lo] || 1)
-  return [a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t]
-}
+/** Where the brake tunnel starts and ends, and the station: frame numbers. */
+const TUNNEL = [F.indexOf(near(-1.3, -12.2, 5.3)), F.indexOf(near(6.9, 29.5, 1.6))]
+const inTunnel = (i: number) => i >= TUNNEL[0] && i <= TUNNEL[1]
+/** The two lower turns, hung inside the big ones: plain dark track, no rails. */
+const lower = (f: TrackFrame) => (f.p[1] > 56 && f.p[2] < 10) || (f.p[1] < -53 && f.p[2] < 13)
 
-// Bank from plan curvature, on a 1 m grid, smoothed: a fan turn on a wooden
-// twister leans hard, so a 10 m radius gets about 35°.
-const G = Math.round(TOTAL)
-const gridS = (i: number) => (i * TOTAL) / G
-const heading = Array.from({ length: G }, (_, i) => {
-  const [x0, y0] = planAt(gridS(i) - 0.5), [x1, y1] = planAt(gridS(i) + 0.5)
-  return Math.atan2(y1 - y0, x1 - x0)
+/**
+ * Half the width of the deck on each side. Where two tracks run side by side
+ * at one height they share a frame and have no walkway between them.
+ */
+const WIDTH = [1, -1].map((sg) => {
+  const raw = F.map((f, i) => {
+    let w = HALF
+    for (let j = 0; j < N; j += 2) {
+      if (Math.min(Math.abs(i - j), N - Math.abs(i - j)) < 40) continue
+      const d = sub(F[j].p, f.p)
+      if (Math.abs(d[2]) > 2.6 || Math.abs(dot(d, f.t)) > 1) continue
+      const l = dot(d, f.left) * sg
+      if (l > 0) w = Math.min(w, Math.max(0.95, l / 2 - 0.03))
+    }
+    return w
+  })
+  return raw.map((_, i) => { let m = HALF; for (let k = -6; k <= 6; k++) m = Math.min(m, raw[ring(i + k)]); return m })
 })
-const wrap = (d: number) => Math.atan2(Math.sin(d), Math.cos(d))
-const curv = heading.map((_, i) => wrap(heading[(i + 1) % G] - heading[(i - 1 + G) % G]) / (2 * TOTAL / G))
-const bankGrid = curv.map((_, i) => {
-  let sum = 0, w = 0
-  for (let k = -7; k <= 7; k++) {
-    const wk = 8 - Math.abs(k)
-    sum += curv[(i + k + G) % G] * wk
-    w += wk
-  }
-  return Math.max(-0.62, Math.min(0.62, (sum / w) * 6))
-})
-const pitch = (s: number) => Math.atan2(heightAt(s + 0.5) - heightAt(s - 0.5), 1)
+const half = (i: number, sg: number) => WIDTH[sg > 0 ? 0 : 1][ring(i)]
 
-// Samples along the circuit, closer where the track bends (in plan or in
-// profile) than on the straights: a new sample once the direction has turned
-// 9° or 6 m have passed.
-const sampleS: number[] = [0]
-{
-  let last = 0
-  for (let i = 1; i < G; i++) {
-    const s = gridS(i)
-    const turned = Math.abs(wrap(heading[i] - heading[Math.round((last * G) / TOTAL) % G]))
-      + Math.abs(pitch(s) - pitch(last)) + Math.abs(bankGrid[i] - bankGrid[Math.round((last * G) / TOTAL) % G])
-    if (s - last >= 6 || (turned > (9 * Math.PI) / 180 && s - last >= 1.8)) {
-      sampleS.push(s)
-      last = s
+// ------------------------------------------------------------- shapes ------
+/** A bar from a to b, `w` across `side` and `h` the other way, open at the ends, edges shaded soft. */
+function bar(p: Part, a: V3, b: V3, side: V3, w: number, h = w, ends = false) {
+  const ax = unit(sub(b, a)), u = unit(sub(side, mul(ax, dot(side, ax)))), v = cross(ax, u)
+  const n = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([i, j]) => ({ o: add(mul(u, (i * w) / 2), mul(v, (j * h) / 2)), n: unit(add(mul(u, i), mul(v, j))) }))
+  for (let k = 0; k < 4; k++) {
+    const x = n[k], y = n[(k + 1) % 4], A = add(a, x.o), B = add(a, y.o), C = add(b, y.o), D = add(b, x.o)
+    p.tri(A, B, C, undefined, undefined, undefined, [x.n, y.n, y.n]); p.tri(A, C, D, undefined, undefined, undefined, [x.n, y.n, x.n])
+  }
+  if (ends) for (const [q, s] of [[a, -1], [b, 1]] as const) poly(p, n.map((c) => add(q, c.o)), mul(ax, s))
+}
+/** A thin three-sided bar, for the bracing. */
+function rod(p: Part, a: V3, b: V3, r: number) {
+  const ax = unit(sub(b, a)), u = unit(cross(ax, Math.abs(ax[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), v = cross(ax, u)
+  const n = [0, 1, 2].map((k) => add(mul(u, Math.cos((k * 2 * Math.PI) / 3 + 0.5)), mul(v, Math.sin((k * 2 * Math.PI) / 3 + 0.5))))
+  for (let k = 0; k < 3; k++) {
+    const x = n[k], y = n[(k + 1) % 3], A = add(a, mul(x, r)), B = add(a, mul(y, r)), C = add(b, mul(y, r)), D = add(b, mul(x, r))
+    p.tri(A, B, C, undefined, undefined, undefined, [x, y, y]); p.tri(A, C, D, undefined, undefined, undefined, [x, y, x])
+  }
+}
+/** A closed box on a plan ring (any winding). */
+function prism(p: Part, plan: P2[], z0: number, z1: number, top: Part | null = p, bottom = false) {
+  const area = plan.reduce((s, q, i) => s + q[0] * plan[(i + 1) % plan.length][1] - plan[(i + 1) % plan.length][0] * q[1], 0)
+  plan.forEach((a, i) => { const b = plan[(i + 1) % plan.length]; poly(p, [[...a, z0], [...b, z0], [...b, z1], [...a, z1]], mul([b[1] - a[1], a[0] - b[0], 0], Math.sign(area))) })
+  if (top) poly(top, plan.map((q) => [...q, z1] as V3), [0, 0, 1])
+  if (bottom) poly(p, plan.map((q) => [...q, z0] as V3), [0, 0, -1])
+}
+const rect = (x0: number, y0: number, x1: number, y1: number): P2[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+
+/** Frames where the track has turned, pitched or rolled by `deg`, or run `far` metres. */
+function sections(deg: number, far: number, from = 0, to = N) {
+  const out = [from], c = Math.cos((deg * Math.PI) / 180)
+  for (let i = from + 1; i < to; i++) {
+    const a = F[ring(out[out.length - 1])], b = F[ring(i)]
+    if ((i - out[out.length - 1]) * STEP >= far || dot(a.t, b.t) < c || dot(a.up, b.up) < c) out.push(i)
+  }
+  if (out[out.length - 1] !== to) out.push(to)
+  return out
+}
+/** A strip swept along the track: section corners [offset in half widths or metres, up] with a facing. */
+type Edge = { a: (i: number) => P2; b: (i: number) => P2; n: P2 }
+function sweep(p: Part, keep: number[], edges: Edge[], skip: (i: number) => boolean = () => false) {
+  for (let k = 0; k + 1 < keep.length; k++) {
+    const i = keep[k], j = keep[k + 1], f = F[ring(i)], g = F[ring(j)]
+    if (skip(i) || skip(j)) continue
+    for (const e of edges) {
+      const m = (q: TrackFrame) => unit(add(mul(q.left, e.n[0]), mul(q.up, e.n[1])))
+      const A = on(f, ...e.a(i)), B = on(f, ...e.b(i)), C = on(g, ...e.b(j)), D = on(g, ...e.a(j))
+      p.tri(A, B, C, undefined, undefined, undefined, [m(f), m(f), m(g)]); p.tri(A, C, D, undefined, undefined, undefined, [m(f), m(g), m(g)])
     }
   }
 }
-const N = sampleS.length
-type Sample = { p: V3; t: V3; left: V3; up: V3; s: number; bank: number }
-const samples: Sample[] = sampleS.map((s) => {
-  const [x, y] = planAt(s)
-  const z = heightAt(s)
-  const [xa, ya] = planAt(s + 0.6), [xb, yb] = planAt(s - 0.6)
-  const t = unit([xa - xb, ya - yb, heightAt(s + 0.6) - heightAt(s - 0.6)])
-  const up0 = unit(sub([0, 0, 1], mul(t, t[2])))
-  const left0 = cross(up0, t)
-  // A left turn (positive curvature) lowers the left, inner, edge.
-  const b = bankGrid[Math.round((s * G) / TOTAL) % G], c = Math.cos(b), sn = Math.sin(b)
-  const left = unit(sub(mul(left0, c), mul(up0, sn)))
-  const up = unit(add(mul(up0, c), mul(left0, sn)))
-  return { p: [x, y, z], t, left, up, s, bank: b }
-})
+const edge = (a: (i: number) => P2, b: (i: number) => P2, n: P2): Edge => ({ a, b, n })
+const fixed = (l: number, u: number) => () => [l, u] as P2
 
-// ------------------------------------------------------------- the track ---
-const deck = new Part(), red = new Part(), white = new Part(), station = new Part(), roof = new Part()
+type Parts = { deck: Part; red: Part; white: Part; roof: Part; letters: Part; yellow: Part; navy: Part; lamp: Part }
 
-function section(q: Sample) {
-  const { p, left, up } = q
-  // Clamped to the ground: the low runs sit on it, the band doesn't sink in.
-  const at = (l: number, u: number): V3 => { const q = add(p, add(mul(left, l), mul(up, u))); return [q[0], q[1], Math.max(q[2], 0.05)] }
-  return {
-    L: at(W / 2, 0), Li: at(W / 2 - EDGE, 0), Ri: at(-W / 2 + EDGE, 0), R: at(-W / 2, 0),
-    Lb: at(W / 2, -DEPTH), Rb: at(-W / 2, -DEPTH),
-    Lh: at(W / 2 - 0.2, -DEPTH - HEADER), Rh: at(-W / 2 + 0.2, -DEPTH - HEADER),
-    Lm: at(W / 2 - 0.2, -DEPTH), Rm: at(-W / 2 + 0.2, -DEPTH),
+// ----------------------------------------------------- the ribbon, close ---
+const GAUGE = 1.07, RAIL = 0.98
+/** Two laminated rails on ties, plank walkways either side, and the red handrail on its posts. */
+function fineTrack({ deck, red, white }: Parts) {
+  const keep = sections(8.5, 7)
+  for (const sg of [1, -1]) {
+    const x0 = sg * (GAUGE / 2 - 0.13), x1 = sg * (GAUGE / 2 + 0.17), w = (i: number) => sg * half(i, sg)
+    sweep(deck, keep, [
+      edge(fixed(x0, 0), fixed(x1, 0), [0, 1]), edge(fixed(x0, 0), fixed(x0, -0.32), [-sg, 0]),
+      edge(fixed(x1, 0), fixed(x1, -0.2), [sg, 0]), edge(fixed(x1, -0.2), (i) => [w(i), -0.2], [0, 1]),
+      edge(fixed(x0, -0.32), (i) => [w(i), -0.45], [0, -1]),
+    ])
+    // The steel stringer the ties sit on shows as a white line under the track.
+    sweep(white, keep, [edge((i) => [w(i), -0.17], (i) => [w(i), -0.45], [sg, 0])])
+    const open = (i: number) => half(i, sg) < 1 || lower(F[ring(i)]) || inTunnel(ring(i)) || F[ring(i)].s < 58 || F[ring(i)].s > F[TUNNEL[1]].s
+    // The big north turn has white rails, the rest of the ride red ones.
+    const north = (f: TrackFrame) => f.p[1] > 57
+    const rail = (u: number, h: number, t: number) => [
+      edge((i) => [w(i), u], (i) => [w(i), u - h], [sg, 0]), edge((i) => [w(i) - sg * t, u], (i) => [w(i), u - h], [-sg, -0.4]), edge((i) => [w(i) - sg * t, u], (i) => [w(i), u], [0, 1]),
+    ]
+    sweep(red, keep, rail(1.15, 0.2, 0.17), (i) => open(i) || north(F[ring(i)]))
+    sweep(white, keep, rail(1.15, 0.2, 0.17), (i) => open(i) || !north(F[ring(i)]))
+    sweep(white, keep, rail(0.62, 0.1, 0.08), open)
+  }
+  for (let i = 0; i < N; i += 4) {
+    if (i > TUNNEL[0] + 4 && i < N - 30) continue
+    const f = F[i], g = GAUGE / 2 - 0.1
+    const c = (l: number, u: number, a: number) => add(on(f, l, u), mul(f.t, a))
+    poly(deck, [c(-g, -0.18, -0.13), c(g, -0.18, -0.13), c(g, -0.18, 0.13), c(-g, -0.18, 0.13)], f.up)
+    if (f.p[2] > 1.2) poly(deck, [c(-g, -0.34, -0.13), c(g, -0.34, -0.13), c(g, -0.34, 0.13), c(-g, -0.34, 0.13)], mul(f.up, -1))
   }
 }
-// Top (red band, deck, red band), the red sides, and the white stringer band
-// below them. No underside: the track is only ever seen from above or level.
-for (let i = 0; i < N; i++) {
-  const a = samples[i], b = samples[(i + 1) % N]
-  const A = section(a), B = section(b)
-  face(red, [A.L, A.Li, B.Li, B.L], [a.up, a.up, b.up, b.up])
-  face(deck, [A.Li, A.Ri, B.Ri, B.Li], [a.up, a.up, b.up, b.up])
-  face(red, [A.Ri, A.R, B.R, B.Ri], [a.up, a.up, b.up, b.up])
-  face(red, [A.L, B.L, B.Lb, A.Lb], [a.left, b.left, b.left, a.left])
-  const ra = mul(a.left, -1), rb = mul(b.left, -1)
-  face(red, [A.R, A.Rb, B.Rb, B.R], [ra, ra, rb, rb])
-  face(white, [A.Lb, B.Lb, B.Lh, A.Lh], [a.left, b.left, b.left, a.left])
-  face(white, [A.Rb, A.Rh, B.Rh, B.Rb], [ra, ra, rb, rb])
-}
-
-// ------------------------------------------------------- the structure -----
-// The lowest point a support under (x, y) can stand on: the ground, the top
-// of the station roof, or the top of another stretch of track it would
-// otherwise run through.
-const inside = (poly: [number, number][], x: number, y: number) => {
-  let c = false
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, yi] = poly[i], [xj, yj] = poly[j]
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c
-  }
-  return c
-}
-const local = (poly: [number, number][]) => poly.map(([x, y]) => [x - ANCHOR[0], y - ANCHOR[1]] as [number, number])
-const stationL = local([[STATION.x0, STATION.y0], [STATION.x1, STATION.y0], [STATION.x1, STATION.y1], [STATION.x0, STATION.y1]])
-const shedL = local(SHED)
-// Dense points along the track centreline, for "what's under me" queries.
-const probe = Array.from({ length: G }, (_, i) => { const [x, y] = planAt(gridS(i)); return { x, y, z: heightAt(gridS(i)), s: gridS(i) } })
-function floorAt(x: number, y: number, below: number, selfS: number, reach: number) {
-  let f = 0
-  if (inside(stationL, x, y)) f = STATION.ridge
-  if (inside(shedL, x, y)) f = Math.max(f, SHED_H)
-  for (const q of probe) {
-    const ds = Math.abs(q.s - selfS)
-    if (Math.min(ds, TOTAL - ds) < 8) continue
-    if (q.z - DEPTH >= below) continue
-    if (Math.hypot(q.x - x, q.y - y) < reach) f = Math.max(f, q.z)
-  }
-  return f
-}
-
-/** A vertical box between two plan points, `w` across, from z0 to z1. */
-function post(p: Part, a: [number, number], b: [number, number], w: number, z0: number, z1: number) {
-  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1
-  const nx = -dy / l, ny = dx / l
-  const c: [number, number][] = [
-    [a[0] + (nx * w) / 2, a[1] + (ny * w) / 2], [b[0] + (nx * w) / 2, b[1] + (ny * w) / 2],
-    [b[0] - (nx * w) / 2, b[1] - (ny * w) / 2], [a[0] - (nx * w) / 2, a[1] - (ny * w) / 2],
-  ]
-  const out: V3[] = [[nx, ny, 0], [dx / l, dy / l, 0], [-nx, -ny, 0], [-dx / l, -dy / l, 0]]
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4
-    face(p, [[c[i][0], c[i][1], z0], [c[j][0], c[j][1], z0], [c[j][0], c[j][1], z1], [c[i][0], c[i][1], z1]], out[i])
+/** The low model's track: one broad deck between red edges. */
+function broadTrack({ deck, red, white }: Parts) {
+  const keep = sections(15, 12), w = (sg: number) => (i: number) => sg * half(i, sg)
+  const ground = (i: number, u: number) => Math.max(u, 0.02 - F[ring(i)].p[2])
+  sweep(deck, keep, [
+    edge((i) => [w(1)(i), 0], (i) => [w(-1)(i), 0], [0, 1]),
+    edge((i) => [w(1)(i), ground(i, -0.4)], (i) => [w(-1)(i), ground(i, -0.4)], [0, -1]),
+  ])
+  for (const sg of [1, -1]) {
+    const e = [edge((i) => [w(sg)(i), 0.3], (i) => [w(sg)(i), ground(i, -0.4)], [sg, 0]), edge((i) => [w(sg)(i), 0.3], (i) => [w(sg)(i) - sg * 0.3, 0], [-sg, 0.5])]
+    const plain = (i: number) => lower(F[ring(i)]) || inTunnel(ring(i)), north = (i: number) => F[ring(i)].p[1] > 57
+    sweep(red, keep, e, (i) => plain(i) || north(i))
+    sweep(white, keep, e, (i) => plain(i) || !north(i))
+    sweep(deck, keep, e, (i) => !plain(i))
   }
 }
 
-/** A horizontal beam from a to b: its long sides and top. */
-function ledger(p: Part, a: [number, number], b: [number, number], w: number, z0: number, z1: number) {
-  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1
-  const nx = ((-dy / l) * w) / 2, ny = ((dx / l) * w) / 2
-  const P = (q: [number, number], k: number, z: number): V3 => [q[0] + nx * k, q[1] + ny * k, z]
-  face(p, [P(a, 1, z0), P(b, 1, z0), P(b, 1, z1), P(a, 1, z1)], [nx, ny, 0])
-  face(p, [P(a, -1, z0), P(a, -1, z1), P(b, -1, z1), P(b, -1, z0)], [-nx, -ny, 0])
-  face(p, [P(a, 1, z1), P(b, 1, z1), P(b, -1, z1), P(a, -1, z1)], [0, 0, 1])
-}
+// --------------------------------------------------------- the station -----
+// Roof outline, from the lidar and the 2024 aerial: north-west, north-east,
+// south-east, south-west; the pale southern bay follows on.
+const ROOF: P2[] = [[-1.9, 60.3], [5.5, 60.9], [9.9, 38], [2.7, 37]]
+const BAY: P2[] = [[2.7, 37], [9.9, 38], [9.2, 30.9], [4.6, 30]]
+const EAVE = 4.9, RIDGE = 6
+const OFFICES: [P2[], number][] = [[[[6.3, 51.2], [10.9, 51], [10.9, 58.9], [6, 57.8]], 2.6], [[[8.6, 44.2], [10.6, 44.4], [10.9, 51], [8, 51]], 2.9]]
+const HOUSE = rect(4.75, -4, 7.45, 12.5) // the workshop under the tunnel
+const STORE: P2[] = [[-2.1, -67.5], [-10, -66.5], [-9.1, -59.7], [-1.2, -60.6]]
+const SHOP: P2[] = [[12.9, 66], [9.3, 69.2], [8.8, 73.8], [18.5, 72.8], [17.7, 61], [14.4, 61.3]] // from its inner corner
+const inside = (q: P2[], x: number, y: number) => q.reduce((c, [xi, yi], i) => { const [xj, yj] = q[(i + q.length - 1) % q.length]; return yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi ? !c : c }, false)
+const mixP = (a: P2, b: P2, t: number): P2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 
-const BENT_EVERY = 5       // metres of track between bents
-const POST_ALONG = 2.4, POST_ACROSS = W - 0.4
-const LEDGER_H = 1.4, LEDGER_W = W - 0.8
-const LEVELS = [3.6, 7.4, 11.2, 15, 18.8]
-type Bent = { x: number; y: number; top: number; floor: number; dir: [number, number] }
-const bents: Bent[] = []
-for (let k = 0, count = Math.round(TOTAL / BENT_EVERY); k < count; k++) {
-  const s = (k * TOTAL) / count
-  const [x, y] = planAt(s)
-  const z = heightAt(s)
-  const [xa, ya] = planAt(s + 0.6), [xb, yb] = planAt(s - 0.6)
-  const b = Math.abs(bankGrid[Math.round((s * G) / TOTAL) % G])
-  // The deck's lowest edge, so the bent tucks under a banked track.
-  const top = z - DEPTH - HEADER - (Math.sin(b) * W) / 2 + 0.3
-  const floor = floorAt(x, y, z - 1.5, s, 2.4)
-  const l = Math.hypot(xa - xb, ya - yb) || 1
-  bents.push({ x, y, top, floor, dir: [(xa - xb) / l, (ya - yb) / l] })
-}
-for (const b of bents) {
-  if (b.top - b.floor < 0.6) continue
-  const h = POST_ALONG / 2
-  post(white, [b.x - b.dir[0] * h, b.y - b.dir[1] * h], [b.x + b.dir[0] * h, b.y + b.dir[1] * h], POST_ACROSS, b.floor, b.top)
-}
-// Ledgers between neighbouring bents at the common levels, wherever both
-// ends stand clear of the track above and of anything below.
-for (let k = 0; k < bents.length; k++) {
-  const a = bents[k], b = bents[(k + 1) % bents.length]
-  for (const lv of LEVELS) {
-    const z1 = lv + LEDGER_H / 2, z0 = lv - LEDGER_H / 2
-    if (z1 > Math.min(a.top, b.top) - 1.2) continue
-    if (z0 < Math.max(a.floor, b.floor) + 0.8) continue
-    ledger(white, [a.x, a.y], [b.x, b.y], LEDGER_W, z0, z1)
+const TW = 1.75
+/** How far something from z0 to z1 may reach out beside frame i, up to `most`, before it meets a train on another track. */
+function room(i: number, sg: number, most: number, z0: number, z1: number) {
+  let w = most
+  for (let m = -10; m <= 10; m += 5) for (let j = 0; j < N; j += 2) {
+    const f = F[ring(i + m)], d = sub(F[j].p, f.p), l = dot(d, flat(f.left)) * sg, z = F[j].p[2]
+    if (Math.min(Math.abs(i + m - j), N - Math.abs(i + m - j)) < 30 || l <= 0 || Math.abs(dot(d, flat(f.t))) > 1 || z - 0.45 > z1 || z + 2.1 < z0) continue
+    w = Math.min(w, Math.max(1.2, l - 1.05))
   }
+  return w
 }
+/** The tunnel's roof line, over the track at frame i. */
+const tunnelTop = (i: number) => { const u = (i - TUNNEL[0]) / (TUNNEL[1] - TUNNEL[0]); return u < 0.12 ? 7.7 + u * 4 : u < 0.4 ? 8.18 : 8.18 - ((u - 0.4) / 0.6) * 3.1 }
 
-// ------------------------------------------------------------- buildings ---
-{
-  // The station: four walls and a pitched roof, ridge north–south.
-  const [x0, y0] = [STATION.x0 - ANCHOR[0], STATION.y0 - ANCHOR[1]]
-  const [x1, y1] = [STATION.x1 - ANCHOR[0], STATION.y1 - ANCHOR[1]]
-  const e = STATION.eaves, r = STATION.ridge, xm = (x0 + x1) / 2
-  face(station, [[x0, y0, 0], [x1, y0, 0], [x1, y0, e], [x0, y0, e]], [0, -1, 0])
-  face(station, [[x1, y1, 0], [x0, y1, 0], [x0, y1, e], [x1, y1, e]], [0, 1, 0])
-  face(station, [[x0, y1, 0], [x0, y0, 0], [x0, y0, e], [x0, y1, e]], [-1, 0, 0])
-  face(station, [[x1, y0, 0], [x1, y1, 0], [x1, y1, e], [x1, y0, e]], [1, 0, 0])
-  station.tri([x0, y0, e], [x1, y0, e], [xm, y0, r])
-  station.tri([x1, y1, e], [x0, y1, e], [xm, y1, r])
-  const nw = unit([-(r - e), 0, xm - x0]), ne = unit([r - e, 0, x1 - xm])
-  face(roof, [[x0, y0, e], [xm, y0, r], [xm, y1, r], [x0, y1, e]], nw)
-  face(roof, [[xm, y0, r], [x1, y0, e], [x1, y1, e], [xm, y1, r]], ne)
-  // The small shed: a box.
-  const s = shedL
-  for (let i = 0; i < 4; i++) {
-    const a = s[i], b = s[(i + 1) % 4]
-    face(station, [[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], SHED_H], [a[0], a[1], SHED_H]], [b[1] - a[1], -(b[0] - a[0]), 0])
-  }
-  face(roof, s.map(([x, y]): V3 => [x, y, SHED_H]), [0, 0, 1])
-}
-
-// ------------------------------------------------------------- the sign ----
-// CYCLONE in red block letters on a white board, hung on the side of the
-// crest just under the track, once on the west face (read from West 10th
-// Street and the Wonder Wheel) and once on the east. Measured off the Wonder
-// Wheel and West 10th Street photos against the 23 m crest: letters about
-// 2 m tall and nearly as wide, the word about 12 m long, its top a metre and
-// a half under the rails, under the flat top of the hump.
-const letters = new Part()
-const SIGN = { cap: 2.0, top: 21.3, depth: 0.25, board: 0.12 }
-// Glyphs on a 5 × 7 grid: each a few convex polygons (bars and diagonals).
-const R = (x0: number, y0: number, x1: number, y1: number): [number, number][] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
-const S = 1.5 // stroke
-const GLYPHS: Record<string, [number, number][][]> = {
-  C: [R(0, 0, S, 7), R(0, 7 - S, 5, 7), R(0, 0, 5, S)],
-  Y: [[[0, 7], [1.6, 7], [3.2, 3.3], [1.8, 3.3]], [[3.4, 7], [5, 7], [3.2, 3.3], [1.8, 3.3]], R(1.8, 0, 3.2, 3.4)],
-  L: [R(0, 0, S, 7), R(0, 0, 4.6, S)],
-  O: [R(0, 0, S, 7), R(5 - S, 0, 5, 7), R(0, 0, 5, S), R(0, 7 - S, 5, 7)],
-  N: [R(0, 0, S, 7), R(5 - S, 0, 5, 7), [[0, 7], [S, 7], [5, 0], [5 - S, 0]]],
-  E: [R(0, 0, S, 7), R(0, 7 - S, 4.8, 7), R(0, 2.8, 4.2, 4.2), R(0, 0, 4.8, S)],
-}
-const WORD = 'CYCLONE', ADVANCE = 6.2, UNIT = SIGN.cap / 7
-const WORD_W = (WORD.length * ADVANCE - (ADVANCE - 5)) * UNIT
-{
-  // Along a straight chord of the crest, by its highest point.
-  let top = 0
-  for (let i = 1; i < N; i++) if (samples[i].p[2] > samples[top].p[2]) top = i
-  const c = samples[top]
-  const along = unit([c.t[0], c.t[1], 0])          // the direction of travel, south-ish
-  const west: V3 = [along[1], -along[0], 0]         // right of travel: west
-  const deckAt = (q: V3) => {
-    let best = Infinity, z = 0
-    for (const p of probe) {
-      const d = Math.hypot(p.x - q[0], p.y - q[1])
-      if (d < best && p.z > 15) { best = d; z = p.z }
+function buildings(P: Parts, detail: boolean) {
+  const { white, roof, red, navy, deck } = P
+  // Station roof: two pitches, gable ends, and arcades of posts and fascia.
+  const [nw, ne, se, sw] = ROOF, up = (q: P2, z: number): V3 => [q[0], q[1], z]
+  // The southern bay's western pitch is white in every aerial since 2012.
+  const bays: [P2, P2, P2, P2, Part][] = [[nw, ne, se, sw, roof], [BAY[0], BAY[1], BAY[2], BAY[3], white]]
+  for (const [a, b, c, d, west] of bays) {
+    const r0 = mixP(a, b, 0.5), r1 = mixP(d, c, 0.5)
+    for (const [e0, e1] of [[a, d], [b, c]]) {
+      const out: V3 = [e0[0] - r0[0], e0[1] - r0[1], 6]
+      poly(e0 === a ? west : roof, [up(e0, EAVE), up(e1, EAVE), up(r1, RIDGE), up(r0, RIDGE)], out)
+      poly(white, [up(e0, EAVE - 0.12), up(e1, EAVE - 0.12), up(r1, RIDGE - 0.12), up(r0, RIDGE - 0.12)], mul(out, -1))
+      const n: V3 = [e0[0] - r0[0], e0[1] - r0[1], 0]
+      poly(white, [up(e0, EAVE - 0.55), up(e1, EAVE - 0.55), up(e1, EAVE), up(e0, EAVE)], n)
+      poly(white, [up(e0, EAVE - 0.55), up(e1, EAVE - 0.55), up(e1, EAVE), up(e0, EAVE)], mul(n, -1))
     }
-    return z
   }
-  const zBase = SIGN.top - SIGN.cap
-  for (const side of [1, -1]) {
-    const normal = mul(west, side)
-    // Shifted 1.5 m back from the apex, so the first drop, which bends west
-    // as it falls, doesn't cut across the last letter.
-    const base = add(add([c.p[0], c.p[1], 0], mul(along, -1.5)), mul(normal, W / 2 + 0.05))
-    // From the west, facing east, the viewer's right is south, the direction
-    // of travel over the crest; from the east it is north.
-    const right = side === 1 ? along : mul(along, -1)
-    // The board: from under the letters up to the red side of the track, in
-    // a few strips so its top follows the crest.
-    const half = WORD_W / 2 + 0.5, strips = 4
-    const P0 = (u: number, d: number, z: number): V3 => add(add(base, mul(right, u)), add(mul(normal, d), [0, 0, z]))
-    const topAt = (u: number) => Math.max(deckAt(P0(u, 0, 0)) - DEPTH, SIGN.top + 0.25)
-    for (let k = 0; k < strips; k++) {
-      const u0 = -half + (2 * half * k) / strips, u1 = -half + (2 * half * (k + 1)) / strips
-      face(white, [P0(u0, SIGN.board, zBase - 0.35), P0(u1, SIGN.board, zBase - 0.35), P0(u1, SIGN.board, topAt(u1)), P0(u0, SIGN.board, topAt(u0))], normal)
-    }
-    face(white, [P0(-half, 0, zBase - 0.35), P0(half, 0, zBase - 0.35), P0(half, SIGN.board, zBase - 0.35), P0(-half, SIGN.board, zBase - 0.35)], [0, 0, -1])
-    for (let li = 0; li < WORD.length; li++) {
-      const x0 = -WORD_W / 2 + li * ADVANCE * UNIT
-      for (const poly of GLYPHS[WORD[li]]) {
-        const P = (g: [number, number], d: number): V3 => P0(x0 + g[0] * UNIT, SIGN.board + d, zBase + g[1] * UNIT)
-        // The front face (convex), then the side walls, each facing away
-        // from the polygon's centre.
-        face(letters, poly.map((g) => P(g, SIGN.depth)), normal)
-        const cen = poly.reduce((s, g) => [s[0] + g[0] / poly.length, s[1] + g[1] / poly.length], [0, 0]) as [number, number]
-        for (let i = 0; i < poly.length; i++) {
-          const g0 = poly[i], g1 = poly[(i + 1) % poly.length]
-          const out = unit(cross(sub(P(g1, 0), P(g0, 0)), normal))
-          const mid = P([(g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2], 0)
-          face(letters, [P(g0, 0), P(g1, 0), P(g1, SIGN.depth), P(g0, SIGN.depth)], dot(out, sub(mid, P(cen, 0))) >= 0 ? out : mul(out, -1))
-        }
+  for (const [a, b, out] of [[nw, ne, [0, 1, 0]], [BAY[3], BAY[2], [0, -1, 0]]] as [P2, P2, V3][]) {
+    const g = [up(a, EAVE - 0.12), up(b, EAVE - 0.12), up(mixP(a, b, 0.5), RIDGE)]
+    poly(white, g, out); poly(white, g, mul(out, -1))
+  }
+  // Posts, and the platforms either side of the track with their red front.
+  const west = [nw, sw, BAY[3]], east = [ne, se, BAY[2]]
+  for (const [side, sg] of [[west, 1], [east, -1]] as const) for (let k = 0; k < 2; k++) {
+    const a = side[k], b = side[k + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / (detail ? 4.6 : 11)))
+    const d = unit([b[0] - a[0], b[1] - a[1], 0])
+    for (let j = 0; j <= n; j++) {
+      if (k && !j) continue
+      const q = mixP(a, b, 0.01 + (0.98 * j) / n), inn: V3 = mul([d[1], -d[0], 0], -sg * 0.25)
+      const foot: V3 = [q[0] + inn[0], q[1] + inn[1], 0]
+      bar(white, foot, [foot[0], foot[1], EAVE - 0.2], d, detail ? 0.22 : 0.4)
+      if (detail && j < n) { // the segmental arch of the arcade
+        const q1 = mixP(a, b, 0.01 + (0.98 * (j + 1)) / n), A = (t: number, z: number): V3 => [...mixP([foot[0], foot[1]], [q1[0] + inn[0], q1[1] + inn[1]], t), z]
+        const z = (t: number) => EAVE - 1.15 + 0.62 * (1 - (2 * t - 1) ** 2)
+        for (let m = 0; m < 4; m++) for (const s of [1, -1]) poly(white, [A(m / 4, z(m / 4)), A((m + 1) / 4, z((m + 1) / 4)), A((m + 1) / 4, EAVE - 0.5), A(m / 4, EAVE - 0.5)], [-d[1] * s, d[0] * s, 0])
       }
     }
   }
+  const st = sections(9, 9, TUNNEL[1], N + 26).map((i) => F[ring(i)])
+  for (const sg of [1, -1]) for (let k = 0; k + 1 < st.length; k++) {
+    const e = (f: TrackFrame, l: number, z: number): V3 => { const q = add(f.p, mul(flat(f.left), sg * l)); return [q[0], q[1], z] }
+    const a = st[k], b = st[k + 1], h = 1.45, wide = (f: TrackFrame) => room(F.indexOf(f), sg, sg > 0 ? 3.1 : 2.9, 0, 2.6), wa = wide(a), wb = wide(b)
+    poly(deck, [e(a, 1.15, h), e(b, 1.15, h), e(b, wb, h), e(a, wa, h)], [0, 0, 1])
+    poly(red, [e(a, wa, 0), e(b, wb, 0), e(b, wb, h), e(a, wa, h)], mul(flat(a.left), sg))
+    poly(red, [e(a, 1.15, 0), e(b, 1.15, 0), e(b, 1.15, h), e(a, 1.15, h)], mul(flat(a.left), -sg))
+    if (!k || k + 2 === st.length) { const f = k ? b : a, w = wide(f); poly(red, [e(f, 1.15, 0), e(f, w, 0), e(f, w, h), e(f, 1.15, h)], mul(f.t, k ? 1 : -1)) }
+    if (detail) for (const u of [2.1, 2.55]) bar(u > 2.3 ? red : white, e(a, wa - 0.06, u), e(b, wb - 0.06, u), [0, 0, 1], 0.12)
+  }
+
+  // The brake tunnel: white boarded walls and a flat grey roof over the track.
+  const tk = sections(detail ? 7 : 12, detail ? 4 : 9, TUNNEL[0], TUNNEL[1])
+  const tp = (i: number, l: number, z: number): V3 => { const q = add(F[i].p, mul(flat(F[i].left), l)); return [q[0], q[1], z] }
+  // Half its width on each side, and the eave's 0.15 m beyond.
+  const zb = (m: number) => Math.max(0, F[m].p[2] - 0.65)
+  const side = [1, -1].map((sg) => new Map(tk.map((i) => [i, sg * (room(i, sg, TW + 0.2, zb(i), tunnelTop(i)) - 0.15)] as const)))
+  const wall = (i: number, sg: number) => side[sg > 0 ? 0 : 1].get(i)!, eave = (i: number, sg: number) => wall(i, sg) + 0.15 * sg
+  for (let k = 0; k + 1 < tk.length; k++) {
+    const i = tk[k], j = tk[k + 1]
+    for (const sg of [1, -1]) {
+      const n = mul(flat(F[i].left), sg), v = -0.1 * sg, [wi, wj, ei, ej] = [wall(i, sg), wall(j, sg), eave(i, sg), eave(j, sg)]
+      poly(white, [tp(i, wi, zb(i)), tp(j, wj, zb(j)), tp(j, wj, tunnelTop(j)), tp(i, wi, tunnelTop(i))], n)
+      poly(deck, [tp(i, wi + v, zb(i)), tp(j, wj + v, zb(j)), tp(j, wj + v, tunnelTop(j)), tp(i, wi + v, tunnelTop(i))], mul(n, -1))
+      poly(white, [tp(i, ei, tunnelTop(i) - 0.15), tp(j, ej, tunnelTop(j) - 0.15), tp(j, ej, tunnelTop(j) + 0.08), tp(i, ei, tunnelTop(i) + 0.08)], n)
+    }
+    const across = (dz: number, f: (i: number, sg: number) => number) => [tp(i, f(i, 1), tunnelTop(i) + dz), tp(j, f(j, 1), tunnelTop(j) + dz), tp(j, f(j, -1), tunnelTop(j) + dz), tp(i, f(i, -1), tunnelTop(i) + dz)]
+    poly(roof, across(0.08, eave), [0, 0, 1])
+    poly(white, across(-0.15, eave), [0, 0, -1])
+    poly(white, [tp(i, wall(i, 1), zb(i)), tp(j, wall(j, 1), zb(j)), tp(j, wall(j, -1), zb(j)), tp(i, wall(i, -1), zb(i))], [0, 0, -1])
+  }
+  for (const [i, s] of [[TUNNEL[0], -1], [TUNNEL[1], 1]] as const) {
+    const t = tunnelTop(i), n = mul(F[i].t, s)
+    for (const sg of [1, -1]) { const w = wall(i, sg), v = w - 0.1 * sg; poly(white, [tp(i, w, zb(i)), tp(i, v, zb(i)), tp(i, v, t), tp(i, w, t)], n) }
+    poly(white, [tp(i, eave(i, 1), t - 0.15), tp(i, eave(i, -1), t - 0.15), tp(i, eave(i, -1), t + 0.08), tp(i, eave(i, 1), t + 0.08)], n)
+  }
+
+  // Offices beside the station, the workshop under the tunnel.
+  for (const [q, h] of OFFICES) prism(white, q, 0, h, roof)
+  prism(white, HOUSE, 0, 2.55, roof)
+  // The store inside the south turn (way/248496460): a low gable, ridge east to west.
+  const [q0, q1, q2, q3] = STORE, e0 = mixP(q0, q3, 0.5), e1 = mixP(q1, q2, 0.5)
+  prism(white, [q0, q1, q2, q3], 0, 3, null)
+  poly(roof, [up(q0, 3), up(q1, 3), up(e1, 4.5), up(e0, 4.5)], [0, -1, 3]); poly(roof, [up(q3, 3), up(q2, 3), up(e1, 4.5), up(e0, 4.5)], [0, 1, 3])
+  poly(white, [up(q0, 3), up(q3, 3), up(e0, 4.5)], [1, 0, 0]); poly(white, [up(q1, 3), up(q2, 3), up(e1, 4.5)], [-1, 0, 0])
+  if (detail) for (const [y, w] of [[1.2, 1.1], [5.2, 0.9], [9.2, 1.3]] as P2[]) {
+    const x = HOUSE[0][0], pane = (o: number, g: number, p: Part) => poly(p, [[x - o, y - w / 2 - g, 1.1 - g], [x - o, y + w / 2 + g, 1.1 - g], [x - o, y + w / 2 + g, 2 + g], [x - o, y - w / 2 - g, 2 + g]], [-1, 0, 0])
+    if (y < 3) pane(0.02, 0.14, red)
+    pane(0.04, 0, navy)
+  }
+
+  // The Surf Avenue corner: the shop with its grey shutter, plain; the deep
+  // white beam that carries on round the entrance yard; the two booths.
+  prism(white, SHOP, 0, 3.5, roof)
+  const S0 = SHOP[2], S1 = SHOP[3], sd = unit([S1[0] - S0[0], S1[1] - S0[1], 0]), sn: V3 = [-sd[1], sd[0], 0]
+  const front = (x: number, z: number, o: number): V3 => [S0[0] + sd[0] * x + sn[0] * o, S0[1] + sd[1] * x + sn[1] * o, z]
+  poly(roof, [front(1.7, 0.1, 0.05), front(9.3, 0.1, 0.05), front(9.3, 2.55, 0.05), front(1.7, 2.55, 0.05)], sn)
+  if (detail) poly(roof, [front(0.3, 0.05, 0.05), front(1.25, 0.05, 0.05), front(1.25, 2.2, 0.05), front(0.3, 2.2, 0.05)], sn)
+  const yard: P2[] = [[18.6, 72.9], S0, [0.4, 73.8], [-5.9, 68.3], [-5.9, 59.6]]
+  for (let k = 0; k + 1 < yard.length; k++) {
+    const a = yard[k], b = yard[k + 1], d = unit([b[0] - a[0], b[1] - a[1], 0])
+    bar(white, [a[0] - d[0] * 0.12, a[1] - d[1] * 0.12, 3.6], [b[0] + d[0] * 0.12, b[1] + d[1] * 0.12, 3.6], [0, 0, 1], 0.75, 0.35, true)
+    if (k) { const n = detail ? 2 : 1; for (let j = 1; j <= n; j++) { const q = mixP(a, b, j / n); bar(white, [...q, 0], [...q, 3.3], d, 0.3) } }
+  }
+  prism(red, rect(-7.3, 61, -5.2, 65.4), 0, 2.75)
+  if (detail) { // the serving hatch and the sign board, plain
+    prism(white, rect(-7.42, 60.9, -5.1, 65.5), 2.75, 3.25, red)
+    poly(navy, [[-7.32, 62, 1.1], [-7.32, 64.6, 1.1], [-7.32, 64.6, 2.2], [-7.32, 62, 2.2]], [-1, 0, 0])
+  }
+  // The ticket booth, blue under a red CYCLONE board.
+  const bx: P2 = [-5.6, 71.2], bd: V3 = unit([-0.75, 0.66, 0]), bs: V3 = [-bd[1], bd[0], 0]
+  const booth = (r: number, o = 0): P2[] => [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([i, j]) => [bx[0] + bd[0] * r * i + bs[0] * (r + o) * j, bx[1] + bd[1] * r * i + bs[1] * (r + o) * j])
+  prism(navy, booth(1.05), 0, 2.2, null)
+  prism(red, booth(1.15), 2.2, 2.95, navy, true)
+  if (detail) for (const s of [1, -1]) word(white, null, (u, v, w) => { const o = mul(bd, s * (1.16 + w)), r = mul(bs, s * (u - 0.86)); return [bx[0] + o[0] + r[0], bx[1] + o[1] + r[1], 2.38 + v] }, 0.22, 0.03)
 }
 
-// ---------------------------------------------------------------- output ---
-// Palette: the white steel is `trim`; the station walls `stone` and roofs
-// `roof`. Two finishes carry the ride's identity: the brown-grey weathered
-// deck boards, and one muted red for the rails and fencing, pulled towards
-// the palette's lightness. The sign's letters are the same red as neon.
-const RED = finish('cyclone-red', 0xb94a42)
-const parts = [
-  { part: deck, material: finish('cyclone-deck', 0x8e7462) },
-  { part: red, material: RED },
-  { part: letters, material: finish('neon-cyclone-red', 0xb94a42) },
-  { part: white, material: PALETTE.trim },
-  { part: station, material: PALETTE.stone },
-  { part: roof, material: PALETTE.roof },
-]
-const triangles = parts.reduce((sum, { part }) => sum + part.triangles, 0)
-
-// Report: length, steepest descent, the elements and an energy check.
-let len3 = 0, steep = 0, maxZ = 0
-const S3 = Array.from({ length: G }, (_, i) => gridS(i))
-const s3: number[] = [0]
-for (let i = 0; i < G; i++) {
-  const a = S3[i], b = S3[(i + 1) % G] || TOTAL
-  const [x0, y0] = planAt(a), [x1, y1] = planAt(b), z0 = heightAt(a), z1 = heightAt(b)
-  const d = Math.hypot(x1 - x0, y1 - y0, z1 - z0)
-  len3 += d
-  s3.push(len3)
-  maxZ = Math.max(maxZ, z0)
-  steep = Math.max(steep, (Math.atan2(z0 - z1, Math.hypot(x1 - x0, y1 - y0)) * 180) / Math.PI)
-}
-console.log(`track ${len3.toFixed(0)} m (${TOTAL.toFixed(0)} m in plan), ${N} sections, crest ${maxZ.toFixed(1)} m, steepest descent ${steep.toFixed(0)}°, ${bents.length} bents`)
-{
-  // Energy: from the crest, v²/2g = h_crest − h − loss, the loss 2.5 m of
-  // head per 100 m of track. Speeds at each element, and the slowest point.
-  const LOSS = 0.025
-  let crestI = 0
-  for (let i = 0; i < G; i++) if (heightAt(S3[i]) > heightAt(S3[crestI])) crestI = i
-  const zc = heightAt(S3[crestI]) + 0.3 // the train crests at walking pace
-  let worst = { v: Infinity, s: 0, z: 0 }
-  const vAt = (i: number) => {
-    const travelled = (s3[i] - s3[crestI] + len3) % len3
-    const head = zc - heightAt(S3[i]) - LOSS * travelled
-    return { v: Math.sign(head) * Math.sqrt(2 * 9.81 * Math.abs(head)), travelled }
+// ------------------------------------------------------- the structure -----
+/**
+ * The frame's members are drawn about half as thick again as the real ones, a
+ * little stylised so that they read and do not shimmer (the user's wish).
+ * The steel frame: a bent every bay (two posts that run on up past the deck
+ * to carry the handrail, a beam under the track), ties at common levels along
+ * and across, and the riveted diagonal bracing. A lower track takes the posts
+ * of the one above where they stand beside it, as on the real ride.
+ */
+const SPOTS: P2[] = []
+for (let o = -0.6; o < 5; o += 0.2) for (const m of [0, 0.5, -0.5, 1, -1, 1.5, -1.5]) SPOTS.push([Math.abs(o) < 0.01 ? 0 : o, m])
+SPOTS.sort((a, b) => Math.abs(a[0]) + 0.8 * Math.abs(a[1]) - Math.abs(b[0]) - 0.8 * Math.abs(b[1]))
+function structure(p: Part, detail: boolean) {
+  const free = clearOf(F, { hw: 0.9, hi: 2, w: 1.8, depth: 0.45 }), LV = detail ? 3.3 : 6.6
+  const T = F.slice(TUNNEL[0], TUNNEL[1] + 1)
+  const roofed = (q: V3) => (q[2] < 6 && (inside(ROOF, q[0], q[1]) || inside(BAY, q[0], q[1]) || inside(STORE, q[0], q[1]))) ||
+    T.some((f, k) => k % 3 === 0 && Math.abs(dot(sub(q, f.p), f.t)) < 0.9 && Math.abs(dot(sub(q, f.p), flat(f.left))) < 2 && q[2] < tunnelTop(TUNNEL[0] + k) + 0.15 && q[2] > f.p[2] - 0.8)
+  const clear = (a: V3, b: V3, own: number, r = 0.08) => {
+    if (!free([a, b], r, own, 3)) return false
+    const n = Math.ceil(Math.hypot(...sub(b, a)) / 0.7)
+    for (let k = 0; k <= n; k++) if (roofed(add(a, mul(sub(b, a), k / n)))) return false
+    return true
   }
-  // From the crest round to the brakes (the lift and station are powered).
-  const stationI = Math.round((knotS[ELEMENTS.find((e) => e.name.startsWith('return'))!.knot + 9] * G) / TOTAL)
-  for (let i = (crestI + 10) % G; i !== stationI; i = (i + 1) % G) {
-    const { v } = vAt(i)
-    if (v < worst.v) worst = { v, s: S3[i], z: heightAt(S3[i]) }
+  type Post = { x: number; y: number; top: number }
+  type Bent = { i: number; z: number; d: V3; post: (Post | null)[] }
+  const posts: Post[] = [], bents: Bent[] = [], lost: string[] = []
+  // Bays of 3 m on the straights and 3.7 m round the turns, as photographed.
+  for (let s = 58 / STEP; s < TUNNEL[1]; ) {
+    const i = ring(s), f = F[i], a = flat(f.t), b = flat(F[ring(i + 8)].t)
+    bents.push({ i, z: f.p[2], d: a, post: [null, null] })
+    s += (dot(a, b) < 0.95 ? 3.7 : 3) * (detail ? 1 : 2.1) / STEP
   }
-  for (const e of ELEMENTS) {
-    const i0 = Math.round((knotS[e.knot] * G) / TOTAL) % G
-    const next = ELEMENTS[ELEMENTS.indexOf(e) + 1]
-    const i1 = next ? Math.round((knotS[next.knot] * G) / TOTAL) % G : G
-    let hi = -Infinity, lo = Infinity
-    for (let i = i0; i < i1; i++) { hi = Math.max(hi, heightAt(S3[i])); lo = Math.min(lo, heightAt(S3[i])) }
-    const [x, y] = planAt(S3[i0])
-    const speed = i0 <= crestI ? 'powered' : `v ${(vAt(i0).v * 3.6).toFixed(0)} km/h`
-    console.log(`  ${e.name.padEnd(30)} s ${s3[i0].toFixed(0).padStart(4)} m  at (${x.toFixed(0)}, ${y.toFixed(0)})  z ${lo.toFixed(1)}–${hi.toFixed(1)} m  ${speed}`)
-  }
-  // Drops: descents of more than a metre between a local top and bottom.
-  let drops = 0, peak = heightAt(S3[0]), falling = false
-  for (let i = 1; i <= G; i++) {
-    const z = heightAt(S3[i % G])
-    if (falling) {
-      peak = Math.min(peak, z)
-      if (z > peak + 1) { falling = false; peak = z }
-    } else {
-      peak = Math.max(peak, z)
-      if (z < peak - 1) { falling = true; drops++; peak = z }
+  const order = [...bents].sort((a, b) => b.z - a.z), W = detail ? 0.3 : 0.46
+  for (const b of order) {
+    if (b.z < 1.3) continue
+    const f = F[b.i], l = flat(f.left), tun = inTunnel(b.i)
+    for (const [k, sg] of [[0, 1], [1, -1]]) {
+      const w = tun ? 1.9 : half(b.i, sg) + 0.06, edgeZ = f.p[2] + dot(f.left, [0, 0, 1]) * sg * w
+      const spot = (o: number): P2 => [f.p[0] + l[0] * sg * o, f.p[1] + l[1] * sg * o]
+      const under = edgeZ - (tun ? 0.75 : 0.5), rail = tun || lower(f) || w < 1.06 ? under : edgeZ + 1.12
+      // A post already standing for a higher track.
+      const c = spot(w), reach = lower(f) ? 2 : detail ? 1.2 : 2, across = detail ? 0.75 : 1.2
+      const share = posts.find((q) => { const d: V3 = [q.x - c[0], q.y - c[1], 0]; return q.top > under && Math.abs(dot(d, b.d)) < reach && Math.abs(dot(d, l)) < across })
+      let at: Post | null = share ?? null
+      for (const [o, m] of SPOTS) {
+        if (at) break
+        const q = spot(o + w), x = q[0] + b.d[0] * m, y = q[1] + b.d[1] * m, own = !o && !m
+        if (!clear([x, y, 0], [x, y, under], b.i) || (!own && !clear([x, y, under], [...c, under], b.i))) continue
+        at = { x, y, top: under }
+        bar(p, [x, y, 0], [x, y, own && rail > under && free([[x, y, under], [x, y, rail]], 0.08, b.i, 3) ? rail : under], b.d, W)
+        posts.push(at)
+      }
+      if (!at) { lost.push(`${c.map((v) => v.toFixed(0)).join(',')}@${f.p[2].toFixed(0)}`); continue }
+      b.post[k] = at
+      const away = Math.hypot(at.x - c[0], at.y - c[1])
+      if (detail && away > 0.3 && rail > under && free([[...c, under], [...c, rail]], 0.07, b.i, 3)) bar(p, [...c, under - 0.1], [...c, rail], b.d, 0.13)
+    }
+    // The beam under the deck, out to whatever carries it.
+    const [A, B] = b.post, e = (k: number, sg: number): V3 => { const q = b.post[k], low = q && Math.hypot(q.x - f.p[0], q.y - f.p[1]) > 2.2 ? 0.6 : 0; return q ? [q.x, q.y, f.p[2] + f.left[2] * sg * 1.4 - (tun ? 0.75 : 0.5) - low] : on(f, sg * half(b.i, sg), -0.5) }
+    if ((A || B) && (detail || tun)) {
+      const own = (sg: number) => on(f, sg * (half(b.i, sg) - 0.03), tun ? -0.75 : -0.5), end = (k: number, sg: number) => (free([own(sg), e(k, sg)], 0.1, b.i, 3) ? e(k, sg) : own(sg))
+      bar(p, end(0, 1), end(1, -1), [0, 0, 1], detail ? 0.34 : 0.46, detail ? 0.28 : 0.4)
     }
   }
-  console.log(`  ${drops} drops`)
-  console.log(`  slowest after the first drop: ${(worst.v * 3.6).toFixed(0)} km/h at z ${worst.z.toFixed(1)} m`)
-  if (!(worst.v > 2)) throw new Error('energy check failed: a hill the train cannot clear')
-}
-if (triangles > 6500) throw new Error(`Triangle budget exceeded: ${triangles}`)
-const glb = writeGlb('Coney Island Cyclone', parts, {
-  license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor',
-  bearing: 0, elevation: 0, crest: 23, trackLength: Math.round(len3),
-})
-if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/coney-island-cyclone.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
-console.log(`anchor ${(LON0 + ANCHOR[0] / MX).toFixed(7)}, ${(LAT0 + ANCHOR[1] / MY).toFixed(7)}`)
+  const done = new Set<string>(), id = (q: Post) => posts.indexOf(q)
+  const once = (a: Post, b: Post, kind: string) => { const k = [id(a), id(b)].sort((x, y) => x - y).join('-') + kind; if (done.has(k)) return false; done.add(k); return true }
+  const P = (q: Post, z: number): V3 => [q.x, q.y, z]
+  bents.forEach((b, k) => {
+    const c = bents[k + 1], [A, B] = b.post
+    // Ties across the bent.
+    if (A && B && A !== B) for (let z = LV; z < Math.min(A.top, B.top) - 1; z += LV) if (detail && once(A, B, `x${z}`) && clear(P(A, z), P(B, z), b.i, 0.13)) rod(p, P(A, z), P(B, z), 0.13)
+    if (!c) return
+    for (const s of [0, 1]) {
+      const a = b.post[s], e = c.post[s]
+      if (!a || !e || a === e || Math.hypot(a.x - e.x, a.y - e.y) > (detail ? 5.5 : 11)) continue
+      const top = Math.min(a.top, e.top)
+      for (let z = LV; z < top - 0.9; z += LV) if (once(a, e, `y${z}`) && clear(P(a, z), P(e, z), b.i, 0.14)) (detail ? rod(p, P(a, z), P(e, z), 0.14) : bar(p, P(a, z), P(e, z), [0, 0, 1], 0.42, 0.28))
+      // One diagonal to a panel, turned about from bay to bay and storey to storey.
+      if (!detail && top < 7) continue
+      for (let z = 0, m = 0; z < top - 1.4; z += LV, m++) {
+        const hi = [Math.min(z + LV, a.top), Math.min(z + LV, e.top)], q = (k + m) % 2 ? [P(a, z), P(e, hi[1])] : [P(a, hi[0]), P(e, z)]
+        if (once(a, e, `d${m}`) && clear(q[0] as V3, q[1] as V3, b.i, 0.13)) rod(p, q[0] as V3, q[1] as V3, detail ? 0.12 : 0.19)
+      }
+    }
+  })
+  const bare = bents.filter((b) => b.z > 2 && !b.post[0] && !b.post[1]).map((b) => F[b.i].p.map((v) => v.toFixed(0)).join(','))
+  if (bare.length) console.log('bents without any post at', bare.join(' '))
+  if (lost.length) console.log('no clear footing for posts at', lost.join(' '))
+  console.log(`${detail ? 'detail' : 'low'}: ${bents.length} bents, ${posts.length} posts`)
 
-// Clearance report for development: stretches of track that pass within a
-// deck's width of each other in plan, with too little height between them.
-if (process.env.CLEARANCE) {
-  const seen = new Set<string>()
-  for (let i = 0; i < G; i += 2) for (let k = i + 2; k < G; k += 2) {
-    const a = probe[i], b = probe[k]
-    const ds = Math.abs(a.s - b.s)
-    if (Math.min(ds, TOTAL - ds) < 12) continue
-    const d = Math.hypot(a.x - b.x, a.y - b.y), dz = Math.abs(a.z - b.z)
-    if (d < W + 0.3 && dz < 4.2) {
-      const key = `${Math.round(a.s / 10)}-${Math.round(b.s / 10)}`
-      if (seen.has(key)) continue
-      seen.add(key)
-      console.log(`clash s=${a.s.toFixed(0)} & ${b.s.toFixed(0)} at (${(a.x + ANCHOR[0]).toFixed(1)}, ${(a.y + ANCHOR[1]).toFixed(1)}) plan ${d.toFixed(1)} dz ${dz.toFixed(1)}`)
+  // The flat braced trusses across the two big turns, 13.3 m up.
+  const truss = (a0: P2, a1: P2, b0: P2, b1: P2, n: number, struts: [P2, P2][]) => {
+    const z = 13.3, r = detail ? 0.15 : 0.26, q = (v: P2): V3 => [...v, z]
+    rod(p, q(a0), q(a1), r); rod(p, q(b0), q(b1), r)
+    for (let k = 0; k <= n; k++) {
+      rod(p, q(mixP(a0, a1, k / n)), q(mixP(b0, b1, k / n)), r * 0.8)
+      if (detail && k < n) { rod(p, q(mixP(a0, a1, k / n)), q(mixP(b0, b1, (k + 1) / n)), 0.07); rod(p, q(mixP(b0, b1, k / n)), q(mixP(a0, a1, (k + 1) / n)), 0.07) }
+    }
+    if (detail) for (const [u, v] of struts) rod(p, q(u), q(v), 0.09)
+  }
+  truss([-2, 64], [14, 62], [-2.2, 61.6], [14.4, 60], detail ? 7 : 4, [[[0.5, 63.7], [0.6, 66.9]], [[3, 63.4], [3.1, 68.4]], [[5.6, 63], [5.7, 69.1]], [[8.2, 62.7], [8.4, 69]], [[10.8, 62.4], [11.2, 67.6]]])
+  truss([-13.4, -61], [3.4, -61], [-12.8, -63.4], [3, -63.4], detail ? 7 : 4, [[[-9.6, -63.4], [-10, -67.8]], [[-6.4, -63.4], [-6.4, -69.2]], [[-3.4, -63.4], [-3.2, -69]], [[-0.4, -63.4], [0, -67.8]]])
+}
+
+// ------------------------------------------------------------- signs -------
+// The crest letters, traced from photo 119 (see the header): a heavy, wide
+// gothic, stroke about a quarter of the height, the C's and the O round, the
+// letters set well apart. Units are cap heights; paths are the centre lines.
+const ST = 0.235, h = ST / 2
+function glyph(c: string): Pt[][] {
+  const pen = new Pen(), y1 = 1 - h
+  if (c === 'C') pen.moveTo([0.83, 0.76]).cubicTo([0.7, 0.93], [0.52, 0.9], [0.45, y1 - 0.005], 3).cubicTo([0.02, 0.86], [0.02, 0.14], [0.45, h], 6).cubicTo([0.58, 0.1], [0.72, 0.09], [0.83, 0.25], 3)
+  if (c === 'Y') { pen.moveTo([0.13, 1]).lineTo([0.47, 0.46]).lineTo([0.81, 1]); pen.moveTo([0.47, 0.5]).lineTo([0.47, 0]) }
+  if (c === 'L') pen.moveTo([h, 1]).lineTo([h, h]).lineTo([0.74, h])
+  if (c === 'O') pen.circle([0.465, 0.5], 0.465 - h, 0.5 - h, 12)
+  if (c === 'N') { pen.moveTo([h, 0]).lineTo([h, 1]); pen.moveTo([0.725, 0]).lineTo([0.725, 1]); pen.moveTo([h + 0.01, 0.93]).lineTo([0.715, 0.07]) }
+  if (c === 'E') { pen.moveTo([0.77, y1]).lineTo([h, y1]).lineTo([h, h]).lineTo([0.77, h]); pen.moveTo([h, 0.5]).lineTo([0.68, 0.5]) }
+  return pen.paths
+}
+const WORD: [string, number][] = [['C', 0], ['Y', 1.18], ['C', 2.2], ['L', 3.52], ['O', 4.57], ['N', 5.89], ['E', 7.18]]
+type Place = (u: number, v: number, w: number) => V3
+/** Strokes; `depth` under 0.04 draws only their faces, for the low model and small signs. */
+const letter = (p: Part, paths: Pt[][], width: number, depth: number, place: Place) => strokes(p, paths, { width, depth, place, flat: depth < 0.04 })
+/** CYCLONE in the crest's letters, `cap` tall, from u = 0; bulbs along the strokes when given a part for them. */
+function word(p: Part, bulbs: Part | null, place: Place, cap: number, depth: number, back = p) {
+  for (const [c, x] of WORD) {
+    const paths = glyph(c).map((q) => q.map(([u, v]) => [(u + x) * cap, v * cap] as Pt))
+    letter(p, paths, ST * cap, depth, place)
+    if (bulbs) letter(back, paths, ST * cap, 0.001, (u, v, w) => place(u, v, -w)) // the letters' backs are white
+    if (bulbs) for (const q of paths) for (let i = 0, d = 0.16; i + 1 < q.length; i++) {
+      const L = Math.hypot(q[i + 1][0] - q[i][0], q[i + 1][1] - q[i][1]), a = (t: number): Pt => [q[i][0] + ((q[i + 1][0] - q[i][0]) * t) / L, q[i][1] + ((q[i + 1][1] - q[i][1]) * t) / L]
+      for (; d < L; d += 0.34) { const [u, v] = a(d), r = 0.06, z = depth + 0.02; poly(bulbs, [place(u - r, v, z), place(u, v - r, z), place(u + r, v, z), place(u, v + r, z)], sub(place(0, 0, 1), place(0, 0, 0))) }
+      d -= L
     }
   }
 }
+
+// The blade's letters, from photo 99: narrow, square-shouldered, a triple
+// neon tube down every stroke. Units are cap heights, 0.86 wide.
+const BS = 0.27
+function bladeGlyph(c: string, inset = 0): Pt[][] {
+  const pen = new Pen(), b = BS / 2 + inset, w = 0.86, x0 = b, x1 = w - b, y0 = b, y1 = 1 - b, r = 0.3 - inset, k = 3
+  if (c === 'C') pen.moveTo([w - 0.03, y1]).lineTo([x0 + r, y1]).quadTo([x0, y1], [x0, y1 - r], k).lineTo([x0, y0 + r]).quadTo([x0, y0], [x0 + r, y0], k).lineTo([w, y0])
+  if (c === 'Y') { pen.moveTo([0.07 + inset, 1]).lineTo([w / 2, 0.46 + inset * 1.5]).lineTo([w - 0.07 - inset, 1]); pen.moveTo([w / 2 + inset, 0.5]).lineTo([w / 2 + inset, 0]) }
+  if (c === 'L') pen.moveTo([x0, 1]).lineTo([x0, y0]).lineTo([w, y0])
+  if (c === 'O') pen.moveTo([x0 + r, y1]).lineTo([x1 - r, y1]).quadTo([x1, y1], [x1, y1 - r], k).lineTo([x1, y0 + r]).quadTo([x1, y0], [x1 - r, y0], k).lineTo([x0 + r, y0]).quadTo([x0, y0], [x0, y0 + r], k).lineTo([x0, y1 - r]).quadTo([x0, y1], [x0 + r, y1], k)
+  if (c === 'N') { pen.moveTo([x0, 0]).lineTo([x0, 1]); pen.moveTo([x1, 0]).lineTo([x1, 1]); pen.moveTo([x0, 0.94 + inset]).lineTo([x1, 0.06 + inset]) }
+  if (c === 'E') { pen.moveTo([w, y1]).lineTo([x0, y1]).lineTo([x0, y0]).lineTo([w, y0]); pen.moveTo([x0, 0.5 + inset]).lineTo([w - 0.13, 0.5 + inset]) }
+  return pen.paths
+}
+/** Upright block letters for the Luna Park board, leaning like the originals. */
+function lunaGlyph(c: string): [Pt[][], number] {
+  const p = new Pen(), w = 0.62, b = 0.11
+  if (c === 'L') p.moveTo([b, 1]).lineTo([b, b]).lineTo([w, b])
+  if (c === 'U') p.moveTo([b, 1]).lineTo([b, 0.3]).quadTo([b, b], [w / 2, b], 3).quadTo([w - b, b], [w - b, 0.3], 3).lineTo([w - b, 1])
+  if (c === 'N') p.moveTo([b, 0]).lineTo([b, 0.92]).lineTo([w - b, 0.08]).lineTo([w - b, 1])
+  if (c === 'A') { p.moveTo([0.05, 0]).lineTo([w / 2 + 0.02, 0.95]).lineTo([w + 0.02, 0]); p.moveTo([0.16, 0.32]).lineTo([w - 0.1, 0.32]) }
+  if (c === 'P' || c === 'R') p.moveTo([b, 0]).lineTo([b, 1 - b]).lineTo([0.36, 1 - b]).quadTo([w - b + 0.03, 1 - b], [w - b + 0.03, 0.69], 3).quadTo([w - b + 0.03, 0.46], [0.36, 0.46], 3).lineTo([b, 0.46])
+  if (c === 'R') p.moveTo([0.36, 0.46]).lineTo([w - 0.04, 0])
+  if (c === 'K') { p.moveTo([b, 0]).lineTo([b, 1]); p.moveTo([w, 1]).lineTo([b + 0.06, 0.46]).lineTo([w + 0.03, 0]) }
+  return [p.paths, c === ' ' ? 0.34 : w + 0.12]
+}
+
+const WORD_W = 7.95, CAP = 1.74
+function signs(P: Parts, detail: boolean) {
+  const { white, letters, yellow, navy, lamp, red, deck } = P
+  // CYCLONE on the crest, both faces, standing on a plank ledge just under
+  // the track. The top of the letters is 1.2 m below the rails at the crest.
+  const top = F.reduce((a, b) => (b.p[2] > a.p[2] ? b : a)), along = flat(sub(near(7.3, -5, 22.6).p, near(8.7, 5.5, 22.3).p)), C: V3 = [8.05, 0.1, 0], base = top.p[2] - 1.2 - CAP
+  for (const sg of [1, -1]) { // 1: west face, read looking east, so it runs south, the way the train goes
+    const n: V3 = mul([along[1], -along[0], 0], sg), r = mul(along, sg)
+    const q: Place = (u, v, w) => add(add(C, mul(r, u - (WORD_W * CAP) / 2)), add(mul(n, 1.75 + w), [0, 0, base + v]))
+    word(letters, detail ? lamp : null, q, CAP, detail ? 0.22 : 0.02, white)
+    const L = WORD_W * CAP
+    if (detail) {
+      bar(white, q(-0.4, -0.12, 0), q(L + 0.4, -0.12, 0), n, 0.5, 0.16, true)
+      for (const v of [0.35, 1.3]) bar(white, q(-0.3, v, -0.16), q(L + 0.3, v, -0.16), n, 0.08)
+      for (let k = 0; k <= 5; k++) rod(white, q(-0.2 + ((L + 0.4) * k) / 5, -0.1, -0.2), q(-0.2 + ((L + 0.4) * k) / 5, 1.5, -0.2), 0.05)
+      poly(deck, [q(-0.4, -0.22, -0.1), q(L + 0.4, -0.22, -0.1), q(L + 0.4, -0.22, -1.7), q(-0.4, -0.22, -1.7)], [0, 0, -1])
+    } else bar(white, q(-0.3, -0.12, -0.05), q(L + 0.3, -0.12, -0.05), n, 0.4, 0.2, true)
+    // The gantry over the crest, and its LUNA PARK board.
+    const g: Place = (u, v, w) => add(add(C, mul(r, u)), add(mul(n, 1.45 + w), [0, 0, top.p[2] + v]))
+    for (const u of [-1.5, 1.5]) bar(white, g(u, -0.6, 0), g(u, 3.1, 0), n, detail ? 0.16 : 0.3)
+    bar(white, g(-1.5, 3.05, 0), g(1.5, 3.05, 0), n, detail ? 0.14 : 0.26)
+    const box = (u0: number, u1: number, v0: number, v1: number, w0: number, w1: number, p: Part) => {
+      poly(p, [g(u0, v0, w1), g(u1, v0, w1), g(u1, v1, w1), g(u0, v1, w1)], n); poly(navy, [g(u0, v0, w0), g(u1, v0, w0), g(u1, v1, w0), g(u0, v1, w0)], mul(n, -1))
+      for (const [u, s] of [[u0, -1], [u1, 1]]) poly(p, [g(u, v0, w0), g(u, v0, w1), g(u, v1, w1), g(u, v1, w0)], mul(r, s))
+      for (const [v, s] of [[v0, -1], [v1, 1]]) poly(p, [g(u0, v, w0), g(u1, v, w0), g(u1, v, w1), g(u0, v, w1)], [0, 0, s])
+    }
+    box(-2.4, 2.4, 1.35, 2.35, 0.1, 0.28, detail ? red : navy)
+    if (detail) {
+      poly(navy, [g(-2.33, 1.42, 0.3), g(2.33, 1.42, 0.3), g(2.33, 2.28, 0.3), g(-2.33, 2.28, 0.3)], n)
+      const cap = 0.56, text = 'LUNA PARK', W = [...text].reduce((s, c) => s + lunaGlyph(c)[1], 0) * cap
+      let u = -W / 2 - 0.05
+      for (const c of text) { const [paths, adv] = lunaGlyph(c), u0 = u; letter(white, paths.map((q) => q.map(([a, b]) => [a * cap, b * cap] as Pt)), 0.2 * cap, 0.02, (a, b, w) => g(u0 + a + b * 0.16, 1.57 + b, 0.3 + w)); u += adv * cap }
+    }
+  }
+  if (detail) for (const s of [-1.5, 1.5]) bar(white, add(add(C, mul(along, s)), add(mul([along[1], -along[0], 0], 1.45), [0, 0, top.p[2] + 3.05])), add(add(C, mul(along, s)), add(mul([along[1], -along[0], 0], -1.45), [0, 0, top.p[2] + 3.05])), [0, 0, 1], 0.12)
+
+  // The blade on Surf Avenue: yellow, rounded at the outer corners, navy
+  // edges and letters, one word down each face.
+  const X = 8.1, Y0 = 72.25, Y1 = 74.25, Z0 = 5.35, Z1 = 15.45, T = 0.24, R = 0.38
+  const outline: P2[] = [[Y0, Z0]]
+  for (const [cy, cz, a0] of [[Y1 - R, Z0 + R, -90], [Y1 - R, Z1 - R, 0]]) for (let k = 0; k <= (detail ? 4 : 2); k++) { const a = ((a0 + (90 * k) / (detail ? 4 : 2)) * Math.PI) / 180; outline.push([cy + R * Math.cos(a), cz + R * Math.sin(a)]) }
+  outline.push([Y0, Z1])
+  outline.forEach((a, i) => { const b = outline[(i + 1) % outline.length]; poly(navy, [[X - T, ...a], [X - T, ...b], [X + T, ...b], [X + T, ...a]], [0, b[1] - a[1], a[0] - b[0]]) })
+  const cap = 0.98, pitch = 1.285, wide = 0.86 * 1.55
+  for (const sg of [1, -1]) {
+    poly(yellow, outline.map(([y, z]) => [X + sg * T, y, z] as V3), [sg, 0, 0])
+    const at = (c: number): Place => (u, v, w) => [X + sg * (T + 0.01 + w), (Y0 + Y1) / 2 + sg * (u * 1.55 - wide / 2), Z1 - 1.95 - c * pitch + v]
+    ;[...'CYCLONE'].forEach((c, k) => {
+      const put = at(k)
+      letter(navy, bladeGlyph(c).map((q) => q.map(([a, b]) => [a * cap, b * cap] as Pt)), BS * cap, 0.02, put)
+      // The tubes: lit at night, bare glass lines on the navy by day.
+      const lit = (inset: number, w: number, p: Part, o: number) => letter(p, bladeGlyph(c, inset).map((q) => q.map(([a, b]) => [a * cap, b * cap] as Pt)), w, 0.02, (u, v, z) => put(u, v, z + o))
+      if (detail) { for (const i of [-0.065, 0.065]) lit(i, 0.026, white, 0.015); lit(0, 0.17, lamp, 0.03) }
+    })
+    // The gilt spiral at the head: a ring and a dot.
+    if (detail) { const pen = new Pen().circle([0, 0], 0.37, 0.37, 14).circle([0, 0], 0.21, 0.21, 10).circle([0, 0], 0.05, 0.05, 6); letter(white, pen.paths, 0.06, 0.02, (u, v, w) => [X + sg * (T + 0.01 + w), (Y0 + Y1) / 2 + sg * u, Z1 - 0.47 + v]) }
+  }
+  // Its foot beam and stays back to the frame.
+  bar(white, [X, 70.9, 5.15], [X, 74.4, 5.15], [0, 0, 1], 0.36, 0.3, true)
+  if (detail) for (const z of [7.6, 10.4, 13.2, 15.2]) rod(white, [X, 71.6, z], [X, Y0, z], 0.07)
+}
+
+// -------------------------------------------------------------- build -----
+const COLOURS = {
+  deck: finish('cyclone-deck', 0x72655a), red: finish('cyclone-red', 0xb94a42), white: PALETTE.trim, roof: PALETTE.roof,
+  letters: finish('neon-cyclone-red', 0xc8372f), yellow: finish('cyclone-yellow', 0xd0b838), navy: finish('cyclone-navy', 0x34426f), lamp: finish('lamp-cyclone', 0xffe9cc),
+}
+const LOW = 0.65 // from the map's terrain (tools/terrain.ts check)
+async function build(file: string, detail: boolean, tris: number, bytes: number) {
+  const P = Object.fromEntries(Object.keys(COLOURS).map((k) => [k, new Part()])) as Parts
+  if (detail) fineTrack(P)
+  else broadTrack(P)
+  structure(P.white, detail)
+  buildings(P, detail)
+  signs(P, detail)
+  const parts = (Object.keys(COLOURS) as (keyof Parts)[]).map((k) => ({ part: P[k], material: k === 'white' ? { ...COLOURS[k], floodlight: ([, , z]: V3) => 0.3 - 0.15 * Math.min(1, z / 24) } : COLOURS[k] }))
+  // Nothing under the street. The ground inside the ride lies up to LOW under
+  // it, so everything is raised by that much and what stood on it runs down to y = 0.
+  for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = part.pos[i] === 0 ? 0 : Math.max(0, part.pos[i] + LOW)
+  const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
+  console.log(parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', '))
+  const glb = writeGlb('Coney Island Cyclone', parts, {
+    license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, crest: +(Math.max(...F.map((f) => f.p[2])) + LOW).toFixed(1), trackLength: Math.round(N * STEP),
+  })
+  const out = new URL(`../models/${file}`, import.meta.url).pathname
+  console.log(`${out}: ${triangles} triangles, ${glb.length} bytes; anchor ${ANCHOR.join(', ')}`)
+  if (triangles > tris || glb.length > bytes) throw new Error(`${file}: over budget`)
+  await Bun.write(out, glb)
+}
+
+/** Energy and smoothness, as coaster-kit.ts checks them. */
+function check() {
+  const crest = F.reduce((m, f, i) => (f.p[2] > F[m].p[2] ? i : m), 0), LOSS = 0.016
+  let slow = Infinity, at = '', fast = 0, drops = 0, steep = 0, bend = 0, roll = 0
+  let hi = F[crest].p[2], falling = true
+  for (let k = 0; crest + k < TUNNEL[0]; k++) {
+    const f = F[crest + k], head = F[crest].p[2] + 0.4 - LOSS * k * STEP - f.p[2], v = Math.sqrt(Math.max(0, 19.62 * head))
+    if (k > 20 && v < slow) { slow = v; at = f.p.map((c) => c.toFixed(0)).join(', ') }
+    fast = Math.max(fast, v)
+    if (falling) { if (f.p[2] > hi + 1) { falling = false; hi = f.p[2]; drops++ } else hi = Math.min(hi, f.p[2]) }
+    else if (f.p[2] < hi - 1) { falling = true; hi = f.p[2] } else hi = Math.max(hi, f.p[2])
+    if (process.env.REPORT && k % 40 === 0) console.log(`s ${f.s} at ${f.p.map((c) => c.toFixed(1)).join(', ')}  ${(v * 3.6).toFixed(0)} km/h`)
+  }
+  F.forEach((f, i) => {
+    const g = F[ring(i + 2)]
+    steep = Math.max(steep, -Math.asin(f.t[2])); bend = Math.max(bend, Math.acos(Math.min(1, dot(f.t, g.t)))); roll = Math.max(roll, Math.abs(Math.asin(f.left[2]) - Math.asin(g.left[2])))
+  })
+  const deg = (a: number) => ((a * 180) / Math.PI).toFixed(1)
+  console.log(`track ${(N * STEP).toFixed(0)} m, crest ${F[crest].p[2].toFixed(1)} m, steepest ${deg(steep)}°, top speed ${(fast * 3.6).toFixed(0)} km/h, slowest ${(slow * 3.6).toFixed(0)} km/h at ${at}, ${drops} drops; bends ${deg(bend)}° and rolls ${deg(roll)}° per m at most`)
+  if (slow < 3) throw new Error('the train would stall')
+}
+check()
+await build('coney-island-cyclone.glb', false, 6500, 250_000)
+await build('coney-island-cyclone.detail.glb', true, 40_000, 1_500_000)
