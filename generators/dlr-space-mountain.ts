@@ -82,11 +82,11 @@ const DEG = Math.PI / 180
 // ---------------------------------------------------------------------------
 // Kit: round buildings with ribs. Exported for other cones of the same family.
 
-const unit = (a: V3): V3 => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l] }
+export const unit = (a: V3): V3 => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l] }
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
 /** A quad that drops its halves when they have no area. */
-function face(p: Part, a: V3, b: V3, c: V3, d: V3, n?: [V3, V3, V3, V3]) {
+export function face(p: Part, a: V3, b: V3, c: V3, d: V3, n?: [V3, V3, V3, V3]) {
   const tri = (i: V3, j: V3, k: V3, m?: V3[]) => { if (len(cross(sub(j, i), sub(k, i))) > 1e-4) p.tri(i, j, k, undefined, undefined, undefined, m) }
   tri(a, b, c, n && [n[0], n[1], n[2]])
   tri(a, c, d, n && [n[0], n[2], n[3]])
@@ -158,7 +158,7 @@ export function blade(p: Part, c: XY, b: number, levels: [number, number, number
 const area2 = (q: XY[]) => q.reduce((s, a, i) => { const b = q[(i + 1) % q.length]; return s + a[0] * b[1] - b[0] * a[1] }, 0)
 
 /** A flat polygon facing up or down, by ear clipping. */
-function sheet(p: Part, poly: XY[], z: number, up = true) {
+export function sheet(p: Part, poly: XY[], z: number, up = true) {
   const q = area2(poly) < 0 ? [...poly].reverse() : poly, idx = q.map((_, i) => i)
   const cr = (a: XY, b: XY, c: XY) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
   const put = (a: XY, b: XY, c: XY) => up ? p.tri([...a, z], [...b, z], [...c, z]) : p.tri([...a, z], [...c, z], [...b, z])
@@ -177,16 +177,16 @@ function sheet(p: Part, poly: XY[], z: number, up = true) {
 }
 
 /** A wall along a line, facing right of the way it runs, from z0 to z1. */
-const wall = (p: Part, a: XY, b: XY, z0: number, z1: number, za = z1) => face(p, [...a, z0], [...b, z0], [...b, z1], [...a, za])
+export const wall = (p: Part, a: XY, b: XY, z0: number, z1: number, za = z1) => face(p, [...a, z0], [...b, z0], [...b, z1], [...a, za])
 
 /** A box: footprint counter-clockwise from above, no floor. */
-function block(p: Part, f: XY[], z0: number, z1: number, top: Part | null = p) {
+export function block(p: Part, f: XY[], z0: number, z1: number, top: Part | null = p) {
   f.forEach((a, i) => wall(p, a, f[(i + 1) % f.length], z0, z1))
   if (top) sheet(top, f, z1)
 }
 
 /** A square bar between two points. */
-function bar(p: Part, a: V3, b: V3, w: number, ends = false) {
+export function bar(p: Part, a: V3, b: V3, w: number, ends = false) {
   const d = unit(sub(b, a)), u = unit(Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [-d[1], d[0], 0]), v = cross(d, u)
   const ring = (c: V3) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => c.map((q, k) => q + (u[k] * i + v[k] * j) * w / 2) as V3)
   const r0 = ring(a), r1 = ring(b)
@@ -204,7 +204,7 @@ const ribDepth = (r: number) => 0.1 + 0.043 * r
 const ribWidth = (r: number) => 0.22 + 0.0235 * r
 
 /** Radius, at bearing b about C, of a circle standing off-centre. */
-function off(c: XY, r: number, b: number) {
+export function off(c: XY, r: number, b: number) {
   const d = Math.sin(b * DEG) * c[0] + Math.cos(b * DEG) * c[1]
   return d + Math.sqrt(d * d - c[0] ** 2 - c[1] ** 2 + r * r)
 }
@@ -257,7 +257,7 @@ const EAST: XY[] = [[55.1, 56.8], [55.7, 50.9], [64.3, 45.4], [67, 46], [67.5, 4
 const EAST_EDGE: XY[] = [[28.6, 26.4], [39.3, 32.3], [39.3, 55.1], [50, 60.3]]
 
 /** Points of a line moved to its right (inward, for an edge run clockwise about the terrace's outside). */
-function inset(line: XY[], d: number): XY[] {
+export function inset(line: XY[], d: number): XY[] {
   const n = line.slice(1).map((b, i) => { const a = line[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l] as XY })
   return line.map((p, i) => {
     const a = n[Math.max(0, i - 1)], b = n[Math.min(n.length - 1, i)], k = d / (1 + a[0] * b[0] + a[1] * b[1])
