@@ -235,7 +235,7 @@ export async function twin(D: boolean, o: Twin) {
 
   await writeLod(o.id, o.name, [
     { part: brick, material: finish('buff-brick', 0xd2c6b4) }, { part: stone, material: finish('limestone', 0xe7e0d0) }, { part: trim, material: finish('painted-entablature', 0xb4afa4) },
-    { part: tile, material: finish('green-tile', 0x9bae7c) }, { part: deck, material: finish('pale-roof-deck', 0xc6cbcb) }, { part: win, material: { ...windowVariant(2, 0x6b7f8e), name: PALETTE.window.name } },
+    { part: tile, material: finish('green-tile', 0x969a6e) }, { part: deck, material: finish('pale-roof-deck', 0xc6cbcb) }, { part: win, material: { ...windowVariant(2, 0x6b7f8e), name: PALETTE.window.name } },
   ], {}, D)
   console.log(Object.entries({ brick, stone, trim, tile, deck, win }).map(([n, p]) => `${n}:${p.triangles}`).join(' '))
 }
