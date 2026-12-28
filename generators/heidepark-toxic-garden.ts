@@ -55,15 +55,27 @@
  * Drawn length is 655 m against 689 m published: the plan and heights are the
  * survey's, so the ride isn't stretched to fit.
  *
- * Left out: trains, fences, the queue's pavilion, and the 2023 plant figures,
+ * The close-up model moves (see "Animation" in STYLE.md): one of the ride's two
+ * trains, ten cars of two seats side by side (published: rcdb.com/987.htm,
+ * heide-park-world.de), runs round the track, empty. Its form is from
+ * "Limitheidepark.jpg", "Limit Sidewinder.JPG" and "Heide Park Limit.jpg": a
+ * yellow hood over and behind each pair of black seats, and a yellow beam back
+ * to the next car. The same trains run today with new stickers, which no open
+ * photo shows, so they are the plain yellow of the photos. Published: 80 km/h,
+ * 1:36 to 1:50 a ride. Three columns' arms, which ran straight through a rail,
+ * are bent round behind the track in that model. Estimated: the cars' spacing and sizes, scaled off the
+ * photos against the track's gauge; the chain's pace.
+ *
+ * Left out: the second train, fences, the queue's pavilion, and the 2023 plant figures,
  * which no open photo shows. No open night photo: nothing is lit.
  * Doubts: which way the in-line twists turn (drawn to the right, from the
  * track's sideways swing in the aerials); the station's north side is not
  * photographed and is plain.
  */
 import { buildCoaster, type CoasterKit, type TrackFrame } from './coaster-kit'
+import { train, type CarParts } from './coaster-train'
 import {
-  ORIGIN, add, allFrames, along, catwalk, clear, cutAtDatum, dot, mul, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls,
+  FOOTING, ORIGIN, add, allFrames, along, catwalk, clear, cutAtDatum, dot, measured, mul, nearest, poly, report, ribbon, slab, terrain, toLonLat, tube, unit, walls,
   type P2,
 } from './heidepark-krake'
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
@@ -270,7 +282,16 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
     for (let v = 7; v < L - 3; v += 9) { const c = add(foot, mul(d, v)); tube(P.violet, [c, add(c, mul(d, 0.25))], [r * 1.25, r * 1.25], sides, 'both') }
   }
   const beam = (a: V3, b: V3, r: number) => tube(P.violet, [a, b], [r, r], fine ? 8 : 4, fine ? 'both' : false)
-  const lost: string[] = []
+  const lost: string[] = [], bent: string[] = []
+  /** An arm from a column to the spine at frame f; in the detail model, whose train runs there, it is bent round behind the track where a straight one would cross a rail. */
+  const arm = (c: V3, f: TrackFrame, r: number) => {
+    const s = spine(f), v = sub(c, f.p), l = dot(v, f.left), u = dot(v, f.up), sg = Math.sign(l)
+    const crosses = Array.from({ length: 40 }, (_, i) => i / 40).some((t) => { const a = l * (1 - t), b = u + (TUBE - u) * t; return Math.abs(a) < 0.72 + r && Math.abs(a) > 0.3 && b < 0.12 + r && b > -1.6 })
+    if (!fine || !crosses) return beam(c, s, r)
+    const w = add(f.p, add(mul(f.left, sg * 1.5), mul(f.up, 1.35)))
+    beam(c, w, r); beam(w, s, r)
+    bent.push(`${l.toFixed(1)},${u.toFixed(1)} at ${c.map((q) => q.toFixed(0))}`)
+  }
 
   // Columns beside the track with a short arm to the spine, on the side the track leans to if a train clears it.
   for (const [x, y, h, strut] of POSTS) {
@@ -282,7 +303,7 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
       const c = add(s, mul(o, off * sg)), top: V3 = [c[0], c[1], tz], foot: V3 = [c[0], c[1], 0.2]
       if (!free(foot, top, i, r)) continue
       leg(c[0], c[1], top, r, true)
-      beam([c[0], c[1], s[2]], s, r * 0.8)
+      arm([c[0], c[1], s[2]], f, r * 0.8)
       done = true
       if (!strut) continue
       const from: V3 = [c[0], c[1], s[2] * 0.93]
@@ -317,7 +338,7 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
     const e = M(287.4, 147.6, 0)
     leg(e[0], e[1], [e[0], e[1], Z(31.6)], 0.4, true)
     beam([q[2][0], q[2][1], hd - 0.4], [e[0], e[1], Z(31.3)], 0.22)
-    const j = F[near(284.5, 147.6, 27)]; beam([e[0], e[1], Z(27.2)], spine(j), 0.28)
+    const j = F[near(284.5, 147.6, 27)]; arm([e[0], e[1], Z(27.2)], j, 0.28)
     // Platform, motor and handrail.
     const o = add([c[0], c[1], hd + 0.12], mul(nl, 1.3))
     slab(P.white, o, mul(ax, 1.9), mul(nl, 2.6), [0, 0, 0.12])
@@ -365,7 +386,7 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
       for (const off of under ? [0, 1, -1, 2, -2] : [1.8, -1.8, 2.4, -2.4, 3, -3]) {
         const c = add(s, mul(o, off)), top: V3 = [c[0], c[1], s[2] + (under ? -0.1 : 0.35)]
         if (done || !free([c[0], c[1], 0.2], top, i, 0.36, under ? 2 : 5)) continue
-        leg(c[0], c[1], top, 0.38, !under); if (off) beam([c[0], c[1], s[2]], s, 0.3); done = true
+        leg(c[0], c[1], top, 0.38, !under); if (off) arm([c[0], c[1], s[2]], f, 0.3); done = true
       }
     } else for (const w of [sp, sp * 1.4, sp * 0.6]) for (const rot of [0, 0.5, -0.5, 1, -1, 1.57]) {
       if (done) continue
@@ -379,6 +400,7 @@ function theme(k: CoasterKit, F: TrackFrame[], P: Parts, fine: boolean) {
     if (!done) lost.push(`A ${x},${y}`)
   }
   if (lost.length) console.log('no clear footing:', lost.join(' | '))
+  if (bent.length) console.log('arms bent round the rails:', bent.join(' | '))
 
   // Stairs beside the lift and walkways beside the brakes, at the riders' feet.
   const level = (a: number, b: number) => F.slice(a, b + 1).map((f) => { const up = unit(sub([0, 0, 1], mul(f.t, f.t[2]))); return { ...f, up, left: cross(up, f.t) } })
@@ -465,6 +487,47 @@ function openRibbon(p: Part, F: TrackFrame[], deg: number) {
   }
 }
 
+const HOOD = finish('toxic-train-yellow', 0xe3bf2c), SEAT = finish('toxic-train-black', 0x34363a)
+/** Metres from one car to the next. */
+const PITCH = 1.45
+/**
+ * The train: ten cars of two seats under a yellow hood that comes down behind
+ * them, the first one's drawn out into a nose. x forward, y left, z up from the
+ * rails' middle, so everything but the wheels hangs below.
+ */
+function trainCars(): CarParts[] {
+  const make = (first: boolean, last: boolean): CarParts => {
+    const hood = new Part(), black = new Part()
+    // The hood's section from its front lip over the top and down the back, outside and inside.
+    const W = 0.66, out: [number, number][] = [first ? [0.78, -0.72] : [0.46, -0.5], first ? [0.62, -0.36] : [0.34, -0.29], [-0.2, -0.22], [-0.5, -0.36], [-0.64, -0.8], [-0.6, -1.36]]
+    const inn: [number, number][] = [first ? [0.68, -0.72] : [0.38, -0.5], first ? [0.5, -0.47] : [0.28, -0.4], [-0.18, -0.34], [-0.4, -0.46], [-0.52, -0.84], [-0.5, -1.36]]
+    for (let i = 0; i + 1 < out.length; i++) {
+      const [a, b, c, d] = [out[i], out[i + 1], inn[i + 1], inn[i]], at = ([x, z]: [number, number], y: number): V3 => [x, y, z]
+      // Rounded off to the sides by a chamfer.
+      const n: V3 = [a[1] - b[1], 0, b[0] - a[0]], up: V3 = n[2] < 0 || (n[2] === 0 && n[0] > 0) ? mul(n, -1) : n
+      poly(hood, [at(a, 0.5), at(b, 0.5), at(b, -0.5), at(a, -0.5)], up)
+      poly(hood, [at(d, W), at(c, W), at(c, -W), at(d, -W)], mul(up, -1))
+      for (const s of [1, -1]) poly(hood, [at(a, s * 0.5), at(b, s * 0.5), at(c, s * W), at(d, s * W)], add(mul(unit(up), 0.6), [0, s, 0]))
+    }
+    if (first) poly(hood, [[0.78, 0.5, -0.72], [0.78, -0.5, -0.72], [0.68, -W, -0.72], [0.68, W, -0.72]], [0, 0, -1])
+    if (!last) slab(hood, [-0.92, 0, -0.46], [0.4, 0, 0], [0, 0.17, 0], [0, 0, 0.12], 'aA')
+    // The bogie, its wheels against the rails' inner sides.
+    slab(black, [-0.05, 0, -0.1], [0.3, 0, 0], [0, 0.38, 0], [0, 0, 0.13], 'd')
+    for (const s of [1, -1]) {
+      slab(black, [-0.05, s * 0.45, 0], [0.24, 0, 0], [0, 0.07, 0], [0, 0, 0.14], s > 0 ? 'b' : 'B')
+      const y = s * 0.31
+      slab(black, [-0.4, y, -0.98], [0.09, 0, 0], [0, 0.26, 0], [-0.05, 0, 0.46], 'd')
+      slab(black, [-0.13, y, -1.46], [0.3, 0, 0.04], [0, 0.26, 0], [0, 0, 0.09])
+      // The shoulder bar: over from the back, and the pad down the rider's chest.
+      slab(black, [-0.18, y, -0.7], [0.17, 0, 0.02], [0, 0.19, 0], [0, 0, 0.05], 'a')
+      slab(black, [-0.02, y, -0.92], [0.06, 0, 0], [0, 0.19, 0], [0.05, 0, 0.26])
+    }
+    return [{ part: hood, material: HOOD }, { part: black, material: SEAT }]
+  }
+  const first = make(true, false), mid = make(false, false), last = make(false, true)
+  return Array.from({ length: 10 }, (_, i) => (i === 0 ? first : i === 9 ? last : mid))
+}
+
 const MATS: [keyof Parts, Swatch][] = [['white', WHITE], ['violet', VIOLET], ['grate', GRATE], ['dark', DARK], ['wall', WALL]]
 const META = { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 33, trackLength: 689 }
 
@@ -494,7 +557,13 @@ if (import.meta.main) {
       vekoma(fine.white, U, 1.6)
       theme(k, F, fine, true)
       cutAtDatum(Object.values(fine))
-      const glb = writeGlb('Toxic Garden', MATS.map(([n, m]) => ({ part: fine[n], material: m })), META)
+      const L = measured(F), at = (x: number, y: number, h: number) => { const [a, b] = k.toModel([x, y]); return nearest(L, [a, b, h + PLAZA - DATUM(k)]).s }
+      const run = train(L, trainCars(), {
+        start: at(223.3, 197.5, 4.7), lift: at(235.4, 188.7, 5.1), crest: at(278.6, 157.2, 32.6), brake: at(219, 154.8, 7.8),
+        creep: 3, chain: 2.2, losses: [0.012, 0.0005], dwell: 10,
+      }, { pitch: PITCH, base: 1, off: 0.05, twist: 1.5, raise: FOOTING })
+      console.log(run.report)
+      const glb = writeGlb('Toxic Garden', MATS.map(([n, m]) => ({ part: fine[n], material: m })), META, run)
       Bun.write(new URL('../models/heidepark-toxic-garden.detail.glb', import.meta.url).pathname, glb)
       console.log(`detail: ${Object.values(fine).reduce((s, p) => s + p.triangles, 0)} triangles, ${glb.length} bytes; datum ${DATUM(k).toFixed(1)} m NHN`)
       // The kit's own track, columns and canopy are replaced.

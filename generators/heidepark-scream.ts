@@ -59,10 +59,22 @@
  *
  * The gondola is its own node ("gondola"), pivot on the axis at the
  * gondola's underside,
- * so it can be animated; it is static, 55 m up in its fall. The lift carriage
+ * 55 m up in its fall. The lift carriage
  * it was let go from is a second node ("lift-carriage") and waits under the
  * head, as in "panoramio (7)" and "FFTScream". When the gondola climbs, the
  * two are together and the shaft under the head is bare ("ScreamHP").
+ *
+ * The close-up model moves (see "Animation" in STYLE.md), one ride in 84 s. The
+ * loop begins and ends in that same pose, in mid-fall, so nothing stops there:
+ * the gondola falls on, is braked and stands in the station; the carriage comes
+ * down to it, takes hold, and lifts it to the head while the ring of seats
+ * (a child node, "seats") turns once round; after 3 s at the top it is let go.
+ * Published (Mathias Arp, http://www.mathias-arp.de/scream-01-inhalt.html):
+ * 66 m of travel, 38 m of them in free fall and 28 m braked in about 5.5 s,
+ * 98 km/h, one turn on the way up, 3 s at the top, 82 s a ride. The travel drawn
+ * is 65.5 m, from the deck to the carriage's hooks. Estimated: which way the
+ * seats turn (counter-clockwise from above), the climb's 52 s, the carriage's
+ * pace on its way down, and the shortened stand in the station.
  *
  * Left out: the lift cables; the open queue ramp curling round the north
  * (a path on the map, no photo); the shop at the stair's foot
@@ -75,8 +87,9 @@
  * sides are known from the aerials alone; the north gate is taken to match
  * the south one, whose plan and height it repeats.
  */
-import { Part, cross, sub, writeGlb, type NodeSpec, type V3 } from './mesh'
+import { Part, cross, sub, writeGlb, type AnimationSpec, type NodeSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import { about, keyTimes, smooth } from './ride-motion'
 
 const TAU = Math.PI * 2
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
@@ -157,8 +170,39 @@ const RAILS = [az(48), az(228)]
 const SHAFT = 1.5, HEAD0 = 77, HEAD1 = 82.5, TIP = 99
 const RING = 16, A0 = az(138) - TAU / 32 // a roof bay faces the photo
 
+/** Heights of the seats' base over the plateau: in the station, as drawn, and hung on the carriage under the head. */
+const LOW = 3.95, DRAWN = 55, HIGH = 69.45
+const CARRIAGE = 71.4
+
+/** The ride of the close-up model: heights of the gondola and the carriage and the turn of the seats, from the drawn pose round to it again. */
+function ride() {
+  const g = 9.81, FREE = 38, DT = 0.005
+  // The fall from the head: free for 38 m, then the magnets, whose drag grows with speed, down to a crawl.
+  const fall = [HIGH]
+  for (let v = 0, h = HIGH; h > LOW + 1e-4;) {
+    const into = HIGH - FREE - h, k = 1.38 * smooth(into / 3)
+    v = Math.max(0.02, Math.min(v + (g - (into > 0 ? k * v + (g - k * CRAWL) * smooth(into / 3) : 0)) * DT, h - LOW < 0.7 ? Math.sqrt(2 * 1.5 * (h - LOW)) + 0.02 : Infinity))
+    h = Math.max(LOW, h - v * DT); fall.push(h)
+  }
+  const i0 = fall.findIndex((h) => h <= DRAWN), t0 = (i0 - (DRAWN - fall[i0]) / (fall[i0 - 1] - fall[i0])) * DT, down = (fall.length - 1) * DT
+  const falling = (t: number) => { const x = Math.min(fall.length - 1.001, Math.max(0, t / DT)), i = Math.floor(x); return fall[i] + (fall[i + 1] - fall[i]) * (x - i) }
+  // Times from the drawn pose. Travel at an even pace with 4 s to gather and to lose it.
+  const travel = (t: number, T: number, ramp = 4) => { const x = Math.min(T, Math.max(0, t)), way = (y: number) => (y < ramp ? (y * y) / (2 * ramp) : y - ramp / 2); return (x <= T - ramp ? way(x) : T - ramp - way(T - x)) / (T - ramp) }
+  const fetch = 3, fetched = 21, off = 27, up = 79, go = up + 3, loop = go + t0, reach = HIGH - LOW
+  const gondola = (t: number) => (t >= go ? falling(t - go) : t < off ? falling(t + t0) : LOW + reach * travel(t - off, up - off))
+  const carriage = (t: number) => CARRIAGE - reach * (t < off ? travel(t - fetch, fetched - fetch) : 1 - travel(t - off, up - off))
+  const seats = (t: number) => TAU * travel(t - off, up - off)
+  const times = keyTimes(loop, 0.05, 0.03, [seats], [gondola, carriage])
+  let top = 0
+  for (let i = 1; i < fall.length; i++) top = Math.max(top, (fall[i - 1] - fall[i]) / DT)
+  return { times, gondola, carriage, seats, report: `loop ${loop.toFixed(1)} s, ${times.length} keys; ${(top * 3.6).toFixed(0)} km/h at most, down in ${down.toFixed(1)} s, braked for ${(down - Math.sqrt((2 * FREE) / g)).toFixed(1)}; climb ${(reach / (up - off - 4)).toFixed(1)} m/s` }
+}
+/** The speed the magnets let the gondola sink at, m/s. */
+const CRAWL = 1.4
+
 function build(detail: boolean) {
-  const S = newSet(), g = newSet()
+  // `ring` is what turns about the gondola's frame; in the low model the two are one.
+  const S = newSet(), g = newSet(), ring = detail ? newSet() : g
   const z = (h: number) => h + G
 
   // ------------------------------------------------------------- shaft ----
@@ -485,20 +529,20 @@ function build(detail: boolean) {
   // About its pivot: on the axis, at the seats' base.
   const KG = detail ? 40 : 16
   const tube = (r0: number, r1: number, h0: number, h1: number, p: Part, k: number) => lathe([[r0, h1], [r0, h0], [r1, h0], [r1, h1], [r0, h1]], () => p, k)
-  tube(2.45, 2.95, -0.35, 1.15, g.steel, KG)
-  tube(3.75, 4.3, -0.3, -0.02, g.steel, KG)
+  tube(2.45, 2.95, -0.35, 1.15, ring.steel, KG)
+  tube(3.75, 4.3, -0.3, -0.02, ring.steel, KG)
   for (let i = 0; i < KG; i++) {
     const a = ((i + 0.5) / KG) * TAU, hw = detail ? 0.25 : 0.55
     ROLL = a
-    if (detail || i % 2 === 0) { bar(g.steel, P(2.9, a, -0.2), P(3.8, a, -0.2), detail ? 0.05 : 0.12, detail ? 0.05 : 0.1, 'ab') }
-    if (detail) bar(g.steel, P(2.9, a, 1.05), P(4, a, 0.35), 0.04, 0.04, 'ab')
+    if (detail || i % 2 === 0) { bar(ring.steel, P(2.9, a, -0.2), P(3.8, a, -0.2), detail ? 0.05 : 0.12, detail ? 0.05 : 0.1, 'ab') }
+    if (detail) bar(ring.steel, P(2.9, a, 1.05), P(4, a, 0.35), 0.04, 0.04, 'ab')
     // Seat: a red back and a pan, facing out.
-    bar(g.red, P(4.05, a, -0.05), P(3.95, a, 1.12), hw, 0.12)
-    bar(g.steel, P(4.05, a, 0.04), P(4.62, a, 0.1), hw, 0.09, 'a')
+    bar(ring.red, P(4.05, a, -0.05), P(3.95, a, 1.12), hw, 0.12)
+    bar(ring.steel, P(4.05, a, 0.04), P(4.62, a, 0.1), hw, 0.09, 'a')
     if (detail) {
       const t2: V3 = [-Math.sin(a), Math.cos(a), 0]
-      for (const s of [-1, 1]) { const o = mul(t2, s * 0.19); bar(g.red, add(P(3.98, a, 1.1), o), add(P(4.42, a, 0.85), o), 0.06, 0.06); bar(g.red, add(P(4.42, a, 0.88), o), add(P(4.36, a, 0.38), o), 0.055, 0.055) }
-      bar(g.steel, P(4.6, a, 0.1), P(4.72, a, -0.5), 0.2, 0.05)
+      for (const s of [-1, 1]) { const o = mul(t2, s * 0.19); bar(ring.red, add(P(3.98, a, 1.1), o), add(P(4.42, a, 0.85), o), 0.06, 0.06); bar(ring.red, add(P(4.42, a, 0.88), o), add(P(4.36, a, 0.38), o), 0.055, 0.055) }
+      bar(ring.steel, P(4.6, a, 0.1), P(4.72, a, -0.5), 0.2, 0.05)
     }
     ROLL = 0
   }
@@ -537,20 +581,31 @@ function build(detail: boolean) {
 
   // Author the node from its lowest point up, so its own floor is 0.
   let low = Infinity
-  for (const k of Object.keys(M) as K[]) for (let i = 1; i < g[k].pos.length; i += 3) low = Math.min(low, g[k].pos[i])
-  for (const k of Object.keys(M) as K[]) for (let i = 1; i < g[k].pos.length; i += 3) g[k].pos[i] -= low
+  const own = [...new Set([g, ring])].flatMap((set) => Object.values(set))
+  for (const { pos } of own) for (let i = 1; i < pos.length; i += 3) low = Math.min(low, pos[i])
+  for (const { pos } of own) for (let i = 1; i < pos.length; i += 3) pos[i] -= low
 
   const list = (set: Record<K, Part>) => (Object.keys(M) as K[]).filter((k) => set[k].triangles).map((k) => ({ part: set[k], material: M[k] }))
-  return { parts: list(S), nodes: [{ name: 'gondola', translation: [0, 0, z(55 + low)], parts: list(g) }, { name: 'lift-carriage', translation: [0, 0, z(71.4)], parts: list(c) }] as NodeSpec[] }
+  const nodes: NodeSpec[] = [{ name: 'gondola', translation: [0, 0, z(DRAWN + low)], parts: list(g) }, { name: 'lift-carriage', translation: [0, 0, z(CARRIAGE)], parts: list(c) }]
+  if (!detail) return { parts: list(S), nodes }
+  nodes.push({ name: 'seats', parent: 0, parts: list(ring) })
+  const { times, gondola, carriage, seats, report } = ride()
+  console.log(report)
+  const animation: AnimationSpec = { name: 'ride', times, channels: [
+    { node: 0, path: 'translation', values: times.map((t) => [0, 0, z(gondola(t) + low)]) },
+    { node: 1, path: 'translation', values: times.map((t) => [0, 0, z(carriage(t))]) },
+    { node: 2, path: 'rotation', values: times.map((t) => about([0, 0, 1], seats(t))) },
+  ] }
+  return { parts: list(S), nodes, animation }
 }
 
 if (import.meta.main)
   for (const [detail, file, tris, bytes] of [[false, 'heidepark-scream', 6500, 250_000], [true, 'heidepark-scream.detail', 40_000, 1_500_000]] as const) {
-    const { parts, nodes } = build(detail)
+    const { parts, nodes, animation } = build(detail)
     const n = [...parts, ...nodes.flatMap((x) => x.parts)].reduce((s, { part }) => s + part.triangles, 0)
     const glb = writeGlb('Scream', parts, {
       license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: TIP + G,
-    }, { nodes })
+    }, { nodes, animation })
     console.log(file, n, 'triangles', glb.length, 'bytes', Object.fromEntries([...parts.map((p) => [p.material.name, p.part.triangles])]), nodes[0].parts.map((p) => p.part.triangles))
     if (n > tris || glb.length > bytes) throw new Error('over budget')
     await Bun.write(new URL(`../models/${file}.glb`, import.meta.url).pathname, glb)
