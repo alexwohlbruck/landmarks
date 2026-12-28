@@ -1,0 +1,15 @@
+{
+  "id": "sylt-wasserturm",
+  "name": "Wasserturm Westerland",
+  "model": "sylt-wasserturm",
+  "place": "sylt",
+  "lng": 8.31536275,
+  "lat": 54.903727700000005,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/147466466"
+  ],
+  "wikidata": "Q2551873"
+}
