@@ -37,13 +37,20 @@
  * cabin is dark behind its glass.
  * No bare metal: tower, fascia and sign are painted; the cars' silver is paint.
  *
- * It ships still. Every car is a node on the floor at its own middle.
+ * It moves, close up only (see "Animation" in STYLE.md): every car is a node on the
+ * floor at its own middle. A 90 s loop: the cars stand, set off one after another,
+ * drive round the column counter-clockwise, the way they are parked, and come back
+ * each to its own place. Fourteen weave round the outside twice; six go round
+ * inside them four times. No speed or ride time is published for them; estimated
+ * here at about 8 km/h outside and 9.5 inside, 13 at most. Invented: every path.
+ * The cars dodge and never touch; real ones bump, and drive less neatly.
  */
-import { Part, axisAngle, writeGlb, type MaterialSpec, type NodeSpec, type Quat, type V3 } from './mesh'
+import { Part, axisAngle, writeGlb, type ChannelSpec, type MaterialSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { FLOODLIGHT, finish } from './palette'
 import { TAU, P, bar, box, deg, lathe, poly, prism, setRotations } from './carowinds-windseeker'
 import { cutout } from './carowinds-fury-325'
 import { disc, type Pt } from './carowinds-air-racers'
+import { about, keyTimes, turned, type Run } from './ride-motion'
 
 /** Height (NAVD88) of y = 0, the lowest map terrain under the model; G lifts heights measured above 196.37 m. */
 const DATUM = 196.3, G = 196.37 - DATUM, FLOOR = 0.5
@@ -247,6 +254,45 @@ const CARS: [number, number, number][] = [
   [2.4, 7.4, 170], [-6.8, -3.6, -75], [-12.2, -4, -80], [-11.8, 4.6, -110],
 ]
 
+// ---------------------------------------------------------------- motion ----
+const LOOP = 90
+/**
+ * Car i's path round the hall, as the share u of it driven: whole rounds at the
+ * distance from the column where the car is parked, weaving in and out and
+ * falling back and catching up in between. It leaves and comes home along the
+ * way the car is parked, so it never slides sideways.
+ */
+function path(i: number) {
+  const [x, y, h] = CARS[i], r0 = Math.hypot(x, y), a0 = Math.atan2(y, x), inner = r0 < 10, rounds = inner ? 4 : 2, long = rounds * TAU * r0
+  const off = Math.tan(deg(h) - a0 - Math.PI / 2 - Math.round((deg(h) - a0 - Math.PI / 2) / TAU) * TAU), k = i * 2.4
+  const calm = (u: number) => Math.sin(Math.PI * u) ** 2
+  const lane = inner ? 7.6 : 13.1, sway = inner ? 1.3 : 1.05
+  return (u: number): Pt => {
+    const s = u * long, e = (1 - u) * long, w = Math.min(1, calm(u) * 6), c = w * w * (3 - 2 * w)
+    const r = r0 + (lane - r0) * c + c * sway * Math.sin(u * TAU * rounds * 2.5 + k) - off * (s * Math.exp(-s / 1.5) - e * Math.exp(-e / 1.5))
+    const a = a0 + rounds * TAU * u + c * (inner ? 0.07 : 0.075) * Math.sin(u * TAU * rounds * 1.5 + k * 1.7)
+    return [r * Math.cos(a), r * Math.sin(a)]
+  }
+}
+function motion() {
+  const cars = CARS.map(([x, y, h], i) => {
+    // neighbours start and stop at nearly the same time, so that nobody drives into a car still standing
+    const wave = Math.sin(Math.atan2(y, x)), on = path(i), run: Run = { start: 4.7 + 0.7 * wave, up: 5, down: 6, end: 86.3 + 0.7 * wave }, u = (t: number) => turned(run, 1, t) / TAU
+    // the way it faces is the way it goes, without a jump past half a turn
+    const n = 4000, face = [deg(h)]
+    for (let j = 1; j <= n; j++) { const p = on(Math.max(0, (j - 0.5) / n)), q = on(Math.min(1, (j + 0.5) / n)), d = Math.atan2(q[1] - p[1], q[0] - p[0]); face.push(d + Math.round((face[j - 1] - d) / TAU) * TAU) }
+    face[n] = deg(h) + Math.round((face[n] - deg(h)) / TAU) * TAU
+    const heading = (t: number) => { const f = u(t) * n, j = Math.min(n - 1, Math.floor(f)); return face[j] + (face[j + 1] - face[j]) * (f - j) }
+    return { at: (t: number) => on(u(t)), heading }
+  })
+  const times = keyTimes(LOOP, 0.05, 0.06, cars.map((c) => c.heading), cars.flatMap((c) => [(t: number) => c.at(t)[0], (t: number) => c.at(t)[1]]))
+  const channels: ChannelSpec[] = cars.flatMap((c, node): ChannelSpec[] => [
+    { node, path: 'translation', values: times.map((t): V3 => [...c.at(t), FLOOR]) },
+    { node, path: 'rotation', values: times.map((t) => about([0, 0, 1], c.heading(t))) },
+  ])
+  return { name: 'ride', times, channels }
+}
+
 async function write(detail: boolean) {
   const S = newSet()
   hall(S, detail); tower(S, detail); sign(S, detail)
@@ -267,7 +313,7 @@ async function write(detail: boolean) {
   const root = list(S)
   const glb = setRotations(writeGlb('Hover & Dodge', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 9.86 + G,
-  }, { nodes }), turns)
+  }, detail ? { nodes, animation: motion() } : { nodes }), turns)
   const all = [...root, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 12_000 : 2600)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)

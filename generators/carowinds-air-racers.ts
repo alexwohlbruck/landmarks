@@ -6,8 +6,8 @@
  * Map frame: x east, y north, z up, metres; bearing 0. The origin is the
  * ride's axis. A Zamperla Air Race 6.4 (Aeronautica Landing, 7 April 2023): six
  * arms round a tower dressed as a racing plane's nose, and on each a long
- * swinging arm with a four-seat plane. Drawn at rest, loading: every swinging
- * arm upright, its plane just over the floor.
+ * swinging arm with a four-seat plane. At rest, loading, every swinging arm is
+ * upright, its plane just over the floor.
  *
  * Measured
  * - Lidar USGS_LPC_SC_Northern_D24 (9 December 2024, public domain), ride
@@ -42,13 +42,22 @@
  * No bare metal: tower and arms are painted silver, shaded with a brush at every
  * seam, and shine no more than paint.
  *
- * It ships still. The rotor is a node on the axis and each swinging arm, with
- * its plane, a node on its pivot, so they can turn as the real ones do.
+ * It moves, close up only (see "Animation" in STYLE.md). A 78 s loop: it stands
+ * loading, the rotor makes six turns, nose first (clockwise from above), and each
+ * arm swings its plane out and in, rolls it over four times, swings again and
+ * hangs still before the stop. Known: 6 turns a minute, riders up to 7.6 m, planes
+ * that go upside down, each arm on its own drive (Zamperla's page for the
+ * Air Race 6.4; the 120 s ride is shortened). In the photo of the same ride at
+ * Lagoon the arms stand at different angles while it runs. The chequered band the
+ * braces stand on turns with them. Estimated: the order of swings and rolls, the
+ * way they roll (outward first), a roll in 3.5 s, and the 1.2 s by which one arm
+ * follows the next.
  */
-import { Part, axisAngle, sub, writeGlb, type MaterialSpec, type NodeSpec, type Quat, type V3 } from './mesh'
+import { Part, axisAngle, sub, writeGlb, type ChannelSpec, type MaterialSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { FLOODLIGHT, finish } from './palette'
 import { P, TAU, add, bar, deg, lathe, mul, poly, prism, setRotations } from './carowinds-windseeker'
 import { cutout } from './carowinds-fury-325'
+import { about, both, keyTimes, smooth, turned, type Run } from './ride-motion'
 
 /**
  * The ride's floor (196.15 m NAVD88 in the lidar) over y = 0, the lowest map
@@ -97,7 +106,7 @@ function tower(S: Set, detail: boolean) {
   const check = (r0: number, z0: number, r1: number, z1: number, row: number) => lathe([[r0, z(z0)], [r1, z(z1)]], (_, s) => ((s + row) % 2 ? S.red : S.white), 12, true)
   check(1.38, -G, 1.26, 1.25, 0); check(1.26, 1.25, 1.16, 2.45, 1)
   lathe([[1.16, z(2.45)], [1.08, z(2.45)]], () => S.steel, 12, true)
-  check(1.08, 2.45, 1.0, 3.6, 0)
+  if (!detail) check(1.08, 2.45, 1.0, 3.6, 0)           // close up it turns with the arms it carries
   // the cone: brushed panels, two dark bands, a cowl with its exhausts
   lathe([[1.05, z(4.5)], [0.87, z(6)], [0.63, z(8)], [0.49, z(9.2)]], () => S.steel, k, flat)
   if (detail) {
@@ -136,6 +145,7 @@ function tower(S: Set, detail: boolean) {
 /** Collar and six arms, about the axis at the floor; the first arm points along +x. */
 function rotor(S: Set, detail: boolean) {
   const k = detail ? 24 : 12
+  if (detail) lathe([[1.08, 2.45], [1.0, 3.6]], (_, s) => (s % 2 ? S.red : S.white), 12, true, -FIRST)
   lathe([[0.9, 3.55], [1.45, 3.55], [1.45, 4.3], [1.0, 4.52]], () => S.steel, k, !detail)
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * TAU, c = Math.cos(a), s = Math.sin(a), at = (r: number, h: number, w: number): V3 => [r * c - w * s, r * s + w * c, h]
@@ -308,6 +318,22 @@ function gate(S: Set, detail: boolean) {
   if (detail) prism(S.neon, L(0.07, 3.88, 6), L(0.08, 3.96, 6), 'b')
 }
 
+// ---------------------------------------------------------------- motion ----
+const LOOP = 78, RIDE: Run = { start: 5, up: 9, down: 9, end: 74 }, ROLLS: Run = { start: 26, up: 4, down: 4, end: 44 }
+const spun = (t: number) => turned(RIDE, -6, t)
+/** How far arm i has swung out from hanging, in radians; four whole rolls bring it back to where it hung. */
+function rolled(i: number, t: number) {
+  const s = t - 1.2 * (i % 3), swing = (from: number, to: number, high: number) => deg(high) * Math.min(smooth((s - from) / 6), smooth((to - s) / 6)) * Math.sin(((s - from) / 6) * TAU)
+  return swing(8, 26, 65) + turned(ROLLS, 4, s) + swing(45, 69, 50)
+}
+function motion() {
+  const arms = [0, 1, 2, 3, 4, 5], times = keyTimes(LOOP, 0.05, 0.015, [spun, ...arms.slice(0, 3).map((i) => (t: number) => rolled(i, t))])
+  const channels: ChannelSpec[] = [{ node: 0, path: 'rotation', values: times.map((t) => about([0, 0, 1], FIRST + spun(t))) }]
+  // about the tangent; the plane under the pivot swings out when the turn is negative
+  for (const i of arms) channels.push({ node: i + 1, path: 'rotation', values: times.map((t) => both(about([0, 0, 1], (i / 6) * TAU), about([0, 1, 0], -rolled(i, t)))) })
+  return { name: 'ride', times, channels }
+}
+
 // ---------------------------------------------------------------- output ----
 async function write(detail: boolean) {
   const S = newSet(), C = newSet(), cars = PLANES.map((L) => { const s = newSet(); racer(s, L, detail); return s })
@@ -333,7 +359,7 @@ async function write(detail: boolean) {
   const root = list(S)
   const glb = setRotations(writeGlb('Air Racers', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 12.3 + G,
-  }, { nodes }), turns)
+  }, detail ? { nodes, animation: motion() } : { nodes }), turns)
   const all = [...root, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 14_000 : 3000)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)
