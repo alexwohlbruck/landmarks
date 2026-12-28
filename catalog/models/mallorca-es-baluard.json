@@ -1,0 +1,156 @@
+{
+  "id": "mallorca-es-baluard",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art",
+    "contemporary",
+    "fortification",
+    "bastion"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-es-baluard.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Lluís García-Ruiz",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Jaume García-Ruiz",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Vicente Tomás",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Angel Sánchez Cantalejo",
+      "kind": "person",
+      "role": "architect of the building"
+    }
+  ],
+  "references": [
+    {
+      "title": "Es Baluard Palma",
+      "url": "https://commons.wikimedia.org/wiki/File:Es_Baluard_Palma.jpg",
+      "author": "Thomas Wolf",
+      "license": "CC-BY-SA-3.0-de"
+    },
+    {
+      "title": "PALMA de MALLORCA, AB-179",
+      "url": "https://commons.wikimedia.org/wiki/File:PALMA_de_MALLORCA%2C_AB-179.jpg",
+      "author": "Antekbojar",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "PALMA de MALLORCA, AB-177",
+      "url": "https://commons.wikimedia.org/wiki/File:PALMA_de_MALLORCA%2C_AB-177.jpg",
+      "author": "Antekbojar",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "PALMA de MALLORCA, AB-184",
+      "url": "https://commons.wikimedia.org/wiki/File:PALMA_de_MALLORCA%2C_AB-184.jpg",
+      "author": "Antekbojar",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "PALMA de MALLORCA, AB-185",
+      "url": "https://commons.wikimedia.org/wiki/File:PALMA_de_MALLORCA%2C_AB-185.jpg",
+      "author": "Antekbojar",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Patio-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Patio-1.jpg",
+      "author": "Pedro Servera",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Es Baluard 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Es_Baluard_01.jpg",
+      "author": "Olaf Tausch",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Es Baluard Museu",
+      "url": "https://commons.wikimedia.org/wiki/File:Es_Baluard_Museu.jpg",
+      "author": "EsBaluard",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Es Baluard Palma de Mallorca 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Es_Baluard_Palma_de_Mallorca_02.jpg",
+      "author": "Boberger",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Es Baluard Palma de Mallorca 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Es_Baluard_Palma_de_Mallorca_04.jpg",
+      "author": "Boberger",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Es Baluard's Terrace",
+      "url": "https://commons.wikimedia.org/wiki/File:Es_Baluard%27s_Terrace.jpg",
+      "author": "Esbaluard",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Reflejos mallorquines 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Reflejos_mallorquines_07.jpg",
+      "author": "Álvaro de la Paz Franco",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Majorque Palma Bastio Sant Pere Es Baluard Musee - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Majorque_Palma_Bastio_Sant_Pere_Es_Baluard_Musee_-_panoramio.jpg",
+      "author": "rene boulay",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Es Baluard. Entrada. Vista nocturna",
+      "url": "https://commons.wikimedia.org/wiki/File:Es_Baluard._Entrada._Vista_nocturna.jpg",
+      "author": "Anamarija K",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Es Baluard",
+      "url": "https://ca.wikipedia.org/wiki/Es_Baluard",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/mallorca-es-baluard.glb",
+  "source": "generators/mallorca-es-baluard.ts"
+}
