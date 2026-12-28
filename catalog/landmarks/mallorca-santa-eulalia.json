@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-santa-eulalia",
+  "name": "Església de Santa Eulàlia",
+  "model": "mallorca-santa-eulalia",
+  "place": "palma",
+  "lng": 2.651243,
+  "lat": 39.56952,
+  "bearing": -64,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/173776533"
+  ],
+  "wikidata": "Q11682892"
+}
