@@ -1,0 +1,55 @@
+{
+  "id": "wsnc-reynolda-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "colonial-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Reynolda Hall 2023.jpg",
+      "author": "Seasider53",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Reynolda_Hall_2023.jpg"
+    },
+    {
+      "title": "ReynoldaHallatdusk.jpg",
+      "author": "JHMM14",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:ReynoldaHallatdusk.jpg"
+    },
+    {
+      "title": "Joe Biden in front of Reynolda Hall (2968122526).jpg",
+      "author": "Robert Vidrine",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Joe_Biden_in_front_of_Reynolda_Hall_(2968122526).jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    }
+  ],
+  "file": "models/wsnc-reynolda-hall.glb",
+  "detail": "models/wsnc-reynolda-hall.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-reynolda-hall.ts"
+}

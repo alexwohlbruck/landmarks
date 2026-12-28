@@ -54,11 +54,11 @@
  *   lettering, railings, the trusses' members.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { finish } from './palette'
+import { finish, FLOODLIGHT } from './palette'
 import { PALETTE } from './palette'
 import { box, prism, quad, type XY } from './dc-nationals-park'
 
-const brick = new Part(), roof = new Part(), seats = new Part(), steel = new Part(), win = new Part(), stone = new Part()
+const brick = new Part(), roof = new Part(), seats = new Part(), steel = new Part(), win = new Part(), stone = new Part(), lamp = new Part()
 const X: V3 = [1, 0, 0], Y: V3 = [0, 1, 0], Z: V3 = [0, 0, 1]
 
 const rect = (x0: number, x1: number, y0: number, y1: number): XY[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
@@ -172,7 +172,9 @@ for (let x = 10; x < 58; x += 8) panel(win, [x + 1.4, -73], [x + 6.6, -73], [0, 
 // --- Light masts (lidar tops), slim green poles with lamp banks.
 for (const [x, y, h] of [[-70, -5, 37.5], [-20, -60, 38], [-30, 50, 36], [82, -12, 28]] as [number, number, number][]) {
   box(steel, [x, y, h / 2], [X, Y, Z], [0.5, 0.5, h / 2])
-  box(steel, [x, y, h - 1.5], [X, Y, Z], [3.2, 0.6, 1.5])
+  const d = Math.hypot(x, y + 5), f: V3 = [-x / d, (-5 - y) / d, 0], s: V3 = [-f[1], f[0], 0] // toward the middle of the field
+  box(steel, [x, y, h - 1.5], [s, f, Z], [3.2, 0.6, 1.5])
+  lamp.lens([x - s[0] * 2.9, y - s[1] * 2.9, h - 1.5], [x + s[0] * 2.9, y + s[1] * 2.9, h - 1.5], 2.4, f, 0.66)
 }
 
 // ---------------------------------------------------------------------------
@@ -183,6 +185,7 @@ const parts = [
   { part: steel, material: finish('ballpark-green-steel', 0x4f7a6c) },
   { part: win, material: PALETTE.window },
   { part: stone, material: PALETTE.trim },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

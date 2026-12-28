@@ -1,0 +1,124 @@
+{
+  "id": "stuttgart-grabkapelle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "mausoleum",
+    "chapel",
+    "neoclassical",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The mausoleum of Queen Katharina of Württemberg on the Rotenberg, built by Giovanni Salucci in 1820-24: a domed sandstone rotunda with three open Ionic porticoes and a closed east front, reached by a great stair lined with bronze tripods.",
+  "detail": "models/stuttgart-grabkapelle.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Grabkapelle Württemberg Eingang (2009)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_W%C3%BCrttemberg_Eingang_(2009).jpg",
+      "author": "Jochen Teufel",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grabkapelle Wuerttemberg Haupteingang bei Tag",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_Wuerttemberg_Haupteingang_bei_Tag.JPG",
+      "author": "Lars Haise",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grabkapelle auf dem Wuerttemberg IMG 2846",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_Wuerttemberg_IMG_2846.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg August 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_W%C3%BCrttemberg_August_2021.jpg",
+      "author": "Felix König",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg, Ostportal 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_W%C3%BCrttemberg,_Ostportal_05.jpg",
+      "author": "R.kaelcke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg, Ostportal 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_W%C3%BCrttemberg,_Ostportal_04.jpg",
+      "author": "R.kaelcke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_W%C3%BCrttemberg_04.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_W%C3%BCrttemberg_01.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg, Detail Treppenanlage Westportal 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_W%C3%BCrttemberg,_Detail_Treppenanlage_Westportal_07.jpg",
+      "author": "R.kaelcke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg, Westportal 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_W%C3%BCrttemberg,_Westportal_08.jpg",
+      "author": "R.kaelcke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg, Nord- und Westportal 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_auf_dem_W%C3%BCrttemberg,_Nord-_und_Westportal_01.jpg",
+      "author": "R.kaelcke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grabkapelle Württemberg Übersicht (2009)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_W%C3%BCrttemberg_%C3%9Cbersicht_(2009).jpg",
+      "author": "Jochen Teufel",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grabkapelle bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_bei_Nacht.jpg",
+      "author": "ManuelMansen",
+      "license": "CC0"
+    },
+    {
+      "title": "Grabkapelle bei Nacht (34984)",
+      "url": "https://commons.wikimedia.org/wiki/File:Grabkapelle_bei_Nacht_(34984).jpg",
+      "author": "Laserlicht",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    }
+  ],
+  "file": "models/stuttgart-grabkapelle.glb",
+  "source": "generators/stuttgart-grabkapelle.ts"
+}

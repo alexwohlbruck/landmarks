@@ -1,0 +1,100 @@
+{
+  "id": "stuttgart-haus-citrohan",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "modernist",
+    "unesco",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A pale pink single house of 1927 by Le Corbusier and Pierre Jeanneret in the Weissenhofsiedlung, a compact cube on round stilts with large studio windows and a roof terrace.",
+  "detail": "models/stuttgart-haus-citrohan.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Weissenhof photo house citrohan east façade Le Corbusier & Pierre Jeanneret Stuttgart Germany 2005-10-08",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_photo_house_citrohan_east_fa%C3%A7ade_Le_Corbusier_%26_Pierre_Jeanneret_Stuttgart_Germany_2005-10-08.jpg",
+      "author": "Shaqspeare",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Bruckmannweg2 017 0801",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Bruckmannweg2_017_0801.jpg",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Bruckmannweg2 017 0954",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Bruckmannweg2_017_0954.jpg",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Weissenhof Corbusier Jeanneret 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_Corbusier_Jeanneret_1.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Weissenhof Corbusier Jeanneret 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_Corbusier_Jeanneret_2.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Weissenhof Corbusier Jeanneret 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_Corbusier_Jeanneret_3.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Weissenhof Corbusier Jeanneret 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Weissenhof_Corbusier_Jeanneret_4.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2002-08-Haus-Citrohan-Weissenhofsiedlung-Le-Corbusier-Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:2002-08-Haus-Citrohan-Weissenhofsiedlung-Le-Corbusier-Stuttgart.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Weißenhofsiedlung Stuttgart 2020-10-08 26",
+      "url": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fenhofsiedlung_Stuttgart_2020-10-08_26.jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Häuser von Walter Gropius und Le Corbusier in der Weißenhofsiedlung",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%A4user_von_Walter_Gropius_und_Le_Corbusier_in_der_Wei%C3%9Fenhofsiedlung.jpg",
+      "author": "Willy Pragher",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/stuttgart-haus-citrohan.glb",
+  "source": "generators/stuttgart-haus-citrohan.ts"
+}

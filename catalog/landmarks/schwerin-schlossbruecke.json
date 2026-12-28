@@ -1,0 +1,15 @@
+{
+  "id": "schwerin-schlossbruecke",
+  "name": "Schlossbrücke",
+  "model": "schwerin-schlossbruecke",
+  "place": "schwerin",
+  "lng": 11.417469,
+  "lat": 53.625338,
+  "bearing": 318.25,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2244460",
+  "replaces": [
+    "way/677119759"
+  ]
+}

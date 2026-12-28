@@ -61,6 +61,10 @@
  *   photos and are kept plain.
  * Night: the steel west front is floodlit (`floodlight`); windows are
  *   `window`.
+ *
+ * Bare metal (STYLE.md): steel front, clean and shiny in
+ * "Weisman Art Museum 1.jpg",
+ * Mandana, CC BY 2.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish, type Swatch } from './palette'
@@ -168,7 +172,7 @@ export function build() {
 
   const lit = (p: V3, n: V3) => (n[2] > 0.7 ? 0 : p[0] < -26 && n[0] < 0.3 ? 0.7 : 0)
   return finishGlb('msp-weisman-art-museum', [
-    { part: steel, material: { ...finish('weisman-steel', 0xcdd4da, 0.2), floodlight: lit } as Swatch },
+    { part: steel, material: { ...finish('weisman-steel', 0xdadee1, 0.2, 1), floodlight: lit } as Swatch },
     { part: brick, material: finish('weisman-brick', 0xc27159) },
     { part: conc, material: finish('weisman-concrete', 0xc9c5bd) },
     { part: roof, material: PALETTE.roof },

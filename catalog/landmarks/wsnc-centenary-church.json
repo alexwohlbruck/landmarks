@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-centenary-church",
+  "name": "Centenary United Methodist Church",
+  "model": "wsnc-centenary-church",
+  "place": "winston-salem-area",
+  "lng": -80.2510442,
+  "lat": 36.0987397,
+  "bearing": -8.35,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/601145562"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wdw-swan-dolphin-walkway",
+  "name": "Swan and Dolphin Walkway",
+  "model": "wdw-swan-dolphin-walkway",
+  "lng": -81.5596874,
+  "lat": 28.3665106,
+  "bearing": 136.4,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/317926340"
+  ],
+  "place": "walt-disney-world"
+}

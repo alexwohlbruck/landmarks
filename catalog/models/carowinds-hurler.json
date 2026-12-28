@@ -6,6 +6,8 @@
   "source": "generators/carowinds-hurler.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-hurler.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,101 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "International Coasters, Inc.",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (1994)"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "Carowinds 014 (3145042300).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_014_(3145042300).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dinner Diner 0644 (7470259088).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dinner_Diner_0644_(7470259088).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hands Up 0502 (7470301606).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hands_Up_0502_(7470301606).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hurler (Carowinds) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hurler_(Carowinds)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hurler (Drop).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Hurler_(Drop).JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hurler sign with Drop Tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hurler_sign_with_Drop_Tower.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Hurler 0494 (7470306548).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Hurler_0494_(7470306548).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Hurler entrance sign with its globe logo at Kings Dominion, July 2001 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Hurler_entrance_sign_with_its_globe_logo_at_Kings_Dominion,_July_2001_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The Scaffold Steps 0497 (7470303836).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Scaffold_Steps_0497_(7470303836).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Twilight Juke Box 0659 (7470254046).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Twilight_Juke_Box_0659_(7470254046).jpg",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Hurler from Kings Dominion.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Hurler_from_Kings_Dominion.jpg",
+      "author": "Kaitlyn Fisk Photography Offical",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

@@ -22,6 +22,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -42,8 +54,52 @@
       "author": "F1reant",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Lucas_Oil_Stadium_from_Car.jpg"
+    },
+    {
+      "title": "Aerial view of Indianapolis, Indiana, with a focus on Lucas Oil Stadium, highsm.40934",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Indianapolis,_Indiana,_with_a_focus_on_Lucas_Oil_Stadium,_highsm.40934.jpg",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Dji fly 20250906 194826 178 1757202678990 photo",
+      "url": "https://commons.wikimedia.org/wiki/File:Dji_fly_20250906_194826_178_1757202678990_photo.jpg",
+      "author": "Colton Soloviev",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Dji fly 20250906 195018 180 1757202679335 photo",
+      "url": "https://commons.wikimedia.org/wiki/File:Dji_fly_20250906_195018_180_1757202679335_photo.jpg",
+      "author": "Colton Soloviev",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "A steeply-angled-up shot of Lucas Oil Stadium in Indianapolis at night",
+      "url": "https://commons.wikimedia.org/wiki/File:A_steeply-angled-up_shot_of_Lucas_Oil_Stadium_in_Indianapolis_at_night.jpg",
+      "author": "Shocksingularity",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "USGS 3DEP lidar USGS_LPC_IN_Central_MarionCo_2016_LAS_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/27258709",
+      "url": "https://www.openstreetmap.org/way/27258709",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/indy-lucas-oil-stadium.glb",
-  "source": "generators/indy-lucas-oil-stadium.ts"
+  "source": "generators/indy-lucas-oil-stadium.ts",
+  "detail": "models/indy-lucas-oil-stadium.detail.glb",
+  "detailZoom": 16
 }

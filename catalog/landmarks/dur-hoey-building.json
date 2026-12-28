@@ -1,0 +1,14 @@
+{
+  "id": "dur-hoey-building",
+  "name": "James E. Shepard Administration Building",
+  "model": "dur-hoey-building",
+  "place": "durham-area",
+  "lng": -78.8997491,
+  "lat": 35.9754591,
+  "bearing": 0.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/50265720"
+  ]
+}

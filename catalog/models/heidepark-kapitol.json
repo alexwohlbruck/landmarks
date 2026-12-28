@@ -1,0 +1,80 @@
+{
+  "id": "heidepark-kapitol",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "restaurant",
+    "amusement-park",
+    "replica"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/heidepark-kapitol.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "KapitolHeidepark.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:KapitolHeidepark.JPG",
+      "author": "Sakul5",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (67).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(67).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (43).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(43).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (33).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(33).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (34).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(34).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Aerial orthophotos DOP20",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Height models DOM1 and DGM1",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/28859128",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    }
+  ],
+  "file": "models/heidepark-kapitol.glb",
+  "source": "generators/heidepark-kapitol.ts"
+}

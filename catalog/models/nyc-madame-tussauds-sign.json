@@ -11,6 +11,7 @@
     "sculpture"
   ],
   "reviewStatus": "unreviewed",
+  "description": "Madame Tussauds' signs on 42nd Street: the gilded hand on the roof holding a mast with the purple MADAME TUSSAUD'S blade, the mirror-glass drum over the doors, and the silver hand with its medallion. Signage only.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -24,6 +25,22 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Architecture IMG",
+      "kind": "organization",
+      "role": "design architect of the attraction (2000, Ian McGonigal)"
+    },
+    {
+      "name": "Ohlhausen DuBois Architects",
+      "kind": "organization",
+      "role": "architect of record (2000)"
     }
   ],
   "references": [
@@ -56,8 +73,46 @@
       "url": "https://commons.wikimedia.org/wiki/File:42nd_Street_in_New_York.jpg",
       "author": "Robert Parma",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "At New York City 2023 109.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:At_New_York_City_2023_109.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "At New York City 2023 110.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:At_New_York_City_2023_110.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Times Sq Oct 2021 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Oct_2021_01.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Times Sq Oct 2021 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Oct_2021_02.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New York House of Wax",
+      "url": "https://www.livedesignonline.com/new-york-house-wax",
+      "author": "Live Design",
+      "license": "Cited for the names of the architects only"
+    },
+    {
+      "title": "42nd Street on a Saturday Night during COVID-19.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:42nd_Street_on_a_Saturday_Night_during_COVID-19.jpg",
+      "author": "Vladislav Grubman",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-madame-tussauds-sign.glb",
+  "detail": "models/nyc-madame-tussauds-sign.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-madame-tussauds-sign.ts"
 }

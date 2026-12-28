@@ -1,0 +1,15 @@
+{
+  "id": "ilm-federal-courthouse",
+  "name": "Alton Lennon Federal Building and United States Courthouse",
+  "model": "ilm-federal-courthouse",
+  "place": "wilmington-area",
+  "wikidata": "Q19460182",
+  "lng": -77.9497,
+  "lat": 34.23583,
+  "bearing": 353.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/680389562"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "copenhagen-parken",
+  "file": "models/copenhagen-parken.glb",
+  "detail": "models/copenhagen-parken.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-parken.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "football",
+    "retractable-roof",
+    "office-towers",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Denmark copenhagen parken stadium",
+      "url": "https://commons.wikimedia.org/wiki/File:Denmark_copenhagen_parken_stadium.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Fælledparken og Parken stadion aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:F%C3%A6lledparken_og_Parken_stadion_aerial.jpg",
+      "author": "Stig Nygaard from Copenhagen, Denmark",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Parken from the air 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_from_the_air_1.JPG",
+      "author": "Thue C. Leibrandt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Parken from the air 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_from_the_air_2.JPG",
+      "author": "Thue C. Leibrandt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Parken 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_05.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "FC København - Randers FC, 5 August 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:FC_K%C3%B8benhavn_-_Randers_FC,_5_August_2023.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "FC København - Randers FC, 5 August 2023 (b)",
+      "url": "https://commons.wikimedia.org/wiki/File:FC_K%C3%B8benhavn_-_Randers_FC,_5_August_2023_(b).jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Inside Parken after match 15-10-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Inside_Parken_after_match_15-10-2026.jpg",
+      "author": "Quinntropy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Outside Parken 15-10-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_Parken_15-10-2026.jpg",
+      "author": "Quinntropy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023 12 27 arne mueseler 09 52 05 00019 (53428385798)",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_12_27_arne_mueseler_09_52_05_00019_(53428385798).jpg",
+      "author": "Arne Müseler from Salzburg, AT",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Parken Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_Copenhagen.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "C-Tribunen set fra Østre Alle, inden kampen FC København - Randers FC, 5 August 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:C-Tribunen_set_fra_%C3%98stre_Alle,_inden_kampen_FC_K%C3%B8benhavn_-_Randers_FC,_5_August_2023.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parken 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_04.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parken 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_03.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parken 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_02.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parken 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_01.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20210902 Parken Kobenhavn 68 (51451950982)",
+      "url": "https://commons.wikimedia.org/wiki/File:20210902_Parken_Kobenhavn_68_(51451950982).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen Parken 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Parken_2011.jpg",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Coronavirus - FCK Fanshop",
+      "url": "https://commons.wikimedia.org/wiki/File:Coronavirus_-_FCK_Fanshop.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parken - March 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_-_March_2025.jpg",
+      "author": "Kingbumle",
+      "license": "CC0"
+    },
+    {
+      "title": "Inside Parken before match 15-10-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Inside_Parken_before_match_15-10-2026.jpg",
+      "author": "Quinntropy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parken Copenhagen 2011 c",
+      "url": "https://commons.wikimedia.org/wiki/File:Parken_Copenhagen_2011_c.jpg",
+      "author": "Freepenguin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Per Henrik Lings Allé 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Per_Henrik_Lings_All%C3%A9_01.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Per Henrik Lings Allé 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Per_Henrik_Lings_All%C3%A9_03.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Øster Alle - Parken",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%98ster_Alle_-_Parken.jpg",
+      "author": "Pedro Cambra from London, United Kingdom",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

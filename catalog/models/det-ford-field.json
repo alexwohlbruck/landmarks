@@ -22,6 +22,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -47,8 +59,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:Comerica_Park_-_2026_(215A6096).jpg",
       "author": "City of Detroit",
       "license": "Public domain"
+    },
+    {
+      "title": "Ford Field from Comerica Park.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Field_from_Comerica_Park.jpg",
+      "author": "Arbitrarily0",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ford Field.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Field.jpg",
+      "author": "powerbooktrance",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Detroit December 2015 09 (Ford Field).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Detroit_December_2015_09_(Ford_Field).jpg",
+      "author": "Michael Barera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Detroit December 2015 10 (Ford Field).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Detroit_December_2015_10_(Ford_Field).jpg",
+      "author": "Michael Barera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ford Field Getting Ready for Super Bowl XL (92648355).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Field_Getting_Ready_for_Super_Bowl_XL_(92648355).jpg",
+      "author": "Andrew McFarlane",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/det-ford-field.glb",
-  "source": "generators/det-ford-field.ts"
+  "source": "generators/det-ford-field.ts",
+  "detail": "models/det-ford-field.detail.glb",
+  "detailZoom": 16
 }

@@ -23,6 +23,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -61,8 +73,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:%E8%9A%95%E5%AE%A4_04.jpg",
       "author": "MCFC795",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Seoul Aerial Shot 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul_Aerial_Shot_03.jpg",
+      "author": "Republic of Korea",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "서울올림픽 주경기장 (레울파크).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%98%AC%EB%A6%BC%ED%94%BD_%EC%A3%BC%EA%B2%BD%EA%B8%B0%EC%9E%A5_%28%EB%A0%88%EC%9A%B8%ED%8C%8C%ED%81%AC%29.jpg",
+      "author": "Kiyong2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "蚕室 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%9A%95%E5%AE%A4_02.jpg",
+      "author": "MCFC795",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "蚕室 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%9A%95%E5%AE%A4_05.jpg",
+      "author": "MCFC795",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Olympic Stadium (5678222011).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympic_Stadium_%285678222011%29.jpg",
+      "author": "InSapphoWeTrust",
+      "license": "CC BY-SA 2.0"
     }
   ],
   "file": "models/seoul-olympic-stadium.glb",
-  "source": "generators/seoul-olympic-stadium.ts"
+  "source": "generators/seoul-olympic-stadium.ts",
+  "detail": "models/seoul-olympic-stadium.detail.glb",
+  "detailZoom": 16
 }

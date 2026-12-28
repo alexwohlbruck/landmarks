@@ -23,6 +23,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -73,8 +85,58 @@
       "url": "https://commons.wikimedia.org/wiki/File:Seoul_World_Cup_Stadium_after_K-pop_Super_Live_-_2023-08-11_WSJ_2023.jpg",
       "author": "Wvdp",
       "license": "CC0-1.0"
+    },
+    {
+      "title": "서울월드컵경기장 Seoul World Cup Stadium",
+      "url": "https://www.flickr.com/photos/skinnylawyer/5505348528/",
+      "author": "Scarlet Sappho",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Seoul World Cup Stadium",
+      "url": "https://www.flickr.com/photos/traveloriented/14887745963/",
+      "author": "travel oriented",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Seoul World Cup Stadium (2018) 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul_World_Cup_Stadium_(2018)_04.jpg",
+      "author": "JukoFF",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Seoul World Cup Stadium (2018) 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul_World_Cup_Stadium_(2018)_07.jpg",
+      "author": "JukoFF",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Seoul World Cup Stadium (2018) 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul_World_Cup_Stadium_(2018)_08.jpg",
+      "author": "JukoFF",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "인경더비-경기장",
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EA%B2%BD%EB%8D%94%EB%B9%84-%EA%B2%BD%EA%B8%B0%EC%9E%A5.jpg",
+      "author": "Yhhhjjj",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Seoul vs. Jeonbuk",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul_vs._Jeonbuk.jpg",
+      "author": "Korece",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation/2241251, way/168102974, way/26314080, way/168102971",
+      "url": "https://www.openstreetmap.org/relation/2241251",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/seoul-world-cup-stadium.glb",
-  "source": "generators/seoul-world-cup-stadium.ts"
+  "source": "generators/seoul-world-cup-stadium.ts",
+  "detail": "models/seoul-world-cup-stadium.detail.glb",
+  "detailZoom": 16
 }

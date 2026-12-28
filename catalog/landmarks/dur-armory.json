@@ -1,0 +1,15 @@
+{
+  "id": "dur-armory",
+  "name": "Durham Armory",
+  "model": "dur-armory",
+  "place": "durham-area",
+  "lng": -78.9013996,
+  "lat": 35.9978091,
+  "bearing": 1.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q132745995",
+  "replaces": [
+    "way/32118740"
+  ]
+}

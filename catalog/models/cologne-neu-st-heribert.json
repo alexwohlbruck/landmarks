@@ -1,0 +1,112 @@
+{
+  "id": "cologne-neu-st-heribert",
+  "file": "models/cologne-neu-st-heribert.glb",
+  "detail": "models/cologne-neu-st-heribert.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-neu-st-heribert.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "neo-romanesque"
+  ],
+  "description": "Neo-Romanesque basilica of 1891-96 in Deutz, known as the Düxer Dom, with a two-tower front, rose windows in the transept gables and a galleried apse between two octagonal turrets.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Neu St. Heribert, Köln-Deutz - Luftaufnahme-0133",
+      "url": "https://commons.wikimedia.org/wiki/File:Neu_St._Heribert%2C_K%C3%B6ln-Deutz_-_Luftaufnahme-0133.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neu St. Heribert, Köln-Deutz-4105",
+      "url": "https://commons.wikimedia.org/wiki/File:Neu_St._Heribert%2C_K%C3%B6ln-Deutz-4105.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neu St. Heribert Koeln-Deutz Rueckseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Neu_St._Heribert_Koeln-Deutz_Rueckseite.jpg",
+      "author": "Tohma",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heribertkirche-deutz",
+      "url": "https://commons.wikimedia.org/wiki/File:Heribertkirche-deutz.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln-Deutz, Neu St. Heribert (Außenansicht) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Deutz%2C_Neu_St._Heribert_%28Au%C3%9Fenansicht%29_%281%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Deutz, Neu St. Heribert (Außenansicht) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Deutz%2C_Neu_St._Heribert_%28Au%C3%9Fenansicht%29_%282%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Deutz, Neu St. Heribert (Außenansicht) (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Deutz%2C_Neu_St._Heribert_%28Au%C3%9Fenansicht%29_%283%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Deutz, Neu St. Heribert (Außenansicht) (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Deutz%2C_Neu_St._Heribert_%28Au%C3%9Fenansicht%29_%284%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Deutz, Neu St. Heribert (Außenansicht) (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Deutz%2C_Neu_St._Heribert_%28Au%C3%9Fenansicht%29_%285%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Deutz, Neu St. Heribert (Außenansicht) (6)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Deutz%2C_Neu_St._Heribert_%28Au%C3%9Fenansicht%29_%286%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Deutz, Neu St. Heribert (Außenansicht) (7)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Deutz%2C_Neu_St._Heribert_%28Au%C3%9Fenansicht%29_%287%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neu St. Heribert (Köln) (01) 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Neu_St._Heribert_%28K%C3%B6ln%29_%2801%29_01.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

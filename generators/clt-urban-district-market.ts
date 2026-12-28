@@ -11,11 +11,10 @@
  * building. What makes it itself, each drawn as plain geometry:
  *  - the twin barrel roofs, their arches showing on the end walls;
  *  - red brick walls with a black band along the top;
- *  - the greenway (north-west) end: the solid "FOOD HALL" corner bay, the
- *    porch under a sloping metal canopy with tall black-framed openings, and
- *    the entrance at the top of its stairs under the tall weathering-steel
- *    frame carrying the "Urban District Market" letters (lettering not
- *    modelled; the frame and its rails are), beside a lower brick wing;
+ *  - the greenway (north-west) end: a sloping metal canopy the width of the
+ *    south-west vault over the painted FOOD HALL wall and a porch with tall
+ *    black-framed openings, and the entrance under the tall weathering-steel
+ *    frame carrying URBAN DISTRICT MARKET, beside a lower brick wing;
  *  - on the North Davidson Street (south-east) end, the vaults sloping
  *    down behind a plain parapet.
  *
@@ -34,7 +33,7 @@
  *    22.4 m wide, eaves 6.0 m and crown 8.3 m above y = 0 at x = -12; the
  *    north-east one 23.2 m wide, crown 7.7 m at x = 10. They end at y = 25.4
  *    (south-west) and 30.3 (north-east) at the greenway end; a 5.1 m flat
- *    strip (the canopy and corner bay) runs to the outline at y = 27.4; the
+ *    strip (the canopy) runs to the outline at y = 27.4; the
  *    entrance wing (x 12-22, y 30-40) is flat at 4.7 m. At the street end the
  *    vaults slope down over their last 3.5 m to a 6.4 m parapet. A narrow
  *    8 m return at the jog just outside the street front (a pole or a
@@ -68,17 +67,40 @@
  * lidar predates it) and its rails; the porch's 1.1 m floor, the canopy's
  * slope and the 0.45 m black band from the porch photo. The end walls are
  * flat-topped at the eaves with the vault ends showing above them, as both
- * greenway photos show. The valley gutter is drawn 1.8 m wide, broader
+ * greenway photos show; the roofs behind them slope up to the full vault over
+ * 4.9 m and 4.3 m (lidar). The valley gutter is drawn 1.8 m wide, broader
  * than the real one, so the two vaults read apart at phone size.
  *
  * Doubts: no licensed photo shows the North Davidson Street end, the
  * 26th Street (south-west) side or the north-east side. Those walls are
  * drawn plain brick with the black band, no openings; the street end's
  * sloping vault ends are the 2016 lidar's and may have changed in 2022.
- * Mapillary was not available. The FOOD HALL and sign letters are left out.
+ * Mapillary was not available. The roof plant and the valley's flat strip in
+ * the aerial are left out: no source gives their heights.
+ *
+ * Signs (December 2026 rework). STYLE.md letters only famous signs; the user
+ * asked for this one's own signs, so it is an exception:
+ *  - URBAN / DISTRICT / MARKET, wide sans letters with neon tubes in open white
+ *    channels, on three rails of the frame. Traced from the head-on photo and
+ *    placed with a camera fitted to it and to the porch photo: cap 0.33 m,
+ *    lines 2.3, 2.9 and 2.75 m long, rails at 7.4, 6.75 and 6.1 m, frame top
+ *    9.8 m. Lit white at night because the tubes are there; no open night
+ *    photo was found.
+ *  - FOOD HALL, painted yellow on the brick, caps 0.65 m, 2.8 m wide, unlit.
+ * The same fit moved the porch: no bay stands out at the corner, the canopy
+ * runs to it, the porch floor is at 1.35 m, and the openings, lintels and the
+ * window in the step between the vaults are where the photo has them. The
+ * weathering steel shares the brick's material to stay within six.
+ * The market was listed as open under this name in September 2026. Its
+ * tenants' signs are left out.
+ *  - Aerial: NC OneMap orthoimagery, latest (NC OneMap terms: free and
+ *    unrestricted use), for the canopy's extent.
+ *    https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer
  */
 import { Part, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import type { Glyph } from './mill-signs'
+import { Pen, strokes } from './lettering'
 
 type XY = [number, number]
 const unit = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l] }
@@ -137,12 +159,58 @@ const X0 = -23.55, XM = -1.2, X1 = 22.0
 const YS = -30.75            // the North Davidson Street end
 const YH = -27.2             // where the vaults start to slope down to it
 const YW = 25.4, YE = 30.3   // the vaults' greenway ends
-const YBAY = 27.4            // the corner bay and canopy line
+const HW = 20.5, HE = 26.0   // where they start to slope down to them
+const YBAY = 27.4            // the porch's edge
 const EAVE = 6.0, BAND = 0.45
 const SEG = 12
 
-const brick = new Part(), black = new Part(), membrane = new Part()
-const steel = new Part(), win = new Part(), metal = new Part()
+let brick: Part, black: Part, membrane: Part, win: Part, neon: Part, paint: Part
+let detail = false
+
+const Q = Math.PI / 2
+/** The steel frame's letters: a wide, even sans, cap height 1, for a stroke of 0.2. */
+const WIDE: Record<string, Glyph> = {
+  U: [1.12, (p, n) => p.moveTo([0.1, 1]).lineTo([0.1, 0.42]).arc([0.42, 0.42], Q, n).lineTo([0.7, 0.1]).arc([0.7, 0.42], Q, n).lineTo([1.02, 1])],
+  R: [1.12, (p, n) => {
+    p.moveTo([0.1, 0]).lineTo([0.1, 1])
+    p.moveTo([0.1, 0.9]).lineTo([0.72, 0.9]).arc([0.72, 0.63], -2 * Q, 2 * n).lineTo([0.1, 0.36]); p.moveTo([0.62, 0.36]).lineTo([1.02, 0])
+  }],
+  B: [1.12, (p, n) => {
+    p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([0.1, 0.9]).lineTo([0.74, 0.9]).arc([0.74, 0.71], -2 * Q, 2 * n).lineTo([0.1, 0.52])
+    p.moveTo([0.74, 0.52]).lineTo([0.8, 0.52]).arc([0.8, 0.31], -2 * Q, 2 * n).lineTo([0.1, 0.1])
+  }],
+  A: [1.3, (p) => { p.moveTo([0.1, 0]).lineTo([0.6, 0.95]); p.moveTo([1.2, 0]).lineTo([0.7, 0.95]); p.moveTo([0.32, 0.26]).lineTo([0.98, 0.26]) }],
+  N: [1.2, (p) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([1.1, 0]).lineTo([1.1, 1]); p.moveTo([0.14, 0.93]).lineTo([1.06, 0.07]) }],
+  D: [1.2, (p, n) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([0.1, 0.9]).lineTo([0.68, 0.9]).cubicTo([1.24, 0.9], [1.24, 0.1], [0.68, 0.1], 3 * n).lineTo([0.1, 0.1]) }],
+  I: [0.2, (p) => p.moveTo([0.1, 0]).lineTo([0.1, 1])],
+  S: [1.1, (p, n) => p.moveTo([0.98, 0.76]).quadTo([0.86, 0.91], [0.56, 0.91], n).cubicTo([0.02, 0.91], [0.02, 0.56], [0.55, 0.51], 2 * n)
+    .cubicTo([1.1, 0.46], [1.1, 0.09], [0.55, 0.09], 2 * n).quadTo([0.24, 0.09], [0.1, 0.24], n)],
+  T: [1.1, (p) => { p.moveTo([0, 0.9]).lineTo([1.1, 0.9]); p.moveTo([0.55, 0.9]).lineTo([0.55, 0]) }],
+  C: [1.18, (p, n) => p.moveTo([1.06, 0.72]).quadTo([0.9, 0.91], [0.62, 0.91], n).cubicTo([-0.07, 0.91], [-0.07, 0.09], [0.62, 0.09], 3 * n).quadTo([0.9, 0.09], [1.06, 0.28], n)],
+  M: [1.36, (p) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([1.26, 0]).lineTo([1.26, 1]); p.moveTo([0.13, 0.95]).lineTo([0.68, 0.14]).lineTo([1.23, 0.95]) }],
+  K: [1.14, (p) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([1.0, 1]).lineTo([0.1, 0.32]); p.moveTo([0.45, 0.58]).lineTo([1.05, 0]) }],
+  E: [1.02, (p) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); for (const [v, u] of [[0.1, 1.02], [0.5, 0.94], [0.9, 1.02]]) p.moveTo([0.1, v]).lineTo([u, v]) }],
+}
+/** The painted FOOD HALL: a narrower block sans for a stroke of 0.22. */
+const BLOCK: Record<string, Glyph> = {
+  F: [0.62, (p) => { p.moveTo([0.11, 0]).lineTo([0.11, 1]); p.moveTo([0.11, 0.89]).lineTo([0.62, 0.89]); p.moveTo([0.11, 0.48]).lineTo([0.54, 0.48]) }],
+  O: [0.86, (p, n) => p.moveTo([0.75, 0.5]).cubicTo([0.75, 1.02], [0.11, 1.02], [0.11, 0.5], 2 * n).cubicTo([0.11, -0.02], [0.75, -0.02], [0.75, 0.5], 2 * n)],
+  D: [0.8, (p, n) => { p.moveTo([0.11, 0]).lineTo([0.11, 1]); p.moveTo([0.11, 0.89]).lineTo([0.32, 0.89]).cubicTo([0.82, 0.89], [0.82, 0.11], [0.32, 0.11], 2 * n).lineTo([0.11, 0.11]) }],
+  H: [0.76, (p) => { p.moveTo([0.11, 0]).lineTo([0.11, 1]); p.moveTo([0.65, 0]).lineTo([0.65, 1]); p.moveTo([0.11, 0.5]).lineTo([0.65, 0.5]) }],
+  A: [0.84, (p) => { p.moveTo([0.1, 0]).lineTo([0.38, 1]); p.moveTo([0.74, 0]).lineTo([0.46, 1]); p.moveTo([0.2, 0.26]).lineTo([0.64, 0.26]) }],
+  L: [0.6, (p) => { p.moveTo([0.11, 0]).lineTo([0.11, 1]); p.moveTo([0.11, 0.11]).lineTo([0.6, 0.11]) }],
+}
+/** A word fitted into `width` metres from `u0`, `h` high: the gaps take up what the letters leave. */
+function fitted(part: Part, font: Record<string, Glyph>, text: string, place: (u: number, v: number, w: number) => V3, width: number, h: number, o: { stroke: number; depth: number; flat: boolean }) {
+  const sum = [...text].reduce((s, c) => s + font[c][0], 0), gap = (width / h - sum) / (text.length - 1)
+  let x = 0
+  for (const c of text) {
+    const pen = new Pen(), at = x
+    font[c][1](pen, detail ? 3 : 1)
+    strokes(part, pen.paths, { width: o.stroke, depth: o.depth, flat: o.flat, back: true, place: (u, v, w) => place((at + u) * h, v * h, w) })
+    x += font[c][0] + gap
+  }
+}
 
 /** A circular-segment vault over [xa, xb]. */
 function vault(xa: number, xb: number, crown: number) {
@@ -163,19 +231,21 @@ function vault(xa: number, xb: number, crown: number) {
       }
     },
     /**
-     * An end at y, facing +y (`out` 1) or -y (-1): a flat-topped brick wall
-     * from z0 to the eaves with the black band, and above it the vault's
-     * arched end in the pale membrane, set just back.
+     * The greenway end's flat-topped brick wall at y, to the eaves, with the
+     * black band along its top.
      */
-    end(y: number, out: 1 | -1, z0 = 0) {
-      const n: V3 = [0, out, 0], d = out * 0.04, yb = y - out * 0.15
+    end(y: number) {
+      quad(brick, [xb, y, 0], [xa, y, 0], [xa, y, EAVE], [xb, y, EAVE], [0, 1, 0])
+      quad(black, [xb, y + 0.04, EAVE - BAND], [xa, y + 0.04, EAVE - BAND], [xa, y + 0.04, EAVE], [xb, y + 0.04, EAVE], [0, 1, 0])
+    },
+    /** The roof sloping from the full vault at y0 down to a level edge at y1. */
+    slope(y0: number, y1: number, edge = EAVE) {
+      const n = (x: number): V3 => { const v = nrm(x); return unit([v[0] / v[2] / 2, (z(x) - edge) / (y1 - y0), 1]) }
       for (let i = 0; i < SEG; i++) {
-        const [l, r] = out > 0 ? [xs[i + 1], xs[i]] : [xs[i], xs[i + 1]]
-        if (z0 < EAVE) {
-          quad(brick, [l, y, z0], [r, y, z0], [r, y, EAVE], [l, y, EAVE], n)
-          quad(black, [l, y + d, EAVE - BAND], [r, y + d, EAVE - BAND], [r, y + d, EAVE], [l, y + d, EAVE], n)
-        }
-        quad(membrane, [l, yb, EAVE], [r, yb, EAVE], [r, yb, z(r)], [l, yb, z(l)], n)
+        const a = xs[i], b = xs[i + 1], na = n(a), nb = n(b)
+        const A: V3 = [a, y0, z(a)], B: V3 = [b, y0, z(b)], C: V3 = [b, y1, edge], D: V3 = [a, y1, edge]
+        membrane.tri(A, B, C, undefined, undefined, undefined, [na, nb, nb])
+        membrane.tri(A, C, D, undefined, undefined, undefined, [na, nb, na])
       }
     },
   }
@@ -183,16 +253,20 @@ function vault(xa: number, xb: number, crown: number) {
 
 const VW = vault(X0, XM, 8.3)
 const VE = vault(XM, X1, 7.7)
-VW.roof(YH, YW)
-VE.roof(YH, YE)
-VW.end(YW, 1)
-VE.end(YE, 1)
+
+function market() {
+VW.roof(YH, HW)
+VW.slope(HW, YW)
+VE.roof(YH, HE)
+VE.slope(HE, YE)
+VW.end(YW)
+VE.end(YE)
 // The valley gutter between the vaults, drawn a little broad so the two
 // vaults still read apart at phone size.
 {
   const g = 0.9, zg = EAVE + 0.03, zs = (x: number) => (x < XM ? VW.z(x) : VE.z(x)) + 0.03
-  quad(metal, [XM - g, YH, zs(XM - g)], [XM, YH, zg], [XM, YW, zg], [XM - g, YW, zs(XM - g)])
-  quad(metal, [XM, YH, zg], [XM + g, YH, zs(XM + g)], [XM + g, YE, zs(XM + g)], [XM, YE, zg])
+  quad(membrane, [XM - g, YH, zs(XM - g)], [XM, YH, zg], [XM, HW, zg], [XM - g, HW, zs(XM - g)])
+  quad(membrane, [XM, YH, zg], [XM + g, YH, zs(XM + g)], [XM + g, HE, zs(XM + g)], [XM, HE, zg])
 }
 
 // The long walls with their black band: 26th Street side and the north-east.
@@ -214,12 +288,8 @@ JOG.panel(black, 0, JOG.L, EAVE - BAND, EAVE)
   const PAR = 6.4
   quad(brick, [X0, YS, 0], [X1, YS, 0], [X1, YS, PAR], [X0, YS, PAR], [0, -1, 0])
   quad(black, [X0, YS - 0.04, PAR - BAND], [X1, YS - 0.04, PAR - BAND], [X1, YS - 0.04, PAR], [X0, YS - 0.04, PAR], [0, -1, 0])
-  for (const v of [VW, VE]) {
-    for (let i = 0; i < SEG; i++) {
-      const a = v.xs[i], b = v.xs[i + 1]
-      quad(membrane, [a, YS, PAR], [b, YS, PAR], [b, YH, v.z(b)], [a, YH, v.z(a)])
-    }
-  }
+  VW.slope(YH, YS, PAR)
+  VE.slope(YH, YS, PAR)
   // The parapet's ends stand a little above the long walls.
   for (const [x, o] of [[X0, -1], [X1, 1]] as [number, number][]) {
     const n: V3 = [o, 0, 0]
@@ -229,27 +299,47 @@ JOG.panel(black, 0, JOG.L, EAVE - BAND, EAVE)
 }
 
 // ---------------------------------------------------------------------------
-// The greenway end, south-west vault: the corner bay, then the porch under
-// its canopy with four tall black-framed openings.
-const BAY1 = -17.0, FLOOR = 1.1
-box(brick, X0, BAY1, YW, YBAY, 0, EAVE - BAND, 0, metal, [false, true, true, true])
-box(black, X0 - 0.04, BAY1 + 0.04, YW, YBAY + 0.04, EAVE - BAND, EAVE, 0.08, metal, [false, true, true, true])
+// The greenway end, south-west vault: the FOOD HALL wall at the corner, then
+// tall black-framed openings over a porch, all under one sloping canopy
+// (porch photo, fitted; the aerial shows the canopy the vault's full width).
+const FLOOR = 1.35, CAN = 27.5
 {
-  const f = wall([XM, YW], [BAY1, YW])
-  // Porch base, brick, the porch floor 1.1 m up.
-  box(brick, BAY1, XM, YW, YBAY, 0, FLOOR, 0, metal, [false, true, true, false])
-  const n = 4, pier = 1.3, w = (f.L - (n + 1) * pier) / n
-  for (let k = 0; k < n; k++) {
-    const a0 = pier + k * (w + pier)
-    f.panel(black, a0 - 0.15, a0 + w + 0.15, FLOOR, 4.55)
-    f.panel(win, a0, a0 + w, FLOOR, 4.4, 0.08)
+  const f = wall([XM, YW], [X0, YW]) // along = XM - x
+  box(brick, -18.6, XM, YW, YBAY + 0.2, 0, FLOOR, 0, membrane, [false, true, true, true])
+  // Openings, by x and height; the black timber lintels over them run wide.
+  for (const [xa, xb, z0, z1, n] of [[-17.7, -14.8, FLOOR, 4.65, 3], [-13.5, -10.5, FLOOR, 4.45, 3], [-9.2, -6.9, 2.5, 4.55, 3], [-4.6, -3.0, 3.0, 3.85, 1]]) {
+    const a0 = XM - xb, a1 = XM - xa
+    f.panel(black, a0 - 0.12, a1 + 0.12, z0, z1 + 0.12)
+    f.panel(win, a0, a1, z0 + (z0 > FLOOR ? 0.12 : 0), z1, 0.08)
+    if (n > 1) f.block(black, a0 - 0.35, a1 + 0.35, z1 + 0.05, z1 + 0.4, 0, 0.14)
+    if (detail) for (let i = 1; i < n; i++) f.panel(black, a0 + (a1 - a0) * i / n - 0.05, a0 + (a1 - a0) * i / n + 0.05, z0, z1, 0.1)
+    if (detail && z0 === FLOOR) f.panel(black, a0, a1, 3.45, 3.57, 0.1)
   }
-  // The canopy: corrugated metal sloping out over the porch.
-  const zc0 = 5.2, zc1 = 4.55, t = 0.15
-  const n0 = unit([0, zc0 - zc1, YBAY + 0.3 - YW])
-  quad(metal, [BAY1, YW, zc0], [XM, YW, zc0], [XM, YBAY + 0.3, zc1], [BAY1, YBAY + 0.3, zc1], [n0[0], n0[1], n0[2]])
-  quad(black, [BAY1, YBAY + 0.3, zc1 - t], [XM, YBAY + 0.3, zc1 - t], [XM, YBAY + 0.3, zc1], [BAY1, YBAY + 0.3, zc1], [0, 1, 0])
-  quad(metal, [XM, YW, zc0 - t], [BAY1, YW, zc0 - t], [BAY1, YBAY + 0.3, zc1 - t], [XM, YBAY + 0.3, zc1 - t], [0, 0, -1])
+  // The canopy: corrugated metal sloping out from the eaves.
+  const zc0 = 5.95, zc1 = 4.9, t = 0.12
+  const n0 = unit([0, zc0 - zc1, CAN - YW])
+  quad(membrane, [X0, YW, zc0], [XM, YW, zc0], [XM, CAN, zc1], [X0, CAN, zc1], n0)
+  quad(black, [X0, CAN, zc1 - t], [XM, CAN, zc1 - t], [XM, CAN, zc1], [X0, CAN, zc1], [0, 1, 0])
+  quad(black, [XM, YW, zc0 - t], [X0, YW, zc0 - t], [X0, CAN, zc1 - t], [XM, CAN, zc1 - t], [-n0[0], -n0[1], -n0[2]])
+  for (const [x, o] of [[X0, -1], [XM, 1]]) quad(black, [x, YW, zc0 - t], [x, CAN, zc1 - t], [x, CAN, zc1], [x, YW, zc0], [o, 0, 0])
+  if (detail) for (const x of [-23.0, -18.8, -14.2, -9.9, -5.7, -1.7]) { // steel brackets
+    const f2 = wall([x + 0.06, CAN], [x + 0.06, YW]), g = wall([x - 0.06, YW], [x - 0.06, CAN]), L = CAN - YW
+    for (const [w, at] of [[f2, (y: number) => CAN - y], [g, (y: number) => y - YW]] as [ReturnType<typeof wall>, (y: number) => number][]) {
+      const P = (y: number, z: number) => w.P(at(y), z)
+      quad(black, P(YW, 4.55), P(CAN - 0.1, 4.55), P(CAN - 0.1, 4.67), P(YW, 4.67), w.n)
+      quad(black, P(YW + 0.1, 5.7), P(YW + 0.25, 5.7), P(YW + L * 0.75, 4.67), P(YW + L * 0.65, 4.67), w.n)
+    }
+  }
+  // FOOD HALL, painted yellow in two lines at the wall's outer end.
+  for (const [text, z, h] of [['FOOD', 3.44, 0.68], ['HALL', 2.7, 0.64]] as [string, number, number][])
+    fitted(paint, BLOCK, text, (u, v, w) => [-20.02 - u, YW + 0.05 + w, z + v], 2.84, h, { stroke: 0.22, depth: 0.01, flat: true })
+}
+// The window in the step between the vaults, under its own black lintel.
+{
+  const at = (y: number) => YE - y
+  JOG.panel(black, at(28.8), at(26.1), FLOOR, 4.45, 0.05)
+  JOG.panel(win, at(28.7), at(26.2), FLOOR, 4.35, 0.08)
+  JOG.block(black, at(29.1), at(25.9), 4.4, 4.75, 0, 0.12)
 }
 
 // North-east vault's greenway end: the food hall's entrance at the top of
@@ -261,9 +351,11 @@ box(black, X0 - 0.04, BAY1 + 0.04, YW, YBAY + 0.04, EAVE - BAND, EAVE, 0.08, met
   const m = 12.2 - 5.5, LAND = 1.6
   f.panel(black, m - 1.05, m + 1.05, LAND, LAND + 3.05, 0.05)
   f.panel(win, m - 0.9, m + 0.9, LAND, LAND + 2.9, 0.08)
+  if (detail) { f.panel(black, m - 0.05, m + 0.05, LAND, LAND + 2.35, 0.1); f.panel(black, m - 0.9, m + 0.9, LAND + 2.3, LAND + 2.42, 0.1) }
   for (const [c, hw, z0, z1] of [[m - 3.3, 1.15, 3.4, 4.4], [m + 3.4, 1.1, 2.4, 4.6]] as [number, number, number, number][]) {
     f.panel(black, c - hw - 0.1, c + hw + 0.1, z0 - 0.1, z1, 0.05)
     f.panel(win, c - hw, c + hw, z0, z1, 0.08)
+    if (detail) for (const k of [-0.5, 0.5]) f.panel(black, c + k * hw - 0.04, c + k * hw + 0.04, z0, z1, 0.1)
     f.block(black, c - hw - 0.25, c + hw + 0.25, z1 + 0.05, z1 + 0.4, 0, 0.12)
   }
   // The frame: two posts, a beam under the black band, a beam at the top,
@@ -271,11 +363,18 @@ box(black, X0 - 0.04, BAY1 + 0.04, YW, YBAY + 0.04, EAVE - BAND, EAVE, 0.08, met
   const fw = 1.78, post = 0.35, d0 = 0.1, d1 = 0.5, TOP = 9.8
   for (const s of [-1, 1]) {
     const a = m + s * fw
-    f.block(steel, Math.min(a, a - s * post), Math.max(a, a - s * post), 0, TOP, d0, d1)
+    f.block(brick, Math.min(a, a - s * post), Math.max(a, a - s * post), 0, TOP, d0, d1)
   }
-  f.block(steel, m - fw, m + fw, TOP - 0.35, TOP, d0, d1)
-  f.block(steel, m - fw + post, m + fw - post, 5.2, 5.45, d0, d1)
-  for (const z of [6.4, 7.0, 7.55]) f.block(black, m - fw + post, m + fw - post, z, z + 0.15, d0 + 0.08, d1 - 0.08)
+  f.block(brick, m - fw, m + fw, TOP - 0.35, TOP, d0, d1)
+  f.block(brick, m - fw + post, m + fw - post, 5.2, 5.45, d0, d1)
+  const rails: [number, string, number][] = [[7.38, 'URBAN', 2.32], [6.74, 'DISTRICT', 2.96], [6.07, 'MARKET', 2.78]]
+  for (const [z, text, width] of rails) {
+    f.block(black, m - fw + post, m + fw - post, z, z + 0.13, d0 + 0.08, d1 - 0.08)
+    // White channel letters with neon tubes in them, on dark returns.
+    const at = (u: number, v: number, w: number) => f.P(m - width / 2 + u, z + 0.14 + v, d1 - 0.07 + w)
+    fitted(black, WIDE, text, (u, v, w) => at(u, v, w - 0.12), width, 0.34, { stroke: 0.27, depth: 0.12, flat: !detail })
+    fitted(neon, WIDE, text, at, width, 0.34, { stroke: detail ? 0.18 : 0.2, depth: 0.02, flat: true })
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -290,28 +389,35 @@ box(black, X0 - 0.04, BAY1 + 0.04, YW, YBAY + 0.04, EAVE - BAND, EAVE, 0.08, met
     f.panel(brick, 0, f.L, 0, WING, 0)
     f.panel(black, 0, f.L, WING - BAND, WING)
   }
-  quad(metal, [A[0], A[1], WING], [D[0], D[1], WING], [C[0], C[1], WING], [B[0], B[1], WING], [0, 0, 1])
+  quad(membrane, [A[0], A[1], WING], [D[0], D[1], WING], [C[0], C[1], WING], [B[0], B[1], WING], [0, 0, 1])
+}
+
+// ---------------------------------------------------------------------------
 }
 
 // ---------------------------------------------------------------------------
 // Colours from the daylight photos: red brick, black band and frames, the
-// pale vault membrane, weathering steel, grey corrugated canopy and flat
-// roofs.
+// pale vault membrane (the canopy and flat roofs share it), white letters,
+// yellow paint.
+for (detail of [false, true]) {
+[brick, black, membrane, win, neon, paint] = Array.from({ length: 6 }, () => new Part())
+market()
 const parts = [
   { part: brick, material: finish('udm-brick', 0xb5624f) },
   { part: black, material: finish('udm-black', 0x4a4f57) },
   { part: membrane, material: finish('udm-membrane', 0xdcd3c2) },
-  { part: steel, material: finish('udm-corten', 0x9a5536) },
   { part: win, material: PALETTE.window },
-  { part: metal, material: PALETTE.roof },
+  { part: neon, material: finish('neon-udm-white', 0xe9ebec) },
+  { part: paint, material: finish('udm-yellow', 0xe3c23c) },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
-if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
+if (triangles > (detail ? 5000 : 1500)) throw new Error(`Triangle budget exceeded: ${triangles}`)
 const glb = writeGlb('Urban District Market', parts, {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
-  bearing: 316.6, osm: 'way/323201452', height: 9.5,
+  bearing: 316.6, osm: 'way/323201452', height: 9.8,
 })
-if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/clt-urban-district-market.glb', import.meta.url).pathname
+if (glb.length > (detail ? 1_500_000 : 250_000)) throw new Error(`File budget exceeded: ${glb.length}`)
+const out = new URL(`../models/clt-urban-district-market${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
 await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${parts.length} materials`)
+console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${parts.map((q) => `${q.material.name} ${q.part.triangles}`).join(', ')}`)
+}

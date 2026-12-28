@@ -1,0 +1,83 @@
+{
+  "id": "wsnc-salem-tavern",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tavern",
+    "historic",
+    "moravian",
+    "museum",
+    "national-historic-landmark"
+  ],
+  "description": "The 1784 brick tavern of the Moravian town of Salem, with its long street porch and tiled roof; George Washington stayed here in 1791.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Salem Tavern Old Salem NC Jan 2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_Tavern_Old_Salem_NC_Jan_2015.jpg",
+      "author": "Pubdog",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Salem Tavern, Old Salem, NC",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_Tavern,_Old_Salem,_NC.jpg",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Salem Tavern, Old Salem, Winston-Salem, NC (49035842668)",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_Tavern,_Old_Salem,_Winston-Salem,_NC_(49035842668).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Salem Tavern (7802226070)",
+      "url": "https://commons.wikimedia.org/wiki/File:Salem_Tavern_(7802226070).jpg",
+      "author": "Teemu008",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Historic American Buildings Survey, Winslow, Photographer c. 1934 REAR ELEVATION. - The Tavern, 800 South Main Street, Winston-Salem, Forsyth County, NC HABS NC,34-WINSA,4-8",
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Winslow,_Photographer_c._1934_REAR_ELEVATION._-_The_Tavern,_800_South_Main_Street,_Winston-Salem,_Forsyth_County,_NC_HABS_NC,34-WINSA,4-8.tif",
+      "author": "Winslow, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Tavern, HABS NC,34-WINSA,4, measured drawings (sheets 2-5 of 12)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Tavern,_800_South_Main_Street,_Winston-Salem,_Forsyth_County,_NC_HABS_NC,34-WINSA,4-_(sheet_3_of_12).tif",
+      "author": "William Roy Wallace, Historic American Buildings Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-salem-tavern.glb",
+  "source": "generators/wsnc-salem-tavern.ts",
+  "detail": "models/wsnc-salem-tavern.detail.glb",
+  "detailZoom": 16
+}

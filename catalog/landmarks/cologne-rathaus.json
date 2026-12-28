@@ -1,0 +1,25 @@
+{
+  "id": "cologne-rathaus",
+  "name": "Historisches Rathaus",
+  "model": "cologne-rathaus",
+  "place": "cologne",
+  "lng": 6.959281,
+  "lat": 50.938031,
+  "bearing": 10.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q323556",
+  "replaces": [
+    "way/16186002",
+    "way/42402338",
+    "way/912891090",
+    "way/912891091",
+    "way/912891092",
+    "way/912891093",
+    "way/912891094",
+    "way/912891095",
+    "way/912891096",
+    "way/912891097",
+    "way/927813176"
+  ]
+}

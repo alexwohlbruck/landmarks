@@ -1,0 +1,15 @@
+{
+  "id": "ilm-bellamy-mansion",
+  "name": "Bellamy Mansion",
+  "model": "ilm-bellamy-mansion",
+  "place": "wilmington-area",
+  "lng": -77.942976,
+  "lat": 34.2360813,
+  "bearing": 354.7,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q4883452",
+  "replaces": [
+    "way/979700967"
+  ]
+}

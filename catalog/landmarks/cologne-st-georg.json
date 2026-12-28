@@ -1,0 +1,28 @@
+{
+  "id": "cologne-st-georg",
+  "name": "St. Georg",
+  "model": "cologne-st-georg",
+  "place": "cologne",
+  "lng": 6.956834,
+  "lat": 50.9318748,
+  "bearing": 351.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q316362",
+  "replaces": [
+    "way/31776681",
+    "way/690212530",
+    "way/690212531",
+    "way/690212532",
+    "way/690212533",
+    "way/690212534",
+    "way/690246788",
+    "way/690246789",
+    "way/690246790",
+    "way/690246791",
+    "way/690246792",
+    "way/690246797",
+    "way/690246800",
+    "way/690246802"
+  ]
+}

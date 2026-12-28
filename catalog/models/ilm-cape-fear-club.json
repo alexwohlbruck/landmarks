@@ -1,0 +1,38 @@
+{
+  "id": "ilm-cape-fear-club",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "clubhouse",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cape Fear Club, Wilmington (postcard, Massengill Postcard Collection, PhC.184)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_Fear_Club,_Wilmington_(22149217051).jpg",
+      "author": "State Archives of North Carolina",
+      "license": "No known copyright restrictions"
+    }
+  ],
+  "file": "models/ilm-cape-fear-club.glb",
+  "detail": "models/ilm-cape-fear-club.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-cape-fear-club.ts"
+}

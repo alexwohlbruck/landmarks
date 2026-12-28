@@ -1,0 +1,14 @@
+{
+  "id": "avl-ymi-building",
+  "name": "YMI Building",
+  "model": "avl-ymi-building",
+  "place": "asheville-area",
+  "lng": -82.5500439,
+  "lat": 35.5938326,
+  "bearing": 358,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/490614747"
+  ]
+}

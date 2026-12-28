@@ -1,0 +1,104 @@
+{
+  "id": "bremen-buergerschaft",
+  "file": "models/bremen-buergerschaft.glb",
+  "source": "generators/bremen-buergerschaft.ts",
+  "detail": "models/bremen-buergerschaft.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "parliament",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bremen's state parliament on the Marktplatz, built 1962-1966 to designs by Wassili Luckhardt, with a folded copper roof over tall glazed bays and a band of cast reliefs.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Haus der Bürgerschaft Bremen 2026-02-01 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Haus_der_B%C3%BCrgerschaft_Bremen_2026-02-01_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "Haus der Bürgerschaft Bremen 2026-02-01 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Haus_der_B%C3%BCrgerschaft_Bremen_2026-02-01_02.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0"
+    },
+    {
+      "title": "2018-12-30-Haus-der-Buergerschaft.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-12-30-Haus-der-Buergerschaft.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2019 - Bremische Bürgerschaft.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_-_Bremische_B%C3%BCrgerschaft.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grasmarkt Bürgerschaft.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grasmarkt_B%C3%BCrgerschaft.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Domstufen Bürgerschaft.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Domstufen_B%C3%BCrgerschaft.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bürgerschaft 2007-2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%BCrgerschaft_2007-2.JPG",
+      "author": "Jaggele25",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "689Skulpturengarten Bremen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:689Skulpturengarten_Bremen.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremische bürgerschaft 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremische_b%C3%BCrgerschaft_02.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Bremen bei Nacht - Marktplatz Bürgerschaft bis Rathaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_bei_Nacht_-_Marktplatz_B%C3%BCrgerschaft_bis_Rathaus.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

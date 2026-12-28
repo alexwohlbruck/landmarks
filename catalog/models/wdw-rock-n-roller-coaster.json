@@ -19,10 +19,135 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the attraction and its scenery",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Peter Clerx",
+      "kind": "person",
+      "role": "designer of the roller coaster"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/wdw-rock-n-roller-coaster.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018, flown 2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Rock 'n Roller Coaster Starring The Muppets, Roller Coaster DataBase (Vekoma, Peter Clerx)",
+      "url": "https://rcdb.com/560.htm"
+    },
+    {
+      "title": "Rock 'n' Roller Coaster, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rock_%27n%27_Roller_Coaster"
+    },
+    {
+      "title": "Rock 'n' Roller Coaster Gets Dark Gray Exterior, WDWMagic, 24 April 2026 (written facts only)",
+      "url": "https://www.wdwmagic.com/attractions/rock-n-roller-coaster-starring-aerosmith/news/24apr2026-rock-n-roller-coaster-gets-dark-gray-exterior-as-muppets-transformation-continues.htm"
+    },
+    {
+      "title": "Exterior Now Complete with Final Signage, WDWMagic, 12 May 2026 (written facts only)",
+      "url": "https://www.wdwmagic.com/attractions/rock-n-roller-coaster-starring-aerosmith/news/12may2026-rock-n-roller-coaster-starring-the-muppets-exterior-now-complete-with-final-signage.htm"
+    },
+    {
+      "title": "Disney Already Painting Over Rock 'n' Roller Coaster's Iconic Elements, Inside the Magic, March 2026 (written facts only)",
+      "url": "https://insidethemagic.net/2026/03/disney-already-painting-over-rock-n-roller-coasters-iconic-elements-el1/"
+    },
+    {
+      "title": "Rock 'n' Roller Coaster Starring The Muppets entrance (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rock_%27n%27_Roller_Coaster_Starring_The_Muppets_entrance.jpeg",
+      "author": "Mondo Lens (YouTube)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Rock 'n' Roller Coaster Starring The Muppets logo (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rock_%27n%27_Roller_Coaster_Starring_The_Muppets_logo.svg",
+      "author": "The Walt Disney Company",
+      "license": "Public domain"
+    },
+    {
+      "title": "Disney's Hollywood Studios (Flickr 52636299904)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52636299904/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Hollywood Studios (Flickr 52636522863)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52636522863/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Hollywood Studios (Flickr 52635527082)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52635527082/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Hollywood Studios (Flickr 8210522590)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8210522590/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rock 'n' Roller Coaster (Flickr 42346710065)",
+      "url": "https://www.flickr.com/photos/harshlight/42346710065/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rock 'n' Roller Coaster (Flickr 5310185297)",
+      "url": "https://www.flickr.com/photos/harshlight/5310185297/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disney's Hollywood Studios (Flickr 23069300436)",
+      "url": "https://www.flickr.com/photos/themeparktourist/23069300436/",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Orlando - Disney World - Hollywood Studios - Rock 'n' Roller Coaster Guitar (Flickr 27198725466)",
+      "url": "https://www.flickr.com/photos/jared422/27198725466/",
+      "author": "Jared",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Rock 'n' Roller Coaster (Flickr 52216154965)",
+      "url": "https://www.flickr.com/photos/edenpictures/52216154965/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

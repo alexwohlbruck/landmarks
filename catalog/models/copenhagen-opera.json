@@ -1,0 +1,118 @@
+{
+  "id": "copenhagen-opera",
+  "file": "models/copenhagen-opera.glb",
+  "detail": "models/copenhagen-opera.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-opera.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "opera-house",
+    "theatre",
+    "performing-arts",
+    "contemporary",
+    "waterfront"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Copenhagen Opera House 2017-08-16 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Opera_House_2017-08-16_4.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen Opera",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Opera.jpg",
+      "author": "DKON0005",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen Opera House, 20220618 1515 7279",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Opera_House,_20220618_1515_7279.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen Operahuset IMG 5474",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Operahuset_IMG_5474.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen Opera House - side view",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Opera_House_-_side_view.jpg",
+      "author": "James Cridland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen Opera House 2014 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Opera_House_2014_06.jpg",
+      "author": "Julian Herzog (Website)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "CopenhagenOpera",
+      "url": "https://commons.wikimedia.org/wiki/File:CopenhagenOpera.JPG",
+      "author": "Elgaard",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen Opera side 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Opera_side_2.jpg",
+      "author": "No machine-readable author provided. Thue assumed",
+      "license": "Public domain"
+    },
+    {
+      "title": "Copenhagen-Drone-20160704-001-7 (28366042616)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen-Drone-20160704-001-7_(28366042616).jpg",
+      "author": "CucombreLibre from New York, NY, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Behind the opera - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Behind_the_opera_-_panoramio.jpg",
+      "author": "Jens Cederskjold",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2022 at Copenhagen Opera House 02",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_at_Copenhagen_Opera_House_02.jpg",
+      "author": "Kritzolina",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20170926 Operaen 50A9941 (36819350604)",
+      "url": "https://commons.wikimedia.org/wiki/File:20170926_Operaen_50A9941_(36819350604).jpg",
+      "author": "Jenny Andersson / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Copenhagen Opera - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Copenhagen_Opera_-_panoramio.jpg",
+      "author": "Jens Cederskjold",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kbh Opernhaus 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Kbh_Opernhaus_06.jpg",
+      "author": "Christian Bickel",
+      "license": "CC BY-SA 2.0 de"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bremen-postamt-5",
+  "name": "Postamt 5",
+  "model": "bremen-postamt-5",
+  "place": "bremen",
+  "wikidata": "Q1299492",
+  "lng": 8.81599,
+  "lat": 53.08146,
+  "bearing": 115.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/237820955"
+  ]
+}

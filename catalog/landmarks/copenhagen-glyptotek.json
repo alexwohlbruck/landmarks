@@ -1,0 +1,19 @@
+{
+  "id": "copenhagen-glyptotek",
+  "name": "Ny Carlsberg Glyptotek",
+  "model": "copenhagen-glyptotek",
+  "place": "copenhagen",
+  "lng": 12.5717657,
+  "lat": 55.6725342,
+  "bearing": 41.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1140507",
+  "replaces": [
+    "relation/1322262",
+    "way/1117781795",
+    "way/1117781797",
+    "way/1117781801",
+    "way/1117781811"
+  ]
+}

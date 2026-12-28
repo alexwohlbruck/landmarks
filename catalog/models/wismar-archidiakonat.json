@@ -1,0 +1,106 @@
+{
+  "id": "wismar-archidiakonat",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "townhouse",
+    "brick-gothic",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A late Gothic brick house beside St. Mary's in Wismar, built about 1450 and rebuilt after the war, with a tall pierced gable and bands of glazed brick.",
+  "detail": "models/wismar-archidiakonat.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wismar Archidiakonat 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Archidiakonat_08.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St.-Marien-Kirchhof 3 in Wismar (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:St.-Marien-Kirchhof_3_in_Wismar_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St.-Marien-Kirchhof 3 in Wismar (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:St.-Marien-Kirchhof_3_in_Wismar_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St.-Marien-Kirchhof 3 in Wismar (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:St.-Marien-Kirchhof_3_in_Wismar_(3).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Archidiakonat 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Archidiakonat_07.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, Marien Kirchhof 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Marien_Kirchhof_3.JPG",
+      "author": "Malchen53",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Archidiakonat Wismar 2026a",
+      "url": "https://commons.wikimedia.org/wiki/File:Archidiakonat_Wismar_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Archidiakonat Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Archidiakonat_Wismar.jpg",
+      "author": "Андрей Романенко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ALKIS cadastral map",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-archidiakonat.glb",
+  "source": "generators/wismar-archidiakonat.ts"
+}

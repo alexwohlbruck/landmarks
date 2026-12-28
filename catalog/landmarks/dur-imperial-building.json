@@ -1,0 +1,14 @@
+{
+  "id": "dur-imperial-building",
+  "name": "Imperial Building",
+  "model": "dur-imperial-building",
+  "place": "durham-area",
+  "lng": -78.9041281,
+  "lat": 35.9993333,
+  "bearing": 4.25,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/30886191"
+  ]
+}

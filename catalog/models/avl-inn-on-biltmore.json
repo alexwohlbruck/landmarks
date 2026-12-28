@@ -1,0 +1,79 @@
+{
+  "id": "avl-inn-on-biltmore",
+  "file": "models/avl-inn-on-biltmore.glb",
+  "detail": "models/avl-inn-on-biltmore.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/avl-inn-on-biltmore.ts",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Biltmore Estate's hotel above Antler Hill Village: three cream stucco wings under slate roofs, with a tall fieldstone chimney beside a round corner and a low round-ended pavilion.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Inn on Biltmore Estate, Biltmore Estate, Asheville, NC",
+      "url": "https://www.flickr.com/photos/warrenlemay/51318993130/",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Inn on Biltmore Estate, Biltmore Estate, Asheville, NC",
+      "url": "https://www.flickr.com/photos/warrenlemay/51317986751/",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Inn at Biltmore Estate",
+      "url": "https://www.flickr.com/photos/bluemaumau/24338694188/",
+      "author": "Mr. Blue MauMau",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Inn on Biltmore Estate",
+      "url": "https://www.flickr.com/photos/cohenkenny/499683987/",
+      "author": "Pauline Kenny",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Inn on Biltmore Estate",
+      "url": "https://www.flickr.com/photos/cohenkenny/499636044/",
+      "author": "Pauline Kenny",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Asheville-2011-08-13-070.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville-2011-08-13-070.jpg",
+      "author": "pquan",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Biltmore Winery",
+      "url": "https://www.flickr.com/photos/9382228@N08/4836038911/",
+      "author": "HumongoNationphotogallery",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Inn at the Biltmore",
+      "url": "https://www.flickr.com/photos/mike_miley/3378446586/",
+      "author": "H. Michael Miley",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

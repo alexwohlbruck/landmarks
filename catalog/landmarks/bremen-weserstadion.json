@@ -1,0 +1,17 @@
+{
+  "id": "bremen-weserstadion",
+  "name": "Weserstadion",
+  "model": "bremen-weserstadion",
+  "place": "bremen",
+  "lng": 8.83767,
+  "lat": 53.06645,
+  "bearing": 16.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/554776",
+    "relation/3286454",
+    "way/232486251"
+  ],
+  "wikidata": "Q154475"
+}

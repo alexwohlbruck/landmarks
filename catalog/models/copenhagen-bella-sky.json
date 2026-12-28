@@ -1,0 +1,184 @@
+{
+  "id": "copenhagen-bella-sky",
+  "file": "models/copenhagen-bella-sky.glb",
+  "detail": "models/copenhagen-bella-sky.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-bella-sky.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "skyscraper",
+    "twin-towers",
+    "leaning",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bella Sky Hotel by day",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_Hotel_by_day.jpg",
+      "author": "Reinhard Müller",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bella Sky Comwell hotell Orestad 20130421 0247F (8668782211)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_Comwell_hotell_Orestad_20130421_0247F_(8668782211).jpg",
+      "author": "News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - Bella Sky (25363704199)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Bella_Sky_(25363704199).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bella Sky Hotel - Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_Hotel_-_Copenhagen.jpg",
+      "author": "lglazier618",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bella Sky 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_1.jpg",
+      "author": "DanNav",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bella Center pic-003",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Center_pic-003.JPG",
+      "author": "Alf van Beem",
+      "license": "CC0"
+    },
+    {
+      "title": "Bella Sky",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky.jpg",
+      "author": "Typoagent",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bella Sky (16700923147)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_(16700923147).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bella Sky (16285974064)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_(16285974064).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "110915 3XN Bella Sky 07 (7146282397)",
+      "url": "https://commons.wikimedia.org/wiki/File:110915_3XN_Bella_Sky_07_(7146282397).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BELLA SKY Hotel Copenhagen Comwell - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:BELLA_SKY_Hotel_Copenhagen_Comwell_-_panoramio_(1).jpg",
+      "author": "Kurt Spalinger-Røes",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Bella Sky (16722177709)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_(16722177709).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bella Sky (16882462166)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_(16882462166).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "110915 3XN Bella Sky 03 (7146283541)",
+      "url": "https://commons.wikimedia.org/wiki/File:110915_3XN_Bella_Sky_03_(7146283541).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "110915 3XN Bella Sky 02 (7146284155)",
+      "url": "https://commons.wikimedia.org/wiki/File:110915_3XN_Bella_Sky_02_(7146284155).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bella Sky (16285883944)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_(16285883944).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bella Center pic-001",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Center_pic-001.JPG",
+      "author": "Alf van Beem",
+      "license": "CC0"
+    },
+    {
+      "title": "Hill at Amager Fælled towards Bella Sky - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Hill_at_Amager_F%C3%A6lled_towards_Bella_Sky_-_panoramio.jpg",
+      "author": "Thomas Zulu",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Copenhagen Bella Center IMG 5573",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Bella_Center_IMG_5573.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hotel Bella Center 002",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Bella_Center_002.jpg",
+      "author": "DanNav",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "CopenhagenBellaCenter 2013-02",
+      "url": "https://commons.wikimedia.org/wiki/File:CopenhagenBellaCenter_2013-02.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bella Sky Hotel by night",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_Hotel_by_night.jpg",
+      "author": "Reinhard Müller",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bella Sky (16722143849)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_(16722143849).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "København - Bella Sky (30999452005)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Bella_Sky_(30999452005).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bella Sky (16288331823)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_(16288331823).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "wsnc-wait-chapel",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "religious",
+    "university"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wait Chapel (2470678221).jpg",
+      "author": "kyle tsui",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Wait_Chapel_(2470678221).jpg"
+    },
+    {
+      "title": "Wait Chapel Closeup.jpg",
+      "author": "Wakediv",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Wait_Chapel_Closeup.jpg"
+    },
+    {
+      "title": "WakeWaitChapel.jpg",
+      "author": "JHMM13",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:WakeWaitChapel.jpg"
+    },
+    {
+      "title": "UpperQuad ACB.jpg",
+      "author": "Jijithecat",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:UpperQuad_ACB.jpg"
+    },
+    {
+      "title": "WakeForestRolledQuad.jpg",
+      "author": "JHMM13",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:WakeForestRolledQuad.jpg"
+    },
+    {
+      "title": "WaitChapelatdusk.jpg",
+      "author": "JHMM14",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:WaitChapelatdusk.jpg"
+    },
+    {
+      "title": "WaitChapelAtNight.jpg",
+      "author": "JHMM13",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:WaitChapelAtNight.jpg"
+    },
+    {
+      "title": "Wake Forest",
+      "author": "Kyle T.",
+      "license": "CC BY 2.0",
+      "url": "https://www.flickr.com/photos/wackyland/249324688/"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    }
+  ],
+  "file": "models/wsnc-wait-chapel.glb",
+  "detail": "models/wsnc-wait-chapel.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-wait-chapel.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dur-dpac",
+  "name": "Durham Performing Arts Center",
+  "model": "dur-dpac",
+  "place": "durham-area",
+  "lng": -78.902273,
+  "lat": 35.993271,
+  "bearing": 19.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/99027985"
+  ],
+  "wikidata": "Q5316543"
+}

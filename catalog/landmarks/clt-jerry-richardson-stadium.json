@@ -1,0 +1,26 @@
+{
+  "id": "clt-jerry-richardson-stadium",
+  "name": "Jerry Richardson Stadium",
+  "model": "clt-jerry-richardson-stadium",
+  "place": "charlotte-area",
+  "wikidata": "Q14707992",
+  "lng": -80.7400756,
+  "lat": 35.310474,
+  "bearing": 310,
+  "minzoom": 14,
+  "replaces": [
+    "way/1054116847",
+    "way/1054116848",
+    "way/1054116849",
+    "way/1054116850",
+    "way/1054116851",
+    "way/1054116852",
+    "way/1054116859",
+    "way/1054116860",
+    "way/1054116861",
+    "way/1054116862",
+    "way/1054116863",
+    "way/1054116864",
+    "way/1054116865"
+  ]
+}

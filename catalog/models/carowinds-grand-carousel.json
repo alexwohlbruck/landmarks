@@ -1,0 +1,99 @@
+{
+  "id": "carowinds-grand-carousel",
+  "file": "models/carowinds-grand-carousel.glb",
+  "detail": "models/carowinds-grand-carousel.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "author": "Alex Wohlbruck",
+  "source": "generators/carowinds-grand-carousel.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Philadelphia Toboggan Company",
+      "kind": "organization",
+      "role": "manufacturer of the ride (carousel No. 67, 1923)",
+      "url": "https://en.wikipedia.org/wiki/Philadelphia_Toboggan_Coasters"
+    },
+    {
+      "name": "John Zalar",
+      "kind": "person",
+      "role": "master carver of the carousel's maker; how many of its horses are Zalar's own is not known",
+      "url": "https://www.vintagecarousels.com/carversandmanufacturersweb.htm"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "The Grand Carousel, Carowinds (PTC #67 of 87, 68 horses and chariots)",
+      "url": "https://www.sixflags.com/carowinds/attractions/the-grand-carousel"
+    },
+    {
+      "title": "The Grand Carousel, Evansville Living (John Zalar, No. 67, its moves)",
+      "url": "https://www.evansvilleliving.com/the-grand-carousel/"
+    },
+    {
+      "title": "Grand Carousel (Carowinds), Coasterpedia",
+      "url": "https://coasterpedia.net/wiki/Grand_Carousel_(Carowinds)"
+    },
+    {
+      "title": "Carowinds: The Grand Carousel, the pavilion from the south",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006091557/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: The Grand Carousel, the plaque",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007062565/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: The Grand Carousel, a horse",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007169913/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: The Grand Carousel, the horse Caroline",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006678846/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carousel 0578",
+      "url": "https://www.flickr.com/photos/mliu92/7470280088/",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Black Horse 0584",
+      "url": "https://www.flickr.com/photos/mliu92/7470278416/",
+      "author": "mliu92",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ilm-new-hanover-high-school",
+  "name": "New Hanover High School",
+  "model": "ilm-new-hanover-high-school",
+  "place": "wilmington-area",
+  "lng": -77.9322589,
+  "lat": 34.2372819,
+  "bearing": 354.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/746280298"
+  ]
+}

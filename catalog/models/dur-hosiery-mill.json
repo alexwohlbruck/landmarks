@@ -1,0 +1,105 @@
+{
+  "id": "dur-hosiery-mill",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "textile-mill",
+    "factory",
+    "historic",
+    "romanesque-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/dur-hosiery-mill.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "HABS NC-328-1: the complex from Angier Avenue",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Hosiery_Mill,_800_Block_of_Angier_Avenue_and_Walker_Street,_Durham,_Durham_County,_NC_HABS_NC-328-1.tif",
+      "author": "Historic American Buildings Survey, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS NC-328-3: Walker Street side, dust stack",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Hosiery_Mill,_800_Block_of_Angier_Avenue_and_Walker_Street,_Durham,_Durham_County,_NC_HABS_NC-328-3.tif",
+      "author": "Historic American Buildings Survey, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS NC-328-4: from the south-west",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Hosiery_Mill,_800_Block_of_Angier_Avenue_and_Walker_Street,_Durham,_Durham_County,_NC_HABS_NC-328-4.tif",
+      "author": "Historic American Buildings Survey, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS NC-328-5: from the south-west, wider",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Hosiery_Mill,_800_Block_of_Angier_Avenue_and_Walker_Street,_Durham,_Durham_County,_NC_HABS_NC-328-5.tif",
+      "author": "Historic American Buildings Survey, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS NC-328-6: south corner and tower (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Hosiery_Mill,_800_Block_of_Angier_Avenue_and_Walker_Street,_Durham,_Durham_County,_NC_HABS_NC-328-6.tif",
+      "author": "Historic American Buildings Survey, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS NC-328-7: Angier Avenue front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Hosiery_Mill,_800_Block_of_Angier_Avenue_and_Walker_Street,_Durham,_Durham_County,_NC_HABS_NC-328-7.tif",
+      "author": "Historic American Buildings Survey, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "HABS NC-328-8: round-ended annex and entrance (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham_Hosiery_Mill,_800_Block_of_Angier_Avenue_and_Walker_Street,_Durham,_Durham_County,_NC_HABS_NC-328-8.tif",
+      "author": "Historic American Buildings Survey, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "Durham Hosiery Mill nomination (National Register, 1978)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0011.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "HABS NC-328-A, Boiler Room and Engine Room, written data",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0500/nc0512/data/nc0512data.pdf",
+      "author": "Historic American Buildings Survey",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Open Durham: Durham Hosiery Mill No. 1",
+      "url": "https://www.opendurham.org/buildings/durham-hosiery-mill-no-1",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-hosiery-mill.glb",
+  "source": "generators/dur-hosiery-mill.ts"
+}

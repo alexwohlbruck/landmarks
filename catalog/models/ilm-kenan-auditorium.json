@@ -1,0 +1,40 @@
+{
+  "id": "ilm-kenan-auditorium",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theater",
+    "concert-hall",
+    "university",
+    "brick",
+    "portico"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "University of North Carolina Wilmington Main Campus (26 July 2023) 164.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_North_Carolina_Wilmington_Main_Campus_(26_July_2023)_164.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/ilm-kenan-auditorium.glb",
+  "detail": "models/ilm-kenan-auditorium.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-kenan-auditorium.ts"
+}

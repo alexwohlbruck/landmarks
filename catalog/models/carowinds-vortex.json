@@ -6,6 +6,8 @@
   "source": "generators/carowinds-vortex.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-vortex.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,114 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Werner Stengel",
+      "kind": "person",
+      "role": "designer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Werner_Stengel"
+    },
+    {
+      "name": "Bolliger & Mabillard",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (1992)",
+      "url": "https://en.wikipedia.org/wiki/Bolliger_%26_Mabillard"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_SC_Northern_D24",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "The red and purple Vortex entrance sign under the trees, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_red_and_purple_Vortex_entrance_sign_under_the_trees,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vortex's red vertical loop and black supports from the path, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vortex%27s_red_vertical_loop_and_black_supports_from_the_path,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vortex's lift hill and black lattice supports, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vortex%27s_lift_hill_and_black_lattice_supports,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Vortex stand-up train climbing the lift under the red loop, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Vortex_stand-up_train_climbing_the_lift_under_the_red_loop,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Vortex stand-up train in the station with the Carowinds observation tower behind, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Vortex_stand-up_train_in_the_station_with_the_Carowinds_observation_tower_behind,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vortex (Carowinds) 2023 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vortex_(Carowinds)_2023_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 023 (3145061684).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_023_(3145061684).jpg",
+      "author": "Jeremy Thompson from Los Angeles, California",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 029 (3145077834).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_029_(3145077834).jpg",
+      "author": "Jeremy Thompson from Los Angeles, California",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 018 (3145049824).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_018_(3145049824).jpg",
+      "author": "Jeremy Thompson from Los Angeles, California",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "A Vortex train on the low red track with Nighthawk's yellow track behind, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Vortex_train_on_the_low_red_track_with_Nighthawk%27s_yellow_track_behind,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Vortex riders standing up on the lift hill, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vortex_riders_standing_up_on_the_lift_hill,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    }
+  ]
 }

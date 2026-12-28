@@ -1,0 +1,15 @@
+{
+  "id": "gso-dixon-leftwich-house",
+  "name": "Dixon-Leftwich-Murphy House",
+  "model": "gso-dixon-leftwich-house",
+  "lng": -79.7870096,
+  "lat": 36.0796677,
+  "bearing": 12.3,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1517676412"
+  ],
+  "wikidata": "Q19461350",
+  "place": "greensboro-area"
+}

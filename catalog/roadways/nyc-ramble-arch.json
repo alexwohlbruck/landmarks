@@ -1,0 +1,29 @@
+{
+  "landmark": "nyc-ramble-arch",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 20.49,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [302774807],
+      "spread": 0.0,
+      "line": [
+        [-73.9716102, 40.7786343, 19.08],
+        [-73.9717364, 40.7787833, 19.07]
+      ]
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [700608371],
+      "spread": 0.0,
+      "line": [
+        [-73.9713133, 40.7784185, 25.02],
+        [-73.9713772, 40.7783439, 25.41]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

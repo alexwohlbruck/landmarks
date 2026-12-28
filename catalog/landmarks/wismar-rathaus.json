@@ -1,0 +1,18 @@
+{
+  "id": "wismar-rathaus",
+  "name": "Rathaus Wismar",
+  "model": "wismar-rathaus",
+  "place": "wismar",
+  "wikidata": "Q2132634",
+  "lng": 11.4661065,
+  "lat": 53.8919545,
+  "bearing": 357.65,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/91890631",
+    "way/688449770",
+    "way/688449771",
+    "way/688449772"
+  ]
+}

@@ -21,6 +21,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -71,8 +83,16 @@
       "url": "https://commons.wikimedia.org/wiki/File:GlobeLifeField2021.jpg",
       "author": "slgckgc",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dallas, Texas (55309000077).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dallas,_Texas_(55309000077).jpg",
+      "author": "DHSgov",
+      "license": "Public domain"
     }
   ],
   "file": "models/dal-globe-life-field.glb",
-  "source": "generators/dal-globe-life-field.ts"
+  "source": "generators/dal-globe-life-field.ts",
+  "detail": "models/dal-globe-life-field.detail.glb",
+  "detailZoom": 16
 }

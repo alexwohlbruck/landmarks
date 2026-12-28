@@ -1,0 +1,114 @@
+{
+  "id": "carowinds-slingshot",
+  "file": "models/carowinds-slingshot.glb",
+  "detail": "models/carowinds-slingshot.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "author": "Alex Wohlbruck",
+  "source": "generators/carowinds-slingshot.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Funtime",
+      "kind": "organization",
+      "role": "manufacturer of the ride (2015)",
+      "url": "https://en.wikipedia.org/wiki/Funtime_(manufacturer)"
+    }
+  ],
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019 (lidar, 2016)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS_LPC_SC_Northern_D24 (lidar, 9 December 2024)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NAIP orthoimagery, 28 April and 23 June 2025",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "author": "U.S. Department of Agriculture",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Digital Obstacle File (22 December 2026)",
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dof/",
+      "author": "Federal Aviation Administration",
+      "license": "Public domain"
+    },
+    {
+      "title": "SlingShot (Six Flags), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SlingShot_(Six_Flags)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SlingShot (Carowinds), Coasterpedia",
+      "url": "https://coasterpedia.net/wiki/SlingShot_(Carowinds)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Carowinds aerial view, September 2017.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_aerial_view,_September_2017.JPG",
+      "author": "Pi.1415926535",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cedar Point SlingShot tower (1586).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cedar_Point_SlingShot_tower_(1586).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cedar Point SlingShot towers (1590).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cedar_Point_SlingShot_towers_(1590).jpg",
+      "author": "Gregory Varnum",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SlingShot at Canada's Wonderland (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SlingShot_at_Canada%27s_Wonderland_(2).jpg",
+      "author": "Jason Zhang",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SlingShot at Canada's Wonderland, August 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SlingShot_at_Canada%27s_Wonderland,_August_2018.jpg",
+      "author": "Jason Zhang",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SlingShot at Canada's Wonderland support tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SlingShot_at_Canada%27s_Wonderland_support_tower.jpg",
+      "author": "Jason Zhang",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "bremen-st-martini",
+  "file": "models/bremen-st-martini.glb",
+  "source": "generators/bremen-st-martini.ts",
+  "detail": "models/bremen-st-martini.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Gothic brick hall church on the Weser in Bremen, with a row of four blind-niche gables towards the river, a tower with a copper spire, and the parsonage where Joachim Neander lived.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Sankt Martini-msu-2020-9-8737.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sankt_Martini-msu-2020-9-8737.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "90213Bremen St. Martini vom Teerhof.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:90213Bremen_St._Martini_vom_Teerhof.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "90230Bremen St. Martini von der Alexander von Humboldt.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:90230Bremen_St._Martini_von_der_Alexander_von_Humboldt.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80445 Martini vom Teerhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:80445_Martini_vom_Teerhof.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80158 Fenster W d Südportals+ Giebel.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80158_Fenster_W_d_S%C3%BCdportals%2B_Giebel.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80162 HB Martini östlicher Südgiebel.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80162_HB_Martini_%C3%B6stlicher_S%C3%BCdgiebel.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80163 zweitöstl Südgiebel.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80163_zweit%C3%B6stl_S%C3%BCdgiebel.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80166 zwei Joche östl d Südportals.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80166_zwei_Joche_%C3%B6stl_d_S%C3%BCdportals.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Martinikirche Weserseite 2020-04-08(100).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinikirche_Weserseite_2020-04-08(100).JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80387 Martinikirche von Martinistr 27.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:80387_Martinikirche_von_Martinistr_27.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80393bs Martinikirche von Martinistr 27.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:80393bs_Martinikirche_von_Martinistr_27.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen St. Martini 80646 apr13str10h31.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_St._Martini_80646_apr13str10h31.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen St. Martini 80651 apr13str10h33.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_St._Martini_80651_apr13str10h33.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen St. Martini 80653 apr13str10h34.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_St._Martini_80653_apr13str10h34.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen St. Martini 80655 apr13str10h35.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_St._Martini_80655_apr13str10h35.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Martinikirche HB Marienkapelle u. Turm 2020-04-09(116).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinikirche_HB_Marienkapelle_u._Turm_2020-04-09(116).JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Martinikirche HB Turm von O 2020-04-09 (113).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinikirche_HB_Turm_von_O_2020-04-09_(113).JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Martinikirche HB Turmbasis Anschluss Nordschiff 2020-04-09(117).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinikirche_HB_Turmbasis_Anschluss_Nordschiff_2020-04-09(117).JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Martinikirche HB Turmbasis von (N)W 2020-04-08(109).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinikirche_HB_Turmbasis_von_(N)W_2020-04-08(109).JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Martinikirche HB Turmschaft von (N)W 2020-04-08(107).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinikirche_HB_Turmschaft_von_(N)W_2020-04-08(107).JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, die Kirche St.Martini.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_die_Kirche_St.Martini.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "90110 Neanderhaus, Bremen.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:90110_Neanderhaus,_Bremen.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

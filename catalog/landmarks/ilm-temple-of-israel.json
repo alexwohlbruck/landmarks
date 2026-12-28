@@ -1,0 +1,14 @@
+{
+  "id": "ilm-temple-of-israel",
+  "name": "Temple of Israel",
+  "model": "ilm-temple-of-israel",
+  "place": "wilmington-area",
+  "lng": -77.9444543,
+  "lat": 34.2354607,
+  "bearing": 353.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/977924792"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "copenhagen-nikolaj-kunsthal",
+  "name": "Nikolaj Kunsthal",
+  "model": "copenhagen-nikolaj-kunsthal",
+  "place": "copenhagen",
+  "lng": 12.5816028,
+  "lat": 55.6786518,
+  "bearing": 343.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q747844",
+  "replaces": [
+    "way/25822596",
+    "way/783769334"
+  ]
+}

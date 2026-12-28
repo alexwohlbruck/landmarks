@@ -1,0 +1,14 @@
+{
+  "id": "ilm-coast-line-center",
+  "name": "Coast Line Center",
+  "model": "ilm-coast-line-center",
+  "place": "wilmington-area",
+  "lng": -77.9512368,
+  "lat": 34.2411376,
+  "bearing": 354.34,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/319505862"
+  ]
+}

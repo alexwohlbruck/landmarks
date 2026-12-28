@@ -1,0 +1,14 @@
+{
+  "id": "avl-drhumor-building",
+  "name": "Drhumor Building",
+  "model": "avl-drhumor-building",
+  "lng": -82.553665,
+  "lat": 35.594466,
+  "bearing": -13,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "asheville-area",
+  "replaces": [
+    "way/381826065"
+  ]
+}

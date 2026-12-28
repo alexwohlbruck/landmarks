@@ -1,0 +1,190 @@
+{
+  "id": "neubrandenburg-stargarder-tor",
+  "file": "models/neubrandenburg-stargarder-tor.glb",
+  "detail": "models/neubrandenburg-stargarder-tor.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-stargarder-tor.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "One of Neubrandenburg's four Brick Gothic town gates, its main gate dated to 1311 by tree rings, with nine figures of women with raised arms across its town-side gable, a traceried outer gate and a walled courtyard between them.",
+  "tags": [
+    "historic",
+    "medieval",
+    "city-gate",
+    "brick-gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Stargarder Tor Neubrandenburg Stargarder Strasse Stadtseite - Brick Gothic City Gate.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stargarder_Tor_Neubrandenburg_Stargarder_Strasse_Stadtseite_-_Brick_Gothic_City_Gate.JPG",
+      "author": "Peabutter",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neubrandenburg - Friedländer Tor - 20200808184628.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_-_Friedl%C3%A4nder_Tor_-_20200808184628.jpg",
+      "author": "QCA7",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg - Friedländer Tor - 20200808184732.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_-_Friedl%C3%A4nder_Tor_-_20200808184732.jpg",
+      "author": "QCA7",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg - Friedländer Tor - 20200808184739.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_-_Friedl%C3%A4nder_Tor_-_20200808184739.jpg",
+      "author": "QCA7",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg - Friedländer Tor - 20200808184853.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_-_Friedl%C3%A4nder_Tor_-_20200808184853.jpg",
+      "author": "QCA7",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neubrandenburg - Friedländer Tor - 20200808184925.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_-_Friedl%C3%A4nder_Tor_-_20200808184925.jpg",
+      "author": "QCA7",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "19 Neubrandenburg 004.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_004.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 005.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_005.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 007.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_007.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 036.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_036.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 037.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_037.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "NB-Stargarder-Tor-11-IV-2007-106.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Stargarder-Tor-11-IV-2007-106.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Stargarder-Tor-11-IV-2007-109.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Stargarder-Tor-11-IV-2007-109.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Stargarder-Tor-11-IV-2007-110.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Stargarder-Tor-11-IV-2007-110.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Stargarder-Tor-11-IV-2007-115.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Stargarder-Tor-11-IV-2007-115.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Stargarder-Tor-11-IV-2007-116.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Stargarder-Tor-11-IV-2007-116.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Stargarder-Tor-11-IV-2007-127.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Stargarder-Tor-11-IV-2007-127.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Neubrandenburg Stargarder Tor Torzwinger.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Stargarder_Tor_Torzwinger.JPG",
+      "author": "Anaconda74",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Stargarder Tor Neubrandenburg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stargarder_Tor_Neubrandenburg.jpg",
+      "author": "Jörg Fuhrmann (Intermerker)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Lohmühle und Stargarder Tor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lohm%C3%BChle_und_Stargarder_Tor.jpg",
+      "author": "Jörg Fuhrmann (Intermerker)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Blick in den Innenhof des Stargarder Tores.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_in_den_Innenhof_des_Stargarder_Tores.jpg",
+      "author": "Accessfalk",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Neubrandenburg-Stargarder Tor-Köpfe-Adorantinnen.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg-Stargarder_Tor-K%C3%B6pfe-Adorantinnen.JPG",
+      "author": "LasseG",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Stargarder Tor. Fortepan 93579.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stargarder_Tor._Fortepan_93579.jpg",
+      "author": "Fortepan / LHM",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "OpenStreetMap ways 265815064, 39810649, 265815063, 265815065, 265815067, 495251308, 495251309",
+      "url": "https://www.openstreetmap.org/way/265815064",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Neubrandenburger Stadtbefestigung",
+      "url": "https://de.wikipedia.org/wiki/Neubrandenburger_Stadtbefestigung",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

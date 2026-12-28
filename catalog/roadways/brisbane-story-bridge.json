@@ -1,0 +1,20 @@
+{
+  "landmark": "brisbane-story-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [575920451],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [1154158840],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

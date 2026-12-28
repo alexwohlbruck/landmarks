@@ -12,6 +12,7 @@
  *   /models/<id>/<sha256>/low.glb                the model, content-addressed
  *   /models/<id>/<sha256>/low.glb.gz             the same, as a gzip file
  *   /assets/<id>/<revision>/asset.json           one record on its own
+ *   /roadways/<id>/<sha256>.json                 a bridge's surveyed roadways, where it has them
  *
  * Writing exactly that means any Open Landmarks client, Barrelman's importer
  * among them, reads this dataset with no special case.
@@ -39,9 +40,11 @@ import { gzipSync } from 'node:zlib'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { DEFAULT_MIN_ZOOM, creditsFor, licenseFor, validateCatalog, type Catalog, type CatalogLandmark, type CatalogModel, type Credit, type Place, type ModelType, type Reference } from './catalog'
-import { bakePlacement, glbBounds, invertedFaces, triangleCount } from './glb'
+import { bakeOutline, bakePlacement, glbBounds, invertedFaces, triangleCount } from './glb'
+import { metalProblems } from './metal-sky'
 import { inspectGlb, type ModelInfo } from './model-info'
 import { readCatalog } from './catalog-files'
+import { publishedRoadways, readRoadways, roadwayProblems, type Roadways } from './roadways'
 import { osmRef, placementBounds, type OsmRef } from './placement'
 
 export const SCHEMA_VERSION = 1
@@ -80,6 +83,12 @@ export type Asset = {
   lods: { low: Lod; detail?: Lod }
   /** Smallest zoom the detail LOD is drawn at, where there is one. */
   detailZoom?: number
+  /**
+   * Not in Open Landmarks' schema: where a map that can open its ground does
+   * so, as rings of [x, z] metres in the published GLB's frame, and the GLB
+   * it then draws instead of the LODs, if there is one.
+   */
+  opening?: { outline: [number, number][][]; below?: Lod }
   triangles: number
   entranceLights: number[][]
   osm: OsmRef | null
@@ -112,6 +121,12 @@ export type Asset = {
    * and omitted when 0, which is what a reader should assume when it is absent.
    */
   elevation?: number
+  /**
+   * Not in Open Landmarks' schema: for a bridge, the heights of the roadways,
+   * paths and tracks it was built round, which the model leaves for the map to
+   * draw. The file is described in docs/bridge-heights.md.
+   */
+  roadways?: { url: string; bytes: number; sha256: string }
   /** Not in Open Landmarks' schema: the catalog model and the placement baked into the GLB. */
   model: string
   placement: { bearing: number; scale: number }
@@ -153,10 +168,10 @@ export class CatalogError extends Error {
  * Everything wrong is reported at once.
  */
 export type ReadFile = (file: string) => Uint8Array
-export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile): string[] {
-  const problems = validateCatalog(catalog)
+export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile, roadways: Map<string, Roadways> = new Map()): string[] {
+  const problems = [...validateCatalog(catalog), ...roadwayProblems(roadways, catalog)]
   for (const m of catalog.models ?? []) {
-    for (const file of [m.file, ...(m.detail ? [m.detail] : [])]) {
+    for (const file of [m.file, ...(m.detail ? [m.detail] : []), ...(m.opening?.below ? [m.opening.below] : [])]) {
       const path = join(root, file ?? '')
       if (!file || (!readFile && !existsSync(path))) {
         problems.push(`model "${m.id}": ${file} does not exist`)
@@ -167,6 +182,7 @@ export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile
         const { height, radius } = glbBounds(bytes)
         // Standing on its origin, not centred on it.
         if (!(height > 0) || !(radius > 0)) problems.push(`model "${m.id}": ${file} has no extent above its origin`)
+        for (const p of metalProblems(bytes)) problems.push(`model "${m.id}": ${file}: ${p}`)
         // Faces wound inward are see-through on the map. A few slivers in
         // a scanned mesh are tolerated; a surface wound the wrong way is not.
         for (const f of invertedFaces(bytes)) {
@@ -191,7 +207,10 @@ export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile
  * every problem rather than publishing a partial release.
  */
 export function buildRelease(root: string, catalog: Catalog = readCatalog(root), readFile: ReadFile = file => new Uint8Array(readFileSync(join(root, file)))): Release {
-  const problems = checkCatalog(root, catalog, readFile)
+  // Of the landmarks built: a scoped catalog leaves the others out.
+  const built = new Set(catalog.landmarks.map(l => l.id))
+  const roadways = new Map([...readRoadways(root)].filter(([id]) => built.has(id)))
+  const problems = checkCatalog(root, catalog, readFile, roadways)
   if (problems.length) throw new CatalogError(problems)
 
   const files = new Map<string, Uint8Array>()
@@ -215,15 +234,19 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
     const elevation = l.elevation ?? 0
     let baked: Uint8Array
     let bakedDetail: Uint8Array | undefined
+    let bakedBelow: Uint8Array | undefined
     try {
       baked = bakePlacement(read(model.file), placement)
       if (model.detail) bakedDetail = bakePlacement(read(model.detail), placement)
+      if (model.opening?.below) bakedBelow = bakePlacement(read(model.opening.below), placement)
     } catch (err) {
       problems.push(`landmark "${l.id}": cannot bake its placement: ${(err as Error).message}`)
       continue
     }
     const lod = lodFor(l, baked, 'low', byHash, files)
     const detail = bakedDetail && lodFor(l, bakedDetail, 'detail', byHash, files)
+    const below = bakedBelow && lodFor(l, bakedBelow, 'below', byHash, files)
+    const opening = model.opening && { outline: bakeOutline(model.opening.outline, placement), ...(below ? { below } : {}) }
     const bounds = glbBounds(baked)
     // The detail model may reach further (a cable past the low model's ends).
     const outer = bakedDetail ? glbBounds(bakedDetail) : bounds
@@ -242,6 +265,14 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
         files.set(url.slice(1), new Uint8Array(text))
         sources.set(model.source, (source = { url, bytes: text.length, sha256: sha }))
       }
+    }
+
+    let roads: Asset['roadways']
+    if (roadways.get(l.id)?.roadways.length) {
+      const bytes = json(publishedRoadways(roadways.get(l.id)!))
+      const sha = sha256(bytes)
+      roads = { url: `/roadways/${l.id}/${sha}.json`, bytes: bytes.length, sha256: sha }
+      files.set(roads.url.slice(1), bytes)
     }
 
     const [first, ...rest] = (l.replaces ?? []).map(osmRef)
@@ -263,6 +294,7 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
       minZoom: l.minzoom ?? DEFAULT_MIN_ZOOM,
       lods: detail ? { low: lod, detail } : { low: lod },
       ...(detail ? { detailZoom: model.detailZoom ?? DEFAULT_DETAIL_ZOOM } : {}),
+      ...(opening ? { opening } : {}),
       triangles: lod.triangles,
       entranceLights: [],
       osm: first ?? null,
@@ -270,6 +302,7 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
       ...(l.wikidata ? { wikidata: l.wikidata } : {}),
       ...(model.attribution ? { attribution: model.attribution } : {}),
       ...(elevation ? { elevation } : {}),
+      ...(roads ? { roadways: roads } : {}),
       authors: creditsFor(model).map(c => c.name),
       credits: creditsFor(model),
       collection: { ...COLLECTION, ...(model.collection && model.collection !== COLLECTION.id ? { id: model.collection, name: model.collection } : {}) },
@@ -349,7 +382,7 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
 function lodFor(
   l: CatalogLandmark,
   baked: Uint8Array,
-  level: 'low' | 'detail',
+  level: 'low' | 'detail' | 'below',
   byHash: Map<string, Lod>,
   files: Map<string, Uint8Array>,
 ): Lod {

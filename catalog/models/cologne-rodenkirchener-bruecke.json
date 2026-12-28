@@ -1,0 +1,135 @@
+{
+  "id": "cologne-rodenkirchener-bruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "suspension-bridge",
+    "motorway"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-rodenkirchener-bruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q317993",
+  "references": [
+    {
+      "title": "Cologne Germany Rodenkirchener-Brücke-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Rodenkirchener-Brücke-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany Rodenkirchener-Brücke-03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Rodenkirchener-Brücke-03.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany Rodenkirchener-Brücke-04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Rodenkirchener-Brücke-04.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany Rodenkirchener-Brücke-05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Rodenkirchener-Brücke-05.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany Rodenkirchener-Brücke-06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Rodenkirchener-Brücke-06.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany Rodenkirchener-Brücke-07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Rodenkirchener-Brücke-07.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rodenkirchener-bruecke-panorama.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rodenkirchener-bruecke-panorama.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rodenkirchener Brücke Luftaufnahme.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rodenkirchener_Brücke_Luftaufnahme.jpg",
+      "author": "thinking pixels mediendesign - André M.",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2020-04-12-Rodenkirchener Autobahnbrücke-0350.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-04-12-Rodenkirchener_Autobahnbrücke-0350.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rodenkirchen Bridge-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rodenkirchen_Bridge-1.jpg",
+      "author": "Rvw",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ballonfahrt über Köln - Rodenkirchener Autobahnbrücke - A4-RS-4188.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_über_Köln_-_Rodenkirchener_Autobahnbrücke_-_A4-RS-4188.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rodenkirchener Autobahnbrücke - denkmalgeschützte Treppenanlage-1446.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rodenkirchener_Autobahnbrücke_-_denkmalgeschützte_Treppenanlage-1446.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rodenkirchener Autobahnbrücke - denkmalgeschützte Treppenanlage-1448.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rodenkirchener_Autobahnbrücke_-_denkmalgeschützte_Treppenanlage-1448.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rodenkirchener Autobahnbrücke - denkmalgeschützte Treppenanlage-1449.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rodenkirchener_Autobahnbrücke_-_denkmalgeschützte_Treppenanlage-1449.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rodenkirchener Autobahnbrücke - denkmalgeschützte Treppenanlage-1450.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rodenkirchener_Autobahnbrücke_-_denkmalgeschützte_Treppenanlage-1450.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "On Cologne Rodenkirchen Bridge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:On_Cologne_Rodenkirchen_Bridge.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digitales Oberflächenmodell, Geländemodell und Orthophotos Nordrhein-Westfalen",
+      "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-rodenkirchener-bruecke.glb",
+  "source": "generators/cologne-rodenkirchener-bruecke.ts"
+}

@@ -1,0 +1,213 @@
+{
+  "id": "stuttgart-schloss-hohenheim",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "baroque",
+    "university"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Late eighteenth-century palace of Duke Carl Eugen of Württemberg, now the seat of the University of Hohenheim.",
+  "detail": "models/stuttgart-schloss-hohenheim.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Landappbw 773450 1818 Schloss Hohenheim Stuttgart.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_773450_1818_Schloss_Hohenheim_Stuttgart.jpg",
+      "author": "Martin Hahn",
+      "license": "CC0"
+    },
+    {
+      "title": "Schloss Hohenheim - Nordeingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_-_Nordeingang.jpg",
+      "author": "51Nico",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Hohenheim 2013 08 dawn.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_2013_08_dawn.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schloss Hohenheim 2026a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schloss Hohenheim IMG 3765.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_IMG_3765.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Hohenheim IMG 3767.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_IMG_3767.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Hohenheim IMG 3768.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_IMG_3768.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Hohenheim Südseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_S%C3%BCdseite.jpg",
+      "author": "CatalpaSpirit",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SchlossHohenheim pan-pjt1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SchlossHohenheim_pan-pjt1.jpg",
+      "author": "pjt56",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SchlossHohenheim-(Stuttgart)-2025-09-msu--4154.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SchlossHohenheim-(Stuttgart)-2025-09-msu--4154.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SchlossHohenheim-(Stuttgart)-2025-09-msu--4162.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SchlossHohenheim-(Stuttgart)-2025-09-msu--4162.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_1.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_10.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_11.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_2.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_3.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_4.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_5.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_6.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_7.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Schloss Hohenheim - 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Schloss_Hohenheim_-_8.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gebäude Nordseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Geb%C3%A4ude_Nordseite.jpg",
+      "author": "51Nico",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Staatsschule für Gartenbau, Westseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Staatsschule_f%C3%BCr_Gartenbau,_Westseite.jpg",
+      "author": "51Nico",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HohenheimSchlossfront03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HohenheimSchlossfront03.jpg",
+      "author": "Ziegler175",
+      "license": "CC0"
+    },
+    {
+      "title": "Schloss Hohenheim - panoramio (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_-_panoramio_(2).jpg",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schloss Hohenheim 2013 01 before dawn.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Hohenheim_2013_01_before_dawn.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "SchlossHohenheim-pjt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SchlossHohenheim-pjt.jpg",
+      "author": "pjt56",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "OpenStreetMap relation 7201678",
+      "url": "https://www.openstreetmap.org/relation/7201678",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap relation 1189016",
+      "url": "https://www.openstreetmap.org/relation/1189016",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/stuttgart-schloss-hohenheim.glb",
+  "source": "generators/stuttgart-schloss-hohenheim.ts"
+}

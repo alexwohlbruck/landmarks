@@ -1,0 +1,94 @@
+{
+  "id": "dur-allen-building",
+  "file": "models/dur-allen-building.glb",
+  "detail": "models/dur-allen-building.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/dur-allen-building.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "collegiate-gothic",
+    "university",
+    "administration",
+    "tower",
+    "duke-university"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Duke University's administration building of 1954 on the main quad of West Campus: a gabled range of Duke stone and limestone round a battlemented tower. It was Julian Abele's last design for the campus, finished after his death.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Julian Abele",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Julian_Abele"
+    },
+    {
+      "name": "Office of Horace Trumbauer",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Horace_Trumbauer"
+    }
+  ],
+  "references": [
+    {
+      "title": "Allen Building, West Campus, Duke University, Durham, NC (48960801602).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allen_Building,_West_Campus,_Duke_University,_Durham,_NC_(48960801602).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Allen Building, West Campus, Duke University, Durham, NC (48960622476).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allen_Building,_West_Campus,_Duke_University,_Durham,_NC_(48960622476).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Allen Building, West Campus, Duke University, Durham, NC (48960190693).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allen_Building,_West_Campus,_Duke_University,_Durham,_NC_(48960190693).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Allen Building, West Campus, Duke University, Durham, NC (48960920932).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allen_Building,_West_Campus,_Duke_University,_Durham,_NC_(48960920932).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Allen Building, West Campus, Duke University, Durham, NC (48961147177).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allen_Building,_West_Campus,_Duke_University,_Durham,_NC_(48961147177).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Duke University Directory of Buildings and Landscapes (2017 draft)",
+      "url": "https://facilities.duke.edu/sites/default/files/Building-Landscape-Directory-Feb-draft-2017-compressed.pdf",
+      "author": "Duke University Facilities Management"
+    },
+    {
+      "title": "Julian Abele",
+      "url": "https://en.wikipedia.org/wiki/Julian_Abele",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

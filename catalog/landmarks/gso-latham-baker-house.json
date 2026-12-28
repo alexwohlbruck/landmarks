@@ -1,0 +1,14 @@
+{
+  "id": "gso-latham-baker-house",
+  "name": "Latham-Baker House",
+  "model": "gso-latham-baker-house",
+  "place": "greensboro-area",
+  "lng": -79.7913425,
+  "lat": 36.0825715,
+  "bearing": 339,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/876636824"
+  ]
+}

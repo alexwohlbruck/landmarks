@@ -25,14 +25,30 @@
  * elevations, covering existing window openings."
  *
  * What makes it read: the long, low red-brick front on South Boulevard with
- * its bands of factory windows and the blue ATHERTON MILL sign over the
- * entrance; four long white monitors on the flat white roof; the blank,
+ * its bands of factory windows and the pale ATHERTON MILL letters standing on
+ * the entrance canopy; four long white monitors on the flat white roof; the blank,
  * three-storey brick mid-section rising behind; the two-storey brick block
  * at the Tremont corner with its glass rooftop box; the square brick stack on
  * the railway side; and the white-painted "Mill Shops" wing at the north-west
  * corner, wrapped in a brown shed-roof awning.
  *
+ * Lettering: STYLE.md letters famous signs only; the owner asked for the
+ * building's own signs here, so ATHERTON MILL, MILL SHOPS (on the tall
+ * mid-section and over the shops' arch) and the two long SOLA SALONS boxes at
+ * the top of the Tremont block are drawn. The smaller shop signs are left out,
+ * and so is the ATHERTON ground sign 36 m away on South Boulevard. The stack
+ * carries no letters. The blue panel behind ATHERTON MILL (2014 photo) was gone
+ * by 2024.
+ *
  * Evidence:
+ *  - Signs and front, 2026: cameras fitted to "2000 South Blvd", "Atherton
+ *    Mill on South Blvd", "... corner of South Blvd and Tremont" and "Atherton
+ *    Mill sign" (1-5 px on most points), checked on the NC OneMap orthophoto,
+ *    latest (NC OneMap terms: free and unrestricted use). The entrance is
+ *    centred at y = -13.8 (was -6.9), its canopy at 3.9-4.2 m, the letters
+ *    4.43-4.98 m and 4.25 m long; window bands from y = -40.45 to -17.6 and
+ *    from -10.15; SOLA SALONS boxes 9.6 and 10.4 m long at 9.86-10.62 m; the
+ *    Tremont block's parapet steps up 0.2 and 0.45 m in the middle.
  *  - Identity: Mecklenburg County LocalHistoricProperty layer, "Parks-Cramer
  *    Company Complex", 1919, 2000 South Bv, PID 12103169 (the parcel under
  *    the whole outline);
@@ -52,7 +68,7 @@
  *  - NRHP nomination MK1766: plan sections (110 × 77, 92 × 77, 202 × 77 ft
  *    production areas; 76 × 78 ft northern section), the forms quoted above.
  *  - Photos (Wikimedia Commons): Bagatar, "2000 South Blvd.jpg", CC BY-SA 3.0
- *    (the South Blvd front, sign, monitors, stack, mid-section); City
+ *    (2014: the South Blvd front, monitors, stack, mid-section); City
  *    Dweller 2, CC BY-SA 4.0, April 2024: "Atherton Mill on South Blvd",
  *    "… at the corner of South Blvd and Tremont" (the two-storey block, its
  *    lintels and the glass rooftop box), "Atherton Mill sign" (the Mill Shops
@@ -64,30 +80,33 @@
  * the photos); the glass rooftop box's height (3 m over the parapet, from the
  * corner photo; it postdates the lidar); the awning depth and slope; the
  * south front (no photo: loading doors and sash windows per the NRHP, with a
- * stepped parapet whose step heights are guessed); the stack's cap. No
- * lettering on the sign (a plain blue panel).
+ * stepped parapet whose step heights are guessed); the stack's cap. The
+ * second band's north end, and how the signs are lit (no night photo: unlit).
  *
  * Model frame: bearing 34 (model +y runs north-north-east, along South
  * Boulevard towards Tremont; +x is east-south-east, the South Blvd side;
  * −x is the railway side). Origin: the outline's centroid.
  */
 import { Part, type V3 } from './mesh'
+import { Pen } from './lettering'
+import { CONDENSED, glaze, letter, ship, word, type Glyph } from './mill-signs'
 import { PALETTE, finish } from './palette'
 import {
-  BRICK, MILL_ROOF, build, clean, cap, inset, prism, quad, rect, tri, window, write,
+  BRICK, MILL_ROOF, build, clean, cap, inset, prism, quad, rect, tri, window,
   type Block, type Kit, type Row, type XY,
 } from './clt-highland-park-mill-3'
 
-const SIGN = finish('atherton-sign', 0x3f6a9c)
-/** The brown-grey awnings, also the dark eave fascia on the railway side. */
-const AWNING = finish('atherton-awning', 0x8f7f74)
+/** The discs on the Sola Salons signs. */
+const BLUE = finish('sola-blue', 0x2f9fe0)
+/** Dark brown-grey metal and shingle: canopies, awnings, sign boxes, the railway side's eaves. */
+const AWNING = finish('atherton-awning', 0x6a605b)
 
-const brick = new Part(), win = new Part(), trim = new Part(), roof = new Part(), sign = new Part(), awning = new Part()
+let brick = new Part(), win = new Part(), trim = new Part(), roof = new Part(), blue = new Part(), awning = new Part()
 
 /** Ground above base: low on the railway side, about 1.2 m up at South Blvd. */
 const ground = (p: XY) => Math.max(0, Math.min(1.2, 0.25 + (p[0] + 30) * 0.016))
 const BURY = 0.6
-const kit: Kit = { win, trim, roof, ground }
+let kit: Kit = { win, trim, roof, ground }
 
 /** Factory windows along a wall from A to B (outward normal to the right of A→B), with pale lintels and sills. */
 function bays(A: XY, B: XY, rows: Row[], pitch: number, from = 0, to = Infinity, lintel = true) {
@@ -163,7 +182,53 @@ function squareStack(c: XY, w: number, z1: number) {
   cap(roof, I, z1 - 0.02)
 }
 
-export function buildAthertonMill() {
+/** ATHERTON MILL's flared sans, cap height 1, for a stroke of 0.19. */
+const FLARED: Record<string, Glyph> = {
+  A: [0.67, (p) => { p.moveTo([0.09, 0]).lineTo([0.31, 0.98]); p.moveTo([0.57, 0]).lineTo([0.36, 0.98]); p.moveTo([0.16, 0.26]).lineTo([0.5, 0.26]) }],
+  T: [0.57, (p) => { p.moveTo([0, 0.92]).lineTo([0.57, 0.92]); p.moveTo([0.285, 0.92]).lineTo([0.285, 0]) }],
+  H: [0.68, (p) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([0.58, 0]).lineTo([0.58, 1]); p.moveTo([0.1, 0.52]).lineTo([0.58, 0.52]) }],
+  E: [0.42, (p) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); for (const y of [0.92, 0.52, 0.08]) p.moveTo([0.1, y]).lineTo([0.42, y]) }],
+  R: [0.56, (p, n) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([0.1, 0.92]).lineTo([0.22, 0.92]).arc([0.22, 0.71], -Math.PI, 2 * n).lineTo([0.1, 0.5]); p.moveTo([0.22, 0.5]).lineTo([0.48, 0]) }],
+  O: [0.78, (p, n) => p.circle([0.39, 0.5], 0.3, 0.42, 4 * n + 4)],
+  N: [0.62, (p) => { p.moveTo([0.08, 0]).lineTo([0.08, 1]); p.moveTo([0.54, 0]).lineTo([0.54, 1]); p.moveTo([0.1, 0.95]).lineTo([0.52, 0.05]) }],
+  M: [0.81, (p) => { p.moveTo([0.09, 0]).lineTo([0.16, 1]); p.moveTo([0.72, 0]).lineTo([0.65, 1]); p.moveTo([0.17, 0.95]).lineTo([0.405, 0.12]).lineTo([0.64, 0.95]) }],
+  I: [0.2, (p) => p.moveTo([0.1, 0]).lineTo([0.1, 1])],
+  L: [0.4, (p) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([0.1, 0.08]).lineTo([0.4, 0.08]) }],
+}
+/** Where each letter of ATHERTON MILL starts, in cap heights (2014 photo, checked on the 2024 one). */
+const SPACED = [0, 0.63, 1.3, 2.12, 2.68, 3.24, 3.81, 4.64, 5.68, 6.59, 6.9, 7.36]
+
+/** Roman capitals of SOLA SALONS, cap height 1, for a stroke of 0.17. */
+const ROMAN: Record<string, Glyph> = {
+  S: [0.62, (p, n) => p.moveTo([0.53, 0.72]).quadTo([0.5, 0.92], [0.31, 0.92], n + 1).quadTo([0.09, 0.92], [0.09, 0.73], n + 1).cubicTo([0.09, 0.5], [0.54, 0.55], [0.54, 0.27], 2 * n + 1).quadTo([0.54, 0.08], [0.31, 0.08], n + 1).quadTo([0.1, 0.08], [0.08, 0.3], n + 1)],
+  O: [0.88, (p, n) => p.circle([0.44, 0.5], 0.35, 0.42, 4 * n + 4)],
+  L: [0.7, (p) => { p.moveTo([0.2, 0]).lineTo([0.2, 1]); p.moveTo([0.02, 0.94]).lineTo([0.4, 0.94]); p.moveTo([0.02, 0.07]).lineTo([0.66, 0.07]).lineTo([0.66, 0.3]) }],
+  A: [0.92, (p) => { p.moveTo([0.16, 0.05]).lineTo([0.44, 0.98]).lineTo([0.74, 0.05]); p.moveTo([0.25, 0.34]).lineTo([0.62, 0.34]); for (const x of [0.15, 0.74]) p.moveTo([x - 0.15, 0.06]).lineTo([x + 0.16, 0.06]) }],
+  N: [0.92, (p) => { p.moveTo([0.17, 0]).lineTo([0.17, 1]); p.moveTo([0.74, 0]).lineTo([0.74, 1]); p.moveTo([0.17, 0.95]).lineTo([0.74, 0.05]); p.moveTo([0.02, 0.06]).lineTo([0.33, 0.06]); p.moveTo([0.58, 0.94]).lineTo([0.9, 0.94]) }],
+}
+
+/** A sign box on a wall: `a` its left end as read, `u` along it, `o` out. */
+function solaSign(a: XY, u: XY, o: XY, len: number, detail: boolean) {
+  const z0 = 9.86, z1 = 10.62, d = 0.3
+  const at = (s: number, w: number): XY => [a[0] + u[0] * s + o[0] * w, a[1] + u[1] * s + o[1] * w]
+  prism(awning, [at(0, 0), at(len, 0), at(len, d), at(0, d)], z0, z1)
+  cap(awning, [at(0, 0), at(len, 0), at(len, d), at(0, d)], z0, false)
+  const P = (w0: number) => (s: number, z: number, w: number): V3 => [...at(s, d + w0 + w), z] as V3
+  // The words fill the box between the discs.
+  const H = 0.52, zb = z0 + 0.12, set = { width: detail ? 0.17 : 0.2, depth: detail ? 0.06 : 0.03, detail }, wide = word(new Part(), ROMAN, 'SOLA SALONS', () => [0, 0, 0], set, 0.16, 0.75)
+  const s0 = 1.05, k = (len - 2 * s0) / wide
+  word(trim, ROMAN, 'SOLA SALONS', (x, v, w) => P(0)(s0 + x * k, zb + v * H, w), set, 0.16, 0.75)
+  const n = detail ? 16 : 10
+  for (const s of [0.5, len - 0.5]) {
+    const R = (r: number, i: number, w: number) => P(w)(s + r * Math.cos(2 * Math.PI * i / n), (z0 + z1) / 2 + r * Math.sin(2 * Math.PI * i / n), 0)
+    for (let i = 1; i < n - 1; i++) tri(blue, R(0.33, 0, 0.05), R(0.33, i, 0.05), R(0.33, i + 1, 0.05), [o[0], o[1], 0])
+    if (detail) letter(trim, [0, (p) => p.moveTo([0.06, 0.2]).quadTo([-0.06, 0.1], [0, 0], 3).quadTo([0.06, -0.1], [-0.06, -0.2], 3)], (x, v, w) => P(0.05)(s + x, (z0 + z1) / 2 + v, w), { width: 0.04, depth: 0.02, detail: false })
+  }
+}
+
+export function buildAthertonMill(detail = false) {
+  brick = new Part(); win = new Part(); trim = new Part(); roof = new Part(); blue = new Part(); awning = new Part()
+  kit = { win, trim, roof, ground }
   // --- Plan (OSM building:parts in this frame) ---------------------------
   // The production hall: four bays under one flat roof, South Blvd front at x = 31.5.
   const HALL: XY[] = [[-15.6, -43.0], [31.6, -43.4], [31.5, 18.3], [-15.6, 17.8]]
@@ -211,19 +276,31 @@ export function buildAthertonMill() {
   // --- South Blvd front (x = 31.5, A = south end) --------------------------
   const SE: XY = [31.6, -43.4], NE: XY = [31.5, 18.3]
   const zs = 1.15 // sidewalk above base
-  band(SE, NE, 17.5, 12, zs + 1.1, zs + 2.9)
-  band(SE, NE, 52.5, 6, zs + 1.1, zs + 2.9)
-  // The Atherton Mill entrance: dark doors, a black canopy and the blue sign above it.
-  const door = (s: number, w: number, z1: number) => {
-    const c: XY = [SE[0] + (NE[0] - SE[0]) * s / 61.7, SE[1] + (NE[1] - SE[1]) * s / 61.7]
-    window(win, c, [0, 1], [1, 0], { z0: zs, z1, w })
-    return c
+  // The pale concrete coping's face.
+  window(trim, [31.55, -12.55], [0, 1], [1, 0], { z0: 5.2, z1: 5.4, w: 61.6 }, undefined, 0.08)
+  // Bands of sash windows either side of the entrance, in pale surrounds.
+  band(SE, NE, -29.03 + 43.4, 10, 2.06, 4.03, 2.24, 2.02)
+  band(SE, NE, 2.65 + 43.4, 11, 2.06, 4.03, 2.29, 2.05)
+  // The Atherton Mill entrance: dark doors, a black canopy on raking struts,
+  // and the letters standing on its front edge.
+  const xf = 31.55
+  window(awning, [xf, -13.8], [0, 1], [1, 0], { z0: zs, z1: 3.73, w: 1.75 })
+  window(win, [xf, -13.8], [0, 1], [1, 0], { z0: zs + 0.25, z1: 3.6, w: 1.45 }, undefined, 0.08)
+  const canopy = (y0: number, y1: number, d: number, z0: number, z1: number) => { prism(awning, rect(xf, y0, xf + d, y1), z0, z1); cap(awning, rect(xf, y0, xf + d, y1), z0, false) }
+  canopy(-16.2, -11.2, 1.05, 3.88, 4.2)
+  if (detail) for (const y of [-15.5, -11.9]) {
+    // A raking strut: its two sides and its outer face.
+    const F = (s: number): V3[] => [[xf, y + s, 2.5], [xf + 0.9, y + s, 3.88], [xf + 0.7, y + s, 3.88], [xf, y + s, 2.75]]
+    const a = F(-0.08), b = F(0.08)
+    quad(awning, a[0], a[1], a[2], a[3], [0, -1, 0]); quad(awning, b[0], b[1], b[2], b[3], [0, 1, 0])
+    quad(awning, a[0], b[0], b[1], a[1], [1, 0, -1])
   }
-  const e1 = door(36.5, 2.6, zs + 2.6)
-  prism(sign, rect(e1[0], e1[1] - 2.6, e1[0] + 1.3, e1[1] + 2.6), zs + 2.7, zs + 3.0)
-  prism(sign, rect(e1[0] + 0.05, e1[1] - 2.6, e1[0] + 0.3, e1[1] + 2.6), zs + 3.0, zs + 4.15)
-  const e2 = door(42.5, 2.2, zs + 2.6)
-  prism(sign, rect(e2[0], e2[1] - 1.8, e2[0] + 0.9, e2[1] + 1.8), zs + 2.75, zs + 3.0)
+  prism(awning, rect(xf + 0.7, -15.95, xf + 0.82, -11.45), 4.2, 4.4)
+  ;[...'ATHERTONMILL'].forEach((ch, i) => letter(trim, FLARED[ch], (u, v, w) => [xf + 0.72 + w, -15.9 + (SPACED[i] + u) * 0.548, 4.42 + v * 0.548], { width: detail ? 0.18 : 0.2, depth: detail ? 0.08 : 0.04, detail }))
+  // The shop door in the second band and its canopy (aerial: y -9.8 to -5.6).
+  window(awning, [xf, -7.9], [0, 1], [1, 0], { z0: zs, z1: 4.03, w: 2.3 }, undefined, 0.07)
+  window(win, [xf, -7.9], [0, 1], [1, 0], { z0: zs + 0.25, z1: 3.9, w: 2.0 }, undefined, 0.1)
+  canopy(-9.8, -5.6, 1.0, 4.27, 4.5)
 
   // --- Other faces of the hall --------------------------------------------
   // South front: loading doors and sash windows (no photo; per the NRHP).
@@ -250,17 +327,46 @@ export function buildAthertonMill() {
   awn([-19.9, 46.2], [-30.1, 46.2], 1.4, 4.3, 3.6)
   awn([-30.1, 46.2], [-30.1, 22.9], 1.4, 4.3, 3.6)
   awn([-19.9, 22.9], [-19.9, 46.2], 1.4, 4.3, 3.6)
-  // The arched gable over the shop entrance (north side).
+  // The round-headed gable over the shop entrance, a timber fan in its arch,
+  // with MILL SHOPS curving over it on the white wall.
   {
-    const xc = -25.6, y = 47.62, h = 1.5, w = 4.0
-    const n: V3 = [0, 1, 0]
-    tri(awning, [xc - w / 2, y, 3.6], [xc + w / 2, y, 3.6], [xc, y, 3.6 + h], n)
-    tri(awning, [xc - w / 2, y - 1.5, 4.3], [xc - w / 2, y, 3.6], [xc, y, 3.6 + h], [-0.6, 0.4, 0.7])
-    tri(awning, [xc + w / 2, y, 3.6], [xc + w / 2, y - 1.5, 4.3], [xc, y, 3.6 + h], [0.6, 0.4, 0.7])
+    const xc = -22.0, y = 47.62, z = 3.6, a = 2.1, h = 1.5, n = detail ? 14 : 8
+    const E = (k: number, i: number, yy: number): V3 => { const t = Math.PI * i / n; return [xc + a * k * Math.cos(t), yy, z + h * k * Math.sin(t)] }
+    for (let i = 0; i < n; i++) {
+      const t = Math.PI * (i + 0.5) / n
+      quad(awning, E(1, i, y), E(1, i + 1, y), E(0.72, i + 1, y), E(0.72, i, y), [0, 1, 0])
+      quad(awning, E(1, i, y), E(1, i + 1, y), E(1, i + 1, 46.2), E(1, i, 46.2), [Math.cos(t) / a, 0, Math.sin(t) / h])
+      tri(trim, [xc, y - 0.05, z], E(0.72, i, y - 0.05), E(0.72, i + 1, y - 0.05), [0, 1, 0])
+    }
+    quad(awning, [xc - a, y, z - 0.3], [xc + a, y, z - 0.3], [xc + a, y, z + 0.05], [xc - a, y, z + 0.05], [0, 1, 0])
+    if (detail) {
+      const fan = new Pen()
+      for (const t of [40, 90, 140]) fan.moveTo([0, 0]).lineTo([a * 0.75 * Math.cos(t * Math.PI / 180), h * 0.75 * Math.sin(t * Math.PI / 180)])
+      letter(awning, [0, (p) => p.add(fan)], (u, v, w) => [xc - u, y - 0.04 + w, z + v], { width: 0.16, depth: 0.04, detail: false })
+      for (const x of [xc - 1.7, xc + 1.7]) prism(awning, rect(x - 0.13, 47.3, x + 0.13, 47.56), 0, z - 0.3, null)
+      // Read from Tremont: the first letter is on the east, the arc's radius 2.9 m.
+      const R = 2.9, H = 0.5, wide = word(new Part(), CONDENSED, 'MILL SHOPS', () => [0, 0, 0], { width: 0.13, depth: 0, detail: false }, 0.2, 0.45)
+      word(awning, CONDENSED, 'MILL SHOPS', (u, v, w) => {
+        const t = (u - wide / 2) * H * 0.84 / R, r = R + v * H
+        return [xc - r * Math.sin(t), 46.25 + w, 5.35 - R + r * Math.cos(t)]
+      }, { width: 0.13, depth: 0.05, detail }, 0.2, 0.45)
+    }
   }
   // Canopy west of the wing (OSM 113) and the canopy east of the mid-section (118).
   prism(awning, [[-31.6, 31.4], [-33.2, 31.3], [-35.1, 46.2], [-31.6, 46.2]], 3.85, 4.1)
   prism(trim, rect(8.6, 18.2, 15.7, 22.4), 3.9, 4.15)
+
+  // --- The Tremont block's stepped parapet and signs (2024 photos) ----------
+  for (const [R, z] of [[rect(-9.5, 45.75, 2.6, 46.2), 11.1], [rect(-6.5, 45.75, -0.4, 46.2), 11.35], [rect(8.15, 28.3, 8.6, 40.1), 11.1], [rect(8.15, 31.0, 8.6, 37.4), 11.35]] as [XY[], number][])
+    prism(brick, R, 10.8, z)
+  solaSign([1.3, 46.2], [-1, 0], [0, 1], 9.6, detail)
+  solaSign([8.6, 28.8], [0, 1], [1, 0], 10.4, detail)
+  // MILL SHOPS in white on the tall mid-section's South Boulevard face.
+  {
+    const set = { width: detail ? 0.15 : 0.18, depth: 0.03, detail }, wide = word(new Part(), CONDENSED, 'MILL SHOPS', () => [0, 0, 0], set, 0.13, 0.35)
+    word(trim, CONDENSED, 'MILL SHOPS', (u, v, w) => [8.63 + w, 18.3 + u * 3.7 / wide, 5.75 + v * 1.0], set, 0.13, 0.35)
+  }
+  if (detail) glaze(win, awning, 1.1, 1.0, 0.08, 10)
 
   // --- The stack (OSM 117; lidar 16.7 m) -----------------------------------
   squareStack([-26.6, 2.45], 2.3, 16.7)
@@ -272,10 +378,13 @@ export function buildAthertonMill() {
       { part: roof, material: MILL_ROOF },
       { part: win, material: PALETTE.window },
       { part: trim, material: PALETTE.trim },
-      { part: sign, material: SIGN },
+      { part: blue, material: BLUE },
       { part: awning, material: AWNING },
     ],
   }
 }
 
-if (import.meta.main) await write(buildAthertonMill())
+if (import.meta.main) {
+  await ship(buildAthertonMill(), false, 5000)
+  await ship(buildAthertonMill(true), true, 9000)
+}

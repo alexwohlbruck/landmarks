@@ -84,6 +84,10 @@
  * Night: the crown's triangular windows glow as `window-2`, its arches are
  * floodlit (`_FLOODLIGHT`, rims fully, the steel vaults half), the shaft's
  * windows glow as `window`.
+ *
+ * Bare metal (STYLE.md): steel crown, clean and shiny in
+ * "Chrysler Building spire, Manhattan, by Carol Highsmith (LOC highsm.04444).png",
+ * Carol M. Highsmith, public domain, Wikimedia Commons.
  */
 import { Part, writeGlb, type V3, type MaterialSpec } from './mesh'
 import { PALETTE, finish, windowVariant } from './palette'
@@ -523,8 +527,8 @@ const parts:{part:Part;material:MaterialSpec}[]=[
   {part:spandrel,material:finish('chrysler-spandrel',0xb3b5b5)},
   {part:glazing,material:PALETTE.window},
   {part:roof,material:PALETTE.roof},
-  {part:silver,material:{...finish('chrysler-steel',0xc9d0d4,.42),floodlight:(p)=>p[2]>200&&p[2]<296?.3:0}},
-  {part:rims,material:{...finish('chrysler-steel-rim',0xf3f5f6,.35),doubleSided:true,floodlight:(p)=>p[2]>200&&p[2]<296?.75:0}},
+  {part:silver,material:{...finish('chrysler-steel',0xdadee1,.3,1),floodlight:(p)=>p[2]>200&&p[2]<296?.3:0}},
+  {part:rims,material:{...finish('chrysler-steel-rim',0xf3f5f6,.35,1),doubleSided:true,floodlight:(p)=>p[2]>200&&p[2]<296?.75:0}},
   {part:crownGlass,material:{...windowVariant(2,0x4b565e),doubleSided:true}},
 ]
 const triangles=parts.reduce((sum,p)=>sum+p.part.triangles,0)
