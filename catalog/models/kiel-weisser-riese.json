@@ -1,0 +1,68 @@
+{
+  "id": "kiel-weisser-riese",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "high-rise",
+    "residential",
+    "brutalist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-weisser-riese.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 26149984",
+      "url": "https://www.openstreetmap.org/way/26149984",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Weißer Riese Mettenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fer_Riese_Mettenhof.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Hochhaus Weißer Riese am Kurt-Schumacher-Platz in Mettenhof (Kiel 57.433)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hochhaus_Wei%C3%9Fer_Riese_am_Kurt-Schumacher-Platz_in_Mettenhof_%28Kiel_57.433%29.jpg",
+      "author": "Friedrich Magnussen, Stadtarchiv Kiel",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Hochhaus Weißer Riese am Kurt-Schumacher-Platz in Mettenhof (Kiel 65.379)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hochhaus_Wei%C3%9Fer_Riese_am_Kurt-Schumacher-Platz_in_Mettenhof_%28Kiel_65.379%29.jpg",
+      "author": "Friedrich Magnussen, Stadtarchiv Kiel",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Hochhaus Weißer Riese am Kurt-Schumacher-Platz in Mettenhof (Kiel 66.725)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hochhaus_Wei%C3%9Fer_Riese_am_Kurt-Schumacher-Platz_in_Mettenhof_%28Kiel_66.725%29.jpg",
+      "author": "Friedrich Magnussen, Stadtarchiv Kiel",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ],
+  "file": "models/kiel-weisser-riese.glb",
+  "source": "generators/kiel-weisser-riese.ts"
+}
