@@ -1,0 +1,75 @@
+{
+  "id": "kiel-olympia-hotel",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "high-rise",
+    "brutalist",
+    "olympic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-olympia-hotel.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 108015850",
+      "url": "https://www.openstreetmap.org/way/108015850",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "2024-08-29-Olympiazentrum-Schilksee-Hotel-Olympia-1",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-08-29-Olympiazentrum-Schilksee-Hotel-Olympia-1.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2024-08-29-Olympiazentrum-Schilksee-Hotel-Olympia-2",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-08-29-Olympiazentrum-Schilksee-Hotel-Olympia-2.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel - Olympiazentrum N",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_-_Olympiazentrum_N.JPG",
+      "author": "Genet",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Hotel Olympia in Schilksee (Kiel 53.050)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Olympia_in_Schilksee_%28Kiel_53.050%29.jpg",
+      "author": "Friedrich Magnussen, Stadtarchiv Kiel",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Olympiazentrum Schilksee (Kiel 67.364)",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympiazentrum_Schilksee_%28Kiel_67.364%29.jpg",
+      "author": "Friedrich Magnussen, Stadtarchiv Kiel",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ],
+  "file": "models/kiel-olympia-hotel.glb",
+  "source": "generators/kiel-olympia-hotel.ts"
+}
