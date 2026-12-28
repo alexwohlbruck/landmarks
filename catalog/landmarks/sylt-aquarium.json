@@ -1,0 +1,15 @@
+{
+  "id": "sylt-aquarium",
+  "name": "Sylt Aquarium",
+  "model": "sylt-aquarium",
+  "place": "sylt",
+  "lng": 8.29782,
+  "lat": 54.90108,
+  "bearing": 6.72,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/76346021"
+  ],
+  "wikidata": "Q1424855"
+}
