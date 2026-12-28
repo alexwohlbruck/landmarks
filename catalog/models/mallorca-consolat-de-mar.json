@@ -24,6 +24,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Gabriel Alomar i Esteve",
+      "kind": "person",
+      "role": "restored the sea front and added its main portal",
+      "url": "https://es.wikipedia.org/wiki/Gabriel_Alomar_Esteve"
     }
   ],
   "references": [
@@ -121,6 +127,12 @@
       "url": "https://www.ign.es/wms-inspire/pnoa-ma",
       "author": "scne.es",
       "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Edifici del Consolat de Mar (Mallorca), Viquipèdia (building history)",
+      "url": "https://ca.wikipedia.org/wiki/Edifici_del_Consolat_de_Mar_(Mallorca)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/mallorca-consolat-de-mar.glb",

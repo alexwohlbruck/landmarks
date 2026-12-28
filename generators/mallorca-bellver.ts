@@ -178,7 +178,7 @@ export function panel(B: Bag, a: P2, b: P2, z0: number, z1: number, opens: Open[
     const q = opening(c, o.w ?? P[0], o.z, o.z + (o.h ?? P[1]), P[2], o.kind === 'portal' ? seg + 3 : seg), wood = o.kind === 'portal' || o.kind === 'door'
     holes.push(q)
     rim(o.kind === 'portal' ? B.trim : B.stone, q, M(0), M(-P[3]), true)
-    sheet(wood ? B.door : B.win, q, [], M(-P[3]), N)
+    sheet(wood || o.kind === 'slit' ? B.door : B.win, q, [], M(-P[3]), N)
     if (o.kind === 'arch' && D) {
       const w = P[0] / 2 + 0.2, sill: P2[] = [[c - w, o.z - 0.16], [c - w, o.z], [c + w, o.z], [c + w, o.z - 0.16]]
       sheet(B.trim, sill, [], M(0.18), N); rim(B.trim, sill, M(0.18), M(0), false)

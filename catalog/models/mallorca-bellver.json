@@ -24,6 +24,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Pere Salvà",
+      "kind": "person",
+      "role": "master of works of the castle, about 1309"
     }
   ],
   "references": [
@@ -188,6 +193,12 @@
       "url": "https://www.ign.es/wms-inspire/pnoa-ma",
       "author": "scne.es",
       "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Castell de Bellver, Viquipèdia (master of works)",
+      "url": "https://ca.wikipedia.org/wiki/Castell_de_Bellver",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/mallorca-bellver.glb",

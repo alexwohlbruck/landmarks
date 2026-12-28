@@ -24,6 +24,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Guillem Sagrera",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://ca.wikipedia.org/wiki/Guillem_Sagrera"
+    },
+    {
+      "name": "Guillem Vilasclar",
+      "kind": "person",
+      "role": "completed the building"
     }
   ],
   "references": [
@@ -122,6 +133,12 @@
       "url": "https://www.ign.es/wms-inspire/pnoa-ma",
       "author": "scne.es",
       "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Llotja de Palma, Viquipèdia (architects)",
+      "url": "https://ca.wikipedia.org/wiki/Llotja_de_Palma",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/mallorca-llotja.glb",
