@@ -23,6 +23,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Gustav August Munzer",
+      "kind": "person",
+      "role": "architect of the memorial",
+      "url": "https://de.wikipedia.org/wiki/Gustav_August_Munzer"
     }
   ],
   "detail": "models/kiel-marine-ehrenmal.detail.glb",

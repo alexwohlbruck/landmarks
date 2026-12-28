@@ -22,6 +22,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Arnold Güldenpfennig",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://de.wikipedia.org/wiki/Arnold_G%C3%BCldenpfennig"
     }
   ],
   "detail": "models/kiel-st-nikolaus.detail.glb",
@@ -92,6 +98,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Rathausstra%C3%9Fe_%2815%29_%2853677579910%29.jpg",
       "author": "Rüdiger Stehn",
       "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Nikolaus (Kiel)",
+      "url": "https://de.wikipedia.org/wiki/St._Nikolaus_(Kiel)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/kiel-st-nikolaus.glb",

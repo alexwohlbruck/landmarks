@@ -22,6 +22,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Jürgen Kröger",
+      "kind": "person",
+      "role": "architect of the church (1903)",
+      "url": "https://de.wikipedia.org/wiki/J%C3%BCrgen_Kr%C3%B6ger"
     }
   ],
   "detail": "models/kiel-ansgarkirche.detail.glb",
@@ -122,6 +128,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Nebeneingang_%2828417721351%29.jpg",
       "author": "Rüdiger Stehn",
       "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Ansgarkirche (Kiel)",
+      "url": "https://de.wikipedia.org/wiki/Ansgarkirche_(Kiel)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/kiel-ansgarkirche.glb",

@@ -22,6 +22,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Georg Pauly",
+      "kind": "person",
+      "role": "architect of the fish hall (1910)",
+      "url": "https://de.wikipedia.org/wiki/Georg_Pauly_(Baurat)"
     }
   ],
   "detail": "models/kiel-schifffahrtsmuseum.detail.glb",

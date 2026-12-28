@@ -22,6 +22,16 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Anja Brüning",
+      "kind": "person",
+      "role": "architect of the plenary hall (2003)"
+    },
+    {
+      "name": "Wolfgang-Michael Pax",
+      "kind": "person",
+      "role": "architect of the plenary hall (2003)"
     }
   ],
   "detail": "models/kiel-landeshaus.detail.glb",

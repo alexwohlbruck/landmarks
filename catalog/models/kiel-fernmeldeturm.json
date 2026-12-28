@@ -22,6 +22,16 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Gerhard Kreisel",
+      "kind": "person",
+      "role": "architect of the tower (1975)"
+    },
+    {
+      "name": "Günter H. Müller",
+      "kind": "person",
+      "role": "architect of the tower (1975)"
     }
   ],
   "detail": "models/kiel-fernmeldeturm.detail.glb",

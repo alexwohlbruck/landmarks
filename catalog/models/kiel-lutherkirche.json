@@ -22,6 +22,17 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Peter Neve",
+      "kind": "person",
+      "role": "architect of the church (1958)",
+      "url": "https://de.wikipedia.org/wiki/Peter_Neve_(Architekt)"
+    },
+    {
+      "name": "Klaus von Spreckelsen",
+      "kind": "person",
+      "role": "architect of the church (1958)"
     }
   ],
   "detail": "models/kiel-lutherkirche.detail.glb",
@@ -110,6 +121,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_in_der_Schillerstra%C3%9Fe_26-27_%28Kiel_29.978%29.jpg",
       "author": "Friedrich Magnussen",
       "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Lutherkirche (Kiel)",
+      "url": "https://de.wikipedia.org/wiki/Lutherkirche_(Kiel)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/kiel-lutherkirche.glb",

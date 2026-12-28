@@ -21,6 +21,17 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Herbert Weidling",
+      "kind": "person",
+      "role": "architect of the church (1965)",
+      "url": "https://de.wikipedia.org/wiki/Herbert_Weidling"
+    },
+    {
+      "name": "Erhart Kettner",
+      "kind": "person",
+      "role": "architect of the church (1965)"
     }
   ],
   "detail": "models/kiel-universitaetskirche.detail.glb",
@@ -79,6 +90,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Neubau_Universit%C3%A4tskirche_der_Christian-Albrechts-Universit%C3%A4t_%28CAU%29_am_Westring_%28Kiel_35.235%29.jpg",
       "author": "Friedrich Magnussen",
       "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Universitätskirche (Kiel)",
+      "url": "https://de.wikipedia.org/wiki/Universit%C3%A4tskirche_(Kiel)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/kiel-universitaetskirche.glb",

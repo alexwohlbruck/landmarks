@@ -21,6 +21,11 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Rudolph Schmidt",
+      "kind": "person",
+      "role": "architect of the water tower"
     }
   ],
   "detail": "models/kiel-wasserturm-ravensberg.detail.glb",
@@ -85,6 +90,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Ravensberg_%2804%29_%2828877348426%29.jpg",
       "author": "Rüdiger Stehn",
       "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Wasserturm Ravensberg",
+      "url": "https://de.wikipedia.org/wiki/Wasserturm_Ravensberg",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "file": "models/kiel-wasserturm-ravensberg.glb",
