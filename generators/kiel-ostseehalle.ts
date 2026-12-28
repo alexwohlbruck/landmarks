@@ -41,7 +41,7 @@ const MATS: Record<string, MaterialSpec> = {
   alu: finish('kiel-ostseehalle-aluminium', 0xc2c8ce, 0.55),
   roof: finish('kiel-ostseehalle-white-roof', 0xe6e8e9, 0.7),
   grey: finish('kiel-ostseehalle-concrete-grey', 0xa6a6a2),
-  glass: { name: 'kiel-ostseehalle-unlit-glass', color: 0x5d7182, roughness: 0.35 }, // the windows' glass, but dark at night
+  glass: { name: 'glass-ostseehalle-unlit', color: 0x5d7182, roughness: 0.35 }, // the windows' glass, but dark at night
   dark: finish('kiel-ostseehalle-slate-panels', 0x54595e, 0.65),
   window: PALETTE.window,
 }

@@ -17,7 +17,7 @@
  *
  *   The substation's walls are perforated all over: left out, only the joints are drawn. Its coloured light discs change and are left out too.
  *
- * Night: the substation's badge and name are light displays in the 2021 photos (white-blue; warm here). The halls are lit from inside in the 2019 photos; nothing is floodlit. The port's badge on terminal 27 is a dark board here, blue and yellow in reality.
+ * Night: the substation's badge and name are light displays in the 2021 photos (white-blue). The halls are lit from inside in the 2019 photos; nothing is floodlit. The port's badge on terminal 27 is a dark board here, blue and yellow in reality.
  *
  * Photos (Wikimedia Commons), for proportions, colours and the signs: the list is in the placement's references.
  * State data: GeoBasis-DE/LVermGeo SH, CC BY 4.0 (DOP20, LoD2). Outline: OpenStreetMap contributors, ODbL. Ground: Mapterhorn.
@@ -145,7 +145,7 @@ const EAVE = 9.2, TOP = 9.8, FLOOR = 6.22, BAND = 6.42, SOF = 4.35, SOFF = 8.75,
 const GRID = [1.4, 2.8, 3.55, 4.95, 6.3, 7.75]
 
 function terminal(fine: boolean) {
-  const cham = new Part(), pale = new Part(), grey = new Part(), dark = new Part(), glass = new Part(), red = new Part()
+  const cham = new Part(), pale = new Part(), grey = new Part(), dark = new Part(), glass = new Part(), red = new Part(), light = new Part()
   const N = fine ? 10 : 3, slab = (p: Part, r: P2[], z0: number, z1: number, low = true, high = true) => { fence(p, r, z0, z1); if (low) cap(p, r, z0, DOWN); if (high) cap(p, r, z1, UP) }
 
   /** Raised letters; from afar only their faces. */
@@ -289,15 +289,15 @@ function terminal(fine: boolean) {
     if (fine) for (const [r, z0, n] of [[out, P, 6], [hi, WALL, 12]] as [P2[], number, number][]) for (let k = 0; k <= n; k++) { const z = z0 + k * ROW; if (z > CROWN - 0.1 || (r === out && k === 6)) continue
       for (let i = 0; i < r.length; i++) { const { at, l } = face(r[i], r[(i + 1) % r.length]); bar(dark, at, 0, l, z - 0.025, z + 0.025, -0.09, 0.08) }
       along(r, 3.1, (at, i) => { if ((i + k) % 2 && !(r === hi && k === 3)) bar(dark, at, -0.02, 0.02, z + 0.02, Math.min(z + ROW, r === out ? WALL : CROWN) - 0.02, -0.09, 0.08) }) }
-    // the port's badge and name, a light display behind the holes: panes here, so that they shine at night
-    for (const [a, b, s] of [[YARD[0], YARD[1], 5.2], [YARD[3], YARD[0], -5.6]] as [Corner, Corner, number][]) { const f = face([a[0], a[1]], [b[0], b[1]]), x = s > 0 ? s : f.l + s; petals(f.at, [x, 9.85], 1.35, -0.02, 0.16, glass, !fine); if (fine) words(glass, 'PORT OF KIEL', true, 0.17, (u, v, d) => f.at(x - 2.4 + u * 4.8, 7.65 + v * 0.5, d)) }
+    // the port's badge and name, a light display behind the holes: a light here, pale by day
+    for (const [a, b, s] of [[YARD[0], YARD[1], 5.2], [YARD[3], YARD[0], -5.6]] as [Corner, Corner, number][]) { const f = face([a[0], a[1]], [b[0], b[1]]), x = s > 0 ? s : f.l + s; petals(f.at, [x, 9.85], 1.35, -0.02, 0.16, light, !fine); if (fine) words(light, 'PORT OF KIEL', true, 0.17, (u, v, d) => f.at(x - 2.4 + u * 4.8, 7.65 + v * 0.5, d)) }
     // a light path from the block to the walkway, vents, lightning rods
     { const q: P2[] = [[82.35, 224.8], [81.4, 222.9], [87, 219.8], [88.2, 221.6]]; body(pale, [DECK - 0.02, DECK + 0.09].map((z) => q.map((e) => [...e, z] as V3)), [false, true]) }
     if (fine) for (const [x, y] of [[685, 455], [875, 297], [995, 370], [1103, 437], [475, 1030]]) pole(pale, [79.9 + (390 + x / 3 - 550) * 0.0818, 215 + (550 - 170 - y / 3) * 0.0818], 0.22, DECK - 0.02, DECK + 0.35, 10)
     const rod = (x: number, y: number, z: number, h: number) => { beam(grey, [x, y, z], [x, y, z + h], fine ? 0.045 : 0.06, fine ? 0.045 : 0.06, [false, fine]); if (fine) beam(grey, [x, y, z + h - 0.05], [x, y, z + h * 1.7], 0.018, 0.018, [false, true]) }
     { const c = plan(TOWER, 0.2, 2); for (let i = 0; i < 4; i++) rod(...c[i * 3 + 1], CROWN - 0.02, 1.35) } }
 
-  for (const p of [cham, pale, grey, dark, glass, red]) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i] - FOOT) // slanting feet end level
+  for (const p of [cham, pale, grey, dark, glass, red, light]) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] = Math.max(0, p.pos[i] - FOOT) // slanting feet end level
   return [
     { part: cham, material: finish('ostseekai-champagne', 0xb3afa6, 0.55) as MaterialSpec },
     { part: pale, material: finish('ostseekai-pale', 0xdcddda, 0.65) as MaterialSpec },
@@ -305,6 +305,7 @@ function terminal(fine: boolean) {
     { part: dark, material: finish('ostseekai-dark', 0x3d434d, 0.7) as MaterialSpec },
     { part: glass, material: { ...PALETTE.window, color: 0x486169 } as MaterialSpec },
     { part: red, material: finish('ostseekai-red', 0x7a5c52, 0.9) as MaterialSpec },
+    { part: light, material: { name: 'neon-lantern-display', color: 0xdfe6f0, roughness: 0.6 } as MaterialSpec },
   ].filter((e) => e.part.triangles)
 }
 

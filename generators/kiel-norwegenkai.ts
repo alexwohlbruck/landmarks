@@ -44,7 +44,7 @@ const G = 'window', H = 'glazing', C = 'stone', S = 'slate', M = 'steel', W = 's
 const MATS: Record<string, MaterialSpec> = {
   window: PALETTE.window,
   stone: finish('kiel-norwegenkai-pale-block', 0xcdc6b8),
-  glazing: finish('kiel-norwegenkai-hall-glazing', 0x5f7b89, 0.35),
+  glazing: finish('glass-norwegenkai-hall', 0x5f7b89, 0.35),
   slate: finish('kiel-norwegenkai-dark-stone', 0x505359),
   steel: finish('kiel-norwegenkai-light-metal', 0xb0b1ad, 0.6),
   sign: finish('neon-norwegenkai-white', 0xf1f0ea, 0.6),

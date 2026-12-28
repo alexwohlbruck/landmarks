@@ -38,7 +38,7 @@
  * Frame: x along the pitch, bearing -37.1 (322.9), anchor 10.12376 E 54.34921 N.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { FLOODLIGHT, PALETTE, finish } from './palette'
 import { type Face, type Hole, type P2, bar, box, circle, finishModel, ngon, plate, profile, pt, rect, solid, wall } from './kiel-nikolaikirche'
 import { from, rod } from './kiel-schloss'
 import { Pen, type Pt, strokes } from './lettering'
@@ -72,7 +72,7 @@ const word = (t: string, gap: number): [Pt[][], number] => { let u = 0; const r:
 const near = (paths: Pt[][], x: number, y: number) => Math.min(...paths.flatMap((q) => q.slice(1).map((b, i) => { const a = q[i], d = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((x - a[0]) * d[0] + (y - a[1]) * d[1]) / (d[0] * d[0] + d[1] * d[1] || 1))); return Math.hypot(x - a[0] - t * d[0], y - a[1] - t * d[1]) })))
 
 function build(detail: boolean) {
-  const white = new Part(), sheet = new Part(), dark = new Part(), blue = new Part(), red = new Part(), glass = new Part()
+  const white = new Part(), sheet = new Part(), dark = new Part(), blue = new Part(), red = new Part(), glass = new Part(), lens = new Part()
 
   /** Rows of a terrace from (d0,z0) back to (d1,z1), as profile points; a plain slope in the low model. */
   const rows = (d0: number, z0: number, d1: number, z1: number, n: number): P2[] => {
@@ -331,8 +331,8 @@ function build(detail: boolean) {
     if (detail) { for (const s of [-2.15, 2.15]) for (const d of [-0.7, 0.7]) rod(sheet, pt(f, s, 35.35, d), pt(f, s, 36.4, d), 0.035)
       for (const d of [-0.7, 0.7]) rod(sheet, pt(f, -2.15, 36.4, d), pt(f, 2.15, 36.4, d), 0.035) }
     for (let i = 0; i < 6; i++) { const z = 36.55 + i * 0.75; cube(sheet, f, -1.9, 1.9, z - 0.07, z + 0.07, 0, -0.2)
-      if (!detail) { cube(dark, f, -2, 2, z - 0.24, z + 0.24, 0.3, 0); cube(glass, f, -1.85, 1.85, z - 0.17, z + 0.17, 0.37, 0.25) }
-      else for (let j = 0; j < 6; j++) { const s = -1.75 + j * 0.7; cube(dark, f, s - 0.24, s + 0.24, z - 0.24, z + 0.24, 0.3, -0.045); wall(glass, f, circle(s, z, 0.2, 6), [], 0.37) } }
+      if (!detail) { cube(dark, f, -2, 2, z - 0.24, z + 0.24, 0.3, 0); cube(lens, f, -1.85, 1.85, z - 0.17, z + 0.17, 0.37, 0.25) }
+      else for (let j = 0; j < 6; j++) { const s = -1.75 + j * 0.7; cube(dark, f, s - 0.24, s + 0.24, z - 0.24, z + 0.24, 0.3, -0.045); wall(lens, f, circle(s, z, 0.2, 6), [], 0.37) } }
   }
 
   const parts = [
@@ -342,6 +342,7 @@ function build(detail: boolean) {
     { part: blue, material: finish('stadion-blue', 0x3f6cab) },
     { part: red, material: finish('stadion-red', 0xa34d42) },
     { part: glass, material: PALETTE.window },
+    { part: lens, material: FLOODLIGHT },
   ]
   for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] -= B
   finishModel('kiel-holstein-stadion', detail, parts, detail ? 40_000 : 6_500, detail ? 1_490_000 : 245_000)
