@@ -360,9 +360,9 @@ function station(P: Parts, F: TrackFrame[], fine: boolean) {
   if (fine) {
     // The rails end 1.6 m from the track: the outer seats reach 1.32.
     rail(P.red, [S(0.1, tv - 1.6, FLOOR), S(0.1, -0.8, FLOOR), S(20.4, -0.8, FLOOR)]); rail(P.red, [S(26.6, -0.8, FLOOR), S(26.7, tv - 1.6, FLOOR)]); rail(P.red, [S(0.1, tv + 1.6, FLOOR), S(0.1, 12.9, FLOOR), S(26.7, 12.9, FLOOR), S(26.7, tv + 1.6, FLOOR)])
-    // The stairs under the wing, two flights.
-    const flight = (u0: number, u1: number, v: number, z0: number, z1: number) => { const N = 9; for (let i = 0; i < N; i++) { const k = (i + 0.5) / N; slab(P.grey, S(u0 + (u1 - u0) * k, v, z0 + (z1 - z0) * k), mul(e, 0.17), mul(n, 0.9), [0, 0, 0.06], 'aAbB') } for (const w of [-0.95, 0.95]) { const a = S(u0, v + w, z0), b = S(u1, v + w, z1); slab(P.red, mul(add(a, b), 0.5), mul(sub(b, a), 0.5), mul(n, 0.05), [0, 0, 0.2], 'aA'); rail(P.red, [a, b]) } }
-    box(P.grey, 24.4, 26.2, -4.6, -0.8, FLOOR - 0.2, FLOOR); flight(24.4, 20.6, -1.9, FLOOR, 197.7); box(P.grey, 18.8, 20.6, -4.6, -0.9, 197.5, 197.7); flight(20.6, 24.4, -3.8, 197.7, G)
+    // The stairs under the wing, two flights; the lower one's foot runs on 0.3 m into the map's ground.
+    const flight = (u0: number, u1: number, v: number, z0: number, z1: number) => { const N = Math.round((z0 - z1) / 0.23); for (let i = 0; i < N; i++) { const k = (i + 0.5) / N; slab(P.grey, S(u0 + (u1 - u0) * k, v, z0 + (z1 - z0) * k), mul(e, 0.17), mul(n, 0.9), [0, 0, 0.06], 'aAbB') } for (const w of [-0.95, 0.95]) { const a = S(u0, v + w, z0), b = S(u1, v + w, z1); slab(P.red, mul(add(a, b), 0.5), mul(sub(b, a), 0.5), mul(n, 0.05), [0, 0, 0.2], 'aA'); rail(P.red, [a, b]) } }
+    box(P.grey, 24.4, 26.2, -4.6, -0.8, FLOOR - 0.2, FLOOR); flight(24.4, 20.6, -1.9, FLOOR, 197.7); box(P.grey, 18.8, 20.6, -4.6, -0.9, 197.5, 197.7); flight(20.6, 25.7, -3.8, 197.7, G - 0.7)
   }
   // ---- the concrete tunnel that takes the queue under the track.
   { const f = F[1457], a = unit([f.t[0], f.t[1], 0]), b: V3 = [-a[1], a[0], 0], c: V3 = [f.p[0], f.p[1], 0], top = f.p[2] - DEPTH - 0.1, z0 = 195.1 - DATUM - SUNK, W = 2.7, D = 2.3

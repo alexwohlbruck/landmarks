@@ -242,9 +242,9 @@ function station(P: Parts, fine: boolean) {
     if (fine) { tube(P.red, [M(x, y, 202.8), M(x, y, 201.5)], [0.04, 0.04], 3); tube(P.red, [M(x, y, 201.55), M(x, y, 201.35)], [0.08, 0.3], 7) }
     tube(P.lamp, [M(x, y, 201.36), M(x, y, 201.28)], [0.24, 0.24], 5, true)
   }
-  // The stairs OSM maps: a double flight on the north, a straight one on the south, and one leaving east under the hill.
+  // The stairs OSM maps: a double flight on the north, a straight one on the south, and one leaving east under the hill. The north one's foot runs on into the map's lower ground.
   const base = GROUND + 0.3, up = 198.92, half = (base + up) / 2
-  stairs(P, M(332.6, -108.5, base), M(335.4, -108.5, half), 1.3, fine); stairs(P, M(335.4, -110.05, half), M(332.6, -110.05, up), 1.3, fine)
+  stairs(P, M(331.5, -108.5, base - 0.55), M(335.4, -108.5, half), 1.3, fine); stairs(P, M(335.4, -110.05, half), M(332.6, -110.05, up), 1.3, fine)
   box(P.concrete, 335.4, 336.7, -110.7, -107.85, half - DATUM - 0.4, half - DATUM); box(P.concrete, 331.8, 333.4, -111.1, -109.4, DECK - 0.4, DECK)
   for (const y of [-107.95, -110.6]) box(P.concrete, 336.4, 336.6, y - 0.1, y + 0.1, FEET, half - DATUM - 0.4, 'dD')
   stairs(P, M(332.9, -129.6, base), M(332.9, -123.4, up), 1.5, fine)
