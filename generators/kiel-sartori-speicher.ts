@@ -128,7 +128,9 @@ function build(detail: boolean) {
         if (i === 3) sign(f, q ? 'SARTORI' : 'BERGER', q ? 1.5 : 1.55, q ? 9.75 : 9.6, 9.58, 0.92); if (i === 5) sign(f, q ? 'BERGER' : 'SARTORI', 1.55, q ? 9.8 : 9.7, 9.58, 0.92) }
       if (i === 4 && detail) sign(f, '&', f.L * (q ? 0.16 : 0.5) - 0.18, f.L, q ? 9.75 : 9.05, 0.5, 1)
       // the loading ramp: a concrete deck on a recessed brick wall
-      if (!(i === 4 && !q)) { const z = 1.05; f.block(D, i === 1 ? 0.3 : 0, i === 7 && q ? f.L - 0.3 : f.L, 0, z - 0.26, 1.15, 0, 'bt'); f.block(C, 0, f.L, z - 0.26, z, 1.6, 0, 'b') } }
+      if (!(i === 4 && !q)) { const z = 1.05; const a = i === 1 ? 0.3 : 0, b = i === 7 && q ? f.L - 0.3 : f.L, n = detail ? Math.ceil((b - a) / 1.3) : 1
+        // in short lengths, so the map finds the wall's foot everywhere and stands the detail model like the low one
+        for (let j = 0; j < n; j++) f.block(D, a + ((b - a) * j) / n, a + ((b - a) * (j + 1)) / n, 0, z - 0.26, 1.15, 0, 'bt' + (j ? 'l' : '') + (j < n - 1 ? 'r' : '')); f.block(C, 0, f.L, z - 0.26, z, 1.6, 0, 'b') } }
   })
 
   // ---- walls between houses: where one steps in front of the other or stands higher
