@@ -1,0 +1,15 @@
+{
+  "id": "sylt-naturgewalten",
+  "name": "Erlebniszentrum Naturgewalten",
+  "model": "sylt-naturgewalten",
+  "place": "sylt",
+  "lng": 8.438558,
+  "lat": 55.019447,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/137402381"
+  ],
+  "wikidata": "Q1355421"
+}
