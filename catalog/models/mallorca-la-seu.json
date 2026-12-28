@@ -1,0 +1,163 @@
+{
+  "id": "mallorca-la-seu",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "gothic",
+    "cathedral",
+    "church"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-la-seu.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Berenguer de Montagut",
+      "kind": "person",
+      "role": "master builder of the nave (attributed)",
+      "url": "https://ca.wikipedia.org/wiki/Berenguer_de_Montagut"
+    },
+    {
+      "name": "Guillem Sagrera",
+      "kind": "person",
+      "role": "architect of the chapter house, architect and sculptor of the Portal del Mirador",
+      "url": "https://ca.wikipedia.org/wiki/Guillem_Sagrera"
+    },
+    {
+      "name": "Miquel Verger",
+      "kind": "person",
+      "role": "builder of the Portal Major"
+    },
+    {
+      "name": "Juan Bautista Peyronnet",
+      "kind": "person",
+      "role": "architect of the west front",
+      "url": "https://es.wikipedia.org/wiki/Juan_Bautista_Peyronnet"
+    },
+    {
+      "name": "Joaquín Pavía Birmingham",
+      "kind": "person",
+      "role": "reworked the spires and gable of the west front"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kathedrale von Palma II",
+      "url": "https://commons.wikimedia.org/wiki/File:Kathedrale_von_Palma_II.jpg",
+      "author": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Kathedrale von Palma III",
+      "url": "https://commons.wikimedia.org/wiki/File:Kathedrale_von_Palma_III.jpg",
+      "author": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Kathedrale von Palma mit La Almudaina nachts",
+      "url": "https://commons.wikimedia.org/wiki/File:Kathedrale_von_Palma_mit_La_Almudaina_nachts.jpg",
+      "author": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "047 Catedral de Palma, angle sud-oest",
+      "url": "https://commons.wikimedia.org/wiki/File:047_Catedral_de_Palma,_angle_sud-oest.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "041 Campanar de la Catedral de Palma, des de la plaça de la Seu",
+      "url": "https://commons.wikimedia.org/wiki/File:041_Campanar_de_la_Catedral_de_Palma,_des_de_la_pla%C3%A7a_de_la_Seu.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Exterior of Cathedral of Palma de Mallorca",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Cathedral_of_Palma_de_Mallorca.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Catedral de Palma de Mallorca,fachada principal, oeste",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Palma_de_Mallorca,fachada_principal,_oeste.jpg",
+      "author": "Malopez 21",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Catedral de Mallorca - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Mallorca_-_panoramio.jpg",
+      "author": "dinamicline",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "060 Catedral de Palma, capella del Santíssim, des de Dalt Murada",
+      "url": "https://commons.wikimedia.org/wiki/File:060_Catedral_de_Palma,_capella_del_Sant%C3%ADssim,_des_de_Dalt_Murada.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Majorque Palma Cathedrale La Seu Chevet - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Majorque_Palma_Cathedrale_La_Seu_Chevet_-_panoramio.jpg",
+      "author": "rene boulay",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Catedral de Santa María, parte trasera (Nuria Gómez Delgado)",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Santa_Mar%C3%ADa,_parte_trasera_(Nuria_G%C3%B3mez_Delgado).jpg",
+      "author": "Half Horse Design",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Catedral de Santa María, Palma de Mallorca - Vista lateral",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Santa_Mar%C3%ADa,_Palma_de_Mallorca_-_Vista_lateral.JPG",
+      "author": "Clockman",
+      "license": "CC-BY-SA-3.0-ES"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Catedral de Mallorca (Catalan Wikipedia)",
+      "url": "https://ca.wikipedia.org/wiki/Catedral_de_Mallorca",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Guillem Sagrera (Catalan Wikipedia)",
+      "url": "https://ca.wikipedia.org/wiki/Guillem_Sagrera",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Berenguer de Montagut (Catalan Wikipedia)",
+      "url": "https://ca.wikipedia.org/wiki/Berenguer_de_Montagut",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/mallorca-la-seu.glb",
+  "source": "generators/mallorca-la-seu.ts"
+}

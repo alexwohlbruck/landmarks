@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-la-seu",
+  "name": "Catedral de Mallorca (La Seu)",
+  "model": "mallorca-la-seu",
+  "place": "palma",
+  "lng": 2.648327,
+  "lat": 39.567411,
+  "bearing": 32.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/25883629"
+  ],
+  "wikidata": "Q1298819"
+}
