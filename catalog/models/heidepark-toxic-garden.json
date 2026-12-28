@@ -71,6 +71,22 @@
       "url": "https://de.wikipedia.org/wiki/Heide_Park_Resort",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heide Park Limit.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Limit.jpg",
+      "author": "Stefan Scheer",
+      "license": "GFDL 1.2"
+    },
+    {
+      "title": "Toxic Garden (trains and seats)",
+      "url": "https://rcdb.com/987.htm",
+      "author": "Roller Coaster DataBase"
+    },
+    {
+      "title": "Toxic Garden (trains, length of a ride, 2023 repaint)",
+      "url": "https://www.heide-park-world.de/index.php?option=com_content&view=article&id=97:limit&catid=86:achterbahnen",
+      "author": "Heide Park World"
     }
   ],
   "file": "models/heidepark-toxic-garden.glb",

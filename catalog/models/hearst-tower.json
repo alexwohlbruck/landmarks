@@ -19,8 +19,106 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Joseph Urban",
+      "kind": "person",
+      "role": "architect of the base (1928)",
+      "url": "https://en.wikipedia.org/wiki/Joseph_Urban"
+    },
+    {
+      "name": "George B. Post & Sons",
+      "kind": "organization",
+      "role": "architect of the base (1928), with Joseph Urban",
+      "url": "https://en.wikipedia.org/wiki/George_B._Post"
+    },
+    {
+      "name": "Foster + Partners",
+      "kind": "organization",
+      "role": "architect of the tower (2006)",
+      "url": "https://en.wikipedia.org/wiki/Foster_%2B_Partners"
+    },
+    {
+      "name": "Norman Foster",
+      "kind": "person",
+      "role": "architect of the tower (2006)",
+      "url": "https://en.wikipedia.org/wiki/Norman_Foster"
+    },
+    {
+      "name": "Henry Kreis",
+      "kind": "person",
+      "role": "sculptor of the six groups on the pylons (1928)",
+      "url": "https://en.wikipedia.org/wiki/Henry_Kreis"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Hearst Tower (August 2024).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Tower_(August_2024).jpg",
+      "author": "Dreamword",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hearst Tower (Manhattan) May 2023.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Tower_(Manhattan)_May_2023.JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "Hearst Magazine Building (55283758148).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Magazine_Building_(55283758148).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hearst Tower (55283846959).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Tower_(55283846959).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "W 57th St Nov 2020 155.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:W_57th_St_Nov_2020_155.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "W 57th St Nov 2020 157.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:W_57th_St_Nov_2020_157.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "W 57th St Nov 2020 160.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:W_57th_St_Nov_2020_160.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hearst Tower from 56th Street.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hearst_Tower_from_56th_Street.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hearst Tower (Manhattan) (dimensions, architects, sculptor)",
+      "url": "https://en.wikipedia.org/wiki/Hearst_Tower_(Manhattan)"
+    }
+  ],
+  "detail": "models/hearst-tower.detail.glb",
+  "detailZoom": 16
 }

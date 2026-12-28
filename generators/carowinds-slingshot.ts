@@ -6,7 +6,7 @@
  * Map frame: x east, y north, z up, metres; bearing 0. The origin is the
  * middle of the launch pad, halfway between the two towers. A Funtime reverse
  * bungee (opened March 2015): two leaning lattice towers and a two-seat
- * capsule slung between their heads. Drawn at rest, the capsule on its pad.
+ * capsule slung between their heads.
  * y = 0 is the lowest map terrain under the model; the pad is G above it.
  *
  * It stands today: both towers and the pad are in the NAIP aerials of 28 April
@@ -48,11 +48,25 @@
  * cables too thin to shine.
  * Left out: the ride's sign (no open photo of it at Carowinds), fences, steps.
  *
- * Shared with carowinds-ripcord: `lattice`, `cable`, `line`. Importing writes nothing.
+ * It moves (see "Animation" in STYLE.md), in the close-up model only: a 52 s
+ * loop. Frame 0 stands on the pad, the cords slack as drawn. They draw tight,
+ * the capsule is let go, reaches 91 m, bounces, and is let down to its pad.
+ * - Known: 300 ft (91 m) and 60 mph (the park, Wikipedia); it flips head over
+ *   heels on the way down and bounces until it rests at the launch point.
+ * - Worked out: the flight, from two spring-pulled cords over the measured
+ *   heads with drag, tuned to the 91 m. That takes 42 m/s (94 mph); no spring
+ *   that lifts a capsule from the pad to 91 m keeps it to the published 60 mph.
+ * - Estimated: the spring's give, the drag, five backward flips, the let-down
+ *   (quicker than the real one), an empty capsule.
+ * A cord cannot shorten here, so each is eight rigid lengths that slide along
+ * one another as it draws in over the sheave; the fall down the tower stays.
+ *
+ * Shared with carowinds-ripcord: `lattice`, `cable`, `line`, `rope`. Importing writes nothing.
  */
-import { lerp, Part, sub, writeGlb, type NodeSpec, type V3 } from './mesh'
+import { axisAngle, cross, lerp, Part, sub, writeGlb, type ChannelSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { add, bar, box, mul, poly, prism, TAU, unit } from './carowinds-windseeker'
 import { finish } from './palette'
+import { keyTimes, smooth, turned } from './ride-motion'
 
 /** The point a fraction t along a to b. */
 export const line = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]
@@ -79,6 +93,48 @@ export function lattice(chords: (t: number) => V3[], stations: number[], pick: (
 export function cable(p: Part, a: V3, b: V3, w: number, n: number, sag: number) {
   const at = (t: number): V3 => add(line(a, b, t), [0, 0, -4 * sag * t * (1 - t)])
   for (let i = 0; i < n; i++) bar(p, at(i / n), at((i + 1) / n), w, 3)
+}
+
+/** The shortest turn that takes direction `a` to `b`. */
+const swing = (a: V3, b: V3): Quat => { const c = cross(a, b), s = Math.hypot(...c); return s < 1e-9 ? [0, 0, 0, 1] : axisAngle(mul(c, 1 / s), Math.atan2(s, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])) }
+
+/**
+ * A cable that can shorten, for an animation: the `n` straight pieces `cable`
+ * draws from `a` to `b`, each a node of its own at its upper end. Drawn in,
+ * the pieces keep their length and slide over one another, the first held at
+ * `a` and the last at `b`. `at(a, b, sag)` gives where each piece stands and
+ * how it is turned from rest; nothing shorter than one piece can be posed.
+ */
+export function rope(a0: V3, b0: V3, n: number, sag0: number) {
+  const N = n * 20
+  const curve = (a: V3, b: V3, sag: number) => {
+    const p = Array.from({ length: N + 1 }, (_, i) => add(line(a, b, i / N), [0, 0, -4 * sag * (i / N) * (1 - i / N)])), s = [0]
+    for (let i = 0; i < N; i++) s.push(s[i] + Math.hypot(...sub(p[i + 1], p[i])))
+    let i = 0
+    const on = (x: number): V3 => { while (i > 0 && s[i] > x) i--; while (i < N - 1 && s[i + 1] < x) i++; return line(p[i], p[i + 1], (x - s[i]) / (s[i + 1] - s[i])) }
+    return { p, s, on }
+  }
+  const rest = curve(a0, b0, sag0), whole = rest.s[N]
+  const starts = Array.from({ length: n }, (_, i) => rest.p[i * 20]), ends = starts.map((_, i) => rest.p[i * 20 + 20])
+  const from = starts.map((_, i) => rest.s[i * 20]), long = starts.map((_, i) => rest.s[i * 20 + 20] - rest.s[i * 20])
+  const dirs = starts.map((p, i) => unit(sub(ends[i], p)))
+  const at = (a: V3, b: V3, sag: number) => {
+    const c = curve(a, b, sag), L = c.s[N]
+    if (L < Math.max(...long)) throw new Error(`the rope is drawn in to ${L.toFixed(1)} m, shorter than one piece`)
+    return starts.map((_, i) => {
+      const x = (from[i] * (L - long[i])) / (whole - long[i]), p = c.on(x), q = c.on(x + long[i])
+      return { p, turn: swing(dirs[i], unit(sub(q, p))) }
+    })
+  }
+  return { starts, ends, at }
+}
+
+/** The channels of one node per piece of a rope, `first` being the first of them. */
+export function ropeChannels(first: number, poses: { p: V3; turn: Quat }[][]): ChannelSpec[] {
+  return poses[0].flatMap((_, i): ChannelSpec[] => [
+    { node: first + i, path: 'translation', values: poses.map((k) => k[i].p) },
+    { node: first + i, path: 'rotation', values: poses.map((k) => k[i].turn) },
+  ])
 }
 
 const G = 0.4
@@ -109,7 +165,33 @@ const M = {
 }
 type K = keyof typeof M
 
+// --------------------------------------------------------------- motion ----
+const REST = z(1.75)                              // the capsule's pivot on the pad
+const LOOP = 52, GO = 5, STEP_T = 0.004
+/** The flight from the pad: height of the pivot every STEP_T s, two springs of `K` per kg that give out at a cord of `SLACK` m, and drag. */
+const FLIGHT = (() => {
+  const K = 0.7044, SLACK = 15, DRAG = 0.1, head = z(TOP + 0.1), side = 17.77, out = [REST]
+  let h = REST, v = 0
+  for (let i = 0; i < 42 / STEP_T; i++) {
+    const L = Math.hypot(head - h, side)
+    v += (2 * K * Math.max(0, L - SLACK) * (head - h) / L - 9.81 - DRAG * v) * STEP_T
+    h += v * STEP_T
+    out.push(h)
+  }
+  return out
+})()
+/** Height of the pivot: thrown, bouncing, and let down from 32 s to 47 s. */
+const height = (t: number) => {
+  if (t <= GO || t >= 47) return REST
+  const i = (t - GO) / STEP_T, k = Math.floor(i)
+  return REST + (lerp(FLIGHT[k], FLIGHT[k + 1], i - k) - REST) * (1 - smooth((t - 32) / 15))
+}
+/** The cords' sag: slack at rest, drawn tight before the launch. */
+const slack = (t: number) => 4 * (t < 25 ? 1 - smooth((t - 3) / 1.8) : smooth((t - 47) / 3))
+const flips = (t: number) => turned({ start: GO + 2.6, up: 2, down: 14, end: 42 }, 5, t) // backward: feet up first
+
 function build(detail: boolean) {
+  const cords: [V3, V3][] = []
   const S = Object.fromEntries(Object.keys(M).map((k) => [k, new Part()])) as Record<K, Part>
   const C = Object.fromEntries(Object.keys(M).map((k) => [k, new Part()])) as Record<K, Part>
   const paint = (h: number) => (h < GREEN ? S.blue : h < YELLOW ? S.green : S.yellow)
@@ -141,9 +223,10 @@ function build(detail: boolean) {
     // From the capsule's arm up to the sheave, then down the tower's inner side.
     const arm: V3 = [-inner * 1.55, 0, z(1.75)]
     for (const s of detail ? [-0.12, 0.12] : [0]) {
-      cable(S.steel, add(sheave, [0, s, 0]), add(arm, [0, s, 0]), detail ? 0.035 : 0.075, detail ? 8 : 4, 4)
+      if (!detail) cable(S.steel, sheave, arm, 0.075, 4, 4)
       bar(S.steel, add(sheave, [0, s, 0]), add(foot[0], [inner * 0.6, s, 0.45]), detail ? 0.035 : 0.06, 3)
     }
+    if (detail) cords.push([sheave, arm])         // drawn in lengths that slide, see `write`
     // The block at the foot that turns them towards the machinery.
     const bx = foot[0][0] + inner * 0.6, by = foot[0][1]
     box(S.steel, bx - 0.3, bx + 0.3, by - 0.25, by + 0.25, 0, z(0.6), 'a')
@@ -216,7 +299,7 @@ function build(detail: boolean) {
   }
   // The stand the capsule rests on.
   box(S.steel, -0.9, 0.9, -0.6, 0.6, 0, z(0.4), 'a')
-  return { S, C }
+  return { S, C, cords }
 }
 
 const hex = (c: V3, r: number, dz: number): V3[] => Array.from({ length: 6 }, (_, i) => [c[0] + r * Math.cos((i / 6) * TAU), c[1] + r * Math.sin((i / 6) * TAU), c[2] + dz])
@@ -231,18 +314,34 @@ const towerLit = (p: V3) => {
 }
 
 async function write(detail: boolean) {
-  const { S, C } = build(detail)
+  const { S, C, cords } = build(detail)
   const list = (s: Record<K, Part>, lit = false) => (Object.keys(M) as K[]).filter((k) => s[k].triangles)
     .map((k) => ({ part: s[k], material: lit && /^(blue|green|yellow)$/.test(k) ? { ...M[k], floodlight: towerLit } : M[k] }))
   const root = list(S, true), nodes: NodeSpec[] = [{ name: 'capsule', translation: [0, 0, z(1.75)], parts: list(C) }]
+  const channels: ChannelSpec[] = [], ropes = cords.map(([a, b]) => ({ a, b, r: rope(a, b, 8, 4) }))
+  const end = (b: V3, t: number): V3 => [b[0], b[1], b[2] + height(t) - REST]
+  let times: number[] = []
+  if (detail) {
+    const { a, b, r } = ropes[0], mid = (t: number) => r.at(a, end(b, t), slack(t))[4].p
+    times = keyTimes(LOOP, 0.05, 0.08, [flips], [height, (t) => mid(t)[0], (t) => mid(t)[2]])
+    channels.push({ node: 0, path: 'translation', values: times.map((t) => [0, 0, height(t)]) }, { node: 0, path: 'rotation', values: times.map((t) => axisAngle([1, 0, 0], flips(t))) })
+    for (const [k, { a, b, r }] of ropes.entries()) {
+      channels.push(...ropeChannels(nodes.length, times.map((t) => r.at(a, end(b, t), slack(t)))))
+      r.starts.forEach((p, i) => {
+        const part = new Part()
+        for (const s of [-0.12, 0.12]) bar(part, [0, s, 0], add(sub(r.ends[i], p), [0, s, 0]), 0.035, 3)
+        nodes.push({ name: `cord-${k ? 'west' : 'east'}-${i + 1}`, translation: p, parts: [{ part, material: M.steel }] })
+      })
+    }
+  }
   const glb = writeGlb('Slingshot', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 60.2 + G,
-  }, { nodes })
-  const count = [...root, ...nodes[0].parts].reduce((s, { part }) => s + part.triangles, 0)
+  }, detail ? { nodes, animation: { name: 'launch', times, channels } } : { nodes })
+  const count = [...root, ...nodes.flatMap((n) => n.parts)].reduce((s, { part }) => s + part.triangles, 0)
   if (count > (detail ? 40_000 : 5000) || glb.length > (detail ? 1_500_000 : 250_000)) throw new Error(`Over budget: ${count} triangles, ${glb.length} bytes`)
   const out = new URL(`../models/carowinds-slingshot${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
   await Bun.write(out, glb)
-  console.log(`${out}: ${count} triangles, ${glb.length} bytes`)
+  console.log(`${out}: ${count} triangles, ${glb.length} bytes${detail ? `, ${times.length} keys, peak ${Math.max(...FLIGHT).toFixed(1)} m` : ''}`)
 }
 
 if (import.meta.main) {

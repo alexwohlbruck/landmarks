@@ -509,14 +509,14 @@ function station(P: Parts, F: TrackFrame[], fine: boolean) {
   if (fine) {
     const rail = (pts: V3[], p = P.white) => { for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], k = Math.max(1, Math.round(Math.hypot(...sub(b, a)) / 2.4)); for (const h of [0.55, 1.1]) tube(p, [add(a, [0, 0, h]), add(b, [0, 0, h])], [0.05, 0.05], 3); for (let j = 0; j <= k; j++) { const c = add(a, mul(sub(b, a), j / k)); tube(p, [c, add(c, [0, 0, 1.1])], [0.05, 0.05], 3) } } }
     rail([S(-0.6, Math.min(-0.4, track(-0.6).v - 1.45), FLOOR), S(-0.6, -6.9, FLOOR), S(14.6, -6.9, FLOOR)]); rail([S(16.8, -6.9, FLOOR), S(23.9, -6.9, FLOOR), S(23.9, -3.6, FLOOR)]); rail([S(-0.6, Math.max(2.4, track(-0.6).v + 1.45), FLOOR), S(-0.6, 7.9, FLOOR), S(L, 7.9, FLOOR)])
-    // Two flights of stairs: down from the south edge along the platform, and from its east end.
+    // Two flights of stairs: down from the south edge along the platform, and from its east end. Their feet run on 0.3 m into the map's ground.
     const stairs = (a: V3, b: V3, side: V3, w: number) => {
-      const N = 11, d = sub(b, a)
+      const d = sub(b, a), N = Math.round(-d[2] / 0.46)
       for (let i = 0; i < N; i++) { const c = add(a, mul(d, (i + 0.5) / N)); slab(P.roof, c, mul([d[0], d[1], 0], 0.42 / N), mul(side, w / 2), [0, 0, 0.09], 'aAbB') }
       for (const s of [1, -1]) { const o = mul(side, (s * w) / 2); slab(P.roof, add(add(a, mul(d, 0.5)), o), mul(d, 0.5), mul(side, 0.06), [0, 0, 0.2], 'aA'); rail([add(a, o), add(b, o)], P.roof) }
     }
-    stairs(S(15.6, -8.0, FLOOR), S(24.6, -8.0, 191.9), n, 1.9); box(P.roof, 14.6, 16.6, -9, -7, FLOOR - 0.25, FLOOR)
-    stairs(S(24, -2.2, FLOOR), S(32.6, -2.2, 191.8), n, 2)
+    stairs(S(15.6, -8.0, FLOOR), S(26.2, -8.0, 191), n, 1.9); box(P.roof, 14.6, 16.6, -9, -7, FLOOR - 0.25, FLOOR)
+    stairs(S(24, -2.2, FLOOR), S(34.1, -2.2, 190.9), n, 2)
   }
   // The photo shop's low roof beside it (The Hive at 325).
   { const q: P2[] = [[37.6, 266.6], [40.6, 263], [47, 264.2], [48, 268.4], [44, 271.6], [40, 270.6]], R = q.map(([x, y]) => M(x, y, 0)).map((c) => [c[0], c[1]] as P2)

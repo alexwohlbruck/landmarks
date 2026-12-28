@@ -6,8 +6,7 @@
  * Map frame: x east, y north, z up, metres; bearing 0. The origin is the
  * ride's axis. A Zamperla NebulaZ (Aeronautica Landing, 7 April 2023) dressed
  * as an aircraft engine: a turning column with four arms that sweep past each
- * other, eight gondolas of four seats, radial engines on the arms' hubs. Drawn
- * at rest, loading: arms at 45 degrees, four gondolas down and four up.
+ * other, eight gondolas of four seats, radial engines on the arms' hubs.
  *
  * Measured
  * - Lidar USGS_LPC_SC_Northern_D24 (9 December 2024, public domain), with the
@@ -44,13 +43,26 @@
  *
  * No bare metal: the "steel" is paint, brushed on in patches as a stage set is.
  *
- * It ships still. The column is a node on the axis, each arm a node on its hub
- * and each gondola a node on its pivot, so they can turn as the real ones do.
+ * It moves (see "Animation" in STYLE.md), in the close-up model only: a 62 s
+ * loop. Frame 0 is the loading pose: arms at 45 degrees, four gondolas down and
+ * four up. The column rises, turns once while the arms go round eight times,
+ * and comes down again.
+ * - Known: the arms' 12.5 and the tower's 1.5 turns a minute, 10.2 m to the top
+ *   of the highest gondola (Zamperla), gondolas always upright (Coasterpedia).
+ *   Neighbouring arms turn opposite ways: in "Gear Spin (Carowinds) 1" one is
+ *   upright while those beside it lie level, and any other way they would meet.
+ * - Worked out: the 1.95 m rise, which gives those 10.2 m and is what the photos
+ *   show. Without it the gondolas would strike the floor.
+ * - Estimated: which way the column turns, the ramps. At full speed ours turn at
+ *   12.3 and 1.4 a minute; the real ride runs 158 s.
+ * The column is a node on the axis, each arm a node on its hub and each gondola
+ * a node on its pivot. A plain mast stands inside the column, seen as it rises.
  */
-import { Part, axisAngle, sub, writeGlb, type MaterialSpec, type NodeSpec, type Quat, type V3 } from './mesh'
+import { Part, axisAngle, sub, writeGlb, type ChannelSpec, type MaterialSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { FLOODLIGHT, PALETTE, finish } from './palette'
 import { TAU, add, bar, box, deg, dot, lathe, mul, poly, prism, setRotations, unit } from './carowinds-windseeker'
 import { cutout } from './carowinds-fury-325'
+import { both, keyTimes, smooth, turned as wayRound, type Run } from './ride-motion'
 
 /** Height (NAVD88) of y = 0, just under the lowest map terrain here, and the ride's floor above it. */
 const DATUM = 195.85, G = 196.12 - DATUM
@@ -75,6 +87,12 @@ const M = {
   neon: FLOODLIGHT,
 }
 type K = keyof typeof M
+
+// --------------------------------------------------------------- motion ----
+const LOOP = 62, RISE = 1.95
+const ARMS: Run = { start: 8, up: 7, down: 7, end: 54 }, TOWER: Run = { start: 6, up: 6, down: 6, end: 56 }
+const rise = (t: number) => RISE * Math.min(smooth((t - 4) / 7), smooth((59 - t) / 7))
+const swept = (t: number) => wayRound(ARMS, 8, t), round = (t: number) => wayRound(TOWER, 1, t)
 type Set = Record<K, Part>
 const newSet = () => Object.fromEntries(Object.keys(M).map((k) => [k, new Part()])) as Set
 /** The low model keeps six and the lamps. */
@@ -120,9 +138,10 @@ function column(S: Set, detail: boolean) {
     /** (u across the face, z, w out from the axis) */
     const at = (u: number, z: number, w: number): V3 => [w * c - u * s, w * s + u * c, z]
     const flat = (p: Part, r: Pt[], w: number) => poly(p, r.map(([u, z]) => at(u, z, w)), n)
-    cutout(S.steel, detail ? cog(0, HUB, 0.98, 1.1, 22) : disc(0, HUB, 1.06, 10), at, 0.9)
+    const clip = (r: Pt[]): Pt[] => r.map(([u, z]) => [Math.max(-0.92, Math.min(0.92, u)), z]) // short of the next arm, which sweeps past at 0.94
+    cutout(S.steel, detail ? clip(cog(0, HUB, 0.98, 1.1, 22)) : disc(0, HUB, 1.06, 10), at, 0.9)
     if (detail) {
-      poly(S.dark, disc(0, HUB, 0.99, 22).map(([u, z]) => at(u, z, 0.84)), mul(n, -1))
+      poly(S.dark, clip(disc(0, HUB, 0.99, 22)).map(([u, z]) => at(u, z, 0.84)), mul(n, -1))
       for (let i = 0; i < 16; i++) flat(S.dark, disc(0.82 * Math.cos((i / 16) * TAU), HUB + 0.82 * Math.sin((i / 16) * TAU), 0.09, 6), 0.905)
       flat(S.dark, disc(0, HUB, 0.62, 14), 0.905)
       cutout(S.steel, cog(0, HUB, 0.46, 0.54, 14), at, 0.92)
@@ -133,7 +152,7 @@ function column(S: Set, detail: boolean) {
     if (detail) {
       for (let i = 0; i < 5; i++) flat(S.dark, [[-0.55, 1.4 + i * 0.13], [0.55, 1.4 + i * 0.13], [0.55, 1.44 + i * 0.13], [-0.55, 1.44 + i * 0.13]], 0.83)
       prism(S.steel, [at(-0.84, 1.14, 0.8), at(0.84, 1.14, 0.8), at(0.84, 1.14, 0.9), at(-0.84, 1.14, 0.9)], [at(-0.84, 1.22, 0.8), at(0.84, 1.22, 0.8), at(0.84, 1.22, 0.9), at(-0.84, 1.22, 0.9)])
-      for (const u of [-0.45, -0.3, -0.15, 0.15, 0.3, 0.45]) { bar(S.orange, at(u, 1.14, 0.86), at(u * 0.7, 0.82, 0.92), 0.045, 4); bar(S.orange, at(u * 0.7, 0.82, 0.92), at(u * 0.35, 0.68, 0.86), 0.045, 4) }
+      for (const u of [-0.45, -0.3, -0.15, 0.15, 0.3, 0.45]) { bar(S.orange, at(u, 1.14, 0.83), at(u * 0.7, 0.82, 0.86), 0.045, 4); bar(S.orange, at(u * 0.7, 0.82, 0.86), at(u * 0.35, 0.68, 0.83), 0.045, 4) } // clear of the arms' inner face at 0.94
     } else flat(S.orange, [[-0.4, 0.75], [0.4, 0.75], [0.5, 1.1], [-0.5, 1.1]], 0.82)
   }
 }
@@ -334,6 +353,7 @@ function sign(S: Set, detail: boolean) {
 async function write(detail: boolean) {
   const S = newSet(), C = newSet(), A = newSet(), B = newSet()
   lathe([[1.12, 0], [1.12, G], [1.02, 0.35 + G], [0.95, 0.62 + G], [0, 0.62 + G]], () => S.dark, detail ? 20 : 8, !detail)
+  if (detail) lathe([[0.48, 0.62 + G], [0.48, 2.75 + G]], () => S.dark, 12) // the mast the column climbs, inside it at rest
   canopy(S, detail)
   station(S, detail)
   sign(S, detail)
@@ -354,17 +374,21 @@ async function write(detail: boolean) {
     return [...out].map(([k, part]) => ({ part, material: lit(k, moving) }))
   }
   const nodes: NodeSpec[] = [{ name: 'column', translation: [0, 0, G], parts: list(C, true) }], turns = new Map<string, Quat>([['column', axisAngle([0, 0, 1], TURN)]])
+  const times = detail ? keyTimes(LOOP, 0.1, 0.02, [swept, round], [rise]) : []
+  const channels: ChannelSpec[] = [{ node: 0, path: 'translation', values: times.map((t) => [0, 0, G + rise(t)]) }, { node: 0, path: 'rotation', values: times.map((t) => axisAngle([0, 0, 1], TURN + round(t))) }]
+  const level = [1, -1].map((s) => times.map((t) => axisAngle([1, 0, 0], -s * swept(t)))) // the gondolas, turned back as far as their arm turns
   const armParts = list(A, true), carParts = list(B, true)
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2, id = nodes.length
     turns.set(`arm-${i + 1}`, axisAngle([0, 0, 1], a))
     nodes.push({ name: `arm-${i + 1}`, parent: 0, translation: [D * Math.cos(a), D * Math.sin(a), HUB], parts: armParts })
-    for (const s of [1, -1]) nodes.push({ name: `gondola-${i + 1}${s > 0 ? 'a' : 'b'}`, parent: id, translation: [0, s * E, s * E], parts: carParts })
+    channels.push({ node: id, path: 'rotation', values: times.map((t) => both(axisAngle([0, 0, 1], a), axisAngle([1, 0, 0], (i % 2 ? -1 : 1) * swept(t)))) })
+    for (const s of [1, -1]) channels.push({ node: nodes.push({ name: `gondola-${i + 1}${s > 0 ? 'a' : 'b'}`, parent: id, translation: [0, s * E, s * E], parts: carParts }) - 1, path: 'rotation', values: level[i % 2] })
   }
   const root = list(S, false)
   const glb = setRotations(writeGlb('Gear Spin', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 7.35 + G,
-  }, { nodes }), turns)
+  }, detail ? { nodes, animation: { name: 'ride', times, channels } } : { nodes }), turns)
   const all = [...root, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 14_000 : 3000)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)

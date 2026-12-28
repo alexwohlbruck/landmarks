@@ -42,14 +42,24 @@
  * Night: white bulbs run in two rows under every arm and down the pyramid's
  * corners (both are plain in the photos). No open night photo was found.
  *
- * It ships still. The head with its arms is a node on the axis, and each car a
- * node on the line between its two arm tips, about which it swings. No bare
+ * It moves (see "Animation" in STYLE.md), in the close-up model only: a 60 s
+ * loop from the loading pose and back. The head with its arms is a node on the
+ * axis and turns counter-clockwise, the way the cars face; each car is a node
+ * on the line between its two arm tips, and swings out about that line as far as
+ * its speed flings it. Known: the direction, and that the ride was sold as a 35
+ * mph one (Coasterpedia); a new one by Larson turns at 10 a minute at most.
+ * Estimated: 8.8 turns a minute, which hangs the cables at 47 degrees, as in photo
+ * 53007067540, and takes the cars round at 26 mph; the ride is cut short. The
+ * riders steer, and the cars in the photo fly at different heights, so each
+ * glides up and down by up to 5 degrees in its own time. The 28 ft of the park's
+ * page is what a skilled rider reaches; these cars stay lower. No bare
  * metal: everything is painted. Left out: fences, gates, planting, riders.
  */
-import { Part, axisAngle, sub, writeGlb, type NodeSpec, type Quat, type V3 } from './mesh'
+import { Part, axisAngle, sub, writeGlb, type ChannelSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { finish } from './palette'
 import { P, TAU, add, bar, deg, hoop, lathe, mul, poly, prism, setRotations, unit } from './carowinds-windseeker'
 import { cutout } from './carowinds-fury-325'
+import { both, flungOut, keyTimes, pace, topRate, turned, type Run } from './ride-motion'
 
 /**
  * Height (NAVD88) of y = 0 and the ride's floor above it. The map's terrain is
@@ -318,6 +328,16 @@ function sign(S: Set, detail: boolean) {
   }
 }
 
+// --------------------------------------------------------------- motion ----
+const LOOP = 60, RUN: Run = { start: 4, up: 12, down: 14, end: 58 }, TURNS = 6
+const HANG = 6.5                                // from the line between the tips to a loaded car's middle
+const spun = (t: number) => turned(RUN, TURNS, t)
+/** How far car i flies out: its circle's angle, and its riders' own gliding once it is up to speed. */
+const flown = (i: number) => (t: number) => {
+  const p = pace(RUN, t)
+  return flungOut(topRate(RUN, TURNS) * p, MID, HANG) + deg(5) * p ** 4 * Math.sin((t / [5.5, 7, 6.2][i % 3] + i * 0.37) * TAU)
+}
+
 // ---------------------------------------------------------------- output ----
 async function write(detail: boolean) {
   const S = newSet(), H = newSet()
@@ -335,23 +355,26 @@ async function write(detail: boolean) {
     }
     return [...out].map(([k, part]) => ({ part, material: M[k] }))
   }
+  const times = keyTimes(LOOP, 0.1, 0.012, [spun], Array.from({ length: N }, (_, i) => flown(i)))
+  const channels: ChannelSpec[] = [{ node: 0, path: 'rotation', values: times.map((t) => axisAngle([0, 0, 1], spun(t))) }]
   const nodes: NodeSpec[] = [{ name: 'head', translation: [0, 0, G], parts: list(H) }], rotations = new Map<string, Quat>()
   const kinds = ([['copper', 'roundel'], ['plum', 'ridge']] as [K, K][]).map(([t, d]) => { const s = newSet(); car(s, t, d, detail); return list(s) })
   for (let i = 0; i < N; i++) {
     const a = PHASE + (i + 0.5) * STEP, name = `car-${i + 1}`
     rotations.set(name, axisAngle([0, 0, 1], a))
     nodes.push({ name, parent: 0, translation: P(MID, a, TIP_Z), parts: kinds[i % 2] })
+    channels.push({ node: i + 1, path: 'rotation', values: times.map((t) => both(axisAngle([0, 0, 1], a), axisAngle([0, 1, 0], -flown(i)(t)))) })
   }
   const root = list(S)
   const glb = setRotations(writeGlb('Mountain Gliders', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: TIP_Z + 0.1 + G,
-  }, { nodes }), rotations)
+  }, { nodes, ...(detail ? { animation: { name: 'ride', times, channels } } : {}) }), rotations)
   const all = [...root, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 14_000 : 2500)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)
   const out = new URL(`../models/carowinds-mountain-gliders${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
   await Bun.write(out, glb)
-  console.log(`${out}: ${count} triangles, ${glb.length} bytes`, JSON.stringify(by))
+  console.log(`${out}: ${count} triangles, ${glb.length} bytes, ${detail ? times.length : 0} keys`, JSON.stringify(by))
 }
 
 if (import.meta.main) {

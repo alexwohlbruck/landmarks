@@ -48,12 +48,21 @@
  * the rails as a broad band on top, not lattice; the legs are square tubes;
  * the sign is a plain disc with no lettering (not a landmark sign).
  *
+ * It moves (see "Animation" in STYLE.md), one ride in 72 s from its parking
+ * place at the low point: the carriage rolls up one side and then the other,
+ * higher each time, to 56 degrees of the arc (10 m up), and back to rest, while the
+ * disc spins on it. The rolling has the period gravity gives on a 22 m arc, 9.4 to
+ * 10 s to and fro, so it passes the bottom at about 50 km/h. The disc turns at 13.9 rpm (Zamperla's
+ * page for the Mega Disk'O 24 says 14 rpm and 120 s a ride). Estimated: how
+ * near the ends it goes, the way it spins, and the shorter ride.
+ *
  * Doubts: no recent ground-level photo of the track was found; the 2024
  * orthophoto and the 2023 photo of the sign show the ride is still there and
  * unchanged in plan. The sign's height and the leg layout are estimated.
  */
-import { Part, writeGlb, type NodeSpec, type V3 } from './mesh'
+import { Part, writeGlb, type ChannelSpec, type NodeSpec, type V3 } from './mesh'
 import { finish } from './palette'
+import { about, keyTimes, smooth, topRate, turned } from './ride-motion'
 import { add, beam, mul, prism, sphere, unit } from './nyc-brooklyn-flyer'
 
 // ------------------------------------------------------------------ track ---
@@ -131,12 +140,14 @@ const sign = new Part(), gold = new Part()
 }
 
 // ------------------------------------------------------- the disc (a node) ---
-// Authored in place, parked at the low point; its pivot is the origin.
-const disc = new Part(), seat = new Part(), ball = new Part()
+// Authored in place, parked at the low point. The carriage runs along the
+// track's arc, tipping with it, so its wheels keep to the rails; the disc
+// spins on it.
+const bogie = new Part(), disc = new Part(), rim = new Part(), seat = new Part(), ball = new Part()
 const DZ = LOW + 0.35, DR = 3.7
-prism(disc, 0, 0, LOW, DZ, 1.2, 1.2, 12)                 // the bogie on the rails
+prism(bogie, 0, 0, LOW, DZ, 1.2, 1.2, 12)                // the bogie on the rails
 prism(disc, 0, 0, DZ, DZ + 0.45, DR - 0.3, DR, 24)      // the dish
-prism(gold, 0, 0, DZ + 0.45, DZ + 0.62, DR + 0.05, DR + 0.05, 24)
+prism(rim, 0, 0, DZ + 0.45, DZ + 0.62, DR + 0.05, DR + 0.05, 24)
 prism(disc, 0, 0, DZ + 0.45, DZ + 1.0, 1.5, 1.3, 12)    // the centre drum
 for (let k = 0; k < 24; k++) {
   const a = (2 * Math.PI * k) / 24, c = Math.cos(a), s = Math.sin(a)
@@ -156,14 +167,33 @@ sphere(ball, [0, 0, DZ + 1.9], 0.95, 12, 6)
 // ------------------------------------------------------------------ output ---
 const maroon = finish('electro-maroon', 0x9c3a4b)
 const red = finish('electro-red', 0xc8413d)
+const GOLD = finish('electro-gold', 0xd6ae4c)
 const parts = [
   { part: track, material: maroon },
   { part: sign, material: finish('neon-electro-spin', 0x8d58a6) },
-  { part: gold, material: finish('electro-gold', 0xd6ae4c) },
+  { part: gold, material: GOLD },
 ]
-const nodes: NodeSpec[] = [{
+// The ride: a pendulum on the arc, its swing growing and dying away.
+const LOOP = 72, PEAK = (56 * Math.PI) / 180, TURNS = 13
+const spin = { start: 5, up: 9, down: 9, end: 70 }
+const swing = (t: number) => PEAK * Math.min(smooth((t - 4) / 26), smooth((69 - t) / 24))
+const STEP = 0.05, phase = [0]
+for (let i = 0; i < LOOP / STEP; i++) phase.push(phase[i] + STEP * Math.sqrt(9.81 / R) * (1 - swing((i + 0.5) * STEP) ** 2 / 16))
+const roll = (t: number) => swing(t) * Math.sin(phase[Math.round(t / STEP)])
+const angle = (t: number) => turned(spin, TURNS, t)
+const CENTRE = LOW + R
+const along = (t: number): V3 => [0, CENTRE * Math.sin(roll(t)), CENTRE * (1 - Math.cos(roll(t)))]
+const times = keyTimes(LOOP, STEP, 0.04, [(t) => roll(t) * 5, (t) => angle(t) * 5], [(t) => along(t)[1], (t) => along(t)[2]])
+const channels: ChannelSpec[] = [
+  { node: 0, path: 'rotation', values: times.map((t) => about([1, 0, 0], roll(t))) },
+  { node: 0, path: 'translation', values: times.map(along) },
+  { node: 1, path: 'rotation', values: times.map((t) => about([0, 0, 1], angle(t))) },
+]
+const nodes: NodeSpec[] = [{ name: 'carriage', translation: [0, 0, 0], parts: [{ part: bogie, material: red }] }, {
   name: 'disc',
+  parent: 0,
   parts: [
+    { part: rim, material: GOLD },
     { part: disc, material: red },
     { part: seat, material: finish('electro-seat', 0xb8333b) },
     { part: ball, material: finish('electro-ball', 0xe07b45) },
@@ -175,9 +205,9 @@ if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
 const glb = writeGlb('Electro Spin', parts, {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor',
   bearing: 4, elevation: 0, height: 17.4, osm: 'node/8816101458',
-}, { nodes })
+}, { nodes, animation: { name: 'ride', times, channels } })
 if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
 const out = new URL('../models/nyc-electro-spin.glb', import.meta.url).pathname
 await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
+console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${times.length} keys, disc ${((topRate(spin, TURNS) * 30) / Math.PI).toFixed(1)} rpm`)
 console.log(all.map(({ part, material }) => `  ${material.name}: ${part.triangles}`).join('\n'))

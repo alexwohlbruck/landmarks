@@ -6,7 +6,7 @@
  * Map frame: x east, y north, z up, metres; bearing 0. The origin is the ride's
  * axis. A Zamperla WindstarZ (2023; its sign says WINDSTAR, the park's page Wind
  * Star): twelve arms round a turning tower, a hang glider with two seats behind
- * each, and a compass globe on top. Drawn at rest, all arms down, loading.
+ * each, and a compass globe on top. At rest, loading, all arms are down.
  *
  * Measured
  * - Lidar USGS_LPC_SC_Northern_D24 (9 December 2024, public domain; the gliders
@@ -37,15 +37,23 @@
  * No bare metal: arms and fins are silver paint, as the painted arms of the same
  * ride elsewhere show.
  *
- * It ships still. The tower's head is a node, each arm a node on its hinge and
- * each glider a node on its arm's end, so that they can turn, rise and pitch. It
- * turns counter-clockwise, the way the seats face.
+ * It moves, close up only (see "Animation" in STYLE.md). A 60 s loop: the head
+ * makes six turns counter-clockwise, the way the seats face; the arms rise from
+ * 39 degrees below level to at most 43 above it, each to its own height, as the
+ * riders steer them; and the gliders hang from their arms' ends, swung out by the
+ * turn, 24 degrees at full speed. Known: 8 turns a minute, a control bar for the
+ * riders, a 120 s ride (Zamperla's page for the WindstarZ 12; the ride is
+ * shortened). Photo 53007179858 and the video show one arm at about its top while
+ * others stay low, and the wings tipped up on the outside. Estimated: the top of
+ * the travel, the rhythm of the arms. Each ram is two nodes, a barrel that tilts
+ * on its foot and a rod that slides out of it, pinned to the arm's fins.
  */
-import { Part, axisAngle, writeGlb, type MaterialSpec, type NodeSpec, type Quat, type V3 } from './mesh'
+import { Part, axisAngle, writeGlb, type ChannelSpec, type MaterialSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { FLOODLIGHT, finish } from './palette'
 import { TAU, P, add, bar, box, deg, lathe, mul, poly, prism, setRotations } from './carowinds-windseeker'
 import { cutout } from './carowinds-fury-325'
 import { disc, spin, type Pt } from './carowinds-air-racers'
+import { about, both, keyTimes, pace, smooth, topRate, turned, type Run } from './ride-motion'
 
 /** Height (NAVD88) of y = 0, under the lowest map terrain here, and the ride's floor above it. */
 const DATUM = 196.2, G = 196.7 - DATUM
@@ -53,6 +61,8 @@ const O = [130.45, -226.32]                     // the axis in the lidar's frame
 const W = (x: number, y: number, z: number): V3 => [x - O[0], y - O[1], z + G]
 const ARMS = 12, FIRST = deg(126.2 - 120)       // the arms as parked in photo 53006845814
 const HX = 3, HZ = 4.02, EX = 5.42, EZ = 2.07   // hinge and end of an arm
+/** The ram that lifts an arm: its foot on the head and its pin between the arm's fins, [out, up] with the arm down. */
+const FOOT: Pt = [1.66, 2.68], PIN: Pt = [2.58, 4.57], BARREL = 1.12, ROD = 1.1
 
 const M = {
   blue: finish('tower-blue', 0x2f62a3),
@@ -95,10 +105,11 @@ function head(S: Set, detail: boolean) {
   for (let i = 0; i < ARMS; i++) {
     const a = (i / ARMS) * TAU, at = (r: number, h: number, w = 0): V3 => { const q = P(r, a, h); return [q[0] - w * Math.sin(a), q[1] + w * Math.cos(a), h] }
     if (!detail) { if (i % 2 === 0) bar(S.blue, at(1.3, 2.7), at(2.9, 3.9), 0.09, 3); bar(S.blue, at(1.5, 4.05), at(3, 4.02), 0.1, 3); continue }
-    for (const w of [-0.24, 0.24]) { bar(S.blue, at(1.5, 4.05, w), at(3.05, 4.02, w), 0.06, 4); bar(S.blue, at(1.35, 2.6, w), at(2.95, 3.95, w), 0.05, 3) }
-    bar(S.blue, at(3, 4.02, -0.27), at(3, 4.02, 0.27), 0.08, 6, true)
+    // the brackets stand outside the fins and paddles, which swing between them
+    for (const w of [-1, 1]) { bar(S.blue, at(1.5, 4.05, w * 0.3), at(3.05, 4.02, w * 0.43), 0.05, 4); bar(S.blue, at(1.35, 2.6, w * 0.28), at(2.95, 3.95, w * 0.43), 0.05, 3) }
+    bar(S.blue, at(3, 4.02, -0.47), at(3, 4.02, 0.47), 0.08, 6, true)
     bar(S.blue, at(1.5, 2.55), at(1.5, 3.95), 0.07, 4)
-    bar(S.navy, at(1.62, 2.85), at(2.5, 4.45), 0.055, 4)                        // the ram that lifts the arm
+    bar(S.blue, at(FOOT[0], FOOT[1], -0.1), at(FOOT[0], FOOT[1], 0.1), 0.05, 4, true)   // the ram's foot
     const b = P(1.75, a + TAU / 24, 0); spin([[4.05, 0.13], [4.5, 0.13], [4.5, 0.17], [4.62, 0.17]], () => S.blue, 8, (t, u, w) => [b[0] + u, b[1] + w, t]); poly(S.blue, disc(b[0], b[1], 0.17, 8).map(([x, y]): V3 => [x, y, 4.62]), [0, 0, 1])
   }
   const rings: Pt[] = [[0.46, 3.8]]
@@ -145,7 +156,7 @@ function arm(S: Set, detail: boolean) {
   if (detail) for (const y of [-0.17, 0.17]) for (const z of [-0.045, 0.045]) bar(S.white, add(add(add(a, mul(d, 1.35)), mul(u, z)), [0, y, 0]), add(add(add(e, mul(d, -0.25)), mul(u, z)), [0, y, 0]), 0.012, 3)
   const fin: Pt[] = detail ? [[2.32, 4.93], [2.55, 4.97], [2.85, 4.85], [3.1, 4.6], [3.26, 4.25], [3.28, 3.95], [2.98, 3.85], [2.72, 4.2], [2.5, 4.5], [2.42, 4.72]] : [[2.32, 4.95], [2.85, 4.85], [3.28, 4.2], [2.98, 3.85], [2.6, 4.35]]
   for (const s of detail ? [-1, 1] : [0]) side(S.silver, fin, s * 0.2 - (detail ? 0.03 : 0.17), s * 0.2 + (detail ? 0.03 : 0.17))
-  if (detail) { bar(S.silver, [0, -0.3, 0], [0, 0.3, 0], 0.11, 6, true); bar(S.navy, [X(2.45), -0.2, Z(4.75)], [X(2.45), 0.2, Z(4.75)], 0.05, 6) }
+  if (detail) { bar(S.silver, [0, -0.3, 0], [0, 0.3, 0], 0.11, 6, true); bar(S.navy, [X(PIN[0]), -0.2, Z(PIN[1])], [X(PIN[0]), 0.2, Z(PIN[1])], 0.04, 6) }
   // the red paddles either side
   const pad: Pt[] = detail ? [[2.86, 3.72], [2.98, 4.1], [3.2, 4.2], [3.55, 4.1], [3.84, 3.82], [3.92, 3.5], [3.8, 3.22], [3.55, 3.12], [3.2, 3.18], [2.98, 3.38]] : [[2.88, 3.8], [3.2, 4.2], [3.7, 4], [3.92, 3.5], [3.6, 3.12], [3, 3.3]]
   for (const s of [-1, 1]) side(S.red, pad, s * 0.3, s * (detail ? 0.36 : 0.42))
@@ -250,6 +261,38 @@ function sign(S: Set, detail: boolean) {
   cut(S.orange, STAR, 0.1, detail ? 0.06 : undefined)
 }
 
+// ---------------------------------------------------------------- motion ----
+const LOOP = 60, RIDE: Run = { start: 4, up: 8, down: 8, end: 57 }, UP = deg(82)
+const spun = (t: number) => turned(RIDE, 6, t)
+/** How far arm i has risen from rest: all go up together, then each floats at its rider's own pace. */
+function risen(i: number, t: number) {
+  const free = Math.sin((t / (7.5 + (i % 5) * 0.8)) * TAU + i * 2.4)
+  return UP * Math.min(smooth((t - 9 - (i % 4) * 0.5) / 10), smooth((54 - (i % 3) * 0.7 - t) / 11)) * (0.68 + 0.32 * free)
+}
+/** The glider hangs from the arm's end and swings out until its weight and the turn balance. */
+function swung(i: number, t: number) {
+  const up = risen(i, t) - Math.atan2(HZ - EZ, EX - HX), r = HX + Math.hypot(EX - HX, HZ - EZ) * Math.cos(up) + 0.33
+  return Math.atan(((topRate(RIDE, 6) * pace(RIDE, t)) ** 2 * r) / 9.81)
+}
+/** The ram with the arm up by `a`: its lean out from plumb and its length. */
+function ram(a: number): [number, number] {
+  const x = PIN[0] - HX, z = PIN[1] - HZ, u = HX + x * Math.cos(a) - z * Math.sin(a) - FOOT[0], v = HZ + z * Math.cos(a) + x * Math.sin(a) - FOOT[1]
+  return [Math.atan2(u, v), Math.hypot(u, v)]
+}
+function motion(at: (kind: 'arm' | 'glider' | 'ram' | 'rod', i: number) => number) {
+  const all = Array.from({ length: ARMS }, (_, i) => i), up: V3 = [0, 0, 1], y: V3 = [0, 1, 0]
+  const times = keyTimes(LOOP, 0.1, 0.02, [spun, ...all.map((i) => (t: number) => risen(i, t)), ...all.map((i) => (t: number) => swung(i, t))])
+  const channels: ChannelSpec[] = [{ node: 0, path: 'rotation', values: times.map((t) => about(up, FIRST + spun(t))) }]
+  for (const i of all) {
+    const out = about(up, (i / ARMS) * TAU)
+    channels.push({ node: at('arm', i), path: 'rotation', values: times.map((t) => both(out, about(y, -risen(i, t)))) })
+    channels.push({ node: at('glider', i), path: 'rotation', values: times.map((t) => about(y, risen(i, t) - swung(i, t))) })
+    channels.push({ node: at('ram', i), path: 'rotation', values: times.map((t) => both(out, about(y, ram(risen(i, t))[0]))) })
+    channels.push({ node: at('rod', i), path: 'translation', values: times.map((t): V3 => [0, 0, ram(risen(i, t))[1]]) })
+  }
+  return { name: 'ride', times, channels }
+}
+
 // ---------------------------------------------------------------- output ----
 async function write(detail: boolean) {
   const S = newSet(), H = newSet(), A = newSet()
@@ -273,10 +316,23 @@ async function write(detail: boolean) {
     nodes.push({ name: `arm-${i + 1}`, parent: 0, translation: P(HX, a, HZ), parts: arms })
     nodes.push({ name: `glider-${i + 1}`, parent: nodes.length - 1, translation: [EX - HX, 0, EZ - HZ], parts: wings[i % 4] })
   }
+  if (detail) {
+    // the rams come after the arms and gliders: barrel and rod, along z from the foot
+    const B = newSet(), D = newSet()
+    bar(B.navy, [0, 0, -0.06], [0, 0, BARREL], 0.06, 4, true); bar(D.silver, [0, 0, -ROD], [0, 0, 0], 0.032, 4, true)
+    const barrel = list(B), rod = list(D)
+    for (let i = 0; i < ARMS; i++) {
+      const a = (i / ARMS) * TAU, [lean, long] = ram(0)
+      turns.set(`ram-${i + 1}`, both(axisAngle([0, 0, 1], a), axisAngle([0, 1, 0], lean)))
+      nodes.push({ name: `ram-${i + 1}`, parent: 0, translation: P(FOOT[0], a, FOOT[1]), parts: barrel })
+      nodes.push({ name: `rod-${i + 1}`, parent: nodes.length - 1, translation: [0, 0, long], parts: rod })
+    }
+  }
+  const place = { arm: 1, glider: 2, ram: 1 + 2 * ARMS, rod: 2 + 2 * ARMS }
   const root = list(S)
   const glb = setRotations(writeGlb('Wind Star', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 8.72 + G,
-  }, { nodes }), turns)
+  }, detail ? { nodes, animation: motion((kind, i) => place[kind] + 2 * i) } : { nodes }), turns)
   const all = [...root, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 16_000 : 4000)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)

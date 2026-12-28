@@ -40,13 +40,26 @@
  * canopy; the photo shows their bulbs: two rows down every rib, along the lower
  * edge and between the boards, and up the tower. They are `neon` in warm white.
  *
- * It ships still, but the canopy is a node on the ride's axis, and each chair is
- * its own node hung from its hook. No bare metal: the scrolls are silver paint,
+ * It moves (see "Animation" in STYLE.md), in the close-up model only: a 66 s
+ * loop from the loading pose and back. The mast lifts the canopy 2.4 m (a
+ * 1989 Wave Swinger of the same 48 seats is sold as 10.9 m high at rest and
+ * 13.3 m running), the canopy turns counter-clockwise, the way the chairs face,
+ * and once it is up it leans and the mast turns slowly the other way, so that
+ * the lean, and the wave, travels round. Known: that order of things, the lift,
+ * and from photo 53007068595 the canopy still level at 1.8 m with the chains
+ * some 22 degrees out. Estimated: 7.3 turns a minute, which hangs the chains
+ * at 19 to 24 degrees (5 and 10 are published for rides of this kind), the lean (7
+ * degrees), the mast's 3.5 turns a minute, and the short ride. Each chair hangs
+ * where gravity and its own circle put it, at every moment. The mast's green
+ * lattice, seen in the photo, is inside the tower at rest.
+ *
+ * In the low model the canopy and chairs are nodes too, but still. No bare metal: the scrolls are silver paint,
  * the chains and chair frames too thin. Left out: fences, gates, riders.
  */
-import { Part, axisAngle, writeGlb, type NodeSpec, type Quat, type V3 } from './mesh'
+import { Part, axisAngle, writeGlb, type ChannelSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { finish, PALETTE } from './palette'
 import { P, TAU, add, bar, box, deg, hoop, lathe, mul, poly, prism, setRotations, unit } from './carowinds-windseeker'
+import { both, flungOut, keyTimes, pace, smooth, topRate, turned, type Run } from './ride-motion'
 
 /** Height (NAVD88) of y = 0, 0.3 m under the lowest map terrain below the model, and the floor above it. */
 const DATUM = 192.83, G = 195.45 - DATUM
@@ -169,14 +182,14 @@ function chair(S: Set, shell: K, detail: boolean, z: number) {
 }
 
 // ---------------------------------------------------------------- tower ----
-function tower(S: Set, detail: boolean) {
+function tower(S: Set, detail: boolean, mast?: Set) {
   const z = (h: number) => h + G, K8 = 8, A0 = deg(15.7), C8 = Math.cos(Math.PI / 8)
   const oct = (p: Part, prof: Pt[]) => lathe(prof.map(([r, h]) => [r, z(h)]), () => p, K8, true, A0)
   oct(S.gold, [[2.02, -G], [2.02, 2.12]])
   oct(S.silver, [[2.02, 2.12], [2.12, 2.2], [2.12, 2.42], [1.98, 2.5]])
   oct(S.gold, [[1.98, 2.5], [1.62, 3.5], [1.44, 3.5]])
   lathe([[1.44, z(3.5)], [1.44, z(4.58)], [1.25, z(4.58)]], () => S.gold, detail ? 24 : 8, !detail, A0)
-  oct(S.white, [[1.2, 4.58], [1.36, 5.25]])                           // the marble collar under the ceiling
+  if (!mast) oct(S.white, [[1.2, 4.58], [1.36, 5.25]])                // the marble collar under the ceiling; it rises with the mast
   for (let i = 0; i < K8; i++) {
     const a = A0 + ((i + 0.5) / K8) * TAU, o = P(1, a, 0), t: V3 = [-o[1], o[0], 0]
     const at = (r0: number, z0: number, r1: number, z1: number, d: number) => (u: number, v: number): V3 => {   // u in half-widths, v from z0 to z1
@@ -219,6 +232,30 @@ function tower(S: Set, detail: boolean) {
   if (detail) hoop(S.silver, 1.46, z(4.55), 0.04, 16)
 }
 
+/**
+ * What rises out of the tower with the canopy, about the axis at the floor's
+ * height: the marble collar, the latticed cylinder under it, inside the tower
+ * at rest, and the neck the canopy leans on.
+ */
+function mast(S: Set) {
+  const A0 = deg(15.7), K8 = 8, FOOT = 4.5 - LIFT, R1 = 1.17
+  const oct = (p: Part, prof: Pt[]) => lathe(prof, () => p, K8, true, A0)
+  oct(S.white, [[1.2, 4.58], [1.36, 5.25], [1.12, 5.25], [1.12, 6.1]])
+  lathe([[R1, FOOT], [R1, 4.58], [1.2, 4.58]], () => S.gold, 24, false, A0)
+  const at = (a: number, h: number, d: number) => P(R1 + d, a, h)
+  for (let i = 0; i < K8; i++) for (let j = 0; j < 2; j++) {
+    const a = A0 + ((i + 0.14 + 0.36 * j) / K8) * TAU, b = a + (0.36 / K8) * TAU, o = P(1, (a + b) / 2, 0), lo = FOOT + 0.15, hi = 4.36, n = 5, w = 0.03
+    const quad = (p: Part, a0: number, z0: number, a1: number, z1: number, d: number) => poly(p, [at(a0, z0, d), at(a1, z0, d), at(a1, z1, d), at(a0, z1, d)], o)
+    quad(S.green, a, lo, b, hi, 0.015)
+    quad(S.blue, a, hi, b, hi + 0.12, 0.02)
+    for (let k = 0; k < n; k++) {
+      const z0 = lo + ((hi - lo) * k) / n, z1 = lo + ((hi - lo) * (k + 1)) / n, [p, q] = (k + j) % 2 ? [a, b] : [b, a]
+      poly(S.white, [at(p - w, z0, 0.03), at(p + w, z0, 0.03), at(q + w, z1, 0.03), at(q - w, z1, 0.03)], o)
+    }
+  }
+  for (let i = 0; i < K8; i++) { const a = A0 + (i / K8) * TAU; bulbs(S.neon, at(a, FOOT + 0.1, 0.01), at(a, 4.5, 0.01), P(1, a, 0), 12, 0.04) }
+}
+
 // ------------------------------------------------------- queue and booth ----
 function site(S: Set, detail: boolean) {
   const at = ([x, y]: Pt, h: number): V3 => [x + 0.5 - O[0], y - 0.55 - O[1], h - DATUM]         // the lidar has the roof 0.5 m east of OSM
@@ -255,12 +292,37 @@ function site(S: Set, detail: boolean) {
   }
 }
 
+// --------------------------------------------------------------- motion ----
+const LOOP = 66, LIFT = 2.4, LEAN = deg(7), PIVOT = 5.2               // the canopy leans about a point on the axis at its ceiling
+const SPIN: Run = { start: 4, up: 10, down: 12, end: 64 }, SPINS = 6  // over the ground, counter-clockwise
+const BACK: Run = { start: 16, up: 6, down: 6, end: 56 }, BACKS = -2  // the mast, the other way
+const lift = (t: number) => LIFT * Math.min(smooth((t - 7) / 14), smooth((60 - t) / 14))
+const lean = (t: number) => LEAN * Math.min(smooth((t - 19) / 9), smooth((51 - t) / 9))
+const spun = (t: number) => turned(SPIN, SPINS, t), back = (t: number) => turned(BACK, BACKS, t)
+const rate = (t: number) => topRate(SPIN, SPINS) * pace(SPIN, t)
+const Z: V3 = [0, 0, 1], Y: V3 = [0, 1, 0]
+/** The canopy in the mast's frame: leaning one way there, and turning about its own leaning axis. */
+const canopyTurn = (t: number) => both(axisAngle(Y, lean(t)), axisAngle(Z, spun(t) - back(t)))
+const inverse = ([x, y, z, w]: Quat): Quat => [-x, -y, -z, w]
+const turn = ([x, y, z, w]: Quat, v: V3): V3 => {
+  const u: V3 = [y * v[2] - z * v[1], z * v[0] - x * v[2], x * v[1] - y * v[0]], k: V3 = [y * u[2] - z * u[1], z * u[0] - x * u[2], x * u[1] - y * u[0]]
+  return [v[0] + 2 * (w * u[0] + k[0]), v[1] + 2 * (w * u[1] + k[1]), v[2] + 2 * (w * u[2] + k[2])]
+}
+/** The same turns with no change of sign between keys, so that every player goes the short way. */
+const steady = (q: Quat[]) => q.reduce<Quat[]>((s, k) => { const l = s[s.length - 1]; s.push(l && l[0] * k[0] + l[1] * k[1] + l[2] * k[2] + l[3] * k[3] < 0 ? [-k[0], -k[1], -k[2], -k[3]] : k); return s }, [])
+/** A chair in the canopy's frame: plumb but for the angle its circle flings it to, whichever way the canopy leans. */
+function hang(t: number, a: number, r: number, z: number): Quat {
+  const q = both(axisAngle(Z, back(t)), canopyTurn(t)), hook = turn(q, P(r, a, z - PIVOT)), out = Math.atan2(hook[1], hook[0])
+  return both(inverse(q), both(axisAngle(Z, out), axisAngle(Y, -flungOut(rate(t), Math.hypot(hook[0], hook[1]), HANG - 0.2))))
+}
+
 // ---------------------------------------------------------------- output ----
 async function write(detail: boolean) {
-  const S = newSet(), C = newSet()
-  tower(S, detail)
+  const S = newSet(), C = newSet(), B = newSet()
+  tower(S, detail, detail ? B : undefined)
   site(S, detail)
   canopy(C, detail)
+  if (detail) { mast(B); for (const p of Object.values(C)) for (let i = 1; i < p.pos.length; i += 3) p.pos[i] -= PIVOT }   // the canopy about its pivot
   const list = (s: Set) => {
     if (detail) return (Object.keys(M) as K[]).filter((k) => s[k].triangles).map((k) => ({ part: s[k], material: M[k] }))
     const out = new Map<K, Part>()
@@ -271,25 +333,34 @@ async function write(detail: boolean) {
     }
     return [...out].map(([k, part]) => ({ part, material: M[k] }))
   }
-  // Node 0 is the canopy, about the axis at the floor; each chair hangs from its hook, turned to face the way it goes.
-  const nodes: NodeSpec[] = [{ name: 'canopy', translation: [0, 0, G], parts: list(C) }], rotations = new Map<string, Quat>()
+  // The canopy, about the axis at the floor (close up, on its mast and about its pivot); each chair hangs from its hook, turned to face the way it goes.
+  const nodes: NodeSpec[] = detail ? [{ name: 'mast', translation: [0, 0, G], parts: list(B) }, { name: 'canopy', parent: 0, translation: [0, 0, PIVOT], parts: list(C) }] : [{ name: 'canopy', translation: [0, 0, G], parts: list(C) }]
+  const carrier = nodes.length - 1, drop = detail ? PIVOT : 0
+  const times = keyTimes(LOOP, 0.1, 0.012, [spun, back, (t) => spun(t) - back(t)], [lift, (t) => flungOut(rate(t), 5, HANG), (t) => 1.6 * lean(t) * Math.cos(spun(t) - back(t)), (t) => 1.6 * lean(t) * Math.sin(spun(t) - back(t))])
+  const channels: ChannelSpec[] = [
+    { node: 0, path: 'translation', values: times.map((t): V3 => [0, 0, G + lift(t)]) },
+    { node: 0, path: 'rotation', values: steady(times.map((t) => axisAngle(Z, back(t)))) },
+    { node: 1, path: 'rotation', values: steady(times.map(canopyTurn)) },
+  ]
+  const rotations = new Map<string, Quat>()
   const cz = (r: number) => 5.2 + (0.55 * (r - 1.3)) / (RIM - 1.3) - 0.1
   const shells: K[] = ['coral', 'green'], kinds = HOOKS.map(([, r]) => shells.map((k) => { const s = newSet(); chair(s, k, detail, cz(r)); return list(s) }))
   for (let i = 0; i < N; i++) HOOKS.forEach(([f, r], j) => {
     const a = (i + f) * STEP, name = `chair-${i * 3 + j}`
     rotations.set(name, axisAngle([0, 0, 1], a))
-    nodes.push({ name, parent: 0, translation: P(r, a, cz(r)), parts: kinds[j][(i + j) % 2] })
+    nodes.push({ name, parent: carrier, translation: P(r, a, cz(r) - drop), parts: kinds[j][(i + j) % 2] })
+    if (detail) channels.push({ node: nodes.length - 1, path: 'rotation', values: steady(times.map((t) => hang(t, a, r, cz(r)))) })
   })
   const root = list(S)
   const glb = setRotations(writeGlb('Zephyr', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 9.76 + G,
-  }, { nodes }), rotations)
+  }, { nodes, ...(detail ? { animation: { name: 'ride', times, channels } } : {}) }), rotations)
   const all = [...root, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 14_000 : 2500)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)
   const out = new URL(`../models/carowinds-zephyr${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
   await Bun.write(out, glb)
-  console.log(`${out}: ${count} triangles, ${glb.length} bytes`, JSON.stringify(by))
+  console.log(`${out}: ${count} triangles, ${glb.length} bytes, ${detail ? times.length : 0} keys`, JSON.stringify(by))
 }
 
 if (import.meta.main) {

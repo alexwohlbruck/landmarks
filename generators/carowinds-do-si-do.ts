@@ -44,14 +44,25 @@
  * icy blue that suits both. Every car has four red tail lamps and two
  * headlights, lit. The sign is not lit in any photo.
  *
- * It ships still, but the arms are one node on the axis, each star a node on
- * its hub, and each car a node hung between two points. No bare metal: the
+ * It moves (see "Animation" in STYLE.md), in the close-up model only: a 64 s
+ * loop from the loading pose and back. The column turns clockwise and the three
+ * stars counter-clockwise, the way the cars face; once they turn, a ram lifts
+ * the outer leg of every arm about its elbow by 40 degrees, until it lies level,
+ * and the star leans with it. All that is published (Wikipedia, "Troika") and
+ * plain in the stills of I6DvBazmlAQ. The ram is a cylinder and a rod that
+ * slides in it. Estimated: 7.6 turns a minute for the column, 16 for the stars on
+ * their arms, and how far the cars rock between their points, at most 6
+ * degrees ("slightly"), toward where gravity and the ride pull them.
+ *
+ * In the low model the arms are one node on the axis, each star a node on its
+ * hub, and each car a node hung between two points, all still. No bare metal: the
  * cars' grab rails shine but are too thin. Left out: fences, gates, the park's
  * lamps, planting, riders.
  */
-import { Part, axisAngle, writeGlb, type NodeSpec, type Quat, type V3 } from './mesh'
+import { Part, axisAngle, writeGlb, type ChannelSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { finish, PALETTE } from './palette'
 import { P, TAU, add, bar, deg, lathe, mul, poly, prism, setRotations, unit } from './carowinds-windseeker'
+import { both, keyTimes, pace, smooth, topRate, turned, type Run } from './ride-motion'
 
 const O = [-13.73, -57.2]                       // the axis in the lidar's park frame; OSM is 0.55 m north of it
 const G = 0.5                                   // the pad above y = 0; the map sinks y = 0 by 0.3 m, so the pad lies at its ground
@@ -61,6 +72,8 @@ const TIPS = 7, STEP = TAU / TIPS
 const PHASE = [10.3, 3, -2.8].map(deg)          // each star's first point, counter-clockwise from east
 const TIP_R = 3.4, IN_R = 1.75, STAR_Z = 1.25
 const TOP = 5
+/** The elbow each outer leg lifts about, and the ram's two pins, as [radius, height] over the pad. */
+const ELBOW: [number, number] = [2.93, 4.72], RAM_LO: [number, number] = [1.95, 2.95], RAM_HI: [number, number] = [3.72, 3.95]
 
 const M = {
   red: finish('ride-red', 0xb0262b),            // arms, stars, hulls
@@ -87,8 +100,9 @@ const mix = (a: V3, b: V3, t: number): V3 => add(mul(a, 1 - t), mul(b, t))
 
 // ----------------------------------------------------------------- arms ----
 /** Pillar cap, three cranked arms with rams and hubs; authored about the axis at the pad's height. */
-function arms(S: Set, detail: boolean) {
-  for (const a of ARMS) {
+function arms(S: Set, detail: boolean, split?: { leg: Set[]; body: Set[]; rod: Set[] }) {
+  for (const [i, a] of ARMS.entries()) {
+    const L = split?.leg[i] ?? S                  // what lifts about the elbow
     const c = Math.cos(a), s = Math.sin(a)
     const at = ([t, h]: Pt, w: number): V3 => [t * c - w * s, t * s + w * c, h]
     const plate = (p: Part, ring: Pt[], w: number, skip = '') => prism(p, ring.map((q) => at(q, -w)), ring.map((q) => at(q, w)), skip)
@@ -96,26 +110,26 @@ function arms(S: Set, detail: boolean) {
     const inner: Pt[] = [[0.35, 2.15], [2.66, 4.86], [2.92, TOP], [3.2, 4.5], [1.35, 2.15]]
     const outer: Pt[] = [[2.8, 4.97], [3.02, 4.95], [5.45, 2.95], [5.45, 2.45], [5.2, 2.45], [2.72, 4.42]]
     plate(S.red, inner, 0.47)
-    plate(S.red, outer, 0.4)
+    plate(L.red, outer, 0.4)
     // light strips along both edges of both faces
-    const strip = (p: Pt, q: Pt, w: number) => {
+    const strip = (p: Pt, q: Pt, w: number, S0 = S) => {
       const d = unit([q[0] - p[0], q[1] - p[1], 0]), n: Pt = [-d[1] * 0.055, d[0] * 0.055]
       for (const e of [1, -1]) {
         const o: V3 = [-s * e, c * e, 0], quad = (k: number, out: number): V3[] => [at([p[0] + n[0] * k, p[1] + n[1] * k], e * (w + out)), at([q[0] + n[0] * k, q[1] + n[1] * k], e * (w + out)), at([q[0] - n[0] * k, q[1] - n[1] * k], e * (w + out)), at([p[0] - n[0] * k, p[1] - n[1] * k], e * (w + out))]
-        if (detail) { poly(S.white, quad(1.25, 0.012), o); poly(S.neon, quad(0.6, 0.03), o) } else poly(S.neon, quad(1.3, 0.02), o)
+        if (detail) { poly(S0.white, quad(1.25, 0.012), o); poly(S0.neon, quad(0.6, 0.03), o) } else poly(S0.neon, quad(1.3, 0.02), o)
       }
     }
     strip([0.78, 2.52], [2.68, 4.75], 0.47)
-    strip([3.14, 4.72], [5.3, 2.95], 0.4)
-    if (detail) { strip([1.45, 2.42], [3.05, 4.4], 0.47); strip([2.95, 4.35], [5.12, 2.6], 0.4) }
+    strip([3.14, 4.72], [5.3, 2.95], 0.4, L)
+    if (detail) { strip([1.45, 2.42], [3.05, 4.4], 0.47); strip([2.95, 4.35], [5.12, 2.6], 0.4, L) }
     if (detail) {
       // pivot, ram and its lugs
       bar(S.red, at([2.93, 4.72], -0.52), at([2.93, 4.72], 0.52), 0.13, 4, true)
-      const lo: Pt = [1.95, 2.95], hi: Pt = [3.72, 3.95], m: Pt = [lo[0] + (hi[0] - lo[0]) * 0.68, lo[1] + (hi[1] - lo[1]) * 0.68]
-      bar(S.red, at(lo, 0), at(m, 0), 0.11, 4, true)
-      bar(S.white, at(m, 0), at(hi, 0), 0.055, 4)
+      const lo = RAM_LO, hi = RAM_HI, to = (f: number): Pt => [lo[0] + (hi[0] - lo[0]) * f, lo[1] + (hi[1] - lo[1]) * f]
+      bar((split?.body[i] ?? S).red, at(lo, 0), at(to(0.68), 0), 0.11, 4, true)
+      bar((split?.rod[i] ?? S).white, at(to(split ? 0.02 : 0.68), 0), at(hi, 0), 0.055, 4)        // most of it inside the cylinder
       plate(S.red, [[1.6, 2.75], [2.05, 2.85], [2.1, 3.15], [1.85, 3.25]], 0.14)
-      plate(S.red, [[3.55, 4.0], [3.72, 3.82], [3.95, 3.8]], 0.14)
+      plate(L.red, [[3.55, 4.0], [3.72, 3.82], [3.95, 3.8]], 0.14)
     }
     // the hub: head, slewing ring, drum, and the motor on top
     const hub = at([HUB, 0], 0), ring = (p: Part, prof: Pt[], k: number) => {
@@ -124,9 +138,9 @@ function arms(S: Set, detail: boolean) {
       p.uv.push(...q.uv)
     }
     if (detail) {
-      ring(S.red, [[0, 2.42], [0.47, 2.42], [0.47, 2.56], [0.41, 2.6], [0.41, 2.9], [0.25, 2.92], [0.25, 3.08], [0.3, 3.08], [0.3, 3.16], [0.19, 3.18], [0.19, 3.52], [0.15, 3.6], [0, 3.6]], 14)
-      plate(S.red, [[5.35, 2.95], [5.75, 2.95], [5.75, 2.45], [5.35, 2.45]], 0.4)
-    } else ring(S.red, [[0.45, 2.42], [0.45, 2.9], [0.23, 2.9], [0.2, 3.6], [0, 3.6]], 7)
+      ring(L.red, [[0, 2.42], [0.47, 2.42], [0.47, 2.56], [0.41, 2.6], [0.41, 2.9], [0.25, 2.92], [0.25, 3.08], [0.3, 3.08], [0.3, 3.16], [0.19, 3.18], [0.19, 3.52], [0.15, 3.6], [0, 3.6]], 14)
+      plate(L.red, [[5.35, 2.95], [5.75, 2.95], [5.75, 2.45], [5.35, 2.45]], 0.4)
+    } else ring(L.red, [[0.45, 2.42], [0.45, 2.9], [0.23, 2.9], [0.2, 3.6], [0, 3.6]], 7)
   }
   // the slewing collar the arms stand on
   lathe(detail ? [[0.86, 1.86], [1, 1.9], [1, 2.02], [0.9, 2.05], [0.9, 2.2], [0, 2.32]] : [[0.95, 1.86], [0.95, 2.2], [0, 2.3]], () => S.red, detail ? 20 : 8)
@@ -380,13 +394,38 @@ function site(S: Set, detail: boolean) {
   prism(S.white, an.map((p) => add(p, [0, 0, -0.08])), an)
 }
 
+// --------------------------------------------------------------- motion ----
+const LOOP = 64, RISE = deg(40), ROCK = deg(6)
+const COLUMN: Run = { start: 4, up: 9, down: 10, end: 61 }, COLUMNS = -6        // clockwise
+const STARS: Run = { start: 6, up: 8, down: 9, end: 60 }, STAR_TURNS = 12       // on their arms, counter-clockwise
+const column = (t: number) => turned(COLUMN, COLUMNS, t), starred = (t: number) => turned(STARS, STAR_TURNS, t)
+const rise = (t: number) => RISE * Math.min(smooth((t - 12.5) / 7), smooth((56.5 - t) / 7))   // timed so that no car passes a roof or the oval sign at their height
+/** The ram at a lift of `up`: its angle from where it rests, and how far its rod is out. */
+function ram(up: number) {
+  const c = Math.cos(up), s = Math.sin(up), x = RAM_HI[0] - ELBOW[0], y = RAM_HI[1] - ELBOW[1]
+  const at = (u: number, v: number): Pt => [ELBOW[0] + u - RAM_LO[0], ELBOW[1] + v - RAM_LO[1]], a = at(x, y), b = at(x * c - y * s, x * s + y * c)
+  return { turn: Math.atan2(b[1], b[0]) - Math.atan2(a[1], a[0]), out: Math.hypot(...b) - Math.hypot(...a) }
+}
+/**
+ * How far a car, at angle `a` on its star, rocks out about the line it hangs
+ * from: toward plumb in what the riders feel (gravity, the column's turn, the
+ * star's), held to ROCK by its yoke.
+ */
+const rock = (arm: number, a: number) => (t: number) => {
+  const up = rise(t), b = a + PHASE[arm] - ARMS[arm] + starred(t), w = topRate(COLUMN, COLUMNS) * pace(COLUMN, t), v = topRate(STARS, STAR_TURNS) * pace(STARS, t)
+  const r = ELBOW[0] + (HUB - ELBOW[0]) * Math.cos(up) + (ELBOW[1] - STAR_Z) * Math.sin(up) + CHORD * Math.cos(b) * Math.cos(up)
+  const flat = w * w * r, x = flat * Math.cos(up) - 9.81 * Math.sin(up), down = flat * Math.sin(up) + 9.81 * Math.cos(up)     // in the star's own plane, and square to it
+  return ROCK * Math.tanh(Math.atan2(x * Math.cos(b) + v * v * CHORD, down) / ROCK / 2)
+}
+
 // ---------------------------------------------------------------- output ----
 async function write(detail: boolean) {
   const S = newSet(), A = newSet(), T = newSet(), C = newSet()
   pillar(S, detail)
   signs(S, detail)
   site(S, detail)
-  arms(A, detail)
+  const three = () => ARMS.map(newSet), split = detail ? { leg: three(), body: three(), rod: three() } : undefined
+  arms(A, detail, split)
   star(T, detail)
   car(C, detail)
   const list = (s: Set) => {
@@ -402,24 +441,40 @@ async function write(detail: boolean) {
   // Node 0 is the three arms, on the axis at the pad; the stars turn on their ends, and the cars hang from the stars.
   const nodes: NodeSpec[] = [{ name: 'arms', translation: [0, 0, G], parts: list(A) }], rotations = new Map<string, Quat>()
   const starParts = list(T), carParts = list(C)
+  const times = keyTimes(LOOP, 0.1, 0.012, [column, starred], [rise, rock(0, 0.5 * STEP), rock(1, 2.5 * STEP), rock(2, 4.5 * STEP)])
+  const channels: ChannelSpec[] = [{ node: 0, path: 'rotation', values: times.map((t) => axisAngle([0, 0, 1], column(t))) }]
+  /** A part of an arm, moved to stand about its own pivot. */
+  const about = (s: Set, c: V3) => { for (const p of Object.values(s)) for (let i = 0; i < p.pos.length; i += 3) { p.pos[i] -= c[0]; p.pos[i + 1] -= c[2]; p.pos[i + 2] += c[1] } return list(s) }
   ARMS.forEach((a, i) => {
+    if (split) {   // close up: the lifting leg, which carries the star, and the two halves of its ram
+      const axis: V3 = [Math.sin(a), -Math.cos(a), 0], elbow = P(ELBOW[0], a, ELBOW[1]), lo = P(RAM_LO[0], a, RAM_LO[1]), hi = P(RAM_HI[0], a, RAM_HI[1]), way = unit([hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]]), n = nodes.length
+      nodes.push({ name: `leg-${i}`, parent: 0, translation: elbow, parts: about(split.leg[i], elbow) })
+      nodes.push({ name: `ram-${i}`, parent: 0, translation: lo, parts: about(split.body[i], lo) })
+      nodes.push({ name: `rod-${i}`, parent: n + 1, translation: [0, 0, 0], parts: about(split.rod[i], lo) })
+      channels.push({ node: n, path: 'rotation', values: times.map((t) => axisAngle(axis, rise(t))) })
+      channels.push({ node: n + 1, path: 'rotation', values: times.map((t) => axisAngle(axis, ram(rise(t)).turn)) })
+      channels.push({ node: n + 2, path: 'translation', values: times.map((t) => mul(way, ram(rise(t)).out)) })
+    }
     const parent = nodes.length
     rotations.set(`star-${i}`, axisAngle([0, 0, 1], PHASE[i]))
-    nodes.push({ name: `star-${i}`, parent: 0, translation: P(HUB, a, 0), parts: starParts })
+    nodes.push({ name: `star-${i}`, parent: split ? parent - 3 : 0, translation: split ? P(HUB - ELBOW[0], a, -ELBOW[1]) : P(HUB, a, 0), parts: starParts })
+    channels.push({ node: parent, path: 'rotation', values: times.map((t) => axisAngle([0, 0, 1], PHASE[i] + starred(t))) })
     for (let j = 0; j < TIPS; j++) {
       const b = (j + 0.5) * STEP, name = `car-${i}-${j}`
       rotations.set(name, axisAngle([0, 0, 1], b))
+      const out = rock(i, b)
+      channels.push({ node: nodes.length, path: 'rotation', values: times.map((t) => both(axisAngle([0, 0, 1], b), axisAngle([0, 1, 0], -out(t)))) })
       nodes.push({ name, parent, translation: P(CHORD, b, STAR_Z), parts: carParts })
     }
   })
   const root = list(S)
   const glb = setRotations(writeGlb('Do-Si-Do', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: TOP + G,
-  }, { nodes }), rotations)
+  }, { nodes, ...(detail ? { animation: { name: 'ride', times, channels } } : {}) }), rotations)
   const all = [...root, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   const out = new URL(`../models/carowinds-do-si-do${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
-  console.log(`${out}: ${count} triangles, ${glb.length} bytes`, JSON.stringify(by))
+  console.log(`${out}: ${count} triangles, ${glb.length} bytes, ${detail ? times.length : 0} keys`, JSON.stringify(by))
   if (count > (detail ? 14_000 : 2500)) throw new Error('Over budget')
   await Bun.write(out, glb)
 }

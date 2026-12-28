@@ -21,6 +21,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Grimshaw Architects",
+      "kind": "organization",
+      "role": "architects of the building (2022)",
+      "url": "https://en.wikipedia.org/wiki/Grimshaw_Architects"
     }
   ],
   "references": [
@@ -47,8 +59,27 @@
       "url": "https://commons.wikimedia.org/wiki/File:Newark_Airport_Terminal_A_2023.jpg",
       "author": "Antony-22",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, NJ_NE6County_B23 (2023)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "author": "U.S. Department of Agriculture",
+      "license": "Public domain"
+    },
+    {
+      "title": "Newark Liberty International Airport Terminal A",
+      "url": "https://grimshaw.global/projects/aviation/newark-liberty-international-terminal-a/",
+      "author": "Grimshaw"
     }
   ],
   "file": "models/nyc-ewr-terminal-a.glb",
+  "detail": "models/nyc-ewr-terminal-a.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-ewr-terminal-a.ts"
 }

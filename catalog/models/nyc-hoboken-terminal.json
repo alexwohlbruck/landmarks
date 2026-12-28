@@ -19,8 +19,106 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Kenneth MacKenzie Murchison",
+      "kind": "person",
+      "role": "architect of the terminal building and its clock tower (1907)",
+      "url": "https://en.wikipedia.org/wiki/Kenneth_MacKenzie_Murchison"
+    },
+    {
+      "name": "Lincoln Bush",
+      "kind": "person",
+      "role": "engineer and designer of the train shed (1907)",
+      "url": "https://en.wikipedia.org/wiki/Lincoln_Bush"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Erie Lackawanna Terminal, Hoboken, New Jersey, 20231001 1152 1068.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Erie_Lackawanna_Terminal,_Hoboken,_New_Jersey,_20231001_1152_1068.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Railroad terminal at dawn",
+      "url": "https://www.flickr.com/photos/14730981@N08/49570303637/",
+      "author": "James Petts",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "20210519 53 Hoboken Ferryboat terminal",
+      "url": "https://www.flickr.com/photos/davidwilson1949/51386114034/",
+      "author": "David Wilson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hoboken New Jersey 100_0835.JPG",
+      "url": "https://www.flickr.com/photos/24415055@N00/5732570140/",
+      "author": "Charles Smith",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hoboken Terminal sign 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoboken_Terminal_sign_2017.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hoboken Jun 2026 34.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoboken_Jun_2026_34.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "PXL_20231205_234219439.LONG_EXPOSURE-01.COVER~2",
+      "url": "https://www.flickr.com/photos/mulad/53377701227/",
+      "author": "Michael Hicks",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "P1060944",
+      "url": "https://www.flickr.com/photos/dreamyshade/5232823809/",
+      "author": "Britta Gustafson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "2007 Hoboken Terminal Ferry Building Facade.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2007_Hoboken_Terminal_Ferry_Building_Facade.jpg",
+      "author": "ThirstyNollij",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Erie Lackawanna Train Station & Ferry Terminal in Hoboken",
+      "url": "https://www.flickr.com/photos/hobokencondos/3815285362/",
+      "author": "Walter Burns",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Erie Lackawanna Terminal Clock Tower in Hoboken, NJ #2",
+      "url": "https://www.flickr.com/photos/gargudojr/7848000306/",
+      "author": "Gabriel Argudo Jr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hoboken's Erie-Lackawanna terminal",
+      "url": "https://www.flickr.com/photos/klg19/44769968514/",
+      "author": "Karen Green",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hoboken Terminal (architect and engineer)",
+      "url": "https://en.wikipedia.org/wiki/Hoboken_Terminal"
+    }
+  ],
+  "detail": "models/nyc-hoboken-terminal.detail.glb",
+  "detailZoom": 16
 }
