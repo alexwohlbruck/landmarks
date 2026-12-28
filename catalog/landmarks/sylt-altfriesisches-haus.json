@@ -1,0 +1,15 @@
+{
+  "id": "sylt-altfriesisches-haus",
+  "name": "Altfriesisches Haus",
+  "model": "sylt-altfriesisches-haus",
+  "place": "sylt",
+  "lng": 8.3727002,
+  "lat": 54.8956325,
+  "bearing": 346.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/120231013"
+  ],
+  "wikidata": "Q20170637"
+}
