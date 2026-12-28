@@ -1,0 +1,178 @@
+{
+  "id": "mallorca-sant-francesc",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "gothic",
+    "baroque",
+    "church",
+    "basilica",
+    "monastery"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-sant-francesc.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Francesc Herrera",
+      "kind": "person",
+      "role": "sculptor and architect of the upper part of the west portal",
+      "url": "https://ca.wikipedia.org/wiki/Francesc_Herrera"
+    },
+    {
+      "name": "Jaume Blanquer Florit",
+      "kind": "person",
+      "role": "sculptor who began the west portal"
+    },
+    {
+      "name": "Pere Comas",
+      "kind": "person",
+      "role": "stained glass of the rose window"
+    }
+  ],
+  "references": [
+    {
+      "title": "139 Església de Sant Francesc (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:139_Esgl%C3%A9sia_de_Sant_Francesc_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "154 Plaça de Sant Francesc, amb l'església i el col·legi, antic convent (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:154_Pla%C3%A7a_de_Sant_Francesc%2C_amb_l'esgl%C3%A9sia_i_el_col%C2%B7legi%2C_antic_convent_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "155 Església de Sant Francesc (Palma), rosassa i timpà",
+      "url": "https://commons.wikimedia.org/wiki/File:155_Esgl%C3%A9sia_de_Sant_Francesc_%28Palma%29%2C_rosassa_i_timp%C3%A0.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "128 Església de Sant Francesc (Palma), absis",
+      "url": "https://commons.wikimedia.org/wiki/File:128_Esgl%C3%A9sia_de_Sant_Francesc_%28Palma%29%2C_absis.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "159 Església de Sant Francesc (Palma), absis",
+      "url": "https://commons.wikimedia.org/wiki/File:159_Esgl%C3%A9sia_de_Sant_Francesc_%28Palma%29%2C_absis.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "121 Campanar de Sant Francesc, des del carrer de la Campana (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:121_Campanar_de_Sant_Francesc%2C_des_del_carrer_de_la_Campana_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Real Convento de San Francisco (Palma de Mallorca). Portada",
+      "url": "https://commons.wikimedia.org/wiki/File:Real_Convento_de_San_Francisco_%28Palma_de_Mallorca%29._Portada.jpg",
+      "author": "José Luis Filpo Cabana",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Sant Francesc desde les Avingudes",
+      "url": "https://commons.wikimedia.org/wiki/File:Sant_Francesc_desde_les_Avingudes.jpg",
+      "author": "Chixoy",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Vista del campanario desde el claustro",
+      "url": "https://commons.wikimedia.org/wiki/File:Vista_del_campanario_desde_el_claustro.jpg",
+      "author": "Helna Biestro",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Franziskanerkloster Palma 2019-10-30 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Franziskanerkloster_Palma_2019-10-30_4.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Franziskanerkloster Palma 2 2019-10-30",
+      "url": "https://commons.wikimedia.org/wiki/File:Franziskanerkloster_Palma_2_2019-10-30.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma Sant Francesc Cloister's",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma_Sant_Francesc_Cloister's.jpg",
+      "author": "Claudiakinloch",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Majorque Palma Sant Francesco Cloitre - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Majorque_Palma_Sant_Francesco_Cloitre_-_panoramio_%281%29.jpg",
+      "author": "rene boulay",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Majorque Palma Sant Francesco Cloitre - panoramio (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Majorque_Palma_Sant_Francesco_Cloitre_-_panoramio_%284%29.jpg",
+      "author": "rene boulay",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "SantBonaventura-campanar",
+      "url": "https://commons.wikimedia.org/wiki/File:SantBonaventura-campanar.jpg",
+      "author": "Joan Gené",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neu2012 (15)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neu2012_%2815%29.jpg",
+      "author": "Joan Gené",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Mallorca (22021177124)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mallorca_%2822021177124%29.jpg",
+      "author": "Sergei Gussev",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Cadastre, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Francesc Herrera (Viquipèdia)",
+      "url": "https://ca.wikipedia.org/wiki/Francesc_Herrera"
+    },
+    {
+      "title": "Convent de Sant Francesc, Palma (Viquipèdia)",
+      "url": "https://ca.wikipedia.org/wiki/Convent_de_Sant_Francesc_(Palma)"
+    }
+  ],
+  "file": "models/mallorca-sant-francesc.glb",
+  "source": "generators/mallorca-sant-francesc.ts"
+}
