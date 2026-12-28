@@ -1,157 +1,323 @@
 /**
- * JFK Airport Terminal 4, Queens — procedural, CC0-1.0, no textures.
+ * JFK Airport Terminal 4, Queens: low and detail models. Procedural, CC0-1.0, no textures.
  * bun generators/nyc-jfk-terminal-4.ts
  *
- * Map frame: x = model east, y = model north, z up, metres. Placed at
- * bearing −29.2°, the grid of the central terminal area (the headhouse's
- * walls run along it; model north is the landside, model south the airside
- * and its two concourses). Anchor: area centroid of the OSM outline
- * way/284907688, which takes in the headhouse, both concourses, the parking
- * garage to the north and the walkway to it, so all of it is drawn: the
- * headhouse in detail, the rest as plain massing.
+ * Map frame: x = model east, y = model north, z up, metres over the apron. Placed at
+ * bearing −29.2°, the grid of the central terminal area; model north is the landside.
+ * Anchor kept from the first model: the centroid of OSM way/284907688.
  *
- * Identifying features (photos): the long glass headhouse under a pale metal
- * roof of two shallow vaults, a low one along the airside and a tall one
- * over the check-in hall that sweeps down to the landside front, its edge
- * arching between ribs; the deep departures canopy along the front; plain,
- * low concourses and piers.
+ * Reworked December 2026 from the 2025 model: the signs, the hall's roof and glass, and the plan.
  *
- * Evidence
- * - OSM way/284907688 (Terminal 4, tagged 29.7 m; 461 nodes), in this frame.
- * - Lidar: USGS 3DEP NY_NewYorkCity, flown 2017, 1 m, above the apron:
- *   the hall's roof rises from 22.5 m at the airside edge (y 97) to a first
- *   crest of ~27 m (y ~125), then the big vault to 30–31 m (y 157–181),
- *   down to 23 m at y 205 and a flat 21 m canopy to the front at y 229;
- *   the vault spans x −54…98, ribs every 32–40 m (raised 2 m along the
- *   front at x ≈ −28, 4, 44, 76); the airside vault alone continues to
- *   x −121 and 146; concourses and the garage 13–14 m; the walkway to the
- *   garage ~8 m (drawn at the outline's 13.5 m). The east concourse's far
- *   end postdates the flight (empty there) and is drawn at 13.5 m too.
- * - Published: opened 2001, Skidmore, Owings & Merrill (Wikipedia, "JFK
- *   Airport Terminal 4").
- * - Photos (Wikimedia Commons):
- *   https://commons.wikimedia.org/wiki/File:JFKNewYorkTerm4_1.jpg
- *     (Mike Powell, CC BY-SA 2.0) the landside front: glass, roof sails;
- *   https://commons.wikimedia.org/wiki/File:Airtrain_Terminal_4_JFK_NY1.jpg
- *     (Acroterion, CC BY-SA 4.0) the hall's end: the roof's arch;
- *   https://commons.wikimedia.org/wiki/File:JFK_Terminal_4_(9690230116).jpg
- *     (Daniel from Calgary, CC BY 2.0) the glass front close;
- *   https://commons.wikimedia.org/wiki/File:JFK_Terminal_4_June_2019_departures.jpg
- *     (Mybirthday647, CC0) the departures canopy;
- *   https://commons.wikimedia.org/wiki/File:John_F._Kennedy_International_Airport_(JFK)_Terminal_4_Operations.jpg
- *     (Oleg Yunakov, CC0) aerial: plan, pale roofs, the concourses.
+ * Signs (STYLE.md letters only famous signs; the user asked for these). All on the west gable:
+ * - "Departures", white letters standing in front of the glass near the canopy. Letterforms from
+ *   "Departues.jpg"; size and place from "Airtrain Terminal 4" through a fitted camera: 6.2 m long,
+ *   capitals 0.83 m, baseline 17.2 m up. Drawn a quarter larger in the low model.
+ * - "T4" with a thin rule beside it, pale letters 4.7 m tall high on the glass. It is in the November
+ *   2025 aerial and not in the 2016 and 2021 photos. Traced there after rectifying it with points
+ *   measured in the 2016 photo; about 0.24 m a pixel, so its corners are good to about 0.2 m.
+ * - Not drawn: two or three lines of small text beside the T4 (too small to read in any open photo);
+ *   the airlines' signs and the yellow signs over the doors (they change). Large letters on the
+ *   landside glass are left out: the only photos of them carry no sign of a camera and look like
+ *   screenshots of a street-imagery service, so they were set aside and rest on nothing here.
+ * - Night: no open night photo shows either sign. They are drawn unlit.
  *
- * Estimated: the vaults as sine arcs through the lidar's heights; the front
- * wall's line (y 213, under the canopy's start); the rib positions; glass
- * panel sizes; the concourses' single window band. The garage (part of the
- * same OSM way) is drawn as a plain block.
+ * Measured
+ * - Lidar: USGS 3DEP NY_NewYorkCity, flown 2014, 1 m grid, apron at 3.54 m. The roof's profile
+ *   (ROOF, WING, RIB) is read straight from it: 21 m at the airside edge, 25.4 at the first crest,
+ *   29.0 at the second (29.45 on the ribs), 20.1 over the canopy. Five raised ribs 9 m wide on
+ *   35 m centres. The hall spans x −52.7 to 104, the lower wings −141 to 148, the canopy to y 233.
+ *   West concourse 12.5 m, its lounge 17; east concourse 16.9; arrivals hall 9.8 to 14.7.
+ *   The 2025 model had the wings end at −121 and 146, the big vault at 30.7 m and the ribs elsewhere.
+ * - New York State orthoimagery 2024: the skylights along the middle three ribs and across between
+ *   them, the vents, the boxes on the canopy, the bar beyond its edge.
+ * - "Airtrain Terminal 4" (fitted camera, 1.5 px on the roof's edge): the foot of the ribbed panels
+ *   over the gable's glass (LUNE), the mullions, the glass leaning out 5 m over the kerb.
+ * - OSM relation/22764807 (Terminal 4) gives the outline. OSM has since split the parking garage and
+ *   the walkway off as their own buildings, so the model no longer draws them. The arrivals hall,
+ *   way/284907757, is drawn: it is the terminal's lower front.
+ *
+ * Estimated: the lounges against the airside (built after the flight; plan from the 2024 aerial and
+ * the 2025 photo, 17 and 18 m); the east concourse beyond y −45 at the height of the older part; the
+ * airside glass from 9.5 m; the concourses' window band; the end of the west concourse (not in the
+ * lidar). The east gable mirrors the west one: "JFKNewYorkTerm4 1" shows the same form.
+ *
+ * Photos: see the catalog's references. No bare metal: the roof is a pale matt membrane, the panels
+ * and the mullions are painted.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
-import { type XY, capPoly, finishModel, facade, area, unit, quadN, type Facade } from './nyc-570-lexington'
+import { finish, PALETTE } from './palette'
+import { capPoly, quadN, unit } from './nyc-570-lexington'
+import { Pen, strokes } from './lettering'
+import { type Pt } from './outline-letters'
+import { type At, type XY, bar, raised, rect, rod, save, shape, wall } from './coney-kit'
 
-const panel = new Part(), win = new Part(), roof = new Part(), vault = new Part(), trim = new Part()
+// --- The low buildings, from OSM relation/22764807's outer way (model frame, bearing −29.2°) ---
+const WEST: XY[] = [[-120.2, 161.1], [-134.7, 161.1], [-134.9, 168.8], [-149, 168.6], [-148.7, 154.2], [-151.2, 156.7], [-171.7, 163.5], [-171.6, 176.6], [-208.3, 177.1], [-208.5, 155.4], [-178.4, 155.6], [-153.9, 147.6], [-148.4, 147.7], [-148.6, 145.3], [-176.4, 146.1], [-176.2, 138], [-148.4, 137.9], [-148.8, 73.2], [-176.4, 73.5], [-176.4, 65.8], [-149.1, 65.7], [-149.3, 6.4], [-176.4, 6.4], [-176.4, -1.1], [-149.1, -1.1], [-149.4, -74.3], [-176.5, -74], [-176.7, -81.5], [-149.3, -81.8], [-149.3, -141.1], [-176.8, -141.3], [-176.6, -148.9], [-149.2, -149.2], [-149.4, -220.1], [-176.9, -220], [-176.6, -227.9], [-149.4, -228.2], [-149.4, -245.5], [-154.8, -257.8], [-161.7, -254.9], [-182.2, -306.1], [-175.3, -308.8], [-176.1, -310.9], [-202.1, -300.1], [-205.2, -306.8], [-179.1, -317.9], [-190.4, -344.9], [-194.9, -343.1], [-199.7, -354.7], [-194.8, -356.6], [-201.5, -372.8], [-227.8, -362.2], [-230.8, -369.5], [-204.5, -380], [-227, -434.9], [-253.1, -424.3], [-256.2, -431.5], [-229.9, -442.3], [-232, -447.5], [-236.7, -445.5], [-241.5, -457.1], [-236.6, -459], [-252.2, -497.2], [-277.9, -486.7], [-280.9, -493.5], [-258.1, -501.9], [-261.5, -510.5], [-266.3, -512.6], [-274.8, -542.6], [-269.1, -547.2], [-300.1, -622.9], [-305.4, -621], [-314.7, -643.3], [-307.9, -646.2], [-319.4, -675.3], [-325.1, -680.4], [-327.9, -680.6], [-340.8, -713.7], [-334.1, -716.4], [-331.1, -709.1], [-307.8, -717.3], [-312.3, -729.2], [-309, -730.7], [-293.9, -694], [-300.9, -690.6], [-295.5, -677.4], [-301.8, -675.1], [-292.5, -652.8], [-285, -655.6], [-276, -633.9], [-281.8, -631.2], [-250.7, -553], [-240.7, -557.7], [-239.8, -555.6], [-216.9, -565.8], [-214.2, -558.2], [-239, -547.8], [-216.6, -490.9], [-191.1, -501.3], [-188.3, -494.3], [-213.5, -483.8], [-190.8, -429.1], [-165.8, -439.4], [-162.9, -432.2], [-187.9, -421.7], [-160.5, -354.7], [-135.4, -364.7], [-132.4, -357.7], [-157.5, -347.3], [-146.8, -320.9], [-140, -323.6], [-133.9, -308.4], [-109, -319.1], [-106, -311.9], [-131.1, -301.7], [-119.1, -272], [-126.6, -269.1], [-122.1, -258.4], [-121.4, -245.3], [-88.4, -254], [-87, -248.8], [-91.1, -245.3], [-121.8, -239.2], [-121.4, -179.3], [-94.3, -179.3], [-94.2, -171.3], [-121.3, -171.4], [-121, -112.2], [-94.5, -111.4], [-94.4, -103.4], [-121, -103.8], [-120.9, -13.3], [-88.9, -13], [-88.9, -8], [-93.7, -5.6], [-121.1, -5.4], [-120.7, 51.6], [-97.1, 50.9], [-97.1, 44], [-84.9, 44], [-84.9, 79.2], [-96.6, 79.1], [-96.5, 60.6], [-121.5, 60.5], [-121.6, 96.9], [-141, 96.9], [-141, 152], [-120.2, 152]]
+const EAST: XY[] = [[104, 97.5], [146.9, 97.5], [146.7, 96], [123.8, 82.4], [127, 76.4], [150.5, 88.1], [189.8, 23.2], [163.1, 4.7], [165.7, 2.9], [193.8, 16.6], [226, -38.7], [196.8, -55.7], [186.6, -70.5], [192, -70.2], [198.7, -57.9], [206.2, -59.3], [229.6, -45.5], [236.8, -57.8], [236.5, -89.7], [231.9, -89.6], [231.8, -122.2], [221.2, -122.2], [221.1, -126.8], [237.3, -126.9], [237.3, -156.7], [231, -156.7], [211.6, -189.5], [184.3, -189.4], [184.1, -192.6], [237.5, -194.8], [237.3, -191.6], [221.5, -191.5], [233, -171.4], [237.2, -171.4], [237.3, -176.6], [267.1, -176.5], [267.1, -170.6], [277.1, -170.7], [293.3, -190.2], [301.8, -183.2], [276.6, -155.2], [267.6, -155], [267.5, -142.7], [277.2, -142.6], [307.8, -129.5], [309.9, -118], [303, -111.8], [303, -126.5], [276.5, -137.8], [267.4, -137.7], [268.2, -54], [253.4, -30.5], [286.1, -21.3], [280, -15.4], [250.6, -25.5], [226.8, 15.3], [244.6, 49.3], [237.6, 51.1], [214.1, 37.3], [193.4, 73], [218.6, 94], [211.8, 95.8], [188.2, 82.3], [171.4, 110.6], [155, 138.7], [155, 202.3], [104, 202.6]]
+const NORTHWEST: XY[] = [[-52.7, 152], [-52.7, 202.7], [-70.3, 202.7], [-70.3, 191], [-78.8, 191], [-78.7, 158.4], [-120.2, 158], [-120.2, 152]]
+/** Taller parts standing on them: the east concourse, and the lounge on the west one. */
+const EAST_HIGH: XY[] = [[149, 119], [149, 95], [151, 87.4], [226.2, -39.2], [237.3, -58.4], [237.1, -156.2], [231.4, -157.2], [236.8, -170.9], [266.6, -170.9], [267.6, -54.2], [253, -31], [170.9, 110.3], [166, 119]]
+const LOUNGE: XY[] = [[-161.5, -255.4], [-122.4, -248], [-122.6, -258.4], [-119.8, -272], [-140.6, -322.4], [-181.8, -306.4]]
+/** The arrivals hall below the departures road: OSM way/284907757. Its roof climbs to the curved edge. */
+const ARR: XY[] = [[-61.2, 256.9], [-45.6, 261.6], [-25.7, 266.1], [-9.6, 268.6], [2.6, 269.9], [14.8, 270.6], [27, 270.8], [39.2, 270.4], [59.5, 268.6], [83.6, 264.4], [112, 257.4]]
+const ARR_Y = 247.7
 
-const OUTLINE: XY[] = [[225.8,-39.1],[196.7,-55.9],[186.6,-70.6],[188.8,-72.1],[189.2,-72.4],[190.1,-73.0],[191.9,-70.3],[193.5,-67.9],[192.4,-67.2],[198.6,-58.1],[199.3,-57.8],[200.4,-59.7],[202.1,-58.8],[204.7,-57.2],[206.1,-59.5],[229.4,-45.8],[236.6,-58.0],[236.4,-89.9],[231.9,-89.7],[231.7,-122.3],[221.2,-122.2],[221.2,-124.6],[221.1,-126.8],[237.3,-126.9],[237.3,-156.6],[231.0,-156.6],[211.8,-189.2],[184.5,-189.0],[183.5,-190.2],[184.3,-192.2],[197.0,-192.2],[196.9,-194.4],[199.6,-194.5],[217.1,-194.5],[237.7,-194.6],[237.6,-193.0],[237.4,-191.4],[221.7,-191.2],[233.1,-171.3],[237.3,-171.2],[237.4,-176.4],[267.1,-176.4],[267.2,-170.5],[277.1,-170.7],[292.2,-189.0],[293.3,-190.1],[294.5,-189.1],[297.8,-186.4],[301.8,-183.2],[300.9,-182.2],[276.6,-155.2],[267.6,-155.0],[267.5,-142.7],[277.2,-142.7],[307.7,-129.7],[307.7,-120.8],[309.8,-120.8],[309.8,-119.6],[309.8,-118.2],[305.8,-118.2],[305.9,-112.1],[304.4,-112.0],[302.9,-112.0],[302.9,-126.7],[276.4,-137.8],[267.3,-137.7],[268.0,-54.4],[253.6,-32.3],[253.1,-30.9],[255.3,-30.0],[280.4,-23.4],[285.8,-21.8],[285.6,-19.4],[284.7,-17.0],[282.4,-17.6],[280.2,-18.2],[279.7,-16.0],[253.4,-23.1],[253.7,-24.1],[250.4,-26.0],[228.1,11.6],[231.0,13.2],[229.1,16.3],[226.5,14.8],[217.5,30.0],[241.0,43.9],[239.9,46.0],[244.2,48.5],[242.9,50.8],[241.7,50.3],[238.6,48.5],[237.2,50.4],[213.8,36.7],[195.3,68.9],[197.6,70.0],[195.9,73.5],[193.0,72.3],[191.5,74.8],[215.0,88.4],[213.8,90.8],[218.1,93.2],[216.9,95.5],[215.8,94.9],[212.5,93.0],[211.3,95.0],[187.8,81.6],[181.8,92.0],[183.7,93.6],[180.2,99.9],[177.7,98.7],[172.8,106.7],[175.2,108.2],[173.4,111.1],[171.0,109.8],[152.3,141.6],[155.6,141.6],[168.1,120.3],[175.7,125.4],[168.2,138.1],[182.4,137.0],[182.6,201.1],[106.2,201.6],[106.0,206.2],[109.7,206.0],[109.8,213.1],[104.3,212.9],[104.2,224.7],[105.8,227.0],[117.4,246.1],[120.2,255.0],[123.2,265.1],[126.1,274.5],[129.4,285.7],[131.1,291.3],[132.4,295.6],[139.1,318.2],[141.9,317.1],[141.9,285.5],[232.5,288.3],[232.2,301.2],[232.7,301.3],[234.2,300.0],[236.4,298.6],[238.8,297.9],[241.7,297.8],[244.3,298.0],[246.6,299.0],[248.8,300.7],[251.3,303.5],[252.4,306.7],[252.6,310.0],[251.9,313.1],[251.2,315.4],[249.1,317.7],[246.2,319.9],[242.6,320.7],[238.3,320.6],[235.3,319.4],[233.1,317.7],[232.3,317.8],[232.2,353.7],[232.7,353.8],[233.4,353.2],[235.5,351.6],[238.0,350.7],[241.4,350.3],[244.8,350.5],[248.2,351.9],[250.5,354.4],[251.7,357.6],[252.5,360.4],[252.3,363.9],[251.3,366.5],[250.1,368.9],[246.3,371.5],[243.1,372.8],[237.9,372.7],[232.5,369.7],[232.9,384.2],[226.3,384.2],[220.9,384.2],[142.7,384.3],[142.3,348.1],[134.1,348.0],[133.7,351.8],[129.0,351.8],[129.3,347.6],[125.8,347.7],[125.8,323.7],[125.8,321.7],[129.5,321.6],[130.2,318.2],[127.0,307.5],[124.1,297.5],[121.7,289.4],[117.9,277.0],[114.9,267.2],[111.9,257.9],[111.3,256.2],[110.2,252.2],[108.5,246.3],[104.0,229.3],[-54.6,229.0],[-54.7,226.9],[-54.6,212.9],[-60.2,212.9],[-60.2,206.6],[-54.5,206.6],[-54.5,202.0],[-70.7,202.0],[-70.6,190.4],[-79.1,190.4],[-78.9,158.0],[-120.5,157.6],[-120.4,160.8],[-134.9,160.8],[-135.1,168.4],[-149.1,168.3],[-149.0,163.9],[-148.8,153.9],[-151.3,156.4],[-159.4,159.2],[-171.8,163.3],[-171.8,176.3],[-193.2,176.6],[-208.4,176.9],[-208.6,155.2],[-194.1,155.3],[-178.5,155.4],[-167.6,151.9],[-154.1,147.3],[-148.6,147.4],[-148.7,145.0],[-176.5,145.9],[-176.4,141.9],[-176.3,137.9],[-156.9,137.8],[-148.5,137.7],[-148.5,88.6],[-151.7,88.6],[-151.7,85.4],[-148.8,85.4],[-149.1,73.2],[-176.3,73.6],[-176.3,69.9],[-176.3,66.0],[-149.0,65.7],[-148.6,35.3],[-151.6,35.3],[-151.6,31.8],[-148.9,31.8],[-149.2,6.7],[-176.2,6.7],[-176.1,3.2],[-176.2,-0.8],[-148.9,-0.8],[-148.6,-28.3],[-151.8,-28.3],[-151.8,-31.7],[-148.9,-31.7],[-149.1,-73.7],[-176.2,-73.3],[-176.3,-77.0],[-176.3,-80.8],[-148.9,-81.1],[-148.6,-110.8],[-151.9,-110.7],[-152.0,-114.5],[-148.7,-114.8],[-148.8,-140.3],[-176.3,-140.4],[-176.2,-143.8],[-176.1,-147.9],[-148.7,-148.3],[-148.7,-191.1],[-151.9,-190.9],[-152.0,-194.5],[-148.7,-195.0],[-148.7,-219.0],[-176.2,-218.8],[-176.1,-222.5],[-175.9,-226.7],[-148.8,-227.0],[-148.7,-244.3],[-152.3,-252.0],[-154.0,-256.4],[-160.9,-253.5],[-175.2,-289.1],[-181.4,-304.5],[-174.4,-307.2],[-175.3,-309.4],[-201.2,-298.5],[-204.3,-305.2],[-202.4,-305.9],[-178.2,-316.3],[-189.4,-343.2],[-193.9,-341.4],[-198.7,-352.9],[-193.8,-354.8],[-200.4,-370.9],[-226.8,-360.3],[-229.7,-367.6],[-227.7,-368.4],[-203.5,-378.1],[-225.8,-432.8],[-251.9,-422.1],[-255.0,-429.3],[-251.7,-431.0],[-228.7,-440.1],[-230.7,-445.3],[-235.5,-443.3],[-240.2,-454.8],[-235.4,-456.8],[-247.2,-485.7],[-250.8,-494.8],[-276.5,-484.2],[-279.5,-491.0],[-278.2,-491.5],[-256.7,-499.4],[-260.0,-508.0],[-263.5,-506.6],[-264.9,-510.1],[-262.8,-511.3],[-263.8,-513.9],[-262.8,-514.5],[-273.3,-540.0],[-267.7,-544.5],[-278.0,-568.7],[-288.0,-593.6],[-297.5,-617.3],[-298.4,-619.9],[-303.7,-618.0],[-312.9,-640.1],[-306.1,-643.1],[-309.4,-651.4],[-317.6,-672.1],[-320.9,-671.0],[-323.3,-677.1],[-320.2,-678.1],[-320.6,-679.8],[-326.1,-677.3],[-330.3,-688.7],[-338.8,-710.3],[-332.2,-713.0],[-329.2,-705.7],[-305.9,-713.9],[-310.4,-725.8],[-308.6,-726.5],[-307.1,-727.3],[-302.5,-715.2],[-293.8,-694.3],[-292.1,-690.7],[-299.0,-687.4],[-295.3,-678.2],[-293.7,-674.1],[-300.0,-671.9],[-290.8,-649.7],[-283.3,-652.5],[-274.3,-630.9],[-280.1,-628.2],[-279.4,-625.6],[-259.3,-577.1],[-249.2,-550.3],[-239.2,-555.1],[-238.3,-553.0],[-215.4,-563.1],[-212.7,-555.6],[-216.1,-554.2],[-237.6,-545.2],[-219.0,-497.1],[-215.3,-488.5],[-189.8,-499.0],[-187.0,-492.0],[-189.6,-490.9],[-212.3,-481.5],[-189.7,-427.0],[-164.7,-437.4],[-161.8,-430.2],[-164.6,-428.9],[-186.8,-419.7],[-159.5,-353.0],[-134.4,-363.0],[-131.4,-356.1],[-133.6,-355.2],[-156.6,-345.6],[-145.9,-319.4],[-139.1,-322.1],[-133.1,-307.0],[-108.2,-317.7],[-105.2,-310.5],[-108.6,-309.3],[-130.3,-300.3],[-118.4,-270.7],[-125.8,-267.8],[-123.8,-263.3],[-121.4,-257.2],[-120.8,-244.1],[-118.6,-244.0],[-87.8,-252.8],[-86.4,-247.7],[-89.1,-246.8],[-91.1,-246.5],[-90.5,-244.2],[-116.6,-237.1],[-117.2,-238.2],[-121.1,-238.0],[-120.9,-178.4],[-93.8,-178.4],[-93.8,-174.4],[-93.7,-170.5],[-120.8,-170.5],[-120.7,-111.5],[-94.2,-110.7],[-94.2,-106.8],[-94.1,-102.8],[-120.7,-103.1],[-120.8,-13.0],[-88.7,-12.8],[-88.7,-10.0],[-88.8,-7.8],[-93.6,-7.9],[-93.5,-5.4],[-121.0,-5.1],[-120.6,51.6],[-97.1,50.9],[-97.0,44.0],[-84.9,44.0],[-85.0,65.2],[-85.0,79.0],[-96.6,79.0],[-96.5,60.6],[-121.5,60.6],[-121.6,96.8],[-34.6,97.0],[-34.6,91.9],[-26.9,91.9],[-26.9,96.9],[22.1,97.0],[26.4,97.0],[58.5,97.0],[58.2,87.8],[102.5,87.4],[102.2,97.0],[146.5,96.8],[146.3,95.4],[123.4,81.8],[124.9,78.4],[121.1,76.0],[122.9,74.1],[126.7,75.8],[127.7,74.3],[150.2,87.4],[189.6,22.7],[166.0,9.0],[167.2,6.8],[162.9,4.4],[164.3,1.8],[165.5,2.5],[168.6,4.4],[169.9,2.6],[193.5,16.1]]
+// --- The hall, from the lidar (metres above the apron) ---
+/** Roof between the ribs, by y. */
+const ROOF: XY[] = [[97, 21], [101, 22.1], [105, 23.1], [109, 24], [114, 24.8], [119, 25.2], [124, 25.4], [131, 25.1], [131.4, 25.2], [139, 26.9], [147, 27.7], [155, 28.7], [163, 29], [169, 29], [175, 28.6], [183, 27.6], [189, 26.6], [195, 25.1], [201, 23.3], [207, 21.6], [213, 20.6], [219, 20.1], [229.5, 20.1]]
+/** The ribs' own line where they stand over it, and the roof's line at both gables. */
+const RIB: XY[] = [[121.7, 25.6], [131, 27], [139, 27.95], [147, 28.75], [155, 29.2], [163, 29.45], [169, 29.45], [175, 29.05], [183, 28], [189, 27], [195, 25.5], [201, 23.6], [203.5, 22.75]]
+const WING: XY[] = [[97, 21], [101, 22.1], [105, 23.1], [109, 24], [114, 24.8], [119, 25.2], [124, 25.4], [131, 25.1], [137, 24.4], [144, 23.3], [148, 22.3], [152, 21.4]]
+const X = { west: -141, w: -52.7, e: 104, east: 148 }
+const RIBS = [-43, -9, 26, 60, 94], RIB_W = 9
+const FLOOR = 12.5
+/** Where the leaning landside glass passes the gable's floor line. */
+const LEAN = 220.1
+/** The foot of the pale panels over the gable's glass (photo "Airtrain Terminal 4"), by y. */
+const LUNE: XY[] = [[150, 24.2], [157, 24.75], [164, 24.9], [171, 24.75], [181.5, 24.05], [188.3, 23.4], [195, 22.4], [201.7, 20.9], [208.2, 19.85], [214.7, 19.05], [223, 18.8]]
 
-// --- The low massing: the whole outline at 13.5 m, one window band ---
-const H0 = 13.5
-const CORE = { x0: -54, x1: 98, y0: 97, y1: 213 }
-const WINGS = { x0: -121, x1: 146, y0: 97, y1: 152 }
-const inRect = (p: XY, r: { x0: number; x1: number; y0: number; y1: number }, m = 1.5) => p[0] > r.x0 - m && p[0] < r.x1 + m && p[1] > r.y0 - m && p[1] < r.y1 + m
-const lowFacade: Facade = { bay: 7, ratio: 0.8, floor: 4.5, group: 1, spandrel: 0, sill: 5.5, head: 3.4, ground: 5.5, minLength: 5 }
-{
-  const ring = area(OUTLINE) < 0 ? OUTLINE.slice().reverse() : OUTLINE
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], b = ring[(i + 1) % ring.length]
-    const m: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-    if (inRect(m, CORE) || inRect(m, WINGS)) continue
-    facade(panel, win, a, b, 0, H0 - 0.3, lowFacade)
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-6) continue
-    const n: XY = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L]
-    trim.quad([a[0] + n[0] * 0.08, a[1] + n[1] * 0.08, H0 - 0.3], [b[0] + n[0] * 0.08, b[1] + n[1] * 0.08, H0 - 0.3], [b[0] + n[0] * 0.08, b[1] + n[1] * 0.08, H0], [a[0] + n[0] * 0.08, a[1] + n[1] * 0.08, H0])
-  }
-  capPoly(roof, ring, H0)
+/** The roof's edge at the gables, at the end ribs' height. */
+const SIDE: XY[] = [...ROOF.filter((r) => r[0] < 121), ...RIB, ...ROOF.filter((r) => r[0] > 204)]
+
+const at1 = (t: XY[], y: number) => {
+  if (y <= t[0][0]) return t[0][1]
+  for (let i = 1; i < t.length; i++) if (y <= t[i][0]) return t[i - 1][1] + ((t[i][1] - t[i - 1][1]) * (y - t[i - 1][0])) / (t[i][0] - t[i - 1][0])
+  return t[t.length - 1][1]
 }
 
-// --- The hall: two vaults (lidar), glass walls, ribs, the front canopy ---
-const v1 = (y: number) => 22.5 + 4.6 * Math.sin((Math.PI * Math.min(Math.max(y - 97, 0), 55)) / 55)
-const v2 = (y: number) => 21.5 + 9.2 * Math.sin((Math.PI * Math.min(Math.max(y - 131, 0), 82)) / 82)
-const coreZ = (y: number) => Math.max(v1(y), y > 131 ? v2(y) : 0)
-const STEP = 4
-const ys = (y0: number, y1: number) => { const n = Math.ceil((y1 - y0) / STEP); return Array.from({ length: n + 1 }, (_, k) => y0 + ((y1 - y0) * k) / n) }
-/** A roof surface z(y) over x0…x1, smooth across y; with the side walls (gables) down to z = 0 and their glass. */
-function hall(x0: number, x1: number, y0: number, y1: number, z: (y: number) => number, gables: boolean) {
-  const Y = ys(y0, y1)
-  const nrm = (y: number): V3 => { const d = (z(y + 0.5) - z(y - 0.5)); return unit([0, -d, 1]) }
-  for (let k = 0; k < Y.length - 1; k++) {
-    const a = Y[k], b = Y[k + 1]
-    quadN(vault, [x0, a, z(a)], [x1, a, z(a)], [x1, b, z(b)], [x0, b, z(b)], [nrm(a), nrm(a), nrm(b), nrm(b)])
-    if (!gables) continue
-    // gable ends: wall with a glass field under the arch
-    for (const [x, s] of [[x0, -1], [x1, 1]] as [number, number][]) {
-      const P = (y: number, zz: number): V3 => [x, y, zz]
-      const q = s > 0 ? [P(a, 0), P(b, 0), P(b, z(b)), P(a, z(a))] : [P(b, 0), P(a, 0), P(a, z(a)), P(b, z(b))]
-      panel.quad(q[0], q[1], q[2], q[3])
-      const g0 = 8, ga = z(a) - 1.2, gb = z(b) - 1.2
-      if (ga > g0 + 0.5 && gb > g0 + 0.5) {
-        const d = 0.06 * s
-        const w = s > 0 ? [[a, g0], [b, g0], [b, gb], [a, ga]] : [[b, g0], [a, g0], [a, ga], [b, gb]]
-        win.quad(...(w.map(([y, zz]) => [x + d, y, zz] as V3) as [V3, V3, V3, V3]))
+// --- "Departures", traced from "Departues.jpg": cap height 1, strokes 0.2 wide; [letter, left edge] ---
+const LOWER: Record<string, (p: Pen, n: number) => Pen> = {
+  D: (p, n) => p.moveTo([0.1, 0.1]).lineTo([0.1, 0.9]).lineTo([0.3, 0.9]).cubicTo([0.88, 0.9], [0.88, 0.1], [0.3, 0.1], n).lineTo([0.1, 0.1]),
+  e: (p, n) => p.moveTo([0.12, 0.39]).lineTo([0.62, 0.39]).cubicTo([0.62, 0.74], [0.1, 0.78], [0.1, 0.36], n).cubicTo([0.1, 0.04], [0.42, 0.03], [0.62, 0.13], n),
+  p: (p, n) => p.moveTo([0.1, -0.3]).lineTo([0.1, 0.74]).moveTo([0.1, 0.44]).cubicTo([0.2, 0.78], [0.64, 0.74], [0.64, 0.36], n).cubicTo([0.64, -0.02], [0.2, -0.02], [0.1, 0.22], n),
+  a: (p, n) => p.moveTo([0.1, 0.62]).cubicTo([0.34, 0.7], [0.54, 0.7], [0.54, 0.42], n).lineTo([0.54, 0]).moveTo([0.54, 0.4]).cubicTo([0.2, 0.42], [0.1, 0.34], [0.1, 0.22], n).cubicTo([0.12, 0.02], [0.46, 0.04], [0.54, 0.24], n),
+  r: (p, n) => p.moveTo([0.1, 0]).lineTo([0.1, 0.74]).moveTo([0.1, 0.42]).cubicTo([0.16, 0.62], [0.28, 0.66], [0.44, 0.64], n),
+  t: (p, n) => p.moveTo([0.22, 0.95]).lineTo([0.22, 0.24]).cubicTo([0.23, 0.06], [0.36, 0.08], [0.46, 0.1], n).moveTo([0, 0.65]).lineTo([0.46, 0.65]),
+  u: (p, n) => p.moveTo([0.1, 0.74]).lineTo([0.1, 0.3]).cubicTo([0.1, -0.02], [0.5, 0.02], [0.56, 0.3], n).moveTo([0.57, 0.74]).lineTo([0.57, 0]),
+  s: (p, n) => p.moveTo([0.5, 0.62]).cubicTo([0.3, 0.7], [0.1, 0.68], [0.12, 0.52], n).cubicTo([0.14, 0.36], [0.5, 0.4], [0.5, 0.22], n).cubicTo([0.48, 0.04], [0.22, 0.06], [0.06, 0.12], n),
+}
+const DEPARTURES: [string, number][] = [['D', 0], ['e', 0.92], ['p', 1.77], ['a', 2.63], ['r', 3.46], ['t', 3.94], ['u', 4.56], ['r', 5.41], ['e', 5.93], ['s', 6.76]]
+const DEP = { cap: 0.83, y: 222.1, z: 17.2 }
+
+// --- "T4", traced from the November 2025 aerial, rectified on the gable: metres to the reader's right of the T, and height ---
+const T: Pt[] = [[0, 21], [0, 22.1], [4.3, 22.1], [4.3, 21], [3.15, 21], [3.15, 17.4], [1.15, 17.4], [1.15, 21]]
+const FOUR: Pt[] = [[3.65, 18.5], [3.65, 19.5], [6.3, 22.1], [8.1, 22.1], [8.1, 19.5], [8.7, 19.5], [8.7, 18.5], [8.1, 18.5], [8.1, 17.4], [6.4, 17.4], [6.4, 18.5]]
+const FOUR_EYE: Pt[] = [[5.05, 19.5], [6.4, 19.5], [6.4, 20.85]]
+const T4_Y = 181.5
+
+function build(det: boolean) {
+  const panel = new Part(), win = new Part(), roof = new Part(), vault = new Part(), trim = new Part(), sign = new Part()
+  const glass = det ? new Part() : roof, dark = det ? new Part() : win, bars = det ? new Part() : trim
+
+  /** A low building: walls, one band of glass behind the panels, a roof with a pale edge. */
+  const low = (ring0: XY[], z0: number, z1: number, g0: number, g1: number) => {
+    const ring = ring0.reduce((s, p, i) => { const q = ring0[(i + 1) % ring0.length]; return s + p[0] * q[1] - q[0] * p[1] }, 0) > 0 ? ring0 : [...ring0].reverse()
+    for (let i = 0; i < ring.length; i++) {
+      const { L, at } = wall(ring[i], ring[(i + 1) % ring.length])
+      rect(panel, at, 0, L, z0, z1, 0)
+      if (L < 6 || g1 <= g0) continue
+      if (!det) { rect(win, at, 0.6, L - 0.6, g0, g1, 0.06); continue }
+      const n = Math.max(1, Math.round(L / 9)), w = (L - 1.2) / n
+      for (let k = 0; k < n; k++) rect(win, at, 0.6 + k * w + 0.12, 0.6 + (k + 1) * w - 0.12, g0, g1, 0.06)
+      bar(trim, at, 0, L, z1 - 0.5, z1, 0, 0.25, 'tb')
+    }
+    capPoly(roof, ring, z1)
+  }
+  low(WEST, 0, FLOOR, 5.6, 10.6)
+  low(EAST, 0, FLOOR, 5.6, 10.6)
+  low(NORTHWEST, 0, FLOOR, 0, 0)
+  low(EAST_HIGH, FLOOR, 16.9, 13.3, 15.9)
+  low(LOUNGE, FLOOR, 17, 13.3, 16)
+  low([[155, 138.7], [183, 138.7], [183, 202.2], [155, 202.2]], 0, 6.6, 0, 0)
+  low([[-60, 206.5], [-52.8, 206.5], [-52.8, 213.6], [-60, 213.6]], 0, 17.4, 0, 0)
+
+  // --- The hall's roof ---
+  const top = (p: Part, x0: number, x1: number, t: XY[], y0 = -1e9, y1 = 1e9) => {
+    const Y = [...new Set([Math.max(y0, t[0][0]), ...t.map((q) => q[0]).filter((y) => y > y0 && y < y1), Math.min(y1, t[t.length - 1][0])])]
+    const N = (y: number): V3 => unit([0, -(at1(t, y + 1.5) - at1(t, y - 1.5)), 3])
+    for (let k = 0; k < Y.length - 1; k++) {
+      const a = Y[k], b = Y[k + 1]
+      quadN(p, [x0, a, at1(t, a)], [x1, a, at1(t, a)], [x1, b, at1(t, b)], [x0, b, at1(t, b)], [N(a), N(a), N(b), N(b)])
+    }
+  }
+  top(vault, X.west, X.w, WING); top(vault, X.e, X.east, WING)
+  // the main roof, whole up to the cross skylights, then in strips between the ribs
+  const x0 = RIBS[0] - RIB_W / 2, x1 = RIBS[4] + RIB_W / 2
+  top(vault, x0, x1, ROOF, -1e9, 131.4); top(vault, x0, x1, ROOF, 139.4)
+  // outside the end ribs the roof stays at their height out to the gables
+  top(vault, X.w, x0, SIDE); top(vault, x1, X.e, SIDE)
+  const gaps = RIBS.slice(1).map((r, i): [number, number] => [RIBS[i] + RIB_W / 2, r - RIB_W / 2])
+  for (const [a, b] of gaps) top(glass, a, b, ROOF, 131.4, 139.4)
+  // the raised ribs, with the skylight that tapers along the middle three
+  for (const [i, x] of RIBS.entries()) {
+    const Y = RIB.map((r) => r[0]), h = RIB_W / 2, lit = i > 0 && i < 4
+    top(vault, x - h, x + h, RIB)
+    const g = (y: number) => (y < 131 ? 2.9 : 1.6 + 2.2 * Math.max(0, (y - 163) / 40) + 0.7 * Math.max(0, (163 - y) / 32))
+    for (let k = 0; k < Y.length - 1; k++) {
+      const a = Y[k], b = Y[k + 1]
+      for (const s of [-1, 1]) {
+        const e = x + s * h, q: V3[] = [[e, a, at1(ROOF, a) - 0.05], [e, b, at1(ROOF, b) - 0.05], [e, b, at1(RIB, b)], [e, a, at1(RIB, a)]]
+        if (s > 0) trim.quad(q[0], q[1], q[2], q[3]); else trim.quad(q[1], q[0], q[3], q[2])
       }
+      if (lit || b <= 131) glass.quad([x - g(a), a, at1(RIB, a) + 0.08], [x + g(a), a, at1(RIB, a) + 0.08], [x + g(b), b, at1(RIB, b) + 0.08], [x - g(b), b, at1(RIB, b) + 0.08])
+    }
+    trim.quad([x - h, Y[0], at1(ROOF, Y[0]) - 0.05], [x + h, Y[0], at1(ROOF, Y[0]) - 0.05], [x + h, Y[0], RIB[0][1]], [x - h, Y[0], RIB[0][1]])
+  }
+  // smoke vents and the boxes at the front (aerial)
+  if (det) for (const x of [-26, 8.5, 42.5, 76.5]) for (const [y0, y1, z0, z1, w] of [[148.3, 152, 27.5, 29.3, 3.2], [218.6, 225.6, 20, 21.2, 4.2]]) {
+    const r: XY[] = [[x - w, y0], [x + w, y0], [x + w, y1], [x - w, y1]]
+    for (let k = 0; k < 4; k++) { const f = wall(r[k], r[(k + 1) % 4]); rect(trim, f.at, 0, f.L, z0, z1, 0) }
+    capPoly(vault, r, z1)
+  }
+
+  /** A gable: the roof's pale edge, ribbed panels under it, glass below them. s runs along y. */
+  const gable = (x: number, q: -1 | 1, t: XY[], y0: number, y1: number, foot: (y: number) => number, floor: number, inset: number, mull: number[]) => {
+    const Y = [...new Set([y0, ...t.map((r) => r[0]).filter((y) => y > y0 && y < y1), ...(y1 > 220 ? [LEAN] : []), y1])].sort((a, b) => a - b), xi = x - q * inset
+    const face = (p: Part, xx: number, a: number, b: number, za: [number, number], zb: [number, number]) => {
+      const v: V3[] = [[xx, a, za[0]], [xx, b, zb[0]], [xx, b, zb[1]], [xx, a, za[1]]]
+      if (q > 0) p.quad(v[0], v[1], v[2], v[3]); else p.quad(v[1], v[0], v[3], v[2])
+    }
+    for (let k = 0; k < Y.length - 1; k++) {
+      const a = Y[k], b = Y[k + 1], za = at1(t, a), zb = at1(t, b), e = 0.95
+      face(trim, x, a, b, [za - e, za], [zb - e, zb])
+      const s: V3[] = [[x, a, za - e], [x, b, zb - e], [xi, b, zb - e], [xi, a, za - e]]
+      if (q > 0) panel.quad(s[3], s[2], s[1], s[0]); else panel.quad(s[0], s[1], s[2], s[3])
+      if (b < 224) face(panel, xi, a, b, [foot(a), za - e], [foot(b), zb - e])
+      if (b <= LEAN) face(dark, xi, a, b, [floor, foot(a)], [floor, foot(b)])
+    }
+    const at: At = (s, z, d = 0) => [xi + q * d, s, z]
+    const strip = (p: Part, a: number, b: number, za: number, zb: number, d: number) => face(p, xi + q * d, a, b, [za, zb], [za, zb])
+    const yw = Math.min(y1, 218.7)
+    rect(panel, q > 0 ? at : (s, z, d) => at(y0 + yw - s, z, d), y0, yw, 0, floor, 0)
+    if (y1 > 220) { // the gable's glass runs on to the leaning landside front
+      const v: V3[] = [[xi, LEAN, floor], [xi, 223.7, foot(223.7)], [xi, LEAN, foot(LEAN)]], w: V3[] = [[xi, yw, 10], [xi, LEAN, floor], [xi, yw, floor]]
+      for (const [a, b, c] of [v, w]) if (q > 0) dark.tri(a, b, c); else dark.tri(b, a, c)
+    }
+    if (!det) return
+    const leanZ = (y: number) => floor + ((y - LEAN) * (foot(223.7) - floor)) / (223.7 - LEAN) // the leaning front's line on the gable
+    for (const y of mull) strip(bars, y - 0.13, y + 0.13, y1 > 220 && y > LEAN ? leanZ(y + 0.13) : floor, foot(y), 0.08)
+    for (let z = floor + 2.4; z < 25; z += 2.4) {
+      const ys = Array.from({ length: 121 }, (_, k) => y0 + ((y1 - y0) * k) / 120).filter((y) => foot(y) > z + 0.2 && (y1 < 220 || leanZ(y) < z))
+      if (ys.length > 2) strip(bars, ys[0], ys[ys.length - 1], z - 0.07, z + 0.07, 0.06)
+    }
+    if (inset > 1) for (let y = 146; y < 206; y += 4.5) { // the ribs of the panels
+      const z0 = foot(y), z1 = at1(t, y) - 0.95
+      if (z1 - z0 > 0.6) strip(trim, y - 0.16, y + 0.16, z0, z1, 0.1)
     }
   }
-}
-// The airside vault across the full width, the big vault over the core.
-hall(WINGS.x0, CORE.x0, WINGS.y0, WINGS.y1, v1, true)
-hall(CORE.x1, WINGS.x1, WINGS.y0, WINGS.y1, v1, true)
-hall(CORE.x0, CORE.x1, CORE.y0, CORE.y1, coreZ, true)
-// end walls of the wings at y 152 (above the low massing) and the airside walls at y 97
-const glassFacade: Facade = { bay: 9, ratio: 0.93, floor: 6.5, group: 1, spandrel: 0.5, sill: 0, head: 0.8, ground: 0.8, minLength: 3 }
-for (const [x0, x1] of [[WINGS.x0, CORE.x0], [CORE.x1, WINGS.x1]]) {
-  facade(panel, null, [x1, WINGS.y1], [x0, WINGS.y1], H0, v1(WINGS.y1), null)
-}
-facade(panel, win, [WINGS.x0, WINGS.y0], [WINGS.x1, WINGS.y0], 0, v1(WINGS.y0), { ...glassFacade, ground: 4 })
-// the landside glass front of the hall
-facade(panel, win, [CORE.x1, CORE.y1], [CORE.x0, CORE.y1], 0, coreZ(CORE.y1), glassFacade)
-// the canopy over the curb, y 213 → 229, its front edge arching between ribs
-const RIBS = [CORE.x0, -28, 4, 44, 76, CORE.x1]
-{
-  const zc = 21.2, yF = 229
-  for (let r = 0; r < RIBS.length - 1; r++) {
-    const xa = RIBS[r], xb = RIBS[r + 1], n = 6
-    for (let k = 0; k < n; k++) {
-      const t0 = k / n, t1 = (k + 1) / n
-      const xA = xa + (xb - xa) * t0, xB = xa + (xb - xa) * t1
-      const eA = zc + 3.2 * Math.sin(Math.PI * t0), eB = zc + 3.2 * Math.sin(Math.PI * t1)
-      // top: from the wall (at the vault's foot) out to the edge
-      vault.quad([xA, CORE.y1, coreZ(CORE.y1)], [xA, yF, eA], [xB, yF, eB], [xB, CORE.y1, coreZ(CORE.y1)])
-      // fascia and soffit
-      trim.quad([xA, yF, eA - 0.9], [xB, yF, eB - 0.9], [xB, yF, eB], [xA, yF, eA])
-      trim.quad([xA, CORE.y1, coreZ(CORE.y1) - 1.0], [xB, CORE.y1, coreZ(CORE.y1) - 1.0], [xB, yF, eB - 0.9], [xA, yF, eA - 0.9])
+  const lune = (y: number) => (y < 150 ? Math.min(at1(LUNE, 150), at1(SIDE, y) - 1.4) : at1(LUNE, y))
+  const mull = [159.8, 169.7, 179.5, 188.8, 198.2, 207.2, 215.9, 221.6]
+  for (const [x, q] of [[X.w, -1], [X.e, 1]] as [number, -1 | 1][]) gable(x, q, SIDE, 121.7, 229.5, lune, FLOOR, 2, mull)
+  for (const [x, q] of [[X.west, -1], [X.east, 1]] as [number, -1 | 1][]) gable(x, q, WING, 97, 152, (y) => at1(WING, y) - 1.5, FLOOR, 0.6, [106, 115.2, 124.4, 133.6, 142.8])
+
+  /** A tall glass front between two heights, leaning by the offsets given. */
+  const front = (a: XY, b: XY, z0: number, z1: number, lean: number, bay: number, rows: number) => {
+    const { L, at } = wall(a, b), P = (s: number, z: number, d = 0): V3 => at(s, z, d + (lean * (z - z0)) / (z1 - z0))
+    dark.quad(P(0, z0), P(L, z0), P(L, z1), P(0, z1))
+    const n = Math.round(L / bay)
+    for (let i = 0; i <= n; i++) {
+      if (!det && i % 2) continue
+      const s = (L * i) / n, w = det ? 0.12 : 0.3
+      bars.quad(P(s - w, z0, 0.1), P(s + w, z0, 0.1), P(s + w, z1, 0.1), P(s - w, z1, 0.1))
+    }
+    if (det) for (let i = 1; i < rows; i++) { const z = z0 + ((z1 - z0) * i) / rows; bars.quad(P(0, z - 0.07, 0.08), P(L, z - 0.07, 0.08), P(L, z + 0.07, 0.08), P(0, z + 0.07, 0.08)) }
+  }
+  // Airside: the glass over the apron, pale panels below it.
+  {
+    const f = wall([X.west, 97.4], [X.east, 97.4])
+    rect(panel, f.at, 0, f.L, 0, 9.5, 0)
+    front([X.west, 97.4], [X.east, 97.4], 9.5, 20.1, 0, 9.03, 5)
+    bar(trim, f.at, 0, f.L, 20.1, 21, 0, 0.4, 'b')
+  }
+  // The wings' landside walls over the low roofs.
+  for (const [a, b] of [[X.w, X.west], [X.east, X.e]]) { const f = wall([a, 152], [b, 152]); rect(panel, f.at, 0, f.L, FLOOR, 21.4, 0); rect(dark, f.at, 0.6, f.L - 0.6, 14, 20.3, 0.06) }
+  // Landside: the glass leans out over the departures kerb, under the deep canopy.
+  const Y0 = 218.7, Y1 = 223.7
+  {
+    const f = wall([X.e - 2, Y0], [X.w + 2, Y0])
+    rect(panel, f.at, 0, f.L, 0, 10, 0)
+    front([X.e - 2, Y0], [X.w + 2, Y0], 10, 18.9, Y1 - Y0, 9.56, 4)
+    const c = wall([X.e, 229.5], [X.w, 229.5])
+    bar(trim, c.at, 0, c.L, 19.2, 20.1, 0, 0.02, '')
+    panel.quad([X.w, Y1, 18.8], [X.w, 229.5, 19.2], [X.e, 229.5, 19.2], [X.e, Y1, 18.8]) // the soffit, facing down
+    // the free bar beyond the canopy's edge, held on outriggers
+    bar(trim, c.at, 0, c.L, 19.85, 20.25, 2.9, 3.4)
+    if (det) for (let s = 0.3; s < c.L; s += 11.15) {
+      const v = (d: number, z: number, k: number): V3 => c.at(s + k * 0.22, z, d)
+      for (const k of [-1, 1]) { const g = [v(0, 19.2, k), v(3, 19.9, k), v(3, 20.15, k), v(0, 20.1, k)]; if (k > 0) trim.quad(g[3], g[2], g[1], g[0]); else trim.quad(g[0], g[1], g[2], g[3]) }
+      trim.quad(v(0, 20.1, -1), v(3, 20.15, -1), v(3, 20.15, 1), v(0, 20.1, 1)); trim.quad(v(0, 19.2, 1), v(3, 19.9, 1), v(3, 19.9, -1), v(0, 19.2, -1))
     }
   }
-  for (const x of [CORE.x0, CORE.x1]) {
-    const s = x === CORE.x0 ? -1 : 1
-    const P: V3[] = [[x, CORE.y1, coreZ(CORE.y1) - 1.0], [x, yF, zc - 0.9], [x, yF, zc], [x, CORE.y1, coreZ(CORE.y1)]]
-    if (s > 0) trim.quad(P[1], P[0], P[3], P[2]); else trim.quad(P[0], P[1], P[2], P[3])
+
+  // --- The airside lounges of 2013 to 2015 against the hall: dark glass boxes on columns ---
+  for (const [x0, x1, y0, y1, z0, z1] of [[-112, -18, 86.5, 97.3, 7, 16.9], [-79, -51, 79.5, 86.6, 7, 16.9], [58.6, 102.6, 88, 97.3, 7, 18]]) {
+    const r: XY[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+    for (const k of [0, 1, 3]) {
+      const f = wall(r[k], r[(k + 1) % 4])
+      rect(panel, f.at, 0, f.L, z0, z1, 0); rect(dark, f.at, 0.3, f.L - 0.3, z0 + 0.8, z1 - 0.8, 0.06)
+      if (det) for (let s = 9; s < f.L - 4; s += 9) rect(bars, f.at, s - 0.1, s + 0.1, z0 + 0.8, z1 - 0.8, 0.12)
+    }
+    capPoly(roof, r, z1); capPoly(panel, r, z0, false)
+    for (let x = x0 + 3; x < x1; x += det ? 11 : 22) for (const y of [y0 + 1.2]) {
+      const c: XY[] = [[x - 0.45, y - 0.45], [x + 0.45, y - 0.45], [x + 0.45, y + 0.45], [x - 0.45, y + 0.45]]
+      for (let k = 0; k < 4; k++) { const f = wall(c[k], c[(k + 1) % 4]); rect(panel, f.at, 0, f.L, 0, z0, 0) }
+    }
   }
-}
-// ribs over the big vault: pale bands 1.2 m wide, 0.5 m proud
-for (const x of RIBS.slice(1, -1)) {
-  const Y = ys(CORE.y0, CORE.y1)
-  for (let k = 0; k < Y.length - 1; k++) {
-    const a = Y[k], b = Y[k + 1], h = 0.5
-    trim.quad([x - 0.6, a, coreZ(a) + h], [x + 0.6, a, coreZ(a) + h], [x + 0.6, b, coreZ(b) + h], [x - 0.6, b, coreZ(b) + h])
-    trim.quad([x + 0.6, a, coreZ(a)], [x + 0.6, b, coreZ(b)], [x + 0.6, b, coreZ(b) + h], [x + 0.6, a, coreZ(a) + h])
-    trim.quad([x - 0.6, b, coreZ(b)], [x - 0.6, a, coreZ(a)], [x - 0.6, a, coreZ(a) + h], [x - 0.6, b, coreZ(b) + h])
+
+  // --- The arrivals hall: a roof that climbs to its curved edge over a leaning glass front ---
+  {
+    const zr = (y: number) => 9.8 + (y - ARR_Y) * 0.21, W: XY = [-58.7, ARR_Y], E2: XY = [109.1, ARR_Y]
+    const inner = ARR.map(([x, y]): XY => [x, y - 2.2]), foot = ARR.map(([x, y]): XY => [x, y - 5.2])
+    const y0 = (x: number): V3 => [x, ARR_Y, zr(ARR_Y)]
+    for (let i = 0; i < ARR.length - 1; i++) {
+      const [a, b] = [ARR[i], ARR[i + 1]], [c, d] = [inner[i], inner[i + 1]], [e, g] = [foot[i], foot[i + 1]]
+      vault.quad(y0(a[0]), y0(b[0]), [...b, zr(b[1])], [...a, zr(a[1])])
+      trim.quad([...b, zr(b[1]) - 0.7], [...a, zr(a[1]) - 0.7], [...a, zr(a[1])], [...b, zr(b[1])])
+      const h = (p: XY) => zr(p[1]) - 0.7
+      panel.quad([...a, zr(a[1]) - 0.7], [...b, zr(b[1]) - 0.7], [...d, h(d)], [...c, h(c)])
+      dark.quad([...g, 0.2], [...e, 0.2], [...c, h(c)], [...d, h(d)])
+      // the white struts that lean in front of the glass
+      const n = det ? 3 : 1
+      for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, m = (p: XY, q: XY): XY => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; const u = m(e, g), v = m(c, d); rod(trim, [u[0], u[1] + 0.9, 0.3], [v[0], v[1] + 0.9, h(v)], det ? 0.35 : 0.6) }
+    }
+    for (const [p, q, s] of [[W, foot[0], -1], [E2, foot[foot.length - 1], 1]] as [XY, XY, number][]) {
+      const z = (y: number) => zr(y) - 0.1
+      const [a, b] = s < 0 ? [q, p] : [p, q]
+      panel.quad([...a, 0], [...b, 0], [...b, z(b[1])], [...a, z(a[1])])
+      const o = s < 0 ? inner[0] : inner[inner.length - 1], tip: V3 = [...o, zr(o[1]) - 0.7], g0: V3 = [...q, 0.2], g1: V3 = [...q, z(q[1])] // out to the leaning glass
+      if (s < 0) panel.tri(tip, g0, g1); else panel.tri(g0, tip, g1)
+    }
+    const back = wall(W, E2); rect(panel, back.at, 0, back.L, 0, 9.8, 0)
   }
+
+  // --- The signs on the west gable's glass, read from the west: the reader's right is −y ---
+  {
+    const x = X.w + 2
+    const on = (y: number, z: number): At => (s, v, d = 0) => [x - 0.35 - d, y - s, z + v]
+    const pen = new Pen(), n = det ? 8 : 3
+    for (const [c, u] of DEPARTURES) pen.add(LOWER[c](new Pen(), n), u)
+    const k = det ? 1 : 1.25, at = on(DEP.y + (k - 1) * 3, DEP.z - (k - 1) * 0.3)
+    strokes(sign, pen.paths, { width: 0.2, depth: det ? 0.3 : 0.05, flat: !det, place: (u, v, w) => at(u * DEP.cap * k, v * DEP.cap * k, w * DEP.cap * 0.9) })
+    const t = on(T4_Y, 0)
+    for (const [r, h] of [[T, undefined], [FOUR, [FOUR_EYE]]] as [Pt[], Pt[][] | undefined][]) if (det) raised(sign, t, r, 0, 0.25, h); else shape(sign, t, r, 0.05, h)
+    if (det) raised(sign, t, [[9.2, 17.6], [9.42, 17.6], [9.42, 22.1], [9.2, 22.1]], 0, 0.15) // the rule between the T4 and the small text
+  }
+  return { panel, win, roof, vault, trim, sign, glass, dark, bars }
 }
 
-finishModel('JFK Airport Terminal 4', 'nyc-jfk-terminal-4', [
-  { part: panel, material: finish('t4-panel', 0xdcdcd7) },
-  { part: win, material: PALETTE.window },
-  { part: roof, material: PALETTE.roof },
-  { part: vault, material: finish('t4-roof', 0xe4e7e8) },
-  { part: trim, material: PALETTE.trim },
-], { bearing: -29.2, osm: 'way/284907688', height: 31 }, 6500)
+for (const det of [false, true]) {
+  const g = build(det)
+  await save('JFK Airport Terminal 4', 'nyc-jfk-terminal-4', det, [
+    { part: g.panel, material: finish('t4-panel', 0xd3d5d3) },
+    { part: g.win, material: { ...PALETTE.window, color: 0x7f9f9b } },
+    { part: g.roof, material: PALETTE.roof },
+    { part: g.vault, material: finish('t4-roof', 0xe0e1de) },
+    { part: g.trim, material: finish('t4-white', 0xf4f4f0) },
+    { part: g.sign, material: finish('t4-sign', 0xf5f7ef) },
+    ...(det ? [
+      { part: g.glass, material: finish('glass-roof', 0x8ba4ae, 0.24) },
+      { part: g.dark, material: finish('window-hall', 0x98b5af, 0.35) },
+      { part: g.bars, material: finish('t4-mullion', 0xb9c4c1) },
+    ] : []),
+  ], { bearing: -29.2, osm: 'relation/22764807', height: 29.5 }, 6500)
+}
