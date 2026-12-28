@@ -1,0 +1,69 @@
+{
+  "id": "sylt-musikmuschel",
+  "file": "models/sylt-musikmuschel.glb",
+  "source": "generators/sylt-musikmuschel.ts",
+  "detail": "models/sylt-musikmuschel.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "band-shell",
+    "music",
+    "promenade",
+    "stage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Musikmuschel Westerland auf Sylt 2012 PD 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Musikmuschel_Westerland_auf_Sylt_2012_PD_1.JPG",
+      "author": "Bin im Garten",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Musikmuschel Westerland auf Sylt 2012 PD 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Musikmuschel_Westerland_auf_Sylt_2012_PD_2.JPG",
+      "author": "Bin im Garten",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Polizeimusikkorps Niedersachsen (Muskimuschel, Westerland).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Polizeimusikkorps_Niedersachsen_%28Muskimuschel%2C_Westerland%29.jpg",
+      "author": "Magnus Manske",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Westerland Musikmuschel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Musikmuschel.jpg",
+      "author": "Magnus Manske",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Westerland Musikmuschel-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Musikmuschel-2.jpg",
+      "author": "Wilhelmy",
+      "license": "CC-BY-SA-3.0"
+    }
+  ]
+}
