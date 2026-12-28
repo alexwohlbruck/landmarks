@@ -1,0 +1,146 @@
+{
+  "id": "kiel-norwegenkai",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "ferry-terminal",
+    "port",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-norwegenkai.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Norwegenkai (way 18922875)",
+      "url": "https://www.openstreetmap.org/way/18922875",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Norwegenkai",
+      "url": "https://de.wikipedia.org/wiki/Norwegenkai",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Color Line Fährterminal Kiel & Hafenhaus (2024).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Color_Line_F%C3%A4hrterminal_Kiel_%26_Hafenhaus_(2024).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel, Color Fantasy - 20260806 - 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,_Color_Fantasy_-_20260806_-_05.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel, Color Line- 20260806 - 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,_Color_Line-_20260806_-_06.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel, Color Line terminal, 20240712 - 15.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,_Color_Line_terminal,_20240712_-_15.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai msu2017-8896.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai_msu2017-8896.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai msu2017-8897.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai_msu2017-8897.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai msu2017-8488.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai_msu2017-8488.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Hörn und Norwegenkai.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rn_und_Norwegenkai.jpg",
+      "author": "simmmox",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai, Kiel - 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai,_Kiel_-_01.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai, Kiel - 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai,_Kiel_-_04.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai, Kiel - 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai,_Kiel_-_05.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai, Kiel - 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai,_Kiel_-_06.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai, Kiel - 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai,_Kiel_-_07.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai, Kiel - 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai,_Kiel_-_08.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai, Kiel - 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai,_Kiel_-_02.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Norwegenkai, Kiel - 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Norwegenkai,_Kiel_-_03.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-norwegenkai.glb",
+  "source": "generators/kiel-norwegenkai.ts"
+}
