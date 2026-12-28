@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-gran-hotel",
+  "name": "Gran Hotel",
+  "model": "mallorca-gran-hotel",
+  "place": "palma",
+  "lng": 2.6500981,
+  "lat": 39.5718112,
+  "bearing": -2.69,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/73043459"
+  ],
+  "wikidata": "Q3780261"
+}
