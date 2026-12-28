@@ -98,6 +98,11 @@
       "url": "https://commons.wikimedia.org/wiki/File:Big_Loop_und_Scream_im_Hintergrund,_Heide-Park.jpg",
       "author": "Sven Hunzinger (joydealer)",
       "license": "Public domain"
+    },
+    {
+      "title": "Gyro-Drop Scream (travel, free fall, braking, speed, turn of the gondola)",
+      "url": "http://www.mathias-arp.de/scream-01-inhalt.html",
+      "author": "Mathias Arp"
     }
   ],
   "file": "models/heidepark-scream.glb",
