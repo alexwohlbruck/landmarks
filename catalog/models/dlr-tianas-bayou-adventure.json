@@ -1,0 +1,168 @@
+{
+  "id": "dlr-tianas-bayou-adventure",
+  "file": "models/dlr-tianas-bayou-adventure.glb",
+  "detail": "models/dlr-tianas-bayou-adventure.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dlr-tianas-bayou-adventure.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "description": "A log flume in a mountain grown over with vines, with a 16 m drop beside a boathouse, the Tiana's Foods water tower and a yellow entrance barn. Rebuilt from Splash Mountain and opened in November 2024.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the ride and its landscape",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Tony Baxter",
+      "kind": "person",
+      "role": "designer of Splash Mountain, whose mountain the ride keeps",
+      "url": "https://en.wikipedia.org/wiki/Tony_Baxter"
+    },
+    {
+      "name": "Malaika Favorite",
+      "kind": "person",
+      "role": "artist of the murals at the entrance (2024)",
+      "url": "https://en.wikipedia.org/wiki/Malaika_Favorite"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "log-flume",
+    "rockwork"
+  ],
+  "references": [
+    {
+      "title": "USGS 3D Elevation Program lidar, CA_CaliforniaGaps_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap, Tiana's Bayou Adventure",
+      "url": "https://www.openstreetmap.org/way/361504826",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tiana%27s_Bayou_Adventure"
+    },
+    {
+      "title": "How Disney Brought Tiana's Water Tower to Life at Magic Kingdom (WDWMagic, 2024)",
+      "url": "https://www.wdwmagic.com/attractions/tianas-bayou-adventure/news/28may2024-how-disney-brought-tianas-water-tower-to-life-at-magic-kingdom.htm"
+    },
+    {
+      "title": "Malaika Favorite (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Malaika_Favorite"
+    },
+    {
+      "title": "Tony Baxter (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tony_Baxter"
+    },
+    {
+      "title": "Tiana's Bayou Adventure Disneyland - 54392346925",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiana%27s_Bayou_Adventure_Disneyland_-_54392346925.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure at Disneyland",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiana%27s_Bayou_Adventure_at_Disneyland.jpg",
+      "author": "Contributor19",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure Disneyland - 54392161964",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiana%27s_Bayou_Adventure_Disneyland_-_54392161964.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54392205288/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54267964137/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tiana’s Bayou Adventure",
+      "url": "https://www.flickr.com/photos/jcookfisher/54684868253/",
+      "author": "Jonathan Cook-Fisher",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Lillies, Tiana's Bayou Adventure, Critter Country, Disneyland",
+      "url": "https://www.flickr.com/photos/doctorow/54114167348/",
+      "author": "Cory Doctorow",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54269092143/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54269093784/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54267963567/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54391976651/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure sign at Disneyland",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiana%27s_Bayou_Adventure_sign_at_Disneyland.jpg",
+      "author": "Contributor19",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure sign",
+      "url": "https://www.flickr.com/photos/daveynin/55359474925/",
+      "author": "daveynin",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure (Disneyland) 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiana%27s_Bayou_Adventure_(Disneyland)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tiana's Bayou Adventure construction, May 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiana%27s_Bayou_Adventure_construction,_May_2024.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

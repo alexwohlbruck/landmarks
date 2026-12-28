@@ -1,0 +1,14 @@
+{
+  "id": "wdw-beasts-castle",
+  "name": "Beast's Castle",
+  "model": "wdw-beasts-castle",
+  "lng": -81.58085,
+  "lat": 28.42138,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/296374537"
+  ],
+  "place": "walt-disney-world"
+}
