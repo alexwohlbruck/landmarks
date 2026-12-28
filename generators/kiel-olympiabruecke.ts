@@ -16,8 +16,8 @@
  *
  * Roadway: the map draws the road. The model was built to a road at 47.9 m over the canal, falling as a parabola to 40.4 m at y = +-261.
  *   A plate lies 0.3 m under the road and closes the box; the footway on the east side is the model's own. OSM's height=42 is the
- *   clearance, not the deck: a map that takes it for the roadway draws the road about 6 m too low, inside the girder. That
- *   is to be mended in OSM with `ele` on the road's nodes (docs/bridge-heights.md), not here.
+ *   clearance, not the deck: a map that takes it for the roadway draws the road about 6 m too low, inside the girder. The
+ *   road's true heights are in catalog/roadways/ (docs/bridge-heights.md), for both bridges.
  * The screen on the west edge is drawn as in 2020 (Fabian Horst's photo); older photos show a fence of rails with a bent top there.
  * Left out: the wires over the screens, the orange inspection gantry that travels under the deck, road signs, stairs, graffiti.
  *
