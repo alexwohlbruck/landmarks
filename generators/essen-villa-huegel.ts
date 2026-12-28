@@ -612,7 +612,7 @@ export function build(detail: boolean) {
     balcony([P(w, 40.45), P(w, y1), P(-w, y1), P(-w, 40.45)], 12.45, 1.05, both.flatMap((g) => [P(g * 4.99, y1 - 0.18), P(g * 3.5, y1 - 0.18)]))
     if (detail) for (const g of both) for (const x of [4.9, 3.5]) lathe(copper, CX + g * x, y1 - 0.2, [[0.16, 13.6], [0.12, 13.75], [0.42, 14.1], [0.34, 14.2]], 8)
     // curved drive ramps either side, solid to the ground
-    for (const g of both) ramp(CX, g, 5.3, 15.6, 40.4, 47.2, 44.6, FL - 0.02, FORE + 0.12)
+    for (const g of both) ramp(CX, g, 5.3, detail ? 15.6 : 15.5, 40.4, 47.2, 44.6, FL - 0.02, FORE + 0.12)
   }
   /** A drive ramp from a porch's side to the forecourt, its outer kerb curved. */
   function ramp(cx: number, g: number, x0: number, x1: number, yi: number, yo: number, ye: number, z0: number, z1: number) {
