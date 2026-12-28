@@ -1,0 +1,17 @@
+{
+  "id": "essen-abtei-werden",
+  "name": "Abtei Werden",
+  "model": "essen-abtei-werden",
+  "place": "essen",
+  "lng": 7.004449,
+  "lat": 51.387545,
+  "bearing": 351,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q688373",
+  "replaces": [
+    "relation/12930727",
+    "way/163742522",
+    "way/961619090"
+  ]
+}
