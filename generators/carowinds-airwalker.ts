@@ -7,8 +7,8 @@
  * middle of the track. A Zamperla Disk'O (Aeronautica Landing, 7 April 2023)
  * dressed as a wing-walker's biplane: a half-pipe of two box rails, and on it a
  * turning red wing with six rows of seats, a steel engine house, a propeller and
- * a twin tail; behind it a billboard that carries the ride's name. Drawn at
- * rest, loading: the wing lies along the track, the nose toward the billboard.
+ * a twin tail; behind it a billboard that carries the ride's name. At rest,
+ * loading, the wing lies along the track, the nose toward the billboard.
  *
  * Measured
  * - Lidar USGS_LPC_SC_Northern_D24 (9 December 2024, public domain), ride
@@ -41,14 +41,23 @@
  * No bare metal: rails, engine house and engine are painted silver and
  * shaded with a brush, as the area's other rides are.
  *
- * It ships still. The wing and all it carries is one node on its pivot, so it can
- * turn and travel as the real one does.
+ * It moves, close up only (see "Animation" in STYLE.md). There are no arms: a black
+ * cart rides the rails and the wing turns on top of it, as photo 53006844804
+ * shows, so the cart is one node that travels the arc and the wing a second on it.
+ * A 64 s loop: it stands loading, swings up both ends in turn, higher each time,
+ * to 52 degrees (the cart's wheels then stop 2 m short of the rails' ends), dies
+ * down and stops, while the wing makes eight turns. Known: 12 to 13 turns a
+ * minute (Zamperla, for the Disk'O 24, the plain form of the ride; 12 here), 120 s
+ * a ride (shortened). The swing keeps the time of a pendulum on this arc, about 7
+ * to 7.5 s there and back, 9 m/s at the bottom. Estimated: the height of the
+ * swing, the way the wing turns, the number of swings.
  */
-import { Part, sub, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { Part, sub, writeGlb, type AnimationSpec, type MaterialSpec, type NodeSpec, type V3 } from './mesh'
 import { FLOODLIGHT, finish } from './palette'
 import { TAU, add, bar, deg, mul, poly, prism } from './carowinds-windseeker'
 import { cutout } from './carowinds-fury-325'
 import { disc, spin, type Pt } from './carowinds-air-racers'
+import { about, keyTimes, smooth, turned, type Run } from './ride-motion'
 
 /**
  * The ride's floor (196.13 m NAVD88 in the lidar) over y = 0, the lowest map
@@ -139,7 +148,7 @@ function track(S: Set, detail: boolean) {
 // ---------------------------------------------------------------- wing ----
 const DECK = 1.5
 /** The wing about its pivot: a along it, b toward the nose, z over its underside. */
-function wing(S: Set, detail: boolean) {
+function wing(S: Set, cart: Set, detail: boolean) {
   const f: At = (a, b, z) => add(mul(U, a), add(mul(V, b), [0, 0, z]))
   // the plate, its tips cut back and turned up a little
   for (const s of [-1, 1]) {
@@ -187,8 +196,8 @@ function wing(S: Set, detail: boolean) {
     bar(S.steel, f(s * 0.6, -1.02, 0.5), f(s * 0.6, -2.0, 1.45), 0.04, detail ? 4 : 3); bar(S.steel, f(s * 0.6, -1.02, 1.0), f(s * 0.6, -1.75, 1.45), 0.03, 3)
   }
   // the undercarriage, down to the rails
-  block(S.dark, f, -1.3, 1.3, -0.75, 0.75, -0.42, 0, 'b')
-  for (const a of [-1.2, 1.2]) for (const b of [-1, 1]) block(S.dark, f, a - 0.3, a + 0.3, b * 1.07 - 0.2, b * 1.07 + 0.2, -0.68 + 0.045 * 1.4, -0.18)
+  block(cart.dark, f, -1.3, 1.3, -0.75, 0.75, -0.42, 0, detail ? '' : 'b')
+  for (const a of [-1.2, 1.2]) for (const b of [-1, 1]) block(cart.dark, f, a - 0.3, a + 0.3, b * 1.07 - 0.2, b * 1.07 + 0.2, -0.68 + 0.045 * 1.4, -0.18)
 }
 
 // ----------------------------------------------------------- billboard ----
@@ -321,10 +330,28 @@ function site(S: Set, detail: boolean) {
   }
 }
 
+// ---------------------------------------------------------------- motion ----
+const LOOP = 64, SPIN: Run = { start: 6, up: 8, down: 8, end: 54 }, PIVOT = MID - DECK
+/** The cart's place on the arc, radians from the bottom, north positive: a pendulum whose swing grows and dies. */
+const swings = (() => {
+  const from = 4, to = 60, dt = 0.01, high = (t: number) => deg(52) * Math.min(smooth((t - from) / 20), smooth((to - t) / 18)), at = [0]
+  for (let t = 0, p = 0; t < LOOP; t += dt) { const a = high(t); if (t > from) p += (dt * Math.sqrt(9.81 / PIVOT)) / (1 + a ** 2 / 16 + (11 * a ** 4) / 3072); at.push(high(t + dt) * Math.sin(p)) }
+  return (t: number) => at[Math.min(at.length - 1, Math.round(t / dt))]
+})()
+function motion(): AnimationSpec {
+  const place = (t: number): V3 => at(PIVOT * Math.sin(swings(t)), 0, MID - PIVOT * Math.cos(swings(t))), yaw = (t: number) => turned(SPIN, 8, t)
+  const times = keyTimes(LOOP, 0.02, 0.025, [yaw], [(t) => PIVOT * Math.sin(swings(t)), (t) => PIVOT * Math.cos(swings(t))])
+  return { name: 'ride', times, channels: [
+    { node: 0, path: 'translation', values: times.map(place) },
+    { node: 0, path: 'rotation', values: times.map((t) => about(V, swings(t))) },
+    { node: 1, path: 'rotation', values: times.map((t) => about([0, 0, 1], yaw(t))) },
+  ] }
+}
+
 // ---------------------------------------------------------------- output ----
 async function write(detail: boolean) {
-  const S = newSet(), C = newSet()
-  track(S, detail); billboard(S, detail); site(S, detail); wing(C, detail)
+  const S = newSet(), C = newSet(), cart = detail ? newSet() : C
+  track(S, detail); billboard(S, detail); site(S, detail); wing(C, cart, detail)
   // the goosenecks light the billboard from its foot, floodlights and bulbs the ride
   const lit = (k: K, moving: boolean): MaterialSpec => (k === 'neon' || k === 'window' ? M[k] : {
     ...M[k], floodlight: (p, n) => {
@@ -343,11 +370,14 @@ async function write(detail: boolean) {
     }
     return [...out].map(([k, part]) => ({ part, material: lit(k, moving) }))
   }
-  const root = list(S, false), car = list(C, true)
+  const root = list(S, false), car = list(C, true), under = detail ? list(cart, true) : []
+  const nodes: NodeSpec[] = detail
+    ? [{ name: 'cart', translation: at(0, 0, DECK), parts: under }, { name: 'wing', parent: 0, translation: [0, 0, 0], parts: car }]
+    : [{ name: 'wing', translation: at(0, 0, DECK), parts: car }]
   const glb = writeGlb('The Airwalker', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: TOP + G,
-  }, { nodes: [{ name: 'wing', translation: at(0, 0, DECK), parts: car }] })
-  const all = [...root, ...car], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
+  }, detail ? { nodes, animation: motion() } : { nodes })
+  const all = [...root, ...under, ...car], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 14_000 : 3000)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)
   const out = new URL(`../models/carowinds-airwalker${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
