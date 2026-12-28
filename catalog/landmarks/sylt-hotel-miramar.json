@@ -1,0 +1,15 @@
+{
+  "id": "sylt-hotel-miramar",
+  "name": "Hotel Miramar",
+  "model": "sylt-hotel-miramar",
+  "place": "sylt",
+  "lng": 8.2984959,
+  "lat": 54.9074799,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/187989905"
+  ],
+  "wikidata": "Q111852103"
+}
