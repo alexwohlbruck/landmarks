@@ -1,0 +1,147 @@
+{
+  "id": "kiel-flandernbunker",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "bunker",
+    "memorial",
+    "museum",
+    "concrete"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-flandernbunker.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Flandernbunker (way 135782286)",
+      "url": "https://www.openstreetmap.org/way/135782286",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Flandernbunker",
+      "url": "https://de.wikipedia.org/wiki/Flandernbunker",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Frontseite Flandernbunker.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Frontseite_Flandernbunker.jpg",
+      "author": "Navigator25",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rückseite Flandernbunker.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:R%C3%BCckseite_Flandernbunker.jpg",
+      "author": "Navigator25",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Seite Flandernbunker.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Seite_Flandernbunker.jpg",
+      "author": "Navigator25",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Seitenansicht Flandernbunker.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Seitenansicht_Flandernbunker.jpg",
+      "author": "Navigator25",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Seitenansicht Flandernbunker mit Bäumen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Seitenansicht_Flandernbunker_mit_B%C3%A4umen.jpg",
+      "author": "Navigator25",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dach Flandernbunker mit Lüftungsschacht und Propeller eines Bombers.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dach_Flandernbunker_mit_L%C3%BCftungsschacht_und_Propeller_eines_Bombers.jpg",
+      "author": "Navigator25",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Frontseite FlandernbunkerEingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Frontseite_FlandernbunkerEingang.jpg",
+      "author": "Navigator25",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20250702 flandernbunker.kiel foto.senenko.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20250702_flandernbunker.kiel_foto.senenko.jpg",
+      "author": "Niqel",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Flandernbunker (Kiel)-msu-2023-0I9A-9018-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flandernbunker_(Kiel)-msu-2023-0I9A-9018-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Flandernbunker (Kiel)-msu-2023-0I9A-9029-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flandernbunker_(Kiel)-msu-2023-0I9A-9029-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Museumsnacht Kiel (05) Flandernbunker-1 (36758875691).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museumsnacht_Kiel_(05)_Flandernbunker-1_(36758875691).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Museumsnacht Kiel (13) Flandernbunker (36804393631).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museumsnacht_Kiel_(13)_Flandernbunker_(36804393631).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Flandernbunker (Kiel)-msu-2023-0I9A-9116-9116.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flandernbunker_(Kiel)-msu-2023-0I9A-9116-9116.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Matthias Suessen -5384.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Matthias_Suessen_-5384.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "KI Flandernbunker.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:KI_Flandernbunker.JPG",
+      "author": "Wusel007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Flandernbunker (Kiel)-msu-2023-0I9A-9104-9104.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flandernbunker_(Kiel)-msu-2023-0I9A-9104-9104.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-flandernbunker.glb",
+  "source": "generators/kiel-flandernbunker.ts"
+}
