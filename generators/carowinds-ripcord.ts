@@ -6,8 +6,7 @@
  * Map frame: x east, y north, z up, metres; bearing 0. The origin is under the
  * crown of the arch. A Dual Swing Skycoaster (opened 1995, moved here beside
  * Nighthawk's lake in 2014): flyers hang from the arch on cables, are winched
- * back to the top of one of two rear towers, and pull the cord. Drawn at rest,
- * the loading lifts down and the flight cables hanging over them.
+ * back to the top of one of two rear towers, and pull the cord.
  * y = 0 is the lowest map terrain under the model; the lawn is G above it.
  *
  * It stands today: arch and towers are in the NAIP aerials of 28 April and 23
@@ -37,6 +36,21 @@
  *   3.0; Yelderberry, "Xtreme Skyflyer (California's Great America)
  *   2024-07-16 1", CC BY-SA 4.0: arms, flight and tow cables.
  *
+ * It moves (see "Animation" in STYLE.md), in the close-up model only: an 84 s
+ * loop, the south flight 8 s behind the north one. Frame 0 is at rest, the
+ * loading lifts down and the flight cables hanging over them. The tow line is
+ * hooked on, hoists the bar back to its tower, lets go, and the bar swings.
+ * - Known: a winch hauls the flyers back to the top of the launch tower, they
+ *   let go themselves and swing to and fro until brought to rest (Wikipedia
+ *   "Skycoaster"); the cables' length, from the measured arms.
+ * - Worked out: a pendulum of 44.3 m let go at 77 degrees, 37 m up. It passes
+ *   the bottom at about 22 m/s (50 mph) and takes about 14 s to and fro.
+ * - Estimated: the 77 degrees and the drag. Hoist, dying away and the walk
+ *   back with the tow line are quicker than in life; a real flight lasts minutes.
+ * The bar flies empty, as it hangs at rest. The tow line is eight rigid
+ * lengths that slide along one another as the winch draws it in; the line from
+ * the tower to the winch, and the lifts' rise to the flyers, are left out.
+ *
  * Estimated: the bracing's spacing, how low the cables hang, the tow lines'
  * lower ends. Invented: the booth's south and east sides, drawn as its north.
  *
@@ -47,11 +61,12 @@
  * steel is weathered and rusting. Left out: the sign, whose only photo is not
  * open; the pier over the lake, fences and paving, which are the map's.
  */
-import { lerp, Part, writeGlb, type V3 } from './mesh'
+import { axisAngle, lerp, Part, sub, writeGlb, type ChannelSpec, type NodeSpec, type V3 } from './mesh'
 import { add, bar, box, poly, prism } from './carowinds-windseeker'
 import { tube } from './heidepark-krake'
-import { cable, lattice, line } from './carowinds-slingshot'
+import { cable, lattice, line, rope, ropeChannels } from './carowinds-slingshot'
 import { finish } from './palette'
+import { keyTimes, smooth } from './ride-motion'
 
 const G = 1.1
 const z = (h: number) => h + G
@@ -87,7 +102,49 @@ const M = {
 }
 type K = keyof typeof M
 
+// --------------------------------------------------------------- motion ----
+const LOOP = 84, LAG = 8, ARM = 46.45 // the cables' pin, just under the arm at 46.7 m
+const HOIST = 7, TOPPED = 25, RELEASE = 27, CATCH = 60, STILL = 70, UP = (77 * Math.PI) / 180
+/** The free swing: the angle back from plumb every 0.01 s after the release. */
+const SWING = (() => {
+  const out = [UP]
+  let a = UP, w = 0
+  for (let i = 0; i < 6000; i++) {
+    w += (-(9.81 / 44.3) * Math.sin(a) - 0.08 * w - 0.02 * w * Math.abs(w)) * 0.01
+    a += w * 0.01
+    out.push(a)
+  }
+  return out
+})()
+/** The flight cables' angle back towards the tower, t s into one side's own flight. */
+const back = (t: number) => {
+  if (t <= RELEASE) return UP * smooth((t - HOIST) / (TOPPED - HOIST))
+  if (t >= STILL) return 0
+  const i = (t - RELEASE) / 0.01, k = Math.floor(i)
+  return lerp(SWING[k], SWING[k + 1], i - k) * (1 - smooth((t - CATCH) / (STILL - CATCH)))
+}
+type Flight = { X: number; Y: number; head: V3; rest: V3 }
+/** Where the bar's rear end is, on which the tow line pulls. */
+const hook = (f: Flight, t: number): V3 => {
+  const a = back(t), x = f.X - 0.4, d = 2.4 - ARM
+  return [x * Math.cos(a) + d * Math.sin(a), f.Y, z(ARM) - x * Math.sin(a) + d * Math.cos(a)]
+}
+/** The tow line's lower end: at the lift, on the bar, hanging from the tower's head, paid out, walked back. */
+function tow(f: Flight, t: number): V3 {
+  if (t <= HOIST) return line(f.rest, hook(f, 0), smooth((t - 4) / 3))
+  if (t <= RELEASE) return hook(f, t)
+  const o = sub(hook(f, RELEASE), f.head), l0 = Math.hypot(o[0], o[2]), s = t - RELEASE
+  const hang = (u: number): V3 => {
+    const e = Math.exp(-u / 1.5) * (1 + u / 1.5), a = lerp(0.1, Math.atan2(o[0], -o[2]), e), l = lerp(l0, f.head[2] - z(1.6), smooth((u - 23) / 13))
+    return [f.head[0] + l * Math.sin(a), f.head[1] + o[1] * e, f.head[2] - l * Math.cos(a)]
+  }
+  const k = smooth((t - 63) / 12)                  // carried over the winch on the way
+  return add(line(hang(s), f.rest, k), [0, 0, 12 * k * (1 - k)])
+}
+const towSag = (t: number) => 2.5 * (t < 40 ? 1 - smooth((t - 4) / 3) : smooth((t - 63) / 12))
+
 function build(detail: boolean) {
+  const flights: Flight[] = []
   const S = Object.fromEntries(Object.keys(M).map((k) => [k, new Part()])) as Record<K, Part>
 
   // -------------------------------------------------------------- arch ----
@@ -124,10 +181,15 @@ function build(detail: boolean) {
     if (detail) for (const [dx, dy, w, d] of [[-1.85, 0, 0.3, 0.9], [1.85, 0, 0.3, 0.9], [0, -1.55, 1.1, 0.25], [0, 1.55, 1.1, 0.25]]) // the folded gates
       box(S.cable, X + dx - w, X + dx + w, Y + dy - d, Y + dy + d, 0, z(0.16), 'a')
     // Flight cables, hanging plumb from the arm in a pair.
-    for (const e of detail ? [-0.25, 0.25] : [0]) bar(S.cable, [e * 0.6, Y + e * 0.4, z(46.7)], [X + e, Y, z(2.4)], detail ? 0.03 : 0.09, 3)
-    if (detail) bar(S.cable, [X - 0.4, Y, z(2.4)], [X + 0.4, Y, z(2.4)], 0.05, 3, true)
+    if (detail) { // a yoke under the arm, with the pin that they hang on
+      bar(S.steel, [-0.3, Y, z(46.7)], [0.3, Y, z(46.7)], 0.05, 3); bar(S.steel, [-0.16, Y, z(ARM)], [0.16, Y, z(ARM)], 0.05, 3, true)
+      for (const x of [-0.14, 0.14]) bar(S.steel, [x, Y, z(ARM)], [x, Y, z(46.7)], 0.04, 3)
+    }
+    else bar(S.cable, [0, Y, z(46.7)], [X, Y, z(2.4)], 0.09, 3)
     // The tow line, from the tower's head down to the lift.
-    cable(S.cable, [TX + 0.4, head, z(46.3)], [X - 1.4, Y, z(1.2)], detail ? 0.03 : 0.085, detail ? 8 : 4, 2.5)
+    const top: V3 = [TX + 0.4, head, z(46.3)], end: V3 = [X - 1.4, Y, z(1.2)]
+    if (detail) flights.push({ X, Y, head: top, rest: end }) // these move, see `write`
+    else cable(S.cable, top, end, 0.085, 4, 2.5)
     const wx = -21.9, wy = s > 0 ? 6.4 : -6.5
     box(S.blue, wx - 1.1, wx + 1.1, wy - 0.8, wy + 0.8, 0, z(1.15), 'a')
     box(S.blue, wx - 1.1, wx - 0.35, wy - 0.4, wy + 0.4, z(1.15), z(2.35), 'a')
@@ -155,21 +217,39 @@ function build(detail: boolean) {
   }
   for (const [x, y] of [[a1 + 0.1, b0 - 0.1], [a1 + 0.1, b1 + 0.1], [x0 + 0.3, y0 + 0.4], [x0 + 0.3, y1 - 0.4], ...(detail ? [[a1 + 0.1, 0.05], [21, b0 - 0.1], [21, b1 + 0.1]] : [])])
     bar(S.cream, [x, y, 0], [x, y, roof(x) - 0.3], 0.15, detail ? 4 : 3)
-  return S
+  return { S, flights }
 }
 
 const ring = (x: number, y: number, a: number, b: number, h: number): V3[] => [[x - a, y - b, h], [x + a, y - b, h], [x + a, y + b, h], [x - a, y + b, h]]
 
 async function write(detail: boolean) {
-  const S = build(detail), root = (Object.keys(M) as K[]).map((k) => ({ part: S[k], material: M[k] }))
+  const { S, flights } = build(detail), root = (Object.keys(M) as K[]).map((k) => ({ part: S[k], material: M[k] }))
+  const nodes: NodeSpec[] = [], channels: ChannelSpec[] = [], own = (i: number, t: number) => t - (flights[i].Y > 0 ? 0 : LAG)
+  const ropes = flights.map((f) => rope(f.head, f.rest, 8, 2.5)), lines = flights.map((f, i) => (t: number) => ropes[i].at(f.head, tow(f, own(i, t)), towSag(own(i, t))))
+  const times = detail ? keyTimes(LOOP, 0.1, 0.12, [], flights.flatMap((f, i) => [
+    (t: number) => 44.3 * back(own(i, t)), ...[0, 1, 2].map((c) => (t: number) => tow(f, own(i, t))[c]), (t: number) => lines[i](t)[4].p[2],
+  ])) : []
+  for (const [i, f] of flights.entries()) {
+    const side = f.Y > 0 ? 'north' : 'south', bars = new Part(), o: V3 = [0, f.Y, z(ARM)], at = (x: number, y: number, h: number) => sub([x, y, z(h)], o)
+    for (const e of [-0.25, 0.25]) bar(bars, at(e * 0.6, f.Y + e * 0.4, ARM), at(f.X + e, f.Y, 2.4), 0.03, 3)
+    bar(bars, at(f.X - 0.4, f.Y, 2.4), at(f.X + 0.4, f.Y, 2.4), 0.05, 3, true)
+    channels.push({ node: nodes.length, path: 'rotation', values: times.map((t) => axisAngle([0, 1, 0], back(own(i, t)))) })
+    nodes.push({ name: `flight-${side}`, translation: o, parts: [{ part: bars, material: M.cable }] })
+    channels.push(...ropeChannels(nodes.length, times.map(lines[i])))
+    ropes[i].starts.forEach((p, k) => {
+      const part = new Part()
+      bar(part, [0, 0, 0], sub(ropes[i].ends[k], p), 0.03, 3)
+      nodes.push({ name: `tow-${side}-${k + 1}`, translation: p, parts: [{ part, material: M.cable }] })
+    })
+  }
   const glb = writeGlb('RipCord', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 53 + G,
-  })
-  const count = root.reduce((s, { part }) => s + part.triangles, 0)
+  }, detail ? { nodes, animation: { name: 'flight', times, channels } } : {})
+  const count = [...root, ...nodes.flatMap((n) => n.parts)].reduce((s, { part }) => s + part.triangles, 0)
   if (count > (detail ? 40_000 : 5000) || glb.length > (detail ? 1_500_000 : 250_000)) throw new Error(`Over budget: ${count} triangles, ${glb.length} bytes`)
   const out = new URL(`../models/carowinds-ripcord${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
   await Bun.write(out, glb)
-  console.log(`${out}: ${count} triangles, ${glb.length} bytes`)
+  console.log(`${out}: ${count} triangles, ${glb.length} bytes${detail ? `, ${times.length} keys` : ''}`)
 }
 
 if (import.meta.main) {
