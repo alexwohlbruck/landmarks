@@ -42,6 +42,11 @@
       "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Jul_2019_75.jpg",
       "author": "Epicgenius",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sling Shot (height and speed)",
+      "url": "https://lunaparknyc.com/rides/sling-shot/",
+      "author": "Luna Park"
     }
   ],
   "file": "models/nyc-slingshot.glb",

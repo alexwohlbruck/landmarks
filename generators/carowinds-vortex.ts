@@ -362,13 +362,13 @@ function station(P: Parts, fine: boolean) {
   for (const [q, o] of [[[[-5.83, -5.9], [-5.83, -4]], mul(e, -1)], [[[-5.4, -6.33], [-3.3, -6.33]], mul(n, -1)]] as [P2[], V3][]) poly(fine ? P.window : P.black, [S(...q[0], FLOOR + 1), S(...q[1], FLOOR + 1), S(...q[1], FLOOR + 2.3), S(...q[0], FLOOR + 2.3)], o)
   if (fine) {
     rail(P.black, [S(-2.4, -6.9, FLOOR), S(1.9, -6.9, FLOOR)]); rail(P.black, [S(3.4, -6.9, FLOOR), S(7.9, -6.9, FLOOR), S(7.9, -1.6, FLOOR)]); rail(P.black, [S(7.9, 0.7, FLOOR), S(7.9, 6.1, FLOOR), S(-6.3, 6.1, FLOOR), S(-6.3, 0.7, FLOOR)])
-    // The stairs: down along the south edge to a landing, and back to the ground.
+    // The stairs: down along the south edge to a landing, and back to the ground, 0.3 m into the map's.
     const flight = (a: V3, b: V3) => {
       const d = sub(b, a), side = mul(n, 0.75), N = Math.round(Math.abs(d[2]) / 0.3)
       for (let i = 0; i < N; i++) { const c = add(a, mul(d, (i + 0.5) / N)); slab(P.pale, c, mul([d[0], d[1], 0], 0.46 / N), side, [0, 0, 0.05], 'bB') }
       for (const s of [1, -1]) rail(P.black, [add(a, mul(side, s)), add(b, mul(side, s))])
     }
-    flight(S(2.4, -7.8, FLOOR), S(5.5, -7.8, 197.75)); box(P.pale, 5.4, 7.5, -10.2, -7, 197.6, 197.75); flight(S(5.5, -9.4, 197.75), S(1.2, -9.4, G)); box(P.pale, 1.9, 3.4, -8.5, -6.9, FLOOR - 0.12, FLOOR)
+    flight(S(2.4, -7.8, FLOOR), S(5.5, -7.8, 197.75)); box(P.pale, 5.4, 7.5, -10.2, -7, 197.6, 197.75); flight(S(5.5, -9.4, 197.75), S(0.15, -9.4, G - 0.7)); box(P.pale, 1.9, 3.4, -8.5, -6.9, FLOOR - 0.12, FLOOR)
     for (const a of [5.6, 7.3]) box(P.black, a - 0.08, a + 0.08, -10.1, -9.94, G - 0.6, 197.6, 'dD')
   }
   // The round lights in the eaves.

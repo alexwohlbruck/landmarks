@@ -368,11 +368,27 @@ function buildings(P: Parts, F: TrackFrame[], fine: boolean) {
     const mid = [a, 5, 9.3, 13, b].map((y): P2 => [tr(y), y])
     for (let i = 0; i + 1 < mid.length; i++) for (const s of [1, -1]) { const [[x0, y0], [x1, y1]] = [mid[i], mid[i + 1]], k = 1.15 * s; poly(P.wood, [X.q(x0 + k, y0, fl), X.q(x1 + k, y1, fl), X.q(s * w, y1, fl), X.q(s * w, y0, fl)], Z); poly(P.wood, [X.q(x0 + k, y0, fl), X.q(x1 + k, y1, fl), X.q(x1 + k, y1, 199.4), X.q(x0 + k, y0, 199.4)], mul(X.u, -s)); if (i === 0 || i === mid.length - 2) { const y = i ? y1 : y0, x = i ? x1 : x0; poly(P.wood, [X.q(x + k, y, 199.4), X.q(s * w, y, 199.4), X.q(s * w, y, fl), X.q(x + k, y, fl)], mul(X.v, i ? 1 : -1)) } }
     poly(P.grey, [X.q(-w, a, 199.4), X.q(w, a, 199.4), X.q(w, b, 199.4), X.q(-w, b, 199.4)], Z)
-    // The stairs up from the queue on the west side: a landing and a covered flight.
-    X.box(P.wood, -9.4, -w, 8.6, 15, 200.95, 201.2); for (const [x, y] of [[-9.2, 8.8], [-9.2, 14.8]] as P2[]) post(X, x, y, g - 2, 200.95)
-    const st = [X.q(-9.4, 9.2, 201.1), X.q(-9.4, 12.2, 201.1), X.q(-15.6, 12.2, 197), X.q(-15.6, 9.2, 197)]
-    poly(P.wood, st, Z, true)
-    if (fine) { rail(P.wood, st[0], st[3]); rail(P.wood, st[1], st[2]); rail(P.wood, X.q(-9.4, 12.4, 201.2), X.q(-9.4, 15, 201.2)); rail(P.wood, X.q(-9.4, 15, 201.2), X.q(-w, 15, 201.2)) } }
+    // The stairs on the west side, measured in the lidar of 2024: a deck along the barn, two flights side by side down
+    // to landings, and from each a last flight along the barn to the ground, one southwards and one northwards.
+    const flight = (foot: V3, head: V3, half: number) => {
+      const d = sub(head, foot), s = mul(unit([-d[1], d[0], 0]), half), N = Math.round(d[2] / 0.2)
+      if (!fine) { poly(P.wood, [add(foot, s), add(head, s), sub(head, s), sub(foot, s)], Z, true); return }
+      for (let i = 0; i < N; i++) { const c = add(foot, mul(d, (i + 0.5) / N)), h = mul([d[0], d[1], 0], 0.55 / N); poly(P.wood, [add(add(c, h), s), sub(add(c, h), s), sub(sub(c, h), s), add(sub(c, h), s)], Z, true) }
+      for (const k of [1, -1]) { const o = mul(s, k); slab(P.wood, add(add(foot, mul(d, 0.5)), add(o, [0, 0, -0.1])), mul(d, 0.5), mul(unit(s), 0.06), [0, 0, 0.17], 'aA'); rail(P.wood, add(foot, o), add(head, o)) }
+    }
+    const top = fl, low = 198.25, line = (...q: V3[]) => { if (fine) for (let i = 0; i + 1 < q.length; i++) rail(P.wood, q[i], q[i + 1]) }
+    X.box(P.wood, -8.2, -w, 5.8, 13.8, top - 0.25, top); for (const y of [6, 13.6]) post(X, -8, y, g - 1.9, top - 0.25)
+    line(X.q(-w, 5.8, top), X.q(-8.2, 5.8, top), X.q(-8.2, 9.2, top)); line(X.q(-8.2, 10.9, top), X.q(-8.2, 12.1, top)); line(X.q(-8.2, 13.8, top), X.q(-w, 13.8, top))
+    for (const [y, end, turn] of [[10.05, 9.2, -1], [12.95, 13.9, 1]]) {
+      // Doors stand behind the heads of the flights (estimated: the lidar sees only the deck).
+      poly(P.grey, [X.q(-w - 0.05, y - 0.7, top), X.q(-w - 0.05, y + 0.7, top), X.q(-w - 0.05, y + 0.7, top + 2.2), X.q(-w - 0.05, y - 0.7, top + 2.2)], mul(X.u, -1))
+      flight(X.q(-12.9, y, low), X.q(-8.2, y, top), 0.85)
+      const back = y - turn * 0.95
+      X.box(P.wood, -14.8, -12.9, Math.min(end, back), Math.max(end, back), low - 0.22, low)
+      line(X.q(-14.8, end, low), X.q(-14.8, back, low), X.q(-12.9, back, low)); line(X.q(-12.9, end, low), X.q(-12.9, y + turn * 0.85, low))
+      if (fine) for (const x of [-14.7, -13]) post(X, x, back + turn * 0.1, g - 1.9, low - 0.22, 0.09)
+      flight(X.q(-13.85, end + turn * 3.7, 195.35), X.q(-13.85, end, low), 0.9)
+    } }
 
   // ---- Granny's shed over the start of the first launch: a pale tin roof, steeper at the eaves, and a covered bridge across its south end.
   { const X = axes([31.35, -168.4], [30.05, -145.9]), L = 22.5, w = 5.35, prof: P2[] = [[-5.9, 200.2], [-3.1, 203], [0, 205], [3.1, 203], [5.9, 200.2]]

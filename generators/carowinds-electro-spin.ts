@@ -36,19 +36,35 @@
  * Night: the arm's bolts, the seat shells' bulbs and the sign's letters glow,
  * as on the ride in Dubai; no open night photo of this one was found.
  *
- * It ships still, but the arm and the star are nodes with their origins on
- * their own axes. No bare metal: everything is painted.
+ * It moves (see "Animation" in STYLE.md), in the close-up model only: a 72 s
+ * loop from the loading pose and back. Two rams first tip the whole support
+ * back about its foot, which lifts the star clear of the pad; then the star
+ * turns under the arm, the arm turns the star right over the top, and the six
+ * gondolas flip as they like. Known: the support's rise before anything turns,
+ * the backward running and the free gondolas (Wikipedia, "Top Scan"), 20 m of
+ * height and that both drives run either way (Mondial). The rams are the white
+ * posts with bright rods in photo 53006853124. No turning speed is published:
+ * 6.5 turns a minute for the arm and 12 for the star are estimates, and so is
+ * the support's tip of 11 degrees, which is what clears the pad: without it
+ * the star would dip 1.2 m into it. The gondolas are worked out as free
+ * pendulums (the arm's lower back corner, whose depth is an estimate, is cut
+ * back here to let them pass), a little heavier below their axle than above it, thrown about by
+ * the ride's own motion; the brake that settles them at the end is a guess.
+ *
+ * In the low model the arm and the star are nodes too, but still. No bare
+ * metal: everything is painted.
  * Left out: fences, gates, queue rails, the floodlight mast (its place is not
  * known), the banners' small print, the "It's a blast" photo board.
  *
  * The pad stands up to 2 m over the map's terrain, which is older than the
  * ride, so it is drawn, with its sides down to the ground.
  */
-import { Part, cross, writeGlb, type NodeSpec, type V3 } from './mesh'
+import { Part, axisAngle, cross, writeGlb, type ChannelSpec, type NodeSpec, type Quat, type V3 } from './mesh'
 import { finish, PALETTE } from './palette'
 import { triangulate } from './bremen-baumwollboerse'
 import { Pen, strokes, type Pt } from './lettering'
 import { P, TAU, add, bar, box, deg, lathe, mul, poly, prism, unit } from './carowinds-windseeker'
+import { both, keyTimes, smooth, turned, type Run } from './ride-motion'
 
 /** Height (NAVD88) of y = 0: 0.35 m under the lowest map terrain below the model, 5 cm more than the map sinks it, which keeps the pad's low edge out of the older terrain. */
 const DATUM = 193.42
@@ -144,12 +160,20 @@ function lights(S: Set, ring: Pt[], at: (u: number, v: number) => V3, out: V3, d
 }
 function buildArm(S: Set, detail: boolean) {
   const sec = (l: number, w: number, d: number, f = 0): V3[] => [arm(l, f, -w), arm(l, f, w), arm(l, -d, w), arm(l, -d, -w)]
-  prism(S.white, sec(-5.6, 0.95, 1.15), sec(-0.95, 0.8, 1.05), 'b')
+  if (detail) {   // its lower back corner is cut away, or the gondolas would strike it as they flip past
+    prism(S.white, sec(-5.6, 0.95, 0.55), sec(-4.8, 0.92, 1.13), 'b')
+    prism(S.white, sec(-4.8, 0.92, 1.13), sec(-0.95, 0.8, 1.05), 'ab')
+    // and its foot sits on the drum the star hangs from, as in photo 53007068675
+    const f = unit(sub1(U, mul(N, dot3(U, N)))), on = (u: number, t: number): V3 => add(HUB0, add(mul(N, 1.93), add(mul(f, u), mul(V, t))))
+    const a = sec(-5.55, 0.94, 0.58), b = [on(0.72, -0.72), on(0.72, 0.72), on(-0.72, 0.72), on(-0.72, -0.72)], m = mul([...a, ...b].reduce(add, [0, 0, 0] as V3), 1 / 8)
+    a.forEach((_, i) => { const j = (i + 1) % 4; for (const t of [[a[i], a[j], b[j]], [a[i], b[j], b[i]]]) poly(S.white, t, sub1(mul(t.reduce(add, [0, 0, 0] as V3), 1 / 3), m)) })
+  } else prism(S.white, sec(-5.6, 0.95, 1.15), sec(-0.95, 0.8, 1.05), 'b')
   prism(S.blue, sec(-0.95, 0.86, 1.1, 0.04), sec(0.95, 0.8, 1.05, 0.04))
   prism(S.white, sec(0.95, 0.74, 1), sec(6.2, 0.63, 0.85), 'ab')
   prism(S.sky, sec(6.2, 0.67, 0.9, 0.05), sec(7, 0.66, 0.9, 0.05))
   for (const b of BOLTS) lights(S, b, (u, v) => arm(v, 0, u), FRONT, detail)
-  for (const s of [-1, 1]) for (const b of SIDE) {
+  for (const s of [-1, 1]) for (const [n, whole] of SIDE.entries()) {
+    const b = detail && n === 1 ? whole.map(([f, l]): Pt => [f, l < -4 ? l + 0.35 : l]) : whole      // the rear band ends above that cut
     const w = (l: number) => (l < 0 ? 0.8 + (0.15 * (-l - 0.95)) / 4.65 : 0.74 - (0.11 * (l - 0.95)) / 5.25) + 0.01
     lights(S, b, (u, v) => arm(v, u, s * w(v)), mul(V, s), detail)
   }
@@ -172,7 +196,8 @@ const sub1 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 // ----------------------------------------------------------------- star ----
 /** Shell colours by gondola, counter-clockwise from the one at 23 degrees (numbers 4, 5, 6, 1, 2, 3 on their beams). */
 const SHELL: K[] = ['red', 'purple', 'blue', 'yellow', 'green', 'orange']
-function buildStar(S: Set, detail: boolean) {
+function buildStar(S0: Set, detail: boolean, gondolas?: Set[]) {
+  let S = S0
   const ring = (r: number, h: number, k: number, a0 = 0) => Array.from({ length: k }, (_, i) => star(r * Math.cos(a0 + (i / k) * TAU), r * Math.sin(a0 + (i / k) * TAU), h))
   const k = detail ? 16 : 8
   prism(S.white, ring(0.8, 1.2, k), ring(0.8, 1.95, k), 'a')
@@ -180,14 +205,16 @@ function buildStar(S: Set, detail: boolean) {
   prism(S.blue, ring(0.95, 0.62, 6, deg(-7)), ring(0.95, 1.22, 6, deg(-7)))
   prism(S.navy, ring(0.7, 0.2, detail ? 10 : 6), ring(0.7, 0.62, detail ? 10 : 6), 'b')
   for (let g = 0; g < 6; g++) {
+    S = S0
     const a = deg(23 + 60 * g), c = Math.cos(a), s = Math.sin(a)
     const at = (x: number, y: number, h: number) => star(x * c - y * s, x * s + y * c, h)
     const sec = (x: number, w: number, h0: number, h1: number): V3[] => [at(x, -w, h0), at(x, w, h0), at(x, w, h1), at(x, -w, h1)]
     prism(S.blue, sec(0.8, 0.3, 0.68, 1.16), sec(1.72, 0.19, 0.74, 1.1), 'ab')                       // stub arm
     const fl = (x: number) => Array.from({ length: detail ? 12 : 6 }, (_, i) => at(x, 0.32 * Math.cos((i / (detail ? 12 : 6)) * TAU), 0.92 + 0.32 * Math.sin((i / (detail ? 12 : 6)) * TAU)))
     prism(S.blue, fl(1.72), fl(1.84))
-    // gooseneck down to the beam the seats stand on
-    prism(S.sky, sec(1.84, 0.26, 0.56, 1.2), sec(2.1, 0.24, 0.16, 0.95), 'a')
+    // gooseneck down to the beam the seats stand on; close up it and all it carries flips about the flange
+    if (gondolas) S = gondolas[g]
+    prism(S.sky, sec(1.84, 0.26, 0.56, 1.2), sec(2.1, 0.24, 0.16, 0.95), gondolas ? '' : 'a')
     prism(S.sky, sec(2.1, 0.24, 0.16, 0.44), sec(5.35, 0.22, 0.2, 0.42), 'a')
     if (detail) prism(S.white, sec(2.12, 0.42, 0.45, 1.08), sec(2.26, 0.42, 0.45, 1.16))             // end box
     const shell = S[!detail && g === 5 ? 'red' : SHELL[g]], solid = (p: Part, pts: Pt[], x0: number, x1: number, skip = '') => prism(p, pts.map(([y, h]) => at(x0, y, h)), pts.map(([y, h]) => at(x1, y, h)), skip)
@@ -221,23 +248,27 @@ function buildStar(S: Set, detail: boolean) {
 
 // ------------------------------------------------------- what stands still ----
 const PAD: Pt[] = [[-52.4, -77], [-49, -73.7], [-44.2, -70.1], [-41, -70.4], [-38.9, -71.6], [-36, -75.1], [-35.6, -77.2], [-36.4, -83.5], [-43.2, -88.6], [-48, -84.3], [-51.2, -81.2]]
-function site(S: Set, detail: boolean) {
+function site(S0: Set, detail: boolean, lift?: { support: Set; body: Set[]; rod: Set[] }) {
+  let S = S0
   const drop = (q: V3[]): V3[] => q.map(([x, y]) => [x, y, 0])
   const top = PAD.map(([x, y]) => W(x, y, pad(x, y)))
   prism(S.cream, drop(top), top, 'a')
 
   // The support: a tapered leaning box, two posts with their journals, and the arm's bearing.
   const foot = 196.6
+  if (lift) S = lift.support
   prism(S.white, [st(-5, -1.1, foot - 3), st(-5, 1.1, foot - 3), st(-1.7, 0.95, foot - 0.2), st(-1.7, -0.95, foot - 0.2)], [st(-0.75, -0.62, 202.3), st(-0.75, 0.62, 202.3), st(0.35, 0.62, 202.1), st(0.35, -0.62, 202.1)], 'a')
   prism(S.white, [st(-0.75, -0.62, 202.3), st(-0.75, 0.62, 202.3), st(0.35, 0.62, 202.1), st(0.35, -0.62, 202.1)], [arm(0.5, -1.05, -0.55), arm(0.5, -1.05, 0.55), arm(-0.55, -1.05, 0.55), arm(-0.55, -1.05, -0.55)], 'ab')
   for (const s of [-1, 1]) {
-    const sq = (z: number, h: number): V3[] => [[-h, -h], [h, -h], [h, h], [-h, h]].map(([a, b]) => st(-0.95 + a, s * 1.22 + b, z))
-    prism(S.white, sq(foot - 0.6, 0.25), sq(200.6, 0.25), 'a')
-    if (detail) prism(S.white, sq(198.1, 0.3), sq(198.25, 0.3))
-    prism(S.white, sq(200.6, 0.1), sq(201.1, 0.1), 'ab')
+    const sq = (z: number, h: number): V3[] => [[-h, -h], [h, -h], [h, h], [-h, h]].map(([a, b]) => st(-0.95 + a, s * 1.22 + b, z)), k = s < 0 ? 0 : 1
+    const B = lift?.body[k] ?? S
+    prism(B.white, sq(foot - 0.6, 0.25), sq(200.6, 0.25), 'a')
+    if (detail) prism(B.white, sq(198.1, 0.3), sq(198.25, 0.3))
+    prism((lift?.rod[k] ?? S).white, sq(lift ? 199.6 : 200.6, 0.1), sq(201.1, 0.1), 'ab')          // the rod, close up with a metre of it inside the ram
     const j = (t: number) => Array.from({ length: detail ? 12 : 6 }, (_, i) => st(-0.95 + 0.42 * Math.cos((i / (detail ? 12 : 6)) * TAU), t, 201.45 + 0.42 * Math.sin((i / (detail ? 12 : 6)) * TAU)))
     prism(S.white, j(s * 0.45), j(s * 1.45), 'a')
   }
+  S = S0
 
   // The banner wall behind it: six banners on seven red posts, over a blue wall.
   const a = [-56.07, -82.32], b = [-43.57, -98.22], L = Math.hypot(b[0] - a[0], b[1] - a[1]), e: V3 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L, 0], n: V3 = [-e[1], e[0], 0]
@@ -340,12 +371,63 @@ function sign(S: Set, detail: boolean) {
   strokes(S.red, e.paths, { width: 0.12, depth: 0.02, flat: true, place: (u, v, w) => at((u - 1.4) * 0.19, 2.72 + v * 0.15, 0.08 + w) })
 }
 
+// --------------------------------------------------------------- motion ----
+const LOOP = 72, TIP = deg(11)
+const STAR_RUN: Run = { start: 8, up: 8, down: 8, end: 62 }, STAR_TURNS = -9    // backwards, for riders who face counter-clockwise
+const ARM_RUN: Run = { start: 11, up: 10, down: 10, end: 58 }, ARM_TURNS = -4
+const tipped = (t: number) => TIP * Math.min(smooth((t - 4) / 7), smooth((69 - t) / 8))
+const armed = (t: number) => turned(ARM_RUN, ARM_TURNS, t), starred = (t: number) => turned(STAR_RUN, STAR_TURNS, t)
+/** The support's foot, about which it tips back; and each ram's pin, at the pad's surface. */
+const FOOT = st(-3.8, 0, 196.6), PIN = [-1, 1].map((s) => st(-0.95, s * 1.22, 196.9)), JOURNAL = st(-0.95, 0, 201.45)
+/** The ram at a tip of `a`: its own lean, and how far its rod is out. */
+function ram(a: number) {
+  const at = (q: V3): Pt => { const d = sub1(q, FOOT); return [d[0] * U[0] + d[1] * U[1], d[2]] }, [x, z] = at(JOURNAL), [px, pz] = at(PIN[0])
+  const x1 = x * Math.cos(a) - z * Math.sin(a) - px, z1 = x * Math.sin(a) + z * Math.cos(a) - pz
+  return { lean: Math.atan2(z1, x1) - Math.atan2(z - pz, x - px), out: Math.hypot(x1, z1) - Math.hypot(x - px, z - pz) }
+}
+const BACK: V3 = [U[1], -U[0], 0]                                        // turning about it tips forward things up and back
+const spinQ = (q: Quat, v: V3): V3 => {
+  const [x, y, z, w] = q, u = cross([x, y, z], v), k = cross([x, y, z], u)
+  return [v[0] + 2 * (w * u[0] + k[0]), v[1] + 2 * (w * u[1] + k[1]), v[2] + 2 * (w * u[2] + k[2])]
+}
+/** Each gondola's flips, one angle every DT, as a free pendulum about its beam: out of true by the ride's motion, slowed by its bearing. */
+const DT = 0.01, AXLE = 0.92, BEAM = 3.8
+function flips(): number[][] {
+  const pivot = arm(0, -1.05, 0), hub = star(0, 0, AXLE), axes = Array.from({ length: 6 }, (_, g) => { const a = deg(23 + 60 * g); return add(mul(HU, Math.cos(a)), mul(HV, Math.sin(a))) })
+  const frame = (t: number) => { const s = axisAngle(BACK, tipped(t)), a = both(s, axisAngle(FRONT, armed(t))); return { s, a, q: both(a, axisAngle(N, starred(t))) } }
+  const n = Math.round(LOOP / DT), h = 0.02
+  const at = (t: number, g: number) => { const f = frame(t); return add(FOOT, add(spinQ(f.s, sub1(pivot, FOOT)), add(spinQ(f.a, sub1(hub, pivot)), spinQ(f.q, mul(axes[g], BEAM))))) }
+  const LOW = 0.12, GYR2 = 0.3                                          // the middle of mass below the axle, and the square of the radius of gyration
+  return axes.map((axis, g) => {
+    const out = [0], side = cross(axis, N)
+    let phi = 0, v = 0, before = 0
+    for (let i = 0; i < n; i++) {
+      const t = i * DT, p0 = at(t - h, g), p1 = at(t, g), p2 = at(t + h, g), q = frame(t).q, r = frame(t + DT).q
+      const acc = mul(add(add(p0, p2), mul(p1, -2)), 1 / h ** 2), felt: V3 = [-acc[0], -acc[1], -acc[2] - 9.81]
+      // the frame's own turning about the beam, which a free gondola does not follow
+      const d = both([-q[0], -q[1], -q[2], q[3]], r), about = (2 * (d[0] * axis[0] + d[1] * axis[1] + d[2] * axis[2]) * Math.sign(d[3] || 1)) / DT
+      const nq = spinQ(q, N), sq = spinQ(q, side), fn = dot3(felt, nq), fs = dot3(felt, sq)
+      // the low side points along -N turned by phi about the axis
+      const torque = (LOW * (Math.cos(phi) * fs * -1 + Math.sin(phi) * fn)) / GYR2, brake = smooth((t - 50) / 8)
+      v += (torque - 0.35 * v - brake * (2.6 * v + 5 * Math.sin(phi)) - (about - before) / DT) * DT
+      before = about; phi += v * DT
+      out.push(phi)
+    }
+    // the last hundredth of a turn is settled as the gondolas are latched for loading
+    const rest = Math.round(phi / TAU) * TAU, off = phi - rest
+    if (Math.abs(off) > 0.1) throw new Error(`gondola ${g} ends ${off.toFixed(2)} rad out of true`)
+    return out.map((x, i) => x - off * smooth((i * DT - LOOP + 8) / 8))
+  })
+}
+const dot3 = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
 // ---------------------------------------------------------------- output ----
 async function write(detail: boolean) {
   const root = newSet(), A = newSet(), R = newSet()
-  site(root, detail)
+  const lift = detail ? { support: newSet(), body: [newSet(), newSet()], rod: [newSet(), newSet()] } : undefined, gondolas = detail ? Array.from({ length: 6 }, newSet) : undefined
+  site(root, detail, lift)
   buildArm(A, detail)
-  buildStar(R, detail)
+  buildStar(R, detail, gondolas)
   const pivot = arm(0, -1.05, 0), hub = star(0, 0, 0.92)
   about(A, pivot)
   about(R, hub)
@@ -359,22 +441,45 @@ async function write(detail: boolean) {
     }
     return [...out].map(([k, part]) => ({ part, material: M[k] }))
   }
-  // Node 0 is the arm, about its bearing; the star hangs under it, about the hub.
+  // The arm, about its bearing; the star hangs under it, about the hub.
   const nodes: NodeSpec[] = [
     { name: 'arm', translation: pivot, parts: list(A) },
     { name: 'star', parent: 0, translation: sub1(hub, pivot), parts: list(R) },
   ]
+  const channels: ChannelSpec[] = []
+  let times = [0]
+  if (lift && gondolas) {   // close up: the support and its rams carry the arm, and the star its six gondolas
+    const flip = flips(), at = (g: number) => (t: number) => { const i = Math.min(flip[g].length - 1, t / DT), k = Math.floor(i); return flip[g][k] + ((flip[g][k + 1] ?? flip[g][k]) - flip[g][k]) * (i - k) }
+    times = keyTimes(LOOP, 0.1, 0.03, [armed, starred, ...gondolas.map((_, g) => at(g))], [(t) => tipped(t) * 5])
+    const turn = (node: number, axis: V3, f: (t: number) => number) => channels.push({ node, path: 'rotation', values: times.map((t) => axisAngle(axis, f(t))) })
+    about(lift.support, FOOT)
+    nodes.unshift({ name: 'support', translation: FOOT, parts: list(lift.support) })
+    nodes[1].parent = 0; nodes[1].translation = sub1(pivot, FOOT); nodes[2].parent = 1
+    turn(0, BACK, tipped); turn(1, FRONT, armed); turn(2, N, starred)
+    PIN.forEach((p, i) => {
+      about(lift.body[i], p); about(lift.rod[i], p)
+      nodes.push({ name: `ram-${i}`, translation: p, parts: list(lift.body[i]) }, { name: `rod-${i}`, parent: nodes.length, translation: [0, 0, 0], parts: list(lift.rod[i]) })
+      turn(nodes.length - 2, BACK, (t) => ram(tipped(t)).lean)
+      channels.push({ node: nodes.length - 1, path: 'translation', values: times.map((t): V3 => [0, 0, ram(tipped(t)).out]) })
+    })
+    gondolas.forEach((s, g) => {
+      const a = deg(23 + 60 * g), axis = add(mul(HU, Math.cos(a)), mul(HV, Math.sin(a)))
+      about(s, hub)
+      nodes.push({ name: `gondola-${g}`, parent: 2, translation: [0, 0, 0], parts: list(s) })
+      turn(nodes.length - 1, axis, at(g))
+    })
+  }
   const still = list(root)
   const glb = writeGlb('Electro-Spin', still, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 209.2 - DATUM,
-  }, { nodes })
+  }, { nodes, ...(detail ? { animation: { name: 'ride', times, channels } } : {}) })
   const all = [...still, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0)
   const by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 14_000 : 2500)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)
   const out = new URL(`../models/carowinds-electro-spin${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
   await Bun.write(out, glb)
-  console.log(`${out}: ${count} triangles, ${glb.length} bytes`, JSON.stringify(by))
+  console.log(`${out}: ${count} triangles, ${glb.length} bytes, ${detail ? times.length : 0} keys`, JSON.stringify(by))
 }
 
 if (import.meta.main) {

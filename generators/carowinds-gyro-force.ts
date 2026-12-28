@@ -6,7 +6,7 @@
  * Map frame: x east, y north, z up, metres; bearing 0. The origin is the middle
  * of the ride's round pad. A Chance Trabant of 1974 (Lady Luck at Adventureland,
  * Iowa, until 2021), here since 2023: a shallow cone with 20 two-seat cars round
- * its rim, which spins and tilts. Drawn at rest, lying flat, as it loads.
+ * its rim, which spins and tilts.
  *
  * Measured
  * - Lidar USGS_LPC_SC_Northern_D24 (9 December 2024, public domain): the wheel's
@@ -35,12 +35,24 @@
  * stand by the ride, so all is washed; the gate's two blue beacons glow.
  * No bare metal: every surface is paint.
  *
- * It ships still. The wheel is a node on its own axis, so it can spin and tilt.
+ * It moves (see "Animation" in STYLE.md), in the close-up model only: a 60 s
+ * loop. Frame 0 lies flat, as it loads. The wheel spins up flat, the boom tilts
+ * it, then the turret under it turns the other way, so that the tilt runs round
+ * like a coin settling on a table; all is undone in the opposite order.
+ * - Known: that order and the opposed turns (thedod3.com); 30 degrees of tilt and
+ *   counterclockwise, for its sister at Kings Island (KICentral), which is also
+ *   the way the cars face; the wheel sits about 2 m off the turret's axis (lidar
+ *   and photos, above). Photo 53006845094 catches it at about 15 degrees.
+ * - Estimated: the speeds, 12 turns a minute for the wheel and 7 for the turret.
+ *   Chance gives 20 and 10 for the faster Wipeout that followed it.
+ * - Invented: what is under the wheel, which no photo shows: a low deck, a drum
+ *   that lifts as the boom tilts, the boom, and the wheel's plain underside.
  */
-import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
+import { Part, axisAngle, writeGlb, type ChannelSpec, type MaterialSpec, type NodeSpec, type V3 } from './mesh'
 import { finish } from './palette'
 import { TAU, P, add, bar, box, deg, lathe, mul, poly, prism } from './carowinds-windseeker'
 import { cutout } from './carowinds-fury-325'
+import { keyTimes, smooth, turned, type Run } from './ride-motion'
 
 /** Height (NAVD88) of y = 0, and the pad above it. The map's terrain predates the 2023 pad and falls 1.2 m to the west, so posts and walls run on down. */
 const DATUM = 194.8, G = 196.02 - DATUM
@@ -94,6 +106,26 @@ function wheel(S: Set, detail: boolean) {
     bar(S.dark, at(3.05, 0.34, 0.98), at(R - 0.02, 0.3, 1.02), 0.022, 3); bar(S.dark, at(R - 0.02, 0.3, 1.02), at(R - 0.02, 0.4, 0.84), 0.022, 3)
     bar(S.grey, at(3.05, 0.8, 0.98), at(R, 0.62, 0.42), 0.02, 3)
   }
+}
+
+// --------------------------------------------------------------- motion ----
+const LOOP = 60, TILT = deg(30), PIN = 0.65, PIN_Z = 0.75 // the boom is pinned PIN behind the turret's axis
+const AXIS = W(67.4, -292.7, 0), OFF = Math.hypot(HUB[0] - AXIS[0], HUB[1] - AXIS[1]), LEAD = Math.atan2(HUB[1] - AXIS[1], HUB[0] - AXIS[0])
+const WHEEL: Run = { start: 4, up: 8, down: 8, end: 56 }, TURRET: Run = { start: 15, up: 6, down: 6, end: 46 }
+const tilt = (t: number) => TILT * Math.min(smooth((t - 10) / 8), smooth((53 - t) / 8))
+const spun = (t: number) => turned(WHEEL, 9, t), swung = (t: number) => turned(TURRET, -3, t)
+/** The drum's lift, which keeps the wheel's low side off the deck. */
+const lift = (t: number) => 1.45 * Math.sin(tilt(t))
+
+/** What carries the wheel: the turret about its axis, the boom about its pin (+x toward the wheel), the wheel's underside. */
+function works(turret: Part, boom: Part, under: Part) {
+  lathe([[0.5, 0.27], [0.5, 0.72], [0, 0.72]], () => turret, 16, true)
+  box(turret, -PIN - 0.05, 0, -0.48, 0.48, 0.56, 0.7)
+  for (const s of [-1, 1]) box(turret, -PIN - 0.05, -PIN + 0.12, s * 0.42 - 0.06, s * 0.42 + 0.06, 0.7, 0.84)
+  box(boom, -0.1, PIN + OFF + 0.25, -0.34, 0.34, -0.02, 0.13)
+  const ring = (h: number) => Array.from({ length: 10 }, (_, i) => add([PIN + OFF, 0, 0], P(0.3, (i / 10) * TAU, h)))
+  prism(boom, ring(0.1), ring(1.02), 'ab')                                 // the axle the wheel turns on
+  lathe([[0.3, 1.78], [0.55, 1.78], [1.2, 1.4], [2.04, 1.15], [2.94, 0.93], [2.98, 0.38], [3.85, 0.28]], () => under, CARS)
 }
 
 // ----------------------------------------------------------- gauge wall ----
@@ -211,6 +243,7 @@ async function write(detail: boolean) {
     const n = P(1, ((i + 0.5) / k) * TAU, 0), ring = (p: Part, r: number, z0: number, z1: number) => poly(p, [rim(r, i, z0), rim(r, i + 1, z0), rim(r, i + 1, z1), rim(r, i, z1)], n)
     ring(S.dark, 3.88, G, G + 0.3); ring(S.shell, 3.88, 0, G)                      // and a plinth in the pad's place, where the map's ground is too low
   }
+  if (detail) poly(S.dark, Array.from({ length: k }, (_, i) => rim(3.88, i, G + 0.26)), [0, 0, 1]) // the deck, under the wheel
   const lit = (k: K): MaterialSpec => (k === 'beacon' ? M[k] : { ...M[k], floodlight: (_, n) => 0.35 - 0.12 * n[2] })
   const list = (s: Set) => {
     const out = new Map<K, Part>()
@@ -221,11 +254,22 @@ async function write(detail: boolean) {
     }
     return [...out].map(([k, part]) => ({ part, material: lit(k) }))
   }
-  const root = list(S), nodes = [{ name: 'wheel', translation: HUB, parts: list(C) }]
+  const root = list(S), nodes: NodeSpec[] = [], channels: ChannelSpec[] = []
+  let times: number[] = []
+  if (detail) {
+    const T = new Part(), B = new Part()
+    works(T, B, C.dark)
+    const Z: V3 = [0, 0, 1], keys = (times = keyTimes(LOOP, 0.1, 0.02, [spun, swung, (t) => spun(t) - swung(t), (t) => tilt(t) * 2]))
+    nodes.push({ name: 'turret', translation: AXIS, rotation: axisAngle(Z, LEAD), parts: [{ part: T, material: lit('dark') }] })
+    nodes.push({ name: 'boom', parent: 0, translation: [-PIN, 0, PIN_Z], parts: [{ part: B, material: lit('dark') }] })
+    nodes.push({ name: 'wheel', parent: 1, translation: [PIN + OFF, 0, -PIN_Z], rotation: axisAngle(Z, -LEAD), parts: list(C) })
+    channels.push({ node: 0, path: 'translation', values: keys.map((t) => add(AXIS, [0, 0, lift(t)])) }, { node: 0, path: 'rotation', values: keys.map((t) => axisAngle(Z, LEAD + swung(t))) })
+    channels.push({ node: 1, path: 'rotation', values: keys.map((t) => axisAngle([0, 1, 0], -tilt(t))) }, { node: 2, path: 'rotation', values: keys.map((t) => axisAngle(Z, spun(t) - swung(t) - LEAD)) })
+  } else nodes.push({ name: 'wheel', translation: HUB, parts: list(C) })
   const glb = writeGlb('Gyro Force', root, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor', bearing: 0, elevation: 0, height: 4.24 + G,
-  }, { nodes })
-  const all = [...root, ...nodes[0].parts], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
+  }, detail ? { nodes, animation: { name: 'ride', times, channels } } : { nodes })
+  const all = [...root, ...nodes.flatMap((n) => n.parts)], count = all.reduce((s, { part }) => s + part.triangles, 0), by: Record<string, number> = {}
   for (const { part, material } of all) by[material.name] = (by[material.name] ?? 0) + part.triangles
   if (count > (detail ? 9000 : 2500)) throw new Error(`Over budget: ${count} triangles ${JSON.stringify(by)}`)
   const out = new URL(`../models/carowinds-gyro-force${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
