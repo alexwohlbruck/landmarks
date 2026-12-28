@@ -432,23 +432,47 @@ function station(P: Parts, F: TrackFrame[], fine: boolean) {
   if (fine) {
     // The upper walk along the storage track, and handrails.
     box(P.blue, 20.2, 44, 4.95, 5.6, 209.05, 209.25); box(P.blue, 20.2, 21.5, 2, 5.6, 209.05, 209.25)
-    rail(P.blue, [S(44, 5.6, 209.25), S(20.2, 5.6, 209.25), S(20.2, 2, 209.25)]); 
+    // They leave out where the stair's landings join.
+    rail(P.blue, [S(44, 5.6, 209.25), S(31, 5.6, 209.25)]); rail(P.blue, [S(29.4, 5.6, 209.25), S(20.2, 5.6, 209.25), S(20.2, 2, 209.25)])
     // The deck's handrail is open at the north end, where the train comes in over it.
-    rail(P.blue, [S(D0 + 0.1, way(D0) + 1.4, DK), S(D0 + 0.1, 5.8, DK), S(wa - 0.2, 5.8, DK)]); for (let u = D0 + 0.1, v = 0; u < wa - 1; u += 4) { const b = Math.min(wa - 0.2, u + 4), l = (x: number) => Math.min(-2, way(x) - 1.3); v = l(u); rail(P.blue, [S(u, v, DK), S(b, l(b), DK)]) }
+    rail(P.blue, [S(D0 + 0.1, way(D0) + 1.4, DK), S(D0 + 0.1, 5.8, DK), S(26, 5.8, DK)]); rail(P.blue, [S(27.2, 5.8, DK), S(wa - 0.2, 5.8, DK)]); for (let u = D0 + 0.1, v = 0; u < wa - 1; u += 4) { const b = Math.min(wa - 0.2, u + 4), l = (x: number) => Math.min(-2, way(x) - 1.3); v = l(u); rail(P.blue, [S(u, v, DK), S(b, l(b), DK)]) }
     // Braces under the deck.
     for (const v of [-2, 5.85]) for (const [a, b] of [[28, 21.8], [43.9, 35.5]]) tube(P.blue, [S(a, v, 201.8), S(b, v, DK - 0.4)], [0.12, 0.12], 4)
   }
-  const flight = (a: V3, b: V3, w: number) => {
-    const d = sub(b, a), side = mul(unit(cross(Z, [d[0], d[1], 0])), w / 2), N = Math.round(Math.abs(d[2]) / 0.36)
-    if (!fine) { poly(P.blue, [add(a, side), add(b, side), sub(b, side), sub(a, side)], Z, true); return }
-    for (let i = 0; i < N; i++) { const c = add(a, mul(d, (i + 0.5) / N)), h = mul([d[0], d[1], 0], 0.5 / N); poly(P.grey, [add(add(c, h), side), sub(add(c, h), side), sub(sub(c, h), side), add(sub(c, h), side)], Z, true) }
-    for (const s of [1, -1]) { slab(P.blue, add(add(mul(add(a, b), 0.5), mul(side, s)), [0, 0, -0.1]), mul(d, 0.5), mul(unit(side), 0.05), [0, 0, 0.16], 'aA'); rail(P.blue, [add(a, mul(side, s)), add(b, mul(side, s))]) }
+  // ---- the stairs, measured in the lidar: every flight runs from the ground or a landing to a landing or a deck.
+  /** One flight from its foot to its head, `w` wide; on the ground its foot runs on into it, for the map's terrain is smoother than the lidar's. */
+  const flight = (foot: V3, head: V3, w: number, ground = false) => {
+    const up = sub(head, foot), a = ground ? sub(foot, mul(up, 0.5 / up[2])) : foot, d = sub(head, a), side = mul(unit(cross(Z, [d[0], d[1], 0])), w / 2), N = Math.round(d[2] / 0.2)
+    if (!fine) { poly(P.blue, [add(a, side), add(head, side), sub(head, side), sub(a, side)], Z, true); return }
+    for (let i = 0; i < N; i++) { const c = add(a, mul(d, (i + 0.5) / N)), h = mul([d[0], d[1], 0], 0.55 / N); poly(P.grey, [add(add(c, h), side), sub(add(c, h), side), sub(sub(c, h), side), add(sub(c, h), side)], Z, true) }
+    for (const s of [1, -1]) { slab(P.blue, add(add(mul(add(a, head), 0.5), mul(side, s)), [0, 0, -0.1]), mul(d, 0.5), mul(unit(side), 0.05), [0, 0, 0.16], 'aA'); rail(P.blue, [add(a, mul(side, s)), add(head, mul(side, s))]) }
   }
-  // Stairs: to the bay's upper walk, up the west side to the platform, up the east side, and folded at the south-east corner.
-  flight(S(22.4, 6.9, 202.6), S(33, 6.9, 209.2), 1); flight(M(184.8, -286, 202.5), M(182.6, -297.4, FLOOR), 1.6); flight(M(197.1, -296.3, 202.8), M(196, -304.6, FLOOR), 1.9)
-  box(P.grey, 71.6, 74.2, V1 - 0.6, 14.4, FLOOR - 0.25, FLOOR); flight(M(193.8, -315.6, 204.9), M(197.3, -316.4, 202.2), 1.5)
-  if (fine) rail(P.blue, [S(71.6, V1, FLOOR), S(71.6, 14.4, FLOOR), S(74.2, 14.4, FLOOR), S(74.2, V1, FLOOR)])
-  for (const u of [71.8, 74]) box(P.blue, u - 0.12, u + 0.12, 14, 14.24, 200, FLOOR - 0.2, 'dD')
+  /** A landing with its top at z, and a railing along its open edges, given as [u, v]. */
+  const landing = (u0: number, u1: number, v0: number, v1: number, z: number, ...edges: P2[][]) => {
+    box(P.blue, u0, u1, v0, v1, z - 0.22, z, fine ? '' : 'dD')
+    if (fine) for (const q of edges) rail(P.blue, q.map(([u, v]) => S(u, v, z)), 1.6)
+  }
+  const post = (u: number, v: number, z: number) => box(P.blue, u - 0.09, u + 0.09, v - 0.09, v + 0.09, 200.2, z - 0.2, 'dD')
+  // The bay's stair climbs along its east side, past a landing at the deck, to one at the upper walk.
+  flight(S(22.2, 6.95, 202.7), S(26, 6.95, DK), 1.2, true); landing(26, 27.2, 5.9, 7.55, DK, [[26, 7.55], [27.2, 7.55]])
+  flight(S(27.2, 6.95, DK), S(29.4, 6.95, 209.25), 1.2); landing(29.4, 31, 5.6, 7.55, 209.25, [[29.4, 7.55], [31, 7.55], [31, 5.6]])
+  if (fine) for (const u of [27.1, 30.9]) post(u, 7.45, u < 28 ? DK : 209.25)
+  // The west stair, with a landing half way, up to the open north end of the platform.
+  flight(S(47.6, -3.45, 201.55), S(51.4, -3.45, 204.05), 1.4, true); landing(51.4, 52.8, -4.15, -2.75, 204.05, [[51.4, -4.15], [52.8, -4.15]], [[51.4, -2.75], [52.8, -2.75]])
+  flight(S(52.8, -3.45, 204.05), S(57.8, -3.45, FLOOR), 1.4); landing(57.8, wa, -4.15, -2.75, FLOOR, [[57.8, -4.15], [wa - 0.2, -4.15]], [[57.8, -2.75], [wa - 0.2, -2.75]])
+  if (fine) for (const v of [-4.05, -2.85]) { post(52.1, v, 204.05); post(57.9, v, FLOOR) }
+  // The east stair, folded once: from a door in the side wall, beside the lift, north to a landing and back to the ground.
+  flight(S(62.2, 12.7, 201.2), S(57.3, 12.7, 204.3), 1.4, true); landing(55.3, 57.3, 10.3, 13.45, 204.3, [[57.3, 10.3], [55.3, 10.3], [55.3, 13.45], [57.3, 13.45]])
+  flight(S(57.3, 11.05, 204.3), S(62, 11.05, FLOOR), 1.5); landing(62, 65.4, W1, 11.85, FLOOR, [[62, W1 + 0.1], [62, 10.3]], [[62, 11.85], [65.3, 11.85]])
+  { const q = [[63.66, FLOOR], [64.64, FLOOR], [64.64, 209.15], [63.66, 209.15]].map(([u, h]) => S(u, W1 + 0.05, h)); poly(P.dark, q, n) }
+  if (fine) for (const [u, v, h] of [[55.4, 10.4, 204.3], [55.4, 13.35, 204.3], [57.2, 13.35, 204.3], [62.1, 11.75, FLOOR], [65.2, 11.75, FLOOR]]) post(u, v, h)
+  // The stair at the south-east corner: four short flights, back and forth, from a platform off the open south end.
+  landing(wb, 76.2, 7.8, 9.5, FLOOR, [[wb + 0.3, 7.8], [76.2, 7.8], [76.2, 9.5]])
+  flight(S(75.45, 13.1, 205.05), S(75.45, 9.5, FLOOR), 1.45); landing(72.7, 76.2, 13.1, 15, 205.05, [[72.7, 13.1], [72.7, 15], [76.2, 15], [76.2, 13.1]])
+  flight(S(73.45, 11.2, 203.6), S(73.45, 13.1, 205.05), 1.45); landing(72.7, 76.2, 9.5, 11.2, 203.6, [[72.7, 11.2], [72.7, 9.5], [76.2, 9.5], [76.2, 11.2]])
+  flight(S(75.45, 13.1, 202.15), S(75.45, 11.2, 203.6), 1.45); landing(72.7, 76.2, 13.1, 15, 202.15, [[72.7, 13.1], [72.7, 15], [76.2, 15], [76.2, 13.1]])
+  flight(S(73.45, 11.2, 200.7), S(73.45, 13.1, 202.15), 1.45, true)
+  for (const [u, v, h] of [[72.8, 14.9, 205.05], [76.1, 14.9, 205.05], [76.1, 9.6, FLOOR], ...(fine ? [[72.8, 9.6, 203.6], [76.1, 7.9, FLOOR]] : [])]) post(u, v, h)
   // The lift tower at the east side, and its landing.
   { const c = M(196.5, -307.7, 0), q = ([[-1.35, -1.6], [1.35, -1.6], [1.35, 1.6], [-1.35, 1.6]] as P2[]).map(([a, b]): P2 => [c[0] + n[0] * a + e[0] * b, c[1] + n[1] * a + e[1] * b])
     walls(P.wall, q, 200 - DATUM, 212.4 - DATUM); poly(P.wall, q.map(([x, y]) => [x, y, 212.4 - DATUM] as V3), Z); box(P.wall, 66, 68.6, W1, 10.3, FLOOR - 0.2, 209.6) }
