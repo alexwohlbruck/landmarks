@@ -1,0 +1,41 @@
+{
+  "id": "dc-federal-triangle-guardhouse",
+  "file": "models/dc-federal-triangle-guardhouse.glb",
+  "source": "generators/dc-federal-triangle-guardhouse.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "ancillary-building",
+    "federal-triangle"
+  ],
+  "reviewStatus": "draft",
+  "description": "Plain measured draft of an OSM-mapped ancillary structure. Exact use, current appearance and permanence need photographic verification. Name is descriptive.",
+  "credits": [
+    {
+      "name": "Salty Pancakes",
+      "kind": "person",
+      "github": "saltypancakes-1",
+      "role": "creator"
+    },
+    {
+      "name": "OpenAI Codex",
+      "kind": "ai",
+      "model": "GPT-6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Mapped footprint",
+      "url": "https://www.openstreetmap.org/way/66419009",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "2022 DC lidar",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9837/dc2022_wash_dc_metadata.html",
+      "author": "DC OCTO"
+    }
+  ]
+}

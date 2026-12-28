@@ -1,0 +1,14 @@
+{
+  "id": "dc-federal-triangle-service-building-b",
+  "name": "Federal Triangle service building B",
+  "model": "dc-federal-triangle-service-building-b",
+  "place": "washington-area",
+  "lng": -77.0311825,
+  "lat": 38.89316695,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/66418577"
+  ]
+}
