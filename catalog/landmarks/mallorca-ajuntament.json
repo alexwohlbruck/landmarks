@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-ajuntament",
+  "name": "Ajuntament de Palma",
+  "model": "mallorca-ajuntament",
+  "place": "palma",
+  "lng": 2.650235,
+  "lat": 39.569113,
+  "bearing": 354.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/574833405"
+  ],
+  "wikidata": "Q8210792"
+}
