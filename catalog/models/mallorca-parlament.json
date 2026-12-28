@@ -1,0 +1,119 @@
+{
+  "id": "mallorca-parlament",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "parliament"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-parlament.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Miquel Madorell i Rius",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://ca.wikipedia.org/wiki/Miquel_Madorell_i_Rius"
+    },
+    {
+      "name": "Pascual Sanz Barrera",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://es.wikipedia.org/wiki/Pascual_Sanz_Barrera"
+    }
+  ],
+  "references": [
+    {
+      "title": "361 Parlament Balear, antic Círculo Mallorquín (Palma), façana del c. Palau Reial",
+      "url": "https://commons.wikimedia.org/wiki/File:361_Parlament_Balear,_antic_C%C3%ADrculo_Mallorqu%C3%ADn_(Palma),_fa%C3%A7ana_del_c._Palau_Reial.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "362 Parlament Balear, antic Círculo Mallorquín (Palma), façana del c. Palau Reial",
+      "url": "https://commons.wikimedia.org/wiki/File:362_Parlament_Balear,_antic_C%C3%ADrculo_Mallorqu%C3%ADn_(Palma),_fa%C3%A7ana_del_c._Palau_Reial.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "025 Palau March, façana del c. Conquistador (Palma), al fons el Parlament Balear",
+      "url": "https://commons.wikimedia.org/wiki/File:025_Palau_March,_fa%C3%A7ana_del_c._Conquistador_(Palma),_al_fons_el_Parlament_Balear.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Círculo Mallorquín (Palma) - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%ADrculo_Mallorqu%C3%ADn_(Palma)_-_1.jpg",
+      "author": "MARIA ROSA FERRE",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Palma, Círculo Mallorquín, 2013-08 CN-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma,_C%C3%ADrculo_Mallorqu%C3%ADn,_2013-08_CN-01.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma Parlament",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma_Parlament.jpg",
+      "author": "Olaf Tausch",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Façana del casino de Palma de Mallorca",
+      "url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_del_casino_de_Palma_de_Mallorca.jpeg",
+      "author": "Josep Salvany i Blanch",
+      "license": "Public domain"
+    },
+    {
+      "title": "Miquel Madorell i Rius, Viquipèdia",
+      "url": "https://ca.wikipedia.org/wiki/Miquel_Madorell_i_Rius",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pascual Sanz Barrera, Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Pascual_Sanz_Barrera",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Cercle Mallorquí, Gran Enciclopèdia Catalana",
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/cercle-mallorqui",
+      "author": "Grup Enciclopèdia"
+    },
+    {
+      "title": "Cadastre, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/mallorca-parlament.glb",
+  "source": "generators/mallorca-parlament.ts"
+}
