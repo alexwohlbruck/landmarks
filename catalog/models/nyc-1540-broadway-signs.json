@@ -11,7 +11,7 @@
     "times-square"
   ],
   "reviewStatus": "unreviewed",
-  "description": "The sign wall on the base of 1540 Broadway (the former Bertelsmann Building): the screen band wrapping the 45th Street corner, the \"1540 BROADWAY\" letters on its rail and the upper-tier screens on the podium roof. Signage only; the building stays the map's extrusion.",
+  "description": "The signs on the base of 1540 Broadway (the former Bertelsmann Building): the screens wrapping the 45th Street corner, the letters 1540 BROADWAY between two stars on their rail, the boards on the podium roof and the Disney store's name. Signage only; the building stays the map's extrusion.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -25,6 +25,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "David Childs",
+      "kind": "person",
+      "role": "architect of 1540 Broadway (Skidmore, Owings & Merrill, 1990)",
+      "url": "https://en.wikipedia.org/wiki/David_Childs"
     }
   ],
   "references": [
@@ -63,8 +75,21 @@
       "url": "https://commons.wikimedia.org/wiki/File:Disney_Store_Times_Square_NYC.jpg",
       "author": "Nielsoncaetanosalmeron",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Times Square, NYC at night - August 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Square,_NYC_at_night_-_August_2025.jpg",
+      "author": "Nielsoncaetanosalmeron",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "1540 Broadway (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/1540_Broadway",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-1540-broadway-signs.glb",
+  "detail": "models/nyc-1540-broadway-signs.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-1540-broadway-signs.ts"
 }

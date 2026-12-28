@@ -1,0 +1,74 @@
+{
+  "id": "wsnc-city-hall",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-hall",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "City Hall, Winston-Salem, NC (49030479998).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Winston-Salem,_NC_(49030479998).jpg"
+    },
+    {
+      "title": "City Hall, Winston-Salem, NC (49030480268).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Winston-Salem,_NC_(49030480268).jpg"
+    },
+    {
+      "title": "City Hall, Winston-Salem, NC (49030482093).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Winston-Salem,_NC_(49030482093).jpg"
+    },
+    {
+      "title": "City Hall, Winston-Salem, NC (49031204092).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Winston-Salem,_NC_(49031204092).jpg"
+    },
+    {
+      "title": "Winston-Salem City Hall.jpg",
+      "author": "David Bjorgen",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_City_Hall.jpg"
+    },
+    {
+      "title": "Front view of Winston-Salem City Hall.jpg",
+      "author": "Breawycker",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Winston-Salem_City_Hall.jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    }
+  ],
+  "file": "models/wsnc-city-hall.glb",
+  "detail": "models/wsnc-city-hall.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-city-hall.ts"
+}

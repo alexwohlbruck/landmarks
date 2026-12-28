@@ -1,352 +1,278 @@
 /**
- * The TSX Broadway screen (The Square, 1568 Broadway; screen lit January
- * 2023): the nine-storey LED wall that wraps the corner of Seventh Avenue
- * and West 47th Street above the Palace Theatre, facing the TKTS red steps,
- * and the cantilevered outdoor stage at its foot. Signage only, so it
- * replaces nothing: the tower stays the map's own OSM extrusion.
- * Procedural, CC0-1.0.
- *   bun generators/nyc-tsx-broadway-screen.ts
+ * The signs of The Square (called TSX Broadway until about 2026), 1568
+ * Broadway, Times Square: the LED wall round the corner of Seventh Avenue and
+ * 47th Street with its stage, and on 47th Street the Palace Theatre's blade
+ * and marquee and the Tempo hotel's name. Procedural, CC0-1.0.
+ *   bun generators/nyc-tsx-broadway-screen.ts   (writes the low and the detail GLB)
  *
- * Host: OSM way/266170615 (building=yes, wikipedia "en:TSX Broadway", no
- * height of its own) with its parts way/289975871 (podium, 0-20 m, its
- * Seventh Avenue corner drawn round), way/289975867 (20-35 m, the strip
- * behind the screen, with a square corner that stands 1.4 m out from the
- * podium's face) and the tower parts way/289975876 (146 m) and
- * way/289975868 (136 m). OSM's outline is a little odd at the corner: its
- * west face bends out by 1.4 m over its last 10 m.
+ * Signage only: replaces nothing. The host stays the map's OSM extrusion,
+ * way/266170615, with the podium way/289975871 (20 m, round corner),
+ * way/289975867 (20-35 m, square corner) and tower parts of 136-146 m.
  *
- * Map frame: x east, y north, z up, metres, turned by the bearing (29.0°,
- * the Manhattan grid, measured from the OSM edges): +y runs up Seventh
- * Avenue, +x along 47th Street toward Sixth. The anchor (-73.984604,
- * 40.758994) is on the avenue face, 10 m in front of where the outline is
- * measured from; the origin is that point on the ground. In this frame
- * the host's Seventh Avenue face is x = -8.78 (to y = 0.47, then out to
- * x = -10.14 at y = 10.66), its 47th Street face y = 11.33 (out to 12.75 at
- * the corner). The screen's back plane is the host outline offset 0.3 m
- * outward, so nothing sits inside the extrusion; its front is a clean
- * rounded corner 2.2-2.3 m off the main faces (0.9 m clear of OSM's
- * square corner).
+ * Lettering: the exception the user asked for in the sign sweep of December
+ * 2026. PALACE (blade and marquee) and TEMPO are the building's standing
+ * names. The LED wall, stage edge and marquee show passing pictures and stay
+ * plain colour blocks. The "TSX" and "The Palace Theater" posters of October
+ * 2024 are printed boards from before the change of name, so the boards are
+ * drawn blank.
  *
- * Elevation: the sign hangs on the facade, so y = 0 is its lowest point
- * (the stage's underside, 7.8 m up) and the placement's `elevation` is
- * 7.8, as the Silvercup sign stands on its roof. Times Square is flat.
+ * Map frame: x east, y north, z up, metres, turned by the bearing, 29.0: +y
+ * runs up Seventh Avenue, +x along 47th Street. The origin is the anchor
+ * (-73.984604, 40.758994) on the ground; the avenue wall is x = 1.3 and the
+ * 47th Street wall y = 11.33, to x = 63.95. y = 0 of the GLB is 4.5 m up, the
+ * underside of the hotel's canopy, and `elevation` is 4.5.
  *
- * Published (SNA Displays project page, https://snadisplays.com/projects/tsx-broadway/;
- * Display Daily, https://displaydaily.com/tsxs-led-billboard-concert-stage-rocks-like-no-other-display-ever/;
- * Wikipedia "TSX Broadway"):
- * - main screen 18,000 sq ft, 3,480 x 7,440 px at 8 mm: 27.8 m by 59.5 m,
- *   "nine stories tall", wrapping the corner. SNA prints it as 91'4" wide
- *   by 195'3" tall; the photo below (c03) shows a screen about as tall as
- *   the avenue face is long, so 27.8 m is its height and 59.5 m the length
- *   of the wrap;
- * - the stage, 4,000 sq ft, cantilevered and suspended 30 ft (9.1 m) over
- *   Seventh Avenue, behind 86,000 lb LED doors that swing open: the doors
- *   are the lowest part of the wall, so the screen starts at the stage
- *   floor, 9.1 m, and reaches 36.9 m (1.9 m above OSM's 35 m part, with
- *   the tower behind it).
- * Estimated: how the 59.5 m divides between the avenue (29.5 m, all of
- *   the face OSM gives), the corner (3 m radius, kept tight because OSM
- *   draws the corner square and the screen must wrap outside it) and 47th
- *   Street (25.3 m); the stage apron's projection (3.5 m) and its length
- *   (24 m), its glass parapet (from p-f0); the 4 m rounding of the
- *   screen's top corners (from p-f0); the cabinet's dark frame (0.6 m).
- * Colours: rotating ads, so drawn as two bold blocks: the avenue face
- *   violet-blue (c03, March 2025) and the corner and 47th Street wing TSX
- *   magenta (the TSX brand pink, f1). Both are neon, so the wall glows in
- *   them at night.
- * Left out: the 15' x 132' LED crown at the roof (OSM's tower parts stop
- *   at 146 m against a published 162 m, so a crown would float), the
- *   68'6" x 44' mid-level south display (its neighbour way/266170843 is
- *   57 m tall and no licensed photo places it), the Palace marquee and the
- *   stage marquee (no photo places them).
+ * Published: the screen is 27.8 m high (SNA Displays: 91'4" x 195'3", 3,480 x
+ * 7,440 px at 8 mm), the stage screen 1.45 m high and 12.8 m round, the
+ * Palace marquee's 2.64 m high and 27.2 m round, the stage 30 ft up.
+ *   https://snadisplays.com/projects/the-square/
+ * Measured in 2026 by camera fits tied to OSM and those sizes (old values in
+ * brackets):
+ * - m1 (6 px rms): the screen 8.1-35.9 m (9.1-36.9), square top corners
+ *   (rounded by 4 m), its south end turned back 1.5 m; the stage 10 m
+ *   long and 1.4 m deep (24 by 3.5); the doors 10.6 by 7.6 m;
+ * - p1 (about 20 px): the 47th Street wing ends 15 m from the avenue wall
+ *   (28), the boards at 15.5-24.2 and 24.7-62.6 m, 6.9 m to 26-28 m; the
+ *   blade 25.3 m high; the marquee 4.95-7.6 m from x = 31.3 to 52.5.
+ * Estimated: the corner's 6.5 m radius (the podium's own is about 10 m; it is
+ * drawn tighter to clear OSM's square corner), the depths of boards and
+ * canopy, the canopy's west end. The blade's east side is not in any photo
+ * and is left blank.
  *
  * Photos (EVIDENCE):
- * - c03 "At New York City 2025 039.jpg", Mike Peel, CC BY-SA 4.0: from the
- *   Cohan statue looking north-east, the avenue face square on: its
- *   height (about 30 m from the iPhone's 26 mm field of view) and colour.
+ * - p1 "Palace Theatre (New York City) (54076031977).jpg", ajay_suresh, CC BY
+ *   2.0, 17 October 2024: all of 47th Street, every letter here.
+ *   https://commons.wikimedia.org/wiki/File:Palace_Theatre_(New_York_City)_(54076031977).jpg
+ * - m1 "At New York City 2025 039.jpg", Mike Peel, CC BY-SA 4.0, March 2025:
+ *   the avenue front, the stage and the doors.
  *   https://commons.wikimedia.org/wiki/File:At_New_York_City_2025_039.jpg
- * - f0 "B08A4078", Elvert Barnes, CC BY-SA 2.0 (2023): the avenue face from
- *   Duffy Square, its rounded top corners and the stage's glass parapet.
- *   https://www.flickr.com/photos/95413346@N00/52999817685
- * - f1 "What to Wear", Newell Reinvention, CC BY-SA 2.0: the TSX magenta.
- *   https://www.flickr.com/photos/163484448@N03/53480326582
- * - c13 "View of Times Square (May 2023).JPG", Benoît Prieur, CC0: the
- *   wall's curved corner at the right edge, seen past 20 Times Square.
+ * - e1 "20 Times Square - The Times Square EDITION (55283756778).jpg", Flickr
+ *   83136374@N05, CC BY 4.0, May 2026: the wall's corner from below.
+ *   https://commons.wikimedia.org/wiki/File:20_Times_Square_-_The_Times_Square_EDITION_(55283756778).jpg
+ * - b1 "1540 Broadway (55284019625).jpg", Ajay Suresh, CC BY 4.0, May 2026:
+ *   THE SQUARE on the tower's crown and on its south screen.
+ *   https://commons.wikimedia.org/wiki/File:1540_Broadway_(55284019625).jpg
+ * - v1 "View of Times Square (May 2023).JPG", Benoît Prieur, CC0: the corner.
  *   https://commons.wikimedia.org/wiki/File:View_of_Times_Square_(May_2023).JPG
- * - "Times Square in May 2023 (1).JPG", Benoît Prieur, CC0: from the TKTS
- *   queue looking south, the stage's dark underside over the avenue.
- *   https://commons.wikimedia.org/wiki/File:Times_Square_in_May_2023_(1).JPG
- * - "Times Sq Sep 2022 01-13", Epicgenius, CC BY-SA 4.0: the podium's steel
- *   during construction, the curved corner frame.
- *   https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2022_07.jpg
- * Night: "Times Square, NYC at night - August 2025.jpg",
- *   Nielsoncaetanosalmeron, CC BY 4.0.
- *   https://commons.wikimedia.org/wiki/File:Times_Square,_NYC_at_night_-_August_2025.jpg
  *
- * No lidar: the 2017 NYC flight predates the screen.
- * Doubts: no licensed photo shows the 47th Street wing squarely, so its
- * length is the published total less the avenue face; the stage is drawn
- * as a fixed apron with its doors shut, its depth estimated; the real
- * corner may be rounder than the 3 m drawn.
+ * Night: screens, letters, light bars and canopy lights glow; the bars wash
+ * the boards (p1, at dusk). The violet is the wall's in m1.
+ *
+ * Left out: the LED crown (about 158-162 m up; the map's tower stops at 146)
+ * and the south screen (measured in b1 at 87-107 m on the tower's south side),
+ * both far above everything drawn here.
+ * Doubts: SNA gives the screen 59.5 m round, but p1 and m1 leave room for
+ * about 47; the photos are followed. No open photo shows 47th Street since
+ * October 2024, so the boards may have changed.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { finish, FLOODLIGHT, PALETTE } from './palette'
+import { Pen, strokes } from './lettering'
+import { box, face, on, wall, type Wall } from './nyc-two-times-square-signs'
 
 export type XY = [number, number]
 
-/** A triangle with explicit normals; `Part.tri` winds it to face them. */
-function triN(p: Part, a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3) {
-  p.tri(a, b, c, [0, 0], [0, 0], [0, 0], [na, nb, nc])
-}
-export function quadN(p: Part, a: V3, b: V3, c: V3, d: V3, n: V3 | V3[]) {
-  const [na, nb, nc, nd] = Array.isArray(n[0]) ? (n as V3[]) : [n, n, n, n] as V3[]
-  triN(p, a, b, c, na, nb, nc)
-  triN(p, a, c, d, na, nc, nd)
-}
-/** An axis-aligned box with outward normals. */
-export function box(p: Part, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) {
-  quadN(p, [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [0, -1, 0])
-  quadN(p, [x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [0, 1, 0])
-  quadN(p, [x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [-1, 0, 0])
-  quadN(p, [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], [1, 0, 0])
-  quadN(p, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1])
-  quadN(p, [x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0], [0, 0, -1])
-}
-
-/** A polyline with each interior corner rounded to radius r (k segments). */
-export function rounded(pts: XY[], r: number, k = 8): XY[] {
-  const out: XY[] = [pts[0]]
-  for (let i = 1; i < pts.length - 1; i++) {
-    const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]]
-    const u = norm([a[0] - b[0], a[1] - b[1]]), v = norm([c[0] - b[0], c[1] - b[1]])
-    const half = Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1]))) / 2
-    const t = r / Math.tan(half) // tangent length
-    const p0: XY = [b[0] + u[0] * t, b[1] + u[1] * t], p1: XY = [b[0] + v[0] * t, b[1] + v[1] * t]
-    const bis = norm([u[0] + v[0], u[1] + v[1]]), dc = r / Math.sin(half)
-    const ctr: XY = [b[0] + bis[0] * dc, b[1] + bis[1] * dc]
-    const a0 = Math.atan2(p0[1] - ctr[1], p0[0] - ctr[0])
-    let a1 = Math.atan2(p1[1] - ctr[1], p1[0] - ctr[0])
-    while (a1 - a0 > Math.PI) a1 -= 2 * Math.PI
-    while (a1 - a0 < -Math.PI) a1 += 2 * Math.PI
-    for (let j = 0; j <= k; j++) {
-      const t2 = a0 + ((a1 - a0) * j) / k
-      out.push([ctr[0] + r * Math.cos(t2), ctr[1] + r * Math.sin(t2)])
-    }
-  }
-  out.push(pts[pts.length - 1])
-  return out
-}
 const norm = (v: XY): XY => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l] }
 
-/** A polyline offset by d to its left (miter joins). */
-export function offsetLeft(pts: XY[], d: number): XY[] {
-  const n = pts.length
-  return pts.map((p, i) => {
-    const t0 = norm(i > 0 ? [p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]] : [pts[1][0] - p[0], pts[1][1] - p[1]])
-    const t1 = norm(i < n - 1 ? [pts[i + 1][0] - p[0], pts[i + 1][1] - p[1]] : t0)
-    const n0: XY = [-t0[1], t0[0]], n1: XY = [-t1[1], t1[0]]
-    const m = norm([n0[0] + n1[0], n0[1] + n1[1]])
-    const k = d / Math.max(0.3, m[0] * n1[0] + m[1] * n1[1])
-    return [p[0] + m[0] * k, p[1] + m[1] * k] as XY
-  })
+/** A polyline with interior corner `i` rounded to radius r (k segments). */
+export function rounded(pts: XY[], i: number, r: number, k = 8): XY[] {
+  const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]]
+  const u = norm([a[0] - b[0], a[1] - b[1]]), v = norm([c[0] - b[0], c[1] - b[1]])
+  const half = Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1]))) / 2, t = r / Math.tan(half)
+  const bis = norm([u[0] + v[0], u[1] + v[1]]), m: XY = [b[0] + bis[0] * r / Math.sin(half), b[1] + bis[1] * r / Math.sin(half)]
+  const a0 = Math.atan2(b[1] + u[1] * t - m[1], b[0] + u[0] * t - m[0])
+  let da = Math.atan2(b[1] + v[1] * t - m[1], b[0] + v[0] * t - m[0]) - a0
+  da -= 2 * Math.PI * Math.round(da / (2 * Math.PI))
+  const arc = Array.from({ length: k + 1 }, (_, j): XY => [m[0] + r * Math.cos(a0 + da * j / k), m[1] + r * Math.sin(a0 + da * j / k)])
+  return [...pts.slice(0, i), ...arc, ...pts.slice(i + 1)]
 }
 
-/** Nearest hit of the ray o + t·dir (t > 0) on polyline `poly`, as t. */
-function rayHit(o: XY, dir: XY, poly: XY[]): number {
-  let best = Infinity
-  for (let i = 0; i < poly.length - 1; i++) {
-    const a = poly[i], b = poly[i + 1]
-    const e: XY = [b[0] - a[0], b[1] - a[1]]
-    const den = dir[0] * -e[1] + dir[1] * e[0]
-    if (Math.abs(den) < 1e-9) continue
-    const w: XY = [a[0] - o[0], a[1] - o[1]]
-    const t = (w[0] * -e[1] + w[1] * e[0]) / den
-    const s = (dir[0] * w[1] - dir[1] * w[0]) / den
-    if (t > 0 && s >= -1e-6 && s <= 1 + 1e-6) best = Math.min(best, t)
-  }
-  return best
-}
-
-export type Screen = {
-  /** The screen's front line, outward to its left, already rounded. */
-  front: XY[]
-  /** The plane the cabinet backs onto (host outline offset outward). */
-  back: XY[]
-  /** Cabinet depth where `back` is out of reach. */
-  maxDepth: number
-  z0: number
-  z1: number
-  /** Radius of the rounded top corners at the two ends, in elevation. */
-  topR: number
-  /** The dark cabinet, and its frame round the lit face. */
-  cabinet: Part
-  margin: number
-  /** Lit blocks along the developed length s (metres from the start). */
-  faces: { part: Part; from: number; to: number }[]
-}
-
-/** A wrap-around LED wall: a dark cabinet with lit colour blocks on its face. */
-export function wrapScreen(o: Screen) {
-  const P = o.front
-  const S = [0]
-  for (let i = 1; i < P.length; i++) S.push(S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]))
-  const L = S[S.length - 1]
-  // sample positions: every vertex, the top-corner roundings, every face boundary
-  const extra: number[] = []
-  for (let j = 0; j <= 6; j++) {
-    const d = o.topR * (1 - Math.cos((Math.PI / 2) * (j / 6)))
-    extra.push(d, L - d, o.margin + d * (1 - o.margin / o.topR), L - o.margin - d * (1 - o.margin / o.topR))
-  }
-  for (const f of o.faces) extra.push(f.from, f.to)
-  const ss = [...new Set([...S, ...extra].map(v => Math.round(Math.min(L, Math.max(0, v)) * 1e4) / 1e4))].sort((a, b) => a - b)
-  // vertex normals: average of the neighbouring segments' left normals
-  const segN = (i: number): XY => { const t = norm([P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]]); return [-t[1], t[0]] }
-  const at = (s: number): { p: XY; n: XY } => {
-    let i = 0
-    while (i < S.length - 2 && S[i + 1] < s) i++
-    const f = (s - S[i]) / (S[i + 1] - S[i] || 1)
-    const p: XY = [P[i][0] + (P[i + 1][0] - P[i][0]) * f, P[i][1] + (P[i + 1][1] - P[i][1]) * f]
-    const vn = (k: number): XY => k <= 0 ? segN(0) : k >= P.length - 1 ? segN(P.length - 2) : norm([segN(k - 1)[0] + segN(k)[0], segN(k - 1)[1] + segN(k)[1]])
-    const n0 = vn(i), n1 = vn(i + 1)
-    // straight runs keep their own normal; only arcs blend
-    const straight = Math.abs(n0[0] - n1[0]) + Math.abs(n0[1] - n1[1]) < 1e-3
-    const n = straight ? segN(i) : norm([n0[0] + (n1[0] - n0[0]) * f, n0[1] + (n1[1] - n0[1]) * f])
-    return { p, n }
-  }
-  const top = (s: number, inset = 0) => {
-    const r = o.topR - inset, d = Math.min(s, L - s) - inset
-    const z1 = o.z1 - inset
-    if (d >= r) return z1
-    const q = r - Math.max(0, d)
-    return z1 - r + Math.sqrt(Math.max(0, r * r - q * q))
-  }
-  const rows = ss.map(s => {
-    const { p, n } = at(s)
-    const depth = Math.min(o.maxDepth, rayHit(p, [-n[0], -n[1]], o.back))
-    const b: XY = [p[0] - n[0] * depth, p[1] - n[1] * depth]
-    return { s, p, n, b, zt: top(s) }
-  })
-  const C = o.cabinet
-  const v3 = (q: XY, z: number): V3 => [q[0], q[1], z]
-  for (let i = 0; i < rows.length - 1; i++) {
-    const A = rows[i], B = rows[i + 1]
-    const nA: V3 = [A.n[0], A.n[1], 0], nB: V3 = [B.n[0], B.n[1], 0]
-    quadN(C, v3(A.p, o.z0), v3(B.p, o.z0), v3(B.p, B.zt), v3(A.p, A.zt), [nA, nB, nB, nA])
-    quadN(C, v3(B.b, o.z0), v3(A.b, o.z0), v3(A.b, A.zt), v3(B.b, B.zt), [[-nB[0], -nB[1], 0], [-nA[0], -nA[1], 0], [-nA[0], -nA[1], 0], [-nB[0], -nB[1], 0]])
-    // top: its normal tilts with the rounded ends
-    const e1 = [B.p[0] - A.p[0], B.p[1] - A.p[1], B.zt - A.zt], e2 = [A.b[0] - A.p[0], A.b[1] - A.p[1], 0]
-    let tn: V3 = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]
-    if (tn[2] < 0) tn = [-tn[0], -tn[1], -tn[2]]
-    quadN(C, v3(A.p, A.zt), v3(B.p, B.zt), v3(B.b, B.zt), v3(A.b, A.zt), tn)
-    quadN(C, v3(A.p, o.z0), v3(A.b, o.z0), v3(B.b, o.z0), v3(B.p, o.z0), [0, 0, -1])
-  }
-  for (const [R, sign] of [[rows[0], -1], [rows[rows.length - 1], 1]] as const) {
-    const t: V3 = [R.n[1] * sign, -R.n[0] * sign, 0] // along the path, outward at this end
-    quadN(C, v3(R.p, o.z0), v3(R.b, o.z0), v3(R.b, R.zt), v3(R.p, R.zt), t)
-  }
-  // the lit faces, 0.06 m proud of the cabinet, inset by the frame margin
-  for (const f of o.faces) {
-    const lo = Math.max(f.from, o.margin), hi = Math.min(f.to, L - o.margin)
-    const fr = rows.filter(r => r.s >= lo - 1e-6 && r.s <= hi + 1e-6)
-    for (let i = 0; i < fr.length - 1; i++) {
-      const A = fr[i], B = fr[i + 1]
-      const pa: XY = [A.p[0] + A.n[0] * 0.06, A.p[1] + A.n[1] * 0.06], pb: XY = [B.p[0] + B.n[0] * 0.06, B.p[1] + B.n[1] * 0.06]
-      const za = top(A.s, o.margin), zb = top(B.s, o.margin)
-      const nA: V3 = [A.n[0], A.n[1], 0], nB: V3 = [B.n[0], B.n[1], 0]
-      quadN(f.part, v3(pa, o.z0 + o.margin), v3(pb, o.z0 + o.margin), v3(pb, zb), v3(pa, za), [nA, nB, nB, nA])
-    }
-  }
-  return { length: L, rows }
-}
-
-/** Shortest distance from point p to polyline `poly`, signed + outside (left of a clockwise outline). */
+/** Distance from p to a closed ring, negative inside it. */
 export function signedDist(p: XY, ring: XY[]): number {
-  let best = Infinity
-  for (let i = 0; i < ring.length - 1; i++) {
-    const a = ring[i], b = ring[i + 1]
-    const e: XY = [b[0] - a[0], b[1] - a[1]], l2 = e[0] * e[0] + e[1] * e[1]
-    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * e[0] + (p[1] - a[1]) * e[1]) / l2))
-    best = Math.min(best, Math.hypot(p[0] - a[0] - e[0] * t, p[1] - a[1] - e[1] * t))
-  }
-  let inside = false
+  let best = Infinity, inside = false
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j]
-    if ((yi > p[1]) !== (yj > p[1]) && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) inside = !inside
+    const [ax, ay] = ring[j], [bx, by] = ring[i], dx = bx - ax, dy = by - ay
+    const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy || 1)))
+    best = Math.min(best, Math.hypot(p[0] - ax - dx * t, p[1] - ay - dy * t))
+    if ((ay > p[1]) !== (by > p[1]) && p[0] < (dx * (p[1] - ay)) / dy + ax) inside = !inside
   }
   return inside ? -best : best
 }
 
-/** Move every vertex by (-ox, -oy) in the map frame (glTF x, -z). */
-export function shift(parts: Part[], ox: number, oy: number) {
-  for (const p of parts) for (let k = 0; k < p.pos.length; k += 3) { p.pos[k] -= ox; p.pos[k + 2] += oy }
+/**
+ * An LED wall that turns corners: its front line `out`, read from left to
+ * right, a cabinet behind it down to `gap` off the host (at most `deep`),
+ * and lit blocks along its length, each [part, from, to] in metres.
+ */
+export function wrap(cabinet: Part, out: XY[], host: XY[], z0: number, z1: number, lit: [Part, number, number][], { b = 0.4, gap = 0.3, deep = 3 } = {}) {
+  const S = [0]
+  for (let i = 1; i < out.length; i++) S.push(S[i - 1] + Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]))
+  const L = S[S.length - 1]
+  const at = (s: number): XY => {
+    let i = 0
+    while (i < S.length - 2 && S[i + 1] < s) i++
+    const f = (s - S[i]) / (S[i + 1] - S[i])
+    return [out[i][0] + (out[i + 1][0] - out[i][0]) * f, out[i][1] + (out[i + 1][1] - out[i][1]) * f]
+  }
+  const lights = lit.map(([p, f, t]) => [p, Math.max(b, f), Math.min(L - b, t)] as const)
+  const cuts = [...S, ...lights.flatMap(([, f, t]) => [f, t])].sort((x, y) => x - y).filter((s, i, a) => !i || s - a[i - 1] > 1e-4)
+  const pts = cuts.map((s) => {
+    const p = at(s), q0 = at(Math.max(0, s - 0.05)), q1 = at(Math.min(L, s + 0.05)), t = norm([q1[0] - q0[0], q1[1] - q0[1]])
+    const into: XY = [-t[1], t[0]] // the outside is on the right of the path
+    let d = 0.2
+    while (d < deep && signedDist([p[0] + into[0] * (d + 0.05), p[1] + into[1] * (d + 0.05)], host) > gap) d += 0.05
+    return { p, q: [p[0] + into[0] * d, p[1] + into[1] * d] as XY }
+  })
+  const P = (q: XY, z: number): V3 => [q[0], q[1], z]
+  for (let i = 0; i < pts.length - 1; i++) {
+    const { p: a, q: e } = pts[i], { p: c, q: f } = pts[i + 1], w: V3 = [c[1] - a[1], a[0] - c[0], 0], s = (cuts[i] + cuts[i + 1]) / 2
+    const l = lights.find(([, x, y]) => s > x && s < y)
+    if (l) {
+      face(l[0], [P(a, z0 + b), P(c, z0 + b), P(c, z1 - b), P(a, z1 - b)], w)
+      face(cabinet, [P(a, z0), P(c, z0), P(c, z0 + b), P(a, z0 + b)], w)
+      face(cabinet, [P(a, z1 - b), P(c, z1 - b), P(c, z1), P(a, z1)], w)
+    } else face(cabinet, [P(a, z0), P(c, z0), P(c, z1), P(a, z1)], w)
+    face(cabinet, [P(e, z0), P(f, z0), P(f, z1), P(e, z1)], [-w[0], -w[1], 0])
+    face(cabinet, [P(a, z1), P(c, z1), P(f, z1), P(e, z1)], [0, 0, 1])
+    face(cabinet, [P(a, z0), P(c, z0), P(f, z0), P(e, z0)], [0, 0, -1])
+  }
+  for (const [x, y] of [[0, 1], [pts.length - 1, pts.length - 2]]) {
+    const { p, q } = pts[x], r = pts[y].p
+    face(cabinet, [P(p, z0), P(q, z0), P(q, z1), P(p, z1)], [p[0] - r[0], p[1] - r[1], 0])
+  }
+  const clear = Math.min(...pts.map(({ q }) => signedDist(q, host)))
+  if (clear < 0.1) throw new Error(`the cabinet comes ${clear.toFixed(2)} m from the host`)
+  return L
 }
 
-export async function save(id: string, name: string, parts: { part: Part; material: MaterialSpec }[], bearing: number) {
-  const used = parts.filter(p => p.part.triangles > 0)
-  const triangles = used.reduce((n, { part }) => n + part.triangles, 0)
-  if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
-  // The sign hangs on the facade: y = 0 is its lowest point, and the
-  // placement's `elevation` lifts it back to its real height (as the
-  // Silvercup sign stands on its roof).
-  let low = Infinity
-  for (const { part } of used) for (let i = 1; i < part.pos.length; i += 3) low = Math.min(low, part.pos[i])
-  const elevation = Math.round(low * 100) / 100
-  let top = 0
-  for (const { part } of used) for (let i = 1; i < part.pos.length; i += 3) { part.pos[i] -= elevation; top = Math.max(top, part.pos[i]) }
-  const glb = writeGlb(name, used, {
-    license: 'CC0-1.0', bearing, elevation, height: top,
-    frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-    replaces: [],
-  })
-  if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-  const out = new URL(`../models/${id}.glb`, import.meta.url).pathname
-  await Bun.write(out, glb)
-  console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${top.toFixed(1)} m tall, elevation ${elevation} m`)
+/** Write a sign that hangs on its building: y = 0 is its lowest point, `elevation` above the street. */
+export async function hang(id: string, title: string, det: boolean, parts: { part: Part; material: MaterialSpec }[], bearing: number, elevation: number) {
+  const used = parts.filter((p) => p.part.triangles), triangles = used.reduce((n, p) => n + p.part.triangles, 0)
+  let low = Infinity, top = 0
+  for (const { part } of used) for (let i = 1; i < part.pos.length; i += 3) { part.pos[i] -= elevation; low = Math.min(low, part.pos[i]); top = Math.max(top, part.pos[i]) }
+  if (Math.abs(low) > 0.025) throw new Error(`the lowest point is ${low.toFixed(2)} m from y = 0`)
+  const glb = writeGlb(title, used, { license: 'CC0-1.0', bearing, elevation, height: top, frame: 'Y up, -Z north, +X east, metres; origin at the anchor, y = 0 at the sign\'s lowest point', replaces: [] })
+  console.log(`${id}${det ? '.detail' : ''}: ${triangles} triangles, ${glb.length} bytes; ${used.map((p) => `${p.material.name} ${p.part.triangles}`).join(', ')}`)
+  const [maxT, maxB] = det ? [40000, 1_500_000] : [5000, 250_000]
+  if (triangles > maxT || glb.length > maxB) throw new Error('budget exceeded')
+  await Bun.write(new URL(`../models/${id}${det ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
 }
 
-if (import.meta.main) {
-  // ---- the host, OSM way/266170615, in the turned frame (bearing 29.0), clockwise
-  const HOST: XY[] = [[4.29, 11.32], [11.5, 11.33], [39.63, 11.36], [53.85, 11.38], [53.85, 9.59], [53.81, -15.63], [28.81, -15.66],
-    [28.81, -19.07], [14.88, -19.1], [-4.0, -19.18], [-5.96, -19.16], [-8.78, -19.12], [-8.76, 0.47], [-10.14, 10.66], [3.63, 12.75], [4.29, 11.32]]
-  // the faces the screen backs onto: the avenue face from the south corner, round to 47th Street
-  const BACK = offsetLeft([[-8.78, -19.12], [-8.76, 0.47], [-10.14, 10.66], [3.63, 12.75], [4.29, 11.32], [11.5, 11.33], [39.63, 11.36]], 0.3)
+// ------------------------------------------------------------ the host
+/** OSM way/266170615 in this frame, less the tower. */
+const HOST: XY[] = [[14.31, 11.33], [63.95, 11.25], [63.99, -15.9], [38.95, -15.86], [38.96, -19.29], [1.3, -19.22], [1.27, 0.46], [-0.14, 10.71], [13.65, 12.77]]
+/** 47th Street, read from the east; the wall is y = 11.33. s = 64 - x. */
+const N47 = wall([64, 11.33], [0, 11.33])
+const sx = (x: number) => 64 - x
 
-  const cabinet = new Part(), violet = new Part(), magenta = new Part(), stage = new Part(), glass = new Part()
-  const XF = -11.0, YF = 13.6, R = 3.0, Y0 = -18.9 // the screen's front lines and corner
-  const WRAP = 59.5 // published developed length
-  const westLen = YF - R - Y0, arc = (Math.PI * R) / 2
-  const XE = XF + R + (WRAP - westLen - arc)
-  const front = rounded([[XF, Y0], [XF, YF], [XE, YF]], R, 10)
-  const Z0 = 9.1, Z1 = 9.1 + 27.8
-  const { length, rows } = wrapScreen({
-    front, back: BACK, maxDepth: 2.4, z0: Z0, z1: Z1, topR: 4, cabinet, margin: 0.6,
-    faces: [{ part: violet, from: 0, to: westLen }, { part: magenta, from: westLen, to: WRAP }],
-  })
+// ------------------------------------------------------------ the letters
+/** The Palace Theatre's rounded capitals, centre-lines one high (pal24). */
+const PALACE: Record<string, (p: Pen, n: number) => unknown> = {
+  P: (p, n) => p.moveTo([0.12, 0.1]).lineTo([0.12, 0.6]).quadTo([0.12, 0.9], [0.4, 0.9], n).quadTo([0.68, 0.9], [0.68, 0.64], n).quadTo([0.68, 0.38], [0.4, 0.38], n).lineTo([0.12, 0.38]),
+  A: (p, n) => { p.moveTo([0.12, 0.1]).lineTo([0.12, 0.58]).quadTo([0.12, 0.9], [0.4, 0.9], n).quadTo([0.68, 0.9], [0.68, 0.58], n).lineTo([0.68, 0.1]); p.moveTo([0.12, 0.4]).lineTo([0.68, 0.4]) },
+  L: (p, n) => p.moveTo([0.14, 0.9]).lineTo([0.14, 0.32]).quadTo([0.14, 0.1], [0.36, 0.1], n).lineTo([0.72, 0.1]),
+  C: (p, n) => p.moveTo([0.72, 0.9]).lineTo([0.46, 0.9]).quadTo([0.12, 0.9], [0.12, 0.5], n).quadTo([0.12, 0.1], [0.46, 0.1], n).lineTo([0.72, 0.1]),
+  E: (p, n) => { p.moveTo([0.72, 0.9]).lineTo([0.46, 0.9]).quadTo([0.12, 0.9], [0.12, 0.5], n).quadTo([0.12, 0.1], [0.46, 0.1], n).lineTo([0.72, 0.1]); p.moveTo([0.12, 0.5]).lineTo([0.62, 0.5]) },
+}
+/** TEMPO by Hilton: wide capitals, the M cut by a long slash (pal24). */
+const TEMPO: [number, (p: Pen) => unknown][] = [
+  [0, (p) => { p.moveTo([0, 0.92]).lineTo([0.72, 0.92]); p.moveTo([0.36, 0.92]).lineTo([0.36, 0]) }],
+  [0.98, (p) => { p.moveTo([0.6, 0.08]).lineTo([0, 0.08]).lineTo([0, 0.92]).lineTo([0.6, 0.92]); p.moveTo([0, 0.5]).lineTo([0.5, 0.5]) }],
+  [1.95, (p) => { p.moveTo([0, 0]).lineTo([0.08, 0.95]).lineTo([0.5, 0.3]); p.moveTo([0.92, 0.95]).lineTo([1, 0]); p.moveTo([0.02, -0.62]).lineTo([1.28, 1.75]) }],
+  [3.4, (p) => p.moveTo([0, 0]).lineTo([0, 0.92]).lineTo([0.38, 0.92]).quadTo([0.68, 0.92], [0.68, 0.67], 4).quadTo([0.68, 0.42], [0.38, 0.42], 4).lineTo([0, 0.42])],
+  [4.35, (p) => p.circle([0.55, 0.5], 0.5, 0.46, 16)],
+]
 
-  // ---- the stage apron, cantilevered over the avenue at the screen's foot
-  const SX = 3.5, SY0 = -16.5, SY1 = 7.5
-  box(stage, XF - SX, SY0, Z0 - 1.3, XF, SY1, Z0)
-  // its glass parapet: front and the two ends
-  const G = 1.1, T = 0.12
-  box(glass, XF - SX, SY0, Z0, XF - SX + T, SY1, Z0 + G)
-  box(glass, XF - SX + T, SY0, Z0, XF, SY0 + T, Z0 + G)
-  box(glass, XF - SX + T, SY1 - T, Z0, XF, SY1, Z0 + G)
+function build(det: boolean) {
+  const cabinet = new Part(), led = new Part(), marquee = new Part(), board = new Part(), white = new Part(), light = new Part()
+  const glass = new Part(), gold = new Part(), warm = new Part()
 
-  // ---- clearance report: every back-plane sample against the host outline
-  const OX = -10.0, OY = 0
+  // ---- the great screen: from 47th Street round the corner, down the avenue, its south end turned back 1.5 m
+  const XF = -1.6, YF = 14.0, R = 6.5, Z0 = 8.1, Z1 = 35.9
+  const line = rounded([[15, YF], [XF, YF], [XF, -18.6], [-0.1, -18.8]], 1, R, det ? 14 : 8)
+  const long = wrap(cabinet, line, HOST, Z0, Z1, [[led, 0, 99]], { b: 0.3 })
+  if (det) {
+    // the stage doors, shut: hairlines in the screen over the stage
+    const av = wall([XF, 0], [XF, -10]), l = (s0: number, s1: number, z0: number, z1: number) => box(cabinet, av, s0, s1, z0, z1, 0, 0.05, 'b')
+    l(0.5, 11.1, 16.95, 17.05); l(0.5, 0.6, 9.35, 16.95); l(11, 11.1, 9.35, 16.95); l(5.5, 5.6, 9.35, 16.95)
+  }
+  // ---- the stage: a narrow shelf over the avenue with a screen round its edge
   {
-    const min = Math.min(...rows.map(r => signedDist(r.b, HOST)))
-    const fmin = Math.min(...rows.map(r => signedDist(r.p, HOST)))
-    console.log(`wrap ${length.toFixed(1)} m (west ${westLen.toFixed(1)}, arc ${arc.toFixed(1)}, 47th ${(WRAP - westLen - arc).toFixed(1)}); back plane >= ${min.toFixed(2)} m outside the host, front >= ${fmin.toFixed(2)} m`)
+    const w = wall([XF, -1.55], [XF, -11.5]), s = 9.95, d = 1.4, z0 = 7.9, z1 = 9.35
+    box(led, w, 0, s, z0 + 0.1, z1 - 0.1, 0, d, 'btu')
+    box(cabinet, w, 0, s, z1 - 0.1, z1, 0, d + 0.03, 'b')
+    box(cabinet, w, 0, s, z0, z0 + 0.1, 0, d + 0.03, 'b')
+    if (det) { box(glass, w, 0.1, s - 0.1, z1, z1 + 0.7, d - 0.1, d - 0.04); box(glass, w, 0.1, 0.16, z1, z1 + 0.7, 0.05, d - 0.1); box(glass, w, s - 0.16, s - 0.1, z1, z1 + 0.7, 0.05, d - 0.1) }
   }
 
-  const parts = [
-    { part: cabinet, material: finish('tsx-cabinet', 0x4a4f57) },
-    { part: violet, material: finish('neon-tsx-violet', 0x5a4ee6) },
-    { part: magenta, material: finish('neon-tsx-magenta', 0xe0479e) },
-    { part: stage, material: finish('tsx-stage', 0x5b6068) },
-    { part: glass, material: { ...PALETTE.glass, opacity: 0.35, doubleSided: true } },
-  ]
-  shift(parts.map(p => p.part), OX, OY)
-  await save('nyc-tsx-broadway-screen', 'TSX Broadway Screen', parts, 29.0)
+  // ---- 47th Street: the two printed boards under their light bars
+  const D = 2.0
+  box(board, N47, sx(24.2), sx(15.5), 6.9, 27.7, 0.25, D)
+  box(board, N47, sx(62.6), sx(24.7), 6.9, 26.2, 0.25, D)
+  box(cabinet, N47, sx(24.7), sx(24.2), 7.4, 26.0, 0.25, D - 0.5, 'lr')
+  for (const [a, b, z] of [[15.9, 24, 28.1], [25, 37, 26.6], [37.5, 49.5, 26.6], [50, 62.3, 26.6]]) {
+    box(light, N47, sx(b), sx(a), z, z + 0.22, D + 0.75, D + 0.97)
+    if (det) for (let i = 0; i < 4; i++) box(cabinet, N47, sx(b) + 0.5 + i * (b - a - 1) / 3 - 0.06, sx(b) + 0.5 + i * (b - a - 1) / 3 + 0.06, z - 0.02, z + 0.1, D - 0.4, D + 0.85)
+  }
+
+  // ---- the Palace Theatre: its blade, and its marquee with the name standing on it
+  {
+    const x0 = 62.7, x1 = 63.3, y0 = 11.6, y1 = 14.9, NAME = 'PALACE'
+    box(cabinet, N47, sx(x1), sx(x0), 7.6, 25.3, y0 - 11.33, y1 - 11.33)
+    const west: Wall = wall([x0, y1], [x0, y0]), n = det ? 5 : 3
+    ;[...NAME].forEach((ch, i) => {
+      const pen = new Pen(), h = det ? 1.15 : 1.35, zc = 23.6 - i * 2.95
+      PALACE[ch](pen, n)
+      strokes(white, pen.paths, { width: 0.2, depth: det ? 0.12 : 0.05, flat: !det, place: (u, v, w) => on(west, 0.78 + (u - 0.4) * h, zc + (v - 0.5) * h, 0.02 + w) })
+    })
+    const a = 31.3, b = 52.5, z0 = 4.95, z1 = 7.6, d = 3.27
+    box(cabinet, N47, sx(b), sx(a), z1 - 0.12, z1, 0.05, d, 'b')
+    box(marquee, N47, sx(b), sx(a), z0 + 0.15, z1 - 0.12, 0.05, d, 'btu')
+    box(cabinet, N47, sx(b), sx(a), z0, z0 + 0.15, 0.05, d, det ? 'bu' : 'b')
+    if (det) {
+      face(cabinet, [on(N47, sx(b), z0 + 0.06, 0.05), on(N47, sx(a), z0 + 0.06, 0.05), on(N47, sx(a), z0 + 0.06, d), on(N47, sx(b), z0 + 0.06, d)], [0, 0, -1])
+      for (let i = 0; i < 30; i++) { const s = sx(b) + 0.35 + i * 0.7; face(gold, [on(N47, s, z0, 0.1), on(N47, s + 0.42, z0, 0.1), on(N47, s + 0.42, z0, d - 0.1), on(N47, s, z0, d - 0.1)], [0, 0, -1]) }
+    }
+    ;[...NAME].forEach((ch, i) => {
+      const pen = new Pen(), h = 1.4, x = 51.2 - i * 3.15
+      PALACE[ch](pen, n)
+      const place = (u: number, v: number, w: number) => on(N47, sx(x) + (u - 0.4) * h, z1 - 0.06 + v * h, d - 0.75 + w)
+      if (det) strokes(cabinet, pen.paths, { width: 0.2, depth: 0.6, back: true, place })
+      strokes(white, pen.paths, { width: 0.2, depth: 0.62, flat: true, place })
+    })
+  }
+
+  // ---- the hotel's entrance canopy and name
+  {
+    const x0 = 7, x1 = 30, z0 = 4.52, z1 = 6.5, d = 1.6
+    box(cabinet, N47, sx(x1), sx(x0), z0, z1, 0.05, d, 'b')
+    if (det) {
+      const h = 0.62
+      for (const [u0, draw] of TEMPO) {
+        const pen = new Pen(); draw(pen)
+        strokes(white, pen.paths, { width: 0.15, depth: 0.1, place: (u, v, w) => on(N47, sx(11.7) + (u0 + u) * h * 1.12, 5.15 + v * h, d + 0.02 + w) })
+      }
+      const bar = (a: number, b: number, c: number, e: number) => face(warm, [on(N47, sx(b), z0 - 0.02, c), on(N47, sx(a), z0 - 0.02, c), on(N47, sx(a), z0 - 0.02, e), on(N47, sx(b), z0 - 0.02, e)], [0, 0, -1])
+      for (const c of [0.2, 0.52, 0.84, 1.16, 1.44]) bar(7.3, 13, c, c + 0.07)
+      for (const a of [7.3, 9.1, 11, 12.93]) bar(a, a + 0.07, 0.27, 1.44)
+    }
+  }
+  return { cabinet, led, marquee, board, white, light, glass, gold, warm, long }
+}
+
+if (import.meta.main) for (const det of [false, true]) {
+  const m = build(det)
+  if (!det) console.log(`the screen is ${m.long.toFixed(1)} m round`)
+  await hang('nyc-tsx-broadway-screen', 'The Square Screen', det, [
+    { part: m.cabinet, material: finish('tsx-cabinet', 0x4a4f57) },
+    { part: m.led, material: finish('neon-tsx-violet', 0x5a4ee6) },
+    { part: m.marquee, material: finish('neon-marquee-teal', 0x3fb9bf) },
+    // the light bars wash the tops of the boards (heights here are from y = 0, 4.5 m up)
+    { part: m.board, material: { ...finish('board-slate', 0x565f78), floodlight: (p: V3, n: V3) => (n[1] > 0.5 ? Math.max(0, 0.75 - 0.05 * (21.5 - p[2])) : 0) } },
+    { part: m.white, material: finish('neon-palace-white', 0xf1efe2) },
+    { part: m.light, material: FLOODLIGHT },
+    { part: m.glass, material: { ...PALETTE.glass, opacity: 0.35, doubleSided: true } },
+    { part: m.gold, material: finish('marquee-gold', 0xc79a52) },
+    { part: m.warm, material: finish('neon-lantern', 0xf3dca6) },
+  ], 29, 4.5)
 }

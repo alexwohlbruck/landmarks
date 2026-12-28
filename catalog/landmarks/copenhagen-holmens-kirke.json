@@ -1,0 +1,22 @@
+{
+  "id": "copenhagen-holmens-kirke",
+  "name": "Holmens Kirke",
+  "model": "copenhagen-holmens-kirke",
+  "place": "copenhagen",
+  "lng": 12.5836005,
+  "lat": 55.6766273,
+  "bearing": 43.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q284914",
+  "replaces": [
+    "way/264362254",
+    "way/437978316",
+    "way/755331343",
+    "way/755331344",
+    "way/755331345",
+    "way/755331346",
+    "way/755331347",
+    "way/826550390"
+  ]
+}

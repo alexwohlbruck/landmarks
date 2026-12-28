@@ -1,0 +1,170 @@
+{
+  "id": "copenhagen-dr-koncerthuset",
+  "file": "models/copenhagen-dr-koncerthuset.glb",
+  "detail": "models/copenhagen-dr-koncerthuset.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-dr-koncerthuset.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "performing-arts",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Copenhagen Concert Hall",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Concert_Hall.jpg",
+      "author": "Rob Deutscher from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - DR Koncerthuset (30964385486)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_DR_Koncerthuset_(30964385486).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - DR Koncerthuset (30999486555)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_DR_Koncerthuset_(30999486555).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DR Byen station Copenhagen metro",
+      "url": "https://commons.wikimedia.org/wiki/File:DR_Byen_station_Copenhagen_metro.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "110915 Jean Nouvel DR Concert Hall 01 (7000189632)",
+      "url": "https://commons.wikimedia.org/wiki/File:110915_Jean_Nouvel_DR_Concert_Hall_01_(7000189632).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "110915 Jean Nouvel DR Concert Hall 02 (7000188620)",
+      "url": "https://commons.wikimedia.org/wiki/File:110915_Jean_Nouvel_DR_Concert_Hall_02_(7000188620).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "110915 Jean Nouvel DR Concert Hall 04 (7000188570)",
+      "url": "https://commons.wikimedia.org/wiki/File:110915_Jean_Nouvel_DR_Concert_Hall_04_(7000188570).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "110915 Jean Nouvel DR Concert Hall 07 (7146274533)",
+      "url": "https://commons.wikimedia.org/wiki/File:110915_Jean_Nouvel_DR_Concert_Hall_07_(7146274533).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen Concert Hall by night",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Concert_Hall_by_night.jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Jean nouvel, danish radio concert hall, 2002-2009 (3551354214)",
+      "url": "https://commons.wikimedia.org/wiki/File:Jean_nouvel,_danish_radio_concert_hall,_2002-2009_(3551354214).jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Jean nouvel, danish radio concert hall, copenhagen 2002-2009 (3551308148)",
+      "url": "https://commons.wikimedia.org/wiki/File:Jean_nouvel,_danish_radio_concert_hall,_copenhagen_2002-2009_(3551308148).jpg",
+      "author": "seier+seier",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kaj Munks Vej 21 - Ørestad, Copenhagen, Denmark - August 16, 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Kaj_Munks_Vej_21_-_%C3%98restad,_Copenhagen,_Denmark_-_August_16,_2021.jpg",
+      "author": "Giorgio Galeotti",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "København - DR Koncerthuset (22821077418)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_DR_Koncerthuset_(22821077418).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Metro ved DR-Byen station",
+      "url": "https://commons.wikimedia.org/wiki/File:Metro_ved_DR-Byen_station.JPG",
+      "author": "Orf3us",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Nouvel Koncerthus",
+      "url": "https://commons.wikimedia.org/wiki/File:Nouvel_Koncerthus.JPG",
+      "author": "Boberger. Photo:Bengt Oberger",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Copenhagen Concert Hall 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Concert_Hall_2.jpg",
+      "author": "Fab5Freddy (talk)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen Concert Hall from north",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Concert_Hall_from_north.jpg",
+      "author": "Fab5Freddy (talk)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen Concert Hall from south",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Concert_Hall_from_south.jpg",
+      "author": "Fab5Freddy (talk)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen Concert Hall from west",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Concert_Hall_from_west.jpg",
+      "author": "Fab5Freddy (talk)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "København - DR Byen (30999500265)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_DR_Byen_(30999500265).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - DR-Byen & DR Koncerthuset (30999515615)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_DR-Byen_%26_DR_Koncerthuset_(30999515615).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DR Byen",
+      "url": "https://commons.wikimedia.org/wiki/File:DR_Byen.jpg",
+      "author": "Frank B. Daugaard",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "DRbyen",
+      "url": "https://commons.wikimedia.org/wiki/File:DRbyen.jpg",
+      "author": "Niels Rydahl Jensen",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

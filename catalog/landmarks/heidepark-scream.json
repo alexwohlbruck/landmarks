@@ -1,0 +1,17 @@
+{
+  "id": "heidepark-scream",
+  "name": "Scream",
+  "model": "heidepark-scream",
+  "place": "heide-park",
+  "lng": 9.8784,
+  "lat": 53.0271,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/16382342",
+    "way/129220881",
+    "way/1211000508"
+  ],
+  "wikidata": "Q2261496"
+}

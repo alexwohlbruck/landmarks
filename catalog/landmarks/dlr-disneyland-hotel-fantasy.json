@@ -1,0 +1,15 @@
+{
+  "id": "dlr-disneyland-hotel-fantasy",
+  "name": "Disneyland Hotel, Fantasy Tower",
+  "model": "dlr-disneyland-hotel-fantasy",
+  "lng": -117.9269364,
+  "lat": 33.809119,
+  "bearing": 359.48,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/175144537",
+    "way/338586914"
+  ],
+  "place": "disneyland"
+}

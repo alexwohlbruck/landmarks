@@ -6,6 +6,8 @@
   "source": "generators/carowinds-kiddy-hawk.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-kiddy-hawk.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,89 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Peter Clerx",
+      "kind": "person",
+      "role": "designer of the roller coaster (Vekoma, 2003)"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_SC_Northern_D24",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "Kiddy Hawk 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiddy_Hawk_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "A View of Kiddy Hawk from Carolina Skytower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_View_of_Kiddy_Hawk_from_Carolina_Skytower.jpg",
+      "author": "ZackyWacky",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Carowinds (Kiddy Hawk entrance sign)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006091197/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds (Kiddy Hawk, double helix)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006091242/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds (Kiddy Hawk, station)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006678521/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 037 (3144267965).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_037_(3144267965).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 038 (3144269883).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_038_(3144269883).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Woodstock's Air Rail",
+      "url": "https://en.wikipedia.org/wiki/Woodstock%27s_Air_Rail",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
 }

@@ -36,6 +36,21 @@
       "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Brooklyn_Sep_2019_17.jpg",
       "author": "Epicgenius",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zenobio (height and speed)",
+      "url": "https://lunaparknyc.com/rides/zenobio/",
+      "author": "Luna Park"
+    },
+    {
+      "title": "Zenobio (speed)",
+      "url": "https://coaster.cloud/en/attractions/2b8e5044-zenobio",
+      "author": "Coaster.cloud"
+    },
+    {
+      "title": "Booster 40-16 (turns a minute of the same type)",
+      "url": "https://fabbrigroup.com/portfolio-item/booster-40",
+      "author": "Fabbri Group"
     }
   ],
   "file": "models/nyc-zenobio.glb",

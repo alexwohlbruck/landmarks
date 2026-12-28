@@ -1,0 +1,20 @@
+{
+  "id": "heidepark-big-loop",
+  "name": "Big Loop",
+  "model": "heidepark-big-loop",
+  "place": "heide-park",
+  "lng": 9.8807428,
+  "lat": 53.0252274,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q859001",
+  "replaces": [
+    "way/129220891",
+    "way/58202275",
+    "way/39363117",
+    "way/58202271",
+    "way/58202276",
+    "way/279477283"
+  ]
+}

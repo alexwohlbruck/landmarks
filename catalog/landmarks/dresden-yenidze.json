@@ -1,0 +1,17 @@
+{
+  "id": "dresden-yenidze",
+  "name": "Yenidze",
+  "model": "dresden-yenidze",
+  "place": "dresden",
+  "wikidata": "Q512953",
+  "lng": 13.726655,
+  "lat": 51.05893,
+  "bearing": 33.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/33719917",
+    "way/225824610",
+    "way/33778686"
+  ]
+}

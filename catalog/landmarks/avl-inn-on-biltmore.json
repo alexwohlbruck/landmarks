@@ -1,0 +1,15 @@
+{
+  "id": "avl-inn-on-biltmore",
+  "name": "The Inn on Biltmore Estate",
+  "model": "avl-inn-on-biltmore",
+  "place": "asheville-area",
+  "lng": -82.580664,
+  "lat": 35.557912,
+  "bearing": 37.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/435580899"
+  ],
+  "wikidata": "Q111395319"
+}

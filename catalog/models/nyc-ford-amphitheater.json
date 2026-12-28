@@ -23,6 +23,30 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "roof, stage and seating rework"
+    },
+    {
+      "name": "Gerner Kronick + Valcarcel, Architects",
+      "kind": "organization",
+      "role": "architect of the amphitheater (2016)",
+      "url": "https://www.gkvarchitects.com/childs-restaurant-ford-amphitheater-1"
+    },
+    {
+      "name": "FTL Design Engineering Studio",
+      "kind": "organization",
+      "role": "designer of the tensile roof",
+      "url": "https://ftlstudio.com/"
+    },
+    {
+      "name": "Birdair",
+      "kind": "organization",
+      "role": "maker of the tensile roof",
+      "url": "https://www.birdair.com/birdair-portfolio/coney-island-ford-amphitheater/"
     }
   ],
   "references": [
@@ -55,8 +79,28 @@
       "url": "https://commons.wikimedia.org/wiki/File:Ford_Amphitheater_at_Coney_Island_July_2016.jpg",
       "author": "Jessie Essex",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Coney Island",
+      "url": "https://www.flickr.com/photos/32916425@N04/53159055944/",
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "New York State orthophotos, 2022 and 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "New York State ITS",
+      "license": "public data"
+    },
+    {
+      "title": "Operator(s), Coney Island Amphitheater and Childs Building RFP",
+      "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20251224020",
+      "author": "New York City Economic Development Corporation",
+      "license": "facts only"
     }
   ],
   "file": "models/nyc-ford-amphitheater.glb",
-  "source": "generators/nyc-ford-amphitheater.ts"
+  "source": "generators/nyc-ford-amphitheater.ts",
+  "detail": "models/nyc-ford-amphitheater.detail.glb",
+  "detailZoom": 16
 }

@@ -1,0 +1,17 @@
+{
+  "id": "carowinds-zephyr",
+  "name": "Zephyr",
+  "model": "carowinds-zephyr",
+  "lng": -80.9430922,
+  "lat": 35.1020869,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/859068757",
+    "way/886365490",
+    "way/859068760",
+    "way/894099153"
+  ],
+  "place": "carowinds"
+}

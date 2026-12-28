@@ -1,0 +1,14 @@
+{
+  "id": "gso-renaissance-plaza",
+  "name": "Renaissance Plaza",
+  "model": "gso-renaissance-plaza",
+  "place": "greensboro-area",
+  "lng": -79.789697,
+  "lat": 36.074601,
+  "bearing": 318.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/366999616"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ilm-trask-coliseum",
+  "name": "Trask Coliseum",
+  "model": "ilm-trask-coliseum",
+  "place": "wilmington-area",
+  "lng": -77.878347,
+  "lat": 34.224938,
+  "bearing": 30,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/965900458"
+  ]
+}

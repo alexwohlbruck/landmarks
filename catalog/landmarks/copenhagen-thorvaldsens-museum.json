@@ -1,0 +1,15 @@
+{
+  "id": "copenhagen-thorvaldsens-museum",
+  "name": "Thorvaldsens Museum",
+  "model": "copenhagen-thorvaldsens-museum",
+  "place": "copenhagen",
+  "lng": 12.5784021,
+  "lat": 55.6767509,
+  "bearing": 56.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1992413",
+  "replaces": [
+    "relation/2351676"
+  ]
+}

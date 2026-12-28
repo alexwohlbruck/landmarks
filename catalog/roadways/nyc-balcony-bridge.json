@@ -1,0 +1,29 @@
+{
+  "landmark": "nyc-balcony-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 17.94,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [689009148],
+      "spread": 0.0,
+      "line": [
+        [-73.9724391, 40.7786911, 21.3],
+        [-73.9725126, 40.778647, 21.14]
+      ]
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [689009159],
+      "spread": 0.0,
+      "line": [
+        [-73.972432, 40.7785753, 21.35],
+        [-73.9723529, 40.7786203, 21.35]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

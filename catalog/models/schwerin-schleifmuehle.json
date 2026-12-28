@@ -1,0 +1,112 @@
+{
+  "id": "schwerin-schleifmuehle",
+  "file": "models/schwerin-schleifmuehle.glb",
+  "detail": "models/schwerin-schleifmuehle.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-schleifmuehle.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "watermill",
+    "half-timbered",
+    "museum",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A small half-timbered watermill of red brick and dark oak on the stream at the south end of Schwerin's Schlossgarten, once grinding and polishing stone and now a technical museum, with its undershot water wheel, trestle and wooden leat in front of the west gable.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2023 Schleifmühle (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Schleifmühle_(1).jpg",
+      "author": "Klaus Bärwinkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023 Schleifmühle (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Schleifmühle_(2).jpg",
+      "author": "Klaus Bärwinkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2023 Schleifmühle (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Schleifmühle_(3).jpg",
+      "author": "Klaus Bärwinkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum Schleifmühle Schwerin",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_Schleifmühle_Schwerin.jpg",
+      "author": "Redeemer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin -Schleifmühle- 2017 by-RaBoe 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-Schleifmühle-_2017_by-RaBoe_001.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schwerin -Schleifmühle- 2017 by-RaBoe 036",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-Schleifmühle-_2017_by-RaBoe_036.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schwerin -Schleifmühle- 2017 by-RaBoe 056",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-Schleifmühle-_2017_by-RaBoe_056.jpg",
+      "author": "Ra Boe",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schleifmühle Schwerin (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schleifmühle_Schwerin_(1).jpg",
+      "author": "Thomas Kohler",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Schleifmühle Schwerin (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schleifmühle_Schwerin_(2).jpg",
+      "author": "Thomas Kohler",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Schwerin Schleifmühle Wasserrad 2012-09-29 023",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Schleifmühle_Wasserrad_2012-09-29_023.JPG",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

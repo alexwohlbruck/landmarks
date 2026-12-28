@@ -1,0 +1,14 @@
+{
+  "id": "hamburg-ziviljustizgebaeude",
+  "name": "Ziviljustizgebäude",
+  "model": "hamburg-ziviljustizgebaeude",
+  "place": "hamburg",
+  "lng": 9.976191,
+  "lat": 53.555441,
+  "bearing": 35.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/538432"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "gso-depot",
+  "name": "J. Douglas Galyon Depot",
+  "model": "gso-depot",
+  "place": "greensboro-area",
+  "lng": -79.787703,
+  "lat": 36.069477,
+  "bearing": 2.16,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/264852482"
+  ],
+  "wikidata": "Q5604437"
+}

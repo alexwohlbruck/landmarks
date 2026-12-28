@@ -1,0 +1,14 @@
+{
+  "id": "dur-lilly-library",
+  "name": "Lilly Library",
+  "model": "dur-lilly-library",
+  "place": "durham-area",
+  "lng": -78.91534,
+  "lat": 36.0076,
+  "bearing": 1.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/27435263"
+  ]
+}

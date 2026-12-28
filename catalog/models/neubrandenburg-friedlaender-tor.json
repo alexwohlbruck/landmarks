@@ -1,0 +1,112 @@
+{
+  "id": "neubrandenburg-friedlaender-tor",
+  "file": "models/neubrandenburg-friedlaender-tor.glb",
+  "detail": "models/neubrandenburg-friedlaender-tor.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-friedlaender-tor.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "A medieval brick Gothic town gate in Neubrandenburg, with the main gate, its walled lane, two half-timbered houses built against the walls and the outer gate.",
+  "tags": [
+    "historic",
+    "medieval",
+    "city-gate",
+    "brick-gothic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Friedland Gate, Neubrandenburg - diagram (side view).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedland_Gate,_Neubrandenburg_-_diagram_(side_view).jpg",
+      "author": "Unknown author",
+      "license": "Public domain"
+    },
+    {
+      "title": "Friedland Gate, Neubrandenburg - diagrame.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedland_Gate,_Neubrandenburg_-_diagrame.jpg",
+      "author": "Unknown author",
+      "license": "Public domain"
+    },
+    {
+      "title": "Friedländer Tor Neubrandenburg Haupttor Stadtseite.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedl%C3%A4nder_Tor_Neubrandenburg_Haupttor_Stadtseite.JPG",
+      "author": "Horst-schlaemma",
+      "license": "Public domain"
+    },
+    {
+      "title": "Friedländer Tor Neubrandenburg Haupttor Stadtseite-Carschten.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedl%C3%A4nder_Tor_Neubrandenburg_Haupttor_Stadtseite-Carschten.jpg",
+      "author": "Horst-schlaemma",
+      "license": "Public domain"
+    },
+    {
+      "title": "Friedländer Tor Neubrandenburg Torcafe.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedl%C3%A4nder_Tor_Neubrandenburg_Torcafe.JPG",
+      "author": "Horst-schlaemma",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Friedlaender-Tor-11-IV-2007-037.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Friedlaender-Tor-11-IV-2007-037.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Friedlaender-Tor-11-IV-2007-038.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Friedlaender-Tor-11-IV-2007-038.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Friedlaender-Tor-11-IV-2007-04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Friedlaender-Tor-11-IV-2007-04.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "19 Neubrandenburg 014.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_014.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "19 Neubrandenburg 015.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_015.jpg",
+      "author": "Tilman2007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Neubrandenburg Friedländer Tor.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Friedl%C3%A4nder_Tor.JPG",
+      "author": "Anaconda74",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neubrandenburg Torzwinger.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Torzwinger.JPG",
+      "author": "Anaconda74",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

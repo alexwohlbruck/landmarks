@@ -1,0 +1,269 @@
+{
+  "id": "bremen-dom",
+  "file": "models/bremen-dom.glb",
+  "source": "generators/bremen-dom.ts",
+  "detail": "models/bremen-dom.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "romanesque",
+    "gothic",
+    "towers"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Bremen's cathedral of St. Peter: a sandstone church of the 11th to 16th centuries with a west front of twin copper-spired towers, rose window and mosaics and a crossing tower from Max Salzmann's rebuilding of 1888-1901.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bremen Dom St. Petri Front 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Dom_St._Petri_Front_1.JPG",
+      "author": "Zairon",
+      "license": "CC0"
+    },
+    {
+      "title": "Altstadt bremen 2019-04-19 (23).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt_bremen_2019-04-19_(23).jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Domtürme 21h(84).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Domt%C3%BCrme_21h(84).jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "80207 HB Dom N-Schiff alle Fenster.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80207_HB_Dom_N-Schiff_alle_Fenster.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Dom - Domshof-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_-_Domshof-2.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Dom Nord&Querschiff 20h03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Dom_Nord%26Querschiff_20h03.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "80188 HB Dom N Turm+Treppenturm+2x3Fenster.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80188_HB_Dom_N_Turm%2BTreppenturm%2B2x3Fenster.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Dom - Vierungsturm (2013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_-_Vierungsturm_(2013).jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremer Dom Nordostkapelle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_Nordostkapelle.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "80221 HB Dom N Chor+Kapelle.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80221_HB_Dom_N_Chor%2BKapelle.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Dom - Nordseite mit Brautportal jh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_-_Nordseite_mit_Brautportal_jh.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, St.-Petri-Dom -- 2021 -- 6463.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_St.-Petri-Dom_--_2021_--_6463.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dom St Petri, Bremen, Germany (6919439210).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dom_St_Petri,_Bremen,_Germany_(6919439210).jpg",
+      "author": "yeowatzup",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bremer Dom, Mosaik an der Westfassade.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom,_Mosaik_an_der_Westfassade.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "80103 HB Dom Südkapellen 1.+2. Fenster.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80103_HB_Dom_S%C3%BCdkapellen_1.%2B2._Fenster.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80107 HB Dom S Kapellenfenster 6+7, Querhaus W.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80107_HB_Dom_S_Kapellenfenster_6%2B7,_Querhaus_W.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Dom westl Langhaus+Türme v SO.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_westl_Langhaus%2BT%C3%BCrme_v_SO.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Dom östl Hauptschiff+Vierung v SW.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_%C3%B6stl_Hauptschiff%2BVierung_v_SW.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80121 HB Dom südlicher Treppenturm.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:80121_HB_Dom_s%C3%BCdlicher_Treppenturm.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremer Dom, die Türme.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom,_die_T%C3%BCrme.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dom St Petri, Bremen, Germany (6919430100).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dom_St_Petri,_Bremen,_Germany_(6919430100).jpg",
+      "author": "yeowatzup",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2012-08-08-fotoflug-bremen zweiter flug 0868.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_zweiter_flug_0868.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremen 6-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_6-2025.jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremen, summer 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_summer_2025.jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremer Dom - Vierungsturm und Ostgiebel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_-_Vierungsturm_und_Ostgiebel.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domchor aus Wilhadistr.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Domchor_aus_Wilhadistr.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremer Dom (2) Chorgiebel v Bügel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_(2)_Chorgiebel_v_B%C3%BCgel.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "418 HB Dom Südquerhaus + Vierungsturm v W.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:418_HB_Dom_S%C3%BCdquerhaus_%2B_Vierungsturm_v_W.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grasmarkt Dom Domsheide.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grasmarkt_Dom_Domsheide.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen katedra 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_katedra_3.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Domtürme von Rathausstufen 19h51 bearbeitet.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Domt%C3%BCrme_von_Rathausstufen_19h51_bearbeitet.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen (39570831142).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_(39570831142).jpg",
+      "author": "Aleksandr Zykov from Russia",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Bremen Dom St. Petri Front 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Dom_St._Petri_Front_2.JPG",
+      "author": "Zairon",
+      "license": "CC0"
+    },
+    {
+      "title": "Marketplace Bremen night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marketplace_Bremen_night.jpg",
+      "author": "Garitzko",
+      "license": "Public domain"
+    },
+    {
+      "title": "Bremen bei Nacht - St. Petri Dom - Brautportal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_bei_Nacht_-_St._Petri_Dom_-_Brautportal.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bremer Dom Nordfronte Doku v1887.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremer_Dom_Nordfronte_Doku_v1887.jpg",
+      "author": "Wilhelm Below / scan & upload Ulamm",
+      "license": "Public domain"
+    },
+    {
+      "title": "Grasmarkt Dom Bürgerschaft Glocke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grasmarkt_Dom_B%C3%BCrgerschaft_Glocke.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

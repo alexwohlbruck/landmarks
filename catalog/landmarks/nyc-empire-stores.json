@@ -10,6 +10,7 @@
   "minzoom": 15,
   "wikidata": "Q96377258",
   "replaces": [
-    "relation/9710630"
+    "relation/9710630",
+    "way/1148000306"
   ]
 }

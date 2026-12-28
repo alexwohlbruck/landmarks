@@ -1,0 +1,197 @@
+{
+  "id": "cologne-hauptbahnhof",
+  "file": "models/cologne-hauptbahnhof.glb",
+  "detail": "models/cologne-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-hauptbahnhof.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "train-shed",
+    "glass-roof",
+    "1890s",
+    "1950s"
+  ],
+  "description": "Cologne's main station: the arched train shed of 1894, 255 m long and 64 m wide, the glass front and curved roof of the 1957 entrance hall, and the vaulted glass roofs of 1990 beside the cathedral.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hauptbahnhof Köln und Kölner Dom-4292",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_K%C3%B6ln_und_K%C3%B6lner_Dom-4292.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof Köln mit nördlichem Gleisvorfeld-4395",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_K%C3%B6ln_mit_n%C3%B6rdlichem_Gleisvorfeld-4395.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koeln Hauptbahnhof Luftaufnahme",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_Hauptbahnhof_Luftaufnahme.jpg",
+      "author": "Neuwieser",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Kölner Hauptbahnhof Luftbild (25057025500)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Hauptbahnhof_Luftbild_(25057025500).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Köln während der UEFA EURO 2024-4508",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_w%C3%A4hrend_der_UEFA_EURO_2024-4508.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bahnhofvorplatz Köln Hauptbahnhof 2010 (9330-41)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhofvorplatz_K%C3%B6ln_Hauptbahnhof_2010_(9330-41).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof Köln - Hotel und Geschäftsgebäude nördlich der Empfangshalle-8764",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_K%C3%B6ln_-_Hotel_und_Gesch%C3%A4ftsgeb%C3%A4ude_n%C3%B6rdlich_der_Empfangshalle-8764.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bahnhofsvorplatz Köln - 8449",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhofsvorplatz_K%C3%B6ln_-_8449.jpg",
+      "author": "Elke Wetzig",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof Köln Empfangshalle mit Fahrradtaxis-0564",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_K%C3%B6ln_Empfangshalle_mit_Fahrradtaxis-0564.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koeln Hauptbahnhof vom Domdach",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_Hauptbahnhof_vom_Domdach.jpg",
+      "author": "Mkill",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Koeln Hauptbahnhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_Hauptbahnhof.jpg",
+      "author": "Lowcarb23",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptbahnhof Köln - Bahnhofsüberdachung-0234",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_K%C3%B6ln_-_Bahnhofs%C3%BCberdachung-0234.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hauptbahnhof Köln, Bahnsteighalle und Bahnsteigüberdachung",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_K%C3%B6ln,_Bahnsteighalle_und_Bahnsteig%C3%BCberdachung.jpg",
+      "author": "Elke Wetzig (Elya)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln Hauptbahnhof - Empfangsgebäude bei Nacht (8132-34)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Hauptbahnhof_-_Empfangsgeb%C3%A4ude_bei_Nacht_(8132-34).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kölner Dom - Nordseite und Bahnhofsvorplatz bei Nacht (8117-19)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_-_Nordseite_und_Bahnhofsvorplatz_bei_Nacht_(8117-19).jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "4711 Echt Kölnisch Wasser- Bahnsteighalle Köln Hbf (2019)",
+      "url": "https://commons.wikimedia.org/wiki/File:4711_Echt_K%C3%B6lnisch_Wasser-_Bahnsteighalle_K%C3%B6ln_Hbf_(2019).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln Hauptbahnhof - Bahnsteighalle-8264",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Hauptbahnhof_-_Bahnsteighalle-8264.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ICE trains on platform in Cologne",
+      "url": "https://commons.wikimedia.org/wiki/File:ICE_trains_on_platform_in_Cologne.jpg",
+      "author": "Sdkb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gare Centrale Cologne - Cologne (DEA2) - 2026-09-28 - 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Gare_Centrale_Cologne_-_Cologne_(DEA2)_-_2026-09-28_-_5.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Breslauer Platz nach Neugestaltung-6764-66",
+      "url": "https://commons.wikimedia.org/wiki/File:Breslauer_Platz_nach_Neugestaltung-6764-66.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Breslauer Platz mit Springbrunnen-9491",
+      "url": "https://commons.wikimedia.org/wiki/File:Breslauer_Platz_mit_Springbrunnen-9491.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Breslauer Platz, Köln, Blick Richtung Nordwesten-5959",
+      "url": "https://commons.wikimedia.org/wiki/File:Breslauer_Platz,_K%C3%B6ln,_Blick_Richtung_Nordwesten-5959.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alter Wartesaal im Kölner Hauptbahnhof, darüber Gleis 1-7746",
+      "url": "https://commons.wikimedia.org/wiki/File:Alter_Wartesaal_im_K%C3%B6lner_Hauptbahnhof,_dar%C3%BCber_Gleis_1-7746.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alter Wartesaal Köln Hauptbahnhof - Wartesaal am Dom-9694",
+      "url": "https://commons.wikimedia.org/wiki/File:Alter_Wartesaal_K%C3%B6ln_Hauptbahnhof_-_Wartesaal_am_Dom-9694.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-04-15-Köln-Hauptbahnhof-3956167A3956",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-04-15-K%C3%B6ln-Hauptbahnhof-3956167A3956.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln, Hauptbahnhof und Kirche St. Mariä Himmelfahrt",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln,_Hauptbahnhof_und_Kirche_St._Mari%C3%A4_Himmelfahrt.jpg",
+      "author": "Palickap",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Surface model, bare earth, orthophoto and LoD2 buildings (DOM, DGM, DOP, LoD2)",
+      "url": "https://www.wcs.nrw.de/geobasis/wcs_nw_dom",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

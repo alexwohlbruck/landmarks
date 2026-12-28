@@ -16,7 +16,7 @@ test('night lighting preserves authored window/lamp glows and brightens floodlit
   expect(nightColor([0, 0, 0], 'lamp-warm', 0)[0]).toBeGreaterThan(0.9)
 })
 test('night conversion keeps animation, geometry, and embedded textures, without changing original bytes', () => {
-  for (const id of ['eiffel-tower', 'wonder-wheel', 'carowinds-skytower']) {
+  for (const id of ['eiffel-tower', 'wonder-wheel.detail', 'carowinds-skytower']) {
     const bytes = new Uint8Array(readFileSync(join(import.meta.dir, '../models', `${id}.glb`)))
     const copy = bytes.slice()
     const original = parseGlb(bytes)

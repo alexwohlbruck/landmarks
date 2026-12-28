@@ -1,0 +1,15 @@
+{
+  "id": "cologne-hahnentorburg",
+  "name": "Hahnentorburg",
+  "model": "cologne-hahnentorburg",
+  "place": "cologne",
+  "lng": 6.9401697,
+  "lat": 50.936413,
+  "bearing": 278.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/50997849"
+  ],
+  "wikidata": "Q153145"
+}

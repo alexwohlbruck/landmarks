@@ -1,0 +1,17 @@
+{
+  "id": "dur-durham-athletic-park",
+  "name": "Durham Athletic Park",
+  "model": "dur-durham-athletic-park",
+  "place": "durham-area",
+  "lng": -78.90272,
+  "lat": 36.00258,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q5316463",
+  "replaces": [
+    "way/77217039",
+    "way/105745468",
+    "way/105745519"
+  ]
+}

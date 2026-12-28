@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Delano & Aldrich",
+      "kind": "organization",
+      "role": "architects of the building (1940)",
+      "url": "https://en.wikipedia.org/wiki/Delano_%26_Aldrich"
     }
   ],
   "references": [
@@ -73,8 +85,52 @@
       "url": "https://commons.wikimedia.org/wiki/File:Marine_Air_Terminal,_LaGuardia,_facade.jpg",
       "author": "karla kaulfuss",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Marine Air Terminal Nov 2025 16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Air_Terminal_Nov_2025_16.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marine Air Terminal Nov 2025 14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Air_Terminal_Nov_2025_14.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marine Air Terminal Nov 2025 18.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Air_Terminal_Nov_2025_18.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marine Air Terminal Nov 2025 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Air_Terminal_Nov_2025_08.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New York State orthoimagery, 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "New York State ITS GIS Program Office",
+      "license": "public"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2014)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marine Air Terminal",
+      "url": "https://en.wikipedia.org/wiki/Marine_Air_Terminal",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-lga-marine-air-terminal.glb",
+  "detail": "models/nyc-lga-marine-air-terminal.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-lga-marine-air-terminal.ts"
 }

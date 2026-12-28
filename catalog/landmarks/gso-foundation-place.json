@@ -1,0 +1,14 @@
+{
+  "id": "gso-foundation-place",
+  "name": "Foundation Place",
+  "model": "gso-foundation-place",
+  "place": "greensboro-area",
+  "lng": -79.792136,
+  "lat": 36.069154,
+  "bearing": 3.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/208216425"
+  ]
+}

@@ -23,6 +23,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -85,8 +97,112 @@
       "url": "https://commons.wikimedia.org/wiki/File:Utrechtboog_en_Arena_soccer_stadion.png",
       "author": "Steven Lek",
       "license": "CC0"
+    },
+    {
+      "title": "AjaxArena2023-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:AjaxArena2023-1.jpg",
+      "author": "Vysotsky",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "AjaxArena2023-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:AjaxArena2023-2.jpg",
+      "author": "Vysotsky",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Harry Styles Together, Together Amsterdam (stage setup).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Harry_Styles_Together,_Together_Amsterdam_(stage_setup).jpg",
+      "author": "GYSZ",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Photo of the Johann Cruijff Arena - the football stadium of Ajax; free photo Amsterdam by Fons Heijnsbroek, 5 April 2022.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:Photo_of_the_Johann_Cruijff_Arena_-_the_football_stadium_of_Ajax;_free_photo_Amsterdam_by_Fons_Heijnsbroek,_5_April_2022.tif",
+      "author": "Fons Heijnsbroek",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amsterdam ArenA 002.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Amsterdam_ArenA_002.JPG",
+      "author": "Janericloebe",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Amsterdam ArenA1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amsterdam_ArenA1.jpg",
+      "author": "xlibber",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amsterdam - Ajax Arena.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Ajax_Arena.jpg",
+      "author": "Marc John",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Johan Cruijff ArenA Tour (33454506378).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_ArenA_Tour_(33454506378).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Johan Cruijff ArenA Tour (40365190053).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_ArenA_Tour_(40365190053).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Johan Cruijff ArenA Tour (40365193963).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_ArenA_Tour_(40365193963).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Johan Cruijff ArenA Tour (46415457635).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_ArenA_Tour_(46415457635).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Johan Cruijff ArenA Tour (46415460045).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_ArenA_Tour_(46415460045).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Johan Cruijff ArenA Tour (47277774862).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_ArenA_Tour_(47277774862).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Johan Cruijff ArenA Tour (47277809022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_ArenA_Tour_(47277809022).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2020 Brug 1975, overzicht (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_Brug_1975,_overzicht_(1).jpg",
+      "author": "Ceescamel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2020 Brug 1975, zijaanzicht (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_Brug_1975,_zijaanzicht_(1).jpg",
+      "author": "Ceescamel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation 1458682 and surrounding ways",
+      "url": "https://www.openstreetmap.org/relation/1458682",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
     }
   ],
   "file": "models/amsterdam-johan-cruijff-arena.glb",
-  "source": "generators/amsterdam-johan-cruijff-arena.ts"
+  "source": "generators/amsterdam-johan-cruijff-arena.ts",
+  "detail": "models/amsterdam-johan-cruijff-arena.detail.glb",
+  "detailZoom": 16
 }

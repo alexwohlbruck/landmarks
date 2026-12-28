@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-dockland",
+  "name": "Dockland",
+  "model": "hamburg-dockland",
+  "place": "hamburg",
+  "lng": 9.9341407,
+  "lat": 53.5433447,
+  "bearing": 358.74,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1233751",
+  "replaces": [
+    "way/19742852"
+  ]
+}

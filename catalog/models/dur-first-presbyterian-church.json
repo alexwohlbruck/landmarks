@@ -1,0 +1,124 @@
+{
+  "id": "dur-first-presbyterian-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "presbyterian",
+    "historic",
+    "gothic-revival",
+    "twin-towers"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Milburn, Heister and Company",
+      "kind": "organization",
+      "role": "architects of the church (1916)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000011"
+    },
+    {
+      "name": "Frank Pierce Milburn",
+      "kind": "person",
+      "role": "architect of the church (1916)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000085"
+    },
+    {
+      "name": "Michael Heister",
+      "kind": "person",
+      "role": "architect of the church (1916)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000451"
+    }
+  ],
+  "detail": "models/dur-first-presbyterian-church.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Street front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church,_Durham,_NC_(49161601847).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the south-west (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church,_Durham,_NC_(49161599362).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the south-east (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church,_Durham,_NC_(49160885283).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West side, link and school from Roxboro Street (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church,_Durham,_NC_(49161608422).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Parish House front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church,_Durham,_NC_(49160888123).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Parish House from the south-west (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church,_Durham,_NC_(49161606722).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Parish House and link (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church,_Durham,_NC_(49160888428).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Downtown Durham Historic District Additional Documentation (National Register, 2012)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1692ad.pdf",
+      "author": "Cynthia de Miranda",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "Open Durham: First Presbyterian Church (1916)",
+      "url": "https://www.opendurham.org/buildings/first-presbyterian-church-1916",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC Architects & Builders: Michael Heister",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000451",
+      "author": "NC State University Libraries",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-first-presbyterian-church.glb",
+  "source": "generators/dur-first-presbyterian-church.ts"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "cologne-st-andreas",
+  "name": "St. Andreas",
+  "model": "cologne-st-andreas",
+  "place": "cologne",
+  "lng": 6.95484,
+  "lat": 50.9419566,
+  "bearing": 359.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q564898",
+  "replaces": [
+    "way/25284355",
+    "way/316087614",
+    "way/689503400",
+    "way/418085129",
+    "way/316087611",
+    "way/689503404",
+    "way/689503403",
+    "way/689503402",
+    "way/689503401",
+    "way/663220733",
+    "way/689503399"
+  ]
+}

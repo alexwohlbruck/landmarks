@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-bailey-south",
+  "name": "Bailey South",
+  "model": "wsnc-bailey-south",
+  "place": "winston-salem-area",
+  "lng": -80.2414449,
+  "lat": 36.0992192,
+  "bearing": 352.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/601147649"
+  ]
+}

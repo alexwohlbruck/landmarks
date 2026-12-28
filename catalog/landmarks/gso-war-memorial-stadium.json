@@ -1,0 +1,15 @@
+{
+  "id": "gso-war-memorial-stadium",
+  "name": "World War Memorial Stadium",
+  "model": "gso-war-memorial-stadium",
+  "place": "greensboro-area",
+  "lng": -79.77775,
+  "lat": 36.07975,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q8036466",
+  "replaces": [
+    "way/479968174"
+  ]
+}

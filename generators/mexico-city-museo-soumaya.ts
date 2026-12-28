@@ -77,6 +77,10 @@
  *
  * Night: the skin is unlit (it reflects the plaza lights); the ground band
  *   is `window` and glows.
+ *
+ * Bare metal (STYLE.md): aluminium tiles, clean and shiny in
+ * "Museo Soumaya, Ciudad de México, México, 2015-07-18, DD 12.JPG",
+ * Diego Delso, CC BY-SA 4.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -194,6 +198,6 @@ smooth(skin, p => {
 
 await save('mexico-city-museo-soumaya', 'Museo Soumaya', [
   // Bright silver: the tiles read as polished metal in every photo.
-  { part: skin, material: finish('aluminium-tiles', 0xd9dfe3, 0.2) },
+  { part: skin, material: finish('aluminium-tiles', 0xd9dfe3, 0.25, 1) },
   { part: band, material: PALETTE.window },
 ], { bearing: 0 }, 6500)

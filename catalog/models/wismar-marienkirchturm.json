@@ -1,0 +1,131 @@
+{
+  "id": "wismar-marienkirchturm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "tower",
+    "brick-gothic",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/wismar-marienkirchturm.detail.glb",
+  "detailZoom": 16,
+  "description": "The 80 m Brick Gothic tower of Wismar's Marienkirche with its side halls, left standing when the war-damaged nave was blown up in 1960.",
+  "references": [
+    {
+      "title": "Wismar-St-Marien-Kirchturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-St-Marien-Kirchturm.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9289",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9289.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar - Marienkirche - 2020",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_Marienkirche_-_2020.jpg",
+      "author": "Avda",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar - Marienkirche - 2020 - Süden",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_Marienkirche_-_2020_-_Süden.jpg",
+      "author": "Avda",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar, St.-Marien-Kirche, Kirchturm -- 2024 -- 4795",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_St.-Marien-Kirche,_Kirchturm_--_2024_--_4795.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Mary church in Wismar (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Mary_church_in_Wismar_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Mary church in Wismar (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Mary_church_in_Wismar_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Mary church in Wismar (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Mary_church_in_Wismar_(3).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, St.-Marien-Kirche, Kirchturm -- 2024 -- 4798",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_St.-Marien-Kirche,_Kirchturm_--_2024_--_4798.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Mary church in Wismar (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Mary_church_in_Wismar_(4).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Marienturm von NW921",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Marienturm_von_NW921.jpg",
+      "author": "Ulamm (talk)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Turm der Marienkirche-4029",
+      "url": "https://commons.wikimedia.org/wiki/File:Turm_der_Marienkirche-4029.jpg",
+      "author": "Herbert Weber, Hildesheim",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, St.-Marien-Kirche, Kirchturm -- 2024 -- 4787",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_St.-Marien-Kirche,_Kirchturm_--_2024_--_4787.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Bare-earth model, 1 m (DGM)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-marienkirchturm.glb",
+  "source": "generators/wismar-marienkirchturm.ts"
+}

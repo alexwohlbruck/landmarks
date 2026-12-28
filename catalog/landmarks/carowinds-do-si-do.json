@@ -1,0 +1,18 @@
+{
+  "id": "carowinds-do-si-do",
+  "name": "Do-Si-Do",
+  "model": "carowinds-do-si-do",
+  "lng": -80.9431508,
+  "lat": 35.1024911,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1362269941",
+    "way/893214202",
+    "way/893214203",
+    "way/890899147",
+    "way/894101113"
+  ],
+  "place": "carowinds"
+}

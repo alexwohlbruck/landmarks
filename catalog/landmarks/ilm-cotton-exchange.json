@@ -1,0 +1,14 @@
+{
+  "id": "ilm-cotton-exchange",
+  "name": "The Cotton Exchange",
+  "model": "ilm-cotton-exchange",
+  "place": "wilmington-area",
+  "lng": -77.94952,
+  "lat": 34.23938,
+  "bearing": 354.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/683966774"
+  ]
+}

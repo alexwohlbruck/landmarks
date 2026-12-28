@@ -1,0 +1,16 @@
+{
+  "id": "cologne-guerzenich",
+  "name": "Gürzenich",
+  "model": "cologne-guerzenich",
+  "place": "cologne",
+  "lng": 6.958463,
+  "lat": 50.936691,
+  "bearing": 357.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q153450",
+  "replaces": [
+    "way/334084497",
+    "way/334084693"
+  ]
+}

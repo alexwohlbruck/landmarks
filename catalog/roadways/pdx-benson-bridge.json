@@ -1,0 +1,19 @@
+{
+  "landmark": "pdx-benson-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, WA_FEMAHQ_B2C_2018",
+  "zero": 32.6,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [55527378],
+      "spread": 0.09,
+      "line": [
+        [-122.116272, 45.5766225, 42.23],
+        [-122.116112, 45.5767058, 41.88]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

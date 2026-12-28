@@ -23,6 +23,41 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Practice for Architecture and Urbanism (PAU)",
+      "kind": "organization",
+      "role": "architect of the building's conversion, with its glass vault (2023)",
+      "url": "https://pau.studio/work/the-domino-sugar-refinery-reimagined/"
+    },
+    {
+      "name": "Theodore A. Havemeyer",
+      "kind": "person",
+      "role": "architect of the refinery (1881-84)",
+      "url": "https://en.wikipedia.org/wiki/Theodore_Havemeyer"
+    },
+    {
+      "name": "Thomas Winslow",
+      "kind": "person",
+      "role": "architect and builder of the refinery, with Havemeyer (1881-84)"
+    },
+    {
+      "name": "J. E. James",
+      "kind": "person",
+      "role": "architect and builder of the refinery, with Havemeyer (1881-84)"
+    },
+    {
+      "name": "Artkraft Strauss Sign Corporation",
+      "kind": "organization",
+      "role": "maker of the 1969 neon \"Domino Sugar\" sign that the present LED sign copies",
+      "url": "https://en.wikipedia.org/wiki/Artkraft_Strauss"
     }
   ],
   "references": [
@@ -55,8 +90,68 @@
       "url": "https://commons.wikimedia.org/wiki/File:Domino_Sugar_Refinery_June_2022.jpg",
       "author": "Kidfly182",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Domino Refinery at night in 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Domino_Refinery_at_night_in_2023.jpg",
+      "author": "Kevin Payravi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Williamsburg Brooklyn June 2026 70.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Williamsburg_Brooklyn_June_2026_70.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Williamsburg Brooklyn June 2026 73.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Williamsburg_Brooklyn_June_2026_73.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Williamsburg Brooklyn June 2026 74.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Williamsburg_Brooklyn_June_2026_74.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Williamsburg Brooklyn June 2026 76.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Williamsburg_Brooklyn_June_2026_76.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Williamsburg Brooklyn June 2026 77.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Williamsburg_Brooklyn_June_2026_77.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Williamsburg Brooklyn April 2025 104.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Williamsburg_Brooklyn_April_2025_104.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Havemeyers & Elder Filter, Pan & Finishing House, Designation List 396, LP-2268 (NYC Landmarks Preservation Commission, 2007)",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2268.pdf"
+    },
+    {
+      "title": "Domino Sugar Refinery (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Domino_Sugar_Refinery"
+    },
+    {
+      "title": "Iconic Domino Sugar Sign Shines Over Brooklyn Once Again (Untapped New York)",
+      "url": "https://www.untappedcities.com/domino-sugar-sign-brooklyn/"
+    },
+    {
+      "title": "Iconic Domino Sugar Sign Turned Into Art at The Refinery (Untapped New York)",
+      "url": "https://www.untappedcities.com/domino-sugar-sign-art-refinery/"
     }
   ],
   "file": "models/nyc-domino-refinery.glb",
+  "detail": "models/nyc-domino-refinery.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-domino-refinery.ts"
 }

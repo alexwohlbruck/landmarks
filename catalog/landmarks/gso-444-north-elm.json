@@ -1,0 +1,14 @@
+{
+  "id": "gso-444-north-elm",
+  "name": "444 North Elm",
+  "model": "gso-444-north-elm",
+  "place": "greensboro-area",
+  "lng": -79.78939,
+  "lat": 36.07826,
+  "bearing": 3.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/414236907"
+  ]
+}

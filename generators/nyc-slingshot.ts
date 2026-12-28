@@ -36,6 +36,18 @@
  *     Epicgenius, CC BY-SA 4.0
  * Look-only: none.
  *
+ * It moves (see "Animation" in STYLE.md), one shot in 48 s: the ball stands
+ * on its pad for 4 s, is let go, flies to 46.5 m (published: a little over
+ * 150 ft, 45.7 m), bounces between the masts with each swing smaller, and is
+ * let down to the pad again. It moves as a weight on springs does: 4.2 s a
+ * bounce, thrown up at 5.5 g and at most 119 km/h, against the 90 mph
+ * (145 km/h) the park claims, which over the same height would take 8 g. The
+ * cords are telescopes: each is six rigid pieces that slide over one another
+ * as it shortens, pinned at the mast head and at the ball, always straight
+ * and taut. Left out: the ball's tumbling, which nothing on a plain ball
+ * would show. Estimated: the bounce's period, how fast it dies away, and the
+ * lowering.
+ *
  * Style: each lattice mast is a solid, slightly tapered square shaft in its
  * three paint bands (lattice would shimmer); the bungee cords are drawn
  * as two bold 0.3 m cords a side, far thicker than real, so the V reads.
@@ -45,10 +57,11 @@
  * (it looks so in both photos, which may be perspective; drawn equal, as
  * the ride type has equal masts); the capsule's colours.
  */
-import { Part, cross, sub, writeGlb, type V3 } from './mesh'
+import { Part, cross, sub, writeGlb, type ChannelSpec, type NodeSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import { about, keyTimes, smooth } from './ride-motion'
 
-const foot = new Part(), shaft = new Part(), head = new Part(), cord = new Part(), ball = new Part(), pad = new Part()
+const foot = new Part(), shaft = new Part(), head = new Part(), ball = new Part(), pad = new Part()
 
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k]
@@ -116,32 +129,61 @@ for (const x of [-SPAN / 2, SPAN / 2]) {
 // The launch pad between the masts, with the ball held on it.
 box(pad, -3.2, -2.4, 0, 3.2, 2.4, 0.8)
 const BR = 1.5, BC: V3 = [0, 0, 0.8 + BR + 0.2]
-sphere(ball, BC, BR)
+sphere(ball, [0, 0, 0], BR) // about its centre, its node's origin
 // The cradle under the ball.
 box(pad, -0.9, -0.9, 0.8, 0.9, 0.9, 1.15)
 
 // --------------------------------------------------------- bungee cords ---
 // Two cords a side, from the mast head down to the ball's sides: the V.
-for (const s of [-1, 1]) for (const dy of [-0.55, 0.55]) {
-  rod(cord, [s * (SPAN / 2 - 0.4), dy, H - 0.8], [s * BR * 0.8, dy * 0.8, BC[2] + 0.3], 0.16, 5)
+// A side's two cords are cut into pieces, each its own node on the straight
+// line from the mast head to the ball: the first stays at the head, the last
+// at the ball, the others spread evenly. A piece is no longer than the cord at
+// its shortest, with the ball level with the head.
+const PIECES = 6, HEAD: V3 = [SPAN / 2 - 0.4, 0, H - 0.8], END: V3 = [BR * 0.8, 0, BC[2] + 0.3]
+const reach = (rise: number): V3 => [END[0] - HEAD[0], 0, END[2] + rise - HEAD[2]] // the east cord, head to ball
+const REST = Math.hypot(...reach(0))
+
+// The shot: a weight on springs, let go from the pad and dying away about
+// MIDDLE, which sinks to the pad again as the ball is let down.
+const LOOP = 48, GO = 4, MIDDLE = 23.8, RATE = 1.5, LOSS = 0.0776
+const rise = (t: number) => {
+  const s = Math.max(0, t - GO), down = 1 - smooth((t - 27) / 18)
+  return MIDDLE * down * (1 - Math.exp(-LOSS * s) * (Math.cos(RATE * s) + (LOSS / RATE) * Math.sin(RATE * s)))
 }
+const lean = (t: number) => { const r = reach(rise(t)), r0 = reach(0); return Math.atan2(r[2], -r[0]) - Math.atan2(r0[2], -r0[0]) }
+const long = (t: number) => Math.hypot(...reach(rise(t)))
+const times = keyTimes(LOOP, 0.05, 0.05, [(t) => lean(t) * 10], [rise, long])
+const CORD = finish('slingshot-cord', 0x4a4f57)
+const nodes: NodeSpec[] = [{ name: 'capsule', translation: BC, parts: [{ part: ball, material: finish('slingshot-capsule', 0x4f6fa8) }] }]
+const channels: ChannelSpec[] = [{ node: 0, path: 'translation', values: times.map((t): V3 => [0, 0, BC[2] + rise(t)]) }]
+for (const s of [-1, 1]) for (let i = 0; i < PIECES; i++) {
+  // Each piece is authored about its middle, as it lies at rest.
+  const way = (t: number): V3 => { const r = reach(rise(t)); return mul([s * r[0], 0, r[2]], 1 / long(t)) }
+  const middle = (t: number): V3 => add([s * HEAD[0], 0, HEAD[2]], mul(way(t), REST / PIECES / 2 + (i * (long(t) - REST / PIECES)) / (PIECES - 1)))
+  const p = new Part(), half = mul(way(0), REST / PIECES / 2)
+  for (const dy of [-0.55, 0.55]) {
+    const y = (k: number) => dy * (1 - (0.2 * k) / PIECES)
+    rod(p, add(mul(half, -1), [0, y(i), 0]), add(half, [0, y(i + 1), 0]), 0.16, 5)
+  }
+  const node = nodes.push({ name: `cords-${s < 0 ? 'west' : 'east'}-${i + 1}`, translation: middle(0), parts: [{ part: p, material: CORD }] }) - 1
+  channels.push({ node, path: 'translation', values: times.map(middle) }, { node, path: 'rotation', values: times.map((t) => about([0, 1, 0], s * lean(t))) })
+}
+if (Math.min(...times.map(long)) < REST / PIECES) throw new Error('a piece of cord is longer than the cord')
 
 // ---------------------------------------------------------------- output ---
 const parts = [
   { part: foot, material: finish('slingshot-teal', 0x4f9a93) },
   { part: shaft, material: finish('slingshot-red', 0xc8453d) },
   { part: head, material: finish('slingshot-orange', 0xe39a3b) },
-  { part: cord, material: finish('slingshot-cord', 0x4a4f57) },
-  { part: ball, material: finish('slingshot-capsule', 0x4f6fa8) },
   { part: pad, material: PALETTE.roof },
 ]
-const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
+const triangles = [...parts, ...nodes.flatMap((n) => n.parts)].reduce((s, { part }) => s + part.triangles, 0)
 if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
 const glb = writeGlb('Slingshot', parts, {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor',
   bearing: 0, elevation: 0, height: H, osm: 'node/8816101426',
-})
+}, { nodes, animation: { name: 'shot', times, channels } })
 if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
 const out = new URL('../models/nyc-slingshot.glb', import.meta.url).pathname
 await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
+console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${times.length} keys, ball centre up to ${(BC[2] + Math.max(...times.map(rise))).toFixed(1)} m`)

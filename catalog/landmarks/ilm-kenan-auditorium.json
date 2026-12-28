@@ -1,0 +1,14 @@
+{
+  "id": "ilm-kenan-auditorium",
+  "name": "Kenan Auditorium",
+  "model": "ilm-kenan-auditorium",
+  "place": "wilmington-area",
+  "lng": -77.875506,
+  "lat": 34.229309,
+  "bearing": 30.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/309003590"
+  ]
+}

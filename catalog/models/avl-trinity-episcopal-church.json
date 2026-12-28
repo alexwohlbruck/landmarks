@@ -1,0 +1,116 @@
+{
+  "id": "avl-trinity-episcopal-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (45830206655).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(45830206655).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (45830206825).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(45830206825).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (45830206885).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(45830206885).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (45830207175).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(45830207175).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (45830207355).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(45830207355).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (45830207535).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(45830207535).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (46021009854).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(46021009854).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (46021010484).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(46021010484).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (46021010564).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(46021010564).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (46021010824).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(46021010824).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (46692849202).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(46692849202).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church, Asheville, NC (46692849302).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church,_Asheville,_NC_(46692849302).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Doorway, Trinity Episcopal Church, Asheville, NC (45830206975).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Doorway,_Trinity_Episcopal_Church,_Asheville,_NC_(45830206975).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Trinity Episcopal Church - 1912.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trinity_Episcopal_Church_-_1912.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-trinity-episcopal-church.glb",
+  "source": "generators/avl-trinity-episcopal-church.ts",
+  "detail": "models/avl-trinity-episcopal-church.detail.glb",
+  "detailZoom": 16
+}

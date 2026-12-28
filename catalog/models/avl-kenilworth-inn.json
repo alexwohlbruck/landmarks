@@ -1,0 +1,111 @@
+{
+  "id": "avl-kenilworth-inn",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "hotel",
+    "apartments",
+    "tudor-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (32767797198).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(32767797198).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (39677369103).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(39677369103).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (39677370933).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(39677370933).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (39677367333).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(39677367333).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (45727575745).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(45727575745).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (31701002087).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(31701002087).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (31700998267).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(31700998267).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (39677365453).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(39677365453).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (45727580595).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(45727580595).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (45917695284).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(45917695284).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn, Kenilworth, Asheville, NC (45917696754).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn,_Kenilworth,_Asheville,_NC_(45917696754).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Kenilworth Inn 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenilworth_Inn_02.JPG",
+      "author": "Elisa.rolle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Elegant AirBnB Room in Asheville.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Elegant_AirBnB_Room_in_Asheville.jpg",
+      "author": "Shannon McGee",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/avl-kenilworth-inn.glb",
+  "source": "generators/avl-kenilworth-inn.ts",
+  "detail": "models/avl-kenilworth-inn.detail.glb",
+  "detailZoom": 16
+}

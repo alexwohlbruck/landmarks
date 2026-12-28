@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-single-brothers-house",
+  "name": "Single Brothers' House",
+  "model": "wsnc-single-brothers-house",
+  "place": "winston-salem-area",
+  "lng": -80.24222,
+  "lat": 36.087346,
+  "bearing": -7.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/168186726"
+  ],
+  "wikidata": "Q7523825"
+}

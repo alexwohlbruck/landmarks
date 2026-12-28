@@ -1,0 +1,15 @@
+{
+  "id": "avl-asheville-high-school",
+  "name": "Asheville High School",
+  "model": "avl-asheville-high-school",
+  "place": "asheville-area",
+  "lng": -82.5521158,
+  "lat": 35.572338,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q4804917",
+  "replaces": [
+    "way/273511338"
+  ]
+}

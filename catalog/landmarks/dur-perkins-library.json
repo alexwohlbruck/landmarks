@@ -1,0 +1,18 @@
+{
+  "id": "dur-perkins-library",
+  "name": "Perkins, Bostock and Rubenstein Libraries",
+  "model": "dur-perkins-library",
+  "place": "durham-area",
+  "lng": -78.938522,
+  "lat": 36.0022666,
+  "bearing": 29.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/391474817",
+    "way/44055991",
+    "way/44055992",
+    "way/44073314",
+    "way/44073315"
+  ]
+}

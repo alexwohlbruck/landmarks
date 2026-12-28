@@ -1,0 +1,14 @@
+{
+  "id": "dur-carolina-theatre",
+  "name": "Carolina Theatre",
+  "model": "dur-carolina-theatre",
+  "place": "durham-area",
+  "lng": -78.9029362,
+  "lat": 35.997762,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/30980020"
+  ]
+}

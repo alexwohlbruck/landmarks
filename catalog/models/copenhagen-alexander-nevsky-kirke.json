@@ -1,0 +1,129 @@
+{
+  "id": "copenhagen-alexander-nevsky-kirke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "orthodox",
+    "russian-revival",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/copenhagen-alexander-nevsky-kirke.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Alexander Nevsky Church, Copenhagen (45128848371)",
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Church,_Copenhagen_(45128848371).jpg",
+      "author": "JD Lasica from Pleasanton, CA, US",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Alexander Nevsky Church-Copenhagen",
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Church-Copenhagen.jpg",
+      "author": "Yair Haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russian Church Copenhagen - aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Russian_Church_Copenhagen_-_aerial.jpg",
+      "author": "Rob Deutscher from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Aleksander Nevskij Kirk, Kbh 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Aleksander_Nevskij_Kirk,_Kbh_2017.jpg",
+      "author": "Luca Sartoni from Vienna, Austria",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Alexander Nevsky Church, Copenhagen - DSC07153",
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Church,_Copenhagen_-_DSC07153.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Alexander Nevsky Church, Copenhagen - DSC07154",
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Church,_Copenhagen_-_DSC07154.JPG",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "title": "Kopenhagen - Russisch-Orthodoxe Kirche - Russisk-ortodokse kirke - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_-_Russisch-Orthodoxe_Kirche_-_Russisk-ortodokse_kirke_-_panoramio.jpg",
+      "author": "giggel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kopenhagen - Russisch-Orthodoxe Kirche - Russisk-ortodokse kirke - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_-_Russisch-Orthodoxe_Kirche_-_Russisk-ortodokse_kirke_-_panoramio_(1).jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Russian orthodox church in Copenhagen (15844689446)",
+      "url": "https://commons.wikimedia.org/wiki/File:Russian_orthodox_church_in_Copenhagen_(15844689446).jpg",
+      "author": "storebukkebruse",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kopenhagen - Turm der Russisch-Orthodoxe Kirche – Tårn Russisk-ortodokse kirke - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_-_Turm_der_Russisch-Orthodoxe_Kirche_%E2%80%93_T%C3%A5rn_Russisk-ortodokse_kirke_-_panoramio_(1).jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Alexander Nevsky Church - onion domes",
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Church_-_onion_domes.jpg",
+      "author": "Pete White from Thornhill, Scotland",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kopenhaga - cerkiew św.Aleksandra Newskiego - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhaga_-_cerkiew_%C5%9Bw.Aleksandra_Newskiego_-_panoramio.jpg",
+      "author": "krysi@",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "20060917 maria fiodorovna kph",
+      "url": "https://commons.wikimedia.org/wiki/File:20060917_maria_fiodorovna_kph.jpg",
+      "author": "User:Zserghei",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hansens Palæ and Alexander Nevsky Church, Bredgade, Cph 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Hansens_Pal%C3%A6_and_Alexander_Nevsky_Church,_Bredgade,_Cph_2017.jpg",
+      "author": "Rudolphous",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhague-København (desembre 2013) - panoramio (8)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhague-K%C3%B8benhavn_(desembre_2013)_-_panoramio_(8).jpg",
+      "author": "EliziR",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "City Circle Line being built - Marmorkirken",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Circle_Line_being_built_-_Marmorkirken.jpg",
+      "author": "Dragør Luftfoto ( http://www.dragoerluftfoto.dk/ )",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/copenhagen-alexander-nevsky-kirke.glb",
+  "source": "generators/copenhagen-alexander-nevsky-kirke.ts"
+}

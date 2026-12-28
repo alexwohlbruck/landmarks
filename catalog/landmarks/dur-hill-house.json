@@ -1,0 +1,14 @@
+{
+  "id": "dur-hill-house",
+  "name": "John Sprunt Hill House",
+  "model": "dur-hill-house",
+  "place": "durham-area",
+  "lng": -78.9098568,
+  "lat": 35.9897162,
+  "bearing": 2.75,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/297615449"
+  ]
+}

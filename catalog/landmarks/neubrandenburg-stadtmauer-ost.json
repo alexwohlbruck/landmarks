@@ -1,0 +1,27 @@
+{
+  "id": "neubrandenburg-stadtmauer-ost",
+  "name": "Stadtmauer, Friedländer Tor to Neues Tor",
+  "model": "neubrandenburg-stadtmauer-ost",
+  "place": "neubrandenburg",
+  "lng": 13.265466,
+  "lat": 53.557553,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/39810154",
+    "way/265043337",
+    "way/265043336",
+    "way/265043335",
+    "way/265043338",
+    "way/495243660",
+    "way/289229694",
+    "way/264897837",
+    "way/265043325",
+    "way/265043326",
+    "way/265043323",
+    "way/265043322",
+    "way/495243662",
+    "way/289229683"
+  ]
+}

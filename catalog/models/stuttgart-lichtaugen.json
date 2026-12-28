@@ -1,0 +1,111 @@
+{
+  "id": "stuttgart-lichtaugen",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "infrastructure",
+  "tags": [
+    "train-station",
+    "glass",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The 27 glazed light eyes on the roof of Stuttgart's underground through-station by ingenhoven associates, scoops of steel and glass about 5 m high, with the three glazed entrance shells beside them.",
+  "detail": "models/stuttgart-lichtaugen.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "S21 Panorama 2026-04 b",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Panorama_2026-04_b.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Panorama 2026-04 c",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Panorama_2026-04_c.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Panorama 2026-04 a",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Panorama_2026-04_a.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Lichtauge 2026-04 b",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Lichtauge_2026-04_b.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Lichtauge 2026-04",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Lichtauge_2026-04.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Gitterschale 2026-04 b",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Gitterschale_2026-04_b.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Gitterschale 2026-04 a",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Gitterschale_2026-04_a.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21 Bahnhofsturm 2026-04",
+      "url": "https://commons.wikimedia.org/wiki/File:S21_Bahnhofsturm_2026-04.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S21-Eingangskuppel-pjt2",
+      "url": "https://commons.wikimedia.org/wiki/File:S21-Eingangskuppel-pjt2.jpg",
+      "author": "Pjt56",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "S21-Eingangskuppel",
+      "url": "https://commons.wikimedia.org/wiki/File:S21-Eingangskuppel.jpg",
+      "author": "Pjt56",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stuttgart-21 Lichtkuppeln",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart-21_Lichtkuppeln.jpeg",
+      "author": "RudolfSimon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart 21 construction site with crane 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_21_construction_site_with_crane_2026.JPG",
+      "author": "Mike is Michi",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/stuttgart-lichtaugen.glb",
+  "source": "generators/stuttgart-lichtaugen.ts"
+}

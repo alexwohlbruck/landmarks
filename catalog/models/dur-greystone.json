@@ -1,0 +1,93 @@
+{
+  "id": "dur-greystone",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "mansion",
+    "historic",
+    "chateauesque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Charles Christian Hook",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Charles_Christian_Hook"
+    }
+  ],
+  "detail": "models/dur-greystone.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Front from Morehead Avenue (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-07-12_Greystone_Manor_from_Morehead_Ave.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "West side from the driveway",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-07-12_Greystone_Manor_from_the_driveway.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Back and service wing from the lawn",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-07-12_Greystone_Manor_from_the_lawn.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Front, 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Greystone,_Durham,_NC.jpg",
+      "author": "Warren LeMay",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Porte-cochère from the south-west, 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Greystone,_Morehead_Hill,_Durham,_NC_(49139783433).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West front, 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Greystone,_Morehead_Hill,_Durham,_NC_(49139785723).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Greystone (National Register nomination, 1981)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0052.pdf",
+      "author": "J. Marshall Bullock",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-greystone.glb",
+  "source": "generators/dur-greystone.ts"
+}

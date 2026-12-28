@@ -24,6 +24,23 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "S9 Architecture",
+      "kind": "organization",
+      "role": "architect of the restoration and the rooftop, with Studio V (2017)",
+      "url": "https://s9architecture.com/"
+    },
+    {
+      "name": "Studio V Architecture",
+      "kind": "organization",
+      "role": "architect of the restoration and the rooftop, with S9 (2017)"
     }
   ],
   "references": [
@@ -56,8 +73,38 @@
       "url": "https://commons.wikimedia.org/wiki/File:Empire_Stores_View_004.jpg",
       "author": "Kidfly182",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Clock Tower Condominium, Brooklyn, Sept 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Clock_Tower_Condominium,_Brooklyn,_Sept_2017.jpg",
+      "author": "Thomson200",
+      "license": "CC0"
+    },
+    {
+      "title": "View of Brooklyn Bridge Park from Manhattan Bridge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Brooklyn_Bridge_Park_from_Manhattan_Bridge.jpg",
+      "author": "Wgreaves",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NYS orthophotos 2022, New York City",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+      "author": "NYS ITS Geospatial Services",
+      "license": "Public (New York State)"
+    },
+    {
+      "title": "NYS orthophotos 2024, New York City",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "author": "NYS ITS Geospatial Services",
+      "license": "Public (New York State)"
+    },
+    {
+      "title": "Empire Stores, Wikipedia (dates, architect)",
+      "url": "https://en.wikipedia.org/wiki/Empire_Stores"
     }
   ],
   "file": "models/nyc-empire-stores.glb",
+  "detail": "models/nyc-empire-stores.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-empire-stores.ts"
 }

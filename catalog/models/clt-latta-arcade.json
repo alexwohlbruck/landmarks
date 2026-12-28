@@ -20,6 +20,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "William H. Peeps",
+      "kind": "person",
+      "role": "architect of the building (1914)",
+      "url": "https://en.wikipedia.org/wiki/William_H._Peeps"
     }
   ],
   "references": [
@@ -40,8 +52,14 @@
       "url": "https://commons.wikimedia.org/wiki/File:Latta_Arcade,_interior,_Charlotte,_NC.JPG",
       "author": "Dmadeo",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Latta Arcade, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Latta_Arcade"
     }
   ],
   "file": "models/clt-latta-arcade.glb",
+  "detail": "models/clt-latta-arcade.detail.glb",
+  "detailZoom": 16,
   "source": "generators/clt-latta-arcade.ts"
 }

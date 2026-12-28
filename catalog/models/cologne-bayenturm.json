@@ -1,0 +1,93 @@
+{
+  "id": "cologne-bayenturm",
+  "file": "models/cologne-bayenturm.glb",
+  "detail": "models/cologne-bayenturm.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-bayenturm.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "fortification",
+    "medieval",
+    "city-wall"
+  ],
+  "description": "The southern river tower of Köln's medieval city wall, square below and eight-sided above, with corner turrets, battlements and a stub of the wall that carries its entrance stairs.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Köln Bayenturm 503-h",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Bayenturm_503-h.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bayenturm Köln",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayenturm_K%C3%B6ln.JPG",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Cologne Germany Bayenturm-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Bayenturm-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20230919 181138 Bayenturm",
+      "url": "https://commons.wikimedia.org/wiki/File:20230919_181138_Bayenturm.jpg",
+      "author": "AchimStump",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bayenturm in Bayenthal",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayenturm_in_Bayenthal.jpg",
+      "author": "TeKappa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln Rheinauhafen Bayenturm",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Rheinauhafen_Bayenturm.jpg",
+      "author": "Thomas Beez",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Der Kölner Bayenturm - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Der_K%C3%B6lner_Bayenturm_-_panoramio.jpg",
+      "author": "giggel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Ballonfahrt über Köln - Bayenturm-RS-4073",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_%C3%BCber_K%C3%B6ln_-_Bayenturm-RS-4073.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bayenturm-Köln-2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayenturm-K%C3%B6ln-2024.jpg",
+      "author": "Constantin Knapp",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

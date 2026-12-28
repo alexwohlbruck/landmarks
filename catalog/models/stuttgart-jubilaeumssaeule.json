@@ -1,0 +1,70 @@
+{
+  "id": "stuttgart-jubilaeumssaeule",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "column",
+    "monument",
+    "sculpture",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A granite column of 1842-46 by Johann Michael Knapp for King Wilhelm I's silver jubilee, on a base with bronze reliefs and four corner figures, crowned by Ludwig von Hofer's winged Concordia, 32.6 m high.",
+  "detail": "models/stuttgart-jubilaeumssaeule.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Concordia statue in Stuttgart (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Concordia_statue_in_Stuttgart_(4).JPG",
+      "author": "Avi1111 dr. avishai teicher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cuboid pedestal of the anniversary column(close-up)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cuboid_pedestal_of_the_anniversary_column(close-up).jpg",
+      "author": "Yingjie Wu",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20220818 Jubiläumssäule Stuttgart 01",
+      "url": "https://commons.wikimedia.org/wiki/File:20220818_Jubil%C3%A4umss%C3%A4ule_Stuttgart_01.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Panoramax picture 0e302d3f-fd4a-40d7-8d10-b2d8f018fd4f",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=0e302d3f-fd4a-40d7-8d10-b2d8f018fd4f",
+      "author": "mapcomplete",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Jubiläumssäule, heights and history",
+      "url": "https://de.wikipedia.org/wiki/Jubil%C3%A4umss%C3%A4ule",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Schloss Schlossplatzspringbrunnen Jubiläumssäule Schlossplatz Stuttgart 2015 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Schlossplatzspringbrunnen_Jubil%C3%A4umss%C3%A4ule_Schlossplatz_Stuttgart_2015_01.jpg",
+      "author": "Julian Herzog (Website)",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "file": "models/stuttgart-jubilaeumssaeule.glb",
+  "source": "generators/stuttgart-jubilaeumssaeule.ts"
+}

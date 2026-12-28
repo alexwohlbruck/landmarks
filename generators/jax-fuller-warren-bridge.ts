@@ -11,7 +11,10 @@
  * and the San Marco end (y > 336), where the outline divides into four
  * fingers (the northbound link to the left, the two I-95 carriageways
  * together, the path, and the southbound link). The model draws every
- * finger inside the outline as its own girder, so the outline can be
+ * finger inside the outline as its own girder, and where a ramp runs beside
+ * a carriageway at a height of its own (the exit and entrance ramps at
+ * Riverside, both San Marco links from y = 178) a girder of its own there
+ * too, so that no deck covers a road. The outline can therefore be
  * listed: the box girders with their parapets and overhangs, the path's
  * girder, the hammerhead piers (one column under each girder) and pile
  * caps in the water. No road surfaces: a closing plate sits 0.3 m under
@@ -22,15 +25,16 @@
  * Frame: x across (+x to the SSW, the path's side), y along the bridge
  * toward San Marco (bearing 105.7, the outline's long axis), z up, metres.
  * Anchor -81.670114, 30.314987, the area centroid of the outline's main
- * ring. z = 0 is the map's water (Mapterhorn, -0.63 m NAVD88); lidar
- * heights +0.5 m.
+ * ring. z = 0 is the map's water, -0.93 m NAVD88.
  *
- * Roadway built to (lidar, southbound carriageway, map heights): 23.0 m at
- * the Riverside end (y = -600), 25.9 at -420, crest 27.7 m at y = -240..-180,
- * 26.2 at 0, 23.7 at 120, 21.7 at 240, 19.9 at 330 (grades about 1.0 %
- * west and 1.7 % east of the crest); the northbound carriageway 0.4 m lower
- * (1 m past y = 300). Both ends are in the air; the approaches continue
- * outside the outline.
+ * Roadways built to the surveyed heights in
+ * catalog/roadways/jax-fuller-warren-bridge.json, each carriageway and ramp to
+ * its own: the southbound one 22.4 m NAVD88 at the Riverside end (y = -580),
+ * crest 27.2 m at y = -216..-177, 25.7 at 0, 19.4 at 336, 13.6 at 590; the
+ * northbound one 0.3 to 0.8 m lower. The Riverside exit ramp falls to 0.9 m
+ * under the northbound road, the entrance ramp runs up to 0.7 m over the
+ * southbound one. Both ends are in the air; the approaches continue outside
+ * the outline.
  *
  * Replaces: the outline relation/19627685 (man_made=bridge; no building or
  * building:part under it).
@@ -40,11 +44,9 @@
  *   its fingers, the I-95 carriageways (ways 1107096448, 561639046,
  *   47248148), the links and the shared-use path.
  * - Lidar (measured; USGS 3DEP FL_Peninsular_FDEM_Duval_2018, flown 2018,
- *   2 m grid; the lowest return across each carriageway every 30 m): the
- *   roadway profiles above and the San Marco fingers' drops. The path
- *   (opened 2023) postdates the flight; it is built level with the road
- *   (it runs beside the barrier at road level) and drops at an estimated
- *   2.5 % past the split.
+ *   tools/bridge_roadway.py --ramps): every carriageway and ramp. The path
+ *   (opened 2023) postdates the flight; it is built level with the
+ *   southbound road and drops at an estimated 2.5 % past the split.
  * - Map terrain: Mapterhorn z15 (tools/terrain.ts grid, bearing 105.7): the
  *   banks under both ends, which decide which piers stand on pile caps.
  * - NAIP 2022 (USGS, public domain): plan, the path on the south side, and
@@ -82,8 +84,7 @@
  * - The path's railings are galvanised steel lattice on the real bridge,
  *   drawn as a plain parapet; its lamp posts are closer than the 60 m
  *   drawn, and its overlooks are left out.
- * - The San Marco fingers' heights past y = 480 are from a few lidar
- *   samples; the path's end slope is estimated.
+ * - The path's height and end slope are estimated.
  */
 import { Part, writeGlb, type MaterialSpec } from './mesh'
 import { finish, PALETTE } from './palette'
@@ -104,32 +105,61 @@ const ground = (x: number, y: number) => {
 }
 
 // ---- Roadways ------------------------------------------------------------------
-// Lidar (FL_Peninsular_FDEM_Duval_2018, 2 m grid; the lowest return across each
-// carriageway every 30 m, so cars and barriers drop out), +0.5 m to the map's water.
-// ROAD is the southbound carriageway (x > 0, B); the northbound one (A, x < 0) reads
-// about 0.4 m lower along the river (cross-fall), 1 m lower past y = 300.
-const LIFT = 0.5
-const ROAD_B = piecewise([
-  [-600, 22.5], [-570, 23.3], [-540, 23.8], [-510, 24.2], [-480, 24.8], [-450, 25.0], [-420, 25.4], [-390, 26.1], [-360, 26.2],
-  [-330, 26.5], [-300, 26.7], [-270, 26.9], [-240, 27.2], [-210, 27.2], [-180, 27.2], [-150, 27.1], [-120, 26.9], [-90, 26.7],
-  [-60, 26.4], [-30, 26.2], [0, 25.7], [30, 25.3], [60, 24.8], [90, 24.3], [120, 23.7], [150, 23.2], [180, 22.4], [210, 21.8],
-  [240, 21.2], [270, 20.6], [300, 20.0], [330, 19.4], [360, 18.9], [400, 18.4],
+// The surveyed heights of catalog/roadways/jax-fuller-warren-bridge.json (NAVD88,
+// along each way's centreline), read off in the frame. y = 0 of the model stands at
+// that file's `zero`, so the closing plate lies 0.3 m under the road as the map draws it.
+const ZERO = -0.93
+const at = (navd88: (y: number) => number) => (y: number) => navd88(y) - ZERO
+// northbound (A): ways 1107096448, 86258799, 47283760
+const NORTH = piecewise([
+  [-579, 21.8], [-521, 22.7], [-419, 24.55], [-355, 25.57], [-306, 26.2], [-277, 26.47], [-237, 26.81], [-218, 26.92],
+  [-198, 26.93], [-120, 26.57], [-81, 26.27], [16, 25.18], [74, 24.28], [113, 23.54], [182, 22.05], [294, 19.38], [505, 14.78],
+  [604, 12.8], [642, 11.97],
 ])
-const road = (y: number) => ROAD_B(y) + LIFT
-const roadA = (y: number) => road(y) - piecewise([[-600, 0.4], [250, 0.4], [330, 1.0]])(y)
-const CREST = -210
-// The San Marco fingers drop away from where they leave the main deck (y = 336):
-// lidar along each (F1 x ≈ -40, F2 x ≈ -24, F4 x ≈ 22 then 10); the path (F3, built
-// 2021–23, after the flight) estimated at 2.5 %.
-const finger = (base: (y: number) => number, drop: [number, number][]) => {
-  const f = piecewise(drop)
-  return (y: number) => base(336) + f(y)
-}
-const roadF1 = finger(roadA, [[336, 0], [420, -1.5], [480, -3.0], [576, -3.8]])
-const roadF2 = finger(roadA, [[336, 0], [400, -1.3], [440, -2.6], [480, -3.4], [520, -3.8], [592, -4.5]])
-const roadF2b = finger(road, [[336, 0], [400, -1.3], [440, -2.6], [480, -3.4], [520, -3.8], [592, -4.5]])
-const roadF4 = finger(road, [[336, 0], [380, -1.0], [420, -2.6], [460, -4.6], [510, -7.8], [595, -10]])
-const roadPath = finger(road, [[336, 0], [546, -5.2]])
+// southbound (B): ways 561639047, 687479626, 1431612117
+const SOUTH = piecewise([
+  [-638, 21.15], [-525, 23.49], [-427, 25.3], [-378, 26.05], [-329, 26.54], [-216, 27.22], [-177, 27.2], [-117, 26.9],
+  [-77, 26.59], [3, 25.7], [43, 25.14], [103, 24.08], [190, 22.21], [311, 19.91], [530, 15.14], [590, 13.57], [647, 12.29],
+])
+// Riverside: the exit ramp on the northbound side (47248138) and the entrance ramp
+// on the southbound side (47248141), with their centrelines
+const EXIT = piecewise([
+  [-595, 20.33], [-576, 20.91], [-560, 21.29], [-545, 21.59], [-513, 22.04], [-344, 25.53], [-306, 26.21],
+])
+const EXIT_X = piecewise([
+  [-595, -54.5], [-529, -39.1], [-477, -29.2], [-306, -3.9],
+])
+const ENTRANCE = piecewise([
+  [-458, 25.26], [-432, 25.92], [-403, 26.42], [-388, 26.6], [-274, 26.83],
+])
+const ENTRANCE_X = piecewise([
+  [-458, 26], [-418, 25.8], [-370, 23.4], [-274, 13.6],
+])
+// San Marco: the ramp off the northbound side (205305399) and the one off the
+// southbound side (10868206), with their centrelines
+const LEFT = piecewise([
+  [113, 23.54], [172, 22.19], [211, 21.2], [277, 19.19], [322, 17.96], [393, 15.89], [430, 14.53], [467, 12.93], [578, 7.58],
+])
+const LEFT_X = piecewise([
+  [113, -3.9], [251, -14.1], [293, -18.3], [336, -24.3], [393, -35.3], [578, -78.2],
+])
+const RIGHT = piecewise([
+  [113, 23.88], [188, 22.4], [207, 22.09], [282, 21.24], [320, 20.66], [355, 19.87], [379, 19.13], [403, 18.25], [439, 16.62],
+  [530, 11.49], [594, 7.59],
+])
+const RIGHT_X = piecewise([
+  [113, 13.9], [244, 25.9], [295, 29.3], [337, 30.1], [379, 28], [403, 25.4], [427, 21.5], [462, 13.8], [594, -23.5],
+])
+// Where a ramp has left its carriageway far enough to stand at a height of its own.
+const EXIT_END = -396, ENTRANCE_START = -439, RAMPS_START = 178
+const road = at(SOUTH)
+// Until the exit ramp has parted, the deck they share lies under the lower of the two.
+const roadA = at((y) => (y >= EXIT_END && y <= -306 ? Math.min(NORTH(y), EXIT(y)) : NORTH(y)))
+const roadExit = at(EXIT), roadEntrance = at(ENTRANCE), roadF1 = at(LEFT), roadF4 = at(RIGHT)
+const CREST = -200
+// The path (built 2021-23, after the flight) is level with the southbound road and
+// drops an estimated 2.5 % from where it parts from it.
+const roadPath = (y: number) => (y < 336 ? road(y) : road(336) - 5.2 * Math.min(1, (y - 336) / 210))
 
 // ---- Plan (OSM outline, in the frame) --------------------------------------------
 const Y_W = -584, Y_E = 595
@@ -144,6 +174,12 @@ const A_C = piecewise([[-578, -32], [-520, -22], [-499, -19], [-451, -13], [-403
 const B_C = piecewise([[-581, -14], [-540, -7], [-492, 0], [-444, 5], [-393, 10], [-345, 12], [-296, 13], [334, 14]])
 const SPLIT = (y: number) => (A_C(y) + B_C(y)) / 2
 const GAP = 0.6
+// the seams between a carriageway and the ramp beside it, at the edge of the lanes
+const HALF_ROAD = 6.5, HALF_RAMP = 3.8
+const EXIT_SEAM = (y: number) => (EXIT_X(y) + A_C(y)) / 2
+const ENTRANCE_SEAM = (y: number) => Math.min(Math.max(B_C(y) + HALF_ROAD, ENTRANCE_X(y) - HALF_RAMP), PATH_L(y) - 4)
+const F1_SEAM = (y: number) => Math.min(A_C(y) - 2.5, LEFT_X(y) + HALF_RAMP + 0.6)
+const F4_SEAM = (y: number) => Math.max(B_C(y) + HALF_ROAD, RIGHT_X(y) - HALF_RAMP)
 // the San Marco fingers (outline edges)
 const F1L = piecewise([[334, -28], [343, -30], [354, -32], [365, -34], [377, -36], [388, -39], [576, -82]])
 const F1R = piecewise([[334, -19], [348, -21], [360, -23], [373, -26], [385, -28], [578, -73]])
@@ -206,23 +242,30 @@ function hammerhead(k: K, y: number, x: number, w: number, capW: number, top: nu
 export function build(): K {
   const k: K = { concrete: new Part(), shade: new Part(), deck: new Part(), pole: new Part(), lamp: new Part() }
   const zones: [number, number, number][] = [[MAIN[0] - 40, MAIN[1] + 40, 12]]
-  const all = stationList(Y_W, Y_E, 46, zones, [-439, -305, 334, 336, ...PIERS])
+  const all = stationList(Y_W, Y_E, Y_E - Y_W, zones, [EXIT_END, ENTRANCE_START, -305, RAMPS_START, 334, 336, ...PIERS])
   const seg = (a: number, b: number) => all.filter((y) => y >= a && y <= b)
   const c = (v: number) => () => v
-  // Riverside end: two road girders (the path joins at -439)
-  girder(k, { ys: seg(Y_W, -305), road: roadA, depth, xl: L_EDGE, xr: (y) => SPLIT(y) - GAP, sides: [true, false] })
-  girder(k, { ys: seg(Y_W, -439), road, depth, xl: (y) => SPLIT(y) + GAP, xr: W_RIGHT, sides: [false, true] })
-  girder(k, { ys: seg(-439, -305), road, depth, xl: (y) => SPLIT(y) + GAP, xr: (y) => PATH_L(y) - 0.3, sides: [false, true], ends: [false, true] })
-  // the river: two road girders and the path
-  girder(k, { ys: seg(-305, 334), road: roadA, depth, xl: L_EDGE, xr: (y) => SPLIT(y) - GAP, sides: [true, false], ends: [false, false] })
-  girder(k, { ys: seg(-305, 336), road, depth, xl: (y) => SPLIT(y) + GAP, xr: (y) => PATH_L(y) - 0.3, sides: [false, true], ends: [false, false] })
-  girder(k, { ys: seg(-439, 338), road, depth: c(1.8), xl: PATH_L, xr: PATH_R, sides: [false, true], over: 1.5, fascia: 0.9, parapet: 1.2 })
+  const inner: [boolean, boolean] = [false, false]
+  // Riverside end: the exit ramp, the two carriageways and the entrance ramp, each at its own height
+  girder(k, { ys: seg(Y_W, EXIT_END), road: roadExit, depth, xl: L_EDGE, xr: EXIT_SEAM, sides: [true, false], ends: [true, false] })
+  girder(k, { ys: seg(Y_W, EXIT_END), road: roadA, depth, xl: EXIT_SEAM, xr: (y) => SPLIT(y) - GAP, sides: inner, ends: [true, false] })
+  girder(k, { ys: seg(EXIT_END, RAMPS_START), road: roadA, depth, xl: L_EDGE, xr: (y) => SPLIT(y) - GAP, sides: [true, false], ends: inner })
+  girder(k, { ys: seg(Y_W, ENTRANCE_START), road, depth, xl: (y) => SPLIT(y) + GAP, xr: W_RIGHT, sides: [false, true] })
+  girder(k, { ys: seg(ENTRANCE_START, -305), road, depth, xl: (y) => SPLIT(y) + GAP, xr: ENTRANCE_SEAM, sides: inner })
+  girder(k, { ys: seg(ENTRANCE_START, -305), road: roadEntrance, depth, xl: ENTRANCE_SEAM, xr: (y) => PATH_L(y) - 0.3, sides: [false, true] })
+  // the river: two road girders and the path; past RAMPS_START the San Marco ramps part from them
+  girder(k, { ys: seg(-305, RAMPS_START), road, depth, xl: (y) => SPLIT(y) + GAP, xr: (y) => PATH_L(y) - 0.3, sides: [false, true], ends: inner })
+  girder(k, { ys: seg(RAMPS_START, 334), road: roadF1, depth, xl: L_EDGE, xr: F1_SEAM, sides: [true, false], ends: inner })
+  girder(k, { ys: seg(RAMPS_START, 334), road: roadA, depth, xl: F1_SEAM, xr: (y) => SPLIT(y) - GAP, sides: inner, ends: inner })
+  girder(k, { ys: seg(RAMPS_START, 336), road, depth, xl: (y) => SPLIT(y) + GAP, xr: F4_SEAM, sides: inner, ends: inner })
+  girder(k, { ys: seg(RAMPS_START, 336), road: roadF4, depth, xl: F4_SEAM, xr: (y) => PATH_L(y) - 0.3, sides: [false, true], ends: inner })
+  girder(k, { ys: seg(-439, 338), road: roadPath, depth: c(1.8), xl: PATH_L, xr: PATH_R, sides: [false, true], over: 1.5, fascia: 0.9, parapet: 1.2 })
   // San Marco fingers
-  const fy = (a: number, b: number) => [...new Set([...seg(a, b), b])].sort((p, q) => p - q)
+  const fy = (a: number, b: number) => [...new Set([a, ...seg(a, b), b])].sort((p, q) => p - q)
   girder(k, { ys: fy(334, 576), road: roadF1, depth, xl: F1L, xr: F1R, sides: [true, true], ends: [false, true] })
   const f2mid = (y: number) => (F2L_(y) + F2R(y)) / 2
-  girder(k, { ys: fy(334, 581), road: roadF2, depth, xl: F2L_, xr: (y) => f2mid(y) - GAP, sides: [true, false], ends: [true, true] })
-  girder(k, { ys: fy(336, 592), road: roadF2b, depth, xl: (y) => f2mid(y) + GAP, xr: F2R, sides: [false, true], ends: [true, true] })
+  girder(k, { ys: fy(334, 581), road: roadA, depth, xl: F2L_, xr: (y) => f2mid(y) - GAP, sides: [true, false], ends: [true, true] })
+  girder(k, { ys: fy(336, 592), road, depth, xl: (y) => f2mid(y) + GAP, xr: F2R, sides: [false, true], ends: [true, true] })
   girder(k, { ys: fy(337, 546), road: roadPath, depth: c(1.8), xl: F3L, xr: F3R, sides: [false, true], over: 1.5, fascia: 0.9, parapet: 1.2, ends: [false, true] })
   girder(k, { ys: fy(336, 592), road: roadF4, depth, xl: F4L, xr: F4R, sides: [true, true], ends: [true, true] })
 
@@ -230,12 +273,15 @@ export function build(): K {
   for (const y of PIERS) {
     const top = (r: (y: number) => number) => r(y) - depth(y)
     const spans: [number, number, (y: number) => number][] = []
-    if (y < -305) {
-      spans.push([L_EDGE(y), SPLIT(y), roadA], [SPLIT(y), y < -439 ? W_RIGHT(y) : PATH_R(y), road])
-    } else if (y < 334) {
-      spans.push([L_EDGE(y), SPLIT(y), roadA], [SPLIT(y), PATH_R(y), road])
+    if (y < EXIT_END) spans.push([L_EDGE(y), EXIT_SEAM(y), roadExit], [EXIT_SEAM(y), SPLIT(y), roadA])
+    else if (y < RAMPS_START) spans.push([L_EDGE(y), SPLIT(y), roadA])
+    if (y < ENTRANCE_START) spans.push([SPLIT(y), W_RIGHT(y), road])
+    else if (y < -305) spans.push([SPLIT(y), ENTRANCE_SEAM(y), road], [ENTRANCE_SEAM(y), PATH_R(y), roadEntrance])
+    else if (y < RAMPS_START) spans.push([SPLIT(y), PATH_R(y), road])
+    else if (y < 334) {
+      spans.push([L_EDGE(y), F1_SEAM(y), roadF1], [F1_SEAM(y), SPLIT(y), roadA], [SPLIT(y), F4_SEAM(y), road], [F4_SEAM(y), PATH_R(y), roadF4])
     } else {
-      spans.push([F1L(y), F1R(y), roadF1], [F2L_(y), (F2L_(y) + F2R(y)) / 2, roadF2], [(F2L_(y) + F2R(y)) / 2, F2R(y), roadF2b], [F4L(y), F4R(y), roadF4], [F3L(y), F3R(y), roadPath])
+      spans.push([F1L(y), F1R(y), roadF1], [F2L_(y), (F2L_(y) + F2R(y)) / 2, roadA], [(F2L_(y) + F2R(y)) / 2, F2R(y), road], [F4L(y), F4R(y), roadF4], [F3L(y), F3R(y), roadPath])
     }
     for (const [x0, x1, r] of spans) {
       const wid = x1 - x0
@@ -246,7 +292,7 @@ export function build(): K {
 
   // the path's lamp posts, every 60 m on its outer railing
   for (let y = -420; y < 330; y += 60) {
-    const x = PATH_R(y) - 0.4, z = road(y)
+    const x = PATH_R(y) - 0.4, z = roadPath(y)
     face(k.pole, [x - 0.12, y, z], [x + 0.12, y, z], [x + 0.12, y, z + 5.5], [x - 0.12, y, z + 5.5], [0, -1, 0])
     face(k.pole, [x, y - 0.12, z], [x, y + 0.12, z], [x, y + 0.12, z + 5.5], [x, y - 0.12, z + 5.5], [1, 0, 0])
     bead(k.lamp, [x - 0.8, y, z + 5.4], 0.45, true)

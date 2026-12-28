@@ -1,0 +1,93 @@
+{
+  "id": "bremen-baumwollboerse",
+  "file": "models/bremen-baumwollboerse.glb",
+  "source": "generators/bremen-baumwollboerse.ts",
+  "detail": "models/bremen-baumwollboerse.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "exchange",
+    "office",
+    "renaissance-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Cotton exchange of 1900-1902 on a corner of the Bremen market square, a sandstone block with an octagonal corner tower, copper-capped oriels and tall arched window bays.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "BaumwollboerseBremen-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BaumwollboerseBremen-1.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Baumwollbörse Bremen 0262.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Baumwollbörse_Bremen_0262.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Baumwollbörse Bremen 0264.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Baumwollbörse_Bremen_0264.JPG",
+      "author": "Bin im Garten",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "BaumwollboerseBremen-1b.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BaumwollboerseBremen-1b.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "BaumwollboerseBremen-1a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BaumwollboerseBremen-1a.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Bremen Baumwollboerse Innenhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Baumwollboerse_Innenhof.jpg",
+      "author": "Www Mi-Lan DE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mitte - Bremen Cotton Exchange - 20240908145316.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mitte_-_Bremen_Cotton_Exchange_-_20240908145316.jpg",
+      "author": "Qwertzu42",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Markt Südseite914.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Markt_Südseite914.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

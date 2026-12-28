@@ -1,0 +1,14 @@
+{
+  "id": "dur-lucky-strike-tower",
+  "name": "Lucky Strike Water Tower",
+  "model": "dur-lucky-strike-tower",
+  "place": "durham-area",
+  "lng": -78.9049,
+  "lat": 35.993278,
+  "bearing": 32.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/117148486"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "dur-watts-street-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "baptist",
+    "historic",
+    "gothic-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Stanhope S. Johnson",
+      "kind": "person",
+      "role": "architect of the church (1923-25)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000597"
+    },
+    {
+      "name": "Marion Ham",
+      "kind": "person",
+      "role": "architect of the educational wing (1950)",
+      "url": "https://www.opendurham.org/people/ham-marion"
+    }
+  ],
+  "detail": "models/dur-watts-street-church.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "West front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Watts_Street_Baptist_Church,_Trinity_Park,_Durham,_NC_(49140580357).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "West front from below, window and lanterns",
+      "url": "https://commons.wikimedia.org/wiki/File:Watts_Street_Baptist_Church,_Trinity_Park,_Durham,_NC_(49139892228).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "From the south-west with the lawn sign (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Watts_Street_Baptist_Church,_Trinity_Park,_Durham,_NC_(49140584297).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Nave and tower from Urban Avenue (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Watts_Street_Baptist_Church,_Trinity_Park,_Durham,_NC_(49139895423).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Tower and cross wing (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Watts_Street_Baptist_Church,_Trinity_Park,_Durham,_NC_(49140390251).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Nave window",
+      "url": "https://commons.wikimedia.org/wiki/File:Watts_Street_Baptist_Church,_Trinity_Park,_Durham,_NC_(49140586252).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Tower door from Urban Avenue (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-06-28_Watts_Street_Baptist_Church_from_Urban_Ave.jpg",
+      "author": "Ildar Sagdejev",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "The whole church from the corner (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:2009-03-20_Watts_Street_Baptist_Church.jpg",
+      "author": "Ildar Sagdejev",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Trinity Historic District nomination (National Register, 1986)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0927.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "Watts Street Baptist Church: A Brief History",
+      "url": "https://wattsstreet.org/welcome/about-us/a-brief-history/",
+      "author": "Watts Street Baptist Church",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Wikipedia: Watts Street Baptist Church",
+      "url": "https://en.wikipedia.org/wiki/Watts_Street_Baptist_Church",
+      "author": "Wikipedia contributors",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-watts-street-church.glb",
+  "source": "generators/dur-watts-street-church.ts"
+}

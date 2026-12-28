@@ -1,0 +1,91 @@
+{
+  "id": "wsnc-spruce-street-ymca",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "ymca",
+    "classical-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Spruce Street YMCA, Winston-Salem, 2025-02-28-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Spruce_Street_YMCA,_Winston-Salem,_2025-02-28-1.jpg"
+    },
+    {
+      "title": "Spruce Street YMCA, Winston-Salem, 2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Spruce_Street_YMCA,_Winston-Salem,_2025-02-28.jpg"
+    },
+    {
+      "title": "Men’s entrance, Spruce Street YMCA, Winston-Salem, 2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Men’s_entrance,_Spruce_Street_YMCA,_Winston-Salem,_2025-02-28.jpg"
+    },
+    {
+      "title": "Boys’ entrance, Spruce Street YMCA, Winston-Salem, 2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Boys’_entrance,_Spruce_Street_YMCA,_Winston-Salem,_2025-02-28.jpg"
+    },
+    {
+      "title": "Winston-Salem - Spruce Street YMCA Building 01.jpg",
+      "author": "P. Hughes",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Spruce_Street_YMCA_Building_01.jpg"
+    },
+    {
+      "title": "Spruce Street YMCA.jpg",
+      "author": "Nyttend",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Spruce_Street_YMCA.jpg"
+    },
+    {
+      "title": "Spruce Street YMCA, Winston-Salem, NC (49031214657).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Spruce_Street_YMCA,_Winston-Salem,_NC_(49031214657).jpg"
+    },
+    {
+      "title": "Spruce Street YMCA, Winston-Salem, NC (49030490068).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Spruce_Street_YMCA,_Winston-Salem,_NC_(49030490068).jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "National Register of Historic Places nomination: (former) Spruce Street YMCA",
+      "author": "Gwynne S. Taylor",
+      "url": "https://files.nc.gov/ncdcr/nr/FY0800.pdf"
+    }
+  ],
+  "file": "models/wsnc-spruce-street-ymca.glb",
+  "detail": "models/wsnc-spruce-street-ymca.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-spruce-street-ymca.ts"
+}

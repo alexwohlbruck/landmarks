@@ -1,0 +1,19 @@
+{
+  "landmark": "nyc-oak-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 16.26,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [302774807],
+      "spread": 0.0,
+      "line": [
+        [-73.9716102, 40.7786343, 19.08],
+        [-73.9717364, 40.7787833, 19.07]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

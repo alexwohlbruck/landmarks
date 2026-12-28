@@ -1,0 +1,16 @@
+{
+  "id": "dur-11foot8-bridge",
+  "name": "11-foot-8 Bridge",
+  "model": "dur-11foot8-bridge",
+  "place": "durham-area",
+  "lng": -78.9101305,
+  "lat": 35.9990755,
+  "bearing": 34.2,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/515431845",
+    "way/683791656"
+  ],
+  "wikidata": "Q22905940"
+}

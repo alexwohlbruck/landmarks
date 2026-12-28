@@ -1,0 +1,26 @@
+{
+  "id": "hamburg-kaispeicher-b",
+  "name": "Kaispeicher B (Internationales Maritimes Museum)",
+  "model": "hamburg-kaispeicher-b",
+  "place": "hamburg",
+  "lng": 9.9998236,
+  "lat": 53.5433529,
+  "bearing": 336,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q937608",
+  "replaces": [
+    "way/25337154",
+    "way/801408650",
+    "way/801408651",
+    "way/801408652",
+    "way/801408653",
+    "way/801408654",
+    "way/801408655",
+    "way/801408656",
+    "way/801408657",
+    "way/801408658",
+    "way/801408659",
+    "way/801408660"
+  ]
+}
