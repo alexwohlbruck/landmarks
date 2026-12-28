@@ -85,6 +85,11 @@ and photos. Every rule here fixes something that went wrong.
   a slope. A stadium is its stands, roofs and towers; the pitch is the
   map's.
 
+**Stairs join what they serve.** A flight ends on a deck, a landing or a door,
+with its railing open there, and its foot runs about 0.3 m into the terrain
+the map draws. A flight between two loose points hangs in the air, which a
+render without ground doesn't show: check it with `--terrain`.
+
 ## Windows and facades
 
 - **Windows are slate panels on the walls.** Use the `window` material
@@ -448,6 +453,12 @@ animation will draw.
   Only the close-up model gets one. Keyframes stand only where the track bends,
   so that a car is never more than about 0.05 m off its rails. It starts
   standing in the station, empty, in the colours the real train has today.
+- **Flat rides** take their run from `generators/ride-motion.ts`: they stand,
+  gather speed, run, slow and stop in the pose they began in, at published
+  speeds where there are any. A ride with a close-up model moves only there.
+  Hung cars swing out as far as their speed gives, cords and rams are rigid
+  lengths that slide in one another, and nothing passes through anything at
+  any time in the loop.
 
 The server sizes a moving node as a sphere about its pivot that holds it
 in any pose, so its `height` can come out a little over the real one.
