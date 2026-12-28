@@ -1,0 +1,86 @@
+{
+  "id": "sylt-fernmeldeturm",
+  "file": "models/sylt-fernmeldeturm.glb",
+  "source": "generators/sylt-fernmeldeturm.ts",
+  "detail": "models/sylt-fernmeldeturm.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "telecom-tower",
+    "concrete",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Sender Westerland Sylt 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Sender_Westerland_Sylt_01.jpg",
+      "author": "Helmlechner",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Sender Westerland Sylt 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Sender_Westerland_Sylt_02.jpg",
+      "author": "Helmlechner",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Sender Westerland am 17. Juni 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Sender_Westerland_am_17._Juni_2022.jpg",
+      "author": "GerritR",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sender Westerland am 18. Juni 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Sender_Westerland_am_18._Juni_2022.jpg",
+      "author": "GerritR",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sender Westerland am 18. Juni 2022 II",
+      "url": "https://commons.wikimedia.org/wiki/File:Sender_Westerland_am_18._Juni_2022_II.jpg",
+      "author": "GerritR",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sender Westerland",
+      "url": "https://commons.wikimedia.org/wiki/File:Sender_Westerland.jpg",
+      "author": "Magnus Manske",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Sylt 24.08.2013 18-47-57",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_24.08.2013_18-47-57.jpg",
+      "author": "Dirk Ingo Franke",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Westerland, Sylt 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland,_Sylt_4.jpg",
+      "author": "Wilhelm II. Hohenzollern",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}
