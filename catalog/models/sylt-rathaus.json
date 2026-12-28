@@ -27,6 +27,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johannes Vollmer",
+      "kind": "person",
+      "role": "architect of the building, as the Kurhaus of 1898",
+      "url": "https://de.wikipedia.org/wiki/Johannes_Vollmer"
+    },
+    {
+      "name": "Heinrich Jassoy",
+      "kind": "person",
+      "role": "architect of the building, as the Kurhaus of 1898",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Jassoy"
     }
   ],
   "references": [
@@ -107,6 +119,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Westerland,_Andreas-Nielsen-Stra%C3%9Fe_1,_Casino_5.jpg",
       "author": "4spring",
       "license": "CC0-1.0"
+    },
+    {
+      "title": "Heinrich Jassoy: Kurhaus in Westerland, 1896-1898, Vollmer & Jassoy",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Jassoy",
+      "author": "Wikipedia authors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

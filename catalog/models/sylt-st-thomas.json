@@ -25,6 +25,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Martin Bernhard Christiansen",
+      "kind": "person",
+      "role": "architect of the church (1970)"
     }
   ],
   "references": [
@@ -153,6 +158,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:St._Thomas,_H%C3%B6rnum.jpg",
       "author": "Tiefenschaerfe",
       "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St. Thomas (Hörnum)",
+      "url": "https://de.wikipedia.org/wiki/St._Thomas_(H%C3%B6rnum)",
+      "author": "Wikipedia authors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

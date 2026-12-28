@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Architekturbüro Johannsen und Fuchs",
+      "kind": "organization",
+      "role": "architects of the building (2008)",
+      "url": "https://www.jo-fu.de/de/ueber-uns.php"
     }
   ],
   "references": [
@@ -70,6 +76,11 @@
       "url": "https://commons.wikimedia.org/wiki/File:Erlebniszentrum_Sylt_Siding_25-250_3.jpg",
       "author": "MundK",
       "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Architektur- und Energiekonzept (architects, building period)",
+      "url": "https://naturgewalten-sylt.de/wp-content/uploads/2016/01/architektur_und_energiekonzept-1.pdf",
+      "author": "Erlebniszentrum Naturgewalten"
     }
   ]
 }
