@@ -23,7 +23,8 @@
  * Measured, Geobasis NRW (dl-de/zero-2-0), DOM https://www.wcs.nrw.de/geobasis/wcs_nw_dom, bare earth
  *   https://www.wcs.nrw.de/geobasis/wcs_nw_dgm, orthophoto https://www.wms.nrw.de/geobasis/wms_nw_dop: footway edges,
  *   pylon tops 56.9, cable line (22 at mid-span, straight side spans with 3 m of sag), beam 49.4 to 54.2, masts, stairs.
- *   Point cloud https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/, flown February to April 2022: road, axis, edges.
+ *   Point cloud https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/, flown February to April 2022: road, axis, edges,
+ *   lamp masts (places along the bridge, tops 11.8 above the road).
  *   The southern half of the dyke bridge was down then; the model gives it the northern half's heights.
  * OSM: outline, pier plans way/1416128950, way/1416128951, way/1416128952, stairs way/26316609, way/888640737, way/321023426.
  * Photos (Wikimedia Commons):
@@ -31,6 +32,7 @@
  *   Köln Mülheim - Mülheimer Brücke.jpg (Wolfram.eberius, CC BY-SA 4.0, 2026); Mülheimer Brücke Köln 2024.jpg (Nicola, CC BY-SA 4.0)
  *   Mülheimer Brücke Köln mit linksrheinischer Vorlandbrücke - Luftaufnahme-0796.jpg and ... und Zubringer - Luftaufnahme-0803.jpg;
  *   Mülheimer Brücke, linksrheinischer Pylon-7849.jpg; Rechtsrheinische Rampe der Mülheimer Brücke, Köln-7767.jpg (Raimond Spekking, CC BY-SA 4.0)
+ *   Mülheimer Brücke, Köln, während Sanierung in nordwestlicher Richtung-7084.jpg (Raimond Spekking, CC BY-SA 4.0): masts, lamp heads
  *   Typisch für die Nachkriegsversion der Mülheimer Brücke in Köln.jpg (Gerd Franke, CC BY-SA 3.0): underside, footway, girder
  *   Mühlheimer Brücke, 5, Mülheim, Köln.jpg (GeorgDerReisende, CC BY-SA 4.0): railing, foot of the leg
  *   Muelheimer-bruecke-pano.jpg (A.Savin, CC BY-SA 3.0): anchor pier, pier in the flood plain
@@ -39,7 +41,8 @@
  *   the pier in the flood plain (from photos, +-3 m), hangers of the side spans at the spacing of the main span.
  * Invented for want of photos: girders and columns of the new dyke bridge (published only as four spans of steel boxes),
  *   the front of the eastern abutment under the deck.
- * Simplified: hexagonal cables without their strands, railings with a post every two metres, courses instead of ashlar. The low
+ * Simplified: hexagonal cables without their strands, railings with a post every two metres, courses instead of ashlar, one taper
+ *   for the lamp masts, whose tubes really narrow by a few centimetres at a collar. The low
  *   model has four-sided cables, plain railing bands and fewer ribs.
  * Left out: tram wires, signs, rivets, graffiti, the openings in the anchor pier's river side, the lift boxes on the dyke, the
  *   eastern ramp beyond the outline (the map draws it).
@@ -47,7 +50,7 @@
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { bead, face, piecewise, stations } from './bridge-kit'
 import { closeUp, roomFor } from './close-backs'
-import { bar, box, layer, post, slim, solid, type Layer, type P2 } from './cologne-severinsbruecke'
+import { bar, box, layer, post, round, slim, solid, type Layer, type P2 } from './cologne-severinsbruecke'
 
 // ---- Heights and lines, metres above the drawn Rhine (38.2 m a.s.l.) -----------------
 /** The roadway's axis. */
@@ -307,14 +310,31 @@ function east(L: Layer, fine: boolean) {
   }
 }
 
-/** Green masts on the kerb that carry the lamps and the tram's wires (wires left out). */
+/**
+ * Green tube masts behind the guard rail that carry the lamps and the tram's wires (wires left out): blunt tops 11.8 above
+ * the road, a flat pale head on a short bracket just under the top. The `lamp` part is the lens, a rim wider than its
+ * housing, so that it shows from above at night; the map hides it by day and the housing stays.
+ */
 function masts(L: Layer, fine: boolean) {
-  const spots = [-438, -412, -381, -349, -327, -297, -271, -236, -208, -181, ...[-13, -10, -7, -4, -1.25, 1.25, 4, 7, 10, 13].map((k) => k * PANEL), 181, 208, 236, 263]
+  const spots = [-433, -409.6, -380.4, -342.5, -311.5, -281.2, -252.8, -226.8, -202.8, -173.5, ...[-13, -10, -7, -4, -1.25, 1.25, 4, 7, 10, 13].map((k) => k * PANEL), 173.5, 202.6, 226.5, 253]
   for (const x of spots) for (const s of [1, -1]) {
-    const y = x < -400 ? EDGE(s, x) - s * 3.4 : s * 10.55, z = ROAD(x), t = z + 12.3, h = z + 10.6
-    if (!fine) { post(L.steel, x, y, z, t, 0.26, 0.015); bead(L.lamp, [x, y - s * 1.1, h], 0.5, true); slim(L.steel, [x, y, h], [x, y - s * 1.1, h], 0.12); continue }
-    post(L.steel, x, y, z - 0.2, z + 6, 0.24, 0.22); post(L.steel, x, y, z + 5.9, t, 0.18, 0.015)
-    slim(L.steel, [x, y, h], [x, y - s * 1.3, h + 0.1], 0.07); box(L.steel, x - 0.17, x + 0.17, Math.min(y - s * 1.0, y - s * 1.8), Math.max(y - s * 1.0, y - s * 1.8), h + 0.04, h + 0.2); bead(L.lamp, [x, y - s * 1.4, h - 0.02], 0.27, true)
+    const y = x < -400 ? EDGE(s, x) - s * 3.4 : s * 10.2, z = ROAD(x), t = z + 11.8, h = t - 0.2
+    /** A closed block of the head from `u` to `v` out from the mast, half as wide as `w0` below and `w1` above. */
+    const head = (p: Part, u: number, v: number, w0: number, w1: number, z0: number, z1: number, slope = 0) =>
+      solid(p, [[w0, z0, 0], [w1, z1, slope]].map(([w, k, e]) => ([[-w, u], [w, u], [w, v - e], [-w, v - e]] as P2[]).map(([i, j]): V3 => [x + i, y - s * j, k])))
+    if (!fine) {
+      const r = 0.2, a = 0.1, c = 0.866, e = y - s * 1.05
+      post(L.steel, x, y, z, t, 0.24, r); L.steel.tri([x - r, y, t], [x + r / 2, y - r * c, t], [x + r / 2, y + r * c, t])
+      slim(L.concrete, [x, y, h], [x, e, h], a) // the head: flat on top, a keel below, its end closed
+      const end: V3[] = [[x - a * c, e, h + a / 2], [x, e, h - a], [x + a * c, e, h + a / 2]]
+      if (s > 0) L.concrete.tri(end[0], end[1], end[2]); else L.concrete.tri(end[0], end[2], end[1])
+      // the light: a rim round the head, seen from above and from below
+      for (const d of [1, -1]) face(L.lamp, [x - 0.25, y - s * 0.25, h], [x + 0.25, y - s * 0.25, h], [x + 0.25, y - s * 1.2, h], [x - 0.25, y - s * 1.2, h], [0, 0, d])
+      continue
+    }
+    round(L.steel, x, y, [[0.17, z - 0.2], [0.13, t]], 6)
+    bar(L.steel, [x, y, h + 0.03], [x, y - s * 0.3, h + 0.03], 0.07, 0.07)
+    head(L.concrete, 0.24, 0.98, 0.15, 0.09, h - 0.03, h + 0.08, 0.14); head(L.lamp, 0.27, 1.01, 0.18, 0.18, h - 0.1, h - 0.02)
   }
 }
 
@@ -335,9 +355,9 @@ if (import.meta.main) for (const fine of [false, true]) {
     { part: L.concrete, material: { name: 'concrete', color: 0xd9d5cc } },
     { part: L.path, material: { name: 'path', color: 0xa9a7a4 } },
     { part: L.deck, material: { name: 'road-bed', color: 0x96918c } },
-    { part: L.lamp, material: { name: 'lamp', color: 0x8fb99c } },
+    { part: L.lamp, material: { name: 'lamp', color: 0xd9d5cc } },
   ]
-  const file = `cologne-muelheimer-bruecke${fine ? '.detail' : ''}.glb`, [maxT, maxB] = fine ? [38000, 1460 * 1024] : [6400, 243 * 1024]
+  const file = `cologne-muelheimer-bruecke${fine ? '.detail' : ''}.glb`, [maxT, maxB] = fine ? [38000, 1520 * 1024] : [6400, 249 * 1024]
   const count = () => list.reduce((n, { part }) => n + part.triangles, 0), own = count(), size = writeGlb('Mülheimer Brücke', list).length
   const room = roomFor(own, maxT, size, maxB), added = process.env.FAST ? 0 : closeUp(list.filter(({ part }) => part !== L.lamp), { tris: Math.max(0, Math.min(room.tris, 300)), bytes: Math.max(0, room.bytes) })
   const glb = writeGlb('Mülheimer Brücke', list, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at mid-river on the water', bearing: 26.07 })
