@@ -1,6 +1,8 @@
 {
   "id": "empire-state-building",
   "file": "models/empire-state-building.glb",
+  "detail": "models/empire-state-building.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/empire-state-building.ts",

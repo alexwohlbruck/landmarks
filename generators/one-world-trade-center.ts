@@ -18,6 +18,9 @@
  * (STYLE.md, "Night"); the curtain wall glows as `window`.
  */
 import { Part, writeGlb, type V3 } from './mesh'
+import { panes, writeCloser } from './closer-kit'
+
+const windows = new Part(), spandrels = new Part()
 
 type XY = [number, number]
 const glass = new Part(), mullion = new Part(), arris = new Part()
@@ -128,6 +131,42 @@ function clip(poly: V3[], f: (p: V3) => number): V3[] {
  * mullions, and a stainless strip along the sloping arrises where the
  * triangles meet — the bright lines that draw the shape in photos.
  */
+// Typical office slab spacing of 13 ft 4 in, levels 20–90 including the sky lobby.
+// https://cdn.archilovers.com/projects/d9ddddde-e0d4-4a0b-8326-81d53b479c75.pdf
+// https://en.wikipedia.org/wiki/One_World_Trade_Center#Features
+// Group curtain panels into bays. Band widths, mechanical transitions and
+// observatory heights are estimates from Christian David, CC BY-SA 4.0:
+// https://commons.wikimedia.org/wiki/File:One_World_Trade_Center_at_blue_hour,_New_York_City.jpg
+const officePitch = 160 * .0254
+const floors = [
+  ...Array.from({length:71}, (_,i) => ({z: Z0+i*officePitch, height: officePitch})),
+  ...Array.from({length:3}, (_,i) => ({z: 380+i*5, height: 5})),
+]
+const frames = new Part()
+function detailFacet(body: V3[], u: (p: V3) => number) {
+  const band = (poly: V3[], lo: number, hi: number) =>
+    clip(clip(poly, p => p[2]-lo), p => hi-p[2])
+  // Cut each half-face at the same elevations, including across diagonal seams.
+  const width = 6, frame = .16
+  const extent = Math.ceil(T / width) * width
+  for (let x=-extent; x<extent; x+=width) {
+    const bay = clip(clip(body, p => u(p)-x), p => x+width-u(p))
+    if (bay.length<3) continue
+    fan(frames, clip(bay, p => x+frame-u(p)))
+    const strip = clip(bay, p => u(p)-x-frame)
+    let last = Z0
+    for (const {z,height} of floors) {
+      const sill = z+.55, head = z+height-.55
+      fan(spandrels, band(strip,last,sill))
+      const pane = band(strip,sill,head)
+      if (pane.length>=3) panes(windows, 4, 1, z, () => fan(windows,pane),
+        p => [4*(u(p)-x-frame)/(width-frame), (p[2]-sill)/(head-sill)])
+      last = head
+    }
+    fan(spandrels, band(strip,last,Z1))
+  }
+}
+
 const STRIPE = 2.4, ARRIS = 1
 function facet(tri: V3[], origin: V3, along: V3, stripes: number[], arrisEdges: [V3, V3][]) {
   const u = (p: V3) => dot([p[0] - origin[0], p[1] - origin[1], 0], along)
@@ -153,6 +192,7 @@ function facet(tri: V3[], origin: V3, along: V3, stripes: number[], arrisEdges: 
     fan(arris, clip(body, x => ARRIS - f(x)))
     body = clip(body, x => f(x) - ARRIS)
   }
+  detailFacet(body, u)
   for (const { a, b, part } of cuts) {
     const piece = clip(clip(body, x => u(x) - a), x => b - u(x))
     if (piece.length >= 3) fan(part, piece)
@@ -252,3 +292,11 @@ if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
 const out = new URL('../models/one-world-trade-center.glb', import.meta.url).pathname
 await Bun.write(out, glb)
 console.log(`${out}: ${triangles} triangles, ${glb.length} bytes (${(glb.length / 1024).toFixed(1)} KiB)`)
+
+spandrels.loft([lift(top, Z1), lift(top, PC)])
+await writeCloser('one-world-trade-center', 'One World Trade Center', [
+  ...parts.filter(p => p.part !== glass && p.part !== mullion),
+  {part: windows, material: {name:'window', color:0x6180a6, roughness:.4}},
+  {part: frames, material: {name:'mullions', color:0x92aac0, roughness:.45}},
+  {part: spandrels, material: {name:'spandrels', color:0x526f90, roughness:.45}},
+], {bearing:27.4, elevation:0, anchor:[40.713,-74.0131893], height:541})

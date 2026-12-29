@@ -1,6 +1,8 @@
 {
   "id": "one-world-trade-center",
   "file": "models/one-world-trade-center.glb",
+  "detail": "models/one-world-trade-center.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/one-world-trade-center.ts",
