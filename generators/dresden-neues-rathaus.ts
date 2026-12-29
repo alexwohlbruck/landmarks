@@ -385,6 +385,6 @@ if (import.meta.main) for (const detail of [false, true]) {
     { part: m.R, material: finish('tiles', 0xc07a55) },
     { part: m.Cu, material: { ...finish('patina', 0x9cbaa6), floodlight: high(0.6) } },
     { part: m.W, material: { ...PALETTE.window, name: 'glass' } },
-    { part: m.G, material: { ...finish('gold', 0xd9ae4a), floodlight: (p: V3, n: V3) => Math.max(flood(p, n), high(0.8)(p)) } },
+    { part: m.G, material: { ...finish('gold', 0xf2bc48, 0.25, 1), floodlight: (p: V3, n: V3) => Math.max(flood(p, n), high(0.8)(p)) } },
   ])
 }

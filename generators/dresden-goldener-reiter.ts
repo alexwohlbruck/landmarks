@@ -505,8 +505,8 @@ if (import.meta.main) for (const detail of [false, true]) {
   const onGold = (p: V3, n: V3) => (p[2] < Z_ATTIC ? 0.7 : n[2] > 0.75 ? 0.55 : 0.95)
   const onStone = (p: V3, n: V3) => (n[2] > 0.7 ? 0.15 : 0.45 + 0.35 * Math.max(0, Math.min(1, (p[2] - 0.5) / 4)))
   const glb = writeGlb('dresden-goldener-reiter', [
-    { part: m.gold, material: { ...finish('gilding', 0xd8ba70, 0.4), floodlight: onGold } },
-    { part: m.deep, material: { ...finish('gilding-deep', 0xb8954e, 0.5), floodlight: onGold } },
+    { part: m.gold, material: { ...finish('gilding', 0xf5c558, 0.25, 1), floodlight: onGold } },
+    { part: m.deep, material: { ...finish('gilding-deep', 0xd6a23e, 0.35, 1), floodlight: onGold } },
     { part: m.stone, material: { ...finish('sandstone-black', 0x5d564e), floodlight: onStone } },
     { part: m.warm, material: { ...finish('sandstone-old', 0x6e6455), floodlight: onStone } },
     { part: m.metal, material: finish('lead-cover', 0x8a8d90) },

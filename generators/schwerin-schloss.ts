@@ -295,7 +295,7 @@ const MAT = {
   stone: { ...finish('schloss-sandstone', 0xe2bf88), floodlight: (p: V3, n: V3) => (n[1] > 0.7 ? 0.15 : front(p) ? Math.max(0.45, 0.95 - p[1] / 110) : 0.12) } as MaterialSpec,
   slate: { ...finish('schloss-slate', 0x6d7682) } as MaterialSpec,
   window: { ...PALETTE.window } as MaterialSpec,
-  gold: { ...finish('schloss-gold', 0xd6a948, 0.45), floodlight: (p: V3) => (front(p) ? 0.9 : 0.3) } as MaterialSpec,
+  gold: { ...finish('schloss-gold', 0xf0ba46, 0.25, 1), floodlight: (p: V3) => (front(p) ? 0.9 : 0.3) } as MaterialSpec,
   terra: { ...finish('schloss-terracotta', 0xab6650), floodlight: () => 0.12 } as MaterialSpec,
   // one green for the copper patina and the lawn of the north terrace (six materials)
   green: { ...finish('schloss-green', 0x86a47f) } as MaterialSpec,

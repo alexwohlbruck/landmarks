@@ -621,7 +621,7 @@ function figure({ gold, fine }: Kit) {
 }
 
 // ---------------------------------------------------------------- write
-const SPIRE = finish('spire-copper', 0x574644), BRICK = finish('brick', 0xab7f6e), GOLD = finish('gilding', 0xdcb25a, 0.5), TILE = finish('black-tile', 0x4d5057)
+const SPIRE = finish('spire-copper', 0x574644), BRICK = finish('brick', 0xab7f6e), GOLD = finish('gilding', 0xf2bf50, 0.25, 1), TILE = finish('black-tile', 0x4d5057)
 /** The spire is lit from its own gallery after dark; the brick tower below is lit faintly. */
 const lit = (p: V3) => (p[2] > 46 ? 0.8 : 0)
 function build(fine: boolean) {

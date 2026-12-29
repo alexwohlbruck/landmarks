@@ -796,7 +796,7 @@ async function build(low: boolean) {
     { part: stone, material: { ...finish('dom-sandstone', 0x9e917f), floodlight: lit } },
     { part: copper, material: low ? finish('dom-copper', 0x6c9d8d) : { ...finish('dom-copper', 0x6c9d8d), floodlight: domeLit } },
     { part: light, material: { ...finish('dom-sandstone-light', 0xc4b79f), floodlight: lit } },
-    { part: gold, material: finish('dom-gilt', 0xd1a548, 0.5) },
+    { part: gold, material: finish('dom-gilt', 0xf0b948, 0.25, 1) },
     { part: win, material: PALETTE.window },
     { part: dark, material: finish('dom-bronze', 0x5e5850) },
   ]

@@ -633,7 +633,7 @@ async function build(low: boolean) {
   const sphereLit = (p: V3, n: V3) => (p[2] > 229 ? 0 : p[2] < ZC - 7 ? 1 : n[2] > 0.6 ? 0.2 : 0.45)
   const parts = [
     { part: concrete, material: { ...finish('tv-concrete', 0xdbd6cb), floodlight: shaftLit } },
-    { part: steel, material: { ...finish('tv-sphere-steel', 0xd3d7db, 0.3), floodlight: sphereLit } },
+    { part: steel, material: { ...finish('tv-sphere-steel', 0xd3d7db, 0.3, 1), floodlight: sphereLit } },
     { part: win, material: PALETTE.window },
     { part: red, material: finish('tv-antenna-red', 0xd2603f) },
     { part: white, material: finish('tv-white', 0xf3f1ec) },

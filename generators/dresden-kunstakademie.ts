@@ -929,7 +929,7 @@ if (import.meta.main) {
       { part: m.R, material: finish('zinc-roof', 0x9aa6ae) },
       { part: m.W, material: { ...GLASS, floodlight: dome } },
       { part: m.B, material: finish('brick', 0x9a6450) }, // courtyard brick, doors and the dull red panels
-      { part: m.G, material: { ...finish('gold', 0xd9ae4a, 0.4), floodlight: () => 0.9 } },
+      { part: m.G, material: { ...finish('gold', 0xf2bc48, 0.25, 1), floodlight: () => 0.9 } },
     ])
   }
 }
