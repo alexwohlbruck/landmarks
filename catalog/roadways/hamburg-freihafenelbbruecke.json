@@ -1,0 +1,31 @@
+{
+  "landmark": "hamburg-freihafenelbbruecke",
+  "datum": "EGM96",
+  "source": "LGV Hamburg DOM1 surface model 2022 (1 m, dl-de/by-2-0), heights above DHHN2016",
+  "zero": -0.03,
+  "roadways": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [129273989],
+      "spread": 0.0,
+      "line": [
+        [10.0232878, 53.5342867, 8.98],
+        [10.0231555, 53.5341417, 9.04],
+        [10.0230232, 53.5339968, 9.09],
+        [10.0228909, 53.5338518, 9.09],
+        [10.0227586, 53.5337068, 9.09],
+        [10.0226263, 53.5335619, 9.07],
+        [10.0225602, 53.5334894, 9.05]
+      ]
+    }
+  ],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [1591875786],
+      "why": "7 of 12 places read"
+    }
+  ]
+}
