@@ -24,6 +24,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Paul Boué",
+      "kind": "person",
+      "role": "structural engineer of the bridge (1974)",
+      "url": "https://de.wikipedia.org/wiki/Paul_Bou%C3%A9"
+    },
+    {
+      "name": "Egon Jux",
+      "kind": "person",
+      "role": "architect of the bridge (1974)",
+      "url": "https://de.wikipedia.org/wiki/Egon_Jux"
     }
   ],
   "references": [
@@ -80,6 +92,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hlbrandbr%C3%BCcke-Nacht-(Hamburg)-msu-2021-4815.jpg",
       "author": "Matthias Süßen",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digitales Oberflächenmodell (DOM1) 2022 Hamburg",
+      "url": "https://archiv.transparenz.hamburg.de/hmbtgarchive/HMDK/dom1_hh_2022-11-21_183540_snap_1.zip",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
     },
     {
       "title": "Digitale Orthophotos (DOP) 2024 Hamburg",
