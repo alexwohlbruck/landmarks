@@ -270,5 +270,16 @@ room the traffic takes. `test/roadways.test.ts` fails when a road has one, so
 fix the model, or the profile where the profile is wrong. Paths and tracks are
 listed but not failed, since the model draws their surfaces and rails itself.
 
+Outside the US, download a state's point cloud or surface model and run the
+same survey on the files:
+
+```sh
+.venv/bin/python tools/bridge_roadway_local.py cologne-suedbruecke \
+  --data 3dm_32_*.laz --epsg 25832 --source "Geobasis NRW 3D point cloud (dl-de/zero-2-0)"
+```
+
+A surface model has one height a metre, so it can't see a deck under a truss
+or an arch. Those come out as `unsurveyed`.
+
 Survey again when OSM's ways across the bridge are redrawn or a new lidar
 survey shows a rebuilt deck. A renumbered way is still found by its line.
