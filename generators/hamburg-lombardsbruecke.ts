@@ -25,31 +25,39 @@
  * the outline's area centroid. Outline faces at x = +24.34 and -24.27, ends
  * at y = ±30.3.
  *
- * Heights. Those below are over the Alster's water (about 3.0 m NHN; DGM1
- * reads 3.2-3.4 m on the quays). Roadway built to R = 6.15 m over the water,
- * level across the bridge (ESTIMATED from Spekking's near-orthographic south
- * elevation, scaled by the 20.0 m pier pitch measured on the orthophoto:
- * cornice top and walkways 6.3 m, the road a kerb lower). The city's survey
- * (DGM1) agrees: the street ends at 8.3-8.5 m NHN, the tracks at 9.2-9.8 m.
- * The deck under the road and the tracks tops out at 5.9 m. OSM has no
- * height or ele on the bridge.
+ * Heights. Those below and in the code are over the waterline in Spekking's
+ * near-orthographic south elevation, from which the masonry was scaled (by
+ * the 20.0 m pier pitch measured on the orthophoto). That line is PHOTO =
+ * 2.6 m NHN: Hamburg's DOM1 surface model (2022, 1 m) reads the walkway at
+ * the south balustrade at 8.9-9.0 m NHN, the balustrades at 9.6-9.9 and
+ * their pedestals at 10.2, which are 6.3, 7.35 and 7.65 m in the photo.
+ * The roadways are the survey's own, in catalog/roadways/<id>.json: the road
+ * crowns gently, 8.55 m NHN at the ends of the model and 8.82 at midspan;
+ * the tracks fall from 9.55 in the west to 9.3 in the east; the north footway
+ * is level at 8.83. The walkways beside the road stand a 0.12 m kerb over it,
+ * within 0.1 m of the survey. The deck under the road is level at 8.25 m, at
+ * least 0.3 m under it. OSM has no height or ele on the bridge.
  *
- * Ground, and LIFT. The map's terrain is wrong here: Mapterhorn draws no
- * water under the bridge but a slope across it, from 0.4-2.1 m over y = 0
- * along the south face (Binnenalster) up to 5.7-6.4 m along the north face
- * (Außenalster), where the real ground is level at both ends and water
- * between. A bridge built to y = 0 = water, as this one was, therefore showed
- * its arches on the south side only; the north side was in the ground to its
- * cornice. The map moves a model as one rigid body, so the whole bridge
- * stands LIFT = 4.0 m higher: the north arches then show 2.2-2.7 m of their
- * 3.2 m rise, and the south ones stand on piers that run down to y = 0. The
- * roadway comes to 10.15 m over y = 0; the site's own bridge decks
- * (web/bridge-decks.ts) solve to 10.0-10.2 m at midspan here. The price is at
- * the ends: the deck was already 2.7-4 m over the drawn street there and is
- * now 6.7-8 m, closed by a plain wall (in reality the embankment's fill; its
- * plinth and coping are made up). Ramps down to the drawn street would need
- * 70 m at 10% over the map's own roads, so there are none. With 3 m the
- * north arches were slivers; 5 m adds little but end wall.
+ * Ground. The map stands y = 0 at ZERO = 3.6 m NHN, so the model is built with
+ * its roadways at their real heights over that: 5.0-5.2 m for the road. The
+ * map's terrain is wrong here. Mapterhorn draws no water (about 3.0 m NHN)
+ * under the bridge but a slope across it: from 0.3-1.9 m over y = 0 along the
+ * south face (Binnenalster) up to 5.7-6.6 m along the north face
+ * (Außenalster). On closed ground that leaves
+ * - the south arches open from the drawn ground to their crowns, 2.8, 2.2 and
+ *   1.7 m high from east to west, of 3.2 m;
+ * - the north arches, piers and cornice wholly underground, and the north
+ *   footway with them, up to 1.2 m deep: only the top of the north balustrade
+ *   and the wall and fence beside the tracks show there;
+ * - the road 1.7 m (west) and 3.1 m (east) over the drawn ground at the ends,
+ *   closed by a plain wall (in reality the embankment's fill, with the street
+ *   level with the deck; its coping is made up).
+ * An earlier version stood 5 m higher to show the north arches, which put the
+ * road 5 m over the real one. The arches can't be raised within the
+ * bridge: their crowns are already as close under the deck as the real ones.
+ * No `opening` is given either: to show the north arches it would have to cut a
+ * basin 6-7 m deep into the false slope, with walls and a floor that don't
+ * exist.
  *
  * Sources:
  * - OSM (ODbL): the outline way/370478529 (wikidata Q1868756); the road
@@ -59,6 +67,12 @@
  *   north face (x = -21.6), the paths way/164247492 (between road and rail,
  *   x = 2.4) and way/370478532 (south sidewalk, x = 22.3). No building or
  *   building:part under the outline.
+ * - LGV Hamburg DOM1 2022 (1 m surface model, dl-de/by-2-0): the heights
+ *   above, and where the levels change across the bridge: the middle path from
+ *   x = 1.2 to 4.4, the south sidewalk from 20.3, the tracks' bed from -17.8,
+ *   the north footway outside it. The eastern half of both faces
+ *   (y > 5) reads a flat 11.4-12.2 m, a temporary cover (scaffolding, it
+ *   seems), and gives no heights.
  * - LGV Hamburg orthophoto 2024 (DOP, 20 cm; Freie und Hansestadt Hamburg,
  *   LGV, Datenlizenz Deutschland Namensnennung 2.0, dl-de/by-2-0): the
  *   balustrade pedestals on both faces at 0, 20.0, 40.3 and 59.9 m from the
@@ -137,7 +151,7 @@
  *   outline; the real walls run on to about ±42 with the old waiting
  *   room's doorway at ±37.6, left out to keep the model near the outline
  *   and the published 69 m), oculus at 32.6 m (south face);
- * - cross section: rail walls 0.5 m thick, 1.0 m over the walkways, fences
+ * - cross section: rail walls 0.5 m thick, 0.9 m over the walkways, fences
  *   to 2.3-2.6 m over them (detail only).
  * - colours, sampled across the photos and pulled to the palette:
  *   south face as cleaned after 2016 (Spekking 2025, St. Petri 2026: piers
@@ -150,20 +164,17 @@
  *   inner sides are in that dark tone so the openings read as arches. The
  *   walkways are in the granite.
  *
- * Surfaces. The map draws the road; the deck under it tops out at
- * R - 0.25. The model draws the walkways (the south sidewalk, the path
- * between road and rail, the north footway) in the granite, 0.15 m over
- * the road, and the rail corridor's track bed (ballast to R + 0.05, rails in
- * the detail model), as STYLE.md and docs/reference.md "Bridges" have it
- * (the model owns walkways and tracks; the map leaves a rail deck out
+ * Surfaces. The map draws the road. The model draws the walkways (the south
+ * sidewalk, the path between road and rail, the north footway) in the granite
+ * and the rail corridor's track bed (rails in the detail model), as STYLE.md
+ * and docs/reference.md "Bridges" have it (the model owns walkways and tracks; the map leaves a rail deck out
  * within the model's reach); the batch lead confirmed this.
  *
  * Night: the candelabra's globes carry `lamp` caps (in the iron's paint),
  * which the map lights as warm points; the stone is not floodlit. The
  * globes themselves are drawn in the granite (opal glass by day).
  *
- * Doubts: the road height (no lidar in Germany, no ele in OSM); the map's
- * terrain (above); the north abutments' openings; the soffit's real finish
+ * Doubts: the map's terrain (above); the north abutments' openings; the soffit's real finish
  * (yellow brick with a diamond pattern), drawn in the stone.
  */
 import { Part, writeGlb, type V3 } from './mesh'
@@ -179,9 +190,16 @@ type XY = [number, number]
 // ---- Frame and evidence ---------------------------------------------------------------
 
 const XS = 24.34, XN = -24.27       // the outline's faces
-const R = 6.15                      // the roadway (estimated)
-const DECK = R - 0.25               // deck top under road and rail
-const WALK = 6.3                    // walkways and cornice top
+const PHOTO = 2.6                   // the photo's waterline, m NHN: heights here are over it
+const ZERO = 3.6                    // where the map stands y = 0, m NHN (the roadway file's `zero`)
+const DECK = 8.25 - PHOTO           // deck top under road and rail
+const WALK = 6.3                    // cornice top
+/** Surfaces along the bridge, m NHN at the places YS (survey, see "Heights"). */
+const YS = [-34, -17, 0, 17, 34]
+const ROAD = [8.55, 8.74, 8.82, 8.76, 8.58]
+const KERBED = ROAD.map((h) => h + 0.12)     // the walkways beside the road
+const NORTH = YS.map(() => 8.83)             // the north footway
+const TRACK = [9.55, 9.48, 9.42, 9.37, 9.32] // the track bed's ballast
 const SPRING = 1.2, CROWN = 4.4     // intrados: springing and crown
 const HALF = 9.0                    // half the clear span
 const RISE = CROWN - SPRING         // the arch is a half-ellipse, HALF by RISE
@@ -191,11 +209,10 @@ const PIERS = [-10, 10]
 const ENDS = [-30, 30]
 const PIL = 1.0                     // half a pilaster's width
 const ABUT = 34                     // the body and its abutment walls run to ±ABUT, 3.7 m past the outline
-/** The whole bridge stands this far over y = 0 (see "Heights"); heights here are over the real water, and whatever stands on the ground runs down to G. */
-export const LIFT = 4
-const G = -LIFT                     // y = 0, in heights over the real water
+/** From heights over the photo's waterline to heights over y = 0. */
+const LIFT = PHOTO - ZERO
+const G = -LIFT                     // y = 0, in heights over the photo's waterline
 const LAMPS = [-30, -10, 10, 30]    // candelabra, south face only
-const TRACK = R + 0.05              // top of the track bed's ballast
 const TRACKS = [-1.7, -5.8, -11.2, -15.2]   // OSM track centre lines
 
 // ---- Parts ----------------------------------------------------------------------------
@@ -208,7 +225,6 @@ function useFace(sg: number) {
   stone = sg > 0 ? granite : weathered; sand = sandstone
   ST = one(stone); SA = one(sand)
 }
-const BED: Skin = (n) => (n[2] > 0.7 ? ballast : stone)
 const PATH: Skin = () => granite
 
 const ftri = (p: Part, a: V3, b: V3, c: V3, n: V3) => p.tri(a, b, c, undefined, undefined, undefined, [n, n, n])
@@ -314,9 +330,7 @@ function face(sg: number, detail: boolean) {
   // Pilasters and their plinths, on the piers and at the ends.
   for (const c of [...PIERS, ...ENDS]) {
     fbox(ST, sg, c - PIL, c + PIL, 1.2, 5.85, 0.3, 0, detail ? 0.08 : 0)
-    fbox(ST, sg, c - PIL - 0.5, c + PIL + 0.5, -0.4, 1.2, 1.0, 0.8, 0.7, detail ? 0.12 : 0)
-    // the pier runs on down to the drawn ground as a plain, slightly wider footing
-    fbox(ST, sg, c - PIL - 0.65, c + PIL + 0.65, G, -0.4, 1.15, 0.85, 0.75, detail ? 0.1 : 0)
+    fbox(ST, sg, c - PIL - 0.5, c + PIL + 0.5, G, 1.2, 1.0, 0.8, 0.7, detail ? 0.12 : 0)
   }
   // Medallions beside each pilaster, above the rings.
   for (const c of [...PIERS, ...ENDS]) for (const d of [-1, 1]) {
@@ -327,8 +341,6 @@ function face(sg: number, detail: boolean) {
   }
   // Abutment walls past the ends.
   for (const e of [-1, 1]) {
-    const y0 = e < 0 ? -ABUT : 31.65, y1 = e < 0 ? -31.65 : ABUT
-    fbox(ST, sg, y0, y1, G, 1.1, 0.1)                               // plinth
     if (sg > 0) {
       // oculus with its small window under it
       const yo = e * 32.6
@@ -398,31 +410,46 @@ function baluster(x: number, y: number) {
 
 // ---- Deck, walkways, rail walls --------------------------------------------------------------
 
-function deck(detail: boolean) {
-  // walkways: south sidewalk, the path between road and rail, the north footway
-  box(PATH, 19.8, XS, -ABUT, ABUT, DECK, WALK, { r: 0, bottom: false })
-  box(PATH, 0.5, 4.3, -ABUT, ABUT, DECK, WALK, { r: 0, bottom: false })
-  box(PATH, XN, -19.7, -ABUT, ABUT, DECK, WALK, { r: 0, bottom: false })
-  // The closed ends: a plinth at the real water line and a coping under the deck, so the end walls read as abutments.
-  for (const e of [-1, 1]) {
-    const y = (d: number) => e < 0 ? [-ABUT - d, -ABUT] as const : [ABUT, ABUT + d] as const
-    box(PATH, XN - 0.1, XS + 0.1, ...y(0.1), G, 1.1, { r: 0, bottom: false })
-    box(PATH, XN - 0.18, XS + 0.18, ...y(0.18), 5.45, DECK, { r: 0, bottom: true })
+/** A surface along the whole bridge from x0 to x1, its top at heights `top` (m NHN) at YS, standing on the deck: top, sides and ends. */
+function strip(skin: Skin, x0: number, x1: number, top: number[], z0 = DECK, inset = 0) {
+  const q = (n: V3, a: V3, b: V3, c: V3, d: V3) => { const p = skin(n); ftri(p, a, b, c, n); ftri(p, a, c, d, n) }
+  const z = top.map((h) => h - PHOTO), last = YS.length - 1
+  const ys = YS.map((y) => y - Math.sign(y) * inset)
+  for (let i = 0; i < last; i++) {
+    const [a, b] = [ys[i], ys[i + 1]]
+    q([0, 0, 1], [x0, a, z[i]], [x1, a, z[i]], [x1, b, z[i + 1]], [x0, b, z[i + 1]])
+    q([1, 0, 0], [x1, a, z0], [x1, b, z0], [x1, b, z[i + 1]], [x1, a, z[i]])
+    q([-1, 0, 0], [x0, b, z0], [x0, a, z0], [x0, a, z[i]], [x0, b, z[i + 1]])
   }
-  // The track bed between the rail walls, its ballast 0.05 m over the road
-  // (the tracks sit at the walkways' height behind the fences), and in the
-  // detail model the four tracks' rails as bold bars at OSM's positions.
-  box(BED, -19.7, 0.0, -ABUT, ABUT, DECK, TRACK, { r: 0, bottom: false })
+  q([0, -1, 0], [x0, ys[0], z0], [x1, ys[0], z0], [x1, ys[0], z[0]], [x0, ys[0], z[0]])
+  q([0, 1, 0], [x1, ys[last], z0], [x0, ys[last], z0], [x0, ys[last], z[last]], [x1, ys[last], z[last]])
+}
+
+function deck(detail: boolean) {
+  // walkways: south sidewalk, the path between road and rail, the north
+  // footway; the outer ones' sides carry the spandrels on up to the frieze
+  strip((n) => (n[0] > 0.7 ? sandstone : granite), 20.3, XS, KERBED)
+  strip(PATH, 1.2, 4.4, KERBED)
+  strip((n) => (n[0] < -0.7 ? sandstone : granite), XN, -18.3, NORTH)
+  // The closed ends: a coping under the deck, so the end walls read as abutments.
+  for (const e of [-1, 1]) {
+    const [y0, y1] = e < 0 ? [-ABUT - 0.18, -ABUT] : [ABUT, ABUT + 0.18]
+    box(PATH, XN - 0.18, XS + 0.18, y0, y1, 5.25, DECK, { r: 0, bottom: true })
+  }
+  // The track bed between the rail walls, and in the detail model the four
+  // tracks' rails as bold bars at OSM's positions.
+  strip(one(ballast), -17.8, 0.7, TRACK)
   if (detail) for (const xt of TRACKS) for (const d of [-0.75, 0.75])
-    box(IR, xt + d - 0.05, xt + d + 0.05, -ABUT + 0.1, ABUT - 0.1, TRACK, TRACK + 0.16, { r: 0, bottom: false })
+    strip(IR, xt + d - 0.05, xt + d + 0.05, TRACK.map((h) => h + 0.16), 9.25 - PHOTO, 0.1)
   // concrete walls each side of the tracks, with their mesh fences (detail)
-  for (const [x0, x1, fence] of [[0.0, 0.5, 8.6], [-20.2, -19.7, 8.9]] as [number, number, number][]) {
-    box(ST, x0, x1, -ABUT, ABUT, DECK, 7.3, { r: 0, bottom: false, top: 0.05 })
+  const wall = 9.75 - PHOTO
+  for (const [x0, x1, fence] of [[0.7, 1.2, 8.55], [-18.3, -17.8, 8.8]] as [number, number, number][]) {
+    box(ST, x0, x1, -ABUT, ABUT, DECK, wall, { r: 0, bottom: false, top: 0.05 })
     if (!detail) continue
     const xc = (x0 + x1) / 2
     for (let y = -ABUT + 0.4; y <= ABUT - 0.3; y += (2 * ABUT - 0.8) / 24)
-      box(IR, xc - 0.05, xc + 0.05, y - 0.05, y + 0.05, 7.3, fence, { r: 0, bottom: false })
-    for (const z of [7.55, fence - 0.1]) beam(IR, [xc, -ABUT + 0.4, z], [xc, ABUT - 0.4, z], 0.08, 0.08, [1, 0, 0])
+      box(IR, xc - 0.05, xc + 0.05, y - 0.05, y + 0.05, wall, fence, { r: 0, bottom: false })
+    for (const z of [wall + 0.25, fence - 0.1]) beam(IR, [xc, -ABUT + 0.4, z], [xc, ABUT - 0.4, z], 0.08, 0.08, [1, 0, 0])
   }
 }
 
@@ -491,8 +518,8 @@ const BALLAST = finish('track-bed', 0xa08a78, 0.95)
 const LAMP = finish('lamp', 0x3d4046, 0.6)
 
 const extras = {
-  license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the outline centroid, on the water',
-  bearing: BEARING, elevation: 0, roadway: R + LIFT,
+  license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the outline centroid, on the lowest drawn ground',
+  bearing: BEARING, elevation: 0, roadway: Number((ROAD[2] - ZERO).toFixed(2)),
 }
 
 if (import.meta.main) {

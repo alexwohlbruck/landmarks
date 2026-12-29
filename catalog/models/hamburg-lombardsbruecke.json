@@ -99,6 +99,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Digitales Oberflächenmodell (DOM1) 2022 Hamburg",
+      "url": "https://archiv.transparenz.hamburg.de/hmbtgarchive/HMDK/dom1_hh_2022-11-21_183540_snap_1.zip",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
     }
   ],
   "file": "models/hamburg-lombardsbruecke.glb",
