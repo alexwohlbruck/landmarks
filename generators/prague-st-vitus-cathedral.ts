@@ -927,7 +927,7 @@ function build(detail: boolean) {
 }
 
 if (import.meta.main) {
-  const extras = { bearing: 339.4, elevation: 0, height: 99 }
+  const extras = { bearing: 339.4, elevation: 0, height: 99, windows: 'one' }
   await writeModel('prague-st-vitus-cathedral.glb', 'St. Vitus Cathedral', build(false), 6500, 245_000, extras)
   await writeModel('prague-st-vitus-cathedral.detail.glb', 'St. Vitus Cathedral', build(true), 40_000, 1536 * 1024, extras)
 }

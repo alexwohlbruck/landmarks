@@ -244,7 +244,7 @@ function build() {
     { part: win, material: PALETTE.window },
     { part: roof, material: PALETTE.roof },
     { part: dark, material: { ...PALETTE.window, name: 'window-2', color: 0x5d6a74 } },
-  ], { bearing: 29.4, osm: 'way/274986253', height: 126.6 }, 6500)
+  ], { bearing: 29.4, osm: 'way/274986253', height: 126.6, windows: 'one' }, 6500)
 }
 
 if (import.meta.main) build()

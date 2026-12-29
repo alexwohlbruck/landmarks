@@ -353,7 +353,7 @@ const parts = [
 const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
 if (triangles > 6500) throw new Error(`Triangle budget exceeded: ${triangles}`)
 const glb = writeGlb('Grace Cathedral', parts, {
-  license: 'CC0-1.0', bearing: BEARING, elevation: 0, anchor: [ANCHOR.lat, ANCHOR.lng], height: 80.2,
+  license: 'CC0-1.0', bearing: BEARING, elevation: 0, anchor: [ANCHOR.lat, ANCHOR.lng], height: 80.2, windows: 'one',
   frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
   replaces: ['way/32946942', 'way/939433954', 'way/939433955', 'way/939433956', 'way/939433957'],
 })

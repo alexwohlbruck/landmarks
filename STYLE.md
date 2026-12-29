@@ -337,6 +337,12 @@ only decides what glows.
   unique in a GLB, so a model with several window colours names the rest
   `window-2`, `window-3` and so on: any name starting with `window` is a
   window.
+- **One light per window**: the map divides glass too large for one window into
+  rooms by its size, so the tall lancets of a church come out lit floor by
+  floor. Where every pane of a model is one real window, as in most churches,
+  say so with `windows: 'one'` in the extras its generator passes to
+  `writeGlb`. It holds for the whole model, so leave it off towers with a
+  facade of glass.
 - **`neon`**: a lit sign that glows in its own colour at night: neon or
   illuminated letters, a sign's lit face, coloured crown lighting. Drawn in
   its day colour by day. Any name starting with `neon` is neon

@@ -199,4 +199,4 @@ finishModel('Cathedral of St. John the Divine', 'nyc-st-john-the-divine', [
   { part: roof, material: PALETTE.roof },
   { part: cupola, material: finish('divine-tile-dome', 0xe6e4de) },
   { part: dark, material: { ...PALETTE.window, name: 'window-2', color: 0x5d6a74 } },
-], { bearing: 118.1, osm: 'relation/3624833', height: 63.0 }, 6500)
+], { bearing: 118.1, osm: 'relation/3624833', height: 63.0, windows: 'one' }, 6500)

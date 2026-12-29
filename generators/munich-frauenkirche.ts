@@ -505,4 +505,4 @@ function build() {
   ]
 }
 
-if (import.meta.main) await save('munich-frauenkirche', 'Frauenkirche', [48.138593, 11.573598], -1, build(), 6500)
+if (import.meta.main) await save('munich-frauenkirche', 'Frauenkirche', [48.138593, 11.573598], -1, build(), 6500, { windows: 'one' })

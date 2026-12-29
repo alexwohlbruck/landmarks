@@ -249,4 +249,4 @@ function build() {
   ]
 }
 
-if (import.meta.main) await save('amsterdam-krijtberg', 'De Krijtberg', [52.367761, 4.88807], 49.2, build(), 6500)
+if (import.meta.main) await save('amsterdam-krijtberg', 'De Krijtberg', [52.367761, 4.88807], 49.2, build(), 6500, { windows: 'one' })

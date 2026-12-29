@@ -454,7 +454,7 @@ function build(hi: boolean) {
 
 
 if (import.meta.main) {
-  const extras = { landmark: 'Royal Courts of Justice', wikidata: 'Q609835' }
+  const extras = { landmark: 'Royal Courts of Justice', wikidata: 'Q609835', windows: 'one' }
   writeModel('Royal Courts of Justice', ID, build(false), extras, 6500)
   writeModel('Royal Courts of Justice', ID, build(true), extras, 40000, `${ID}.detail`)
 }
