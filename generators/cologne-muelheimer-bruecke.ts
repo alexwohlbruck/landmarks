@@ -8,19 +8,23 @@
  * cologne-severinsbruecke.ts.
  *
  * Frame: x along the bridge towards Mülheim, y across (downstream), z up, metres. Anchor 6.9955639, 50.9642544 (middle of
- * the main span), bearing 26.15 (OSM outline way/583391135). z = 0 is the drawn Rhine. Feet run straight down to z = 0.
+ * the main span), bearing 26.07: cables, guard rails and deck edges of the point cloud lie even about that axis from end to end
+ * (the OSM outline way/583391135 gives 26.15). z = 0 is the drawn Rhine, 38.2 m a.s.l. Feet run straight down to z = 0.
  *
  * State shown: the bridge is being renewed in halves until about 2028. The model is the finished bridge, without scaffolds
  * or enclosures: fresh green paint as in the photos of 2024 and 2026, both halves of the new dyke bridge.
  *   https://www.stadt-koeln.de/leben-in-koeln/verkehr/bruecken/gesamtinstandsetzung-der-muelheimer-bruecke
  *
- * Roadway heights (map's road, metres above z = 0): -460 11.85, -420 12.55, -362 13.65, -310 14.78, -251 15.95, -200 16.65,
- *   -150 17.42, -100 17.96, 0 18.37, 100 17.94, 150 17.42, 200 16.63, 240 16.05, 275 15.5. The bed lies 0.3 lower.
+ * Roadway heights (map's road, metres above z = 0), the mean of the lanes in catalog/roadways/cologne-muelheimer-bruecke.json,
+ *   which agree within 0.1: -470 11.74, -420 12.62, -362 13.78, -310 14.9, -251 16.04, -200 16.8, -150 17.56, -100 18.1,
+ *   0 18.52, 100 18.08, 150 17.54, 200 16.77, 240 16.21, 275 15.66. The bed lies 0.3 lower.
  * Published: main span 315 m, 682.8 m long, 27.2 m wide, footways round the pylons, tram bed in the middle, 112 LED
  *   floodlights since 2012 on the pylons and part of the cables (city page above; de.wikipedia.org/wiki/Mülheimer_Brücke).
  * Measured, Geobasis NRW (dl-de/zero-2-0), DOM https://www.wcs.nrw.de/geobasis/wcs_nw_dom, bare earth
- *   https://www.wcs.nrw.de/geobasis/wcs_nw_dgm, orthophoto https://www.wms.nrw.de/geobasis/wms_nw_dop: road, footway edges,
+ *   https://www.wcs.nrw.de/geobasis/wcs_nw_dgm, orthophoto https://www.wms.nrw.de/geobasis/wms_nw_dop: footway edges,
  *   pylon tops 56.9, cable line (22 at mid-span, straight side spans with 3 m of sag), beam 49.4 to 54.2, masts, stairs.
+ *   Point cloud https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/, flown February to April 2022: road, axis, edges.
+ *   The southern half of the dyke bridge was down then; the model gives it the northern half's heights.
  * OSM: outline, pier plans way/1416128950, way/1416128951, way/1416128952, stairs way/26316609, way/888640737, way/321023426.
  * Photos (Wikimedia Commons):
  *   Cologne Germany Mülheimer-Brücke-01.jpg, -02.jpg (CEphoto, Uwe Aranas, CC BY-SA 3.0): whole bridge, hangers counted
@@ -45,18 +49,18 @@ import { bead, face, piecewise, stations } from './bridge-kit'
 import { closeUp, roomFor } from './close-backs'
 import { bar, box, layer, post, slim, solid, type Layer, type P2 } from './cologne-severinsbruecke'
 
-// ---- Heights and lines, metres above the drawn Rhine (38.4 m a.s.l.) -----------------
+// ---- Heights and lines, metres above the drawn Rhine (38.2 m a.s.l.) -----------------
 /** The roadway's axis. */
-const ROAD = piecewise([[-470, 11.75], [-451, 11.95], [-440, 12.1], [-420, 12.55], [-400, 13.0], [-380, 13.32], [-362, 13.65], [-350, 13.92], [-330, 14.32], [-310, 14.78], [-290, 15.2], [-270, 15.6], [-251, 15.95], [-240, 16.08],
-  [-200, 16.65], [-165, 17.2], [-150, 17.42], [-100, 17.96], [-50, 18.26], [0, 18.37], [50, 18.26], [100, 17.94], [150, 17.42], [165, 17.2], [200, 16.63], [240, 16.05], [255, 15.83], [275, 15.5]])
+const ROAD = piecewise([[-470, 11.74], [-451, 12.05], [-440, 12.25], [-420, 12.62], [-400, 13.01], [-380, 13.41], [-362, 13.78], [-350, 14.05], [-330, 14.48], [-310, 14.9], [-290, 15.32], [-270, 15.73], [-251, 16.04], [-240, 16.22],
+  [-200, 16.8], [-165, 17.35], [-150, 17.56], [-100, 18.1], [-50, 18.41], [0, 18.52], [50, 18.39], [100, 18.08], [150, 17.54], [165, 17.32], [200, 16.77], [240, 16.21], [255, 15.99], [275, 15.66]])
 const T = 157.25, PLANE = 10.65, PANEL = (2 * T) / 29, J = 243.4, WALK = 0.2
 const PIER = [259.5, 251.3, 243.5] // the western anchor pier: ends and the point between them
 /** The deck's edges: straight, led round the pylons, over the pointed anchor pier, and fanned out over the dyke. */
 const bulge: P2[] = [[-T - 9.9, 13.75], [-T - 4.7, 16.1], [-T + 4.7, 16.1], [-T + 9.9, 13.75], [T - 9.9, 13.75], [T - 4.7, 16.1], [T + 4.7, 16.1], [T + 9.9, 13.75]]
-const NORTH = piecewise([[-460.5, 27.6], [-456.3, 25.5], [-450.5, 22.9], [-444.7, 20.6], [-438.8, 18.6], [-433, 17.1], [-422.9, 15.1], [-411, 13.9], [-405, 13.75], ...bulge])
-const SOUTH = piecewise([[-460.5, -31.4], [-451, -27], [-442, -22.9], [-433.7, -20], [-420, -16.2], [-411, -14.4], [-400, -13.75], ...bulge.map(([x, y]): P2 => [x, -y])])
+const NORTH = piecewise([[-460.5, 27.7], [-456.3, 25.7], [-450.5, 23.2], [-444.7, 20.9], [-438.8, 19.0], [-433, 17.5], [-422.9, 15.4], [-411, 14.0], [-405, 13.75], ...bulge])
+const SOUTH = piecewise([[-460.5, -30.8], [-451, -26.4], [-442, -22.3], [-433.7, -19.4], [-420, -15.6], [-411, -13.9], [-400, -13.75], ...bulge.map(([x, y]): P2 => [x, -y])])
 const DIKE = [-460.35, -451, -442, -433.5, -422.9, -411, -403, -385, -366.65], FLOOD = [-361.35, -312, -259.75]
-const FAN = [[-5.6, -3.9, -2.65, -2.05, -1.6], [-2.6, -0.9, -0.35, -0.85, -1.5], [4.2, 1.9, 1.0, 1.2, 1.5], [7.5, 5.2, 3.4, 2.4, 1.75]]
+const FAN = [[-5.0, -3.3, -2.05, -1.8, -1.6], [-2.0, -0.3, -0.05, -0.7, -1.5], [4.8, 2.5, 1.6, 1.4, 1.5], [8.1, 5.8, 4.0, 2.7, 1.75]]
   .map((y) => piecewise([...[-460.35, -451, -442, -433.5, -422.9].map((x, i): P2 => [x, y[i]]), [-411, Math.sign(y[4]) * 1.55]]))
 const EDGE = (s: number, x: number) => (s > 0 ? NORTH(x) : SOUTH(x))
 
@@ -154,28 +158,29 @@ function deck(L: Layer, fine: boolean) {
 
 // ---- Pylons --------------------------------------------------------------------------------------
 const CAP = 55.3, PLINTH = 7.9, legX = (z: number) => 2.35 - ((z - PLINTH) / (CAP - PLINTH)) * 0.6
+/** Across the bridge the legs narrow and lean in, as the point cloud has them: 9.8 to 12.75 from the axis at the road, 9.45 to 12.05 at the beam. */
+const legY = (z: number) => 11.28 - (z - 19) * 0.0163, legH = (z: number) => 1.475 - (z - 19) * 0.0053
 function pylon(L: Layer, X: number, fine: boolean) {
-  const p = L.steel, hy = 1.32
-  const level = (c: number, z: number, d = 0): V3[] => { const a = legX(z) + d; return [[X - a, c - hy - d, z], [X + a, c - hy - d, z], [X + a, c + hy + d, z], [X - a, c + hy + d, z]] }
+  const p = L.steel
+  const level = (s: number, z: number, d = 0): V3[] => { const a = legX(z) + d, c = s * legY(z), h = legH(z) + d; return [[X - a, c - h, z], [X + a, c - h, z], [X + a, c + h, z], [X - a, c + h, z]] }
   for (const s of [-1, 1]) {
-    const c = s * PLANE
-    solid(p, [level(c, PLINTH - 0.2), level(c, CAP)])
+    solid(p, [level(s, PLINTH - 0.2), level(s, CAP)])
     if (fine) { // the riveted seams between the plates
       for (const e of [-1, 1]) {
-        for (const k of [-0.5, 0, 0.5]) solid(p, [PLINTH, CAP - 0.05].map((z) => { const a = legX(z), x = X + k * a; return [[x - 0.09, c + e * (hy - 0.1), z], [x + 0.09, c + e * (hy - 0.1), z], [x + 0.09, c + e * (hy + 0.07), z], [x - 0.09, c + e * (hy + 0.07), z]] as V3[] }))
-        for (const k of [-0.34, 0.34]) solid(p, [PLINTH, CAP - 0.05].map((z) => { const a = X + e * legX(z), y = c + k * hy; return [[a - e * 0.1, y - 0.08, z], [a + e * 0.07, y - 0.08, z], [a + e * 0.07, y + 0.08, z], [a - e * 0.1, y + 0.08, z]] as V3[] }))
+        for (const k of [-0.5, 0, 0.5]) solid(p, [PLINTH, CAP - 0.05].map((z) => { const a = legX(z), x = X + k * a, c = s * legY(z), hy = legH(z); return [[x - 0.09, c + e * (hy - 0.1), z], [x + 0.09, c + e * (hy - 0.1), z], [x + 0.09, c + e * (hy + 0.07), z], [x - 0.09, c + e * (hy + 0.07), z]] as V3[] }))
+        for (const k of [-0.34, 0.34]) solid(p, [PLINTH, CAP - 0.05].map((z) => { const a = X + e * legX(z), y = s * legY(z) + k * legH(z); return [[a - e * 0.1, y - 0.08, z], [a + e * 0.07, y - 0.08, z], [a + e * 0.07, y + 0.08, z], [a - e * 0.1, y + 0.08, z]] as V3[] }))
       }
-      solid(p, [level(c, PLINTH - 0.2, 0.22), level(c, PLINTH + 0.35, 0.22)]); solid(p, [level(c, CAP - 0.12, 0.1), level(c, CAP + 0.1, 0.1)])
+      solid(p, [level(s, PLINTH - 0.2, 0.22), level(s, PLINTH + 0.35, 0.22)]); solid(p, [level(s, CAP - 0.12, 0.1), level(s, CAP + 0.1, 0.1)])
     }
     // the saddle: a gable across the leg, its ridge an arc under the cable
-    const n = fine ? 8 : 4, a = legX(CAP), ridge = (u: number) => 56.95 - 1.0 * (u / a) ** 2
+    const n = fine ? 8 : 4, a = legX(CAP), c = s * legY(CAP), hy = legH(CAP), ridge = (u: number) => 56.95 - 1.0 * (u / a) ** 2
     solid(p, Array.from({ length: n + 1 }, (_, i): V3[] => { const u = -a + (2 * a * i) / n, z = ridge(u); return [[X + u, c - hy, CAP], [X + u, c + hy, CAP], [X + u, c + 0.42, z], [X + u, c - 0.42, z]] }))
     if (fine) for (const u of [-0.62, 0, 0.62]) solid(p, [X + u * a - 0.07, X + u * a + 0.07].map((x) => { const z = ridge(u * a); return [[x, c - hy - 0.08, CAP], [x, c + hy + 0.08, CAP], [x, c + 0.52, z - 0.05], [x, c - 0.52, z - 0.05]] as V3[] }))
   }
   // the beam between the legs, ribbed, with a railing on top
-  box(p, X - 0.75, X + 0.75, -PLANE + 1.2, PLANE - 1.2, 49.4, 54.2)
+  box(p, X - 0.75, X + 0.75, -PLANE + 1.1, PLANE - 1.1, 49.4, 54.2)
   if (fine) {
-    for (const [z0, z1] of [[49.25, 49.5], [54.1, 54.32]]) box(p, X - 0.95, X + 0.95, -PLANE + 1.2, PLANE - 1.2, z0, z1)
+    for (const [z0, z1] of [[49.25, 49.5], [54.1, 54.32]]) box(p, X - 0.95, X + 0.95, -PLANE + 1.1, PLANE - 1.1, z0, z1)
     for (let k = 1; k < 14; k++) for (const s of [-1, 1]) { const y = -9.33 + (18.66 * k) / 14; box(p, Math.min(X + s * 0.7, X + s * 0.88), Math.max(X + s * 0.7, X + s * 0.88), y - 0.06, y + 0.06, 49.4, 54.2) }
     for (const s of [-1, 1]) { for (const z of [54.75, 55.3]) bar(p, [X + s * 0.8, -9.4, z], [X + s * 0.8, 9.4, z], 0.08, 0.08); for (let k = 0; k <= 8; k++) post(p, X + s * 0.8, -9.2 + 2.3 * k, 54.2, 55.3, 0.05) }
   }
@@ -184,7 +189,7 @@ function pylon(L: Layer, X: number, fine: boolean) {
   const rings = [lv(0.12, 0)]
   if (fine) for (const z of X < 0 ? [1.6, 2.8, 4, 5.2, 6.2] : [5.2, 6.2]) rings.push(lv(0.12, z - 0.1), lv(0.02, z - 0.05), lv(0.02, z), lv(0.12, z + 0.05))
   solid(L.stone, [...rings, lv(0.12, 6.6), lv(0.25, 6.65), lv(0.25, 7.0)])
-  for (const s of [-1, 1]) box(L.stone, X - 2.9, X + 2.9, s * PLANE - 1.9, s * PLANE + 1.9, 6.9, PLINTH - 0.1)
+  for (const s of [-1, 1]) box(L.stone, X - 2.9, X + 2.9, s * legY(PLINTH) - 1.95, s * legY(PLINTH) + 1.95, 6.9, PLINTH - 0.1)
 }
 
 // ---- Cables and hangers -------------------------------------------------------------------------
@@ -277,10 +282,10 @@ function west(L: Layer, fine: boolean) {
 }
 function east(L: Layer, fine: boolean) {
   const C = L.concrete, a = J + 0.35, b = 266.6, far = 274.5
-  prism(C, [[a, -14.6], [b, -14.6], [b, 15.4], [a, 15.4]], 0, 0.5)
+  prism(C, [[a, -15], [b, -15], [b, 15], [a, 15]], 0, 0.5)
   across(L, [J, b - 0.02], fine, 0.12)
   if (fine) for (const y of [-8.9, 8.9]) box(C, a - 1.4, a + 0.1, y - 1.1, y + 1.1, 0, ROAD(a) - DEPTH - 0.06) // bearings of the girders
-  for (const [s, e] of [[1, 15.7], [-1, 14.9]]) {
+  for (const [s, e] of [[1, 15.3], [-1, 15.3]]) {
     const y = (v: number) => s * v, Bx = (p: Part, x0: number, x1: number, u: number, v: number, z0: number, z1: number) => box(p, x0, x1, Math.min(y(u), y(v)), Math.max(y(u), y(v)), z0, z1)
     band(L.path, [J, 268.24], y(9.95), y(e - 0.1), -0.76, WALK, -0.15)
     band(C, [a, 268], y(e - 0.25), y(e + 0.1), -1.2, WALK + 0.09, 0.02)
@@ -335,7 +340,7 @@ if (import.meta.main) for (const fine of [false, true]) {
   const file = `cologne-muelheimer-bruecke${fine ? '.detail' : ''}.glb`, [maxT, maxB] = fine ? [38000, 1460 * 1024] : [6400, 243 * 1024]
   const count = () => list.reduce((n, { part }) => n + part.triangles, 0), own = count(), size = writeGlb('Mülheimer Brücke', list).length
   const room = roomFor(own, maxT, size, maxB), added = process.env.FAST ? 0 : closeUp(list.filter(({ part }) => part !== L.lamp), { tris: Math.max(0, Math.min(room.tris, 300)), bytes: Math.max(0, room.bytes) })
-  const glb = writeGlb('Mülheimer Brücke', list, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at mid-river on the water', bearing: 26.15 })
+  const glb = writeGlb('Mülheimer Brücke', list, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at mid-river on the water', bearing: 26.07 })
   console.log(`${file}: ${own} + ${added} triangles, ${(glb.length / 1024).toFixed(0)} KB;`, Object.entries(L).map(([k, v]) => `${k} ${v.triangles}`).join(', '))
   await Bun.write(new URL(`../models/${file}`, import.meta.url).pathname, glb)
   if (!process.env.FAST && (count() > (fine ? 40000 : 6500) || glb.length > (fine ? 1536 : 250) * 1024)) throw new Error(`${file} is over budget`)
