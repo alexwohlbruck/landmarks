@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Vicenç Mut",
+      "kind": "person",
+      "role": "engineer of the enlargement (1662)",
+      "url": "https://ca.wikipedia.org/wiki/Vicen%C3%A7_Mut_i_Armengol"
     }
   ],
   "references": [
@@ -123,6 +129,11 @@
       "url": "https://www.ign.es/wms-inspire/pnoa-ma",
       "author": "scne.es",
       "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Del castell de Sant Carles al far de Portopí",
+      "url": "https://www.arabalears.cat/societat/castell-sant-carles-far-portopi-ruta-pels-guardians-palma_3_5577763.html",
+      "author": "Ara Balears"
     }
   ],
   "file": "models/mallorca-sant-carles.glb",
