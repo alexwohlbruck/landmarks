@@ -31,6 +31,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "animated train"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (1983)",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "references": [
@@ -135,6 +141,12 @@
       "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
       "author": "LGLN (2017)",
       "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Big Loop (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Big_Loop",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

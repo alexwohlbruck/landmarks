@@ -27,6 +27,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Jan Störmer",
+      "kind": "person",
+      "role": "architect of the conversion (2005)",
+      "url": "https://de.wikipedia.org/wiki/Jan_St%C3%B6rmer"
     }
   ],
   "references": [
@@ -83,6 +89,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Deichtorhallen (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Deichtorhallen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Jean Nouvel",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Jean_Nouvel"
     }
   ],
   "references": [
@@ -165,6 +171,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:DRbyen.jpg",
       "author": "Niels Rydahl Jensen",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Koncerthuset (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Koncerthuset",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

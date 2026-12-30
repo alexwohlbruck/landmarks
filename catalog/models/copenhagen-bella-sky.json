@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "3XN",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/3XN"
     }
   ],
   "references": [
@@ -179,6 +185,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Bella_Sky_(16288331823).jpg",
       "author": "Susanne Nilsson",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "AC Hotel Bella Sky Copenhagen (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/AC_Hotel_Bella_Sky_Copenhagen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -28,6 +28,17 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Manfred O. Steuerwald",
+      "kind": "person",
+      "role": "architect of the rebuilt stadium"
+    },
+    {
+      "name": "Schlaich Bergermann Partner",
+      "kind": "organization",
+      "role": "engineers of the roof",
+      "url": "https://en.wikipedia.org/wiki/Schlaich_Bergermann_Partner"
     }
   ],
   "references": [

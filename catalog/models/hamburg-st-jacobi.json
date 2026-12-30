@@ -27,6 +27,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Bernhard Hopp",
+      "kind": "person",
+      "role": "architect of the rebuilt spire, with Rudolf Jäger",
+      "url": "https://de.wikipedia.org/wiki/Bernhard_Hopp"
+    },
+    {
+      "name": "Rudolf Jäger",
+      "kind": "person",
+      "role": "architect of the rebuilt spire, with Bernhard Hopp",
+      "url": "https://de.wikipedia.org/wiki/Rudolf_J%C3%A4ger_(Architekt)"
     }
   ],
   "references": [
@@ -183,6 +195,12 @@
     {
       "title": "Hauptkirche St. Jacobi (Hamburg), Wikipedia",
       "url": "https://de.wikipedia.org/wiki/Hauptkirche_St._Jacobi_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptkirche Sankt Jacobi (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hauptkirche_Sankt_Jacobi",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }

@@ -25,6 +25,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Hadi Teherani",
+      "kind": "person",
+      "role": "architect of the towers (2012)",
+      "url": "https://en.wikipedia.org/wiki/Hadi_Teherani"
     }
   ],
   "references": [
@@ -105,6 +111,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Tanzende Türme (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Tanzende_T%C3%BCrme",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

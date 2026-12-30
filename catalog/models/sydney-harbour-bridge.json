@@ -32,6 +32,24 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "John Bradfield",
+      "kind": "person",
+      "role": "engineer who directed the design and building of the bridge",
+      "url": "https://en.wikipedia.org/wiki/John_Bradfield_(engineer)"
+    },
+    {
+      "name": "Dorman Long",
+      "kind": "organization",
+      "role": "designers and builders of the bridge (1932)",
+      "url": "https://en.wikipedia.org/wiki/Dorman_Long"
+    },
+    {
+      "name": "Thomas S. Tait",
+      "kind": "person",
+      "role": "architect of the pylons",
+      "url": "https://en.wikipedia.org/wiki/Thomas_S._Tait"
     }
   ],
   "references": [
@@ -232,6 +250,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_-_massive_arch_from_close_to_north_sid.jpg",
       "author": "Cash, Edward Francis Nicholson (1887-1964)",
       "license": "Public domain"
+    },
+    {
+      "title": "Sydney Harbour Bridge (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sydney-harbour-bridge.glb",

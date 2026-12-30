@@ -31,6 +31,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Zachary Taylor Davis",
+      "kind": "person",
+      "role": "architect of the ballpark",
+      "url": "https://en.wikipedia.org/wiki/Zachary_Taylor_Davis"
     }
   ],
   "tags": [],
@@ -145,6 +151,12 @@
       "url": "https://www.openstreetmap.org/relation/17238872",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Wrigley Field (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Wrigley_Field",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

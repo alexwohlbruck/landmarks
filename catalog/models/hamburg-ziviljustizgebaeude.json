@@ -26,6 +26,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Hans Zimmermann",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Carl_Johann_Christian_Zimmermann"
     }
   ],
   "references": [
@@ -136,6 +142,12 @@
       "url": "https://www.openstreetmap.org/relation/538432",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Justizforum Hamburg (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Justizforum_Hamburg",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -27,6 +27,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Hermann Klette",
+      "kind": "person",
+      "role": "engineer of the bridge (1910)",
+      "url": "https://de.wikipedia.org/wiki/Hermann_Klette"
+    },
+    {
+      "name": "Wilhelm Kreis",
+      "kind": "person",
+      "role": "architect of the bridge (1910)",
+      "url": "https://en.wikipedia.org/wiki/Wilhelm_Kreis"
     }
   ],
   "references": [
@@ -135,6 +147,12 @@
     {
       "title": "Augustusbrücke (Wikipedia)",
       "url": "https://de.wikipedia.org/wiki/Augustusbr%C3%BCcke_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Augustusbrücke (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Augustusbr%C3%BCcke",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }

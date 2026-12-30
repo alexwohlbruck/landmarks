@@ -27,6 +27,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Eduard Scotland",
+      "kind": "person",
+      "role": "architect of the conversion (1924)",
+      "url": "https://en.wikipedia.org/wiki/Eduard_Scotland"
+    },
+    {
+      "name": "Alfred Runge",
+      "kind": "person",
+      "role": "architect of the conversion (1924)",
+      "url": "https://en.wikipedia.org/wiki/Alfred_Runge"
+    },
+    {
+      "name": "Bernhard Hoetger",
+      "kind": "person",
+      "role": "designer of the carved panels in the turret",
+      "url": "https://en.wikipedia.org/wiki/Bernhard_Hoetger"
     }
   ],
   "references": [
@@ -77,6 +95,12 @@
       "url": "https://geodienste.bremen.de/wms_dop20_2023",
       "author": "Landesamt GeoInformation Bremen",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Haus des Glockenspiels (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Haus_des_Glockenspiels",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -26,6 +26,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Dietrich Otto",
+      "kind": "person",
+      "role": "architect of the bell tower"
     }
   ],
   "references": [

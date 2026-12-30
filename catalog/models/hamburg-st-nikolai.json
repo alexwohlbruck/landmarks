@@ -29,6 +29,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "George Gilbert Scott",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/George_Gilbert_Scott"
     }
   ],
   "references": [

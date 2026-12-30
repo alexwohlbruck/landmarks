@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Coop Himmelb(l)au",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Coop_Himmelb(l)au"
     }
   ],
   "references": [
@@ -136,6 +142,12 @@
       "url": "https://www.geodaten.sachsen.de/",
       "author": "GeoSN",
       "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Cineplex Kristallpalast Dresden (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Cineplex_Kristallpalast_Dresden",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

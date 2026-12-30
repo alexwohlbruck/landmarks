@@ -25,6 +25,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Heinrich Nagelschmidt",
+      "kind": "person",
+      "role": "architect of the restoration (from 1861)",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Nagelschmidt"
+    },
+    {
+      "name": "Joachim Schürmann",
+      "kind": "person",
+      "role": "architect of the post-war rebuilding (from 1961)",
+      "url": "https://de.wikipedia.org/wiki/Joachim_Sch%C3%BCrmann"
     }
   ],
   "references": [
@@ -147,6 +159,12 @@
       "url": "https://www.kuladig.de/Objektansicht/Drucken/KLD-343488",
       "author": "KuLaDig, Landschaftsverband Rheinland",
       "license": "All rights reserved, cited for a fact"
+    },
+    {
+      "title": "Groß St. Martin (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Gro%C3%9F_St._Martin",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/cologne-gross-st-martin.glb",

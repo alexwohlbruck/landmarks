@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Hermann Willebrand",
+      "kind": "person",
+      "role": "architect of the original museum",
+      "url": "https://de.wikipedia.org/wiki/Hermann_Willebrand"
     }
   ],
   "references": [
@@ -107,6 +113,12 @@
       "url": "https://www.openstreetmap.org/way/25538032",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Staatliches Museum Schwerin (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Staatliches_Museum_Schwerin",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

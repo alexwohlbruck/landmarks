@@ -22,6 +22,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Georg Barca",
+      "kind": "person",
+      "role": "architect of the building (1819)",
+      "url": "https://de.wikipedia.org/wiki/Johann_Georg_Barca"
     }
   ],
   "detail": "models/wismar-rathaus.detail.glb",
@@ -111,6 +117,12 @@
       "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Rathaus Wismar (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Rathaus_Wismar",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/wismar-rathaus.glb",

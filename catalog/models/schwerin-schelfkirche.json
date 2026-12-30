@@ -26,6 +26,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Jakob Reutz",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://de.wikipedia.org/wiki/Jacob_Reutz"
+    },
+    {
+      "name": "Leonhard Christoph Sturm",
+      "kind": "person",
+      "role": "architect who completed the church",
+      "url": "https://de.wikipedia.org/wiki/Leonhard_Christoph_Sturm"
     }
   ],
   "references": [
@@ -130,6 +142,12 @@
       "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Kirche St. Nikolai (Schelfkirche) Schwerin (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kirche_St._Nikolai_(Schelfkirche)_Schwerin",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

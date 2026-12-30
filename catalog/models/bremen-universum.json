@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Thomas Klumpp",
+      "kind": "person",
+      "role": "architect of the building (2000)",
+      "url": "https://de.wikipedia.org/wiki/Thomas_Klumpp"
     }
   ],
   "references": [
@@ -125,6 +131,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:2012-08-08-fotoflug-bremen_erster_flug_0522a.JPG",
       "author": "Bin im Garten",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Universum Bremen (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Universum_Bremen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

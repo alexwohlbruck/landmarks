@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Thorvald Jørgensen",
+      "kind": "person",
+      "role": "architect of the present palace (1928)",
+      "url": "https://en.wikipedia.org/wiki/Thorvald_J%C3%B8rgensen"
     }
   ],
   "references": [

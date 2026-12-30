@@ -26,6 +26,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Ludwig Beermann",
+      "kind": "person",
+      "role": "architect of the museum",
+      "url": "https://de.wikipedia.org/wiki/Ludwig_Beermann"
+    },
+    {
+      "name": "Heinrich Flügel",
+      "kind": "person",
+      "role": "architect of the museum, with Ludwig Beermann",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Fl%C3%BCgel_(Architekt)"
     }
   ],
   "references": [
@@ -130,6 +142,12 @@
       "url": "https://geodienste.bremen.de/wms_dop20_2023",
       "author": "Landesamt GeoInformation Bremen",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Übersee-Museum (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/%C3%9Cbersee-Museum",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

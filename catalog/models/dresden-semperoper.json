@@ -22,6 +22,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Gottfried Semper",
+      "kind": "person",
+      "role": "architect of the opera house (1878)",
+      "url": "https://en.wikipedia.org/wiki/Gottfried_Semper"
+    },
+    {
+      "name": "Manfred Semper",
+      "kind": "person",
+      "role": "architect in charge of the building work",
+      "url": "https://de.wikipedia.org/wiki/Manfred_Semper"
+    },
+    {
+      "name": "Wolfgang Hänsch",
+      "kind": "person",
+      "role": "chief architect of the rebuilding (from 1977)",
+      "url": "https://de.wikipedia.org/wiki/Wolfgang_H%C3%A4nsch"
     }
   ],
   "references": [
@@ -126,6 +144,12 @@
       "url": "https://www.geodaten.sachsen.de/",
       "author": "GeoSN",
       "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Semperoper (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Semperoper",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/dresden-semperoper.glb",

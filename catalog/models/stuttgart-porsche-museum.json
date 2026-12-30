@@ -23,6 +23,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Delugan Meissl Associated Architects",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://de.wikipedia.org/wiki/Delugan_Meissl"
     }
   ],
   "references": [
@@ -139,6 +145,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Neues_Porsche-Museum_am_Porscheplatz_Stuttgart-Zuffenhausen_2007_Foto_Wolfgang_Pehlemann_DSCN8511.jpg",
       "author": "Wolfgang Pehlemann Wiesbaden Germany",
       "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Porsche-Museum (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Porsche-Museum",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-porsche-museum.glb",

@@ -26,6 +26,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Gaetano Chiaveri",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/Gaetano_Chiaveri"
+    },
+    {
+      "name": "Lorenzo Mattielli",
+      "kind": "person",
+      "role": "sculptor of statues on the facade and balustrades",
+      "url": "https://en.wikipedia.org/wiki/Lorenzo_Mattielli"
     }
   ],
   "references": [

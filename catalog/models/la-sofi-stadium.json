@@ -31,6 +31,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "HKS",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/HKS,_Inc."
     }
   ],
   "tags": [],
@@ -91,6 +97,12 @@
       "url": "https://www.openstreetmap.org/way/748790321",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "SoFi Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/SoFi_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

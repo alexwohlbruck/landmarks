@@ -24,6 +24,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Paul Boué",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://de.wikipedia.org/wiki/Paul_Bou%C3%A9"
+    },
+    {
+      "name": "Egon Jux",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Egon_Jux"
     }
   ],
   "references": [
@@ -86,6 +98,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Köhlbrandbrücke (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/K%C3%B6hlbrandbr%C3%BCcke",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/hamburg-koehlbrandbruecke.glb",

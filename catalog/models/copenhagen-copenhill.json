@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Bjarke Ingels Group",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Bjarke_Ingels"
     }
   ],
   "references": [
@@ -118,6 +124,12 @@
       "title": "Amager Bakke night",
       "url": "https://commons.wikimedia.org/wiki/File:Amager_Bakke_night.jpg",
       "author": "Panek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amager Bakke (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Amager_Bakke",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

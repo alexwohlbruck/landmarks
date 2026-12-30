@@ -34,6 +34,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "wikidata": "Q55074091",
@@ -157,6 +163,12 @@
       "url": "https://www.openstreetmap.org/way/538300255",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Tottenham Hotspur Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/london-tottenham-hotspur-stadium.glb",

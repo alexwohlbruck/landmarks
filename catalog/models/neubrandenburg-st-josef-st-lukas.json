@@ -26,6 +26,22 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Ulrich Müther",
+      "kind": "person",
+      "role": "engineer who designed the shell roofs",
+      "url": "https://de.wikipedia.org/wiki/Ulrich_M%C3%BCther"
+    },
+    {
+      "name": "Dietrich Otto",
+      "kind": "person",
+      "role": "architect of the church"
+    },
+    {
+      "name": "Erhard Russow",
+      "kind": "person",
+      "role": "architect of the outer walls and execution plans"
     }
   ],
   "references": [

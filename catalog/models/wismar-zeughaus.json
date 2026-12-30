@@ -23,6 +23,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Erik Dahlberg",
+      "kind": "person",
+      "role": "architect to whom the plans are attributed",
+      "url": "https://en.wikipedia.org/wiki/Erik_Dahlbergh"
     }
   ],
   "detail": "models/wismar-zeughaus.detail.glb",
@@ -106,6 +112,12 @@
       "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Altes Zeughaus Wismar (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Altes_Zeughaus_Wismar",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/wismar-zeughaus.glb",

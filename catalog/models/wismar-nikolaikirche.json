@@ -25,6 +25,16 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Heinrich von Bremen",
+      "kind": "person",
+      "role": "master builder who completed the choir"
+    },
+    {
+      "name": "Hermann von Münster",
+      "kind": "person",
+      "role": "master builder of the church (1459)"
     }
   ],
   "references": [

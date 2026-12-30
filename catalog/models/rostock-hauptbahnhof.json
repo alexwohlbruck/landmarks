@@ -34,6 +34,12 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.6",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Paul Korff",
+      "kind": "person",
+      "role": "architect of the entrance hall (1913)",
+      "url": "https://de.wikipedia.org/wiki/Paul_Korff"
     }
   ],
   "references": [
@@ -150,6 +156,12 @@
       "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Rostock Hauptbahnhof (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Rostock_Hauptbahnhof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

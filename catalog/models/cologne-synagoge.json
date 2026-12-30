@@ -26,6 +26,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Emil Schreiterer",
+      "kind": "person",
+      "role": "architect of the synagogue (1899)",
+      "url": "https://de.wikipedia.org/wiki/Emil_Schreiterer"
+    },
+    {
+      "name": "Bernhard Below",
+      "kind": "person",
+      "role": "architect of the synagogue (1899)",
+      "url": "https://de.wikipedia.org/wiki/Bernhard_Below_(Architekt)"
+    },
+    {
+      "name": "Helmut Goldschmidt",
+      "kind": "person",
+      "role": "architect of the rebuilding",
+      "url": "https://de.wikipedia.org/wiki/Helmut_Goldschmidt"
     }
   ],
   "references": [
@@ -94,6 +112,12 @@
       "url": "https://www.openstreetmap.org/way/218771692",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Synagoge Köln (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Synagoge_K%C3%B6ln",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

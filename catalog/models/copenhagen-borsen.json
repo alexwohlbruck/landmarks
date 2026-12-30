@@ -27,6 +27,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Lorenz van Steenwinckel",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Lorenz_van_Steenwinckel"
+    },
+    {
+      "name": "Hans van Steenwinckel the Younger",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Hans_van_Steenwinckel_the_Younger"
     }
   ],
   "references": [
@@ -100,6 +112,12 @@
       "title": "Børsen at night, Copenhagen, Denmark (PPL3-Altered) julesvernex2.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_at_night,_Copenhagen,_Denmark_(PPL3-Altered)_julesvernex2.jpg",
       "author": "Jules Verne Times Two",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Børsen (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/B%C3%B8rsen",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

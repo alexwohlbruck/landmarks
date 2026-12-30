@@ -29,6 +29,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Georg Adolph Demmler",
+      "kind": "person",
+      "role": "architect of the rebuilding (1857)",
+      "url": "https://en.wikipedia.org/wiki/Georg_Adolph_Demmler"
+    },
+    {
+      "name": "Friedrich August Stüler",
+      "kind": "person",
+      "role": "architect of the rebuilding (1857)",
+      "url": "https://en.wikipedia.org/wiki/Friedrich_August_St%C3%BCler"
     }
   ],
   "references": [
@@ -133,6 +145,12 @@
       "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
       "author": "GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Schweriner Schloss (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Schweriner_Schloss",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

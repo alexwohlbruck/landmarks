@@ -22,6 +22,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Franz Schwechten",
+      "kind": "person",
+      "role": "architect of the towers and stonework",
+      "url": "https://en.wikipedia.org/wiki/Franz_Heinrich_Schwechten"
+    },
+    {
+      "name": "Fritz Beermann",
+      "kind": "person",
+      "role": "engineer in charge of the bridge (1910)",
+      "url": "https://de.wikipedia.org/wiki/Fritz_Beermann"
+    },
+    {
+      "name": "Gotthold Riegelmann",
+      "kind": "person",
+      "role": "sculptor of the figures on the stair towers",
+      "url": "https://de.wikipedia.org/wiki/Gotthold_Riegelmann"
     }
   ],
   "detail": "models/cologne-suedbruecke.detail.glb",
@@ -105,6 +123,12 @@
       "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Südbrücke (Köln) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/S%C3%BCdbr%C3%BCcke_(K%C3%B6ln)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/cologne-suedbruecke.glb",

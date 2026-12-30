@@ -31,6 +31,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "NBBJ",
+      "kind": "organization",
+      "role": "architects of the ballpark",
+      "url": "https://en.wikipedia.org/wiki/NBBJ"
     }
   ],
   "tags": [],
@@ -115,6 +121,12 @@
       "url": "https://registry.opendata.aws/usgs-lidar/",
       "author": "USGS",
       "license": "Public domain"
+    },
+    {
+      "title": "T-Mobile Park (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/T-Mobile_Park",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Georg Adolf Demmler",
+      "kind": "person",
+      "role": "architect of the building (1844)",
+      "url": "https://en.wikipedia.org/wiki/Georg_Adolph_Demmler"
     }
   ],
   "references": [

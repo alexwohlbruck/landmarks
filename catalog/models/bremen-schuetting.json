@@ -26,6 +26,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johann den Buschener",
+      "kind": "person",
+      "role": "master builder of the guildhall (1538)"
     }
   ],
   "references": [
@@ -142,6 +147,12 @@
       "url": "https://geodienste.bremen.de/wms_dop20_2023",
       "author": "Landesamt GeoInformation Bremen",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schütting (Bremen) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Sch%C3%BCtting_(Bremen)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

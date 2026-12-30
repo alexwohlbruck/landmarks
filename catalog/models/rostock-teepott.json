@@ -27,6 +27,24 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Ulrich Müther",
+      "kind": "person",
+      "role": "engineer who designed the shell roof",
+      "url": "https://de.wikipedia.org/wiki/Ulrich_M%C3%BCther"
+    },
+    {
+      "name": "Erich Kaufmann",
+      "kind": "person",
+      "role": "architect of the restaurant",
+      "url": "https://de.wikipedia.org/wiki/Erich_Kaufmann_(Architekt)"
+    },
+    {
+      "name": "Walter Butzek",
+      "kind": "person",
+      "role": "architect of the round building's design",
+      "url": "https://de.wikipedia.org/wiki/Walter_Butzek"
     }
   ],
   "references": [

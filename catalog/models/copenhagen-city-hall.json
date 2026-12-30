@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Martin Nyrop",
+      "kind": "person",
+      "role": "architect of the building (1905)",
+      "url": "https://en.wikipedia.org/wiki/Martin_Nyrop"
     }
   ],
   "references": [
@@ -118,6 +124,12 @@
       "title": "Rådhushaven København.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:R%C3%A5dhushaven_K%C3%B8benhavn.jpg",
       "author": "Nils Jepsen /user:Nico",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen City Hall (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Copenhagen_City_Hall",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

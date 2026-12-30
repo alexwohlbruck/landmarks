@@ -28,6 +28,12 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Hermann Willebrand",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Hermann_Willebrand"
     }
   ],
   "references": [

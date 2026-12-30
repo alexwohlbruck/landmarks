@@ -35,6 +35,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Kivett and Myers",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Kivett_and_Myers"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the renovation (2010)",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "references": [
@@ -133,6 +145,12 @@
       "url": "https://www.openstreetmap.org/way/65960012",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Arrowhead Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Arrowhead_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/kc-arrowhead-stadium.glb",

@@ -36,6 +36,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the stadium, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "references": [
@@ -115,6 +121,12 @@
       "title": "Iraq and Norway match 2026",
       "url": "https://commons.wikimedia.org/wiki/File:Iraq_and_Norway_match_2026.jpg",
       "author": "حسن مازن",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gillette Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Gillette_Stadium",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

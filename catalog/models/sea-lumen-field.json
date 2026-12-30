@@ -31,6 +31,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Ellerbe Becket",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Ellerbe_Becket"
+    },
+    {
+      "name": "LMN Architects",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/LMN_Architects"
     }
   ],
   "tags": [],
@@ -115,6 +127,12 @@
       "url": "https://registry.opendata.aws/usgs-lidar/",
       "author": "USGS",
       "license": "Public domain"
+    },
+    {
+      "title": "Lumen Field (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Lumen_Field",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

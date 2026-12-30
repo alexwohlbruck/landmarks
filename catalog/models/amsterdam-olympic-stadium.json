@@ -37,6 +37,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Jan Wils",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Jan_Wils"
     }
   ],
   "references": [
@@ -165,6 +171,12 @@
       "url": "https://www.pdok.nl/introductie/-/article/pdok-luchtfoto-rgb-open-",
       "author": "Beeldmateriaal Nederland, via PDOK",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Olympic Stadium (Amsterdam) (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Olympic_Stadium_(Amsterdam)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/amsterdam-olympic-stadium.glb",

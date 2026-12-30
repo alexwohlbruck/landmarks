@@ -26,6 +26,29 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Matthäus Daniel Pöppelmann",
+      "kind": "person",
+      "role": "architect of the church (1739)",
+      "url": "https://en.wikipedia.org/wiki/Matth%C3%A4us_Daniel_P%C3%B6ppelmann"
+    },
+    {
+      "name": "George Bähr",
+      "kind": "person",
+      "role": "architect who completed the church (1739)",
+      "url": "https://en.wikipedia.org/wiki/George_B%C3%A4hr"
+    },
+    {
+      "name": "Karl Moritz Haenel",
+      "kind": "person",
+      "role": "architect of the tower (1857)",
+      "url": "https://de.wikipedia.org/wiki/Karl_Moritz_Haenel"
+    },
+    {
+      "name": "Frommherz Lobegott Marx",
+      "kind": "person",
+      "role": "architect of the tower (1857)"
     }
   ],
   "references": [
@@ -124,6 +147,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_021a.jpg",
       "author": "Cornelius Gurlitt",
       "license": "Public domain"
+    },
+    {
+      "title": "Dreikönigskirche (Dresden) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Dreik%C3%B6nigskirche_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

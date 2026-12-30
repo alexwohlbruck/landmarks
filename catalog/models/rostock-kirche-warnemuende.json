@@ -27,6 +27,17 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Theodor Krüger",
+      "kind": "person",
+      "role": "architect of the church (1871)",
+      "url": "https://de.wikipedia.org/wiki/Theodor_Kr%C3%BCger"
+    },
+    {
+      "name": "Wilhelm Wachenhusen",
+      "kind": "person",
+      "role": "architect in charge of the building work"
     }
   ],
   "references": [

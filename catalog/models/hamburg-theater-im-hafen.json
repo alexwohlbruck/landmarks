@@ -26,6 +26,11 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Klaus Latuske",
+      "kind": "person",
+      "role": "architect of the rebuilding (2001)"
     }
   ],
   "references": [
@@ -130,6 +135,12 @@
       "url": "https://geodienste.hamburg.de/HH_WMS_DGM1",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Theater im Hafen Hamburg (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Theater_im_Hafen_Hamburg",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

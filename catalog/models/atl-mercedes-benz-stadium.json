@@ -35,6 +35,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "HOK",
+      "kind": "organization",
+      "role": "architects of the stadium, with its subsidiary 360 Architecture",
+      "url": "https://en.wikipedia.org/wiki/HOK_(firm)"
+    },
+    {
+      "name": "tvsdesign",
+      "kind": "organization",
+      "role": "architects of the stadium, with HOK",
+      "url": "https://en.wikipedia.org/wiki/Tvsdesign"
     }
   ],
   "references": [
@@ -175,6 +187,12 @@
       "url": "https://www.openstreetmap.org/way/536744534",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Mercedes-Benz Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/atl-mercedes-benz-stadium.glb",

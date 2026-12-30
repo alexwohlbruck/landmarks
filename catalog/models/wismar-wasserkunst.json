@@ -23,6 +23,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Philipp Brandin",
+      "kind": "person",
+      "role": "architect of the pump house (1602)",
+      "url": "https://de.wikipedia.org/wiki/Philipp_Brandin"
     }
   ],
   "detail": "models/wismar-wasserkunst.detail.glb",
@@ -124,6 +130,12 @@
       "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Markt (Wismar) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Markt_(Wismar)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/wismar-wasserkunst.glb",

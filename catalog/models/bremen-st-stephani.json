@@ -28,6 +28,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Arthur Bothe",
+      "kind": "person",
+      "role": "architect of the post-war rebuilding (1947-59)",
+      "url": "https://de.wikipedia.org/wiki/Arthur_Bothe"
     }
   ],
   "references": [
@@ -174,6 +180,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Bremen,_die_Weser,_Blick_zur_Kirche_St._Stephani.JPG",
       "author": "Dguendel",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "St. Stephani (Bremen) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/St._Stephani_(Bremen)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

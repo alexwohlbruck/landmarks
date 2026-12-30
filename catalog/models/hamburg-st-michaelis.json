@@ -26,6 +26,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Leonhard Prey",
+      "kind": "person",
+      "role": "architect of the church (1786)",
+      "url": "https://de.wikipedia.org/wiki/Johann_Leonhard_Prey"
+    },
+    {
+      "name": "Ernst Georg Sonnin",
+      "kind": "person",
+      "role": "architect of the church and its tower (1786)",
+      "url": "https://de.wikipedia.org/wiki/Ernst_Georg_Sonnin"
+    },
+    {
+      "name": "Julius Faulwasser",
+      "kind": "person",
+      "role": "architect in charge of the rebuilding (1912)",
+      "url": "https://de.wikipedia.org/wiki/Julius_Faulwasser"
     }
   ],
   "references": [
@@ -118,6 +136,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Hauptkirche Sankt Michaelis (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hauptkirche_Sankt_Michaelis",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

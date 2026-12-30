@@ -27,6 +27,18 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Hugo Lederer",
+      "kind": "person",
+      "role": "sculptor of the monument (1906)",
+      "url": "https://en.wikipedia.org/wiki/Hugo_Lederer"
+    },
+    {
+      "name": "Emil Schaudt",
+      "kind": "person",
+      "role": "architect of the monument (1906)",
+      "url": "https://de.wikipedia.org/wiki/Emil_Schaudt"
     }
   ],
   "references": [
@@ -215,6 +227,12 @@
       "url": "https://api.hamburg.de/datasets/v1/lod2_hamburg",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Bismarck-Denkmal (Hamburg) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Bismarck-Denkmal_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

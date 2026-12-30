@@ -23,6 +23,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Christian Frederik Hansen",
+      "kind": "person",
+      "role": "architect of the present church (1829)",
+      "url": "https://en.wikipedia.org/wiki/Christian_Frederik_Hansen"
     }
   ],
   "references": [
@@ -126,6 +132,12 @@
       "title": "Views from Christiansborg Palace 20",
       "url": "https://commons.wikimedia.org/wiki/File:Views_from_Christiansborg_Palace_20.JPG",
       "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Church of Our Lady, Copenhagen (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady,_Copenhagen",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

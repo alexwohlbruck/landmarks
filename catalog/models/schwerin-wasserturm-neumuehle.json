@@ -27,6 +27,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Henry Gill",
+      "kind": "person",
+      "role": "architect of the water tower",
+      "url": "https://de.wikipedia.org/wiki/Henry_Gill"
+    },
+    {
+      "name": "Carl Benduhn",
+      "kind": "person",
+      "role": "builder of the water tower"
     }
   ],
   "references": [

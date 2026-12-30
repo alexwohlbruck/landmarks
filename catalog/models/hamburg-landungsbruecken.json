@@ -26,6 +26,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Raabe & Wöhlecke",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://de.wikipedia.org/wiki/Raabe_&_W%C3%B6hlecke"
     }
   ],
   "references": [
@@ -153,6 +159,12 @@
       "title": "Hamburg, Ehemaliges Abfertigungsgebäude der Landungsbrücken 11",
       "url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Ehemaliges_Abfertigungsgeb%C3%A4ude_der_Landungsbr%C3%BCcken_11.jpg",
       "author": "Anastasiya Lvova",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Pauli-Landungsbrücken (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/St._Pauli-Landungsbr%C3%BCcken",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

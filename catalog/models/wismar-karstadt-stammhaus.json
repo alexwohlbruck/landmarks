@@ -22,6 +22,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johannes Busch",
+      "kind": "person",
+      "role": "architect of the building (1908)",
+      "url": "https://de.wikipedia.org/wiki/Johannes_Karl_Ludwig_Busch"
     }
   ],
   "detail": "models/wismar-karstadt-stammhaus.detail.glb",
@@ -111,6 +117,12 @@
       "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Rudolph-Karstadt-Platz 1 (Wismar) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Rudolph-Karstadt-Platz_1_(Wismar)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/wismar-karstadt-stammhaus.glb",

@@ -27,6 +27,12 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Johannes Vollmer",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://de.wikipedia.org/wiki/Johannes_Vollmer"
     }
   ],
   "references": [

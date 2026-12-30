@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "3XN",
+      "kind": "organization",
+      "role": "architects of the building (2013)",
+      "url": "https://en.wikipedia.org/wiki/3XN"
     }
   ],
   "references": [
@@ -131,6 +137,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:UN_City.jpg",
       "author": "heb",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "UN City (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/UN_City",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -34,6 +34,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Rossetti Architects",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Rossetti_Architects"
+    },
+    {
+      "name": "Hamilton Anderson Associates",
+      "kind": "organization",
+      "role": "architects of the stadium, with Rossetti"
     }
   ],
   "references": [
@@ -89,6 +100,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Ford_Field_Getting_Ready_for_Super_Bowl_XL_(92648355).jpg",
       "author": "Andrew McFarlane",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ford Field (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Ford_Field",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/det-ford-field.glb",

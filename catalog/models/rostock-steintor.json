@@ -28,6 +28,16 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Antonius Wahrholt",
+      "kind": "person",
+      "role": "master builder of the gate"
+    },
+    {
+      "name": "Hans Borgloh",
+      "kind": "person",
+      "role": "sculptor of the gate"
     }
   ],
   "references": [

@@ -27,6 +27,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Oskar Menzel",
+      "kind": "person",
+      "role": "architect of the original water tower",
+      "url": "https://de.wikipedia.org/wiki/Oskar_Menzel_(Architekt)"
     }
   ],
   "references": [
@@ -89,6 +95,12 @@
       "url": "https://geodienste.hamburg.de/HH_WMS_DGM1",
       "author": "Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Wasserturm Hamburg-Winterhude (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Wasserturm_Hamburg-Winterhude",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

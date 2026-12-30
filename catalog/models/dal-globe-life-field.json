@@ -33,6 +33,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "HKS",
+      "kind": "organization",
+      "role": "architects of the ballpark",
+      "url": "https://en.wikipedia.org/wiki/HKS,_Inc."
+    },
+    {
+      "name": "VLK Architects",
+      "kind": "organization",
+      "role": "architects of the ballpark, with HKS"
     }
   ],
   "references": [
@@ -89,6 +100,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Dallas,_Texas_(55309000077).jpg",
       "author": "DHSgov",
       "license": "Public domain"
+    },
+    {
+      "title": "Globe Life Field (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Globe_Life_Field",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/dal-globe-life-field.glb",

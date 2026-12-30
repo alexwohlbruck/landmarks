@@ -27,6 +27,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Carl Eeg",
+      "kind": "person",
+      "role": "architect of the present facade",
+      "url": "https://de.wikipedia.org/wiki/Carl_Eeg"
+    },
+    {
+      "name": "Eduard Runge",
+      "kind": "person",
+      "role": "architect of the present facade"
     }
   ],
   "references": [
@@ -149,6 +160,12 @@
       "url": "https://geodienste.bremen.de/wms_dop20_2023",
       "author": "Landesamt GeoInformation Bremen",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Ludwig Roselius Museum (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Ludwig_Roselius_Museum",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

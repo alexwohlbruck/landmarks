@@ -28,6 +28,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Matthäus Daniel Pöppelmann",
+      "kind": "person",
+      "role": "architect of the palace (1733)",
+      "url": "https://en.wikipedia.org/wiki/Matth%C3%A4us_Daniel_P%C3%B6ppelmann"
+    },
+    {
+      "name": "Zacharias Longuelune",
+      "kind": "person",
+      "role": "architect of the palace (1733)",
+      "url": "https://en.wikipedia.org/wiki/Zacharias_Longuelune"
+    },
+    {
+      "name": "Jean de Bodt",
+      "kind": "person",
+      "role": "architect of the palace (1733)",
+      "url": "https://en.wikipedia.org/wiki/Jean_de_Bodt"
     }
   ],
   "references": [
@@ -233,6 +251,12 @@
       "title": "20061126195MDR Dresden Blick von der Frauenkirche",
       "url": "https://commons.wikimedia.org/wiki/File:20061126195MDR_Dresden_Blick_von_der_Frauenkirche.jpg",
       "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Japanisches Palais (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Japanisches_Palais",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

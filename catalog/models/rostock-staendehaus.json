@@ -29,6 +29,12 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Gotthilf Ludwig Möckel",
+      "kind": "person",
+      "role": "architect of the building (1893)",
+      "url": "https://en.wikipedia.org/wiki/Gotthilf_Ludwig_M%C3%B6ckel"
     }
   ],
   "references": [
@@ -193,6 +199,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Rostock_-_Altstadt_(30)_-_Oberlandesgericht.jpg",
       "author": "Pixelteufel",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Oberlandesgericht Rostock (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Oberlandesgericht_Rostock",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

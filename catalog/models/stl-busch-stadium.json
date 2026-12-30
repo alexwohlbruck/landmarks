@@ -33,6 +33,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the ballpark, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "references": [
@@ -112,6 +118,12 @@
       "title": "View from Gateway Arch 2025d.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:View_from_Gateway_Arch_2025d.jpg",
       "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Busch Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Busch_Stadium",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

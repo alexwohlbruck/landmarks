@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Nicolai Eigtved",
+      "kind": "person",
+      "role": "architect of the palace",
+      "url": "https://en.wikipedia.org/wiki/Nicolai_Eigtved"
     }
   ],
   "references": [

@@ -27,6 +27,17 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Friedrich Tamms",
+      "kind": "person",
+      "role": "architect of the bunker",
+      "url": "https://de.wikipedia.org/wiki/Friedrich_Tamms"
+    },
+    {
+      "name": "Mathias Müller-Using",
+      "kind": "person",
+      "role": "architect of the added storeys and roof park"
     }
   ],
   "references": [
@@ -155,6 +166,12 @@
       "url": "https://geodienste.hamburg.de/HH_WMS_DGM1",
       "author": "Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Grüner Bunker (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Gr%C3%BCner_Bunker",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

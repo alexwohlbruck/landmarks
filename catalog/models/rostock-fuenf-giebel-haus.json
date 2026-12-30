@@ -26,6 +26,12 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Peter Baumbach",
+      "kind": "person",
+      "role": "architect of the building (1986)",
+      "url": "https://de.wikipedia.org/wiki/Peter_Baumbach"
     }
   ],
   "references": [
@@ -99,6 +105,12 @@
       "title": "19860909150NR Rostock Pädagogienstraße Ecke Kröpeliner Straße",
       "url": "https://commons.wikimedia.org/wiki/File:19860909150NR_Rostock_P%C3%A4dagogienstra%C3%9Fe_Ecke_Kr%C3%B6peliner_Stra%C3%9Fe.jpg",
       "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Universitätsplatz (Rostock) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Universit%C3%A4tsplatz_(Rostock)",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

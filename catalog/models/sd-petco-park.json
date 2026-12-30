@@ -35,6 +35,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the ballpark, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
+    },
+    {
+      "name": "Antoine Predock",
+      "kind": "person",
+      "role": "design architect of the ballpark",
+      "url": "https://en.wikipedia.org/wiki/Antoine_Predock"
     }
   ],
   "references": [
@@ -145,6 +157,12 @@
       "url": "https://apps.nationalmap.gov/lidar-explorer/",
       "author": "U.S. Geological Survey",
       "license": "Public domain"
+    },
+    {
+      "title": "Petco Park (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Petco_Park",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sd-petco-park.glb",

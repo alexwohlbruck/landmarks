@@ -27,6 +27,12 @@
       "role": "procedural modeling",
       "model": "Claude Sonnet 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Martin Haller",
+      "kind": "person",
+      "role": "lead architect of the building (1897)",
+      "url": "https://en.wikipedia.org/wiki/Martin_Haller"
     }
   ],
   "references": [
@@ -125,6 +131,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Phb_dt_8279_Rathaus.jpg",
       "author": "Dirtsc",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburger Rathaus (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hamburger_Rathaus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

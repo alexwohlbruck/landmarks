@@ -34,6 +34,16 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Bünyamin Derman",
+      "kind": "person",
+      "role": "architect of the stadium"
+    },
+    {
+      "name": "Metin Demir",
+      "kind": "person",
+      "role": "architect of the stadium"
     }
   ],
   "references": [
@@ -150,6 +160,12 @@
       "url": "https://www.stadiumbusinesssummit.com/besiktas-jk-created-construction-company-deliver-vodafone-arena/",
       "author": "TheStadiumBusiness",
       "license": "All rights reserved; facts only"
+    },
+    {
+      "title": "Beşiktaş Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/istanbul-vodafone-park.glb",

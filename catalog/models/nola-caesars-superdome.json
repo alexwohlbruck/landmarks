@@ -33,6 +33,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Curtis and Davis",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Curtis_and_Davis_Architects_and_Engineers"
     }
   ],
   "references": [
@@ -131,6 +137,12 @@
       "url": "https://www.openstreetmap.org/way/126815370",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Caesars Superdome (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Caesars_Superdome",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nola-caesars-superdome.glb",

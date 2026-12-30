@@ -28,6 +28,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Leonhard Blasius",
+      "kind": "person",
+      "role": "builder of the church",
+      "url": "https://en.wikipedia.org/wiki/Leonhard_Blasius"
     }
   ],
   "references": [
@@ -102,6 +108,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:The_large_burial_vault_-_Holmens_Kirke_-_Det_store_gravkapel_-_1705_-_panoramio.jpg",
       "author": "Jens Cederskjold",
       "license": "CC BY 3.0"
+    },
+    {
+      "title": "Holmen Church (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Holmen_Church",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

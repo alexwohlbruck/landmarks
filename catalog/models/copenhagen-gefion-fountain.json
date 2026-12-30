@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Anders Bundgaard",
+      "kind": "person",
+      "role": "sculptor of the fountain (1908)",
+      "url": "https://en.wikipedia.org/wiki/Anders_Bundgaard"
     }
   ],
   "references": [
@@ -177,6 +183,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Gefionspringvandet_(30698066280).jpg",
       "author": "Fred Romero from Paris, France",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Gefion Fountain (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Gefion_Fountain",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johann George Schmidt",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/Johann_George_Schmidt"
     }
   ],
   "references": [
@@ -94,6 +100,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:DD-Altmarkt-Striezelmarkt3-pano.jpg",
       "author": "Kolossos",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kreuzkirche (Dresden) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kreuzkirche_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Dominikus Böhm",
+      "kind": "person",
+      "role": "architect of the church (1932)",
+      "url": "https://en.wikipedia.org/wiki/Dominikus_B%C3%B6hm"
     }
   ],
   "references": [
@@ -119,6 +125,12 @@
       "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "St. Engelbert (Köln) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/St._Engelbert_(K%C3%B6ln)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

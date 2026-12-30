@@ -27,6 +27,29 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Lüder Rutenberg",
+      "kind": "person",
+      "role": "builder of the original museum (1849)",
+      "url": "https://de.wikipedia.org/wiki/L%C3%BCder_Rutenberg"
+    },
+    {
+      "name": "Eduard Gildemeister",
+      "kind": "person",
+      "role": "architect of the street facade (1902)",
+      "url": "https://de.wikipedia.org/wiki/Eduard_Gildemeister_(Architekt)"
+    },
+    {
+      "name": "Albert Dunkel",
+      "kind": "person",
+      "role": "architect of the extension of 1902, with Eduard Gildemeister",
+      "url": "https://de.wikipedia.org/wiki/Albert_Dunkel"
+    },
+    {
+      "name": "Hufnagel Pütz Rafaelian",
+      "kind": "organization",
+      "role": "architects of the side wings (2011)"
     }
   ],
   "references": [
@@ -125,6 +148,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:KunsthalleBremen-02b.jpg",
       "author": "Jürgen Howaldt",
       "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Kunsthalle Bremen (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kunsthalle_Bremen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

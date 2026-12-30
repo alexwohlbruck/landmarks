@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Bjarke Ingels Group",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Bjarke_Ingels"
     }
   ],
   "references": [
@@ -131,6 +137,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:BIG_-_8_House.jpg",
       "author": "準建築人手札網站 Forgemind ArchiMedia from Taichung, Taiwan, Taiwan",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "8 House (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/8_House",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

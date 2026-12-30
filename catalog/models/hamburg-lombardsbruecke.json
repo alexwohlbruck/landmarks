@@ -25,6 +25,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Hermann Maack",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://de.wikipedia.org/wiki/Johann_Hermann_Maack"
+    },
+    {
+      "name": "Carl Börner",
+      "kind": "person",
+      "role": "sculptor who designed the candelabra",
+      "url": "https://de.wikipedia.org/wiki/Carl_B%C3%B6rner_(Bildhauer)"
     }
   ],
   "references": [
@@ -99,6 +111,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Lombardsbrücke (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Lombardsbr%C3%BCcke",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/hamburg-lombardsbruecke.glb",

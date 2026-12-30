@@ -26,6 +26,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Henrik Busch",
+      "kind": "person",
+      "role": "architect of the building"
     }
   ],
   "references": [
@@ -82,6 +87,12 @@
       "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Colonia-Haus (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Colonia-Haus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

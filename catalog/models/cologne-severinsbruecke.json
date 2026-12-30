@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Gerd Lohmer",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://de.wikipedia.org/wiki/Gerd_Lohmer"
+    },
+    {
+      "name": "Fritz Leonhardt",
+      "kind": "person",
+      "role": "engineer whose proposals shaped the final design",
+      "url": "https://en.wikipedia.org/wiki/Fritz_Leonhardt"
     }
   ],
   "detail": "models/cologne-severinsbruecke.detail.glb",
@@ -128,6 +140,12 @@
       "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Severinsbrücke (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Severinsbr%C3%BCcke",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/cologne-severinsbruecke.glb",

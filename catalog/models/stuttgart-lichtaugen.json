@@ -24,6 +24,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Christoph Ingenhoven",
+      "kind": "person",
+      "role": "architect of the station",
+      "url": "https://en.wikipedia.org/wiki/Ingenhoven_Associates"
     }
   ],
   "references": [
@@ -103,6 +109,12 @@
       "title": "Stuttgart 21 construction site with crane 2026",
       "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_21_construction_site_with_crane_2026.JPG",
       "author": "Mike is Michi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart 21 (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Stuttgart_21",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

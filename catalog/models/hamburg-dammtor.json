@@ -27,6 +27,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Ernst Moeller",
+      "kind": "person",
+      "role": "architect of the station (1903)",
+      "url": "https://de.wikipedia.org/wiki/Ernst_Moeller_(Architekt)"
     }
   ],
   "references": [
@@ -117,6 +123,12 @@
       "title": "Dammtor-Bahnhof mit neuem Vorplatz Dag-Hammarskjöld-Platz",
       "url": "https://commons.wikimedia.org/wiki/File:Dammtor-Bahnhof_mit_neuem_Vorplatz_Dag-Hammarskj%C3%B6ld-Platz.jpg",
       "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bahnhof Hamburg Dammtor (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Bahnhof_Hamburg_Dammtor",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

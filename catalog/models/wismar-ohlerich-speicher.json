@@ -27,6 +27,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Angelis & Partner",
+      "kind": "organization",
+      "role": "architects of the conversion (2019)"
     }
   ],
   "references": [
@@ -113,6 +118,12 @@
       "url": "https://www.geodaten-mv.de/dienste/adv_dop",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Ohlerich-Speicher (Wismar) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Ohlerich-Speicher_(Wismar)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/wismar-ohlerich-speicher.glb",

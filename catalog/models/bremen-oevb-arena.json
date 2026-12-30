@@ -26,6 +26,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Roland Rainer",
+      "kind": "person",
+      "role": "architect of the hall (1964)",
+      "url": "https://en.wikipedia.org/wiki/Roland_Rainer"
+    },
+    {
+      "name": "Max Säume",
+      "kind": "person",
+      "role": "architect of the hall, with Roland Rainer",
+      "url": "https://de.wikipedia.org/wiki/Max_S%C3%A4ume"
+    },
+    {
+      "name": "Günther Hafemann",
+      "kind": "person",
+      "role": "architect of the hall, with Roland Rainer",
+      "url": "https://de.wikipedia.org/wiki/G%C3%BCnther_Hafemann"
     }
   ],
   "references": [
@@ -130,6 +148,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Stadthalle_Bremen_b2010_01.JPG",
       "author": "Bin im Garten",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadthalle Bremen (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Stadthalle_Bremen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

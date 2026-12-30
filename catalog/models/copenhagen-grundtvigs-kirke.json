@@ -23,6 +23,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Peder Vilhelm Jensen-Klint",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/Peder_Vilhelm_Jensen-Klint"
+    },
+    {
+      "name": "Kaare Klint",
+      "kind": "person",
+      "role": "architect who completed the church after 1930",
+      "url": "https://en.wikipedia.org/wiki/Kaare_Klint"
     }
   ],
   "references": [
@@ -114,6 +126,18 @@
       "title": "Altarraum-in-der-Grundtvigskirche",
       "url": "https://commons.wikimedia.org/wiki/File:Altarraum-in-der-Grundtvigskirche.jpg",
       "author": "Nortix08",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundtvig's Church (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Grundtvig%27s_Church",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grundtvigs Kirke (Danish Wikipedia)",
+      "url": "https://da.wikipedia.org/wiki/Grundtvigs_Kirke",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

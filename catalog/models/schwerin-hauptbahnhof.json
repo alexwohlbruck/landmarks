@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Ernst Moeller",
+      "kind": "person",
+      "role": "architect of the station building (1890)",
+      "url": "https://de.wikipedia.org/wiki/Ernst_Moeller_(Architekt)"
     }
   ],
   "references": [
@@ -137,6 +143,12 @@
       "url": "https://www.openstreetmap.org/way/49042737",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Schwerin Hauptbahnhof (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Schwerin_Hauptbahnhof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

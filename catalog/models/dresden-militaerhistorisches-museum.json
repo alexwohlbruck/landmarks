@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Daniel Libeskind",
+      "kind": "person",
+      "role": "architect of the wedge through the building (2011)",
+      "url": "https://en.wikipedia.org/wiki/Daniel_Libeskind"
     }
   ],
   "references": [

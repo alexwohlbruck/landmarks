@@ -24,6 +24,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Paul Bonatz",
+      "kind": "person",
+      "role": "architect of the station building",
+      "url": "https://en.wikipedia.org/wiki/Paul_Bonatz"
+    },
+    {
+      "name": "Friedrich Eugen Scholer",
+      "kind": "person",
+      "role": "architect of the station building",
+      "url": "https://de.wikipedia.org/wiki/Friedrich_Scholer"
     }
   ],
   "references": [
@@ -170,6 +182,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Hbf._Frontalansicht_an_der_Schillerstrasse_-_LABW_-_Staatsarchiv_Ludwigsburg_)PL_723_DK_136-55).jpg",
       "author": "Landesarchiv Baden-Württemberg, Staatsarchiv Ludwigsburg",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stuttgart Hauptbahnhof (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Stuttgart_Hauptbahnhof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-hauptbahnhof.glb",

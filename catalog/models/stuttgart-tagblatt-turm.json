@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Ernst Otto Oßwald",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Ernst_Otto_O%C3%9Fwald"
     }
   ],
   "references": [
@@ -116,6 +122,12 @@
       "title": "Tagblatt-Turm Stuttgart",
       "url": "https://commons.wikimedia.org/wiki/File:Tagblatt-Turm_Stuttgart.tif",
       "author": "Walt.cleanhard",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tagblatt-Turm (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Tagblatt-Turm",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

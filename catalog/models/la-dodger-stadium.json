@@ -31,6 +31,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Praeger-Kavanagh-Waterbury",
+      "kind": "organization",
+      "role": "architects of the ballpark"
     }
   ],
   "tags": [],
@@ -151,6 +156,12 @@
       "url": "https://www.openstreetmap.org/way/1353249584",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Dodger Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dodger_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

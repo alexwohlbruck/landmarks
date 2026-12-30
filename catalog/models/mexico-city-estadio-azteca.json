@@ -35,6 +35,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Pedro Ramírez Vázquez",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Pedro_Ram%C3%ADrez_V%C3%A1zquez"
+    },
+    {
+      "name": "Rafael Mijares Alcérreca",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Rafael_Mijares_Alc%C3%A9rreca"
     }
   ],
   "references": [
@@ -169,6 +181,12 @@
       "url": "https://www.openstreetmap.org/way/4758704",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Estadio Azteca (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Estadio_Azteca",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/mexico-city-estadio-azteca.glb",

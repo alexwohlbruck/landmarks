@@ -31,6 +31,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "John Parkinson",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/John_Parkinson_(architect)"
+    },
+    {
+      "name": "Donald Parkinson",
+      "kind": "person",
+      "role": "architect of the stadium"
     }
   ],
   "tags": [],
@@ -85,6 +96,12 @@
       "url": "https://www.openstreetmap.org/relation/6100581",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Los Angeles Memorial Coliseum (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Los_Angeles_Memorial_Coliseum",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

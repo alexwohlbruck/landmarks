@@ -24,6 +24,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Lambert van Haven",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/Lambert_van_Haven"
+    },
+    {
+      "name": "Lauritz de Thurah",
+      "kind": "person",
+      "role": "architect of the spire",
+      "url": "https://en.wikipedia.org/wiki/Lauritz_de_Thurah"
     }
   ],
   "references": [
@@ -104,6 +116,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Vor_Frelser_Kirke_(tårnskulptur).JPG",
       "author": "Orf3us",
       "license": "Public domain"
+    },
+    {
+      "title": "Church of Our Saviour, Copenhagen (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Church_of_Our_Saviour,_Copenhagen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/copenhagen-vor-frelsers-kirke.glb",

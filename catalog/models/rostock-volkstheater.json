@@ -24,6 +24,11 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Werry Roth",
+      "kind": "person",
+      "role": "architect of the conversion to a theatre (1943)"
     }
   ],
   "references": [

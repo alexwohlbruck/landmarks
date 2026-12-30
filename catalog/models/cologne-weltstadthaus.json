@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Renzo Piano",
+      "kind": "person",
+      "role": "architect of the building (2005)",
+      "url": "https://en.wikipedia.org/wiki/Renzo_Piano"
     }
   ],
   "references": [
@@ -76,6 +82,12 @@
       "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Weltstadthaus (Köln) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Weltstadthaus_(K%C3%B6ln)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

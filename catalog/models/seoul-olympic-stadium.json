@@ -35,6 +35,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Kim Swoo-geun",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Kim_Swoo-geun"
     }
   ],
   "references": [
@@ -103,6 +109,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Olympic_Stadium_%285678222011%29.jpg",
       "author": "InSapphoWeTrust",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Seoul Olympic Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Seoul_Olympic_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/seoul-olympic-stadium.glb",

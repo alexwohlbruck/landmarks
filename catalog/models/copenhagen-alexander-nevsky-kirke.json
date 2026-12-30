@@ -24,6 +24,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "David Ivanovich Grimm",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/David_Grimm_(architect)"
     }
   ],
   "references": [
@@ -122,6 +128,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:City_Circle_Line_being_built_-_Marmorkirken.jpg",
       "author": "Dragør Luftfoto ( http://www.dragoerluftfoto.dk/ )",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Alexander Nevsky Church, Copenhagen (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Alexander_Nevsky_Church,_Copenhagen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/copenhagen-alexander-nevsky-kirke.glb",

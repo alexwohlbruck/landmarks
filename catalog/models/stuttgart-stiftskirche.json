@@ -26,6 +26,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Hänslin Jörg",
+      "kind": "person",
+      "role": "master builder of the late Gothic church"
+    },
+    {
+      "name": "Aberlin Jörg",
+      "kind": "person",
+      "role": "master builder who completed the late Gothic church",
+      "url": "https://de.wikipedia.org/wiki/Aberlin_J%C3%B6rg"
     }
   ],
   "references": [
@@ -148,6 +159,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Stuttgart-Stiftskirche-04.jpg",
       "author": "STephan Kambor",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stiftskirche (Stuttgart) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Stiftskirche_(Stuttgart)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-stiftskirche.glb",
