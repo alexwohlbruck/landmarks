@@ -525,7 +525,17 @@ viewButtons.forEach(button => button.addEventListener('click', () => {
   $('model-status').textContent = ''
   draw()
 }))
-viewer.addEventListener('load', () => { reflectSky(viewer, dark); $('model-status').textContent = '' })
+/** Zoom in steps that shrink with the distance. Even steps would take the last stretch to a long model in one jump. */
+function scaleZoom() {
+  const { x, y, z } = viewer.getDimensions()
+  viewer.zoomSensitivity = Math.min(1, viewer.getCameraOrbit().radius / (2 * Math.hypot(x, y, z)))
+}
+viewer.addEventListener('load', () => {
+  reflectSky(viewer, dark)
+  $('model-status').textContent = ''
+  scaleZoom()
+})
+viewer.addEventListener('camera-change', scaleZoom)
 viewer.addEventListener('error', () => { $('model-status').textContent = 'The model could not be drawn.' })
 
 $('open').addEventListener('click', () => fileInput.click())
