@@ -25,6 +25,16 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Heinrich Bartzen",
+      "kind": "person",
+      "role": "architect of the church (1964)"
+    },
+    {
+      "name": "Otto Schnittger",
+      "kind": "person",
+      "role": "architect of the church (1964)"
     }
   ],
   "references": [
@@ -69,6 +79,11 @@
       "url": "https://commons.wikimedia.org/wiki/File:St._Peter,_Rantum_(Sylt).jpg",
       "author": "Till Niermann",
       "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kirche St. Petri, Denkmaldatenbank Schleswig-Holstein (object 20814)",
+      "url": "https://efi2.schleswig-holstein.de/dish/dish_pdf/dish_pdfgenerate.php?id=20814",
+      "author": "Landesamt für Denkmalpflege Schleswig-Holstein"
     }
   ]
 }

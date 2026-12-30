@@ -25,6 +25,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Friedrich Georg Arnold",
+      "kind": "person",
+      "role": "architect of the station (1927)"
     }
   ],
   "references": [
@@ -87,6 +92,11 @@
       "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind_Martin_Wolke_Westerland_01.jpg",
       "author": "Unukorno",
       "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Bahnhof Westerland, Denkmaldatenbank Schleswig-Holstein (object 3119)",
+      "url": "https://efi2.schleswig-holstein.de/dish/dish_pdf/dish_pdfgenerate.php?id=3119",
+      "author": "Landesamt für Denkmalpflege Schleswig-Holstein"
     }
   ]
 }
