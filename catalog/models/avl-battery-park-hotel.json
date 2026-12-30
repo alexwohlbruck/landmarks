@@ -1,0 +1,76 @@
+{
+  "id": "avl-battery-park-hotel",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "apartments",
+    "brick",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Battery Park Hotel Front View.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery_Park_Hotel_Front_View.jpg",
+      "author": "Urban Versis 32",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Battery Park Hotel, Asheville, NC (39778031893).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery_Park_Hotel,_Asheville,_NC_(39778031893).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Battery Park Hotel building, Asheville NC Feb 2019 - Ballroom up top.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery_Park_Hotel_building,_Asheville_NC_Feb_2019_-_Ballroom_up_top.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Battery Park Hotel Asheville 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery_Park_Hotel_Asheville_3.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Battery Park Hotel, Asheville, NC (46690371832).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery_Park_Hotel,_Asheville,_NC_(46690371832).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Battery Park Hotel, Asheville, NC (46690370472).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery_Park_Hotel,_Asheville,_NC_(46690370472).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Battery Park Hotel, Asheville, NC (39778032233).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery_Park_Hotel,_Asheville,_NC_(39778032233).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    }
+  ],
+  "file": "models/avl-battery-park-hotel.glb",
+  "detail": "models/avl-battery-park-hotel.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-battery-park-hotel.ts"
+}

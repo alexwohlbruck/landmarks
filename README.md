@@ -175,7 +175,7 @@ Most models here were built by [Claude Code](https://claude.com/claude-code).
 The repo ships two slash commands for it. Open Claude Code in the repo and
 run one.
 
-**Recommended models:** Astra, Claude Opus 5.5 or newer, or Claude Fable
+**Recommended models:** Astra, Claude Opus 5.6 or newer, or Claude Fable
 5.1 or newer. The hard part is judging renders against photos and getting
 proportions right, and other models tend to stop before the model matches.
 

@@ -128,7 +128,7 @@
  * level against the plazas.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish, PALETTE, windowVariant } from './palette'
+import { finish, PALETTE, windowVariant, FLOODLIGHT } from './palette'
 import { face, strip, rayHit, se } from './seoul-world-cup-stadium'
 import { beam, obox, rakeProfile } from './sao-paulo-morumbis'
 
@@ -176,7 +176,7 @@ function roofEdge(x: number, sy: number) {
 }
 
 export function build(L: Lod) {
-  const white = new Part(), stone = new Part(), glass = new Part(), seats = new Part(), dark = new Part(), band = new Part()
+  const white = new Part(), stone = new Part(), glass = new Part(), seats = new Part(), dark = new Part(), band = new Part(), lamp = new Part()
   const D = L.detail
 
   // --- Roof slab: top and underside sampled radially between the opening and the outer plan.
@@ -210,6 +210,10 @@ export function build(L: Lod) {
 
   // the lighting gantry hung under the opening's edge (c2, tam2: a ring of floodlights) in the detail model
   if (D) beam(white, [...bots[0], bots[0][0]].map((q) => [q[0], q[1], q[2] - 0.9] as V3), 0.9, 0.7, [0, 0, 1])
+  if (D) bots[0].forEach((a, k) => { // its lenses, toward the pitch
+    const b = bots[0][(k + 1) % bots[0].length], long = Math.abs(b[0] - a[0]) < Math.abs(b[1] - a[1])
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5) lamp.lens([a[0], a[1], a[2] - 0.9], [b[0], b[1], b[2] - 0.9], 0.46, long ? [-a[0], 0, 0] : [0, -a[1], 0], 0.51)
+  })
 
   // --- Trusses under the opening's edges: lower chords 5 m under the slab, posts between (lestenorte, jung3).
   const chord = (a: XY, b: XY, m: number, side: V3, drop: number) => {
@@ -382,6 +386,7 @@ export function build(L: Lod) {
     { part: seats, material: finish('arena-seat-grey', 0xa2a7ab) },
     { part: dark, material: windowVariant(2, 0x5a646c) },
     { part: band, material: { ...PALETTE.glass, color: 0xc4ced4 } },
+    { part: lamp, material: FLOODLIGHT },
   ]
   return parts
 }

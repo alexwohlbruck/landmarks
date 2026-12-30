@@ -1,0 +1,17 @@
+{
+  "id": "wsnc-sawtooth-center",
+  "name": "Sawtooth Center",
+  "model": "wsnc-sawtooth-center",
+  "place": "winston-salem-area",
+  "lng": -80.24804,
+  "lat": 36.0963412,
+  "bearing": 352.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/221848511",
+    "way/601147675",
+    "way/601147676"
+  ],
+  "wikidata": "Q21016176"
+}

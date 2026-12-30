@@ -1,0 +1,15 @@
+{
+  "id": "dur-nasher-museum",
+  "name": "Nasher Museum of Art",
+  "model": "dur-nasher-museum",
+  "place": "durham-area",
+  "lng": -78.929047,
+  "lat": 35.9990796,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q6966836",
+  "replaces": [
+    "way/30424777"
+  ]
+}

@@ -19,10 +19,129 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "John Hench",
+      "kind": "person",
+      "role": "designer of Space Mountain",
+      "url": "https://en.wikipedia.org/wiki/John_Hench"
+    },
+    {
+      "name": "WED Enterprises",
+      "kind": "organization",
+      "role": "designer of the roller coaster and the building",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Arrow Development",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Arrow_Development"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/wdw-space-mountain.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018, flown 7 February 2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Space Mountain (Magic Kingdom), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Space_Mountain_(Magic_Kingdom)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "John Hench, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Hench",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "PeopleMover (Magic Kingdom), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/PeopleMover_(Magic_Kingdom)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Space Mountain, Roller Coaster DataBase",
+      "url": "https://rcdb.com/267.htm"
+    },
+    {
+      "title": "Space Mountain (23062420779).jpg (2015)",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain_(23062420779).jpg",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Space Mountain (23330953531).jpg (2015)",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain_(23330953531).jpg",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Space Mountain (29201860635).jpg (2016)",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain_(29201860635).jpg",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Magic Kingdom Space Mountain.jpg (2005)",
+      "url": "https://commons.wikimedia.org/wiki/File:Magic_Kingdom_Space_Mountain.jpg",
+      "author": "Benjamin D. Esham",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Space Mountain, from Mono Rail, Magic Kingdom - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain,_from_Mono_Rail,_Magic_Kingdom_-_panoramio.jpg",
+      "author": "Raman Patel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Space Mountain & Walt Disney World Railroad - Magic Kingdom.png (2018)",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain_%26_Walt_Disney_World_Railroad_-_Magic_Kingdom.png",
+      "author": "Evan Wohrman",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Magic Kingdom, the name sign (2012-11-11)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/8209375351/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Space Mountain Marquee (2015-05-22)",
+      "url": "https://www.flickr.com/photos/aloha75/18086360064/",
+      "author": "Steven Miller",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Space Mountain Spires (2021-08-31)",
+      "url": "https://www.flickr.com/photos/aloha75/51460032967/",
+      "author": "Steven Miller",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Space Mountain January 2012 Magic Kingdom Nighttime.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain_January_2012_Magic_Kingdom_Nighttime.JPG",
+      "author": "Mttbme",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
 }

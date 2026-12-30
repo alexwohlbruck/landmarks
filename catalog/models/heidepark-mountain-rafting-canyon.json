@@ -1,0 +1,98 @@
+{
+  "id": "heidepark-mountain-rafting-canyon",
+  "file": "models/heidepark-mountain-rafting-canyon.glb",
+  "detail": "models/heidepark-mountain-rafting-canyon.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/heidepark-mountain-rafting-canyon.ts",
+  "collection": "landmarks",
+  "type": "ride",
+  "tags": [
+    "theme-park",
+    "river-rapids",
+    "water-ride"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (40)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(40).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (41)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(41).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (42)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(42).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (57)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(57).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (58)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_%2C_Soltau._-_panoramio_(58).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Rapid River, Heide-Park, Soltau",
+      "url": "https://commons.wikimedia.org/wiki/File:Rapid_River%2C_Heide-Park%2C_Soltau.jpg",
+      "author": "Pieter Kuiper",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Rapid River, Heide-Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Rapid_River%2C_Heide-Park.jpg",
+      "author": "Pieter Kuiper",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Mountain Rafting Heide-Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Mountain_Rafting_Heide-Park.jpg",
+      "author": "Mxdot97",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "DOP20 orthophoto, 2026-05-02",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "DOP20 orthophoto, 2024-09-06",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2024)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

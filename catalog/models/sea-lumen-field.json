@@ -19,8 +19,102 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/sea-lumen-field.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Lumen Field roof with FIFA World Cup modifications - Columbia Center view",
+      "url": "https://commons.wikimedia.org/wiki/File:Lumen_Field_roof_with_FIFA_World_Cup_modifications_-_Columbia_Center_view.jpg",
+      "author": "SounderBruce",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lumen Field north side at dusk",
+      "url": "https://commons.wikimedia.org/wiki/File:Lumen_Field_north_side_at_dusk.jpg",
+      "author": "SounderBruce",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lumen Field exterior, July 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Lumen_Field_exterior,_July_2023.jpg",
+      "author": "PCN02WPS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lumen Field, Sounders vs. FC Dallas, July 15 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Lumen_Field,_Sounders_vs._FC_Dallas,_July_15_2023.jpg",
+      "author": "PCN02WPS",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Port of Seattle 2 Stadiums",
+      "url": "https://commons.wikimedia.org/wiki/File:Port_of_Seattle_2_Stadiums.jpg",
+      "author": "Sea Cow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Seattle Stadium FIFA World Cup 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Stadium_FIFA_World_Cup_2026.png",
+      "author": "PK-WIKI",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "CenturyLink Field panorama from Section 324 (21182723826)",
+      "url": "https://commons.wikimedia.org/wiki/File:CenturyLink_Field_panorama_from_Section_324_(21182723826).jpg",
+      "author": "SounderBruce",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "CenturyLink Field from the east - from Jose Rizal Bridge in 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:CenturyLink_Field_from_the_east_-_from_Jose_Rizal_Bridge_in_2014.jpg",
+      "author": "Steve Morgan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aerial CenturyLink Field November 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_CenturyLink_Field_November_2011.jpg",
+      "author": "Jelson25",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Qwest Field, Seattle, Washington, United States",
+      "url": "https://commons.wikimedia.org/wiki/File:Qwest_Field,_Seattle,_Washington,_United_States.jpg",
+      "author": "Jelson25",
+      "license": "CC0"
+    },
+    {
+      "title": "Qwest and Safeco",
+      "url": "https://commons.wikimedia.org/wiki/File:Qwest_and_Safeco.jpg",
+      "author": "Michael Myers",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Opened Upper",
+      "url": "https://commons.wikimedia.org/wiki/File:Opened_Upper.JPG",
+      "author": "WinDev",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar WA_KingCo_1_2021",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ]
 }

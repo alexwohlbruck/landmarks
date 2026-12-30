@@ -1,0 +1,104 @@
+{
+  "id": "dur-lucky-strike-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "historic",
+    "sign",
+    "industrial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The white steel water tower of the American Tobacco Company, about 1930, with the Lucky Strike roundel painted on two sides of its 100,000-gallon tank.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "National Register nomination, American Tobacco Company Manufacturing Plant (DH1872)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1872.pdf"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (2010 to latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Lucky Strike Tower, Durham (April 2023) 17.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lucky_Strike_Tower,_Durham_(April_2023)_17.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SKYL023 Lucky Strike ATC Skyline DiscoverDurham.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL023_Lucky_Strike_ATC_Skyline_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Water Tower, American Tobacco Campus, Durham, NC (49161408496).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Water_Tower,_American_Tobacco_Campus,_Durham,_NC_(49161408496).jpg",
+      "author": "Warren LeMay from Covington, KY, United States",
+      "license": "CC0"
+    },
+    {
+      "title": "Lucky strike towers american tobacco campus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lucky_strike_towers_american_tobacco_campus.jpg",
+      "author": "Joe Loong",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "SKYL066 Overcast American Tobacco Campus DiscoverDurham.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL066_Overcast_American_Tobacco_Campus_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Lucky Strike Water Tower",
+      "url": "https://www.flickr.com/photos/yeungb/9593621535",
+      "author": "yeungb",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Lucky Strike Tower (September 2022).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lucky_Strike_Tower_(September_2022).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lucky Strikes Tower, Durham NC",
+      "url": "https://www.flickr.com/photos/gsciv/3886016232",
+      "author": "George Chase",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Lucky Strike tower",
+      "url": "https://www.flickr.com/photos/moonlightbulb/6984212406",
+      "author": "moonlightbulb",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Lucky Strike Water Tower at Christmastime.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lucky_Strike_Water_Tower_at_Christmastime.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/dur-lucky-strike-tower.glb",
+  "source": "generators/dur-lucky-strike-tower.ts",
+  "detail": "models/dur-lucky-strike-tower.detail.glb",
+  "detailZoom": 16
+}

@@ -1,0 +1,20 @@
+{
+  "landmark": "nyc-glen-span-arch",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 11.55,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [648888148],
+      "spread": 0.04,
+      "line": [
+        [-73.9591455, 40.7947868, 18.64],
+        [-73.9592051, 40.7946474, 18.68],
+        [-73.9592349, 40.7945777, 18.67]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

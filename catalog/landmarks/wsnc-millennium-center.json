@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-millennium-center",
+  "name": "Millennium Center",
+  "model": "wsnc-millennium-center",
+  "place": "winston-salem-area",
+  "lng": -80.2456411,
+  "lat": 36.1001901,
+  "bearing": 353.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/5694334"
+  ]
+}

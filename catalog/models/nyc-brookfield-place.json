@@ -1,6 +1,8 @@
 {
   "id": "nyc-brookfield-place",
   "file": "models/nyc-brookfield-place.glb",
+  "detail": "models/nyc-brookfield-place.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Colin",
   "source": "generators/nyc-brookfield-place.ts",
@@ -18,6 +20,24 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "César Pelli",
+      "kind": "person",
+      "role": "architect of the towers and the Winter Garden (1985–88)",
+      "url": "https://en.wikipedia.org/wiki/C%C3%A9sar_Pelli"
+    },
+    {
+      "name": "Pelli Clarke & Partners",
+      "kind": "organization",
+      "role": "architect of the West Street pavilion (2013)",
+      "url": "https://pcparch.com/work/brookfield-place"
     }
   ],
   "tags": [
@@ -26,5 +46,83 @@
     "atrium",
     "postmodern"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "2026-05-03 Hudson River - 220.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-05-03_Hudson_River_-_220.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brookfield Place August 2024 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brookfield_Place_August_2024_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Brookfield Place August 2024 003.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brookfield_Place_August_2024_003.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Brookfield Place (29443428321).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brookfield_Place_(29443428321).jpg",
+      "author": "Paul Sableman",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Brookfield Place New York August 2017 002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brookfield_Place_New_York_August_2017_002.jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Winter garden 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Winter_garden_2018.jpg",
+      "author": "Mewwiii",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "World Financial Center Evening.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:World_Financial_Center_Evening.jpg",
+      "author": "WiNG",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "View of Manhattan from Liberty Island ferry, NYC, 20231003 1627 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Manhattan_from_Liberty_Island_ferry,_NYC,_20231003_1627_2026.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "World Trade Center photomontage, aerial view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:World_Trade_Center_photomontage,_aerial_view.jpg",
+      "author": "CrossingLights",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Winter Garden Atrium January 2017 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Winter_Garden_Atrium_January_2017_02.jpg",
+      "author": "Arild Vågen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NYS orthophotos 2022, New York City",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+      "author": "NYS ITS Geospatial Services",
+      "license": "Public (New York State)"
+    },
+    {
+      "title": "NYS orthophotos 2024, New York City",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "author": "NYS ITS Geospatial Services",
+      "license": "Public (New York State)"
+    },
+    {
+      "title": "Brookfield Place (New York City), Wikipedia (architect, heights)",
+      "url": "https://en.wikipedia.org/wiki/Brookfield_Place_(New_York_City)"
+    }
+  ]
 }

@@ -1,0 +1,20 @@
+{
+  "id": "heidepark-desert-race",
+  "name": "Desert Race",
+  "model": "heidepark-desert-race",
+  "place": "heide-park",
+  "lng": 9.8813409,
+  "lat": 53.021792,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q833115",
+  "replaces": [
+    "way/129220893",
+    "way/225700717",
+    "way/249669832",
+    "way/279248579",
+    "way/225700716",
+    "way/129220896"
+  ]
+}

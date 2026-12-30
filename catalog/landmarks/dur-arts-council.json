@@ -1,0 +1,14 @@
+{
+  "id": "dur-arts-council",
+  "name": "Durham Arts Council",
+  "model": "dur-arts-council",
+  "place": "durham-area",
+  "lng": -78.9034547,
+  "lat": 35.9978075,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/30980030"
+  ]
+}

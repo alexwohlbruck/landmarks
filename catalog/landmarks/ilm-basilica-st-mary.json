@@ -1,0 +1,14 @@
+{
+  "id": "ilm-basilica-st-mary",
+  "name": "Basilica Shrine of St. Mary",
+  "model": "ilm-basilica-st-mary",
+  "place": "wilmington-area",
+  "lng": -77.9434105,
+  "lat": 34.2322154,
+  "bearing": 355.35,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/974389511"
+  ]
+}

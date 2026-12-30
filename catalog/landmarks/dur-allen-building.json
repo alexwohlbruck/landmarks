@@ -1,0 +1,14 @@
+{
+  "id": "dur-allen-building",
+  "name": "Allen Building",
+  "model": "dur-allen-building",
+  "place": "durham-area",
+  "lng": -78.9374782,
+  "lat": 36.001167,
+  "bearing": 29.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/44108884"
+  ]
+}

@@ -16,10 +16,20 @@
  *   row of tall segmental-arched windows between brick piers, and two
  *   storeys on the east where the ground falls away; 1920s–1950s additions
  *   wrap it in flat-roofed brick, with the c.1955 dust-collector room and its
- *   brick tower on the east side. The bridge carries a taller block
- *   clad in pale metal and, on its courtyard face, the courtyard stage under
- *   a dark canopy.
+ *   brick tower on the east side. The bridge is brick to the courtyard, with
+ *   silver metal boxes rising behind, and carries the courtyard stage: a brick
+ *   platform under a red-edged canopy that rises to its front.
  * - The amphitheatre north of the mill is `music-factory-amphitheatre.ts`.
+ *
+ * Lettering: STYLE.md letters famous signs only; the owner asked for the
+ * buildings' own signs here, so WORLD, the nightclub's sign facing the
+ * amphitheatre, is drawn (still trading there in December 2026). It was dark in
+ * BNL_Charlotte_2018.jpg, taken by night from the seats, so it does not glow.
+ * Not drawn, for want of an open photo of them today: what replaced the "N.C.
+ * Music Factory" script over the stage at the 2016 renaming, the painted
+ * avidxchange music factory wall sign, and the MUSIC FACTORY pole sign on the
+ * boulevard (which is not part of the building). The complex's own logo is on
+ * the metal tower in `fillmore-charlotte`.
  *
  * Evidence:
  *  - Lidar (USGS 3DEP NC Phase 4 Mecklenburg 2016, 1 m DSM and ground
@@ -27,12 +37,24 @@
  *    gable (eaves 221.5 m, ridge 222.3 m NAVD88), the 1920s south block and
  *    the east wing at ~222.9 m, the south projection at ~219.6 m, the east
  *    annex at ~218.6 m and the east wing's lower north strip at ~218.2 m; the
- *    dust tower at 227.4 m with its top at ~230.8 m; the bridge's metal-clad
- *    block at ~228 m, its west part at ~225 m and the box on it at ~230 m; the
- *    courtyard stage canopy at ~224.8 m. Ground: courtyard ~217 m, the
+ *    dust tower at 227.4 m with its top at ~230.8 m; the bridge's brick at
+ *    ~225.4 m, its metal boxes at ~227.8 and ~226.8 m, the plant on it at
+ *    ~229.4 m, its north link ~221 m; the stage canopy rising from ~223 m at the
+ *    wall to ~225 m at its front. Ground: courtyard ~217 m, the
  *    boulevard side 216–217 m, the north end and east side ~214 m.
  *  - NAIP (USGS, public domain): the plan, dark membrane roofs on the 1904
  *    and south blocks, a white roof on the east wing, rows of rooftop plant.
+ *  - WORLD: CMCU_Amphitheatre_stage.jpg (HangingCurve, CC BY-SA 4.0, 2018),
+ *    https://commons.wikimedia.org/wiki/File:CMCU_Amphitheatre_stage.jpg. A
+ *    camera fitted to it puts the board at 5.8 x 1.5 m, 220.65-222.15 m, on a
+ *    blank wall.
+ *  - Stage, bridge and eaves: "NC Music Factory" (Justin Ruckman, CC BY 2.0,
+ *    2008), https://www.flickr.com/photos/52816253@N00/2823557455 and
+ *    /2823554597; "CLTblog.com tour of NC Music Factory" (James Willamor,
+ *    CC BY-SA 2.0), https://www.flickr.com/photos/81464596@N00/3619691103.
+ *    The canopy still stood in the NC OneMap orthophoto (latest; NC OneMap
+ *    terms: free and unrestricted use).
+ *  - Look-only: Charlotte Agenda, March 2016 (the renaming's wall and pole signs).
  *  - Photos (Wikimedia Commons): Southern_Asbestos_Company_Mills.jpg (James
  *    Willamor, CC BY-SA 3.0, 2007 aerial from the north-east);
  *    Greenville,_Charlotte,_NC,_USA_-_panoramio.jpg (James Willamor, CC BY-SA
@@ -62,8 +84,10 @@
  * a site frame round lng −80.8450, lat 35.2390 at absolute elevation, then
  * moved so each model's origin is its outline's centroid on its lowest ground.
  */
-import { Part, writeGlb, type V3 } from './mesh'
+import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { PALETTE, finish, type Swatch } from './palette'
+import { Pen, strokes, type Pt } from './lettering'
+import { oval, shape, type Face } from './venue-kit'
 
 // ---------------------------------------------------------------------------
 // Site frame and ground.
@@ -504,8 +528,8 @@ export function place(part: Part, anchor: XY, base: number): Part {
   out.nrm = part.nrm.slice(); out.uv = part.uv.slice()
   return out
 }
-export type Built = { id: string; name: string; anchor: XY; base: number; height: number; parts: { part: Part; material: Swatch }[] }
-export async function write(b: Built, budget = 5000) {
+export type Built = { id: string; name: string; anchor: XY; base: number; height: number; parts: { part: Part; material: Swatch & Pick<MaterialSpec, 'floodlight'> }[] }
+export async function write(b: Built, budget = 5000, detail = false) {
   const parts = b.parts.filter((p) => p.part.triangles > 0).map(({ part, material }) => ({ part: place(part, b.anchor, b.base), material }))
   const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
   if (triangles > budget) throw new Error(`${b.id}: triangle budget exceeded: ${triangles}`)
@@ -514,18 +538,20 @@ export async function write(b: Built, budget = 5000) {
     bearing: 0, elevation: 0, height: b.height,
   })
   if (glb.length > 256000) throw new Error(`${b.id}: file budget exceeded: ${glb.length}`)
-  const out = new URL(`../models/${b.id}.glb`, import.meta.url).pathname
+  const out = new URL(`../models/${b.id}${detail ? '.detail' : ''}.glb`, import.meta.url).pathname
   await Bun.write(out, glb)
   const [lng, lat] = toLngLat(b.anchor)
-  console.log(`${out}: ${triangles} triangles, ${glb.length} bytes; anchor ${lng}, ${lat}; base ${b.base.toFixed(1)} m`)
+  console.log(`${out}: ${triangles} triangles, ${glb.length} bytes; ${parts.map((p) => `${p.material.name} ${p.part.triangles}`).join(', ')}; anchor ${lng}, ${lat}; base ${b.base.toFixed(1)} m`)
 }
 
 // The palette shared by the mill models: red brick near the palette's
-// lightness but red rather than salmon (it is the complex's identity), roof
-// grey for the dark membrane roofs, slate windows, pale trim for copings and
-// sills, and the silver of the metal towers, cladding and white roofs.
+// lightness but red rather than salmon (it is the complex's identity), a
+// middling grey for the dark membrane roofs, copings, eaves and canopies, slate
+// windows, and a near-white silver for the metal towers, cladding, white roofs
+// and white sign letters.
 export const BRICK = finish('mill-brick', 0xb96d58)
-export const SILVER = finish('mill-silver', 0xd3d6d9)
+export const GREY = finish('mill-grey', 0x838b92)
+export const SILVER = finish('mill-silver', 0xe4e6e8)
 
 // ---------------------------------------------------------------------------
 // OSM outlines (site frame, metres).
@@ -540,29 +566,47 @@ export const MILL1: XY[] = OUTLINE.slice(0, 28).concat([[-21.1, 51.9]] as XY[])
 export const BRIDGE: XY[] = [[-46.3, 34.7], [-41.0, 32.3], [-30.6, 27.6], [-30.0, 27.3], [-21.8, 39.0], [-21.1, 51.9], [-33.9, 57.2]]
 /** Mill #2: the rest of the outline. */
 export const MILL2: XY[] = OUTLINE.slice(31, 62)
-/** way/1202433658: the courtyard stage canopy. */
-const STAGE_CANOPY: XY[] = [[-41.0, 32.3], [-42.2, 29.7], [-43.4, 27.0], [-32.9, 22.0], [-30.6, 27.6]]
 /** The east wing's lower north strip (lidar and NAIP; not in OSM). */
 const EAST_STRIP: XY[] = [[14.0, 38.4], [54.0, 40.35], [53.6, 45.5], [14.6, 45.5]]
 
 // ---------------------------------------------------------------------------
 // Mill #1 and the bridge.
 
-export function buildMill(): Built {
-  const wall = new Part(), roof = new Part(), win = new Part(), silver = new Part(), stage = new Part(), trim = new Part()
-  const m: Mats = { wall, roof, eave: trim, win }
+/**
+ * WORLD, the nightclub's sign, traced from CMCU_Amphitheatre_stage.jpg
+ * rectified on its board: u 0 to 4 along it, v 0 to 1 up. The O is a globe.
+ */
+function world(n: number): { wide: Pt[][]; bar: Pt[][] } {
+  const w = new Pen(), b = new Pen()
+  w.moveTo([0.2, 0.9]).lineTo([0.44, 0.17]).lineTo([0.78, 0.9])
+  w.moveTo([0.62, 0.45]).lineTo([0.77, 0.17]).lineTo([1.1, 0.9])
+  b.moveTo([0.13, 0.84]).lineTo([0.58, 0.84])
+  // R, its stem cut by a slanting notch.
+  w.moveTo([2.05, 0.15]).lineTo([2.05, 0.53]).lineTo([2.36, 0.53]).cubicTo([2.54, 0.55], [2.54, 0.84], [2.36, 0.84], 2 * n).lineTo([1.98, 0.84])
+  w.moveTo([2.02, 0.84]).lineTo([2.2, 0.56])
+  w.moveTo([2.26, 0.5]).lineTo([2.5, 0.17])
+  // L, its foot running on round the D.
+  w.moveTo([2.72, 0.92]).lineTo([2.72, 0.21])
+  w.moveTo([2.5, 0.21]).lineTo([3.45, 0.21]).cubicTo([3.94, 0.22], [3.94, 0.84], [3.45, 0.84], 3 * n).lineTo([3.15, 0.84])
+  w.moveTo([3.25, 0.84]).lineTo([3.25, 0.48])
+  return { wide: w.paths, bar: b.paths }
+}
+
+export function buildMill(detail = false): Built {
+  const wall = new Part(), roof = new Part(), win = new Part(), silver = new Part(), stage = new Part(), red = new Part()
+  const m: Mats = { wall, roof, eave: roof, win } // dark metal copings and eaves (photos)
   const ax = axes(-2.5)               // Mill #1 runs a little west of north
   const P = MILL1
   const zones: Zone[] = []
-  // The 1904 mill along the courtyard: a very low gable (lidar), parapets,
-  // tall segmental-arched windows between brick piers on the courtyard, and
-  // a second row under them on the east where the ground falls away.
+  // The 1904 mill along the courtyard: a very low gable (lidar), deep
+  // eaves and plain brick between tall segmental-arched windows (2007 photo),
+  // and a second row under them on the east where the ground falls away.
   // Thirteen bays on the courtyard side (survey).
   const GX0 = -24, GX1 = 1.0, tc = -8, ridge = 222.3, k = (222.3 - 221.5) / 12
-  const mill1904 = { rows: [[218.2, 220.9], [214.6, 216.9]] as [number, number][], pitch: 4.1, winW: 2.2, piers: true }
-  zones.push({ poly: ax.band(P, -10.5, 70, GX0, tc), z: gableZ(ax, tc, ridge, k), ...mill1904 })
+  const mill1904 = { rows: [[218.0, 220.45], [214.6, 216.9]] as [number, number][], pitch: 4.1, winW: 1.7 }
+  zones.push({ poly: ax.band(P, -10.5, 70, GX0, tc), z: gableZ(ax, tc, ridge, k), eave: true, ...mill1904 })
   // Its east face: two rows of square-headed windows, no piers (2007 aerial).
-  zones.push({ poly: ax.band(P, -10.5, 70, tc, GX1), z: gableZ(ax, tc, ridge, k), rows: mill1904.rows, pitch: 3.6, winW: 1.8, square: true })
+  zones.push({ poly: ax.band(P, -10.5, 70, tc, GX1), z: gableZ(ax, tc, ridge, k), eave: true, rows: mill1904.rows, pitch: 3.6, winW: 1.8, square: true })
   // The 1920s block on the boulevard: flat, parapeted, arched openings
   // between piers; the south projection in front of it one storey lower.
   zones.push({
@@ -574,12 +618,18 @@ export function buildMill(): Built {
   // The east annex and the east wing: two storeys, flat, steel windows.
   zones.push({ poly: ax.band(P, -10.5, 12.6, 37.3, 60), z: flatZ(218.6), rows: [[215.2, 217.4]], pitch: 4.0, square: true })
   // The east wing: brick pilasters, few openings (2007 aerial), a white roof.
-  zones.push({ poly: ax.band(P, 12.6, 60, 14, 60), z: flatZ(222.9), rows: [[218.6, 221.2]], pitch: 5.0, winW: 1.6, square: true, piers: true, roof: silver, infill: (o, row, i) => i % 2 === 1 })
+  zones.push({ poly: ax.band(P, 12.6, 60, 14, 60), z: flatZ(222.9), rows: [[218.6, 221.2]], pitch: 5.0, winW: 1.6, square: true, piers: true, roof: silver, infill: (o, row, i) => o[1] > 0.5 || i % 2 === 1 }) // blank to the north, behind WORLD
   zones.push({ poly: EAST_STRIP, z: flatZ(218.2), rows: [[214.8, 217.0]], pitch: 4.4, square: true })
-  // The bridge: its west part brick, its east part a taller block clad in
-  // pale metal (the courtyard panorama), one row of windows.
-  zones.push({ poly: ax.band(BRIDGE, -1e4, 1e4, -1e4, -35), z: flatZ(225.2), rows: [[218.6, 221.2]], pitch: 4.2, square: true })
-  zones.push({ poly: ax.band(BRIDGE, -1e4, 1e4, -35, 1e4), z: flatZ(228.0), wall: silver })
+  // The bridge (lidar, 2008 photos): brick to 225.3 m all along the courtyard
+  // and down its west side, two silver metal boxes rising behind that, and a
+  // low link at its north end.
+  const bx = axes(25.5), SPLIT = -46.3
+  zones.push({ poly: bx.band(BRIDGE, -1e4, 14), z: flatZ(225.5) })
+  zones.push({ poly: bx.band(BRIDGE, 14, 25, -1e4, SPLIT), z: flatZ(225.5) })
+  zones.push({ poly: bx.band(BRIDGE, 14, 25, SPLIT), z: flatZ(227.9), wall: silver, roof: silver })
+  zones.push({ poly: bx.band(BRIDGE, 25, 35, -1e4, -44), z: flatZ(226.8), wall: silver, roof: silver })
+  zones.push({ poly: bx.band(BRIDGE, 25, 35, -44), z: flatZ(221.6) })
+  zones.push({ poly: bx.band(BRIDGE, 35, 1e4), z: flatZ(221.6) })
   build(zones, m, [MILL2_EAST])
   // Rooftop plant (NAIP): on the 1904 mill, the 1920s block and in a row
   // down the middle of the east wing.
@@ -592,7 +642,7 @@ export function buildMill(): Built {
   {
     const ring = clean([[0.2, 12.6], [8.6, 12.6], [8.6, 22.6], [0.2, 22.6]])
     softBox(wall, ring, 221.5, 227.1, 0.3, roof)
-    softBox(trim, clean([[0.05, 12.45], [8.75, 12.45], [8.75, 22.75], [0.05, 22.75]]), 226.9, 227.4, 0.15, roof)
+    softBox(roof, clean([[0.05, 12.45], [8.75, 12.45], [8.75, 22.75], [0.05, 22.75]]), 226.9, 227.4, 0.15)
     softBox(silver, clean([[2.1, 15.0], [6.5, 15.0], [6.5, 20.6], [2.1, 20.6]]), 227.2, 230.8, 0.3, roof)
   }
   // The long metal canopy down the 1904 mill's east face (2007 aerial; lidar
@@ -609,27 +659,81 @@ export function buildMill(): Built {
   }
   // The box on the bridge's west part (the white box over the courtyard
   // stage in the panorama).
-  softBox(silver, clean([[-42.6, 35.2], [-38.0, 35.2], [-38.0, 41.0], [-42.6, 41.0]]), 224.4, 230.0, 0.3, roof)
+  softBox(silver, clean([[-42.6, 35.2], [-38.0, 35.2], [-38.0, 41.0], [-42.6, 41.0]]), 224.4, 229.4, 0.3, roof)
 
-  // The courtyard stage on the bridge's south face: a dark stage box under a
-  // flat canopy with a deep dark fascia, its signboard (lidar top 224.8 m).
+  // The courtyard stage on the bridge's south face (2008 photos; lidar): a
+  // brick platform against the brick wall, under a flat canopy that rises to
+  // its front, red-edged, on a beam between two tall round posts. The wall
+  // carried "N.C. Music Factory" in script until the 2016 renaming, and no
+  // open photo shows it since, so it is left bare.
   {
-    const canopy = clean(STAGE_CANOPY), cx = axes(25.5), g = 217.0, TOPZ = 224.8, FAS = 1.2
-    solid(stage, cx.band(canopy, 8.6), g - 1, TOPZ - FAS, roof)
-    for (let i = 1; i < canopy.length - 1; i++) {
-      tri(roof, [canopy[0][0], canopy[0][1], TOPZ], [canopy[i][0], canopy[i][1], TOPZ], [canopy[i + 1][0], canopy[i + 1][1], TOPZ], [0, 0, 1])
-      tri(stage, [canopy[0][0], canopy[0][1], TOPZ - FAS], [canopy[i + 1][0], canopy[i + 1][1], TOPZ - FAS], [canopy[i][0], canopy[i][1], TOPZ - FAS], [0, 0, -1])
+    const S0 = 3.2, S1 = 11.5, T0 = -49.7, T1 = -38.5, TOP = (s: number) => 225.0 - 0.25 * (s - S0), TH = 0.3, DECK = 218.6, SB = 6
+    const q = (s: number, t: number, z: number): V3 => [...bx.at(s, t), z]
+    const U: V3 = [bx.u[0], bx.u[1], 0], R: V3 = [bx.r[0], bx.r[1], 0], neg = (v: V3): V3 => [-v[0], -v[1], 0]
+    quad(roof, q(S0, T0, TOP(S0)), q(S0, T1, TOP(S0)), q(S1, T1, TOP(S1)), q(S1, T0, TOP(S1)), [0, 0, 1])
+    quad(stage, q(S0, T0, TOP(S0) - TH), q(S0, T1, TOP(S0) - TH), q(S1, T1, TOP(S1) - TH), q(S1, T0, TOP(S1) - TH), [0, 0, -1])
+    quad(red, q(S0, T0, TOP(S0) - TH), q(S0, T1, TOP(S0) - TH), q(S0, T1, TOP(S0)), q(S0, T0, TOP(S0)), neg(U))
+    for (const [t, o] of [[T0, neg(R)], [T1, R]] as [number, V3][])
+      quad(red, q(S0, t, TOP(S0) - TH), q(S1, t, TOP(S1) - TH), q(S1, t, TOP(S1)), q(S0, t, TOP(S0)), o)
+    const rect = (s0: number, s1: number, t0: number, t1: number) => clean([bx.at(s0, t0), bx.at(s1, t0), bx.at(s1, t1), bx.at(s0, t1)])
+    const under = (s: number) => TOP(s) - TH
+    // The beam and its posts, which run on above the canopy.
+    const bz = under(SB)
+    quad(stage, q(SB - 0.15, T0, bz - 0.55), q(SB - 0.15, T1, bz - 0.55), q(SB - 0.15, T1, bz + 0.05), q(SB - 0.15, T0, bz + 0.05), neg(U))
+    quad(stage, q(SB + 0.15, T0, bz - 0.55), q(SB + 0.15, T1, bz - 0.55), q(SB + 0.15, T1, bz), q(SB + 0.15, T0, bz), U)
+    quad(stage, q(SB - 0.15, T0, bz - 0.55), q(SB - 0.15, T1, bz - 0.55), q(SB + 0.15, T1, bz - 0.55), q(SB + 0.15, T0, bz - 0.55), [0, 0, -1])
+    const N = detail ? 10 : 6
+    const ring = (s: number, t: number, r: number): XY[] => Array.from({ length: N }, (_, i) => { const a = 2 * Math.PI * i / N, c = bx.at(s, t); return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)] })
+    for (const t of [T0 - 0.25, T1 + 0.25]) {
+      solid(roof, ring(SB, t, 0.2), 215.5, 226.2)
+      const lamp = ring(SB, t, 0.5)
+      solid(silver, lamp, 220.9, 221.7)
+      if (detail) for (let i = 1; i < N - 1; i++) tri(silver, [...lamp[0], 220.9], [...lamp[i], 220.9], [...lamp[i + 1], 220.9], [0, 0, -1])
     }
-    for (let i = 0; i < canopy.length; i++) {
-      const A = canopy[i], B = canopy[(i + 1) % canopy.length]
-      quad(stage, [A[0], A[1], TOPZ - FAS], [B[0], B[1], TOPZ - FAS], [B[0], B[1], TOPZ], [A[0], A[1], TOPZ], [B[1] - A[1], A[0] - B[0], 0])
+    solid(wall, rect(SB - 1, S1 + 0.1, T0, T1), 215.5, DECK, roof)
+    if (detail) {
+      // Rafters under the canopy, and the platform's railing.
+      for (let i = 1; i < 7; i++) {
+        const t = T0 + (T1 - T0) * i / 7, d = 0.25
+        for (const [k, o] of [[-0.07, neg(R)], [0.07, R]] as [number, V3][])
+          quad(stage, q(S0 + 0.1, t + k, under(S0 + 0.1) - d), q(S1, t + k, under(S1) - d), q(S1, t + k, under(S1)), q(S0 + 0.1, t + k, under(S0 + 0.1)), o)
+        quad(stage, q(S0 + 0.1, t - 0.07, under(S0 + 0.1) - d), q(S0 + 0.1, t + 0.07, under(S0 + 0.1) - d), q(S1, t + 0.07, under(S1) - d), q(S1, t - 0.07, under(S1) - d), [0, 0, -1])
+      }
+      const F = SB - 0.9
+      for (const z of [DECK + 0.15, DECK + 1.1]) solid(stage, rect(F, F + 0.07, T0 + 0.1, T1 - 0.1), z - 0.07, z)
+      for (let i = 0; i <= 7; i++) { const t = T0 + 0.15 + (T1 - T0 - 0.3) * i / 7; solid(stage, rect(F, F + 0.07, t - 0.04, t + 0.04), DECK, DECK + 1.1) }
     }
-    // The stage deck, a step up from the courtyard, and two slim front posts.
-    solid(trim, cx.band(canopy, 5.75, 8.6), g - 1, g + 1.1, stage)
-    for (const p of [cx.at(6.1, cx.t(canopy[2]) + 0.7), cx.at(6.1, cx.t(canopy[3]) - 0.7)]) {
-      const r = 0.2, ring: XY[] = [[p[0] - r, p[1] - r], [p[0] + r, p[1] - r], [p[0] + r, p[1] + r], [p[0] - r, p[1] + r]]
-      solid(stage, ring, g - 1, TOPZ - FAS)
-    }
+  }
+  // The tall louvre in the brick beside the stage, on the canted east wall.
+  {
+    const A = BRIDGE[3], B = BRIDGE[4], L = Math.hypot(B[0] - A[0], B[1] - A[1]), u: XY = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], o: XY = [u[1], -u[0]]
+    const q = (s: number, z: number, d: number): V3 => [A[0] + u[0] * s + o[0] * d, A[1] + u[1] * s + o[1] * d, z], N: V3 = [o[0], o[1], 0], E = 5, Z = 225.5
+    // The brick runs 5 m along, skinning the foot of the metal box behind it.
+    quad(wall, q(0, 213, 0.15), q(E, 213, 0.15), q(E, Z, 0.15), q(0, Z, 0.15), N)
+    quad(wall, q(E, 213, 0), q(E, 213, 0.15), q(E, Z, 0.15), q(E, Z, 0), [u[0], u[1], 0])
+    quad(wall, q(0, 213, 0), q(0, 213, 0.15), q(0, Z, 0.15), q(0, Z, 0), [-u[0], -u[1], 0])
+    quad(roof, q(0, Z, 0), q(E, Z, 0), q(E, Z, 0.15), q(0, Z, 0.15), [0, 0, 1])
+    quad(stage, q(0.9, 219.0, 0.2), q(2.8, 219.0, 0.2), q(2.8, 224.4, 0.2), q(0.9, 224.4, 0.2), N)
+  }
+
+  // WORLD, on its brick-coloured board high on the east wing's north wall,
+  // facing the amphitheatre: 5.8 by 1.5 m at 220.65 m, by a camera fitted to
+  // the 2018 photo (its points within 4 px).
+  {
+    const A: XY = [14.0, 38.4], B: XY = [55.1, 40.4], L = Math.hypot(B[0] - A[0], B[1] - A[1]), e: XY = [(B[0] - A[0]) / L, (B[1] - A[1]) / L]
+    // Read from the north, so u runs west from the board's east end.
+    const face: Face = (u, v, w) => { const d = 15.3 - u * 1.45; return [A[0] + e[0] * d - e[1] * w, A[1] + e[1] * d + e[0] * w, 220.65 + v * 1.5] }
+    shape(wall, face, [[0, 0], [4, 0], [4, 1], [0, 1]], 0.25, 0)
+    const n = detail ? 3 : 1, text = world(n), o = { place: face, flat: !detail }
+    // Letters stand 0.12 m off the board in the detail model.
+    const out: Face = (u, v, w) => face(u, v, 0.25 + w)
+    strokes(silver, text.wide, { ...o, place: out, width: 0.17, depth: detail ? 0.12 : 0.05 })
+    strokes(silver, text.bar, { ...o, place: out, width: 0.13, depth: detail ? 0.12 : 0.05 })
+    const G = detail ? 20 : 10
+    shape(silver, out, oval(1.47, 0.54, 0.4, 0.4, G), 0.14, detail ? 0 : undefined)
+    shape(stage, out, oval(1.47, 0.54, 0.34, 0.34, G), 0.17)
+    shape(silver, out, [[1.33, 0.83], [1.46, 0.87], [1.6, 0.84], [1.66, 0.75], [1.55, 0.6], [1.42, 0.62], [1.5, 0.52], [1.45, 0.5], [1.31, 0.67]], 0.2)
+    shape(silver, out, [[1.55, 0.52], [1.74, 0.5], [1.78, 0.4], [1.55, 0.22], [1.57, 0.35], [1.5, 0.42]], 0.2)
   }
 
   const anchor = centroid(MILL1)
@@ -638,13 +742,16 @@ export function buildMill(): Built {
     id: 'music-factory-mill', name: 'AvidXchange Music Factory mill', anchor, base, height: 230.8 - base,
     parts: [
       { part: wall, material: BRICK },
-      { part: roof, material: PALETTE.roof },
+      { part: roof, material: GREY },
       { part: win, material: PALETTE.window },
-      { part: trim, material: PALETTE.trim },
       { part: silver, material: SILVER },
       { part: stage, material: finish('stage-charcoal', 0x4a4f57) },
+      { part: red, material: finish('stage-red', 0xb5413c) },
     ],
   }
 }
 
-if (import.meta.main) await write(buildMill())
+if (import.meta.main) {
+  await write(buildMill())
+  await write(buildMill(true), 9000, true)
+}

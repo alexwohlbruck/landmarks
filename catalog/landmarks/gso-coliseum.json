@@ -1,0 +1,14 @@
+{
+  "id": "gso-coliseum",
+  "name": "First Horizon Coliseum",
+  "model": "gso-coliseum",
+  "place": "greensboro-area",
+  "lng": -79.82616,
+  "lat": 36.05907,
+  "bearing": 11.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/334211901"
+  ]
+}

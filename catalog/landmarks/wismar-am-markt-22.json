@@ -1,0 +1,15 @@
+{
+  "id": "wismar-am-markt-22",
+  "name": "Am Markt 22",
+  "model": "wismar-am-markt-22",
+  "place": "wismar",
+  "lng": 11.467015,
+  "lat": 53.891407,
+  "bearing": 2.44,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q136432421",
+  "replaces": [
+    "way/88515013"
+  ]
+}

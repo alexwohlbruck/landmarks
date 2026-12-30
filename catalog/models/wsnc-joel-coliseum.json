@@ -1,0 +1,49 @@
+{
+  "id": "wsnc-joel-coliseum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "arena",
+    "basketball",
+    "university"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q3219903",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LJVM.jpg",
+      "author": "HangingCurve",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:LJVM.jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "Wikipedia: Lawrence Joel Veterans Memorial Coliseum",
+      "url": "https://en.wikipedia.org/wiki/Lawrence_Joel_Veterans_Memorial_Coliseum"
+    }
+  ],
+  "file": "models/wsnc-joel-coliseum.glb",
+  "detail": "models/wsnc-joel-coliseum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-joel-coliseum.ts"
+}

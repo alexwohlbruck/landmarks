@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-schloss-rosenstein",
+  "name": "Schloss Rosenstein",
+  "model": "stuttgart-schloss-rosenstein",
+  "place": "stuttgart",
+  "lng": 9.205999,
+  "lat": 48.80053,
+  "bearing": 45.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/13865439"
+  ],
+  "wikidata": "Q317080"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "carowinds-do-si-do",
+  "file": "models/carowinds-do-si-do.glb",
+  "detail": "models/carowinds-do-si-do.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "author": "Alex Wohlbruck",
+  "source": "generators/carowinds-do-si-do.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Huss Park Attractions",
+      "kind": "organization",
+      "role": "manufacturer of the ride (as Arrow HUSS)",
+      "url": "https://en.wikipedia.org/wiki/Huss_Park_Attractions"
+    }
+  ],
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS_LPC_SC_Northern_D24 (lidar, 9 December 2024)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Do-Si-Do (Carowinds; opened 2017), Coasterpedia (manufacturer, model, capacity, history)",
+      "url": "https://coasterpedia.net/wiki/Do-Si-Do",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Carowinds: Do-Si-Do and its sign, from the west",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006097687/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: Do-Si-Do, from the south-west",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007068635/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: Do-Si-Do, a car and the arms close up",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006685116/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Do Si Do Ride at Carowinds (video stills: at night, the sign)",
+      "url": "https://www.youtube.com/watch?v=abyVuQbaoL4",
+      "author": "Annalisa's Awesome Adventures!!!",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Do-Si-Do Ride at Carowinds 2017 (POV) (video stills: a star from below, the pillar)",
+      "url": "https://www.youtube.com/watch?v=I6DvBazmlAQ",
+      "author": "Annalisa's Awesome Adventures!!!",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Do-Si-Do Country Fair Ride at Carowinds (video stills: the arms and rams)",
+      "url": "https://www.youtube.com/watch?v=qYuF347oSp4",
+      "author": "Annalisa's Awesome Adventures!!!",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Troika (ride), Wikipedia (how it moves)",
+      "url": "https://en.wikipedia.org/wiki/Troika_(ride)",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

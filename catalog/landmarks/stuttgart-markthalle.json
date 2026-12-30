@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-markthalle",
+  "name": "Markthalle Stuttgart",
+  "model": "stuttgart-markthalle",
+  "place": "stuttgart",
+  "lng": 9.179321,
+  "lat": 48.776144,
+  "bearing": 24.25,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1901036",
+  "replaces": [
+    "way/9725108"
+  ]
+}

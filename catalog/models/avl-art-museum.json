@@ -1,0 +1,99 @@
+{
+  "id": "avl-art-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art",
+    "library",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Asheville Art Museum (March 2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Art_Museum_(March_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville Art Museum (February 2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Art_Museum_(February_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville Art Museum (February 2023) 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Art_Museum_(February_2023)_2.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville Art Museum (March 2023) 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Art_Museum_(March_2023)_8.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panorama at the Asheville Art Museum (March 2023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_at_the_Asheville_Art_Museum_(March_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panorama at the Asheville Art Museum (March 2023) 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_at_the_Asheville_Art_Museum_(March_2023)_2.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Henry-Richardson-Asheville-Art-Museum-plaza-glass-sculpture.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Henry-Richardson-Asheville-Art-Museum-plaza-glass-sculpture.jpg",
+      "author": "Barriefern",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville Art Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Art_Museum.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Asheville Art Museum at Night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Art_Museum_at_Night.jpg",
+      "author": "Davidhuffcreative",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Square and Jackson Bldg, Asheville NC 2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Square_and_Jackson_Bldg,_Asheville_NC_2020.jpg",
+      "author": "Han Zheng",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville North Carolina June 2023 - Pack Square towards Jackson Building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_North_Carolina_June_2023_-_Pack_Square_towards_Jackson_Building.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/avl-art-museum.glb",
+  "detail": "models/avl-art-museum.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-art-museum.ts"
+}

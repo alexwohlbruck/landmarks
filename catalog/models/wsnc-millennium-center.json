@@ -1,0 +1,80 @@
+{
+  "id": "wsnc-millennium-center",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "neoclassical",
+    "post-office"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Post office and federal building, Winston-Salem, 2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Post_office_and_federal_building,_Winston-Salem,_2025-02-28.jpg"
+    },
+    {
+      "title": "Post office and federal building, Winston-Salem, 2025-02-28-2.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Post_office_and_federal_building,_Winston-Salem,_2025-02-28-2.jpg"
+    },
+    {
+      "title": "Post office and federal building, Winston-Salem, 2025-02-28-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Post_office_and_federal_building,_Winston-Salem,_2025-02-28-1.jpg"
+    },
+    {
+      "title": "Millennium Center (Old Federal Building), Winston-Salem, NC (49031247127).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_Center_(Old_Federal_Building),_Winston-Salem,_NC_(49031247127).jpg"
+    },
+    {
+      "title": "Millennium Center (Old Federal Building), Winston-Salem, NC (49030513503).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_Center_(Old_Federal_Building),_Winston-Salem,_NC_(49030513503).jpg"
+    },
+    {
+      "title": "Capital, post office and federal building, Winston-Salem, 2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Capital,_post_office_and_federal_building,_Winston-Salem,_2025-02-28.jpg"
+    },
+    {
+      "title": "Millennium Center, Winston-Salem (January 2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_Center,_Winston-Salem_(January_2023).jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    }
+  ],
+  "file": "models/wsnc-millennium-center.glb",
+  "detail": "models/wsnc-millennium-center.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-millennium-center.ts"
+}

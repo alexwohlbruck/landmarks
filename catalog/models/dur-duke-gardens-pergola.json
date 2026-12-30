@@ -1,0 +1,86 @@
+{
+  "id": "dur-duke-gardens-pergola",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "landscape",
+  "tags": [
+    "pergola",
+    "garden",
+    "university",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/dur-duke-gardens-pergola.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Ellen Biddle Shipman",
+      "kind": "person",
+      "role": "landscape architect of the pergola and terraces",
+      "url": "https://en.wikipedia.org/wiki/Ellen_Biddle_Shipman"
+    }
+  ],
+  "references": [
+    {
+      "title": "Duke Gardens: love the wisteria on the pergola!",
+      "url": "https://www.flickr.com/photos/radical_librarian/3476744434/",
+      "author": "radical.librarian",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "LP--duke-gardens-wisteria",
+      "url": "https://www.flickr.com/photos/louisepython/15032939953/",
+      "author": "Louise Python",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "LP--duke-gardens-wisteria (2)",
+      "url": "https://www.flickr.com/photos/louisepython/15281824330/",
+      "author": "Louise Python",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Another Bride Getting Pics at the Gazebo",
+      "url": "https://www.flickr.com/photos/ivydawned/5193031052/",
+      "author": "Ivy Dawned",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Sarah P. Duke Gardens",
+      "url": "https://www.flickr.com/photos/wikidave/4079301288/",
+      "author": "Dave Crosby",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Looking towards the pergola at the Sarah P. Duke Gardens Historic Terraces.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Looking_towards_the_pergola_at_the_Sarah_P._Duke_Gardens_Historic_Terraces.jpg",
+      "author": "Gaurav",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2010 to latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Cindy Brodhead Pergola",
+      "url": "https://gardens.duke.edu/pergola/",
+      "author": "Sarah P. Duke Gardens"
+    }
+  ],
+  "file": "models/dur-duke-gardens-pergola.glb",
+  "source": "generators/dur-duke-gardens-pergola.ts"
+}

@@ -1,0 +1,20 @@
+{
+  "landmark": "grand-canyon-navajo-bridge",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, AZ_CenCoconino_1_B22",
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 1,
+      "ways": [91534555],
+      "why": "0 of 32 places read"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [172583850],
+      "why": "0 of 29 places read"
+    }
+  ]
+}

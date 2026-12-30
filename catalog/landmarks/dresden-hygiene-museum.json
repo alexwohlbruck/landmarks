@@ -1,0 +1,23 @@
+{
+  "id": "dresden-hygiene-museum",
+  "name": "Deutsches Hygiene-Museum",
+  "model": "dresden-hygiene-museum",
+  "place": "dresden",
+  "wikidata": "Q874373",
+  "lng": 13.7466,
+  "lat": 51.0443,
+  "bearing": 302.09,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/5651",
+    "relation/22206842",
+    "way/23031164",
+    "way/23031165",
+    "way/23031167",
+    "way/23031168",
+    "way/232558810",
+    "way/1582871697",
+    "way/1582871698"
+  ]
+}

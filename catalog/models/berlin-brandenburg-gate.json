@@ -19,6 +19,12 @@
       "role": "creator"
     },
     {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
@@ -62,8 +68,88 @@
       "url": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_nachts.jpg",
       "author": "Thomas Wolf, www.foto-tw.de",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brandenburger Tor - Ostansicht - Torhaus - rechts 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_-_Ostansicht_-_Torhaus_-_rechts_1.jpg",
+      "author": "Heinzi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brandenburger Tor - Ostansicht - Torhaus - links 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_-_Ostansicht_-_Torhaus_-_links_1.jpg",
+      "author": "Heinzi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brandenburger Tor - Ostansicht - Torhaus - links - Säulen - Platz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_-_Ostansicht_-_Torhaus_-_links_-_S%C3%A4ulen_-_Platz.jpg",
+      "author": "Heinzi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brandenburger Tor - Ostansicht - Torhaus - rechts - Säulen 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_-_Ostansicht_-_Torhaus_-_rechts_-_S%C3%A4ulen_1.jpg",
+      "author": "Heinzi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brandenburg Gate - Architektur – west - Säulenhalle - links 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_-_Architektur_%E2%80%93_west_-_S%C3%A4ulenhalle_-_links_1.jpg",
+      "author": "Heinzi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brandenburg Gate - Architektur – west - Säulenhalle - rechts 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_-_Architektur_%E2%80%93_west_-_S%C3%A4ulenhalle_-_rechts_1.jpg",
+      "author": "Heinzi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brandenburg Gate - Architektur – west - Säulenhalle - rechts - Seite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_-_Architektur_%E2%80%93_west_-_S%C3%A4ulenhalle_-_rechts_-_Seite.jpg",
+      "author": "Heinzi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Berlin-Mitte, the Brandburg gate from south.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin-Mitte,_the_Brandburg_gate_from_south.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Brandenburg Gate from Ebertstr N.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_from_Ebertstr_N.jpg",
+      "author": "Orderinchaos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brandenburger Tor Luftperspektive.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_Luftperspektive.jpg",
+      "author": "Johannes Reimer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of Brandenburger Tor from the Reichstag roof terrace, Berlin, 2017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Brandenburger_Tor_from_the_Reichstag_roof_terrace,_Berlin,_2017.jpg",
+      "author": "DimiTalen",
+      "license": "CC0"
+    },
+    {
+      "title": "Berlin Brandenburger Tor seen from Reichstag. 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Berlin_Brandenburger_Tor_seen_from_Reichstag._01.jpg",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "3D-Gebäudemodelle im Level of Detail 2 (LoD2), tile LoD2_389_5819",
+      "url": "https://gdi.berlin.de/data/a_lod2/atom/",
+      "author": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin",
+      "license": "Datenlizenz Deutschland Zero 2.0"
     }
   ],
   "file": "models/berlin-brandenburg-gate.glb",
+  "detail": "models/berlin-brandenburg-gate.detail.glb",
+  "detailZoom": 17,
   "source": "generators/berlin-brandenburg-gate.ts"
 }

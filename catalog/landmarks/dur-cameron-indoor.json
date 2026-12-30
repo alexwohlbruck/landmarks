@@ -1,0 +1,15 @@
+{
+  "id": "dur-cameron-indoor",
+  "name": "Cameron Indoor Stadium",
+  "model": "dur-cameron-indoor",
+  "place": "durham-area",
+  "lng": -78.94234,
+  "lat": 35.99734,
+  "bearing": 29.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2934766",
+  "replaces": [
+    "way/625303119"
+  ]
+}

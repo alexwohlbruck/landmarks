@@ -1,5 +1,6 @@
 import type { ModelViewerElement } from '@google/model-viewer'
 import { parseGlb, writeGlb } from '../src/glb'
+import { metalOf } from '../src/metal-sky'
 
 const linear = (hex: string) => [1, 3, 5].map(i => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2)
 const floodColor = linear('#ffeacf')
@@ -21,7 +22,9 @@ export function lightPreview(viewer: ModelViewerElement, night: boolean) {
   viewer.shadowIntensity = night ? 0 : 1
 }
 /** A transient unlit, vertex-lit GLB for both renderers. Original geometry,
- * animation, UVs and textures stay intact; original downloads never change. */
+ * animation, UVs and textures stay intact; original downloads never change.
+ * Bare metal keeps its own material, so it reflects the night sky (web/metal.ts),
+ * unless it is floodlit or glows. */
 export function nightGlb(bytes: Uint8Array, resourceBase?: string): Uint8Array {
   const { json, bin } = parseGlb(bytes)
   if (resourceBase) for (const image of json.images ?? []) {
@@ -54,6 +57,7 @@ export function nightGlb(bytes: Uint8Array, resourceBase?: string): Uint8Array {
     const pbr = material.pbrMetallicRoughness ?? {}
     const base = pbr.baseColorFactor ?? [1, 1, 1, 1]
     const count = json.accessors[primitive.attributes.POSITION].count
+    if (metalOf(material) > 0 && primitive.attributes._FLOODLIGHT === undefined && !/^(window|lamp|neon)|^entrance$/.test(material.name ?? '')) continue
     const colors = new Float32Array(count * 4)
     for (let i = 0; i < count; i++) {
       const vertex = read(primitive.attributes.COLOR_0, i, [1, 1, 1, 1])

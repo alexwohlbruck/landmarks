@@ -1,6 +1,7 @@
 {
   "id": "bank-of-america-corporate-center",
   "file": "models/bank-of-america-corporate-center.glb",
+  "detail": "models/bank-of-america-corporate-center.detail.glb",
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/bank-of-america-corporate-center.ts",
@@ -18,6 +19,13 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "close-up model",
+      "model": "Claude Opus 5.6",
       "url": "https://claude.ai/"
     }
   ],

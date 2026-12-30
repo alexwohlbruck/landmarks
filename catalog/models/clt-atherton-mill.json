@@ -1,6 +1,8 @@
 {
   "id": "clt-atherton-mill",
   "file": "models/clt-atherton-mill.glb",
+  "detail": "models/clt-atherton-mill.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/clt-atherton-mill.ts",
@@ -19,6 +21,62 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    }
+  ],
+  "references": [
+    {
+      "title": "2000 South Blvd",
+      "url": "https://commons.wikimedia.org/wiki/File:2000_South_Blvd.jpg",
+      "author": "Bagatar",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Atherton Mill on South Blvd Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Atherton_Mill_on_South_Blvd_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Atherton Mill sign Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Atherton_Mill_sign_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Atherton Mill at the corner of South Blvd and Tremont Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Atherton_Mill_at_the_corner_of_South_Blvd_and_Tremont_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Atherton Mill along the alley Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Atherton_Mill_along_the_alley_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Atherton Mill along the Light Rail Mid-April 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Atherton_Mill_along_the_Light_Rail_Mid-April_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Atherton Mill sign scooters Late May 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Atherton_Mill_sign_scooters_Late_May_2024.jpg",
+      "author": "City Dweller 2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery, latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
     }
   ],
   "tags": [],

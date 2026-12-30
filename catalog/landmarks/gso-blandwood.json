@@ -1,0 +1,17 @@
+{
+  "id": "gso-blandwood",
+  "name": "Blandwood Mansion",
+  "model": "gso-blandwood",
+  "lng": -79.7958547,
+  "lat": 36.0697407,
+  "bearing": 1.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/326037851",
+    "way/326037852",
+    "way/326037854"
+  ],
+  "wikidata": "Q4925042",
+  "place": "greensboro-area"
+}

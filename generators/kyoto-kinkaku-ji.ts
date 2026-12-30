@@ -53,7 +53,7 @@
  *    storey's 5.4 m width as the scale; deck 1.1, second floor 4.0, eave
  *    6.5, third floor 7.4, top eave 9.95, apex 11.6, phoenix 12.8 m),
  *    checked against DXR's east and north views; estimates.
- *  - colours (daylight photos, pulled to the palette): gold leaf #dcb65a
+ *  - colours (daylight photos, pulled to the palette): gold leaf #f4c264
  *    (#e3c062 in sun, #c39d43 in shade), kokera shingle #58524f
  *    (#3e3836-#4c4541), dark wood #6e5646, plaster #f0ede6, granite base
  *    #b8b2a8.
@@ -88,6 +88,10 @@
  * rail (they ran 3 cm behind it); its doors are a gold panel in a dark frame
  * (they were a dark panel 2 cm under the gold one); a joist end the Sōsei's
  * ridge ran into is left out.
+ *
+ * Bare metal (STYLE.md): gold leaf, clean and shiny in
+ * "Kinkaku-ji in November 2016 -02.jpg",
+ * Martin Falbisoner, CC BY-SA 4.0, Wikimedia Commons.
  */
 import { Part, type V3 } from './mesh'
 import { finish } from './palette'
@@ -372,7 +376,7 @@ function build(S: Sz) {
   gableRoof(shingle, wood, { x0: sx0 - 0.6, x1: -W1 - 0.2, cy: (sy0 + sy1) / 2, D: (sy1 - sy0) / 2 + 0.75, ze: 2.95, zr: 3.7, th: 0.25, detail: d })
 
   return [
-    { part: gold, material: finish('gold-leaf', 0xdcb65a, 0.5) },
+    { part: gold, material: finish('gold-leaf', 0xf4c264, 0.35, 1) },
     { part: shingle, material: finish('kokera-shingle', 0x58524f) },
     { part: wood, material: finish('dark-wood', 0x6e5646) },
     { part: plaster, material: finish('white-plaster', 0xf0ede6) },

@@ -59,6 +59,10 @@
  *   2006, three years after completion, so it shows the finished building.
  * - Left out: the lettering, the stairs, the garden's trees, the rose
  *   fountain, the small skylights on the auditorium roof.
+ *
+ * Bare metal (STYLE.md): steel sails, clean and shiny in
+ * "Image-Disney Concert Hall by Carol Highsmith edit.jpg",
+ * Carol M. Highsmith, public domain, Wikimedia Commons.
  */
 import { Part, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
@@ -363,7 +367,7 @@ glass.quad([42.5, 23, 0], [15.5, 40, 0], [15.5, 40, 10], [42.5, 23, 10])
 
 // ---------- write ----------
 const parts = [
-  { part: steel, material: finish('wdch-steel', 0xc6ccd2, 0.3) },
+  { part: steel, material: finish('wdch-steel', 0xdadee1, 0.35, 1) },
   { part: stone, material: finish('wdch-limestone', 0xe8dcc6) },
   { part: roof, material: finish('wdch-body', 0xaab2b9) },
   { part: garden, material: finish('wdch-garden', 0xa7b28e) },

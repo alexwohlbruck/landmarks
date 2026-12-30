@@ -1,6 +1,8 @@
 {
   "id": "carowinds-skytower",
   "file": "models/carowinds-skytower.glb",
+  "detail": "models/carowinds-skytower.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/carowinds-skytower.ts",
@@ -19,10 +21,91 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "rework and detail model",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Intamin",
+      "kind": "organization",
+      "role": "manufacturer of the ride",
+      "url": "https://en.wikipedia.org/wiki/Intamin"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS_LPC_SC_Northern_D24 (lidar, 9 December 2024)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019 (lidar, 2016)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Carowinds (Carolina Skytower)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007170103/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds (Nighthawk & Carolina Skytower)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007072550/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "A Vortex train on the lift with the observation tower behind, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Vortex_train_on_the_lift_with_the_observation_tower_behind,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Nighthawk's yellow vertical loop with the Carowinds observation tower behind, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nighthawk%27s_yellow_vertical_loop_with_the_Carowinds_observation_tower_behind,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Thunder Striker train heading into the hills with the observation tower behind, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Thunder_Striker_train_heading_into_the_hills_with_the_observation_tower_behind,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "WindSeeker (Carowinds) 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WindSeeker_(Carowinds)_01.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "WindSeeker, Nighthawk, & Carolina Skytower at Carowinds",
+      "url": "https://www.flickr.com/photos/milst1/7504156650/",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Carowinds (manufacturer of the Skytower)",
+      "url": "https://en.wikipedia.org/wiki/Carowinds",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
 }

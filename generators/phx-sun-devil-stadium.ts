@@ -84,11 +84,11 @@
  * maroon accents in places).
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { save } from './atl-flatiron-building'
 import { add, box as obox, cylinder, mul, prism, quad, rayHit, triangulate, unit, type XY } from './dc-nationals-park'
 
-const concrete = new Part(), seats = new Part(), white = new Part(), win = new Part(), screen = new Part(), roof = new Part()
+const concrete = new Part(), seats = new Part(), white = new Part(), win = new Part(), screen = new Part(), roof = new Part(), lamp = new Part()
 
 const F = 2.95 // field level
 const CONC = 15.0 // concourse
@@ -222,6 +222,7 @@ abox(white, -104, -97, -12, 12, 54.1, 58, roof) // raised mid-back block
 for (const y of [-27, 25]) {
   abox(white, -93.6, -92.6, y - 0.5, y + 0.5, 54.1, 60)
   obox(white, [-93.1, y, 61.5], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.5, 4, 1.6], true)
+  lamp.lens([-93.1, y - 3.7, 61.5], [-93.1, y + 3.7, 61.5], 2.6, [1, 0, 0], 0.56)
 }
 // the stacked white terraces at the tower's south-west end (ext1)
 for (const z of [23, 30.5, 38, 45.5]) obox(white, [-96.5, TY0 - 1.6, z], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [7.8, 1.6, 0.6], true)
@@ -288,6 +289,7 @@ for (const [x, y, top] of [[-80, 88, 52], [104, 88, 50.8], [72, -96, 42], [-64, 
   cylinder(white, [x, y], 0.7, 0, top - 3, 8, null)
   const dir = unit([-x, -y, 0]), side: V3 = [-dir[1], dir[0], 0]
   obox(white, [x, y, top - 1.6], [side, dir, [0, 0, 1]], [3.2, 0.5, 1.6], true)
+  lamp.lens([x - side[0] * 2.9, y - side[1] * 2.9, top - 1.6], [x + side[0] * 2.9, y + side[1] * 2.9, top - 1.6], 2.6, dir, 0.56)
 }
 
 if (import.meta.main) {
@@ -298,5 +300,6 @@ if (import.meta.main) {
     { part: win, material: PALETTE.window },
     { part: screen, material: finish('neon-board', 0x4a4f57) },
     { part: roof, material: PALETTE.roof },
+    { part: lamp, material: FLOODLIGHT },
   ], { height: 63, anchor: [33.426445, -111.932605], bearing: 14 }, 6500)
 }

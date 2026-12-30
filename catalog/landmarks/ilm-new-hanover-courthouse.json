@@ -1,0 +1,15 @@
+{
+  "id": "ilm-new-hanover-courthouse",
+  "name": "New Hanover County Courthouse",
+  "model": "ilm-new-hanover-courthouse",
+  "place": "wilmington-area",
+  "lng": -77.9457787,
+  "lat": 34.2364964,
+  "bearing": 354.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q28126005",
+  "replaces": [
+    "way/747395000"
+  ]
+}

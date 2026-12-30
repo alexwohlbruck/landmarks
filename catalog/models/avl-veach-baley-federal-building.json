@@ -1,0 +1,50 @@
+{
+  "id": "avl-veach-baley-federal-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "federal",
+    "office",
+    "postmodern",
+    "granite"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The 1995 granite office building of the Veach-Baley Federal Complex, home of NOAA’s climate data centre.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Veach-Baley Federal Building 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Veach-Baley_Federal_Building_2024.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "National Climatic Data Center - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Climatic_Data_Center_-_panoramio.jpg",
+      "author": "Will Thomas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "House Report 104-416, Veach-Baley Federal Complex",
+      "url": "https://www.govinfo.gov/content/pkg/CRPT-104hrpt416/html/CRPT-104hrpt416.htm"
+    }
+  ],
+  "file": "models/avl-veach-baley-federal-building.glb",
+  "source": "generators/avl-veach-baley-federal-building.ts",
+  "detail": "models/avl-veach-baley-federal-building.detail.glb",
+  "detailZoom": 16
+}

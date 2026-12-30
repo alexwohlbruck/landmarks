@@ -1,0 +1,75 @@
+{
+  "id": "dur-lucky-strike-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "factory",
+    "historic",
+    "romanesque-revival",
+    "brick",
+    "industrial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A four-storey brick tobacco factory of 1901-02 on Blackwell Street, with corbelled courses and stepped gables, lengthened south of its old end wall before 1937.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "National Register nomination, American Tobacco Company Manufacturing Plant (DH1872)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1872.pdf"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (2010 to latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "American Tobacco Campus, Durham, NC",
+      "url": "https://www.flickr.com/photos/warrenlemay/49161427391",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "SKYL023 Lucky Strike ATC Skyline DiscoverDurham.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL023_Lucky_Strike_ATC_Skyline_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "SKYL024 Old Bull Building ATC DiscoverDurham.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL024_Old_Bull_Building_ATC_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "American Tobacco Campus at Sunset.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Tobacco_Campus_at_Sunset.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "American Tobacco Campus Entrance on Blackwell Street.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Tobacco_Campus_Entrance_on_Blackwell_Street.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/dur-lucky-strike-building.glb",
+  "source": "generators/dur-lucky-strike-building.ts",
+  "detail": "models/dur-lucky-strike-building.detail.glb",
+  "detailZoom": 16
+}

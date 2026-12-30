@@ -1,0 +1,16 @@
+{
+  "id": "dlr-disneyland-hotel-frontier",
+  "name": "Disneyland Hotel, Frontier Tower",
+  "model": "dlr-disneyland-hotel-frontier",
+  "lng": -117.9268145,
+  "lat": 33.8075777,
+  "bearing": 359.48,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/359506943",
+    "way/338585959",
+    "way/338585962"
+  ],
+  "place": "disneyland"
+}

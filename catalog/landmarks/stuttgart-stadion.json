@@ -1,0 +1,27 @@
+{
+  "id": "stuttgart-stadion",
+  "name": "MHPArena",
+  "model": "stuttgart-stadion",
+  "place": "stuttgart",
+  "lng": 9.232076,
+  "lat": 48.792246,
+  "bearing": 39.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q152349",
+  "replaces": [
+    "relation/9207449",
+    "relation/1620555",
+    "way/1070585359",
+    "way/1070585360",
+    "way/1070601465",
+    "way/1070601466",
+    "way/1070601467",
+    "way/1070601468",
+    "way/136082211",
+    "way/274801831",
+    "way/1071396393",
+    "way/274907835",
+    "way/1071396394"
+  ]
+}

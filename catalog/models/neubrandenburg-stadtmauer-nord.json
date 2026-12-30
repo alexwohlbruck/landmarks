@@ -1,0 +1,144 @@
+{
+  "id": "neubrandenburg-stadtmauer-nord",
+  "file": "models/neubrandenburg-stadtmauer-nord.glb",
+  "detail": "models/neubrandenburg-stadtmauer-nord.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-stadtmauer-nord.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The northern stretch of Neubrandenburg's medieval fieldstone town wall between the Treptower Tor and the Friedländer Tor, with twelve Wiekhäuser and the round brick Fangelturm.",
+  "tags": [
+    "historic",
+    "medieval",
+    "city-wall",
+    "half-timbered",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "20030708320DR Neubrandenburg Fangelturm",
+      "url": "https://commons.wikimedia.org/wiki/File:20030708320DR_Neubrandenburg_Fangelturm.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neubrandenburg Fangelturm 2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Fangelturm_2012.JPG",
+      "author": "LasseG",
+      "license": "CC0"
+    },
+    {
+      "title": "NB-Fangelturm-26-VIII-2007-32",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Fangelturm-26-VIII-2007-32.jpg",
+      "author": "Botaurus stellaris",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neubrandenburg Mönchenturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_M%C3%B6nchenturm.JPG",
+      "author": "Anaconda74",
+      "license": "CC0"
+    },
+    {
+      "title": "Neubrandenburg, Wiekhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Wiekhaus.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Die Neubrandenburger Stadtmauer mit Wiekhäusern und Fangelturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Neubrandenburger_Stadtmauer_mit_Wiekh%C3%A4usern_und_Fangelturm.jpg",
+      "author": "Accessfalk",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1986-0521-010, Neubrandenburg, Stadtmauer, Wiekhäuser",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1986-0521-010,_Neubrandenburg,_Stadtmauer,_Wiekh%C3%A4user.jpg",
+      "author": "Benno Bartocha",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-1984-1228-020, Neubrandenburg, Stadtmauer, Wiekhäuser",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1984-1228-020,_Neubrandenburg,_Stadtmauer,_Wiekh%C3%A4user.jpg",
+      "author": "Benno Bartocha",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Neubrandenburg, Stadtmauer mit Wiekhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg,_Stadtmauer_mit_Wiekhaus.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-Z0210-017, Neubrandenburg, Stadtmauer, Wiekhäuser",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-Z0210-017,_Neubrandenburg,_Stadtmauer,_Wiekh%C3%A4user.jpg",
+      "author": "Benno Bartocha",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-K0507-0002-001, Neubrandenburg, Ringstraße, Wieckhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-K0507-0002-001,_Neubrandenburg,_Ringstra%C3%9Fe,_Wieckhaus.jpg",
+      "author": "Benno Bartocha",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Neubrandenburg Wiekhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Wiekhaus.JPG",
+      "author": "Anaconda74",
+      "license": "CC0"
+    },
+    {
+      "title": "NB - Rekonstruierte Wiekhäuser 2024-08-01",
+      "url": "https://commons.wikimedia.org/wiki/File:NB_-_Rekonstruierte_Wiekh%C3%A4user_2024-08-01.jpg",
+      "author": "Botaurus-stellaris",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NB-Wieckhaus-Rekonstruktionsversuch-19-Jh-26-VIII-2007-30",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Wieckhaus-Rekonstruktionsversuch-19-Jh-26-VIII-2007-30.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Neubrandenburg Wiekhaus Wall",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubrandenburg_Wiekhaus_Wall.JPG",
+      "author": "Anaconda74",
+      "license": "CC0"
+    },
+    {
+      "title": "19 Neubrandenburg 027",
+      "url": "https://commons.wikimedia.org/wiki/File:19_Neubrandenburg_027.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

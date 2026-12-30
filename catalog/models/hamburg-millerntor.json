@@ -1,0 +1,185 @@
+{
+  "id": "hamburg-millerntor",
+  "file": "models/hamburg-millerntor.glb",
+  "detail": "models/hamburg-millerntor.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-millerntor.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "football",
+    "brick",
+    "solar-roof",
+    "fc-st-pauli"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "FC St. Pauli's ground on the Heiligengeistfeld: four brick stands rebuilt 2006–2015, the Gegengerade with its white roof trusses and red galleries, the Südtribüne's arched towers, and the glazed Nordtribüne.",
+  "wikidata": "Q339572",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "2024 10 04 0847 12 arne mueseler 00006-Verbessert-RR (54231541249)",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_10_04_0847_12_arne_mueseler_00006-Verbessert-RR_%2854231541249%29.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "2024 10 04 0849 50 arne mueseler 00016-Verbessert-RR (54231528743)",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_10_04_0849_50_arne_mueseler_00016-Verbessert-RR_%2854231528743%29.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Germany hamburg millerntorstadion aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Germany_hamburg_millerntorstadion_aerial.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Germany Hamburg millerntorstadion",
+      "url": "https://commons.wikimedia.org/wiki/File:Germany_Hamburg_millerntorstadion.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Millerntor-Stadion (Hamburg-St. Pauli).Gegengerade.1.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor-Stadion_%28Hamburg-St._Pauli%29.Gegengerade.1.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Millerntor-Stadion (Hamburg-St. Pauli).Gegengerade.3.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor-Stadion_%28Hamburg-St._Pauli%29.Gegengerade.3.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Millerntor-Stadion (Hamburg-St. Pauli).Michelblick.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor-Stadion_%28Hamburg-St._Pauli%29.Michelblick.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Millerntor-Stadion (Hamburg-St. Pauli).Südtribüne.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor-Stadion_%28Hamburg-St._Pauli%29.S%C3%BCdtrib%C3%BCne.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Millerntorstadion (Hamburg-St. Pauli).phb.ajb",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntorstadion_%28Hamburg-St._Pauli%29.phb.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Millerntor-Stadion vom Bunker Feldstraße",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor-Stadion_vom_Bunker_Feldstra%C3%9Fe.jpg",
+      "author": "ElLutzo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Millerntorstadion vom Bunker",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntorstadion_vom_Bunker.jpg",
+      "author": "Uwe Rohwedder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg widok z bunkra 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_widok_z_bunkra_3.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Millerntor-Stadion, Hamburg (30498803037)",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor-Stadion%2C_Hamburg_%2830498803037%29.jpg",
+      "author": "Daniel from Glasgow",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Millerntor-Stadion-lateral",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor-Stadion-lateral.jpg",
+      "author": "Lalpino",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Millerntor-Stadion-SW",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor-Stadion-SW.JPG",
+      "author": "Brian Kohn",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Millerntor Gegengerade 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntor_Gegengerade_2016.jpg",
+      "author": "el_loko",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Nordtribüne FC St. Pauli",
+      "url": "https://commons.wikimedia.org/wiki/File:Nordtrib%C3%BCne_FC_St._Pauli.jpg",
+      "author": "Pauli-Pirat",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HH-St.-Pauli Dieter-Platz, Jun 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:HH-St.-Pauli_Dieter-Platz%2C_Jun_2025.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HH-St.-Pauli Siggi-Platz, Jun 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:HH-St.-Pauli_Siggi-Platz%2C_Jun_2025.jpg",
+      "author": "An-d",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick vom Michel nach Nordosten",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Michel_nach_Nordosten.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Millerntorstadion Suedtribuene by night",
+      "url": "https://commons.wikimedia.org/wiki/File:Millerntorstadion_Suedtribuene_by_night.jpeg",
+      "author": "San Andreas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "The Millerntor Stadium in 2022 before a game between FC St. Pauli and 1. FC Magdeburg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Millerntor_Stadium_in_2022_before_a_game_between_FC_St._Pauli_and_1._FC_Magdeburg.jpg",
+      "author": "Vincenzo.togni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Digitales Höhenmodell DGM1",
+      "url": "https://geodienste.hamburg.de/HH_WMS_DGM1",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Millerntor-Stadion (de.wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Millerntor-Stadion",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

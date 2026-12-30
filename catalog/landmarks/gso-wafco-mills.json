@@ -1,0 +1,14 @@
+{
+  "id": "gso-wafco-mills",
+  "name": "Wafco Mills",
+  "model": "gso-wafco-mills",
+  "place": "greensboro-area",
+  "lng": -79.798891,
+  "lat": 36.069017,
+  "bearing": 3.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/598241758"
+  ]
+}

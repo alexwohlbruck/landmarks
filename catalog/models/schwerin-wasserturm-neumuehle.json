@@ -1,0 +1,100 @@
+{
+  "id": "schwerin-wasserturm-neumuehle",
+  "file": "models/schwerin-wasserturm-neumuehle.glb",
+  "detail": "models/schwerin-wasserturm-neumuehle.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-wasserturm-neumuehle.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "water-tower",
+    "brick-gothic",
+    "historic",
+    "listed"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The brick-Gothic water tower in Schwerin-Neumühle, inscribed 1880 and in service from 1890, 22.5 m tall: a round red-brick shaft on a fieldstone base with four flat bays, a corbelled gallery at the tank storey and a battlemented parapet with stepped gables.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wasserturm Schwerin Neumuehle-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Schwerin_Neumuehle-2.jpg",
+      "author": "Backslash",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Neumuehle Wasserturm-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Neumuehle_Wasserturm-01.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Neumuehle Wasserturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Neumuehle_Wasserturm.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserturm Schwerin Neumuehle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Schwerin_Neumuehle.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Wasserturm Neumühle Sockel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Neum%C3%BChle_Sockel.jpg",
+      "author": "Niteshift",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wasserturm Schwerin Neumuehle c.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Schwerin_Neumuehle_c.jpg",
+      "author": "Niteshift",
+      "license": "Public domain"
+    },
+    {
+      "title": "Wasserturm Schwerin-Neumühle (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Wasserturm_Schwerin-Neum%C3%BChle",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 91610780 and building parts",
+      "url": "https://www.openstreetmap.org/way/91610780",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

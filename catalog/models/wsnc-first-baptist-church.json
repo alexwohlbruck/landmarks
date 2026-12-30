@@ -1,0 +1,93 @@
+{
+  "id": "wsnc-first-baptist-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "dome",
+    "historic",
+    "religious"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "First Baptist Church, Winston-Salem, 2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Winston-Salem,_2025-02-28.jpg"
+    },
+    {
+      "title": "First Baptist Church, Winston-Salem, 2025-02-28-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Winston-Salem,_2025-02-28-1.jpg"
+    },
+    {
+      "title": "First Baptist Church, Winston-Salem, 2025-02-28-3.jpg",
+      "author": "Cbaile19",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Winston-Salem,_2025-02-28-3.jpg"
+    },
+    {
+      "title": "Tower of First Baptist Church, Winston-Salem, 2025-02-28-1.jpg",
+      "author": "Cbaile19",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tower_of_First_Baptist_Church,_Winston-Salem,_2025-02-28-1.jpg"
+    },
+    {
+      "title": "Top of the tower of First Baptist Church, Winston-Salem, 2025-02-28.jpg",
+      "author": "Cbaile19",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_of_the_tower_of_First_Baptist_Church,_Winston-Salem,_2025-02-28.jpg"
+    },
+    {
+      "title": "First Baptist Church, Winston-Salem, NC (49031221092).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Winston-Salem,_NC_(49031221092).jpg"
+    },
+    {
+      "title": "First Baptist Church, Winston-Salem, NC (49030497913).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Winston-Salem,_NC_(49030497913).jpg"
+    },
+    {
+      "title": "First Baptist Church, Winston-Salem, NC (49031221787).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church,_Winston-Salem,_NC_(49031221787).jpg"
+    },
+    {
+      "title": "NC OneMap Orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "USGS NAIP Plus orthoimagery",
+      "author": "USGS / USDA",
+      "license": "Public domain",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer"
+    }
+  ],
+  "file": "models/wsnc-first-baptist-church.glb",
+  "detail": "models/wsnc-first-baptist-church.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/wsnc-first-baptist-church.ts"
+}

@@ -9,6 +9,7 @@ import { osmRef, placementBounds } from '../src/placement'
 import type { Asset } from '../src/release'
 import { hydrateIcons } from './icons'
 import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } from './landmark-map'
+import { reflectSky } from './metal'
 import { lightPreview, nightGlb } from './night-model'
 import { terrainPatch, withTerrain } from './terrain-patch'
 import { commitFile, commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink, REPO } from './viewer-source'
@@ -530,6 +531,7 @@ function scaleZoom() {
   viewer.zoomSensitivity = Math.min(1, viewer.getCameraOrbit().radius / (2 * Math.hypot(x, y, z)))
 }
 viewer.addEventListener('load', () => {
+  reflectSky(viewer, dark)
   $('model-status').textContent = ''
   scaleZoom()
 })

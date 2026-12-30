@@ -2,8 +2,8 @@
   "id": "carowinds-thunder-striker",
   "name": "Thunder Striker",
   "model": "carowinds-thunder-striker",
-  "lng": -80.9390471,
-  "lat": 35.1012365,
+  "lng": -80.9390553,
+  "lat": 35.10125,
   "bearing": 0,
   "elevation": 0,
   "minzoom": 15,
@@ -19,7 +19,11 @@
     "way/890902052",
     "way/890902053",
     "way/890902045",
-    "way/890901418"
+    "way/890901418",
+    "way/241556397",
+    "way/895342839",
+    "way/895342840",
+    "way/890901693"
   ],
   "place": "carowinds"
 }

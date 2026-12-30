@@ -1,0 +1,88 @@
+{
+  "id": "copenhagen-amalienborg-christian-viii",
+  "file": "models/copenhagen-amalienborg-christian-viii.glb",
+  "detail": "models/copenhagen-amalienborg-christian-viii.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-amalienborg-christian-viii.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "royal",
+    "historic",
+    "rococo",
+    "18th-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kopenhagen - Palais Levetzau - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_-_Palais_Levetzau_-_panoramio.jpg",
+      "author": "giggel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Amalienborg slott detalj 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_slott_detalj_5.jpg",
+      "author": "Trond Arild Ydersbond",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amalienborg Palace (cropped).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_(cropped).jpg",
+      "author": "European Commission / Joshua Andrew Gross",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amalienborg Palace 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_6.jpg",
+      "author": "European Commission / Joshua Andrew Gross",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Amalienborg Palace - aerial view.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_-_aerial_view.jpg",
+      "author": "Rob Deutscher from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amalienborg seen from Marmorkirken.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_seen_from_Marmorkirken.JPG",
+      "author": "SantaC",
+      "license": "PD"
+    },
+    {
+      "title": "Amaliegade cph.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amaliegade_cph.jpg",
+      "author": "芳蘭 徐芳蘭",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Amalienborg slott 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Amalienborg_slott_2.jpg",
+      "author": "Trond Arild Ydersbond",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amalienborg (history and names of the four palaces)",
+      "url": "https://en.wikipedia.org/wiki/Amalienborg",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

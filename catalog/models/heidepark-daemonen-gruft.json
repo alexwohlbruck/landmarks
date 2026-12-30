@@ -1,0 +1,48 @@
+{
+  "id": "heidepark-daemonen-gruft",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "ride",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/heidepark-daemonen-gruft.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOP20 aerial, 2026-05-02",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "DOM1 and DGM1 height models, 2017-03-22",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com"
+    },
+    {
+      "title": "Flug der Dämonen (28380547421).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flug_der_D%C3%A4monen_%2828380547421%29.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/heidepark-daemonen-gruft.glb",
+  "source": "generators/heidepark-daemonen-gruft.ts"
+}

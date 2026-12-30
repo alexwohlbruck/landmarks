@@ -1,0 +1,75 @@
+{
+  "id": "neubrandenburg-st-josef-st-lukas",
+  "file": "models/neubrandenburg-st-josef-st-lukas.glb",
+  "detail": "models/neubrandenburg-st-josef-st-lukas.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/neubrandenburg-st-josef-st-lukas.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Neubrandenburg's Catholic parish church of 1980: two saddle-shaped concrete shell roofs by Ulrich Müther over yellow clinker walls set like saw teeth, with tall ribbon windows between them.",
+  "tags": [
+    "church",
+    "modernist",
+    "concrete-shell"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "NB-Kath.-Kirche- St.-Josef - St.-Lukas-04-09-2009-034.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Kath.-Kirche-_St.-Josef_-_St.-Lukas-04-09-2009-034.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "NB-Kath.-Kirche- St.-Josef - St.-Lukas-04-09-2009-039.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NB-Kath.-Kirche-_St.-Josef_-_St.-Lukas-04-09-2009-039.jpg",
+      "author": "Botaurus",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kath-NB.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kath-NB.jpg",
+      "author": "Tnemtsoni",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Bundesarchiv Bild 183-W1030-0322, Neubrandenburg, Katholische Pfarrgemeinde, Weihgottesdienst.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-W1030-0322,_Neubrandenburg,_Katholische_Pfarrgemeinde,_Weihgottesdienst.jpg",
+      "author": "Bundesarchiv",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "OpenStreetMap way 95781020",
+      "url": "https://www.openstreetmap.org/way/95781020",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "St. Josef – St. Lukas",
+      "url": "https://de.wikipedia.org/wiki/St._Josef_%E2%80%93_St._Lukas",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOM1/DGM1/DOP",
+      "url": "https://www.geodaten-mv.de/dienste/",
+      "author": "GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

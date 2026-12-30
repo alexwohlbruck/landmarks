@@ -1,0 +1,21 @@
+{
+  "id": "rostock-kirche-warnemuende",
+  "name": "Kirche Warnemünde",
+  "model": "rostock-kirche-warnemuende",
+  "place": "rostock",
+  "lng": 12.084954,
+  "lat": 54.176829,
+  "bearing": 352.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q568131",
+  "replaces": [
+    "way/34356531",
+    "way/205244723",
+    "way/205244724",
+    "way/205244725",
+    "way/205244726",
+    "way/205244727",
+    "way/205244728"
+  ]
+}

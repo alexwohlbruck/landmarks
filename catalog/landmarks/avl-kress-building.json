@@ -1,0 +1,14 @@
+{
+  "id": "avl-kress-building",
+  "name": "S. H. Kress Building",
+  "model": "avl-kress-building",
+  "place": "asheville-area",
+  "lng": -82.5528524,
+  "lat": 35.5950884,
+  "bearing": -15.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/379485745"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "stuttgart-grabkapelle",
+  "name": "Grabkapelle auf dem Württemberg",
+  "model": "stuttgart-grabkapelle",
+  "place": "stuttgart",
+  "lng": 9.26874,
+  "lat": 48.78204,
+  "bearing": -19,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/77096076"
+  ],
+  "wikidata": "Q1540851"
+}

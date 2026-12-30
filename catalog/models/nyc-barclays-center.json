@@ -19,8 +19,106 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "SHoP Architects",
+      "kind": "organization",
+      "role": "architect of the facade and canopy (2012)",
+      "url": "https://www.shoparc.com/projects/barclays-center/"
+    },
+    {
+      "name": "Ellerbe Becket (AECOM)",
+      "kind": "organization",
+      "role": "architect of the arena (2012)",
+      "url": "https://en.wikipedia.org/wiki/Ellerbe_Becket"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Barclays Center - front view.jpg",
+      "author": "Bf0325",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center_-_front_view.jpg"
+    },
+    {
+      "title": "Barclays Center - 2026 (55268559424).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center_-_2026_(55268559424).jpg"
+    },
+    {
+      "title": "Barclays Center 17 January 2024.jpg",
+      "author": "Emabarto01",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center_17_January_2024.jpg"
+    },
+    {
+      "title": "Barclays Center from Flatbush.jpg",
+      "author": "Andrew nyr",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center_from_Flatbush.jpg"
+    },
+    {
+      "title": "Barclays Center, Brooklyn New York, 2023.jpg",
+      "author": "Weber Areiv",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center,_Brooklyn_New_York,_2023.jpg"
+    },
+    {
+      "title": "Barclays Center (54458684337).jpg",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center_(54458684337).jpg"
+    },
+    {
+      "title": "BarclayCenter-2 (48034233762).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:BarclayCenter-2_(48034233762).jpg"
+    },
+    {
+      "title": "Barclays Center main entrance night 2012-09-29.jpg",
+      "author": "Undeviginti",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center_main_entrance_night_2012-09-29.jpg"
+    },
+    {
+      "title": "Barclays Center Rain Night.jpg",
+      "author": "Mikhail Kim",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center_Rain_Night.jpg"
+    },
+    {
+      "title": "Barclays Center Brooklyn text logo.svg",
+      "author": "Unknown author",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Barclays_Center_Brooklyn_text_logo.svg"
+    },
+    {
+      "title": "USGS NAIP orthophotos",
+      "author": "USGS / USDA",
+      "license": "Public domain",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity",
+      "author": "USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "Barclays Center (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Barclays_Center"
+    }
+  ],
+  "detail": "models/nyc-barclays-center.detail.glb",
+  "detailZoom": 16
 }

@@ -1,0 +1,14 @@
+{
+  "id": "carowinds-airwalker",
+  "name": "The Airwalker",
+  "model": "carowinds-airwalker",
+  "lng": -80.941603,
+  "lat": 35.1002393,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/1205508830"
+  ],
+  "place": "carowinds"
+}

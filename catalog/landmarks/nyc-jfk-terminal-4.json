@@ -9,7 +9,9 @@
   "elevation": 0,
   "minzoom": 14,
   "replaces": [
-    "way/284907688"
+    "relation/22764807",
+    "way/284907688",
+    "way/284907757"
   ],
   "wikidata": "Q55855382"
 }

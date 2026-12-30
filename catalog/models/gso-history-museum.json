@@ -1,0 +1,176 @@
+{
+  "id": "gso-history-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "historic",
+    "former-church",
+    "romanesque-revival",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/gso-history-museum.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "L. B. Valk and Son",
+      "kind": "organization",
+      "role": "architect of the church (1892)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000603"
+    },
+    {
+      "name": "Charles Christian Hook",
+      "kind": "person",
+      "role": "architect of the Smith Memorial Building (1903)",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000211"
+    },
+    {
+      "name": "William C. Holleyman Jr.",
+      "kind": "person",
+      "role": "architect of the 1938 conversion and link",
+      "url": "https://ncarchitects.lib.ncsu.edu/people/P000548"
+    }
+  ],
+  "references": [
+    {
+      "title": "Old First Presbyterian Church (Richardson Civic Center), Greensboro, NC (48988031021).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_First_Presbyterian_Church_(Richardson_Civic_Center),_Greensboro,_NC_(48988031021).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Old First Presbyterian Church (Richardson Civic Center), Greensboro, NC (48987473438).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_First_Presbyterian_Church_(Richardson_Civic_Center),_Greensboro,_NC_(48987473438).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Richardson Civic Center, Greensboro, NC (48987468183).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Richardson_Civic_Center,_Greensboro,_NC_(48987468183).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Old First Presbyterian Church (Richardson Civic Center), Greensboro, NC (48987466003).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_First_Presbyterian_Church_(Richardson_Civic_Center),_Greensboro,_NC_(48987466003).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Smith Memorial Building (Richardson Civic Center), Greensboro, NC (48987474113).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith_Memorial_Building_(Richardson_Civic_Center),_Greensboro,_NC_(48987474113).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Smith Memorial Building (Richardson Civic Center), Greensboro, NC (48987474218).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith_Memorial_Building_(Richardson_Civic_Center),_Greensboro,_NC_(48987474218).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Smith Memorial Building (Richardson Civic Center), Greensboro, NC (48987467023).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith_Memorial_Building_(Richardson_Civic_Center),_Greensboro,_NC_(48987467023).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Smith Memorial Building (Richardson Civic Center), Greensboro, NC (48987474758).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith_Memorial_Building_(Richardson_Civic_Center),_Greensboro,_NC_(48987474758).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Smith Memorial Building (Richardson Civic Center), Greensboro, NC (48988033656).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith_Memorial_Building_(Richardson_Civic_Center),_Greensboro,_NC_(48988033656).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Smith Memorial Building (Richardson Civic Center), Greensboro, NC (48987464028).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith_Memorial_Building_(Richardson_Civic_Center),_Greensboro,_NC_(48987464028).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "History Museum Addition, (Richardson Civic Center), Greensboro, NC (48987464913).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:History_Museum_Addition,_(Richardson_Civic_Center),_Greensboro,_NC_(48987464913).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "History Museum Addition, (Richardson Civic Center), Greensboro, NC (48987475128).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:History_Museum_Addition,_(Richardson_Civic_Center),_Greensboro,_NC_(48987475128).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "History Museum Addition, (Richardson Civic Center), Greensboro, NC (48988229502).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:History_Museum_Addition,_(Richardson_Civic_Center),_Greensboro,_NC_(48988229502).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Smith Memorial Building (Richardson Civic Center), Greensboro, NC (48988217152).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Smith_Memorial_Building_(Richardson_Civic_Center),_Greensboro,_NC_(48988217152).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Old First Presbyterian Church (Richardson Civic Center), Greensboro, NC (48987470908).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_First_Presbyterian_Church_(Richardson_Civic_Center),_Greensboro,_NC_(48987470908).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Old First Presbyterian Church (Richardson Civic Center), Greensboro, NC (48988029741).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_First_Presbyterian_Church_(Richardson_Civic_Center),_Greensboro,_NC_(48988029741).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Greensboro Historical Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Greensboro_Historical_Museum.jpg",
+      "author": "Indy beetle",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Greensboro Historical Museum.jpg 360^ Pan - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Greensboro_Historical_Museum.jpg_360%5E_Pan_-_panoramio.jpg",
+      "author": "Greensboro, NC (panoramio)",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "First Presbyterian Church, Smith Memorial Building, and First Presbyterian Church Cemetery (National Register nomination GF0178)",
+      "url": "https://files.nc.gov/ncdcr/nr/GF0178.pdf",
+      "author": "North Carolina State Historic Preservation Office"
+    },
+    {
+      "title": "First Presbyterian Church, Greensboro",
+      "url": "https://ncarchitects.lib.ncsu.edu/buildings/B003369",
+      "author": "North Carolina Architects & Builders"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2010, 2012-2015, 2016-2019, latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/gso-history-museum.glb",
+  "source": "generators/gso-history-museum.ts"
+}

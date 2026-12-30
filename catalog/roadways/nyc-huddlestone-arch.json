@@ -1,0 +1,20 @@
+{
+  "landmark": "nyc-huddlestone-arch",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 5.26,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [648888147],
+      "spread": 0.01,
+      "line": [
+        [-73.9556431, 40.795757, 10.44],
+        [-73.955668, 40.7957984, 10.49],
+        [-73.9556878, 40.7958419, 10.53]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}

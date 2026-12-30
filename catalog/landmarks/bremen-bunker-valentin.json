@@ -1,0 +1,17 @@
+{
+  "id": "bremen-bunker-valentin",
+  "name": "Denkort Bunker Valentin",
+  "model": "bremen-bunker-valentin",
+  "place": "bremen",
+  "wikidata": "Q466256",
+  "lng": 8.503059,
+  "lat": 53.217401,
+  "bearing": 17.66,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/161529403",
+    "way/222404582",
+    "way/222404583"
+  ]
+}

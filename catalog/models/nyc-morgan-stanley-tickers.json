@@ -5,11 +5,11 @@
   "type": "other",
   "tags": [
     "sign",
-    "neon",
     "billboard",
     "times-square"
   ],
   "reviewStatus": "unreviewed",
+  "description": "The signs of 1585 Broadway as they were in May 2026: two loops of LED panel round the corner of 47th Street, put up in place of the old tickers and still switched off, and Morgan Stanley's name on the crown. Signage only; the building stays the map's extrusion.",
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -23,6 +23,30 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Gwathmey Siegel & Associates Architects",
+      "kind": "organization",
+      "role": "design architect of the building (1990)",
+      "url": "https://en.wikipedia.org/wiki/Gwathmey_Siegel_%26_Associates_Architects"
+    },
+    {
+      "name": "Emery Roth & Sons",
+      "kind": "organization",
+      "role": "architect of the building with Gwathmey Siegel (1990)",
+      "url": "https://en.wikipedia.org/wiki/Emery_Roth"
+    },
+    {
+      "name": "Gensler",
+      "kind": "organization",
+      "role": "architect of the renewed lower storeys that carry the screens (2020s)",
+      "url": "https://www.gensler.com/"
     }
   ],
   "references": [
@@ -33,42 +57,20 @@
       "license": "CC BY 2.0"
     },
     {
-      "title": "MorganStanley HQ TimesSquare May 2019.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:MorganStanley_HQ_TimesSquare_May_2019.jpg",
-      "author": "Icc1977",
-      "license": "CC BY-SA 4.0"
-    },
-    {
-      "title": "Morgan Stanley Times Square.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:Morgan_Stanley_Times_Square.jpg",
-      "author": "PLBechly",
-      "license": "CC BY-SA 4.0"
-    },
-    {
-      "title": "Times Sq Nov 2021 177.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Nov_2021_177.jpg",
-      "author": "Epicgenius",
-      "license": "CC BY-SA 4.0"
-    },
-    {
-      "title": "The Morgan Stanley Building (WTM by official-ly cool 112).jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:The_Morgan_Stanley_Building_(WTM_by_official-ly_cool_112).jpg",
-      "author": "Wikipedia Takes Manhattan participant team",
-      "license": "CC BY-SA 3.0"
-    },
-    {
-      "title": "Morgan Stanley on Times Square.JPG",
-      "url": "https://commons.wikimedia.org/wiki/File:Morgan_Stanley_on_Times_Square.JPG",
-      "author": "Jenix89",
-      "license": "Public domain"
-    },
-    {
       "title": "1585 Broadway - Morgan Stanley Building (55283615766).jpg",
       "url": "https://commons.wikimedia.org/wiki/File:1585_Broadway_-_Morgan_Stanley_Building_(55283615766).jpg",
       "author": "Ajay Suresh",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "1585 Broadway (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/1585_Broadway",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-morgan-stanley-tickers.glb",
+  "detail": "models/nyc-morgan-stanley-tickers.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-morgan-stanley-tickers.ts"
 }

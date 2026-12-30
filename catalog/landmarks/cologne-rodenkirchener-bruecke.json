@@ -1,0 +1,17 @@
+{
+  "id": "cologne-rodenkirchener-bruecke",
+  "name": "Rodenkirchener Brücke",
+  "model": "cologne-rodenkirchener-bruecke",
+  "place": "cologne",
+  "lng": 6.990526238,
+  "lat": 50.899674602,
+  "bearing": -53.77286,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q317993",
+  "replaces": [
+    "way/375987759",
+    "way/824218836",
+    "way/824218837"
+  ]
+}

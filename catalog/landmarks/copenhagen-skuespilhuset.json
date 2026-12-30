@@ -1,0 +1,19 @@
+{
+  "id": "copenhagen-skuespilhuset",
+  "name": "Royal Danish Playhouse",
+  "model": "copenhagen-skuespilhuset",
+  "place": "copenhagen",
+  "lng": 12.594702,
+  "lat": 55.680072,
+  "bearing": 114.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q4568402",
+  "replaces": [
+    "way/25701472",
+    "way/541675797",
+    "way/541675798",
+    "way/541675799",
+    "way/541675800"
+  ]
+}

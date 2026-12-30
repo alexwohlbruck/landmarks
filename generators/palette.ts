@@ -12,7 +12,7 @@
  * `stone` and `roof`, so a landmark still sits among the pale extrusions
  * around it. STYLE.md says when one is justified.
  */
-export type Swatch = { name: string; color: number; roughness?: number }
+export type Swatch = { name: string; color: number; roughness?: number; metal?: number }
 
 export const PALETTE = {
   /** Masonry and render; the map's own light building colour. */
@@ -34,10 +34,27 @@ export const PALETTE = {
   terracotta: { name: 'terracotta', color: 0xad6854, roughness: 0.9 },
 } satisfies Record<string, Swatch>
 
-/** A landmark-specific finish, e.g. `finish('boa-granite', 0xd9cbc1)`. */
-export function finish(name: string, color: number, roughness = 0.85): Swatch {
+/**
+ * The lenses of floodlights and other light fittings big enough to see by day:
+ * pale glass by day, lit at night. Never draw a lamp with `window` or `glass`,
+ * which mirror the sky.
+ */
+export const FLOODLIGHT: Swatch = { name: 'neon-floodlight', color: 0xe6e8e4, roughness: 0.6 }
+
+/**
+ * How many materials a model may have: six in the low model, twelve in a
+ * detail one. A light (`neon-floodlight`, `neon-lantern`) may be a seventh in
+ * the low model, so that no colour is given up for the lamps.
+ */
+export const materialLimit = (names: string[], detail = false) => (detail ? 12 : names.some((n) => /^neon-(floodlight|lantern)/.test(n)) ? 7 : 6)
+
+/**
+ * A landmark-specific finish, e.g. `finish('boa-granite', 0xd9cbc1)`. `metal`
+ * is for bare, clean metal only: `finish('gold-leaf', 0xe8bf5a, 0.25, 1)`.
+ */
+export function finish(name: string, color: number, roughness = 0.85, metal = 0): Swatch {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`finish name must be a slug: ${name}`)
-  return { name, color, roughness }
+  return { name, color, roughness, ...(metal ? { metal } : {}) }
 }
 
 /** A second window colour on one model needs its own name: `window-2`, `window-3`. */

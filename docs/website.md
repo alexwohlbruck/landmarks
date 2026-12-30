@@ -32,7 +32,10 @@ true height, the same terrain Parchment draws and the models are built on.
 Models stand on it the way Parchment stands them, whole and never bent to the
 ground: the base on the lowest ground under the model, or, for a model built
 over the terrain (a coaster, a bridge with feet on the ground), its own ground
-on the map's.
+on the map's. Under a flat model the terrain is brought down to a smooth
+surface from the ground just outside it, as Parchment does, because lidar
+counts podiums and stands as ground and can be older than the building. It is
+only ever lowered. See `web/ground-fills.ts`.
 
 So that the relief reads on the pale basemap, the map shades it: a hillshade
 from the same Mapterhorn tiles, lit from the north-west, under the rivers,
