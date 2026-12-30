@@ -21,6 +21,11 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Ellen Krotz",
+      "kind": "person",
+      "role": "architect of the building (1964)"
     }
   ],
   "detail": "models/kiel-uni-hochhaus.detail.glb",
@@ -79,6 +84,11 @@
       "url": "https://commons.wikimedia.org/wiki/File:Beleuchtetes_Unihochhaus_Kiel.jpg",
       "author": "Christian Alexander Tietgen",
       "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Die architektonische Entwicklung der CAU (p. 192)",
+      "url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/macau_derivate_00000286//CAU_01_07_Kap_Beuckers.pdf",
+      "author": "Klaus Gereon Beuckers"
     }
   ],
   "file": "models/kiel-uni-hochhaus.glb",
