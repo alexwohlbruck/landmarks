@@ -41,6 +41,12 @@
   ],
   "references": [
     {
+      "title": "Lombardsbrücke (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Lombardsbr%C3%BCcke",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
       "title": "S-Bahn auf der Lombardsbrücke, Hamburg-9090.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:S-Bahn_auf_der_Lombardsbr%C3%BCcke,_Hamburg-9090.jpg",
       "author": "Raimond Spekking",
@@ -111,12 +117,6 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
-    },
-    {
-      "title": "Lombardsbrücke (German Wikipedia)",
-      "url": "https://de.wikipedia.org/wiki/Lombardsbr%C3%BCcke",
-      "author": "Wikipedia contributors",
-      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/hamburg-lombardsbruecke.glb",
