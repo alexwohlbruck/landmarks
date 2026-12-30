@@ -20,6 +20,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -58,8 +70,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sports_Authority_Field_at_Mile_High.jpg",
       "author": "Jeffrey Beall",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "EmpowerFieldAtMileHigh 2026 SEA@DEN.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:EmpowerFieldAtMileHigh_2026_SEA@DEN.jpg",
+      "author": "MhcL947",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Broncos Bleachers.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Broncos_Bleachers.JPG",
+      "author": "Jkinsocal",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Denver Colorado Invesco Field at Mile High.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Denver_Colorado_Invesco_Field_at_Mile_High.jpg",
+      "author": "compujeramey",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "INVESCO Field at Mile High-upper ring.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:INVESCO_Field_at_Mile_High-upper_ring.jpg",
+      "author": "Laura Hertzfeld",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "SAF at Mile High AFC Championship interior.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SAF_at_Mile_High_AFC_Championship_interior.jpg",
+      "author": "Thelastcanadian",
+      "license": "CC BY-SA 3.0"
     }
   ],
   "file": "models/den-empower-field.glb",
-  "source": "generators/den-empower-field.ts"
+  "source": "generators/den-empower-field.ts",
+  "detail": "models/den-empower-field.detail.glb",
+  "detailZoom": 16
 }

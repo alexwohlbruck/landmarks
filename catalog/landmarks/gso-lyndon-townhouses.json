@@ -1,0 +1,18 @@
+{
+  "id": "gso-lyndon-townhouses",
+  "name": "Lyndon Street Townhouses",
+  "model": "gso-lyndon-townhouses",
+  "lng": -79.7851486,
+  "lat": 36.0713283,
+  "bearing": 0.9,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/414245595",
+    "way/414245596",
+    "way/414245597",
+    "way/414245598"
+  ],
+  "wikidata": "Q19986880",
+  "place": "greensboro-area"
+}

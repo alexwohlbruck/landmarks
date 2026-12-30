@@ -1,0 +1,15 @@
+{
+  "id": "avl-biltmore-house",
+  "name": "Biltmore House",
+  "model": "avl-biltmore-house",
+  "place": "asheville-area",
+  "lng": -82.553035,
+  "lat": 35.5407873,
+  "bearing": 15,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q585521",
+  "replaces": [
+    "way/225453264"
+  ]
+}

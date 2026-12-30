@@ -1,0 +1,20 @@
+{
+  "id": "cologne-hohenzollernbruecke",
+  "name": "Hohenzollernbrücke",
+  "model": "cologne-hohenzollernbruecke",
+  "place": "cologne",
+  "lng": 6.9657,
+  "lat": 50.94144,
+  "bearing": 0.25,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q696762",
+  "replaces": [
+    "way/268130024",
+    "way/258521129",
+    "way/268661322",
+    "way/268663549",
+    "way/823881793",
+    "way/823881794"
+  ]
+}

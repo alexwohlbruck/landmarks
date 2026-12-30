@@ -1,0 +1,16 @@
+{
+  "id": "hamburg-laeiszhalle",
+  "name": "Laeiszhalle",
+  "model": "hamburg-laeiszhalle",
+  "place": "hamburg",
+  "lng": 9.981095,
+  "lat": 53.55608,
+  "bearing": 43.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q881121",
+  "replaces": [
+    "way/257675372",
+    "way/1357562103"
+  ]
+}

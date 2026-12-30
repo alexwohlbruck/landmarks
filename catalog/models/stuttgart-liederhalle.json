@@ -1,0 +1,130 @@
+{
+  "id": "stuttgart-liederhalle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "modern",
+    "postwar",
+    "concrete"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Concert hall complex of 1956 by Adolf Abel and Rolf Gutbrod, three halls of different shapes clad in concrete, stone mosaic and glass brick, grouped round a low glazed foyer.",
+  "detail": "models/stuttgart-liederhalle.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Kultur & Kongresszentrum Liederhalle seen from the southern side (Schloßstraße in Stuttgart)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kultur_%26_Kongresszentrum_Liederhalle_seen_from_the_southern_side_(Schlo%C3%9Fstra%C3%9Fe_in_Stuttgart).jpg",
+      "author": "Robert von Oliva (naruciakk)",
+      "license": "CC0"
+    },
+    {
+      "title": "Blick vom Max-Kade-Haus Stuttgart 2007 (Alter Fritz) 39",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Max-Kade-Haus_Stuttgart_2007_(Alter_Fritz)_39.JPG",
+      "author": "Alter Fritz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Blick vom Max-Kade-Haus Stuttgart 2007 (Alter Fritz) 23",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Max-Kade-Haus_Stuttgart_2007_(Alter_Fritz)_23.JPG",
+      "author": "Alter Fritz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liederhalle Stuttgart, 006",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle_Stuttgart,_006.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liederhalle Stuttgart, 007",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle_Stuttgart,_007.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liederhalle-Stuttgart-Beethovensaal-09-2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle-Stuttgart-Beethovensaal-09-2017.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Liederhalle-Stuttgart-Beethovensaal-Liederkranz-09-2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle-Stuttgart-Beethovensaal-Liederkranz-09-2017.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Liederhalle-Stuttgart-Mozartsaal-09-2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle-Stuttgart-Mozartsaal-09-2017.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Liederhalle Stuttgart, 004",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle_Stuttgart,_004.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liederhalle Stuttgart, 005",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle_Stuttgart,_005.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liederhalle Stuttgart pjt1",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle_Stuttgart_pjt1.jpg",
+      "author": "Pjt56",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liederhalle Stuttgart, 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Liederhalle_Stuttgart,_001.jpg",
+      "author": "Gerd Leibrock",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Part of the Kultur & Kongresszentrum Liederhalle seen from the Berliner Platz in Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Part_of_the_Kultur_%26_Kongresszentrum_Liederhalle_seen_from_the_Berliner_Platz_in_Stuttgart.jpg",
+      "author": "Robert von Oliva (naruciakk)",
+      "license": "CC0"
+    },
+    {
+      "title": "Stuttgart Liederhalle-13-06-ed 070",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Liederhalle-13-06-ed_070.jpg",
+      "author": "Kamahele",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart RoessleParade P1220061",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_RoessleParade_P1220061.JPG",
+      "author": "JuergenG",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/stuttgart-liederhalle.glb",
+  "source": "generators/stuttgart-liederhalle.ts"
+}

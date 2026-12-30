@@ -1,0 +1,14 @@
+{
+  "id": "dur-asbury-methodist-church",
+  "name": "Asbury United Methodist Church",
+  "model": "dur-asbury-methodist-church",
+  "place": "durham-area",
+  "lng": -78.9180262,
+  "lat": 36.0102683,
+  "bearing": 2.99,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/75583900"
+  ]
+}

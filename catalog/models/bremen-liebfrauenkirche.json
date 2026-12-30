@@ -1,0 +1,225 @@
+{
+  "id": "bremen-liebfrauenkirche",
+  "file": "models/bremen-liebfrauenkirche.glb",
+  "source": "generators/bremen-liebfrauenkirche.ts",
+  "detail": "models/bremen-liebfrauenkirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "towers"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Gothic hall church beside the Bremen town hall, with two unequal west towers: a stout one under a hipped roof and an 84 m one with a needle spire.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "867Bremen LiebfrauenK. Schiff + Nordturm v. O..jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:867Bremen_LiebfrauenK._Schiff_+_Nordturm_v._O..jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "868Bremen LiebfrauenK. beide Türme v N.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:868Bremen_LiebfrauenK._beide_Türme_v_N.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "846 ULF Türme v SW.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:846_ULF_Türme_v_SW.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "90268 Bremen ULF v NW.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:90268_Bremen_ULF_v_NW.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "90257 Bremen ULF Nordseite, h-18.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:90257_Bremen_ULF_Nordseite,_h-18.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "864Bremen LiebfrauenK. Schiff aus Katharinenstr.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:864Bremen_LiebfrauenK._Schiff_aus_Katharinenstr.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "264 ULF Organistenhaus SW Giebel..JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:264_ULF_Organistenhaus_SW_Giebel..JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Liebfrauenkirche von W956.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Liebfrauenkirche_von_W956.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Liebfrauenkirche aus der Hakenstr996.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Liebfrauenkirche_aus_der_Hakenstr996.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Liebfrauenkirche vom Markt963.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Liebfrauenkirche_vom_Markt963.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "421 ULF Nordschiff Ostfassade v O.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:421_ULF_Nordschiff_Ostfassade_v_O.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50031ULF Nordschiff v NO.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:50031ULF_Nordschiff_v_NO.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "848 ULF Südturm v W.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:848_ULF_Südturm_v_W.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50403 ULF Westfassade aufwärts.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:50403_ULF_Westfassade_aufwärts.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "943 ULF Südturm Ostseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:943_ULF_Südturm_Ostseite.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "834Bremen Liebfrauenkirche aus Katharinenstr.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:834Bremen_Liebfrauenkirche_aus_Katharinenstr.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50729ULF Türme v S.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:50729ULF_Türme_v_S.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "837Bremen Liebfrauenkirche Türme von N.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:837Bremen_Liebfrauenkirche_Türme_von_N.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "829 ULF zw. südl. Ostfenster u. Chor.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:829_ULF_zw._südl._Ostfenster_u._Chor.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Neues Rathaus NO16-10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Neues_Rathaus_NO16-10.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Unser-Lieben-Frauen-Kirche -- 2021 -- 6366.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Unser-Lieben-Frauen-Kirche_--_2021_--_6366.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Unser-Lieben-Frauen-Kirche -- 2021 -- 6368.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Unser-Lieben-Frauen-Kirche_--_2021_--_6368.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Unser-Lieben-Frauen-Kirche -- 2021 -- 6390.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Unser-Lieben-Frauen-Kirche_--_2021_--_6390.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Rathaus -- 2021 -- 6356 (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Rathaus_--_2021_--_6356_(2).jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Liebfrauenkirche, Anbau.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Liebfrauenkirche,_Anbau.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Altstadt bremen 2019-04-19 (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt_bremen_2019-04-19_(1).jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altstadt bremen 2019-04-19 (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt_bremen_2019-04-19_(3).jpg",
+      "author": "Z thomas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Organistenhaus Unser Lieben Frauen Kirche Bremen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Organistenhaus_Unser_Lieben_Frauen_Kirche_Bremen.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Organistenhaus, Unser Lieben Frauen Kirchhof 27.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Organistenhaus,_Unser_Lieben_Frauen_Kirchhof_27.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bremen kosciol Marii Panny 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_kosciol_Marii_Panny_3.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

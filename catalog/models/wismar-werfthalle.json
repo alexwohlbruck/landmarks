@@ -1,0 +1,111 @@
+{
+  "id": "wismar-werfthalle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "shipyard",
+    "dock-hall",
+    "industrial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The covered building dock of the Wismar shipyard, about 395 m long and 72 m high, clad in vertical stripes of white, aqua and grey, with the dock gate facing the harbour.",
+  "detail": "models/wismar-werfthalle.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Disney Adventure (54735682746)",
+      "url": "https://commons.wikimedia.org/wiki/File:Disney_Adventure_(54735682746).jpg",
+      "author": "Steffen Zahn",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wismar Werfthalle 2024-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Werfthalle_2024-12.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Kuhweide 2024-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Kuhweide_2024-12.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Marienkirche Panorama Heiligengeistkirche Hafen",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Marienkirche_Panorama_Heiligengeistkirche_Hafen.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Werfthalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Werfthalle.jpg",
+      "author": "E-W",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MVW Wismar kl",
+      "url": "https://commons.wikimedia.org/wiki/File:MVW_Wismar_kl.jpg",
+      "author": "Sebastian Krauleidis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Hafen Werft. 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Hafen_Werft._2.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismarer Werft",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismarer_Werft.JPG",
+      "author": "Dolos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Cadastre (ALKIS)",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "MV Werften Wismar (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/MV_Werften_Wismar",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/wismar-werfthalle.glb",
+  "source": "generators/wismar-werfthalle.ts"
+}

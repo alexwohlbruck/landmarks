@@ -1,0 +1,15 @@
+{
+  "id": "bremen-stadtwaage",
+  "name": "Stadtwaage",
+  "model": "bremen-stadtwaage",
+  "place": "bremen",
+  "wikidata": "Q2328376",
+  "lng": 8.8054962,
+  "lat": 53.0764424,
+  "bearing": 37,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/163732574"
+  ]
+}

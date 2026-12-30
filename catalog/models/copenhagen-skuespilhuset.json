@@ -1,0 +1,112 @@
+{
+  "id": "copenhagen-skuespilhuset",
+  "file": "models/copenhagen-skuespilhuset.glb",
+  "detail": "models/copenhagen-skuespilhuset.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-skuespilhuset.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theatre",
+    "performing-arts",
+    "contemporary",
+    "waterfront",
+    "copper"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Copenhagen Skuespilhuset IMG 5471",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Skuespilhuset_IMG_5471.jpg",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen playhouse",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_playhouse.jpg",
+      "author": "FlügelRad.",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Copenhagen (37639278500)",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_(37639278500).jpg",
+      "author": "Jorge Láscar from Melbourne, Australia",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "København - Skuespilhuset (30697635860)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Skuespilhuset_(30697635860).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kopenhagen Mai 2009 PD 084",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_084.JPG",
+      "author": "Dornum72",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "110916 Lundgaard & Tranberg Playhouse 09 (7000167296)",
+      "url": "https://commons.wikimedia.org/wiki/File:110916_Lundgaard_%26_Tranberg_Playhouse_09_(7000167296).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Copenhagen Harbour 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Harbour_2.jpg",
+      "author": "European Commission",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "København - Skuespilhuset (30698103120)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_-_Skuespilhuset_(30698103120).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "110916 Lundgaard & Tranberg Playhouse 07 (7000168344)",
+      "url": "https://commons.wikimedia.org/wiki/File:110916_Lundgaard_%26_Tranberg_Playhouse_07_(7000168344).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "110916 Lundgaard & Tranberg Playhouse 04 (7146256933)",
+      "url": "https://commons.wikimedia.org/wiki/File:110916_Lundgaard_%26_Tranberg_Playhouse_04_(7146256933).jpg",
+      "author": "cjreddaway",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "20160812 Skuespilhuset Kobenhavn 0223 (28959120676)",
+      "url": "https://commons.wikimedia.org/wiki/File:20160812_Skuespilhuset_Kobenhavn_0223_(28959120676).jpg",
+      "author": "Johan Wessman / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "20201103 Skuespilhuset i Kobenhamn 0148 (50579953861)",
+      "url": "https://commons.wikimedia.org/wiki/File:20201103_Skuespilhuset_i_Kobenhamn_0148_(50579953861).jpg",
+      "author": "Johan Wessman / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kopenhagens neues Schauspielhaus am Abend",
+      "url": "https://commons.wikimedia.org/wiki/File:Kopenhagens_neues_Schauspielhaus_am_Abend.JPG",
+      "author": "Alabama / Martin Künzel",
+      "license": "CC BY 3.0"
+    }
+  ]
+}

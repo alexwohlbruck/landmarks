@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-goler-memorial-church",
+  "name": "Goler Memorial A.M.E. Zion Church",
+  "model": "wsnc-goler-memorial-church",
+  "place": "winston-salem-area",
+  "lng": -80.2415488,
+  "lat": 36.1026559,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/489450080"
+  ],
+  "wikidata": "Q5580471"
+}

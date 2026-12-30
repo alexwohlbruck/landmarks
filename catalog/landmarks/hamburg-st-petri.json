@@ -1,0 +1,27 @@
+{
+  "id": "hamburg-st-petri",
+  "name": "Hauptkirche St. Petri",
+  "model": "hamburg-st-petri",
+  "place": "hamburg",
+  "lng": 9.996721,
+  "lat": 53.550348,
+  "bearing": 357.8,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q535443",
+  "replaces": [
+    "way/34322749",
+    "way/362580557",
+    "way/362580558",
+    "way/362580559",
+    "way/362580560",
+    "way/362580561",
+    "way/362583713",
+    "way/362583714",
+    "way/362583715",
+    "way/362583716",
+    "way/362583719",
+    "way/1327179546",
+    "way/1327179547"
+  ]
+}

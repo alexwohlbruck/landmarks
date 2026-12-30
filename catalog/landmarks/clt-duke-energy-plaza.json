@@ -2,6 +2,8 @@
   "id": "clt-duke-energy-plaza",
   "name": "Duke Energy Plaza",
   "model": "clt-duke-energy-plaza",
+  "detail": "models/clt-duke-energy-plaza.detail.glb",
+  "detailZoom": 16,
   "place": "charlotte-area",
   "lng": -80.8474495,
   "lat": 35.2232334,

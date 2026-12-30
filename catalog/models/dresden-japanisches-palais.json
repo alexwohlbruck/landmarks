@@ -1,0 +1,239 @@
+{
+  "id": "dresden-japanisches-palais",
+  "file": "models/dresden-japanisches-palais.glb",
+  "detail": "models/dresden-japanisches-palais.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-japanisches-palais.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "wikidata": "Q468137",
+  "description": "Baroque four-winged palace on the Elbe in Dresden's Neustadt, begun in 1715 and enlarged by Pöppelmann, Longuelune and de Bodt from 1727 for Augustus the Strong's porcelain, with hollow-curved copper roofs on its corner pavilions, a pedimented portico and a court ringed by Chinese herms.",
+  "tags": [
+    "palace",
+    "museum",
+    "baroque",
+    "chinoiserie"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap relation 6169",
+      "url": "https://www.openstreetmap.org/relation/6169",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "01097 Dresden, Japanisches Palais 01 2023-06-10",
+      "url": "https://commons.wikimedia.org/wiki/File:01097_Dresden,_Japanisches_Palais_01_2023-06-10.jpg",
+      "author": "Hangman'sDeath",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "01097 Dresden, Japanisches Palais 02 2023-06-10",
+      "url": "https://commons.wikimedia.org/wiki/File:01097_Dresden,_Japanisches_Palais_02_2023-06-10.jpg",
+      "author": "Hangman'sDeath",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "20260212.Japanisches Palais.-011",
+      "url": "https://commons.wikimedia.org/wiki/File:20260212.Japanisches_Palais.-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20260212.Japanisches Palais.-012.1",
+      "url": "https://commons.wikimedia.org/wiki/File:20260212.Japanisches_Palais.-012.1.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20260212.Japanisches Palais.-013",
+      "url": "https://commons.wikimedia.org/wiki/File:20260212.Japanisches_Palais.-013.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20260212.Japanisches Palais.-014",
+      "url": "https://commons.wikimedia.org/wiki/File:20260212.Japanisches_Palais.-014.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20260212.Japanisches Palais.-016",
+      "url": "https://commons.wikimedia.org/wiki/File:20260212.Japanisches_Palais.-016.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20260212.Japanisches Palais.-017",
+      "url": "https://commons.wikimedia.org/wiki/File:20260212.Japanisches_Palais.-017.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20260212.Japanisches Palais.-018",
+      "url": "https://commons.wikimedia.org/wiki/File:20260212.Japanisches_Palais.-018.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Courtyard - Japanisches Palais, Dresden - DSC08190",
+      "url": "https://commons.wikimedia.org/wiki/File:Courtyard_-_Japanisches_Palais,_Dresden_-_DSC08190.JPG",
+      "author": "Daderot",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Courtyard - Japanisches Palais, Dresden - DSC08191",
+      "url": "https://commons.wikimedia.org/wiki/File:Courtyard_-_Japanisches_Palais,_Dresden_-_DSC08191.JPG",
+      "author": "Daderot",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Japanisches Palais (Dresden), Innenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Japanisches_Palais_(Dresden),_Innenhof.jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DD-Japanisches Palais-pano",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Japanisches_Palais-pano.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DD-Japanisches-Palais-1",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Japanisches-Palais-1.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DD-Japanisches-Palais-2",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Japanisches-Palais-2.jpg",
+      "author": "SchiDD",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DD-Japanisches-Palais-3",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Japanisches-Palais-3.jpg",
+      "author": "SchiDD",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DD-Blick-Ballonfahrt-3",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Blick-Ballonfahrt-3.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20061110020DR Dresden-Neustadt Japanisches Palais",
+      "url": "https://commons.wikimedia.org/wiki/File:20061110020DR_Dresden-Neustadt_Japanisches_Palais.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20061110050DR Dresden-Neustadt Japanisches Palais",
+      "url": "https://commons.wikimedia.org/wiki/File:20061110050DR_Dresden-Neustadt_Japanisches_Palais.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20061110065DR Dresden-Neustadt Japanisches Palais",
+      "url": "https://commons.wikimedia.org/wiki/File:20061110065DR_Dresden-Neustadt_Japanisches_Palais.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20061110075DR Dresden-Neustadt Japanisches Palais",
+      "url": "https://commons.wikimedia.org/wiki/File:20061110075DR_Dresden-Neustadt_Japanisches_Palais.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20061110095DR Dresden-Neustadt Japanisches Palais",
+      "url": "https://commons.wikimedia.org/wiki/File:20061110095DR_Dresden-Neustadt_Japanisches_Palais.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20070121650DR Dresden Sicht v d Dreikönigskirche nach Süden",
+      "url": "https://commons.wikimedia.org/wiki/File:20070121650DR_Dresden_Sicht_v_d_Dreikönigskirche_nach_Süden.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, das Japanische Palais, Bild 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_das_Japanische_Palais,_Bild_1.JPG",
+      "author": "Dguendel",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Dresden, das Japanische Palais, Bild 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_das_Japanische_Palais,_Bild_2.JPG",
+      "author": "Dguendel",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Japanisches Palais Dresden Aug 2019 SJ Eda P1140352",
+      "url": "https://commons.wikimedia.org/wiki/File:Japanisches_Palais_Dresden_Aug_2019_SJ_Eda_P1140352.jpg",
+      "author": "S. John, Elsterwerda",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Kuppel des japanischen Palais in Dresden 20180810 DSC01200 RAW-Export",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuppel_des_japanischen_Palais_in_Dresden_20180810_DSC01200_RAW-Export.jpg",
+      "author": "PantheraLeo1359531",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Einsatz am Japanischen Palais (1837)",
+      "url": "https://commons.wikimedia.org/wiki/File:Einsatz_am_Japanischen_Palais_(1837).jpg",
+      "author": "Kalispera Dell",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Gurlitt Dresden TecZ 1903 114",
+      "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_114.jpg",
+      "author": "Cornelius Gurlitt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gurlitt Dresden TecZ 1903 115",
+      "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_115.jpg",
+      "author": "Cornelius Gurlitt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gurlitt Dresden TecZ 1903 116",
+      "url": "https://commons.wikimedia.org/wiki/File:Gurlitt_Dresden_TecZ_1903_116.jpg",
+      "author": "Cornelius Gurlitt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20061126195MDR Dresden Blick von der Frauenkirche",
+      "url": "https://commons.wikimedia.org/wiki/File:20061126195MDR_Dresden_Blick_von_der_Frauenkirche.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

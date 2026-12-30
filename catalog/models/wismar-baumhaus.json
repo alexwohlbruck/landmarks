@@ -1,0 +1,131 @@
+{
+  "id": "wismar-baumhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "house",
+    "baroque",
+    "brick",
+    "harbour"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "A small baroque brick harbour house of the first half of the 18th century at the Old Harbour in Wismar, with two \"Schwedenköpfe\" at its door.",
+  "detail": "models/wismar-baumhaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Baumhaus Wismar 2026a",
+      "url": "https://commons.wikimedia.org/wiki/File:Baumhaus_Wismar_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9044",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9044.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-9039",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-9039.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Alter Hafen Baumhaus 17",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Hafen_Baumhaus_17.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Alter Hafen Baumhaus 2010-01-26 049",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Hafen_Baumhaus_2010-01-26_049.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Alter Hafen Baumhaus 2010-01-26 051",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Hafen_Baumhaus_2010-01-26_051.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar, Hafengebäude",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Hafengeb%C3%A4ude.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "\"Schwedenköpfe\" & Stockanker vorm Baumhaus Wismar (2018)",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Schwedenk%C3%B6pfe%22_%26_Stockanker_vorm_Baumhaus_Wismar_(2018).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Baumhaus Schwedenkopf",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Baumhaus_Schwedenkopf.JPG",
+      "author": "Assenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Baumhaus Wismar im letzten Sonnenlicht (2018)",
+      "url": "https://commons.wikimedia.org/wiki/File:Baumhaus_Wismar_im_letzten_Sonnenlicht_(2018).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Kutterpuller 2023-06 a",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Kutterpuller_2023-06_a.jpg",
+      "author": "Mussklprozz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Ostsee (49837214706)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Ostsee_(49837214706).jpg",
+      "author": "Federal Waterways Engineering and Research Institute",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "ALKIS cadastral map",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-baumhaus.glb",
+  "source": "generators/wismar-baumhaus.ts"
+}

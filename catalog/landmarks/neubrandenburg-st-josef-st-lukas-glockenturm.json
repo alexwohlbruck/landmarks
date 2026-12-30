@@ -1,0 +1,14 @@
+{
+  "id": "neubrandenburg-st-josef-st-lukas-glockenturm",
+  "name": "Glockenturm St. Josef – St. Lukas",
+  "model": "neubrandenburg-st-josef-st-lukas-glockenturm",
+  "place": "neubrandenburg",
+  "lng": 13.275057,
+  "lat": 53.554434,
+  "bearing": 335.1,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/466740565"
+  ]
+}

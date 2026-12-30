@@ -1,0 +1,21 @@
+{
+  "id": "rostock-stadthalle",
+  "name": "Stadthalle Rostock",
+  "model": "rostock-stadthalle",
+  "place": "rostock",
+  "lng": 12.125537,
+  "lat": 54.077217,
+  "bearing": 26.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2327255",
+  "replaces": [
+    "way/33774475",
+    "way/204430533",
+    "way/204430590",
+    "way/204430598",
+    "way/204430600",
+    "way/204430605",
+    "way/583515752"
+  ]
+}

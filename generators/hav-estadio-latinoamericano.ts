@@ -62,7 +62,7 @@
  * panels and lettering on the street front are left out.
  */
 import { Part, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { finish, PALETTE, FLOODLIGHT } from './palette'
 import { box, prism, save, type XY } from './atl-flatiron-building'
 import { onWall, rectShape } from './atl-tech-tower'
 
@@ -87,7 +87,7 @@ function resample(p: XY[], n: number): XY[] {
 }
 
 const BLUE = { ...finish('latino-blue', 0x86a7cf), floodlight: (_p: V3, n: V3) => (n[2] > 0.7 ? 0.2 : 0.5) }
-const blue = new Part(), seats = new Part(), roof = new Part(), board = new Part(), tower = new Part()
+const blue = new Part(), seats = new Part(), roof = new Part(), board = new Part(), tower = new Part(), lamp = new Part()
 const metal = tower
 const lerp2 = (a: XY, b: XY, t: number): XY => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 const v = (p: XY, z: number): V3 => [p[0], p[1], z]
@@ -212,7 +212,7 @@ for (const [x, y] of [[-70, 60], [-45, 122], [20, 140], [80, 120], [118, 50], [1
   const fa = ring[2], fb = ring[3] // the face toward home plate (outside to the right of fa→fb?)
   const face = (r === ring ? [ring[2], ring[3]] : [ring[3], ring[2]]) as [XY, XY]
   void fa; void fb
-  onWall(board, face[0], face[1], rectShape(0.8, 2 * hb - 0.8, 44, 50), 0.06)
+  onWall(lamp, face[0], face[1], rectShape(0.8, 2 * hb - 0.8, 44, 50), 0.06)
 }
 
 await save('hav-estadio-latinoamericano', 'Estadio Latinoamericano', [
@@ -221,4 +221,5 @@ await save('hav-estadio-latinoamericano', 'Estadio Latinoamericano', [
   { part: roof, material: finish('latino-roof', 0x6f8885) },
   { part: board, material: finish('latino-board', 0x4a4f57) },
   { part: tower, material: { ...PALETTE.trim, floodlight: () => 0.3 } },
+  { part: lamp, material: FLOODLIGHT },
 ], { height: 51, anchor: [23.118027, -82.376252], bearing: 0 }, 5000)

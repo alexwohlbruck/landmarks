@@ -1,0 +1,124 @@
+{
+  "id": "dresden-goldener-reiter",
+  "file": "models/dresden-goldener-reiter.glb",
+  "detail": "models/dresden-goldener-reiter.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-goldener-reiter.ts",
+  "type": "monument",
+  "collection": "landmarks",
+  "description": "Gilded equestrian statue of Augustus the Strong in Roman scale armour on a rearing horse, driven in copper from 1732 to 1734 and unveiled in 1736 on Dresden's Neustädter Markt, on a dark sandstone pedestal with gilt inscriptions and three octagonal steps.",
+  "tags": [
+    "monument",
+    "statue",
+    "equestrian",
+    "baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap way 235261037",
+      "url": "https://www.openstreetmap.org/way/235261037",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Dresden Goldener Reiter 2015-09",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Goldener_Reiter_2015-09.jpg",
+      "author": "Zinneke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "01097 Dresden, Goldener Reiter 01 2023-06-10",
+      "url": "https://commons.wikimedia.org/wiki/File:01097_Dresden,_Goldener_Reiter_01_2023-06-10.jpg",
+      "author": "Hangman'sDeath",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Goldener Reiter - 1, Dresden",
+      "url": "https://commons.wikimedia.org/wiki/File:Goldener_Reiter_-_1,_Dresden.jpg",
+      "author": "Maros M r a z",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Goldener Reiter Dresden 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Goldener_Reiter_Dresden_04.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden Goldener Reiter Sockel Wappen",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Goldener_Reiter_Sockel_Wappen.jpg",
+      "author": "Andreas Praefcke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Goldener Reiter in der Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Goldener_Reiter_in_der_Nacht.jpg",
+      "author": "Frank H. aus B.",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Goldener Reiter Dresden (24852252409)",
+      "url": "https://commons.wikimedia.org/wiki/File:Goldener_Reiter_Dresden_(24852252409).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2017-06 Dresden (46)",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-06_Dresden_(46).jpg",
+      "author": "Marek Mróz",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dresden, Goldener Reiter im Herbst 2018 014",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Goldener_Reiter_im_Herbst_2018_014.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden, Goldener Reiter im Herbst 2018 022",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Goldener_Reiter_im_Herbst_2018_022.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20200928.Goldener Reiter.(Dresden).-012",
+      "url": "https://commons.wikimedia.org/wiki/File:20200928.Goldener_Reiter.(Dresden).-012.jpg",
+      "author": "Bybbisch94, Christian Gebhardt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20060710170DR Dresden Neustädter Markt Goldener Reiter",
+      "url": "https://commons.wikimedia.org/wiki/File:20060710170DR_Dresden_Neustädter_Markt_Goldener_Reiter.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Goldener Reiter (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Goldener_Reiter_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

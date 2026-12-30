@@ -1,0 +1,18 @@
+{
+  "id": "cologne-kranhaus-nord",
+  "name": "Kranhaus Nord (Pandion Vista)",
+  "model": "cologne-kranhaus-nord",
+  "place": "cologne",
+  "lng": 6.9653292,
+  "lat": 50.9288398,
+  "bearing": 346.82,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/3138412",
+    "way/233333793",
+    "way/233787428",
+    "way/690422916",
+    "way/690422918"
+  ]
+}

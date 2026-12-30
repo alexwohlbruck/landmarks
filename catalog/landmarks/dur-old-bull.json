@@ -1,0 +1,14 @@
+{
+  "id": "dur-old-bull",
+  "name": "Old Bull Building",
+  "model": "dur-old-bull",
+  "place": "durham-area",
+  "lng": -78.9033534,
+  "lat": 35.9947305,
+  "bearing": 33.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/3015730"
+  ]
+}

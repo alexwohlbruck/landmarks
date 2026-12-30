@@ -24,6 +24,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Jack L. Gordon Architects",
+      "kind": "organization",
+      "role": "architect of the ballpark (2001)",
+      "url": "https://jlgordon.com/portfolio-item/brooklyn-cyclones-ballpark/"
     }
   ],
   "references": [
@@ -62,8 +74,88 @@
       "url": "https://commons.wikimedia.org/wiki/File:Cyclones_vs_Renegades_06-24-17_4th_Inning_07.jpg",
       "author": "Tdorante10",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Chairman Foye and Employees Have a Ball at MTA Night with Brooklyn Cyclones (51208543475)",
+      "url": "https://www.flickr.com/photos/61135621@N03/51208543475/",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Chairman Foye and Employees Have a Ball at MTA Night with Brooklyn Cyclones (51207613488)",
+      "url": "https://www.flickr.com/photos/61135621@N03/51207613488/",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Chairman Foye and Employees Have a Ball at MTA Night with Brooklyn Cyclones (51208477215)",
+      "url": "https://www.flickr.com/photos/61135621@N03/51208477215/",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Chairman Foye and Employees Have a Ball at MTA Night with Brooklyn Cyclones (51208175484)",
+      "url": "https://www.flickr.com/photos/61135621@N03/51208175484/",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Chairman Foye and Employees Have a Ball at MTA Night with Brooklyn Cyclones (51206764232)",
+      "url": "https://www.flickr.com/photos/61135621@N03/51206764232/",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Brooklyn Cyclones Game in 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Cyclones_Game_in_2021.jpg",
+      "author": "Lolcow33",
+      "license": "CC0"
+    },
+    {
+      "title": "Brooklyn FC vs DC Power FC (Aug 2026) 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_FC_vs_DC_Power_FC_(Aug_2026)_02.jpg",
+      "author": "Hameltion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tickets",
+      "url": "https://www.flickr.com/photos/10485077@N06/9114077703/",
+      "author": "edenpictures",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Coney Island Surf Av 12 - MCU Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_Surf_Av_12_-_MCU_Park.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Кони-Айленд MCU парк",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BD%D0%B8-%D0%90%D0%B9%D0%BB%D0%B5%D0%BD%D0%B4_MCU_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+      "author": "Multiplicitous",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DSC06283",
+      "url": "https://www.flickr.com/photos/91032395@N00/3728381374/",
+      "author": "The_WB",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "New York State orthophotos, 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "New York State ITS",
+      "license": "public data"
+    },
+    {
+      "title": "Maimonides Park",
+      "url": "https://en.wikipedia.org/wiki/Maimonides_Park",
+      "author": "Wikipedia",
+      "license": "facts only"
     }
   ],
   "file": "models/nyc-maimonides-park.glb",
-  "source": "generators/nyc-maimonides-park.ts"
+  "source": "generators/nyc-maimonides-park.ts",
+  "detail": "models/nyc-maimonides-park.detail.glb",
+  "detailZoom": 16
 }

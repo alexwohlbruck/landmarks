@@ -1,0 +1,17 @@
+{
+  "id": "wsnc-allegacy-stadium",
+  "name": "Allegacy Federal Credit Union Stadium",
+  "model": "wsnc-allegacy-stadium",
+  "place": "winston-salem-area",
+  "wikidata": "Q1028275",
+  "lng": -80.25486,
+  "lat": 36.13072,
+  "bearing": 319.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/119351197",
+    "way/119351198",
+    "way/119351200"
+  ]
+}

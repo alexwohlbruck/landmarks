@@ -99,7 +99,7 @@
  *  - The floodlights are drawn raised (they retract when not in use).
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { face, vadd, vlerp, vmul, vsub } from './seoul-world-cup-stadium'
 import { triangulate } from './chi-aon-center'
 import { RAD, bar, cyl, loftSections, obox, tier, writeLods, type Sec } from './melbourne-mcg'
@@ -190,7 +190,7 @@ const slope = (x: number) => Math.min(4, Math.max(0, 1.9 - 0.021 * x))
 type Bowl = { a: number; z1: number; z2?: number; b?: number; z3?: number; back: number; wall?: Part }
 
 function build(detail: boolean) {
-  const brick = new Part(), white = new Part(), stone = new Part(), roof = new Part(), timber = new Part(), win = new Part()
+  const brick = new Part(), white = new Part(), stone = new Part(), roof = new Part(), timber = new Part(), win = new Part(), lamp = new Part()
   const steps = detail ? 5 : 3
 
   /** A stand's seating section, from the outfield edge to its back wall. */
@@ -421,7 +421,7 @@ function build(detail: boolean) {
     face(white, rings[rings.length - 1], [0, 0, 1])
   }
 
-  // --- Four floodlight masts, raised; the lamp faces glow (window).
+  // --- Four floodlight masts, raised; the lamp faces are `neon-floodlight`.
   for (const [x, y] of [[75.7, 88.4], [71.0, -90.7], [-80.4, 71.6], [-74.3, -87.5]] as XY[]) {
     const L = Math.hypot(x, y), f: V3 = [-x / L, -y / L, 0], s: V3 = [-f[1], f[0], 0]
     cyl(white, x, y, 0.95, 0, 41, detail ? 12 : 8, true, 0.6)
@@ -431,7 +431,7 @@ function build(detail: boolean) {
     const b0: V3 = [x + f[0] * 0.5, y + f[1] * 0.5, 40.4]
     const Q = (u: number, v: number, w: number): V3 => vadd(b0, vadd(vadd(vmul(s, u), vmul(up, v)), vmul(nrm, w)))
     const fr = [Q(-3.6, 0, 0), Q(3.6, 0, 0), Q(3.6, 5.2, 0), Q(-3.6, 5.2, 0)], bk = fr.map((p) => vsub(p, vmul(nrm, 1.2)))
-    face(win, fr, nrm)
+    face(lamp, fr, nrm)
     face(white, bk, vmul(nrm, -1))
     for (let k = 0; k < 4; k++) { const j = (k + 1) % 4; face(white, [fr[k], fr[j], bk[j], bk[k]], vsub(vlerp(fr[k], fr[j], 0.5), Q(0, 2.6, 0))) }
   }
@@ -439,7 +439,7 @@ function build(detail: boolean) {
   // The ground's slope: everything above the ground is lifted by the
   // terrain's rise above the lowest (east) edge; feet stay at y = 0 and sink
   // into the higher west side.
-  for (const p of [brick, white, stone, roof, timber, win])
+  for (const p of [brick, white, stone, roof, timber, win, lamp])
     for (let i = 0; i < p.pos.length; i += 3) if (p.pos[i + 1] > 1e-6) p.pos[i + 1] += slope(p.pos[i])
 
   const lit = (_p: V3, n: V3) => (n[2] < 0.5 ? 0.5 : 0.15)
@@ -450,6 +450,7 @@ function build(detail: boolean) {
     { part: roof, material: PALETTE.roof },
     { part: timber, material: finish('lords-timber', 0xb08660) },
     { part: win, material: PALETTE.window },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

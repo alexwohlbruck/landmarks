@@ -1,0 +1,15 @@
+{
+  "id": "neubrandenburg-belvedere",
+  "name": "Belvedere",
+  "model": "neubrandenburg-belvedere",
+  "place": "neubrandenburg",
+  "lng": 13.2356859,
+  "lat": 53.547693,
+  "bearing": 125.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/263943782"
+  ],
+  "wikidata": "Q816251"
+}

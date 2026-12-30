@@ -1,6 +1,8 @@
 {
   "id": "nyc-yankee-stadium",
   "file": "models/nyc-yankee-stadium.glb",
+  "detail": "models/nyc-yankee-stadium.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/nyc-yankee-stadium.ts",
@@ -19,8 +21,140 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architect of the stadium (2009)",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "CBP Office of Air and Marine New York (5973996212).jpg",
+      "author": "CBP Photography",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:CBP_Office_of_Air_and_Marine_New_York_(5973996212).jpg"
+    },
+    {
+      "title": "New Yankee Stadium.JPG",
+      "author": "BuickCenturyDriver",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Yankee_Stadium.JPG"
+    },
+    {
+      "title": "Entrance to Gate 4 of Yankee Stadium.jpg",
+      "author": "Sapphire Williams",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Gate_4_of_Yankee_Stadium.jpg"
+    },
+    {
+      "title": "Yankee Stadium (27381308061).jpg",
+      "author": "Kanesue",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_(27381308061).jpg"
+    },
+    {
+      "title": "Yankee Stadium (27381314061).jpg",
+      "author": "Kanesue",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_(27381314061).jpg"
+    },
+    {
+      "title": "Yankee Stadium September 2026 01.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_September_2026_01.jpg"
+    },
+    {
+      "title": "Yankee Stadium March 2026.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_March_2026.jpg"
+    },
+    {
+      "title": "Yankee Stadium March 2026 013.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_March_2026_013.jpg"
+    },
+    {
+      "title": "161st St River Av td 49 - Yankee Stadium.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:161st_St_River_Av_td_49_-_Yankee_Stadium.jpg"
+    },
+    {
+      "title": "Macombs Dam Pk td (2019-01-24) 181 - Yankee Stadium.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Pk_td_(2019-01-24)_181_-_Yankee_Stadium.jpg"
+    },
+    {
+      "title": "YankeeStadium-BabeRuthPlaza.jpg",
+      "author": "PreacherPoet",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:YankeeStadium-BabeRuthPlaza.jpg"
+    },
+    {
+      "title": "Yankee Stadium, New York - panoramio.jpg",
+      "author": "dr-scott",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium,_New_York_-_panoramio.jpg"
+    },
+    {
+      "title": "Yankee-stadium-frieze.jpg",
+      "author": "Y2kcrazyjoker4",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee-stadium-frieze.jpg"
+    },
+    {
+      "title": "Yankee Stadium Twilight Blue.jpg",
+      "author": "Eric Kilby",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_Twilight_Blue.jpg"
+    },
+    {
+      "title": "A Great Night at Yankee Stadium.jpg",
+      "author": "Jason Moy",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Great_Night_at_Yankee_Stadium.jpg"
+    },
+    {
+      "title": "Judge home run.jpg",
+      "author": "Adc95",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Judge_home_run.jpg"
+    },
+    {
+      "title": "Yankee Stadium Facade (43415585294).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_Facade_(43415585294).jpg"
+    },
+    {
+      "title": "2014 Yankee Stadium from Harlem River Drive walkway.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Yankee_Stadium_from_Harlem_River_Drive_walkway.jpg"
+    },
+    {
+      "title": "NewYorkYankees caplogo.svg",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:NewYorkYankees_caplogo.svg"
+    },
+    {
+      "title": "Yankee Stadium (Wikipedia)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Yankee_Stadium"
+    }
+  ]
 }

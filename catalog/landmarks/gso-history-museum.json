@@ -1,0 +1,15 @@
+{
+  "id": "gso-history-museum",
+  "name": "Greensboro History Museum",
+  "model": "gso-history-museum",
+  "place": "greensboro-area",
+  "lng": -79.787952,
+  "lat": 36.075534,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/414239324"
+  ],
+  "wikidata": "Q5604452"
+}

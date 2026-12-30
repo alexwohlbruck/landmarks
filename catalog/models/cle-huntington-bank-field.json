@@ -21,6 +21,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -83,8 +95,52 @@
       "url": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_2014.jpg",
       "author": "Erik Drost",
       "license": "CC-BY-2.0"
+    },
+    {
+      "title": "NASA’s Inspiration Tour at Huntington Bank Field (GRC-2026-C-06382).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NASA’s_Inspiration_Tour_at_Huntington_Bank_Field_(GRC-2026-C-06382).jpg",
+      "author": "NASA Glenn Research Center",
+      "license": "Public domain"
+    },
+    {
+      "title": "Browns Versus Packers.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Browns_Versus_Packers.jpg",
+      "author": "Fdy3k",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Monster Jam Browns Stadium 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Monster_Jam_Browns_Stadium_2023.jpg",
+      "author": "JonRidinger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Faceoff on the Lake 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Faceoff_on_the_Lake_1.jpg",
+      "author": "JonRidinger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "FirstEnergy Stadium upper deck panorama.png",
+      "url": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_upper_deck_panorama.png",
+      "author": "Cards84664",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "FirstEnergy Stadium panorama 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_panorama_2016.jpg",
+      "author": "JonRidinger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blue Angels at the 2024 Cleveland National Air Show, Ohio, US55.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blue_Angels_at_the_2024_Cleveland_National_Air_Show,_Ohio,_US55.jpg",
+      "author": "Erik Drost",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/cle-huntington-bank-field.glb",
-  "source": "generators/cle-huntington-bank-field.ts"
+  "source": "generators/cle-huntington-bank-field.ts",
+  "detail": "models/cle-huntington-bank-field.detail.glb",
+  "detailZoom": 16
 }

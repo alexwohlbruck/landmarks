@@ -1,0 +1,122 @@
+{
+  "id": "dur-university-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "skyscraper",
+    "postmodern",
+    "glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Durwood Pickle",
+      "kind": "person",
+      "role": "architect of the building"
+    }
+  ],
+  "detail": "models/dur-university-tower.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Front, across Durham-Chapel Hill Boulevard (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-08-11_University_Tower_across_Durham-Chapel_Hill_Blvd.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Corner, from the bypass (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-08-11_University_Tower_from_US_15-501_Bypass_offramp.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "From afar, overcast (base and glass colour)",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-06-23_University_Tower.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "April 2023, overcast",
+      "url": "https://commons.wikimedia.org/wiki/File:University_Tower,_Durham_(April_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "April 2023, from a corner",
+      "url": "https://commons.wikimedia.org/wiki/File:University_Tower,_Durham_(April_2023)_2.jpg",
+      "author": "DiscoA340",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "March 2020 (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:ICON092_University_Tower_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "From US 15-501",
+      "url": "https://commons.wikimedia.org/wiki/File:Durham%27s_University_Tower.jpg",
+      "author": "Atlpedia",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "CTBUH: University Tower",
+      "url": "https://www.skyscrapercenter.com/building/university-tower/10631",
+      "author": "Council on Tall Buildings and Urban Habitat",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "University Tower (Durham, North Carolina)",
+      "url": "https://en.wikipedia.org/wiki/University_Tower_(Durham,_North_Carolina)",
+      "author": "Wikipedia contributors",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Open Durham: University Tower",
+      "url": "https://www.opendurham.org/buildings/university-tower-pickle-green",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2012_2015",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2012_2015/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2020_2023",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2020_2023/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_20242027",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_20242027/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-university-tower.glb",
+  "source": "generators/dur-university-tower.ts"
+}

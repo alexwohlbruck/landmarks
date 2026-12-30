@@ -81,7 +81,7 @@
  * giant bats, flagpoles, and lettering on the scoreboard.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box, cylinder, loftSections, prism, rayHit, type SectionPt, type XY } from './dc-nationals-park'
 
 // OSM in this frame (bearing 148°, about the anchor).
@@ -97,7 +97,7 @@ const wallR = (a: number) => Math.min(rayHit(BOWL, C, dirOf(a)), rayHit(CF_WALL,
 const outlineR = (a: number) => rayHit(OUTLINE, C, dirOf(a))
 const at = (a: number, r: number): XY => [C[0] + dirOf(a)[0] * r, C[1] + dirOf(a)[1] * r]
 
-const brick = new Part(), stone = new Part(), roof = new Part(), steel = new Part(), seats = new Part(), glass = new Part()
+const brick = new Part(), stone = new Part(), roof = new Part(), steel = new Part(), seats = new Part(), glass = new Part(), lamp = new Part()
 
 // Street level above the field, by side (lidar).
 const STREET = 9
@@ -186,7 +186,7 @@ function tower(a: number, r: number, z0: number, z1: number, w = 6) {
   const p = at(a, r)
   for (const s of [-1, 1]) box(steel, [p[0] + (t[0] * s * w) / 3, p[1] + (t[1] * s * w) / 3, (z0 + z1 - 3.4) / 2], [t, n, [0, 0, 1]], [0.4, 0.4, (z1 - 3.4 - z0) / 2])
   box(steel, [p[0], p[1], z1 - 1.7], [t, n, [0, 0, 1]], [w / 2, 0.7, 1.7], true)
-  box(stone, [p[0] - n[0] * 0.75, p[1] - n[1] * 0.75, z1 - 1.7], [t, n, [0, 0, 1]], [w / 2 - 0.3, 0.06, 1.4])
+  box(lamp, [p[0] - n[0] * 0.75, p[1] - n[1] * 0.75, z1 - 1.7], [t, n, [0, 0, 1]], [w / 2 - 0.3, 0.06, 1.4])
 }
 const rowAt = (rows: Row[], a: number, col: number) => {
   for (let i = 0; i < rows.length - 1; i++) if (a >= rows[i][0] && a <= rows[i + 1][0]) {
@@ -294,9 +294,9 @@ tower(48, 116, 13.5, 62.7, 7) // the lone right-field tower
   }
   for (const s of [-1, 1]) {
     const c = p(s * 21, -2.5, 0)
-    box(steel, [c[0], c[1], 56.5], ax, [1.2, 1.2, 8])
+    box(steel, [c[0], c[1], 54.9], ax, [1.2, 1.2, 6.4]) // up to the foot of the lamp head
     box(steel, [c[0] + n[0] * 0.2, c[1] + n[1] * 0.2, 63], ax, [3.2, 0.8, 1.8], true)
-    box(stone, [c[0] + n[0] * 1.05, c[1] + n[1] * 1.05, 63], ax, [2.9, 0.06, 1.5])
+    box(lamp, [c[0] + n[0] * 1.05, c[1] + n[1] * 1.05, 63], ax, [2.9, 0.06, 1.5])
   }
   tigerAt(p(-25.5, -1.2, 48.5), e, 1, 0.9)
   tigerAt(p(25.5, -1.2, 48.5), [-e[0], -e[1], 0], 1, 0.9)
@@ -379,6 +379,7 @@ const parts = [
   { part: steel, material: finish('comerica-green', 0x587a70) },
   { part: seats, material: finish('comerica-seats', 0x5b7d6b) },
   { part: glass, material: PALETTE.window },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

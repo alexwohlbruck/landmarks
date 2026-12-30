@@ -1,0 +1,317 @@
+{
+  "id": "dresden-schloss-pillnitz",
+  "file": "models/dresden-schloss-pillnitz.glb",
+  "detail": "models/dresden-schloss-pillnitz.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-schloss-pillnitz.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "wikidata": "Q462239",
+  "description": "Riverside summer palace of the Saxon court on the Elbe in eastern Dresden: Pöppelmann's Wasserpalais and Bergpalais of the 1720s, with swept roofs and coves painted with Chinese figures, and the classicist Neues Palais of 1818–26 round one pleasure garden.",
+  "tags": [
+    "palace",
+    "museum",
+    "baroque",
+    "chinoiserie"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap way 67147333",
+      "url": "https://www.openstreetmap.org/way/67147333",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Luftbild Schloss Pillnitz 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Schloss_Pillnitz_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Luftbild Schloss Pillnitz 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Schloss_Pillnitz_02.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Luftbild Schloss Pillnitz 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Schloss_Pillnitz_03.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Luftbild Schloss Pillnitz 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Schloss_Pillnitz_04.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Luftbild 085 Schloss Pillnitz",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_085_Schloss_Pillnitz.jpg",
+      "author": "DynaMoToR",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dächer von Schloss Pillnitz",
+      "url": "https://commons.wikimedia.org/wiki/File:Dächer_von_Schloss_Pillnitz.jpg",
+      "author": "Jjkorff",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "20250227.Wasserpalais, Pillnitz.-011",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Wasserpalais,_Pillnitz.-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250227.Wasserpalais, Pillnitz.-014",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Wasserpalais,_Pillnitz.-014.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250227.Wasserpalais, Pillnitz.-017",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Wasserpalais,_Pillnitz.-017.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250227.Wasserpalais, Pillnitz.-021",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Wasserpalais,_Pillnitz.-021.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250227.Wasserpalais, Pillnitz.-027",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Wasserpalais,_Pillnitz.-027.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden-Pillnitz, Schloss, das Wasserpalais, Elbseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Pillnitz,_Schloss,_das_Wasserpalais,_Elbseite.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dresden-Pillnitz, Schloss, das Wasserpalais, mittlerer Teil",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Pillnitz,_Schloss,_das_Wasserpalais,_mittlerer_Teil.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dresden-Pillnitz, Schloss, östlicher Teil des Wasserpalaises",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Pillnitz,_Schloss,_östlicher_Teil_des_Wasserpalaises.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dresden, Schloss Pillnitz, Wasserpalais (Landseite) (9650766011)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schloss_Pillnitz,_Wasserpalais_(Landseite)_(9650766011).jpg",
+      "author": "Heribert Pohl",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "20250227Schloss.Pillnitz.-012",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227Schloss.Pillnitz.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pillnitz-Wasseransicht2010",
+      "url": "https://commons.wikimedia.org/wiki/File:Pillnitz-Wasseransicht2010.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20250227.Bergpalais, Pillnitz.-011",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Bergpalais,_Pillnitz.-011.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250227.Bergpalais, Pillnitz.-014",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Bergpalais,_Pillnitz.-014.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250227.Bergpalais, Pillnitz.-017",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Bergpalais,_Pillnitz.-017.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250227.Bergpalais, Pillnitz.-021",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Bergpalais,_Pillnitz.-021.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20250227.Bergpalais, Pillnitz.-025",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Bergpalais,_Pillnitz.-025.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bergpalais (Schloss Pillnitz), Ansicht vom Lustgarten (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bergpalais_(Schloss_Pillnitz),_Ansicht_vom_Lustgarten_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Bergpalais (Schloss Pillnitz), Ansicht vom Schlosspark (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bergpalais_(Schloss_Pillnitz),_Ansicht_vom_Schlosspark_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Bergpalais (Schloss Pillnitz), Ansicht vom Schlosspark (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bergpalais_(Schloss_Pillnitz),_Ansicht_vom_Schlosspark_(2).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Bergpalais (Schloss Pillnitz), Seitengebäude (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bergpalais_(Schloss_Pillnitz),_Seitengebäude_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Dresden-Pillnitz, Schloss, Ecke neues Palais und Bergpalais",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Pillnitz,_Schloss,_Ecke_neues_Palais_und_Bergpalais.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Blick vom Lustgarten (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Blick_vom_Lustgarten_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Blick vom Lustgarten (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Blick_vom_Lustgarten_(3).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Blick vom Fliederhof (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Blick_vom_Fliederhof_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Blick vom Fliederhof (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Blick_vom_Fliederhof_(3).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Blick vom Fliederhof (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Blick_vom_Fliederhof_(5).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Seitenflügel (Elbseite) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Seitenflügel_(Elbseite)_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Seitenflügel (Elbseite) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Seitenflügel_(Elbseite)_(2).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Seitenflügel (Landseite) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Seitenflügel_(Landseite)_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Neues Palais (Schloss Pillnitz), Seitenflügel (Landseite) (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Palais_(Schloss_Pillnitz),_Seitenflügel_(Landseite)_(3).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "20250227.Fliederhof-Pillnitz.-012",
+      "url": "https://commons.wikimedia.org/wiki/File:20250227.Fliederhof-Pillnitz.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Pillnitz 10(js)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Pillnitz_10(js).jpg",
+      "author": "Jerzy Strzelecki",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schlosskapelle Dresden",
+      "url": "https://commons.wikimedia.org/wiki/File:Schlosskapelle_Dresden.JPG",
+      "author": "Paulae",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schloss Pillnitz (am Abend)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Pillnitz_(am_Abend).jpg",
+      "author": "Rob Q",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden, Schloss Pillnitz, Elbseitig, Wasserpalais (9650771485)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schloss_Pillnitz,_Elbseitig,_Wasserpalais_(9650771485).jpg",
+      "author": "Heribert Pohl",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Dresden, Schloss Pillnitz, Wasser Palais, elbseitig (9650776225)",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schloss_Pillnitz,_Wasser_Palais,_elbseitig_(9650776225).jpg",
+      "author": "Heribert Pohl",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Dresden-Pillnitz, Schloss, die Freitreppe zur Elbe",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Pillnitz,_Schloss,_die_Freitreppe_zur_Elbe.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Pillnitz S5002903",
+      "url": "https://commons.wikimedia.org/wiki/File:Pillnitz_S5002903.JPG",
+      "author": "OnkelJohn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dresden, Schloss Pillnitz, historische Schiffsanlegestelle - saxony",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schloss_Pillnitz,_historische_Schiffsanlegestelle_-_saxony.jpg",
+      "author": "Lysippos",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

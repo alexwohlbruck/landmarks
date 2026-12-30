@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-volksparkstadion",
+  "name": "Volksparkstadion",
+  "model": "hamburg-volksparkstadion",
+  "place": "hamburg",
+  "lng": 9.89863,
+  "lat": 53.58715,
+  "bearing": 7.83,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q150933",
+  "replaces": [
+    "relation/1686446"
+  ]
+}

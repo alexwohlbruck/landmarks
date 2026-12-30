@@ -68,10 +68,10 @@
  * Left out: lettering, the GT logo, railings.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, loftSections, mul, prism, quad, rayHit, triangulate, unit, type XY } from './dc-nationals-park'
 
-const seats = new Part(), stone = new Part(), brick = new Part(), steel = new Part(), glass = new Part(), roof = new Part()
+const seats = new Part(), stone = new Part(), brick = new Part(), steel = new Part(), glass = new Part(), roof = new Part(), lamp = new Part()
 
 type Sec = [number, number, Part | null] // offset outward from the front line, height, part of the edge to the next point
 
@@ -187,7 +187,7 @@ function rig(x: number, y: number, z0: number, top: number, face: XY) {
   const n: V3 = [face[0], face[1], 0], t: V3 = [face[1], -face[0], 0]
   box(steel, [x, y, (z0 + top - 5) / 2], [t, n, [0, 0, 1]], [0.6, 0.6, (top - 5 - z0) / 2])
   box(steel, [x, y, top - 2.5], [t, n, [0, 0, 1]], [5, 0.9, 2.5], true)
-  box(stone, add([x, y, top - 2.5], mul(n, 0.95)), [t, n, [0, 0, 1]], [4.7, 0.05, 2.2])
+  box(lamp, add([x, y, top - 2.5], mul(n, 0.95)), [t, n, [0, 0, 1]], [4.7, 0.05, 2.2])
 }
 for (const y of [20, -18, -56]) rig(-77, y, 34.5, 48, [1, 0])
 for (const y of [22, -24, -54]) rig(71, y, 26.5, 33.5, [-1, 0])
@@ -200,6 +200,7 @@ const parts = [
   { part: steel, material: finish('dodd-navy-steel', 0x4b5466) },
   { part: glass, material: PALETTE.window },
   { part: roof, material: PALETTE.roof },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

@@ -1,0 +1,14 @@
+{
+  "id": "avl-trinity-episcopal-church",
+  "name": "Trinity Episcopal Church",
+  "model": "avl-trinity-episcopal-church",
+  "place": "asheville-area",
+  "lng": -82.5525476,
+  "lat": 35.5926762,
+  "bearing": 347,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/490448535"
+  ]
+}

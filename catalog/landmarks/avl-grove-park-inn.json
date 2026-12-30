@@ -1,0 +1,15 @@
+{
+  "id": "avl-grove-park-inn",
+  "name": "Omni Grove Park Inn",
+  "model": "avl-grove-park-inn",
+  "place": "asheville-area",
+  "lng": -82.54287,
+  "lat": 35.62018,
+  "bearing": 48.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/456113421"
+  ],
+  "wikidata": "Q5611436"
+}

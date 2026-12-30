@@ -1,0 +1,17 @@
+{
+  "id": "wismar-wasserkunst",
+  "name": "Wasserkunst",
+  "model": "wismar-wasserkunst",
+  "place": "wismar",
+  "wikidata": "Q1286925",
+  "lng": 11.466444,
+  "lat": 53.891153,
+  "bearing": 358,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1208338392",
+    "way/1208338393",
+    "way/1208338394"
+  ]
+}

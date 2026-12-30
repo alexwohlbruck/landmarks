@@ -1,0 +1,14 @@
+{
+  "id": "dur-old-fire-station",
+  "name": "Old Fire Station No. 1",
+  "model": "dur-old-fire-station",
+  "place": "durham-area",
+  "lng": -78.8996486,
+  "lat": 35.9958157,
+  "bearing": 3.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/34134046"
+  ]
+}

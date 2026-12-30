@@ -19,10 +19,151 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the attraction, its pavilion and the Starblaster",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Benjamin Bloemendaal",
+      "kind": "person",
+      "role": "designer of the roller coaster"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/wdw-epcot-cosmic-rewind.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018, flown 7 February 2019",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery, 12 January 2023",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap, way 719079634",
+      "url": "https://www.openstreetmap.org/way/719079634",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    },
+    {
+      "title": "Guardians of the Galaxy: Cosmic Rewind, Wikipedia (designer, manufacturer, opening)",
+      "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy:_Cosmic_Rewind"
+    },
+    {
+      "title": "Guardians of the Galaxy: Cosmic Rewind, Roller Coaster DataBase (Vekoma, Benjamin Bloemendaal)",
+      "url": "https://rcdb.com/15504.htm"
+    },
+    {
+      "title": "Imagineer Zach Riddley Shares Closer Look at Xandarian Spaceship, WDW News Today, January 2022 (written facts only: 51 ft)",
+      "url": "https://wdwnt.com/2022/01/photos-imagineer-zach-riddley-shares-closer-look-at-xandarian-spaceship-for-guardians-of-the-galaxy-cosmic-rewind-at-epcot/"
+    },
+    {
+      "title": "Cosmic Rewind at Epcot, 26 February 2026 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guardians_of_the_Galaxy_Cosmic_Rewind_at_Epcot_(2026-07-27_k82z).jpg",
+      "author": "CoasterCredit",
+      "license": "CC0"
+    },
+    {
+      "title": "Cosmic Rewind at EPCOT, May 2022 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guardians_of_the_Galaxy_Cosmic_Rewind_at_EPCOT.jpg",
+      "author": "Jedi94",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cosmic Rewind, Cast Preview (52030963395) (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guardians_of_the_Galaxy_Cosmic_Rewind-Cast_Preview_(52030963395).jpg",
+      "author": "elisfkc2",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Cosmic Rewind construction 3 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guardians_of_the_Galaxy_Cosmic_Rewind_construction_3.jpg",
+      "author": "Anthony Quintano",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cosmic Rewind construction 1 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guardians_of_the_Galaxy_Cosmic_Rewind_construction_1.jpg",
+      "author": "Alexander Alzona",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Cosmic Rewind 2 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guardians_of_the_Galaxy_Cosmic_Rewind_2.jpg",
+      "author": "Wacky Windjammer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cosmic Rewind at Night (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cosmic_Rewind_at_Night.jpg",
+      "author": "LuxembourgBoy42",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "EPCOT from above (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:EPCOT_from_above.jpg",
+      "author": "Steve Jurvetson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Epcot (Flickr 52636279424)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52636279424/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Epcot (Flickr 52636460715)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/52636460715/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Star Blaster (Flickr 51922104979)",
+      "url": "https://www.flickr.com/photos/quintanomedia/51922104979/",
+      "author": "Anthony Quintano",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Star Blaster (Flickr 51922393490)",
+      "url": "https://www.flickr.com/photos/quintanomedia/51922393490/",
+      "author": "Anthony Quintano",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Nova Corps Starblaster (Flickr 52212872756)",
+      "url": "https://www.flickr.com/photos/edenpictures/52212872756/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Starblaster Rear View (Flickr 52215676368)",
+      "url": "https://www.flickr.com/photos/edenpictures/52215676368/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

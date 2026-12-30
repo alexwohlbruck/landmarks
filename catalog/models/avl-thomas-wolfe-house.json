@@ -1,0 +1,88 @@
+{
+  "id": "avl-thomas-wolfe-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "queen-anne",
+    "museum",
+    "historic",
+    "asheville"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Thomas Wolfe Memorial, Asheville, NC (39779387013).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial,_Asheville,_NC_(39779387013).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Thomas Wolfe Memorial, Asheville, NC (39779386643).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial,_Asheville,_NC_(39779386643).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Thomas Wolfe Memorial, Asheville, NC (39779386343).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial,_Asheville,_NC_(39779386343).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Thomas Wolfe Memorial, Asheville, NC (39779386213).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial,_Asheville,_NC_(39779386213).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Thomas Wolfe Memorial, Asheville, NC (39779385883).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial,_Asheville,_NC_(39779385883).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Thomas Wolfe Memorial Asheville 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial_Asheville_3.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Thomas Wolfe Memorial Asheville 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial_Asheville_6.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Thomas Wolfe Memorial Asheville 7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial_Asheville_7.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Thomas Wolfe Memorial Asheville 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Wolfe_Memorial_Asheville_8.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/avl-thomas-wolfe-house.glb",
+  "detail": "models/avl-thomas-wolfe-house.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/avl-thomas-wolfe-house.ts"
+}

@@ -1,0 +1,135 @@
+{
+  "id": "cologne-severinsbruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "cable-stayed-bridge",
+    "tram"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-severinsbruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q2275296",
+  "references": [
+    {
+      "title": "Severinsbrücke 2013-05-28-01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke_2013-05-28-01.JPG",
+      "author": "Rolf Heinrich, Köln",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Severinsbrücke Köln, Rhein - Luftaufnahme-0109.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke_Köln,_Rhein_-_Luftaufnahme-0109.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinsbrücke - Blick unter die Brücke in Richtung Rheinauhafen-4110.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke_-_Blick_unter_die_Brücke_in_Richtung_Rheinauhafen-4110.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinsbrücke - Blick unter die Brücke in Richtung linksrheinischem Ufer-49302.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke_-_Blick_unter_die_Brücke_in_Richtung_linksrheinischem_Ufer-49302.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinsbrücke Köln in West-Ost-Richtung-9521.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke_Köln_in_West-Ost-Richtung-9521.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinsbrücke, Köln-1061.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke,_Köln-1061.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinsbrücke, Köln-Deutz-8742.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke,_Köln-Deutz-8742.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ballonfahrt über Köln - Deutz, Severinsbrücke, Blick Richtung Altstadt-RS-4084.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_über_Köln_-_Deutz,_Severinsbrücke,_Blick_Richtung_Altstadt-RS-4084.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ballonfahrt über Köln - Deutz, Auermühle, Severinsbrücke, Blick Richtung Altstadt-RS-4088.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballonfahrt_über_Köln_-_Deutz,_Auermühle,_Severinsbrücke,_Blick_Richtung_Altstadt-RS-4088.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Severinsbrücke über den Rhein in Köln, Deutschland (48988164816).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke_über_den_Rhein_in_Köln,_Deutschland_(48988164816).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Köln, Severinsbrücke -- 2014 -- 1839.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln,_Severinsbrücke_--_2014_--_1839.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinsbruecke-msu-2024-0213-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbruecke-msu-2024-0213-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Severinsbrücke at night 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrücke_at_night_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln- Severinsbrücke, Wendeltreppe - LABW - Staatsarchiv Freiburg W 134 Nr. 063692.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln-_Severinsbrücke,_Wendeltreppe_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._063692.jpg",
+      "author": "Willy Pragher",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Köln- Severinsbrücke, Brückenrampe - LABW - Staatsarchiv Freiburg W 134 Nr. 063693.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln-_Severinsbrücke,_Brückenrampe_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._063693.jpg",
+      "author": "Willy Pragher",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Severinsbrückenrampe - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinsbrückenrampe_-_panoramio.jpg",
+      "author": "Rembert Satow",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digitales Oberflächenmodell, Geländemodell und Orthophotos Nordrhein-Westfalen",
+      "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-severinsbruecke.glb",
+  "source": "generators/cologne-severinsbruecke.ts"
+}

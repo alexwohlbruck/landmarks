@@ -1,12 +1,12 @@
 {
   "id": "nyc-madame-tussauds-sign",
-  "name": "Madame Tussauds New York Sign",
+  "name": "Madame Tussauds New York Signs",
   "model": "nyc-madame-tussauds-sign",
   "place": "times-square",
   "lng": -73.9882763,
   "lat": 40.7564517,
   "bearing": 208.55,
   "elevation": 0,
-  "minzoom": 17,
+  "minzoom": 16,
   "replaces": []
 }

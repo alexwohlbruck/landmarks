@@ -49,10 +49,10 @@
  * shape; the north-west corner seating.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, mul, prism, quad, unit, type XY } from './dc-nationals-park'
 
-const charcoal = new Part(), red = new Part(), trim = new Part(), stone = new Part(), roof = new Part(), glass = new Part()
+const charcoal = new Part(), red = new Part(), trim = new Part(), stone = new Part(), roof = new Part(), glass = new Part(), lamp = new Part()
 const P0 = 1 // the pitch, 1 m above the lowest street corner
 
 /**
@@ -122,6 +122,8 @@ function rig(c: XY, face: XY, w: number, h: number, footZ: number) {
     box(charcoal, mid, [f, unit(cross3(along, f)), along], [0.35, 0.35, Math.hypot(head[0] - foot[0], head[1] - foot[1], head[2] - foot[2]) / 2])
   }
   box(trim, add(base, [0, 0, h - 1.6]), [s, f, [0, 0, 1]], [w / 2 - 0.5, 0.6, 1.6], true)
+  const m = add(base, [0, 0, h - 1.6])
+  lamp.lens(add(m, mul(s, 0.8 - w / 2)), add(m, mul(s, w / 2 - 0.8)), 2.6, f, 0.66)
 }
 const cross3 = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
@@ -198,6 +200,7 @@ const parts = [
   { part: stone, material: PALETTE.stone },
   { part: roof, material: PALETTE.roof },
   { part: glass, material: PALETTE.window },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 for (const { part, material } of parts) console.log(material.name.padEnd(20), part.triangles)

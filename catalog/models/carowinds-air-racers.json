@@ -1,0 +1,95 @@
+{
+  "id": "carowinds-air-racers",
+  "file": "models/carowinds-air-racers.glb",
+  "detail": "models/carowinds-air-racers.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "author": "Alex Wohlbruck",
+  "source": "generators/carowinds-air-racers.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Zamperla",
+      "kind": "organization",
+      "role": "manufacturer of the ride",
+      "url": "https://en.wikipedia.org/wiki/Zamperla"
+    }
+  ],
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS_LPC_SC_Northern_D24 (lidar, 9 December 2024)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NAIP orthoimagery, York County SC and Mecklenburg County NC (28 April and 23 June 2025)",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "author": "USDA Farm Production and Conservation Business Center",
+      "license": "Public domain"
+    },
+    {
+      "title": "Air Racers (Carowinds), Coasterpedia (manufacturer, model, height, capacity, opening)",
+      "url": "https://coasterpedia.net/wiki/Air_Racers_(Carowinds)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Air Racers, Carowinds (the park's page)",
+      "url": "https://www.carowinds.com/rides-experiences/air-racers"
+    },
+    {
+      "title": "Air Racers (Carowinds) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Racers_(Carowinds)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: Air Racers (the ride and its gate)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53006089097/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds: Air Racers (planes parked)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53007167453/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Air Race 6.4 (maker's data: speed, heights, ride time)",
+      "url": "https://www.zamperla.com/product/air-race64",
+      "author": "Zamperla",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Zamperla Air Race at Lagoon.jpg (the same ride, running)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zamperla_Air_Race_at_Lagoon.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
+}

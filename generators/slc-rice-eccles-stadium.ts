@@ -84,10 +84,10 @@
  *   south plaza).
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box, loftSections, prism, quad, rayHit, type SectionPt, type XY } from './dc-nationals-park'
 
-const red = new Part(), alu = new Part(), stone = new Part(), white = new Part(), glass = new Part(), brick = new Part()
+const red = new Part(), alu = new Part(), stone = new Part(), white = new Part(), glass = new Part(), brick = new Part(), lamp = new Part()
 
 // The outline (outer way/33632892), simplified to 0.8 m, in this frame.
 const OUTLINE: XY[] = [[-78.1, -81.7], [-85.9, -65.9], [-89.7, -49.3], [-92.6, -50.3], [-96.1, -36.4], [-100.7, -37.5], [-102.4, -30.9], [-97.1, -30.8], [-101.3, 2.2], [-106.7, 2.2], [-106.8, 19.6], [-101.4, 19.6], [-96.6, 52.3], [-102.6, 52.3], [-101.1, 58.2], [-95.9, 56.8], [-92.7, 70.2], [-88.0, 68.5], [-84.5, 86.0], [-76.4, 102.4], [-74.0, 100.7], [-71.4, 104.6], [-53.8, 105.6], [-50.3, 108.2], [-48.6, 105.7], [-34.6, 105.7], [-21.6, 107.9], [28.3, 108.0], [40.1, 105.8], [53.5, 105.7], [55.4, 108.7], [61.3, 104.2], [80.6, 99.9], [83.1, 101.6], [91.2, 85.1], [97.6, 86.8], [97.1, 88.6], [102.4, 89.8], [104.8, 80.4], [102.3, 79.7], [101.4, 77.1], [104.0, 76.6], [99.4, 63.9], [94.7, 65.6], [94.8, -43.4], [93.8, -53.6], [91.3, -63.8], [85.5, -76.3], [77.0, -88.0], [69.8, -95.0], [48.6, -109.3], [31.0, -117.1], [12.2, -121.0], [-5.5, -121.2], [-29.0, -115.9], [-51.0, -105.6], [-64.1, -96.9]]
@@ -234,7 +234,7 @@ function rig(x: number, y: number, z0: number, top: number, face: number) {
   const X: V3 = [1, 0, 0], Y: V3 = [0, 1, 0], Z: V3 = [0, 0, 1]
   for (const dy of [-2.5, 2.5]) box(alu, [x - face * 0.6, y + dy, (z0 + top - 4) / 2], [X, Y, Z], [0.3, 0.3, (top - 4 - z0) / 2])
   box(alu, [x, y, top - 2], [X, Y, Z], [0.5, 4.2, 2], true)
-  box(white, [x + face * 0.52, y, top - 2], [X, Y, Z], [0.05, 3.9, 1.7])
+  box(lamp, [x + face * 0.52, y, top - 2], [X, Y, Z], [0.05, 3.9, 1.7])
 }
 for (const y of [48, 12, -28]) rig(-78.2, y, 47.9, 55.6, 1)
 for (const y of [-30, 10, 46]) rig(85, y, 20, 37.7, -1)
@@ -247,6 +247,7 @@ const parts = [
   { part: white, material: PALETTE.trim },
   { part: glass, material: { ...PALETTE.window, color: 0x6a95a0 } },
   { part: brick, material: finish('rice-sandstone', 0xb0624c) },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

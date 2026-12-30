@@ -1,0 +1,136 @@
+{
+  "id": "copenhagen-un-city",
+  "file": "models/copenhagen-un-city.glb",
+  "detail": "models/copenhagen-un-city.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-un-city.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "united-nations",
+    "star-plan",
+    "waterfront",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "20200815 FN byen Nordhavn Kobenhavn 001-2 (50233702263)",
+      "url": "https://commons.wikimedia.org/wiki/File:20200815_FN_byen_Nordhavn_Kobenhavn_001-2_(50233702263).jpg",
+      "author": "Johan Wessman / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "FN Byen Kobenhavn 20130420 0095 (15166728160)",
+      "url": "https://commons.wikimedia.org/wiki/File:FN_Byen_Kobenhavn_20130420_0095_(15166728160).jpg",
+      "author": "Johan Wessman / News Oresund",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "UN Building (Copenhagen)",
+      "url": "https://commons.wikimedia.org/wiki/File:UN_Building_(Copenhagen).JPG",
+      "author": "Ramblersen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UN City, Copenhagen 2",
+      "url": "https://commons.wikimedia.org/wiki/File:UN_City,_Copenhagen_2.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "UN City, Copenhagen 3",
+      "url": "https://commons.wikimedia.org/wiki/File:UN_City,_Copenhagen_3.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Behind the Ferry (16721383719)",
+      "url": "https://commons.wikimedia.org/wiki/File:Behind_the_Ferry_(16721383719).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Marmormolen, kbh 2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmormolen,_kbh_2015.jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Entering the port of Copenhagen 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Entering_the_port_of_Copenhagen_09.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "FN Byen 01",
+      "url": "https://commons.wikimedia.org/wiki/File:FN_Byen_01.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Views from Lüders - UN City",
+      "url": "https://commons.wikimedia.org/wiki/File:Views_from_L%C3%BCders_-_UN_City.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marmorbyen 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Marmorbyen_12.JPG",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nordhavnen FN Byen",
+      "url": "https://commons.wikimedia.org/wiki/File:Nordhavnen_FN_Byen.jpg",
+      "author": "Ernst Poulsen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "FN Byen byggeri, 2013-09-04",
+      "url": "https://commons.wikimedia.org/wiki/File:FN_Byen_byggeri,_2013-09-04.jpg",
+      "author": "Finn Årup Nielsen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "København Ø, 2100 København, Denmark - panoramio (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B8benhavn_%C3%98,_2100_K%C3%B8benhavn,_Denmark_-_panoramio_(2).jpg",
+      "author": "logopop",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "UN City, Copenhagen 4",
+      "url": "https://commons.wikimedia.org/wiki/File:UN_City,_Copenhagen_4.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "UN City seen from Nordhavn Station",
+      "url": "https://commons.wikimedia.org/wiki/File:UN_City_seen_from_Nordhavn_Station.jpg",
+      "author": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "UN City",
+      "url": "https://commons.wikimedia.org/wiki/File:UN_City.jpg",
+      "author": "heb",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

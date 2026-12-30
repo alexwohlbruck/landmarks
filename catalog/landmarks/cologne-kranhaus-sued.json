@@ -1,0 +1,18 @@
+{
+  "id": "cologne-kranhaus-sued",
+  "name": "Kranhaus Süd",
+  "model": "cologne-kranhaus-sued",
+  "place": "cologne",
+  "lng": 6.9664429,
+  "lat": 50.9259795,
+  "bearing": 345.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/184725",
+    "way/234160729",
+    "way/234160739",
+    "way/690422911",
+    "way/690422912"
+  ]
+}

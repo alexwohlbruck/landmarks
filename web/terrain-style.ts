@@ -1,4 +1,5 @@
 import type { Map as LibreMap, SkySpecification, HillshadeLayerSpecification } from 'maplibre-gl'
+import { FILLED_TILES, serveFilledTiles } from './ground-fills'
 import { recolor, setThemeColor } from './theme'
 
 /**
@@ -61,7 +62,9 @@ export function addTerrain(map: LibreMap) {
   const background = map.getStyle().layers.find(layer => layer.type === 'background')
   const color = background?.paint?.['background-color']
   if (typeof color === 'string') ground = color
-  map.addSource(TERRAIN_SOURCE, DEM)
+  // Lowered under the models, as Parchment draws it; the hillshade is too coarse to show it.
+  serveFilledTiles()
+  map.addSource(TERRAIN_SOURCE, { ...DEM, tiles: [FILLED_TILES] })
   map.addSource(HILLSHADE_SOURCE, { ...DEM, maxzoom: HILLSHADE_MAXZOOM })
   map.setTerrain({ source: TERRAIN_SOURCE, exaggeration: EXAGGERATION })
   // Over the land and its cover, under the rivers, buildings, roads and labels.

@@ -1,0 +1,74 @@
+{
+  "id": "gso-greene-monument",
+  "file": "models/gso-greene-monument.glb",
+  "source": "generators/gso-greene-monument.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "statue",
+    "equestrian",
+    "bronze",
+    "historic",
+    "revolutionary-war"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/gso-greene-monument.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Francis Herman Packer",
+      "kind": "person",
+      "role": "sculptor of the monument (1915)",
+      "url": "https://docsouth.unc.edu/commland/monument/34/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Guilford County - Guilford Courthouse National Military Park - 20220614125547.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Guilford_County_-_Guilford_Courthouse_National_Military_Park_-_20220614125547.jpg",
+      "author": "Riis2602",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nathaniel Greene Monument.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nathaniel_Greene_Monument.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nathanael Greene statue1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nathanael_Greene_statue1.jpg",
+      "author": "Wahkeenah",
+      "license": "Public domain"
+    },
+    {
+      "title": "Mapillary image 1101824105796208",
+      "url": "https://www.mapillary.com/app/?pKey=1101824105796208",
+      "author": "apm-wa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nathanael Greene Monument, Commemorative Landscapes of North Carolina",
+      "url": "https://docsouth.unc.edu/commland/monument/34/"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2012-15, 2016-19, latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ]
+}

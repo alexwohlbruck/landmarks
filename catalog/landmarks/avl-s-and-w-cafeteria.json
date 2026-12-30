@@ -1,0 +1,15 @@
+{
+  "id": "avl-s-and-w-cafeteria",
+  "name": "S & W Cafeteria",
+  "model": "avl-s-and-w-cafeteria",
+  "place": "asheville-area",
+  "lng": -82.5539032,
+  "lat": 35.5944155,
+  "bearing": -14.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q18157629",
+  "replaces": [
+    "way/381826064"
+  ]
+}

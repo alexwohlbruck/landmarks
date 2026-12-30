@@ -1,0 +1,14 @@
+{
+  "id": "dlr-disneyland-hotel-discovery",
+  "name": "Disneyland Hotel, Discovery Tower",
+  "model": "dlr-disneyland-hotel-discovery",
+  "lng": -117.9273887,
+  "lat": 33.8079792,
+  "bearing": 359.48,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1208517394"
+  ],
+  "place": "disneyland"
+}

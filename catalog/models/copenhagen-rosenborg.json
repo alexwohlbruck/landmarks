@@ -1,0 +1,100 @@
+{
+  "id": "copenhagen-rosenborg",
+  "file": "models/copenhagen-rosenborg.glb",
+  "detail": "models/copenhagen-rosenborg.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/copenhagen-rosenborg.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "castle",
+    "palace",
+    "museum",
+    "historic",
+    "renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Castelo de Rosenborg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Castelo_de_Rosenborg.jpg",
+      "author": "Bene Riobó",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Castillo de Rosenborg 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Rosenborg_03.jpg",
+      "author": "Alberto-g-rovi",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Castillo de Rosenborg 25.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Rosenborg_25.jpg",
+      "author": "Alberto-g-rovi",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Copenhagen - Rosenborg Slot.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_-_Rosenborg_Slot.jpg",
+      "author": "Rudolphous",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen - Rosenborg Slot v2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_-_Rosenborg_Slot_v2.jpg",
+      "author": "Rudolphous",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Copenhagen 2014-01-26 (12239422275).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_2014-01-26_(12239422275).jpg",
+      "author": "Guillaume Baviere from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "I12 174 Schloss Rosenborg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:I12_174_Schloss_Rosenborg.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rosenborg, 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosenborg,_2024.jpg",
+      "author": "Toxophilus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rosenborg Castle 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosenborg_Castle_01.jpg",
+      "author": "Brian Dooley",
+      "license": "CC0"
+    },
+    {
+      "title": "Rosenborg Castle lions.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosenborg_Castle_lions.jpg",
+      "author": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Copenhagen, view from Rundetårn with Rosenborg Castle, 20220617 1004 6716.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Copenhagen,_view_from_Rundet%C3%A5rn_with_Rosenborg_Castle,_20220617_1004_6716.jpg",
+      "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

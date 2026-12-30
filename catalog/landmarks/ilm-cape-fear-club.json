@@ -1,0 +1,15 @@
+{
+  "id": "ilm-cape-fear-club",
+  "name": "Cape Fear Club",
+  "model": "ilm-cape-fear-club",
+  "place": "wilmington-area",
+  "lng": -77.9472975,
+  "lat": 34.2374801,
+  "bearing": 354.25,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q117286363",
+  "replaces": [
+    "way/687365530"
+  ]
+}

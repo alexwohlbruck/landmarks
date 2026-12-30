@@ -19,8 +19,114 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/lv-allegiant-stadium.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Al Davis Memorial Torch Allegiant Stadium 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg",
+      "author": "Frogis",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allegiant-Stadium-Aerial-4K.ogg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant-Stadium-Aerial-4K.ogg",
+      "author": "Day 2 Films",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allegiant Stadium, Las Vegas, Nevada (51426794436).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_Las_Vegas,_Nevada_(51426794436).jpg",
+      "author": "Ken Lund from Reno, Nevada, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Allegiant Stadium, Las Vegas, Nevada (52258484667).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_Las_Vegas,_Nevada_(52258484667).jpg",
+      "author": "Ken Lund from Reno, Nevada, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Allegiant Stadium, Las Vegas, Nevada (52258484672).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_Las_Vegas,_Nevada_(52258484672).jpg",
+      "author": "Ken Lund from Reno, Nevada, USA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Allegiant Stadium, view from Interstate 15 (2024-02-04).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_view_from_Interstate_15_(2024-02-04).jpg",
+      "author": "Amin Eshaiker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Allegiant Stadium (cropped).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium_(cropped).jpg",
+      "author": "Tomás Del Coro",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Allegiant Stadium Street View on Super Bowl LVIII.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium_Street_View_on_Super_Bowl_LVIII.jpg",
+      "author": "U.S. Customs and Border Protection",
+      "license": "Public domain"
+    },
+    {
+      "title": "Allegiant stadium logo image.svg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_stadium_logo_image.svg",
+      "author": "Allegiant Stadium",
+      "license": "Public domain"
+    },
+    {
+      "title": "Allegiantstadiumjune2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiantstadiumjune2020.jpg",
+      "author": "JediRich, Creative Producer",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Las Vegas, Nevada - Allegiant Stadium as seen from highway.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Allegiant_Stadium_as_seen_from_highway.jpg",
+      "author": "Alexis Jazz",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Las Vegas (51526599009).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Las_Vegas_(51526599009).jpg",
+      "author": "Jeffrey Hayes",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar NV_ClarkCo_2_B22",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthophoto (USGSNAIPPlus)",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USDA / U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap way/691478555",
+      "url": "https://www.openstreetmap.org/way/691478555",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ]
 }

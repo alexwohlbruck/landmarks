@@ -1,0 +1,124 @@
+{
+  "id": "schwerin-siegessaeule",
+  "file": "models/schwerin-siegessaeule.glb",
+  "detail": "models/schwerin-siegessaeule.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-siegessaeule.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "victory-column",
+    "memorial",
+    "statue",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Siegessäule on Schwerin's Alter Garten, Hermann Willebrand's 1874 memorial column for the war of 1870-71: a red granite shaft with a gilded Corinthian capital and the gilded figure of Megalopolis with sword and shield, about 23 m high, on a pedestal with the names of the fallen and a stepped stone terrace.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schwerin, die Siegessäule.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_die_Siegessäule.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin am 25.2.2018 68.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_am_25.2.2018_68.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin Siegessaeule 1870-71.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Siegessaeule_1870-71.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Siegessaeule Schloss 11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Siegessaeule_Schloss_11.jpg",
+      "author": "Jan-Herm Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Siegessaeule Schloss 12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Siegessaeule_Schloss_12.jpg",
+      "author": "Jan-Herm Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Siegessäule 1870-71 Megalopolis.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Siegessäule_1870-71_Megalopolis.jpg",
+      "author": "Ruchhöft-Plau",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwerin Castle garden 09 05 51 111000.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Castle_garden_09_05_51_111000.jpeg",
+      "author": "JakobHosp",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Siegessaeule Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Siegessaeule_Schwerin.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "2012.02.26.152025 Schloß Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.152025_Schloß_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "Schloss-schwerin-park-saeule.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss-schwerin-park-saeule.jpg",
+      "author": "Myriam Thyes",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Siegessäule (Schwerin) (de.wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Siegess%C3%A4ule_(Schwerin)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap way 128491886 and building parts",
+      "url": "https://www.openstreetmap.org/way/128491886",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

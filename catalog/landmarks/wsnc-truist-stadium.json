@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-truist-stadium",
+  "name": "Truist Stadium",
+  "model": "wsnc-truist-stadium",
+  "place": "winston-salem-area",
+  "lng": -80.25508,
+  "lat": 36.09192,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1084051622"
+  ]
+}

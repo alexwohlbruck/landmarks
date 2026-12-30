@@ -1,0 +1,123 @@
+{
+  "id": "stuttgart-landtag",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "parliament",
+    "modernist",
+    "government"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Parliament building of the state of Baden-Württemberg, a square bronze and glass box on columns completed in 1961.",
+  "detail": "models/stuttgart-landtag.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "2008-05-11-Landtag-Stuttgart.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-05-11-Landtag-Stuttgart.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-07-19-Haus-des-BW-Landtags-Stuttgart-Mitte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-07-19-Haus-des-BW-Landtags-Stuttgart-Mitte.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-07-19-Haus-des-Landtags-Stuttgart-Mitte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-07-19-Haus-des-Landtags-Stuttgart-Mitte.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landappbw 1003666 1819 Parlamentsgebäude Haus des Landtags Stuttgart.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_1003666_1819_Parlamentsgeb%C3%A4ude_Haus_des_Landtags_Stuttgart.jpg",
+      "author": "Martin Hahn",
+      "license": "CC0"
+    },
+    {
+      "title": "Landappbw 151162 1819 Parlamentsgebäude Haus des Landtags Stuttgart.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_151162_1819_Parlamentsgeb%C3%A4ude_Haus_des_Landtags_Stuttgart.jpg",
+      "author": "Christina",
+      "license": "CC0"
+    },
+    {
+      "title": "Landtag von Baden-Württemberg 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_von_Baden-W%C3%BCrttemberg_01.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landtag von Baden-Württemberg 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_von_Baden-W%C3%BCrttemberg_02.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landtag von Baden-Württemberg 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_von_Baden-W%C3%BCrttemberg_03.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landtag von Baden-Württemberg 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_von_Baden-W%C3%BCrttemberg_05.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landtag von Baden-Württemberg 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtag_von_Baden-W%C3%BCrttemberg_06.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LandtagBadenWürttemberg-pjt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:LandtagBadenW%C3%BCrttemberg-pjt.jpg",
+      "author": "Pjt56",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landtagsgebaeude vom Schlossplatz Riesenrad05012025.png",
+      "url": "https://commons.wikimedia.org/wiki/File:Landtagsgebaeude_vom_Schlossplatz_Riesenrad05012025.png",
+      "author": "Zavijava2",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "S-Landtag-BW.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:S-Landtag-BW.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap way 9712941",
+      "url": "https://www.openstreetmap.org/way/9712941",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/stuttgart-landtag.glb",
+  "source": "generators/stuttgart-landtag.ts"
+}

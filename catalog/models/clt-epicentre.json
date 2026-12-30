@@ -19,8 +19,119 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "DMR Architecture",
+      "kind": "organization",
+      "role": "architect of the EpiCentre (2008)"
+    },
+    {
+      "name": "BB+M Architecture",
+      "kind": "organization",
+      "role": "design architect of the AC Hotel and Residence Inn tower (2018)",
+      "url": "https://www.bbm-arch.com/project/epicentre/"
+    },
+    {
+      "name": "Winford Lindsay Architect (LPB Atlanta)",
+      "kind": "organization",
+      "role": "architect of record of the AC Hotel and Residence Inn tower (2018)",
+      "url": "http://www.lpbatlanta.com/architecture/ac-hotel-residence-inn/"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "EpiCenter Charlotte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:EpiCenter_Charlotte.jpg",
+      "author": "Sk5893",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "AC Hotel Charlotte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:AC_Hotel_Charlotte.jpg",
+      "author": "Jt12081988",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Charlotte EpiCentre during the 2012 Democratic National Convention.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlotte_EpiCentre_during_the_2012_Democratic_National_Convention.JPG",
+      "author": "Loderbrab",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Charlotte Transportation Center 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlotte_Transportation_Center_01.jpg",
+      "author": "Mark Clifton",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Aloft Hotel and Epicenter",
+      "url": "https://www.flickr.com/photos/bz3rk/3036532852/",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Charlotte - Aloft Hotel",
+      "url": "https://www.flickr.com/photos/bz3rk/4130682667/",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "EipCenter and Aloft Hotel, Charlotte, NC",
+      "url": "https://www.flickr.com/photos/bz3rk/13107441285/",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The rooftop sign from College and Trade, 2015",
+      "url": "https://www.mapillary.com/app/?pKey=808276140107855",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "College and 4th Street corner, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=1757257301274312",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The hotel tower from the south-east, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=815391562973227",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The hotel tower over the transit center, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=476305614402806",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "College Street skybridge, 2022",
+      "url": "https://www.mapillary.com/app/?pKey=1063407284313452",
+      "author": "Mapillary contributor",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NC OneMap orthoimagery, latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Queen City Quarter, SNA Displays (screen sizes)",
+      "url": "https://snadisplays.com/projects/queen-city-quarter/"
+    },
+    {
+      "title": "EpiCentre, Clayco (architect)",
+      "url": "https://claycorp.com/project/epicentre"
+    }
+  ]
 }

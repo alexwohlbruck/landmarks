@@ -1,6 +1,7 @@
 {
   "id": "flatiron-building",
   "file": "models/flatiron-building.glb",
+  "detail": "models/flatiron-building.detail.glb",
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/flatiron-building.ts",
@@ -18,6 +19,13 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "close-up model",
+      "model": "Claude Opus 5.6",
       "url": "https://claude.ai/"
     }
   ],

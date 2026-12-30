@@ -1,0 +1,93 @@
+{
+  "id": "rostock-kunsthalle",
+  "detail": "models/rostock-kunsthalle.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Kunsthalle Rostock on the Schwanenteich, opened in 1969 as the first purpose-built art museum of the GDR: a square white box of relief concrete panels over a brick ground floor, crowned by rooflights, joined by a glass link to the glass-clad Schaudepot of 2019.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kunsthalle Rostock 2023-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Rostock_2023-03.jpg",
+      "author": "Artessa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kunsthalle Rostock am Schwanenteich",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Rostock_am_Schwanenteich.jpg",
+      "author": "Grand-Duc",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Kunsthalle Rostock 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Rostock_02.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kunsthalle Rostock 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Rostock_03.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kunsthalle Rostock Strukturplatten",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Rostock_Strukturplatten.jpg",
+      "author": "Dottoressa2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Kunsthalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Kunsthalle.jpg",
+      "author": "Schiwago",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Kunsthalle Rostock (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kunsthalle_Rostock",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/rostock-kunsthalle.glb",
+  "source": "generators/rostock-kunsthalle.ts"
+}

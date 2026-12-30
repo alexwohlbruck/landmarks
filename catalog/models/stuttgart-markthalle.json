@@ -1,0 +1,125 @@
+{
+  "id": "stuttgart-markthalle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "market-hall",
+    "art-nouveau",
+    "arcade",
+    "glass-roof",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The covered market designed by Martin Elsaesser and opened in 1914, with pointed arcades and painted corner pavilions on the street and a long glass-roofed hall inside the block.",
+  "detail": "models/stuttgart-markthalle.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Market Hall Stuttgart, 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Market_Hall_Stuttgart,_2024.jpg",
+      "author": "Szczecinolog",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart, Markthalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart,_Markthalle.jpg",
+      "author": "Landesstelle",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stuttgart Markhalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Markhalle.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Markthalle Stuttgart 2016",
+      "url": "https://commons.wikimedia.org/wiki/File:Markthalle_Stuttgart_2016.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Landappbw 932041 1822 Geschäftshaus Markthalle Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_932041_1822_Gesch%C3%A4ftshaus_Markthalle_Stuttgart.jpg",
+      "author": "Till Spiegel",
+      "license": "CC0"
+    },
+    {
+      "title": "Stuttgart Markthalle 397",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Markthalle_397.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Markthalle 399",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Markthalle_399.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Markthalle01",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Markthalle01.JPG",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Markthalle Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Markthalle_Stuttgart.JPG",
+      "author": "Christoph Hoffmann",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Markthalle Stiftskirche Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Markthalle_Stiftskirche_Stuttgart.jpg",
+      "author": "MSeses",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Landappbw 502823 1822 Markthalle und Dorotheenquartier Stuttgart",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_502823_1822_Markthalle_und_Dorotheenquartier_Stuttgart.jpg",
+      "author": "Martin Hahn",
+      "license": "CC0"
+    },
+    {
+      "title": "Stuttgart Markthalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Markthalle.jpg",
+      "author": "Photo: Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Stuttgart Markthalle 404",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Markthalle_404.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart Markthalle 398",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_Markthalle_398.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/stuttgart-markthalle.glb",
+  "source": "generators/stuttgart-markthalle.ts"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "carowinds-gear-spin",
+  "name": "Gear Spin",
+  "model": "carowinds-gear-spin",
+  "lng": -80.9419547,
+  "lat": 35.1007288,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/242531688",
+    "way/1205508834",
+    "way/1205508835"
+  ],
+  "place": "carowinds"
+}

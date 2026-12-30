@@ -1,0 +1,55 @@
+{
+  "id": "ilm-post-office",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "post-office",
+    "historic",
+    "georgian-revival",
+    "new-deal"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "U.S. Post Office, Wilmington, NC IMG 4277.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S._Post_Office,_Wilmington,_NC_IMG_4277.JPG",
+      "author": "Billy Hathorn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Post office, Wilmington, N. C. (Tichnor Brothers postcard 73302)",
+      "url": "https://www.digitalcommonwealth.org/search/commonwealth:8c97nj75k",
+      "author": "Tichnor Brothers, Boston Public Library",
+      "license": "No known copyright restrictions"
+    },
+    {
+      "title": "Wilmington, NC (post office from across the river)",
+      "url": "https://www.flickr.com/photos/bz3rk/10566702345/",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Wilmington Historic District, additional documentation and boundary increase (National Register nomination NH2548)",
+      "url": "https://files.nc.gov/ncdcr/nr/NH2548.pdf"
+    }
+  ],
+  "file": "models/ilm-post-office.glb",
+  "detail": "models/ilm-post-office.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-post-office.ts"
+}

@@ -1,0 +1,106 @@
+{
+  "id": "stuttgart-schleyer-halle-porsche-arena",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "arena",
+    "sports-hall",
+    "concert-hall",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Two halls joined by a shared foyer: the Hanns-Martin-Schleyer-Halle of 1983 under a folded roof with fourteen ridges, and the Porsche-Arena of 2006 with its dark front and red sign.",
+  "detail": "models/stuttgart-schleyer-halle-porsche-arena.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, LoD2, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Schleyerhalle-West",
+      "url": "https://commons.wikimedia.org/wiki/File:Schleyerhalle-West.jpg",
+      "author": "Enslin",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hanns-Martin-Schleyer-Halle (Stuttgart)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hanns-Martin-Schleyer-Halle_%28Stuttgart%29.jpg",
+      "author": "Enslin",
+      "license": "Public domain"
+    },
+    {
+      "title": "Luftbild Daimlerstadion Schleyerhalle Porsche-Arena",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Daimlerstadion_Schleyerhalle_Porsche-Arena.jpg",
+      "author": "JuergenL",
+      "license": "Public domain"
+    },
+    {
+      "title": "Stuttgart 2004 -Hanns-Martin-Schleyer-Halle- by-RaBoe 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_2004_-Hanns-Martin-Schleyer-Halle-_by-RaBoe_001.jpg",
+      "author": "Raboe001",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Antennen Schleyerhalle23102016 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Antennen_Schleyerhalle23102016_1.png",
+      "author": "Zonk43",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Porsche-Arena-Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche-Arena-Eingang.jpg",
+      "author": "Enslin",
+      "license": "Public domain"
+    },
+    {
+      "title": "Porsche-Arena-Suedfront",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche-Arena-Suedfront.jpg",
+      "author": "Enslin",
+      "license": "Public domain"
+    },
+    {
+      "title": "Porsche-Arena (Stuttgart, GER) 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche-Arena_%28Stuttgart%2C_GER%29_2021.jpg",
+      "author": "Steffen Prößdorf",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadion 24092011 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_24092011_1.jpg",
+      "author": "Zonk43",
+      "license": "CC0"
+    },
+    {
+      "title": "Antennen Porsche Arena30102016",
+      "url": "https://commons.wikimedia.org/wiki/File:Antennen_Porsche_Arena30102016.JPG",
+      "author": "Zonk43",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Antennen Porschearena23102016 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Antennen_Porschearena23102016_1.JPG",
+      "author": "Zonk43",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "file": "models/stuttgart-schleyer-halle-porsche-arena.glb",
+  "source": "generators/stuttgart-schleyer-halle-porsche-arena.ts"
+}

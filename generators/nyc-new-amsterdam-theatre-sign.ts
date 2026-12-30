@@ -1,264 +1,293 @@
 /**
- * The New Amsterdam Theatre's vertical sign and marquee (theatre 1903; the
- * Art Deco "NEW AMSTERDAM" pylon and clock from its 1937 conversion,
- * restored with the theatre by Disney in 1997), 214 West 42nd Street,
- * Times Square, Manhattan. Signage only. Procedural, CC0-1.0.
+ * The New Amsterdam Theatre's vertical sign and marquee, 214 West 42nd
+ * Street, Times Square, Manhattan (theatre 1903, Herts & Tallant; the
+ * streamlined pylon, clock and marquee from its 1937 turn to films, repaired
+ * with the theatre for Disney in 1997). Signage only. Procedural, CC0-1.0.
  *   bun generators/nyc-new-amsterdam-theatre-sign.ts
  *
  * What makes it itself (photos below):
- * 1. a tall cream pylon standing on the marquee, square on the wall side and
- *    rounded at its street end, ringed by nine bright bands (p1, p2, n1);
- * 2. "AMSTERDAM" stacked down both faces in red neon, with a small white
- *    "NEW" beside the A on the wall side (n1, n2, p2);
- * 3. a two-faced clock on top (p1, p2, n1);
- * 4. the marquee under it: a box 7.4 m wide, its faces lit (an LED screen and
- *    a ticker since the 2010s), edged and lined underneath with bulbs (n2, p2).
+ * 1. a tall cream pylon standing on the marquee, flat-sided at the wall and
+ *    a half cylinder with a domed shoulder toward the street;
+ * 2. AMSTERDAM stacked down both sides, white channel letters with a red
+ *    tube inside, and a small white NEW beside the first A, on the wall side;
+ * 3. nine chrome bands with a pair of white tubes round the cylinder, one
+ *    beside each letter; the second runs on across the flat side;
+ * 4. a square two-faced clock on top, 12, 3, 6 and 9 with stars between, and
+ *    a fluted front over a chrome collar;
+ * 5. the marquee, wider at the wall than at the street, its three faces LED
+ *    screens between two bands of chasing bulbs, hung on two rods.
  *
- * Lettering: STYLE.md's "Famous signs" exception. The pylon carries the
- * theatre's name, so "AMSTERDAM" and "NEW" are geometry, traced from the
- * night photos n1 and n2 with `lettering.ts`: a condensed Deco sans, the A
- * pointed with a low bar, the M with upright sides and a V to mid height,
- * the S, R and D round-shouldered. Even strokes at 0.2 of the cap height
- * (the real letters are double neon tubes on a white channel; drawn as one
- * bold stroke so the word survives at 200 px). Cap height 0.80 m, pitch
- * 1.05 m, read from n1 against the pylon's depth.
+ * Lettering: the exception of STYLE.md's "Famous signs", and of the user's
+ * sign rework (2026-12-26). The letters were traced on both faces from w45
+ * and o01, flattened through their fitted cameras: 0.78 m capitals 1.05 m
+ * apart. What the screens show changes, so they stay one blank lit colour.
  *
- * Night (n1, n2): the letters glow red (`neon-nat-red`); NEW, the clock
- * faces, the rings and the marquee's ticker band glow warm white
- * (`neon-nat-white`); the marquee's faces are a lit screen
- * (`neon-nat-marquee`, the orange of the current Lion King/Aladdin screen,
- * n2); its bulbs are `lamp-nat-bulb` beads. The cream pylon is floodlit
- * (n1, n2 show it bright against the dark facade), so `nat-pylon` carries
- * `_FLOODLIGHT`. Frames, the marquee's top and soffit stay dark.
+ * Night (n23, n14): the tubes in the letters glow red, their white edges,
+ * NEW and the bands white, the dial warm; the shaft is washed by coloured
+ * floods that change (green and violet in n23), drawn as plain floodlight.
  *
- * Frame: authored x, y, z with z up (mesh.ts converts to glTF). The model
- * is built facing -y with the reader's right along +x; bearing 208.55
- * turns the face to 28.55 (NNE, across 42nd Street) and +x to 298.55
- * (WNW). The origin is on the theatre's 42nd Street wall (OSM way/266143344,
- * New Amsterdam Theatre, height 38.2, its frontage a straight edge 14.95 m
- * long at bearing 118.55), at the middle of the marquee. Host outline in
- * the model frame: the wall is the plane y = 0 from x = -3.7 (east end,
- * the corner with 5 Times Square) to x = +11.3 (the Aldo building, way/
- * 266143307); the theatre is at y > 0. Every back plane here sits at
- * y = -0.3, 0.3 m in front of the wall.
- * OSM maps the marquee itself as a `building=roof` way, way/591988931
- * (7.4 x 5.2 m, building:levels 1), which this model draws, so the model
- * replaces it; the theatre building stays the map's extrusion. 42nd Street
- * is flat here; y = 0 is the sidewalk.
+ * Frame: authored x, y, z with z up, facing -y with the reader's right along
+ * +x; bearing 208.55 turns the face to 28.55 (NNE) and +x to WNW. The origin
+ * is on the theatre's 42nd Street wall (OSM way/266143344) at the middle of
+ * the marquee; the wall is y = 0 and the building y > 0. OSM maps the
+ * marquee as a roof, way/591988931, which this model replaces.
  *
- * Measured / published / estimated:
- * - marquee plan 7.4 x 5.2 m: OSM way/591988931 (measured, mapped);
- * - marquee 4.4 to 7.0 m above the sidewalk: estimated from p2 against
- *   people at the doors, its face 2.6 m tall from the end face in n2
- *   against its 5.2 m depth (+-0.5 m);
- * - pylon 1.4 m thick and 2.7 m deep (wall band 0.55, letter strip 0.8,
- *   rounded body 1.35), 7.0 to 17.6 m; the clock box 1.6 x 2.0 x 2.1 m on
- *   top: estimated from the ratios in n1 and p2 (letter pitch 1.05 m),
- *   checked against the tower's floors in p1 (the clock at about the
- *   fourth floor);
- * - nine rings, one per letter gap, as in n1 (counted).
- * Invented: the marquee's soffit bulb grid density, the clock hands' time.
+ * Measured by a joint fit of three cameras (w45, w55, o01; 47 points, most
+ * within 5 px) held to the OSM plan and the 2014 USGS lidar (rim 6.4 to 6.6,
+ * clock top 19.5 m); each about +-0.15 m:
+ * - marquee 7.2 m wide at the wall, 5.8 m at the street, 5.8 m deep; 3.78 to
+ *   6.45 m, the screens 4.19 to 6.09 m (the old model: a 7.4 m box, 4.4 to
+ *   7.0 m);
+ * - pylon on the marquee's middle line, 1.2 m thick, its cylinder's centre
+ *   2.26 m off the wall, to 17.1 m (old: 1.6 m to the east, 1.4 m thick);
+ * - clock 17.4 to 19.35 m and 0.6 m thick (w58; old: 1.6 m), its case 1.85 m square; the A's top at 17.15 m.
+ * Estimated: the entrance under the marquee, the spacing of the bulbs
+ * (sparser than the real ones), the depth of the letters' channels.
  *
- * Photos (Wikimedia Commons; all EVIDENCE):
- * - p1 "New Amsterdam Theatre.jpg", Beyond My Ken, CC BY-SA 4.0: from
- *   above across 42nd Street; the pylon, rings, clock and marquee in plan.
- *   https://commons.wikimedia.org/wiki/File:New_Amsterdam_Theatre.jpg
- * - p2 "New Amsterdam Theatre Mary Poppins 2007 NYC.jpg", Andreas
- *   Praefcke, CC BY 3.0: from the north-west; proportions, marquee.
- *   https://commons.wikimedia.org/wiki/File:New_Amsterdam_Theatre_Mary_Poppins_2007_NYC.jpg
- * - n1 "Times Square after dark sign 3.jpg", The All-Nite Images, CC BY-SA
- *   2.0: the pylon at night from the east; the letters, NEW and the clock.
- *   https://commons.wikimedia.org/wiki/File:Times_Square_after_dark_sign_3.jpg
- * - n2 "The New Amsterdam (52766994176).jpg", Eden, Janine and Jim, CC BY
- *   2.0: at night from the west on the sidewalk (2023); the marquee screen,
- *   ticker and bulbs, the letters on the west face.
+ * Metal: only the chrome bands, the clock's case and its collar, which o01 and w45 show
+ * mirroring the street. The pylon is painted, the marquee's frame is dull.
+ *
+ * Photos (Wikimedia Commons; EVIDENCE):
+ * - w45, w55, w58 "W 42 St Dec 2021 45.jpg" (55, 58), Epicgenius, CC BY-SA 4.0.
+ *   https://commons.wikimedia.org/wiki/File:W_42_St_Dec_2021_45.jpg
+ *   https://commons.wikimedia.org/wiki/File:W_42_St_Dec_2021_55.jpg
+ *   https://commons.wikimedia.org/wiki/File:W_42_St_Dec_2021_58.jpg
+ * - o01 "Times Sq Oct 2021 01.jpg", Epicgenius, CC BY-SA 4.0.
+ *   https://commons.wikimedia.org/wiki/File:Times_Sq_Oct_2021_01.jpg
+ * - n23 "The New Amsterdam (52766994176).jpg", Eden, Janine and Jim, CC BY
+ *   2.0, March 2023: the newest open photo of the sign.
  *   https://commons.wikimedia.org/wiki/File:The_New_Amsterdam_(52766994176).jpg
+ * - n14 "Times Square after dark sign 3.jpg", The All-Nite Images, CC BY-SA
+ *   2.0. https://commons.wikimedia.org/wiki/File:Times_Square_after_dark_sign_3.jpg
  *
- * Doubts: no photo shows the marquee from directly in front, so its height
- * and the pylon's height rest on estimates (+-10%); the pylon's thickness
- * (1.4 m) is from the oblique p1 only. The marquee's screen colour changes
- * with the show and its ads (drawn as one warm orange block, no imagery).
- * The big show billboards on the low building to the west (Aldo, 218 W
- * 42nd) are a separate host and rotating ads, so they are left out.
+ * Doubts: a neon-history blog (nyneon.blogspot.com, 29 December 2023) says
+ * the tubes are now LED imitations; the letters look the same in n23. The
+ * show boards beside the marquee belong to the shop next door and are left out.
  */
 import { Part, writeGlb, type V3 } from './mesh'
 import { finish } from './palette'
 import { Pen, strokes } from './lettering'
+import { outlines, type Pt } from './outline-letters'
+import { box, face, strut, wall } from './nyc-two-times-square-signs'
 
-const red = new Part(), white = new Part(), pylon = new Part(), dark = new Part(), screen = new Part(), bulbs = new Part()
+const ID = 'nyc-new-amsterdam-theatre-sign'
+const FRONT = wall([0, 0], [1, 0]) // s = x, d = out toward the street, -y
 
-// ------------------------------------------------------------ helpers
-/** An axis-aligned box. */
-function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) {
-  const r = (z: number): V3[] => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]
-  p.loft([r(z0), r(z1)])
-  p.cap(r(z1), true)
-  p.cap(r(z0), false)
+// Marquee plan, grown by o: the wall end 7.2 m wide, the street end 5.8 m.
+const YB = -0.1, YF = -5.8, WW = 3.6, WF = 2.9
+const plan = (o: number): Pt[] => [[-WF - o, YF - o], [WF + o, YF - o], [WW + o, YB], [-WW - o, YB]] // counter-clockwise from above
+const up = (r: Pt[], z: number): V3[] => r.map(([x, y]) => [x, y, z])
+/** The three outer sides, each left to right for a reader in front: from, to, outward normal. */
+const sides = (o: number) => {
+  const [a, b, c, d] = plan(o)
+  return ([[d, a], [a, b], [b, c]] as [Pt, Pt][]).map(([p, q]) => {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1])
+    return { p, q, l, n: [(q[1] - p[1]) / l, (p[0] - q[0]) / l, 0] as V3 }
+  })
 }
-/** A convex prism from a plan ring (counter-clockwise from above). */
-function prism(p: Part, ring: [number, number][], z0: number, z1: number, top = true, bottom = true) {
-  const at = (z: number) => ring.map(([x, y]) => [x, y, z] as V3)
-  p.loft([at(z0), at(z1)])
-  if (top) p.cap(at(z1), true)
-  if (bottom) p.cap(at(z0), false)
+
+// Pylon: half thickness T, the cylinder's centre YC.
+const T = 0.6, YC = -2.26, LETTER = T + 0.06
+/** The pylon's outline grown by o, from the wall round the street end; counter-clockwise from above. */
+const shaft = (o: number, n: number, y1 = YB): Pt[] => [[-T - o, y1], ...Array.from({ length: n + 1 }, (_, i): Pt => {
+  const a = Math.PI + (i / n) * Math.PI
+  return [(T + o) * Math.cos(a), YC + (T + o) * Math.sin(a)]
+}), [T + o, y1]]
+
+/** Capitals one high with strokes 0.25 wide: centre-lines, and the letter's width (traced on w45 and o01). */
+const G: Record<string, [number, (p: Pen) => unknown]> = {
+  A: [0.94, (p) => { p.moveTo([0.12, 0]).lineTo([0.47, 0.77]).lineTo([0.82, 0]); p.moveTo([0.24, 0.29]).lineTo([0.7, 0.29]) }],
+  M: [1.02, (p) => p.moveTo([0.1, 0]).lineTo([0.21, 0.78]).lineTo([0.51, 0.27]).lineTo([0.81, 0.78]).lineTo([0.92, 0])],
+  S: [0.86, (p) => p.moveTo([0.84, 0.875]).lineTo([0.36, 0.875]).cubicTo([0.04, 0.875], [0.04, 0.5], [0.36, 0.5], 6).lineTo([0.5, 0.5]).cubicTo([0.82, 0.5], [0.82, 0.125], [0.5, 0.125], 6).lineTo([0.02, 0.125])],
+  T: [0.86, (p) => { p.moveTo([0, 0.875]).lineTo([0.86, 0.875]); p.moveTo([0.43, 0.875]).lineTo([0.43, 0]) }],
+  E: [0.8, (p) => { p.moveTo([0.8, 0.875]).lineTo([0.125, 0.875]).lineTo([0.125, 0.125]).lineTo([0.8, 0.125]); p.moveTo([0.125, 0.5]).lineTo([0.72, 0.5]) }],
+  R: [0.88, (p) => { p.moveTo([0.125, 0]).lineTo([0.125, 0.875]).lineTo([0.5, 0.875]).cubicTo([0.84, 0.875], [0.84, 0.43], [0.5, 0.43], 6).lineTo([0.125, 0.43]); p.moveTo([0.46, 0.43]).lineTo([0.76, 0]) }],
+  D: [0.88, (p) => p.moveTo([0.125, 0.125]).lineTo([0.125, 0.875]).lineTo([0.42, 0.875]).cubicTo([0.86, 0.875], [0.86, 0.125], [0.42, 0.125], 8).lineTo([0.125, 0.125])],
 }
-/** A bulb: a small octahedron, a little larger than the real lamp. */
-function bead(p: Part, c: V3, r = 0.11) {
-  const [x, y, z] = c
-  const X: V3 = [x + r, y, z], x_: V3 = [x - r, y, z], Y: V3 = [x, y + r, z], y_: V3 = [x, y - r, z], Z: V3 = [x, y, z + r], z_: V3 = [x, y, z - r]
-  p.tri(X, Y, Z); p.tri(Y, x_, Z); p.tri(x_, y_, Z); p.tri(y_, X, Z)
-  p.tri(Y, X, z_); p.tri(x_, Y, z_); p.tri(y_, x_, z_); p.tri(X, y_, z_)
+/** NEW: narrow capitals one high. */
+const NEW: Record<string, [number, (p: Pen) => unknown]> = {
+  N: [0.56, (p) => p.moveTo([0.09, 0]).lineTo([0.09, 1]).lineTo([0.47, 0]).lineTo([0.47, 1])],
+  E: [0.5, (p) => { p.moveTo([0.5, 0.91]).lineTo([0.09, 0.91]).lineTo([0.09, 0.09]).lineTo([0.5, 0.09]); p.moveTo([0.09, 0.5]).lineTo([0.44, 0.5]) }],
+  W: [0.78, (p) => p.moveTo([0.08, 1]).lineTo([0.2, 0]).lineTo([0.39, 0.8]).lineTo([0.58, 0]).lineTo([0.7, 1])],
 }
-/** Beads along a straight run, from a to b inclusive, about `step` apart. */
-function beadRow(p: Part, a: V3, b: V3, step: number, r?: number) {
-  const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(1, Math.round(L / step))
-  for (let i = 0; i <= n; i++) {
-    const t = i / n
-    bead(p, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], r)
+/** The numerals, one high, and where they stand on the dial: they turn with the hour. */
+const TWELVE = (p: Pen) => { p.moveTo([0.1, 0]).lineTo([0.1, 1]); p.moveTo([0.34, 0.74]).cubicTo([0.36, 1.08], [0.86, 1.04], [0.84, 0.7], 5).cubicTo([0.82, 0.45], [0.42, 0.3], [0.34, 0.06], 4).lineTo([0.86, 0.06]) }
+const THREE = (p: Pen) => p.moveTo([0.05, 0.85]).cubicTo([0.2, 1.06], [0.62, 1.04], [0.6, 0.76], 5).cubicTo([0.58, 0.56], [0.4, 0.53], [0.25, 0.53], 3).cubicTo([0.46, 0.53], [0.66, 0.46], [0.64, 0.26], 4).cubicTo([0.62, -0.05], [0.15, -0.06], [0.02, 0.16], 5)
+const SIX = (p: Pen) => p.moveTo([0.56, 0.98]).cubicTo([0.28, 0.86], [0.06, 0.55], [0.05, 0.3], 5).cubicTo([0.05, -0.08], [0.62, -0.08], [0.62, 0.28], 6).cubicTo([0.62, 0.6], [0.14, 0.62], [0.06, 0.34], 6)
+const NINE = (p: Pen) => { SIX(p); for (const q of p.paths) for (const v of q) { v[0] = 0.67 - v[0]; v[1] = 1 - v[1] } }
+const STAR: Pt[] = Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.4 : 1; return [r * Math.cos(a), r * Math.sin(a)] })
+
+const WORD = 'AMSTERDAM', CAP = 0.78, PITCH = 1.05, TOP = 17.17 // the A's top; letters centred 1.55 m off the wall
+const BANDS = [16.2, 15.35, 14.65, 13.85, 12.85, 11.8, 10.8, 9.75, 8.72] // read on both flattened faces
+
+export function build(det: boolean) {
+  const red = new Part(), white = new Part(), pylon = new Part(), dark = new Part(), screen = new Part(), bulb = new Part()
+  const edge = new Part(), chrome = new Part(), dial = new Part(), door = new Part(), lamp = new Part()
+  const n = det ? 16 : 8
+
+  // ---- marquee
+  const Z0 = 3.78, Z1 = 6.45, S0 = 4.19, S1 = 6.09
+  dark.loft([up(plan(0), Z0), up(plan(0), Z1)])
+  dark.cap(up(plan(0), Z1), true); dark.cap(up(plan(0), Z0), false)
+  dark.loft([up(plan(0.1), S0 - 0.04), up(plan(0.1), S1 + 0.04)])
+  dark.cap(up(plan(0.1), S1 + 0.04), true); dark.cap(up(plan(0.1), S0 - 0.04), false)
+  for (const { p, q, n: m } of sides(0.12)) face(screen, [[...p, S0], [...q, S0], [...q, S1], [...p, S1]], m)
+  // chasing bulbs in the rim and the lower band: staggered rows, lit by day too
+  const rows = det ? [6.19, 6.28, 6.37, 3.87, 3.96, 4.05] : [6.29, 3.96], step = det ? 0.25 : 0.55, r = det ? 0.062 : 0.12
+  for (const { p, q, l, n: m } of sides(0)) for (const [k, z] of rows.entries()) {
+    const c = Math.round((l - 0.2) / step), t: V3 = [(q[0] - p[0]) / l, (q[1] - p[1]) / l, 0]
+    for (let i = 0; i < c; i++) {
+      const s = 0.1 + ((i + (k % 2 ? 0.75 : 0.25)) * (l - 0.2)) / c
+      const at = (a: number, b: number, d: number): V3 => [p[0] + t[0] * (s + a) + m[0] * d, p[1] + t[1] * (s + a) + m[1] * d, z + b]
+      const e = [at(-r, 0, 0.01), at(0, -r, 0.01), at(r, 0, 0.01), at(0, r, 0.01)], tip = at(0, 0, 0.01 + r * 0.8)
+      for (let j = 0; j < 4; j++) face(bulb, [e[j], e[(j + 1) % 4], tip], m)
+    }
   }
-}
-
-// ------------------------------------------------------------ marquee
-// OSM way/591988931: 7.4 m along the wall, 5.2 m out. Back 0.3 m off the wall.
-const MX = 3.7, MB = -0.3, MF = -5.2
-const Z0 = 4.4, Z1 = 7.0
-box(dark, -MX, MX, MF, MB, Z0, Z1)
-// the lit faces: front and both ends, a screen above a ticker band
-const SCR0 = 5.35, SCR1 = 6.6, TK0 = 4.75, TK1 = 5.15, OUT = 0.06
-// front (faces -y)
-screen.quad([-MX + 0.15, MF - OUT, SCR0], [MX - 0.15, MF - OUT, SCR0], [MX - 0.15, MF - OUT, SCR1], [-MX + 0.15, MF - OUT, SCR1])
-white.quad([-MX + 0.15, MF - OUT, TK0], [MX - 0.15, MF - OUT, TK0], [MX - 0.15, MF - OUT, TK1], [-MX + 0.15, MF - OUT, TK1])
-// ends (east end faces -x, west end +x)
-for (const s of [-1, 1]) {
-  const x = s * (MX + OUT)
-  const q = (y0: number, y1: number, z0: number, z1: number): V3[] => [[x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]]
-  for (const [part, z0, z1] of [[screen, SCR0, SCR1], [white, TK0, TK1]] as [Part, number, number][]) {
-    const [a, b, c, d] = q(MB - 0.25, MF + 0.15, z0, z1)
-    if (s > 0) part.quad(d, c, b, a); else part.quad(a, b, c, d)
+  if (det) {
+    // the soffit's rows of bulbs, running out from the doors (w55)
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 15; j++) {
+      const y = -0.6 - j * 0.345, x = ((i - 4) / 4) * (WW - 0.45 - ((WW - WF) * (y - YB)) / (YF - YB)), a = 0.06, tip: V3 = [x, y, Z0 - 0.1]
+      const e: V3[] = [[x - a, y, Z0 - 0.01], [x, y - a, Z0 - 0.01], [x + a, y, Z0 - 0.01], [x, y + a, Z0 - 0.01]]
+      for (let k = 0; k < 4; k++) face(bulb, [e[k], e[(k + 1) % 4], tip], [e[k][0] + e[(k + 1) % 4][0] - 2 * x, e[k][1] + e[(k + 1) % 4][1] - 2 * y, -0.1])
+    }
+    for (const s of [-1, 1]) { // the rods and their rosettes on the wall
+      strut(dark, [s * 2.93, -0.08, 9.95], [s * 2.86, -4.9, Z1], 0.035)
+      box(dark, FRONT, s * 2.93 - 0.17, s * 2.93 + 0.17, 9.78, 10.12, 0.02, 0.1, 'b')
+    }
   }
-}
-// bulbs: a row above and below the screen and round the top edge, front and ends
-for (const z of [SCR1 + 0.2, SCR0 - 0.12, Z1 - 0.05, Z0 + 0.05]) {
-  const o = OUT + 0.08
-  beadRow(bulbs, [-MX - o, MF - o, z], [MX + o, MF - o, z], 0.42)
-  beadRow(bulbs, [-MX - o, MB - 0.2, z], [-MX - o, MF - o + 0.42, z], 0.42)
-  beadRow(bulbs, [MX + o, MB - 0.2, z], [MX + o, MF - o + 0.42, z], 0.42)
-}
-// soffit bulbs, in rows under the canopy (n2)
-for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) bead(bulbs, [-MX + 0.7 + i * ((2 * MX - 1.4) / 6), MB - 0.9 - j * 1.2, Z0 - 0.08], 0.12)
-// the dark entrance under the marquee, against the wall (p2: the bronze door
-// surround, doors and poster cases); it also carries the model down to the
-// sidewalk, y = 0
-box(dark, -MX + 0.2, MX - 0.2, -0.55, MB, 0, Z0)
+  // the entrance under it, down to the pavement
+  box(dark, FRONT, -3.3, 3.3, 0, Z0, 0.1, 0.35, 'tu')
+  if (det) for (const x of [-1.95, -0.65, 0.65, 1.95]) box(door, FRONT, x - 0.55, x + 0.55, 0.1, 2.7, 0.35, 0.38, 'bu')
+  else face(door, [[-2.5, -0.37, 0.1], [2.5, -0.37, 0.1], [2.5, -0.37, 2.7], [-2.5, -0.37, 2.7]], [0, -1, 0])
 
-// ------------------------------------------------------------ pylon
-// Plan: 1.4 m thick (x), from y = -0.3 at the wall to -3.0 at its rounded street end.
-const T = 0.7 // half thickness
-// The pylon stands toward the marquee's east end, by the wall (p1, p2, n2).
-const PX = -1.6
-const YW = -0.3, YS0 = -0.85, YS1 = -1.65, YR = -2.3 // wall band | letter strip | body | round end centre
-const P0 = Z1, P1 = 17.6 // pylon bottom (on the marquee) and top
-const ROUND = 12
-const stadium = (o: number, yCut: number): [number, number][] => {
-  // the pylon outline grown by o, from the wall plane yCut round the street end
-  const r: [number, number][] = [[PX - T - o, yCut], [PX - T - o, YR]]
-  for (let i = 1; i < ROUND; i++) {
-    const a = Math.PI + (i / ROUND) * Math.PI // west round to east, through -y
-    r.push([PX + (T + o) * Math.cos(a), YR + (T + o) * Math.sin(a)])
+  // ---- pylon
+  const P1 = 16.75, body = shaft(0, n)
+  pylon.loft([up(shaft(0.14, n), Z1), up(shaft(0.14, n), 7.6)]); pylon.cap(up(shaft(0.14, n), 7.6), true)
+  pylon.loft([up(body, 7.6), up(body, P1), ...(det ? [[-0.04, 0.16], [-0.13, 0.27]] : [[-0.1, 0.22]]).map(([o, z]) => up(shaft(o, n, YB + o), P1 + z)), up(shaft(-0.26, n, YB - 0.26), 17.08)])
+  pylon.cap(up(shaft(-0.26, n, YB - 0.26), 17.08), true)
+  for (const s of [-1, 1]) { // the raised strip the letters stand on
+    const x = s * LETTER, y0 = -2.12, y1 = -1.05, zt = 17.3
+    face(pylon, [[x, y0, 7.6], [x, y1, 7.6], [x, y1, zt], [x, y0, zt]], [s, 0, 0])
+    face(pylon, [[0, y0, zt], [x, y0, zt], [x, y1, zt], [0, y1, zt]], [0, 0, 1])
+    face(pylon, [[s * 0.3, y0, 16.7], [s * 0.3, y1, 16.7], [s * 0.3, y1, zt], [s * 0.3, y0, zt]], [-s, 0, 0]) // and its back, over the shoulder
+    for (const y of [y0, y1]) face(pylon, [[s * 0.3, y, 7.6], [x, y, 7.6], [x, y, zt], [s * 0.3, y, zt]], [0, y === y0 ? -1 : 1, 0])
+    if (det) for (const [z0, z1, d] of [[15.24, 15.46, 0.03], [16.28, 16.35, 0.02]]) { // the second band and a joint run on to the wall
+      const X = s * (T + d)
+      face(dark, [[X, y1, z0], [X, YB, z0], [X, YB, z1], [X, y1, z1]], [s, 0, 0])
+      face(dark, [[s * T, y1, z1], [X, y1, z1], [X, YB, z1], [s * T, YB, z1]], [0, 0, 1])
+      face(dark, [[s * T, y1, z0], [X, y1, z0], [X, YB, z0], [s * T, YB, z0]], [0, 0, -1])
+    }
   }
-  r.push([PX + T + o, YR], [PX + T + o, yCut])
-  return r // counter-clockwise from above: down the east side, round the street end, up the west
-}
-prism(pylon, stadium(0, YW), P0, P1)
-// a stepped plinth where it stands on the marquee (n1)
-prism(pylon, stadium(0.18, YW), P0, P0 + 0.55)
-// nine bright rings round the rounded body, one at each letter gap (n1)
-const CAP = 0.8, PITCH = 1.05, LTOP = 17.0 // letters: cap height, pitch, top of the A
-for (let i = 0; i < 9; i++) {
-  const z = LTOP - CAP - 0.12 - i * PITCH
-  prism(white, stadium(0.05, YS1 - 0.05), z - 0.07, z + 0.07)
-}
-// clock: a box over the wall band and the strip, faces east and west (p1, n1)
-const CY0 = -0.3, CY1 = -2.3, CZ0 = P1, CZ1 = P1 + 2.1
-box(pylon, PX - 0.8, PX + 0.8, CY1, CY0, CZ0, CZ1)
-for (const s of [-1, 1]) {
-  const x = PX + s * 0.83, cy = (CY0 + CY1) / 2, cz = (CZ0 + CZ1) / 2, h = 0.82
-  const q: V3[] = [[x, cy - h, cz - h], [x, cy + h, cz - h], [x, cy + h, cz + h], [x, cy - h, cz + h]]
-  if (s > 0) white.quad(q[0], q[1], q[2], q[3]); else white.quad(q[3], q[2], q[1], q[0])
-  // a dark rim round the dial (n1: the clock's dark bezel)
-  const xr = PX + s * 0.815, hr = 0.94
-  const r: V3[] = [[xr, cy - hr, cz - hr], [xr, cy + hr, cz - hr], [xr, cy + hr, cz + hr], [xr, cy - hr, cz + hr]]
-  if (s > 0) dark.quad(r[0], r[1], r[2], r[3]); else dark.quad(r[3], r[2], r[1], r[0])
-  // hands (about 5:57, as in n1): minute hand up, hour hand toward six
-  const hx = PX + s * 0.88
-  box(dark, hx - 0.04, hx + 0.04, cy - 0.06, cy + 0.06, cz, cz + 0.7)
-  box(dark, hx - 0.04, hx + 0.04, cy - 0.08, cy + 0.08, cz - 0.5, cz)
-}
-
-// ------------------------------------------------------------ lettering
-// Letter units: cap height 1, u to the reader's right, v up.
-const G: Record<string, { w: number; draw: (p: Pen) => void }> = {
-  A: { w: 0.62, draw: (p) => { p.moveTo([0, 0]).lineTo([0.31, 1]).lineTo([0.62, 0]); p.moveTo([0.14, 0.34]).lineTo([0.48, 0.34]) } },
-  M: { w: 0.72, draw: (p) => { p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.36, 0.38]).lineTo([0.72, 1]).lineTo([0.72, 0]) } },
-  S: { w: 0.6, draw: (p) => { p.moveTo([0.57, 0.83]).cubicTo([0.5, 1.02], [0.04, 1.02], [0.05, 0.75], 6).cubicTo([0.06, 0.5], [0.58, 0.54], [0.58, 0.25], 6).cubicTo([0.58, -0.03], [0.07, -0.03], [0.02, 0.17], 6) } },
-  T: { w: 0.6, draw: (p) => { p.moveTo([0, 1]).lineTo([0.6, 1]); p.moveTo([0.3, 1]).lineTo([0.3, 0]) } },
-  E: { w: 0.54, draw: (p) => { p.moveTo([0.54, 1]).lineTo([0, 1]).lineTo([0, 0]).lineTo([0.54, 0]); p.moveTo([0, 0.52]).lineTo([0.44, 0.52]) } },
-  R: { w: 0.6, draw: (p) => { p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.32, 1]).cubicTo([0.64, 1], [0.64, 0.5], [0.32, 0.5], 6).lineTo([0, 0.5]); p.moveTo([0.3, 0.5]).lineTo([0.6, 0]) } },
-  D: { w: 0.62, draw: (p) => { p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.24, 1]).cubicTo([0.66, 1], [0.66, 0], [0.24, 0], 8).lineTo([0, 0]) } },
-  N: { w: 0.55, draw: (p) => { p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.55, 0]).lineTo([0.55, 1]) } },
-  W: { w: 0.8, draw: (p) => { p.moveTo([0, 1]).lineTo([0.2, 0]).lineTo([0.4, 0.62]).lineTo([0.6, 0]).lineTo([0.8, 1]) } },
-}
-const glyph = (c: string) => { const p = new Pen(); G[c].draw(p); return p }
-/**
- * Letters on one side face of the pylon. side -1 is the east face (x = -T,
- * read from the east: u runs toward the street, -y); side +1 the west face
- * (u runs toward the wall, +y). yc is the letter's centre across the face,
- * zb its baseline.
- */
-function letter(part: Part, c: string, side: number, yc: number, zb: number, h: number, width: number, depth: number) {
-  const g = G[c], pen = glyph(c)
-  const place = (u: number, v: number, w: number): V3 => [PX + side * (T + w), yc + side * (u - g.w / 2) * h, zb + v * h]
-  strokes(part, pen.paths, { width, depth, place })
-}
-const word = 'AMSTERDAM'
-const ystrip = (YS0 + YS1) / 2
-for (const side of [-1, 1]) {
-  for (let i = 0; i < word.length; i++) letter(red, word[i], side, ystrip, LTOP - CAP - i * PITCH, CAP, 0.2, 0.14)
-  // NEW: small white letters beside the A, on the wall band (n1, n2)
-  const h = 0.2, gap = 0.05
-  const ws = ['N', 'E', 'W'].map((c) => G[c].w * h)
-  const total = ws.reduce((a, b) => a + b, 0) + 2 * gap
-  // the word reads left to right; its centre on the wall band
-  let u0 = -total / 2
-  for (const [i, c] of ['N', 'E', 'W'].entries()) {
-    const uc = u0 + ws[i] / 2 // centre of this letter along the word, metres
-    // on the east face reading runs toward the street (-y); on the west face toward the wall (+y)
-    const yc = (YW + YS0) / 2 + side * uc
-    letter(white, c, side, yc, LTOP - 0.36, h, 0.24, 0.08)
-    u0 += ws[i] + gap
+  /** A hoop round the cylinder, open at the letters. */
+  const hoop = (part: Part, z: number, h: number, o: number, caps = true) => {
+    const arc = (g: number) => shaft(g, n, YC).slice(1, -1), a = arc(o), b = arc(0)
+    for (let i = 0; i < a.length - 1; i++) {
+      const m: V3 = [(a[i][0] + a[i + 1][0]) / 2, (a[i][1] + a[i + 1][1]) / 2 - YC, 0]
+      face(part, [[...a[i], z - h], [...a[i + 1], z - h], [...a[i + 1], z + h], [...a[i], z + h]], m)
+      if (caps) for (const k of [-1, 1]) face(part, [[...a[i], z + k * h], [...a[i + 1], z + k * h], [...b[i + 1], z + k * h], [...b[i], z + k * h]], [0, 0, k])
+    }
   }
+  for (const z of BANDS) if (det) { hoop(chrome, z, 0.09, 0.03); hoop(white, z + 0.045, 0.022, 0.06); hoop(white, z - 0.045, 0.022, 0.06) } else hoop(white, z, 0.06, 0.05, false)
+
+  // ---- lettering, on both sides: u runs to the reader's right
+  for (const s of [-1, 1]) {
+    for (const [i, c] of [...WORD].entries()) {
+      const [w, draw] = G[c], pen = new Pen(), z = TOP - CAP - i * PITCH
+      draw(pen)
+      const place = (d: number) => (u: number, v: number, k: number): V3 => [s * (LETTER + d + k * CAP), -1.55 + s * (u - w / 2) * CAP, z + v * CAP]
+      if (!det) { strokes(red, pen.paths, { width: 0.25, depth: 0.05, flat: true, place: place(0) }); continue }
+      strokes(edge, pen.paths, { width: 0.27, depth: 0.12, place: place(0) })
+      // the tube's run inside the channel: open ends stop short of the edge
+      const inner = pen.paths.map((q) => {
+        const e = (a: Pt, b: Pt): Pt => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = 0.065 / l; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k] }
+        const m = q.length - 1
+        return Math.hypot(q[0][0] - q[m][0], q[0][1] - q[m][1]) < 1e-6 ? q : [e(q[0], q[1]), ...q.slice(1, m), e(q[m], q[m - 1])]
+      })
+      strokes(red, inner, { width: 0.115, depth: 0.13, flat: true, place: place(0) })
+    }
+    // NEW, on its small box beside the A
+    const H = 0.36, z = 16.74, y0 = -1.0, x = s * (T + 0.16)
+    const word = [['N', 0], ['E', 0.72], ['W', 1.3]] as [string, number][], W = 2.08
+    {
+      const q = (X: number, y: number, k: number): V3 => [X, y, k], ya = y0, yb = -0.18
+      face(pylon, [q(x, ya, z - 0.06), q(x, yb, z - 0.06), q(x, yb, 17.18), q(x, ya, 17.18)], [s, 0, 0])
+      face(pylon, [q(s * 0.4, ya, z - 0.06), q(s * 0.4, yb, z - 0.06), q(s * 0.4, yb, 17.18), q(s * 0.4, ya, 17.18)], [-s, 0, 0])
+      face(pylon, [q(s * T, ya, z - 0.06), q(x, ya, z - 0.06), q(x, yb, z - 0.06), q(s * T, yb, z - 0.06)], [0, 0, -1])
+      face(pylon, [q(s * 0.4, ya, 17.18), q(x, ya, 17.18), q(x, yb, 17.18), q(s * 0.4, yb, 17.18)], [0, 0, 1])
+      for (const [y, k] of [[ya, -1], [yb, 1]]) face(pylon, [q(s * 0.4, y, z - 0.06), q(x, y, z - 0.06), q(x, y, 17.18), q(s * 0.4, y, 17.18)], [0, k, 0])
+    }
+    for (const [c, u0] of word) {
+      const pen = new Pen()
+      NEW[c][1](pen)
+      strokes(white, pen.paths, { width: 0.18, depth: 0.12, flat: !det, place: (u, v, k) => [x + s * k * H * 0.6, (y0 - 0.18) / 2 + s * (u0 + u - W / 2) * H, z + v * H] })
+    }
+  }
+
+  // ---- clock
+  const C0 = 17.4, C1 = 19.35, D0 = 0.38, D1 = 2.24, HX = 0.3, ym = -(D0 + D1) / 2, zm = (C0 + C1) / 2
+  box(det ? chrome : dark, FRONT, -HX + 0.04, HX - 0.04, 17.08, C0, D0 + 0.1, D1 - 0.05, 'tu')
+  box(det ? chrome : dark, FRONT, -HX, HX, C0, C1, D0, D1)
+  { // the fluted front, on a chrome collar
+    const k = det ? 5 : 3, f = Array.from({ length: k + 1 }, (_, i): Pt => { const a = Math.PI + (Math.PI * i) / k; return [0.29 * Math.cos(a), -D1 + 0.5 * Math.sin(a)] })
+    for (let i = 0; i < k; i++) {
+      const m: V3 = [(f[i][0] + f[i + 1][0]) / 2, (f[i][1] + f[i + 1][1]) / 2 + D1, 0]
+      face(pylon, [[...f[i], C0], [...f[i + 1], C0], [...f[i + 1], 19.1], [...f[i], 19.1]], m)
+      face(det ? chrome : pylon, [[...f[i], 17.0], [...f[i + 1], 17.0], [...f[i + 1], C0], [...f[i], C0]], m)
+      if (det && i) strut(dark, [...f[i], C0] as V3, [...f[i], 19.1] as V3, 0.025) // the shadow between two flutes
+    }
+    dark.cap(f.map(([x, y]): V3 => [x, y, 19.1]), true)
+  }
+  for (const s of [-1, 1]) {
+    const on = (u: number, v: number, d: number): V3 => [s * (HX + d), ym + s * u, zm + v], h = 0.84
+    if (det) face(dark, [on(-h - 0.05, -h - 0.05, 0.01), on(h + 0.05, -h - 0.05, 0.01), on(h + 0.05, h + 0.05, 0.01), on(-h - 0.05, h + 0.05, 0.01)], [s, 0, 0])
+    face(dial, [on(-h, -h, 0.02), on(h, -h, 0.02), on(h, h, 0.02), on(-h, h, 0.02)], [s, 0, 0])
+    // hands at five to nine, about as in w45
+    for (const [a, l, w] of [[-30, 0.7, 0.045], [-92, 0.5, 0.06]]) {
+      const c = Math.cos((a * Math.PI) / 180), e = Math.sin((a * Math.PI) / 180), g = (u: number, v: number) => on(u * c + v * e, v * c - u * e, 0.06)
+      face(dark, [g(-w, -0.12), g(w, -0.12), g(w * 0.7, l), g(-w * 0.7, l)], [s, 0, 0])
+    }
+    if (!det) continue
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6, big = i % 3 === 0, m = big ? 0.68 : Math.min(0.68 / Math.max(Math.abs(Math.sin(a)), Math.abs(Math.cos(a))), 0.78), c = [m * Math.sin(a), m * Math.cos(a)]
+      if (!big) { outlines(dark, [{ ring: STAR }], { depth: 0, flat: true, place: (u, v) => on(c[0] + u * 0.085, c[1] + v * 0.085, 0.035) }); continue }
+      const pen = new Pen(), H = 0.2;
+      [TWELVE, THREE, SIX, NINE][i / 3](pen)
+      const w = i ? 0.67 : 0.95, t = i % 6 ? a : 0 // the 3 and the 9 lie on their sides
+      strokes(dark, pen.paths, { width: 0.2, depth: 0, flat: true, place: (u, v) => { const X = (u - w / 2) * H, Y = (v - 0.5) * H; return on(c[0] + X * Math.cos(t) + Y * Math.sin(t), c[1] + Y * Math.cos(t) - X * Math.sin(t), 0.035) } })
+    }
+  }
+  return { red, white, pylon, dark, screen, bulb, edge, chrome, dial, door, lamp }
 }
 
-// ------------------------------------------------------------ write
-const pylonLit = (_p: V3, n: V3) => (n[2] > 0.7 ? 0.35 : 0.9)
-const parts = [
-  { part: red, material: finish('neon-nat-red', 0xe2453a) },
-  { part: white, material: finish('neon-nat-white', 0xf4ead6) },
-  { part: pylon, material: { ...finish('nat-pylon', 0xeee6d6), floodlight: pylonLit } },
-  { part: dark, material: finish('nat-marquee-frame', 0x4a4f57) },
-  { part: screen, material: finish('neon-nat-marquee', 0xe0803c) },
-  { part: bulbs, material: finish('lamp-nat-bulb', 0x8a7a5c) },
-]
-const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
-if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
-let top = 0, bottom = Infinity
-for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) { top = Math.max(top, part.pos[i]); bottom = Math.min(bottom, part.pos[i]) }
-const glb = writeGlb('New Amsterdam Theatre Sign', parts, {
-  license: 'CC0-1.0', bearing: 208.55, elevation: 0, height: top,
-  frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-  replaces: ['way/591988931'],
-})
-if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/nyc-new-amsterdam-theatre-sign.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${bottom.toFixed(2)}..${top.toFixed(1)} m`)
+if (import.meta.main) for (const det of [false, true]) {
+  const m = build(det)
+  const lit = (_p: V3, n: V3) => (n[2] > 0.7 ? 0.35 : 0.85)
+  if (!det) { // six materials: the dial glows with the bands, the doors with the frame
+    m.white.pos.push(...m.dial.pos); m.white.nrm.push(...m.dial.nrm); m.white.uv.push(...m.dial.uv)
+    m.dark.pos.push(...m.door.pos); m.dark.nrm.push(...m.door.nrm); m.dark.uv.push(...m.door.uv)
+    m.dial = new Part(); m.door = new Part()
+  }
+  const parts = [
+    { part: m.red, material: finish('neon-nat-red', 0xd93450) },
+    { part: m.white, material: finish('neon-nat-white', 0xf4ecdc) },
+    { part: m.pylon, material: { ...finish('nat-pylon', 0xdedcd0), floodlight: lit } },
+    { part: m.dark, material: finish('nat-marquee-frame', 0x4a4f57) },
+    { part: m.screen, material: finish('neon-nat-marquee', 0xe0803c) },
+    { part: m.bulb, material: finish('neon-nat-bulb', 0xf2c469) },
+    { part: m.edge, material: finish('neon-nat-edge', 0xf3f1ea) },
+    { part: m.dial, material: finish('neon-nat-dial', 0xf2ede0) },
+    { part: m.chrome, material: finish('nat-chrome', 0xd9dcdf, 0.22, 1) },
+    { part: m.door, material: finish('entrance', 0x6f5a3e) },
+  ].filter((x) => x.part.triangles)
+  const triangles = parts.reduce((s, x) => s + x.part.triangles, 0)
+  let top = 0
+  for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) top = Math.max(top, part.pos[i])
+  const glb = writeGlb('New Amsterdam Theatre Sign', parts, {
+    license: 'CC0-1.0', bearing: 208.55, elevation: 0, height: top,
+    frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
+    replaces: ['way/591988931'],
+  })
+  if (triangles > (det ? 40000 : 5000) || glb.length > (det ? 1_500_000 : 250_000)) throw new Error('budget exceeded')
+  await Bun.write(new URL(`../models/${ID}${det ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
+  console.log(`${ID}${det ? '.detail' : ''}: ${triangles} triangles, ${glb.length} bytes, top ${top.toFixed(2)}; ${parts.map((x) => `${x.material.name} ${x.part.triangles}`).join(', ')}`)
+}

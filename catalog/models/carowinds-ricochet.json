@@ -6,6 +6,8 @@
   "source": "generators/carowinds-ricochet.ts",
   "type": "coaster",
   "collection": "landmarks",
+  "detail": "models/carowinds-ricochet.detail.glb",
+  "detailZoom": 16,
   "credits": [
     {
       "name": "Alex Wohlbruck",
@@ -19,10 +21,84 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Mack Rides",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (2002)",
+      "url": "https://en.wikipedia.org/wiki/Mack_Rides"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer"
+    },
+    {
+      "title": "The Ricochet marquee letters with the green wild mouse track above, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ricochet_marquee_letters_with_the_green_wild_mouse_track_above,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "A Ricochet car on the hairpin above the marquee letters, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Ricochet_car_on_the_hairpin_above_the_marquee_letters,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Ricochet (Carowinds) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ricochet_(Carowinds)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Ricochet (Full).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Ricochet_(Full).JPG",
+      "author": "Coasterman1234 at en.wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Carowinds 012 (3145037320).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_012_(3145037320).jpg",
+      "author": "Jeremy Thompson from Los Angeles, California",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 013 (3145039886).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_013_(3145039886).jpg",
+      "author": "Jeremy Thompson from Los Angeles, California",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Carowinds 022 (3144230413).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Carowinds_022_(3144230413).jpg",
+      "author": "Jeremy Thompson from Los Angeles, California",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "A Ricochet car rounding the green track above the marquee, Carowinds, October 2024 - ThrillZing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Ricochet_car_rounding_the_green_track_above_the_marquee,_Carowinds,_October_2024_-_ThrillZing.jpg",
+      "author": "ThrillZing",
+      "license": "CC BY 4.0"
+    }
+  ]
 }

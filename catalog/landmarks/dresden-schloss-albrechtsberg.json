@@ -1,0 +1,16 @@
+{
+  "id": "dresden-schloss-albrechtsberg",
+  "name": "Schloss Albrechtsberg",
+  "model": "dresden-schloss-albrechtsberg",
+  "place": "dresden",
+  "wikidata": "Q882139",
+  "lng": 13.7942183,
+  "lat": 51.0648058,
+  "bearing": 4.25,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23246768",
+    "way/388559645"
+  ]
+}

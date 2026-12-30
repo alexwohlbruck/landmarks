@@ -1,0 +1,14 @@
+{
+  "id": "gso-201-west-market",
+  "name": "201 West Market Street",
+  "model": "gso-201-west-market",
+  "place": "greensboro-area",
+  "lng": -79.791892,
+  "lat": 36.07227,
+  "bearing": 93.74,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/325370732"
+  ]
+}

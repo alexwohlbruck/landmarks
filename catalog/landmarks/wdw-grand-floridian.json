@@ -1,0 +1,17 @@
+{
+  "id": "wdw-grand-floridian",
+  "name": "Disney's Grand Floridian Resort & Spa",
+  "model": "wdw-grand-floridian",
+  "lng": -81.5878,
+  "lat": 28.41135,
+  "bearing": 353,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2914712",
+  "replaces": [
+    "relation/5329045",
+    "way/342123565",
+    "way/1524239696"
+  ],
+  "place": "walt-disney-world"
+}

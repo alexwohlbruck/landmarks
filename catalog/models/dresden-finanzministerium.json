@@ -1,0 +1,123 @@
+{
+  "id": "dresden-finanzministerium",
+  "file": "models/dresden-finanzministerium.glb",
+  "detail": "models/dresden-finanzministerium.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-finanzministerium.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Seat of the Saxon Ministry of Finance on the Neustadt bank of the Elbe in Dresden, built from 1890 to 1896 by Otto Wanckel and Ottomar Reichelt, a Neo-Renaissance block of brown sandstone round two courts and a glass-roofed hall, with a columned portico, a gold-ground tile picture in the gable and a curved copper roof towards the river.",
+  "tags": [
+    "government",
+    "neo-renaissance",
+    "courtyard"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap relation 6170",
+      "url": "https://www.openstreetmap.org/relation/6170",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Dresden Carolaplatz 1 Finanzministerium II",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Carolaplatz_1_Finanzministerium_II.jpg",
+      "author": "NoRud",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dresden Carolaplatz 1 Finanzministerium IV",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Carolaplatz_1_Finanzministerium_IV.jpg",
+      "author": "NoRud",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20070217110DR Dresden Sächsisches Finanzministerium",
+      "url": "https://commons.wikimedia.org/wiki/File:20070217110DR_Dresden_S%C3%A4chsisches_Finanzministerium.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20070217100DR Dresden Sächsisches Finanzministerium",
+      "url": "https://commons.wikimedia.org/wiki/File:20070217100DR_Dresden_S%C3%A4chsisches_Finanzministerium.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20050320580DR Dresden Finanzministerium",
+      "url": "https://commons.wikimedia.org/wiki/File:20050320580DR_Dresden_Finanzministerium.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2025-03-03-Dresden-Finanzministerialgebäude-und-Carolaplatz",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-03-03-Dresden-Finanzministerialgeb%C3%A4ude-und-Carolaplatz.jpg",
+      "author": "Kleeblatt187",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Finanzministerium-Seitengiebel",
+      "url": "https://commons.wikimedia.org/wiki/File:Finanzministerium-Seitengiebel.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Finanzministerium-Seitenportal",
+      "url": "https://commons.wikimedia.org/wiki/File:Finanzministerium-Seitenportal.jpg",
+      "author": "SchiDD",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Koeniglich Saechsischen Finanzministeriums",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeniglich_Saechsischen_Finanzministeriums.jpg",
+      "author": "Jens Brück",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Parkplatz am Carolaplatz",
+      "url": "https://commons.wikimedia.org/wiki/File:Parkplatz_am_Carolaplatz.jpg",
+      "author": "Xaver X. Dreißig",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dresden Finanzministerium 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Finanzministerium_2.jpg",
+      "author": "X-Weinzar",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Lichthof des Dresdner Finanzministerialgebäudes 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Lichthof_des_Dresdner_Finanzministerialgeb%C3%A4udes_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Finanzministerialgebäude Dresden 2025-12-04 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Finanzministerialgeb%C3%A4ude_Dresden_2025-12-04_01.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0-1.0"
+    }
+  ]
+}

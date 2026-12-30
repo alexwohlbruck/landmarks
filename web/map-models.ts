@@ -1,10 +1,15 @@
 import { MercatorCoordinate, type CustomLayerInterface, type CustomRenderMethodInput, type Map as LibreMap, type MapMouseEvent } from 'maplibre-gl'
-import { AnimationMixer, AmbientLight, Box3, Camera, DirectionalLight, Group, InstancedMesh, LoaderUtils, Matrix4, Mesh, Raycaster, Scene, Vector3, WebGLRenderer,
-  type AnimationClip, type Material, type Object3D } from 'three'
+import { AnimationMixer, AmbientLight, Box3, Camera, DirectionalLight, Group, InstancedMesh, LoaderUtils, Matrix4, Mesh, PMREMGenerator, Raycaster, Scene, Vector3, Vector4, WebGLRenderer,
+  type AnimationClip, type Material, type MeshStandardMaterial, type Object3D, type Texture } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Asset } from '../src/release'
+import { glaze } from './glass'
+import { metalsIn, skyTexture } from './metal'
 import { nightGlb } from './night-model'
 import { BuildingTiles } from './building-tiles'
+import { planCoverage, type Coverage } from '../tools/parchment/landmark-coverage'
+import { GroundFills } from './ground-fills'
+import { TERRAIN_SOURCE } from './terrain-style'
 import { groundContacts, groundModel, groundSink, modelGround, type Contact, type Footprint, type ModelGround } from './landmark-ground'
 
 /** OpenFreeMap uses Planetiler IDs: OSM ID * 10 + node/way/relation type. */
@@ -73,12 +78,12 @@ export function planTriangles(plan: Set<string>, position: ArrayLike<number>, in
   }
 }
 
-function groundOf(scene: Object3D, animations: readonly AnimationClip[]): { footprint: Footprint; contacts: Contact[]; plan: Set<string> } {
+function groundOf(scene: Object3D, animations: readonly AnimationClip[]): { footprint: Footprint; contacts: Contact[]; plan: Set<string>; coverage: Coverage } {
   scene.updateMatrixWorld(true)
   const box = new Box3().setFromObject(scene)
   const footprint = { minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z }
   const moving = new Set(animations.flatMap(clip => clip.tracks.map(track => track.name.split('.')[0])))
-  const primitives: { position: Float32Array; node: number }[] = []
+  const primitives: { position: Float32Array; index: Uint32Array; node: number }[] = []
   const plan = new Set<string>()
   const v = new Vector3()
   const instance = new Matrix4()
@@ -92,12 +97,17 @@ function groundOf(scene: Object3D, animations: readonly AnimationClip[]): { foot
     for (const matrix of matrices) {
       const position = new Float32Array(attribute.count * 3)
       for (let i = 0; i < attribute.count; i++) v.fromBufferAttribute(attribute, i).applyMatrix4(matrix).toArray(position, i * 3)
-      primitives.push({ position, node: -1 })
+      const index = object.geometry.index ? Uint32Array.from(object.geometry.index.array) : Uint32Array.from({ length: attribute.count }, (_, i) => i)
+      primitives.push({ position, index, node: -1 })
       planTriangles(plan, position, object.geometry.index?.array)
     }
   })
-  return { footprint, contacts: groundContacts(primitives, footprint), plan }
+  const coverage = planCoverage({ min: box.min.toArray(), max: box.max.toArray(), primitives })
+  return { footprint, contacts: groundContacts(primitives, footprint), plan, coverage }
 }
+
+/** One ground per placed model, whichever LOD is drawn. */
+const groundKey = (asset: Asset) => `${asset.id} ${asset.anchor} ${asset.elevation ?? 0} ${asset.lods.low.url}`
 
 type Model = {
   asset: Asset; url: string; root: Group; mixer?: AnimationMixer; size: Vector3
@@ -113,7 +123,13 @@ export class LandmarkModels implements CustomLayerInterface {
   private map!: LibreMap
   private renderer!: WebGLRenderer
   private scene = new Scene()
+  private ambient = new AmbientLight(0xffffff, 1.5)
+  private sun = new DirectionalLight(0xfff4df, 2.5)
+  /** The sky that bare metal reflects, blurred for each roughness, and the metal still waiting for it. */
+  private skies = new Map<boolean, Texture>()
+  private metals: { material: MeshStandardMaterial; night: boolean }[] = []
   private camera = new Camera()
+  private projectionInverse = new Matrix4()
   private loader = new GLTFLoader()
   private models = new Map<string, Model>()
   private pending = new Map<string, Pending>()
@@ -125,9 +141,9 @@ export class LandmarkModels implements CustomLayerInterface {
   private focusId?: string
   private origin = MercatorCoordinate.fromLngLat([0, 0])
   private frame = new Matrix4()
-  private lastFrame = 0
   private removed = false
   private buildings!: BuildingTiles
+  private fills!: GroundFills
   private frameRequest?: number
   private replacementKey?: string
 
@@ -138,11 +154,10 @@ export class LandmarkModels implements CustomLayerInterface {
     this.map = map
     this.renderer = new WebGLRenderer({ canvas: map.getCanvas(), context: gl })
     this.renderer.autoClear = false
-    this.scene.add(new AmbientLight(0xffffff, 1.5))
-    const sun = new DirectionalLight(0xfff4df, 2.5)
-    sun.position.set(-500, 1000, 500)
-    this.scene.add(sun)
+    this.sun.position.set(-500, 1000, 500)
+    this.scene.add(this.ambient, this.sun)
     this.buildings = new BuildingTiles(map, replacementIds)
+    this.fills = new GroundFills(map, TERRAIN_SOURCE)
     const before = map.getStyle().layers.find(l => l.type === 'symbol')?.id
     map.addLayer({
       id: 'buildings-3d', type: 'fill-extrusion', source: this.buildings.sourceId, 'source-layer': 'building', minzoom: 14,
@@ -271,8 +286,10 @@ export class LandmarkModels implements CustomLayerInterface {
       // The map supplies a composed projection/view matrix, so Three's own
       // frustum extraction is unsuitable; visibility is determined geographically.
       root.traverse(object => { object.frustumCulled = false })
-      const model: Model = { asset, url, root, size: new Box3().setFromObject(root).getSize(new Vector3()),
-        ...groundOf(gltf.scene, gltf.animations), base: 0 }
+      if (!url.endsWith('#night')) glaze(root)
+      this.metals.push(...metalsIn(root).map(material => ({ material, night: url.endsWith('#night') })))
+      const { coverage, ...ground } = groundOf(gltf.scene, gltf.animations)
+      const model: Model = { asset, url, root, size: new Box3().setFromObject(root).getSize(new Vector3()), ...ground, base: 0 }
       if (gltf.animations.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         model.mixer = new AnimationMixer(gltf.scene)
         gltf.animations.forEach(clip => model.mixer!.clipAction(clip).play())
@@ -281,6 +298,8 @@ export class LandmarkModels implements CustomLayerInterface {
       const old = this.models.get(asset.id)
       if (old) this.dispose(old)
       this.models.set(asset.id, model)
+      if (this.map.getTerrain())
+        void this.fills.add(groundKey(asset), { anchor: asset.anchor, elevation: asset.elevation, contacts: model.contacts, coverage }).then(this.schedule)
       this.scene.add(root)
       this.position(model)
       this.frameModel(model)
@@ -302,14 +321,16 @@ export class LandmarkModels implements CustomLayerInterface {
    * Stands a model on the terrain the way Parchment does (its `place`), as one
    * rigid body: its origin on the lowest ground under its contacts, moved
    * by its own ground's offset and the base sink, then by its elevation (see
-   * `groundModel`). The site draws the terrain unfilled. Without the terrain,
-   * or before any of it has loaded, it stands flat at its anchor.
+   * `groundModel`), over the fill `GroundFills` lays under it. Without the
+   * terrain, or before any of it has loaded, it stands flat at its anchor.
    */
   private position(model: Model) {
     const { asset } = model
     model.base = 0
     if (this.map.getTerrain()) {
       const at = (p: readonly number[]) => this.terrainAt(asset, p)
+      // Judged on the bare DEM, as the drawn ground is filled under it.
+      model.own = this.fills.own(groundKey(asset)) ?? model.own
       if (!model.own) {
         // Unloaded ground reads 0, as does the sea, so the model's ground is
         // judged for good only once the terrain has loaded.
@@ -360,26 +381,52 @@ export class LandmarkModels implements CustomLayerInterface {
 
   render(_gl: WebGL2RenderingContext, options: CustomRenderMethodInput) {
     this.camera.projectionMatrix.fromArray(options.defaultProjectionData.mainMatrix).multiply(this.frame)
+    // Stand the camera where the map's eye is (the point its matrix sends to
+    // w = 0), so that metal reflects what lies behind the viewer.
+    const eye = new Vector4(0, 0, 1, 0).applyMatrix4(this.projectionInverse.copy(this.camera.projectionMatrix).invert())
+    this.camera.position.set(eye.x, eye.y, eye.z).divideScalar(eye.w)
+    this.camera.updateMatrixWorld(true)
+    this.camera.projectionMatrix.multiply(this.camera.matrixWorld)
     this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert()
-    const now = performance.now()
-    const delta = this.lastFrame ? Math.min((now - this.lastFrame) / 1000, 0.1) : 0
-    this.lastFrame = now
+    // Every clip runs by the one clock, so a coaster's train keeps its place when the model changes level.
+    const seconds = performance.now() / 1000
     let animate = false
     for (const model of this.models.values()) {
-      if (model.root.visible && model.mixer) { model.mixer.update(delta); animate = true }
+      if (model.root.visible && model.mixer) { model.mixer.setTime(seconds); animate = true }
     }
+    this.reflectSky()
+    // A night model is lit in its own vertices; only its bare metal takes light, from the night sky alone.
+    const day = [...this.models.values()].some(m => m.root.visible && !m.url.endsWith('#night'))
+    this.ambient.intensity = day ? 1.5 : 0
+    this.sun.intensity = day ? 2.5 : 0
     this.renderer.resetState()
     this.renderer.render(this.scene, this.camera)
     this.renderer.resetState()
     if (animate) this.map.triggerRepaint()
   }
 
+  /** Give newly loaded metal its sky. Only while the layer draws, as making one uses the map's own WebGL context. */
+  private reflectSky() {
+    for (const { material, night } of this.metals.splice(0)) {
+      let sky = this.skies.get(night)
+      if (!sky) {
+        this.renderer.resetState()
+        const source = skyTexture(night), generator = new PMREMGenerator(this.renderer)
+        this.skies.set(night, sky = generator.fromEquirectangular(source).texture)
+        generator.dispose()
+        source.dispose()
+      }
+      material.envMap = sky
+      material.needsUpdate = true
+    }
+  }
+
   private pick = (event: MapMouseEvent) => {
     const canvas = this.map.getCanvas()
     const x = event.point.x / canvas.clientWidth * 2 - 1
     const y = 1 - event.point.y / canvas.clientHeight * 2
-    const near = new Vector3(x, y, -1).applyMatrix4(this.camera.projectionMatrixInverse)
-    const far = new Vector3(x, y, 1).applyMatrix4(this.camera.projectionMatrixInverse)
+    const near = new Vector3(x, y, -1).unproject(this.camera)
+    const far = new Vector3(x, y, 1).unproject(this.camera)
     const ray = new Raycaster(near, far.sub(near).normalize())
     const visible = [...this.models.values()].filter(m => m.root.visible).map(m => m.root)
     const hit = ray.intersectObjects(visible, true)[0]
@@ -413,6 +460,8 @@ export class LandmarkModels implements CustomLayerInterface {
     this.pending.forEach(p => p.controller.abort())
     this.models.forEach(model => this.dispose(model))
     this.buildings.dispose()
+    this.fills.remove()
+    this.skies.forEach(sky => sky.dispose())
     this.renderer.dispose()
   }
 }
