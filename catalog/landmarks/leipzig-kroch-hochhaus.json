@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-kroch-hochhaus",
+  "name": "Krochhochhaus",
+  "model": "leipzig-kroch-hochhaus",
+  "place": "leipzig",
+  "lng": 12.3798818,
+  "lat": 51.3399272,
+  "bearing": 12.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1789670",
+  "replaces": [
+    "way/125212973"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "leipzig-kroch-hochhaus",
+  "detail": "models/leipzig-kroch-hochhaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "high-rise",
+    "clock-tower",
+    "office",
+    "museum",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "German Bestelmeyer",
+      "kind": "person",
+      "role": "architect of the building (1927-1928)",
+      "url": "https://de.wikipedia.org/wiki/German_Bestelmeyer"
+    },
+    {
+      "name": "Joseph Wackerle",
+      "kind": "person",
+      "role": "sculptor of the two bell strikers on the roof",
+      "url": "https://de.wikipedia.org/wiki/Joseph_Wackerle"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Augustusplatz - Kroch-Hochhaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Kroch-Hochhaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Goethestraße - Kroch-Hochhaus - Uhr 06 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Goethestra%C3%9Fe_-_Kroch-Hochhaus_-_Uhr_06_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 67 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_67_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2010-08-13 Leipzig Glockenmaenner Krochhochhaus .JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2010-08-13_Leipzig_Glockenmaenner_Krochhochhaus_.JPG",
+      "author": "Sir James",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Klockenmaenner Krochhochhaus Leipzig 2010-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Klockenmaenner_Krochhochhaus_Leipzig_2010-1.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Krochhochhaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Krochhochhaus.jpg",
+      "author": "Yair Haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ägyptisches Museum Leipzig 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%84gyptisches_Museum_Leipzig_001.jpg",
+      "author": "Einsamer Schütze",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig, April 2013 - panoramio (112).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_April_2013_-_panoramio_(112).jpg",
+      "author": "Nikolai Karaneschev",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Augustusplatz bei Nacht, Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Augustusplatz_bei_Nacht,_Leipzig.jpg",
+      "author": "Florian Koppe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Krochhochhaus (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Krochhochhaus",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-kroch-hochhaus.glb",
+  "source": "generators/leipzig-kroch-hochhaus.ts"
+}
