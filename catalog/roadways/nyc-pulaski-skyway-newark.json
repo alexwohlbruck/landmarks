@@ -2,7 +2,7 @@
   "landmark": "nyc-pulaski-skyway-newark",
   "datum": "NAVD88",
   "source": "USGS 3DEP lidar, NJ_SdL5_2014, flown 27 March to 21 April 2014, before the deck was replaced (2014 to 2018)",
-  "zero": 1.72,
+  "zero": 1.73,
   "roadways": [
     {
       "kind": "road",
