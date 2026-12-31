@@ -1,0 +1,21 @@
+{
+  "id": "leipzig-paulinum",
+  "name": "Paulinum",
+  "model": "leipzig-paulinum",
+  "place": "leipzig",
+  "lng": 12.3793,
+  "lat": 51.339,
+  "bearing": 12.55,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2063901",
+  "replaces": [
+    "way/226096975",
+    "way/35479085",
+    "way/186275390",
+    "way/189403337",
+    "way/189407474",
+    "way/190830718",
+    "way/192282776"
+  ]
+}
