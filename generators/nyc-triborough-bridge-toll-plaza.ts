@@ -12,7 +12,12 @@
  *
  * Sources:
  * - OSM: the outline relation/5891266, whose edges the decks follow, and the
- *   roads under it, which no column or wall stands in.
+ *   ways under it.
+ * - Lidar (NOAA Digital Coast 9306, 2017 NYC Topobathy, flown May to July 2017)
+ *   and New York State orthophotos of 2020 and 2024 (orthos.its.ny.gov), for the
+ *   supports: columns where the lidar saw them beside or between decks, and the
+ *   deck's expansion joints, which stand over the bents. Both are moved 0.85 m
+ *   north, from NAD83 to the map's WGS84.
  * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), every return within 14 m of the OSM
  *   outline, heights in m NAVD88.
  *   Measured: all decks every 12 m, the lamps.
@@ -25,7 +30,9 @@
  *     https://commons.wikimedia.org/wiki/File:TRIBOROUGH_BRIDGE_EXCHANGE_PLAZA_ON_RANDALL%27S_ISLAND._-_Triborough_Bridge,_Passing_through_Queens,_Manhattan_and_the_Bronx,_Queens_(subdivision),_Queens_County,_NY_HAER_NY,41-QUE,2-21_(cropped).tif
  *   - the plaza from the air (HAER, 1991) (Lowe, Jet, Public domain):
  *     https://commons.wikimedia.org/wiki/File:TRIBOROUGH_BRIDGE_TOLL_BOOTH_AT_RANDALL%27S_ISLAND._-_Triborough_Bridge,_Passing_through_Queens,_Manhattan_and_the_Bronx,_Queens_(subdivision),_Queens_County,_NY_HAER_NY,41-QUE,2-22.tif
- * - Estimated: the bents, 28 m apart.
+ * - Supports: the plaza's bents at its joints, about 23.4 m apart with 38 m where
+ *   a road passes under, checked by columns in the lidar; the slip road's at its joints
+ *   and halfway between, on walls only past 155 m. Estimated: inner columns.
  *
  * Doubts: way/284865824, a small building in the notch of the deck, stays the
  * map's.
@@ -89,15 +96,47 @@ const DECKS: Record<string, Row[]> = {
     [213.3, 1160.4, 209.1, 1178.1, 16.55, 16.49, 16.48, 1, 0],
   ],
 }
-/** What stands under each deck: [station, columns' places across]. */
+/**
+ * What stands under each deck: a bent to a line, its columns in order across
+ * the deck, each its east, its north and the road's height over it.
+ */
 const BENTS: Record<string, [BentKind, number[][]]> = {
-  'plaza': ['old', [[1.18, 0.13, 0.5, 0.87], [3.55, 0.13, 0.5, 0.87], [6.16, 0.13, 0.5, 0.87], [8.16, 0.13, 0.5, 0.87], [10.56, 0.08, 0.36, 0.64, 0.92], [12.97, 0.08, 0.29, 0.5, 0.71, 0.92], [15.2, 0.08, 0.25, 0.42, 0.58, 0.75, 0.92], [17.61, 0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92], [19.86, 0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92], [22.21, 0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92], [24.58, 0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92], [26.95, 0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92], [29.32, 0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92], [31.6, 0.08, 0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.92], [34.04, 0.08, 0.25, 0.42, 0.58, 0.75, 0.92], [36.28, 0.08, 0.25, 0.42, 0.58, 0.75, 0.92], [38.66, 0.08, 0.25, 0.42, 0.58, 0.75, 0.92]]],
-  'plaza-slip': ['new', [[1.6, 0.1, 0.9], [3.58, 0.1, 0.9], [5.54, 0.1, 0.9], [7.51, 0.1, 0.9], [9.26, 0.1, 0.9], [11.37, 0.1, 0.9], [12.92, 0.1, 0.9], [15.3, 0.1, 0.9]]],
+  'plaza': ['old', [
+    [-196.86, 1370.19, 19.09, -191.45, 1381.35, 19.08, -186.13, 1392.33, 19.07],
+    [-176.51, 1358.91, 18.97, -171.25, 1369.95, 18.96, -166.07, 1380.81, 18.96],
+    [-157.06, 1346.26, 18.88, -151.26, 1358.37, 18.87, -145.55, 1370.3, 18.85],
+    [-139.62, 1330.87, 18.75, -134.35, 1341.51, 18.73, -129.13, 1352.06, 18.72, -123.94, 1362.52, 18.71],
+    [-121.83, 1315.75, 18.61, -115.26, 1328.6, 18.6, -108.73, 1341.37, 18.59, -102.25, 1354.05, 18.59],
+    [-104.34, 1300.88, 18.44, -98.13, 1312.07, 18.45, -91.97, 1323.17, 18.45, -85.81, 1334.28, 18.45, -79.7, 1345.29, 18.46],
+    [-85.4, 1284.66, 18.24, -78.5, 1297.81, 18.23, -71.65, 1310.88, 18.22, -64.8, 1323.94, 18.21, -58, 1336.91, 18.2],
+    [-68.81, 1270.36, 17.9, -62.33, 1282.11, 17.95, -55.91, 1293.77, 18, -49.49, 1305.43, 18.04, -43.07, 1317.09, 18.09, -36.7, 1328.65, 18.14],
+    [-53.28, 1257.04, 17.68, -45.54, 1269.76, 17.69, -37.85, 1282.39, 17.69, -30.17, 1295.02, 17.7, -22.49, 1307.65, 17.7, -14.86, 1320.19, 17.71],
+    [-22.44, 1232.24, 17.36, -15.38, 1244.39, 17.37, -8.36, 1256.45, 17.39, -1.34, 1268.51, 17.4, 5.67, 1280.57, 17.42, 12.69, 1292.63, 17.43, 19.65, 1304.6, 17.45],
+    [-5.42, 1220.17, 17.17, 1.47, 1232.63, 17.18, 8.3, 1245, 17.2, 15.14, 1257.36, 17.21, 21.98, 1269.73, 17.23, 28.81, 1282.09, 17.24, 35.6, 1294.37, 17.25],
+    [14.56, 1208.85, 17.02, 21.83, 1220.85, 17.03, 29.05, 1232.76, 17.05, 36.26, 1244.66, 17.06, 43.47, 1256.57, 17.07, 50.68, 1268.48, 17.08, 57.84, 1280.29, 17.09],
+    [34.1, 1197.47, 16.82, 41.4, 1209.27, 16.84, 48.65, 1220.97, 16.86, 55.9, 1232.68, 16.87, 63.14, 1244.38, 16.89, 70.39, 1256.09, 16.91, 77.58, 1267.7, 16.93],
+    [54.27, 1184.39, 16.67, 61.43, 1196.27, 16.68, 68.53, 1208.05, 16.69, 75.63, 1219.84, 16.7, 82.73, 1231.62, 16.7, 89.82, 1243.41, 16.71, 96.86, 1255.1, 16.72],
+    [72.91, 1171.24, 16.45, 80.38, 1183.01, 16.47, 87.79, 1194.68, 16.49, 95.21, 1206.35, 16.51, 102.63, 1218.02, 16.52, 110.04, 1229.69, 16.54, 117.41, 1241.27, 16.56],
+    [90.5, 1155.5, 16.22, 98.12, 1167.61, 16.26, 105.69, 1179.62, 16.31, 113.26, 1191.64, 16.35, 120.83, 1203.66, 16.39, 128.4, 1215.67, 16.43, 135.91, 1227.6, 16.48],
+    [116.07, 1148.9, 16.34, 123.67, 1161.36, 16.37, 131.22, 1173.73, 16.41, 138.76, 1186.09, 16.44, 146.31, 1198.46, 16.47, 153.8, 1210.74, 16.51],
+    [139.76, 1141.51, 16.53, 146.76, 1152.88, 16.54, 153.7, 1164.16, 16.55, 160.64, 1175.44, 16.56, 167.58, 1186.72, 16.57, 174.46, 1197.91, 16.58],
+    [157.78, 1131.21, 16.57, 164.72, 1142.27, 16.58, 171.62, 1153.23, 16.58, 178.51, 1164.19, 16.59, 185.41, 1175.15, 16.6, 192.25, 1186.02, 16.6],
+  ]],
+  'plaza-slip': ['new', [
+    [67.71, 1166.92, 16.41, 65.88, 1161.01, 16.37],
+    [49.06, 1171.84, 16.55, 46.83, 1165.95, 16.56],
+    [30.61, 1178.98, 16.71, 28, 1173.27, 16.76],
+    [13.28, 1187.92, 16.61, 9.96, 1181.64, 16.7],
+    [-3.63, 1197.84, 16.22, -7.47, 1191.42, 16.3],
+    [-19.56, 1207.86, 16.68, -23.7, 1201.62, 16.78],
+    [-35.46, 1217.91, 15.79, -39.96, 1211.83, 15.83],
+    [-51.77, 1228.22, 13.53, -56.59, 1222.39, 13.57],
+  ]],
 }
 /** The walls under the ramps: [side, from station, to station]. */
 const WALLS: Record<string, number[][]> = {
   'under': [[0, 2.6, 11], [1, 2.6, 11]],
-  'plaza-slip': [[0, 8.5, 9.5], [0, 9.9, 15.8], [1, 8.5, 9.4], [1, 9.8, 15.8]],
+  'plaza-slip': [[0, 12.54, 15.8], [1, 12.54, 15.8]],
   'old-ramp': [[0, 0, 3], [1, 0, 3]],
   'north-loop': [[0, 0, 10], [1, 1, 10]],
   'north-low': [[0, 1.2, 12], [1, 1.2, 12]],
@@ -133,7 +172,7 @@ const GANTRY = [-98, 1291, -53, 1337, 18.4]
 
 if (import.meta.main) for (const detail of [false, true]) {
   const k = newKit(detail)
-  approaches(k, { decks: DECKS, bents: BENTS, walls: WALLS, lamps: LAMPS, site: SITE }, { under: [true, false], 'plaza-slip': [false, true], 'north-low': [true, false] })
+  approaches(k, { decks: DECKS, bents: BENTS, walls: WALLS, lamps: LAMPS, site: SITE, shallow: { 'plaza-slip': [8.2, 11] } }, { under: [true, false], 'plaza-slip': [false, true], 'north-low': [true, false] })
   furniture(k)
   await save('nyc-triborough-bridge-toll-plaza', 'Triborough Bridge, toll plaza', k, {
     frame: 'Y up, -Z north, +X east, metres; origin in the middle of the plaza', bearing: 0, elevation: 0,
