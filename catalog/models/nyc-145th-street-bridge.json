@@ -1,0 +1,102 @@
+{
+  "id": "nyc-145th-street-bridge",
+  "file": "models/nyc-145th-street-bridge.glb",
+  "detail": "models/nyc-145th-street-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-145th-street-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Alfred Pancoast Boller",
+      "kind": "person",
+      "role": "engineer of the 1905 bridge, whose piers remain",
+      "url": "https://en.wikipedia.org/wiki/Alfred_P._Boller"
+    }
+  ],
+  "tags": [
+    "swing-bridge",
+    "truss",
+    "road",
+    "footway"
+  ],
+  "references": [
+    {
+      "title": "145th Street Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/145th_Street_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "145th Street Bridge NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:145th_Street_Bridge_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "145 Street Bridge 20090525-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:145_Street_Bridge_20090525-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NYC 145th Street Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:NYC_145th_Street_Bridge.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "145th Bridge 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:145th_Bridge_2025.jpg",
+      "author": "Sashimi-b",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "145 Bridge below jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:145_Bridge_below_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "145th Street Bridge View from West",
+      "url": "https://commons.wikimedia.org/wiki/File:145th_Street_Bridge_View_from_West.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Crossing 145 St Bridge jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Crossing_145_St_Bridge_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "145th St Bridge Harlem west rain jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:145th_St_Bridge_Harlem_west_rain_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
