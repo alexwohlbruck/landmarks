@@ -151,8 +151,7 @@ const onPanel = (x0: number) => (u: number, v: number, w: number): V3 => [x0 + u
 function coorsPen() {
   const pen = new Pen()
   // C: from the top flag, over and down round the bowl to the foot.
-  pen.moveTo([3.3, 4.4]).cubicTo([2.8, 5.2], [1.5, 5.0], [1.0, 3.6]).cubicTo([0.6, 2.2], [1.2, 0.8], [2.2, 0.8]).quadTo([3.0, 0.8], [3.5, 1.4])
-  pen.moveTo([2.9, 4.9]).quadTo([3.6, 4.9], [3.6, 4.2], 4)
+  pen.moveTo([3.55, 4.15]).quadTo([3.5, 4.82], [2.5, 4.82], 5).cubicTo([1.7, 4.82], [1.25, 4.4], [1.0, 3.6], 5).cubicTo([0.6, 2.2], [1.2, 0.8], [2.2, 0.8]).quadTo([3.0, 0.8], [3.5, 1.4])
   pen.circle([5.0, 2.0], 0.85, 1.1, 14)
   pen.circle([7.45, 2.0], 0.85, 1.1, 14)
   // r: stem, then the shoulder.

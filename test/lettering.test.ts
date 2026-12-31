@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { strokes, type Pt } from '../generators/lettering'
+import { Pen, strokes, type Pt } from '../generators/lettering'
 import { Part, type V3 } from '../generators/mesh'
 
 /** The corners, in letter units, of the flat faces of some strokes. */
@@ -96,4 +96,32 @@ test('a single leaning stroke, such as a brace, keeps its square ends', () => {
 
 test('a dot drawn as a short stroke keeps its size', () => {
   expect(bounds([[[0, 0], [0, 0.2]]])).toEqual({ left: -0.1, right: 0.1, bottom: 0, top: 0.2 })
+})
+
+/** Points inside the strokes that no face turned to the reader covers. */
+function holes(paths: Pt[][], width: number) {
+  const tris: V3[][] = []
+  const part = { quad: (a: V3, b: V3, c: V3, d: V3) => tris.push([a, b, c], [a, c, d]), tri: (...t: V3[]) => tris.push(t) } as unknown as Part
+  strokes(part, paths, { width, depth: 0, flat: true, place: (u, v, w) => [u, v, w] })
+  const side = (a: V3, b: V3, q: Pt) => (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0])
+  const covered = (q: Pt) => tris.some(([a, b, c]) => side(a, b, q) > -1e-6 && side(b, c, q) > -1e-6 && side(c, a, q) > -1e-6)
+  const open: Pt[] = []
+  for (const path of paths) for (let i = 1; i < path.length; i++) {
+    const [a, b] = [path[i - 1], path[i]], len = Math.hypot(b[0] - a[0], b[1] - a[1])
+    // Across nearly the whole stroke, clear of its ends.
+    for (const t of [0.2, 0.5, 0.8]) for (const k of [-0.45, -0.2, 0, 0.2, 0.45]) {
+      const q: Pt = [a[0] + (b[0] - a[0]) * t - ((b[1] - a[1]) / len) * k * width, a[1] + (b[1] - a[1]) * t + ((b[0] - a[0]) / len) * k * width]
+      if (!covered(q)) open.push(q)
+    }
+  }
+  return open
+}
+
+test('a bend tighter than the stroke is wide leaves no hole', () => {
+  // The r of the Coors script in Dallas: a stem running into short steps of an arc.
+  const pen = new Pen()
+  pen.moveTo([9.1, 0.8]).lineTo([9.2, 3.0]).quadTo([9.7, 3.4], [10.3, 3.1]).quadTo([10.7, 2.9], [10.6, 2.6])
+  expect(holes([pen.paths[0].slice(0, -1)], 0.7)).toEqual([])
+  // The u of Pillsbury's: a serif exactly half a stroke long.
+  expect(holes([[[0.28, 0.55], [0.36, 0.55], [0.36, 0.1]]], 0.16)).toEqual([])
 })

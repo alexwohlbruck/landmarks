@@ -155,6 +155,17 @@ export function strokes(part: Part, paths: Pt[][], o: StrokeOptions) {
     const out = (dir: Pt, w = 0) => sub(o.place(dir[0], dir[1], w), o.place(0, 0, 0))
     const front = out([0, 0], 1), rear: V3 = [-front[0], -front[1], -front[2]]
     const face = (a: Pt, b: Pt, c: Pt, d: Pt) => {
+      // On the inside of a bend a segment shorter than the stroke is wide folds
+      // over: the half that runs backwards (or is empty, and so faces nowhere)
+      // is left out, its neighbours cover it.
+      const one = area(a, b, c), two = area(a, c, d)
+      if (one < 1e-9 || two < -1e-9) {
+        for (const [x, y, z, size] of [[a, b, c, one], [a, c, d, two]] as const) if (size > 1e-9) {
+          triFacing(part, P(x, o.depth), P(y, o.depth), P(z, o.depth), front)
+          if (o.back && !o.flat) triFacing(part, P(x, 0), P(y, 0), P(z, 0), rear)
+        }
+        return
+      }
       quadFacing(part, P(a, o.depth), P(b, o.depth), P(c, o.depth), P(d, o.depth), front)
       if (o.back && !o.flat) quadFacing(part, P(a, 0), P(b, 0), P(c, 0), P(d, 0), rear)
     }
@@ -384,6 +395,8 @@ function triFacing(part: Part, a: V3, b: V3, c: V3, want: V3) {
   else part.tri(a, c, b)
 }
 
+/** Twice the area of a triangle, negative when it runs clockwise. */
+const area = (a: Pt, b: Pt, c: Pt) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 const sub2 = (a: Pt, b: Pt): Pt => [a[0] - b[0], a[1] - b[1]]
 const dot2 = (a: Pt, b: Pt) => a[0] * b[0] + a[1] * b[1]
 const clamp = (x: number) => Math.max(-1, Math.min(1, x))
