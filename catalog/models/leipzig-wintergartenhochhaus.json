@@ -27,6 +27,32 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Horst Siegel",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Horst_Siegel_(Architekt)"
+    },
+    {
+      "name": "Frieder Gebhardt",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Hans-Peter Schmiedel",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Manfred Zumpe",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Ambros G. Gross",
+      "kind": "person",
+      "role": "architect of the building"
     }
   ],
   "references": [

@@ -24,6 +24,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Bruno Schmitz",
+      "kind": "person",
+      "role": "architect of the monument",
+      "url": "https://de.wikipedia.org/wiki/Bruno_Schmitz"
+    },
+    {
+      "name": "Christian Behrens",
+      "kind": "person",
+      "role": "sculptor of the monument, among others of the Archangel Michael",
+      "url": "https://de.wikipedia.org/wiki/Christian_Behrens"
+    },
+    {
+      "name": "Franz Metzner",
+      "kind": "person",
+      "role": "sculptor of the monument",
+      "url": "https://de.wikipedia.org/wiki/Franz_Metzner"
     }
   ],
   "references": [
@@ -92,6 +110,10 @@
       "url": "https://commons.wikimedia.org/wiki/File:Fassadendetail_1_V%C3%B6lkerschlachtsdenkmal.JPG",
       "author": "Furfur",
       "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Völkerschlachtdenkmal (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/V%C3%B6lkerschlachtdenkmal"
     }
   ],
   "file": "models/leipzig-voelkerschlachtdenkmal.glb",
