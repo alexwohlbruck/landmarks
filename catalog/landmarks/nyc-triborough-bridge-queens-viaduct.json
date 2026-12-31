@@ -1,0 +1,14 @@
+{
+  "id": "nyc-triborough-bridge-queens-viaduct",
+  "name": "Triborough Bridge, Queens viaduct",
+  "model": "nyc-triborough-bridge-queens-viaduct",
+  "lng": -73.9223423,
+  "lat": 40.7743282,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/5891266"
+  ],
+  "place": "new-york-area"
+}

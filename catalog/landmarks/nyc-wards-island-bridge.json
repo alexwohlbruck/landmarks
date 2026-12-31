@@ -1,0 +1,17 @@
+{
+  "id": "nyc-wards-island-bridge",
+  "name": "Wards Island Bridge",
+  "model": "nyc-wards-island-bridge",
+  "lng": -73.937292,
+  "lat": 40.7861428,
+  "bearing": 301.03,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q975801",
+  "replaces": [
+    "way/859118861",
+    "way/1016498832",
+    "way/1016498833"
+  ],
+  "place": "new-york-area"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "nyc-145th-street-bridge",
+  "name": "145th Street Bridge",
+  "model": "nyc-145th-street-bridge",
+  "lng": -73.93311,
+  "lat": 40.8195,
+  "bearing": 87.89,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q4549789",
+  "replaces": [
+    "way/395349673"
+  ],
+  "place": "new-york-area"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "nyc-triborough-bridge-manhattan-viaduct",
+  "file": "models/nyc-triborough-bridge-manhattan-viaduct.glb",
+  "detail": "models/nyc-triborough-bridge-manhattan-viaduct.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-triborough-bridge-manhattan-viaduct.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    },
+    {
+      "name": "Aymar Embury II",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Aymar_Embury_II"
+    }
+  ],
+  "tags": [
+    "viaduct",
+    "road",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Triborough Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Triborough_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "New beam support (6192318199)",
+      "url": "https://commons.wikimedia.org/wiki/File:New_beam_support_(6192318199).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "RFK Bridge 01 (6303545062)",
+      "url": "https://commons.wikimedia.org/wiki/File:RFK_Bridge_01_(6303545062).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "MANHATTAN APPROACH TO TRIBOROUGH LIFT BRIDGE. EXCHANGE-TOLL PLAZA IN BACKGROUND. - Triborough Bridge, Passing through Qu",
+      "url": "https://commons.wikimedia.org/wiki/File:MANHATTAN_APPROACH_TO_TRIBOROUGH_LIFT_BRIDGE._EXCHANGE-TOLL_PLAZA_IN_BACKGROUND._-_Triborough_Bridge,_Passing_through_Queens,_Manhattan_and_the_Bronx,_Queens_(subdivision),_Queens_HAER_NY,41-QUE,2-25.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

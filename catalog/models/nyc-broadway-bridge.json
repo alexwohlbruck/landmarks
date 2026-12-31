@@ -1,0 +1,101 @@
+{
+  "id": "nyc-broadway-bridge",
+  "file": "models/nyc-broadway-bridge.glb",
+  "detail": "models/nyc-broadway-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-broadway-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "vertical-lift-bridge",
+    "truss",
+    "road",
+    "subway",
+    "footway"
+  ],
+  "references": [
+    {
+      "title": "Broadway Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Broadway_Bridge_(Manhattan)"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Drawbridge operation: 33 CFR 117.789",
+      "url": "https://www.law.cornell.edu/cfr/text/33/117.789"
+    },
+    {
+      "title": "Broadway Bridge tower NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_Bridge_tower_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Broadway Bridge 20070902-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_Bridge_20070902-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Broadway Bridge seen from Marble Hill Station",
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_Bridge_seen_from_Marble_Hill_Station.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Broadway Bridge vc",
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_Bridge_vc.jpg",
+      "author": "The All-Nite Images",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Broadway Bridge 2023 jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_Bridge_2023_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Broadway Bridge 225 IRT jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Broadway_Bridge_225_IRT_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marble Hill's Famous Line",
+      "url": "https://commons.wikimedia.org/wiki/File:Marble_Hill's_Famous_Line.jpg",
+      "author": "MTAEnthusiast10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bwaybridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Bwaybridge.jpg",
+      "author": "Satyadasa",
+      "license": "CC BY-SA 2.5"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

@@ -1,0 +1,89 @@
+{
+  "id": "nyc-triborough-bridge-harlem-river",
+  "file": "models/nyc-triborough-bridge-harlem-river.glb",
+  "detail": "models/nyc-triborough-bridge-harlem-river.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-triborough-bridge-harlem-river.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    },
+    {
+      "name": "Aymar Embury II",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Aymar_Embury_II"
+    }
+  ],
+  "tags": [
+    "lift-bridge",
+    "road",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Triborough Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Triborough_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "RFK Triboro Lift Bridge 20070902-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:RFK_Triboro_Lift_Bridge_20070902-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Triboro Bridge lift span tower NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Triboro_Bridge_lift_span_tower_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Triboro Bridge underneath NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Triboro_Bridge_underneath_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Harlem River Lift Bridge Triboro jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Harlem_River_Lift_Bridge_Triboro_jeh.jpg",
+      "author": "Jim.henderson at English Wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "RFK Bridge 01 (6303545062)",
+      "url": "https://commons.wikimedia.org/wiki/File:RFK_Bridge_01_(6303545062).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

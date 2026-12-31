@@ -1,0 +1,102 @@
+{
+  "id": "nyc-wards-island-bridge",
+  "file": "models/nyc-wards-island-bridge.glb",
+  "detail": "models/nyc-wards-island-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-wards-island-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    }
+  ],
+  "tags": [
+    "lift-bridge",
+    "footbridge",
+    "cycleway",
+    "girder-bridge"
+  ],
+  "references": [
+    {
+      "title": "Wards Island Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wards_Island_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Wards Island Bridge (49091)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wards_Island_Bridge_(49091).jpg",
+      "author": "Superraptor123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wards Island Bridge (20240)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wards_Island_Bridge_(20240).jpg",
+      "author": "Superraptor123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wards Island Bridge 20070902-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Wards_Island_Bridge_20070902-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wards Island Bridge 20111202-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Wards_Island_Bridge_20111202-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wards Island Bridge NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Wards_Island_Bridge_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wards Island Bridge (Northwest View)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wards_Island_Bridge_(Northwest_View).jpg",
+      "author": "Jeff",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wards Island Bridge (Southwest View)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wards_Island_Bridge_(Southwest_View).jpg",
+      "author": "Jeff",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Wards Island Bridge from South East",
+      "url": "https://commons.wikimedia.org/wiki/File:Wards_Island_Bridge_from_South_East.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

@@ -1,0 +1,116 @@
+{
+  "id": "nyc-washington-bridge",
+  "file": "models/nyc-washington-bridge.glb",
+  "detail": "models/nyc-washington-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-washington-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Charles C. Schneider",
+      "kind": "person",
+      "role": "designer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Charles_Conrad_Schneider"
+    }
+  ],
+  "tags": [
+    "arch-bridge",
+    "road",
+    "footway",
+    "cycleway",
+    "historic",
+    "masonry"
+  ],
+  "references": [
+    {
+      "title": "Washington Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Washington_Bridge_(Harlem_River)"
+    },
+    {
+      "title": "2017 NYC Topobathy Lidar (NOAA Digital Coast 9306), flown 4 to 16 May 2017 here",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Washington Bridge 20090530-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_Bridge_20090530-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wash Br Harlem south jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Wash_Br_Harlem_south_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Wash Br square truss jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Wash_Br_square_truss_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Wash Br Harlem water jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Wash_Br_Harlem_water_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Washington Bridge from Laurel Hill Terrace",
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_Bridge_from_Laurel_Hill_Terrace.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Washington Bridge NYC",
+      "url": "https://commons.wikimedia.org/wiki/File:Washington_Bridge_NYC.jpg",
+      "author": "Samuel Wantman User:Sam",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "VIEW OF THE NORTH SIDE OF THE BRIDGE WITH MANHATTAN IN THE BACKGROUND - Washington Bridge, Spanning Harlem River at One-hundred-eighty-first, New York",
+      "url": "https://commons.wikimedia.org/wiki/File:VIEW_OF_THE_NORTH_SIDE_OF_THE_BRIDGE_WITH_MANHATTAN_IN_THE_BACKGROUND_-_Washington_Bridge,_Spanning_Harlem_River_at_One-hundred-eighty-first,_New_York,_New_York_County,_NY_HAER_NY,31-NEYO,162-2.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "VIEW OF THE NORTH SIDE OF THE BRIDGE WITH THE BRONX IN THE BACKGROUND - Washington Bridge, Spanning Harlem River at One-hundred-eighty-first, New York",
+      "url": "https://commons.wikimedia.org/wiki/File:VIEW_OF_THE_NORTH_SIDE_OF_THE_BRIDGE_WITH_THE_BRONX_IN_THE_BACKGROUND_-_Washington_Bridge,_Spanning_Harlem_River_at_One-hundred-eighty-first,_New_York,_New_York_County,_NY_HAER_NY,31-NEYO,162-1.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "CLOSE UP VIEW OF ARCHES LOOKING TOWARDS MANHATTAN - Washington Bridge, Spanning Harlem River at One-hundred-eighty-first, New York, New York County, N",
+      "url": "https://commons.wikimedia.org/wiki/File:CLOSE_UP_VIEW_OF_ARCHES_LOOKING_TOWARDS_MANHATTAN_-_Washington_Bridge,_Spanning_Harlem_River_at_One-hundred-eighty-first,_New_York,_New_York_County,_NY_HAER_NY,31-NEYO,162-3.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "DETAIL OF MASONRY ARCH APPROACH SPAN ON THE MANHATTAN SIDE - Washington Bridge, Spanning Harlem River at One-hundred-eighty-first, New York, New York ",
+      "url": "https://commons.wikimedia.org/wiki/File:DETAIL_OF_MASONRY_ARCH_APPROACH_SPAN_ON_THE_MANHATTAN_SIDE_-_Washington_Bridge,_Spanning_Harlem_River_at_One-hundred-eighty-first,_New_York,_New_York_County,_NY_HAER_NY,31-NEYO,162-5.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

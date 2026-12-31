@@ -1,0 +1,138 @@
+{
+  "id": "nyc-kosciuszko-bridge",
+  "file": "models/nyc-kosciuszko-bridge.glb",
+  "detail": "models/nyc-kosciuszko-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-kosciuszko-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "tags": [
+    "cable-stayed"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "HNTB",
+      "kind": "organization",
+      "role": "lead designer of the eastbound span",
+      "url": "https://en.wikipedia.org/wiki/HNTB"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kosciuszko Bridge",
+      "url": "https://en.wikipedia.org/wiki/Kosciuszko_Bridge",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2017 NYC Topobathy Lidar",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "author": "NOAA Office for Coastal Management",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kosciuszko Bridge 2025a",
+      "url": "https://commons.wikimedia.org/wiki/File:Kosciuszko_Bridge_2025a.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kosciuszko Bridge 2025b",
+      "url": "https://commons.wikimedia.org/wiki/File:Kosciuszko_Bridge_2025b.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kosciuszko Bridge 2025c",
+      "url": "https://commons.wikimedia.org/wiki/File:Kosciuszko_Bridge_2025c.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kosciuszko Bridge 2025d",
+      "url": "https://commons.wikimedia.org/wiki/File:Kosciuszko_Bridge_2025d.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Calvary Cemetery Queens Section 45 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Calvary_Cemetery_Queens_Section_45_2025.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Calvary Cemetery Queens Section 6B 2025c",
+      "url": "https://commons.wikimedia.org/wiki/File:Calvary_Cemetery_Queens_Section_6B_2025c.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "K-bridge south pylons jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:K-bridge_south_pylons_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koscuiuszko walkway & cables jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Koscuiuszko_walkway_%26_cables_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kosciuszko Bridge July 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Kosciuszko_Bridge_July_2022.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kosciuszko Bridge November 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Kosciuszko_Bridge_November_2022.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Under the K Bridge Park 105",
+      "url": "https://commons.wikimedia.org/wiki/File:Under_the_K_Bridge_Park_105.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Under the K Bridge Park 146",
+      "url": "https://commons.wikimedia.org/wiki/File:Under_the_K_Bridge_Park_146.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "BklynQns Expy Kosciuszko 01",
+      "url": "https://commons.wikimedia.org/wiki/File:BklynQns_Expy_Kosciuszko_01.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kosciusko Bridge illuminated at night",
+      "url": "https://commons.wikimedia.org/wiki/File:Kosciusko_Bridge_illuminated_at_night.jpg",
+      "author": "Edom31",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kosciuszko Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Kosciuszko_Bridge.jpg",
+      "author": "Mike Sinko",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

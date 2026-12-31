@@ -1,6 +1,8 @@
 {
   "id": "empire-state-building",
   "file": "models/empire-state-building.glb",
+  "detail": "models/empire-state-building.detail.glb",
+  "detailZoom": 16,
   "license": "CC0-1.0",
   "author": "Alex Wohlbruck",
   "source": "generators/empire-state-building.ts",
@@ -19,8 +21,141 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling (2026 rework)",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Shreve, Lamb & Harmon",
+      "kind": "organization",
+      "role": "architect of the building (1931)",
+      "url": "https://en.wikipedia.org/wiki/Shreve,_Lamb_%26_Harmon"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Empire State Building: 7th floor plan",
+      "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_7th_floor_plan.png",
+      "author": "Shreve, Lamb & Harmon",
+      "license": "Public domain"
+    },
+    {
+      "title": "Empire State Building: 30th floor plan",
+      "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_30th_floor_plan.png",
+      "author": "Shreve, Lamb & Harmon",
+      "license": "Public domain"
+    },
+    {
+      "title": "Empire State Building: 61st floor plan",
+      "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_61st_floor_plan.png",
+      "author": "Shreve, Lamb & Harmon",
+      "license": "Public domain"
+    },
+    {
+      "title": "Empire State Building: Ground floor plan",
+      "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_ground_floor_plan.png",
+      "author": "Shreve, Lamb & Harmon",
+      "license": "Public domain"
+    },
+    {
+      "title": "Empire State Building: Aerial view",
+      "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_(aerial_view).jpg",
+      "author": "Sam Valadi",
+      "license": "Public domain"
+    },
+    {
+      "title": "Empire State Building: Crown and antenna",
+      "url": "https://commons.wikimedia.org/wiki/File:Architectural_crown_and_antenna_tower_of_the_Empire_State_Building.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Art Deco spire",
+      "url": "https://commons.wikimedia.org/wiki/File:Art_Deco_spire_of_the_Empire_State_Building.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Upper tiers",
+      "url": "https://commons.wikimedia.org/wiki/File:Art_Deco_landmark_is_New_York%27s_historic_Empire_State_Building.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Tower from the street",
+      "url": "https://commons.wikimedia.org/wiki/File:At_New_York,_USA_2017_074.jpg",
+      "author": "Mike Peel (www.mikepeel.net)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Tower from Fifth Avenue",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Jun_2026_04.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Fifth Avenue facade",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Oct_2021_125.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Fifth Avenue facade",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Oct_2021_128.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Fifth Avenue facade",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Oct_2021_132.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Fifth Avenue facade",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Oct_2021_138.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Fifth Avenue facade",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Oct_2021_141.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Fifth Avenue facade",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Oct_2021_144.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Base from 33rd Street",
+      "url": "https://commons.wikimedia.org/wiki/File:33rd_St_5th_Av_03_-_Empire_State_Building.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Lit crown",
+      "url": "https://commons.wikimedia.org/wiki/File:Upper_tiers_and_antenna_of_the_Empire_State_Building_glowing_with_blue_LED_lighting.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Empire State Building: Night aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_-_51687827484.jpg",
+      "author": "UKinUSA",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Empire State Building, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Empire_State_Building"
+    }
+  ]
 }

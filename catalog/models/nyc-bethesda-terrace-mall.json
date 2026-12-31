@@ -23,6 +23,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling (rework)"
+    },
+    {
+      "name": "Calvert Vaux",
+      "kind": "person",
+      "role": "architect of the terrace",
+      "url": "https://en.wikipedia.org/wiki/Calvert_Vaux"
+    },
+    {
+      "name": "Jacob Wrey Mould",
+      "kind": "person",
+      "role": "architect and designer of the terrace's carving",
+      "url": "https://en.wikipedia.org/wiki/Jacob_Wrey_Mould"
     }
   ],
   "references": [
@@ -61,8 +79,92 @@
       "url": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_Central_Park_Manhattan_NYC.jpg",
       "author": "Daniel Dimitrov",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bethesda Terrace 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_3.png",
+      "author": "Central Park Tours NYC",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bethesda Terrace & Fountain November 2020 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_%26_Fountain_November_2020_07.jpg",
+      "author": "Jay Dobkin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bethesda terrace (11143p)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethesda_terrace_(11143p).jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bethesda Terrace - DSC05938",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_-_DSC05938.JPG",
+      "author": "Daderot",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Bethesda Terrace in the snow",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_in_the_snow.jpg",
+      "author": "Ralph Hockens",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bethesda Terrace, Central Park, NYC 1a",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace,_Central_Park,_NYC_1a.jpg",
+      "author": "PumpkinSky",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bethesda Terrace",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace.jpg",
+      "author": "Jon McIntosh",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Central Park Apr 2019 122",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_Apr_2019_122.jpg",
+      "author": "Epicgenius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "At New York, USA 2017 369",
+      "url": "https://commons.wikimedia.org/wiki/File:At_New_York,_USA_2017_369.jpg",
+      "author": "Mike Peel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Terrace from the North (1869)",
+      "url": "https://commons.wikimedia.org/wiki/File:NYC-CentralPark_(1869)_p056_The_Terrace_from_the_North.jpg",
+      "license": "Public domain"
     }
   ],
   "file": "models/nyc-bethesda-terrace-mall.glb",
-  "source": "generators/nyc-bethesda-terrace.ts"
+  "source": "generators/nyc-bethesda-terrace.ts",
+  "detail": "models/nyc-bethesda-terrace-mall.detail.glb",
+  "detailZoom": 17,
+  "opening": {
+    "outline": [
+      [
+        [
+          -3.9,
+          29.7
+        ],
+        [
+          5.3,
+          29.7
+        ],
+        [
+          5.3,
+          52.4
+        ],
+        [
+          -3.9,
+          52.4
+        ]
+      ]
+    ],
+    "below": "models/nyc-bethesda-terrace-mall.below.glb"
+  }
 }

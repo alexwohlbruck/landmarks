@@ -1,0 +1,83 @@
+{
+  "id": "nyc-triborough-bridge-bronx-kill",
+  "file": "models/nyc-triborough-bridge-bronx-kill.glb",
+  "detail": "models/nyc-triborough-bridge-bronx-kill.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-triborough-bridge-bronx-kill.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    },
+    {
+      "name": "Aymar Embury II",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Aymar_Embury_II"
+    }
+  ],
+  "tags": [
+    "truss-bridge",
+    "road",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Triborough Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Triborough_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Triboro Bronx Kill jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Triboro_Bronx_Kill_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Bx Kill middle at high tide jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Bx_Kill_middle_at_high_tide_jeh.jpg",
+      "author": "Jim.henderson at English Wikipedia",
+      "license": "Public domain"
+    },
+    {
+      "title": "Randall's Island td (2021-06-07) 10 - Triborough Bridge Bronx Kill Span",
+      "url": "https://commons.wikimedia.org/wiki/File:Randall%27s_Island_td_(2021-06-07)_10_-_Triborough_Bridge_Bronx_Kill_Span.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Triborough Bridge NY",
+      "url": "https://commons.wikimedia.org/wiki/File:Triborough_Bridge_NY.jpg",
+      "author": "Dblessed91",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

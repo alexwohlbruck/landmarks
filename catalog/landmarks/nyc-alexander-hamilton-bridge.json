@@ -1,0 +1,15 @@
+{
+  "id": "nyc-alexander-hamilton-bridge",
+  "name": "Alexander Hamilton Bridge",
+  "model": "nyc-alexander-hamilton-bridge",
+  "lng": -73.9288111,
+  "lat": 40.8455785,
+  "bearing": 107.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q621768",
+  "replaces": [
+    "way/848668096"
+  ],
+  "place": "new-york-area"
+}

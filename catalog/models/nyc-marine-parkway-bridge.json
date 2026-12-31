@@ -1,0 +1,151 @@
+{
+  "id": "nyc-marine-parkway-bridge",
+  "file": "models/nyc-marine-parkway-bridge.glb",
+  "detail": "models/nyc-marine-parkway-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-marine-parkway-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "tags": [
+    "vertical-lift",
+    "truss"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "David B. Steinman",
+      "kind": "person",
+      "role": "principal designer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/David_B._Steinman"
+    }
+  ],
+  "references": [
+    {
+      "title": "Marine Parkway–Gil Hodges Memorial Bridge",
+      "url": "https://en.wikipedia.org/wiki/Marine_Parkway%E2%80%93Gil_Hodges_Memorial_Bridge",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2017 NYC Topobathy Lidar",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "author": "NOAA Office for Coastal Management",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marine5 (7448170608)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine5_(7448170608).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "B&T 3800 (7337567620)",
+      "url": "https://commons.wikimedia.org/wiki/File:B%26T_3800_(7337567620).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "B&T 3804 (7337567094)",
+      "url": "https://commons.wikimedia.org/wiki/File:B%26T_3804_(7337567094).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "B&T 3826 (7337566744)",
+      "url": "https://commons.wikimedia.org/wiki/File:B%26T_3826_(7337566744).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Marine Parkway Bridge Lights (15812772345)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Parkway_Bridge_Lights_(15812772345).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Marine6 (7448167384)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine6_(7448167384).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "MarineParkwayBridgeOfficial",
+      "url": "https://commons.wikimedia.org/wiki/File:MarineParkwayBridgeOfficial.jpg",
+      "author": "Patrick Cashin, for Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Marine Parkway Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Parkway_Bridge.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marine Pkwy Bridge lift span sunset jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Pkwy_Bridge_lift_span_sunset_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "Marine Parkway-Gil Hodges Memorial Bridge 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Parkway-Gil_Hodges_Memorial_Bridge_01.JPG",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marine Parkway-Gil Hodges Memorial Bridge 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Parkway-Gil_Hodges_Memorial_Bridge_03.JPG",
+      "author": "Ad Meskens",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marine Parkway Bridge - 5 (3478130430)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Parkway_Bridge_-_5_(3478130430).jpg",
+      "author": "Kai Brinker",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NY Rockaway Marine Parkway Bridge Coney Island IMG 1978",
+      "url": "https://commons.wikimedia.org/wiki/File:NY_Rockaway_Marine_Parkway_Bridge_Coney_Island_IMG_1978.JPG",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NY Rockaway Jacob Riis Park and Marine Parkway Bridge Brooklyn IMG 1972",
+      "url": "https://commons.wikimedia.org/wiki/File:NY_Rockaway_Jacob_Riis_Park_and_Marine_Parkway_Bridge_Brooklyn_IMG_1972.JPG",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "GilHOdgesQNS",
+      "url": "https://commons.wikimedia.org/wiki/File:GilHOdgesQNS.jpg",
+      "author": "GK tramrunner229",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marine Parkway Bridge td (2021-05-31) 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Parkway_Bridge_td_(2021-05-31)_06.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marine Parkway Gil Hodges Memorial Bridge - Queens, NY (51477374233)",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Parkway_Gil_Hodges_Memorial_Bridge_-_Queens,_NY_(51477374233).jpg",
+      "author": "яіску ѕнояе",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

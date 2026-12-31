@@ -1,0 +1,102 @@
+{
+  "id": "nyc-roosevelt-island-bridge",
+  "file": "models/nyc-roosevelt-island-bridge.glb",
+  "detail": "models/nyc-roosevelt-island-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-roosevelt-island-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "lift-bridge",
+    "truss",
+    "road",
+    "footway"
+  ],
+  "references": [
+    {
+      "title": "Roosevelt Island Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roosevelt_Island_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Roosevelt Island Bridge from the south (41860)",
+      "url": "https://commons.wikimedia.org/wiki/File:Roosevelt_Island_Bridge_from_the_south_(41860).jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Roosevelt Island Bridge from the north (41835)",
+      "url": "https://commons.wikimedia.org/wiki/File:Roosevelt_Island_Bridge_from_the_north_(41835).jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Roosevelt Island Bridge from the north (41831)",
+      "url": "https://commons.wikimedia.org/wiki/File:Roosevelt_Island_Bridge_from_the_north_(41831).jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RI Bridge from east zoom jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:RI_Bridge_from_east_zoom_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RI Bridge closeup jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:RI_Bridge_closeup_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "Welfare Island Bridge - Roosevelt Island, New York - 8066376843",
+      "url": "https://commons.wikimedia.org/wiki/File:Welfare_Island_Bridge_-_Roosevelt_Island,_New_York_-_8066376843.jpg",
+      "author": "Dougtone",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Welfare Island Bridge - Roosevelt Island, New York - 8066379418",
+      "url": "https://commons.wikimedia.org/wiki/File:Welfare_Island_Bridge_-_Roosevelt_Island,_New_York_-_8066379418.jpg",
+      "author": "Dougtone",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Welfare Island Bridge - Roosevelt Island, New York - 8066381810",
+      "url": "https://commons.wikimedia.org/wiki/File:Welfare_Island_Bridge_-_Roosevelt_Island,_New_York_-_8066381810.jpg",
+      "author": "Dougtone",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "View from Roosevelt Island 017",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Roosevelt_Island_017.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
