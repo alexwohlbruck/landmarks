@@ -38,17 +38,19 @@
  * the axis; the cables 11.28 m out, a parabola from 50.77 m; suspenders 12.05 m
  * apart; all four pairs of stays, falling 0.69 and 0.77 m per metre from 111 m;
  * the fairings, from 1.15 m over the road 11 m out to 0.7 m under it 13.75 m
- * out; the anchorages' outline and flanks; the bents of the Bronx viaduct, by
- * the ends of their caps; the walled ramp, whose
+ * out; the anchorages' outline and flanks; the bents of both viaducts
+ * and their round columns, 2.8 m thick and 13.2 m from the axis, in the 2017 lidar (NOAA
+ * Digital Coast 9306, flown May to July 2017); the walled ramp, whose
  * plan OSM has as a building, from y = 1147.
  *
  * Estimated: the arches' crowns, 104 m and 31 m, from the 1940, 1991 and 2007
  * photos under the lidar's limits; the strut's depth; the piers' plan (OSM)
  * and the feet's flare (photos, lidar plan); the girders' foot 3.3 m under the
  * road (published 11 ft girders). The Queens viaduct was half rebuilt when the
- * lidar flew: its width is from OSM and NAIP, its six bents are spaced 44 m
- * from the two the lidar shows. No open photo shows either viaduct's new
- * bents from below, so they are plain: two columns and a cap.
+ * 2014 lidar flew: its width is from OSM and NAIP; its last two bents are spaced on
+ * from the four the 2017 lidar shows. No open photo shows either viaduct's new
+ * bents from below, so they are plain: two columns and a cap. The lidar sees only the
+ * outer sides, so a column in the middle can't be ruled out.
  *
  * Night: a bead of light over the cables at every suspender (LED necklace
  * lights, MTA photos of May 2016). No open night photo of this bridge close
@@ -289,13 +291,29 @@ const ground = (g: GroundGrid) => (s: number, off: number) => groundAt(g, off, s
 const gQ = ground(QUEENS_GROUND), gB = ground(BRONX_GROUND)
 const EDGE_Q: Viaduct['edges'] = [piecewise([[-899, -16.4], [-592, -16.0], [-584, -10.95]]), piecewise([[-899, 15.0], [-592, 15.0], [-584, 10.95]])]
 const EDGE_B: Viaduct['edges'] = [piecewise([[584, -10.95], [592, -15.8], [1211, -16.4]]), piecewise([[584, 10.95], [592, 15.6], [1211, 15.6]])]
-const pair = [-8, 8]
-const QUEENS_BENTS = [-636, -680, -724, -768, -812, -856].map((s) => ({ s, cols: pair }))
-const BRONX_BENTS = [632, 680, 728, 776, 822, 865, 905, 945, 985, 1025, 1065, 1104].map((s) => ({ s, cols: pair }))
+/** Round columns, two to a bent, their outer faces 14.65 m from the axis: read off the 2017 lidar on 9 Bronx bents and 4 Queens ones. */
+const COL_X = 13.2, COL_R = 1.4
+const QUEENS_BENTS = [-634, -679.2, -723.4, -767, -811, -855]
+const BRONX_BENTS = [634.7, 683.5, 731.7, 780, 822.4, 867, 908, 948.2, 988.1, 1028, 1067.6, 1107.7]
 const ABUT = { q: -893, b: 1147 }
 
 /** The deck's edge, [|x|, metres from the road]: the parapet's inner face, the fairing's ridge, its nose, and its foot under the plate girder. */
 const SECTION = { inner: 10.75, ridge: [11.0, 1.15], nose: [13.75, -0.7], foot: [11.5, -3.3] } as const
+
+/** Round columns under a bent's cap, their feet on the ground. */
+function columns(k: Kit, path: Path, bents: number[], ground: Viaduct['ground']) {
+  const n = k.detail ? 14 : 8
+  for (const s of bents) for (const o of [-COL_X, COL_X]) {
+    const [cx, cy] = path.at(s, o), top = path.road(s, o) - 3.2 - 1.85
+    const foot = Math.max(0, Math.min(...[-1, 1].flatMap((a) => [-1, 1].map((b) => ground(s + a, o + b)))))
+    const at = (i: number, z: number): V3 => [cx + COL_R * Math.cos((2 * Math.PI * i) / n), cy + COL_R * Math.sin((2 * Math.PI * i) / n), z]
+    const out = (i: number): V3 => [Math.cos((2 * Math.PI * i) / n), Math.sin((2 * Math.PI * i) / n), 0]
+    for (let i = 0; i < n; i++) {
+      k.stone.tri(at(i, foot), at(i + 1, foot), at(i + 1, top), undefined, undefined, undefined, [out(i), out(i + 1), out(i + 1)])
+      k.stone.tri(at(i, foot), at(i + 1, top), at(i, top), undefined, undefined, undefined, [out(i), out(i + 1), out(i)])
+    }
+  }
+}
 
 function make(detail: boolean) {
   const k = kit(detail), t = kit(detail)
@@ -344,8 +362,10 @@ function make(detail: boolean) {
       rod(k.steel, [s * CABLE_X, sy * (TY + dir * 1), nav(z - fall)], [s * CABLE_X, sy * (TY + dir * run), nav(z - fall * run)], detail ? 0.16 : 0.24, detail ? 4 : 3)
   }
 
-  viaduct(k, { path: queens, from: ABUT.q, to: -584, edges: EDGE_Q, edge: 'stone', inset: 2.4, depth: 3.2, bents: QUEENS_BENTS, col: [1.3, 1.1], cap: 'beam', ground: gQ })
-  viaduct(k, { path: bronx, from: 584, to: ABUT.b, edges: EDGE_B, edge: 'stone', inset: 2.4, depth: 3.2, bents: BRONX_BENTS, col: [1.3, 1.1], cap: 'beam', ground: gB })
+  viaduct(k, { path: queens, from: ABUT.q, to: -584, edges: EDGE_Q, edge: 'stone', inset: 2.4, depth: 3.2, bents: QUEENS_BENTS.map((s) => ({ s, cols: [] })), col: [1.3, 1.1], cap: 'beam', ground: gQ })
+  viaduct(k, { path: bronx, from: 584, to: ABUT.b, edges: EDGE_B, edge: 'stone', inset: 2.4, depth: 3.2, bents: BRONX_BENTS.map((s) => ({ s, cols: [] })), col: [1.3, 1.1], cap: 'beam', ground: gB })
+  columns(k, queens, QUEENS_BENTS, gQ)
+  columns(k, bronx, BRONX_BENTS, gB)
   walledRamp(k, queens, -899, ABUT.q, EDGE_Q, gQ, [-899, ABUT.q], false)
   walledRamp(k, bronx, ABUT.b, 1211, EDGE_B, gB, [ABUT.b, 1211])
   // The parapets run on between the anchorages' wings.
